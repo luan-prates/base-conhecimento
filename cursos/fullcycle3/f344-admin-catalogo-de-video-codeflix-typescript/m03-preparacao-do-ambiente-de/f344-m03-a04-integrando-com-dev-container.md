@@ -1,0 +1,49 @@
+---
+tipo: aula
+curso: "Full Cycle 3.0"
+disciplina: "Admin catalogo de vídeo - Codeflix - Typescript (Back-end)"
+modulo: "Preparação do ambiente de desenvolvimento"
+aula: 4
+titulo: "Integrando com dev container"
+duracao: "09:34"
+status: transcrita
+conteudo_id: 11473
+video_id: "4b7bc2f3-1bc1-4949-816c-813d9b5337e5"
+temas: []
+---
+
+# Integrando com dev container
+
+[Full Cycle 3.0](../../00-full-cycle-3.md) › [Admin catalogo de vídeo - Codeflix - Typescript (Back-end)](../f344-admin-catalogo-de-video-codeflix-typescript.md) › [Preparação do ambiente de desenvolvimento](f344-m03-preparacao-do-ambiente-de.md)
+
+← [Configuração do Docker](../m03-preparacao-do-ambiente-de/f344-m03-a03-configuracao-do-docker.md) · [Criando projeto Node.js mais TypeScript](../m03-preparacao-do-ambiente-de/f344-m03-a05-criando-projeto-node-js-mais-typescript.md) →
+
+## Transcrição
+
+**[00:00]** Continuando a nossa saga aqui no nosso Admin do Catálogo. Nós já configuramos o Docker na última aula e, ok, nosso ambiente está totalmente desacoplado. A gente viu, inclusive, que não precisou de nem Node.js instalado na máquina, né? Daria até para poder criar um projeto com o Nest também totalmente ali com o Docker. Mas essa experiência de toda vez ficar fazendo ali um up, o exec, app bashing, para poder entrar no container, isso não é muito produtivo. Eu quero continuar utilizando o Docker, mas não quero nem lembrar que eu estou utilizando o Docker, na verdade. Então, o VSCode tem uma extensão chamada de DevContainers, que é mantida pela Microsoft, que ela vai jogar o VSCode dentro do container.
+
+**[00:46]** E não é só também porque a gente quer esquecer que a gente está usando o Docker. Qualquer extensão que eu instalar ali no VSCode, que precisar ver a versão do Node, qualquer coisa que está lá dentro do container, as extensões, no momento ali, elas não conseguem ver. Elas só olham para a minha máquina. Então, eu posso ter alguma extensão ali que precisa pegar alguma coisa do Node, alguma coisa que está dentro do container, a gente vai ter essa incompatibilidade e não vai ter uma boa experiência com essas extensões. Então, o DevContainers nos entrega uma experiência completa de integração do VSCode com o Docker. Então, vamos fazer aqui uma configuração. Ela é bem simples, na verdade. Antes, na verdade, de fazer essa configuração, deixa eu mostrar para vocês que eu tenho aqui o DevContainer. Então, ele está aqui, o DevContainer.
+
+**[01:33]** Vou desligar para a Microsoft. Inclusive, você já tem várias imagens padrões para... Eu quero imagem Java para poder desenvolver aqui, não quero ficar montando. A Microsoft tem imagens para as linguagens de programações mais famosas, então, quando eu faço aqui um Open Folder em Container, ele tem aqui uma opção... Ele primeiro vai mostrar, ah, é essa pasta aí que você quer habilitar? Beleza. Aí, ele vai perguntar aqui, você quer usar alguma pré-definição? Aí, vai ter aqui Java, vai ter um monte de coisa que você... Golang, PHP, o que você quiser tem aqui. Como a gente já quer utilizar a nossa configuração, então, nós vamos escolher aqui a definição com o Docker Compose.
+
+**[02:18]** Tem também com o Dockerfile. Então, vou dar um Enter. E agora, nessas últimas versões, é legal, porque a gente pode adicionar features que vão ficar lá dentro do Container, e eu quero ter um bom terminal também. Poxa, a gente está em desenvolvimento, não quero ficar trabalhando com Bash. Use Shell é bem melhor. Então, vou marcar aqui, esse Plugins, esse Common Utilities, e esse Shell History, para ele poder manter o histórico ali do Shell. E esse Shell History, para ele poder manter o histórico dos comandos. A gente tem o autocompletar e tudo mais. Pronto. Qual dificuldade que a gente tem? Nenhuma. Agora, ele vai recarregar. Obviamente, o Container vai ter muito mais coisas, mas a nossa experiência também vai ser muito melhor. Inclusive, essa extensão habilita esse iconezinho aqui do Remote Explorer. A gente consegue ver os containers que estão rodando, e outras coisas também servem para a gente poder manter o Docker sem que a gente fique rodando os comandos.
+
+**[03:10]** Aí, ele vai dar esse errinho aqui, falando que não conseguiu pegar o Workspace. Aí, a gente vai colocar o caminho lá do nosso Workd, onde está a nossa pasta. Beleza. Vou dar um Enter, ele vai recarregar de volta. Agora, vai ser bem mais rápido aqui, não tem muita coisa instalada, não tem nada instalado na imagem. Agora, nós vamos fazer algumas mudanças aqui, principalmente a mudança do Workspace. Ele tenta criar ali um Workspaces, uma pasta diferenciada. A gente vai continuar usando a nossa barra-home, barra-node, barra-app. Esse arquivo aqui, JSON, é um arquivo que configura esse ambiente do DevContainer. Então, o que é legal quando você faz essa modificação aqui, isso vai ficar no controle de versão.
+
+**[04:00]** Então, toda a sua equipe, todo mundo vai ter a experiência ou idêntica ou muito parecida. Então, isso aqui informa como o Vascode tem que gerenciar ali o container. Então, aqui está o Workd, ele acaba criando outro Docker Compose, porque ele acaba adicionando ali um volume com Cached, para que a gente tenha mais performance, para que a gente comece a editar os arquivos. E o Cached faz com que não tenha que sincronizar tão rápido. Na sua máquina, a gente está editando o arquivo diretamente ali dentro do container, porém aqui também está errado. Então, barra-home, barra-node, barra-app. E aqui não tem esses dois pontos, é só esse ponto aqui. O Command também eu quero usar o meu, mas por que com dois Docker Compose?
+
+**[04:47]** Porque o Docker Compose permite que a gente faça assim, Docker Compose menos F, posso passar Docker, Compose YAML 1, Docker Compose 2, YAML 2. E ele faz um merge das configurações, então posso agregar vários Docker Compose, ele faz uma mescla ali, às vezes você quer estender, sem modificar o seu Docker Compose. Então, ele cria um dele aqui, para poder fazer algumas configurações, e a gente vai deixar. O nome aqui do projeto também é importante, porque ele vai aparecer tanto nos recentes, quanto aqui embaixo, é um nome genérico, a gente vai colocar micro-videos-admin. Beleza.
+
+**[05:34]** Então pronto, não preciso mexer. E mais nada, toda vez que você editar um Docker Compose aqui, ou editar o DevContainerJSON, faça o rebuild, porque senão as informações não vão ficar persistidas. Então, o rebuild vai matar o container, vai recriar de volta. Olha o tanto de coisas que ele vai instalando ali, que ele vai habilitando uma série de ferramentas, para ter um ambiente melhor para desenvolvimento. Recarregou de volta, vamos abrir aqui o terminal. Antes ele tinha aberto o Bash, agora ele abriu o Zeshell, então tem um terminal bacana, vai ter o autocomplete das coisas. E também eu gosto de acrescentar aqui, nessa configuração dos plugins do Zeshell, isso aqui, que é o plugin de Git, GitFlow, que a gente tem aqui uma ajudinha, isso aqui não é muito relevante, mas é padrão.
+
+**[06:29]** E esses três aqui servem para a gente poder trabalhar com autocompletar, com o syntax highlight, está digitando um comando aqui, ele vai mostrar em vermelho que está errado. Então você pode colocar novos plugins, coloque o nome do plugin aqui, e você separa com espaço em branco, passando o GitHub de onde que é esse plugin. Então fiz essa nova configuração, beleza, faço o rebuild de novo. Mas olha que legal isso, de você acabar dando uma experiência bem única para o seu squad, para as pessoas que estão trabalhando com você, a partir do controle de versão com o DevContainerJSON. Lembrando que o Bash Code roda online também, então se você estiver trabalhando lá com o Codespaces do GitHub, essa configuração aqui também já serve, ela já vai rodar lá.
+
+**[07:17]** Beleza, vamos ver aqui se o terminal está ok. Está ok, então, agora eu posso rodar NPM, posso rodar Node, está tudo ok. Inclusive, a gente pode colocar extensões padrões para serem instaladas dentro desse container. Um detalhe que a gente tem que ficar atento em relação a esse DevContainer, que vai ser um novo ambiente, é como se fosse uma nova máquina. Então, muitas extensões, principalmente extensões de linguagem de programação, você teria que instalar de novo. Então, normalmente, o que eu faço? Extensões que precisam ser instaladas novamente, como extensões mais básicas, eu acabo adicionando nessa configuração aqui de default extensions, então a gente consegue fazer com que, independente do tipo do container que está subindo, ele vai instalar GitLens, Copilot, que eu estou usando bastante, e outras partes também.
+
+**[08:13]** Inclusive, acho que ele tem aqui SLint, que eu tinha falado para vocês, e o Priuria, que eu rodo em qualquer projeto. Mas também a gente pode fazer uma outra coisa legal, que é chegar aqui nesse DevContainer, eu posso adicionar aqui um VSCode. Na verdade, não é VSCode, é Customizations. VSCode. E aqui dentro tem Extensions. Então, tem algumas extensões que são específicas desse projeto. Você coloca o ID aqui da extensão que você pega lá da loja, e pronto, porque toda vez que você mata o container, o VSCode está instalado lá dentro do container como um servidor.
+
+**[09:04]** Mas se você, às vezes, instalou uma extensão aqui à parte, fez o rebuild e perde ela. Então, você pode colocar aqui. Inclusive, vou deixar isso aqui também comentado. Mas isso aqui vai ser o nosso ambiente básico. Agora, qualquer terminal que eu for abrir e tudo mais, não precisa me preocupar. Eu vou deixar minha máquina de lado e sempre trabalhar com o DevContainer. Vocês sempre vão ver aqui esse DevContainer ativo. Maravilha, pessoal. Então, vamos seguir na nossa saga. É isso aí. E até a próxima.
+
+---
+
+← [Configuração do Docker](../m03-preparacao-do-ambiente-de/f344-m03-a03-configuracao-do-docker.md) · [Criando projeto Node.js mais TypeScript](../m03-preparacao-do-ambiente-de/f344-m03-a05-criando-projeto-node-js-mais-typescript.md) →

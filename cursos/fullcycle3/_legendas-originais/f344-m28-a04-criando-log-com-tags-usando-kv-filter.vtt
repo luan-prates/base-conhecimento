@@ -1,0 +1,1222 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.500
+Continuando a saga aqui no nosso CodeFlix, assistindo o catálogo,
+
+2
+00:00:04.000 --> 00:00:07.000
+nós vamos fazer uma configuração no Logstash
+
+3
+00:00:07.140 --> 00:00:11.000
+que vai permitir trabalhar com tags.
+
+4
+00:00:11.140 --> 00:00:14.000
+E essa configuração é muito legal,
+
+5
+00:00:14.140 --> 00:00:17.000
+porque você consegue ir gerando logs
+
+6
+00:00:17.140 --> 00:00:22.000
+e vão acabar te dando inteligência nos dados
+
+7
+00:00:22.140 --> 00:00:23.500
+que estão sendo capturados.
+
+8
+00:00:23.640 --> 00:00:27.000
+Então, no final das contas, o Logstash, como saiu bem,
+
+9
+00:00:27.000 --> 00:00:31.000
+não é uma ferramenta apenas para poder ficar capturando informações
+
+10
+00:00:31.140 --> 00:00:36.000
+e jogando para poder ver o que está acontecendo.
+
+11
+00:00:36.140 --> 00:00:41.000
+Nós podemos definir métricas, ir colhendo essas métricas,
+
+12
+00:00:41.140 --> 00:00:45.000
+e, ainda mais, com o Kibana, gerar relatórios
+
+13
+00:00:45.140 --> 00:00:50.000
+que, em tempo real, nós consigamos acompanhar essas métricas.
+
+14
+00:00:50.140 --> 00:00:51.000
+Isso é fantástico.
+
+15
+00:00:51.140 --> 00:00:55.000
+Então, bora aqui fazer uma configuração.
+
+16
+00:00:56.000 --> 00:01:01.000
+Então, bora aqui para o browser para a gente poder ver essa configuração.
+
+17
+00:01:01.140 --> 00:01:03.000
+A primeira coisa que a gente tem que fazer
+
+18
+00:01:03.140 --> 00:01:07.000
+antes de realizar essa configuração
+
+19
+00:01:07.140 --> 00:01:10.000
+é trabalhar aqui nos logs do Nest.
+
+20
+00:01:10.140 --> 00:01:17.000
+Inclusive, a gente tem um serviço de log que nós podemos criar com o Nest,
+
+21
+00:01:17.140 --> 00:01:24.000
+e ele, por padrão, fica trabalhando com aqueles caracteres de cor,
+
+22
+00:01:25.000 --> 00:01:27.000
+de consola, de terminal.
+
+23
+00:01:27.140 --> 00:01:30.000
+Então, esses caracterezinhos aqui,
+
+24
+00:01:30.140 --> 00:01:36.000
+esse colcher de 32M, colcher de 39M,
+
+25
+00:01:36.140 --> 00:01:40.000
+esse trecho aqui também, veja que sempre termina...
+
+26
+00:01:40.140 --> 00:01:45.000
+Essas cores de terminais, elas terminam com M ou com K.
+
+27
+00:01:45.140 --> 00:01:49.000
+Elas têm um formato bem diverso,
+
+28
+00:01:49.000 --> 00:01:53.000
+mas isso aqui vai atrapalhar totalmente.
+
+29
+00:01:53.140 --> 00:01:57.000
+Porque uma tag, o Nest é uma tag...
+
+30
+00:02:00.000 --> 00:02:01.000
+Tem um log aqui também.
+
+31
+00:02:01.140 --> 00:02:05.000
+Log não está dentro de uma tag, mas uma tag pode estar dentro de colchete.
+
+32
+00:02:05.140 --> 00:02:09.000
+E até mesmo para visualização, não tem necessidade nenhuma
+
+33
+00:02:09.140 --> 00:02:13.000
+de a gente colocar esses caracteres malucos aqui,
+
+34
+00:02:13.140 --> 00:02:17.000
+que eles mais atrapalham, não tem nenhuma valia.
+
+35
+00:02:17.140 --> 00:02:20.000
+E também, pensando em produção,
+
+36
+00:02:20.140 --> 00:02:25.000
+não tem por que a gente ficar colocando essas cores aí também.
+
+37
+00:02:25.140 --> 00:02:27.000
+Isso vai acabar atrapalhando.
+
+38
+00:02:27.140 --> 00:02:30.000
+Então, vamos fazer o seguinte aqui.
+
+39
+00:02:30.140 --> 00:02:33.000
+Para a gente poder fazer essa mudança...
+
+40
+00:02:36.000 --> 00:02:41.000
+Aqui, na verdade, não no appmod, mas no main.ts,
+
+41
+00:02:41.140 --> 00:02:44.000
+na hora de criar a aplicação, isso vale também
+
+42
+00:02:44.000 --> 00:02:51.000
+para os métodos createMicroService
+
+43
+00:02:51.140 --> 00:02:55.000
+e o createApplicationContext.
+
+44
+00:02:55.140 --> 00:02:58.000
+Você pode passar aqui uma opção.
+
+45
+00:02:58.140 --> 00:03:00.000
+Aí tem um logger aqui.
+
+46
+00:03:02.000 --> 00:03:07.000
+Então, eu posso ativar os níveis de log que eu quero.
+
+47
+00:03:07.140 --> 00:03:09.000
+Isso aí não vai fazer nenhuma mudança,
+
+48
+00:03:09.140 --> 00:03:12.000
+mas a gente pode colocar que o logger vai ser apenas o console.
+
+49
+00:03:13.000 --> 00:03:15.000
+Então, olha que interessante o que vai acontecer aqui.
+
+50
+00:03:15.140 --> 00:03:18.000
+Agora, se eu rodar o StartDev, vai ficar bem mais limpinho
+
+51
+00:03:18.140 --> 00:03:22.000
+e totalmente estranho, conforme a gente está acostumado do Nest.
+
+52
+00:03:22.140 --> 00:03:25.000
+Mas em produção, seria mais interessante
+
+53
+00:03:25.140 --> 00:03:27.000
+a gente rodar aqui dessa forma.
+
+54
+00:03:28.000 --> 00:03:31.000
+Já que a gente estaria fazendo essa captura aí, enfim,
+
+55
+00:03:31.140 --> 00:03:33.000
+não só por causa do log fetch,
+
+56
+00:03:33.140 --> 00:03:35.000
+mas você ficar mandando para outras ferramentas
+
+57
+00:03:35.140 --> 00:03:38.000
+com esses caracteres, tratá-los...
+
+58
+00:03:38.000 --> 00:03:44.000
+Dá para tratar esses caracteres de terminal com o log fetch?
+
+59
+00:03:44.140 --> 00:03:48.000
+Dá. A gente pode usar aqui a parte de filtros.
+
+60
+00:03:49.000 --> 00:03:52.000
+Mas isso aqui não é um curso de log fetch.
+
+61
+00:03:52.140 --> 00:03:56.000
+Nós temos várias possibilidades de usar a expressão regular
+
+62
+00:03:56.140 --> 00:03:59.000
+e tudo mais para poder fazer essas remoções.
+
+63
+00:03:59.140 --> 00:04:01.000
+Mas aí como é que fica essa situação?
+
+64
+00:04:01.140 --> 00:04:04.000
+Porque eu trabalho com console...
+
+65
+00:04:04.140 --> 00:04:07.000
+Eu só quero trabalhar com console em produção.
+
+66
+00:04:08.000 --> 00:04:12.000
+Então, a gente pode fazer aqui algo do tipo
+
+67
+00:04:12.140 --> 00:04:24.000
+process.env e o node env.or igual a...
+
+68
+00:04:25.000 --> 00:04:28.000
+Deixa eu só confirmar exatamente o valor,
+
+69
+00:04:28.140 --> 00:04:30.000
+porque eu acho que o production...
+
+70
+00:04:37.000 --> 00:04:42.000
+A gente pode fazer aqui um console.log
+
+71
+00:04:44.000 --> 00:04:48.000
+process.env e node.env.
+
+72
+00:04:48.140 --> 00:04:51.000
+Eu estou interessado no node.env,
+
+73
+00:04:51.140 --> 00:04:54.000
+que normalmente é usado aí nas aplicações.
+
+74
+00:04:54.140 --> 00:04:56.000
+Então, vamos fazer aqui um startprod.
+
+75
+00:05:00.000 --> 00:05:02.000
+Vai estar aqui mais para cima.
+
+76
+00:05:08.000 --> 00:05:11.000
+Eu não tenho nada nessa variável.
+
+77
+00:05:12.000 --> 00:05:15.000
+Vamos fazer um outro console.log aqui.
+
+78
+00:05:16.000 --> 00:05:18.000
+Também eu acho que ele não compilou.
+
+79
+00:05:19.000 --> 00:05:23.000
+Deixa eu rodar com o startdev.
+
+80
+00:05:23.140 --> 00:05:26.000
+Ele não compilou com a última atualização que eu fiz.
+
+81
+00:05:26.140 --> 00:05:28.000
+Agora se eu rodar o prod...
+
+82
+00:05:32.000 --> 00:05:34.000
+Ela está com uma undefined.
+
+83
+00:05:35.000 --> 00:05:41.000
+Então, a gente pode colocar algo do tipo...
+
+84
+00:05:42.000 --> 00:05:46.000
+Assim, por exemplo, logger.
+
+85
+00:05:48.000 --> 00:05:53.000
+Aí, se eu tiver um process.env e node.env
+
+86
+00:05:53.140 --> 00:06:00.000
+definido como production,
+
+87
+00:06:00.140 --> 00:06:03.000
+é uma variável que dá para definir ali no package.json
+
+88
+00:06:03.000 --> 00:06:05.000
+para poder forçar.
+
+89
+00:06:05.140 --> 00:06:09.000
+Aí a gente coloca como console e caso contrário vai ser undefined.
+
+90
+00:06:10.000 --> 00:06:12.000
+Esse aqui é um exemplo de definição.
+
+91
+00:06:12.140 --> 00:06:16.000
+Somente se ele for produção que eu vou usar console.
+
+92
+00:06:21.000 --> 00:06:24.000
+Quando eu defino undefined, vamos fazer aqui a...
+
+93
+00:06:25.000 --> 00:06:28.000
+Vou rodar o startdev.
+
+94
+00:06:28.140 --> 00:06:30.000
+Ela não quebreu o comportamento.
+
+95
+00:06:30.000 --> 00:06:32.000
+Agora, se eu coloco...
+
+96
+00:06:36.000 --> 00:06:38.000
+node.env
+
+97
+00:06:43.000 --> 00:06:45.000
+igual a production.
+
+98
+00:06:48.000 --> 00:06:50.000
+Então, o que a gente vai fazer aqui agora?
+
+99
+00:06:50.140 --> 00:06:52.000
+Nós vamos...
+
+100
+00:06:54.000 --> 00:06:58.000
+Deixa eu pegar o comando só para não correr o risco de errar.
+
+101
+00:07:00.000 --> 00:07:02.000
+Copiar aqui.
+
+102
+00:07:02.140 --> 00:07:05.000
+Aí eu passo ele para cá.
+
+103
+00:07:06.000 --> 00:07:10.000
+Então, agora ele vai pegar os novos logs aqui.
+
+104
+00:07:10.140 --> 00:07:12.000
+É só fazer o refresh.
+
+105
+00:07:12.140 --> 00:07:13.000
+Está vendo?
+
+106
+00:07:13.140 --> 00:07:16.000
+Então, não tenho mais as cores de terminal.
+
+107
+00:07:16.140 --> 00:07:18.000
+Fica muito melhor para a gente poder brincar.
+
+108
+00:07:18.140 --> 00:07:21.000
+Então, vamos ver aqui o filtro.
+
+109
+00:07:23.000 --> 00:07:24.000
+Que é o KVFilter.
+
+110
+00:07:24.140 --> 00:07:28.000
+Nós temos várias coisas já embutidas no log fetch.
+
+111
+00:07:29.000 --> 00:07:31.000
+O que vai acabar acontecendo aqui?
+
+112
+00:07:31.140 --> 00:07:33.000
+Para que vocês entendam.
+
+113
+00:07:34.000 --> 00:07:38.000
+Nós vamos identificar aqui...
+
+114
+00:07:39.000 --> 00:07:41.000
+todas as...
+
+115
+00:07:42.000 --> 00:07:43.000
+tags.
+
+116
+00:07:43.140 --> 00:07:46.000
+Vai ser tudo que a gente tem dentro de colchete.
+
+117
+00:07:46.140 --> 00:07:48.000
+Então, se eu colocar xpto...
+
+118
+00:07:50.000 --> 00:07:52.000
+test, tudo isso vão ser tags
+
+119
+00:07:52.140 --> 00:07:56.000
+que vão ficar daquele lado esquerdo ali do log fetch.
+
+120
+00:07:57.000 --> 00:08:00.000
+E a gente vai poder colocar valores.
+
+121
+00:08:00.140 --> 00:08:02.000
+Por isso que é KV, Key Value.
+
+122
+00:08:02.140 --> 00:08:04.000
+Então, eu posso colocar 1, 2, 3.
+
+123
+00:08:04.140 --> 00:08:06.000
+Eu posso definir métricas.
+
+124
+00:08:06.140 --> 00:08:10.000
+Isso aqui que a gente vai capturando,
+
+125
+00:08:10.140 --> 00:08:13.000
+gerando gráficos lá dentro do Kibana,
+
+126
+00:08:13.140 --> 00:08:15.000
+gerando inteligência nas informações.
+
+127
+00:08:15.140 --> 00:08:18.000
+Então, aqui a gente captura essas tags.
+
+128
+00:08:18.140 --> 00:08:20.000
+E com esse...
+
+129
+00:08:20.140 --> 00:08:22.000
+Aqui é o filter KV.
+
+130
+00:08:23.000 --> 00:08:27.000
+E nesse rub, nós podemos executar um código.
+
+131
+00:08:27.140 --> 00:08:32.000
+O evento, esse objeto evento, é o log que está indo para lá.
+
+132
+00:08:32.140 --> 00:08:35.000
+Então, imagina o log como se fosse a linha.
+
+133
+00:08:35.140 --> 00:08:37.000
+Então, nós estamos pegando esse evento
+
+134
+00:08:37.140 --> 00:08:39.000
+e criando um novo campo...
+
+135
+00:08:42.000 --> 00:08:45.000
+chamado de KVTags,
+
+136
+00:08:45.140 --> 00:08:47.000
+que vão ter todas as tags.
+
+137
+00:08:47.140 --> 00:08:50.000
+A gente vai conseguir ver todas as tags aqui do lado.
+
+138
+00:08:51.000 --> 00:08:53.000
+Vai ficar um KV,
+
+139
+00:08:53.140 --> 00:08:57.000
+mas também toda a tag que for encontrada aqui pelo KVFilter,
+
+140
+00:08:57.140 --> 00:09:01.000
+ele vai acabar adicionando ela como um field separado.
+
+141
+00:09:01.140 --> 00:09:03.000
+Então, aquele XPTO vai virar um field
+
+142
+00:09:03.140 --> 00:09:07.000
+que eu consigo pesquisar somente por aqueles caras.
+
+143
+00:09:07.140 --> 00:09:11.000
+Beleza. Então, dado a configuração que a gente tem aqui,
+
+144
+00:09:11.140 --> 00:09:17.000
+nós temos que reiniciar o Docker Compose.
+
+145
+00:09:18.000 --> 00:09:20.000
+Então, deixa eu pegar aqui a minha tela.
+
+146
+00:09:21.000 --> 00:09:24.000
+Eu vou parar a minha execução que eu estou rodando.
+
+147
+00:09:29.000 --> 00:09:31.000
+Eu já criei até um comando aqui
+
+148
+00:09:31.140 --> 00:09:34.000
+para que eu estava fazendo o teste, se estava ok.
+
+149
+00:09:34.140 --> 00:09:38.000
+Eu estou fazendo um rm no file bit data para ele poder zerar,
+
+150
+00:09:38.140 --> 00:09:40.000
+o down para poder destruir,
+
+151
+00:09:40.140 --> 00:09:43.000
+e depois o up para poder subir.
+
+152
+00:09:43.140 --> 00:09:45.000
+Eu vou pedir a senha aqui.
+
+153
+00:09:46.000 --> 00:09:49.000
+Deixa ele subir, nós vamos zerar tudo.
+
+154
+00:09:49.140 --> 00:09:51.000
+Enquanto ele está subindo ali,
+
+155
+00:09:51.140 --> 00:09:53.000
+o que eu acabei fazendo aqui no meu controller
+
+156
+00:09:53.140 --> 00:09:58.000
+para a gente poder ter um exemplo de como manipular essas tags.
+
+157
+00:09:58.140 --> 00:10:03.000
+Então, a tag vai ser inserida via console.log,
+
+158
+00:10:03.140 --> 00:10:05.000
+console.error, o que você quiser.
+
+159
+00:10:05.140 --> 00:10:07.000
+E aí você coloca...
+
+160
+00:10:08.000 --> 00:10:10.000
+Na verdade, eu até falei que a tag
+
+161
+00:10:10.140 --> 00:10:14.000
+era qualquer coisa que ficava dentro de colchetes.
+
+162
+00:10:14.000 --> 00:10:17.000
+Os colchetes padrões não vão ser capturados,
+
+163
+00:10:17.140 --> 00:10:20.000
+somente se eu tiver um key value.
+
+164
+00:10:21.000 --> 00:10:25.000
+Então, por exemplo, aquele colchete lá com o nest não vai ser capturado.
+
+165
+00:10:25.140 --> 00:10:31.000
+Então, eu posso definir trechos que vão começar e vão finalizar
+
+166
+00:10:31.140 --> 00:10:35.000
+para poder fazer alguma medição, para poder logar alguma coisa.
+
+167
+00:10:35.140 --> 00:10:38.000
+Então, aqui eu tenho um init, full cycle, finish, full cycle,
+
+168
+00:10:38.140 --> 00:10:40.000
+e aí eu posso colocar um valor,
+
+169
+00:10:40.000 --> 00:10:46.000
+eu posso colocar um texto, um label, daquilo que está acontecendo.
+
+170
+00:10:46.140 --> 00:10:48.000
+Então, vamos lá.
+
+171
+00:10:48.140 --> 00:10:53.000
+Primeira coisa, a gente tem que reconstruir aqui o Kibana.
+
+172
+00:10:55.000 --> 00:10:57.000
+Aí, vamos fazer aqui o discover,
+
+173
+00:10:57.140 --> 00:11:00.000
+aquela mesma situação que a gente fez.
+
+174
+00:11:00.140 --> 00:11:03.000
+Coloca aqui o logstash asterisco, o timestamp,
+
+175
+00:11:03.140 --> 00:11:07.000
+que é o tempo para ele poder organizar ali cada linha.
+
+176
+00:11:07.140 --> 00:11:09.000
+Vem aqui o discover de novo.
+
+177
+00:11:11.000 --> 00:11:13.000
+Aí.
+
+178
+00:11:20.000 --> 00:11:24.000
+Aqui está um problema, pessoal, porque ele não vai conseguir pegar
+
+179
+00:11:24.140 --> 00:11:28.000
+justamente por conta das tags antigas.
+
+180
+00:11:28.140 --> 00:11:32.000
+Então, a gente vai ter que fazer o seguinte aqui.
+
+181
+00:11:32.140 --> 00:11:36.000
+Vou ter que matar o meu container para destruir todos os logs,
+
+182
+00:11:36.000 --> 00:11:41.000
+e ele iniciar zeradinho e sempre rodar com o node env.production.
+
+183
+00:11:41.140 --> 00:11:43.000
+Então, vamos fazer aqui o rebuild.
+
+184
+00:11:43.140 --> 00:11:45.000
+Então, eu já fiquei avisado disso,
+
+185
+00:11:45.140 --> 00:11:50.000
+porque como o meu container já estava gerando logs antigos com aquelas cores,
+
+186
+00:11:50.140 --> 00:11:53.000
+quando o KVFilter vai pegar aquilo ali,
+
+187
+00:11:53.140 --> 00:11:56.000
+ele não vai conseguir pegar as tags corretamente,
+
+188
+00:11:56.140 --> 00:12:01.000
+vai dar erro na expressão regular e vai zicar tudo.
+
+189
+00:12:03.000 --> 00:12:05.000
+Vamos aguardar.
+
+190
+00:12:05.000 --> 00:12:07.000
+Ele reiniciar aqui novamente.
+
+191
+00:12:07.140 --> 00:12:08.000
+Beleza.
+
+192
+00:12:08.140 --> 00:12:10.000
+Então, agora.
+
+193
+00:12:14.140 --> 00:12:18.000
+A gente tem que fazer aqui com esse carinha.
+
+194
+00:12:18.140 --> 00:12:20.000
+Beleza.
+
+195
+00:12:20.140 --> 00:12:26.000
+Agora, a questão que eu acho que ele não vai se recuperar aqui.
+
+196
+00:12:26.140 --> 00:12:28.000
+Vou ter que matar o...
+
+197
+00:12:29.000 --> 00:12:33.000
+A minha execução sempre lembra de fazer o down
+
+198
+00:12:33.140 --> 00:12:39.000
+para ele matar o container dos containers ali e iniciar totalmente zerado.
+
+199
+00:12:39.140 --> 00:12:41.000
+E é rápido, né?
+
+200
+00:12:41.140 --> 00:12:43.000
+Então, não tem muito problema.
+
+201
+00:12:43.140 --> 00:12:46.000
+Ele já está iniciando novamente.
+
+202
+00:12:47.000 --> 00:12:50.000
+Então, já vamos tentar abrir o Kibana aqui.
+
+203
+00:12:52.000 --> 00:12:56.000
+O Kibana servidor não está pronto ainda.
+
+204
+00:12:59.000 --> 00:13:01.000
+Agora o servidor já está ok.
+
+205
+00:13:02.000 --> 00:13:05.000
+Vamos colocar aqui o log cache.
+
+206
+00:13:06.000 --> 00:13:08.000
+Traço.
+
+207
+00:13:12.000 --> 00:13:16.000
+Então, discover novamente.
+
+208
+00:13:16.140 --> 00:13:18.000
+E aqui estamos nós com os nossos logs.
+
+209
+00:13:18.140 --> 00:13:20.000
+Deixa eu esconder esse gráfico aqui.
+
+210
+00:13:22.000 --> 00:13:25.000
+Então, vamos colocar somente o message.
+
+211
+00:13:25.140 --> 00:13:26.000
+Está lá.
+
+212
+00:13:26.000 --> 00:13:29.000
+Tem até um simbolozinho que ele conseguiu pegar aqui,
+
+213
+00:13:29.140 --> 00:13:31.000
+mas isso aqui não representa problema.
+
+214
+00:13:31.140 --> 00:13:37.000
+Então, nós temos já algumas candidatas às fags,
+
+215
+00:13:37.140 --> 00:13:39.000
+mas como eu falei para vocês,
+
+216
+00:13:39.140 --> 00:13:44.000
+se tiver qualquer coisa aqui de colchete, de modo padrão,
+
+217
+00:13:44.140 --> 00:13:47.000
+ele não vai pegar.
+
+218
+00:13:47.140 --> 00:13:50.000
+Então, para a gente poder fazer essa brincadeira,
+
+219
+00:13:50.140 --> 00:13:55.000
+como eu coloquei na chamada de buscar categorias,
+
+220
+00:13:56.000 --> 00:13:59.000
+aí eu posso fazer aqui o get.
+
+221
+00:13:59.140 --> 00:14:01.000
+Vou fazer várias vezes.
+
+222
+00:14:04.000 --> 00:14:07.000
+Aí eu chego aqui, faço refresh.
+
+223
+00:14:15.000 --> 00:14:16.000
+E vem aqui as informações.
+
+224
+00:14:16.140 --> 00:14:20.000
+Então, eu tive o init com xpto, aí o finish aqui.
+
+225
+00:14:21.000 --> 00:14:26.000
+Aí ele identifica essas fags que são key values somente.
+
+226
+00:14:26.140 --> 00:14:28.000
+Então, eu tenho aqui full cycle.
+
+227
+00:14:28.140 --> 00:14:30.000
+Se eu selecionar apenas full cycle,
+
+228
+00:14:30.140 --> 00:14:35.000
+ele vai pegar tudo que é full cycle.
+
+229
+00:14:35.140 --> 00:14:41.000
+E aí eu tenho a coluna da mensagem e do full cycle.
+
+230
+00:14:41.140 --> 00:14:43.000
+O full cycle é como se fosse aqui.
+
+231
+00:14:43.140 --> 00:14:45.000
+Como se fosse não, ela é aqui.
+
+232
+00:14:45.140 --> 00:14:47.000
+E aí tem os valores dela.
+
+233
+00:14:47.140 --> 00:14:49.000
+Também eu tenho o test.
+
+234
+00:14:49.000 --> 00:14:52.000
+Eu consigo acrescentar aqui também o teste.
+
+235
+00:14:52.140 --> 00:14:54.000
+Então, eu tenho os valores.
+
+236
+00:14:54.140 --> 00:14:57.000
+Ele me mostra aqui também quando eu passo o mouse.
+
+237
+00:14:57.140 --> 00:14:59.000
+O teste está lá em cima.
+
+238
+00:14:59.140 --> 00:15:02.000
+Estou tentando puxar ele aqui.
+
+239
+00:15:02.140 --> 00:15:05.000
+Será que eu vou ter que tirar ele?
+
+240
+00:15:05.140 --> 00:15:09.000
+Deixa eu passar o mouse em cima dele aqui.
+
+241
+00:15:09.140 --> 00:15:12.000
+Está vendo que ele tem aqui o top values.
+
+242
+00:15:12.140 --> 00:15:15.000
+Ele mostra ali os valores.
+
+243
+00:15:15.000 --> 00:15:19.000
+Ele consegue fazer outros filtros.
+
+244
+00:15:19.140 --> 00:15:24.000
+Então, a gente pode colocar aqui métricas.
+
+245
+00:15:24.140 --> 00:15:29.000
+Eu poderia colocar isso aqui envolvendo o caso de uso de vídeo
+
+246
+00:15:29.140 --> 00:15:36.000
+para toda vez que iniciar o processamento do vídeo,
+
+247
+00:15:36.140 --> 00:15:39.000
+a gente sabe que vai ter ali os eventos,
+
+248
+00:15:39.140 --> 00:15:41.000
+a questão do REPT-ME-KILL.
+
+249
+00:15:41.000 --> 00:15:45.000
+Eu poderia colocar, por exemplo,
+
+250
+00:15:45.140 --> 00:15:50.000
+algo do tipo vídeo,
+
+251
+00:15:50.140 --> 00:15:53.000
+upload,
+
+252
+00:15:57.140 --> 00:16:00.000
+aí vídeos,
+
+253
+00:16:00.140 --> 00:16:02.000
+o ID do vídeo.
+
+254
+00:16:02.140 --> 00:16:07.000
+E talvez até o status.
+
+255
+00:16:07.140 --> 00:16:10.000
+Ele está processando.
+
+256
+00:16:10.140 --> 00:16:14.000
+Conseguiria fazer um rastreamento ali dos vídeos que estão processando,
+
+257
+00:16:14.140 --> 00:16:16.000
+dos que não estão,
+
+258
+00:16:16.140 --> 00:16:23.000
+porque a gente consegue fazer relatórios aqui com o dashboard.
+
+259
+00:16:23.140 --> 00:16:25.000
+Deixa eu tirar.
+
+260
+00:16:25.140 --> 00:16:27.000
+Isso aqui são coisas que estavam na memória.
+
+261
+00:16:27.140 --> 00:16:30.000
+Como é que eu tiro isso aqui?
+
+262
+00:16:30.140 --> 00:16:32.000
+Close.
+
+263
+00:16:36.140 --> 00:16:39.000
+Ele deveria limpar.
+
+264
+00:16:41.000 --> 00:16:44.000
+Como é que eu tiro esse relatório antigo?
+
+265
+00:16:44.140 --> 00:16:45.000
+Vou fazer o seguinte aqui.
+
+266
+00:16:45.140 --> 00:16:49.000
+Como isso aqui está na memória,
+
+267
+00:16:49.140 --> 00:16:54.000
+eu vou tirar isso aqui daqui e vou abrir de novo.
+
+268
+00:16:56.000 --> 00:16:58.000
+Eu estou totalmente anônimo.
+
+269
+00:16:58.140 --> 00:17:02.000
+Então, a primeira coisa aqui, vamos lá.
+
+270
+00:17:02.140 --> 00:17:04.000
+Discover.
+
+271
+00:17:04.140 --> 00:17:07.000
+Ver se ele está com as informações.
+
+272
+00:17:07.000 --> 00:17:08.000
+Beleza.
+
+273
+00:17:08.140 --> 00:17:10.000
+Então, aqui eu venho em dashboard,
+
+274
+00:17:10.140 --> 00:17:12.000
+eu vou criar uma visualização.
+
+275
+00:17:12.140 --> 00:17:16.000
+Aqui é só o problema de ser um pouco pequeno,
+
+276
+00:17:16.140 --> 00:17:19.000
+mas eu posso pegar aqui...
+
+277
+00:17:21.000 --> 00:17:23.000
+Cadê o full cycle?
+
+278
+00:17:23.140 --> 00:17:30.000
+Eu pego o full cycle e vou adicionar o full cycle mais o test.
+
+279
+00:17:33.000 --> 00:17:34.000
+E aí eu posso...
+
+280
+00:17:34.140 --> 00:17:36.000
+Isso aqui já acompanha o tempo de execução.
+
+281
+00:17:37.000 --> 00:17:38.000
+Mas eu vou criar o relatório.
+
+282
+00:17:38.140 --> 00:17:41.000
+Cadê o botãozinho de salvar?
+
+283
+00:17:41.140 --> 00:17:43.000
+Salve e return.
+
+284
+00:17:43.140 --> 00:17:47.000
+Então, eu tenho um relatório aqui baseado nos valores.
+
+285
+00:17:47.140 --> 00:17:53.000
+Eu quero ver quantos estão finalizados num dia,
+
+286
+00:17:53.140 --> 00:17:56.000
+quantos iniciaram, quantos tiveram falha,
+
+287
+00:17:56.140 --> 00:17:59.000
+quantos estão processando no momento e não finalizaram.
+
+288
+00:17:59.140 --> 00:18:01.000
+Dá para a gente poder fazer
+
+289
+00:18:01.140 --> 00:18:03.000
+todo esse cruzamento de dados com o dashboard.
+
+290
+00:18:03.000 --> 00:18:05.000
+Eu não quero focar nisso,
+
+291
+00:18:05.140 --> 00:18:08.000
+só apresentar as possibilidades para vocês,
+
+292
+00:18:08.140 --> 00:18:10.000
+mas é muito legal isso.
+
+293
+00:18:10.140 --> 00:18:12.000
+E eu vou retirar todo esse código aqui
+
+294
+00:18:12.140 --> 00:18:15.000
+para não ter nenhum problema.
+
+295
+00:18:15.140 --> 00:18:19.000
+Então, toda essa configuração já fica para vocês brincarem.
+
+296
+00:18:19.140 --> 00:18:21.000
+Tente fazer essa configuração que eu falei
+
+297
+00:18:21.140 --> 00:18:23.000
+de fazer o rastreamento de vídeos.
+
+298
+00:18:23.140 --> 00:18:26.000
+Brinque bastante, porque esse conhecimento
+
+299
+00:18:26.140 --> 00:18:29.000
+é muito útil para você.
+
+300
+00:18:29.140 --> 00:18:32.000
+Se você estiver dentro da sua empresa,
+
+301
+00:18:32.140 --> 00:18:35.000
+conhecendo um pouquinho da Elastic e da Stack,
+
+302
+00:18:35.140 --> 00:18:37.000
+principalmente se ela trabalhar ainda por cima,
+
+303
+00:18:37.140 --> 00:18:41.000
+você vai conseguir trabalhar com inteligência nessas informações.
+
+304
+00:18:41.140 --> 00:18:43.000
+Então, pessoal, vamos seguir nossa saga.
+
+305
+00:18:43.140 --> 00:18:45.000
+É isso aí e até a próxima.
+

@@ -1,0 +1,518 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.000
+Salve, beleza? Continuamos a açar aqui nosso CodeFlix, nosso lindo catálogo.
+
+2
+00:00:05.000 --> 00:00:09.000
+Agora que a gente já tem o nosso repositório Psycholize de categoria
+
+3
+00:00:09.000 --> 00:00:13.000
+quase 100% testado, só falta ali a busca.
+
+4
+00:00:13.000 --> 00:00:17.000
+A busca sempre da forma que a gente está implementando ali com paginação,
+
+5
+00:00:17.000 --> 00:00:21.000
+com ordenação, etc. Exige um cuidado maior,
+
+6
+00:00:21.000 --> 00:00:25.000
+que a gente precisa ver ali se a ordenação está ok, se a paginação está ok.
+
+7
+00:00:25.000 --> 00:00:28.000
+Tem um banco de dados sendo envolvido ali.
+
+8
+00:00:28.000 --> 00:00:32.000
+Mas eu quero alertar vocês aqui nessa aula sobre a questão
+
+9
+00:00:32.000 --> 00:00:35.000
+dessa conversão que está sendo feita.
+
+10
+00:00:35.000 --> 00:00:41.000
+Tanto dessa conversão da entidade rica do BBB para o modelo do Psycholize
+
+11
+00:00:41.000 --> 00:00:47.000
+e vice-versa. No momento, a gente está fazendo essa conversão
+
+12
+00:00:47.000 --> 00:00:51.000
+de forma manual e ela não tem problema nenhum.
+
+13
+00:00:51.000 --> 00:00:56.000
+Ele quer categoria muito simples, mas mesmo a categoria sendo muito simples,
+
+14
+00:00:56.000 --> 00:01:00.000
+a gente já começa a ter alguns sinais ali no meio do nosso repositório
+
+15
+00:01:00.000 --> 00:01:05.000
+que se for acrescentado um campo, se for retirado um campo,
+
+16
+00:01:05.000 --> 00:01:10.000
+vai dar um certo trabalho para que a gente fique fazendo a mudança
+
+17
+00:01:10.000 --> 00:01:14.000
+nessas conversões, aumentando muito a chance de colocar um bug ali
+
+18
+00:01:14.000 --> 00:01:18.000
+no repositório. Então, nessa aula, nós vamos criar uma camada
+
+19
+00:01:18.000 --> 00:01:23.000
+de mapeamento para poder tirar essa responsabilidade do repositório.
+
+20
+00:01:23.000 --> 00:01:26.000
+Então, bora lá fazer isso.
+
+21
+00:01:26.000 --> 00:01:30.000
+Então, a primeira coisa que eu vou fazer aqui vai ser uma classe separada
+
+22
+00:01:30.000 --> 00:01:38.000
+que vai realizar esse mapeamento. Vou chamar ela de Category.Mapper.ts
+
+23
+00:01:38.000 --> 00:01:44.000
+Vai ser uma classe muito simples. Eu vou fazer um export class
+
+24
+00:01:45.000 --> 00:01:53.000
+Category.ModelMapper. O sentido do mapeador é mais para o Psycholize.
+
+25
+00:01:53.000 --> 00:01:57.000
+Então, eu estou acrescentando esse modelo aqui.
+
+26
+00:01:57.000 --> 00:02:02.000
+Nós vamos ter um método estático para a gente poder fazer a conversão.
+
+27
+00:02:02.000 --> 00:02:07.000
+O compiler está até dando uma sugestão ali de persistência.
+
+28
+00:02:07.000 --> 00:02:15.000
+Eu vou colocar só ToModel, faço a entidade e ele vai me dar aqui.
+
+29
+00:02:15.000 --> 00:02:19.000
+Depois a gente verifica esse código e a gente vai ter um outro que vai ser
+
+30
+00:02:19.000 --> 00:02:25.000
+ToEntity, que a gente vai converter do model para a entidade.
+
+31
+00:02:25.000 --> 00:02:28.000
+Então, aqui eu recebo a entidade e converto para a model.
+
+32
+00:02:28.000 --> 00:02:30.000
+Aqui eu recebo o model e converto para a entidade.
+
+33
+00:02:30.000 --> 00:02:36.000
+Então, vamos importar o Category.Model aqui, a entidade.
+
+34
+00:02:46.000 --> 00:02:50.000
+Temos aqui o UID que não foi importado.
+
+35
+00:02:50.000 --> 00:03:00.000
+Aqui, por enquanto, nesse ToModel, a gente não precisa necessariamente
+
+36
+00:03:00.000 --> 00:03:07.000
+gerar um model. Tendo o JSON aqui já é suficiente, na verdade, o objeto.
+
+37
+00:03:07.000 --> 00:03:12.000
+Então, eu vou colocar aqui, se bem que vai ser ruim depois na hora que a gente
+
+38
+00:03:12.000 --> 00:03:18.000
+testar. Então, a gente pode fazer um Category.Model.Build.
+
+39
+00:03:26.000 --> 00:03:29.000
+E aqui a gente passa todas as informações, as informações estão sendo
+
+40
+00:03:29.000 --> 00:03:34.000
+passadas certinhas. E agora, por isso que é bom ter teste, porque a gente vai fazer
+
+41
+00:03:34.000 --> 00:03:40.000
+a mudança dentro do repositório e a gente vai ver de fato se as coisas
+
+42
+00:03:40.000 --> 00:03:49.000
+surtiram efeito. Então, aqui, vamos começar pelo insert. Na verdade, o insert
+
+43
+00:03:49.000 --> 00:03:56.000
+aqui, vamos pegar as propriedades, ele vai aceitar somente as propriedades.
+
+44
+00:03:56.000 --> 00:04:04.000
+Ele não aceita o model aqui. Então, eu vou pegar o model do meu Category.Mapper.
+
+45
+00:04:04.000 --> 00:04:14.000
+ModelMapper. Vou fazer um ToModel. Passo a entidade e aqui eu só passo um
+
+46
+00:04:14.000 --> 00:04:20.000
+model ToJSON. Eu tenho que fazer essa conversão aqui porque o Create não vai aceitar.
+
+47
+00:04:20.000 --> 00:04:28.000
+Eu poderia fazer um save, mas o save pode envolver duas carries. Então, se eu fizer
+
+48
+00:04:28.000 --> 00:04:32.000
+dessa forma aqui, eu estou evitando uma carry, porque ele verifica se o registro
+
+49
+00:04:32.000 --> 00:04:37.000
+não existe, dado o ID. Então, não tem necessidade nenhuma, mas também, se eu quiser
+
+50
+00:04:37.000 --> 00:04:45.000
+fazer, não está errado. Então, aqui, eu vou fazer a conversão para os models.
+
+51
+00:04:45.000 --> 00:04:51.000
+Pode ficar aqui em cima. Então, vou ter os models, acessando o meu mapeador.
+
+52
+00:04:51.000 --> 00:04:58.000
+Aí, agora, sucesso. Aqui é só passar esses models para cá. Então, a gente vê que a
+
+53
+00:04:58.000 --> 00:05:04.000
+responsabilidade de conversão foi retirada. A gente tem menos código no nosso repositório.
+
+54
+00:05:04.000 --> 00:05:12.000
+Depois, a gente vai analisar se isso está ok. Então, aqui ele vai consultar o model
+
+55
+00:05:12.000 --> 00:05:22.000
+baseado no ID e a gente já tem essas informações aqui.
+
+56
+00:05:22.000 --> 00:05:29.000
+Aí, eu não posso chamar isso aqui de model. Vou colocar só model ToUpdate.
+
+57
+00:05:33.000 --> 00:05:39.000
+E a gente faz aqui o ToJSON, para não colidir com a parte de cima.
+
+58
+00:05:41.000 --> 00:05:46.000
+Na exclusão, não tem que fazer nada. No find, aqui também vai ser interessante,
+
+59
+00:05:46.000 --> 00:05:56.000
+porque eu posso, inclusive, fazer uma operação ternária aqui. Se eu tiver model, aí eu faço
+
+60
+00:05:56.000 --> 00:06:04.000
+o meu mapeador com um ToEnt passando o model. Caso o contrário, seja NULL, eu abstraio
+
+61
+00:06:04.000 --> 00:06:11.000
+aqui várias linhas de código. O findAll, a mesma coisa. Então, para cada posição,
+
+62
+00:06:11.000 --> 00:06:19.000
+aqui a gente pode chamar o nosso mapeador. Será que ele vai ficar em line? Eu estou
+
+63
+00:06:19.000 --> 00:06:25.000
+vendo aqui se ele vai alinhar. Ele sim vai ficar na linha de baixo, então a gente deixa
+
+64
+00:06:25.000 --> 00:06:31.000
+assim. E o search, que por enquanto eu não vou mexer, então o search fica aí da forma
+
+65
+00:06:31.000 --> 00:06:39.000
+que ele está. Salvei e olha só, todos os nossos testes passaram. Essa é a importância
+
+66
+00:06:39.000 --> 00:06:45.000
+do teste. Eu fiz a refaturação no meu software, eu sei que eu estou testando o mínimo necessário
+
+67
+00:06:45.000 --> 00:06:50.000
+para ver se está ok. Claro que a gente não testou o search ainda. E eu posso criar também
+
+68
+00:06:50.000 --> 00:06:59.000
+um teste para o CategoryMapper. Inclusive, a gente está chamando ele de model, agora
+
+69
+00:06:59.000 --> 00:07:07.000
+que eu percebi aqui um nome que ele não está condizente com... deixa eu colocar aqui
+
+70
+00:07:07.000 --> 00:07:14.000
+um ModelMapper. Esses nomes também a gente vai ajustando, é bom ter os testes que a
+
+71
+00:07:14.000 --> 00:07:21.000
+gente sabe se a refaturação está ok. Então, vamos criar aqui um CategoryModelMapper. A
+
+72
+00:07:21.000 --> 00:07:25.000
+gente tem que testar o mapper também, ele é muito importante. Se o mapper não estiver
+
+73
+00:07:25.000 --> 00:07:31.000
+funcionando, aí nesse caso aqui, vai ser um IntSpec. Por quê? Para poder trabalhar
+
+74
+00:07:31.000 --> 00:07:37.000
+com o model do SQLite, infelizmente, se você tentar trabalhar com ele sem fazer a conexão
+
+75
+00:07:37.000 --> 00:07:42.000
+com o banco de dados, ele vai lançar um erro. Então, acaba sendo um teste de integração,
+
+76
+00:07:42.000 --> 00:07:49.000
+porque a gente vai ter que habilitar a instância do SQLite. Esse teste também é simples,
+
+77
+00:07:49.000 --> 00:07:56.000
+eu não vou fazer ele aqui do zero, e por enquanto eu quero fazer aqui o seguinte,
+
+78
+00:07:56.000 --> 00:08:04.000
+eu quero pegar essa partezinha aqui do SQLite, a gente vai jogar ela para cá. O repositório
+
+79
+00:08:04.000 --> 00:08:15.000
+aqui eu não preciso, importa. O SQLite TypeScript, repositório também eu não preciso. A gente
+
+80
+00:08:15.000 --> 00:08:23.000
+pode ter uma análise ali, se caso a nossa entidade não estiver totalmente válida,
+
+81
+00:08:23.000 --> 00:08:33.000
+a gente consegue fazer essa checagem, dado a validação que a gente já tem, porque
+
+82
+00:08:33.000 --> 00:08:42.000
+toda vez que a gente tiver uma operação aqui de negócio, a gente tem validação,
+
+83
+00:08:42.000 --> 00:08:48.000
+mas como está sendo usado o construtor, aqui é um caso que a gente tem que pensar,
+
+84
+00:08:48.000 --> 00:08:58.000
+como está sendo usado aqui o construtor, eu não tenho ideia se está válido ou não.
+
+85
+00:08:58.000 --> 00:09:06.000
+E aqui também vem um pensamento, uma reflexão de analisar o seguinte, poxa, está vindo
+
+86
+00:09:07.000 --> 00:09:13.000
+banco de dados, que é a minha fonte da verdade. Minha fonte da verdade está errada? Então,
+
+87
+00:09:13.000 --> 00:09:18.000
+uma alternativa é a gente trabalhar sem fazer nenhuma validação de dados, ok, não vejo
+
+88
+00:09:18.000 --> 00:09:25.000
+problema nenhum nisso, mas eu vou mostrar aqui que a gente também pode, aqui na aplicação,
+
+89
+00:09:25.000 --> 00:09:36.000
+dar uma adicional e fazer essa validação. Então, eu passo aqui a entidade, dessa forma,
+
+90
+00:09:36.000 --> 00:09:40.000
+por isso que o nosso método está público, é bom que a gente pode passar, ele vai retornar
+
+91
+00:09:40.000 --> 00:09:47.000
+ali um Entity Validation Error. Então, aqui no nosso teste, o primeiro teste que a gente
+
+92
+00:09:47.000 --> 00:09:57.000
+tem é se ele vai, de fato, lançar esse errinho aqui, que eu estou mudando, por enquanto,
+
+93
+00:09:57.000 --> 00:10:04.000
+nosso erro, porque se eu passo, eu estou dando um exemplo aqui de uma validação, que é
+
+94
+00:10:04.000 --> 00:10:16.000
+aquela, se eu tiver no nome, mais de 255 caracteres. Então, se eu fizer um True Entity aqui, inclusive
+
+95
+00:10:16.000 --> 00:10:22.000
+deixa eu importar esse cara que eu acho que, que eu vou tirar, esse aqui eu vou tirar também,
+
+96
+00:10:24.000 --> 00:10:33.000
+aí aqui eu tenho que importar o módulo, que é mais um mapper, ele já vai dar um erro aqui,
+
+97
+00:10:33.000 --> 00:10:43.000
+e aqui embaixo, vai ser True Entity, e aqui, True Category, e aqui vai ser o UID.
+
+98
+00:10:47.000 --> 00:10:58.000
+Pronto, tudo importado, ele já vai ver aqui se está ok, e aqui a gente teve um problema ali,
+
+99
+00:10:58.000 --> 00:11:07.000
+ele não conseguiu, na verdade, o que eu espero é justamente isso aqui, ele entregou esse outro erro,
+
+100
+00:11:07.000 --> 00:11:12.000
+por enquanto é isso mesmo, tá? Depois a gente vai conversar sobre validação de dados,
+
+101
+00:11:12.000 --> 00:11:23.000
+então, eu vou aproveitar aqui para poder consolidar o teste, inclusive aqui é sem esse array,
+
+102
+00:11:27.000 --> 00:11:33.000
+maravilha, então tem todos os testes passando, os dois que eu incluí, então aqui, eu prefiro não utilizar
+
+103
+00:11:33.000 --> 00:11:45.000
+aquele Expecting, passando aqui alguma coisa, e depois o True Throw, isso aqui é uma dica importante também,
+
+104
+00:11:45.000 --> 00:11:51.000
+porque às vezes, você gera ali a instância, aí vamos supor que você tem aqui um new, estourou um Entity
+
+105
+00:11:51.000 --> 00:11:58.000
+Validation Error, com alguns dados, aí o True Throw, ele não avalia todos os dados que você tem lá,
+
+106
+00:11:58.000 --> 00:12:10.000
+então nesse caso aqui, eu estou forçando um Try, se caso acontecer um problema, ele vai lançar aqui esse Fail,
+
+107
+00:12:10.000 --> 00:12:18.000
+esse Fail, ele é do próprio Jest, porque se ele der certo, ele não vai cair no Catch e eu não vou ter Expect nenhum,
+
+108
+00:12:18.000 --> 00:12:24.000
+mas também eu posso garantir isso se eu quiser, fazendo aqui um Expect Assertions, igual ao número de Assertions
+
+109
+00:12:24.000 --> 00:12:33.000
+que eu espero, então são duas aqui, eu posso colocar dois, se ao final do teste ele não ver duas Assertions,
+
+110
+00:12:33.000 --> 00:12:37.000
+ele vai lançar um erro também, mas isso aqui é uma outra forma, ele vai falar que a categoria é válida,
+
+111
+00:12:37.000 --> 00:12:43.000
+ele precisa lançar um erro, aí a gente tem o teste para poder fazer a conversão, eu passo os dados ali,
+
+112
+00:12:43.000 --> 00:12:54.000
+gero um módulo e depois converto para a entidade, e aqui eu nem fiz o teste para o lado contrário,
+
+113
+00:12:54.000 --> 00:13:03.000
+da entidade para o módulo, mas seria também um outro método para que a gente possa, vamos colocar aqui um teste,
+
+114
+00:13:03.000 --> 00:13:13.000
+acho que até o Copilot consegue gerar um aqui, bem rápido, aqui é apenas uma verificação,
+
+115
+00:13:13.000 --> 00:13:21.000
+vou gerar uma entidade qualquer, converto para módulo, e aí a gente vai avaliar o ToJson,
+
+116
+00:13:21.000 --> 00:13:31.000
+porque isso aqui retorna um módulo, aí eu estou pegando o ToJson para poder fazer a avaliação com as informações,
+
+117
+00:13:31.000 --> 00:13:37.000
+é bem mais fácil para poder verificar tudo que ele tem, que ele retorna todas as propriedades.
+
+118
+00:13:37.000 --> 00:13:45.000
+Então, tenho aqui o meu mapeador, e vai faltar a gente refatorar a parte da busca,
+
+119
+00:13:45.000 --> 00:13:51.000
+que são os testes de busca que a gente precisa fazer, que precisam ser mais apurados,
+
+120
+00:13:51.000 --> 00:13:57.000
+mas olha o tamanzinho do nosso repositório, o nosso repositório diminuiu,
+
+121
+00:13:57.000 --> 00:14:03.000
+ele tem a responsabilidade de bater no banco e de garantir que a gente está persistindo,
+
+122
+00:14:03.000 --> 00:14:10.000
+mas a conversão está delegada a outra camada, aí claro que você vai ter agregados mais complexos,
+
+123
+00:14:10.000 --> 00:14:19.000
+e aí você pode melhorar isso aqui, muitas pessoas reclamam muito disso aqui ficar muito complicado,
+
+124
+00:14:19.000 --> 00:14:24.000
+e a gente pode ir organizando ou usando a própria orientação ao objeto,
+
+125
+00:14:24.000 --> 00:14:28.000
+mas isso aqui ficando complicado também não tem muito problema,
+
+126
+00:14:28.000 --> 00:14:36.000
+porque é uma camada, o repositório é um só, aquela entidade, a gente não vai criar mais de um.
+
+127
+00:14:36.000 --> 00:14:41.000
+Então, organize muito bem aqui os métodos, talvez nem método estático fosse bom,
+
+128
+00:14:41.000 --> 00:14:46.000
+aí se você tiver que separar algumas coisas, mas enfim, tire isso do seu repositório.
+
+129
+00:14:46.000 --> 00:14:50.000
+Então pessoal, vamos continuar essa saga, é isso aí, e até a próxima.
+

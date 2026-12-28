@@ -1,0 +1,39 @@
+---
+tipo: aula
+curso: "Full Cycle 3.0"
+disciplina: "Microsserviço: Assinaturas com PHP (Back-end)"
+modulo: "Camada de Aplicação do Plano"
+aula: 2
+titulo: "TDD criar o caso de uso e teste de recuperar plano"
+duracao: "09:48"
+status: transcrita
+conteudo_id: 12786
+video_id: "56699b75-da1c-46c5-8087-62c73b379faf"
+temas: []
+---
+
+# TDD criar o caso de uso e teste de recuperar plano
+
+[Full Cycle 3.0](../../00-full-cycle-3.md) › [Microsserviço: Assinaturas com PHP (Back-end)](../f340-microsservico-assinaturas-com-php-back-end.md) › [Camada de Aplicação do Plano](f340-m07-camada-de-aplicacao-do-plano.md)
+
+← [Boas vindas a camada de aplicação use cases](../m07-camada-de-aplicacao-do-plano/f340-m07-a01-boas-vindas-a-camada-de-aplicacao-use-cases.md) · [Definindo a estrutura do use case com TDD](../m07-camada-de-aplicacao-do-plano/f340-m07-a03-definindo-a-estrutura-do-use-case-com-tdd.md) →
+
+## Transcrição
+
+**[00:00]** Então agora vamos na prática começar a implementar nosso User Case, nossa camada de Application justamente para ver como que a gente vai lidar com o nosso domínio. Primeiro ponto aqui super importante. Então vou começar pelo teste e nesse ponto eu vou justamente definindo passo a passo apoiando aqui bem nos princípios do TDD, fazendo bem BAPE Steps nossos princípios aqui, nossos passos, justamente para definir a estrutura do nosso User Case, da nossa Application. Dentro de Unit, a gente vai fazer um teste de Unit dentro do nosso modelo de plan, aqui dentro de plan eu vou criar um novo diretório chamado de Application, então já vou definir a estrutura vai ser nesse padrão, aí dentro de Application a gente vai definir aqui o nosso User Case, dentro de User Case eu vou começar pelo mais fácil, que é o mais fácil a gente testar, que é justamente o GetPlan, vou chamar esse User Case como nome, UseCaseUnitTestUnit, só para saber que é um teste Unit, beleza?
+
+**[01:06]** Então eu já tenho esse carinha aqui e agora a gente pode começar a nossa brincadeira. Então eu vou dar um Use nesse User Case que ainda nem existe, já para dar erro, vai para dar erro mesmo, então ele vai ficar dentro de Core, dentro de Core, dentro de Core, a gente vai ter o nosso Application, aliás, Plan, como ele é de Plan, Application, certo? E aqui a gente tem o nosso Use Case, ou UseCase, tanto faz o nome aqui. Beleza, acho que vai dar erro obviamente porque essa class não existe, vou dar um Use nessa class que não existe, se eu rodar aqui já vai dar um erro, tem erro mesmo, então vamos criar essa class, também, BabySteps, então o Core dela vai ficar dentro de Core, dentro de Plano, dentro de Plano eu vou criar aqui o nosso Application, dentro de Application eu vou criar o nosso Use Case, dentro de Use Case a gente vai criar o nosso, opa, falta definir o nome da class ali, que é justamente o Get, que é o mesmo que a gente colocou no começo, Plan, Use Case, se eu coloquei esse Use Case como sufixo, não necessariamente, porque ele já está dentro do diretório Use Case, mas eu vou deixar assim para ficar mais declarativo, você pensa que a gente pode ter milhares de arquivos aqui?
+
+**[02:29]** Fica mais fácil só de ter o nome do arquivo no sufixo para saber o que ele representa, aí o Namespace, eu já copio aqui, vou copiar o nome da class, como importa que vai ser o Get, Plan, Use Case, eu copio este Namespace, Namespace, a class é este nome aqui, se eu rodar este aqui eu já espero que não tenha falha, se eu rodar aqui, eu espero que não tenha falha, aí a gente corrige, beleza, poderia ter feito a falha antes, forçado o TDD aqui, poderia sim, mas erra algum, beleza, então vamos para o nosso primeiro teste, teste, eu vou falar aqui, Show, Return, Plan, e agora eu vou definir o que tem que ter, então eu vou criar aqui o nosso Use Case, recebe New, Get, Plan, Use Case, se eu rodar aqui, continua passando, se eu testar isso que eu estou testando, não orienta os objetos, então faz sentido, agora aqui, eu já vou forçar, aqui precisa ter um repositório, interface repositório, repositório, eu vou definir o nome do parâmetro, e este repositório precisa ser do tipo do nosso, por enquanto eu vou passá-lo aqui, da nossa interface,
+
+**[04:12]** qual a interface? a interface que a gente tirou, deixa eu importar aqui, a nossa plan, repositório, interface, precisa ser desse tipo aqui, como que eu consigo fazer esse tipo? eu poderia criar uma class aqui, por enquanto, uma class anônima, class, implements, o PHP me permite fazer isso, este cara aqui, uma vez que eu implementei ele, eu tenho que ter todos os métodos que tem neste nosso, implementar todos esses métodos, fazendo erro, ah tá, veja que aqui, vai errar também, bom que a gente já corrigiu, agora a plan está dentro de Entities, como a gente não tinha dado um teste, ia passar, ia sair e pegar esse erro depois, beleza, uma vez que fiz isso, implementa aqui os métodos que tem que ter, aqui está dando só porque, mas aquela já é Anonymous, aquela implementa, e aqui a gente implementa todos os métodos, lembrar que eu estou implementando aqui, criando o stub, na verdade, por enquanto eu vou dar um true, exception, vai dizer que não foi implementado, bom, e aqui agora eu posso simplesmente passar esse Anonymous, em caso,
+
+**[06:13]** new Anonymous, beleza, deixa eu importar o meu plan, vídeo, eu trouxe o que faltou, o new exception, beleza, falta importar esse pagina interface, lembrando que isso aqui é um paliativo temporário, a gente só está criando aqui um stub, implementa só para definir o que tem que ter na estrutura dessa classe, basicamente, se eu vou aqui agora, lá vai dar um erro, porque eu estou tentando passar um repositório que esse parâmetro não existe, a ideia é realmente que dê um erro, deixa eu voltar aqui, veja que já falhou, porque o nosso use case não tem esse parâmetro repositório, então vamos criar ele, public function, aqui no construtor, conforme o nosso teste definiu, no nosso construtor, precisa ter um parâmetro do tipo plan repositório interface, com nome de repositório, beleza, veja que agora ele já atende a estrutura que a gente definiu no teste, então se eu rodo aqui, agora já tem que passar, não quer dizer que está funcionando como tem que funcionar, mas já está passando, opa, não passou, catch plan use case not found, vamos ver porque, as vezes o nome aqui está errado, catch plan
+
+**[07:55]** use case, catch plan use case, deixa eu ver se a estrutura está certinho, for application use case, catch plan use case, beleza, o nome aqui da classe está certinho, use case, for plan application use case, ok, vou abrir aqui, está abrindo certinho, ok, vamos ver aqui de novo, essa classe não foi encontrada, talvez ali tenha um nome do arquivo errado, tem que passar para a estrutura, então dandcore, plan, application, use case, catch plan use case, veja se o nome do arquivo ficou certinho também, o namespace, catch plan, application use case, aqui para ver se os nomes estão certinhos, ali está um aplicativo com três p's, achei o erro, corrigi, vou rodar aqui de novo, vamos ver, olha só, já passou, só deu um warning aqui porque a gente não fez nenhuma acertação, mas a gente definiu como o nosso use case tem que ser, ou seja, o que ele tem que ter de estrutura, por enquanto, simplesmente a gente falou que ele tem que ter, ele tem que implementar, ele tem que ter no seu construtor um repostor do tipo repostor interface, maravilha, depois a gente
+
+**[09:39]** refatora esse teste aqui e a gente vai começar a criar as novas funcionalidades, bem passo a passo, para explorar bem aqui os conceitos de TDD, isso aí e bora continuar.
+
+---
+
+← [Boas vindas a camada de aplicação use cases](../m07-camada-de-aplicacao-do-plano/f340-m07-a01-boas-vindas-a-camada-de-aplicacao-use-cases.md) · [Definindo a estrutura do use case com TDD](../m07-camada-de-aplicacao-do-plano/f340-m07-a03-definindo-a-estrutura-do-use-case-com-tdd.md) →

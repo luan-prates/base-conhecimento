@@ -1,0 +1,1034 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.300
+Salve das belezas, continuamos a nossa saga aqui no nosso CodeFlix,
+
+2
+00:00:03.440 --> 00:00:04.600
+nosso time do catálogo.
+
+3
+00:00:04.740 --> 00:00:08.500
+Agora, vamos falar sobre como que a gente vai executar
+
+4
+00:00:08.640 --> 00:00:10.900
+a nossa aplicação e se é um problema,
+
+5
+00:00:11.040 --> 00:00:15.000
+porque, no momento ali, quando a gente executa o startdev
+
+6
+00:00:15.140 --> 00:00:17.900
+ou fosse executar o startprod,
+
+7
+00:00:18.040 --> 00:00:23.400
+ele iria levantar o HTTP e os consumidores do WebTMQ.
+
+8
+00:00:23.540 --> 00:00:26.300
+Então, ficaria tudo dentro do mesmo processo do Node.
+
+9
+00:00:26.840 --> 00:00:32.200
+Então, isso aí pode ser que eu tenha algum tipo de aplicação
+
+10
+00:00:32.340 --> 00:00:35.040
+que eu queira rodar desse jeito, eu não vou nem julgar, sim,
+
+11
+00:00:35.160 --> 00:00:39.800
+eu posso ter algum contexto que eu queira rodar dessa forma,
+
+12
+00:00:39.940 --> 00:00:43.440
+mas isso não é comum.
+
+13
+00:00:43.560 --> 00:00:47.100
+A gente vai sempre querer separar a execução dos contextos,
+
+14
+00:00:47.240 --> 00:00:50.300
+ou seja, eu vou rodar HTTP num processo,
+
+15
+00:00:50.440 --> 00:00:52.700
+vou rodar consumidor no outro.
+
+16
+00:00:52.840 --> 00:00:55.900
+Então, a gente precisa separar essas execuções.
+
+17
+00:00:57.260 --> 00:00:58.500
+Imagina lá em produção,
+
+18
+00:00:58.640 --> 00:01:01.900
+quando eu quiser rodar o meu HTTP e quiser escalar,
+
+19
+00:01:02.040 --> 00:01:03.700
+vou escalar somente ele.
+
+20
+00:01:03.840 --> 00:01:09.340
+Se eu criar réplicas do meu container estando dessa forma aqui,
+
+21
+00:01:09.460 --> 00:01:12.540
+eu estou replicando tanto o HTTP
+
+22
+00:01:12.660 --> 00:01:14.640
+quanto os consumidores do WebTMQ.
+
+23
+00:01:14.760 --> 00:01:16.200
+Então, vamos lá, pessoal.
+
+24
+00:01:17.600 --> 00:01:18.600
+Para ficar bem claro,
+
+25
+00:01:18.740 --> 00:01:22.200
+toda vez que a gente faz o next factory create,
+
+26
+00:01:22.340 --> 00:01:24.660
+ele está muito focado com o HTTP.
+
+27
+00:01:24.760 --> 00:01:28.200
+Ele vai acabar levantando o servidor na porta 3.000
+
+28
+00:01:28.320 --> 00:01:33.820
+e com o comportamento habitual, ele vai levantar os consumidores também.
+
+29
+00:01:33.960 --> 00:01:35.800
+Então, a gente tem que fazer uma separação.
+
+30
+00:01:35.920 --> 00:01:39.600
+E para começar a fazer essa separação,
+
+31
+00:01:39.720 --> 00:01:41.600
+ela começa aqui.
+
+32
+00:01:42.400 --> 00:01:48.600
+Nós temos uma configuração que é esse header handlers.
+
+33
+00:01:49.520 --> 00:01:51.400
+Se eu passo ele como falso,
+
+34
+00:01:52.400 --> 00:01:56.900
+vamos parar aqui e rodar o start dev.
+
+35
+00:01:57.740 --> 00:02:02.340
+A gente vai ver que não tem mais aquela mensagem do WebTMQ mod.
+
+36
+00:02:02.460 --> 00:02:04.540
+Encontrei determinados handlers.
+
+37
+00:02:04.660 --> 00:02:06.740
+Agora, se eu coloco ela como true,
+
+38
+00:02:09.540 --> 00:02:14.940
+ele identificou o fake consumer e videos consumers.
+
+39
+00:02:16.660 --> 00:02:19.800
+E claro que a gente vai trabalhar aqui com variável de ambiente.
+
+40
+00:02:19.860 --> 00:02:23.060
+E com variável de ambiente, o nosso objetivo é justamente esse.
+
+41
+00:02:23.540 --> 00:02:25.260
+Então, vamos fazer o seguinte aqui.
+
+42
+00:02:25.740 --> 00:02:28.460
+Aqui eu vou ter um config service.
+
+43
+00:02:30.000 --> 00:02:31.740
+Config service.
+
+44
+00:02:32.700 --> 00:02:40.000
+Vou chamar de WebTMQ header handlers.
+
+45
+00:02:42.340 --> 00:02:47.460
+Então, eu vou ter que chegar lá no meu config mod.
+
+46
+00:02:48.460 --> 00:02:51.600
+Tem a parte lá do WebTMQ aqui.
+
+47
+00:02:53.200 --> 00:02:54.920
+Então, isso aqui vai ser um boolean.
+
+48
+00:02:56.560 --> 00:02:59.400
+Aí vamos colocar essa variávelzinha aqui,
+
+49
+00:02:59.520 --> 00:03:01.400
+que vai ser um boolean e é required.
+
+50
+00:03:01.520 --> 00:03:04.520
+Então, agora eu tenho uma nova variável que é obrigatória.
+
+51
+00:03:05.400 --> 00:03:08.520
+Está vendo o que foi bom a gente ter feito toda essa organização?
+
+52
+00:03:08.660 --> 00:03:12.800
+Sem essa organização aqui, ficaria literalmente o caos.
+
+53
+00:03:13.800 --> 00:03:20.940
+Vamos colocar esse cara.
+
+54
+00:03:21.060 --> 00:03:22.740
+Quando a gente está querendo rodar em desenvolvimento,
+
+55
+00:03:22.860 --> 00:03:25.140
+a princípio eu vou colocar como true.
+
+56
+00:03:28.100 --> 00:03:30.140
+Quando estiver rodando os testes E2,
+
+57
+00:03:30.260 --> 00:03:32.540
+os testes eu vou sempre colocar false.
+
+58
+00:03:34.540 --> 00:03:37.140
+Então, aqui vai ser false.
+
+59
+00:03:39.600 --> 00:03:41.200
+Aqui vai ser true.
+
+60
+00:03:43.800 --> 00:03:47.260
+E nos testes, sempre false.
+
+61
+00:03:47.400 --> 00:03:50.740
+Aqui também, sempre false.
+
+62
+00:03:50.860 --> 00:03:53.860
+E aí eu tenho que tomar cuidado com o último teste que eu fiz,
+
+63
+00:03:54.000 --> 00:03:57.340
+que envolve criação de consumidor utilizando o Nest,
+
+64
+00:03:57.460 --> 00:04:10.460
+porque ele não vai identificar aqui os consumidores.
+
+65
+00:04:10.760 --> 00:04:15.600
+Aí eu teria uma opção, se eu quisesse...
+
+66
+00:04:15.720 --> 00:04:17.200
+Teria várias formas de trabalhar.
+
+67
+00:04:17.320 --> 00:04:24.200
+Eu poderia colocar aqui uma opção.
+
+68
+00:04:28.360 --> 00:04:32.600
+Enable consumers, por exemplo, seria...
+
+69
+00:04:35.000 --> 00:04:37.200
+Poderia até colocar um tipo aqui.
+
+70
+00:04:37.940 --> 00:04:48.940
+Type, ReactMqModuleOptions.
+
+71
+00:04:49.060 --> 00:04:57.540
+Eu vou ter o enableConsumers, que é um boolean.
+
+72
+00:04:57.660 --> 00:05:03.340
+Então, eu posso colocar esse tipo aqui nessa variável.
+
+73
+00:05:04.340 --> 00:05:12.340
+E a princípio, ele seria como false.
+
+74
+00:05:12.480 --> 00:05:17.480
+Ou eu não precisaria passar nada.
+
+75
+00:05:20.400 --> 00:05:27.400
+Poderia ser, pelo menos, um vazio aqui.
+
+76
+00:05:28.400 --> 00:05:34.400
+Ou eu poderia chamar isso aqui também de options.
+
+77
+00:05:34.540 --> 00:05:36.540
+Ele não é.
+
+78
+00:05:41.460 --> 00:05:44.460
+Se eu colocar essa variável aqui como não obrigatório,
+
+79
+00:05:44.600 --> 00:05:46.140
+ele vai falar só que eu não usei isso aqui.
+
+80
+00:05:46.260 --> 00:05:48.140
+Aí eu posso fazer o seguinte,
+
+81
+00:05:48.260 --> 00:05:56.260
+eu posso ver se eu tenho um options, enableConsumers,
+
+82
+00:05:56.360 --> 00:05:58.400
+ou o valor da minha variável.
+
+83
+00:05:58.520 --> 00:06:06.060
+Então, aqui iria sempre preceder sobre o valor do config service.
+
+84
+00:06:06.200 --> 00:06:08.120
+Eu posso passar diretamente ali.
+
+85
+00:06:08.260 --> 00:06:13.060
+Então, isso aqui acaba permitindo que eu possa chegar
+
+86
+00:06:13.200 --> 00:06:14.860
+na configuração aqui e falar assim,
+
+87
+00:06:15.000 --> 00:06:18.000
+opa, eu quero habilitar aí os consumidores.
+
+88
+00:06:21.060 --> 00:06:24.660
+Beleza, vamos só rodar os testes para ver se não quebrou.
+
+89
+00:06:24.720 --> 00:06:26.720
+Isso é muito importante.
+
+90
+00:06:29.400 --> 00:06:31.820
+Ele rodando todos os outros testes aí.
+
+91
+00:06:31.960 --> 00:06:33.320
+Pronto, os testes passaram.
+
+92
+00:06:33.460 --> 00:06:41.460
+Temos que ele identificou ali que está correlacionado e está ok.
+
+93
+00:06:41.600 --> 00:06:46.060
+Eu quero aproveitar também para falar sobre essa questão das opções.
+
+94
+00:06:46.200 --> 00:06:49.060
+A gente pode passar as opções desse jeito, que são bem simples.
+
+95
+00:06:49.200 --> 00:06:54.160
+Se você determina um type, esse aqui é um objeto.
+
+96
+00:06:54.220 --> 00:06:56.060
+E eu estou colocando dessa forma justamente
+
+97
+00:06:56.200 --> 00:06:57.460
+para não quebrar o comportamento,
+
+98
+00:06:57.600 --> 00:07:01.520
+que eu posso passar o forro root vazio, vai ser um objeto vazio aqui.
+
+99
+00:07:01.660 --> 00:07:05.820
+E aí eu tenho a segurança de tentar pegar alguma coisa desse objeto,
+
+100
+00:07:05.960 --> 00:07:09.100
+mesmo que seja um defined, eu consigo fazer a captura.
+
+101
+00:07:09.220 --> 00:07:14.020
+Mas a gente tem uma maneira mais formal de trabalhar com essas opções.
+
+102
+00:07:14.160 --> 00:07:17.660
+Essas opções acabam ficando no container de serviços também.
+
+103
+00:07:17.800 --> 00:07:21.160
+Então, dê uma olhadinha na documentação sobre isso.
+
+104
+00:07:21.300 --> 00:07:24.000
+Só estou alertando que aqui a gente está trabalhando
+
+105
+00:07:24.000 --> 00:07:29.440
+com a maneira mais direta.
+
+106
+00:07:29.560 --> 00:07:33.060
+Então, ao fazer isso aqui,
+
+107
+00:07:33.200 --> 00:07:35.160
+os nossos testes passaram também indicativo
+
+108
+00:07:35.300 --> 00:07:38.540
+que as variáveis de ambiente estão ok.
+
+109
+00:07:38.660 --> 00:07:43.160
+Agora, nós vamos fazer o seguinte.
+
+110
+00:07:43.300 --> 00:07:45.960
+Nós podemos ter várias maneiras de executar essa aplicação,
+
+111
+00:07:46.100 --> 00:07:48.200
+vários tipos de contextos.
+
+112
+00:07:48.340 --> 00:07:51.240
+Então, eu vou acabar criando aqui uma pastinha cmd,
+
+113
+00:07:51.440 --> 00:07:55.400
+que vão ser os commands que eu vou executar.
+
+114
+00:07:55.540 --> 00:07:58.800
+Então, eu tenho aqui um Revit MQ.
+
+115
+00:07:58.940 --> 00:08:03.780
+Eu vou iniciar essa aplicação como um Revit MQ.
+
+116
+00:08:03.900 --> 00:08:05.900
+E aí nós vamos trabalhar com um conceito do Nest
+
+117
+00:08:06.040 --> 00:08:09.840
+chamado de Standalone, do modo que vai...
+
+118
+00:08:13.140 --> 00:08:15.400
+Ele inicia qualquer tipo de contextos.
+
+119
+00:08:15.540 --> 00:08:18.300
+Se eu quero executar o Nest para poder rodar um resultado
+
+120
+00:08:18.440 --> 00:08:21.080
+e retornar alguma coisa na tela.
+
+121
+00:08:21.940 --> 00:08:26.120
+Então, ao invés de usar aqui esse create,
+
+122
+00:08:26.240 --> 00:08:28.640
+sozinho a gente cria um...
+
+123
+00:08:28.780 --> 00:08:31.580
+Chama um createApplicationContext.
+
+124
+00:08:31.720 --> 00:08:33.640
+Então, você passa um módulo,
+
+125
+00:08:33.780 --> 00:08:37.880
+e aí o Standalone não vai iniciar o HTTP,
+
+126
+00:08:38.020 --> 00:08:39.940
+ele só vai pegar o módulo ali
+
+127
+00:08:40.080 --> 00:08:45.320
+e você tem o app à disposição para poder fazer o que você quiser.
+
+128
+00:08:45.440 --> 00:08:48.140
+Então, nesse nosso caso,
+
+129
+00:08:48.280 --> 00:08:51.700
+eu só precisaria fazer aqui no final um init
+
+130
+00:08:51.840 --> 00:08:55.000
+para que ele rode os consumidores para mim.
+
+131
+00:08:59.440 --> 00:09:04.740
+Então, aqui o appMódulo e o apply, eu tenho que reimportá-los.
+
+132
+00:09:10.300 --> 00:09:11.680
+E aqui...
+
+133
+00:09:12.340 --> 00:09:16.940
+Do apply, a gente está usando o global pipes.
+
+134
+00:09:18.720 --> 00:09:22.420
+Na verdade, nenhum desses caras aqui a gente precisa.
+
+135
+00:09:22.540 --> 00:09:26.280
+Então, eu não preciso do global config, não.
+
+136
+00:09:28.620 --> 00:09:31.680
+Mas se eu precisasse fazer alguma configuração ali,
+
+137
+00:09:31.820 --> 00:09:34.820
+eu teria que chegar aqui no apply...
+
+138
+00:09:35.080 --> 00:09:36.880
+Aqui no apply...
+
+139
+00:09:39.560 --> 00:09:41.980
+config e mudar o tipo da minha aplicação,
+
+140
+00:09:42.120 --> 00:09:44.680
+porque ele retorna aqui esse...
+
+141
+00:09:46.880 --> 00:09:49.580
+nextApplicationContext,
+
+142
+00:09:49.720 --> 00:09:52.760
+que é diferente do que a gente está usando lá.
+
+143
+00:09:59.020 --> 00:10:01.020
+Aí eu teria que só mudar o tipo.
+
+144
+00:10:01.880 --> 00:10:05.960
+Mas a questão aqui é que eu consigo agora iniciar
+
+145
+00:10:07.080 --> 00:10:09.760
+os meus consumidores de forma separada.
+
+146
+00:10:11.460 --> 00:10:14.020
+E para poder facilitar essa execução,
+
+147
+00:10:14.860 --> 00:10:17.720
+o que a gente poderia fazer aqui?
+
+148
+00:10:20.160 --> 00:10:23.220
+Eu vou chegar no meu package.json.
+
+149
+00:10:24.760 --> 00:10:28.420
+Antes, vamos executar direto para ver como que isso funciona.
+
+150
+00:10:28.520 --> 00:10:29.760
+Ficaria assim.
+
+151
+00:10:29.880 --> 00:10:32.680
+Eu faço o npm run start dev,
+
+152
+00:10:32.820 --> 00:10:37.920
+menos, menos, para passar a opção para o executável do nest.
+
+153
+00:10:38.060 --> 00:10:40.280
+Vai ser o entry file, vai ser o command,
+
+154
+00:10:40.420 --> 00:10:43.860
+barra, wraptmq.
+
+155
+00:10:43.980 --> 00:10:45.820
+Não precisa passar nada no final.
+
+156
+00:10:47.680 --> 00:10:48.720
+Olha só.
+
+157
+00:10:49.960 --> 00:10:52.360
+Ele executou ali os handlers,
+
+158
+00:10:53.580 --> 00:10:56.580
+porque o nosso env está com...
+
+159
+00:10:57.580 --> 00:10:58.840
+igual a true.
+
+160
+00:10:58.980 --> 00:11:00.440
+Então, em produção agora fica fácil,
+
+161
+00:11:00.580 --> 00:11:04.040
+porque quando você vai pegar o container ali
+
+162
+00:11:04.180 --> 00:11:09.020
+e rodar somente os consumidores,
+
+163
+00:11:09.140 --> 00:11:12.020
+essa variável de ambiente vai ser true.
+
+164
+00:11:13.920 --> 00:11:17.380
+E aí você passa exatamente esse comando aqui.
+
+165
+00:11:18.580 --> 00:11:20.320
+A gente vai determinar ali o de produção,
+
+166
+00:11:20.440 --> 00:11:22.080
+mas a gente vai criar o de produção.
+
+167
+00:11:23.140 --> 00:11:24.520
+Vai passar o comando diferente.
+
+168
+00:11:24.520 --> 00:11:28.760
+O container, a imagem da aplicação, vai ser a mesma coisa.
+
+169
+00:11:29.780 --> 00:11:32.960
+Então, a gente pode colocar aqui no package.json.
+
+170
+00:11:39.620 --> 00:11:45.160
+Vou colocar wraptmq, dois pontos.
+
+171
+00:11:46.120 --> 00:11:47.360
+Consumers.
+
+172
+00:11:48.720 --> 00:11:53.020
+Dev, né? Seria interessante colocar aqui no final.
+
+173
+00:11:54.580 --> 00:11:59.360
+Então, vai ser o npm start dev,
+
+174
+00:11:59.480 --> 00:12:03.280
+menos, menos, menos, menos, entry file,
+
+175
+00:12:04.960 --> 00:12:08.760
+cmd, wraptmq.
+
+176
+00:12:13.420 --> 00:12:18.760
+Então, aqui agora fica fácil.
+
+177
+00:12:19.580 --> 00:12:22.860
+wraptmq, dois pontos, consumers, dev.
+
+178
+00:12:25.380 --> 00:12:27.480
+Aí, show de bola.
+
+179
+00:12:27.980 --> 00:12:31.780
+Então, use bastante esse modo standalone aqui,
+
+180
+00:12:31.920 --> 00:12:33.160
+esse modo autônomo,
+
+181
+00:12:35.380 --> 00:12:38.280
+para você poder executar coisas que não são HTTP.
+
+182
+00:12:38.920 --> 00:12:41.460
+Agora, se você tem outros tipos de execução,
+
+183
+00:12:41.580 --> 00:12:44.060
+como você criar um consumidor com K,
+
+184
+00:12:44.180 --> 00:12:47.280
+fica alguma coisa ali da parte de microservices do Nest,
+
+185
+00:12:47.420 --> 00:12:50.720
+aí você pode usar aqui o create microservices.
+
+186
+00:12:50.960 --> 00:12:53.920
+Você é obrigado a usar esse cara
+
+187
+00:12:54.060 --> 00:12:57.480
+se você está usando as estruturas que estão aqui.
+
+188
+00:12:57.620 --> 00:13:01.720
+Deixa eu até mostrar isso aqui,
+
+189
+00:13:02.960 --> 00:13:04.460
+o NestJS.
+
+190
+00:13:07.580 --> 00:13:08.880
+E a gente tem essa distinção.
+
+191
+00:13:09.020 --> 00:13:10.860
+O que está aqui em microservices,
+
+192
+00:13:11.180 --> 00:13:14.720
+parte de gRPC, Nats, MQTT,
+
+193
+00:13:15.060 --> 00:13:17.320
+você sempre vai usar o create microservices,
+
+194
+00:13:17.320 --> 00:13:22.760
+mas o modo standalone, ele cria ali o projeto para você,
+
+195
+00:13:23.580 --> 00:13:26.280
+te dá no app e você faz o que você quiser.
+
+196
+00:13:26.660 --> 00:13:28.420
+Nosso caso aqui é só fazer o init.
+
+197
+00:13:29.180 --> 00:13:32.860
+Em outros casos, você vai pegar o seu projeto
+
+198
+00:13:32.980 --> 00:13:33.980
+com um get alguma coisa,
+
+199
+00:13:34.120 --> 00:13:38.060
+pegou um serviço e passou aqui alguma execução
+
+200
+00:13:38.180 --> 00:13:39.420
+ou até os argumentos,
+
+201
+00:13:39.820 --> 00:13:43.120
+passa com os argumentos também que foi passado ali no comando,
+
+202
+00:13:43.660 --> 00:13:46.060
+para você poder executar essa aplicação
+
+203
+00:13:46.060 --> 00:13:47.160
+ou fazer o que você quiser.
+
+204
+00:13:47.300 --> 00:13:51.000
+Você consegue ficar rodando um processo eternamente
+
+205
+00:13:51.120 --> 00:13:52.560
+com esse camaradinha,
+
+206
+00:13:52.700 --> 00:13:56.000
+desde que você tenha alguma coisa aqui dentro do módulo
+
+207
+00:13:56.120 --> 00:13:58.220
+que mantenha o processo de pé
+
+208
+00:13:58.660 --> 00:14:00.720
+ou alguma coisa que você faça aqui no Bootstrap
+
+209
+00:14:00.860 --> 00:14:03.520
+que vai ficar rodando o processo eternamente,
+
+210
+00:14:03.660 --> 00:14:04.920
+conforme você desejar.
+
+211
+00:14:06.000 --> 00:14:08.460
+Nós podemos colocar aqui também um comando,
+
+212
+00:14:09.060 --> 00:14:10.260
+que é o prod.
+
+213
+00:14:11.120 --> 00:14:13.260
+Aqui, a gente só passa,
+
+214
+00:14:13.360 --> 00:14:19.800
+porque nós temos o prod aqui, que é o main dist,
+
+215
+00:14:20.420 --> 00:14:21.860
+eu só mudo aqui para prod
+
+216
+00:14:24.600 --> 00:14:27.460
+e mudo aqui para prod.
+
+217
+00:14:28.360 --> 00:14:30.760
+Então, paramos aqui.
+
+218
+00:14:31.820 --> 00:14:33.660
+Ele já compilou lá na pasta dist,
+
+219
+00:14:33.800 --> 00:14:36.500
+então, já tem o comando de produção também,
+
+220
+00:14:38.120 --> 00:14:39.900
+somente para os meus consumidores.
+
+221
+00:14:40.760 --> 00:14:43.000
+Deixa eu ver se isso aqui realmente deu certo,
+
+222
+00:14:43.760 --> 00:14:44.760
+porque...
+
+223
+00:14:46.140 --> 00:14:47.560
+Deixa eu executar com o dev.
+
+224
+00:14:51.360 --> 00:14:53.800
+Eu fiz alguma coisa...
+
+225
+00:14:54.840 --> 00:14:57.660
+Na verdade, aqui não é dessa forma,
+
+226
+00:14:58.700 --> 00:15:00.100
+é o que a gente tem que fazer.
+
+227
+00:15:03.960 --> 00:15:06.460
+Node, igual lá em cima, dist,
+
+228
+00:15:06.560 --> 00:15:11.720
+dist-cmd-wraptmq.
+
+229
+00:15:15.700 --> 00:15:18.200
+Agora sim, porque se ele mostrar que aquele application
+
+230
+00:15:18.660 --> 00:15:20.120
+é iniciado com sucesso,
+
+231
+00:15:20.660 --> 00:15:22.800
+significa que o HTTP dele está rodando.
+
+232
+00:15:25.960 --> 00:15:26.800
+Então, foi de bola.
+
+233
+00:15:26.920 --> 00:15:28.200
+Agora temos os nossos...
+
+234
+00:15:28.320 --> 00:15:32.560
+Inclusive, vamos fazer aqui até um teste com o modo de produção.
+
+235
+00:15:33.260 --> 00:15:36.260
+Eu não tenho ali a minha fila que foi criada lá,
+
+236
+00:15:36.260 --> 00:15:39.720
+vamos só fazer uma publicação nela para ver se o consumidor está ok.
+
+237
+00:15:40.420 --> 00:15:43.420
+Eu posso chegar aqui e fazer a publicação de qualquer coisa.
+
+238
+00:15:45.560 --> 00:15:46.900
+Quis olhar a publicação.
+
+239
+00:15:48.720 --> 00:15:50.460
+O problema é que eu não tenho nada aqui.
+
+240
+00:15:53.000 --> 00:15:54.460
+Eu tirei os logs também.
+
+241
+00:15:55.200 --> 00:15:56.600
+Vamos...
+
+242
+00:15:58.500 --> 00:16:00.000
+Fazer aqui o seguinte.
+
+243
+00:16:03.000 --> 00:16:05.100
+Pelo menos no videos-consumer.
+
+244
+00:16:07.120 --> 00:16:08.600
+Videos.consumer.
+
+245
+00:16:10.900 --> 00:16:12.700
+A gente coloca um console.log aqui.
+
+246
+00:16:19.000 --> 00:16:22.000
+Se eu rodar o dev uma vez, ele vai compilar.
+
+247
+00:16:23.820 --> 00:16:25.520
+E o prod, ele só vai subir.
+
+248
+00:16:32.200 --> 00:16:34.600
+Chegou ali no nosso consumidor, então pronto, pessoal.
+
+249
+00:16:34.660 --> 00:16:36.600
+Fechamos aqui o nosso Reptium Kill.
+
+250
+00:16:37.260 --> 00:16:39.000
+Foi uma saga e tanto.
+
+251
+00:16:39.640 --> 00:16:44.340
+Tenho certeza que muitas pessoas estavam interessadas nessa parte.
+
+252
+00:16:44.460 --> 00:16:46.160
+Inclusive, dá até para você poder,
+
+253
+00:16:46.300 --> 00:16:48.860
+se você estiver interessado e ver de forma antecipada,
+
+254
+00:16:49.000 --> 00:16:50.260
+dá para ver só o Reptium Kill.
+
+255
+00:16:50.640 --> 00:16:54.660
+Já explodia sua mente com o que é possível fazer com o NestJS.
+
+256
+00:16:55.640 --> 00:16:57.500
+Mas vamos seguindo aqui a nossa saga,
+
+257
+00:16:57.640 --> 00:17:00.560
+que a gente tem ainda algumas coisas para poder finalizar o curso.
+
+258
+00:17:00.700 --> 00:17:01.740
+É isso aí, até a próxima.
+

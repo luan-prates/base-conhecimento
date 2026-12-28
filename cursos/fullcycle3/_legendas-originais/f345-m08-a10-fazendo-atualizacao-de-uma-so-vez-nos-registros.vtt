@@ -1,0 +1,470 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:01.660
+Saudades, beleza?
+
+2
+00:00:01.660 --> 00:00:04.080
+Continua a nossa saga aqui na nossa API do catálogo
+
+3
+00:00:04.080 --> 00:00:08.040
+Agora pra gente poder finalizar de vez a operação que envolve o gênero
+
+4
+00:00:08.040 --> 00:00:09.680
+A gente tá mexendo agora na categoria
+
+5
+00:00:09.680 --> 00:00:12.840
+Mas nós temos no momento ali que fazer
+
+6
+00:00:12.840 --> 00:00:15.240
+No momento que eu fizer a atualização
+
+7
+00:00:15.240 --> 00:00:19.300
+E fizer a exclusão da categoria
+
+8
+00:00:19.300 --> 00:00:23.620
+Isso tem que incidir nos subdocumentos relacionados
+
+9
+00:00:23.620 --> 00:00:29.620
+Então, nós temos aqui na parte da exclusão a chamada do update.
+
+10
+00:00:30.460 --> 00:00:36.400
+E na hora que eu faço o update, também eu chamo o update.
+
+11
+00:00:39.060 --> 00:00:41.640
+Então a mudança vai ser apenas no método update.
+
+12
+00:00:41.640 --> 00:00:46.300
+Antes, nós estávamos fazendo dessa forma,
+
+13
+00:00:47.560 --> 00:00:48.460
+usando ali o painless,
+
+14
+00:00:51.700 --> 00:00:56.240
+a gente está vendo como ele é importante, passando todas as informações pertinentes aqui através
+
+15
+00:00:56.240 --> 00:01:00.340
+dos parâmetros, que nos dá
+
+16
+00:01:00.340 --> 00:01:03.960
+mais recursos para poder trabalhar,
+
+17
+00:01:04.240 --> 00:01:08.100
+então a questão é aqui que nós vamos trabalhar
+
+18
+00:01:08.100 --> 00:01:09.580
+com o modo transacional.
+
+19
+00:01:12.720 --> 00:01:16.280
+Nós temos que fazer na mesma
+
+20
+00:01:16.280 --> 00:01:20.540
+chamada HTTP todas as mudanças necessárias.
+
+21
+00:01:21.540 --> 00:01:24.260
+Se eu fizer duas chamadas, a segunda
+
+22
+00:01:24.260 --> 00:01:27.340
+pode dar errado, então eu tenho a operação feita pela metade.
+
+23
+00:01:27.340 --> 00:01:32.100
+A gente não tem, tem banco de dados NoSQL que tem modo transacional.
+
+24
+00:01:32.580 --> 00:01:36.540
+Por exemplo, o MongoDB tem lá o modo transacional dele, dá para trabalhar.
+
+25
+00:01:37.040 --> 00:01:38.020
+O Elasticsearch não tem.
+
+26
+00:01:39.640 --> 00:01:44.580
+Então nós temos que saber isso, temos que saber a importância do modo transacional
+
+27
+00:01:44.580 --> 00:01:48.120
+e saber fazer a operação
+
+28
+00:01:48.120 --> 00:01:52.160
+ficar consistente. Então, na hora
+
+29
+00:01:52.160 --> 00:01:55.940
+que eu for fazer a atualização da categoria, eu vou atualizar tudo ao mesmo
+
+30
+00:01:55.940 --> 00:02:00.220
+tempo aqui, porque se alguma coisa der falha, aí ele não vai
+
+31
+00:02:00.220 --> 00:02:04.360
+garantir a... quer dizer, ele vai garantir
+
+32
+00:02:04.360 --> 00:02:06.320
+que as mudanças não foram feitas.
+
+33
+00:02:07.040 --> 00:02:11.220
+Então, na hora que eu for analisar o documento, eu tenho que fazer uma análise agora.
+
+34
+00:02:11.220 --> 00:02:16.360
+Vou fazer um if se os dados do documento têm categories.
+
+35
+00:02:16.520 --> 00:02:19.620
+Isso significa que vai ser um gênero ou vídeos.
+
+36
+00:02:37.060 --> 00:02:39.460
+Então, para cada categoria que eu tiver lá dentro, nós vamos encontrar a categoria em questão e fazer a atualização do nome, do executivo e do deletedAt.
+
+37
+00:02:45.640 --> 00:02:45.960
+Caso contrário, eu peguei o registro da categoria e faço a atualização como estava antes.
+
+38
+00:02:53.220 --> 00:02:54.380
+Então, mudou um pouco, mas nem tanto assim.
+
+39
+00:02:58.820 --> 00:03:07.660
+Aí, obviamente, com essa adição, seria interessante que aqui no teste Category, Elasticsearch repository, eu tivesse, deixa eu até ver se eu fiz a implementação
+
+40
+00:03:07.660 --> 00:03:11.040
+de um teste
+
+41
+00:03:11.040 --> 00:03:13.880
+de update,
+
+42
+00:03:29.780 --> 00:03:32.100
+eu tenho esse teste aqui, ó Eu vou declarar ele
+
+43
+00:03:32.100 --> 00:03:36.020
+No meu arquivo
+
+44
+00:03:36.020 --> 00:03:38.500
+Elasticsearch
+
+45
+00:03:38.500 --> 00:03:41.940
+PostalSpec, né
+
+46
+00:03:41.940 --> 00:03:43.680
+Então eu tenho aqui o update
+
+47
+00:03:43.680 --> 00:03:47.000
+E E o StorySpec, né? Então eu tenho aqui o update e
+
+48
+00:03:50.800 --> 00:03:57.700
+todo o update nested categories, aí eu faço aqui a inclusão de uma categoria e aqui
+
+49
+00:03:57.700 --> 00:04:04.120
+gero um documento com... eu poderia criar mais documentos também, né?
+
+50
+00:04:04.120 --> 00:04:08.000
+Aí aqui agora na hora de fazer a consulta,
+
+51
+00:04:08.000 --> 00:04:12.000
+ele está dando esse errinho aqui,
+
+52
+00:04:12.000 --> 00:04:16.000
+mas vamos executar o teste só para poder validar.
+
+53
+00:04:16.000 --> 00:04:20.000
+Quer dizer, eu poderia estar usando uma versão
+
+54
+00:04:20.000 --> 00:04:24.000
+distinta do Elasticsearch, é justamente
+
+55
+00:04:24.000 --> 00:04:49.080
+por causa dessa aqui. Vai ter que ter borin, né? Tá, aí aqui embaixo também
+
+56
+00:04:49.080 --> 00:04:52.920
+Vou pegar
+
+57
+00:04:52.920 --> 00:04:56.460
+Esses quatro aqui, modificar mais fácil
+
+58
+00:05:03.720 --> 00:05:04.280
+Pronto
+
+59
+00:05:04.280 --> 00:05:14.760
+Não tenho mais nenhum erro aqui, mas a ideia é justamente você criar ali o sub-documento
+
+60
+00:05:14.760 --> 00:05:17.180
+com refresh igual a true, lembre-se disso, né?
+
+61
+00:05:17.180 --> 00:05:20.620
+Aí eu vou mexer aqui na entidade, tá?
+
+62
+00:05:20.620 --> 00:05:30.900
+Eu marco ela como excluída, está marcada aqui como excluída e faço a atualização.
+
+63
+00:05:31.720 --> 00:05:37.140
+Obviamente aqui eu não tenho lá o caso de uso para poder impedir que isso aqui aconteça,
+
+64
+00:05:37.240 --> 00:05:43.040
+porque isso aqui não estaria correto, mas aí na hora que eu faço a chamada,
+
+65
+00:05:43.040 --> 00:05:47.680
+eu vou verificando as informações, se ele atualizou o registro da categoria
+
+66
+00:05:47.680 --> 00:05:51.920
+e depois eu busco ali o meu subdocumento.
+
+67
+00:05:52.060 --> 00:05:55.980
+Tem uma mudança que eu tenho que fazer aqui também na hora de passar os parâmetros,
+
+68
+00:05:56.280 --> 00:06:02.860
+porque nós estamos usando aqui no parâmetro o category ID, eu não tenho esse category ID na hora que eu faço esse toDocument,
+
+69
+00:06:03.080 --> 00:06:05.880
+eu vou ter o categoryategoryName e os
+
+70
+00:06:05.880 --> 00:06:13.300
+outros. O Id está fora desse escopo, então a gente vai fazer aqui uma mudança. Eu vou
+
+71
+00:06:13.300 --> 00:06:25.520
+passar tudo mais o CategoryId, que vem ali da entidade.
+
+72
+00:06:27.820 --> 00:06:33.200
+Vamos ver se isso aqui vai resolver o nosso problema.
+
+73
+00:06:34.320 --> 00:06:40.580
+Ele ainda não está atualizando aqui, né?
+
+74
+00:06:45.000 --> 00:06:48.600
+Passei a nova entidade
+
+75
+00:06:50.640 --> 00:06:55.360
+só verificando, eu to com refresh aqui só pra poder ver né
+
+76
+00:06:55.360 --> 00:06:59.500
+se eu não estava esquecendo mas não tinha dado erro lá atrás
+
+77
+00:06:59.500 --> 00:07:07.500
+então passei aqui o update e estou fazendo a pesquisa.
+
+78
+00:07:30.500 --> 00:07:37.180
+Esse nosso id aqui na verdade pessoal, é até bom fazer aqui, colocar um id dessa forma que somar aqui com o id acho que fica melhor assim.
+
+79
+00:07:37.180 --> 00:07:47.000
+Não que isso necessariamente vai corrigir o problema, mas isso aqui fica mais fácil. Porque a gente está preocupado exatamente com o idea
+
+80
+00:07:47.000 --> 00:07:57.000
+sendo passado, né? Ele está preservando ainda, então, peraí que tem alguma coisa de errado aqui.
+
+81
+00:07:57.000 --> 00:08:07.080
+Eu estou vendo se o source tem categories, será que eu coloquei Categories de forma correta? Sim.
+
+82
+00:08:07.320 --> 00:08:08.460
+Está aqui Categories.
+
+83
+00:08:14.460 --> 00:08:18.260
+A não ser que ele não tenha entrado nesse if aqui, né?
+
+84
+00:08:22.160 --> 00:08:29.180
+Ele vai fazer a comparação do C ID com o category que está sendo passado.
+
+85
+00:08:29.900 --> 00:08:35.160
+E na verdade o que está faltando aqui agora, não só a gente tem que pesquisar o documento,
+
+86
+00:08:35.220 --> 00:08:36.960
+mas eu tenho o sub-documento também.
+
+87
+00:08:36.960 --> 00:08:46.540
+Então eu vou ter que adicionar aqui um nested com um path para categories e aí vem o carry
+
+88
+00:08:46.540 --> 00:08:52.140
+com mat, aí eu coloco onde
+
+89
+00:08:52.140 --> 00:08:55.660
+categories.categoryid é igual a id da categoria
+
+90
+00:08:55.660 --> 00:08:59.440
+porque senão eu estou recuperando
+
+91
+00:08:59.440 --> 00:09:03.540
+o documento oficial
+
+92
+00:09:03.540 --> 00:09:05.780
+mais os relacionados
+
+93
+00:09:05.780 --> 00:09:12.780
+então agora provavelmente vai dar certo
+
+94
+00:09:15.000 --> 00:09:19.200
+e ele
+
+95
+00:09:19.200 --> 00:09:21.460
+tem que fazer outra mudança também
+
+96
+00:09:21.460 --> 00:09:24.520
+porque o must a gente está colocando um i
+
+97
+00:09:24.520 --> 00:09:25.380
+na verdade aqui
+
+98
+00:09:25.380 --> 00:09:34.520
+precisa ser o should, que ele deveria, que é o or. Aí, pronto, deu certo.
+
+99
+00:09:34.520 --> 00:09:42.240
+Se eu tenho um teste para exclusão dos relacionados
+
+100
+00:09:53.820 --> 00:09:59.580
+Não tem o teste aqui para exclusão dos relacionados, mas também é baseado aqui no teste que a gente fica como dever de casa para vocês.
+
+101
+00:09:59.580 --> 00:10:02.680
+Eu faço aqui o update do...
+
+102
+00:10:02.680 --> 00:10:08.460
+Eu posso fazer tudo de uma vez só, né, mas é, porque aí eu tenho o update comum aqui para poder avaliar,
+
+103
+00:10:09.120 --> 00:10:17.180
+e eu separei, poderia colocar no teste só também seria uma outra abordagem, mas na hora da exclusão aqui seria interessante fazer a verificação
+
+104
+00:10:17.180 --> 00:10:25.200
+se o registro lá, ele foi atualizado com isDeleted igual a true, e se o deletedAt tem uma data.
+
+105
+00:10:30.580 --> 00:10:32.820
+Seria apenas mais algo do que criar aqui o teste com tudo que a gente já viu aqui pelo curso afora.
+
+106
+00:10:32.820 --> 00:10:41.560
+Então, agora para poder fechar essa parte, vamos fazer aqui então um npm run test.
+
+107
+00:10:55.360 --> 00:10:57.960
+Na verdade eu tenho que até tomar cuidado aqui porque eu fiz a parte do core, fora o core não tem outras coisas, mas é para ele não rodar tudo.
+
+108
+00:10:57.960 --> 00:11:23.380
+Vamos colocar aqui o source barra core. Deu falha em alguns testes, aí tem o lance aqui da...
+
+109
+00:11:23.380 --> 00:11:27.000
+Eu acho que os testes que deram falha foram em relação àqueles métodos no repositório
+
+110
+00:11:27.240 --> 00:11:34.240
+em memória. Está vendo? Not implemented.
+
+111
+00:11:41.720 --> 00:11:47.580
+Vamos fazer esses ajustes na próxima aula
+
+112
+00:11:47.580 --> 00:11:48.820
+Mas aqui a gente fechou
+
+113
+00:11:48.820 --> 00:11:51.200
+Mas eu quero que esses testes estejam ok
+
+114
+00:11:51.200 --> 00:11:52.900
+Pra poder subir esse código pra você
+
+115
+00:11:52.900 --> 00:11:53.980
+Tudo atualizado
+
+116
+00:11:53.980 --> 00:11:55.800
+Então vamos seguir a nossa saga
+
+117
+00:11:55.800 --> 00:11:57.200
+É isso aí e até a próxima
+

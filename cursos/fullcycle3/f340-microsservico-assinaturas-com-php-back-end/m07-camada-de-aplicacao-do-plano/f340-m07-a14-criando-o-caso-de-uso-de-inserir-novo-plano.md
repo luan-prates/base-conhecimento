@@ -1,0 +1,37 @@
+---
+tipo: aula
+curso: "Full Cycle 3.0"
+disciplina: "Microsserviço: Assinaturas com PHP (Back-end)"
+modulo: "Camada de Aplicação do Plano"
+aula: 14
+titulo: "Criando o caso de uso de inserir novo plano"
+duracao: "09:13"
+status: transcrita
+conteudo_id: 12798
+video_id: "62b1357a-08de-46f4-8722-815bd4a6013d"
+temas: []
+---
+
+# Criando o caso de uso de inserir novo plano
+
+[Full Cycle 3.0](../../00-full-cycle-3.md) › [Microsserviço: Assinaturas com PHP (Back-end)](../f340-microsservico-assinaturas-com-php-back-end.md) › [Camada de Aplicação do Plano](f340-m07-camada-de-aplicacao-do-plano.md)
+
+← [Retornar entidades do repositório e converter em um dto](../m07-camada-de-aplicacao-do-plano/f340-m07-a13-retornar-entidades-do-repositorio-e-converter-em.md) · [Finalizando caso de uso de inserir novo plano](../m07-camada-de-aplicacao-do-plano/f340-m07-a15-finalizando-caso-de-uso-de-inserir-novo-plano.md) →
+
+## Transcrição
+
+**[00:00]** Continuando agora, o que a gente tem que fazer? Justamente o nosso próximo recurso, ou seja, o nosso próximo use case para lidar justamente com a entidade. Então, a gente abre aqui o nosso centro de domain, a gente está orquestrando o nosso domain, a gente tem aqui a nossa interface. Agora nós vamos criar esse insert. Obviamente, eu podia criar os outros, o paginate e por aí vai, mas agora a gente vai fazer esse insert. Vamos trabalhar nesse cara. Então, para o insert, eu vou criar aqui o nosso teste primeiramente, seguindo o nosso fluxo de TDD. A gente tem aqui o nosso core, application use case, aqui tem todos os nossos use cases, agora a gente vai criar um novo use case. Eu vou chamar ele de insert, create, tanto faz o nome. Então, create, plan, use case, unit, test. Beleza? E agora a gente começa a brincadeira. Estamos definindo o namespace, então use, vou utilizar algo que está dentro de core, plan, application use case, o nome de create, plan, use case. Olha só que já me ajudou a completar aqui. Muito bom. Beleza, então vamos continuar a brincadeira. Esse cara aqui não vai existir. Nosso primeiro teste aqui, teste, show, create, new, plan.
+
+**[01:37]** Maravilha. Agora que a gente faz o nosso new, vai dar um erro porque esse class não existe ainda. Então, use case, recebe new, create, plan, use case. Agora a gente tem que criar esse cara aqui. A partir do princípio que a gente vai precisar, a gente cria ele nesse namespace aqui. Dentro de core, plan, application, use case, aqui a gente cria este cara. A gente defina o namespace, exatamente como a gente passou aqui, core, plan, use case. O nome da classe é isso aqui, o mesmo nome do arquivo. Beleza, então aqui já deve parar o erro, já parou. Aqui a gente vai falar que no construtor dele precisa ter um repostor. O repostor, esse parâmetro, a gente pode estar pegando aqui, para não ter que criar um mock de novo e tudo mais. Veja que aqui a gente já tem essa definição pronta. Cadê aqui o nosso use case. Aqui a gente tem um mock do repostor. Por ora, eu vou pegar o nosso repostor dessa forma. Importar aqui o mockery e essa interface. O mockery eu acho que não precisa importar na verdade. Depois a gente faz a definição dos métodos. Beleza, então aqui já vai
+
+**[03:22]** dar um erro agora, se eu rodar isso aqui já vai dar um erro, a gente está na etapa red. Mocker com o nosso construtor. Beleza, então aqui veja que está seguindo certinho. Continuando então, aqui eu faço já um use case, execute. No execute tem alguns parâmetros, depois a gente vai passar ele, por ora quero simplesmente fazer falhar aqui, para fazer a definição da nossa classe. Enquanto sem definir retorno, sem nada, só fazer um void, já que ele não especificou enquanto nenhum retorno e é isso. Beleza, aqui no nosso mockery eu já posso fazer aqui o nosso método, vou pegar aqui para adiantar, vou copiar aqui, vai ter um método insert, beleza, a gente vai chamar uma vez, já posso usar o speed, já expliquei esse conceito antes, aí eu posso verificar o que passou de parâmetros, por enquanto eu não vou fazer essa verificação, e o retorno aqui, ele vai retornar um new plano, esse plano aqui na realidade, nesse caso eu vou ter que mocker ele, então por enquanto eu não vou usar esse retorno aqui não, depois a gente vê ele, porque o plano aqui eu vou precisar verificar exatamente o que retornou para mim, então eu só vou verificar se realmente está chamando este cara, uma vez, nosso método insert, se eu só rodar isso aqui
+
+**[05:05]** vai falhar, tem que falhar mesmo, porque não chamou o método insert, vamos ver aqui, olha só, porque não chamou o método insert, era que chamou uma vez e chamou zero, agora a gente tem aqui, defasso, desrepositor, chamou método insert, beleza, aí o método insert já tem suas particularidades, de acordo com o método insert, eu preciso passar o plano, como já tem esse ponto aqui que tem que trabalhar, beleza, então, aqui depois a gente vai verificar se passou o plano mesmo, então vamos criar aqui um plano, a gente vê se a pessoa mocker esse cara ou não, new plan, aqui no plano a gente passa o name e a description do nosso plano, pode ter esse plano aqui, beleza, e aqui então, no execute, execute é o que eu vou receber do nosso DTO de entrada, e aqui então, eu faço um plano, veja que por enquanto estou passando valores fakes, não estou passando os valores de entrada ainda, isso é bem importante, eu passo o name e a description, beleza, maravilha, então
+
+**[06:46]** só isso, só daqui já vai passar, a gente está fazendo bem a risca e os nossos princípios do DDD, beleza, isso que já fez passar, esse cara aqui, esse insert, eu vejo que retorna um plano, ou seja, ele retorna o próprio plano, eu pego o nosso response, aliás, antes de fazer essa implementação aqui, acho que você já matou o que eu tenho que retornar, então o que a gente vai fazer, eu vou fazer essa verificação aqui, aqui sim eu pego o nosso response, do use case, e eu vou verificar, faço agora um expect, a gente faz o nosso expect, e eu vou falar que esse response, por inscrição instância, to be instance of, não de plano, porque é o que ele retorna, mas, ele vai precisar retornar pra mim, que é o nosso output plan, a gente está padronizando todos os retornos, isso é algo muito importante, beleza, então isso aqui já vai falhar, porque ele não está retornando esse output ainda, já falhou, agora eu venho aqui, e esse cara vai retornar o output plan, e agora aqui a gente faz um return, output plan, from entity, onde eu passo a nossa entity, matéria de entity, retomei esse parâmetro aqui, vamos chamar essa var, muito bom, a gente roda aqui, vai continuar passando da mesma forma, opa, falhou ainda, porque ele está tentando pegar
+
+**[08:36]** o plan id, beleza, o que que pegou agora, qual que é o grande ponto, a gente não fez nosso return, esse return aqui, ele precisa retornar, o plano, ele conseguiu chamar aqui o plano método id, isso aqui deve fazer passar, assim nós esperamos, passou, maravilha, então a gente está fazendo aqui bem a risca, os nossos princípios aqui, do nosso use case, arrisca o PDD, então a gente garantiu exatamente que tem que retornar também, então é isso aí, e bora continuar.
+
+---
+
+← [Retornar entidades do repositório e converter em um dto](../m07-camada-de-aplicacao-do-plano/f340-m07-a13-retornar-entidades-do-repositorio-e-converter-em.md) · [Finalizando caso de uso de inserir novo plano](../m07-camada-de-aplicacao-do-plano/f340-m07-a15-finalizando-caso-de-uso-de-inserir-novo-plano.md) →

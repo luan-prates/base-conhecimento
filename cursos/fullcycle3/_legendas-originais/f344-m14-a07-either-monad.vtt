@@ -1,0 +1,1154 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.000
+Salve, Deus! Beleza? Continuamos essa saga aqui no nosso CodeFlix, nosso diminuindo catálogo.
+
+2
+00:00:05.000 --> 00:00:11.000
+Nós já utilizamos o Ider algumas vezes, já mostrei ele, você pegou um pouquinho da ideia, do objetivo dele,
+
+3
+00:00:11.000 --> 00:00:15.000
+mas agora vamos consolidar nessa aula o que é esse cara.
+
+4
+00:00:15.000 --> 00:00:20.000
+Então, quando a gente fala de Ider, nós estamos falando de um Monad,
+
+5
+00:00:20.000 --> 00:00:23.000
+que é um padrão de linguagem funcional, mas não tem problema nenhum,
+
+6
+00:00:23.000 --> 00:00:27.000
+a gente pode implementar na orientação objeta, a questão é o conceito.
+
+7
+00:00:27.000 --> 00:00:32.000
+Inclusive, o conceito vem lá da matemática, quantas coisas que a gente não tem em programação
+
+8
+00:00:32.000 --> 00:00:34.000
+que vem da matemática.
+
+9
+00:00:34.000 --> 00:00:40.000
+Mas imagine o Monad como uma estrutura, uma função, no final das contas,
+
+10
+00:00:40.000 --> 00:00:46.000
+que vai nos ajudar a lidar com determinados efeitos que tem na programação,
+
+11
+00:00:46.000 --> 00:00:51.000
+problemas corriqueiros que a gente lida no dia a dia.
+
+12
+00:00:52.000 --> 00:00:55.000
+Pensando em situações em que a gente tem um objeto,
+
+13
+00:00:55.000 --> 00:01:04.000
+eu não sei se uma propriedade de objeto é undefined para poder acessar as subpropriedades,
+
+14
+00:01:04.000 --> 00:01:09.000
+tem o caso ali da promessa JavaScript, quem nunca esqueceu um Await?
+
+15
+00:01:09.000 --> 00:01:15.000
+E aí você foi tentar testar ou usar aquele software, não estava funcionando,
+
+16
+00:01:15.000 --> 00:01:20.000
+estava tudo certo, tudo compilando, mas era o Await que você tinha esquecido ali.
+
+17
+00:01:20.000 --> 00:01:28.000
+Então, esses efeitos, esses probleminhas, eles podem ser resolvidos com o Monad,
+
+18
+00:01:28.000 --> 00:01:30.000
+vai ser uma estrutura para poder nos ajudar com isso,
+
+19
+00:01:30.000 --> 00:01:33.000
+mas é algo muito comum de linguagens funcionais.
+
+20
+00:01:33.000 --> 00:01:40.000
+Aqui nessa página do Wikipedia, você pode pegar vários exemplos com o Haskell,
+
+21
+00:01:40.000 --> 00:01:48.000
+inclusive tem um chamado de Maybe, que nos ajudaria com promessas JavaScript.
+
+22
+00:01:49.000 --> 00:01:53.000
+Toda vez que eu vou lidar com a promessa, agora eu não vou lidar mais com a promessa,
+
+23
+00:01:53.000 --> 00:01:58.000
+nós vamos ter o Maybe, então isso vai te ajudar a nunca mais esquecer o Await.
+
+24
+00:01:58.000 --> 00:02:02.000
+Mas a gente não vai implementar isso aqui, mas poderia ser implementado,
+
+25
+00:02:02.000 --> 00:02:07.000
+a gente tem também uma infinidade de Libs para tudo que é linguagem de programação,
+
+26
+00:02:07.000 --> 00:02:13.000
+para JavaScript tem um monte, que já trabalha com as tipagens do TypeScript e tudo mais.
+
+27
+00:02:13.000 --> 00:02:21.000
+Então, vamos dar uma olhadinha aqui no Ider, como que ele nos ajuda a lidar com efeitos,
+
+28
+00:02:21.000 --> 00:02:25.000
+e o caso do Search Parameters de Cast Member é um bom caso de uso
+
+29
+00:02:25.000 --> 00:02:29.000
+para a gente poder ver como que se facilita as coisas.
+
+30
+00:02:32.000 --> 00:02:40.000
+Nós temos aqui nesse Search Parameters, que eu tenho lá todos os parâmetros Page,
+
+31
+00:02:41.000 --> 00:02:49.000
+mas o filtro meu vai ser o nome, que não é obrigatório, e o type que não é obrigatório,
+
+32
+00:02:49.000 --> 00:02:55.000
+mas o tipo que eu já quero lidar com o type é o objeto de valor.
+
+33
+00:02:55.000 --> 00:03:01.000
+E a gente sabe que esse objeto de valor aqui pode lançar um erro,
+
+34
+00:03:02.000 --> 00:03:07.000
+porque se eu passar um valor fora da faixa ali do diretor e do ator,
+
+35
+00:03:07.000 --> 00:03:09.000
+ele vai lançar uma exceção.
+
+36
+00:03:11.000 --> 00:03:23.000
+Então, primeira coisa, no construtor, eu estabeleço aqui o meu Search Patterns Constructor,
+
+37
+00:03:23.000 --> 00:03:28.000
+que a gente está puxando lá do Shared, com o tipo do filter.
+
+38
+00:03:28.000 --> 00:03:32.000
+Mas a questão é que quem vai usar esse cara aqui,
+
+39
+00:03:34.000 --> 00:03:42.000
+dificilmente ele vai ficar passando diretamente o objeto de valor.
+
+40
+00:03:42.000 --> 00:03:47.000
+A gente vai acabar recebendo, na verdade, vai ser os valores inteiros mesmo.
+
+41
+00:03:48.000 --> 00:03:54.000
+Então, eu privei o construtor e acabei passando, criando, na verdade,
+
+42
+00:03:54.000 --> 00:03:58.000
+criando o método estático, creating, que vai se comportar como construtor,
+
+43
+00:03:58.000 --> 00:04:01.000
+e ele vai acabar fazendo um nil aqui embaixo.
+
+44
+00:04:03.000 --> 00:04:07.000
+Porque a gente acaba recebendo sempre o type com o valor inteiro.
+
+45
+00:04:08.000 --> 00:04:15.000
+Então, olha só, como eu vou receber a faixa de valores lá do enum,
+
+46
+00:04:19.000 --> 00:04:23.000
+antes de passar para o construtor, eu vou ter que criar esse objeto de valor
+
+47
+00:04:23.000 --> 00:04:26.000
+e esse objeto de valor pode lançar um erro.
+
+48
+00:04:26.000 --> 00:04:30.000
+Então, a primeira coisa que eu fiz nesse objeto de valor também,
+
+49
+00:04:30.000 --> 00:04:34.000
+para fazer com que ele não fique lançando erros diretamente,
+
+50
+00:04:34.000 --> 00:04:37.000
+é justamente também tendo aqui...
+
+51
+00:04:37.000 --> 00:04:42.000
+Até que o construtor, até não deixei como privado,
+
+52
+00:04:42.000 --> 00:04:45.000
+mas a gente vai tender a sempre fazer com a criação com create.
+
+53
+00:04:46.000 --> 00:04:51.000
+E aí, eu utilizo o id aqui, envolvendo o objeto de valor,
+
+54
+00:04:51.000 --> 00:04:55.000
+esse método aqui, safe, ele vai capturar uma exceção,
+
+55
+00:04:55.000 --> 00:04:58.000
+porque nós temos esse validate aqui no construtor.
+
+56
+00:04:58.000 --> 00:05:06.000
+Então, na verdade, o id retorna ou o objeto de valor ou o erro,
+
+57
+00:05:06.000 --> 00:05:08.000
+vai ser um ou outro.
+
+58
+00:05:08.000 --> 00:05:13.000
+Se ele retornar o objeto de valor, o erro vai ser undefined, na verdade, nulo.
+
+59
+00:05:14.000 --> 00:05:17.000
+Se eu tiver o erro, o objeto vai ser nulo.
+
+60
+00:05:18.000 --> 00:05:22.000
+A gente vai ver a implementação disso daqui a pouco.
+
+61
+00:05:23.000 --> 00:05:29.000
+Então, o id até me ajuda a documentar o erro que vai ser retornado,
+
+62
+00:05:29.000 --> 00:05:31.000
+que a gente está passando aqui com o generic,
+
+63
+00:05:31.000 --> 00:05:34.000
+eu sei que vai ser um InvalidCastMemberTypeError.
+
+64
+00:05:36.000 --> 00:05:40.000
+Então, com o id também, eu consigo, lidando com outros efeitos,
+
+65
+00:05:40.000 --> 00:05:43.000
+eu pego o valor que está aqui, que pode ser nulo,
+
+66
+00:05:43.000 --> 00:05:46.000
+que pode ser um valor inteiro certinho,
+
+67
+00:05:46.000 --> 00:05:47.000
+e passo para cá.
+
+68
+00:05:47.000 --> 00:05:52.000
+Esse off faz a criação do id, e aí eu vou ter aqui o fluent pattern,
+
+69
+00:05:52.000 --> 00:05:57.000
+porque quase todos os métodos do id podem retornar a si mesmo,
+
+70
+00:05:57.000 --> 00:06:00.000
+e a gente vai encabeçando para poder fazer o processamento.
+
+71
+00:06:00.000 --> 00:06:06.000
+Então, a primeira coisa, eu quero ver se eu tenho o type aqui,
+
+72
+00:06:06.000 --> 00:06:10.000
+porque às vezes pode vir alguma coisa.
+
+73
+00:06:10.000 --> 00:06:12.000
+Se vier essa coisa, vai retornar ela.
+
+74
+00:06:12.000 --> 00:06:19.000
+Caso contrário, é nulo apenas para que a gente estabeleça aqui o nulo
+
+75
+00:06:19.000 --> 00:06:24.000
+como sendo o valor para a gente poder trabalhar ao invés de undefined.
+
+76
+00:06:24.000 --> 00:06:28.000
+Então, o mapping vai lidar com esse efeito.
+
+77
+00:06:28.000 --> 00:06:34.000
+Aí o chain vai permitir que ele receba esse valor aqui de cima,
+
+78
+00:06:36.000 --> 00:06:38.000
+e aqui eu sei que eu tenho um nulo,
+
+79
+00:06:39.000 --> 00:06:43.000
+eu sei que eu tenho um nulo, ou tenho um cast member type.
+
+80
+00:06:43.000 --> 00:06:48.000
+É por isso que a ativação lá do strict null checks é importante,
+
+81
+00:06:48.000 --> 00:06:53.000
+porque se eu tiver um type, eu vou passar para ele aqui,
+
+82
+00:06:53.000 --> 00:06:56.000
+pode ser uma string, pode ser alguma coisa que veio, eu não sei.
+
+83
+00:06:56.000 --> 00:07:00.000
+Então, o que esse id retorna?
+
+84
+00:07:00.000 --> 00:07:01.000
+Um outro id.
+
+85
+00:07:01.000 --> 00:07:07.000
+Então, esse chain sabe lidar com esse id.
+
+86
+00:07:08.000 --> 00:07:11.000
+Para a gente poder pegar aqui essas duas informações.
+
+87
+00:07:11.000 --> 00:07:14.000
+Caso contrário, isso aqui seja nulo,
+
+88
+00:07:16.000 --> 00:07:20.000
+então, eu crio ali um id of nulo,
+
+89
+00:07:20.000 --> 00:07:22.000
+só porque eu tenho que retornar um id aqui,
+
+90
+00:07:22.000 --> 00:07:24.000
+eu não posso retornar um valor.
+
+91
+00:07:24.000 --> 00:07:27.000
+Aí, para poder consolidar a captura disso,
+
+92
+00:07:27.000 --> 00:07:32.000
+esse id trabalha com o padrão iterator do JavaScript,
+
+93
+00:07:32.000 --> 00:07:37.000
+nós conseguimos capturar fazendo aqui a desconstrução dele.
+
+94
+00:07:37.000 --> 00:07:41.000
+Porque posso pegar ele como array,
+
+95
+00:07:41.000 --> 00:07:43.000
+então, a primeira posição é o valor,
+
+96
+00:07:43.000 --> 00:07:46.000
+eu sei que por causa desse generic aqui,
+
+97
+00:07:46.000 --> 00:07:49.000
+que eu posso ter um cast member ou nulo,
+
+98
+00:07:49.000 --> 00:07:51.000
+porque no final das contas, se for nulo para cá,
+
+99
+00:07:51.000 --> 00:07:52.000
+não tem nenhum erro.
+
+100
+00:07:52.000 --> 00:07:57.000
+Se passar nulo para cá, ele vai acabar caindo aqui.
+
+101
+00:07:57.000 --> 00:07:59.000
+Então, eu recebo cast member ou nulo,
+
+102
+00:07:59.000 --> 00:08:00.000
+ou eu posso receber esse erro.
+
+103
+00:08:00.000 --> 00:08:02.000
+Então, eu quebro aqui para poder ficar fácil,
+
+104
+00:08:02.000 --> 00:08:04.000
+eu tenho o valor do objeto de valor,
+
+105
+00:08:05.000 --> 00:08:08.000
+e tenho o erro, que pode ser até um erro genérico,
+
+106
+00:08:08.000 --> 00:08:10.000
+porque pode acontecer alguma coisa nesse contexto,
+
+107
+00:08:10.000 --> 00:08:13.000
+que o iter organiza tudo isso.
+
+108
+00:08:13.000 --> 00:08:15.000
+Então, eu verifico se tem um erro,
+
+109
+00:08:15.000 --> 00:08:18.000
+e aí eu criei um tipo personalizado
+
+110
+00:08:18.000 --> 00:08:19.000
+para poder lançar esse erro
+
+111
+00:08:19.000 --> 00:08:22.000
+e a gente tratar nas camadas mais exteriores do nest.
+
+112
+00:08:22.000 --> 00:08:27.000
+Então, eu acabei criando aqui um base validation erro,
+
+113
+00:08:27.000 --> 00:08:30.000
+porque os erros da entidade,
+
+114
+00:08:30.000 --> 00:08:33.000
+erros de carregamento dela lá dentro do repositório,
+
+115
+00:08:33.000 --> 00:08:35.000
+e esse agora de busca,
+
+116
+00:08:35.000 --> 00:08:38.000
+no final das contas, vão todos ter o field errors.
+
+117
+00:08:38.000 --> 00:08:41.000
+Então, eu acabei criando aqui um base
+
+118
+00:08:41.000 --> 00:08:44.000
+para poder ficar mais fácil e todo mundo estende dele.
+
+119
+00:08:44.000 --> 00:08:45.000
+Então, aqui a gente lança o erro.
+
+120
+00:08:45.000 --> 00:08:47.000
+Então, olha só, não tem aqui uma exceção.
+
+121
+00:08:47.000 --> 00:08:51.000
+Com uma exceção, o que é ruim é que,
+
+122
+00:08:51.000 --> 00:08:54.000
+principalmente no JavaScript,
+
+123
+00:08:54.000 --> 00:08:57.000
+ainda a gente não consegue pegar um tipo da exceção,
+
+124
+00:08:57.000 --> 00:08:58.000
+eu não consigo saber,
+
+125
+00:08:58.000 --> 00:09:00.000
+aí você pega aqui de forma genérica
+
+126
+00:09:00.000 --> 00:09:02.000
+e tem que ficar fazendo um monte de instance of.
+
+127
+00:09:02.000 --> 00:09:06.000
+Então, isso aqui é muito ruim.
+
+128
+00:09:06.000 --> 00:09:10.000
+Esse asArray, só para ficar mais claro aqui,
+
+129
+00:09:10.000 --> 00:09:11.000
+porque se eu não fizer um asArray,
+
+130
+00:09:11.000 --> 00:09:13.000
+olha só o que ele vai vir aqui,
+
+131
+00:09:13.000 --> 00:09:14.000
+ele vai vir um value,
+
+132
+00:09:14.000 --> 00:09:16.000
+isso aqui é algo que está lá dentro do iter.
+
+133
+00:09:16.000 --> 00:09:18.000
+Por causa do iterator,
+
+134
+00:09:18.000 --> 00:09:22.000
+que é o padrão que tem várias linguagens de programação ali,
+
+135
+00:09:22.000 --> 00:09:24.000
+que objetos que implementam iterator,
+
+136
+00:09:24.000 --> 00:09:26.000
+eles podem estar dentro de um for.
+
+137
+00:09:26.000 --> 00:09:30.000
+Então, eu implementei o iter como sendo esse iterator
+
+138
+00:09:30.000 --> 00:09:34.000
+e a gente não consegue trabalhar com o conceito de tupla,
+
+139
+00:09:35.000 --> 00:09:37.000
+uma tupla com tamanho fixo,
+
+140
+00:09:37.000 --> 00:09:39.000
+não consigo tipar isso bem
+
+141
+00:09:39.000 --> 00:09:42.000
+para poder pegar aqui cada tipo.
+
+142
+00:09:42.000 --> 00:09:45.000
+Então, esse asArray, ele conserta isso,
+
+143
+00:09:47.000 --> 00:09:48.000
+que acaba ficando interessante também,
+
+144
+00:09:48.000 --> 00:09:50.000
+claro, eu quero pegar aqui como array
+
+145
+00:09:50.000 --> 00:09:53.000
+e a gente já faz essa quebra.
+
+146
+00:09:53.000 --> 00:09:55.000
+Eu vou deixar a implementação do iter
+
+147
+00:09:55.000 --> 00:09:57.000
+para vocês poderem dar uma estudadinha,
+
+148
+00:09:57.000 --> 00:09:58.000
+mas no final das contas,
+
+149
+00:09:58.000 --> 00:10:04.000
+é uma classe que trabalha com o padrão iterator do JavaScript.
+
+150
+00:10:04.000 --> 00:10:06.000
+Toda classe que quer ser um iterator,
+
+151
+00:10:06.000 --> 00:10:08.000
+que ela quer se comportar ali como array,
+
+152
+00:10:08.000 --> 00:10:11.000
+como uma estrutura que ela vai ter ali uma coleção de dados
+
+153
+00:10:11.000 --> 00:10:13.000
+que nesse caso vão ser apenas o OK e o erro
+
+154
+00:10:13.000 --> 00:10:15.000
+que a gente está lidando.
+
+155
+00:10:15.000 --> 00:10:22.000
+Com o TypeScript você pode fazer ela implementar o iterable ali
+
+156
+00:10:22.000 --> 00:10:26.000
+e no final das contas tem que ter um símbolo.iterator.
+
+157
+00:10:26.000 --> 00:10:28.000
+Você pode olhar o JavaScript comum,
+
+158
+00:10:28.000 --> 00:10:30.000
+pega um array, pega qualquer outra estrutura
+
+159
+00:10:30.000 --> 00:10:35.000
+que se comporte como um iterator,
+
+160
+00:10:35.000 --> 00:10:37.000
+ela vai ter isso aqui que o JavaScript verifica.
+
+161
+00:10:37.000 --> 00:10:40.000
+Quando você passa um objeto lá para o for,
+
+162
+00:10:40.000 --> 00:10:42.000
+para ele saber se ele vai interar,
+
+163
+00:10:42.000 --> 00:10:44.000
+ele vai olhar para cá.
+
+164
+00:10:44.000 --> 00:10:47.000
+Então, eu tenho a implementação do iterator aqui
+
+165
+00:10:47.000 --> 00:10:51.000
+para justamente me entregar o OK e o erro.
+
+166
+00:10:52.000 --> 00:10:54.000
+Eu não vou fazer uma interação no for,
+
+167
+00:10:54.000 --> 00:10:58.000
+mas quando a gente faz a desconstrução como ficou aqui,
+
+168
+00:11:02.000 --> 00:11:05.000
+ele vai saber pegar cada posição e aqui com o tipo,
+
+169
+00:11:05.000 --> 00:11:07.000
+quando a gente faz aqui o asArray,
+
+170
+00:11:09.000 --> 00:11:13.000
+eu porsei aqui que vai ser um array de tamanho fixo
+
+171
+00:11:13.000 --> 00:11:15.000
+com o tipo OK e o erroType,
+
+172
+00:11:15.000 --> 00:11:18.000
+que são os dois genéricos que a gente tem aqui em cima.
+
+173
+00:11:18.000 --> 00:11:21.000
+Então, isso evita que eu fique fazendo try-catch.
+
+174
+00:11:21.000 --> 00:11:23.000
+Vamos pegar aqui o caso de criação
+
+175
+00:11:25.000 --> 00:11:27.000
+de um castmember.
+
+176
+00:11:40.000 --> 00:11:44.000
+Então, na hora que eu vou gerar o objeto de valor
+
+177
+00:11:44.000 --> 00:11:48.000
+para passar para o construtor aqui do castmember,
+
+178
+00:11:48.000 --> 00:11:50.000
+inclusive agora tem aqui o create,
+
+179
+00:11:52.000 --> 00:11:56.000
+agora eu não lembro se eu tinha criado esse create antes na categoria,
+
+180
+00:11:56.000 --> 00:11:57.000
+eu acho que eu tinha criado,
+
+181
+00:11:57.000 --> 00:12:00.000
+mas também essa forma de um método estático aqui
+
+182
+00:12:00.000 --> 00:12:03.000
+para poder organizar e validar é interessante
+
+183
+00:12:03.000 --> 00:12:05.000
+ao invés de deixar no construtor.
+
+184
+00:12:05.000 --> 00:12:07.000
+Eu acho que eu já tinha falado disso aqui no curso,
+
+185
+00:12:07.000 --> 00:12:16.000
+mas eu passo o valor que eu estou recebendo do input,
+
+186
+00:12:16.000 --> 00:12:20.000
+que é o objeto de valor que vai fazer a validação no final das contas,
+
+187
+00:12:20.000 --> 00:12:27.000
+então lembre-se que o método create sempre tem o id,
+
+188
+00:12:27.000 --> 00:12:31.000
+e às vezes eu posso lidar com vários erros,
+
+189
+00:12:31.000 --> 00:12:35.000
+eu posso ter um erro 1, um erro 2,
+
+190
+00:12:37.000 --> 00:12:41.000
+passando aqui com o union do TypeScript,
+
+191
+00:12:41.000 --> 00:12:44.000
+a gente conseguiria saber que ele está,
+
+192
+00:12:44.000 --> 00:12:45.000
+agora vai dar erro,
+
+193
+00:12:45.000 --> 00:12:49.000
+mas eu consigo saber todos os erros que eu vou lidar,
+
+194
+00:12:49.000 --> 00:12:52.000
+então fica muito melhor para poder fazer esse tratamento,
+
+195
+00:12:52.000 --> 00:12:55.000
+coisa que um trycat não vai te dar também.
+
+196
+00:12:56.000 --> 00:12:57.000
+Esse safe,
+
+197
+00:12:59.000 --> 00:13:00.000
+olha só,
+
+198
+00:13:00.000 --> 00:13:04.000
+a gente tem aqui os genéricos que eu não sou obrigado a passar,
+
+199
+00:13:04.000 --> 00:13:05.000
+até coloquei o unknown aqui,
+
+200
+00:13:05.000 --> 00:13:09.000
+que eu não sei o que necessariamente pode ser,
+
+201
+00:13:10.000 --> 00:13:12.000
+a gente pode até melhorar também,
+
+202
+00:13:13.000 --> 00:13:15.000
+se quiser dar uma melhorada no generic,
+
+203
+00:13:15.000 --> 00:13:18.000
+a gente pode fazer várias e várias implementações aqui,
+
+204
+00:13:18.000 --> 00:13:21.000
+eu recebo aqui a função que eu vou executar,
+
+205
+00:13:21.000 --> 00:13:23.000
+que ela vai estar dentro do trycat,
+
+206
+00:13:23.000 --> 00:13:26.000
+se acontecer um erro, eu vou retornar o fail,
+
+207
+00:13:26.000 --> 00:13:32.000
+eu tenho dois métodos aqui estáticos para poder gerar um fail,
+
+208
+00:13:32.000 --> 00:13:35.000
+que vai gerar um id com o no no sucesso e o erro,
+
+209
+00:13:36.000 --> 00:13:38.000
+e o ok, que é o contrário,
+
+210
+00:13:38.000 --> 00:13:40.000
+eu coloco o valor no sucesso e o no no erro,
+
+211
+00:13:41.000 --> 00:13:43.000
+então a gente já retorna isso aqui,
+
+212
+00:13:43.000 --> 00:13:45.000
+e eu não tenho lançamento de exceção,
+
+213
+00:13:45.000 --> 00:13:48.000
+então olha só como que fica interessante o caso de uso,
+
+214
+00:13:48.000 --> 00:13:50.000
+porque eu tenho aqui o erro,
+
+215
+00:13:50.000 --> 00:13:55.000
+eu posso decidir retornar uma exceção aqui,
+
+216
+00:13:55.000 --> 00:13:58.000
+mas aí fica agora a cargo do caso de uso,
+
+217
+00:13:58.000 --> 00:14:01.000
+eu não fico lançando essa exceção diretamente,
+
+218
+00:14:02.000 --> 00:14:06.000
+aqui nesse caso do caso de uso de criação,
+
+219
+00:14:07.000 --> 00:14:08.000
+eu já poderia,
+
+220
+00:14:09.000 --> 00:14:11.000
+uma opção seria lançar o erro diretamente,
+
+221
+00:14:11.000 --> 00:14:13.000
+que aconteceu no objeto de valor,
+
+222
+00:14:13.000 --> 00:14:17.000
+mas como a nossa aplicação aqui é simples,
+
+223
+00:14:18.000 --> 00:14:22.000
+poderia fazer esse lançamento aqui na descoberta desse erro logo de cara,
+
+224
+00:14:23.000 --> 00:14:26.000
+mas eu quero fazer a consolidação de tudo,
+
+225
+00:14:26.000 --> 00:14:28.000
+então eu tenho o erro aqui já,
+
+226
+00:14:29.000 --> 00:14:32.000
+faço ali a chamada do createProCastMember,
+
+227
+00:14:32.000 --> 00:14:36.000
+passar esse cara que se for um erro, ele vai ser nulo,
+
+228
+00:14:37.000 --> 00:14:41.000
+a gente tem que ter ideia que não vai ter um valor,
+
+229
+00:14:41.000 --> 00:14:43.000
+se eu passar esse nulo aqui para o create,
+
+230
+00:14:43.000 --> 00:14:45.000
+vai ter alguma consequência lá para a entidade?
+
+231
+00:14:45.000 --> 00:14:46.000
+Não.
+
+232
+00:14:46.000 --> 00:14:50.000
+Então a gente pega a notification da entidade,
+
+233
+00:14:50.000 --> 00:14:52.000
+eu tenho o erro aqui,
+
+234
+00:14:52.000 --> 00:14:55.000
+então a gente acaba adicionando a mensagem num type lá,
+
+235
+00:14:55.000 --> 00:14:56.000
+no notification,
+
+236
+00:14:56.000 --> 00:14:59.000
+para poder pegar lá com o nest,
+
+237
+00:14:59.000 --> 00:15:00.000
+e depois se tem erro,
+
+238
+00:15:00.000 --> 00:15:03.000
+eu acabo lançando a exceção totalmente,
+
+239
+00:15:03.000 --> 00:15:06.000
+então aqui eu preferi fazer isso,
+
+240
+00:15:06.000 --> 00:15:09.000
+mas se eu quisesse fazer apenas o if,
+
+241
+00:15:09.000 --> 00:15:13.000
+para poder fazer o lançamento também aqui,
+
+242
+00:15:13.000 --> 00:15:16.000
+eu poderia fazer um entity validation erro
+
+243
+00:15:16.000 --> 00:15:17.000
+ou algum outro tipo de coisa,
+
+244
+00:15:17.000 --> 00:15:21.000
+então esse desenho de como você vai montar o seu caso de uso
+
+245
+00:15:21.000 --> 00:15:23.000
+fica ao seu critério,
+
+246
+00:15:23.000 --> 00:15:29.000
+cuidado que se a entidade aqui fosse processar algumas coisas
+
+247
+00:15:31.000 --> 00:15:33.000
+mais sensíveis,
+
+248
+00:15:33.000 --> 00:15:35.000
+ficar passando aqui um objeto nulo,
+
+249
+00:15:35.000 --> 00:15:37.000
+poderia representar um erro,
+
+250
+00:15:37.000 --> 00:15:39.000
+poderia representar um bug,
+
+251
+00:15:39.000 --> 00:15:42.000
+que poderia acontecer inesperado ali dentro da entidade,
+
+252
+00:15:42.000 --> 00:15:44.000
+eu acho que vocês captaram a ideia,
+
+253
+00:15:44.000 --> 00:15:49.000
+então a ideia do IDE é justamente sempre não tornar um erro,
+
+254
+00:15:49.000 --> 00:15:51.000
+aí eu criei aqui dois métodos,
+
+255
+00:15:51.000 --> 00:15:54.000
+construtores factory methods também,
+
+256
+00:15:54.000 --> 00:15:57.000
+para poder gerar um ator e um diretor diretamente,
+
+257
+00:15:57.000 --> 00:15:59.000
+já passando aqui os valores,
+
+258
+00:15:59.000 --> 00:16:01.000
+quando eu quiser principalmente trabalhar ali com os testes,
+
+259
+00:16:01.000 --> 00:16:04.000
+para não precisar ficar usando o create,
+
+260
+00:16:05.000 --> 00:16:09.000
+e sempre extraindo ali a primeira posição do array,
+
+261
+00:16:09.000 --> 00:16:13.000
+então ele resolve esses problemas de lidar com esses erros
+
+262
+00:16:13.000 --> 00:16:15.000
+e com esses efeitos,
+
+263
+00:16:15.000 --> 00:16:17.000
+que às vezes a gente tem que verificar,
+
+264
+00:16:17.000 --> 00:16:19.000
+então eu posso ter vários métodos,
+
+265
+00:16:19.000 --> 00:16:24.000
+a gente vai depois usar o chain it no gênero,
+
+266
+00:16:24.000 --> 00:16:27.000
+que é para poder lidar com uma coleção de dados,
+
+267
+00:16:27.000 --> 00:16:30.000
+vai ter as categorias relacionadas com o gênero,
+
+268
+00:16:30.000 --> 00:16:32.000
+então eu posso ter vários métodos aqui,
+
+269
+00:16:32.000 --> 00:16:34.000
+eles vão sendo fluentes,
+
+270
+00:16:34.000 --> 00:16:35.000
+e fica mais fácil,
+
+271
+00:16:35.000 --> 00:16:38.000
+quando você lê isso aqui,
+
+272
+00:16:38.000 --> 00:16:40.000
+exceto pelo chain,
+
+273
+00:16:40.000 --> 00:16:44.000
+que você pode ficar um pouco pensando o que está acontecendo,
+
+274
+00:16:44.000 --> 00:16:46.000
+eu estou iniciando o reader com o valor,
+
+275
+00:16:46.000 --> 00:16:48.000
+estou querendo fazer o mapeamento aqui
+
+276
+00:16:48.000 --> 00:16:50.000
+para poder fazer a transformação,
+
+277
+00:16:50.000 --> 00:16:52.000
+e o chain eu deixei comentado,
+
+278
+00:16:52.000 --> 00:16:53.000
+aqui nesse método,
+
+279
+00:16:53.000 --> 00:16:57.000
+ele é usado para criar um novo reader de um valor de um reader,
+
+280
+00:16:57.000 --> 00:17:01.000
+porque a gente tem um fluxo aqui de valor,
+
+281
+00:17:01.000 --> 00:17:06.000
+aí eu quero criar um novo reader,
+
+282
+00:17:06.000 --> 00:17:08.000
+para poder fazer algum processamento aqui,
+
+283
+00:17:08.000 --> 00:17:09.000
+que pode lançar um erro,
+
+284
+00:17:09.000 --> 00:17:10.000
+mas o reader vai proteger,
+
+285
+00:17:10.000 --> 00:17:12.000
+então retorna esse novo reader,
+
+286
+00:17:12.000 --> 00:17:15.000
+e a gente continua manipulando ele aqui corretamente.
+
+287
+00:17:15.000 --> 00:17:18.000
+Então pessoal, vamos evoluindo nossa saga,
+
+288
+00:17:18.000 --> 00:17:20.000
+é isso aí, e até a próxima.
+

@@ -1,0 +1,830 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:02.640
+Continuando a nossa saga aqui na nossa ITI do catálogo.
+
+2
+00:00:02.700 --> 00:00:04.140
+Na verdade, a gente não começou ainda,
+
+3
+00:00:04.200 --> 00:00:05.440
+mas a partir da segunda aula,
+
+4
+00:00:05.500 --> 00:00:07.140
+a gente já pode falar que é começando.
+
+5
+00:00:07.200 --> 00:00:08.540
+Brincadeira, pessoal.
+
+6
+00:00:08.600 --> 00:00:10.940
+Nessa aula, eu quero falar para vocês
+
+7
+00:00:11.000 --> 00:00:15.240
+sobre as tecnologias que nós vamos usar nesse projeto
+
+8
+00:00:15.300 --> 00:00:18.640
+e os desafios também que nós vamos encontrar no meio do caminho.
+
+9
+00:00:18.700 --> 00:00:19.740
+Então, vai ficar claro.
+
+10
+00:00:19.800 --> 00:00:20.940
+Agora que vocês sabem a ideia,
+
+11
+00:00:21.000 --> 00:00:23.840
+que a gente vai pegar ali os dados do primeiro microserviço
+
+12
+00:00:23.900 --> 00:00:26.440
+sincronizados através do Kafka Connect,
+
+13
+00:00:26.500 --> 00:00:28.340
+nós vamos ver como é que funciona isso.
+
+14
+00:00:29.340 --> 00:00:33.580
+Nós vamos ver ali o que vai ter nesse projeto NEST
+
+15
+00:00:33.640 --> 00:00:36.480
+para que a gente possa desenvolver essa API do catálogo.
+
+16
+00:00:36.540 --> 00:00:37.880
+Então, bora lá.
+
+17
+00:00:39.840 --> 00:00:43.780
+Como nós já sabemos, nós vamos usar mais uma vez o NestJS.
+
+18
+00:00:43.840 --> 00:00:46.880
+E também eu quero falar um pouquinho sobre as decisões
+
+19
+00:00:46.940 --> 00:00:50.640
+que nós tomamos para poder escolher essas tecnologias.
+
+20
+00:00:52.140 --> 00:00:55.440
+Na comunidade NEST, existem ótimos frameworks.
+
+21
+00:00:55.500 --> 00:00:57.840
+Eu não vou ficar citando nomes aqui.
+
+22
+00:00:58.280 --> 00:01:01.880
+Mas a gente sempre traz conteúdos de NEST.
+
+23
+00:01:01.940 --> 00:01:04.680
+Por quê? É o framework que mais se destaca
+
+24
+00:01:04.740 --> 00:01:06.780
+quando o assunto é microserviços.
+
+25
+00:01:06.840 --> 00:01:10.980
+Então, eu não vejo motivos para poder usar outro framework.
+
+26
+00:01:11.040 --> 00:01:12.580
+Então, vamos de NEST mais uma vez,
+
+27
+00:01:12.640 --> 00:01:14.640
+mas a gente vai usar o NEST...
+
+28
+00:01:15.540 --> 00:01:17.180
+No momento que eu estou gravando o vídeo aqui,
+
+29
+00:01:17.240 --> 00:01:18.780
+a gente vai pegar a última versão dele.
+
+30
+00:01:18.840 --> 00:01:22.080
+Se eu não me engano, acho que é a versão 10.
+
+31
+00:01:22.640 --> 00:01:25.840
+Vou até olhar aqui, NESTJS, GitHub.
+
+32
+00:01:26.380 --> 00:01:30.580
+A gente vai usar exatamente 10.6, se não estou enganado.
+
+33
+00:01:30.640 --> 00:01:33.480
+Não, 10.3, que é a última versão
+
+34
+00:01:33.540 --> 00:01:35.380
+no momento que eu estou gravando aqui esse vídeo, tá?
+
+35
+00:01:35.440 --> 00:01:38.980
+Então, esse aqui é o 10.3.
+
+36
+00:01:39.040 --> 00:01:42.580
+Mas a gente não vai começar a trabalhar na aplicação NEST.
+
+37
+00:01:42.640 --> 00:01:45.180
+A gente já vai até criar, deixar o projeto tudo pronto,
+
+38
+00:01:45.240 --> 00:01:49.080
+porque nós já sabemos trabalhar com NEST,
+
+39
+00:01:49.140 --> 00:01:51.480
+já destrinchamos ele de cima a baixo.
+
+40
+00:01:51.540 --> 00:01:55.780
+Então, a gente já vai começar modelando as entidades ali do DDD
+
+41
+00:01:55.840 --> 00:01:58.980
+em cima do projeto NEST para já deixar tudo pronto.
+
+42
+00:01:59.040 --> 00:02:03.180
+Então, nós vamos partir para uma mesma dinâmica
+
+43
+00:02:03.240 --> 00:02:05.080
+como a gente viu no primeiro microserviço.
+
+44
+00:02:05.140 --> 00:02:09.680
+Nós vamos modelar ali o núcleo, o que é mais precioso,
+
+45
+00:02:09.740 --> 00:02:12.380
+as regras de negócio mais refinadas,
+
+46
+00:02:12.440 --> 00:02:16.540
+que são as entidades agregadas, vamos colocar assim.
+
+47
+00:02:16.600 --> 00:02:20.140
+Nós já sabemos nesse ponto a diferença entre um e outro.
+
+48
+00:02:20.200 --> 00:02:24.680
+Mas aqui eu coloco justamente o asterisco, justamente porque,
+
+49
+00:02:24.780 --> 00:02:27.680
+diferente da parte administrativa,
+
+50
+00:02:28.940 --> 00:02:33.320
+que nós nos preocupamos com as regras de negócio
+
+51
+00:02:33.380 --> 00:02:37.920
+para poder armazenar esses dados conforme o que é necessário
+
+52
+00:02:37.980 --> 00:02:41.820
+para que a gente possa ter as informações desse CodeFlix,
+
+53
+00:02:42.280 --> 00:02:45.880
+aqui nós vamos ter também algumas regras de negócio,
+
+54
+00:02:45.940 --> 00:02:50.520
+mas o intuito é um contexto voltado para a leitura.
+
+55
+00:02:50.980 --> 00:02:54.380
+Então, nós vamos fazer uma modelagem ali
+
+56
+00:02:54.380 --> 00:02:57.720
+que satisfaça, que seja já propícia
+
+57
+00:02:57.780 --> 00:03:01.380
+para que a gente possa retornar esses dados
+
+58
+00:03:01.440 --> 00:03:04.780
+de uma forma mais eficiente.
+
+59
+00:03:04.840 --> 00:03:06.180
+E isso é muito comum.
+
+60
+00:03:06.240 --> 00:03:09.540
+E aqui acaba tendo uma discussão de tipo...
+
+61
+00:03:10.320 --> 00:03:12.520
+Mas se eu estiver em uma aplicação ali
+
+62
+00:03:12.580 --> 00:03:16.240
+e quiser fazer uma separação, utilizar uns conceitos de CQS,
+
+63
+00:03:16.320 --> 00:03:20.880
+a gente já falou disso no microserviço número 1,
+
+64
+00:03:20.880 --> 00:03:23.940
+a gente pegou o vídeo e implementou o CQS
+
+65
+00:03:24.020 --> 00:03:30.040
+separando a necessidade de consulta, de escrita.
+
+66
+00:03:30.120 --> 00:03:32.980
+Eu poderia ter um modelo...
+
+67
+00:03:33.040 --> 00:03:36.520
+Sim, eu poderia criar um modelo mais purista
+
+68
+00:03:36.580 --> 00:03:38.780
+do domínio do Veeam Design para escrita
+
+69
+00:03:39.520 --> 00:03:42.220
+e criar um separado para leitura
+
+70
+00:03:42.280 --> 00:03:46.140
+que não precisaria nem ficar se preocupando em agregados ou coisas assim.
+
+71
+00:03:46.220 --> 00:03:48.880
+Desde que você crie nomes muito bons,
+
+72
+00:03:48.880 --> 00:03:52.140
+acho que o nome pode gerar muito problema
+
+73
+00:03:52.220 --> 00:03:54.640
+para não confundir com qual das duas,
+
+74
+00:03:54.720 --> 00:03:56.880
+se é de leitura ou de escrita.
+
+75
+00:03:56.940 --> 00:03:59.680
+Mas vamos falar aqui, no caso do domínio do Veeam Design,
+
+76
+00:03:59.740 --> 00:04:01.780
+não é exatamente de escrita.
+
+77
+00:04:01.840 --> 00:04:04.040
+A gente acaba recuperando dados também.
+
+78
+00:04:04.120 --> 00:04:06.420
+Mas o que a gente vai acabar retornando
+
+79
+00:04:06.480 --> 00:04:09.980
+na hora de expor esses dados para o mundo externo
+
+80
+00:04:10.040 --> 00:04:12.540
+seria esse modelo mais de leitura.
+
+81
+00:04:12.620 --> 00:04:16.880
+Então, a gente vai acabar utilizando o purismo do DDD,
+
+82
+00:04:16.940 --> 00:04:20.280
+mas esse modelo mais de leitura.
+
+83
+00:04:20.340 --> 00:04:23.880
+Mais uma vez, nós vamos utilizar a pirâmide de testes
+
+84
+00:04:23.940 --> 00:04:28.520
+e a gente vai se concentrar nos testes que são mais relevantes.
+
+85
+00:04:28.580 --> 00:04:30.320
+A gente não vai ficar sendo repetitivo.
+
+86
+00:04:30.380 --> 00:04:33.140
+Na próxima aula, a gente vai falar sobre a dinâmica das aulas.
+
+87
+00:04:33.220 --> 00:04:37.680
+Mas já adiantando, eu vou ficar ditando o teste do zero e tudo mais.
+
+88
+00:04:39.040 --> 00:04:41.920
+Mas a gente vai usar a pirâmide de testes
+
+89
+00:04:41.980 --> 00:04:45.820
+e também falando sobre boas práticas,
+
+90
+00:04:45.820 --> 00:04:50.180
+coisas que às vezes a gente pode fazer para poder testar mais rápido.
+
+91
+00:04:50.260 --> 00:04:55.660
+A gente não precisa ficar testando todos os pontos do software
+
+92
+00:04:55.720 --> 00:04:57.020
+sendo repetitivo também.
+
+93
+00:04:57.080 --> 00:05:01.620
+Então, nós vamos ter um nível de maturidade melhor ainda
+
+94
+00:05:01.680 --> 00:05:04.120
+que o que eu quero passar para vocês.
+
+95
+00:05:04.180 --> 00:05:06.760
+Nós vamos criar os repositórios integrados com o Elasticsearch.
+
+96
+00:05:06.820 --> 00:05:08.280
+Então, como ele vai ser o banco de dados,
+
+97
+00:05:08.360 --> 00:05:12.920
+todos os repositórios vão se comunicar com o Elasticsearch.
+
+98
+00:05:12.920 --> 00:05:15.960
+Então, toda a questão dos índices, dos documentos,
+
+99
+00:05:16.020 --> 00:05:17.720
+vai ter a parte em memória, claro,
+
+100
+00:05:17.780 --> 00:05:19.480
+para a gente poder trabalhar com os testes
+
+101
+00:05:19.560 --> 00:05:23.560
+como a gente usou no microserviço anterior.
+
+102
+00:05:23.620 --> 00:05:26.780
+E esse carinha aqui é um dos assuntos principais
+
+103
+00:05:26.860 --> 00:05:30.980
+que a gente vai ver nesse módulo, que é o testcontainers.
+
+104
+00:05:32.920 --> 00:05:38.220
+O testcontainers, inclusive, foi adquirido pela Docker
+
+105
+00:05:39.380 --> 00:05:42.460
+no ano 2024, 2023.
+
+106
+00:05:42.560 --> 00:05:46.520
+Acho que foi em 2023 que foi adquirido pela Docker.
+
+107
+00:05:47.260 --> 00:05:50.060
+É um projeto muito, mas muito legal.
+
+108
+00:05:50.120 --> 00:05:53.160
+Se pensa em uma coisa legal com o Docker é isso aqui.
+
+109
+00:05:54.060 --> 00:05:58.400
+A gente vai entender que provisionar containers para teste,
+
+110
+00:05:58.700 --> 00:06:02.520
+tanto se está na sua máquina ou se está em um ambiente de CI,
+
+111
+00:06:02.600 --> 00:06:04.120
+é bem complicado.
+
+112
+00:06:04.200 --> 00:06:07.160
+Você acaba gerando dockers composos
+
+113
+00:06:08.860 --> 00:06:12.100
+que não vão satisfazer uma variedade de testes
+
+114
+00:06:12.100 --> 00:06:14.240
+que você possa ter, complicando.
+
+115
+00:06:14.300 --> 00:06:17.360
+E a gente vai ver isso, quando a gente agregar,
+
+116
+00:06:17.440 --> 00:06:21.760
+vai tornar muito mais fácil o uso dos containers para testes.
+
+117
+00:06:22.340 --> 00:06:24.900
+E eu não vou precisar ficar rodando um monte de coisas
+
+118
+00:06:24.960 --> 00:06:28.840
+ao mesmo tempo para poder montar o meu ambiente de testes.
+
+119
+00:06:28.900 --> 00:06:30.400
+Então, a gente vai guiar, na verdade,
+
+120
+00:06:30.460 --> 00:06:34.000
+toda vez que precisar de alguma coisa externa, é testcontainers.
+
+121
+00:06:34.060 --> 00:06:36.860
+E vai ter um assunto aqui bem legal,
+
+122
+00:06:36.940 --> 00:06:40.700
+que é o testcontainers funcionando dentro de container.
+
+123
+00:06:40.700 --> 00:06:42.960
+Então, a gente vai criar a container
+
+124
+00:06:44.440 --> 00:06:45.840
+a partir de outro container.
+
+125
+00:06:45.900 --> 00:06:48.040
+Não é que um container vai funcionar dentro do outro, não.
+
+126
+00:06:48.440 --> 00:06:51.240
+Mas a gente vai estar dentro de um container
+
+127
+00:06:51.640 --> 00:06:53.940
+e ele vai disparar a criação de outros,
+
+128
+00:06:54.300 --> 00:06:56.840
+porque a gente pode usar o testcontainer,
+
+129
+00:06:56.900 --> 00:06:58.960
+a minha aplicação está na minha máquina,
+
+130
+00:06:59.040 --> 00:07:01.400
+e ele vai criando os containers, aí é bem simples.
+
+131
+00:07:01.460 --> 00:07:03.440
+Agora, quando eu estou dentro do ambiente Docker
+
+132
+00:07:03.800 --> 00:07:06.400
+e o testcontainer vai precisar do Docker,
+
+133
+00:07:06.460 --> 00:07:08.500
+então a dinâmica é um pouquinho diferente.
+
+134
+00:07:08.500 --> 00:07:11.500
+Então, a gente vai ter um uso bem avançado aqui,
+
+135
+00:07:11.560 --> 00:07:12.560
+que vai ser bacana.
+
+136
+00:07:12.760 --> 00:07:15.040
+Aí, depois de fazer essas modelagens,
+
+137
+00:07:15.260 --> 00:07:18.160
+nós vamos criar os casos de uso de sincronização.
+
+138
+00:07:18.640 --> 00:07:20.860
+A gente não vai ter outro tipo de caso de uso,
+
+139
+00:07:20.940 --> 00:07:24.060
+que é não ser receber os dados lá do Kafka Connect
+
+140
+00:07:24.500 --> 00:07:26.240
+e guardar na nossa base de dados.
+
+141
+00:07:26.300 --> 00:07:27.860
+E os casos de uso de consulta,
+
+142
+00:07:28.040 --> 00:07:31.100
+que é o que vão servir lá para o assinante
+
+143
+00:07:31.160 --> 00:07:33.800
+poder consumir as informações.
+
+144
+00:07:34.560 --> 00:07:36.340
+A gente não vai modelar tudo de uma vez,
+
+145
+00:07:36.340 --> 00:07:40.200
+nós vamos usar a mesma estratégia do microserviço anterior,
+
+146
+00:07:40.280 --> 00:07:41.580
+a gente começa com categoria,
+
+147
+00:07:41.640 --> 00:07:44.580
+depois vai para castmembers, gênero e vídeo.
+
+148
+00:07:46.000 --> 00:07:48.240
+Aí vai ter a parte de Kafka Connect.
+
+149
+00:07:48.940 --> 00:07:52.440
+Aqui, pessoal, daqui para frente,
+
+150
+00:07:52.500 --> 00:07:55.240
+nós vamos ter tantos conteúdos legais,
+
+151
+00:07:55.300 --> 00:07:57.800
+porque a gente vai levantar esse cara com Docker,
+
+152
+00:07:57.880 --> 00:08:00.280
+vai fazer a configuração de integração com MySQL,
+
+153
+00:08:00.340 --> 00:08:03.440
+vai usar um carinha chamado de Debian,
+
+154
+00:08:03.640 --> 00:08:06.240
+que é um driver para ele poder capturar
+
+155
+00:08:06.300 --> 00:08:08.500
+tudo o que está acontecendo no MySQL.
+
+156
+00:08:09.200 --> 00:08:11.840
+E a gente vai usar, inclusive, uma interface nova
+
+157
+00:08:11.900 --> 00:08:14.900
+que eu tenho utilizado para poder administrar o Kafka também.
+
+158
+00:08:15.580 --> 00:08:17.380
+Eu não vou falar dela aqui,
+
+159
+00:08:17.440 --> 00:08:21.700
+fica apenas o spoiler, mas vocês vão ver durante as aulas.
+
+160
+00:08:21.780 --> 00:08:23.440
+Então, a gente vai fazer essa configuração
+
+161
+00:08:23.500 --> 00:08:27.280
+e vai ver essa sincronização batendo aqui nos nossos consumidores
+
+162
+00:08:27.340 --> 00:08:29.440
+que vão estar na nossa aplicação.
+
+163
+00:08:29.440 --> 00:08:34.540
+Mas a gente vai ter um assunto diferenciado
+
+164
+00:08:34.600 --> 00:08:37.780
+dentro desse módulo chamado de Kafka Streams.
+
+165
+00:08:38.500 --> 00:08:40.900
+A gente vai ter um momento para poder aprender isso.
+
+166
+00:08:41.580 --> 00:08:43.400
+Não é um curso de Kafka Streams,
+
+167
+00:08:43.480 --> 00:08:47.200
+eu vou mostrar essa ferramenta funcionando para vocês,
+
+168
+00:08:47.280 --> 00:08:49.040
+vou disponibilizar o código fonte,
+
+169
+00:08:49.100 --> 00:08:54.240
+mas para tratar aqui com a sincronização de gênero e vídeo
+
+170
+00:08:54.300 --> 00:08:55.840
+que tem relacionamento,
+
+171
+00:08:55.840 --> 00:08:58.080
+a gente vai ver que o Kafka Connect, por si só,
+
+172
+00:08:58.140 --> 00:08:59.680
+não é uma ferramenta de ETL,
+
+173
+00:08:59.740 --> 00:09:04.380
+não vai conseguir enviar da forma que a gente precisa,
+
+174
+00:09:04.440 --> 00:09:06.580
+a gente não vai conseguir identificar os relacionamentos.
+
+175
+00:09:06.640 --> 00:09:07.880
+A gente vai entender isso depois.
+
+176
+00:09:07.940 --> 00:09:11.380
+Então, esse Kafka Streams vai ser uma ferramenta Java,
+
+177
+00:09:11.440 --> 00:09:14.080
+então vai ter um pouco de Java no meio do curso
+
+178
+00:09:14.140 --> 00:09:17.580
+para a gente poder ter uma ferramenta que vai puxar
+
+179
+00:09:17.640 --> 00:09:20.380
+o que o Kafka Connect está puxando
+
+180
+00:09:20.440 --> 00:09:23.540
+e ele vai organizar o que está acontecendo no nosso sistema.
+
+181
+00:09:23.540 --> 00:09:26.800
+O Kafka Connect está puxando e ele vai organizar os dados
+
+182
+00:09:26.880 --> 00:09:29.840
+que vão ser enviados para a API do catálogo.
+
+183
+00:09:29.900 --> 00:09:32.280
+Então, ele vai fazendo ali o Streams organizado.
+
+184
+00:09:32.340 --> 00:09:34.300
+Então, a gente vai usar nesses dois carinhas aqui.
+
+185
+00:09:35.140 --> 00:09:37.080
+Eu já falei dos consumidores com Kafka,
+
+186
+00:09:37.140 --> 00:09:38.440
+aí vai ter a API REST.
+
+187
+00:09:38.500 --> 00:09:41.340
+A API REST não vai ter nada de diferente
+
+188
+00:09:41.400 --> 00:09:43.380
+com relação ao que a gente fez no microserviços.
+
+189
+00:09:43.440 --> 00:09:46.880
+Inclusive, eu vou cobrar de vocês uma fase de projeto
+
+190
+00:09:46.940 --> 00:09:50.040
+e uma API com GraphQL que a gente vai desenvolver juntos.
+
+191
+00:09:50.100 --> 00:09:52.480
+Aí tem a parte de autenticação com Key Cloak,
+
+192
+00:09:52.480 --> 00:09:54.380
+porque tem aquela questão da assinatura.
+
+193
+00:09:54.440 --> 00:09:59.640
+A gente vai acabar criando uma ROLI lá no Key Cloak,
+
+194
+00:09:59.720 --> 00:10:03.140
+fazendo configurações também no Nest para ver se está tudo ok
+
+195
+00:10:03.220 --> 00:10:04.980
+e criar a parte de CICD,
+
+196
+00:10:05.040 --> 00:10:08.280
+que é muito parecida com o que a gente viu no microserviços 1,
+
+197
+00:10:08.340 --> 00:10:11.720
+mas utilizando o teste container, aí vai mudar um pouquinho,
+
+198
+00:10:11.780 --> 00:10:14.640
+porque a gente vai usar ele de uma forma avançada.
+
+199
+00:10:14.720 --> 00:10:17.080
+Então, vai ter que criar um container ali,
+
+200
+00:10:17.140 --> 00:10:21.280
+que é um pouco diferente, que é o Docker dentro de Docker, enfim.
+
+201
+00:10:21.340 --> 00:10:24.140
+Então, é esse que é o nosso desafio, pessoal.
+
+202
+00:10:24.220 --> 00:10:26.780
+Gostaram, né? Com certeza vocês gostaram,
+
+203
+00:10:26.840 --> 00:10:30.140
+porque nós temos muitas coisas novas.
+
+204
+00:10:30.220 --> 00:10:32.280
+A abordagem aqui vai ser bem diferente,
+
+205
+00:10:32.340 --> 00:10:36.140
+apesar de estar utilizando o próprio NestJS.
+
+206
+00:10:36.220 --> 00:10:38.540
+Então, vamos continuar a nossa saga.
+
+207
+00:10:38.620 --> 00:10:40.540
+É isso aí e até a próxima.
+

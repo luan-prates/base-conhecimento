@@ -1,0 +1,922 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.700
+Tá, beleza? Continuamos essa saga aqui na nossa API do catálogo.
+
+2
+00:00:04.240 --> 00:00:07.420
+Agora, nós vamos fazer a configuração daquele configmod,
+
+3
+00:00:07.480 --> 00:00:10.040
+como nós fizemos no microserviço anterior que nós criamos,
+
+4
+00:00:10.140 --> 00:00:13.000
+um configmod especializado,
+
+5
+00:00:13.360 --> 00:00:17.000
+que vai fazer ali a extensão do configmod do nest,
+
+6
+00:00:17.080 --> 00:00:19.660
+nós vamos fazer essa mesma configuração também.
+
+7
+00:00:20.440 --> 00:00:24.600
+Mas nós vamos fazer uma configuração melhor ainda
+
+8
+00:00:24.600 --> 00:00:27.040
+do que a gente fez no microserviço anterior.
+
+9
+00:00:28.140 --> 00:00:35.340
+E essa configuração melhor, ela tem um propósito, justamente para que a gente possa trabalhar muito bem com o teste containers.
+
+10
+00:00:35.980 --> 00:00:49.360
+Porque na hora que a gente for querer levantar ali Elasticsearch, Kafka também, nós vamos ter informações, principalmente da porta,
+
+11
+00:00:49.460 --> 00:00:51.540
+que vão poder ser aleatórias e algo do tipo,
+
+12
+00:00:51.720 --> 00:00:53.920
+e a gente vai precisar passar isso em tempo de execução
+
+13
+00:00:53.920 --> 00:00:55.680
+para os nossos testes.
+
+14
+00:00:56.180 --> 00:01:00.640
+Então, o config module vai ter que se adaptar
+
+15
+00:01:00.640 --> 00:01:03.540
+para que a gente consiga mudar os valores dele
+
+16
+00:01:03.540 --> 00:01:09.960
+em tempo de execução, coisa que não é possível facilmente com a configuração que a gente fez.
+
+17
+00:01:09.960 --> 00:01:20.880
+Então, vamos lá. Eu peguei aqui o configmod da minha outra aplicação e joguei ele aqui com a configuração do Elasticsearch.
+
+18
+00:01:20.960 --> 00:01:28.080
+Nós vamos precisar de duas configurações, eu vou explicar o porquê dessas duas configurações aqui depois, claro que eu vou
+
+19
+00:01:28.080 --> 00:01:31.260
+precisar do host e o índice, mas as duas configurações
+
+20
+00:01:31.260 --> 00:01:36.200
+distintas, tem aquela configuração do joy com
+
+21
+00:01:36.200 --> 00:01:40.240
+json, porque aí eu posso passar, como nós
+
+22
+00:01:40.240 --> 00:01:44.400
+usamos lá o gcp storage
+
+23
+00:01:44.400 --> 00:01:46.200
+o google cloud storage, tem lá aqueles json nós usamos lá o GCP Storage é o Google Cloud Storage
+
+24
+00:01:46.200 --> 00:01:47.680
+tem lá aqueles
+
+25
+00:01:47.680 --> 00:01:49.900
+JSONs grandões
+
+26
+00:01:49.900 --> 00:01:52.460
+aí passa aqui pra poder fazer a validação
+
+27
+00:01:52.460 --> 00:01:54.000
+e tem a leitura
+
+28
+00:01:54.000 --> 00:01:56.240
+dos envs lá da pasta de envs
+
+29
+00:01:56.240 --> 00:01:58.100
+então é a mesma coisa, estendendo
+
+30
+00:01:58.100 --> 00:01:59.840
+lá do config mod padrão
+
+31
+00:01:59.840 --> 00:02:01.640
+então a primeira coisa que eu tenho que fazer aqui
+
+32
+00:02:01.640 --> 00:02:03.580
+que até não tinha feito, é arroba
+
+33
+00:02:03.580 --> 00:02:04.500
+nest.js
+
+34
+00:02:04.500 --> 00:02:06.920
+config pra poder instalar Então a primeira coisa que eu tenho que fazer aqui, que eu até não tinha feito, é arroba nest.js, config,
+
+35
+00:02:06.920 --> 00:02:13.700
+para poder instalar a lib e até podia ter instalado o joy também, que não está instalado aqui.
+
+36
+00:02:15.540 --> 00:02:18.700
+Então, instalar o joy.
+
+37
+00:02:21.580 --> 00:02:34.000
+Pronto, então nós temos aqui o joe instalado, ok, tudo certo, e aqui nós temos o config-mod.
+
+38
+00:02:34.000 --> 00:02:47.680
+A gente pode até tirar esse arroba-mod daqui, ele não é necessário, agora ele tá chiando
+
+39
+00:02:47.680 --> 00:02:54.980
+aqui exatamente por conta de quê?
+
+40
+00:02:54.980 --> 00:03:10.680
+Porque ele tá falando que o tipo for root é incompatível. Vamos dar uma olhada aqui no for root.
+
+41
+00:03:11.220 --> 00:03:16.540
+Ah, sim, ele está... é porque às vezes a gente instala uma versão mais nova,
+
+42
+00:03:16.540 --> 00:03:23.200
+ele está com o for root aqui. Inclusive, qual a versão que foi instalada?
+
+43
+00:03:27.000 --> 00:03:30.020
+com o for root aqui, inclusive qual a versão que foi instalada? a gente instalou a versão
+
+44
+00:03:30.020 --> 00:03:36.180
+3.3 né, então agora ele tem que ter uma promessa aqui, então isso aqui tem que ser um
+
+45
+00:03:36.180 --> 00:03:41.180
+um async e aqui vem um
+
+46
+00:03:41.180 --> 00:03:46.520
+promise Promise. Pronto.
+
+47
+00:03:48.000 --> 00:03:48.760
+Era justamente esse o problema.
+
+48
+00:03:53.020 --> 00:03:54.060
+Mas é difícil pegar o erro de TypeScript assim e ler e entender na hora, né?
+
+49
+00:04:03.400 --> 00:04:08.380
+Então nós temos esse config mod, mas justamente o problema, pessoal, é mudar os valores quando for necessário. Vamos pegar um teste existente, ou até vamos criar um teste aqui.
+
+50
+00:04:10.120 --> 00:04:16.600
+Já vou fazer um config.mod.spec.ts.
+
+51
+00:04:16.600 --> 00:04:23.620
+A gente pode pegar um teste desse tipo aqui.
+
+52
+00:04:24.960 --> 00:04:26.160
+Vamos colocar aqui
+
+53
+00:04:26.160 --> 00:04:28.540
+Config module
+
+54
+00:04:28.540 --> 00:04:33.680
+E daqui pra baixo
+
+55
+00:04:33.680 --> 00:04:37.560
+Vou retirar
+
+56
+00:04:37.560 --> 00:04:39.420
+Então eu tiro isso aqui, tiro isso aqui
+
+57
+00:04:39.420 --> 00:04:43.860
+Então vamos supor que eu queira montar ali o meu módulo de teste
+
+58
+00:04:43.860 --> 00:04:47.680
+A gente acaba colocando aqui o config mod o nosso, né?
+
+59
+00:04:47.920 --> 00:04:49.800
+Aí eu chamo aqui o for root.
+
+60
+00:04:51.320 --> 00:04:51.960
+Beleza.
+
+61
+00:04:53.780 --> 00:05:03.800
+O problema está justamente em fazer com que eu passe, porque quando eu iniciar um teste container,
+
+62
+00:05:04.240 --> 00:05:08.740
+vamos supor que eu tenha lá um Elasticsearch rodando no host XPTO,
+
+63
+00:05:08.900 --> 00:05:11.900
+eu estou rodando com o Docker, e na porta 9000.
+
+64
+00:05:12.740 --> 00:05:14.080
+Enfim, posso fazer qualquer coisa.
+
+65
+00:05:14.780 --> 00:05:16.980
+Como que eu vou passar isso aqui em tempo de execução?
+
+66
+00:05:16.980 --> 00:05:21.080
+Não vou ficar criando variáveis de ambiente.
+
+67
+00:05:21.560 --> 00:05:24.300
+Uma forma seria criar variáveis de ambiente aqui,
+
+68
+00:05:24.580 --> 00:05:25.740
+mas isso poderia atrapalhar
+
+69
+00:05:25.740 --> 00:05:30.300
+outros testes que estão sendo executados. Isso é muito perigoso.
+
+70
+00:05:31.460 --> 00:05:36.540
+Criar arquivos de ENVY físicos é ruim porque isso aqui tem que ser dinâmico.
+
+71
+00:05:36.680 --> 00:05:44.420
+Enfim, então, eu posso passar informações aqui, mas isso aqui não é que está ruim.
+
+72
+00:05:44.420 --> 00:05:47.860
+Isso aqui é a configuração, inclusive,
+
+73
+00:05:48.000 --> 00:05:53.500
+recomendada pela comunidade, mas ela não se adequa a essa nova necessidade que nós
+
+74
+00:05:53.500 --> 00:05:53.920
+temos.
+
+75
+00:05:55.200 --> 00:06:00.140
+Então, para que a gente consiga fazer essa configuração, tem uma outra opção aqui
+
+76
+00:06:00.140 --> 00:06:08.780
+chamada de load, e aqui eu posso passar valores que, mesmo que ele leia essas variáveis de ambiente aqui,
+
+77
+00:06:09.760 --> 00:06:12.780
+vai ser o load, no final das contas, que sempre vai valer.
+
+78
+00:06:14.700 --> 00:06:22.220
+Então, eu posso passar aqui funções que retornam alguma coisa, ou já posso passar o objeto com os valores que eu quero.
+
+79
+00:06:22.820 --> 00:06:29.200
+O ponto é que ele vai ler as variáveis de ambiente, mas o que vai contar é aqui.
+
+80
+00:06:29.200 --> 00:06:30.540
+Então,
+
+81
+00:06:30.540 --> 00:06:33.440
+a gente vai criar aqui um arquivinho
+
+82
+00:06:36.860 --> 00:06:41.860
+para não ficar tudo dentro desse lugar chamado de configuration.
+
+83
+00:06:55.000 --> 00:07:03.200
+configuration. Eu vou exportar uma constante que eu vou chamar de configuration, eu vou colocar uma arrow function aqui e nós vamos retornar os valores. Imagina que eu tenho
+
+84
+00:07:03.200 --> 00:07:51.620
+aqui as variáveis de ambiente, mas eu não quero trabalhar diretamente com essas variáveis de ambiente, eu posso passar justamente essa variável que está aqui,ípio é essa configuração aqui,
+
+85
+00:07:51.620 --> 00:07:58.660
+mas o ponto é que como isso aqui vai ser uma função, a gente vai passar aqui uma
+
+86
+00:07:58.660 --> 00:08:12.300
+variável que eu vou chamar de overrideValues. Ela não vai ser obrigatória, mas nós vamos ter a oportunidade de sobrescrever
+
+87
+00:08:12.300 --> 00:08:20.060
+qualquer valor que vai estar aqui dentro. E aqui eu vou passar um tipo justamente das
+
+88
+00:08:20.060 --> 00:08:27.580
+configurações que eu vou poder passar. Então eu vou definir esse tipo aqui no meu config mod.
+
+89
+00:08:29.580 --> 00:08:31.120
+Vou colocar assim, ó.
+
+90
+00:08:33.120 --> 00:08:35.080
+Export type
+
+91
+00:08:35.080 --> 00:08:39.400
+configuration vai ser igual.
+
+92
+00:08:40.780 --> 00:08:42.860
+Então eu tenho elasticsearch
+
+93
+00:08:42.860 --> 00:08:46.060
+com host e com index.
+
+94
+00:08:48.000 --> 00:08:48.920
+Beleza.
+
+95
+00:08:50.800 --> 00:08:53.260
+Se eu colocar essa configuração aqui agora,
+
+96
+00:08:54.460 --> 00:08:56.160
+Configuration,
+
+97
+00:08:58.600 --> 00:09:06.140
+na hora que eu for fazer o override, ele vai exigir que eu passe todas as informações
+
+98
+00:09:06.140 --> 00:09:08.140
+e eu quero algo que seja flexível
+
+99
+00:09:08.140 --> 00:09:09.860
+não, eu quero passar somente o host
+
+100
+00:09:09.860 --> 00:09:12.020
+eu quero passar somente o índice, eu só estou mudando o índice
+
+101
+00:09:12.020 --> 00:09:12.860
+o host não, enfim
+
+102
+00:09:12.860 --> 00:09:16.160
+a gente vai chegar nesse nível
+
+103
+00:09:16.160 --> 00:09:18.220
+pra poder ficar bem fácil
+
+104
+00:09:18.220 --> 00:09:20.220
+isso aqui não pode ficar difícil
+
+105
+00:09:20.220 --> 00:09:21.140
+de trabalhar
+
+106
+00:09:21.140 --> 00:09:24.000
+então eu tenho aqui um
+
+107
+00:09:24.000 --> 00:09:48.220
+tipo que eu já preparei previamente na aula chamado de recursive partial, porque eu posso passar o tipo partial do TypeScript para um tipo qualquer, XPTO, aí ele vai pegar todas as propriedades ali do primeiro nível e elas vão ser opcionais, mas eu quero, às vezes eu posso ter subníveis aqui, então esse carinha vai envolver
+
+108
+00:09:48.220 --> 00:09:49.860
+esse configuration.
+
+109
+00:09:54.220 --> 00:09:55.340
+Então, agora,
+
+110
+00:09:55.340 --> 00:09:57.880
+eu posso pegar assim,
+
+111
+00:09:59.800 --> 00:10:08.440
+override values.elasticsearch.host ou o valor da minha variável de ambiente.
+
+112
+00:10:08.580 --> 00:10:11.480
+Então, a primeira coisa que eu vejo é se eu estou passando alguma coisa.
+
+113
+00:10:11.480 --> 00:10:17.740
+Se eu tiver, vai ser aquele valor. Caso contrário, vai ser o que pegou da variável de ambiente.
+
+114
+00:10:17.920 --> 00:10:20.360
+Então, a mesma história vai ser aqui.
+
+115
+00:10:23.980 --> 00:10:24.500
+Beleza.
+
+116
+00:10:34.360 --> 00:10:51.660
+aqui. Beleza. Então, voltando aqui para o configmod, nós vamos colocar assim, load configuration, que é o minúsculo que é a função. Eu posso passar funções aqui, então quando esse configMod for iniciado, o nest executa esse cara. Aqui eu não estou passando nenhum override.
+
+117
+00:10:51.660 --> 00:11:05.780
+Onde que eu vou usar esse override? Vai ser justamente na hora que eu for trabalhar com os testes. Então, o que eu posso fazer aqui agora? Vamos pegar aqui um teste.
+
+118
+00:11:08.640 --> 00:11:09.780
+Estou fazendo aqui esse módulo.
+
+119
+00:11:11.380 --> 00:11:13.100
+Vou colocar módulo ref.
+
+120
+00:11:16.920 --> 00:11:18.920
+Eu inicio aqui o meu config mod, que eu importei ali. E eu vou colocar aqui...
+
+121
+00:11:21.980 --> 00:11:28.280
+Bem que em cada teste eu posso querer iniciar de uma forma diferente, então na
+
+122
+00:11:28.280 --> 00:11:31.860
+verdade aqui eu não vou precisar desse i application
+
+123
+00:11:31.860 --> 00:11:32.900
+esse i
+
+124
+00:11:32.900 --> 00:11:34.340
+aqui também
+
+125
+00:11:34.340 --> 00:11:39.720
+então vou colocar um it
+
+126
+00:11:39.720 --> 00:11:42.400
+e aí aqui eu quero
+
+127
+00:11:42.400 --> 00:12:22.500
+showed define E aqui eu querogo o meu config service e eu coloco aqui que o meu ElasticsearchRows precisa ser definido
+
+128
+00:12:22.500 --> 00:12:30.000
+e o meu ElasticsearchIndex precisa ser definido. Nesse nível aqui é legal, justamente porque a gente está trabalhando com esse objeto multinível,
+
+129
+00:12:30.000 --> 00:12:38.000
+eu consigo pegar a informação dessa forma aqui, porque como eu tenho esse subobjetos, então fica bacana.
+
+130
+00:12:38.000 --> 00:12:44.000
+Vamos rodar aqui o nosso teste, vai ser bem simples.
+
+131
+00:12:44.000 --> 00:12:46.160
+Vamos ver se a gente consegue fazer isso. objetos, então fica bacana. Vamos rodar aqui o nosso teste, vai ser bem simples.
+
+132
+00:12:46.160 --> 00:13:07.940
+Ele falou que é required, né? Tenho que preencher como eu estou rodando aqui com os envs então aqui ficam as nossas duas variáveis
+
+133
+00:13:07.940 --> 00:13:10.320
+mesmo que elas vão ficar dinâmicas ali
+
+134
+00:13:10.320 --> 00:13:14.240
+eu estou obrigando que isso seja preenchido
+
+135
+00:13:14.240 --> 00:13:17.560
+você deve estar olhando essas outras variáveis que eu tenho aqui
+
+136
+00:13:17.560 --> 00:13:21.240
+justamente porque eu estou usando o docker desktop com o wsl
+
+137
+00:13:21.240 --> 00:13:26.100
+então muda um pouquinho a forma de fazer a execução ali do teste container, tá?
+
+138
+00:13:26.700 --> 00:13:30.680
+Só pra informar vocês que eu não tinha mostrado isso aqui antes.
+
+139
+00:13:30.940 --> 00:13:35.660
+Então, voltando aqui pro nosso teste,
+
+140
+00:13:40.740 --> 00:13:45.000
+ele... porque esse nosso teste aqui na verdade também...
+
+141
+00:13:48.000 --> 00:13:51.000
+vou fazer uma coisa aqui com essas duas variáveis...
+
+142
+00:13:53.000 --> 00:13:59.000
+eu tenho que criar... seria interessante criar aqui o envExample
+
+143
+00:13:59.000 --> 00:14:01.000
+porque agora ele está lendo não o de teste, né?
+
+144
+00:14:02.000 --> 00:14:04.000
+é... ele está lendo...
+
+145
+00:14:09.540 --> 00:14:10.440
+esse aqui
+
+146
+00:14:16.880 --> 00:14:20.180
+provavelmente é esse env então vamos ver
+
+147
+00:14:22.400 --> 00:14:27.880
+a Na verdade...
+
+148
+00:14:27.880 --> 00:14:29.780
+É porque a gente tá rodando o teste
+
+149
+00:14:29.780 --> 00:14:31.780
+e ele tá rodando aqui com...
+
+150
+00:14:34.200 --> 00:14:35.940
+ProcessEnv que é teste, né?
+
+151
+00:14:50.240 --> 00:14:52.000
+É, eu criei isso aqui à toa.
+
+152
+00:15:00.960 --> 00:15:03.960
+Ele mesmo assim ainda tá chiando aqui comigo, que não tem esses dois valores. Mas eu acrescentei aqui, peraí.
+
+153
+00:15:06.000 --> 00:15:09.000
+Ah, é porque o valor aqui tá errado, né?
+
+154
+00:15:09.000 --> 00:15:12.000
+A gente colocou...
+
+155
+00:15:15.000 --> 00:15:18.000
+search-roast
+
+156
+00:15:20.000 --> 00:15:23.000
+eu acho que search... vou colocar
+
+157
+00:15:23.000 --> 00:15:25.760
+separado
+
+158
+00:15:25.760 --> 00:15:31.620
+então aqui fica separado
+
+159
+00:15:32.280 --> 00:15:39.200
+e aqui também, vou colocar o valor, beleza então vamos rodar aqui os nossos testes
+
+160
+00:15:39.200 --> 00:15:41.400
+aí
+
+161
+00:15:55.620 --> 00:16:02.120
+então nós temos os dois valores que foram definidos aqui, mas o que importa agora é ver eles com override, é ver se esse override vai funcionar como a gente espera, isso é o mais importante.
+
+162
+00:16:02.080 --> 00:16:03.080
+Esse é o mais importante.
+
+163
+00:16:03.440 --> 00:16:04.060
+Então,
+
+164
+00:16:06.120 --> 00:16:07.240
+should override
+
+165
+00:16:07.240 --> 00:16:11.060
+variables.
+
+166
+00:16:13.940 --> 00:16:15.420
+Então, aqui agora,
+
+167
+00:16:16.200 --> 00:16:17.220
+eu posso passar
+
+168
+00:16:17.220 --> 00:16:19.820
+o load
+
+169
+00:16:19.820 --> 00:16:24.380
+mais o configuration
+
+170
+00:16:24.380 --> 00:16:28.280
+e aí o que eu quero definir só
+
+171
+00:16:28.280 --> 00:16:29.900
+elasticsearch com
+
+172
+00:16:29.900 --> 00:16:32.640
+posso definir as duas ou uma só
+
+173
+00:16:32.640 --> 00:16:35.020
+tanto faz, não passa somente o host
+
+174
+00:16:35.020 --> 00:16:39.900
+beleza
+
+175
+00:16:39.900 --> 00:16:43.320
+aí aqui
+
+176
+00:16:43.320 --> 00:16:56.360
+como eu chamo a minha função, ele não vai gostar porque eu tenho que receber aqui uma promise ou uma factory.
+
+177
+00:16:56.360 --> 00:17:03.560
+Na verdade, eu até falei que a gente pode passar um objeto, mas é um objeto que trabalha com função, acho que ele aceita esse retorno também.
+
+178
+00:17:03.800 --> 00:17:07.560
+Aqui tem que ser uma função para ele não executar isso aqui logo de cara.
+
+179
+00:17:08.180 --> 00:17:11.840
+Então lá no configuration nós vamos fazer uma modificação
+
+180
+00:17:11.840 --> 00:17:15.920
+que esse método vai ser usado
+
+181
+00:17:15.920 --> 00:17:19.120
+mais para os testes. Então eu vou fazer aqui um export const
+
+182
+00:17:19.120 --> 00:17:22.040
+override configuration
+
+183
+00:17:22.040 --> 00:17:28.900
+e aí nós vamos colocar
+
+184
+00:17:28.900 --> 00:17:33.760
+esse mesmo parâmetro aqui
+
+185
+00:17:33.760 --> 00:17:36.220
+mas a diferença
+
+186
+00:17:36.220 --> 00:17:37.600
+é que
+
+187
+00:17:37.600 --> 00:17:39.820
+nós vamos retornar
+
+188
+00:17:39.820 --> 00:17:41.560
+uma função
+
+189
+00:17:41.560 --> 00:17:48.400
+que retorna o configuration override values. Então vai ser exatamente isso aqui que a gente vai passar.
+
+190
+00:17:50.720 --> 00:17:53.400
+Pronto. Agora ele não deu erro mais,
+
+191
+00:17:54.660 --> 00:17:58.200
+porque ele vai deixar ali a funçãozinha para ser executada.
+
+192
+00:17:58.780 --> 00:18:02.000
+E agora o importante é fazer a verificação se...
+
+193
+00:18:04.720 --> 00:18:06.000
+deixar se o índice
+
+194
+00:18:06.000 --> 00:18:08.000
+está definido e se o valor está
+
+195
+00:18:08.000 --> 00:18:10.000
+com o localhost na porta
+
+196
+00:18:10.000 --> 00:18:12.000
+9200.
+
+197
+00:18:12.000 --> 00:18:14.000
+Aí.
+
+198
+00:18:14.000 --> 00:18:16.000
+Pronto. Então agora
+
+199
+00:18:16.000 --> 00:18:18.000
+eu consigo em tempo de execução mudar o
+
+200
+00:18:18.000 --> 00:18:20.000
+valor que eu quiser. E veja que
+
+201
+00:18:20.000 --> 00:18:22.000
+não é uma configuração difícil de fazer.
+
+202
+00:18:22.000 --> 00:18:24.000
+Agora, quando
+
+203
+00:18:24.000 --> 00:18:27.000
+eu trabalho com essa definição,
+
+204
+00:18:28.680 --> 00:18:34.340
+essa notação aqui de ponto para poder acessar as informações, eu não vou ter um autocomplete,
+
+205
+00:18:34.340 --> 00:18:40.740
+mas eu poderia muito bem passar aqui, se eu quiser passar o tipo do valor obviamente
+
+206
+00:18:40.740 --> 00:18:47.560
+eu posso, esse aqui é uma string, e na hora de pegar o config service
+
+207
+00:18:47.560 --> 00:19:05.100
+eu posso passar aqui um config service e aí eu passaria assim, elastique search.host vai ser uma string.
+
+208
+00:19:06.260 --> 00:19:06.360
+A gente poderia criar um tipo.
+
+209
+00:19:07.940 --> 00:19:10.460
+Isso aqui seria apenas um tipo simples, porque agora
+
+210
+00:19:10.460 --> 00:19:11.080
+eu tenho
+
+211
+00:19:11.080 --> 00:19:14.700
+página.
+
+212
+00:19:15.480 --> 00:19:16.480
+Então eu poderia fazer isso também,
+
+213
+00:19:16.580 --> 00:19:17.520
+mas isso é uma melhoria.
+
+214
+00:19:19.580 --> 00:19:20.580
+Para poder ficar
+
+215
+00:19:20.580 --> 00:19:22.140
+fácil de acessar as informações,
+
+216
+00:19:22.140 --> 00:19:23.980
+fica registrado
+
+217
+00:19:23.980 --> 00:19:25.140
+essa informação aí também.
+
+218
+00:19:25.260 --> 00:19:28.740
+Então agora, nós temos o poder de fogo máximo aqui com esse configmod.
+
+219
+00:19:29.200 --> 00:19:33.840
+Essa, pessoal, é a melhor definição, todo o tempo que eu trabalho com o Nest,
+
+220
+00:19:33.840 --> 00:19:39.540
+é a melhor definição que eu já fiz para poder deixar o mais flexível possível.
+
+221
+00:19:40.040 --> 00:19:48.540
+Então, não interessa em qual teste você está, não interessa as variáveis de ambiente que estão definidas, né?
+
+222
+00:19:49.000 --> 00:19:54.900
+A gente consegue definir qualquer coisa em tempo de execução.
+
+223
+00:19:54.900 --> 00:20:01.980
+Então, obviamente, no Envy de teste, que ele está lendo aqui, a gente define ali algumas informações,
+
+224
+00:20:04.440 --> 00:20:10.200
+a gente define algumas informações, podem ser algumas informações padrões para não precisar ficar passando sempre tudo na hora de fazer o nosso teste.
+
+225
+00:20:10.280 --> 00:20:11.780
+Mas a questão vai ser justamente essa.
+
+226
+00:20:11.880 --> 00:20:15.080
+Com teste container 100, isso aqui seria muito complicado.
+
+227
+00:20:15.240 --> 00:20:18.740
+Os testes iam ficar muito poluídos, depois a gente acaba perdendo o controle.
+
+228
+00:20:19.240 --> 00:20:19.660
+Show de bola.
+
+229
+00:20:19.780 --> 00:20:23.260
+Então, feito isso, vamos configurar o módulo elástico que você vai achar na próxima aula.
+
+230
+00:20:23.400 --> 00:20:24.960
+É isso aí e até a próxima.
+

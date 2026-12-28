@@ -1,0 +1,950 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:02.960
+Olá, seja muito bem-vindo a mais uma aula aqui do nosso curso.
+
+2
+00:00:02.960 --> 00:00:06.600
+E na aula de hoje nós continuaremos trabalhando no nosso projeto de infraestrutura,
+
+3
+00:00:06.600 --> 00:00:08.840
+no projeto infra.messaging,
+
+4
+00:00:08.840 --> 00:00:13.720
+onde nós já criamos um consumidor genérico, nós temos aqui a classe Kafka Consumer,
+
+5
+00:00:13.720 --> 00:00:17.280
+que é totalmente agnóstica em relação ao message handler,
+
+6
+00:00:17.280 --> 00:00:20.320
+então ele recebe as mensagens de um determinado tópico,
+
+7
+00:00:20.320 --> 00:00:23.680
+desserializa essa mensagem de acordo com o tipo genérico
+
+8
+00:00:23.680 --> 00:00:26.080
+com o qual foi instanciada essa classe,
+
+9
+00:00:26.280 --> 00:00:32.080
+e então obtém a partir de Service Provider o handler para essa mensagem,
+
+10
+00:00:32.080 --> 00:00:34.560
+nós aqui chamamos o GetRequiredService,
+
+11
+00:00:34.560 --> 00:00:39.560
+passando a interface iMessageHandler com o tipo genérico tMessage,
+
+12
+00:00:39.560 --> 00:00:44.200
+então nós simplesmente passamos aqui o message model para esse handler,
+
+13
+00:00:44.200 --> 00:00:48.720
+nós temos esse desacoplamento entre o Kafka Consumer e o message handler.
+
+14
+00:00:48.720 --> 00:00:51.960
+Já temos também o message handler criado para a categoria,
+
+15
+00:00:51.960 --> 00:00:54.600
+e aqui o handler da mensagem faz o seguinte,
+
+16
+00:00:54.640 --> 00:00:58.240
+ele verifica a operação relacionada a essa mensagem,
+
+17
+00:00:58.240 --> 00:01:01.720
+e de acordo com a operação, cria um input específico,
+
+18
+00:01:01.720 --> 00:01:04.200
+e envia esse input para o mediator,
+
+19
+00:01:04.200 --> 00:01:08.280
+o mediator é encarregado de verificar qual é o use case
+
+20
+00:01:08.280 --> 00:01:12.040
+responsável por manipular esse input específico,
+
+21
+00:01:12.040 --> 00:01:16.280
+então entrega esse input para esse use case, certo?
+
+22
+00:01:16.280 --> 00:01:18.360
+O problema desse handler aqui
+
+23
+00:01:18.360 --> 00:01:21.320
+é que ele fere o princípio de single responsibility,
+
+24
+00:01:21.320 --> 00:01:24.280
+ele está executando várias operações,
+
+25
+00:01:24.320 --> 00:01:27.320
+e aqui nós podemos ter vários motivos
+
+26
+00:01:27.320 --> 00:01:29.960
+pelos quais esse método pode ser alterado,
+
+27
+00:01:29.960 --> 00:01:32.920
+pode ser mudado, o que não é algo legal.
+
+28
+00:01:32.920 --> 00:01:35.680
+O interessante seria que nós criássemos um event handler,
+
+29
+00:01:35.680 --> 00:01:37.880
+ou um message handler, melhor dizendo,
+
+30
+00:01:37.880 --> 00:01:40.920
+para cada um desses cenários, para o caso do saveCategory
+
+31
+00:01:40.920 --> 00:01:43.880
+e para o caso do deleteCategory.
+
+32
+00:01:43.880 --> 00:01:45.440
+Então, é esse o nosso desafio,
+
+33
+00:01:45.440 --> 00:01:49.520
+hoje nós vamos tentar desacoplar essas lógicas aqui,
+
+34
+00:01:49.520 --> 00:01:53.960
+nós vamos tentar criar um message handler para cada um desses cenários,
+
+35
+00:01:53.960 --> 00:01:55.800
+mas para que isso funcione,
+
+36
+00:01:55.800 --> 00:01:59.000
+nós precisamos de ter uma lógica aqui no Kafka Consumer
+
+37
+00:01:59.000 --> 00:02:02.320
+que, de acordo com uma mensagem recebida,
+
+38
+00:02:02.320 --> 00:02:04.560
+execute uma determinada operação
+
+39
+00:02:04.560 --> 00:02:08.560
+para identificar qual é o message handler para aquela mensagem.
+
+40
+00:02:08.560 --> 00:02:10.720
+Nós temos uma mensagem no mesmo formato,
+
+41
+00:02:10.720 --> 00:02:14.280
+mas de acordo com o operation, de acordo com o campo operação
+
+42
+00:02:14.280 --> 00:02:15.880
+que vem nessa mensagem,
+
+43
+00:02:15.880 --> 00:02:19.840
+ele precisa selecionar um message handler diferente, tá?
+
+44
+00:02:19.840 --> 00:02:23.520
+Então, essa abordagem aqui de simplesmente obter um getRequiredService
+
+45
+00:02:23.520 --> 00:02:27.800
+para iMessageRenderedTMessage não vai mais funcionar.
+
+46
+00:02:27.800 --> 00:02:32.120
+E, bom, com certeza existem várias formas de nós solucionarmos esse problema,
+
+47
+00:02:32.120 --> 00:02:35.880
+porém, a abordagem que eu adotei eu vou mostrar aqui para você,
+
+48
+00:02:35.880 --> 00:02:38.240
+mas você fique livre, fique à vontade aí
+
+49
+00:02:38.240 --> 00:02:40.880
+para tentar diferentes abordagens, tá?
+
+50
+00:02:40.880 --> 00:02:44.520
+Bom, nós iremos criar uma lista aqui,
+
+51
+00:02:44.520 --> 00:02:48.080
+será uma lista privada, readOnly,
+
+52
+00:02:48.080 --> 00:02:50.560
+e aqui o tipo genérico dessa lista será uma tupla,
+
+53
+00:02:50.560 --> 00:02:53.400
+então nós iremos trabalhar aqui com lista de tuplas.
+
+54
+00:02:53.400 --> 00:02:56.800
+O primeiro item dessa tupla será uma função
+
+55
+00:02:56.800 --> 00:03:02.000
+que vai receber um messageModel de TMessage.
+
+56
+00:03:02.000 --> 00:03:04.560
+TMessage é o nosso tipo genérico.
+
+57
+00:03:04.560 --> 00:03:07.720
+E vai retornar um booleano.
+
+58
+00:03:07.720 --> 00:03:10.800
+Nós vamos chamar esse item 1 de predicate.
+
+59
+00:03:10.800 --> 00:03:13.200
+Ou seja, nós teremos aqui uma função
+
+60
+00:03:13.200 --> 00:03:17.280
+que nós podemos passar um messageModel de TMessage
+
+61
+00:03:17.280 --> 00:03:19.200
+e essa função deve retornar um valor booleano,
+
+62
+00:03:19.200 --> 00:03:22.120
+ela deve executar alguma operação ali,
+
+63
+00:03:22.120 --> 00:03:24.520
+efetuar algum check,
+
+64
+00:03:24.520 --> 00:03:26.360
+e de acordo com as condições pré-estabelecidas
+
+65
+00:03:26.360 --> 00:03:30.160
+deve retornar true ou false, beleza?
+
+66
+00:03:30.160 --> 00:03:33.960
+Nós teremos aqui também como segundo item dessa tupla
+
+67
+00:03:33.960 --> 00:03:37.200
+um type, nós vamos chamar de type.
+
+68
+00:03:37.200 --> 00:03:41.600
+E essa lista será chamada de MessageHandlers.
+
+69
+00:03:41.600 --> 00:03:44.600
+E nós já vamos entender o motivo de nós termos essa lista, tá?
+
+70
+00:03:44.600 --> 00:03:47.840
+Provavelmente você já entendeu a ideia.
+
+71
+00:03:47.840 --> 00:03:51.880
+Nós vamos instanciar essa lista, MessageHandlers,
+
+72
+00:03:51.880 --> 00:03:55.240
+e aqui no nosso HandleMessageAsync
+
+73
+00:03:55.240 --> 00:03:58.480
+nós vamos comentar, por enquanto, a obtenção desse handler, tá?
+
+74
+00:03:58.480 --> 00:04:02.520
+Deixa eu remover aqui esse bookmark que eu acabei criando.
+
+75
+00:04:02.520 --> 00:04:04.680
+Deixa eu comentar.
+
+76
+00:04:04.680 --> 00:04:08.920
+Beleza, nós estamos desceralizando a mensagem aqui dentro.
+
+77
+00:04:08.920 --> 00:04:10.720
+E nós iremos agora fazer o seguinte,
+
+78
+00:04:10.720 --> 00:04:13.360
+nós vamos criar aqui um var
+
+79
+00:04:13.360 --> 00:04:16.440
+MessageHandlerType.
+
+80
+00:04:16.440 --> 00:04:19.000
+Nós queremos descobrir qual é o MessageHandler
+
+81
+00:04:19.000 --> 00:04:22.760
+responsável por fazer a manipulação
+
+82
+00:04:22.760 --> 00:04:25.000
+dessa mensagem que nós acabamos de receber.
+
+83
+00:04:25.000 --> 00:04:27.880
+Para isso, nós vamos chamar aqui o nosso MessageHandlers,
+
+84
+00:04:27.880 --> 00:04:30.080
+essa lista que nós acabamos de criar.
+
+85
+00:04:30.080 --> 00:04:32.880
+Nós vamos chamar aqui FirstOrderFull.
+
+86
+00:04:32.880 --> 00:04:36.640
+Nós vamos aqui criar um nome tuple, de tupla.
+
+87
+00:04:36.640 --> 00:04:41.000
+E nós iremos fazer o seguinte, predicate, invoke.
+
+88
+00:04:41.000 --> 00:04:44.240
+E vamos passar aqui MessageModel.
+
+89
+00:04:44.240 --> 00:04:47.880
+Vamos dizer que esse MessageModel é diferente de nulo, tá?
+
+90
+00:04:47.920 --> 00:04:50.680
+E aqui nós vamos retornar type.
+
+91
+00:04:50.680 --> 00:04:51.760
+Qual que é a ideia?
+
+92
+00:04:51.760 --> 00:04:55.680
+Nós temos esse MessageHandlers que possui uma série de predicados
+
+93
+00:04:55.680 --> 00:04:57.480
+e relacionado a cada um desses predicados,
+
+94
+00:04:57.480 --> 00:04:59.840
+nós temos um tipo específico.
+
+95
+00:04:59.840 --> 00:05:04.040
+Nós estamos verificando qual desses predicados
+
+96
+00:05:04.040 --> 00:05:07.320
+retorna true quando nós passamos MessageModel.
+
+97
+00:05:07.320 --> 00:05:09.960
+Quando isso acontecer, nós pegamos o primeiro caso,
+
+98
+00:05:09.960 --> 00:05:12.600
+o primeiro caso em que o predicado retorna true
+
+99
+00:05:12.600 --> 00:05:18.080
+e obtemos o tipo que está associado a esse predicado, certo?
+
+100
+00:05:18.080 --> 00:05:22.360
+E aqui nós obtemos o tipo do nosso MessageHandler.
+
+101
+00:05:22.360 --> 00:05:25.640
+Bom, nós teremos que fazer uma condição aqui que é a seguinte,
+
+102
+00:05:25.640 --> 00:05:29.080
+caso a gente não encontre um MessageHandlerType,
+
+103
+00:05:29.080 --> 00:05:33.960
+então nós vamos ter aqui esse MessageHandlerType isNull.
+
+104
+00:05:33.960 --> 00:05:35.800
+Nós poderíamos lançar uma exceção,
+
+105
+00:05:35.800 --> 00:05:37.720
+poderíamos enviar para um DLQ,
+
+106
+00:05:37.720 --> 00:05:40.360
+talvez a gente faça isso nas próximas aulas,
+
+107
+00:05:40.360 --> 00:05:42.920
+mas por enquanto nós vamos simplesmente logar.
+
+108
+00:05:42.920 --> 00:05:46.080
+Vamos aqui utilizar Logger, LogError
+
+109
+00:05:46.080 --> 00:05:49.120
+e nós teremos a seguinte mensagem.
+
+110
+00:05:49.120 --> 00:05:51.640
+Deixa eu copiar aqui e colar.
+
+111
+00:05:51.640 --> 00:05:53.560
+Nenhum dos MessageHandlers,
+
+112
+00:05:53.560 --> 00:05:56.160
+nenhum dos predicados dos MessageHandlers
+
+113
+00:05:56.160 --> 00:05:58.080
+foi satisfeito pela mensagem
+
+114
+00:05:58.080 --> 00:06:00.840
+e estamos logando a mensagem inteira aqui.
+
+115
+00:06:00.840 --> 00:06:02.840
+Nesse caso, nós vamos simplesmente retornar,
+
+116
+00:06:02.840 --> 00:06:04.320
+ou seja, não fizemos nada.
+
+117
+00:06:04.320 --> 00:06:07.000
+Verificamos que não há nenhum MessageHandler
+
+118
+00:06:07.000 --> 00:06:10.200
+que consiga fazer o handle dessa mensagem, certo?
+
+119
+00:06:10.200 --> 00:06:11.560
+Então, retornamos.
+
+120
+00:06:11.560 --> 00:06:13.520
+Caso a gente tenha um MessageHandlerType,
+
+121
+00:06:13.520 --> 00:06:17.000
+caso um dos predicados aqui tenha sido atendido,
+
+122
+00:06:17.000 --> 00:06:20.200
+nós podemos obter o nosso MessageHandler
+
+123
+00:06:20.200 --> 00:06:22.000
+a partir do ServiceProvider.
+
+124
+00:06:22.000 --> 00:06:23.440
+Então, nós faremos o seguinte,
+
+125
+00:06:23.440 --> 00:06:28.360
+nós teremos aqui var handler,
+
+126
+00:06:28.360 --> 00:06:33.480
+nós vamos obter ele a partir de scope.serviceProvider
+
+127
+00:06:33.480 --> 00:06:36.920
+e vamos aqui obter um getRequiredService
+
+128
+00:06:36.920 --> 00:06:40.320
+e agora nós vamos passar como parâmetro
+
+129
+00:06:40.320 --> 00:06:42.400
+o MessageHandlerType.
+
+130
+00:06:42.400 --> 00:06:45.480
+Porém, esse cara aqui, ele nos retorna um object,
+
+131
+00:06:45.480 --> 00:06:48.120
+portanto, nós precisamos de fazer um cast.
+
+132
+00:06:48.120 --> 00:06:50.360
+Nós vamos fazer um cast para
+
+133
+00:06:50.360 --> 00:06:55.400
+imessageHandler de theMessage.
+
+134
+00:06:55.400 --> 00:06:57.280
+E agora nós já não temos mais nenhum problema.
+
+135
+00:06:57.280 --> 00:07:00.560
+Nós podemos aqui executar o nosso handler
+
+136
+00:07:00.560 --> 00:07:01.800
+chamando randomMessage.
+
+137
+00:07:01.800 --> 00:07:05.280
+Nós podemos ter aqui uma outra verificação que é a seguinte,
+
+138
+00:07:05.280 --> 00:07:09.560
+se o handler, por algum motivo, for igual a nulo.
+
+139
+00:07:09.560 --> 00:07:13.440
+Esse motivo seria o fato de nós registrarmos um handler
+
+140
+00:07:13.440 --> 00:07:14.760
+aqui no nosso consumidor,
+
+141
+00:07:14.760 --> 00:07:17.920
+porém nós não termos registrado lá no ServiceProvider.
+
+142
+00:07:17.920 --> 00:07:20.040
+Nós vamos ter uma mensagem de erro e vamos retornar.
+
+143
+00:07:20.040 --> 00:07:22.560
+Então, deixa eu copiar aqui e beleza.
+
+144
+00:07:22.560 --> 00:07:25.560
+Então, nós temos aqui nenhum MessageHandler
+
+145
+00:07:25.560 --> 00:07:29.600
+encontrado do tipo e temos MessageHandlerType.
+
+146
+00:07:29.600 --> 00:07:31.600
+Deixa eu só pegar esse cara aqui
+
+147
+00:07:31.600 --> 00:07:36.720
+e ajustar o nome, MessageHandlerType.
+
+148
+00:07:36.720 --> 00:07:40.640
+Nós temos um S a mais aqui, então deixa eu remover esse R,
+
+149
+00:07:40.640 --> 00:07:44.040
+esse S, melhor dizendo, MessageHandlerType.
+
+150
+00:07:44.040 --> 00:07:46.760
+Aqui, deixa eu remover aqui também,
+
+151
+00:07:46.760 --> 00:07:52.360
+ajustar aqui em todas as ocorrências e beleza.
+
+152
+00:07:52.360 --> 00:07:54.400
+Então, a lógica é essa, nós temos aqui um warning,
+
+153
+00:07:54.400 --> 00:07:55.640
+deixa eu verificar.
+
+154
+00:07:55.640 --> 00:08:00.400
+Ah, sim, vamos colocar aqui nullable e beleza.
+
+155
+00:08:00.520 --> 00:08:03.600
+E essa daqui é a lógica que nós temos para obter
+
+156
+00:08:03.600 --> 00:08:06.760
+diferentes MessageHandlers de acordo com a mensagem.
+
+157
+00:08:06.760 --> 00:08:08.960
+Então, nós podemos registrar os MessageHandlers
+
+158
+00:08:08.960 --> 00:08:11.960
+com um predicado específico e aquele handler,
+
+159
+00:08:11.960 --> 00:08:15.000
+ele só vai ser chamado caso essa condição
+
+160
+00:08:15.000 --> 00:08:19.200
+estabelecida nesse predicado seja atendida.
+
+161
+00:08:19.200 --> 00:08:22.680
+E bom, nós precisamos de alguma forma alimentar essa lista.
+
+162
+00:08:22.680 --> 00:08:24.720
+Então, esse MessageHandlers aqui
+
+163
+00:08:24.720 --> 00:08:27.040
+precisa ser alimentado de alguma forma.
+
+164
+00:08:27.040 --> 00:08:30.040
+Para isso, nós iremos criar um método aqui dentro,
+
+165
+00:08:30.040 --> 00:08:31.640
+que será o seguinte método.
+
+166
+00:08:31.640 --> 00:08:36.400
+Método público void AddMessageHandler.
+
+167
+00:08:36.400 --> 00:08:38.560
+E aqui nós teremos um tipo genérico,
+
+168
+00:08:38.560 --> 00:08:41.000
+que será o tipo do nosso MessageHandler
+
+169
+00:08:41.000 --> 00:08:42.800
+e nós teremos um predicado,
+
+170
+00:08:42.800 --> 00:08:46.640
+nós teremos aqui um MessageModel,
+
+171
+00:08:46.640 --> 00:08:52.400
+uma função de MessageModel de tMessage que retorna um bool.
+
+172
+00:08:52.400 --> 00:08:55.120
+E nós vamos chamar aqui de predicate.
+
+173
+00:08:55.120 --> 00:08:59.920
+E nós iremos passar aqui, chamar MessageHandlers.add
+
+174
+00:08:59.920 --> 00:09:01.280
+e vamos criar uma tupla,
+
+175
+00:09:01.280 --> 00:09:03.880
+onde o primeiro item vai ser o predicate
+
+176
+00:09:03.880 --> 00:09:09.000
+e o segundo item vai ser o type of t, certo?
+
+177
+00:09:09.000 --> 00:09:10.600
+E dessa forma aqui,
+
+178
+00:09:10.600 --> 00:09:15.240
+nós conseguimos registrar todos os nossos MessageHandlers.
+
+179
+00:09:15.240 --> 00:09:17.840
+Bom, para verificar se essa lógica toda aqui funciona,
+
+180
+00:09:17.840 --> 00:09:19.360
+nós podemos fazer o seguinte teste.
+
+181
+00:09:19.360 --> 00:09:22.600
+Vamos voltar até o nosso ServiceRegistration
+
+182
+00:09:22.600 --> 00:09:27.800
+e nós vamos aqui atribuir a instância do nosso Kafka Consumer
+
+183
+00:09:27.800 --> 00:09:31.400
+a uma variável, vamos chamar aqui de Consumer, beleza.
+
+184
+00:09:31.400 --> 00:09:33.240
+E logo em seguida, nós teremos o seguinte,
+
+185
+00:09:33.240 --> 00:09:36.440
+Consumer.addMessageHandler.
+
+186
+00:09:36.440 --> 00:09:39.560
+Nós vamos passar o MessageHandler,
+
+187
+00:09:39.560 --> 00:09:42.400
+categoria MessageHandler
+
+188
+00:09:42.400 --> 00:09:44.720
+e nós iremos passar aqui como predicado.
+
+189
+00:09:44.720 --> 00:09:48.960
+Por enquanto, nós vamos ignorar o que nós estamos recebendo,
+
+190
+00:09:48.960 --> 00:09:50.560
+vamos ignorar a mensagem
+
+191
+00:09:50.560 --> 00:09:53.120
+e vamos simplesmente retornar um true.
+
+192
+00:09:53.120 --> 00:09:56.400
+Ou seja, esse predicado, ele sempre retorna um true.
+
+193
+00:09:56.400 --> 00:09:57.920
+Então, na hora que a mensagem chegar,
+
+194
+00:09:57.920 --> 00:10:01.200
+ele vai percorrer a lista de MessageHandlers
+
+195
+00:10:01.200 --> 00:10:04.000
+e o primeiro item vai ser um predicado que retorna true,
+
+196
+00:10:04.000 --> 00:10:09.360
+então ele já vai obter aqui o tipo categoria MessageHandler, beleza?
+
+197
+00:10:09.360 --> 00:10:14.640
+Então, dessa forma, nós já conseguimos
+
+198
+00:10:14.640 --> 00:10:17.000
+fazer com que o nosso Kafka Consumer
+
+199
+00:10:17.000 --> 00:10:23.480
+seja capaz, de acordo com a mensagem,
+
+200
+00:10:23.480 --> 00:10:27.480
+obter um tipo de MessageHandler diferente.
+
+201
+00:10:27.480 --> 00:10:29.160
+Bom, para que isso funcione,
+
+202
+00:10:29.160 --> 00:10:32.480
+nós precisamos também de fazer o seguinte,
+
+203
+00:10:32.480 --> 00:10:35.640
+ao invés de nós passarmos aqui esse cara,
+
+204
+00:10:35.640 --> 00:10:37.920
+diretamente esse categoria MessageHandler,
+
+205
+00:10:37.920 --> 00:10:40.280
+nós podemos passar esse tipo aqui,
+
+206
+00:10:40.280 --> 00:10:44.120
+esse tipo iMessageHandler de categoria PayloadModel.
+
+207
+00:10:44.120 --> 00:10:45.160
+Por quê?
+
+208
+00:10:45.160 --> 00:10:50.160
+Porque esse cara aqui que está registrado no nosso ServiceProvider,
+
+209
+00:10:50.160 --> 00:10:53.040
+se nós passarmos categoria MessageHandler,
+
+210
+00:10:53.040 --> 00:10:55.280
+nós teremos que registrar o categoria MessageHandler
+
+211
+00:10:55.280 --> 00:10:56.960
+diretamente sem a interface,
+
+212
+00:10:56.960 --> 00:10:58.680
+o que não é um problema também, tá?
+
+213
+00:10:58.680 --> 00:11:00.720
+Mas nesse caso, eu vou deixar aqui,
+
+214
+00:11:00.720 --> 00:11:04.320
+dessa forma, o nosso MessageHandler vai ser o MessageHandler
+
+215
+00:11:04.320 --> 00:11:06.040
+de categoria PayloadModel
+
+216
+00:11:06.040 --> 00:11:10.720
+e na hora que o nosso Kafka Consumer solicitar esse serviço aqui,
+
+217
+00:11:10.720 --> 00:11:12.520
+o próprio ServiceProvider já vai entender
+
+218
+00:11:12.520 --> 00:11:15.920
+que ele precisa de uma instância de categoria MessageHandler.
+
+219
+00:11:15.920 --> 00:11:19.360
+E beleza, uma vez que nós tenhamos já registrado o MessageHandler
+
+220
+00:11:19.360 --> 00:11:20.960
+dentro do nosso consumidor,
+
+221
+00:11:20.960 --> 00:11:25.000
+nós podemos retornar aqui o nosso consumidor.
+
+222
+00:11:25.000 --> 00:11:27.640
+Bom, vamos verificar se essa lógica aqui funciona, né?
+
+223
+00:11:27.640 --> 00:11:30.560
+Vamos até os nossos testes end-to-end
+
+224
+00:11:30.560 --> 00:11:33.200
+e vamos aqui até a categoria ConsumerTest,
+
+225
+00:11:33.200 --> 00:11:38.560
+vamos executar todos os testes dessa classe, RunAll,
+
+226
+00:11:38.560 --> 00:11:41.760
+e como nós já estamos acostumados, esses testes demoram,
+
+227
+00:11:41.760 --> 00:11:45.040
+eu vou pausar a gravação da aula
+
+228
+00:11:45.040 --> 00:11:48.440
+e eu volto com você assim que os testes foram executados.
+
+229
+00:11:48.440 --> 00:11:50.400
+Beleza, os testes já foram executados
+
+230
+00:11:50.400 --> 00:11:51.840
+e todos eles passaram.
+
+231
+00:11:51.840 --> 00:11:54.640
+Então, nós já temos aqui o que nós precisamos
+
+232
+00:11:54.640 --> 00:11:58.400
+para registrar diferentes MessageHandlers para um consumidor.
+
+233
+00:11:58.400 --> 00:12:01.200
+Agora, a nossa próxima tarefa é separar aqui
+
+234
+00:12:01.200 --> 00:12:04.200
+as responsabilidades desse catégorio MessageHandler
+
+235
+00:12:04.200 --> 00:12:06.200
+em diferentes MessageHandlers.
+
+236
+00:12:06.200 --> 00:12:08.280
+Porém, nós faremos isso na nossa próxima aula.
+
+237
+00:12:08.280 --> 00:12:10.800
+Eu espero que você tenha gostado e nós nos vemos lá.
+

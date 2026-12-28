@@ -67,5 +67,5 @@ if x.exists():
 its={i:u for i,u in its.items() if not (M/f'{i}.md').exists()}
 with ThreadPoolExecutor(4) as ex:
     for i,u,st,t in ex.map(pega,its.items()):
-        if t: (M/f'{i}.md').write_text(f'Fonte: <{u}>\n\n{t}\n',encoding='utf8')
+        if t and t.strip(): (M/f'{i}.md').write_text(f'Fonte: <{u}>\n\n{t}\n',encoding='utf8')
         print(i,st,len(t or ''),u.split('?')[0][:90])

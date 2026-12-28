@@ -1,0 +1,1782 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.000
+Olá pessoal, sejam muito bem-vindos a mais uma aula aqui do nosso curso e nessa aula nós iremos trabalhar em dois cenários muito específicos
+
+2
+00:00:06.000 --> 00:00:10.000
+um cenário em que o usuário faz a requisição enviando um token inválido
+
+3
+00:00:10.000 --> 00:00:14.000
+e um cenário em que o usuário possui um token inválido, ou seja, ele foi autenticado corretamente
+
+4
+00:00:14.000 --> 00:00:18.000
+porém ele não possui permissão de acesso àquele endpoint específico
+
+5
+00:00:18.000 --> 00:00:23.000
+e nós faremos isso, pessoal, para cada um dos endpoints que nós criamos na nossa aplicação
+
+6
+00:00:23.000 --> 00:00:27.000
+com exceção do upload de vídeo ali, que é um pouco diferente, trabalha com multi-platform dele
+
+7
+00:00:27.000 --> 00:00:33.000
+nós teríamos que customizar muito, e aí não faz muito sentido, já que ele está dentro do mesmo controller de vídeos
+
+8
+00:00:33.000 --> 00:00:39.000
+e ele herda todas as regras de autenticação e autorização definidas ali para aquele controller, beleza?
+
+9
+00:00:39.000 --> 00:00:45.000
+O primeiro passo, pessoal, é nós irmos aqui na nossa solução Explorer, no projeto de testes end-to-end
+
+10
+00:00:45.000 --> 00:00:51.000
+e dentro da pasta API nós criarmos um novo diretório chamado de Authorization
+
+11
+00:00:52.000 --> 00:01:01.000
+Beleza? Nós iremos aqui adicionar duas classes, a primeira delas será o nosso AuthorizationFicture
+
+12
+00:01:04.000 --> 00:01:09.000
+Beleza? E nós teremos também a nossa AuthorizationTest
+
+13
+00:01:13.000 --> 00:01:19.000
+Beleza, vamos aqui trabalhar na Ficture primeiro, já vamos remover todos os usings que nós não estamos utilizando
+
+14
+00:01:19.000 --> 00:01:25.000
+a criação dessa Ficture segue o mesmo padrão de todas as Fictures que nós já definimos até aqui
+
+15
+00:01:25.000 --> 00:01:28.000
+então eu vou colar aqui o código que eu já tenho pronto
+
+16
+00:01:28.000 --> 00:01:34.000
+então nós temos a AuthorizationFictureCollection, porque nós precisamos de uma Collection para a nossa Ficture
+
+17
+00:01:34.000 --> 00:01:39.000
+e nós temos que a AuthorizationFicture herda de BaseFicture, perfeito?
+
+18
+00:01:39.000 --> 00:01:42.000
+então nós já temos essa classe aqui definida
+
+19
+00:01:42.000 --> 00:01:47.000
+para a AuthorizationTest, nós vamos seguir também um padrão bastante semelhante
+
+20
+00:01:47.000 --> 00:01:52.000
+onde nós teremos uma instância da nossa Ficture que nós acabamos de criar
+
+21
+00:01:52.000 --> 00:01:57.000
+então nós teremos aqui a AuthorizationFicture, beleza
+
+22
+00:01:57.000 --> 00:02:02.000
+nós vamos colocar aqui essa classe como pública, certo?
+
+23
+00:02:02.000 --> 00:02:08.000
+nós vamos colocar aqui a nossa Notation para os nossos testes
+
+24
+00:02:08.000 --> 00:02:11.000
+podemos inclusive pegar de algum outro teste que nós já tenhamos criado
+
+25
+00:02:11.000 --> 00:02:16.000
+nós temos aqui Collection e o nome da nossa Ficture
+
+26
+00:02:16.000 --> 00:02:21.000
+e que no caso é a AuthorizationFicture
+
+27
+00:02:21.000 --> 00:02:25.000
+perfeito, vamos importar aqui a XUnit
+
+28
+00:02:25.000 --> 00:02:28.000
+nós vamos aqui definir um construtor
+
+29
+00:02:28.000 --> 00:02:31.000
+para nós recebermos essa instância
+
+30
+00:02:31.000 --> 00:02:35.000
+e nós vamos definir duas constantes aqui também pessoal
+
+31
+00:02:35.000 --> 00:02:46.000
+a primeira delas será a constante de UnauthorizedUser
+
+32
+00:02:46.000 --> 00:02:49.000
+e o nome pessoal desse usuário sem autorização
+
+33
+00:02:49.000 --> 00:02:54.000
+é o nome que nós definimos ali quando nós estávamos exportando o Realm
+
+34
+00:02:54.000 --> 00:02:57.000
+do nosso ambiente de desenvolvimento para nós importarmos
+
+35
+00:02:57.000 --> 00:03:01.000
+no nosso container de testes end-to-end, beleza?
+
+36
+00:03:01.000 --> 00:03:03.000
+nós vamos utilizar o mesmo usuário aqui
+
+37
+00:03:03.000 --> 00:03:07.000
+nós criamos aquele usuário especificamente para trabalhar nesse cenário de teste aqui
+
+38
+00:03:07.000 --> 00:03:12.000
+Unauthorized, não sei se é assim mesmo que nós definimos
+
+39
+00:03:12.000 --> 00:03:14.000
+depois nós vamos conferir
+
+40
+00:03:14.000 --> 00:03:16.000
+e nós precisamos também da senha
+
+41
+00:03:16.000 --> 00:03:19.000
+a senha é a mesma senha que nós utilizamos em todos os demais usuários
+
+42
+00:03:19.000 --> 00:03:22.000
+então nós iremos aqui criar também uma constante
+
+43
+00:03:22.000 --> 00:03:30.000
+UnauthorizedPassword123456
+
+44
+00:03:30.000 --> 00:03:33.000
+perfeito, então nós iremos aqui
+
+45
+00:03:33.000 --> 00:03:35.000
+ter um fact, primeiro nós teremos um fact
+
+46
+00:03:35.000 --> 00:03:37.000
+mas depois nós vamos alterar isso para um theory
+
+47
+00:03:37.000 --> 00:03:41.000
+nós vamos ter aqui um método assíncrono
+
+48
+00:03:41.000 --> 00:03:43.000
+que se chamará
+
+49
+00:03:43.000 --> 00:03:46.000
+vamos verificar aqui o nome mais adequado
+
+50
+00:03:46.000 --> 00:03:52.000
+UnauthenticatedUserTest
+
+51
+00:03:52.000 --> 00:03:56.000
+nós vamos testar o cenário de um usuário não autenticado
+
+52
+00:03:56.000 --> 00:03:59.000
+e nós iremos ter um cenário também parecido com esse
+
+53
+00:03:59.000 --> 00:04:01.000
+porém agora não autorizado
+
+54
+00:04:01.000 --> 00:04:05.000
+o usuário ele está autenticado, possui um token válido
+
+55
+00:04:05.000 --> 00:04:07.000
+porém não está autorizado
+
+56
+00:04:07.000 --> 00:04:14.000
+então nós teremos UnauthorizedUserTest
+
+57
+00:04:14.000 --> 00:04:17.000
+e bom, nós vamos precisar trabalhar ali pessoal
+
+58
+00:04:17.000 --> 00:04:19.000
+dentro do nosso API Client
+
+59
+00:04:19.000 --> 00:04:21.000
+a classe que nós utilizamos para fazer as chamadas
+
+60
+00:04:21.000 --> 00:04:23.000
+porque agora
+
+61
+00:04:23.000 --> 00:04:25.000
+deixa eu só verificar aqui
+
+62
+00:04:25.000 --> 00:04:29.000
+API Base, API Client
+
+63
+00:04:29.000 --> 00:04:31.000
+perfeito, nós já temos aqui o método
+
+64
+00:04:31.000 --> 00:04:33.000
+para nós obtermos um token
+
+65
+00:04:33.000 --> 00:04:35.000
+porém ao invés de nós chamarmos aqui o método push
+
+66
+00:04:35.000 --> 00:04:38.000
+o método put, nós iremos criar um método
+
+67
+00:04:38.000 --> 00:04:42.000
+e ele recebe simplesmente um httpRequestMessage
+
+68
+00:04:42.000 --> 00:04:45.000
+e ali dentro desse httpRequestMessage
+
+69
+00:04:45.000 --> 00:04:48.000
+tem todas as informações relativas àquela requisição
+
+70
+00:04:48.000 --> 00:04:51.000
+inclusive headers, inclusive o método da requisição
+
+71
+00:04:51.000 --> 00:04:53.000
+o path e assim por diante
+
+72
+00:04:53.000 --> 00:04:55.000
+então será um método bem genérico
+
+73
+00:04:55.000 --> 00:04:57.000
+vocês vão ver que é um método bem simples
+
+74
+00:04:57.000 --> 00:05:01.000
+nós teremos aqui asyncTask
+
+75
+00:05:01.000 --> 00:05:05.000
+deixa eu só pegar a definição aqui correta do método
+
+76
+00:05:05.000 --> 00:05:08.000
+e esse método ele vai retornar também
+
+77
+00:05:08.000 --> 00:05:12.000
+um httpResponseMessage
+
+78
+00:05:12.000 --> 00:05:14.000
+ele chamará ascendAsync
+
+79
+00:05:14.000 --> 00:05:19.000
+e nós iremos receber aqui o httpRequestMessage
+
+80
+00:05:19.000 --> 00:05:21.000
+que é o nosso request
+
+81
+00:05:21.000 --> 00:05:23.000
+e a única coisa que ele vai fazer, pessoal, esse método
+
+82
+00:05:23.000 --> 00:05:25.000
+é chamar aqui o nosso API Client
+
+83
+00:05:25.000 --> 00:05:28.000
+e passar o ascendAsync com esse request
+
+84
+00:05:28.000 --> 00:05:30.000
+porém nós precisamos dar aqui um await
+
+85
+00:05:30.000 --> 00:05:33.000
+uma vez que nós estamos trabalhando com métodos assíncronos
+
+86
+00:05:33.000 --> 00:05:34.000
+e é isso
+
+87
+00:05:34.000 --> 00:05:36.000
+e nós precisamos fazer isso, pessoal
+
+88
+00:05:36.000 --> 00:05:38.000
+porque nós vamos trabalhar ali com diferentes endpoints
+
+89
+00:05:38.000 --> 00:05:41.000
+que possuem diferentes paths
+
+90
+00:05:41.000 --> 00:05:43.000
+e também diferentes métodos
+
+91
+00:05:43.000 --> 00:05:45.000
+e além disso nós precisamos passar
+
+92
+00:05:45.000 --> 00:05:49.000
+o Axis Token ali no header de autorização
+
+93
+00:05:49.000 --> 00:05:52.000
+dessa forma sobrescrevendo o header
+
+94
+00:05:52.000 --> 00:05:55.000
+que nós definimos aqui como default para o nosso httpClient
+
+95
+00:05:55.000 --> 00:05:57.000
+nós já não queremos mais esse Axis Token inválido
+
+96
+00:05:57.000 --> 00:06:00.000
+nós estamos trabalhando com Axis Token inválido
+
+97
+00:06:00.000 --> 00:06:02.000
+ou sem autorização
+
+98
+00:06:02.000 --> 00:06:05.000
+perfeito, vamos voltar aqui ao nosso authorizationTest
+
+99
+00:06:05.000 --> 00:06:11.000
+e nós iremos então definir o nosso httpRequestMessage
+
+100
+00:06:11.000 --> 00:06:14.000
+que é aquele método que nós criamos, espera
+
+101
+00:06:14.000 --> 00:06:16.000
+deixa eu ajustar aqui
+
+102
+00:06:16.000 --> 00:06:18.000
+nós vamos passar aqui
+
+103
+00:06:18.000 --> 00:06:23.000
+nós vamos criar, na verdade, essa variável como de request
+
+104
+00:06:23.000 --> 00:06:25.000
+nós vamos dar um new
+
+105
+00:06:25.000 --> 00:06:28.000
+aqui nós precisamos passar o método
+
+106
+00:06:28.000 --> 00:06:30.000
+eu vou definir aqui o método
+
+107
+00:06:30.000 --> 00:06:32.000
+httpMethod
+
+108
+00:06:32.000 --> 00:06:36.000
+e aqui eu gostaria de testar simplesmente um único cenário
+
+109
+00:06:36.000 --> 00:06:39.000
+para nós vermos aqui se vai funcionar essa implementação
+
+110
+00:06:39.000 --> 00:06:43.000
+e depois nós transformamos esse método aqui no método genérico
+
+111
+00:06:43.000 --> 00:06:45.000
+eu vou testar o GET aqui
+
+112
+00:06:45.000 --> 00:06:47.000
+do nosso
+
+113
+00:06:47.000 --> 00:06:49.000
+vamos verificar, catégores
+
+114
+00:06:49.000 --> 00:06:51.000
+vamos fazer uma chamada
+
+115
+00:06:51.000 --> 00:06:53.000
+ao catégores
+
+116
+00:06:53.000 --> 00:06:55.000
+certo
+
+117
+00:06:55.000 --> 00:06:59.000
+e aqui nós precisamos definir o header
+
+118
+00:06:59.000 --> 00:07:01.000
+authorization
+
+119
+00:07:01.000 --> 00:07:03.000
+que é um authentication
+
+120
+00:07:07.000 --> 00:07:09.000
+authentication
+
+121
+00:07:09.000 --> 00:07:11.000
+header value
+
+122
+00:07:11.000 --> 00:07:13.000
+vamos cortar aqui
+
+123
+00:07:13.000 --> 00:07:15.000
+a namespace
+
+124
+00:07:15.000 --> 00:07:17.000
+beleza
+
+125
+00:07:17.000 --> 00:07:19.000
+e é um bear
+
+126
+00:07:19.000 --> 00:07:21.000
+e aqui nós vamos passar um token válido
+
+127
+00:07:21.000 --> 00:07:23.000
+e um token válido pode ser invalid
+
+128
+00:07:23.000 --> 00:07:27.000
+ou seja, se o usuário nos enviar um header
+
+129
+00:07:27.000 --> 00:07:29.000
+com o token bear
+
+130
+00:07:29.000 --> 00:07:31.000
+mas nos passar invalid, por exemplo
+
+131
+00:07:31.000 --> 00:07:33.000
+nós não podemos dar acesso ao usuário, certo?
+
+132
+00:07:33.000 --> 00:07:35.000
+não faz o menor sentido
+
+133
+00:07:35.000 --> 00:07:38.000
+e agora sim, nós podemos fazer a nossa chamada
+
+134
+00:07:38.000 --> 00:07:40.000
+nós vamos dar um await aqui
+
+135
+00:07:40.000 --> 00:07:42.000
+para a nossa feature API Client
+
+136
+00:07:42.000 --> 00:07:44.000
+dar um send async passando esse request
+
+137
+00:07:44.000 --> 00:07:46.000
+e o que nós esperamos, pessoal?
+
+138
+00:07:46.000 --> 00:07:48.000
+muito simples, nós esperamos que
+
+139
+00:07:48.000 --> 00:07:50.000
+o status code
+
+140
+00:07:50.000 --> 00:07:52.000
+do nosso response
+
+141
+00:07:52.000 --> 00:07:54.000
+deve ser
+
+142
+00:07:54.000 --> 00:07:56.000
+http status code
+
+143
+00:07:56.000 --> 00:07:58.000
+ponto
+
+144
+00:07:58.000 --> 00:08:00.000
+unauthorized 401
+
+145
+00:08:00.000 --> 00:08:02.000
+beleza
+
+146
+00:08:04.000 --> 00:08:06.000
+vamos importar aqui o system.net
+
+147
+00:08:06.000 --> 00:08:08.000
+nós teremos agora
+
+148
+00:08:08.000 --> 00:08:10.000
+a implementação
+
+149
+00:08:10.000 --> 00:08:12.000
+para o unauthorized
+
+150
+00:08:12.000 --> 00:08:14.000
+que é bastante similar
+
+151
+00:08:14.000 --> 00:08:16.000
+inclusive eu vou copiar aqui
+
+152
+00:08:16.000 --> 00:08:18.000
+esse mesmo trecho de código
+
+153
+00:08:18.000 --> 00:08:20.000
+porém agora nós vamos precisar
+
+154
+00:08:20.000 --> 00:08:22.000
+de um token válido, certo?
+
+155
+00:08:22.000 --> 00:08:24.000
+um token válido porém sem permissão
+
+156
+00:08:24.000 --> 00:08:26.000
+nós vamos chamar
+
+157
+00:08:26.000 --> 00:08:28.000
+a nossa feature
+
+158
+00:08:28.000 --> 00:08:30.000
+await feature
+
+159
+00:08:30.000 --> 00:08:32.000
+API Client
+
+160
+00:08:32.000 --> 00:08:34.000
+dentro do API Client nós definimos o método
+
+161
+00:08:34.000 --> 00:08:36.000
+get access token async
+
+162
+00:08:36.000 --> 00:08:38.000
+onde nós passamos o usuário
+
+163
+00:08:38.000 --> 00:08:40.000
+por isso que nós definimos a constante
+
+164
+00:08:40.000 --> 00:08:42.000
+unauthorized user e a senha
+
+165
+00:08:42.000 --> 00:08:44.000
+unauthorized password
+
+166
+00:08:44.000 --> 00:08:46.000
+e aqui nós temos o nosso token
+
+167
+00:08:46.000 --> 00:08:48.000
+portanto nós podemos
+
+168
+00:08:48.000 --> 00:08:50.000
+passar esse token aqui no nosso header
+
+169
+00:08:50.000 --> 00:08:52.000
+e agora ao invés de um unauthorized
+
+170
+00:08:52.000 --> 00:08:54.000
+nós esperamos um forbidden
+
+171
+00:08:54.000 --> 00:08:56.000
+um 403
+
+172
+00:08:56.000 --> 00:08:58.000
+então é bom também que fique claro para vocês
+
+173
+00:08:58.000 --> 00:09:00.000
+e a diferença entre o 401
+
+174
+00:09:00.000 --> 00:09:02.000
+e o 403
+
+175
+00:09:02.000 --> 00:09:04.000
+401 é quando o usuário não está autenticado
+
+176
+00:09:04.000 --> 00:09:06.000
+não possui o token válido
+
+177
+00:09:06.000 --> 00:09:08.000
+ou não possui nenhum token
+
+178
+00:09:08.000 --> 00:09:10.000
+403 é quando o usuário está autenticado
+
+179
+00:09:10.000 --> 00:09:12.000
+porém não possui acesso a um recurso
+
+180
+00:09:12.000 --> 00:09:14.000
+beleza, nós vamos dar um build aqui
+
+181
+00:09:14.000 --> 00:09:16.000
+no nosso projeto
+
+182
+00:09:16.000 --> 00:09:18.000
+para nós executarmos
+
+183
+00:09:18.000 --> 00:09:20.000
+esses dois casos de teste e verificar se está tudo certo
+
+184
+00:09:24.000 --> 00:09:26.000
+está executando aqui
+
+185
+00:09:28.000 --> 00:09:30.000
+todos os nove projetos foram
+
+186
+00:09:30.000 --> 00:09:32.000
+compilados com sucesso
+
+187
+00:09:32.000 --> 00:09:34.000
+e aqui nós temos um no traits
+
+188
+00:09:34.000 --> 00:09:36.000
+porque nós não definimos os traits
+
+189
+00:09:36.000 --> 00:09:38.000
+nós vamos definir depois
+
+190
+00:09:38.000 --> 00:09:40.000
+e nós vamos executá-los
+
+191
+00:09:40.000 --> 00:09:42.000
+vamos esperar que tudo funcione
+
+192
+00:09:42.000 --> 00:09:44.000
+conforme esperado
+
+193
+00:09:44.000 --> 00:09:46.000
+demora um pouquinho como vocês já sabem
+
+194
+00:09:46.000 --> 00:09:48.000
+até subir a aplicação
+
+195
+00:09:48.000 --> 00:09:50.000
+mas a execução vai ser rápida
+
+196
+00:09:52.000 --> 00:09:54.000
+nós temos aqui um erro
+
+197
+00:09:56.000 --> 00:09:58.000
+era esperado um 403
+
+198
+00:09:58.000 --> 00:10:00.000
+porém encontrou um 401
+
+199
+00:10:00.000 --> 00:10:02.000
+provavelmente porque nós estamos
+
+200
+00:10:02.000 --> 00:10:04.000
+enviando alguma informação
+
+201
+00:10:04.000 --> 00:10:06.000
+errada aqui nessa requisição
+
+202
+00:10:06.000 --> 00:10:08.000
+deixa eu verificar
+
+203
+00:10:08.000 --> 00:10:10.000
+se nós esquecemos de algum detalhe
+
+204
+00:10:10.000 --> 00:10:12.000
+ele está dizendo
+
+205
+00:10:12.000 --> 00:10:14.000
+que o usuário não está autenticado
+
+206
+00:10:14.000 --> 00:10:16.000
+mas aparentemente nós temos um token
+
+207
+00:10:16.000 --> 00:10:18.000
+aqui, vamos verificar se nós temos um token
+
+208
+00:10:18.000 --> 00:10:20.000
+válido, talvez eu defini o nome do usuário
+
+209
+00:10:20.000 --> 00:10:22.000
+de forma incorreta
+
+210
+00:10:22.000 --> 00:10:24.000
+deixa eu verificar aqui
+
+211
+00:10:24.000 --> 00:10:26.000
+está rodando aqui o nosso Kikloke, qualquer coisa nós
+
+212
+00:10:26.000 --> 00:10:28.000
+acessamos ali o
+
+213
+00:10:28.000 --> 00:10:30.000
+console do Kikloke
+
+214
+00:10:30.000 --> 00:10:32.000
+token
+
+215
+00:10:32.000 --> 00:10:34.000
+o token está nulo
+
+216
+00:10:34.000 --> 00:10:36.000
+então nós temos um problema aqui
+
+217
+00:10:36.000 --> 00:10:38.000
+para obter o token, beleza
+
+218
+00:10:38.000 --> 00:10:40.000
+inclusive eu poderia até
+
+219
+00:10:40.000 --> 00:10:42.000
+recortar essa parte aqui, editar, mas
+
+220
+00:10:42.000 --> 00:10:44.000
+nós vamos verificar aqui como as coisas
+
+221
+00:10:44.000 --> 00:10:46.000
+acontecem na vida real e na prática
+
+222
+00:10:46.000 --> 00:10:48.000
+vamos acessar aqui o console
+
+223
+00:10:48.000 --> 00:10:50.000
+do Kikloke
+
+224
+00:10:50.000 --> 00:10:52.000
+vou abrir aqui para vocês no navegador
+
+225
+00:10:52.000 --> 00:10:54.000
+no browser
+
+226
+00:10:54.000 --> 00:10:56.000
+e nós vamos acessar localhost
+
+227
+00:10:56.000 --> 00:10:58.000
+nós estamos utilizando 8444
+
+228
+00:10:58.000 --> 00:11:00.000
+vamos aqui em
+
+229
+00:11:00.000 --> 00:11:02.000
+administrator
+
+230
+00:11:02.000 --> 00:11:04.000
+console
+
+231
+00:11:04.000 --> 00:11:06.000
+vamos até o nosso eusers
+
+232
+00:11:06.000 --> 00:11:08.000
+primeiro nós precisamos selecionar
+
+233
+00:11:08.000 --> 00:11:10.000
+o nosso realm, vamos voltar em eusers
+
+234
+00:11:12.000 --> 00:11:14.000
+e nós não temos
+
+235
+00:11:14.000 --> 00:11:16.000
+nós não criamos o usuário aqui
+
+236
+00:11:20.000 --> 00:11:22.000
+eu devo ter perdido esse usuário aqui
+
+237
+00:11:22.000 --> 00:11:24.000
+vamos aqui
+
+238
+00:11:24.000 --> 00:11:26.000
+vamos adicionar o usuário
+
+239
+00:11:26.000 --> 00:11:28.000
+depois eu vou verificar o que
+
+240
+00:11:28.000 --> 00:11:30.000
+aconteceu, pessoal, unauthorized
+
+241
+00:11:30.000 --> 00:11:32.000
+unauthorized
+
+242
+00:11:32.000 --> 00:11:34.000
+arroba email.com
+
+243
+00:11:34.000 --> 00:11:36.000
+vou colocar aqui como verificado
+
+244
+00:11:36.000 --> 00:11:38.000
+o primeiro nome é
+
+245
+00:11:38.000 --> 00:11:40.000
+unauthorized
+
+246
+00:11:42.000 --> 00:11:44.000
+vou colocar aqui user
+
+247
+00:11:44.000 --> 00:11:46.000
+e como grupo nós não vamos
+
+248
+00:11:46.000 --> 00:11:48.000
+associar esse usuário a nenhum grupo
+
+249
+00:11:48.000 --> 00:11:50.000
+create credentials
+
+250
+00:11:50.000 --> 00:11:52.000
+set password
+
+251
+00:11:52.000 --> 00:11:54.000
+vamos definir aqui a senha, beleza
+
+252
+00:11:54.000 --> 00:11:56.000
+eu vou colocar aqui como não temporário
+
+253
+00:11:56.000 --> 00:11:58.000
+vou salvar, vou dar um save aqui
+
+254
+00:11:58.000 --> 00:12:00.000
+password
+
+255
+00:12:00.000 --> 00:12:02.000
+perfeito, e agora nós vamos
+
+256
+00:12:02.000 --> 00:12:04.000
+executar novamente e verificar se agora
+
+257
+00:12:04.000 --> 00:12:06.000
+o nosso teste é executado
+
+258
+00:12:06.000 --> 00:12:08.000
+com sucesso, muito provavelmente
+
+259
+00:12:08.000 --> 00:12:10.000
+eu perdi esse usuário porque eu estava
+
+260
+00:12:10.000 --> 00:12:12.000
+executando alguns testes, eu estava
+
+261
+00:12:12.000 --> 00:12:14.000
+excluindo os containers
+
+262
+00:12:14.000 --> 00:12:16.000
+e criando eles novamente, porém eu estava
+
+263
+00:12:16.000 --> 00:12:18.000
+trabalhando em outras brands, mas provavelmente
+
+264
+00:12:18.000 --> 00:12:20.000
+tem aí do lado de vocês
+
+265
+00:12:20.000 --> 00:12:22.000
+esse usuário, inclusive o que eu vou
+
+266
+00:12:22.000 --> 00:12:24.000
+fazer aqui após essa aula
+
+267
+00:12:24.000 --> 00:12:26.000
+é excluir os
+
+268
+00:12:26.000 --> 00:12:28.000
+containers, criá-los novamente, então
+
+269
+00:12:28.000 --> 00:12:30.000
+com certeza o usuário estará lá, beleza
+
+270
+00:12:30.000 --> 00:12:32.000
+e aqui vocês já podem ver
+
+271
+00:12:32.000 --> 00:12:34.000
+que o teste foi executado com sucesso
+
+272
+00:12:34.000 --> 00:12:36.000
+então a lógica está
+
+273
+00:12:36.000 --> 00:12:38.000
+perfeita, pessoal
+
+274
+00:12:38.000 --> 00:12:40.000
+para nós transformarmos
+
+275
+00:12:40.000 --> 00:12:42.000
+esses métodos em métodos genéricos
+
+276
+00:12:42.000 --> 00:12:44.000
+nós podemos utilizar um theory
+
+277
+00:12:44.000 --> 00:12:46.000
+e passar um inline data com
+
+278
+00:12:46.000 --> 00:12:48.000
+o método
+
+279
+00:12:48.000 --> 00:12:50.000
+que nós estamos testando, o HTTP method
+
+280
+00:12:50.000 --> 00:12:52.000
+GET, POST, PUT
+
+281
+00:12:52.000 --> 00:12:54.000
+ou DELETE, e qual que é a rota
+
+282
+00:12:54.000 --> 00:12:56.000
+nós não precisamos nos preocupar com
+
+283
+00:12:56.000 --> 00:12:58.000
+o conteúdo
+
+284
+00:12:58.000 --> 00:13:00.000
+de um POST ou de um PUT
+
+285
+00:13:00.000 --> 00:13:02.000
+porque isso acontece depois
+
+286
+00:13:02.000 --> 00:13:04.000
+da validação do token, depois que o usuário já
+
+287
+00:13:04.000 --> 00:13:06.000
+está autorizado, então
+
+288
+00:13:06.000 --> 00:13:08.000
+nós não precisamos passar nenhuma informação
+
+289
+00:13:08.000 --> 00:13:10.000
+no body da requisição, basta nós fazermos
+
+290
+00:13:10.000 --> 00:13:12.000
+uma chamada à rota, então nós
+
+291
+00:13:12.000 --> 00:13:14.000
+conseguimos verificar cada um dos endpoints
+
+292
+00:13:14.000 --> 00:13:16.000
+então nós vamos alterar aqui agora
+
+293
+00:13:16.000 --> 00:13:18.000
+para um theory
+
+294
+00:13:18.000 --> 00:13:20.000
+beleza, agora nós precisamos receber
+
+295
+00:13:20.000 --> 00:13:22.000
+aqui primeiro
+
+296
+00:13:22.000 --> 00:13:24.000
+o method como string
+
+297
+00:13:24.000 --> 00:13:26.000
+e também a
+
+298
+00:13:26.000 --> 00:13:28.000
+rota né, eu vou colocar aqui route
+
+299
+00:13:28.000 --> 00:13:30.000
+beleza
+
+300
+00:13:30.000 --> 00:13:32.000
+o problema é que
+
+301
+00:13:32.000 --> 00:13:34.000
+o nosso HTTP Request Message ele espera
+
+302
+00:13:34.000 --> 00:13:36.000
+um enum, e nós vamos precisar criar
+
+303
+00:13:36.000 --> 00:13:38.000
+um map aqui, eu vou criar
+
+304
+00:13:38.000 --> 00:13:40.000
+uma classe, na verdade
+
+305
+00:13:40.000 --> 00:13:42.000
+um método que retorna um
+
+306
+00:13:42.000 --> 00:13:44.000
+HTTP status code
+
+307
+00:13:44.000 --> 00:13:46.000
+que eu vou chamar de
+
+308
+00:13:46.000 --> 00:13:48.000
+toHttpStatusCode
+
+309
+00:13:48.000 --> 00:13:50.000
+que recebe uma string
+
+310
+00:13:50.000 --> 00:13:52.000
+com um method
+
+311
+00:13:52.000 --> 00:13:54.000
+e aí nós teremos
+
+312
+00:13:54.000 --> 00:13:56.000
+uma switch expression
+
+313
+00:13:56.000 --> 00:13:58.000
+então vamos ter aqui
+
+314
+00:13:58.000 --> 00:14:00.000
+method
+
+315
+00:14:00.000 --> 00:14:02.000
+switch
+
+316
+00:14:04.000 --> 00:14:06.000
+e aí para o caso de nós termos
+
+317
+00:14:06.000 --> 00:14:08.000
+um GET
+
+318
+00:14:08.000 --> 00:14:10.000
+nós queremos que seja
+
+319
+00:14:10.000 --> 00:14:12.000
+retornado um
+
+320
+00:14:12.000 --> 00:14:14.000
+HTTP
+
+321
+00:14:14.000 --> 00:14:16.000
+status code, na verdade não é status
+
+322
+00:14:16.000 --> 00:14:18.000
+code né pessoal, estou colocando aqui errado
+
+323
+00:14:18.000 --> 00:14:20.000
+é um HTTP method
+
+324
+00:14:20.000 --> 00:14:22.000
+HTTP method, GET
+
+325
+00:14:22.000 --> 00:14:24.000
+caso nós tenhamos um POST
+
+326
+00:14:24.000 --> 00:14:26.000
+nós queremos que ele retorne um POST
+
+327
+00:14:26.000 --> 00:14:28.000
+PUT, PUT e DELETE
+
+328
+00:14:28.000 --> 00:14:30.000
+DELETE e perfeito
+
+329
+00:14:30.000 --> 00:14:32.000
+esses daqui são os quatro métodos que nós
+
+330
+00:14:32.000 --> 00:14:34.000
+utilizamos nos nossos endpoints
+
+331
+00:14:34.000 --> 00:14:36.000
+na nossa API e claro
+
+332
+00:14:36.000 --> 00:14:38.000
+nós não podemos esquecer também do caso
+
+333
+00:14:38.000 --> 00:14:40.000
+onde nós vamos lançar uma
+
+334
+00:14:40.000 --> 00:14:42.000
+exceção dizendo, olha
+
+335
+00:14:42.000 --> 00:14:44.000
+esse método
+
+336
+00:14:44.000 --> 00:14:46.000
+que você me passou não existe, então
+
+337
+00:14:46.000 --> 00:14:48.000
+method ou
+
+338
+00:14:48.000 --> 00:14:50.000
+invalid
+
+339
+00:14:50.000 --> 00:14:52.000
+invalid method
+
+340
+00:14:52.000 --> 00:14:54.000
+perfeito, dessa
+
+341
+00:14:54.000 --> 00:14:56.000
+forma nós conseguimos aqui chamar
+
+342
+00:14:56.000 --> 00:14:58.000
+um to
+
+343
+00:14:58.000 --> 00:15:00.000
+HTTP status code, que não é status code
+
+344
+00:15:00.000 --> 00:15:02.000
+vamos mudar o nome dessa
+
+345
+00:15:02.000 --> 00:15:04.000
+desse método né
+
+346
+00:15:04.000 --> 00:15:06.000
+é toHttp
+
+347
+00:15:06.000 --> 00:15:08.000
+method
+
+348
+00:15:08.000 --> 00:15:10.000
+beleza
+
+349
+00:15:10.000 --> 00:15:12.000
+e agora ao invés de passar hardcode aqui e
+
+350
+00:15:12.000 --> 00:15:14.000
+catégorias nós vamos passar a route
+
+351
+00:15:14.000 --> 00:15:16.000
+que vai vir do nosso
+
+352
+00:15:16.000 --> 00:15:18.000
+inline data, então vamos lá
+
+353
+00:15:18.000 --> 00:15:20.000
+inline data e aqui nós vamos
+
+354
+00:15:20.000 --> 00:15:22.000
+definir cada um dos endpoints
+
+355
+00:15:22.000 --> 00:15:24.000
+para facilitar pessoal, eu já havia
+
+356
+00:15:24.000 --> 00:15:26.000
+feito isso, eu vou copiar aqui
+
+357
+00:15:26.000 --> 00:15:28.000
+e vou colar, não tem
+
+358
+00:15:28.000 --> 00:15:30.000
+nenhum segredo, nós vamos aqui colocar
+
+359
+00:15:30.000 --> 00:15:32.000
+cada um dos endpoints de gênero
+
+360
+00:15:32.000 --> 00:15:34.000
+para os endpoints que precisam de um ID eu estou
+
+361
+00:15:34.000 --> 00:15:36.000
+colocando um guide aqui, válido
+
+362
+00:15:36.000 --> 00:15:38.000
+porém é um guide aleatório, faça a mesma
+
+363
+00:15:38.000 --> 00:15:40.000
+coisa para categorias, para cast
+
+364
+00:15:40.000 --> 00:15:42.000
+members e para vídeos
+
+365
+00:15:42.000 --> 00:15:44.000
+e agora nós vamos também definir o nosso
+
+366
+00:15:44.000 --> 00:15:46.000
+trade, nós temos aqui
+
+367
+00:15:46.000 --> 00:15:48.000
+o trade end-to-end
+
+368
+00:15:48.000 --> 00:15:50.000
+API authentication and
+
+369
+00:15:50.000 --> 00:15:52.000
+authorization, esse daqui será o nosso trade
+
+370
+00:15:52.000 --> 00:15:54.000
+e claro, nós podemos
+
+371
+00:15:54.000 --> 00:15:56.000
+definir exatamente a mesma
+
+372
+00:15:56.000 --> 00:15:58.000
+coisa para o
+
+373
+00:15:58.000 --> 00:16:00.000
+unauthorized user
+
+374
+00:16:00.000 --> 00:16:02.000
+porém aqui nós temos que colocar
+
+375
+00:16:02.000 --> 00:16:04.000
+os argumentos
+
+376
+00:16:04.000 --> 00:16:06.000
+no método, beleza
+
+377
+00:16:06.000 --> 00:16:08.000
+e nós vamos aqui também definir
+
+378
+00:16:08.000 --> 00:16:10.000
+esse toHttpMethod e route
+
+379
+00:16:10.000 --> 00:16:12.000
+aqui para dentro
+
+380
+00:16:12.000 --> 00:16:14.000
+da criação do nosso request
+
+381
+00:16:14.000 --> 00:16:16.000
+beleza, então já está tudo ajustado
+
+382
+00:16:16.000 --> 00:16:18.000
+uma última coisa que
+
+383
+00:16:18.000 --> 00:16:20.000
+falta é o display name
+
+384
+00:16:20.000 --> 00:16:22.000
+que nós vamos colocar aqui como
+
+385
+00:16:22.000 --> 00:16:24.000
+sendo o nome do método que nós
+
+386
+00:16:24.000 --> 00:16:26.000
+estamos testando
+
+387
+00:16:26.000 --> 00:16:28.000
+vamos verificar, isso
+
+388
+00:16:28.000 --> 00:16:30.000
+deu certo, vamos aqui então
+
+389
+00:16:30.000 --> 00:16:32.000
+copiar e colar
+
+390
+00:16:32.000 --> 00:16:34.000
+no outro cenário
+
+391
+00:16:34.000 --> 00:16:36.000
+de teste e agora nós vamos
+
+392
+00:16:36.000 --> 00:16:38.000
+dar um rebuild na solution
+
+393
+00:16:38.000 --> 00:16:40.000
+agora nós vamos ter aqui
+
+394
+00:16:40.000 --> 00:16:42.000
+vários cenários diferentes
+
+395
+00:16:42.000 --> 00:16:44.000
+na verdade dois cenários
+
+396
+00:16:44.000 --> 00:16:46.000
+com uma massa de dados
+
+397
+00:16:46.000 --> 00:16:48.000
+diferentes, vocês podem ver
+
+398
+00:16:48.000 --> 00:16:50.000
+aqui uma série
+
+399
+00:16:50.000 --> 00:16:52.000
+de métodos, na verdade nós
+
+400
+00:16:52.000 --> 00:16:54.000
+colocamos errado
+
+401
+00:16:54.000 --> 00:16:56.000
+aqui no
+
+402
+00:16:56.000 --> 00:16:58.000
+unauthorized user test nós colocamos o
+
+403
+00:16:58.000 --> 00:17:00.000
+display name do unauthenticated
+
+404
+00:17:00.000 --> 00:17:02.000
+então nós vamos retornar aqui
+
+405
+00:17:02.000 --> 00:17:04.000
+e agora nós já temos separado
+
+406
+00:17:04.000 --> 00:17:06.000
+certinho cada um
+
+407
+00:17:06.000 --> 00:17:08.000
+dos casos né
+
+408
+00:17:08.000 --> 00:17:10.000
+cada um dos nossos cenários de teste
+
+409
+00:17:10.000 --> 00:17:12.000
+e vamos executar né
+
+410
+00:17:12.000 --> 00:17:14.000
+vamos lá, vamos dar um run
+
+411
+00:17:16.000 --> 00:17:18.000
+e vamos esperar que todos eles executem
+
+412
+00:17:18.000 --> 00:17:20.000
+com sucesso
+
+413
+00:17:20.000 --> 00:17:22.000
+nós temos aqui erros
+
+414
+00:17:22.000 --> 00:17:24.000
+né
+
+415
+00:17:24.000 --> 00:17:26.000
+como um invalid method
+
+416
+00:17:26.000 --> 00:17:28.000
+provavelmente
+
+417
+00:17:28.000 --> 00:17:30.000
+o que eu não coloquei aqui
+
+418
+00:17:30.000 --> 00:17:32.000
+get
+
+419
+00:17:32.000 --> 00:17:34.000
+assim pessoal
+
+420
+00:17:34.000 --> 00:17:36.000
+está invertido né, eu defini
+
+421
+00:17:36.000 --> 00:17:38.000
+aqui no meu inline data primeiro a rota
+
+422
+00:17:38.000 --> 00:17:40.000
+e depois o método
+
+423
+00:17:40.000 --> 00:17:42.000
+mas aqui
+
+424
+00:17:42.000 --> 00:17:44.000
+nos argumentos do método
+
+425
+00:17:44.000 --> 00:17:46.000
+o método de teste
+
+426
+00:17:46.000 --> 00:17:48.000
+eu coloquei o contrário, então nós vamos
+
+427
+00:17:48.000 --> 00:17:50.000
+inverter a ordem, vamos inverter
+
+428
+00:17:50.000 --> 00:17:52.000
+perfeito
+
+429
+00:17:52.000 --> 00:17:54.000
+nós vamos voltar aqui pra nossa janela
+
+430
+00:17:54.000 --> 00:17:56.000
+de execução dos testes
+
+431
+00:17:56.000 --> 00:17:58.000
+e vamos colocar pra rodar novamente
+
+432
+00:17:58.000 --> 00:18:00.000
+e agora vamos esperar que
+
+433
+00:18:00.000 --> 00:18:02.000
+não tenhamos mais esse problema né
+
+434
+00:18:02.000 --> 00:18:04.000
+erro simples
+
+435
+00:18:04.000 --> 00:18:06.000
+e aqui está pessoal
+
+436
+00:18:06.000 --> 00:18:08.000
+todos os nossos testes
+
+437
+00:18:08.000 --> 00:18:10.000
+foram devidamente executados
+
+438
+00:18:10.000 --> 00:18:12.000
+e assim nós finalizamos
+
+439
+00:18:12.000 --> 00:18:14.000
+finalizamos né
+
+440
+00:18:14.000 --> 00:18:16.000
+o nosso módulo de autenticação
+
+441
+00:18:16.000 --> 00:18:18.000
+e autorização com Kikloke
+
+442
+00:18:18.000 --> 00:18:20.000
+com tudo devidamente
+
+443
+00:18:20.000 --> 00:18:22.000
+testado, eu espero realmente
+
+444
+00:18:22.000 --> 00:18:24.000
+que vocês tenham gostado
+
+445
+00:18:24.000 --> 00:18:26.000
+e nós nos vemos no próximo módulo
+

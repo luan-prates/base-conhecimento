@@ -1,0 +1,858 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.500
+Chegamos então pessoal no nosso módulo de GraphQL e mais uma vez não é um curso sobre GraphQL,
+
+2
+00:00:06.720 --> 00:00:10.260
+a gente não vai ficar aqui trabalhando sobre as teorias de GraphQL e tudo mais,
+
+3
+00:00:10.640 --> 00:00:17.540
+mas eu acho interessante a gente entender mais uma vez que a gente está trabalhando nas bordas da nossa aplicação.
+
+4
+00:00:18.040 --> 00:00:24.400
+Então assim como a gente tem uma API HTTP lá por JSON sendo exposta para acessar nossa API,
+
+5
+00:00:24.400 --> 00:00:26.020
+a gente também agora vai ter a
+
+6
+00:00:26.020 --> 00:00:28.220
+API GraphQL que o nosso cliente pode utilizar.
+
+7
+00:00:28.860 --> 00:00:30.100
+Então, a primeira coisa que eu queria
+
+8
+00:00:30.100 --> 00:00:32.200
+fazer era só brevemente mostrar pra vocês
+
+9
+00:00:32.200 --> 00:00:33.820
+a ferramenta que a gente vai utilizar.
+
+10
+00:00:34.300 --> 00:00:36.120
+Vai ser esse tal de Strawberry, que eu achei muito
+
+11
+00:00:36.120 --> 00:00:37.740
+legal e muito simples de usar, tá bom?
+
+12
+00:00:38.140 --> 00:00:39.920
+Para rodar o nosso servidor GraphQL
+
+13
+00:00:39.920 --> 00:00:41.800
+que vai expor o endpoint GraphQL.
+
+14
+00:00:45.760 --> 00:00:47.940
+E basicamente é isso então, recomendo que vocês deem uma olhadinha aqui na documentação deles, vocês vão ver que é super
+
+15
+00:00:47.940 --> 00:00:49.820
+super simples, acho bem legal
+
+16
+00:00:49.820 --> 00:00:51.800
+mesmo, e ele tem inclusive
+
+17
+00:00:51.800 --> 00:00:53.660
+uma integração legal com o FastAPI
+
+18
+00:00:53.660 --> 00:00:55.800
+então a gente pode, aqui ele tem um exemplo
+
+19
+00:00:55.800 --> 00:00:57.860
+de código, é bem parecido com o que a gente vai fazer
+
+20
+00:00:57.860 --> 00:00:59.440
+basicamente a gente
+
+21
+00:00:59.440 --> 00:01:01.720
+inclui uma nova rota na nossa API
+
+22
+00:01:01.720 --> 00:01:07.440
+HTTP mesmo, do FastDPI uma rota para onde o cliente pode fazer
+
+23
+00:01:07.440 --> 00:01:12.960
+as suas requisições com o GraphQL então a gente vai utilizar essa ferramenta é claro que a primeira
+
+24
+00:01:12.960 --> 00:01:18.600
+coisa que a gente tem que fazer aqui é instalá-la então vamos rodar aqui pip install o meu já está
+
+25
+00:01:18.600 --> 00:01:25.260
+instalado então talvez você tenha você demora alguns segundos. E uma vez instalado, eu queria apresentar para vocês o nosso esquema.
+
+26
+00:01:25.860 --> 00:01:32.580
+Deixa eu vir aqui. Beleza. Então, a princípio, o GraphQL tem uma própria linguagem dele,
+
+27
+00:01:32.640 --> 00:01:36.800
+que é justamente essa que você está vendo aqui. Então, esse aqui é um arquivo .graphql,
+
+28
+00:01:37.220 --> 00:01:47.880
+onde você define tipos, basicamente. Então, você vai ver aqui, olha, o tipo que eu estou definindo aqui é o category, ele tem um id obrigatório, ele tem um name que é uma string obrigatória e tem uma descrição que é uma string opcional.
+
+29
+00:01:48.360 --> 00:01:50.940
+E assim a gente define os nossos tipos aqui, tá bom?
+
+30
+00:01:51.000 --> 00:01:55.400
+Então esse é como se fosse o nosso contrato seguindo a linguagem do próprio GraphQL.
+
+31
+00:01:56.080 --> 00:02:01.700
+Porém, com o Strawberry, a gente não só não precisa, mas na verdade ele ainda nem suporta esse tipo de syntax,
+
+32
+00:02:07.300 --> 00:02:07.880
+dependendo da ferramenta que você utilizar, o servidor graficado que você utilizar, ele vai sim suportar esse tipo.
+
+33
+00:02:10.480 --> 00:02:10.980
+Mas o Strawberry é o que a gente chama de Code First.
+
+34
+00:02:14.020 --> 00:02:16.740
+Mas isso não tem um grande problema, porque você vai perceber que basicamente a gente vai utilizar mais uma vez o PyDantic,
+
+35
+00:02:17.080 --> 00:02:18.800
+que é muito parecido com os Data Class do Python,
+
+36
+00:02:19.260 --> 00:02:28.240
+para definir cada um desses tipos. Então a gente vai ter lá um data class para a categoria, com o id, name e description, tudo setado, como uuid, string, string.
+
+37
+00:02:28.620 --> 00:02:32.240
+É a mesma coisa para os nossos outros tipos. Então nessa
+
+38
+00:02:32.240 --> 00:02:36.040
+primeira aula eu queria fazer isso, que a gente implementasse.
+
+39
+00:02:36.560 --> 00:02:39.920
+Primeiro já instalamos aqui o nosso strawberry, a gente pode até rodar para ver se...
+
+40
+00:02:39.920 --> 00:02:45.160
+Enfim, a gente vai definir os tipos aqui, depois a gente roda e definir aqui o nosso esquema, tá bom?
+
+41
+00:02:53.500 --> 00:02:58.860
+Então vamos começar lá no nosso projeto criando uma pasta em infra, API e do lado de HTTP uma nova pasta chamada GraphQL e vamos chamar ele de esquema.py, ok?
+
+42
+00:02:59.140 --> 00:03:04.740
+Então aqui eu vou começar a passar todos aqueles tipos que eu tenho no nosso arquivo para cá.
+
+43
+00:03:04.740 --> 00:03:05.180
+vou começar a passar todos aqueles tipos que eu tenho no nosso arquivo para cá.
+
+44
+00:03:06.700 --> 00:03:06.760
+Então a gente tinha lá o category, né?
+
+45
+00:03:11.180 --> 00:03:11.640
+E eu disse que o meu category vai ser aqui, ó, um category GraphQL.
+
+46
+00:03:13.960 --> 00:03:14.460
+Vou chamar aqui só para diferenciar do category domain, tá bom?
+
+47
+00:03:17.500 --> 00:03:17.940
+E a gente vai anotar ele com strawberry.type.
+
+48
+00:03:21.200 --> 00:03:21.300
+Isso aqui é parecido, muito parecido com o Dera Class, tá bom?
+
+49
+00:03:22.420 --> 00:03:27.760
+Com o Pident, aqui e tudo mais. só que ele vai dizer pro próprio Strawberry que isso aqui é pra ser tratado como um tipo do GraphQL
+
+50
+00:03:27.760 --> 00:03:31.360
+então a gente vai importar essa biblioteca aqui, só pra ter o .type
+
+51
+00:03:31.360 --> 00:03:36.180
+e aí vamos dizer que, olha só, esse objeto que é retornado lá pro nosso cliente
+
+52
+00:03:36.180 --> 00:03:39.640
+ele tem um id, que é um uuid, ele tem um name, que é uma string
+
+53
+00:03:39.640 --> 00:03:50.000
+e uma description, que vai ser uma string que aceita algo nulo, ok?
+
+54
+00:03:50.000 --> 00:03:53.480
+Então com isso a gente já definiu aqui, tem que importar o UUID,
+
+55
+00:03:53.480 --> 00:03:59.500
+e o legal do próprio Strawberry é que ele já sabe lidar também com UUIDs, ok?
+
+56
+00:03:59.840 --> 00:04:01.300
+Então isso é realmente bem bacana.
+
+57
+00:04:01.840 --> 00:04:04.980
+Vamos voltar aqui, vamos voltar para ver o nosso próximo tipo,
+
+58
+00:04:05.100 --> 00:04:06.820
+eu vou querer definir, por exemplo, o Cast Member.
+
+59
+00:04:06.920 --> 00:04:07.700
+Vamos deixar para depois.
+
+60
+00:04:08.160 --> 00:04:09.340
+Eu vou definir o meta.
+
+61
+00:04:09.980 --> 00:04:11.200
+Então eu vou copiar ele aqui.
+
+62
+00:04:12.200 --> 00:04:13.520
+Só para a gente ter como referência.
+
+63
+00:04:14.340 --> 00:04:14.760
+E vamos lá.
+
+64
+00:04:14.900 --> 00:04:15.360
+A mesma coisa.
+
+65
+00:04:15.620 --> 00:04:16.640
+Strawberry.type.
+
+66
+00:04:16.980 --> 00:04:19.500
+E é bem capaz do próprio Copilot já resolver isso aqui para mim.
+
+67
+00:04:19.900 --> 00:04:20.180
+Vamos ver.
+
+68
+00:04:20.500 --> 00:04:21.340
+Não quis resolver.
+
+69
+00:04:26.420 --> 00:04:30.020
+Talvez resolver, não quis resolver, talvez porque está errado, então às vezes ele para. Então vou ter aqui um meta, por exemplo, eu posso mais meta graphic-el, inclusive aqui não vou ficar colocando
+
+70
+00:04:30.020 --> 00:04:35.000
+graphic-el aqui não, tá bom? Só para não ter que ficar falando toda hora. Vou definir o meta,
+
+71
+00:04:35.000 --> 00:04:40.280
+vai ter um page que é um int, por default um, vai ter um prepage, também é um int,
+
+72
+00:04:40.280 --> 00:04:45.240
+e por default é o default pagination size, que a gente vai importar.
+
+73
+00:04:48.500 --> 00:04:49.060
+Vai ter um sort, que é uma string com um valor nulo.
+
+74
+00:04:52.920 --> 00:04:59.020
+E vamos ter o nosso famoso direction, que é um sort direction, que por default recebe o ask de ascending, ou seja, ascendente.
+
+75
+00:04:59.480 --> 00:05:01.060
+Pronto, já definimos outro tipo.
+
+76
+00:05:01.260 --> 00:05:04.760
+Então temos o nosso domínio, digamos assim, mas como é retornado na nossa API.
+
+77
+00:05:05.280 --> 00:05:09.380
+É mais ou menos como se fosse um serializer, como ele é serializado, temos o nosso meta,
+
+78
+00:05:09.780 --> 00:05:13.780
+e o nosso meta, na verdade, ele vai dentro do que a gente chamava de list output,
+
+79
+00:05:14.160 --> 00:05:18.960
+que aqui a gente pode chamar, por exemplo, de results, só para utilizar aqui, result,
+
+80
+00:05:18.960 --> 00:05:27.360
+e aí a gente pode passar aqui um t genérico, Por quê? Vai ser um data.list.t meta meta.
+
+81
+00:05:27.880 --> 00:05:32.160
+Porque esse T aqui, na verdade, a gente vai utilizar esse mesmo result aqui,
+
+82
+00:05:32.320 --> 00:05:36.140
+esse tipo de Strawberry, para a category, para cast member, para genre, para vídeo.
+
+83
+00:05:36.300 --> 00:05:36.460
+Tá bom?
+
+84
+00:05:36.820 --> 00:05:39.080
+Então por isso que a gente está utilizando um tipo genérico aqui.
+
+85
+00:05:39.700 --> 00:05:40.000
+Beleza?
+
+86
+00:05:40.400 --> 00:05:45.260
+Então com isso a gente já consegue definir também a nossa tal query
+
+87
+00:05:45.260 --> 00:05:46.900
+que é um tipo também do strawberry
+
+88
+00:05:46.900 --> 00:05:48.120
+se você olhar aqui na documentação
+
+89
+00:05:48.120 --> 00:05:51.020
+ele define lá embaixo uma query
+
+90
+00:05:51.020 --> 00:05:53.340
+geralmente ela é chamada de root query
+
+91
+00:05:53.340 --> 00:05:55.080
+que é justamente o que vai ser exposto
+
+92
+00:05:55.080 --> 00:05:57.440
+para o nosso cliente fazendo consultas
+
+93
+00:05:57.440 --> 00:05:59.160
+nessa nossa API
+
+94
+00:05:59.160 --> 00:05:59.880
+de GraphQL
+
+95
+00:05:59.880 --> 00:06:02.540
+então eu vou definir aqui o nosso
+
+96
+00:06:02.540 --> 00:06:03.540
+query
+
+97
+00:06:03.540 --> 00:06:06.180
+também vai ser um strawberry type
+
+98
+00:06:06.180 --> 00:06:08.840
+strawberry type
+
+99
+00:06:08.840 --> 00:06:11.080
+e aí por enquanto eu vou dizer que a minha query
+
+100
+00:06:11.080 --> 00:06:12.880
+ela tem um categories
+
+101
+00:06:12.880 --> 00:06:14.560
+de category
+
+102
+00:06:14.560 --> 00:06:16.100
+igual
+
+103
+00:06:16.100 --> 00:06:18.900
+strawberry.field
+
+104
+00:06:18.900 --> 00:06:20.300
+e isso aqui é o que?
+
+105
+00:06:20.700 --> 00:06:22.620
+peraí, deixa eu não botar o strawberry.field aqui primeiro
+
+106
+00:06:22.620 --> 00:06:26.140
+então eu estou definindo aqui que a minha query é basicamente
+
+107
+00:06:26.140 --> 00:06:27.780
+o que eu exponho para o meu cliente como
+
+108
+00:06:27.780 --> 00:06:30.140
+consultas que ele pode fazer, queries que ele pode fazer.
+
+109
+00:06:30.300 --> 00:06:31.940
+Então eu estou falando, meu cliente pode buscar por
+
+110
+00:06:31.940 --> 00:06:34.140
+categorias, tá bom? E o retorno disso
+
+111
+00:06:34.140 --> 00:06:36.120
+é um result com tipos
+
+112
+00:06:36.120 --> 00:06:38.000
+de categoria dentro dele, nesse caso
+
+113
+00:06:38.000 --> 00:06:39.700
+aqui da listagem e com o meta.
+
+114
+00:06:40.300 --> 00:06:46.400
+Perfeito? E falta eu dizer quem que é o que a gente chama de resolver. Então a gente definiu um esquema,
+
+115
+00:06:46.520 --> 00:06:48.500
+definiu aqui os nossos tipos e falta eu definir
+
+116
+00:06:48.500 --> 00:06:50.600
+qual é a função que vai
+
+117
+00:06:50.600 --> 00:06:52.260
+realmente trazer dados e popular
+
+118
+00:06:52.260 --> 00:06:54.220
+a resposta da minha requisição.
+
+119
+00:06:54.800 --> 00:06:56.380
+E pra isso a gente pode utilizar esse
+
+120
+00:06:56.380 --> 00:06:57.180
+StrawberryField.
+
+121
+00:06:58.960 --> 00:07:00.360
+Não é a única maneira de fazer,
+
+122
+00:07:00.500 --> 00:07:01.700
+mas eu acho que é uma simples.
+
+123
+00:07:01.700 --> 00:07:03.780
+Nossa, abri uma documentação aqui gigante.
+
+124
+00:07:05.660 --> 00:07:08.180
+E aqui você tem que passar para ele uma função, basicamente
+
+125
+00:07:08.180 --> 00:07:09.900
+que vai ser a função que você vai dizer
+
+126
+00:07:09.900 --> 00:07:11.860
+como que vai ser populada essa resposta.
+
+127
+00:07:12.480 --> 00:07:13.760
+Você vai perceber que isso parece
+
+128
+00:07:13.760 --> 00:07:15.800
+muito, muito, muito com uma view do
+
+129
+00:07:15.800 --> 00:07:17.260
+Django ou uma view do FastAPI.
+
+130
+00:07:17.720 --> 00:07:20.160
+Basicamente a gente vai ter algo aqui como getCategories
+
+131
+00:07:20.160 --> 00:07:22.040
+e retorna um result
+
+132
+00:07:22.040 --> 00:07:23.220
+de category
+
+133
+00:07:23.220 --> 00:07:25.700
+returnResult e retorna um result de category return result
+
+134
+00:07:25.700 --> 00:07:28.100
+e aí a gente vai popular esse cara como por exemplo
+
+135
+00:07:28.100 --> 00:07:29.860
+data, e aí a gente pode colocar aqui
+
+136
+00:07:29.860 --> 00:07:32.240
+a category, vamos ver se o copilot me ajuda
+
+137
+00:07:32.240 --> 00:07:34.180
+o copilot hoje não está
+
+138
+00:07:34.180 --> 00:07:35.940
+me ajudando, talvez eu tenha que
+
+139
+00:07:35.940 --> 00:07:38.380
+enable completions, talvez eu tenha desabilitado
+
+140
+00:07:38.380 --> 00:07:38.760
+sem querer
+
+141
+00:07:38.760 --> 00:07:41.880
+só porque essa parte aqui é chata e fica, aí, perfeito
+
+142
+00:07:41.880 --> 00:07:43.800
+ótimo, não precisa ser
+
+143
+00:07:43.800 --> 00:07:45.400
+vamos fazer assim, ó.
+
+144
+00:07:46.080 --> 00:07:46.920
+Mais fácil.
+
+145
+00:07:47.720 --> 00:07:49.660
+uuid.uid4.
+
+146
+00:07:50.020 --> 00:07:51.520
+Então, vou criar um uuid aqui.
+
+147
+00:07:52.580 --> 00:07:53.840
+Não importar esse cara.
+
+148
+00:07:54.320 --> 00:07:54.800
+Beleza.
+
+149
+00:07:55.460 --> 00:07:55.860
+Categoria.
+
+150
+00:07:55.920 --> 00:07:57.720
+Se quiser colocar uma description, é opcional.
+
+151
+00:07:58.140 --> 00:07:58.820
+Lembrando aqui, ó.
+
+152
+00:07:59.240 --> 00:08:00.120
+Description, tá bem?
+
+153
+00:08:01.040 --> 00:08:07.820
+E dê de novo, categ 2, nesse vamos colocar uma description description igual a bc
+
+154
+00:08:07.820 --> 00:08:10.420
+beleza? então agora
+
+155
+00:08:10.420 --> 00:08:10.960
+a gente tem
+
+156
+00:08:10.960 --> 00:08:14.400
+a query que é exposta para o nosso cliente
+
+157
+00:08:14.400 --> 00:08:16.340
+vai ficar um pouco mais claro já já, que a gente vai fazer
+
+158
+00:08:16.340 --> 00:08:17.820
+uma consulta aqui de teste
+
+159
+00:08:17.820 --> 00:08:20.300
+e a gente tem o que está sendo retornado aqui
+
+160
+00:08:20.300 --> 00:08:22.040
+por esse nosso resolver, tá bom?
+
+161
+00:08:22.640 --> 00:08:24.280
+então basicamente a gente define os tipos
+
+162
+00:08:24.280 --> 00:08:26.180
+muito parecido em quando a gente fazia
+
+163
+00:08:26.180 --> 00:08:27.620
+lá os serializers no Django, né?
+
+164
+00:08:28.060 --> 00:08:30.220
+Django Serializer. E agora a gente pode
+
+165
+00:08:30.220 --> 00:08:32.160
+rodar o nosso servidor com o
+
+166
+00:08:32.160 --> 00:08:33.500
+comando, peraí,
+
+167
+00:08:34.100 --> 00:08:35.620
+strawberries, deixa eu copiar aqui.
+
+168
+00:08:36.440 --> 00:08:37.780
+Vou colocar a comentada aqui embaixo, ó.
+
+169
+00:08:38.360 --> 00:08:40.040
+Strawberry, né? Se você instalou, serve
+
+170
+00:08:40.040 --> 00:08:45.940
+pra estartar o servidor, e aí o caminho do seu schema que porta 8001. E na verdade
+
+171
+00:08:45.940 --> 00:08:50.800
+faltou uma coisa, a gente precisa definir efetivamente o que o Strawberry chama de
+
+172
+00:08:50.800 --> 00:08:56.320
+o schema que vai ser executado. Então eu estou passando para ele que o meu schema é essa própria
+
+173
+00:08:56.320 --> 00:09:01.540
+query aqui, que seria a nossa root query, digamos assim. A gente não vai trabalhar com isso aqui,
+
+174
+00:09:01.540 --> 00:09:08.180
+a gente vai trabalhar realmente só com a root query, mas no GraphQL você pode ter query separada, você pode herdar uma query da outra e tudo mais, mas uma vez aqui
+
+175
+00:09:08.180 --> 00:09:12.340
+a gente está indo para um caminho mais simples, tá bom? E com isso
+
+176
+00:09:12.340 --> 00:09:16.200
+eu espero que ao executar esse comando, vamos abrir aqui o nosso terminal
+
+177
+00:09:16.200 --> 00:09:20.260
+strawberry server infra, aí lembra de verificar direitinho o caminho
+
+178
+00:09:20.260 --> 00:09:27.000
+tá bom? Está certo? Vamos ver se vai funcionar. Ó, executando o strawberry nessa porta. Vamos abrir esse cara,
+
+179
+00:09:27.000 --> 00:09:33.000
+deixa eu jogar pra cá, e vou dar um zoom. E é legal que você vai ver que ele abre já essa interfacezinha pra vocês, ó,
+
+180
+00:09:33.000 --> 00:09:39.000
+dando alguns exemplos de como fazer consultas, ele tem auto completion, tem várias coisas interessantes.
+
+181
+00:09:39.000 --> 00:09:47.040
+O meu tá até com umas coisas aqui porque eu já tava fazendo uns testes antes, mas olha que legal, se você começa a digitar ele já aprende para você categories, categories no caso
+
+182
+00:09:47.040 --> 00:09:51.980
+e aí ele fala, olha, precisa de mais alguma coisa, subfields
+
+183
+00:09:51.980 --> 00:09:54.320
+por que subfields? não sei exatamente, data talvez
+
+184
+00:09:54.320 --> 00:10:00.100
+precisa de, tem alguma coisa errada aqui, peraí
+
+185
+00:10:00.100 --> 00:10:04.040
+e aqui a questão é que a gente tem que
+
+186
+00:10:04.040 --> 00:10:08.160
+seguir a mesma interface que a gente definiu lá, então a gente está falando que
+
+187
+00:10:08.160 --> 00:10:12.160
+eu tenho essa consulta em catégories e eu tenho em catégories
+
+188
+00:10:12.160 --> 00:10:16.040
+eu tenho data e meta, então a gente pode fazer algo assim, data
+
+189
+00:10:16.040 --> 00:10:19.940
+e aqui eu diria quais campos eu quero, por exemplo id
+
+190
+00:10:19.940 --> 00:10:24.140
+e ele está reclamando, ah do meta, tá bom, já sei
+
+191
+00:10:24.140 --> 00:10:26.320
+porque aqui ele está dizendo queando ah, do meta, tá bom, já sei porque aqui ele está dizendo
+
+192
+00:10:26.320 --> 00:10:28.680
+que esse meta está como se fosse obrigatório
+
+193
+00:10:28.680 --> 00:10:30.260
+então ele está montando o result que não está
+
+194
+00:10:30.260 --> 00:10:32.080
+passando esse meta, então
+
+195
+00:10:32.080 --> 00:10:33.980
+deixa eu fazer aqui o seguinte, teira
+
+196
+00:10:33.980 --> 00:10:35.400
+meta
+
+197
+00:10:35.400 --> 00:10:38.540
+igual meta, acho que isso aqui já vai resolver
+
+198
+00:10:38.540 --> 00:10:39.080
+vamos ver
+
+199
+00:10:39.080 --> 00:10:42.260
+é engraçado
+
+200
+00:10:42.260 --> 00:10:44.100
+ele não está recebendo os argumentos por padrão
+
+201
+00:10:44.100 --> 00:10:45.940
+opa, aqui falta o argumento default.
+
+202
+00:10:46.460 --> 00:10:47.320
+Então, vamos corrigindo.
+
+203
+00:10:48.940 --> 00:10:50.140
+Dei um reload aqui.
+
+204
+00:10:50.860 --> 00:10:52.280
+Perfeito. Então, agora o que eu fiz?
+
+205
+00:10:52.760 --> 00:10:54.180
+Eu fiz uma consulta em categories.
+
+206
+00:10:54.700 --> 00:10:58.340
+Eu quero pegar o data, porque para cada uma dessas entidades,
+
+207
+00:10:58.620 --> 00:11:01.680
+eu vou ter um result que tem os dados e o meta.
+
+208
+00:11:02.180 --> 00:11:03.860
+Eu estou pegando só o id, por exemplo.
+
+209
+00:11:07.100 --> 00:11:07.980
+E se eu quisesse os nomes também, eu poderia botar o nome aqui,
+
+210
+00:11:12.120 --> 00:11:15.820
+dar play e você vai ver que ele retorna as minhas categorias, olha só, com o nome aqui, tá vendo? Ou se eu quero só o nome, a mesma coisa.
+
+211
+00:11:16.260 --> 00:11:25.020
+Então é por isso que o pessoal fala que o GraphQL, ele dá o poder, digamos assim, para o cliente de solicitar os dados que ele quer, ao invés de sempre trazer todos os dados na requisição.
+
+212
+00:11:25.400 --> 00:11:28.640
+E aí você pode colocar aqui, por exemplo, meta, e você pode falar, eu quero page.
+
+213
+00:11:29.180 --> 00:11:31.340
+Aí ele mostra para você, olha, page 1, perfeito?
+
+214
+00:11:31.860 --> 00:11:36.840
+Então é assim que você consegue montar esse nosso servidor e fazer umas consultas para ele.
+

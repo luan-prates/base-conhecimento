@@ -1,0 +1,39 @@
+---
+tipo: aula
+curso: "Full Cycle 3.0"
+disciplina: "Admin catalogo de vídeo - Codeflix - PHP"
+modulo: "Testes de integração casos de uso vídeos"
+aula: 10
+titulo: "Criar-base-de-testes-do-caso-de-uso"
+duracao: "08:13"
+status: transcrita
+conteudo_id: 9049
+video_id: "5cfaa979-049a-46b3-8525-34f9804842d8"
+temas: []
+---
+
+# Criar-base-de-testes-do-caso-de-uso
+
+[Full Cycle 3.0](../../00-full-cycle-3.md) › [Admin catalogo de vídeo - Codeflix - PHP](../f338-admin-catalogo-de-video-codeflix-php.md) › [Testes de integração casos de uso vídeos](f338-m31-testes-de-integracao-casos-de-uso-videos.md)
+
+← [Criar stub para evento de vídeo](../m31-testes-de-integracao-casos-de-uso-videos/f338-m31-a09-criar-stub-para-evento-de-video.md) · [Usar base de testes do caso de uso de vídeos](../m31-testes-de-integracao-casos-de-uso-videos/f338-m31-a11-usar-base-de-testes-do-caso-de-uso-de-videos.md) →
+
+## Transcrição
+
+**[00:00]** Continuando os nossos testes, o que a gente tem que fazer agora? Nós podemos, devemos, pensar em estratégias para reaproveitamento. Porque é o seguinte, hoje nós temos aqui o nosso CreateVideoUserCaseTest. Beleza, ele funcionou certinho, mas o que a gente pode fazer agora, o que nós vamos fazer, o nosso teste do Update, também do UserCase, vai ser a mesma coisa, então praticamente vai dar um Ctrl-C e Ctrl-V. Então o que vale agora é a gente pensar uma estratégia para poder, por exemplo, aproveitar, assim como a gente criou lá no próprio UserCase um Base UserCase, no caso de vídeo, para evitar repetir código, a gente tem que fazer aqui no nosso teste também, acho interessante fazer isso para evitar repetir código, o que a gente der para aproveitar aqui é melhor. Então vamos lá. Então a primeira coisa que eu vou fazer aqui, eu vou renomear esse arquivo, esse nosso CreateUserCase, deixa eu abrir aqui.
+
+**[00:52]** Então eu vou renomear esse arquivo, chamar o nome dele de Base, UserCase, Base UserCase, teste, eu vou tirar esse sub-vírus teste, porque senão eu vou rodar os testes mesmo. Vou deixar esse cara como uma classe abstrata, chamando o nome do arquivo também. Ele vai ficar genérico, deixa ele como abstrato. Perfeito. E agora aqui a gente começa a analisar o que eu vou mudar de um para o outro. Ou seja, quando eu for testar o nosso UserCase de Update, já que é bem simples, ele é bem semelhante a esse aqui, o que eu vou aproveitar lá? Ou seja, o que muda de um para o outro?
+
+**[01:46]** Muda o nome do UserCase, então como vai mudar o nome do UserCase, eu vou vir aqui, declarar um método abstrato, de forma que quem estender essa nossa classe abstrata precisa implementar esse método, abstract, function, na maneira de get, ou simplesmente o UserCase, vai retornar um string, que é o nome da classe, então essa é a assinatura do método. Então uma vez que a gente vai ter um método, vai retornar o UserCase, a classe do UserCase, o nome da classe, só que a gente não faz mais um new createVidUserCase, agora a gente faz um this getUserCase, que vai ter o nome da string, isso já resolve pra gente.
+
+**[02:32]** E tudo aquilo que eu não vou utilizar depois a gente remove daqui, eu penso em formas de remover, então vamos continuar aqui. Categorias, say, genomes ok, castmembers ok, a assinatura do método em si, ou seja, a assinatura do construtor, tanto de update quanto de create é a mesma coisa, então deixo exatamente como está. Vou deixar nossos factors aqui também. Essa parte do uploadVideo, como a gente trabalhou com stub, eu poderia, por exemplo, persistir esse vídeo no banco, seria uma estratégia válida, seria permitido. Esse carinha daqui é um pouquinho mais complexo, como a gente está trabalhando aqui com o provider, por isso que eu fiz o provider primeiro, isso daqui vai variar bastante, então a gente tem um nível agora de complexidade maior pra criar o nosso DTO de entrada.
+
+**[03:20]** Então esse cara aqui não é tão trivial, diferente dos outros aqui que é relativamente trivial, esse nosso DTO aqui ele é bem complexo, por quê? Não basta simplesmente eu vir aqui e falar, olha, quem implementar esse cara vem aqui e cria um DTO, vamos estudar, maquiagem, maquiagem de input DTO, retorno um string, uma class, pode ser o próprio string, não tem problema não. Um objeto que retorne a instância do DTO, poderia ser também, mas como esse DTO, veja que ele vai mudar de acordo com o provider, a gente tem um provider aqui que passa esses valores e a gente vai pondo esses valores de forma dinâmica, então esse processo aqui se torna um pouco mais complexo, então não basta simplesmente ter o nosso DTO aqui e pronto, acabou, é um pouquinho mais complexo. Então por ora eu vou deixar esse cara daqui, mas o que vai mudar nesse nosso DTO? Como ele vai vir a dinâmica através do nosso próprio provider, que vem desse método aqui, então, porque aqui o nosso DTO, às vezes ele vai poder ter vídeo, às vezes ele vai poder ter trailer, às vezes ele vai poder ter banner, às vezes ele vai poder ter thumb, às vezes vai ter thumb health, e esses valores, categorias, genres, essas informações são dinâmicas, então logo eu preciso falar para o nosso método quais são esses valores, ou seja, esses valores que de todo jeito eu tenho que passar para o nosso DTO, tudo bem, eu posso criar lá de forma fixa,
+
+**[05:00]** tanto faz para mim, agora esses aqui são informações dinâmicas, então eu vou dar um CTRL-C nessa área daqui, e aqui só para a gente definir a assinatura desse método, porque ele vai ter que ser dinâmico, como eu disse, reforçando. Então categorias, ids, que vai ser um array, categorias, vai ser um array, e esse array que eu posso fechar um valor default para ele, por exemplo, de vazio, qual que é o próximo parâmetro, genres também vai ser um array, nossos genres ids, vou deixar um valor default, cast members também vai ser um array, eu também vou deixar um valor default, beleza, e aqui o nosso videofile, as outras informações, ela vai ser um array, mas vai ser um array opcional, porque às vezes eu posso ter o videofile, às vezes eu posso ter a mídia do vídeo, mas as vezes não tem, esse aqui vai variar, então eu vou deixar um array opcional, e com isso eu acerto um valor default de NULL, então se passar NULL, está em paz também, beleza, e explicar a lógica agora, eu vou fazer o resto para os demais aqui, então eu vou pegar aqui, dar um CTRL-D, tudo fica igual, e agora, e acerto com NULL, perfeito, então o nosso método que vai definir o nosso IDTO, nosso input IDTO, está ok, vou continuar aqui então,
+
+**[06:40]** então agora já vamos chamar aqui o nosso input IDTO, só para deixar encaminhado, no input IDTO, redeclarar o input, faço 1 x input IDTO, está mais trabalhando que ajudando, essas informações aqui eu vou deixar fixas lá no IDTO, e os demais aqui a gente vai passar de forma de NULL, então vou passar as categorias de NULL, vou até passar com NULL, então vou passar o IDTO agora, para não ter erro, o próximo DINOS, o próximo MEMBERS, e aqui entra uma logicazinha, então vou passar o videofile, se tiver o media videofile, vou passar o file, é a mesma verificação que a gente fez aqui, ou até tranquilo, vou terminar para os demais, TRAILER, PLANNER, ZOMBIE, ZOMBIEHAUL, feito, já posso até remover isso daqui, eu só não vou deletar esse código aqui, esse nosso CREATE INPUT IDTO, porque eu vou dar um CTRL X nisso daqui, lá no método, ou seja, lá no nosso teste de criação, onde eu tenho que implementar esse método aqui, então aqui está ok, é exatamente isso que a gente precisa, e a gente continua essa implementação na próxima aula, até a próxima aula.
+
+---
+
+← [Criar stub para evento de vídeo](../m31-testes-de-integracao-casos-de-uso-videos/f338-m31-a09-criar-stub-para-evento-de-video.md) · [Usar base de testes do caso de uso de vídeos](../m31-testes-de-integracao-casos-de-uso-videos/f338-m31-a11-usar-base-de-testes-do-caso-de-uso-de-videos.md) →

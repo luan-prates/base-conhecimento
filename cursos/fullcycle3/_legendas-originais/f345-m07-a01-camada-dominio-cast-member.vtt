@@ -1,0 +1,398 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.560
+Salve, Daz, beleza? Continuamos a passar aqui a nossa API do catálogo.
+
+2
+00:00:03.760 --> 00:00:07.800
+Agora que a gente já viu essa implementação toda de categoria,
+
+3
+00:00:08.000 --> 00:00:10.100
+já mexemos com o Lasticsearch, teste containers,
+
+4
+00:00:11.040 --> 00:00:16.340
+nós vamos fazer essa camada de aplicação para os outros agregados,
+
+5
+00:00:16.340 --> 00:00:19.220
+diferente do modo que a gente trabalhou no curso anterior,
+
+6
+00:00:19.720 --> 00:00:24.780
+a gente fez toda a API ali e depois foi fazendo para os outros agregados.
+
+7
+00:00:25.900 --> 00:00:28.080
+O que a gente já sabe é trabalhar com reposit fazendo para os outros agregados. O que a gente já sabe trabalhar com repositórios,
+
+8
+00:00:28.220 --> 00:00:29.900
+com agregados, a gente já trabalhou
+
+9
+00:00:29.900 --> 00:00:32.080
+com bastante conceitos
+
+10
+00:00:32.080 --> 00:00:33.780
+disso no curso, então a gente vai terminar
+
+11
+00:00:33.780 --> 00:00:35.800
+essa parte toda ali das regras de negócio,
+
+12
+00:00:36.300 --> 00:00:37.980
+depois a gente parte lá para
+
+13
+00:00:37.980 --> 00:00:40.040
+a camada de infraestrutura
+
+14
+00:00:40.040 --> 00:00:41.600
+que vai ter o HTTP, GraphQL
+
+15
+00:00:41.600 --> 00:00:43.760
+e Apache Kafka. Mas na verdade,
+
+16
+00:00:44.420 --> 00:00:47.260
+essas regras de negócio para os outros agregados,
+
+17
+00:00:47.400 --> 00:00:49.460
+principalmente para gênero e para vídeo,
+
+18
+00:00:50.080 --> 00:00:54.960
+vão ter coisas bem interessantes relativas a como a gente manipula,
+
+19
+00:00:55.180 --> 00:00:57.040
+toma certas decisões com o Domain Dream Design
+
+20
+00:00:57.040 --> 00:00:59.800
+e faz certas implementações com o Elasticsearch.
+
+21
+00:00:59.880 --> 00:01:01.060
+Mas eu não vou adiantar no momento.
+
+22
+00:01:01.180 --> 00:01:05.000
+Então, nesse capítulo aqui, nós só vamos fazer uma revisão
+
+23
+00:01:05.000 --> 00:01:06.660
+em relação à questão do Cast Member,
+
+24
+00:01:06.800 --> 00:01:10.200
+que vai ser a mesma coisa que a gente já viu no curso anterior,
+
+25
+00:01:11.040 --> 00:01:14.520
+e utilizando os mesmos conceitos em cima da categoria aqui.
+
+26
+00:01:14.620 --> 00:01:18.440
+Nós temos um modelo mais voltado para a leitura,
+
+27
+00:01:18.440 --> 00:01:23.060
+que vai contemplar o ID do Cast Member, o nome dele,
+
+28
+00:01:23.200 --> 00:01:27.420
+qual é o tipo, se é diretor ou se é um ator e a data de criação.
+
+29
+00:01:27.560 --> 00:01:29.300
+São essas informações que são necessárias.
+
+30
+00:01:29.460 --> 00:01:38.000
+Então, a gente vai ter ali o agregado, o test, data build, repositório, repositório em memória e também do Elasticsearch e os casos de uso.
+
+31
+00:01:38.100 --> 00:01:39.360
+Então, bora aqui pessoal.
+
+32
+00:01:39.480 --> 00:01:48.220
+Eu quero começar nessa aula, eu vou passando aqui aos poucos, eu quero me concentrar apenas no domínio. Então aqui no core, isso também vai
+
+33
+00:01:48.220 --> 00:01:51.580
+estar no commit, todas as modificações que eu fiz
+
+34
+00:01:51.580 --> 00:01:56.360
+acabei criando aqui então o meu agregado, lembrando que
+
+35
+00:01:56.360 --> 00:02:00.060
+todas as informações acabam sendo
+
+36
+00:02:00.060 --> 00:02:03.980
+obrigatórias na hora de passar no construtor, exceto se ele está excluído ou não, que é a informação
+
+37
+00:02:03.980 --> 00:02:07.960
+que nós vamos acabar manipulando. Então tem o id do
+
+38
+00:02:07.960 --> 00:02:10.700
+cast member, o nome dele, o tipo
+
+39
+00:02:10.700 --> 00:02:16.020
+e o tipo eu estou utilizando o mesmo conceito que a gente trabalhou no curso
+
+40
+00:02:16.020 --> 00:02:19.920
+anterior, tá? Então tem aqui um objeto de valor
+
+41
+00:02:19.920 --> 00:02:23.140
+para poder fazer a validação dele
+
+42
+00:02:23.140 --> 00:02:25.500
+a data de criação.
+
+43
+00:02:26.900 --> 00:02:29.520
+Então daqui para baixo nós vamos ter os métodos aqui,
+
+44
+00:02:29.640 --> 00:02:32.420
+lembrando que aqui no caso eu posso mudar a data de criação,
+
+45
+00:02:32.620 --> 00:02:36.480
+posso mudar as outras informações, tem ali se ele está excluído ou não,
+
+46
+00:02:36.600 --> 00:02:41.840
+o teste da AirBuilder e o JSON, não vale nem a pena a gente fazer isso aqui do zero.
+
+47
+00:02:41.840 --> 00:02:47.840
+Aí tem o teste também, em relação ao agregado, verifica as informações,
+
+48
+00:02:48.100 --> 00:02:49.500
+validações e etc.
+
+49
+00:02:51.080 --> 00:02:56.080
+Mesmo sistema que a gente já estava trabalhando. Para o caso do test data builder
+
+50
+00:02:56.080 --> 00:03:00.000
+não teve mudanças também, vamos ter
+
+51
+00:03:00.000 --> 00:03:03.920
+as informações, aí tem os métodos estáticos para poder
+
+52
+00:03:03.920 --> 00:03:06.000
+criar um diretor, criar um ator, criar
+
+53
+00:03:06.000 --> 00:03:08.540
+vários atores, criar vários diretores ou criar
+
+54
+00:03:08.540 --> 00:03:12.040
+cast members que acaba sendo o ator, porque o ator
+
+55
+00:03:12.040 --> 00:03:15.300
+é o padrão, né? Está definido aqui
+
+56
+00:03:15.300 --> 00:03:17.320
+enfim, tem os métodos também
+
+57
+00:03:17.320 --> 00:03:21.080
+para poder ir mudando cada propriedade
+
+58
+00:03:21.080 --> 00:03:23.720
+pronto. Temos
+
+59
+00:03:23.720 --> 00:03:26.380
+as validações também a mesma história
+
+60
+00:03:26.380 --> 00:03:31.700
+em relação ao repositório, nós vamos
+
+61
+00:03:31.700 --> 00:03:35.960
+fazer uma, nós vamos poder fazer uma pesquisa
+
+62
+00:03:35.960 --> 00:03:39.740
+de nome e por tipo
+
+63
+00:03:39.740 --> 00:03:43.760
+também, vai ser a pesquisa idêntica ao que foi feito
+
+64
+00:03:43.760 --> 00:03:49.240
+no microserviço anterior, porque no caso do Cast Member, vamos pensar ali na aplicação do assinante,
+
+65
+00:03:50.180 --> 00:03:57.460
+vai ser muito importante que a gente tenha uma parte lá que permita que o assinante consiga pesquisar,
+
+66
+00:03:57.560 --> 00:04:02.700
+às vezes ele não lembra o nome do filme, não lembra o nome do conteúdo, mas ele sabe ali o nome do ator, né?
+
+67
+00:04:02.800 --> 00:04:07.280
+Então, pesquisar aqui pelo nome do ator vai ser interessante.
+
+68
+00:04:08.180 --> 00:04:15.980
+Então a gente vai ter aquele search params especializado, que recebe as informações, faz a validação,
+
+69
+00:04:16.120 --> 00:04:19.600
+trabalhando lá com aquele ID que nós criamos e pronto.
+
+70
+00:04:20.000 --> 00:04:31.000
+Então a diferença do cast member para a categoria é que ele vai ter um, no caso do repositório, vai ser um repositório que vai ter lá o método de busca, né?
+
+71
+00:04:31.160 --> 00:04:37.360
+E no caso do método de busca, eu vou ter até a implementação do Search by Criteria, tá?
+
+72
+00:04:38.900 --> 00:04:39.340
+Beleza.
+
+73
+00:04:40.240 --> 00:04:42.700
+Então, já vimos toda essa partezinha aqui.
+
+74
+00:04:42.940 --> 00:04:53.060
+Eu vou deixar para as próximas aulas a gente ver a parte de infraestrutura depois de aplicação, mas aqui eu já quero aproveitar para poder mostrar uma mudança que eu fiz.
+
+75
+00:05:03.920 --> 00:05:07.840
+de paginação, mas eu achei interessante que a gente passasse tanto por conta da questão do sort e da paginação
+
+76
+00:05:07.840 --> 00:05:11.340
+usasse o sort para uns default que nós já temos
+
+77
+00:05:11.340 --> 00:05:15.280
+então faz com que a gente consiga
+
+78
+00:05:15.280 --> 00:05:20.020
+implementar aqui essa
+
+79
+00:05:20.020 --> 00:05:24.260
+busca com os critérios, fazendo ordenação e paginação
+
+80
+00:05:24.260 --> 00:05:25.580
+no repositório em memória a busca com os critérios, fazendo ordenação e paginação.
+
+81
+00:05:30.060 --> 00:05:30.200
+No repositório em memória, eu fiz algumas mudanças também,
+
+82
+00:05:31.760 --> 00:05:33.900
+essas mudanças estão aqui para baixo.
+
+83
+00:05:38.260 --> 00:05:40.340
+Eu não tinha aplicado aqui no método delete o scope,
+
+84
+00:05:44.300 --> 00:05:44.580
+e aqui, na verdade não era isso,
+
+85
+00:05:50.440 --> 00:05:50.940
+porque eu não tinha acrescentado tanto aqui quanto ali embaixo qual era o tipo de dado.
+
+86
+00:05:53.240 --> 00:05:53.760
+A mudança é essa. Na verdade já estava certo.
+
+87
+00:05:57.300 --> 00:05:58.880
+Porque na hora que eu fui rodar o TSC no emit, opa, deixa eu voltar aqui.
+
+88
+00:06:04.180 --> 00:06:06.040
+Na hora que eu fui rodar o TSC no emit, ele ficou chiando aqui por conta disso, eu não tinha visto então é uma mudança simples também
+
+89
+00:06:06.040 --> 00:06:08.040
+mas a mudança
+
+90
+00:06:08.040 --> 00:06:09.960
+em relação ao contrato repositório foi essa
+
+91
+00:06:09.960 --> 00:06:11.060
+show de bola pessoal, então
+
+92
+00:06:11.060 --> 00:06:13.900
+terminamos aqui o domínio e vamos para os outros
+
+93
+00:06:13.900 --> 00:06:15.980
+depois a gente ir dando
+
+94
+00:06:15.980 --> 00:06:17.940
+andamento aqui, que a gente vai ter uma
+
+95
+00:06:17.940 --> 00:06:20.000
+aplicação bem bacana
+
+96
+00:06:20.000 --> 00:06:21.900
+já está ficando bem legal com tudo isso
+
+97
+00:06:21.900 --> 00:06:24.060
+que a gente viu, mesmo utilizando
+
+98
+00:06:24.060 --> 00:06:27.700
+o mesmo framework a gente vai ter muitas coisas novas aí.
+
+99
+00:06:27.840 --> 00:06:29.700
+Então é isso aí e até a próxima.
+

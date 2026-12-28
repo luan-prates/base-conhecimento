@@ -1,0 +1,394 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:07.000
+Então agora que a gente já tem o nosso Kikloker rodando ali bonitinho, a gente já criou todo o usuário, todas as questões de permissão já foi falado ali.
+
+2
+00:00:07.000 --> 00:00:14.000
+Então o que é o nosso próximo passo agora? É criar o nosso guard pra garantir que este token que chegou pra gente, ele é um token válido.
+
+3
+00:00:14.000 --> 00:00:22.000
+Ou seja, o usuário fez a autenticação lá no frontend, ele armazenou este token e quando ele for bater no nosso pé quente ele manda este token pra gente na request.
+
+4
+00:00:22.000 --> 00:00:25.000
+Então a gente valida se este token é válido ou não.
+
+5
+00:00:25.000 --> 00:00:29.000
+Então, um ponto importante aqui, por que a gente está fazendo desta forma?
+
+6
+00:00:29.000 --> 00:00:39.000
+Nós temos a nossa chave pública salvada neste nosso microserviço e então quando este token chegar, baseado nesta nossa chave pública,
+
+7
+00:00:39.000 --> 00:00:43.000
+a gente vai garantir que este token foi gerado pela chave privada.
+
+8
+00:00:43.000 --> 00:00:45.000
+A gente vai conseguir validar esta request.
+
+9
+00:00:45.000 --> 00:00:49.000
+Então basicamente este é o processo. Com isso a gente não precisa, eu até poderia fazer isso,
+
+10
+00:00:49.000 --> 00:00:52.000
+só que imagina, cada request é o nosso microserviço aqui.
+
+11
+00:00:52.000 --> 00:00:58.000
+Eu pego esta request, pego este token que chegou, mando para o microserviço que é o nosso eCloak,
+
+12
+00:00:58.000 --> 00:01:01.000
+ou seja, mando lá para o eCloak e o eCloak fala, não, este token é válido, beleza.
+
+13
+00:01:01.000 --> 00:01:05.000
+Aí a gente vai e simplesmente libera o que tiver que liberar.
+
+14
+00:01:05.000 --> 00:01:10.000
+Agora com este processo, trabalhando com chave pública e privada, tendo a chave pública neste microserviço,
+
+15
+00:01:10.000 --> 00:01:12.000
+a gente evita esta dupla latência.
+
+16
+00:01:12.000 --> 00:01:18.000
+Então chegou a regressão, eu valido se o token bate, foi gerada realmente por aquela chave privada, beleza.
+
+17
+00:01:18.000 --> 00:01:20.000
+Bateu, deixa passar.
+
+18
+00:01:20.000 --> 00:01:22.000
+Ou seja, o nosso papel agora é isso.
+
+19
+00:01:22.000 --> 00:01:24.000
+Então para isso a gente vai criar um guard.
+
+20
+00:01:24.000 --> 00:01:27.000
+Eu poderia criar este guard manualmente, mas existe este package,
+
+21
+00:01:27.000 --> 00:01:30.000
+embora ele é um package com poucos commits,
+
+22
+00:01:30.000 --> 00:01:33.000
+que é meio arriscado quando você utiliza um package assim,
+
+23
+00:01:33.000 --> 00:01:38.000
+mas a gente pode também, caso queira, é relativamente fácil, criar um guard customizado.
+
+24
+00:01:38.000 --> 00:01:41.000
+Então veja que é algo simples.
+
+25
+00:01:41.000 --> 00:01:47.000
+Talvez depois eu mostre como um bônus deste curso, enfim, como criar este guard.
+
+26
+00:01:47.000 --> 00:01:48.000
+Então o que eu vou fazer?
+
+27
+00:01:48.000 --> 00:01:52.000
+Para facilitar o nosso lado aqui, por hora a gente vai simplesmente utilizar este package.
+
+28
+00:01:52.000 --> 00:01:57.000
+Então ele fala quais são os requerimentos dele,
+
+29
+00:01:57.000 --> 00:02:01.000
+mostra um pouco do fluxo de autenticação, que é o que a gente vai fazer basicamente,
+
+30
+00:02:01.000 --> 00:02:04.000
+e aqui nós vamos ter a instalação dele.
+
+31
+00:02:04.000 --> 00:02:10.000
+Aqui o comando, rolar nosso projeto, o .j, instala ele aqui.
+
+32
+00:02:10.000 --> 00:02:12.000
+Próximo passo.
+
+33
+00:02:12.000 --> 00:02:16.000
+A gente tem que fazer esta nossa publicação.
+
+34
+00:02:16.000 --> 00:02:20.000
+Eu já vou explicar essas configurações, embora aqui está bem explicadinho,
+
+35
+00:02:20.000 --> 00:02:22.000
+bem fácil de entender.
+
+36
+00:02:22.000 --> 00:02:24.000
+Feito a instalação, beleza.
+
+37
+00:02:24.000 --> 00:02:26.000
+E vamos publicar aqui.
+
+38
+00:02:26.000 --> 00:02:29.000
+Veja que publicou o nosso config keycloak.
+
+39
+00:02:29.000 --> 00:02:32.000
+Vamos abrir este arquivo de configuração para entender ele.
+
+40
+00:02:32.000 --> 00:02:33.000
+Ele é bem importante.
+
+41
+00:02:33.000 --> 00:02:37.000
+Então aqui em config temos o nosso keycloak.
+
+42
+00:02:37.000 --> 00:02:39.000
+Aqui temos a informação mais importante de todas.
+
+43
+00:02:39.000 --> 00:02:41.000
+Então este helm public key.
+
+44
+00:02:41.000 --> 00:02:45.000
+Ele vai pegar esta variável de ambiente, keycloak helm public key.
+
+45
+00:02:45.000 --> 00:02:48.000
+Eu tenho que criar esta variável de ambiente lá no src.env.
+
+46
+00:02:48.000 --> 00:02:50.000
+Deixa eu criar aqui.
+
+47
+00:02:50.000 --> 00:02:52.000
+Primeiramente o nosso .env.example.
+
+48
+00:02:52.000 --> 00:02:53.000
+O que ele vai ter?
+
+49
+00:02:53.000 --> 00:02:54.000
+Neste cara aqui?
+
+50
+00:02:54.000 --> 00:02:56.000
+Basicamente aquela chave pública.
+
+51
+00:02:58.000 --> 00:03:00.000
+Vamos ver agora o nosso .env.
+
+52
+00:03:00.000 --> 00:03:05.000
+E armazena a chave pública, ou seja, a chave pública do nosso helm nele.
+
+53
+00:03:05.000 --> 00:03:08.000
+Lembrando, como eu disse, eu não preciso colocar aquelas informações.
+
+54
+00:03:08.000 --> 00:03:09.000
+Está sendo um tracinho.
+
+55
+00:03:09.000 --> 00:03:10.000
+Begin public key.
+
+56
+00:03:10.000 --> 00:03:12.000
+E lá é barra N.
+
+57
+00:03:12.000 --> 00:03:14.000
+Está sendo um tracinho, um tracinho, cinco vezes.
+
+58
+00:03:14.000 --> 00:03:16.000
+No caso, end public key.
+
+59
+00:03:16.000 --> 00:03:19.000
+Eu não preciso colocar isso, porque este package aqui já faz isso.
+
+60
+00:03:19.000 --> 00:03:21.000
+Mas dependendo se você for fazer o guard manualmente,
+
+61
+00:03:21.000 --> 00:03:23.000
+teria que fazer aquelas questões que eu já falei.
+
+62
+00:03:23.000 --> 00:03:26.000
+Feita esta ressalva, feita esta constelação.
+
+63
+00:03:27.000 --> 00:03:29.000
+O que mais a gente tem aqui?
+
+64
+00:03:29.000 --> 00:03:31.000
+Vou fechar para fazer mais leitura.
+
+65
+00:03:31.000 --> 00:03:33.000
+Ele pergunta, load user from database?
+
+66
+00:03:33.000 --> 00:03:35.000
+No caso, a gente nem tem um database de usuário.
+
+67
+00:03:35.000 --> 00:03:38.000
+Ou seja, eu não estou trabalhando com uma tabela de usuários.
+
+68
+00:03:38.000 --> 00:03:41.000
+Então, esta informação eu posso passar para a falsa.
+
+69
+00:03:43.000 --> 00:03:45.000
+Vai para a falsa direto.
+
+70
+00:03:45.000 --> 00:03:49.000
+Poderia jogar aqui também na variável de ambiente lá no nosso arquivo .env.
+
+71
+00:03:49.000 --> 00:03:51.000
+Fica para o critério fazer isso.
+
+72
+00:03:51.000 --> 00:03:54.000
+Estas outras opções estão bem documentadas também.
+
+73
+00:03:54.000 --> 00:03:57.000
+Para a gente pegar aqui um método customizado para recuperar o usuário,
+
+74
+00:03:57.000 --> 00:03:59.000
+para definir o provável de usuário, enfim.
+
+75
+00:03:59.000 --> 00:04:02.000
+E outra que a gente vai precisar também para evitar problemas,
+
+76
+00:04:02.000 --> 00:04:05.000
+é esta aqui, ignore resources validation.
+
+77
+00:04:06.000 --> 00:04:09.000
+Se eu deixar aqui como falsa,
+
+78
+00:04:09.000 --> 00:04:12.000
+ele vai tentar, no momento em que a gente receber o token,
+
+79
+00:04:12.000 --> 00:04:13.000
+validar isso.
+
+80
+00:04:13.000 --> 00:04:16.000
+Ou seja, validar os resources de acesso do usuário.
+
+81
+00:04:16.000 --> 00:04:17.000
+Então, vai dar uma série de problemas.
+
+82
+00:04:17.000 --> 00:04:18.000
+O que você vai fazer?
+
+83
+00:04:18.000 --> 00:04:19.000
+Passa a patrulha.
+
+84
+00:04:19.000 --> 00:04:21.000
+Apenas isso.
+
+85
+00:04:21.000 --> 00:04:24.000
+E caso você queira saber mais sobre o que é isto aqui,
+
+86
+00:04:24.000 --> 00:04:25.000
+eu vou explicar quando chegar na hora.
+
+87
+00:04:25.000 --> 00:04:28.000
+Mas, basicamente, são os resources que recebe ali
+
+88
+00:04:28.000 --> 00:04:31.000
+e eu vou mostrar depois quando realizar o payload do nosso token.
+
+89
+00:04:32.000 --> 00:04:33.000
+Então, beleza.
+
+90
+00:04:33.000 --> 00:04:34.000
+Passo isso para falsa.
+
+91
+00:04:34.000 --> 00:04:36.000
+São estas configurações que a gente precisa.
+
+92
+00:04:37.000 --> 00:04:38.000
+E é isso.
+
+93
+00:04:38.000 --> 00:04:40.000
+Então, o package está instalado.
+
+94
+00:04:40.000 --> 00:04:43.000
+Ele está devidamente configurado.
+
+95
+00:04:43.000 --> 00:04:46.000
+No nosso .env aqui tem a variável que ele precisa.
+
+96
+00:04:46.000 --> 00:04:49.000
+E é isso que a gente precisa para utilizar este package aqui.
+
+97
+00:04:49.000 --> 00:04:50.000
+Então, é isso aí.
+
+98
+00:04:50.000 --> 00:04:52.000
+E bora para a nossa próxima aula.
+

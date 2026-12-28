@@ -1,0 +1,53 @@
+---
+tipo: aula
+curso: "Full Cycle 3.0"
+disciplina: "Microsserviço: API do Catálogo com .Net ( Back-end )"
+modulo: "Gateway de categorias"
+aula: 3
+titulo: "Criação da fixture base para os testes de integração"
+duracao: "10:47"
+status: transcrita
+conteudo_id: 11700
+video_id: "7a7f7a70-c987-4341-b460-8d1fdab13fac"
+temas: []
+---
+
+# Criação da fixture base para os testes de integração
+
+[Full Cycle 3.0](../../00-full-cycle-3.md) › [Microsserviço: API do Catálogo com .Net ( Back-end )](../f337-microsservico-api-do-catalogo-com-net-back.md) › [Gateway de categorias](f337-m05-gateway-de-categorias.md)
+
+← [Criação dos Services Registrars](../m05-gateway-de-categorias/f337-m05-a02-criacao-dos-services-registrars.md) · [Testes de Integração do SaveCategory - Cenário de Sucesso](../m05-gateway-de-categorias/f337-m05-a04-testes-de-integracao-do-savecategory-cenario-de.md) →
+
+## Transcrição
+
+**[00:00]** Olá! Seja muito bem-vindo a mais uma aula aqui do nosso curso. Bom, agora chegou a hora de nós, de fato, começarmos a trabalhar dentro do projeto de teste de integração. E nós iremos começar criando as features que nós precisaremos aqui, mais especificamente por parte de categoria. Porém, nós criaremos também uma feature base que vai ser utilizada como classe base para todas as demais features que nós formos criar, beleza? Então, nós faremos o seguinte. Nós vamos criar uma pasta aqui chamada Common. E aqui nós vamos criar uma classe Base Feature. Porém, essa classe é muito semelhante com a Base Feature dos testes unitários. É por isso que eu simplesmente vou copiar. Vou copiar essa classe da forma como ela está definida aqui nos testes unitários. Vou simplesmente ajustar a namespace. Para isso, eu clico com o botão direito aqui no projeto e clico em Sync Namespaces.
+
+**[00:48]** Ele já mostra aqui que ele vai alterar a namespace da Base Feature e passar para IntegrationTests.com. Então, nós vamos clicar aqui em Apply. E beleza, agora a nossa Base Feature já está pronta. Nós precisamos, claro, de instalar o pacote do bogos para que a gente tenha esse faker aqui responsável por gerar a massa de teste que nós utilizaremos. Beleza, já foi instalado. Agora, em seguida, eu gostaria de implementar um método que vai ser muito útil e que vai nos ajudar bastante para os nossos testes de integração, que é o seguinte. Como nós vamos testar também a parte de injeção de dependência, nós precisamos de criar uma Service Collection e chamar os métodos que nós implementamos na aula anterior. Então, nós faremos o seguinte. Nós vamos aqui definir primeiro uma propriedade pública.
+
+**[01:38]** Essa propriedade pública aqui será do tipo IServiceCollection e nós vamos ter aqui a nossa Service Collection. Na verdade, eu acho que melhor do que nós expormos esses serviços aqui como Service Collection, acho que faz sentido nós já expormos ele como um Service Provider. Porque nós utilizamos uma Service Collection para buildar, para gerar um Service Provider. Então, na verdade, nós vamos expor aqui um Service Provider. Então, vamos chamar aqui de Service Provider. Nós vamos ter simplesmente um GET, porque nós vamos instanciar esse cara aqui dentro do nosso construtor. Então, eu vou transformar aqui esse bloco, na verdade, o construtor em um bloco de código.
+
+**[02:24]** E nós faremos o seguinte. Service Provider é igual a BuildServiceProvider. E esse aqui será o método que nós vamos implementar agora. Esse método será privado, nós não precisamos expô-lo. Então, ele vai retornar um IServiceProvider, BuildServiceProvider. Beleza. A primeira coisa é criar uma Service Collection. Inclusive, nós temos aqui uma sugestão do próprio Visual Studio. Não estou utilizando o Copilot. Provavelmente, se eu estivesse utilizando, ele já sugeriria a implementação completa deste método. Mas, beleza. Temos aqui uma Service Collection. Agora, nós vamos simplesmente colocar aqui Services.
+
+**[03:10]** E nós vamos referenciar os métodos que nós criamos lá no anterior. AddUseCases. Deixa eu dar uma olhada aqui. Provavelmente, ele não vai estar disponível, porque a classe está como interno. Então, nós vamos colocar aqui como public. Beleza. Agora sim, provavelmente vai dar certo se nós tentarmos importar. Ainda não identificou, então deixa eu copiar a namespace. Vamos colocar um use aqui. Beleza. E agora, nós já não temos mais problema. Outro método que nós criamos lá no anterior é o AddElasticSearch. Porém, esse cara aqui, ele precisa de um Y-Configuration. Então, nós vamos criar um Configuration in Memory. Para fazer isso, nós vamos definir aqui o Y-Configuration, chamado Configuration.
+
+**[03:55]** Nós vamos utilizar um Configuration Builder. E agora sim, vamos aqui instalar esse Package. Provavelmente, nós vamos utilizar esse Package aqui no nosso projeto de infra. Então, vamos fazer o seguinte. Vamos instalar aqui mesmo no projeto de teste de integração. Porém, eu vou movê-lo aqui para dentro do projeto de infra. Eu acho que faz muito mais sentido ele estar aqui dentro. Ótimo. Agora nós vamos voltar aqui para a nossa implementação. E agora nós já temos o Configuration Builder aqui válido. E nós vamos aqui dar um Build. Porém, nós precisamos que esse Configuration, ele nos retorne a Connection String do Elasticsearch.
+
+**[04:45]** Porque se nós jornarmos na implementação do método AddElasticSearch, nós temos o Configuration sendo utilizado para obter a Connection String Elasticsearch. Como nós não temos nenhum Fsettings aqui por enquanto, nós não estamos testando nenhum dos nossos adaptadores de API, dos nossos API Adapters, nós vamos utilizar as configurações em memória. Então, nós vamos criar aqui um InMemorySettings. InMemorySettings, que vai ser um Dictionary de String para String. E nós vamos definir aqui primeiro a chave, que será Connection Strings, dessa forma, e Elasticsearch, que foi a chave que nós definimos.
+
+**[05:30]** Então, se nós voltarmos aqui, deixa eu voltar aqui no Service Registrations do projeto de infra, Elasticsearch, beleza. Vamos copiar aqui para garantir que nós não temos nenhum problema. E o valor será HTTP localhost 9200. Esse daqui é a URL do nosso Elasticsearch rodando no Docker. Então, ótimo, agora que nós temos esse InMemorySettings aqui, nós podemos fazer o seguinte, dar um Add InMemoryCollection e passar o InMemorySettings. Com isso, agora nós já temos uma instância válida de Configuration com a nossa Connection String, nós podemos passar essa Configuration aqui.
+
+**[06:15]** Bom, eu vou adicionar também um outro método aqui, que é o AddRepositories, para que a gente consiga fazer os testes de integração, nós já precisamos ter os repositórios implementados. Porém, nós não implementamos esse método aqui. Vamos voltar aqui no Service Registration Extension e nós vamos criar um método que retorna uma Service Collection chamado AddRepositories, da forma como nós definimos. Será um método de extensão, para isso nós temos que definir esse método como estático e ele vai estender o AddServiceCollection, Services, e aqui nós vamos retornar Services. Beleza, depois nós colocamos aqui o mapeamento, o mapeamento da nossa interface de repositório com a própria implementação, nós ainda não temos a implementação.
+
+**[07:05]** Vamos voltar aqui para dentro e agora sim nós já temos o nosso AddRepositories. Bom, isso aqui é o que nós precisamos dentro da nossa Service Collection, porém nós estamos esperando retornar neste método um ServiceProvider, por isso basta nós darmos um Return Services e BuildServiceProvider, e que nós não vamos encontrar a referência, porque nós precisamos de instalar um Package. Um Package, deixa eu pegar o nome desse Package aqui, é o Package Microsoft Extensions Dependency Injection. Nós vamos precisar dele no futuro lá no projeto de infra, portanto nós já vamos definir ele aqui dentro do projeto de infra. Deixa eu só abrir aqui um pouquinho, vou adicionar uma nova linha, e beleza, já temos aqui o Microsoft Extensions Dependency Injection versão 7.0.0.
+
+**[07:59]** Ao salvar, quando nós voltamos aqui nós já temos o BuildServiceProvider, que é esse método de extensão. Ótimo, agora nós já temos um ServiceProvider aqui dentro. Bom, uma outra coisa que nós precisamos é definir uma Feature para a categoria. Ela será uma Feature Base, porém só para os repositórios ou só para os Use Cases de categoria. Então nós vamos fazer o seguinte, vamos criar um novo diretório aqui dentro do projeto de teste de integração, chamado Category, e aqui nós teremos uma pasta Common. E dentro da pasta Common nós teremos uma outra classe, chamada CategoryTestPicture. Beleza, aqui nós teremos uma classe pública, e nós vamos, claro, estender de BasePicture.
+
+**[08:53]** Ótimo, nós vamos precisar definir também aqui alguns métodos que vamos ajudar. Esse CategoryTestPicture aqui, ele será utilizado para que a gente consiga, por exemplo, criar as instâncias de categoria para que a gente salve no banco de dados, para que a gente salve lá no Elasticsearch, e assim a gente consiga salvar, por exemplo, o DeleteCategory. Para que a gente consiga testar o DeleteCategory é preciso que já haja categorias salvas dentro do nosso banco de dados, dentro do Elasticsearch. Da mesma forma também para o search, não faz sentido nós testarmos um search se nós não temos o nosso índice ali com categorias, com documentos já salvos. Então nós vamos copiar o conteúdo aqui dentro do CategoryTestPicture, que nós definimos nos nossos testes unitários dentro da pasta Domain, EntityCategory e CategoryTestPicture.
+
+**[09:47]** Então, inclusive, até o nome é bem semelhante, nós vamos copiar, na verdade o nome é o mesmo, né? Nós vamos copiar todo esse conteúdo aqui, inclusive a CollectionDefinition, por que não? E nós vamos copiar, colar aqui dentro, né? Beleza, nós temos um erro aqui porque nós precisamos definir um alias, então vamos aqui dar um use em DomainEntity igual a FC, CodeFlix, Catalog, Domain e Entity. Ótimo, nós já não temos aqui mais nada que nós precisamos definir. Eu acho que agora nós já conseguimos importar aqui diretamente, deixa eu só dar uma olhada aqui nesse CategoryTestPicture, nós copiamos todo o conteúdo, não ficou nada para trás.
+
+**[10:32]** E bom, a ideia dessa aula era essa, então agora nós já estamos prontos para, de fato, criar o nosso primeiro teste de integração. E esse teste de integração será para o nosso UseCaseSaveCategory. Espero que você esteja gostando, vejo você na nossa próxima aula.
+
+---
+
+← [Criação dos Services Registrars](../m05-gateway-de-categorias/f337-m05-a02-criacao-dos-services-registrars.md) · [Testes de Integração do SaveCategory - Cenário de Sucesso](../m05-gateway-de-categorias/f337-m05-a04-testes-de-integracao-do-savecategory-cenario-de.md) →

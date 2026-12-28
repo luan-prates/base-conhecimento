@@ -1,0 +1,654 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.000
+Salve das belezas. Continuamos aqui com o nosso code FAPE do catálogo.
+
+2
+00:00:05.000 --> 00:00:10.000
+Nessa aula, eu quero melhorar um pouco a lógica do Alphiguard
+
+3
+00:00:10.000 --> 00:00:12.000
+para que ele consiga...
+
+4
+00:00:12.000 --> 00:00:14.000
+Na verdade, ele já está pronto,
+
+5
+00:00:14.000 --> 00:00:20.000
+só a questão de como a gente captura o Bearer Token.
+
+6
+00:00:21.000 --> 00:00:24.000
+E aí, a gente vai ter mais segurança para...
+
+7
+00:00:24.000 --> 00:00:30.000
+Se o formato do header authorization for passado totalmente atrapalhado,
+
+8
+00:00:30.000 --> 00:00:35.000
+a gente não tem uma surpresa ali e consiga retornar, de fato, o 401.
+
+9
+00:00:35.000 --> 00:00:39.000
+Porque quanto mais a gente conseguir retornar esse cara, vai ser melhor.
+
+10
+00:00:39.000 --> 00:00:44.000
+Então, vamos aqui para o VS Code.
+
+11
+00:00:44.000 --> 00:00:48.000
+A mudança que eu fiz foi, primeiro, em relação ao contexto,
+
+12
+00:00:48.000 --> 00:00:50.000
+a mesma coisa lá do filter.
+
+13
+00:00:50.000 --> 00:00:53.000
+A gente só vai usar isso em HTTP.
+
+14
+00:00:53.000 --> 00:00:56.000
+É até legal, até seguro colocar isso aqui,
+
+15
+00:00:56.000 --> 00:01:01.000
+que se eu estiver utilizando esse Alphiguard, às vezes,
+
+16
+00:01:01.000 --> 00:01:09.000
+em um lugar que o contexto da execução não é HTTP,
+
+17
+00:01:09.000 --> 00:01:11.000
+ele vai passar direto.
+
+18
+00:01:11.000 --> 00:01:17.000
+E, às vezes, acontece um cenário assim, por exemplo...
+
+19
+00:01:17.000 --> 00:01:23.000
+Posso estar utilizando alguma coisa do NEST,
+
+20
+00:01:23.000 --> 00:01:25.000
+um consumidor do Kafka.
+
+21
+00:01:25.000 --> 00:01:28.000
+A gente usaria a base do próprio NEST.
+
+22
+00:01:28.000 --> 00:01:32.000
+Aí, eu criaria aqui um consumer e tudo mais,
+
+23
+00:01:32.000 --> 00:01:35.000
+dentro de um próprio controller HTTP.
+
+24
+00:01:35.000 --> 00:01:38.000
+Muita gente fazia assim com o NEST.
+
+25
+00:01:38.000 --> 00:01:45.000
+Aí, eu posso ter um guardião de autenticação aqui em cima desse consumidor.
+
+26
+00:01:45.000 --> 00:01:51.000
+O contexto aqui é Kafka, mas os outros vão ser HTTP.
+
+27
+00:01:51.000 --> 00:01:55.000
+Mas aí, o Alphiguard acaba incidindo ali sobre aquele consumidor.
+
+28
+00:01:55.000 --> 00:01:58.000
+Então, dessa forma aqui, a gente faz o skip.
+
+29
+00:01:58.000 --> 00:02:00.000
+Então, chegou ali a mensagem do Kafka,
+
+30
+00:02:00.000 --> 00:02:03.000
+não tem que fazer essa autenticação.
+
+31
+00:02:03.000 --> 00:02:06.000
+Então, ela torna mais seguro.
+
+32
+00:02:08.000 --> 00:02:12.000
+Outra coisa também que eu acabei fazendo foi em relação...
+
+33
+00:02:15.000 --> 00:02:17.000
+A extração do token ali do header authorization.
+
+34
+00:02:17.000 --> 00:02:19.000
+Então, eu criei um método, é melhor.
+
+35
+00:02:19.000 --> 00:02:21.000
+Fica até mais fácil para poder testar.
+
+36
+00:02:21.000 --> 00:02:24.000
+Eu passo a request do Express.
+
+37
+00:02:24.000 --> 00:02:27.000
+Aí, eu verifico se eu tenho authorization,
+
+38
+00:02:27.000 --> 00:02:30.000
+porque ele pode não ser passado.
+
+39
+00:02:30.000 --> 00:02:34.000
+Então, isso aqui pode ter um undefined.
+
+40
+00:02:35.000 --> 00:02:37.000
+Mas se ele tiver alguma coisa, eu vou tentar fazer o split,
+
+41
+00:02:37.000 --> 00:02:41.000
+mas também ele pode ter um undefined.
+
+42
+00:02:42.000 --> 00:02:47.000
+Se eu tiver um undefined, vou ter um array vazio.
+
+43
+00:02:47.000 --> 00:02:51.000
+E aí, eu coloco aqui o type e o token.
+
+44
+00:02:52.000 --> 00:02:55.000
+Aí, no final das contas, se eu tiver um type igual a bearer,
+
+45
+00:02:55.000 --> 00:02:57.000
+você retorna um token, se não, um undefined.
+
+46
+00:02:57.000 --> 00:03:00.000
+E esse undefined aqui vai acabar retornando um 401.
+
+47
+00:03:00.000 --> 00:03:02.000
+Então, isso aqui melhora a nossa lógica.
+
+48
+00:03:02.000 --> 00:03:05.000
+Vamos só brincar com isso aqui.
+
+49
+00:03:06.000 --> 00:03:09.000
+A gente tem a API já rodando.
+
+50
+00:03:09.000 --> 00:03:12.000
+Meu token de 24 horas já está criado.
+
+51
+00:03:12.000 --> 00:03:16.000
+Se quiser criar um novo, é só fazer um generate token.
+
+52
+00:03:17.000 --> 00:03:20.000
+Aí, eu faço uma requisição.
+
+53
+00:03:20.000 --> 00:03:22.000
+Na verdade, eu perdi meu token.
+
+54
+00:03:22.000 --> 00:03:25.000
+Eu poderia colocar, inclusive, em uma variável.
+
+55
+00:03:25.000 --> 00:03:27.000
+Vamos fazer aqui.
+
+56
+00:03:28.000 --> 00:03:31.000
+Vou gerar um novo token.
+
+57
+00:03:39.000 --> 00:03:44.000
+Aí, eu posso colocar ele aqui em uma variável.
+
+58
+00:03:45.000 --> 00:03:48.000
+Coloca três hashtags.
+
+59
+00:03:50.000 --> 00:03:52.000
+Token.
+
+60
+00:03:52.000 --> 00:03:54.000
+Vou colocar JWT token.
+
+61
+00:03:58.000 --> 00:04:01.000
+Daria para ter o endpoint ali também, né?
+
+62
+00:04:02.000 --> 00:04:04.000
+Beleza.
+
+63
+00:04:04.000 --> 00:04:08.000
+Então, aqui a gente passa o token.
+
+64
+00:04:09.000 --> 00:04:13.000
+E vamos fazer a request depois que eu rodar o meu servidor.
+
+65
+00:04:13.000 --> 00:04:16.000
+Se não, não vai ter jeito.
+
+66
+00:04:21.000 --> 00:04:25.000
+Será que ele identificou o token certinho aqui?
+
+67
+00:04:25.000 --> 00:04:27.000
+Vamos ver.
+
+68
+00:04:32.000 --> 00:04:35.000
+Beleza.
+
+69
+00:04:35.000 --> 00:04:39.000
+Vamos fazer aqui um request para ver como ele pegou esse token.
+
+70
+00:04:39.000 --> 00:04:41.000
+Ah, tá.
+
+71
+00:04:41.000 --> 00:04:46.000
+Detalhe de não usar as aspas aqui.
+
+72
+00:04:46.000 --> 00:04:48.000
+É importante.
+
+73
+00:04:48.000 --> 00:04:51.000
+Às vezes, eu me pego com muitos erros esquecendo.
+
+74
+00:04:51.000 --> 00:04:54.000
+Eu sempre tenho esse pensamento de programação
+
+75
+00:04:54.000 --> 00:04:56.000
+de envolver o string com aspas,
+
+76
+00:04:56.000 --> 00:04:58.000
+para ela ter um começo e ter um fim.
+
+77
+00:04:58.000 --> 00:05:00.000
+Então, já deu certo aqui.
+
+78
+00:05:01.000 --> 00:05:06.000
+Agora, vamos pegar o módulo de autenticação.
+
+79
+00:05:06.000 --> 00:05:11.000
+E ele está chiando aqui comigo por conta de quê?
+
+80
+00:05:15.000 --> 00:05:18.000
+O algoritmo aqui tem que ser...
+
+81
+00:05:18.000 --> 00:05:22.000
+Vamos colocar um sn para ver se ele para de chiar aqui.
+
+82
+00:05:22.000 --> 00:05:27.000
+Aqui está correto o que a gente está passando.
+
+83
+00:05:27.000 --> 00:05:30.000
+Eu deixei a configuração antiga,
+
+84
+00:05:30.000 --> 00:05:33.000
+se vocês quiserem brincar com ela.
+
+85
+00:05:33.000 --> 00:05:36.000
+E agora, vamos usar isso pela primeira vez
+
+86
+00:05:36.000 --> 00:05:41.000
+num endpoint que nós temos aqui do CodeFlix.
+
+87
+00:05:41.000 --> 00:05:45.000
+Para a gente poder utilizar isso aqui,
+
+88
+00:05:45.000 --> 00:05:49.000
+nesse caso, vale a pena tornar
+
+89
+00:05:49.000 --> 00:05:53.000
+o que eu tenho nesse módulo global.
+
+90
+00:05:53.000 --> 00:05:56.000
+Então, agora o meu ALFguard,
+
+91
+00:05:56.000 --> 00:06:02.000
+ele está acessível em qualquer lugar no meu projeto.
+
+92
+00:06:02.000 --> 00:06:05.000
+Ele vai ser um serviço shared,
+
+93
+00:06:05.000 --> 00:06:12.000
+que eu posso chegar agora no meu controller de categoria
+
+94
+00:06:12.000 --> 00:06:20.000
+e colocar aqui um ALFguard.
+
+95
+00:06:20.000 --> 00:06:24.000
+Vou passar ALFguard como serviço,
+
+96
+00:06:24.000 --> 00:06:27.000
+porque ele tem dependência, não posso fazer um nil.
+
+97
+00:06:27.000 --> 00:06:32.000
+Então, aqui eu estou protegendo todas as minhas rotas.
+
+98
+00:06:32.000 --> 00:06:37.000
+E aí, a gente vê aqui um pouco de como isso é organizado
+
+99
+00:06:37.000 --> 00:06:42.000
+utilizando-se de metodologias como Clean Architecture.
+
+100
+00:06:42.000 --> 00:06:47.000
+Eu deveria colocar autenticação dentro do meu caso de uso?
+
+101
+00:06:47.000 --> 00:06:49.000
+Não.
+
+102
+00:06:49.000 --> 00:06:52.000
+Seu caso de uso parte do pressuposto
+
+103
+00:06:52.000 --> 00:06:56.000
+que quem está tendo acesso a ele, está devidamente autorizado.
+
+104
+00:06:56.000 --> 00:07:00.000
+Não é da alçada, não faça essa mistura,
+
+105
+00:07:00.000 --> 00:07:06.000
+porque senão nós estamos tendo aí uma mistura de conceitos
+
+106
+00:07:06.000 --> 00:07:11.000
+que vai acabar trazendo muitas responsabilidades
+
+107
+00:07:11.000 --> 00:07:14.000
+para o seu caso de uso, fazendo a sua aplicação se perder.
+
+108
+00:07:14.000 --> 00:07:16.000
+Não é responsabilidade do caso de uso.
+
+109
+00:07:16.000 --> 00:07:18.000
+Ah, mas e se eu precisar do usuário?
+
+110
+00:07:18.000 --> 00:07:22.000
+Se você precisar do usuário, sabe o que você faz?
+
+111
+00:07:22.000 --> 00:07:26.000
+Você passa ele no seu input aqui.
+
+112
+00:07:30.000 --> 00:07:34.000
+No máximo, numa situação muito específica,
+
+113
+00:07:34.000 --> 00:07:37.000
+você poderia acessar o serviço de autenticação
+
+114
+00:07:37.000 --> 00:07:39.000
+para poder pegar esse usuário.
+
+115
+00:07:40.000 --> 00:07:45.000
+Desde que esse serviço não fique ligado necessariamente ao HTTP,
+
+116
+00:07:45.000 --> 00:07:48.000
+porque eu posso ter várias formas de autenticar o usuário,
+
+117
+00:07:48.000 --> 00:07:52.000
+mas quanto menos você livrar seus casos de uso
+
+118
+00:07:52.000 --> 00:07:54.000
+dessa questão de autenticação, vai ser melhor.
+
+119
+00:07:54.000 --> 00:07:58.000
+E agora a gente consegue pegar aqui o usuário se a gente quiser.
+
+120
+00:07:58.000 --> 00:08:01.000
+Vamos primeiro...
+
+121
+00:08:04.000 --> 00:08:07.000
+pegar esse token aqui.
+
+122
+00:08:09.000 --> 00:08:11.000
+Agora, como esse arquivo está um pouquinho grande,
+
+123
+00:08:11.000 --> 00:08:14.000
+eu não sei se eu jogo esse token lá pra cima também,
+
+124
+00:08:14.000 --> 00:08:20.000
+mas agora se eu tentar fazer aqui um GET das categorias,
+
+125
+00:08:24.000 --> 00:08:26.000
+eu preciso tornar isso aqui global.
+
+126
+00:08:26.000 --> 00:08:30.000
+O JWTCS também deu um erro ali.
+
+127
+00:08:30.000 --> 00:08:34.000
+Então aqui também vai ser global.
+
+128
+00:08:35.000 --> 00:08:38.000
+Beleza.
+
+129
+00:08:40.000 --> 00:08:44.000
+Ele ainda está cheando comigo?
+
+130
+00:08:53.000 --> 00:08:58.000
+Vamos fazer aqui a delimitação do que eu quero.
+
+131
+00:08:58.000 --> 00:09:01.000
+Na verdade, não está certo aqui,
+
+132
+00:09:01.000 --> 00:09:08.000
+porque eu tenho que fazer aqui um EXPORTES do ALFGUARD.
+
+133
+00:09:08.000 --> 00:09:14.000
+O ALFCESS também poderia ser exposto, né?
+
+134
+00:09:16.000 --> 00:09:19.000
+Esse é o que eu acabei não fazendo.
+
+135
+00:09:19.000 --> 00:09:24.000
+Vamos colocar aqui um GET.
+
+136
+00:09:24.000 --> 00:09:27.000
+Ele vai ficar cheando ainda por conta...
+
+137
+00:09:28.000 --> 00:09:32.000
+...JWTCS.
+
+138
+00:09:32.000 --> 00:09:36.000
+Então eu vou voltar pra cá.
+
+139
+00:09:38.000 --> 00:09:42.000
+Esse global que eu coloquei aqui não tem sentido.
+
+140
+00:09:42.000 --> 00:09:46.000
+Ele é usado aqui também.
+
+141
+00:09:51.000 --> 00:09:55.000
+Na verdade, o global que importa vai ser esse aqui de fora.
+
+142
+00:09:56.000 --> 00:10:00.000
+Pra ele ser global.
+
+143
+00:10:00.000 --> 00:10:04.000
+Aí, vamos voltar pra cá.
+
+144
+00:10:04.000 --> 00:10:07.000
+Agora sim.
+
+145
+00:10:07.000 --> 00:10:11.000
+Então, a configuração aqui agora pra isso funcionar,
+
+146
+00:10:11.000 --> 00:10:16.000
+o serviço do JWT precisa ser global,
+
+147
+00:10:16.000 --> 00:10:20.000
+e o nosso ALFGUARD precisa estar exposto,
+
+148
+00:10:20.000 --> 00:10:23.000
+pra gente possa utilizá-lo.
+
+149
+00:10:23.000 --> 00:10:28.000
+Na verdade, eu acho que ele até funciona sem estar exposto.
+
+150
+00:10:28.000 --> 00:10:31.000
+Funciona.
+
+151
+00:10:31.000 --> 00:10:35.000
+Então agora, a gente vai ter que passar sempre
+
+152
+00:10:35.000 --> 00:10:37.000
+em todos os endpoints de categoria.
+
+153
+00:10:37.000 --> 00:10:41.000
+Vamos colocar aqui AUTHORIZATION,
+
+154
+00:10:41.000 --> 00:10:44.000
+BEARER,
+
+155
+00:10:44.000 --> 00:10:46.000
+mais TOKEN.
+
+156
+00:10:46.000 --> 00:10:49.000
+Se ele for definido lá embaixo, ele vai aceitar aqui.
+
+157
+00:10:49.000 --> 00:10:51.000
+Ah, deu certinho.
+
+158
+00:10:51.000 --> 00:10:54.000
+Então eu já estou com a minha autenticação pronta, simples.
+
+159
+00:10:54.000 --> 00:10:57.000
+Agora é só colocar isso aqui em todo o controller,
+
+160
+00:10:57.000 --> 00:11:00.000
+que eu já estou devidamente protegido
+
+161
+00:11:00.000 --> 00:11:04.000
+com o meu guardião de autenticação.
+
+162
+00:11:04.000 --> 00:11:07.000
+Então pessoal, vamos seguir a nossa saga, é isso aí,
+
+163
+00:11:07.000 --> 00:11:09.000
+e até a próxima.
+

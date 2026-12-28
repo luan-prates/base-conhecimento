@@ -1,0 +1,37 @@
+---
+tipo: aula
+curso: "Full Cycle 3.0"
+disciplina: "Microsserviço: API do Catálogo com .Net ( Back-end )"
+modulo: "Api GraphQL - Categoria"
+aula: 4
+titulo: "Mutation DeleteCategory"
+duracao: "07:26"
+status: transcrita
+conteudo_id: 11713
+video_id: "848fee38-46fb-4bc7-9206-892ac7095a95"
+temas: []
+---
+
+# Mutation DeleteCategory
+
+[Full Cycle 3.0](../../00-full-cycle-3.md) › [Microsserviço: API do Catálogo com .Net ( Back-end )](../f337-microsservico-api-do-catalogo-com-net-back.md) › [Api GraphQL - Categoria](f337-m06-api-graphql-categoria.md)
+
+← [Mutation SaveCategory](../m06-api-graphql-categoria/f337-m06-a03-mutation-savecategory.md) · [Query SearchCategory](../m06-api-graphql-categoria/f337-m06-a05-query-searchcategory.md) →
+
+## Transcrição
+
+**[00:00]** Olá! Seja muito bem-vindo a mais uma aula aqui do nosso curso e nessa aula nós iremos desenvolver a nossa próxima mutação, que é a mutação dele de categoria. Porém antes disso eu gostaria simplesmente fazer uns ajustes relacionados à nossa aula anterior. Bom, na aula anterior nós criamos o índice de categorias, ali no Kibana. Nós vamos criar aqui agora uma pasta, uma solution folder, chamada env, onde nós vamos criar um arquivo JSON para colocar esses mappings, tá? Então eu vou pegar aqui o mapping criado, deixa eu copiá-lo, vamos adicionar agora um arquivo do tipo JSON aqui dentro dessa pasta que nós acabamos de criar. Vamos aqui colocar JSON. Acho que nós não temos nenhuma opção para JSON. Não, não temos. Então vamos copiar, vamos colocar na mão, né?
+
+**[00:48]** Vou colocar aqui categoria, índice, JSON. Deixa eu colocar como text, um text file, beleza. Agora eu vou alterar o nome aqui, vou dar rename, JSON, beleza. E vou colocar aqui o mappings, tá? Perfeito, nós já temos o mappings aqui, eu vou subir no repositório para que você consiga acessar depois e não precisa criar tudo na mão. Ótimo, eu acho que da aula anterior era somente isso. Na verdade tem mais um ajuste que eu gostaria de fazer, que é o seguinte, nós estamos aqui na nossa mutação retornando um category model output. Então quando o nosso client ele vai navegar pelo nosso esquema, ele vai ver o tipo save category input, que tá ok, tá de acordo com as convenções. Então se você dar uma olhada lá na documentação do Hotchalk, lá de por exemplo, as convenções dizem que para inputs de mutations, nós temos o mesmo nome da mutação com o sufixo input. Então aqui o nosso input, por coincidência, deu muito certo, né? É o input do use case, que expõe todas as propriedades, que não tem nada de especial, então pode ser exposto para o client e termina também com o input e o nome é save category, perfeito. Já para o output, o que eles recomendam é ter o sufixo como payload, tá? E aqui como nós vamos ter várias várias mutations, várias queries retornando o mesmo model, nós não vamos ter um save category output, um delete category output, um search category output, não. Eu acho melhor nós termos aqui, para o payload principal do
+
+**[02:29]** category, um único model, tá? Então nós vamos adicionar aqui um category payload, que vai ser uma uma cópia quase do nosso do nosso category model output. Então eu vou copiar aqui toda a definição, que é o ID, o nome, a descrição, o exactive e o created at. E nós teremos também um método para nos ajudar a criar esse payload a partir do category model output, que será um método estático. Eu vou copiar também, porque é bem simples, nós não precisamos fazer aqui manualmente. Beleza, nós já temos aqui o nosso payload e agora lá na nossa mutação, ao invés de nós retornarmos esse output, nós vamos primeiro alterar a assinatura para retornar um category payload, perfeito. E agora nós teremos aqui categoria payload, ponto, será um categoria model output e beleza. Nós já temos aqui os tipos de acordo com as convenções.
+
+**[03:30]** Vamos agora criar o nosso método público assíncrono task, que vai retornar um bool. E ele vai retornar um bool, porque o use case de categoria, de deleção de categoria, o delete category, ele não retorna a categoria excluída, tá? Ele não retorna nenhuma informação. Porém o GraphQL exige que toda a mutation retorne algum dado. Nós podemos retornar uma informação escalar, não precisa ser um objeto. Então, nós vamos colocar um booleano aqui, se tudo der certo, essa mutação vai retornar true. Vamos lá, delete category async, onde nós esperamos receber o id da categoria, não é um objeto, não precisa ser um input, pode ser diretamente o id, pode ser um tipo escalar e nós esperamos receber o mediator também, claro, que é um service. Service, beleza, deixa eu remover aqui esse uso indisnecessário, vou colocar mediator, mediator e o cancellation token, cancellation token. Ótimo, nós vamos ter agora uma chamada assíncrona ao mediator, através do método send, passando o new delete category input, onde nós informamos o id enviado por parâmetro, o cancellation token e é isso. E ao final, nós retornamos true. Não tem segredo, né? Bem simples. Nós vamos rodar aqui a nossa aplicação de novo, através do docker. A aplicação já compilou, vamos esperar que ela abra o navegador aqui pra nós, verificarmos o
+
+**[05:10]** banana cake pop. Ótimo, já abriu aqui pra mim, deixa eu ajustar a tela pra você conseguir visualizar sem problemas. Ótimo, vamos até esquema definition e aqui nós já temos dentro de categoria mutations, uma nova mutation delete category, que espera um id do tipo UUID, que retorna um boolean, exatamente aquilo que nós precisávamos, que nós queríamos. Vamos até operations e vamos chamar esse cara, né? Nós vamos definir aqui uma outra mutação chamada delete category. Nós poderíamos colocar até essa mutação aqui dentro da mesma mutation, tá? Chamar delete category dentro do mesmo request, mas não faz o menor sentido, né? Nós criarmos e depois excluirmos. Então, vamos definir uma outra mutação, que é a delete category, onde nós vamos passar exatamente o id do registro que nós criamos, né? Da categoria que nós criamos anteriormente. Então, vamos definir aqui id, beleza. E agora nós não precisamos especificar os campos, porque nós estamos retornando um tipo escalar. Vamos dar um run e perfeito, o delete category aqui retornou true. Vamos fazer o seguinte, vamos chamar de novo e agora nós temos um erro, né? Nós temos um erro dizendo aqui na extensions message, que a categoria com esse id não foi encontrada, o que significa que, bom, parece que está funcionando, né? Conforme nós esperamos. Vamos criar novamente a categoria para garantir, e eu vou até o Elasticsearch, deixa eu trazer aqui o Elasticsearch para nós darmos uma olhada nele. Beleza, eu tenho ele aqui, vamos consultar essa categoria criada, tá? Eu vou copiar o id, eu acho que na verdade é o id que eu tenho
+
+**[06:52]** aqui no Kibana. Vou copiar o id dessa categoria, vou rodar, e beleza, nós temos aqui em source as informações que nós salvamos da mesma forma como nós salvamos perfeitamente. Se eu rodar de novo aqui o delete category e chamar de novo esse método, agora nós temos aqui que não foi encontrado. Então, as nossas duas mutações estão funcionando perfeitamente. Na próxima aula nós vamos trabalhar na pesquisa de categoria através da query do GraphQL. Espero que você esteja animado, vejo você na nossa próxima aula.
+
+---
+
+← [Mutation SaveCategory](../m06-api-graphql-categoria/f337-m06-a03-mutation-savecategory.md) · [Query SearchCategory](../m06-api-graphql-categoria/f337-m06-a05-query-searchcategory.md) →

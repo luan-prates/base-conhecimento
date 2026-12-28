@@ -1,0 +1,130 @@
+WEBVTT
+
+1
+00:00:00.660 --> 00:00:26.580
+Olá pessoal, sejam muito bem-vindos a mais uma aula aqui do nosso curso. E na aula de hoje nós iremos começar a trabalhar com o endpoint de upload de mídias. Então agora o nosso back-end vai conseguir receber as mídias que o nosso front-end nos envia. Porém nós precisamos entender como o front-end vai nos enviar todas essas mídias relacionadas a um vídeo. E bom, eu vou abrir aqui para vocês verem o nosso Video Controller. Nós temos todos os métodos que nós criamos nas aulas anteriores.
+
+2
+00:00:27.050 --> 00:00:51.550
+E agora nós vamos criar um novo endpoint, um novo método aqui. E esse método, pessoal, será um post. E receberá um id, que é o id do vídeo, do tipo guide. E nós iremos também receber um parâmetro type no path da requisição. Então o path da requisição será esse, vídeos barra o id do vídeo, barra mídias, barra type.
+
+3
+00:00:52.070 --> 00:01:20.540
+E por que esse type? Porque o nosso front-end nos enviará somente um arquivo por vez. Ele não nos enviará todos os arquivos de uma vez só. Então esse type aqui vai servir para nos indicar qual é o tipo de mídia que nós estamos recebendo. Beleza? Os tipos que nós temos aqui disponíveis e que o front-end usará como referência e como uma forma de identificar o nosso arquivo serão vídeo, que é a mídia principal do vídeo,
+
+4
+00:01:21.080 --> 00:01:47.530
+Trailer, Banner, ThumbNail e ThumbNailPath. Então, nós precisamos gerar ou criar um mapeamento entre esse type e cada propriedade lá no input do nosso use case. Então, se o usuário nos envia o type vídeo, nós precisamos setar a propriedade vídeo
+
+5
+00:01:47.910 --> 00:02:17.780
+lá do nosso input com o arquivo que o usuário nos enviou. A mesma coisa para as demais. Trailer, banner, thumb e assim por diante. Bom, uma outra coisa que vale a pena nós dizermos aqui é que nós não iremos receber uma requisição com content-type JSON. Nós vamos receber agora um multi-part form data. Então nosso content-type será um multi-part form data, que é uma forma mais adequada de nós trabalharmos aí com transmissão de arquivos binários. Beleza, pessoal?
+
+6
+00:02:18.490 --> 00:02:47.160
+E o arquivo que o usuário nos enviará será identificado pela KeyMediaFile. Também outra informação importante que nós vamos precisar utilizar na hora de gerar o input aqui do nosso endpoint. Então, beleza. Agora nós vamos dar uma olhada no nosso UseCase. Temos aqui a pasta UploadMedias dentro de vídeo, dentro de UseCases, no projeto Application. E nós temos UploadMediasInput. E aqui nós já vemos um problema, porque nós estamos considerando aqui no input do UploadMedias
+
+7
+00:02:47.430 --> 00:03:15.630
+somente o arquivo principal da nossa mídia, o nosso vídeo principal, e o trailer. Porém, nós não estamos considerando as imagens, nós não estamos considerando o banner, thumb e nem thumbhave. Então, nós precisamos agora adicionar esses três novos arquivos aqui no nosso input, beleza? Como nós trabalhamos com TDD, primeiro nós vamos alterar os nossos testes unitários. Então, nós vamos navegar até o nosso projeto Unit Tests, nós vamos abrir o arquivo Upload Mídias Teste,
+
+8
+00:03:17.270 --> 00:03:46.880
+e nós iremos dar uma olhada nos testes que nós temos aqui. Nós temos o upload mídias, que testa o upload de todas as mídias, que testa se o nosso use case faz o upload corretamente das mídias que nós enviamos no input. Porém, aqui, nós estamos trabalhando somente com duas mídias, trailer e vídeo. Agora nós vamos complementar esse caso de teste para considerar os nossos três novos arquivos. Porém, vamos nos contextualizar aqui com o que está acontecendo dentro desse método. Primeiro, nós geramos um vídeo válido,
+
+9
+00:03:47.340 --> 00:04:15.840
+Esse vídeo aqui faz parte do nosso domínio. Em seguida, nós geramos um Valid Input, passando o vídeo ID. E esse Valid Input, pessoal, gera um Upload Media Input, que eu acabei de mostrar pra vocês, com o trailer e o vídeo. Então, nós precisamos alterar agora para enviar também as imagens. Aqui nós geramos um File Names, que é a lista dos nomes dos arquivos lá no GCP. Então, quando nós enviamos lá pro Storage Client,
+
+10
+00:04:16.130 --> 00:04:43.230
+nós enviamos o nome dos arquivos. E o nome dos arquivos são exatamente os que estão aqui nessa lista. Então, nós geramos uma lista com o filename da mídia e o filename do trailer. Também nós precisamos atualizar essa lista para considerar os filenames dos arquivos de imagem. Beleza. Nós enviamos, então, o nosso input para o nosso use case e verificamos se o nosso storage service
+
+11
+00:04:43.940 --> 00:05:12.470
+foi chamado através do método upload, passando os nomes que contenham, ou os nomes que façam parte dessa lista filenames aqui, exatamente duas vezes. Então, nós estamos verificando se o upload foi chamado duas vezes com um nome válido de arquivo, beleza? Então, vamos atualizar esse caso de teste aqui. Primeiro, nós vamos trabalhar no getValidInput. Aqui nós temos duas flags que nos indicam se nós devemos gerar,
+
+12
+00:05:12.840 --> 00:05:40.370
+uma mídia específica para o nosso input. Então nós vamos adicionar novas três flags. Um with banner file. Também terá o valor default true. Ou seja, nós queremos gerar esse arquivo por default. Nós teremos aqui também with thumb. Thumb file. Isso será true.
+
+13
+00:05:41.770 --> 00:06:11.550
+e bool with and path file Bom, na verdade pessoal nós poderíamos deixar aqui como false pra não quebrar os nossos outros casos de teste porém eu vou deixar assim por enquanto e nós vamos rodar os testes depois e verificar se isso daqui vai dar algum outro problema em outros testes com os quais nós não vamos trabalhar
+
+14
+00:06:11.840 --> 00:06:41.670
+Vamos deixar assim por enquanto e depois nós verificamos. Tá beleza. Quando o usuário, ou quando nós definirmos no nosso teste que nós queremos que seja gerado um banner, nós vamos verificar. Se essa flag é verdadeira, nós geramos um getValid, nós geramos uma mídia válida, um fileInput válido aqui, caso contrário, nós passamos nulo. A mesma coisa que nós fizemos aqui para o videoFile e o trailerFile. E nós iremos replicar
+
+15
+00:06:42.210 --> 00:07:11.660
+também para Thumb e ThumbHalf, porém aqui nós temos o nome da variável incorreta, vamos, da variável não, do argumento está incorreto, precisa ser withThumbHalfFile. Beleza, e aqui nós temos um erro porque no construtor aqui do nosso record nós não temos esses três novos parâmetros e nós vamos criá-los agora. Nós vamos criar um FileInput, que será o nosso banner, um outro FileInput
+
+16
+00:07:12.070 --> 00:07:41.610
+que será a Thumb e o outro FileInput será o ThumbF. Perfeito, nós já temos aqui os três novos argumentos. O nosso método GetValidInput já não tem mais nenhum erro. Beleza, agora nós vamos voltar no UploadMediaTest e nós vamos aqui também adicionar na lista FileNames os nomes correspondentes dos arquivos de imagens. Vamos lá, vamos subir aqui. Eu fui até o final da página
+
+17
+00:07:41.980 --> 00:08:10.550
+ou do arquivo sem querer. Pronto, voltei. Vamos adicionar vírgulas aqui para separar cada um dos parâmetros. E aqui nós teremos o nome do banner. Nós teremos também o nome do arquivo que representa a Thumb. Aqui, ThumbHalf. Perfeito, FileName já está correto.
+
+18
+00:08:11.090 --> 00:08:37.790
+Agora nós vamos verificar aqui os Verifies. Então, nós temos um Verify para o método Upload, verificando se o nome está correto, porém aqui ao invés de duas vezes, nós queremos que seja chamado cinco vezes. E é isso, pessoal. Essa daqui é a verificação que nós precisávamos fazer para esses arquivos adicionais, porém para o cenário de sucesso. Agora nós vamos trabalhar também no cenário de erro. Nós temos aqui, pessoal, um caso muito interessante, que é o seguinte.
+
+19
+00:08:38.740 --> 00:09:08.220
+o método ClearStorageInCommitErrorCase, que é o caso em que nós precisamos limpar o nosso storage, ou seja, excluir todos os arquivos que nós enviamos para o GCP para aquele vídeo específico, quando nós temos um erro no commit. Então, se nós não conseguimos comitar a transação lá no banco de dados com o nome dos arquivos que nós utilizamos para salvar lá no GCP, nós precisamos excluir esses arquivos, porque se nós deixarmos esses arquivos lá, eles ficaram órfãos
+
+20
+00:09:08.540 --> 00:09:37.530
+ocupando lá o nosso storage e nós nunca usaremos esses arquivos. Certo? Então nós vamos aqui primeiro. Nós temos algumas variáveis importantes aqui sendo atribuídas, que é o videoFilename, o trailerFilename, depois o videoStoragePath e o trailerStoragePath. Qual que é a diferença entre essas variáveis? Bom, o videoFilename é o nome do arquivo que o método upload receberá lá no storageClient.
+
+21
+00:09:38.370 --> 00:10:06.350
+Quando o método upload, ele recebe esse arquivo com esse nome, ele vai subir o arquivo lá para o GCP, e ele vai nos retornar qual que é o caminho desse arquivo lá no GCP. E aí dessa forma nós conseguimos atualizar lá na nossa entidade de vídeo esse caminho, o caminho onde o arquivo está salvo lá no GCP, e aí depois nós conseguimos consultar e fazer o download desse arquivo posteriormente, beleza? Então por isso que nós temos aqui primeiro
+
+22
+00:10:06.670 --> 00:10:33.720
+o nome do arquivo que é enviado para o StorageService, depois o nome do arquivo que é retornado do StorageService e que nós utilizamos para excluir. Então, para excluir, nós precisamos do caminho lá no GCP, beleza? São duas coisas diferentes. Então, nós vamos aqui gerar uma nova variável chamada bannerFileName,
+
+23
+00:10:35.750 --> 00:11:03.880
+Nós vamos gerar aqui um nome de arquivo para o banner, para o id específico do vídeo, porém agora nós estamos falando do banner, e aqui nós precisamos pegar a extensão também do banner. Nós vamos replicar essa linha para Thumb, então nós vamos aqui corrigir o nome da variável, e aqui ao invés de referenciar banner, nós vamos referenciar Thumb. E na linha de baixo nós precisamos referenciar ThumbHeavy.
+
+24
+00:11:04.650 --> 00:11:33.680
+Já vamos atualizar aqui, ThumbHalf. E aqui também ThumbHalf. Perfeito. E agora nós precisamos também atribuir ou criar, na verdade, novas variáveis agora para o retorno lá do nosso upload do StorageClient, que é o path onde os nossos arquivos foram salvos. Então nós vamos replicar essas linhas aqui. A primeira para Thumb. E aqui nós vamos... Na verdade não Thumb, né?
+
+25
+00:11:33.880 --> 00:12:02.200
+Vamos utilizar aqui banner. Nós estamos sempre colocando o banner em primeiro lugar. Nós vamos referenciar o banner filename aqui também. Em seguida nós temos thumb. Vamos referenciar o thumb aqui. E por fim, thumbHeft. Vamos colocar aqui esse thumbHeft em letra minúscula. Vamos copiar, colar. Perfeito, nós já temos as variáveis que nós utilizamos aqui no nosso teste já definidas.
+
+26
+00:12:02.550 --> 00:12:32.320
+Nós precisamos atualizar a lista de filenames, pessoal. E onde que essa lista é utilizada? Bom, vamos olhar aqui no nosso verify. Nós utilizamos esse filenames para, no nosso verify do método upload, nós verificarmos se o nome do arquivo enviado para o upload está nessa lista. Porque se nós, por algum motivo lá no use case, enviamos um nome diferente, algum nome que não esteja nessa lista filenames, é porque nós estamos enviando um nome errado. Aqui no delete,
+
+27
+00:12:32.890 --> 00:13:01.110
+Porém, nós temos, ao invés de utilizarmos a lista File Names, nós utilizamos a lista File Path Names, que é justamente a lista que nós criamos aqui e representa o caminho do arquivo lá no GCP, que é o retornado pelo nosso Storage Service, certo? Nós vamos atualizar primeiro o File Names, o Banner File Name, Thumb File Name e Thumb Height File Name. E agora o File Path Names. Nós precisamos atualizar.
+
+28
+00:13:01.770 --> 00:13:30.670
+para conter agora o banner StoragePath, depois o ThumbStoragePath, e por fim o ThumbHeftStoragePath. Perfeito. Agora nós estamos configurando aqui o nosso StorageServiceMock para quando ele receber o videoFilename como parâmetro, ele retornar o videoStoragePath na chamada do método. Então, o upload, quando ele recebe um videoFilename,
+
+29
+00:13:30.910 --> 00:13:59.210
+ele vai retornar a videoStoragePath. Quando ele recebe o trailerFilename, ele vai retornar o trailerStoragePath. E quando ele recebe o bannerFilename, ele precisa retornar o bannerStoragePath. E a mesma coisa para Thumb e ThumbHalf. Então vamos lá. Thumb. Thumb. E agora o ThumbHalf. ThumbHalf.
+
+30
+00:13:59.650 --> 00:14:24.500
+ThumbRef, StoragePath como retorno. Perfeito, o nosso mock já está configurado. E agora, por fim, nós precisamos de configurar o nosso verify. Aqui, o primeiro deles, o nosso upload, ele precisa ser chamado duas vezes. Porém, agora precisa ser chamado cinco vezes, né, com esses três novos arquivos. E o nosso delete também precisa ser chamado cinco vezes, né, pessoal, em ambos os verifies aqui. O primeiro verify
+
+31
+00:14:25.300 --> 00:14:54.050
+considerando o nome do arquivo e verificando se o nome do arquivo é válido, o file path lá do nosso GCP Storage, e o segundo verificando se o método delete foi chamado exatamente cinco vezes para qualquer nome, independente do parâmetro, ele foi chamado somente cinco vezes e é isso que nós queremos que seja verificado. Beleza, pessoal. Os dois cenários de teste que nós precisávamos trabalhar eram esses. Eu não vejo algum outro cenário que nós precisemos alterar aqui. Vamos salvar a nossa solution.
+
+32
+00:14:54.860 --> 00:15:23.840
+Ou melhor, vamos dar um build na nossa solution. E nós vamos executar todos os testes unitários. Então eu vou dar aqui todos os testes unitários para verificar que nós temos dois erros. E é esperado. Porque esses dois erros, pessoal, são justamente os dois testes que nós acabamos de alterar. Então agora nós precisamos trabalhar lá no use case para que agora esses testes todos passem. E é isso que nós iremos fazer na próxima aula. Vejo vocês lá.
+

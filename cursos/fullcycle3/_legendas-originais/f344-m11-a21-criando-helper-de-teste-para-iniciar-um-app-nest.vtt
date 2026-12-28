@@ -1,0 +1,502 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:02.300
+Salve, DAS. Beleza?
+
+2
+00:00:02.440 --> 00:00:04.300
+Continuando a nossa saga aqui no nosso CodeFix,
+
+3
+00:00:04.440 --> 00:00:05.740
+assistindo o catálogo.
+
+4
+00:00:06.600 --> 00:00:09.600
+Na última aula, nós tivemos ali a nossa primeira experiência
+
+5
+00:00:09.740 --> 00:00:11.600
+com os testes end-to-end.
+
+6
+00:00:11.740 --> 00:00:14.940
+A gente viu que nem tudo é tão direto quanto parece.
+
+7
+00:00:15.600 --> 00:00:19.300
+Aquele exemplo básico ali do NEST-JS serviu como base,
+
+8
+00:00:19.440 --> 00:00:21.600
+mas ele não atendeu às nossas necessidades,
+
+9
+00:00:21.740 --> 00:00:26.500
+porque a gente teve que pegar aquelas configurações globais
+
+10
+00:00:26.640 --> 00:00:29.140
+de interceptor, de filter, de pipe,
+
+11
+00:00:29.940 --> 00:00:33.080
+e jogar em um outro arquivo, criando uma função
+
+12
+00:00:33.200 --> 00:00:36.900
+para poder aplicar em cima de uma instância de um app do NEST-JS.
+
+13
+00:00:37.580 --> 00:00:41.300
+A gente usou essa função tanto no main quanto ali no teste.
+
+14
+00:00:41.440 --> 00:00:43.940
+E se a gente continuar trabalhando ali daquela forma,
+
+15
+00:00:45.040 --> 00:00:48.280
+vai ficar muito repetitivo os códigos do end-to-end
+
+16
+00:00:48.580 --> 00:00:50.740
+e não vai ficar fácil de manutenção.
+
+17
+00:00:50.940 --> 00:00:52.980
+Então, nessa aula, nós vamos criar um helper
+
+18
+00:00:53.300 --> 00:00:56.700
+para poder nos ajudar a sempre criar ali a instância da aplicação
+
+19
+00:00:56.700 --> 00:00:57.760
+conforme a gente precisa.
+
+20
+00:00:57.900 --> 00:00:59.640
+Então, bora lá no VSCode.
+
+21
+00:01:00.300 --> 00:01:02.360
+A gente pode criar isso aqui no Shared,
+
+22
+00:01:03.000 --> 00:01:05.300
+com a pastinha Testing,
+
+23
+00:01:06.500 --> 00:01:08.760
+e eu posso criar uma pasta de Helpers.
+
+24
+00:01:11.040 --> 00:01:14.060
+Então, nós vamos ter aqui um bom nome,
+
+25
+00:01:14.200 --> 00:01:17.040
+que seria um StartApp.
+
+26
+00:01:21.740 --> 00:01:26.440
+Então, aqui a gente vai pegar esse trecho de código.
+
+27
+00:01:27.700 --> 00:01:29.940
+Vamos mandar para cá.
+
+28
+00:01:30.500 --> 00:01:32.940
+Claro que aqui não vai ter essa parte de categoria,
+
+29
+00:01:33.060 --> 00:01:35.040
+então, tira isso aqui fora,
+
+30
+00:01:35.800 --> 00:01:37.100
+tira isso aqui fora,
+
+31
+00:01:37.740 --> 00:01:39.540
+importa NEST-Application,
+
+32
+00:01:40.460 --> 00:01:44.060
+teste-módulo e teste.
+
+33
+00:01:44.700 --> 00:01:47.740
+Aqui, eu já quero importar o app-módulo.
+
+34
+00:01:49.660 --> 00:01:54.300
+Então, compilei o meu módulo, iniciei a minha aplicação
+
+35
+00:01:55.300 --> 00:01:57.560
+e apliquei a minha configuração,
+
+36
+00:01:58.460 --> 00:02:01.100
+que eu tenho que importar também, e fiz o init, beleza.
+
+37
+00:02:01.960 --> 00:02:03.960
+Outra coisa que eu posso fazer,
+
+38
+00:02:04.100 --> 00:02:06.060
+na verdade, eu posso fazer,
+
+39
+00:02:07.740 --> 00:02:09.200
+é jogar um app close,
+
+40
+00:02:09.340 --> 00:02:12.760
+porque a cada teste é importante que a gente feche
+
+41
+00:02:13.160 --> 00:02:14.700
+a nossa instância de aplicação,
+
+42
+00:02:14.840 --> 00:02:17.860
+para poder evitar, principalmente, problemas de memory leak,
+
+43
+00:02:18.300 --> 00:02:20.440
+porque aí eu vou pedindo memória,
+
+44
+00:02:20.560 --> 00:02:21.940
+ele vai criando a aplicação,
+
+45
+00:02:22.060 --> 00:02:23.340
+não vou fechando as coisas,
+
+46
+00:02:23.400 --> 00:02:27.900
+depois, a gente perde esse uso de memória,
+
+47
+00:02:28.040 --> 00:02:29.540
+não tem como devolver mais,
+
+48
+00:02:29.680 --> 00:02:33.840
+pronto, os testes vão crachar e tudo mais.
+
+49
+00:02:34.100 --> 00:02:36.340
+Aqui, eu tenho que tomar cuidado com uma coisa,
+
+50
+00:02:36.480 --> 00:02:40.280
+porque pode acontecer que no before it,
+
+51
+00:02:40.400 --> 00:02:43.840
+ele não consiga criar a instância da aplicação por algum motivo,
+
+52
+00:02:43.980 --> 00:02:47.100
+vamos supor que o módulo aqui não compilou certinho e tal,
+
+53
+00:02:47.980 --> 00:02:50.540
+então, isso aqui não executou corretamente,
+
+54
+00:02:50.640 --> 00:02:53.140
+e aí, ele acaba indo para o after it,
+
+55
+00:02:53.280 --> 00:02:56.140
+a gente tenta executar algo com o app que é undefined,
+
+56
+00:02:56.280 --> 00:03:01.080
+então, a gente vai usar o optional chaining do JavaScript,
+
+57
+00:03:02.440 --> 00:03:05.340
+para que ele faça a verificação,
+
+58
+00:03:05.480 --> 00:03:08.040
+se for undefined, ele não vai executar esse close aqui,
+
+59
+00:03:08.180 --> 00:03:09.540
+a gente não vai ficar tendo um erro
+
+60
+00:03:10.340 --> 00:03:13.540
+que vai ficar encucando a nossa cabeça.
+
+61
+00:03:14.740 --> 00:03:15.740
+Beleza.
+
+62
+00:03:15.980 --> 00:03:21.040
+Agora, vamos pensar aqui no uso desse camaradinha,
+
+63
+00:03:22.980 --> 00:03:27.340
+porque a gente vai acabar abstraindo essa partezinha toda aqui,
+
+64
+00:03:27.480 --> 00:03:31.680
+então, vamos colocar que eu vou chamar o start app aqui,
+
+65
+00:03:33.480 --> 00:03:39.840
+e eu precisaria, de alguma forma, da instância do app,
+
+66
+00:03:40.280 --> 00:03:42.740
+para poder capturar serviços e outras coisas também,
+
+67
+00:03:42.880 --> 00:03:44.140
+seria muito importante.
+
+68
+00:03:45.840 --> 00:03:48.080
+Mas, aqui, eu não posso retornar o app,
+
+69
+00:03:51.580 --> 00:03:56.140
+porque ele só vai ser concebido nos hooks do Jest.
+
+70
+00:03:56.640 --> 00:03:58.440
+Então, a gente pode usar aquela mesma estratégia,
+
+71
+00:03:58.580 --> 00:04:00.640
+lembra lá do helper do SQLite?
+
+72
+00:04:02.440 --> 00:04:03.640
+Como que a gente fez?
+
+73
+00:04:05.080 --> 00:04:06.080
+Foi...
+
+74
+00:04:07.280 --> 00:04:08.880
+Eu não lembro o nome dele.
+
+75
+00:04:10.440 --> 00:04:12.380
+Vou tentar pesquisar aqui.
+
+76
+00:04:16.740 --> 00:04:19.480
+Eu vou achar, vai estar por aqui.
+
+77
+00:04:20.140 --> 00:04:21.140
+Testing.
+
+78
+00:04:22.080 --> 00:04:23.080
+É helpers mesmo.
+
+79
+00:04:23.200 --> 00:04:25.740
+A gente fez aquela estratégia de ter aqui um ingestion,
+
+80
+00:04:25.880 --> 00:04:27.740
+então, a gente pode usar a mesma estratégia
+
+81
+00:04:28.240 --> 00:04:31.640
+para poder pegar a instância que está ali como privada,
+
+82
+00:04:31.780 --> 00:04:32.880
+conceitualmente privada.
+
+83
+00:04:33.000 --> 00:04:35.880
+Então, aqui, eu vou mudar esse carinha para...
+
+84
+00:04:38.340 --> 00:04:39.640
+descore app,
+
+85
+00:04:40.080 --> 00:04:44.080
+e aí, o retorno aqui, ingestion app,
+
+86
+00:04:45.080 --> 00:04:47.480
+retornando o nosso app privado.
+
+87
+00:04:51.140 --> 00:04:52.980
+Agora, aqui vai ficar bem melhor,
+
+88
+00:04:54.380 --> 00:04:57.780
+porque eu posso pegar o app aqui conforme eu quiser.
+
+89
+00:05:06.480 --> 00:05:08.880
+Posso chamar ele de app helper, por exemplo.
+
+90
+00:05:11.820 --> 00:05:13.780
+Então, aqui, essa parte eu não preciso,
+
+91
+00:05:13.780 --> 00:05:15.980
+não preciso, não preciso, não preciso.
+
+92
+00:05:17.080 --> 00:05:20.680
+Aí, aqui, vai ser app helper.app.
+
+93
+00:05:24.680 --> 00:05:25.680
+Pronto.
+
+94
+00:05:27.580 --> 00:05:29.080
+Vamos ver se vai dar certo.
+
+95
+00:05:31.880 --> 00:05:35.080
+Aqui, também, eu preciso chamar
+
+96
+00:05:36.280 --> 00:05:39.980
+o app helper.app, né?
+
+97
+00:05:42.080 --> 00:05:43.080
+Pronto.
+
+98
+00:05:43.180 --> 00:05:44.680
+Recuperamos o teste.
+
+99
+00:05:45.680 --> 00:05:47.880
+Essa partezinha não precisa mais.
+
+100
+00:05:48.580 --> 00:05:50.180
+O nosso teste fica bem menor.
+
+101
+00:05:51.380 --> 00:05:52.980
+E, agora, vai ficar mais fácil
+
+102
+00:05:55.380 --> 00:05:56.880
+para a gente poder trabalhar, né?
+
+103
+00:05:57.000 --> 00:05:59.980
+E, aqui, como a gente está usando o teste it,
+
+104
+00:06:03.380 --> 00:06:04.680
+se bem que eu poderia colocar...
+
+105
+00:06:04.800 --> 00:06:07.180
+Por enquanto, eu vou deixar esse start app aqui em cima.
+
+106
+00:06:07.300 --> 00:06:08.880
+Se, por alguma necessidade,
+
+107
+00:06:09.380 --> 00:06:13.980
+algum outro teste que a gente for fazer aqui
+
+108
+00:06:14.100 --> 00:06:15.980
+tiver uma diferença, a gente passa,
+
+109
+00:06:16.580 --> 00:06:18.980
+usa ele diretamente dentro de cada describe,
+
+110
+00:06:19.100 --> 00:06:20.880
+dentro de cada it aqui, mas, por enquanto,
+
+111
+00:06:21.000 --> 00:06:23.480
+eu vou deixar esse cara aqui.
+
+112
+00:06:23.600 --> 00:06:24.780
+Ele está dando um erro ali,
+
+113
+00:06:24.900 --> 00:06:27.780
+porque eu não estou usando a minha categoria.
+
+114
+00:06:28.880 --> 00:06:30.180
+Mas, está certinho agora, né?
+
+115
+00:06:30.300 --> 00:06:32.680
+Então, é o que eu já expliquei para vocês.
+
+116
+00:06:32.800 --> 00:06:36.080
+Abuse e lambuze de helpers,
+
+117
+00:06:36.680 --> 00:06:38.680
+porque a gente precisa tornar os nossos testes
+
+118
+00:06:38.800 --> 00:06:40.380
+cada vez mais simples.
+
+119
+00:06:40.880 --> 00:06:42.180
+Não precisa me preocupar aqui,
+
+120
+00:06:42.300 --> 00:06:44.080
+ficar importando e lembrando
+
+121
+00:06:44.200 --> 00:06:46.780
+daquelas etapas de criar sempre um mod,
+
+122
+00:06:46.900 --> 00:06:48.080
+criar a aplicação.
+
+123
+00:06:48.580 --> 00:06:49.980
+Deixa isso para um helper.
+
+124
+00:06:50.280 --> 00:06:52.380
+Maravilha, pessoal. Então, vamos continuar essa saga.
+
+125
+00:06:52.500 --> 00:06:54.480
+É isso aí e até a próxima.
+

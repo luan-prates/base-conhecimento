@@ -1,0 +1,854 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.880
+Agora então o que a gente vai fazer? Nós vamos receber requisições HTTP, seja de
+
+2
+00:00:05.880 --> 00:00:11.240
+qualquer client, push, não importa, e nós vamos então monitorar isso. Deixa eu fechar
+
+3
+00:00:11.240 --> 00:00:16.000
+aqui esses logs, depois eu vou abrir eles pra mais fácil a gente acompanhar aqui. Então
+
+4
+00:00:16.000 --> 00:00:19.080
+o que que muda agora? A gente vem aqui no nosso arquivo de comparação do Logstash,
+
+5
+00:00:19.080 --> 00:00:25.400
+que é este daqui, e observe, nós temos o nosso input, que são as entradas, e nós
+
+6
+00:00:25.400 --> 00:00:32.500
+temos o nosso output, o nosso sdout. Aqui no nosso input eu posso lá qual tipo de entrada
+
+7
+00:00:32.500 --> 00:00:36.840
+ao invés de trabalhar aqui, por exemplo, vamos trabalhar com HTTP, mas podia ser logs,
+
+8
+00:00:36.840 --> 00:00:44.880
+podia ser um file, onde eu especificaria qual arquivo específico eu ia ler, e nesse HTTP,
+
+9
+00:00:44.880 --> 00:00:50.560
+dessa forma aqui, eu consigo já mandar uma requisição aqui pro nosso Logstash, veja
+
+10
+00:00:50.560 --> 00:00:56.160
+que ele está expondo a porta 9600, vou conseguir mandar a requisição pra cá, e essa requisição
+
+11
+00:00:56.160 --> 00:01:01.480
+sendo uma requisição do tipo HTTP, ele receberia aqui e já mandaria no nosso sdout, só isso
+
+12
+00:01:01.480 --> 00:01:06.160
+e nada mais. Porém, eu vou fazer de uma forma um pouquinho mais avançada. O que que a gente
+
+13
+00:01:06.160 --> 00:01:11.000
+pode fazer aqui? Eu posso customizar. O que que é interessante? Então que eu falo host,
+
+14
+00:01:11.000 --> 00:01:16.480
+ou seja, qual que é o host que eu vou estar recebendo essa requisição? Eu vou passar
+
+15
+00:01:16.480 --> 00:01:24.320
+aqui um 000, pra ser o próprio host, 0.0.0, eu juro que eu não sei se esse host aqui
+
+16
+00:01:24.320 --> 00:01:28.360
+realmente é obrigatório, mas eu acho que é, nas configurações da documentação
+
+17
+00:01:28.360 --> 00:01:31.840
+sempre manda colocar ele, e toda vez que eu precisei trabalhar com o Logstash, eu sempre
+
+18
+00:01:31.840 --> 00:01:36.200
+coloquei previtador de cabeça. Então na dúvida de testar se funciona ou não, eu coloco e
+
+19
+00:01:36.200 --> 00:01:42.800
+evito o problema. Então a porta, qual que é a porta? Eu vou expor aqui. Eu vou receber
+
+20
+00:01:42.800 --> 00:01:50.040
+apenas requisições na porta 8080, pode ser a porta que você quiser. Ou seja, alguma
+
+21
+00:01:50.040 --> 00:01:55.200
+requisição dentro do nosso container, do Logstash, na porta 8080, beleza, eu recebo
+
+22
+00:01:55.200 --> 00:02:02.520
+essa requisição, requisição HTTP. E, por último, na documentação, quando a gente
+
+23
+00:02:02.520 --> 00:02:07.320
+passar esse callback JSON, ou seja, vamos soltar o filtro para requisições que sejam
+
+24
+00:02:07.320 --> 00:02:15.040
+do tipo JSON. Um cabeçalho HTTP JSON, perfeito. Então basicamente é isso. Ok, agora o nosso
+
+25
+00:02:15.040 --> 00:02:20.320
+Logstash está preparado para receber requisições na porta 8080 do nosso container, que é a
+
+26
+00:02:20.320 --> 00:02:24.320
+requição HTTP. O que muda? Se eu mando a requisição na porta 8080, eu não tenho nenhuma
+
+27
+00:02:24.320 --> 00:02:30.320
+porta 8080 exposta. Então eu precisei, nas configurações do nosso Logstash aqui, expor
+
+28
+00:02:30.320 --> 00:02:37.320
+também a porta 8080. Lembrando que eu pedi para expor a porta 8081, que aponta para
+
+29
+00:02:37.320 --> 00:02:45.320
+a porta 8080. Tanto faz. Não estou expondo essa porta também. Uma vez que eu fiz isso,
+
+30
+00:02:45.320 --> 00:02:52.480
+o que eu tenho que fazer agora? Eu vou derrubar o nosso container, em docker, compose, down,
+
+31
+00:02:52.480 --> 00:02:56.000
+e vou subi-los novamente. Lembrando, toda vez que você alterar aquele arquivo de configuração
+
+32
+00:02:56.000 --> 00:03:00.500
+do Logstash, é interessante, não só interessante, é importante para conseguir ler, que você
+
+33
+00:03:00.500 --> 00:03:05.000
+reinicie o seu container do Logstash para ele pegar as novas configurações dele. Vamos
+
+34
+00:03:05.000 --> 00:03:14.000
+subir aqui de novo, com docker, compose, a, menos d. Vou ver se ele vai recriar. Está
+
+35
+00:03:14.000 --> 00:03:20.000
+criando aqui, beleza. E, teoricamente tudo ok. Dá um docker ps para ver se continua tudo
+
+36
+00:03:21.000 --> 00:03:28.000
+Provavelmente agora, se eu acessar a porta do nosso navegador, 5601, vamos aqui, se eu
+
+37
+00:03:28.000 --> 00:03:32.000
+acesso aqui, provavelmente vai estar off, porque demora um tempinho para subir. Então,
+
+38
+00:03:32.000 --> 00:03:36.000
+enquanto vai subindo, o importante da mesa é guardar, subir aqui para a gente conseguir
+
+39
+00:03:36.000 --> 00:03:40.000
+os nossos testes. Eu vou abrir meu Postman, lembrando que não precisaria necessariamente
+
+40
+00:03:40.000 --> 00:03:45.000
+utilizar o Postman, eu tenho esse cliente aqui diretamente no VSCode, esse Thunderclient,
+
+41
+00:03:45.000 --> 00:03:49.000
+eu poderia utilizar ele, mas eu vou utilizar o Postman que dá mais poder para mim. Então,
+
+42
+00:03:49.000 --> 00:03:54.000
+deixa eu abrir aqui meu Postman. Pronto, estou com meu Postman aberto aqui, então vou criar
+
+43
+00:03:54.000 --> 00:03:59.000
+uma nova requisição. Deixa eu só ver aqui no navegador, já está voltando a responder,
+
+44
+00:03:59.000 --> 00:04:03.000
+então está aqui, meu Elasticsearch está bonitinho, legal. Então, posso voltar cá,
+
+45
+00:04:03.000 --> 00:04:10.000
+no Postman, vou fazer uma requisição. Primeiramente, eu vou fazer essa requisição para o nosso
+
+46
+00:04:10.000 --> 00:04:13.000
+Elasticsearch, só para ver se está respondendo bonitinho, eu acredito que vai estar, só
+
+47
+00:04:13.000 --> 00:04:17.000
+para mostrar que eu pude mandar esses logs diretamente para o Elasticsearch.
+
+48
+00:04:17.000 --> 00:04:19.000
+Então, deixa eu vir aqui.
+
+49
+00:04:22.000 --> 00:04:25.000
+Qual porta o Elasticsearch está expondo?
+
+50
+00:04:27.000 --> 00:04:30.000
+9200, vou usar a regressão GET para lá, só para ver se está ok. Também pedi abrir
+
+51
+00:04:30.000 --> 00:04:33.000
+no browser para evitar isso aqui. Então, localhost.
+
+52
+00:04:33.000 --> 00:04:42.000
+Aqui, vou mandar só para ver, o BGP está respondendo bonitinho, está tudo ok, então
+
+53
+00:04:42.000 --> 00:04:49.000
+vamos mandar também por o Logstash, 9600, para ver o que ele responde.
+
+54
+00:04:49.000 --> 00:04:51.000
+Ok.
+
+55
+00:04:55.000 --> 00:05:02.000
+Hoje, já fizemos a requisição, só para validar, a requisição do tipo post, aqui
+
+56
+00:05:02.000 --> 00:05:10.000
+nos nossos readers, eu vou mandar aqui o nosso, não vou mandar, deixa eu ver o que é o
+
+57
+00:05:10.000 --> 00:05:17.000
+content-type, você tem ele aqui? content-type, não tem, tem que ser do tipo JSON, então
+
+58
+00:05:17.000 --> 00:05:25.000
+vou mandar aqui o content-type, content-type, application-json, vou usar a requisição
+
+59
+00:05:25.000 --> 00:05:27.000
+do tipo application-json.
+
+60
+00:05:29.000 --> 00:05:33.000
+Aqui no body dessa requisição, vou mandar a requisição do tipo raw, com o objeto JSON,
+
+61
+00:05:33.000 --> 00:05:37.000
+passando qualquer coisa, feira, teste.
+
+62
+00:05:39.000 --> 00:05:46.000
+Feito, vamos mandar, não está respondendo, deixa eu só ver se meu container ainda está
+
+63
+00:05:46.000 --> 00:05:47.000
+em pé.
+
+64
+00:05:47.000 --> 00:05:52.000
+Posso usar o ctrl-B aqui, aqui eu consigo ver, eu já vi os logs dele, pressionar, vem
+
+65
+00:05:52.000 --> 00:05:57.000
+logs, lembrando que como eu mando para ver logs, é isso daqui, se você quiser não
+
+66
+00:05:57.000 --> 00:06:01.000
+ter que utilizar aquela extensão, pode simplesmente mandar um docker logs, o nome do container,
+
+67
+00:06:01.000 --> 00:06:04.000
+menos, menos tail, para pegar os últimos 50 logs.
+
+68
+00:06:06.000 --> 00:06:09.000
+O meu Logstash está caindo, por algum motivo ele não está ficando em pé.
+
+69
+00:06:09.000 --> 00:06:20.000
+Provavelmente essa configuraçãozinha que eu fiz aqui, está errada, deixa eu ver aqui
+
+70
+00:06:20.000 --> 00:06:22.000
+então, o que está errado.
+
+71
+00:06:24.000 --> 00:06:32.000
+Para aumentar o feedback, vou botar aqui em cima, um docker compost, ps, vamos ver se
+
+72
+00:06:32.000 --> 00:06:40.000
+meu container realmente está caindo, app, um docker fps, aqui a visualização está
+
+73
+00:06:40.000 --> 00:06:45.000
+bem ruimzinha, porque a minha resolução está baixa, para conseguir gravar, deixa
+
+74
+00:06:45.000 --> 00:06:50.000
+eu ver quanto tempo ele está em pé, veja que ele iniciou, 29 segundos atrás, então
+
+75
+00:06:50.000 --> 00:06:52.000
+alguma coisa errada não está certa.
+
+76
+00:06:53.000 --> 00:07:06.000
+Input, abri aqui, http, host, jornal conferida, dependendo se eu copiei esse arquivo diretamente
+
+77
+00:07:06.000 --> 00:07:09.000
+da documentação, mas a documentação tem todos esses exemplos lá.
+
+78
+00:07:10.000 --> 00:07:15.000
+O que eu posso fazer também, teoricamente, se eu não tiver comido bola, acho que está
+
+79
+00:07:15.000 --> 00:07:16.000
+tudo ok.
+
+80
+00:07:17.000 --> 00:07:25.000
+Output, acho que está ok, eu acho.
+
+81
+00:07:26.000 --> 00:07:31.000
+O que eu vou fazer, deixa eu olhar aqui os logs, logs do Logstash, ele não está mostrando
+
+82
+00:07:31.000 --> 00:07:32.000
+muita coisa.
+
+83
+00:07:37.000 --> 00:07:42.000
+Olha aqui os logs, como tem muitos logs, analisar logs assim é meio difícil.
+
+84
+00:07:47.000 --> 00:07:52.000
+Vou rodar os logs aqui de novo, para pegar os últimos logs, mais para a gente ver,
+
+85
+00:07:52.000 --> 00:07:57.000
+reiniciou, teoricamente está ouvindo aqui, mas deixa que eu dou um shootdown aqui em
+
+86
+00:07:57.000 --> 00:08:01.000
+cima, porque provavelmente vai dar um shootdown novamente.
+
+87
+00:08:02.000 --> 00:08:03.000
+Certo?
+
+88
+00:08:03.000 --> 00:08:07.000
+O que a gente pode fazer, você sai do Logstash, você sai do container, então vou clicar
+
+89
+00:08:07.000 --> 00:08:11.000
+com o sinal nele aqui, e vou acessar ele com o bash.
+
+90
+00:08:11.000 --> 00:08:16.000
+É basicamente do akz, it, o nome do container, com o bash.
+
+91
+00:08:16.000 --> 00:08:22.000
+Vou lá dentro dele, lembra que eu mapei para esse container aqui, o nosso arquivo?
+
+92
+00:08:22.000 --> 00:08:24.000
+Vamos ver se ele trouxe esse arquivo para lá.
+
+93
+00:08:24.000 --> 00:08:25.000
+É importante a gente ver.
+
+94
+00:08:25.000 --> 00:08:30.000
+Então veja, se eu clicar nesse aleatório, LogstashDir, está no nosso arquivo para lá,
+
+95
+00:08:30.000 --> 00:08:31.000
+mapei nesse arquivo para lá.
+
+96
+00:08:31.000 --> 00:08:33.000
+Então está aqui, LogstashDir.
+
+97
+00:08:33.000 --> 00:08:35.000
+Vamos ver se tem esse arquivo lá dentro.
+
+98
+00:08:35.000 --> 00:08:40.000
+Vamos no ls, barra, está aqui o nosso LogstashDir.
+
+99
+00:08:40.000 --> 00:08:42.000
+Vamos ver o que tem lá dentro.
+
+100
+00:08:44.000 --> 00:08:47.000
+Opa, veja que ele reiniciou e eu já saí do container.
+
+101
+00:08:50.000 --> 00:08:55.000
+Novamente vamos aqui, ls, barra, LogstashDir, Logstash.
+
+102
+00:08:55.000 --> 00:08:57.000
+Está aqui o nosso arquivo de conf lá dentro.
+
+103
+00:08:57.000 --> 00:08:58.000
+Vou dar um cat nele.
+
+104
+00:09:00.000 --> 00:09:01.000
+Está aqui bonitinho.
+
+105
+00:09:01.000 --> 00:09:03.000
+Veja que já está com a nova configuração que a gente fez.
+
+106
+00:09:06.000 --> 00:09:07.000
+Realmente está ok.
+
+107
+00:09:07.000 --> 00:09:09.000
+Então quando eu reiniciar ele já pega as novas configurações.
+
+108
+00:09:09.000 --> 00:09:11.000
+Vou esperar que ele não saia aqui.
+
+109
+00:09:12.000 --> 00:09:14.000
+Vou botar aqui meu postman.
+
+110
+00:09:14.000 --> 00:09:16.000
+Vou mandar de novo só para ver.
+
+111
+00:09:16.000 --> 00:09:18.000
+Não está respondendo ainda.
+
+112
+00:09:22.000 --> 00:09:24.000
+Vou botar aqui os logs.
+
+113
+00:09:29.000 --> 00:09:33.000
+Vou esperar ele terminar de subir com os serviços e vou pausar o vídeo e vou testar aqui.
+
+114
+00:09:33.000 --> 00:09:35.000
+Vou ver, analisar com calma, ver se não esqueci nenhuma configuração.
+
+115
+00:09:35.000 --> 00:09:37.000
+Às vezes é uma coisinha à toa.
+
+116
+00:09:37.000 --> 00:09:39.000
+E vou ver aqui.
+
+117
+00:09:39.000 --> 00:09:44.000
+Antes de qualquer coisa eu estou usando a execução expose para 96.0.0.
+
+118
+00:09:44.000 --> 00:09:46.000
+Tem que ser para 80.80.
+
+119
+00:09:46.000 --> 00:09:47.000
+Que é a porta do nosso container.
+
+120
+00:09:47.000 --> 00:09:50.000
+Se eu dar um blocker ps aqui, vai ver que esse container do Logstash.
+
+121
+00:09:50.000 --> 00:09:52.000
+Ele está expondo a porta 80.80.
+
+122
+00:09:52.000 --> 00:09:55.000
+Expondo a porta 80.80 no protocolo TCPIP.
+
+123
+00:09:56.000 --> 00:10:02.000
+Se eu ver aqui, essa requisição tem que ser para 80.80.
+
+124
+00:10:03.000 --> 00:10:05.000
+Vou botar de novo.
+
+125
+00:10:05.000 --> 00:10:09.000
+Também o nosso 80.80 não está respondendo.
+
+126
+00:10:09.000 --> 00:10:12.000
+Mas de qualquer forma está caindo agora dentro do container.
+
+127
+00:10:12.000 --> 00:10:14.000
+Aí o problema já é no container em si.
+
+128
+00:10:18.000 --> 00:10:20.000
+O que eu vou fazer também?
+
+129
+00:10:20.000 --> 00:10:22.000
+Eu vou pegar esse comando aqui.
+
+130
+00:10:22.000 --> 00:10:24.000
+E vou rodar lá dentro do nosso container para ver o que acontece.
+
+131
+00:10:24.000 --> 00:10:26.000
+Eu estou dentro do nosso container do Logstash.
+
+132
+00:10:26.000 --> 00:10:28.000
+Vou selecionar aqui de novo.
+
+133
+00:10:29.000 --> 00:10:32.000
+Vou rodar esse comando e vamos ver o que vai acontecer.
+
+134
+00:10:37.000 --> 00:10:39.000
+Rodando, sem nenhum erro teoricamente.
+
+135
+00:10:39.000 --> 00:10:43.000
+Talvez eu já esteja nas configurações do meu Docker composto.
+
+136
+00:10:43.000 --> 00:10:45.000
+Aí eu posso ter comido bola mais bonito.
+
+137
+00:10:45.000 --> 00:10:48.000
+Enfim, vou rodar aqui de novo.
+
+138
+00:10:49.000 --> 00:10:51.000
+Conexão recusada.
+
+139
+00:10:59.000 --> 00:11:01.000
+Conexão get.
+
+140
+00:11:09.000 --> 00:11:12.000
+Eu pausei aqui para dar uma revisada nas configurações.
+
+141
+00:11:12.000 --> 00:11:14.000
+E realmente eu comi bola nessas configurações.
+
+142
+00:11:14.000 --> 00:11:20.000
+Aqui, como eu fui intuitivamente achando que era um objeto JSON, não é.
+
+143
+00:11:20.000 --> 00:11:22.000
+Então aqui não precisa de vírgula.
+
+144
+00:11:22.000 --> 00:11:26.000
+É algo simples, mas que faz uma diferença enorme.
+
+145
+00:11:27.000 --> 00:11:29.000
+Faz uma diferença gigantesca, que já não deu certo.
+
+146
+00:11:29.000 --> 00:11:31.000
+Então agora o que eu faço?
+
+147
+00:11:31.000 --> 00:11:33.000
+Eu mudei esse arquivo de configuração, vou reiniciar aqui no meu container.
+
+148
+00:11:33.000 --> 00:11:35.000
+Vou reiniciar por aqui.
+
+149
+00:11:35.000 --> 00:11:37.000
+Logstash, que é a opção de restart.
+
+150
+00:11:39.000 --> 00:11:41.000
+Dá um erro ali.
+
+151
+00:11:41.000 --> 00:11:42.000
+Vamos restartar de novo.
+
+152
+00:11:42.000 --> 00:11:43.000
+Agora foi.
+
+153
+00:11:43.000 --> 00:11:44.000
+Docker restart no nosso container.
+
+154
+00:11:44.000 --> 00:11:45.000
+Reiniciou.
+
+155
+00:11:45.000 --> 00:11:46.000
+Beleza.
+
+156
+00:11:47.000 --> 00:11:50.000
+Vamos ver os logs aqui, só para acompanhar o que vai acontecer.
+
+157
+00:11:51.000 --> 00:11:53.000
+Talvez vai demorar um tempinho.
+
+158
+00:11:53.000 --> 00:11:55.000
+Se ele voltar a funcionar.
+
+159
+00:11:55.000 --> 00:11:56.000
+Anyway.
+
+160
+00:11:58.000 --> 00:12:00.000
+Vamos ver aqui agora.
+
+161
+00:12:00.000 --> 00:12:01.000
+Mano de novo.
+
+162
+00:12:02.000 --> 00:12:04.000
+Vai demorar um tempinho para ele responder.
+
+163
+00:12:05.000 --> 00:12:07.000
+Agora eu acho que agora sim vai dar certo.
+
+164
+00:12:08.000 --> 00:12:09.000
+Não há dúvida.
+
+165
+00:12:09.000 --> 00:12:11.000
+Vou dar um docker ps aqui, só para a gente acompanhar nos logs.
+
+166
+00:12:11.000 --> 00:12:14.000
+Para ver se está reiniciando, quanto é beta up.
+
+167
+00:12:15.000 --> 00:12:17.000
+Vamos aguardar ele subir.
+
+168
+00:12:25.000 --> 00:12:26.000
+Mando a reacção de novo.
+
+169
+00:12:26.000 --> 00:12:28.000
+Veja que agora, só confei aqui nos meus headers.
+
+170
+00:12:28.000 --> 00:12:30.000
+Só mudei aqui, tirei o content type.
+
+171
+00:12:30.000 --> 00:12:31.000
+Importante também.
+
+172
+00:12:32.000 --> 00:12:33.000
+Aqui o nosso data está passando o teste.
+
+173
+00:12:33.000 --> 00:12:35.000
+Se eu mando de novo, ele está respondendo ok.
+
+174
+00:12:35.000 --> 00:12:36.000
+O status ficou de 200.
+
+175
+00:12:36.000 --> 00:12:37.000
+Sinal que agora sim está ok.
+
+176
+00:12:37.000 --> 00:12:38.000
+Nosso serviço subiu.
+
+177
+00:12:38.000 --> 00:12:40.000
+E o meu arquivo de configuração ficou ok.
+
+178
+00:12:40.000 --> 00:12:44.000
+Eu sugiro que você copie esse arquivo aqui para evitar esse tipo de erro que eu cometi.
+
+179
+00:12:44.000 --> 00:12:46.000
+Veja que é um erro intuitivo que você comete.
+
+180
+00:12:48.000 --> 00:12:49.000
+Beleza.
+
+181
+00:12:49.000 --> 00:12:50.000
+Estão aqui os nossos logs.
+
+182
+00:12:50.000 --> 00:12:53.000
+E veja, conforme eu mando a reacção, já tem aqui o nosso log.
+
+183
+00:12:53.000 --> 00:12:55.000
+Como a gente está mandando a nossa saída padrão stdout,
+
+184
+00:12:55.000 --> 00:12:57.000
+ele respondeu aqui para mim com stdout.
+
+185
+00:12:57.000 --> 00:12:59.000
+Recebi um data ou um teste.
+
+186
+00:12:59.000 --> 00:13:00.000
+Perfeito.
+
+187
+00:13:00.000 --> 00:13:02.000
+Agora eu poderia mandar para o lssearch.
+
+188
+00:13:02.000 --> 00:13:03.000
+Enfim.
+
+189
+00:13:03.000 --> 00:13:05.000
+Vamos mandar agora um outro teste.
+
+190
+00:13:05.000 --> 00:13:06.000
+Vamos mandar um data2.
+
+191
+00:13:07.000 --> 00:13:08.000
+E um teste2.
+
+192
+00:13:08.000 --> 00:13:10.000
+Só para ver se realmente está ok.
+
+193
+00:13:10.000 --> 00:13:11.000
+Mandei aqui.
+
+194
+00:13:11.000 --> 00:13:12.000
+Resposta 200.
+
+195
+00:13:12.000 --> 00:13:14.000
+Olha aqui o nosso log.
+
+196
+00:13:14.000 --> 00:13:16.000
+Tem aqui a nossa resposta bonitinha.
+
+197
+00:13:17.000 --> 00:13:18.000
+Abri aqui o log de novo.
+
+198
+00:13:24.000 --> 00:13:26.000
+E aqui a resposta bonitinha.
+
+199
+00:13:26.000 --> 00:13:29.000
+Então está o nosso data2 com o teste2.
+
+200
+00:13:29.000 --> 00:13:30.000
+Perfeito.
+
+201
+00:13:30.000 --> 00:13:34.000
+Então veja que está funcionando corretamente a nossa comunicação com o LogFest.
+
+202
+00:13:34.000 --> 00:13:37.000
+A gente já consegue mandar a reação HTTP para ele em uma porta específica.
+
+203
+00:13:37.000 --> 00:13:41.000
+Obviamente, essa configuração que a gente fez aqui, ela deu um pouco mais de trabalho.
+
+204
+00:13:41.000 --> 00:13:44.000
+Mas também eu mostrei que permite um pouco mais de personalização.
+
+205
+00:13:44.000 --> 00:13:47.000
+Então veja que a gente tem alguns níveis a mais.
+
+206
+00:13:47.000 --> 00:13:49.000
+Então agora o que eu posso fazer depois?
+
+207
+00:13:49.000 --> 00:13:51.000
+Para não alongar mais essa aula aqui,
+
+208
+00:13:51.000 --> 00:13:53.000
+eu posso simplesmente agora mandar para outras saídas.
+
+209
+00:13:53.000 --> 00:13:56.000
+Como por exemplo, posso mandar agora para o lssearch.
+
+210
+00:13:56.000 --> 00:13:59.000
+E já é nativamente fácil de fazer.
+
+211
+00:13:59.000 --> 00:14:01.000
+Ou seja, já tem suporte nativo para isso.
+
+212
+00:14:01.000 --> 00:14:03.000
+Sem nenhum plugin a mais, nada mais do tipo.
+
+213
+00:14:03.000 --> 00:14:04.000
+Nenhum bits.
+

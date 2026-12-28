@@ -1,0 +1,458 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.660
+Um dos princípios que o Uncle Bob fala no livro dele de Clean Architecture, e provavelmente
+
+2
+00:00:04.660 --> 00:00:09.340
+você viu em outros lugares também, é o princípio da inversão de dependência.
+
+3
+00:00:09.340 --> 00:00:12.500
+E é importante não confundir com injeção de dependência, tá bom?
+
+4
+00:00:12.500 --> 00:00:16.020
+São coisas relacionadas, mas diferentes.
+
+5
+00:00:16.020 --> 00:00:21.300
+E o princípio da inversão de dependência diz o seguinte, high-level modules should
+
+6
+00:00:21.300 --> 00:00:27.420
+not import anything from low-level modules, ou seja, módulos de maior level, ou seja,
+
+7
+00:00:27.420 --> 00:00:31.780
+num nível de abstração maior, não deveriam importar coisas de algo de nível de abstração
+
+8
+00:00:31.780 --> 00:00:32.780
+menor.
+
+9
+00:00:32.780 --> 00:00:36.900
+Por exemplo, isso acaba sendo um pouco verdade quando a gente fala das nossas entidades
+
+10
+00:00:36.900 --> 00:00:40.940
+não importarem coisas, por exemplo, de banco de dados, não é pra uma estar se preocupando
+
+11
+00:00:40.940 --> 00:00:41.940
+com a outra.
+
+12
+00:00:41.940 --> 00:00:45.180
+Mas, não é o que a gente está fazendo no momento.
+
+13
+00:00:45.180 --> 00:00:49.820
+Atualmente a gente tem o nosso use case, ou seja, que é uma entidade de maior level,
+
+14
+00:00:49.820 --> 00:00:53.860
+digamos assim, ele é responsável por uma orquestração de diferentes coisas, ele está
+
+15
+00:00:53.860 --> 00:00:59.500
+num nível de negócio até um pouco mais elevado, ele está, assim, dependendo do nosso
+
+16
+00:00:59.500 --> 00:01:01.260
+in-memory repository.
+
+17
+00:01:01.260 --> 00:01:02.820
+E qual que é a solução pra isso então?
+
+18
+00:01:02.820 --> 00:01:06.740
+Então a gente já viu que a gente não está respeitando esse princípio, né, porque a
+
+19
+00:01:06.740 --> 00:01:12.540
+gente tem, vamos voltar no código, isso aqui acontecendo, o nosso módulo createCategory,
+
+20
+00:01:12.540 --> 00:01:17.900
+que é o nosso use case, ou seja, o módulo de maior level importando algo de um menor
+
+21
+00:01:17.900 --> 00:01:22.300
+level, que é o in-memory category repository, ou seja, se isso aqui fosse um banco de dados,
+
+22
+00:01:22.300 --> 00:01:27.220
+a gente teria dependência direta desse banco de dados, se fosse um repositório de alguma
+
+23
+00:01:27.220 --> 00:01:31.100
+coisa na nuvem, a gente também estaria dependendo diretamente dele.
+
+24
+00:01:31.100 --> 00:01:32.540
+E qual que é a solução então?
+
+25
+00:01:32.540 --> 00:01:37.580
+A solução vem na outra frase, que é justamente, olha só, both should depend on abstractions,
+
+26
+00:01:37.580 --> 00:01:39.140
+ou seja, interfaces.
+
+27
+00:01:39.140 --> 00:01:45.100
+A gente tem que definir uma interface em que tanto o nosso módulo de um level maior, ou
+
+28
+00:01:45.100 --> 00:01:50.420
+seja, no nosso caso, o use case, quanto o nosso repositório vão depender dessa abstração,
+
+29
+00:01:50.420 --> 00:01:52.180
+ou seja, dessa interface.
+
+30
+00:01:52.180 --> 00:01:56.980
+E abstrações não deveriam depender de detalhes, isso também é muito simples, isso acaba
+
+31
+00:01:56.980 --> 00:02:02.340
+sendo já verdade quando a gente implementa interfaces, ou seja, a gente quer sair desse
+
+32
+00:02:02.340 --> 00:02:08.420
+módulo aqui, onde a gente tem um use case, que seria, por exemplo, um high level módulo,
+
+33
+00:02:08.420 --> 00:02:14.460
+né, um módulo, deixa eu voltar aqui, high level módulo, dependendo de um low level
+
+34
+00:02:14.460 --> 00:02:19.100
+módulo, de algo que é um detalhe, digamos assim.
+
+35
+00:02:19.100 --> 00:02:23.300
+E a gente quer ir para esse seguinte estado, olha só, um high level módulo dependendo
+
+36
+00:02:23.300 --> 00:02:33.340
+de uma interface, correto, e o nosso low level módulo vai implementar essa interface.
+
+37
+00:02:33.340 --> 00:02:37.260
+E é isso que vai acontecer, e você vai perceber que a gente aplica esse padrão em diversas
+
+38
+00:02:37.260 --> 00:02:38.260
+coisas.
+
+39
+00:02:38.260 --> 00:02:41.700
+Quando a gente começar a falar, não sei, de usar, por exemplo, um RabbitMQ, você vai
+
+40
+00:02:41.700 --> 00:02:45.780
+ver que a gente não vai fazer a nossa aplicação depender diretamente do RabbitMQ, mas sim
+
+41
+00:02:45.860 --> 00:02:51.260
+depender de uma interface, por exemplo, de uma interface de dispatch, talvez para enviar
+
+42
+00:02:51.260 --> 00:02:55.340
+um evento para algum lugar, enfim, a gente vai ver isso mais para frente, mas é importante
+
+43
+00:02:55.340 --> 00:03:00.460
+já começar a pensar nessa estrutura, nessa organização de dependências.
+
+44
+00:03:00.460 --> 00:03:05.260
+Geralmente, quando a gente faz a nossa aplicação, a gente vai direto à nossa API, depende do
+
+45
+00:03:05.260 --> 00:03:09.140
+use case, que chama o banco de dados, que chama não sei o que, e não se preocupa nessa
+
+46
+00:03:09.140 --> 00:03:12.380
+segregação de interfaces, em definir bem interfaces.
+
+47
+00:03:12.380 --> 00:03:17.020
+Então, o que a gente vai fazer agora é justamente definir uma interface para o nosso repositório
+
+48
+00:03:17.020 --> 00:03:21.460
+e separar a dependência dessa interface da implementação dela.
+
+49
+00:03:21.460 --> 00:03:24.620
+Isso vai ser muito interessante, porque no futuro a gente consegue simplesmente ter,
+
+50
+00:03:24.620 --> 00:03:31.900
+por exemplo, aqui, ao invés de um InMemory, a gente poderia ter um Database, repositório,
+
+51
+00:03:31.900 --> 00:03:38.900
+até uma abstração do nosso Django ORM, dependendo justamente desse cara aqui, implementando
+
+52
+00:03:38.900 --> 00:03:39.900
+ele.
+
+53
+00:03:39.900 --> 00:03:44.060
+Isso é muito interessante, porque a gente consegue com que qualquer pessoa que esteja
+
+54
+00:03:44.060 --> 00:03:48.100
+utilizando o nosso use case, ou melhor, a gente consegue com que o nosso use case não
+
+55
+00:03:48.100 --> 00:03:55.380
+se importe se é um InMemory, se é um Database, se é um TXT, o que importa é que tudo que
+
+56
+00:03:55.380 --> 00:04:00.100
+vai estar sendo injetado para ele, na verdade, vai estar implementando aquela interface.
+
+57
+00:04:00.100 --> 00:04:04.700
+Então, para fazer essa mudança, na verdade é bem simples, a gente vai utilizar um pouquinho
+
+58
+00:04:04.700 --> 00:04:09.780
+mais de coisa do Python, a gente já tem aqui na nossa infraestrutura, a gente tem o nosso
+
+59
+00:04:10.060 --> 00:04:15.980
+InMemoryCategoryRepository definido, e a gente vai criar, dentro da nossa aplicação mesmo,
+
+60
+00:04:15.980 --> 00:04:24.060
+o nosso CategoryRepository, deixa eu botar aqui o nome dele, .py, e no Python a gente
+
+61
+00:04:24.060 --> 00:04:29.260
+não tem a definição de interface especificamente, a gente define essas interfaces através de
+
+62
+00:04:29.260 --> 00:04:33.740
+classes abstratas, é um dos métodos, pelo menos, a gente tem outros métodos que o pessoal
+
+63
+00:04:33.740 --> 00:04:38.020
+utiliza como protocols, mas aqui a gente vai utilizar classes abstratas, então eu vou
+
+64
+00:04:38.020 --> 00:04:45.940
+colocar aqui, class CategoryRepository, e herdando de ABC, e vamos importar esse cara
+
+65
+00:04:45.940 --> 00:04:55.060
+aqui, from ABC, import ABC, de Abstract Basic Classes, se eu lembro bem, enfim, eu acho
+
+66
+00:04:55.060 --> 00:04:59.380
+que é isso que significa essa abreviação, e eu vou deixar o link também para a documentação
+
+67
+00:04:59.380 --> 00:05:03.700
+do nosso Python de classes abstratas, e agora a gente quer definir uma interface, então
+
+68
+00:05:03.700 --> 00:05:10.460
+a gente vai definir um método abstrato também, AbstractMethods, se eu escrever certo, e precisa
+
+69
+00:05:10.460 --> 00:05:17.780
+importar também do módulo ABC, e se eu lembro bem a gente chamou de Save, correto, e ele
+
+70
+00:05:17.780 --> 00:05:23.300
+recebe uma categoria, e aqui você pode dar um Pass, você pode dar um Raise, é bem comum
+
+71
+00:05:23.300 --> 00:05:28.540
+também você ver esse padrão aqui, NotImplementedError, que é um erro do Python, justamente caso
+
+72
+00:05:28.540 --> 00:05:33.820
+você tente chamar diretamente essa classe sem implementar o método, ele vai dar esse
+
+73
+00:05:33.820 --> 00:05:39.860
+erro, e agora você vai perceber o seguinte, eu tenho aqui o meu InMemoryCategoryRepository,
+
+74
+00:05:39.860 --> 00:05:48.380
+eu vou herdar de CategoryRepository, vamos importar, beleza, e agora que a gente tem
+
+75
+00:05:48.380 --> 00:05:54.140
+esse InMemoryCategory, herdando de CategoryRepository, até dependendo da IDE que você está utilizando,
+
+76
+00:05:54.140 --> 00:05:58.700
+por exemplo, se eu utilizo o PyCharm, eu tenho quase certeza que caso você delete esse
+
+77
+00:05:58.700 --> 00:06:03.220
+cara aqui, ele vai apontar para você, olha só, ele vai dar um erro, não lembro exatamente
+
+78
+00:06:03.220 --> 00:06:09.420
+onde, dizendo que nem todos os métodos abstratos estão sendo implementados, então aqui no
+
+79
+00:06:09.420 --> 00:06:13.140
+VS Code ele não está apontando para mim, não está dando esse warning, eu não sei
+
+80
+00:06:13.140 --> 00:06:17.220
+porque, não sei se tem algum modo que você consegue adicionar, mas o que importa é que
+
+81
+00:06:17.220 --> 00:06:23.100
+agora a gente tem esse meu repositório, certo, que está aqui infra, que é a parte
+
+82
+00:06:23.100 --> 00:06:28.980
+de detalhes, dependendo da nossa interface, CategoryRepository, perfeito, e agora a gente
+
+83
+00:06:28.980 --> 00:06:34.140
+tem a nossa, cadê a aplicação, vamos voltar para o CreateCategory, ele não mais depende
+
+84
+00:06:34.140 --> 00:06:39.700
+de InMemoryCategoryRepository, ele depende de CategoryRepository, ou seja, não pode
+
+85
+00:06:39.700 --> 00:06:45.540
+depender de um módulo de um level menor, mas sim depender de uma interface, então
+
+86
+00:06:45.540 --> 00:06:51.700
+eu vou importar essa minha interface aqui, e eu vou remover esse import de infra, olha
+
+87
+00:06:51.700 --> 00:06:56.780
+só, mais uma vez aquela nossa estrutura de pastas acaba dando dicas para a gente, inclusive
+
+88
+00:06:56.780 --> 00:07:02.140
+tem projetos de empresas que eles colocam linters, que vão rodar e vão verificar se,
+
+89
+00:07:02.140 --> 00:07:06.580
+por exemplo, tiver alguma coisa de aplicação que está importando algo de infra, isso dá
+
+90
+00:07:06.580 --> 00:07:10.980
+um erro, então isso são opções que você pode adicionar no projeto, mas só de já
+
+91
+00:07:10.980 --> 00:07:16.540
+ter isso bem estruturado, já fica bem interessante, olha só, então, a gente estava infringindo
+
+92
+00:07:16.540 --> 00:07:22.420
+uma regra e a nossa própria estrutura de pastas já evidencia isso para a gente também.
+
+93
+00:07:22.420 --> 00:07:28.180
+Então agora a gente tem o nosso CategoryRepository definido aqui na parte de aplicação, e não
+
+94
+00:07:28.180 --> 00:07:31.900
+tem problema nenhum a interface estar definida aqui na parte de aplicação, o que não pode
+
+95
+00:07:31.900 --> 00:07:36.020
+é os detalhes, ou seja, a implementação estar definida lá, se mais uma vez, se vai
+
+96
+00:07:36.020 --> 00:07:40.340
+ser um InMemory, se vai ser um banco de dados, isso fica em outro lugar, e o meu CreateCategory
+
+97
+00:07:40.340 --> 00:07:44.980
+vai continuar funcionando, vamos rodar nossos testes para verificar se a gente precisa atualizar
+
+98
+00:07:44.980 --> 00:07:50.260
+mais alguma coisa, todos os testes passaram, inclusive a gente pode melhorar os nossos
+
+99
+00:07:50.260 --> 00:07:59.260
+testes, vamos lá no test CreateCategory, e em vez de importar o InMemory, a gente pode
+
+100
+00:07:59.260 --> 00:08:06.860
+ou criar um mock, ou pode simplesmente vir aqui e fazer de Category.application, vamos
+
+101
+00:08:06.860 --> 00:08:12.220
+fazer o seguinte, vamos apagar, vai ser mais fácil, trocar aqui e deixar ele importar,
+
+102
+00:08:12.220 --> 00:08:16.620
+olha só, eu agora estou criando um mock a partir da minha interface, o que fica até
+
+103
+00:08:16.620 --> 00:08:21.020
+mais interessante, ao invés de criar a partir de uma classe concreta, digamos assim, eu
+
+104
+00:08:21.020 --> 00:08:27.580
+estou criando a partir da minha classe abstrata, e eu vou fazer a mesma coisa aqui, e agora
+
+105
+00:08:27.580 --> 00:08:34.660
+sim vamos ver se nossos testes continuam rodando, perfeito, todos eles estão passando como esperado,
+
+106
+00:08:34.660 --> 00:08:39.740
+muito bom, então com isso a gente conseguiu fazer o nosso projeto ficar mais adequado
+
+107
+00:08:39.740 --> 00:08:45.780
+em relação a regra de inversão de dependência, e lembrando que inversão de dependência
+
+108
+00:08:45.780 --> 00:08:50.180
+é diferente de injeção de dependência, mas elas muitas vezes andam juntas, como a
+
+109
+00:08:50.180 --> 00:08:54.460
+gente viu aqui, a gente tem uma injeção de dependência, e o interessante é que essa
+
+110
+00:08:54.460 --> 00:08:59.860
+dependência seja uma interface, para que no futuro, caso eu queira, por exemplo, utilizar
+
+111
+00:08:59.860 --> 00:09:03.180
+um repositório que vai estar salvando um banco de dados, você percebe que aqui não
+
+112
+00:09:03.180 --> 00:09:07.660
+tem referência nenhuma a implementações, a detalhes de implementação do meu repositório,
+
+113
+00:09:07.660 --> 00:09:12.340
+o que importa é que a instância que é passada para essa minha classe, que ela implemente
+
+114
+00:09:12.340 --> 00:09:16.220
+os métodos que estão definidos na minha interface categoria repository.
+

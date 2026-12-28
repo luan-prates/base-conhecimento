@@ -1,0 +1,410 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.600
+Pessoal, agora que a gente tá começando a entender melhor essa parte do Django RM e
+
+2
+00:00:05.600 --> 00:00:09.760
+como ele funciona com as relações, a implementação dos outros métodos vai ser um pouco mais
+
+3
+00:00:09.760 --> 00:00:10.760
+simples.
+
+4
+00:00:10.760 --> 00:00:14.720
+Você vai ver aqui, por exemplo, que a gente tem o getById, e o que é que eu tenho que
+
+5
+00:00:14.720 --> 00:00:16.480
+fazer num getById, né?
+
+6
+00:00:16.480 --> 00:00:22.720
+Eu vou ter que pegar, por exemplo, o GenreModel, vai ser igual a gen.objects.get, onde id é
+
+7
+00:00:22.720 --> 00:00:24.680
+o meu id, beleza?
+
+8
+00:00:24.680 --> 00:00:28.200
+E aí a gente só tem que fazer aquele tryExcept, por quê?
+
+9
+00:00:28.200 --> 00:00:32.120
+Porque pode ser que o nosso gênero não exista, e aí a gente fez com que o nosso repositório
+
+10
+00:00:32.120 --> 00:00:37.520
+faça o seguinte, se o gênero não existir, ele só retorna None, tudo bem?
+
+11
+00:00:37.520 --> 00:00:44.000
+E se ele existir, eu vou retornar o Genre, e aqui na verdade não é Genre, é GenreORM,
+
+12
+00:00:44.000 --> 00:00:49.120
+vamos lembrar disso, essa é a parte chata de lidar com o Django RM e entidades aqui,
+
+13
+00:00:49.120 --> 00:00:52.000
+e o Genre é sim a minha entidade, beleza?
+
+14
+00:00:52.000 --> 00:00:55.000
+E aí agora eu faço só o mapeamento, perfeito?
+
+15
+00:00:55.000 --> 00:00:57.000
+E como que vai ser esse mapeamento?
+
+16
+00:00:57.000 --> 00:00:58.000
+Eu vou simplesmente...
+
+17
+00:01:15.520 --> 00:01:19.080
+Eu vou simplesmente pegar os atributos do meu gênero, inclusive eu acho que o Copilot
+
+18
+00:01:19.080 --> 00:01:22.080
+tá fazendo algo que faz sentido aqui, vamos lá.
+
+19
+00:01:22.080 --> 00:01:23.400
+Eu vou pegar o id, né?
+
+20
+00:01:23.400 --> 00:01:26.400
+Eu quero adicionar um id que vai ser o id que veio do meu modelo, perfeito?
+
+21
+00:01:26.400 --> 00:01:30.000
+Ou é claro que poderia ser simplesmente o id que você também passou, não faz diferença
+
+22
+00:01:30.000 --> 00:01:31.000
+aqui.
+
+23
+00:01:31.000 --> 00:01:36.000
+Eu vou pegar o nome, que foi o nome que tá vindo aqui do modelo que foi buscado, o executive,
+
+24
+00:01:36.000 --> 00:01:39.400
+e a única parte de atenção aqui é a categoria, por quê?
+
+25
+00:01:39.400 --> 00:01:44.880
+Porque pro meu modelo, ou melhor, pra minha entidade, eu tenho que passar um set de ids,
+
+26
+00:01:44.880 --> 00:01:51.200
+então eu posso fazer aqui, por exemplo, olha só, eu tô iterando em cima de Genre.categories.all,
+
+27
+00:01:51.200 --> 00:01:54.920
+isso aqui vai fazer a consulta no banco de dados, por todas as categorias associadas
+
+28
+00:01:54.920 --> 00:01:56.760
+àquele gênero, tá bom?
+
+29
+00:01:56.760 --> 00:02:00.880
+E em cada uma delas eu tô buscando o id, então eu tô simplesmente criando aqui um
+
+30
+00:02:00.880 --> 00:02:06.400
+dicionário, não, eu tô criando um conjunto, um set de ids, e isso aqui já funciona pra
+
+31
+00:02:06.400 --> 00:02:07.400
+gente, tá bom?
+
+32
+00:02:07.400 --> 00:02:10.960
+Se quiser, se tem outras otimizações que a gente poderia fazer aqui, como por exemplo,
+
+33
+00:02:10.960 --> 00:02:19.200
+ao invés de só fazer .categories.all, poderia fazer values.list, id.flat igual a true, é
+
+34
+00:02:19.200 --> 00:02:20.680
+uma das opções, tá bom?
+
+35
+00:02:20.680 --> 00:02:21.680
+Por quê?
+
+36
+00:02:21.680 --> 00:02:24.320
+Isso aqui só basicamente tá falando pra você que você tá fazendo um select nessa
+
+37
+00:02:24.320 --> 00:02:28.920
+tabela de categorias, e você só tá interessado no id, beleza?
+
+38
+00:02:28.920 --> 00:02:33.760
+Então por simplicidade aqui na aula eu vou deixar assim, vou deixar o all mesmo, cadê?
+
+39
+00:02:33.760 --> 00:02:38.040
+O category id for category in all, e mais pra frente a gente vai ver outras otimizações
+
+40
+00:02:38.040 --> 00:02:42.840
+em outro módulo que a gente pode fazer, inclusive, nas nossas consultas, utilizando um repositório,
+
+41
+00:02:42.840 --> 00:02:43.840
+tá bom?
+
+42
+00:02:43.840 --> 00:02:46.920
+Porque é uma preocupação real quando a gente utiliza repositório.
+
+43
+00:02:46.920 --> 00:02:52.000
+Então a gente tem aqui o nosso getById implementado, a gente vai implementar o delete, o delete
+
+44
+00:02:52.000 --> 00:02:58.560
+acho que é o mais fácil de todos, ele simplesmente vai fazer genry.objects.filter id delete,
+
+45
+00:02:58.560 --> 00:03:04.080
+então igualzinha como a gente fez o de categoria, tudo bem, a nossa listagem vai ser um pouquinho
+
+46
+00:03:04.080 --> 00:03:09.000
+diferente também, a gente vai fazer o seguinte, a gente vai retornar uma lista, tá bom?
+
+47
+00:03:09.000 --> 00:03:14.320
+De gênero, e vamos ver o mapeamento aqui do copilot, genrymodel.id, dessa vez ele já
+
+48
+00:03:14.320 --> 00:03:21.320
+botou certo aqui, genrymodel.name, genrymodel.executive, e categoria id for category in genrymodel.categories.all,
+
+49
+00:03:21.320 --> 00:03:30.920
+beleza, for genrymodel in genryobjects.all, então olha só o que a gente tá fazendo,
+
+50
+00:03:30.920 --> 00:03:34.680
+a gente tá buscando aqui, tá criando uma lista, tá bom?
+
+51
+00:03:34.680 --> 00:03:36.640
+De gêneros, de onde estão vindo esses gêneros?
+
+52
+00:03:36.640 --> 00:03:41.360
+Estão vindo do orm.objects.all, beleza, porque eu tô buscando basicamente todos os gêneros
+
+53
+00:03:41.360 --> 00:03:47.400
+cadastrados no meu banco, e pra cada um desses gêneros eu tô pegando as categorias associadas,
+
+54
+00:03:47.400 --> 00:03:51.440
+então basicamente eu peguei o que eu fazia aqui e coloquei num loop, tá bom?
+
+55
+00:03:51.440 --> 00:03:55.680
+Coloquei aqui numa lista, então mais uma vez parecido com o que a gente fazia com categorias,
+
+56
+00:03:55.680 --> 00:04:00.880
+a não ser essa parte específica aqui, que tem essa consulta aqui dentro da nossa consulta
+
+57
+00:04:00.880 --> 00:04:01.880
+de fora.
+
+58
+00:04:01.880 --> 00:04:07.200
+E o update é um pouquinho mais chato, mas também nada muito complicado, a gente vai
+
+59
+00:04:07.200 --> 00:04:14.480
+começar aqui com o nosso try, genrymodel.get, então vamos primeiro tentar pegar esse objeto,
+
+60
+00:04:14.480 --> 00:04:18.960
+a gente no caso de, por exemplo, não encontrar o objeto, a gente pode dar um return none
+
+61
+00:04:18.960 --> 00:04:19.960
+aqui, tá bom?
+
+62
+00:04:19.960 --> 00:04:23.640
+A gente pode fazer esse update com a lógica que a gente quiser, então no meu caso eu
+
+63
+00:04:23.640 --> 00:04:26.960
+falo que olha, se eu não encontrar esse objeto que foi passado, eu simplesmente não faço
+
+64
+00:04:26.960 --> 00:04:33.000
+nada, retorno none, e se der tudo certo, a gente pode simplesmente vir aqui, e lembra
+
+65
+00:04:33.000 --> 00:04:37.640
+daquele nosso transaction atomic, a gente vai precisar dele aqui de novo, tá bom?
+
+66
+00:04:37.640 --> 00:04:46.200
+E a gente vai fazer genrym.objects.filter, id igual genryid.update, tá bem?
+
+67
+00:04:46.200 --> 00:04:49.880
+Então basicamente eu tô fazendo uma consulta aqui pra atualizar o gênero que tem esse
+
+68
+00:04:49.880 --> 00:04:51.480
+id, tá bem?
+
+69
+00:04:51.480 --> 00:04:58.040
+E aí eu coloco name igual genry.name, executive igual genry.executive, então até agora eu
+
+70
+00:04:58.040 --> 00:05:01.440
+falto aí o nome, e até daí se tá ativo ou não.
+
+71
+00:05:01.440 --> 00:05:02.440
+Falta eu fazer o que?
+
+72
+00:05:02.440 --> 00:05:07.480
+Falta eu adicionar atributos, não, falta o que?
+
+73
+00:05:07.480 --> 00:05:09.800
+Falta eu adicionar categorias nesse cara.
+
+74
+00:05:09.800 --> 00:05:16.800
+Então eu vou vir aqui, esse genrymodel que eu tinha buscado, e vou fazer .categories.set,
+
+75
+00:05:16.800 --> 00:05:17.800
+tá bem?
+
+76
+00:05:17.800 --> 00:05:22.160
+E aqui eu passo justamente o meu genry.categories.
+
+77
+00:05:22.160 --> 00:05:26.040
+Então só pra deixar claro, eu tô pegando o meu modelo, o meu genrymodel, tô pegando
+
+78
+00:05:26.040 --> 00:05:30.280
+as categorias associadas, ou melhor, esse descritor, que é meio que um proxy pra conseguir
+
+79
+00:05:30.280 --> 00:05:35.920
+fazer consultas e operações com essa tabela, com essa relação many-to-many, e aqui eu
+
+80
+00:05:35.920 --> 00:05:41.440
+dou um set, que é basicamente, eu tô dizendo agora, olha, a sua relação com ele vem desse
+
+81
+00:05:41.440 --> 00:05:42.440
+cara aqui.
+
+82
+00:05:42.440 --> 00:05:46.760
+Então é como se eu basicamente tô inserindo naquela tabela de gênero e categoria todas
+
+83
+00:05:46.760 --> 00:05:47.760
+as entradas.
+
+84
+00:05:47.760 --> 00:05:54.480
+E aqui eu vou fazer o que?
+
+85
+00:05:54.480 --> 00:06:00.120
+Eu vou fazer genrymodel.categories.set, genry.categories.
+
+86
+00:06:00.120 --> 00:06:05.360
+O set, ele basicamente faz a mesma coisa que o add fazia, por exemplo, de adicionar categoria,
+
+87
+00:06:05.360 --> 00:06:10.720
+mas ele recebe um conjunto de categorias e ele sobrescreve a relação que existia antes.
+
+88
+00:06:10.720 --> 00:06:15.960
+Então se antes eu tinha, por exemplo, romance associado a filme, e agora eu dou um set de
+
+89
+00:06:15.960 --> 00:06:21.120
+passando uma lista de categorias, só passando, por exemplo, documentário, ele vai sobrescrever
+
+90
+00:06:21.120 --> 00:06:26.640
+aquela tabela de relação entre romance e filme para romance documentário, não vai
+
+91
+00:06:26.640 --> 00:06:29.860
+mais ter aquela relação de romance e filme anterior, tá bom?
+
+92
+00:06:29.860 --> 00:06:34.880
+Então o set, ele é destrutivo nesse sentido, ele vai simplesmente sobrescrever toda a relação
+
+93
+00:06:34.880 --> 00:06:36.800
+entre esses dois objetos.
+
+94
+00:06:36.800 --> 00:06:41.160
+Então com isso, a gente tem o nosso repositório funcionando, beleza?
+
+95
+00:06:41.160 --> 00:06:45.280
+E você pode se basear, inclusive, no teste que a gente escreveu aqui para o test-save
+
+96
+00:06:45.280 --> 00:06:48.440
+e escrever testes para esses outros métodos também.
+
+97
+00:06:48.440 --> 00:06:51.960
+Eu acho que vai ser um exercício interessante para você entender, mais uma vez, como fazer
+
+98
+00:06:51.960 --> 00:06:57.160
+operações tanto no nosso Django RM quanto com o nosso repositório, é claro, especialmente
+
+99
+00:06:57.160 --> 00:07:03.360
+nessas relações de relação, né, many to many, por exemplo, do gênero com categoria.
+
+100
+00:07:03.360 --> 00:07:07.200
+Então fica o exercício para você escrever os testes aqui para esses métodos que a gente
+
+101
+00:07:07.200 --> 00:07:09.040
+implementou, tudo bem?
+
+102
+00:07:09.040 --> 00:07:10.600
+E vejo vocês na próxima aula.
+

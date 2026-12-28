@@ -1,0 +1,294 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.500
+Olá pessoal, sejam muito bem-vindos a mais uma aula aqui do nosso curso.
+
+2
+00:00:03.500 --> 00:00:07.500
+Estou aqui com o teste que nós acabamos de criar na aula anterior aberto e agora
+
+3
+00:00:07.500 --> 00:00:10.500
+chegou o momento de nós criarmos a implementação para esse teste.
+
+4
+00:00:10.500 --> 00:00:14.500
+Eu vou copiar aqui o nome da classe que nós definimos no nosso método de teste
+
+5
+00:00:14.500 --> 00:00:20.500
+e vou criar uma pasta, um diretório aqui no nosso projeto de application
+
+6
+00:00:20.500 --> 00:00:25.500
+chamado event handlers.
+
+7
+00:00:25.500 --> 00:00:29.500
+E aqui dentro dessa nova pasta eu vou criar um novo arquivo.
+
+8
+00:00:29.500 --> 00:00:36.500
+Uma classe chamada SendToEncodedEventHandler, que é o nome que nós colocamos lá no nosso método de teste.
+
+9
+00:00:36.500 --> 00:00:39.500
+Beleza, classe criada.
+
+10
+00:00:39.500 --> 00:00:42.500
+Como é padrão, nós vamos colocar aqui essa classe pública.
+
+11
+00:00:42.500 --> 00:00:47.500
+E essa classe, ela precisa implementar eDomainEventHandler
+
+12
+00:00:47.500 --> 00:00:55.500
+e o tipo de evento que esse event handler vai tratar vai ser o evento vídeo UploadedEvent.
+
+13
+00:00:55.500 --> 00:00:56.500
+Beleza?
+
+14
+00:00:56.500 --> 00:00:59.500
+Nós vamos aqui implementar a interface.
+
+15
+00:00:59.500 --> 00:01:03.500
+Com a implementação padrão, o Visual Studio nos dá aqui.
+
+16
+00:01:03.500 --> 00:01:06.500
+E agora nós precisamos criar um construtor.
+
+17
+00:01:06.500 --> 00:01:11.500
+Mas primeiro eu vou definir aqui uma propriedade read-only privada
+
+18
+00:01:11.500 --> 00:01:15.500
+do tipo MessageProducer.
+
+19
+00:01:15.500 --> 00:01:19.500
+Beleza? Nós precisamos desse MessageProducer porque a nossa intenção é simplesmente
+
+20
+00:01:19.500 --> 00:01:21.500
+encaminhar o evento para o RabbitMQ.
+
+21
+00:01:21.500 --> 00:01:25.500
+Beleza, agora nós podemos criar o nosso construtor.
+
+22
+00:01:25.500 --> 00:01:29.500
+E nós esperamos receber uma instância válida de MessageProducer.
+
+23
+00:01:29.500 --> 00:01:31.500
+Beleza, construtor criado.
+
+24
+00:01:31.500 --> 00:01:36.500
+Vamos só refatorar aqui para transformar este construtor no expression body.
+
+25
+00:01:38.500 --> 00:01:39.500
+Perfeito.
+
+26
+00:01:39.500 --> 00:01:47.500
+E agora nós vamos trabalhar no nosso handle async que não tem absolutamente nenhum segredo, pessoal.
+
+27
+00:01:47.500 --> 00:01:51.500
+O que nós vamos fazer aqui é simplesmente chamar o nosso MessageProducer,
+
+28
+00:01:51.500 --> 00:01:58.500
+chamar o nosso sendMessageAsync, enviando o nosso domain event.
+
+29
+00:01:58.500 --> 00:02:02.500
+Nós não temos um CancelationToken aqui no nosso sendMessageAsync,
+
+30
+00:02:02.500 --> 00:02:05.500
+mas eu acho que nós podemos adicionar esse CancelationToken.
+
+31
+00:02:05.500 --> 00:02:12.500
+Nós vamos aqui na interface, nós ainda não implementamos esse MessageProducer,
+
+32
+00:02:12.500 --> 00:02:14.500
+não estamos utilizando em outros lugares,
+
+33
+00:02:14.500 --> 00:02:18.500
+então esse é o momento certo de nós colocarmos esse CancelationToken,
+
+34
+00:02:18.500 --> 00:02:21.500
+já que nós percebemos que nós esquecemos de colocar aqui.
+
+35
+00:02:21.500 --> 00:02:24.500
+Perfeito, temos aqui o CancelationToken.
+
+36
+00:02:24.500 --> 00:02:28.500
+E agora nós vamos encaminhar o mesmo CancelationToken que nós estamos recebendo,
+
+37
+00:02:28.500 --> 00:02:31.500
+e é isso, não tem nenhum segredo.
+
+38
+00:02:31.500 --> 00:02:35.500
+Bastante simples a implementação desse event handler.
+
+39
+00:02:35.500 --> 00:02:38.500
+Vamos dar uma olhada agora no nosso teste.
+
+40
+00:02:38.500 --> 00:02:43.500
+Mas aqui nós já vemos um problema, nós mudamos aqui a nossa interface do MessageProducer,
+
+41
+00:02:43.500 --> 00:02:48.500
+portanto nós precisamos ajustar o setup do nosso mock.
+
+42
+00:02:48.500 --> 00:02:53.500
+Aqui nós vamos colocar um ItIsAnyCancelationToken.
+
+43
+00:02:56.500 --> 00:03:01.500
+Perfeito, agora nós já conseguimos importar aqui esse event handler.
+
+44
+00:03:02.500 --> 00:03:07.500
+Bom, nós esquecemos aqui de passar o MessageProducer para a interface,
+
+45
+00:03:07.500 --> 00:03:10.500
+na verdade para o construtor do nosso event handler,
+
+46
+00:03:10.500 --> 00:03:13.500
+vamos passar o mock que nós criamos.
+
+47
+00:03:14.500 --> 00:03:15.500
+Beleza.
+
+48
+00:03:15.500 --> 00:03:19.500
+O nosso handleAsync também precisa de um CancelationToken.
+
+49
+00:03:20.500 --> 00:03:21.500
+None.
+
+50
+00:03:22.500 --> 00:03:23.500
+Perfeito.
+
+51
+00:03:23.500 --> 00:03:27.500
+E agora nós podemos colocar aqui no nosso verify o CancelationToken mesmo.
+
+52
+00:03:27.500 --> 00:03:30.500
+Poderíamos colocar um ItIsAnyCancelationToken,
+
+53
+00:03:30.500 --> 00:03:34.500
+mas como nós sabemos que vai ser reencaminhado esse mesmo CancelationToken
+
+54
+00:03:34.500 --> 00:03:37.500
+que nós estamos enviando no handleAsync,
+
+55
+00:03:37.500 --> 00:03:39.500
+e esse CancelationToken é um None,
+
+56
+00:03:39.500 --> 00:03:43.500
+nós podemos simplesmente repetir ele aqui no sendMessageAsync.
+
+57
+00:03:43.500 --> 00:03:47.500
+Vamos adicionar uma quebra de linha aqui para facilitar um pouco a visualização.
+
+58
+00:03:47.500 --> 00:03:48.500
+E é isso, pessoal.
+
+59
+00:03:48.500 --> 00:03:53.500
+Vamos remover todos os usings aqui que nós estamos utilizando.
+
+60
+00:03:53.500 --> 00:03:57.500
+Vamos abrir o nosso TestExplorer
+
+61
+00:03:57.500 --> 00:04:02.500
+e vamos verificar se nós já conseguimos ver o teste que nós criamos.
+
+62
+00:04:02.500 --> 00:04:05.500
+E eu já consigo visualizá-lo aqui.
+
+63
+00:04:05.500 --> 00:04:06.500
+Então é esse.
+
+64
+00:04:06.500 --> 00:04:10.500
+FC, CodeFlix, Catalog, Unit Test, Application Event Renderer.
+
+65
+00:04:10.500 --> 00:04:11.500
+Beleza.
+
+66
+00:04:12.500 --> 00:04:15.500
+Vamos agora executar esse teste.
+
+67
+00:04:15.500 --> 00:04:21.500
+Vamos esperar até que o projeto seja buildado.
+
+68
+00:04:22.500 --> 00:04:26.500
+Build concluído, execução concluída e o teste passou.
+
+69
+00:04:26.500 --> 00:04:27.500
+Então é isso, pessoal.
+
+70
+00:04:27.500 --> 00:04:30.500
+Em termos de Event Renderer é bastante simples, não tem nenhum segredo.
+
+71
+00:04:30.500 --> 00:04:33.500
+Nós temos um Event Renderer que somente encame uma mensagem.
+
+72
+00:04:33.500 --> 00:04:36.500
+Então é isso, não precisamos fazer mais nada em termos de Event Renderer.
+
+73
+00:04:36.500 --> 00:04:38.500
+Vejo vocês na aula seguinte.
+

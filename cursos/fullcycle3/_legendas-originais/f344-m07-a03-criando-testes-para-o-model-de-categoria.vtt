@@ -1,0 +1,746 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:02.000
+Salve, Deus, beleza?
+
+2
+00:00:02.000 --> 00:00:04.000
+Continuando essa saga aqui do nosso CodeFlix,
+
+3
+00:00:04.000 --> 00:00:06.000
+ou seja, vindo do catálogo,
+
+4
+00:00:06.000 --> 00:00:09.000
+nós já temos o módulo de categoria criado ali,
+
+5
+00:00:09.000 --> 00:00:12.000
+inclusive nós até usamos os testes
+
+6
+00:00:12.000 --> 00:00:16.000
+para poder ver se ele está criando certinho e tudo mais,
+
+7
+00:00:16.000 --> 00:00:19.000
+mas agora a gente precisa pensar
+
+8
+00:00:19.000 --> 00:00:23.000
+em testes mais assertivos,
+
+9
+00:00:23.000 --> 00:00:25.000
+testes que de fato vão garantir
+
+10
+00:00:25.000 --> 00:00:27.000
+que aquele módulo está funcionando.
+
+11
+00:00:27.000 --> 00:00:29.000
+No caso do SQLite,
+
+12
+00:00:29.000 --> 00:00:32.000
+como a gente passa o módulo para a instância dele,
+
+13
+00:00:32.000 --> 00:00:35.000
+ele habilita o suporte a banco de dados ali,
+
+14
+00:00:35.000 --> 00:00:37.000
+não tem nem como fazer teste unitário
+
+15
+00:00:37.000 --> 00:00:39.000
+e não tem nem por que fazer,
+
+16
+00:00:39.000 --> 00:00:41.000
+porque a nossa classe basicamente
+
+17
+00:00:41.000 --> 00:00:45.000
+vai ser os campos mais os decorators
+
+18
+00:00:45.000 --> 00:00:47.000
+com todo o mapeamento.
+
+19
+00:00:47.000 --> 00:00:50.000
+Então, na verdade, o que a gente precisa fazer
+
+20
+00:00:50.000 --> 00:00:53.000
+é garantir se aquele mapeamento está ok
+
+21
+00:00:53.000 --> 00:00:56.000
+e pelo menos se a gente consegue fazer alguma operação.
+
+22
+00:00:56.000 --> 00:00:59.000
+É o primeiro teste primordial que a gente tem que fazer.
+
+23
+00:00:59.000 --> 00:01:01.000
+Então, vamos dar uma olhadinha aqui
+
+24
+00:01:01.000 --> 00:01:03.000
+de como que isso vai ficar.
+
+25
+00:01:03.000 --> 00:01:07.000
+Eu já trouxe os testes para a gente poder ver juntos aqui na aula.
+
+26
+00:01:09.000 --> 00:01:12.000
+Eu posso ter vários métodos de teste
+
+27
+00:01:12.000 --> 00:01:15.000
+e esses métodos de teste vão poder, às vezes,
+
+28
+00:01:15.000 --> 00:01:17.000
+fazer alguma modificação no banco de dados,
+
+29
+00:01:17.000 --> 00:01:19.000
+fazer ali algum insert.
+
+30
+00:01:19.000 --> 00:01:22.000
+Então, é interessante que a cada teste
+
+31
+00:01:22.000 --> 00:01:25.000
+a gente tenha o nosso banco zerado
+
+32
+00:01:25.000 --> 00:01:27.000
+com todas as tabelas.
+
+33
+00:01:27.000 --> 00:01:31.000
+Então, nós podemos usar aquela estratégia dos hooks do Jest
+
+34
+00:01:31.000 --> 00:01:35.000
+fazendo a criação aqui de uma variável no topo,
+
+35
+00:01:35.000 --> 00:01:37.000
+que é o SQLite,
+
+36
+00:01:37.000 --> 00:01:41.000
+que ela vai ser acessível aqui nos métodos de teste,
+
+37
+00:01:41.000 --> 00:01:43.000
+se a gente quiser fazer alguma coisa.
+
+38
+00:01:43.000 --> 00:01:45.000
+Mas antes de cada teste,
+
+39
+00:01:45.000 --> 00:01:49.000
+a gente cria a instância com o SQLite,
+
+40
+00:01:49.000 --> 00:01:52.000
+passando o módulo e faz o sync.
+
+41
+00:01:52.000 --> 00:01:54.000
+Então, a cada teste,
+
+42
+00:01:54.000 --> 00:01:56.000
+nós vamos ter o reset inteiro do banco de dados.
+
+43
+00:01:56.000 --> 00:01:58.000
+Isso deixa ali todo o ambiente
+
+44
+00:01:58.000 --> 00:02:01.000
+para a gente poder fazer o que quiser.
+
+45
+00:02:01.000 --> 00:02:03.000
+E aí, como a variável é disponível ali,
+
+46
+00:02:03.000 --> 00:02:04.000
+eu posso fazer qualquer coisa,
+
+47
+00:02:04.000 --> 00:02:06.000
+apesar de a gente não estar utilizando...
+
+48
+00:02:06.000 --> 00:02:09.000
+Acho que a gente não está utilizando a variável
+
+49
+00:02:09.000 --> 00:02:11.000
+para outras coisas.
+
+50
+00:02:11.000 --> 00:02:14.000
+Mas o primeiro teste que a gente poderia fazer,
+
+51
+00:02:14.000 --> 00:02:16.000
+está aqui já representando,
+
+52
+00:02:16.000 --> 00:02:18.000
+que é muito importante,
+
+53
+00:02:18.000 --> 00:02:21.000
+é garantir se o mapeamento está ok.
+
+54
+00:02:21.000 --> 00:02:23.000
+A gente estava falando na aula passada
+
+55
+00:02:23.000 --> 00:02:25.000
+que a gente olha para cá, aparentemente está ok,
+
+56
+00:02:25.000 --> 00:02:27.000
+mas na hora do teste que você vai pensar,
+
+57
+00:02:27.000 --> 00:02:30.000
+que você vai questionar,
+
+58
+00:02:30.000 --> 00:02:31.000
+para ver se está ok.
+
+59
+00:02:31.000 --> 00:02:33.000
+Então, uma vez que eu tenho
+
+60
+00:02:33.000 --> 00:02:35.000
+a instância do meu SQLite criada
+
+61
+00:02:35.000 --> 00:02:37.000
+em cima do meu category model,
+
+62
+00:02:37.000 --> 00:02:39.000
+chega lá internamente ali
+
+63
+00:02:39.000 --> 00:02:41.000
+e habilita o suporte ao banco de dados,
+
+64
+00:02:41.000 --> 00:02:43.000
+eu quero testar o mapeamento.
+
+65
+00:02:43.000 --> 00:02:46.000
+Então, eu consigo pegar os atributos.
+
+66
+00:02:48.000 --> 00:02:49.000
+Vamos ver se os atributos,
+
+67
+00:02:49.000 --> 00:02:51.000
+exatamente o que a gente espera,
+
+68
+00:02:51.000 --> 00:02:53.000
+para ver se não tem nenhum atributo novo.
+
+69
+00:02:53.000 --> 00:02:55.000
+Isso aqui faz, por exemplo,
+
+70
+00:02:55.000 --> 00:02:57.000
+uma coisa que eu gosto nos testes,
+
+71
+00:02:57.000 --> 00:02:58.000
+que é a filada.
+
+72
+00:02:58.000 --> 00:03:00.000
+No momento que eu acrescentar
+
+73
+00:03:00.000 --> 00:03:03.000
+um campo lá no meu módulo
+
+74
+00:03:03.000 --> 00:03:05.000
+e não fizer aqui,
+
+75
+00:03:05.000 --> 00:03:07.000
+não acrescentar no teste,
+
+76
+00:03:07.000 --> 00:03:09.000
+quando eu rodar vai dar erro.
+
+77
+00:03:09.000 --> 00:03:11.000
+Então, ele faz com que você volte no teste,
+
+78
+00:03:11.000 --> 00:03:12.000
+que você questione.
+
+79
+00:03:12.000 --> 00:03:15.000
+Esse comportamento é muito saudável
+
+80
+00:03:15.000 --> 00:03:18.000
+para que você evite problemas na sua aplicação.
+
+81
+00:03:18.000 --> 00:03:20.000
+Então, a gente pega
+
+82
+00:03:20.000 --> 00:03:22.000
+todos os atributos.
+
+83
+00:03:22.000 --> 00:03:24.000
+Na verdade, aqui é o mapeamento de todos eles.
+
+84
+00:03:24.000 --> 00:03:26.000
+E aqui, com getAttributes,
+
+85
+00:03:26.000 --> 00:03:28.000
+a gente pega todos.
+
+86
+00:03:28.000 --> 00:03:30.000
+Mas aí, como ele retorna
+
+87
+00:03:30.000 --> 00:03:32.000
+algo mais complexo aqui,
+
+88
+00:03:32.000 --> 00:03:34.000
+vamos até fazer um
+
+89
+00:03:36.000 --> 00:03:38.000
+console.log em attributes
+
+90
+00:03:38.000 --> 00:03:40.000
+e attributes.map
+
+91
+00:03:40.000 --> 00:03:42.000
+para a gente poder ver
+
+92
+00:03:42.000 --> 00:03:44.000
+a diferença entre eles.
+
+93
+00:03:49.000 --> 00:03:51.000
+Então, primeiro a gente tem aqui
+
+94
+00:03:51.000 --> 00:03:52.000
+o problema...
+
+95
+00:03:52.000 --> 00:03:54.000
+Deixa eu colocar um
+
+96
+00:03:54.000 --> 00:03:56.000
+um log em igual a falsa aqui,
+
+97
+00:03:56.000 --> 00:03:58.000
+porque senão é muita coisa
+
+98
+00:03:58.000 --> 00:04:00.000
+que está sendo mostrada na minha tela.
+
+99
+00:04:03.000 --> 00:04:06.000
+E é bom eu colocar em modo watch também.
+
+100
+00:04:10.000 --> 00:04:12.000
+Então, nós temos aqui...
+
+101
+00:04:12.000 --> 00:04:14.000
+Eu coloquei os dois consoles.log...
+
+102
+00:04:14.000 --> 00:04:17.000
+É, coloquei os dois consoles.log.
+
+103
+00:04:17.000 --> 00:04:20.000
+Então, a primeira coisa que eu tenho aqui
+
+104
+00:04:20.000 --> 00:04:23.000
+vai ser a minha listinha
+
+105
+00:04:23.000 --> 00:04:25.000
+de atributos.
+
+106
+00:04:26.000 --> 00:04:28.000
+Aqui eu estou usando o ObjectKeys,
+
+107
+00:04:28.000 --> 00:04:30.000
+mas deixa eu passar
+
+108
+00:04:30.000 --> 00:04:32.000
+dessa forma.
+
+109
+00:04:33.000 --> 00:04:35.000
+Que, na verdade, é igual a de cima.
+
+110
+00:04:35.000 --> 00:04:37.000
+Não, não precisa, porque é igual.
+
+111
+00:04:37.000 --> 00:04:39.000
+Então, na verdade, ele retorna
+
+112
+00:04:39.000 --> 00:04:41.000
+um objeto com todos os campos.
+
+113
+00:04:41.000 --> 00:04:43.000
+Então, com o ObjectKeys,
+
+114
+00:04:43.000 --> 00:04:45.000
+eu pego apenas as keys
+
+115
+00:04:45.000 --> 00:04:47.000
+para poder fazer o primeiro teste,
+
+116
+00:04:47.000 --> 00:04:49.000
+que é quais são os campos que estão presentes.
+
+117
+00:04:49.000 --> 00:04:51.000
+Isso aqui é muito importante.
+
+118
+00:04:51.000 --> 00:04:53.000
+Aí a gente já conversou.
+
+119
+00:04:53.000 --> 00:04:55.000
+Aí eu pego cada campo,
+
+120
+00:04:55.000 --> 00:04:57.000
+que ele tem ali o seu devido mapeamento.
+
+121
+00:04:57.000 --> 00:04:59.000
+Deixa eu voltar o console.log.
+
+122
+00:04:59.000 --> 00:05:01.000
+Cada campo ele vai ter
+
+123
+00:05:01.000 --> 00:05:03.000
+o tipo, se é chave primária ou se não é,
+
+124
+00:05:03.000 --> 00:05:05.000
+qual que é o nome dele,
+
+125
+00:05:05.000 --> 00:05:07.000
+porque uma coisa é o nome
+
+126
+00:05:07.000 --> 00:05:09.000
+da variável, mas eu posso chegar
+
+127
+00:05:09.000 --> 00:05:11.000
+aqui e falar que o nome dele,
+
+128
+00:05:11.000 --> 00:05:13.000
+se eu não me engano,
+
+129
+00:05:13.000 --> 00:05:15.000
+a informação é o field.
+
+130
+00:05:15.000 --> 00:05:17.000
+Posso falar que lá no banco
+
+131
+00:05:17.000 --> 00:05:19.000
+de dados ele vai chamar xpto.
+
+132
+00:05:21.000 --> 00:05:23.000
+Às vezes, por alguma conveniência,
+
+133
+00:05:23.000 --> 00:05:25.000
+a gente quer fazer uma mudança desse nome.
+
+134
+00:05:25.000 --> 00:05:27.000
+Então, a gente vai pegando aqui o mapeamento,
+
+135
+00:05:27.000 --> 00:05:29.000
+eu quero ver qual é o field,
+
+136
+00:05:29.000 --> 00:05:31.000
+o field name,
+
+137
+00:05:31.000 --> 00:05:33.000
+qual é a chave primária,
+
+138
+00:05:33.000 --> 00:05:35.000
+ou melhor, se ele é chave primária
+
+139
+00:05:35.000 --> 00:05:37.000
+ou se não é, nesse caso, ele tem que ser,
+
+140
+00:05:37.000 --> 00:05:39.000
+e qual é o tipo dele.
+
+141
+00:05:39.000 --> 00:05:41.000
+Para o caso do nome, a gente passa lá o datatype
+
+142
+00:05:41.000 --> 00:05:43.000
+string 255,
+
+143
+00:05:43.000 --> 00:05:45.000
+para a descrição,
+
+144
+00:05:45.000 --> 00:05:47.000
+para a data de criação. Então, isso aqui garante,
+
+145
+00:05:47.000 --> 00:05:49.000
+principalmente no null,
+
+146
+00:05:49.000 --> 00:05:51.000
+não é null e tudo mais. Então, é um teste
+
+147
+00:05:51.000 --> 00:05:53.000
+simples, mas que garante
+
+148
+00:05:53.000 --> 00:05:55.000
+comportamento, vai fazer você voltar
+
+149
+00:05:55.000 --> 00:05:57.000
+aqui se for acrescentado
+
+150
+00:05:57.000 --> 00:05:59.000
+outros campos ou qualquer outra
+
+151
+00:05:59.000 --> 00:06:01.000
+informação que for mudada lá,
+
+152
+00:06:01.000 --> 00:06:03.000
+o teste aqui vai acabar pegando.
+
+153
+00:06:03.000 --> 00:06:05.000
+Sempre cria testes para poder fazer
+
+154
+00:06:05.000 --> 00:06:07.000
+essa selada. E a gente cria, pelo menos,
+
+155
+00:06:07.000 --> 00:06:09.000
+um teste de criação.
+
+156
+00:06:09.000 --> 00:06:11.000
+Então, a gente tem o arrange aqui,
+
+157
+00:06:11.000 --> 00:06:13.000
+a gente poderia colocar,
+
+158
+00:06:13.000 --> 00:06:15.000
+não fiz a separação, tem
+
+159
+00:06:15.000 --> 00:06:17.000
+o arrange,
+
+160
+00:06:17.000 --> 00:06:19.000
+o act,
+
+161
+00:06:19.000 --> 00:06:21.000
+e
+
+162
+00:06:21.000 --> 00:06:23.000
+o assert.
+
+163
+00:06:27.000 --> 00:06:29.000
+Então, eu vou criar esse módulo e depois a gente vê ali.
+
+164
+00:06:29.000 --> 00:06:31.000
+Eu poderia até usar o find
+
+165
+00:06:31.000 --> 00:06:33.000
+se eu quisesse aqui também,
+
+166
+00:06:33.000 --> 00:06:35.000
+para poder agregar, a gente tem
+
+167
+00:06:35.000 --> 00:06:37.000
+o category find
+
+168
+00:06:37.000 --> 00:06:39.000
+by primary key.
+
+169
+00:06:39.000 --> 00:06:41.000
+Eu passo ali e consulto.
+
+170
+00:06:41.000 --> 00:06:43.000
+É uma outra
+
+171
+00:06:43.000 --> 00:06:45.000
+forma importante de fazer os
+
+172
+00:06:45.000 --> 00:06:47.000
+testes, porque a gente não pode confiar necessariamente
+
+173
+00:06:47.000 --> 00:06:49.000
+que está ok.
+
+174
+00:06:51.000 --> 00:06:53.000
+Às vezes a gente
+
+175
+00:06:53.000 --> 00:06:55.000
+manda lá para o banco de dados, só sendo salvo
+
+176
+00:06:55.000 --> 00:06:57.000
+com outro formato, que a gente
+
+177
+00:06:57.000 --> 00:06:59.000
+não espera. Mas isso aqui já está
+
+178
+00:06:59.000 --> 00:07:01.000
+de bom tamanho, porque depois a gente
+
+179
+00:07:01.000 --> 00:07:03.000
+vai ter o nosso repositório, a gente vai ter mais
+
+180
+00:07:03.000 --> 00:07:05.000
+testes. Então, cada
+
+181
+00:07:05.000 --> 00:07:07.000
+uma das entidades, a gente vai acabar fazendo
+
+182
+00:07:07.000 --> 00:07:09.000
+esse comportamento aqui,
+
+183
+00:07:09.000 --> 00:07:11.000
+para poder fazer
+
+184
+00:07:11.000 --> 00:07:13.000
+o mapeamento.
+
+185
+00:07:13.000 --> 00:07:15.000
+Então, pessoal, vamos continuar a nossa saga.
+
+186
+00:07:15.000 --> 00:07:17.000
+É isso aí, e até a próxima.
+

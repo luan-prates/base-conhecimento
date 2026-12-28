@@ -1,0 +1,202 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.400
+Salve das belezas! Continuamos a falar aqui do nosso CodeFlix, nosso gemido do catálogo.
+
+2
+00:00:05.400 --> 00:00:11.200
+Agora depois da gente consolidar objetos de valores ali para as imagens, fica mais fácil
+
+3
+00:00:11.200 --> 00:00:17.520
+para poder trabalhar com o vídeo. Então, bora aqui para o VS Code, que nós vamos usar
+
+4
+00:00:17.520 --> 00:00:27.840
+a mesma base do ImageMedia. E eu quero criar um tipo abstrato que vai contemplar o vídeo,
+
+5
+00:00:27.840 --> 00:00:35.200
+mas também, às vezes, a gente pode ter um podcast, somente áudio, na plataforma. Então,
+
+6
+00:00:35.200 --> 00:00:44.880
+eu quero contemplar, escrevendo certo, claro, como é que a gente poderia chamar de áudio,
+
+7
+00:00:44.880 --> 00:00:52.800
+vídeo, mídia, que contempla os dois. Então, aqui, áudio, vídeo, mídia, que é um áudio
+
+8
+00:00:52.800 --> 00:01:00.120
+visual, que a gente quer contemplar. Nós vamos precisar do nome e da localização,
+
+9
+00:01:00.120 --> 00:01:10.400
+porém, a localização, como nós já conversamos aqui, tem registrado no README. Cadê o README?
+
+10
+00:01:10.400 --> 00:01:20.200
+Nós vamos ter a localização que está ali, o arquivo original e o encoded. Então, aqui
+
+11
+00:01:20.200 --> 00:01:30.280
+eu vou chamar de raw location e eu quero acrescentar mais um, que é o encoded location,
+
+12
+00:01:30.280 --> 00:01:36.360
+que é o codificado. Então, aqui a gente vai ter o mp4, pegando o caso dos vídeos,
+
+13
+00:01:36.360 --> 00:01:43.680
+e aqui vai ser o mpeg-. O mpeg-, acho que a gente já falou em algumas partes aqui do
+
+14
+00:01:43.680 --> 00:01:51.800
+curso, a gente vai ter o .mpd, mas, na verdade, ele não vai apontar para um arquivo específico.
+
+15
+00:01:51.800 --> 00:02:02.560
+A gente vai ter dentro desse, junto com esse mpd, um monte de fragmentos. O mp4 é fragmentado
+
+16
+00:02:02.560 --> 00:02:16.520
+nesse formato aqui. E aí, eu posso ter centenas de mpds, a gente chama de segs, os segmentos,
+
+17
+00:02:16.520 --> 00:02:21.400
+e aí, quando o vídeo vai sendo carregado, os segmentos vão sendo baixados, os players
+
+18
+00:02:21.400 --> 00:02:30.120
+que já tem suporte ao mpeg-, já fazem todo esse trabalho. A gente aponta ali o mpd, vai
+
+19
+00:02:30.120 --> 00:02:35.360
+ter uma pasta onde vai estar essa centena de segs, ele vai baixando e tudo mais, e aí
+
+20
+00:02:35.360 --> 00:02:42.360
+nós podemos implementar uma DRM da vida, que é esse sistema anti-perotaria, que é
+
+21
+00:02:42.360 --> 00:02:50.880
+usado por Netflix, por Amazon, Disney+, enfim, Spotify. Então, tá aqui. Mas, uma outra
+
+22
+00:02:50.880 --> 00:02:59.080
+coisa que a gente vai criar aqui também, vai ser o status, porque, como eu vou codificar,
+
+23
+00:02:59.080 --> 00:03:03.480
+eu quero saber o que que tá acontecendo, em que estágio que ele tá. Então, aqui
+
+24
+00:03:03.480 --> 00:03:11.640
+em cima, eu vou exportar um audio, vídeo, mídia e status, e a gente vai trabalhar com
+
+25
+00:03:11.640 --> 00:03:17.760
+alguns status. Então, eu quero colocar, pendente, que vai ser o string pendente. Ele pode estar
+
+26
+00:03:17.760 --> 00:03:29.840
+processando completed, que eu acho que vai ficar melhor, e o failed. Então, quando eu
+
+27
+00:03:29.840 --> 00:03:34.280
+acabei de criar esse objeto de valor que, pela primeira vez, ele tá pendente, ele pode mudar
+
+28
+00:03:34.280 --> 00:03:41.800
+para o status de processado, depois ele vai estar completed ou failed. Então, esse status
+
+29
+00:03:41.800 --> 00:03:51.880
+aqui vai ser do tipo do nosso enum. E esse status, principalmente, que vai servir como
+
+30
+00:03:51.880 --> 00:04:00.040
+regra. Agora vai ficando mais claro pra gente, servindo como regra pra falar se o nosso conteúdo
+
+31
+00:04:00.040 --> 00:04:05.720
+está publicado ou não. A gente vai saber a partir disso aqui. Então, nós vamos olhar
+
+32
+00:04:05.720 --> 00:04:13.480
+os status, tanto do trailer, quanto do vídeo principal. Beleza. Então, agora a que muda
+
+33
+00:04:13.480 --> 00:04:31.480
+no construtor, que eu tenho a location, o encoded location e o status. Aí eu tenho essas duas
+
+34
+00:04:31.480 --> 00:04:40.280
+informações aqui também. Aqui eu já coloco o tipo do enum. O encoded location, eu não posso
+
+35
+00:04:40.280 --> 00:04:45.520
+esquecer disso, porque quando eu estou criando esse objeto de valor, não tem o encoded location,
+
+36
+00:04:45.520 --> 00:04:57.080
+então ele pode ser nu. Ele não vai ser obrigatório. Então, vamos hidratar as nossas propriedades
+
+37
+00:04:57.080 --> 00:05:06.680
+aqui. Caso eu não tenha aqui o encoded location, posso usar o NuCode. E tem o status. E o
+
+38
+00:05:06.680 --> 00:05:11.400
+construtor vai servir para que a gente possa pegar lá do banco de dados e hidratar. Nós vamos ter
+
+39
+00:05:11.400 --> 00:05:20.520
+outros métodos para poder facilitar o manuseio aqui das informações. Aqui o que ele tem?
+
+40
+00:05:20.520 --> 00:05:41.000
+A URL, na verdade, vai ser o raw location, vai ser uma informação que ela vai estar aqui para
+
+41
+00:05:41.000 --> 00:05:47.480
+poder registrar no nosso microserviço, mas vai ser uma informação que nos microserviços 2 que
+
+42
+00:05:47.480 --> 00:05:53.520
+ela vai acabar sendo utilizada. Então, o endereço, na verdade, que eu quero pegar aqui é o arquivo
+
+43
+00:05:53.520 --> 00:06:11.040
+original. Eu poderia, talvez, até colocar a URL. Beleza. Agora, vamos colocar aqui o 2JSON, que vai
+
+44
+00:06:11.040 --> 00:06:24.000
+facilitar lá para o nosso agregado. Então, isso aqui já dá o esqueleto, vai ficar bem simples para
+
+45
+00:06:24.000 --> 00:06:31.560
+poder fazer lá o trailer. E o vídeo, então, é a estrutura do ImageMedia, mais esse controle do status
+
+46
+00:06:31.560 --> 00:06:44.280
+aqui com o encoded location. Objeto de valor bem simples, na verdade, mas ele não vai ter o controle de
+
+47
+00:06:44.280 --> 00:06:50.800
+como fazer essa transição para o status, mas ele já vai deixar aqui prontinho para poder forçar com que todo
+
+48
+00:06:50.800 --> 00:06:58.520
+objeto de valor já tenha o seu status e ele decide ali como ele vai fazer a transição entre esses
+
+49
+00:06:58.520 --> 00:07:03.760
+dois estágios aqui. Então, pessoal, vamos seguir na nossa saga. Na próxima aula nós vamos criar os dois
+
+50
+00:07:03.760 --> 00:07:07.360
+objetos de valores. É isso aí e até a próxima.
+

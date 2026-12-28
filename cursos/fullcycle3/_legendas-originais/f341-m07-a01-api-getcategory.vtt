@@ -1,0 +1,494 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:08.000
+Muito bem pessoal, sejam bem-vindos ao nosso módulo 6, eu acredito que é esse, que é o nosso módulo, a gente vai continuar falando sobre
+
+2
+00:00:08.000 --> 00:00:16.000
+Django API, implementando aqui as nossas APIs do nosso domínio de categoria. Então no último módulo a gente terminou implementando o list,
+
+3
+00:00:16.000 --> 00:00:24.000
+a listagem das categorias, a gente também escreveu testes para ele, inclusive uma coisa que eu mudei, se você olhou lá a branch do repositório
+
+4
+00:00:24.000 --> 00:00:30.000
+do nosso domínio, você vai perceber que está um pouquinho diferente de como a gente terminou o último módulo. A única coisa que eu fiz aqui
+
+5
+00:00:30.000 --> 00:00:39.000
+foi mudar os testes para utilizar o PyTest e a versão do PyTest normal, ou seja, eu não estou mais herdando de TestCase, que geralmente
+
+6
+00:00:39.000 --> 00:00:47.000
+TestCase é para quando você vai utilizar os testes mais no estilo UnitTest, então eu não preciso herdar de TestCase, e eu transformei
+
+7
+00:00:47.000 --> 00:00:54.000
+o nosso CategoryMovie, o nosso CategoryDocumentary, o nosso repositório em Fixtures. Lembra que a gente só, opa, eu scrolei demais aqui,
+
+8
+00:00:54.000 --> 00:01:01.000
+a gente basicamente tem essas Fixtures definidas e no nosso teste a gente pode, por exemplo aqui, colocar elas, que é como se a gente estivesse
+
+9
+00:01:01.000 --> 00:01:07.000
+utilizando essas Fixtures no nosso método. Então foi só isso que eu mudei, tá bom, não se assusta, tá tudo muito tranquilo, é porque assim eu acho
+
+10
+00:01:07.000 --> 00:01:16.000
+que vai ficar mais organizado, e depois de toda essa introdução aqui, a gente vai finalmente começar a escrever a nossa API de GetCategory,
+
+11
+00:01:16.000 --> 00:01:25.000
+que é a ação de Retrieve, ou de buscar, ou visualizar uma categoria, como você quiser chamar. Então vamos, como sempre, começar escrevendo uns
+
+12
+00:01:25.000 --> 00:01:32.000
+testes aqui, tá bom, como sempre, não é mais como várias vezes, é uma boa prática a gente ter esse desenvolvimento orientado a testes, né,
+
+13
+00:01:32.000 --> 00:01:42.000
+e a gente vai ter aqui algo como TestGetCategory, algo assim, ou vamos chamar de TestRetrieveAPI, talvez, e o que a gente vai fazer?
+
+14
+00:01:42.000 --> 00:01:53.000
+A gente vai ter alguns métodos aqui, então um deles vai ser TestReturnCategory, o nxs, tá bom, então com certeza a gente vai ter essa opção de
+
+15
+00:01:53.000 --> 00:02:01.000
+retornar a categoria, e vamos implementar ele já já, e a gente sabe também que quando a gente está fazendo um Get, a gente normalmente em APIs REST
+
+16
+00:02:01.000 --> 00:02:08.000
+principalmente, que seguem esse padrão de arquitetura RESTful, a gente vai ter um Get em um recurso, no nosso caso nosso recurso é uma
+
+17
+00:02:08.000 --> 00:02:16.000
+propriedade que pode não ter sido encontrado, né, então a gente vai ter lá o Get, categoria, barra o ID da categoria, se ele não for encontrado,
+
+18
+00:02:16.000 --> 00:02:24.000
+inclusive o Copilot até já percebeu aqui, né, que olha, TestReturn404, né, que é o NotFound, quando não existe, quando a categoria não existe,
+
+19
+00:02:24.000 --> 00:02:31.000
+se quiser, mas enfim, aqui você pode nomear como você achar melhor. Então vamos seguir aqui uma estrutura parecida com o que a gente fez no nosso
+
+20
+00:02:31.000 --> 00:02:39.000
+teste de digitagem, só que aqui a gente vai precisar só de uma categoria, vamos colocar as duas, vou copiar todos esses fixtures aqui, tá bom, então vamos lá,
+
+21
+00:02:39.000 --> 00:02:49.000
+deixa eu botar aqui a dentação, colei, vamos só corrigir nossa formatação, beleza, colocar a tipagem aqui do teste, não precisa colocar em todos,
+
+22
+00:02:49.000 --> 00:02:55.000
+mas acho que eu gosto, e vamos lá, então aqui o que a gente está fazendo, eu estou com uma categoria Move, uma categoria Documentary,
+
+23
+00:02:55.000 --> 00:03:03.000
+uma categoria Repository, mas eu preciso fazer o que, eu preciso utilizá-las no meu teste, então eu tenho que tirar elas dessa classe aqui, tá bom,
+
+24
+00:03:03.000 --> 00:03:10.000
+então vou colocar essas fixtures, eu não sei a tradução de fixtures, inclusive, depois se alguém souber e quiser me falar, vou até pesquisar,
+
+25
+00:03:10.000 --> 00:03:20.000
+essas fixtures aqui em cima, né, para eu poder utilizá-las em mais testes, não só no teste da minha classe de categoria API, inclusive até essa parte que eu vou copiar,
+
+26
+00:03:20.000 --> 00:03:30.000
+tá bom, só porque é uma estrutura parecida, claro que não vai ser a mesma, porque o que eu estou fazendo, primeiro eu estou criando duas categorias no meu repositório,
+
+27
+00:03:30.000 --> 00:03:35.000
+eu poderia criar só uma, mas eu acho que vai ser interessante o Get mostrar que eu estou realmente pegando uma categoria específica,
+
+28
+00:03:35.000 --> 00:03:43.000
+e não só pegando uma categoria que existe aqui, tá bom, eu vou ter minha response, api.get, agora minha URL vai ser um pouco diferente,
+
+29
+00:03:43.000 --> 00:03:55.000
+vai ser api.categories.id, beleza, então eu tenho que fazer isso aqui, e eu vou utilizar, você poderia usar o .format que foi o que ele sugeriu,
+
+30
+00:03:55.000 --> 00:04:02.000
+ou você pode usar o fstrings, que é o jeito de fazer interpolação de strings no Python, tá bom, e o que eu fiz errado aqui,
+
+31
+00:04:02.000 --> 00:04:09.000
+ah tá, só porque o categoria id não está definido, então o save não retorna nada, né, então o que a gente pode fazer aqui,
+
+32
+00:04:09.000 --> 00:04:16.000
+eu preciso pegar a categoria, vamos fingir que eu estou pegando o id da minha categoria documentário, né, então ela foi salva no meu repositório,
+
+33
+00:04:16.000 --> 00:04:23.000
+a inicialização, o setup do meu teste diz isso, que essa categoria foi salva, então agora eu vou aqui trocar, vou fazer o seguinte,
+
+34
+00:04:23.000 --> 00:04:35.000
+categoria id igual, eu nem preciso disso, posso fazer aqui direto, categoria.id, beleza, então eu estou pegando o id dessa categoria documentary,
+
+35
+00:04:35.000 --> 00:04:46.000
+e eu estou passando na minha url, beleza, então no final de contas ele faz um .ipi, .categories, .uuid qualquer, tá bom, e aí eu faço essa requisição,
+
+36
+00:04:46.000 --> 00:04:53.000
+e aí qual que é o expected data que a gente vai ter ali, né, a gente vai ter que ver aqui, deixa eu lembrar qual que era o contrato que a gente tinha,
+
+37
+00:04:53.000 --> 00:05:01.000
+eu acho que é só, acho que é só simplesmente isso aqui mesmo, deixa eu confirmar rapidinho, já sei, vou olhar aqui nosso use case,
+
+38
+00:05:02.000 --> 00:05:09.000
+use case, ele só retornava a resposta, né, beleza, então ele retorna isso aqui, show de bola, só queria verificar uma coisinha então,
+
+39
+00:05:09.000 --> 00:05:20.000
+então na verdade nosso expected data vai ser algo assim, né, só um, opa, deixa eu colocar a categoria documentary aqui, ajeitar a indentação,
+
+40
+00:05:20.000 --> 00:05:28.000
+então ao invés de uma lista, eu estou falando que o meu expected data vai ser só esse objeto aqui, onde o id vai ser o categoria documentary.id,
+
+41
+00:05:28.000 --> 00:05:35.000
+aí lembra de colocar o str aqui, né, porque senão isso aqui vai vir como um uuid, tá bom, então a gente quer que venha realmente como uma string,
+
+42
+00:05:35.000 --> 00:05:42.000
+aquele uuid convertido para string, name documentary, description documentary description, executive got rule, é claro que aqui se você quiser,
+
+43
+00:05:42.000 --> 00:05:49.000
+você pode colocar a categoria documentary.name ou algo assim, mas eu gosto de deixar um pouco mais explícito, aí tem pros e contras,
+
+44
+00:05:49.000 --> 00:05:54.000
+um, o teste fica um pouco mais explícito aqui, outro significa que se eu mudar minha fixture eu vou ter que atualizar o meu teste,
+
+45
+00:05:54.000 --> 00:06:02.000
+mas eu acho que é justo, se você mudar esse tipo de coisa nessa fixture, que é chamada categoria documentary, realmente eu acho que o teste tem que ser atualizado,
+
+46
+00:06:02.000 --> 00:06:10.000
+o id não tem jeito, como o id é único e gerado aleatoriamente, eu tenho que utilizar a partir da variável, então acho que é isso que a gente tem aqui para o nosso,
+
+47
+00:06:10.000 --> 00:06:18.000
+opa, acho não, né, falta um assertion, claro, então eu vou fazer um assertion que o response status code é 200, tá bom, tranquilo,
+
+48
+00:06:18.000 --> 00:06:31.000
+acho que eu usei status .200 aqui também, show de bola, e claro que response.data igual a expected data, beleza, então que a minha data aqui é esse valor esperado,
+
+49
+00:06:31.000 --> 00:06:39.000
+ah, mas eu preciso colocar uma variável, não precisa gente, é só, mais uma vez, é uma decisão que você faz nos testes, tá bom, tenta sempre seguir um padrão,
+
+50
+00:06:39.000 --> 00:06:45.000
+eu às vezes eu gosto de separar, às vezes para debugar um pouco mais fácil, quando dá algum erro e tudo mais, e assim a gente implementou o nosso teste,
+
+51
+00:06:46.000 --> 00:06:53.000
+e se eu rodar isso, eu espero que ele fale, né, porque ele vai falar várias coisas, inclusive, deixa eu ver, eu nem sei o que ele vai dar aqui,
+
+52
+00:06:53.000 --> 00:06:59.000
+ah tá, deu fixture self not found, então na verdade deu um erro do meu próprio teste, vamos ver o que eu fiz aqui de errado,
+
+53
+00:06:59.000 --> 00:07:08.000
+ah, acho que eu já sei, aqui, tá bom, a minha fixture não pode mais ter o self, né, porque o self era quando ela estava declarada dentro de uma classe,
+
+54
+00:07:08.000 --> 00:07:17.000
+então vamos rodar de novo o nosso teste aqui, e deu um erro diferente, faltou o DjangoDB, tranquilo, tudo isso faz parte do desenvolvimento orientado a teste,
+
+55
+00:07:17.000 --> 00:07:24.000
+tá galera, a gente vai vendo um erro e vai corrigindo, não tem sempre que ser um erro só no seu código, às vezes é um erro que você esqueceu de importar alguma coisa,
+
+56
+00:07:24.000 --> 00:07:34.000
+esqueceu de marcar alguma coisa, nesse caso aqui como o DjangoDB, tá bom, rodei, show de bola, olha só, ele deu um 404, quando eu esperava um 200,
+
+57
+00:07:34.000 --> 00:07:42.000
+porque realmente, cara, não existe nem essa rota, na verdade, ele nem sabe o que é esse cara aqui, então vamos fazer o seguinte, vamos ver aqui,
+
+58
+00:07:42.000 --> 00:07:53.000
+na nossa view, né, cadê nossas views, show de bola, tem aqui o categoria view set, e eu já falei, né, que tem alguns métodos que esses view set nos dão por padrão,
+
+59
+00:07:53.000 --> 00:08:03.000
+e o método que ele roteia, né, digamos assim, faz o mapeamento da URL para o método, é o retrieve, tá bom, então você vai botar aqui self, request,
+
+60
+00:08:03.000 --> 00:08:11.000
+e tem uma diferença nesse retrieve, que é que ele vai ter um pk, tá bom, vou colocar aqui igual a none, que é o padrão da assinatura desse método, beleza,
+
+61
+00:08:11.000 --> 00:08:21.000
+porque, e da onde vem esse pk? Vem justamente de quando a nossa framework está fazendo o roteamento, ela vai interpretar esse valor aqui como a primary key que você está tentando buscar,
+
+62
+00:08:21.000 --> 00:08:29.000
+então como a gente está fazendo uma view, ou melhor, uma API que tem o padrão res, é bem tranquilo, então a gente nem precisa ficar se preocupando com isso,
+
+63
+00:08:29.000 --> 00:08:37.000
+não precisa, pra quem já fez em Django, não precisa declarar explicitamente uma dizendo que vai ter um int, que se chama pk, ou coisa assim, na sua rota, beleza,
+
+64
+00:08:37.000 --> 00:08:46.000
+então é só uma facilidade aqui que a view set dá pra gente, vamos lá, então esse pk vai vir com aquele valor lá, 1, 2, 3, 1, 2, 3, que eu coloquei no teste de exemplo,
+
+65
+00:08:46.000 --> 00:08:55.000
+então aqui a gente vai fazer algo parecido com o que a gente fez no list, só que a diferença é que o list não tinha nada pra ser serializado, ou parciado, digamos assim,
+
+66
+00:08:55.000 --> 00:09:04.000
+da requisição, era uma requisição vazia, e ele só retorna uma resposta com valores, então o nosso list category request é vazio, nesse nosso caso aqui,
+
+67
+00:09:04.000 --> 00:09:13.000
+eu vou querer sim fazer algum tipo de validação, porque eu quero garantir que o primary key que está sendo passado é realmente um uuid,
+
+68
+00:09:13.000 --> 00:09:23.000
+e pra isso a gente vai fazer o seguinte, a gente vai simplesmente, por enquanto, verificar o try, vou chamar aqui de category pk, algo assim,
+
+69
+00:09:23.000 --> 00:09:35.000
+igual a uuid, e eu vou passar o meu pk aqui pra ele, beleza, e vamos importar o uuid, e se eu lembro bem, quando você tenta converter um uuid pra um valor,
+
+70
+00:09:35.000 --> 00:09:45.000
+ou melhor, um valor que não é um uuid para o uuid, ele dá um velho erro, tá bom, então a gente tá só fazendo aqui, que olha, caso o uuid seja inválido,
+
+71
+00:09:45.000 --> 00:09:54.000
+eu vou retornar um bad request, só isso, beleza, por enquanto vamos só deixar isso aqui, e ele não tá importando, tá em status, engraçado, não sei o que eu usei aqui,
+
+72
+00:09:54.000 --> 00:10:06.000
+ah tá, eu só preciso importar, não sei porque meu import não tá funcionando direito aqui, mas eu vou só adicionar aqui, http 400, beleza, então vamos voltar lá pra baixo,
+
+73
+00:10:06.000 --> 00:10:15.000
+adicionei, então essa é a minha primeira validação, tá bom, só que do meu uuid, e na verdade, acabei de perceber que eu não escrevi o teste pra ela,
+
+74
+00:10:15.000 --> 00:10:29.000
+eu escrevo o teste de quando dá tudo certo, mas antes desse, vamos fazer o seguinte, test when id is invalid, return 400, tá bom, inclusive eu acho que o copilot vai ajudar bastante a gente aqui,
+
+75
+00:10:29.000 --> 00:10:39.000
+vamos ver se ele vai ser esperto, pelo visto não, enfim, então eu vou criar aqui a url, categories 123123, porque isso não é um uuid válido, e aí eu vou só fazer aqui,
+
+76
+00:10:39.000 --> 00:10:53.000
+response.api.client.geturl e a search.response.status, ou status code, sempre confundo, status code, igual a 400 bad request, vamos ver se isso vai acontecer, vamos rodar,
+
+77
+00:10:53.000 --> 00:11:03.000
+olha só, já passou esse nosso primeiro teste, beleza, então nosso primeiro teste aqui foi de verificar que o uuid é realmente válido, beleza, então a gente continua aqui agora fazendo o que?
+
+78
+00:11:03.000 --> 00:11:17.000
+Eu vou criar o meu use case, que vai ser um get category, eu vou passar o repositório, isso aqui é muito parecido, beleza, django-rm-category-repository, vamos importar o nosso get-category-use-case, show de bola,
+
+79
+00:11:17.000 --> 00:11:26.000
+e agora eu vou fazer o que? um execute, só que aqui esse cara tem sim uma requisição, que é o meu get-category-request, e aqui é uma coisa, acho que eu já tinha comentado disso,
+
+80
+00:11:26.000 --> 00:11:38.000
+que às vezes a gente utiliza, inclusive o livro do CleanArchitecture, ele fala de input e output para quando ele fala do use case, talvez justamente para não confundir o request HTTP com o request do nosso use case,
+
+81
+00:11:38.000 --> 00:11:47.000
+mas enfim, acho que é um detalhe, acho que o que importa é você sempre lembrar que é uma entrada, uma saída, uma requisição, uma resposta, não interessa se você está falando da sua view,
+
+82
+00:11:47.000 --> 00:11:59.000
+que é a camada mais próxima da camada HTTP ou web, ou de um use case, então aqui pode, se você quiser trocar depois isso para input, sem problema nenhum, eu vou continuar chamando aqui de request e deixa eu importar,
+
+83
+00:11:59.000 --> 00:12:12.000
+e se você lembra bem, o nosso get-category-request precisava desse id, que é o que eu estou passando aqui, beleza, olha só, lembrando que eu converti ele sim para um uuid, que é o que essa tipagem recebe,
+
+84
+00:12:12.000 --> 00:12:23.000
+percebe a diferença entre aquelas camadas do CleanArch, nem sei se estou com o olho aberto aqui, então para o meu use case, quando ele recebe uma entrada, ela já tem que estar convertida no tipo que ele entende,
+
+85
+00:12:23.000 --> 00:12:36.000
+só que esse uuid não é entendido pela interface de web, então a gente tem alguém entre essas duas camadas que está fazendo essa conversão, está convertendo esse valor de um dado web,
+
+86
+00:12:36.000 --> 00:12:48.000
+digamos assim, que vem no nosso caso, a gente vai trabalhar com o JSON, que é um formato textual, e convertendo ele para um uuid, e você vai perceber que no fim das contas, quando a gente aplica esse formato de CleanArchitecture,
+
+87
+00:12:48.000 --> 00:12:57.000
+nossas views vão quase sempre ser a mesma coisa, vai ter uma entrada, opa, estou aqui no use case, quero voltar para view, vai ter uma entrada, no nosso caso a entrada é muito simples, é apenas o valor que vem da URL,
+
+88
+00:12:57.000 --> 00:13:07.000
+vai ter um processamento e vai ter uma saída, e sempre essa entrada e essa saída são o que estão fazendo o mapeamento da camada mais externa para a camada mais interna e vice-versa,
+
+89
+00:13:07.000 --> 00:13:17.000
+então a gente faz essa conversão, chama o nosso use case, e agora a gente retorna o que a gente quer, que é justamente o nosso dado em JSON daquela categoria,
+
+90
+00:13:17.000 --> 00:13:28.000
+e para fazer isso a gente pode simplesmente fazer algo assim, categoria, na verdade eu tenho que salvar minha resposta aqui, vou até botar aqui o result do use case, só para não chamar de resposta aqui também,
+
+91
+00:13:28.000 --> 00:13:36.000
+categoria, posso chamar de output, por exemplo, igual a, e olha só o que eu vou fazer, dei o tab aqui porque eu acho que ele já vai me ajudar bastante,
+
+92
+00:13:36.000 --> 00:13:46.000
+eu estou basicamente pegando aqui, na verdade eu vou chamar isso aqui de categoria output, deixa eu ver qual que é, não, está bom assim, o resultado do meu use case, lembra, o que é esse resultado do use case,
+
+93
+00:13:46.000 --> 00:13:55.000
+vamos olhar aqui, o getCategoryResponse, ele está nesse formato, e o que eu tenho que fazer agora nessa camada, eu tenho que pegar esse objeto mais interno, digamos assim,
+
+94
+00:13:55.000 --> 00:14:07.000
+que é a resposta do meu use case, e converter esse objeto para um objeto web, que a web entende, a camada mais de fora, então como eu faço essa conversão, eu vou pegar a resposta do meu use case,
+
+95
+00:14:07.000 --> 00:14:18.000
+e vou mapeando aqui, olha, eu quero um id, que tem que ser como string, e os outros, felizmente aqui a gente já tem tipos que o JSON consegue entender, então a gente vai ter uma string como nome,
+
+96
+00:14:18.000 --> 00:14:28.000
+um description como description, e um booleano também que a nossa framework consegue lidar direitinho, então assim eu fiz esse meu mapeamento, e agora por fim eu vou dar um response,
+
+97
+00:14:28.000 --> 00:14:37.000
+tá bom, e deixa eu só confirmar que eu estou usando o mesmo response aqui do outro lugar, e que é do REST framework, perfeito, porque também tem a response do Django, não é a que a gente quer,
+
+98
+00:14:38.000 --> 00:14:48.000
+e a gente pode colocar aqui status igual a HTTP 200, que tudo deu certo, e a diferença aqui é que eu vou ter o data igual categoria output, e olha só, é parecido com o que a gente fez aqui,
+
+99
+00:14:48.000 --> 00:14:59.000
+a gente só fez esse mapeamento, só que aqui era uma listagem, e aqui a gente está fazendo um mapeamento com um elemento só, enfim, vamos tentar rodar o nosso teste agora,
+
+100
+00:15:00.000 --> 00:15:11.000
+então rodei, funcionou de primeira, eu estou até receoso, vamos mudar uma coisinha aqui, vamos botar documentar, só para ver se vai dar erro mesmo, beleza, olha só, legal, ele viu aqui,
+
+101
+00:15:11.000 --> 00:15:20.000
+não sei se você está conseguindo ver, name documentary é diferente de name documentar, então realmente nosso teste está funcionando como esperado, está falhando como esperado,
+
+102
+00:15:20.000 --> 00:15:32.000
+então a gente tem mais um teste feito, e faltou uma coisinha aqui, faltou a gente implementar que quando essa categoria não existe, eu retorno um 404, e isso é diferente do que a gente fez aqui em cima,
+
+103
+00:15:32.000 --> 00:15:43.000
+beleza, aqui era um bad request, 400, e aqui é um not found, 404, como a gente vai fazer isso? Muito, muito simples, eu vou pegar essa URL, eu vou copiar praticamente tudo aqui,
+
+104
+00:15:43.000 --> 00:15:57.000
+deixa eu copiar esse cara, beleza, só que aqui ao invés de usar o meu fixture, eu posso simplesmente passar um uuid.uuid4, ou seja, eu só estou gerando um uuid aleatório,
+
+105
+00:15:57.000 --> 00:16:12.000
+mas vai ser um uuid válido, beleza, e eu estou chamando aqui, vou dar um get, e o expected data não é nada, e na verdade aqui o meu expected status code é um http 404 not found,
+
+106
+00:16:12.000 --> 00:16:19.000
+então esse aqui é só um jeito de você fazer, tipo assim, olha, gera um uuid aleatório, ou seja, nunca vai bater, e ainda assim no nosso caso, mesmo que eu passasse um uuid específico,
+
+107
+00:16:19.000 --> 00:16:30.000
+como eu não estou criando nada no repositório para esse teste, realmente não existiria nada no nosso banco, e se eu rodar esse teste, ele vai falhar, olha só, por quê?
+
+108
+00:16:30.000 --> 00:16:39.000
+Olha que interessante, se você olhar aqui no nosso stack trace, você vai ver que ele deu um erro lá na nossa camada de aplicação, dando um race category not found,
+
+109
+00:16:39.000 --> 00:16:50.000
+então mais uma vez, vocês já devem estar de saco cheio já de tanto que eu mostro esse diagrama aqui para vocês, mais uma vez, o erro aconteceu aqui dentro, dentro da nossa camada de aplicação,
+
+110
+00:16:50.000 --> 00:16:57.000
+agora a gente está aqui na camada que ele chama de interface adapters, que é essa camadinha verde aqui, que é meio que esses controllers que eu falei,
+
+111
+00:16:57.000 --> 00:17:07.000
+quem gerencia ali a view, que vai chamar o use case e traduzir esse use case para fora, então significa que eu tenho que traduzir esse erro que deu lá dentro da minha aplicação,
+
+112
+00:17:07.000 --> 00:17:22.000
+eu preciso traduzir ele para a minha camada web, então esse execute agora, eu vou tratar um erro dele, que é o category not found, vamos importar aqui, vamos ver se ele está importando no lugar certo,
+
+113
+00:17:22.000 --> 00:17:31.000
+e mais uma vez, eu vou lembrar esse detalhe algumas vezes ao longo do curso, quando a gente estrutura bem o nosso app, a própria estrutura de pastas diz para a gente o que está acontecendo,
+
+114
+00:17:31.000 --> 00:17:40.000
+eu estou aqui tratando o category not found, e de onde esse category not found está vindo? Application.use case, então é uma exceção que está vindo da nossa camada de aplicação,
+
+115
+00:17:40.000 --> 00:17:49.000
+então pode parecer bobeira, às vezes, como a gente vai organizar o app, mas isso ajuda também, até quem não está entendendo muito como o seu app em si está estruturado,
+
+116
+00:17:49.000 --> 00:17:59.000
+se ele conhece um pouquinho de clean architecture, um pouquinho dessa abordagem um pouco mais estruturada de fazer o seu projeto, ele fica um pouco mais familiarizado ou fica familiarizado mais rápido,
+
+117
+00:17:59.000 --> 00:18:11.000
+então aqui a gente tem essa excepção, e eu vou simplesmente retornar uma resposta com o status igual, e não é bad request, é 404 not found, então olha só,
+
+118
+00:18:11.000 --> 00:18:21.000
+como algo tão simples, e vou ter que importar lá em cima também, porque os meus import aqui não estão funcionando direito, beleza, olha só, algo tão simples,
+
+119
+00:18:21.000 --> 00:18:29.000
+eu sei que está cheio de coisa aqui, a gente vai mais para frente ver como melhorar um pouco isso, mas o que importa é você entender que o que a Vue está fazendo é mais uma vez,
+
+120
+00:18:29.000 --> 00:18:42.000
+essa orquestração entre a web, a parte de fora, e o nosso use case, tá bom? E agora que eu escrevi esse cara, eu espero que o nosso teste esteja passando, show de bola, olha só, 404,
+
+121
+00:18:42.000 --> 00:18:52.000
+e vamos rodar todos os testes agora, vamos ver o que acontece, vamos lá, rodar todos os testes, eu acho que é aqui, 48 testes passando, vamos ver se ele realmente pegou o meu do Django aqui,
+
+122
+00:18:52.000 --> 00:19:02.000
+test category list e o category retrieve, que eu acho que foi como eu chamei, enfim, todos os nossos testes estão passando, a gente conseguiu implementar mais uma API,
+
+123
+00:19:02.000 --> 00:19:12.000
+fazendo essa abordagem mais orientada a test driven development, então desenvolvimento orientado a teste, e acho que agora a gente está pronto para continuar implementando outras APIs.
+

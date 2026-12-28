@@ -1,0 +1,310 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.000
+Olá! Seja muito bem-vindo a mais um módulo aqui do nosso curso e neste módulo nós iremos alterar a nossa API GraphQL
+
+2
+00:00:06.000 --> 00:00:11.000
+para agora expor uma nova query. Nós exporemos a query SearchCastMember.
+
+3
+00:00:11.000 --> 00:00:17.000
+Então, relacionado ao agregado de CastMember, de membro de elenco, nós teremos simplesmente essa única operação.
+
+4
+00:00:17.000 --> 00:00:23.000
+Nós teremos somente SearchCastMember porque nós não precisamos de mutações e não precisamos de queries adicionais.
+
+5
+00:00:23.000 --> 00:00:28.000
+Lá para categorias nós criamos algumas mutações, mas simplesmente para exemplificar.
+
+6
+00:00:28.000 --> 00:00:34.000
+E para gêneros nós também criamos uma query adicional para mostrar o conceito de data loaders.
+
+7
+00:00:34.000 --> 00:00:39.000
+Mas agora que nós já temos esses conceitos, basta nós focarmos naquilo que nós precisamos, certo?
+
+8
+00:00:39.000 --> 00:00:48.000
+Então, vamos lá! Nós iremos trabalhar aqui no nosso source do projeto e aqui no projeto de API nós iremos modificar o nosso esquema.
+
+9
+00:00:48.000 --> 00:00:55.000
+Nós iremos adicionar essa nova operação com os tipos relacionados ao esquema da nossa API GraphQL.
+
+10
+00:00:55.000 --> 00:01:01.000
+Então, vamos lá! Para isso nós precisamos adicionar aqui um novo diretório, que será o diretório para CastMembers.
+
+11
+00:01:01.000 --> 00:01:07.000
+E aqui nós teremos três arquivos, seguindo o mesmo padrão que nós já seguimos para as demais entidades, os demais agregados.
+
+12
+00:01:07.000 --> 00:01:13.000
+Nós teremos primeiro uma classe que representa o payload dos membros de elenco.
+
+13
+00:01:13.000 --> 00:01:17.000
+Então, nós teremos aqui CastMemberPayload, beleza?
+
+14
+00:01:17.000 --> 00:01:25.000
+Então, será uma classe. Nós teremos uma outra classe, que será a classe SearchCastMemberPayload,
+
+15
+00:01:25.000 --> 00:01:32.000
+que é como se fosse um wrapper, como se fosse um agregador onde nós teremos primeiras informações de paginação.
+
+16
+00:01:32.000 --> 00:01:37.000
+Então, nós teremos uma propriedade Items com todos esses CastMembersPayload.
+
+17
+00:01:37.000 --> 00:01:45.000
+Beleza? Nós teremos agora, por fim, uma última classe, que será a classe CastMemberQueries.
+
+18
+00:01:45.000 --> 00:01:51.000
+Aqui é onde nós vamos especificar as operações, no nosso caso, simplesmente a operação de SearchCastMember.
+
+19
+00:01:51.000 --> 00:01:57.000
+Vamos definir as propriedades do CastMemberPayload, que são as mesmas propriedades com as quais nós trabalhamos até aqui, tá?
+
+20
+00:01:57.000 --> 00:02:02.000
+Que é o id, o nome, o CastMemberType e a data de criação.
+
+21
+00:02:02.000 --> 00:02:08.000
+Estamos deixando aqui o set privado, não teria muita necessidade, mas nós podemos deixar privado,
+
+22
+00:02:08.000 --> 00:02:14.000
+e nós teremos um método estático aqui para transformar o CastMemberModelOutput, que o nosso use case retorna,
+
+23
+00:02:14.000 --> 00:02:17.000
+em uma instância de CastMemberPayload.
+
+24
+00:02:17.000 --> 00:02:24.000
+O SearchCastMemberPayload também é uma classe muito simples, onde basta nós estendermos de SearchPayload,
+
+25
+00:02:24.000 --> 00:02:28.000
+que é uma classe abstrata que recebe aqui um tipo genérico, tá?
+
+26
+00:02:28.000 --> 00:02:34.000
+Então, vamos se lembrar aqui, nós temos as informações de paginação, o CurrentPage, o PerPage e o Total,
+
+27
+00:02:34.000 --> 00:02:39.000
+e temos a propriedade Items, que é um ReadOnlyList de T-Payload,
+
+28
+00:02:39.000 --> 00:02:43.000
+que é o tipo que nós passamos aqui no nosso caso, CastMemberPayload.
+
+29
+00:02:43.000 --> 00:02:49.000
+Beleza, teremos métodos aqui também, teremos um método, na verdade, aqui dentro, e outro método aqui em CastMemberPayload,
+
+30
+00:02:49.000 --> 00:02:51.000
+mas faremos isso mais adiante.
+
+31
+00:02:51.000 --> 00:02:53.000
+E agora nós vamos definir a nossa operação.
+
+32
+00:02:53.000 --> 00:03:00.000
+Então, nós teremos aqui um método, que será o método GetCastMembersAsync.
+
+33
+00:03:00.000 --> 00:03:02.000
+Esse daqui vai ser o nosso método.
+
+34
+00:03:02.000 --> 00:03:06.000
+E o nome do método, como você já sabe, como eu já expliquei, é muito importante,
+
+35
+00:03:06.000 --> 00:03:13.000
+porque ele define a operação que o usuário vai chamar quando estiver interagindo com a nossa API GraphQL.
+
+36
+00:03:13.000 --> 00:03:17.000
+Aqui nesse caso, nós teremos o seguinte, nós teremos que essa operação,
+
+37
+00:03:17.000 --> 00:03:22.000
+as informações de CastMembers serão expostas a partir da query CastMembers, tá?
+
+38
+00:03:22.000 --> 00:03:29.000
+Então, nós sabemos aqui que o client que nós estamos utilizando, o Packaging, na verdade, que é o HotChocolate,
+
+39
+00:03:29.000 --> 00:03:35.000
+ele vai ignorar o Get, vai ignorar o Async e vai colocar aqui o C em minúsculo, tá?
+
+40
+00:03:35.000 --> 00:03:38.000
+Isso automaticamente, de acordo com as convenções.
+
+41
+00:03:38.000 --> 00:03:43.000
+Beleza, precisamos aqui agora informar quais são os parâmetros.
+
+42
+00:03:43.000 --> 00:03:47.000
+Primeiro, nós vamos precisar aqui de um service, tá?
+
+43
+00:03:47.000 --> 00:03:50.000
+Um service que vai ser o Mediator, beleza?
+
+44
+00:03:50.000 --> 00:03:55.000
+Quando nós colocamos essa anotação de service, essa informação não fica exposta.
+
+45
+00:03:55.000 --> 00:03:58.000
+Então, nós não teremos isso exposto lá no nosso esquema.
+
+46
+00:03:58.000 --> 00:04:01.000
+Isso aqui é simplesmente para que a gente consiga executar a nossa lógica.
+
+47
+00:04:01.000 --> 00:04:03.000
+Então, eu vou colocar aqui Mediator.
+
+48
+00:04:03.000 --> 00:04:05.000
+E agora sim, nós teremos os nossos parâmetros.
+
+49
+00:04:05.000 --> 00:04:08.000
+Nós teremos aqui, primeiramente, um page.
+
+50
+00:04:08.000 --> 00:04:12.000
+Então, qual é a página que o usuário deseja obter.
+
+51
+00:04:12.000 --> 00:04:14.000
+Nós teremos a quantidade de itens por página.
+
+52
+00:04:14.000 --> 00:04:18.000
+Teremos aqui o per page, com o valor default 10.
+
+53
+00:04:18.000 --> 00:04:25.000
+Nós teremos, em seguida, um search, que vai começar aqui com o valor default de vazio.
+
+54
+00:04:25.000 --> 00:04:28.000
+Teremos o sort, beleza?
+
+55
+00:04:29.000 --> 00:04:31.000
+Opa, deixa eu colocar aqui certo.
+
+56
+00:04:31.000 --> 00:04:32.000
+O sort.
+
+57
+00:04:32.000 --> 00:04:34.000
+Teremos a direção.
+
+58
+00:04:35.000 --> 00:04:39.000
+E, por fim, teremos o nosso cancellation token.
+
+59
+00:04:39.000 --> 00:04:41.000
+Então, vamos colocar aqui cancelation token.
+
+60
+00:04:41.000 --> 00:04:45.000
+E vamos importar o nosso search order.
+
+61
+00:04:45.000 --> 00:04:50.000
+Beleza, e aqui nós vamos ter um true, new, not implemented, exception.
+
+62
+00:04:50.000 --> 00:04:56.000
+Porque nós podemos implementar isso somente depois de nós já termos o nosso teste.
+
+63
+00:04:56.000 --> 00:04:59.000
+Mas a definição do esquema já está aqui.
+
+64
+00:04:59.000 --> 00:05:01.000
+É isso que nós precisamos.
+
+65
+00:05:01.000 --> 00:05:06.000
+Claro, nós precisamos também de adicionar aqui uma anotação.
+
+66
+00:05:06.000 --> 00:05:08.000
+Deixa eu verificar aqui qual anotação que é.
+
+67
+00:05:08.000 --> 00:05:15.000
+Essa anotação aqui, que diz que essa classe contém queries do GraphQL.
+
+68
+00:05:15.000 --> 00:05:19.000
+Que devem ser expostas através do nosso esquema.
+
+69
+00:05:19.000 --> 00:05:24.000
+Perfeito, agora nós iremos, para registrar isso, nós precisamos navegar até o nosso program.
+
+70
+00:05:24.000 --> 00:05:29.000
+E aqui nós vamos duplicar essa linha aqui, query, ou melhor dizendo, genry queries.
+
+71
+00:05:29.000 --> 00:05:34.000
+E vamos alterar para cast member queries.
+
+72
+00:05:34.000 --> 00:05:39.000
+Beleza, já temos aqui agora o nosso esquema definido.
+
+73
+00:05:39.000 --> 00:05:47.000
+Na próxima aula, nós iremos utilizar esse esquema para atualizar o esquema que está definido lá no nosso projeto de testes em end-to-end.
+
+74
+00:05:47.000 --> 00:05:55.000
+Para que o nosso projeto de testes em end-to-end funcione, é preciso que esse esquema esteja atualizado.
+
+75
+00:05:55.000 --> 00:05:57.000
+Porém, nós faremos isso na nossa próxima aula.
+
+76
+00:05:57.000 --> 00:05:59.000
+Eu espero que você esteja gostando.
+
+77
+00:05:59.000 --> 00:06:01.000
+Nós nos vemos lá.
+

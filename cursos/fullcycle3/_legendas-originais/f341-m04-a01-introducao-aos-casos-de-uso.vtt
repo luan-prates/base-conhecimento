@@ -1,0 +1,390 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.560
+E aí pessoal, sejam bem-vindos novamente ao nosso projeto prático de Python e agora
+
+2
+00:00:04.560 --> 00:00:09.000
+a gente está entrando no nosso módulo 3, onde a gente vai começar efetivamente a trabalhar
+
+3
+00:00:09.000 --> 00:00:11.480
+com os casos de uso da nossa aplicação.
+
+4
+00:00:11.480 --> 00:00:15.320
+E primeiro a gente vai pensar nos casos de uso do domínio de categoria, ou seja, da
+
+5
+00:00:15.320 --> 00:00:21.000
+nossa categoria, que foi a entidade que a gente implementou agora no módulo 2, tá bom?
+
+6
+00:00:21.000 --> 00:00:24.920
+Então aqui eu estou mais uma vez com aquele diagrama do livro do Clean Architecture do
+
+7
+00:00:25.920 --> 00:00:30.120
+e a gente vai perceber que a gente estava nesse círculo aqui de dentro, onde ele diz
+
+8
+00:00:30.120 --> 00:00:35.920
+que são as entidades e onde estão as Enterprise Business Rules, ou seja, as nossas regras
+
+9
+00:00:35.920 --> 00:00:40.480
+de negócio da nossa empresa, digamos assim, são regras de negócio críticas para a empresa
+
+10
+00:00:40.480 --> 00:00:42.000
+como um todo.
+
+11
+00:00:42.000 --> 00:00:46.200
+Então agora a gente está indo para um círculo de fora, que são os nossos casos de uso,
+
+12
+00:00:46.200 --> 00:00:49.680
+que é onde ele fala que estão nossas regras de negócio de aplicação, que são coisas
+
+13
+00:00:49.680 --> 00:00:53.800
+mais específicas que tem que acontecer, um fluxo de operações que tem que acontecer
+
+14
+00:00:53.800 --> 00:00:57.240
+para algo ou algum objetivo ser atingido.
+
+15
+00:00:57.240 --> 00:01:02.040
+Então geralmente a esse fluxo de operações a gente chama de casos de uso, e normalmente
+
+16
+00:01:02.040 --> 00:01:06.320
+esses casos de uso são iniciados por um ator ou um cliente.
+
+17
+00:01:06.320 --> 00:01:10.840
+É importante perceber que esse cliente nem sempre é uma pessoa usando o nosso sistema,
+
+18
+00:01:10.840 --> 00:01:11.840
+não necessariamente.
+
+19
+00:01:11.840 --> 00:01:16.840
+Pode ser, por exemplo, uma integração de dois sistemas separados e um sistema iniciador,
+
+20
+00:01:16.840 --> 00:01:22.200
+digamos assim, vai iniciar uma ação nesse segundo sistema, através de um caso de uso.
+
+21
+00:01:22.200 --> 00:01:26.720
+Mas é sempre a gente modelando ele como um ator que está interagindo com o nosso
+
+22
+00:01:26.720 --> 00:01:27.720
+sistema.
+
+23
+00:01:27.720 --> 00:01:30.600
+Por isso que a gente dá esse nome de use case, beleza?
+
+24
+00:01:30.600 --> 00:01:35.240
+Então dentro desses use cases aqui, ou melhor, dentro dessa camada de use cases, você vai
+
+25
+00:01:35.240 --> 00:01:40.000
+perceber que a gente sempre, mais uma vez, vai apontar para dentro, no sentido de dependência,
+
+26
+00:01:40.000 --> 00:01:45.920
+ou seja, os nossos casos de uso que vão depender das nossas entidades e de outras coisas que
+
+27
+00:01:45.920 --> 00:01:50.240
+a gente vai ver mais para frente, mas nunca o contrário, nunca uma entidade vai diretamente
+
+28
+00:01:50.240 --> 00:01:54.160
+chamar um caso de uso, por exemplo, quando a gente estiver seguindo aqui essa arquitetura
+
+29
+00:01:54.160 --> 00:01:56.480
+que é a arquitetura limpa, beleza?
+
+30
+00:01:56.480 --> 00:02:02.440
+E agora, falando dos nossos casos de uso especificamente da nossa aplicação, deixa eu mostrar aqui,
+
+31
+00:02:02.440 --> 00:02:06.720
+você vai perceber que a gente tem aqui as nossas quatro entidades principais, que são
+
+32
+00:02:06.720 --> 00:02:11.720
+os agregados, usando um pouco a linguagem de Domain Driven Design, e a gente já fez
+
+33
+00:02:11.720 --> 00:02:16.680
+a de categoria, e praticamente todas essas entidades aqui, elas vão ter esses casos
+
+34
+00:02:16.680 --> 00:02:22.560
+de uso, como a criação, a listagem, a deleção, o deletar, a busca, que é visualizar uma
+
+35
+00:02:22.560 --> 00:02:26.920
+entidade apenas, uma instância daquela entidade, e a atualização.
+
+36
+00:02:26.920 --> 00:02:31.000
+Então a gente vai começar primeiro fazendo a nossa categoria, o nosso domínio de categoria,
+
+37
+00:02:31.000 --> 00:02:35.720
+e implementando esses casos de uso, que no fim das contas fazem parte da nossa camada
+
+38
+00:02:35.720 --> 00:02:40.720
+de aplicação, e que posteriormente, ou seja, mais para frente, vão ser expostos aqui para
+
+39
+00:02:40.720 --> 00:02:46.120
+gente, no nosso curso especificamente, através de uma API REST, ou seja, através de métodos
+
+40
+00:02:46.120 --> 00:02:47.120
+HTTP.
+
+41
+00:02:47.120 --> 00:02:52.760
+Mas mais uma vez, isso aqui é um detalhe, isso aqui não interessa se é REST, não interessa
+
+42
+00:02:52.760 --> 00:02:57.240
+se é um evento Kafka, não interessa se é uma implementação na linha de comando,
+
+43
+00:02:57.240 --> 00:03:01.040
+o que interessa é que os nossos casos de uso na camada de aplicação vão ser expostos
+
+44
+00:03:01.040 --> 00:03:05.040
+de maneira que eles também não sabem quem está do lado de fora.
+
+45
+00:03:05.040 --> 00:03:09.360
+Lembrando, mais uma vez, voltando para o nosso use case, aquele REST que a gente viu estaria
+
+46
+00:03:09.360 --> 00:03:14.400
+aqui, ou nessa camada de controller, e na interface de web também, dependendo de como
+
+47
+00:03:14.400 --> 00:03:19.040
+você vai estruturar a sua aplicação, mas, com certeza, fora dos nossos casos de uso,
+
+48
+00:03:19.040 --> 00:03:23.640
+porque para ele não interessa, mais uma vez, se é a camada web ou a linha de comando.
+
+49
+00:03:23.640 --> 00:03:26.720
+E quando a gente estiver falando desses casos de uso, você vai perceber que todos eles
+
+50
+00:03:26.720 --> 00:03:31.840
+vão ser muito bem definidos como tendo um input, ou seja, quais são os argumentos que
+
+51
+00:03:31.840 --> 00:03:37.040
+normalmente um ator ou um cliente vão fornecer para o nosso caso de uso, e também um output,
+
+52
+00:03:37.040 --> 00:03:39.160
+ou seja, qual é a saída desse caso de uso.
+
+53
+00:03:39.160 --> 00:03:43.280
+Às vezes ela pode sim ser NONE, por exemplo, não retornar nada, mas até esse retorno
+
+54
+00:03:43.280 --> 00:03:45.920
+ele é expresso como um retorno vazio.
+
+55
+00:03:45.920 --> 00:03:50.560
+E o nosso caso de uso, é claro, vai ser aquela sequência de passos que a gente falou.
+
+56
+00:03:50.560 --> 00:03:54.120
+E normalmente, se eu não me engano, o termo que o Uncle Bob usa no livro dele, de Clean
+
+57
+00:03:54.120 --> 00:04:00.080
+Architecture, é que os casos de uso vão ser responsáveis pela dança das entidades.
+
+58
+00:04:00.080 --> 00:04:04.800
+Então normalmente você vai ter, por exemplo, duas entidades relacionadas, ou que precisam
+
+59
+00:04:04.800 --> 00:04:09.480
+se relacionar para que uma regra de negócio, ou melhor, uma regra da nossa aplicação
+
+60
+00:04:09.480 --> 00:04:15.320
+seja exercida, a gente vai ter um caso de uso envolvendo essa dança das entidades, ou seja,
+
+61
+00:04:15.320 --> 00:04:16.320
+essa orquestração.
+
+62
+00:04:16.320 --> 00:04:20.560
+E uma coisa interessante que você vai perceber, conforme a gente implementa aqui os nossos
+
+63
+00:04:20.560 --> 00:04:24.280
+casos de uso, é que mais uma vez, a gente não vai estar se importando se a gente está
+
+64
+00:04:24.280 --> 00:04:29.040
+usando Django, Flask, ou qualquer uma dessas frameworks ainda, porque a gente ainda está
+
+65
+00:04:29.040 --> 00:04:30.320
+no círculo de dentro.
+
+66
+00:04:30.320 --> 00:04:32.960
+Então é isso que vai mudar um pouco o jeito da gente programar.
+
+67
+00:04:33.080 --> 00:04:37.360
+Às vezes vai até parecer que está fazendo muito boilerplate, ou está escrevendo muito
+
+68
+00:04:37.360 --> 00:04:41.760
+código para algo que seria feito muito rápido, se você estivesse utilizando, por exemplo,
+
+69
+00:04:41.760 --> 00:04:44.520
+Django ou Django REST Framework, para quem já está acostumado.
+
+70
+00:04:44.520 --> 00:04:49.960
+Mas, lembrando, o nosso foco é construir aplicações, pensando no caso mais enterprise,
+
+71
+00:04:49.960 --> 00:04:54.000
+pensando em aplicações que não são feitas para serem construídas o mais rápido possível,
+
+72
+00:04:54.000 --> 00:04:59.160
+mas sim feitas para durarem, para terem uma manutenção no futuro também mais simples.
+
+73
+00:04:59.160 --> 00:05:03.360
+Inclusive, tem um gráfico do livro Cosmic Python, que eu gosto muito, qual é o custo
+
+74
+00:05:03.360 --> 00:05:08.560
+de realizar mudanças em um projeto, de acordo com a complexidade do nosso domínio.
+
+75
+00:05:08.560 --> 00:05:12.680
+E é claro que aqui a gente está com um domínio que começa relativamente simples, mas ele
+
+76
+00:05:12.680 --> 00:05:16.640
+vai ficar um pouco mais complicado conforme a gente avança no nosso curso, como a gente
+
+77
+00:05:16.640 --> 00:05:21.040
+viu no nosso diagrama C4, e aqui ele mostra que, olha, com certeza é mais rápido no
+
+78
+00:05:21.040 --> 00:05:24.720
+começo se você estiver utilizando, ou melhor, com certeza é mais rápido se você tiver
+
+79
+00:05:24.720 --> 00:05:29.280
+uma lógica que você sabe que vai ser muito simples para sempre, você utilizar um ORM,
+
+80
+00:05:29.280 --> 00:05:33.320
+por exemplo, ir com o Django REST Framework inteiro, ir com o Django ORM e resolver tudo
+
+81
+00:05:33.320 --> 00:05:38.240
+usando ele, colocando toda a sua lógica nos models, naquele model serializer, enfim, estou
+
+82
+00:05:38.240 --> 00:05:41.680
+falando termos aqui para quem conhece o Django, talvez seja mais fácil.
+
+83
+00:05:41.680 --> 00:05:46.920
+Aqui é só para mostrar que, conforme a nossa complexidade aumenta, se a gente faz essa
+
+84
+00:05:46.920 --> 00:05:52.400
+abordagem de estruturar bem a nossa arquitetura, pensando bem nas camadas, o nosso custo de
+
+85
+00:05:52.400 --> 00:05:56.000
+mudança, é claro que ele aumenta também, conforme a nossa complexidade, mas ele aumenta
+
+86
+00:05:56.000 --> 00:06:00.560
+de maneira linear, enquanto normalmente, quando a gente utiliza o ORM, quando a complexidade
+
+87
+00:06:00.560 --> 00:06:04.280
+é muito fácil, beleza, é muito fácil também você fazer essas mudanças, você vai ver
+
+88
+00:06:04.280 --> 00:06:05.800
+aqui que o custo está até mais baixo.
+
+89
+00:06:05.800 --> 00:06:09.160
+Mas chega um momento que fazer mudança começa a ficar cada vez mais complicado, porque você
+
+90
+00:06:09.160 --> 00:06:12.720
+começa a mexer em uma regra de negócio aqui, que na verdade era para interagir com outra
+
+91
+00:06:12.720 --> 00:06:16.400
+coisa em outro lugar, você não pensou naquilo antes, então você começa a ter vários
+
+92
+00:06:16.400 --> 00:06:20.000
+side effects, vários efeitos colaterais que vão acontecendo, enfim, sua aplicação
+
+93
+00:06:20.000 --> 00:06:21.720
+fica mais difícil de gerenciar.
+
+94
+00:06:21.720 --> 00:06:24.960
+Então eu quero que você mantenha esse mente, que a gente está aqui fazendo algo que, é
+
+95
+00:06:24.960 --> 00:06:28.920
+claro que seria muito mais rápido de fazer só usando toda a ferramenta do nosso framework,
+
+96
+00:06:28.920 --> 00:06:33.320
+se a gente utilizasse Django, por exemplo, mas que a gente está focado para esse futuro,
+
+97
+00:06:33.320 --> 00:06:33.640
+tá bom?
+

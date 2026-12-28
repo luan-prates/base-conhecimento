@@ -1,0 +1,758 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.000
+Salve 10, beleza? Continuamos a saga aqui na nossa API do catálogo.
+
+2
+00:00:05.000 --> 00:00:09.000
+Antes da gente começar a codificar de fato, eu quero alertar sobre uma mudança
+
+3
+00:00:09.000 --> 00:00:15.000
+muito importante que já vem em algumas versões do Node, mas que na versão 21
+
+4
+00:00:15.000 --> 00:00:20.000
+já está devidamente estável para que você possa utilizar nos seus projetos,
+
+5
+00:00:20.000 --> 00:00:24.000
+que é o test runner nativo do próprio Node.
+
+6
+00:00:24.000 --> 00:00:28.000
+Isso é um marco exatamente para a comunidade Node.js,
+
+7
+00:00:28.000 --> 00:00:35.000
+porque nós não tínhamos um test runner oficial da ferramenta,
+
+8
+00:00:35.000 --> 00:00:43.000
+mas a comunidade em si criou uma série de test runners, Mocha, Jest,
+
+9
+00:00:43.000 --> 00:00:49.000
+enfim, vou ficar citando aqui que alguns nem vão lembrar de cabeça,
+
+10
+00:00:49.000 --> 00:00:53.000
+mas provavelmente você também já usou vários.
+
+11
+00:00:53.000 --> 00:01:01.000
+Mas nós temos agora esse test runner nativo e eu quero apontar aqui,
+
+12
+00:01:01.000 --> 00:01:05.000
+falar um pouquinho sobre ele e explicar por que eu não vou usar
+
+13
+00:01:05.000 --> 00:01:09.000
+no momento aqui na gravação desse vídeo, mas que você já deveria olhar
+
+14
+00:01:09.000 --> 00:01:13.000
+e talvez até usar aí dentro do seu projeto.
+
+15
+00:01:13.000 --> 00:01:17.000
+Eu vou abrir aqui a documentação só para poder deixar como referência
+
+16
+00:01:17.000 --> 00:01:21.000
+para que vocês deem uma olhada.
+
+17
+00:01:21.000 --> 00:01:28.000
+Na verdade esse desenvolvimento do test runner já vem desde a versão 17 ou 18
+
+18
+00:01:28.000 --> 00:01:32.000
+do Node.js, já dava para você poder usar nos seus projetos,
+
+19
+00:01:32.000 --> 00:01:40.000
+mas antes da versão 21 sempre tinha algum bugzinho, ou na execução
+
+20
+00:01:40.000 --> 00:01:44.000
+tinha vazamento de memória, algumas coisas não funcionavam direito,
+
+21
+00:01:44.000 --> 00:01:50.000
+mas na 21 agora está devidamente estável e você pode usar no seu projeto.
+
+22
+00:01:51.000 --> 00:01:55.000
+Qual que é a primeira vantagem da gente usar um test runner nativo?
+
+23
+00:01:55.000 --> 00:02:03.000
+É que isso já está escrito ali nativamente no Node com o C++ e tudo mais,
+
+24
+00:02:03.000 --> 00:02:07.000
+então isso é muito mais rápido.
+
+25
+00:02:07.000 --> 00:02:11.000
+Você pode fazer uma comparação com o Jest e com outros.
+
+26
+00:02:11.000 --> 00:02:16.000
+Olhe o tempo de execução dos seus testes com o test runner e com qualquer outro.
+
+27
+00:02:16.000 --> 00:02:19.000
+Vai ser absurdamente menor.
+
+28
+00:02:19.000 --> 00:02:26.000
+Isso é muito importante porque a gente sabe que hoje um dos principais problemas
+
+29
+00:02:26.000 --> 00:02:30.000
+que a gente tem para poder rodar os testes, não é nem rodar os testes,
+
+30
+00:02:30.000 --> 00:02:34.000
+mas é você pegar o TypeScript e fazer a conversão.
+
+31
+00:02:34.000 --> 00:02:39.000
+A conversão é feita por essas ferramentas como o SWC que são bem velozes,
+
+32
+00:02:40.000 --> 00:02:49.000
+mas acaba que às vezes você adiciona, antes da compilação você faz a verificação dos tipos.
+
+33
+00:02:49.000 --> 00:02:54.000
+A verificação dos tipos não se roda de fato com o Rust.
+
+34
+00:02:54.000 --> 00:03:01.000
+Hoje é o grande gargalo do TypeScript, então acaba consumindo um pouco de tempo.
+
+35
+00:03:01.000 --> 00:03:04.000
+Então se a gente ganha um tempo na execução dos testes,
+
+36
+00:03:04.000 --> 00:03:08.000
+então o tempo que você está ganhando para o seu desenvolvimento, para o seu CI,
+
+37
+00:03:08.000 --> 00:03:13.000
+nós estamos gastando menos tempo para poder rodar os testes.
+
+38
+00:03:13.000 --> 00:03:20.000
+Nós temos já um ótimo suporte para TypeScript também,
+
+39
+00:03:20.000 --> 00:03:26.000
+porque você vai usar o test runner, ele vai rodar diretamente ali com o próprio JavaScript.
+
+40
+00:03:26.000 --> 00:03:30.000
+Para você poder rodar com o TypeScript é necessário passar ali,
+
+41
+00:03:30.000 --> 00:03:32.000
+você vai usar o próprio Node.
+
+42
+00:03:32.000 --> 00:03:38.000
+Faz um Node, aí coloca ''header'', que seria uma das formas,
+
+43
+00:03:38.000 --> 00:03:46.000
+aí você pode passar o test Node, até para usar o SWC como a ferramenta que o Node vai entender
+
+44
+00:03:46.000 --> 00:03:52.000
+para poder organizar a compilação com o TypeScript,
+
+45
+00:03:52.000 --> 00:03:56.000
+e ele compilar e fazer essa execução.
+
+46
+00:03:56.000 --> 00:04:00.000
+Mas por que eu estou falando tão bem do test runner?
+
+47
+00:04:00.000 --> 00:04:04.000
+Por que eu não estou utilizando exatamente no curso no momento?
+
+48
+00:04:04.000 --> 00:04:10.000
+O test runner vai te dar testes.
+
+49
+00:04:10.000 --> 00:04:16.000
+Se eu pegar um exemplo aqui de testes, é a mesma pegada de um Jest, de um Mocha,
+
+50
+00:04:16.000 --> 00:04:23.000
+você vai ter as funções test, describe, it, é a mesma coisa,
+
+51
+00:04:23.000 --> 00:04:25.000
+só que você vai ter que fazer um import no topo do arquivo,
+
+52
+00:04:25.000 --> 00:04:29.000
+não vai ser global como a gente está acostumado,
+
+53
+00:04:29.000 --> 00:04:32.000
+então a dinâmica de testes é a mesma coisa,
+
+54
+00:04:32.000 --> 00:04:38.000
+mas alguns pontos precisam ser melhorados.
+
+55
+00:04:38.000 --> 00:04:42.000
+Primeiro, vou ponderar sobre a questão da asserção,
+
+56
+00:04:42.000 --> 00:04:47.000
+de você fazer ali a verificação de um valor com outro, por exemplo.
+
+57
+00:04:47.000 --> 00:04:55.000
+Você tem a lib de assert do próprio Node também, que é nativa.
+
+58
+00:04:55.000 --> 00:04:58.000
+Se eu quiser usar tudo nativo, seria dessa forma,
+
+59
+00:04:58.000 --> 00:05:02.000
+eu quero verificar ali um valor e o outro, você importa ali o assert,
+
+60
+00:05:02.000 --> 00:05:06.000
+importa com import e tudo mais, e aí tem vários métodos ali
+
+61
+00:05:06.000 --> 00:05:10.000
+para você poder fazer as verificações.
+
+62
+00:05:10.000 --> 00:05:15.000
+Verificações com objetos complexos, aquelas facilidades de você colocar
+
+63
+00:05:15.000 --> 00:05:21.000
+expect, resolve, utilizando o promise, não tem essas facilidades.
+
+64
+00:05:21.000 --> 00:05:25.000
+Então, questões mais específicas na hora de você fazer a asserção,
+
+65
+00:05:25.000 --> 00:05:28.000
+usar o assert não vai ser suficiente.
+
+66
+00:05:28.000 --> 00:05:34.000
+Muitas pessoas têm utilizado, por exemplo, a biblioteca expect do Jest,
+
+67
+00:05:34.000 --> 00:05:37.000
+você pode instalar ela de forma separada,
+
+68
+00:05:37.000 --> 00:05:40.000
+você não precisa instalar o Jest inteiro,
+
+69
+00:05:40.000 --> 00:05:43.000
+que aí você consegue fazer as suas assertões.
+
+70
+00:05:43.000 --> 00:05:45.000
+Você pode fazer um mix aí.
+
+71
+00:05:45.000 --> 00:05:47.000
+Então, a princípio, se eu posso fazer um mix,
+
+72
+00:05:47.000 --> 00:05:51.000
+mas por que você não vai utilizar o TestRunner?
+
+73
+00:05:51.000 --> 00:05:56.000
+Primeiro, ele não suporta ainda a parametrização de testes,
+
+74
+00:05:56.000 --> 00:06:02.000
+que é justamente aquele JestIt, que a gente utilizou bastante.
+
+75
+00:06:02.000 --> 00:06:04.000
+Na verdade, eu coloquei errado aqui.
+
+76
+00:06:05.000 --> 00:06:08.000
+A gente consegue fazer aquela parametrização.
+
+77
+00:06:08.000 --> 00:06:10.000
+Cadê o TestIt?
+
+78
+00:06:10.000 --> 00:06:12.000
+Você cria ali uma tabela
+
+79
+00:06:15.000 --> 00:06:18.000
+de valores ali associados com o seu teste
+
+80
+00:06:18.000 --> 00:06:20.000
+e a lógica do teste em si.
+
+81
+00:06:20.000 --> 00:06:24.000
+Então, você pode rodar apenas essa primeira linha.
+
+82
+00:06:24.000 --> 00:06:27.000
+E, obviamente, você faz isso tanto via terminal
+
+83
+00:06:27.000 --> 00:06:29.000
+ou, mais facilmente ainda,
+
+84
+00:06:29.000 --> 00:06:35.000
+utilizando as extensões do próprio VSCode
+
+85
+00:06:35.000 --> 00:06:37.000
+ou de outra IDE.
+
+86
+00:06:39.000 --> 00:06:44.000
+Mas o NodeTestRunner ainda não tem suporte.
+
+87
+00:06:45.000 --> 00:06:50.000
+Aí você pode instalar o JestIt também separado do Jest
+
+88
+00:06:50.000 --> 00:06:52.000
+para poder adicionar essa parametrização?
+
+89
+00:06:52.000 --> 00:06:54.000
+Pode.
+
+90
+00:06:54.000 --> 00:06:57.000
+Esse não suporte da IDE
+
+91
+00:06:57.000 --> 00:07:02.000
+e também essa deficiência com o TestIt
+
+92
+00:07:02.000 --> 00:07:04.000
+para mim é algo muito importante no momento
+
+93
+00:07:04.000 --> 00:07:07.000
+para poder mostrar
+
+94
+00:07:08.000 --> 00:07:11.000
+num curso que eu quero que seja produtivo.
+
+95
+00:07:11.000 --> 00:07:14.000
+Então, para o curso em si,
+
+96
+00:07:14.000 --> 00:07:16.000
+eu não quero mostrar isso no momento
+
+97
+00:07:16.000 --> 00:07:19.000
+porque vão vir outras melhorias aqui.
+
+98
+00:07:19.000 --> 00:07:21.000
+Pode aguardar que nas próximas versões do Node
+
+99
+00:07:21.000 --> 00:07:23.000
+nós vamos ter outras novidades.
+
+100
+00:07:23.000 --> 00:07:25.000
+Mas, se você que já quiser usar
+
+101
+00:07:25.000 --> 00:07:27.000
+aí para o seu projeto
+
+102
+00:07:27.000 --> 00:07:31.000
+e quiser quebrar o galho com alguma extensão
+
+103
+00:07:31.000 --> 00:07:33.000
+por exemplo, eu posso colocar aqui
+
+104
+00:07:33.000 --> 00:07:35.000
+NodeTestRunner
+
+105
+00:07:35.000 --> 00:07:37.000
+tem aqui uma extensão não oficial
+
+106
+00:07:37.000 --> 00:07:42.000
+inclusive, eu acho que a minha internet tinha
+
+107
+00:07:42.000 --> 00:07:44.000
+pifado aqui.
+
+108
+00:07:44.000 --> 00:07:47.000
+Tem esse carinha que ele vai acabar fazendo
+
+109
+00:07:47.000 --> 00:07:50.000
+aquela parte da esquerda
+
+110
+00:07:50.000 --> 00:07:54.000
+que é mostrada com o OptiJest
+
+111
+00:07:54.000 --> 00:07:56.000
+na verdade é um padrão do VS Code
+
+112
+00:07:56.000 --> 00:07:57.000
+que você pode pegar
+
+113
+00:07:57.000 --> 00:07:59.000
+o VS Code disponibiliza uma extensão
+
+114
+00:07:59.000 --> 00:08:01.000
+você desenvolve esse painel
+
+115
+00:08:01.000 --> 00:08:03.000
+para poder rodar os testes aí
+
+116
+00:08:03.000 --> 00:08:05.000
+e identificar com qualquer linguagem.
+
+117
+00:08:05.000 --> 00:08:08.000
+Então, esse carinha está fazendo exatamente isso
+
+118
+00:08:08.000 --> 00:08:10.000
+mas é uma extensão
+
+119
+00:08:10.000 --> 00:08:13.000
+que a gente não tem, de fato, confiabilidade
+
+120
+00:08:13.000 --> 00:08:16.000
+tem que dar uma olhadinha no código-fonte
+
+121
+00:08:16.000 --> 00:08:20.000
+e não está garantido que ela vai estar devidamente atualizada
+
+122
+00:08:20.000 --> 00:08:22.000
+ela está até que atualizada aqui
+
+123
+00:08:22.000 --> 00:08:24.000
+mas daqui a pouco muda alguma coisa no VS Code
+
+124
+00:08:24.000 --> 00:08:26.000
+então, enfim
+
+125
+00:08:26.000 --> 00:08:29.000
+essa questão do test-it e da extensão
+
+126
+00:08:29.000 --> 00:08:31.000
+para mim são questões cruciais
+
+127
+00:08:31.000 --> 00:08:33.000
+que se a gente tiver uma extensão
+
+128
+00:08:33.000 --> 00:08:35.000
+que a gente vai usar
+
+129
+00:08:35.000 --> 00:08:37.000
+a gente vai usar
+
+130
+00:08:37.000 --> 00:08:39.000
+para mim são questões cruciais
+
+131
+00:08:39.000 --> 00:08:41.000
+que se a gente usasse somente
+
+132
+00:08:41.000 --> 00:08:43.000
+o NodeTestRunner
+
+133
+00:08:43.000 --> 00:08:46.000
+ia tornar a nossa execução não produtiva
+
+134
+00:08:46.000 --> 00:08:48.000
+então, eu vou continuar utilizando o Jest
+
+135
+00:08:48.000 --> 00:08:51.000
+mas eu já desenvolvi um sistema inteiro
+
+136
+00:08:51.000 --> 00:08:53.000
+com o NodeTestRunner
+
+137
+00:08:53.000 --> 00:08:55.000
+e fiquei muito satisfeito
+
+138
+00:08:55.000 --> 00:08:57.000
+com tudo que já foi feito e com a produtividade
+
+139
+00:08:57.000 --> 00:08:59.000
+mas aí, tive que fazer
+
+140
+00:08:59.000 --> 00:09:01.000
+instalar o XPatch
+
+141
+00:09:01.000 --> 00:09:03.000
+instalar o Jest-it
+
+142
+00:09:03.000 --> 00:09:06.000
+instalar algumas coisas, fazer algumas configurações
+
+143
+00:09:06.000 --> 00:09:09.000
+por exemplo, não tem esse setup igual tem o do Jest
+
+144
+00:09:11.000 --> 00:09:13.000
+então, várias coisas que não tem
+
+145
+00:09:13.000 --> 00:09:15.000
+é um test-runner padrão por enquanto
+
+146
+00:09:15.000 --> 00:09:17.000
+você não consegue fazer aquele setup
+
+147
+00:09:17.000 --> 00:09:19.000
+para carregar o arquivo
+
+148
+00:09:19.000 --> 00:09:21.000
+se você tem XPatchs padrões
+
+149
+00:09:21.000 --> 00:09:23.000
+aí você vai ter que fazer um import
+
+150
+00:09:23.000 --> 00:09:26.000
+fazer várias mudanças
+
+151
+00:09:26.000 --> 00:09:28.000
+várias configurações
+
+152
+00:09:28.000 --> 00:09:30.000
+para poder ter uma experiência parecida com o Jest
+
+153
+00:09:30.000 --> 00:09:32.000
+mas a conclusão que eu deixo nessa aula
+
+154
+00:09:32.000 --> 00:09:34.000
+fique de olho nesse cara
+
+155
+00:09:34.000 --> 00:09:36.000
+porque eu, eu vou mudar
+
+156
+00:09:36.000 --> 00:09:38.000
+com certeza eu vou mudar
+
+157
+00:09:38.000 --> 00:09:40.000
+não tem porque ficar utilizando o Jest
+
+158
+00:09:40.000 --> 00:09:42.000
+para poder tornar a sua NodeMod ali enorme
+
+159
+00:09:42.000 --> 00:09:44.000
+também tem
+
+160
+00:09:44.000 --> 00:09:46.000
+várias desvantagens de ficar usando
+
+161
+00:09:46.000 --> 00:09:48.000
+esses test-runners
+
+162
+00:09:48.000 --> 00:09:50.000
+eles puxam um monte de coisas
+
+163
+00:09:50.000 --> 00:09:52.000
+às vezes necessárias
+
+164
+00:09:52.000 --> 00:09:54.000
+tornando a instalação mais lenta
+
+165
+00:09:54.000 --> 00:09:56.000
+inflando imagens também
+
+166
+00:09:56.000 --> 00:09:58.000
+quando a gente está trabalhando com o Dock
+
+167
+00:09:58.000 --> 00:10:00.000
+então o test-runner
+
+168
+00:10:00.000 --> 00:10:02.000
+nativo vai ser a melhor experiência que a gente tem
+
+169
+00:10:02.000 --> 00:10:04.000
+talvez a gente possa
+
+170
+00:10:04.000 --> 00:10:06.000
+criar aí um conteúdo extra
+
+171
+00:10:06.000 --> 00:10:08.000
+se vocês quiserem
+
+172
+00:10:08.000 --> 00:10:10.000
+se muitas pessoas mandarem mensagem
+
+173
+00:10:10.000 --> 00:10:12.000
+não é somente um ou outro
+
+174
+00:10:12.000 --> 00:10:14.000
+eu posso criar um módulo extra
+
+175
+00:10:14.000 --> 00:10:16.000
+aí no final do curso
+
+176
+00:10:16.000 --> 00:10:18.000
+ou talvez um próximo microserviço para poder mostrar
+
+177
+00:10:18.000 --> 00:10:20.000
+um pouquinho desse cara
+
+178
+00:10:20.000 --> 00:10:22.000
+maravilha pessoal
+
+179
+00:10:22.000 --> 00:10:24.000
+isso aqui não é exatamente o que a gente vai
+
+180
+00:10:24.000 --> 00:10:26.000
+instalar no meio do projeto
+
+181
+00:10:26.000 --> 00:10:28.000
+mas é uma dica muito importante
+
+182
+00:10:28.000 --> 00:10:30.000
+que eu não queria deixar passar esse momento
+
+183
+00:10:30.000 --> 00:10:32.000
+se você não conhece
+
+184
+00:10:32.000 --> 00:10:34.000
+o NodeTestRunner aí já deveria considerar
+
+185
+00:10:34.000 --> 00:10:36.000
+para poder usar nos seus
+
+186
+00:10:36.000 --> 00:10:38.000
+próximos projetos
+
+187
+00:10:38.000 --> 00:10:40.000
+quem sabe às vezes até usar no projeto que você já está
+
+188
+00:10:40.000 --> 00:10:42.000
+criando aí, então vamos continuar
+
+189
+00:10:42.000 --> 00:10:44.000
+a nossa saga, é isso aí e até a próxima
+

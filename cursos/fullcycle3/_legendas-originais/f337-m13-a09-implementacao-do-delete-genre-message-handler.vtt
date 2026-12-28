@@ -1,0 +1,222 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.640
+Olá, seja muito bem-vindo a mais uma aula aqui do nosso curso. E agora que nós já
+
+2
+00:00:03.640 --> 00:00:07.840
+finalizamos a implementação do Message Handler para o Save Genry, nós já criamos os
+
+3
+00:00:07.840 --> 00:00:10.560
+testes, já verificamos que tudo está funcionando.
+
+4
+00:00:10.560 --> 00:00:14.080
+Claro, ainda precisamos adicionar uma camada de autenticação às nossas
+
+5
+00:00:14.080 --> 00:00:18.000
+chamadas HTTP, porém até o momento tudo está ok.
+
+6
+00:00:18.000 --> 00:00:22.160
+Nós iremos agora então criar um Message Handler para o Delete Genry.
+
+7
+00:00:22.160 --> 00:00:26.360
+Primeiro, vamos dar uma olhada nos testes que nós temos. Nós temos aqui o teste do
+
+8
+00:00:26.360 --> 00:00:30.640
+Delete Genry comentado, eu havia deixado comentado aqui, mas agora nós já podemos
+
+9
+00:00:30.640 --> 00:00:35.560
+descomentar esse teste. Beleza, vamos só revisar como nós estamos
+
+10
+00:00:35.560 --> 00:00:40.480
+testando esse Delete Genry e nós fazemos da seguinte forma, nós criamos uma lista
+
+11
+00:00:40.480 --> 00:00:45.800
+de gêneros, nós salvamos esses gêneros lá no Elasticsearch, então todos esses gêneros
+
+12
+00:00:45.800 --> 00:00:50.560
+são indexados lá no Elasticsearch. Em seguida, nós escolhemos um gênero dessa
+
+13
+00:00:50.560 --> 00:00:54.760
+lista, que no nosso caso nós estamos utilizando o gênero no índice 2 da
+
+14
+00:00:54.760 --> 00:00:58.280
+nossa lista, nós criamos uma mensagem válida com a
+
+15
+00:00:58.280 --> 00:01:03.800
+operação de delete, utilizando o nosso gênero de exemplo, ou seja, nós vamos
+
+16
+00:01:03.800 --> 00:01:09.880
+utilizar o id desse gênero na posição 2 do examples list, nós criamos aqui uma
+
+17
+00:01:09.880 --> 00:01:15.560
+variável setando o message.payload.before, lembrando que nós
+
+18
+00:01:15.560 --> 00:01:20.280
+estamos trabalhando com uma mensagem de delete, portanto somente o before possui
+
+19
+00:01:20.280 --> 00:01:24.520
+valor. Em seguida, nós publicamos essa mensagem, aguardamos dois segundos para que
+
+20
+00:01:24.520 --> 00:01:28.280
+a mensagem tenha tempo de ser processada, nós fazemos uma consulta no
+
+21
+00:01:28.280 --> 00:01:35.640
+Elasticsearch logo em seguida, obtendo um documento com o gênero, ou
+
+22
+00:01:35.640 --> 00:01:41.720
+melhor dizendo, com o id sendo genry.id, e nesse caso a resposta deve ser que não
+
+23
+00:01:41.720 --> 00:01:48.000
+foi encontrado nenhum documento com esse id, e nesse caso significa que o gênero
+
+24
+00:01:48.000 --> 00:01:51.880
+de fato foi excluído do banco de dados. Então esse aqui é o teste, bem simples,
+
+25
+00:01:52.400 --> 00:01:57.040
+não tem muito segredo. Bom, vamos fechar essa classe e nós vamos agora criar o
+
+26
+00:01:57.040 --> 00:02:01.840
+nosso message handler. Aqui no projeto infra.message, dentro de
+
+27
+00:02:01.840 --> 00:02:06.920
+consumers, ou melhor dizendo, dentro de consumers, dentro de message handlers, dentro de
+
+28
+00:02:06.920 --> 00:02:14.040
+genry, nós teremos uma nova classe, que será a classe delete.genry.messageHandler
+
+29
+00:02:14.040 --> 00:02:19.640
+para seguir o mesmo padrão, nós iremos aqui implementar imessageHandler
+
+30
+00:02:19.640 --> 00:02:25.560
+para genry.payloadModel, vamos criar a implementação, nós teremos aqui duas
+
+31
+00:02:25.560 --> 00:02:31.040
+dependências, que será o mediator e o logger. Então deixa eu colocar aqui, deixa eu
+
+32
+00:02:31.040 --> 00:02:35.560
+importar as referências, deixa eu inicializar todos esses campos no
+
+33
+00:02:35.560 --> 00:02:41.320
+construtor, tanto mediator quanto logger, perfeito, e aqui no nosso random message
+
+34
+00:02:41.320 --> 00:02:46.280
+nós teremos primeiro um bloco try-catch, tá?
+
+35
+00:02:46.360 --> 00:02:52.240
+Opa, por que nós teremos try-catch? Porque para o caso de nós termos um gênero que
+
+36
+00:02:52.240 --> 00:02:55.640
+por algum motivo não foi encontrado, tá? Essa é uma exceção que não deveria
+
+37
+00:02:55.640 --> 00:03:02.120
+acontecer, mas se acontecer, nós queremos simplesmente logar essa mensagem e
+
+38
+00:03:02.120 --> 00:03:07.320
+queremos ignorar este evento, tá? Então deu erro de not found exception, a nossa
+
+39
+00:03:07.320 --> 00:03:11.160
+intenção era excluir aquele documento, mas se o documento já não existe, beleza, nós
+
+40
+00:03:11.160 --> 00:03:15.760
+simplesmente logamos uma mensagem de erro. E a mensagem de erro será a seguinte,
+
+41
+00:03:15.760 --> 00:03:21.760
+generally not found. Então nós faremos aqui um log error, passando a exceção, passando
+
+42
+00:03:21.760 --> 00:03:26.200
+essa mensagem e logando todo o message model que nós estamos recebendo como
+
+43
+00:03:26.200 --> 00:03:31.280
+parâmetro, tá? Quando nós colocamos aqui esse arroba, relembrando, e utilizamos o
+
+44
+00:03:31.280 --> 00:03:38.520
+serilog, o que acontece aqui é que esse message model, ele é serializado para
+
+45
+00:03:38.520 --> 00:03:43.520
+JSON e nós vamos ter aqui todas as informações da mensagem aqui
+
+46
+00:03:43.520 --> 00:03:48.760
+beleza? E aqui dentro do trackette nós teremos primeiro o nosso ID obtido a
+
+47
+00:03:48.760 --> 00:03:58.440
+partir do message model payload before, opa, before.id e agora nós teremos o
+
+48
+00:03:58.440 --> 00:04:06.480
+input do nosso use case que será um new delete general input passando o ID. Basta
+
+49
+00:04:06.480 --> 00:04:11.160
+agora nós chamarmos o mediator, então await, mas nós precisamos de um async
+
+50
+00:04:11.160 --> 00:04:18.360
+aqui, então deixa eu colocar o async, await, mediator, né, eu estava colocando
+
+51
+00:04:18.360 --> 00:04:25.360
+use case, mas é mediator, send input, passando o nosso cancellation token e é
+
+52
+00:04:25.360 --> 00:04:30.000
+isso. Esse aqui é o nosso message render. Aparentemente tudo certo, mas nós
+
+53
+00:04:30.000 --> 00:04:34.040
+precisamos testar. Para que a gente consiga testar, nós precisamos fazer a
+
+54
+00:04:34.040 --> 00:04:37.240
+configuração das injeções de dependências, porém isso nós faremos na
+
+55
+00:04:37.240 --> 00:04:42.960
+nossa próxima aula. Eu espero que você tenha gostado, nós nos vemos lá.
+

@@ -1,0 +1,650 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.960
+Olá, seja muito bem-vindo a mais uma aula aqui do nosso curso. E nessa aula nós
+
+2
+00:00:03.960 --> 00:00:07.360
+iremos criar uma fixture que vai nos auxiliar com todos os cenários de teste
+
+3
+00:00:07.360 --> 00:00:12.000
+que nós iremos criar para os recursos relacionados à categoria, tá, para o save
+
+4
+00:00:12.000 --> 00:00:14.960
+categoria, delete categoria e a busca de categoria.
+
+5
+00:00:14.960 --> 00:00:19.360
+Então vamos lá. Na parte das catégorias nós iremos criar um novo diretório, que será o
+
+6
+00:00:19.360 --> 00:00:24.400
+diretório common, e aqui dentro nós iremos adicionar uma classe com o nome
+
+7
+00:00:24.400 --> 00:00:31.360
+CategoryTestFixture, e essa classe ela precisa ser pública. E nós estamos
+
+8
+00:00:31.360 --> 00:00:34.520
+criando essa fixture para que a gente consiga primeiro subir a nossa
+
+9
+00:00:34.520 --> 00:00:39.320
+aplicação, utilizando o Custom Web Application Factory que nós criamos na aula anterior.
+
+10
+00:00:39.320 --> 00:00:43.440
+Precisamos lembrar também de subir essa aplicação na porta 61 mil, de acordo com
+
+11
+00:00:43.440 --> 00:00:47.520
+a constante que nós definimos também lá no Custom Web Application Factory, e nós
+
+12
+00:00:47.520 --> 00:00:53.960
+vamos obter também o client do GraphQL, o CatalogClient, que é gerado pelos
+
+13
+00:00:53.960 --> 00:00:59.720
+ProBerryShake, tá. Então vamos lá, vamos definir aqui uma propriedade pública, do
+
+14
+00:00:59.720 --> 00:01:05.640
+tipo Custom Web Application Factory, referenciando aqui a classe Program, porém
+
+15
+00:01:05.640 --> 00:01:09.760
+nós não temos a classe Program ainda, tá. Essa classe aqui ela precisa ser a classe
+
+16
+00:01:09.760 --> 00:01:14.600
+Startup da nossa aplicação, e a classe Startup da nossa aplicação é a classe
+
+17
+00:01:14.600 --> 00:01:23.240
+Program, porém nós precisamos definir ela aqui como sendo uma PartialClass
+
+18
+00:01:23.560 --> 00:01:27.280
+Program, da mesma forma como nós fizemos lá para o Admin do Catálogo de
+
+19
+00:01:27.280 --> 00:01:31.840
+Vídeos, tá. Definindo ela aqui dessa forma, nós conseguimos referenciá-la aqui
+
+20
+00:01:31.840 --> 00:01:36.120
+dentro, mas para isso, claro, nós precisamos adicionar como dependência do
+
+21
+00:01:36.120 --> 00:01:41.520
+nosso projeto de testes end-to-end, o nosso projeto de API.
+
+22
+00:01:41.520 --> 00:01:45.720
+Beleza, referência adicionada, agora nós não temos mais nenhum problema aqui,
+
+23
+00:01:45.720 --> 00:01:53.200
+nós vamos chamar esse cara aqui de WebAppFactory, para simplificar, vamos
+
+24
+00:01:53.200 --> 00:01:58.520
+deixar como um private set, tá. Nós vamos deixar aqui como nulo, como
+
+25
+00:01:58.520 --> 00:02:02.880
+valor padrão, como valor inicial, na verdade, nós teremos também um public
+
+26
+00:02:02.880 --> 00:02:10.920
+aqui, CatalogClient, que nós vamos chamar de GraphQLClient, que também será, terá um
+
+27
+00:02:10.920 --> 00:02:16.800
+getPublic e um setPrivado. Beleza, vamos criar agora um
+
+28
+00:02:16.800 --> 00:02:22.760
+construtor, tá, onde nós vamos instanciar cada uma dessas, dessas variáveis, dessas
+
+29
+00:02:22.760 --> 00:02:26.280
+propriedades. Opa, não criei, vamos gerar aqui o
+
+30
+00:02:26.280 --> 00:02:35.120
+construtor de novo, selectAll, ok, beleza. Então, WebAppFactory vai ser uma
+
+31
+00:02:35.120 --> 00:02:39.440
+nova instância do nosso Custom Web Application Factory de
+
+32
+00:02:39.440 --> 00:02:43.720
+Program, tá. E para que a gente suba a nossa aplicação, nós precisamos chamar o
+
+33
+00:02:43.720 --> 00:02:48.240
+método createClient, que vai nos retornar o HTTP Client, tá. Então, nós poderíamos ter
+
+34
+00:02:48.240 --> 00:02:56.200
+algo assim, HTTP Client, e nós vamos ter o nosso WebAppFactory createClient.
+
+35
+00:02:56.200 --> 00:03:01.400
+Porém, nós precisamos que o nosso client, ou a nossa aplicação, melhor dizendo, suba
+
+36
+00:03:01.400 --> 00:03:05.720
+no host que nós definimos aqui dentro do Custom Web Application Factory, no mesmo
+
+37
+00:03:05.720 --> 00:03:10.120
+host e na mesma porta, tá, que é localhost 61.000. Para isso, nós precisamos aqui
+
+38
+00:03:10.120 --> 00:03:15.960
+passar algumas configurações, deixa eu só ajustar aqui, nós vamos precisar passar
+
+39
+00:03:15.960 --> 00:03:20.640
+uma instância de Web Application Factory Client Options, onde nós vamos setar o
+
+40
+00:03:20.640 --> 00:03:27.720
+base address para uma nova URI, e aqui dentro nós vamos colocar WebAppFactory
+
+41
+00:03:27.720 --> 00:03:34.920
+base URL, conforme nós já definimos, tá. localhost 61.000, esse cara aqui, ele é
+
+42
+00:03:34.920 --> 00:03:39.960
+muito importante, porque ele é o base address do client, que vai ser gerado
+
+43
+00:03:39.960 --> 00:03:44.760
+pelo Strawberry Shake, para o nosso catálogo client, tá. Por isso que a porta
+
+44
+00:03:44.760 --> 00:03:49.880
+precisa ser exatamente igual e o host também. E beleza, com esse HTTP Client
+
+45
+00:03:49.880 --> 00:03:54.880
+aqui, nós já conseguimos fazer chamadas, fazer requests para a nossa API. Porém,
+
+46
+00:03:54.880 --> 00:03:58.560
+como eu já expliquei, como eu já dei um spoiler na aula anterior, nós não vamos
+
+47
+00:03:58.560 --> 00:04:03.920
+utilizar esse HTTP Client, nós vamos utilizar esse GraphQL Client aqui. E nós
+
+48
+00:04:03.920 --> 00:04:13.560
+fazemos o seguinte, nós vamos setar ele, GraphQL Client, para ser WebAppFactory
+
+49
+00:04:13.560 --> 00:04:20.360
+services, e nós vamos obter uma instância dele, getRequiredService, opa,
+
+50
+00:04:20.360 --> 00:04:26.880
+getRequiredService, e nós vamos colocar aqui, catalogClient, e nós vamos receber o
+
+51
+00:04:26.880 --> 00:04:31.560
+client aqui dentro, tá. E o problema que eu adiantei para você na aula anterior, que
+
+52
+00:04:31.560 --> 00:04:36.200
+nós teríamos é o seguinte, quando nós obtemos uma instância de catalogClient,
+
+53
+00:04:36.200 --> 00:04:41.440
+claro que ele, por trás dos panos, ele utiliza um HTTP Client, tá. E esse HTTP
+
+54
+00:04:41.440 --> 00:04:46.200
+Client, ele mesmo, quem cria? Nós não conseguimos passar uma instância já
+
+55
+00:04:46.200 --> 00:04:52.160
+criada, ou uma HTTP Client Factory, para dentro do catalogClient. E esse é um
+
+56
+00:04:52.160 --> 00:04:56.800
+problema, porque para que a gente consiga testar utilizando um test server, um
+
+57
+00:04:56.800 --> 00:05:01.040
+servidor em memória, específico para testes, nós precisamos usar esse HTTP
+
+58
+00:05:01.040 --> 00:05:06.520
+Client, que foi gerado pelo método createClient do nosso AppFactory, tá.
+
+59
+00:05:06.520 --> 00:05:10.560
+Então, nós precisamos resolver esse problema. Eu pesquisei, eu procurei
+
+60
+00:05:10.560 --> 00:05:13.720
+entender como nós poderíamos fazer isso, e a melhor forma que eu encontrei de
+
+61
+00:05:13.720 --> 00:05:21.520
+resolver o problema, foi criando um HTTP Message Handler Builder customizado, tá.
+
+62
+00:05:21.520 --> 00:05:24.360
+Então, vamos lá, vamos tentar entender. Eu vou mostrar uma imagem que vai
+
+63
+00:05:24.360 --> 00:05:28.080
+ilustrar aí, um pouquinho do que eu estou falando.
+
+64
+00:05:28.080 --> 00:05:31.800
+Bom, eu estou aqui com a documentação da Microsoft aberta, onde é explicado um
+
+65
+00:05:31.800 --> 00:05:36.960
+pouco o funcionamento de um HTTP Client, tá. Um HTTP Client, ele é composto por uma
+
+66
+00:05:36.960 --> 00:05:42.360
+série de Message Handlers encadeados. Então, eu tenho um Message Handler que recebe
+
+67
+00:05:42.360 --> 00:05:47.280
+um request, faz um determinado processamento aqui, em seguida ele manda
+
+68
+00:05:47.280 --> 00:05:51.320
+esse request para o próximo Message Handler, que manda para o próximo, e assim
+
+69
+00:05:51.320 --> 00:05:54.440
+por diante, até chegar no Message Handler primário.
+
+70
+00:05:54.440 --> 00:05:58.560
+Geralmente, esse Message Handler primário, ele vai ser o Handler, de fato, que vai
+
+71
+00:05:58.560 --> 00:06:02.800
+enviar a requisição pela rede, e vai aguardar uma resposta, tá. Quando ele
+
+72
+00:06:02.800 --> 00:06:06.960
+recebe uma resposta, essa resposta será retornada para cada um dos Handlers aqui,
+
+73
+00:06:06.960 --> 00:06:11.640
+anteriores. Então, cada um dos Handlers tem acesso ao request, e cada um dos
+
+74
+00:06:11.640 --> 00:06:16.040
+Handlers tem acesso a um response. Isso é muito semelhante a um middleware, que nós
+
+75
+00:06:16.040 --> 00:06:21.720
+criamos aqui, para a nossa API, tá. Então, com certeza, se você trabalha com
+
+76
+00:06:21.720 --> 00:06:26.280
+.NET aí, no seu dia a dia, você já precisou criar um Handler, e ali você tem
+
+77
+00:06:26.280 --> 00:06:31.960
+acesso ao request, e tem acesso ao response, para o HTTP Client, é exatamente a
+
+78
+00:06:31.960 --> 00:06:37.600
+mesma coisa, tá. Então, se nós tivermos dois HTTP Clients, que compartilham as
+
+79
+00:06:37.600 --> 00:06:41.880
+mesmas instâncias de Message Handler, esses dois HTTP Clients, eles terão exatamente
+
+80
+00:06:42.200 --> 00:06:47.840
+o mesmo comportamento, tá. Então, quem define o comportamento do HTTP Client,
+
+81
+00:06:47.840 --> 00:06:54.240
+são os Message Handlers. Então, no nosso caso, nós temos o HTTP Client, que foi o HTTP Client
+
+82
+00:06:54.240 --> 00:07:00.080
+gerado pelo nosso Web Application Factory, e nós temos o HTTP Client, que é
+
+83
+00:07:00.080 --> 00:07:06.280
+utilizado pelo Catalog Client, lá do Strawberry Shake. E esse cara, ele é criado
+
+84
+00:07:06.280 --> 00:07:10.960
+pelo próprio container de injeção de dependências da nossa aplicação, tá.
+
+85
+00:07:11.280 --> 00:07:18.160
+Então, o Catalog Client do Strawberry Shake, solicita um HTTP Client, para o container de
+
+86
+00:07:18.160 --> 00:07:23.520
+injeção de dependências. Então, a solução que nós encontramos, para que esses dois
+
+87
+00:07:23.520 --> 00:07:27.240
+Clients, tenham exatamente o mesmo comportamento, façam a chamada para o
+
+88
+00:07:27.240 --> 00:07:34.080
+nosso Test Server, da mesma forma, é nós conseguirmos fazer com que o HTTP Client
+
+89
+00:07:34.080 --> 00:07:42.080
+do Strawberry Shake, utilize o HTTP Client Message Handler, do nosso Test Server, tá.
+
+90
+00:07:42.080 --> 00:07:47.280
+Dessa forma, todas as requisições deles, serão direcionadas para a nossa API, que
+
+91
+00:07:47.280 --> 00:07:52.280
+está rodando ali, no nosso Test Server. Pode ter ficado um pouco obscuro, mas a
+
+92
+00:07:52.280 --> 00:07:56.120
+medida que nós desenvolvermos aqui, eu acho que vai ficar um pouco mais claro, tá.
+
+93
+00:07:56.120 --> 00:08:00.640
+Então, vamos lá. Eu vou fechar aqui, vou voltar para a nossa aplicação, nós não vamos
+
+94
+00:08:00.640 --> 00:08:05.600
+adicionar esse HTTP Client, e o que nós faremos, é criar uma nova classe, chamada
+
+95
+00:08:05.600 --> 00:08:12.320
+Test Server HTTP Message Handler Builder. Então, vamos lá. Eu vou adicionar esse cara
+
+96
+00:08:12.320 --> 00:08:18.640
+aqui em base, tá. Vou adicionar ele aqui dentro. Vamos lá, Test Server HTTP Message
+
+97
+00:08:18.640 --> 00:08:23.960
+Handler Builder, perfeito. E esse cara aqui, essa classe, ela vai ser pública, e ela
+
+98
+00:08:23.960 --> 00:08:36.040
+vai ser implementar a HTTP Message Handler Builder. Beleza, e agora nós vamos implementar
+
+99
+00:08:36.040 --> 00:08:41.880
+os métodos, tá, que estão faltando. Vamos lá, deixa eu ajustar aqui. Implemente
+
+100
+00:08:41.880 --> 00:08:48.440
+interface, perfeito. Agora nós precisamos implementar essas, essas propriedades, e o
+
+101
+00:08:48.440 --> 00:08:52.960
+método build. Mas vamos entender primeiro, o que é essa classe HTTP Message Handler
+
+102
+00:08:52.960 --> 00:08:58.720
+Builder. Vamos voltar para a imagem, tá. Quando nós pedimos um HTTP Client para o
+
+103
+00:08:58.720 --> 00:09:05.840
+nosso container de gestão de dependências, ele utiliza esse cara aqui, esse HTTP Message
+
+104
+00:09:05.840 --> 00:09:12.320
+Handler Builder, que nós acabamos de referenciar, para gerar essa cadeia de Message Handlers,
+
+105
+00:09:12.320 --> 00:09:17.160
+tá. Então, ele vai gerar essa cadeia de Message Handlers, baseado nos Message Handlers
+
+106
+00:09:17.160 --> 00:09:22.760
+que nós registramos, e nos Message Handlers defaults, nos Message Handlers padrões da
+
+107
+00:09:22.760 --> 00:09:28.320
+Microsoft. Bom, se nós quisermos mudar o comportamento de como essa cadeia de Message
+
+108
+00:09:28.320 --> 00:09:35.280
+Handlers é gerada, nós precisamos criar uma classe customizada que estende HTTP Message
+
+109
+00:09:35.280 --> 00:09:38.320
+Handler Builder, né. Na verdade, essa aqui é uma classe, eu disse, eu acho, interface
+
+110
+00:09:38.320 --> 00:09:43.000
+antes, mas é uma classe, então nós precisamos estendê-la. E nós vamos estendê-la para
+
+111
+00:09:43.000 --> 00:09:49.360
+fazer o seguinte, para nós setarmos o primary handler para ser sempre o handler do nosso
+
+112
+00:09:49.360 --> 00:09:56.240
+test server. Dessa forma, todo o HTTP Client gerado pelo nosso container de gestão de
+
+113
+00:09:56.240 --> 00:10:02.240
+dependências para os nossos testes end-to-end, utilizará esse handler desse test server.
+
+114
+00:10:02.240 --> 00:10:08.480
+Então, vamos lá. Vamos passo a passo, né. Primeiro, nós teremos um construtor, eu vou
+
+115
+00:10:08.480 --> 00:10:16.160
+criar aqui, public test server HTTP Message Handler Builder, e esse cara aqui, ele vai
+
+116
+00:10:16.160 --> 00:10:22.120
+receber o nosso test server, que é o cara que nós utilizamos para subir a nossa aplicação
+
+117
+00:10:22.120 --> 00:10:27.520
+para testes, como o próprio nome já diz, test server. E aqui nós podemos pegar o primary
+
+118
+00:10:27.520 --> 00:10:36.440
+handler e setar ele para ser test server create handler. Então, nós estamos obtendo um handler
+
+119
+00:10:36.440 --> 00:10:42.560
+a partir do nosso test server, e nós estamos setando ele no primary handler. A partir desse
+
+120
+00:10:42.560 --> 00:10:49.200
+momento, todas as vezes que alguns serviços solicitaram HTTP Client, será chamado esse
+
+121
+00:10:49.200 --> 00:10:54.360
+test server HTTP Message Handler Builder, que irá setar o primary handler para ser
+
+122
+00:10:54.360 --> 00:11:00.160
+o handler do test server, tá. Então, dessa forma, nós controlamos a pipeline de message
+
+123
+00:11:00.160 --> 00:11:05.200
+handlers de cada um dos HTTP Clients da nossa aplicação. Beleza, agora nós vamos ajustar
+
+124
+00:11:05.240 --> 00:11:10.760
+simplesmente esses caras aqui, deixa eu pegar ele, nós precisamos colocar só um GET e um
+
+125
+00:11:10.760 --> 00:11:16.560
+SET aqui em name, beleza. Nós precisamos colocar um GET e um SET aqui também em primary
+
+126
+00:11:16.560 --> 00:11:23.840
+handler, certo. E para additional handlers, nós vamos deixar simplesmente um GET, e vamos
+
+127
+00:11:23.840 --> 00:11:29.960
+setar uma lista aqui de delegating handler. E aqui dentro de build, nós faremos o seguinte,
+
+128
+00:11:29.960 --> 00:11:36.280
+tá. Nós vamos ter simplesmente um check aqui se primary handler é nulo, se por algum motivo ele
+
+129
+00:11:36.280 --> 00:11:41.680
+for nulo, que nunca deveria acontecer, nós vamos lançar uma exceção, tá. Mas provavelmente não vai
+
+130
+00:11:41.680 --> 00:11:47.840
+acontecer porque nós estamos setando ele aqui, mas caso haja algum método que sobrescreva esse
+
+131
+00:11:47.840 --> 00:11:53.320
+cara aqui dentro, alguma chamada que sobrescreva esse primary handler e sete para nulo, nós vamos
+
+132
+00:11:53.320 --> 00:12:00.640
+fazer a exceção. Em seguida, nós vamos retornar uma chamada ao método createHandlerPipeline, que
+
+133
+00:12:00.640 --> 00:12:07.080
+é um método que pertence ao HTTP Message Handler Builder, que vai criar essa pipeline, utilizando
+
+134
+00:12:07.080 --> 00:12:13.240
+como primary handler o nosso primary handler, que nós acabamos de setar, e qualquer additional
+
+135
+00:12:13.240 --> 00:12:19.960
+handler que possa existir, tá. Então, dessa forma, nós já temos controle total sobre cada HTTP Client
+
+136
+00:12:19.960 --> 00:12:27.000
+criado em nossa aplicação. Para que isso funcione, nós vamos voltar para Custom Web Application
+
+137
+00:12:27.000 --> 00:12:34.960
+Factory, e aqui na configuração de serviços, nós faremos o seguinte, services, add transient, e nós
+
+138
+00:12:34.960 --> 00:12:42.600
+vamos aqui configurar o serviço HTTP Message Handler Builder, tá, que é o serviço utilizado
+
+139
+00:12:42.600 --> 00:12:49.040
+todas as vezes que é necessário criar uma cadeia de message handlers, nós vamos utilizar um service
+
+140
+00:12:49.040 --> 00:12:57.360
+provider, para esse caso, onde nós vamos simplesmente instanciar o nosso test-server HTTP
+
+141
+00:12:57.360 --> 00:13:04.480
+Message Handler Builder, e nós precisamos passar o test-server, e o test-server, ele faz parte desse
+
+142
+00:13:04.480 --> 00:13:11.400
+Web Application Factory, então basta nós referenciarmos ele aqui como sendo server. Server é uma
+
+143
+00:13:11.400 --> 00:13:17.040
+propriedade de Web Application Factory, e nós utilizamos ele para criar o nosso message handler.
+
+144
+00:13:17.040 --> 00:13:22.880
+E perfeito, agora sim, nós temos o comportamento que nós gostaríamos, o comportamento que nós
+
+145
+00:13:22.880 --> 00:13:28.320
+desejamos. E bom, a ideia dessa aula era exatamente essa, é um assunto que primeiro precisa de nós
+
+146
+00:13:28.320 --> 00:13:33.800
+entendermos como funciona essa questão da HTTP Client, os message handlers, e assim por diante, porém é
+
+147
+00:13:33.800 --> 00:13:38.960
+muito interessante, porque pode agregar bastante, tá, entender esse funcionamento da cadeia de
+
+148
+00:13:38.960 --> 00:13:45.200
+message handlers pode nos ajudar, por exemplo, a criar logs para todas as chamadas HTTP na nossa
+
+149
+00:13:45.200 --> 00:13:50.600
+região, nós podemos criar mecanismos de cache, por exemplo, então vamos supor que esse message
+
+150
+00:13:50.600 --> 00:13:56.160
+handler 2 aqui, ele seja um handler responsável por fazer cache, então quando ele recebe um request,
+
+151
+00:13:56.160 --> 00:14:02.720
+ele repassa esse request para o HTTP Client Handler, e quando ele pega o response, ele pode salvar
+
+152
+00:14:02.720 --> 00:14:09.440
+essa resposta num cache, num Redis, por exemplo, ou num cache em memória mesmo, e aí quando ele
+
+153
+00:14:09.440 --> 00:14:15.120
+receber o próximo request, para a mesma rota, com os mesmos parâmetros, ele pode verificar, opa,
+
+154
+00:14:15.120 --> 00:14:20.400
+eu já tenho essa resposta aqui em cache, então não vou chamar o HTTP Client Handler, eu já vou
+
+155
+00:14:20.400 --> 00:14:25.120
+retornar diretamente essa resposta, tá. Uma outra coisa que nós podemos fazer com message handlers
+
+156
+00:14:25.120 --> 00:14:31.400
+também, é por exemplo, adicionar um token, um token de autorização, nós podemos verificar se o request
+
+157
+00:14:31.400 --> 00:14:37.040
+possui um token válido, se ele possui, beleza, só encaminha para o próximo handler, caso contrário,
+
+158
+00:14:37.040 --> 00:14:44.000
+faz uma chamada para o endpoint que vai nos retornar num access token, e seta o header authorization
+
+159
+00:14:44.000 --> 00:14:49.600
+desse access token, tá. Então eu acho que foi legal a oportunidade que nós tivemos aqui,
+
+160
+00:14:49.600 --> 00:14:56.640
+de termos esse problema, e de nós revisarmos um pouco os conceitos básicos para desenvolvimento,
+
+161
+00:14:56.640 --> 00:15:00.720
+coisas que vão ser importantes no nosso dia a dia. Eu espero que você tenha gostado,
+
+162
+00:15:00.720 --> 00:15:03.680
+que você esteja gostando, e nós nos vemos na nossa próxima aula.
+

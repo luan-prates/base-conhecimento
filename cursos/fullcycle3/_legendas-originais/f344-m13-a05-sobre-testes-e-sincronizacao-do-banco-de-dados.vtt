@@ -1,0 +1,442 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:02.000
+Salve, data, beleza?
+
+2
+00:00:02.040 --> 00:00:04.000
+Continua a nossa saga aqui no nosso CodeFlix,
+
+3
+00:00:04.040 --> 00:00:05.700
+nossa admin do catálogo.
+
+4
+00:00:05.740 --> 00:00:09.000
+Uma vez, então, terminada essa parte de migrações,
+
+5
+00:00:09.040 --> 00:00:13.000
+nós vamos discutir um assunto muito importante nessa aula,
+
+6
+00:00:13.040 --> 00:00:18.000
+que é como validar, de fato,
+
+7
+00:00:18.040 --> 00:00:21.000
+a nossa aplicação com os testes ali
+
+8
+00:00:21.040 --> 00:00:25.000
+com o banco de dados que vai ser formado pelas migrações.
+
+9
+00:00:25.040 --> 00:00:29.000
+Porque, em produção, o que vai valer são as migrações.
+
+10
+00:00:29.000 --> 00:00:34.000
+Aqueles testes que nós estamos fazendo ali de integração
+
+11
+00:00:34.040 --> 00:00:40.000
+e de end-to-end estão utilizando aquela base ali do SQLite
+
+12
+00:00:40.040 --> 00:00:42.000
+que ele joga lá todo o banco de dados de uma vez.
+
+13
+00:00:44.000 --> 00:00:47.000
+Mas aí a gente acaba criando dois caminhos
+
+14
+00:00:47.040 --> 00:00:48.000
+da forma que está no momento,
+
+15
+00:00:48.040 --> 00:00:51.000
+porque não tem garantia, de fato,
+
+16
+00:00:51.040 --> 00:00:54.000
+se as migrações estão certinhas ali e tal,
+
+17
+00:00:54.040 --> 00:00:56.000
+de acordo com as minhas regras de negócio.
+
+18
+00:00:56.000 --> 00:00:59.000
+E como a gente faria para poder conciliar?
+
+19
+00:00:59.040 --> 00:01:01.000
+Essa é a questão.
+
+20
+00:01:01.040 --> 00:01:02.000
+Então, vamos aqui para o VS Code
+
+21
+00:01:02.040 --> 00:01:04.000
+para a gente poder discutir algumas coisas.
+
+22
+00:01:06.000 --> 00:01:07.000
+Primeiro ponto.
+
+23
+00:01:08.000 --> 00:01:12.000
+Determinadas bibliotecas, determinados ORMs,
+
+24
+00:01:12.040 --> 00:01:18.000
+eles conseguem fazer uma validação
+
+25
+00:01:18.040 --> 00:01:24.000
+de sincronização do esquema do banco.
+
+26
+00:01:25.000 --> 00:01:27.000
+Então, por exemplo,
+
+27
+00:01:27.040 --> 00:01:31.000
+uma forma interessante da gente trabalhar seria
+
+28
+00:01:31.040 --> 00:01:39.000
+eu pego, via teste, rodo as migrações.
+
+29
+00:01:42.000 --> 00:01:43.000
+Beleza.
+
+30
+00:01:43.040 --> 00:01:49.000
+Aí eu rodo a parte de validar a sincronização.
+
+31
+00:01:50.000 --> 00:01:53.000
+Normalmente esse comando aqui, ele vai dar um OK
+
+32
+00:01:53.040 --> 00:01:56.000
+quando ele vê que não há diferença nenhuma.
+
+33
+00:01:58.000 --> 00:02:01.000
+Então, se eu rodar esse teste com esse tipo de LIB,
+
+34
+00:02:03.000 --> 00:02:06.000
+eu sei que as minhas entidades ali
+
+35
+00:02:06.040 --> 00:02:08.000
+que vão ser carregadas automaticamente
+
+36
+00:02:08.040 --> 00:02:11.000
+nos testes para o banco estão totalmente OK.
+
+37
+00:02:12.000 --> 00:02:14.000
+Então, os meus testes de integração,
+
+38
+00:02:14.040 --> 00:02:16.000
+meus testes end-to-end,
+
+39
+00:02:16.000 --> 00:02:18.000
+meus testes end-to-end,
+
+40
+00:02:18.040 --> 00:02:20.000
+podem rodar carregados diretamente.
+
+41
+00:02:21.000 --> 00:02:27.000
+Mas o caso do SQLizing e de outras LIBs também não é esse.
+
+42
+00:02:27.040 --> 00:02:29.000
+Ele não tem esse comando aqui para poder validar.
+
+43
+00:02:30.000 --> 00:02:35.000
+Você vai até encontrar LIBs na comunidade do SQLizing
+
+44
+00:02:35.040 --> 00:02:36.000
+que colocam isso,
+
+45
+00:02:36.040 --> 00:02:39.000
+mas essas LIBs não são devidamente confiáveis,
+
+46
+00:02:39.040 --> 00:02:45.000
+porque depende muito do tipo de dado
+
+47
+00:02:45.000 --> 00:02:47.000
+que você está armazenando no banco.
+
+48
+00:02:47.040 --> 00:02:53.000
+Então, a gente tem tipo inteiro, double,
+
+49
+00:02:54.000 --> 00:02:56.000
+varchar lá no banco de dados,
+
+50
+00:02:56.040 --> 00:03:00.000
+essas LIBs normalmente não vão garantir todos os campos.
+
+51
+00:03:00.040 --> 00:03:02.000
+Então, se você rodar com elas,
+
+52
+00:03:03.000 --> 00:03:06.000
+o processo aqui está correndo o risco de...
+
+53
+00:03:06.040 --> 00:03:08.000
+Pelo menos já seria uma ajuda.
+
+54
+00:03:09.000 --> 00:03:13.000
+Mas como seria então o caminho para que a gente tenha confiança
+
+55
+00:03:13.000 --> 00:03:16.000
+que eu estou rodando os meus testes de integração end-to-end,
+
+56
+00:03:16.040 --> 00:03:21.000
+mas não está discrepante ali com as minhas migrações?
+
+57
+00:03:21.040 --> 00:03:24.000
+Como que eu consigo garantir a integridade, a consistência disso?
+
+58
+00:03:26.000 --> 00:03:29.000
+Nós podemos criar um teste
+
+59
+00:03:31.000 --> 00:03:37.000
+em que eu vou gerar o esquema do banco
+
+60
+00:03:37.000 --> 00:03:43.000
+via os models mesmo do banco de dados.
+
+61
+00:03:47.000 --> 00:03:49.000
+Nesse teste, vamos colocar assim,
+
+62
+00:03:49.040 --> 00:03:51.000
+teste de validação do esquema.
+
+63
+00:03:56.000 --> 00:04:01.000
+Então, a primeira coisa, eu vou gerar esse esquema com os models
+
+64
+00:04:02.000 --> 00:04:05.000
+e aí eu vou gerar um outro esquema
+
+65
+00:04:07.000 --> 00:04:11.000
+que tem que ser com um banco de dados com outro nome,
+
+66
+00:04:11.040 --> 00:04:12.000
+via migrações.
+
+67
+00:04:12.040 --> 00:04:15.000
+O Pilot está entendendo a ideia que eu vou explicar,
+
+68
+00:04:15.040 --> 00:04:17.000
+ele está antecipando.
+
+69
+00:04:18.000 --> 00:04:22.000
+Aí, bancos de dados vão acabar tendo comandos
+
+70
+00:04:22.040 --> 00:04:24.000
+para a gente poder fazer um dump do banco,
+
+71
+00:04:24.040 --> 00:04:29.000
+eu consigo gerar o SQL, que seria o backup.
+
+72
+00:04:30.000 --> 00:04:31.000
+Então,
+
+73
+00:04:32.000 --> 00:04:42.000
+gero um dump do esquema 1 e esquema 2,
+
+74
+00:04:43.000 --> 00:04:45.000
+que são esses dois aqui de cima.
+
+75
+00:04:46.000 --> 00:04:48.000
+E aí eu faço a comparação.
+
+76
+00:04:50.000 --> 00:04:53.000
+A gente tem ferramentas de Linux ou qualquer outra coisa,
+
+77
+00:04:53.040 --> 00:04:58.000
+eu faço ali a comparação de dois conteúdos de texto
+
+78
+00:04:58.040 --> 00:05:00.000
+para ver se eles têm alguma diferença.
+
+79
+00:05:02.000 --> 00:05:05.000
+E o que a gente espera é que eles sejam realmente idênticos.
+
+80
+00:05:08.000 --> 00:05:12.000
+E esse teste, ele já valida para mim esse cenário,
+
+81
+00:05:12.040 --> 00:05:14.000
+porque no momento que eu vou dar esse teste,
+
+82
+00:05:14.040 --> 00:05:17.000
+se está tudo ok, eu tenho confiança lá que
+
+83
+00:05:17.040 --> 00:05:19.000
+os meus testes de integração end-to-end
+
+84
+00:05:19.040 --> 00:05:24.000
+que estão jogando o banco automaticamente com os models
+
+85
+00:05:24.040 --> 00:05:26.000
+está consistente com as minhas migrações.
+
+86
+00:05:27.000 --> 00:05:31.000
+Então, esse teste aqui também, eu vou deixar ele como um extra
+
+87
+00:05:31.040 --> 00:05:35.000
+para a gente poder cuidar, porque a gente tem outros assuntos
+
+88
+00:05:35.040 --> 00:05:39.000
+aqui a cuidar no curso, senão a gente fica fazendo
+
+89
+00:05:39.040 --> 00:05:42.000
+essas otimizações, como aquela de ficar criando vários bancos de dados.
+
+90
+00:05:42.040 --> 00:05:46.000
+Mas eu já dei aqui justamente a ideia do que a gente faz,
+
+91
+00:05:46.040 --> 00:05:47.000
+que é isso aqui.
+
+92
+00:05:47.040 --> 00:05:51.000
+Evita que a gente fique usando as migrações nos testes,
+
+93
+00:05:52.000 --> 00:05:55.000
+porque seria bem lento, porque a cada teste...
+
+94
+00:05:55.040 --> 00:05:58.000
+Vamos supor que aqui você teria poucas migrações,
+
+95
+00:05:58.040 --> 00:06:00.000
+mas à medida que você vai evoluindo a sua aplicação,
+
+96
+00:06:00.040 --> 00:06:03.000
+você vai ter 50 migrações, 100 migrações.
+
+97
+00:06:03.040 --> 00:06:07.000
+Imagina a cada teste você ter que rodar todas
+
+98
+00:06:07.040 --> 00:06:09.000
+e depois desfazer todas.
+
+99
+00:06:09.040 --> 00:06:13.000
+Até que desfazer, você poderia fazer um comando só lá
+
+100
+00:06:13.040 --> 00:06:18.000
+para poder fazer um drop table, mas não seria nada efetivo.
+
+101
+00:06:18.000 --> 00:06:23.000
+Então, essa ideia aqui com essa execução
+
+102
+00:06:23.040 --> 00:06:26.000
+é uma forma de resolver, a gente tem N outras formas,
+
+103
+00:06:26.040 --> 00:06:29.000
+mas é uma forma bem eficiente, porque eu concentrei tudo
+
+104
+00:06:29.040 --> 00:06:32.000
+num teste só, mas ele tem que ser rodado exatamente
+
+105
+00:06:32.040 --> 00:06:35.000
+no MySQL, que é o banco de produção.
+
+106
+00:06:38.000 --> 00:06:39.000
+Ficou de bola, pessoal.
+
+107
+00:06:39.040 --> 00:06:44.000
+Então, essa dica vai ficar como a nossa reflexão aqui.
+
+108
+00:06:44.040 --> 00:06:46.000
+Vamos evoluindo para outros assuntos aqui do curso.
+
+109
+00:06:46.040 --> 00:06:47.000
+É isso aí.
+
+110
+00:06:47.040 --> 00:06:48.000
+E até a próxima.
+

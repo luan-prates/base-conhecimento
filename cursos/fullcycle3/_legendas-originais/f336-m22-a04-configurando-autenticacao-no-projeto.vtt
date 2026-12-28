@@ -1,0 +1,914 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.000
+Olá pessoal, sejam muito bem-vindos a mais uma aula aqui do nosso curso, e nessa aula nós iremos habilitar a autenticação na nossa aplicação.
+
+2
+00:00:06.000 --> 00:00:13.000
+Dessa forma, para acessar qualquer endpoint da nossa aplicação, nós precisamos ter um token válido.
+
+3
+00:00:13.000 --> 00:00:17.000
+Então, nós precisamos também adicionar mecanismos de validação de token,
+
+4
+00:00:17.000 --> 00:00:23.000
+e nós temos alguns packets do próprio Key Cloak que vão nos ajudar bastante com essa validação.
+
+5
+00:00:23.000 --> 00:00:28.000
+Lembrando, pessoal, que há uma diferença entre autenticação e autorização.
+
+6
+00:00:28.000 --> 00:00:30.000
+Nessa aula nós vamos trabalhar com autenticação.
+
+7
+00:00:30.000 --> 00:00:37.000
+Autenticação refere-se simplesmente ao processo de validar se o usuário é quem ele diz ser de fato,
+
+8
+00:00:37.000 --> 00:00:43.000
+porque às vezes nós podemos receber um token, nós podemos fazer o decode, nós podemos verificar as informações do usuário,
+
+9
+00:00:43.000 --> 00:00:48.000
+podemos verificar que ele tem uma determinada role, por exemplo, ele tem a role Catalog Admin,
+
+10
+00:00:48.000 --> 00:00:54.000
+esse token ele não expirou ainda, tudo certo, porém às vezes é um token forjado.
+
+11
+00:00:54.000 --> 00:00:58.000
+Às vezes, na hora de nós validarmos com o nosso Identity Provider,
+
+12
+00:00:58.000 --> 00:01:02.000
+o Identity Provider nos responde que não foi ele quem emitiu aquele token.
+
+13
+00:01:02.000 --> 00:01:08.000
+Então, nós temos que ter essa integração com o Key Cloak para que haja essa validação corretamente
+
+14
+00:01:08.000 --> 00:01:10.000
+e a nossa aplicação esteja segura.
+
+15
+00:01:10.000 --> 00:01:12.000
+Existem duas formas de validação.
+
+16
+00:01:12.000 --> 00:01:19.000
+Existe a forma online, onde a nossa aplicação se comunica com o Key Cloak para verificar se o token é válido ou não.
+
+17
+00:01:19.000 --> 00:01:25.000
+Existe também uma validação offline, onde a nossa aplicação faz o download dos certificados públicos do Key Cloak,
+
+18
+00:01:25.000 --> 00:01:29.000
+então executa a própria validação aqui sem consultar o Key Cloak.
+
+19
+00:01:29.000 --> 00:01:35.000
+Nós vamos trabalhar com a validação online, porém a validação offline também não é muito difícil,
+
+20
+00:01:35.000 --> 00:01:41.000
+vocês podem dar uma pesquisada aí, vão precisar adicionar algumas configurações, algumas coisas a mais,
+
+21
+00:01:41.000 --> 00:01:46.000
+porém, para o nosso caso, a validação online já será suficiente.
+
+22
+00:01:46.000 --> 00:01:53.000
+Muitas vezes a validação offline é interessante quando nós queremos trabalhar com aplicações de alta performance
+
+23
+00:01:53.000 --> 00:01:57.000
+e a latência é um requisito muito importante na nossa aplicação.
+
+24
+00:01:57.000 --> 00:02:05.000
+Nossa aplicação precisa ter baixa latência, nós podemos diminuir a latência entre a comunicação da nossa aplicação com o Key Cloak.
+
+25
+00:02:05.000 --> 00:02:07.000
+Beleza? Então vamos lá.
+
+26
+00:02:07.000 --> 00:02:11.000
+O primeiro passo, pessoal, que nós precisamos executar aqui é adicionar os pacotes,
+
+27
+00:02:11.000 --> 00:02:17.000
+adicionar os packages que a nossa aplicação precisa para habilitar a autenticação e se comunicar com o Key Cloak.
+
+28
+00:02:17.000 --> 00:02:23.000
+Eu vou colar aqui no projeto API, no csproje do projeto API.
+
+29
+00:02:23.000 --> 00:02:29.000
+Nós temos quatro pacotes, pessoal. O primeiro deles é o identitymodel.aspnetcore,
+
+30
+00:02:29.000 --> 00:02:34.000
+esse daqui está um pouco mais relacionado com a parte de autorização, ele tem algumas features que nos possibilitam
+
+31
+00:02:34.000 --> 00:02:38.000
+validar o token do usuário de acordo com as roles que ele tem,
+
+32
+00:02:38.000 --> 00:02:43.000
+ou criar policies de autorização que facilitam bastante a validação de acesso,
+
+33
+00:02:43.000 --> 00:02:48.000
+a validação de rotas autorizadas ou não para um determinado usuário, beleza?
+
+34
+00:02:48.000 --> 00:02:53.000
+Nós vamos ter também aqui um package mais direcionado ao Key Cloak,
+
+35
+00:02:53.000 --> 00:02:57.000
+as configurações de autenticação da nossa aplicação com o Key Cloak.
+
+36
+00:02:57.000 --> 00:03:02.000
+Temos também um pacote relacionado à autorização com o Key Cloak também,
+
+37
+00:03:02.000 --> 00:03:12.000
+e o refit httpclientfactory, que é um requisito aqui para nós trabalharmos com o Key Cloak, com esses dois packages, beleza?
+
+38
+00:03:12.000 --> 00:03:16.000
+Então, eu vou salvar aqui, estou trabalhando com essas versões que vocês estão vendo,
+
+39
+00:03:16.000 --> 00:03:26.000
+identitymodel 4.3.0 para o Key Cloak, ambos os packages são 1.5.2 e o refit 7.0.0,
+
+40
+00:03:26.000 --> 00:03:35.000
+validem aí se no momento de vocês estarem estudando e criando esse projeto, se já não tem versões mais atuais,
+
+41
+00:03:35.000 --> 00:03:38.000
+e garantam aí a compatibilidade entre versões, beleza?
+
+42
+00:03:38.000 --> 00:03:44.000
+Então, nós já temos aqui a configuração dos pacotes, e agora nós iremos criar uma classe aqui dentro de configuration,
+
+43
+00:03:44.000 --> 00:03:47.000
+chamada SecurityConfiguration.
+
+44
+00:03:56.000 --> 00:04:01.000
+Pessoal, essa classe ela será pública, será estática, porque nós teremos aqui métodos de extensão,
+
+45
+00:04:01.000 --> 00:04:04.000
+nós iremos estender o nosso IServiceCollection.
+
+46
+00:04:04.000 --> 00:04:10.000
+Então, nós iremos criar um método estático que retorna um IServiceCollection chamado AddSecurity,
+
+47
+00:04:10.000 --> 00:04:15.000
+onde nós iremos colocar as configurações de segurança, tanto relacionadas à autenticação como à autorização,
+
+48
+00:04:16.000 --> 00:04:22.000
+e para isso nós vamos estender o IServiceCollection, vamos chamar aqui de Services,
+
+49
+00:04:23.000 --> 00:04:32.000
+e nós iremos precisar também do IConfiguration, então vamos aqui receber o Configuration como parâmetro, beleza?
+
+50
+00:04:32.000 --> 00:04:36.000
+Agora nós vamos de fato trabalhar aqui neste método.
+
+51
+00:04:36.000 --> 00:04:47.000
+E a primeira coisa que nós precisamos fazer é chamar o nosso serviço, Services, e chamar AddKeyCloakAuthentication,
+
+52
+00:04:47.000 --> 00:04:50.000
+e passar o nosso Configuration.
+
+53
+00:04:51.000 --> 00:04:55.000
+E pessoal, por incrível que pareça, é simplesmente isso.
+
+54
+00:04:55.000 --> 00:04:59.000
+Dessa forma nós já estamos habilitando a integração da nossa aplicação com o KeyCloak.
+
+55
+00:04:59.000 --> 00:05:02.000
+Mas aí vocês vão se perguntar, mas por que eu estou passando o Configuration aqui?
+
+56
+00:05:02.000 --> 00:05:06.000
+Nós não colocamos nada no nosso AppSettings, bom, nós vamos fazer isso ainda,
+
+57
+00:05:06.000 --> 00:05:15.000
+e é do Configuration que este AddKeyCloakAuthentication vai buscar todas as configurações para se conectar com o host do KeyCloak,
+
+58
+00:05:15.000 --> 00:05:19.000
+as informações de ClientID, ClientSecrets, e assim por diante.
+
+59
+00:05:19.000 --> 00:05:23.000
+E bom, como nós colocamos essas informações lá no AppSettings?
+
+60
+00:05:23.000 --> 00:05:30.000
+Nós vamos aqui acessar primeiro o KeyCloak, vamos fazer o login,
+
+61
+00:05:30.000 --> 00:05:36.000
+deixa eu só ajustar aqui, redimensionar a tela para vocês visualizarem, beleza?
+
+62
+00:05:36.000 --> 00:05:42.000
+Vou fazer o login, admin, beleza?
+
+63
+00:05:42.000 --> 00:05:46.000
+Vou acessar o cliente, eu já estou aqui na verdade com o cliente selecionado,
+
+64
+00:05:46.000 --> 00:05:50.000
+mas eu vou voltar aqui na página de clientes, na tela de clientes,
+
+65
+00:05:50.000 --> 00:05:56.000
+vou clicar em FC3 Catalog Admin, e vou clicar aqui em Download Adapter Config,
+
+66
+00:05:56.000 --> 00:06:02.000
+e ele já entrega, pessoal, toda a configuração que nós precisamos adicionar lá no AppSettings, e é isso.
+
+67
+00:06:02.000 --> 00:06:08.000
+Então nós vamos aqui no nosso AppSettings, vamos colocar aqui em Development primeiro,
+
+68
+00:06:08.000 --> 00:06:12.000
+e nós vamos colocar toda essa configuração na chave KeyCloak,
+
+69
+00:06:12.000 --> 00:06:16.000
+bastante importante manter essa mesma nomenclatura aqui.
+
+70
+00:06:16.000 --> 00:06:23.000
+E é isso, pessoal, dessa forma o Package do KeyCloak será capaz de identificar todas as configurações.
+
+71
+00:06:23.000 --> 00:06:29.000
+Aqui nós temos o nosso Realm, o Server, o URL, e aqui um ponto bastante importante,
+
+72
+00:06:29.000 --> 00:06:35.000
+nós precisamos trocar tanto o host quanto a porta, uma vez que a nossa aplicação vai rodar no Docker,
+
+73
+00:06:35.000 --> 00:06:41.000
+ela vai rodar num container no Docker, e ela precisa se comunicar com outro container que está rodando na mesma rede.
+
+74
+00:06:42.000 --> 00:06:47.000
+E é por isso, pessoal, que no nosso Docker Compose, vamos validar aqui no KeyCloak,
+
+75
+00:06:47.000 --> 00:06:54.000
+nós especificamos que o hostname é KeyCloak, o que significa que qualquer container rodando nessa mesma rede
+
+76
+00:06:54.000 --> 00:06:59.000
+conseguirá acessar o host do KeyCloak através do hostname KeyCloak.
+
+77
+00:06:59.000 --> 00:07:06.000
+E a porta, pessoal, ela não é a porta 8443, porque essa é a porta que nós utilizamos para acessar de fora do container.
+
+78
+00:07:06.000 --> 00:07:13.000
+Quando nós estamos na mesma rede que o nosso container está rodando, nós vamos utilizar a porta 8080.
+
+79
+00:07:13.000 --> 00:07:20.000
+Então, vamos somente alterar esses parâmetros, vamos lá pegar o KeyCloak aqui, alterar localhost por KeyCloak,
+
+80
+00:07:20.000 --> 00:07:23.000
+e agora 8080.
+
+81
+00:07:23.000 --> 00:07:30.000
+Aqui, pessoal, uma outra coisa bem importante é esse SSL required.
+
+82
+00:07:30.000 --> 00:07:35.000
+Nós vamos precisar de colocar none, porque nós não queremos validar o SSL.
+
+83
+00:07:35.000 --> 00:07:41.000
+Nós estamos aqui em ambiente de desenvolvimento somente, então, nós não precisamos ter um certificado válido,
+
+84
+00:07:41.000 --> 00:07:45.000
+rodar sobre HTTPS, vamos deixar como none aqui, que é o suficiente para nós testarmos.
+
+85
+00:07:45.000 --> 00:07:50.000
+Resource, que é o nosso Client ID FC3 Catalog Admin, certo?
+
+86
+00:07:50.000 --> 00:07:53.000
+Verify Token Audience True, certinho.
+
+87
+00:07:53.000 --> 00:08:02.000
+Aqui nós temos as nossas credenciais, o nosso Client Secret, e Confidential Ports nós vamos manter aqui dessa forma como default, beleza?
+
+88
+00:08:02.000 --> 00:08:07.000
+Então é isso, nós já temos aqui tudo configurado, vamos simplesmente aqui no nosso programa,
+
+89
+00:08:07.000 --> 00:08:18.000
+chamar um AddSecurity, passando o nosso Builder.Configuration, certo?
+
+90
+00:08:19.000 --> 00:08:23.000
+Builder.Configuration, e aqui também nós precisamos dizer o seguinte,
+
+91
+00:08:23.000 --> 00:08:27.000
+que a nossa aplicação está utilizando Authentication.
+
+92
+00:08:29.000 --> 00:08:34.000
+Beleza, pessoal? Então, temos aqui, eu acho que já temos tudo configurado,
+
+93
+00:08:34.000 --> 00:08:41.000
+deixa eu só conferir se eu estou me esquecendo de algum detalhe, mas eu acho que é isso mesmo.
+
+94
+00:08:41.000 --> 00:08:44.000
+Por enquanto nós vamos manter dessa forma.
+
+95
+00:08:44.000 --> 00:08:54.000
+Vamos executar, vamos executar e vamos verificar se agora todos os Endpoints precisam de um token para validação de acesso.
+
+96
+00:08:54.000 --> 00:08:58.000
+Porém agora eu estou me lembrando de um pequeno detalhe pessoal, que é o seguinte,
+
+97
+00:08:58.000 --> 00:09:04.000
+nós temos aqui a parte de documentação, nós temos aqui o AddUseCases,
+
+98
+00:09:04.000 --> 00:09:07.000
+onde nós configuramos a parte de documentação, se eu não estou enganado.
+
+99
+00:09:07.000 --> 00:09:14.000
+Deixa eu só validar aqui, onde nós estamos trabalhando com isso, se não, não é nessa parte.
+
+100
+00:09:14.000 --> 00:09:22.000
+AddMessageConsumer, AddConfigureControllers, AddDocumentation, nós temos aqui um AddDocumentation,
+
+101
+00:09:22.000 --> 00:09:29.000
+está sendo chamado aqui, na nossa configuração do ConfigureControllers,
+
+102
+00:09:29.000 --> 00:09:32.000
+e aqui nós estamos configurando o Swagger, certo?
+
+103
+00:09:32.000 --> 00:09:41.000
+Porém pessoal, nós precisamos fazer um ajuste aqui para que agora o Swagger nos permita passar um token para cada requisição, beleza?
+
+104
+00:09:41.000 --> 00:09:45.000
+Eu vou copiar um trecho de código aqui, não faz sentido nós colocarmos linha a linha,
+
+105
+00:09:45.000 --> 00:09:50.000
+porque isso aqui é justamente aquele tipo de código que toda vez que nós precisarmos de colocar,
+
+106
+00:09:50.000 --> 00:09:55.000
+que vai ser somente uma vez para cada aplicação, nós vamos procurar na internet, vamos procurar em algum lugar
+
+107
+00:09:55.000 --> 00:09:59.000
+para termos esse ajuste, para termos essa porção de código,
+
+108
+00:09:59.000 --> 00:10:05.000
+ou agora com o GitHub Copilot e todas essas ferramentas de inteligência artificial,
+
+109
+00:10:05.000 --> 00:10:07.000
+elas mesmas já podem fazer por nós.
+
+110
+00:10:07.000 --> 00:10:12.000
+Mas aqui no caso, eu vou copiar todo esse trecho aqui,
+
+111
+00:10:12.000 --> 00:10:17.000
+vocês têm acesso ao projeto, vocês podem pegar aqui do projeto lá no GitHub,
+
+112
+00:10:17.000 --> 00:10:20.000
+e eu vou substituir a linha 29 por esse trecho de código.
+
+113
+00:10:20.000 --> 00:10:23.000
+Então, nós estamos aqui adicionando o Swagger Generation,
+
+114
+00:10:23.000 --> 00:10:27.000
+estamos especificando aqui uma versão, estamos especificando um título,
+
+115
+00:10:27.000 --> 00:10:31.000
+e aqui nós estamos adicionando definições de segurança,
+
+116
+00:10:31.000 --> 00:10:34.000
+estamos dizendo, olha, a nossa aplicação precisa de um Bear Token,
+
+117
+00:10:34.000 --> 00:10:36.000
+que é o tipo de token que nós estamos utilizando.
+
+118
+00:10:36.000 --> 00:10:43.000
+Onde nós vamos enviar o token, a descrição, o nome, o tipo, o formato e o esquema.
+
+119
+00:10:43.000 --> 00:10:47.000
+E aqui nós estamos também definindo o Security Requirement,
+
+120
+00:10:47.000 --> 00:10:51.000
+dizendo que nós precisamos aí desse Security Requirement
+
+121
+00:10:51.000 --> 00:10:55.000
+para acessar os recursos da nossa aplicação, beleza?
+
+122
+00:10:55.000 --> 00:11:01.000
+Então, ajuste bem simples, e agora é a hora de nós verificarmos se de fato está funcionando.
+
+123
+00:11:01.000 --> 00:11:03.000
+Vamos rodar o Docker.
+
+124
+00:11:07.000 --> 00:11:11.000
+Temos erros aqui, vamos validar aqui qual é o problema.
+
+125
+00:11:14.000 --> 00:11:16.000
+Vou dar aqui um clean na solution.
+
+126
+00:11:19.000 --> 00:11:22.000
+E vamos tentar rodar novamente.
+
+127
+00:11:28.000 --> 00:11:31.000
+Beleza, a nossa aplicação subiu, por algum motivo tinha dado aquele problema,
+
+128
+00:11:31.000 --> 00:11:34.000
+eu dei um clean, e aparentemente nós já não temos problema.
+
+129
+00:11:34.000 --> 00:11:37.000
+Vamos esperar simplesmente o navegador abrir,
+
+130
+00:11:37.000 --> 00:11:40.000
+se não houver nenhum problema de comunicação com o Kikloke, né?
+
+131
+00:11:41.000 --> 00:11:46.000
+Beleza, olha aqui, eu já tenho o meu navegador aberto no Swagger da nossa aplicação.
+
+132
+00:11:46.000 --> 00:11:50.000
+E aqui o que vocês já podem verificar é que nós temos agora um botão Authorize.
+
+133
+00:11:50.000 --> 00:11:53.000
+Então, através desse botão, nós conseguimos acessar essa janela
+
+134
+00:11:53.000 --> 00:11:57.000
+onde nós vamos colocar o nosso token de acesso.
+
+135
+00:11:57.000 --> 00:12:01.000
+Então, nós vamos abrir agora o Postman e vamos solicitar um token de acesso.
+
+136
+00:12:01.000 --> 00:12:08.000
+Eu vou solicitar aqui com o usuário vídeos e a senha é 123456, vamos lá.
+
+137
+00:12:08.000 --> 00:12:11.000
+Beleza, nós já temos um access token,
+
+138
+00:12:11.000 --> 00:12:15.000
+e eu já vou adiantar para vocês que esse access token aqui não vai funcionar,
+
+139
+00:12:15.000 --> 00:12:21.000
+mas vamos simplesmente executar aqui para depois nós entendermos o porquê de não funcionar.
+
+140
+00:12:21.000 --> 00:12:23.000
+Perfeito, vamos fechar aqui.
+
+141
+00:12:25.000 --> 00:12:28.000
+Vamos chamar qualquer endpoint, castmembers, por exemplo,
+
+142
+00:12:28.000 --> 00:12:34.000
+com parâmetros aqui a quaisquer, e vamos validar, vamos verificar se funciona.
+
+143
+00:12:34.000 --> 00:12:37.000
+Olha, nós temos um 200, tudo ok.
+
+144
+00:12:37.000 --> 00:12:43.000
+Nossa aplicação, então, não está requerendo um token válido, na verdade,
+
+145
+00:12:43.000 --> 00:12:46.000
+porque acontece o seguinte, pessoal, eu esqueci de um detalhe.
+
+146
+00:12:47.000 --> 00:12:49.000
+Nós vamos voltar aqui na nossa aplicação.
+
+147
+00:12:50.000 --> 00:12:52.000
+Então, nós vamos fazer o seguinte.
+
+148
+00:12:54.000 --> 00:12:58.000
+Nós precisamos adicionar algumas annotations nos nossos controllers.
+
+149
+00:12:58.000 --> 00:13:05.000
+Nós precisamos dizer que, olha, para acessar os endpoints desse controller,
+
+150
+00:13:05.000 --> 00:13:11.000
+o usuário precisa estar autenticado, e nós colocamos isso através do atributo authorize.
+
+151
+00:13:12.000 --> 00:13:15.000
+Vamos para categorias, vamos colocar aqui também.
+
+152
+00:13:19.000 --> 00:13:30.000
+Vamos agora até genries, e vamos colocar aqui genries, authorize nesse mesmo controller, perfeito.
+
+153
+00:13:30.000 --> 00:13:33.000
+E agora nós vamos fazer isso também para vídeos.
+
+154
+00:13:35.000 --> 00:13:40.000
+É bastante importante nós dizermos que o usuário precisa estar autenticado.
+
+155
+00:13:42.000 --> 00:13:50.000
+Agora eu vou esperar que a aplicação suba, que a gente consiga tentar fazer outra chamada no mesmo endpoint.
+
+156
+00:13:50.000 --> 00:13:53.000
+Então, vamos lá, aqui está o navegador.
+
+157
+00:13:55.000 --> 00:13:58.000
+Primeiro, vamos tentar fazer a chamada sem passar nenhum token.
+
+158
+00:13:58.000 --> 00:14:04.000
+Vamos verificar se nós recebemos um 401, realmente nós recebemos um 401.
+
+159
+00:14:04.000 --> 00:14:06.000
+Agora nós vamos copiar o token.
+
+160
+00:14:09.000 --> 00:14:11.000
+Vamos adicionar aqui no nosso authorize.
+
+161
+00:14:12.000 --> 00:14:15.000
+Vamos fechar, e vamos tentar executar novamente.
+
+162
+00:14:15.000 --> 00:14:19.000
+E nós temos um 401, nós temos um problema aqui.
+
+163
+00:14:19.000 --> 00:14:21.000
+E agora nós temos uma mensagem de erro, olha.
+
+164
+00:14:21.000 --> 00:14:24.000
+BearErrorInvalidToken, por quê?
+
+165
+00:14:24.000 --> 00:14:29.000
+Porque o emissor localhost 8443 é inválido.
+
+166
+00:14:29.000 --> 00:14:31.000
+Pessoal, isso parece bastante estranho, né?
+
+167
+00:14:31.000 --> 00:14:34.000
+Vamos dar uma olhada primeiro no nosso Axis Token.
+
+168
+00:14:34.000 --> 00:14:36.000
+Eu vou pegar aqui o Axis Token.
+
+169
+00:14:38.000 --> 00:14:39.000
+Copiar.
+
+170
+00:14:40.000 --> 00:14:43.000
+Vou acessar jwt.io.
+
+171
+00:14:44.000 --> 00:14:46.000
+Vou colar o token aqui.
+
+172
+00:14:46.000 --> 00:14:49.000
+E aqui nós já podemos ver algo interessante.
+
+173
+00:14:49.000 --> 00:14:53.000
+O emissor desse token é aquele que estava aparecendo na mensagem de erro, né?
+
+174
+00:14:53.000 --> 00:14:58.000
+localhost 8443 realmsfc3codeflicks
+
+175
+00:14:59.000 --> 00:15:01.000
+Porém, qual que é o problema, pessoal?
+
+176
+00:15:01.000 --> 00:15:05.000
+Nós configuramos aqui na nossa aplicação para rodar dentro do container.
+
+177
+00:15:05.000 --> 00:15:16.000
+E para acessar o Kikloke, ele acessa através da rota Kikloke 2.8080.
+
+178
+00:15:16.000 --> 00:15:24.000
+E aí dessa forma ele espera que o emissor do token seja Kikloke 8080, e não localhost 8443.
+
+179
+00:15:24.000 --> 00:15:29.000
+Então, pessoal, para que a gente consiga um token válido, um token com emissor válido,
+
+180
+00:15:29.000 --> 00:15:37.000
+nós precisamos de fazer a chamada do endpoint de login dentro da rede que nós estamos utilizando para rodar o nosso Docker,
+
+181
+00:15:37.000 --> 00:15:39.000
+para rodar os nossos containers.
+
+182
+00:15:39.000 --> 00:15:41.000
+E, bom, como nós iremos fazer isso?
+
+183
+00:15:41.000 --> 00:15:48.000
+Nós temos a opção, pessoal, de acessar qualquer um dos containers e fazer uma chamada HTTP direto para o host do Kikloke.
+
+184
+00:15:48.000 --> 00:15:50.000
+Foi isso que eu fiz durante os meus testes.
+
+185
+00:15:50.000 --> 00:16:00.000
+Nós poderíamos acessar a partir da nossa própria aplicação, porém, ali dentro a gente não tem o curl,
+
+186
+00:16:00.000 --> 00:16:05.000
+porque a imagem que nós utilizamos para rodar a nossa aplicação é uma imagem mais leve,
+
+187
+00:16:05.000 --> 00:16:09.000
+ela não tem o curl ali, portanto, nós não conseguimos fazer essa chamada HTTP.
+
+188
+00:16:09.000 --> 00:16:15.000
+Porém, se nós acessarmos aqui o container do nosso banco de dados, eu vou clicar aqui em Catalog,
+
+189
+00:16:15.000 --> 00:16:19.000
+dentro do Docker Desktop, e vou acessar Terminal.
+
+190
+00:16:20.000 --> 00:16:29.000
+E agora, pessoal, eu vou colar esse mesmo código aqui, esse código curl, que nós temos acesso a partir do Postman,
+
+191
+00:16:29.000 --> 00:16:37.000
+eu vou copiar ele e vou colar aqui no terminal do host do banco de dados.
+
+192
+00:16:37.000 --> 00:16:43.000
+Eu já tenho ele salvo aqui, deixa eu copiar aqui com as informações corretas.
+
+193
+00:16:43.000 --> 00:16:45.000
+Então, eu vou colar.
+
+194
+00:16:45.000 --> 00:16:51.000
+É um comando curl, normal, chamando o nosso Kikloke 2.8080.
+
+195
+00:16:51.000 --> 00:16:58.000
+Então, como nós estamos rodando dentro de um container, nós vamos chamar a partir do hostname que nós definimos lá no Docker Compose, certo?
+
+196
+00:16:58.000 --> 00:17:02.000
+Content-type, form e URL encoded.
+
+197
+00:17:02.000 --> 00:17:05.000
+Range-type, password, client-id, client-secret.
+
+198
+00:17:05.000 --> 00:17:09.000
+Nós vamos chamar aqui com o usuário classifier, poderia ser com vídeos.
+
+199
+00:17:09.000 --> 00:17:12.000
+Vamos chamar com vídeos aqui, que nós estávamos chamando com vídeos.
+
+200
+00:17:12.000 --> 00:17:16.000
+Agora, eu acho que para... deixa eu ver se eu consigo alterar isso facilmente.
+
+201
+00:17:16.000 --> 00:17:18.000
+Não, não consigo.
+
+202
+00:17:18.000 --> 00:17:23.000
+Vamos chamar aqui com classifier mesmo e tentar porque vai funcionar da mesma forma.
+
+203
+00:17:23.000 --> 00:17:29.000
+E é isso, nós temos aqui o nosso Axis Token agora, porém, chamando a partir do nosso container.
+
+204
+00:17:29.000 --> 00:17:35.000
+E se nós copiarmos esse Axis Token, pessoal, vamos copiar o Axis Token inteiro aqui.
+
+205
+00:17:35.000 --> 00:17:40.000
+Vamos colar, ou melhor, copiar, né? Selecionei, copiei.
+
+206
+00:17:40.000 --> 00:17:50.000
+Agora eu vou até, novamente, o jwt.io, vou colar o token aqui e agora o nosso emissor é o Kikloke 2.8080,
+
+207
+00:17:50.000 --> 00:17:54.000
+que é o emissor que nós estávamos buscando, que nós estávamos procurando.
+
+208
+00:17:54.000 --> 00:18:00.000
+Agora, se nós voltarmos no Swagger e colocarmos esse token, vamos colocar esse token novo,
+
+209
+00:18:00.000 --> 00:18:04.000
+clicar em Authorize, fechar e fazer a chamada novamente.
+
+210
+00:18:04.000 --> 00:18:11.000
+Está demorando um pouquinho, bom sinal, agora sim, nós temos a validação do nosso token funcionando perfeitamente.
+
+211
+00:18:11.000 --> 00:18:18.000
+Então, para vocês verem que há toda uma validação das propriedades, do emissor, do audience,
+
+212
+00:18:18.000 --> 00:18:24.000
+tudo é validado aqui para que a nossa aplicação tenha certeza que, de fato,
+
+213
+00:18:24.000 --> 00:18:28.000
+o nosso Identity Provider emitiu aquele token para aquele usuário.
+
+214
+00:18:28.000 --> 00:18:34.000
+E é isso, pessoal. Agora, só para nós garantirmos, vamos executar aqui alguns outros métodos,
+
+215
+00:18:34.000 --> 00:18:40.000
+vamos executar a listagem de categorias, perfeito, funcionando perfeitamente.
+
+216
+00:18:40.000 --> 00:18:48.000
+Vamos agora para a listagem de gêneros, vamos executar, perfeito. E agora, por fim, vídeos.
+
+217
+00:18:50.000 --> 00:18:55.000
+Vocês podem verificar que o usuário Classifier está conseguindo acessar todos os endpoints.
+
+218
+00:18:55.000 --> 00:19:01.000
+Bem, agora nós precisamos mudar isso para que ele acesse somente os endpoints relacionados a gêneros e categorias.
+
+219
+00:19:01.000 --> 00:19:07.000
+Nós faremos isso na próxima aula. Agora, vamos fazer somente um último teste, vamos deslogar aqui,
+
+220
+00:19:07.000 --> 00:19:13.000
+remover o token, certo, fechar, e agora nós vamos tentar chamar novamente.
+
+221
+00:19:13.000 --> 00:19:20.000
+401, ou seja, usuário não autenticado, vamos chamar novamente o Categories, 401, usuário não autenticado,
+
+222
+00:19:20.000 --> 00:19:27.000
+vamos chamar agora o Gêneros, 401, usuário não autenticado, e por fim, o Endpoint Listagem de Vídeos,
+
+223
+00:19:27.000 --> 00:19:34.000
+e também 401, usuário não autenticado. E é isso, pessoal. Viu? Tanto que trabalhar com o Keycloak nos ajuda,
+
+224
+00:19:34.000 --> 00:19:39.000
+nos permite configurar a autenticação de uma forma muito simples, sem fazer gerenciamento de usuário,
+
+225
+00:19:39.000 --> 00:19:46.000
+gerenciamento de roles, emissão de token, validação de token manual. Pessoal, isso nos daria um trabalho gigantesco
+
+226
+00:19:46.000 --> 00:19:52.000
+que, com simplesmente algumas linhas de código aqui, já nos permitiu habilitar a autenticação em toda a nossa aplicação
+
+227
+00:19:52.000 --> 00:19:58.000
+de uma maneira muito simples, muito fácil. Eu realmente espero que vocês tenham gostado dessa aula,
+
+228
+00:19:58.000 --> 00:20:02.000
+e nós vamos trabalhar com autorização nas próximas aulas. Então, vejo vocês lá.
+

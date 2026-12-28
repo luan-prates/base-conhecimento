@@ -1,0 +1,374 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.440
+Olá pessoal, sejam muito bem-vindos a mais uma aula aqui do nosso curso, e na aula anterior
+
+2
+00:00:04.440 --> 00:00:08.800
+eu expliquei pra vocês que nós iremos, no decorrer deste módulo, criar um consumidor
+
+3
+00:00:08.800 --> 00:00:11.640
+de eventos para o serviço de encoder.
+
+4
+00:00:11.640 --> 00:00:15.680
+Bom, quando nós recebermos uma mensagem, nós precisamos encaminhar as informações
+
+5
+00:00:15.680 --> 00:00:22.000
+dessa mensagem para a nossa camada de aplicação, e a camada de aplicação, ela então fará
+
+6
+00:00:22.000 --> 00:00:26.520
+uma interação com o domínio, chamando os métodos de atualização na mídia caso
+
+7
+00:00:26.520 --> 00:00:29.480
+seja sucesso ou caso seja falha.
+
+8
+00:00:29.480 --> 00:00:35.440
+Porém, como vocês já devem ter percebido, nós não criamos ainda um use case específico
+
+9
+00:00:35.440 --> 00:00:38.320
+para atualização de status de mídia.
+
+10
+00:00:38.320 --> 00:00:43.220
+Nós temos um use case para atualização da entidade de vídeo, porém ali nós não
+
+11
+00:00:43.220 --> 00:00:47.680
+conseguimos passar as informações de status da mídia, e é por isso que nós precisamos
+
+12
+00:00:47.680 --> 00:00:52.640
+começar a trabalhar na camada de aplicação, criando um novo use case.
+
+13
+00:00:52.640 --> 00:00:57.560
+Esse use case, pessoal, conforme eu já expliquei pra vocês, ele chamará métodos do nosso
+
+14
+00:00:57.560 --> 00:00:58.560
+domínio.
+
+15
+00:00:58.560 --> 00:01:05.440
+Um dos métodos que ele chamará será aqui da entidade de vídeo, o método, vamos encontrá-lo
+
+16
+00:01:05.440 --> 00:01:13.240
+aqui, updateAsEncoded, e aqui ele passará o encodedPath, que seria o caminho onde o
+
+17
+00:01:13.240 --> 00:01:16.760
+arquivo foi salvo após o processamento.
+
+18
+00:01:16.760 --> 00:01:20.800
+Beleza, nós já temos aqui um método no nosso domínio para isso, porém nós não
+
+19
+00:01:20.800 --> 00:01:27.040
+temos um método para atualizar o status da mídia em caso de erro, e nós vamos precisar
+
+20
+00:01:27.040 --> 00:01:32.880
+então trabalhar aqui no nosso domínio para adicionar esse novo método, então nós conseguirmos
+
+21
+00:01:32.880 --> 00:01:35.400
+chamar esse método lá no use case.
+
+22
+00:01:35.400 --> 00:01:36.400
+Beleza?
+
+23
+00:01:36.400 --> 00:01:42.800
+Bom, como nós trabalhamos com o TDD, nós vamos começar implementando os testes unitários
+
+24
+00:01:42.800 --> 00:01:43.800
+no caso.
+
+25
+00:01:43.800 --> 00:01:48.240
+E aqui nós vamos trabalhar em duas classes, nós vamos trabalhar nos testes da classe
+
+26
+00:01:48.240 --> 00:01:56.160
+de vídeo, uma vez que nós teremos aqui um updateAsEncodedError, ou algo assim, porém
+
+27
+00:01:56.160 --> 00:02:02.080
+se vocês derem uma olhada aqui, nós estamos chamando também um método lá da nossa propriedade
+
+28
+00:02:02.080 --> 00:02:03.080
+mídia.
+
+29
+00:02:03.080 --> 00:02:08.520
+Então a propriedade mídia, que é do tipo mídia também, possui um método updateAsEncoded,
+
+30
+00:02:08.520 --> 00:02:15.640
+e nós teremos lá também um updateAsError, então eu vou navegar aqui até esse método
+
+31
+00:02:15.640 --> 00:02:20.040
+para vocês olharem, aqui ele atualiza o status e recebe o encodedPath.
+
+32
+00:02:20.040 --> 00:02:25.720
+Nós teremos um método para atualizar para o status de erro, inclusive nós já temos
+
+33
+00:02:25.720 --> 00:02:29.280
+aqui no enum um status de erro, beleza?
+
+34
+00:02:29.280 --> 00:02:34.160
+E nós iremos setar o encodedPath igual a NULL, então nós precisamos ter esse comportamento
+
+35
+00:02:34.160 --> 00:02:38.560
+em mente para nós começarmos a criar os nossos testes unitários.
+
+36
+00:02:38.560 --> 00:02:43.960
+Eu irei navegar até o nosso projeto de testes, projeto de unit tests aqui, e nós temos o
+
+37
+00:02:43.960 --> 00:02:50.240
+método mídia testes, bom, temos aqui um teste para instanciação, um teste para atualização
+
+38
+00:02:50.240 --> 00:02:55.800
+como enviado para o serviço de encode, e um como updateAsEncoded, bom, eu vou usar como
+
+39
+00:02:55.800 --> 00:03:02.040
+base esse método aqui, que o nosso caso de teste será muito semelhante, nós teremos
+
+40
+00:03:02.040 --> 00:03:12.080
+aqui um updateAsEncodingError, então um erro que aconteceu no processamento, no encoding,
+
+41
+00:03:12.080 --> 00:03:18.880
+nós teremos aqui uma mídia válida, nós teremos aqui atualização da mídia como
+
+42
+00:03:18.880 --> 00:03:24.440
+enviada para o serviço de encode, e que ao invés de nós chamarmos updateAsEncoded,
+
+43
+00:03:24.440 --> 00:03:34.240
+nós chamaremos updateAsEncodingError, e que nós não passaremos nenhum path, então nós
+
+44
+00:03:34.240 --> 00:03:38.600
+não precisamos desse encodedExamplePath, nós não temos um path novo aqui, porque
+
+45
+00:03:38.600 --> 00:03:43.640
+nós não conseguimos processar o arquivo, na verdade o microserviço de encoder não
+
+46
+00:03:43.640 --> 00:03:48.200
+conseguiu realizar o encode do arquivo, portanto nós não teremos o outputPath, então nós
+
+47
+00:03:48.200 --> 00:03:54.120
+não precisamos passar esse path para o domínio, beleza, bom, o status então nesse caso deve
+
+48
+00:03:54.120 --> 00:04:00.400
+ser error, e aqui o encodedPath, ele deve ser nulo, então se por acaso nós já tivermos
+
+49
+00:04:00.400 --> 00:04:05.280
+aqui um path, o que muito provavelmente não vai acontecer, na verdade sim, pode acontecer
+
+50
+00:04:05.280 --> 00:04:11.840
+né pessoal, caso nós já tenhamos atualizado a mídia de um vídeo e nós queiramos subir
+
+51
+00:04:11.840 --> 00:04:17.680
+uma nova mídia, aí sim nós podemos atualizar para um status de erro nesse caso, nós vamos
+
+52
+00:04:17.680 --> 00:04:24.240
+aqui passar para nulo o encodedPath, e beleza, nós vamos ter um erro aqui do compilador
+
+53
+00:04:24.240 --> 00:04:28.560
+porque nós não temos esse método, vamos implementar nas próximas aulas, e agora nós
+
+54
+00:04:28.560 --> 00:04:33.320
+precisamos de ter um caixa de teste também para a entidade vídeo, nós vamos navegar
+
+55
+00:04:33.320 --> 00:04:40.760
+aqui e encontrar onde nós temos um caso de teste para o updateAsSentToEncode, vamos
+
+56
+00:04:40.760 --> 00:04:49.080
+dar uma olhada aqui, updateThumb, updateThumbHalf, e temos aqui, updateAsSentToEncode, bom vamos
+
+57
+00:04:49.080 --> 00:04:54.160
+dar uma olhada se nós temos aqui um updateAsEncoded, nós temos aqui um updateAsEncoded, eu vou
+
+58
+00:04:54.160 --> 00:05:03.160
+usar esse caso aqui de teste, como exemplo, eu estou duplicando, eu vou colocar aqui updateAsEncoded
+
+59
+00:05:03.560 --> 00:05:08.560
+Error, certo, vou atualizar aqui o displayName, bom vamos dar uma olhada se eu atualizei o
+
+60
+00:05:08.560 --> 00:05:14.560
+displayName do MediaTest, não, então vou atualizar aqui também do MediaTest, beleza,
+
+61
+00:05:14.560 --> 00:05:20.200
+vamos voltar ao vídeo teste, aqui nós temos o método updateAsEncodedError, nós precisamos
+
+62
+00:05:20.200 --> 00:05:28.640
+de um vídeo válido, nós não precisamos de um validPath, certo, não precisamos, nós
+
+63
+00:05:28.640 --> 00:05:34.320
+não precisamos de atualizar a mídia, na verdade precisamos né pessoal, porque na
+
+64
+00:05:34.320 --> 00:05:41.600
+verdade primeiro nós vamos receber uma mídia nova, nós vamos criar uma nova mídia para
+
+65
+00:05:41.600 --> 00:05:47.360
+o vídeo aqui do nosso lado, e após nós termos criado a mídia dentro do nosso domínio,
+
+66
+00:05:47.360 --> 00:05:53.520
+termos salvo no banco de dados e termos enviado o vídeo original lá para o GCP, nós enviaremos
+
+67
+00:05:53.520 --> 00:05:59.160
+então para o serviço de encoder através do ReptMQ, o serviço de encoder fará o processamento
+
+68
+00:05:59.160 --> 00:06:04.800
+e nos enviará o retorno, então nós precisamos já ter uma mídia salva no nosso banco de
+
+69
+00:06:04.800 --> 00:06:09.360
+dados e portanto isso deve estar refletido no nosso domínio, então beleza, nós temos
+
+70
+00:06:09.360 --> 00:06:14.800
+aqui um vídeo válido, nós chamamos o método updateMedia para passar aqui um Path, isso
+
+71
+00:06:14.800 --> 00:06:18.800
+pela primeira vez, o vídeo até esse ponto aqui ele não tinha nenhuma mídia associada,
+
+72
+00:06:18.800 --> 00:06:24.560
+aqui ele já tem uma mídia associada, aqui ao invés de nós chamarmos updateAsEncoded,
+
+73
+00:06:24.560 --> 00:06:34.160
+nós vamos chamar updateAsEncodingError, sem passar um valid encodedPath, então na verdade
+
+74
+00:06:34.160 --> 00:06:39.840
+o que nós não precisamos é dessa linha 318, nós iremos removê-la, e aqui nós teremos
+
+75
+00:06:39.840 --> 00:06:46.440
+que o encodedPath da mídia será nula, e aqui o status né, nós precisamos alterar
+
+76
+00:06:46.440 --> 00:06:53.720
+também, será de error, beleza pessoal, porém nós temos aqui um outro caso que nós
+
+77
+00:06:53.720 --> 00:06:59.120
+precisamos testar também, é o caso em que não há nenhuma mídia associada a esse vídeo,
+
+78
+00:06:59.120 --> 00:07:04.000
+bom isso nunca deveria acontecer, porém o nosso domínio ele tem que se autovalidar,
+
+79
+00:07:04.000 --> 00:07:09.640
+imagina que nós acabamos de criar um vídeo, porém nós ainda não fizemos upload da mídia,
+
+80
+00:07:09.640 --> 00:07:16.040
+se alguém por um acaso chamar um método de atualização como encodeError, como erro
+
+81
+00:07:16.040 --> 00:07:20.760
+durante o processamento, o nosso domínio precisa lançar uma exceção, porque não
+
+82
+00:07:20.760 --> 00:07:26.240
+foi associada nenhuma mídia ainda a esse vídeo, não faz sentido, então nós precisamos
+
+83
+00:07:26.240 --> 00:07:32.640
+de testar esse cenário específico, eu vou copiar aqui o caso de testUpdateAsEncoded,
+
+84
+00:07:32.640 --> 00:07:37.360
+close when there is no media, então aqui nós temos o mesmo caso, não faz sentido
+
+85
+00:07:37.360 --> 00:07:42.720
+nós atualizarmos como sucesso se não há mídia associada a um vídeo, cenário semelhante
+
+86
+00:07:42.720 --> 00:07:51.560
+nós vamos adicionar aqui, ao invés de UpdateAsEncoded, eu vou colocar aqui UpdateAsEncodingError,
+
+87
+00:07:51.560 --> 00:07:57.680
+eu vou atualizar o displayName, aqui ao invés de chamar UpdateAsEncoded, nós vamos chamar
+
+88
+00:07:57.680 --> 00:08:05.680
+UpdateAsEncodingError, aqui no nosso Act, beleza, a exceção que nós vamos lançar
+
+89
+00:08:05.680 --> 00:08:10.840
+é um EntityValidationException com a mesma mensagem, there is no media, então é isso
+
+90
+00:08:10.840 --> 00:08:15.440
+pessoal, bem simples esse cenário de teste aqui para essas duas entidades, a entidade
+
+91
+00:08:15.440 --> 00:08:20.600
+de vídeo e a entidade de mídia, na próxima aula nós iremos de fato implementar e verificar
+
+92
+00:08:20.600 --> 00:08:26.240
+se a nossa implementação está de acordo com os nossos testes, portanto vejo vocês
+
+93
+00:08:26.240 --> 00:08:27.000
+na próxima aula.
+

@@ -1,0 +1,838 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.220
+Agora pessoal, a gente vai configurar o nosso ElasticsearchSyncConnector.
+
+2
+00:00:04.580 --> 00:00:09.700
+Então é o nosso lado ali que vai buscar os dados da parte Kafka Topics e jogar para o Elasticsearch.
+
+3
+00:00:10.260 --> 00:00:12.640
+E ele vai ser um pouquinho mais chato só do que o Debezion,
+
+4
+00:00:12.780 --> 00:00:16.400
+porque o Debezion já vinha embutido naquela imagem que a gente utilizou.
+
+5
+00:00:16.940 --> 00:00:26.080
+Já o ElasticsearchSyncConnector, a gente vai precisar baixar aquela classe que foi utilizada. E quando eu digo classe, é literalmente uma classe do Java mesmo, que na verdade é a linguagem utilizada
+
+6
+00:00:26.080 --> 00:00:27.840
+para implementar o Kafka, o Kafka Connect
+
+7
+00:00:27.840 --> 00:00:30.080
+e tudo mais. Se você observar,
+
+8
+00:00:30.320 --> 00:00:32.080
+quando a gente registrou o nosso Debezion,
+
+9
+00:00:32.140 --> 00:00:33.420
+até tenho aqui um .sh
+
+10
+00:00:33.420 --> 00:00:36.100
+para registrá-lo, a gente utilizou
+
+11
+00:00:36.100 --> 00:00:38.040
+esse IODebezionConnectorMySQLMySQLConnector.
+
+12
+00:00:39.040 --> 00:00:40.040
+Então, esse connector,
+
+13
+00:00:45.240 --> 00:00:45.460
+essa classe já existia na imagem, mas para o Elasticsearch ela não existe ainda.
+
+14
+00:00:50.600 --> 00:00:51.040
+Então é por isso que a gente vai ter que vir aqui no site do Confluence, nos conectores dele,
+
+15
+00:00:53.180 --> 00:00:53.420
+e buscar por Elasticsearch Sync Connector.
+
+16
+00:00:56.640 --> 00:00:57.500
+Mais uma vez, esse link também está nas nossas anotações.
+
+17
+00:01:00.280 --> 00:01:00.360
+E aqui você vai vir na opção de Self-Hosted.
+
+18
+00:01:01.700 --> 00:01:02.260
+Então você vai clicar em Download.
+
+19
+00:01:06.900 --> 00:01:07.000
+Se você já é experiente com Kafka, sabe utilizar, já utilizou a Confluence Platform,
+
+20
+00:01:10.000 --> 00:01:10.180
+ou utiliza a Confluence Cloud, é muito mais fácil de fazer essas coisas, tá bom?
+
+21
+00:01:13.100 --> 00:01:13.540
+Eu achei melhor a gente ir pela mais, digamos assim, mais difícil,
+
+22
+00:01:17.480 --> 00:01:17.620
+só que não é super difícil assim também, para evitar ter que ficar se preocupando com criar uma conta,
+
+23
+00:01:19.740 --> 00:01:26.460
+utilizar um CLI ou utilizar coisas do tipo. Mas no dia a dia, dificilmente você vai estar fazendo isso também manualmente. Mas eu acho legal você entender por baixo dos panos o que está acontecendo.
+
+24
+00:01:26.880 --> 00:01:29.960
+Então quando você utiliza um CLI ou utiliza um Confluence Cloud,
+
+25
+00:01:30.400 --> 00:01:33.060
+ele por baixo dos panos só está facilitando essas configurações para você.
+
+26
+00:01:33.160 --> 00:01:37.140
+Você vai clicar, ah, eu quero registrar um Elasticsearch Sync.
+
+27
+00:01:37.500 --> 00:01:41.400
+Então por baixo dos panos ele só está fazendo uma requisição post para o seu Kafka Connect,
+
+28
+00:01:45.920 --> 00:01:46.320
+só que ele já baixa automaticamente o binário, já bota na pasta certa, já faz tudo aquilo.
+
+29
+00:01:48.200 --> 00:01:49.760
+Então, acho legal a gente mostrar um pouquinho por baixo dos panos o que tá acontecendo aqui.
+
+30
+00:01:50.340 --> 00:01:52.140
+Então, eu vou clicar em Download, beleza?
+
+31
+00:01:52.620 --> 00:01:53.980
+Vai ver que vai ser baixado aqui o nosso
+
+32
+00:01:53.980 --> 00:01:55.960
+Confluent. Eu vou pegar
+
+33
+00:01:55.960 --> 00:01:57.440
+esse cara e extrair.
+
+34
+00:01:57.920 --> 00:01:58.920
+Deixa eu mostrar pra vocês aqui.
+
+35
+00:02:00.100 --> 00:02:01.820
+Extrair ele e vou copiar
+
+36
+00:02:01.820 --> 00:02:05.760
+o conteúdo dele lá pra nossa...
+
+37
+00:02:05.760 --> 00:02:07.660
+Deixa eu ver se consigo fazer aqui.
+
+38
+00:02:07.900 --> 00:02:09.900
+Pera aí. Copiar essa pasta
+
+39
+00:02:09.900 --> 00:02:10.500
+aqui toda
+
+40
+00:02:10.500 --> 00:02:13.840
+e jogar dentro do nosso Kafka Connect
+
+41
+00:02:13.840 --> 00:02:16.400
+e Connect Plugins.
+
+42
+00:02:16.600 --> 00:02:17.740
+Ok? Essa pasta,
+
+43
+00:02:17.880 --> 00:02:19.640
+se você já rodou alguma vez o Docker
+
+44
+00:02:19.640 --> 00:02:22.120
+depois da gente ter mudado, ela vai ser criada automaticamente
+
+45
+00:02:22.120 --> 00:02:23.640
+por causa disso aqui. Tá bom?
+
+46
+00:02:23.640 --> 00:02:24.000
+Ou seja,
+
+47
+00:02:26.140 --> 00:02:27.300
+a gente tá falando que eu estou mapeando uma pasta
+
+48
+00:02:27.300 --> 00:02:29.440
+KafkaConnect barra ConnectPlugins
+
+49
+00:02:29.440 --> 00:02:32.160
+para essa pasta dentro do nosso container.
+
+50
+00:02:32.380 --> 00:02:34.100
+Então essa pasta do host vai ser criada
+
+51
+00:02:34.100 --> 00:02:35.880
+automaticamente. Então não se assuste, tá?
+
+52
+00:02:36.240 --> 00:02:37.640
+Ela vai existir aqui por causa disso.
+
+53
+00:02:38.320 --> 00:02:39.640
+Ok? Então eu vou jogar
+
+54
+00:02:39.640 --> 00:02:41.840
+aqui dentro de
+
+55
+00:02:41.840 --> 00:02:42.680
+ConnectPlugins.
+
+56
+00:02:48.240 --> 00:02:55.240
+Ok. Vamos ver se foi certinho. Perfeito. Confluent, Kafka Connect, Elasticsearch, tarararararara. Então o nosso binário já está aqui. Eu vou colapsar esse carinha aqui.
+
+57
+00:02:55.240 --> 00:03:05.980
+E agora a gente consegue fazer um registro do nosso conector do Elasticsearch. E como a gente faz isso? Através da API HTTP. Então deixa eu
+
+58
+00:03:05.980 --> 00:03:07.620
+fechar aqui esse cara de cima.
+
+59
+00:03:08.780 --> 00:03:09.920
+E vamos fazer aqui o nosso
+
+60
+00:03:09.920 --> 00:03:12.100
+seu URL. Espero que esteja dando pra ver bem.
+
+61
+00:03:12.700 --> 00:03:14.100
+Mas basicamente estou fazendo mais uma
+
+62
+00:03:14.100 --> 00:03:15.280
+vez um post em
+
+63
+00:03:15.280 --> 00:03:17.480
+localhost 8083 connectors.
+
+64
+00:03:17.960 --> 00:03:19.360
+E estou passando esse JSON aqui.
+
+65
+00:03:19.860 --> 00:03:21.480
+Eu estou dando o nome Elasticsearch.
+
+66
+00:03:21.880 --> 00:03:26.060
+E a configuração, eu estou falando, olha, o ConnectorClass agora é IO, Confluent,
+
+67
+00:03:26.140 --> 00:03:28.000
+Connect, Elasticsearch, Elasticsearch, Sync,
+
+68
+00:03:28.120 --> 00:03:30.120
+Connector. Basicamente, o que tá
+
+69
+00:03:30.120 --> 00:03:32.200
+acontecendo? Eu estou mapeando
+
+70
+00:03:32.200 --> 00:03:34.140
+esse cara
+
+71
+00:03:34.140 --> 00:03:35.900
+aqui pra dentro do meu container,
+
+72
+00:03:36.460 --> 00:03:38.240
+tá bom? E agora, eu vou executar
+
+73
+00:03:38.240 --> 00:03:40.040
+esse comando no meu Kafka Connect, e o
+
+74
+00:03:40.040 --> 00:03:46.200
+Kafka Connect vai conseguir enxergar essa classe, porque ela está lá dentro do container. Ok? E aqui eu deixei uns comentários,
+
+75
+00:03:46.360 --> 00:03:47.620
+inclusive, nem sei se vai funcionar,
+
+76
+00:03:48.100 --> 00:03:49.560
+mas qualquer coisa eu tiro depois.
+
+77
+00:03:49.940 --> 00:03:51.800
+Estou dizendo que eu só vou rodar uma task por vez,
+
+78
+00:03:51.940 --> 00:03:54.140
+então quando estiver chegando várias mudanças
+
+79
+00:03:54.140 --> 00:03:56.300
+no banco, por exemplo, ele ainda vai executar só uma por vez.
+
+80
+00:03:56.920 --> 00:03:57.820
+Eu estou dizendo que o tópico,
+
+81
+00:03:58.120 --> 00:04:05.680
+um dos tópicos que ele vai estar observando é o CatalogDB CodeFlix Categories. Então, lembrando que quando a gente tiver outros tópicos,
+
+82
+00:04:05.780 --> 00:04:09.360
+por exemplo, para gêneros, para vídeos, para cast members ou coisas do tipo,
+
+83
+00:04:09.460 --> 00:04:12.140
+a gente vai ter que adicionar aqui ou atualizar o nosso connector.
+
+84
+00:04:12.460 --> 00:04:15.660
+Então, por enquanto, estou registrando que tudo que está em Categories,
+
+85
+00:04:15.920 --> 00:04:27.300
+naquele tópico do Kafka, é dali que eu quero buscar os dados, tá bom? É dali que eu quero trazer os dados para fazer sync no meu Elasticsearch Database. E a connection URL, mais uma vez, é o Elasticsearch,
+
+86
+00:04:27.400 --> 00:04:30.360
+porque é o nosso hostname dentro aqui da nossa rede do Docker Compose.
+
+87
+00:04:31.160 --> 00:04:33.760
+E que ignore true é só para facilitar esse nosso teste inicial,
+
+88
+00:04:34.140 --> 00:04:37.720
+que ele vai ignorar a chave que existe na mensagem do Kafka
+
+89
+00:04:37.720 --> 00:04:43.320
+e vai criar automaticamente uma chave aqui na hora de indexar esse documento no meu Elasticsearch.
+
+90
+00:04:43.740 --> 00:04:44.740
+Então deixa eu rodar isso aqui.
+
+91
+00:04:45.440 --> 00:04:46.260
+Eu acho que deu erro.
+
+92
+00:04:46.340 --> 00:04:47.560
+Ah, deu erro por causa dos comentários.
+
+93
+00:04:47.840 --> 00:04:49.100
+Então vamos tirar esses comentários.
+
+94
+00:04:50.040 --> 00:04:51.120
+Deixa eu pegar esse cara.
+
+95
+00:04:51.240 --> 00:04:54.060
+Vamos abrir aqui um bash rapidinho.
+
+96
+00:04:54.380 --> 00:04:55.160
+Abrir um texto mesmo.
+
+97
+00:04:56.540 --> 00:04:58.800
+E vamos tirar os comentários brevemente.
+
+98
+00:04:59.580 --> 00:05:01.060
+Acho que era o único comentário que tinha aqui.
+
+99
+00:05:01.060 --> 00:05:02.780
+E vamos executar de novo.
+
+100
+00:05:03.380 --> 00:05:03.800
+Olha só.
+
+101
+00:05:04.600 --> 00:05:05.380
+Tudo deu certo?
+
+102
+00:05:06.340 --> 00:05:07.440
+Ah tá, ele não conseguiu encontrar
+
+103
+00:05:07.440 --> 00:05:09.780
+essa pasta, então eu devo ter feito alguma
+
+104
+00:05:09.780 --> 00:05:10.620
+coisa errada.
+
+105
+00:05:11.620 --> 00:05:12.940
+Deixa eu confirmar.
+
+106
+00:05:15.300 --> 00:05:15.960
+Será que eu tenho
+
+107
+00:05:15.960 --> 00:05:17.660
+que rodar de novo o meu...
+
+108
+00:05:17.660 --> 00:05:19.520
+Vou fazer o seguinte, vou parar o meu docker
+
+109
+00:05:19.520 --> 00:05:21.940
+e vou rodar mais uma vez, porque eu não sei
+
+110
+00:05:21.940 --> 00:05:24.000
+se talvez seja por isso. Vamos confirmar.
+
+111
+00:05:24.000 --> 00:05:30.440
+É, mas ele claramente não conseguiu encontrar aqui a classe que implementa esse connector, tá vendo?
+
+112
+00:05:31.100 --> 00:05:33.740
+Então, ou é isso ou eu coloquei na pasta errada.
+
+113
+00:05:33.940 --> 00:05:34.860
+Vamos verificar de novo.
+
+114
+00:05:34.960 --> 00:05:36.100
+Docker Compose Up.
+
+115
+00:05:37.240 --> 00:05:38.920
+E aí ele vai já subir praticamente tudo.
+
+116
+00:05:39.460 --> 00:05:41.500
+Deixa eu ver, confirmar aqui o meu Docker Compose como que tá.
+
+117
+00:05:42.620 --> 00:05:44.580
+Elasticsearch. Perfeito, tá certo.
+
+118
+00:05:47.740 --> 00:05:48.620
+O Connect, o Kafka e o MySQL.
+
+119
+00:05:53.660 --> 00:05:55.560
+Beleza, vamos ver aqui. Vamos esperar um pouquinho e assim que terminar de subir, a gente volta.
+
+120
+00:06:00.400 --> 00:06:09.420
+Então, pessoal, eu parei e rodei de novo aqui os nossos serviços só para garantir que ele conseguisse identificar aquele binário que eu copiei para dentro da pasta, tá bom? E agora eu acredito que eu consiga rodar aquele post para registrar o meu Elasticsearch Connector normalmente.
+
+121
+00:06:10.320 --> 00:06:13.540
+Ah, tá bom, deu um erro. Ah tá, porque está comentário. Esqueci de tirar o comentário de novo.
+
+122
+00:06:13.980 --> 00:06:15.700
+Deixa eu tirar esse comentário aqui.
+
+123
+00:06:16.820 --> 00:06:17.980
+Ok, e vamos ver.
+
+124
+00:06:18.460 --> 00:06:25.660
+Perfeito, 201, o meu Elasticsearch foi criado. E a gente tem um pequeno probleminha que quando a gente para o nosso Kafka
+
+125
+00:06:25.660 --> 00:06:27.900
+broker e roda novamente
+
+126
+00:06:27.900 --> 00:06:30.080
+o Kafka Connect perde os connectors
+
+127
+00:06:30.080 --> 00:06:32.160
+registrados. A gente consegue resolver isso
+
+128
+00:06:32.160 --> 00:06:33.840
+de outra maneira para garantir que os connectors
+
+129
+00:06:33.840 --> 00:06:35.900
+são sempre inicializados quando o Kafka
+
+130
+00:06:35.900 --> 00:06:38.000
+é inicializado, mas por enquanto para resolver
+
+131
+00:06:38.000 --> 00:06:40.320
+esse problema, olha só, se eu der um make list connectors
+
+132
+00:06:40.320 --> 00:06:41.900
+a gente vai simplesmente
+
+133
+00:06:41.900 --> 00:06:43.280
+desculpe
+
+134
+00:06:43.280 --> 00:06:47.500
+vai simplesmente ver que tem só o Elasticsearch registrado.
+
+135
+00:06:47.500 --> 00:06:51.680
+Então eu vou vir aqui, vou pegar aquele comando que eu tenho de registrar o Debezium,
+
+136
+00:06:51.680 --> 00:06:57.680
+tá salvo aqui, tá bom, dentro de notes, e vou rodar mais uma vez esse comando para garantir
+
+137
+00:06:57.680 --> 00:07:02.560
+que eu consigo registrar todos os meus connectors. Vamos ver, criado, perfeito,
+
+138
+00:07:02.560 --> 00:07:07.860
+list connectors, tá aqui, olha só, tanto o Elasticsearch quanto o Debezion, tá bom?
+
+139
+00:07:08.280 --> 00:07:16.460
+E inclusive a gente deve ter aquele tópico do Codeflix Categories criado, deixa eu ver se ele tem alguma coisa, e eu acredito que não.
+
+140
+00:07:17.660 --> 00:07:25.720
+Ah não, tem sim, desculpa, já tinha uma mensagem que a gente tinha antes, então o Debezion agora está sincronizando as mensagens dali do nosso banco de dados para cá
+
+141
+00:07:25.720 --> 00:07:27.980
+eu não lembro nem qual que era, deixa eu
+
+142
+00:07:27.980 --> 00:07:30.300
+verificar uma coisa, make mySQL
+
+143
+00:07:30.300 --> 00:07:31.980
+select all from
+
+144
+00:07:31.980 --> 00:07:32.640
+categories
+
+145
+00:07:32.640 --> 00:07:36.000
+ah, perfeito, tinha essa categoria para longa metragem
+
+146
+00:07:36.840 --> 00:07:37.520
+e o ideal
+
+147
+00:07:37.520 --> 00:07:40.160
+se tudo deu certo, se a gente conseguiu rodar o nosso DeBizio
+
+148
+00:07:40.160 --> 00:07:49.160
+se ele está sincronizando aqui, e se o nosso Elasticsearch conseguiu sincronizar os dados que estavam no nosso tópico do Kafka para o nosso Elasticsearch,
+
+149
+00:07:49.800 --> 00:07:54.580
+significa que agora a gente tem um novo tópico aqui no nosso Elasticsearch, tá bom? Então, 9200.
+
+150
+00:07:55.280 --> 00:07:58.640
+Catálogo, DB, Catégories, parará. Vamos ver se isso realmente existe.
+
+151
+00:07:59.120 --> 00:08:01.160
+Olha, o tópico existe, então já não está dando erro.
+
+152
+00:08:05.760 --> 00:08:07.980
+E se você der um underline search Você vai ver que ele inclusive tem Um dado aqui, olha que legal
+
+153
+00:08:07.980 --> 00:08:09.280
+O nosso próprio
+
+154
+00:08:09.280 --> 00:08:11.480
+Filme categoria para longa metragem
+
+155
+00:08:11.480 --> 00:08:13.980
+Que é exatamente esse cara aqui
+
+156
+00:08:13.980 --> 00:08:15.340
+Beleza? Então
+
+157
+00:08:15.340 --> 00:08:17.600
+Às vezes vai ser meio chato porque dependendo de como
+
+158
+00:08:17.600 --> 00:08:20.000
+Você mexeu no seu banco até agora, talvez ele não esteja
+
+159
+00:08:20.000 --> 00:08:21.560
+Necessariamente sincronizado
+
+160
+00:08:21.560 --> 00:08:26.900
+Então o pior dos casos, deletaeta sua tabela do banco de dados e recria. Deleta seu índice do Elasticsearch
+
+161
+00:08:26.900 --> 00:08:28.060
+e recria se precisar.
+
+162
+00:08:28.480 --> 00:08:30.640
+Mas aqui, no meu caso, eu só limpei
+
+163
+00:08:30.640 --> 00:08:32.360
+uma vez, porque eu já tinha o meu Elasticsearch
+
+164
+00:08:32.360 --> 00:08:34.660
+o volume sendo utilizado por teste que eu fiz antes
+
+165
+00:08:34.660 --> 00:08:36.220
+e já está funcionando.
+
+166
+00:08:36.480 --> 00:08:38.320
+Inclusive, vamos testar mais uma inserção.
+
+167
+00:08:38.840 --> 00:08:40.400
+Deixa eu colocar aqui, insert into
+
+168
+00:08:40.400 --> 00:08:46.260
+categories into categories name, values vou colocar aqui test, algo assim
+
+169
+00:08:46.260 --> 00:08:48.220
+inseriu, você vai ver que
+
+170
+00:08:48.220 --> 00:08:50.360
+aqui já chegou uma nova mensagem, olha só
+
+171
+00:08:50.360 --> 00:08:52.280
+se a gente procurar com calma
+
+172
+00:08:52.280 --> 00:08:54.360
+deve ter algum lugar aqui que a gente consegue ver test
+
+173
+00:08:54.360 --> 00:08:56.000
+test, olha só o nome
+
+174
+00:08:56.000 --> 00:08:58.160
+tá bom, tá aqui na nossa
+
+175
+00:08:58.160 --> 00:08:58.600
+tabela
+
+176
+00:08:58.600 --> 00:09:02.300
+e agora se tudo deu certo, olha a magia
+
+177
+00:09:02.300 --> 00:09:04.300
+eu vou recarregar essa página aqui
+
+178
+00:09:04.300 --> 00:09:06.160
+e você vai ver que agora tem
+
+179
+00:09:06.160 --> 00:09:07.840
+duas instâncias
+
+180
+00:09:07.840 --> 00:09:10.240
+ó, categoria para longa metragem
+
+181
+00:09:10.240 --> 00:09:12.320
+tá aqui, e a gente
+
+182
+00:09:12.320 --> 00:09:14.080
+tem um outro cara aqui
+
+183
+00:09:14.080 --> 00:09:16.080
+embaixo, olha só
+
+184
+00:09:16.080 --> 00:09:18.080
+source before, nada
+
+185
+00:09:18.080 --> 00:09:20.140
+after, o nosso teste que foi
+
+186
+00:09:20.140 --> 00:09:22.320
+criado, então a gente já tá
+
+187
+00:09:22.320 --> 00:09:24.440
+agora conseguindo popular
+
+188
+00:09:24.440 --> 00:09:27.440
+o nosso Elasticsearch através, ou melhor,
+
+189
+00:09:27.440 --> 00:09:34.400
+a partir das mudanças que acontecem lá no nosso MySQL. Então mais uma vez recomendo seguir as
+
+190
+00:09:34.400 --> 00:09:38.480
+notas da aula, porque não é tão simples essa configuração inicial, não é algo que a gente
+
+191
+00:09:38.480 --> 00:09:42.800
+faz no nosso dia a dia, então por isso que eu acho que é importante ter isso por escrito. E tudo isso
+
+192
+00:09:42.800 --> 00:09:46.260
+que eu fiz ali na Abrir o N navegador, claro que você também pode fazer
+
+193
+00:09:46.260 --> 00:09:47.940
+pelo terminal aqui, né?
+
+194
+00:09:48.080 --> 00:09:50.100
+Vamos fazer um CURL, por exemplo.
+
+195
+00:09:50.240 --> 00:09:52.120
+Deixa eu fechar esse MySQL, fechar o nosso
+
+196
+00:09:52.120 --> 00:09:53.920
+consume do
+
+197
+00:09:53.920 --> 00:09:56.020
+tópico. Vamos rodar aqui.
+
+198
+00:09:56.180 --> 00:09:58.060
+Olha, fiz um curl em
+
+199
+00:09:58.060 --> 00:09:59.660
+9200 no nosso índice
+
+200
+00:09:59.660 --> 00:10:06.340
+e um search com esse J aqui no final para formatar bonitinho, e temos aqui, olha, o nosso categoria para alongamentagem,
+
+201
+00:10:06.760 --> 00:10:09.540
+e o nosso teste também está aqui.
+
+202
+00:10:10.000 --> 00:10:10.300
+Beleza?
+
+203
+00:10:10.680 --> 00:10:12.240
+Então, com isso, a gente terminou de fazer,
+
+204
+00:10:12.700 --> 00:10:14.660
+vamos olhar aqui no nosso C4, onde nós estamos,
+
+205
+00:10:15.980 --> 00:10:17.820
+a gente conseguiu fazer esse sync
+
+206
+00:10:17.820 --> 00:10:19.960
+dos dados do nosso Kafka Connect,
+
+207
+00:10:20.120 --> 00:10:22.280
+ou melhor, através do Kafka Connect,
+
+208
+00:10:22.280 --> 00:10:24.500
+os dados que estão salvos do nosso Apache Kafka
+
+209
+00:10:24.500 --> 00:10:28.000
+para o nosso Elasticse
+

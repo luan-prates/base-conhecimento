@@ -1,0 +1,374 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.760
+Olá pessoal, sejam muito bem-vindos a mais uma aula aqui do nosso curso.
+
+2
+00:00:03.760 --> 00:00:08.240
+Nas aulas anteriores nós criamos as interfaces, classes abstratas e tudo
+
+3
+00:00:08.240 --> 00:00:13.200
+aquilo que poderia servir de base para que o nosso domínio publicasse os
+
+4
+00:00:13.200 --> 00:00:15.880
+eventos que acontecessem no próprio domínio.
+
+5
+00:00:15.880 --> 00:00:19.440
+E agora chegou a hora de nós criarmos de fato esses eventos.
+
+6
+00:00:19.440 --> 00:00:24.080
+E no nosso caso aqui, o que nos interessa no domínio do Admin do Catálogo de Vídeo
+
+7
+00:00:24.080 --> 00:00:27.080
+é quando a mídia de um vídeo subir.
+
+8
+00:00:27.080 --> 00:00:31.920
+É quando alguém fizer o upload da mídia de um vídeo, seja de um vídeo recém-criado
+
+9
+00:00:31.920 --> 00:00:36.560
+ou seja de um vídeo já existente, como a mídia já existente e agora nós queremos
+
+10
+00:00:36.560 --> 00:00:41.760
+atualizar essa mídia, não importa. Em ambos os casos nós queremos notificar
+
+11
+00:00:41.760 --> 00:00:45.120
+que esse evento aconteceu no nosso domínio. E onde que é o melhor lugar pra
+
+12
+00:00:45.120 --> 00:00:47.800
+nós colocarmos esse evento?
+
+13
+00:00:47.800 --> 00:00:52.040
+Bom, faz todo sentido nós colocarmos dentro da nossa raiz de agregação vídeo, não é?
+
+14
+00:00:52.760 --> 00:00:57.160
+Porém, nós vamos colocar isso no construtor e se nós dermos uma olhada aqui no
+
+15
+00:00:57.160 --> 00:01:00.840
+construtor do nosso vídeo, não faria sentido nós emitirmos o evento nesse
+
+16
+00:01:00.840 --> 00:01:04.960
+momento, porque nós nem estamos recebendo a mídia desse vídeo no
+
+17
+00:01:04.960 --> 00:01:06.160
+construtor.
+
+18
+00:01:06.160 --> 00:01:10.600
+Então, qual que seria o melhor lugar pra nós colocarmos a emissão desse evento?
+
+19
+00:01:10.600 --> 00:01:15.720
+Vamos dar uma olhada aqui em alguns métodos e nós podemos ver aqui que temos
+
+20
+00:01:15.720 --> 00:01:20.960
+o Update Mídia. Então nós podemos instanciar um novo vídeo, esse vídeo pode
+
+21
+00:01:20.960 --> 00:01:24.520
+estar salvo, pode estar persistido no nosso banco de dados,
+
+22
+00:01:24.520 --> 00:01:28.280
+porém ele pode não ter uma mídia associada a ele ainda, isso não é o
+
+23
+00:01:28.280 --> 00:01:29.200
+problema.
+
+24
+00:01:29.200 --> 00:01:35.160
+Porém, nós precisamos de ser notificados quando de fato nós fizermos o upload da
+
+25
+00:01:35.160 --> 00:01:35.880
+mídia.
+
+26
+00:01:35.880 --> 00:01:39.880
+Então o melhor lugar pra nós fazermos isso, pra nós emitirmos esse evento é
+
+27
+00:01:39.880 --> 00:01:42.480
+dentro do Update Mídia, beleza?
+
+28
+00:01:42.480 --> 00:01:45.840
+Porém, antes de nós trabalharmos aqui no método Update Mídia,
+
+29
+00:01:45.840 --> 00:01:50.240
+nós precisamos criar de fato uma classe que represente o modelo do nosso
+
+30
+00:01:50.360 --> 00:01:51.160
+evento.
+
+31
+00:01:51.160 --> 00:01:55.160
+Então nós vamos criar aqui uma nova pasta no nosso domínio, chamada Events.
+
+32
+00:01:56.960 --> 00:02:02.760
+Nós adicionaremos uma classe dentro dessa pasta, que é a classe
+
+33
+00:02:02.760 --> 00:02:08.560
+VideoUploadedEvent.
+
+34
+00:02:08.560 --> 00:02:12.200
+Lembrando que quando nós trabalhamos com eventos,
+
+35
+00:02:12.200 --> 00:02:17.040
+nós colocamos os nomes no passado, porque é algo que já aconteceu, certo?
+
+36
+00:02:17.080 --> 00:02:23.040
+Nós vamos tornar essa classe pública, e essa classe com certeza precisa herdar a
+
+37
+00:02:23.040 --> 00:02:26.520
+classe DomainEvent que nós criamos nas aulas anteriores.
+
+38
+00:02:26.520 --> 00:02:29.520
+Bom, e o que nós precisamos informar nesse evento?
+
+39
+00:02:29.520 --> 00:02:35.440
+Temos somente duas propriedades aqui que nos interessa, que é um Guide chamado
+
+40
+00:02:35.440 --> 00:02:42.280
+ResourceID, que é o ID da mídia, é o identificador da mídia, do objeto que nós
+
+41
+00:02:42.280 --> 00:02:46.640
+estamos criando, e nós também precisamos do FilePath.
+
+42
+00:02:46.640 --> 00:02:49.120
+Bom, onde essa mídia está salva?
+
+43
+00:02:49.120 --> 00:02:54.480
+O nosso microserviço de Encoding precisa saber onde o arquivo está salvo,
+
+44
+00:02:54.480 --> 00:02:59.400
+para então fazer o download do arquivo e fazer o encode do arquivo, beleza?
+
+45
+00:02:59.400 --> 00:03:05.320
+Nós precisamos agora definir um construtor, vamos passar essas duas,
+
+46
+00:03:05.320 --> 00:03:11.520
+as duas propriedades, o ResourceID e o FilePath, e nós só vamos chamar aqui o Base,
+
+47
+00:03:11.520 --> 00:03:14.600
+para nós chamarmos o construtor do DomainEvent.
+
+48
+00:03:14.600 --> 00:03:19.200
+Vamos remover aqui todos os Users que nós não precisamos, e aqui está,
+
+49
+00:03:19.200 --> 00:03:21.640
+esse daqui é o modelo do evento, beleza?
+
+50
+00:03:21.640 --> 00:03:26.640
+Se nós precisarmos de passar outras informações, se o microserviço que está
+
+51
+00:03:26.640 --> 00:03:30.760
+inscrito e que está recebendo esses eventos precisar de mais informações,
+
+52
+00:03:30.760 --> 00:03:33.280
+nós teríamos que adicionar nessa classe.
+
+53
+00:03:33.280 --> 00:03:38.440
+Agora nós vamos voltar aqui para a classe Vídeo, aqui no nosso método UpdateMedia,
+
+54
+00:03:38.440 --> 00:03:44.520
+nós vamos transformar aqui esse método em um BlockBody, beleza?
+
+55
+00:03:44.520 --> 00:03:48.880
+E agora sim, nós podemos chamar o nosso método RaiseEvent,
+
+56
+00:03:48.880 --> 00:03:52.280
+que nós implementamos lá no nosso AggregateRoot,
+
+57
+00:03:52.280 --> 00:03:56.760
+e nós vamos criar um novo evento de VídeoUploaded.
+
+58
+00:03:56.760 --> 00:04:07.640
+E aqui nós precisamos passar o ResourceID, que seria vídeo.this.id,
+
+59
+00:04:07.640 --> 00:04:11.160
+ou somente id, porque nós já estamos na própria instância,
+
+60
+00:04:11.160 --> 00:04:15.560
+e que o path seria o path que nós estamos recebendo por parâmetro aqui nesse método.
+
+61
+00:04:15.560 --> 00:04:20.640
+E é isso, pessoal, o nosso domínio já está notificando que um vídeo subiu,
+
+62
+00:04:20.640 --> 00:04:22.680
+que um vídeo foi atualizado.
+
+63
+00:04:22.680 --> 00:04:28.240
+Nós vamos salvar aqui essa classe, e agora, como é de costume e de boa prática,
+
+64
+00:04:28.240 --> 00:04:32.160
+nós vamos executar os testes unitários para ver se nós não quebramos nada.
+
+65
+00:04:34.440 --> 00:04:39.160
+Estamos executando, e beleza, todos os testes continuam passando.
+
+66
+00:04:39.160 --> 00:04:42.440
+Porém, agora nós precisamos ir nesses testes unitários,
+
+67
+00:04:42.440 --> 00:04:47.720
+dar uma olhada nos testes unitários, e adicionar testes para este UpdateMedia,
+
+68
+00:04:47.720 --> 00:04:55.160
+ou adicionar novos Verifies, novos Asserts para os métodos de teste do UpdateMedia, beleza?
+
+69
+00:04:55.160 --> 00:05:00.920
+Então, vamos dar uma olhada aqui nos testes, nos testes que nós temos implementado.
+
+70
+00:05:00.920 --> 00:05:05.640
+Na verdade, eu vou abrir aqui o UnitTest, vou até o Domain,
+
+71
+00:05:05.640 --> 00:05:10.120
+vou abrir o nosso Entity, Vídeo, e VídeoTeste.
+
+72
+00:05:10.120 --> 00:05:15.880
+E agora, vamos dar uma olhada aqui se nós encontramos o UpdateMedia.
+
+73
+00:05:15.880 --> 00:05:21.400
+Update, UpdateWithRating, beleza, beleza, vamos lá.
+
+74
+00:05:21.400 --> 00:05:24.280
+UpdateBanner, UpdateMedia.
+
+75
+00:05:24.280 --> 00:05:28.360
+Aqui está, então, o que nós precisamos verificar aqui no UpdateMedia?
+
+76
+00:05:28.360 --> 00:05:32.920
+Bom, nós precisamos verificar que quando nós atualizarmos uma mídia,
+
+77
+00:05:32.920 --> 00:05:35.080
+nós precisamos emitir um evento, correto?
+
+78
+00:05:35.080 --> 00:05:38.760
+Então, aqui, a única coisa que nós precisamos adicionar nesse método é
+
+79
+00:05:38.760 --> 00:05:47.880
+ValidVideo.EventsShouldHaveCount 1.
+
+80
+00:05:47.880 --> 00:05:49.000
+O que isso quer dizer?
+
+81
+00:05:49.000 --> 00:05:56.680
+Que os eventos do nosso vídeo, agora, devem conter um evento, devem conter uma instância, beleza?
+
+82
+00:05:56.680 --> 00:06:01.480
+Vamos salvar, e agora nós vamos executar os nossos testes novamente,
+
+83
+00:06:01.480 --> 00:06:07.960
+vamos verificar aqui se nós conseguimos encontrar qual que foi o teste que nós alteramos,
+
+84
+00:06:07.960 --> 00:06:12.520
+aqui, VídeoTeste, UpdateMedia.
+
+85
+00:06:12.520 --> 00:06:14.040
+Esse daqui é o caso de teste.
+
+86
+00:06:14.040 --> 00:06:18.200
+Vamos executar somente ele, vamos dar um run aqui,
+
+87
+00:06:18.200 --> 00:06:21.160
+vamos verificar se ele continua funcionando, continuou funcionando,
+
+88
+00:06:21.160 --> 00:06:24.680
+vamos executar todos os testes novamente para verificar se está tudo certo.
+
+89
+00:06:24.680 --> 00:06:26.920
+Está tudo certo, e é isso, pessoal.
+
+90
+00:06:26.920 --> 00:06:29.880
+Por essa aula, o nosso planejamento era isso.
+
+91
+00:06:29.880 --> 00:06:35.800
+Nas próximas aulas, nós continuaremos com os outros componentes que compõem toda essa
+
+92
+00:06:35.800 --> 00:06:40.120
+parte da publicação de eventos, inclusive os event handlers.
+
+93
+00:06:40.120 --> 00:06:42.120
+Então, vejo vocês na próxima aula.
+

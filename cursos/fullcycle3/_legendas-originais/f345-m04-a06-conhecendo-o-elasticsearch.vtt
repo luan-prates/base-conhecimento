@@ -1,0 +1,730 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.360
+Olá, beleza? Conte nossa saga aqui na nossa API do catálogo.
+
+2
+00:00:04.620 --> 00:00:09.920
+Agora nós vamos começar a trabalhar com o banco de dados principal aqui da nossa solução,
+
+3
+00:00:10.060 --> 00:00:14.720
+que é o Elasticsearch. A gente vai entender o porquê que a gente escolheu esse cara
+
+4
+00:00:14.720 --> 00:00:20.140
+e também alguns fundamentos básicos para que a gente consiga trabalhar melhor com essa ferramenta.
+
+5
+00:00:20.280 --> 00:00:22.780
+Então, bora aqui para a nossa aula.
+
+6
+00:00:22.780 --> 00:00:24.160
+Então, bora aqui para a nossa aula.
+
+7
+00:00:30.200 --> 00:00:30.300
+Eu fiz aqui um pequeno diagrama para pegar os pontos-chave em volta do Elasticsearch.
+
+8
+00:00:34.440 --> 00:00:35.160
+Na verdade, a gente até já trabalhou um pouquinho com ele no microserviço anterior,
+
+9
+00:00:39.660 --> 00:00:40.560
+porque quando a gente configurou aquela parte de observabilidade com Logstash,
+
+10
+00:00:46.580 --> 00:00:48.120
+todos os logs escolhidos eram armazenados no Elasticsearch, que é esse banco de dados no SQL,
+
+11
+00:00:52.520 --> 00:00:52.620
+que é muito bom para que a gente possa fazer buscas avançadas.
+
+12
+00:00:54.540 --> 00:00:57.060
+Ele tem um motor de busca muito avançado quando comparado com bancos de dados tradicionais.
+
+13
+00:00:58.340 --> 00:01:02.180
+O Elasticsearch é uma das principais soluções do mercado.
+
+14
+00:01:02.180 --> 00:01:04.520
+A gente pode colocar entre as três soluções
+
+15
+00:01:04.520 --> 00:01:07.220
+se você quer um motor de busca avançado.
+
+16
+00:01:07.680 --> 00:01:13.800
+Não significa que não tenha outras ferramentas tão boas quanto, cada vez mais no mercado,
+
+17
+00:01:14.240 --> 00:01:19.140
+a gente tem outras empresas investindo nisso, mas é uma ferramenta que se destaca e que
+
+18
+00:01:19.140 --> 00:01:21.860
+já existe no mercado faz muito tempo.
+
+19
+00:01:21.860 --> 00:01:25.920
+Ela é baseada no Apache Lushin, tem várias formas
+
+20
+00:01:25.920 --> 00:01:27.860
+de pronunciar isso aqui, mas é um projeto
+
+21
+00:01:27.860 --> 00:01:29.780
+da Apache Foundation
+
+22
+00:01:29.780 --> 00:01:32.120
+que trabalha com motor de busca,
+
+23
+00:01:32.260 --> 00:01:33.880
+indexação de informações
+
+24
+00:01:33.880 --> 00:01:36.000
+e no final das contas
+
+25
+00:01:36.000 --> 00:01:38.120
+o Elasticsearch e Apache tudo é
+
+26
+00:01:38.120 --> 00:01:39.140
+Java.
+
+27
+00:01:39.980 --> 00:01:41.900
+Então tudo que está acontecendo aí
+
+28
+00:01:41.900 --> 00:01:44.180
+e toda a rapidez
+
+29
+00:01:44.180 --> 00:01:45.980
+que o Elasticsearch tem
+
+30
+00:01:45.980 --> 00:01:51.020
+faz parte também de algumas implementações, mas também da linguagem Java.
+
+31
+00:01:51.740 --> 00:01:55.900
+Dentre as várias implementações que a gente pode destacar ali
+
+32
+00:01:55.900 --> 00:01:59.460
+que permite que o Elasticsearch tenha essa eficiência em buscar as coisas,
+
+33
+00:01:59.460 --> 00:02:05.040
+está o índice invertido, que é um fundamento para a estrutura de dados,
+
+34
+00:02:05.100 --> 00:02:07.640
+a gente pode trabalhar com as famosas listas invertidas.
+
+35
+00:02:07.820 --> 00:02:12.160
+Então, normalmente, quando eu vou armazenar alguma coisa num banco de dados,
+
+36
+00:02:12.280 --> 00:02:17.860
+a gente tem ali um ID e o conteúdo que eu estou armazenando.
+
+37
+00:02:17.860 --> 00:02:20.400
+Então, vamos supor que seja um conteúdo mais complexo,
+
+38
+00:02:20.700 --> 00:02:24.620
+inclusive uma frase, um parágrafo ou até um texto.
+
+39
+00:02:24.620 --> 00:02:25.380
+um texto, inclusive uma frase, um parágrafo ou até um texto.
+
+40
+00:02:30.540 --> 00:02:36.880
+Se eu quero fazer uma busca convencional para ver se a palavra sou existe e recuperar esse registro, eu vou ter que ir em cada um e fazer a comparação de sou
+
+41
+00:02:36.880 --> 00:02:38.060
+e fazer a busca.
+
+42
+00:02:38.180 --> 00:02:42.180
+Imagina que eu tenha milhões, bilhões de registros para poder fazer essa verificação
+
+43
+00:02:42.180 --> 00:02:47.560
+multiplicado pelo número de outras pessoas também querendo puxar outras informações.
+
+44
+00:02:48.300 --> 00:02:51.620
+Então, isso tem um custo de processamento alto,
+
+45
+00:02:52.240 --> 00:02:56.100
+uso de memória também alto. Então, na verdade, ao invés de trabalhar dessa forma
+
+46
+00:02:56.100 --> 00:02:59.920
+convencional, a gente cria uma lista invertida. Nós vamos
+
+47
+00:02:59.920 --> 00:03:03.940
+quebrar os textos e outras informações
+
+48
+00:03:03.940 --> 00:03:05.480
+em termos
+
+49
+00:03:05.480 --> 00:03:07.320
+e aí
+
+50
+00:03:07.320 --> 00:03:10.060
+nós estamos invertendo aqui
+
+51
+00:03:10.060 --> 00:03:12.360
+cada termo
+
+52
+00:03:12.360 --> 00:03:14.140
+vai ter uma lista
+
+53
+00:03:14.140 --> 00:03:16.040
+de registros
+
+54
+00:03:16.040 --> 00:03:18.520
+que ele está, que ele está contido
+
+55
+00:03:18.520 --> 00:03:20.300
+então o SEI está no
+
+56
+00:03:20.300 --> 00:03:22.420
+registro 1 e 2
+
+57
+00:03:22.420 --> 00:03:24.520
+então quando alguém está
+
+58
+00:03:24.520 --> 00:03:25.080
+pesquisando,
+
+59
+00:03:25.120 --> 00:03:27.580
+eu quero todo o texto que tem a palavra sei.
+
+60
+00:03:28.180 --> 00:03:34.140
+Eu não preciso ir em cada um desses elementos aqui
+
+61
+00:03:34.140 --> 00:03:35.840
+para poder fazer a verificação.
+
+62
+00:03:35.960 --> 00:03:39.680
+Eu já sei ali de cara quais são os documentos.
+
+63
+00:03:39.680 --> 00:03:42.080
+Claro que existem coisas mais avançadas
+
+64
+00:03:42.080 --> 00:03:43.660
+para poder fazer essa pesquisa,
+
+65
+00:03:44.100 --> 00:03:46.620
+porque muitas vezes a gente pode estar fazendo uma pesquisa mais complexa,
+
+66
+00:03:46.660 --> 00:03:49.920
+mas um dos pontos a se destacar são esses.
+
+67
+00:03:50.300 --> 00:03:51.920
+Além disso, a gente vai ter o Kibana.
+
+68
+00:03:52.320 --> 00:03:58.520
+O Kibana é uma ferramenta administrativa das próprias coisas da Elastica,
+
+69
+00:03:58.660 --> 00:04:01.400
+que é a empresa, a Elastica Corporation.
+
+70
+00:04:02.000 --> 00:04:08.460
+Eu posso brincar com o Elastica Search, criar índices, fazer um monte de coisas nele, como tem a parte de APM,
+
+71
+00:04:08.580 --> 00:04:12.740
+Logstash e outras coisas ali. A gente já viu essa ferramenta no microserviço anterior.
+
+72
+00:04:13.740 --> 00:04:16.680
+E tudo que a gente vai fazer no Elasticsearch é bem
+
+73
+00:04:16.680 --> 00:04:20.760
+simples, porque utiliza o protocolo HTTP. Nós vamos ter uma API RESTful.
+
+74
+00:04:21.340 --> 00:04:28.280
+Então, se eu quero consultar um registro, eu faço uma operação com GET, se eu quero criar um registro, eu faço com POST. Tem um formato
+
+75
+00:04:28.280 --> 00:04:32.560
+ali da API REST, não é um formato
+
+76
+00:04:32.560 --> 00:04:36.200
+que às vezes a gente está acostumado, tem, por exemplo, você pode
+
+77
+00:04:36.200 --> 00:04:40.220
+fazer um update com POST, tem algumas variações, mas
+
+78
+00:04:40.220 --> 00:04:44.540
+isso aqui, a gente pode falar desse grande banco de dados.
+
+79
+00:04:44.740 --> 00:04:47.280
+E é um banco de dados que tem uma escala horizontal,
+
+80
+00:04:47.560 --> 00:04:53.440
+então, posso ter diversos nós, tenho réplicas das informações,
+
+81
+00:04:53.840 --> 00:04:54.900
+alta disponibilidade.
+
+82
+00:04:54.900 --> 00:05:01.680
+Então, é um banco de dados muito eficiente para poder ter essas buscas mais complexas
+
+83
+00:05:01.680 --> 00:05:04.660
+e casa muito bem com esse tipo de projeto que nós temos,
+
+84
+00:05:01.680 --> 00:05:01.800
+poder ter essas buscas mais complexas.
+
+85
+00:05:04.660 --> 00:05:04.820
+E casa muito bem com esse tipo de projeto que nós temos.
+
+86
+00:05:09.180 --> 00:05:12.120
+Porque o usuário vai, muitas vezes, pesquisar os conteúdos sem conseguir digitar, não vai lembrar o que ele quer.
+
+87
+00:05:12.860 --> 00:05:14.560
+Vai digitar o nome de um filme.
+
+88
+00:05:14.740 --> 00:05:17.100
+O nome do filme pode estar totalmente errado.
+
+89
+00:05:17.620 --> 00:05:20.300
+Os termos podem estar invertidos.
+
+90
+00:05:21.100 --> 00:05:23.440
+Enfim, então a gente tem que conseguir, ao máximo,
+
+91
+00:05:23.680 --> 00:05:25.920
+retornar os resultados que ele quer,
+
+92
+00:05:26.020 --> 00:05:31.460
+porque quanto mais eu consigo retornar os resultados, ele vai conseguir continuar usando a plataforma e
+
+93
+00:05:31.460 --> 00:05:38.200
+ter uma experiência bacana. Na aplicação, eu adicionei algumas coisas que vocês podem olhar,
+
+94
+00:05:38.380 --> 00:05:45.500
+obviamente isso aqui não é um curso de Elasticsearch, a gente vai aprendendo algumas coisas aqui, mas não é focado.
+
+95
+00:05:45.600 --> 00:05:48.260
+A gente sempre vai trabalhando um pouquinho com cada coisa.
+
+96
+00:05:49.000 --> 00:05:53.180
+Então, aqui tem uma comparação com bancos de dados tradicionais.
+
+97
+00:05:53.300 --> 00:05:56.720
+Na verdade, a gente faz essa comparação para poder ficar mais fácil,
+
+98
+00:05:57.800 --> 00:06:01.260
+mas é bem diferente no final das contas.
+
+99
+00:06:01.260 --> 00:06:05.180
+Então, por exemplo, quando eu tenho um banco, o conceito de banco de dados
+
+100
+00:06:05.180 --> 00:06:11.800
+em um banco de dados tradicional SQL, a gente vai chamar de índice lá no Logic Search. Quando eu tenho o conceito de
+
+101
+00:06:11.800 --> 00:06:25.020
+registro, que é justamente a linha ali do SQL, nós chamamos de documento, mas é bem diferente um registro para um documento. A gente vai ver isso durante as aulas.
+
+102
+00:06:25.660 --> 00:06:30.260
+Quando eu tenho uma coluna do registro, nós vamos ter um campo,
+
+103
+00:06:31.520 --> 00:06:34.320
+uma tabela ou uma partição no banco de dados SQL,
+
+104
+00:06:34.320 --> 00:06:38.100
+é chamado de shard, um servidor, uma instância chamada de nó,
+
+105
+00:06:38.740 --> 00:06:39.940
+e por aí vai.
+
+106
+00:06:40.720 --> 00:06:43.840
+Inclusive, tem até uma imagenzinha aqui para simbolizar
+
+107
+00:06:43.840 --> 00:06:46.520
+como que essa arquitetura é poderosa,
+
+108
+00:06:46.600 --> 00:06:51.160
+porque nós podemos ter um cluster de Elasticsearch com vários nós,
+
+109
+00:06:53.160 --> 00:06:59.660
+e dentro desses nós tem os shards, que é a instância ali que fica o índice
+
+110
+00:06:59.660 --> 00:07:09.180
+que equivale ao banco de dados de um banco de dados convencional. Então, esses shards, eles podem ser replicados através dos nós,
+
+111
+00:07:09.300 --> 00:07:10.700
+aumentando a disponibilidade,
+
+112
+00:07:11.280 --> 00:07:13.900
+permitindo que a gente dimensione melhor a carga.
+
+113
+00:07:14.000 --> 00:07:15.020
+Vamos supor que tem um índice,
+
+114
+00:07:15.200 --> 00:07:17.520
+eu tenho vários índices no MyLogic Search,
+
+115
+00:07:17.520 --> 00:07:20.660
+um índice, ele tem uma consulta muito mais intensa,
+
+116
+00:07:20.720 --> 00:07:24.200
+então eu posso separar ele num shard e fazer uma réplica.
+
+117
+00:07:25.560 --> 00:07:32.480
+Tem réplica, tem réplica tem os shards primários e as réplicas também então é uma arquitetura robusta
+
+118
+00:07:32.480 --> 00:07:36.400
+para que a gente tenha essas consultas aqui também está sobre o índice
+
+119
+00:07:36.400 --> 00:07:41.900
+invertido que eu acabei explicando ali também que se pode dar uma lida com mais
+
+120
+00:07:41.900 --> 00:07:45.320
+detalhes eu não vou focar muito nisso.
+
+121
+00:07:45.800 --> 00:07:52.000
+E a questão dos mapeamentos, isso aqui é bem diferente do que a gente está acostumado com os bancos tradicionais,
+
+122
+00:07:52.080 --> 00:07:55.320
+porque quando você vai criar uma tabela, você cria ali um esquema,
+
+123
+00:07:55.320 --> 00:07:59.300
+você fala assim, a tabela de clientes, vai ter nome, vai ter e-mail, vai ter endereço,
+
+124
+00:07:59.740 --> 00:08:02.940
+e aí você coloca os tipos dos campos.
+
+125
+00:08:06.820 --> 00:08:08.280
+Mas quando a gente está no Elasticsearch, não tem esse conceito de tabela.
+
+126
+00:08:12.280 --> 00:08:12.380
+E, na verdade, os campos são auto-identificáveis pelo próprio Elasticsearch.
+
+127
+00:08:14.420 --> 00:08:15.280
+À medida que você vai armazenando as informações,
+
+128
+00:08:17.960 --> 00:08:18.020
+ele vai determinar qual tipo de dado ali.
+
+129
+00:08:18.960 --> 00:08:19.520
+Não é obrigatório.
+
+130
+00:08:23.460 --> 00:08:23.540
+Então, eu posso ter documentos com formatos variados.
+
+131
+00:08:25.000 --> 00:08:28.440
+Um documento tem quatro campos, o outro tem cinco, o outro tem dez, não tem esse esquema
+
+132
+00:08:28.440 --> 00:08:33.000
+fixo, como em bancos de dados tradicionais, mas a gente tende
+
+133
+00:08:33.000 --> 00:08:36.040
+a criar mapeamento dos campos, porque isso vai ajudar
+
+134
+00:08:36.040 --> 00:08:40.500
+com que o Elasticsearch consiga indexar essas informações de uma forma melhor
+
+135
+00:08:40.500 --> 00:08:44.780
+e também a fazer toda a questão analítica que ele tem ali por trás
+
+136
+00:08:44.780 --> 00:08:45.040
+e isso melhora as nossas buscas. A gente tem os vários melhor e também a fazer toda a questão analítica que ele tem ali por trás. Isso
+
+137
+00:08:45.040 --> 00:08:51.160
+melhora as nossas buscas. A gente tem os vários tipos, por exemplo, para string eu
+
+138
+00:08:51.160 --> 00:08:58.360
+posso falar que um campo é text ou keyword. A gente vai aprendendo isso também
+
+139
+00:08:58.360 --> 00:09:06.240
+durante as aulas, mas aqui está. O texto é para coisas mais complexas, ele vai fazer uma indexação,
+
+140
+00:09:06.240 --> 00:09:12.240
+que hoje são palavras-chave onde você vai ter uma variação de busca,
+
+141
+00:09:12.320 --> 00:09:15.560
+busca por semelhança, um fuzzy, search ou algo do tipo.
+
+142
+00:09:16.020 --> 00:09:22.300
+Então, esses materiais eu acrescentei aqui para poder ficar mais contextualizado esse banco de dados.
+
+143
+00:09:22.720 --> 00:09:27.980
+Além disso, eu acabei acrescentando aqui também um Docker, na verdade
+
+144
+00:09:27.980 --> 00:09:31.020
+um Dockerfile de dev, o Elasticsearch
+
+145
+00:09:31.020 --> 00:09:35.600
+e o Kibana, para que a gente possa rodar. É a configuração idêntica
+
+146
+00:09:35.600 --> 00:09:39.980
+ao que teve lá no microserviço anterior. Então, eu estou usando aqui a imagem 7.17.7
+
+147
+00:09:40.800 --> 00:09:43.880
+e aí tem o modo dele, como ele pode trabalhar com
+
+148
+00:09:43.880 --> 00:09:48.400
+múltiplos nós. Eu quero trabalhar com single node, tá bom
+
+149
+00:09:48.400 --> 00:09:52.440
+demais pra poder testar, e a porta 9200, né, então posso
+
+150
+00:09:52.440 --> 00:09:55.960
+entrar, fazer qualquer chamada em qualquer lugar, se eu fizer um get aqui pra
+
+151
+00:09:55.960 --> 00:10:00.120
+9200, ele vai falar que ele tá rodando ali a versão,
+
+152
+00:10:00.480 --> 00:10:03.980
+mostra aqui o nome do cluster, ele tá rodando ali com o dock, tá tudo
+
+153
+00:10:03.980 --> 00:10:09.120
+bonitinho ali, e as chamadas são feitas a partir desse endereço.
+
+154
+00:10:09.680 --> 00:10:17.440
+Se eu entrar aqui no Kibana, o Kibana já está inclusive aberto, a gente pode criar índices aqui através da parte de discover,
+
+155
+00:10:17.600 --> 00:10:31.100
+a gente já viu isso lá no microserviço anterior, nem vai precisar ficar fazendo muito disso aqui, mas dentro da parte aqui do Kibana tem o DevTools. Então aqui eu posso fazer as chamadas, e o legal é que
+
+156
+00:10:31.100 --> 00:10:35.420
+tem syntax highlight aqui, ele te mostra várias coisinhas, se você estiver cometendo
+
+157
+00:10:35.420 --> 00:10:40.520
+algum erro também ele vai sublinhar, isso aqui ajuda demais para brincar com o
+
+158
+00:10:40.520 --> 00:10:45.800
+Elasticsearch. E aí você faz as chamadinhas e ele mostra aqui o resultado.
+
+159
+00:10:46.320 --> 00:10:52.520
+Aqui nós temos um resultado mais diverso, porque eu estou fazendo esse CarryMatchAll,
+
+160
+00:10:52.920 --> 00:10:54.620
+eu estou buscando documentos.
+
+161
+00:10:55.860 --> 00:11:00.160
+Provável que a gente utilize essa ferramenta aqui durante as aulas, em alguns momentos a gente vai
+
+162
+00:11:00.160 --> 00:11:04.180
+fazer algumas consultas para ver como ele está retornando
+
+163
+00:11:04.180 --> 00:11:09.600
+as coisas, mas sempre a gente vai fazer algumas consultas para ver como ele está retornando as coisas. Mas sempre a gente vai acabar utilizando mais a parte de testes.
+
+164
+00:11:10.020 --> 00:11:12.480
+Eu queria atentar aqui a uma outra questão.
+
+165
+00:11:12.480 --> 00:11:19.720
+Veja que eu fiz a modificação de acrescentar os dois containers do Kibana e do Elasticsearch
+
+166
+00:11:19.720 --> 00:11:20.800
+somente no Dev.
+
+167
+00:11:20.980 --> 00:11:22.980
+Eu não vou acrescentar nos testes.
+
+168
+00:11:23.520 --> 00:11:28.400
+Porque depois a gente vai trabalhar com o conceito de teste containers e a gente vai ver que não é necessário
+
+169
+00:11:28.400 --> 00:11:32.460
+ter essas ferramentas habilitadas aqui
+
+170
+00:11:32.460 --> 00:11:36.260
+e aí depois a gente conversa sobre como a gente poderia organizar
+
+171
+00:11:36.260 --> 00:11:39.760
+melhor os nossos Docker Composes, vai aqui a sugestão de você
+
+172
+00:11:39.760 --> 00:11:44.200
+rodar o ambiente de teste da forma mais leve possível, não significa
+
+173
+00:11:44.200 --> 00:11:47.900
+que você vai ter apenas o container aqui da sua aplicação,
+
+174
+00:11:48.040 --> 00:11:51.880
+mas a gente vai delegar todo o nosso controle para os testes.
+
+175
+00:11:52.300 --> 00:11:53.020
+Show de bola, pessoal.
+
+176
+00:11:53.140 --> 00:11:56.880
+Então, fizemos esse overview aí do Elasticsearch,
+
+177
+00:11:56.880 --> 00:12:02.440
+ficou clara a ideia, a gente viu que não é parecido com um banco de dados tradicional,
+
+178
+00:12:03.020 --> 00:12:07.320
+mas durante aqui o curso vai ser muito legal de você ver tudo isso funcionando,
+
+179
+00:12:07.400 --> 00:12:14.220
+vai te dar um bom conhecimento de Elasticsearch e também mais uma alternativa quando você precisar de alguma solução
+
+180
+00:12:14.220 --> 00:12:27.500
+para ter uma busca eficiente. Lembrando que esse microserviço é só para consulta, então a gente está esperando aqui que nós tenhamos milhões de requisições acontecendo entre os usuários
+
+181
+00:12:27.500 --> 00:12:30.820
+para que eles possam buscar o que for necessário.
+
+182
+00:12:30.960 --> 00:12:34.080
+Então, vamos continuar essa saga. É isso aí. E até a próxima.
+

@@ -1,0 +1,658 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.600
+Olá, seja muito bem-vindo a mais uma aula aqui do nosso curso e bom, agora chegou a
+
+2
+00:00:03.600 --> 00:00:07.040
+hora de nós testarmos se toda aquela lógica que nós criamos para estaciação dos
+
+3
+00:00:07.040 --> 00:00:11.920
+consumidores de retry está funcionando ou não. Porém, se nós executarmos os testes da
+
+4
+00:00:11.920 --> 00:00:15.880
+forma como está, da forma como nós desenvolvemos até agora, com certeza nós
+
+5
+00:00:15.880 --> 00:00:20.840
+teremos um problema, porque eu estou aqui com o docker-compose file aberto, esse docker-
+
+6
+00:00:20.840 --> 00:00:25.360
+compose é o docker-compose do projeto de testes compartilhados, ou seja, é o docker-
+
+7
+00:00:25.360 --> 00:00:29.640
+compose que nós utilizamos para testes e que nós temos o script de criação dos
+
+8
+00:00:29.640 --> 00:00:34.160
+tópicos, onde nós estamos criando simplesmente o tópico principal.
+
+9
+00:00:34.160 --> 00:00:38.680
+Então, se nós executarmos os testes, os nossos Kafka Consumers para os tópicos de
+
+10
+00:00:38.680 --> 00:00:43.160
+retry irão subir no momento da inicialização da aplicação e eles vão
+
+11
+00:00:43.160 --> 00:00:47.520
+tentar se inscrever nos tópicos de retry que não existem, e aí nós teremos um
+
+12
+00:00:47.520 --> 00:00:53.280
+problema. Nós poderíamos resolver de uma forma muito simples, duplicando
+
+13
+00:00:53.280 --> 00:00:57.360
+essa linha e fazendo a criação desses tópicos de retry, porém eu acho que não faz
+
+14
+00:00:57.360 --> 00:01:02.400
+muito sentido, tá, porque a única aplicação que vai produzir e consumir
+
+15
+00:01:02.400 --> 00:01:06.440
+mensagens desses tópicos de retry é a nossa própria aplicação.
+
+16
+00:01:06.440 --> 00:01:11.200
+Beleza, nós temos aqui o tópico principal, esse tópico principal, ele é alimentado
+
+17
+00:01:11.200 --> 00:01:15.760
+pelo Kafka Connect e ele foi criado no momento em que nós configuramos o Kafka
+
+18
+00:01:15.760 --> 00:01:20.440
+Connect, tá, então nós temos aí uma outra aplicação, uma aplicação externa
+
+19
+00:01:20.440 --> 00:01:24.720
+produzindo mensagens nesse tópico, porém para retry, no momento em que nós
+
+20
+00:01:24.720 --> 00:01:29.640
+recebemos uma mensagem desse tópico principal e tiver algum eixo de processamento
+
+21
+00:01:29.640 --> 00:01:34.560
+que pode ser recuperado, a nossa própria aplicação vai produzir no próximo tópico
+
+22
+00:01:34.560 --> 00:01:37.000
+de retry, portanto acho que faz mais sentido nós
+
+23
+00:01:37.000 --> 00:01:42.120
+gerenciarmos a criação desses tópicos dentro da nossa própria aplicação, todo
+
+24
+00:01:42.120 --> 00:01:46.480
+tópico de retry vai ser manipulado e gerenciado aqui dentro da nossa própria
+
+25
+00:01:46.480 --> 00:01:51.200
+aplicação, até porque se nós amanhã, por exemplo, quisermos adicionar 10 tópicos
+
+26
+00:01:51.200 --> 00:01:56.680
+de retry, basta nós virmos aqui no nosso Builder, né, então vamos até Builder,
+
+27
+00:01:56.680 --> 00:02:00.560
+na verdade até o nosso Service Registration, onde nós temos o com retry,
+
+28
+00:02:00.560 --> 00:02:04.760
+with retry, nós colocarmos 10 aqui, na hora que a aplicação subir, nós não
+
+29
+00:02:04.760 --> 00:02:08.400
+teremos nenhum problema, porque cada consumidor vai ser responsável por
+
+30
+00:02:08.400 --> 00:02:13.960
+verificar se o tópico no qual ele deseja se inscrever existe ou não, caso não
+
+31
+00:02:13.960 --> 00:02:19.000
+exista, ele é responsável por criar este tópico, certo? Então vamos lá, vamos
+
+32
+00:02:19.000 --> 00:02:22.600
+colocar essa lógica aqui dentro da nossa aplicação,
+
+33
+00:02:22.600 --> 00:02:28.280
+nós iremos trabalhar aqui dentro do nosso Kafka Consumer e nós vamos ter um
+
+34
+00:02:28.280 --> 00:02:33.160
+método, um novo método aqui dentro, deixa eu colocar ele aqui no final,
+
+35
+00:02:33.160 --> 00:02:37.800
+vamos colocar aqui um método assíncrono que retorna uma task e o nome deste
+
+36
+00:02:37.800 --> 00:02:44.000
+método será ensureTopicsAreCreatedAsync, ou seja, se assegura de que os
+
+37
+00:02:44.000 --> 00:02:48.280
+tópicos estão criados e nós vamos fazer o seguinte, para que a gente consiga
+
+38
+00:02:48.280 --> 00:02:53.760
+criar tópicos, para que a gente consiga executar operações administrativas no
+
+39
+00:02:53.760 --> 00:02:57.480
+Kafka, nós precisamos de criar um AdminClient, então nós teremos aqui
+
+40
+00:02:57.480 --> 00:03:02.120
+primeiro uma variável que será a variável KafkaAdminConfig, onde nós
+
+41
+00:03:02.120 --> 00:03:06.640
+teremos as configurações para esse client, nós iremos instanciar um
+
+42
+00:03:06.640 --> 00:03:11.120
+AdminClientConfig, beleza? E aqui nós precisamos passar um único
+
+43
+00:03:11.120 --> 00:03:15.880
+argumento, que é obrigatório, que é o BootstrapServers, para que o nosso admin saiba
+
+44
+00:03:15.880 --> 00:03:21.320
+onde se conectar, nós iremos passar aqui, BootstrapServers, beleza? Deixa eu fechar
+
+45
+00:03:21.320 --> 00:03:26.560
+essa aba aqui para facilitar, agora nós teremos também a lista de tópicos que
+
+46
+00:03:26.560 --> 00:03:30.760
+nós iremos verificar se existem ou não, nesse caso nós precisamos pensar que
+
+47
+00:03:30.760 --> 00:03:36.760
+cada consumidor, ele está interessado no tópico no qual ele vai consumir, mas ele
+
+48
+00:03:36.760 --> 00:03:41.160
+está interessado também no tópico de retry, que ele pode ser que ele utilize
+
+49
+00:03:41.160 --> 00:03:45.120
+esse tópico de retry para produzir uma mensagem que não foi processada e
+
+50
+00:03:45.120 --> 00:03:49.680
+também no DLQ, até porque nós temos mensagens que elas não devem ser
+
+51
+00:03:49.680 --> 00:03:54.400
+processadas, elas vão direto para DLQ e o nosso último tópico de retry, o nosso
+
+52
+00:03:54.400 --> 00:03:59.040
+último consumidor desse último tópico de retry, todos os erros serão direcionados
+
+53
+00:03:59.040 --> 00:04:03.000
+para DLQ, independente se é um erro que pode ser recuperado ou não. Então nós
+
+54
+00:04:03.000 --> 00:04:08.080
+teremos aqui uma lista, um array na verdade, onde nós teremos o nosso tópico
+
+55
+00:04:08.080 --> 00:04:13.440
+principal, então vamos colocar aqui configuration.topic e
+
+56
+00:04:13.440 --> 00:04:18.680
+configuration.topic, aqui na verdade eu vou colocar DLQ topic somente, porque
+
+57
+00:04:18.680 --> 00:04:22.800
+nós poderíamos colocar o tópico de retry aqui também sem problema, porém para o
+
+58
+00:04:22.800 --> 00:04:26.480
+tópico de retry nós teremos um consumidor que vai subir, que vai tentar
+
+59
+00:04:26.480 --> 00:04:31.040
+consumir desse tópico de retry e ele mesmo vai assegurar que esse tópico de
+
+60
+00:04:31.040 --> 00:04:35.400
+retry existe, nós temos aqui o DLQ que ele vai ser informado em cada um dos
+
+61
+00:04:35.400 --> 00:04:39.720
+consumidores, então cada um dos consumidores vai tentar criar esse tópico de DLQ, mas
+
+62
+00:04:39.720 --> 00:04:44.760
+não tem problema, porque nós vamos criar uma lógica aqui que garante que não
+
+63
+00:04:44.760 --> 00:04:49.440
+existe nenhum problema se nós tentarmos criar um tópico duplicado. Se nós
+
+64
+00:04:49.440 --> 00:04:53.520
+tentarmos executar essa ação de criação de tópico duplicado, nós teremos uma
+
+65
+00:04:53.520 --> 00:04:57.320
+exceção, porém nós vamos tratar essa exceção para simplesmente logar, fazer um
+
+66
+00:04:57.320 --> 00:05:01.840
+log de warning e ignorar, porque o tópico já está criado, então não nos interessa
+
+67
+00:05:01.840 --> 00:05:06.560
+fazer mais nada. Beleza? Esses são os tópicos, nós
+
+68
+00:05:06.560 --> 00:05:11.000
+iremos agora criar o nosso client de fato, esse cara é um disposable, então nós
+
+69
+00:05:11.000 --> 00:05:16.760
+vamos utilizar aqui o using, nós teremos Kafka admin e para nós criarmos esse
+
+70
+00:05:16.760 --> 00:05:20.520
+admin nós temos um client builder que nós utilizamos da seguinte forma, nós
+
+71
+00:05:20.520 --> 00:05:24.040
+instanciamos, nós passamos as configurações que nós criamos e nós
+
+72
+00:05:24.040 --> 00:05:28.800
+chamamos o método build. Aqui nós teremos o seguinte, nós teremos o topic
+
+73
+00:05:29.400 --> 00:05:37.240
+topics specification, que é o request para nós enviarmos para o nosso admin e nós
+
+74
+00:05:37.240 --> 00:05:43.200
+iremos aqui fazer o seguinte, topic select, nós teremos aqui o topic name e
+
+75
+00:05:43.200 --> 00:05:48.160
+para cada topic name nós vamos ter uma nova especificação, new topic
+
+76
+00:05:48.160 --> 00:05:53.240
+specification, então cada tópico que nós queremos criar, nós precisamos de criar
+
+77
+00:05:53.240 --> 00:05:59.320
+um topic specification para ele, onde nós vamos passar o nome e aqui será
+
+78
+00:05:59.320 --> 00:06:02.200
+topic name, nós precisamos passar também o nosso
+
+79
+00:06:02.200 --> 00:06:06.600
+replication factor e aqui eu vou colocar um, porém esse parâmetro aqui não é
+
+80
+00:06:06.600 --> 00:06:09.840
+interessante que ele seja hardcode, a não ser que seja um caso muito
+
+81
+00:06:09.840 --> 00:06:14.640
+específico e você tem certeza que eu não preciso de replicação e a mesma
+
+82
+00:06:14.640 --> 00:06:17.480
+coisa que também para o número de partições que eu vou colocar como um,
+
+83
+00:06:17.880 --> 00:06:23.960
+esses dois parâmetros, se você colocar como hardcode, é de responsabilidade sua
+
+84
+00:06:23.960 --> 00:06:28.440
+porque pode ser que isso precise ser alterado, se eu coloco só um, a gente não
+
+85
+00:06:28.440 --> 00:06:32.640
+consegue escalar a quantidade de consumidores para os tópicos de retry,
+
+86
+00:06:32.640 --> 00:06:37.040
+então o ideal seria nós colocarmos essas informações na webseries, isso você
+
+87
+00:06:37.040 --> 00:06:40.400
+pode fazer de uma forma muito simples, inclusive eu deixo como
+
+88
+00:06:40.400 --> 00:06:45.280
+desafio, que é colocar como configurações e aí nós podemos acessar essas
+
+89
+00:06:45.280 --> 00:06:49.280
+configurações para criação de tópicos de retry e DLQ a partir do
+
+90
+00:06:49.280 --> 00:06:54.400
+configuration, mas aqui eu vou deixar hardcode, porém novamente, não utilize
+
+91
+00:06:54.400 --> 00:06:59.800
+hardcode, o ideal é que isso venha como parâmetro de configuração, beleza, temos
+
+92
+00:06:59.800 --> 00:07:04.520
+aqui os nossos topics specification e agora basta nós chamarmos o nosso Kafka
+
+93
+00:07:04.520 --> 00:07:13.160
+admin e chamar o método create topics async, passando topics specification
+
+94
+00:07:13.360 --> 00:07:19.200
+perfeito, eu acho que só isso já resolve o nosso problema, a questão é o
+
+95
+00:07:19.200 --> 00:07:23.680
+seguinte, quando nós tentarmos criar um tópico que já existe, esse create topics
+
+96
+00:07:23.680 --> 00:07:27.640
+async vai tornar uma exceção, não será feito a criação, porém uma
+
+97
+00:07:27.640 --> 00:07:32.520
+exceção será lançada, para isso nós teremos aqui um try cat, nós vamos colocar
+
+98
+00:07:32.520 --> 00:07:37.480
+aqui esse código envolto num try e dentro do cat nós faremos o seguinte, nós
+
+99
+00:07:37.480 --> 00:07:42.920
+vamos aqui receber uma create topics exception, então é o tipo de exceção que
+
+100
+00:07:42.920 --> 00:07:47.600
+é lançada quando há um erro na criação de tópicos e que nós vamos logar essa
+
+101
+00:07:47.600 --> 00:07:53.640
+mensagem de erro, porém esse create topics exception, ele provavelmente pode
+
+102
+00:07:53.640 --> 00:07:58.160
+acontecer por diversas razões, mas nós queremos que essa exceção seja
+
+103
+00:07:58.160 --> 00:08:03.040
+ignorada somente quando for uma exceção dizendo que o tópico já existe, então
+
+104
+00:08:03.040 --> 00:08:08.400
+nós teremos aqui o seguinte, nós vamos colocar aqui um N
+
+105
+00:08:08.880 --> 00:08:16.360
+e nós vamos ter ex-message, ou seja, a mensagem da exceção contém
+
+106
+00:08:16.360 --> 00:08:21.040
+already exists
+
+107
+00:08:22.200 --> 00:08:27.520
+beleza, teremos dessa forma aqui, e o que quer dizer? quer dizer que quando nós
+
+108
+00:08:27.520 --> 00:08:31.360
+recebermos uma mensagem, uma exceção com a mensagem que contém um already exists
+
+109
+00:08:31.360 --> 00:08:36.960
+nós iremos simplesmente logar um warning aqui, logger, log warning
+
+110
+00:08:36.960 --> 00:08:42.640
+e nós iremos dizer que o tópico já existe, então deixa eu pegar a mensagem de erro aqui
+
+111
+00:08:43.640 --> 00:08:48.480
+e eu sei que a mensagem lançada quando acontece um erro desse tipo, contém
+
+112
+00:08:48.480 --> 00:08:52.480
+essa expressão porque eu testei, então eu coloquei um breakpoint, eu verifiquei qual
+
+113
+00:08:52.480 --> 00:08:56.840
+que é a mensagem de erro quando já existe um tópico com aquele nome específico, eu
+
+114
+00:08:56.840 --> 00:09:00.320
+verifiquei que é esse erro aqui, então é por isso que a gente consegue tratar ele
+
+115
+00:09:00.320 --> 00:09:04.280
+dessa forma tá, qualquer outro erro é um erro que nós não estávamos esperando
+
+116
+00:09:04.280 --> 00:09:08.120
+portanto nós podemos já lançar essa exceção e parar o consumo das mensagens
+
+117
+00:09:08.120 --> 00:09:12.480
+tá, na verdade não parar, mas parar a instanciação ou a subida desse
+
+118
+00:09:12.480 --> 00:09:15.560
+background service, porque nós precisamos identificar qual que é o
+
+119
+00:09:15.560 --> 00:09:19.120
+problema, agora que nós temos aqui esse método que
+
+120
+00:09:19.120 --> 00:09:24.360
+assegura que os nossos tópicos estão criados, nós podemos chamá-lo aqui, o nosso
+
+121
+00:09:24.360 --> 00:09:28.400
+executeAsync, podemos aqui chamar como sendo a primeira linha tá, a primeira
+
+122
+00:09:28.400 --> 00:09:31.080
+coisa que nós iremos fazer é nos assegurar de que os tópicos estão
+
+123
+00:09:31.080 --> 00:09:35.880
+criados, beleza, para garantir que isso tudo está funcionando, eu já tenho aqui
+
+124
+00:09:35.880 --> 00:09:41.080
+os tópicos instanciados né, os tópicos rodando aqui no nosso docker, então deixa eu
+
+125
+00:09:41.080 --> 00:09:46.800
+abrir aqui o docker desktop, eu vou acessar o meu kakatest, o meu
+
+126
+00:09:46.800 --> 00:09:52.080
+container, eu vou até o terminal, deixa eu abrir aqui no terminal externo, deixa eu
+
+127
+00:09:52.080 --> 00:09:55.880
+verificar se eu consigo aumentar, beleza, e aqui eu vou listar todos os tópicos que
+
+128
+00:09:55.880 --> 00:10:02.760
+nós temos aqui dentro, então vou dar um list, beleza, o único tópico que nós
+
+129
+00:10:02.760 --> 00:10:08.040
+temos é o catalog.catalog.categories, esse tópico foi criado no momento que eu
+
+130
+00:10:08.040 --> 00:10:12.640
+estava subindo o docker compose, quando nós rodarmos os nossos testes, se eles
+
+131
+00:10:12.640 --> 00:10:16.920
+passarem, nós precisamos aqui verificar que agora existem os tópicos de retry
+
+132
+00:10:16.920 --> 00:10:21.800
+também, então vamos lá, deixa eu executar todos os testes, deixa eu navegar aqui até a
+
+133
+00:10:21.800 --> 00:10:26.840
+aba de unit testes e executar o nosso category consumer test, vou rodar aqui
+
+134
+00:10:26.840 --> 00:10:31.560
+como nós já estamos acostumados, esse teste demora, então vou pausar a gravação e
+
+135
+00:10:31.560 --> 00:10:36.400
+logo já volto com você quando os testes forem concluídos, beleza, todos os testes
+
+136
+00:10:36.400 --> 00:10:40.600
+foram executados, todos os quatro testes que nós temos aqui passaram, agora nós
+
+137
+00:10:40.600 --> 00:10:45.560
+vamos verificar aqui no nosso terminal, se nós temos os tópicos de retry e DLQ
+
+138
+00:10:45.560 --> 00:10:50.720
+criados, e aqui estão, nós temos o categories-dlq, categories-retry-1
+
+139
+00:10:50.720 --> 00:10:57.360
+traço-1, traço-retry-2, traço-retry-3, bom, uma boa prática é nós
+
+140
+00:10:57.360 --> 00:11:02.360
+colocarmos também o nome do consumer group, tá, porque como eu expliquei, não sei se eu
+
+141
+00:11:02.360 --> 00:11:05.360
+expliquei na verdade nessa aula, mas geralmente quando nós estamos trabalhando
+
+142
+00:11:05.360 --> 00:11:09.200
+com retries, caso exista mais de uma aplicação, ou seja, mais de um consumer
+
+143
+00:11:09.200 --> 00:11:14.480
+group produzindo ou consumindo de um mesmo tópico, então vamos dizer que nós
+
+144
+00:11:14.480 --> 00:11:18.080
+temos uma outra aplicação também consumindo desse tópico de categorias,
+
+145
+00:11:18.080 --> 00:11:22.400
+nós vamos ter que ter um conjunto de tópicos de retry específico para essa
+
+146
+00:11:22.400 --> 00:11:26.640
+outra aplicação, e esse tópico, esse conjunto de tópicos de retry para a
+
+147
+00:11:26.640 --> 00:11:31.200
+nossa aplicação, tá, então cada consumer group tem o seu conjunto de tópicos de
+
+148
+00:11:31.200 --> 00:11:35.760
+retry, até porque nós teremos aí aplicações, consumer groups, que vão
+
+149
+00:11:35.760 --> 00:11:39.360
+querer ter somente dois tópicos de retry, enquanto uma outra aplicação vai
+
+150
+00:11:39.360 --> 00:11:43.880
+querer ter cinco tópicos de retry, por exemplo, tá, então nós temos que ter
+
+151
+00:11:43.880 --> 00:11:48.680
+isso em mente, nós vamos ter um conjunto de tópicos de retry e DLQ para cada
+
+152
+00:11:48.680 --> 00:11:53.600
+consumer group, para cada aplicação, por isso é uma boa prática colocar o nome do
+
+153
+00:11:53.600 --> 00:11:58.440
+consumer group aqui, para nós não termos aí duplicidade de nomes ou não termos
+
+154
+00:11:58.440 --> 00:12:04.480
+algo fora do padrão, né, para ficar um pouco mais claro de qual aplicação
+
+155
+00:12:04.480 --> 00:12:08.360
+que é aquele tópico de retry, beleza? Por enquanto nós vamos deixar assim, mas já
+
+156
+00:12:08.360 --> 00:12:11.760
+fica a dica aí, quando você estiver trabalhando em produção na sua empresa,
+
+157
+00:12:11.760 --> 00:12:16.800
+você já sabe um bom padrão para a nomenclatura de tópicos. Bom, a nossa
+
+158
+00:12:16.800 --> 00:12:21.280
+aplicação está funcionando com os testes que nós temos hoje, porém nós não temos
+
+159
+00:12:21.280 --> 00:12:24.760
+ali nenhuma produção de mensagens do tópico de retry, nós não estamos
+
+160
+00:12:24.760 --> 00:12:29.000
+verificando nenhuma condição de erro que faça com que as mensagens vão para o
+
+161
+00:12:29.000 --> 00:12:32.560
+tópico de retry, até porque nós não temos aí a produção dessas mensagens no
+
+162
+00:12:32.560 --> 00:12:36.440
+nosso Kafka Consumer. Nós faremos isso na próxima aula, tá, para não termos uma
+
+163
+00:12:36.440 --> 00:12:39.040
+aula muito grande. Espero que você tenha gostado e nós nos
+
+164
+00:12:39.040 --> 00:12:42.560
+vemos na nossa próxima aula.
+

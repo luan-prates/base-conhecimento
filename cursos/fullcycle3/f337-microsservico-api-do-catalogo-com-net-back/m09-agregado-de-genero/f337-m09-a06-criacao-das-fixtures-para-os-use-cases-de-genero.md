@@ -1,0 +1,39 @@
+---
+tipo: aula
+curso: "Full Cycle 3.0"
+disciplina: "Microsserviço: API do Catálogo com .Net ( Back-end )"
+modulo: "Agregado de Gênero"
+aula: 6
+titulo: "Criação das Fixtures para os use cases de Gênero"
+duracao: "08:04"
+status: transcrita
+conteudo_id: 12011
+video_id: "914283d1-7298-4e10-bf2c-53a15fa68073"
+temas: []
+---
+
+# Criação das Fixtures para os use cases de Gênero
+
+[Full Cycle 3.0](../../00-full-cycle-3.md) › [Microsserviço: API do Catálogo com .Net ( Back-end )](../f337-microsservico-api-do-catalogo-com-net-back.md) › [Agregado de Gênero](f337-m09-agregado-de-genero.md)
+
+← [Interface do repositório de Gênero](../m09-agregado-de-genero/f337-m09-a05-interface-do-repositorio-de-genero.md) · [Testes unitários do use case SaveGenre](../m09-agregado-de-genero/f337-m09-a07-testes-unitarios-do-use-case-savegenre.md) →
+
+## Transcrição
+
+**[00:00]** Olá, seja muito bem-vindo a mais uma aula aqui do nosso curso e na aula de hoje nós iremos começar a trabalhar na camada de aplicação. Nós iremos criar os nossos use cases, porém como nós estamos aplicando o TBD na prática, nós iremos pensar primeiro nos nossos testes. O que nós iremos fazer nessa aula é criar a estrutura de diretórios, criar as features que nos auxiliarão em cada um dos cenários de testes que nós teremos. Então vamos lá, nós vamos aqui no projeto de testes unitários, na base da application, use cases, adicionar um novo diretório chamado genry. E aqui dentro desse diretório recém-criado nós iremos adicionar common, delete genry, delete genry, em seguida save genry e por fim, search genry.
+
+**[00:54]** E dentro de common nós teremos um use case, na verdade uma feature, que será utilizada por todos os use cases. Caso nós tenhamos algum use case como save genry e o search genry que precisam de uma feature específica, nós iremos estender essa classe que nós iremos criar aqui como feature base. Então vamos lá, nós faremos exatamente como nós fizemos para a categoria. Então vamos aqui aproveitar e dar uma olhada. Nós temos aqui um mock repository, então nós estamos utilizando o n-substitute para os mocks e nós teremos um método getValidCategory, que simplesmente chama o nosso data generator. Teremos exatamente a mesma coisa para gênero. Então vamos aqui ajustar, na verdade, primeiro essa sugestão que o Hider nos dá. Nós não precisamos desse construtor, nós podemos inicializar diretamente o nosso data generator dessa forma aqui. Então vamos manter assim, fica mais clean o nosso código e nós iremos adicionar agora a nossa feature para gênero. Será genry useCaseTestFeature, beleza? Vamos copiar aqui toda essa parte de categoria, vamos colar e nós vamos fazer uma substituição.
+
+**[02:16]** Nós vamos colocar aqui categoria e tudo que for categoria nós substituiremos por genry. Vamos dar um replaceAll, beleza? Vamos importar aqui as namespaces que nós não temos importadas, vamos criar o alias para a nossa namespace de entidades, então vamos colocar aqui domainEntity, fcCodeFleetsCatalogDomainEntity, beleza? Agora todos os métodos aqui já estão sem nenhum erro de compilação e nós iremos ajustar também o nome da nossa feature, né? Deixa eu colocar aqui genry useCaseTestFeature e vamos ajustar também o nome da nossa collection para ficar no mesmo padrão. Então beleza, nós já temos aqui a feature base, padrão para gêneros, nós iremos utilizar essa feature, por exemplo, para o deleteCategory, porém para o saveCategory, desculpa, para o deleteGenry, né? Confundi aí category com genry. Para o saveGenry e para o searchGenry, nós teremos feature específicas, implementações específicas, porém nós iremos estender essa mesma feature aqui porque esses dois métodos nós vamos utilizar, acredito, em todas as classes de testes, tá? Então vamos lá, vamos criar aqui primeiro saveGenry useCaseTestFeature e esse cara aqui, ele vai estender genry useCase genry useCaseTestFeature, beleza? E nós teremos o seguinte para essa feature.
+
+**[04:02]** Para nós testarmos o useCase de saveGenry, claro que nós precisamos de um input válido e de um input inválido. Então nós teremos o método getValidInput para criar um saveGenryInput e getInvalidInput para criar esse mesmo cara, porém com alguma propriedade válida. Então deixa eu copiar a definição desses dois métodos e nós vamos tentar entender o que eles estão fazendo. Primeiro vamos importar, na verdade nós não vamos importar porque nós não criamos ainda o nosso input, né? Nós estamos indo primeiro com os nossos testes, então nós vamos manter aqui desse jeito. O que nós fazemos é, nós obtemos um gênero válido e esse gênero aqui, ele é lá da nossa camada de domínio e nós damos um new em saveGenryInput, passando cada uma das propriedades dessa entidade que foi criada de forma aleatória pelo nosso data generator, tá? E aqui o que eu gostaria de mostrar para você é que para cada uma das categorias nós vamos criar uma instância de saveGenryInput categoria para cada uma das categorias relacionadas e você pode observar aqui que nós passamos simplesmente o id e o name como nós vimos na aula anterior, tá?
+
+**[05:12]** Para o getValidInput nós teremos aqui a mesma coisa mudando somente o name que agora é um null, dessa forma nós teremos um input inválido. Deixa eu só importar aqui, nós poderíamos importar o using do link, porém nós vamos deixar para importar depois, quando nós tivermos aqui já corrigido esses outros erros, ou seja, a partir do momento que nós criarmos as nossas classes. Então beleza, nós já temos aqui a nossa test fixture e nós podemos também já colocar a nossa collection definition, tá? Deixa eu colocar aqui, beleza? Seguindo o mesmo padrão que nós seguimos para todas as fixtures. Vamos fechar essa classe, nós iremos agora para a searchGenryUseCaseTestFixture. Vamos lá, searchGenryUseCaseTestFixture.
+
+**[06:05]** Nós vamos aqui estender a GenryUseCaseTestFixture também, exatamente da mesma forma. E para o searchGenryUseCase nós teremos que obter um input válido também. Aqui não faz muito sentido nós testarmos o input inválido, tá? Até o nosso input ele vai conter valores de full. Então se o usuário não passar nada, nós já teremos esses valores de full. Nós vamos ter um método para criar então um input válido e nós teremos também um método para criar uma lista de gêneros da camada de domínio, ou seja, uma lista de entidades para que a gente persista lá no Elasticsearch e então possa testar se a busca está acontecendo com sucesso, tá? Então vamos lá. Vamos aqui ter esses dois métodos, que eu vou copiar a definição aqui também, não precisamos ir digitando aqui linha a linha, porque a ideia é bem simples. Nós teremos um input do tipo searchGenryInput, que vai receber um page, vai ser um valor aleatório, um perPage também aleatório, um search, que nós vamos obter aqui a partir do nosso faker, tá? Pode ser um productName, o orderBy também, da mesma forma, e um order que também vai ser ou ascendente ou ascendente de forma aleatória. Aqui nós podemos importar o using do searchOrder, tá? Ele vem lá do nosso GenryCommon e nós teremos também uma lista de gêneros, porém, da camada de domínio, tá? Então vamos até colocar esse alias usingDomainEntity, fcCodeFlixCatalog, DomainEntity, e beleza. Esse método aqui agora já não tem mais nenhum problema, nós precisamos simplesmente criar o searchGenryInput. E é isso, a
+
+**[07:49]** próxima aula ainda nós temos todas as features criadas para que a partir da próxima aula a gente foque na implementação dos testes unitários e também na criação dos próprios use cases. Eu espero que você esteja gostando, nós nos vemos na nossa próxima aula.
+
+---
+
+← [Interface do repositório de Gênero](../m09-agregado-de-genero/f337-m09-a05-interface-do-repositorio-de-genero.md) · [Testes unitários do use case SaveGenre](../m09-agregado-de-genero/f337-m09-a07-testes-unitarios-do-use-case-savegenre.md) →

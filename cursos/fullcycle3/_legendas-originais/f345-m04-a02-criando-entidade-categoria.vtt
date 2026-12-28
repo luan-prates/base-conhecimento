@@ -1,0 +1,598 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.040
+Salve, beleza? Continuamos a saga aqui na nossa API do catálogo.
+
+2
+00:00:05.400 --> 00:00:08.920
+Agora vamos criar a primeira entidade, na verdade o primeiro agregado
+
+3
+00:00:08.920 --> 00:00:11.880
+que nós vamos ter ali na nossa aplicação. A gente vai fazer
+
+4
+00:00:11.880 --> 00:00:16.720
+dinâmica parecida com como foi feito lá no primeiro microserviço.
+
+5
+00:00:17.100 --> 00:00:19.780
+A gente parte da categoria, vai Cast Member, Generate, etc.
+
+6
+00:00:19.900 --> 00:00:24.780
+Então a categoria vai ser o agregado mais simples, mas ele vai ter
+
+7
+00:00:24.780 --> 00:00:26.220
+a pegada um pouquinho diferente.
+
+8
+00:00:26.220 --> 00:00:34.900
+A gente já conversou algumas aulas para trás que esse modelo que nós estamos criando nesse projeto
+
+9
+00:00:34.900 --> 00:00:37.200
+é um modelo mais voltado para a leitura.
+
+10
+00:00:37.760 --> 00:00:39.220
+Então, ele vai ter as suas especificidades.
+
+11
+00:00:39.920 --> 00:00:41.540
+A gente vai vendo essa modelagem.
+
+12
+00:00:41.640 --> 00:00:47.500
+A gente vai ver que a modelagem, inclusive, vai ser bem mais simples do que do outro microserviço.
+
+13
+00:00:47.620 --> 00:00:50.560
+Porque como aqui a gente tem um modelo mais de leitura,
+
+14
+00:00:51.240 --> 00:00:59.020
+então nós não vamos ter regras de negócio que vão tornar o agregado mais complexo.
+
+15
+00:00:59.020 --> 00:01:05.840
+Porque esse nosso modelo de dados é mais voltado para sincronizar o que já foi feito no outro.
+
+16
+00:01:06.620 --> 00:01:13.000
+Então, a gente vai ter alguns desafios, obviamente, algumas outras regras para esse contexto,
+
+17
+00:01:13.280 --> 00:01:15.760
+mas muito mais simples do que o microserviço número 1.
+
+18
+00:01:15.840 --> 00:01:17.620
+Então, bora aqui para o nosso projeto.
+
+19
+00:01:19.080 --> 00:01:22.080
+Eu já tinha mostrado na aula anterior que eu tinha aqui a pasta de categoria,
+
+20
+00:01:22.080 --> 00:01:28.660
+como eu já expliquei lá na dinâmica das aulas, não tem por que a gente criar tudo do zero. Então, nessa aula a gente vai ver o agregado,
+
+21
+00:01:29.340 --> 00:01:36.860
+o fake builder e a validação. Você vai ver que é basicamente idêntico ao do outro microserviço,
+
+22
+00:01:37.380 --> 00:01:47.800
+fora essas especificidades. Antes disso, eu quero mostrar uma configuração que eu fiz aqui no meu .vscodesettings.json, como a gente tem aquela
+
+23
+00:01:47.800 --> 00:01:55.180
+extensão do orthagest instalada, ela fica rodando o tempo inteiro e às vezes fica mostrando aqui que
+
+24
+00:01:55.180 --> 00:02:06.640
+ela está executando, eu fiz a configuração do modo dela on demand, justamente pra somente quando eu clicar aqui
+
+25
+00:02:06.640 --> 00:02:09.200
+pra ela poder fazer a execução dos testes, tá?
+
+26
+00:02:09.920 --> 00:02:11.020
+Então faça isso aí
+
+27
+00:02:11.020 --> 00:02:12.600
+porque ele fica maluco aqui
+
+28
+00:02:12.600 --> 00:02:15.280
+e fica usando
+
+29
+00:02:15.280 --> 00:02:16.960
+processamento
+
+30
+00:02:16.960 --> 00:02:18.900
+totalmente desnecessário, tá?
+
+31
+00:02:19.880 --> 00:02:21.060
+Uma coisa que eu tenho
+
+32
+00:02:21.060 --> 00:02:22.520
+que fazer por causa
+
+33
+00:02:22.520 --> 00:02:26.260
+do fake builder, a gente tem aquela biblioteca chance que eu tenho que fazer por causa do fake builder,
+
+34
+00:02:26.380 --> 00:02:29.680
+a gente tem aquela biblioteca chance que eu tinha até removido ela
+
+35
+00:02:29.680 --> 00:02:32.000
+antes do commit da última aula.
+
+36
+00:02:34.480 --> 00:02:36.340
+Eu tenho que instalar ela de volta.
+
+37
+00:02:44.800 --> 00:02:50.840
+Se não, na hora de rodar os testes aqui, não vai estar o quê?
+
+38
+00:02:50.900 --> 00:02:52.580
+Vamos só rodar para ver se está tudo certo.
+
+39
+00:02:53.260 --> 00:02:58.440
+Inclusive, deu até uma parte aqui de erro que eu tenho que tirar.
+
+40
+00:02:58.540 --> 00:03:00.940
+A gente vai falar depois sobre essa questão de exclusão.
+
+41
+00:03:02.240 --> 00:03:04.740
+Deixa eu tirar essa parte daqui e daqui também.
+
+42
+00:03:04.820 --> 00:03:08.200
+de exclusão, deixa eu tirar essa parte daqui e daqui também.
+
+43
+00:03:10.480 --> 00:03:13.300
+Tem mais algum lugar? Tem.
+
+44
+00:03:20.760 --> 00:03:21.220
+Então, aqui a propriedade deleted, beleza.
+
+45
+00:03:25.040 --> 00:03:25.900
+Então, rodando aqui de novo. Show de bola.
+
+46
+00:03:30.860 --> 00:03:32.660
+Vamos dar uma olhadinha em como está esse agregado.
+
+47
+00:03:37.960 --> 00:03:49.640
+Ele vai utilizar a mesma estrutura do que a gente utilizou no primeiro microserviço. Então, nós vamos ter ele estendendo do aggregate root, definindo as propriedades e mais aqui acima tipagens dos comandos desse agregado.
+
+48
+00:03:50.080 --> 00:03:57.580
+Então tem ali a tipagem do construtor, tem o método create que é um factory method, então é bem parecido.
+
+49
+00:03:57.660 --> 00:04:08.000
+Mas aqui a gente vê uma mudança em relação à categoria do primeiro microserviço, que é que nós não estamos definindo, por exemplo, a data de criação
+
+50
+00:04:08.000 --> 00:04:10.960
+como um parâmetro no construtor
+
+51
+00:04:10.960 --> 00:04:16.000
+e também aqui no create. Na verdade, no construtor sempre a gente vai ter, mas aqui no
+
+52
+00:04:16.000 --> 00:04:20.020
+create não é um parâmetro facultativo, que se não
+
+53
+00:04:20.020 --> 00:04:23.960
+for passado, nós vamos acabar aqui no construtor, na verdade
+
+54
+00:04:23.960 --> 00:04:27.740
+acho que na modelagem lá, aqui poderia ser
+
+55
+00:04:27.740 --> 00:04:32.020
+facultativo também, porque no construtor eu acabo fazendo um new date
+
+56
+00:04:32.020 --> 00:04:35.980
+se ele não existe. A mesma coisa serve para
+
+57
+00:04:35.980 --> 00:04:39.780
+o id da categoria. O category id, ele é obrigatório.
+
+58
+00:04:40.060 --> 00:04:43.720
+Veja que todos os campos são obrigatórios, mesmo a descrição ali é
+
+59
+00:04:43.720 --> 00:04:45.960
+obrigatória, você tem que passar no ou passar alguma coisa.
+
+60
+00:04:46.080 --> 00:04:50.060
+Por quê? Porque nós estamos sincronizando de um outro sistema.
+
+61
+00:04:50.260 --> 00:05:05.480
+Então, isso aqui descreve muito bem que nós, no modelo de API do catálogo, nós não somos independentes para poder definir como essas coisas vão ser geradas.
+
+62
+00:05:05.620 --> 00:05:09.120
+A gente está dependendo de um outro modelo,
+
+63
+00:05:09.220 --> 00:05:11.440
+essas informações vão vir de um outro lugar.
+
+64
+00:05:12.000 --> 00:05:18.120
+Então, é um modelo que está definindo aqui os dados,
+
+65
+00:05:19.460 --> 00:05:20.940
+mas para leitura.
+
+66
+00:05:21.680 --> 00:05:28.200
+Olhando também a categoria, não tem nenhuma regra de negócio específica,
+
+67
+00:05:28.300 --> 00:05:30.380
+mas a ideia é justamente essa.
+
+68
+00:05:30.960 --> 00:05:33.580
+Em termos dos comandos aqui do agregado,
+
+69
+00:05:33.640 --> 00:05:36.400
+a gente vai ter a mudança do nome, mudança da descrição,
+
+70
+00:05:36.940 --> 00:05:41.940
+lembrar de sempre trabalhar com aquela boa prática,
+
+71
+00:05:42.080 --> 00:05:47.180
+quando você não tem um método para poder fazer as alterações específicas,
+
+72
+00:05:47.260 --> 00:05:50.760
+não coloque um update, faça um método mais fragmentado,
+
+73
+00:05:50.860 --> 00:05:55.780
+se tem aquele benefício dos eventos, como a gente já viu no microserviço anterior,
+
+74
+00:05:55.960 --> 00:06:00.780
+depois com o refinamento do domínio, você pode achar um método que satisfaça
+
+75
+00:06:00.780 --> 00:06:07.780
+e o domínio está sempre em constante mudança, Você vai entendendo ele, vai ficando mais expert.
+
+76
+00:06:08.420 --> 00:06:09.920
+Isso aqui vai ficando mais claro.
+
+77
+00:06:10.220 --> 00:06:12.780
+O que a gente não pode ter é medo de mudar o nosso domínio.
+
+78
+00:06:13.160 --> 00:06:17.920
+E uma coisa que não tinha na categoria do outro microserviço que vai ter aqui
+
+79
+00:06:17.920 --> 00:06:20.800
+é a mudança da data de criação.
+
+80
+00:06:21.400 --> 00:06:21.900
+Por quê?
+
+81
+00:06:21.900 --> 00:06:27.380
+Porque se lá no MySQL do outro microserviço houve a mudança da data de criação. Por quê? Porque se lá no MySQL do outro microserviços houve a mudança da data de
+
+82
+00:06:27.380 --> 00:06:33.180
+criação, vai vir um evento pra gente via Kafka Connect e a gente vai fazer a mudança no nosso
+
+83
+00:06:33.180 --> 00:06:40.440
+também. Às vezes tem que fazer a mudança da data, ela fica aqui então é mais um change. Tem os
+
+84
+00:06:40.440 --> 00:06:51.120
+métodos também para poder ativar e desativar. Isso aqui vai ser importante, porque isso vai definir o que vai ser mostrado lá para o nosso assinante.
+
+85
+00:06:51.120 --> 00:07:00.520
+A gente vai mostrar categorias que estejam ativadas e que não estão excluídas.
+
+86
+00:07:01.180 --> 00:07:06.240
+Isso aqui parece óbvio, mas a exclusão aqui pode representar um problema,
+
+87
+00:07:06.880 --> 00:07:12.360
+dado a gente trabalhar principalmente com o SQL, tem que tomar muito cuidado,
+
+88
+00:07:12.460 --> 00:07:16.400
+na verdade nós não vamos ter uma exclusão física, a gente vai trabalhar com a exclusão lógica.
+
+89
+00:07:16.920 --> 00:07:20.040
+Então, está aqui o nosso modelo, tem aqui também os testes,
+
+90
+00:07:20.720 --> 00:07:23.560
+não tem por que a gente criar os testes do zero, é a mesma coisa.
+
+91
+00:07:23.580 --> 00:07:28.220
+não tem porque a gente criar os testes do zero, é a mesma coisa aí cria os campos
+
+92
+00:07:28.220 --> 00:07:32.000
+passa para o método, depois faz as acessões, aqui embaixo tem
+
+93
+00:07:32.000 --> 00:07:36.260
+aqueles testes com as validações, inclusive tem
+
+94
+00:07:36.260 --> 00:07:40.600
+aquele mock ali do validate, para que esses métodos
+
+95
+00:07:40.600 --> 00:07:43.900
+aqui a gente teste se tem as validações, enfim
+
+96
+00:07:43.900 --> 00:07:47.940
+é da mesma forma, então no no test data builder, na verdade
+
+97
+00:07:47.940 --> 00:07:51.440
+isso aqui é o teste do test data builder.
+
+98
+00:07:52.260 --> 00:07:56.100
+Quero abrir o test data builder. Nós vamos ter, então, essa pegada
+
+99
+00:07:56.100 --> 00:07:59.700
+também mais voltada para não
+
+100
+00:07:59.700 --> 00:08:03.180
+definir, não deixar para o agregado
+
+101
+00:08:03.180 --> 00:08:05.580
+gerar os valores padrões. Como o agregado gerar os valores padrões.
+
+102
+00:08:05.720 --> 00:08:11.560
+Como o agregado não gera os valores padrões, a data, inclusive, deixa eu tirar essa data de exclusão aqui também,
+
+103
+00:08:12.200 --> 00:08:15.260
+pois a gente vai acabar fazendo ela.
+
+104
+00:08:15.340 --> 00:08:16.860
+Isso aqui também eu vou remover.
+
+105
+00:08:19.600 --> 00:08:21.180
+Isso aqui também eu vou remover.
+
+106
+00:08:23.340 --> 00:08:23.820
+Beleza.
+
+107
+00:08:23.820 --> 00:08:28.840
+Vou dar os testes aqui só para poder garantir que está tudo certo.
+
+108
+00:08:29.480 --> 00:08:39.060
+Então nós vamos ter o Category ID já logo aqui de cara, gerando um novo Category ID,
+
+109
+00:08:39.820 --> 00:08:42.240
+porque lá no outro microserviço isso aqui era nu.
+
+110
+00:08:43.240 --> 00:08:45.620
+A mesma coisa vale para o createdAt,
+
+111
+00:08:45.980 --> 00:08:47.940
+que também já está gerando uma data aqui,
+
+112
+00:08:48.220 --> 00:08:49.580
+que é o agregado não gera.
+
+113
+00:08:50.140 --> 00:08:55.580
+Então, aquele método que faz aqui a chamada de uma propriedade,
+
+114
+00:08:55.620 --> 00:08:56.640
+quando a gente chama ela,
+
+115
+00:08:57.200 --> 00:09:00.700
+que ignorava ali, na verdade não ignorava,
+
+116
+00:09:00.700 --> 00:09:04.440
+se eu chamasse direto o createdAt ou o categoryId,
+
+117
+00:09:04.740 --> 00:09:06.980
+ele lançava um erro, falando que
+
+118
+00:09:06.980 --> 00:09:11.780
+esses métodos não tinham um valor padrão, que eu não podia
+
+119
+00:09:11.780 --> 00:09:16.060
+chamá-los diretamente. Agora eu posso. Então, aqui na hora
+
+120
+00:09:16.060 --> 00:09:20.400
+de gerar uma nova categoria, a gente está passando todos os valores
+
+121
+00:09:20.400 --> 00:09:23.760
+que são gerados pelo próprio builder.
+
+122
+00:09:24.280 --> 00:09:28.060
+Não tem nenhum valor default definido dentro da própria entidade. O restante dos métodos
+
+123
+00:09:28.060 --> 00:09:32.020
+tem método para poder forçar uma invalidação
+
+124
+00:09:32.020 --> 00:09:36.400
+quando é necessário, para poder colocar data de criação,
+
+125
+00:09:36.520 --> 00:09:39.800
+ativar e desativar, descrição, nome, enfim.
+
+126
+00:09:40.160 --> 00:09:43.400
+Então, não tem por que a gente criar isso aqui exatamente
+
+127
+00:09:43.400 --> 00:09:45.360
+do zero. Então, a tem por que a gente criar isso aqui exatamente do zero.
+
+128
+00:09:50.880 --> 00:09:51.060
+Então, a gente vai ver também que gênero, o vídeo principalmente,
+
+129
+00:09:56.620 --> 00:09:57.200
+o vídeo ali tem, na verdade tem, porque a gente não exclui o microserviço.
+
+130
+00:09:59.900 --> 00:10:06.460
+No microserviço anterior, o vídeo tem aquelas regras de negócio em relação a como tratar os uploads, pegar ali o caminho e tudo mais,
+
+131
+00:10:06.540 --> 00:10:07.580
+a gente não vai ter isso.
+
+132
+00:10:08.080 --> 00:10:11.340
+O nosso modelo vai ser apenas posicionar as informações.
+
+133
+00:10:11.960 --> 00:10:18.420
+Os desafios desse projeto aqui estão mais em sincronizar corretamente
+
+134
+00:10:18.420 --> 00:10:24.040
+o que está vindo ali via Kafka e usar de forma eficiente o Elasticsearch
+
+135
+00:10:24.040 --> 00:10:27.380
+para que a gente tenha um bom desempenho nas consultas.
+
+136
+00:10:27.820 --> 00:10:31.780
+O nosso desafio principal é esse. E claro, a gente vai ter também
+
+137
+00:10:31.780 --> 00:10:36.060
+uma questão relativa aos relacionamentos e vai ser
+
+138
+00:10:36.060 --> 00:10:40.120
+bem legal ver como que isso vai ser tratado com o banco no SQL
+
+139
+00:10:40.120 --> 00:10:44.160
+porque a nossa cabeça normalmente já funciona sempre com o SQL, que é o que é mais difundido
+
+140
+00:10:44.160 --> 00:10:45.160
+hoje em dia.
+
+141
+00:10:45.480 --> 00:10:46.480
+Então, maravilha, pessoal.
+
+142
+00:10:47.340 --> 00:10:49.460
+Está feita aqui a nossa entidade.
+
+143
+00:10:49.620 --> 00:10:53.280
+Nós vamos partir para o repositório,
+
+144
+00:10:53.460 --> 00:10:55.500
+criar o repositório com o Elasticsearch depois.
+
+145
+00:10:55.940 --> 00:10:58.300
+E as coisas vão fazendo sentido, vão ficando mais claras,
+
+146
+00:10:58.380 --> 00:11:00.260
+mas acho que você pegou a ideia.
+
+147
+00:11:00.460 --> 00:11:01.540
+Então, vamos seguir a nossa saga.
+
+148
+00:11:01.700 --> 00:11:02.120
+É isso aí.
+
+149
+00:11:02.760 --> 00:11:03.380
+E até a próxima.
+

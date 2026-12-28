@@ -1,0 +1,138 @@
+WEBVTT
+
+1
+00:00:00.540 --> 00:00:28.230
+Olá pessoal, sejam muito bem-vindos a mais uma aula aqui do nosso curso. Na aula anterior nós verificamos se a lista de vídeos retornados pela nossa API está paginada corretamente conforme aquilo que nós pedimos. E agora nós vamos verificar se o nosso endpoint também está ordenando a lista de vídeos conforme nós pedimos na nossa requisição. Nós vamos dar uma olhada primeiro num caso de teste semelhante a esse, porém relacionado à listagem de gêneros.
+
+2
+00:00:28.630 --> 00:00:56.340
+Vamos aqui até o nosso projeto end-to-end testes. Nossa pasta api.genre.list.genres e o arquivo list.genres.api.test. Se nós virmos aqui um pouco mais para baixo, nós vamos encontrar o método listOrdered. E esse método também, ele é um theory, ou seja, nós temos aí uma série de cenários, uma sequência de cenários a serem executados para esse mesmo caso de teste com input diferente.
+
+3
+00:00:56.900 --> 00:01:26.210
+Então nós temos aqui dois parâmetros, o ORDER BY e o ORDER. E para cada interação desse teste, nós teremos um ORDER BY diferente e um ORDER também diferente. Bom, aqui no nosso inline da data, o primeiro item que aparece é qual que é o nome do campo que nós queremos utilizar como base para a ordenação dos registros. E aqui qual que é a direção de ordenação dos registros, se é em ordem ascendente ou
+
+4
+00:01:26.650 --> 00:01:55.250
+descendente, em ordem crescente ou decrescente. Nós temos aqui um caso de teste muito bem estruturado, muito bem feito, que nós podemos utilizar também como referência para criar o nosso caso de teste de ordenação de vídeos. A diferença que nós teremos é que nós não temos um campo name no nosso vídeo, nós temos um campo título. Se nós olharmos aqui no nosso vídeo repository, vamos dar uma olhada,
+
+5
+00:01:56.100 --> 00:02:25.090
+no método search, onde nós fazemos essa busca de vídeos, nós temos esse outro método auxiliar em search, orderBy, e aí nós verificamos o seguinte, de acordo com o parâmetro orderBy que nós recebemos aí do usuário, nós vamos ordenar de forma diferente a nossa lista, então nós vamos ordenar se for title, nós vamos ordenar pelo título, se for id, nós vamos retornar pelo id, se for createdAd, nós vamos retornar
+
+6
+00:02:25.780 --> 00:02:54.030
+pela hora de criação. Algo interessante é que no caso de título, após ordenar por título, nós fazemos uma ordenação por ID. Ou seja, se eu tiver dois vídeos com o mesmo título, nós vamos então ordenar de acordo com o ID para os vídeos com o mesmo título. Beleza? Caso nós não tenhamos nenhum parâmetro de ORDER BY, nós vamos ordenar por título e então por ID. Beleza?
+
+7
+00:02:54.970 --> 00:03:22.920
+Então, como nós vimos aqui, nós podemos utilizar esse caso de teste da listagem de gêneros como base. Então, nós vamos copiar esse trecho de código. Nós iremos colar aqui na nossa classe de teste. O que nós iremos mudar é, ao invés de nome, nós iremos colocar título para esses dois primeiros. E eu disse aqui, para esses dois primeiros em line data, melhor dizendo. Beleza, nós precisamos também alterar o nosso trait.
+
+8
+00:03:23.710 --> 00:03:52.280
+Vamos utilizar o mesmo trait aqui que nós utilizamos nos outros casos de teste. E já temos aqui a primeira parte do nosso teste criado. Agora nós vamos criar um exemplo, uma lista de exemplos, de vídeos, para nós inserirmos no banco de dados e ser a base da comparação que nós iremos fazer, a comparação de lista ordenada. Vamos copiar esse trecho de código e aqui nós vamos gerar
+
+9
+00:03:52.480 --> 00:04:17.710
+uma lista de 10 vídeos no nosso teste. Beleza. Agora que nós temos aqui os nossos vídeos salvos no banco de dados, nós vamos criar um input. Input. Do tipo list, vídeo, input. Aqui o page nós vamos passar página 1, per page, exemplo vídeos. Dessa forma nós garantimos que nós vamos receber
+
+10
+00:04:18.370 --> 00:04:47.780
+todos os vídeos que nós criamos e inserimos no banco de dados, nós iremos receber nessa requisição. Nós vamos também definir o sort. O sort vai ser o orderBy, que nós estamos passando através do inlineData. Nós iremos definir um dir também, que é a direção de ordenação. Como aqui nós temos um string, nós vamos verificar o seguinte. Se o nosso parâmetro order for igual a ask de ascendente, que é justamente
+
+11
+00:04:48.390 --> 00:05:13.080
+a keyword que nós estamos utilizando aqui, nós teremos o searchOrder, vamos importar aqui o using, ascendente. Porém, se não for ask, nós teremos que o searchOrder será descendente. Beleza, o nosso input já está definido com todos os parâmetros que nós precisamos passar.
+
+12
+00:05:14.750 --> 00:05:40.570
+E agora nós podemos chamar de fato a nossa API. Então, nós vamos copiar aqui o trecho de código onde nós chamamos a nossa API client e nós vamos fazer algumas verificações básicas. Nós vamos verificar se o response não é nulo, se o status code é 200 OK, se o output também veio preenchido, se o meta veio preenchido e se o data também veio preenchido. Então, isso daqui são os acertos básicos, as verificações básicas.
+
+13
+00:05:42.610 --> 00:06:11.180
+Beleza. E agora, como nós vamos saber se a API nos retornou a lista na ordem que nós estávamos esperando? Novamente, vamos dar uma olhada aqui na listagem de gêneros. E aqui nós temos que a fixture contém um método chamado cloneGenReleaseOrdered, que pega a lista de exemplos de gêneros que nós geramos, inserimos no banco de dados, e coloca na ordem de acordo com o que nós definimos aqui no inlineData. Então, para cada iteração dos nossos testes,
+
+14
+00:06:11.670 --> 00:06:41.270
+nós vamos gerar um clone dessa lista de acordo com a ordem especificada e que nós recebemos aqui como parâmetro, o ORDER BY e o ORDERED, beleza? E aí sim nós conseguimos verificar se o que nós recebemos da API está na ordem correta. Então nós faremos algo bastante similar a isso, viu pessoal? Vamos aqui no nosso listvideos API test, vamos navegar até a nossa fixture e nós então criaremos
+
+15
+00:06:41.940 --> 00:07:04.790
+um método público assíncrono que retorna uma task e uma task de lista de Domain Entity Video e chamaremos de CloneVideosOrdered
+
+16
+00:07:11.440 --> 00:07:40.310
+Nós teremos três parâmetros aqui, pessoal, que é a lista original, a lista que nós geramos e que foi salva lá no nosso banco de dados, sem ordenação específica. Nós vamos chamar aqui de vídeos, só vídeos, para ficar um pouco mais simples. Nós teremos também o campo que nós utilizaremos de base para ordenação. E por fim, nós teremos a ordem que nós queremos aqui receber, se é ascendente ou
+
+17
+00:07:41.010 --> 00:08:10.370
+descendente. Nós criaremos agora uma nova lista chamada clone. É uma lista de domain entity vídeo. E aqui nós receberemos como parâmetro nessa lista os vídeos de exemplo. Então dessa forma nós teremos aqui uma lista diferente. Lembrando pessoal que nós não estamos duplicando as instâncias de vídeos. Nós estamos criando uma outra lista e com referência para os mesmos vídeos
+
+18
+00:08:10.620 --> 00:08:37.930
+que já foram criadas anteriormente, então nós não estamos duplicando as instâncias de vídeos e sim a lista em si. Beleza? Então vamos definir aqui a ordem dos vídeos nessa lista específica. Vamos já dar um return e vamos utilizar uma switch expression aqui. Vamos olhar o ORDER BY to lower para garantir que se alguém passar algo em maiúsculo a gente não tem uma diferença ou não caia no caso de full.
+
+19
+00:08:38.970 --> 00:09:07.240
+Nós iremos também passar o search order, porque nós precisamos verificar se é ascendente ou descendente. Iremos dar um switch. E aqui nós vamos verificar caso a caso qual que é a ordenação que nós devemos aplicar. A primeira delas é por título. Então nós vamos aqui colocar o title. E nós queremos retornar os vídeos ordenados por título em ordem ascendente. Esse search order
+
+20
+00:09:07.520 --> 00:09:36.060
+ao invés de string nós podemos inclusive passar o próprio enum acho que fica um pouco mais um pouco mais explícito aqui o que nós queremos fazer beleza nós vamos colocar aqui um search order ponto ascendente e nós vamos ordenar o nosso clone nós vamos chamar aqui o order by por título porém lembrando que quando é por título nós também precisamos ordenar pelo id
+
+21
+00:09:40.900 --> 00:10:09.540
+Beleza, nós temos aqui um problema, vamos verificar. Bom, vamos retornar no IEnumerable aqui, que eu acho que nós já resolvemos esse problema. Perfeito. Vamos colocar o caso default, né, como boa prática, que é sempre bom nós definirmos o... sempre definirmos o caso default, e às vezes nós podemos esquecer. Então eu vou definir aqui o caso default como sendo exatamente esse mesmo caso aqui. E o caso default é a ordenação por título e em ordem ascendente.
+
+22
+00:10:10.270 --> 00:10:37.280
+Beleza, pessoal? Agora vamos continuar aqui na parte de título, porém agora em ordem descendente. Então, search order desk. Vamos copiar essa parte aqui, porém ao invés de order by, order by descending. Vamos só verificar aqui no nosso repositório se o id também, ele fica em ordem descendente, eu não tenho certeza.
+
+23
+00:10:38.560 --> 00:11:07.880
+Vamos verificar para garantir. Então, ORDER DESCENDENTE, quando for título, e aí nós temos ORDER BY DESCENDING, THEN BY DESCENDING, ou seja, nós vamos colocar em ordem descendente de título e em ordem descendente de ID. Então vamos THEN BY DESCENDING. E agora nós podemos fazer a mesma coisa para título, para ID na verdade, para título nós já concluímos, agora vamos
+
+24
+00:11:08.600 --> 00:11:38.070
+para id onde nós iremos chamar o orderBy id simples assim o outro caso relacionado ao id é em ordem em ordem bom nós colocamos o descendente aqui na verdade é o ascendente agora nós vamos definir aqui searchOrder descendente perfeito agora a mesma coisa porém ao invés de orderBy nós chamaremos o método
+
+25
+00:11:38.810 --> 00:12:07.950
+ORDER BY DESCENDING E agora nós iremos verificar ou retornar a lista ordenada pela data de criação. Data e hora de criação. Por isso, nós criaremos aqui um CREATED AT Bom, mas como nós colocamos um TO LOWER aqui, todas as letras precisam estar em minúsculo. Aqui ORDER BY CREATED AT
+
+26
+00:12:09.470 --> 00:12:33.890
+E ORDER BY DESCENDING CREATED AT. Beleza, pessoal? Então, só relembrando o que nós estamos fazendo aqui, nós estamos recebendo a lista de vídeos que nós geramos como exemplo, que nós inserimos no banco de dados, e estamos ordenando de acordo com o caso de teste em que nós estamos testando, o caso de teste em que nós estamos. E aí, sim, nós conseguimos
+
+27
+00:12:34.380 --> 00:13:03.450
+fazer uma comparação entre essa lista que nós vamos retornar aqui nesse clone, nessa lista de clone, e o que a API nos retornou e verificar se ambas as listas estão na mesma ordem. Espero que tenha ficado claro isso, é um pouco, às vezes, um pouco difícil de entender, mas eu acho que ficou entendido. Vamos só dar uma olhada aqui porque que temos aqui um warning do compilador. Ah, sim. Não precisamos aqui de ter um método assíncrono, já que nós não temos
+
+28
+00:13:04.750 --> 00:13:34.660
+nenhum await, nós não estamos chamando nenhum outro método assíncrono aqui dentro. Beleza? Vamos voltar até o nosso listVideos API test. Vamos criar aqui uma variável chamada expectedVideos. E assim chamaremos a fixture. Vamos olhar aqui qual é o nome do método mesmo que nós definimos. atListCollection cloneVideosOrdered. Beleza.
+
+29
+00:13:37.320 --> 00:14:06.300
+Nós iremos passar example videos. Em seguida, order by. Nós temos order by aqui. E o search order, que nós podemos pegar do input e chamar o dir. Beleza, e agora como nós comparamos se o nosso output data é igual ao expected videos? Bom, existem várias formas. Eu vou mostrar pra vocês uma forma
+
+30
+00:14:06.900 --> 00:14:34.630
+já do Fluent Assertions, uma forma, um built-in pra isso, né? Então eu vou chamar aqui o output.data, certo? Vou chamar o should. E chamarei o equal. Tem um override aqui desse equal, é uma sobrecarga de método do equal, onde pra uma determinada lista, um enumerable,
+
+31
+00:14:35.080 --> 00:14:59.440
+nós podemos comparar com uma outra lista, expected videos. Porém, nós queremos comparar o seguinte, pessoal. Esse expected videos aqui é uma lista de vídeos, vídeos do nosso domínio. Porém, o nosso output data, ele é um vídeo model output. E como nós conseguimos verificar se ambos estão na mesma ordem, sendo que são tipos diferentes? Bom, basta nós olharmos o ID.
+
+32
+00:14:59.870 --> 00:15:28.900
+basta nós olharmos se o ID do nosso output data na posição 1 é exatamente igual ao ID do nosso expected videos também na posição 1, certo? E aí nós conseguimos definir aqui uma function, vou chamar de v1 e v2, sendo v1 o vídeo numa determinada posição aqui do nosso output data e o v2 um vídeo na mesma posição no expected videos.
+
+33
+00:15:29.660 --> 00:15:59.380
+E aí nós verificamos o seguinte, se v1.id é igual a v2.id. E é isso, pessoal. Dessa forma nós verificamos se ambas as listas estão exatamente na mesma ordem, mesmo essas listas sendo de tipos diferentes. Porém aqui, para o nosso caso, vai funcionar perfeitamente bem somente comparando o ID. Quanto à listagem de vídeos ordenada, era isso que nós precisávamos testar.
+
+34
+00:15:59.710 --> 00:16:04.540
+Espero que vocês tenham entendido, espero que vocês tenham gostado. Vejo vocês na próxima aula.
+

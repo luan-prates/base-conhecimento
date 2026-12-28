@@ -1,0 +1,626 @@
+WEBVTT
+
+1
+00:00:00.640 --> 00:00:04.460
+Salve, Deus, beleza? Conte a nossa saga aqui na nossa API do catálogo.
+
+2
+00:00:04.620 --> 00:00:07.400
+Agora, vamos partir para o repositório.
+
+3
+00:00:07.520 --> 00:00:12.000
+Eu tenho certeza que você está ansioso para ver a parte ali do Elasticsearch funcionando,
+
+4
+00:00:12.740 --> 00:00:17.200
+como que vai ser diferente ali de trabalhar com banco de dados SQL,
+
+5
+00:00:17.620 --> 00:00:20.480
+trabalhar com SQLize, a dinâmica vai ser bem diferente mesmo.
+
+6
+00:00:20.600 --> 00:00:23.740
+Inclusive, na verdade, eu acredito que seja até mais fácil.
+
+7
+00:00:25.220 --> 00:00:28.000
+Porque quando a gente trabalha no SQL, normalmente são
+
+8
+00:00:28.000 --> 00:00:31.660
+objetos bem parecidos com objetos de JavaScript, JSON, enfim.
+
+9
+00:00:32.460 --> 00:00:36.460
+Então, nessa aula, eu quero mostrar para vocês o contrato do repositório.
+
+10
+00:00:37.260 --> 00:00:39.800
+Ele é idêntico ao que a gente fez
+
+11
+00:00:39.800 --> 00:00:44.000
+no microserviço número 1, exceto que a gente vai ter
+
+12
+00:00:44.000 --> 00:00:48.460
+ali dois métodos de buscas mais específicos
+
+13
+00:00:48.460 --> 00:00:54.440
+para poder satisfazer uma necessidade de pesquisar os agregados
+
+14
+00:00:54.440 --> 00:01:01.260
+sem que tenha que passar por aquele método search que a gente fez no microserviço número 1,
+
+15
+00:01:01.340 --> 00:01:03.020
+em que ele tem paginação e tudo mais.
+
+16
+00:01:03.020 --> 00:01:03.120
+microserviço número 1, em que ele tem paginação e tudo mais.
+
+17
+00:01:03.140 --> 00:01:04.640
+Imagina o caso da categoria.
+
+18
+00:01:04.640 --> 00:01:06.300
+Imagina o caso da categoria.
+
+19
+00:01:09.260 --> 00:01:09.340
+Quando eu for listar as categorias lá para os assinantes,
+
+20
+00:01:16.060 --> 00:01:16.260
+a gente não vai ter muitas categorias envolvidas.
+
+21
+00:01:17.300 --> 00:01:17.540
+Mesmo se tivesse.
+
+22
+00:01:22.000 --> 00:01:28.100
+A questão é que, normalmente, quando vai aparecer ali para o usuário a categoria que ele vai selecionar, se vai aparecer no menu, se vai aparecer no campo select do HTML.
+
+23
+00:01:28.760 --> 00:01:30.640
+A gente vai mostrar todas as categorias.
+
+24
+00:01:31.440 --> 00:01:39.760
+Então, aquele método search não vai satisfazer essa necessidade, porque sempre vai ter envolvido ali uma paginação.
+
+25
+00:01:39.980 --> 00:01:45.420
+Claro que eu posso passar uma paginação por páginas de 20 ou 30,
+
+26
+00:01:45.640 --> 00:01:48.940
+que pegaria todos, mas é bom a gente ter um método de consulta
+
+27
+00:01:48.940 --> 00:01:53.240
+em que eu passo algumas restrições, ele me dá tudo.
+
+28
+00:01:53.860 --> 00:01:56.560
+Então vai ser esse tipo de método que depois lá na Payrest,
+
+29
+00:01:56.680 --> 00:01:59.980
+com o GraphQL também, a gente vai acabar utilizando
+
+30
+00:01:59.980 --> 00:02:01.280
+para poder fazer a consulta.
+
+31
+00:02:01.280 --> 00:02:08.160
+Então, bora aqui para a nossa implementação. Inclusive, eu tinha aqui a implementação da exclusão lógica,
+
+32
+00:02:08.280 --> 00:02:11.900
+ela já está aí no commit, mas depois eu coloco ela novamente.
+
+33
+00:02:12.080 --> 00:02:15.300
+Eu quero mostrar para vocês o contrato que nós temos.
+
+34
+00:02:15.900 --> 00:02:19.120
+Então, insert, book, insert, find by ID,
+
+35
+00:02:19.600 --> 00:02:23.660
+sempre utilizando ali o generic, é igualzinho que a gente fez no
+
+36
+00:02:23.660 --> 00:02:25.420
+microserviço número 1.
+
+37
+00:02:25.840 --> 00:02:27.940
+Esses dois métodos aqui que vão ser diferentes.
+
+38
+00:02:28.560 --> 00:02:30.060
+Na verdade, esses dois
+
+39
+00:02:30.060 --> 00:02:31.840
+aqui, a gente vai ter
+
+40
+00:02:31.840 --> 00:02:33.660
+um método para poder buscar
+
+41
+00:02:33.660 --> 00:02:36.020
+um registro
+
+42
+00:02:36.020 --> 00:02:38.020
+dado um critério que é
+
+43
+00:02:38.020 --> 00:02:38.520
+passado.
+
+44
+00:02:39.920 --> 00:02:41.820
+E esse partial aqui do TypeScript
+
+45
+00:02:41.820 --> 00:02:43.660
+significa que, então, eu
+
+46
+00:02:43.660 --> 00:02:46.940
+recebo o generic do OrgGateRoot,
+
+47
+00:02:46.940 --> 00:02:53.940
+eu posso passar um filter que eu quero pesquisar onde tem um nome que seja igual,
+
+48
+00:02:54.120 --> 00:03:00.440
+aqui eu não vou usar o writeLike, nome igual a documentário, por exemplo.
+
+49
+00:03:02.120 --> 00:03:09.300
+Ah, eu quero também categorias ativas. Então eu passo aqui true. Ou eu quero categorias inativadas,
+
+50
+00:03:09.300 --> 00:03:21.180
+que não vai fazer sentido aqui para a nossa API. Então eu passo aqui como false. Então vai ser justamente...
+
+51
+00:03:21.180 --> 00:03:28.160
+Na verdade aqui eu estou pesquisando um só. Aí a diferença para o findBy é que a gente acaba fazendo a pesquisa
+
+52
+00:03:28.160 --> 00:03:34.640
+retornando uma coleção, que aqui é um aggregate array.
+
+53
+00:03:34.960 --> 00:03:36.800
+Então posso fazer a mesma coisa.
+
+54
+00:03:36.800 --> 00:03:42.800
+Aqui se eu passar um documentário, dificilmente vai ter duas categorias retornadas
+
+55
+00:03:43.580 --> 00:03:47.820
+se eu fizer um findBy, mas se eu fizer categorias ativas,
+
+56
+00:03:50.000 --> 00:03:52.160
+ele vai retornar para mim somente as categorias ativas.
+
+57
+00:03:52.280 --> 00:03:56.160
+Então, vai ser esse tipo de método que a gente vai usar lá na consulta.
+
+58
+00:03:57.180 --> 00:03:59.020
+Então, tem essa definição aqui.
+
+59
+00:03:59.020 --> 00:04:08.420
+O filter do findOneBy, ele recebe qualquer propriedade da entidade,
+
+60
+00:04:08.600 --> 00:04:13.880
+mas no findBy nós temos um order, porque como eu estou consultando muito,
+
+61
+00:04:13.980 --> 00:04:15.220
+eu posso querer ordenar.
+
+62
+00:04:15.340 --> 00:04:20.260
+Então, eu passo ali qual é o campo e também qual é o direcionamento.
+
+63
+00:04:20.260 --> 00:04:22.640
+Isso aqui a gente fez no microserviço número 1.
+
+64
+00:04:22.900 --> 00:04:25.660
+É apenas um type para poder determinar um ESC e um DESC
+
+65
+00:04:25.660 --> 00:04:29.320
+para evitar de ficar passando...
+
+66
+00:04:29.320 --> 00:04:31.100
+Você não sabe se é maiúsculo, se é minúsculo.
+
+67
+00:04:31.260 --> 00:04:32.600
+Então, isso aqui acaba normalizando.
+
+68
+00:04:32.680 --> 00:04:33.900
+O restante é exatamente igual.
+
+69
+00:04:34.000 --> 00:04:35.880
+Tem o findAll, findById,
+
+70
+00:04:36.000 --> 00:04:39.380
+que a gente criou mais para a parte final do curso.
+
+71
+00:04:39.820 --> 00:04:40.860
+O existById.
+
+72
+00:04:40.860 --> 00:05:08.860
+O update, o delete e aquele método ali para saber qual é X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, ser utilizado somente no Cast Member e no vídeo, no gênero
+
+73
+00:05:08.860 --> 00:05:12.720
+e na categoria não. A gente vai explicando isso conforme o curso. Mas esse aqui é o nosso
+
+74
+00:05:12.720 --> 00:05:16.640
+contrato. Então uma vez que eu tenho esse contrato definido, tem a
+
+75
+00:05:16.640 --> 00:05:20.620
+implementação dele em memória para que a gente possa brincar
+
+76
+00:05:20.620 --> 00:05:24.360
+nos testes. Então olhando em relação
+
+77
+00:05:24.360 --> 00:05:28.120
+ao Find One By e o findBy que
+
+78
+00:05:28.120 --> 00:05:31.280
+são os métodos diferentes,
+
+79
+00:05:31.920 --> 00:05:36.040
+quando eu quero buscar um só, então eu vou usar o find, porque eu quero retornar apenas um
+
+80
+00:05:36.040 --> 00:05:40.260
+registro, então para cada registro que tiver, baseado no filtro
+
+81
+00:05:40.260 --> 00:05:43.260
+que eu tenho, a gente vai ter aqui um objeto chave valor.
+
+82
+00:05:43.980 --> 00:05:47.480
+Então, eu posso pegar as...
+
+83
+00:05:47.480 --> 00:05:50.420
+É melhor que a gente pegue
+
+84
+00:05:50.420 --> 00:05:55.600
+isso aqui como um formato de array para poder fazer a pesquisa.
+
+85
+00:05:55.740 --> 00:05:57.940
+Então, com o entries aqui, a gente vai ter um array
+
+86
+00:05:57.940 --> 00:06:01.880
+exatamente dessa forma.
+
+87
+00:06:03.880 --> 00:06:10.120
+... exatamente dessa forma
+
+88
+00:06:17.940 --> 00:06:25.460
+então eu uso o array porque aí pra que esse registro seja encontrado vai ter que satisfazer exatamente a verificação de todos os elementos do array.
+
+89
+00:06:26.780 --> 00:06:29.860
+Então, eu pego, eu olho se o valor que está
+
+90
+00:06:29.860 --> 00:06:34.280
+sendo verificado aqui é um objeto de valor,
+
+91
+00:06:34.280 --> 00:06:36.500
+porque aí eu não vou usar
+
+92
+00:06:36.500 --> 00:06:40.960
+dois iguais ou três iguais, porque
+
+93
+00:06:40.960 --> 00:06:48.320
+a gente tem a igualdade de um objeto de valor quando todas as propriedades são iguais. Então, o próprio
+
+94
+00:06:48.320 --> 00:06:50.700
+value object tem aquele método equals
+
+95
+00:06:50.700 --> 00:06:56.020
+para ver se é igual. Então, se é objeto de valor, eu uso ele. Caso contrário, eu vou usar
+
+96
+00:06:56.020 --> 00:07:00.000
+os três iguais para evitar qualquer tipo de transformação
+
+97
+00:07:00.000 --> 00:07:02.320
+do próprio JavaScript. Aqui eu uso o modo strict.
+
+98
+00:07:04.480 --> 00:07:06.380
+Somente se esse
+
+99
+00:07:06.380 --> 00:07:08.220
+elemento que está sendo verificado satisfazer
+
+100
+00:07:08.220 --> 00:07:10.000
+todas as condições, beleza
+
+101
+00:07:10.000 --> 00:07:11.820
+então eu vou ter aqui a minha entidade, se
+
+102
+00:07:11.820 --> 00:07:14.000
+eu tiver a entidade
+
+103
+00:07:14.000 --> 00:07:16.240
+aí, isso aqui
+
+104
+00:07:16.240 --> 00:07:17.740
+é uma mudança que eu fiz
+
+105
+00:07:17.740 --> 00:07:19.800
+a gente vai ser beneficiado
+
+106
+00:07:19.800 --> 00:07:22.700
+dela depois, que na hora que eu vou fazer o retorno
+
+107
+00:07:22.700 --> 00:07:28.040
+da entidade, eu não estou retornando a própria entidade, eu estou fazendo um clone
+
+108
+00:07:28.040 --> 00:07:31.820
+dela, tá? Então esse método clone, ele está aqui
+
+109
+00:07:31.820 --> 00:07:35.660
+mais abaixo e vai usar essa estratégia aqui do JavaScript
+
+110
+00:07:35.660 --> 00:07:40.280
+que serve para que a gente possa ter o mesmo objeto
+
+111
+00:07:40.280 --> 00:07:43.640
+mas com uma referência totalmente diferente. Então
+
+112
+00:07:43.640 --> 00:08:09.360
+imagina quando eu tenho lá a minha categoria, com categoryId, com nome e tudo mais. todas as propriedades e estrutura interna, para que a gente devolva um objeto totalmente limpo,
+
+113
+00:08:10.540 --> 00:08:14.080
+desapegado do que a gente está armazenando aqui.
+
+114
+00:08:14.080 --> 00:08:14.880
+Por quê?
+
+115
+00:08:16.200 --> 00:08:18.320
+Principalmente por conta da exclusão lógica,
+
+116
+00:08:19.100 --> 00:08:22.900
+se eu devolvo a própria entidade que está armazenada aqui
+
+117
+00:08:22.900 --> 00:08:28.100
+e aí eu faço alguma mudança nela
+
+118
+00:08:28.100 --> 00:08:30.360
+eu já estou fazendo a mudança no que está armazenado
+
+119
+00:08:30.360 --> 00:08:31.320
+no repositório
+
+120
+00:08:31.320 --> 00:08:34.460
+e isso acaba não simulando
+
+121
+00:08:34.460 --> 00:08:36.220
+o mundo real quando a gente trabalha
+
+122
+00:08:36.220 --> 00:08:38.540
+com o repositório no armazenamento externo
+
+123
+00:08:38.540 --> 00:08:40.160
+porque se eu trouxe o objeto
+
+124
+00:08:40.160 --> 00:08:41.940
+lá do meu storage, eu mudo esse objeto
+
+125
+00:08:41.940 --> 00:08:43.220
+eu não mudei o meu storage
+
+126
+00:08:43.220 --> 00:08:46.480
+e aí isso pode dar problemas na hora dos testes, né?
+
+127
+00:08:46.520 --> 00:08:54.000
+A gente pode ter surpresas e ter que fazer um monte de outras coisas. Então, a ideia é justamente fazer uma criação
+
+128
+00:08:54.560 --> 00:09:05.100
+desse objeto pegando o prototype do objeto já existente. Então, isso aqui cria um objeto baseado na estrutura de um outro objeto
+
+129
+00:09:05.100 --> 00:09:09.580
+e aí com assign eu pego as propriedades do objeto em questão
+
+130
+00:09:09.580 --> 00:09:11.340
+e passo para
+
+131
+00:09:11.340 --> 00:09:17.620
+o novo objeto e ele devolve aqui. Então toda vez que a gente tiver um método
+
+132
+00:09:17.620 --> 00:09:19.700
+de consulta ele vai retornar um clone.
+
+133
+00:09:22.420 --> 00:09:27.000
+Eu tenho que tirar isso daqui porque senão daqui a pouco eu vou rodar o teste e vai ter uma surpresa.
+
+134
+00:09:27.000 --> 00:09:47.880
+Então aqui no find1by a gente tem o entries e aqui no findby a mesma coisa, só que no caso em vez de usar o find aqui eu estou utilizando o filter para que ele devolva somente os que foram filtrados, mas aí tem a questão da ordenação é que a ordenação não é obrigatória
+
+135
+00:09:47.880 --> 00:09:51.740
+se eu passar alguma coisa de ordenação, então
+
+136
+00:09:51.740 --> 00:09:56.140
+se utiliza ali o sort e faz aquela lógica lá, se um é maior
+
+137
+00:09:56.140 --> 00:09:59.180
+que o outro, retorna o "-1", a gente viu isso
+
+138
+00:09:59.180 --> 00:10:03.720
+no microserviço anterior, e depois eu pego cada
+
+139
+00:10:03.720 --> 00:10:08.140
+objeto e aplico o clone, Eu estou usando o map com o clone
+
+140
+00:10:08.140 --> 00:10:12.080
+então ele devolve os objetos totalmente novos e a gente
+
+141
+00:10:12.080 --> 00:10:15.360
+tem liberdade para poder fazer as modificações. Então sempre vai ter um clone
+
+142
+00:10:15.360 --> 00:10:20.220
+quando é necessário retornar o próprio objeto. Mas o restante é exatamente
+
+143
+00:10:20.220 --> 00:10:23.860
+igual pessoal. Então nosso contrato é exatamente
+
+144
+00:10:23.860 --> 00:10:25.900
+esse aqui. Tem os test contrato é exatamente esse aqui.
+
+145
+00:10:26.020 --> 00:10:28.000
+Tem os testes também que já estão aqui.
+
+146
+00:10:28.940 --> 00:10:30.320
+Tem os testes desse
+
+147
+00:10:30.320 --> 00:10:32.300
+filtro,
+
+148
+00:10:32.400 --> 00:10:34.120
+FindOneBy, aí eu passo ali
+
+149
+00:10:34.120 --> 00:10:36.080
+um valor, ele vai
+
+150
+00:10:36.080 --> 00:10:36.980
+ver se pega.
+
+151
+00:10:37.900 --> 00:10:39.780
+Enfim, eles já vão estar disponíveis
+
+152
+00:10:39.780 --> 00:10:41.900
+aí pra vocês também. Show de bola!
+
+153
+00:10:42.040 --> 00:10:43.520
+Então, com isso aqui agora,
+
+154
+00:10:44.280 --> 00:10:48.480
+a gente já pode satisfazer grande parte das necessidades dos agregados
+
+155
+00:10:48.480 --> 00:10:52.660
+e a gente vai partir pra criação do repositório de categoria. Vamos seguir na nossa saga, é isso aí
+
+156
+00:10:52.660 --> 00:10:53.800
+e até a próxima!
+

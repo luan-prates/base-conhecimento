@@ -1,0 +1,806 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.360
+E aí pessoal, nessa aula a gente vai falar sobre um padrão que é o Notification Pattern,
+
+2
+00:00:04.360 --> 00:00:08.120
+o padrão de notificação, que é uma das maneiras que a gente tem de, ao invés de
+
+3
+00:00:08.120 --> 00:00:12.480
+interromper o nosso fluxo de validação com toda vez que um erro aparece, por exemplo
+
+4
+00:00:12.480 --> 00:00:17.760
+aqui no nosso Validate da entidade Category, você vai perceber que se a gente tem um nome
+
+5
+00:00:17.760 --> 00:00:22.420
+maior que 255, a gente já retorna um velho erro, por exemplo, dizendo, olha, o nome não
+
+6
+00:00:22.420 --> 00:00:28.680
+pode ser maior que 255, e suponha que a gente tenha aqui, por exemplo, se Description for
+
+7
+00:00:28.680 --> 00:00:35.520
+maior que 1024, a gente retornaria também um velho erro dizendo que a Description não
+
+8
+00:00:35.520 --> 00:00:40.420
+pode ser maior que 1024, e aí você pensa, qual que é o problema disso, né, a princípio
+
+9
+00:00:40.420 --> 00:00:44.920
+nenhum, digamos assim, a princípio a gente não está violando a integridade do nosso
+
+10
+00:00:44.920 --> 00:00:48.840
+modelo, nesse caso do nosso Domain Model, né, mas é claro que para alguém utilizando
+
+11
+00:00:48.840 --> 00:00:52.880
+esse modelo é estranho que você crie, por exemplo, caso eu crie uma categoria, que o
+
+12
+00:00:52.880 --> 00:00:57.440
+nome seja maior que 255, ou que o nome seja vazio, e também que a Descrição seja maior
+
+13
+00:00:57.440 --> 00:01:02.880
+que 1024, eu, na verdade, eu tenho dois erros violando a integridade do meu modelo, e seria
+
+14
+00:01:02.880 --> 00:01:06.840
+muito mais interessante se eu retornasse esses dois erros, ao invés de simplesmente parar
+
+15
+00:01:06.840 --> 00:01:11.640
+a execução do meu código, digamos assim, no primeiro erro, já dando esse Raise Value
+
+16
+00:01:11.640 --> 00:01:12.640
+erro, beleza?
+
+17
+00:01:12.640 --> 00:01:16.800
+E assim, eu não vou aqui ficar falando muito sobre o Notification Pattern em si, a gente
+
+18
+00:01:16.800 --> 00:01:21.120
+quer ver realmente como aplicar na prática, porque na verdade, se você ainda não assistiu,
+
+19
+00:01:21.120 --> 00:01:24.440
+eu recomendo que você assista o curso de Clean Architecture, tá bom, que a gente tem
+
+20
+00:01:24.440 --> 00:01:29.640
+um módulo inteiro aqui, você pode ver, há quase duas horas, só aplicando esse Notification
+
+21
+00:01:29.640 --> 00:01:32.280
+Pattern em um projeto lá específico, tá bom?
+
+22
+00:01:32.280 --> 00:01:36.120
+Então eu recomendo que você assista essa aula, claro, nossa aqui, do nosso projeto
+
+23
+00:01:36.120 --> 00:01:40.600
+prático, mas a gente vai fazer uma aplicação, inclusive, bem simples do Notification Pattern,
+
+24
+00:01:40.600 --> 00:01:44.480
+aqui no nosso curso de Clean Architecture, vai ter uma aplicação até um pouco mais
+
+25
+00:01:44.480 --> 00:01:45.960
+profunda de certa forma.
+
+26
+00:01:45.960 --> 00:01:50.360
+E, é claro, como sempre eu gosto de deixar referência a algum artigo, a gente tem esse
+
+27
+00:01:50.360 --> 00:01:55.680
+artigo do Martin Fowler, é o Fowler, que é Replacing Thrown Exceptions with Notification
+
+28
+00:01:55.680 --> 00:01:59.360
+Invalidations, que é literalmente o que a gente quer fazer com esse Notification, que
+
+29
+00:01:59.360 --> 00:02:03.680
+a gente quer, ao invés de ficar sempre lançando exceções, a gente lança uma notificação
+
+30
+00:02:03.680 --> 00:02:04.680
+na verdade.
+
+31
+00:02:04.680 --> 00:02:08.040
+E você vai ver que, por exemplo, a abordagem que eu vou fazer é um pouco mais simples,
+
+32
+00:02:08.040 --> 00:02:11.520
+ela continua lançando uma exceção, só porque eu não quero ter que refatorar todos
+
+33
+00:02:11.520 --> 00:02:15.680
+os códigos que estão dependendo do nosso Value erro, tá bom?
+
+34
+00:02:15.680 --> 00:02:20.160
+Mas o princípio continua ali, o princípio é que a gente vai ter meio que um acúmulo
+
+35
+00:02:20.160 --> 00:02:24.080
+dos erros que estão acontecendo no nosso código, no nosso caso, numa validação da
+
+36
+00:02:24.080 --> 00:02:29.320
+nossa entidade, o acúmulo deles em um objeto de notificação, e essa notificação sim
+
+37
+00:02:29.320 --> 00:02:34.960
+que é retornada, por exemplo, com dois erros por um cliente utilizando essa entidade.
+
+38
+00:02:34.960 --> 00:02:38.440
+Então chega de papo e vamos implementar como seria isso aqui, mais ou menos.
+
+39
+00:02:38.440 --> 00:02:43.160
+A gente, a primeira coisa que vai fazer é trocar todos esses Raise Value Error por alguma
+
+40
+00:02:43.160 --> 00:02:48.880
+coisa assim, vamos criar aqui um objeto notificação na nossa categoria, tá bom?
+
+41
+00:02:49.080 --> 00:02:53.960
+Então vou supor que ele existe, Notification, vai ser do tipo Notification, a gente vai
+
+42
+00:02:53.960 --> 00:02:56.360
+implementar ele depois, tá bom?
+
+43
+00:02:56.360 --> 00:03:00.280
+Igual a Field Default Factory igual Notification, por que que eu faço isso?
+
+44
+00:03:00.280 --> 00:03:05.560
+Porque o Default Factory é o que vai instanciar esse objeto aqui, um objeto da classe Notification
+
+45
+00:03:05.560 --> 00:03:08.680
+pra mim, então basicamente eu estou falando que, por padrão, toda vez que eu criar uma
+
+46
+00:03:08.680 --> 00:03:14.360
+categoria, ela vai ter um dos atributos Notification, que vai ser uma instância dessa classe Notification
+
+47
+00:03:14.360 --> 00:03:16.600
+que a gente ainda vai criar, tá bom?
+
+48
+00:03:16.920 --> 00:03:21.200
+E o que a gente vai fazer, é que ao invés de fazer um Raise Value Error, a gente vai
+
+49
+00:03:21.200 --> 00:03:26.160
+fazer um Self.Notification.AddError, tá bom?
+
+50
+00:03:26.160 --> 00:03:31.480
+E aqui a gente pode escolher diversas estruturas, a gente pode ter uma Notification que recebe,
+
+51
+00:03:31.480 --> 00:03:35.320
+por exemplo, um contexto e o valor daquele contexto, inclusive eu acho que é assim que
+
+52
+00:03:35.320 --> 00:03:40.080
+a gente implementa no curso de Clean Architecture, mas assim, o interessante é você entender
+
+53
+00:03:40.080 --> 00:03:44.200
+o princípio, a aplicação vai ser de acordo com a complexidade do seu projeto.
+
+54
+00:03:44.200 --> 00:03:47.600
+Como a gente aqui está com um projeto simples e a gente quer um projeto prático, a gente
+
+55
+00:03:47.600 --> 00:03:51.760
+vai optar pela maneira mais simples de implementar isso, então no nosso caso, simplesmente uma
+
+56
+00:03:51.760 --> 00:03:55.760
+mensagem já basta pra gente, então a gente pode só colocar algo como Name Cannot Be
+
+57
+00:03:55.760 --> 00:04:01.920
+Longer Than 250, então o nome não pode ser mais longo que 255, é muito difícil isso
+
+58
+00:04:01.920 --> 00:04:07.280
+de ficar trocando de inglês e português, e aqui a gente vai fazer a mesma coisa, inclusive
+
+59
+00:04:07.280 --> 00:04:12.880
+vamos ver se o Copilot vai ajudar a gente, perfeito, olha, Self.Notification.AddError,
+
+60
+00:04:12.880 --> 00:04:17.600
+Description Cannot Be Empty, então o nome não pode ser vazio, e por fim a nossa descrição
+
+61
+00:04:17.600 --> 00:04:25.520
+que a gente acabou de adicionar aqui, a mesma coisa, Self.Notification.AddError, e aqui
+
+62
+00:04:25.520 --> 00:04:30.360
+a gente coloca Description Cannot Be Longer Than 1024, então a descrição pode ser mais
+
+63
+00:04:30.360 --> 00:04:35.680
+longa que 1024, e agora, como eu disse antes, a gente tem vários códigos, ou melhor, vários
+
+64
+00:04:35.680 --> 00:04:40.400
+testes, inclusive, dependendo desse velho erro sendo retornado aqui dentro, se inicialmente
+
+65
+00:04:40.400 --> 00:04:43.600
+a gente já tivesse começado com o padrão de notificação, estaria tudo bem, a gente
+
+66
+00:04:43.600 --> 00:04:47.880
+nem precisaria se preocupar muito com o velho erro, mas como eu não quero ter que voltar
+
+67
+00:04:47.880 --> 00:04:52.880
+e atualizar todos os testes que dependem disso, por simplicidade, o que eu vou fazer aqui
+
+68
+00:04:52.880 --> 00:04:58.720
+é o seguinte, eu vou dar um velho erro assim, opa, um Raise no meu velho erro, mas aqui
+
+69
+00:04:58.720 --> 00:05:03.320
+ao invés de só uma mensagem, por exemplo Description não pode ser maior que 1024,
+
+70
+00:05:03.320 --> 00:05:09.600
+eu vou dar um velho erro e vou passar todas as mensagens que foram agrupadas no meu notification,
+
+71
+00:05:09.600 --> 00:05:14.040
+na minha notificação, então assim, algum cliente utilizando essa classe aqui, é interessante
+
+72
+00:05:14.040 --> 00:05:18.240
+que os testes que a gente escreveu, vão continuar passando como esperado, porque, por exemplo,
+
+73
+00:05:18.240 --> 00:05:22.320
+para o teste que só verifica um erro, ele vai retornar só essa mensagem, e a gente
+
+74
+00:05:22.320 --> 00:05:26.720
+vai ver isso já já, e caso a gente queira um teste, por exemplo, que retorne a mensagem
+
+75
+00:05:26.720 --> 00:05:32.520
+de nome e de validação de descrição juntos, ele também vai funcionar, mas você não precisa
+
+76
+00:05:32.520 --> 00:05:37.560
+confiar em mim, tá bom, inclusive, na verdade, acabei de ver que faltou uma coisa aqui, falta
+
+77
+00:05:37.560 --> 00:05:40.720
+na verdade, eu não quero sempre dar o Raise, né, quando que eu vou dar o Raise?
+
+78
+00:05:40.720 --> 00:05:45.040
+Eu vou dar o Raise quando o Notification, e aqui a gente poderia verificar, por exemplo,
+
+79
+00:05:45.040 --> 00:05:51.520
+se o Notification tem mensagens, mas eu gosto de uma interface como, por exemplo, Notification.hasErrors,
+
+80
+00:05:51.520 --> 00:05:55.360
+que vai verificar se essa notificação realmente tem algum erro, ou seja, tem alguma coisa,
+
+81
+00:05:55.360 --> 00:05:59.920
+algum erro adicionado a ela, tá bom, então a gente tem aqui uma breve implementação
+
+82
+00:05:59.920 --> 00:06:03.280
+do nosso Validate, quando a gente escrever os testes, vai ficar mais claro como ela vai
+
+83
+00:06:03.280 --> 00:06:07.540
+funcionar, e a gente já tem também, de certa forma, uma exposição de como a nossa notificação
+
+84
+00:06:07.540 --> 00:06:11.940
+vai funcionar, né, então ela tem que ter pelo menos um método adError, e pelo menos
+
+85
+00:06:11.940 --> 00:06:17.140
+um método que retorna uma propriedade, nesse caso, se tem algum erro, e eu também quero,
+
+86
+00:06:17.140 --> 00:06:22.060
+de alguma maneira, retornar as mensagens que foram adicionadas a essa notificação, ou
+
+87
+00:06:22.060 --> 00:06:26.540
+a lista de erros, né, então vamos criar aqui, por exemplo, em CategoryDomain mesmo,
+
+88
+00:06:26.540 --> 00:06:31.620
+por enquanto, deixa eu abrir aqui CategoryDomain, junto de Category, vamos criar um objeto
+
+89
+00:06:31.620 --> 00:06:37.900
+chamado Notification.py, beleza, então a gente tem ele aqui, e ele vai ser o Madeira
+
+90
+00:06:37.900 --> 00:06:45.020
+Class, como quase tudo que a gente utiliza aqui, para as coisas mais simples, Class Notification,
+
+91
+00:06:45.020 --> 00:06:49.740
+e o que eu quero ter, por exemplo, no emit dela, eu quero ter, opa, não é o call, eu
+
+92
+00:06:49.740 --> 00:06:57.500
+quero um emit, self, e ele pode não receber nada aqui, eu quero que ele tenha uma lista
+
+93
+00:06:57.500 --> 00:07:01.540
+de erros, tá bom, que na verdade vai estar como se fosse um atributo protegido, a gente
+
+94
+00:07:01.540 --> 00:07:04.820
+coloca isso aqui no Python, um underscore no início, para indicar que esse atributo
+
+95
+00:07:04.820 --> 00:07:10.900
+não é para ser acessado por classes externas diretamente, então a gente considera isso
+
+96
+00:07:10.900 --> 00:07:15.700
+um atributo protegido, e aqui eu vou dizer só que é uma lista de string, tá bom, deixa
+
+97
+00:07:15.700 --> 00:07:22.220
+eu botar aqui como List, beleza, e agora fica muito fácil saber o que o adError vai fazer,
+
+98
+00:07:22.220 --> 00:07:26.760
+né, inclusive o nosso Copilot aqui já até disse pra gente, ele vai basicamente receber
+
+99
+00:07:26.760 --> 00:07:32.240
+uma mensagem, e vai adicionar essa mensagem na nossa lista de erros, tá bom, e aqui a
+
+100
+00:07:32.240 --> 00:07:39.520
+gente também precisa de uma propriedade, quero que ele hasErrors, self, vai retornar
+
+101
+00:07:39.520 --> 00:07:44.560
+um boolean, true ou false, e o que que ele vai fazer, ele vai basicamente verificar se
+
+102
+00:07:44.560 --> 00:07:48.480
+a nossa lista de erros é maior que zero, ou se a gente quiser a gente pode fazer algo
+
+103
+00:07:48.480 --> 00:07:53.640
+como bool self.errors, que aí ele já vai forçadamente transformar isso aqui num booleano,
+
+104
+00:07:54.640 --> 00:07:58.520
+vai verificar se for vazio, vai retornar false, se for uma lista com algum elemento,
+
+105
+00:07:58.520 --> 00:08:02.720
+vai retornar true, então assim a gente já tem esses nossos dois métodos, e ficou faltando
+
+106
+00:08:02.720 --> 00:08:08.800
+mais um método, se você olhar aqui, a gente, opa, a gente tem o self.notifications.messages,
+
+107
+00:08:08.800 --> 00:08:14.440
+e esse messages eu vou fazer ele ser uma propriedade também do Python, aqui, nada mais é do que
+
+108
+00:08:14.440 --> 00:08:18.280
+um método que só pode ser lido, então ele na verdade só retorna um valor, a gente não
+
+109
+00:08:18.280 --> 00:08:22.400
+passa nada pra ele, então a gente vai ter o messages aqui, e o que que ele vai retornar,
+
+110
+00:08:22.400 --> 00:08:26.200
+ao invés de retornar uma lista de strings, eu vou falar que ele retorna só uma string,
+
+111
+00:08:26.200 --> 00:08:30.960
+tá bom, mais uma vez, não existe regra sobre como você quer tratar a sua notificação,
+
+112
+00:08:30.960 --> 00:08:35.480
+eu diria pra você sempre começar simples, a não ser que você já saiba que você quer
+
+113
+00:08:35.480 --> 00:08:40.200
+uma notificação mais robusta, com várias opções, com formatações diferentes, tratando
+
+114
+00:08:40.200 --> 00:08:44.440
+um contexto, por exemplo, ah não, eu quero saber o nome do campo que teve o erro, e a
+
+115
+00:08:44.440 --> 00:08:48.560
+mensagem daquele campo, e retornar isso de uma maneira específica, muito parecido até
+
+116
+00:08:48.560 --> 00:08:52.760
+com se você já trabalhou com serializers, a gente viu no curso do Django S Framework,
+
+117
+00:08:52.760 --> 00:08:56.640
+eles tem uma estrutura própria ali de como validar e trazer as mensagens de erro, mas
+
+118
+00:08:56.640 --> 00:09:00.360
+mais uma vez, é importante você entender também até onde vale a pena você adicionar
+
+119
+00:09:00.360 --> 00:09:04.860
+mais complexidade de engenharia, porque todas essas mudanças vêm com custo de manutenção
+
+120
+00:09:04.860 --> 00:09:05.860
+também.
+
+121
+00:09:05.860 --> 00:09:09.920
+Então aqui no nosso caso a gente vai fazer algo muito simples, que é, eu vou formatar
+
+122
+00:09:09.920 --> 00:09:14.120
+as minhas mensagens, ou melhor, vou concatenar as minhas mensagens de erro, é pra fazer
+
+123
+00:09:14.120 --> 00:09:17.800
+isso, tem várias maneiras no Python, uma delas é, por exemplo, aqui eu vou separar
+
+124
+00:09:17.800 --> 00:09:23.340
+com vírgula, e vou só dar um join self.errors, o que que isso vai fazer?
+
+125
+00:09:23.340 --> 00:09:27.880
+Ele vai pegar uma string, considerada aqui no nosso caso uma string, é só uma vírgula,
+
+126
+00:09:27.880 --> 00:09:31.880
+e vai dar um join em uma lista, se essa lista for vazia, ele não vai retornar nada, como
+
+127
+00:09:31.880 --> 00:09:32.880
+quer ver?
+
+128
+00:09:32.880 --> 00:09:37.480
+Vamos abrir aqui o terminal, olha só o que acontece, vamos abrir com o ipython, beleza,
+
+129
+00:09:37.480 --> 00:09:42.560
+finge que eu tenho um vírgula.join de uma lista vazia, você vai ver que ele vai retornar
+
+130
+00:09:42.560 --> 00:09:46.720
+a lista vazia, porque ele não conseguiu dar join em nada, não conseguiu juntar nada.
+
+131
+00:09:46.720 --> 00:09:52.120
+Então basicamente você está falando para, pega os elementos dessa lista e una eles utilizando
+
+132
+00:09:52.120 --> 00:09:53.240
+esse separador.
+
+133
+00:09:53.240 --> 00:10:00.760
+Agora por exemplo, se eu tenho .join e alguma coisa assim, primeira mensagem, primeira mensagem,
+
+134
+00:10:00.760 --> 00:10:06.320
+e segunda mensagem, segunda mensagem, você vai ver que ele vai retornar uma string só,
+
+135
+00:10:06.320 --> 00:10:07.320
+tá bom?
+
+136
+00:10:07.320 --> 00:10:13.160
+Então ele vai fazer o .join, a junção delas, mas com duas mensagens separadas por vírgula,
+
+137
+00:10:13.160 --> 00:10:17.800
+e isso para a gente é o suficiente, a gente só quer uma mensagem de uma vez só, separada
+
+138
+00:10:17.800 --> 00:10:23.320
+por vírgula, se lá no front-end a gente quiser separar isso, a gente poderia verificar
+
+139
+00:10:23.320 --> 00:10:27.160
+realmente separar pela vírgula também, mas mais uma vez, a gente está querendo aqui
+
+140
+00:10:27.160 --> 00:10:31.760
+fazer uma versão simples, a gente não está querendo super entrar muito dentro do nosso
+
+141
+00:10:31.760 --> 00:10:35.640
+notification pattern, e isso aqui já é o suficiente para a gente conseguir executar
+
+142
+00:10:35.640 --> 00:10:41.280
+esse nosso código, acredito eu, mas é claro que falta importar a notification.
+
+143
+00:10:41.280 --> 00:10:46.400
+Então com isso, a gente tem o nosso código aqui de validação levemente alterado agora
+
+144
+00:10:46.400 --> 00:10:52.280
+para utilizar esse nosso padrão, e a gente consegue ver os nossos testes, vamos lá em
+
+145
+00:10:52.280 --> 00:10:58.320
+testes, vamos abrir aqui o domain, teste de categoria, vamos verificar o teste de validação,
+
+146
+00:10:58.320 --> 00:11:03.240
+teste de testes activate, update, aqui ó, na verdade teste de categoria, quando eu estou
+
+147
+00:11:03.240 --> 00:11:07.520
+criando uma categoria nova, por exemplo, a gente tem umas validações, vamos verificar,
+
+148
+00:11:07.520 --> 00:11:12.160
+olha só, perfeito, eu não consigo criar categoria com nome vazio, vamos ver o que
+
+149
+00:11:12.160 --> 00:11:17.440
+acontece? Olha só, o teste falhou, por quê? Ah tá, é bom até a gente mostrar os erros
+
+150
+00:11:17.440 --> 00:11:21.600
+que a gente às vezes comete programando, porque aqui o nosso teste falhou, mas não
+
+151
+00:11:21.600 --> 00:11:25.880
+deveria ter falhado, mas olha só a mensagem de erro, e eu acabei de fechar sem querer,
+
+152
+00:11:25.880 --> 00:11:32.000
+aqui perfeito, type erro no self.description maior que 1024, porque não é self.description
+
+153
+00:11:32.000 --> 00:11:36.040
+se é maior que 1024, porque isso aqui é uma string, é o tamanho dela, então aqui
+
+154
+00:11:36.040 --> 00:11:41.720
+é len, de self.description se é maior que 1024, então na verdade aquele teste falhou,
+
+155
+00:11:41.720 --> 00:11:45.120
+mas só porque o meu código realmente estava errado, meu código estava quebrando, e olha
+
+156
+00:11:45.120 --> 00:11:49.400
+que legal, mesmo sem ter um teste para aquela linha de código específicamente, o nosso
+
+157
+00:11:49.400 --> 00:11:53.960
+teste ainda pegou esse bug que eu teria introduzido, agora eu rodei, eu não tive que alterar o
+
+158
+00:11:53.960 --> 00:11:58.320
+meu teste de não consegue criar categoria com nome vazio. Vamos criar um outro teste
+
+159
+00:11:58.320 --> 00:12:08.320
+agora de testcannotcreate, ou vamos colocar alguma coisa assim, testdescription must have
+
+160
+00:12:08.320 --> 00:12:13.880
+less than 1024 caracteres, beleza, tem que ser menor que 1024, e aí ele já está falando
+
+161
+00:12:13.880 --> 00:12:21.800
+aqui ó, vai lançar uma exceção, velho erro, vai comparar ela com descriptioncannotbelongerthan1024,
+
+162
+00:12:21.800 --> 00:12:26.520
+vamos ver aqui como que ficou, descriptioncannotbelonger, perfeito, mesma mensagem de erro lá, isso
+
+163
+00:12:26.520 --> 00:12:29.600
+é muito bom do Copilot, que ele tem esse contexto do seu código, então essas coisas
+
+164
+00:12:29.600 --> 00:12:34.320
+que é ficar copiando e colando ele já preenche pra gente, ele fez exatamente o mesmo padrão
+
+165
+00:12:34.320 --> 00:12:37.960
+que eu tinha feito antes, que é aquilo de, ah, cria um nome, ou melhor, cria uma categoria
+
+166
+00:12:37.960 --> 00:12:43.720
+com nome válido, mas a descrição aqui tem que ser vezes 1025, senão não teria dado
+
+167
+00:12:43.720 --> 00:12:48.280
+certo, ou melhor, senão ele não daria nenhum erro, então mais que 1024, e aí vamos rodar
+
+168
+00:12:48.280 --> 00:12:52.480
+esse teste e ver o que acontece, também passou, maravilha, agora o mais legal é que a gente
+
+169
+00:12:52.480 --> 00:13:00.360
+pode fazer um teste, test nameanddescriptionareinvalid, então o que que eu vou fazer, eu vou criar
+
+170
+00:13:00.360 --> 00:13:05.640
+aqui uma categoria que o nome é vazio, tá bom, então aqui na verdade eu quero um nome
+
+171
+00:13:05.640 --> 00:13:11.000
+vazio, e que a description é muito longa, e aí vamos ver se esse match passa, e realmente
+
+172
+00:13:11.000 --> 00:13:14.720
+vai dar um erro aqui, porque eu não atualizei a mensagem de erro que eu esperava, né, então
+
+173
+00:13:14.720 --> 00:13:18.360
+você vai ver, inclusive, olha que interessante, ele já encontrou aqui, o regex que ele está
+
+174
+00:13:18.360 --> 00:13:22.960
+buscando é que o nome não pode ser maior que 255, e o input que ele recebeu é, nome
+
+175
+00:13:22.960 --> 00:13:27.360
+não pode ser vazio, que é o que eu realmente queria testar, mas olha que interessante,
+
+176
+00:13:27.360 --> 00:13:32.080
+ele já colocou mais coisa também, description não pode ser maior que 1024, e inclusive
+
+177
+00:13:32.080 --> 00:13:34.840
+é realmente essa mensagem que eu quero garantir, por quê?
+
+178
+00:13:34.840 --> 00:13:39.200
+Porque agora eu quero a mensagem toda dele, eu não quero só um dos erros, eu quero o
+
+179
+00:13:39.200 --> 00:13:43.480
+erro inteiro, então a gente pode fazer algo assim, deixa eu colocar a nossa string toda
+
+180
+00:13:43.480 --> 00:13:48.160
+aqui, então perceba que agora eu tenho dois erros acontecendo, o que o nome não pode
+
+181
+00:13:48.160 --> 00:13:52.640
+ser vazio, e que a minha descrição não pode ser maior que 1024, então eu colocando
+
+182
+00:13:52.640 --> 00:13:58.360
+essa string aqui agora, você vai ver que esse teste vai passar, tá bom, e um cuidado
+
+183
+00:13:58.360 --> 00:14:03.320
+que você tem que ter, é que se eu tivesse feito assim, esse teste também passaria,
+
+184
+00:14:03.320 --> 00:14:05.160
+olha só, por quê?
+
+185
+00:14:05.160 --> 00:14:09.760
+Porque o match desse pytest, quando a gente faz esse raises, velho erro, match, alguma
+
+186
+00:14:09.760 --> 00:14:14.640
+coisa, ele tá procurando um regex, ou seja, ele tá procurando esse padrão dentro de
+
+187
+00:14:14.640 --> 00:14:18.720
+uma outra string, então você tem um input, aquela string inteira, e é nele que você
+
+188
+00:14:18.720 --> 00:14:23.520
+tá buscando esse padrão, ele realmente encontrou esse padrão, mas a gente queria
+
+189
+00:14:23.520 --> 00:14:28.120
+fazer um teste mais extenso, digamos assim, eu quero garantir que eu sempre mostro os
+
+190
+00:14:28.120 --> 00:14:32.520
+dois erros que estão acontecendo, e aí pra isso tem algumas maneiras, você pode inclusive
+
+191
+00:14:32.520 --> 00:14:37.280
+utilizar o símbolo do regex, que é aqui o chapéuzinho, o circunflexo, e terminar
+
+192
+00:14:37.280 --> 00:14:42.200
+aqui com cifrão, que aí você tá falando pra sua expressão regular falar, eu quero
+
+193
+00:14:42.200 --> 00:14:47.760
+encontrar exatamente o padrão que vai daqui até aqui, e se eu rodar esse teste assim,
+
+194
+00:14:47.760 --> 00:14:52.160
+você vai ver que ele vai falhar, tá bom, e se eu voltar pra como tava antes, deixa
+
+195
+00:14:52.160 --> 00:14:57.520
+eu fechar isso aqui que tá atrapalhando, assim, grandão, com a mensagem toda, e colocar
+
+196
+00:14:57.520 --> 00:15:04.080
+aqui o circunflexo e terminar com o cifrão, aí o nosso teste deveria passar, como esperado,
+
+197
+00:15:04.080 --> 00:15:05.080
+beleza?
+
+198
+00:15:05.080 --> 00:15:09.040
+Então é assim que a gente consegue utilizar esse node application pattern pra gente acumular
+
+199
+00:15:09.040 --> 00:15:13.440
+erros ao invés de lançá-los um a um quebrando o nosso fluxo, então a gente optou por essa
+
+200
+00:15:13.440 --> 00:15:17.960
+versão mais simples dele, tá bom, a gente continua aqui lançando uma exceção no final,
+
+201
+00:15:17.960 --> 00:15:23.520
+mas essa exceção contém os erros acumulados do nosso, no nosso caso aqui da nossa validação.
+

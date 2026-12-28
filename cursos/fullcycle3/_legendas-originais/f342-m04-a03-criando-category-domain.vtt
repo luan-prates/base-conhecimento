@@ -1,0 +1,554 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.620
+Vamos então criar a nossa categoria, o nosso domínio de categoria, na verdade.
+
+2
+00:00:05.020 --> 00:00:08.020
+E ao contrário do que a gente viu lá no primeiro projeto prático,
+
+3
+00:00:08.300 --> 00:00:11.560
+a nossa categoria aqui praticamente não vai ter nenhuma regra de negócio. Por quê?
+
+4
+00:00:11.960 --> 00:00:15.460
+Porque os nossos casos de uso para essa aplicação, o nosso negócio para essa aplicação,
+
+5
+00:00:15.900 --> 00:00:19.460
+são muito simples. São praticamente listagens do que já está cadastrado
+
+6
+00:00:19.460 --> 00:00:25.880
+e todo esse cadastro é feito lá no catálogo admin e sincronizado através da nossa configuração do Kafka,
+
+7
+00:00:25.960 --> 00:00:30.320
+que a gente fez com o nosso Debezium e o Elasticsearch Connector.
+
+8
+00:00:30.980 --> 00:00:36.780
+Então agora a gente vai utilizar inclusive a biblioteca Pydentic, que é muito simples para fazer criação de modelos.
+
+9
+00:00:36.960 --> 00:00:40.860
+Inclusive se você quiser validações, ela já inclui validações automaticamente.
+
+10
+00:00:41.300 --> 00:00:45.260
+Mas a primeira coisa que a gente vai fazer é criar o nosso ambiente virtual.
+
+11
+00:00:45.760 --> 00:00:51.160
+Então, para isso, eu vou utilizar o Python 3, inclusive, aqui eu estou utilizando 3.3 ou 3.12,
+
+12
+00:00:51.160 --> 00:00:57.780
+também funciona, tá bom? Eu vou criar aqui python3vnv.vnv, vou criar um ambiente virtual,
+
+13
+00:00:58.120 --> 00:01:03.960
+só para facilitar aqui o nosso gerenciamento de bibliotecas, e vou dar um source e vou ativar
+
+14
+00:01:03.960 --> 00:01:06.160
+esse ambiente virtual. Então você pode
+
+15
+00:01:06.160 --> 00:01:07.560
+se você estiver confortável utilizar
+
+16
+00:01:07.560 --> 00:01:10.040
+outro ambiente virtual para isso, sem problema
+
+17
+00:01:10.040 --> 00:01:12.040
+nenhum, pode utilizar. E vamos
+
+18
+00:01:12.040 --> 00:01:13.520
+instalar aqui o PyDantic.
+
+19
+00:01:13.940 --> 00:01:15.900
+Só porque ele é meio que
+
+20
+00:01:15.900 --> 00:01:18.260
+basicamente um data class, só que muito mais
+
+21
+00:01:18.260 --> 00:01:20.020
+evoluído. Tem muito mais opções,
+
+22
+00:01:20.140 --> 00:01:22.040
+ele tem validações automáticas que a gente vai
+
+23
+00:01:22.040 --> 00:01:23.680
+ver conforme a gente for utilizando.
+
+24
+00:01:25.620 --> 00:01:26.600
+Deixa eu voltar aqui para o nosso terminal.
+
+25
+00:01:26.920 --> 00:01:27.480
+Beleza.
+
+26
+00:01:32.920 --> 00:01:33.080
+Então, instalamos o PyDentsk e vamos criar agora uma nova pasta aqui,
+
+27
+00:01:34.740 --> 00:01:35.300
+chamada SourceSrc.
+
+28
+00:01:35.640 --> 00:01:36.260
+Beleza.
+
+29
+00:01:37.840 --> 00:01:40.460
+Na verdade, vamos criar como... Deixa aqui no PyCharm, tem essa opção de criar Python Package, tá bom?
+
+30
+00:01:40.520 --> 00:01:41.260
+Então, src.
+
+31
+00:01:45.760 --> 00:01:48.020
+Ela já cria esse init.py automaticamente pra gente vamos criar agora aqui um category, tá bom? Só um arquivo
+
+32
+00:01:48.020 --> 00:01:49.220
+chamado category.py
+
+33
+00:01:49.220 --> 00:01:52.000
+mais pra frente a gente vai se preocupar com a organização das
+
+34
+00:01:52.000 --> 00:01:53.920
+pastas e tudo mais, tá? Vamos aqui seguir
+
+35
+00:01:53.920 --> 00:01:55.860
+por simplicidade, tá bom?
+
+36
+00:01:56.400 --> 00:01:57.560
+E agora a gente vai fazer o seguinte
+
+37
+00:01:57.560 --> 00:01:59.540
+a gente vai criar a classe category
+
+38
+00:01:59.540 --> 00:02:01.980
+e vai herdar de base
+
+39
+00:02:01.980 --> 00:02:05.260
+model, tá bom? Que é o nome da classe aqui do nosso...
+
+40
+00:02:05.260 --> 00:02:06.020
+Opa, ele não está...
+
+41
+00:02:06.020 --> 00:02:06.260
+Ah, tá.
+
+42
+00:02:06.420 --> 00:02:08.260
+Deixa eu configurar o Python interpreter rapidinho.
+
+43
+00:02:08.800 --> 00:02:10.800
+Aí se você utiliza VS Code vai ser um pouquinho diferente.
+
+44
+00:02:10.960 --> 00:02:15.000
+Se você utiliza esse outro, eu vou utilizar esse cara aqui.
+
+45
+00:02:15.140 --> 00:02:16.400
+Interpreter settings.
+
+46
+00:02:17.200 --> 00:02:17.900
+Code listagem.
+
+47
+00:02:18.060 --> 00:02:19.520
+Ué, por que ele não está encontrando?
+
+48
+00:02:20.180 --> 00:02:20.840
+Local interpreter.
+
+49
+00:02:23.460 --> 00:02:23.940
+Existing.
+
+50
+00:02:25.840 --> 00:02:27.200
+Engraçado, está dizendo que está inválido.
+
+51
+00:02:27.700 --> 00:02:29.380
+Não sei porque ele está dizendo que está inválido, tá bom?
+
+52
+00:02:30.560 --> 00:02:33.060
+Eu acho que talvez ele tenha perdido o que já existia.
+
+53
+00:02:33.160 --> 00:02:34.780
+Deixa eu fazer uma coisa aqui rapidinho.
+
+54
+00:02:37.600 --> 00:02:40.460
+Bem, voltando aqui, eu tive uns probleminhas com o meu interpretador.
+
+55
+00:02:40.620 --> 00:02:41.840
+Não sei exatamente o que aconteceu.
+
+56
+00:02:42.060 --> 00:02:46.560
+Não sei se o meu 3.13 base tá meio zoado, mas
+
+57
+00:02:46.560 --> 00:02:51.260
+basicamente estou utilizando agora o 3.12, tá bom? Então eu criei um ambiente virtual com Python 3.12,
+
+58
+00:02:51.420 --> 00:02:57.580
+instalei o PyDantic lá, e agora sim eu vou fazer um class category, importando de base model, e eu
+
+59
+00:02:57.580 --> 00:03:03.140
+espero que agora eu tenha aqui, beleza, from PyDantic, base model, não sei qual a diferença do V1,
+
+60
+00:03:06.000 --> 00:03:06.900
+confesso para você, vou utilizar o padrão aqui, baseModel.
+
+61
+00:03:10.560 --> 00:03:13.580
+E de novo, claro, se você estiver utilizando VS Code, vai ser um pouco diferente como você define o seu intérprete, o interpretador do Python.
+
+62
+00:03:13.720 --> 00:03:16.420
+Então basicamente, configure da maneira que você achar melhor.
+
+63
+00:03:16.940 --> 00:03:21.060
+Só dizendo que eu estou utilizando o Python 3.12 e acredito que não vai ter nenhum problema com o 3.13,
+
+64
+00:03:25.220 --> 00:03:29.420
+mas não recomendo utilizar versões anteriores a 3.12 se possível, porque mais pra frente a gente vai utilizar umas sintaxes novas de generics que vão fazer
+
+65
+00:03:29.420 --> 00:03:33.460
+um pouquinho de diferença. Não é uma grande coisa, mas vão ficar mais interessantes com
+
+66
+00:03:33.460 --> 00:03:38.660
+Python 3.12, tá bom? Então aqui o nosso category vai ser muito simples. Vai ser um
+
+67
+00:03:38.660 --> 00:03:45.620
+id, que vai ser um uid, tá bom? Name, que vai ser uma string. Description, que também vai ser uma string.
+
+68
+00:03:46.080 --> 00:03:47.500
+E aí a gente sabe que ela pode ser, por exemplo,
+
+69
+00:03:47.720 --> 00:03:49.680
+uma string vazia também, por default.
+
+70
+00:03:51.140 --> 00:03:51.920
+Created at,
+
+71
+00:03:52.500 --> 00:03:54.180
+que vai ser um date time.
+
+72
+00:03:54.740 --> 00:03:55.880
+E aí aqui a gente tem que importar
+
+73
+00:03:55.880 --> 00:03:57.080
+também from date time.
+
+74
+00:03:58.120 --> 00:04:00.160
+E updated at date time
+
+75
+00:04:00.160 --> 00:04:02.040
+e is active, que vai ser
+
+76
+00:04:02.040 --> 00:04:03.120
+um booleano.
+
+77
+00:04:03.860 --> 00:04:08.340
+Beleza? E aqui faltou importar de UUID. Ah, mas por que eu
+
+78
+00:04:08.340 --> 00:04:13.380
+não vou criar várias validações ou coisas assim? Porque, na verdade, o próprio Pydentiki já tem
+
+79
+00:04:13.380 --> 00:04:18.960
+validações pras gente prontas. Se você tentar, por exemplo, vamos lá, eu tenho esse cara aqui,
+
+80
+00:04:18.960 --> 00:04:26.540
+né? Então eu tô falando que ele é um UUID, um name e tudo mais. Vamos abrir um terminal aqui. Eu vou abrir um ipython. Deixa eu ver se está instalado. Beleza. Estou com o ipython instalado.
+
+81
+00:04:27.200 --> 00:04:31.780
+From source.category import category. Modo not found?
+
+82
+00:04:32.540 --> 00:04:36.160
+Ah, tá. Claro. Desculpa. Espera aí. Eu estou utilizando o ipython
+
+83
+00:04:36.160 --> 00:04:39.120
+de fora. Então vamos utilizar aqui. Deixa eu ver uma coisa. Python.
+
+84
+00:04:39.840 --> 00:04:43.720
+Perfeito. Vamos utilizar o python normal. From source.category
+
+85
+00:04:43.720 --> 00:04:45.500
+import category. Vamos utilizar o Python normal. From source.category.
+
+86
+00:04:46.580 --> 00:04:48.740
+Import category.
+
+87
+00:04:51.080 --> 00:04:51.560
+Beleza, consegui importar esse arquivo aqui.
+
+88
+00:04:53.360 --> 00:04:54.140
+Então, eu vou tentar criar uma nova categoria.
+
+89
+00:04:57.200 --> 00:04:57.380
+Eu tenho até aqui já copiado uma categoria.
+
+90
+00:04:58.500 --> 00:04:58.640
+Olha só, category igual.
+
+91
+00:05:00.380 --> 00:05:01.180
+Coloquei um id que é um id válido.
+
+92
+00:05:02.000 --> 00:05:02.940
+Bacana, criou.
+
+93
+00:05:05.620 --> 00:05:07.380
+Olha só, ele já tem aqui um print, digamos assim, padrão Bonitinho, né, pra gente
+
+94
+00:05:07.380 --> 00:05:09.340
+Conforme foi criado
+
+95
+00:05:09.340 --> 00:05:12.740
+E olha que legal, inclusive ele consegue converter textos
+
+96
+00:05:12.740 --> 00:05:14.780
+Ó, created ads e updated ads
+
+97
+00:05:14.780 --> 00:05:16.400
+Vindo como o ISO format, né
+
+98
+00:05:16.400 --> 00:05:18.820
+Em texto, ele consegue converter pro date time direitinho
+
+99
+00:05:18.820 --> 00:05:19.200
+Tá bom?
+
+100
+00:05:19.800 --> 00:05:21.940
+Então ele é inteligente o suficiente pra isso
+
+101
+00:05:21.940 --> 00:05:23.940
+E isso aqui vem do Pydantic, beleza?
+
+102
+00:05:25.340 --> 00:05:27.820
+E agora eu vou tentar fazer o seguinte, eu vou tentar criar uma categoria,
+
+103
+00:05:28.180 --> 00:05:31.340
+eita, peraí que foi coisa demais, uma categoria inválida.
+
+104
+00:05:31.800 --> 00:05:34.240
+Ou seja, eu vou fazer uma inválida de categoria, igual a categoria,
+
+105
+00:05:34.320 --> 00:05:37.400
+id igual a 1 inteiro, e name igual a 120, 1 inteiro também.
+
+106
+00:05:38.020 --> 00:05:41.780
+Olha que legal, o próprio PyDantic já dá um erro de validação para a gente de várias coisas.
+
+107
+00:05:41.800 --> 00:05:42.300
+erro de validação pra gente de várias coisas.
+
+108
+00:05:43.380 --> 00:05:44.000
+Ele diz, olha, no id,
+
+109
+00:05:45.840 --> 00:05:46.160
+isso aqui tá errado porque tinha que ser um uuid,
+
+110
+00:05:48.000 --> 00:05:50.000
+tá bom? Ele recebeu um, ele recebeu um tipo int, não é o que é. O name
+
+111
+00:05:50.000 --> 00:05:52.000
+deveria ser uma string válida, ele recebeu
+
+112
+00:05:52.000 --> 00:05:54.220
+120. Created
+
+113
+00:05:54.220 --> 00:05:56.040
+at a required, e foi missing.
+
+114
+00:05:56.400 --> 00:05:58.120
+Então o próprio Pydentics já tem validações
+
+115
+00:05:58.120 --> 00:06:05.860
+muito interessantes pra gente. A gente não precisa ficar se preocupando com isso agora, porque a gente está assumindo que os dados vêm de uma fonte confiável, mas caso eles não venham,
+
+116
+00:06:06.060 --> 00:06:08.160
+a gente pode ter, por exemplo, um try-except
+
+117
+00:06:08.160 --> 00:06:09.960
+de um validation error, quando a gente
+
+118
+00:06:09.960 --> 00:06:12.100
+estiver buscando no nosso repositório
+
+119
+00:06:12.100 --> 00:06:14.140
+buscando dados, ou melhor, mapeando dados
+
+120
+00:06:14.140 --> 00:06:15.620
+que estão salvos no Elasticsearch
+
+121
+00:06:15.620 --> 00:06:17.620
+para um objeto Python
+
+122
+00:06:17.620 --> 00:06:20.040
+válido na hora de expor na API. A gente pode,
+
+123
+00:06:25.740 --> 00:06:28.260
+por exemplo, ignorar os que estiverem mal formados, tá bom? Então eu só quis mostrar que, olha que interessante que utilizando o PyDents, tem muitas configurações
+
+124
+00:06:28.260 --> 00:06:29.960
+que você pode colocar pra validação, tá bom?
+
+125
+00:06:30.240 --> 00:06:31.540
+Mas por padrão ele te dá
+
+126
+00:06:31.540 --> 00:06:33.960
+não apenas faz a validação daqueles valores
+
+127
+00:06:33.960 --> 00:06:36.260
+como também te dá uma interface muito interessante
+
+128
+00:06:36.260 --> 00:06:38.040
+pra você lidar com esses erros, tá? Você pode
+
+129
+00:06:38.040 --> 00:06:47.540
+fazer um try-except no validation um erro ele te dá a localização, ou seja, onde aquele erro aconteceu, qual foi o valor que veio de entrada, qual era o valor esperado,
+
+130
+00:06:47.620 --> 00:06:48.880
+ou melhor, qual o tipo esperado.
+
+131
+00:06:49.260 --> 00:06:51.900
+Tudo isso você poderia fazer validações se você quisesse.
+
+132
+00:06:52.200 --> 00:06:53.880
+No nosso caso, a gente não vai trabalhar muito com elas,
+
+133
+00:06:53.960 --> 00:06:56.860
+a gente vai apenas deixar as validações padrões aqui
+
+134
+00:06:56.860 --> 00:06:59.180
+que o próprio Pydent que fornece para a gente.
+
+135
+00:06:59.980 --> 00:07:02.400
+Então, com isso a gente criou aqui o nosso modelo,
+
+136
+00:07:05.280 --> 00:07:09.220
+o nosso domínio category, muito, muito simples. E a gente vai começar agora na próxima aula a trabalhar um pouquinho com o nosso repositório
+
+137
+00:07:09.220 --> 00:07:11.760
+e os outros componentes que a gente precisa implementar.
+
+138
+00:07:12.020 --> 00:07:12.800
+E eu espero vocês lá.
+

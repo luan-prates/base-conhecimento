@@ -1,0 +1,438 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.000
+Salve Dez, beleza? Continuando essa saga aqui do nosso CodeFlix, assistindo o catálogo.
+
+2
+00:00:05.000 --> 00:00:12.000
+Agora, vamos trabalhar com a Dead Letter Queue, que é aquela fila morta ali, que a gente já conversou
+
+3
+00:00:12.000 --> 00:00:21.000
+sobre aquele reprocessamento e tratamento das mensagens que vão resultar em erro, que vai ser uma zona morta
+
+4
+00:00:21.000 --> 00:00:28.000
+em que nós não vamos fazer nada. Jogou na fila morta ali, vai ter uma outra área na nossa aplicação,
+
+5
+00:00:28.000 --> 00:00:35.000
+aí já seria um outro assunto para que a gente possa ir vendo ali o que está acontecendo,
+
+6
+00:00:35.000 --> 00:00:42.000
+vendo os problemas, enfim. Então, vamos chegar aqui na nossa aplicação.
+
+7
+00:00:42.000 --> 00:00:47.000
+Como que a gente trabalha com essa fila morta?
+
+8
+00:00:49.000 --> 00:00:56.000
+Na hora que vai se criar a fila, isso é muito importante, nós podemos passar várias opções.
+
+9
+00:00:56.000 --> 00:01:01.000
+Aí vem aqui o Queue Options, na hora de fazer a criação, tem a opção de fazer assim,
+
+10
+00:01:01.000 --> 00:01:06.000
+Dead Letter Exchange. Então, lembra lá que eu falei que tem a exchange morta?
+
+11
+00:01:06.000 --> 00:01:15.000
+Então, a gente pode colocar assim, DLX, que é o nome que normalmente é colocado, ponto exchange.
+
+12
+00:01:15.000 --> 00:01:23.000
+A gente teria uma exchange morta, e eu posso passar uma Routing Key,
+
+13
+00:01:25.000 --> 00:01:33.000
+que quando a gente fizer o NEC da mensagem aqui, ela vai ser publicada nessa exchange,
+
+14
+00:01:33.000 --> 00:01:41.000
+por essa Routing Key, e depois a exchange que é responsável por mandar para a fila morta.
+
+15
+00:01:42.000 --> 00:01:50.000
+Beleza. Ao salvar isso aqui, vai acontecer um erro que é comum, porque na hora que ele tenta fazer
+
+16
+00:01:50.000 --> 00:02:01.000
+a acertação com a minha fila, ele vai falar aqui que a gente não consegue fazer isso,
+
+17
+00:02:01.000 --> 00:02:10.000
+primeiro que a exchange não existe, e segundo que ela existisse também, a fila já está declarada lá.
+
+18
+00:02:10.000 --> 00:02:16.000
+Então, eu teria que matar a fila, eu não posso mudar, as configurações da fila são imutáveis.
+
+19
+00:02:16.000 --> 00:02:22.000
+As configurações da fila estão lá, eu teria que recriar ela novamente.
+
+20
+00:02:22.000 --> 00:02:27.000
+Tem uma outra configuração que eu poderia passar aqui, que é o Message TTL,
+
+21
+00:02:27.000 --> 00:02:34.000
+que é o tempo que ela seria reentregue à fila original, se a gente fosse trabalhar dessa forma,
+
+22
+00:02:34.000 --> 00:02:37.000
+a gente não vai, porque vai ter outra estratégia lá de retry.
+
+23
+00:02:37.000 --> 00:02:39.000
+Então, eu vou deixar essa estratégia aqui.
+
+24
+00:02:44.000 --> 00:03:00.000
+Tempo de vida da mensagem na fila, aí ela vai ser republicada, para ser republicada.
+
+25
+00:03:01.000 --> 00:03:11.000
+Aí, a questão é, a gente está fazendo aqui toda uma configuração para tornar o manuseio do ReptiumQ
+
+26
+00:03:11.000 --> 00:03:15.000
+o mais simples possível, para não ter que ficar fazendo nenhuma criação na mão,
+
+27
+00:03:15.000 --> 00:03:21.000
+tem a parte dos tests também, então como que eu vou fazer aqui a criação dessa exchange?
+
+28
+00:03:21.000 --> 00:03:27.000
+Seria bom que a gente pudesse criar ela de forma automática, a gente consegue fazendo
+
+29
+00:03:27.000 --> 00:03:30.000
+a configuração lá no nosso módulo do ReptiumQ.
+
+30
+00:03:30.000 --> 00:03:36.000
+Então, lá na parte do for root, aqui no useFactory, a gente passa aqui exchanges,
+
+31
+00:03:36.000 --> 00:03:45.000
+então vou passar aqui, name vai ser a dlx.exchange,
+
+32
+00:03:47.000 --> 00:03:51.000
+o tipo dela vai ser topic, e eu vou explicar o porquê.
+
+33
+00:03:52.000 --> 00:04:01.000
+A gente tem aí o tipo direct, topic, fanout, nós temos vários tipos, vou colocar como topic.
+
+34
+00:04:03.000 --> 00:04:10.000
+E aqui vem a opção dessa exchange, vou colocar, apesar que vai ser, acho que ele é durable por padrão,
+
+35
+00:04:10.000 --> 00:04:14.000
+não precisa nem passar, isso aqui já está bom, show de bola.
+
+36
+00:04:14.000 --> 00:04:19.000
+Então, beleza, agora na hora que ele recarregar aqui a aplicação, eu não sei se esse erro vai acabar
+
+37
+00:04:19.000 --> 00:04:23.000
+crashando totalmente, que ele não consegue criar a exchange, mas vamos ver.
+
+38
+00:04:23.000 --> 00:04:28.000
+Olha lá, a nossa exchange aqui, ele conseguiu criar, mas ainda a aplicação deu erro.
+
+39
+00:04:29.000 --> 00:04:30.000
+Show de bola.
+
+40
+00:04:31.000 --> 00:04:39.000
+Agora nós vamos criar a fila, posso passar aqui o kiwis, então nós vamos criar aqui o nome da fila,
+
+41
+00:04:39.000 --> 00:04:46.000
+então quando a aplicação iniciar, ele já vai tentar fazer a sessão.
+
+42
+00:04:46.000 --> 00:04:54.000
+Então eu vou criar a dlx kiwi, passo qual é a exchange que ele vai estar ligado, que é justamente ali de cima,
+
+43
+00:04:54.000 --> 00:05:00.000
+e a routing key vai ser um hashtag.
+
+44
+00:05:00.000 --> 00:05:03.000
+Eu vou explicar o que significa isso daqui a pouquinho.
+
+45
+00:05:05.000 --> 00:05:13.000
+Vamos salvar aqui, ele vai dar um erro ali, o que interessa é se ele criou a dlx ali.
+
+46
+00:05:14.000 --> 00:05:19.000
+Criou a nossa dlx, combined com a exchange certinha.
+
+47
+00:05:21.000 --> 00:05:22.000
+Show de bola.
+
+48
+00:05:23.000 --> 00:05:34.000
+Agora, ele está dando um erro ainda, exatamente por que?
+
+49
+00:05:44.000 --> 00:05:48.000
+Eu tenho que matar a minha fila na verdade.
+
+50
+00:05:49.000 --> 00:06:02.000
+Vamos fazer aqui, pegar essa fila, vou fazer um delete kiwi, aí agora eu salvo a aplicação de volta.
+
+51
+00:06:03.000 --> 00:06:09.000
+Agora não deu mais erro e ele vai ter agora a minha fila.
+
+52
+00:06:09.000 --> 00:06:13.000
+Está vendo tanto de tagzinhas, features que ela está habilitada?
+
+53
+00:06:16.000 --> 00:06:22.000
+Quando eu olho para ela aqui, essa questão da dead letter, ela fica toda aqui como se fosse um cabeçalho.
+
+54
+00:06:22.000 --> 00:06:28.000
+Então eu tenho ali a minha exchange, qual é a minha routing key da dead letter.
+
+55
+00:06:30.000 --> 00:06:37.000
+E aí eu tenho então a minha exchange morta, que está ligada às outras filas aqui por conta dos erros que foram criados.
+
+56
+00:06:37.000 --> 00:06:39.000
+Deixa eu tirar isso aqui para não confundir.
+
+57
+00:06:43.000 --> 00:06:44.000
+Maravilha.
+
+58
+00:06:46.000 --> 00:06:48.000
+Então, vamos ver aqui o comportamento.
+
+59
+00:06:48.000 --> 00:06:51.000
+Eu não tenho nenhuma mensagem no momento na minha fila.
+
+60
+00:06:51.000 --> 00:07:00.000
+Se eu publicar uma mensagem qualquer, ele vai dar lá o erro de validação, aquele unprocessable entity.
+
+61
+00:07:02.000 --> 00:07:05.000
+E ele vai ter que cair na minha dead letter.
+
+62
+00:07:05.000 --> 00:07:07.000
+Olha só, caiu aqui.
+
+63
+00:07:07.000 --> 00:07:18.000
+Então, ao fazer aqui um get, eu tenho a mensagem que foi publicada originalmente.
+
+64
+00:07:18.000 --> 00:07:23.000
+Qual é a fila que ela estava, a razão foi rejeitada.
+
+65
+00:07:23.000 --> 00:07:26.000
+E tenho também a routing key.
+
+66
+00:07:28.000 --> 00:07:31.000
+Agora vai fazer sentido a configuração que a gente fez.
+
+67
+00:07:32.000 --> 00:07:35.000
+Por que eu estou colocando essa routing key aqui?
+
+68
+00:07:35.000 --> 00:07:42.000
+Para exatamente usar a mesma routing key original ao qual a mensagem vai ser publicada.
+
+69
+00:07:42.000 --> 00:07:45.000
+Que aí fica fácil da gente fazer o rastreamento.
+
+70
+00:07:46.000 --> 00:07:52.000
+E essa dead letter, para que ela receba a mensagem da exchange morta.
+
+71
+00:07:52.000 --> 00:07:55.000
+Porque quando a gente está fazendo isso aqui, ela é mandada para a exchange.
+
+72
+00:07:55.000 --> 00:07:58.000
+Ela vai ser mandada com essa routing key.
+
+73
+00:07:58.000 --> 00:08:06.000
+Mas vamos supor que eu queira essa dead letter, ela pode ser usada para zona morta de outras filas também.
+
+74
+00:08:06.000 --> 00:08:13.000
+Então, a gente pode usar essa configuração aqui de routing key, hashtag, desde que a exchange seja topic.
+
+75
+00:08:13.000 --> 00:08:20.000
+E aqui eu estou falando que eu aceito qualquer routing key.
+
+76
+00:08:22.000 --> 00:08:25.000
+Então, isso aqui seria uma zona morta genérica.
+
+77
+00:08:25.000 --> 00:08:32.000
+Mas nada impede que eu crie filas mortas específicas para uma fila.
+
+78
+00:08:32.000 --> 00:08:38.000
+Ah, então poderia ter uma fila morta só para a minha fila em questão?
+
+79
+00:08:38.000 --> 00:08:40.000
+Só para o microvideos admin?
+
+80
+00:08:42.000 --> 00:08:47.000
+Sim, eu poderia ter uma fila morta para ela.
+
+81
+00:08:48.000 --> 00:08:59.000
+Aí eu poderia fazer essa especificação aqui ou no módulo do próprio vídeo.
+
+82
+00:08:59.000 --> 00:09:11.000
+Fazer nesse módulo genérico pode fazer ele ficar conhecendo um pouco dos detalhes de cada fila que tem que ser criada.
+
+83
+00:09:11.000 --> 00:09:13.000
+Mas eu não vejo problema a princípio.
+
+84
+00:09:13.000 --> 00:09:18.000
+Porque aqui se tornaria bem fácil fazer todas essas declarações.
+
+85
+00:09:18.000 --> 00:09:21.000
+Então, eu criaria ali todas as minhas filas mortas.
+
+86
+00:09:21.000 --> 00:09:25.000
+A exchange pode ser uma só.
+
+87
+00:09:25.000 --> 00:09:33.000
+Mas a fila morta para cada fila ali, eu teria auditoria para cada fila, cada erro que está acontecendo.
+
+88
+00:09:33.000 --> 00:09:40.000
+Ou poderia generalizar, que aí eu vejo de forma geral a zona morta e as mensagens que não foram reprocessadas.
+
+89
+00:09:40.000 --> 00:09:42.000
+Existem várias abordagens.
+
+90
+00:09:42.000 --> 00:09:52.000
+Para o nosso caso aqui, não justifica criar várias filas mortas porque eu tenho apenas uma fila para poder ficar fazendo um processamento só.
+
+91
+00:09:52.000 --> 00:09:55.000
+Mas é bom que você já tenha isso em mente.
+
+92
+00:09:55.000 --> 00:10:03.000
+Se você tiver um cenário bem complexo, é bom que você tenha várias filas mortas para poder fazer essa segregação.
+
+93
+00:10:04.000 --> 00:10:14.000
+Mas no caso de generalizar, se não for topic, a gente não consegue ter uma routing key usando esse tipo de notação.
+
+94
+00:10:14.000 --> 00:10:21.000
+Eu posso utilizar aqui até uma expressão regulada para utilizar um wildcard como um asterisco.
+
+95
+00:10:21.000 --> 00:10:29.000
+Ah, eu quero pegar, por exemplo assim, quero fazer um bind aqui, eu quero pegar todo vídeo, asterisco.
+
+96
+00:10:29.000 --> 00:10:38.000
+Aí ele pegaria somente, nessa fila morta, receberia todas as mensagens que teria a routing key vídeo, ponto, qualquer coisa.
+
+97
+00:10:38.000 --> 00:10:42.000
+Se tivesse alguma coisa de categoria, de gênero, a gente não receberia.
+
+98
+00:10:42.000 --> 00:10:46.000
+Então dá para poder fazer esse tipo de situação, mas esse aqui pega tudo.
+
+99
+00:10:46.000 --> 00:10:49.000
+Beleza pessoal, então já temos a nossa configuração.
+
+100
+00:10:49.000 --> 00:10:55.000
+E lembrando como que é publicado lá na fila morta.
+
+101
+00:10:55.000 --> 00:10:57.000
+Exatamente com esse comportamento.
+
+102
+00:10:57.000 --> 00:11:13.000
+Quando ele faz o REJECT, REQUEUE, FALSE, ou seja, um NEC, não REQUEUE, ele vê que tem a configuração da DEAD LETTER e manda para lá.
+
+103
+00:11:13.000 --> 00:11:15.000
+A gente vê essa configuração.
+
+104
+00:11:15.000 --> 00:11:19.000
+Aqui tem como você configurar esses argumentos, eles estão presentes aqui.
+
+105
+00:11:20.000 --> 00:11:24.000
+Pelo menos deveriam estar aqui.
+
+106
+00:11:24.000 --> 00:11:30.000
+DEAD LETTER EXCHANGE, DEAD LETTER REQUEUE, pra não ter que digitar com risco de errar.
+
+107
+00:11:30.000 --> 00:11:33.000
+Você pode clicar aí e fazer a configuração da sua fila manualmente.
+
+108
+00:11:33.000 --> 00:11:36.000
+Foi de bola pessoal, então vamos evoluindo a nossa saga.
+
+109
+00:11:36.000 --> 00:11:38.000
+É isso aí e até a próxima.
+

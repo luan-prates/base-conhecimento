@@ -1,0 +1,254 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.840
+Olá, seja muito bem-vindo a mais uma aula aqui do nosso curso, e na aula de hoje nós
+
+2
+00:00:03.840 --> 00:00:06.680
+iremos trabalhar no repositório de categoria, nós vamos implementar o
+
+3
+00:00:06.680 --> 00:00:11.360
+método DeleteCategory, então vamos até lá. Vou abrir a Solution Explorer, vou
+
+4
+00:00:11.360 --> 00:00:16.600
+navegar até o projeto infra.data.es, vou abrir o repositório que nós já
+
+5
+00:00:16.600 --> 00:00:21.280
+criamos, e aqui está o método que nós vamos implementar, o método DeleteAsync.
+
+6
+00:00:21.280 --> 00:00:26.160
+Nós teremos uma chamada assíncrona ao client, inclusive o Visual Studio nos dá
+
+7
+00:00:26.160 --> 00:00:29.960
+uma sugestão de implementação aqui que eu vou aceitar, é justamente o método
+
+8
+00:00:29.960 --> 00:00:34.760
+que nós queremos, o método DeleteAsync, nós passamos o ID do documento e
+
+9
+00:00:34.760 --> 00:00:38.920
+passamos também o Cancellation Token que nós estamos recebendo, sempre importante
+
+10
+00:00:38.920 --> 00:00:43.480
+nós propagarmos esse Cancellation Token. Nós temos aqui um erro, né, porque é
+
+11
+00:00:43.480 --> 00:00:49.400
+esperado que a gente passe também qual é o índice, né, o client precisa
+
+12
+00:00:49.400 --> 00:00:53.720
+saber qual é o índice de onde ele vai excluir esse documento com esse ID
+
+13
+00:00:53.720 --> 00:00:57.560
+específico, para que ele saiba, nós podemos passar o nosso
+
+14
+00:00:57.560 --> 00:01:02.560
+Category Model aqui dentro como um tipo genérico, e ele vai saber mais uma vez
+
+15
+00:01:02.560 --> 00:01:07.320
+porque nós definimos aqui um mapeamento padrão, sempre que nós estivermos
+
+16
+00:01:07.320 --> 00:01:11.880
+trabalhando com Category Model, nós estamos falando do índice Categories, que
+
+17
+00:01:11.880 --> 00:01:18.000
+nós definimos dentro dessa constante aqui. Beleza, vamos voltar aqui, e bom, nós
+
+18
+00:01:18.000 --> 00:01:22.560
+sabemos que para o caso de um documento não existir, nós queremos que o nosso
+
+19
+00:01:22.560 --> 00:01:25.480
+repositório lance uma exceção do tipo Not Found, que inclusive nós
+
+20
+00:01:25.480 --> 00:01:30.240
+especificamos no nosso teste na aula anterior. O problema é que esse DeleteAsync
+
+21
+00:01:30.240 --> 00:01:34.120
+ele não retorna uma exceção para o caso em que não exista nenhum
+
+22
+00:01:34.120 --> 00:01:38.880
+documento com esse ID. Então, como nós sabemos se o documento foi encontrado ou
+
+23
+00:01:38.880 --> 00:01:41.680
+não? Simples, nós podemos aqui atribuir o
+
+24
+00:01:41.680 --> 00:01:46.600
+resultado a uma variável chamada Response, e aqui nós vamos verificar o
+
+25
+00:01:46.600 --> 00:01:54.920
+seguinte, se o response result é igual a result not found, opa, escolher aqui
+
+26
+00:01:54.920 --> 00:01:58.360
+novamente, not found, nós vamos lançar nossa exceção, nós
+
+27
+00:01:58.360 --> 00:02:05.320
+vamos lançar um Not Found Exception, deixa eu só ajustar aqui, beleza, vamos copiar a
+
+28
+00:02:05.320 --> 00:02:10.440
+mensagem de erro que nós definimos, eu vou até o DeleteCategoryTeste, e a
+
+29
+00:02:10.440 --> 00:02:15.960
+mensagem de erro é exatamente essa daqui ó, eu vou copiar da mesma forma, e eu só
+
+30
+00:02:15.960 --> 00:02:23.240
+vou substituir esse input.id por id. Ótimo, nós precisamos dessa verificação
+
+31
+00:02:23.240 --> 00:02:28.160
+porque mesmo que nós tenhamos definido aqui no nosso Service Registration que
+
+32
+00:02:28.160 --> 00:02:32.960
+todas as vezes que acontecer um problema é para lançar uma exceção, para o caso
+
+33
+00:02:32.960 --> 00:02:37.800
+do Not Found não é lançada uma exceção, então nós precisamos sempre verificar o
+
+34
+00:02:37.800 --> 00:02:41.080
+result not found. Agora nós precisamos de ter uma
+
+35
+00:02:41.080 --> 00:02:44.520
+implementação também desse Not Found Exception, eu creio que o melhor lugar
+
+36
+00:02:44.640 --> 00:02:49.120
+para isso é no domínio né, uma vez que essa exceção ela pode ser capturada lá
+
+37
+00:02:49.120 --> 00:02:56.040
+pela camada de aplicação e esse projeto de infraestrutura ele não tem
+
+38
+00:02:56.040 --> 00:03:00.040
+acesso à camada de aplicação, senão nós poderíamos colocar lá, mas eu acho que faz
+
+39
+00:03:00.040 --> 00:03:06.200
+sentido nós colocarmos esse Not Found Exception dentro do nosso projeto de
+
+40
+00:03:06.200 --> 00:03:10.440
+domínio, então deixa eu definir aqui dentro,
+
+41
+00:03:11.040 --> 00:03:16.440
+Not Found Exception, até porque essa exceção está relacionada a não
+
+42
+00:03:16.440 --> 00:03:21.600
+encontrarmos um item do nosso domínio lá no nosso repositório e o repositório e
+
+43
+00:03:21.600 --> 00:03:26.040
+uma raiz de agregação são todos componentes de dentro do nosso domínio.
+
+44
+00:03:26.040 --> 00:03:30.440
+Vamos colocar essa classe aqui como pública, nós vamos ter aqui essa classe
+
+45
+00:03:30.440 --> 00:03:36.520
+ela estende o comportamento da classe Exception, e aqui nós vamos ter
+
+46
+00:03:36.520 --> 00:03:41.040
+simplesmente um override, nós vamos simplesmente passar uma mensagem
+
+47
+00:03:41.040 --> 00:03:46.200
+customizada para a nossa exceção, eu digo override aqui do
+
+48
+00:03:46.200 --> 00:03:52.200
+construtor tá, então nós vamos remover os usings, beleza, e agora nós podemos
+
+49
+00:03:52.200 --> 00:03:56.960
+importar esse cara aqui dentro. Ótimo, nós podemos também lá no nosso
+
+50
+00:03:56.960 --> 00:04:02.200
+projeto de testes, no delete categoria teste, nós podemos também importar o
+
+51
+00:04:02.200 --> 00:04:07.120
+Not Found Exception, que nós estamos utilizando no nosso Assert, perfeito,
+
+52
+00:04:07.120 --> 00:04:11.960
+lembrando que nós temos que ter o container, o container do Elasticsearch
+
+53
+00:04:11.960 --> 00:04:16.520
+rodando na nossa máquina, perfeito, já está rodando e agora eu consigo fazer o
+
+54
+00:04:16.520 --> 00:04:21.880
+teste, deixa eu só fazer um build aqui, da solução inteira, vamos verificar se
+
+55
+00:04:21.880 --> 00:04:26.040
+nós não temos nenhum problema de compilação, perfeito, todos os projetos
+
+56
+00:04:26.040 --> 00:04:29.640
+compilados, nós já temos aqui um delete categoria que eu já havia testado
+
+57
+00:04:29.960 --> 00:04:36.600
+anteriormente num teste que eu fiz, deixa eu dar um clean, para que a gente não
+
+58
+00:04:36.600 --> 00:04:43.400
+tenha mais esse status de sucesso aqui, beleza, agora sim, agora eu posso executar
+
+59
+00:04:43.400 --> 00:04:47.320
+e vamos verificar se está tudo correto,
+
+60
+00:04:47.320 --> 00:04:52.640
+vamos aguardar aí a finalização da compilação,
+
+61
+00:04:53.640 --> 00:04:58.640
+e beleza, todos os dois testes passaram, o que significa que todo o comportamento
+
+62
+00:04:58.640 --> 00:05:02.640
+do Use Case Delete Category corresponde ao que nós esperamos,
+
+63
+00:05:02.640 --> 00:05:07.640
+espero que você tenha gostado, vejo você na nossa próxima aula.
+

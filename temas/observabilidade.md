@@ -102,7 +102,7 @@ Mais 25 aulas: use a busca.
 - [Inconsistências em times distribuidos](../cursos/fullcycle4/f409-design-de-api-s/m01-fundamentos-e-evolucao-das-arquiteturas/f409-m01-a04-inconsistencias-em-times-distribuidos.md) — Design de API's, 08:21, 5 menções
 - [Helmcli Comandos](../cursos/fullcycle4/f424-helm/m01-helm-na-pratica/f424-m01-a09-helmcli-comandos.md) — Helm, 24:47, 8 menções
 
-## Full Cycle 3.0 — 77 aulas
+## Full Cycle 3.0 — 89 aulas
 
 **Comece por estas:**
 
@@ -146,8 +146,8 @@ Mais 25 aulas: use a busca.
 - [Criando histogram](../cursos/fullcycle3/f309-observabilidade/m03-prometheus/f309-m03-a19-criando-histogram.md) — Observabilidade, 11:36, 10 menções
 - [Disparando alarmes](../cursos/fullcycle3/f309-observabilidade/m03-prometheus/f309-m03-a25-disparando-alarmes.md) — Observabilidade, 10:18, 9 menções
 - [Tipos de métricas](../cursos/fullcycle3/f309-observabilidade/m03-prometheus/f309-m03-a09-tipos-de-metricas.md) — Observabilidade, 07:58, 7 menções
+- [Introducao ao módulo](../cursos/fullcycle3/f336-admin-catalogo-de-video-codeflix-net-back-end/m24-observabilidade/f336-m24-a01-introducao-ao-modulo.md) — Admin catalogo de vídeo - Codeflix - .NET (Back-end), 03:16, 3 menções
 - [Configurando alerta no Grafana](../cursos/fullcycle3/f309-observabilidade/m03-prometheus/f309-m03-a24-configurando-alerta-no-grafana.md) — Observabilidade, 04:39, 4 menções
 - [Trabalhando com dados](../cursos/fullcycle3/f309-observabilidade/m03-prometheus/f309-m03-a08-trabalhando-com-dados.md) — Observabilidade, 06:37, 5 menções
-- [Tipos de Collector](../cursos/fullcycle3/f310-introducao-a-opentelemetry/m01-open-telemetry/f310-m01-a11-tipos-de-collector.md) — Introdução a OpenTelemetry, 05:59, 5 menções
 
-Mais 37 aulas: use a busca.
+Mais 49 aulas: use a busca.

@@ -1,0 +1,418 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.480
+Olá pessoal, sejam muito bem-vindos a mais uma aula aqui do nosso curso, e na aula de
+
+2
+00:00:04.480 --> 00:00:10.200
+hoje nós criaremos as interfaces ou classes abstratas que nós utilizaremos como base
+
+3
+00:00:10.200 --> 00:00:15.760
+para tudo que nós vamos desenvolver relacionado aos Domain Events da nossa aplicação, beleza?
+
+4
+00:00:15.760 --> 00:00:20.080
+Eu trouxe aqui pra vocês novamente o diagrama que eu já apresentei na aula anterior, e
+
+5
+00:00:20.080 --> 00:00:25.120
+o que nós vamos desenvolver hoje é uma classe abstrata Domain Event para representar os
+
+6
+00:00:25.120 --> 00:00:30.720
+nossos eventos, então todos os eventos de domínio que nós criarmos para a nossa aplicação
+
+7
+00:00:30.720 --> 00:00:33.680
+herdarão dessa classe abstrata, beleza?
+
+8
+00:00:33.680 --> 00:00:41.040
+Nós também alteraremos aqui a classe AggregateRoot para termos um método para adicionar os eventos,
+
+9
+00:00:41.040 --> 00:00:45.900
+então sempre que um agregado nosso precisar de adicionar um determinado evento, notificar
+
+10
+00:00:45.900 --> 00:00:51.280
+que algo aconteceu no domínio, vai utilizar esse método para adicionar os eventos, precisamos
+
+11
+00:00:51.280 --> 00:00:55.400
+também de um método para limpar todos os eventos, porque uma vez que nós façamos
+
+12
+00:00:55.400 --> 00:01:01.280
+o commit de uma transação, e nós façamos o envio de todos os eventos, nós já não
+
+13
+00:01:01.280 --> 00:01:06.480
+precisamos mais armazenar esses eventos na nossa raiz de agregação, eles já foram
+
+14
+00:01:06.480 --> 00:01:08.680
+enviados, certo?
+
+15
+00:01:08.680 --> 00:01:14.200
+Nós também iremos criar aqui uma interface para o nosso Event Publisher, também criaremos
+
+16
+00:01:14.200 --> 00:01:19.400
+uma interface para o nosso Event Handler, e nós também criaremos uma interface, porém
+
+17
+00:01:19.400 --> 00:01:24.960
+na camada de aplicação, para o nosso Message Queue, nós chamaremos de Message Producer
+
+18
+00:01:24.960 --> 00:01:27.080
+daqui em diante, tá bom?
+
+19
+00:01:27.080 --> 00:01:28.080
+Então, vamos lá.
+
+20
+00:01:28.080 --> 00:01:33.240
+Vou abrir aqui o Visual Studio, estou aqui com o projeto aberto, e a primeira coisa que
+
+21
+00:01:33.240 --> 00:01:40.240
+nós iremos fazer é aqui no Seed Work, que é a pasta onde nós armazenamos todas as
+
+22
+00:01:40.240 --> 00:01:47.120
+classes, ou interfaces, que servem aí de base de ajuda para os demais componentes do nosso
+
+23
+00:01:47.120 --> 00:01:48.120
+domínio, tá bom?
+
+24
+00:01:48.120 --> 00:01:58.840
+Nós vamos adicionar uma classe com o nome de Domain Event, beleza, classe adicionada,
+
+25
+00:01:58.840 --> 00:02:05.000
+nós vamos deixar essa classe pública, essa classe precisa ser abstrata, então nós não
+
+26
+00:02:05.000 --> 00:02:12.000
+queremos instanciar diretamente uma classe Domain Event, e nós criaremos aqui uma propriedade.
+
+27
+00:02:12.000 --> 00:02:20.280
+Todos os eventos, pessoal, eles têm uma data ou um horário, um time em que eles ocorreram,
+
+28
+00:02:20.280 --> 00:02:26.320
+então é interessante que a gente deixe aqui esse horário, esse time, sempre que for criado
+
+29
+00:02:26.320 --> 00:02:31.320
+um evento, nós já deixemos ele atribuído, então no momento em que nós criarmos uma
+
+30
+00:02:31.320 --> 00:02:36.680
+instância de Domain Event, nós já teremos aqui essa propriedade com seu valor atribuído
+
+31
+00:02:36.680 --> 00:02:38.240
+com o horário atual, beleza?
+
+32
+00:02:38.240 --> 00:02:45.120
+Então vai ser um DateTime, chamaremos de OccurredOn, é seguindo o mesmo padrão que
+
+33
+00:02:45.120 --> 00:02:49.280
+o próprio Von Vernon sugeriu no seu livro, tá bom?
+
+34
+00:02:49.280 --> 00:03:00.600
+Nós também adicionaremos um construtor, DomainEvent, nós deixaremos aqui Protected,
+
+35
+00:03:00.600 --> 00:03:06.200
+somente as nossas classes derivadas que precisam acessar esse construtor, e aqui nós faremos
+
+36
+00:03:06.200 --> 00:03:11.120
+o set do OccurredOn como sendo DateTimeNull, bom?
+
+37
+00:03:11.120 --> 00:03:15.440
+Vou remover aqui os usings que nós não precisamos mais, e pronto, nós já temos uma classe
+
+38
+00:03:15.440 --> 00:03:18.000
+abstrata para o nosso Domain Event.
+
+39
+00:03:18.000 --> 00:03:22.920
+A próxima coisa que nós precisamos fazer é alterar o nosso AggregateRoot, que agora
+
+40
+00:03:22.920 --> 00:03:29.200
+nós precisamos armazenar todos os eventos de domínio aqui na nossa raiz de agregação.
+
+41
+00:03:29.200 --> 00:03:40.720
+Então o que nós faremos é criar uma lista privada, vamos lá, List de DomainEvent, chamaremos
+
+42
+00:03:40.720 --> 00:03:47.120
+aqui de Events, e já vamos criar aqui uma nova lista, mas nós precisamos também expor
+
+43
+00:03:47.120 --> 00:03:51.600
+essa lista, porém de uma forma ReadOnly, só para a leitura, e o nosso EventPublisher
+
+44
+00:03:51.600 --> 00:03:57.080
+precisa obter todos esses eventos para publicar, então essa lista precisa ser pública, beleza?
+
+45
+00:03:57.080 --> 00:04:05.920
+Então public ReadOnly, na verdade não, public iReadOnlyCollection, a forma correta
+
+46
+00:04:05.920 --> 00:04:12.160
+de encapsular listas é essa, chamaremos de Events, beleza?
+
+47
+00:04:12.160 --> 00:04:22.960
+E aqui nós teremos o nosso Events, na verdade vamos criar aqui uma classe, uma instância
+
+48
+00:04:22.960 --> 00:04:35.840
+do ReadOnlyCollection, vamos importar aqui SystemCollectionObjectModel, nós precisamos
+
+49
+00:04:35.840 --> 00:04:42.600
+passar aqui qual é o tipo genérico, então nosso DomainEvent, beleza, e aqui está, nós
+
+50
+00:04:42.600 --> 00:04:48.960
+já temos aqui os nossos eventos sendo acessados de forma pública, por que que eu encapsulei
+
+51
+00:04:48.960 --> 00:04:49.960
+aqui pessoal?
+
+52
+00:04:49.960 --> 00:04:54.880
+Só relembrando aqui alguns conceitos, poderia ter uma interface iReadOnlyCollection e retornar
+
+53
+00:04:54.880 --> 00:05:00.880
+o meu Events, porém se eu fizesse um cast do lado de fora para a lista, aí minha lista
+
+54
+00:05:00.880 --> 00:05:07.640
+já não seria mais ReadOnly, dessa forma aqui eu garanto que classes externas, classes
+
+55
+00:05:07.640 --> 00:05:12.240
+que não façam parte do meu domínio, manipulem essa lista de qualquer forma, mesmo tentando
+
+56
+00:05:12.240 --> 00:05:14.240
+fazer um cast, certo?
+
+57
+00:05:15.040 --> 00:05:19.640
+E agora nós precisamos adicionar métodos aqui, para adicionar eventos e excluir os
+
+58
+00:05:19.640 --> 00:05:28.200
+eventos quando nós os enviarmos, o primeiro método que nós criaremos é o método RaiseEvent,
+
+59
+00:05:28.200 --> 00:05:37.000
+e esse método vai receber, claro, um DomainEvent, com o nome event, vou colocar aqui um arroba
+
+60
+00:05:37.000 --> 00:05:44.480
+para nós não termos problema aqui com Keywords, o que nós precisamos fazer aqui é só ver
+
+61
+00:05:44.480 --> 00:05:53.960
+aqui Events, vou diminuir aqui a solução Explorer e adicionar o evento, beleza.
+
+62
+00:05:53.960 --> 00:06:01.320
+Outra coisa que nós faremos também é um ClearEvents, onde nós simplesmente daremos
+
+63
+00:06:01.320 --> 00:06:09.000
+um EventsClear, beleza pessoal, então a nossa classe AggregateRoot já está pronta,
+
+64
+00:06:09.000 --> 00:06:12.760
+agora nós já conseguimos adicionar eventos na nossa raiz de agregação, porém agora
+
+65
+00:06:12.760 --> 00:06:16.920
+nós precisamos de um EventPublisher, então o que nós vamos fazer é, ainda aqui na nossa
+
+66
+00:06:16.920 --> 00:06:29.960
+SeedWork, nós vamos criar aqui um novo item e chamaremos de IDomainEventPublisher, vamos
+
+67
+00:06:29.960 --> 00:06:37.040
+adicionar, interface criada, vamos tornar essa interface pública, e agora nós precisamos
+
+68
+00:06:37.040 --> 00:06:45.720
+de um método que não vai retornar nada na verdade, que seria Publish, PublishAsync,
+
+69
+00:06:45.720 --> 00:06:52.720
+já que é um método assíncrono, e o que ele vai publicar, ele vai publicar eventos
+
+70
+00:06:52.760 --> 00:07:05.760
+de domínio, então o que nós faremos aqui é termos um TDomainEvent, um tipo genérico,
+
+71
+00:07:06.760 --> 00:07:23.920
+DomainEvent, onde o nosso TDomainEvent é um DomainEvent, na verdade pessoal, pensando
+
+72
+00:07:23.920 --> 00:07:30.560
+aqui um pouco melhor, nós nem precisamos dessa classe genérica, certo, desse TDomainEvent,
+
+73
+00:07:30.560 --> 00:07:38.680
+nós já podemos vir aqui diretamente e passarmos um DomainEvent, fica certinho aqui, não teremos
+
+74
+00:07:38.680 --> 00:07:45.760
+nenhum problema dessa forma, vou remover todos os Usings, pronto, DomainEventPublisher interface
+
+75
+00:07:45.760 --> 00:07:52.200
+criado, agora o que nós precisamos fazer também, é criarmos um EventHandler, lembrando
+
+76
+00:07:52.200 --> 00:07:58.560
+para todos os tipos de domínio, nós teremos um ou mais EventHandlers para esse tipo de
+
+77
+00:07:58.560 --> 00:08:02.040
+domínio, então nós precisamos definir uma interface, e também estará aqui na nossa
+
+78
+00:08:02.040 --> 00:08:11.040
+SeedWork, NewItem e DomainEventHandler, vamos tornar esse DomainEventHandler público, e
+
+79
+00:08:11.040 --> 00:08:20.040
+o que nós precisamos fazer aqui, é criarmos um método assíncrono, portanto o tipo de
+
+80
+00:08:20.040 --> 00:08:30.520
+vetor é Task, onde nós teremos um Handle, e o que nós iremos manipular, um TDomainEvent,
+
+81
+00:08:30.520 --> 00:08:36.640
+porém para um determinado tipo de DomainEvent pessoal, como eu já disse, nós podemos ter
+
+82
+00:08:36.640 --> 00:08:41.720
+vários tipos de EventHandler, porém um EventHandler ele pode manipular somente um tipo de evento,
+
+83
+00:08:42.000 --> 00:08:51.840
+então o que nós colocaremos aqui, nós colocaremos um tipo genérico, TDomainEvent, onde o TDomainEvent
+
+84
+00:08:51.840 --> 00:08:58.720
+vai ser uma instância de DomainEvent, beleza, e nós podemos referenciar esse TDomainEvent
+
+85
+00:08:58.720 --> 00:09:09.280
+aqui, podemos chamar de DomainEvent, e também teremos um CancellationToken, beleza, e a
+
+86
+00:09:09.280 --> 00:09:16.120
+nossa interface agora também do EventHandler já está definida, perfeito, só falta mais
+
+87
+00:09:16.120 --> 00:09:21.200
+um componente que nós precisamos definir, que seria o nosso MessageProducer na camada
+
+88
+00:09:21.200 --> 00:09:28.440
+de Application, então nós vamos ter um EventPublisher que vai publicar os eventos, nós vamos ter
+
+89
+00:09:28.440 --> 00:09:33.520
+EventHandlers para manipular esses eventos, porém no nosso caso, o nosso EventHandler,
+
+90
+00:09:33.520 --> 00:09:42.720
+ele vai fazer o Forward, ele vai encaminhar o evento que ele está manipulando para um
+
+91
+00:09:42.720 --> 00:09:47.200
+broker de mensageiria, então nós precisamos definir uma interface para que o nosso Handler
+
+92
+00:09:47.200 --> 00:09:54.120
+consiga fazer isso, porém agora nós precisamos definir essa interface aqui no nosso Catalog
+
+93
+00:09:54.120 --> 00:10:03.440
+Application na pasta Interfaces, então nós vamos criar aqui uma nova interface, NewItem
+
+94
+00:10:03.440 --> 00:10:12.160
+e MessageProducer, beleza, essa interface também precisa ser pública, e nós teremos
+
+95
+00:10:12.160 --> 00:10:22.080
+aqui um único método, um TaskSendMessageAsync, e essa interface pessoal, ela pode ser genérica,
+
+96
+00:10:22.080 --> 00:10:25.760
+então o nosso broker de mensageiria não está preocupado com qual que é o tipo do
+
+97
+00:10:25.760 --> 00:10:30.000
+evento, ele simplesmente precisa receber os dados, precisa saber a fila para onde precisa
+
+98
+00:10:30.000 --> 00:10:36.960
+enviar, e é isso, e a fila, nós não precisamos informar aqui através dos argumentos desse
+
+99
+00:10:36.960 --> 00:10:42.680
+método, porque nós vamos verificar qual que é a fila de acordo com o tipo do evento,
+
+100
+00:10:42.680 --> 00:10:50.120
+beleza, então nós teremos, na verdade Message, vamos chamar aqui de Message, e é isso, nós
+
+101
+00:10:50.120 --> 00:10:55.680
+já temos todas as interfaces para trabalhar com os Domain Events aqui no nosso domínio,
+
+102
+00:10:55.680 --> 00:11:01.080
+na nossa aplicação, já definidas, e na nossa próxima aula nós começaremos a criar
+
+103
+00:11:01.080 --> 00:11:06.960
+os testes unitários daquilo que nós precisamos desenvolver, lembrando que nós estamos trabalhando
+
+104
+00:11:06.960 --> 00:11:09.840
+com TDD, vejo vocês na próxima aula.
+

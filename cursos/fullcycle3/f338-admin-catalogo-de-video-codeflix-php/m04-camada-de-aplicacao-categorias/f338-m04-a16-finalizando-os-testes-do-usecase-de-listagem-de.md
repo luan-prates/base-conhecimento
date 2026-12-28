@@ -1,0 +1,39 @@
+---
+tipo: aula
+curso: "Full Cycle 3.0"
+disciplina: "Admin catalogo de vídeo - Codeflix - PHP"
+modulo: "Camada de aplicação categorias"
+aula: 16
+titulo: "Finalizando os testes do usecase de listagem de categorias"
+duracao: "10:11"
+status: transcrita
+conteudo_id: 7529
+video_id: "6c245804-e504-4367-af2c-6e70b8695006"
+temas: []
+---
+
+# Finalizando os testes do usecase de listagem de categorias
+
+[Full Cycle 3.0](../../00-full-cycle-3.md) › [Admin catalogo de vídeo - Codeflix - PHP](../f338-admin-catalogo-de-video-codeflix-php.md) › [Camada de aplicação categorias](f338-m04-camada-de-aplicacao-categorias.md)
+
+← [Melhorando os testes de paginação do usecase](../m04-camada-de-aplicacao-categorias/f338-m04-a15-melhorando-os-testes-de-paginacao-do-usecase.md) · [Criar teste de unidade para usecase de atualizar categoria](../m04-camada-de-aplicacao-categorias/f338-m04-a17-criar-teste-de-unidade-para-usecase-de-atualizar.md) →
+
+## Transcrição
+
+**[00:00]** Vamos continuar aqui então o nosso listagem, nosso use case de listagem, especialmente agora melhorar nossos testes, melhorar o teste eu digo fazer o Spy, para verificar se ele realmente está chamando o correto lá do repositor, e tem mais alguns pontos aqui bem importantes que a gente tem que se atentar, eu quero fazer mais um teste também com dados, para a gente ver como que vai comportar, então vamos fazer isso, vamos em nosso teste, opa está na implementação, agora vamos fazer o teste para cobrir o máximo possível, então logo aqui abaixo eu vou fazer um Spy, vamos verificar, vou fazer exatamente isso aqui para verificar que quando chama execute ele realmente está chamando o método correto, vou fazer dentro do próprio método mesmo, então aqui eu não vou passar um mock ao repositor, vou pegar um mock dele aqui, coloco aqui e eu vou criar um Spy, vamos validar, então aqui eu passo isso, chama execute normal, e agora eu vou validar se realmente foi chamado o método paginate, agora eu estou garantindo
+
+**[01:46]** que o execute está chamando o paginate, não por exemplo o update, o create, se chamar qualquer outro método diferente desse, vai dar erro, não é disso, certo, isso, não precisa de response, eu não vou validar nada aqui, ctrl J, salto o teste novo, porque a gente não tem que ir com o paginate, porque quando a gente fez o mock, embora eu fiz dessa forma, eu preciso mesmo implementar o paginate também, exatamente como está aqui, passou, agora a gente está garantindo que o execute realmente está chamando o método paginate, o repositor, e ok, o que mais que eu vou testar aqui agora, eu vou duplicar esse cara daqui, depois eu levo o paginate para lá, que era o mock maior, de forma que eu possa aproveitar ele, porém agora eu não vou testar mais com nenhum item, agora vou testar com itens, vou abrir esse teste que eu tenho chamado agora de list of categories, por exemplo, aqui no normal, porém, nesse mock pagination, veja que aqui, no nosso itens, ele está retornando
+
+**[03:33]** um array vazio, o que eu vou fazer, eu vou colocar na dinâmica, onde eu vou receber esse valor pelo método, onde eu vou criar um parâmetro, vai ser os itens, por default de forma que não quebra o teste de cima, vou fazer um teste que quebra o teste, e agora aqui, basta simplesmente eu passar os dados que eu quero simular que está me retornando, passando o nosso itens, está me retornando um array, e nesse array tem x, y, z, eu posso inclusive, seria bem interessante a gente fazer um teste para verificar se ele realmente está retornando um std class, não um tipo específico da infra, então se meu repositório está retornando um dado errado, ou seja, um tipo diferente, a gente pode explorar um exception aqui na cara dele, vamos criar um std class, então, o que que a gente vai ter no nosso std class?
+
+**[04:42]** vai me retornar um id, vai me retornar um mail, a description, vai me retornar também por exemplo, o x, ative, legal, eu coloquei x, ative, até retornar, beleza, então aqui no nosso std class, ele vai me retornar isso, eu poderia retornar vários registros, eu poderia criar vários std class aqui, com sorte eu toquei, simulando os dados que o nosso repositor vai retornar, lembrando também que o lado dele ainda foi at, aqui que eu botei é deixar dessa forma que está simulando exatamente o retorno, para mostrar uma opção ele tem também, esse aqui, update at, e ele pode, dependendo de implementação, retornar um delete, o nosso registro aqui, beleza, agora está retornando um dado, agora nesse count aqui, ele tem que retornar 1, retorno está ok, restou tudo certo, deixa passar
+
+**[06:26]** assim, depois eu quero mostrar mais alguns pontos que são interessantes, vou dar um ctrl L aqui, botar o teste novo, continua o passo normal, então veja, passou um item ali, retornou 71 para mim, agora o que eu posso até fazer? como eu sei que está retornando um item aqui, eu posso verificar se o tipo de retorno, esse dado que ele me retornou é um tpstd class, se não for, o nosso teste está validando que ele está me retornando um tpstd class, e não um tipo especifico da nossa camada de infra, então faço um disso, certo, instance call, tipo esperado, um tpstd class, e agora vou ver se esse cara aqui, response, items, e vou pegar o primeiro item, já que você vai retornando um item, então posso ser um zero assim, que não vai dar erro, e assim eu estou assegurando que esse cara vai ser um tipo tpstd class, então se minha infra, você lá comigo, vai gostar de ver na cara dela, vamos rodar o teste, perfeito, está ok, a gente agora garantiu pelo teste que vai retornar um dado diretamente como eu quero, e aonde eu quero chegar agora, esses dados aqui, veja, created, updated, deleted, a gente não mapeou isso ou a gente não definiu isso em nossa entidade, porque eu não preciso dessas informações, aqui o que você pode fazer, lá no use case, deixa eu pegar nosso use case, nosso list que até agora é use case, então o que é que você poderia fazer aqui, você poderia, deixe ele para ok, com o ctrl d, mapear esses dados aqui, ou seja, a gente pode fazer um
+
+**[08:09]** array map desse aqui, deixa eu comentar aqui só para mostrar as opções, qual que seria a ideia, porque aí eu teria ele retornando para o meu controller os dados exatamente como eu quero, apenas o que eu quero, independente do que o repositório me retorna, eu vou retornar fazendo o que eu quero, ou seja, eu quero os dados assim e pronto, acabou, aqui eu faço array map, posso fazer aqui dentro mesmo, no array map a gente passa uma função de callback, que vai receber os dados que estão no array, vou chamar aqui de layer, por exemplo, e aqui eu passo o array com os itens, ele vai percorrer o nosso array, os itens aqui, ou seja, os itens do nosso array, no array map vai passar item por item, e aqui agora o que a gente pode fazer, eu poderia fazer isso aqui, retorne, vou retornar apenas, aí é que eu formataria, o id, data, como eu sei que eu vou fazer com essa, id, name, description, mais, is, active, e isso, por exemplo, você me retornou com o it, data, veja que ele vai ignorar, então isso aqui é uma opção, vou deixar isso aqui comentado, essa parte, ctrl, c, e vou utilizar só isso aqui, deixa eu jogar isso para cima, só para você ver
+
+**[09:53]** que tem essas opções, eu escrevi o nome da tab agora aqui, acho que é ctrl, k, j, mas eu vou tirar aqui com ctrl, d mesmo, perfeito, então está ok, você pode rodar os testes de novo, sempre para garantir que não quebrou nada, mas está perfeito, é isso aí e bora para a próxima aula.
+
+---
+
+← [Melhorando os testes de paginação do usecase](../m04-camada-de-aplicacao-categorias/f338-m04-a15-melhorando-os-testes-de-paginacao-do-usecase.md) · [Criar teste de unidade para usecase de atualizar categoria](../m04-camada-de-aplicacao-categorias/f338-m04-a17-criar-teste-de-unidade-para-usecase-de-atualizar.md) →

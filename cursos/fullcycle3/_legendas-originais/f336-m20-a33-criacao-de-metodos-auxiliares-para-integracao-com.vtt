@@ -1,0 +1,186 @@
+WEBVTT
+
+1
+00:00:00.540 --> 00:00:26.490
+Olá, pessoal, sejam muito bem-vindos a mais uma aula aqui do nosso curso. E na aula de hoje nós começaremos a trabalhar com os testes end-to-end do endpoint de upload de mídias. E, pessoal, nós temos aqui um desafio maior para o upload de mídias, porque, em primeiro lugar, nós iremos trabalhar com content-type diferente. Então, para todos os nossos endpoints que nós trabalhamos até agora, nós estávamos considerando as requisições com content-type JSON.
+
+2
+00:00:26.900 --> 00:00:54.400
+Porém agora nós vamos trabalhar com multi-platform data, então nós precisamos enviar as requisições para o teste de uma forma diferente, certo? Nós também agora vamos trabalhar com o Revit MQ. Uma vez que nós temos um evento lá no nosso domínio, não sei se vocês recordam, mas nós temos ali o video uploaded event. Toda vez que o nosso domínio, ele emite esse evento, que acontece quando nós subimos uma mídia nova lá para o nosso GCP, que nós temos uma atualização de mídia no nosso domínio,
+
+3
+00:00:55.400 --> 00:01:23.780
+Esse evento é disparado, então nós temos um handler aqui na nossa camada de aplicação, que inclusive eu vou mostrar para vocês. Aqui no nosso application nós temos a pasta event handlers, onde nós criamos o event handler sendToEncodedEventHandler, que ouve a todos os eventos video uploaded events e envia este evento para um message producer. Esse message producer, por sua vez, envia uma mensagem lá para o RabbitMQ, certo?
+
+4
+00:01:24.250 --> 00:01:52.150
+Então, nós vamos agora trabalhar no endpoint de upload de mídia. Quando nós fizemos o upload da mídia principal, nós iremos cair aqui nesse domênio event handler. E é por isso que nós definimos também, quando nós estávamos trabalhando com essa parte de eventos, lá no nosso projeto end-to-end testes, nós alteramos o nosso Docker Compose para subir também o RabbitMQ. Então, o nosso Docker Compose aqui já está atualizado, nós já temos um RabbitMQ rodando localmente. Porém, antes de nós executarmos os testes,
+
+5
+00:01:52.720 --> 00:02:20.480
+nós precisamos garantir que esse RabbitMQ rodando localmente, ele possui uma Exchange, a Exchange que nós definimos aqui no nosso projeto, que é a Exchange para a qual nós vamos enviar todos os eventos. É preciso que lá no RabbitMQ nós já tenhamos também uma fila, a fila que está ligada a essa Exchange através de um bind. E esse bind, pessoal, ele diz o seguinte, olha, quando chegar um evento aqui nessa Exchange, com essa routing aqui,
+
+6
+00:02:20.870 --> 00:02:49.860
+é preciso que este evento seja direcionado para esta fila. Beleza? Então, o nosso RabbitMQ tem que estar com todas essas configurações no momento em que nós formos rodar o teste para subir uma mídia principal de um vídeo. Beleza? Nós precisamos nos certificar de que o RabbitMQ está corretamente configurado. Após nós chamarmos o nosso use case, nós precisamos verificar se, de fato, a nossa aplicação enviou um evento
+
+7
+00:02:50.220 --> 00:03:19.260
+lá para o RabbitMQ. Então, nós vamos fazer o seguinte. Nós vamos ler a fila que nós configuramos no RabbitMQ para verificar se existe um evento lá e este evento deve ser correspondente à mídia que nós acabamos de subir no teste. Então, nós vamos fazer toda essa verificação. Por isso que os testes end-to-end são importantes e eles englobam aí todos os componentes possíveis da nossa aplicação, tudo aquilo que nós conseguimos testar localmente, certo?
+
+8
+00:03:19.710 --> 00:03:46.830
+E após isso, nós precisamos, por fim, excluir os recursos que nós criamos lá no RabbitMQ. Então, nós não podemos mais manter a mesma fila, a mesma exchange e o mesmo bind ali, porque se nós pararmos aqui o nosso teste e tentarmos rodar novamente o mesmo teste, nós vamos tentar definir uma nova exchange, uma nova fila e um novo bind que, na verdade, já existem, que já foram definidos. Então, é importante que, após os nossos testes serem executados,
+
+9
+00:03:47.510 --> 00:04:12.140
+a gente exclua todos esses recursos criados lá no RabbitMQ. Os nossos testes, como sempre, eles devem ser stateless. Eles não devem possuir estado. Eles devem começar e finalizar como terminaram. Devem, na verdade, começar e finalizar como começaram. Então, sem nenhuma alteração aqui na infraestrutura que nós estamos utilizando. Beleza? Bastante desafiador. Porém, eu gostaria de, nessa aula, pessoal,
+
+10
+00:04:13.040 --> 00:04:43.030
+começar a trabalhar com vocês com alguns métodos que vão nos ajudar a executar os testes. Então, eu vou trabalhar ali na nossa fixture, criando métodos para justamente configurar o nosso ReptMQ, depois excluir todos os recursos e ler uma mensagem de uma fila no ReptMQ. Então, nós teremos esses três métodos na nossa fixture, certo? E nós precisamos trabalhar ali também no nosso Custom Web Application Factory para nós obtermos uma instância do nosso channel, do módulo.
+
+11
+00:04:43.700 --> 00:05:10.950
+através desse channel ou model que nós conseguimos nos comunicar com o ReptMQ. Beleza? Então vamos lá. Um passo por vez. Vamos abrir a nossa solução Explorer, vamos até o nosso teste, o nosso projeto end-to-end test. Primeiro, eu vou abrir aqui o Custom Web Application Factory. Eu vou definir uma nova variável, na verdade não uma variável, uma propriedade pública aqui. E essa propriedade, pessoal, ela será um MyModel.
+
+12
+00:05:12.670 --> 00:05:42.370
+do ReptMQClient. Nós vamos utilizar esse cara justamente para configurar o ReptMQ. Vou chamar aqui essa propriedade de ReptMQChannel. Eu prefiro Channel do que Model, mas aqui nós temos que a lib do ReptMQ deu o nome do Channel como Model. Então eles chamaram Channel de Model. Em todas as outras linguagens o nome é Channel. E pra mim faz mais sentido. Mas beleza. Essa propriedade é ReadOnly.
+
+13
+00:05:42.910 --> 00:06:11.350
+Por isso nós vamos definir um private set. Na verdade, read-only somente para quem está fora dessa classe. E nós vamos precisar atribuir um valor a esse channel dentro do nosso ConfigureWebHost. Outra coisa também que eu vou precisar definir aqui é um RabbitMqConfiguration. Por quê, pessoal? Porque nesse configuration aqui nós teremos acesso a Exchange. Essa daqui é a Exchange que nós estamos utilizando na aplicação
+
+14
+00:06:11.720 --> 00:06:40.360
+para enviar todos os eventos, certo? E nós precisamos do nome dessa Exchange. Então, nós teremos esse cara aqui dentro. Chamarei de ReptMQConfiguration. E tem um Get e um PrivateSet. Perfeito. E agora nós precisamos atribuir valores a essas propriedades. Nós podemos fazer isso através do ConfigureServices. Então, nós vamos aqui abaixo da linha aqui, quando nós criamos um escopo, a linha 37. Nós iremos atribuir ao nosso Channel.
+
+15
+00:06:42.770 --> 00:07:12.570
+O seguinte valor. Vamos acessar o escopo. Vamos acessar o ServiceProvider. E vamos obter uma instância do nosso serviço. Serviço, este é do tipo iModel. Na verdade, não iModel, né pessoal? Nós precisamos acessar, na verdade, o nosso ChannelManager. Não sei se vocês se lembram, mas nós criamos uma classe que é um Singleton. Opa, não é esse ChannelManager aqui. Vamos procurar o ChannelManager certo.
+
+16
+00:07:18.310 --> 00:07:48.160
+Channel, vamos olhar aqui no nosso projeto de Messaging, Channel Manager, sim, está aqui no FC CodeFlix Catalog Infra Messaging Configuration, então nós vamos definir ele aqui. Closing. Beleza, agora nós vamos ver se nós conseguimos acessar o Channel Manager. Perfeito, agora sim.
+
+17
+00:07:49.510 --> 00:08:19.180
+E a partir desse Channel Manager, nós conseguimos chamar o nosso Channel. Por que nós temos isso? Pessoal, só relembrando, eu já expliquei quando nós estávamos trabalhando com o Domain Events. Mas nós temos esse cara aqui pelo seguinte. O nosso Channel, idealmente, ele seria Singleton. Então, durante todo o Lifecycle da nossa aplicação, nós teríamos um único Channel para produzir mensagens. Porém, pode acontecer de esse Channel ser fechado por alguma exceção que aconteceu durante a produção de mensagens, certo?
+
+18
+00:08:19.510 --> 00:08:46.110
+E aí, nesse caso, nós precisamos de um novo channel. Então, é por isso que nós temos esse channel manager para fazer essa validação, esse gerenciamento. Quando o channel estiver fechado, ele gera um novo channel para a gente. Então, perfeito, nós já temos aqui uma instância de channel. E agora nós precisamos do nosso ReptMQ Configuration. Então, nós vamos também acessar o nosso scope, acessar o Service Provider. Vamos chamar o GetService.
+
+19
+00:08:48.880 --> 00:09:18.680
+E aqui para nós obtermos o nosso Configuration, nós precisamos do IOptions. E sim, o IOptions de RaptMQ Configuration. E aqui nós podemos pegar o Value do Options e atribuir a RaptMQ Configuration. Perfeito pessoal, agora nós temos acesso ao Channel e ao Configuration. Então nós vamos voltar, na verdade nós vamos acessar agora o nosso vídeo Base Fixture, onde nós criaremos o nosso primeiro
+
+20
+00:09:19.570 --> 00:09:47.790
+método aqui que vai nos auxiliar bastante. Esse método será void, não retorna nada. E nós chamaremos ele de setupReptMq. E nós faremos o seguinte, vamos declarar uma variável channel aqui. Nós vamos atribuir a ela webApfectureReptMqChannel, certo? Nós vamos também definir uma variável chamada exchange.
+
+21
+00:09:50.450 --> 00:10:17.540
+nós vamos obter a partir do nosso Configuration, chamando a propriedade Exchange. E agora, com o Channel em mãos, nós iremos dar um Exchange Declare, ou seja, criar um Exchange com o nome Exchange, o tipo Direct. Então, na aula também que nós estávamos falando sobre o RabbitMQ lá no módulo de Domain Events,
+
+22
+00:10:18.370 --> 00:10:47.590
+Eu expliquei pra vocês sobre uma Direct Exchange. Nós criamos ali no RIPTMQ Management. E é por isso que nós vamos especificar este tipo aqui. Nossa Exchange Declare. Vai ser durável. Não vai ser autodeletável, porque nós vamos excluir após a execução do teste. E nós não temos nenhum parâmetro adicional. Perfeito. Agora nós vamos declarar também uma fila. Na verdade, Q declare. O nome dessa fila, pessoal,
+
+23
+00:10:47.880 --> 00:11:12.280
+Eu vou declarar uma constante aqui. Será privada, nós não precisamos expor o valor dessa constante. E será... const string videoCreatedView. Esse será o nome da nossa constante. E o valor será videoCreatedView.
+
+24
+00:11:13.830 --> 00:11:43.330
+Esse é o nome da fila que nós criamos ali no RabbitMQ também, na aula sobre Domain Events. Esse foi o nome que nós definimos para a nossa fila. Nós já vamos também criar uma outra constante aqui, que será a Routing Key. Routing. E a Routing Key, inclusive, nós conseguimos olhar aqui no nosso projeto Messaging, em Events Mapping, nós temos aqui a nossa
+
+25
+00:11:43.800 --> 00:12:09.570
+Pauting aqui que é Video Created. Pessoal, por que que nós não temos em nenhum lugar do nosso projeto Video Created Kiwi? Nós não temos em nenhum lugar do projeto essa definição aqui. Porque o nosso projeto, no momento de produzir uma mensagem, não precisa conhecer o nome dessa fila. Nós sempre produzimos mensagem para exchanges. Então, sempre são enviados os eventos para uma exchange.
+
+26
+00:12:09.860 --> 00:12:36.760
+E lá no apt-mq nós vamos ter um bind que liga um evento a uma fila através de uma routing key. E é por isso que nós não vemos esse videoCreatedQueue no projeto. Certo? Desculpa. Vamos lá. Agora nós precisamos declarar a nossa fila aqui. Nós vamos passar aqui como primeiro parâmetro o nome da fila, videoCreatedQueue. E será durável também.
+
+27
+00:12:39.680 --> 00:13:03.990
+não será exclusiva, não terá autodelete. Na verdade aqui nós colocamos true, mas nós podemos colocar na verdade false. Não terá o autodelete. E aqui nós vamos definir os argumentos opcionais como nulo. Só às vezes minha voz não tá muito legal porque eu estou um pouco rouco, mas vamos lá, vamos compartilhar aqui o conhecimento.
+
+28
+00:13:04.850 --> 00:13:32.850
+Depois da declaração da fila, nós precisamos declarar um bind também. Então nós vamos chamar aqui que o bind. Hoje nós precisamos passar primeiro o nome da fila. VideoCreatedQueue. Opa. Colocar o nome certo aqui. O segundo argumento é exchange. O terceiro argumento é routingKey, que nós definimos como uma constante. E que os parâmetros opcionais nós vamos deixar como nulo.
+
+29
+00:13:33.320 --> 00:14:02.600
+É isso pessoal, o nosso WrappedMQ precisa disso pra nossa aplicação funcionar. Porém após executar os testes nós precisamos excluir todos esses recursos. Então nós vamos criar aqui um outro método chamado TeardownWrappedMQ. Bastante similar, nós vamos ter o Channel e a Exchange aqui também. E primeiro nós vamos excluir
+
+30
+00:14:02.890 --> 00:14:32.350
+a nossa bind então nós criamos nessa ordem para excluir é na ordem inversa então nós vamos lá channel.queueUnbind bind nós vamos definir aqui video created queue exchange exchange e a routing key com parâmetro opcional nulo nós vamos agora excluir a nossa fila
+
+31
+00:14:33.210 --> 00:15:00.770
+Delete. Video created queue. Nós vamos deixar aqui como false. E ifempt como false. Nós vamos excluir de qualquer forma. Channel. E agora nós vamos também excluir a nossa Exchange. Então Exchange. Delete. Passando, claro, a Exchange. Como segundo parâmetro, if unused.
+
+32
+00:15:01.060 --> 00:15:31.040
+nós vamos passar como false porque nós queremos excluir de qualquer maneira. Perfeito. Nós já temos dois métodos aqui que vão nos ajudar bastante. Antes de chamar o nosso useCase e após chamar o useCase. Porém, nós precisamos também ler, obter uma mensagem da nossa fila, da fila que nós criamos, porque após nós chamarmos o nosso endpoint, nós queremos verificar se há uma mensagem lá na nossa fila que nós acabamos de criar. Então, nós teremos aqui um método que vai retornar um vídeo.
+
+33
+00:15:33.150 --> 00:16:00.940
+UploadEvent, porque o nosso evento ele foi criado a partir de uma instância de VideoUploadedEvent, então na hora de nós lermos da fila nós podemos utilizar o mesmo tipo, a mesma classe. Nós vamos ler como bytes, como array de bytes, e nós vamos fazer um deserialize para o VideoUploadedEvent, beleza? E aqui nós vamos colocar um unassigned int.
+
+34
+00:16:01.990 --> 00:16:28.280
+Então, nós estamos retornando uma tupla com o evento em si, os dados do evento. E esse segundo parâmetro aqui, pessoal, é a quantidade de mensagens que sobrou na fila. Então, quando nós estivermos testando, nós queremos saber que nós lemos o único evento na fila. Então, esse segundo parâmetro aqui, esse valor que nós estamos recebendo na nossa tupla como um Unassigned Int será zero, beleza?
+
+35
+00:16:29.950 --> 00:16:59.110
+Na verdade, vamos verificar aqui. Isso. UnsignedInt. É um inteiro sem sinal, inteiro positivo. ReadMessageFromReptMq. Esse será o nome do nosso método. E nós vamos chamar aqui o nosso WebApplicationFactory. Chamar o nosso Channel. E aqui, pessoal, nós conseguimos acessar o método BasicGet.
+
+36
+00:16:59.940 --> 00:17:29.570
+que vai ler uma mensagem da nossa fila, fila esta que é a VideoCreatedQueue. E AutoEq aqui nós podemos colocar True, para dizer, olha, recebemos aqui a mensagem. Beleza. E aqui nós vamos atribuir o retorno a uma variável chamada ConsumeResult. Certo, pessoal? Bom, esse BasicCat aqui, nós não vamos utilizar em produção, tá? Nós não vamos utilizar para quando nós queremos consumir
+
+37
+00:17:30.200 --> 00:17:59.050
+eventos de uma fila por um longo tempo, uma aplicação que está ali só para consumir eventos. Não, nós temos uma forma correta de fazer isso. Esse basic cat aqui é para cenários muito específicos, como esse, que nós queremos ler somente uma mensagem, tá? Mas não é assim que nós vamos fazer quando nós estivermos criando um consumidor para o RabbitMQ. Nós veremos isso mais pra frente aqui no curso. Beleza, agora nós vamos criar uma outra variável chamada rawMessage, onde nós iremos pegar
+
+38
+00:17:59.640 --> 00:18:29.430
+o body do nosso consuming result e transformar num array de bytes. Então esse raw message aqui, ele é um byte array, certo? A nossa mensagem sempre vem como binária, né? Nós sempre lemos o body como uma informação binária. E agora nós precisamos transformar esse carinha aqui numa string, pra que então nós consigamos fazer a desserialização dessa mensagem. Então nós vamos lá.
+
+39
+00:18:29.700 --> 00:18:54.450
+String message. Vamos chamar o nosso encoding. Encoding utf-8 getString. A forma de nós transformarmos array de bytes em string. E agora nós vamos criar aqui uma variável event, chamando JSON serializer.
+
+40
+00:18:57.760 --> 00:19:26.500
+Vamos pegar aqui do NewtonSoft. Vamos conferir se é esse mesmo que nós estamos utilizando. Não, vamos utilizar o JSON Serializer. Não do NewtonSoft. Eu vou remover aqui o NewtonSoft. E vamos utilizar a partir do SystemText.json, certo? Vamos desserializar para VideoUploadedEvent.
+
+41
+00:19:27.160 --> 00:19:56.670
+passando o nosso String Message. Porém, nós precisamos aqui passar algumas informações adicionais no momento de desserializar. Porque nós enviamos, pessoal, para o RabbitMQ os campos da nossa mensagem, como o Resource ID e o Path, nós enviamos ele em SnackCase. Porém, o nosso VideoUploadedEvent, ele não está em SnackCase.
+
+42
+00:19:57.280 --> 00:20:25.970
+Ele está como Pascal Case. Então, nós vamos precisar definir aqui uma policy. Vamos gerar aqui um JSON Options. JSON Options. New JSON Serializer Options. Certo? E aqui nós vamos definir o Property Name Policy. E essa policy será uma policy que nós já criamos, que é a JSON Snake Case Policy.
+
+43
+00:20:27.230 --> 00:20:55.310
+Beleza, pessoal? Agora nós já temos aqui essa policy, inclusive aqui está, nós definimos ela lá no nosso infra-message JSON policies, certo? E por isso, inclusive, que nós utilizamos o JSON serializer do system.txt.json, porque essa policy foi criada especificamente pra essa namespace, né? Pra essa lib. Nós vamos aqui passar o JSON options no deserialize.
+
+44
+00:20:55.950 --> 00:21:25.700
+Perfeito, agora nós já temos o nosso evento do tipo VideoUploadedEvent. Nós já conseguimos, então, retornar uma dupla com este evento. E aqui nós vamos chamar o ConsumingResult.MessageCount. Então nós vamos olhar o que esse MessageCount aqui significa. Retorna o número de mensagens pendentes na fila, excluindo a mensagem que está sendo entregue. E é justamente isso que nós queremos, pessoal.
+
+45
+00:21:26.190 --> 00:21:51.570
+Perfeito, vamos verificar aqui qual que é o problema. Reference types, vamos colocar aqui. O video uploaded event, ele é nullable, porque nós podemos ter um erro na desserialização ou alguma mensagem que não possui os dados que nós estávamos esperando, então nós vamos colocar aqui como nullable. E é isso, pessoal. Agora a nossa fixture já está preparada
+
+46
+00:21:52.370 --> 00:22:14.760
+para ser utilizada nos nossos testes end-to-end. Agora nós vamos conseguir configurar o nosso RabbitMQ, excluir os recursos que nós configuramos lá no RabbitMQ e ler uma mensagem da nossa fila VideoCreatedQueue. Nós vamos trabalhar os testes end-to-end agora utilizando esses métodos nas próximas aulas. Espero que até aqui vocês tenham gostado e vejo vocês lá.
+

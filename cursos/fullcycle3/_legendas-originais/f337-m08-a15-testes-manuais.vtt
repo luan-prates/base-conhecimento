@@ -1,0 +1,430 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.200
+Olá, seja muito bem-vindo a mais uma aula aqui do nosso curso, e na aula de hoje eu
+
+2
+00:00:04.200 --> 00:00:08.000
+gostaria de executar um teste manual para nós verificarmos a nossa
+
+3
+00:00:08.000 --> 00:00:11.840
+aplicação funcionando desde o momento em que nós alteramos o registro no
+
+4
+00:00:11.840 --> 00:00:15.920
+banco de dados, até o momento em que a aplicação captura esse evento e
+
+5
+00:00:15.920 --> 00:00:20.960
+processa a mensagem, tá? Então nós vamos adicionar um breakpoint aqui na linha 48,
+
+6
+00:00:20.960 --> 00:00:25.160
+que é a linha em que nós fazemos um consumer.consume, ou seja, nós
+
+7
+00:00:25.160 --> 00:00:30.160
+começamos a, de fato, consumir a mensagem, as mensagens daquele tópico, e eu fiz
+
+8
+00:00:30.160 --> 00:00:34.800
+uma alteraçãozinha aqui, tá? Provavelmente você tem aí timespan, from
+
+9
+00:00:34.800 --> 00:00:39.760
+seconds e milliseconds aqui, ao invés de total milliseconds. E por que eu precisei
+
+10
+00:00:39.760 --> 00:00:43.720
+alterar? Porque esse total milliseconds aqui, de fato, é a quantidade de
+
+11
+00:00:43.720 --> 00:00:48.280
+milissegundos que transcorreram em todo esse intervalo de tempo que nós estamos
+
+12
+00:00:48.280 --> 00:00:53.280
+representando aqui, certo? Se nós deixarmos como milliseconds, ele vai pegar
+
+13
+00:00:53.280 --> 00:00:57.920
+simplesmente o componente, a parte de milissegundos ali, de toda essa
+
+14
+00:00:57.920 --> 00:01:02.040
+representação de tempo. Ou seja, imagina que a gente está
+
+15
+00:01:02.040 --> 00:01:09.160
+tentando representar um intervalo de 5 minutos, 4 segundos e 10 milissegundos.
+
+16
+00:01:09.160 --> 00:01:13.200
+Se nós utilizarmos simplesmente milliseconds, nós vamos pegar o 4
+
+17
+00:01:13.200 --> 00:01:19.240
+somente, tá? Então aqui na nossa aplicação, no nosso exemplo, nós tínhamos que esse
+
+18
+00:01:19.240 --> 00:01:23.000
+milliseconds, ele estava retornando 0, porque nós temos uma representação de
+
+19
+00:01:23.000 --> 00:01:28.640
+30 segundos e 0 milissegundos, então ele pegava simplesmente o 0. Então, nós
+
+20
+00:01:28.640 --> 00:01:32.560
+alteramos aqui, agora estamos utilizando o total milliseconds, que retorna um double,
+
+21
+00:01:32.560 --> 00:01:38.200
+e é por isso que nós fazemos um cast pra int, tá? Funcionava, nós vimos que os
+
+22
+00:01:38.200 --> 00:01:42.560
+nossos testes estavam funcionando, mas se nós colocássemos um breakpoint, nós
+
+23
+00:01:42.560 --> 00:01:46.880
+veríamos que esse consume, ele sai imediatamente. Caso houvesse mensagem, ele
+
+24
+00:01:46.880 --> 00:01:50.920
+retornava a mensagem, caso não houvesse mensagem, ele já retornava o consume
+
+25
+00:01:50.920 --> 00:01:56.560
+result sem a mensagem, imediatamente, certo? Então, agora ajustado, garanta que seu
+
+26
+00:01:56.560 --> 00:02:00.320
+ambiente sandbox esteja de pé, então todos os containers que nós
+
+27
+00:02:00.320 --> 00:02:04.200
+precisamos para a execução dos testes, precisam estar de pé.
+
+28
+00:02:04.200 --> 00:02:10.800
+Esses containers são ZooKeeper, Kafka, Kafka Connect, o Elasticsearch e o banco de
+
+29
+00:02:10.800 --> 00:02:15.040
+dados lá do Admin do catálogo de vídeos, tá? Garanta também que o Kafka Connect
+
+30
+00:02:15.040 --> 00:02:20.040
+subiu corretamente e já está conectado ao Kafka e ao banco de dados.
+
+31
+00:02:20.040 --> 00:02:24.360
+Então, beleza, eu vou colocar aqui a aplicação para rodar, eu vou adicionar um
+
+32
+00:02:24.360 --> 00:02:27.960
+outro breakpoint, tá? Na linha seguinte, aqui na linha do consume result, que é o
+
+33
+00:02:27.960 --> 00:02:32.640
+momento em que o consume, ou o consumidor, na verdade, nos entrega uma mensagem, ou
+
+34
+00:02:32.640 --> 00:02:37.680
+então, o momento em que dá o timeout. Eu já estou também com o DataGrip aberto
+
+35
+00:02:37.680 --> 00:02:41.640
+aqui, onde nós vamos poder criar um registro na tabela de categorias,
+
+36
+00:02:41.640 --> 00:02:45.600
+nós vamos poder enxergar este evento chegando na nossa aplicação.
+
+37
+00:02:45.600 --> 00:02:50.800
+Ótimo, nós já chegamos aqui no consumer.consume, eu vou dar um F10,
+
+38
+00:02:50.800 --> 00:02:56.880
+nós temos uma mensagem aqui, provavelmente é uma mensagem que já
+
+39
+00:02:56.880 --> 00:03:00.920
+estava no Kafka e que a minha aplicação acabou não consumindo enquanto eu estava
+
+40
+00:03:00.920 --> 00:03:05.600
+fazendo os testes, tá? O que eu vou fazer aqui é simplesmente dar um StoreOffset
+
+41
+00:03:05.600 --> 00:03:09.280
+nessa mensagem, para que a gente comece de novo.
+
+42
+00:03:09.280 --> 00:03:13.840
+Beleza, agora nós já não temos mais nenhuma mensagem aqui, eu vou adicionar um
+
+43
+00:03:13.840 --> 00:03:20.280
+registro com o nome de horror aqui, vou deixar a description como teste,
+
+44
+00:03:20.280 --> 00:03:25.120
+exactive eu vou deixar aqui como 1, eu acho que ele vai aceitar que eu colocar 1,
+
+45
+00:03:25.120 --> 00:03:32.400
+e o createdAt nós vamos colocar aqui, deixa eu pegar o seletor de data,
+
+46
+00:03:32.400 --> 00:03:37.640
+beleza, a hora e a data atuais, tá? E vou subir essas alterações. Nós temos um
+
+47
+00:03:37.640 --> 00:03:43.040
+erro, o ID não pode ser nulo, ah sim, o ID não pode ser nulo porque
+
+48
+00:03:43.040 --> 00:03:47.920
+ele não é gerado automaticamente, então vamos pegar aqui um ID qualquer,
+
+49
+00:03:47.920 --> 00:03:54.040
+deixa eu abrir aqui o meu navegador, vou pegar um GuideGenerator qualquer,
+
+50
+00:03:54.040 --> 00:04:01.640
+beleza, acessar aqui o primeiro link, gerar um Guide, copiar para o nosso
+
+51
+00:04:01.640 --> 00:04:04.960
+área de transferência, e aqui nós já podemos ver, olha, que nós já temos um
+
+52
+00:04:04.960 --> 00:04:09.920
+ConsumeResult com valor de NULL, porque venceu o timeout e nós não temos nenhuma
+
+53
+00:04:09.920 --> 00:04:15.760
+mensagem, tá? Então vamos passar aqui, eu vou dar um F5, nós estamos parados aqui
+
+54
+00:04:15.760 --> 00:04:20.720
+no Consume de novo, e beleza, agora nós vamos voltar ao banco de dados, vamos
+
+55
+00:04:20.720 --> 00:04:25.000
+colocar esse ID aqui que eu gerei automaticamente lá pelo nosso
+
+56
+00:04:25.000 --> 00:04:30.280
+gerador de Guides, e eu subi o registro, e agora nós já temos aqui um
+
+57
+00:04:30.320 --> 00:04:36.200
+ConsumeResult com uma mensagem, tá? Nós temos o ID que foi gerado, então é um ID que
+
+58
+00:04:36.200 --> 00:04:41.880
+começa com um 9A, que é exatamente o nosso ID, nós vamos aqui passar para um
+
+59
+00:04:41.880 --> 00:04:45.240
+HandleMessage, nós criamos o escopo, obtemos um
+
+60
+00:04:45.240 --> 00:04:49.640
+Mediator, desarializamos a mensagem, podemos ver aqui que a desarialização
+
+61
+00:04:49.640 --> 00:04:53.520
+aconteceu com sucesso, nós temos simplesmente o After, o Before ele está
+
+62
+00:04:53.520 --> 00:04:59.200
+como NULL, e a operação é de Create. Então nós chamamos aqui o método
+
+63
+00:04:59.200 --> 00:05:03.200
+ToSaveCategoryInput para criar o nosso Input, e mandamos esse Input lá para o
+
+64
+00:05:03.200 --> 00:05:07.880
+Mediator, que chamamos UseCase, e beleza, temos aqui o nosso primeiro evento
+
+65
+00:05:07.880 --> 00:05:12.120
+sendo processado com sucesso, tá? Então vamos voltar aqui para o nosso Consume,
+
+66
+00:05:12.120 --> 00:05:16.640
+e eu vou dar aqui um Consume, está parado novamente, nós podemos agora testar, por
+
+67
+00:05:16.640 --> 00:05:21.480
+exemplo, a alteração do registro, né? Então eu vou colocar aqui a descrição
+
+68
+00:05:21.480 --> 00:05:28.520
+como teste 2, eu vou subir este cara, e nós já temos aqui agora o nosso
+
+69
+00:05:28.520 --> 00:05:33.600
+ConsumeResult com essa mensagem também. Vamos até o nosso HandleMessage, e
+
+70
+00:05:33.600 --> 00:05:38.240
+agora nós temos aqui novamente o SaveCategory sendo chamado, tá? Que é o
+
+71
+00:05:38.240 --> 00:05:42.320
+que nós queremos mesmo, tanto evento de criação, quanto de atualização e de
+
+72
+00:05:42.320 --> 00:05:46.760
+leitura vão para o UseCase do SaveCategory, e agora nós temos tanto
+
+73
+00:05:46.760 --> 00:05:52.840
+After como o Before preenchidos, tá? O Before somente com teste, e o After como
+
+74
+00:05:52.840 --> 00:05:59.440
+teste 2. Vamos executar, e beleza, também funcionando corretamente, tá? Vou dar
+
+75
+00:05:59.440 --> 00:06:04.160
+novamente o F5, vamos esperar uma nova mensagem, e agora a mensagem que nós vamos
+
+76
+00:06:04.160 --> 00:06:09.080
+receber é uma mensagem de exclusão, então vou dar um DeleteRow aqui, vou subir a
+
+77
+00:06:09.080 --> 00:06:13.480
+alteração, e nós já temos o ConsumeResult também com este evento.
+
+78
+00:06:13.480 --> 00:06:19.120
+Então vamos lá no HandleMessage, vamos desserializar a mensagem, na mensagem aqui
+
+79
+00:06:19.120 --> 00:06:25.600
+nós temos o After como Null, o Before com os dados da nossa mensagem, e a
+
+80
+00:06:25.600 --> 00:06:31.760
+operação agora é de Delete. Perfeito, e agora nós chamamos o UseCase de Delete.
+
+81
+00:06:31.760 --> 00:06:36.960
+E ótimo, nós já testamos aqui todas as condições, tá? Então vou dar um F5 aqui
+
+82
+00:06:36.960 --> 00:06:44.640
+novamente, porém agora eu vou mover aqui o cursor da nossa, da execução, né? Do
+
+83
+00:06:44.640 --> 00:06:50.760
+nosso Debug para o Consumer Close, para dar um Close e para encerrar o nosso
+
+84
+00:06:50.760 --> 00:06:56.200
+Debug, tá? Vou interromper aqui, e beleza, nós já temos o nosso consumidor
+
+85
+00:06:56.200 --> 00:07:01.280
+funcionando corretamente, tá? E bom, a ideia deste módulo era essa, nós temos
+
+86
+00:07:01.280 --> 00:07:05.800
+algumas pendências, como você já pode ter percebido, tá? Caso haja alguma exceção no
+
+87
+00:07:05.800 --> 00:07:09.520
+processamento da mensagem, o nosso consumidor vai morrer, tá? Nós não temos
+
+88
+00:07:09.520 --> 00:07:14.920
+aqui nenhuma, nós não estamos fazendo o Handle das exceções, tá? Nós simplesmente
+
+89
+00:07:14.920 --> 00:07:19.840
+fazemos o Handle do Not Found Exception, onde nós simplesmente logamos o erro e
+
+90
+00:07:19.840 --> 00:07:23.920
+continuamos, tá? Mas caso haja algum erro de conexão com o Elasticsearch, por
+
+91
+00:07:23.920 --> 00:07:28.080
+exemplo, nós teremos um problema, nós vamos parar de consumir as mensagens,
+
+92
+00:07:28.080 --> 00:07:33.360
+porque o nosso consumidor vai morrer. Não se preocupe, nós vamos tratar isso, porém
+
+93
+00:07:33.360 --> 00:07:37.160
+para nós não termos um módulo muito grande, falando sempre da mesma coisa, nós
+
+94
+00:07:37.160 --> 00:07:41.880
+vamos voltar um pouquinho para a parte de gêneros, tá? Nós vamos começar a
+
+95
+00:07:41.880 --> 00:07:45.640
+trabalhar com a parte de gêneros, criando Use Cases, Inputs e assim por
+
+96
+00:07:45.640 --> 00:07:51.040
+diante, e quando nós começarmos a trabalhar com o consumidor do agregado
+
+97
+00:07:51.040 --> 00:07:54.600
+de gêneros, nós vamos voltar e refatorar esse
+
+98
+00:07:54.600 --> 00:07:59.800
+consumidor, tá? Porque nós vamos pensar em uma forma mais simples de
+
+99
+00:07:59.800 --> 00:08:04.520
+trabalhar aqui com esse consumidor, para que a gente não tenha que sempre ficar
+
+100
+00:08:04.520 --> 00:08:08.480
+aqui replicando essas linhas de código, onde nós criamos um Consumer Config,
+
+101
+00:08:08.480 --> 00:08:13.400
+onde nós damos um Build aqui no nosso Consumer Builder, para não se tornar um
+
+102
+00:08:13.400 --> 00:08:17.880
+consumidor, e assim por diante. E aí nós podemos até aproveitar e criar uma lógica
+
+103
+00:08:17.880 --> 00:08:21.840
+de retry, tá? Eu acho que pode agregar. Eu comentei sobre o retry, que talvez nós
+
+104
+00:08:21.840 --> 00:08:26.920
+teríamos, talvez nós não teríamos, mas conversando aqui internamente, nós
+
+105
+00:08:26.920 --> 00:08:31.120
+resolvemos que seria uma boa ideia nós implementarmos essa lógica de retry e
+
+106
+00:08:31.120 --> 00:08:35.360
+de DLQ também, tá? Então espero que você tenha gostado deste módulo, espero que você
+
+107
+00:08:35.360 --> 00:08:40.800
+tenha aprendido bastante, e nós nos vemos na nossa próxima aula.
+

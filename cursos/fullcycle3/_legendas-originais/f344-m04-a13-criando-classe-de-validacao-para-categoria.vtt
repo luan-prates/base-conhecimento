@@ -1,0 +1,1114 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:01.700
+Salve, Deus. Beleza?
+
+2
+00:00:01.840 --> 00:00:03.500
+Continuando essa saga aqui do nosso CodeFree,
+
+3
+00:00:03.640 --> 00:00:05.000
+vocês vêm do catálogo.
+
+4
+00:00:05.140 --> 00:00:07.800
+Agora, nós vamos lidar com a validação da categoria.
+
+5
+00:00:07.940 --> 00:00:09.400
+Como eu falei na última aula,
+
+6
+00:00:09.540 --> 00:00:13.200
+a categoria não tem regras de negócio complexas.
+
+7
+00:00:13.340 --> 00:00:14.900
+As regras de negócio são bem simples
+
+8
+00:00:15.040 --> 00:00:17.500
+para a gente poder começar esse trabalho aí com o DDD,
+
+9
+00:00:17.640 --> 00:00:21.200
+vindo aqui no nosso módulo de microsserviços e desenvolvimento
+
+10
+00:00:21.340 --> 00:00:22.900
+do nosso projeto prático.
+
+11
+00:00:23.040 --> 00:00:26.200
+Então, vale a pena a gente separar também essa validação,
+
+12
+00:00:26.340 --> 00:00:28.200
+que também é uma abordagem que a gente pode usar
+
+13
+00:00:28.300 --> 00:00:30.300
+para validações mais complexas.
+
+14
+00:00:30.440 --> 00:00:33.160
+A questão é retirar essa responsabilidade da entidade,
+
+15
+00:00:33.300 --> 00:00:36.800
+colocar essa validação numa classe separada
+
+16
+00:00:36.940 --> 00:00:38.800
+que vai ficar responsável por essa validação.
+
+17
+00:00:38.940 --> 00:00:40.400
+Então, bora lá.
+
+18
+00:00:40.960 --> 00:00:45.600
+A gente vai criar aqui um CategoryValidator.
+
+19
+00:00:45.740 --> 00:00:46.860
+Acho que esse nome fica bem legal,
+
+20
+00:00:47.000 --> 00:00:48.840
+porque a gente sabe que a validação está aqui.
+
+21
+00:00:50.000 --> 00:00:56.640
+E aí nós vamos ter aqui uma classe para poder fazer a validação,
+
+22
+00:00:57.140 --> 00:00:59.680
+que é essa justamente com o mesmo nome do arquivo.
+
+23
+00:01:04.040 --> 00:01:06.200
+E como a gente vai delimitar essas regras?
+
+24
+00:01:06.940 --> 00:01:09.280
+Eu não quero usar aquele ValidatorRules
+
+25
+00:01:09.400 --> 00:01:10.680
+que eu mostrei na aula passada,
+
+26
+00:01:12.380 --> 00:01:14.840
+porque justamente ele abrange algumas validações,
+
+27
+00:01:14.980 --> 00:01:17.940
+mas a gente tem validações de números, validações de data.
+
+28
+00:01:18.400 --> 00:01:20.280
+E aí que vem o seguinte dilema.
+
+29
+00:01:20.400 --> 00:01:23.640
+Mais uma vez, a gente vai trabalhar ali com purismo,
+
+30
+00:01:24.200 --> 00:01:28.900
+tem que trabalhar exatamente com tudo sem lib?
+
+31
+00:01:29.040 --> 00:01:34.340
+Não, isso é um entendimento errado dos livros do Uncle Bob,
+
+32
+00:01:34.480 --> 00:01:36.200
+do livro de BBB também.
+
+33
+00:01:36.340 --> 00:01:42.300
+O que é falado é que você tem que usar as libs ao seu favor
+
+34
+00:01:42.840 --> 00:01:47.200
+e de um modo também que você consiga controlar o comportamento dela
+
+35
+00:01:47.340 --> 00:01:51.800
+e não usar como ela está dizendo que ela tem que ser utilizada.
+
+36
+00:01:51.900 --> 00:01:54.700
+O que eu quero dizer aqui é que a gente pode ter essas quebras
+
+37
+00:01:54.840 --> 00:01:57.660
+quando necessário, isso aqui vai ser muito valioso,
+
+38
+00:01:57.800 --> 00:01:59.900
+isso aqui vai nos dar um retorno muito grande
+
+39
+00:02:00.040 --> 00:02:05.240
+porque uma lib de validação já vai ter essas regras prontas
+
+40
+00:02:05.800 --> 00:02:07.600
+e a gente não vai se preocupar com isso.
+
+41
+00:02:07.740 --> 00:02:10.540
+Então, nós vamos utilizar o ClassValidator,
+
+42
+00:02:10.660 --> 00:02:12.160
+que é muito utilizado também no Nest,
+
+43
+00:02:12.300 --> 00:02:14.140
+então ele já vai estar instalado aí.
+
+44
+00:02:17.640 --> 00:02:20.340
+Já é propício depois para usar também lá com o NestJS.
+
+45
+00:02:22.660 --> 00:02:27.440
+Então, nós vamos criar aqui uma classe que vai ser o CategoryRules,
+
+46
+00:02:28.360 --> 00:02:29.800
+que vão ser as regras.
+
+47
+00:02:30.740 --> 00:02:31.800
+Então, eu quero validar.
+
+48
+00:02:31.940 --> 00:02:37.240
+O id não preciso porque o id vai ser sempre gerado ali de forma aleatória,
+
+49
+00:02:37.360 --> 00:02:43.740
+mas eu quero validar informações como o nome, a descrição, o isActive.
+
+50
+00:02:46.600 --> 00:02:49.500
+E o createdAt, a gente não está passando ele também,
+
+51
+00:02:49.500 --> 00:02:53.500
+então eu não tenho que fazer a validação dele.
+
+52
+00:02:53.640 --> 00:02:57.940
+E aí o ClassValidator, toda a validação acaba sendo um decorator aqui.
+
+53
+00:02:58.060 --> 00:03:02.760
+Então, a gente vai fazer aqui um import
+
+54
+00:03:06.440 --> 00:03:09.900
+de ClassValidator, talvez o Code não pegou aqui.
+
+55
+00:03:10.500 --> 00:03:13.300
+Se eu quiser verificar o tamanho máximo,
+
+56
+00:03:13.760 --> 00:03:18.500
+não tem nenhuma, o Domain Expert não falou que tem um tamanho definido aí,
+
+57
+00:03:18.600 --> 00:03:20.100
+qual o tamanho que a gente pode colocar?
+
+58
+00:03:20.240 --> 00:03:24.360
+255. Então, a gente vai fazer essa determinação.
+
+59
+00:03:24.500 --> 00:03:27.140
+Eu tenho que validar se é String, isso é muito importante,
+
+60
+00:03:28.400 --> 00:03:30.160
+e também se ele é requerido.
+
+61
+00:03:30.300 --> 00:03:33.600
+É importante que você coloque essas regras de validação
+
+62
+00:03:36.760 --> 00:03:40.300
+ou colocar assim o mais primordial para o mais específico.
+
+63
+00:03:40.440 --> 00:03:43.600
+Então, eu quero verificar se ele está presente,
+
+64
+00:03:43.740 --> 00:03:47.600
+depois se ele é uma String e depois se ele tem 255 caracteres,
+
+65
+00:03:47.700 --> 00:03:49.260
+que eu já verifiquei se ele é uma String.
+
+66
+00:03:49.400 --> 00:03:54.740
+Então, essa ordem ajuda você ter também uma ordem
+
+67
+00:03:55.140 --> 00:03:56.840
+nas validações que são feitas,
+
+68
+00:03:56.960 --> 00:04:03.240
+porque na maioria das vezes o ClassValidator acaba validando tudo,
+
+69
+00:04:03.360 --> 00:04:05.860
+dependendo do erro que está sendo lançado.
+
+70
+00:04:06.440 --> 00:04:08.240
+Como é decorator, a gente tem que habilitar
+
+71
+00:04:08.360 --> 00:04:11.040
+o comportamento de decorators aqui.
+
+72
+00:04:12.040 --> 00:04:13.700
+Se não, não vai funcionar.
+
+73
+00:04:13.840 --> 00:04:15.440
+Agora ele assumiu o erro ali.
+
+74
+00:04:15.580 --> 00:04:17.880
+Então, esse aqui é o caso do nome.
+
+75
+00:04:18.000 --> 00:04:24.480
+Agora, como a descrição pode ser nu,
+
+76
+00:04:24.600 --> 00:04:26.480
+eu posso falar que ela é opcional.
+
+77
+00:04:28.400 --> 00:04:31.040
+Então, tem um IsOptional aqui também.
+
+78
+00:04:31.180 --> 00:04:33.580
+Eu não sei por que ele não está me dando OutComplete.
+
+79
+00:04:33.700 --> 00:04:37.380
+Ele não conseguiu entender direito ali.
+
+80
+00:04:37.380 --> 00:04:43.380
+E a gente vai ter aqui também o IsBoolean.
+
+81
+00:04:52.120 --> 00:04:53.720
+E ele precisa ser...
+
+82
+00:05:02.140 --> 00:05:03.180
+opcional,
+
+83
+00:05:04.180 --> 00:05:06.180
+porque sempre quando a gente passar...
+
+84
+00:05:08.320 --> 00:05:10.920
+Na verdade, acho que não precisa dessas duas regras,
+
+85
+00:05:11.040 --> 00:05:13.120
+porque sempre que eu vou ter...
+
+86
+00:05:13.240 --> 00:05:14.680
+Aqui eu preciso,
+
+87
+00:05:14.820 --> 00:05:17.180
+esse aqui eu preciso porque é o caso do nu.
+
+88
+00:05:17.920 --> 00:05:19.920
+Aqui ele sempre tem que ser um Boolean.
+
+89
+00:05:22.180 --> 00:05:24.380
+E ele também vai ser requerido.
+
+90
+00:05:27.680 --> 00:05:29.680
+Então, esse aqui também não vai...
+
+91
+00:05:34.180 --> 00:05:35.180
+Deixar.
+
+92
+00:05:35.320 --> 00:05:37.320
+Então, vamos fazer o alinhamento aqui.
+
+93
+00:05:37.440 --> 00:05:38.940
+Agora, ele vai deixar porque essas propriedades
+
+94
+00:05:39.080 --> 00:05:40.640
+não estão inicializadas.
+
+95
+00:05:40.780 --> 00:05:43.340
+Então, no construtor dessa classe,
+
+96
+00:05:43.480 --> 00:05:45.440
+nós vamos receber todas as propriedades.
+
+97
+00:05:45.580 --> 00:05:47.880
+A gente pode passar aqui um objeto
+
+98
+00:05:48.020 --> 00:05:51.780
+em que a gente recebe o nome, a descrição,
+
+99
+00:05:51.920 --> 00:05:55.480
+o IsActive, o CreateDat.
+
+100
+00:05:56.420 --> 00:05:58.980
+Todos eles são do tipo da própria categoria.
+
+101
+00:05:59.580 --> 00:06:02.020
+A gente já está fazendo a quebra deles aqui.
+
+102
+00:06:02.260 --> 00:06:05.780
+E aí, eu posso fazer um ObjectAssign,
+
+103
+00:06:05.920 --> 00:06:08.360
+passando a própria instância que eu tenho.
+
+104
+00:06:08.480 --> 00:06:10.880
+Com essas informações, ele vai atribuir nos lugares corretos.
+
+105
+00:06:11.020 --> 00:06:15.260
+Então, aqui eu não preciso do CreateDat.
+
+106
+00:06:15.380 --> 00:06:16.560
+Eu tiro ele fora aqui.
+
+107
+00:06:16.680 --> 00:06:18.420
+Eu só preciso dessas três informações.
+
+108
+00:06:18.560 --> 00:06:19.820
+Beleza.
+
+109
+00:06:19.960 --> 00:06:22.580
+Então, estão aqui as minhas informações.
+
+110
+00:06:22.720 --> 00:06:26.280
+Aí, como ele vai ficar chinhando com essa inicialização aqui,
+
+111
+00:06:26.420 --> 00:06:27.580
+mesmo fazendo com o Assign,
+
+112
+00:06:27.720 --> 00:06:30.620
+ele não vai perceber que eu estou pegando cada propriedade,
+
+113
+00:06:30.680 --> 00:06:34.280
+a gente vai fazer uma mudança lá no tsconfig,
+
+114
+00:06:34.960 --> 00:06:39.360
+para ele não ficar fazendo a checagem do nochecks.
+
+115
+00:06:39.880 --> 00:06:41.560
+Então, eu vou desativar.
+
+116
+00:06:44.160 --> 00:06:45.160
+Pronto.
+
+117
+00:06:45.760 --> 00:06:47.420
+Aqui estão as minhas regras.
+
+118
+00:06:47.820 --> 00:06:54.180
+Mas como que essas regras vão ser executadas?
+
+119
+00:06:54.320 --> 00:06:57.660
+Elas vão ser executadas pelo meu validador.
+
+120
+00:06:58.020 --> 00:07:00.420
+Então, aqui dentro nós vamos ter um validate,
+
+121
+00:07:00.520 --> 00:07:05.180
+que vai receber a entidade, receber a categoria.
+
+122
+00:07:07.060 --> 00:07:10.420
+Vamos colocar entity aqui, category.
+
+123
+00:07:13.280 --> 00:07:16.060
+E de alguma forma aqui nós temos que pegar o class validator
+
+124
+00:07:16.180 --> 00:07:20.920
+para ele poder usar essa validação com a nossa instância aqui.
+
+125
+00:07:21.060 --> 00:07:23.560
+É só passar esses dados, não vai ser suficiente.
+
+126
+00:07:23.680 --> 00:07:26.680
+A gente vai ter que chamar pelo menos um validateSync,
+
+127
+00:07:26.820 --> 00:07:29.620
+que é o método dele lá, para poder fazer essa validação.
+
+128
+00:07:29.760 --> 00:07:32.280
+E aqui que entra a questão justamente
+
+129
+00:07:32.420 --> 00:07:36.080
+da gente não ficar preso ao class validator
+
+130
+00:07:36.220 --> 00:07:40.160
+e conseguir trocá-lo por qualquer motivo.
+
+131
+00:07:40.280 --> 00:07:41.480
+Se eu uso ele direto aqui,
+
+132
+00:07:41.620 --> 00:07:44.220
+eu acabo tendo uma ligação muito forte com ele.
+
+133
+00:07:46.480 --> 00:07:48.760
+Então, nós vamos criar uma abstração
+
+134
+00:07:49.020 --> 00:07:51.360
+para poder ficar fácil de gerenciar isso aqui.
+
+135
+00:07:51.720 --> 00:07:53.980
+Então, isso aqui, pessoal, que eu já tenho,
+
+136
+00:07:54.120 --> 00:07:56.360
+vai ficar no código que vocês podem estudar.
+
+137
+00:07:56.420 --> 00:07:59.620
+Eu não vou focar em criar isso do zero.
+
+138
+00:08:00.100 --> 00:08:04.700
+Eu vou criar aqui uma classe que é o class validator fields.
+
+139
+00:08:05.320 --> 00:08:06.900
+O que ele vai acabar fazendo aqui?
+
+140
+00:08:07.020 --> 00:08:09.000
+Eu tenho que criar também uma interface.
+
+141
+00:08:09.120 --> 00:08:15.320
+A gente vai entender isso daqui a pouco.
+
+142
+00:08:15.460 --> 00:08:21.200
+Vai ser o validatorFieldsInterface.
+
+143
+00:08:27.360 --> 00:08:30.700
+Aí, eu tenho isso aqui.
+
+144
+00:08:33.360 --> 00:08:35.500
+Deixa eu importar de volta, porque eu acho que ele...
+
+145
+00:08:41.020 --> 00:08:43.700
+Ah, eu não coloquei .ts, né?
+
+146
+00:08:49.200 --> 00:08:50.200
+Pronto.
+
+147
+00:08:50.820 --> 00:08:53.260
+Então, tem essa classe, olha o que ela está fazendo.
+
+148
+00:08:53.420 --> 00:08:57.920
+Ela está chamando ValidationSync do class validator.
+
+149
+00:08:58.060 --> 00:09:00.100
+A gente tem esse validate aqui,
+
+150
+00:09:00.620 --> 00:09:03.620
+que vai receber qualquer coisa, a gente não sabe o que é,
+
+151
+00:09:04.060 --> 00:09:05.260
+que vai ser recebido.
+
+152
+00:09:05.800 --> 00:09:08.520
+Ele vai fazer a validação com o class validator,
+
+153
+00:09:08.660 --> 00:09:10.700
+verifica se tem erros.
+
+154
+00:09:11.220 --> 00:09:14.260
+Se tiver erros, a gente vai formatar os erros
+
+155
+00:09:14.400 --> 00:09:16.760
+em um formato que a gente quer,
+
+156
+00:09:17.020 --> 00:09:19.160
+e não que a biblioteca está impondo.
+
+157
+00:09:19.460 --> 00:09:22.420
+Então, vai ser justamente um type que vai ter o nome do campo
+
+158
+00:09:22.520 --> 00:09:25.380
+e um array com todos os erros de validação,
+
+159
+00:09:25.520 --> 00:09:27.280
+que eu posso ter dois, três, um.
+
+160
+00:09:28.860 --> 00:09:30.780
+Então, ele vai varrer os erros.
+
+161
+00:09:31.220 --> 00:09:33.280
+Isso aqui é a estrutura do próprio class validator,
+
+162
+00:09:33.420 --> 00:09:34.420
+tem ali a propriedade,
+
+163
+00:09:34.560 --> 00:09:37.620
+e ele pega os constraints, que são os erros que aconteceram.
+
+164
+00:09:38.080 --> 00:09:41.420
+Se eu não tiver nenhum erro,
+
+165
+00:09:43.680 --> 00:09:46.380
+então, ele vai pegar aqui os dados validados,
+
+166
+00:09:46.520 --> 00:09:49.620
+se a gente quiser ver quais dados foram validados,
+
+167
+00:09:50.020 --> 00:09:52.020
+por algum motivo, joga nessa variável aqui,
+
+168
+00:09:52.160 --> 00:09:54.480
+que os dados são válidos, mas por padrão,
+
+169
+00:09:54.780 --> 00:09:56.180
+esses dois aqui são nulos,
+
+170
+00:09:56.380 --> 00:09:58.620
+e ele retorna aqui se está válido ou não.
+
+171
+00:09:59.020 --> 00:10:02.120
+Então, o que a gente vai fazer aqui nesse carinha,
+
+172
+00:10:02.580 --> 00:10:06.320
+nós vamos estender
+
+173
+00:10:08.080 --> 00:10:10.420
+desse class validator fields.
+
+174
+00:10:10.880 --> 00:10:13.980
+Vê que ele tem aqui um props validated,
+
+175
+00:10:15.420 --> 00:10:16.680
+que está usando um generic,
+
+176
+00:10:16.820 --> 00:10:18.380
+vamos começar a utilizar um pouquinho de generic
+
+177
+00:10:18.380 --> 00:10:19.640
+também com o TypeScript.
+
+178
+00:10:20.040 --> 00:10:23.180
+A gente pode passar aqui o Category Rules,
+
+179
+00:10:23.320 --> 00:10:24.320
+que são as regras,
+
+180
+00:10:24.540 --> 00:10:27.440
+que às vezes eu posso querer, em uma situação mais específica,
+
+181
+00:10:28.240 --> 00:10:32.280
+sobrescrever esse método aqui, lidar com alguma informação,
+
+182
+00:10:32.420 --> 00:10:34.280
+então, a gente já sabe exatamente,
+
+183
+00:10:35.520 --> 00:10:38.280
+inclusive, o validated data vai ser tipado.
+
+184
+00:10:38.540 --> 00:10:41.040
+Mas aqui, então, dentro desse validate,
+
+185
+00:10:41.180 --> 00:10:42.180
+a gente vai chamar,
+
+186
+00:10:42.380 --> 00:10:45.020
+vou retornar o super.validate,
+
+187
+00:10:45.820 --> 00:10:48.460
+passando o new Category Rules,
+
+188
+00:10:49.580 --> 00:10:51.220
+recebendo a entidade,
+
+189
+00:10:51.360 --> 00:10:52.960
+então, isso vai lá para o validate sink,
+
+190
+00:10:53.080 --> 00:10:55.160
+e ele vai formatar os erros, caso necessário.
+
+191
+00:10:56.880 --> 00:10:58.560
+Então, dessa forma aqui,
+
+192
+00:10:59.780 --> 00:11:01.480
+dessa forma, nós estamos
+
+193
+00:11:02.620 --> 00:11:06.520
+ficando independentes
+
+194
+00:11:07.780 --> 00:11:08.920
+do class validator.
+
+195
+00:11:09.220 --> 00:11:10.220
+Porque veja só,
+
+196
+00:11:10.380 --> 00:11:13.760
+esse class validator fields, que é ligado ao class validator,
+
+197
+00:11:15.760 --> 00:11:18.760
+ele está tendo uma implementação.
+
+198
+00:11:18.880 --> 00:11:20.280
+Eu poderia até fazer isso,
+
+199
+00:11:20.420 --> 00:11:22.960
+nem estender diretamente isso aqui,
+
+200
+00:11:23.080 --> 00:11:24.380
+chamando o class validator fields,
+
+201
+00:11:24.520 --> 00:11:26.880
+mas, no momento em que eu quiser trocar para a Zod,
+
+202
+00:11:27.280 --> 00:11:29.660
+então, eu vou ter um Zod validator fields,
+
+203
+00:11:30.280 --> 00:11:33.680
+que vai ter que obedecer o meu contrato,
+
+204
+00:11:33.820 --> 00:11:35.820
+ele vai ter que ter erros, que é field errors,
+
+205
+00:11:35.960 --> 00:11:37.080
+os dados validados,
+
+206
+00:11:37.420 --> 00:11:39.280
+e o método validate, que retorna os dados.
+
+207
+00:11:39.420 --> 00:11:40.680
+Então, se eu trocar para a Zod,
+
+208
+00:11:41.080 --> 00:11:43.380
+eu vou chegar nos lugares e trocar aqui para a Zod,
+
+209
+00:11:43.380 --> 00:11:45.240
+eu não tenho que trocar mais nada.
+
+210
+00:11:45.980 --> 00:11:48.640
+É claro que aqui eu vou ter uma classe
+
+211
+00:11:49.180 --> 00:11:50.780
+com as regras do Zod,
+
+212
+00:11:51.080 --> 00:11:52.480
+mas a questão é que eu estou protegendo,
+
+213
+00:11:52.620 --> 00:11:55.580
+que a minha entidade não vai conhecer esse category rules aqui,
+
+214
+00:11:55.720 --> 00:11:57.120
+ela vai conhecer apenas
+
+215
+00:11:58.480 --> 00:12:00.320
+o nosso validator.
+
+216
+00:12:00.440 --> 00:12:02.840
+Então, vamos terminar aqui a nossa implementação.
+
+217
+00:12:03.780 --> 00:12:05.880
+Como que a gente vai fazer essa validação aqui?
+
+218
+00:12:06.420 --> 00:12:08.680
+Essa validação, ela vai ser sempre chamada
+
+219
+00:12:08.880 --> 00:12:10.640
+em todas as nossas operações.
+
+220
+00:12:11.080 --> 00:12:12.320
+Então, eu vou colocar assim,
+
+221
+00:12:12.620 --> 00:12:14.980
+static validate,
+
+222
+00:12:15.360 --> 00:12:17.360
+que ela vai atender também a métodos estáticos
+
+223
+00:12:17.480 --> 00:12:18.680
+que a gente tenha na classe.
+
+224
+00:12:19.020 --> 00:12:22.060
+A gente recebe justamente a própria entidade,
+
+225
+00:12:22.180 --> 00:12:23.380
+que é o this aqui.
+
+226
+00:12:24.960 --> 00:12:26.380
+Então, a gente chama
+
+227
+00:12:28.020 --> 00:12:31.280
+aqui essa classe, e eu posso até criar aqui para ela.
+
+228
+00:12:33.420 --> 00:12:37.080
+Se eu criasse uma factory, seria interessante.
+
+229
+00:12:37.520 --> 00:12:38.680
+Então, vamos criar aqui
+
+230
+00:12:38.740 --> 00:12:41.940
+uma class, category validator factory.
+
+231
+00:12:43.820 --> 00:12:47.480
+Eu gero o método create, passando aqui a instância,
+
+232
+00:12:47.620 --> 00:12:51.020
+que depois, se eu tiver qualquer dependência ou algo assim,
+
+233
+00:12:51.640 --> 00:12:52.680
+não tem problema.
+
+234
+00:12:54.520 --> 00:12:57.140
+Então, eu faço aqui a geração do meu validator,
+
+235
+00:12:57.280 --> 00:13:00.980
+vai ser igual a category validator factory.
+
+236
+00:13:01.420 --> 00:13:05.480
+Aí, ele vai fazer a criação da instância.
+
+237
+00:13:05.620 --> 00:13:08.020
+Criação da instância.
+
+238
+00:13:09.620 --> 00:13:10.580
+E aí, eu chamo
+
+239
+00:13:11.980 --> 00:13:14.020
+minha validação. O que deu de errado aqui?
+
+240
+00:13:15.340 --> 00:13:17.220
+Ele criou aqui com um entity.
+
+241
+00:13:17.340 --> 00:13:19.620
+Não, não tenho esse entity aqui, só vai criar
+
+242
+00:13:20.220 --> 00:13:22.420
+a validação e eu passo esse entity para cá.
+
+243
+00:13:23.040 --> 00:13:25.680
+Ele vai criar assim, porque eu estou em método estático,
+
+244
+00:13:25.820 --> 00:13:28.380
+então, eu tenho que usar a instância da própria classe aqui.
+
+245
+00:13:28.520 --> 00:13:29.680
+Pronto. Olha só.
+
+246
+00:13:29.820 --> 00:13:32.920
+Então, eu tenho aqui o método que vai validar,
+
+247
+00:13:33.580 --> 00:13:36.980
+já pronto para a gente poder usar aqui a nossa validação.
+
+248
+00:13:37.320 --> 00:13:39.960
+Eu não tenho nenhuma mudança se eu trocar para a Zord,
+
+249
+00:13:40.080 --> 00:13:42.460
+para a IUP, para a Joy ou qualquer coisa assim.
+
+250
+00:13:42.720 --> 00:13:44.380
+Essa classe aqui não vai saber.
+
+251
+00:13:44.580 --> 00:13:45.820
+A gente só vai mudar
+
+252
+00:13:46.320 --> 00:13:47.860
+esse cara. E convenhamos,
+
+253
+00:13:47.980 --> 00:13:49.520
+dificilmente a gente vai fazer alguma troca
+
+254
+00:13:49.660 --> 00:13:52.780
+ou quando essa troca acontecer, ela está protegida
+
+255
+00:13:53.320 --> 00:13:56.120
+aqui pelo nosso category validator.
+
+256
+00:13:56.320 --> 00:13:59.060
+Porque a gente até tirou essa responsabilidade das regrinhas
+
+257
+00:13:59.420 --> 00:14:00.520
+de dentro dessa própria classe.
+
+258
+00:14:00.620 --> 00:14:02.260
+Se eu trocar para a Zord aqui,
+
+259
+00:14:02.380 --> 00:14:05.020
+a instância, vou criar uma instância aqui
+
+260
+00:14:05.320 --> 00:14:06.820
+e vou passar ela para cá.
+
+261
+00:14:06.960 --> 00:14:08.160
+Fica bem mais fácil.
+
+262
+00:14:08.280 --> 00:14:10.760
+Então, a gente pode sim utilizar libs
+
+263
+00:14:11.280 --> 00:14:13.460
+conforme necessário. Esse caso vale muito a pena.
+
+264
+00:14:13.580 --> 00:14:16.780
+Essas regras de validação, ficar criando tudo na mão aqui,
+
+265
+00:14:17.120 --> 00:14:18.280
+não vale a pena.
+
+266
+00:14:19.080 --> 00:14:22.280
+A não ser que você já tenha isso, a sua equipe vai parar
+
+267
+00:14:22.580 --> 00:14:25.480
+para poder ficar estendendo isso durante muito tempo.
+
+268
+00:14:27.360 --> 00:14:30.420
+Aí sim, ok, mas mesmo assim,
+
+269
+00:14:30.580 --> 00:14:32.480
+a gente já tem libs que já resolvem isso.
+
+270
+00:14:32.620 --> 00:14:33.980
+A questão é não ficar preso.
+
+271
+00:14:34.320 --> 00:14:36.680
+Justamente é como essa lib vai lidar com os erros.
+
+272
+00:14:36.820 --> 00:14:39.520
+Cria um formato que você vai cuspir esses erros,
+
+273
+00:14:39.660 --> 00:14:41.680
+vai levantar esses erros para as outras camadas
+
+274
+00:14:41.820 --> 00:14:43.420
+poderem tratá-los.
+
+275
+00:14:43.560 --> 00:14:45.860
+Show de bola, pessoal. Vamos, nas próximas aulas,
+
+276
+00:14:45.980 --> 00:14:47.580
+continuar terminando essa implementação
+
+277
+00:14:47.720 --> 00:14:49.120
+que a gente tem que usar nos comandos
+
+278
+00:14:49.460 --> 00:14:52.980
+e também criando os testes, mas é isso aí e até a próxima.
+

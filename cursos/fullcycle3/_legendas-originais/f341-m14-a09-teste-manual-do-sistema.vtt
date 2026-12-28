@@ -1,0 +1,294 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.600
+Pessoal, vamos então testar toda essa nossa integração, finalmente.
+
+2
+00:00:03.600 --> 00:00:08.240
+Vamos publicar, ou melhor, vamos fazer o upload de uma mídia para o nosso Entidade Vídeo,
+
+3
+00:00:08.240 --> 00:00:09.240
+tá bom?
+
+4
+00:00:09.240 --> 00:00:12.760
+Vamos verificar que uma mensagem foi publicada aqui no nosso WebGMQ, inclusive você vai
+
+5
+00:00:12.760 --> 00:00:16.600
+perceber que eu deletei as filas dele, justamente para garantir que a gente está num estado
+
+6
+00:00:16.600 --> 00:00:17.600
+limpo.
+
+7
+00:00:17.600 --> 00:00:20.920
+E aí a gente vai fazer o upload, vai verificar que essa mensagem chegou aqui, vai publicar
+
+8
+00:00:20.920 --> 00:00:26.800
+uma mensagem simulando aquele nosso encoder, e por fim, vai verificar que a nossa mídia
+
+9
+00:00:26.800 --> 00:00:28.120
+foi processada.
+
+10
+00:00:28.240 --> 00:00:33.760
+Então a gente vai fazer esse fluxo manual para a gente entender como funciona esse nosso
+
+11
+00:00:33.760 --> 00:00:37.080
+projeto, finalmente, publicando e recebendo eventos.
+
+12
+00:00:37.080 --> 00:00:41.600
+Então eu vou estar utilizando o Django Admin para facilitar a gente visualizar essas coisas,
+
+13
+00:00:41.600 --> 00:00:47.360
+como por exemplo aqui, eu tenho um vídeos, e você vai ver que eu tenho esse aqui, C970,
+
+14
+00:00:47.360 --> 00:00:51.560
+que ele está registrado direitinho, com categorias, com gênero, com Cast Member, mas não tem
+
+15
+00:00:51.560 --> 00:00:53.360
+vídeo nenhum associado a ele.
+
+16
+00:00:53.600 --> 00:00:58.000
+Então a primeira coisa que eu vou fazer é verificar que o nosso servidor está rodando,
+
+17
+00:00:58.000 --> 00:00:59.000
+vamos lá.
+
+18
+00:00:59.000 --> 00:01:06.280
+Estou rodando aqui o nosso servidor, vou inicializar o nosso consumer, Start Consumer, beleza,
+
+19
+00:01:06.280 --> 00:01:07.760
+inicializou o nosso consumer.
+
+20
+00:01:07.760 --> 00:01:11.000
+Nesse momento a fila do consumer já deve ter sido criada, vamos até verificar isso
+
+21
+00:01:11.000 --> 00:01:12.000
+lá.
+
+22
+00:01:12.000 --> 00:01:17.440
+Olha só, vídeos converted foi criada, beleza, a do nosso vídeos.new ainda não foi criada
+
+23
+00:01:17.440 --> 00:01:22.040
+porque ela só é criada quando a gente efetivamente envia um evento.
+
+24
+00:01:22.040 --> 00:01:25.440
+Então eu vou fazer um patch, tá bem, então a gente vai fazer aquela requisição na API
+
+25
+00:01:25.440 --> 00:01:31.000
+lá para o nosso use case de upload vídeo, vamos ver, 200, ok, o que eu espero que aconteça
+
+26
+00:01:31.000 --> 00:01:38.360
+como efeito colateral disso, que o nosso vídeo aqui agora tem uma mídia, uma mídia associada
+
+27
+00:01:38.360 --> 00:01:43.480
+a ele, olha só o Audio, Vídeo, Mídia, Object aqui, eu espero que ela não esteja processada,
+
+28
+00:01:43.480 --> 00:01:48.800
+então vamos olhar aqui, qual que era, eu esqueci de ver o número, F98, então a F98,
+
+29
+00:01:48.800 --> 00:01:55.000
+Audio, Vídeo, Mídia, F98, essa primeira, tá pending, perfeito, até agora tudo bem,
+
+30
+00:01:55.000 --> 00:01:59.640
+e uma nova mensagem tem que ter chegada na nossa vídeos.new, já vi que chegou, vamos
+
+31
+00:01:59.640 --> 00:02:06.720
+ver que mensagem foi, vamos ver se foi certinho, em Get Messages, olha só, Resource ID, certinho,
+
+32
+00:02:06.720 --> 00:02:12.360
+C970.vídeo e o File Path, então a partir desse momento nosso vídeo está no estado
+
+33
+00:02:12.360 --> 00:02:17.600
+ok, mas ele ainda não foi publicado, inclusive você pode verificar isso olhando aqui, cadê
+
+34
+00:02:17.600 --> 00:02:23.160
+o nosso vídeo, vídeo, Published, e na verdade está publicado, deixou eu desmarcar
+
+35
+00:02:23.160 --> 00:02:28.600
+isso aqui então, eu já devia ter feito um teste e deixado ele como publicado, beleza,
+
+36
+00:02:28.600 --> 00:02:34.780
+então publicado está falso, a mídia está a mesma, e agora eu vou efetivamente simular
+
+37
+00:02:34.780 --> 00:02:39.960
+uma mensagem chegando aqui no nosso RabbitMQ, então eu vou pegar aqui, eu tinha um exemplo
+
+38
+00:02:39.960 --> 00:02:47.120
+de mensagem em algum lugar, nossa, opa, fiz alguma besteira aqui no repositório, beleza,
+
+39
+00:02:47.120 --> 00:02:51.800
+vamos voltar aqui para o nosso consumer, e vou pegar essa mensagem de exemplo aqui,
+
+40
+00:02:51.800 --> 00:02:58.880
+tá bom, é um JSON, e eu vou jogar lá no nosso RabbitMQ e vamos ver o que acontece,
+
+41
+00:02:58.880 --> 00:03:02.520
+filas, tem que ser na fila certa, no Converted, então essa parte aqui é como se o nosso
+
+42
+00:03:02.520 --> 00:03:09.080
+encoder estivesse fazendo, olha só, completando esse vídeo, e eu vou dar uma Published Message,
+
+43
+00:03:09.080 --> 00:03:15.000
+vamos publicar e vamos ver os nossos logs, olha só, aqui é o log do nosso servidor,
+
+44
+00:03:15.000 --> 00:03:19.680
+o nosso consumer, ele falou que iniciou, ele falou que recebeu essa mensagem e que
+
+45
+00:03:19.680 --> 00:03:24.600
+chamou o Use Case Process Audio Vídeo Mídia Input, e não deu erro nenhum, então a princípio
+
+46
+00:03:24.600 --> 00:03:29.220
+parece que foi tudo bem, e aqui no nosso caso, nosso servidor Django só fez aquela requisição
+
+47
+00:03:29.220 --> 00:03:34.280
+própria do Django Admin, tá bom, mas nada aconteceu com ele, porém, se a gente olhar
+
+48
+00:03:34.280 --> 00:03:39.480
+o estado do nosso Video Object agora, vamos atualizar, atualizei a página, você vê
+
+49
+00:03:39.480 --> 00:03:43.320
+que o Published agora está marcado, e por que ele está marcado?
+
+50
+00:03:43.320 --> 00:03:48.440
+Porque ele tem uma Vídeo Mídia associada, aqui é a DCB81 agora, Audio Vídeo Mídia,
+
+51
+00:03:48.440 --> 00:03:55.600
+DCB81, associada a ele com a Raw Location, com a Encoded Location, e o status agora dela
+
+52
+00:03:55.600 --> 00:03:57.080
+está completo.
+
+53
+00:03:57.080 --> 00:04:00.840
+Então perceba que o ID dela vai sim ter mudado, por quê?
+
+54
+00:04:00.840 --> 00:04:06.000
+Porque a gente criou um novo Value Object quando a gente atualizou a nossa Vídeo Mídia,
+
+55
+00:04:06.000 --> 00:04:09.920
+tá bom, então a gente criou um novo objeto realmente, deleta aquele antigo e criou um
+
+56
+00:04:09.920 --> 00:04:14.720
+novo quando a gente faz aquele Update, beleza, e o diferencial é realmente que agora a gente
+
+57
+00:04:14.720 --> 00:04:18.640
+tem aqui o Encoded Location e o nosso status está completo.
+
+58
+00:04:18.640 --> 00:04:24.920
+Pessoal, esse é um fluxo inteiro que a gente fez aqui do nosso, nossa aplicação enviando
+
+59
+00:04:24.920 --> 00:04:29.080
+a mensagem para o Encoder, e do Encoder enviando a mensagem para a nossa aplicação.
+
+60
+00:04:29.080 --> 00:04:32.320
+Então pessoal, nesse módulo a gente fica por aqui, e eu queria deixar como desafio
+
+61
+00:04:32.320 --> 00:04:36.200
+para vocês, escrever um teste End-to-End para todo esse fluxo, tá bom, principalmente
+
+62
+00:04:36.200 --> 00:04:41.080
+a parte do Consumer, verificar que dado que uma mensagem foi publicada em uma certa fila,
+
+63
+00:04:41.080 --> 00:04:45.040
+a nossa aplicação consegue processar o nosso vídeo, tá bom?
+
+64
+00:04:45.040 --> 00:04:49.240
+Eu deixei esse desafio para vocês, e também, como exercício, deixa eu voltar aqui para
+
+65
+00:04:49.240 --> 00:04:52.000
+o VS Code, e escrever um teste para esse Consumer aqui.
+
+66
+00:04:52.000 --> 00:04:55.640
+E a dica que eu dou para escrever teste para ele, é você escrever um teste para esse
+
+67
+00:04:55.640 --> 00:04:56.640
+OnMessage.
+
+68
+00:04:56.640 --> 00:05:02.040
+Se você perceber, ele é bem independente de toda a infraestrutura em volta desse cara.
+
+69
+00:05:02.040 --> 00:05:04.800
+Então não se preocupe se tem uma conexão ou não, o que importa para ele é que ele
+
+70
+00:05:04.800 --> 00:05:09.320
+recebe uma mensagem que vai vir com bytes, e ele converte essa mensagem para inputs,
+
+71
+00:05:09.320 --> 00:05:10.960
+e chama o nosso Use Case.
+
+72
+00:05:10.960 --> 00:05:15.400
+Então eu deixo esse desafio, e esse exercício para você, e chega de evento por hoje, a
+
+73
+00:05:15.400 --> 00:05:19.000
+gente vai agora partir para o nosso próximo módulo, e eu espero vocês lá.
+

@@ -1,0 +1,282 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.680
+Olá, seja muito bem-vindo a mais uma aula aqui do nosso curso, e na aula de hoje nós
+
+2
+00:00:03.680 --> 00:00:08.440
+iremos criar o repositório, a interface para o repositório de categoria, nós
+
+3
+00:00:08.440 --> 00:00:11.480
+iremos criar primeiramente o repositório genérico, em seguida nós
+
+4
+00:00:11.480 --> 00:00:15.120
+iremos criar a interface específica do repositório de categoria que
+
+5
+00:00:15.120 --> 00:00:19.880
+simplesmente irá implementar o repositório genérico, tá bom? Então vamos lá,
+
+6
+00:00:19.880 --> 00:00:24.520
+primeira coisa que nós precisamos fazer é adicionar uma nova pasta, opa, cliquei
+
+7
+00:00:24.520 --> 00:00:30.000
+aqui no botão errado, deixa eu ir novamente em Add, New Folder, e essa pasta
+
+8
+00:00:30.000 --> 00:00:33.880
+será chamada Repositories, nós iremos adicionar uma outra pasta aqui
+
+9
+00:00:33.880 --> 00:00:38.960
+dentro chamada DTOs, e aqui nós vamos colocar aquelas classes pessoal que
+
+10
+00:00:38.960 --> 00:00:43.600
+vamos auxiliar com a paginação e a pesquisa das entidades de forma geral,
+
+11
+00:00:43.600 --> 00:00:48.880
+nós iremos aqui então adicionar uma interface na pasta Repositories, essa
+
+12
+00:00:48.880 --> 00:00:57.120
+interface se chamará IRepository, beleza, será a nossa interface genérica, e bom,
+
+13
+00:00:57.120 --> 00:01:02.480
+ali no microserviço do administrador nós tínhamos aquela classe que nos
+
+14
+00:01:02.480 --> 00:01:06.040
+auxiliava bastante, uma classe abstrata chamada AggregateRoot, porém aqui nós
+
+15
+00:01:06.040 --> 00:01:09.560
+não estaremos utilizando ela, porque nós não temos necessidade, então nós vamos
+
+16
+00:01:09.560 --> 00:01:14.360
+simplesmente colocar um tipo genérico aqui, que será uma classe, uma classe
+
+17
+00:01:14.360 --> 00:01:20.720
+genérica, será um ReferenceType genérico, nós vamos ter um método que vai
+
+18
+00:01:20.720 --> 00:01:25.520
+retornar uma task, que é um método assíncrono chamado SaveAsync, onde nós
+
+19
+00:01:25.520 --> 00:01:29.600
+iremos passar a nossa entidade, nós iremos também passar um CancellationToken,
+
+20
+00:01:29.600 --> 00:01:33.440
+e aqui você já pode observar que nós criamos um método SaveAsync,
+
+21
+00:01:33.440 --> 00:01:37.680
+que ele será responsável tanto pela criação quanto pela atualização,
+
+22
+00:01:37.680 --> 00:01:42.280
+nós não teremos mais essa diferenciação entre criação e atualização, tá bom,
+
+23
+00:01:42.280 --> 00:01:47.480
+lembrando que pela API o usuário ele não fará operações de escrita, ele fará
+
+24
+00:01:47.480 --> 00:01:51.240
+operações somente de leitura, porém nós precisamos de ter esses métodos aqui no
+
+25
+00:01:51.240 --> 00:01:56.240
+nosso repositório, porque nós iremos receber os eventos de atualização das
+
+26
+00:01:56.240 --> 00:02:00.200
+entidades lá do microserviço do administrador, e nós precisamos invocar
+
+27
+00:02:00.200 --> 00:02:04.320
+esses métodos aqui do repositório, tá bom, nós iremos ter aqui também um outro
+
+28
+00:02:04.320 --> 00:02:09.720
+método que vai retornar um T, que será o GetAsync, porque nós estamos
+
+29
+00:02:09.840 --> 00:02:14.840
+trabalhando com o método assíncrono, e nós teremos aqui um Guide, porque nós
+
+30
+00:02:14.840 --> 00:02:18.120
+sabemos que todas as nossas entidades elas possuem um Guide como chave
+
+31
+00:02:18.120 --> 00:02:24.520
+primária, e nós teremos aqui um CancellationToken, beleza, e nós teremos
+
+32
+00:02:24.520 --> 00:02:31.120
+também um DeleteAsync, da mesma forma né, opa, coloquei aqui o Async de
+
+33
+00:02:31.120 --> 00:02:37.560
+forma incorreta, nós vamos receber o Id e o CancellationToken.
+
+34
+00:02:37.600 --> 00:02:42.760
+E agora pessoal, nós precisamos de ter um método para busca, nós precisamos de
+
+35
+00:02:42.760 --> 00:02:47.080
+permitir que o usuário faça uma busca, faça uma pesquisa pelo título, por
+
+36
+00:02:47.080 --> 00:02:51.880
+exemplo, de um filme, e também que ele possa fazer paginação e ordenação, é por
+
+37
+00:02:51.880 --> 00:02:56.080
+isso que nós precisamos aí de criar algumas, criar algumas classes que vamos
+
+38
+00:02:56.080 --> 00:03:03.080
+auxiliar com esse input e o output do método de pesquisa, tá, primeiramente eu
+
+39
+00:03:03.080 --> 00:03:07.080
+vou definir aqui o método Search, deixa eu copiar a definição dele e colar aqui
+
+40
+00:03:07.080 --> 00:03:12.800
+para dar mais uma olhada, a ideia dele aqui é que nós retornemos uma Task com o
+
+41
+00:03:12.800 --> 00:03:18.400
+Result sendo um SearchOutput, com as informações de paginação e o dado em
+
+42
+00:03:18.400 --> 00:03:22.520
+si, e também um Input aqui com as preferências do usuário, com o que o
+
+43
+00:03:22.520 --> 00:03:26.960
+usuário está pedindo, com qual a página, ou com qual o termo de busca, com qual a
+
+44
+00:03:26.960 --> 00:03:30.600
+ordenação, e assim por diante, beleza, nós temos um erro aqui porque nós não
+
+45
+00:03:30.600 --> 00:03:35.760
+definimos essas classes, nós iremos defini-las justamente na pasta DTOs, como
+
+46
+00:03:35.760 --> 00:03:40.720
+nós temos isso lá no microserviço do administrador, eu vou copiar essas classes,
+
+47
+00:03:40.720 --> 00:03:47.200
+tá, então se vocês tiverem o microserviço aí à mão, do administrador, naveguem até a
+
+48
+00:03:47.200 --> 00:03:51.280
+pasta de domínio, né, o repositório do, na verdade o projeto de domínio, até a
+
+49
+00:03:51.280 --> 00:03:57.480
+pasta Seedwork, até SearchableRepository, e ali nós teremos quatro arquivos, nós
+
+50
+00:03:57.480 --> 00:04:02.920
+estamos interessados simplesmente em SearchInput, SearchOrder e SearchOutput,
+
+51
+00:04:03.040 --> 00:04:08.240
+beleza, eu vou copiar, vou trazer esses arquivos aqui para a pasta DTOs, e aqui nós
+
+52
+00:04:08.240 --> 00:04:13.680
+podemos ver o SearchInput, que recebe um Page, um PerPage, o Search, o OrderBy e o Order,
+
+53
+00:04:13.680 --> 00:04:19.560
+nós temos o Enum, SearchOrder, e o SearchOutput, que possui as informações de
+
+54
+00:04:19.560 --> 00:04:25.960
+metadata, como o CouragePage, PerPage e Total, e os itens em si, e aqui nós não
+
+55
+00:04:25.960 --> 00:04:31.040
+precisamos de ter esse, esse AggregateRoot aqui, né, nós vamos ter
+
+56
+00:04:31.040 --> 00:04:35.400
+simplesmente uma classe genérica, vamos alterar esse T-Aggregate, vamos ver se ele
+
+57
+00:04:35.400 --> 00:04:41.360
+permite refatoração, vamos colocar aqui como sendo um T somente, beleza, salvo, e
+
+58
+00:04:41.360 --> 00:04:47.280
+agora pessoal, vamos fazer aqui um, vamos escolher a opção SyncNamespace, então
+
+59
+00:04:47.280 --> 00:04:52.800
+cliquem com o botão direito no projeto de vocês e deem um SyncNamespace, para que os
+
+60
+00:04:52.800 --> 00:04:57.320
+Namespaces sejam atualizados, tá bom, porque nós chamamos Namespaces diferentes, e
+
+61
+00:04:57.320 --> 00:05:02.520
+agora nós temos os Namespaces corretos para essas classes que nós copiamos,
+
+62
+00:05:02.520 --> 00:05:07.880
+beleza, nós vamos voltar para o IRepository, e agora nós precisamos
+
+63
+00:05:07.880 --> 00:05:13.720
+importar essas Namespaces, vamos remover os Usings, perfeito, nós já temos aqui o
+
+64
+00:05:13.720 --> 00:05:17.960
+nosso repositório genérico, e agora nós iremos criar o repositório específico de
+
+65
+00:05:17.960 --> 00:05:25.280
+categoria, então vamos lá, vamos definir aqui ICategoryRepository,
+
+66
+00:05:25.560 --> 00:05:31.160
+perfeito, será uma interface pública, e essa
+
+67
+00:05:31.160 --> 00:05:38.360
+interface, ela vai implementar IRepository de categoria, perfeito, vamos
+
+68
+00:05:38.360 --> 00:05:43.280
+somente remover esses Usings, beleza, agora nós já temos a nossa interface do
+
+69
+00:05:43.280 --> 00:05:47.440
+repositório definida, e na próxima aula, nós já podemos começar a trabalhar no
+
+70
+00:05:47.440 --> 00:05:53.160
+projeto de aplicação, na camada de Application, vejo vocês lá.
+

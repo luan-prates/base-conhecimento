@@ -1,0 +1,366 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.200
+Olá pessoal, sejam muito bem-vindos a mais uma aula aqui do nosso curso, e hoje nós
+
+2
+00:00:04.200 --> 00:00:08.640
+faremos a introdução de um assunto muito interessante que nós abordaremos ao decorrer
+
+3
+00:00:08.640 --> 00:00:13.580
+deste módulo, deste novo módulo do nosso curso, Domain Events.
+
+4
+00:00:13.580 --> 00:00:18.780
+Pra mim, esse é um dos assuntos mais interessantes de DDD e muitas vezes subestimado por muitas
+
+5
+00:00:18.780 --> 00:00:23.680
+equipes de desenvolvimento, que dizem aplicar os conceitos de DDD para implementar seus
+
+6
+00:00:23.680 --> 00:00:29.400
+projetos, por enquanto nós olhamos os projetos, nós não vemos nada de Domain Events, e muitos
+
+7
+00:00:29.400 --> 00:00:33.800
+problemas ali, naqueles projetos poderiam ser resolvidos de uma forma muito mais simples
+
+8
+00:00:33.800 --> 00:00:38.120
+e coesa, utilizando os conceitos de Domain Events, beleza?
+
+9
+00:00:38.120 --> 00:00:43.280
+A nossa ideia aqui não é nos aprofundarmos muito nos conceitos de Domain Events, até
+
+10
+00:00:43.280 --> 00:00:48.600
+porque nós temos cursos aqui na plataforma da Full Cycle, totalmente direcionados a tratar
+
+11
+00:00:48.600 --> 00:00:54.240
+do assunto, portanto se vocês tiverem alguma dúvida, quiserem relembrar alguns conceitos
+
+12
+00:00:54.240 --> 00:01:00.800
+mais a fundo, podem ir lá procurar esses cursos, então vocês voltam e continuam aqui
+
+13
+00:01:00.800 --> 00:01:05.880
+com a implementação dos Domain Events para o Admin do Catálogo de Vídeos, beleza?
+
+14
+00:01:05.880 --> 00:01:10.760
+Pra mim nós vamos aqui relembrar, de uma forma bem breve e mais superficial, o que são
+
+15
+00:01:10.760 --> 00:01:11.760
+os Domain Events.
+
+16
+00:01:11.760 --> 00:01:18.280
+Primeiro, um Domain Event é algo que acontece no nosso domínio e que nos interessa, que
+
+17
+00:01:18.280 --> 00:01:23.160
+nós queremos capturar, geralmente na nossa camada de aplicação, para realizar alguma
+
+18
+00:01:23.160 --> 00:01:29.320
+aplicação, talvez enviar para um sistema de mensageiria, para um broker de mensageiria,
+
+19
+00:01:29.320 --> 00:01:35.880
+para que então este evento seja capturado em outro Balded Context, talvez em outro microserviço,
+
+20
+00:01:35.880 --> 00:01:36.880
+beleza?
+
+21
+00:01:36.880 --> 00:01:41.560
+Então, esse foi simplesmente um exemplo, nós vamos entender aqui na nossa aplicação
+
+22
+00:01:41.560 --> 00:01:45.600
+quais são os componentes envolvidos nesse processo, tá bom?
+
+23
+00:01:45.600 --> 00:01:50.400
+Espero que fique bem claro para vocês, porque vai ser muito mais fácil nós implementarmos,
+
+24
+00:01:50.400 --> 00:01:55.760
+desenvolvermos, se nós tivermos os conceitos claros na nossa mente, tá bom?
+
+25
+00:01:55.760 --> 00:02:00.320
+Eu trouxe aqui, pessoal, um diagrama que eu extraí lá do livro do Von Vernon, Implementando
+
+26
+00:02:00.320 --> 00:02:05.720
+o Domain Driven Design, e nós temos aqui do lado esquerdo, um agregado, e aqui já
+
+27
+00:02:05.720 --> 00:02:11.200
+é um ponto bastante importante, sempre que o nosso domínio precisar gerar um evento,
+
+28
+00:02:11.200 --> 00:02:16.680
+quem fará isso será um agregado, então um agregado é responsável por criar um evento.
+
+29
+00:02:16.680 --> 00:02:21.680
+Uma vez o evento sendo criado, uma vez que o evento tenha sido criado, melhor dizendo,
+
+30
+00:02:21.680 --> 00:02:28.720
+o agregado pode solicitar que um Event Publisher publique este evento, então o Event Publisher
+
+31
+00:02:28.720 --> 00:02:37.200
+ele não manipulará o evento, ele simplesmente encaminhará o evento para os Event Handlers,
+
+32
+00:02:37.200 --> 00:02:41.840
+aqui no diagrama está como Subscriber, por que Subscriber, pessoal?
+
+33
+00:02:41.840 --> 00:02:49.120
+Porque o Event Publisher, ele permite que Event Handlers façam a inscrição, se inscrevam,
+
+34
+00:02:49.120 --> 00:02:55.760
+façam o Subscriber, para manipularem um tipo de evento específico, beleza?
+
+35
+00:02:55.760 --> 00:03:00.240
+Então quando o agregado envia um evento para o Event Publisher, o Event Publisher vai verificar
+
+36
+00:03:00.240 --> 00:03:05.560
+qual que é o tipo desse evento, e vai verificar todos os Event Handlers inscritos para aquele
+
+37
+00:03:05.560 --> 00:03:08.480
+tipo específico de evento, beleza pessoal?
+
+38
+00:03:08.480 --> 00:03:13.680
+Espero que tenha ficado bastante claro, esse daqui é o CERN, esse daqui é o CORE do
+
+39
+00:03:13.680 --> 00:03:19.160
+Domain Event, precisa ficar claro esse conceito para que a gente consiga implementar depois.
+
+40
+00:03:19.160 --> 00:03:25.760
+E aqui eu vou trazer o exemplo aqui do Immediate Forwarding Subscriber, que talvez seja um
+
+41
+00:03:25.760 --> 00:03:30.160
+dos Event Handlers mais comuns que nós veremos no nosso dia a dia, e aqui no caso ele vai
+
+42
+00:03:30.160 --> 00:03:35.560
+receber um evento, e a única coisa que ele vai fazer é redirecionar este evento para
+
+43
+00:03:35.560 --> 00:03:43.520
+uma Message Queue, e uma vez o evento nessa Message Queue, ele pode ser consumido por
+
+44
+00:03:43.520 --> 00:03:50.280
+consumidores remotos, por outras aplicações que desejam ser notificadas de que este evento
+
+45
+00:03:50.280 --> 00:03:54.400
+ocorreu no domínio do nosso Balding Context, beleza?
+
+46
+00:03:54.400 --> 00:03:58.280
+E é esse daqui justamente o caso que nós veremos no Admin do Catálogo de Vídeos,
+
+47
+00:03:58.280 --> 00:03:59.280
+bom pessoal?
+
+48
+00:03:59.280 --> 00:04:04.960
+Bom, se vocês tiverem dúvidas nesse conceito, se vocês se esquecerem de algo relacionado
+
+49
+00:04:04.960 --> 00:04:10.160
+ao Domain Events, dá uma olhada aqui nesse diagrama que geralmente vai esclarecer as
+
+50
+00:04:10.160 --> 00:04:12.200
+dúvidas para vocês, tá bom?
+
+51
+00:04:12.200 --> 00:04:18.040
+Bom, aqui eu trouxe para vocês também, extrair do diagrama geral da nossa solução do CodeFlix,
+
+52
+00:04:18.040 --> 00:04:21.720
+a parte relacionada ao Admin do Catálogo de Vídeos, tá bom?
+
+53
+00:04:21.720 --> 00:04:27.320
+E aqui nós podemos ver aqui a nossa aplicação que nós estamos trabalhando, nós podemos
+
+54
+00:04:27.320 --> 00:04:32.160
+ver o Encoder de Vídeos, que é um outro serviço responsável por fazer o encode de
+
+55
+00:04:32.280 --> 00:04:37.200
+todos os vídeos que nós fazemos upload aqui no Catálogo de Vídeos, e aqui nós podemos
+
+56
+00:04:37.200 --> 00:04:44.760
+ver que esse Encoder de Vídeos, ele consome os dados do vídeo recém-criado via RedMQ.
+
+57
+00:04:44.760 --> 00:04:51.040
+Esse vídeo foi criado aqui pelo nosso serviço e ele foi enviado para um bucket de armazenamento
+
+58
+00:04:51.040 --> 00:04:58.440
+de vídeos RAW, então o vídeo cru, o vídeo conforme ele foi enviado para nós, beleza?
+
+59
+00:04:58.840 --> 00:05:03.880
+Bom, o Encoder vai consumir os dados aqui desse vídeo, vai fazer o encode do vídeo,
+
+60
+00:05:03.880 --> 00:05:08.720
+então vai enviar para um bucket de armazenamento de vídeos já encodados, e uma vez que o
+
+61
+00:05:08.720 --> 00:05:15.120
+Encoder faça isso, ele vai publicar no RedMQ que o vídeo já foi encodado, e nós teremos
+
+62
+00:05:15.120 --> 00:05:21.440
+aqui um listener para esse evento que veio lá do Encoder de Vídeos, e aqui nós atualizaremos
+
+63
+00:05:21.440 --> 00:05:24.520
+o status do vídeo, bom pessoal?
+
+64
+00:05:24.520 --> 00:05:31.600
+Bom, a nossa solução, a parte de infraestrutura, a topologia aqui da nossa arquitetura, da
+
+65
+00:05:31.600 --> 00:05:35.720
+nossa solução, é o que está descrito nesse pequeno diagrama que eu extraí de uma forma
+
+66
+00:05:35.720 --> 00:05:40.760
+mais simples, mais superficial, só para nós entendermos onde nós estamos trabalhando
+
+67
+00:05:40.760 --> 00:05:47.240
+e como nós vamos encaixar os conceitos de Domain Events aqui para resolver o nosso problema,
+
+68
+00:05:47.240 --> 00:05:48.240
+tá bom?
+
+69
+00:05:49.120 --> 00:05:54.520
+Eu trouxe também aqui um outro diagrama para vocês, que também ilustra todo o fluxo
+
+70
+00:05:54.520 --> 00:05:59.120
+de Domain Events, porém de uma outra forma, com outros nomes, eu extraí esse diagrama
+
+71
+00:05:59.120 --> 00:06:03.480
+de um site da Microsoft, que está explicando justamente como nós conseguimos implementar
+
+72
+00:06:03.480 --> 00:06:09.240
+Domain Events em aplicações do .NET, e aqui nós temos, começando pelo lado direito,
+
+73
+00:06:09.240 --> 00:06:17.120
+que uma entidade, ela emite um evento, no nosso caso nós vamos emitir eventos exclusivamente
+
+74
+00:06:17.120 --> 00:06:21.480
+dos agregados, não será todas as entidades, somente se aquela entidade for a raiz de
+
+75
+00:06:21.480 --> 00:06:23.640
+uma agregação, beleza?
+
+76
+00:06:23.640 --> 00:06:28.360
+E nessa raiz de agregação nós teremos a lista de eventos, a lista de Domain Events
+
+77
+00:06:28.360 --> 00:06:34.640
+que foram emitidos, que foram gerados, então nós enviaremos para a nossa camada de infraestrutura,
+
+78
+00:06:34.640 --> 00:06:40.240
+no nosso caso para o nosso Unit of Work, para o Entity Framework Save Chains, não sei se
+
+79
+00:06:40.240 --> 00:06:46.400
+vocês se recordam, e quando nós fizermos esse Save Chains, na verdade antes de nós
+
+80
+00:06:46.400 --> 00:06:52.480
+fazermos o Save Chains, nós vamos fazer o envio de todos os eventos, então a camada
+
+81
+00:06:52.480 --> 00:06:58.240
+de infraestrutura faz o envio dos eventos para um Domain Event Dispatcher, que seria
+
+82
+00:06:58.240 --> 00:07:03.520
+o Event Publisher, que nós vimos lá no diagrama, e esse componente ele é responsável por
+
+83
+00:07:03.520 --> 00:07:11.280
+verificar todos os handlers que se inscreveram para aquele tipo de evento específico, então
+
+84
+00:07:11.400 --> 00:07:18.400
+ele envia esses eventos para serem manipulados, serem tratados por todos esses event handlers,
+
+85
+00:07:18.400 --> 00:07:19.400
+beleza?
+
+86
+00:07:19.400 --> 00:07:23.080
+Isso aqui é a mesma coisa que nós vimos no primeiro diagrama, porém de uma forma diferente,
+
+87
+00:07:23.080 --> 00:07:26.960
+com nomes diferentes, porém nós conseguimos casar as duas coisas.
+
+88
+00:07:26.960 --> 00:07:33.440
+E é isso pessoal, espero que fique bastante claro, à medida que nós desenvolvermos os
+
+89
+00:07:33.440 --> 00:07:39.520
+Domain Events nas próximas aulas, e vocês vão ver como o Domain Events pode nos ajudar
+
+90
+00:07:39.520 --> 00:07:44.520
+a resolver os problemas do nosso dia-a-dia enquanto desenvolvedores de software.
+
+91
+00:07:44.520 --> 00:07:46.200
+Vejo vocês na nossa próxima aula.
+

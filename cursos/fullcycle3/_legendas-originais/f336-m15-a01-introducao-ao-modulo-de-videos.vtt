@@ -1,0 +1,254 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:02.080
+Opa! Fala, pessoal. Tudo bom?
+
+2
+00:00:02.160 --> 00:00:05.920
+Sejam muito bem-vindos e muito bem-vindas a mais uma aula e a mais um capítulo.
+
+3
+00:00:06.000 --> 00:00:09.960
+Na última aula, a gente encerrou a parte de infraestrutura e API ali.
+
+4
+00:00:10.120 --> 00:00:13.040
+Na verdade, a parte de API e testing end-to-end
+
+5
+00:00:13.120 --> 00:00:16.760
+da nossa parte do Cache Member, e agora a gente entra aqui no...
+
+6
+00:00:17.000 --> 00:00:17.840
+Vamos lá?
+
+7
+00:00:17.920 --> 00:00:20.920
+No vídeo, que é o carinha que a gente tanto esperava,
+
+8
+00:00:21.000 --> 00:00:24.000
+que é um dos carinhas que a gente vai mais utilizar,
+
+9
+00:00:24.080 --> 00:00:26.440
+filtros, utilizar periféricos de infra,
+
+10
+00:00:26.520 --> 00:00:29.320
+vai utilizar eventos, vai ser muito, muito bacana.
+
+11
+00:00:29.480 --> 00:00:32.000
+Então, a gente já fez ali o nosso Category,
+
+12
+00:00:32.080 --> 00:00:34.360
+a gente fez também o Genre, também o Cache Member,
+
+13
+00:00:34.440 --> 00:00:36.280
+a gente já fez até aqui,
+
+14
+00:00:36.360 --> 00:00:38.920
+e a gente parte, então, para o nosso vídeo.
+
+15
+00:00:39.000 --> 00:00:41.720
+E o que a gente vai ter de diferente no vídeo?
+
+16
+00:00:41.800 --> 00:00:45.160
+Se a gente relembrar aquele diagraminha que a gente fez lá no início,
+
+17
+00:00:45.720 --> 00:00:50.840
+até aqui todos utilizaram o Create, Delete, Get, Upgrade,
+
+18
+00:00:50.920 --> 00:00:52.360
+tudo ok,
+
+19
+00:00:52.440 --> 00:00:55.000
+porém, no vídeo, a gente vai ter alguns carinhas a mais.
+
+20
+00:00:55.080 --> 00:00:59.280
+A gente vai, por exemplo, precisar usar o Google Cloud Storage,
+
+21
+00:00:59.360 --> 00:01:00.920
+para salvar o nosso vídeo.
+
+22
+00:01:01.000 --> 00:01:02.760
+Também a gente vai precisar, não só o vídeo,
+
+23
+00:01:02.840 --> 00:01:06.040
+como as imagens, as imagens da capinha, as tangs, etc.
+
+24
+00:01:06.120 --> 00:01:07.920
+A gente vai precisar do nosso Google Storage,
+
+25
+00:01:08.000 --> 00:01:09.600
+Google Cloud Storage, na verdade.
+
+26
+00:01:09.680 --> 00:01:12.720
+A gente também vai precisar, na hora que a gente fazer o upload de um vídeo,
+
+27
+00:01:12.800 --> 00:01:16.040
+a gente tem que mandar uma notificação para o nosso serviço de encoding.
+
+28
+00:01:16.120 --> 00:01:19.440
+E esse serviço de encoding vai ser o responsável por encodar esse vídeo,
+
+29
+00:01:19.520 --> 00:01:24.320
+transformar esse vídeo, que é um vídeo ali em MP4 comum,
+
+30
+00:01:24.400 --> 00:01:27.120
+transformar isso em um vídeo preparado para streaming de vídeo,
+
+31
+00:01:27.200 --> 00:01:29.240
+porque um arquivo MP4 é um arquivo só,
+
+32
+00:01:29.320 --> 00:01:31.680
+não é um arquivo otimizado para streaming de vídeo.
+
+33
+00:01:31.760 --> 00:01:35.160
+O streaming de vídeo já acontece, tem as faixas de resolução,
+
+34
+00:01:35.240 --> 00:01:37.200
+tem N componentes ali,
+
+35
+00:01:37.280 --> 00:01:40.840
+então a gente precisa do encoding para transformar um vídeo comum, MP4,
+
+36
+00:01:40.920 --> 00:01:42.680
+em um arquivo ali,
+
+37
+00:01:42.760 --> 00:01:47.200
+feito para ser streamado através de browsers, de TVs, etc.
+
+38
+00:01:47.280 --> 00:01:48.000
+Ok?
+
+39
+00:01:48.080 --> 00:01:51.400
+Bom, dito isso também, a gente vai utilizar o RabbitMQ,
+
+40
+00:01:51.480 --> 00:01:53.360
+a gente vai utilizar o Google Cloud Storage,
+
+41
+00:01:53.440 --> 00:01:55.120
+a gente já vê que vai ser um pouco diferente,
+
+42
+00:01:55.200 --> 00:01:56.920
+um pouco não, vai ser bastante diferente
+
+43
+00:01:56.920 --> 00:02:00.280
+das outras agregações que a gente trabalhou,
+
+44
+00:02:00.360 --> 00:02:03.240
+Category, Genre, Cache Member, que foram muito massas,
+
+45
+00:02:03.320 --> 00:02:05.880
+mas o que envolvia ali era mais o banco de dados,
+
+46
+00:02:05.960 --> 00:02:09.080
+e realmente ali foi legal para a gente pegar bem a estrutura
+
+47
+00:02:09.160 --> 00:02:11.600
+da Clean Architecture, as camadas ali,
+
+48
+00:02:11.680 --> 00:02:14.240
+o fluxo de dependência, foi bem legal.
+
+49
+00:02:14.320 --> 00:02:17.080
+Mas agora a gente parte para um desafio um pouquinho maior,
+
+50
+00:02:17.160 --> 00:02:20.480
+que é trabalhar com o Rabbit, com mensageria, com eventos,
+
+51
+00:02:20.560 --> 00:02:23.040
+utilizar também uma estrutura externa de storage,
+
+52
+00:02:23.120 --> 00:02:25.440
+vai ser bem bacana utilizar isso tudo.
+
+53
+00:02:26.000 --> 00:02:26.720
+Ok?
+
+54
+00:02:26.800 --> 00:02:28.720
+E, bom, essa aula aqui era uma introdução,
+
+55
+00:02:28.800 --> 00:02:30.840
+nas próximas aulas a gente vai pegar um pouquinho
+
+56
+00:02:30.920 --> 00:02:32.480
+de cada parte dessa aqui, um pouquinho do Rabbit,
+
+57
+00:02:32.560 --> 00:02:34.240
+um pouquinho também do Google Cloud Storage,
+
+58
+00:02:34.320 --> 00:02:35.600
+para a gente falar um pouquinho deles,
+
+59
+00:02:35.680 --> 00:02:37.000
+e também para a gente se preparar
+
+60
+00:02:37.080 --> 00:02:39.320
+para partir para a parte prática daqui a pouco.
+
+61
+00:02:39.400 --> 00:02:40.240
+Beleza?
+
+62
+00:02:40.320 --> 00:02:41.760
+Bom, muito obrigado por estar comigo em mais uma aula,
+
+63
+00:02:41.840 --> 00:02:43.480
+e até a próxima. Abração. Valeu.
+

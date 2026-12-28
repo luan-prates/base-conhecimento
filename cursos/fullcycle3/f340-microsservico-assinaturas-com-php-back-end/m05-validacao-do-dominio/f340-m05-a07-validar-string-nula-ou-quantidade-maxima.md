@@ -1,0 +1,39 @@
+---
+tipo: aula
+curso: "Full Cycle 3.0"
+disciplina: "Microsserviço: Assinaturas com PHP (Back-end)"
+modulo: "Validação do Domínio"
+aula: 7
+titulo: "Validar string nula ou quantidade máxima"
+duracao: "10:22"
+status: transcrita
+conteudo_id: 12775
+video_id: "6ca56415-af1c-4d0f-b8c3-2e37d92c4ed3"
+temas: []
+---
+
+# Validar string nula ou quantidade máxima
+
+[Full Cycle 3.0](../../00-full-cycle-3.md) › [Microsserviço: Assinaturas com PHP (Back-end)](../f340-microsservico-assinaturas-com-php-back-end.md) › [Validação do Domínio](f340-m05-validacao-do-dominio.md)
+
+← [Customizando a quantidade de mínima de caracteres](../m05-validacao-do-dominio/f340-m05-a06-customizando-a-quantidade-de-minima-de-caracteres.md) · [Criando teste para garantir que a entidade esteja validada](../m06-validando-a-entidade-de-plano-tdd/f340-m06-a01-criando-teste-para-garantir-que-a-entidade-esteja.md) →
+
+## Transcrição
+
+**[00:00]** então agora a gente chegou em um outro teste, que é bem interessante, não um teste, mas uma implementação que é o seguinte imagina que a gente tem uma description, um valor de uma description, e essa description pode ser NULL beleza, é comum acontecer isso, mas se esse valor for diferente de NULL, a gente vai ter uma quantidade máxima de caracteres então é justamente essa validação que nós vamos criar, eventualmente vai precisar de outras validações, você pode ir criando a medida que precisar vai de cada sistema, mas enfim, então vamos criar esse segundo cenário vamos começar com o novo teste aqui então esse teste vai ser show be NULL and for maxStringLength basicamente é isso ele pode ser NULL, mas se formar, tem uma quantidade máxima de caracteres para esse string então a gente passa a nossa função aqui, nossa clauser e aqui a gente vai usar a nossa implementação, então pega o nosso domenio validation eu vou chamar esse cara de, por exemplo, strCAN NULL and maxLength beleza, nesse primeiro cenário aqui, eu vou passar aqui no value, eu vou definir o nome do parâmetro, vai ser value e eu vou passar um NULL isso daqui não tem que instalar um exception, então não espera um exception só que, ao fazer isso, esse teste vai dar um warning, porque não tem nenhum teste nele a gente vai resolver isso também então vamos lá fazer a nossa implementação public static function
+
+**[01:40]** ela retorna um void, a gente espera que é um parâmetro string que pode ser NULL com o nome de value cujo valor de full é NULL beleza isso aqui já faz passar ou seja, já apagou isso aqui aí ele vai dar um warning, porque não tem nenhuma exceção a gente já resolve isso esse cara não tem nenhuma exceção e como passou, a ideia é justamente que não explora um exception nesse caso vou fazer aqui expect só para ter alguma coisa true to be true aqui já tem uma exceção, já para aquele risco e o comportamento é exatamente como a gente espera então, beleza o primeiro cenário já foi desenhado no segundo cenário eu já vou passar aqui faker eu vou gerar uma quantidade absurda de caracteres de caracteres e no value eu passo este valor então veja agora eu informo o valor, mas ele ultrapassa a quantidade máxima de caracteres qual vai ser a quantidade máxima de caracteres?
+
+**[03:10]** por hora vou deixar com 255 mas a gente vai poder passar uma vez também um close a exception a gente espera que seja do nosso domain, validation exception opa domain anti-validation exception e eu já vou personalizar também, não personalizar mas eu vou esperar aqui a mensagem vamos passar aqui qual vai ser a mensagem? posso até pegar a mesma mensagem que a gente tem nesse max legal e o do max perfeito esse aqui já tem que dar um exception se eu rodar aqui não vai passar porque a gente não fez a implementação para passar por esse teste olha só, está dando uma série de erros aqui muito bom agora vamos o que deu erro?
+
+**[04:14]** domain, validator, teste está certo deu um exception assim como tem que dar mesmo se eu estou vendo isso não é um erro de sintax da linguagem se importa alguma coisa ali sem querer não, está ok beleza, então vamos fazer esse cara aqui agora passar porque o nosso teste aqui já está ok então por que aquilo deu erro? porque não estourou o exception então vamos estourar o exception então como esse cara pode ser nulo então vou ver se ele é vazio então se o nosso value é vazio não precisa estourar o exception mas se ele não for vazio se ele não for vazio e a quantidade de caracteres dele, então o value no caso nsderlang a quantidade de caracteres desse nosso value for maior, por enquanto você está aqui mesmo do que 255 aí tem que estourar o exception então true new entity validation exception com qual mensagem? com esta mensagem que a gente definiu aqui perfeito então agora teoricamente já tem que passar opa, está dando um erro aqui vamos ver aqui por que porque já existe algum com esse mesmo nome isso é um ponto bem importante a gente tem que tomar bastante cuidado porque ele está falando que já existe um teste com esse mesmo nome aqui aí ó, está vendo que eu dupliquei os testes e então dupliquei o teste aqui o mesmo nome e ia dar esse exception mesmo
+
+**[05:54]** então should be null and max square entity close exception when string math beleza, então essa mensagem já está bem clara do que está acontecendo beleza, passou certinho se a gente quiser ter certeza é o que eu vou fazer aqui vou passar aqui só para falhar vou deixar um as que vai ter a quantidade menor que é 255 que vai dar um exception ou seja, não vai passar pelo nosso teste perfeito só para garantir que a nossa validação está funcionando e beleza, próximo cenário vamos definir o nosso length aqui um custom length agora que eu passo um custom length vamos separar o tamanho de length a quantidade máxima de caracteres eu vou deixar como 2 então aqui agora eu passo 3 caracteres vou passar aqui um ABC B a quantidade máxima vai ser 2 então ele tem que falar aqui que a mensagem de quantidade máxima é 2 maravilha
+
+**[07:34]** vamos ver aqui agora criou o nosso parâmetro int length recebendo o valor de 255 e agora a gente consegue personalizar tudo isso daqui a quantidade máxima é personalizada e aqui eu escapo o nosso string beleza agora passou bonitinho aí você pode testar aqui vários cenários para falhar para garantir que realmente está ok por exemplo, eu vou passar aqui um criter aí já não vai estourar exception nosso teste já não passa beleza conforme a gente esperava não estourou exception no terceiro cenário cuidado aqui para mudar o nome do teste agora a gente vai passar também com uma custom message agora vamos criar aqui um terceiro opção exception message com o valor de o nome desse parâmetro vai ser por exemplo eu pego aqui de cima e aqui eu passo a mensagem personalizada que é o que eu espero vamos definir nosso exception aqui nós temos nossa
+
+**[09:18]** string message com o valor default de NULL e agora eu passo ela aqui perfeito vamos ver passou aí se você quiser ter certeza pode vir aqui e mudar as mensagens e garantir que realmente está pegando a mensagem certinha mas já está funcionando então com isso agora a gente tem o nosso domain validator que por enquanto vai atender muito bem vai atender super bem com isso que a gente já consegue garantir que a entidade vai estar sempre no estado esperado por exemplo a nossa entidade aqui de plano a gente vai garantir que o nome vai ter um total de caracteres que o descrever pode ser NULL por exemplo, mas vai ter um total máximo de caracteres então tudo isso e muito mais a gente já consegue dar a partir de agora é isso aí e bora continuar
+
+---
+
+← [Customizando a quantidade de mínima de caracteres](../m05-validacao-do-dominio/f340-m05-a06-customizando-a-quantidade-de-minima-de-caracteres.md) · [Criando teste para garantir que a entidade esteja validada](../m06-validando-a-entidade-de-plano-tdd/f340-m06-a01-criando-teste-para-garantir-que-a-entidade-esteja.md) →

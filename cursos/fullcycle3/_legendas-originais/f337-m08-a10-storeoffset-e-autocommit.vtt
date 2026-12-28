@@ -1,0 +1,470 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.000
+Olá! Seja muito bem-vindo a mais uma aula
+
+2
+00:00:04.000 --> 00:00:07.000
+aqui do nosso curso, e na aula de hoje nós vamos falar sobre duas propriedades
+
+3
+00:00:07.000 --> 00:00:12.000
+muito importantes aqui do nosso Consumer Config, tá? É uma parte mais teórica, é
+
+4
+00:00:12.000 --> 00:00:16.000
+algo que o Wesley, inclusive, explica lá no curso sobre Kafka, tá? Mas eu acho que
+
+5
+00:00:16.000 --> 00:00:20.000
+vale muito a pena nós relembrarmos esse conceito, para que fique bem fixado,
+
+6
+00:00:20.000 --> 00:00:24.000
+porque eu já vi muito problema acontecendo por falta de entendimento
+
+7
+00:00:24.000 --> 00:00:28.000
+nesses conceitos, beleza? Então vamos lá. Nós vamos falar primeiro sobre o
+
+8
+00:00:28.000 --> 00:00:33.000
+produto enableAutoCommit, que por default é true, tá? Então como o próprio nome
+
+9
+00:00:33.000 --> 00:00:38.000
+sugere, quando nós colocamos esse AutoCommit como true, que novamente é um
+
+10
+00:00:38.000 --> 00:00:44.000
+comportamento padrão, o próprio client do Kafka, ele vai comitar as mensagens
+
+11
+00:00:44.000 --> 00:00:49.000
+em um intervalo específico. Então imagina que a gente tenha configurado aqui uma
+
+12
+00:00:49.000 --> 00:00:53.000
+outra propriedade também que está relacionada ao AutoCommit, que seria o
+
+13
+00:00:53.000 --> 00:00:58.000
+AutoCommitInterval, que por default é 5.000, 5.000 milissegundos, que significa
+
+14
+00:00:58.000 --> 00:01:04.000
+5 segundos, tá? Então o commit da mensagem, o commit dos offsets de cada
+
+15
+00:01:04.000 --> 00:01:10.000
+partição, vai acontecer a cada 5 segundos, beleza? E o que significa commit de uma
+
+16
+00:01:10.000 --> 00:01:14.000
+mensagem? Quando nós comitamos um determinado offset para uma determinada
+
+17
+00:01:14.000 --> 00:01:19.000
+partição, nós estamos dizendo que para aquele consumer group, para aquele tópico,
+
+18
+00:01:19.000 --> 00:01:24.000
+naquela partição, o último offset lido foi aquele. Então se nós dermos um
+
+19
+00:01:24.000 --> 00:01:30.000
+offset, por exemplo, na partição 0, ou melhor, vamos voltar aqui, se nós dermos um
+
+20
+00:01:30.000 --> 00:01:37.000
+commit na partição 0 para o offset 10, por exemplo, significa que se a aplicação
+
+21
+00:01:37.000 --> 00:01:42.000
+cair naquele exato momento, a gente não vai ter nenhum problema. Por quê? Porque
+
+22
+00:01:42.000 --> 00:01:46.000
+quando a aplicação subir de novo e um consumidor se inscrever naquele tópico,
+
+23
+00:01:46.000 --> 00:01:51.000
+naquela partição, ele vai começar a ler a partir da mensagem 11, porque o Kafka
+
+24
+00:01:51.000 --> 00:01:56.000
+salvou que para aquele consumer group, para aquele tópico, para aquela partição, o
+
+25
+00:01:56.000 --> 00:02:01.000
+último offset consumido foi o offset 10, beleza? Então isso é comitar uma mensagem,
+
+26
+00:02:01.000 --> 00:02:07.000
+é salvar a informação do último offset lido, consumido, lá no Kafka, a informação
+
+27
+00:02:07.000 --> 00:02:14.000
+salva lá no Kafka, beleza? Então nós vamos ter ali, a cada 5 segundos, um commit
+
+28
+00:02:14.000 --> 00:02:18.000
+acontecendo, é uma thread que roda aqui em background, a partir do momento que nós
+
+29
+00:02:18.000 --> 00:02:23.000
+criamos o nosso consumidor, que vai fazendo essas requisições lá para o Kafka,
+
+30
+00:02:23.000 --> 00:02:29.000
+dizendo qual foi o último offset lido, tá? E bom, aí aqui a gente já pode ter um
+
+31
+00:02:29.000 --> 00:02:34.000
+problema, tá? Qual que seria o problema? Imagina que nós configuramos aqui, que está
+
+32
+00:02:34.000 --> 00:02:40.000
+como 5 milissegundos, e o nosso consumidor, ele leu o offset 1, leu o offset 2, leu o
+
+33
+00:02:40.000 --> 00:02:47.000
+offset 3, e ele nos entregou também a mensagem de offset 4, tá? O consumidor foi
+
+34
+00:02:47.000 --> 00:02:53.000
+lá, entregou a mensagem de offset 4 para a nossa aplicação, e logo em seguida
+
+35
+00:02:53.000 --> 00:02:58.000
+aconteceu um processo de commit, logo em seguida venceu os 5 segundos, e um commit
+
+36
+00:02:58.000 --> 00:03:03.000
+aconteceu do offset 4, porém, o nosso message handler ainda não consumiu a mensagem,
+
+37
+00:03:03.000 --> 00:03:09.000
+ainda não processou essa mensagem, tá? Porque a partir do momento que o nosso
+
+38
+00:03:09.000 --> 00:03:13.000
+consumidor, o nosso client do Kafka, entrega uma mensagem para a nossa
+
+39
+00:03:13.000 --> 00:03:20.000
+aplicação, aquela mensagem, por padrão, por default, ela já pode ser comitada, tá?
+
+40
+00:03:20.000 --> 00:03:25.000
+Por padrão, a gente pode alterar isso. Então, o nosso client do Kafka entregou a
+
+41
+00:03:25.000 --> 00:03:30.000
+mensagem 4, e logo em seguida, antes da nossa aplicação ter tempo de processar
+
+42
+00:03:30.000 --> 00:03:35.000
+essa mensagem, essa mensagem já foi comitada, só que aconteceu um erro no nosso
+
+43
+00:03:35.000 --> 00:03:40.000
+processamento, e a nossa aplicação caiu. Qual que é o problema disso? Nós vamos
+
+44
+00:03:40.000 --> 00:03:45.000
+ter uma mensagem sem ser consumida, porque quando a nossa aplicação subir de novo,
+
+45
+00:03:45.000 --> 00:03:49.000
+quando uma instância se conectar àquele tópico específico, aquela partição
+
+46
+00:03:49.000 --> 00:03:55.000
+específica, a mensagem que será entregue será a mensagem a partir do offset 5, e a
+
+47
+00:03:55.000 --> 00:04:00.000
+mensagem 4, ela nunca mais será processada, tá? Então é algo que nós temos que ter
+
+48
+00:04:00.000 --> 00:04:05.000
+em mente. E, bom, como que nós alteramos esse comportamento? Eu quero que o Kafka
+
+49
+00:04:05.000 --> 00:04:11.000
+comite simplesmente mensagens que, de fato, foram consumidas, que, de fato, foram
+
+50
+00:04:11.000 --> 00:04:16.000
+processadas com sucesso pela minha aplicação, tá? A primeira delas, e mais
+
+51
+00:04:16.000 --> 00:04:23.000
+óbvia, seria nós colocarmos aqui o enable-out-commit como falso. Dessa forma, nós
+
+52
+00:04:23.000 --> 00:04:27.000
+temos que, de forma explícita, comitar as mensagens processadas. Então, nós teríamos
+
+53
+00:04:27.000 --> 00:04:31.000
+aqui no nosso execute-assync, após o processamento de cada mensagem, nós
+
+54
+00:04:31.000 --> 00:04:38.000
+poderíamos chamar aqui o nosso consumer e dar um commit passando a mensagem que
+
+55
+00:04:38.000 --> 00:04:43.000
+nós lemos, tá? Então, nós podemos aqui, primeiro nós precisamos ler a mensagem,
+
+56
+00:04:43.000 --> 00:04:50.000
+claro, né? Nós vamos ter aqui consumer e consume. Nós temos o método consume que
+
+57
+00:04:50.000 --> 00:04:54.000
+nos retorna as mensagens, e nós vamos passar esse retorno desse método aqui
+
+58
+00:04:54.000 --> 00:04:58.000
+para o commit, para que ele faça o commit desse offset, tá? Então, beleza.
+
+59
+00:04:58.000 --> 00:05:03.000
+Dessa forma, nós garantimos que uma mensagem será comitada simplesmente após o
+
+60
+00:05:03.000 --> 00:05:07.000
+processamento. Bom, essa é uma maneira segura, mas qual que é o problema dessa
+
+61
+00:05:07.000 --> 00:05:11.000
+abordagem? Por que que nós não utilizamos essa abordagem sempre? Porque essa
+
+62
+00:05:11.000 --> 00:05:15.000
+abordagem é muito indeficiente. Muitas vezes nós utilizamos o Kafka, né? Na
+
+63
+00:05:15.000 --> 00:05:19.000
+maioria das vezes, porque é uma das maiores vantagens do Kafka, é pelo
+
+64
+00:05:19.000 --> 00:05:23.000
+throughput que nós conseguimos alcançar utilizando o Kafka, né? Ele nos entrega
+
+65
+00:05:23.000 --> 00:05:27.000
+as mensagens de uma forma muito rápida, com alto throughput, e a ideia é que a
+
+66
+00:05:27.000 --> 00:05:31.000
+gente processa as mensagens da forma mais rápida possível, e nós termos um
+
+67
+00:05:31.000 --> 00:05:35.000
+commit após o processamento de cada mensagem, ou seja, nós estamos fazendo um
+
+68
+00:05:35.000 --> 00:05:38.000
+IO, nós estamos mandando uma requisição para o Kafka, esperando ele nos responder,
+
+69
+00:05:38.000 --> 00:05:42.000
+isso é extremamente ineficiente, tá? Então, a gente diminui o poder de
+
+70
+00:05:42.000 --> 00:05:46.000
+processamento da nossa aplicação drasticamente. Então, geralmente a gente
+
+71
+00:05:46.000 --> 00:05:50.000
+não quer esse comportamento, tá? O ideal mesmo é nós mantermos o auto
+
+72
+00:05:50.000 --> 00:05:56.000
+commit como true, e nós utilizarmos aí uma outra abordagem para nós
+
+73
+00:05:56.000 --> 00:06:01.000
+garantirmos o processamento da mensagem. Porém, não é errado, tá? Se você quiser
+
+74
+00:06:01.000 --> 00:06:06.000
+de fato essa opção aqui de fazer o commit manualmente, também não é um
+
+75
+00:06:06.000 --> 00:06:10.000
+problema, tá? Vai depender aí dos seus requerimentos, vai depender do que a
+
+76
+00:06:10.000 --> 00:06:14.000
+sua aplicação precisa. Então tá, então vamos pensar agora em uma forma
+
+77
+00:06:14.000 --> 00:06:17.000
+intermediária, uma forma em que nós temos o auto commit, que nós não
+
+78
+00:06:17.000 --> 00:06:21.000
+precisamos ficar comentando cada mensagem, mas que a gente tem aí um mínimo de
+
+79
+00:06:21.000 --> 00:06:25.000
+garantia de que uma mensagem será comentada simplesmente após o
+
+80
+00:06:25.000 --> 00:06:29.000
+processamento. Nós conseguimos fazer isso da seguinte forma, nós voltamos
+
+81
+00:06:29.000 --> 00:06:34.000
+aqui o enable auto commit para true, e nós vamos setar uma outra propriedade
+
+82
+00:06:34.000 --> 00:06:40.000
+que é enable out-of-set store, e nós vamos colocar esse out-of-set store
+
+83
+00:06:40.000 --> 00:06:46.000
+aqui para false, que por default é true também. E o que é esse cara aqui? O que é um
+
+84
+00:06:46.000 --> 00:06:52.000
+out-of-set store? Quando o enable out-of-set store está igual a true, que é o padrão,
+
+85
+00:06:52.000 --> 00:06:57.000
+antes do client do Kafka nos entregar a mensagem, antes de ele entregar a
+
+86
+00:06:57.000 --> 00:07:03.000
+mensagem para a aplicação, ele já marca esse offset como um offset
+
+87
+00:07:03.000 --> 00:07:07.000
+consumido. E o que isso significa? Isso significa que no momento em que
+
+88
+00:07:07.000 --> 00:07:13.000
+acontecer ali o processo do commit, essa mensagem será comitada. Então antes
+
+89
+00:07:13.000 --> 00:07:17.000
+de entregar, antes de processar, nós já temos essa mensagem marcada como
+
+90
+00:07:17.000 --> 00:07:22.000
+processada em memória. Isso acontece tudo em memória, não acontece nenhuma
+
+91
+00:07:22.000 --> 00:07:27.000
+requisição para o Kafka, nem nada do tipo. A única vez que o nosso consumidor
+
+92
+00:07:27.000 --> 00:07:32.000
+se comunica com o Kafka nesse processo é para fazer o commit. Então lembre disso,
+
+93
+00:07:32.000 --> 00:07:38.000
+offset store acontece em memória, commit acontece no Kafka mesmo. Beleza?
+
+94
+00:07:38.000 --> 00:07:43.000
+Então, com o out-of-set store igual a true, antes da mensagem ser entregue ao nosso
+
+95
+00:07:43.000 --> 00:07:47.000
+consumidor, imediatamente antes da mensagem ser entregue, ela já é marcada como
+
+96
+00:07:47.000 --> 00:07:53.000
+processada. Se nós deixarmos como false, nós mesmos precisamos dizer para o client
+
+97
+00:07:53.000 --> 00:07:57.000
+do Kafka que aquela mensagem foi processada e no momento em que acontecer
+
+98
+00:07:57.000 --> 00:08:01.000
+o commit, beleza, aquele offset pode ser comitado. E a única coisa que nós
+
+99
+00:08:01.000 --> 00:08:05.000
+precisamos fazer aqui, ao invés de nós darmos um commit, igual mostrei
+
+100
+00:08:05.000 --> 00:08:11.000
+anteriormente, nós podemos chamar o nosso consumer e dar um offset, um store
+
+101
+00:08:11.000 --> 00:08:15.000
+offset, um store offset também passando o retorno do nosso método consume,
+
+102
+00:08:15.000 --> 00:08:19.000
+passando ali como parâmetro a própria mensagem que já contém as informações
+
+103
+00:08:19.000 --> 00:08:26.000
+de tópico, partição e offset, beleza? Dessa forma, uma mensagem simplesmente
+
+104
+00:08:26.000 --> 00:08:32.000
+será comitada após o seu offset ter sido marcado como processado e isso acontece
+
+105
+00:08:32.000 --> 00:08:36.000
+no momento em que nós informamos que aquela mensagem foi processada, tá?
+
+106
+00:08:36.000 --> 00:08:40.000
+Então, nós processamos toda essa mensagem e ao final dizemos, olha,
+
+107
+00:08:40.000 --> 00:08:45.000
+consumidor, faça o store desse offset, salve em memória esse offset e quando
+
+108
+00:08:45.000 --> 00:08:50.000
+o commit acontecer, passa o commit desse offset. Então, essa daqui é exatamente
+
+109
+00:08:50.000 --> 00:08:54.000
+a configuração que nós vamos manter, tá? Nós vamos manter o out-commit como
+
+110
+00:08:54.000 --> 00:08:59.000
+true e o out-offset store como falso e nós temos ali o melhor dos dois mundos,
+
+111
+00:08:59.000 --> 00:09:05.000
+nós temos um auto-throwput e nós temos ali uma mínima garantia de que nós não
+
+112
+00:09:05.000 --> 00:09:09.000
+vamos deixar uma mensagem sem ser processada, nós não vamos comentar uma
+
+113
+00:09:09.000 --> 00:09:14.000
+mensagem antes dela ser corretamente processada, tá? Então, espero que você
+
+114
+00:09:14.000 --> 00:09:18.000
+tenha entendido, espero que você tenha gostado, eu já vi a falta de
+
+115
+00:09:18.000 --> 00:09:22.000
+entendimento desses conceitos causar muitos problemas em empresas grandes, tá?
+
+116
+00:09:22.000 --> 00:09:25.000
+Então, é muito importante que isso fique bem claro. Espero que você esteja gostando
+
+117
+00:09:25.000 --> 00:09:27.000
+e nós nos vemos na nossa próxima aula.
+

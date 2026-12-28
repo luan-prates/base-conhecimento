@@ -1,0 +1,422 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.880
+Olá, seja muito bem-vindo a mais uma aula aqui do nosso curso, e na aula de hoje nós
+
+2
+00:00:03.880 --> 00:00:06.380
+continuaremos com a refatoração no nosso consumidor.
+
+3
+00:00:06.380 --> 00:00:09.960
+Então, se nós dermos uma olhada aqui em categoria Consumer, nós veremos que nós
+
+4
+00:00:09.960 --> 00:00:16.000
+recebemos, através do nosso construtor, a injeção do IOptions de Kafka Configuration.
+
+5
+00:00:16.000 --> 00:00:20.120
+Esse Kafka Configuration, ele é utilizado para nós instanciarmos o nosso consumer
+
+6
+00:00:20.120 --> 00:00:24.840
+config e para nós também obtermos o nome do tópico no qual nós vamos nos
+
+7
+00:00:24.840 --> 00:00:28.320
+inscrever. Bom, nós obtemos aqui o Bootstrap Servers,
+
+8
+00:00:28.960 --> 00:00:33.480
+a partir de Configuration.BootstrapServers, e nós obtemos o grupo ID a partir de
+
+9
+00:00:33.480 --> 00:00:43.080
+Configuration.CategoryConsumer.GrupoID. O tópico vem de Configuration.CategoryConsumer.Topic.
+
+10
+00:00:43.080 --> 00:00:46.680
+E qual é o problema dessa abordagem? Nós estamos colocando aqui dentro uma referência
+
+11
+00:00:46.680 --> 00:00:51.000
+explícita ao consumidor de categoria, e se nós quisermos transformar esse consumidor
+
+12
+00:00:51.000 --> 00:00:55.560
+em algo genérico, nós não podemos fazer isso. Então, nós vamos reestruturar a nossa
+
+13
+00:00:55.560 --> 00:01:00.080
+classe de configuração. Esse Bootstrap Servers, que está aqui dentro de Kafka
+
+14
+00:01:00.080 --> 00:01:05.680
+Configuration, nós vamos remover daqui, e nós vamos colocar ele aqui dentro de
+
+15
+00:01:05.680 --> 00:01:10.040
+Kafka Consumer Configuration. Agora, Bootstrap Servers pertencerá a
+
+16
+00:01:10.040 --> 00:01:14.440
+cada uma das instâncias de Kafka Consumer Configuration. Então,
+
+17
+00:01:14.440 --> 00:01:18.920
+quando nós tivermos aqui o gmConsumer, por exemplo, nós teremos aqui a
+
+18
+00:01:18.920 --> 00:01:22.880
+propriedade Bootstrap Servers para esse gmConsumer, onde que seja a mesma, tá?
+
+19
+00:01:22.880 --> 00:01:27.520
+Então, nós vamos ter que replicar aqui o Bootstrap Servers para cada um dos
+
+20
+00:01:27.520 --> 00:01:31.320
+consumidores, mas eu não enxergo esse como um problema. Na verdade, até nos dá uma
+
+21
+00:01:31.320 --> 00:01:36.120
+flexibilidade maior, caso a gente tenha que consumir mensagens de um outro
+
+22
+00:01:36.120 --> 00:01:39.520
+broker, por exemplo. Então, já ajustei o App Settings para
+
+23
+00:01:39.520 --> 00:01:45.080
+colocar Bootstrap Servers abaixo de Category Consumer. Eu vou ajustar também o App Settings
+
+24
+00:01:45.080 --> 00:01:51.800
+do projeto de Patches End-to-End. Ajustado, vou fechar aqui. Agora, se nós
+
+25
+00:01:51.800 --> 00:01:57.400
+navegarmos até Category Consumer, nós vamos ter um erro, claro. E agora, ao invés de nós
+
+26
+00:01:57.400 --> 00:02:03.000
+recebermos aqui Kafka Configuration, nós receberemos um Kafka Consumer
+
+27
+00:02:03.000 --> 00:02:07.800
+Configuration. Nós não vamos receber, por enquanto, através de um Ioptions, tá?
+
+28
+00:02:07.800 --> 00:02:13.920
+Nós vamos ter que criar essa instância através de um Service Provider ou
+
+29
+00:02:13.920 --> 00:02:18.800
+através de um Builder manual. Nós iremos criar aqui essa instância manualmente.
+
+30
+00:02:18.800 --> 00:02:22.200
+Daqui a pouco nós veremos como nós iremos fazer isso, mas nós iremos receber
+
+31
+00:02:22.200 --> 00:02:27.600
+aqui um Kafka Consumer Configuration, sem estar encapsulado em um Ioptions.
+
+32
+00:02:27.600 --> 00:02:32.600
+Beleza? Vamos colocar aqui, Configuration, e agora nós não precisamos mais de um
+
+33
+00:02:32.600 --> 00:02:37.600
+Category Consumer aqui dentro, transformando isso em uma configuração
+
+34
+00:02:37.600 --> 00:02:44.400
+mais genérica. Beleza? Outra coisa que nós precisamos alterar aqui é o seguinte, nós
+
+35
+00:02:44.400 --> 00:02:49.800
+estamos aqui colocando de forma explícita, Category Payload Model, para nós
+
+36
+00:02:49.800 --> 00:02:54.000
+obtermos o nosso Handler. Então, ao invés de nós termos aqui de forma explícita, nós
+
+37
+00:02:54.000 --> 00:03:01.700
+vamos criar um tipo genérico, vamos chamar aqui de T-Message, T-Message, e aqui nós
+
+38
+00:03:01.700 --> 00:03:09.800
+vamos colocar uma restrição, where T-Message, opa, deixa eu colar aqui, T-Message é uma
+
+39
+00:03:09.800 --> 00:03:16.100
+classe. Beleza? E aqui nós já podemos substituir esse Message Handler de
+
+40
+00:03:16.100 --> 00:03:21.700
+Category Payload Model por T-Message. Aqui na descerilização podemos fazer a
+
+41
+00:03:21.700 --> 00:03:28.300
+mesma coisa. E bom, apenas um pequeno detalhe aqui, nós temos que, nós estamos
+
+42
+00:03:28.300 --> 00:03:33.300
+considerando todas as mensagens que elas estão no formato de Message Model.
+
+43
+00:03:33.300 --> 00:03:38.700
+Então, se nós olharmos aqui, Message Model possui um Payload. Pode não ser esse o caso
+
+44
+00:03:38.700 --> 00:03:43.600
+todas as vezes, tá? Para o nosso exemplo, nós vamos ter sempre essa mesma estrutura
+
+45
+00:03:43.600 --> 00:03:47.700
+porque nós estamos trabalhando com o Kafka Connect, e o Kafka Connect nos entrega
+
+46
+00:03:47.700 --> 00:03:52.000
+uma mensagem com várias propriedades, e uma propriedade chamada Payload, que é de
+
+47
+00:03:52.000 --> 00:03:55.900
+fato o que nos interessa. Mas às vezes não, às vezes nós vamos ter ali o que nos
+
+48
+00:03:55.900 --> 00:04:00.900
+interessa na própria raiz da mensagem. Então, nós podemos aqui refatorar, para
+
+49
+00:04:00.900 --> 00:04:04.300
+transformar isso em algo mais genérico ainda, sem referenciar diretamente o
+
+50
+00:04:04.300 --> 00:04:08.500
+Message Model, mas como nós já conhecemos o nosso cenário, nós podemos deixar
+
+51
+00:04:08.500 --> 00:04:12.800
+dessa forma, tá? Podemos deixar aqui o Message Model explícito aqui, porque
+
+52
+00:04:12.800 --> 00:04:17.900
+todos os consumidores esperam uma mensagem do tipo Message Model, e
+
+53
+00:04:17.900 --> 00:04:21.400
+simplesmente o tipo genérico aqui dentro, que ele vai variar. Então, nós
+
+54
+00:04:21.400 --> 00:04:25.800
+colocamos te-message aqui, e bom, nós já podemos observar que nós não temos
+
+55
+00:04:25.800 --> 00:04:29.900
+nenhuma referência à categoria aqui dentro. Essa classe, ela se tornou
+
+56
+00:04:29.900 --> 00:04:33.800
+totalmente genérica, com exceção do nome, né? Se nós olharmos aqui, nós temos
+
+57
+00:04:33.900 --> 00:04:38.600
+ainda a categoria Consumer. Então, nós vamos renomear essa classe, vamos chamá-la
+
+58
+00:04:38.600 --> 00:04:45.400
+de Kafka Consumer, beleza? Aqui nós precisamos passar um
+
+59
+00:04:45.400 --> 00:04:50.600
+te-message, o nosso ilogger de Kafka Consumer de te-message. Vamos fazer a
+
+60
+00:04:50.600 --> 00:04:57.200
+mesma coisa aqui dentro dessa propriedade privada read-only, e beleza, eu
+
+61
+00:04:57.200 --> 00:05:01.300
+acho que nós não temos que alterar mais nada aqui nessa classe. Porém, o
+
+62
+00:05:01.300 --> 00:05:05.200
+problema que nós temos, é que nós precisamos de receber esse
+
+63
+00:05:05.200 --> 00:05:09.000
+configuration aqui dentro, e cada um dos nossos consumidores, ou cada um dos
+
+64
+00:05:09.000 --> 00:05:13.300
+nossos message handlers, precisa de um Kafka Consumer Configuration
+
+65
+00:05:13.300 --> 00:05:18.400
+diferente, e aí que entra o nosso Builder customizado. Então, se nós olharmos
+
+66
+00:05:18.400 --> 00:05:23.900
+aqui em Service Registration Extensions, nós já vemos um erro aqui dentro, e o que
+
+67
+00:05:23.900 --> 00:05:30.600
+nós podemos fazer, é o seguinte, nós vamos remover esse Kafka Consumer daqui, tá?
+
+68
+00:05:31.300 --> 00:05:36.700
+Deixa eu pegar a referência aqui, para nós conseguirmos criar esse Builder de
+
+69
+00:05:36.700 --> 00:05:41.900
+uma forma mais simples e mais rápida. Na verdade, nós podemos até deixar o
+
+70
+00:05:41.900 --> 00:05:50.800
+tipo, tá? Podemos deixar aqui como sendo um Kafka Consumer de Message, não de
+
+71
+00:05:50.800 --> 00:05:56.800
+Message Model, mas de Category Payload Model, dessa forma. Aqui dentro, nós
+
+72
+00:05:56.800 --> 00:06:00.500
+podemos passar a lógica de criação dessa instância, nós vamos receber como
+
+73
+00:06:00.500 --> 00:06:06.500
+parâmetro um Provider, e aqui nós vamos colocar o nosso Builder.
+
+74
+00:06:06.500 --> 00:06:12.800
+Então, deixa eu ajustar aqui, beleza. E o que nós teremos? Nós iremos retornar
+
+75
+00:06:12.800 --> 00:06:18.400
+aqui um new Kafka Consumer, onde nós esperamos receber uma configuração
+
+76
+00:06:18.400 --> 00:06:23.900
+como parâmetro, então nós teremos aqui Configuration, nós podemos obter
+
+77
+00:06:23.900 --> 00:06:27.100
+Configuration a partir do nosso próprio Provider, que nós recebemos como
+
+78
+00:06:27.200 --> 00:06:33.900
+parâmetro, GetRequiredService, nós vamos obter aqui um IOptions de Kafka
+
+79
+00:06:33.900 --> 00:06:39.100
+Configuration, tá? Que foi o cara que nós configuramos aqui, olha, no AddOptions,
+
+80
+00:06:39.100 --> 00:06:50.100
+beleza. E aqui, nós podemos passar como primeiro parâmetro, Configuration.Value.CategoryConsumer.
+
+81
+00:06:50.100 --> 00:06:54.600
+Perfeito, deixa eu só verificar se esse daqui de fato é o primeiro parâmetro.
+
+82
+00:06:54.600 --> 00:06:59.100
+Sim, nós temos um Kafka Configuration, nós precisamos agora de um Logger, então
+
+83
+00:06:59.100 --> 00:07:04.600
+vamos lá, vamos inclusive obter o Logger exatamente da forma como nós
+
+84
+00:07:04.600 --> 00:07:11.100
+declaramos aqui dentro, então nós teremos aqui o mesmo processo, Provider.GetRequiredService,
+
+85
+00:07:11.100 --> 00:07:16.600
+vamos obter um iLogger de Kafka Consumer, e aqui dentro, nós sabemos que
+
+86
+00:07:16.600 --> 00:07:23.200
+nós queremos uma categoria Payload Model. Em seguida, nós podemos passar o
+
+87
+00:07:23.200 --> 00:07:29.600
+Logger aqui pra dentro, e por fim, nós precisamos de, vamos verificar aqui qual
+
+88
+00:07:29.600 --> 00:07:33.200
+que é o terceiro parâmetro, de um ServiceProvider, que é o nosso próprio
+
+89
+00:07:33.200 --> 00:07:39.700
+Provider. E beleza, nós já temos aqui o nosso Kafka Consumer instanciado.
+
+90
+00:07:39.700 --> 00:07:43.200
+Lembrando que como esse é um HostedService, esse Builder, ele é chamado
+
+91
+00:07:43.200 --> 00:07:46.900
+uma vez no momento em que a aplicação está subindo, e ele não é chamado nunca
+
+92
+00:07:46.900 --> 00:07:52.700
+mais, porque a ideia é que esse Kafka Consumer, ele fique de pé durante
+
+93
+00:07:52.700 --> 00:07:56.700
+todo o Lifecycle da aplicação. Enquanto a aplicação estiver de pé, esse Kafka
+
+94
+00:07:56.700 --> 00:08:02.700
+Consumer estará rodando, certo? Então, como último passo, nós precisamos verificar
+
+95
+00:08:02.700 --> 00:08:06.700
+se tudo está funcionando. Vamos aqui navegar até os nossos testes, vamos verificar
+
+96
+00:08:06.700 --> 00:08:11.200
+o problema que nós temos aqui, nós vamos precisar correr alguns testes, né, já que
+
+97
+00:08:11.200 --> 00:08:17.200
+nós alternamos a estrutura do nosso Kafka Configuration, vamos olhar aqui, nós
+
+98
+00:08:17.200 --> 00:08:21.700
+precisamos agora, Category Consumer, Bootstrap Servers. Deixa eu verificar se
+
+99
+00:08:21.700 --> 00:08:26.200
+nós temos algum outro erro, aparentemente não, então vamos novamente
+
+100
+00:08:26.200 --> 00:08:34.700
+executar os testes do Category Consumer, aqui, Run All, e eu vou pausar, aguardar
+
+101
+00:08:34.700 --> 00:08:39.700
+a finalização dos testes, e em seguida eu volto com você. E aqui está, todos os
+
+102
+00:08:39.700 --> 00:08:44.200
+testes foram executados com sucesso, então a nossa refatoração foi bem sucedida,
+
+103
+00:08:44.200 --> 00:08:48.700
+agora sim nós temos um consumidor totalmente genérico, totalmente agnóstico
+
+104
+00:08:48.700 --> 00:08:53.700
+de qual é o tópico ou de qual é o Message Render que nós estamos utilizando
+
+105
+00:08:53.700 --> 00:08:58.200
+aqui dentro. Eu espero que você esteja gostando, e nós nos vemos na nossa próxima aula.
+

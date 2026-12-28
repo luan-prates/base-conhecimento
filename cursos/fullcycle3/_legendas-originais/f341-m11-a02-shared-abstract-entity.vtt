@@ -1,0 +1,614 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.600
+E aí pessoal, uma coisa que vocês já devem ter percebido, é que os nossos domínios,
+
+2
+00:00:04.600 --> 00:00:10.000
+por exemplo, eu vou abrir aqui o Cast Member, vou abrir o nosso modelo Category, vou abrir
+
+3
+00:00:10.000 --> 00:00:17.320
+também o nosso Genre, e beleza, estou com eles três aqui, vocês devem ter percebido
+
+4
+00:00:17.320 --> 00:00:21.880
+que eles tem muitas coisas em comum, ou pelo menos algumas coisas, como por exemplo, todos
+
+5
+00:00:21.880 --> 00:00:27.040
+eles tem um ID, que é gerado automaticamente através do UUID, que é inclusive uma das
+
+6
+00:00:27.040 --> 00:00:32.080
+nossas definições de entidade do nosso projeto, e isso vai junto com a definição do que é
+
+7
+00:00:32.080 --> 00:00:36.520
+uma igualdade entre entidades, então você vai perceber que todos eles tem esse ID, e
+
+8
+00:00:36.520 --> 00:00:41.160
+todos eles tem esse método equals, de alguma maneira, implementando essa igualdade através
+
+9
+00:00:41.160 --> 00:00:46.960
+do identificador, do ID das nossas instâncias, e olha só no Cast Member, a mesma coisa se
+
+10
+00:00:46.960 --> 00:00:48.760
+repete, tá bom?
+
+11
+00:00:48.760 --> 00:00:52.480
+Outra coisa que eles tem em comum, ou melhor, que vão passar a ter em comum, é justamente
+
+12
+00:00:52.480 --> 00:00:57.480
+o Notification, que a gente acabou de criar, inclusive eu esqueci de falar na nossa aula
+
+13
+00:00:57.480 --> 00:01:01.240
+de Notification Pattern, mas o ideal é que você pegue agora isso que a gente aplicou
+
+14
+00:01:01.240 --> 00:01:06.120
+em Category, e aplique nos seus outros domínios, nos outros modelos que a gente tem, justamente
+
+15
+00:01:06.120 --> 00:01:10.640
+para você praticar isso, praticar essa pequena refatoração que a gente fez, inclusive fique
+
+16
+00:01:10.640 --> 00:01:14.600
+livre para tentar fazer o Notification de outra maneira, seguindo um padrão que você
+
+17
+00:01:14.600 --> 00:01:18.240
+viu em outro curso, um padrão que você viu no artigo do Martin Fowler, como você achar
+
+18
+00:01:18.240 --> 00:01:19.240
+melhor.
+
+19
+00:01:19.240 --> 00:01:22.840
+O importante é você praticar, o importante é você entender esses nossos conceitos
+
+20
+00:01:22.840 --> 00:01:24.760
+aqui, tá bom?
+
+21
+00:01:24.760 --> 00:01:29.120
+Então a gente quer agora pegar esses dois conceitos que a gente tem de identidade, de
+
+22
+00:01:29.120 --> 00:01:34.760
+igualdade e notificação, e abstraí-los no que a gente vai chamar de uma Shared Entity,
+
+23
+00:01:34.760 --> 00:01:35.760
+tá bom?
+
+24
+00:01:35.760 --> 00:01:39.640
+E essa abstração que a gente vai criar, a gente pode fazer de várias maneiras, isso
+
+25
+00:01:39.640 --> 00:01:43.000
+a gente pode organizar como a gente quiser, mas uma das maneiras que eu gosto, inclusive
+
+26
+00:01:43.000 --> 00:01:46.880
+a gente faz assim em outros cursos da Full Cycle também, é criar uma pastinha aqui
+
+27
+00:01:46.880 --> 00:01:49.360
+chamada Shared, tá bom?
+
+28
+00:01:49.360 --> 00:01:53.680
+E dentro dessa pasta a gente vai colocar justamente todas as entidades, não só entidades, mas
+
+29
+00:01:53.680 --> 00:02:00.320
+módulos e utilitários que são compartilhados, ou seja, Shared entre outros domínios, tá
+
+30
+00:02:00.320 --> 00:02:01.320
+bom?
+
+31
+00:02:01.320 --> 00:02:04.160
+Então perceba que tudo que tem em Cast Member aqui pertence a Cast Member, Category e tudo
+
+32
+00:02:04.160 --> 00:02:09.120
+mais, e agora a gente quer algo que seja pertencente a todos os nossos domínios, ou pelo menos
+
+33
+00:02:09.120 --> 00:02:10.760
+a grande maioria deles.
+
+34
+00:02:10.760 --> 00:02:15.600
+Então aqui eu vou criar uma Entity.py, e eu quero que essa entidade, eu vou usar também
+
+35
+00:02:15.600 --> 00:02:19.440
+o melhor, eu quero que ela seja um Data Class, vou usar uma Data Class também, e vou chamar
+
+36
+00:02:19.440 --> 00:02:20.440
+ela só de Entity.
+
+37
+00:02:20.440 --> 00:02:24.600
+Tem gente que gosta de chamar de Abstract Entity pra deixar mais óbvio, fica ao seu
+
+38
+00:02:24.600 --> 00:02:26.880
+critério, sem problema nenhum, tá bom?
+
+39
+00:02:26.880 --> 00:02:31.000
+E uma coisa que é importante aqui, é que ela herde de ABC, pra você indicar que ela
+
+40
+00:02:31.000 --> 00:02:34.880
+é uma classe abstrata, então a ideia é que ela não seja usada diretamente, então
+
+41
+00:02:34.880 --> 00:02:39.200
+eu não vou vir aqui e fazer Entity igual a Entity, opa, abre e fecha parênteses.
+
+42
+00:02:39.200 --> 00:02:45.200
+A ideia é que ela seja herdada por outras classes, ou seja, pelas suas outras entidades.
+
+43
+00:02:45.200 --> 00:02:49.360
+Então ao definir aqui ela como Abstract, eu também posso definir coisas que vão ser
+
+44
+00:02:49.360 --> 00:02:54.840
+comuns entre as nossas entidades, que é justamente o nosso Notification, né, que a gente falou.
+
+45
+00:02:54.840 --> 00:02:56.240
+Vamos colocar o ID primeiro?
+
+46
+00:02:56.240 --> 00:03:01.760
+Vou pegar aqui o ID, vou colar aqui, agora sim vou pegar o Notification, vou colar aqui
+
+47
+00:03:01.760 --> 00:03:06.480
+embaixo, e o outro método que a gente falou também foi o Equals, né?
+
+48
+00:03:06.480 --> 00:03:12.960
+Então vou copiar o Equals, e vou colar aqui na nossa Entidade, na nossa entidade de base.
+
+49
+00:03:12.960 --> 00:03:14.640
+Então agora a gente tem que fazer o que?
+
+50
+00:03:14.640 --> 00:03:19.220
+Importar essas coisas, vamos importar o UUID, vamos importar o Field Data Class, importar
+
+51
+00:03:19.220 --> 00:03:23.720
+o método aqui, o módulo UUID também, e agora vamos importar a Notification, mas eu
+
+52
+00:03:23.720 --> 00:03:27.920
+não quero que a Notification seja importada do nosso domínio de categoria, então falta
+
+53
+00:03:27.920 --> 00:03:31.800
+a gente fazer uma pequena mudança aqui, que é pegar a Notification que estava dentro
+
+54
+00:03:31.800 --> 00:03:37.080
+de categoria e jogar agora para Shared, porque mais uma vez, essa Notificação vai ser utilizada
+
+55
+00:03:37.080 --> 00:03:39.040
+pelas nossas outras classes.
+
+56
+00:03:39.040 --> 00:03:43.600
+E lembre de confirmar que no seu categoria ele atualizou o import, tá bom?
+
+57
+00:03:43.600 --> 00:03:47.840
+Aqui no meu você vai ver que ele atualizou o import, perfeito, ó, de categoria e domínio
+
+58
+00:03:47.840 --> 00:03:49.600
+para o Shared, tá bom?
+
+59
+00:03:49.600 --> 00:03:54.240
+Se você quiser criar também Shared.domain para deixar mais óbvio que são coisas compartilhadas
+
+60
+00:03:54.240 --> 00:03:56.840
+só entre domínios, fica a seu critério.
+
+61
+00:03:56.840 --> 00:04:01.560
+Eu prefiro sempre começar, digamos assim, menos abstraído e depois definir, ah não,
+
+62
+00:04:01.560 --> 00:04:05.120
+isso aqui realmente vai ser usado só por domínio, e aí depois eu crio sub-módulos
+
+63
+00:04:05.120 --> 00:04:07.720
+ou sub-pastas, né?
+
+64
+00:04:07.720 --> 00:04:13.080
+Então a gente aqui copiou isso, tem que agora sim importar de Core Shared Notification,
+
+65
+00:04:13.080 --> 00:04:14.600
+e falta importar o quê?
+
+66
+00:04:14.600 --> 00:04:16.800
+Eu não vou importar categoria, né, por quê?
+
+67
+00:04:16.800 --> 00:04:22.520
+Porque aqui esse equals vai ser a mesma implementação para todo mundo que herdar, então eu não
+
+68
+00:04:22.520 --> 00:04:27.760
+posso comparar com categoria, eu tenho que comparar com a classe da instância que está
+
+69
+00:04:27.760 --> 00:04:30.280
+implementando, ou melhor, que está usando esse método.
+
+70
+00:04:30.280 --> 00:04:33.880
+E pra fazer isso no Python, a gente tem que pegar a referência da nossa instância e
+
+71
+00:04:33.880 --> 00:04:38.200
+fazer ponto, underline, underline, class, underline, underline, tá bom, que isso aqui
+
+72
+00:04:38.200 --> 00:04:44.000
+é chamado como dunder, que é porque double underscore, então eles abreviam pra dunder.
+
+73
+00:04:44.000 --> 00:04:47.400
+Então basicamente isso aqui é um método que, dado uma certa instância, que aqui no
+
+74
+00:04:47.400 --> 00:04:52.600
+nosso caso é o self, ponto class vai retornar a classe dessa instância, ou seja, se eu
+
+75
+00:04:52.600 --> 00:04:57.400
+estou com uma instância de categoria, verificando a igualdade dela, isso aqui vai ser categoria.
+
+76
+00:04:57.400 --> 00:05:02.720
+Agora, se esse método, ou melhor, se essa entidade está sendo importada e herdada por
+
+77
+00:05:02.720 --> 00:05:06.560
+castMember, e aqui vai ser uma instância de castMember, então ele vai retornar aqui
+
+78
+00:05:06.560 --> 00:05:12.920
+a classe castMember, e assim a mesma função equals vai poder ser usada por todas as nossas
+
+79
+00:05:12.920 --> 00:05:17.240
+classes herdando essa nossa entidade, tá bom?
+
+80
+00:05:17.240 --> 00:05:22.520
+Então, só com essa pequena mudança, agora eu já posso vir aqui em category e deletar
+
+81
+00:05:22.520 --> 00:05:29.480
+o nosso id, deletar o notification, deletar o nosso equals, olha só, então mudamos o
+
+82
+00:05:29.480 --> 00:05:33.120
+código de um lugar pro outro, e agora a gente tem que fazer o que?
+
+83
+00:05:33.120 --> 00:05:38.160
+Tem que fazer com que a nossa category seja uma entidade, então vamos fazer lerdade entity,
+
+84
+00:05:38.160 --> 00:05:41.680
+e vamos ver se ele tem aqui, source, course, shared, perfeito.
+
+85
+00:05:41.760 --> 00:05:47.480
+Com isso, a gente já tem agora a nossa categoria abstraída, ou melhor, a nossa entidade abstraída,
+
+86
+00:05:47.480 --> 00:05:52.360
+e o category herdando dela, ou seja, toda a categoria é uma entidade, e por isso ela
+
+87
+00:05:52.360 --> 00:05:56.160
+vai ter o id, vai ter a notification, vai ter essas outras coisas.
+
+88
+00:05:56.160 --> 00:06:00.000
+E agora, se eu rodar os nossos testes, vamos ver o que vai acontecer, você vai ver que
+
+89
+00:06:00.000 --> 00:06:05.240
+a gente teve um type erro, vários type erro, na verdade, falando o seguinte, non-default
+
+90
+00:06:05.240 --> 00:06:09.920
+argument name está seguindo um default argument, o que é um default argument no Python?
+
+91
+00:06:10.640 --> 00:06:14.520
+É sempre que você faz assim, por exemplo, def, fu, uma função qualquer, eu tenho aqui
+
+92
+00:06:14.520 --> 00:06:21.480
+o nome, e tenho aqui, por exemplo, uma descrição que eu vou falar que, por padrão, é falsa.
+
+93
+00:06:21.480 --> 00:06:27.120
+Esse argumento aqui é um argumento não default, e esse é um argumento default, significa
+
+94
+00:06:27.120 --> 00:06:32.360
+que o name tem que ser sempre passado, e que a descrição só vai ser utilizada se algo
+
+95
+00:06:32.360 --> 00:06:37.960
+for passado, senão ele vai assumir o valor default, ou o valor padrão de string vazia.
+
+96
+00:06:38.000 --> 00:06:43.640
+E no Python, a gente não pode colocar um non-default depois de um default, isso aqui
+
+97
+00:06:43.640 --> 00:06:47.280
+está errado, você vai ver que ele até pintou de vermelho, e falou justamente, olha, non-default
+
+98
+00:06:47.280 --> 00:06:50.760
+argument follows default argument, isso não pode acontecer.
+
+99
+00:06:50.760 --> 00:06:54.920
+Quando a gente está herdando aqui, no caso usando data class, e nosso catégorio herda
+
+100
+00:06:54.920 --> 00:07:01.840
+de entity, esses valores default estão vindo aqui, antes do nosso name, então a gente
+
+101
+00:07:01.840 --> 00:07:06.120
+tem que, de alguma maneira, resolver esse problema que a gente quer herdar de entity,
+
+102
+00:07:06.120 --> 00:07:11.960
+mas que é que só o name seja o valor não default, não o valor necessário, e os outros
+
+103
+00:07:11.960 --> 00:07:14.640
+possam assumir valores default.
+
+104
+00:07:14.640 --> 00:07:19.320
+Então para isso, uma das maneiras de resolver esse problema, é você vindo na data class
+
+105
+00:07:19.320 --> 00:07:24.680
+da sua classe abstrata, e dizendo que ela é uma que, os atributos dela tem que ser
+
+106
+00:07:24.680 --> 00:07:30.520
+passados como keyword arguments, isso significa que agora, quando eu criar uma instância,
+
+107
+00:07:30.520 --> 00:07:35.720
+por exemplo, de categoria, assim, eu não posso simplesmente passar abc aqui para ela,
+
+108
+00:07:35.800 --> 00:07:40.400
+e ele vai saber que isso aqui é o name, não, eu tenho que dizer name igual a abc, assim
+
+109
+00:07:40.400 --> 00:07:44.880
+eu estou garantindo que ele sabe, basicamente ele sabe quais são os atributos que realmente
+
+110
+00:07:44.880 --> 00:07:50.200
+tem que ser substituídos aqui, e que toda vez que eu chamar, eu vou estar passando explicitamente
+
+111
+00:07:50.200 --> 00:07:54.240
+qual é o nome do meu atributo, então eu tenho aqui name igual a abc, então ele sabe que
+
+112
+00:07:54.240 --> 00:08:00.000
+esse valor abc é o que vai para esse atributo, que é o não default, e os outros ele vai
+
+113
+00:08:00.000 --> 00:08:04.080
+simplesmente assumir valores default, e com isso, vamos ver se isso realmente resolve
+
+114
+00:08:04.080 --> 00:08:08.480
+o nosso problema, só adicionando o qwonly aqui, você vai ver que quando eu rodar os
+
+115
+00:08:08.480 --> 00:08:13.840
+pytest, todos os nossos testes estão passando, então agora a gente conseguiu reduzir um
+
+116
+00:08:13.840 --> 00:08:18.160
+pouquinho o código aqui do nosso category, é claro que a gente acabou jogando esse código
+
+117
+00:08:18.160 --> 00:08:23.560
+para o int, mas isso é legal, porque a gente agora pode aplicar essa mudança nos nossos
+
+118
+00:08:23.560 --> 00:08:27.840
+outros domínios, e recomendo que você faça isso como prática, tá bom, venha no CastMemory
+
+119
+00:08:27.840 --> 00:08:32.680
+no January, vê como você consegue fazer essa refatoração também, e agora a gente
+
+120
+00:08:32.680 --> 00:08:36.820
+também deu mais semântica para o nosso modelo, para a nossa modelagem, a gente agora
+
+121
+00:08:36.820 --> 00:08:41.240
+olhou como é só ver que as nossas entidades tem algo em comum, que a gente sabe que toda
+
+122
+00:08:41.240 --> 00:08:44.760
+entidade vai ter que ter um id, e a gente consegue por exemplo abstrair isso, então
+
+123
+00:08:44.760 --> 00:08:48.200
+assim a gente começa a melhorar um pouco a modelagem do nosso projeto, adicionando
+
+124
+00:08:48.200 --> 00:08:52.760
+mais significado para as coisas, tá bom, então assim a gente agora pode inclusive
+
+125
+00:08:52.760 --> 00:08:57.720
+verificar outras coisas como, todas as nossas entidades aqui estão com validate, será
+
+126
+00:08:57.720 --> 00:09:00.920
+que isso é algo que eu quero realmente ter no meu projeto, eu quero assumir que toda
+
+127
+00:09:00.920 --> 00:09:04.880
+minha entidade, ela tem um método que é capaz de verificar a integridade dela através
+
+128
+00:09:04.880 --> 00:09:10.520
+de uma validação, se isso for verdade, significa que eu posso fazer o seguinte, eu posso vir
+
+129
+00:09:10.520 --> 00:09:16.760
+aqui na Entity, e criar por exemplo um Abstract Method, esse arrobazinho aqui do Python, tá
+
+130
+00:09:16.760 --> 00:09:22.840
+bom, um Decorator, Def, Validate, que não recebe nada, e também não faz nada, basicamente
+
+131
+00:09:22.840 --> 00:09:28.200
+com isso eu estou dizendo que quem importar, ou melhor, quem herdar a classe Entity obrigatoriamente
+
+132
+00:09:28.200 --> 00:09:31.680
+vai ter que me fornecer um Validate, então essa é uma das maneiras que a gente está
+
+133
+00:09:31.680 --> 00:09:36.800
+basicamente dizendo qual é a interface de uma entidade, então a gente diz que uma entidade
+
+134
+00:09:36.800 --> 00:09:41.360
+tem que ter o método Validate, uma entidade ela sabe se comparar com uma outra, uma entidade
+
+135
+00:09:41.360 --> 00:09:45.200
+vai ter um Id, e vai ter uma Notification, por exemplo, então dessa maneira a gente
+
+136
+00:09:45.200 --> 00:09:50.880
+começa a adicionar mais significado ao que realmente uma entidade no nosso projeto,
+
+137
+00:09:50.880 --> 00:09:53.040
+aqui nesse nosso grande domínio, digamos assim.
+
+138
+00:09:53.040 --> 00:09:56.920
+E uma coisa que eu acho interessante, ah, por que a gente não começou, desde sempre
+
+139
+00:09:56.920 --> 00:10:00.480
+fazendo isso assim, abstraído, ao invés de ficar copiando vários códigos parecidos
+
+140
+00:10:00.480 --> 00:10:01.480
+em vários lugares.
+
+141
+00:10:01.480 --> 00:10:05.720
+Eu, particularmente, eu gosto de sempre evitar abstração cedo demais, que é o que o pessoal
+
+142
+00:10:05.720 --> 00:10:09.920
+chama de Early Abstraction, porque eu acho que isso faz com que a gente acabe adicionando,
+
+143
+00:10:09.920 --> 00:10:12.760
+ou melhor, acabe adicionando muitas coisas aqui, por exemplo, ah não, toda entidade
+
+144
+00:10:12.760 --> 00:10:16.480
+vai ter um nome, por exemplo, e aí depois você vai ter uma entidade que herdou desse
+
+145
+00:10:16.480 --> 00:10:20.000
+cara que não tem nome, e aí você deixa isso pra lá, até que um dia você acaba
+
+146
+00:10:20.000 --> 00:10:23.880
+tendo agora uma entidade que é herdada por várias classes, mas cada classe só usa um
+
+147
+00:10:23.880 --> 00:10:28.240
+subconjunto dos atributos daquela entidade, então fica algo meio Frankenstein, assim,
+
+148
+00:10:28.240 --> 00:10:33.240
+eu não gosto muito, eu particularmente prefiro errar por duplicar código por um tempo, até
+
+149
+00:10:33.240 --> 00:10:36.240
+perceber que, na verdade, a gente, não é que a gente não está duplicando ou não,
+
+150
+00:10:36.240 --> 00:10:40.520
+mas que aquele código realmente tem uma semântica dentro de outro lugar, ele tem uma abstração,
+
+151
+00:10:40.520 --> 00:10:44.120
+ele geralmente chama, ele pede para ser abstraído de alguma maneira.
+
+152
+00:10:44.120 --> 00:10:49.560
+Então, eu espero só que, mais uma vez, você faça o exercício de aplicar essa refatoração
+
+153
+00:10:49.560 --> 00:10:52.040
+nos outros domínios, e eu vejo vocês na próxima aula.
+

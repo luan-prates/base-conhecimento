@@ -1,0 +1,594 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.460
+Salve, beleza? Continua nossa saga aqui na nossa API do catálogo.
+
+2
+00:00:03.900 --> 00:00:10.680
+Agora nós vamos entender dois conceitos chaves que estão dentro da topologia de um Kafka Streams,
+
+3
+00:00:10.740 --> 00:00:13.520
+que são os Streams e as Tables.
+
+4
+00:00:13.520 --> 00:00:20.140
+E esse conhecimento vai mudar a forma também como você vê tecnologia, sua aplicação, banco de dados e etc.
+
+5
+00:00:20.380 --> 00:00:22.180
+Então, bora aqui para a minha tela.
+
+6
+00:00:23.500 --> 00:00:26.880
+Nós já temos definido o conceito de streams,
+
+7
+00:00:26.880 --> 00:00:32.620
+então isso aqui de cima é justamente uma stream.
+
+8
+00:00:32.980 --> 00:00:40.900
+A gente pode definir ela como uma sequência de mensagens ou eventos,
+
+9
+00:00:40.900 --> 00:00:42.980
+sequência de eventos imutáveis.
+
+10
+00:00:42.900 --> 00:00:45.660
+a gente usou o evento, sequência de eventos imutáveis,
+
+11
+00:00:48.460 --> 00:00:48.600
+sequência, colocar, na verdade, sequenciais primeiro,
+
+12
+00:00:53.380 --> 00:00:54.860
+sequenciais imutáveis e independentes.
+
+13
+00:01:00.880 --> 00:01:01.480
+Uma partição ali do tópico tem cada um dos eventos sendo recebidos,
+
+14
+00:01:06.720 --> 00:01:26.600
+pode, às vezes, ter uma relação indireta com o outro, mas eles são totalmente independentes e ordenados também, no caso, sequenciais, ordenados, ordenáveis, independentes. Você já parou para pensar que logs são streams?
+
+15
+00:01:28.100 --> 00:01:42.700
+Porque veja só, você tem um log aí da sua aplicação, o IP 127.0.0.1, na data XPTO e tal, mais um monte de outras informações.
+
+16
+00:01:42.700 --> 00:01:47.540
+São esses eventos sequenciais, mutáveis, ordenáveis e independentes
+
+17
+00:01:47.540 --> 00:01:50.580
+bancos de dados também
+
+18
+00:01:50.580 --> 00:01:53.740
+tem logs, a gente viu que o Kafka Connect
+
+19
+00:01:53.740 --> 00:01:56.160
+conecta nos logs binários do MySQL
+
+20
+00:01:56.160 --> 00:01:59.580
+para não sequestrar os recursos do banco e deixar para as aplicações convencionais
+
+21
+00:02:00.280 --> 00:02:02.780
+mas o que o banco de dados vai
+
+22
+00:02:02.780 --> 00:02:05.800
+tudo que você vai fazendo nele vai ficando armazenado.
+
+23
+00:02:05.880 --> 00:02:08.600
+Então, eu tenho um insert into categories,
+
+24
+00:02:11.160 --> 00:02:14.020
+um update genres,
+
+25
+00:02:14.940 --> 00:02:17.040
+delete from videos,
+
+26
+00:02:18.040 --> 00:02:21.300
+até mesmo um select from cast members, né?
+
+27
+00:02:24.100 --> 00:02:25.500
+É essa sequência. E o Kafka vai capturando essa sequência.
+
+28
+00:02:26.240 --> 00:02:28.860
+E o Kafka vai capturando essa sequência.
+
+29
+00:02:29.160 --> 00:02:31.260
+Até mesmo quando você faz...
+
+30
+00:02:31.260 --> 00:02:40.700
+Acrescenta um campo numa tabela, acrescenta uma tabela nova, exclui uma tabela, faz mudanças ali no esquema dos bancos de dados,
+
+31
+00:02:40.700 --> 00:02:42.040
+ele faz essa captura também.
+
+32
+00:02:42.180 --> 00:02:48.120
+Então, é essa sequência que vai acontecendo. Mas vamos imaginar
+
+33
+00:02:48.120 --> 00:02:52.480
+que eu queira pegar as categorias
+
+34
+00:02:52.480 --> 00:02:55.880
+existentes, queira contar o número de categorias.
+
+35
+00:02:56.360 --> 00:03:00.260
+Se eu usar apenas os streams ou os logs, o que eu vou ter
+
+36
+00:03:00.260 --> 00:03:04.400
+que fazer? Vou ter que percorrer sempre toda a lista
+
+37
+00:03:04.400 --> 00:03:05.720
+para poder fazer o meu
+
+38
+00:03:05.720 --> 00:03:07.180
+processamento, todo
+
+39
+00:03:07.180 --> 00:03:09.900
+o meu cálculo necessário.
+
+40
+00:03:10.440 --> 00:03:10.800
+Então,
+
+41
+00:03:11.740 --> 00:03:13.140
+aí que existe
+
+42
+00:03:13.140 --> 00:03:15.120
+o conceito de table.
+
+43
+00:03:16.460 --> 00:03:17.560
+Table versus
+
+44
+00:03:17.560 --> 00:03:19.500
+streams.
+
+45
+00:03:20.720 --> 00:03:27.000
+Table, na verdade...
+
+46
+00:03:31.180 --> 00:03:32.000
+Olha só o que eu vou falar agora.
+
+47
+00:03:38.040 --> 00:03:39.000
+Table, na verdade, é uma representação temporal dos logs.
+
+48
+00:03:39.220 --> 00:03:40.620
+Não é?
+
+49
+00:03:50.300 --> 00:03:50.460
+Você está criando ali um cache para poder ficar fácil de lidar com as informações,
+
+50
+00:03:53.060 --> 00:03:53.200
+não ter que ficar vendo todas as informações novamente.
+
+51
+00:03:55.800 --> 00:03:56.000
+Mas se eu tiver somente os logs, eu consigo fazer qualquer coisa, né?
+
+52
+00:04:02.840 --> 00:04:11.200
+Consigo contabilizar, ver até determinado log como que está a minha tabela de categorias. Então a gente fala que numa tabela nós temos também os eventos que vão acontecer,
+
+53
+00:04:12.040 --> 00:04:17.900
+mas esses eventos não são imutáveis.
+
+54
+00:04:18.260 --> 00:04:28.780
+Eles vão ser mutáveis porque ele vai causar uma transformação exatamente aqui nesse registro dessa tabela,
+
+55
+00:04:28.940 --> 00:04:34.280
+ou aqui, ou vai ser acrescentado um novo, ou eu vou excluir algum.
+
+56
+00:04:34.700 --> 00:04:36.160
+Então é diferente de um string.
+
+57
+00:04:37.680 --> 00:04:45.120
+Ele é mutável, ele não é ordenável, ele não é independente, ele é dependente.
+
+58
+00:04:46.000 --> 00:04:53.060
+Aqui pode afetar uma tabela, pode estar conectada com outra através de uma chave estrangeira,
+
+59
+00:04:53.060 --> 00:04:59.120
+e se eu fizer alguma alteração ali, posso ser bloqueado,
+
+60
+00:04:59.200 --> 00:05:04.240
+porque na outra tabela lá não tem o id, enfim, a gente tem um comportamento
+
+61
+00:05:04.240 --> 00:05:07.740
+contrário
+
+62
+00:05:07.740 --> 00:05:09.600
+de uma stream, né?
+
+63
+00:05:10.320 --> 00:05:11.460
+E aí que é o ponto, que
+
+64
+00:05:11.460 --> 00:05:13.720
+no Kafka nós temos
+
+65
+00:05:18.060 --> 00:05:18.780
+tópicos
+
+66
+00:05:18.780 --> 00:05:20.200
+e partições.
+
+67
+00:05:21.660 --> 00:05:22.580
+E por essência,
+
+68
+00:05:22.800 --> 00:05:24.920
+elas trabalham no formato de streams.
+
+69
+00:05:28.560 --> 00:05:34.340
+Exatamente dessa forma aqui então já tem esse comportamento
+
+70
+00:05:34.340 --> 00:05:38.360
+e eu posso usar esse comportamento dentro do Kafka Streams
+
+71
+00:05:38.360 --> 00:05:40.100
+eu vou recebendo os dados e tal
+
+72
+00:05:40.100 --> 00:05:43.560
+cada novo evento e vou fazendo alguma outra coisa
+
+73
+00:05:43.560 --> 00:05:46.240
+e gero depois um novo evento, publico aonde eu quiser.
+
+74
+00:05:46.960 --> 00:05:50.080
+Mas também nós conseguimos trabalhar no modo tabela.
+
+75
+00:05:50.680 --> 00:05:57.540
+Nós temos a família das Key Tables, que são o Kafka Streams Table.
+
+76
+00:05:59.760 --> 00:06:06.080
+Vamos pensar numa seguinte situação que eu consigo fazer com o Kafka Streams,
+
+77
+00:06:06.900 --> 00:06:11.640
+em cima, não aqui, mas de uma tabela de...
+
+78
+00:06:11.640 --> 00:06:15.400
+Na verdade, num cenário de vendas de produtos de um sistema de e-commerce.
+
+79
+00:06:16.680 --> 00:06:20.880
+Então, eu quero contabilizar, sem consultar o banco de dados,
+
+80
+00:06:20.880 --> 00:06:26.340
+o total de vendas,quele momento de cada produto.
+
+81
+00:06:27.680 --> 00:06:31.960
+Então eu consigo gerar, através do Kafka Streams, um tópico.
+
+82
+00:06:34.500 --> 00:06:36.400
+Total de vendas.
+
+83
+00:06:39.560 --> 00:06:41.260
+Aí o que vai acontecer?
+
+84
+00:06:42.920 --> 00:06:48.580
+Dentro de uma tabela, eu sou obrigado a ter uma identificação.
+
+85
+00:06:49.240 --> 00:06:53.580
+E nós conseguimos ter uma identificação para o evento que aconteceu através da key.
+
+86
+00:06:54.580 --> 00:06:57.940
+A gente não tem lá do Kafka Connect, ele já usa esse conceito,
+
+87
+00:06:57.940 --> 00:07:03.960
+de ter lá um struct com id que é igual ao uuid do que aconteceu.
+
+88
+00:07:04.120 --> 00:07:07.000
+Então já é uma forma de de identificar aquele evento ali
+
+89
+00:07:07.000 --> 00:07:09.440
+então um que aconteceu há
+
+90
+00:07:09.440 --> 00:07:11.680
+cinco minutos atrás que tem esse mesmo id
+
+91
+00:07:11.680 --> 00:07:15.240
+é algo relacionado
+
+92
+00:07:15.240 --> 00:07:18.360
+eu posso ter ali o produto
+
+93
+00:07:18.360 --> 00:07:20.320
+que vendeu 100
+
+94
+00:07:20.320 --> 00:07:22.460
+isso aqui vai gerar
+
+95
+00:07:22.460 --> 00:07:25.600
+uma mensagem dentro do tópico.
+
+96
+00:07:29.640 --> 00:07:30.920
+Aí depois veio o produto 2 que vendeu no total 200.
+
+97
+00:07:35.620 --> 00:07:36.220
+Agora, imaginando que o produto 1 teve uma nova venda,
+
+98
+00:07:39.720 --> 00:07:44.400
+ele vai acabar gerando um novo evento aqui. E agora, no total, vendeu mais 200.
+
+99
+00:07:44.540 --> 00:07:46.200
+Então, vai ser o 100 mais o 200
+
+100
+00:07:46.200 --> 00:07:47.580
+então o produto 1 vendeu 300
+
+101
+00:07:47.580 --> 00:07:50.160
+mas a questão é quando eu estou utilizando
+
+102
+00:07:50.160 --> 00:07:52.400
+essa kick table dentro do Kafka Streams
+
+103
+00:07:53.220 --> 00:07:58.580
+ele entende que
+
+104
+00:07:58.580 --> 00:08:02.200
+eu estou tentando manipular
+
+105
+00:08:02.200 --> 00:08:04.700
+o produto 1, então ele vai lá
+
+106
+00:08:04.700 --> 00:08:08.100
+no tópico e recupera para mim,
+
+107
+00:08:08.520 --> 00:08:11.580
+ele consegue recuperar a informação mais atualizada.
+
+108
+00:08:12.280 --> 00:08:19.840
+Então, eu estou tendo uma sequência de eventos, mas ele sempre consegue gerenciar isso para mim.
+
+109
+00:08:20.580 --> 00:08:25.260
+Então, ele gera um tópico novo, às vezes pode ter tópicos auxiliares por conta de joins.
+
+110
+00:08:33.360 --> 00:08:33.800
+A gente consegue ter um comportamento similar a um de um banco de dados tradicional SQL dentro do próprio Kafka.
+
+111
+00:08:35.480 --> 00:08:35.920
+Mas esse é o ponto.
+
+112
+00:08:40.880 --> 00:08:40.980
+Eu tenho os eventos sendo gerados de forma sequencial, mas agora eu tenho relação entre eles.
+
+113
+00:08:49.500 --> 00:08:56.760
+Eu tenho uma relação entre esse evento e esse aqui, diferente de um stream convencional que justamente eu tenho eventos independentes, ordenados e
+
+114
+00:08:56.760 --> 00:09:06.100
+mutáveis. Agora aqui eu tenho uma mudança, que antes era 100 e foi para 300. Então, em determinadas situações,
+
+115
+00:09:07.240 --> 00:09:07.560
+você
+
+116
+00:09:07.560 --> 00:09:09.980
+trabalha com streams e com table,
+
+117
+00:09:10.060 --> 00:09:12.200
+você precisa entender o que é
+
+118
+00:09:12.200 --> 00:09:12.940
+necessário.
+
+119
+00:09:14.040 --> 00:09:16.280
+Tem várias classes para que você
+
+120
+00:09:16.280 --> 00:09:18.700
+consiga, dentro da topologia,
+
+121
+00:09:19.360 --> 00:09:20.600
+fazer o seu devido
+
+122
+00:09:20.600 --> 00:09:22.120
+processamento. Agora,
+
+123
+00:09:22.880 --> 00:09:24.460
+num cenário como esse
+
+124
+00:09:24.460 --> 00:09:27.320
+aqui, também, eu posso trabalhar
+
+125
+00:09:27.320 --> 00:09:31.140
+com uma outra ferramenta do ecossistema do Kafka, que é o ksqlDB.
+
+126
+00:09:33.220 --> 00:09:35.600
+Nesse cenário, inclusive o ksqlDB
+
+127
+00:09:35.600 --> 00:09:39.400
+seria até mais simples, porque
+
+128
+00:09:39.400 --> 00:09:42.960
+eu consigo fazer um SQL dentro do tópico,
+
+129
+00:09:42.960 --> 00:09:48.120
+eu crio ali um novo
+
+130
+00:09:48.120 --> 00:09:49.200
+banco de dados
+
+131
+00:09:49.200 --> 00:09:52.300
+para poder consolidar
+
+132
+00:09:52.300 --> 00:09:53.940
+as minhas informações. O Kafka
+
+133
+00:09:53.940 --> 00:09:56.060
+Stream serve para cenários em que
+
+134
+00:09:56.060 --> 00:09:58.200
+o KCQDB não serviria
+
+135
+00:09:58.200 --> 00:10:00.120
+como esse que a gente está fazendo ali, que vai envolver
+
+136
+00:10:00.120 --> 00:10:03.960
+fazer joins e análises
+
+137
+00:10:03.960 --> 00:10:07.860
+dessas informações e gerar um novo evento.
+
+138
+00:10:07.960 --> 00:10:10.860
+Vai precisar de um pouco de programação.
+
+139
+00:10:11.420 --> 00:10:14.660
+Mas em muitos cenários eu posso às vezes usar os dois em conjuntos, enfim.
+
+140
+00:10:15.360 --> 00:10:22.300
+A gente vê aqui como que o Kafka é uma ferramenta complexa,
+
+141
+00:10:22.300 --> 00:10:25.160
+cheia de possibilidades e de conceitos,
+
+142
+00:10:25.260 --> 00:10:30.540
+e uma ferramenta que vai atender a situações de grande porte.
+
+143
+00:10:30.980 --> 00:10:37.860
+A gente não vai usar o Kafka e todo esse aparato aqui para sistemas menores.
+
+144
+00:10:38.160 --> 00:10:40.860
+A gente vai gerenciar de outras formas.
+
+145
+00:10:41.000 --> 00:10:41.720
+Show de bola, pessoal?
+
+146
+00:10:41.860 --> 00:10:44.440
+Então, entendemos esse conceito aqui.
+
+147
+00:10:45.080 --> 00:10:46.100
+Vamos seguir a nossa saga.
+
+148
+00:10:46.280 --> 00:10:47.680
+É isso aí e até a próxima.
+

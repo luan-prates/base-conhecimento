@@ -1,0 +1,194 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.640
+Agora nós entramos em um ponto bem sensível no nosso projeto, que é o seguinte, esse
+
+2
+00:00:04.640 --> 00:00:10.080
+ponto agora ele é bem marcante porque a gente tem que trabalhar com Transactions, e como
+
+3
+00:00:10.080 --> 00:00:15.400
+a gente está trabalhando com Larvel que utiliza o Eloquent ORM, que por sua vez também utiliza
+
+4
+00:00:15.400 --> 00:00:21.440
+o Active Record, então para a gente trabalhar com isso, lá no background ele utiliza o
+
+5
+00:00:21.440 --> 00:00:24.600
+PDO, e o PDO trabalha com Transactions, se a gente estivesse trabalhando por exemplo
+
+6
+00:00:24.600 --> 00:00:28.720
+com um banco de dados que trabalha com o Context Map, seria diferente, se ali você quisesse
+
+7
+00:00:29.560 --> 00:00:34.680
+mas enfim, então o que a gente tem que fazer resumidamente, eu tenho que de alguma forma
+
+8
+00:00:34.680 --> 00:00:40.000
+no meu Use Case, garantir que se por exemplo eu estou tentando inserir um Genre, e quando
+
+9
+00:00:40.000 --> 00:00:43.600
+eu insiro um Genre, eu vou inserir também as categorias desse Genre, ou seja, a gente
+
+10
+00:00:43.600 --> 00:00:48.480
+vai ter dois insertes no banco em um momento diferente, então eu vou inserir o Genre certinho,
+
+11
+00:00:48.480 --> 00:00:52.040
+e no momento que eu for relacionar os IDs das categorias com o Genre de algum erro,
+
+12
+00:00:52.040 --> 00:00:53.040
+o que eu tenho que fazer?
+
+13
+00:00:53.040 --> 00:00:57.720
+Tenho que fazer um rollback, caso eu tenha um except, se deu certo eu faço um commit,
+
+14
+00:00:57.720 --> 00:01:02.040
+e como que eu garanto isso sem ter acesso a nossa camada de infra?
+
+15
+00:01:02.040 --> 00:01:06.840
+Novamente lembra, interface, então eu vou criar uma interface para garantir esse tipo
+
+16
+00:01:06.840 --> 00:01:13.160
+de comportamento, então vamos fazer isso, vou abrir o nosso projeto, onde vai ficar
+
+17
+00:01:13.160 --> 00:01:14.160
+essa interface?
+
+18
+00:01:14.160 --> 00:01:22.600
+Ela faz parte do nosso Use Case agora, então vamos em Source, Core, Use Case, aqui dentro
+
+19
+00:01:22.600 --> 00:01:28.120
+eu vou criar um novo diretório, chamado interface, ou seja, interfaces que são respectivas
+
+20
+00:01:28.120 --> 00:01:32.800
+a nossa camada de application que fica aqui dentro, e eu vou chamar esse cara de por exemplo
+
+21
+00:01:32.800 --> 00:01:48.040
+Transactions, DB Transactions, Database Transactions, o nome que você quiser, Transactions Interface,
+
+22
+00:01:48.040 --> 00:01:51.360
+aí você pode deixar um DB Transactions para indicar que é uma utilização de banco de
+
+23
+00:01:51.360 --> 00:01:53.600
+dados em específico, aí fica até o seu critério.
+
+24
+00:01:53.600 --> 00:02:09.680
+Vamos implementar essa interface.
+
+25
+00:02:09.680 --> 00:02:23.800
+E o que que a gente vai ter aqui?
+
+26
+00:02:23.800 --> 00:02:29.000
+Se você olhava mais para o Largo, por exemplo, lá utilizando o Eloquent ORM, o que que nós
+
+27
+00:02:29.000 --> 00:02:31.280
+temos de operações quando você trabalha com Transact?
+
+28
+00:02:31.280 --> 00:02:36.040
+Você tem ali o Begin Commit, que é quando você começa, Begin Start, se não me engano,
+
+29
+00:02:36.040 --> 00:02:42.200
+temos o Commit, para confirmar que pode realmente salvar os dados do banco, pode fazer o Commit
+
+30
+00:02:42.200 --> 00:02:45.560
+certinho, e temos o Rowback, para fazer o Rowback.
+
+31
+00:02:45.560 --> 00:02:49.400
+O Begin Commit a gente tem que fazer de alguma forma ser automático, então a gente vai
+
+32
+00:02:49.400 --> 00:02:55.240
+injetar isso, fazer o Begin Commit diretamente no construtor de quem implementar essa interface,
+
+33
+00:02:55.240 --> 00:02:59.080
+relaxa que depois a gente vai ver isso para ficar mais claro, mas quem implementar essa
+
+34
+00:02:59.080 --> 00:03:03.960
+interface precisa ter o Commit para salvar, para confirmar que deu tudo certo, e precisa
+
+35
+00:03:03.960 --> 00:03:09.800
+ter também o Rowback, para fazer o Rowback caso em algum momento tenha alguma exception
+
+36
+00:03:09.800 --> 00:03:10.800
+ali.
+
+37
+00:03:10.800 --> 00:03:23.240
+Então vamos fazer a assinatura dos métodos, Public Func Commit, não precisa salvar nada,
+
+38
+00:03:23.240 --> 00:03:29.760
+e o outro é o Rowback, perfeito.
+
+39
+00:03:29.760 --> 00:03:33.640
+Então quem implementar essa interface precisa ter esses dois métodos aqui, e basicamente
+
+40
+00:03:33.640 --> 00:03:39.600
+o que a gente vai precisar, na nossa camada de User Case, eu vou injetar isso aqui, e
+
+41
+00:03:39.600 --> 00:03:43.080
+com este cara, quem estiver na camada de infra, vai implementar isso, vai ter lá o Begin
+
+42
+00:03:43.080 --> 00:03:46.920
+Transact, vai ter o Commit, vai ter o Rowback, a implementação desses métodos aqui, e
+
+43
+00:03:46.920 --> 00:03:50.280
+com isso a gente vai conseguir transacionar o banco, ou seja, vou Commitar caso deu tudo
+
+44
+00:03:50.280 --> 00:03:55.480
+certo, ou seja, se a gente fizer várias operações de banco, a partir de um User Case, e vou
+
+45
+00:03:55.480 --> 00:03:59.160
+fazer o Rowback caso em algum momento tenha alguma exception, isso vai ser um ponto extremamente
+
+46
+00:03:59.160 --> 00:04:04.640
+importante, e isso aqui vai fazer a total diferença para garantir a integridade dos
+
+47
+00:04:04.640 --> 00:04:05.640
+nossos dados no banco.
+
+48
+00:04:05.640 --> 00:04:07.640
+É isso aí, e bora para a próxima aula.
+

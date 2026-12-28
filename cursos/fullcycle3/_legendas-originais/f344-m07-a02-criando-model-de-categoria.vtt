@@ -1,0 +1,1370 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:02.000
+Qual que é a beleza?
+
+2
+00:00:02.000 --> 00:00:04.000
+Continuando essa saga aqui do nosso CodeFlix,
+
+3
+00:00:04.000 --> 00:00:06.000
+nosso lindo catálogo,
+
+4
+00:00:06.000 --> 00:00:08.000
+agora que nós já temos o C-Colize,
+
+5
+00:00:08.000 --> 00:00:10.000
+já sabemos os motivos da gente utilizar ele aqui no projeto,
+
+6
+00:00:10.000 --> 00:00:12.000
+porque ele é um dos projetos
+
+7
+00:00:12.000 --> 00:00:14.000
+mais importantes de ORM da comunidade Node,
+
+8
+00:00:14.000 --> 00:00:16.000
+nós vamos criar
+
+9
+00:00:16.000 --> 00:00:18.000
+a modelagem da
+
+10
+00:00:18.000 --> 00:00:20.000
+nossa categoria, que vai representar
+
+11
+00:00:20.000 --> 00:00:22.000
+a tabela do banco de dados,
+
+12
+00:00:22.000 --> 00:00:24.000
+mas dentro do nosso projeto.
+
+13
+00:00:24.000 --> 00:00:26.000
+Esse é o nosso objetivo, depois a gente vai
+
+14
+00:00:26.000 --> 00:00:28.000
+pegar esse modelo e traduzir
+
+15
+00:00:28.000 --> 00:00:30.000
+para a entidade.
+
+16
+00:00:30.000 --> 00:00:32.000
+Esse é o nosso desafio, a gente não teve que fazer
+
+17
+00:00:32.000 --> 00:00:34.000
+isso lá no repositório em memória, que a gente já está
+
+18
+00:00:34.000 --> 00:00:36.000
+armazenando a entidade diretamente,
+
+19
+00:00:36.000 --> 00:00:38.000
+mas vai ser esse desafio aqui que a gente vai
+
+20
+00:00:38.000 --> 00:00:40.000
+entendendo isso também no meio do processo.
+
+21
+00:00:40.000 --> 00:00:42.000
+Então, bora lá!
+
+22
+00:00:42.000 --> 00:00:44.000
+A gente vai fazer
+
+23
+00:00:44.000 --> 00:00:46.000
+aqui dentro desse infraDB,
+
+24
+00:00:46.000 --> 00:00:48.000
+porque isso faz parte de infraestrutura,
+
+25
+00:00:48.000 --> 00:00:50.000
+não faz parte do nosso
+
+26
+00:00:50.000 --> 00:00:52.000
+domínio, então aqui eu quero
+
+27
+00:00:52.000 --> 00:00:54.000
+criar a pasta
+
+28
+00:00:54.000 --> 00:00:56.000
+em memory,
+
+29
+00:00:56.000 --> 00:00:58.000
+então a gente vai mover
+
+30
+00:00:58.000 --> 00:01:00.000
+esse cara pra cá,
+
+31
+00:01:02.000 --> 00:01:04.000
+esse cara pra cá, porque a gente vai
+
+32
+00:01:04.000 --> 00:01:06.000
+separar
+
+33
+00:01:10.000 --> 00:01:12.000
+o SQLite aqui.
+
+34
+00:01:12.000 --> 00:01:14.000
+Então, a gente quando olha pra DB, vê que tem
+
+35
+00:01:14.000 --> 00:01:16.000
+implementação em memória e também tem implementação
+
+36
+00:01:16.000 --> 00:01:18.000
+do próprio SQLite.
+
+37
+00:01:18.000 --> 00:01:20.000
+Então, a gente vai criar aqui
+
+38
+00:01:20.000 --> 00:01:22.000
+um category.model.ts,
+
+39
+00:01:22.000 --> 00:01:24.000
+category.model.ts
+
+40
+00:01:26.000 --> 00:01:28.000
+Estou usando essa notação de model
+
+41
+00:01:28.000 --> 00:01:30.000
+pra lembrar sempre
+
+42
+00:01:30.000 --> 00:01:32.000
+que vai ser o nosso modelo
+
+43
+00:01:32.000 --> 00:01:34.000
+anêmico. Outra
+
+44
+00:01:34.000 --> 00:01:36.000
+palavra que eu poderia colocar aqui é um
+
+45
+00:01:36.000 --> 00:01:38.000
+persistence também,
+
+46
+00:01:38.000 --> 00:01:40.000
+que tem que ser um nome que a gente
+
+47
+00:01:40.000 --> 00:01:42.000
+não confunda com a própria entidade.
+
+48
+00:01:42.000 --> 00:01:44.000
+Então, a gente vai
+
+49
+00:01:44.000 --> 00:01:46.000
+exportar
+
+50
+00:01:46.000 --> 00:01:48.000
+esse category
+
+51
+00:01:48.000 --> 00:01:50.000
+model, como o SQLite
+
+52
+00:01:50.000 --> 00:01:52.000
+trabalha com ActiveRecord, a gente
+
+53
+00:01:52.000 --> 00:01:54.000
+vai ter que estender de
+
+54
+00:01:54.000 --> 00:01:56.000
+model.
+
+55
+00:01:56.000 --> 00:01:58.000
+Então, eu faço o extend model,
+
+56
+00:01:58.000 --> 00:02:00.000
+porém cuidado que é um model do
+
+57
+00:02:00.000 --> 00:02:02.000
+SQLite TypeScript,
+
+58
+00:02:02.000 --> 00:02:04.000
+ele que vai ser a base pra gente poder fazer
+
+59
+00:02:04.000 --> 00:02:06.000
+a nossa modelagem.
+
+60
+00:02:06.000 --> 00:02:08.000
+Aí a gente vai declarar aqui as nossas
+
+61
+00:02:08.000 --> 00:02:10.000
+variáveis.
+
+62
+00:02:10.000 --> 00:02:12.000
+Então, eu tenho o
+
+63
+00:02:12.000 --> 00:02:14.000
+category.id, não vou trabalhar com
+
+64
+00:02:14.000 --> 00:02:16.000
+id diretamente, eu vou
+
+65
+00:02:16.000 --> 00:02:18.000
+continuar usando esse
+
+66
+00:02:18.000 --> 00:02:20.000
+nome aqui pra também ter
+
+67
+00:02:20.000 --> 00:02:22.000
+essa linguagem ubíqua no banco de dados.
+
+68
+00:02:22.000 --> 00:02:24.000
+Então, eu tenho
+
+69
+00:02:24.000 --> 00:02:26.000
+o meu category.id
+
+70
+00:02:26.000 --> 00:02:28.000
+que vai ser uma
+
+71
+00:02:28.000 --> 00:02:30.000
+string, o nome vai ser uma
+
+72
+00:02:30.000 --> 00:02:32.000
+string também, a
+
+73
+00:02:32.000 --> 00:02:34.000
+descrição vai ser uma string ou nu,
+
+74
+00:02:34.000 --> 00:02:36.000
+porque
+
+75
+00:02:36.000 --> 00:02:38.000
+ele é facultativo.
+
+76
+00:02:38.000 --> 00:02:40.000
+Temos o created yet
+
+77
+00:02:40.000 --> 00:02:42.000
+e o isActive.
+
+78
+00:02:42.000 --> 00:02:44.000
+São essas as
+
+79
+00:02:44.000 --> 00:02:46.000
+os campos
+
+80
+00:02:46.000 --> 00:02:48.000
+que a gente tem
+
+81
+00:02:48.000 --> 00:02:50.000
+na nossa entidade.
+
+82
+00:02:50.000 --> 00:02:52.000
+Uma coisa que acontece
+
+83
+00:02:52.000 --> 00:02:54.000
+no SQLite é que
+
+84
+00:02:54.000 --> 00:02:56.000
+na verdade esses campos aqui são criados
+
+85
+00:02:58.000 --> 00:03:00.000
+no momento que você carrega ali
+
+86
+00:03:00.000 --> 00:03:02.000
+a entidade, eles não existem
+
+87
+00:03:02.000 --> 00:03:04.000
+a princípio, então a gente vai usar o
+
+88
+00:03:04.000 --> 00:03:06.000
+declare,
+
+89
+00:03:06.000 --> 00:03:08.000
+do TypeScript,
+
+90
+00:03:08.000 --> 00:03:10.000
+pra falar que esses campos na verdade eles não
+
+91
+00:03:10.000 --> 00:03:12.000
+existem, eles vão ser apenas
+
+92
+00:03:12.000 --> 00:03:14.000
+decorativos, pra deixar
+
+93
+00:03:14.000 --> 00:03:16.000
+o SQLite fazer
+
+94
+00:03:16.000 --> 00:03:18.000
+a mágica. Então, a gente
+
+95
+00:03:18.000 --> 00:03:20.000
+vai fazendo aqui a nossa modelagem, eu vou falar
+
+96
+00:03:20.000 --> 00:03:22.000
+que isso aqui é uma coluna, então a gente
+
+97
+00:03:22.000 --> 00:03:24.000
+importa lá o decorator column do
+
+98
+00:03:24.000 --> 00:03:26.000
+SQLite
+
+99
+00:03:26.000 --> 00:03:28.000
+TypeScript. Qual que vai ser o tipo
+
+100
+00:03:28.000 --> 00:03:30.000
+de dado aqui? Eu posso colocar
+
+101
+00:03:30.000 --> 00:03:32.000
+um tipo
+
+102
+00:03:32.000 --> 00:03:34.000
+com data type
+
+103
+00:03:34.000 --> 00:03:36.000
+UUID,
+
+104
+00:03:36.000 --> 00:03:38.000
+que a gente vai armazenar esse UUID lá,
+
+105
+00:03:38.000 --> 00:03:40.000
+eu não tenho que colocar valor padrão nenhum, porque é a gente
+
+106
+00:03:40.000 --> 00:03:42.000
+que está gerando. Então, pro caso
+
+107
+00:03:42.000 --> 00:03:44.000
+do nome,
+
+108
+00:03:44.000 --> 00:03:46.000
+a gente tem um colon,
+
+109
+00:03:48.000 --> 00:03:50.000
+que eu posso colocar aqui
+
+110
+00:03:50.000 --> 00:03:52.000
+que ele não é
+
+111
+00:03:52.000 --> 00:03:54.000
+nulo,
+
+112
+00:03:54.000 --> 00:03:56.000
+alá o nulo igual a falso,
+
+113
+00:03:58.000 --> 00:04:00.000
+e o tipo dele vai ser
+
+114
+00:04:00.000 --> 00:04:02.000
+uma string, e esse
+
+115
+00:04:02.000 --> 00:04:04.000
+data type string aqui,
+
+116
+00:04:04.000 --> 00:04:06.000
+ele vai acabar permitindo que a gente coloque
+
+117
+00:04:06.000 --> 00:04:08.000
+o tamanho importante a gente
+
+118
+00:04:08.000 --> 00:04:10.000
+colocar aqui, que é 255.
+
+119
+00:04:10.000 --> 00:04:12.000
+Na descrição,
+
+120
+00:04:12.000 --> 00:04:14.000
+eu quero um armazenamento
+
+121
+00:04:14.000 --> 00:04:16.000
+de texto
+
+122
+00:04:18.000 --> 00:04:20.000
+para o
+
+123
+00:04:20.000 --> 00:04:22.000
+isactive e seu boolean.
+
+124
+00:04:22.000 --> 00:04:24.000
+Então, é assim que a gente vai fazendo,
+
+125
+00:04:24.000 --> 00:04:26.000
+como é feito em vários
+
+126
+00:04:26.000 --> 00:04:28.000
+URMs. Fica muito claro
+
+127
+00:04:28.000 --> 00:04:30.000
+tudo que está sendo feito
+
+128
+00:04:30.000 --> 00:04:32.000
+aqui. E por último,
+
+129
+00:04:32.000 --> 00:04:34.000
+a gente tem
+
+130
+00:04:34.000 --> 00:04:36.000
+a data.
+
+131
+00:04:36.000 --> 00:04:38.000
+Aqui,
+
+132
+00:04:38.000 --> 00:04:40.000
+o tipo date,
+
+133
+00:04:40.000 --> 00:04:42.000
+a gente pode colocar
+
+134
+00:04:42.000 --> 00:04:44.000
+com
+
+135
+00:04:44.000 --> 00:04:46.000
+3,
+
+136
+00:04:46.000 --> 00:04:48.000
+isso aqui é justamente
+
+137
+00:04:48.000 --> 00:04:50.000
+o tamanho da data,
+
+138
+00:04:50.000 --> 00:04:52.000
+porque aí ele vai
+
+139
+00:04:52.000 --> 00:04:54.000
+trabalhar com o formato
+
+140
+00:04:54.000 --> 00:04:56.000
+UTC,
+
+141
+00:04:56.000 --> 00:04:58.000
+que acho que é o...
+
+142
+00:04:58.000 --> 00:05:00.000
+se eu não estou enganado aqui,
+
+143
+00:05:00.000 --> 00:05:02.000
+e aí a gente tem essa normalização
+
+144
+00:05:02.000 --> 00:05:04.000
+que data sempre é um problema
+
+145
+00:05:04.000 --> 00:05:06.000
+para poder trabalhar. Então,
+
+146
+00:05:06.000 --> 00:05:08.000
+tem todas as colunas, ele vai saber mapear
+
+147
+00:05:08.000 --> 00:05:10.000
+e vai saber recuperar e mandar
+
+148
+00:05:10.000 --> 00:05:12.000
+para o banco de dados, o que está faltando aqui é falar
+
+149
+00:05:12.000 --> 00:05:14.000
+que esse cara é um primary key
+
+150
+00:05:14.000 --> 00:05:16.000
+para ele poder
+
+151
+00:05:16.000 --> 00:05:18.000
+criar a chave primária.
+
+152
+00:05:18.000 --> 00:05:20.000
+E nesse caso
+
+153
+00:05:20.000 --> 00:05:22.000
+aqui não é um decorator,
+
+154
+00:05:22.000 --> 00:05:24.000
+às vezes, tem alguns
+
+155
+00:05:24.000 --> 00:05:26.000
+decorators que você não passa como
+
+156
+00:05:26.000 --> 00:05:28.000
+uma função. Então,
+
+157
+00:05:28.000 --> 00:05:30.000
+maravilha! Está aqui o nosso
+
+158
+00:05:30.000 --> 00:05:32.000
+model.
+
+159
+00:05:32.000 --> 00:05:34.000
+E aí eu tenho que falar aqui qual é a minha
+
+160
+00:05:34.000 --> 00:05:36.000
+tabela lá. Então, vou ter um arroba
+
+161
+00:05:36.000 --> 00:05:38.000
+table,
+
+162
+00:05:38.000 --> 00:05:40.000
+em que eu passo o table name, isso aqui
+
+163
+00:05:40.000 --> 00:05:42.000
+não é obrigado de passar o nome,
+
+164
+00:05:42.000 --> 00:05:44.000
+é só colocar um table, ele vai colocar
+
+165
+00:05:44.000 --> 00:05:46.000
+o nome do próprio model, ele vai ser ruim,
+
+166
+00:05:46.000 --> 00:05:48.000
+eu quero sempre trabalhar no plural.
+
+167
+00:05:48.000 --> 00:05:50.000
+Então, vou colocar categories e uma outra
+
+168
+00:05:50.000 --> 00:05:52.000
+informação com timestamps falso,
+
+169
+00:05:52.000 --> 00:05:54.000
+porque
+
+170
+00:05:54.000 --> 00:05:56.000
+ele trabalha, por padrão,
+
+171
+00:05:56.000 --> 00:05:58.000
+já com o gerenciamento
+
+172
+00:05:58.000 --> 00:06:00.000
+das duas datas, de quando criou
+
+173
+00:06:00.000 --> 00:06:02.000
+e quando atualizou. Eu só quero a data
+
+174
+00:06:02.000 --> 00:06:04.000
+de quando criou,
+
+175
+00:06:04.000 --> 00:06:06.000
+para tornar mais simples aqui o nosso
+
+176
+00:06:06.000 --> 00:06:08.000
+exemplo.
+
+177
+00:06:08.000 --> 00:06:10.000
+Então, maravilha!
+
+178
+00:06:10.000 --> 00:06:12.000
+Uma vez que a gente fez isso, vamos trabalhar
+
+179
+00:06:12.000 --> 00:06:14.000
+então com testes. Hoje eu vou criar uma pastinha
+
+180
+00:06:14.000 --> 00:06:16.000
+de testes, porque a gente vai ter outras
+
+181
+00:06:16.000 --> 00:06:18.000
+coisas aqui.
+
+182
+00:06:18.000 --> 00:06:20.000
+Então, a gente pode ter
+
+183
+00:06:20.000 --> 00:06:22.000
+aqui
+
+184
+00:06:22.000 --> 00:06:24.000
+um category model,
+
+185
+00:06:24.000 --> 00:06:26.000
+e aí eu vou chamar de intspec.
+
+186
+00:06:26.000 --> 00:06:28.000
+Isso aqui é muito
+
+187
+00:06:28.000 --> 00:06:30.000
+importante, porque é o primeiro teste de
+
+188
+00:06:30.000 --> 00:06:32.000
+integração. A gente precisa, de
+
+189
+00:06:32.000 --> 00:06:34.000
+fato, de banco de dados. Não tem porque
+
+190
+00:06:34.000 --> 00:06:36.000
+a gente ficar testando isso aqui de forma unitária,
+
+191
+00:06:36.000 --> 00:06:38.000
+no caso do SQL Live, nem tem jeito.
+
+192
+00:06:38.000 --> 00:06:40.000
+Então, a gente vai ter que agregar banco
+
+193
+00:06:40.000 --> 00:06:42.000
+de uma maneira ou de outra.
+
+194
+00:06:42.000 --> 00:06:44.000
+Então, eu vou fazer um describe
+
+195
+00:06:44.000 --> 00:06:46.000
+do category model,
+
+196
+00:06:46.000 --> 00:06:48.000
+deixando claro o teste de integração,
+
+197
+00:06:48.000 --> 00:06:50.000
+que não é
+
+198
+00:06:50.000 --> 00:06:52.000
+um teste unitário.
+
+199
+00:06:52.000 --> 00:06:54.000
+Se eu esquecer, às vezes,
+
+200
+00:06:54.000 --> 00:06:56.000
+de colocar o integration
+
+201
+00:06:56.000 --> 00:06:58.000
+quanto a unit, aí você pode fazer uma PR
+
+202
+00:06:58.000 --> 00:07:00.000
+também, se eu
+
+203
+00:07:00.000 --> 00:07:02.000
+esquecer em algum lugar.
+
+204
+00:07:02.000 --> 00:07:04.000
+Então, vamos ver aqui se o nosso model,
+
+205
+00:07:04.000 --> 00:07:06.000
+a gente consegue fazer alguma coisa.
+
+206
+00:07:08.000 --> 00:07:10.000
+Vou usar o teste em vez do int aqui.
+
+207
+00:07:10.000 --> 00:07:12.000
+Should create
+
+208
+00:07:12.000 --> 00:07:14.000
+a category.
+
+209
+00:07:16.000 --> 00:07:18.000
+Então, a gente vai iniciar
+
+210
+00:07:18.000 --> 00:07:20.000
+aqui uma instância do
+
+211
+00:07:20.000 --> 00:07:22.000
+SQL Live TypeScript,
+
+212
+00:07:22.000 --> 00:07:24.000
+e eu quero passar aqui
+
+213
+00:07:24.000 --> 00:07:26.000
+o dialeto, que vai ser o próprio SQL
+
+214
+00:07:26.000 --> 00:07:28.000
+Light.
+
+215
+00:07:30.000 --> 00:07:32.000
+O storage pode ser em memória,
+
+216
+00:07:32.000 --> 00:07:34.000
+a gente vai falar disso
+
+217
+00:07:34.000 --> 00:07:36.000
+daqui a pouco.
+
+218
+00:07:36.000 --> 00:07:38.000
+Então, eu tenho aqui o meu
+
+219
+00:07:38.000 --> 00:07:40.000
+SQL Live,
+
+220
+00:07:40.000 --> 00:07:42.000
+e agora eu quero adicionar
+
+221
+00:07:42.000 --> 00:07:44.000
+os meus models.
+
+222
+00:07:44.000 --> 00:07:46.000
+Ele precisa saber
+
+223
+00:07:46.000 --> 00:07:48.000
+quais os models vão ser rastreados
+
+224
+00:07:48.000 --> 00:07:50.000
+para ele poder habilitar o suporte de
+
+225
+00:07:50.000 --> 00:07:52.000
+banco de dados.
+
+226
+00:07:52.000 --> 00:07:54.000
+Então, beleza, isso aqui vai criar a instância,
+
+227
+00:07:54.000 --> 00:07:56.000
+e aí eu quero que ele
+
+228
+00:07:56.000 --> 00:07:58.000
+faça a sincronia com
+
+229
+00:07:58.000 --> 00:08:00.000
+o meu banco de dados.
+
+230
+00:08:00.000 --> 00:08:02.000
+Esse sink aqui, ele vai acabar fazendo
+
+231
+00:08:02.000 --> 00:08:04.000
+um create table,
+
+232
+00:08:04.000 --> 00:08:06.000
+e se eu fizer um sink com
+
+233
+00:08:06.000 --> 00:08:08.000
+force="true", ele mata
+
+234
+00:08:08.000 --> 00:08:10.000
+o que tiver lá no banco de dados e recria
+
+235
+00:08:10.000 --> 00:08:12.000
+de novo, isso aqui vai ser muito útil para testes,
+
+236
+00:08:12.000 --> 00:08:14.000
+porque todo momento a gente quer limpar
+
+237
+00:08:14.000 --> 00:08:16.000
+e fazer tudo lá. Então, eu quero ver
+
+238
+00:08:16.000 --> 00:08:18.000
+aqui se o meu category
+
+239
+00:08:18.000 --> 00:08:22.000
+create...
+
+240
+00:08:22.000 --> 00:08:24.000
+Inclusive, uma coisa que eu tenho
+
+241
+00:08:24.000 --> 00:08:26.000
+que fazer, que eu não posso esquecer,
+
+242
+00:08:26.000 --> 00:08:28.000
+é que esse sink aqui, ele é
+
+243
+00:08:28.000 --> 00:08:30.000
+uma promessa, então tem que esperar.
+
+244
+00:08:30.000 --> 00:08:32.000
+E o que ele está cheando aqui?
+
+245
+00:08:32.000 --> 00:08:34.000
+Ah, que eu não instalei o pacote do SQL
+
+246
+00:08:34.000 --> 00:08:36.000
+Light 3, né?
+
+247
+00:08:36.000 --> 00:08:38.000
+Pra gente poder trabalhar
+
+248
+00:08:38.000 --> 00:08:40.000
+aqui...
+
+249
+00:08:42.000 --> 00:08:44.000
+SQL Light... Opa!
+
+250
+00:08:44.000 --> 00:08:46.000
+Pera, eu estou escrevendo isso
+
+251
+00:08:46.000 --> 00:08:48.000
+errado? Por que eu estou escrevendo isso errado?
+
+252
+00:08:48.000 --> 00:08:50.000
+SQL Light...
+
+253
+00:08:50.000 --> 00:08:52.000
+Deu um nó na minha cabeça. SQL
+
+254
+00:08:52.000 --> 00:08:54.000
+Light 3...
+
+255
+00:09:02.000 --> 00:09:04.000
+Vamos lá...
+
+256
+00:09:04.000 --> 00:09:06.000
+Está demorando um pouquinho, né?
+
+257
+00:09:08.000 --> 00:09:10.000
+Então, agora...
+
+258
+00:09:10.000 --> 00:09:12.000
+Vamos fazer
+
+259
+00:09:12.000 --> 00:09:14.000
+aqui a criação? Eu preciso passar
+
+260
+00:09:14.000 --> 00:09:16.000
+um category... A gente pode
+
+261
+00:09:16.000 --> 00:09:18.000
+fazer aqui
+
+262
+00:09:18.000 --> 00:09:20.000
+um
+
+263
+00:09:20.000 --> 00:09:22.000
+category igual... Lembra lá do
+
+264
+00:09:22.000 --> 00:09:24.000
+Terceira Builder, né? Agora que vai vir a vantagem
+
+265
+00:09:24.000 --> 00:09:26.000
+aqui da gente usar esse cara.
+
+266
+00:09:26.000 --> 00:09:28.000
+Então, tem category.fake
+
+267
+00:09:28.000 --> 00:09:30.000
+Quero criar
+
+268
+00:09:30.000 --> 00:09:32.000
+uma categoria
+
+269
+00:09:32.000 --> 00:09:34.000
+e aí eu passo os campos
+
+270
+00:09:34.000 --> 00:09:36.000
+para cá.
+
+271
+00:09:40.000 --> 00:09:42.000
+O isActive...
+
+272
+00:09:44.000 --> 00:09:46.000
+Aqui está
+
+273
+00:09:46.000 --> 00:09:48.000
+errado o isActive dessa
+
+274
+00:09:48.000 --> 00:09:50.000
+forma. Aí tem a descrição
+
+275
+00:09:50.000 --> 00:09:52.000
+que eu vou passar aqui pra cima
+
+276
+00:09:52.000 --> 00:09:54.000
+e a data de criação também.
+
+277
+00:09:54.000 --> 00:09:56.000
+E aqui o categoryId.
+
+278
+00:09:56.000 --> 00:09:58.000
+E o categoryId
+
+279
+00:09:58.000 --> 00:10:00.000
+do nosso modelo rico, ele
+
+280
+00:10:00.000 --> 00:10:02.000
+é um objeto de valor.
+
+281
+00:10:02.000 --> 00:10:04.000
+Então, aqui precisa ser .id.
+
+282
+00:10:04.000 --> 00:10:06.000
+Então, beleza.
+
+283
+00:10:06.000 --> 00:10:08.000
+Vamos fazer aqui
+
+284
+00:10:08.000 --> 00:10:10.000
+o nosso teste. Até o Octade
+
+285
+00:10:10.000 --> 00:10:12.000
+Ashley agora já deu certo, né?
+
+286
+00:10:12.000 --> 00:10:14.000
+Vamos rodar todos os testes aqui.
+
+287
+00:10:16.000 --> 00:10:18.000
+E como eu não coloquei
+
+288
+00:10:18.000 --> 00:10:20.000
+pra ele poder esconder os logs, olha que legal
+
+289
+00:10:20.000 --> 00:10:22.000
+o que ele vai mostrando aqui
+
+290
+00:10:22.000 --> 00:10:24.000
+pra gente. Isso aqui é um recurso bem interessante
+
+291
+00:10:24.000 --> 00:10:26.000
+pra testes.
+
+292
+00:10:26.000 --> 00:10:28.000
+Ele faz o drop de categories.
+
+293
+00:10:28.000 --> 00:10:30.000
+Aí ele criou a nossa tabela.
+
+294
+00:10:30.000 --> 00:10:32.000
+Então, tem lá o categoryId
+
+295
+00:10:32.000 --> 00:10:34.000
+invés de id. Isso aqui ajuda muito na hora de fazer
+
+296
+00:10:34.000 --> 00:10:36.000
+joins. Ele está criando um campo
+
+297
+00:10:36.000 --> 00:10:38.000
+UUID específico lá do
+
+298
+00:10:38.000 --> 00:10:40.000
+SQLite. Ele vai acabar
+
+299
+00:10:40.000 --> 00:10:42.000
+criando também um campo específico
+
+300
+00:10:42.000 --> 00:10:44.000
+pra qualquer banco se existir.
+
+301
+00:10:44.000 --> 00:10:46.000
+E aí todos os campos.
+
+302
+00:10:46.000 --> 00:10:48.000
+O único nulo, na verdade que eu não
+
+303
+00:10:48.000 --> 00:10:50.000
+coloquei aqui,
+
+304
+00:10:50.000 --> 00:10:52.000
+o que pode ser nullable é aqui.
+
+305
+00:10:58.000 --> 00:11:00.000
+Então, ele faz
+
+306
+00:11:00.000 --> 00:11:02.000
+esses pragmas ali que é pra poder ativar
+
+307
+00:11:02.000 --> 00:11:04.000
+determinadas coisas no banco
+
+308
+00:11:04.000 --> 00:11:06.000
+de dados e temos um insert.
+
+309
+00:11:06.000 --> 00:11:08.000
+Ele não mostra aqui os dados,
+
+310
+00:11:08.000 --> 00:11:10.000
+se tivesse dado qualquer problema
+
+311
+00:11:10.000 --> 00:11:12.000
+aqui, ele iria lançar um erro,
+
+312
+00:11:12.000 --> 00:11:14.000
+não iria passar com sucesso.
+
+313
+00:11:14.000 --> 00:11:16.000
+Eu não quero fazer a reflexão
+
+314
+00:11:16.000 --> 00:11:18.000
+necessariamente aqui
+
+315
+00:11:18.000 --> 00:11:20.000
+nessa aula pessoal. A gente vai ver
+
+316
+00:11:20.000 --> 00:11:22.000
+um teste
+
+317
+00:11:22.000 --> 00:11:24.000
+de integração
+
+318
+00:11:24.000 --> 00:11:26.000
+pra poder avaliar muito
+
+319
+00:11:26.000 --> 00:11:28.000
+bem aqui o módulo
+
+320
+00:11:28.000 --> 00:11:30.000
+permitindo que a gente tenha certeza
+
+321
+00:11:30.000 --> 00:11:32.000
+de fato com o nosso mapeamento. É muito importante
+
+322
+00:11:32.000 --> 00:11:34.000
+que o mapeamento esteja
+
+323
+00:11:34.000 --> 00:11:36.000
+consistente com o que a gente tem. Não basta
+
+324
+00:11:36.000 --> 00:11:38.000
+somente você olhar, não tá ok aqui.
+
+325
+00:11:38.000 --> 00:11:40.000
+As coisas vão se mudando
+
+326
+00:11:40.000 --> 00:11:42.000
+e você precisa ter documentado
+
+327
+00:11:42.000 --> 00:11:44.000
+no seu teste
+
+328
+00:11:44.000 --> 00:11:46.000
+que os campos são nulos, que não é
+
+329
+00:11:46.000 --> 00:11:48.000
+nulo, que é tal tipo e etc.
+
+330
+00:11:48.000 --> 00:11:50.000
+Pode ter outras informações
+
+331
+00:11:50.000 --> 00:11:52.000
+aqui que elas são importantes
+
+332
+00:11:52.000 --> 00:11:54.000
+da gente agregar. Mas a primeira
+
+333
+00:11:54.000 --> 00:11:56.000
+questão que a gente atira aqui
+
+334
+00:11:56.000 --> 00:11:58.000
+a lição é que é muito difícil trabalhar com
+
+335
+00:11:58.000 --> 00:12:00.000
+testes unitários quando a gente envolve
+
+336
+00:12:00.000 --> 00:12:02.000
+banco de dados mesmo ali com o RM.
+
+337
+00:12:02.000 --> 00:12:04.000
+A gente vai tender sempre a trabalhar com
+
+338
+00:12:04.000 --> 00:12:06.000
+o teste
+
+339
+00:12:06.000 --> 00:12:08.000
+de integração mesmo. Daqui a pouco a gente vai falar
+
+340
+00:12:08.000 --> 00:12:10.000
+sobre o SQLite nos testes também.
+
+341
+00:12:10.000 --> 00:12:12.000
+Então vamos evoluir nossa saga.
+
+342
+00:12:12.000 --> 00:12:14.000
+É isso aí e até a próxima.
+

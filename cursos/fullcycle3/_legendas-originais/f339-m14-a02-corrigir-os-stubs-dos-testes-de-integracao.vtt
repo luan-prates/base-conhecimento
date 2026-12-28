@@ -1,0 +1,174 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.500
+Um ponto extremamente importante que a gente fez mais testes nas prévias, só que a gente
+
+2
+00:00:05.500 --> 00:00:07.960
+rodou testes de forma individual.
+
+3
+00:00:07.960 --> 00:00:12.440
+Porém as novas features que a gente fez, acabou no fim que gerou erros.
+
+4
+00:00:12.440 --> 00:00:16.800
+Por isso é importante ter mesmo, ter um processo de CI, uma pipeline CI para rodar nossos testes
+
+5
+00:00:16.800 --> 00:00:19.040
+sempre que a gente sobe para o GitHub, por exemplo.
+
+6
+00:00:19.040 --> 00:00:20.920
+Então o que eu vou fazer aqui agora?
+
+7
+00:00:20.920 --> 00:00:24.000
+Eu vou rodar nossos testes para verificar se aquelas alterações que a gente já fez
+
+8
+00:00:24.000 --> 00:00:26.480
+antes, elas quebraram alguma coisa.
+
+9
+00:00:26.480 --> 00:00:28.920
+E provavelmente quebrou porque a gente rodou os testes de forma individual.
+
+10
+00:00:28.920 --> 00:00:44.760
+Pode ser um PHP Archer mesmo, PHP Archer Maker, só para a gente ver.
+
+11
+00:00:44.760 --> 00:00:50.960
+Veja que tem alguns erros aqui, é importante a gente atacar esses erros agora.
+
+12
+00:00:50.960 --> 00:00:56.080
+O primeiro é em relação ao nosso contrato do Elasticsearch que a gente criou, porque
+
+13
+00:00:56.080 --> 00:01:01.680
+essa classe que implementa ele, que é justamente a que está dando erro no teste em si, que
+
+14
+00:01:01.680 --> 00:01:02.680
+gerou o teste, mas enfim.
+
+15
+00:01:02.680 --> 00:01:09.160
+Se a gente olhar aqui, vamos pegar esse contrato, pegar aqui o nosso Elasticsearch client interface.
+
+16
+00:01:09.160 --> 00:01:15.320
+Veja que a gente criou um novo método nesse cara.
+
+17
+00:01:15.320 --> 00:01:17.960
+E por que está dando um erro?
+
+18
+00:01:17.960 --> 00:01:21.880
+Porque a gente criou alguns stubs lá no nosso teste de integração que implementa essa
+
+19
+00:01:21.880 --> 00:01:22.880
+interface.
+
+20
+00:01:22.880 --> 00:01:26.680
+E a gente criou tantos stubs e também criou uma classe anônima no teste, que é justamente
+
+21
+00:01:26.680 --> 00:01:29.280
+nesse teste que ele está causando o erro aqui.
+
+22
+00:01:29.280 --> 00:01:38.880
+A gente pode até abri-lo aqui, para chegar nele.
+
+23
+00:01:38.880 --> 00:01:43.640
+Esse aqui é onde que gerou o erro, veja que a gente tem a nossa classe anônima, essa
+
+24
+00:01:43.640 --> 00:01:47.000
+aqui, que ela implementa essa interface.
+
+25
+00:01:47.000 --> 00:01:49.720
+Como ela implementou essa interface, a gente criou um novo método da interface, então
+
+26
+00:01:49.720 --> 00:01:53.360
+faltou implementar esse método aqui.
+
+27
+00:01:53.360 --> 00:01:54.360
+Então esse é um erro.
+
+28
+00:01:54.360 --> 00:02:00.640
+Vamos que a gente corrige essa nossa classe anônima, implementando aqui, e aqui eu vou
+
+29
+00:02:00.640 --> 00:02:12.960
+simplesmente dar um show, dar um exception aqui, new exception, só pra falar que não
+
+30
+00:02:12.960 --> 00:02:18.800
+foi implementado aqui, eu nem preciso desse cara aqui por enquanto.
+
+31
+00:02:18.880 --> 00:02:29.360
+Aqui já resolve um dos erros, vamos salvar aqui de novo, pqp add some test, estou rodando
+
+32
+00:02:29.360 --> 00:02:33.160
+aqui, podia utilizar obviamente a sécula de atalhos, veja que ela já acabou o erro,
+
+33
+00:02:33.160 --> 00:02:39.400
+agora a gente tem um outro erro aqui, que é nesse cara, nosso lsqsearchtub, que a gente
+
+34
+00:02:39.400 --> 00:02:40.960
+pode atacar nele.
+
+35
+00:02:40.960 --> 00:02:47.560
+Então veja, a gente tem um stub aqui e não implementou o nosso método create, então
+
+36
+00:02:47.560 --> 00:02:51.440
+vamos pegar esse método e implementar ele aqui.
+
+37
+00:02:51.440 --> 00:02:59.200
+Aqui eu vou simplesmente, como é um stub, e ele retorna, aliás ele nem retorna nada,
+
+38
+00:02:59.200 --> 00:03:08.200
+embora eu não especifiquei o tipo de retorno, eu simplesmente vou fazer um echo, indexCurator,
+
+39
+00:03:08.200 --> 00:03:11.880
+tanto faz, só pra ter implementação aqui.
+
+40
+00:03:11.880 --> 00:03:15.800
+Pronto, nosso stub está bonitinho, está feito.
+
+41
+00:03:16.800 --> 00:03:19.960
+Vou rodar aqui o nosso teste novo, vou utilizar o tag de atalho, se não me engano, acho que
+
+42
+00:03:19.960 --> 00:03:27.280
+eu coloquei alt L para rodar todos os testes, é isso mesmo, pronto, então com isso a gente
+
+43
+00:03:27.280 --> 00:03:31.640
+resolveu os problemas dos nossos testes, então é isso aí e bora continuar.
+

@@ -1,0 +1,45 @@
+---
+tipo: aula
+curso: "Full Cycle 3.0"
+disciplina: "Microsserviço: API do Catálogo com .Net ( Back-end )"
+modulo: "CDC - Agregado de Vídeo"
+aula: 1
+titulo: "Introdução"
+duracao: "08:12"
+status: transcrita
+conteudo_id: 12855
+video_id: "85a8d638-eeeb-4b58-b556-1d99c07c97d8"
+temas: []
+---
+
+# Introdução
+
+[Full Cycle 3.0](../../00-full-cycle-3.md) › [Microsserviço: API do Catálogo com .Net ( Back-end )](../f337-microsservico-api-do-catalogo-com-net-back.md) › [CDC - Agregado de Vídeo](f337-m21-cdc-agregado-de-video.md)
+
+← [Implementação de Custom Resolvers](../m20-api-graphql-video/f337-m20-a09-implementacao-de-custom-resolvers.md) · [Tombstone events no Kafka (Compactação de log)](../m21-cdc-agregado-de-video/f337-m21-a02-tombstone-events-no-kafka-compactacao-de-log.md) →
+
+## Transcrição
+
+**[00:00]** Olá, seja muito bem-vindo a mais uma aula, e seja também muito bem-vindo a mais um módulo. Neste módulo nós iremos implementar CBC para o agregado de vídeo. E para o agregado de vídeo nós teremos uma complexidade adicional, da mesma forma como nós tivemos para o agregado de gênero. Por quê? Porque para gênero, por exemplo, nós temos aqui a tabela principal, onde nós gravamos as informações de cada um dos gêneros, porém nós temos uma segunda tabela, que é uma tabela que associa gênero com categoria. Uma vez que nós temos um relacionamento N para N entre essas duas entidades, entre esses dois agregados. E a complexidade está primeiro no fato em que nós, quando alteramos aqui um gênero, nós recebemos o evento simplesmente com as informações dessa tabela. Nós não recebemos no evento as informações das categorias relacionadas a esse gênero.
+
+**[00:48]** Por isso, nós precisamos, no momento em que nós recebemos um evento de atualização, ou qualquer evento que aconteceu nessa tabela de gênero, obter esse ID, e com esse ID nós precisamos chamar a API do Admin do catálogo de vídeos, que vai nos retornar todas as informações desse gênero, inclusive das categorias associadas. Então sim, nós iremos persistir essas informações lá no Elasticsearch. Bom, além disso, nós temos a seguinte complexidade adicional, que é ouvir os eventos que acontecem também na tabela de Gêneros e Categorias. Porque nós podemos aqui simplesmente remover, por exemplo, uma dessas associações, remover aqui o registro 2. Nesse caso, não há nenhuma alteração na tabela de Gêneros, na tabela principal, mas nós precisamos ser notificados de que aconteceu uma alteração no agregado de gênero.
+
+**[01:40]** Nós precisamos ser notificados de que houve a remoção de uma categoria associada a esse gênero. E neste caso, quando nós recebermos um evento, seja ele qual for aqui de Gêneros e Categorias, nós precisamos obter novamente o ID do gênero e buscar toda a informação atualizada do gênero, e então atualizar esse gênero também com as categorias associadas agora atualizadas. Além disso, neste módulo nós iremos solucionar um problema que acabou ficando pendente dos módulos anteriores, que eu inclusive sugeri para que você desse uma pesquisada e tentasse resolver por si mesmo, mas caso você não tenha resolvido, caso você não tenha entendido, nós iremos resolver. E bom, qual é esse problema? É aquele evento adicional que nós recebemos quando nós excluímos um registro.
+
+**[02:28]** Então, sempre quando nós excluímos um registro, nós vamos receber o evento de exclusão e nós vamos receber as informações do registro excluído no campo Before. Porém, depois disso, nós sempre recebemos um outro evento adicional, também de exclusão, porém nesse caso nós recebemos simplesmente a chave, porém o payload ele vem vazio. Então, na época eu até disse que eu não havia entendido o porquê de nós recebermos este evento, porém eu dei uma pesquisada, eu entendi que tem um motivo para nós recebermos este evento, e na verdade é um motivo importante. Então, nós vamos entender o porquê de nós termos este evento e nós vamos também entender como nós podemos solucionar este problema do lado da nossa aplicação ou até mesmo lá no DeVisio. Bom, vamos simular este problema para nós relembrarmos, pode ser às vezes que você não se lembre, mas eu tenho aqui a tabela de gêneros com categorias, eu tenho também a aplicação rodando, nós podemos visualizar os logs da aplicação aqui, eu já havia limpado o console para que nós consigamos aqui identificar os logs de uma forma mais rápida.
+
+**[03:29]** Além disso, eu tenho aqui também o Banana Kick Pop, se nós rodarmos aqui esta query, nós veremos que nós temos um gênero com duas categorias associadas, que é justamente aqui as informações que nós temos no MySQL. Então, as informações do MySQL já foram replicadas para o Elasticsearch. Nós iremos então excluir este registro, eu vou excluir simplesmente a associação entre gênero e categoria, então deixa eu remover esta linha e vou dar o commit desta alteração. Se nós executarmos esta query aqui novamente, nós verificaremos que de fato o nosso gênero já foi atualizado. Agora nós temos simplesmente uma única categoria associada com o gênero. A questão é que se nós observarmos os logs da nossa aplicação, nós temos aqui um erro.
+
+**[04:16]** E o erro acontece pelo seguinte, nós temos aqui que value cannot be null, parâmetro JSON. E é o erro que eu acabei de mencionar, é o erro que acontece quando nós recebemos uma mensagem com payload vazio. Então nós vamos entender aqui como nós podemos solucionar este problema. Além disso, algo que inclusive eu não havia mostrado nos testes, mas nós podemos ter um problema adicional. Eu vou limpar estes logs aqui, vou dar um clear all, e eu vou simular a exclusão de um gênero. Na verdade eu não vou simular, na verdade eu vou excluir este gênero. Então eu vou até o Swagger, deixa eu pegar o ID aqui só para garantir que o ID é o mesmo, pegar o ID do gênero. Beleza, eu já tenho aqui, já é o ID correto.
+
+**[05:02]** E eu vou fazer esta exclusão, vou executar aqui este endpoint. Beleza, recebemos um 204, então é para dar tudo certo. Se nós executarmos a query aqui, nós teremos que não existe nenhum gênero cadastrado, que é de fato o que nós esperamos. A questão é que se nós navegarmos de novo até os logs na nossa aplicação, nós teremos um erro. Nós temos novamente aqui o erro de velho penalti binu, beleza, porém nós temos um segundo tipo de erro, que é o seguinte. A resposta da nossa chamada HTTP não indica sucesso, ela indicou 404, o que faz sentido. Este erro faz sentido pelo motivo de que nós recebemos aqui um evento de exclusão do JamesCategories, sempre que nós recebemos este evento de exclusão de JamesCategories, nós tentamos atualizar o gênero.
+
+**[05:54]** Nós fazemos uma chamada lá para a API do Admin Catálogo de Vídeos, para nós obtermos as informações atualizadas do gênero. A questão é que nós não temos mais este gênero, este gênero acabou de ser excluído. Nós excluímos aqui este registro associado, porque o nosso gênero também foi excluído. E é por isso que nós recebemos um 404. Bom, o evento aqui da tabela de gênero, o evento de exclusão do gênero propriamente dito, nós recebemos também e nós processamos. Nós excluímos a NELASC SEARCH, porém nós vamos ter estas mensagens aqui de erro, essas mensagens, estes eventos com erro, pelo fato de que nós não estamos tratando isto. Nós vamos receber estes 404 e vamos acabar enviando estas mensagens para a DLQ, o que vai ofuscar aí o nosso monitoramento, já que nós teremos ali mensagens que não deveriam estar na DLQ e às vezes uma mensagem que deveria estar ali, que nós deveríamos nos atentar a esta mensagem, pode passar despercebido.
+
+**[06:55]** Então nós vamos atualizar tudo isto, nós vamos entender os problemas que estão acontecendo aqui e nós também vamos seguir uma abordagem um pouco diferente que nós fizemos para gênero. Nós vamos simplesmente nos inscrever as alterações de vídeos. Então ao invés de nós ouvirmos também os eventos de alterações de vídeos, CAST MEMBERS, vídeos CATEGORIES e vídeos GENUINES, nós vamos simplesmente olhar para a tabela de vídeos. E aí você pode se perguntar, como nós vamos ser notificados de alterações nestas outras tabelas relacionadas? E aí nós veremos isto um pouquinho mais para frente. Mas esta nova abordagem somente será possível porque nós temos acesso à fonte emissora, nós temos acesso ao Admin do catálogo de vídeos e ali nós podemos alterar a aplicação para atender a esta nova necessidade.
+
+**[07:44]** De uma forma muito simples, que vai nos ajudar bastante, porém eu vou deixar a abordagem que nós utilizamos para gêneros sem alteração, vou deixar desta mesma forma, porque em muitos casos nós não temos a oportunidade ou a opção de alterarmos a fonte emissora. Então às vezes nós temos que contornar as situações e trabalhar com aquilo que nós temos. Beleza? Então nós temos muito para nós vermos aqui no decorrer deste módulo. Eu espero que você esteja animado e vejo você na nossa próxima aula.
+
+---
+
+← [Implementação de Custom Resolvers](../m20-api-graphql-video/f337-m20-a09-implementacao-de-custom-resolvers.md) · [Tombstone events no Kafka (Compactação de log)](../m21-cdc-agregado-de-video/f337-m21-a02-tombstone-events-no-kafka-compactacao-de-log.md) →

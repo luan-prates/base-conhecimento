@@ -1,0 +1,426 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.680
+Salve das beleza! Continuamos a acessar aqui nosso CodeFix, nosso admin do catálogo.
+
+2
+00:00:04.680 --> 00:00:11.560
+Agora com o Notification Pattern e essa intenção de separar Syntax Validation
+
+3
+00:00:11.560 --> 00:00:18.920
+de Domain Validation, os inputs dos casos de uso vão ter validação, essas
+
+4
+00:00:18.920 --> 00:00:23.680
+validações primordiais, que inclusive vão ser compatíveis com o Nest, que vai ser
+
+5
+00:00:23.680 --> 00:00:28.200
+legal. Então a gente não vai ter essa duplicação de validação.
+
+6
+00:00:28.200 --> 00:00:34.720
+Às vezes ocorre algum tipo de duplicação ou outra, por exemplo, vamos pegar o caso
+
+7
+00:00:34.720 --> 00:00:42.840
+do nosso objeto de valor, o UID, que ele vai se auto-validar, mas eu posso
+
+8
+00:00:42.840 --> 00:00:47.240
+fazer a validação lá na frente, então essas, uma ou outra validação, elas
+
+9
+00:00:47.240 --> 00:00:53.000
+acontecem. Você pega uma informação, valida se ela não é nulo, passa para algum
+
+10
+00:00:53.000 --> 00:00:56.880
+outro método, ele verifica se não é nulo também, porque é muito pertinente.
+
+11
+00:00:56.960 --> 00:01:01.800
+Aquele método ali ter a validação dele também, a gente estava falando que as camadas têm as
+
+12
+00:01:01.800 --> 00:01:05.840
+validações, mas o que a gente não quer é aquela transferência da
+
+13
+00:01:05.840 --> 00:01:11.680
+responsabilidade lá para a camada de domínio com essas validações de sintaxe,
+
+14
+00:01:11.680 --> 00:01:18.760
+a gente quer fazer essa separação. Então, bora lá fazer a nossa mudança aqui.
+
+15
+00:01:18.760 --> 00:01:23.280
+Então vai ser um pouquinho diferente agora, pessoal, porque como a gente vai ter esse
+
+16
+00:01:23.280 --> 00:01:29.640
+input com as validações, eu não quero colocar ele dentro aqui desse arquivo do
+
+17
+00:01:29.640 --> 00:01:33.520
+caso de uso, para poder fazer a separação, porque vai ter os decorators, eu quero que
+
+18
+00:01:33.520 --> 00:01:39.800
+esse caso de uso fique mais livre de tecnologia possível. Então, para cada
+
+19
+00:01:39.800 --> 00:01:44.240
+caso de uso, nós vamos criar uma pastinha que vai descrever aquele caso de uso.
+
+20
+00:01:44.240 --> 00:01:51.880
+Então vou ter createCategory, então aqui dentro também nós vamos ter uma
+
+21
+00:01:51.880 --> 00:02:00.040
+pastinha de testes, a gente vai mover o caso de uso para cá,
+
+22
+00:02:00.960 --> 00:02:08.560
+os dois testes, o de integração de unidade para as pastas também respectivas,
+
+23
+00:02:08.560 --> 00:02:17.280
+está vendo ali que o VSCode já mudou as importações, tomara que ele não
+
+24
+00:02:17.280 --> 00:02:24.400
+quebre, eu estou clicando aqui em Yes, para ele poder fazer as mudanças, aí aqui não vale
+
+25
+00:02:24.400 --> 00:02:27.840
+nem a pena a gente fazer a separação, porque vão ser apenas dois testes, pode
+
+26
+00:02:27.840 --> 00:02:33.880
+deixar assim. Vamos acessar aqui os testes para ver se ele não quebrou,
+
+27
+00:02:33.880 --> 00:02:41.200
+não quebrou, que aparentemente não quebrou. Então nós vamos ter aqui agora,
+
+28
+00:02:41.200 --> 00:02:44.600
+inclusive isso aqui é uma outra forma de trabalhar também, nós vamos ter o
+
+29
+00:02:44.600 --> 00:02:59.160
+createCategory.input.ts, então a gente vai ter a classe createCategory.input,
+
+30
+00:02:59.160 --> 00:03:10.760
+vai ser uma classe comum, o que a gente precisa receber aqui? Nome, descrição,
+
+31
+00:03:11.640 --> 00:03:20.720
+que ela não é obrigatória, e o isActive também que não é obrigatório, dado que a gente tem aqui no
+
+32
+00:03:20.720 --> 00:03:28.160
+próprio input. Agora só que é uma classe, que é com a classe que vai permitir que a
+
+33
+00:03:28.160 --> 00:03:33.680
+gente trabalha com aqueles decorators. Então aqui nós vamos falar que, olha,
+
+34
+00:03:33.800 --> 00:03:43.680
+esse campo ele pode ser nulo, e precisa ser string. Aí a gente está fazendo aqui a
+
+35
+00:03:43.680 --> 00:03:50.720
+separação da regra de domínio do 255 characters, e é domínio. Então o nosso
+
+36
+00:03:50.720 --> 00:04:00.040
+caso de uso aqui, ele não sabe dessa regra, e o input é a porta de entrada, e
+
+37
+00:04:00.040 --> 00:04:05.400
+todo mundo que está usando o input, vai olhar somente para o input. Poxa, o que eu tenho que
+
+38
+00:04:05.400 --> 00:04:09.400
+passar? Eu tenho que passar um nome, tem que ser uma string. Então ele não vai saber, a
+
+39
+00:04:09.400 --> 00:04:15.320
+princípio não vai ser transparente isso aqui, então fazendo essas separações
+
+40
+00:04:15.320 --> 00:04:21.960
+permite justamente que a gente preserve a diferença entre validação de sintaxe e
+
+41
+00:04:21.960 --> 00:04:28.120
+validação de domínio. Aqui eu posso falar que ele é opcional,
+
+42
+00:04:28.120 --> 00:04:38.800
+isOptional, e que ele é string também, e por último eu posso falar que ele pode ser
+
+43
+00:04:38.800 --> 00:04:45.040
+nulo, apesar de eu posso passar ele como nulo também. Então aqui ele é opcional e
+
+44
+00:04:45.040 --> 00:04:48.640
+ele é um boolean.
+
+45
+00:04:51.960 --> 00:04:59.760
+Beleza, vamos criar um construtor, porque a gente pode brincar com isso, seria
+
+46
+00:04:59.760 --> 00:05:06.680
+interessante hidratar, ter uma forma de hidratar facilmente essas informações, e
+
+47
+00:05:06.680 --> 00:05:15.440
+aí eu posso criar aqui em cima um createCategoryInput,
+
+48
+00:05:16.440 --> 00:05:23.120
+eu coloco o input props, ou constructor props, acho que eu vou colocar
+
+49
+00:05:23.120 --> 00:05:33.160
+constructor props. Nomes depois a gente faz a mudança. Então a gente passa pra cá,
+
+50
+00:05:33.160 --> 00:05:41.640
+então tem o name, tem a descrição e o isActive. Beleza, então aqui a gente vai
+
+51
+00:05:41.640 --> 00:05:45.720
+fazer cada informação
+
+52
+00:05:47.480 --> 00:05:53.880
+sendo inicializada, mas às vezes eu posso, isso aqui tem que tomar cuidado,
+
+53
+00:05:53.880 --> 00:05:58.800
+porque depois a gente vai usar isso lá no nest, e o nest vai iniciar essa
+
+54
+00:05:58.800 --> 00:06:06.440
+classe com o construtor vazio. Então eu vou colocar aqui um if que, se eu não
+
+55
+00:06:06.440 --> 00:06:11.480
+tiver props, ele vai retornar para não fazer nenhuma atribuição e correr
+
+56
+00:06:11.480 --> 00:06:16.440
+qualquer risco. Dentro dessa classe também eu já quero
+
+57
+00:06:16.440 --> 00:06:23.120
+deixar uma forma da gente forçar a validação dela, não quero mexer nesse
+
+58
+00:06:23.120 --> 00:06:28.920
+input, ele vai ficar dessa forma. Então eu quero gerar uma outra classe também, que
+
+59
+00:06:28.920 --> 00:06:36.720
+vou chamar de validateCreateCategoryInput. Aí a gente vai ter um método
+
+60
+00:06:36.720 --> 00:06:42.800
+estático, a gente recebe a instância do próprio input e aqui a gente chama o
+
+61
+00:06:42.800 --> 00:06:49.040
+validateSync do class validator, passando o input. E aqui o retorno, que ele retorna
+
+62
+00:06:49.040 --> 00:06:53.040
+os erros, todo mundo consegue acessar os erros e que não é void, porque eu
+
+63
+00:06:53.040 --> 00:06:59.000
+estou retornando os erros ali. Beleza, então está aqui o nosso input, então
+
+64
+00:06:59.000 --> 00:07:01.760
+todos os outros inputs a gente pode trabalhar com esse modelo. Lá para a
+
+65
+00:07:01.760 --> 00:07:09.160
+exclusão, eu já posso validar aqui o id direto, então não vai entrar, não vai
+
+66
+00:07:09.160 --> 00:07:13.720
+executar o nosso caso desnecessariamente, todo mundo que vai usar a nossa
+
+67
+00:07:13.720 --> 00:07:21.520
+aplicação agora pode hidratar o input e já auto validar esse cara. A gente está
+
+68
+00:07:21.520 --> 00:07:26.200
+otimizando a nossa aplicação. Vamos pegar então o nosso caso de uso aqui,
+
+69
+00:07:26.200 --> 00:07:35.720
+então eu não tenho mais essa parte, vou só importar o createCategoryInput, não
+
+70
+00:07:35.720 --> 00:07:40.680
+vai mudar nada no nosso caso de uso, a única questão é que agora o input está
+
+71
+00:07:40.680 --> 00:07:45.600
+no outro arquivo. O output a gente não vai mexer, mas também a gente poderia ter
+
+72
+00:07:45.600 --> 00:07:53.560
+aqui um createCategoryOutput, se tivesse um output específico para ele também.
+
+73
+00:07:53.560 --> 00:07:59.360
+Pronto, então a gente não muda essa parte. Aí pessoal, as outras vão ser a
+
+74
+00:07:59.360 --> 00:08:03.720
+mesma coisa, eu vou acabar copiando aqui para a gente poder matar nessa aula
+
+75
+00:08:03.720 --> 00:08:09.000
+todos esses inputs aí, então eu vou criar cada partinha para cada caso de uso e
+
+76
+00:08:09.000 --> 00:08:15.320
+vou mover todos eles para suas devidas partes junto com os testes. Terminei de
+
+77
+00:08:15.320 --> 00:08:21.360
+fazer todas as mudanças, eu só criei mais um input para o update porque no
+
+78
+00:08:21.360 --> 00:08:26.640
+final das contas o ListCategories aqui a gente já recebe todas as informações
+
+79
+00:08:26.640 --> 00:08:31.920
+independente do que vai ser passado aqui, a gente não vai tudo ser transformado,
+
+80
+00:08:31.920 --> 00:08:37.680
+então não precisa validar, mas se a gente precisasse validar aqui principalmente o
+
+81
+00:08:37.680 --> 00:08:44.520
+filtro e vai acontecer, a gente pode ter aqui esse input também como uma classe
+
+82
+00:08:44.520 --> 00:08:50.600
+para o get, a gente tem o id, esse id pode ser validado lá pelo NASH também,
+
+83
+00:08:50.600 --> 00:08:56.520
+mesma coisa para a exclusão, então a diferença aqui é no update que, olha só
+
+84
+00:08:56.520 --> 00:09:03.720
+que interessante, nós temos aqui a nossa classe que o único campo obrigatório vai
+
+85
+00:09:03.720 --> 00:09:19.440
+ser o id, que ele é uma string e ele não pode ser nulo, e aí aqui dentro nós
+
+86
+00:09:19.440 --> 00:09:25.920
+temos uma regra mais específica, porque como cada campo ele não é obrigatório,
+
+87
+00:09:25.920 --> 00:09:31.080
+somente se o campo tiver presente é que eu vou fazer a atribuição, então na hora
+
+88
+00:09:31.080 --> 00:09:37.600
+que eu for iniciar aqui, tá o nome ali, então vou colocar, tá a descrição, vou
+
+89
+00:09:37.600 --> 00:09:42.280
+colocar, no caso do isActive somente se ele for diferente de NULL e de
+
+90
+00:09:42.280 --> 00:09:47.680
+undefined que eu vou colocar, e tem a validação dele também, então não tem
+
+91
+00:09:47.680 --> 00:09:54.680
+nenhuma mudança em relação ao comportamento aqui do nosso caso de uso.
+
+92
+00:09:55.280 --> 00:10:03.800
+Aí esse caso aqui do id também, a gente até poderia colocar uma validação para
+
+93
+00:10:03.800 --> 00:10:11.240
+uuid aqui, tem um isUuid também do class validator, mas como nós já temos
+
+94
+00:10:11.240 --> 00:10:18.680
+essa validação dentro lá do objeto de valor e o NASH também vai validar esse
+
+95
+00:10:18.760 --> 00:10:25.360
+parâmetro, não tem muito por que a gente colocar isso aqui, o nosso objeto de valor
+
+96
+00:10:25.360 --> 00:10:32.720
+já está fazendo essa própria validação, então eu só vou exigir essas duas
+
+97
+00:10:32.720 --> 00:10:39.520
+informações aqui no final das contas. Então nós temos uma pastinha para cada um, eu
+
+98
+00:10:39.520 --> 00:10:43.200
+coloquei todos os testes relacionados, então a gente não tem mais essa
+
+99
+00:10:43.200 --> 00:10:48.800
+pastinha de testes aqui global dentro de useCases, deixa eu só ver se eu não
+
+100
+00:10:48.800 --> 00:10:52.040
+esqueci nada né, se eu matar ela aqui, até que eu estou usando o controle de
+
+101
+00:10:52.040 --> 00:11:00.640
+versão, pronto, matei, então ficou isso aqui dentro de useCases, tá, show de bola.
+
+102
+00:11:00.640 --> 00:11:05.920
+Então a gente vai ver quando chegar lá no NEST vai ficar mamão com açúcar para
+
+103
+00:11:05.920 --> 00:11:11.720
+poder implementar essas validações aqui, a gente vai criar lá o DTO que já vai
+
+104
+00:11:11.720 --> 00:11:16.720
+estender e já vai usar essas próprias regras aqui, então nem vai bater no caso
+
+105
+00:11:16.720 --> 00:11:22.120
+de uso se não for válido. Maravilha pessoal, então vamos seguir na nossa saga, é
+
+106
+00:11:22.120 --> 00:11:25.800
+isso aí e até a próxima.
+

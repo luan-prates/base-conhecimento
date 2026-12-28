@@ -1,0 +1,270 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.320
+Pessoal, agora vamos implementar aqui o Destroy, tá bom? Que é a nossa API de
+
+2
+00:00:06.320 --> 00:00:10.200
+Delete. Então, eu vou descomentar esse código que eu tinha copiado antes, tudo
+
+3
+00:00:10.200 --> 00:00:16.440
+bem? Eu tenho aqui o RequestData e, mais uma vez, vamos trocar para DeleteGenerateInput.
+
+4
+00:00:16.440 --> 00:00:22.920
+E a gente não tem serializer ainda, a gente vai criar e a gente vai
+
+5
+00:00:22.920 --> 00:00:29.160
+ter tudo muito parecido aqui ó, IsValid, RaiseException, o Input vai ser DeleteGenerate
+
+6
+00:00:29.160 --> 00:00:34.360
+agora, e .input, lembra? Porque a gente está utilizando aquela classe aninhada.
+
+7
+00:00:34.360 --> 00:00:40.800
+E passando aqui o ValidatedData, perfeito. E aqui é claro que vai ser DeleteGenerate também,
+
+8
+00:00:40.800 --> 00:00:46.320
+o nosso UseCase. E, mais uma vez, esse UseCase aqui só precisa de um elemento, tá bom?
+
+9
+00:00:46.320 --> 00:00:50.080
+Só precisa de um repositório, porque ele simplesmente vai fazer um Delete lá no
+
+10
+00:00:50.080 --> 00:00:55.320
+nosso gênero. E toda a parte de ORM, de, ah, mas e a categoria relacionada, e aquela
+
+11
+00:00:55.320 --> 00:00:59.280
+categoria intermediária, tudo isso o próprio Delete do Django já vai resolver pra gente,
+
+12
+00:00:59.280 --> 00:01:03.360
+a gente não precisa se preocupar com esses detalhes, a gente consegue abstrair eles
+
+13
+00:01:03.360 --> 00:01:10.240
+e nem olhar pra eles mais. Então a gente agora tem aqui o nosso UseCase e, muito parecido
+
+14
+00:01:10.240 --> 00:01:14.280
+com o UseCase de categoria, a gente tem o mesmo problema aqui, que o nosso UseCase,
+
+15
+00:01:14.280 --> 00:01:18.680
+caso ele não encontre um gênero, ele vai retornar um GenreNotFound. Então agora a
+
+16
+00:01:18.680 --> 00:01:22.640
+gente adiciona aqui o GenreNotFound, que é uma exceção que está lá na nossa camada
+
+17
+00:01:22.640 --> 00:01:30.680
+de aplicação. Beleza? Aqui ó, GenreNotFound, e a gente diz o seguinte, 404 NotFound, e
+
+18
+00:01:30.680 --> 00:01:36.800
+caso dê tudo certo, a gente só retorna um 204 NoContent. Então, esse endpoint é muito
+
+19
+00:01:36.800 --> 00:01:41.240
+muito simples, tá bom? A gente vai só criar agora o nosso serializer dele, deixa eu pegar
+
+20
+00:01:41.240 --> 00:01:50.000
+aqui, class DeleteInputSerializer, eu poderia ter copiado, né? O mais fácil eu não copiei,
+
+21
+00:01:50.000 --> 00:01:57.720
+mas enfim, basicamente agora, o meu DeleteInputSerializer, ele só vai receber um id, beleza? E esse id
+
+22
+00:01:57.720 --> 00:02:02.960
+tem que ser um UUIDField. Então é tudo que a gente tem pra fazer aqui, é só agora importar
+
+23
+00:02:02.960 --> 00:02:08.400
+esse cara, e é claro, a gente pode escrever um teste pra ele também. Vamos aqui escrever
+
+24
+00:02:08.400 --> 00:02:16.480
+um novo teste, PyTestMarkDjangoDB, class TestDeleteAPI, por exemplo, e aí vamos lá, eu vou criar
+
+25
+00:02:16.480 --> 00:02:22.520
+o teste de um edge case ruim, né? Eu vou criar aqui o NãoHappyPath. Então vamos lá,
+
+26
+00:02:22.520 --> 00:02:29.840
+when GenreDoesNotExist, then raise 404 NotFound. Então aqui é legal porque a gente não precisa
+
+27
+00:02:29.840 --> 00:02:33.120
+fazer praticamente nada, a gente não precisa passar nenhum repositório, por quê? Porque
+
+28
+00:02:33.120 --> 00:02:38.520
+ele realmente vai passar um id aqui, que não existe, então eu tô passando aqui o id1,
+
+29
+00:02:38.520 --> 00:02:42.760
+só que como eu não estou importando a minha fixture de repositório aqui, não estou persistindo
+
+30
+00:02:42.760 --> 00:02:46.680
+nada no meu banco de dados, significa que não existe nenhum gênero. Então esse teste
+
+31
+00:02:46.680 --> 00:02:51.720
+fica super, super fácil. Olha só, vamos rodar, vai dar um erro, vamos tentar entender
+
+32
+00:02:51.720 --> 00:02:59.440
+o que aconteceu. Ele retornou um 400, por quê? DeleteURL, de onde que veio esse 400?
+
+33
+00:02:59.440 --> 00:03:05.240
+Deixa eu entender melhor, eu acho que talvez... Ah, perfeito! Na verdade faltou um teste aqui,
+
+34
+00:03:05.240 --> 00:03:12.640
+né? Isso aqui não pode ser um número qualquer, tem que ser um UUID4. Por quê? Porque senão
+
+35
+00:03:12.640 --> 00:03:22.560
+o nosso serializer que vai pegar essa exceção. Então a gente acabou testando um outro caso
+
+36
+00:03:22.560 --> 00:03:27.520
+também, né? Então na verdade, quando o gênero não existe, retorna 404, é um dos
+
+37
+00:03:27.520 --> 00:03:42.600
+casos, perfeito. Quando o gênero é inválido, then return 400, que foi o caso que a gente
+
+38
+00:03:42.600 --> 00:03:47.680
+acabou de ver, por exemplo, passando inválido de PK, passando um cara que não é um UUID,
+
+39
+00:03:47.680 --> 00:03:52.200
+tá bom? Então, perfeito, passou o nosso teste. E eu vou deixar de exercício para
+
+40
+00:03:52.200 --> 00:04:01.120
+vocês duas coisas. Uma é testDeleteGenerateFromRepository, então você vai ter que garantir que ele existe
+
+41
+00:04:01.120 --> 00:04:05.600
+no repositório, primeiro vai ter que chamar esse delete passando o primary key dele e
+
+42
+00:04:05.600 --> 00:04:09.080
+depois verificar que ele não existe mais no repositório. Então você pode sempre
+
+43
+00:04:09.080 --> 00:04:14.720
+interagir com o repositório diretamente, não com o ORM, tá bom? E o outro exercício
+
+44
+00:04:14.720 --> 00:04:22.040
+vai ser implementar a nossa API de update, beleza? Então eu tenho aqui esse update comentado
+
+45
+00:04:22.040 --> 00:04:26.160
+e tem alguns casos que você vai precisar tratar e eu vou deixar um texto aqui com o
+
+46
+00:04:26.160 --> 00:04:29.920
+desafio escrito, tá bom? Com você, para você ler direitinho os casos que você tem
+
+47
+00:04:29.920 --> 00:04:34.280
+que tratar e a ideia é que eu vou deixar os testes implementados para você já e você
+
+48
+00:04:34.280 --> 00:04:39.760
+precisa implementar essa API de maneira que ela consiga satisfazer os requisitos do meu
+
+49
+00:04:39.760 --> 00:04:43.800
+teste, tá bom? Caso você queira mudar um pouco os testes, não tem problema nenhum,
+
+50
+00:04:43.800 --> 00:04:47.600
+só se preocupa com os casos que vão estar lá, porque vão ter três casos no update,
+
+51
+00:04:47.600 --> 00:04:52.800
+que é o gênero não existe, as categorias relacionadas não existem, o gênero, por
+
+52
+00:04:52.800 --> 00:04:57.200
+exemplo, é inválido, caso você esteja tentando alterar ele para um gênero inválido, então
+
+53
+00:04:57.200 --> 00:05:02.040
+esses erros que a gente viu em algumas APIs, por exemplo, gênero not found e aqui em cima
+
+54
+00:05:02.040 --> 00:05:07.120
+no create, cadê? Invalid gênero e related categories not found, esses três erros vão
+
+55
+00:05:07.120 --> 00:05:11.560
+ter que ser tratados aqui no update, tá bom? Então não precisa se preocupar muito com
+
+56
+00:05:11.560 --> 00:05:15.720
+a mensagem de erro em si, mas é importante você atentar para os status que cada um dos
+
+57
+00:05:15.720 --> 00:05:20.360
+meus testes vão estar solicitando. Então deixe o desafio para você implementar essa
+
+58
+00:05:20.360 --> 00:05:24.680
+API de update e tanto a referência para o código está tudo aqui na nossa próxima
+
+59
+00:05:24.680 --> 00:05:28.760
+aula, na verdade não na aula, está aqui no documento para você seguir, tá bom? Então
+
+60
+00:05:28.760 --> 00:05:36.320
+com isso a gente finaliza esse módulo, eu recomendo muito que você faça esse desafio.
+
+61
+00:05:36.320 --> 00:05:41.040
+Então com isso a gente finaliza não só esse módulo, mas o nosso domínio de gênero
+
+62
+00:05:41.040 --> 00:05:47.340
+e a gente finalmente vai conseguir. E com esse desafio a gente finalmente finaliza aqui
+
+63
+00:05:47.340 --> 00:05:52.400
+o nosso módulo de gênero, na verdade não só o módulo, como toda a entidade, a entidade,
+
+64
+00:05:52.400 --> 00:05:56.460
+os Easy Cases e a API de gênero. Então percebe como foi bem mais rápido, a gente em dois
+
+65
+00:05:56.460 --> 00:06:01.060
+módulos praticamente já criou todo o nosso domínio, os Easy Cases e as nossas APIs,
+
+66
+00:06:01.060 --> 00:06:04.700
+tá bom? E agora a gente está pronto para continuar para o nosso próximo domínio e
+
+67
+00:06:04.700 --> 00:06:06.980
+eu vejo vocês na nossa próxima aula.
+

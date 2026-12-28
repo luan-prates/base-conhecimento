@@ -1,0 +1,37 @@
+---
+tipo: aula
+curso: "Full Cycle 3.0"
+disciplina: "Admin catalogo de vídeo - Codeflix - PHP"
+modulo: "Armazenamento e nuvem"
+aula: 3
+titulo: "Converter files para uploadfile do laravel"
+duracao: "06:36"
+status: transcrita
+conteudo_id: 9005
+video_id: "e6180308-55a4-48e8-bba5-be46598af7f7"
+temas: []
+---
+
+# Converter files para uploadfile do laravel
+
+[Full Cycle 3.0](../../00-full-cycle-3.md) › [Admin catalogo de vídeo - Codeflix - PHP](../f338-admin-catalogo-de-video-codeflix-php.md) › [Armazenamento e nuvem](f338-m30-armazenamento-e-nuvem.md)
+
+← [Entendendo a dinâmica de arquivos laravel x php](../m30-armazenamento-e-nuvem/f338-m30-a02-entendendo-a-dinamica-de-arquivos-laravel-x-php.md) · [Teste de integração upload arquivos](../m30-armazenamento-e-nuvem/f338-m30-a04-teste-de-integracao-upload-arquivos.md) →
+
+## Transcrição
+
+**[00:00]** Beleza, na última aula a gente calculou tudo o que tinha aqui, ou seja, toda a nossa dinâmica, tudo que foi implementado, o que a gente tem que fazer, e agora então nós podemos fazer essa implementação real. Aqui, um ponto sobre essa implementação, nós temos esse nosso Filestore. Ele poderia ser um façade, uma façada, uma fachada, e a partir dessa fachada a gente teria várias coisas aqui por trás para usar o upload, que é um processo relativamente complexo, mas não preciso, porque eu posso ter essa nossa clássica, a nossa Filestore, que é essa daqui que a gente vai fazer o upload em si, e ela sim utiliza uma façade, ou seja, aqui eu posso utilizar a façade do próprio Largo, que é justamente aquela façade de Storage. Então o que eu vou fazer aqui?
+
+**[00:45]** Eu posso começar pelo teste para fazer isso, ou faço a implementação e depois a gente faz o teste, tanto faz. No meu caso, fazer o teste, não tem tanta necessidade de seguir esse ciclo tão vertinoso dessa forma. Então o que a gente pode fazer? Eu tenho um arquivo aqui puro, um array com as informações, com o nome do arquivo, o nome temporário dele, ou seja, o diretório temporário onde está armazenado, se tem erros, o tamanho, etc. Então eu tenho que converter esse cara aqui para o tipo Upload Image File, que é justamente o tipo nativo do Largo. Então eu posso fazer essa conversão para cá, converter isso aqui para o tipo do Largo, ou eu posso jogar isso para um outro método para trabalhar justamente com o princípio de responsabilidade única. Então o que eu vou fazer? Eu vou criar aqui abaixo um método protegido, chamado de Convert File to Upload Image File.
+
+**[01:46]** Então o que eu vou receber? No caso, eu não vou retornar um void, eu vou retornar aqui um tipo do Largo, qual que é o tipo do Largo? Um Upload, que é esse tipo aqui, Upload File, que é no Nade HTTP, presta bastante atenção se está importando o namespace correto, senão vai dar erro aqui para a gente. Então esse é o tipo específico que o Largo utiliza para lidar com arquivos. Então quando a gente faz ali, por exemplo, um Request File, e o nome do arquivo, por exemplo, Image, isso aqui é uma instância de Upload File, e ele já tem uma série de benefícios e facilidade para a gente. Então beleza, aqui eu despeço o retorno, deixo o nosso método, eu vou receber aqui um array com um arquivo, que é um arquivo puro, e agora eu vou converter isso.
+
+**[02:38]** Então eu faço aqui um return, new Upload File, e agora que a gente retorna as informações. Então veja aqui, o próprio está completando aqui para mim, o Compile, então eu vou passar o path, qual que vai ser o path? Vamos ver se ele completa para mim, vai ser o filename, próximo que eu preciso passar o original nome, o nome original, o filename, vamos ver, o mimetype, eu preciso passar também aqui o size, no caso aqui, o próximo era o error, vamos passar aqui o error, eu passo file error, aqui teste, vou passar um false, perfeito, então veja aqui, a gente passou todas as informações, aqui, ah tá, faltou aqui um, teste, false, perfeito, então agora a gente criou então, ou seja, converteu o tipo de arquivo para o tipo específico do larval, nós já temos esse método que faz isso, então agora que eu vou armazenar, vou fazer essa conversão, aqui ele já trouxe para mim tudo de graça, mas vamos fazer aqui do zero, vou criar aqui um file, vou chamar aqui file larval por exemplo, recebe, agora eu vou pegar esse file aqui e jogar para o nosso método que eu acabei de criar, que é o nosso, convert to file larval, onde eu passo o nosso file, e ele me devolve ele convertido, logo esse cara aqui é um upload file, agora eu posso utilizar esse próprio cara e fazer o upload dele, posso pegar esse cara aqui, vou fazer um install, aqui eu passo o path, qual que é o path, o path é o recebe, aqui, e apenas isso, então ele já vai fazer
+
+**[04:23]** o upload para mim, então essa aqui é uma das formas, e no caso a gente precisa tornar um string que é o path, ele sempre espera que retorne um path, não está documentado aqui, mas eu tenho que retornar isso, então basta fazer isso aqui, e isso já está pronto, já vai fazer o upload para a gente normal, mas como eu disse, eu vou trabalhar aqui com a nossa facade, a façade do larval, então aqui eu vou usar um return, vou pegar a nossa façade do larval, então storage, vou ver se exportou certinho, a façade storage está aqui, e com ela eu simplesmente passo um put, então o put eu passo o path e o arquivo, ou seja, aqui no caso ele espera um segundo parâmetro aqui do nosso método put, pode ver aqui que é um, cadê, cadê, contents, precisa chamar a façade de contents, vai ter um nome bem coerente com o que esse método aqui espera, e feito isso, está resolvido, está implementado, e agora para finalizar, a gente já pode fazer o nosso delete, o delete é o mais simples possível, aqui nem tem return, podia ter falado que era um void, no caso nem é um void, eu preciso deixar um boolean para indicar que deletou ou não o arquivo, mas como não tem nenhum return, eu vou simplesmente deletar, sem nenhum tipo de verificação e está tudo em paz também, então pega o storage, delete, e aqui eu passo simplesmente o path, só isso e nada mais, a nossa classe storage, o nosso serviço para upload de arquivos, está implementado, o único grande ponto que a gente tem que tomar bastante cuidado, mas não só cuidado, a gente tem que entender bem, é isso daqui, porque perceba que o nosso file, como a gente vai converter lá, o tipo do lá, perceba todo o nosso processo, esse arquivo lá no controller, eu pego aquele arquivo do larval ali, converto ele para o tipo files, para não pegar o file direto, mando isso para o nosso use case, o nosso use case eu mando para cá, então aqui eu vou estar recebendo
+
+**[06:03]** esse arquivo, um array com as informações do arquivo, com o tempname, com o name, com o type, com o error e com o teste falso, então vou ter todas as informações aqui, esse teste nem vou passar, porque é a informação de full, vou passar apenas as informações obrigatórias, isso eu só conferei para ver se não comi bola, passei tudo certinho, no construtor, então path, nome original, o mine type e error, perfeito, então é só isso que eu preciso e a nossa classe está implementadinha, então é isso aí e bora para a nossa próxima aula.
+
+---
+
+← [Entendendo a dinâmica de arquivos laravel x php](../m30-armazenamento-e-nuvem/f338-m30-a02-entendendo-a-dinamica-de-arquivos-laravel-x-php.md) · [Teste de integração upload arquivos](../m30-armazenamento-e-nuvem/f338-m30-a04-teste-de-integracao-upload-arquivos.md) →

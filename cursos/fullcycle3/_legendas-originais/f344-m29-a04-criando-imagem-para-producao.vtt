@@ -1,0 +1,1154 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.300
+Saudades, beleza? Continuamos a nossa saga aqui no nosso CodeFlix,
+
+2
+00:00:03.440 --> 00:00:05.000
+nosso time do catálogo.
+
+3
+00:00:05.140 --> 00:00:08.000
+Então, vamos montar o nosso Dockerfile de produção.
+
+4
+00:00:08.140 --> 00:00:12.000
+O nosso objetivo é justamente atender
+
+5
+00:00:12.140 --> 00:00:16.600
+aqueles três estágios que nós falamos na última aula.
+
+6
+00:00:16.740 --> 00:00:19.000
+A gente vai ter ali o desenvolvimento,
+
+7
+00:00:19.140 --> 00:00:21.300
+que vai satisfazer a necessidade
+
+8
+00:00:21.440 --> 00:00:23.600
+para a gente poder rodar os testes e tudo mais.
+
+9
+00:00:23.740 --> 00:00:25.400
+Depois, vai ter o intermediário,
+
+10
+00:00:25.540 --> 00:00:29.000
+que vai criar o dist e o nodemodules.
+
+11
+00:00:29.900 --> 00:00:34.600
+E em production, vai ter, de fato, a menor parte possível.
+
+12
+00:00:34.740 --> 00:00:37.900
+Vai ter somente a dist e o nodemodule, sem source, sem nada.
+
+13
+00:00:38.640 --> 00:00:45.000
+E a gente vai tentar conseguir obter a menor imagem que for possível.
+
+14
+00:00:45.540 --> 00:00:49.100
+Então, vamos aqui para o browser.
+
+15
+00:00:49.240 --> 00:00:53.000
+Então, nós temos as nossas três etapas que nós vamos trabalhar.
+
+16
+00:00:54.440 --> 00:00:57.900
+E eu acabei acrescentando algumas linhas aqui no meu dockerignore.
+
+17
+00:00:57.940 --> 00:01:01.900
+Eu percebi que, lembrei, na verdade, no meu projeto,
+
+18
+00:01:02.040 --> 00:01:05.100
+que eu tenho uma pasta .history, que ela nem vai ser usada,
+
+19
+00:01:05.240 --> 00:01:10.200
+mas acrescentar coisas a mais no dockerignore aqui não vai ser ruim.
+
+20
+00:01:11.140 --> 00:01:16.800
+E também os arquivos de Docker precisam ser ignorados,
+
+21
+00:01:16.940 --> 00:01:18.900
+porque se a gente não colocar aqui,
+
+22
+00:01:19.040 --> 00:01:21.500
+você mudou o Dockerfile, não mudou o projeto,
+
+23
+00:01:22.540 --> 00:01:25.300
+o cache é desfeito, porque você está copiando,
+
+24
+00:01:25.360 --> 00:01:30.600
+ele está considerando que o Dockerfile é um arquivo que vai estar presente,
+
+25
+00:01:30.740 --> 00:01:33.160
+nem precisa estar lá na imagem.
+
+26
+00:01:33.300 --> 00:01:35.240
+Então, eu vou até fazer o seguinte aqui.
+
+27
+00:01:36.700 --> 00:01:39.600
+Eu vou colocar esses dois arquivos.
+
+28
+00:01:40.060 --> 00:01:42.640
+Esse aqui eu estava fazendo um teste antes da aula.
+
+29
+00:01:43.300 --> 00:01:45.140
+Deixa eu tirar esse imagem.
+
+30
+00:01:48.560 --> 00:01:51.440
+Aqui, e aí fica esses dois.
+
+31
+00:01:51.980 --> 00:01:57.580
+Aí eu faço, em git commit --"amend".
+
+32
+00:01:59.080 --> 00:02:00.080
+Aí...
+
+33
+00:02:03.680 --> 00:02:04.680
+Pronto.
+
+34
+00:02:05.980 --> 00:02:06.980
+Show de bola.
+
+35
+00:02:08.140 --> 00:02:10.480
+Então, vamos montar aqui o nosso Dockerfile.
+
+36
+00:02:13.600 --> 00:02:15.340
+Dockerfile de produção.
+
+37
+00:02:15.700 --> 00:02:17.540
+Se eu quiser pegar o outro...
+
+38
+00:02:17.680 --> 00:02:20.080
+Na verdade, eu já estou com o arquivo que eu estava testando aqui.
+
+39
+00:02:20.220 --> 00:02:21.220
+Deixa eu excluir ele.
+
+40
+00:02:21.680 --> 00:02:26.420
+Se eu quiser mudar o padrão ali para dev, tudo bem.
+
+41
+00:02:27.820 --> 00:02:29.520
+Então, a primeira coisa que a gente vai fazer
+
+42
+00:02:30.480 --> 00:02:32.720
+é pegar a imagem de desenvolvimento.
+
+43
+00:02:32.840 --> 00:02:33.840
+A gente vai usar a mesma.
+
+44
+00:02:33.980 --> 00:02:38.680
+É a imagem pequena, derivada do Debian, fácil de mexer.
+
+45
+00:02:40.640 --> 00:02:43.220
+E que só para a gente poder ter uma noção aqui,
+
+46
+00:02:43.340 --> 00:02:47.780
+essa imagem, apesar dela estar em modo compressão lá no Docker Hub,
+
+47
+00:02:48.220 --> 00:02:50.680
+mostrando 60, 70 MB,
+
+48
+00:02:50.820 --> 00:02:55.920
+na verdade, ela vai ter mais ou menos ali de 240 MB.
+
+49
+00:02:58.140 --> 00:02:59.140
+Mais ou menos nessa faixa.
+
+50
+00:02:59.520 --> 00:03:02.620
+Então, a gente já sabe que a nossa aplicação vai ter 240 MB
+
+51
+00:03:02.740 --> 00:03:03.740
+usando essa imagem.
+
+52
+00:03:04.540 --> 00:03:08.840
+Aqui, o nosso princípio é trabalhar com o princípio do mínimo privilégio.
+
+53
+00:03:08.980 --> 00:03:11.040
+A gente vai trabalhar com o usuário não root,
+
+54
+00:03:11.180 --> 00:03:12.720
+igual a gente fez em desenvolvimento,
+
+55
+00:03:13.440 --> 00:03:16.640
+e delimitar aqui um diretório de trabalho que vai ser aquele mesmo.
+
+56
+00:03:18.080 --> 00:03:21.540
+Mas aqui, para propósito de produção,
+
+57
+00:03:21.680 --> 00:03:22.680
+isso aqui é um risco,
+
+58
+00:03:22.820 --> 00:03:26.340
+porque mesmo colocando o userNode antes e o orcd depois,
+
+59
+00:03:26.780 --> 00:03:31.020
+a pasta app não fica com a permissão do usuário Node.
+
+60
+00:03:31.440 --> 00:03:35.740
+Então, é interessante que a gente faça o mkdir
+
+61
+00:03:38.340 --> 00:03:40.080
+barra home, barra Node, barra app.
+
+62
+00:03:40.220 --> 00:03:42.780
+Cria a pasta, que ele vai criar de fato com o usuário Node,
+
+63
+00:03:43.120 --> 00:03:44.780
+e a gente delimita o local de trabalho.
+
+64
+00:03:45.280 --> 00:03:46.880
+Aqui, nós vamos fazer o copying.
+
+65
+00:03:48.420 --> 00:03:49.520
+Nós vamos copiar.
+
+66
+00:03:49.640 --> 00:03:52.920
+E aqui é importante sem fazer o copy com o shall,
+
+67
+00:03:53.780 --> 00:03:56.320
+porque o shall muda quem é o dono do arquivo.
+
+68
+00:03:56.720 --> 00:03:57.720
+Então, eu falo assim,
+
+69
+00:03:58.080 --> 00:03:59.580
+vou fazer o copy Node, Node,
+
+70
+00:03:59.720 --> 00:04:02.440
+então, vai ser o usuário Node, que é o dono.
+
+71
+00:04:03.080 --> 00:04:05.140
+Eu quero pegar qualquer coisa que tenha
+
+72
+00:04:06.380 --> 00:04:07.720
+um package JSON,
+
+73
+00:04:08.240 --> 00:04:10.140
+e quero copiar para a minha pasta de trabalho.
+
+74
+00:04:10.680 --> 00:04:12.380
+Então, a primeira coisa que a gente vai fazer
+
+75
+00:04:12.520 --> 00:04:13.980
+é instalar as dependências.
+
+76
+00:04:14.080 --> 00:04:18.380
+Logo em seguida, nós vamos rodar o npm CI com run.
+
+77
+00:04:18.920 --> 00:04:21.040
+Por que eu estou rodando o CI e não o install?
+
+78
+00:04:21.440 --> 00:04:23.240
+Porque o CI vai ser mais otimizado.
+
+79
+00:04:24.380 --> 00:04:27.120
+Ele foi criado justamente para esses propósitos em que
+
+80
+00:04:28.080 --> 00:04:32.040
+eu não quero ficar fazendo muitas verificações
+
+81
+00:04:32.180 --> 00:04:33.180
+para poder fazer o install.
+
+82
+00:04:33.320 --> 00:04:35.840
+O install faz várias verificações iniciais.
+
+83
+00:04:36.220 --> 00:04:38.320
+O CI, por exemplo, se eu não tiver o lock,
+
+84
+00:04:38.680 --> 00:04:39.680
+ele já vai dar um erro,
+
+85
+00:04:40.180 --> 00:04:41.480
+porque o lock tem que existir,
+
+86
+00:04:41.620 --> 00:04:42.820
+tem que estar no controle de versão
+
+87
+00:04:42.820 --> 00:04:46.080
+para a gente poder instalar as dependências mais rapidamente.
+
+88
+00:04:47.480 --> 00:04:49.380
+Então, vai ser muito mais veloz.
+
+89
+00:04:50.120 --> 00:04:52.280
+Uma vez que eu tenho essa duplinha aqui,
+
+90
+00:04:52.420 --> 00:04:54.060
+eu já tenho uma estratégia de cache,
+
+91
+00:04:54.580 --> 00:04:58.180
+porque se eu não tiver
+
+92
+00:04:59.520 --> 00:05:01.920
+nenhuma mudança nas minhas dependências
+
+93
+00:05:02.480 --> 00:05:04.780
+no momento que eu regerei a imagem,
+
+94
+00:05:05.480 --> 00:05:07.680
+ele ultrapassa o npm CI, ele nem executa,
+
+95
+00:05:07.820 --> 00:05:10.780
+ele pega o layer da camada anterior.
+
+96
+00:05:11.140 --> 00:05:15.940
+Então, copy run é uma estratégia de cache.
+
+97
+00:05:16.080 --> 00:05:18.540
+A principal estratégia de cache que a gente tem é com as imagens.
+
+98
+00:05:19.980 --> 00:05:23.140
+Logo em seguida, eu quero copiar todo o meu conteúdo.
+
+99
+00:05:23.280 --> 00:05:24.840
+Então, copiando todo o meu conteúdo,
+
+100
+00:05:24.980 --> 00:05:28.840
+ele vai descartar tudo que a gente colocou aqui em docker ignore.
+
+101
+00:05:30.940 --> 00:05:34.580
+Então, uma vez que eu tenho isso aqui feito,
+
+102
+00:05:34.720 --> 00:05:37.980
+o meu propósito é desenvolvimento.
+
+103
+00:05:38.120 --> 00:05:39.640
+Vamos colocar aqui desenvolvimento.
+
+104
+00:05:40.880 --> 00:05:42.840
+E aqui eu posso querer rodar a minha aplicação
+
+105
+00:05:43.480 --> 00:05:44.940
+parando apenas nessa etapa.
+
+106
+00:05:45.080 --> 00:05:48.980
+Então, eu coloco aqui docker start dev.
+
+107
+00:05:49.480 --> 00:05:52.340
+Ou melhor, start sh, que a gente colocou só.
+
+108
+00:05:52.480 --> 00:05:54.480
+Podia colocar start dev.
+
+109
+00:05:55.680 --> 00:05:58.180
+Então, essa aqui é uma versão de desenvolvimento
+
+110
+00:05:58.780 --> 00:06:01.280
+que não se preocupa com o volume, etc.,
+
+111
+00:06:01.420 --> 00:06:05.140
+que já vai rodar de cara a nossa aplicação.
+
+112
+00:06:06.140 --> 00:06:11.400
+E ao fazer aqui isso, inclusive,
+
+113
+00:06:12.340 --> 00:06:14.900
+ela já está rodando com o npm.
+
+114
+00:06:15.740 --> 00:06:18.200
+Aqui a gente pode fazer uma mudança, na verdade.
+
+115
+00:06:19.140 --> 00:06:21.600
+Porque eu já tenho...
+
+116
+00:06:23.440 --> 00:06:25.100
+Não preciso desse start, não.
+
+117
+00:06:25.540 --> 00:06:29.100
+Eu já posso rodar o meu projeto diretamente.
+
+118
+00:06:29.500 --> 00:06:32.200
+Poderia, no mínimo, colocar aqui um tail
+
+119
+00:06:34.600 --> 00:06:37.500
+menos f, barra dev, barra null.
+
+120
+00:06:38.800 --> 00:06:45.700
+A gente já tem tudo o que é necessário
+
+121
+00:06:45.840 --> 00:06:47.300
+que tinha que ser feito aqui.
+
+122
+00:06:47.760 --> 00:06:50.800
+Então, ficou de bola.
+
+123
+00:06:52.660 --> 00:06:56.400
+Então, nós vamos usar essa parte para poder rodar os nossos testes.
+
+124
+00:06:56.540 --> 00:06:58.900
+Como ele não está rodando a aplicação logo de cara,
+
+125
+00:06:59.040 --> 00:07:01.240
+eu posso substituir esse comand pelos testes,
+
+126
+00:07:01.360 --> 00:07:02.500
+posso fazer qualquer outra coisa.
+
+127
+00:07:02.640 --> 00:07:05.600
+Por isso que a gente está colocando justamente esse cara aqui.
+
+128
+00:07:07.060 --> 00:07:08.800
+Aí, eu vou fazer o seguinte.
+
+129
+00:07:09.660 --> 00:07:11.400
+Vou criar aqui a minha próxima etapa,
+
+130
+00:07:11.540 --> 00:07:16.040
+que vai ser a etapa intermediária que vai produzir a dist.
+
+131
+00:07:19.000 --> 00:07:21.000
+Tudo certinho. Então, vai ser a builder.
+
+132
+00:07:23.160 --> 00:07:27.460
+E na builder, a gente vai ter essa mesma parte aqui,
+
+133
+00:07:28.260 --> 00:07:31.000
+usuário node, diretório de trabalho,
+
+134
+00:07:31.900 --> 00:07:34.100
+a workdir bem definida.
+
+135
+00:07:36.860 --> 00:07:39.900
+E como eu já tenho coisas geradas aqui na minha etapa anterior,
+
+136
+00:07:40.020 --> 00:07:41.000
+eu vou aproveitar.
+
+137
+00:07:41.120 --> 00:07:42.200
+Então, eu vou pegar...
+
+138
+00:07:42.960 --> 00:07:46.320
+Vou fazer um copy, shall node, node novamente.
+
+139
+00:07:46.800 --> 00:07:53.460
+Eu quero pegar tudo o que eu tenho de development.
+
+140
+00:07:54.460 --> 00:07:56.400
+Ou seja, eu quero pegar tudo o que eu tenho
+
+141
+00:07:56.800 --> 00:07:59.200
+em //home, //node, //app
+
+142
+00:08:00.400 --> 00:08:04.320
+e fazer a cópia para o ponto barra.
+
+143
+00:08:04.460 --> 00:08:08.720
+Então, ele vai copiar a app do development com tudo,
+
+144
+00:08:08.860 --> 00:08:15.660
+com o nodemods, para a parte do builder.
+
+145
+00:08:16.020 --> 00:08:18.560
+Então, vou ter tudo lá. Vou ter package.json e tudo mais.
+
+146
+00:08:19.520 --> 00:08:21.360
+Aí, o que eu vou fazer logo em seguida?
+
+147
+00:08:22.360 --> 00:08:26.220
+run npm run build.
+
+148
+00:08:26.360 --> 00:08:29.360
+Então, aqui também a gente tem outra estratégia de cache.
+
+149
+00:08:29.500 --> 00:08:34.100
+Se eu não tiver nenhuma mudança nesse copy,
+
+150
+00:08:34.560 --> 00:08:39.560
+e aqui, às vezes, isso aqui vai ser muito difícil não acontecer.
+
+151
+00:08:41.100 --> 00:08:45.760
+Na verdade, vai ser difícil acontecer de não ter nenhuma mudança.
+
+152
+00:08:46.660 --> 00:08:48.360
+Se a gente está fazendo aqui uma cópia,
+
+153
+00:08:48.500 --> 00:08:51.100
+a não ser que está forçando um CI sem mudança nenhuma,
+
+154
+00:08:51.200 --> 00:08:54.040
+a gente vai acabar tendo uma cópia, mas aí ele vai fazer o build ali.
+
+155
+00:08:54.360 --> 00:08:57.360
+Mas aqui também a gente teria uma estratégia de cache.
+
+156
+00:08:58.100 --> 00:08:59.700
+Aí, depois que ele fez o build,
+
+157
+00:09:00.060 --> 00:09:04.000
+eu quero gerar aqui uma nodemods versão produção.
+
+158
+00:09:04.460 --> 00:09:08.400
+Então, nós vamos rodar um npm CI
+
+159
+00:09:08.840 --> 00:09:13.700
+fazendo um only igual a production.
+
+160
+00:09:14.500 --> 00:09:16.500
+Então, roda o CI novamente dessa forma.
+
+161
+00:09:16.640 --> 00:09:20.440
+Ele vai pegar a nodemods que eu copiei da etapa anterior,
+
+162
+00:09:20.440 --> 00:09:23.580
+vai descartar ela, ele exclui e gera novamente.
+
+163
+00:09:23.700 --> 00:09:25.140
+Vai gerar muito mais rápido,
+
+164
+00:09:25.480 --> 00:09:30.040
+porque ele vai instalar somente o que a gente tem em dependence.
+
+165
+00:09:30.580 --> 00:09:33.380
+E vai ser descartado o que tem em devdependence.
+
+166
+00:09:33.700 --> 00:09:36.240
+E aí é bom aqui que a gente delimite
+
+167
+00:09:39.540 --> 00:09:41.240
+um node.env.production,
+
+168
+00:09:41.380 --> 00:09:45.780
+porque aí nós temos benefícios ao fazer isso aqui.
+
+169
+00:09:46.640 --> 00:09:47.640
+Beleza.
+
+170
+00:09:48.300 --> 00:09:51.240
+Então, aqui eu fiz a produção da dist,
+
+171
+00:09:51.740 --> 00:09:53.840
+tenho a minha nodemods de produção.
+
+172
+00:09:54.100 --> 00:09:55.880
+Então, agora vem a etapa final.
+
+173
+00:09:59.780 --> 00:10:01.940
+Então, aqui vai ter o production.
+
+174
+00:10:04.280 --> 00:10:07.780
+Vou rodar com o usuário node,
+
+175
+00:10:07.900 --> 00:10:09.380
+a mesma estratégia, estou copiando,
+
+176
+00:10:09.500 --> 00:10:11.780
+então algumas linhas são repetidas.
+
+177
+00:10:12.980 --> 00:10:14.680
+Uma vez que eu fiz isso aqui,
+
+178
+00:10:15.540 --> 00:10:17.240
+agora vem o copy.
+
+179
+00:10:17.300 --> 00:10:20.340
+Então, eu quero copiar a dist,
+
+180
+00:10:21.540 --> 00:10:22.840
+a nodemods
+
+181
+00:10:24.540 --> 00:10:25.840
+e o package.json.
+
+182
+00:10:26.340 --> 00:10:30.340
+O package.json não precisa nem ser o lock que eu posso descartar.
+
+183
+00:10:30.980 --> 00:10:32.140
+É somente isso que eu preciso.
+
+184
+00:10:32.280 --> 00:10:34.640
+Então, eu não vou ter na parte de produção,
+
+185
+00:10:35.740 --> 00:10:37.140
+env já estava descartado,
+
+186
+00:10:37.280 --> 00:10:39.940
+não vou ter a pastinha de teste, não vou ter source.
+
+187
+00:10:40.980 --> 00:10:44.240
+Não vou ter nada disso, vou ter apenas dist e nodemods
+
+188
+00:10:44.380 --> 00:10:47.040
+já é suficiente para a gente poder rodar.
+
+189
+00:10:47.480 --> 00:10:48.480
+Beleza.
+
+190
+00:10:48.600 --> 00:10:50.500
+Então, eu vou colocar um expose
+
+191
+00:10:50.780 --> 00:10:52.980
+para poder documentar a porta
+
+192
+00:10:53.880 --> 00:10:55.680
+que vai ser exposta aqui a 3.000
+
+193
+00:10:56.080 --> 00:10:58.380
+e no final das contas eu rodo aqui o
+
+194
+00:10:59.440 --> 00:11:00.540
+npm
+
+195
+00:11:03.440 --> 00:11:06.140
+run start prod.
+
+196
+00:11:06.880 --> 00:11:08.240
+Aqui vai acabar rodando
+
+197
+00:11:08.900 --> 00:11:10.240
+o node dist main.
+
+198
+00:11:14.280 --> 00:11:15.280
+Ok.
+
+199
+00:11:18.100 --> 00:11:20.100
+Então, está aqui o nosso
+
+200
+00:11:20.880 --> 00:11:22.800
+dockerfile com
+
+201
+00:11:24.700 --> 00:11:25.780
+45 linhas.
+
+202
+00:11:25.900 --> 00:11:29.240
+Vamos brincar aqui com rodar o docker build.
+
+203
+00:11:29.380 --> 00:11:30.980
+Então, vamos fazer um docker build
+
+204
+00:11:32.640 --> 00:11:35.440
+menos test node, porque a gente está fazendo um teste.
+
+205
+00:11:37.040 --> 00:11:40.040
+Eu tenho que apontar o dockerfile de produção menos f.
+
+206
+00:11:40.840 --> 00:11:41.880
+Seria esse o comando.
+
+207
+00:11:44.500 --> 00:11:46.240
+Bom, eu já tinha rodado aqui antes,
+
+208
+00:11:46.300 --> 00:11:47.700
+ele vai fazer o cache
+
+209
+00:11:48.800 --> 00:11:51.980
+aqui de algumas coisas, veja que ele fez o cache até o build.
+
+210
+00:11:53.680 --> 00:11:54.880
+Se eu rodar novamente ele
+
+211
+00:11:55.700 --> 00:11:56.700
+faz
+
+212
+00:11:58.600 --> 00:11:59.740
+o cache completo.
+
+213
+00:12:02.000 --> 00:12:05.000
+Na verdade, dá para a gente até rodar aqui totalmente sem cache.
+
+214
+00:12:06.240 --> 00:12:07.280
+Tem a opção
+
+215
+00:12:08.740 --> 00:12:10.140
+no cache.
+
+216
+00:12:12.840 --> 00:12:13.840
+Aqui.
+
+217
+00:12:16.300 --> 00:12:17.300
+Vamos rodar
+
+218
+00:12:19.500 --> 00:12:20.980
+com a opção no cache.
+
+219
+00:12:24.500 --> 00:12:27.180
+Ele vai rodar lá o CI, o CI é bem rápido.
+
+220
+00:12:27.880 --> 00:12:30.580
+Claro que isso depende da internet, de outros fatores, mas
+
+221
+00:12:30.940 --> 00:12:32.540
+ele é muito mais rápido que o install.
+
+222
+00:12:33.280 --> 00:12:36.880
+E aqui também tem algumas pessoas que gostam de às vezes utilizar o p, npm
+
+223
+00:12:37.000 --> 00:12:39.300
+ou yarn para produção também, você pode.
+
+224
+00:12:41.540 --> 00:12:44.980
+Tem outras estratégias aí, mas o npm hoje também é muito rápido.
+
+225
+00:12:46.980 --> 00:12:47.980
+Então, pronto.
+
+226
+00:12:48.580 --> 00:12:52.300
+Gerou aqui a minha aplicação, agora vamos fazer aqui
+
+227
+00:12:52.440 --> 00:12:53.940
+um docker image.
+
+228
+00:12:55.600 --> 00:12:58.440
+E aí nós podemos pegar aqui as imagens de Node,
+
+229
+00:12:58.580 --> 00:13:01.500
+só para a gente poder ter noção da imagem
+
+230
+00:13:03.080 --> 00:13:07.180
+20 slim, é que eu vou pegar como referência 20 slim, 25 slim,
+
+231
+00:13:07.300 --> 00:13:09.540
+não vai fazer muita diferença assim.
+
+232
+00:13:09.680 --> 00:13:13.340
+A imagem, ela tem 240, a gente está vendo aqui a versão
+
+233
+00:13:13.580 --> 00:13:15.640
+que não está em compressão.
+
+234
+00:13:16.240 --> 00:13:19.080
+245 megas, só a imagem,
+
+235
+00:13:19.200 --> 00:13:21.500
+sem nenhum projeto nem nada.
+
+236
+00:13:22.100 --> 00:13:23.100
+Agora,
+
+237
+00:13:24.180 --> 00:13:27.240
+com o testNode, tem 300 megas.
+
+238
+00:13:30.400 --> 00:13:34.100
+Então, a gente tem aí a nossa aplicação basicamente com
+
+239
+00:13:35.400 --> 00:13:38.200
+60, 70 megas de tamanho
+
+240
+00:13:39.240 --> 00:13:40.640
+e está um tamanho muito bom.
+
+241
+00:13:40.780 --> 00:13:42.200
+Uma vez que eu tenho
+
+242
+00:13:42.500 --> 00:13:45.840
+NodeMods aqui, e a NodeMods normalmente ela é grande,
+
+243
+00:13:45.960 --> 00:13:49.540
+mas como a gente está instalando somente as dependências
+
+244
+00:13:50.840 --> 00:13:52.040
+de produção,
+
+245
+00:13:52.740 --> 00:13:56.500
+não sei se tem alguma, talvez tenha até alguma que eu tenha colocado aqui
+
+246
+00:13:56.940 --> 00:13:57.940
+como
+
+247
+00:13:59.560 --> 00:14:04.160
+dependência de estarem em produção e nem era necessário.
+
+248
+00:14:07.040 --> 00:14:10.440
+Acredito que não, pelo que eu vi aqui não tem nenhuma.
+
+249
+00:14:10.680 --> 00:14:11.980
+Mas está um tamanho interessante.
+
+250
+00:14:12.100 --> 00:14:15.500
+Então, é esse tamanho que a gente consegue,
+
+251
+00:14:15.880 --> 00:14:17.800
+aqui é o mais otimizado possível.
+
+252
+00:14:18.380 --> 00:14:20.640
+Se eu quiser otimizar mais ainda,
+
+253
+00:14:21.000 --> 00:14:23.080
+aí você pode dar uma olhadinha
+
+254
+00:14:24.540 --> 00:14:26.380
+nas imagens da Google.
+
+255
+00:14:26.740 --> 00:14:28.140
+Na verdade, é até um conceito,
+
+256
+00:14:28.280 --> 00:14:29.700
+mas eu estou falando imagens da Google,
+
+257
+00:14:29.840 --> 00:14:32.000
+porque normalmente a Google já produz essas imagens,
+
+258
+00:14:32.600 --> 00:14:34.780
+que são as imagens distralas.
+
+259
+00:14:35.380 --> 00:14:37.540
+Então, tem aqui, por exemplo, do Node,
+
+260
+00:14:41.440 --> 00:14:46.380
+você pode pegar, tem versão 20, Debian, versão 18, Debian.
+
+261
+00:14:47.240 --> 00:14:49.180
+Dá uma olhadinha na documentação,
+
+262
+00:14:49.500 --> 00:14:51.500
+tem para outras linguagens também.
+
+263
+00:14:52.040 --> 00:14:55.640
+O que são essas imagens aqui? Ela vai ter apenas o binário.
+
+264
+00:14:56.080 --> 00:14:57.640
+Então, ela descarta o resto.
+
+265
+00:14:57.900 --> 00:14:59.600
+Essas imagens são bem pequenas.
+
+266
+00:14:59.800 --> 00:15:03.480
+Pelos usos que eu já fiz desse distral,
+
+267
+00:15:04.040 --> 00:15:06.600
+a gente conseguiria reduzir 50%.
+
+268
+00:15:07.380 --> 00:15:09.100
+Já seria muito interessante.
+
+269
+00:15:09.500 --> 00:15:12.200
+Então, dá uma olhadinha nisso.
+
+270
+00:15:12.740 --> 00:15:14.960
+E aí, seria mais uma otimização aqui.
+
+271
+00:15:15.400 --> 00:15:18.260
+Beleza, pessoal. Com isso aqui feito,
+
+272
+00:15:20.700 --> 00:15:21.800
+com isso aqui feito,
+
+273
+00:15:22.600 --> 00:15:26.900
+a gente pode testar essa imagem antes de subir para o CI,
+
+274
+00:15:27.040 --> 00:15:28.360
+mas eu vou fazer isso na próxima aula,
+
+275
+00:15:28.500 --> 00:15:30.060
+que a gente vai criar aqui um Docker Compose,
+
+276
+00:15:30.200 --> 00:15:33.440
+mas está aqui a nossa imagem de produção.
+
+277
+00:15:33.560 --> 00:15:35.640
+A gente vê que a necessidade de produção
+
+278
+00:15:36.200 --> 00:15:40.400
+é muito mais específica do que de desenvolvimento.
+
+279
+00:15:41.000 --> 00:15:44.740
+A gente usa multistage build, faz cópias.
+
+280
+00:15:46.040 --> 00:15:49.080
+Aqui não teve, com o Node, nesse projeto,
+
+281
+00:15:49.200 --> 00:15:53.440
+não teve muita instalação de pacotes adicionais
+
+282
+00:15:53.580 --> 00:15:56.440
+que a gente precisa para poder trabalhar ou algo do tipo,
+
+283
+00:15:57.040 --> 00:15:58.840
+mas se a gente tivesse aqui,
+
+284
+00:16:01.780 --> 00:16:05.340
+teria que fazer a instalação desses pacotes na imagem final
+
+285
+00:16:06.280 --> 00:16:09.980
+e teria que fazer limpeza ali do APT,
+
+286
+00:16:10.300 --> 00:16:12.300
+limpeza de cache,
+
+287
+00:16:12.640 --> 00:16:15.900
+para poder diminuir ao máximo, mas enfim.
+
+288
+00:16:16.040 --> 00:16:20.000
+Então, vamos continuar nossa saga. É isso aí e até a próxima.
+

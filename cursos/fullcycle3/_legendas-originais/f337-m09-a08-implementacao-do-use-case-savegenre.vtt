@@ -1,0 +1,410 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.680
+Olá, sejam muito bem-vindos a mais uma aula aqui do nosso curso. E nessa aula nós
+
+2
+00:00:03.680 --> 00:00:07.560
+iremos criar o use case que nós testamos na aula anterior, para que agora os
+
+3
+00:00:07.560 --> 00:00:11.440
+nossos testes passem. Nós vamos trabalhar aqui na camada de aplicação, portanto no
+
+4
+00:00:11.440 --> 00:00:16.720
+projeto application. Vamos aqui na pasta use cases, criar um novo diretório com o nome
+
+5
+00:00:16.720 --> 00:00:21.520
+genry. Nós vamos criar aqui dois diretórios por enquanto. Nós teremos o
+
+6
+00:00:21.520 --> 00:00:28.360
+diretório common, nós teremos também o diretório save genry. E aqui em common nós
+
+7
+00:00:28.360 --> 00:00:32.800
+vamos colocar o output dos nossos use cases. A maioria dos nossos use cases vai
+
+8
+00:00:32.800 --> 00:00:38.320
+retornar um gênero, em um formato específico. Então nós vamos criar uma
+
+9
+00:00:38.320 --> 00:00:43.920
+classe que modele esse formato que nós desejamos que seja retornado por esses
+
+10
+00:00:43.920 --> 00:00:49.360
+use cases. Nós vamos retornar esse gênero nesse output. Nós vamos retornar
+
+11
+00:00:49.360 --> 00:00:54.320
+esse output nesse formato para o save genry e para o search genry.
+
+12
+00:00:54.320 --> 00:00:58.480
+Nós não precisamos ficar duplicando essa classe. Então vamos lá. Nós teremos aqui um
+
+13
+00:00:58.480 --> 00:01:04.040
+genry model output dentro da pasta common. Deixa eu criar aqui essa classe. E nós
+
+14
+00:01:04.040 --> 00:01:09.320
+teremos as propriedades básicas, o id, o nome, o isActive e o createdAt. E nós
+
+15
+00:01:09.320 --> 00:01:12.560
+também precisamos de uma lista de categorias. Então nós vamos criar uma
+
+16
+00:01:12.560 --> 00:01:18.000
+outra classe, aqui mesmo nesse arquivo, chamada genry model output category.
+
+17
+00:01:18.000 --> 00:01:22.600
+Nós teremos o id e o name. São somente essas duas propriedades que nós
+
+18
+00:01:22.600 --> 00:01:27.640
+teremos no nosso output. Até porque são somente elas que nós iremos salvar lá
+
+19
+00:01:27.640 --> 00:01:31.840
+no elasticsearch. Beleza? Agora que essa classe já foi criada, nós
+
+20
+00:01:31.840 --> 00:01:36.200
+podemos definir aqui uma collection. No caso, nós podemos colocar uma read-only
+
+21
+00:01:36.200 --> 00:01:41.960
+list de catégorias aqui dentro do nosso genry model output. E por fim, nós
+
+22
+00:01:41.960 --> 00:01:45.760
+teremos um construtor a fazer a atribuição de cada uma dessas
+
+23
+00:01:45.760 --> 00:01:49.960
+propriedades. Então vamos lá. Temos aqui um construtor que recebe todas as
+
+24
+00:01:49.960 --> 00:01:53.560
+propriedades. Recebemos um IEnumerable de genry model output
+
+25
+00:01:53.560 --> 00:01:58.680
+category. E depois damos um toList e um asIdUnly e atribuímos para
+
+26
+00:01:58.680 --> 00:02:03.120
+catégorias. E para facilitar um pouco a nossa vida, nós vamos criar um método
+
+27
+00:02:03.120 --> 00:02:07.960
+auxiliar que vai receber uma entidade de gênero e vai converter essa entidade de
+
+28
+00:02:07.960 --> 00:02:12.520
+gênero nesse genry model output. Então deixa eu pegar aqui a definição desse
+
+29
+00:02:12.520 --> 00:02:17.800
+método, para que a gente não perca tempo. Esse método precisa ser estático, claro,
+
+30
+00:02:17.800 --> 00:02:21.600
+porque nós não teremos ainda essa instância do output. E aí nós
+
+31
+00:02:21.600 --> 00:02:26.960
+utilizamos esse FoundGenry passando o nosso gênero e damos um nil na própria
+
+32
+00:02:26.960 --> 00:02:30.120
+classe. Beleza. Aqui nós poderíamos até colocar esse
+
+33
+00:02:30.120 --> 00:02:35.280
+construtor como sendo privado, mas nós vamos deixar como público também, não tem
+
+34
+00:02:35.280 --> 00:02:38.600
+nenhum problema. Vamos aqui definir o alias, né, para o
+
+35
+00:02:38.600 --> 00:02:45.120
+domain entity. Então vamos lá. Vou colocar aqui o using fcCodeFlixAtalog
+
+36
+00:02:45.120 --> 00:02:49.080
+domain entity. E agora nós já não temos mais nenhum
+
+37
+00:02:49.080 --> 00:02:53.640
+erro nessa classe, tá. Com o output definido, nós vamos passar para a pasta
+
+38
+00:02:53.640 --> 00:02:57.880
+SaveGenry, onde primeiramente nós iremos criar o input, que é muito parecido com
+
+39
+00:02:57.880 --> 00:03:01.600
+esse output, né. Na verdade, teremos exatamente as mesmas propriedades que
+
+40
+00:03:01.600 --> 00:03:07.840
+colocamos aqui no output. Então nós vamos ter SaveGenryInput.
+
+41
+00:03:07.840 --> 00:03:13.360
+Vou criar a classe aqui. Nós teremos essas propriedades e aqui nós vamos
+
+42
+00:03:13.360 --> 00:03:18.160
+colocar um IEnumerable mesmo. Nós não precisamos colocar um IReadOnlyList.
+
+43
+00:03:18.160 --> 00:03:22.960
+O usuário vai nos passar a lista da forma como ele quer e aí nós validamos. E aqui
+
+44
+00:03:22.960 --> 00:03:26.800
+vocês podem, você pode verificar que nós temos um SaveGenryInputCategory
+
+45
+00:03:26.800 --> 00:03:31.200
+que é a classe que nós vamos criar para modelar as categorias relacionadas a
+
+46
+00:03:31.200 --> 00:03:35.760
+esse gênero. É bem semelhante também à classe que nós criamos aqui dentro do
+
+47
+00:03:35.760 --> 00:03:40.760
+arquivo GenryModelOutput. Beleza, nós já temos aqui todas as propriedades que
+
+48
+00:03:40.760 --> 00:03:44.720
+nós precisamos para o input, que são exatamente uma cópia das propriedades que
+
+49
+00:03:44.720 --> 00:03:49.880
+nós temos lá no nosso domínio, tá. Agora nós podemos definir a nossa
+
+50
+00:03:49.880 --> 00:03:55.600
+interface. Então vamos lá, vamos colocar aqui a interface ISaveGenry e essa
+
+51
+00:03:55.600 --> 00:04:01.960
+interface ela vai ser um IRequestHandler, lembrando que nós estamos
+
+52
+00:04:01.960 --> 00:04:07.520
+utilizando um mediator, que vai receber um SaveGenryInput e vai retornar um
+
+53
+00:04:07.520 --> 00:04:14.640
+GenryModelOutput. E aqui para o SaveGenryInput nós não podemos esquecer que
+
+54
+00:04:14.640 --> 00:04:21.560
+nós precisamos que esse cara aqui, ele seja um IRequest e vai retornar um
+
+55
+00:04:21.560 --> 00:04:27.920
+GenryModelOutput, tá. Ele é um IRequest de um RequestHandler e retorna um
+
+56
+00:04:27.920 --> 00:04:32.040
+GenryModelOutput. E agora nós já não temos mais nenhum erro aqui na
+
+57
+00:04:32.040 --> 00:04:36.600
+nossa interface. Beleza, com a interface já criada,
+
+58
+00:04:36.600 --> 00:04:42.000
+nos resta agora criar o nosso use case, nos resta implementar essa interface.
+
+59
+00:04:42.000 --> 00:04:47.720
+Vamos definir aqui ISaveGenry, vamos pedir para o Hider implementar a
+
+60
+00:04:47.720 --> 00:04:53.160
+interface para nós e nós vamos precisar do seguinte, de um repositório. Nós vamos
+
+61
+00:04:53.160 --> 00:04:58.440
+receber um input, nós vamos verificar se esse input está válido e como nós
+
+62
+00:04:58.440 --> 00:05:02.280
+verificamos isso, nós tentamos instanciar um gênero. E no gênero nós
+
+63
+00:05:02.280 --> 00:05:07.360
+temos todas as validações para termos uma instância válida de gênero. Se o
+
+64
+00:05:07.360 --> 00:05:11.160
+gênero foi criado com sucesso, basta nós enviarmos esse gênero para o nosso
+
+65
+00:05:11.160 --> 00:05:15.880
+repositório. Então nós vamos aqui colocar a definição do nosso repositório e vamos
+
+66
+00:05:15.880 --> 00:05:20.120
+criar um construtor para receber esse repositório, tá. Vamos importar aqui as
+
+67
+00:05:20.120 --> 00:05:24.720
+referências que nós precisamos, vamos instanciar um gênero, então deixa eu
+
+68
+00:05:24.720 --> 00:05:30.720
+colocar aqui var genry é igual a nil e nós precisamos do nosso alias, né, então
+
+69
+00:05:30.720 --> 00:05:37.520
+vamos definir ele aqui primeiro, using domain entity e vai referenciar
+
+70
+00:05:37.520 --> 00:05:43.720
+fsqlfcatalog domain entity
+
+71
+00:05:44.720 --> 00:05:50.640
+e agora nós podemos aqui instanciar genry. Primeiro nós vamos passar o id, então
+
+72
+00:05:50.640 --> 00:05:57.080
+vamos lá, request id, logo em seguida nós temos o nome, name, em seguida nós
+
+73
+00:05:57.080 --> 00:06:05.640
+teremos o isActive, nós teremos agora o createdAt, beleza, e nós precisamos
+
+74
+00:06:05.640 --> 00:06:11.240
+agora das categorias, tá. Para isso nós vamos transformar o nosso categories, que
+
+75
+00:06:11.240 --> 00:06:18.240
+vem do nosso input, em uma lista de categorias lá do nosso domínio. Vamos lá
+
+76
+00:06:18.240 --> 00:06:24.240
+domain entity.category, nós vamos utilizar o construtor que espera somente
+
+77
+00:06:24.240 --> 00:06:33.240
+dois parâmetros, que é o id e o name. Deixa eu só ajustar aqui, esqueci de
+
+78
+00:06:33.240 --> 00:06:42.240
+colocar o sinal de maior, colocar o id aqui em letra maiúscula, adicionar um breakline
+
+79
+00:06:42.240 --> 00:06:47.740
+e agora sim nós já temos a criação do nosso gênero. Com o gênero em mãos nós
+
+80
+00:06:47.740 --> 00:06:51.740
+podemos enviar para o repositório. Então, de forma bem simples, primeiro nós vamos
+
+81
+00:06:51.740 --> 00:06:55.740
+transformar aqui esse método no método assíncrono, tá, vamos colocar aqui a
+
+82
+00:06:55.740 --> 00:07:00.740
+annotation async, a keyword na verdade é async e nós vamos chamar o repositório,
+
+83
+00:07:00.740 --> 00:07:08.740
+repository, save. Async, passando o genry e passando o nosso
+
+84
+00:07:08.740 --> 00:07:14.740
+cancellation token e por fim nós damos um return utilizando o método estático
+
+85
+00:07:14.740 --> 00:07:19.740
+que nós criamos dentro do nosso genry model output, from genry, nós passamos
+
+86
+00:07:19.740 --> 00:07:25.740
+aqui o genry como parâmetro. E é isso, nós já temos o nosso use case criado,
+
+87
+00:07:25.740 --> 00:07:30.740
+vamos navegar aqui até os nossos testes unitários para dar uma olhada em genry,
+
+88
+00:07:30.740 --> 00:07:36.740
+vamos verificar aqui onde nós temos ainda um erro. Ah sim, nós precisamos
+
+89
+00:07:36.740 --> 00:07:42.740
+agora importar esse cara aqui, nós temos um erro aqui no nosso input, deixa eu
+
+90
+00:07:42.740 --> 00:07:49.740
+verificar, get valid input, ah, nós precisamos também importar aqui os
+
+91
+00:07:49.740 --> 00:07:55.740
+nossos, as nossas namespaces que não foram importados e nós precisamos de um
+
+92
+00:07:55.740 --> 00:07:59.740
+construtor também, acabou que eu não coloquei o construtor aqui, deixa eu pegar a
+
+93
+00:07:59.740 --> 00:08:03.740
+referência do construtor para o nosso save genry input, é um construtor bem
+
+94
+00:08:03.740 --> 00:08:08.740
+simples que recebe todas as propriedades, vamos voltar para a nossa fixture e agora
+
+95
+00:08:08.740 --> 00:08:11.740
+já não temos nenhum erro na nossa fixture, tá. O problema é que nós já
+
+96
+00:08:11.740 --> 00:08:19.740
+colocamos as fixtures para search genry e que nós não temos ainda esse model, né.
+
+97
+00:08:19.740 --> 00:08:23.740
+Então nós vamos comentar esse cara aqui, depois a gente descomenta e nós vamos
+
+98
+00:08:23.740 --> 00:08:27.740
+executar todos os nossos testes do save genry para verificar se eles estão
+
+99
+00:08:27.740 --> 00:08:34.740
+funcionando, vamos dar aqui um run all, vamos para o projeto compile e os nossos
+
+100
+00:08:34.740 --> 00:08:39.740
+dois testes passaram com sucesso, portanto o nosso save genry está funcionando
+
+101
+00:08:39.740 --> 00:08:43.740
+conforme nós esperamos. Eu espero que você tenha gostado, nós nos vemos na nossa
+
+102
+00:08:43.740 --> 00:08:44.740
+próxima aula.
+

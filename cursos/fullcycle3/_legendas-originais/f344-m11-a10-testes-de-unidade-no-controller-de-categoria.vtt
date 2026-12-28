@@ -1,0 +1,1014 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:01.660
+Salve-de-as, beleza?
+
+2
+00:00:01.800 --> 00:00:03.660
+Continuando essa saga aqui no nosso Code Free,
+
+3
+00:00:03.800 --> 00:00:05.160
+faça o seguimento do catálogo.
+
+4
+00:00:05.300 --> 00:00:09.060
+Vamos falar agora sobre testes de unidade em controllers.
+
+5
+00:00:09.200 --> 00:00:11.860
+Tem muitas pessoas que, às vezes, negligenciam isso,
+
+6
+00:00:12.000 --> 00:00:14.060
+acham que não é muito importante.
+
+7
+00:00:14.200 --> 00:00:16.060
+E, na verdade, é importante,
+
+8
+00:00:16.200 --> 00:00:18.960
+porque testes de unidade
+
+9
+00:00:19.100 --> 00:00:22.960
+já validam determinados comportamentos primários
+
+10
+00:00:23.100 --> 00:00:25.960
+que você não precisa ficar avaliando nos testes de integração.
+
+11
+00:00:26.100 --> 00:00:28.460
+E a gente tem que sempre lembrar que testes de unidade
+
+12
+00:00:28.860 --> 00:00:30.920
+rodam muito mais rápido
+
+13
+00:00:31.060 --> 00:00:33.620
+do que os testes de integração em controller,
+
+14
+00:00:33.760 --> 00:00:34.820
+que também a gente vai ter aqui.
+
+15
+00:00:34.960 --> 00:00:37.420
+A gente vai ver a velocidade de um para o outro.
+
+16
+00:00:37.560 --> 00:00:40.420
+Então, nessa aula, eu quero mostrar algumas abordagens
+
+17
+00:00:40.560 --> 00:00:45.620
+de como a gente poderia testar isso de uma forma unitária.
+
+18
+00:00:45.760 --> 00:00:46.920
+Vamos lá para o VS Code.
+
+19
+00:00:47.060 --> 00:00:52.360
+A gente já tinha meio que feito um teste com o controller,
+
+20
+00:00:52.500 --> 00:00:56.120
+usando aquele teste em módulo, que vai colocar ali os módulos,
+
+21
+00:00:56.220 --> 00:01:00.080
+e a gente já vai ter meio que a estrutura do Nash montada,
+
+22
+00:01:00.220 --> 00:01:03.080
+vai conseguir capturar os serviços e tudo mais.
+
+23
+00:01:03.220 --> 00:01:05.280
+E aqui vem, mais uma vez,
+
+24
+00:01:05.420 --> 00:01:07.780
+o entendimento do que seria um teste de unidade,
+
+25
+00:01:07.920 --> 00:01:08.980
+porque, ao fazer isso aqui,
+
+26
+00:01:09.120 --> 00:01:11.580
+a gente está agregando um monte de coisas.
+
+27
+00:01:12.920 --> 00:01:15.580
+Implicitamente, a gente está testando um monte de coisas,
+
+28
+00:01:15.720 --> 00:01:19.480
+mas, como diz o próprio Martin Fowler,
+
+29
+00:01:19.620 --> 00:01:22.680
+normalmente o teste que difere em teste de unidade
+
+30
+00:01:22.820 --> 00:01:25.280
+de um teste de integração
+
+31
+00:01:25.280 --> 00:01:27.440
+é normalmente o banco de dados,
+
+32
+00:01:27.580 --> 00:01:31.140
+ou um agente externo que vai fazer uma integração.
+
+33
+00:01:31.280 --> 00:01:35.540
+Então, se eu tivesse aqui apenas o comportamento tudo em memória,
+
+34
+00:01:35.680 --> 00:01:38.540
+a gente poderia chamar isso de teste de unidade.
+
+35
+00:01:38.680 --> 00:01:43.540
+Mas o problema está justamente na questão do DataBaseModule
+
+36
+00:01:43.680 --> 00:01:47.040
+e nas dependências de repositório que o CategoriesModule tem,
+
+37
+00:01:47.180 --> 00:01:54.140
+que a gente precisa do SQLite para poder injetar o nosso CategoriesModule,
+
+38
+00:01:54.440 --> 00:01:58.200
+porque aqui dentro nós vamos ter a única dependência, de fato,
+
+39
+00:01:58.340 --> 00:02:00.400
+que a gente teria que tomar cuidado
+
+40
+00:02:00.540 --> 00:02:03.700
+para transformar isso aqui em um teste de unidade
+
+41
+00:02:03.840 --> 00:02:06.000
+é justamente aqui no repositório, aqui.
+
+42
+00:02:08.540 --> 00:02:09.540
+Justamente isso.
+
+43
+00:02:09.680 --> 00:02:13.200
+Inclusive, essa aqui não está nem sendo usada em outro lugar,
+
+44
+00:02:13.340 --> 00:02:14.800
+mas é aqui que é o problema,
+
+45
+00:02:14.940 --> 00:02:17.200
+porque a gente está carregando o módulo inteiro.
+
+46
+00:02:17.340 --> 00:02:20.700
+Então, uma abordagem para o teste unitário,
+
+47
+00:02:20.840 --> 00:02:23.200
+por isso que é legal trabalhar com os repositórios em memória
+
+48
+00:02:23.300 --> 00:02:24.960
+ou trabalhar com esse conceito em memória
+
+49
+00:02:25.100 --> 00:02:27.560
+que não precisa ser aplicado somente em repositório,
+
+50
+00:02:27.700 --> 00:02:30.860
+eu posso ter um storage em memória,
+
+51
+00:02:31.600 --> 00:02:36.360
+a gente pode fazer aqui um .overrideProvider.
+
+52
+00:02:38.000 --> 00:02:39.600
+Vamos fazer o seguinte aqui.
+
+53
+00:02:39.740 --> 00:02:42.260
+Eu vou tirar esse DataBaseModule.
+
+54
+00:02:45.740 --> 00:02:48.760
+Aí eu vou colocar aqui um overrideProvider.
+
+55
+00:02:48.960 --> 00:02:55.220
+Esse overrideProvider permite que a gente subscreva um provedor
+
+56
+00:02:56.560 --> 00:02:59.360
+de algum serviço que está envolvido aqui.
+
+57
+00:02:59.500 --> 00:03:01.320
+Ele serve para você poder colocar um mock,
+
+58
+00:03:01.460 --> 00:03:04.700
+alguma coisa que você não quer que seja executada ali para valer.
+
+59
+00:03:05.120 --> 00:03:08.500
+Então, eu quero fazer aqui um getModelToken
+
+60
+00:03:10.060 --> 00:03:13.160
+passando o CategoryModule.
+
+61
+00:03:16.020 --> 00:03:17.920
+Esse aqui é o nome do serviço.
+
+62
+00:03:18.920 --> 00:03:23.920
+E aí, nós vamos usar aqui um valor que pode ser um objeto vazio.
+
+63
+00:03:25.300 --> 00:03:29.420
+É que passando um objeto vazio, vai acabar incidindo aqui...
+
+64
+00:03:33.160 --> 00:03:35.700
+Esse repositório vai executar o construtor.
+
+65
+00:03:35.820 --> 00:03:37.720
+Ele não está usando nada a não ser nos métodos.
+
+66
+00:03:37.860 --> 00:03:39.820
+Então, se eu passar qualquer coisa aqui para ele, está bom.
+
+67
+00:03:39.960 --> 00:03:43.220
+Então, um objeto vazio ali já vai ser suficiente.
+
+68
+00:03:43.700 --> 00:03:46.620
+Então, se eu tirar o DataBaseModule,
+
+69
+00:03:49.620 --> 00:03:53.020
+eu não tenho o SQLite sendo carregado.
+
+70
+00:03:53.920 --> 00:03:58.620
+Tudo mais, já resolvi o problema do CategorySQLiteRepository,
+
+71
+00:03:58.960 --> 00:04:01.300
+mas eu tenho que resolver o problema agora
+
+72
+00:04:02.620 --> 00:04:05.620
+do nosso repositório padrão que está apontando para ele.
+
+73
+00:04:06.060 --> 00:04:09.220
+CategorySQLiteRepository, eu quero usar em memória.
+
+74
+00:04:10.160 --> 00:04:12.900
+Então, a gente pode falar assim, mais uma vez,
+
+75
+00:04:13.020 --> 00:04:14.400
+eu quero fazer um override.
+
+76
+00:04:14.520 --> 00:04:15.660
+Então, isso aqui é fluente.
+
+77
+00:04:16.160 --> 00:04:20.920
+Vamos usar o override do Provider e eu vou apontar aqui o de memória.
+
+78
+00:04:23.520 --> 00:04:25.600
+Posso pegar lá pelo CategoryProviders
+
+79
+00:04:25.720 --> 00:04:27.600
+ou passar apenas a referência da classe.
+
+80
+00:04:29.920 --> 00:04:30.920
+Beleza.
+
+81
+00:04:31.660 --> 00:04:33.200
+Vamos dar uma olhada nisso aqui.
+
+82
+00:04:34.860 --> 00:04:39.060
+Se eu fizer um console.log em um controller,
+
+83
+00:04:39.320 --> 00:04:43.400
+veja que eu tenho todos os casos de uso
+
+84
+00:04:44.520 --> 00:04:48.320
+em que a dependência do CategoryRepo está o de memória.
+
+85
+00:04:49.200 --> 00:04:52.320
+Então, eu consigo ter um teste apenas em memória.
+
+86
+00:04:53.420 --> 00:04:56.420
+Esse teste aqui é um teste que a gente pode considerar de unidade,
+
+87
+00:04:56.560 --> 00:04:59.620
+apesar dele estar usando várias partes,
+
+88
+00:04:59.760 --> 00:05:01.820
+mas essa abordagem que eu considero válida.
+
+89
+00:05:02.200 --> 00:05:04.200
+E aí, os meus testes de unidade,
+
+90
+00:05:04.320 --> 00:05:06.120
+eu posso fazer um teste de memória,
+
+91
+00:05:06.120 --> 00:05:07.120
+eu considero válida.
+
+92
+00:05:07.460 --> 00:05:09.260
+E aí, os meus testes de unidade,
+
+93
+00:05:09.380 --> 00:05:13.460
+eles podem brincar com um funcionamento bem interessante
+
+94
+00:05:13.580 --> 00:05:15.580
+em cima dos casos de uso do controller,
+
+95
+00:05:15.720 --> 00:05:19.580
+porque na hora que eu for fazer qualquer tipo de teste aqui,
+
+96
+00:05:19.920 --> 00:05:22.380
+eu quero ver se eu consigo fazer a criação.
+
+97
+00:05:22.520 --> 00:05:25.580
+Você passa aqui os dados ali
+
+98
+00:05:26.280 --> 00:05:29.060
+e dá para poder usar o repositório em memória
+
+99
+00:05:29.180 --> 00:05:30.180
+para ver se chegou lá,
+
+100
+00:05:30.320 --> 00:05:33.180
+a gente já vai meio que estar testando todo esse aparato aí.
+
+101
+00:05:33.320 --> 00:05:35.780
+Então, é uma abordagem também que é interessante,
+
+102
+00:05:35.880 --> 00:05:38.840
+mas o que pode, às vezes, acontecer,
+
+103
+00:05:38.980 --> 00:05:42.040
+de acordo com a complexidade que está ali o seu módulo,
+
+104
+00:05:42.180 --> 00:05:46.440
+pode ficar um pouquinho difícil de você fazer os mocks
+
+105
+00:05:46.580 --> 00:05:50.640
+ou de saber todo o elo que está acontecendo ali,
+
+106
+00:05:51.540 --> 00:05:53.340
+mas fazendo isso também,
+
+107
+00:05:53.640 --> 00:05:55.140
+te permite já ter um teste
+
+108
+00:05:56.040 --> 00:05:59.440
+que vai ter um funcionamento um pouco maior.
+
+109
+00:05:59.580 --> 00:06:02.340
+Ele não vai ficar testando ali baseado nos mocks.
+
+110
+00:06:02.480 --> 00:06:05.140
+Então, isso aqui, eu vou deixar como referência,
+
+111
+00:06:05.440 --> 00:06:09.500
+é um conhecimento muito importante com o Nest,
+
+112
+00:06:09.840 --> 00:06:12.300
+mas, na verdade, pessoal, o que eu quero testar
+
+113
+00:06:12.440 --> 00:06:15.100
+vai ser justamente o que eu vou mostrar aqui para vocês,
+
+114
+00:06:16.340 --> 00:06:20.600
+que vão ser os testes de unidade mais preocupados ali com os mocks,
+
+115
+00:06:20.740 --> 00:06:23.600
+saber se os dados estão sendo passados exatamente para os métodos,
+
+116
+00:06:23.940 --> 00:06:26.100
+sem testar o comportamento para valer.
+
+117
+00:06:26.240 --> 00:06:28.400
+Então, eu vou deixar esse comportamento aqui.
+
+118
+00:06:29.640 --> 00:06:31.900
+Ele vai ficar comentado aí, se você quiser brincar
+
+119
+00:06:32.040 --> 00:06:33.700
+e trabalhar com os testes dessa forma.
+
+120
+00:06:34.700 --> 00:06:38.960
+Eu vou pegar aqui o arquivo que eu tenho aqui,
+
+121
+00:06:39.100 --> 00:06:40.960
+e agora eu tenho que ajustar, na verdade,
+
+122
+00:06:41.100 --> 00:06:45.060
+são esses importes aqui que eu acho que eles estão incorretos.
+
+123
+00:06:46.100 --> 00:06:50.060
+Aqui também acho que o único que ficou ali é o sort direction.
+
+124
+00:06:50.500 --> 00:06:54.860
+Então, vamos importar aqui o categories controller,
+
+125
+00:06:55.500 --> 00:07:00.660
+aqui tem o output, o DTO,
+
+126
+00:07:01.660 --> 00:07:04.220
+o presenter também,
+
+127
+00:07:05.660 --> 00:07:07.720
+aqui tem o output,
+
+128
+00:07:07.860 --> 00:07:13.020
+a gente vai repassando aqui todos os métodos.
+
+129
+00:07:13.160 --> 00:07:16.720
+O que faltou aqui? Tem mais um getCategoryOutput,
+
+130
+00:07:17.660 --> 00:07:19.620
+tem aqui o output também,
+
+131
+00:07:20.660 --> 00:07:22.820
+e aqui embaixo, aquele collection lá.
+
+132
+00:07:25.960 --> 00:07:29.320
+Isso que já está sendo aplicado aqui, que inclusive passou totalmente,
+
+133
+00:07:29.420 --> 00:07:31.080
+eu vou até conferir aqui no meu terminal,
+
+134
+00:07:31.220 --> 00:07:33.680
+vou pedir para ele executar todos os testes.
+
+135
+00:07:35.720 --> 00:07:40.880
+É um bom lugar para a gente trabalhar com o test-driven development,
+
+136
+00:07:41.020 --> 00:07:44.480
+porque a gente pode criar todo o teste aqui antes
+
+137
+00:07:44.620 --> 00:07:46.680
+e depois fazer a implementação.
+
+138
+00:07:46.820 --> 00:07:48.480
+Então, o que eu quero fazer aqui
+
+139
+00:07:48.620 --> 00:07:52.280
+é um teste fazendo a instanciação direta do controller
+
+140
+00:07:52.420 --> 00:07:54.880
+para poder livrar ele totalmente do nest
+
+141
+00:07:55.020 --> 00:07:57.080
+e a gente testar somente a classe ali,
+
+142
+00:07:57.220 --> 00:07:58.880
+controlando o que é necessário.
+
+143
+00:07:59.180 --> 00:08:02.740
+A cada teste, ele vai criar uma instancia nova para o controller,
+
+144
+00:08:02.880 --> 00:08:04.840
+na verdade, aqui dava até para fazer um new direto,
+
+145
+00:08:04.980 --> 00:08:06.240
+porque a gente não vai...
+
+146
+00:08:06.580 --> 00:08:08.140
+Na verdade, não, não dá para fazer um new direto,
+
+147
+00:08:08.280 --> 00:08:11.540
+porque nós estamos, às vezes, mudando algumas coisas direto no controller,
+
+148
+00:08:11.680 --> 00:08:15.340
+então, é bom zerar, ter uma instancia zeradinha a cada teste.
+
+149
+00:08:15.780 --> 00:08:20.440
+Então, a gente vai criando os métodos para cada método ali.
+
+150
+00:08:20.580 --> 00:08:22.340
+Então, ele precisa criar uma categoria.
+
+151
+00:08:22.480 --> 00:08:23.540
+Então, olha só o que a gente vai fazer.
+
+152
+00:08:23.680 --> 00:08:27.240
+O caso de uso, ele vai ser um objeto,
+
+153
+00:08:27.240 --> 00:08:33.600
+que vai ter o execute com uma função mock do Jest.
+
+154
+00:08:34.040 --> 00:08:38.900
+Então, eu tenho os dados que o meu caso de uso tem que expor,
+
+155
+00:08:39.040 --> 00:08:44.300
+dados fictícios aqui com o UID, o nome, a descrição e aqui a data,
+
+156
+00:08:44.440 --> 00:08:48.300
+crio o mock que vai ser passado
+
+157
+00:08:49.940 --> 00:08:52.300
+para a variável createUseCase,
+
+158
+00:08:52.400 --> 00:08:57.260
+então, por isso que eu não gosto de passar muitas coisas no construtor,
+
+159
+00:08:57.400 --> 00:09:00.160
+que eu posso chegar ali na variável e colocar diretamente,
+
+160
+00:09:00.300 --> 00:09:02.360
+não sou obrigado a ficar passando vários noos,
+
+161
+00:09:02.700 --> 00:09:05.860
+depois isso acaba gerando desentendimentos.
+
+162
+00:09:06.900 --> 00:09:10.160
+Dessa forma aqui, como eu estou passando esse mock
+
+163
+00:09:10.300 --> 00:09:13.960
+que não é da instância da classe, do createCategoriesUseCase,
+
+164
+00:09:14.400 --> 00:09:15.560
+o TypeScript vai falar para mim,
+
+165
+00:09:15.700 --> 00:09:19.360
+olha, você tem ali a sua variável do tipo da classe
+
+166
+00:09:19.500 --> 00:09:21.660
+e você está passando aqui um objeto que é um mock.
+
+167
+00:09:22.400 --> 00:09:24.660
+Então, a gente coloca esse expectError,
+
+168
+00:09:24.800 --> 00:09:26.060
+porque eu já espero um erro,
+
+169
+00:09:27.000 --> 00:09:31.260
+a gente está definindo apenas esse mock que não é do mesmo tipo,
+
+170
+00:09:31.400 --> 00:09:33.460
+mas simulando ali o execute,
+
+171
+00:09:33.700 --> 00:09:36.860
+que quando esse execute for executado,
+
+172
+00:09:37.700 --> 00:09:40.560
+essa função vai devolver uma promessa
+
+173
+00:09:40.700 --> 00:09:43.560
+que retorna esse próprio output aqui de cima.
+
+174
+00:09:44.100 --> 00:09:48.960
+Então, eu delimito, a gente pode colocar esse trecho aqui, até aqui,
+
+175
+00:09:49.960 --> 00:09:52.620
+e aqui é o nosso arrange,
+
+176
+00:09:52.760 --> 00:09:55.620
+que a gente está preparando todos os dados
+
+177
+00:09:55.960 --> 00:09:57.720
+para poder fazer o act.
+
+178
+00:09:59.160 --> 00:10:01.120
+Aqui seria o arrange,
+
+179
+00:10:03.260 --> 00:10:06.720
+aqui seria o act, que é a ação do nosso teste,
+
+180
+00:10:07.160 --> 00:10:10.720
+e daqui para baixo é o search.
+
+181
+00:10:13.260 --> 00:10:15.220
+Então, eu chamo o create,
+
+182
+00:10:15.860 --> 00:10:17.720
+e o nosso intuito aqui não é avaliar
+
+183
+00:10:17.720 --> 00:10:19.080
+se ele processou tudo certinho,
+
+184
+00:10:19.220 --> 00:10:22.780
+eu quero ver se o método execute é executado,
+
+185
+00:10:22.920 --> 00:10:25.980
+porque como ele é um mock, a gente consegue ver se ele foi chamado,
+
+186
+00:10:26.120 --> 00:10:29.080
+mas se ele foi chamado exatamente com os dados do input,
+
+187
+00:10:29.520 --> 00:10:30.880
+ou seja, se o input...
+
+188
+00:10:35.320 --> 00:10:37.580
+se o input que foi recebido aqui,
+
+189
+00:10:37.920 --> 00:10:39.280
+que é o nosso DTO,
+
+190
+00:10:39.620 --> 00:10:41.880
+foi realmente passado para o método execute,
+
+191
+00:10:42.020 --> 00:10:44.280
+isso aqui é muito importante, porque define o comportamento,
+
+192
+00:10:44.420 --> 00:10:46.780
+e acho que eu poderia ter feito isso aqui sem ter o controller,
+
+193
+00:10:46.980 --> 00:10:49.640
+mas a gente está avançando nas aulas,
+
+194
+00:10:49.780 --> 00:10:53.840
+justamente para poder ter uma dinâmica melhor.
+
+195
+00:10:54.080 --> 00:10:58.840
+Mas isso aqui está a beleza de você trabalhar com o TDD,
+
+196
+00:10:58.980 --> 00:11:02.340
+você criar isso aqui antes, pensaria melhor no comportamento,
+
+197
+00:11:02.480 --> 00:11:06.740
+já avaliaria isso aqui, iria lá e depois faria a implementação.
+
+198
+00:11:06.880 --> 00:11:10.840
+Depois eu quero ver se de fato, com esses dados aqui,
+
+199
+00:11:11.180 --> 00:11:12.740
+eu vou ter o Presenter,
+
+200
+00:11:12.880 --> 00:11:15.840
+que é da instância do categório Presenter,
+
+201
+00:11:17.380 --> 00:11:19.440
+porque isso aqui vai devolver o Presenter,
+
+202
+00:11:19.580 --> 00:11:22.040
+que depois lá vai ser serializado pela estrutura do nest,
+
+203
+00:11:22.180 --> 00:11:26.840
+e se ele vai ser igual a gente criar o Presenter do zero,
+
+204
+00:11:26.980 --> 00:11:30.040
+passando ao output, então usa ali o struct equal.
+
+205
+00:11:30.180 --> 00:11:33.440
+Então, a gente tem o mesmo caso aqui para o update,
+
+206
+00:11:33.580 --> 00:11:36.040
+a diferença é que o input de dados aqui...
+
+207
+00:11:37.040 --> 00:11:40.040
+eu até utilizei o omit do próprio TypeScript para falar,
+
+208
+00:11:40.180 --> 00:11:43.840
+olha, os dados de entrada vai ser os mesmos dados do input,
+
+209
+00:11:43.840 --> 00:11:48.200
+os dados de entrada vai ser os mesmos dados do input sem o id,
+
+210
+00:11:48.340 --> 00:11:51.700
+porque o id é passado de forma separada,
+
+211
+00:11:51.840 --> 00:11:55.100
+que é o mesmo id que eu defini aqui em cima para poder ser reusável,
+
+212
+00:11:55.240 --> 00:11:56.700
+e a gente faz a mesma coisa depois.
+
+213
+00:11:56.840 --> 00:12:00.700
+Eu tenho que ver, o execute lá foi chamado
+
+214
+00:12:00.840 --> 00:12:03.400
+com os mesmos dados do input mais o id,
+
+215
+00:12:03.540 --> 00:12:05.500
+o resultado é um Presenter,
+
+216
+00:12:05.640 --> 00:12:08.000
+foi igual ao Presenter que eu esperei?
+
+217
+00:12:08.440 --> 00:12:10.800
+Então, o restante dos testes é a mesma dinâmica,
+
+218
+00:12:10.800 --> 00:12:13.400
+o get também, a gente delimita ali o output,
+
+219
+00:12:13.540 --> 00:12:15.660
+cria o mock e faz a análise.
+
+220
+00:12:15.800 --> 00:12:20.860
+Na listagem, a gente já vai ter dados um pouco mais complexos,
+
+221
+00:12:21.000 --> 00:12:23.560
+mas a verificação é a mesma história.
+
+222
+00:12:23.700 --> 00:12:26.260
+Então, deixa eu até tirar esses comentários aqui.
+
+223
+00:12:26.400 --> 00:12:29.660
+Então, ficam esses testes, e também eu repassei todos aí no vídeo,
+
+224
+00:12:29.800 --> 00:12:31.360
+que dá para você pausar e ver,
+
+225
+00:12:31.500 --> 00:12:32.960
+são coisas que a gente já viu aqui no curso.
+
+226
+00:12:33.100 --> 00:12:35.860
+Então, em teste de unidade, nesse caso, o controller,
+
+227
+00:12:36.000 --> 00:12:39.260
+são importantes porque a gente já está aqui na unidade,
+
+228
+00:12:39.460 --> 00:12:44.320
+já documentando e avaliando a estrutura, o esqueleto,
+
+229
+00:12:44.760 --> 00:12:49.120
+para, no teste de integração, ver o funcionamento valer.
+
+230
+00:12:49.260 --> 00:12:51.520
+Mas se a gente fosse usar aquela outra abordagem
+
+231
+00:12:51.860 --> 00:12:54.520
+lá com os repositórios em memória,
+
+232
+00:12:54.660 --> 00:12:57.320
+a gente já poderia testar ali, mas na prática,
+
+233
+00:12:57.460 --> 00:12:59.020
+não precisaria fazer todos os testes,
+
+234
+00:12:59.160 --> 00:13:01.320
+mas eu vou fazer ali um input,
+
+235
+00:13:01.460 --> 00:13:04.720
+eu quero ver se eu usaria o repositório
+
+236
+00:13:04.860 --> 00:13:08.320
+para poder consultar o dado de volta e ver se está ok.
+
+237
+00:13:08.720 --> 00:13:11.680
+E o presenter continuaria igual,
+
+238
+00:13:11.820 --> 00:13:14.980
+veria se o presenter ali recebeu todos os dados esperados,
+
+239
+00:13:15.120 --> 00:13:16.780
+conforme tem que ser, beleza.
+
+240
+00:13:16.920 --> 00:13:18.980
+Então, não existe somente uma abordagem,
+
+241
+00:13:19.120 --> 00:13:21.880
+mas eu prefiro essa aqui justamente para poder testar
+
+242
+00:13:22.020 --> 00:13:24.480
+esse comportamento primordial,
+
+243
+00:13:24.620 --> 00:13:26.780
+e no momento que você vai tentar, às vezes,
+
+244
+00:13:26.920 --> 00:13:30.380
+fez alguma modificação aqui, alguma coisa acidental,
+
+245
+00:13:30.520 --> 00:13:32.780
+esse teste de unidade,
+
+246
+00:13:33.820 --> 00:13:36.780
+ele está testando ali de forma bem rápida,
+
+247
+00:13:36.880 --> 00:13:38.840
+validando o comportamento,
+
+248
+00:13:38.980 --> 00:13:41.140
+se quebrou alguma coisa, vai fazer com que você venha aqui,
+
+249
+00:13:41.280 --> 00:13:43.340
+apesar que a outra abordagem também,
+
+250
+00:13:43.480 --> 00:13:47.240
+mas a gente acabaria se afastando mais dos mocs.
+
+251
+00:13:48.080 --> 00:13:51.640
+Mas, enfim, vocês entenderam aqui a ideia.
+
+252
+00:13:51.780 --> 00:13:54.540
+Agora, a gente vai partir para o teste de integração.
+
+253
+00:13:54.680 --> 00:13:57.040
+É isso aí e até a próxima.
+

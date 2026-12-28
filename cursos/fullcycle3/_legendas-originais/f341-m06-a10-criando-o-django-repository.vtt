@@ -1,0 +1,838 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.480
+E aí pessoal, agora que a gente está com o nosso modelo do Django pronto, a gente tem
+
+2
+00:00:04.480 --> 00:00:09.560
+já ele aqui, já está certinho no nosso banco de dados, é hora da gente criar a nossa implementação
+
+3
+00:00:09.560 --> 00:00:15.680
+de repositório do Django, ou seja, um repositório que consegue falar com o Django ORM, que no
+
+4
+00:00:15.680 --> 00:00:17.960
+fim das contas fala com o banco de dados.
+
+5
+00:00:17.960 --> 00:00:21.440
+Lembra que até o momento o que a gente tem é só o In-Memory Category Repository, que
+
+6
+00:00:21.440 --> 00:00:25.320
+foi um repositório que a gente criou só para utilizar por enquanto, utilizando uma
+
+7
+00:00:25.320 --> 00:00:29.120
+versão em memória mesmo, e agora a gente quer uma versão do nosso repositório que
+
+8
+00:00:29.120 --> 00:00:32.360
+realmente persiste algo no nosso banco de dados.
+
+9
+00:00:32.360 --> 00:00:36.720
+E o mais legal é que agora vai começar a ficar claro aquilo, que a gente não precisa
+
+10
+00:00:36.720 --> 00:00:41.780
+mexer na nossa camada de aplicação, na nossa camada de entidade mais, porque a gente passa
+
+11
+00:00:41.780 --> 00:00:44.480
+como dependência o repositório que ela vai utilizar.
+
+12
+00:00:44.480 --> 00:00:48.160
+E a diferença é que agora a gente vai passar um repositório do Django.
+
+13
+00:00:48.160 --> 00:00:53.040
+Então para isso, eu vou criar aqui dentro de Category App, eu vou chamar só de Repository.py,
+
+14
+00:00:54.040 --> 00:01:03.040
+e eu vou chamar essa classe de ClassDjangoORMCategoryRepository, e vai ser importada do Category Repository.
+
+15
+00:01:03.040 --> 00:01:07.360
+Eu vou apertar Tab aqui, mas provavelmente a gente vai ter que mexer em algumas coisas.
+
+16
+00:01:07.360 --> 00:01:12.040
+Então eu deixei o GitHub Copilot implementar, eu acho que ele é esperto o suficiente, mas
+
+17
+00:01:12.040 --> 00:01:13.040
+não tenho certeza.
+
+18
+00:01:13.040 --> 00:01:15.680
+Já vi que não, porque não é AJA Save no meu caso.
+
+19
+00:01:15.680 --> 00:01:23.020
+Enfim, eu vou importar aqui o Category Repository, lembrando que ele é a interface que define
+
+20
+00:01:23.020 --> 00:01:27.260
+ali, está dentro da parte de domínio, que define como que eu posso, quais são as operações
+
+21
+00:01:27.260 --> 00:01:30.060
+que eu posso fazer em cima da minha entidade, beleza?
+
+22
+00:01:30.060 --> 00:01:34.260
+Inclusive, isso é algo que eu tinha feito errado numa aula lá atrás, eu até deixei
+
+23
+00:01:34.260 --> 00:01:38.580
+aqui de propósito para a gente ver, que ele está dentro de Application, mas não.
+
+24
+00:01:38.580 --> 00:01:44.100
+Na verdade, o nosso Category Repository, a interface que define como serviços vão se
+
+25
+00:01:44.100 --> 00:01:49.820
+relacionar com a nossa entidade em relação à persistência dela, escrevendo banco, buscar,
+
+26
+00:01:49.820 --> 00:01:53.500
+fazendo toda a consistência, deveria viver em Domain, tá bom?
+
+27
+00:01:53.500 --> 00:01:58.580
+Então eu vou só arrastar para cá, e o VS Code vai salvar um monte de arquivo, e eu
+
+28
+00:01:58.580 --> 00:02:02.860
+acho que tem uma função aqui de Save All, Save All Files, tá bom?
+
+29
+00:02:02.860 --> 00:02:06.940
+Então provavelmente o seu VS Code já vai automaticamente corrigir, você vai ver que
+
+30
+00:02:06.940 --> 00:02:10.940
+ele mexeu um monte de arquivo aqui, porque basicamente ele trocou tudo o que estava importando
+
+31
+00:02:10.940 --> 00:02:15.620
+de Application, Category.Application, para Category.Domain.
+
+32
+00:02:15.620 --> 00:02:19.460
+Então eu só quis trazer agora aqui esse detalhe, porque foi só perceber agora.
+
+33
+00:02:19.460 --> 00:02:23.300
+Então a gente está importando o Category Repository de lá, deixa eu botar o Y aqui
+
+34
+00:02:23.300 --> 00:02:27.500
+direitinho, inclusive deixa eu apagar e ver se agora ele é inteligente o suficiente para
+
+35
+00:02:27.500 --> 00:02:33.660
+ver a interface, pelo visto não, vamos ver, é, pelo visto não muito.
+
+36
+00:02:33.660 --> 00:02:38.500
+Enfim, a gente vai fazendo aqui sem problema nenhum, então eu tenho o que?
+
+37
+00:02:38.500 --> 00:02:42.620
+Eu quero passar para esse meu Repository, eu não precisaria muito, mas eu acho que
+
+38
+00:02:42.620 --> 00:02:48.100
+é um bom, digamos assim, padrão para você ter, que você permite injetar algo diferente.
+
+39
+00:02:48.260 --> 00:02:52.300
+Então aqui eu vou ter o meu CategoryModel, que eu vou chamar de CategoryModel, porque
+
+40
+00:02:52.300 --> 00:02:57.540
+você já vai entender rapidinho, e vou importar do meu Django Project, ponto CategoryApp,
+
+41
+00:02:57.540 --> 00:03:05.460
+ponto Models, Import, Category, porque o nome da minha classe lá era Category, AsCategoryModel,
+
+42
+00:03:05.460 --> 00:03:07.100
+e por que eu estou fazendo essa diferença?
+
+43
+00:03:07.100 --> 00:03:09.060
+Vamos ver, já já.
+
+44
+00:03:09.060 --> 00:03:11.900
+Então aqui eu só estou falando que esse meu Repository é instanciado recebendo um
+
+45
+00:03:11.900 --> 00:03:17.100
+modelo, que nesse caso aqui vai ser um Django ORM, tem várias maneiras de você implementar
+
+46
+00:03:17.100 --> 00:03:22.140
+isso, você pode na verdade passar um QuerySet do Django, ao invés de passar o modelo diretamente,
+
+47
+00:03:22.140 --> 00:03:25.900
+mas eu acho que para o nosso caso, passar o modelo por enquanto é o suficiente, inclusive
+
+48
+00:03:25.900 --> 00:03:31.460
+eu vou falar que por padrão, esse modelo já é o próprio CategoryModel lá, tá bem?
+
+49
+00:03:31.460 --> 00:03:34.260
+Então isso aqui não vai fazer tanta diferença para a gente, mas eu gosto de seguir esse
+
+50
+00:03:34.260 --> 00:03:40.020
+padrão de sempre deixar você injetar as dependências do seu, nesse caso do nosso
+
+51
+00:03:40.020 --> 00:03:42.020
+Repository, da sua classe.
+
+52
+00:03:42.020 --> 00:03:43.900
+E quais são os métodos que eu tenho que criar?
+
+53
+00:03:43.900 --> 00:03:47.500
+Tem um Save realmente, e eu acho que ele já está fazendo certo, vamos ver, vou dar
+
+54
+00:03:47.500 --> 00:03:52.380
+um Tab aqui, olha só, ele está utilizando, basicamente esse meu Repository, ele está
+
+55
+00:03:52.380 --> 00:03:58.900
+sendo um Wrapper, um envelope para o nosso ORM diretamente, então basicamente eu vou
+
+56
+00:03:58.900 --> 00:04:03.500
+expor métodos para quem estiver utilizando o meu Repository, que tem que seguir aquela
+
+57
+00:04:03.500 --> 00:04:06.340
+interface do CategoryRepository, certo?
+
+58
+00:04:06.340 --> 00:04:11.460
+E por baixo dos panos, eu estou só utilizando o Django ORM para executar o que o Django
+
+59
+00:04:11.460 --> 00:04:14.500
+faria nesse caso, porque esse aqui é o repositório Django.
+
+60
+00:04:14.500 --> 00:04:19.100
+E olha só porque eu criei esse CategoryModel, porque agora eu vou ter o nosso Category como
+
+61
+00:04:19.100 --> 00:04:21.580
+entidade aqui, tá bom?
+
+62
+00:04:21.580 --> 00:04:26.380
+Então perceba que o meu método Save, ele continua recebendo uma entidade lá do nosso
+
+63
+00:04:26.380 --> 00:04:32.900
+domínio Category, ele não retorna nada, e ele aqui chama o meu CategoryModel.objects.create,
+
+64
+00:04:32.900 --> 00:04:36.940
+que é basicamente o jeito do Django de criar uma entidade, criar uma instância no nosso
+
+65
+00:04:36.940 --> 00:04:40.580
+banco, passando os atributos do meu Category.
+
+66
+00:04:40.580 --> 00:04:44.020
+Então esse aqui está bem parecido com o InMemory, só que o InMemory ao invés de
+
+67
+00:04:44.020 --> 00:04:48.380
+chamar o Objects.create ou algo assim, ele adicionava na lista dele, né?
+
+68
+00:04:48.380 --> 00:04:53.220
+A gente vai ter um outro método, que eu nem sei se eu lembro mais, que é o GetById, perfeito,
+
+69
+00:04:53.220 --> 00:04:55.820
+o Copalho tinha que ir ajudando pra caramba, olha só.
+
+70
+00:04:55.820 --> 00:05:00.380
+E vamos dar um Tab para ver também o que ele fez, tá bom?
+
+71
+00:05:00.380 --> 00:05:07.780
+Eu vou receber um ID, perfeito, vamos importar isso aqui, e vou retornar uma categoria, lembrando
+
+72
+00:05:07.780 --> 00:05:11.980
+que a entidade, o meu repositório, pra quem está usando o meu repositório, não existe
+
+73
+00:05:11.980 --> 00:05:16.800
+Django, não existe nada disso, quem usa meu repositório conhece a interface, que é,
+
+74
+00:05:16.800 --> 00:05:21.660
+a entrada é um ID, e a saída é uma entidade Category ou None, né?
+
+75
+00:05:21.660 --> 00:05:26.380
+E o que eu vou tentar fazer aqui, deixa eu escrolar um pouquinho, eu vou pegar uma categoria
+
+76
+00:05:26.380 --> 00:05:29.820
+do banco de dados, lá no nosso caso a gente tentava pegar da lista, lembra?
+
+77
+00:05:29.820 --> 00:05:36.220
+E eu retorno essa categoria mapeada para uma entidade Category, perfeito, tem que tomar
+
+78
+00:05:36.220 --> 00:05:40.660
+esse cuidado aqui, que eu não simplesmente retorno o Category que foi retornado do banco
+
+79
+00:05:40.660 --> 00:05:45.060
+de dados, se você quiser chamar aqui de Category ORM, ou alguma coisa assim, pra deixar mais
+
+80
+00:05:45.060 --> 00:05:49.180
+claro no seu código, sem problema, e eu dou um Accept, por quê?
+
+81
+00:05:49.180 --> 00:05:55.220
+Porque o Objects.Get do Django, essa QuerySet, ele pode retornar um DoesNotExist para aquele
+
+82
+00:05:55.220 --> 00:06:02.500
+modelo, ele retornaria algo como CategoryModel.DoesNotExist, mas no nosso caso a gente sabe que o CategoryModel
+
+83
+00:06:02.500 --> 00:06:07.020
+é o próprio modelo que a gente passou aqui, beleza?
+
+84
+00:06:07.020 --> 00:06:10.580
+Então a gente já tem esse nosso outro método implementado, e sim, eu estou usando bastante
+
+85
+00:06:10.580 --> 00:06:14.580
+o Copilot aqui, porque é um negócio bem repetitivo no fim das contas, se você perceber,
+
+86
+00:06:14.580 --> 00:06:19.320
+não tem muito mistério, por exemplo, o Delete, mais simples ainda, ele vai fazer o que?
+
+87
+00:06:19.320 --> 00:06:23.620
+Ele vai tentar encontrar no nosso banco de dados um objeto que tenha esse ID que foi
+
+88
+00:06:23.620 --> 00:06:28.580
+passado e vai dar um Delete, se não encontrar, acho que ele não vai fazer nada, inclusive
+
+89
+00:06:28.580 --> 00:06:30.420
+é um bom ponto depois, hein?
+
+90
+00:06:30.420 --> 00:06:34.260
+Eu acho que isso aqui vai dar erro caso ele não encontre, porque esse cara vai retornar
+
+91
+00:06:34.260 --> 00:06:35.260
+None.
+
+92
+00:06:35.260 --> 00:06:39.300
+Mentira, eu acho que não vai dar problema nenhum, acho que o Django QuerySet, tô pensando
+
+93
+00:06:39.300 --> 00:06:43.740
+aqui, não tô lembrando a interface dele, o Django QuerySet, esse filter vai retornar
+
+94
+00:06:43.740 --> 00:06:49.700
+um QuerySet vazio, e o .delete vai operar sim em cima desse QuerySet vazio, ele só
+
+95
+00:06:49.700 --> 00:06:53.660
+não vai fazer nada, que é exatamente o que a gente quer, quando eu tento deletar um ID,
+
+96
+00:06:53.660 --> 00:06:58.340
+caso ele não exista, eu não retorno um erro, eu só falo, beleza, ó, deu certo, não deu
+
+97
+00:06:58.340 --> 00:07:00.340
+problema nenhum, tá bom?
+
+98
+00:07:00.340 --> 00:07:06.180
+Eu acho, inclusive, em MemoryCategoryRepository, é, perfeito, olha, lembra aí a nossa implementação?
+
+99
+00:07:06.180 --> 00:07:10.780
+A gente tentava pegar aquele objeto, e se ele existisse aqui, eu tinha que dar um if
+
+100
+00:07:10.780 --> 00:07:15.100
+nesse caso, ele removia, se não ele não fazia nada, então a nossa implementação
+
+101
+00:07:15.100 --> 00:07:19.460
+tá consistente entre os repositórios, é claro que você não pode simplesmente fazer
+
+102
+00:07:19.460 --> 00:07:23.100
+uma implementação de uma maneira nenhuma e de outra em outra, se não você tá quebrando
+
+103
+00:07:23.100 --> 00:07:27.220
+o contrato que você estabeleceu com quem tá usando o seu repositório, beleza?
+
+104
+00:07:27.220 --> 00:07:31.380
+E por último, a gente tem um List, cara, o Copilot ajudou bastante aqui, ele realmente
+
+105
+00:07:31.380 --> 00:07:36.220
+leu a interface aqui do CategoryRepository, e o List, o que que a gente vai fazer?
+
+106
+00:07:36.220 --> 00:07:42.260
+Olha só, a gente poderia fazer o do Django, né, que é self.categorymodel.objects.all,
+
+107
+00:07:42.260 --> 00:07:46.940
+que é basicamente retornar todos esses objetos, a gente poderia não, quero, na verdade, você
+
+108
+00:07:46.940 --> 00:07:52.300
+sabe que o all tá errado, porque isso aqui retorna um QuerySet do Django, e de novo,
+
+109
+00:07:52.300 --> 00:07:56.820
+não precisa entrar em muitos detalhes sobre como o Django funciona aqui, tá bom?
+
+110
+00:07:56.820 --> 00:08:00.620
+Lá na documentação tem tudo isso explicado, mas esse pontual retorna um QuerySet, não
+
+111
+00:08:00.620 --> 00:08:01.620
+é uma lista.
+
+112
+00:08:01.620 --> 00:08:05.540
+Ah, então eu posso simplesmente fazer um List, beleza?
+
+113
+00:08:05.540 --> 00:08:06.540
+Disso aqui.
+
+114
+00:08:06.540 --> 00:08:09.380
+E estaria quase certo, por quê?
+
+115
+00:08:09.380 --> 00:08:14.720
+Porque esse cara aqui, ele tá com uma lista de modelos do Django de categoria, e não
+
+116
+00:08:14.720 --> 00:08:16.500
+de entidade categória.
+
+117
+00:08:16.500 --> 00:08:21.900
+Então a gente precisa fazer um mapeamento da nossa categoria, olha só que bacana, vou
+
+118
+00:08:21.900 --> 00:08:27.260
+dar o Tab aqui, e eu vou criar uma entidade categoria, buscando o atributo de cada um
+
+119
+00:08:27.260 --> 00:08:31.780
+desses catégores, para os catégores na minha listagem.
+
+120
+00:08:31.780 --> 00:08:36.540
+Então só atenção nesses pontos, tá bom, que esse mapeamento sempre vai ter que acontecer.
+
+121
+00:08:36.540 --> 00:08:41.260
+Lembrando que quem tá usando seu repositório não quer saber o que é um DjangoModel, não
+
+122
+00:08:41.260 --> 00:08:46.060
+quer saber o que é um QuerySet, ele quer ver os métodos de repositório, e quer saber,
+
+123
+00:08:46.060 --> 00:08:51.180
+só que, por exemplo, nesse caso, ele lida com entidades categoria, beleza?
+
+124
+00:08:51.180 --> 00:08:54.900
+Então com isso a gente tem aqui o nosso repositório implementado, e eu acho que é um bom momento
+
+125
+00:08:54.900 --> 00:08:58.300
+pra gente escrever um teste pra esse nosso repositório.
+
+126
+00:08:58.300 --> 00:09:04.620
+Então vamos vir aqui em categoria App, vamos criar um novo folder, chamado Tests, tá bom?
+
+127
+00:09:04.620 --> 00:09:10.140
+Eu vou jogar, tá difícil de escrolar aqui, esse Tests.py aqui pra dentro, e vou trocar
+
+128
+00:09:10.140 --> 00:09:14.500
+ele pra TestsCategoryAPI, por exemplo.
+
+129
+00:09:14.500 --> 00:09:19.820
+Acho que pode ser um bom nome, qualquer coisa a gente muda ele mais pra frente, TestsCategoryAPI,
+
+130
+00:09:19.820 --> 00:09:25.500
+e vou criar um outro aqui que vai ser o meu TestsRepository.py, perfeito?
+
+131
+00:09:25.500 --> 00:09:26.900
+E o que que eu vou fazer aqui?
+
+132
+00:09:26.900 --> 00:09:30.260
+Eu vou criar, por exemplo, um teste pro método Save, tá bom?
+
+133
+00:09:30.260 --> 00:09:31.260
+Eu vou falar o que?
+
+134
+00:09:31.260 --> 00:09:41.820
+Aqui, DefTestSave, CategoryInDatabase, Database, beleza, Self, show de bola, eu vou criar aqui
+
+135
+00:09:41.820 --> 00:09:48.100
+uma categoria, igual a Category, vamos ver se ele vai me ajudar aqui a completar, show
+
+136
+00:09:48.100 --> 00:09:54.420
+de bola, vou tirar esse cara, vamos importar o Category lá do nosso Core, então, só
+
+137
+00:09:54.420 --> 00:09:59.220
+crio uma entidade Category, vou instanciar o meu repositório, claro, vamos ver se ele
+
+138
+00:09:59.220 --> 00:10:05.540
+vai ser esperto, Django ARM CategoryRepository, vamos importar aqui, tá bom, beleza, lembrando
+
+139
+00:10:05.540 --> 00:10:09.980
+que eu acho que eu vou ter que importar, sem ser do source, mas do Django Project, tá
+
+140
+00:10:09.980 --> 00:10:10.980
+bom?
+
+141
+00:10:10.980 --> 00:10:13.420
+Inclusive, eu acho que isso eu posso estar mandando o VS Code depois pra ele não ficar
+
+142
+00:10:13.420 --> 00:10:19.700
+colocando o source, eu acho que lá no início eu pedi pra ele colocar, enfim, e vamos fazer
+
+143
+00:10:19.700 --> 00:10:28.060
+o seguinte, eu vou dar um assertRepository.list="vazio", posso fazer algo assim, ou posso
+
+144
+00:10:28.060 --> 00:10:38.820
+fazer algo como, deixa eu importar o meu modelo, DjangoProject.CategoryApp.models, import Category
+
+145
+00:10:38.820 --> 00:10:43.180
+as CategoryModels, perfeito, então eu estou lidando com esses dois modelos aqui, tá bom,
+
+146
+00:10:43.180 --> 00:10:46.220
+a nossa entidade e o nosso modelo do Django.
+
+147
+00:10:46.220 --> 00:10:50.900
+Eu posso fazer que o Repository.list="vazio", mas nesse caso eu acho que eu prefiro fazer
+
+148
+00:10:50.900 --> 00:11:02.460
+o seguinte, assertCategoryModel.objects.count="0", porque eu só quero garantir que, olha só,
+
+149
+00:11:02.460 --> 00:11:07.460
+o meu repositório, o meu banco de dados, na verdade, estava realmente vazio, tá bom?
+
+150
+00:11:07.460 --> 00:11:11.340
+Eu estou testando o meu repositório, e o meu repositório faz mutações no meu banco
+
+151
+00:11:11.340 --> 00:11:14.980
+de dados, então eu estou verificando o estado do meu banco de dados, eu vejo que ele realmente
+
+152
+00:11:14.980 --> 00:11:21.460
+estava vazio, eu posso fazer o Repository.saveCategory, e agora eu faço o que?
+
+153
+00:11:21.460 --> 00:11:27.540
+AssertCategoryModel.objects.count="1", e vamos tentar executar esse teste, vamos ver
+
+154
+00:11:27.540 --> 00:11:28.540
+o que acontece?
+
+155
+00:11:28.540 --> 00:11:34.220
+Olha só, ele deu um erro, dizendo o seguinte, olha, o acessar banco de dados não é permitido
+
+156
+00:11:34.220 --> 00:11:39.180
+por padrão, você precisa utilizar essa fixture aqui, DjangoDB, tá bom?
+
+157
+00:11:39.180 --> 00:11:40.180
+Pra garantir.
+
+158
+00:11:40.180 --> 00:11:44.180
+Então, por padrão, esse PyTest de Django que a gente instalou, ele garante que os nossos
+
+159
+00:11:44.180 --> 00:11:46.660
+testes vão rodar sem um banco de dados, tá bom?
+
+160
+00:11:46.660 --> 00:11:50.340
+Caso sem querer a gente esteja acessando um banco de dados, ele vai dar esse erro, e ele
+
+161
+00:11:50.340 --> 00:11:56.780
+fala que, olha, você precisa explicitamente colocar um PyTest.DjangoDB, ou no seu método,
+
+162
+00:11:56.780 --> 00:11:58.780
+ou na sua classe, tá bom?
+
+163
+00:11:58.780 --> 00:12:02.540
+Então eu acredito que com isso aqui eu consigo agora executar o meu teste, ele não está
+
+164
+00:12:02.540 --> 00:12:06.740
+deixando o porquê, não sei exatamente, talvez eu tenha importado alguma coisa errada.
+
+165
+00:12:06.740 --> 00:12:11.500
+Vamos rodar ele com o PyTest então, engraçado, não sei porque ele não está aparecendo mais
+
+166
+00:12:11.500 --> 00:12:12.500
+não.
+
+167
+00:12:12.500 --> 00:12:13.500
+PyTest.DjangoDB.
+
+168
+00:12:13.500 --> 00:12:25.220
+Ah, perfeito, porque não é do PyTest, perdão, é do PyTest.Django, eu acho, PyTest.Django,
+
+169
+00:12:25.220 --> 00:12:31.340
+importe DjangoDB, eu acho que é isso, vamos ver, ah não, precisei olhar aqui nas minhas
+
+170
+00:12:31.340 --> 00:12:38.940
+anotações, sempre confundo isso aqui, é PyTest mesmo, mas você tem que colocar PyTest.Mark.DjangoDB,
+
+171
+00:12:38.940 --> 00:12:39.940
+tá bom?
+
+172
+00:12:39.940 --> 00:12:43.260
+Que é uma marcação do PyTest, não precisa entrar em muitos detalhes aqui, mas basicamente
+
+173
+00:12:43.260 --> 00:12:48.440
+o que importa é que essa anotação vai dizer agora que os testes dessa classe podem sim
+
+174
+00:12:48.440 --> 00:12:50.740
+acessar um banco de dados sem problema.
+
+175
+00:12:50.740 --> 00:12:56.100
+Então agora vamos tentar, agora sim, o replay voltou pra cá, eu vou executar, e você vai
+
+176
+00:12:56.100 --> 00:13:00.940
+ver que o meu teste rodou perfeitamente, significa que eu estou sim alterando o meu banco de
+
+177
+00:13:00.940 --> 00:13:01.940
+dados.
+
+178
+00:13:01.940 --> 00:13:07.020
+E é claro que eu posso, inclusive, fazer o seguinte, eu posso fazer CategoryDB, alguma
+
+179
+00:13:07.020 --> 00:13:14.220
+coisa assim, é igual a CategoryModel.Objects.First ou .Get, pra pegar, se tiver só um elemento
+
+180
+00:13:14.220 --> 00:13:17.940
+ele vai pegar esse elemento, se tiver mais de um ele vai dar um erro, e eu posso fazer
+
+181
+00:13:17.940 --> 00:13:22.980
+assertions nas atributos dele, né, então garanto que, olha, realmente ele foi persistido
+
+182
+00:13:22.980 --> 00:13:28.180
+com esse valor, o nome foi com esse aqui, a descrição com essa aqui, e o executive
+
+183
+00:13:28.180 --> 00:13:33.220
+também com esse valor aqui, então basicamente eu estou garantindo que a instância que está
+
+184
+00:13:33.220 --> 00:13:37.420
+no meu banco de dados, isso aqui ele vai fazer uma consulta no meu banco de dados, ela foi
+
+185
+00:13:37.420 --> 00:13:40.740
+salva realmente com esses valores, beleza?
+
+186
+00:13:40.740 --> 00:13:43.980
+Então assim que a gente escreve um teste pra esse nosso repositório, por exemplo,
+
+187
+00:13:43.980 --> 00:13:49.060
+é interagindo diretamente com o nosso Django ORM, então vamos rodar mais uma vez e verificar
+
+188
+00:13:49.060 --> 00:13:53.500
+que ele está passando, perfeito, nosso teste está passando como esperado, deixa eu fechar
+
+189
+00:13:53.620 --> 00:13:58.980
+esse terminal, e nesse caso vai ter gente que vai preferir, ao invés de fazer consultas
+
+190
+00:13:58.980 --> 00:14:03.660
+diretamente no banco de dados, vai preferir utilizar os próprios métodos do repositório
+
+191
+00:14:03.660 --> 00:14:05.420
+pra verificar que ele está funcionando.
+
+192
+00:14:05.420 --> 00:14:09.380
+De novo, são filosofias de teste que você tem que usar, o que importa é ser consistente,
+
+193
+00:14:09.380 --> 00:14:13.020
+o que não pode é você vir em um aqui e você está fazendo suas assertions através
+
+194
+00:14:13.020 --> 00:14:16.820
+do Django ORM, e em outro teste você está fazendo através do repositório, na mesma
+
+195
+00:14:16.820 --> 00:14:18.820
+camada ali, no mesmo nível de teste.
+
+196
+00:14:18.820 --> 00:14:21.740
+O importante é manter a consistência, mas não teria problema se você quisesse, por
+
+197
+00:14:21.740 --> 00:14:30.820
+exemplo, ver aqui, tipo, a search repository.list, igual a vazio, por exemplo, tá bom?
+
+198
+00:14:30.820 --> 00:14:35.460
+Não teria muito problema, de novo, esse teste talvez estivesse um pouquinho mais acima na
+
+199
+00:14:35.460 --> 00:14:39.540
+camada de integração, porque ele agora, você está testando um método, mas ele está verificando
+
+200
+00:14:39.540 --> 00:14:41.500
+outro método pra testar ele, entendeu?
+
+201
+00:14:41.500 --> 00:14:45.780
+Você chamaria essa lista aqui no final também, de novo, não é errado, o importante é você
+
+202
+00:14:45.780 --> 00:14:48.340
+ser consistente e coerente.
+
+203
+00:14:48.340 --> 00:14:53.100
+Então, fica de dever de casa pra vocês, escrever os testes para os outros métodos
+
+204
+00:14:53.100 --> 00:14:55.380
+do nosso repositório do Django, tá bom?
+
+205
+00:14:55.380 --> 00:14:59.500
+Vai ser um dever de casa interessante, você vai precisar, talvez, olhar um pouquinho a
+
+206
+00:14:59.500 --> 00:15:06.180
+documentação do Django, como você faz consultas, mas eu acho que tudo vai ser através do categorimodo.objects.count,
+
+207
+00:15:06.180 --> 00:15:09.820
+pode dar uma olhada no Google como você faz consulta com o Django, sem problema nenhum.
+
+208
+00:15:09.820 --> 00:15:14.420
+Eu acho que vai ser um dever de casa bem interessante pra você ir treinando também um pouco do
+
+209
+00:15:14.420 --> 00:15:16.100
+Django ORM, beleza?
+

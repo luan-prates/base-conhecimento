@@ -1,0 +1,542 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.300
+Olá pessoal, sejam muito bem-vindos a mais uma aula aqui do nosso curso. Na aula anterior
+
+2
+00:00:04.300 --> 00:00:09.280
+nós trabalhamos no domínio adicionando métodos que possibilitam a atualização do status
+
+3
+00:00:09.280 --> 00:00:15.440
+de uma mídia e agora nós criaremos o use case responsável por fazer essas chamadas.
+
+4
+00:00:15.440 --> 00:00:20.300
+Então o nosso worker consumidor de eventos lá do serviço de encoder, ele será responsável
+
+5
+00:00:20.300 --> 00:00:27.760
+por chamar este use case passando as informações recebidas na mensagem através do ReptMQ.
+
+6
+00:00:28.760 --> 00:00:34.000
+Nós começaremos trabalhando nos testes unitários, como sempre, e nós iremos trabalhar nesta
+
+7
+00:00:34.000 --> 00:00:38.120
+aula somente em um cenário, que será o cenário de sucesso. Então dado que o serviço de
+
+8
+00:00:38.120 --> 00:00:43.440
+encoder realizou o processamento do vídeo com sucesso, nós vamos verificar o que o
+
+9
+00:00:43.440 --> 00:00:49.360
+use case precisa fazer, qual que é o status que o nosso vídeo lá no domínio precisa
+
+10
+00:00:49.360 --> 00:00:54.600
+ter e assim por diante. Eu já estou aqui com o projeto Ionity Test
+
+11
+00:00:54.600 --> 00:01:00.600
+aberto, eu também tenho a pasta application aqui aberta, temos a pasta vídeo e dentro
+
+12
+00:01:00.600 --> 00:01:09.160
+da pasta vídeo nós adicionaremos uma nova pasta e essa pasta será UpdateMediaStatus
+
+13
+00:01:09.160 --> 00:01:17.480
+e nós iremos adicionar aqui duas classes pessoal. A primeira delas será UpdateMediaStatusTest
+
+14
+00:01:17.480 --> 00:01:23.360
+com os testes do use case e a segunda classe será uma classe de fixture, assim como nós
+
+15
+00:01:23.360 --> 00:01:34.200
+fizemos para os outros casos de testes. Então nós teremos aqui UpdateMediaStatusTestFicture.
+
+16
+00:01:34.200 --> 00:01:42.760
+Já vamos deixar essa fixture aqui pública, nós precisamos herdar VideoTestFicture, que
+
+17
+00:01:42.760 --> 00:01:48.520
+é uma fixture base que nós temos aqui. Vamos só verificar se é isso mesmo, vamos olhar
+
+18
+00:01:48.520 --> 00:01:54.720
+aqui no UpdateVideoTestFicture, nós temos aqui VideoTestFictureBase, vamos colocar aqui
+
+19
+00:01:54.720 --> 00:02:02.240
+na verdade é VideoTestFictureBase, conferindo e corrigindo. Bom, agora nós precisamos também
+
+20
+00:02:02.240 --> 00:02:27.560
+definir uma collection, essa collection ela implementa ICollection e UpdateMediaStatusTestFicture.
+
+21
+00:02:27.560 --> 00:02:40.000
+Vamos aqui colocar a NotationCollectionDefinition, e aqui é CollectionFicture, e aqui nós precisamos
+
+22
+00:02:40.000 --> 00:02:44.320
+colocar na CollectionDefinition o nome da classe fixture que nós estamos criando aqui,
+
+23
+00:02:44.320 --> 00:02:50.640
+então UpdateMediaStatusTestFicture. Nós já temos agora a nossa TestFicture aqui,
+
+24
+00:02:50.640 --> 00:02:54.880
+eu já adianto para vocês que nós vamos precisar adicionar aqui alguns métodos para
+
+25
+00:02:54.880 --> 00:02:59.080
+gerar um input de acordo com o caso de teste que nós estamos trabalhando. Como eu disse
+
+26
+00:02:59.080 --> 00:03:02.440
+para vocês, nós vamos trabalhar no caso de sucesso, então nós precisamos de ter
+
+27
+00:03:02.440 --> 00:03:12.800
+um método aqui pessoal, que irá nos gerar um UpdateMediaStatusInput, que será o input
+
+28
+00:03:12.800 --> 00:03:18.880
+do UseCase que nós ainda não criamos, porém nós iremos criar. E esse método aqui pessoal,
+
+29
+00:03:18.880 --> 00:03:36.200
+o nome dele será GetSucceededEncodingInput, e nós vamos passar aqui o ID do vídeo que nós
+
+30
+00:03:36.200 --> 00:03:43.680
+vamos utilizar dentro desse input, beleza pessoal? Então vamos lá, New UpdateMediaStatusInput,
+
+31
+00:03:43.680 --> 00:03:47.920
+nós vamos passar o vídeo ID como sendo o primeiro argumento do construtor,
+
+32
+00:03:50.200 --> 00:03:55.920
+o segundo argumento pessoal será o status, então nós vamos colocar aqui MediaStatus,
+
+33
+00:03:56.720 --> 00:04:01.280
+como nós estamos trabalhando com cenário de sucesso, será Completed, Completed é o cenário
+
+34
+00:04:01.280 --> 00:04:06.880
+de encoding realizado com sucesso. E nós teremos um outro parâmetro aqui opcional,
+
+35
+00:04:06.880 --> 00:04:18.240
+vocês entenderão porquê, chamado EncodedPath, e nós passaremos aqui um GetValidMediaPath.
+
+36
+00:04:21.040 --> 00:04:26.560
+E por que nós temos esses três parâmetros pessoal? Bom, o vídeo ID é para identificar o vídeo que
+
+37
+00:04:26.560 --> 00:04:31.320
+nós estamos querendo atualizar, o status é para indicar o status de acordo com o serviço de
+
+38
+00:04:31.320 --> 00:04:39.560
+encoder, e o EncodedPath é o path do arquivo que foi salvo após o encoding, certo? Então,
+
+39
+00:04:39.560 --> 00:04:46.040
+relembrando, o serviço de encoder nos enviará esse path quando o status for um status de sucesso,
+
+40
+00:04:46.040 --> 00:04:51.360
+então nós precisamos passar esse cara aqui. Eu deixei ele opcional, estou passando aqui o nome
+
+41
+00:04:51.360 --> 00:04:56.240
+do parâmetro, porque esse é um parâmetro opcional, uma vez que no caso de erro nós não
+
+42
+00:04:56.240 --> 00:05:00.760
+teremos EncodedPath, nós teremos uma mensagem de erro, e essa mensagem de erro também será opcional.
+
+43
+00:05:01.600 --> 00:05:08.080
+Nós já temos aqui, então, o método GetSucceededEncodedInput, e agora nós vamos trabalhar de
+
+44
+00:05:08.080 --> 00:05:14.640
+fato no teste que nós criamos. Nós vamos deixar esse teste aqui público, nós iremos definir aqui
+
+45
+00:05:14.640 --> 00:05:22.600
+uma propriedade read-only privada, que será o mock do nosso repositório, nós teremos aqui um
+
+46
+00:05:22.600 --> 00:05:35.440
+iVideoRepository, chamado VideoRepository. Nós precisamos também de um mock do UnitOfWork,
+
+47
+00:05:35.440 --> 00:05:40.240
+que após nós atualizarmos a nossa entidade, chamando o repositório, nós precisamos chamar
+
+48
+00:05:40.240 --> 00:05:46.040
+o UnitOfWork para comitar a transação, então nós teremos aqui um IUnitOfWork,
+
+49
+00:05:46.720 --> 00:05:55.760
+nós chamaremos de UnitOfWork. Nós vamos precisar aqui também do nosso UseCase,
+
+50
+00:05:55.760 --> 00:06:03.080
+então o que eu farei aqui vai ser o seguinte, eu vou definir um alias, chamado UseCase,
+
+51
+00:06:04.160 --> 00:06:14.560
+referenciando FC, CodeFlix, Catalog, Application, UseCases, e aqui UpdateMediaStatus,
+
+52
+00:06:14.640 --> 00:06:22.600
+então nós teremos aqui um novo namespace abaixo de UseCases para esse UseCase específico,
+
+53
+00:06:22.600 --> 00:06:31.920
+então lembrando que nós sempre adicionamos novos namespaces abaixo da namespace de UseCases
+
+54
+00:06:31.920 --> 00:06:36.560
+para cada UseCase que nós criamos, então é por isso que eu deixarei aqui. Na verdade,
+
+55
+00:06:36.560 --> 00:06:41.080
+abaixo de UseCases nós temos cada uma das entidades, então nós teremos aqui vídeo,
+
+56
+00:06:41.080 --> 00:06:49.440
+ponto, e aí sim nós teremos UpdateMediaStatus, para cada uma das operações, cada um dos UseCases
+
+57
+00:06:49.440 --> 00:06:55.960
+abaixo de vídeo, nós temos uma nova namespace, é por isso que nós estamos definindo ela aqui.
+
+58
+00:06:55.960 --> 00:07:03.920
+Perfeito, então nós teremos aqui UseCase.UpdateMediaStatus, que será o nome da classe,
+
+59
+00:07:03.920 --> 00:07:11.200
+que será o nome da nossa UseCase, e nós chamaremos de UseCase. Perfeito, agora nós vamos definir um
+
+60
+00:07:11.200 --> 00:07:16.160
+construtor, e através desse construtor nós receberemos a nossa fixture. Nós vamos, antes
+
+61
+00:07:16.160 --> 00:07:24.400
+disso, também definir aqui uma propriedade ReadOnly, do tipo UpdateMediaStatusTestFixture,
+
+62
+00:07:24.400 --> 00:07:30.720
+chamada fixture, nós iremos utilizar o Visual Studio para nos ajudar a gerar um construtor,
+
+63
+00:07:30.800 --> 00:07:37.320
+nós vamos selecionar simplesmente a fixture, beleza. Bom, para que isso funcione, já é importante
+
+64
+00:07:37.320 --> 00:07:44.960
+que a gente coloque aqui a collection, a qual pertence esse caso de teste, e a collection vai ser
+
+65
+00:07:44.960 --> 00:07:54.800
+exatamente UpdateMediaStatusFixture. Vamos dar uma olhada aqui no UpdateVideoTest, vamos colocar aqui
+
+66
+00:07:54.800 --> 00:07:59.680
+da mesma forma como nós colocamos para os demais casos de teste, né, nós vamos colocar o NameOf,
+
+67
+00:07:59.680 --> 00:08:08.640
+para não termos aqui hardcode na nossa base de código, beleza. Perfeito, nós já temos a nossa
+
+68
+00:08:08.640 --> 00:08:23.240
+fixture, e agora sim nós iremos criar um método assíncrono chamado HandleWhenSucceededEncoding.
+
+69
+00:08:23.520 --> 00:08:29.320
+Então, será a chamada do Handle, do UseCase, quando o Encoding for realizado com sucesso.
+
+70
+00:08:30.280 --> 00:08:41.160
+Nós precisamos definir também FactTrait, para o nosso caso de teste, beleza, vamos atualizar o DisplayName.
+
+71
+00:08:43.360 --> 00:08:47.560
+Nós estamos trabalhando aqui na camada de aplicação, então está correto, porém, nós estamos trabalhando
+
+72
+00:08:47.560 --> 00:08:54.200
+no UpdateMediaStatus, faz parte também dos nossos UseCases. Bom, e a primeira coisa que nós precisamos
+
+73
+00:08:54.200 --> 00:08:59.480
+aqui, é de um vídeo de exemplo, então nós vamos criar uma variável, por exemplo, vídeo, chamando a
+
+74
+00:08:59.480 --> 00:09:07.080
+nossa fixture, e obtendo aqui um GetValidVideoWithAllProperties, nós precisamos de todas as
+
+75
+00:09:07.080 --> 00:09:12.640
+propriedades, porque nós precisamos da mídia, quando nós chamamos simplesmente GetValidVideo, nós não
+
+76
+00:09:12.640 --> 00:09:17.760
+estamos definindo as mídias relacionadas ao vídeo, então nós vamos chamar um vídeo com todas as
+
+77
+00:09:17.760 --> 00:09:23.840
+propriedades. Agora nós teremos o nosso input, que nós obteremos a partir da nossa fixture, chamando o
+
+78
+00:09:23.840 --> 00:09:30.240
+método que nós acabamos de criar, que é o GetSucceededEncodingInput, passando o ID do vídeo que nós
+
+79
+00:09:30.240 --> 00:09:39.360
+acabamos de criar, também chamando a nossa fixture. Então, exemploVideo.id, beleza, e agora nós
+
+80
+00:09:39.360 --> 00:09:45.880
+precisamos, pessoal, ajustar os nossos mocs, porque, quando nós chamarmos o nosso vídeo repository,
+
+81
+00:09:48.680 --> 00:10:01.880
+chamarmos o método Get, passando aqui o exemploVideo.id, que será o ID do vídeo que nós precisamos
+
+82
+00:10:01.880 --> 00:10:06.360
+consultar no nosso repositório, passando o CancellationToken qualquer,
+
+83
+00:10:07.800 --> 00:10:14.600
+CancellationToken, vamos verificar aqui, CancellationToken, beleza.
+
+84
+00:10:16.360 --> 00:10:24.440
+Quando nós fizermos essa chamada, nós queremos que o nosso moc retorne exemploVideo, porém, esse método
+
+85
+00:10:24.440 --> 00:10:30.160
+ele é assíncrono, então nós precisamos colocar ReturnsAsyncExampleVideo. Vamos só adicionar aqui
+
+86
+00:10:30.160 --> 00:10:36.800
+uma cobra de linha, para facilitar um pouco a leitura, beleza. Então, lá no nosso useCase, nós teremos uma chamada
+
+87
+00:10:36.800 --> 00:10:42.640
+ao vídeo repository, e nós chamaremos o método Get, passando o ID do vídeo, porque nós precisamos consultar
+
+88
+00:10:42.640 --> 00:10:48.520
+todas as informações desse vídeo, inclusive, nós precisamos verificar se esse ID é o ID de um vídeo
+
+89
+00:10:48.520 --> 00:10:54.920
+válido, o ID de um vídeo que, de fato, existe no nosso banco de dados. Beleza, e agora nós podemos aqui
+
+90
+00:10:54.920 --> 00:11:03.160
+usar a nossa chamada, vamos criar aqui um var output, que receberá o retorno do nosso useCase, então nós vamos
+
+91
+00:11:03.160 --> 00:11:10.680
+chamar aqui useCase.handle, nós ainda não temos o método, porque nós não criamos o useCase, onde nós
+
+92
+00:11:10.680 --> 00:11:18.720
+passaremos o input e um CancellationTokenNone aqui. Perfeito, bom, nós esperamos que o nosso output
+
+93
+00:11:19.240 --> 00:11:29.880
+não seja nulo, e esse output aqui, pessoal, eu vou colocar de forma explícita, que ele é um VideoModelOutput.
+
+94
+00:11:34.320 --> 00:11:39.240
+Então, já que nós consultamos o vídeo lá da nossa base de dados, nós podemos retornar o vídeo
+
+95
+00:11:39.240 --> 00:11:47.680
+que nós consultamos lá no banco de dados, com o status atualizado, certo? Então, vídeo should not be
+
+96
+00:11:47.680 --> 00:11:55.160
+nulo, perfeito. Bom, e agora nós vamos verificar algumas propriedades básicas aqui. O ID do nosso
+
+97
+00:11:55.160 --> 00:12:00.520
+output, ele deve ser igual ao ID do nosso exemplo vídeo. Nós teremos isso para cada uma das demais
+
+98
+00:12:00.520 --> 00:12:06.280
+propriedades. Nós faremos aqui somente a verificação das propriedades mais básicas, como por exemplo, o título.
+
+99
+00:12:06.640 --> 00:12:18.400
+Teremos também a Descripção, vamos verificar também a propriedade Published,
+
+100
+00:12:21.560 --> 00:12:23.480
+a propriedade Opened,
+
+101
+00:12:27.680 --> 00:12:29.960
+teremos também a propriedade Duration,
+
+102
+00:12:29.960 --> 00:12:37.680
+teremos mais duas propriedades, pessoal, o Rating
+
+103
+00:12:40.680 --> 00:12:48.160
+e o ano de lançamento, YearLaunched. Porém, o Rating aqui, ele é um String, e aqui o Rating do
+
+104
+00:12:48.160 --> 00:12:52.880
+domínio, ele é um Enum, então nós precisamos converter para String, chamando o TrueStringSignal.
+
+105
+00:12:53.640 --> 00:12:58.600
+Perfeito, nós já temos as verificações do output, porém o mais importante, pessoal, é nós
+
+106
+00:12:58.600 --> 00:13:04.520
+verificarmos se o status do vídeo, lá do nosso domínio, foi atualizado propriamente. Então, nós
+
+107
+00:13:04.520 --> 00:13:12.840
+vamos aqui verificar, por exemplo, o vídeo, chamando Media.Status, que agora deve ser
+
+108
+00:13:15.440 --> 00:13:22.600
+Media.Status.Completed, já que nós estamos testando o cenário de sucesso, o status é Completed.
+
+109
+00:13:22.600 --> 00:13:31.600
+Vamos colocar um ponto de exclamação aqui, para nós, de fato, dizermos para o compilador que esse
+
+110
+00:13:31.600 --> 00:13:39.000
+Media, ele não é nulo, perfeito? Nós teremos aqui também uma verificação do EncodedPath, que agora
+
+111
+00:13:39.000 --> 00:13:44.880
+deve ser igual ao EncodedPath do nosso Input, e esse Input terá uma propriedade EncodedPath.
+
+112
+00:13:46.520 --> 00:13:52.000
+Lembrando que nós definimos esse EncodedPath aqui na nossa Feature, então na Feature nós criamos
+
+113
+00:13:52.000 --> 00:13:57.480
+uma lista de UpdateMedia.Status.Input, e temos o EncodedPath sendo o GetValidMediaPath.
+
+114
+00:13:58.480 --> 00:14:05.840
+Beleza? E também nós precisamos verificar se o nosso repositório foi chamado, eu vou dar um
+
+115
+00:14:05.840 --> 00:14:12.560
+VerifyAll aqui, para garantir já que nós vamos verificar que esse setup que nós fizemos está
+
+116
+00:14:12.560 --> 00:14:18.560
+sendo chamado, está sendo passado aqui, chamado na verdade, com o ID correto, de acordo com o que
+
+117
+00:14:18.560 --> 00:14:29.440
+nós fizemos. Nós vamos verificar também se o nosso VideoRepository está sendo chamado, através do
+
+118
+00:14:29.440 --> 00:14:38.080
+método Update, porque aqui no Update nós precisamos passar o exemplo vídeo e um CancellationToken
+
+119
+00:14:38.080 --> 00:14:47.840
+qualquer. Zeny, CancellationToken, e esse método ele precisa ter sido chamado exatamente uma vez.
+
+120
+00:14:49.560 --> 00:14:56.800
+Na verdade não é setup, pessoal, é Verify, nós já estamos verificando. Nós vamos verificar também
+
+121
+00:14:56.800 --> 00:15:02.560
+se o nosso UnitOfWorks, pessoal, ele também é chamado, e aqui nós precisamos chamar o
+
+122
+00:15:02.560 --> 00:15:11.760
+Commit. Nós temos aqui o Commit, que recebe um CancellationToken qualquer, então Zeny, CancellationToken,
+
+123
+00:15:12.240 --> 00:15:20.880
+e esse cara precisa ter sido chamado exatamente uma vez. E é isso, pessoal, eu creio que não tem
+
+124
+00:15:20.880 --> 00:15:26.720
+mais nenhuma outra verificação que seja necessário nós fazermos aqui. O objetivo desse UseCase,
+
+125
+00:15:26.720 --> 00:15:32.320
+no momento em que ele recebe o Input, dizendo que o vídeo foi processado com sucesso, é ir lá no
+
+126
+00:15:32.320 --> 00:15:38.120
+nosso domínio, lá no vídeo que foi atualizado, atualizar a mídia para Completed, atualizar o
+
+127
+00:15:38.120 --> 00:15:43.720
+PDF, e é isso. Nós estamos verificando aqui utilizando o ExampleVideo, já que a instância que nós
+
+128
+00:15:43.720 --> 00:15:50.680
+obtivemos através da nossa fixture, certo, e a instância do nosso domínio com a qual nós estamos
+
+129
+00:15:50.680 --> 00:15:55.080
+trabalhando. Lá no nosso domínio nós sempre trabalhamos com essa instância aqui. O nosso
+
+130
+00:15:55.080 --> 00:16:00.080
+repositório nos retorna essa instância, e o nosso UseCase vai trabalhar exatamente com essa instância,
+
+131
+00:16:00.080 --> 00:16:06.000
+então nós não precisamos de fazer alguma outra verificação, verificar essas propriedades aqui no
+
+132
+00:16:06.000 --> 00:16:10.720
+nosso site do Update, não tem necessidade, nós podemos verificar diretamente na instância do
+
+133
+00:16:10.720 --> 00:16:17.280
+ExampleVideo. Certo, pessoal? Então, nessa aula era isso que nós tínhamos planejado, para as próximas
+
+134
+00:16:17.280 --> 00:16:22.640
+aulas nós trabalharemos nos demais cenários, no cenário de erro, no cenário em que o Input é
+
+135
+00:16:22.640 --> 00:16:26.800
+inválido, e assim por diante. Eu espero que vocês tenham gostado, vejo vocês na próxima aula.
+

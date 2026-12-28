@@ -1,0 +1,662 @@
+WEBVTT
+
+1
+00:00:00.240 --> 00:00:03.960
+Salve, Deus, beleza? Continuamos a nossa saga aqui, a nossa API do catálogo.
+
+2
+00:00:04.480 --> 00:00:10.320
+Agora, nós vamos trabalhar no use case de exclusão, mas não vai ser uma exclusão simples
+
+3
+00:00:10.320 --> 00:00:15.100
+que simplesmente vai remover o registro do banco de dados.
+
+4
+00:00:15.740 --> 00:00:20.640
+Nós vamos fazer uma exclusão lógica, porque isso vai nos ajudar aqui com esse contexto
+
+5
+00:00:20.640 --> 00:00:27.940
+que nós temos para o Elasticsearch, mas a gente poderia ter implementado também no microserviço
+
+6
+00:00:27.940 --> 00:00:32.300
+anterior. Então, eu já quero ir aqui
+
+7
+00:00:32.300 --> 00:00:36.100
+para o VSCode, porque vai nos ajudar a
+
+8
+00:00:36.100 --> 00:00:39.160
+entender algumas coisas. Primeiro,
+
+9
+00:00:39.860 --> 00:00:42.400
+a gente tem que pensar se realmente
+
+10
+00:00:42.400 --> 00:00:48.220
+a gente fica preso sempre que a exclusão seja somente você fazer remoção física.
+
+11
+00:00:49.340 --> 00:00:55.400
+Mas, ressalvada situações de LGPD e coisas do tipo,
+
+12
+00:00:55.460 --> 00:00:58.460
+que a gente tem que fazer a exclusão mesmo,
+
+13
+00:00:59.140 --> 00:01:04.080
+eu gosto da ideia de um artigo, que ele é bem antigo, se não me engano é 2008,
+
+14
+00:01:04.080 --> 00:01:09.680
+a página é bem simples, você pode colocar aí um don't delete alguma coisa,
+
+15
+00:01:10.280 --> 00:01:18.320
+nunca exclua nada, porque isso além de trazer transtornos ali na hora de fazer os relacionamentos,
+
+16
+00:01:19.040 --> 00:01:23.240
+você perde histórico e coisas do seu banco de dados.
+
+17
+00:01:23.980 --> 00:01:27.960
+Então, é algo para a gente poder repensar nos sistemas
+
+18
+00:01:27.960 --> 00:01:31.060
+se de fato a gente tem que ficar fazendo essas exclusões.
+
+19
+00:01:31.220 --> 00:01:37.040
+Claro que exclusões grandes acabam impactando no armazenamento,
+
+20
+00:01:37.160 --> 00:01:38.560
+pode trazer um custo menor,
+
+21
+00:01:39.100 --> 00:01:43.180
+mas de forma geral a gente deveria sempre pensar duas vezes
+
+22
+00:01:43.180 --> 00:01:46.680
+antes de excluir definitivamente um registro.
+
+23
+00:01:47.020 --> 00:01:52.700
+Então, como a gente está recebendo os dados lá do MySQL e armazenando no Elasticsearch,
+
+24
+00:01:53.260 --> 00:01:55.780
+e a gente trabalha com o conceito de documentos,
+
+25
+00:01:56.500 --> 00:02:01.960
+então tem lá o documento de categoria, a gente já viu que ele tem um type lá, category,
+
+26
+00:02:02.600 --> 00:02:06.880
+beleza, então tem um nome lá documentário
+
+27
+00:02:06.880 --> 00:02:09.380
+vamos colocar filme
+
+28
+00:02:09.380 --> 00:02:13.200
+ok
+
+29
+00:02:13.200 --> 00:02:17.900
+e aí a partir disso
+
+30
+00:02:17.900 --> 00:02:22.240
+essa categoria aqui ela vai ter relações
+
+31
+00:02:22.240 --> 00:02:24.280
+com gênero
+
+32
+00:02:24.280 --> 00:02:34.280
+eu vou ter um tipo aqui, gênero eu não não quero falar como a gente vai fazer esse armazenamento, vai ter relação também com o vídeo.
+
+33
+00:02:37.280 --> 00:02:46.940
+E se eu faço exclusões, o que vai acabar acontecendo no Elasticsearch é que na hora que a gente for fazer relacionamentos vai acabar forçando muita indexação
+
+34
+00:02:46.940 --> 00:02:48.800
+quanto menos indexação
+
+35
+00:02:48.800 --> 00:02:50.140
+a gente tiver
+
+36
+00:02:50.140 --> 00:02:52.760
+melhor vai ser o processamento do nosso banco de dados
+
+37
+00:02:52.760 --> 00:02:54.160
+então a indexação
+
+38
+00:02:54.160 --> 00:02:56.820
+mais leve
+
+39
+00:02:56.820 --> 00:02:57.620
+vai nos ajudar
+
+40
+00:02:57.620 --> 00:03:00.220
+quando a gente faz a exclusão aqui
+
+41
+00:03:00.220 --> 00:03:02.600
+dependendo de como foi o nosso relacionamento
+
+42
+00:03:02.600 --> 00:03:04.720
+ele vai ter que fazer a indexação
+
+43
+00:03:04.720 --> 00:03:07.360
+mudar muitas coisas nos shards.
+
+44
+00:03:09.320 --> 00:03:11.780
+Então, a ideia é que
+
+45
+00:03:11.780 --> 00:03:15.960
+como a gente está sincronizando essas informações, eu mantenha
+
+46
+00:03:15.960 --> 00:03:20.600
+os dados como eles estão
+
+47
+00:03:20.600 --> 00:03:22.420
+e somente desative
+
+48
+00:03:22.420 --> 00:03:26.100
+para não precisar carregar esses
+
+49
+00:03:26.100 --> 00:03:28.080
+dados. Porque a
+
+50
+00:03:28.080 --> 00:03:30.260
+exclusão, ela vai nos atrapalhar
+
+51
+00:03:30.260 --> 00:03:31.520
+em termos de relacionamento.
+
+52
+00:03:32.020 --> 00:03:33.160
+Isso vai fazer mais sentido
+
+53
+00:03:33.160 --> 00:03:35.920
+depois. A gente vai trabalhar com
+
+54
+00:03:35.920 --> 00:03:37.960
+uma duplicação
+
+55
+00:03:37.960 --> 00:03:39.840
+de dados e normalmente tem que
+
+56
+00:03:39.840 --> 00:03:41.840
+fazer isso com documentos. Isso vai nos dar mais
+
+57
+00:03:41.840 --> 00:03:44.000
+performance, inclusive, para poder fazer
+
+58
+00:03:44.000 --> 00:03:47.440
+buscas. Eu não queria adiantar, mas vamos pegar aqui um caso que a gente vai
+
+59
+00:03:47.440 --> 00:03:53.960
+ter aqui a relação, a gente vai trabalhar com a duplicação,
+
+60
+00:03:54.960 --> 00:03:56.800
+uma mini versão aqui da categoria.
+
+61
+00:03:57.480 --> 00:04:00.720
+Então, eu vou ter aqui a relação com filme, por exemplo.
+
+62
+00:04:01.820 --> 00:04:05.520
+E vamos supor que eu excluí esse cara aqui, eu vou ter que achar todos os
+
+63
+00:04:05.520 --> 00:04:12.480
+gêneros que estão relacionados com aquela categoria e fazer essa exclusão também
+
+64
+00:04:12.480 --> 00:04:20.900
+enfim é mais fácil uma vez que eu excluí, a gente vai colocar um campo aqui
+
+65
+00:04:20.900 --> 00:04:27.560
+deletedAt igual a uma data que foi excluída.
+
+66
+00:04:32.900 --> 00:04:36.460
+Caso ele não esteja excluído, o padrão vai ser NULL.
+
+67
+00:04:37.000 --> 00:04:40.800
+Tem outras formas também de implementar, uma forma mais simplista é se ele está excluído
+
+68
+00:04:40.800 --> 00:04:42.280
+ou não, é bem o valor TRUE ou FALSE.
+
+69
+00:04:42.360 --> 00:04:46.440
+O legal dessa forma é que eu consigo saber quando que ele foi excluído ou não, vem o valor true ou false. O legal dessa forma é que eu consigo saber quando ele foi excluído.
+
+70
+00:04:46.540 --> 00:04:50.120
+Então, a gente vai armazenar essa informação também na sincronização
+
+71
+00:04:50.120 --> 00:04:52.680
+e isso acaba até nos ajudando de forma geral.
+
+72
+00:04:53.780 --> 00:04:55.700
+E aí vem um outro ponto.
+
+73
+00:04:56.020 --> 00:04:57.560
+Em relação ao domínio de design.
+
+74
+00:04:57.560 --> 00:05:02.480
+E quando a gente está falando de exclusão lógica,
+
+75
+00:05:02.960 --> 00:05:04.960
+isso não tem nenhuma relação com o nosso domínio.
+
+76
+00:05:04.960 --> 00:05:06.180
+falando de exclusão lógica, isso não tem nenhuma relação com o nosso domínio.
+
+77
+00:05:12.460 --> 00:05:12.580
+A modelagem dos agregados ali não quer saber sobre essa questão de exclusão.
+
+78
+00:05:18.440 --> 00:05:23.740
+A gente está preocupado com as regras de negócio, com os dados, com as operações, com os eventos. E aí vem a dúvida de como que seria implementado aqui no agregado.
+
+79
+00:05:23.960 --> 00:05:25.620
+Inclusive eu já fiz aqui a implementação.
+
+80
+00:05:28.280 --> 00:05:32.120
+Nós vamos colocar aqui no construtor, vou receber no construtor o deleted
+
+81
+00:05:32.120 --> 00:05:36.000
+at que não é obrigatório, mas ele é uma data ou
+
+82
+00:05:36.000 --> 00:05:40.220
+ele é null. Então aqui no construtor, se eu não
+
+83
+00:05:40.220 --> 00:05:43.620
+tiver o deleted at, vai ser null por padrão.
+
+84
+00:05:44.020 --> 00:05:47.500
+E está aqui o campo, ou ele é date ou ele é null.
+
+85
+00:05:47.500 --> 00:05:55.620
+Não é uma informação do meu domínio, a gente tem que ter essa noção. Tem pessoas que podem até
+
+86
+00:05:55.620 --> 00:06:05.860
+separar isso aqui num objeto de valor ou algo assim para metadados. Tem pessoas que
+
+87
+00:06:05.860 --> 00:06:08.080
+já vi fazerem esse tipo de
+
+88
+00:06:08.080 --> 00:06:09.560
+situação, mas
+
+89
+00:06:09.560 --> 00:06:10.860
+isso aqui são
+
+90
+00:06:10.860 --> 00:06:13.860
+inconveniências que a gente acaba adicionando
+
+91
+00:06:13.860 --> 00:06:16.040
+no agregado porque a gente
+
+92
+00:06:16.040 --> 00:06:17.580
+tem que ter controle a partir
+
+93
+00:06:17.580 --> 00:06:20.160
+daqui. Eu não vou delegar
+
+94
+00:06:20.160 --> 00:06:22.400
+essa questão de aplicar
+
+95
+00:06:22.400 --> 00:06:24.000
+a exclusão
+
+96
+00:06:24.000 --> 00:06:24.840
+e
+
+97
+00:06:24.840 --> 00:06:28.440
+pegar da lixeira
+
+98
+00:06:28.440 --> 00:06:31.600
+e ativar novamente para o repositório.
+
+99
+00:06:31.800 --> 00:06:36.280
+Nós vamos ter dois métodos que vão lidar com essa regra.
+
+100
+00:06:36.760 --> 00:06:39.860
+Então, eu vou marcar como excluído,
+
+101
+00:06:39.960 --> 00:06:44.340
+eu não vou excluir porque eu não tenho ação de excluir aqui.
+
+102
+00:06:45.380 --> 00:06:47.500
+Quem faz essa exclusão é o repositório.
+
+103
+00:06:47.940 --> 00:06:50.180
+Ou eu marco ele como não excluído.
+
+104
+00:06:50.560 --> 00:06:54.840
+Eu poderia até colocar aqui um restore ou algo do tipo.
+
+105
+00:06:54.840 --> 00:06:57.480
+Mas eu prefiro colocar dessa forma aqui.
+
+106
+00:06:57.780 --> 00:06:59.200
+Não estou excluindo nada.
+
+107
+00:06:59.620 --> 00:07:03.520
+A gente só está alterando o estado aqui do agregado.
+
+108
+00:07:03.540 --> 00:07:03.620
+alterando o estado aqui do agregado.
+
+109
+00:07:03.620 --> 00:07:04.580
+E isso se retorna aqui.
+
+110
+00:07:04.580 --> 00:07:04.680
+E se retorna aqui.
+
+111
+00:07:08.880 --> 00:07:12.700
+Inclusive, eu até fiz aqui alguns testes nessa parte aqui do deletedAt.
+
+112
+00:07:13.760 --> 00:07:17.660
+Então, eu marco ele como incluído.
+
+113
+00:07:17.820 --> 00:07:20.420
+O deletedAt aqui não pode ser nulo,
+
+114
+00:07:20.940 --> 00:07:22.040
+não pode ter nenhum erro.
+
+115
+00:07:22.480 --> 00:07:23.640
+E eu desmarco ele.
+
+116
+00:07:23.760 --> 00:07:28.060
+Ele está marcado, eu inicio no construtor dessa forma aqui, porque eu posso recuperar lá do banco de dados.
+
+117
+00:07:29.080 --> 00:07:31.840
+Ele já está excluído, enfim. Fiz também a mudança
+
+118
+00:07:31.840 --> 00:07:35.560
+no test data builder. Na verdade,
+
+119
+00:07:35.560 --> 00:07:39.580
+aqui. Então, nós vamos ter um campo
+
+120
+00:07:39.580 --> 00:07:43.860
+deletedAt aqui, que vai ser nulo, e aí tem um método
+
+121
+00:07:43.860 --> 00:07:50.560
+para poder aplicar o deletedAt ou não aplicar.
+
+122
+00:07:50.700 --> 00:08:05.080
+Por padrão ele não vai aplicar. Então na hora que ele iniciar a fazer aqui o build, ele vai chamar a factory e vai aplicar ali o valor. Temos que acrescentar o campo também
+
+123
+00:08:05.080 --> 00:08:07.080
+e tem, obviamente, o teste.
+
+124
+00:08:07.220 --> 00:08:08.660
+Se isso aqui é tudo muito simples,
+
+125
+00:08:09.500 --> 00:08:11.860
+aí a gente vai avaliar aqui a propriedade,
+
+126
+00:08:12.260 --> 00:08:13.740
+fazer a chamada dela,
+
+127
+00:08:14.820 --> 00:08:17.360
+ver se quando eu chamo aqui esse deleted,
+
+128
+00:08:17.360 --> 00:08:21.160
+a gente trabalha ali com o fluent pattern,
+
+129
+00:08:21.520 --> 00:08:23.340
+algo que a gente já está fazendo
+
+130
+00:08:23.340 --> 00:08:26.300
+tem muito tempo.
+
+131
+00:08:29.200 --> 00:08:29.660
+Enfim.
+
+132
+00:08:31.540 --> 00:08:36.400
+Então, essa aqui seria a primeira parte
+
+133
+00:08:36.400 --> 00:08:39.440
+em relação a essa questão da exclusão lógica.
+
+134
+00:08:39.780 --> 00:08:44.100
+Na verdade, tem aqui o Category Output que eu já fiz a mudança.
+
+135
+00:08:44.840 --> 00:08:47.300
+Então, os meus casos de uso
+
+136
+00:08:47.300 --> 00:08:51.940
+que vão retornar os dados de categoria, agora eles vão retornar o
+
+137
+00:08:51.940 --> 00:08:55.820
+Deleted At. E aí, que é a questão. Eu preciso retornar isso
+
+138
+00:08:55.820 --> 00:08:59.740
+necessariamente para a minha API? Ou a minha API precisa retornar
+
+139
+00:08:59.740 --> 00:09:04.060
+a resposta HTTP com essa informação? Ah, é o designer da API.
+
+140
+00:09:04.200 --> 00:09:06.980
+Mas o caso de uso retorna essa informação aqui
+
+141
+00:09:06.980 --> 00:09:08.960
+que ela pode ser útil de alguma forma,
+
+142
+00:09:09.060 --> 00:09:10.360
+ela pode estar presente ali na API.
+
+143
+00:09:10.680 --> 00:09:12.640
+Mas isso aí é uma outra preocupação.
+
+144
+00:09:12.740 --> 00:09:14.980
+Mas a gente já pode fazer o retorno aqui
+
+145
+00:09:14.980 --> 00:09:19.280
+que fica mais interessante retornando todas as informações.
+
+146
+00:09:20.560 --> 00:09:22.980
+Vamos até fazer aqui uma...
+
+147
+00:09:23.660 --> 00:09:23.980
+Vou dar os testes,
+
+148
+00:09:24.920 --> 00:09:26.580
+só para eu ter certeza que eu vou fazer o
+
+149
+00:09:26.580 --> 00:09:33.940
+commit aqui pra vocês e não vai ter nenhum problema. Então aqui no
+
+150
+00:09:38.020 --> 00:09:46.120
+getCategory, o que ele deu de errado aqui? Que aqui não está excluído. Então aqui vai ser o deleted exatamente
+
+151
+00:09:46.120 --> 00:09:55.300
+o que o Copilot colocou aqui, a gente não tem mais nada. O retorno ali agora tem o deletedAt,
+
+152
+00:09:55.300 --> 00:10:08.780
+e aqui a listagem também, tem que acrescentar aqui o deleted igual a null. E também aqui o deleted igual a null.
+
+153
+00:10:10.380 --> 00:10:10.580
+Mas está dando erro.
+
+154
+00:10:13.100 --> 00:10:13.320
+Aqui no get tem algum lugar ainda que não foi?
+
+155
+00:10:13.680 --> 00:10:13.980
+Ah, aqui.
+
+156
+00:10:14.580 --> 00:10:15.060
+Tinha mais um.
+
+157
+00:10:17.880 --> 00:10:20.680
+É porque tem um teste de unidade, né?
+
+158
+00:10:21.640 --> 00:10:21.920
+Pronto, passou.
+
+159
+00:10:22.880 --> 00:10:23.880
+Tudo bonitinho aqui.
+
+160
+00:10:28.080 --> 00:10:34.700
+Então, nós já temos essa primeira parte implementada. Na próxima aula, a gente vai implementar o repositório, vou ponderar o que é necessário
+
+161
+00:10:34.700 --> 00:10:39.080
+e a gente vai montar o caso de uso para a gente poder implementar essa funcionalidade
+
+162
+00:10:39.640 --> 00:10:44.620
+e depois vai vir os ajustes que a gente vai fazer sobre essa exclusão lógica
+
+163
+00:10:44.620 --> 00:10:48.040
+que vai acabar afetando os nossos casos de uso como um todo.
+
+164
+00:10:48.380 --> 00:10:49.640
+Então, pessoal, vamos seguir nossa saga.
+
+165
+00:10:49.780 --> 00:10:51.180
+É isso aí e até a próxima.
+

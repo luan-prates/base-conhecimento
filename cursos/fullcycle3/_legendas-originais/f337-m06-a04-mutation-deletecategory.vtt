@@ -1,0 +1,342 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.500
+Olá! Seja muito bem-vindo a mais uma aula aqui do nosso curso e nessa aula nós
+
+2
+00:00:03.500 --> 00:00:06.780
+iremos desenvolver a nossa próxima mutação, que é a mutação dele de
+
+3
+00:00:06.780 --> 00:00:10.140
+categoria. Porém antes disso eu gostaria simplesmente fazer uns ajustes
+
+4
+00:00:10.140 --> 00:00:14.760
+relacionados à nossa aula anterior. Bom, na aula anterior nós criamos o índice de
+
+5
+00:00:14.760 --> 00:00:21.180
+categorias, ali no Kibana. Nós vamos criar aqui agora uma pasta, uma
+
+6
+00:00:21.180 --> 00:00:25.860
+solution folder, chamada env, onde nós vamos criar um arquivo JSON para colocar
+
+7
+00:00:25.860 --> 00:00:32.900
+esses mappings, tá? Então eu vou pegar aqui o mapping criado, deixa eu copiá-lo, vamos
+
+8
+00:00:32.900 --> 00:00:36.580
+adicionar agora um arquivo do tipo JSON aqui dentro dessa pasta que nós
+
+9
+00:00:36.580 --> 00:00:43.500
+acabamos de criar. Vamos aqui colocar JSON. Acho que nós não temos nenhuma
+
+10
+00:00:43.500 --> 00:00:48.700
+opção para JSON. Não, não temos. Então vamos copiar, vamos colocar na mão, né?
+
+11
+00:00:48.700 --> 00:00:55.620
+Vou colocar aqui categoria, índice, JSON.
+
+12
+00:00:56.380 --> 00:01:04.340
+Deixa eu colocar como text, um text file, beleza. Agora eu vou alterar o nome aqui, vou dar
+
+13
+00:01:04.340 --> 00:01:11.740
+rename, JSON, beleza. E vou colocar aqui o mappings, tá? Perfeito, nós já temos o mappings
+
+14
+00:01:11.740 --> 00:01:14.740
+aqui, eu vou subir no repositório para que você consiga acessar depois e não
+
+15
+00:01:14.740 --> 00:01:20.700
+precisa criar tudo na mão. Ótimo, eu acho que da aula anterior era
+
+16
+00:01:20.700 --> 00:01:25.780
+somente isso. Na verdade tem mais um ajuste que eu gostaria de fazer, que é o
+
+17
+00:01:25.780 --> 00:01:30.460
+seguinte, nós estamos aqui na nossa mutação retornando um category model
+
+18
+00:01:30.460 --> 00:01:34.980
+output. Então quando o nosso client ele vai navegar pelo nosso esquema, ele vai
+
+19
+00:01:34.980 --> 00:01:39.460
+ver o tipo save category input, que tá ok, tá de acordo com as convenções. Então se
+
+20
+00:01:39.460 --> 00:01:43.060
+você dar uma olhada lá na documentação do Hotchalk, lá de por exemplo, as
+
+21
+00:01:43.060 --> 00:01:47.820
+convenções dizem que para inputs de mutations, nós temos o mesmo nome da
+
+22
+00:01:47.820 --> 00:01:52.700
+mutação com o sufixo input. Então aqui o nosso input, por coincidência, deu muito
+
+23
+00:01:52.700 --> 00:01:57.180
+certo, né? É o input do use case, que expõe todas as propriedades, que não
+
+24
+00:01:57.180 --> 00:02:01.940
+tem nada de especial, então pode ser exposto para o client e termina também
+
+25
+00:02:01.940 --> 00:02:07.220
+com o input e o nome é save category, perfeito. Já para o output, o que eles
+
+26
+00:02:07.220 --> 00:02:13.820
+recomendam é ter o sufixo como payload, tá? E aqui como nós vamos ter várias
+
+27
+00:02:13.820 --> 00:02:18.820
+várias mutations, várias queries retornando o mesmo model, nós não vamos
+
+28
+00:02:18.820 --> 00:02:24.540
+ter um save category output, um delete category output, um search category
+
+29
+00:02:24.540 --> 00:02:29.380
+output, não. Eu acho melhor nós termos aqui, para o payload principal do
+
+30
+00:02:29.380 --> 00:02:34.180
+category, um único model, tá? Então nós vamos adicionar aqui um
+
+31
+00:02:34.180 --> 00:02:44.260
+category payload, que vai ser uma uma cópia quase do nosso
+
+32
+00:02:44.260 --> 00:02:51.660
+do nosso category model output. Então eu vou copiar aqui toda a definição, que é o ID, o nome, a
+
+33
+00:02:51.660 --> 00:02:57.020
+descrição, o exactive e o created at. E nós teremos também um método para nos
+
+34
+00:02:57.020 --> 00:03:01.820
+ajudar a criar esse payload a partir do category model output, que será um método
+
+35
+00:03:01.820 --> 00:03:05.940
+estático. Eu vou copiar também, porque é bem simples, nós não precisamos fazer aqui
+
+36
+00:03:05.940 --> 00:03:11.220
+manualmente. Beleza, nós já temos aqui o nosso payload e agora lá na nossa
+
+37
+00:03:11.220 --> 00:03:15.140
+mutação, ao invés de nós retornarmos esse output, nós vamos primeiro alterar a
+
+38
+00:03:15.140 --> 00:03:19.420
+assinatura para retornar um category payload, perfeito. E agora nós teremos
+
+39
+00:03:19.420 --> 00:03:26.900
+aqui categoria payload, ponto, será um categoria model output e beleza. Nós já
+
+40
+00:03:26.900 --> 00:03:30.460
+temos aqui os tipos de acordo com as convenções.
+
+41
+00:03:30.460 --> 00:03:37.020
+Vamos agora criar o nosso método público assíncrono task, que vai retornar um bool.
+
+42
+00:03:37.020 --> 00:03:42.500
+E ele vai retornar um bool, porque o use case de categoria, de deleção de
+
+43
+00:03:42.500 --> 00:03:46.980
+categoria, o delete category, ele não retorna a categoria excluída, tá? Ele não
+
+44
+00:03:46.980 --> 00:03:50.580
+retorna nenhuma informação. Porém o GraphQL exige que toda a
+
+45
+00:03:50.580 --> 00:03:54.020
+mutation retorne algum dado. Nós podemos retornar uma informação escalar, não
+
+46
+00:03:54.020 --> 00:03:58.420
+precisa ser um objeto. Então, nós vamos colocar um booleano aqui, se tudo der
+
+47
+00:03:58.420 --> 00:04:05.140
+certo, essa mutação vai retornar true. Vamos lá, delete category
+
+48
+00:04:05.140 --> 00:04:10.860
+async, onde nós esperamos receber o id da categoria, não é um objeto, não precisa ser
+
+49
+00:04:10.860 --> 00:04:15.900
+um input, pode ser diretamente o id, pode ser um tipo escalar e nós esperamos
+
+50
+00:04:15.900 --> 00:04:21.660
+receber o mediator também, claro, que é um service. Service, beleza, deixa eu
+
+51
+00:04:21.660 --> 00:04:29.020
+remover aqui esse uso indisnecessário, vou colocar mediator, mediator e o
+
+52
+00:04:29.020 --> 00:04:39.300
+cancellation token, cancellation token. Ótimo, nós vamos ter agora uma chamada
+
+53
+00:04:39.300 --> 00:04:47.300
+assíncrona ao mediator, através do método send, passando o new delete
+
+54
+00:04:47.300 --> 00:04:53.180
+category input, onde nós informamos o id enviado por parâmetro, o cancellation
+
+55
+00:04:53.180 --> 00:04:59.940
+token e é isso. E ao final, nós retornamos true. Não tem segredo, né? Bem simples. Nós
+
+56
+00:04:59.940 --> 00:05:06.660
+vamos rodar aqui a nossa aplicação de novo, através do docker. A aplicação já
+
+57
+00:05:06.660 --> 00:05:10.780
+compilou, vamos esperar que ela abra o navegador aqui pra nós, verificarmos o
+
+58
+00:05:10.780 --> 00:05:15.860
+banana cake pop. Ótimo, já abriu aqui pra mim, deixa eu ajustar a tela pra você
+
+59
+00:05:15.860 --> 00:05:21.900
+conseguir visualizar sem problemas. Ótimo, vamos até esquema definition e
+
+60
+00:05:21.900 --> 00:05:25.580
+aqui nós já temos dentro de categoria mutations, uma nova mutation delete
+
+61
+00:05:25.580 --> 00:05:30.780
+category, que espera um id do tipo UUID, que retorna um boolean, exatamente
+
+62
+00:05:30.780 --> 00:05:35.700
+aquilo que nós precisávamos, que nós queríamos. Vamos até operations e vamos
+
+63
+00:05:35.900 --> 00:05:41.420
+chamar esse cara, né? Nós vamos definir aqui uma outra mutação chamada delete
+
+64
+00:05:41.420 --> 00:05:43.620
+category.
+
+65
+00:05:44.460 --> 00:05:49.500
+Nós poderíamos colocar até essa mutação aqui dentro da mesma mutation, tá? Chamar
+
+66
+00:05:49.500 --> 00:05:53.180
+delete category dentro do mesmo request, mas não faz o menor sentido, né? Nós
+
+67
+00:05:53.180 --> 00:05:57.980
+criarmos e depois excluirmos. Então, vamos definir uma outra mutação, que é a delete
+
+68
+00:05:57.980 --> 00:06:04.500
+category, onde nós vamos passar exatamente o id do registro que nós
+
+69
+00:06:04.500 --> 00:06:07.220
+criamos, né? Da categoria que nós criamos anteriormente. Então, vamos
+
+70
+00:06:07.220 --> 00:06:12.380
+definir aqui id, beleza. E agora nós não precisamos especificar os campos, porque
+
+71
+00:06:12.380 --> 00:06:18.620
+nós estamos retornando um tipo escalar. Vamos dar um run e perfeito, o delete
+
+72
+00:06:18.620 --> 00:06:23.380
+category aqui retornou true. Vamos fazer o seguinte, vamos chamar de novo e agora
+
+73
+00:06:23.380 --> 00:06:28.820
+nós temos um erro, né? Nós temos um erro dizendo aqui na extensions message, que a
+
+74
+00:06:28.820 --> 00:06:33.380
+categoria com esse id não foi encontrada, o que significa que, bom, parece que está
+
+75
+00:06:33.380 --> 00:06:38.500
+funcionando, né? Conforme nós esperamos. Vamos criar novamente a categoria para
+
+76
+00:06:38.500 --> 00:06:43.660
+garantir, e eu vou até o Elasticsearch, deixa eu trazer aqui o Elasticsearch para
+
+77
+00:06:43.660 --> 00:06:48.780
+nós darmos uma olhada nele. Beleza, eu tenho ele aqui, vamos consultar essa
+
+78
+00:06:48.780 --> 00:06:52.580
+categoria criada, tá? Eu vou copiar o id, eu acho que na verdade é o id que eu tenho
+
+79
+00:06:52.580 --> 00:06:57.780
+aqui no Kibana. Vou copiar o id dessa categoria,
+
+80
+00:06:57.780 --> 00:07:03.220
+vou rodar, e beleza, nós temos aqui em source as informações que nós salvamos
+
+81
+00:07:03.220 --> 00:07:07.780
+da mesma forma como nós salvamos perfeitamente. Se eu rodar de novo aqui o
+
+82
+00:07:07.780 --> 00:07:13.380
+delete category e chamar de novo esse método, agora nós temos aqui que não foi
+
+83
+00:07:13.380 --> 00:07:18.500
+encontrado. Então, as nossas duas mutações estão funcionando perfeitamente. Na próxima aula
+
+84
+00:07:18.500 --> 00:07:23.620
+nós vamos trabalhar na pesquisa de categoria através da query do GraphQL.
+
+85
+00:07:23.620 --> 00:07:28.260
+Espero que você esteja animado, vejo você na nossa próxima aula.
+

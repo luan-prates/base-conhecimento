@@ -1,0 +1,366 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.000
+Salve das belezas, continuamos aqui no nosso CodeFix, nosso admin do catálogo.
+
+2
+00:00:05.000 --> 00:00:08.800
+Depois de a gente ter feito ali o tratamento de erros, ter brincado aí com um pouquinho
+
+3
+00:00:08.800 --> 00:00:14.760
+com o Revit MQ, eu queria esclarecer nessa aula o comportamento padrão que é feito
+
+4
+00:00:14.760 --> 00:00:19.680
+ali com a mensagem na lib que nós estamos utilizando.
+
+5
+00:00:19.680 --> 00:00:28.560
+E essa história de unnecked, neck, eck, enfim, tudo isso pode ser um pouco confuso e é importante
+
+6
+00:00:28.560 --> 00:00:34.680
+que a gente entenda o que cada coisa significa para saber, de fato, manusear as mensagens
+
+7
+00:00:34.680 --> 00:00:35.680
+corretamente.
+
+8
+00:00:35.680 --> 00:00:36.680
+Então, vamos lá.
+
+9
+00:00:36.680 --> 00:00:41.120
+Eu fiz até um comportamento absurdo aqui na minha aplicação, vou até parar, fazendo
+
+10
+00:00:41.120 --> 00:00:57.560
+o ctrl-c, a gente pode até colocar aqui uma colinha, vamos colocar assim, Revit MQ.markdown.
+
+11
+00:00:57.560 --> 00:01:09.200
+Então nós temos o ECK, o NECK, e o UNNECKED.
+
+12
+00:01:09.200 --> 00:01:17.160
+Então nesse sistema de filas que nós temos, toda vez que um consumidor recebe ali a mensagem,
+
+13
+00:01:17.160 --> 00:01:23.240
+ele vai lidar, vai fazer alguma coisa com ela e tudo mais, e aí ele tem que informar
+
+14
+00:01:23.240 --> 00:01:25.240
+um desses dois.
+
+15
+00:01:25.240 --> 00:01:30.840
+Porque, vamos colocar assim, não é obrigado, mas seria bom que ele fizesse isso.
+
+16
+00:01:30.840 --> 00:01:39.960
+O Acknowledgement, que é um conceito inclusive usado em rede, que é uma resposta que você
+
+17
+00:01:39.960 --> 00:01:45.440
+acaba dando lá para quem enviou, que está ok, você recebeu.
+
+18
+00:01:45.440 --> 00:01:51.560
+Então nesse caso do nosso consumidor, é ele avisando para o Revit MQ que está tudo
+
+19
+00:01:51.560 --> 00:01:59.200
+certo, ele recebeu, conseguiu processar a mensagem, então a mensagem é descartada.
+
+20
+00:01:59.200 --> 00:02:06.960
+O Revit MQ não fica armazenando ela, ele remove ela da fila.
+
+21
+00:02:06.960 --> 00:02:21.400
+Isso aqui é o normal, mas claro que nós vamos ter aqui o NOT Acknowledgement, que
+
+22
+00:02:21.400 --> 00:02:30.360
+aí nós temos dois comportamentos, mas quando eu estou falando aqui que eu não consegui
+
+23
+00:02:30.360 --> 00:02:35.880
+fazer o ECK, pode ser por vários motivos, mas eu estou falando lá para o Revit MQ
+
+24
+00:02:35.880 --> 00:02:36.880
+que não deu certo.
+
+25
+00:02:36.880 --> 00:02:42.320
+Isso que é importante, porque depois eu posso ter relatórios ali de quantas mensagens que
+
+26
+00:02:42.320 --> 00:02:50.200
+estão tendo NEC, quantas estão tendo ECK, e isso muda, vamos supor que para um determinado
+
+27
+00:02:50.200 --> 00:02:58.000
+contexto de projeto esteja tendo muitos NEC, isso pode ser muito ruim, então é muito
+
+28
+00:02:58.000 --> 00:03:02.840
+importante saber quando você faz um ou quando você faz outro, mas quando eu faço um NEC
+
+29
+00:03:02.840 --> 00:03:17.280
+eu tenho dois comportamentos, eu posso enfileirar a mensagem
+
+30
+00:03:17.280 --> 00:03:23.800
+ou descartá-la, tenho dois modos de NEC.
+
+31
+00:03:23.800 --> 00:03:29.840
+Então eu falo para o Revit MQ, olha, não deu certo, enfileira, então o Revit MQ pega
+
+32
+00:03:29.840 --> 00:03:35.520
+a sua mensagem, coloca ela na fila de novo, ela vai ficar, ela é reenfileirada para ser
+
+33
+00:03:35.520 --> 00:03:41.280
+consumida, dependendo do número de mensagens que você tem ali na fila, ela pode ser consumida
+
+34
+00:03:41.280 --> 00:03:49.800
+instante depois, mas eu posso fazer o comportamento do NEC habitual que é o descarte, então
+
+35
+00:03:49.800 --> 00:03:55.560
+fiz um NEC, o Revit MQ tá, beleza, vou remover essa mensagem da fila, nunca mais ela vai
+
+36
+00:03:55.560 --> 00:04:11.740
+estar lá, tá, e esse unnecked, que é o que está aqui no painel do Revit MQ, significa
+
+37
+00:04:11.740 --> 00:04:19.000
+que são mensagens que já estão lá sobre o domínio do consumidor, porque não é enviado
+
+38
+00:04:19.000 --> 00:04:23.880
+só uma mensagem de cada vez, inclusive tem a configuração do prefetch, eu posso enviar
+
+39
+00:04:23.880 --> 00:04:29.960
+20, 30, 100, 500, 1000 mensagens de uma vez lá para o consumidor, tem esse buffer de
+
+40
+00:04:29.960 --> 00:04:35.640
+mensagens lá, ele vai processando, então esse unnecked aqui significa, eu gosto de
+
+41
+00:04:35.640 --> 00:04:44.200
+chamar que é o limbo, as mensagens foram para lá, elas podem ser muito bem processadas
+
+42
+00:04:44.200 --> 00:04:50.520
+com o NEC ou com o NEC, mas enquanto elas estiverem presentes aqui, elas ficam ali no
+
+43
+00:04:50.520 --> 00:04:57.120
+estado que não aconteceu nada com elas, elas estão presas, mas aí pode acontecer
+
+44
+00:04:57.120 --> 00:05:03.760
+um comportamento com o consumidor, isso também é muito comum, que o consumidor vai processar
+
+45
+00:05:03.760 --> 00:05:10.160
+aconteceu ali alguma coisa que ele não fez em um dos dois, e tá continuando a processar
+
+46
+00:05:10.160 --> 00:05:16.200
+outras mensagens, então essas mensagens que a gente não fez nem o ECK nem o NEC, elas
+
+47
+00:05:16.200 --> 00:05:22.120
+ficam lá no limbo, não vai acontecer nada, não vai reconsumir elas novamente, aí nesse
+
+48
+00:05:22.120 --> 00:05:29.800
+caso, para poder sair do limbo, eu mato meu consumidor e inicio ele de novo, que aí elas
+
+49
+00:05:29.800 --> 00:05:35.360
+voltam para a ready, e aí elas vão ser consumidas novamente, por isso que a gente tem que sempre
+
+50
+00:05:35.360 --> 00:05:43.440
+tentar ao máximo fazer um ECK ou um NEC, para ter mais essa assertividade, mas muitas
+
+51
+00:05:43.440 --> 00:05:49.200
+vezes isso não é possível, nem é por culpa às vezes do consumidor ou do ReptiumEQ,
+
+52
+00:05:49.200 --> 00:05:58.040
+é porque nós estamos utilizando o ready, ready é muito falho, o ReptiumEQ pode mandar
+
+53
+00:05:58.040 --> 00:06:02.360
+essas mensagens para o consumidor, mas elas não chegaram lá, e aí elas são movidas
+
+54
+00:06:02.360 --> 00:06:14.040
+aqui para o unnecked, e aí enfim, tem que sempre ter um monitoramento disso para saber
+
+55
+00:06:14.040 --> 00:06:20.240
+mensagens que ainda não foram confirmadas, agora sobre o comportamento padrão aqui que
+
+56
+00:06:20.240 --> 00:06:26.080
+a gente tem, eu peguei o que tinha na última aula que nós estávamos circulando isso aqui
+
+57
+00:06:26.080 --> 00:06:36.080
+com o try catch, colocando um console erro para poder mostrar o erro, o comportamento
+
+58
+00:06:36.080 --> 00:06:42.080
+padrão da Lib é fazer um ECK, sem fazer nada aqui, você fez um processamento que
+
+59
+00:06:42.080 --> 00:06:47.040
+não resulte em uma exceção, ele vai lá e fala para o ReptiumEQ, opa está ok, então
+
+60
+00:06:47.040 --> 00:06:55.080
+a mensagem é removida da fila, mas quando acontece um erro igual esse aqui, eu acabei
+
+61
+00:06:55.080 --> 00:07:00.640
+colocando um console log lá no random message, só para a gente poder ter noção de onde
+
+62
+00:07:00.640 --> 00:07:07.840
+que isso está, se você quiser brincar aí na sua máquina também, que é nest-reptiumq-connect1.js,
+
+63
+00:07:07.840 --> 00:07:14.240
+esse método aqui que acaba recebendo ali a mensagem do channel consume, então eu fiz
+
+64
+00:07:14.240 --> 00:07:23.840
+um random message, o que vai acontecer agora se eu não tiver o try catch e eu tentar consumir
+
+65
+00:07:23.840 --> 00:07:30.840
+essa mensagem inválida, ele está aqui infinitamente, está vendo o meu scroll jogado lá para baixo,
+
+66
+00:07:30.840 --> 00:07:36.600
+ele está infinitamente tentando consumir essa mensagem, porque a Lib por padrão está fazendo
+
+67
+00:07:36.600 --> 00:07:44.080
+um NEC requeue, ou seja, ele nega e pede para o ReptiumEQ mandar a mensagem de volta para
+
+68
+00:07:44.080 --> 00:07:49.000
+a fila, e ela está sendo consumida rápido porque não tem mais nada, mas aí que eu
+
+69
+00:07:49.000 --> 00:07:54.920
+tenho que tomar o devido cuidado, porque quando eu olho para cá, esse comportamento
+
+70
+00:07:54.920 --> 00:08:03.560
+muito rápido né, ela está sendo feito o requeue, mas ela não sai aqui do unnecked,
+
+71
+00:08:03.560 --> 00:08:11.640
+porque toda hora ela nega, volta, nega, volta, então ela acaba ficando aqui nesse unnecked,
+
+72
+00:08:11.640 --> 00:08:21.640
+eu consegui resolver isso como? Vamos ver o comportamento aqui, se eu faço um stop,
+
+73
+00:08:21.640 --> 00:08:26.880
+estava sendo feito o unnecked, mas aqui no painel estava sendo, estava mostrando como
+
+74
+00:08:26.880 --> 00:08:31.200
+preso, então às vezes a informação que está aqui no painel não significa que a
+
+75
+00:08:31.200 --> 00:08:36.520
+mensagem ficou totalmente perdida lá, pode ser a sua aplicação dando NEC, NELO o tempo
+
+76
+00:08:36.520 --> 00:08:41.760
+inteiro e é mostrado dessa forma aqui, olha só, ela voltou para ready, se eu rodar de
+
+77
+00:08:41.760 --> 00:08:46.360
+novo aí ela vai ficar presa, porque eu não estou fazendo nada com ela, mas esse aqui
+
+78
+00:08:46.360 --> 00:08:53.880
+é o comportamento padrão né, o requeue, inclusive eu acho que tem, vou tirar essa
+
+79
+00:08:53.880 --> 00:09:07.120
+mensagem daqui, requeue, tem uma parte aqui, eu acho que é essa partezinha aqui, né,
+
+80
+00:09:07.120 --> 00:09:13.960
+aqui ó, esse é o que a gente está usando o decorator do subscribe, o comportamento
+
+81
+00:09:13.960 --> 00:09:20.040
+padrão é o requeue, essas aqui são configurações que a gente pode passar lá para o modo do
+
+82
+00:09:20.040 --> 00:09:30.560
+ReptMQ da Lib, você pode colocar essa configuração lá como um não requeue, tá, tem esse tipo
+
+83
+00:09:30.560 --> 00:09:36.160
+aqui que você acessa aí o N1 já com as informações, ele organiza ali na hora de
+
+84
+00:09:36.160 --> 00:09:41.640
+fazer o ECH, o NEC, NEC com requeue, sem requeue e tudo mais, você pode fazer lá um comportamento
+
+85
+00:09:41.640 --> 00:09:54.920
+para todos os consumidores, mas aqui também eu posso colocar o erro, tá, aqui ó, inclusive
+
+86
+00:09:54.920 --> 00:10:04.160
+tem um método aqui como que eu vou definir o erro e tem também o outro que eu consigo
+
+87
+00:10:04.160 --> 00:10:09.520
+fazer um tratamento mais específico, você pode dar uma olhada na documentação, tá,
+
+88
+00:10:09.520 --> 00:10:15.240
+mas a ideia que a gente tem que ter é sempre vamos capturar todas as exceções que tiverem
+
+89
+00:10:15.240 --> 00:10:19.960
+aqui e vamos fazer o possível para sempre ter esse ECH, o NEC e evitar que as nossas
+
+90
+00:10:19.960 --> 00:10:26.480
+mensagens caiam ali no Lib, então acho que essa aula fica bem esclarecedora para a gente
+
+91
+00:10:26.480 --> 00:10:31.320
+poder saber a diferença, então vamos evoluindo aqui na nossa saga, é isso aí e até a próxima.
+

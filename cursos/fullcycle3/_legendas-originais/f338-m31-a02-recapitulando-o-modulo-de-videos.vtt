@@ -1,0 +1,294 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.480
+Então vamos começar aqui o nosso teste de integração do use case, agora a gente vai
+
+2
+00:00:04.480 --> 00:00:07.840
+pegar todos os eventuais bugs que ainda existam, assim eu espero, espero que a gente não deixe
+
+3
+00:00:07.840 --> 00:00:10.040
+passar nenhum bugzinho aqui.
+
+4
+00:00:10.040 --> 00:00:13.120
+Então a primeira coisa que eu vou fazer aqui é abrir o nosso use case, eu vou começar
+
+5
+00:00:13.120 --> 00:00:17.320
+pelo nosso de cadastro, que é o mais complexo, e a partir do de cadastro depois a gente pode
+
+6
+00:00:17.320 --> 00:00:20.720
+pensar uma lógica também para reaproveitar esses mesmos testes, tanto no de update, porque
+
+7
+00:00:20.720 --> 00:00:24.000
+eles são bem semelhantes, mas enfim, então vamos lá.
+
+8
+00:00:24.000 --> 00:00:28.040
+Vamos aqui dentro de source, for, use case, temos aqui o nosso vídeo que ficou muito
+
+9
+00:00:28.040 --> 00:00:31.880
+bem dividido aqui, ou seja, a nossa estrutura está bem gritante, ou seja, é isso que o
+
+10
+00:00:31.880 --> 00:00:36.600
+Anko Bogd fala no livro de arquitetura limpa, a arquitetura tem que ser gritante, a gente
+
+11
+00:00:36.600 --> 00:00:39.680
+tem que olhar aqui e entender exatamente o que faz, e o nosso projeto está assim, está
+
+12
+00:00:39.680 --> 00:00:45.280
+muito bem organizado, muito bem definido, muito bom, vamos ver aqui o nosso use case
+
+13
+00:00:45.280 --> 00:00:50.760
+de create, temos aqui o nosso create, vou dar um ctrl b aqui para ficar melhor essa
+
+14
+00:00:50.760 --> 00:00:57.760
+leitura, legal, e nele o que a gente tem?
+
+15
+00:00:57.760 --> 00:01:01.920
+Ele estende esse nosso base video use case, aqui está dando um erro, por que?
+
+16
+00:01:01.920 --> 00:01:06.360
+É um erro à toa, não é um erro, mas é porque a gente é a nossa entity, ou seja,
+
+17
+00:01:06.360 --> 00:01:09.760
+lá na nossa camada de domínio, nós temos a nossa entity e temos a nossa entity video,
+
+18
+00:01:09.760 --> 00:01:14.200
+que estende entity, e aqui ele está simplesmente retornando entity, então é onde está dando
+
+19
+00:01:14.200 --> 00:01:21.360
+o problema, porque o builder nosso, que é quem constrói aqui a nossa entidade de vídeo,
+
+20
+00:01:21.360 --> 00:01:27.480
+este builder aqui, deixa eu abrir o nosso base, no final das contas, a gente está lidando
+
+21
+00:01:27.480 --> 00:01:34.200
+aqui com o builder aqui, lidando com a própria entity, então a gente está dando um problema,
+
+22
+00:01:34.200 --> 00:01:39.560
+como este builder aqui é do próprio vídeo, eu posso ter aqui a video, essa entity, isso
+
+23
+00:01:39.560 --> 00:01:44.160
+aqui já vai resolver para a gente, vai se completar, veja que já assumiu o erro, veja
+
+24
+00:01:44.160 --> 00:01:47.440
+que não era um erro, era simplesmente um warning aqui, que eu não conseguia completar
+
+25
+00:01:47.440 --> 00:01:53.360
+e falar, esse método não existe, mas a gente sabia que existia, feito isso, antes de fazer
+
+26
+00:01:53.360 --> 00:01:57.040
+o commit, eu só quero mostrar como está a nossa implementação, vamos só recapturar
+
+27
+00:01:57.040 --> 00:02:01.880
+aqui, vamos abrir aqui o nosso base video use case, veja que a gente tem um construtor
+
+28
+00:02:01.880 --> 00:02:04.560
+bem complexo, então o que a gente injeta no construtor?
+
+29
+00:02:04.560 --> 00:02:08.960
+O video repositor interface, o transaction, que a gente tem que validar todas as questões,
+
+30
+00:02:08.960 --> 00:02:14.760
+o file storage interface, o video event manager interface, e também a gente injeta outros
+
+31
+00:02:14.760 --> 00:02:18.720
+repositórios, porque a gente precisa desses valores, por exemplo, quando eu passo as categorias,
+
+32
+00:02:18.720 --> 00:02:23.760
+os IDs das categorias, para relacionar com este vídeo, esses IDs realmente existem
+
+33
+00:02:23.760 --> 00:02:24.760
+no banco?
+
+34
+00:02:24.760 --> 00:02:28.200
+A gente valida tudo isso, então tudo isso é muito bem validado aqui, veja que a gente
+
+35
+00:02:28.200 --> 00:02:34.720
+faz aqui um validate all IDs, então tudo isso está muito bem feito também, certo?
+
+36
+00:02:35.720 --> 00:02:41.280
+Vamos abrir aqui o nosso video de novo, nosso base, tem toda a questão de armazenamento
+
+37
+00:02:41.280 --> 00:02:45.200
+de arquivos, aqui onde ele dispara o evento, para quando cadastra a mídia do video, que
+
+38
+00:02:45.200 --> 00:02:50.600
+é o video do video, que no caso a gente considera a mídia do video, lembrando que video é
+
+39
+00:02:50.600 --> 00:02:56.840
+a nossa entidade, a mídia do video é o video, o video do video, por isso que as vezes eu
+
+40
+00:02:56.840 --> 00:03:02.160
+solto esse trocadilho, vou ter que fazer uma sessão de upload, aqui está muito bem organizadinho,
+
+41
+00:03:02.160 --> 00:03:06.480
+porque a gente jogou para este nosso base, justamente para poder aproveitar, quando aproveitar
+
+42
+00:03:06.480 --> 00:03:09.800
+tanto, essa mesma lógica funciona tanto para cadastro quanto edição, então a gente jogou
+
+43
+00:03:09.800 --> 00:03:14.360
+para cá e ficou mais fácil de controlar tudo, e aqui também a gente procurou trabalhar
+
+44
+00:03:14.360 --> 00:03:18.360
+com o princípio do SOLID, ou seja, deixando os métodos com responsabilidade bem simples,
+
+45
+00:03:18.360 --> 00:03:24.080
+por exemplo, nosso validate all IDs, aí ele subdivide as validações em outro método,
+
+46
+00:03:24.080 --> 00:03:27.560
+e assim por diante, para não ficar aquele método ingressão cheio de conteúdo, faz
+
+47
+00:03:27.560 --> 00:03:33.080
+várias coisas, ou seja, é uma programação bem procedural, a gente trabalhou aqui, uma
+
+48
+00:03:33.080 --> 00:03:38.960
+prática bem interessante, bem legal, beleza, a gente entendeu a dinâmica, a gente recuperou
+
+49
+00:03:38.960 --> 00:03:45.240
+agora como está funcionando aqui, e já para deixar encaminhado, o que eu vou fazer? Eu
+
+50
+00:03:45.240 --> 00:03:48.920
+vou criar então a nossa class de teste, para testar, primeiramente, esse nosso create,
+
+51
+00:03:48.920 --> 00:03:53.120
+por enquanto eu não vou pensar em aproveitamento, primeiramente eu vou testar, depois eu vou
+
+52
+00:03:53.120 --> 00:03:56.200
+trabalhar com todas as possibilidades, que é um ponto bem importante, algo que eu estou
+
+53
+00:03:56.200 --> 00:03:59.280
+batendo na tecla aqui, quando eu falo todas as possibilidades, às vezes eu vou mandar
+
+54
+00:03:59.280 --> 00:04:02.760
+vídeo, às vezes eu vou mandar o trailer, às vezes eu vou mandar o banner, às vezes
+
+55
+00:04:02.760 --> 00:04:05.080
+eu vou mandar o thumbnail, às vezes eu vou mandar todos, às vezes eu vou mandar nenhum,
+
+56
+00:04:05.080 --> 00:04:08.640
+o que vai acontecer? Então a gente tem que testar essas possibilidades, eu não preciso
+
+57
+00:04:08.640 --> 00:04:12.800
+testar nível de banco de dados, para saber se esse valor foi inserido ou não, persistido
+
+58
+00:04:12.800 --> 00:04:16.320
+ou não, porque a gente já tem um teste de integração lá no nosso repositório que
+
+59
+00:04:16.320 --> 00:04:20.720
+garante isso, então se eu mandar mídia de vídeo para lá, ele vai persistir, porque
+
+60
+00:04:20.720 --> 00:04:24.480
+a gente tem um teste que garante isso, então eu estou tranquilo, eu só vou verificar se
+
+61
+00:04:24.560 --> 00:04:28.960
+ele está mandando certinho, se está me devolvendo, o que está acontecendo, ou seja, eu vou validar
+
+62
+00:04:28.960 --> 00:04:34.960
+o processo do use case, que é primeiramente o nosso use case de create, então vamos criar
+
+63
+00:04:34.960 --> 00:04:44.960
+aqui o nosso teste, PHP, você pode ver que cria um novo terminal, make, vou dar um ctrl
+
+64
+00:04:45.440 --> 00:04:53.440
+make só para fechar aqui, make 2.7, nossos testes aqui estão ficando dentro de core,
+
+65
+00:04:53.440 --> 00:04:57.440
+é isso mesmo, só para não fazer besteira, nossos testes de integração, estão ficando
+
+66
+00:04:57.440 --> 00:05:07.440
+aí de testes, feature, core, isso mesmo, use case, aqui nós vamos ter o nosso de vídeo,
+
+67
+00:05:07.440 --> 00:05:13.440
+e aqui nós vamos ter o nosso create, eu vou deixar o mesmo nome do nosso use case aqui,
+
+68
+00:05:13.920 --> 00:05:17.920
+com o sufixo teste.
+
+69
+00:05:25.920 --> 00:05:34.920
+Nosso teste foi criado com sucesso, aqui o nosso teste de vídeo, beleza, e a partir
+
+70
+00:05:34.920 --> 00:05:39.240
+da próxima aula então, a gente começa a trabalhar nesse testezinho aqui, ele vai ser
+
+71
+00:05:39.240 --> 00:05:43.240
+o ponto inicial, depois a gente pensa em questão de aproveitamento dessas possibilidades,
+
+72
+00:05:43.240 --> 00:05:46.240
+mas é esse cara aqui que é importante para a gente, então é isso aí, e bora para a
+
+73
+00:05:46.240 --> 00:05:47.240
+nossa próxima aula.
+

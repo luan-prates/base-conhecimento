@@ -1,0 +1,33 @@
+---
+tipo: aula
+curso: "Full Cycle 3.0"
+disciplina: "Microsserviço: API do Catálogo com .Net ( Back-end )"
+modulo: "Gateway de Membros de Elenco"
+aula: 3
+titulo: "Testes de Integração do SaveCastMember"
+duracao: "05:49"
+status: transcrita
+conteudo_id: 12699
+video_id: "a625470b-c9ff-4ca8-ac7e-abd56c44ed4b"
+temas: []
+---
+
+# Testes de Integração do SaveCastMember
+
+[Full Cycle 3.0](../../00-full-cycle-3.md) › [Microsserviço: API do Catálogo com .Net ( Back-end )](../f337-microsservico-api-do-catalogo-com-net-back.md) › [Gateway de Membros de Elenco](f337-m15-gateway-de-membros-de-elenco.md)
+
+← [Fixture base para testes integrados de CastMember](../m15-gateway-de-membros-de-elenco/f337-m15-a02-fixture-base-para-testes-integrados-de-castmember.md) · [Implementação do SaveCastMember](../m15-gateway-de-membros-de-elenco/f337-m15-a04-implementacao-do-savecastmember.md) →
+
+## Transcrição
+
+**[00:00]** Olá, seja muito bem-vindo a mais uma aula aqui do nosso curso, e na aula de hoje nós iremos criar os testes de integração para o SafeCastMember. Então, nós iremos criar um novo diretório aqui dentro de CastMember, que será o diretório SafeCastMember, beleza. Nós teremos aqui dentro duas classes, primeiramente teremos SafeCastMemberTest, que será a classe de testes, né, e nós teremos também a classe de Feature, a Feature específica para essa classe de testes. Nós sabemos já que essa Feature precisa estender de CastMemberTestFeature, beleza, e aqui dentro, ao invés de nós criarmos essa classe de testes do zero, nós podemos utilizar o SafeCastMemberTest, porque os cenários que nós temos aqui são muito parecidos, tá. Então, nós vamos substituir toda a implementação aqui do SafeCastMemberTest, e vamos substituir todas as ocorrências de categoria por CastMember, beleza, substituição feita, aqui nós precisamos importar alguns usings, beleza, nós precisamos de criar alguns métodos aqui dentro da nossa Feature, então vamos criar primeiramente o nosso GetValidInput, onde nós precisamos se tornar um Cast, ou melhor dizendo, um SafeCastMemberInput, e aqui nós podemos simplesmente instanciar essa classe, né, esse SafeCastMemberInput, nós precisamos de um ID, então, NewGuide, beleza, nós precisamos de um nome, então vamos utilizar aqui o nosso DataGenerator, definido na nossa classe base, onde nós vamos pegar um nome válido, nós vamos precisar também de um tipo, então deixa eu verificar aqui se nós temos esse, temos, temos aqui o GetRandomCastMemberType,
+
+**[01:40]** que é aquilo que nós precisamos, e nós vamos precisar também de uma data de criação, então nós podemos utilizar um DateTime.now, vamos verificar aqui por que que nós temos assim, é porque nós não precisamos desse IRequest, basta nós instanciarmos esse SafeCastMemberInput, beleza, nós vamos voltar aqui agora para a nossa classe, nós não temos aquela SafeCastMemberModel ainda criada, aqui nós podemos ajustar, porque nós não temos essa Description e esse IsActive, porém nós temos uma nova propriedade, que é a propriedade Type, então vamos aqui corrigir, vamos fazer a mesma coisa agora aqui embaixo, onde nós estamos comparando Output, então vamos só revisar aqui o nosso teste, esse daqui é um cenário quando o Input é válido, então é um cenário de sucesso, onde nós precisamos persistir um documento do tipo CastMember, nós obtemos uma instância do Mediator, obtemos aqui uma instância do nosso Elastic Client, criamos esse Input válido, porém randômico, enviamos esse Input para o Mediator, recebemos o Output então nós verificamos, bom, esse documento, esse Input que eu enviei, ele foi persistido lá no Elasticsearch, então nós utilizamos o Elastic Client para fazer uma busca no índice de CastMember, utilizando o ID que nós enviamos no Input, tá, é claro que esse documento deve ter sido encontrado, então por isso que nós verificamos que o persisted.found, ele deve ser igual a true, em seguida nós verificamos se as propriedades, se os campos desse documento correspondem ao que nós passamos no nosso Input, então nós verificamos aqui que o documento é diferente de nulo, o ID é igual ao ID enviado no Input e assim por
+
+**[03:24]** diante, e claro nós verificamos também se o Output que o nosso UseCase nos retornou, corresponde às propriedades que nós enviamos, beleza, então cenário de sucesso, tudo ok, a única coisa que falta é nós criarmos a nossa clássica CastMemberModel, tá, em seguida nós temos o nosso cenário inválido, um cenário de erro, nós fazemos o seguinte, nós precisamos de criar aqui esse método getValidInput, tá, então vamos considerar que nós já tenhamos criado esse método, nós vamos criar daqui a pouco, nós criamos aqui uma variável expectedMessage, porque a nossa mensagem é name should not be empty or null, porque esse Input inválido que nós vamos criar, ele não vai ter o nome, e nós sabemos que o nome é obrigatório, então nós criamos uma action aqui, uma função que invoca o mediator passando esse Input, então nós verificamos que quando essa action ela for chamada, ela for invocada, é preciso que esteja tornado um EntityValidationException com a mensagem expectedMessage, e é preciso também que não haja nenhum documento salvo no índice CastMemberModel com esse ID que nós enviamos, beleza, então vamos lá, vamos aqui implementar este método getInvalidInput, onde nós precisamos se tornar um SaveCastMemberInput, então nós podemos copiar aqui toda essa definição de acordo com o que nós fizemos para o Input válido, a única coisa diferente é que aqui nós teremos um NULL, vamos passar NULL aqui no nome, tá, vamos colocar um ponto de exclamação, dizendo que é intencional esse NULL, beleza, e agora sim nós já temos a maior parte do que nós precisamos, claro, novamente precisamos importar o CastMemberModel, e não podemos nos esquecer, claro, de ajustar a
+
+**[05:08]** nossa Feature, né, porque a nossa Feature, ela possui as implementações dos métodos, porém ela não possui a CollectionDefinition, então vamos pegar aqui como base essa CollectionDefinition de Category, e agora vamos colar aqui dentro, e vamos substituir por SaveCastMember-Feature, beleza, e agora sim já temos a nossa CollectionDefinition, e dentro já temos também, estamos dizendo a qual Collection essa classe de testes pertence, então tudo está certo, tá, na próxima aula então nós já podemos começar a criar a implementação do nosso repositório, eu espero que você esteja gostando, nós nos vemos na nossa próxima aula.
+
+---
+
+← [Fixture base para testes integrados de CastMember](../m15-gateway-de-membros-de-elenco/f337-m15-a02-fixture-base-para-testes-integrados-de-castmember.md) · [Implementação do SaveCastMember](../m15-gateway-de-membros-de-elenco/f337-m15-a04-implementacao-do-savecastmember.md) →

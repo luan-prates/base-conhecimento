@@ -1,0 +1,594 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.400
+Agora que a gente já viu que a gente consegue decodificar um token, só falta a gente colocar
+
+2
+00:00:04.400 --> 00:00:10.120
+isso dentro de alguma espécie de serviço para servir isso na nossa aplicação principal.
+
+3
+00:00:10.120 --> 00:00:13.960
+Então nesse caso eu vou colocar aqui, não tem uma regra específica, eu vou colocar
+
+4
+00:00:13.960 --> 00:00:17.640
+isso dentro de shared, porque eu acredito que é algo que realmente é compartilhado
+
+5
+00:00:17.640 --> 00:00:22.520
+entre diferentes domínios, todos os domínios vão precisar ter alguma forma de autenticação,
+
+6
+00:00:22.520 --> 00:00:26.480
+e eu vou colocar aqui em infraestrutura, eu vou considerar a autenticação uma parte
+
+7
+00:00:26.480 --> 00:00:28.480
+da nossa infraestrutura.
+
+8
+00:00:28.480 --> 00:00:32.360
+Então aqui eu até criei já a pasta auth, tá com o spycache só de antes, deixa eu
+
+9
+00:00:32.360 --> 00:00:35.360
+deletar eles aqui, beleza?
+
+10
+00:00:35.360 --> 00:00:39.120
+Então primeiro eu quero criar uma interface aqui de autenticação, então eu vou chamar
+
+11
+00:00:39.120 --> 00:00:42.080
+só de auth interface, beleza?
+
+12
+00:00:42.080 --> 00:00:47.920
+E aí vai ser uma classe abstrata, muito simples, auth service, importa de abc, indicando que
+
+13
+00:00:47.920 --> 00:00:52.100
+é uma classe abstrata, e vai ter dois métodos abstratos, tá bom?
+
+14
+00:00:52.100 --> 00:01:02.700
+Eu vou ter um isAuthenticated, que self e retorna verdadeiro ou falso, dizendo se aquele
+
+15
+00:01:02.700 --> 00:01:06.340
+token está autenticado ou não, no fim das contas se é um token válido, ou seja, um
+
+16
+00:01:06.340 --> 00:01:12.260
+token autêntico, e um outro método que a gente vai precisar também, que é o hasRow,
+
+17
+00:01:12.260 --> 00:01:18.400
+e aí ele diferente do outro vai receber aqui uma string, só indicando o row que esse cara
+
+18
+00:01:18.400 --> 00:01:21.780
+tem ou não, e também retorna um booleano, beleza?
+
+19
+00:01:21.780 --> 00:01:25.660
+Então basicamente, claro que você pode ter autenticações e permissões muito mais
+
+20
+00:01:25.660 --> 00:01:29.860
+elaboradas, mas aqui a gente simplesmente quer verificar se um token é válido, que
+
+21
+00:01:29.860 --> 00:01:35.020
+é o que eu vou considerar que ele está autenticado, porque não expirou ainda, e se esse token
+
+22
+00:01:35.020 --> 00:01:40.620
+possui alguma certa função, que no nosso caso vai ser o row de admin, tranquilo?
+
+23
+00:01:40.620 --> 00:01:45.020
+Então com isso a gente já tem aqui a nossa interface e a gente pode implementar um auth
+
+24
+00:01:45.620 --> 00:01:53.420
+service, na verdade um JWT-AuthService, que ele vai herdar de AuthInterface, opa, classe,
+
+25
+00:01:53.420 --> 00:02:02.420
+JWT-AuthService, herda de AuthInterface, e aí como ele herda, o que eu não estou encontrando,
+
+26
+00:02:02.420 --> 00:02:07.100
+deixa eu ver aqui como eu botei o nome dele, ah, AuthService né, então deixa eu trocar
+
+27
+00:02:07.100 --> 00:02:14.540
+aqui para AuthInterface, ou AuthServiceInterface né, faz mais sentido, talvez, né, interface
+
+28
+00:02:14.540 --> 00:02:21.740
+do meu serviço, vamos trocar aqui, AuthServiceInterface, ficar falando Auth toda hora vai ser difícil,
+
+29
+00:02:21.740 --> 00:02:28.260
+é mais fácil falar Auth, enfim, estou aqui com o nosso AuthServiceInterface, aqui AuthServiceInterface,
+
+30
+00:02:28.260 --> 00:02:36.220
+né, nossa interface de autenticação, desculpa, a interface do nosso serviço de autenticação,
+
+31
+00:02:36.220 --> 00:02:40.300
+agora sim, consigo importar, beleza, e aí o que eu quero fazer?
+
+32
+00:02:40.300 --> 00:02:43.580
+Esse cara aqui, eu vou fazer, vai funcionar da seguinte maneira, quando eu instanciar
+
+33
+00:02:43.580 --> 00:02:49.340
+esse serviço, eu já quero passar para ele um token, tá bom, esse serviço ele sabe
+
+34
+00:02:49.340 --> 00:02:53.740
+buscar a chave pública da nossa variável de embed, que vai estar registrada, e ele
+
+35
+00:02:53.740 --> 00:02:58.700
+sabe fazer a decodificação desse token conforme, de acordo com a lógica dele, eu vou digitando
+
+36
+00:02:58.700 --> 00:03:02.340
+aqui, vocês vão ver que é muito simples, né, vamos fazer um pair programming aqui
+
+37
+00:03:02.340 --> 00:03:07.460
+rapidinho, então o nosso construtor, eu quero passar para ele um token, tá bom, e aí que
+
+38
+00:03:07.460 --> 00:03:12.100
+eu vou botar aqui uma string vazia por default, caso esse token não seja passado, você vai
+
+39
+00:03:12.100 --> 00:03:17.140
+ver que ele vai dar um erro em algum lugar, e aí aqui eu quero salvar nele a minha public
+
+40
+00:03:17.140 --> 00:03:23.940
+key, e da onde que vai vir a public key, eu poderia colocar aqui lá o begin, tudo de
+
+41
+00:03:23.940 --> 00:03:28.980
+uma vez, mas eu quero fazer algo mais interessante, eu quero que seja fácil da gente configurar
+
+42
+00:03:28.980 --> 00:03:33.140
+isso com public keys diferentes, e uma das maneiras de fazer isso é utilizando uma variável
+
+43
+00:03:33.140 --> 00:03:37.620
+de ambiente, principalmente para coisas relativamente sensíveis como uma chave pública, querendo
+
+44
+00:03:37.620 --> 00:03:40.780
+ou não, ainda assim, ela tem um nível de sensibilidade, claro que não é como uma
+
+45
+00:03:40.780 --> 00:03:46.140
+senha, mas ainda assim, faz sentido ela ficar num ponto env, tá bom, então a gente vai
+
+46
+00:03:46.140 --> 00:03:47.140
+fazer o que?
+
+47
+00:03:47.140 --> 00:03:51.380
+Vai utilizar a função do próprio Python, que é o os.getenv, e aqui você pode colocar
+
+48
+00:03:51.380 --> 00:03:59.020
+o nome que você quiser, eu vou colocar auth public key, deixa eu, opa, fechar aqui, e
+
+49
+00:03:59.020 --> 00:04:04.140
+aí você tem que portar isso do próprio, a biblioteca do Python, normal, tudo bem,
+
+50
+00:04:04.140 --> 00:04:09.900
+e aqui ele vai receber o token, tá bom, que vai ser o token que veio, só que normalmente
+
+51
+00:04:09.900 --> 00:04:15.060
+esse token, ele vem da seguinte maneira, quando vem na requisição, vem algo assim,
+
+52
+00:04:15.060 --> 00:04:21.660
+autorization, dois pontos, better, e aí sim vem o seu token, aqui o valor dele, beleza,
+
+53
+00:04:21.660 --> 00:04:25.820
+eu quero tirar, então isso aqui na verdade, geralmente é a chave que é passada, e a
+
+54
+00:04:25.820 --> 00:04:30.780
+gente recebe isso aqui, tá bom, então eu vou só dar um split para tirar esse better
+
+55
+00:04:30.780 --> 00:04:34.740
+da frente, porque eu não quero passar esse better na frente, se quisesse você poderia
+
+56
+00:04:34.740 --> 00:04:38.580
+adicionar uma validação para verificar se ele realmente é um better antes e tudo mais,
+
+57
+00:04:38.580 --> 00:04:42.540
+mas eu não quero me preocupar com isso, então o que eu vou fazer, eu vou só trocar
+
+58
+00:04:42.540 --> 00:04:50.140
+o better, tá bom, better, e vou trocá-lo por, opa, um espaço vazio também, por string
+
+59
+00:04:50.140 --> 00:04:56.020
+vazia e uma vez só, tá bem, então basicamente esse replace, ele pega uma string, ele procura
+
+60
+00:04:56.020 --> 00:05:01.260
+esse padrão na string, e troca pelo que você colocar aqui, e esse número só diz quantas
+
+61
+00:05:01.260 --> 00:05:06.420
+vezes é para isso acontecer, é só porque, se por alguma coincidência muito maluca no
+
+62
+00:05:06.420 --> 00:05:10.780
+seu token aleatório aqui aparecer algo como better, ele iria acabar trocando, tá bom,
+
+63
+00:05:10.780 --> 00:05:13.860
+então por isso que a gente coloca esse 1 aqui para garantir que só vai fazer isso
+
+64
+00:05:13.860 --> 00:05:17.700
+uma única vez, então eu estou limpando esse better daqui, o autorização já convém
+
+65
+00:05:17.700 --> 00:05:20.860
+na requisição na verdade, então ele não chega para a gente, só chega para a gente
+
+66
+00:05:20.860 --> 00:05:27.300
+esse better token, e aí a gente fica só com o valor do nosso token aqui, tranquilo,
+
+67
+00:05:27.300 --> 00:05:30.780
+então beleza, então com isso eu peguei o valor do meu token, e aí eu vou fazer uma
+
+68
+00:05:30.780 --> 00:05:35.460
+funçãozinha muito simples, chamada decode token, tá bom, e ela não está sendo exposta
+
+69
+00:05:35.460 --> 00:05:39.500
+para quem está de fora, porque para quem está de fora esse serviço, ele está justamente
+
+70
+00:05:39.500 --> 00:05:44.660
+encapsulando e abstraindo a lógica de fazer a decodificação do token, porque ele é
+
+71
+00:05:44.660 --> 00:05:48.900
+um JWTelf Service, eu poderia ter um outro tipo de serviço, mas o que importa é que
+
+72
+00:05:48.900 --> 00:05:55.060
+para quem olha de fora, é que existe o método isAuthenticated, tá bom, que retorna um booleano,
+
+73
+00:05:55.060 --> 00:05:59.620
+e o método hasRole, tá bom, que dado um role também retorna um booleano, o que importa
+
+74
+00:05:59.620 --> 00:06:03.820
+para quem está de fora é isso, a decodificação é um detalhe de implementação desse nosso
+
+75
+00:06:03.820 --> 00:06:09.900
+serviço, tá bom, então a gente tem aqui um decode, que vai retornar um dicionário,
+
+76
+00:06:09.900 --> 00:06:12.260
+tá bom, e como que acontece essa decodificação?
+
+77
+00:06:12.260 --> 00:06:18.620
+A gente já viu lá no nosso Key Cloak, né, eu vou copiar isso daqui, esse decode que
+
+78
+00:06:18.620 --> 00:06:24.540
+a gente fez, vamos jogar aqui dentro, vocês vão perceber, né, obviamente o nosso JWT,
+
+79
+00:06:24.540 --> 00:06:29.820
+ele depende da biblioteca JWT, né, o JWT-Auth Service depende dela, tranquilo, e ele faz
+
+80
+00:06:29.820 --> 00:06:38.060
+um decode do self.token e self.publicKey, olha que legal, e aqui a gente tem que colocar
+
+81
+00:06:38.060 --> 00:06:42.460
+o nosso algoritmo e nossa audiência também, beleza, então já temos aqui a função
+
+82
+00:06:42.460 --> 00:06:47.020
+de decode, e agora, o que que, na verdade, algumas coisas podem acontecer aqui, né,
+
+83
+00:06:47.020 --> 00:06:50.980
+esse decode, como a gente viu lá, ele pode ter dado um AudienceError, por exemplo, ele
+
+84
+00:06:50.980 --> 00:06:56.940
+pode ter algum erro qualquer ali do nosso pai JWT, então a gente pode fazer um tryExcept
+
+85
+00:06:56.940 --> 00:07:01.900
+nele, só para evitar que a nossa aplicação quebre ao tentar fazer a autenticação, e
+
+86
+00:07:01.900 --> 00:07:08.220
+eu vou dar aqui um JWT pai JWT-Error, tá bom, e eu só vou retornar um dicionário
+
+87
+00:07:08.220 --> 00:07:12.220
+vazio, então basicamente, se eu não conseguir decodificar, eu vou retornar um dicionário
+
+88
+00:07:12.220 --> 00:07:16.460
+vazio aqui, tá bom, para quem estiver utilizando esse cara, e é claro que aqui você poderia,
+
+89
+00:07:16.460 --> 00:07:21.740
+por exemplo, logError, tá bom, logError, aí diz qual foi a mensagem de erro, diz onde
+
+90
+00:07:21.740 --> 00:07:26.340
+que aconteceu, porque que não pôde decodificar e tudo mais, mas por enquanto eu vou deixar
+
+91
+00:07:26.340 --> 00:07:32.540
+só aqui esse return, e aí no EaseAuthenticated, é muito, muito simples, eu vou simplesmente
+
+92
+00:07:32.540 --> 00:07:37.740
+fazer o seguinte, eu vou chamar o meu self.decode token, sem passar nada, né, porque ele já
+
+93
+00:07:37.740 --> 00:07:43.220
+recebe o token quando esse serviço é instanciado, e esse cara retorna um dicionário, certo?
+
+94
+00:07:43.220 --> 00:07:47.420
+Se der tudo certo, ele vai retornar um dicionário com algum valor, inclusive aqui, faltou um
+
+95
+00:07:47.420 --> 00:07:53.460
+return, né, return JWT.decode, se ele vai retornar um dicionário com valor, se isso
+
+96
+00:07:53.460 --> 00:07:57.820
+aqui der certo, se isso der errado, vai ser um dicionário vazio, significa que eu digo
+
+97
+00:07:57.820 --> 00:08:01.460
+que tá autenticado, é só eu transformar isso aqui no booleano, né, porque se for
+
+98
+00:08:01.460 --> 00:08:07.340
+um dicionário vazio, vai dar false, então aqui ó, vai dar false, e se for um dicionário
+
+99
+00:08:07.340 --> 00:08:13.420
+com qualquer coisa, isso aqui vai retornar true, então só isso é o meu método de EaseAuthenticated,
+
+100
+00:08:13.420 --> 00:08:17.260
+o método de row é um pouquinho diferente, tá bom, porque eu vou precisar do meu decoded
+
+101
+00:08:17.260 --> 00:08:26.380
+token, né, o token aqui decodificado, self.decode token, tranquilo, então até aqui é tudo
+
+102
+00:08:26.380 --> 00:08:32.460
+igual, e agora lembra que o nosso token, vamos olhar lá no nosso JWT.io, ele é esse objeto
+
+103
+00:08:32.460 --> 00:08:36.140
+aqui, tá, o payload, tá bom, então quando a gente decodifica, o que importa pra gente
+
+104
+00:08:36.140 --> 00:08:41.420
+é esse payload, inclusive a gente tinha visto, acho que eu fechei sem querer, infelizmente,
+
+105
+00:08:41.420 --> 00:08:48.500
+mas a gente tem esse payload, e você vai ver que ele tem aqui ó, realm access rows,
+
+106
+00:08:48.500 --> 00:08:52.540
+tá bom, então é isso que a gente precisa olhar, a gente precisa olhar se ele tem um,
+
+107
+00:08:52.540 --> 00:08:57.460
+não sei o que eu fiz aqui, um realm access, beleza, e se dentro desse realm access nós
+
+108
+00:08:57.460 --> 00:09:02.620
+temos rows, então a gente pode pegar os rows dentro do realm access da seguinte maneira,
+
+109
+00:09:02.620 --> 00:09:11.260
+vamos lá, realm access vai ser o que, decoded token ponto get, e aí realm access, tá bom,
+
+110
+00:09:11.260 --> 00:09:15.820
+e aí isso aqui retorna aquele objeto que tem algo, inclusive o que, tem um atributo
+
+111
+00:09:15.820 --> 00:09:22.500
+aqui só no caso, o rows, beleza, então um objeto assim ó, rows, dois pontos, aqui,
+
+112
+00:09:22.500 --> 00:09:31.100
+e aí eu posso colocar rows igual a realm access, access ponto get, e aí eu coloco
+
+113
+00:09:31.100 --> 00:09:36.580
+né, rows, basicamente, e aí isso aí retorna uma lista pra gente, certo, e aí o que que
+
+114
+00:09:36.580 --> 00:09:45.420
+eu tenho que fazer agora, eu tenho que retornar simplesmente esse return row in rows, olha
+
+115
+00:09:45.420 --> 00:09:49.220
+só, prontinho, então basicamente eu vou pegar esse string de rows e vou retornar isso
+
+116
+00:09:49.220 --> 00:09:55.140
+aqui, só que é claro que isso aqui, ponto get realm access, pode retornar por exemplo
+
+117
+00:09:55.140 --> 00:10:00.180
+um cara vazio, caso ele não tenha essa chave né, então eu vou colocar aqui, ou melhor
+
+118
+00:10:00.180 --> 00:10:03.820
+se eu não fizer nada e ele não tiver essa chave, ele vai retornar nulo, e aí o nosso
+
+119
+00:10:03.820 --> 00:10:08.980
+programa vai dar problema aqui, tá bom, porque ele vai falar aqui, nulo, não tem ponto get,
+
+120
+00:10:08.980 --> 00:10:13.860
+então pra evitar isso, eu faço assim ó, eu falo que você vai tentar pegar essa chave
+
+121
+00:10:13.860 --> 00:10:19.140
+num dicionário, e caso essa chave não exista, você retorna um dicionário vazio, tá bom,
+
+122
+00:10:19.140 --> 00:10:23.220
+e aí esse nosso rows não vai falhar, porque ele vai dar um ponto get no dicionário, mas
+
+123
+00:10:23.220 --> 00:10:27.660
+aqui olha só, se ele não encontrar a chave rows, ele retornaria nulo, então ao invés
+
+124
+00:10:27.660 --> 00:10:33.180
+de nulo, a gente retorna uma lista vazia, e aí assim, isso aqui não vai falhar, porque
+
+125
+00:10:33.180 --> 00:10:39.660
+row in nulo, né, se fosse algo, row in none, ele falaria que o none é não interável,
+
+126
+00:10:39.660 --> 00:10:42.820
+tá bom, então um erro muito clássico do Python, que acontece toda hora, então a gente
+
+127
+00:10:42.820 --> 00:10:48.460
+faz assim pra facilitar, beleza, mas o mais legal é que a gente pode fazer tudo isso
+
+128
+00:10:48.460 --> 00:10:56.500
+numa tacada só, a gente pode fazer simplesmente return row in decoded token ponto get realm
+
+129
+00:10:56.500 --> 00:11:03.300
+access, porque esse cara retorna um dicionário, certo, então eu posso dar um ponto get de
+
+130
+00:11:03.300 --> 00:11:09.460
+novo em rows, e esse cara normalmente retorna uma lista vazia, ou a nossa lista, então
+
+131
+00:11:09.460 --> 00:11:14.260
+basicamente eu tô fazendo tudo aquilo nessa linha só, e verificando se o row tá aqui,
+
+132
+00:11:14.260 --> 00:11:18.420
+ah não, quer fazer em uma linha só, então faz uma linha só, toma uma linha só, pronto
+
+133
+00:11:18.420 --> 00:11:24.380
+gente, aqui ó, return row in self.decode token, vai retornar alguma coisa, ou vai retornar
+
+134
+00:11:24.380 --> 00:11:28.140
+um dicionário vazio, retornar alguma coisa, vai pegar o realm access, retornar alguma
+
+135
+00:11:28.140 --> 00:11:32.860
+coisa, vai pegar o rows, ou vai retornar uma lista vazia de rows, mas caso tenha retornado
+
+136
+00:11:32.860 --> 00:11:37.900
+por fim, vai verificar se o row que foi passado realmente está no payload daquele token.
+
+137
+00:11:37.900 --> 00:11:42.460
+Galera, e é isso, agora a gente tá pronto pra começar a aplicar isso efetivamente nas
+
+138
+00:11:42.460 --> 00:11:47.020
+nossas views do Django, tá bom, então até agora percebe que a gente não encostou em
+
+139
+00:11:47.020 --> 00:11:51.220
+Django, tá, isso aqui poderia ser uma autenticação utilizando nossa application layer, utilizando
+
+140
+00:11:51.220 --> 00:11:55.020
+onde a gente quisesse, tá bom, não tem nada a ver com o Django, e agora a gente vai ver
+
+141
+00:11:55.020 --> 00:11:58.940
+justamente como que a gente entra e aplica isso no Django.
+
+142
+00:11:58.940 --> 00:12:02.660
+Então acho legal desse curso é que apesar de ser sobre o Django, você acaba vendo como
+
+143
+00:12:02.660 --> 00:12:06.820
+não é preciso pensar só no Django, tá, não precisa, ah não, quero aqui essa biblioteca
+
+144
+00:12:06.820 --> 00:12:10.180
+específica que só funciona no Django REST Framework, se você fosse utilizar isso aqui
+
+145
+00:12:10.180 --> 00:12:15.180
+em uma outra API, um Flask da vida, uma FastAPI, é muito simples, você tem o seu serviço
+
+146
+00:12:15.180 --> 00:12:18.340
+e você usa o serviço como você quiser, tranquilo?
+
+147
+00:12:18.340 --> 00:12:21.780
+Então dado toda essa história, dado aqui esse nosso código de serviço, a gente tá
+
+148
+00:12:21.780 --> 00:12:25.900
+pronto para aplicá-lo nas nossas views e eu vejo vocês na próxima aula.
+

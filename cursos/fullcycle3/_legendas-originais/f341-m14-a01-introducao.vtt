@@ -1,0 +1,462 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.080
+E aí pessoal, sejam bem-vindos ao nosso módulo de eventos e particularmente eu acho que foi
+
+2
+00:00:05.080 --> 00:00:08.640
+o módulo mais interessante até agora que eu preparei aqui, então espero que vocês
+
+3
+00:00:08.640 --> 00:00:12.480
+também gostem bastante desse módulo, eu acho que ele vai ser o mais diferente assim
+
+4
+00:00:12.480 --> 00:00:17.320
+do que a gente fez até agora, porque a gente ficou muito nisso só de use case e tudo mais
+
+5
+00:00:17.320 --> 00:00:19.760
+e agora a gente vai trabalhar, como eu disse, com eventos.
+
+6
+00:00:19.760 --> 00:00:23.640
+E mais uma vez, vamos voltar para esse nosso diagrama aqui rapidinho para a gente revisar
+
+7
+00:00:23.640 --> 00:00:27.400
+o que a gente tem e o que a gente precisa fazer.
+
+8
+00:00:27.400 --> 00:00:31.040
+Então primeiro a gente tinha um cliente fazendo o nosso patch para atualizar um vídeo
+
+9
+00:00:31.040 --> 00:00:36.120
+e a gente fez toda essa parte no módulo anterior, onde a gente chamava o use case de upload
+
+10
+00:00:36.120 --> 00:00:40.240
+vídeo e chamava o update vídeo mídia no nosso vídeo entity.
+
+11
+00:00:40.240 --> 00:00:45.360
+Então a gente fez toda essa parte até atualizar o vídeo mídia e depois ele persistiu o vídeo.
+
+12
+00:00:45.360 --> 00:00:49.240
+E agora falta a gente fazer essas questões relacionadas a eventos.
+
+13
+00:00:49.240 --> 00:00:50.240
+Então o que vai acontecer?
+
+14
+00:00:50.240 --> 00:00:55.800
+Quando esse método for chamado, eu quero adicionar um evento desse tipo, o audio vídeo
+
+15
+00:00:56.720 --> 00:01:00.640
+que vai ser um domain event, a gente já vai falar sobre essa diferença, na minha lista
+
+16
+00:01:00.640 --> 00:01:04.720
+de eventos, na lista do meu agregado, que no caso a gente está usando a entidade agregado
+
+17
+00:01:04.720 --> 00:01:09.560
+como sinônimos, mas poderia ser diferente se a gente seguisse de maneira mais purista
+
+18
+00:01:09.560 --> 00:01:12.160
+a implementação do DDD.
+
+19
+00:01:12.160 --> 00:01:16.400
+E aí depois de adicionar esse evento na minha lista de eventos, as pessoas gostam também
+
+20
+00:01:16.400 --> 00:01:22.320
+de falar como empilhar eventos, eu vou disparar esse evento e esse disparo vai acontecer para
+
+21
+00:01:22.320 --> 00:01:26.400
+um componente que a gente vai criar, que é um message bus.
+
+22
+00:01:26.400 --> 00:01:31.040
+Então primeiro eu queria deixar claro que existem várias e várias maneiras de implementar
+
+23
+00:01:31.040 --> 00:01:32.040
+eventos.
+
+24
+00:01:32.040 --> 00:01:37.240
+O que importa é você entender esse conceito de que o evento que ocorreu, ele está fracamente
+
+25
+00:01:37.240 --> 00:01:42.040
+acoplado, ou melhor dizendo, as consequências do evento que ocorreu, ou seja, o que é para
+
+26
+00:01:42.040 --> 00:01:47.440
+eu fazer quando aquele evento acontece, está fracamente acoplado a quem disparou, a lógica
+
+27
+00:01:47.440 --> 00:01:48.960
+do disparo daquele evento.
+
+28
+00:01:48.960 --> 00:01:51.880
+Então é só você entender esse conceito, e acho que quando a gente implementar vai
+
+29
+00:01:51.880 --> 00:01:56.080
+ficar ainda mais claro, mas não se prender a só implementar dessa maneira, existem várias
+
+30
+00:01:56.080 --> 00:02:00.040
+outras implementações, vários jeitos de escrever handlers, inclusive aqui nos nossos
+
+31
+00:02:00.040 --> 00:02:04.840
+cursos da FullCycle a gente às vezes utiliza implementações levemente diferentes, então
+
+32
+00:02:04.840 --> 00:02:08.880
+eu não estou falando que essa é a maneira certa, é uma das maneiras.
+
+33
+00:02:08.880 --> 00:02:12.800
+Então a gente dispara esse domain evento para o nosso message bus, e depois a gente
+
+34
+00:02:12.800 --> 00:02:17.680
+vai ver o que esse message bus vai fazer, e por fim o nosso use case, ele então persiste
+
+35
+00:02:17.680 --> 00:02:21.280
+o nosso vídeo, então só depois que esse disparo de evento ocorre, ele persiste o
+
+36
+00:02:21.280 --> 00:02:26.480
+nosso vídeo, e por fim ele vai disparar um outro evento, também usando o message bus,
+
+37
+00:02:26.480 --> 00:02:30.440
+mas dessa vez é um integration event, e aqui que é importante a gente falar um pouquinho
+
+38
+00:02:30.440 --> 00:02:31.440
+dessa diferença.
+
+39
+00:02:31.440 --> 00:02:36.000
+Quando eu falar de domain event, evento do meu domínio, significa que eu estou utilizando
+
+40
+00:02:36.000 --> 00:02:42.680
+a arquitetura orientada a eventos para resolver algo dentro do meu próprio domínio, e isso
+
+41
+00:02:42.680 --> 00:02:47.280
+significa que essa resolução tem que acontecer na mesma transação que eu estou fazendo
+
+42
+00:02:47.280 --> 00:02:48.280
+aqui.
+
+43
+00:02:48.280 --> 00:02:53.800
+Ou seja, eu não posso ter aqui um domain event sendo disparado, e um handler, por exemplo,
+
+44
+00:02:53.800 --> 00:02:59.240
+assíncrono, que essa transação principal aqui de atualizar, e no fim das contas persistir
+
+45
+00:02:59.240 --> 00:03:03.360
+a mudança do repositório, possa acontecer ou não.
+
+46
+00:03:03.360 --> 00:03:08.120
+Ou seja, eu preciso garantir que se eu estou disparando um domain event, o que vai acontecer
+
+47
+00:03:08.120 --> 00:03:12.480
+com esse evento, por exemplo, finge que aqui no meu vídeo, eu tenho o meu próprio vídeo
+
+48
+00:03:12.480 --> 00:03:17.000
+mesmo, escutando esse evento e fazendo alguma atualização em outro status dele.
+
+49
+00:03:17.000 --> 00:03:21.400
+Essa atualização precisa acontecer dentro dessa mesma transação, e antes, por exemplo,
+
+50
+00:03:21.400 --> 00:03:25.920
+do nosso repositório fazer o commit, antes daquela transação inteira acabar.
+
+51
+00:03:25.920 --> 00:03:29.360
+Pra isso, tem gente que gosta de utilizar o padrão unit of work, recomendo você dar
+
+52
+00:03:29.360 --> 00:03:30.360
+uma olhada nele.
+
+53
+00:03:30.360 --> 00:03:33.920
+Aqui a gente não utilizou pra deixar um pouco mais simples, mas é importante você entender
+
+54
+00:03:33.920 --> 00:03:38.080
+essa questão de transação atômica, não apenas a nível de banco de dados, mas a nível
+
+55
+00:03:38.080 --> 00:03:39.960
+de todas as operações que eu estou fazendo ali.
+
+56
+00:03:39.960 --> 00:03:44.400
+Se você lembra bem, o nosso update vídeo mídia, por exemplo, ele vai chamar uma storage
+
+57
+00:03:44.400 --> 00:03:50.640
+para armazenar, depois ele vai chamar o upload vídeo, a transação de upload vídeo, vai
+
+58
+00:03:50.640 --> 00:03:56.240
+chamar a storage, então vai atualizar o vídeo mídia no meu objeto, e depois vai persistir
+
+59
+00:03:56.240 --> 00:03:57.240
+no repositório.
+
+60
+00:03:57.240 --> 00:04:00.880
+Então, esses três passos são passos da mesma transação atômica.
+
+61
+00:04:00.880 --> 00:04:06.920
+Então, o meu domain event tem que ser resolvido enquanto essa transação está acontecendo.
+
+62
+00:04:06.920 --> 00:04:12.680
+Já o integration event, ele geralmente é feito para alguém de fora do meu domínio
+
+63
+00:04:12.680 --> 00:04:17.640
+que está interessado em escutar aquele evento, em fazer alguma coisa, ou melhor, em reagir
+
+64
+00:04:17.640 --> 00:04:18.640
+àquele evento.
+
+65
+00:04:18.640 --> 00:04:24.080
+Então, pra isso, esse disparo pode sim acontecer, ou melhor, ele tem que acontecer depois da
+
+66
+00:04:24.080 --> 00:04:28.000
+transação ter sido toda resolvida, porque eu não quero correr o risco de ficar com
+
+67
+00:04:28.000 --> 00:04:32.200
+domínios inconsistentes, finge que deu algum erro na hora de fazer o upload do meu vídeo
+
+68
+00:04:32.200 --> 00:04:36.600
+aqui, mas mesmo assim eu disparo um evento para alguém de fora do meu domínio, que
+
+69
+00:04:36.600 --> 00:04:40.880
+no nosso caso vai ser o nosso encoder, e ele começa a fazer um processamento de um vídeo
+
+70
+00:04:40.880 --> 00:04:44.640
+que na verdade não teve o upload feito, então não é para isso acontecer.
+
+71
+00:04:44.640 --> 00:04:49.640
+Então esse disparo do integration event acontece sempre depois da sua transação inteira ter
+
+72
+00:04:49.640 --> 00:04:50.640
+dado certo.
+
+73
+00:04:50.640 --> 00:04:56.360
+E ele sim pode ser, como posso dizer, handled, lidado de maneira diferente, tratado de maneira
+
+74
+00:04:56.360 --> 00:04:57.360
+diferente.
+
+75
+00:04:57.360 --> 00:05:01.520
+Então aqui ele vai ser tratado por esse handler, o publish-audio-video-media-updated, então
+
+76
+00:05:01.520 --> 00:05:07.000
+é um handler que simplesmente está registrado aqui no nosso message bus, o message bus sabe
+
+77
+00:05:07.000 --> 00:05:11.600
+que é para chamar ele quando um certo evento chega nele, e o que esse handler vai fazer?
+
+78
+00:05:11.600 --> 00:05:17.520
+Ele vai simplesmente disparar um evento para o RabbitMQ, e isso sim de maneira assíncrona,
+
+79
+00:05:17.520 --> 00:05:21.680
+porque assim, ele vai disparar desse evento e não sabe mais o que vai acontecer, e algum
+
+80
+00:05:21.680 --> 00:05:24.920
+dia alguém vai estar escutando esse evento, alguém vai querer fazer alguma coisa com
+
+81
+00:05:24.920 --> 00:05:25.920
+ele.
+
+82
+00:05:25.920 --> 00:05:28.400
+Então esse é o nosso primeiro fluxo, tá bom, de quando a gente está fazendo o upload
+
+83
+00:05:28.400 --> 00:05:33.320
+de um vídeo, e o nosso segundo fluxo, que é justamente a parte do nosso encoder, ele
+
+84
+00:05:33.320 --> 00:05:39.440
+estaria do lado dele, escutando aquela mesma fila de videos.new, e quando tudo der certo,
+
+85
+00:05:39.440 --> 00:05:42.800
+ele recebesse aquele evento, ele processasse o nosso vídeo, então ele vai publicar um
+
+86
+00:05:42.800 --> 00:05:48.720
+evento na fila converted, que vai ter um consumer nosso escutando essa fila, e esse consumer
+
+87
+00:05:48.720 --> 00:05:53.000
+no fim das contas vai funcionar muito parecida com uma Django View, porque basicamente a
+
+88
+00:05:53.000 --> 00:05:58.120
+nossa Django View, ela reage a uma requisição sendo mapeada para ela, certo?
+
+89
+00:05:58.120 --> 00:06:02.280
+Então quando você faz patch na videos.id, alguma coisa assim, é uma requisição que
+
+90
+00:06:02.280 --> 00:06:03.280
+está chegando ali.
+
+91
+00:06:03.280 --> 00:06:07.200
+O nosso consumer vai ser muito parecido com isso, ele vai ficar naquela mesma camada que
+
+92
+00:06:07.200 --> 00:06:12.240
+as nossas views estão, a camada mais externa do nosso domínio, e ele vai basicamente reagir
+
+93
+00:06:12.240 --> 00:06:16.120
+a um evento, ao invés de uma requisição, é um evento que chega, e ele basicamente
+
+94
+00:06:16.120 --> 00:06:21.200
+vai fazer a validação daquele input, do request, vai fazer a serialização e vai
+
+95
+00:06:21.200 --> 00:06:27.160
+criar um input para enfim chamar o nosso Use Case Process Audio Video Media, e isso é legal
+
+96
+00:06:27.160 --> 00:06:31.000
+porque você começa a perceber que esse Use Case poderia exigir, independentemente
+
+97
+00:06:31.000 --> 00:06:33.040
+de um evento ou de uma View.
+
+98
+00:06:33.040 --> 00:06:36.320
+Como a gente está fazendo isso de maneira assíncrona com eventos que chegam e chamam
+
+99
+00:06:36.320 --> 00:06:41.400
+o Use Case, a gente vai ter então esse cara aqui, chamando o nosso Use Case, mas poderia
+
+100
+00:06:41.400 --> 00:06:46.920
+ser uma View normalmente, e esse Use Case por sua vez vai chamar o método de Process,
+
+101
+00:06:46.920 --> 00:06:51.920
+que vai processar uma mídia naquele nosso vídeo, então esse nosso vídeo basicamente
+
+102
+00:06:51.920 --> 00:06:56.920
+vai verificar se o status está completo, se deu tudo certo, e então vai publicar o
+
+103
+00:06:56.920 --> 00:06:57.920
+vídeo.
+
+104
+00:06:57.920 --> 00:07:00.760
+E a gente vai ver direitinho o que esse método faz lá, mas o que importa é só que nossa
+
+105
+00:07:00.760 --> 00:07:06.800
+mídia vai ser processada, a mídia associada à nossa entidade vídeo vai ser atualizada
+
+106
+00:07:06.800 --> 00:07:11.440
+com o Encoded Location também, porque agora a gente tem a URL para conseguir acessar a
+
+107
+00:07:11.440 --> 00:07:15.080
+nossa mídia, o nosso vídeo, e por fim a gente vai publicar esse vídeo, para dizer
+
+108
+00:07:15.080 --> 00:07:19.280
+que agora sim clientes podem assisti-lo, e por fim, como sempre, o nosso Use Case vai
+
+109
+00:07:19.280 --> 00:07:24.560
+fazer o Update Vídeo no repositório, para persistir todas essas mudanças.
+
+110
+00:07:24.560 --> 00:07:30.320
+Então, a gente vai implementar agora esses dois fluxos, na verdade, vamos começar com
+
+111
+00:07:30.320 --> 00:07:35.360
+a publicação do nosso evento, e o importante é só você entender isso, quando a gente
+
+112
+00:07:35.360 --> 00:07:38.920
+estiver programando, a gente vai lembrar também essa diferença entre Domain Event e Integration
+
+113
+00:07:38.920 --> 00:07:42.680
+Event, Domain Event é para dentro do próprio domínio, e Integration Event é do domínio
+
+114
+00:07:42.680 --> 00:07:47.040
+para fora, para pessoas que estão fora desse domínio, e chega de faladeira e vamos partir
+
+115
+00:07:47.040 --> 00:07:47.540
+para o código.
+

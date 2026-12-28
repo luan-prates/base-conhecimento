@@ -1,0 +1,130 @@
+WEBVTT
+
+1
+00:00:00.590 --> 00:00:30.360
+Olá pessoal, sejam muito bem-vindos a mais uma aula aqui do nosso curso. E na aula de hoje nós continuaremos com os testes end-to-end para o endpoint de atualização de vídeo. Na última aula nós testamos um dos cenários, um cenário feliz, porém ali nesse cenário nós não estamos considerando os relacionamentos, nós não estamos considerando os vídeos que já possuem relacionamentos ou que nós queiramos adicionar novos relacionamentos, não. Nós estamos simplesmente atualizando as propriedades mais básicas do vídeo. Nessa aula nós estenderemos esse cenário. Nós vamos então
+
+2
+00:00:30.730 --> 00:01:00.600
+Duplicar o caso de teste que nós criamos. Eu já estou aqui com a classe de testes aberta, a classe na qual nós estivemos trabalhando na aula anterior. Eu vou copiar toda a classe e vou colar aqui, na verdade, todo o método, né? Vou copiar todo o método que nós criamos e colar aqui embaixo com o nome de UpdateVideoReadRelationships. Eu vou atualizar o DisplayName, esse novo nome que nós criamos.
+
+3
+00:01:01.120 --> 00:01:29.250
+O trait continua sendo o mesmo. E beleza, nós já temos aqui dez vídeos de exemplo e já inserimos os vídeos aqui no nosso banco de dados, utilizando o nosso vídeo persistence. E nós vamos olhar aqui algum outro caso de teste, algum outro endpoint, onde nós estamos trabalhando com os relacionamentos. Eu acho que nós podemos considerar aqui o ListVideos, ListVideos API Test, e que nós temos
+
+4
+00:01:29.600 --> 00:01:55.910
+No primeiro caso de teste, no método listVideos, nós já temos aqui a criação das entidades relacionadas, das categorias, dos gêneros e dos membros de elenco. Nós já temos o relacionamento entre cada um dos vídeos com cada uma dessas outras entidades relacionadas. E aqui nós já temos também a inserção de todas essas entidades no banco de dados. Então nós vamos copiar todo esse trecho de código aqui,
+
+5
+00:01:56.570 --> 00:02:26.070
+onde nós estamos gerando os dados de exemplo, relacionando os vídeos com cada uma das entidades criadas, então inserindo todos os dados no banco de dados, certo? Nós teremos esse mesmo cenário aqui, esse mesmo background. Beleza, já temos essa parte aqui pronta. Aqui nós estamos obtendo um vídeo de exemplo, porém, nós vamos fazer o seguinte, pessoal. Então, o que nós temos no banco de dados são 10 vídeos, certo? Nós criamos aqui uma collection de 10 vídeos.
+
+6
+00:02:26.840 --> 00:02:55.090
+E cada um desses vídeos está relacionado com cada uma das categorias, com cada um dos gêneros e com cada um dos membros de elenco. O que nós iremos fazer agora é atualizar o vídeo na posição 5 da nossa collection com alguns relacionamentos mais específicos. Então eu vou criar aqui uma nova variável chamada... Vamos criar aqui targetCategories, certo? Será um array.
+
+7
+00:02:57.470 --> 00:03:26.500
+E aqui eu vou obter um dos elementos da nossa lista de categorias. Vou chamar aqui o elemento na posição 1. Então será o segundo elemento da minha lista de categorias. Nós temos uma lista com três categorias. Nós iremos considerar o segundo elemento. Esse elemento aqui, pessoal, será a única categoria relacionada a esse vídeo que nós vamos atualizar. Nós vamos fazer um relacionamento desse vídeo com essa categoria. Nós teremos também algo similar.
+
+8
+00:03:27.220 --> 00:03:52.600
+para os gêneros, Target Genres, porém aqui nós faremos um relacionamento com dois gêneros. Nós vamos pegar Example Genres, nós vamos pegar o gênero na posição inicial, na posição 0 da nossa lista de exemplos, e nós vamos pegar também o gênero na posição 2.
+
+9
+00:03:54.160 --> 00:04:20.970
+da nossa lista de exemplos de gêneros. Certo, pessoal? Nós teremos aqui que o nosso vídeo estará relacionado a esses dois gêneros somente. Nós também teremos um target castMembers. Também será um array. Porém, nós iremos relacionar com três membros de elenco específicos. Nós iremos aqui até castMembers, elementAt,
+
+10
+00:04:21.910 --> 00:04:51.110
+nós vamos relacionar com o elemento de número 1, também com o elemento de número 2, e o elemento de número 3, certo? Nós teremos esse relacionamento com esses três membros de elenco. Beleza. Porém, aqui no nosso input, agora nós precisamos informar que nós teremos esses novos relacionamentos. Nós iremos informar os catégores IDs. Vamos lá, vamos chamar o target. Temos aqui uma variável que nós criamos com o nome correto.
+
+11
+00:04:51.580 --> 00:05:21.550
+Vamos corrigir aqui, é Target Cache Members. Beleza. Nós teremos aqui Target Categories e vamos projetar o ID das categorias. Vamos chamar aqui de X mesmo. O ID da categoria. Esse Categories ID aqui é uma lista, então nós precisamos chamar o ToList. Feito. Nós também temos os Generous IDs, que serão os Target Generous.
+
+12
+00:05:21.890 --> 00:05:49.720
+porém projetado somente o ID, transformando para lista. Nós teremos também o CastMembersId, que será o TargetCastMembers, projetando o ID de cada um dos CastMembers e transformando esse Enumerable em uma lista. Beleza, pessoal. O nosso input já está pronto.
+
+13
+00:05:50.610 --> 00:06:20.060
+E agora nós precisamos validar se o que nós passamos foi executado, se os relacionamentos que nós especificamos no nosso input de fato foram persistidos no banco de dados. Porém antes nós precisamos verificar se o nosso response está correto. Se agora nós estamos recebendo aqui no nosso data do output os relacionamentos especificados. Então nós vamos lá. Bom, primeiro nós vamos criar aqui uma outra variável chamada expected.
+
+14
+00:06:21.250 --> 00:06:48.780
+Categories. Faremos assim, Expected Categories. E nós vamos utilizar o nosso Target Categories projetando cada uma das categorias para um vídeo Model Output Related Aggregate. Lembrando que no nosso retorno, se nós olharmos aqui o Data, vamos olhar aqui na verdade
+
+15
+00:06:50.160 --> 00:07:19.370
+o VideoModelOutput, que é o model aqui do nosso response, nós temos uma RegionCollection de VideoModelOutputRelatedAggregate para cada um dos relacionamentos, certo? Então é por isso que nós estamos pegando aqui o nosso TargetCategories, que são as categorias que nós utilizamos para relacionar o nosso vídeo que nós estamos atualizando, e nós vamos transformar essas categorias em VideoModelOutputRelatedAggregate.
+
+16
+00:07:19.710 --> 00:07:48.500
+E aí dessa forma nós conseguimos comparar esse expected categories aqui que nós estamos criando com o que a nossa API nos retornou. Então beleza, nós demos aqui um new FeedModelOutputRelatedAggregate. Nós iremos passar o category id. E nós iremos passar nulo como segundo parâmetro. Na verdade, nós podemos deixar até em branco. Nós podemos deixar, na verdade, sem especificar, porque esse parâmetro name é opcional.
+
+17
+00:07:48.970 --> 00:08:16.730
+E aqui no caso do nosso endpoint, nós não estamos retornando o name. Então, se nós virmos aqui na nossa Solution Explorer de novo, só pra nós garantirmos e relembrarmos, o método updateVideo, o useCase, na verdade, updateVideo, ele faz o seguinte, ele utiliza esse fromVideo aqui, e esse método fromVideo, ele cria um videoModel outputRelatedAggregate somente com o id, sem retornar o nome.
+
+18
+00:08:17.560 --> 00:08:47.380
+Então o retorno dessa API não contém o nome das entidades relacionadas, somente o ID. E é por isso que aqui também na nossa verificação, nós ignoraremos o nome. Então beleza, nós já temos aqui um Expected Categories. E com essa lista em mãos, nós podemos verificar o seguinte. E ResponseData... Desculpa pessoal, na verdade é Output, né? ResponseOutput.Data.
+
+19
+00:08:48.120 --> 00:09:16.700
+Categories should be equivalent to expected categories. Beleza, pessoal? Só relembrando, expected categories é a projeção dos nossos target categories, as categorias que nós escolhemos para serem as novas categorias vinculadas a esse vídeo que nós estamos atualizando, e que nós comparamos essa lista com o que a nossa API retornou.
+
+20
+00:09:17.380 --> 00:09:45.410
+Perfeito. Nós já temos aqui para categorias. Nós vamos fazer exatamente a mesma coisa para gêneros e membros de Elen. Eu vou copiar essas linhas de código. Vou renomear expected categories para expected generies, certo? Ao invés de target categories, nós teremos target generies. Nós iremos renomear essa variável categoria para generies. Perfeito. E agora, ao invés de nós fazermos o assert,
+
+21
+00:09:45.630 --> 00:10:13.620
+Na lista Categories, nós faremos o Assert, a verificação na lista Genres. E aqui, nós vamos comparar com o Expected Genres. Perfeito. Agora nós iremos fazer a mesma coisa para membros de além, para Cast Members. Expected Cast Members. Nós iremos referenciar o nosso Target, Cast Members. Iremos renomear Genre para Cast Member. Perfeito.
+
+22
+00:10:14.420 --> 00:10:40.660
+E agora nós vamos comparar, ao invés de January's, Cast Members. E essa lista Cast Members precisa ser equivalente à lista Expected Cast Members. Beleza, pessoal. A primeira etapa aqui do nosso método de teste para relacionamentos já foi concluída. Nós já estamos verificando que a nossa API está retornando os IDs corretos. Porém, agora,
+
+23
+00:10:41.150 --> 00:11:10.420
+O que nós precisamos fazer é verificar se de fato esses relacionamentos foram persistidos. Como eu já falei pra vocês em aulas anteriores. Uma coisa é a API nos retornar um valor, e outra coisa é se a operação foi persistida no banco de dados corretamente. Certo? Então nós iremos fazer o seguinte. Primeira coisa, nós iremos criar uma variável, assim como nós temos aqui videoFromDB, nós iremos criar um categoriesFromDB.
+
+24
+00:11:11.470 --> 00:11:41.170
+serão as categorias relacionadas a esse vídeo vindas do nosso banco de dados. Nós iremos chamar a nossa feature, o nosso vídeo persistence, nós iremos chamar o método getVideoCategories, passando o nosso targetVideoID. Perfeito. Dessa forma nós estamos retornando, pessoal, uma lista de vídeos-categories, uma lista de relacionamento entre vídeo e categoria, porém somente para o vídeo em questão, para o vídeo que nós estamos trabalhando, que é o targetVideoID.
+
+25
+00:11:42.220 --> 00:12:12.040
+Beleza? Uma vez que nós temos isso daqui em mãos, nós podemos projetar o ID de cada uma dessas categorias. Nós faremos o seguinte. Categories IDs from DB. Nós iremos pegar as categorias do banco de dados. Categories from DB. Iremos projetar somente o Category ID. E por que nós queremos fazer isso, pessoal? Porque nós queremos comparar
+
+26
+00:12:13.130 --> 00:12:41.180
+o nosso Input Categories IDs com o nosso Categories IDs from DB. Categories IDs from DB. Então, só repassando aqui o que nós fizemos, nós estamos buscando do banco de dados todas as categorias relacionadas a esse vídeo, ao target vídeo ID,
+
+27
+00:12:41.680 --> 00:13:10.150
+Aqui nós estamos projetando simplesmente o ID, porque nós queremos comparar simplesmente o ID da categoria com os IDs das categorias que nós enviamos o nosso input. Se essas duas listas forem iguais, quer dizer que o nosso método de atualização de vídeo funcionou corretamente, ele persistiu exatamente aquilo que nós pedimos que ele persistisse. Beleza, nós iremos fazer a mesma coisa para os outros relacionamentos. Então, o próximo relacionamento com o qual nós iremos trabalhar
+
+28
+00:13:11.000 --> 00:13:39.900
+é o de Gêneros, então nós iremos renomear aqui para Gêneres, GêneresFromDB. O vídeo que nós iremos chamar da nossa classe de persistência é o GetVideosGêneres, também passando o targetId. Agora nós iremos ter uma outra variável chamada GêneresIdsFromDB. Nós iremos referenciar o GêneresFromDB aqui, e iremos projetar o GêneresId. E assim nós conseguimos comparar
+
+29
+00:13:40.410 --> 00:14:09.100
+o January's ID do nosso input com o January's ID from DB. Perfeito. E agora, processo repetido aqui. Exatamente a mesma coisa para CastMembers. Vamos lá. CastMembersFromDB. O método que nós chamamos da nossa fixture é o getVideosCastMembers. Nós iremos renomear essa variável para CastMembersIDsFromDB.
+
+30
+00:14:10.360 --> 00:14:40.180
+projetando a partir do CastMembersFromDB. Aqui o nome do campo é CastMembersId. Beleza. Nós vamos comparar com CastMembersIdFromDB, usando como base de comparação o input CastMembersId. E é isso, pessoal. Dessa forma nós estamos aqui conferindo, verificando se o nosso use case e toda a operação end-to-end de atualização de vídeo está funcionando corretamente. Nós tínhamos ali
+
+31
+00:14:40.600 --> 00:15:09.360
+uma lista de vídeos no nosso banco de dados relacionado com todas as categorias, todos os gêneros, todos os membros de elenco cadastrados no nosso banco de dados. E agora nós estamos atualizando um dos vídeos para ter alguns relacionamentos mais específicos. Nós estamos verificando se a nossa API nos retorna os relacionamentos criados, os relacionamentos que nós pedimos que fossem criados. E estamos verificando se a operação de fato foi persistida no banco de dados. Beleza, pessoal? Espero que vocês tenham gostado.
+
+32
+00:15:09.980 --> 00:15:19.750
+Esse daqui é o cenário de teste que eu havia planejado para essa aula. Na próxima aula, nós iremos continuar trabalhando com os testes de atualização de vídeos. Portanto, vejo vocês lá.
+

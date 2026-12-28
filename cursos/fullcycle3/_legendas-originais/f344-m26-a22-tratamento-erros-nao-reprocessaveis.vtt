@@ -1,0 +1,622 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.000
+Salve, Deus, beleza? Continua a saga aqui no nosso Codefix, assistindo o catálogo.
+
+2
+00:00:05.000 --> 00:00:12.000
+Agora, nós vamos resolver nessa aula o problema de erros não recuperáveis.
+
+3
+00:00:12.000 --> 00:00:16.000
+Se acontecer um erro de validação da mensagem, não tem nada que eu faça,
+
+4
+00:00:16.000 --> 00:00:20.000
+ou se tem algum tipo de erro que não adianta eu reprocessar,
+
+5
+00:00:20.000 --> 00:00:24.000
+a mensagem está inválida, não tem como lidar com ela,
+
+6
+00:00:24.000 --> 00:00:28.000
+nós vamos jogar essa mensagem para a Dead Letter.
+
+7
+00:00:29.000 --> 00:00:32.000
+Nós não vamos criar essa Dead Letter nessa aula,
+
+8
+00:00:32.000 --> 00:00:38.000
+mas a gente vai fazer o comportamento que o ReptiumQ
+
+9
+00:00:38.000 --> 00:00:42.000
+automaticamente vai pegar essa mensagem e jogar na Dead Letter,
+
+10
+00:00:42.000 --> 00:00:44.000
+que é o NEC Reject.
+
+11
+00:00:44.000 --> 00:00:48.000
+Então, nós já conversamos disso lá naquela aula,
+
+12
+00:00:48.000 --> 00:00:52.000
+que nós falamos sobre as estratégias de reprocessamento, de erros.
+
+13
+00:00:53.000 --> 00:00:59.000
+A gente vai fazer aqui o NEC Reject em um erro que não é reprocessável,
+
+14
+00:00:59.000 --> 00:01:00.000
+ele vai jogar para cá.
+
+15
+00:01:00.000 --> 00:01:06.000
+A questão é tratar os erros que não são reprocessáveis.
+
+16
+00:01:06.000 --> 00:01:10.000
+Então, como nós já temos agora um filter para poder lidar com isso,
+
+17
+00:01:10.000 --> 00:01:14.000
+de todo tamanho aqui, nós vamos criar uma variável
+
+18
+00:01:14.000 --> 00:01:24.000
+StaticaReadOnlyNonRetryableErrors.
+
+19
+00:01:24.000 --> 00:01:27.000
+O que a gente vai colocar aqui nessa variável?
+
+20
+00:01:27.000 --> 00:01:30.000
+O que ele está chiando aqui comigo?
+
+21
+00:01:33.000 --> 00:01:37.000
+Retryable é a palavra que não existe.
+
+22
+00:01:37.000 --> 00:01:40.000
+Eu vou adicionar ela para o meu dicionário local aqui
+
+23
+00:01:40.000 --> 00:01:42.000
+para ele não ficar chiando comigo.
+
+24
+00:01:42.000 --> 00:01:45.000
+A questão é as retentativas.
+
+25
+00:01:45.000 --> 00:01:52.000
+Então, vamos colocar aqui erros que não são retryable.
+
+26
+00:01:52.000 --> 00:01:57.000
+Posso colocar um NotFoundError.
+
+27
+00:01:57.000 --> 00:01:59.000
+Talvez um NotFoundError.
+
+28
+00:01:59.000 --> 00:02:02.000
+A princípio, o NotFoundError,
+
+29
+00:02:02.000 --> 00:02:05.000
+considero ele como um erro que não dá para a gente,
+
+30
+00:02:05.000 --> 00:02:09.000
+porque se eu fiz ali, percebendo, por exemplo,
+
+31
+00:02:09.000 --> 00:02:12.000
+a mensagem lá com o VideoID,
+
+32
+00:02:12.000 --> 00:02:14.000
+e o VideoID não existe,
+
+33
+00:02:14.000 --> 00:02:16.000
+então não adianta reprocessar isso aqui.
+
+34
+00:02:16.000 --> 00:02:22.000
+Posso pegar também um EntityValidationError.
+
+35
+00:02:22.000 --> 00:02:26.000
+Se foi lançado lá um erro de domínio,
+
+36
+00:02:29.000 --> 00:02:32.000
+os dados de entrada estão inválidos ali,
+
+37
+00:02:32.000 --> 00:02:33.000
+não tem o que fazer, enfim.
+
+38
+00:02:33.000 --> 00:02:35.000
+Então, aqui a gente vai acrescentando
+
+39
+00:02:35.000 --> 00:02:38.000
+conforme a gente tem esses erros.
+
+40
+00:02:38.000 --> 00:02:40.000
+Então, aqui no exception,
+
+41
+00:02:40.000 --> 00:02:42.000
+eu posso receber qualquer coisa,
+
+42
+00:02:42.000 --> 00:02:45.000
+como esse catch meu está indefinido.
+
+43
+00:02:45.000 --> 00:02:48.000
+Então, eu tiro esse generic daqui,
+
+44
+00:02:48.000 --> 00:02:52.000
+e aqui eu sei que vou receber alguma coisa que é erro.
+
+45
+00:02:52.000 --> 00:02:54.000
+Qualquer coisa que é erro.
+
+46
+00:02:54.000 --> 00:02:58.000
+Então, eu vou fazer aqui uma lógica,
+
+47
+00:02:58.000 --> 00:03:04.000
+HasRetryableError.
+
+48
+00:03:04.000 --> 00:03:07.000
+Quero ver se o erro está dentro dos retryables.
+
+49
+00:03:07.000 --> 00:03:09.000
+Aí eu posso pegar o Copilot já,
+
+50
+00:03:09.000 --> 00:03:10.000
+pego aqui a ideia.
+
+51
+00:03:10.000 --> 00:03:16.000
+Eu pego o meu array de erros aqui em cima,
+
+52
+00:03:16.000 --> 00:03:19.000
+e posso ver o Consume,
+
+53
+00:03:19.000 --> 00:03:23.000
+para ver se algum...
+
+54
+00:03:23.000 --> 00:03:25.000
+Posso pegar aqui o erro,
+
+55
+00:03:25.000 --> 00:03:27.000
+pego o erro,
+
+56
+00:03:27.000 --> 00:03:30.000
+e eu quero ver se o erro
+
+57
+00:03:30.000 --> 00:03:34.000
+é uma instância de alguns dos erros.
+
+58
+00:03:34.000 --> 00:03:37.000
+Na verdade, o Exception,
+
+59
+00:03:37.000 --> 00:03:39.000
+se o Exception ali de cima,
+
+60
+00:03:39.000 --> 00:03:42.000
+é a instância de algum dos erros que a gente tem no array.
+
+61
+00:03:42.000 --> 00:03:43.000
+Então, o Some,
+
+62
+00:03:43.000 --> 00:03:46.000
+isso aqui vai acabar retornando um True,
+
+63
+00:03:46.000 --> 00:03:48.000
+se pelo menos um aqui for verdade.
+
+64
+00:03:48.000 --> 00:03:49.000
+Essa é a nossa ideia.
+
+65
+00:03:49.000 --> 00:03:51.000
+Se algum...
+
+66
+00:03:51.000 --> 00:03:53.000
+Se esse erro que está chegando
+
+67
+00:03:53.000 --> 00:03:56.000
+estiver contido aqui em alguma das posições,
+
+68
+00:03:56.000 --> 00:03:57.000
+o que a gente vai fazer?
+
+69
+00:03:57.000 --> 00:04:01.000
+Simples, eu faço um Neck.
+
+70
+00:04:02.000 --> 00:04:05.000
+Faço aqui um Return New Neck,
+
+71
+00:04:05.000 --> 00:04:08.000
+que é a classe que a Libby usa
+
+72
+00:04:08.000 --> 00:04:10.000
+para a gente poder informar que eu quero rejeitar.
+
+73
+00:04:10.000 --> 00:04:13.000
+E aqui é Requeue False.
+
+74
+00:04:13.000 --> 00:04:15.000
+Requeue False.
+
+75
+00:04:15.000 --> 00:04:17.000
+Não tenho nenhum erro.
+
+76
+00:04:17.000 --> 00:04:19.000
+Beleza.
+
+77
+00:04:22.000 --> 00:04:24.000
+Vamos até pegar aqui o caso
+
+78
+00:04:24.000 --> 00:04:28.000
+do Consumidor de Vídeo.
+
+79
+00:04:28.000 --> 00:04:30.000
+Consumidor de Vídeo.
+
+80
+00:04:30.000 --> 00:04:32.000
+Eu não lembro de cabeça
+
+81
+00:04:32.000 --> 00:04:35.000
+qual erro que esse cara aqui vai acabar lançando.
+
+82
+00:04:35.000 --> 00:04:38.000
+Vamos inspecionar aqui o código.
+
+83
+00:04:38.000 --> 00:04:40.000
+Review Explorer.
+
+84
+00:04:40.000 --> 00:04:42.000
+Aí tem a parte aqui do JS.
+
+85
+00:04:42.000 --> 00:04:45.000
+Aí tem o método Transform.
+
+86
+00:04:45.000 --> 00:04:49.000
+Ele vai acabar lançando aqui.
+
+87
+00:04:49.000 --> 00:04:51.000
+Tem uma parte
+
+88
+00:04:51.000 --> 00:04:54.000
+que ele vai aqui,
+
+89
+00:04:54.000 --> 00:04:56.000
+o Exception Factory.
+
+90
+00:04:56.000 --> 00:04:58.000
+Ele vai acabar lançando aqui.
+
+91
+00:04:58.000 --> 00:05:02.000
+Create Exception Factory.
+
+92
+00:05:02.000 --> 00:05:06.000
+Ele vai acabar lançando
+
+93
+00:05:11.000 --> 00:05:15.000
+esse erro que está aqui.
+
+94
+00:05:15.000 --> 00:05:17.000
+Na verdade, pessoal, tem uma forma mais efetiva.
+
+95
+00:05:17.000 --> 00:05:19.000
+Vamos fazer junto?
+
+96
+00:05:19.000 --> 00:05:21.000
+Eu não vou cortar o vídeo, não.
+
+97
+00:05:21.000 --> 00:05:24.000
+O que eu posso fazer aqui?
+
+98
+00:05:24.000 --> 00:05:27.000
+Ele não vai entrar nesse if,
+
+99
+00:05:27.000 --> 00:05:29.000
+porque ele não vai bater com o erro,
+
+100
+00:05:29.000 --> 00:05:33.000
+mas eu posso fazer aqui um console.log
+
+101
+00:05:33.000 --> 00:05:39.000
+de ExceptionConstructor.name.
+
+102
+00:05:39.000 --> 00:05:41.000
+A gente vai conseguir ver.
+
+103
+00:05:41.000 --> 00:05:46.000
+É um ProcessableEntityException.
+
+104
+00:05:46.000 --> 00:05:49.000
+Ele tem uma listinha ali
+
+105
+00:05:49.000 --> 00:05:51.000
+de erros baseados no status code.
+
+106
+00:05:51.000 --> 00:05:53.000
+Então, a gente pode acrescentar
+
+107
+00:05:53.000 --> 00:05:55.000
+esse carinha aqui também.
+
+108
+00:05:55.000 --> 00:05:58.000
+Um ProcessableEntityException.
+
+109
+00:05:58.000 --> 00:05:59.000
+Beleza.
+
+110
+00:05:59.000 --> 00:06:01.000
+De bola.
+
+111
+00:06:01.000 --> 00:06:03.000
+Então, agora já é pra funcionar, né?
+
+112
+00:06:03.000 --> 00:06:06.000
+Porque quando eu salvar isso aqui...
+
+113
+00:06:06.000 --> 00:06:08.000
+É bom que eu não estou rodando a aplicação.
+
+114
+00:06:08.000 --> 00:06:10.000
+Quando eu salvar, ele vai fazer o NEC.
+
+115
+00:06:10.000 --> 00:06:14.000
+Então, vamos dar uma olhadinha lá no Revit MQ.
+
+116
+00:06:14.000 --> 00:06:16.000
+Eu tenho uma mensagem
+
+117
+00:06:16.000 --> 00:06:18.000
+com o consumidor foi desligado.
+
+118
+00:06:18.000 --> 00:06:19.000
+Ela está ready.
+
+119
+00:06:19.000 --> 00:06:21.000
+Ele vai ter que zerar,
+
+120
+00:06:21.000 --> 00:06:22.000
+porque ele vai escartar essa mensagem.
+
+121
+00:06:22.000 --> 00:06:24.000
+Depois, quando a gente fizer a configuração
+
+122
+00:06:24.000 --> 00:06:25.000
+da dead letter,
+
+123
+00:06:25.000 --> 00:06:27.000
+aí ele vai jogar essa mensagem
+
+124
+00:06:27.000 --> 00:06:29.000
+pra dead letter.
+
+125
+00:06:29.000 --> 00:06:32.000
+E ela continua saindo da fila original.
+
+126
+00:06:32.000 --> 00:06:35.000
+Voltando pra cá, então.
+
+127
+00:06:35.000 --> 00:06:38.000
+NPM run start dev.
+
+128
+00:06:41.000 --> 00:06:44.000
+Não tem um console.log aqui, né?
+
+129
+00:06:44.000 --> 00:06:46.000
+Mas a questão é que está a zero lá.
+
+130
+00:06:46.000 --> 00:06:48.000
+Acabou.
+
+131
+00:06:48.000 --> 00:06:51.000
+Perdi a mensagem.
+
+132
+00:06:51.000 --> 00:06:54.000
+Eu fiz um NEC reject.
+
+133
+00:06:54.000 --> 00:06:56.000
+Seria a mesma coisa a gente fazer
+
+134
+00:06:56.000 --> 00:06:58.000
+na hora que eu pego a mensagem pra ler.
+
+135
+00:06:58.000 --> 00:07:00.000
+Isso aqui é como se fosse um consumidor.
+
+136
+00:07:00.000 --> 00:07:02.000
+Eu coloco aqui um reject,
+
+137
+00:07:02.000 --> 00:07:04.000
+requeue e falso.
+
+138
+00:07:04.000 --> 00:07:07.000
+Então, já temos aqui o nosso comportamento.
+
+139
+00:07:07.000 --> 00:07:09.000
+Primeira parte, erros
+
+140
+00:07:09.000 --> 00:07:12.000
+que não são reprocessáveis.
+
+141
+00:07:12.000 --> 00:07:14.000
+Aí você pode colocar sua listinha aqui.
+
+142
+00:07:14.000 --> 00:07:16.000
+Pode ser uma listinha nova.
+
+143
+00:07:16.000 --> 00:07:19.000
+Pode colocar em outro arquivo.
+
+144
+00:07:19.000 --> 00:07:21.000
+Por isso que é bom fazer
+
+145
+00:07:21.000 --> 00:07:23.000
+essa tratativa.
+
+146
+00:07:23.000 --> 00:07:26.000
+Posso até remover esse try catch daqui, né?
+
+147
+00:07:26.000 --> 00:07:28.000
+Posso remover daqui.
+
+148
+00:07:28.000 --> 00:07:30.000
+É bom fazer isso centralizado,
+
+149
+00:07:30.000 --> 00:07:33.000
+porque aí você só se preocupa aqui no consumidor
+
+150
+00:07:33.000 --> 00:07:35.000
+a lidar com a sua regra de negócio
+
+151
+00:07:35.000 --> 00:07:37.000
+que tem que ser processada.
+
+152
+00:07:37.000 --> 00:07:39.000
+O tratamento de erro está separado no arquivo,
+
+153
+00:07:39.000 --> 00:07:41.000
+apesar da gente conseguir fazer lá se for necessário.
+
+154
+00:07:41.000 --> 00:07:43.000
+Então, pessoal, vamos seguir na nossa saga.
+
+155
+00:07:43.000 --> 00:07:45.000
+É isso aí e até a próxima.
+

@@ -1,0 +1,482 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:02.000
+Salve, Daz, beleza?
+
+2
+00:00:02.040 --> 00:00:03.840
+Continuamos a acessar aqui o nosso CodeFlix,
+
+3
+00:00:03.880 --> 00:00:05.340
+nosso admin do catálogo.
+
+4
+00:00:05.380 --> 00:00:07.840
+Nesta aula também nós vamos falar sobre um outro assunto
+
+5
+00:00:07.880 --> 00:00:11.340
+que diverge muito entre as pessoas que trabalham
+
+6
+00:00:11.380 --> 00:00:13.640
+com uma modelagem de domínio,
+
+7
+00:00:13.680 --> 00:00:15.940
+com domínio do InDesign, com Clean Architecture,
+
+8
+00:00:15.980 --> 00:00:18.740
+que é sobre o lançamento de exceções
+
+9
+00:00:18.780 --> 00:00:22.540
+e o assunto também totalmente relacionado à validação.
+
+10
+00:00:22.580 --> 00:00:25.140
+No momento ali também, na nossa aplicação,
+
+11
+00:00:25.180 --> 00:00:29.240
+toda vez que a categoria já é invalidada,
+
+12
+00:00:29.280 --> 00:00:32.780
+nós acabamos lançando uma exceção.
+
+13
+00:00:33.980 --> 00:00:37.080
+E esse é um modelo que a gente pode trabalhar.
+
+14
+00:00:37.480 --> 00:00:39.380
+Mas eu quero fazer uma mudança
+
+15
+00:00:39.420 --> 00:00:42.140
+para a gente poder ter mais flexibilidade.
+
+16
+00:00:42.180 --> 00:00:44.480
+Em questão de domínio,
+
+17
+00:00:44.520 --> 00:00:48.580
+sempre quando eu tenho mais possibilidade de ter flexibilidade,
+
+18
+00:00:48.620 --> 00:00:50.980
+eu prefiro, porque isso vai trazer benefícios para a gente.
+
+19
+00:00:51.020 --> 00:00:53.780
+Então, vamos discutir um pouquinho sobre isso.
+
+20
+00:00:54.620 --> 00:00:55.980
+A gente estava falando na aula passada
+
+21
+00:00:56.020 --> 00:00:58.580
+sobre syntax validation e domain validation,
+
+22
+00:00:58.580 --> 00:01:02.620
+que são dois dos objetivos da gente fazer a separação.
+
+23
+00:01:02.660 --> 00:01:05.120
+Mas o nosso modelo aqui de domínio,
+
+24
+00:01:05.160 --> 00:01:07.980
+toda vez que algo não é válido,
+
+25
+00:01:08.020 --> 00:01:10.320
+ele vai lançar ali um Ant Validation Error,
+
+26
+00:01:10.360 --> 00:01:12.620
+que no caso dos casos de uso,
+
+27
+00:01:12.660 --> 00:01:16.480
+de criação e de update especificamente,
+
+28
+00:01:16.520 --> 00:01:19.280
+que a gente trabalha diretamente com a entidade,
+
+29
+00:01:19.320 --> 00:01:22.280
+eu não tenho que ter nenhum tratamento de erro aqui,
+
+30
+00:01:22.280 --> 00:01:28.520
+porque isso iria ficar burocratizando o meu use case,
+
+31
+00:01:28.560 --> 00:01:31.620
+isso deveria ser tratado em camadas exteriores.
+
+32
+00:01:31.660 --> 00:01:33.820
+Então, a gente fica fazendo assim,
+
+33
+00:01:33.860 --> 00:01:36.920
+um try catch aqui para circular isso,
+
+34
+00:01:36.960 --> 00:01:38.980
+para poder fazer alguma coisa,
+
+35
+00:01:39.020 --> 00:01:43.520
+iria fazer um code smell tremendo aqui no meio do nosso código.
+
+36
+00:01:43.560 --> 00:01:46.480
+Mas pegando o caso do update em si,
+
+37
+00:01:46.520 --> 00:01:50.620
+que a gente vê aqui uma situação
+
+38
+00:01:50.720 --> 00:01:56.760
+que jogar, cuspir uma exceção diretamente,
+
+39
+00:01:56.800 --> 00:01:59.560
+ela tem uma consequência para o nosso código.
+
+40
+00:02:01.320 --> 00:02:05.560
+Porque a gente tem aqui dois métodos que acabam sendo validados.
+
+41
+00:02:07.600 --> 00:02:12.260
+Depois que a gente fizer a separação do syntax validation,
+
+42
+00:02:12.300 --> 00:02:15.560
+o change description nem vai ter validação especificamente,
+
+43
+00:02:15.600 --> 00:02:18.900
+porque a gente já vai receber aqui uma string,
+
+44
+00:02:18.940 --> 00:02:22.840
+mas vamos idealizar que os dois aqui estejam sendo validados.
+
+45
+00:02:22.880 --> 00:02:25.680
+Nesse cenário aqui de categoria que é muito simples,
+
+46
+00:02:25.700 --> 00:02:30.900
+não tem nenhuma regra de negócio mais apurada dentro desses métodos,
+
+47
+00:02:31.940 --> 00:02:35.300
+a gente poderia muito bem executar esse aqui,
+
+48
+00:02:35.340 --> 00:02:39.000
+executar os outros métodos
+
+49
+00:02:39.040 --> 00:02:42.740
+e consolidar o apanhado de todos os erros
+
+50
+00:02:42.780 --> 00:02:47.640
+para poder devolver o usuário, o cliente aqui da minha aplicação,
+
+51
+00:02:47.720 --> 00:02:50.720
+vai ter ali uma história sobre o problema
+
+52
+00:02:50.740 --> 00:02:53.180
+que aconteceu de forma mais completa.
+
+53
+00:02:53.220 --> 00:02:55.240
+Ele não vai precisar, espera aí, deu erro no nome,
+
+54
+00:02:55.280 --> 00:02:57.220
+aí acessou de novo, deu erro na descrição.
+
+55
+00:02:57.240 --> 00:02:59.440
+A gente já retorna o apanhado.
+
+56
+00:02:59.480 --> 00:03:02.340
+No caso da criação, a gente tem esse apanhado todo
+
+57
+00:03:02.380 --> 00:03:05.320
+porque na criação ali já estava lidando tudo.
+
+58
+00:03:05.340 --> 00:03:08.640
+Mas aqui no update é um cenário interessante
+
+59
+00:03:08.680 --> 00:03:12.140
+porque a gente está vendo que eu posso pegar uma entidade
+
+60
+00:03:12.180 --> 00:03:15.880
+e coordenar várias operações nela.
+
+61
+00:03:15.920 --> 00:03:20.380
+Então, a exceção, ela prende a gente, ela correnta
+
+62
+00:03:20.420 --> 00:03:23.920
+porque você vai ser obrigado sempre a lançar a exceção
+
+63
+00:03:23.960 --> 00:03:25.880
+e interromper o processamento.
+
+64
+00:03:25.920 --> 00:03:27.880
+Então, o que eu prefiro fazer
+
+65
+00:03:28.760 --> 00:03:31.220
+é trabalhar com o padrão que a gente já viu
+
+66
+00:03:31.260 --> 00:03:34.620
+lá no módulo de Clean Architecture, o Wesley já mostrou,
+
+67
+00:03:34.660 --> 00:03:36.660
+que é o Notification Pattern.
+
+68
+00:03:36.680 --> 00:03:39.120
+Então, a gente vai usar esse padrão
+
+69
+00:03:39.160 --> 00:03:43.460
+porque aí eu consigo chegar em cada método,
+
+70
+00:03:44.360 --> 00:03:46.960
+ter validações do tipo...
+
+71
+00:03:47.000 --> 00:03:48.900
+Ah, eu coloquei o name ali, então...
+
+72
+00:03:50.060 --> 00:03:52.600
+Poderia fazer um if assim,
+
+73
+00:03:52.640 --> 00:03:57.700
+diz o name é igual a qualquer coisa.
+
+74
+00:03:59.600 --> 00:04:02.660
+Então, a gente vai ter aqui uma variável.
+
+75
+00:04:02.700 --> 00:04:06.240
+A gente notifica dos problemas que aconteceram.
+
+76
+00:04:06.260 --> 00:04:08.960
+Vou adicionar aqui um erro para essa variável.
+
+77
+00:04:09.960 --> 00:04:13.460
+Melhor, um erro desse nome que aconteceu.
+
+78
+00:04:13.500 --> 00:04:17.140
+Então, a gente vai adicionando esses erros
+
+79
+00:04:17.160 --> 00:04:18.640
+sem lançar a exceção,
+
+80
+00:04:18.660 --> 00:04:22.960
+permitindo que a camada de aplicação
+
+81
+00:04:23.000 --> 00:04:24.460
+vai chegar no momento lá...
+
+82
+00:04:24.500 --> 00:04:26.660
+Opa, deixa eu pegar a categoria aqui.
+
+83
+00:04:28.960 --> 00:04:31.160
+Category Notification Has Error.
+
+84
+00:04:31.200 --> 00:04:33.560
+Será que eu tenho um erro aqui? Ah, eu tenho um erro.
+
+85
+00:04:33.600 --> 00:04:37.360
+Então, aqui eu vou decidir lançar, nesse momento,
+
+86
+00:04:37.700 --> 00:04:40.100
+um new Entity Validation Error.
+
+87
+00:04:40.140 --> 00:04:41.960
+Poderia até usar lá o mesmo.
+
+88
+00:04:42.000 --> 00:04:43.100
+Lançou ele, beleza.
+
+89
+00:04:43.140 --> 00:04:45.360
+Mas aqui eu escolhi, então,
+
+90
+00:04:45.400 --> 00:04:48.760
+você ter essa flexibilidade na camada de aplicação
+
+91
+00:04:48.800 --> 00:04:50.800
+em orquestrar essa regra de negócio,
+
+92
+00:04:50.840 --> 00:04:54.340
+essa beleza que a gente está trabalhando com essa metodologia,
+
+93
+00:04:54.360 --> 00:04:55.360
+é o mais interessante.
+
+94
+00:04:55.400 --> 00:05:00.540
+Não que a entidade está meio que sendo impositiva.
+
+95
+00:05:00.560 --> 00:05:04.160
+Quem tem que orquestrar vai ser a camada de aplicação.
+
+96
+00:05:04.260 --> 00:05:07.260
+Quem tem que orquestrar vai ser a camada de aplicação.
+
+97
+00:05:07.300 --> 00:05:08.760
+Ela que tem que definir
+
+98
+00:05:08.800 --> 00:05:10.740
+quando ela vai decidir lançar um erro aqui.
+
+99
+00:05:10.760 --> 00:05:11.740
+Ah, não, espera aí.
+
+100
+00:05:11.760 --> 00:05:14.060
+Em um determinado Entity ali,
+
+101
+00:05:14.100 --> 00:05:18.260
+se eu fiz aqui o processamento de uma regra de negócio,
+
+102
+00:05:18.300 --> 00:05:20.560
+não teria sentido processar as outras.
+
+103
+00:05:20.600 --> 00:05:23.140
+Eu já verifico se tem um erro
+
+104
+00:05:23.160 --> 00:05:25.360
+e eu já lanço um Entity Validation Error.
+
+105
+00:05:25.400 --> 00:05:27.360
+Mas no caso aqui da categoria
+
+106
+00:05:27.400 --> 00:05:29.800
+e também das outras entidades que a gente vai ter,
+
+107
+00:05:29.840 --> 00:05:33.340
+exceto a do vídeo lá, que a do vídeo é mais complexa,
+
+108
+00:05:33.340 --> 00:05:35.020
+não teria muito sentido a gente fazer isso.
+
+109
+00:05:35.040 --> 00:05:38.220
+Então, acho que ficou bem clara essa questão.
+
+110
+00:05:38.240 --> 00:05:39.320
+O Notification Pattern,
+
+111
+00:05:39.340 --> 00:05:42.240
+espero que vocês já tenham visto lá no módulo do Wesley,
+
+112
+00:05:42.280 --> 00:05:46.080
+mas a gente vai acabar vendo aqui também do zero.
+
+113
+00:05:46.120 --> 00:05:48.440
+Para quem não viu lá, não tem problema,
+
+114
+00:05:48.480 --> 00:05:50.740
+mas recomendo que você veja o módulo de Clioark
+
+115
+00:05:50.780 --> 00:05:51.780
+se você não viu.
+
+116
+00:05:51.820 --> 00:05:53.380
+Mas outro desafio também
+
+117
+00:05:53.420 --> 00:05:56.220
+é tornar a nossa camada de aplicação
+
+118
+00:05:56.240 --> 00:06:00.720
+mais dona aqui da orquestração das regras de negócio.
+
+119
+00:06:00.740 --> 00:06:02.340
+Então, pessoal, vamos seguir a nossa saga.
+
+120
+00:06:02.340 --> 00:06:04.540
+É isso aí e até a próxima.
+

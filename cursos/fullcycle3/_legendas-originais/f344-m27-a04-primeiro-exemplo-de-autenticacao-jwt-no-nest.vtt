@@ -1,0 +1,1234 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.400
+Qual das belezas, continua a nossa saga aqui no nosso CodeFix,
+
+2
+00:00:03.540 --> 00:00:04.740
+a gente vem do catálogo.
+
+3
+00:00:04.880 --> 00:00:08.740
+Agora, nós vamos trabalhar aqui, habilitando o suporte,
+
+4
+00:00:08.880 --> 00:00:10.740
+a autenticação JWT no Nest.
+
+5
+00:00:10.880 --> 00:00:13.000
+O Nest, inclusive, tem um pacote dele
+
+6
+00:00:13.540 --> 00:00:15.580
+que já organiza tudo para a gente.
+
+7
+00:00:15.700 --> 00:00:18.280
+É bem simples de trabalhar e depois a gente vai vir aí
+
+8
+00:00:18.400 --> 00:00:21.500
+com a ideia da certificado público,
+
+9
+00:00:22.280 --> 00:00:25.400
+de autorização das coisas que nós precisamos.
+
+10
+00:00:25.540 --> 00:00:27.100
+Então, bora aqui para o VS Code.
+
+11
+00:00:27.240 --> 00:00:28.900
+A primeira coisa que a gente tem que fazer
+
+12
+00:00:30.340 --> 00:00:35.040
+é instalar o arroba nestjs-jwt,
+
+13
+00:00:36.540 --> 00:00:38.440
+que é o pacote que vai dar suporte ali.
+
+14
+00:00:39.560 --> 00:00:41.000
+Então, já deixo ele instalado aí.
+
+15
+00:00:41.440 --> 00:00:43.600
+E nós podemos criar um módulo
+
+16
+00:00:44.740 --> 00:00:47.140
+que vai servir para que a gente possa fazer
+
+17
+00:00:47.260 --> 00:00:48.940
+a nossa parte de autenticação.
+
+18
+00:00:49.400 --> 00:00:51.400
+Então, eu já vou gerar um módulo de alphi.
+
+19
+00:00:53.240 --> 00:00:55.700
+A gente vai conversar depois sobre boas práticas.
+
+20
+00:00:55.840 --> 00:00:58.100
+Nós estamos trabalhando com o Domain Drain Design
+
+21
+00:00:58.240 --> 00:00:59.500
+e outras coisas também.
+
+22
+00:01:00.740 --> 00:01:02.940
+Então, vamos mover esse alphi para cá.
+
+23
+00:01:03.060 --> 00:01:05.040
+Aquela é uma história que a gente está fazendo.
+
+24
+00:01:06.260 --> 00:01:08.960
+Nós vamos ter aqui um alphimódulo.
+
+25
+00:01:12.800 --> 00:01:15.540
+Aí vamos ver só aqui no appmod se ele não...
+
+26
+00:01:17.940 --> 00:01:19.540
+Ele colocou errado.
+
+27
+00:01:20.900 --> 00:01:23.000
+Então, vamos importar aqui corretamente.
+
+28
+00:01:23.400 --> 00:01:25.900
+E esse alphimódulo pode ficar lá para cima.
+
+29
+00:01:26.040 --> 00:01:27.700
+Ele pode ficar aqui depois do ReptMQ.
+
+30
+00:01:27.800 --> 00:01:32.740
+Deixar sempre os módulos de funcionalidades por último.
+
+31
+00:01:34.400 --> 00:01:35.440
+Beleza.
+
+32
+00:01:35.560 --> 00:01:38.900
+Agora, o que a gente vai fazer?
+
+33
+00:01:41.140 --> 00:01:44.240
+Aqui, uma vez instalado, vamos gerar um serviço.
+
+34
+00:01:48.900 --> 00:01:52.240
+Só para a gente poder ver como funciona essa questão do JWT,
+
+35
+00:01:52.700 --> 00:01:56.140
+eu vou exportar aqui uma classe que eu vou chamar de alphiservice.
+
+36
+00:01:56.200 --> 00:01:58.080
+Vamos supor que a gente estivesse validando
+
+37
+00:01:58.480 --> 00:02:00.800
+o usuário e senha da nossa base de dados.
+
+38
+00:02:00.940 --> 00:02:04.240
+Então, eu teria um login aqui,
+
+39
+00:02:04.880 --> 00:02:08.940
+recebendo e-mail e password.
+
+40
+00:02:11.240 --> 00:02:15.040
+Então, eu teria alguma lógica
+
+41
+00:02:15.180 --> 00:02:20.140
+para buscar o usuário no banco de dados.
+
+42
+00:02:22.180 --> 00:02:24.380
+Depois que eu o recuperei pelo e-mail,
+
+43
+00:02:24.480 --> 00:02:26.180
+no banco de dados pelo e-mail,
+
+44
+00:02:29.480 --> 00:02:32.120
+verificar as senhas.
+
+45
+00:02:32.480 --> 00:02:35.840
+Enfim, me interessa como eu estou trabalhando com a senha,
+
+46
+00:02:36.980 --> 00:02:38.480
+armazenando ela no banco de dados.
+
+47
+00:02:38.620 --> 00:02:42.640
+Recebi aqui a senha e a gente vai fazer a verificação.
+
+48
+00:02:42.780 --> 00:02:45.140
+Esse é o princípio.
+
+49
+00:02:45.280 --> 00:02:47.020
+Independente do que você estiver fazendo,
+
+50
+00:02:47.140 --> 00:02:50.580
+se a sessão eCooking fez essa verificação.
+
+51
+00:02:51.080 --> 00:02:56.520
+Aí, nós vamos gerar aqui esse login JWT.
+
+52
+00:02:56.880 --> 00:02:59.540
+Então, como nós temos lá a nossa lib,
+
+53
+00:03:02.120 --> 00:03:04.540
+vai ter um serviço chamado de JWT.
+
+54
+00:03:04.680 --> 00:03:06.440
+Vou chamar de JWTService,
+
+55
+00:03:06.980 --> 00:03:09.480
+que a gente importa lá da lib.
+
+56
+00:03:11.520 --> 00:03:17.080
+E aqui, a gente acaba fazendo a geração do payload
+
+57
+00:03:17.220 --> 00:03:20.320
+que a gente quer que fique ali naquele segundo espaço do JWT.
+
+58
+00:03:20.680 --> 00:03:24.320
+Vamos pular aqui, eu queira que seja acrescentado o e-mail.
+
+59
+00:03:24.440 --> 00:03:26.720
+Vou acrescentar informações sensíveis.
+
+60
+00:03:27.740 --> 00:03:30.980
+Poderia colocar lá o nome do usuário.
+
+61
+00:03:33.980 --> 00:03:35.720
+E outras informações relevantes.
+
+62
+00:03:35.840 --> 00:03:37.480
+Permissões também e tudo mais.
+
+63
+00:03:38.280 --> 00:03:40.380
+Aí, aqui eu posso retornar.
+
+64
+00:03:42.080 --> 00:03:43.680
+Eu poderia retornar o token direto
+
+65
+00:03:43.820 --> 00:03:47.080
+ou poderia colocar dessa forma, o token de acesso.
+
+66
+00:03:48.020 --> 00:03:54.420
+Então, eu passo aqui o método sign com objeto,
+
+67
+00:03:54.540 --> 00:03:56.820
+ele vai me devolver uma string
+
+68
+00:03:56.940 --> 00:04:01.480
+e a gente está devolvendo aqui esse resultado.
+
+69
+00:04:01.880 --> 00:04:08.540
+Então, esse serviço ficaria aqui.
+
+70
+00:04:11.080 --> 00:04:15.620
+E agora nós temos que configurar o módulo do JWT
+
+71
+00:04:17.320 --> 00:04:18.320
+aqui.
+
+72
+00:04:18.440 --> 00:04:20.540
+Ou melhor, ele ficaria em providers.
+
+73
+00:04:20.680 --> 00:04:25.040
+Então, deixa eu colocar providers aqui,
+
+74
+00:04:25.180 --> 00:04:26.640
+aí vem imports,
+
+75
+00:04:27.820 --> 00:04:35.540
+aí utilizo o JWT-module.reditor.
+
+76
+00:04:38.380 --> 00:04:41.680
+E aí, a gente vai colocar aqui se a configuração dele,
+
+77
+00:04:41.820 --> 00:04:42.820
+por exemplo, vai ser global,
+
+78
+00:04:42.880 --> 00:04:50.160
+que aí o serviço de autenticação poderia ser acessível em outros lugares.
+
+79
+00:04:50.280 --> 00:04:53.380
+Aí, por enquanto aqui não tem essa necessidade.
+
+80
+00:04:53.920 --> 00:04:55.820
+Qual seria a chave criptográfica?
+
+81
+00:04:55.960 --> 00:04:58.480
+E aqui que está a chave da questão,
+
+82
+00:04:59.120 --> 00:05:01.480
+porque nós vamos passar um certificado público,
+
+83
+00:05:01.620 --> 00:05:03.420
+mas por enquanto aqui vai ser uma chave
+
+84
+00:05:03.560 --> 00:05:06.420
+que eu posso colocar um 23456, pode ser qualquer coisa.
+
+85
+00:05:07.160 --> 00:05:10.160
+Se você estiver usando esse tipo de chave única,
+
+86
+00:05:10.460 --> 00:05:15.020
+que seja algo muito grande, com muitos caracteres,
+
+87
+00:05:16.020 --> 00:05:18.020
+porque se alguém adivinhar a sua chave,
+
+88
+00:05:18.400 --> 00:05:22.360
+você está com a sua aplicação totalmente aberta.
+
+89
+00:05:23.460 --> 00:05:27.660
+E aqui eu posso passar também informações de como que
+
+90
+00:05:29.020 --> 00:05:31.260
+ele vai verificar.
+
+91
+00:05:34.060 --> 00:05:37.960
+Ele vai tanto gerar o token, como que ele vai gerar o token,
+
+92
+00:05:38.220 --> 00:05:39.960
+e na hora que ele vai fazer a verificação,
+
+93
+00:05:40.020 --> 00:05:41.700
+por exemplo, tem um spy in aqui,
+
+94
+00:05:41.820 --> 00:05:48.500
+que eu posso colocar que o token vale 60 segundos.
+
+95
+00:05:53.300 --> 00:05:54.300
+Então, show de bola.
+
+96
+00:05:56.700 --> 00:05:58.160
+É só isso que a gente precisa.
+
+97
+00:05:59.000 --> 00:06:00.700
+E claro que isso aqui poderia...
+
+98
+00:06:00.820 --> 00:06:02.200
+Eu tenho um REST 35,
+
+99
+00:06:02.320 --> 00:06:04.560
+eu posso pegar isso aqui de uma variável de ambiente.
+
+100
+00:06:05.220 --> 00:06:07.160
+Então, nós já temos o modo na nossa aplicação,
+
+101
+00:06:07.300 --> 00:06:09.300
+vamos criar aqui pelo menos um controller.
+
+102
+00:06:10.500 --> 00:06:15.900
+Para que a gente possa brincar e entender essa questão.
+
+103
+00:06:16.020 --> 00:06:22.020
+Então, aqui um alphi controller.
+
+104
+00:06:24.700 --> 00:06:26.960
+Um controller aqui em cima.
+
+105
+00:06:29.000 --> 00:06:30.860
+A gente pode colocar uma rota de alphi.
+
+106
+00:06:31.000 --> 00:06:33.500
+Esse aqui é só para que a gente possa brincar.
+
+107
+00:06:33.620 --> 00:06:35.800
+Aí eu vou ter aqui um POST.
+
+108
+00:06:35.800 --> 00:06:41.800
+Login, em que eu recebo um BORI.
+
+109
+00:06:46.540 --> 00:06:50.540
+E aí, eu pego aqui o meu serviço de autoindicação.
+
+110
+00:06:54.260 --> 00:06:57.460
+E aqui nós retornamos, eu posso retornar direto
+
+111
+00:06:58.840 --> 00:07:02.800
+a chamada do login, passo aqui o e-mail e o password do BORI,
+
+112
+00:07:02.940 --> 00:07:04.140
+e já está de bom trabalho.
+
+113
+00:07:04.140 --> 00:07:05.600
+Vamos registrar aqui, então.
+
+114
+00:07:06.480 --> 00:07:14.480
+Tenho a parte de controllers, alphi controller, certo?
+
+115
+00:07:17.080 --> 00:07:18.080
+Maravilha.
+
+116
+00:07:19.480 --> 00:07:22.080
+Então, agora vamos rodar aqui a nossa aplicação.
+
+117
+00:07:24.880 --> 00:07:26.880
+E eu posso fazer a minha chamadinha.
+
+118
+00:07:29.280 --> 00:07:30.680
+Vou fazer aqui um POST.
+
+119
+00:07:31.620 --> 00:07:33.620
+Vou fazer aqui um POST.
+
+120
+00:07:33.740 --> 00:07:38.740
+HTTP, dois pontos, barra, barra, localhost na porta 3000, barra, alphi.
+
+121
+00:07:38.880 --> 00:07:42.880
+E aqui a gente vai enviar um application JSON,
+
+122
+00:07:43.020 --> 00:07:45.020
+que a gente vai ter o e-mail.
+
+123
+00:07:48.920 --> 00:07:51.420
+Como a gente não está fazendo nada, ela pode ser qualquer coisa.
+
+124
+00:07:51.540 --> 00:07:53.540
+Vamos colocar admin, user, arroba...
+
+125
+00:07:56.940 --> 00:07:59.340
+admin, arroba, user.com,
+
+126
+00:08:00.340 --> 00:08:01.340
+e o password.
+
+127
+00:08:08.680 --> 00:08:10.680
+1, 2, 3, 4, 5, 6.
+
+128
+00:08:13.680 --> 00:08:15.880
+Eu tinha esquecido de fazer uma coisa aqui no serviço,
+
+129
+00:08:16.000 --> 00:08:17.000
+porque quando eu fui fazer um teste,
+
+130
+00:08:17.140 --> 00:08:22.140
+ele estava mostrando que o serviço do JWT era undefined,
+
+131
+00:08:22.280 --> 00:08:24.840
+ele tem que ter um injectable aqui, para ele ser injetável.
+
+132
+00:08:25.680 --> 00:08:28.680
+Então, agora vamos fazer aqui uma requisição,
+
+133
+00:08:28.940 --> 00:08:30.940
+e está lá o nosso token JWT,
+
+134
+00:08:31.080 --> 00:08:33.040
+um token bem menor que o do Keycloak,
+
+135
+00:08:33.180 --> 00:08:36.420
+principalmente porque o payload nosso é pequeno,
+
+136
+00:08:36.540 --> 00:08:39.220
+mas olha só a diferença do algoritmo criptográfico.
+
+137
+00:08:39.340 --> 00:08:42.540
+Nós temos o HS256,
+
+138
+00:08:43.620 --> 00:08:46.940
+não é o que está usando a chave assimétrica.
+
+139
+00:08:47.080 --> 00:08:50.020
+Então, aqui é o payload, está o nome e o e-mail,
+
+140
+00:08:50.140 --> 00:08:53.140
+e ele coloca pelo menos duas informações ali.
+
+141
+00:08:54.180 --> 00:08:57.240
+Ele foi criado aqui nesse timestamp,
+
+142
+00:08:57.340 --> 00:09:00.100
+e a data de expiração são 60 segundos.
+
+143
+00:09:00.240 --> 00:09:03.500
+Então, a minha chave aqui é 1, 2, 3, 4, 5, 6.
+
+144
+00:09:03.640 --> 00:09:07.740
+Está vendo que ele conseguiu verificar a assinatura do token?
+
+145
+00:09:07.880 --> 00:09:08.880
+Beleza.
+
+146
+00:09:09.500 --> 00:09:11.380
+Então, vamos criar agora.
+
+147
+00:09:11.500 --> 00:09:13.080
+A gente consegue emitir tokens.
+
+148
+00:09:13.200 --> 00:09:19.580
+Como que eu posso fazer para poder proteger as minhas rotas?
+
+149
+00:09:20.240 --> 00:09:22.180
+Então, nós vamos gerar um guardião.
+
+150
+00:09:23.040 --> 00:09:25.520
+Um guardião, ele vai ser...
+
+151
+00:09:25.640 --> 00:09:29.520
+Inclusive, esse conceito é puxado lá do Angular.
+
+152
+00:09:30.840 --> 00:09:35.640
+Ele vai ser um serviço que vai receber um contexto de execução,
+
+153
+00:09:35.780 --> 00:09:38.980
+que eu posso autenticar alguma coisa vindo do RaptMQ,
+
+154
+00:09:39.120 --> 00:09:40.920
+Apache Kafka, qualquer coisa.
+
+155
+00:09:41.480 --> 00:09:43.820
+Eu vou receber esse contexto e fazer uma validação
+
+156
+00:09:43.940 --> 00:09:46.880
+se eu o autorizo a executar aquele contexto.
+
+157
+00:09:47.220 --> 00:09:51.540
+Então, esse guardião vai executar antes do controller
+
+158
+00:09:51.640 --> 00:09:54.700
+ou de um consumidor que você tenha.
+
+159
+00:09:54.840 --> 00:09:57.800
+Então, a gente pode gerar esse cara aqui, o guard.
+
+160
+00:09:57.940 --> 00:10:00.840
+Eu vou chamar ele de alph também, tudo é alph.
+
+161
+00:10:01.800 --> 00:10:03.200
+Então, eu jogo ele para cá.
+
+162
+00:10:08.400 --> 00:10:10.900
+Aí, eu não quero nem trabalhar com esse teste aqui.
+
+163
+00:10:14.180 --> 00:10:15.180
+Então...
+
+164
+00:10:17.700 --> 00:10:19.100
+Tira essa pastinha.
+
+165
+00:10:20.100 --> 00:10:21.940
+Está vendo que até tem um símbolo do Angular ali,
+
+166
+00:10:22.060 --> 00:10:25.640
+segundo esse tema que eu estou utilizando.
+
+167
+00:10:26.260 --> 00:10:28.840
+Deixa eu ver se ele jogou esse alph em algum lugar.
+
+168
+00:10:29.800 --> 00:10:30.800
+Não.
+
+169
+00:10:31.240 --> 00:10:32.940
+É importante ver se ele não registrou.
+
+170
+00:10:33.060 --> 00:10:35.940
+Então, primeira coisa, ele vai ser um...
+
+171
+00:10:37.240 --> 00:10:42.240
+Na verdade, nem todo guardião depende de algum outro serviço.
+
+172
+00:10:42.360 --> 00:10:45.340
+Então, eu poderia passar ele direto onde eu quero usar.
+
+173
+00:10:45.580 --> 00:10:51.080
+Mas como ele vai depender do serviço de autenticação,
+
+174
+00:10:52.080 --> 00:10:54.580
+então, eu tenho que registrar ele como um serviço também.
+
+175
+00:10:54.700 --> 00:10:55.700
+Está aqui o nosso guardião.
+
+176
+00:10:55.840 --> 00:10:57.540
+Então, é uma classe que tem um injectable,
+
+177
+00:10:57.680 --> 00:10:59.880
+ele implementa esse canActivate,
+
+178
+00:11:00.400 --> 00:11:03.400
+que exige que seja implementado o método canActivate,
+
+179
+00:11:03.540 --> 00:11:05.340
+que recebe o contexto da execução.
+
+180
+00:11:05.680 --> 00:11:07.680
+Aqui, a gente já aprendeu o contexto.
+
+181
+00:11:07.800 --> 00:11:11.280
+Pode ser HTTP, pode ser RAPTMQ,
+
+182
+00:11:13.580 --> 00:11:14.900
+pode ser qualquer outra coisa.
+
+183
+00:11:15.000 --> 00:11:18.340
+E aí, eu tenho que devolver aqui ou um throwFalse,
+
+184
+00:11:18.700 --> 00:11:21.140
+ou uma promessa que devolve um throwFalse,
+
+185
+00:11:21.840 --> 00:11:25.440
+ou um observable do ReactVX que devolve um throwFalse.
+
+186
+00:11:25.560 --> 00:11:28.740
+Então, ele vai saber se ele vai trabalhar...
+
+187
+00:11:30.600 --> 00:11:33.500
+Se ele vai poder ativar a execução do contexto
+
+188
+00:11:33.640 --> 00:11:35.940
+através do valor booleano.
+
+189
+00:11:36.400 --> 00:11:40.200
+Então, a gente pode pegar aqui a requisição,
+
+190
+00:11:40.760 --> 00:11:42.440
+pegando o contexto,
+
+191
+00:11:43.300 --> 00:11:46.500
+e convertendo ele para HTTP, getRequest.
+
+192
+00:11:46.640 --> 00:11:49.500
+Vamos supor que a gente enviasse aqui...
+
+193
+00:11:50.480 --> 00:11:52.000
+Eu quero proteger...
+
+194
+00:11:53.380 --> 00:11:55.100
+Vou criar uma rota protegida.
+
+195
+00:11:58.300 --> 00:11:59.300
+Protected.
+
+196
+00:12:00.300 --> 00:12:02.540
+Então, eu só posso acessar essa rota aqui,
+
+197
+00:12:02.680 --> 00:12:04.180
+se eu tiver protegido.
+
+198
+00:12:05.580 --> 00:12:07.080
+Vamos criar aqui um get.
+
+199
+00:12:07.200 --> 00:12:08.200
+Get.
+
+200
+00:12:08.600 --> 00:12:09.860
+Get.
+
+201
+00:12:11.460 --> 00:12:12.460
+Então...
+
+202
+00:12:19.800 --> 00:12:21.760
+A gente acaba fazendo aqui...
+
+203
+00:12:21.900 --> 00:12:24.860
+Eu coloquei um prefixo na rota, alph ali.
+
+204
+00:12:25.300 --> 00:12:27.960
+Então, aqui seria barra...
+
+205
+00:12:30.260 --> 00:12:32.760
+Não é só fazer um get, que eu tenho um barra...
+
+206
+00:12:35.300 --> 00:12:36.460
+Não é barra protected,
+
+207
+00:12:36.560 --> 00:12:38.600
+é porque eu coloquei o método como protected.
+
+208
+00:12:38.720 --> 00:12:41.620
+Um é get, outro é post, então, posso acessar aqui da mesma forma.
+
+209
+00:12:42.000 --> 00:12:44.120
+Então, aqui eu passaria um authorization
+
+210
+00:12:44.260 --> 00:12:45.420
+com um tipo...
+
+211
+00:12:45.560 --> 00:12:47.820
+Isso aqui é apenas um escopo, que é o bearer,
+
+212
+00:12:48.100 --> 00:12:50.420
+passando aqui o token JWT.
+
+213
+00:12:50.760 --> 00:12:52.620
+Então, aqui no meu guardião,
+
+214
+00:12:52.760 --> 00:12:56.460
+a ideia é justamente que eu capture a minha request
+
+215
+00:12:57.400 --> 00:13:00.460
+e agora eu quero extrair o meu token daqui.
+
+216
+00:13:00.860 --> 00:13:04.620
+Então, eu poderia pegar a minha request...
+
+217
+00:13:05.220 --> 00:13:09.220
+Aqui seria até interessante que a gente colocasse o tipo dessa request,
+
+218
+00:13:09.360 --> 00:13:11.560
+que é o tipo request lá do Express,
+
+219
+00:13:11.680 --> 00:13:13.580
+porque por debaixo dos canos é Express.
+
+220
+00:13:14.220 --> 00:13:16.820
+Então, eu tenho aqui headers...
+
+221
+00:13:19.320 --> 00:13:21.620
+E eu posso pegar o authorization.
+
+222
+00:13:23.420 --> 00:13:28.020
+E aí, do authorization, nós vamos tentar fazer um split,
+
+223
+00:13:28.160 --> 00:13:30.760
+porque aqui eu vou ter um bearer.
+
+224
+00:13:35.620 --> 00:13:36.880
+Mais o meu token.
+
+225
+00:13:37.020 --> 00:13:39.480
+Então, se eu fizer um split com um vazio...
+
+226
+00:13:41.660 --> 00:13:45.680
+E pegar a posição 1, eu estaria pegando o meu token.
+
+227
+00:13:46.560 --> 00:13:49.480
+E aí eu verifico, por exemplo, não tem o meu token...
+
+228
+00:13:51.880 --> 00:13:55.020
+Posso retornar aqui, fazer um throw new...
+
+229
+00:13:57.080 --> 00:14:02.160
+Unauthorized exception, que vai retornar um 401, por exemplo.
+
+230
+00:14:05.180 --> 00:14:06.180
+Tá?
+
+231
+00:14:07.220 --> 00:14:08.780
+Então, vamos fazer aqui o seguinte.
+
+232
+00:14:08.920 --> 00:14:10.580
+Eu vou chegar...
+
+233
+00:14:13.180 --> 00:14:17.480
+no meu controller e eu coloco assim, use guards,
+
+234
+00:14:17.920 --> 00:14:19.580
+passando um new auth guard.
+
+235
+00:14:19.720 --> 00:14:20.980
+Por enquanto, ele não tem dependência nenhuma,
+
+236
+00:14:21.120 --> 00:14:22.780
+eu posso instanciar ele dessa forma.
+
+237
+00:14:24.320 --> 00:14:28.360
+Agora, vamos rodar aqui a nossa API.
+
+238
+00:14:30.760 --> 00:14:34.480
+Está aí, ao rodar aqui, se eu não enviar nada,
+
+239
+00:14:34.620 --> 00:14:36.280
+vamos ver o que vai acontecer.
+
+240
+00:14:37.920 --> 00:14:39.020
+Está vendo 401.
+
+241
+00:14:40.360 --> 00:14:42.780
+Certo? Então, eu não consegui capturar nada ali.
+
+242
+00:14:45.160 --> 00:14:48.160
+Aí, depois, se eu tenho o meu token,
+
+243
+00:14:48.280 --> 00:14:51.480
+eu vou tentar fazer a verificação ali, se ele é válido,
+
+244
+00:14:51.620 --> 00:14:52.760
+e também verificar...
+
+245
+00:14:53.360 --> 00:14:54.960
+Posso verificar várias coisas,
+
+246
+00:14:55.220 --> 00:14:59.160
+mas aí a gente vai precisar do serviço do JWT.
+
+247
+00:14:59.660 --> 00:15:06.160
+Então, JWTService, é do tipo JWTService.
+
+248
+00:15:08.820 --> 00:15:10.620
+Aí, para poder fazer essa verificação,
+
+249
+00:15:10.760 --> 00:15:14.760
+eu faço this JWTService, verify.
+
+250
+00:15:17.860 --> 00:15:19.660
+Dá para usar o verify...
+
+251
+00:15:21.300 --> 00:15:24.900
+Não precisa nem ser o async, porque ele tem um async também.
+
+252
+00:15:25.560 --> 00:15:27.160
+Eu passo aqui o meu token...
+
+253
+00:15:29.160 --> 00:15:32.420
+E passo qual é o meu secret, que é 1, 2, 3, 4, 5, 6,
+
+254
+00:15:32.560 --> 00:15:34.520
+que é a minha chave que está definida...
+
+255
+00:15:36.820 --> 00:15:40.420
+aqui no meu módulo de autenticação.
+
+256
+00:15:44.460 --> 00:15:45.960
+Isso aqui, às vezes, pode retornar,
+
+257
+00:15:46.100 --> 00:15:49.060
+dependendo do formato do token,
+
+258
+00:15:49.200 --> 00:15:53.020
+posso ter um token, mas alguém passou alguma coisa totalmente absurda,
+
+259
+00:15:53.160 --> 00:15:54.200
+eu posso ter um erro.
+
+260
+00:15:54.720 --> 00:15:58.600
+Então, a gente acaba retornando esse unauthorized aqui de qualquer maneira.
+
+261
+00:15:59.920 --> 00:16:03.220
+Então, isso aqui acaba retornando para a gente o payload.
+
+262
+00:16:04.420 --> 00:16:07.900
+Pega aquela segunda parte do token que já está codificada,
+
+263
+00:16:08.020 --> 00:16:10.660
+e eu poderia colocar ali na minha request,
+
+264
+00:16:11.660 --> 00:16:13.160
+numa posição user,
+
+265
+00:16:14.320 --> 00:16:19.260
+que ficaria disponível para que eu possa acessar lá no controller.
+
+266
+00:16:21.220 --> 00:16:23.120
+Então, no final das contas aqui,
+
+267
+00:16:24.600 --> 00:16:25.960
+eu retorno um true.
+
+268
+00:16:26.960 --> 00:16:31.960
+Se ele acabar caindo no catch, ele vai instaurar um erro.
+
+269
+00:16:33.300 --> 00:16:34.300
+Maravilha.
+
+270
+00:16:34.420 --> 00:16:36.220
+Então, vamos rodar aqui novamente.
+
+271
+00:16:37.260 --> 00:16:40.960
+Não tenho nada, então, peguei aqui o meu token.
+
+272
+00:16:42.500 --> 00:16:48.460
+Agora, authorization, bearer, passando o meu token.
+
+273
+00:16:52.220 --> 00:16:53.760
+E agora, eu posso pegar o meu token,
+
+274
+00:16:54.760 --> 00:16:57.760
+e ainda eu estou desautorizado.
+
+275
+00:16:57.900 --> 00:16:59.760
+Deixa eu ver se eu não cometi nenhuma gafe aqui.
+
+276
+00:16:59.900 --> 00:17:05.900
+E claro, agora, como ele precisa do JWTCS,
+
+277
+00:17:06.020 --> 00:17:07.760
+é aquela mesma situação lá do filter.
+
+278
+00:17:08.760 --> 00:17:12.760
+Eu tenho que registrar, ele já está registrado aqui, na verdade,
+
+279
+00:17:12.900 --> 00:17:18.760
+e no controller, eu tenho que chamar ele como apenas uma classe.
+
+280
+00:17:19.760 --> 00:17:23.760
+Como o token dura 60 segundos, vamos gerar aqui um novo.
+
+281
+00:17:31.760 --> 00:17:33.760
+Ele acabou retornando...
+
+282
+00:17:35.760 --> 00:17:38.760
+Ele deu certo, é por causa do nosso oper,
+
+283
+00:17:38.900 --> 00:17:40.760
+eu não posso retornar um texto dessa forma,
+
+284
+00:17:40.900 --> 00:17:42.760
+tem que ser pelo menos um...
+
+285
+00:17:42.760 --> 00:17:45.760
+Colocar um name, ok.
+
+286
+00:17:48.760 --> 00:17:50.760
+Vamos fazer a chamada novamente, está aí.
+
+287
+00:17:52.760 --> 00:17:55.760
+Se eu não passar um token válido,
+
+288
+00:17:57.760 --> 00:17:59.760
+ele vai retornar o 401.
+
+289
+00:17:59.900 --> 00:18:03.760
+Então, isso aqui é a essência da autenticação JWT com o NEST.
+
+290
+00:18:03.900 --> 00:18:06.760
+Eu tenho o guardião, que faz a verificação.
+
+291
+00:18:06.760 --> 00:18:12.760
+Ele pode ser usado diretamente em cima de uma ação do controller,
+
+292
+00:18:12.900 --> 00:18:16.760
+pode ser usado até lá no REPT-MQ, que não faria sentido nenhum.
+
+293
+00:18:17.760 --> 00:18:20.760
+E também eu posso usar ele de forma global, se eu quiser.
+
+294
+00:18:20.900 --> 00:18:24.760
+Mas de forma global, não sei se você tem todas as rotas da sua aplicação,
+
+295
+00:18:24.900 --> 00:18:26.760
+que...
+
+296
+00:18:28.760 --> 00:18:32.760
+Tudo de forma global, não sei se você tem todas as rotas da sua aplicação,
+
+297
+00:18:32.760 --> 00:18:37.760
+que tudo da sua API tem que estar autenticado,
+
+298
+00:18:37.900 --> 00:18:39.760
+isso é muito pouco provável.
+
+299
+00:18:39.900 --> 00:18:42.760
+Então, é melhor que a gente use em cima do próprio controller.
+
+300
+00:18:42.900 --> 00:18:44.760
+Se eu usar o UseGuard,
+
+301
+00:18:44.900 --> 00:18:50.760
+aqui todas as rotas seriam exigidas a autenticação.
+
+302
+00:18:50.900 --> 00:18:53.760
+Mas aqui não seria legal, porque o login é aberto.
+
+303
+00:18:53.900 --> 00:18:57.760
+Mas, por exemplo, se eu estivesse lá em um controller de categoria,
+
+304
+00:18:58.760 --> 00:19:01.760
+eu poderia colocar aqui, e vai ser assim que a gente vai fazer
+
+305
+00:19:01.900 --> 00:19:03.760
+para gerar essa autenticação aí.
+
+306
+00:19:03.900 --> 00:19:08.760
+Mas a primeira questão é ter o nosso modo de autenticação configurado,
+
+307
+00:19:08.900 --> 00:19:10.760
+ver como que funciona, para a gente poder dar prosseguimento.
+
+308
+00:19:10.900 --> 00:19:14.760
+Então, pessoal, vamos seguir a nossa saga, é isso aí, e até a próxima.
+

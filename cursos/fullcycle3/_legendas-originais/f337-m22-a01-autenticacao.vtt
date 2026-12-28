@@ -1,0 +1,442 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.840
+Olá, seja muito bem-vindo a mais uma aula aqui do nosso curso, e seja muito bem-vindo
+
+2
+00:00:03.840 --> 00:00:08.040
+também a mais um módulo. Nós estamos na reta final do desenvolvimento da API do
+
+3
+00:00:08.040 --> 00:00:11.580
+Catálogo de Vídeos, e neste módulo nós trataremos de um conteúdo adicional. Nós
+
+4
+00:00:11.580 --> 00:00:15.240
+falaremos sobre alguns tópicos que nós já abordamos lá no curso do Admin do
+
+5
+00:00:15.240 --> 00:00:19.280
+Catálogo de Vídeos, e nós vamos abordá-los aqui também para a API do Catálogo de
+
+6
+00:00:19.280 --> 00:00:22.920
+Vídeos de uma forma mais resumida. Em primeiro lugar, nós trabalharemos com
+
+7
+00:00:22.920 --> 00:00:28.240
+autenticação e autorização. Neste momento, a nossa API GraphQL está aberta, então, se
+
+8
+00:00:28.240 --> 00:00:31.720
+nós publicarmos, qualquer um poderá acessar. Todos os nossos filtros estão
+
+9
+00:00:31.720 --> 00:00:35.400
+acessíveis para qualquer usuário. Agora, nós vamos trabalhar para nós
+
+10
+00:00:35.400 --> 00:00:39.520
+habilitarmos a autenticação e autorização. Para isso, nós precisamos
+
+11
+00:00:39.520 --> 00:00:43.920
+primeiro adicionar dois packages aqui no nosso projeto de API. Então, eu já vou
+
+12
+00:00:43.920 --> 00:00:49.200
+colocá-los aqui para nós darmos uma olhada em quais packages nós precisamos.
+
+13
+00:00:49.200 --> 00:00:53.360
+Nós precisamos primeiro do Hot Chocolate, Asp.NET Core e Autorization.
+
+14
+00:00:53.360 --> 00:00:59.120
+Estou utilizando a versão 13.5.1, que é a mesma versão do package Hot Chocolate
+
+15
+00:00:59.120 --> 00:01:02.600
+Asp.NET Core. Inclusive, eu vou colocá-lo aqui embaixo.
+
+16
+00:01:02.600 --> 00:01:06.160
+Essa versão deve ser exatamente igual para os dois packages, não pode ter
+
+17
+00:01:06.160 --> 00:01:09.880
+alteração. Então, esse cara aqui é o cara responsável pela parte de
+
+18
+00:01:09.880 --> 00:01:15.800
+autenticação e autorização, quando se refere à utilização do Hot Chocolate.
+
+19
+00:01:15.800 --> 00:01:20.000
+Nós precisamos também do Kikloke Auth Services Authentication. Estou
+
+20
+00:01:20.000 --> 00:01:26.640
+utilizando a versão 1.6.0. E nós precisamos, claro, de
+
+21
+00:01:26.640 --> 00:01:31.520
+utilizar esse package, porque nós estamos trabalhando com o Kikloke, e nós
+
+22
+00:01:31.520 --> 00:01:38.120
+precisamos que o token seja validado utilizando o Identity Server
+
+23
+00:01:38.120 --> 00:01:42.680
+do Kikloke. Beleza? Então, já temos aqui os dois packages que
+
+24
+00:01:42.680 --> 00:01:47.400
+nós precisávamos incluir. Eu vou voltar na aplicação, vamos dar uma olhada aqui
+
+25
+00:01:47.400 --> 00:01:52.280
+no nosso App Settings de Desenvolvimento, onde nós precisamos agora, claro, colocar
+
+26
+00:01:52.280 --> 00:01:56.040
+as configurações relacionadas ao Kikloke, que são exatamente iguais às
+
+27
+00:01:56.040 --> 00:01:59.880
+configurações que nós utilizamos lá no Admin. Então, nós estamos utilizando aqui
+
+28
+00:01:59.880 --> 00:02:06.840
+principalmente o Auth Server URL, Kikloke 8080, e o Realm FC3 CodeFlix, e o nosso
+
+29
+00:02:06.840 --> 00:02:12.920
+Resource é FC3 Catalog Admin. Estou deixando aqui o Secret no próprio App Settings,
+
+30
+00:02:12.920 --> 00:02:16.880
+porque esse Secret aqui é utilizado só na minha máquina, só localmente, então
+
+31
+00:02:16.880 --> 00:02:21.200
+por isso que eu estou subindo, mas tenha muito cuidado com o Secret. Beleza? Então,
+
+32
+00:02:21.200 --> 00:02:25.760
+temos aqui a nossa configuração. Estou considerando, claro, que nós iremos
+
+33
+00:02:25.760 --> 00:02:30.200
+utilizar a nossa aplicação aqui no ambiente local utilizando o Docker,
+
+34
+00:02:30.200 --> 00:02:34.640
+nós saremos no Debug utilizando o Docker. Mas, caso você não utilize o Docker, é
+
+35
+00:02:34.640 --> 00:02:39.600
+preciso um novo App Settings, da mesma forma como eu mostrei pra você no módulo
+
+36
+00:02:39.600 --> 00:02:45.080
+anterior, lá no Admin Catálogo de Vídeos. Então, para possibilitar esse Debug
+
+37
+00:02:45.080 --> 00:02:50.280
+fora do Docker, eu farei o seguinte, eu vou criar uma cópia desse App Settings,
+
+38
+00:02:50.280 --> 00:02:57.040
+onde eu vou chamar aqui o arquivo de AppSettings.docker.json, que vai manter as
+
+39
+00:02:57.040 --> 00:03:01.560
+configurações do Docker, assim como nós temos. Já no arquivo AppSettings.development,
+
+40
+00:03:01.560 --> 00:03:05.800
+aqui sim nós teremos algumas alterações. Primeiro, vamos colocar local
+
+41
+00:03:05.800 --> 00:03:11.240
+roxo para o Elasticsearch, vamos colocar local roxo também para o Kafka,
+
+42
+00:03:11.240 --> 00:03:15.920
+agora nós precisamos alterar a porta, antes era 9092 para a comunicação na
+
+43
+00:03:15.920 --> 00:03:21.640
+mesma rede, agora precisamos utilizar a porta 9094, tá. Isso nós conseguimos
+
+44
+00:03:21.640 --> 00:03:26.240
+observar aqui no ambiente sandbox, se nós abrirmos Docker Compose, nós teremos
+
+45
+00:03:26.240 --> 00:03:32.520
+aqui a nossa definição, onde nós mapeamos as portas 9092 e 9094. E aqui no
+
+46
+00:03:32.520 --> 00:03:37.520
+Kafka Listeners, nós temos que a porta de comunicação interna é 9092, já para a
+
+47
+00:03:37.520 --> 00:03:43.280
+comunicação externa, 9094, tá. É por isso que nós colocamos aqui 9094,
+
+48
+00:03:43.280 --> 00:03:50.080
+faremos a mesma coisa para os demais tópicos, beleza.
+
+49
+00:03:50.080 --> 00:03:56.520
+Já ajustamos aqui o Kafka, agora precisamos ajustar também o nosso HTTP Client, que na
+
+50
+00:03:56.520 --> 00:04:01.160
+minha máquina, eu vou colocar aqui para rodar na porta 5000, tá. Esta aqui é a porta
+
+51
+00:04:01.160 --> 00:04:07.440
+que eu tenho configurado para rodar aqui na minha máquina, beleza. Aqui para o
+
+52
+00:04:07.440 --> 00:04:12.800
+keycloak, nós vamos utilizar localhost também, e aqui também localhost, tá, beleza.
+
+53
+00:04:12.800 --> 00:04:17.840
+Temos aqui agora o nosso F7 já configurado, agora por fim, nós faremos o
+
+54
+00:04:17.840 --> 00:04:24.200
+seguinte, nós já adicionamos os packages, tudo certo aqui, vamos agora trabalhar no
+
+55
+00:04:24.200 --> 00:04:28.160
+nosso programa, tá. Nós precisamos dizer para a nossa aplicação que agora nós
+
+56
+00:04:28.160 --> 00:04:33.640
+iremos utilizar a autenticação, e para isso nós faremos o seguinte, primeiro nós
+
+57
+00:04:33.640 --> 00:04:38.240
+vamos aqui utilizar o nosso builder.services para adicionar as
+
+58
+00:04:38.240 --> 00:04:43.720
+configurações do keycloak a partir do nosso configuration, tá. Então dessa forma
+
+59
+00:04:43.720 --> 00:04:47.920
+nós iremos ler as configurações que nós acabamos de adicionar no AppSeries, e
+
+60
+00:04:47.920 --> 00:04:52.560
+aqui a nossa aplicação agora já irá se comunicar com o keycloak de acordo com as
+
+61
+00:04:52.560 --> 00:04:56.680
+configurações que nós definimos para fazer essa validação, perfeito.
+
+62
+00:04:56.680 --> 00:05:00.800
+Além disso, nós precisamos também utilizar algo aqui específico do
+
+63
+00:05:00.800 --> 00:05:07.280
+HotChocolate, que é o seguinte, após addGraphQLServer, nós vamos colocar o
+
+64
+00:05:07.280 --> 00:05:14.240
+addAuthorization, tá, esse addAuthorization é importante que seja depois do addGraphQLServer,
+
+65
+00:05:14.240 --> 00:05:17.840
+porque nós veremos que nós vamos ter um outro addAuthorization na próxima
+
+66
+00:05:17.840 --> 00:05:22.760
+aula, porém antes do addGraphQLServer, nós vamos entender o porquê, beleza.
+
+67
+00:05:22.760 --> 00:05:28.400
+Então, temos aqui já o ajuste, agora por fim, nós vamos alterar esse useAuthorization
+
+68
+00:05:28.400 --> 00:05:32.280
+por useAuthentication, tá, já que nós estamos trabalhando simplesmente com
+
+69
+00:05:32.280 --> 00:05:37.800
+autenticação nesse primeiro momento. Autenticação é quando nós, é quando a
+
+70
+00:05:37.800 --> 00:05:43.280
+aplicação ela verifica se você é quem de fato você diz ser. Autorização refere-se
+
+71
+00:05:43.280 --> 00:05:48.320
+às permissões que esse usuário, que esse token possui, tá, então vamos
+
+72
+00:05:48.320 --> 00:05:53.120
+trabalhar agora com autenticação. E bom, dessa forma aqui nós já temos a
+
+73
+00:05:53.120 --> 00:05:58.800
+nossa aplicação com autenticação, mas nós veremos que nós não teremos um
+
+74
+00:05:58.800 --> 00:06:03.160
+bloqueio automaticamente dos endpoints. Então, se nós enviarmos uma requisição
+
+75
+00:06:03.160 --> 00:06:09.320
+sem nenhum token específico, ainda assim nós vamos conseguir executar essa chamada
+
+76
+00:06:09.320 --> 00:06:14.440
+e vamos ter o retorno da nossa requisição, tá. O que muda é o seguinte, se nós
+
+77
+00:06:14.440 --> 00:06:19.360
+acessarmos aqui qualquer uma das nossas queries ou mutations, nós podemos
+
+78
+00:06:19.680 --> 00:06:27.040
+adicionar aqui um Claims Principle. Beleza, Claims Principle, e agora eu vou
+
+79
+00:06:27.040 --> 00:06:31.960
+colocar um endpoint aqui, vou colocar a aplicação para executar, enquanto ela
+
+80
+00:06:31.960 --> 00:06:36.600
+executa eu vou obter um token de acesso, então deixa eu executar aqui para o
+
+81
+00:06:36.600 --> 00:06:41.280
+usuário admin, tá, esse cara aqui ele está no grupo de administradores, então eu vou
+
+82
+00:06:41.280 --> 00:06:46.360
+pegar esse token, temos aqui já o Swagger, mas eu já tenho aqui em outro lugar, só
+
+83
+00:06:46.360 --> 00:06:53.600
+um momento, já tenho aqui esse cara aberto, já tenho a minha aplicação
+
+84
+00:06:53.600 --> 00:06:59.720
+aberta em outra aba, eu vou colar esse token aqui, então para nós verificarmos, ou
+
+85
+00:06:59.720 --> 00:07:03.720
+para nós passarmos aqui o nosso token, nós fazemos a mesma coisa como se nós
+
+86
+00:07:03.720 --> 00:07:09.800
+estivéssemos trabalhando com uma API Rache, tá, nós passamos o token através do
+
+87
+00:07:09.800 --> 00:07:15.200
+header authorization, então temos aqui o Bear e temos o nosso token, aqui eu estou
+
+88
+00:07:15.200 --> 00:07:21.400
+habilitando a aba HTTP headers aqui no nosso Banana Cake Pop, tá, então agora com
+
+89
+00:07:21.400 --> 00:07:27.440
+esse header eu vou fazer essa chamada do nosso January, beleza, vamos verificar aqui,
+
+90
+00:07:27.440 --> 00:07:33.360
+assim, claro que nós não pararemos aqui, porque eu coloquei a aplicação para
+
+91
+00:07:33.360 --> 00:07:38.240
+executar e não para fazer debug, tá, então vou parar a execução, vou iniciar a
+
+92
+00:07:38.240 --> 00:07:43.680
+aplicação novamente, beleza, a aplicação está sendo iniciada,
+
+93
+00:07:43.680 --> 00:07:48.400
+abriu aqui uma aba, vou fechar e agora vou executar de novo a mesma requisição,
+
+94
+00:07:48.400 --> 00:07:53.440
+agora sim em modo debug, vamos verificar se o nosso, se a nossa aplicação vai parar
+
+95
+00:07:53.440 --> 00:07:58.560
+no nosso breakpoint, perfeito, está aqui, parou no nosso breakpoint, agora se nós
+
+96
+00:07:58.560 --> 00:08:03.120
+observarmos claims principal, nós teremos aqui uma série de claims,
+
+97
+00:08:03.120 --> 00:08:07.840
+tá, nós podemos ver aqui em result que nós temos uma data de expiração, uma data
+
+98
+00:08:07.840 --> 00:08:12.640
+de emissão, nós temos aqui, por exemplo, o nosso realm, temos o audience e nós
+
+99
+00:08:12.640 --> 00:08:18.520
+podemos observar também as nossas roles, tá, se nós abrirmos aqui realm access, nós
+
+100
+00:08:18.520 --> 00:08:24.400
+teremos aqui, por exemplo, as nossas roles que contém catalog admin, então aqui nós
+
+101
+00:08:24.400 --> 00:08:27.760
+já temos as nossas claims, nós já poderíamos fazer uma validação
+
+102
+00:08:27.760 --> 00:08:32.600
+utilizando esse claims principal, já poderíamos utilizar, por exemplo, o e-mail
+
+103
+00:08:32.600 --> 00:08:37.000
+do usuário, alguma informação do usuário para customizar essa chamada de acordo
+
+104
+00:08:37.000 --> 00:08:41.800
+com o usuário que está solicitando, então nós já temos aqui o nosso claims principal,
+
+105
+00:08:41.800 --> 00:08:48.040
+beleza, a questão, como eu já expliquei, é que nós não estamos, neste
+
+106
+00:08:48.040 --> 00:08:53.720
+momento, fazendo o bloqueio da requisição para usuários não autenticados, então se eu
+
+107
+00:08:53.720 --> 00:08:58.840
+fizer essa chamada aqui sem passar o token de autorização, eu ainda sim terei
+
+108
+00:08:58.840 --> 00:09:03.920
+acesso aos meus recursos, tá, mas nós falaremos sobre como bloquear isso na
+
+109
+00:09:03.920 --> 00:09:08.960
+próxima aula, onde nós falaremos sobre autorização, beleza, espero que você esteja
+
+110
+00:09:08.960 --> 00:09:12.200
+gostando, vejo você lá!
+

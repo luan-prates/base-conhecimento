@@ -1,0 +1,370 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.800
+Continuando aqui na nossa entidade categoria, agora nós vamos implementar primeiramente
+
+2
+00:00:04.800 --> 00:00:11.360
+o teste, óbvio, depois fazer o processo de edição de uma categoria, porque tem o seguinte,
+
+3
+00:00:11.360 --> 00:00:15.320
+algo comum, no final das contas, embora a gente não está pensando no banco de dados,
+
+4
+00:00:15.320 --> 00:00:18.560
+mas algo que hora ou outra vai acontecer, a gente vai pegar essa nossa categoria, essa
+
+5
+00:00:18.560 --> 00:00:21.520
+nossa entidade, e vai persistir ela no banco de dados.
+
+6
+00:00:21.520 --> 00:00:25.960
+Uma vez que eu persisti ela no banco de dados, depois tem o nosso processo de recuperar essa
+
+7
+00:00:25.960 --> 00:00:28.600
+categoria do banco de dados, embora a gente nem tenha percebido o banco de dados, mas
+
+8
+00:00:28.600 --> 00:00:32.280
+é interessante entender todo esse fluxo, o que vai acontecer uma hora ou outra.
+
+9
+00:00:32.280 --> 00:00:35.960
+Em resumo, então, eu vou pegar essa categoria do banco, vou criar a categoria com os dados
+
+10
+00:00:35.960 --> 00:00:40.320
+dessa categoria que está persistindo no banco, ou seja, com aquele ID, e depois a gente vai
+
+11
+00:00:40.320 --> 00:00:45.000
+tratar essa ID de uma forma bem específica, aí eu vou pegar o name que já está no banco,
+
+12
+00:00:45.000 --> 00:00:48.080
+a description, ou seja, eu vou ter os dados dessa categoria.
+
+13
+00:00:48.080 --> 00:00:54.080
+Um ponto importante de entidade é que ela pode sofrer modificações, isso faz parte,
+
+14
+00:00:54.080 --> 00:00:58.520
+ou seja, eu não posso mudar o ID dela, o identificador dessa categoria é único,
+
+15
+00:00:58.520 --> 00:01:04.520
+independente de onde eu esteja ela, essa entidade, é único, mas o name eu posso mudar, a description
+
+16
+00:01:04.520 --> 00:01:09.240
+eu posso mudar, o ativo e ativo, a gente já viu que a gente mudou ali, através dos métodos.
+
+17
+00:01:09.240 --> 00:01:12.680
+Então agora eu vou implementar esse update, então, primeiramente, eu vou fazer aqui um
+
+18
+00:01:12.680 --> 00:01:16.040
+teste, que depois eu vou modificar ele, depois a gente vai trabalhar com as questões do
+
+19
+00:01:16.040 --> 00:01:24.040
+ID, mas eu vou criar aqui um update, primeiramente o teste, e depois a gente vai fazer a implementação.
+
+20
+00:01:24.040 --> 00:01:29.440
+Então, vamos implementar o teste, unit, vamos aqui no nosso categoria unit test, nós
+
+21
+00:01:29.440 --> 00:01:40.440
+agora vamos fazer o nosso teste update, teste update, então eu vou criar uma nova categoria,
+
+22
+00:01:40.440 --> 00:01:49.600
+vou copiar dessa aqui de cima, que tem mais informações, nesse caso aqui, por enquanto
+
+23
+00:01:49.600 --> 00:01:54.840
+eu estou criando a nova categoria, eu não estou passando, ou seja, não trabalhando
+
+24
+00:01:54.840 --> 00:01:58.680
+com as questões de ID, que é um value object, ou seja, ele vai, quando eu criei um novo
+
+25
+00:01:58.680 --> 00:02:02.640
+objeto de categoria, ele já vai me devolver esse ID pronto, a categoria tem que me devolver
+
+26
+00:02:02.640 --> 00:02:08.080
+exatamente qual ID que é para persistir no banco, porém, quando eu for editar, eu já
+
+27
+00:02:08.080 --> 00:02:11.760
+tenho essa categoria, porque com esse ID que eu consigo identificar qual categoria é,
+
+28
+00:02:11.760 --> 00:02:16.400
+ou seja, qual entidade que eu estou lidando no sistema, então, o que a gente vai fazer?
+
+29
+00:02:16.400 --> 00:02:19.400
+A gente vai simular um processo de update real, ou seja, eu não estou criando uma nova
+
+30
+00:02:19.400 --> 00:02:24.560
+categoria, eu simplesmente estou criando um objeto da categoria, da nossa entidade, que
+
+31
+00:02:24.560 --> 00:02:26.920
+já existe, como que eu sei que ele já existe?
+
+32
+00:02:26.920 --> 00:02:33.120
+Porque o ID é o mesmo, por enquanto, como o nosso ID é do tipo string, eu vou criar
+
+33
+00:02:33.120 --> 00:02:44.120
+aqui uma variável chamada o ID, que vai ser o valor, e vou passar aqui, hash, ID, value.
+
+34
+00:02:44.120 --> 00:02:50.000
+Ok, por enquanto é um valor fake, depois a gente vai ter os processos para trabalhar
+
+35
+00:02:50.000 --> 00:02:56.680
+com o value object, legal, então, aqui no ID, eu vou falar que eu estou manipulando
+
+36
+00:02:56.680 --> 00:03:01.000
+a categoria cujo ID é esse daqui, e os values, é justamente os values que estavam no banco
+
+37
+00:03:01.000 --> 00:03:05.480
+de dados, por exemplo, ou seja, eu estou lidando com essa categoria em específico,
+
+38
+00:03:05.480 --> 00:03:09.400
+e agora nós vamos fazer o update dela, ou seja, eu vou atualizar os dados dela, passar
+
+39
+00:03:09.400 --> 00:03:14.280
+novas informações, como por exemplo, eu posso atualizar o name e a description, então
+
+40
+00:03:14.280 --> 00:03:26.080
+lá na nossa categoria, ela vai ter o meta-update, aqui é uma verdadeira, porque a gente ainda
+
+41
+00:03:26.080 --> 00:03:28.680
+não tem esses values, e o que é que eu posso passar para lá?
+
+42
+00:03:28.680 --> 00:03:34.320
+O name eu preciso passar, é um parâmetro obrigatório, então name, vou passar, por
+
+43
+00:03:34.320 --> 00:03:43.280
+exemplo, new name, e eu posso ou não passar a categoria, eu posso implementar uma forma
+
+44
+00:03:43.280 --> 00:03:49.280
+que, por exemplo, eu não passe a categoria, e na própria entidade categoria eu verifico
+
+45
+00:03:49.280 --> 00:03:54.160
+se passou esse valor, se passou, eu atualizo, se não passou, eu deixo o valor chatinho,
+
+46
+00:03:54.160 --> 00:03:57.480
+ou eu posso obrigar também a passar essa categoria, tanto faz, o importante é você
+
+47
+00:03:57.480 --> 00:04:02.160
+entender a sua dinâmica de update, no nosso executivo eu não preciso mudar esse valor
+
+48
+00:04:02.160 --> 00:04:06.200
+no update, a gente vai trabalhar nesses dois, o id você nunca vai mudar, porque esse id
+
+49
+00:04:06.200 --> 00:04:22.840
+é o que identifica a categoria, agora aqui eu vou passar a description, new desk, perfeito,
+
+50
+00:04:22.840 --> 00:04:27.120
+e o que é que a gente vai fazer, eu vou verificar se realmente mudou os valores da
+
+51
+00:04:27.120 --> 00:04:31.280
+categoria, ou seja, se o name passou por esse new value, e a description passou por esse
+
+52
+00:04:31.280 --> 00:04:40.400
+new value, isso é bem importante, então faço um assert equals, então o assert equals
+
+53
+00:04:40.400 --> 00:04:45.840
+valor esperado é new name, você pode usar um teste de antes para verificar se o valor
+
+54
+00:04:45.840 --> 00:04:49.640
+de antes era esse daqui, mas a gente já sabe que está porque aqui em cima a gente já tem
+
+55
+00:04:49.640 --> 00:04:55.160
+um teste que faz isso, não ia ficar redundante, não faz sentido, então o valor esperado
+
+56
+00:04:55.160 --> 00:05:15.920
+é isso, e o valor atual é isso, perfeito, veja que está dando erro porque o nosso update
+
+57
+00:05:15.920 --> 00:05:19.440
+ainda não está implementado, vamos lá na nossa categoria e implementar o nosso update,
+
+58
+00:05:19.440 --> 00:05:27.080
+deixa eu abri-la aqui, com o ctrl b, apenas com o nosso teste e a nossa entidade, vamos
+
+59
+00:05:27.080 --> 00:05:37.240
+implementar aqui o nosso método update, antes disso, para não esquecer, tem aqui que roda
+
+60
+00:05:37.240 --> 00:05:45.920
+o nosso vendor bin php unit, veja que falhou, tem que falhar, está ok, e agora vamos fazer
+
+61
+00:05:45.920 --> 00:05:46.920
+passar.
+
+62
+00:05:46.920 --> 00:05:58.160
+Então o update que nós vamos receber, vou receber uma string com o name, e eu vou receber
+
+63
+00:05:58.160 --> 00:06:04.280
+uma string com a description, aqui o que eu poderia fazer aqui, eu podia acertar um valor
+
+64
+00:06:04.280 --> 00:06:08.200
+de full, de nulo por exemplo, aí eu verificaria, se não passou a description, o valor de full
+
+65
+00:06:08.200 --> 00:06:12.440
+vai ser nulo, aí nesse caso eu pego a própria description que já existe e mantenho ela,
+
+66
+00:06:12.440 --> 00:06:19.200
+ou eu obrigo passar a description, não de certa forma obrigo, mas como a nossa description
+
+67
+00:06:19.200 --> 00:06:23.560
+pode ser um valor vazio, então eu deixo sim, de forma que eu tenho que passar sim a description
+
+68
+00:06:23.560 --> 00:06:24.560
+no método update.
+
+69
+00:06:24.560 --> 00:06:33.440
+Então agora o que a gente faz, eu pego o nosso name e atualizo, lembrando que a gente
+
+70
+00:06:33.600 --> 00:06:41.680
+não está validando ainda, eu tenho que validar, depois a gente vai lidar com isso, e aqui
+
+71
+00:06:41.680 --> 00:06:44.920
+eu atualizo a description, se eu tivesse passado a description nulo, passaria pela esquerda,
+
+72
+00:06:44.920 --> 00:06:48.840
+se a description for de novo, receberia ela, caso contrário, eu pegaria a nossa própria
+
+73
+00:06:48.840 --> 00:06:55.840
+description, então seria um outro cenário que você poderia trabalhar, só mostrando
+
+74
+00:06:55.840 --> 00:06:56.840
+as possibilidades.
+
+75
+00:06:56.840 --> 00:06:57.840
+Beleza.
+
+76
+00:06:57.840 --> 00:07:06.400
+Então aqui, atualizando, unindo minha description, ctrl-j, ctrl-l, roda aqui, e voilá, passou
+
+77
+00:07:06.400 --> 00:07:07.400
+pelo teste.
+
+78
+00:07:07.400 --> 00:07:11.960
+Agora a gente pode, por exemplo, se eu tivesse a description opcional, aí você poderia fazer
+
+79
+00:07:11.960 --> 00:07:17.320
+um novo teste, por exemplo, para validar que quando você não passa a description, não
+
+80
+00:07:17.320 --> 00:07:23.440
+quebrou o seu teste, isso seria um outro tipo de validação importante também de fazer.
+
+81
+00:07:23.440 --> 00:07:26.960
+No nosso caso eu não preciso, porque no caso aqui eu estou simplesmente obrigando sempre
+
+82
+00:07:26.960 --> 00:07:31.640
+passar a categoria, independente se o valor era vazio ou não, aí nesse caso aqui, por
+
+83
+00:07:31.640 --> 00:07:39.360
+exemplo, se a minha categoria é vazia, ou seja, a description da categoria é vazia,
+
+84
+00:07:39.360 --> 00:07:44.800
+e eu não passo, ou seja, o valor é diferente de vazio, e eu não passo no momento do update,
+
+85
+00:07:44.800 --> 00:07:48.240
+ele vai passar o valor para vazio, então veja que você tem esses tipos de detalhes.
+
+86
+00:07:48.240 --> 00:07:51.840
+Aí vai no caso da implementação, você pode implementar da forma que quiser.
+
+87
+00:07:52.840 --> 00:07:53.840
+Beleza?
+
+88
+00:07:53.840 --> 00:07:58.280
+Então se você fizer aquela lógica que eu falei, que você deixa um NULL, e faz aquela
+
+89
+00:07:58.280 --> 00:08:02.360
+validação, aí você pode fazer um novo teste para validar os dois diferentes cenários.
+
+90
+00:08:02.360 --> 00:08:04.360
+Então seria interessante fazer isso.
+
+91
+00:08:04.360 --> 00:08:08.200
+Então é isso aí, com isso a gente finalizou também o nosso update, você viu que atualizou
+
+92
+00:08:08.200 --> 00:08:10.800
+certinhos os valores, e bora para o próximo aula.
+

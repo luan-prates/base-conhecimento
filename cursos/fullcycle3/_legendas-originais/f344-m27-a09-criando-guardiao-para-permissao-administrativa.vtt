@@ -1,0 +1,714 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:02.900
+Salve, Devs. Beleza? Continuamos a saída aqui do nosso CodeFlex,
+
+2
+00:00:03.040 --> 00:00:07.600
+a chave do catálogo. Na última aula, nós criamos ali
+
+3
+00:00:07.740 --> 00:00:10.200
+a permissão administrativa no QCloak,
+
+4
+00:00:10.340 --> 00:00:14.200
+utilizando lá uma Helmy role.
+
+5
+00:00:14.340 --> 00:00:17.100
+E agora nós vamos criar um guardião no Nest
+
+6
+00:00:17.240 --> 00:00:20.000
+para poder descrever essa lógica.
+
+7
+00:00:20.140 --> 00:00:23.800
+Nós vamos verificar se o usuário está associado
+
+8
+00:00:23.940 --> 00:00:27.900
+com essa role específica
+
+9
+00:00:28.840 --> 00:00:32.040
+para poder permitir que ele tenha acesso
+
+10
+00:00:32.160 --> 00:00:35.800
+à parte da nossa API administrativa.
+
+11
+00:00:35.940 --> 00:00:37.900
+Então, bora lá.
+
+12
+00:00:38.040 --> 00:00:43.060
+Eu posso utilizar o próprio guardião como referência.
+
+13
+00:00:43.200 --> 00:00:48.400
+Eu vou criar um novo aqui, vou chamar de checkIsAdmin.
+
+14
+00:00:49.560 --> 00:00:55.300
+Então, vou chamar de checkIsAdmin, guard.
+
+15
+00:00:56.300 --> 00:00:59.640
+E vamos limpar tudo isso aqui.
+
+16
+00:01:01.500 --> 00:01:05.300
+Quero nada disso e fecho o meu método.
+
+17
+00:01:06.300 --> 00:01:08.500
+A primeira coisa que eu quero verificar
+
+18
+00:01:08.640 --> 00:01:11.000
+é isso aqui que só vai fazer sentido para HTTP.
+
+19
+00:01:11.140 --> 00:01:13.700
+Então, posso colocar o contexto também.
+
+20
+00:01:13.840 --> 00:01:16.500
+Isso aqui é uma segurança, se não for HTTP,
+
+21
+00:01:16.640 --> 00:01:18.700
+ele vai passar direto.
+
+22
+00:01:18.840 --> 00:01:22.100
+E agora, para poder fazer essa verificação,
+
+23
+00:01:23.100 --> 00:01:25.560
+se ele tem aquela...
+
+24
+00:01:25.700 --> 00:01:28.840
+A gente viu isso aqui na última aula,
+
+25
+00:01:28.960 --> 00:01:30.440
+para ver se ele tem exatamente isso aqui.
+
+26
+00:01:30.560 --> 00:01:32.840
+Eu preciso do token?
+
+27
+00:01:32.960 --> 00:01:34.100
+Não, né?
+
+28
+00:01:34.240 --> 00:01:36.440
+Não preciso do token. Por quê?
+
+29
+00:01:38.500 --> 00:01:42.660
+A gente vai considerar que nós vamos fazer
+
+30
+00:01:42.800 --> 00:01:47.760
+a nossa autenticação formal ali em duas etapas.
+
+31
+00:01:47.900 --> 00:01:50.760
+Eu vou ter a parte de autenticação
+
+32
+00:01:51.060 --> 00:01:53.820
+e autorização é onde eu estou.
+
+33
+00:01:53.960 --> 00:01:57.160
+Então, não é da minha alçada, do meu guardião,
+
+34
+00:01:57.300 --> 00:01:59.020
+ficar conhecendo o token,
+
+35
+00:01:59.160 --> 00:02:04.460
+ficar capturando ele de header da request.
+
+36
+00:02:04.600 --> 00:02:08.220
+Eu estou partindo do princípio que eu já estou autenticado.
+
+37
+00:02:08.360 --> 00:02:11.160
+E como eu sei se eu estou autenticado?
+
+38
+00:02:11.300 --> 00:02:15.760
+O meu guardião de autenticação pega as informações do payload.
+
+39
+00:02:15.900 --> 00:02:18.700
+Então, a gente já vai ter o objeto decodificado
+
+40
+00:02:18.760 --> 00:02:23.240
+do payload do token no request user.
+
+41
+00:02:23.360 --> 00:02:26.960
+Então, vai ser essa informação que eu vou pegar aqui.
+
+42
+00:02:27.100 --> 00:02:32.900
+Então, primeiramente, eu quero pegar a minha request do Express.
+
+43
+00:02:33.040 --> 00:02:34.500
+Vamos importar ela aqui.
+
+44
+00:02:34.640 --> 00:02:36.840
+Ela já está aqui em cima? Ótimo.
+
+45
+00:02:36.960 --> 00:02:39.500
+Então, a primeira coisa,
+
+46
+00:02:39.640 --> 00:02:43.640
+eu quero ver se eu tenho...
+
+47
+00:02:43.700 --> 00:02:47.500
+Posso até ver se eu tenho user em request.
+
+48
+00:02:48.680 --> 00:02:52.080
+Porque se eu não tiver, o que eu vou fazer?
+
+49
+00:02:53.580 --> 00:02:55.280
+Authorize it.
+
+50
+00:02:56.200 --> 00:02:58.980
+Inclusive, se a gente está usando...
+
+51
+00:03:00.980 --> 00:03:02.300
+Esse aqui...
+
+52
+00:03:04.840 --> 00:03:09.100
+Aqui eu poderia, talvez, pensar em retornar um forbidden.
+
+53
+00:03:10.100 --> 00:03:13.700
+Porque nós temos dois status codes que são propícios
+
+54
+00:03:13.840 --> 00:03:17.140
+para essa questão de autenticação e autorização,
+
+55
+00:03:17.260 --> 00:03:23.500
+que é o unauthorized 401 e o 403, que é o forbidden.
+
+56
+00:03:23.640 --> 00:03:25.360
+Como eu não encontrei usuário aqui,
+
+57
+00:03:25.500 --> 00:03:27.360
+significa que eu nem estou autenticado.
+
+58
+00:03:27.500 --> 00:03:29.900
+Então, seria mais adequado o 401 mesmo.
+
+59
+00:03:30.860 --> 00:03:33.360
+O forbidden a gente vai usar aqui mais abaixo.
+
+60
+00:03:34.240 --> 00:03:37.640
+Então, se ele passou desse if,
+
+61
+00:03:37.780 --> 00:03:40.580
+eu vou pegar o payload...
+
+62
+00:03:42.980 --> 00:03:45.100
+Que eu vou ter em request.
+
+63
+00:03:47.180 --> 00:03:50.100
+E a gente vai tentar pegar a role,
+
+64
+00:03:50.240 --> 00:03:53.700
+ou melhor, as roles que tem dentro desse payload.
+
+65
+00:03:53.840 --> 00:03:56.000
+Então, eu vou colocar assim, roles.
+
+66
+00:03:56.140 --> 00:04:00.380
+Aí, eu sei que vai ser payload.helmet.
+
+67
+00:04:00.940 --> 00:04:06.120
+access.roles.
+
+68
+00:04:06.240 --> 00:04:10.920
+Mas eu não tenho garantia que eu vou ter isso aqui no token.
+
+69
+00:04:11.040 --> 00:04:14.920
+Eu tenho que sempre lidar de fontomé aqui.
+
+70
+00:04:15.040 --> 00:04:19.920
+Então, eu posso colocar o optional chaining aqui e aqui.
+
+71
+00:04:24.920 --> 00:04:28.180
+Aí, se eu não tiver,
+
+72
+00:04:28.180 --> 00:04:32.320
+aí, se eu não tiver nada aqui no final das contas,
+
+73
+00:04:32.440 --> 00:04:40.240
+eu quero pegar sempre essa role aqui como um array vazio.
+
+74
+00:04:42.240 --> 00:04:44.740
+Porque aí fica fácil para na próxima linha verificar
+
+75
+00:04:44.880 --> 00:04:50.240
+se ele tem aquele admin catalog, que é a permissão administrativa.
+
+76
+00:04:51.240 --> 00:04:59.100
+Aí, aqui, ele está falando que não existe esse helmet.access.
+
+77
+00:05:01.240 --> 00:05:05.600
+A gente pode colocar um formato nele.
+
+78
+00:05:06.240 --> 00:05:10.600
+Poderia colocar uma tipagem aqui, se eu quisesse, no mínimo.
+
+79
+00:05:11.600 --> 00:05:19.460
+Vou colocar aqui, usermodel.ts.
+
+80
+00:05:19.600 --> 00:05:25.460
+Aí, eu tenho aqui payload user.
+
+81
+00:05:27.600 --> 00:05:36.460
+Vai acabar tendo um helmet.access com roles que vão ser strings.
+
+82
+00:05:37.460 --> 00:05:43.320
+Então, aqui, eu posso falar que esse cara vai ser do tipo payload user.
+
+83
+00:05:43.460 --> 00:05:46.320
+Aí, não vai dar mais esse erro.
+
+84
+00:05:47.460 --> 00:05:48.320
+Mas esse é o optional chaining.
+
+85
+00:05:48.460 --> 00:05:52.320
+Imagina se a gente não tivesse isso no JavaScript.
+
+86
+00:05:52.460 --> 00:05:55.320
+Aí, tem que ver se o payload é objeto.
+
+87
+00:05:55.460 --> 00:05:58.320
+Aí, tem que ver se isso aqui também é objeto.
+
+88
+00:05:58.460 --> 00:06:04.320
+Aí, tem que ver se isso aqui é bem chato e burocrático.
+
+89
+00:06:05.320 --> 00:06:13.180
+Então, agora fica fácil, porque eu posso ver se roles inclui
+
+90
+00:06:14.320 --> 00:06:23.180
+ou até pode ser um indexOfAdminCatalog.
+
+91
+00:06:24.320 --> 00:06:29.180
+Então, se a posição for igual a "-1", significa que eu não achei.
+
+92
+00:06:29.320 --> 00:06:32.180
+Uma das formas da gente encontrar.
+
+93
+00:06:32.180 --> 00:06:38.040
+Aqui, eu faço o forbidden, porque eu tenho...
+
+94
+00:06:39.180 --> 00:06:43.040
+Forbidden, ele importou aqui, do nest.
+
+95
+00:06:43.180 --> 00:06:46.040
+Aí, ele retorna ali o 403.
+
+96
+00:06:48.180 --> 00:06:49.040
+Se eu não tiver...
+
+97
+00:06:49.180 --> 00:06:52.040
+E, no final dos contos, return true.
+
+98
+00:06:56.180 --> 00:06:59.040
+Aí, aqui, eu não preciso desse JWT.
+
+99
+00:06:59.180 --> 00:07:01.040
+Então, veja.
+
+100
+00:07:03.180 --> 00:07:09.040
+Eu não quero saber qual é o meio de autenticação que aconteceu.
+
+101
+00:07:10.180 --> 00:07:11.040
+Eu sei que vai ter o user.
+
+102
+00:07:11.180 --> 00:07:14.040
+A partir daqui, se eu quiser pegar qualquer coisa
+
+103
+00:07:14.180 --> 00:07:16.040
+em relação ao seu usuário, eu pego aqui.
+
+104
+00:07:16.180 --> 00:07:23.040
+Mas, vamos fazer aqui, então, as payload user,
+
+105
+00:07:23.180 --> 00:07:27.040
+que eu nem preciso colocar aqui, pronto.
+
+106
+00:07:28.180 --> 00:07:31.040
+Então, eu não quero saber se é que é JWT.
+
+107
+00:07:31.040 --> 00:07:33.900
+Eu sei que vai ter aqui um objeto, eu vou lidar com ele.
+
+108
+00:07:34.040 --> 00:07:34.900
+Pronto.
+
+109
+00:07:35.040 --> 00:07:37.900
+Então, fica até mais fácil para eu poder usar esse guardião aqui.
+
+110
+00:07:38.040 --> 00:07:41.900
+Agora, uma vez que eu tenho esse guardião,
+
+111
+00:07:42.040 --> 00:07:43.900
+não precisa nem ser registrado aqui no meu módulo,
+
+112
+00:07:44.040 --> 00:07:45.900
+porque não tem dependência nenhuma.
+
+113
+00:07:46.040 --> 00:07:49.900
+Vamos utilizar lá no CategoriesController.
+
+114
+00:07:51.040 --> 00:07:53.900
+Então, a gente vai utilizar...
+
+115
+00:07:55.040 --> 00:07:57.900
+Deixa eu pensar aqui na questão de...
+
+116
+00:07:58.900 --> 00:08:02.760
+A ordem, pessoal, tem que ser, exatamente, primeiro.
+
+117
+00:08:03.900 --> 00:08:06.760
+A ordem aqui é importante, tá?
+
+118
+00:08:07.900 --> 00:08:11.760
+Primeiro, eu executo o ALF guard e, depois,
+
+119
+00:08:11.900 --> 00:08:14.760
+o nosso guardião de autorização.
+
+120
+00:08:14.900 --> 00:08:15.760
+Beleza.
+
+121
+00:08:15.900 --> 00:08:18.760
+Então, agora, já vamos fazer um teste.
+
+122
+00:08:18.900 --> 00:08:21.760
+Deixa eu ver se eu estou rodando com a minha API. Não.
+
+123
+00:08:24.900 --> 00:08:26.760
+Rodei aqui a minha aplicação.
+
+124
+00:08:27.760 --> 00:08:30.620
+Como a gente já tem um token válido aqui,
+
+125
+00:08:30.760 --> 00:08:33.620
+vamos tentar acessar a parte de categoria.
+
+126
+00:08:33.760 --> 00:08:35.620
+Consegui acessar.
+
+127
+00:08:35.760 --> 00:08:39.620
+Então, é só gerar um token nesse formato aqui.
+
+128
+00:08:40.760 --> 00:08:44.620
+Se eu não tiver isso aqui...
+
+129
+00:08:48.760 --> 00:08:50.620
+Vamos gerar um token.
+
+130
+00:08:51.760 --> 00:08:55.620
+Agora, não vai ter essa parte de autorização.
+
+131
+00:08:57.760 --> 00:08:59.620
+Não vai ter.
+
+132
+00:08:59.760 --> 00:09:05.620
+Então, eu vou chegar aqui no meu API HTTP
+
+133
+00:09:06.760 --> 00:09:08.620
+e passar esse token no lugar.
+
+134
+00:09:08.760 --> 00:09:10.620
+Ele vai ter que retornar um 403.
+
+135
+00:09:11.760 --> 00:09:14.620
+Depois, eu vou rodar a minha API, claro, né?
+
+136
+00:09:21.760 --> 00:09:23.620
+Pronto.
+
+137
+00:09:23.760 --> 00:09:25.620
+Então, a questão é essa.
+
+138
+00:09:26.620 --> 00:09:30.480
+A gente pode até fazer um payload,
+
+139
+00:09:30.620 --> 00:09:33.480
+um console.log no payload aqui.
+
+140
+00:09:42.620 --> 00:09:47.480
+Está vendo que eu tenho aqui o objeto já totalmente codificado, bonitinho?
+
+141
+00:09:47.620 --> 00:09:49.480
+Então, está funcionando.
+
+142
+00:09:50.620 --> 00:09:54.480
+Aí, eu tenho que voltar aqui no meu dinâmico.
+
+143
+00:09:56.620 --> 00:09:58.480
+Beleza.
+
+144
+00:09:58.620 --> 00:10:01.480
+Daria até para poder gerar alguma coisa tipo token válido.
+
+145
+00:10:01.620 --> 00:10:06.480
+Token que não tem essa role de autorização
+
+146
+00:10:06.620 --> 00:10:08.480
+para poder fazer algum tipo de teste.
+
+147
+00:10:08.620 --> 00:10:10.480
+Então, maravilha, pessoal.
+
+148
+00:10:10.620 --> 00:10:14.480
+Pensando aqui em níveis de testes,
+
+149
+00:10:14.620 --> 00:10:16.480
+com o conhecimento que a gente já tem aqui no curso,
+
+150
+00:10:16.620 --> 00:10:19.480
+você consegue fazer esses testes.
+
+151
+00:10:19.620 --> 00:10:21.480
+Eu posso fazer um teste de unidade.
+
+152
+00:10:22.480 --> 00:10:24.340
+Considerando também o off-guard,
+
+153
+00:10:26.480 --> 00:10:29.340
+eu consigo passar aqui um contexto totalmente simulado
+
+154
+00:10:29.480 --> 00:10:33.340
+e ir avaliando o que está sendo feito aqui no final das contas.
+
+155
+00:10:34.480 --> 00:10:37.340
+Aqui que nós temos uma dependência, eu posso...
+
+156
+00:10:37.480 --> 00:10:39.340
+Eu não tenho nada externo.
+
+157
+00:10:39.480 --> 00:10:42.340
+Eu posso gerar aqui o JWTService,
+
+158
+00:10:42.480 --> 00:10:45.340
+porque eu não consigo registrar ele no módulo.
+
+159
+00:10:45.480 --> 00:10:50.340
+Então, eu consigo registrá-lo e fazer a avaliação aqui.
+
+160
+00:10:50.340 --> 00:10:54.200
+E como que a gente faria o teste
+
+161
+00:10:54.340 --> 00:10:56.200
+para ver se eles estão funcionando
+
+162
+00:10:56.340 --> 00:11:00.200
+na parte de autenticação e autorização?
+
+163
+00:11:00.340 --> 00:11:04.200
+Criaria um stub controller registrando no módulo,
+
+164
+00:11:04.340 --> 00:11:08.200
+colocando um guardião, os dois, ou um dos dois,
+
+165
+00:11:09.340 --> 00:11:16.200
+e fazendo ali a chamada usando o super teste.
+
+166
+00:11:16.340 --> 00:11:19.200
+Porque nesse caso aqui a gente precisa, de fato,
+
+167
+00:11:19.200 --> 00:11:24.060
+de um HTTP acontecendo, mas aí seria um contexto pequeno
+
+168
+00:11:24.200 --> 00:11:26.060
+que a gente não estaria fazendo um teste para valer.
+
+169
+00:11:26.200 --> 00:11:29.060
+Mas eu vou mostrar para vocês como que a gente faz aqui
+
+170
+00:11:29.200 --> 00:11:32.060
+uma organização dos testes end-to-end,
+
+171
+00:11:32.200 --> 00:11:36.060
+porque se eu começar a espalhar essa autenticação para os controllers,
+
+172
+00:11:36.200 --> 00:11:39.060
+os nossos testes end-to-end já vão quebrar.
+
+173
+00:11:39.200 --> 00:11:41.060
+Inclusive, o de categoria já quebrou.
+
+174
+00:11:41.200 --> 00:11:44.060
+Porque se eu fizer aqui qualquer chamada,
+
+175
+00:11:45.200 --> 00:11:48.060
+ele vai ser sempre 401, porque não está autenticado.
+
+176
+00:11:48.060 --> 00:11:49.920
+Então, a gente precisa consertar isso aí.
+
+177
+00:11:50.060 --> 00:11:51.920
+Então, vamos evoluir na nossa saga.
+
+178
+00:11:52.060 --> 00:11:53.920
+É isso aí e até a próxima.
+

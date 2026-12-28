@@ -1,0 +1,886 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.360
+Salve, Deus, beleza? Continuamos a saga aqui, a nossa API do catálogo.
+
+2
+00:00:03.520 --> 00:00:08.940
+Então, agora vamos começar a parte de Kafka, das partes mais esperadas aqui do curso.
+
+3
+00:00:08.940 --> 00:00:14.440
+Eu considero a parte mais tesão, porque a gente vai ver tanta coisa nova aqui
+
+4
+00:00:14.440 --> 00:00:17.380
+que vai abrir a sua cabeça do que é possível fazer com Kafka.
+
+5
+00:00:17.740 --> 00:00:21.820
+Você provavelmente já viu o módulo de Kafka que a gente tem no curso Full Cycle,
+
+6
+00:00:21.900 --> 00:00:25.640
+chegou a hora de fazer a implementação na prática com Node.
+
+7
+00:00:25.920 --> 00:00:28.000
+Nós vamos ver muitas coisas avançadas,
+
+8
+00:00:28.140 --> 00:00:29.900
+espero que você curta o
+
+9
+00:00:29.900 --> 00:00:31.740
+conteúdo. Então, eu reservei essa aula
+
+10
+00:00:31.740 --> 00:00:34.260
+para que a gente tenha a configuração
+
+11
+00:00:34.260 --> 00:00:35.840
+dos containers do Kafka
+
+12
+00:00:35.840 --> 00:00:38.140
+rodando e depois a gente se preocupe
+
+13
+00:00:38.140 --> 00:00:40.200
+em fazer todas as configurações necessárias
+
+14
+00:00:40.200 --> 00:00:41.960
+para poder capturar os eventos lá do MySQL
+
+15
+00:00:41.960 --> 00:00:47.840
+e depois rodar Kafka Stream para poder gerar o evento e a nossa aplicação capturar
+
+16
+00:00:47.840 --> 00:00:51.840
+e aí depois vai ter Kafka Stream, vai ter testes dentro da nossa aplicação,
+
+17
+00:00:52.000 --> 00:00:55.760
+enfim, e os consumidores, né? Então, eu acabei
+
+18
+00:00:55.760 --> 00:00:59.900
+criando aqui um Docker Compose Kafka YAML, ele está aqui na
+
+19
+00:00:59.900 --> 00:01:04.240
+raiz, e eu já coloquei aqui os containers,
+
+20
+00:01:04.380 --> 00:01:09.760
+nós vamos ter exatamente esses containers que nós vamos precisar para poder rodar o Kafka.
+
+21
+00:01:10.260 --> 00:01:29.940
+Vão ser esses cinco aqui, o Zookeeper, exatamente porque o Kafka é um sistema distribuído, que tem um cluster discoverer que tem os metadados desses brokers e gerencia essa comunicação.
+
+22
+00:01:30.240 --> 00:01:31.420
+Então, ele é necessário.
+
+23
+00:01:32.860 --> 00:01:34.420
+Já está aqui com a configuração.
+
+24
+00:01:34.700 --> 00:01:37.020
+Sempre usando as imagens da Confluent.
+
+25
+00:01:37.100 --> 00:01:41.420
+Confluent que contribui muito com o Kafka, que é open source.
+
+26
+00:01:41.800 --> 00:01:45.500
+Então, as imagens são das mais famosas, se você não conhece a Confluent,
+
+27
+00:01:46.440 --> 00:01:53.460
+eles são uma empresa especialista para poder trabalhar com instrumentos de dados,
+
+28
+00:01:53.600 --> 00:01:56.300
+eles também têm uma cloud que disponibiliza um Kafka,
+
+29
+00:01:56.820 --> 00:01:58.560
+que é muito utilizado,
+
+30
+00:01:58.680 --> 00:02:02.240
+então é uma empresa que contribui muito nesse setor.
+
+31
+00:02:02.820 --> 00:02:06.060
+Ela tem também várias libs para poder ajudar a comunicar com
+
+32
+00:02:06.060 --> 00:02:07.880
+Kafka e tem para o próprio
+
+33
+00:02:07.880 --> 00:02:10.080
+JavaScript, para Python,
+
+34
+00:02:10.220 --> 00:02:11.200
+para Java, enfim.
+
+35
+00:02:12.280 --> 00:02:14.220
+Então, está o container
+
+36
+00:02:14.220 --> 00:02:15.880
+configurado aqui. Não se importe
+
+37
+00:02:15.880 --> 00:02:17.820
+com entender cada
+
+38
+00:02:17.820 --> 00:02:20.260
+configuração aqui. O que interessa
+
+39
+00:02:20.260 --> 00:02:22.140
+é que você entenda a
+
+40
+00:02:22.140 --> 00:02:24.300
+visão geral por cima. Principalmente
+
+41
+00:02:24.300 --> 00:02:27.420
+aqui o Kafka, que vão ter várias configurações,
+
+42
+00:02:27.560 --> 00:02:30.460
+eu estou usando aqui a versão 7.2.5,
+
+43
+00:02:31.160 --> 00:02:33.840
+aí eu dependo aqui do Zookeeper para poder funcionar,
+
+44
+00:02:34.300 --> 00:02:37.360
+mas o que você tem que entender aqui é que nós estamos fazendo
+
+45
+00:02:37.360 --> 00:02:47.820
+uma habilitação de duas portas a 992 para poder comunicar
+
+46
+00:02:47.820 --> 00:02:51.720
+entre a rede do docker e 994 para poder comunicar fora
+
+47
+00:02:51.720 --> 00:02:56.100
+eu posso utilizar a 994 com o host docker interno, aquela fórmula
+
+48
+00:02:56.100 --> 00:03:00.080
+que você não precisa conectar a rede entre dois containers e usa lá
+
+49
+00:03:00.080 --> 00:03:03.900
+o host docker interno da sua máquina para poder gerenciar essa
+
+50
+00:03:03.900 --> 00:03:06.080
+comunicação
+
+51
+00:03:06.080 --> 00:03:07.500
+aqui nesse
+
+52
+00:03:07.500 --> 00:03:09.900
+listeners eu consigo habilitar
+
+53
+00:03:09.900 --> 00:03:11.820
+vários meios que
+
+54
+00:03:11.820 --> 00:03:13.800
+a gente consegue se comunicar
+
+55
+00:03:13.800 --> 00:03:16.160
+então eu tenho até um outro
+
+56
+00:03:16.160 --> 00:03:18.140
+meio aqui para permitir que
+
+57
+00:03:18.140 --> 00:03:20.140
+as outras aplicações consigam
+
+58
+00:03:20.140 --> 00:03:21.700
+se comunicar aqui nessa porta
+
+59
+00:03:21.700 --> 00:03:26.500
+29.092
+
+60
+00:03:26.500 --> 00:03:27.500
+tá
+
+61
+00:03:27.500 --> 00:03:31.200
+então tá aqui o Kafka
+
+62
+00:03:31.200 --> 00:03:33.900
+nós vamos precisar também do
+
+63
+00:03:33.900 --> 00:03:35.840
+schema registry porque quando
+
+64
+00:03:35.840 --> 00:03:37.460
+o Kafka
+
+65
+00:03:37.460 --> 00:03:40.360
+Connect pegar as informações
+
+66
+00:03:40.360 --> 00:03:41.320
+lá do MySQL
+
+67
+00:03:41.320 --> 00:03:44.380
+ele gera um esqueleto daqueles dados
+
+68
+00:03:44.380 --> 00:03:46.380
+pra sempre trabalhar naqueles dados,
+
+69
+00:03:46.540 --> 00:03:53.680
+então quando eu consumo também, eu tenho esse esquema que me garante essa estrutura.
+
+70
+00:03:54.040 --> 00:03:58.560
+Então é necessário fazer essa configuração, inclusive o esquema registry, né, que foi
+
+71
+00:03:58.560 --> 00:04:10.200
+criado pela própria Confluent. confluente. Então eu dependo aqui do Kafka, ele roda na porta 8083 na nossa máquina internamente
+
+72
+00:04:10.200 --> 00:04:12.000
+8081, por isso que está
+
+73
+00:04:12.000 --> 00:04:14.080
+aqui, né, nessa variávelzinha
+
+74
+00:04:14.080 --> 00:04:16.200
+e ele está apontado
+
+75
+00:04:16.200 --> 00:04:17.960
+para o Kafka, o Kafka está apontado
+
+76
+00:04:17.960 --> 00:04:18.820
+para ele também.
+
+77
+00:04:20.920 --> 00:04:22.080
+Tá, essa configuração
+
+78
+00:04:22.080 --> 00:04:23.660
+já está tudo aqui.
+
+79
+00:04:24.180 --> 00:04:25.400
+E o próprio Kafka Connect.
+
+80
+00:04:25.540 --> 00:04:28.240
+Eu estou utilizando aqui uma versão específica,
+
+81
+00:04:28.240 --> 00:04:31.900
+também essa aqui é outra imagem da Confluent, tem vários demos.
+
+82
+00:04:32.720 --> 00:04:36.320
+Então, eu já estou pegando aqui uma versão específica dele.
+
+83
+00:04:37.260 --> 00:04:39.220
+Ele vai rodar aqui na 8084.
+
+84
+00:04:40.880 --> 00:04:43.640
+E ele vai ter que saber também o Kafka,
+
+85
+00:04:43.820 --> 00:04:45.060
+ele apontando para o Kafka, que ele aponta para o Kafka,
+
+86
+00:04:50.020 --> 00:04:52.360
+a porta 29092, o schema registry e outras informações também.
+
+87
+00:04:57.700 --> 00:05:02.700
+Aqui embaixo eu tenho um comando, na hora que a gente for fazer a configuração, eu falo de novo, mas eu já tenho aqui o Debezion,
+
+88
+00:05:02.900 --> 00:05:07.500
+que são desses plugins que podem ser instalados no Kafka para já capturar as informações
+
+89
+00:05:07.500 --> 00:05:11.760
+do MySQL. A gente vai estar usando essa versão
+
+90
+00:05:11.760 --> 00:05:15.860
+2.2.1 aqui, tem que ser exatamente essa versão por conta do que a gente vai trabalhar
+
+91
+00:05:15.860 --> 00:05:20.040
+depois ali no Kafka Streams, senão não vai vir uma informação
+
+92
+00:05:20.040 --> 00:05:23.680
+que vai ser muito importante. Então eu mudei aqui
+
+93
+00:05:23.680 --> 00:05:28.340
+o command para já ele subir com esse plugin instalado
+
+94
+00:05:28.340 --> 00:05:34.960
+e depois roda ali o comando para poder lançar o Kafka Connect.
+
+95
+00:05:34.960 --> 00:05:40.460
+E tem aqui também um volume para poder preservar os dados.
+
+96
+00:05:40.740 --> 00:05:43.740
+A gente já tem a pasta .docker aqui na nossa aplicação, não tem?
+
+97
+00:05:44.320 --> 00:05:45.580
+A gente já tem a pasta .docker aqui na nossa aplicação, não tem? A gente já tem a pasta aqui.
+
+98
+00:05:48.880 --> 00:05:52.160
+Então já está configurado, adicionei aqui um host docker
+
+99
+00:05:52.160 --> 00:05:56.040
+interno, não acredito que a gente não deva precisar, se precisar
+
+100
+00:05:56.040 --> 00:05:57.900
+apesar que eu acho que vai
+
+101
+00:05:57.900 --> 00:06:04.020
+às vezes eu posso querer fazer alguma configuração, então já
+
+102
+00:06:04.020 --> 00:06:10.060
+deixa porque com essa forma aqui eu posso fazer alguma configuração no Kafka Connect
+
+103
+00:06:10.060 --> 00:06:13.960
+para ele poder acessar uma coisa fora aqui do container, né?
+
+104
+00:06:14.500 --> 00:06:15.940
+Então isso aqui já ajuda também.
+
+105
+00:06:15.940 --> 00:06:22.180
+E no último nós temos a interface gráfica para que a gente possa trabalhar com Kafka.
+
+106
+00:06:22.260 --> 00:06:27.780
+Eu não vou trabalhar com linha de comando, Já que eu estava trabalhando com a Confluent,
+
+107
+00:06:27.860 --> 00:06:29.120
+eles têm o Control Center,
+
+108
+00:06:29.680 --> 00:06:32.100
+que é uma versão gratuita da interface gráfica deles.
+
+109
+00:06:33.180 --> 00:06:36.380
+Essa versão gratuita, eu considero ela limitada
+
+110
+00:06:36.380 --> 00:06:40.500
+e também na hora de você vai ajustar aqui no browser,
+
+111
+00:06:40.620 --> 00:06:42.740
+ela não é devidamente responsiva, enfim.
+
+112
+00:06:43.820 --> 00:06:45.540
+Tem várias opções no mercado.
+
+113
+00:06:45.780 --> 00:06:50.000
+Eu tenho utilizado ultimamente uma ferramenta chamada de Red Panda,
+
+114
+00:06:50.080 --> 00:06:51.780
+que ela tem a parte dela ali paga,
+
+115
+00:06:51.780 --> 00:06:56.740
+mas a imagem, para você poder usar a ferramenta web ali,
+
+116
+00:06:56.780 --> 00:06:58.580
+para poder gerenciar o Kafka, é gratuita.
+
+117
+00:06:58.640 --> 00:07:00.660
+Então, eu estou utilizando exatamente essa versão.
+
+118
+00:07:01.560 --> 00:07:07.280
+E aí, aqui numa variável de ambiente, nós geramosamos um YAML que vai ter o apontamento
+
+119
+00:07:07.280 --> 00:07:13.540
+para o Kafka, tem apontamento para o Kafka Connect e o schema registry também e ela
+
+120
+00:07:13.540 --> 00:07:14.800
+roda na 8080.
+
+121
+00:07:14.800 --> 00:07:29.960
+Até coloquei aqui um condition health no, porque isso aqui é muito importante, tá? A gente precisa saber se o Connect de fato está funcionando corretamente,
+
+122
+00:07:31.220 --> 00:07:36.480
+porque senão, como eu vou gerenciar o Connect aqui no Red Panda, não vai dar certo, né?
+
+123
+00:07:38.080 --> 00:07:43.240
+Então eu coloquei que ele depende aqui desse... conserva esse Health, né?
+
+124
+00:07:43.240 --> 00:07:47.440
+Porque se o Connect estiver rodando health
+
+125
+00:07:47.440 --> 00:07:49.140
+significa que o Kafka também está
+
+126
+00:07:49.140 --> 00:07:53.540
+e aí a gente poderia colocar
+
+127
+00:07:53.540 --> 00:07:55.960
+todos os containers aqui em dev
+
+128
+00:07:55.960 --> 00:07:57.620
+eu estou rodando a aplicação em dev
+
+129
+00:07:57.620 --> 00:07:59.580
+teria que levantar tudo isso
+
+130
+00:07:59.580 --> 00:08:01.940
+mas hoje nós temos um recurso
+
+131
+00:08:01.940 --> 00:08:06.180
+do docker-compose que eu incluo.
+
+132
+00:08:06.180 --> 00:08:11.940
+Então eu posso colocar aqui docker-compose-kafka.yaml.
+
+133
+00:08:12.440 --> 00:08:14.600
+Até mesmo para poder segmentar.
+
+134
+00:08:14.760 --> 00:08:18.920
+Às vezes eu posso querer rodar somente o Kafka por qualquer motivo.
+
+135
+00:08:19.060 --> 00:08:24.580
+Então a separação hoje dos containers ajuda a organizar melhor a aplicação.
+
+136
+00:08:25.300 --> 00:08:29.020
+Beleza, então nesse caso aqui, o que eu vou fazer?
+
+137
+00:08:30.600 --> 00:08:36.480
+Se eu rodar o rebuild container, eu estou rodando o modo dev aqui da aplicação,
+
+138
+00:08:36.700 --> 00:08:41.360
+então, se eu rodar o rebuild container, ele já vai levantar todos os containers para mim.
+
+139
+00:08:41.900 --> 00:08:44.180
+Agora, o que a gente tem que tomar cuidado aqui é o seguinte,
+
+140
+00:08:44.540 --> 00:08:48.360
+porque com essa configuração local
+
+141
+00:08:48.360 --> 00:08:52.200
+que a gente tá no Kafka, quando você inicia um container, ele vai criar
+
+142
+00:08:52.200 --> 00:08:56.200
+o broker lá, e é apenas um broker que a gente precisa pra poder brincar aqui
+
+143
+00:08:56.200 --> 00:09:00.000
+em desenvolvimento. Se você parar e rodar de novo,
+
+144
+00:09:01.160 --> 00:09:04.100
+vai dar um erro que o broker já existe, ele não vai
+
+145
+00:09:04.100 --> 00:09:07.040
+subir novamente
+
+146
+00:09:07.040 --> 00:09:08.880
+então tome cuidado de sempre
+
+147
+00:09:08.880 --> 00:09:10.800
+não precisa limpar todos os containers
+
+148
+00:09:10.800 --> 00:09:11.880
+mas você limpa
+
+149
+00:09:11.880 --> 00:09:15.320
+só o container do Kafka
+
+150
+00:09:15.320 --> 00:09:17.320
+que é necessário, mas limpe todos os containers
+
+151
+00:09:17.320 --> 00:09:18.360
+do Kafka ali
+
+152
+00:09:18.360 --> 00:09:20.300
+para que você evite
+
+153
+00:09:20.300 --> 00:09:22.480
+qualquer problema
+
+154
+00:09:22.480 --> 00:09:30.840
+aí aqui ele vai subir tudo de novo. Vamos aguardar até ele ter todos os containers de pé.
+
+155
+00:09:31.440 --> 00:09:37.120
+Pronto, já subiu aqui. Agora eu vou abrir o meu Docker Desktop para poder ficar fácil.
+
+156
+00:09:37.380 --> 00:09:46.240
+A gente vê o tanto de memória que ele está utilizando aqui. Eu acho que uma configuração que a gente pode fazer... Deixa eu pegar essa configuração aqui.
+
+157
+00:09:48.120 --> 00:09:53.980
+Uma configuração no próprio Elasticsearch.
+
+158
+00:09:56.520 --> 00:10:03.800
+Vamos colocar em Variables aqui, essa configuração do Java.
+
+159
+00:10:11.760 --> 00:10:12.040
+Eu vou colocar 512, a gente está em desenvolvimento, não tem necessidade de ter toda essa performance.
+
+160
+00:10:16.080 --> 00:10:16.280
+Se tivesse algum outro teste, eu poderia criar um outro container.
+
+161
+00:10:30.380 --> 00:10:44.920
+Então isso aqui vai limitar a memória, que é as opções ali quando roda o Java. Para o caso do Kibana, como a aplicação que roda com o Node, vou colocar aqui Environment, então aqui vai ser o Node Options, com o Max Old Space Size, apesar que o Kibana é recomendado que você tenha 4 GB de memória,
+
+162
+00:10:46.200 --> 00:10:47.060
+Apesar que o Kibana é recomendado que você tenha 4 GB de memória, a gente não vai precisar disso.
+
+163
+00:10:49.940 --> 00:10:51.600
+Será que a gente consegue rodar com 512?
+
+164
+00:10:54.060 --> 00:10:55.620
+Eu vou colocar essa opção aqui.
+
+165
+00:10:59.240 --> 00:11:00.520
+Eu acho que já está de bom tamanho.
+
+166
+00:11:09.620 --> 00:11:17.800
+Então, aqui está o ponto agora, porque como eu vou tentar fazer um rebuild, ele não vai funcionar. Então eu tenho que, pelo menos esse container aqui, eu tenho que excluir ele.
+
+167
+00:11:19.040 --> 00:11:28.220
+Eu posso fazer um docker rm lá, se eu quiser continuar utilizando o dev container de forma prática aqui, então
+
+168
+00:11:28.220 --> 00:11:32.260
+eu fiz um delete dele pra não ter
+
+169
+00:11:32.260 --> 00:11:36.500
+possibilidade dele ser levantado novamente, então vai lá com rebuild
+
+170
+00:11:36.500 --> 00:11:42.440
+ele vai levantar
+
+171
+00:11:42.460 --> 00:11:48.760
+Ele vai levantar.
+
+172
+00:11:51.280 --> 00:12:01.800
+Aqui com os containers novamente.
+
+173
+00:12:03.800 --> 00:12:09.560
+Apesar de que foi muito rápido É só diferença também, né?
+
+174
+00:12:11.560 --> 00:12:14.080
+Porque também ele vai puxando memória aqui, eu não travei
+
+175
+00:12:14.080 --> 00:12:19.740
+Ele, mas agora já está usando bem menos memória
+
+176
+00:12:19.740 --> 00:12:22.400
+Ele subiu de novo, então eu vou deixar essa configuração como base
+
+177
+00:12:22.400 --> 00:12:26.720
+Mas a questão é o Red Panda que eu quero mostrar aqui,
+
+178
+00:12:27.320 --> 00:12:31.420
+é porque ele que vai garantir que a gente está com o Kafka operando.
+
+179
+00:12:31.560 --> 00:12:36.600
+Então ele já identificou o meu broker, que eu tenho um de um online, está tudo ok.
+
+180
+00:12:37.600 --> 00:12:41.640
+O Kafka Connect também ele já identificou.
+
+181
+00:12:42.280 --> 00:12:48.760
+O Schema Registro, que é um serviço é uma payrest também já está operando
+
+182
+00:12:48.760 --> 00:13:02.240
+então tópicos aqui já tenho alguns ali pela questão do docker o esquema registro tem que abrir porque quando você não habilita as questões aqui no redpanda
+
+183
+00:13:02.240 --> 00:13:06.540
+ele mostra que não está habilitado, que você não está rodando, né?
+
+184
+00:13:07.880 --> 00:13:14.560
+Aí já tem aqui alguns consumidores, área de security e aqui vem a parte do Kafka Connect.
+
+185
+00:13:14.560 --> 00:13:19.580
+Eu considero aqui bem bacana para poder mexer, é parecido com o da Control Center,
+
+186
+00:13:19.680 --> 00:13:24.580
+mas só essa interface está melhor, já é legal.
+
+187
+00:13:21.620 --> 00:13:22.520
+Olha se dessa interface está melhor.
+
+188
+00:13:24.580 --> 00:13:24.720
+Já é legal.
+
+189
+00:13:31.760 --> 00:13:32.240
+Então, nós temos uma SQL de Bizion aqui para poder já começar a capturar as informações de uma SQL.
+
+190
+00:13:34.080 --> 00:13:34.980
+Aí tem uma série de informações, enfim.
+
+191
+00:13:37.320 --> 00:13:42.740
+Já estamos com tudo operando, né? E o legal dele é essa parte de refresh, que você pode colocar um refresh aqui de um tempo.
+
+192
+00:13:42.840 --> 00:13:44.260
+Ele fica buscando as informações.
+
+193
+00:13:44.240 --> 00:13:44.620
+você pode colocar um refresh aqui de um tempo, ele fica buscando as informações,
+
+194
+00:13:51.120 --> 00:13:51.220
+quando você está dentro de um tópico, outras coisas também, ele vai sempre atualizando.
+
+195
+00:13:52.720 --> 00:13:53.380
+Então é uma interface muito boa.
+
+196
+00:13:58.160 --> 00:13:58.600
+A gente tem basicamente três interfaces que são muito conhecidas, mas existem mais.
+
+197
+00:14:03.280 --> 00:14:13.520
+Tem o Control Center da Confluent, esse Red Panda também que é da empresa, acho que eles têm esse mesmo nome.
+
+198
+00:14:17.000 --> 00:14:19.560
+Tem o Kafka UI também, se quiser dar uma olhadinha.
+
+199
+00:14:22.720 --> 00:14:30.720
+A ferramenta open source, porque o Red Panda ali acaba sendo pago, mas tem o Kafka UI também, que tem a sua devida interface, não é no mesmo nível de um Red Panda e Control Center,
+
+200
+00:14:30.980 --> 00:14:38.280
+mas é uma interface também bem bacana, ela suporta tudo ali, mas de uma forma mais direta,
+
+201
+00:14:38.440 --> 00:14:41.000
+não tem tantos recursos como as outras telas.
+
+202
+00:14:41.580 --> 00:14:45.320
+Então show de bola, então lembre-se desse detalhe na hora de subir o Kafka,
+
+203
+00:14:51.100 --> 00:14:51.820
+a gente precisa matar o container, senão o próprio dev container vai dar zica na hora de subir,
+
+204
+00:14:56.960 --> 00:15:04.060
+ele vai falhar aqui, você vai ter que fazer o rebuild, mas aí vai dar erro de novo, então fica sempre essa lição, e a gente está conseguindo rodar aqui com esses 5 gigas,
+
+205
+00:15:01.620 --> 00:15:04.060
+conseguindo rodar aqui com esses 5 gigas
+
+206
+00:15:04.060 --> 00:15:05.900
+mas, considerando
+
+207
+00:15:05.900 --> 00:15:07.900
+esses 5 gigas, que eu estou
+
+208
+00:15:07.900 --> 00:15:10.080
+no WSL
+
+209
+00:15:10.080 --> 00:15:12.000
+rodando o DevContainer que utiliza um pouco
+
+210
+00:15:12.000 --> 00:15:13.920
+mais de memória, e tudo isso aqui
+
+211
+00:15:13.920 --> 00:15:15.080
+de container, né, então
+
+212
+00:15:15.080 --> 00:15:17.720
+tá razoável
+
+213
+00:15:17.720 --> 00:15:19.460
+ZooKeeper, Schema Registry
+
+214
+00:15:19.460 --> 00:15:21.960
+Kafka Connect, RedPanda, aplicação
+
+215
+00:15:21.960 --> 00:15:23.640
+do Node, o Kafka, Elasticsearch
+
+216
+00:15:23.640 --> 00:15:29.140
+e o Kibana, o Kibana, no momento aqui, ele poderia até quicar, se fosse necessário, mas enfim.
+
+217
+00:15:29.800 --> 00:15:30.520
+Show de bola, pessoal.
+
+218
+00:15:30.620 --> 00:15:34.500
+Agora nós vamos evoluindo aqui para fazer a configuração do Kafka Connect,
+
+219
+00:15:34.660 --> 00:15:36.600
+fazer a integração com a nossa aplicação.
+
+220
+00:15:36.600 --> 00:15:40.600
+Então, vamos evoluindo aqui na nossa nova mini saga.
+
+221
+00:15:40.840 --> 00:15:41.740
+É isso aí, até a próxima.
+

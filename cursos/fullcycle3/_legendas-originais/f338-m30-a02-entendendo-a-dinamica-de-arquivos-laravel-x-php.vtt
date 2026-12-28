@@ -1,0 +1,218 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.040
+Então, o que a gente vai fazer agora? Nós vamos fazer a nossa implementação, a implementação
+
+2
+00:00:04.040 --> 00:00:08.160
+real, onde nós vamos agora fazer a upload de arquivos, lembrando que por hora a gente
+
+3
+00:00:08.160 --> 00:00:12.380
+vai fazer essa upload local, diretamente na nossa aplicação, também pra depois trabalhar
+
+4
+00:00:12.380 --> 00:00:17.960
+com testes, armazenar local, e a gente vai fazer já, neste módulo aqui também, toda
+
+5
+00:00:17.960 --> 00:00:22.640
+a questão pra upload do arquivo em nuvem, utilizando no caso, a nuvem da Google, utilizando
+
+6
+00:00:22.640 --> 00:00:26.880
+o serviço da Google Cloud Service, no caso, a Google Cloud Storage. Então é isso aí,
+
+7
+00:00:26.880 --> 00:00:30.800
+e bora lá. Vamos só ver o que a gente tem, nós já temos aqui toda aquela questão
+
+8
+00:00:30.800 --> 00:00:35.640
+do bind, onde nós temos o nosso serviço, está dentro de app, serviços, temos aqui
+
+9
+00:00:35.640 --> 00:00:40.120
+dentro de storage, nosso file storage, ele já implementa a interface file storage, que
+
+10
+00:00:40.120 --> 00:00:44.880
+precisa ter os dois métricas, no caso, o store e o delete, um obviamente vai armazenar
+
+11
+00:00:44.880 --> 00:00:51.360
+o arquivo, fazer o upload dele, e o outro vai fazer o delete. Lembrando que, é importante
+
+12
+00:00:51.360 --> 00:00:55.880
+ressaltar, como esse arquivo aqui não chega pra gente diretamente lá do controller do
+
+13
+00:00:55.880 --> 00:00:59.720
+larvel, por exemplo, o controller do larvel. Se esse arquivo lá do controller do larvel,
+
+14
+00:00:59.720 --> 00:01:04.960
+você poderia pegar, por exemplo, o próprio request file, e ter um arquivo nativo do larvel
+
+15
+00:01:04.960 --> 00:01:08.760
+ali, que é um tipo específico que o larvel utiliza pra trabalhar com arquivo. Mas a gente
+
+16
+00:01:08.760 --> 00:01:12.680
+não tem esse benefício, por quê? Porque trabalhou com arquitetura limpa, a gente manda
+
+17
+00:01:12.680 --> 00:01:16.880
+esse cara lá pro nosso use case, o use case sobra isso pro domínio, o domínio valida,
+
+18
+00:01:16.880 --> 00:01:21.240
+tudo certinho, tudo bonitinho, devolve isso pra gente, tá tudo certo. Então, eu não
+
+19
+00:01:21.240 --> 00:01:24.600
+posso trabalhar com um tipo específico do larvel, então logo, o que chega aqui pra
+
+20
+00:01:24.600 --> 00:01:29.560
+mim, é um tipo específico do PHP. Então, que tipo específico é esse? Vou abrir aqui
+
+21
+00:01:29.560 --> 00:01:33.680
+pra mostrar. A gente vai trabalhar com esse tipo aqui, não necessariamente precisa usar
+
+22
+00:01:33.680 --> 00:01:37.520
+o files, porque quando você trabalha com esse tipo de variável aqui, com get, com push,
+
+23
+00:01:37.520 --> 00:01:42.520
+com files, a gente abre portas de segurança, ou seja, você abre brechas de segurança,
+
+24
+00:01:42.520 --> 00:01:46.240
+não é isso que eu quero, embora a gente vai validar, vai tá tudo bonitinho, nunca
+
+25
+00:01:46.240 --> 00:01:49.640
+é interessante trabalhar diretamente com files, por exemplo, eu faço files e pego
+
+26
+00:01:49.640 --> 00:01:55.720
+lá um arquivo com nome de foto, vídeo, é perigoso isso, embora a gente possa validar
+
+27
+00:01:55.720 --> 00:02:00.880
+todos os requests, mas é bom evitar, é bom evitar, não vai ter problema, mas tudo que
+
+28
+00:02:00.880 --> 00:02:04.680
+dá pra gente evitar, a gente evita. Mas o grande ponto desse cara daqui, que eu quero
+
+29
+00:02:04.680 --> 00:02:10.640
+mostrar aqui abaixo, na própria documentação real do PHP sobre files, é que eu quero mostrar
+
+30
+00:02:10.640 --> 00:02:15.160
+aqui o que ele retorna pra gente, deixa eu achar aqui algum exemplo, aqui ó, o que nós
+
+31
+00:02:15.160 --> 00:02:21.000
+temos. Então quando você lida com files, você tem o nome do arquivo, aí pega o nome
+
+32
+00:02:21.000 --> 00:02:26.480
+e a extensão, você tem o tipo, que é o MIME type dele, no caso o image, o jpeg, no
+
+33
+00:02:26.480 --> 00:02:32.240
+nosso caso esse vídeo, o mp4, o caminho temporário, isso que é bem importante, porque quando
+
+34
+00:02:32.240 --> 00:02:37.560
+você, o usuário vai lá e seleciona um arquivo no browser, ele armazena isso em um lugar
+
+35
+00:02:37.560 --> 00:02:42.120
+temporário na máquina, no caso aqui no nosso caso é um docker, uma máquina que tá rodando
+
+36
+00:02:42.120 --> 00:02:46.200
+em cima de containers docker, dentro de um linux, enfim, ele armazena isso temporariamente
+
+37
+00:02:46.200 --> 00:02:50.360
+lá, então a gente vai precisar disso, pra depois pegar esse arquivo temporário e mover
+
+38
+00:02:50.360 --> 00:02:55.600
+pra dentro do diretório do Laravel, pra depois a gente mover isso pra nuvem, temos o error,
+
+39
+00:02:55.600 --> 00:03:00.520
+pra indicar se tem algum erro ou não durante o processo, e temos o size, então essas informações
+
+40
+00:03:00.520 --> 00:03:05.200
+são bem importantes, e grava elas. Eu só queria mostrar porque a gente tem essas informações
+
+41
+00:03:05.200 --> 00:03:10.640
+e elas que eu preciso. Então, vamos ver se funciona nessa dinâmica. Só pra conferir
+
+42
+00:03:10.640 --> 00:03:15.320
+também outra coisa, antes de mostrar como a gente vai fazer toda a conversão e etc.
+
+43
+00:03:15.320 --> 00:03:21.520
+Nós temos aqui também, dentro de providers, nós temos aqui o nosso CleanXRsProvider,
+
+44
+00:03:21.520 --> 00:03:26.640
+e a gente já tá fazendo o bind. O confessor realmente fez isso, tá aqui ó, o nosso bind,
+
+45
+00:03:26.640 --> 00:03:31.280
+inclusive com singleton, então eu tô falando que a gente já tá na interface. FireStorageInterface,
+
+46
+00:03:31.280 --> 00:03:34.440
+não vou utilizar ela, e sim a nossa classe concreta, que é a nossa FireStorage, então
+
+47
+00:03:34.440 --> 00:03:37.920
+a gente já trabalhou aí com a segregação de interface, então a gente tem a interface,
+
+48
+00:03:37.920 --> 00:03:43.680
+mas eu não vou utilizar ela, vou utilizar a interface. Então, em todo lugar, a gente
+
+49
+00:03:43.680 --> 00:03:48.120
+já tá numa interface e não na classe real. Perfeito. Então, já tá bem encaminhado aqui
+
+50
+00:03:48.120 --> 00:03:53.920
+pra gente, e é isso que a gente precisa. Então, tem que entender esses pontos, então
+
+51
+00:03:53.920 --> 00:03:57.200
+veja que aqui tá bem documentado também, falando que eu vou receber um files, vai ser
+
+52
+00:03:57.200 --> 00:04:03.200
+um tipo específico, um único arquivo, e é isso. Então, por ora, entenda essa dinâmica,
+
+53
+00:04:03.200 --> 00:04:07.320
+e na próxima aula a gente já começa a enfiar a mão na massa aqui e fazer acontecer. Então,
+
+54
+00:04:07.320 --> 00:04:09.000
+até aqui, e bora pra nossa próxima aula.
+

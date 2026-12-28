@@ -1,0 +1,718 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.000
+Olá pessoal, sejam muito bem-vindos a mais uma aula aqui do nosso curso.
+
+2
+00:00:03.000 --> 00:00:09.000
+E na aula de hoje nós iremos começar a testar o worker responsável por consumir os eventos do serviço de encoder.
+
+3
+00:00:09.000 --> 00:00:13.000
+Nós iremos aqui fazer os testes end-to-end desse serviço.
+
+4
+00:00:13.000 --> 00:00:17.000
+Mas antes eu gostaria de relembrar aqui alguns conceitos com vocês,
+
+5
+00:00:17.000 --> 00:00:23.000
+porque para esse cenário específico onde nós iremos trabalhar com o AppChemKey, porém agora consumindo eventos,
+
+6
+00:00:23.000 --> 00:00:26.000
+nós teremos algumas particularidades.
+
+7
+00:00:26.000 --> 00:00:31.000
+Eu estou aqui com o projeto de testes aberto, projeto de testes end-to-end.
+
+8
+00:00:31.000 --> 00:00:35.000
+Estou com a classe UploadMedias API Test aberta.
+
+9
+00:00:35.000 --> 00:00:39.000
+E nessa classe, pessoal, nós criamos um caso de teste chamado UploadVideo.
+
+10
+00:00:39.000 --> 00:00:43.000
+E para o UploadVideo nós estamos enviando uma mensagem para o AppChemKey.
+
+11
+00:00:43.000 --> 00:00:48.000
+E é por isso que aqui no início dos testes nós configuramos o AppChemKey.
+
+12
+00:00:48.000 --> 00:00:53.000
+Quando eu digo configurar isso significa criar uma Exchange, criar uma fila,
+
+13
+00:00:53.000 --> 00:00:56.000
+e então fazer um bind entre a fila e a Exchange.
+
+14
+00:00:56.000 --> 00:00:59.000
+Perfeito. Nós fazemos isso na fixture.
+
+15
+00:00:59.000 --> 00:01:04.000
+Após executar todo o teste, nós excluímos todos os recursos que nós criamos no AppChemKey.
+
+16
+00:01:04.000 --> 00:01:09.000
+Nós damos um unbind na fila, um unbind entre a fila e a Exchange.
+
+17
+00:01:09.000 --> 00:01:12.000
+Nós excluímos também a fila e nós excluímos a Exchange.
+
+18
+00:01:12.000 --> 00:01:17.000
+Beleza. Nós fizemos isso porque nós tínhamos somente um cenário de teste
+
+19
+00:01:17.000 --> 00:01:20.000
+onde nós estávamos ali interagindo com o AppChemKey.
+
+20
+00:01:20.000 --> 00:01:26.000
+Uma possibilidade que nós tínhamos, pessoal, era chamar o setup do ReptMQ
+
+21
+00:01:26.000 --> 00:01:28.000
+no construtor dessa classe.
+
+22
+00:01:28.000 --> 00:01:31.000
+Então nós chamaríamos aqui no construtor da UploadMedias API Test.
+
+23
+00:01:31.000 --> 00:01:36.000
+E no iDisposable, deixa eu navegar aqui até o método dispose.
+
+24
+00:01:36.000 --> 00:01:40.000
+Na verdade, no método dispose, porque nós estamos implementando o iDisposable,
+
+25
+00:01:40.000 --> 00:01:44.000
+nós chamaríamos, além do CleanPersistence, o TeardownReptMQ.
+
+26
+00:01:44.000 --> 00:01:47.000
+Porém isso aconteceria para cada caso de teste.
+
+27
+00:01:47.000 --> 00:01:54.000
+Então toda vez que o XUnit inicia a execução de um teste, ele instancia a classe
+
+28
+00:01:54.000 --> 00:01:58.000
+e ao finalizar o teste ele dá um dispose na classe.
+
+29
+00:01:58.000 --> 00:02:01.000
+Para cada teste específico ele cria uma nova instância.
+
+30
+00:02:01.000 --> 00:02:06.000
+Então nós não fizemos dessa forma colocando no construtor e nem no método dispose
+
+31
+00:02:06.000 --> 00:02:11.000
+porque nós precisávamos configurar o ReptMQ somente em um cenário específico.
+
+32
+00:02:11.000 --> 00:02:13.000
+Foi por isso que nós não fizemos isso.
+
+33
+00:02:13.000 --> 00:02:16.000
+Uma outra possibilidade que nós temos também, pessoal,
+
+34
+00:02:16.000 --> 00:02:20.000
+de trabalhar com esses recursos externos à nossa aplicação
+
+35
+00:02:20.000 --> 00:02:23.000
+e configurá-los quando nós vamos rodar os testes,
+
+36
+00:02:23.000 --> 00:02:26.000
+é utilizando as fixtures.
+
+37
+00:02:26.000 --> 00:02:30.000
+Através da fixture nós conseguimos ter um lifecycle maior. Por quê?
+
+38
+00:02:30.000 --> 00:02:36.000
+Quando nós declaramos aqui uma collection e definimos a fixture relacionada a essa collection,
+
+39
+00:02:36.000 --> 00:02:42.000
+nós estamos dizendo para o XUnit que nós queremos criar uma instância dessa fixture
+
+40
+00:02:42.000 --> 00:02:47.000
+e compartilhar essa mesma instância para todas as classes de teste
+
+41
+00:02:47.000 --> 00:02:51.000
+que estão relacionadas a essa mesma collection.
+
+42
+00:02:51.000 --> 00:02:55.000
+Então todas as classes de teste onde nós definimos uma collection
+
+43
+00:02:55.000 --> 00:02:58.000
+name of videoBaseFixture,
+
+44
+00:02:58.000 --> 00:03:03.000
+todas elas estarão compartilhando a mesma instância de uma fixture.
+
+45
+00:03:03.000 --> 00:03:07.000
+E é por isso, inclusive, que se nós navegarmos aqui até o videoBaseFixture,
+
+46
+00:03:07.000 --> 00:03:11.000
+nós vemos que videoBaseFixture estende JanuaryBaseFixture.
+
+47
+00:03:11.000 --> 00:03:15.000
+JanuaryBaseFixture estende BaseFixture.
+
+48
+00:03:15.000 --> 00:03:21.000
+E essa BaseFixture aqui, pessoal, é a classe responsável por iniciar a nossa aplicação,
+
+49
+00:03:21.000 --> 00:03:23.000
+por subir a nossa aplicação.
+
+50
+00:03:23.000 --> 00:03:25.000
+Então nós subimos a aplicação uma única vez
+
+51
+00:03:25.000 --> 00:03:29.000
+e nós compartilhamos a mesma instância dessa aplicação
+
+52
+00:03:29.000 --> 00:03:34.000
+para todos esses testes que estão utilizando a mesma collection fixture.
+
+53
+00:03:34.000 --> 00:03:35.000
+Certo?
+
+54
+00:03:35.000 --> 00:03:37.000
+Bom, o que eu gostaria de fazer aqui agora
+
+55
+00:03:37.000 --> 00:03:39.000
+é configurar o setup do ReptMQ
+
+56
+00:03:39.000 --> 00:03:43.000
+para ser iniciado no momento em que nós subirmos a nossa aplicação.
+
+57
+00:03:43.000 --> 00:03:47.000
+E isso será necessário porque nós teremos ali um worker
+
+58
+00:03:47.000 --> 00:03:50.000
+que subirá no momento em que nós subirmos a aplicação também.
+
+59
+00:03:50.000 --> 00:03:55.000
+Essa instância do worker será criada no momento em que a nossa aplicação subir.
+
+60
+00:03:55.000 --> 00:03:59.000
+E é por isso que nesse momento o ReptMQ já precisa estar configurado.
+
+61
+00:03:59.000 --> 00:04:00.000
+Certo?
+
+62
+00:04:00.000 --> 00:04:02.000
+Então nós precisamos fazer essa alteração.
+
+63
+00:04:02.000 --> 00:04:05.000
+E nós iremos excluir os recursos do ReptMQ
+
+64
+00:04:05.000 --> 00:04:10.000
+somente quando nós dermos um dispose na fixture.
+
+65
+00:04:10.000 --> 00:04:15.000
+Então nós teremos aqui essa base fixture implementando idisposable
+
+66
+00:04:15.000 --> 00:04:19.000
+e no método dispose dessa base fixture
+
+67
+00:04:19.000 --> 00:04:22.000
+nós iremos chamar o teardownReptMQ.
+
+68
+00:04:22.000 --> 00:04:25.000
+Então nós criamos o ReptMQ no momento de subir a aplicação
+
+69
+00:04:25.000 --> 00:04:27.000
+antes de executar todos os testes
+
+70
+00:04:27.000 --> 00:04:32.000
+e nós excluímos todos os recursos após finalizar todos os testes
+
+71
+00:04:32.000 --> 00:04:35.000
+e no momento de nós darmos um dispose no base fixture.
+
+72
+00:04:35.000 --> 00:04:36.000
+Certo?
+
+73
+00:04:36.000 --> 00:04:38.000
+Nós vamos precisar fazer isso.
+
+74
+00:04:38.000 --> 00:04:40.000
+Então a primeira coisa que eu irei fazer
+
+75
+00:04:40.000 --> 00:04:42.000
+aqui é o seguinte
+
+76
+00:04:42.000 --> 00:04:48.000
+nós temos o método setupReptMQ dentro do vídeo base fixture
+
+77
+00:04:48.000 --> 00:04:50.000
+eu vou copiar esse método
+
+78
+00:04:52.000 --> 00:04:53.000
+na verdade recortar né
+
+79
+00:04:53.000 --> 00:04:55.000
+e vou colar
+
+80
+00:04:55.000 --> 00:05:02.000
+dentro do nosso customWebApplicationFactory
+
+81
+00:05:03.000 --> 00:05:05.000
+vou colar aqui dentro pessoal
+
+82
+00:05:06.000 --> 00:05:07.000
+aqui eu vou refatorar
+
+83
+00:05:07.000 --> 00:05:10.000
+nós não precisamos mais desse WebAppFactory
+
+84
+00:05:10.000 --> 00:05:14.000
+porque nós já estamos na própria classe WebAppFactory
+
+85
+00:05:14.000 --> 00:05:16.000
+então nós não precisamos
+
+86
+00:05:16.000 --> 00:05:20.000
+nós temos aqui duas constantes que nós precisamos mover também para cá
+
+87
+00:05:20.000 --> 00:05:22.000
+então nós vamos na verdade copiar
+
+88
+00:05:22.000 --> 00:05:24.000
+copiar essas duas constantes aqui
+
+89
+00:05:24.000 --> 00:05:29.000
+e colar dentro da nossa customWebApplicationFactory
+
+90
+00:05:29.000 --> 00:05:31.000
+e bom pessoal, por que eu fiz isso?
+
+91
+00:05:31.000 --> 00:05:34.000
+porque nós vamos precisar chamar esse método
+
+92
+00:05:34.000 --> 00:05:38.000
+aqui dentro do nosso configureServices
+
+93
+00:05:38.000 --> 00:05:41.000
+se vocês derem uma olhada aqui o configureServices
+
+94
+00:05:41.000 --> 00:05:44.000
+ele recebe como argumento uma action
+
+95
+00:05:44.000 --> 00:05:48.000
+e essa action ela é chamada no momento em que nós estamos subindo a nossa aplicação
+
+96
+00:05:48.000 --> 00:05:52.000
+que é exatamente o momento em que nós queremos também configurar o WebMQ
+
+97
+00:05:52.000 --> 00:05:55.000
+então após nós obtermos aqui o WebMQConfiguration
+
+98
+00:05:55.000 --> 00:05:58.000
+até porque esse WebMQConfiguration nós vamos utilizar
+
+99
+00:05:58.000 --> 00:06:01.000
+aqui dentro do setup do WebMQ
+
+100
+00:06:01.000 --> 00:06:03.000
+vocês podem verificar aqui
+
+101
+00:06:03.000 --> 00:06:04.000
+WebMQConfiguration
+
+102
+00:06:04.000 --> 00:06:06.000
+então após nós obtermos essa instância
+
+103
+00:06:06.000 --> 00:06:11.000
+nós vamos iniciar o WebMQ
+
+104
+00:06:11.000 --> 00:06:13.000
+então nós podemos voltar aqui
+
+105
+00:06:13.000 --> 00:06:18.000
+na nossa classe de teste UploadMedias API Test
+
+106
+00:06:18.000 --> 00:06:23.000
+nós veremos que nós já não temos mais o setup WebMQ
+
+107
+00:06:23.000 --> 00:06:25.000
+dentro da nossa fixture
+
+108
+00:06:25.000 --> 00:06:28.000
+portanto nós podemos remover
+
+109
+00:06:28.000 --> 00:06:33.000
+e nós faremos o mesmo aqui também para o teardown WebMQ
+
+110
+00:06:33.000 --> 00:06:38.000
+nós vamos remover esse WebMQ
+
+111
+00:06:38.000 --> 00:06:41.000
+na verdade nós podemos pessoal
+
+112
+00:06:43.000 --> 00:06:45.000
+vamos verificar aqui se nós podemos
+
+113
+00:06:45.000 --> 00:06:48.000
+implementar o IDisposable aqui dentro
+
+114
+00:06:48.000 --> 00:06:54.000
+acho melhor nós implementarmos mesmo dentro do Custom Web Application Factory
+
+115
+00:06:54.000 --> 00:06:56.000
+nós podemos vir aqui
+
+116
+00:06:56.000 --> 00:06:59.000
+e implementar o IDisposable
+
+117
+00:07:05.000 --> 00:07:08.000
+então nós vamos aqui criar um override
+
+118
+00:07:15.000 --> 00:07:17.000
+vamos dar um override aqui
+
+119
+00:07:17.000 --> 00:07:19.000
+no disposeAsync
+
+120
+00:07:19.000 --> 00:07:23.000
+nós temos inclusive um método assíncrono aqui para dispose
+
+121
+00:07:23.000 --> 00:07:24.000
+perfeito
+
+122
+00:07:24.000 --> 00:07:26.000
+e aqui dentro
+
+123
+00:07:26.000 --> 00:07:28.000
+nós vamos
+
+124
+00:07:28.000 --> 00:07:32.000
+colar esse trecho de código aqui do teardown WebMQ
+
+125
+00:07:40.000 --> 00:07:43.000
+para ficar um pouco mais organizado pessoal
+
+126
+00:07:43.000 --> 00:07:47.000
+eu vou criar um método, melhor nós criarmos um método privado aqui
+
+127
+00:07:47.000 --> 00:07:51.000
+private teardown
+
+128
+00:07:51.000 --> 00:07:54.000
+WebMQ
+
+129
+00:07:56.000 --> 00:07:58.000
+beleza, nós já temos aqui um método
+
+130
+00:07:58.000 --> 00:08:01.000
+para excluir os recursos WebMQ
+
+131
+00:08:01.000 --> 00:08:05.000
+basta nós colarmos ele aqui no disposeAsync
+
+132
+00:08:05.000 --> 00:08:07.000
+perfeito
+
+133
+00:08:07.000 --> 00:08:10.000
+e agora nós vamos remover esse método
+
+134
+00:08:10.000 --> 00:08:13.000
+da nossa video Base Fixture
+
+135
+00:08:14.000 --> 00:08:15.000
+beleza
+
+136
+00:08:15.000 --> 00:08:19.000
+e agora nós já não precisamos mais dele aqui no UploadMedias API Test
+
+137
+00:08:19.000 --> 00:08:20.000
+porém
+
+138
+00:08:20.000 --> 00:08:23.000
+nós precisamos de ter certeza que não existe nenhuma mensagem
+
+139
+00:08:23.000 --> 00:08:25.000
+nenhuma das filas lá no WebMQ
+
+140
+00:08:25.000 --> 00:08:28.000
+então nós precisamos criar um outro método
+
+141
+00:08:28.000 --> 00:08:32.000
+para que nós façamos o purge das filas
+
+142
+00:08:32.000 --> 00:08:36.000
+esse purge pessoal ele limpa todas as mensagens que possam estar na fila
+
+143
+00:08:36.000 --> 00:08:39.000
+então nós vamos fazer isso na próxima aula
+
+144
+00:08:39.000 --> 00:08:41.000
+beleza, eu vou remover
+
+145
+00:08:41.000 --> 00:08:44.000
+e agora nós precisamos verificar se nós não quebramos nada nos nossos testes
+
+146
+00:08:44.000 --> 00:08:46.000
+vamos dar um Rebuild na Solution
+
+147
+00:08:46.000 --> 00:08:48.000
+verificar se nós não temos um problema
+
+148
+00:08:48.000 --> 00:08:51.000
+nós precisamos também iniciar o Docker
+
+149
+00:08:51.000 --> 00:08:54.000
+aqui na nossa máquina, caso nós não tenhamos feito isso
+
+150
+00:08:54.000 --> 00:08:59.000
+e precisamos iniciar os containers que nós iremos utilizar durante os testes
+
+151
+00:08:59.000 --> 00:09:02.000
+então vamos aqui iniciar o Docker Engine
+
+152
+00:09:02.000 --> 00:09:05.000
+vamos esperar que ele se inicie
+
+153
+00:09:05.000 --> 00:09:08.000
+eu vou pausar aqui porque pode demorar um pouquinho
+
+154
+00:09:08.000 --> 00:09:11.000
+beleza pessoal, já iniciei os containers que nós precisamos
+
+155
+00:09:11.000 --> 00:09:13.000
+para executar os nossos testes end-to-end
+
+156
+00:09:13.000 --> 00:09:15.000
+e agora nós vamos voltar aqui na aplicação
+
+157
+00:09:15.000 --> 00:09:20.000
+no Test Explorer nós vamos selecionar os métodos que nós queremos testar
+
+158
+00:09:20.000 --> 00:09:22.000
+então nós podemos olhar aqui através do Trait
+
+159
+00:09:22.000 --> 00:09:25.000
+End-to-End API Video UploadMedias
+
+160
+00:09:25.000 --> 00:09:27.000
+nós temos sete casos de teste
+
+161
+00:09:27.000 --> 00:09:29.000
+nós iremos executá-los todos agora
+
+162
+00:09:29.000 --> 00:09:31.000
+e verificar se eles estão passando
+
+163
+00:09:31.000 --> 00:09:34.000
+nós vamos aguardar aqui a nossa aplicação subir
+
+164
+00:09:34.000 --> 00:09:36.000
+e os testes executarem
+
+165
+00:09:36.000 --> 00:09:38.000
+nós podemos esperar alguns momentos
+
+166
+00:09:38.000 --> 00:09:40.000
+geralmente demora um pouquinho para executar os testes end-to-end
+
+167
+00:09:40.000 --> 00:09:43.000
+porém como nós estamos trabalhando somente com alguns poucos cenários
+
+168
+00:09:43.000 --> 00:09:45.000
+aqui sete cenários
+
+169
+00:09:45.000 --> 00:09:47.000
+eu creio que dá para nós esperarmos
+
+170
+00:09:47.000 --> 00:09:50.000
+beleza, os testes começaram a executar
+
+171
+00:09:50.000 --> 00:09:53.000
+já executamos aqui o UploadTrailer, UploadVideo
+
+172
+00:09:53.000 --> 00:09:55.000
+e é isso pessoal, todos os testes passaram
+
+173
+00:09:55.000 --> 00:09:57.000
+ou seja, o que nós fizemos aqui
+
+174
+00:09:57.000 --> 00:10:00.000
+nós não quebramos nada do que já estava funcionando
+
+175
+00:10:00.000 --> 00:10:03.000
+e nós ainda vamos precisar refatorar mais algumas coisas
+
+176
+00:10:03.000 --> 00:10:05.000
+que nós fizemos ali na nossa fixture
+
+177
+00:10:05.000 --> 00:10:07.000
+mas nós falaremos disso na próxima aula
+
+178
+00:10:07.000 --> 00:10:09.000
+e eu espero que vocês tenham gostado
+
+179
+00:10:09.000 --> 00:10:11.000
+vejo vocês lá
+

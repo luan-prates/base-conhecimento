@@ -1,0 +1,802 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.580
+Salve, beleza? Continuamos, essa aqui é a nossa API do catálogo.
+
+2
+00:00:04.760 --> 00:00:08.000
+Agora, vamos para a parte de gênero.
+
+3
+00:00:08.080 --> 00:00:12.660
+E no gênero, nós temos o relacionamento com categorias.
+
+4
+00:00:13.300 --> 00:00:20.880
+Isso vai ser muito legal para discutir sobre a decisão em como nós vamos modelar esse agregado.
+
+5
+00:00:20.880 --> 00:00:27.000
+A gente sabe, segundo a regra do Domain Drawing Design, aquela regra de ouro ali,
+
+6
+00:00:27.060 --> 00:00:33.340
+que os agregados, eles devem se relacionar através só das suas identidades,
+
+7
+00:00:33.340 --> 00:00:37.660
+para que a gente tenha um acoplamento menor entre eles.
+
+8
+00:00:38.320 --> 00:00:43.520
+Essa é a regra. Mas, principalmente ali no Redbook do Vogue Vernon,
+
+9
+00:00:44.160 --> 00:00:48.180
+ele fala sobre situações em que você pode quebrar essas regras.
+
+10
+00:00:48.280 --> 00:00:55.620
+Essas regras são regras de ouro, mas em determinados cenários faz sentido você quebrar essas regras.
+
+11
+00:00:56.000 --> 00:01:05.460
+E nós vamos acabar quebrando essa regra por um motivo, mas eu quero contextualizar muito bem essa decisão que eu estou tomando aqui.
+
+12
+00:01:05.840 --> 00:01:10.520
+Porque algo que é muito importante em relação ao Domain Dream Design
+
+13
+00:01:10.520 --> 00:01:14.400
+é que a gente não o trate de forma dogmática
+
+14
+00:01:14.400 --> 00:01:22.180
+ou que a gente sempre ache que tem que ser exatamente daquela forma para que esteja certo.
+
+15
+00:01:22.680 --> 00:01:27.000
+E na verdade muitas vezes por conta de todo o contexto tecnológico
+
+16
+00:01:27.000 --> 00:01:28.780
+de pessoas que envolvem a aplicação,
+
+17
+00:01:29.240 --> 00:01:33.420
+você vai tomar uma decisão ali que é a decisão melhor para o momento.
+
+18
+00:01:33.640 --> 00:01:37.880
+E eu puxo muito o que o Uncle Bob fala no Clean Architecture.
+
+19
+00:01:38.100 --> 00:01:42.640
+Você vai fazer uma quebra ali das decisões de arquitetura
+
+20
+00:01:42.640 --> 00:01:44.620
+que normalmente estariam tomadas,
+
+21
+00:01:44.740 --> 00:01:53.020
+porque você, como arquiteto, vê que essa quebra vai trazer mais benefícios do que você manter as coisas puras ou íntegras, tá?
+
+22
+00:01:53.200 --> 00:02:01.960
+Mas vamos aqui para a parte do domínio de gênero. Eu já trouxe aqui algumas coisas, tá?
+
+23
+00:02:02.960 --> 00:02:05.960
+Não tem por que também a gente ficar criando as coisas do zero
+
+24
+00:02:05.960 --> 00:02:08.200
+que a gente já fez isso aqui muito.
+
+25
+00:02:09.720 --> 00:02:10.160
+Nesse
+
+26
+00:02:10.160 --> 00:02:11.920
+microserviço, no microserviço
+
+27
+00:02:11.920 --> 00:02:13.920
+anterior, então, gênero, né?
+
+28
+00:02:13.920 --> 00:02:16.020
+Vai ter o ID do gênero, o nome,
+
+29
+00:02:16.700 --> 00:02:17.840
+a categoria, nós vamos
+
+30
+00:02:17.840 --> 00:02:19.960
+decidir junto como que a gente vai lidar com ela,
+
+31
+00:02:20.060 --> 00:02:25.280
+a data de criação, data de exclusão, está ativa ou não, enfim. Então, a gente vai ter os métodos também,
+
+32
+00:02:26.580 --> 00:02:29.000
+poder fazer as mesmas coisas que estão nos outros, tá?
+
+33
+00:02:30.380 --> 00:02:33.100
+Se a gente fosse seguir a regra do DomainDrivenDesign,
+
+34
+00:02:33.800 --> 00:02:36.480
+então aqui a gente trabalharia com aquela mesma
+
+35
+00:02:36.480 --> 00:02:40.820
+forma que a gente fez no microserviço anterior.
+
+36
+00:02:41.080 --> 00:02:47.000
+Então, aqui ficaria um CategoryId referente ao objeto de valor.
+
+37
+00:02:47.000 --> 00:02:53.320
+Por que está puxando types aqui?
+
+38
+00:02:53.320 --> 00:02:57.520
+Pior que não tem categoryId lá dentro mesmo, eu acho que você vai ter que ter cuidado,
+
+39
+00:02:57.520 --> 00:03:03.180
+na hora de fazer esse import aqui, tem que ser o nosso categoryId.
+
+40
+00:03:03.180 --> 00:03:07.120
+Então ao fazer, ao tomar essa decisão aqui,
+
+41
+00:03:08.000 --> 00:03:09.580
+a gente tem que ter em mente uma coisa,
+
+42
+00:03:09.740 --> 00:03:15.840
+porque esse agregado, na hora que a gente for fazer as consultas,
+
+43
+00:03:15.960 --> 00:03:19.240
+porque no caso de gênero, vamos colocar assim,
+
+44
+00:03:19.280 --> 00:03:23.600
+a categoria não tem search personalizado.
+
+45
+00:03:28.040 --> 00:03:29.520
+Cast Member já tem, porque é interessante eu pesquisar
+
+46
+00:03:29.520 --> 00:03:35.140
+os atores, diretores e tudo mais
+
+47
+00:03:35.140 --> 00:03:37.420
+agora, o gênero não tem
+
+48
+00:03:37.420 --> 00:03:39.460
+então ele é idêntico nesse caso
+
+49
+00:03:39.460 --> 00:03:40.340
+a autocategoria
+
+50
+00:03:40.340 --> 00:03:54.440
+mas mesmo assim a gente vai acabar tendo ali um getGenre e um listAll, para listar todos os gêneros.
+
+51
+00:03:55.020 --> 00:04:00.080
+Gênero, quer dizer, ação, comédia, terror e tudo mais.
+
+52
+00:04:05.200 --> 00:04:07.460
+Então na hora de fazer aqui essa pesquisa Na hora de fazer essa pesquisa
+
+53
+00:04:07.460 --> 00:04:10.540
+Eu coloco somente a relação com os IDs
+
+54
+00:04:10.540 --> 00:04:14.800
+E eu estiver utilizando esse modelo
+
+55
+00:04:14.800 --> 00:04:18.460
+A gente vai ter que fazer duas consultas
+
+56
+00:04:18.460 --> 00:04:23.800
+Para poder consolidar o gênero com as categorias
+
+57
+00:04:23.800 --> 00:04:27.800
+Tendo ID, nome, descrição
+
+58
+00:04:27.800 --> 00:04:32.220
+e etc. A gente precisa de todas essas informações. Vão ser duas consultas.
+
+59
+00:04:33.180 --> 00:04:33.520
+Uma
+
+60
+00:04:33.520 --> 00:04:40.340
+para poder pegar os gêneros
+
+61
+00:04:40.340 --> 00:04:44.160
+e outra para poder
+
+62
+00:04:44.160 --> 00:04:45.400
+pegar as categorias.
+
+63
+00:04:46.160 --> 00:04:52.220
+Claro que trabalhar com o Elasticsearch faz essas consultas serem muito simples e rápidas.
+
+64
+00:04:52.460 --> 00:05:01.200
+Mas a gente tem que lembrar que essa aplicação aqui vai ser, a intenção dela é que ela seja acessada por milhares ou milhões de pessoas ao mesmo tempo.
+
+65
+00:05:01.920 --> 00:05:07.840
+E quando a gente está fazendo essas duas chamadinhas aqui, vamos multiplicar pelo número de usuários que estão acessando as
+
+66
+00:05:07.840 --> 00:05:11.860
+aplicações, mesmo que a gente tenha um cache,
+
+67
+00:05:11.940 --> 00:05:16.300
+poder ter um cache, essas informações aqui não vão mudar constantemente,
+
+68
+00:05:16.400 --> 00:05:20.040
+mas a questão é o desenho aqui desse agregado.
+
+69
+00:05:20.120 --> 00:05:23.920
+Se eu fizer dessa forma aqui, se eu quiser continuar
+
+70
+00:05:23.920 --> 00:05:26.300
+utilizando ele, a gente vai ter que fazer essas duas consultas.
+
+71
+00:05:26.820 --> 00:05:36.360
+Aí nós podemos tomar uma outra decisão, que é criar um modelo de leitura.
+
+72
+00:05:37.060 --> 00:05:38.680
+Vou criar um modelo de leitura.
+
+73
+00:05:38.880 --> 00:05:45.180
+Poderia muito bem criar um class Gen readmodel
+
+74
+00:05:45.180 --> 00:05:51.140
+e aí eu teria as informações
+
+75
+00:05:51.140 --> 00:05:52.960
+o Copilot até já sacou
+
+76
+00:05:52.960 --> 00:05:53.820
+aqui a ideia, né?
+
+77
+00:05:55.140 --> 00:05:56.860
+Seria um modelo
+
+78
+00:05:56.860 --> 00:05:58.880
+bem simples, poderia
+
+79
+00:05:58.880 --> 00:05:59.980
+ter algumas
+
+80
+00:05:59.980 --> 00:06:02.880
+formatações de algumas coisas aqui, mas
+
+81
+00:06:02.880 --> 00:06:03.800
+é um modelo que
+
+82
+00:06:03.800 --> 00:06:07.920
+eu acabaria criando um
+
+83
+00:06:07.920 --> 00:06:11.700
+genre carry
+
+84
+00:06:11.700 --> 00:06:14.080
+que seria
+
+85
+00:06:14.080 --> 00:06:17.060
+um table gateway
+
+86
+00:06:17.060 --> 00:06:24.040
+ele é responsável por fazer as nossas buscas, vamos supor que eu quero fazer um
+
+87
+00:06:24.040 --> 00:06:25.200
+find all, ele vai devolver aqui uma promessa Ele é responsável por fazer as nossas buscas. Vamos supor que eu quero fazer um findAll.
+
+88
+00:06:28.240 --> 00:06:31.540
+Ele vai devolver aqui uma promessa.
+
+89
+00:06:33.740 --> 00:06:37.520
+General ReadModel Array.
+
+90
+00:06:42.460 --> 00:06:45.900
+Então, esse caso aqui, isso inclusive não é mencionado no domain do Ranside. A gente sempre fala que não vão existir todas as respostas.
+
+91
+00:06:46.040 --> 00:06:50.360
+Então, eu poderia ter esse cara aqui para poder servir as minhas consultas
+
+92
+00:06:50.360 --> 00:07:00.140
+para que eu consiga fazer apenas uma chamada para o Elasticsearch.
+
+93
+00:07:01.480 --> 00:07:10.760
+A questão que a gente precisa entender é que quando a gente está lidando com esses bancos NoSQL,
+
+94
+00:07:10.920 --> 00:07:16.200
+se você puder fazer uma chamada só para poder consolidar toda a sua informação, ok.
+
+95
+00:07:16.400 --> 00:07:20.040
+Mas como que vai ser armazenado isso? A gente não pensou.
+
+96
+00:07:22.340 --> 00:07:27.800
+Tem uma espécie de join dentro do Elasticsearch, mas não é uma decisão que a gente vai pensar aqui agora.
+
+97
+00:07:27.900 --> 00:07:33.920
+A questão é que se eu reduzir para uma chamada só, eu vou conseguir uma performance muito maior.
+
+98
+00:07:34.400 --> 00:07:38.100
+Eu vou conseguir um impacto muito menor no Elasticsearch.
+
+99
+00:07:38.380 --> 00:07:40.560
+Vão ser menos chamadas que estão indo para lá.
+
+100
+00:07:40.560 --> 00:07:47.980
+Então, poderia ter justamente esse cenário aqui tranquilamente para a gente poder ter
+
+101
+00:07:47.980 --> 00:07:51.760
+a separação. Lembrando que o domain design
+
+102
+00:07:51.760 --> 00:07:55.940
+mais foi gerado é para a gente poder resolver
+
+103
+00:07:55.940 --> 00:08:00.220
+problemas em volta das regras de negócio
+
+104
+00:08:00.220 --> 00:08:03.960
+deixando o agregado no estado
+
+105
+00:08:03.960 --> 00:08:05.660
+prontinho para poder armazenar.
+
+106
+00:08:05.740 --> 00:08:08.120
+O domain design está muito preocupado com consulta.
+
+107
+00:08:08.660 --> 00:08:10.700
+Então a gente tem que, eu já falei disso aqui no curso,
+
+108
+00:08:10.700 --> 00:08:16.760
+a gente tem que tomar muito cuidado com ficar fazendo essas misturas,
+
+109
+00:08:16.860 --> 00:08:21.180
+dessas responsabilidades de o agregado controlar as invarianças,
+
+110
+00:08:21.300 --> 00:08:27.760
+mas também estar preparado ali para ele estar mais próximo de um modelo de busca.
+
+111
+00:08:28.260 --> 00:08:33.200
+Porque muitas vezes o seu modelo de busca vai ficando complexo,
+
+112
+00:08:33.840 --> 00:08:36.740
+aí você vai colocando ele aqui dentro do agregado,
+
+113
+00:08:37.320 --> 00:08:41.700
+e aí na hora de você fazer a consulta ali, que deveria ser algo rápido,
+
+114
+00:08:41.700 --> 00:08:44.940
+você bateu no banco, pegou os dados, já retornou,
+
+115
+00:08:45.060 --> 00:08:48.100
+aí você tem que ficar fazendo processamentos de algumas coisas,
+
+116
+00:08:48.180 --> 00:08:50.420
+do agregado, gerar objeto, fazer um monte de coisas,
+
+117
+00:08:50.560 --> 00:08:51.320
+e isso tem custo.
+
+118
+00:08:51.700 --> 00:08:56.680
+A gente tem que pensar que em um nível muito absurdo de uso,
+
+119
+00:08:57.160 --> 00:08:58.960
+isso pode ter impacto de performance.
+
+120
+00:08:59.660 --> 00:09:03.880
+Mas essa aqui seria uma decisão que a gente vai tomar,
+
+121
+00:09:04.000 --> 00:09:05.220
+a gente não vai trabalhar com ela
+
+122
+00:09:05.220 --> 00:09:14.040
+mas eu quero que você tenha ciência que ela é uma solução para que a gente tenha essa separação
+
+123
+00:09:14.040 --> 00:09:19.480
+porque aí eu posso deixar aqui a minha categoria, o meu relacionamento ali seguindo a regra de ouro
+
+124
+00:09:19.480 --> 00:09:24.780
+esse agregado vai ser somente para poder fazer a sincronização, deixar os dados certinhos
+
+125
+00:09:24.780 --> 00:09:25.200
+e eu tenho um outro modelo responsável por leitura esse agregado vai ser somente para poder fazer a sincronização, deixar os dados certinhos,
+
+126
+00:09:27.540 --> 00:09:27.660
+e eu tenho um outro modelo responsável por leitura.
+
+127
+00:09:33.160 --> 00:09:33.240
+Então a gente vai modificando tanto o agregado, esse modelo de leitura, conforme for necessário.
+
+128
+00:09:38.580 --> 00:09:39.260
+Muitas vezes eu só quero mudar, às vezes alguma questão de leitura, o meu agregado permanece a mesma coisa.
+
+129
+00:09:45.660 --> 00:09:47.860
+Mas para o nosso caso aqui, como o nosso modelo, na verdade, o nosso modelo de dados é simples,
+
+130
+00:09:51.220 --> 00:09:54.200
+inclusive eu acho que eu vou deixar esse comentário aqui para você sempre lembrar quando alguém pegar e dar uma olhada com a forma que vai ser feito,
+
+131
+00:09:54.200 --> 00:09:59.160
+aqui embaixo nós temos, vou até colocar assim,
+
+132
+00:10:03.500 --> 00:10:06.200
+decisão preparando
+
+133
+00:10:06.200 --> 00:10:10.920
+modelo de leitura do agregado.
+
+134
+00:10:12.580 --> 00:10:14.680
+Mas como o nosso modelo é muito simples,
+
+135
+00:10:15.720 --> 00:10:16.200
+inclusive,
+
+136
+00:10:17.340 --> 00:10:19.600
+o gênero não vai se relacionar com muitas categorias,
+
+137
+00:10:20.020 --> 00:10:21.920
+a gente vai ter ali, por exemplo, o gênero ação.
+
+138
+00:10:22.520 --> 00:10:29.820
+Ah, o gênero ação está em documentário e está no filme também.
+
+139
+00:10:30.680 --> 00:10:31.820
+Pode estar em infantil, né?
+
+140
+00:10:32.720 --> 00:10:35.160
+Então, a gente tem três relacionados.
+
+141
+00:10:35.740 --> 00:10:40.280
+Então, para poder tomar as decisões de como você vai desenhar o seu agregado aqui,
+
+142
+00:10:40.720 --> 00:10:42.780
+dependendo de qual caminho você vai tomar,
+
+143
+00:10:43.500 --> 00:10:44.780
+são vários critérios.
+
+144
+00:10:46.000 --> 00:10:47.400
+Então, também o número de relacionados
+
+145
+00:10:47.400 --> 00:10:49.800
+é uma decisão importante, porque
+
+146
+00:10:49.800 --> 00:10:52.340
+você não se relaciona
+
+147
+00:10:52.340 --> 00:10:54.100
+com muitos, e aí
+
+148
+00:10:54.100 --> 00:10:55.460
+você cria aqui um modelo
+
+149
+00:10:55.460 --> 00:10:57.800
+de leitura, que pode ser
+
+150
+00:10:57.800 --> 00:10:59.940
+desnecessário, porque aí você vai acabar criando
+
+151
+00:10:59.940 --> 00:11:01.960
+um outro, uma outra
+
+152
+00:11:01.960 --> 00:11:03.940
+camada para poder buscar os dados. Você não vai colocar
+
+153
+00:11:03.940 --> 00:11:05.020
+isso dentro do repositório,
+
+154
+00:11:07.300 --> 00:11:09.520
+porque o repositório aqui a gente está mantendo aquele conceito que ele vai lidar com o agregado.
+
+155
+00:11:10.340 --> 00:11:11.460
+Esse cara aqui não é agregado.
+
+156
+00:11:11.920 --> 00:11:13.040
+Então, teria que criar um outro cara.
+
+157
+00:11:13.520 --> 00:11:17.000
+Então, tem que manter um genre carry e um genre repository.
+
+158
+00:11:17.240 --> 00:11:22.560
+Na verdade, o que a gente vai fazer é já modelar esse agregado
+
+159
+00:11:22.560 --> 00:11:27.380
+de modo que ele já esteja satisfazendo as invarianças
+
+160
+00:11:27.380 --> 00:11:37.920
+e também ficando responsável por já ter um modelo que vai me dar os dados prontinhos ali para consulta.
+
+161
+00:11:38.740 --> 00:11:45.740
+E aí a gente tem que pensar que preocupações devem resolver os problemas momentâneos
+
+162
+00:11:45.740 --> 00:11:50.160
+e muitas vezes evitar de tomar muitas decisões futuras
+
+163
+00:11:50.160 --> 00:11:51.960
+e você não sabe o que vai acontecer.
+
+164
+00:11:52.720 --> 00:11:56.140
+Por enquanto, esse gem é muito pequeno
+
+165
+00:11:56.140 --> 00:11:59.240
+e a possibilidade dele mudar muito vai ser pequena também.
+
+166
+00:12:00.540 --> 00:12:02.900
+A gente pode ter mais campos sendo acrescentados aqui,
+
+167
+00:12:03.020 --> 00:12:04.700
+mas isso não vai mudar a complexidade dele.
+
+168
+00:12:05.000 --> 00:12:11.640
+Muitas vezes a gente já quer fazer, já quero fazer exatamente dessa forma aqui, porque no futuro vai mudar.
+
+169
+00:12:11.820 --> 00:12:20.900
+E muitas vezes essa decisão pode ser ruim, porque você traz uma complexidade prematura que não vai ser necessária.
+
+170
+00:12:21.500 --> 00:12:28.180
+Então, num futuro em que a gente tenha uma transformação, você vai sentindo que está difícil
+
+171
+00:12:28.180 --> 00:12:31.980
+conciliar tanto as invarianças quanto esse
+
+172
+00:12:31.980 --> 00:12:35.920
+modelo de dados para leitura, que é um lugar só, aí você pode muito bem
+
+173
+00:12:35.920 --> 00:12:40.260
+fazer essa separação. Isso é a maturidade
+
+174
+00:12:40.260 --> 00:12:43.800
+do software, o software crescendo. Então, eu espero, pessoal, que essa
+
+175
+00:12:43.800 --> 00:12:45.320
+aula aqui
+
+176
+00:12:45.320 --> 00:12:47.600
+fique bem esclarecido sobre
+
+177
+00:12:47.600 --> 00:12:49.480
+essa decisão que a gente vai tomar
+
+178
+00:12:49.480 --> 00:12:50.500
+e
+
+179
+00:12:50.500 --> 00:12:54.180
+sobre que muitas vezes não é
+
+180
+00:12:54.180 --> 00:12:55.840
+um erro
+
+181
+00:12:55.840 --> 00:12:57.860
+você ter uma modelagem segundo o que
+
+182
+00:12:57.860 --> 00:12:59.780
+está no livro ali
+
+183
+00:12:59.780 --> 00:13:02.080
+você tomou a decisão que não está no livro
+
+184
+00:13:02.080 --> 00:13:03.900
+isso não necessariamente representa
+
+185
+00:13:03.900 --> 00:13:08.000
+um erro, aqui para o nosso caso nós fizemos uma separação entre...
+
+186
+00:13:09.180 --> 00:13:15.200
+Essa questão administrativa com a consulta, elas poderiam estar em uma aplicação só, poderia ser um monolito.
+
+187
+00:13:15.500 --> 00:13:16.960
+Mas a gente fez essa separação.
+
+188
+00:13:17.580 --> 00:13:22.100
+Então, tem a aplicação administrativa que está se preocupando mais com as invarianças.
+
+189
+00:13:22.260 --> 00:13:24.960
+Aqui nós temos muito poucas invarianças.
+
+190
+00:13:25.460 --> 00:13:27.100
+A gente está sincronizando dados.
+
+191
+00:13:27.680 --> 00:13:29.500
+Eu falei isso lá nas primeiras aulas.
+
+192
+00:13:29.720 --> 00:13:31.880
+O nosso intuito aqui é consulta.
+
+193
+00:13:32.440 --> 00:13:36.080
+Então, vão ser menos mudanças,
+
+194
+00:13:36.280 --> 00:13:38.080
+menos regras de negócio.
+
+195
+00:13:38.080 --> 00:13:40.900
+Então, vai caber muito bem
+
+196
+00:13:40.900 --> 00:13:43.300
+essa modelagem que a gente vai fazer
+
+197
+00:13:43.300 --> 00:13:45.180
+para poder atender essa situação.
+
+198
+00:13:45.180 --> 00:13:51.840
+Mas ali está claro, se você precisar fazer um carry, você vai não ficar se preocupando com o agregado em si.
+
+199
+00:13:51.960 --> 00:13:56.920
+O carry é mais flexível, você tem aquele modelo de leitura e usa lá nos use cases, beleza?
+
+200
+00:13:57.260 --> 00:14:00.580
+Então pessoal, vamos seguir nossa saga, é isso aí e até a próxima.
+

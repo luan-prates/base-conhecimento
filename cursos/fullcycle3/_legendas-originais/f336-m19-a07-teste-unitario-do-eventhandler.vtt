@@ -1,0 +1,314 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.680
+Olá pessoal, sejam muito bem-vindos a mais uma aula aqui do nosso curso.
+
+2
+00:00:03.680 --> 00:00:08.560
+Na aula anterior, nós criamos juntos o nosso Domain Event Publisher, que é a classe responsável
+
+3
+00:00:08.560 --> 00:00:12.960
+por capturar o evento que aconteceu lá no nosso domínio e encaminhar este evento para
+
+4
+00:00:12.960 --> 00:00:18.080
+cada um dos Event Handlers inscritos para aquele tipo específico de evento.
+
+5
+00:00:18.080 --> 00:00:22.880
+E aqui pessoal, na nossa aplicação, o que nos interessa em termos de evento é quando
+
+6
+00:00:22.880 --> 00:00:27.920
+um vídeo é enviado para o nosso Admin do Catálogo de Vídeos, seja um novo vídeo
+
+7
+00:00:27.920 --> 00:00:32.640
+ou seja um vídeo já existente, nós queremos atualizar a mídia desse vídeo, em qualquer
+
+8
+00:00:32.640 --> 00:00:35.040
+um desses casos nós queremos ser notificados.
+
+9
+00:00:35.040 --> 00:00:37.400
+E por que nós queremos ser notificados pessoal?
+
+10
+00:00:37.400 --> 00:00:42.880
+Porque nós precisamos enviar este vídeo lá para o serviço de encoder através de
+
+11
+00:00:42.880 --> 00:00:45.360
+uma fila no Revit MQ, beleza?
+
+12
+00:00:45.360 --> 00:00:50.880
+Pessoal, um Event Handler deve sempre ser implementado na camada de aplicação, portanto
+
+13
+00:00:50.880 --> 00:00:57.360
+nós não teremos ali, nesse Event Handler, uma chamada direta para o Revit MQ, nós não
+
+14
+00:00:57.360 --> 00:01:02.400
+estaremos interagindo com o Revit MQ diretamente através do nosso Event Handler, porque nós
+
+15
+00:01:02.400 --> 00:01:04.400
+estamos na camada de aplicação.
+
+16
+00:01:04.400 --> 00:01:10.200
+E quem precisa fazer essa integração com o Revit MQ é um componente lá da nossa camada
+
+17
+00:01:10.200 --> 00:01:15.200
+de infraestrutura, é um Adapter, então, se nós relembrarmos os conceitos de arquitetura
+
+18
+00:01:15.200 --> 00:01:19.680
+hexagonal, quando nós temos essa interação com componentes externos, nós temos que criar
+
+19
+00:01:19.680 --> 00:01:20.680
+um Adapter.
+
+20
+00:01:20.680 --> 00:01:25.520
+E para este Adapter nós teremos uma porta, e essa porta sim foi definida lá na nossa
+
+21
+00:01:25.520 --> 00:01:30.040
+camada de aplicação, que é uma interface, a interface eMessageProducer.
+
+22
+00:01:30.040 --> 00:01:36.440
+Então, o que o nosso Event Handler vai fazer, no final das contas, é simplesmente reencaminhar
+
+23
+00:01:36.440 --> 00:01:45.600
+o evento de vídeo uploaded para este Adapter, através da porta eMessageProducer, beleza?
+
+24
+00:01:45.600 --> 00:01:46.840
+Espero que tenha ficado claro.
+
+25
+00:01:46.840 --> 00:01:53.760
+Nós vamos começar aqui trabalhando no nosso caso de teste, então nós vamos ter simplesmente
+
+26
+00:01:53.760 --> 00:01:57.480
+um caso de teste, porque é muito simples, é só o encaminhamento do evento, e como
+
+27
+00:01:57.480 --> 00:02:02.600
+nós estamos trabalhando com TDD, primeiro nós começamos pelos testes unitários, beleza?
+
+28
+00:02:02.600 --> 00:02:07.120
+Eu estou aqui com o projeto aberto, estou aqui com a interface do nosso E-Domain Event
+
+29
+00:02:07.120 --> 00:02:09.920
+Handler aberta, e temos aqui um método Handle.
+
+30
+00:02:09.920 --> 00:02:14.560
+Pessoal, eu vou só renomear este método aqui, porque ele é um método assíncrono, e nós
+
+31
+00:02:14.560 --> 00:02:20.320
+esquecemos de colocar um Async aqui no nome do método, para manter aqui um padrão e
+
+32
+00:02:20.320 --> 00:02:25.040
+como boa prática, é bom nós colocarmos o Async aqui no nome do método, beleza?
+
+33
+00:02:25.040 --> 00:02:33.800
+Então, eu já refatorei aqui o método Handle, nós vamos agora, no nosso projeto UnitTest,
+
+34
+00:02:33.800 --> 00:02:38.800
+na pasta Application, nós iremos criar uma nova pasta aqui dentro de Application, que
+
+35
+00:02:38.800 --> 00:02:46.120
+será chamada Event Handlers, eu já tinha aqui uma pasta criada para isso, então eu
+
+36
+00:02:46.120 --> 00:02:53.200
+vou abrir aqui no meu File Explorer, vou excluir esta pasta, beleza, eu vou criar aqui
+
+37
+00:02:53.200 --> 00:03:01.800
+a pasta novamente, chamada EventHandlers, beleza, agora sim funcionou, e aqui nós vamos
+
+38
+00:03:01.800 --> 00:03:15.040
+criar um novo arquivo, que será uma classe chamada SendToEncoderEventHandlerTest, beleza?
+
+39
+00:03:15.040 --> 00:03:19.680
+Então é um nome bem sugestivo, está claro qual é a nossa intenção com este EventHandler,
+
+40
+00:03:19.680 --> 00:03:25.560
+nós vamos tornar aqui esta classe pública, e nós vamos criar o nosso primeiro caso de
+
+41
+00:03:25.560 --> 00:03:33.640
+teste, na verdade o primeiro e único, vai ser um método assíncrono, chamado HandleAsync,
+
+42
+00:03:33.640 --> 00:03:40.040
+no nome do método que nós acabamos de renomear, inclusive, beleza, pessoal, vamos colocar
+
+43
+00:03:40.040 --> 00:03:45.800
+aqui o FactualTrade, eu vou copiar aqui de alguma outra classe de teste, só para facilitar
+
+44
+00:03:45.800 --> 00:03:52.840
+um pouco, beleza, também para garantir que nós vamos manter o mesmo padrão, aqui no
+
+45
+00:03:52.840 --> 00:04:01.360
+lugar de CreateCastMember, nós precisamos alterar para EventHandlers, perfeito, a primeira
+
+46
+00:04:01.360 --> 00:04:05.640
+coisa que nós precisamos fazer é criar um Mock, então nós vamos criar aqui um Message
+
+47
+00:04:05.640 --> 00:04:18.440
+Producer Mock, que será um Mock de eMessageProducer, que aporta para o nosso Adapter responsável
+
+48
+00:04:18.440 --> 00:04:23.320
+por enviar as mensagens ou os eventos lá para o RabbitMQ, beleza?
+
+49
+00:04:23.320 --> 00:04:27.320
+Essa interface nós definimos em uma das primeiras aulas deste módulo, está definida lá na
+
+50
+00:04:27.320 --> 00:04:33.000
+nossa camada de Application, bom, agora nós precisamos configurar este Message Producer
+
+51
+00:04:33.000 --> 00:04:44.040
+Mock, nós vamos configurar aqui o método SendMessageAsync, se nós olharmos para a
+
+52
+00:04:44.040 --> 00:04:49.080
+assinatura deste método, nós vemos que ele envia um tipo T, que é um tipo genérico
+
+53
+00:04:49.080 --> 00:05:02.280
+aqui, no nosso caso, nós estamos trabalhando com eventos do tipo VideoLoadedEvent, beleza?
+
+54
+00:05:02.280 --> 00:05:06.880
+Vamos adicionar uma quebra de linha aqui, para ficar mais fácil de nós visualizarmos,
+
+55
+00:05:06.880 --> 00:05:20.760
+e agora nós precisamos aqui, falar que este método vai retornar um TaskCompleted, task.completedTask,
+
+56
+00:05:20.760 --> 00:05:26.360
+beleza, simples assim, e agora nós vamos criar aqui o nosso Handle, na verdade o nosso
+
+57
+00:05:26.360 --> 00:05:41.360
+Handler, FireHandler, é igual a new SendToEncodeEventHandler, isso, agora sim, está certo, bom, com certeza
+
+58
+00:05:41.360 --> 00:05:45.240
+nós não encontraremos aqui a referência para esta classe, porque nós ainda não criamos,
+
+59
+00:05:45.240 --> 00:05:51.800
+e agora o que nós precisamos fazer é criar um evento, então eu vou chamar aqui VideoUploadedEvent,
+
+60
+00:05:51.800 --> 00:05:59.200
+vou chamar aqui de Event, vou dar um new, este evento ele espera receber um Guide, que
+
+61
+00:05:59.200 --> 00:06:08.800
+seria o ID do vídeo, e o FilePath, nós vamos colocar aqui um Path genérico, vídeo.mp4,
+
+62
+00:06:08.800 --> 00:06:09.800
+tá bom?
+
+63
+00:06:09.800 --> 00:06:16.400
+É um nome de vídeo aqui, genérico, então na pasta Medias, o arquivo vídeo.mp4, que
+
+64
+00:06:16.400 --> 00:06:21.480
+seria mais ou menos o que nós encontraremos ali no GCP, beleza?
+
+65
+00:06:21.480 --> 00:06:28.480
+Agora nós temos o nosso Handler, e o nosso evento, basta nós chamarmos HandleAsync,
+
+66
+00:06:28.480 --> 00:06:37.400
+HandleAsync, beleza, o Visual Studio já nos ajudou com isso, passando este evento, este
+
+67
+00:06:37.400 --> 00:06:42.360
+método ele é assíncrono, portanto ele precisa de um await aqui, e o que nós precisamos verificar
+
+68
+00:06:42.360 --> 00:06:47.200
+aqui pessoal, nós só precisamos verificar se o nosso Handler encaminhou a mensagem para
+
+69
+00:06:47.200 --> 00:06:53.960
+o nosso MessageProducer, nós vamos aqui copiar este trecho de código, vamos copiar
+
+70
+00:06:53.960 --> 00:07:00.680
+aqui o Setup do nosso mock, só que ao invés de Setup nós vamos ter um Verify, e o que
+
+71
+00:07:00.680 --> 00:07:07.360
+nós vamos verificar pessoal, se o método SendMessageAsync foi chamado como instância
+
+72
+00:07:07.360 --> 00:07:12.080
+do nosso evento, na verdade é exatamente a mesma instância que nós encaminhamos para
+
+73
+00:07:12.080 --> 00:07:20.240
+o nosso Handler, e este método ele precisa ter sido chamado exatamente uma vez, exatamente
+
+74
+00:07:20.240 --> 00:07:21.240
+uma vez.
+
+75
+00:07:21.240 --> 00:07:24.960
+É isso pessoal, não tem mais nada que nós precisamos verificar, não tem nenhuma tratativa
+
+76
+00:07:24.960 --> 00:07:29.680
+de erro, não se faz necessário aqui neste momento, então o que nós precisamos fazer
+
+77
+00:07:29.680 --> 00:07:35.080
+agora é de fato implementar o nosso Handler, e nós faremos isso na próxima aula, então
+
+78
+00:07:35.080 --> 00:07:36.480
+eu vejo vocês na aula seguinte.
+

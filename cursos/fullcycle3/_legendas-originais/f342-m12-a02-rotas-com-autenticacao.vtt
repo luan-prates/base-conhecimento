@@ -1,0 +1,1342 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.360
+Então, pessoal, agora a gente vai fazer a decodificação do nosso token.
+
+2
+00:00:03.780 --> 00:00:07.100
+E para isso, a gente vai precisar instalar duas novas bibliotecas, tá bom?
+
+3
+00:00:07.560 --> 00:00:11.740
+Uma delas é o PyJWT e a outra é a Biblioteca de Criptografia do Python.
+
+4
+00:00:12.100 --> 00:00:13.920
+Então, as duas versões são essas aqui, ó.
+
+5
+00:00:14.440 --> 00:00:16.000
+PyJWT 2.10.1.
+
+6
+00:00:16.420 --> 00:00:18.580
+Mais uma vez, eu não acho que vai fazer muita diferença,
+
+7
+00:00:18.720 --> 00:00:20.420
+porque a gente está utilizando algo muito básico,
+
+8
+00:00:25.260 --> 00:00:28.140
+caso básico caso você já tenha outra versão instalada, mas se quiser utilizar a mesma que eu, também sem problema e a outra é a Cryptography
+
+9
+00:00:28.140 --> 00:00:29.900
+Cryptography, eu estou
+
+10
+00:00:29.900 --> 00:00:31.940
+utilizando a versão 44.0.0
+
+11
+00:00:32.540 --> 00:00:33.800
+e quando a gente adiciona
+
+12
+00:00:33.800 --> 00:00:35.940
+bibliotecas assim, a gente precisa fazer
+
+13
+00:00:35.940 --> 00:00:37.780
+um novo build da nossa imagem do Docker
+
+14
+00:00:37.780 --> 00:00:40.000
+então eu vou fazer simplesmente o Docker Compose
+
+15
+00:00:40.000 --> 00:00:41.500
+Build, e aí ele vai
+
+16
+00:00:41.500 --> 00:00:48.080
+no meu caso não vai ter muita coisa para acontecer porque eu já tinha rodado esse build antes, mas no seu caso, muito provavelmente ele não vai utilizar a parte
+
+17
+00:00:48.080 --> 00:00:52.080
+cached do requirements.txt, porque você acabou de alterar o requirements.txt
+
+18
+00:00:52.620 --> 00:00:55.980
+e aí ele vai instalar essas bibliotecas e gerar uma nova imagem.
+
+19
+00:00:56.380 --> 00:01:00.000
+Tá bom? Então agora a gente tem essas bibliotecas instaladas na nossa aplicação,
+
+20
+00:01:00.280 --> 00:01:07.000
+é o nosso primeiro passo, e a gente vai criar um arquivo aqui para fazer a autenticação utilizando o FastAPI.
+
+21
+00:01:08.040 --> 00:01:11.800
+Para isso, vamos criar aqui em infra API HTTP.
+
+22
+00:01:12.380 --> 00:01:15.680
+Eu vou criar um arquivo aqui chamado de auth, de autenticação.
+
+23
+00:01:18.080 --> 00:01:22.240
+E aí, você mais uma vez vai seguir a documentação do próprio FastAPI.
+
+24
+00:01:22.360 --> 00:01:24.100
+Eu acho que eu tinha a tela aberta aqui.
+
+25
+00:01:24.860 --> 00:01:26.280
+FastAPI, tá bom? A gente vai utilizar
+
+26
+00:01:26.280 --> 00:01:27.560
+esse HTTP Better
+
+27
+00:01:27.560 --> 00:01:30.140
+porque a gente está utilizando um Better Token
+
+28
+00:01:30.140 --> 00:01:32.080
+pra autenticação, então a gente está
+
+29
+00:01:32.080 --> 00:01:33.660
+basicamente seguindo esse exemplo aqui deles
+
+30
+00:01:33.660 --> 00:01:35.940
+muito parecido, levemente diferente
+
+31
+00:01:35.940 --> 00:01:38.260
+e basicamente você cria essa instância
+
+32
+00:01:38.260 --> 00:01:40.400
+de HTTP Better, passa pra função
+
+33
+00:01:40.400 --> 00:01:42.260
+e aí essa sua função já consegue
+
+34
+00:01:42.260 --> 00:01:46.140
+obter dos headers da sua requisição o token que você está
+
+35
+00:01:46.140 --> 00:01:48.160
+passando. Então, a gente vai criar
+
+36
+00:01:48.160 --> 00:01:49.820
+aqui, vamos importar primeiro
+
+37
+00:01:49.820 --> 00:01:50.640
+from fastapi
+
+38
+00:01:50.640 --> 00:01:53.140
+vou
+
+39
+00:01:53.140 --> 00:01:55.480
+escrever o código, vai ser mais fácil
+
+40
+00:01:55.480 --> 00:01:58.320
+e aí ele mesmo vai importar pra mim automaticamente
+
+41
+00:01:58.320 --> 00:02:00.060
+né, então eu quero importar isso aqui
+
+42
+00:02:00.060 --> 00:02:02.040
+de fastapi security
+
+43
+00:02:02.040 --> 00:02:03.920
+ok, então eu crio uma instância desse
+
+44
+00:02:03.920 --> 00:02:10.000
+http better aqui e eu vou começar a fazer a autenticação de um token.
+
+45
+00:02:10.000 --> 00:02:17.260
+Então, aqui eu vou colocar algo como Authenticate, eu recebo Credentials, que vão ser esse objeto aqui do próprio Fast API,
+
+46
+00:02:17.740 --> 00:02:25.400
+HTTP Authorization, deixa eu copiar da documentação, vai ser mais fácil. Olha só. Credentials.
+
+47
+00:02:26.020 --> 00:02:26.940
+Vamos lá.
+
+48
+00:02:27.720 --> 00:02:27.980
+Credentials, ok?
+
+49
+00:02:29.840 --> 00:02:31.960
+Esse annotated aqui é só uma função do typing do Python
+
+50
+00:02:31.960 --> 00:02:34.200
+que ele melhora a documentação,
+
+51
+00:02:34.300 --> 00:02:36.300
+tá bom? Ele melhora a documentação de tipagem.
+
+52
+00:02:36.760 --> 00:02:37.880
+Então, vamos importar ele aqui, ó,
+
+53
+00:02:37.880 --> 00:02:39.840
+de typing.annotated. Mas o que importa
+
+54
+00:02:39.840 --> 00:02:42.080
+pra gente é esse http authorization
+
+55
+00:02:42.080 --> 00:02:43.880
+credentials. E aqui
+
+56
+00:02:43.880 --> 00:02:45.880
+é um depends, é uma dependência
+
+57
+00:02:45.880 --> 00:02:47.600
+que é injetada pelo próprio FASAPI,
+
+58
+00:02:47.880 --> 00:02:50.040
+dizendo, olha, essa função aqui depende
+
+59
+00:02:50.040 --> 00:02:51.740
+do pacote de security,
+
+60
+00:02:52.020 --> 00:02:53.960
+ok? Então eu vou fazer uma função que
+
+61
+00:02:53.960 --> 00:02:55.240
+nesse caso não retorna nada,
+
+62
+00:02:56.380 --> 00:02:58.160
+deixa eu ver se está certinho, acho que tem um parênteses
+
+63
+00:02:58.160 --> 00:02:58.940
+a mais,
+
+64
+00:02:58.940 --> 00:03:01.520
+tem alguma coisa errada aqui,
+
+65
+00:03:01.840 --> 00:03:06.200
+ah tá, faltou eu fechar o meu Annotated, né?
+
+66
+00:03:07.020 --> 00:03:07.680
+Perfeito, ok.
+
+67
+00:03:08.180 --> 00:03:09.100
+Então retorna a nono.
+
+68
+00:03:09.500 --> 00:03:11.800
+E aí agora, para fazer a decodificação do token,
+
+69
+00:03:11.940 --> 00:03:14.240
+a gente mais uma vez vai olhar a documentação.
+
+70
+00:03:14.420 --> 00:03:16.240
+Só que dessa vez do PyJWT.
+
+71
+00:03:17.220 --> 00:03:19.940
+E também deixei o link nas notas da nossa aula.
+
+72
+00:03:20.480 --> 00:03:22.260
+Então você vai ver que ele tem, ó, usage examples.
+
+73
+00:03:21.360 --> 00:03:23.520
+Então você vai ver que ele tem Usage examples, encode, decode
+
+74
+00:03:22.720 --> 00:03:24.240
+Encode, decode com HS256.
+
+75
+00:03:23.520 --> 00:03:25.720
+Com HS256, não é o nosso caso
+
+76
+00:03:25.720 --> 00:03:28.320
+O nosso caso é o RS256
+
+77
+00:03:28.320 --> 00:03:29.720
+Ele até fala, olha só
+
+78
+00:03:29.720 --> 00:03:31.940
+Precisa do pacote cryptography
+
+79
+00:03:31.940 --> 00:03:33.380
+Ok? Então
+
+80
+00:03:33.380 --> 00:03:35.940
+Você vai ver que ele diz aqui mais ou menos como que a gente consegue
+
+81
+00:03:35.940 --> 00:03:38.360
+Fazer a codificação e decodificação
+
+82
+00:03:38.360 --> 00:03:40.040
+Aqui no caso tem uma chave
+
+83
+00:03:40.040 --> 00:03:41.840
+Privada, que a gente
+
+84
+00:03:41.840 --> 00:03:46.240
+Não utiliza aqui na nossa aplicação Porque a chave privada e a gente não utiliza aqui na nossa aplicação porque a chave privada é utilizada para
+
+85
+00:03:46.240 --> 00:03:52.600
+gerar o toque encodificado a gente precisa assim da chave pública e vai ser utilizada para decodificar
+
+86
+00:03:52.600 --> 00:04:00.220
+o toque olha só jwt.de code encode que é o nosso toque já codificado public que vai ser nossa chave
+
+87
+00:04:00.220 --> 00:04:06.040
+pública que a gente vai buscar lá do que coloque e qual qual algoritmo eu estou utilizando, RS256. Então,
+
+88
+00:04:06.100 --> 00:04:08.040
+eu vou copiar isso aqui e vou
+
+89
+00:04:08.040 --> 00:04:09.600
+colocar aqui, olha só,
+
+90
+00:04:09.960 --> 00:04:12.380
+jwt.decode, vou importar,
+
+91
+00:04:12.900 --> 00:04:14.240
+encoded, quem que vai ser encoded?
+
+92
+00:04:14.560 --> 00:04:15.940
+Na verdade, encoded é o
+
+93
+00:04:15.940 --> 00:04:18.100
+credentials.credentials,
+
+94
+00:04:18.800 --> 00:04:20.040
+tá bom? E é só
+
+95
+00:04:20.040 --> 00:04:21.320
+se você olhar aqui,
+
+96
+00:04:21.320 --> 00:04:22.740
+é o
+
+97
+00:04:22.740 --> 00:04:25.220
+http authorization credentials extracted from the header value, ou seja, se você olhar aqui, é o HTTP Authorization Credentials Extracted
+
+98
+00:04:25.220 --> 00:04:27.240
+from the Header Value, ou seja, as credenciais
+
+99
+00:04:27.240 --> 00:04:29.440
+HTTP que foram extraídas do nosso header.
+
+100
+00:04:29.880 --> 00:04:31.420
+Perfeito. É justamente o que a gente quer,
+
+101
+00:04:31.580 --> 00:04:32.740
+é o nosso token, no fim das contas.
+
+102
+00:04:33.380 --> 00:04:35.460
+Public Key. Aqui que a gente vai precisar,
+
+103
+00:04:35.660 --> 00:04:37.220
+já já vai fazer, tá bom? A Public Key.
+
+104
+00:04:37.740 --> 00:04:39.660
+Algoritmo realmente é o RS-256.
+
+105
+00:04:40.120 --> 00:04:47.660
+Lembra que quando a gente decodificou o nosso token lá, ele até falava que em algum lugar o algoritmo que foi utilizado, o ARS256,
+
+106
+00:04:48.040 --> 00:04:50.000
+ele identifica isso pelo próprio token, tá bom?
+
+107
+00:04:50.700 --> 00:04:56.800
+E inclusive isso você pode configurar lá no Keycloak, você pode mudar o algoritmo de criptografia que você quer utilizar.
+
+108
+00:04:57.920 --> 00:05:07.380
+E aqui a gente precisa de uma coisa a mais, que é a audiência, que no caso é a accounts, que a gente tinha visto lá no campo Audi, aqui ó, accounts, tá bom? Para
+
+109
+00:05:07.380 --> 00:05:12.540
+fazer a decodificação correta desse token. E agora a public key que é interessante, o que que ela é?
+
+110
+00:05:12.540 --> 00:05:17.520
+A gente precisa buscar ela lá do nosso key cloak, se a gente olhar aqui ó, vamos no key cloak,
+
+111
+00:05:18.720 --> 00:05:25.700
+em realm se eu não me engano, já tô no realm certo, ir ao menos séries começou lembra hein e que aqui não
+
+112
+00:05:25.700 --> 00:05:33.000
+tá indo foi beleza e algum lugar vai ter quis ele tem várias chaves aqui olha que legal rs256 que é
+
+113
+00:05:33.000 --> 00:05:36.740
+justamente aqui a gente quer e aqui se você for para direita deixa eu tirar um pouquinho zoom
+
+114
+00:05:36.740 --> 00:05:42.680
+você vai ver que tem public aqui é justamente a que a gente quer utilizar então o que que eu vou
+
+115
+00:05:42.680 --> 00:05:45.360
+fazer eu vou copiar essa chave,
+
+116
+00:05:46.180 --> 00:05:47.920
+vou colocar ela na nossa variável de ambiente aqui,
+
+117
+00:05:48.400 --> 00:05:49.860
+então eu crio aqui, ó, key
+
+118
+00:05:49.860 --> 00:05:51.880
+cloak public key, adicionei
+
+119
+00:05:51.880 --> 00:05:53.880
+essa chave, vou colocar entre aspas aqui, tá bom?
+
+120
+00:05:54.560 --> 00:05:55.600
+Adicionei essa chave aqui,
+
+121
+00:05:56.060 --> 00:05:58.100
+beleza? Pra garantir que essa chave
+
+122
+00:05:58.100 --> 00:05:59.960
+agora do .env vai ser passada
+
+123
+00:05:59.960 --> 00:06:01.800
+pro nosso container quando ele estiver rodando,
+
+124
+00:06:02.180 --> 00:06:05.680
+a gente vai precisar vir aqui no nosso container, FastAPI,
+
+125
+00:06:05.680 --> 00:06:09.840
+e adicionar o KeyCloakPublicKey,
+
+126
+00:06:10.020 --> 00:06:13.040
+que vai ser igual a KeyCloak,
+
+127
+00:06:13.140 --> 00:06:14.620
+vou copiar isso aqui, né?
+
+128
+00:06:16.160 --> 00:06:17.020
+Espera aí, pronto.
+
+129
+00:06:18.300 --> 00:06:18.700
+KeyCloakPublicKey.
+
+130
+00:06:18.800 --> 00:06:20.120
+Só para confirmar se eu botei certo.
+
+131
+00:06:20.920 --> 00:06:21.500
+Isso, certinho.
+
+132
+00:06:22.620 --> 00:06:23.020
+KeyCloakPublicKey.
+
+133
+00:06:26.680 --> 00:06:28.940
+Então, agora, eu vou fazer um build mais uma vez pra garantir que o meu container pega essa variável de ambiente
+
+134
+00:06:28.940 --> 00:06:31.100
+tá bom? então deixa eu fechar aqui
+
+135
+00:06:31.100 --> 00:06:32.400
+DCBuild
+
+136
+00:06:32.400 --> 00:06:33.860
+mais uma vez
+
+137
+00:06:33.860 --> 00:06:36.700
+KeyClock continua rodando normal, só preciso
+
+138
+00:06:36.700 --> 00:06:38.220
+fazer o build do meu FastAPI
+
+139
+00:06:38.220 --> 00:06:40.640
+vou até fechar ele aqui, por via das dúvidas
+
+140
+00:06:40.640 --> 00:06:42.340
+vamos ver se o build terminou
+
+141
+00:06:42.340 --> 00:06:44.880
+build feito, e vou rodar o FastAPI
+
+142
+00:06:44.880 --> 00:06:45.560
+mais uma vez.
+
+143
+00:06:46.460 --> 00:06:47.880
+E pra verificar se essa variável
+
+144
+00:06:47.880 --> 00:06:50.000
+de ambiente tá realmente sendo passada
+
+145
+00:06:50.000 --> 00:06:51.880
+pra nosso container, a gente pode inclusive fazer um
+
+146
+00:06:51.880 --> 00:06:53.400
+docker-compose exec
+
+147
+00:06:53.400 --> 00:06:55.680
+menos it barra bin
+
+148
+00:06:55.680 --> 00:06:57.820
+opa, faltou no FastAPI
+
+149
+00:06:57.820 --> 00:07:00.140
+barra bin barra bash
+
+150
+00:07:00.140 --> 00:07:01.840
+Então agora o que eu fiz?
+
+151
+00:07:01.920 --> 00:07:07.580
+Eu tô num bash dentro do meu container que está rodando e vou escrever env, que é um comando que mostra as variáveis de ambientes que tem
+
+152
+00:07:07.580 --> 00:07:11.720
+olha só, está aqui, key cloak public key, foi passada corretamente
+
+153
+00:07:11.720 --> 00:07:15.100
+e você pode ver que tem outras chaves, como por exemplo, cadê, eu tinha visto uma key
+
+154
+00:07:15.100 --> 00:07:19.180
+elasticsearch, elasticsearch host, a mesma coisa, tá bom
+
+155
+00:07:19.180 --> 00:07:25.780
+então a gente já está com a chave sendo passada para o nosso container corretamente, e agora a gente precisa pegar essa chave aqui,
+
+156
+00:07:26.720 --> 00:07:29.160
+só que eu não posso só simplesmente fazer o seguinte,
+
+157
+00:07:29.160 --> 00:07:38.440
+public key igual a os.getenvy e cloak public key.
+
+158
+00:07:38.680 --> 00:07:39.340
+Por quê?
+
+159
+00:07:39.700 --> 00:07:46.180
+Porque para a criptografia RS-256, a chave pública tem que começar e terminar de certa maneira,
+
+160
+00:07:46.280 --> 00:07:49.440
+com o famoso BEGIN PUBLIC KEY e END PUBLIC KEY.
+
+161
+00:07:49.880 --> 00:07:52.400
+Inclusive, isso também é dito aqui na documentação.
+
+162
+00:07:52.540 --> 00:07:52.860
+Olha só.
+
+163
+00:07:53.400 --> 00:07:54.960
+PUBLIC KEY BEGIN.
+
+164
+00:07:55.360 --> 00:07:58.220
+E lá no final, você vai ver que tem o END PUBLIC KEY.
+
+165
+00:07:58.320 --> 00:07:58.440
+Ok?
+
+166
+00:07:58.920 --> 00:07:59.700
+Então, o que eu vou fazer?
+
+167
+00:08:00.140 --> 00:08:05.920
+Para simplificar... Opa, eu voltei demais sem querer, eu vou copiar esse cara aqui e vou fazer o seguinte.
+
+168
+00:08:06.680 --> 00:08:20.120
+A gente vai formatar essa chave com begin public key antes, passar a nossa variável e terminar aqui com o end public key.
+
+169
+00:08:20.500 --> 00:08:22.300
+E atenção para esse contra barra n, tá bom?
+
+170
+00:08:25.420 --> 00:08:28.040
+Então, prontinho. Agora eu tenho uma chave formatada, beleza?
+
+171
+00:08:29.440 --> 00:08:31.300
+Com o begin antes e o end no final.
+
+172
+00:08:31.840 --> 00:08:33.760
+Eu estou só verificando os contra barra N certinho.
+
+173
+00:08:33.900 --> 00:08:36.300
+Tem que ter um contra barra N logo depois desse begin.
+
+174
+00:08:36.700 --> 00:08:37.860
+E aí sim vem a sua chave.
+
+175
+00:08:38.380 --> 00:08:42.360
+Depois o outro contra barra N, end public key e o outro contra barra N, tá bom?
+
+176
+00:08:42.380 --> 00:08:43.420
+Então atenção para isso.
+
+177
+00:08:50.360 --> 00:08:51.040
+Agora que eu tenho a minha chave pública, teoricamente eu já consigo fazer um decode desse carinha aqui.
+
+178
+00:08:56.200 --> 00:08:56.500
+E para testar isso, o legal é que a gente pode adicionar esse authenticate como uma dependência em uma das rotas.
+
+179
+00:09:05.040 --> 00:09:05.880
+Olha só, a gente vai lá no nosso category, por exemplo, e lembra que a gente fez esse common aqui com depends como parameters? a gente vai fazer algo parecido agora, como auth,
+
+180
+00:09:07.540 --> 00:09:07.840
+não retorna nada no nosso caso,
+
+181
+00:09:09.760 --> 00:09:10.020
+depends, authenticate,
+
+182
+00:09:11.600 --> 00:09:12.240
+que eu acho que é o nome do meu método, vamos ver.
+
+183
+00:09:14.320 --> 00:09:14.860
+Import, search, perfeito. Authenticate.
+
+184
+00:09:15.960 --> 00:09:16.040
+A partir desse momento,
+
+185
+00:09:18.260 --> 00:09:20.100
+você vai perceber que quando eu fizer a minha requisição lá para categories,
+
+186
+00:09:20.100 --> 00:09:21.720
+e aqui eu estou utilizando o postmentar,
+
+187
+00:09:25.160 --> 00:09:25.940
+porque vai ser mais fácil de passar os headers. Vamos lá em list category. Nada demais, tá bom?
+
+188
+00:09:25.960 --> 00:09:27.860
+É só uma requisição em 8000 categories.
+
+189
+00:09:28.700 --> 00:09:31.720
+Você vai ver que a partir de agora deu um internal server error,
+
+190
+00:09:31.880 --> 00:09:33.260
+ou seja, deu um erro interno de servidor.
+
+191
+00:09:33.600 --> 00:09:34.340
+Vamos ver o que aconteceu?
+
+192
+00:09:34.860 --> 00:09:36.600
+Se a gente olhar aqui no nosso FastAPI,
+
+193
+00:09:37.200 --> 00:09:38.360
+vocês vão ver o seguinte.
+
+194
+00:09:39.620 --> 00:09:46.940
+Vamos lá, vamos voltar um pouquinho, vamos voltar um pouquinho para chegar no nosso código. Não sei se vou conseguir, mas vou pesquisar por Authenticate.
+
+195
+00:09:47.020 --> 00:09:48.100
+Aqui, Authenticate, perfeito.
+
+196
+00:09:48.560 --> 00:09:51.020
+Ele deu um erro aqui no jwt.decode.
+
+197
+00:09:51.680 --> 00:09:53.740
+E aí lá dentro, você vai ver que ele deu um erro, olha só,
+
+198
+00:09:53.800 --> 00:09:58.600
+deu uma Exception Expired Signature Error, falando que a minha assinatura já expirou.
+
+199
+00:10:06.040 --> 00:10:08.220
+Provavelmente o tempo do meu token já expirou e eu preciso de um novo token. Mas é chato que dê um 500 quando acontece isso, né? Então, a gente pode simplesmente fazer o seguinte.
+
+200
+00:10:08.980 --> 00:10:09.940
+Colocar um try
+
+201
+00:10:09.940 --> 00:10:12.060
+em volta desse método.
+
+202
+00:10:12.380 --> 00:10:13.980
+Accept. E eu vou colocar
+
+203
+00:10:13.980 --> 00:10:15.900
+algo bem genérico aqui, tá bom? Vou colocar um
+
+204
+00:10:15.900 --> 00:10:17.740
+jwt.py
+
+205
+00:10:17.740 --> 00:10:19.300
+jwterror
+
+206
+00:10:19.300 --> 00:10:22.180
+porque basicamente vai ser qualquer erro relacionado
+
+207
+00:10:22.180 --> 00:10:22.880
+a essa biblioteca.
+
+208
+00:10:24.500 --> 00:10:26.380
+E vou colocar status code.
+
+209
+00:10:26.500 --> 00:10:27.000
+Opa, pera aí.
+
+210
+00:10:27.720 --> 00:10:32.960
+Return raise, desculpa, raise HTTP exception do próprio FastAPI, tá bom?
+
+211
+00:10:33.220 --> 00:10:34.000
+Vou importar aqui.
+
+212
+00:10:34.880 --> 00:10:44.100
+FastAPI HTTP exception com status code igual a status.http401 unauthorized.
+
+213
+00:10:44.940 --> 00:10:46.420
+Então, vamos importar esse status
+
+214
+00:10:46.420 --> 00:10:47.560
+também do FastAPI?
+
+215
+00:10:47.980 --> 00:10:50.340
+Ou do Starlet? Não, acho que era do FastAPI mesmo.
+
+216
+00:10:50.400 --> 00:10:52.260
+Pera aí. É engraçado.
+
+217
+00:10:52.300 --> 00:10:54.220
+Não está aparecendo aqui, mas eu tenho quase
+
+218
+00:10:54.220 --> 00:10:55.980
+certeza que tem um status só. Status.
+
+219
+00:10:57.040 --> 00:10:58.100
+http01authorized
+
+220
+00:10:58.100 --> 00:11:00.160
+É, não sei porque não apareceu aqui
+
+221
+00:11:00.160 --> 00:11:02.120
+para completar. E aqui eu posso colocar
+
+222
+00:11:02.120 --> 00:11:04.200
+uma mensagem de erro, como por exemplo com detail.
+
+223
+00:11:05.840 --> 00:11:07.880
+Vou até deixar o que o Copilot colocou, invalid
+
+224
+00:11:07.880 --> 00:11:10.160
+authentication credentials. Tá ótimo. Que basicamente
+
+225
+00:11:10.160 --> 00:11:11.620
+tá inválido, né? Pode ter expirado.
+
+226
+00:11:12.100 --> 00:11:13.280
+Ou você pode colocar invalid
+
+227
+00:11:13.280 --> 00:11:14.780
+or expired.
+
+228
+00:11:15.760 --> 00:11:17.620
+E aí é claro que você poderia colocar
+
+229
+00:11:17.620 --> 00:11:19.560
+accepts para coisas específicas, tá bom?
+
+230
+00:11:19.580 --> 00:11:21.420
+Na sua aplicação você pode colocar, por exemplo,
+
+231
+00:11:22.060 --> 00:11:25.900
+except, deixa eu ver se tem aqui, by expired,
+
+232
+00:11:26.220 --> 00:11:27.300
+não sei se tem expired,
+
+233
+00:11:27.920 --> 00:11:29.920
+signature, expired signature error,
+
+234
+00:11:30.020 --> 00:11:32.040
+o erro específico que ele lançou,
+
+235
+00:11:32.420 --> 00:11:34.000
+e aí você poderia dar uma mensagem específica
+
+236
+00:11:34.000 --> 00:11:35.980
+para o seu usuário, sem problema nenhum,
+
+237
+00:11:36.440 --> 00:11:38.040
+mas aqui eu vou utilizar essa opção
+
+238
+00:11:38.040 --> 00:11:40.080
+mais genérica. Então vamos tentar de novo,
+
+239
+00:11:40.080 --> 00:11:41.580
+vamos ver o que acontece agora?
+
+240
+00:11:42.360 --> 00:11:44.240
+Já deu um 401 unauthorized,
+
+241
+00:11:44.620 --> 00:11:46.780
+dizendo, olha, está inválido ou expirou
+
+242
+00:11:46.780 --> 00:11:48.540
+Tranquilo, sem problema nenhum
+
+243
+00:11:48.540 --> 00:11:50.620
+Eu vou fazer o que? Eu vou pegar o novo token
+
+244
+00:11:50.620 --> 00:11:52.180
+Eu vou conectar aqui
+
+245
+00:11:52.180 --> 00:11:53.720
+Peguei esse meu token
+
+246
+00:11:53.720 --> 00:11:56.620
+Copiei, sem as aspas, tá bom?
+
+247
+00:11:57.340 --> 00:11:58.640
+Agora eu vou em List Category
+
+248
+00:11:58.640 --> 00:12:00.160
+Em Authorization
+
+249
+00:12:00.160 --> 00:12:02.780
+Seleciono Better Token, tá bem?
+
+250
+00:12:03.280 --> 00:12:04.280
+E passa aqui
+
+251
+00:12:04.280 --> 00:12:06.280
+Em Token o valor dele
+
+252
+00:12:06.280 --> 00:12:08.240
+eu copiei, não copiei, pera aí
+
+253
+00:12:08.240 --> 00:12:10.260
+vamos voltar lá, vamos copiar
+
+254
+00:12:10.260 --> 00:12:11.040
+isso aqui
+
+255
+00:12:11.040 --> 00:12:16.400
+vamos vir aqui em list category e vou passar o token
+
+256
+00:12:16.400 --> 00:12:18.560
+lembrando, tá? tudo isso é uma requisição
+
+257
+00:12:18.560 --> 00:12:20.480
+seu URL também, eu só acho mais fácil
+
+258
+00:12:20.480 --> 00:12:22.640
+utilizar o postman pra fazer esses testes
+
+259
+00:12:22.640 --> 00:12:24.500
+ó, continuou dando algum erro aqui no nosso
+
+260
+00:12:24.500 --> 00:12:25.860
+token, vou tentar descobrir o que que foi mais fácil utilizar o Postman para fazer esses testes. Ó, continuou dando algum erro aqui no nosso token.
+
+261
+00:12:27.440 --> 00:12:29.400
+Vou tentar descobrir o que foi.
+
+262
+00:12:30.120 --> 00:12:32.140
+Pessoal, tomei uma leve surra aqui porque eu tinha certeza
+
+263
+00:12:32.140 --> 00:12:33.980
+que estava tudo certinho, mas
+
+264
+00:12:33.980 --> 00:12:36.180
+eu infelizmente estava com a chave pública
+
+265
+00:12:36.180 --> 00:12:38.280
+errada. Então, depois que eu fui
+
+266
+00:12:38.280 --> 00:12:39.980
+ver, quando eu fiz esse docker exec aqui,
+
+267
+00:12:40.480 --> 00:12:46.320
+eu realmente fui comparar essa chave pública com a que estava no meu .env e ela estava diferente. E agora sim, eu vou vir aqui
+
+268
+00:12:46.320 --> 00:12:48.360
+gerar um novo token, beleza?
+
+269
+00:12:48.620 --> 00:12:49.460
+Pegar esse token,
+
+270
+00:12:50.420 --> 00:12:52.440
+copiá-lo, adicionar
+
+271
+00:12:52.440 --> 00:12:53.940
+aqui em token
+
+272
+00:12:53.940 --> 00:12:56.380
+e ao rodar nessa
+
+273
+00:12:56.380 --> 00:12:58.520
+API, você vê que, ó, perfeito, eu consigo
+
+274
+00:12:58.520 --> 00:13:00.200
+ver os resultados dela.
+
+275
+00:13:00.680 --> 00:13:02.040
+E para verificar, a gente pode, inclusive,
+
+276
+00:13:02.160 --> 00:13:04.280
+vou tirar uma letrinha aqui dele, ou seja,
+
+277
+00:13:06.000 --> 00:13:06.300
+deixar e para verificar, a gente pode inclusive, vou tirar uma letrinha aqui dele, ou seja, deixar esse token inválido e enviar novamente.
+
+278
+00:13:09.000 --> 00:13:09.780
+Você vai ver aqui, Invalid or Expired Authentication Credentials.
+
+279
+00:13:13.320 --> 00:13:13.740
+Então é assim que a gente consegue adicionar a autenticação às nossas APIs.
+
+280
+00:13:17.000 --> 00:13:17.620
+Pessoal, e um detalhe que está faltando é a gente atualizar os nossos testes.
+
+281
+00:13:21.580 --> 00:13:25.340
+Se eu rodar o nosso comando de teste, Make Tests, você vai ver que vários testes vão falhar justamente porque eles não estão passando um token de autenticação.
+
+282
+00:13:26.020 --> 00:13:31.380
+Para a gente não precisar ficar passando esse token, vocês vão perceber, por exemplo, os testes aqui de testes, catégories,
+
+283
+00:13:32.040 --> 00:13:36.260
+vão perceber que a gente utiliza esse Dependency Overrides, lembra, para o GetCategoryRepository.
+
+284
+00:13:36.260 --> 00:13:41.180
+E a gente pode fazer exatamente a mesma coisa para o Authenticate.
+
+285
+00:13:45.960 --> 00:13:47.920
+Então eu vou importar o meu Authenticate e vou colocar lambda non. E vamos rodar os testes de novo. E você vai perceber
+
+286
+00:13:47.920 --> 00:13:49.840
+que agora menos testes vão falhar, pelo menos.
+
+287
+00:13:50.360 --> 00:13:51.940
+Mas tem mais um ainda que está falhando,
+
+288
+00:13:52.400 --> 00:13:53.860
+que é o TestListCategories,
+
+289
+00:13:54.400 --> 00:13:55.760
+que está lá
+
+290
+00:13:55.760 --> 00:13:57.680
+em nossos testes end-to-end.
+
+291
+00:13:58.300 --> 00:13:59.860
+Olha só. Também está fazendo
+
+292
+00:13:59.860 --> 00:14:06.900
+aquele Dependency Overrides. Eu vou colocar aqui mais uma vez authenticate lambda none, ou seja, o que está acontecendo
+
+293
+00:14:06.900 --> 00:14:08.600
+essa dependência do fastAPI
+
+294
+00:14:08.600 --> 00:14:10.380
+quando está sendo chamada, ele está
+
+295
+00:14:10.380 --> 00:14:11.200
+substituindo
+
+296
+00:14:11.200 --> 00:14:14.660
+essa função aqui, o authenticate, por uma função
+
+297
+00:14:14.660 --> 00:14:16.560
+que só retorna none, ou seja, sem
+
+298
+00:14:16.560 --> 00:14:18.540
+isso aqui acontecendo, e é claro
+
+299
+00:14:18.540 --> 00:14:20.460
+que você pode, se quiser, fazer testes
+
+300
+00:14:20.460 --> 00:14:22.400
+vamos rodar aqui para ver se está funcionando
+
+301
+00:14:22.400 --> 00:14:25.980
+perfeito todos passaram, e é claro que
+
+302
+00:14:25.980 --> 00:14:27.580
+você pode, inclusive é um desafio legal
+
+303
+00:14:27.580 --> 00:14:30.120
+você tentar fazer um teste que realmente
+
+304
+00:14:30.120 --> 00:14:32.180
+gere um token e passe
+
+305
+00:14:32.180 --> 00:14:33.860
+esse token para o nosso
+
+306
+00:14:33.860 --> 00:14:35.740
+teste lá, né, então
+
+307
+00:14:35.740 --> 00:14:37.980
+é um pouquinho mais complicado porque você vai ter que gerar
+
+308
+00:14:37.980 --> 00:14:39.440
+o par de chave privada e pública
+
+309
+00:14:39.440 --> 00:14:41.860
+utilizar a chave privada
+
+310
+00:14:41.860 --> 00:14:43.900
+nos testes para codificar o seu token
+
+311
+00:14:43.900 --> 00:14:48.060
+e essa chave pública do par também nos testes para decodificá-lo.
+
+312
+00:14:48.500 --> 00:14:49.940
+E aí, só dando uma dica aqui para vocês,
+
+313
+00:14:50.040 --> 00:14:52.500
+vocês podem fazer isso, por exemplo, vindo aqui no Docker Compose,
+
+314
+00:14:53.320 --> 00:14:55.740
+e aí no container de teste, cadê o container de teste?
+
+315
+00:14:56.900 --> 00:14:59.960
+Aqui você pode ter, por exemplo, a sua key cloak public
+
+316
+00:14:59.960 --> 00:15:04.560
+e a key cloak private.
+
+317
+00:15:04.960 --> 00:15:05.760
+Vamos ver se eu consigo
+
+318
+00:15:05.760 --> 00:15:07.880
+vamos lá digitar, ah tá, o caps lock
+
+319
+00:15:07.880 --> 00:15:09.560
+tá ativado, private
+
+320
+00:15:09.560 --> 00:15:11.800
+key, ok? Então fica aí a dica
+
+321
+00:15:11.800 --> 00:15:13.800
+vocês podem utilizar isso pra só no
+
+322
+00:15:13.800 --> 00:15:15.800
+container de teste, essas variáveis de
+
+323
+00:15:15.800 --> 00:15:17.800
+ambiente serem diferentes, e aí você pode utilizar
+
+324
+00:15:17.800 --> 00:15:19.800
+lá o JWT.encode
+
+325
+00:15:20.380 --> 00:15:21.940
+para codificar
+
+326
+00:15:21.940 --> 00:15:23.760
+um token, olha aqui, conforme
+
+327
+00:15:23.760 --> 00:15:25.540
+a nossa documentação do pai
+
+328
+00:15:25.540 --> 00:15:27.840
+JWT, tá bem? Então
+
+329
+00:15:27.840 --> 00:15:29.980
+fica aí esse desafio pra vocês, se quiserem
+
+330
+00:15:29.980 --> 00:15:32.280
+ao invés de sobrescrever essa dependência externa
+
+331
+00:15:32.280 --> 00:15:33.960
+na decodificação do token
+
+332
+00:15:33.960 --> 00:15:36.180
+vocês podem tentar gerar um token e passá-lo
+
+333
+00:15:36.180 --> 00:15:38.180
+no header, mas por enquanto
+
+334
+00:15:38.180 --> 00:15:40.100
+ficamos aqui com o nosso módulo
+
+335
+00:15:40.100 --> 00:15:40.740
+de autenticação.
+

@@ -1,0 +1,690 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.800
+Olá, seja muito bem-vindo a mais uma aula aqui do nosso curso e bom agora que nós já
+
+2
+00:00:03.800 --> 00:00:07.840
+temos os testes de integração para o Safe Category, nós estamos aptos a criar
+
+3
+00:00:07.840 --> 00:00:11.680
+o repositório de categoria. Para isso nós vamos até o projeto de
+
+4
+00:00:11.680 --> 00:00:18.200
+infraestrutura, infra.data.es, nós vamos adicionar aqui um novo diretório, então
+
+5
+00:00:18.200 --> 00:00:25.920
+vou até a opção Add, New Folder e nós vamos colocar aqui Repositories, que será o nome do
+
+6
+00:00:25.920 --> 00:00:29.920
+nosso diretório para os repositórios. Nós vamos adicionar uma nova classe, que
+
+7
+00:00:29.920 --> 00:00:38.920
+será a classe CategoryRepository, beleza, essa classe ela será pública e nós vamos,
+
+8
+00:00:38.920 --> 00:00:44.760
+nós queremos que essa classe ela implemente a ICategoryRepository, nós
+
+9
+00:00:44.760 --> 00:00:48.000
+vamos implementar a interface aqui utilizando o Visual Studio, que nos ajuda
+
+10
+00:00:48.000 --> 00:00:51.600
+com essa implementação padrão. Claro que nós precisamos de um client do
+
+11
+00:00:51.600 --> 00:00:57.520
+Elasticsearch, nós vamos ter aqui IElasticClient, nós vamos aqui chamar de
+
+12
+00:00:57.520 --> 00:01:02.560
+client simplesmente, nós sabemos qual client é esse, nós vamos ter também um
+
+13
+00:01:02.560 --> 00:01:06.680
+consultor para nós recebermos essa instância através das configurações que
+
+14
+00:01:06.680 --> 00:01:10.920
+nós fizemos aqui no nosso Service Registration, perfeito, e agora nós
+
+15
+00:01:10.920 --> 00:01:14.480
+podemos ver aqui que nós temos um erro no Search Input, deixa eu só adicionar uma
+
+16
+00:01:14.480 --> 00:01:19.000
+quebra de linha, e o erro que nós temos fala de ambiguidade, ambiguidade no tipo
+
+17
+00:01:19.000 --> 00:01:24.520
+Search Input, nós temos um Search Input lá na nossa camada de domínio, mas nós
+
+18
+00:01:24.520 --> 00:01:29.080
+temos um Search Input também no Package Nest, e nós queremos utilizar na verdade o
+
+19
+00:01:29.080 --> 00:01:33.200
+Search Input do nosso domínio, então nós vamos utilizar essa opção aqui, que cria
+
+20
+00:01:33.200 --> 00:01:37.960
+para nós um alias apontando para esse Search Input da camada de domínio, tá,
+
+21
+00:01:37.960 --> 00:01:44.040
+vamos remover todos esses usings que nós não precisamos utilizar, beleza, agora nós
+
+22
+00:01:44.040 --> 00:01:47.560
+já poderíamos implementar um método SaveAsync, simplesmente chamando o
+
+23
+00:01:47.560 --> 00:01:53.760
+método que indexa documentos, passando essa entidade, especificando o nome do
+
+24
+00:01:53.760 --> 00:01:58.320
+índice no qual nós queremos salvar essa entidade, o problema é que nós não
+
+25
+00:01:58.320 --> 00:02:02.160
+queremos ter esse acoplamento entre o nosso domínio e entre a nossa
+
+26
+00:02:02.160 --> 00:02:04.520
+infraestrutura, se nós fizermos dessa forma nós
+
+27
+00:02:04.520 --> 00:02:08.440
+teremos ali, que qualquer alteração que nós fizermos no nosso domínio, qualquer
+
+28
+00:02:08.440 --> 00:02:13.400
+reorganização, reestrutura, se nós criarmos um Value Object e referenciarmos ele aqui
+
+29
+00:02:13.400 --> 00:02:17.000
+dentro do Category, nós teremos um conflito né, nós teremos ali os
+
+30
+00:02:17.000 --> 00:02:21.560
+documentos sendo salvos num outro formato, no Elasticsearch, não é isso que a gente
+
+31
+00:02:21.560 --> 00:02:25.840
+quer, para a gente ter esse desacoplamento nós vamos criar um Model né, então nós
+
+32
+00:02:25.840 --> 00:02:30.080
+vamos aqui no próprio, no projeto, no projeto que nós estamos trabalhando, vamos
+
+33
+00:02:30.080 --> 00:02:35.800
+adicionar uma nova pasta, essa pasta será a pasta Models,
+
+34
+00:02:35.800 --> 00:02:42.560
+nós vamos criar aqui a classe CategoryModel, beleza, será uma classe
+
+35
+00:02:42.560 --> 00:02:47.960
+pública, e nós teremos as propriedades aqui bem semelhantes, na verdade as mesmas
+
+36
+00:02:47.960 --> 00:02:51.440
+propriedades que nós temos no nosso domínio tá,
+
+37
+00:02:51.440 --> 00:02:57.680
+vamos copiar tudo aqui, beleza, deixa eu fechar a solução Explorer, perfeito, e
+
+38
+00:02:57.680 --> 00:03:00.600
+agora nós precisamos remover esse private, porque nos testes que eu
+
+39
+00:03:00.600 --> 00:03:05.240
+realizei, no momento de desserializar uma resposta recebida pelo Elasticsearch,
+
+40
+00:03:05.240 --> 00:03:09.640
+o client consegue simplesmente setar as propriedades que estão com o set
+
+41
+00:03:09.640 --> 00:03:13.680
+publico, então mais um motivo para que a gente não tenha um acoplamento tá, muito
+
+42
+00:03:13.680 --> 00:03:18.480
+importante nós termos essa divisão muito bem definida, e aqui nós vamos
+
+43
+00:03:18.480 --> 00:03:22.640
+criar dois métodos que vão nos auxiliar, nós vamos criar um método estático que
+
+44
+00:03:22.640 --> 00:03:28.880
+retorna um CategoryModel, chamado FromEntity, beleza, nós vamos passar aqui
+
+45
+00:03:28.880 --> 00:03:33.400
+claro, a nossa entidade, na entidade Category,
+
+46
+00:03:34.400 --> 00:03:39.880
+e aqui nós vamos passar um new CategoryModel, setando cada uma das
+
+47
+00:03:39.880 --> 00:03:43.880
+propriedades de acordo com o que nós recebemos na entidade,
+
+48
+00:03:43.880 --> 00:03:50.120
+id, nome, description, isActive e createdAt, beleza, nós teremos aqui um novo método
+
+49
+00:03:50.120 --> 00:03:54.560
+que fará o contrário né, ele vai retornar um Category, e esse método ele será
+
+50
+00:03:54.560 --> 00:04:00.480
+chamado de ToEntity, nós não temos nenhum parâmetro aqui, nós vamos dar um
+
+51
+00:04:00.480 --> 00:04:08.080
+new, e nós vamos passar o id, o nome, a description,
+
+52
+00:04:08.080 --> 00:04:14.560
+createdAt, e o isActive, ótimo, esses dois métodos vão nos auxiliar,
+
+53
+00:04:14.560 --> 00:04:17.920
+para nós não termos mais esse warning eu vou colocar aqui um no, então o estado
+
+54
+00:04:17.920 --> 00:04:24.360
+inicial dessas duas propriedades é igual a no, ótimo, nós podemos aqui remover os
+
+55
+00:04:24.360 --> 00:04:28.400
+usings que nós não utilizamos mais, e aqui no nosso repositório no método
+
+56
+00:04:28.400 --> 00:04:34.160
+SaveAsync, nós vamos criar uma variável chamada Model, e nós teremos
+
+57
+00:04:34.160 --> 00:04:41.720
+CategoryModel, Prompt, vamos passar a entidade que nós estamos recebendo,
+
+58
+00:04:41.720 --> 00:04:48.160
+nós vamos ter aqui um response, igual a await, vamos chamar o client, e para nós
+
+59
+00:04:48.160 --> 00:04:52.400
+indexarmos os documentos, nós utilizamos o IndexDocument, como nós estamos
+
+60
+00:04:52.400 --> 00:04:57.600
+trabalhando no método assíncrono, nós podemos utilizar esse Async, nós vamos
+
+61
+00:04:57.600 --> 00:05:03.440
+passar aqui dentro o Model, e o CancellationToken, ótimo, com esse response
+
+62
+00:05:03.440 --> 00:05:08.720
+nós podemos verificar se o response is valid, e nós podemos ter aqui, por
+
+63
+00:05:08.720 --> 00:05:13.400
+exemplo, a serverError, para nós termos mais informação do erro que nós
+
+64
+00:05:13.400 --> 00:05:18.000
+podemos ter recebido, e assim por diante, nós temos aqui várias, várias
+
+65
+00:05:18.000 --> 00:05:21.640
+propriedades que podem nos ajudar, como por exemplo o result também, que nos
+
+66
+00:05:21.640 --> 00:05:26.560
+mostra que o tipo do erro que nós tivemos, ou o resultado em caso de
+
+67
+00:05:26.560 --> 00:05:31.200
+sucesso, como é o caso do created, porém, nós não vamos precisar fazer isso,
+
+68
+00:05:31.200 --> 00:05:35.200
+porque nós colocamos algumas configurações adicionais, lá no nosso
+
+69
+00:05:35.200 --> 00:05:40.320
+ConnectionSettings, uma outra configuração que nós colocamos, que nós já veremos
+
+70
+00:05:40.320 --> 00:05:46.360
+daqui a pouco, é em relação a como mapear esse model para esse índice, na
+
+71
+00:05:46.360 --> 00:05:52.000
+verdade você pode se perguntar, como esse client sabe qual é o índice que ele
+
+72
+00:05:52.000 --> 00:05:57.400
+utilizará para indexar esse documento específico, e nós definimos isso lá no
+
+73
+00:05:57.400 --> 00:06:03.000
+nosso ConnectionSettings, uma outra dúvida que pode surgir também é, como o client
+
+74
+00:06:03.000 --> 00:06:07.880
+sabe qual é a propriedade que é o ID daquele documento, vamos olhar, vamos lá no
+
+75
+00:06:07.880 --> 00:06:11.760
+ConnectionSettings, onde nós teremos todas essas respostas, nós definimos o
+
+76
+00:06:11.760 --> 00:06:16.920
+nosso ServiceRegistrationExtensions, beleza, e aqui nós temos essas linhas
+
+77
+00:06:16.920 --> 00:06:22.080
+comentadas, né, DefaultMapping, eu vou descomentá-las, eu vou importar aqui esse
+
+78
+00:06:22.080 --> 00:06:27.320
+CategoryModel, eu vou ajustar esse ElasticSearch que nós definimos aqui, para
+
+79
+00:06:27.320 --> 00:06:32.400
+índices, foi o nome da classe que nós criamos, e aqui está a constante que
+
+80
+00:06:32.400 --> 00:06:36.240
+define o nome do nosso índice, então o que nós estamos dizendo aqui é o seguinte,
+
+81
+00:06:36.240 --> 00:06:42.160
+olha, o MappingDefault para o CategoryModel, ou seja, qualquer método,
+
+82
+00:06:42.440 --> 00:06:48.000
+qualquer operação que for chamada passando esse tipo aqui, essa operação
+
+83
+00:06:48.000 --> 00:06:52.680
+será realizada no índice Category, nesse índice que foi especificado aqui, então
+
+84
+00:06:52.680 --> 00:06:56.800
+quando nós desejamos indexar um documento, nós passamos uma instância de
+
+85
+00:06:56.800 --> 00:07:01.120
+CategoryModel, o client já sabe que o índice onde ele deve salvar aquele
+
+86
+00:07:01.120 --> 00:07:05.960
+model, ou aquele documento, é no índice Category que nós definimos aqui nessa
+
+87
+00:07:05.960 --> 00:07:12.040
+constante, ou Categories, né, foi o nome que nós definimos, e importante também é, a
+
+88
+00:07:12.040 --> 00:07:16.800
+propriedade que representa o ID do documento, e a propriedade ID, e essa
+
+89
+00:07:16.800 --> 00:07:21.920
+configuração é opcional, uma vez que o próprio client, ele faz a inferência, se
+
+90
+00:07:21.920 --> 00:07:26.480
+ele encontra uma propriedade ID, ele vai inferir que aquela propriedade, ela é o
+
+91
+00:07:26.480 --> 00:07:31.240
+ID do documento, mas nós podemos deixar de forma explícita aqui, para ficar mais
+
+92
+00:07:31.240 --> 00:07:36.160
+fácil, né, de alguém que está lendo o nosso código entender, então é isso, com
+
+93
+00:07:36.160 --> 00:07:40.720
+essas configurações aqui, nós já temos o que nós precisamos para que o índice
+
+94
+00:07:40.720 --> 00:07:45.440
+funcione corretamente, beleza, vamos salvar essa classe, nós podemos remover
+
+95
+00:07:45.440 --> 00:07:49.280
+esse cara aqui, nós não precisamos edificar o response se é válido ou não,
+
+96
+00:07:49.280 --> 00:07:53.160
+porque novamente aqui no nosso Service Registration, nós definimos esse
+
+97
+00:07:53.160 --> 00:07:58.360
+ThrowExceptions, então sempre que há um erro em uma das nossas operações, em uma
+
+98
+00:07:58.360 --> 00:08:02.560
+das nossas chamadas ao client do Elasticsearch, ele vai lançar uma exceção,
+
+99
+00:08:02.560 --> 00:08:06.320
+ao invés de retornar o response dizendo qual é o tipo de erro, ele vai lançar uma
+
+100
+00:08:06.320 --> 00:08:12.240
+exceção com as informações do erro, tá, beleza, vamos dar um build aqui, para nós
+
+101
+00:08:12.240 --> 00:08:15.720
+vermos onde nós teremos erros,
+
+102
+00:08:15.880 --> 00:08:20.760
+vamos aqui verificar a nossa ErrorList,
+
+103
+00:08:23.520 --> 00:08:28.560
+CategoryModel não pôde ser encontrado, então nós vamos importar o using, beleza,
+
+104
+00:08:28.560 --> 00:08:32.840
+um erro já solucionado, novamente o mesmo problema aqui com
+
+105
+00:08:32.840 --> 00:08:38.240
+CategoryModel, então nós vamos importar novamente, e aqui nós, antes que a gente
+
+106
+00:08:38.240 --> 00:08:42.640
+se esqueça, a gente precisa também definir aqui no nosso Service Registration o
+
+107
+00:08:42.640 --> 00:08:46.080
+repositório que nós acabamos de criar, então nós vamos lá no Services aqui, vamos
+
+108
+00:08:46.080 --> 00:08:52.520
+adicionar como Scoped, tá, e nós vamos colocar aqui um I, na verdade I
+
+109
+00:08:52.520 --> 00:09:01.440
+CategoryRepository, mapeado para um CategoryRepository,
+
+110
+00:09:01.440 --> 00:09:05.320
+excelente, dessa forma nós já temos o nosso repositório no nosso container de
+
+111
+00:09:05.320 --> 00:09:09.440
+injeção de dependências, vamos dar um build aqui novamente,
+
+112
+00:09:09.440 --> 00:09:16.560
+isso, e agora a gente precisa fazer alguns ajustes aqui, que eu encontrei
+
+113
+00:09:16.560 --> 00:09:21.320
+enquanto eu estava testando, enquanto eu estava preparando essa aula, né, nós
+
+114
+00:09:21.320 --> 00:09:27.080
+precisamos de colocar um novo arquivo aqui dentro do nosso projeto de teste de
+
+115
+00:09:27.080 --> 00:09:31.640
+integração na própria raiz do projeto, então nós vamos dar um newItem aqui, nós
+
+116
+00:09:31.640 --> 00:09:35.600
+vamos procurar por JSON, nós vamos escolher aqui JavaScript JSON
+
+117
+00:09:35.600 --> 00:09:44.040
+Configuration File, e esse arquivo será o arquivo XUnit.Runner.JSON, e nós
+
+118
+00:09:44.040 --> 00:09:49.600
+vamos definir as seguintes propriedades dentro desse arquivo, ParalelaizTestCollections
+
+119
+00:09:49.600 --> 00:09:55.040
+igual a falso, ou seja, testes que estão em coleções diferentes nunca vão
+
+120
+00:09:55.040 --> 00:09:58.760
+rodar em paralelo, então primeiro todos os testes de uma coleção vão rodar, para
+
+121
+00:09:58.760 --> 00:10:02.440
+depois os testes de uma outra collection rodarem, é isso que nós estamos dizendo
+
+122
+00:10:02.440 --> 00:10:07.960
+aqui, e também o maxParallelThread é igual a 1, para a gente evitar qualquer tipo de
+
+123
+00:10:07.960 --> 00:10:13.360
+paralelismo, tá, então nós vamos manter dessa forma aqui, para que a gente evite
+
+124
+00:10:13.360 --> 00:10:17.840
+qualquer conflito, uma vez que nós estamos ali excluindo documentos no
+
+125
+00:10:17.840 --> 00:10:23.200
+dispose de um teste, excluindo índices no dispose da collection, porém em outro
+
+126
+00:10:23.200 --> 00:10:26.560
+teste a gente está colocando índices lá dentro, então a gente pode ter um
+
+127
+00:10:26.560 --> 00:10:32.760
+conflito se nós rodarmos esses testes em paralelo, tá, nós vamos salvar aqui de
+
+128
+00:10:32.760 --> 00:10:37.280
+novo, mas primeiro, só para que a gente não esqueça também, vamos clicar com o
+
+129
+00:10:37.280 --> 00:10:42.120
+botão direito aqui no documento, escolher Properties, e escolher aqui Copy Always,
+
+130
+00:10:42.120 --> 00:10:46.000
+para que esse arquivo seja sempre copiado para o output do build da
+
+131
+00:10:46.000 --> 00:10:51.520
+solution, ou do build do projeto, né, beleza, vamos verificar se tem mais algum
+
+132
+00:10:51.520 --> 00:10:57.760
+problema aqui, ah sim, vamos até o nosso, a nossa fixture, deixa eu verificar se é
+
+133
+00:10:57.760 --> 00:11:02.480
+essa fixture aqui, sim, é essa fixture, deixa eu fechar a solution explorer, nós temos um
+
+134
+00:11:02.480 --> 00:11:06.840
+problema aqui, que é o seguinte, na hora de obter o client do Elasticsearch, eu estou
+
+135
+00:11:06.840 --> 00:11:10.680
+buscando pela própria implementação, sendo que eu deveria colocar aqui a
+
+136
+00:11:10.680 --> 00:11:16.280
+interface, então vamos colocar a interface aqui, para que a gente não tenha mais
+
+137
+00:11:16.280 --> 00:11:21.280
+nenhum problema, e beleza, eu acho que era só isso, agora nós vamos rebuildar aqui,
+
+138
+00:11:21.280 --> 00:11:26.640
+dar um rebuild na solution, nós não temos nenhum problema, vamos até
+
+139
+00:11:26.640 --> 00:11:32.600
+teste explorer, precisamos garantir que o container do Elasticsearch esteja
+
+140
+00:11:32.600 --> 00:11:37.400
+rodando aqui na nossa máquina, beleza, nós vamos rodar esses testes e verificar
+
+141
+00:11:37.400 --> 00:11:40.080
+o que acontece.
+
+142
+00:11:42.320 --> 00:11:48.200
+Beleza, nós temos aqui o teste para o cenário válido acontecendo com sucesso,
+
+143
+00:11:48.200 --> 00:11:53.280
+porém para o cenário em que o input é válido, nós temos um erro, nós temos aqui
+
+144
+00:11:53.280 --> 00:11:59.480
+o seguinte, um status code 409, tá, eu percebi esse erro, esse erro aconteceu
+
+145
+00:11:59.480 --> 00:12:04.640
+comigo enquanto eu preparava a aula, e o que eu percebi é que mesmo que a gente
+
+146
+00:12:04.640 --> 00:12:10.120
+tenha desabilitado o paralelismo, como o Elasticsearch, ele não é fortemente
+
+147
+00:12:10.120 --> 00:12:14.760
+consistente, a consistência dele é eventual, então muitas vezes a gente pode
+
+148
+00:12:14.920 --> 00:12:21.000
+excluir um documento, ou salvar um documento, e nós não termos essa
+
+149
+00:12:21.000 --> 00:12:25.520
+mesma resposta, ou nós não verificarmos isso se nós fizermos uma chamada logo em
+
+150
+00:12:25.520 --> 00:12:29.400
+seguida, então nós podemos salvar um documento, logo em seguida nós podemos
+
+151
+00:12:29.400 --> 00:12:33.560
+fazer uma operação de busca, e nós podemos não encontrar esse documento, tá, a
+
+152
+00:12:33.560 --> 00:12:38.360
+mesma coisa para o delete, então nós podemos ter problemas nesse sentido, e pra
+
+153
+00:12:38.360 --> 00:12:43.120
+gente corrigir esse problema, a forma que eu encontrei foi a seguinte, eu vou até
+
+154
+00:12:43.120 --> 00:12:47.720
+de novo a feature que nós estávamos trabalhando, né, o category test feature, e o
+
+155
+00:12:47.720 --> 00:12:52.880
+problema acontece aqui no delete, então se eu voltar aqui de novo no erro, nós
+
+156
+00:12:52.880 --> 00:12:58.680
+veremos que o erro acontece no category test feature, delete all, e aqui nós temos o
+
+157
+00:12:58.680 --> 00:13:05.560
+seguinte, nós podemos utilizar um método, que é o método conflict, e aqui nós
+
+158
+00:13:05.560 --> 00:13:10.880
+vamos passar um conflict, e dizer o seguinte, prossiga, então se
+
+159
+00:13:10.880 --> 00:13:15.720
+houver algum conflito, por exemplo, no momento em que acontecer a query para
+
+160
+00:13:15.720 --> 00:13:22.200
+buscar todos os documentos, seja retornado um documento que ele já tenha sido na
+
+161
+00:13:22.200 --> 00:13:28.240
+verdade excluído poucos instantes antes, se nós colocarmos conflitos, conflitos
+
+162
+00:13:28.240 --> 00:13:33.080
+proceed, nós não teremos um erro, tá, agora se nós deixarmos por padrão que é
+
+163
+00:13:33.080 --> 00:13:37.360
+abort, nós teremos um erro, então é por isso que nós vamos colocar aqui
+
+164
+00:13:37.360 --> 00:13:41.560
+prossega, porque nós sabemos que esse tipo de conflito pode acontecer, é
+
+165
+00:13:41.560 --> 00:13:45.760
+esperado que aconteça, tá, deixa eu só remover aqui esse carinha, para que a
+
+166
+00:13:45.760 --> 00:13:52.240
+gente importe o ilzinho aqui, o nosso código fica um pouco mais legível, beleza, e
+
+167
+00:13:52.240 --> 00:13:56.680
+agora eu vou executar novamente, nós vamos verificar se os nossos testes estão
+
+168
+00:13:56.680 --> 00:13:59.120
+rodando.
+
+169
+00:14:02.400 --> 00:14:07.080
+Perfeito, agora nós não temos mais nenhum problema, então nós já testamos aqui a
+
+170
+00:14:07.080 --> 00:14:10.920
+integração do nosso use case, com a camada de domínio e com a camada de
+
+171
+00:14:10.920 --> 00:14:16.280
+infraestrutura e para o safe category, tudo funciona conforme nós esperávamos.
+
+172
+00:14:16.280 --> 00:14:21.200
+Espero que você esteja gostando, vejo você na nossa próxima aula.
+

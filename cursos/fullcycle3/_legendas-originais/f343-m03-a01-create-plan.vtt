@@ -1,0 +1,1042 @@
+WEBVTT
+
+1
+00:00:00.680 --> 00:00:06.040
+Pessoal, chegamos finalmente na nossa parte ou camada de use cases ou camada de aplicação
+
+2
+00:00:06.040 --> 00:00:10.780
+e agora a gente vai começar com um use case bem simples que é o de create plan
+
+3
+00:00:10.780 --> 00:00:13.020
+que acredito que seja o use case mais simples
+
+4
+00:00:13.020 --> 00:00:18.660
+e ele na verdade tem como interactor ou como ator o próprio administrador do nosso sistema
+
+5
+00:00:18.660 --> 00:00:22.240
+então o administrador vai decidir por exemplo, ah eu quero criar um novo plano
+
+6
+00:00:22.240 --> 00:00:25.960
+ele vai estimar esse plano de standard ou de basic ou de alguma coisa, o nome
+
+7
+00:00:25.960 --> 00:00:27.860
+que ele quiser dar para esse plano. Então,
+
+8
+00:00:27.920 --> 00:00:30.180
+é um easy case não só muito simples, como relativamente
+
+9
+00:00:30.180 --> 00:00:32.120
+pouco usado, né? Pensa quantas
+
+10
+00:00:32.120 --> 00:00:34.060
+vezes que o plano que tem
+
+11
+00:00:34.060 --> 00:00:35.940
+na Netflix muda, né? Ele geralmente só muda
+
+12
+00:00:35.940 --> 00:00:37.980
+para adicionar mais planos e colocar propaganda
+
+13
+00:00:37.980 --> 00:00:39.800
+ou aumentar o preço, mas enfim,
+
+14
+00:00:46.040 --> 00:00:48.000
+não é algo que acontece todo dia, diferente, por exemplo, assinaturas, né? Todo dia deve ter centenas, milhares ou talvez até mais usuários se inscrevendo. Então,
+
+15
+00:00:48.240 --> 00:00:49.880
+dado esse contexto, a gente vai criar esse plano
+
+16
+00:00:49.880 --> 00:00:52.100
+e como esse já é o nosso terceiro projeto,
+
+17
+00:00:52.240 --> 00:00:53.700
+eu não vou toda hora ficar aqui
+
+18
+00:00:53.700 --> 00:00:55.920
+criando um, cada
+
+19
+00:00:55.920 --> 00:00:58.000
+coisinha, um de cada vez, né? Às vezes eu vou ter algo
+
+20
+00:00:58.000 --> 00:01:10.380
+pronto, como por exemplo, eu já tenho aqui os test case, inclusive estou percebendo que o meu rosto está na frente, eu vou ver se eu consigo puxar ele para cá um pouquinho, para vocês conseguirem ver melhor aqui, ou melhor não,
+
+21
+00:01:10.520 --> 00:01:16.680
+conseguir ler aqui todos os nossos test cases, bem? Então com essa introdução eu basicamente
+
+22
+00:01:16.680 --> 00:01:23.640
+criei aqui duas opções de test case, um é quando o plano tem um nome, ou melhor, quando o plano que
+
+23
+00:01:23.640 --> 00:01:25.520
+está sendo criado já tem um nome,
+
+24
+00:01:25.520 --> 00:01:30.320
+quando já existe um plano com o nome do qual está sendo criado, eu não sei como traduzir isso aqui,
+
+25
+00:01:30.320 --> 00:01:36.380
+então retorna um erro. Então basicamente não quero permitir planos com nome duplicados. Então,
+
+26
+00:01:36.380 --> 00:01:42.080
+esse é a nossa única validação para esse use case e esse segundo teste é o óbvio que é quando não
+
+27
+00:01:42.080 --> 00:01:46.240
+tem, ou melhor, quando não existe um plano com com esse nome quando não tem um duplicado, então cria o plano
+
+28
+00:01:46.240 --> 00:01:48.180
+inclusive se você quiser, geralmente
+
+29
+00:01:48.180 --> 00:01:50.180
+quando é o happy path, que chama
+
+30
+00:01:50.180 --> 00:01:51.960
+que é a condição que dá tudo certo
+
+31
+00:01:51.960 --> 00:01:53.820
+se você quiser, você não precisa nem colocar
+
+32
+00:01:53.820 --> 00:01:55.940
+test, run, plan, você pode só colocar
+
+33
+00:01:55.940 --> 00:01:58.160
+test, create, plan, tá bom?
+
+34
+00:01:58.280 --> 00:01:59.720
+então fica aí a opção
+
+35
+00:01:59.720 --> 00:02:02.020
+eu geralmente gosto de, pelo menos
+
+36
+00:02:02.020 --> 00:02:07.960
+quando são casos, são casos de borda que eu estou testando, ou edge cases, então eu coloco sim o que está acontecendo.
+
+37
+00:02:08.760 --> 00:02:14.420
+Com isso tudo dito, vamos começar a implementar aqui como que a gente vai querer fazer esse nosso plano com nome.
+
+38
+00:02:14.980 --> 00:02:21.980
+Então a gente pode aqui fazer algo muito parecido com o que a gente fez nos outros projetos, que é também utilizar o tal do In-Memory Repository.
+
+39
+00:02:22.720 --> 00:02:25.160
+Inclusive acho que eu já estou até com ele implementado
+
+40
+00:02:25.160 --> 00:02:30.440
+aqui na nossa esquerda, então eu vou utilizar esse in-memory repository e eu vou injetar ele
+
+41
+00:02:30.440 --> 00:02:35.240
+no nosso caso de uso. Então eu não estou nem me preocupando muito em implementar esse
+
+42
+00:02:35.240 --> 00:02:39.320
+repository com vocês porque a gente já fez isso muitas e muitas vezes, tá bom gente? Mas
+
+43
+00:02:39.320 --> 00:02:46.380
+basicamente a ideia é que você tenha que, caso você não tenha visto os outros cursos, que eu recomendo muito que você veja para ter mais contexto de tudo que a gente está falando
+
+44
+00:02:46.380 --> 00:02:48.440
+basicamente você vai ter um repositório
+
+45
+00:02:48.440 --> 00:02:49.240
+que facilita
+
+46
+00:02:49.240 --> 00:02:52.080
+ou melhor, que imita, é um fake
+
+47
+00:02:52.080 --> 00:02:54.420
+imita os métodos que um repositório de verdade
+
+48
+00:02:54.420 --> 00:02:56.440
+faria, futuramente a gente vai colocar
+
+49
+00:02:56.440 --> 00:02:57.700
+tudo isso, vai colocar uma
+
+50
+00:02:57.700 --> 00:03:00.200
+ou um RM ou alguém executando
+
+51
+00:03:00.200 --> 00:03:05.260
+SQL diretamente para lidar com o nosso banco de dados, mas o repositório abstrai isso para a gente.
+
+52
+00:03:05.760 --> 00:03:10.900
+E por enquanto a gente vai utilizar só esse método findByName, que nada mais faz do que, dado uma string,
+
+53
+00:03:11.340 --> 00:03:14.660
+ele retorna um plano, caso esse plano tenha sido encontrado, ou retorna none.
+
+54
+00:03:15.160 --> 00:03:16.960
+E aí tem vários jeitos de você implementar isso, tá bom?
+
+55
+00:03:25.060 --> 00:03:27.920
+Inclusive isso aqui eu estou utilizando uma lista, mas tem gente que prefere utilizar um dicionário indexado por um ID, por exemplo. Enfim, não tem problema nenhum. O que importa é você entender o conceito, que é só um fake, realmente,
+
+56
+00:03:28.080 --> 00:03:30.860
+como se fosse um banco de dados, digamos assim, em memória.
+
+57
+00:03:31.140 --> 00:03:31.360
+Tá bom?
+
+58
+00:03:31.860 --> 00:03:35.960
+Então, eu vou ter esse memory plan repository e é ele que eu vou passar para o nosso plano.
+
+59
+00:03:36.520 --> 00:03:38.940
+Então, se eu estou falando que eu preciso de um plano que já existe,
+
+60
+00:03:38.940 --> 00:03:43.740
+eu preciso instanciar esse in memory plan repository.
+
+61
+00:03:47.800 --> 00:03:54.880
+Eu vou passar para ele uma lista de planos, onde eu vou colocar aqui, por exemplo, basic-plan vai ser igual a plan e vamos verificar,
+
+62
+00:03:54.880 --> 00:03:59.920
+vamos importar e vamos verificar o que eu precisava, nome e preço apenas. Então,
+
+63
+00:03:59.920 --> 00:04:10.800
+vou vir aqui e vou colocar o nome basic e price igual monetary value lembra é um value object vamos
+
+64
+00:04:10.800 --> 00:04:16.620
+importar ele para verificar se está certinho monetary value amount e currency amount sem
+
+65
+00:04:16.620 --> 00:04:22.800
+e currency igual a SD eu vou colocar brl ou se eu não me engano a gente tem por default o brl já
+
+66
+00:04:22.800 --> 00:04:25.380
+também mas não tem problema colocar aqui deixar deixar explícito, tá bom?
+
+67
+00:04:25.960 --> 00:04:31.180
+Então aqui eu estou instanciando um novo plano, em seguida eu vou importar esse meu
+
+68
+00:04:31.180 --> 00:04:35.820
+In-Memory Plan Repository, e eu posso fazer duas coisas, eu posso ou colocar ele direto aqui,
+
+69
+00:04:36.520 --> 00:04:42.200
+Basic Plan, que é uma das opções que eu gosto, ou se você tiver um fake repositório um pouco mais
+
+70
+00:04:42.200 --> 00:04:46.060
+robusto como esse aqui, que já tem até o método de save, que literalmente vai
+
+71
+00:04:46.060 --> 00:04:47.640
+só pegar um plano
+
+72
+00:04:47.640 --> 00:04:50.380
+vai ver se esse plano já existir
+
+73
+00:04:50.380 --> 00:04:51.800
+tiver um com nome, ele retorna none
+
+74
+00:04:51.800 --> 00:04:53.960
+então ele não faz nada, não
+
+75
+00:04:53.960 --> 00:04:56.220
+insere novamente, mas caso não exista
+
+76
+00:04:56.220 --> 00:04:57.920
+ele vai vir e vai dar um append, tá bom?
+
+77
+00:04:58.040 --> 00:04:59.940
+Então eu optei por fazer um save mais
+
+78
+00:04:59.940 --> 00:05:02.040
+permissivo nesse sentido
+
+79
+00:05:02.040 --> 00:05:05.080
+pra gente não ter que ficar se preocupando com dar raise e value error ou coisa assim
+
+80
+00:05:05.080 --> 00:05:08.840
+ele é meio que, olha, você vai tentar salvar, ele vai adicionar esse cara lá
+
+81
+00:05:08.840 --> 00:05:12.880
+o que importa é que no fim das contas o estado vai ser esse repositório
+
+82
+00:05:12.880 --> 00:05:16.900
+desculpa, esse plano vai estar adicionado no seu repositório, não interessa se já tinha um
+
+83
+00:05:16.900 --> 00:05:20.680
+se não tinha e tudo mais, então se você quiser a gente pode fazer isso
+
+84
+00:05:20.680 --> 00:05:26.200
+plans, ou pode fazer algo,.save basic plan, fica até com uma linguagem
+
+85
+00:05:26.200 --> 00:05:28.340
+um pouco mais próxima, opa, peraí
+
+86
+00:05:28.340 --> 00:05:29.320
+ah tá, claro
+
+87
+00:05:29.320 --> 00:05:31.480
+eu vou deletar isso aqui
+
+88
+00:05:31.480 --> 00:05:34.140
+repo.save basic plan, então nesse
+
+89
+00:05:34.140 --> 00:05:36.160
+momento a gente adicionou um basic plan
+
+90
+00:05:36.160 --> 00:05:38.000
+no nosso repositório, e aí
+
+91
+00:05:38.000 --> 00:05:40.020
+por fim a gente vai ter que criar um use case
+
+92
+00:05:40.020 --> 00:05:42.040
+create plan, vai ser
+
+93
+00:05:42.040 --> 00:05:45.820
+create plan use case, eu já até esqueci o nome que eu coloquei, isso, perfeito.
+
+94
+00:05:45.820 --> 00:05:53.740
+E aí a gente vai usar aquele padrão de use case com input e output. Então, aqui na verdade ele
+
+95
+00:05:53.740 --> 00:06:08.920
+só vai criar e eu tenho que passar o meu repositório, né ou melhor, vamos fazer o seguinte
+
+96
+00:06:08.920 --> 00:06:10.880
+repository igual a none
+
+97
+00:06:10.880 --> 00:06:13.900
+beleza, então ele não recebe nada
+
+98
+00:06:13.900 --> 00:06:15.280
+e aqui eu faço aqui
+
+99
+00:06:15.280 --> 00:06:17.580
+self.repository igual
+
+100
+00:06:17.580 --> 00:06:19.620
+a repository
+
+101
+00:06:19.620 --> 00:06:22.180
+não sei porque o meu autocomplete está meio esquisito
+
+102
+00:06:22.180 --> 00:06:23.900
+repose
+
+103
+00:06:23.900 --> 00:06:25.440
+eu devo estar
+
+104
+00:06:25.440 --> 00:06:30.500
+esquecendo de alguma coisa aqui. Self-nit, ah, esqueci da indentação, por isso que está tão
+
+105
+00:06:30.500 --> 00:06:37.560
+esquisito. Vamos ver se era isso. Não, está até alguma coisa mais errada aqui. Repository, ah tá,
+
+106
+00:06:37.560 --> 00:06:45.920
+dois pontos, né? E aí vai ter, depois a gente coloca a tipagem, vamos deixar assim por enquanto, tá bom? Só pra facilitar. Repository igual ao nosso repository que for
+
+107
+00:06:45.920 --> 00:06:47.980
+passado, tá bom? Mais uma vez,
+
+108
+00:06:48.080 --> 00:06:49.940
+futuramente, a gente vai tipar
+
+109
+00:06:49.940 --> 00:06:52.000
+todos eles, como um abstract repository
+
+110
+00:06:52.000 --> 00:06:53.920
+ou algo assim, ou um plan repository.
+
+111
+00:06:54.780 --> 00:06:56.200
+Tudo bem? Então, por enquanto, eu não vou
+
+112
+00:06:56.200 --> 00:06:57.880
+nem colocar a tipagem aqui, mas o que importa
+
+113
+00:06:57.880 --> 00:06:59.800
+é que você entenda que a gente vai, nesse caso
+
+114
+00:06:59.800 --> 00:07:07.580
+dos testes, passar um fake repository e no caso da nossa API quando ela tiver sendo implementada a gente vai realmente passar o repositório verdadeiro.
+
+115
+00:07:07.580 --> 00:07:12.520
+No nosso caso vai ser alguma abstração em cima do nosso SQL model que é a biblioteca
+
+116
+00:07:12.520 --> 00:07:16.880
+de SQL do FastAPI, mas eu estou entrando em detalhes de infraestrutura agora e na nossa
+
+117
+00:07:16.880 --> 00:07:17.880
+preocupação.
+
+118
+00:07:17.880 --> 00:07:25.820
+Então vamos seguir, a gente tem aqui self repository e eu passo ele aqui, repository igual a
+
+119
+00:07:25.820 --> 00:07:30.140
+repo. Maravilha. Então, com isso eu criei meu caso de uso e
+
+120
+00:07:30.140 --> 00:07:35.420
+eu posso fazer um create plan ponto execute onde o input vai
+
+121
+00:07:35.420 --> 00:07:41.060
+ser o meu create plan input e o que que eu preciso pra criar um
+
+122
+00:07:41.060 --> 00:07:47.220
+plano? Eu preciso de um nome e de um preço. Basicamente é isso. Eu espero que eu não esteja esquecendo de nada,
+
+123
+00:07:47.800 --> 00:07:50.980
+mas basicamente eu tenho que ter o nome e tenho que ter o preço.
+
+124
+00:07:52.080 --> 00:07:56.620
+Lembrando, a gente está fazendo aquela opção de não usar direto do nosso Base Model.
+
+125
+00:07:56.620 --> 00:07:59.080
+A gente está criando um input especificamente para ele.
+
+126
+00:07:59.860 --> 00:08:02.820
+Fica ao seu critério se quiser usar aquela versão que vai direto no Base Model,
+
+127
+00:08:03.400 --> 00:08:09.240
+que a gente fez inclusive no projeto 2, mas aqui eu estou fazendo essa versão um pouco mais purista, digamos assim.
+
+128
+00:08:09.240 --> 00:08:15.540
+Beleza, então eu tenho aqui, tenho que importar esse meu createPlanInput, name, price e lembrando
+
+129
+00:08:15.540 --> 00:08:20.640
+que como eu estou utilizando base model, todo o meu input e output e tudo mais já tem validação,
+
+130
+00:08:20.640 --> 00:08:26.960
+beleza? Então se eu passar alguma coisa que não seja uma aqui ou alguma coisa que não seja aqui, eu vou
+
+131
+00:08:26.960 --> 00:08:33.260
+receber um erro. E na verdade eu quero que
+
+132
+00:08:33.260 --> 00:08:40.040
+e aqui a gente pode colocar um por exemplo. Eu acho que
+
+133
+00:08:40.040 --> 00:08:46.100
+inclusive eu já até criei essa exceção em application.exceptions
+
+134
+00:08:46.100 --> 00:08:47.920
+olha só, deixa eu mostrar pra vocês aqui
+
+135
+00:08:47.920 --> 00:08:49.820
+estamos com a pasta application
+
+136
+00:08:49.820 --> 00:08:51.660
+estamos mexendo aqui no create plan
+
+137
+00:08:51.660 --> 00:08:53.660
+e eu já criei uma exceptions com alguns erros
+
+138
+00:08:53.660 --> 00:08:54.180
+beleza?
+
+139
+00:08:55.840 --> 00:08:57.480
+mais uma vez, isso é só pra gente ter até
+
+140
+00:08:57.480 --> 00:08:59.920
+nas nossas exceções uma linguagem próxima
+
+141
+00:08:59.920 --> 00:09:01.900
+do domínio, ao invés de só levantar um
+
+142
+00:09:01.900 --> 00:09:10.680
+value error, eu na verdade já levanto um tipo de uma exceção que faz sentido pra gente. Importo o PyTest. Ele sempre oferece o Jedi como primeira opção,
+
+143
+00:09:10.680 --> 00:09:17.160
+não sei porquê. É, ok. Importo o PyTest, ctrl raise, executei. E eu acho que isso é tudo que eu
+
+144
+00:09:17.160 --> 00:09:25.520
+preciso pro meu teste por enquanto, tá bom? Deixa eu verificar só o basic aqui e basic aqui e vamos executar. E é
+
+145
+00:09:25.520 --> 00:09:27.320
+claro que o nosso teste vai falhar, vamos ver se falhou
+
+146
+00:09:27.320 --> 00:09:31.880
+pelo que a gente esperava. Perfeito, nosso teste falhou
+
+147
+00:09:31.880 --> 00:09:35.360
+porque ele não lançou essa exceção. Aqui a primeira coisa
+
+148
+00:09:35.360 --> 00:09:44.360
+que eu vou fazer é igual a self.repository.findByName
+
+149
+00:09:44.360 --> 00:09:46.420
+e por isso que é legal depois que você colocar a tipagem
+
+150
+00:09:46.420 --> 00:09:48.000
+porque ele vai
+
+151
+00:09:48.000 --> 00:09:50.480
+ele já vai autocompletar pra você
+
+152
+00:09:50.480 --> 00:09:52.680
+aqui né, porque ele não tem como saber que repositório é esse
+
+153
+00:09:52.680 --> 00:09:54.320
+mas como por enquanto só tem
+
+154
+00:09:54.320 --> 00:09:55.840
+um findbyname no meu projeto
+
+155
+00:09:55.840 --> 00:09:58.140
+ele leva a gente pra cá, o que é bem interessante
+
+156
+00:09:58.140 --> 00:10:00.480
+então self.repository.findbyname
+
+157
+00:10:01.140 --> 00:10:02.500
+e aí eu posso passar aqui
+
+158
+00:10:02.500 --> 00:10:04.300
+opa basic não, vai ser
+
+159
+00:10:04.300 --> 00:10:09.240
+input.name, if existing plan, raise duplicate
+
+160
+00:10:09.240 --> 00:10:14.340
+error, e aí se quiser você pode botar uma mensagem aqui dentro ou só deixar assim. E agora vamos
+
+161
+00:10:14.340 --> 00:10:20.760
+rodar novamente nosso teste, e agora sim o nosso teste passou, perfeito gente! Podemos ir agora para
+
+162
+00:10:20.760 --> 00:10:26.000
+um teste que realmente faz alguma coisa e salva esse nosso plano no repositório.
+
+163
+00:10:26.000 --> 00:10:31.700
+Então eu vou vir aqui e vou fazer, vamos ver o autocomplete dele? Vou criar um repositório,
+
+164
+00:10:31.700 --> 00:10:37.820
+perfeito. Vou criar um plano, opa, pera aí, é isso mesmo? É isso, vou criar um plano,
+
+165
+00:10:37.820 --> 00:10:48.820
+né, usando o nosso use case, vou dar um execute, igualzinho de cima, tá vendo? É exatamente a mesma coisa aqui, ó. Ó, esse cara e aí ele vai
+
+166
+00:10:48.820 --> 00:10:53.560
+executar e o legal é que agora como a gente tem esse a gente pode inclusive verificar isso aqui,
+
+167
+00:10:53.560 --> 00:11:03.700
+ó, a ponto ou seja, ele encontrou um um elemento no nosso repositório. Isso é uma opção. Outra
+
+168
+00:11:03.700 --> 00:11:05.700
+opção que eu gosto muito é a gente, na verdade,
+
+169
+00:11:06.100 --> 00:11:07.620
+verificar o nosso output.
+
+170
+00:11:08.240 --> 00:11:10.200
+Tá bom? Então a gente vai ter coisas como, por exemplo,
+
+171
+00:11:10.680 --> 00:11:12.080
+a search output.id
+
+172
+00:11:12.080 --> 00:11:12.980
+is not known.
+
+173
+00:11:14.320 --> 00:11:16.740
+E aí, por exemplo, a search.output.name
+
+174
+00:11:16.740 --> 00:11:17.700
+igual basic.
+
+175
+00:11:18.320 --> 00:11:20.240
+E a search output.price
+
+176
+00:11:20.240 --> 00:11:21.880
+igual, igual. Aí vai ser o nosso
+
+177
+00:11:21.880 --> 00:11:25.960
+monetary value com amount 100, currency brl, por quê? Porque eu quero
+
+178
+00:11:25.960 --> 00:11:27.720
+quando eu criar, eu quero que no caso de uso
+
+179
+00:11:27.720 --> 00:11:29.800
+ao criar, ele retorne os dados
+
+180
+00:11:29.800 --> 00:11:31.680
+daquele elemento que foi criado, principalmente
+
+181
+00:11:31.680 --> 00:11:33.800
+no mínimo, e aí é uma
+
+182
+00:11:33.800 --> 00:11:35.600
+decisão de API na verdade, mas
+
+183
+00:11:35.600 --> 00:11:37.760
+geralmente, no mínimo
+
+184
+00:11:37.760 --> 00:11:40.060
+você precisa do id, porque o id
+
+185
+00:11:40.060 --> 00:11:42.040
+não tem como o usuário saber qual é
+
+186
+00:11:42.040 --> 00:11:46.540
+entende que o id vai ser a nossa aplicação que vai gerar um ID para esse objeto?
+
+187
+00:11:46.920 --> 00:11:49.040
+A não ser que seja uma aplicação que o usuário fornece o ID,
+
+188
+00:11:49.440 --> 00:11:51.480
+mas geralmente a gente deixa o banco tomar conta disso.
+
+189
+00:11:51.920 --> 00:11:54.260
+No nosso caso, a gente utiliza o UUID,
+
+190
+00:11:54.720 --> 00:11:56.380
+que vai ser random, vai ser aleatório,
+
+191
+00:11:56.460 --> 00:11:57.400
+então não tem como o usuário saber.
+
+192
+00:11:57.880 --> 00:12:05.940
+Ou, às vezes, em banco que util conta disso. Então, geralmente o que a gente faz? A gente faz uma API que o usuário
+
+193
+00:12:05.940 --> 00:12:08.760
+cria um objeto, ela no mínimo retorna o ID, porque se o
+
+194
+00:12:08.760 --> 00:12:11.160
+usuário quiser mais informações daquilo pra exibir na tela
+
+195
+00:12:11.160 --> 00:12:14.520
+alguma coisa, enfim, não sei o que ele pode querer fazer com
+
+196
+00:12:14.520 --> 00:12:18.540
+aquilo, ele pode fazer uma busca pelo ID, correto? No nosso
+
+197
+00:12:18.540 --> 00:12:27.260
+caso, a gente vai pro lado até um pouco mais simples, que é retornar tudo aqui no caso do nosso do nosso plano, nosso plano que foi criado. Então, dou a
+
+198
+00:12:27.260 --> 00:12:30.320
+search output ID is none, is not none, name basic, price,
+
+199
+00:12:30.320 --> 00:12:33.860
+monetary value e eu isso aqui eu diria que é quase opcional
+
+200
+00:12:33.860 --> 00:12:36.740
+porque você tá meio que verificando uma não, na
+
+201
+00:12:36.740 --> 00:12:39.260
+verdade, desculpa, falei besteira. Nesse caso aqui,
+
+202
+00:12:39.260 --> 00:12:46.100
+isso aqui é importante, sim, tá bom? Você poderia, o que é opcional é se você vai utilizar um fake ou se você estivesse utilizando um mock
+
+203
+00:12:46.100 --> 00:12:48.060
+que seria, por exemplo, a gente poderia
+
+204
+00:12:48.060 --> 00:12:49.880
+fazer, verificar que o
+
+205
+00:12:49.880 --> 00:12:51.620
+repository.save
+
+206
+00:12:51.620 --> 00:12:54.020
+was called, verificar que
+
+207
+00:12:54.020 --> 00:12:56.260
+ele foi chamado com certo argumento
+
+208
+00:12:56.260 --> 00:12:57.780
+no nosso caso, como a gente passou um
+
+209
+00:12:57.780 --> 00:12:59.680
+repository fake, a gente pode utilizar o próprio
+
+210
+00:12:59.680 --> 00:13:02.080
+findByName, isso é legal
+
+211
+00:13:02.080 --> 00:13:03.920
+porque isso funciona até, por exemplo
+
+212
+00:13:03.920 --> 00:13:05.220
+como um teste de integração
+
+213
+00:13:05.220 --> 00:13:10.980
+futuramente, quando você realmente estiver fazendo pesquisas no banco, você chama o seu Execute,
+
+214
+00:13:10.980 --> 00:13:16.500
+né? E verifica que realmente o seu objeto foi persistido no banco de dados. Então, chega de
+
+215
+00:13:16.500 --> 00:13:20.280
+falação, a gente vai rodar esse teste, é claro que ele vai falhar, ele não está fazendo nada,
+
+216
+00:13:20.420 --> 00:13:25.960
+olha só. Primeiro que já começou aqui, esperava none, actual none, não é esse que eu quero, vamos ver onde
+
+217
+00:13:25.960 --> 00:13:27.960
+aqui, a search none is not
+
+218
+00:13:27.960 --> 00:13:30.120
+none, perfeito? Então ele já deu um erro falando
+
+219
+00:13:30.120 --> 00:13:31.980
+que não encontrou esse cara no nosso repositório,
+
+220
+00:13:32.520 --> 00:13:34.100
+é o que faz sentido, porque em momento nenhum
+
+221
+00:13:34.100 --> 00:13:35.640
+estou inserindo ele no nosso repositório.
+
+222
+00:13:36.320 --> 00:13:37.980
+Então agora eu vou criar um plano,
+
+223
+00:13:37.980 --> 00:13:40.020
+um plano, passando
+
+224
+00:13:40.020 --> 00:13:41.720
+os valores do nosso input,
+
+225
+00:13:46.060 --> 00:13:47.860
+beleza? Então você pode fazer isso ou pode fazer aquela opção de estrela, estrela input para desmembrar esse
+
+226
+00:13:47.860 --> 00:13:49.960
+objeto, mas eu prefiro simplesmente
+
+227
+00:13:49.960 --> 00:13:51.940
+ser explícito aqui, então vamos
+
+228
+00:13:51.940 --> 00:13:53.980
+importar, podemos seguir com
+
+229
+00:13:53.980 --> 00:13:54.900
+que efetivamente
+
+230
+00:13:54.900 --> 00:13:57.720
+digamos assim, o objetivo final dele
+
+231
+00:13:57.720 --> 00:13:59.680
+que é salvar ou persistir
+
+232
+00:13:59.680 --> 00:14:02.000
+repository.save
+
+233
+00:14:02.000 --> 00:14:03.920
+plan, persistir
+
+234
+00:14:03.920 --> 00:14:07.680
+esse nosso repositório, ou melhor, esse nosso plano no repositório.
+
+235
+00:14:08.020 --> 00:14:18.500
+E por fim, createPlan.outputs. É difícil digitar aqui. Output. Consegui. Maravilha.
+
+236
+00:14:18.500 --> 00:14:23.160
+id.plan.id. Lembrando que esse id, no nosso caso, vem da própria entidade.
+
+237
+00:14:22.640 --> 00:14:32.300
+lembrando que esse ID no nosso caso vem do próprio entidade correto? E por fim igual ponto então um de criação
+
+238
+00:14:32.300 --> 00:14:35.180
+muito muito simples, tá bom? E uma coisa que você pode fazer
+
+239
+00:14:35.180 --> 00:14:37.760
+se quiser é colocar um aqui só pra indicar que esse
+
+240
+00:14:37.760 --> 00:14:41.120
+repositório que é que não é pra ser acessado por fora mas
+
+241
+00:14:41.120 --> 00:14:43.760
+enfim fica são detalhes de implementação não vamos nos
+
+242
+00:14:43.760 --> 00:14:45.820
+preocupar com isso agora e vamos executar o
+
+243
+00:14:45.820 --> 00:14:47.980
+nosso teste e verificar se o nosso teste tá passando. Olha
+
+244
+00:14:47.980 --> 00:14:51.820
+só, deu erro. Vamos entender por que. Output ID is not known.
+
+245
+00:14:51.820 --> 00:14:57.040
+Interessante, falhou aqui. Ah, claro, né? O que que deu? A
+
+246
+00:14:57.040 --> 00:14:59.020
+gente não definiu momento nenhum no nosso create plan
+
+247
+00:14:59.020 --> 00:15:06.900
+outputs, atributos. Então, vamos definir aqui, de str o string nem string também e price o monetary
+
+248
+00:15:06.900 --> 00:15:13.080
+velho e agora vamos rodar mais uma vez eu de bug sem querer não era o que eu queria rodar aqui
+
+249
+00:15:13.080 --> 00:15:19.980
+podei falhou de novo vamos entender o que aconteceu vamos descer aqui em puxa via velho string
+
+250
+00:15:20.820 --> 00:15:29.300
+o e o id interessante a para o id não é uma string o id é um uuid galera então vamos lá
+
+251
+00:15:29.300 --> 00:15:34.100
+o nosso teste aqui ajudando a gente a implementar também né que é o que é o objetivo dele é exatamente
+
+252
+00:15:34.100 --> 00:15:40.040
+a gente garantir então olha que legal o nosso output ele realmente falhou então o próprio
+
+253
+00:15:40.040 --> 00:15:47.980
+base model já faz essa validação para gente ele ver verifica que o tipo tem que bater e ele recebeu um UID ou melhor, ele recebeu um UID quando ele estava esperando
+
+254
+00:15:47.980 --> 00:15:50.080
+uma string, então a gente tinha que corrigir
+
+255
+00:15:50.080 --> 00:15:51.860
+em algum lugar, a gente corrige aqui para
+
+256
+00:15:51.860 --> 00:15:52.600
+UID
+
+257
+00:15:52.600 --> 00:15:56.100
+por fim vamos rodar mais uma vez, agora sim a ciência está espaçou
+
+258
+00:15:56.100 --> 00:15:58.000
+e vamos rodar todos eles e verificar se está
+
+259
+00:15:58.000 --> 00:15:59.940
+tudo passando, tudo passando maravilha
+
+260
+00:15:59.940 --> 00:16:05.000
+com isso terminamos o nosso
+

@@ -1,0 +1,706 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:01.500
+Salve, Zé. Beleza?
+
+2
+00:00:01.640 --> 00:00:03.500
+Continuando essa saga aqui no nosso CodeFlix,
+
+3
+00:00:03.640 --> 00:00:05.000
+nosso admin do catálogo,
+
+4
+00:00:05.140 --> 00:00:09.300
+vamos falar agora sobre validação de entidades.
+
+5
+00:00:09.440 --> 00:00:14.000
+É muito importante que, condensando essa modelagem rica,
+
+6
+00:00:14.140 --> 00:00:16.200
+a gente vai ter ali as nossas regras de negócio,
+
+7
+00:00:16.340 --> 00:00:19.100
+os dados, os comandos, os métodos
+
+8
+00:00:19.240 --> 00:00:22.100
+que estão fazendo as alterações nas informações,
+
+9
+00:00:22.240 --> 00:00:27.200
+eles estejam garantindo a consistência daquelas operações.
+
+10
+00:00:27.600 --> 00:00:31.660
+Então, algo que a gente deve ter com o Domain Dream Design
+
+11
+00:00:31.800 --> 00:00:33.340
+em uma modelagem rica
+
+12
+00:00:33.460 --> 00:00:37.300
+é garantir que essa entidade esteja em um estado válido.
+
+13
+00:00:37.440 --> 00:00:40.100
+Às vezes, ela pode estar em um estado inválido,
+
+14
+00:00:40.240 --> 00:00:43.440
+porque alguma informação que foi processada
+
+15
+00:00:43.560 --> 00:00:45.660
+ou que foi passada para ela
+
+16
+00:00:45.800 --> 00:00:48.940
+fez com que as informações não estejam condizentes
+
+17
+00:00:49.060 --> 00:00:52.200
+com a regra de negócio que tem que ser executada.
+
+18
+00:00:52.340 --> 00:00:54.340
+Nesse caso aqui da categoria,
+
+19
+00:00:54.460 --> 00:00:56.740
+e muitas vezes em algumas entidades que a gente tem,
+
+20
+00:00:56.900 --> 00:00:59.000
+não tem muitas regras de negócio,
+
+21
+00:00:59.140 --> 00:01:02.000
+como cálculo de salário e coisas desse tipo.
+
+22
+00:01:02.800 --> 00:01:06.200
+A gente vai acabar tendo mais algumas verificações mais básicas.
+
+23
+00:01:06.340 --> 00:01:08.400
+Eu quero verificar ali se há uma string,
+
+24
+00:01:08.540 --> 00:01:11.500
+se não está nulo e etc.
+
+25
+00:01:11.640 --> 00:01:15.040
+Então, o que eu quero dizer é que tem vários tipos de validações
+
+26
+00:01:15.800 --> 00:01:16.800
+em entidades,
+
+27
+00:01:16.940 --> 00:01:19.280
+e também existem várias abordagens
+
+28
+00:01:19.400 --> 00:01:21.700
+de como a gente vai lidar com essas validações.
+
+29
+00:01:21.840 --> 00:01:22.880
+Então, nessa aula,
+
+30
+00:01:23.540 --> 00:01:25.980
+eu quero conversar sobre isso com vocês.
+
+31
+00:01:27.300 --> 00:01:30.500
+Vamos pegar aqui o caso do próprio JavaScript,
+
+32
+00:01:30.640 --> 00:01:33.480
+que é uma linguagem de tipagem dinâmica,
+
+33
+00:01:33.600 --> 00:01:37.600
+ou seja, se eu tenho uma variável aqui definida com o valor a,
+
+34
+00:01:43.140 --> 00:01:48.000
+se depois eu quiser fazer um true aqui,
+
+35
+00:01:48.140 --> 00:01:50.200
+não com const, mas com let,
+
+36
+00:01:52.200 --> 00:01:53.200
+eu consigo.
+
+37
+00:01:53.340 --> 00:01:56.640
+E depois eu consigo mudar esse valor aqui para outro valor.
+
+38
+00:01:56.780 --> 00:01:58.300
+Apesar do TypeScript começar a chiar,
+
+39
+00:01:58.440 --> 00:02:00.400
+porque ele tem aqui a inferência de tipo,
+
+40
+00:02:00.540 --> 00:02:03.040
+ele vai falar que var1 é string,
+
+41
+00:02:03.180 --> 00:02:04.680
+mas eu consigo fazer essa mudança.
+
+42
+00:02:04.800 --> 00:02:06.680
+Se eu forçar aqui, eu consigo.
+
+43
+00:02:07.800 --> 00:02:09.400
+Então, é muito perigoso
+
+44
+00:02:09.840 --> 00:02:12.840
+que a gente não faça essas validações primordiais.
+
+45
+00:02:13.300 --> 00:02:14.300
+A gente tem que...
+
+46
+00:02:14.440 --> 00:02:15.440
+Nome obrigatório,
+
+47
+00:02:15.700 --> 00:02:18.300
+eu tenho que garantir que, de fato, o nome foi passado
+
+48
+00:02:18.440 --> 00:02:20.540
+antes de conseguir fazer outras operações,
+
+49
+00:02:20.680 --> 00:02:23.700
+até mesmo salvar isso no banco de dados.
+
+50
+00:02:23.840 --> 00:02:25.540
+Então, esse tipo de verificação,
+
+51
+00:02:25.540 --> 00:02:28.600
+a gente vai ver se é string,
+
+52
+00:02:29.200 --> 00:02:30.440
+se é número,
+
+53
+00:02:31.700 --> 00:02:33.040
+se não é nu.
+
+54
+00:02:33.300 --> 00:02:36.340
+Isso aqui a gente chama de syntax validation.
+
+55
+00:02:37.600 --> 00:02:40.300
+Inclusive, tem muitas pessoas que, na hora do DDD,
+
+56
+00:02:40.440 --> 00:02:46.140
+preferem não fazer essas validações dentro da própria entidade,
+
+57
+00:02:46.280 --> 00:02:51.000
+preferem fazer em uma camada mais exterior,
+
+58
+00:02:51.280 --> 00:02:54.440
+ou deixar ali até mesmo para dentro do repositório.
+
+59
+00:02:55.180 --> 00:02:59.700
+Eu quero apenas alertar essas formas de validar
+
+60
+00:02:59.840 --> 00:03:04.900
+que não estão erradas, apenas são visões diferentes.
+
+61
+00:03:05.500 --> 00:03:10.600
+Tem outra coisa também que pode-se fazer,
+
+62
+00:03:11.040 --> 00:03:12.980
+justamente quando eu recebo aqui um valor,
+
+63
+00:03:13.100 --> 00:03:15.780
+a gente tem aqui alguma classe de validação,
+
+64
+00:03:16.340 --> 00:03:18.480
+e aí eu quero fazer uma validação aqui no nome,
+
+65
+00:03:18.600 --> 00:03:21.300
+eu quero verificar se ele não é nu,
+
+66
+00:03:21.600 --> 00:03:24.400
+se ele tem no máximo de 255 caracteres,
+
+67
+00:03:24.840 --> 00:03:27.300
+então, tem uma classe que eu vou colocar aqui dentro,
+
+68
+00:03:27.440 --> 00:03:30.900
+eu não vou usar ela propriamente aqui no curso,
+
+69
+00:03:31.040 --> 00:03:33.000
+mas ela vai ficar como referência.
+
+70
+00:03:33.340 --> 00:03:36.500
+Aqui dentro de Domain, eu vou criar uma pasta validators,
+
+71
+00:03:37.540 --> 00:03:42.400
+eu vou colocar aqui um validator rules.ts,
+
+72
+00:03:43.240 --> 00:03:46.300
+que é essa classe aqui, ela vai ser uma classe que vai utilizar
+
+73
+00:03:46.800 --> 00:03:51.100
+o design pattern fluente,
+
+74
+00:03:51.800 --> 00:03:54.200
+que a gente consegue fazer na seguinte situação.
+
+75
+00:03:54.540 --> 00:03:55.880
+Então, eu faço assim,
+
+76
+00:03:57.880 --> 00:04:02.180
+ela tem um método aqui para colocar o valor.
+
+77
+00:04:02.600 --> 00:04:04.600
+Eu passo o valor e passo o nome da propriedade,
+
+78
+00:04:04.740 --> 00:04:08.980
+então, vai ser validator rules,
+
+79
+00:04:09.500 --> 00:04:12.400
+aí eu inicio com values,
+
+80
+00:04:13.800 --> 00:04:16.400
+passo qual é o valor que eu estou querendo verificar,
+
+81
+00:04:19.100 --> 00:04:22.380
+e aí eu quero que ele seja requerido,
+
+82
+00:04:23.020 --> 00:04:26.180
+ele precisa ser uma string e precisa ser uma x-length.
+
+83
+00:04:26.320 --> 00:04:29.280
+Isso aqui se torna bem simples de ler,
+
+84
+00:04:29.420 --> 00:04:33.280
+quando você olha para isso aqui, você sabe de fato quais as intenções.
+
+85
+00:04:33.680 --> 00:04:36.720
+E aí você vai fazendo isso para outras informações que você tenha.
+
+86
+00:04:36.980 --> 00:04:40.920
+Isso aqui é muito legal para poder fazer essas validações mais simples,
+
+87
+00:04:41.040 --> 00:04:44.320
+que é essas validações ali do formato do dado.
+
+88
+00:04:44.840 --> 00:04:48.480
+Mas a gente acaba tendo, às vezes, algum processamento aqui,
+
+89
+00:04:48.620 --> 00:04:51.580
+que a gente vai, ah, eu quero verificar se o salário
+
+90
+00:04:53.380 --> 00:04:55.740
+é maior que zero, e se tal coisa.
+
+91
+00:04:55.880 --> 00:05:03.020
+E aí você geraria aqui um erro se isso não estivesse válido.
+
+92
+00:05:03.140 --> 00:05:04.980
+Esse validator rules aqui,
+
+93
+00:05:05.120 --> 00:05:09.780
+ele vai acabar estourando um erro a cada tipo de validação.
+
+94
+00:05:10.140 --> 00:05:14.240
+Então, sempre quando chegou ali numa linha que está inválido,
+
+95
+00:05:14.580 --> 00:05:16.380
+ele nem vai testar o resto.
+
+96
+00:05:16.640 --> 00:05:19.080
+É uma forma de lidar com isso.
+
+97
+00:05:20.080 --> 00:05:21.440
+Tem outras abordagens,
+
+98
+00:05:21.580 --> 00:05:28.280
+isso é uma discussão muito calorosa na comunidade de modelagem rica,
+
+99
+00:05:28.420 --> 00:05:29.680
+domínio do design,
+
+100
+00:05:30.140 --> 00:05:35.680
+que é se você, no momento de executar um comando, uma operação,
+
+101
+00:05:36.480 --> 00:05:42.980
+você já deve garantir o estado válido da entidade,
+
+102
+00:05:44.020 --> 00:05:47.080
+ou se você deveria separar isso em outro método.
+
+103
+00:05:47.640 --> 00:05:50.340
+Essa aqui, todas essas formas que a gente está discutindo aqui,
+
+104
+00:05:50.480 --> 00:05:52.480
+é sempre você viu que tem um erro e estoura.
+
+105
+00:05:53.280 --> 00:05:59.180
+Mas tem outras pessoas que preferem criar um isValid.
+
+106
+00:05:59.540 --> 00:06:02.480
+Ah, eu executo uma série de operações ali,
+
+107
+00:06:02.620 --> 00:06:07.080
+vamos supor, eu tenho categoria.changeName,
+
+108
+00:06:09.840 --> 00:06:12.180
+categoria.changeDescription,
+
+109
+00:06:13.520 --> 00:06:15.580
+isso aqui não vai validar nada.
+
+110
+00:06:15.640 --> 00:06:18.340
+Depois que eu faço um isValid
+
+111
+00:06:19.640 --> 00:06:23.440
+em pessoas que gostam de trabalhar dessa forma,
+
+112
+00:06:23.580 --> 00:06:24.940
+fazendo a validação depois,
+
+113
+00:06:25.080 --> 00:06:29.840
+aqui se eu me retornaria ou apenas um validate também,
+
+114
+00:06:30.180 --> 00:06:34.320
+me retornaria o conjunto de erros ou nada se não estivesse inválido.
+
+115
+00:06:34.580 --> 00:06:36.320
+Depois que eu faria alguma coisa.
+
+116
+00:06:36.440 --> 00:06:37.880
+Então, essa validação é posterior.
+
+117
+00:06:38.020 --> 00:06:39.720
+Tem gente que é contra, justamente falando,
+
+118
+00:06:39.840 --> 00:06:42.580
+mas aí eu vou criar uma entidade no estado inválido.
+
+119
+00:06:42.680 --> 00:06:45.220
+Isso aqui, na verdade, a minha visão sobre isso
+
+120
+00:06:45.340 --> 00:06:49.720
+é uma abordagem diferente que não está errada.
+
+121
+00:06:49.840 --> 00:06:52.340
+A questão é que você tem que saber as consequências.
+
+122
+00:06:52.480 --> 00:06:54.440
+Quando você está separando,
+
+123
+00:06:54.580 --> 00:06:56.440
+você tem um risco de estar operacionalizando
+
+124
+00:06:56.580 --> 00:06:58.180
+uma entidade que está inválida.
+
+125
+00:06:58.320 --> 00:07:00.740
+Então, você sempre vai ter que fazer um isValid ali
+
+126
+00:07:00.880 --> 00:07:03.480
+para ver se ela está válida ou não.
+
+127
+00:07:04.120 --> 00:07:08.020
+Existe outra abordagem que é a Notification Pattern
+
+128
+00:07:08.140 --> 00:07:11.380
+que o Wesley mostrou ela no Domain Dream Design,
+
+129
+00:07:11.520 --> 00:07:13.780
+na parte prática,
+
+130
+00:07:14.540 --> 00:07:15.640
+mostrando o Clean Architecture.
+
+131
+00:07:15.780 --> 00:07:18.040
+Não estou lembrado, mas mostrando o Clean Architecture
+
+132
+00:07:18.380 --> 00:07:19.580
+no Domain Dream Design,
+
+133
+00:07:19.720 --> 00:07:21.940
+que a cada validação que a gente vai fazendo aqui,
+
+134
+00:07:22.080 --> 00:07:25.440
+eu tenho um container chamado de Notification,
+
+135
+00:07:25.720 --> 00:07:28.540
+que a gente vai adicionar ali um erro.
+
+136
+00:07:28.680 --> 00:07:30.980
+Aí eu posso adicionar qual campo, enfim.
+
+137
+00:07:31.120 --> 00:07:35.440
+A gente tem um carinha que vai ser nesse container de erros.
+
+138
+00:07:35.680 --> 00:07:38.720
+Na hora que eu estou em uma camada que eu vou lidar com essa entidade,
+
+139
+00:07:38.820 --> 00:07:41.720
+eu verifico lá se eu tenho algo nesse meu Notification
+
+140
+00:07:42.220 --> 00:07:44.660
+que ele já fez a validação,
+
+141
+00:07:44.960 --> 00:07:47.720
+a gente já sabe se está inválido ou não.
+
+142
+00:07:47.860 --> 00:07:51.180
+Então, existem todas essas abordagens
+
+143
+00:07:51.320 --> 00:07:53.680
+para a gente poder fazer o nosso trabalho.
+
+144
+00:07:54.020 --> 00:07:55.180
+Nesse nosso caso aqui,
+
+145
+00:07:55.320 --> 00:08:00.780
+como a gente não tem muitas regras de negócio,
+
+146
+00:08:01.220 --> 00:08:03.460
+regras de negócio mais complexas,
+
+147
+00:08:03.880 --> 00:08:06.820
+são apenas validações mais diretas ali,
+
+148
+00:08:06.920 --> 00:08:09.480
+verificar se a string, verificar se está presente,
+
+149
+00:08:09.760 --> 00:08:11.620
+verificar se a data está ok.
+
+150
+00:08:12.820 --> 00:08:16.320
+A gente vai usar uma classe de validação separada também,
+
+151
+00:08:16.460 --> 00:08:17.920
+que é uma abordagem que eu gosto bastante,
+
+152
+00:08:18.060 --> 00:08:21.020
+porque você até tira essa responsabilidade
+
+153
+00:08:21.860 --> 00:08:24.080
+da entidade de validar.
+
+154
+00:08:24.220 --> 00:08:28.080
+Na verdade, o Vernon, o Evans,
+
+155
+00:08:28.220 --> 00:08:33.520
+eles não falam que a entidade necessariamente tem que validar.
+
+156
+00:08:33.720 --> 00:08:35.820
+Ela tem que conseguir se validar.
+
+157
+00:08:35.960 --> 00:08:37.660
+A ideia é que eles estão passando.
+
+158
+00:08:37.980 --> 00:08:40.820
+Mas nada se está falando que você não possa atribuir isso
+
+159
+00:08:40.960 --> 00:08:42.660
+a uma classe externa.
+
+160
+00:08:43.060 --> 00:08:45.720
+E isso fica legal porque a gente tira essas responsabilidades daqui.
+
+161
+00:08:45.860 --> 00:08:47.260
+Então, a gente vai fazer isso
+
+162
+00:08:48.180 --> 00:08:50.760
+e vai facilitar muito o nosso trabalho com a categoria
+
+163
+00:08:51.060 --> 00:08:53.020
+e também com as outras entidades.
+
+164
+00:08:53.160 --> 00:08:56.260
+Então, fica aqui esse Validator Rules,
+
+165
+00:08:57.020 --> 00:09:00.180
+para se alguém quiser utilizar essa abordagem também.
+
+166
+00:09:00.460 --> 00:09:02.660
+Isso aqui é muito parecido, inclusive, com várias libs
+
+167
+00:09:02.900 --> 00:09:06.460
+do próprio JavaScript, que trabalham com validação,
+
+168
+00:09:06.600 --> 00:09:10.360
+como o IAMP, como o Zod, o Joy também,
+
+169
+00:09:10.500 --> 00:09:12.860
+outra lib também bem legal de validação.
+
+170
+00:09:13.000 --> 00:09:17.200
+Essa validação fluente é bem legal de fazer,
+
+171
+00:09:18.360 --> 00:09:20.260
+de deixar claro ali as intenções.
+
+172
+00:09:20.400 --> 00:09:21.860
+Maravilha, pessoal. Então, na próxima aula,
+
+173
+00:09:22.000 --> 00:09:24.900
+a gente vai criar essa nossa validação
+
+174
+00:09:25.160 --> 00:09:27.100
+e deixar a nossa categoria no estado Val.
+
+175
+00:09:27.220 --> 00:09:28.860
+Então, vamos seguir na nossa saga. É isso aí.
+
+176
+00:09:29.300 --> 00:09:30.300
+E até a próxima.
+

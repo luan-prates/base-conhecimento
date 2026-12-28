@@ -1,0 +1,894 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.920
+Você sabia que ia ver esse diagrama mais algumas vezes aqui ao longo do curso.
+
+2
+00:00:03.920 --> 00:00:07.920
+E pra falar de serialização, eu acho que é importante mostrar ele também.
+
+3
+00:00:07.920 --> 00:00:13.080
+Se você olhar o que está acontecendo aqui, nesse cantinho direito inferior aqui do diagrama,
+
+4
+00:00:13.080 --> 00:00:17.280
+você vê que tem um Presenter dependendo aqui do nosso Output do Use Case, e que tem
+
+5
+00:00:17.280 --> 00:00:21.160
+esse Controller aqui dependendo do nosso Use Case Input.
+
+6
+00:00:21.160 --> 00:00:24.760
+Então é como se o Controller estivesse aqui dependendo da entrada, as interações acontecem
+
+7
+00:00:24.760 --> 00:00:28.120
+e a gente tem aqui o Presenter dependendo da saída.
+
+8
+00:00:28.240 --> 00:00:32.080
+Quando a gente está na web, eu enxergo isso aqui como basicamente o que a gente chama
+
+9
+00:00:32.080 --> 00:00:35.320
+de Serialização e Deserialização de Dados.
+
+10
+00:00:35.320 --> 00:00:36.320
+E o que é isso?
+
+11
+00:00:36.320 --> 00:00:40.320
+Nada mais é do que você converter dados de um formato, por exemplo, um formato que
+
+12
+00:00:40.320 --> 00:00:46.840
+vem em JSON através da requisição ou do payload da sua requisição HTTP, em objetos,
+
+13
+00:00:46.840 --> 00:00:52.800
+ou seja, no nosso Input aqui, o Input para o nosso Use Case, e a serialização de você
+
+14
+00:00:52.800 --> 00:00:58.200
+converter a saída de um Use Case, aqui no nosso caso representado pelo Use Case Output
+
+15
+00:00:58.200 --> 00:01:03.680
+Port, para a representação disso para o nosso cliente, que no nosso caso, como a gente
+
+16
+00:01:03.680 --> 00:01:09.200
+está falando de uma API HTTP, a representação é justamente uma resposta em JSON.
+
+17
+00:01:09.200 --> 00:01:13.480
+E isso fica muito evidente quando a gente olha a nossa View aqui, deixa eu mostrar para
+
+18
+00:01:13.480 --> 00:01:17.800
+você, o que a gente faz, se você perceber, mais uma vez, a gente tem a requisição,
+
+19
+00:01:17.800 --> 00:01:22.080
+a gente trata essa requisição, converte ela para uma entrada, cadê, para o nosso
+
+20
+00:01:22.080 --> 00:01:27.280
+Use Case, está vendo, a partir dessa conversão aqui, no fim das contas, e depois a gente
+
+21
+00:01:27.280 --> 00:01:31.640
+também tem um objeto, cadê a saída do nosso Use Case, e a gente converte ela para uma
+
+22
+00:01:31.640 --> 00:01:36.600
+saída específica para o nosso cliente, é como se fosse aqui o Presenter fazendo esse
+
+23
+00:01:36.600 --> 00:01:37.600
+trabalho.
+
+24
+00:01:37.600 --> 00:01:41.920
+Enfim, essa parte aqui que a gente está fazendo manualmente, dá para a gente fazer, ou seja,
+
+25
+00:01:41.920 --> 00:01:47.720
+essa serialização, a gente pode fazer utilizando os Serializers da Django REST Framework, que
+
+26
+00:01:47.720 --> 00:01:52.440
+nada mais são do que ferramentas justamente para facilitar essa conversão entre Request
+
+27
+00:01:52.440 --> 00:01:58.160
+Data e objetos Python, digamos assim, objetos DTOs, e DTOs para Request Data.
+
+28
+00:01:58.160 --> 00:02:01.840
+Eu vou utilizar o termo Serialização, tanto quando eu estiver falando de dados vindo
+
+29
+00:02:01.840 --> 00:02:06.760
+da requisição para o Python, ou do Python saindo para a nossa requisição HTTP, mas
+
+30
+00:02:06.760 --> 00:02:11.880
+acho que o termo mais correto seria falar de Deserialização, quando eu pego uma estrutura
+
+31
+00:02:11.880 --> 00:02:17.400
+mais crua, como um texto, digamos assim, um Raw, um JSON, e converto para objeto, e Serialização
+
+32
+00:02:17.400 --> 00:02:20.240
+quando eu converto o objeto para um JSON, tá bom?
+
+33
+00:02:20.240 --> 00:02:24.560
+Eu não acho que faça muita diferença aqui você falar de Serialização ou Deserialização,
+
+34
+00:02:24.560 --> 00:02:27.960
+ambos são tipos de Serialização no fim das contas.
+
+35
+00:02:27.960 --> 00:02:32.560
+Então como esse disclaimer tendo sido feito, eu criei um código de exemplo aqui, e esse
+
+36
+00:02:32.560 --> 00:02:34.720
+código está na nossa branch também, tá bom?
+
+37
+00:02:34.720 --> 00:02:38.400
+Recomendo que você olhe ele, utilize ele para você rodar seus próprios testes aqui,
+
+38
+00:02:38.400 --> 00:02:41.920
+para ver se você realmente entendeu como isso funciona, porque os Serializers são
+
+39
+00:02:41.920 --> 00:02:46.040
+muito importantes aqui no Django REST Framework, e apesar deles serem parte do Django REST
+
+40
+00:02:46.040 --> 00:02:50.280
+Framework, você vai ver que Serialização é um conceito muito amplo, é muito genérico,
+
+41
+00:02:50.280 --> 00:02:54.520
+inclusive a gente poderia estar fazendo isso aqui tudo sem utilizar os Serializers, a gente
+
+42
+00:02:54.520 --> 00:03:00.760
+poderia utilizar ferramentas como o Pydent, que por exemplo também tem espécies de Serialização,
+
+43
+00:03:00.760 --> 00:03:04.840
+se eu não me engano, acho que o Flask API antigamente tinha muita gente que utilizava
+
+44
+00:03:04.840 --> 00:03:08.200
+o Marshmallow, se eu não me engano, que também é uma ferramenta de fazer Serialização
+
+45
+00:03:08.200 --> 00:03:12.480
+de dados, enfim, no nosso caso, como a gente já está utilizando o Django, eu optei por
+
+46
+00:03:12.480 --> 00:03:16.800
+utilizar o Django REST Framework, o Serializer é dele, mas não se prenda a isso, entenda
+
+47
+00:03:16.800 --> 00:03:20.760
+o conceito, entenda mais uma vez que é uma abstração de algo, que a gente está utilizando
+
+48
+00:03:20.760 --> 00:03:24.840
+essa ferramenta, mas que você poderia utilizar outras.
+
+49
+00:03:24.840 --> 00:03:29.880
+Então aqui a gente tem um Data Class muito simples, que é o nosso Person, uma pessoa,
+
+50
+00:03:29.880 --> 00:03:32.080
+com dois atributos, Name e Age.
+
+51
+00:03:32.080 --> 00:03:35.800
+Como funciona então essa Serialização, o nosso Serializer?
+
+52
+00:03:35.800 --> 00:03:39.920
+Você vê que eu crio uma classe aqui, por exemplo, PersonSerializer, beleza, e que eu
+
+53
+00:03:39.920 --> 00:03:43.560
+falo para ela, olha, você vai ter um nome, que vai ser um ShareField, um texto, digamos
+
+54
+00:03:43.560 --> 00:03:49.680
+assim, com o MaxLength, 255, tá bom, você pode dizer algumas regras para essa Serialização,
+
+55
+00:03:49.680 --> 00:03:53.040
+e você tem a Idade, que vai ser um campo inteiro.
+
+56
+00:03:53.040 --> 00:03:56.920
+E o legal de fazer isso utilizando o Serializer é que ele já cuida de validações simples,
+
+57
+00:03:56.920 --> 00:04:02.000
+digamos assim, validações do Input, não validações de negócio sua, necessariamente,
+
+58
+00:04:02.000 --> 00:04:05.240
+aqui até que o MaxLength você poderia comentar que é um pouco de negócio, mas no fim das
+
+59
+00:04:05.240 --> 00:04:09.400
+contas é normal a gente passar um texto máximo também para o nosso Input, e aqui acaba
+
+60
+00:04:09.400 --> 00:04:13.160
+batendo com também o Input lá da nossa categoria, a nossa regra de negócio que
+
+61
+00:04:13.160 --> 00:04:16.920
+o nome tem que ter no máximo 255, tá bom, e não tem problema nenhum essa validação
+
+62
+00:04:16.920 --> 00:04:21.480
+estar aqui mais fora, o que não, tem que lembrar disso, nossa camada mais externa,
+
+63
+00:04:21.480 --> 00:04:24.600
+depender da camada mais externa não tem problema nenhum, o que não pode é o contrário.
+
+64
+00:04:24.600 --> 00:04:28.480
+E a gente tem aqui a Idade, o legal, que você fala que é um IntegerField, ele já vai garantir
+
+65
+00:04:28.480 --> 00:04:31.600
+que, olha, o cara não está passando um texto, que não está passando um número decimal
+
+66
+00:04:31.600 --> 00:04:36.400
+ou coisa do tipo, eu acho que inclusive ele até tem o Positive IntegerField, não tenho
+
+67
+00:04:36.400 --> 00:04:41.200
+certeza, eu acho que não, o Django no modelo tem, mas eu acho que o Serializer não tem,
+
+68
+00:04:41.200 --> 00:04:45.040
+mas não tem problema nenhum, vamos deixar só com o IntegerField mesmo, e vamos pular
+
+69
+00:04:45.040 --> 00:04:48.160
+um pouquinho essa parte, vamos olhar para esse primeiro método que eu tenho, o Serializer
+
+70
+00:04:48.160 --> 00:04:53.960
+Response, olha o que eu faço, eu crio um objeto Person, pessoa, no fim das contas,
+
+71
+00:04:53.960 --> 00:05:00.040
+com nome e idade, eu instancio o meu Serializer e eu passo esse objeto para o meu Serializer,
+
+72
+00:05:00.040 --> 00:05:05.360
+aqui o nome desse atributo, se você olhar a documentação ou a própria classe Serializer,
+
+73
+00:05:05.360 --> 00:05:09.920
+é Instance, tá bom? É uma instância, então você pode passar essa Instance, chamada
+
+74
+00:05:09.920 --> 00:05:15.440
+Person, pessoa no nosso caso, que é esse objeto, e eu vou dar um print no Serializer.data,
+
+75
+00:05:15.440 --> 00:05:18.840
+e olha só o que vai acontecer, vamos executar esse código, aqui embaixo você vai ver
+
+76
+00:05:18.840 --> 00:05:22.480
+que, inclusive você vai ver que eu tive que importar algumas coisinhas, tá bom? Só porque
+
+77
+00:05:22.480 --> 00:05:26.560
+o Django, às vezes, dependendo de como você vai rodar ele, ele precisa de algum setup
+
+78
+00:05:26.560 --> 00:05:30.400
+inicial, digamos assim, então aqui eu estou meio que simulando como se eu estivesse rodando
+
+79
+00:05:30.400 --> 00:05:35.160
+o servidor através do Manage.py, basicamente estou estartando o meu Django para eu conseguir
+
+80
+00:05:35.160 --> 00:05:39.680
+rodar alguns métodos que vão depender dele, e eu estou chamando o método SerializeResponse,
+
+81
+00:05:39.680 --> 00:05:43.040
+e você vê que quando eu executar esse código, deixa eu limpar aqui o meu terminal primeiro
+
+82
+00:05:43.040 --> 00:05:47.760
+e executar de novo, olha que legal, ele já está imprimindo aqui um dicionáriozinho,
+
+83
+00:05:47.760 --> 00:05:53.480
+tá bom? Name John e Age 30, então ele já faz essa serialização para mim, e esse dicionário
+
+84
+00:05:53.480 --> 00:05:57.680
+eu posso retornar na minha resposta HTTP, que a nossa framework sabe como converter
+
+85
+00:05:57.680 --> 00:06:02.760
+esse dicionário Python para um JSON, afim das contas, beleza? Então esse é o nosso
+
+86
+00:06:02.760 --> 00:06:07.520
+primeiro passo, a gente pegar o objeto e transformar essa resposta em uma resposta
+
+87
+00:06:07.520 --> 00:06:12.800
+mais próxima da nossa camada de HTTP, a outra opção é a gente serializar a nossa
+
+88
+00:06:12.800 --> 00:06:16.200
+própria requisição, que é mais ou menos o que a gente fez quando a gente fez aquele
+
+89
+00:06:16.200 --> 00:06:21.640
+get, que a gente está serializando o nosso id, o id que vem da URL, e a gente está basicamente
+
+90
+00:06:21.640 --> 00:06:24.760
+vendo se ele realmente é válido ou não é, então olha só que interessante, aqui
+
+91
+00:06:24.760 --> 00:06:28.560
+eu tenho um data, tá bom? Então está simulando o que viria da nossa requisição, do payload
+
+92
+00:06:28.560 --> 00:06:33.960
+dela, e agora eu crio o meu serializer, o mesmo serializer, só que eu passo data igual
+
+93
+00:06:33.960 --> 00:06:38.040
+a data, então basicamente, ao invés de instance aqui, eu estou usando o argumento data, tá
+
+94
+00:06:38.040 --> 00:06:42.800
+bom? Que eu estou dizendo para esse serializer que eu estou recebendo algo que são dados
+
+95
+00:06:42.800 --> 00:06:46.440
+basicamente, geralmente, que estão vindo do nosso payload, e que eu quero na verdade,
+
+96
+00:06:46.440 --> 00:06:51.200
+de alguma forma, validar esses dados para depois utilizá-los para alguma outra coisa.
+
+97
+00:06:51.200 --> 00:06:55.480
+Então no nosso caso, você vai ver que agora a gente tem esse serializer.isValid, e que
+
+98
+00:06:55.480 --> 00:07:00.560
+eu posso fazer serializer.validatedData. Por que isso? Porque normalmente, quando
+
+99
+00:07:00.560 --> 00:07:04.600
+a gente está trazendo um objeto que vem da nossa aplicação para o mundo exterior,
+
+100
+00:07:04.600 --> 00:07:08.440
+eu não tenho que validar esse objeto, porque ele já foi criado, e eu assumo que a camada
+
+101
+00:07:08.440 --> 00:07:12.800
+de dentro, digamos assim, do mundo interior, os objetos ali já são íntegros, já são
+
+102
+00:07:12.800 --> 00:07:17.520
+válidos. Mas aqui eu estou recebendo o objeto de fora, que depois eu vou utilizar os dados
+
+103
+00:07:17.520 --> 00:07:23.240
+dele validados para transformar em um objeto. Então aqui, normalmente, o que aconteceria,
+
+104
+00:07:23.240 --> 00:07:27.880
+não seria só um print, seria algo como person, igual a person, e aqui eu poderia
+
+105
+00:07:27.880 --> 00:07:38.880
+passar algo como name, igual a validatedSerializer.validatedData, vamos lá. Algo assim, tá vendo? Olha só,
+
+106
+00:07:38.880 --> 00:07:47.040
+name, igual a serializer.validatedName, e age, igual a serializer.validatedDataAge.
+
+107
+00:07:47.040 --> 00:07:51.040
+Então é importante que essa validação ocorra, porque senão eu poderia estar tentando
+
+108
+00:07:51.040 --> 00:07:55.400
+criar objetos, sei lá, que não são válidos de acordo com a minha serialização, de acordo
+
+109
+00:07:55.400 --> 00:08:02.360
+com o meu controller, que depende do input do meu use case estar fazendo. Então normalmente
+
+110
+00:08:02.360 --> 00:08:07.240
+é isso que a gente faz, eu posso inclusive dar aqui um print person, tá bom? E tem um
+
+111
+00:08:07.240 --> 00:08:10.680
+atalhozinho do Python muito interessante, que você consegue pegar um dicionário e
+
+112
+00:08:10.680 --> 00:08:15.680
+desconstruir esse dicionário, e fazer com que ele seja passado como keyword arguments
+
+113
+00:08:15.680 --> 00:08:19.400
+de uma vez, que é isso que a gente chama, são argumentos nomeados. Você pode fazer
+
+114
+00:08:19.400 --> 00:08:25.640
+assim, manualmente, ou a gente pode fazer serializer, serial, porque ele não completa
+
+115
+00:08:25.640 --> 00:08:31.720
+com o que eu quero, .validatedData, beleza? Esse aqui é a mesma coisa, ele basicamente
+
+116
+00:08:31.720 --> 00:08:37.160
+quando você bota asterisco, asterisco e um valor, esse valor aqui tem que ser um dicionário,
+
+117
+00:08:37.160 --> 00:08:40.480
+ele vai basicamente pegar esse dicionário e quebrar cada elemento desse dicionário
+
+118
+00:08:40.480 --> 00:08:45.320
+em uma chave e um valor, sendo passado como o argumento, tá bom? Então aqui a gente
+
+119
+00:08:45.320 --> 00:08:50.120
+pode fazer isso porque o nosso serializer está acoplado à interface da nossa pessoa,
+
+120
+00:08:50.120 --> 00:08:56.040
+eu chamei os campos nesse serializer, tem o mesmo nome que ela, name e age, beleza?
+
+121
+00:08:56.040 --> 00:09:00.440
+Inclusive vamos rodar agora esse serializer request, ver o que acontece, deixa eu rodar
+
+122
+00:09:00.440 --> 00:09:08.440
+aqui o meu exemplo, olha que bacana, vamos aumentar aqui um pouquinho, olha só, rodou,
+
+123
+00:09:08.440 --> 00:09:13.080
+beleza? Ele imprimiu um orderDict, inclusive é basicamente um dicionário ordenado só,
+
+124
+00:09:13.400 --> 00:09:18.280
+e eu imprimi a minha data class, foi criada, tá vendo, com o John e age 30, então peguei
+
+125
+00:09:18.280 --> 00:09:23.000
+dados do meu payload e criei um DTO aqui pra dentro. E aí tem algumas outras coisas interessantes
+
+126
+00:09:23.000 --> 00:09:26.560
+também dessa serialização que a gente vai sim utilizar, e talvez fique até mais claro
+
+127
+00:09:26.560 --> 00:09:31.560
+quando a gente utilize realmente numa view essa serialização, que é por exemplo aqui,
+
+128
+00:09:31.560 --> 00:09:35.240
+validateRequestedData, vamos ver o que vai acontecer aqui, olha só, eu estou com o serializer
+
+129
+00:09:35.240 --> 00:09:40.640
+personal serializer, mas agora eu não estou passando o age, e por padrão a gente tem
+
+130
+00:09:40.640 --> 00:09:45.880
+um atributo aqui no serializer que é o required, por padrão ele já é true, tá bom? Então
+
+131
+00:09:45.880 --> 00:09:49.760
+se eu não falei nada, significa que ele vai assumir que quando eu estou passando dados
+
+132
+00:09:49.760 --> 00:09:54.600
+pra esse serializer, tá bom, do meu payload por exemplo, todos os valores aqui, todos
+
+133
+00:09:54.600 --> 00:09:59.960
+os campos do meu serializer tem que ser passados. Então se eu rodar agora o validateRequestedData,
+
+134
+00:09:59.960 --> 00:10:03.840
+vamos ver o que vai acontecer, deixa eu lembrar o que vai acontecer, você vai ver que ele
+
+135
+00:10:03.840 --> 00:10:09.280
+vai dar um erro do REST framework, um validationError, e dizendo justamente qual campo que tá inválido,
+
+136
+00:10:09.280 --> 00:10:13.240
+muito legal, age, e aqui ele tem, olha, esse campo é required, e tem um código também
+
+137
+00:10:13.240 --> 00:10:17.400
+que é o required, tá bom? Isso é legal porque mais uma vez a gente ganha já a validação
+
+138
+00:10:17.400 --> 00:10:22.640
+de graça, digamos assim, dessa parte da requisição entrando através do nosso serializer, e já
+
+139
+00:10:22.640 --> 00:10:26.520
+define também pra gente uma interface de erro simples de utilizar. A gente vai utilizar
+
+140
+00:10:26.520 --> 00:10:31.200
+essa própria interface do Django REST framework, quando retorna esse validationError, tá bom,
+
+141
+00:10:31.200 --> 00:10:36.160
+pra retornar por exemplo um bad request, dizendo que o usuário passou um dado inválido pra
+
+142
+00:10:36.160 --> 00:10:39.760
+sua requisição. Então de novo, quando a gente, mais uma vez, quando a gente aplicar
+
+143
+00:10:39.760 --> 00:10:43.880
+isso nas nossas views, isso vai ficar ainda mais claro, mas ó, é interessante você
+
+144
+00:10:43.880 --> 00:10:48.320
+ver isso aqui, tá bom? ValidationError, e isso tá acontecendo porque aqui eu coloquei
+
+145
+00:10:48.320 --> 00:10:53.920
+raiseException igual a true, tá bom? Senão o que ele faria? Ele simplesmente adicionaria
+
+146
+00:10:53.920 --> 00:11:00.320
+um valores nesse atributo aqui do serializer, tá bom? Serializer.errors, beleza? Então
+
+147
+00:11:00.320 --> 00:11:05.400
+às vezes a gente não quer que essa validação lance uma exceção de cara, às vezes a gente
+
+148
+00:11:05.400 --> 00:11:10.200
+quer não. Verifica se é válido ou não, e aí olha pros erros do serializer e formate
+
+149
+00:11:10.200 --> 00:11:14.680
+ele de uma maneira específica. Tudo isso tá liberado a fazer, tá bom? Por simplicidade,
+
+150
+00:11:14.680 --> 00:11:19.080
+no nosso projeto eu optei por seguir esse padrão aqui de dar uns valid com uma raiseException
+
+151
+00:11:19.080 --> 00:11:22.840
+já, pra não ter que ficar me preocupando em formatar um erro específico aqui de um
+
+152
+00:11:22.840 --> 00:11:26.520
+serializer pra um outro jeito, tá bom? Mas só que de deixar claro que isso aqui também
+
+153
+00:11:26.520 --> 00:11:32.000
+existe, tá bom? Se você colocar a raiseException igual a falsa. E tem outras coisas legais
+
+154
+00:11:32.000 --> 00:11:35.440
+também da serialização, é que você pode utilizar esse mesmo serializer aqui, tá bom?
+
+155
+00:11:35.440 --> 00:11:40.240
+O PersonSerializer. E você pode utilizá-lo de uma outra maneira, por exemplo, eu criei
+
+156
+00:11:40.240 --> 00:11:46.360
+um serializador, um outro aqui que é o ListPersonSerializer, que olha só, o campo dele é um data que vai
+
+157
+00:11:46.360 --> 00:11:52.360
+ter, ele tem um PersonSerializer aqui dentro. Então a gente consegue lidar com, digamos
+
+158
+00:11:52.360 --> 00:11:57.520
+assim, serializadores ou serializers aninhados, tá bom? Então o que eu quero? Eu quero um
+
+159
+00:11:57.520 --> 00:12:02.760
+data que tem uma lista de objetos que representem pessoas. Eu quero serializar várias pessoas
+
+160
+00:12:02.760 --> 00:12:07.600
+desse jeito. E olha só como tá o nosso exemplo aqui, ó. Vamos serializar uma resposta com
+
+161
+00:12:07.600 --> 00:12:12.760
+vários objetos, que foi basicamente o que a gente fez lá na nossa List API. Olha só,
+
+162
+00:12:12.760 --> 00:12:16.200
+eu tenho aqui, ó, people, tá bom? Então finge que eu busquei aqui de alguma maneira
+
+163
+00:12:16.200 --> 00:12:21.560
+do nosso banco, eu criei esse dicionário, tá bom? Um dicionário que tem um campo data,
+
+164
+00:12:21.560 --> 00:12:26.800
+e esse campo data tem uma lista de pessoas, tá bom? Olha o que eu posso fazer, eu posso
+
+165
+00:12:26.800 --> 00:12:33.000
+passar pra esse meu ListPersonSerializer, esse meu objeto aqui, tá bom? Que é um dicionário,
+
+166
+00:12:33.000 --> 00:12:39.360
+que tem um atributo, tá bom? Uma chave data, com uma lista de pessoas. O que ele vai fazer?
+
+167
+00:12:39.360 --> 00:12:44.280
+Esse ListPersonSerializer, ele vai pegar o data, ele vai olhar qual é o valor desse
+
+168
+00:12:44.280 --> 00:12:48.640
+atributo lá no nosso objeto que a gente passou, e ele viu que é uma lista. E realmente aqui
+
+169
+00:12:48.640 --> 00:12:53.440
+eu peguei um serializer e tô falando, olha, many igual a true. Significa que ele vai entender
+
+170
+00:12:53.440 --> 00:12:58.400
+que cada objeto dessa lista é pra ser serializado com esse PersonSerializer. Então é como
+
+171
+00:12:58.400 --> 00:13:06.480
+se ele agora tá passando cada elemento daquela minha lista como uma pessoa aqui pra ser serializada.
+
+172
+00:13:06.480 --> 00:13:11.720
+Beleza? Olha só que legal, deixa eu descer aqui um pouquinho, vamos ver como que esse
+
+173
+00:13:11.720 --> 00:13:18.920
+print fica. Deixa eu comentar esse cara, e vamos rodar esse aqui. Olha que bacana, agora
+
+174
+00:13:18.920 --> 00:13:22.640
+a gente tem aqui, é que não tá ficando tão bonitinho impresso, mas dá pra ver que
+
+175
+00:13:22.640 --> 00:13:26.600
+você tem, olha, agora tem um data, tá bom? Que inclusive a gente vai ajeitar essa resposta
+
+176
+00:13:26.600 --> 00:13:32.040
+da nossa API enquanto a gente tava retornando direto uma lista de objetos, né, no response.data,
+
+177
+00:13:32.040 --> 00:13:38.000
+mas na verdade eu quero retornar um objeto com o valor data, e então a lista de objetos
+
+178
+00:13:38.000 --> 00:13:41.640
+serializada, tá bom? A gente vai ajeitar isso quando a gente voltar na nossa API, mas
+
+179
+00:13:41.640 --> 00:13:46.280
+o que importa é você olhar aqui que agora o meu serializador retornou data e uma lista,
+
+180
+00:13:46.280 --> 00:13:51.960
+olha só, o primeiro objeto aqui, o name John, age 30, né, 30 anos, e o segundo, name Jane,
+
+181
+00:13:51.960 --> 00:13:57.960
+age, e a idade 25 anos. Então eu consigo serializar múltiplas pessoas. E lembrando,
+
+182
+00:13:57.960 --> 00:14:01.760
+volta aqui, dá uma olhada nesses exemplos, tá bom? Olha a documentação do REST Framework
+
+183
+00:14:01.760 --> 00:14:05.520
+de serializers, tá uma documentação bem interessante, recomendo bastante, só ir lá,
+
+184
+00:14:05.520 --> 00:14:10.360
+é um dos tópicos principais pra mim do REST Framework. E o último ponto que eu queria
+
+185
+00:14:10.360 --> 00:14:15.160
+era como a gente consegue serializar apenas um objeto de uma maneira aninhada também,
+
+186
+00:14:15.840 --> 00:14:19.000
+não sei se você lembra quando a gente falou do nosso contrato da API, a gente tinha falado
+
+187
+00:14:19.000 --> 00:14:24.120
+que a gente queria sempre retornar data e ou uma lista de objetos, ou data e um objeto
+
+188
+00:14:24.120 --> 00:14:30.400
+só, tá bom? O objeto pessoa aqui. Então aqui eu fiz um exemplo, olha só, de serializar
+
+189
+00:14:30.400 --> 00:14:34.520
+uma pessoa com apenas um objeto aninhado, por quê? Porque eu tenho aqui o meu Retrieve
+
+190
+00:14:34.520 --> 00:14:38.200
+Person Serializer, que inclusive vai ser bem parecido com o que a gente vai escrever pra
+
+191
+00:14:38.200 --> 00:14:41.640
+atualizar o nosso Get Category, e você vai ver que ele tem um data também, um campo
+
+192
+00:14:41.640 --> 00:14:47.440
+data, e que ele tem um Person Serializer, e eu falei source igual a asterisco. Esse
+
+193
+00:14:47.440 --> 00:14:51.400
+source igual a asterisco, ele basicamente tá falando pro meu serializer o seguinte,
+
+194
+00:14:51.400 --> 00:14:57.040
+o objeto que eu te passar, ele não vai ter um campo data nele em si, é pra você utilizar
+
+195
+00:14:57.040 --> 00:15:03.040
+todos os campos dele, do objeto que eu passei, e passar esses campos diretamente para o Person
+
+196
+00:15:03.040 --> 00:15:06.240
+Serializer. Talvez seja meio estranho, mas basicamente o que eu tô falando é, eu quero
+
+197
+00:15:06.240 --> 00:15:10.360
+reutilizar esse serializer, tá bom? E eu vou passar pra você, como que tá aqui embaixo,
+
+198
+00:15:10.360 --> 00:15:15.840
+vamos olhar de novo, olha só, eu passei pra você uma pessoa, tá vendo o objeto
+
+199
+00:15:15.840 --> 00:15:22.960
+Person, esse cara não tem o Person, não tem um ponto data nele, não tem um ponto
+
+200
+00:15:22.960 --> 00:15:26.800
+data nele pra olhar. Então eu tô falando pro meu serializer, olha só, esse data é
+
+201
+00:15:26.800 --> 00:15:32.560
+o campo que você vai ter, tá bom? E o que vai vir depois de você, aí sim é a pessoa
+
+202
+00:15:32.560 --> 00:15:38.560
+que você está serializando. Então esse source asterisco, ele tem esse significado
+
+203
+00:15:38.560 --> 00:15:43.360
+especial, tá bom? Por padrão, o source vai ter o próprio nome do atributo que você
+
+204
+00:15:43.360 --> 00:15:48.880
+definiu. Então se eu não falasse nada, deixar source vazio, não, sem source, ele ia dar
+
+205
+00:15:48.880 --> 00:15:54.080
+um erro falando, olha, o objeto que você passou, pessoa, não tem o atributo data,
+
+206
+00:15:54.080 --> 00:15:58.680
+tá bom? Porque por padrão, o source seria isso aqui. Mas o asterisco tem esse valor
+
+207
+00:15:58.680 --> 00:16:02.440
+especial que é tipo assim, ah beleza, você quer serializar dessa maneira, onde eu tenho
+
+208
+00:16:02.440 --> 00:16:08.040
+um data, e dentro, ou seja, aninhado esse data, você quer serializar um objeto específico,
+
+209
+00:16:08.040 --> 00:16:13.440
+e você quer que o objeto que você passou esse person seja então passado pra esse serializador
+
+210
+00:16:13.440 --> 00:16:16.720
+aqui. Eu sei que é um pouquinho confuso, mas acho que olhando os exemplos, tanto da
+
+211
+00:16:16.720 --> 00:16:20.800
+documentação como como a gente vai trabalhar, vai ficar um pouco mais claro. Então basicamente
+
+212
+00:16:20.800 --> 00:16:25.560
+é uma maneira de eu reaproveitar o person serializer, tanto pra listagem de uma pessoa,
+
+213
+00:16:25.560 --> 00:16:32.560
+quanto pra buscar apenas uma pessoa, tá bom? Sempre envelopando eles nesse data, beleza?
+
+214
+00:16:32.560 --> 00:16:38.760
+Então aqui a gente tem esse, cadê, vamos lá, serialize a person with single nest object,
+
+215
+00:16:38.760 --> 00:16:45.200
+e o que eu espero aqui, vamos ver o que acontece, comentei certinho, vamos rodar, olha só,
+
+216
+00:16:45.200 --> 00:16:52.000
+ele agora serializou um data com o meu dicionário aqui do lado, name John, age 30, tá bom?
+
+217
+00:16:52.000 --> 00:16:56.680
+Então basicamente a gente vai começar a aplicar agora serializers nas nossas requisições,
+
+218
+00:16:56.680 --> 00:16:59.760
+tá bom? Vamos aplicar nas duas que a gente já tem, e eu acho que isso vai ficar um pouco
+
+219
+00:16:59.760 --> 00:17:04.480
+mais claro, e conforme a gente usa mais serializer, você se acostuma ainda mais com ele. Então
+
+220
+00:17:04.480 --> 00:17:07.880
+eu recomendo mais uma vez que você leia a documentação, tá bom? Que é um assunto
+
+221
+00:17:07.880 --> 00:17:11.960
+bem extenso, eu tentei falar aqui um pouco deles, e deixei esse exemplo pra vocês, eu
+
+222
+00:17:11.960 --> 00:17:15.480
+acho que vale a pena você brincar um pouco com esses exemplos pra ver se você realmente
+
+223
+00:17:15.480 --> 00:17:21.040
+entendeu como funciona, principalmente esse conceito de serializadores alinhados, beleza?
+

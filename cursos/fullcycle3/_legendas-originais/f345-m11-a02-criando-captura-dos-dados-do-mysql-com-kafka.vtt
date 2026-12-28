@@ -1,0 +1,958 @@
+WEBVTT
+
+1
+00:00:00.320 --> 00:00:07.000
+Salve, Deus, beleza? Conte a nossa saga aqui na nossa API do catálogo, na nossa mini saga agora do Kafka, do Kafka Connect.
+
+2
+00:00:07.140 --> 00:00:15.540
+Nessa aula, nós vamos fazer a configuração do Kafka Connect para que ele plugue lá no MySQL, que é o banco de dados do nosso primeiro projeto,
+
+3
+00:00:15.700 --> 00:00:29.300
+nosso primeiro microserviço, e ele comece a capturar as informações que estão lá para que a gente tenha ali num tópico e a nossa aplicação consuma essa informação.
+
+4
+00:00:30.060 --> 00:00:33.460
+Então, bora aqui para o VS Code.
+
+5
+00:00:34.940 --> 00:00:41.260
+A gente vai trabalhar agora com os dois projetos, tá?
+
+6
+00:00:42.360 --> 00:00:47.860
+Para você poder ficar ligado nas cores, quando eu estiver nesse vermelhinho aqui, é a nossa
+
+7
+00:00:47.860 --> 00:00:51.700
+aplicação atual com o Nest e a outra aplicação
+
+8
+00:00:51.700 --> 00:00:55.920
+no modo normal do VS Code é o primeiro microserviço, né? Nós temos
+
+9
+00:00:55.920 --> 00:00:59.960
+lá o nosso projeto que a gente construiu com aquele
+
+10
+00:00:59.960 --> 00:01:04.040
+API HTTP, inclusive eu já fiz aqui
+
+11
+00:01:04.040 --> 00:01:06.740
+algumas atualizações para que eu possa
+
+12
+00:01:06.740 --> 00:01:11.700
+usar
+
+13
+00:01:11.700 --> 00:01:15.580
+esse API HTTP fácil aqui e criar informações e etc.
+
+14
+00:01:17.660 --> 00:01:19.960
+Eu também criei uma variável aqui embaixo
+
+15
+00:01:19.960 --> 00:01:23.840
+chamada JWT, eu acho que isso aqui eu já tinha feito no curso, mas
+
+16
+00:01:23.840 --> 00:01:28.280
+eu tinha disponibilizado aqui um generate token pra não ter que ficar
+
+17
+00:01:28.280 --> 00:01:31.300
+levantando o keyclock toda hora, então quando quiser
+
+18
+00:01:31.300 --> 00:01:36.880
+gerar um novo token JWT válido, é só fazer a geração
+
+19
+00:01:36.880 --> 00:01:40.380
+por esse arquivo e colocar nessa variável
+
+20
+00:01:40.380 --> 00:01:44.100
+porque a gente vai precisar fazer as chamadas sempre de modo
+
+21
+00:01:44.100 --> 00:01:45.280
+autenticado.
+
+22
+00:01:46.480 --> 00:01:51.720
+Beleza. Então, já tem isso aqui pronto. Agora nós temos que fazer uma configuração
+
+23
+00:01:51.720 --> 00:02:12.120
+no nosso MySQL. Então, aqui na parte de desenvolvimento, nós temos que ativar os logs binários e e colocar a autenticação nativa, porque aquele plugin que eu mostrei para vocês, que eu vou falar dele daqui a pouco,
+
+24
+00:02:12.760 --> 00:02:17.060
+ele não vai trabalhar com essa nova autenticação que veio na versão 8.
+
+25
+00:02:17.580 --> 00:02:22.360
+Então esse comando aqui muda, o formato que o MySQL vai se autenticar,
+
+26
+00:02:23.700 --> 00:02:28.500
+e aí eu delimito um ID para esse meu servidor e ativo os logs binários,
+
+27
+00:02:28.600 --> 00:02:33.460
+porque quando o MySQL for fazer as duas coisas,
+
+28
+00:02:33.460 --> 00:02:40.580
+ele for fazer o CDC, que é o Change Data Capture,
+
+29
+00:02:41.020 --> 00:02:47.840
+aqui ele identifica os inserts, updates e deletes, que é um conceito de banco de dados.
+
+30
+00:02:47.980 --> 00:02:52.040
+E tem o DLL, Data Definition Language.
+
+31
+00:02:52.680 --> 00:02:54.760
+Ele consegue identificar também quando há
+
+32
+00:02:54.760 --> 00:03:00.000
+create stables, alter table, enfim, esses outros comandos que são
+
+33
+00:03:00.000 --> 00:03:04.040
+as definições ali do esquema do
+
+34
+00:03:04.040 --> 00:03:08.100
+banco de dados. Então, ele não se pluga numa SQL,
+
+35
+00:03:08.460 --> 00:03:09.580
+isso é a dúvida de muita gente.
+
+36
+00:03:10.540 --> 00:03:13.960
+Ele acessa os logs binários, obviamente eles precisam existir.
+
+37
+00:03:14.040 --> 00:03:16.960
+Então, tudo que uma SQL vai fazendo, ele vai jogar para logs,
+
+38
+00:03:16.960 --> 00:03:21.280
+e aí o Kafka Connect busca desses logs.
+
+39
+00:03:21.780 --> 00:03:28.040
+Eu já até iniciei o meu projeto, rodei aqui exatamente o comando docker compose
+
+40
+00:03:28.040 --> 00:03:31.140
+menos f docker compose ponto dev
+
+41
+00:03:31.140 --> 00:03:35.720
+ponto yaml, tá? Rodei a minha aplicação, obviamente
+
+42
+00:03:35.720 --> 00:03:39.700
+já estava com tudo aqui, e aí
+
+43
+00:03:39.700 --> 00:03:43.900
+eu já estou com essa configuração pronta, inclusive
+
+44
+00:03:43.900 --> 00:03:45.720
+até já usei a API.
+
+45
+00:03:47.720 --> 00:03:56.700
+Agora, nós vamos fazer o seguinte, eu vou pegar uma configuração que nós temos aqui do Kafka Connect,
+
+46
+00:03:56.700 --> 00:04:06.000
+eu vou jogar ela aqui, eu acho que search, acho que eu vou colocar aqui kafkconnect.htt
+
+47
+00:04:06.000 --> 00:04:20.420
+Nós podemos fazer a configuração do Kafka Connect lá dentro do container, que não é muito usual, por interface gráfica utilizando o próprio Red Panda.
+
+48
+00:04:22.260 --> 00:04:27.560
+Isso aqui inclusive é o commit que eu fiz na aplicação na primeira aplicação
+
+49
+00:04:27.560 --> 00:04:38.560
+uma briga que o red panda o roxo na porta 8080 eu posso adicionar aqui na
+
+50
+00:04:38.560 --> 00:04:45.460
+mão e aí eu tenho que passar aqui várias opções o O que acontece, isso aqui já é um macete para que você já fique esperto.
+
+51
+00:04:46.720 --> 00:04:55.020
+Quando você tem que fazer uma configuração, você configura o source, que é a origem de dados,
+
+52
+00:04:55.060 --> 00:05:00.360
+que você vai capturar as informações, ou o sync, que vai ser o alvo, para onde você vai mandar.
+
+53
+00:05:00.700 --> 00:05:05.940
+A gente poderia ter uma SQL mandando direto para o Elasticsearch. A gente tem
+
+54
+00:05:05.940 --> 00:05:08.360
+que obviamente formatar as informações.
+
+55
+00:05:10.640 --> 00:05:11.900
+O Kafka Connect também
+
+56
+00:05:11.900 --> 00:05:13.900
+é uma ferramenta de ETL. Aí que entraria o caso
+
+57
+00:05:13.900 --> 00:05:14.200
+do
+
+58
+00:05:14.200 --> 00:05:17.100
+Kafka Streams
+
+59
+00:05:17.100 --> 00:05:19.760
+se eu quisesse fazer uma
+
+60
+00:05:19.760 --> 00:05:21.920
+formatação como a gente vai ver aqui no curso.
+
+61
+00:05:22.020 --> 00:05:22.400
+Mas enfim.
+
+62
+00:05:24.320 --> 00:05:29.000
+Aí você tem que instalar esse plugin. Ele tem que ficar acessível, como o Debezion aqui.
+
+63
+00:05:29.000 --> 00:05:35.000
+O Debezion é uma série de plugins para o Kafka Connect.
+
+64
+00:05:39.000 --> 00:05:41.000
+Vamos colocar aqui plugins.
+
+65
+00:05:43.000 --> 00:05:52.200
+Então aqui os plugins de source. Tem para Mongo, MySQL e tal, você pode ver
+
+66
+00:05:52.200 --> 00:06:07.860
+também em Kafka Connect Plugins, você vai encontrar vários, eles são administrados pela, imagina que esse Confluent Hub aqui é como se fosse o NPM
+
+67
+00:06:07.860 --> 00:06:12.180
+então você pega outros plugins também que não são
+
+68
+00:06:12.180 --> 00:06:15.700
+só relacionados àqueles da Debeezing ali, se eu quiser alguma coisa de Oracle
+
+69
+00:06:15.700 --> 00:06:20.280
+então, ali eu tenho um CDC pra Oracle, enfim
+
+70
+00:06:20.280 --> 00:06:24.240
+tem alguns plugins que você vai
+
+71
+00:06:24.240 --> 00:06:25.340
+encontrar que são pagos,
+
+72
+00:06:25.520 --> 00:06:28.460
+mas a maioria deles são gratuitos.
+
+73
+00:06:30.320 --> 00:06:33.760
+Eu já fiz a instalação, como eu tinha falado na aula anterior,
+
+74
+00:06:35.040 --> 00:06:39.320
+do Debezion MySQL, essa versão, porque nós vamos precisar de uma informação
+
+75
+00:06:39.320 --> 00:06:44.100
+do modo transação do MySQL para poder trabalhar com o Kafka Streams.
+
+76
+00:06:45.080 --> 00:06:47.200
+Então tem que ser exatamente essa versão aqui.
+
+77
+00:06:47.300 --> 00:06:49.660
+Pode ser que é uma versão mais nova, já tenha essa informação,
+
+78
+00:06:49.840 --> 00:06:53.320
+talvez ela tenha mudado, mas a gente vai usar exatamente essa versão.
+
+79
+00:06:53.320 --> 00:06:59.540
+Então, quando você instala o plugin, ele já tem ali todo o esqueleto
+
+80
+00:06:59.540 --> 00:07:04.260
+das informações que são necessárias para poder configurar o acionamento dele
+
+81
+00:07:04.260 --> 00:07:05.960
+como source ou como sync.
+
+82
+00:07:07.140 --> 00:07:09.520
+Então, por isso que na hora que eu clico aqui em division,
+
+83
+00:07:10.020 --> 00:07:13.680
+aparecem essas informações, eu tenho que colocar o host, o user.
+
+84
+00:07:14.280 --> 00:07:17.860
+Agora, muitas vezes, esses plugins vêm com alguma informação errada,
+
+85
+00:07:18.540 --> 00:07:21.440
+e aí você preenche tudo, salva,
+
+86
+00:07:22.720 --> 00:07:26.500
+e aí na hora que o Kafka Connect vai iniciar o processo
+
+87
+00:07:26.500 --> 00:07:26.840
+ali
+
+88
+00:07:26.840 --> 00:07:29.120
+que você configurou
+
+89
+00:07:29.120 --> 00:07:30.760
+pra poder capturar as informações
+
+90
+00:07:30.760 --> 00:07:32.520
+e tal, dá erro
+
+91
+00:07:32.520 --> 00:07:34.600
+então tome cuidado que muitas vezes
+
+92
+00:07:34.600 --> 00:07:36.640
+esses plugins vêm com errinhos
+
+93
+00:07:36.640 --> 00:07:38.860
+criar
+
+94
+00:07:38.860 --> 00:07:40.140
+aqui com o próprio
+
+95
+00:07:40.140 --> 00:07:42.640
+HTTP vai ser melhor exatamente
+
+96
+00:07:42.640 --> 00:07:44.780
+porque toda vez
+
+97
+00:07:44.780 --> 00:07:46.100
+que a gente destruir
+
+98
+00:07:46.100 --> 00:07:47.900
+e isso aqui é destruído o tempo inteiro
+
+99
+00:07:47.900 --> 00:07:50.040
+container, criar dessa forma
+
+100
+00:07:50.040 --> 00:07:52.140
+é mais fácil, já está salvo aqui na aplicação
+
+101
+00:07:52.140 --> 00:07:54.020
+vocês vão poder utilizar
+
+102
+00:07:54.020 --> 00:07:56.140
+então eu vou chamar
+
+103
+00:07:56.140 --> 00:07:57.940
+o meu source
+
+104
+00:07:57.940 --> 00:07:59.540
+connector lá com MySQL
+
+105
+00:07:59.540 --> 00:08:01.600
+de MySQL Connector poderia ser qualquer nome
+
+106
+00:08:01.600 --> 00:08:04.120
+aqui é o apontamento da classe Java
+
+107
+00:08:04.120 --> 00:08:04.740
+que vai
+
+108
+00:08:04.740 --> 00:08:08.440
+realizar a captura das informações.
+
+109
+00:08:08.640 --> 00:08:11.220
+Nós vamos ter apenas uma tarefa, poderia delimitar mais.
+
+110
+00:08:12.180 --> 00:08:15.920
+Aí aqui vem o prefixo do tópico.
+
+111
+00:08:17.120 --> 00:08:19.400
+Ele vai identificar todas as tabelas que eu tenho.
+
+112
+00:08:19.400 --> 00:08:22.780
+Então, não tem lá... a gente colocou sempre no plural, né?
+
+113
+00:08:23.100 --> 00:08:26.100
+Categories, genres, cast members, eu acho que
+
+114
+00:08:26.100 --> 00:08:27.420
+tá assim, né? E vídeos.
+
+115
+00:08:29.160 --> 00:08:30.060
+Ele vai capturar
+
+116
+00:08:30.060 --> 00:08:32.260
+as informações lá do banco e vai jogando
+
+117
+00:08:32.260 --> 00:08:34.000
+nos tópicos com os mesmos
+
+118
+00:08:34.000 --> 00:08:36.080
+nomes, mas aí ele prefixa. Então,
+
+119
+00:08:36.520 --> 00:08:38.020
+vai ser sempre assim, né?
+
+120
+00:08:38.060 --> 00:08:38.960
+MySQL ponto.
+
+121
+00:08:41.180 --> 00:08:42.020
+A gente tem que determinar
+
+122
+00:08:42.020 --> 00:08:43.860
+um prefixo. Agora, como eu estou rodando
+
+123
+00:08:43.860 --> 00:08:47.940
+o Kafka Connect nesse Docker Compose
+
+124
+00:08:47.940 --> 00:08:50.980
+e o MySQL está rodando lá no outro Docker Compose,
+
+125
+00:08:51.040 --> 00:08:52.380
+eles estão em redes separadas.
+
+126
+00:08:53.100 --> 00:08:56.260
+Então, a gente precisa daquela estratégia do host do Docker interno
+
+127
+00:08:56.260 --> 00:08:57.620
+para poder tornar mais fácil.
+
+128
+00:08:57.620 --> 00:09:00.480
+Então, você vai lá no Windows, C2.
+
+129
+00:09:02.720 --> 00:09:13.260
+Barra Windows, barra assistista32, barra etc, melhor, barra Drivers, barra etc, barra Hosts,
+
+130
+00:09:13.260 --> 00:09:23.040
+não edite o do WSL e configure 127.0.0.1 Host Docker Interno.
+
+131
+00:09:23.580 --> 00:09:29.260
+Para Linux e para Mac você faz com com .etc.hosts.
+
+132
+00:09:29.440 --> 00:09:35.400
+A gente já abordou isso no módulo anterior.
+
+133
+00:09:36.100 --> 00:09:44.300
+Então, aqui ele já tem o extra hosts, quando esse endereço for acessado lá,
+
+134
+00:09:44.440 --> 00:09:48.620
+ele vai sair, vai bater na nossa máquina e vai acessar o container.
+
+135
+00:09:49.360 --> 00:09:58.000
+Então aqui, nós estamos apontando o host corretamente, a porta 3306, essa porta tem que estar exposta aqui, né?
+
+136
+00:09:59.220 --> 00:10:02.660
+Ela tem que estar, 3306, beleza.
+
+137
+00:10:02.680 --> 00:10:05.380
+E3306, beleza voltando pra cá
+
+138
+00:10:05.380 --> 00:10:07.260
+usuário
+
+139
+00:10:07.260 --> 00:10:09.180
+sem o server ID que é aquele que a gente
+
+140
+00:10:09.180 --> 00:10:10.460
+tinha colocado lá, né
+
+141
+00:10:10.460 --> 00:10:12.100
+server ID
+
+142
+00:10:12.100 --> 00:10:15.100
+tá no command do MySQL
+
+143
+00:10:15.100 --> 00:10:16.920
+eu quero que ele
+
+144
+00:10:16.920 --> 00:10:19.220
+provê pra mim, isso é uma informação que é importante
+
+145
+00:10:19.220 --> 00:10:21.300
+ela vai servir exatamente pra questão
+
+146
+00:10:21.300 --> 00:10:23.260
+do Kafka Connect, quando a gente ativar
+
+147
+00:10:23.260 --> 00:10:24.260
+o modo transação
+
+148
+00:10:24.260 --> 00:10:25.120
+que eu faço o begin transaction, depois o commit no banco de dados, ele vai me dar essas exatamente para a questão do Kafka Connect, quando a gente ativar o modo transação,
+
+149
+00:10:28.180 --> 00:10:28.300
+que eu faço o Begin Transaction, depois o commit no banco de dados,
+
+150
+00:10:29.920 --> 00:10:30.680
+ele vai me dar essas informações também.
+
+151
+00:10:34.000 --> 00:10:34.780
+Aí eu estou nomeando isso aqui como MySQL Server,
+
+152
+00:10:39.000 --> 00:10:39.620
+e aí tem a configuração aqui do Kafka, tem um...
+
+153
+00:10:43.120 --> 00:10:43.680
+aqui é para o esquema registry, né, ele vai ativar aqui outros dois tópicos,
+
+154
+00:10:47.700 --> 00:10:48.860
+e o banco de dados que nós vamos vigiar lá vai ser o microvideos.
+
+155
+00:10:52.620 --> 00:10:58.620
+Então, aqui se torna fácil porque eu faço a configuração aqui, e o problema vai ser...
+
+156
+00:10:58.940 --> 00:11:04.820
+Eu estou aqui em dev, não estou com o host docker interno aqui, né?
+
+157
+00:11:06.000 --> 00:11:08.320
+O problema vai ser rodar isso aqui com DevContainer,
+
+158
+00:11:08.720 --> 00:11:13.080
+porque o localhost não vai sair daqui do container.
+
+159
+00:11:16.980 --> 00:11:21.200
+Seria interessante aqui, ó, que a gente tiver...
+
+160
+00:11:21.200 --> 00:11:28.080
+Ah, não, aqui já tem o Host host docker interno, ótimo. Então, vou colocar host docker interno
+
+161
+00:11:28.080 --> 00:11:30.940
+8083, pra gente poder fazer essa execução.
+
+162
+00:11:34.860 --> 00:11:35.420
+Pronto.
+
+163
+00:11:37.160 --> 00:11:39.440
+Deixa eu ver se a porta tá certa aqui.
+
+164
+00:11:40.900 --> 00:11:42.160
+Estou rodando, né?
+
+165
+00:11:42.160 --> 00:11:42.240
+Tá.
+
+166
+00:11:42.200 --> 00:11:45.940
+Estou rodando, né?
+
+167
+00:11:49.420 --> 00:11:49.760
+Vai ficar Connect na 884, na verdade.
+
+168
+00:11:51.120 --> 00:11:53.040
+É que a porta aqui está errada.
+
+169
+00:11:53.720 --> 00:11:55.400
+884.
+
+170
+00:11:55.580 --> 00:11:56.280
+Aí.
+
+171
+00:11:59.340 --> 00:11:59.840
+Aí ele vai criar a configuração ali.
+
+172
+00:12:00.680 --> 00:12:01.300
+Retornou 201.
+
+173
+00:12:02.940 --> 00:12:08.200
+Então agora vamos lá no Red Panda. e aqui é a parte de connectors.
+
+174
+00:12:12.860 --> 00:12:14.700
+Deixa eu tirar esse daqui, então tem um SQL Connector, está running.
+
+175
+00:12:19.040 --> 00:12:19.520
+Sempre olhe se ele está healthy, porque se ele não estiver healthy, você fez alguma configuração errada.
+
+176
+00:12:26.000 --> 00:12:27.900
+Aí ele nos logs do Kafka Connect, ele vai mostrar aquelas exceções em Java lá e às vezes não é muito fácil ler, mas
+
+177
+00:12:27.900 --> 00:12:29.920
+leia com calma que você vai
+
+178
+00:12:29.920 --> 00:12:31.680
+saber qual é o problema que está
+
+179
+00:12:31.680 --> 00:12:33.760
+acontecendo, né. Então,
+
+180
+00:12:34.160 --> 00:12:36.140
+no momento que ele já plugar
+
+181
+00:12:36.140 --> 00:12:38.060
+ali no
+
+182
+00:12:38.060 --> 00:12:40.060
+meu banco de dados, eu já
+
+183
+00:12:40.060 --> 00:12:42.280
+tenho aqui as informações.
+
+184
+00:12:44.100 --> 00:12:48.820
+Vamos colocar mais coisas aqui. Acho que porque eu não tenho
+
+185
+00:12:48.820 --> 00:12:56.580
+a tabela de vídeos, ele não conseguiu pegar nem do Cast Members. Mas, ele pegou por enquanto
+
+186
+00:12:56.580 --> 00:13:05.620
+o que a gente precisa, né, que é Categories, Category Genres e Genres aqui. Então, nós já temos aqui os dados que foram capturados.
+
+187
+00:13:07.240 --> 00:13:12.360
+Se caso ele não der vida na hora que você fez essa configuração,
+
+188
+00:13:12.680 --> 00:13:17.820
+você viu que anteriormente eu já tinha brincado aqui com a API
+
+189
+00:13:17.820 --> 00:13:21.320
+para ele poder acionar ali o banco de dados, pelo menos a primeira vez,
+
+190
+00:13:21.320 --> 00:13:23.980
+porque aqui eu já estava com banco de dados com dados e coisas do tipo.
+
+191
+00:13:24.500 --> 00:13:28.460
+Dentro de cada informação que é capturada, a mensagem
+
+192
+00:13:28.460 --> 00:13:32.340
+é bem grande. Tudo isso aqui está dentro de um
+
+193
+00:13:32.340 --> 00:13:36.400
+schema registry. Vamos voltar
+
+194
+00:13:36.400 --> 00:13:39.280
+aqui para a parte da esquerda, se a gente for em schema registry.
+
+195
+00:13:40.100 --> 00:13:44.260
+Nós vamos ver que para cada tabela, inclusive até a tabela de migrações
+
+196
+00:13:44.260 --> 00:13:45.620
+que nem precisava estar aqui,
+
+197
+00:13:45.760 --> 00:13:48.060
+daria para colocar um skip ali na configuração.
+
+198
+00:13:49.360 --> 00:13:51.320
+Por exemplo, a de categoria.
+
+199
+00:13:53.120 --> 00:13:58.860
+Então nós temos um formato em como essa mensagem vai ser envelopada, vamos dizer assim.
+
+200
+00:13:59.840 --> 00:14:05.620
+Então, isso aqui vai ser padrão para as mensagens, eu tenho o before e o after,
+
+201
+00:14:05.740 --> 00:14:11.220
+porque se eu estiver fazendo, por exemplo, um update, eu tenho como a informação estava antes e como a informação estava agora.
+
+202
+00:14:11.220 --> 00:14:20.640
+Se eu estou fazendo um insert, então o before vai ser no e o after vão ter as novas informações.
+
+203
+00:14:21.160 --> 00:14:27.780
+Então, eu tenho aqui o before, aí o before tem o id da categoria, o nome, a descrição, etc. Cada
+
+204
+00:14:27.780 --> 00:14:32.160
+campo tem o seu devido tipo e aí tem o after
+
+205
+00:14:32.160 --> 00:14:36.100
+aqui que ele pode ser null ou pode ter o valor
+
+206
+00:14:36.100 --> 00:14:38.480
+cadê o value?
+
+207
+00:14:41.280 --> 00:14:44.220
+É esse carinha aqui, ele é um tipo record
+
+208
+00:14:44.220 --> 00:14:53.360
+tudo isso é voltado lá mais para o Java, na hora que a gente tiver um Kafka Streams ali, a gente vai ver que existe uma classe record,
+
+209
+00:14:53.360 --> 00:15:07.180
+que é como se fosse um objeto para poder consolidar essas informações, então o after pode ser null ou pode ter o valor do próprio value. E aqui tem outras informações também.
+
+210
+00:15:09.520 --> 00:15:11.100
+Estão capturadas, enfim.
+
+211
+00:15:11.560 --> 00:15:16.500
+Aqui a informação do modo transação, isso aqui a gente vai precisar lá para o Kafka Streams.
+
+212
+00:15:16.600 --> 00:15:20.000
+Então, quando eu tenho uma série de chamadas para o banco
+
+213
+00:15:20.000 --> 00:15:23.560
+que estão sendo envolvidas ali por um begin transaction e um commit,
+
+214
+00:15:24.140 --> 00:15:26.460
+ele vai fazer essa captura.
+
+215
+00:15:27.040 --> 00:15:31.600
+Enfim, então, a questão que na hora que a gente lê uma mensagem ali na aplicação,
+
+216
+00:15:32.040 --> 00:15:34.660
+a gente não vai conseguir ler ela facilmente como um JSON,
+
+217
+00:15:34.900 --> 00:15:38.240
+porque apesar dela ser um JSON, ela tem todo esse estado,
+
+218
+00:15:38.660 --> 00:15:42.240
+então na hora que a gente lê vai ter que usar o schema registry
+
+219
+00:15:42.240 --> 00:15:45.120
+para poder fazer o parse dessa informação.
+
+220
+00:15:45.120 --> 00:15:50.080
+Também nós temos aqui aquele tópico de histórico,
+
+221
+00:15:51.980 --> 00:16:00.140
+a gente pega aqui no histórico justamente as definições dos dados,
+
+222
+00:16:14.740 --> 00:16:18.740
+Então todas as SQLs que foram utilizadas ali para poder criar as tabelas, aqui tem os drops que foram feitos.
+
+223
+00:16:21.480 --> 00:16:22.500
+Vamos puxar que ele tem muita coisa que ele capturou aqui.
+
+224
+00:16:23.420 --> 00:16:24.300
+Vamos pegar o último.
+
+225
+00:16:25.680 --> 00:16:28.980
+Ah tá, aqui é o create table. ele está... o CDC e o DDL,
+
+226
+00:16:30.040 --> 00:16:31.520
+que ele está pegando, enfim.
+
+227
+00:16:32.320 --> 00:16:33.600
+Está tudo aqui funcionando.
+
+228
+00:16:33.660 --> 00:16:36.580
+Eu gosto mais dessa interface porque ela deixa isso aqui muito mais claro.
+
+229
+00:16:37.120 --> 00:16:40.680
+O Control Center para poder visualizar isso aqui não é muito...
+
+230
+00:16:41.500 --> 00:16:45.560
+Eu considero muito amigável ainda mais para poder transmitir aqui na aula.
+
+231
+00:16:45.660 --> 00:16:46.140
+Show de bola!
+
+232
+00:16:46.820 --> 00:16:50.760
+Então já estamos conseguindo ter os nossos tópicos, o que a gente vai acabar fazendo?
+
+233
+00:16:52.220 --> 00:16:57.120
+Nós vamos plugar o Nest aqui para capturar essa informação
+
+234
+00:16:57.120 --> 00:17:00.880
+e jogar lá no Elasticsearch através do nosso Use Case.
+
+235
+00:17:00.880 --> 00:17:03.180
+Então nós vamos ter um consumidor com Kafka.
+
+236
+00:17:03.280 --> 00:17:05.940
+Nosso próximo trabalho é justamente esse,
+
+237
+00:17:06.060 --> 00:17:07.560
+pessoal. Então, tá ficando legal, né?
+
+238
+00:17:07.980 --> 00:17:09.920
+Vamos, então, continuar nossa saga. É isso aí.
+
+239
+00:17:10.380 --> 00:17:10.880
+E até a próxima.
+

@@ -1,0 +1,1190 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:01.280
+Salve, DAS, beleza?
+
+2
+00:00:01.400 --> 00:00:02.880
+Continuando essa saga aqui no nosso CodeFlix,
+
+3
+00:00:03.000 --> 00:00:04.080
+nós estamos vindo do catálogo.
+
+4
+00:00:04.200 --> 00:00:07.280
+Na última aula, nós falamos sobre tratamento de erros ali na API.
+
+5
+00:00:07.400 --> 00:00:10.680
+Vimos três casos que a gente precisa tratar erro.
+
+6
+00:00:10.800 --> 00:00:13.080
+Um que é quando o registro não existe,
+
+7
+00:00:13.200 --> 00:00:15.080
+que vai retornar um 404,
+
+8
+00:00:15.200 --> 00:00:17.680
+e os dois casos de validação, validação de domínio
+
+9
+00:00:17.800 --> 00:00:20.880
+e aquela validação inicial ali da request.
+
+10
+00:00:21.000 --> 00:00:25.280
+Então, nós vamos trabalhar com esse tratamento aqui nessa aula.
+
+11
+00:00:25.360 --> 00:00:28.360
+O NestJS já tem o comandinho lá, generate,
+
+12
+00:00:28.480 --> 00:00:31.560
+para a gente poder gerar o que é necessário aqui.
+
+13
+00:00:31.680 --> 00:00:37.560
+Então, a gente vai fazer um nest-generate-filter.
+
+14
+00:00:39.560 --> 00:00:42.560
+Vou chamar o primeiro aqui de not-found.
+
+15
+00:00:47.160 --> 00:00:49.560
+Na verdade, deixa eu ver se ele só criou certo aqui,
+
+16
+00:00:49.680 --> 00:00:51.360
+porque o nome eu não gostei.
+
+17
+00:00:51.640 --> 00:00:53.640
+Se bem que esse nome também não está ruim.
+
+18
+00:00:53.760 --> 00:00:55.640
+Eu vou deixar esse nome mesmo.
+
+19
+00:00:56.640 --> 00:01:01.640
+Então, um filter, na verdade, que vai ser um exception filter,
+
+20
+00:01:01.760 --> 00:01:03.640
+vai capturar uma exceção.
+
+21
+00:01:03.760 --> 00:01:05.840
+Ele vai ser esse decorator-cat,
+
+22
+00:01:05.960 --> 00:01:07.840
+para que a gente coloque ou seja,
+
+23
+00:01:07.960 --> 00:01:09.840
+a gente coloque o nome de um filtro,
+
+24
+00:01:09.960 --> 00:01:11.640
+ou seja, o nome do filtro.
+
+25
+00:01:11.760 --> 00:01:13.640
+Então, eu vou deixar esse nome mesmo.
+
+26
+00:01:13.760 --> 00:01:17.640
+Então, um filtro, na verdade, que vai ser um exception-filter,
+
+27
+00:01:17.760 --> 00:01:19.640
+vai capturar uma exceção.
+
+28
+00:01:19.920 --> 00:01:22.920
+Para que a gente coloque ou não um erro.
+
+29
+00:01:23.320 --> 00:01:24.520
+Se eu não colocar nenhum erro,
+
+30
+00:01:24.640 --> 00:01:26.520
+tome cuidado que ele captura todas as exceções.
+
+31
+00:01:26.640 --> 00:01:28.320
+Ele centraliza tudo num lugar só.
+
+32
+00:01:28.440 --> 00:01:30.120
+E aí você pode fazer alguma coisa ali.
+
+33
+00:01:30.240 --> 00:01:33.920
+Mas aqui eu vou passar o not-found-error,
+
+34
+00:01:34.320 --> 00:01:35.320
+que é o nosso.
+
+35
+00:01:35.440 --> 00:01:38.520
+Toma cuidado que existem outros aí para serem importados.
+
+36
+00:01:39.520 --> 00:01:41.320
+E com a interface exception-filter,
+
+37
+00:01:41.440 --> 00:01:42.920
+ele exige que a gente faça o cat.
+
+38
+00:01:43.040 --> 00:01:45.720
+Então, aqui a gente recebe qual é o erro que foi lançado,
+
+39
+00:01:45.840 --> 00:01:47.720
+que é do mesmo tipo ali de cima.
+
+40
+00:01:48.600 --> 00:01:50.600
+E aqui em arguments-host,
+
+41
+00:01:50.720 --> 00:01:53.600
+nós conseguimos acessar o contexto da execução.
+
+42
+00:01:53.720 --> 00:01:56.200
+Se foi um controller, se foi alguma outra coisa.
+
+43
+00:01:56.600 --> 00:02:00.000
+Então, aqui eu quero pegar o meu contexto,
+
+44
+00:02:00.400 --> 00:02:03.600
+que vai ser um host-suite para HTTP,
+
+45
+00:02:03.720 --> 00:02:05.600
+que a gente está executando com HTTP.
+
+46
+00:02:06.200 --> 00:02:08.200
+E eu quero pegar a resposta,
+
+47
+00:02:08.320 --> 00:02:11.600
+o objeto da resposta HTTP, que já existe também.
+
+48
+00:02:12.000 --> 00:02:14.800
+Então, eu vou mudar ela.
+
+49
+00:02:14.880 --> 00:02:18.080
+Inclusive, aqui, se você até quiser fazer uma tipagem,
+
+50
+00:02:18.480 --> 00:02:21.080
+isso aqui é um response do próprio Express,
+
+51
+00:02:21.200 --> 00:02:22.880
+porque ele está rodando com o Express por baixo.
+
+52
+00:02:23.480 --> 00:02:26.280
+Então, se eu quiser fazer a mudança lá para o 404,
+
+53
+00:02:27.080 --> 00:02:28.680
+coloca-se o status code.
+
+54
+00:02:28.800 --> 00:02:31.080
+Eu vou deixar desse jeitinho aqui.
+
+55
+00:02:31.200 --> 00:02:33.480
+Apesar que tem a mensagem,
+
+56
+00:02:33.880 --> 00:02:37.480
+eu posso colocar um erro not-found só para poder formalizar aqui.
+
+57
+00:02:38.080 --> 00:02:39.280
+Posso fazer o que eu quiser.
+
+58
+00:02:39.400 --> 00:02:41.680
+Estou com o meu JSON, não precisa retornar.
+
+59
+00:02:41.880 --> 00:02:44.080
+Mudando o objeto já vai ser mudado.
+
+60
+00:02:45.280 --> 00:02:47.880
+Aqui eu não preciso desse generic.
+
+61
+00:02:48.680 --> 00:02:52.880
+Agora, também esse conceito de filter,
+
+62
+00:02:53.000 --> 00:02:55.680
+ele pode ser usado dentro de um controller especificamente,
+
+63
+00:02:55.800 --> 00:02:58.480
+vamos supor que você quer capturar as exceções ali
+
+64
+00:02:58.600 --> 00:03:00.080
+somente para um controller,
+
+65
+00:03:00.200 --> 00:03:03.480
+mas nesse caso, é global também.
+
+66
+00:03:03.680 --> 00:03:07.080
+Então, a gente vai fazer aqui um app e use global filters
+
+67
+00:03:07.200 --> 00:03:12.080
+passando o new not-found filter.
+
+68
+00:03:15.080 --> 00:03:16.080
+Pronto.
+
+69
+00:03:17.680 --> 00:03:18.680
+Maravilha.
+
+70
+00:03:20.880 --> 00:03:23.480
+Vamos avaliar aqui o teste dele.
+
+71
+00:03:23.600 --> 00:03:25.280
+Na verdade, o teste dele,
+
+72
+00:03:26.080 --> 00:03:28.080
+eu já vou até pegar, porque vai ser mais simples
+
+73
+00:03:28.200 --> 00:03:30.080
+para a gente poder ganhar um pouquinho mais de tempo.
+
+74
+00:03:30.680 --> 00:03:32.080
+Vou passar ele para cá.
+
+75
+00:03:34.280 --> 00:03:35.480
+Inclusive, por enquanto,
+
+76
+00:03:35.600 --> 00:03:37.680
+a gente não vai chamar isso de agregado,
+
+77
+00:03:37.800 --> 00:03:39.880
+depois nós vamos ter essas mudanças.
+
+78
+00:03:40.000 --> 00:03:42.480
+Onde está agregado, vou mudar para a entidade.
+
+79
+00:03:45.080 --> 00:03:47.480
+E aqui chama-se entity.
+
+80
+00:03:48.080 --> 00:03:53.080
+Então, tem entity aqui.
+
+81
+00:03:55.680 --> 00:03:56.680
+Entity aqui.
+
+82
+00:03:56.800 --> 00:03:58.480
+Então, eu criei um stub com o controller,
+
+83
+00:03:58.600 --> 00:03:59.600
+tem uma rota.
+
+84
+00:04:02.680 --> 00:04:04.680
+Para poder fazer, de fato, esse teste,
+
+85
+00:04:04.800 --> 00:04:06.480
+eu tenho que ter um módulo do nest
+
+86
+00:04:06.600 --> 00:04:08.480
+para poder jogar ali o global filter.
+
+87
+00:04:08.600 --> 00:04:11.280
+Então, eu criei esse módulo de teste com o controller,
+
+88
+00:04:11.680 --> 00:04:12.880
+especificamente.
+
+89
+00:04:13.760 --> 00:04:16.160
+Isso aqui acaba sendo mais próximo
+
+90
+00:04:16.280 --> 00:04:17.760
+de um teste end-to-end,
+
+91
+00:04:17.880 --> 00:04:21.160
+mas a gente não está levantando a aplicação oficialmente.
+
+92
+00:04:21.280 --> 00:04:23.960
+Estou levantando apenas uma aplicação fake
+
+93
+00:04:24.560 --> 00:04:26.360
+para poder usar aqui o super teste
+
+94
+00:04:26.480 --> 00:04:27.960
+que a gente vai usar daqui a pouco,
+
+95
+00:04:28.080 --> 00:04:30.360
+que ela já está presente.
+
+96
+00:04:31.960 --> 00:04:36.360
+Ela já é instalada quando a gente tem uma aplicação nest.
+
+97
+00:04:38.360 --> 00:04:41.560
+Inclusive, aqui está errado o nome do filter.
+
+98
+00:04:43.760 --> 00:04:44.760
+E passou.
+
+99
+00:04:44.880 --> 00:04:47.560
+Porque quando ele fizer essa chamada aqui,
+
+100
+00:04:48.360 --> 00:04:50.560
+o que está acontecendo dentro do método?
+
+101
+00:04:50.680 --> 00:04:53.360
+Estou forçando a exceção.
+
+102
+00:04:54.360 --> 00:04:56.360
+É um teste bem formalizado.
+
+103
+00:04:57.560 --> 00:05:00.760
+Aí, eu estou verificando se o status code é 404.
+
+104
+00:05:00.880 --> 00:05:02.560
+O super teste, aqui nesse caso,
+
+105
+00:05:02.680 --> 00:05:06.160
+para você já entender o que está acontecendo,
+
+106
+00:05:06.760 --> 00:05:08.560
+como tem um express por trás,
+
+107
+00:05:08.680 --> 00:05:12.160
+ele vai levantar um express mesmo rodando
+
+108
+00:05:12.440 --> 00:05:15.640
+e vai fazer uma chamada para ele, verificando ali.
+
+109
+00:05:16.640 --> 00:05:20.440
+Então, nesse caso aqui, a gente tem que fazer um...
+
+110
+00:05:21.840 --> 00:05:25.640
+Iniciar um módulo aqui com o nest no mínimo.
+
+111
+00:05:25.760 --> 00:05:28.240
+A aplicação, na verdade, a gente não está só criando um módulo.
+
+112
+00:05:28.360 --> 00:05:29.440
+Quando eu faço esse init aqui,
+
+113
+00:05:29.560 --> 00:05:31.440
+eu estou iniciando uma aplicação nest
+
+114
+00:05:31.840 --> 00:05:36.440
+para poder avaliar se isso tudo está correto.
+
+115
+00:05:38.040 --> 00:05:40.640
+Agora, vamos pegar aqui o outro caso,
+
+116
+00:05:41.120 --> 00:05:43.720
+que vai ser quando a gente tiver um erro.
+
+117
+00:05:44.920 --> 00:05:48.120
+Porque aquele terceiro lá do 4.2.2
+
+118
+00:05:48.240 --> 00:05:51.120
+com a validação da request está pronto.
+
+119
+00:05:51.240 --> 00:05:56.120
+A gente só precisa fazer o entity
+
+120
+00:05:57.320 --> 00:06:03.520
+validation.filter.expect.ts.
+
+121
+00:06:06.320 --> 00:06:08.120
+Esse aqui também, como a gente já viu,
+
+122
+00:06:08.520 --> 00:06:10.120
+eu vou pegar o caso dele.
+
+123
+00:06:10.200 --> 00:06:17.000
+Porém, aqui vai ser o entity validation error.
+
+124
+00:06:17.800 --> 00:06:19.000
+Onde está agregado?
+
+125
+00:06:19.120 --> 00:06:21.200
+Vamos mudar por enquanto para a entidade.
+
+126
+00:06:25.000 --> 00:06:27.800
+Então, a gente vai receber aquele erro lá.
+
+127
+00:06:34.000 --> 00:06:38.200
+Pega o contexto para poder depois capturar a resposta.
+
+128
+00:06:38.280 --> 00:06:41.080
+A gente pode, inclusive, até pegar a resposta do Express assim.
+
+129
+00:06:42.880 --> 00:06:46.680
+E aí, eu vou transformar, então, essa resposta no 4.2.2,
+
+130
+00:06:46.800 --> 00:06:49.280
+que vai ter um processable entity.
+
+131
+00:06:49.680 --> 00:06:52.080
+E aí, eu tenho que tomar o cuidado aqui
+
+132
+00:06:52.200 --> 00:06:54.080
+em relação a esse camaradinha,
+
+133
+00:06:55.280 --> 00:06:57.680
+porque ele vai ter uma coleção de erros,
+
+134
+00:06:57.800 --> 00:07:01.680
+que pode ser uma string ou pode ter ainda ali o nome do campo
+
+135
+00:07:01.800 --> 00:07:04.080
+que vai ter uma coleção de erros dentro.
+
+136
+00:07:04.480 --> 00:07:07.480
+Então, eu estou utilizando o operador do load dashing,
+
+137
+00:07:07.760 --> 00:07:10.960
+que é a biblioteca bem famosa aí na comunidade JavaScript,
+
+138
+00:07:11.960 --> 00:07:12.960
+para poder pegar.
+
+139
+00:07:13.080 --> 00:07:14.960
+Eu estou pegando todos os erros.
+
+140
+00:07:16.560 --> 00:07:19.160
+Eu verifico se o erro é apenas uma string
+
+141
+00:07:19.960 --> 00:07:22.960
+ou se ele vai ser uma coleção.
+
+142
+00:07:23.360 --> 00:07:26.560
+Porque com o reduce, a gente vai reduzir as mensagens
+
+143
+00:07:26.680 --> 00:07:28.560
+apenas num array comum,
+
+144
+00:07:31.160 --> 00:07:33.960
+fazendo com que tenha lá a mensagem
+
+145
+00:07:34.440 --> 00:07:37.440
+com o array descrevendo todos os erros que a gente tem.
+
+146
+00:07:42.440 --> 00:07:44.840
+Aí, nesse caso, aqui também é a mesma história.
+
+147
+00:07:45.840 --> 00:07:48.840
+A gente vai colocar aqui a vírgula.
+
+148
+00:07:48.960 --> 00:07:50.840
+Não é um array que a gente passa.
+
+149
+00:07:50.960 --> 00:07:53.440
+São múltiplos parâmetros, ele sabe lidar.
+
+150
+00:07:53.560 --> 00:07:55.440
+Entity validation.
+
+151
+00:07:56.040 --> 00:07:57.440
+Coloquei erro, né?
+
+152
+00:07:58.440 --> 00:08:00.440
+Deixa eu mudo. Na verdade, não.
+
+153
+00:08:00.560 --> 00:08:02.440
+Coloquei certo.
+
+154
+00:08:04.840 --> 00:08:06.840
+Mas eu vou tirar esse erro de lá.
+
+155
+00:08:10.840 --> 00:08:13.840
+Aqui, vou tirar esse erro fora.
+
+156
+00:08:17.840 --> 00:08:19.840
+Apesar, pessoal, que eu estou
+
+157
+00:08:20.440 --> 00:08:22.840
+em um dilema shakesperiano aqui.
+
+158
+00:08:22.960 --> 00:08:24.840
+Acho que eu vou colocar erro,
+
+159
+00:08:25.840 --> 00:08:27.840
+que é bom ter o mesmo nome.
+
+160
+00:08:28.440 --> 00:08:31.840
+É o dilema que o Uncle Bob fala no livro do Clean Code.
+
+161
+00:08:32.720 --> 00:08:35.720
+Vou fazer a mudança aqui.
+
+162
+00:08:37.720 --> 00:08:39.720
+Traço o erro.
+
+163
+00:08:40.720 --> 00:08:42.720
+E aqui também.
+
+164
+00:08:43.720 --> 00:08:45.720
+Aqui já está o erro, né?
+
+165
+00:08:45.920 --> 00:08:47.720
+Eu consertei.
+
+166
+00:08:47.920 --> 00:08:50.720
+Aqui eu espero que esteja ok.
+
+167
+00:08:51.720 --> 00:08:54.720
+Aí, na hora de testar, vai ser a mesma história.
+
+168
+00:08:54.920 --> 00:08:56.720
+Deixa eu criar aqui o arquivo.
+
+169
+00:08:57.600 --> 00:08:59.600
+Que vai ser o
+
+170
+00:08:59.800 --> 00:09:08.600
+EntityValidationError.filter.spec.ts
+
+171
+00:09:09.600 --> 00:09:11.600
+Peraí, já tem isso aqui?
+
+172
+00:09:14.600 --> 00:09:16.600
+Deixa eu duplicar, que já estou com o nome.
+
+173
+00:09:16.800 --> 00:09:18.600
+Eu tinha colocado o nome de teste nele.
+
+174
+00:09:19.600 --> 00:09:21.600
+Não sei por que eu fiz isso.
+
+175
+00:09:22.600 --> 00:09:24.600
+Então, aqui está corretamente.
+
+176
+00:09:25.480 --> 00:09:27.480
+O erro sumiu.
+
+177
+00:09:28.480 --> 00:09:29.480
+Então, aqui agora, no momento,
+
+178
+00:09:29.680 --> 00:09:32.480
+tem que tomar cuidado, porque eu estou importando no lugar errado.
+
+179
+00:09:35.480 --> 00:09:36.480
+Beleza.
+
+180
+00:09:37.480 --> 00:09:40.480
+Aí, agora, aqui eu já tenho o teste.
+
+181
+00:09:43.480 --> 00:09:45.480
+Então, vai ser a mesma história,
+
+182
+00:09:45.680 --> 00:09:48.480
+porém, deixa eu mudar esse Aggregate aqui.
+
+183
+00:09:49.360 --> 00:09:51.360
+Aqui está ok.
+
+184
+00:09:56.360 --> 00:09:58.360
+Porém, peraí, aqui está errado ainda?
+
+185
+00:10:02.360 --> 00:10:04.360
+Aqui tem um erro.
+
+186
+00:10:05.360 --> 00:10:06.360
+Beleza.
+
+187
+00:10:08.360 --> 00:10:10.360
+Aqui eu estou importando a exceção.
+
+188
+00:10:10.560 --> 00:10:12.360
+Então, eu vou criar um teste aqui.
+
+189
+00:10:13.360 --> 00:10:15.360
+Eu vou criar um teste.
+
+190
+00:10:16.240 --> 00:10:18.240
+Aqui eu estou importando a exceção.
+
+191
+00:10:18.440 --> 00:10:19.240
+Então, eu vou criar um Controller,
+
+192
+00:10:19.440 --> 00:10:22.240
+que a gente lança um erro lá de dentro do método.
+
+193
+00:10:22.440 --> 00:10:26.240
+Cria o módulo da mesma forma, passando esse ExceptionFilter.
+
+194
+00:10:26.440 --> 00:10:28.240
+Então, se eu fizer uma chamada,
+
+195
+00:10:28.440 --> 00:10:31.240
+passando ali o HTTP Server da minha aplicação,
+
+196
+00:10:32.240 --> 00:10:34.240
+chamando um BarStub,
+
+197
+00:10:34.440 --> 00:10:37.240
+que é a rota que a gente colocou no Controller,
+
+198
+00:10:38.240 --> 00:10:39.240
+quero ver se é 4, 2, 2,
+
+199
+00:10:39.440 --> 00:10:42.240
+e se vai ter exatamente esse formato aqui.
+
+200
+00:10:43.120 --> 00:10:46.120
+Eu posso também até incluir um testezinho aqui,
+
+201
+00:10:47.120 --> 00:10:49.120
+colocando assim,
+
+202
+00:10:49.320 --> 00:10:51.120
+AnotherError.
+
+203
+00:10:53.120 --> 00:10:55.120
+Então, aqui eu vou ter
+
+204
+00:10:57.120 --> 00:10:58.120
+um AnotherError.
+
+205
+00:10:58.320 --> 00:11:01.120
+Então, aquele Reduce está consolidando tudo isso aqui.
+
+206
+00:11:01.320 --> 00:11:03.120
+Vamos ver se deu certo.
+
+207
+00:11:05.120 --> 00:11:06.120
+E aqui ele acabou dando um erro.
+
+208
+00:11:06.320 --> 00:11:09.120
+Vamos ver o porquê.
+
+209
+00:11:09.320 --> 00:11:10.120
+Vamos voltar.
+
+210
+00:11:13.120 --> 00:11:15.120
+Aqui para o teste.
+
+211
+00:11:18.120 --> 00:11:20.120
+Vamos ver como ficou isso.
+
+212
+00:11:28.120 --> 00:11:31.120
+Ele acabou descartando esse cara.
+
+213
+00:11:32.120 --> 00:11:34.120
+Eu tenho um fio de...
+
+214
+00:11:37.120 --> 00:11:39.120
+Esse fio de erro
+
+215
+00:11:40.000 --> 00:11:43.000
+na verdade é uma coleção.
+
+216
+00:11:51.000 --> 00:11:53.000
+Posso ter tanto um objeto,
+
+217
+00:11:53.200 --> 00:11:55.000
+quanto uma String.
+
+218
+00:11:56.000 --> 00:11:57.000
+E aqui,
+
+219
+00:11:58.000 --> 00:12:00.000
+quando for uma String,
+
+220
+00:12:01.000 --> 00:12:02.000
+ele vai
+
+221
+00:12:04.000 --> 00:12:06.000
+pegar esse próprio valor,
+
+222
+00:12:06.200 --> 00:12:08.000
+quando não, ele vai usar o Object Values.
+
+223
+00:12:08.880 --> 00:12:10.880
+Então, tem alguma bola
+
+224
+00:12:13.880 --> 00:12:14.880
+que eu comi aqui.
+
+225
+00:12:15.880 --> 00:12:16.880
+O problema, na verdade,
+
+226
+00:12:17.080 --> 00:12:19.880
+era porque estava faltando uma coisa
+
+227
+00:12:20.080 --> 00:12:21.880
+aqui dentro do Exception Filter,
+
+228
+00:12:22.080 --> 00:12:23.880
+que o erro não poderia ficar dessa forma,
+
+229
+00:12:24.080 --> 00:12:26.880
+porque quando aplica o Union
+
+230
+00:12:27.080 --> 00:12:27.880
+do LowDash,
+
+231
+00:12:28.080 --> 00:12:30.880
+ele vai ter que ter esses dois Arrays
+
+232
+00:12:31.080 --> 00:12:31.880
+aqui envolvendo.
+
+233
+00:12:32.080 --> 00:12:34.880
+Se ele ficar somente da forma que está,
+
+234
+00:12:35.080 --> 00:12:35.880
+ele vai descartar.
+
+235
+00:12:36.760 --> 00:12:38.760
+Ele vai remover os dois Arrays
+
+236
+00:12:38.960 --> 00:12:39.760
+e a gente vai
+
+237
+00:12:40.760 --> 00:12:41.760
+ter ali a sequência.
+
+238
+00:12:41.960 --> 00:12:43.760
+Para provar isso aqui,
+
+239
+00:12:43.960 --> 00:12:44.760
+o que eu fiz?
+
+240
+00:12:44.960 --> 00:12:45.760
+Então, tenho um Another Error,
+
+241
+00:12:45.960 --> 00:12:49.760
+incluir mais um Error 2 aqui.
+
+242
+00:12:49.960 --> 00:12:51.760
+Então, na hora que ele for
+
+243
+00:12:52.760 --> 00:12:53.760
+renderizar,
+
+244
+00:12:53.960 --> 00:12:55.760
+vai ser Another Error,
+
+245
+00:12:55.960 --> 00:12:57.760
+fio de 1 isRequired,
+
+246
+00:12:57.960 --> 00:12:58.760
+erro 2.
+
+247
+00:13:00.760 --> 00:13:01.760
+Pronto, então,
+
+248
+00:13:01.960 --> 00:13:03.760
+agora sim a gente consegue ter
+
+249
+00:13:04.640 --> 00:13:07.640
+aqui os nossos testes passando
+
+250
+00:13:07.840 --> 00:13:08.640
+e a gente fez o tratamento de erro.
+
+251
+00:13:08.840 --> 00:13:11.640
+Agora está fácil,
+
+252
+00:13:11.840 --> 00:13:12.640
+para você poder entender.
+
+253
+00:13:12.840 --> 00:13:14.640
+Você cria lá sua classe,
+
+254
+00:13:14.840 --> 00:13:15.640
+pega o contexto,
+
+255
+00:13:15.840 --> 00:13:16.640
+usa a resposta.
+
+256
+00:13:16.840 --> 00:13:17.640
+Não é somente a resposta,
+
+257
+00:13:17.840 --> 00:13:18.640
+claramente, que a gente tem.
+
+258
+00:13:18.840 --> 00:13:20.640
+Nós conseguimos acessar
+
+259
+00:13:21.640 --> 00:13:23.640
+os próximos processamentos aqui,
+
+260
+00:13:23.840 --> 00:13:25.640
+que é o sistema parecido
+
+261
+00:13:25.840 --> 00:13:26.640
+que a gente tem
+
+262
+00:13:27.640 --> 00:13:28.640
+lá com os interceptos,
+
+263
+00:13:28.840 --> 00:13:30.640
+mas eu consigo pegar a request,
+
+264
+00:13:30.840 --> 00:13:33.640
+acessar alguma informação dela também.
+
+265
+00:13:34.640 --> 00:13:35.640
+Mas,
+
+266
+00:13:36.640 --> 00:13:37.640
+quando eu estou trabalhando com HTTP,
+
+267
+00:13:37.840 --> 00:13:39.640
+a gente vai acabar querendo
+
+268
+00:13:39.840 --> 00:13:41.640
+transformar essa resposta,
+
+269
+00:13:41.840 --> 00:13:42.640
+mas o Accept on Filter,
+
+270
+00:13:42.840 --> 00:13:44.640
+ele vale para outros contextos.
+
+271
+00:13:45.640 --> 00:13:46.640
+Aí você,
+
+272
+00:13:46.840 --> 00:13:48.640
+numa situação mais complexa,
+
+273
+00:13:48.840 --> 00:13:50.640
+você pode pegar o contexto desse HTTP,
+
+274
+00:13:50.840 --> 00:13:51.640
+ver se é outra coisa,
+
+275
+00:13:51.840 --> 00:13:52.640
+aí você escolhe
+
+276
+00:13:52.840 --> 00:13:54.640
+como que você vai lidar com o erro.
+
+277
+00:13:55.640 --> 00:13:56.640
+Então, já estamos com isso registrado
+
+278
+00:13:56.840 --> 00:13:57.640
+aqui no main.
+
+279
+00:13:58.640 --> 00:13:59.640
+Inclusive,
+
+280
+00:14:00.640 --> 00:14:01.640
+vou até alinhar aqui
+
+281
+00:14:01.840 --> 00:14:02.640
+para poder ficar bonitinho.
+
+282
+00:14:03.520 --> 00:14:05.520
+Então, com esse tratamento pronto aqui,
+
+283
+00:14:05.720 --> 00:14:07.520
+eu acho que não falta mais nada.
+
+284
+00:14:07.720 --> 00:14:09.520
+A gente pode agora mandar a brasa.
+
+285
+00:14:14.520 --> 00:14:15.520
+Aqui no Search,
+
+286
+00:14:15.720 --> 00:14:16.520
+não tem validação.
+
+287
+00:14:16.720 --> 00:14:17.520
+Tem?
+
+288
+00:14:18.520 --> 00:14:20.520
+É, no Search a gente não tem validação,
+
+289
+00:14:20.720 --> 00:14:22.520
+mas depois a gente vai criar também
+
+290
+00:14:22.720 --> 00:14:24.520
+um tratamento de erro para validação,
+
+291
+00:14:24.720 --> 00:14:25.520
+que outras entidades vão ter
+
+292
+00:14:25.720 --> 00:14:27.520
+filtros lá mais específicos
+
+293
+00:14:27.720 --> 00:14:28.520
+que vão exigir validação.
+
+294
+00:14:28.720 --> 00:14:29.520
+Mas pronto.
+
+295
+00:14:29.720 --> 00:14:31.520
+Então, agora vamos mandar ver
+
+296
+00:14:31.720 --> 00:14:32.520
+no end-to-end.
+
+297
+00:14:32.640 --> 00:14:34.520
+E até a próxima.
+

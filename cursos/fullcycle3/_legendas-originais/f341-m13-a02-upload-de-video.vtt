@@ -1,0 +1,446 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.200
+Vamos lá pessoal, vamos criar o nosso UploadVideoUseCase, então eu vou vir aqui
+
+2
+00:00:05.200 --> 00:00:11.520
+em Vídeo, Application, UseCase e vou criar aqui, opa, eu até comecei a criar e não terminei,
+
+3
+00:00:11.520 --> 00:00:17.680
+UploadVideo.py, que vai ser o nosso UseCase. Então aqui nenhum mistério, né, vai ser
+
+4
+00:00:17.680 --> 00:00:24.640
+UploadVideo, Update não, UploadVideo, e a gente aqui consegue fazer o que? A gente tem, claro,
+
+5
+00:00:24.640 --> 00:00:29.960
+o Copilot aqui ajudando a gente, vamos ver se ele tá fazendo sentido, vai receber um repositório,
+
+6
+00:00:29.960 --> 00:00:34.840
+perfeito, vamos lá, vamos aceitar isso aqui, realmente eu vou receber o VideoRepository que
+
+7
+00:00:34.840 --> 00:00:39.800
+a gente já tinha, inclusive, implementado, olha só, VideoRepository, tá bom, aqui a nossa interface,
+
+8
+00:00:39.800 --> 00:00:46.560
+beleza, show de bola, e aqui a gente tem o Execute, que não é um vídeo que ele vai receber, ele vai
+
+9
+00:00:46.560 --> 00:00:51.640
+receber um Input, e a gente vai chamar esse Input de Input e vai fazer aquele esquema de criar o
+
+10
+00:00:51.640 --> 00:00:58.600
+Input dentro da própria classe, então vou declarar aqui um DataClass, Class, Input, e o que que eu
+
+11
+00:00:58.600 --> 00:01:03.160
+preciso nesse Input? O que que eu preciso para fazer o Upload de um vídeo? Lembrando que eu tô
+
+12
+00:01:03.160 --> 00:01:09.640
+assumindo que o meu vídeo já existe registrado na plataforma e eu quero associar algum valor a
+
+13
+00:01:09.640 --> 00:01:14.760
+ele, então a primeira coisa que eu preciso é identificar a minha entidade, então vou ter aqui
+
+14
+00:01:14.760 --> 00:01:20.160
+algo como o VideoID, que vai ser um UUID, então identificando a minha entidade principal, tá bom,
+
+15
+00:01:20.160 --> 00:01:26.040
+um agregado, e eu preciso receber os valores que representam um arquivo, e quando a gente trabalha
+
+16
+00:01:26.040 --> 00:01:30.200
+com conteúdo de arquivo, ou melhor, quando a gente trabalha com arquivos em geral, a gente precisa
+
+17
+00:01:30.200 --> 00:01:35.320
+saber de pelo menos três coisas, que são o nome daquele arquivo, e geralmente o nome pode incluir
+
+18
+00:01:35.320 --> 00:01:41.480
+o caminho também completo, né, então seria barra usuário, barra gabriel, barra meu vídeo.mp4, isso
+
+19
+00:01:41.480 --> 00:01:46.320
+seria o meu nome completo, digamos assim, ou nome qualificado, e o conteúdo, claro, a gente também
+
+20
+00:01:46.320 --> 00:01:50.960
+tem que saber os bytes daquele arquivo, literalmente com o conteúdo binário a gente precisa receber
+
+21
+00:01:51.120 --> 00:01:56.880
+e além disso, o tipo daquele conteúdo, então a gente também pede que o usuário, ou seja, o cliente
+
+22
+00:01:56.880 --> 00:02:02.280
+do nosso use case, o interactor, ele passe para a gente que aquilo é um arquivo de vídeo mp4, por
+
+23
+00:02:02.280 --> 00:02:07.560
+exemplo, então a gente vai adicionar esses três atributos aqui, o filename, que vai ser o nome do
+
+24
+00:02:07.560 --> 00:02:14.080
+nosso arquivo, o conteúdo, que vai ser bytes, e o que a gente chama de content type, tá bom, que vai ser
+
+25
+00:02:14.080 --> 00:02:20.080
+só uma string, e aqui, por exemplo, poderia ser algo como vídeo barra mp4, ou, não sei, vídeo
+
+26
+00:02:20.080 --> 00:02:26.000
+barra mp4, aqui ó, avi, outro formato de vídeo, ou algo assim, tem que ver lá na tabela de content types, quais
+
+27
+00:02:26.000 --> 00:02:32.360
+são as opções, mas a gente vai trabalhar especificamente com vídeo barra mp4. Então vamos aqui rapidinho
+
+28
+00:02:32.360 --> 00:02:39.280
+corrigir esses nossos importes, né, a gente precisa importar o dataclass, importar o uuid, e aqui ele já
+
+29
+00:02:39.280 --> 00:02:43.000
+tá chamando self.repositório.safe, eu vou tirar isso aqui porque nem vai ser isso que vai
+
+30
+00:02:43.000 --> 00:02:48.800
+acontecer, tá bom, então a gente já viu aqui que a gente tem o nosso repositório, por quê? Porque a gente
+
+31
+00:02:48.800 --> 00:02:55.120
+tem alguns passos, né, vamos escrever eles aqui, primeiro é encontrar nossa entidade, que a gente vai
+
+32
+00:02:55.120 --> 00:03:00.560
+fazer isso pelo id, tá bom, depois de encontrar a nossa entidade, a gente tinha falado que a gente ia fazer o
+
+33
+00:03:00.560 --> 00:03:09.160
+upload do nosso arquivo, nosso arquivo, tá bom, para um storage, por exemplo, algo assim, e depois fazer
+
+34
+00:03:09.160 --> 00:03:15.600
+upload, upload, não upload, vamos corrigir aqui, upload, depois disso, a gente vai efetivamente
+
+35
+00:03:15.920 --> 00:03:23.240
+alterar o nosso agregado, como a gente vai adicionar ao nosso agregado um arquivo de mídia, então a gente
+
+36
+00:03:23.240 --> 00:03:29.800
+vai fazer algo como vídeo.update vídeo mídia, ou só update vídeo, passando aqui uma instância de
+
+37
+00:03:29.800 --> 00:03:37.840
+audio, vídeo, mídia, que é aquele Value Object que a gente tinha criado aqui, quer ver, vamos pegar aqui em
+
+38
+00:03:37.840 --> 00:03:46.800
+Value Objects, pera aí, não conseguiu encontrar Value Objects, agora sim, estava no lugar certo, é
+
+39
+00:03:46.800 --> 00:03:52.640
+audio, vídeo, mídia, tá bom, então a gente vai querer passar isso aqui, adicionar isso a nossa entidade, nosso
+
+40
+00:03:52.640 --> 00:03:57.640
+agregado principal, então é o que a gente vai fazer com esse método update vídeo, tá bom, na nossa
+
+41
+00:03:57.640 --> 00:04:06.760
+entidade, e por fim a gente vai persistir essa entidade com os valores relacionados, né, associados, os seus
+
+42
+00:04:06.760 --> 00:04:12.680
+Value Objects, que no caso vai ser só um vídeo, então vamos fazer passo a passo aqui, isso aqui, beleza, e depois
+
+43
+00:04:12.680 --> 00:04:18.040
+a gente vai escrever o teste Precise Case, porque ele na verdade, você vai perceber que ele é bem simples, então a
+
+44
+00:04:18.040 --> 00:04:26.600
+primeira coisa que a gente vai fazer, é encontrar a nossa entidade, então é o clássico vídeo igual a self.videorepository.getById
+
+45
+00:04:26.600 --> 00:04:34.520
+passando o id de um vídeo, e aí, se eu não encontrar, if video is none, eu vou fazer o quê? Eu vou dar um raise, e não
+
+46
+00:04:34.520 --> 00:04:41.720
+vale o erro, tá bom, eu quero dar um video not found, e eu posso colocar aqui alguma coisa como video id, ou só, botar
+
+47
+00:04:41.720 --> 00:04:47.400
+só o id dele, input.videoid, tá bom, só pra facilitar, mas novo, é claro que você pode colocar uma mensagem mais
+
+48
+00:04:47.400 --> 00:04:56.280
+bonitinha, por exemplo, vídeo com id não encontrado, algo assim, não encontrado, não vou digitar nem tudo não, porque
+
+49
+00:04:56.280 --> 00:05:02.400
+eu vou deixar só o id mesmo por enquanto, então, beleza, passamos aqui, e esse video not found não existe ainda, né,
+
+50
+00:05:02.400 --> 00:05:10.800
+por quê? Porque a gente não criou em exceptions, então a gente vai vir nas nossas exceptions, e criar um video not found, e você vai
+
+51
+00:05:10.800 --> 00:05:16.800
+percebendo que por mais que o nosso use case esteja fazendo algumas coisas um pouco diferentes, como especialmente essa parte
+
+52
+00:05:16.800 --> 00:05:23.360
+que a gente vai interagir com um storage, tá bom, você vai perceber que eles têm sempre esse padrão, porque essa é a parte
+
+53
+00:05:23.360 --> 00:05:29.440
+interessante de utilizar uma abordagem mais clean, do clean architecture, a gente vai ter um use case que vai ter que interagir
+
+54
+00:05:29.440 --> 00:05:35.440
+com o repositório, vai ter que interagir ali com o domínio, vai persistir as mudanças, e aí talvez tenha algo externo, como, por exemplo,
+
+55
+00:05:35.440 --> 00:05:43.440
+enviar um evento, se a gente fosse enviar um evento a partir da camada de aplicação, ou nesse caso, interagir com uma storage, né, um componente
+
+56
+00:05:43.440 --> 00:05:53.440
+para armazenamento de longa duração, ou coisa do tipo. Enfim, então agora a gente tem o nosso video not found, eu vou importá-lo, importei, beleza,
+
+57
+00:05:53.440 --> 00:06:03.440
+e vamos fazer efetivamente o upload desse nosso arquivo para um storage, e aí pra isso a gente tem que entender como que essa storage vai ser, tá bom,
+
+58
+00:06:03.440 --> 00:06:15.440
+então eu tava imaginando em algo como storage.store, e aí eu vou passar pra ele o input filename, eu vou passar o conteúdo, e eu vou passar o content type,
+
+59
+00:06:15.440 --> 00:06:25.440
+beleza, então eu passo esses três valores pra minha storage, e aí a gente já já vai definir essa interface aqui, tá bom, e vai colocar valores nela certinho,
+
+60
+00:06:25.440 --> 00:06:34.440
+então finge que por enquanto essa storage, aqui ó, vamos lá, self.storage, ou vamos chamar de storage.service, beleza, vai ser um storage.service,
+
+61
+00:06:34.440 --> 00:06:46.440
+e ele vai ser passado, mais uma vez, vai ser injetado essa dependência aqui no nosso construtor, então eu vou ter storage.service, vai ser um abstract storage.service,
+
+62
+00:06:46.440 --> 00:06:57.440
+por exemplo, storage.service, consegui digitar aqui tudo, beleza, e já já a gente vai definir esse cara, tá bom, vamos só ajeitar aqui a alimentação,
+
+63
+00:06:58.440 --> 00:07:10.440
+então eu tenho aqui o meu storage.service, então eu vou fazer self.storage.service.store, passando esses valores, e eu vou quebrar só pra que a gente consiga visualizar a tela toda,
+
+64
+00:07:11.440 --> 00:07:20.440
+com isso a gente completou esse passo de upload do nosso arquivo, né, e agora falta a gente fazer o video.updateVideo passando um audio-video-media,
+
+65
+00:07:20.440 --> 00:07:30.440
+então vamos primeiro criar essa instância de audio-video-media, audio-video-media, vai ser igual a audio-video-media, e vamos ver se no VS Code vai ser esperto pra importar,
+
+66
+00:07:30.440 --> 00:07:39.440
+e agora é importante que você, ó, importa aqui do core, tá bom, não do Django Project, porque o do Django Project é o nosso modelo, o nosso data model, tá bom,
+
+67
+00:07:39.440 --> 00:07:48.440
+a gente quer a nossa entidade, ou na verdade o nosso value object, o audio-video-media, e aí ele tem alguns atributos, vamos ver se ele é completo aqui pra mim,
+
+68
+00:07:48.440 --> 00:07:57.440
+enfim, não completou, mas eu sei que é o name, e vai ser o que, input.filename, vai ter a raw location, que por enquanto eu vou deixar como input.filename,
+
+69
+00:07:57.440 --> 00:08:09.440
+mas a gente já vai alterar isso aqui, beleza, e eu vou colocar também a nossa encoded location, que por enquanto é uma string vazia, e o status, qual vai ser o status?
+
+70
+00:08:09.440 --> 00:08:18.440
+Quando eu crio uma nova mídia, ela vai estar sempre no status pending, então eu vou deixá-la aqui como pending, que é tipo assim, aguardando o processamento,
+
+71
+00:08:19.440 --> 00:08:30.440
+então vamos importar esse mídia de status, beleza, então com isso a gente criou o nosso value object, e a gente pode efetivamente chamar video.updateVideo,
+
+72
+00:08:30.440 --> 00:08:40.440
+tem aqui ó, updateVideoMedia, e eu tenho quase certeza que ele recebe o audio-video-media, perfeito, recebe o audio-video-media, então vamos passar aqui pra ele o nosso audio-video-media,
+
+73
+00:08:41.440 --> 00:08:51.440
+e por fim eu persisto a minha entidade, e como que eu faço isso? self.video-repository.update, e aí eu passo o vídeo.
+
+74
+00:08:51.440 --> 00:08:59.440
+Vamos só confirmar que esse método tá aqui, perfeito, ó, recebe a entidade vídeo, maravilha, e aqui, eu acho que eu comentei numa aula lá, um tempo atrás,
+
+75
+00:08:59.440 --> 00:09:07.440
+que eu teria criado, é que agora a gente já seguiu essa interface, mas eu teria feito create e update, talvez, porque o save é meio ambíguo, né,
+
+76
+00:09:07.440 --> 00:09:15.440
+você tá salvando, mas a gente tá usando salvar para criar, então, enfim, um detalhe que eu percebi depois, que atrapalha um pouco as vezes, mas vamos seguir aqui,
+
+77
+00:09:15.440 --> 00:09:24.440
+e por fim, eu fiz o meu update, e aqui faltou um detalhe sobre o filename, tá bom, que na verdade, esse filename vai ser literalmente só o nome do meu arquivo,
+
+78
+00:09:24.440 --> 00:09:34.440
+não vai ser o nome completo, como eu tinha comentado antes, então, aqui, por exemplo, eu vou receber algo como, vídeo, ou meu vídeo.mp4, beleza,
+
+79
+00:09:34.440 --> 00:09:42.440
+e eu quero definir um lugar onde eu vou salvar esses meus vídeos, e eu gostaria de garantir que esse meu vídeo, quando for salvo no storage,
+
+80
+00:09:42.440 --> 00:09:49.440
+seja ele qual for, seja do Google, seja num storage local aqui, eu queria garantir que ele seguisse, ou melhor, que ele não colidisse com outros,
+
+81
+00:09:49.440 --> 00:09:59.440
+ou seja, eu quero que o meu vídeo tenha um arquivo dele com um certo nome, por exemplo, lá, algo, como eu falei, meu vídeo.mp4,
+
+82
+00:09:59.440 --> 00:10:06.440
+só que eu não quero só passar esse caminho para o meu storage, senão ele vai salvar isso na raiz dele, então ele vai salvar algo assim,
+
+83
+00:10:06.440 --> 00:10:14.440
+a barra, meu vídeo.mp4, e se por algum motivo, outra vez que eu executar um use case por uma entidade diferente, ele iria, com o mesmo nome,
+
+84
+00:10:14.440 --> 00:10:22.440
+o arquivo de vídeo com o mesmo nome, ele iria sobrescrever o que eu tinha salvo lá, então, para isso, eu quero gerar um path, ou melhor, um caminho,
+
+85
+00:10:22.440 --> 00:10:30.440
+que seja único para a minha entidade, pelo menos. Então, para isso, tem um jeito muito fácil de a gente fazer, que é utilizando o próprio vídeo ID,
+
+86
+00:10:30.440 --> 00:10:40.440
+como um prefixo, e para organizar, digamos assim, o nosso storage, a gente também vai prefixar esse ID com uma pasta, por exemplo, chamada vídeos.
+
+87
+00:10:40.440 --> 00:10:48.440
+Então, a gente vai sempre salvar o nosso arquivo em algo como, barra vídeos, barra aí um ID qualquer, barra o vídeo.mp4.
+
+88
+00:10:48.440 --> 00:10:57.440
+Então, esse vai ser o nome do meu arquivo, e esse aqui vai ser o caminho completo dele no storage. Então, não importa de onde o arquivo está vindo,
+
+89
+00:10:57.440 --> 00:11:06.440
+ele vai chegar de alguma maneira, o conteúdo dele, mas o nome que foi passado vai servir como sufixo, e vai ser prefixado com esse caminho aqui.
+
+90
+00:11:06.440 --> 00:11:13.440
+De novo, isso aqui é uma decisão sua, você pode escolher a melhor maneira de salvar isso, como você quiser, o importante é que você tenha uma maneira
+
+91
+00:11:13.440 --> 00:11:21.440
+que garanta isso, que ele não vai sobrescrever um arquivo que já existe. E para facilitar, para eu não ter que ficar verificando isso dentro do meu store,
+
+92
+00:11:21.440 --> 00:11:30.440
+para o meu store só ficar preocupado em receber um caminho completo aqui, eu vou salvar o arquivo nesse caminho completo, a gente vai gerar esse prefixo aqui
+
+93
+00:11:30.440 --> 00:11:40.440
+no nosso use case. Então, para fazer isso, eu vou criar uma variável chamada filePath, e aqui eu poderia fazer algo como interpolar f, barra vídeos,
+
+94
+00:11:40.440 --> 00:11:50.440
+barra input, ele até já sacou aqui o que eu quero fazer, ponto filename, mas isso aqui não é muito legal, porque eu estou hardcoding aqui o nosso barra,
+
+95
+00:11:50.440 --> 00:11:57.440
+mas aí se o cara tiver utilizando o Windows, por exemplo, seria algo assim, contra barra, se não me engano, muito tempo que eu não uso o Windows,
+
+96
+00:11:57.440 --> 00:12:06.440
+então, para facilitar, para não ter que ficar me preocupando com barra ou contra barra, eu vou criar esse filePath utilizando o path do Python,
+
+97
+00:12:06.440 --> 00:12:16.440
+e aí você vai ver que se eu tentar importar, ele já faz parte da biblioteca padrão, então, from pathlib import path, e o legal desse path é que você pode utilizar
+
+98
+00:12:16.440 --> 00:12:24.440
+barra normalmente, e ele cuida de fazer a concatenação correta daquilo, de acordo com o servidor ou o sistema operacional onde ele está rodando.
+
+99
+00:12:24.440 --> 00:12:33.440
+Como assim? Eu vou passar aqui para ele, olha, o path é vídeos, tá bom, path inicial, e barra aqui mesmo fora, tá bom, não dentro da minha string,
+
+100
+00:12:33.440 --> 00:12:43.440
+e aí é que eu passo a minha string do meu vídeo.id, e eu boto barra de novo, e por fim eu coloco input.filename, tá bom,
+
+101
+00:12:43.440 --> 00:12:50.440
+lembrando que isso aqui vai ser uma string, eu converto meu uuid para uma string, e com isso a gente consegue, eu vou até trocar isso aqui,
+
+102
+00:12:50.440 --> 00:13:04.440
+para dizer como vai ficar, algo assim, vamos colocar 1, 2, 3, 1, 2, 3, barra, vídeo.mp4, beleza, então, com isso a gente tem o nosso filePath,
+
+103
+00:13:04.440 --> 00:13:14.440
+e aqui ao invés de passar o filename para o meu store, na verdade eu vou passar aqui o filePath para ele, beleza, então, lembrando o meu filePath aqui é o caminho
+
+104
+00:13:14.440 --> 00:13:22.440
+completo até o meu arquivo, incluindo o nome dele, e ele está dando aqui, ah, porque eu falto a vírgula, e agora eu preciso atualizar também o meu audio-vídeo-mídia,
+
+105
+00:13:22.440 --> 00:13:30.440
+porque percebe que eu tenho o nome dele, tá bom, input.filename, e a gente está sendo guiado aqui por como a gente definiu aquele nosso velho object,
+
+106
+00:13:30.440 --> 00:13:41.440
+e a gente quer a raw location, ou seja, onde ele vai estar salvo de maneira crua, ou seja, o arquivo.mp4, e aqui vai ser justamente o nosso filePath, beleza,
+
+107
+00:13:41.440 --> 00:13:50.440
+então, com isso, e na verdade aqui eu vou converter para string só porque o path é um objeto em si, tá bom, ele é um objeto próprio, e aqui eu quero só
+
+108
+00:13:50.440 --> 00:13:57.440
+convertê-lo para uma string, e aí aqui, ao converter para string, ele faz toda a parte de interpolação necessária, feita de acordo com o sistema operacional,
+
+109
+00:13:57.440 --> 00:14:06.440
+no fim das contas, tendo algo assim, tá bom, e por fim, o encontro de loquejo realmente continua como está, e com isso a gente terminou aqui o nosso use case,
+
+110
+00:14:06.440 --> 00:14:13.440
+mas a gente, para ver que ele realmente está funcionando, a gente, é claro, precisa escrever testes para ele, e a gente vai fazer isso na próxima aula,
+
+111
+00:14:13.440 --> 00:14:19.440
+juntamente com definir aqui a nossa interface de storage. Vejo vocês lá.
+

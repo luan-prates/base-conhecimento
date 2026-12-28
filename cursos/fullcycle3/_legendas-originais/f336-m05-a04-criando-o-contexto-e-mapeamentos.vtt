@@ -1,0 +1,1290 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.500
+Opa! Fala pessoal, tudo bom? Seja muito bem-vindo, muito bem-vinda a mais uma aula.
+
+2
+00:00:04.500 --> 00:00:09.500
+E, bom, nessa aula a gente vai continuar, dar prosseguimento a nossa implementação.
+
+3
+00:00:09.500 --> 00:00:13.500
+Na última aula a gente fez os testes do nosso repositório de categorias.
+
+4
+00:00:13.500 --> 00:00:15.500
+A gente fez o teste do Insert.
+
+5
+00:00:15.500 --> 00:00:20.000
+E a gente já vislumbrou alguns componentes que a gente precisa criar, precisa implementar.
+
+6
+00:00:20.000 --> 00:00:24.500
+Por exemplo, o nosso Codeflux-catálogo-db-context ali, como este framework.
+
+7
+00:00:24.500 --> 00:00:26.000
+Também o nosso repositório.
+
+8
+00:00:26.000 --> 00:00:30.500
+Mas nesta aula a gente vai focar aqui no db-context, nas configurações, os mapeamentos.
+
+9
+00:00:30.500 --> 00:00:34.000
+Pra criar a base pra na próxima aula a gente partir pro repositório de fato.
+
+10
+00:00:34.000 --> 00:00:35.000
+Beleza?
+
+11
+00:00:35.000 --> 00:00:37.000
+Bom, espero que você goste e vamos lá.
+
+12
+00:00:37.000 --> 00:00:41.000
+Primeiramente eu vou criar aqui um projeto, um new project.
+
+13
+00:00:41.000 --> 00:00:43.500
+Esse carinha vai ser um CloudDriver mesmo.
+
+14
+00:00:44.500 --> 00:00:45.500
+Ok.
+
+15
+00:00:45.500 --> 00:00:47.500
+Vamos seguir a nomenclatura que a gente já vem seguindo.
+
+16
+00:00:47.500 --> 00:00:48.500
+Fcdefullcycle.
+
+17
+00:00:48.500 --> 00:00:50.000
+Codeflix.
+
+18
+00:00:50.500 --> 00:00:54.500
+Que é o nosso Fcdefullcycle, que é a empresa.
+
+19
+00:00:54.500 --> 00:00:56.000
+Codeflix, que é o produto.
+
+20
+00:00:56.000 --> 00:01:01.000
+Então a gente entra aqui no domínio, o BoundedContext que a gente está atuando, que é o catálogo.
+
+21
+00:01:01.000 --> 00:01:03.500
+E a camada, que vai ser infra.
+
+22
+00:01:03.500 --> 00:01:07.000
+Eu costumo colocar beira pra indicar que é sobre a persistência.
+
+23
+00:01:07.000 --> 00:01:10.500
+Pelo menos esse projeto vai ser focado na persistência, nos repositórios.
+
+24
+00:01:10.500 --> 00:01:14.000
+E .ef pra indicar que ele é implementado com EntityFramework.
+
+25
+00:01:14.000 --> 00:01:18.000
+Algumas pessoas criam somente a camada de infra ali, somente o projeto infra.
+
+26
+00:01:18.000 --> 00:01:25.000
+E coloca ali a persistência, questões da mensagem de via, questões de serviços externos.
+
+27
+00:01:25.000 --> 00:01:26.500
+E não tem nada de errado com isso também.
+
+28
+00:01:26.500 --> 00:01:29.000
+São apenas dois pontos de vista, são apenas duas maneiras de fazer.
+
+29
+00:01:29.000 --> 00:01:32.000
+Mas todas, no fim, vão dar certo.
+
+30
+00:01:32.000 --> 00:01:35.000
+Eu gosto assim pra deixar fragmentado porque é até mais fácil substituir.
+
+31
+00:01:35.000 --> 00:01:39.000
+Em caso eu precise colocar uma outra implementação, eu poderia depois...
+
+32
+00:01:39.000 --> 00:01:40.500
+Ah, vamos fazer com o Mongo.
+
+33
+00:01:40.500 --> 00:01:43.000
+Eu criaria um novo projeto dele a Mongo.
+
+34
+00:01:43.000 --> 00:01:45.000
+Enfim, mas são maneiras de fazer.
+
+35
+00:01:46.000 --> 00:01:50.000
+E bom, a pastinha vai ser dentro da src, juntamente com o nosso ApplicationDomain.
+
+36
+00:01:50.000 --> 00:01:52.000
+Selecionamos.
+
+37
+00:01:52.000 --> 00:01:54.000
+Vamos de novo aqui.
+
+38
+00:01:54.000 --> 00:01:57.000
+Ah, que bom que ele deixa salvo, né?
+
+39
+00:01:57.000 --> 00:01:59.000
+Ok, já está no src também.
+
+40
+00:01:59.000 --> 00:02:01.000
+Vamos lá.
+
+41
+00:02:01.000 --> 00:02:03.000
+A gente vai seguir com .net.js.
+
+42
+00:02:05.000 --> 00:02:06.000
+E beleza, ele criou.
+
+43
+00:02:06.000 --> 00:02:09.000
+Criou uma classe aqui que a gente vai excluir.
+
+44
+00:02:09.000 --> 00:02:12.000
+Vamos aqui pegar também e já criar as nossas pastinhas.
+
+45
+00:02:12.000 --> 00:02:15.000
+Na verdade, primeiramente, vamos pensar nas dependências.
+
+46
+00:02:15.000 --> 00:02:19.000
+Uma dependência que a gente tem certeza que esse carinha vai ter, vai ser o Int Framework.
+
+47
+00:02:19.000 --> 00:02:21.000
+Então já vou trazer o Int Framework pra cá.
+
+48
+00:02:21.000 --> 00:02:23.000
+Int Framework Core.
+
+49
+00:02:25.000 --> 00:02:29.000
+A gente pode instalar a última versão, conforme a gente está com o .net na última versão.
+
+50
+00:02:29.000 --> 00:02:32.000
+Então o .net, na verdade é o Int Framework 6.0.3.
+
+51
+00:02:32.000 --> 00:02:33.000
+Vamos instalar.
+
+52
+00:02:35.000 --> 00:02:37.000
+Ok, aceito.
+
+53
+00:02:37.000 --> 00:02:38.000
+Belezinha.
+
+54
+00:02:38.000 --> 00:02:41.000
+Bom, dependência aí, quem sabe que vai ter também?
+
+55
+00:02:41.000 --> 00:02:43.000
+Dependências aos projetos, né?
+
+56
+00:02:43.000 --> 00:02:48.000
+Aos projetos ali do centro da nossa aplicação, que são o Domain e o Application, né?
+
+57
+00:02:48.000 --> 00:02:51.000
+O Domain porque fica aí os nossos contratos repositórios, etc.
+
+58
+00:02:51.000 --> 00:02:55.000
+E a Application pra eventuais contratos que são referentes à Application, né?
+
+59
+00:02:55.000 --> 00:02:56.000
+Por exemplo, o Unit of Work.
+
+60
+00:02:56.000 --> 00:02:59.000
+Aí tem algumas linhas também, algumas maneiras de fazer, né?
+
+61
+00:02:59.000 --> 00:03:04.000
+Algumas pessoas veem o Unit of Work como sendo um cara que deveria estar dentro da Domain.
+
+62
+00:03:04.000 --> 00:03:09.000
+Mas se a gente for pensar no objetivo que o Unit of Work existe, né?
+
+63
+00:03:09.000 --> 00:03:12.000
+O Unit of Work existe pra lidar com um objetivo bem específico, né?
+
+64
+00:03:12.000 --> 00:03:17.000
+Que é a questão de ir no banco somente uma vez e fazer um contrato internacional, né?
+
+65
+00:03:17.000 --> 00:03:21.000
+Fazer um contrato internacional ali entre aqueles itens que eu estou trabalhando com o Unit of Work
+
+66
+00:03:21.000 --> 00:03:26.000
+e a hora que eu der o commit ali do Unit of Work, de fato, aí que eu vou no banco lá salvar
+
+67
+00:03:26.000 --> 00:03:28.000
+e aí que eu vou levar tudo pro banco.
+
+68
+00:03:28.000 --> 00:03:30.000
+Eu não fico indo no banco a todo momento.
+
+69
+00:03:30.000 --> 00:03:35.000
+Então, se a gente for pensar bem, o Unit of Work é um cara que é bem em questão de infra, né?
+
+70
+00:03:35.000 --> 00:03:39.000
+Aonde a Application faz um contrato porque é ela que vai utilizar.
+
+71
+00:03:39.000 --> 00:03:42.000
+Então, por isso que eu coloco no Application, né?
+
+72
+00:03:42.000 --> 00:03:45.000
+Mas são maneiras de fazer também, conforme eu já falei, né?
+
+73
+00:03:45.000 --> 00:03:49.000
+Algumas pessoas colocam no Domain e está tudo bem, ok?
+
+74
+00:03:49.000 --> 00:03:52.000
+Eu não gosto muito daquele Domain cheio de interfaces,
+
+75
+00:03:52.000 --> 00:03:56.000
+inclusive várias interfaces que não são necessariamente de Domain.
+
+76
+00:03:56.000 --> 00:04:00.000
+Eu prefiro deixar o Domain somente com as interfaces que são realmente referentes ao Domain
+
+77
+00:04:00.000 --> 00:04:05.000
+e os demais, as questões técnicas, o contrato de questões técnicas, eu deixo na Application.
+
+78
+00:04:05.000 --> 00:04:06.000
+Beleza?
+
+79
+00:04:06.000 --> 00:04:07.000
+Bom, vamos lá então.
+
+80
+00:04:09.000 --> 00:04:12.000
+Ok, então a gente já implementou o nome.
+
+81
+00:04:12.000 --> 00:04:15.000
+Na verdade, a gente já adicionou aqui os dois projetos.
+
+82
+00:04:15.000 --> 00:04:19.000
+Adicionamos aí também o Unit of Framework e estamos prontos aí para partir para o código.
+
+83
+00:04:19.000 --> 00:04:20.000
+Vamos lá.
+
+84
+00:04:20.000 --> 00:04:23.000
+Vamos adicionar aqui então o Configurations,
+
+85
+00:04:23.000 --> 00:04:26.000
+que vai ser onde a gente vai colocar as nossas configurações de bancamento.
+
+86
+00:04:26.000 --> 00:04:28.000
+Configurations.
+
+87
+00:04:28.000 --> 00:04:33.000
+E também vamos criar um carinha chamado Repositories, né?
+
+88
+00:04:33.000 --> 00:04:35.000
+Repositories.
+
+89
+00:04:35.000 --> 00:04:38.000
+Que vai ser onde vai estar o nosso repositório, de fato.
+
+90
+00:04:38.000 --> 00:04:39.000
+E aí a gente vai criar...
+
+91
+00:04:39.000 --> 00:04:42.000
+Bom, o DBContext a gente pode criar aqui na raiz.
+
+92
+00:04:42.000 --> 00:04:43.000
+Então vamos lá.
+
+93
+00:04:43.000 --> 00:04:45.000
+Vamos começar pelo nosso Configurations aqui.
+
+94
+00:04:45.000 --> 00:04:49.000
+Vamos adicionar um carinha que vai ser o nosso Category Configuration, né?
+
+95
+00:04:49.000 --> 00:04:50.000
+O mapeamento ali do Category.
+
+96
+00:04:50.000 --> 00:04:55.000
+Então, Category Configuration.
+
+97
+00:04:55.000 --> 00:04:57.000
+Category Configuration.
+
+98
+00:04:57.000 --> 00:04:59.000
+OK.
+
+99
+00:04:59.000 --> 00:05:01.000
+Novamente aqui a gente coloca Public,
+
+100
+00:05:01.000 --> 00:05:04.000
+porque esse carinha vai ser public e tira esses carinhas daqui.
+
+101
+00:05:04.000 --> 00:05:06.000
+Belezinha.
+
+102
+00:05:06.000 --> 00:05:08.000
+Então, bom.
+
+103
+00:05:08.000 --> 00:05:09.000
+Se a gente for pensar,
+
+104
+00:05:09.000 --> 00:05:11.000
+o nosso Category Configuration,
+
+105
+00:05:11.000 --> 00:05:13.000
+ele...
+
+106
+00:05:13.000 --> 00:05:15.000
+Na verdade, ele não precisa ser public não, né?
+
+107
+00:05:15.000 --> 00:05:18.000
+Ele pode ser interno.
+
+108
+00:05:18.000 --> 00:05:20.000
+Ficar interno somente nesse Assembly aqui,
+
+109
+00:05:20.000 --> 00:05:23.000
+porque ninguém por fora vai precisar saber das configurações dele, né?
+
+110
+00:05:23.000 --> 00:05:26.000
+Ele vai implementar o nosso...
+
+111
+00:05:26.000 --> 00:05:28.000
+E...
+
+112
+00:05:28.000 --> 00:05:31.000
+Entity...
+
+113
+00:05:31.000 --> 00:05:34.000
+Configuration...
+
+114
+00:05:34.000 --> 00:05:37.000
+E Entity Configuration...
+
+115
+00:05:37.000 --> 00:05:40.000
+Na verdade, Entity Type Configuration.
+
+116
+00:05:40.000 --> 00:05:43.000
+E Entity Type Configuration.
+
+117
+00:05:43.000 --> 00:05:45.000
+E esse carinha recebe o nosso Category aqui.
+
+118
+00:05:45.000 --> 00:05:46.000
+Category.
+
+119
+00:05:46.000 --> 00:05:47.000
+OK.
+
+120
+00:05:47.000 --> 00:05:49.000
+Vamos trazer aí o Category.
+
+121
+00:05:49.000 --> 00:05:50.000
+Vai vir lá do Domain.
+
+122
+00:05:50.000 --> 00:05:53.000
+E vamos também trazer o Using aí do Entity Framework.
+
+123
+00:05:53.000 --> 00:05:54.000
+Belezinha.
+
+124
+00:05:54.000 --> 00:05:57.000
+Então, ele está dando erro aí, porque ele pede para implementar.
+
+125
+00:05:57.000 --> 00:05:58.000
+Vamos implementar a interface.
+
+126
+00:05:58.000 --> 00:05:59.000
+OK.
+
+127
+00:05:59.000 --> 00:06:00.000
+Ele tem um Configure aqui,
+
+128
+00:06:00.000 --> 00:06:03.000
+onde ele recebe um Entity Type Builder, né?
+
+129
+00:06:03.000 --> 00:06:04.000
+Do Category.
+
+130
+00:06:04.000 --> 00:06:07.000
+E a gente recebe um Builder aqui para trabalhar.
+
+131
+00:06:07.000 --> 00:06:09.000
+Então, vamos lá.
+
+132
+00:06:09.000 --> 00:06:10.000
+Com esse Builder,
+
+133
+00:06:10.000 --> 00:06:13.000
+a gente vai fazer três coisinhas aqui.
+
+134
+00:06:13.000 --> 00:06:17.000
+Primeiramente, como o nosso ID não é um inteiro,
+
+135
+00:06:17.000 --> 00:06:20.000
+o Entity Framework não sabe bem que aquele é o ID.
+
+136
+00:06:20.000 --> 00:06:23.000
+Se fosse um Int chamado ID, ele já saberia.
+
+137
+00:06:23.000 --> 00:06:26.000
+Mas a gente vai fazer aqui o RESTKEY.
+
+138
+00:06:26.000 --> 00:06:28.000
+RESTKEY.
+
+139
+00:06:28.000 --> 00:06:29.000
+RESTKEY, né?
+
+140
+00:06:29.000 --> 00:06:30.000
+E vai ser exatamente isso aqui.
+
+141
+00:06:30.000 --> 00:06:31.000
+Category.
+
+142
+00:06:31.000 --> 00:06:33.000
+Só que, em vez disso aqui, vai ser Category.
+
+143
+00:06:33.000 --> 00:06:34.000
+Category.
+
+144
+00:06:34.000 --> 00:06:36.000
+E Category ID, que vai ser a nossa chave,
+
+145
+00:06:36.000 --> 00:06:38.000
+porque ele sabe como é a chave primária.
+
+146
+00:06:38.000 --> 00:06:40.000
+Outra coisa também...
+
+147
+00:06:40.000 --> 00:06:41.000
+Perdão.
+
+148
+00:06:41.000 --> 00:06:44.000
+Outra coisa também é que a gente já sabe, né?
+
+149
+00:06:44.000 --> 00:06:46.000
+A gente vai ter uma restrição ali.
+
+150
+00:06:46.000 --> 00:06:50.000
+255 caracteres no nome e 0 caracteres na descrição.
+
+151
+00:06:50.000 --> 00:06:52.000
+Então, é algo que a gente quer passar para o banco, né?
+
+152
+00:06:52.000 --> 00:06:54.000
+Para mesmo que, por acaso, você passe,
+
+153
+00:06:54.000 --> 00:06:57.000
+não salvar no banco com caracteres a mais.
+
+154
+00:06:57.000 --> 00:07:00.000
+Enfim, é algo que é legal a gente já colocar a configuração aqui
+
+155
+00:07:00.000 --> 00:07:03.000
+até para economizar também espaço em banco, né?
+
+156
+00:07:03.000 --> 00:07:04.000
+Em alguns casos.
+
+157
+00:07:04.000 --> 00:07:05.000
+Ok?
+
+158
+00:07:05.000 --> 00:07:07.000
+Então, eu vou fazer aqui.
+
+159
+00:07:07.000 --> 00:07:09.000
+Eu vou pegar a nossa Property.
+
+160
+00:07:09.000 --> 00:07:10.000
+Property, né?
+
+161
+00:07:10.000 --> 00:07:11.000
+Category Name.
+
+162
+00:07:11.000 --> 00:07:12.000
+.head.
+
+163
+00:07:12.000 --> 00:07:13.000
+MaxLength.
+
+164
+00:07:13.000 --> 00:07:15.000
+E aqui, eu falo, né?
+
+165
+00:07:15.000 --> 00:07:17.000
+Tem um tamanho máximo de 255 caracteres.
+
+166
+00:07:17.000 --> 00:07:18.000
+Ok?
+
+167
+00:07:18.000 --> 00:07:22.000
+E a gente também vai ter a mesma coisa para o nosso Description.
+
+168
+00:07:22.000 --> 00:07:23.000
+A gente vai aqui.
+
+169
+00:07:23.000 --> 00:07:24.000
+Builder.
+
+170
+00:07:24.000 --> 00:07:25.000
+Category.
+
+171
+00:07:25.000 --> 00:07:26.000
+Description.
+
+172
+00:07:26.000 --> 00:07:27.000
+Description.
+
+173
+00:07:27.000 --> 00:07:30.000
+E esse carinha vai ter 10 mil caracteres.
+
+174
+00:07:34.000 --> 00:07:35.000
+Bom.
+
+175
+00:07:35.000 --> 00:07:36.000
+E é isso.
+
+176
+00:07:36.000 --> 00:07:37.000
+Se tiver mais configurações, né?
+
+177
+00:07:38.000 --> 00:07:42.000
+Se tiver algum relacionamento também aqui que a gente configura.
+
+178
+00:07:42.000 --> 00:07:43.000
+Enfim.
+
+179
+00:07:43.000 --> 00:07:45.000
+E aqui a gente precisou fazer isso porque,
+
+180
+00:07:45.000 --> 00:07:47.000
+se não, o Entity Framework já faz automático.
+
+181
+00:07:47.000 --> 00:07:51.000
+Você vê que a gente não precisou colocar todos os atributos aqui, né?
+
+182
+00:07:51.000 --> 00:07:53.000
+O Entity Framework já conseguiu mapear quase todos.
+
+183
+00:07:53.000 --> 00:07:55.000
+A gente precisou mapear apenas, né?
+
+184
+00:07:55.000 --> 00:07:57.000
+O Head Key, porque não era um ID,
+
+185
+00:07:57.000 --> 00:08:01.000
+para a gente avisar que esse Bid ID aqui é a nossa criatura primária.
+
+186
+00:08:01.000 --> 00:08:03.000
+Também porque a gente tinha um tamanho máximo aqui,
+
+187
+00:08:03.000 --> 00:08:05.000
+mas se a gente não tivesse, não precisaria nem mapear esse cara,
+
+188
+00:08:05.000 --> 00:08:07.000
+porque a gente iria mapear para um guard char do banco.
+
+189
+00:08:07.000 --> 00:08:08.000
+Ok?
+
+190
+00:08:08.000 --> 00:08:09.000
+Esse carinha aqui é o mesmo também.
+
+191
+00:08:09.000 --> 00:08:11.000
+A gente mapeou porque a gente tinha uma restrição.
+
+192
+00:08:11.000 --> 00:08:13.000
+Então, é legal quando você tem restrições assim,
+
+193
+00:08:13.000 --> 00:08:14.000
+colocar, de fato, né?
+
+194
+00:08:14.000 --> 00:08:16.000
+Passar esses caras para o banco.
+
+195
+00:08:16.000 --> 00:08:20.000
+Mas, se não tivesse, não precisaria nem mapear eles aqui.
+
+196
+00:08:20.000 --> 00:08:21.000
+Beleza?
+
+197
+00:08:21.000 --> 00:08:22.000
+Bom.
+
+198
+00:08:22.000 --> 00:08:26.000
+Dito isso, a gente tem o nosso Category Configuration no jeito aí.
+
+199
+00:08:26.000 --> 00:08:30.000
+Então, vamos partir para o nosso, de fato, aí, o contexto.
+
+200
+00:08:30.000 --> 00:08:31.000
+Então, vamos lá.
+
+201
+00:08:31.000 --> 00:08:32.000
+Class.
+
+202
+00:08:32.000 --> 00:08:34.000
+A gente já havia dado um nome para esse carinha no teste,
+
+203
+00:08:34.000 --> 00:08:38.000
+que é o nosso CodeFlips, né?
+
+204
+00:08:38.000 --> 00:08:39.000
+CodeFlips.
+
+205
+00:08:39.000 --> 00:08:40.000
+Category.
+
+206
+00:08:42.000 --> 00:08:43.000
+DBContext.
+
+207
+00:08:44.000 --> 00:08:45.000
+Vamos seguir com ele.
+
+208
+00:08:45.000 --> 00:08:47.000
+Esse carinha vai ser um carinha público.
+
+209
+00:08:47.000 --> 00:08:48.000
+Public.
+
+210
+00:08:48.000 --> 00:08:50.000
+Esses carinhas saem daqui.
+
+211
+00:08:51.000 --> 00:08:52.000
+E, bom.
+
+212
+00:08:53.000 --> 00:08:56.000
+Nesse carinha, a gente já sabe que ele vai herdar o DBContext.
+
+213
+00:08:56.000 --> 00:08:57.000
+DBContext.
+
+214
+00:08:58.000 --> 00:09:01.000
+Vamos chamar aqui do framework.
+
+215
+00:09:01.000 --> 00:09:02.000
+Ok.
+
+216
+00:09:02.000 --> 00:09:07.000
+Eu também já quero dar um override no Constructor que recebe Options
+
+217
+00:09:07.000 --> 00:09:10.000
+para já passar o Options também para a minha classe base, né?
+
+218
+00:09:10.000 --> 00:09:13.000
+Porque a gente até, no nosso teste, a gente já fez esse carinha aqui
+
+219
+00:09:13.000 --> 00:09:16.000
+recebendo um Options do WinMemory Database.
+
+220
+00:09:17.000 --> 00:09:19.000
+Aqui também tem algo legal de se fazer,
+
+221
+00:09:19.000 --> 00:09:22.000
+que é a gente já passar o...
+
+222
+00:09:23.000 --> 00:09:27.000
+qual tipo de contexto é esse DBOptions.
+
+223
+00:09:28.000 --> 00:09:32.000
+Isso é legal quando a gente tem vários contextos na mesma aplicação, né?
+
+224
+00:09:32.000 --> 00:09:36.000
+Digamos que é um cenário que a gente esteja trabalhando em um monolito modular,
+
+225
+00:09:36.000 --> 00:09:37.000
+que não é o caso aqui.
+
+226
+00:09:37.000 --> 00:09:40.000
+Então, talvez a gente tenha vários contextos por módulos, né?
+
+227
+00:09:40.000 --> 00:09:42.000
+E aí é legal a gente ter esse carinha aqui
+
+228
+00:09:42.000 --> 00:09:45.000
+para a gente realmente, na hora de injetar a dependência ali
+
+229
+00:09:45.000 --> 00:09:48.000
+e de passar o Options, não se perder.
+
+230
+00:09:48.000 --> 00:09:49.000
+Beleza?
+
+231
+00:09:49.000 --> 00:09:50.000
+E, bom. É isso, então.
+
+232
+00:09:50.000 --> 00:09:52.000
+O corpo desse cabelo aqui, DBOptions, beleza.
+
+233
+00:09:52.000 --> 00:09:54.000
+O Constructor aqui está belezinha.
+
+234
+00:09:54.000 --> 00:09:55.000
+Ah, e claro, né?
+
+235
+00:09:55.000 --> 00:09:58.000
+A gente tem o nosso Categories aqui, já.
+
+236
+00:09:58.000 --> 00:10:00.000
+Vamos colocar esse cara também.
+
+237
+00:10:01.000 --> 00:10:04.000
+Public DBSet.
+
+238
+00:10:05.000 --> 00:10:08.000
+Esse carinha aqui vai receber o Category.
+
+239
+00:10:10.000 --> 00:10:12.000
+Ele vai ser o Categories.
+
+240
+00:10:14.000 --> 00:10:17.000
+E ele vai ser o nosso Set, né?
+
+241
+00:10:20.000 --> 00:10:21.000
+Category.
+
+242
+00:10:23.000 --> 00:10:24.000
+Ok.
+
+243
+00:10:24.000 --> 00:10:27.000
+E aqui, vamos trazer esse carinha do domínio.
+
+244
+00:10:27.000 --> 00:10:28.000
+Belezinha, então.
+
+245
+00:10:28.000 --> 00:10:30.000
+A gente já tem aqui o nosso Categories,
+
+246
+00:10:30.000 --> 00:10:32.000
+que a gente costuma fazer sempre, né?
+
+247
+00:10:32.000 --> 00:10:35.000
+Para trabalhar em um contexto com os Categories.
+
+248
+00:10:36.000 --> 00:10:37.000
+E, bom.
+
+249
+00:10:37.000 --> 00:10:39.000
+Mais um carinha que a gente vai precisar colocar aqui.
+
+250
+00:10:39.000 --> 00:10:41.000
+A gente vai dar um Override, um carinha que é Protected,
+
+251
+00:10:41.000 --> 00:10:43.000
+que é um Model Creating.
+
+252
+00:10:43.000 --> 00:10:45.000
+Que é Protected.
+
+253
+00:10:47.000 --> 00:10:48.000
+Override, né?
+
+254
+00:10:48.000 --> 00:10:49.000
+Override.
+
+255
+00:10:51.000 --> 00:10:52.000
+Esse carinha é Void.
+
+256
+00:10:53.000 --> 00:10:56.000
+Um Model Creating.
+
+257
+00:10:59.000 --> 00:11:00.000
+Esse é um Model Creating.
+
+258
+00:11:00.000 --> 00:11:03.000
+Ele recebe um Model Builder.
+
+259
+00:11:04.000 --> 00:11:05.000
+Model Builder.
+
+260
+00:11:05.000 --> 00:11:06.000
+E um Builder.
+
+261
+00:11:07.000 --> 00:11:08.000
+E, bom.
+
+262
+00:11:08.000 --> 00:11:09.000
+O que esse Builder aqui faz, né?
+
+263
+00:11:09.000 --> 00:11:12.000
+É onde a gente vai pegar e aplicar as configurações
+
+264
+00:11:12.000 --> 00:11:13.000
+que a gente criou lá no Category, né?
+
+265
+00:11:13.000 --> 00:11:14.000
+Eu posso vir aqui no Builder.
+
+266
+00:11:14.000 --> 00:11:16.000
+Apply.
+
+267
+00:11:16.000 --> 00:11:17.000
+Apply Configuration.
+
+268
+00:11:17.000 --> 00:11:19.000
+E aqui, passar o nosso...
+
+269
+00:11:19.000 --> 00:11:21.000
+Eu posso vir aqui e dar um New.
+
+270
+00:11:21.000 --> 00:11:23.000
+E passar lá o nosso carinha.
+
+271
+00:11:23.000 --> 00:11:24.000
+Cadê ele?
+
+272
+00:11:25.000 --> 00:11:26.000
+Configurations.
+
+273
+00:11:32.000 --> 00:11:33.000
+Posso fazer assim.
+
+274
+00:11:34.000 --> 00:11:36.000
+Ele vai acabar aplicando esse carinha aqui.
+
+275
+00:11:38.000 --> 00:11:39.000
+Um New Category.
+
+276
+00:11:40.000 --> 00:11:41.000
+Configuration.
+
+277
+00:11:41.000 --> 00:11:42.000
+Ok?
+
+278
+00:11:42.000 --> 00:11:43.000
+Eu posso fazer assim, né?
+
+279
+00:11:43.000 --> 00:11:44.000
+Ir passando aqui.
+
+280
+00:11:44.000 --> 00:11:45.000
+Aplicando as configurações.
+
+281
+00:11:46.000 --> 00:11:47.000
+Ou também, eu posso...
+
+282
+00:11:48.000 --> 00:11:50.000
+Falar para ele buscar no Assembly, né?
+
+283
+00:11:50.000 --> 00:11:51.000
+Eu venho aqui no Apply.
+
+284
+00:11:52.000 --> 00:11:53.000
+Configurations.
+
+285
+00:11:53.000 --> 00:11:54.000
+From Assembly.
+
+286
+00:11:54.000 --> 00:11:56.000
+E aqui eu passo qual que é o Assembly, né?
+
+287
+00:11:56.000 --> 00:12:00.000
+Eu poderia fazer um Assembly.
+
+288
+00:12:00.000 --> 00:12:02.000
+Vou só importar aqui o Assembly.
+
+289
+00:12:04.000 --> 00:12:05.000
+.get
+
+290
+00:12:06.000 --> 00:12:08.000
+Execute in Assembly.
+
+291
+00:12:09.000 --> 00:12:10.000
+Ok.
+
+292
+00:12:10.000 --> 00:12:11.000
+Aí ele já pegaria.
+
+293
+00:12:11.000 --> 00:12:14.000
+Ele já conseguiria encontrar nesse Assembly que eu estou.
+
+294
+00:12:14.000 --> 00:12:19.000
+Todos os carinhas que são derivados do nosso
+
+295
+00:12:19.000 --> 00:12:21.000
+Entity Type Configuration.
+
+296
+00:12:21.000 --> 00:12:24.000
+E ele já conseguiria fazer esse registro aí.
+
+297
+00:12:24.000 --> 00:12:27.000
+Porém, eu prefiro fazer o registro da primeira maneira.
+
+298
+00:12:27.000 --> 00:12:28.000
+Porque aí eu tenho mais controle.
+
+299
+00:12:28.000 --> 00:12:29.000
+Eu tenho mais expressividade, né?
+
+300
+00:12:29.000 --> 00:12:31.000
+Eu vejo aqui o que eu estou aplicando.
+
+301
+00:12:31.000 --> 00:12:34.000
+Fica bem mais tranquilo a gente fazer.
+
+302
+00:12:34.000 --> 00:12:35.000
+Beleza?
+
+303
+00:12:35.000 --> 00:12:36.000
+E bom.
+
+304
+00:12:36.000 --> 00:12:40.000
+Feito isso, aí temos aqui já o nosso Codeflix DB Context.
+
+305
+00:12:40.000 --> 00:12:42.000
+A gente já tem também aí o nosso...
+
+306
+00:12:42.000 --> 00:12:43.000
+Aplicando, né?
+
+307
+00:12:43.000 --> 00:12:45.000
+As configurações de categoria.
+
+308
+00:12:45.000 --> 00:12:48.000
+A gente também já tem o nosso Options chegando aqui.
+
+309
+00:12:48.000 --> 00:12:49.000
+Sendo repassado.
+
+310
+00:12:49.000 --> 00:12:51.000
+Então, a gente já tem meio que a base
+
+311
+00:12:51.000 --> 00:12:53.000
+para a gente partir para o repositório na próxima aula.
+
+312
+00:12:53.000 --> 00:12:54.000
+Que a base é
+
+313
+00:12:54.000 --> 00:12:57.000
+o nosso DB Context e a configuração do Categories.
+
+314
+00:12:57.000 --> 00:12:58.000
+Então, na próxima aula a gente, de fato,
+
+315
+00:12:58.000 --> 00:13:00.000
+entra aí no nosso Category Repository.
+
+316
+00:13:00.000 --> 00:13:01.000
+Beleza?
+
+317
+00:13:01.000 --> 00:13:03.000
+Bom, espero que você tenha curtido aí a aula.
+
+318
+00:13:03.000 --> 00:13:05.000
+Espero que tenha ficado claro.
+
+319
+00:13:05.000 --> 00:13:06.000
+E estamos juntos.
+
+320
+00:13:06.000 --> 00:13:08.000
+Muito obrigado pela presença em mais uma aula.
+
+321
+00:13:08.000 --> 00:13:09.000
+E até a próxima aula.
+
+322
+00:13:09.000 --> 00:13:10.000
+Abração.
+

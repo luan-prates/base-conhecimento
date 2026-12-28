@@ -1,0 +1,770 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.840
+Salve, Deus, beleza? Continuamos aqui no nosso API do catálogo.
+
+2
+00:00:04.900 --> 00:00:07.700
+Agora vamos adicionar ali a configuração de Docker,
+
+3
+00:00:07.760 --> 00:00:09.740
+que a gente vai desenvolver o nosso projeto
+
+4
+00:00:09.800 --> 00:00:11.740
+todo dentro de um container Docker,
+
+5
+00:00:11.800 --> 00:00:14.440
+como a gente fez lá no nosso primeiro microserviço.
+
+6
+00:00:14.500 --> 00:00:17.740
+Nós vamos usar, a princípio,
+
+7
+00:00:17.800 --> 00:00:19.000
+eu vou deixar esse asterisco aqui,
+
+8
+00:00:19.060 --> 00:00:21.540
+porque vão ter muitas novidades em relação
+
+9
+00:00:21.600 --> 00:00:23.440
+a como a gente vai trabalhar com o Docker
+
+10
+00:00:23.500 --> 00:00:25.500
+e a ferramenta chamada de testcontainers,
+
+11
+00:00:25.560 --> 00:00:27.400
+que vai mudar um pouquinho do nosso ambiente.
+
+12
+00:00:27.640 --> 00:00:31.340
+A princípio vai ser idêntico lá do primeiro microserviço.
+
+13
+00:00:31.400 --> 00:00:33.640
+Então, nós vamos copiar a configuração
+
+14
+00:00:33.700 --> 00:00:34.940
+e rodar aqui tudo bonitinho.
+
+15
+00:00:35.000 --> 00:00:38.140
+Eu não vou trabalhar com o DevContainer nessa aula,
+
+16
+00:00:38.200 --> 00:00:39.840
+só vou criar a configuração do Docker
+
+17
+00:00:39.900 --> 00:00:43.140
+e deixo aí você decidir o que você quer usar,
+
+18
+00:00:43.200 --> 00:00:47.000
+mas a gente vai recomendar a utilização do DevContainer.
+
+19
+00:00:47.060 --> 00:00:48.200
+Então, bora lá.
+
+20
+00:00:50.840 --> 00:00:52.740
+Para ficar bem claro o que eu estou fazendo,
+
+21
+00:00:52.800 --> 00:00:56.240
+eu vou pegar aqui o meu projeto.
+
+22
+00:00:58.260 --> 00:01:00.040
+Cadê o meu projeto?
+
+23
+00:01:00.100 --> 00:01:01.140
+Está aqui.
+
+24
+00:01:01.200 --> 00:01:02.140
+Vou até tirar essa parte.
+
+25
+00:01:02.200 --> 00:01:04.640
+Toda a questão das imagens que eu utilizei,
+
+26
+00:01:04.700 --> 00:01:08.000
+literatura recomendada, está tudo dentro do código-fonte.
+
+27
+00:01:08.060 --> 00:01:12.400
+Então, a gente vai pegar o Docker Compose
+
+28
+00:01:15.400 --> 00:01:16.700
+e o Dockerfile.
+
+29
+00:01:19.500 --> 00:01:21.400
+Depois a gente pode copiar mais coisas.
+
+30
+00:01:22.000 --> 00:01:24.200
+Então, vamos copiar esses dois para cá.
+
+31
+00:01:27.800 --> 00:01:29.040
+Pronto.
+
+32
+00:01:29.100 --> 00:01:33.600
+Para deixar bem claro isso que eu tenho utilizado nos meus projetos,
+
+33
+00:01:33.660 --> 00:01:36.000
+vou colocar aqui Dockerfiledev
+
+34
+00:01:36.060 --> 00:01:39.040
+porque depois a gente vai ter o project, então fica bem claro.
+
+35
+00:01:39.100 --> 00:01:43.900
+Eu vou deixar esse Docker Composedev aqui dessa forma,
+
+36
+00:01:43.960 --> 00:01:46.100
+apesar que aqui no outro projeto
+
+37
+00:01:46.160 --> 00:01:51.700
+a gente tem aqui um Docker Compose principal,
+
+38
+00:01:51.760 --> 00:01:54.700
+mas a gente vai utilizar o DevContainer,
+
+39
+00:01:54.700 --> 00:01:58.700
+então a gente vai ter um de teste e um de dev também.
+
+40
+00:02:00.500 --> 00:02:02.300
+Então, vou sempre prefixar.
+
+41
+00:02:09.300 --> 00:02:12.300
+Então, aqui eu vou desseparar o MySQL.
+
+42
+00:02:12.360 --> 00:02:14.300
+Wrapped MQ eu também não vou ter.
+
+43
+00:02:16.260 --> 00:02:20.840
+Observabilidade, nós podemos deixar o Filebit Collector
+
+44
+00:02:20.900 --> 00:02:22.700
+aqui com essa configuração.
+
+45
+00:02:22.800 --> 00:02:25.700
+Tenho já a configuração do host docker internal.
+
+46
+00:02:25.760 --> 00:02:29.800
+Essas duas aqui de datas, acho que a gente não vai precisar disso.
+
+47
+00:02:29.860 --> 00:02:30.900
+Vou remover.
+
+48
+00:02:32.600 --> 00:02:35.100
+Então, aqui eu vou fazer diferente.
+
+49
+00:02:35.160 --> 00:02:38.800
+Vou falar que o Dockerfile vai ser dockerfile.dev
+
+50
+00:02:38.860 --> 00:02:42.900
+porque eu estou apontando o Dockerfile separado
+
+51
+00:02:42.960 --> 00:02:46.600
+e o contexto é ponto para ele poder pegar aqui da própria...
+
+52
+00:02:46.660 --> 00:02:49.200
+Na verdade, quando o contexto é ponto,
+
+53
+00:02:49.260 --> 00:02:51.500
+eu não preciso passar, posso omitir.
+
+54
+00:02:51.600 --> 00:02:54.900
+A porta, apesar de dentro do container estar rodando a 3.000,
+
+55
+00:02:54.960 --> 00:02:56.700
+vou colocar fora 3.001
+
+56
+00:02:56.760 --> 00:02:59.100
+porque a outra aplicação já está utilizando 3.000.
+
+57
+00:02:59.160 --> 00:03:03.600
+Eu só posso ter um processo alocado em uma porta.
+
+58
+00:03:03.660 --> 00:03:05.200
+O volume já está ok.
+
+59
+00:03:05.260 --> 00:03:06.600
+Então, é exatamente isso.
+
+60
+00:03:06.660 --> 00:03:10.300
+Aqui no Dockerfile, eu não vou fazer mudança nenhuma.
+
+61
+00:03:10.360 --> 00:03:15.700
+A única mudança vai ser o 21.7.1.slim,
+
+62
+00:03:15.760 --> 00:03:19.600
+que é a versão do Node mais atualizada.
+
+63
+00:03:19.700 --> 00:03:25.400
+E aqui, é importante que a gente tenha o CLI devidamente compatível.
+
+64
+00:03:25.460 --> 00:03:26.800
+Tome cuidado com isso.
+
+65
+00:03:27.860 --> 00:03:31.400
+Tirou o projeto com o CLI 10.3.2.
+
+66
+00:03:31.460 --> 00:03:34.500
+Então, eu vou fixar exatamente essa versão aqui
+
+67
+00:03:36.400 --> 00:03:40.000
+para a gente não ter nenhum tipo de surpresa.
+
+68
+00:03:40.060 --> 00:03:41.500
+Então, ok.
+
+69
+00:03:42.700 --> 00:03:44.800
+Vamos fazer essa primeira configuração.
+
+70
+00:03:44.860 --> 00:03:46.100
+Vamos rodar.
+
+71
+00:03:46.160 --> 00:03:49.360
+Nesse caso, eu vou ter que sempre fazer com o "-f",
+
+72
+00:03:51.200 --> 00:03:52.800
+para poder rodar esse projeto.
+
+73
+00:03:52.860 --> 00:03:56.700
+Então, vamos fazer aqui o docker-compose up.
+
+74
+00:03:56.760 --> 00:03:59.000
+E ele já vai dar um erro logo de cara
+
+75
+00:03:59.060 --> 00:04:02.400
+porque eu não tenho aqui o start.sh.
+
+76
+00:04:03.760 --> 00:04:09.200
+E voltando aqui para o nosso projeto, no start.sh,
+
+77
+00:04:11.400 --> 00:04:13.100
+bom que a gente não tem outras configurações,
+
+78
+00:04:13.160 --> 00:04:14.400
+porque isso aqui é para dev.
+
+79
+00:04:15.400 --> 00:04:20.700
+Então, eu vou acabar colocando aqui um ponto docker.
+
+80
+00:04:20.760 --> 00:04:22.900
+Aí, joga esse arquivo lá para dentro.
+
+81
+00:04:22.960 --> 00:04:27.000
+Aí, aqui eu vou colocar um start.dev também.
+
+82
+00:04:27.900 --> 00:04:30.100
+Deixar mais claro isso aqui.
+
+83
+00:04:31.200 --> 00:04:32.900
+E aqui, start.dev.
+
+84
+00:04:34.500 --> 00:04:36.200
+Aí, obviamente,
+
+85
+00:04:38.700 --> 00:04:39.900
+ele deu o erro ali.
+
+86
+00:04:39.960 --> 00:04:43.400
+Então, eu tenho que fazer um chmod no arquivo.
+
+87
+00:04:44.900 --> 00:04:48.900
+Que vai executar direto, senão a gente vai ter problemas.
+
+88
+00:04:50.000 --> 00:04:52.800
+E eu posso fazer, na verdade, devo fazer,
+
+89
+00:04:52.860 --> 00:04:54.100
+usando a minha NodeMods,
+
+90
+00:04:54.160 --> 00:05:00.600
+e deixar que ele gere a NodeMods dentro do próprio container.
+
+91
+00:05:02.300 --> 00:05:05.000
+A NodeMod já está sendo gerada.
+
+92
+00:05:05.060 --> 00:05:07.900
+Vai ser bem rápida, porque eu já tenho o lock.
+
+93
+00:05:08.900 --> 00:05:12.600
+Então, aqui eu posso fazer o mesmo comando novamente.
+
+94
+00:05:15.100 --> 00:05:18.000
+É normal esses comandos ficarem maiores.
+
+95
+00:05:18.060 --> 00:05:19.100
+A gente não tem que se importar,
+
+96
+00:05:19.160 --> 00:05:20.400
+porque tem um...
+
+97
+00:05:20.460 --> 00:05:22.700
+Se acostumar sempre a fazer um Docker Compose Upgrade,
+
+98
+00:05:22.760 --> 00:05:24.600
+use makefiles, tá?
+
+99
+00:05:24.660 --> 00:05:27.100
+Pode criar um makefile aqui na raiz.
+
+100
+00:05:27.160 --> 00:05:28.900
+Se quiser, depois eu crio uma aula para vocês.
+
+101
+00:05:28.960 --> 00:05:30.500
+Pode criar um makefile
+
+102
+00:05:31.800 --> 00:05:34.100
+para fazer os comandos com makerun, alguma coisa,
+
+103
+00:05:34.160 --> 00:05:36.000
+esses comandos se tornam menores.
+
+104
+00:05:36.060 --> 00:05:42.300
+Então, vamos fazer aqui um app-bash, por enquanto.
+
+105
+00:05:42.360 --> 00:05:43.800
+Depois a gente vai acabar...
+
+106
+00:05:43.900 --> 00:05:46.100
+O que ele deu? O que ele mostrou aqui?
+
+107
+00:05:47.060 --> 00:05:48.100
+Ah, sim!
+
+108
+00:05:49.160 --> 00:05:52.100
+A partir de uma versão do Docker Compose,
+
+109
+00:05:52.160 --> 00:05:54.100
+eu não preciso mais do version.
+
+110
+00:05:54.160 --> 00:05:57.400
+O version é obsoleto, ele vai conseguir lidar.
+
+111
+00:05:57.460 --> 00:05:59.600
+Então, eu já posso remover isso aqui também.
+
+112
+00:05:59.660 --> 00:06:06.600
+Então, vamos executar aqui npm start 2.dev.
+
+113
+00:06:07.800 --> 00:06:09.900
+E ele...
+
+114
+00:06:09.960 --> 00:06:11.400
+Parece que ele deu erro.
+
+115
+00:06:14.800 --> 00:06:16.400
+Aparentemente, sim.
+
+116
+00:06:17.900 --> 00:06:21.800
+Vamos fazer o npm install direto aqui.
+
+117
+00:06:25.400 --> 00:06:28.400
+npm run start 2.dev.
+
+118
+00:06:29.400 --> 00:06:30.400
+Pronto.
+
+119
+00:06:31.400 --> 00:06:34.100
+Mas acontecem erros aí na hora de fazer a instalação,
+
+120
+00:06:34.160 --> 00:06:37.600
+alguma questão de internet, enfim.
+
+121
+00:06:37.660 --> 00:06:39.700
+Então, deixa eu abrir aqui uma aba
+
+122
+00:06:39.700 --> 00:06:41.600
+para que a gente possa testar.
+
+123
+00:06:41.660 --> 00:06:44.600
+Oxi, não pode 3.001. É isso que a gente precisa, tá?
+
+124
+00:06:45.900 --> 00:06:48.600
+Então, essa aqui é a configuração básica de Docker
+
+125
+00:06:48.660 --> 00:06:50.000
+que você pode usar em outra IDE,
+
+126
+00:06:50.060 --> 00:06:52.300
+pode usar aqui no VSCode se você não quiser trabalhar
+
+127
+00:06:52.360 --> 00:06:55.300
+com o DevContainer também.
+
+128
+00:06:56.200 --> 00:06:58.000
+Então, você está bem livre para isso.
+
+129
+00:06:58.060 --> 00:07:01.300
+Mas eu já avisei que, como você já viu no módulo anterior,
+
+130
+00:07:01.360 --> 00:07:04.100
+o DevContainer só vai trazer vantagens.
+
+131
+00:07:04.160 --> 00:07:06.600
+Mas a gente vai acabar colocando aqui
+
+132
+00:07:06.600 --> 00:07:09.000
+um outro camaradinha para teste.
+
+133
+00:07:09.060 --> 00:07:13.000
+Isso aqui vai nos ajudar mais à frente
+
+134
+00:07:13.060 --> 00:07:17.000
+em relação ao TestContainer, tá?
+
+135
+00:07:19.000 --> 00:07:22.500
+Inclusive, o VSCode analisa umas coisas estranhas aqui.
+
+136
+00:07:22.560 --> 00:07:24.500
+Não sei qual extensão que ele está olhando.
+
+137
+00:07:26.500 --> 00:07:27.500
+Eu vou ter...
+
+138
+00:07:27.560 --> 00:07:30.500
+Eu posso ter um Docker Compose para vários ambientes.
+
+139
+00:07:30.560 --> 00:07:32.500
+Por que que a gente quer um Docker Compose
+
+140
+00:07:32.560 --> 00:07:34.500
+para vários ambientes?
+
+141
+00:07:34.500 --> 00:07:36.400
+Por que que a gente está fazendo dessa forma?
+
+142
+00:07:36.460 --> 00:07:38.400
+Eu acho que você já vai entender a ideia.
+
+143
+00:07:38.460 --> 00:07:41.400
+Quando eu estou falando de desenvolvimento,
+
+144
+00:07:41.460 --> 00:07:44.400
+eu estou falando de levantar o container do Node,
+
+145
+00:07:44.460 --> 00:07:46.400
+levantar o container do LogicSearch,
+
+146
+00:07:46.460 --> 00:07:49.400
+levantar o container do Kafka também
+
+147
+00:07:49.460 --> 00:07:51.400
+para poder brincar com o consumidor.
+
+148
+00:07:51.460 --> 00:07:54.400
+Então, eu levanto ali tudo que eu acabo necessitando
+
+149
+00:07:54.460 --> 00:07:57.400
+para poder rodar aquele projeto, testar no browser, enfim,
+
+150
+00:07:57.460 --> 00:07:59.400
+para poder brincar com ele.
+
+151
+00:07:59.460 --> 00:08:02.400
+Mas, em muitos momentos, a gente vai acabar
+
+152
+00:08:03.300 --> 00:08:06.300
+trabalhando, às vezes, dias, horas,
+
+153
+00:08:06.360 --> 00:08:08.300
+só testando.
+
+154
+00:08:08.360 --> 00:08:11.300
+E aí, como nós vamos usar esse TestContainer,
+
+155
+00:08:11.360 --> 00:08:15.300
+porque ele vai gerenciar a criação dos containers,
+
+156
+00:08:15.360 --> 00:08:17.300
+eu vou precisar apenas do app.
+
+157
+00:08:17.360 --> 00:08:20.300
+Então, é justamente para a gente poder
+
+158
+00:08:20.360 --> 00:08:23.300
+usar menos recursos da nossa máquina.
+
+159
+00:08:23.360 --> 00:08:26.300
+Porque se eu estou só testando a aplicação,
+
+160
+00:08:26.360 --> 00:08:29.300
+eu preciso usar apenas o app.
+
+161
+00:08:29.300 --> 00:08:32.200
+Se eu estou só testando a aplicação,
+
+162
+00:08:32.260 --> 00:08:34.200
+eu posso não rodar,
+
+163
+00:08:34.260 --> 00:08:37.200
+porque com o Kafka vai ter várias coisas.
+
+164
+00:08:37.280 --> 00:08:39.200
+Eu tenho o Kafka Connect, tenho o próprio Kafka,
+
+165
+00:08:39.280 --> 00:08:41.200
+tenho o Zookeeper,
+
+166
+00:08:41.280 --> 00:08:43.200
+tenho a aplicação administrativa.
+
+167
+00:08:43.280 --> 00:08:46.200
+Claro que dá para usar profiles, a gente tem várias opções
+
+168
+00:08:46.280 --> 00:08:48.200
+para você poder rodar somente alguns containers,
+
+169
+00:08:48.280 --> 00:08:51.200
+mas a gente vai conseguir apenas rodar o Node.
+
+170
+00:08:51.280 --> 00:08:54.200
+Ah, mas aí eu quero mudar lá, quero testar a minha aplicação.
+
+171
+00:08:54.280 --> 00:08:58.200
+Beleza, então, você roda outro container
+
+172
+00:08:58.200 --> 00:09:00.100
+para poder subir tudo.
+
+173
+00:09:00.180 --> 00:09:02.100
+Com o Docker, a gente consegue fazer essas mudanças.
+
+174
+00:09:02.180 --> 00:09:05.100
+E essa mudança de um ambiente para o outro aqui,
+
+175
+00:09:05.180 --> 00:09:08.100
+ela é normal.
+
+176
+00:09:08.180 --> 00:09:12.100
+E eu estou incomodado aqui com o VS Code
+
+177
+00:09:12.180 --> 00:09:15.100
+me trolando com esses services aqui.
+
+178
+00:09:15.180 --> 00:09:18.100
+Talvez por conta de teste ele está pegando alguma coisa.
+
+179
+00:09:18.180 --> 00:09:21.100
+A gente vai ver isso mais à frente, vai ficar mais claro.
+
+180
+00:09:21.180 --> 00:09:25.100
+E a gente vai configurar o DevContainer na próxima aula.
+
+181
+00:09:25.100 --> 00:09:28.000
+Você vai ver que a gente consegue
+
+182
+00:09:28.080 --> 00:09:30.000
+fazer uma separação desses ambientes ainda
+
+183
+00:09:30.080 --> 00:09:34.000
+de uma forma fácil, integrada com a própria IDE.
+
+184
+00:09:34.080 --> 00:09:36.000
+Mas esteja livre para poder usar
+
+185
+00:09:36.080 --> 00:09:38.000
+o que você quiser no final das contas.
+
+186
+00:09:38.080 --> 00:09:41.000
+Se quiser desenvolver rodando o terminal dessa forma,
+
+187
+00:09:41.080 --> 00:09:43.000
+você está usando o Bash, está perdendo muita coisa,
+
+188
+00:09:43.080 --> 00:09:47.000
+mas você está usando o Docker pelo menos.
+
+189
+00:09:47.080 --> 00:09:52.000
+Então, essa aqui é a configuração básica que nós precisamos, pessoal.
+
+190
+00:09:52.080 --> 00:09:55.000
+Show de bola. Então, vamos continuando a nossa saga
+
+191
+00:09:55.000 --> 00:09:56.900
+e a próxima tem o DevContainer. É isso aí.
+
+192
+00:09:56.980 --> 00:09:58.900
+E até a próxima.
+

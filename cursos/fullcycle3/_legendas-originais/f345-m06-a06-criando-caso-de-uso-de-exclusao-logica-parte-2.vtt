@@ -1,0 +1,790 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.760
+Salve dados, beleza? Continuamos a passar aqui a nossa API do catálogo.
+
+2
+00:00:04.220 --> 00:00:07.660
+Na última aula, nós conversamos ali dos motivos
+
+3
+00:00:07.660 --> 00:00:10.720
+da gente implementar a exclusão lógica, porque ela vai ser conveniente
+
+4
+00:00:10.720 --> 00:00:15.700
+para fazer essa sincronização de dados, ajudar ali com os relacionamentos,
+
+5
+00:00:16.220 --> 00:00:19.460
+saber de fato se o registro foi excluído ou não.
+
+6
+00:00:21.580 --> 00:00:23.560
+E a gente viu como implementar isso ali
+
+7
+00:00:23.560 --> 00:00:25.140
+com o domain design.
+
+8
+00:00:28.540 --> 00:00:28.620
+Entendemos que não é informação que diz respeito ao domínio,
+
+9
+00:00:32.560 --> 00:00:32.640
+mas é uma informação necessária que está dentro do agregado.
+
+10
+00:00:33.700 --> 00:00:33.800
+A gente não deve se preocupar com isso.
+
+11
+00:00:36.460 --> 00:00:39.980
+Então, nessa aula, a gente vai implementar o caso de uso e a gente tem que fazer mudança ali na parte do repositório.
+
+12
+00:00:40.100 --> 00:00:41.080
+Então, bora lá.
+
+13
+00:00:41.480 --> 00:00:45.000
+Então, lembrando que a gente criou o campo aqui dentro do nosso agregado,
+
+14
+00:00:47.760 --> 00:00:48.040
+aqui no Construtor a gente recebe ele e ele está aqui.
+
+15
+00:00:50.380 --> 00:00:51.400
+E os testes também já estão passando.
+
+16
+00:00:58.440 --> 00:00:58.540
+Então, vamos pegar aqui a parte de infraestrutura e aqui vou começar pelo documento.
+
+17
+00:01:05.560 --> 00:01:06.820
+Então, agora no documento nós vamos ter o deletedAt que vai ser obrigatório.
+
+18
+00:01:13.020 --> 00:01:14.380
+Ele é um date, uma string ou um null, tá?
+
+19
+00:01:19.360 --> 00:01:28.020
+Porque ele pode vir lá do... a gente pode passar um... pode receber esse date aqui, ele pode vir também como string ou ele está como valor nulo. Aí aqui no mapeamento
+
+20
+00:01:28.020 --> 00:01:31.940
+nós vamos duplicar essa parte aqui do created at
+
+21
+00:01:31.940 --> 00:01:35.220
+que é só mudar para o deleted at.
+
+22
+00:01:39.600 --> 00:01:43.980
+Pronto. Beleza. Então, aqui
+
+23
+00:01:43.980 --> 00:01:46.920
+eu acrescentei o campo, porque ele está falando que não existe.
+
+24
+00:01:51.640 --> 00:01:54.360
+Aqui eu vou marcar como um
+
+25
+00:01:54.360 --> 00:02:02.120
+search on null, com a interrogação, que aqui ele fica chiando exatamente porque ele está falando
+
+26
+00:02:02.120 --> 00:02:04.060
+você pode estar passando null aí.
+
+27
+00:02:02.120 --> 00:02:04.340
+fica chiando exatamente porque ele está falando você pode estar passando nu aí
+
+28
+00:02:04.340 --> 00:02:08.000
+aqui eu já
+
+29
+00:02:08.000 --> 00:02:09.740
+verifiquei
+
+30
+00:02:09.740 --> 00:02:12.320
+se, na verdade eu tenho que fazer
+
+31
+00:02:12.320 --> 00:02:14.480
+uma, eu tenho essa mudança
+
+32
+00:02:14.480 --> 00:02:16.320
+aqui, na verdade é um pouquinho mais complexo
+
+33
+00:02:17.000 --> 00:02:20.080
+eu cometei um erro aqui
+
+34
+00:02:20.080 --> 00:02:22.180
+preciso verificar
+
+35
+00:02:22.180 --> 00:02:24.220
+se ele é nu, se ele é nu, beleza, vai ser nu
+
+36
+00:02:24.220 --> 00:02:26.740
+aí caso contrário vai ser esse mesmo trecho.
+
+37
+00:02:27.120 --> 00:02:34.020
+Se ele não é da instância de data, ele veio como string, o nu aqui já passou, ele cria aqui a data.
+
+38
+00:02:40.020 --> 00:02:49.160
+Ou se não, já passa ela diretamente. Beleza. Aí agora, aqui, vou precisar também fazer a mudança.
+
+39
+00:02:50.740 --> 00:02:53.480
+Só passando aqui o deleted at.
+
+40
+00:02:55.380 --> 00:02:56.680
+Ele vai aceitar.
+
+41
+00:02:57.460 --> 00:02:59.160
+Estou convertendo aqui para o documento.
+
+42
+00:03:02.260 --> 00:03:05.100
+Agora, isso aqui já vai facilitar demais a nossa vida.
+
+43
+00:03:05.300 --> 00:03:08.820
+Agora, em outras mudanças aqui no repositório,
+
+44
+00:03:09.520 --> 00:03:11.820
+eu não vou precisar mais de nenhuma mudança.
+
+45
+00:03:12.800 --> 00:03:13.540
+Por quê?
+
+46
+00:03:13.540 --> 00:03:17.840
+Porque a gente só está criando um campo.
+
+47
+00:03:18.100 --> 00:03:23.040
+Essa ideia de recuperar com o deleted at, a gente vai se preocupar depois.
+
+48
+00:03:23.740 --> 00:03:27.360
+A questão agora é fazer com que esse registro
+
+49
+00:03:27.360 --> 00:03:30.840
+seja excluído entre aspas.
+
+50
+00:03:31.500 --> 00:03:33.240
+Então, algo tem que ficar claro.
+
+51
+00:03:35.320 --> 00:03:39.080
+O delete aqui, ele vai continuar existindo
+
+52
+00:03:39.080 --> 00:03:41.700
+e ele vai fazer a exclusão física.
+
+53
+00:03:42.640 --> 00:03:52.340
+Só que na hora de trabalhar com o caso de uso, não vai ser esse cara aqui que a gente vai trabalhar.
+
+54
+00:03:53.020 --> 00:04:02.040
+Vai ser o update. Então, isso é interessante quando a gente começa a trabalhar com uma modelagem mais rica.
+
+55
+00:04:02.620 --> 00:04:05.960
+Vamos dar uma olhada aqui no mapper se eu quebrei alguma coisa
+
+56
+00:04:05.960 --> 00:04:07.180
+aqui eu vou ter que colocar
+
+57
+00:04:07.180 --> 00:04:09.980
+deixa eu ver se eu já tenho esse teste aqui com
+
+58
+00:04:09.980 --> 00:04:10.960
+o delete
+
+59
+00:04:10.960 --> 00:04:13.800
+já tenho aqui
+
+60
+00:04:13.800 --> 00:04:16.200
+então só vou mandar pra cá
+
+61
+00:04:16.200 --> 00:04:18.500
+então de forma geral
+
+62
+00:04:18.500 --> 00:04:22.000
+ele está
+
+63
+00:04:22.000 --> 00:04:25.540
+aqui ando aqui comigo
+
+64
+00:04:25.540 --> 00:04:28.840
+aqui na verdade é category description
+
+65
+00:04:28.840 --> 00:04:34.440
+e aqui é category description
+
+66
+00:04:34.440 --> 00:04:38.580
+beleza, então a gente pode rodar aqui os testes que agora
+
+67
+00:04:38.580 --> 00:04:38.880
+eu tenho
+
+68
+00:04:38.880 --> 00:04:44.380
+deleted at, aí eu posso ter variações aqui
+
+69
+00:04:44.380 --> 00:04:47.780
+a gente já conversou sobre isso, eu não vou fazer todos os testes,
+
+70
+00:04:48.220 --> 00:04:52.060
+poderia verificar se eu estiver passando uma data e se ele está
+
+71
+00:04:52.060 --> 00:04:56.180
+fazendo a conversão necessária. Agora em relação aqui a
+
+72
+00:04:56.180 --> 00:04:59.160
+testes da categoria, eu já tenho também
+
+73
+00:04:59.160 --> 00:05:04.000
+bem que eu não preciso fazer mudanças, eu acredito que vai
+
+74
+00:05:04.000 --> 00:05:05.460
+dar certo. Vamos executar
+
+75
+00:05:05.460 --> 00:05:08.240
+aqui os testes.
+
+76
+00:05:08.680 --> 00:05:11.760
+Os testes passaram porque a gente não mudou nada no final das contas.
+
+77
+00:05:11.760 --> 00:05:18.240
+Então agora o que vai acontecer aqui? Nós vamos criar o caso de uso.
+
+78
+00:05:18.880 --> 00:05:31.240
+Eu vou duplicar o de getCategory que vai ser parecido. Então, deleteCategory
+
+79
+00:05:34.840 --> 00:05:44.500
+e eu pego esse nomezinho que está aqui
+
+80
+00:05:44.460 --> 00:05:46.220
+e eu pego esse nomezinho que está aqui
+
+81
+00:05:50.380 --> 00:05:54.760
+e mudo para delete category ok, aqui no
+
+82
+00:05:55.000 --> 00:06:03.240
+no meu input eu vou receber o id, ok? é exatamente isso que a gente precisa
+
+83
+00:06:01.260 --> 00:06:06.840
+isso que a gente precisa.
+
+84
+00:06:08.080 --> 00:06:09.220
+Aí aqui eu não tenho nada para retornar.
+
+85
+00:06:10.640 --> 00:06:11.860
+No final das contas
+
+86
+00:06:11.860 --> 00:06:15.880
+posso colocar na verdade aqui
+
+87
+00:06:15.880 --> 00:06:16.820
+um void.
+
+88
+00:06:17.600 --> 00:06:20.120
+Não tenho nada para retornar aqui.
+
+89
+00:06:21.600 --> 00:06:21.980
+Não tenho nenhuma
+
+90
+00:06:21.980 --> 00:06:22.940
+informação mesmo.
+
+91
+00:06:31.700 --> 00:06:33.020
+Então isso aqui eu não preciso. A gente vai trabalhar sempre com CQS.
+
+92
+00:06:37.960 --> 00:06:38.860
+Aqui, se eu quiser consultar a categoria, ela está excluída, eu posso usar um outro caso de uso para isso.
+
+93
+00:06:50.320 --> 00:06:56.320
+Então eu vou consultar a minha categoria. E aqui no caso da exclusão, aí que é a questão, no caso da exclusão a gente vai usar o findById, aqui eu não tenho que me preocupar se a categoria está
+
+94
+00:06:56.320 --> 00:07:06.060
+ativa ou não, então eu só vou passar o categoryId o CategoryId. Se ela não existe, ok. Aí o que eu vou acabar fazendo?
+
+95
+00:07:07.140 --> 00:07:09.900
+CategoryMarkAsDeleted.
+
+96
+00:07:11.080 --> 00:07:11.340
+E aí?
+
+97
+00:07:13.160 --> 00:07:13.980
+Ele errou.
+
+98
+00:07:15.080 --> 00:07:17.780
+Eu fiquei na expectativa da IA
+
+99
+00:07:17.780 --> 00:07:22.340
+fazer a operação correta,
+
+100
+00:07:22.500 --> 00:07:23.460
+que ela não fez.
+
+101
+00:07:24.060 --> 00:07:26.040
+Por quê? A gente vai fazer é update.
+
+102
+00:07:26.160 --> 00:07:27.960
+Isso muda completamente a forma da gente pensar.
+
+103
+00:07:28.100 --> 00:07:30.160
+Se a gente não estivesse trabalhando com modelagem rica,
+
+104
+00:07:30.780 --> 00:07:33.580
+estivesse trabalhando com os ORMs da vida,
+
+105
+00:07:36.160 --> 00:07:41.920
+essas duas responsabilidades aqui iriam ser mescladas.
+
+106
+00:07:42.720 --> 00:07:50.100
+A gente está separando o controle sobre essa exclusão, o dado dela no agregado e a operação é de update.
+
+107
+00:07:51.060 --> 00:08:08.980
+A gente não tem a exclusão. Fica bem claro aqui que é uma exclusão segura. Beleza. Eu tenho aqui os dois testes dessa parte, vou puxar eles para cá e a gente faz as avaliações.
+
+108
+00:08:08.980 --> 00:08:16.380
+Tem algumas outras coisas também que a gente vai acabar tendo spoiler aqui, mas não tem problema.
+
+109
+00:08:16.980 --> 00:08:23.040
+Então aqui, delete categories e case, vou puxar isso aqui para cá.
+
+110
+00:08:23.820 --> 00:08:26.660
+Aí vocês estão vendo uma coisinha aqui, isso aqui vai vir depois.
+
+111
+00:08:28.080 --> 00:08:28.920
+Não agora.
+
+112
+00:08:31.800 --> 00:08:36.280
+Isso aqui também a gente vai ajustar ainda.
+
+113
+00:08:38.220 --> 00:08:42.300
+Então, para a gente poder fazer o nosso teste de unidade aqui,
+
+114
+00:08:43.940 --> 00:08:45.320
+fazer o nosso teste de unidade aqui
+
+115
+00:08:50.180 --> 00:08:56.560
+repositório em memória, caso ele não conseguir consultar, o que ele está achando aqui que eu tenho que passar na verdade é a string
+
+116
+00:08:56.560 --> 00:09:02.040
+então na verdade é o valor que a gente recebe aqui
+
+117
+00:09:04.800 --> 00:09:05.960
+é o categoryId.
+
+118
+00:09:11.080 --> 00:09:12.360
+Isso aqui está errado.
+
+119
+00:09:13.620 --> 00:09:15.740
+Isso aqui até rola, porque
+
+120
+00:09:15.740 --> 00:09:18.660
+o objeto de valor acaba
+
+121
+00:09:27.480 --> 00:09:30.840
+tendo um id no final das contas lá vocês viram que eu passei o category id aqui, ele aceitou
+
+122
+00:09:30.840 --> 00:09:33.440
+eu poderia até converter na verdade
+
+123
+00:09:33.440 --> 00:09:37.100
+estou pensando aqui numa coisa que a gente fez para o get
+
+124
+00:09:37.100 --> 00:09:39.940
+porque senão a gente começa a sair fora do padrão
+
+125
+00:09:39.940 --> 00:09:42.080
+a gente está aceitando aqui o id
+
+126
+00:09:42.080 --> 00:09:43.480
+ah não, então ok
+
+127
+00:09:43.480 --> 00:09:48.340
+eu estou aceitando aqui o id, então está certo
+
+128
+00:09:48.340 --> 00:09:51.980
+então aqui a gente verifica se ele lança aquele erro
+
+129
+00:09:51.980 --> 00:09:53.340
+quando não existe
+
+130
+00:09:53.340 --> 00:09:56.020
+e que agora na hora da gente fazer
+
+131
+00:09:56.020 --> 00:09:57.420
+essa exclusão, então
+
+132
+00:09:57.420 --> 00:10:00.000
+eu vou ter que passar aqui
+
+133
+00:10:00.000 --> 00:10:00.660
+o id
+
+134
+00:10:00.660 --> 00:10:07.820
+depois verificar se ele
+
+135
+00:10:07.820 --> 00:10:10.020
+aqui eu estou usando
+
+136
+00:10:10.020 --> 00:10:11.440
+essa operação de software de registro
+
+137
+00:10:11.440 --> 00:10:12.620
+a gente vai fazer isso depois
+
+138
+00:10:12.620 --> 00:10:15.580
+mas aqui eu posso fazer o find
+
+139
+00:10:15.580 --> 00:10:17.480
+na verdade dá para fazer
+
+140
+00:10:17.480 --> 00:10:21.900
+um await repository
+
+141
+00:10:21.900 --> 00:10:24.020
+.findbyid
+
+142
+00:10:24.020 --> 00:10:26.560
+aí eu pego aqui novamente um await repository.findbyid
+
+143
+00:10:26.560 --> 00:10:31.280
+aí eu pego aqui novamente
+
+144
+00:10:31.280 --> 00:10:40.960
+o meu item e verifico se o deletedAt
+
+145
+00:10:40.960 --> 00:10:42.400
+não é null
+
+146
+00:10:42.400 --> 00:10:51.040
+que é isso que a gente vai fazer. Então pronto, esse aqui seria o teste, passou,
+
+147
+00:10:51.040 --> 00:11:07.840
+e agora vem aqui o teste de integração. Já tem o teste de integração aqui, então vamos jogar ele pra cá e vamos avaliar o que que eu
+
+148
+00:11:07.840 --> 00:11:10.120
+preciso tirar aqui no momento
+
+149
+00:11:10.120 --> 00:11:12.200
+esse helper aqui
+
+150
+00:11:12.200 --> 00:11:13.960
+a gente já tem, ele tá
+
+151
+00:11:13.960 --> 00:11:15.600
+num outro lugar, setup
+
+152
+00:11:15.600 --> 00:11:19.200
+o que que ele
+
+153
+00:11:19.200 --> 00:11:21.960
+tá chiando aqui comigo
+
+154
+00:11:21.960 --> 00:11:29.000
+salvei ele...
+
+155
+00:11:29.000 --> 00:11:38.000
+Está dando zika. Vou fechar tudo isso aqui e abrir de novo.
+
+156
+00:11:54.100 --> 00:11:56.880
+setup Elasticsearch global-helpers ele tá...
+
+157
+00:11:56.880 --> 00:12:07.720
+às vezes o VS Code dá umas dicas aqui também eu tenho que corrigir, tem que passar o id é igual a category.id,
+
+158
+00:12:07.720 --> 00:12:38.340
+aí aqui também eu tenho que passar a mesma coisa, aqui mais abaixo a gente faz aqui a chamada, depois faz a busca ali e verifica se o ponto deleted não é
+
+159
+00:12:38.340 --> 00:12:39.340
+nul.
+
+160
+00:12:39.340 --> 00:12:46.360
+Então vamos pegar aqui o mesmo import no outro arquivo, já que ele está dando o zika aqui pra mim.
+
+161
+00:12:46.360 --> 00:12:57.100
+A gente copia aqui o import, agora deu certo, o VS Code às vezes é a média. Então aqui a gente faz
+
+162
+00:12:57.100 --> 00:13:14.600
+o mesmo teste e aqui pra valer com o Elasticsearch. Eu estou criando uma categoria, aí essa parte aqui não precisa, isso aqui vai vir depois.
+
+163
+00:13:17.500 --> 00:13:20.020
+Esse teste aqui vai vir depois.
+
+164
+00:13:21.480 --> 00:13:29.100
+A gente só precisa da exclusão mesmo, que é criar aqui a categoria fazer a execução, aí eu consulto, vejo se o deleted at
+
+165
+00:13:29.100 --> 00:13:32.800
+não é no, poderia ver também se ele tem ali a instância de date
+
+166
+00:13:32.800 --> 00:13:33.820
+seria outra forma
+
+167
+00:13:33.820 --> 00:13:38.440
+ele deu
+
+168
+00:13:38.440 --> 00:13:56.320
+aqui Fiz o insert e aqui o execute marquei como excluído.
+
+169
+00:13:56.320 --> 00:14:15.500
+Vamos ver como que veio aqui.
+
+170
+00:14:15.500 --> 00:14:17.180
+Ele ainda está como NULL aqui.
+
+171
+00:14:17.180 --> 00:14:28.960
+Então tem algum detalhe que faltou. Passando aqui a categoria, ela foi de fato a que a gente tinha testado,
+
+172
+00:14:28.960 --> 00:14:35.320
+o update, a não ser que tenha alguma coisa que faltou aqui do Elasticsearch.
+
+173
+00:14:35.320 --> 00:14:44.620
+Category, Elasticsearch, ver aqui no update se está faltando alguma coisa.
+
+174
+00:14:46.000 --> 00:14:48.560
+ver aqui no update se está faltando alguma coisa
+
+175
+00:14:51.520 --> 00:14:56.680
+aqui estou passando, é aqui que está faltando então tenho que acrescentar aqui do meu contexto com o parâmetro que está sendo passado
+
+176
+00:14:56.680 --> 00:14:59.380
+aqui já está sendo passado, só estava faltando isso aqui
+
+177
+00:14:59.380 --> 00:15:03.620
+então ao rodar o teste, passou
+
+178
+00:15:03.620 --> 00:15:07.060
+está vendo? isso aqui seria muito complicado de descobrir
+
+179
+00:15:07.060 --> 00:15:09.000
+se eu não tivesse um teste.
+
+180
+00:15:09.320 --> 00:15:12.020
+Essas mudanças com os testes
+
+181
+00:15:12.020 --> 00:15:15.160
+acabam ficando bem mais seguras.
+
+182
+00:15:15.400 --> 00:15:17.160
+Enfim, isso é chover no molhado
+
+183
+00:15:17.160 --> 00:15:19.440
+com o estágio que a gente já fez aqui no curso.
+
+184
+00:15:19.500 --> 00:15:20.140
+Show de bola, pessoal.
+
+185
+00:15:20.220 --> 00:15:21.860
+Então fizemos aqui essa exclusão.
+
+186
+00:15:21.960 --> 00:15:24.480
+A gente já viu como que trabalha com isso aí,
+
+187
+00:15:26.680 --> 00:15:27.600
+com Clean Architecture, Domain Durant Design.
+
+188
+00:15:30.480 --> 00:15:30.920
+Eu poderia mudar o nome dessa exclusão aqui também,
+
+189
+00:15:36.940 --> 00:15:37.120
+se quisesse colocar Soft Delete, enfim, aí já seria como eu quero lidar exatamente com isso,
+
+190
+00:15:39.460 --> 00:15:40.540
+aí é cada time que escolhe.
+
+191
+00:15:44.900 --> 00:15:48.360
+Mas já está excluído e agora isso aqui vai envolver com o que a gente tem aqui na hora de fazer a busca aqui.
+
+192
+00:15:50.400 --> 00:15:53.880
+Uma categoria ou listar várias.
+
+193
+00:15:54.080 --> 00:15:57.980
+Eu não posso listar as excluídas.
+
+194
+00:15:58.240 --> 00:16:07.100
+Eu estou agregando também essa questão da exclusão lógica também para ter uma outra variação, um dos motivos também que até eu tinha esquecido de falar,
+
+195
+00:16:07.600 --> 00:16:14.640
+para a gente poder trabalhar de várias maneiras aqui, porque são dúvidas que normalmente também eu recebo bastante,
+
+196
+00:16:14.640 --> 00:16:21.400
+então eu não posso consultar aqui as excluídas. A gente vai discutir sobre como resolver essa questão,
+
+197
+00:16:22.060 --> 00:16:26.300
+então vamos seguir nossa saga, é isso aí e até a próxima.
+

@@ -1,0 +1,282 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.720
+Agora, a gente vai criar o nosso serviço onde a gente vai realmente utilizar aquele package,
+
+2
+00:00:05.720 --> 00:00:09.200
+mas antes de qualquer coisa, não é porque a gente agora está na nossa camada de infra
+
+3
+00:00:09.200 --> 00:00:13.040
+que eu tenho um pouco mais de liberdade, que a gente vai esquecer os princípios do SOLID
+
+4
+00:00:13.040 --> 00:00:14.040
+e coisas do tipo.
+
+5
+00:00:14.040 --> 00:00:18.840
+Então, para seguir a mesma linha que a gente pegou até o momento, o que eu vou fazer?
+
+6
+00:00:18.840 --> 00:00:25.560
+Vou trabalhar com interfaces, como o migrante-serviços, migrante-serviços é um novo diretório chamado
+
+7
+00:00:25.560 --> 00:00:32.640
+amqp, que é o protocolo que a gente vai trabalhar aqui para a comunicação entre os microserviços.
+
+8
+00:00:32.640 --> 00:00:49.320
+Aqui dentro eu vou criar um amqp interface, e essa interface aqui que eu vou utilizar
+
+9
+00:00:49.320 --> 00:00:54.240
+ela de forma que eu não utilize diretamente o package, ou seja, sabe aquele package que
+
+10
+00:00:54.240 --> 00:00:55.240
+a gente instalou na aula passada?
+
+11
+00:00:55.240 --> 00:00:57.840
+A gente instalou, fez a configuração, tudo bonitinho?
+
+12
+00:00:57.840 --> 00:01:01.880
+Então eu não vou utilizar ele direto, eu vou utilizar sempre a interface, se um dia
+
+13
+00:01:01.880 --> 00:01:06.120
+eu tiver que mudar o package, estou em paz, lá sempre a gente vai mudar quem faz o bind,
+
+14
+00:01:06.120 --> 00:01:07.120
+quem faz o nosso di.
+
+15
+00:01:07.120 --> 00:01:32.440
+Amqp interface, beleza, então esse que é o básico da nossa interface, eu já defini
+
+16
+00:01:33.440 --> 00:01:41.480
+que ela vai ter, então a gente tem um producer, eu vou ter dois producers, um producer, ele
+
+17
+00:01:41.480 --> 00:01:46.200
+vai conseguir tanto criar a nossa exchange, conseguir fazer o bind com a fila, sabe aquele
+
+18
+00:01:46.200 --> 00:01:50.040
+processo que a gente fez lá no início, desse módulo aqui, desse capítulo?
+
+19
+00:01:50.040 --> 00:01:56.280
+Quando a gente criou a nossa exchange, chamada dlx, pegou aquela que o microserviço Dingolem
+
+20
+00:01:56.280 --> 00:02:00.960
+criou, chamada video, fez o bind das duas, esse producer nosso vai fazer isso pra gente
+
+21
+00:02:00.960 --> 00:02:01.960
+automático.
+
+22
+00:02:01.960 --> 00:02:09.160
+Então ele vai contar aqui pra gente, retorno void, eu vou ter aqui um chamado producer
+
+23
+00:02:09.160 --> 00:02:17.640
+fanal, esse daqui não vai fazer, ou seja, não vai fazer esse bind, e por último eu
+
+24
+00:02:17.640 --> 00:02:28.120
+vou ter aqui um consumer, ele vai ser o que vai consumir, ou seja, ele vai ser o próximo
+
+25
+00:02:28.120 --> 00:02:34.200
+etapa desse nosso módulo aqui, que vai consumir os dados retornados pelo outro microserviço.
+
+26
+00:02:34.200 --> 00:02:38.040
+Então o que a gente vai precisar aqui?
+
+27
+00:02:38.040 --> 00:02:42.000
+Primeira coisa, eu vou precisar da query, qual que é a query que é, vou deixar na
+
+28
+00:02:42.000 --> 00:02:51.880
+linha de baixo, ping, eu vou deixar na linha de cima mesmo, ping, query, o que mais?
+
+29
+00:02:51.880 --> 00:02:55.520
+Quando eu for produzir uma nova query, então eu vou precisar da query, eu vou passar um
+
+30
+00:02:55.520 --> 00:03:01.600
+array como payload, que são os dados, vou chamar de message, como é que é payload?
+
+31
+00:03:01.600 --> 00:03:06.840
+Eu acho que fica mais coerente, payload, são os dados que eu estou mandando de um microserviço
+
+32
+00:03:06.840 --> 00:03:07.840
+pro outro.
+
+33
+00:03:07.840 --> 00:03:23.000
+Preciso passar qualquer exchange, então print, qualquer exchange, exchange, beleza, no nosso
+
+34
+00:03:23.000 --> 00:03:26.400
+fanout a mesma coisa, ele vai fazer a mesma coisa, a diferença é que um vai criar a
+
+35
+00:03:26.400 --> 00:03:30.520
+exchange e fazer o bind, e o outro simplesmente vai considerar que já existe, que é o que
+
+36
+00:03:30.520 --> 00:03:36.320
+a gente vai ultimamente utilizar aqui, e já trabalhar justamente com o fanout, ou seja,
+
+37
+00:03:36.320 --> 00:03:38.400
+vai trabalhar diretamente com queues do tipo fanout.
+
+38
+00:03:38.400 --> 00:03:45.320
+Então eu vou precisar da query, vou precisar do payload e exchange, beleza, no nosso consumer
+
+39
+00:03:45.320 --> 00:03:51.920
+também vou precisar da query, da exchange, então vou passar aqui a nossa query, a exchange
+
+40
+00:03:51.920 --> 00:03:57.160
+e agora no nosso consumer eu vou passar um terceiro parâmetro que é uma clouser, ou
+
+41
+00:03:57.160 --> 00:04:01.120
+seja, uma função de callback que eu vou mandar pra dentro do nosso consumer, pra falar
+
+42
+00:04:01.120 --> 00:04:08.280
+assim, quando chegar uma mensagem nessa query, eu não preciso de payload aqui, eu preciso
+
+43
+00:04:08.280 --> 00:04:17.920
+da exchange na verdade, estou confundindo, string, exchange, quando chegar uma fila nova
+
+44
+00:04:17.920 --> 00:04:23.040
+nessa query, nessa exchange, faz isso, ou seja, eu vou passar pra dentro dela uma função
+
+45
+00:04:23.040 --> 00:04:31.240
+de callback, uma clouser, então eu vou pegar aqui uma clouser, clouser, vou chamar aqui
+
+46
+00:04:31.240 --> 00:04:40.080
+de, por exemplo, callback ou clouser, é isso, vai ficar muito mais claro quando a gente
+
+47
+00:04:40.080 --> 00:04:41.080
+implementar.
+
+48
+00:04:41.080 --> 00:04:45.320
+Então a gente já tem a nossa interface, deixa eu ver se dá tempo, então eu vou criar
+
+49
+00:04:45.320 --> 00:04:53.040
+aqui o nosso serviço, agora a gente pode colocar o serviço com o nome do package mesmo,
+
+50
+00:04:53.040 --> 00:04:58.040
+bem didático mesmo, o que ele faz, qual que é o nome do nosso package, vou pegar aqui
+
+51
+00:04:58.040 --> 00:05:06.080
+pra lembrar, composer.json, fez a instalação do nosso, tá bom que a gente confere se realmente
+
+52
+00:05:06.080 --> 00:05:26.080
+fez a instalação, PHP, MQP, lib, vou criar uma clouser com esse nome, PHP, MQP, lib,
+
+53
+00:05:26.080 --> 00:05:47.520
+ou simplesmente pegar PMQP, com o sufixo service, interface, app, services, MQP, ele já vai
+
+54
+00:05:47.520 --> 00:05:54.160
+implementar a nossa interface, uma vez que implementou, ele já cheguei comigo, porque
+
+55
+00:05:54.160 --> 00:05:58.120
+agora eu preciso implementar os métodos dela, se o VSCode consegue me ajudar a completar,
+
+56
+00:05:58.120 --> 00:06:18.160
+não consegue, não tem problema, simplesmente copio aqui, e devolvo pra cá, já vou deixar
+
+57
+00:06:18.160 --> 00:06:25.000
+pra implementar, nossa clouser, eu preciso importar ela, essa é a função de callback
+
+58
+00:06:25.000 --> 00:06:31.240
+que a gente vai processar aqui dentro, beleza, e agora o que é que eu preciso fazer, simplesmente
+
+59
+00:06:31.240 --> 00:06:34.360
+fazer o bind, como que a gente faz isso, a gente vem lá no nosso provider, então dentro
+
+60
+00:06:34.360 --> 00:06:39.560
+de providers, app providers, a gente tá deixando aqui dentro de nosso app service provider,
+
+61
+00:06:39.560 --> 00:06:44.160
+aliás a gente criou um provider específico pra isso, chamado CleanAccessProvider, vou
+
+62
+00:06:44.160 --> 00:06:50.960
+continuar aqui, essa mesma pegada, então, a gente tem um bind repositório organizadinho,
+
+63
+00:06:50.960 --> 00:07:00.400
+então eu vou criar aqui, nossos binds do service, de forma que a gente trabalha desacoplado,
+
+64
+00:07:00.400 --> 00:07:04.320
+assim que eu tiver que mudar o package, simplesmente mudo essa clouser aqui, não a interface,
+
+65
+00:07:04.320 --> 00:07:12.160
+vem aqui e muda o bind, eu faço isso, app, bind, então eu vou passar a nossa clouser
+
+66
+00:07:12.160 --> 00:07:22.240
+destrata, que é justamente a nossa AMQP interface, quando eu injeto ela em qualquer
+
+67
+00:07:22.240 --> 00:07:28.240
+lugar, eu vou utilizar essa clouser que a gente acabou de criar, que é a nossa AMQP
+
+68
+00:07:28.240 --> 00:07:36.800
+service, pronto, com isso a gente já fez nosso bind aqui com sucesso, é exatamente
+
+69
+00:07:36.800 --> 00:07:43.080
+o que a gente precisa, e aqui eu posso utilizar aquele package sem medo algum, então é isso
+
+70
+00:07:43.080 --> 00:07:44.680
+aí e bora pra nossa próxima aula.
+

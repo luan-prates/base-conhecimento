@@ -85,52 +85,52 @@ _Página gerada: não edite aqui, escreva nas suas notas._
 
 Mais 4 aulas: use a busca.
 
-## Full Cycle 3.0 — 65 aulas
+## Full Cycle 3.0 — 131 aulas
 
 **Comece por estas:**
 
+- [Integrando com FastAPI](../cursos/fullcycle3/f342-microsservico-api-do-catalogo-com-python/m11-trabalhando-com-graphql/f342-m11-a05-integrando-com-fastapi.md) — Microsserviço: API do Catálogo com Python ( Back-end ), 03:00, 16 menções
 - [Criando servidor gRPC](../cursos/fullcycle3/f316-comunicacao-entre-sistemas/m05-grpc/f316-m05-a13-criando-servidor-grpc.md) — Comunicação entre sistemas, 05:13, 19 menções
 - [Conceitos iniciais](../cursos/fullcycle3/f316-comunicacao-entre-sistemas/m05-grpc/f316-m05-a03-conceitos-iniciais.md) — Comunicação entre sistemas, 06:11, 17 menções
+- [Introdução](../cursos/fullcycle3/f337-microsservico-api-do-catalogo-com-net-back/m11-api-graphql-genero/f337-m11-a01-introducao.md) — Microsserviço: API do Catálogo com .Net ( Back-end ), 03:55, 11 menções
 - [Iniciando com gRPC](../cursos/fullcycle3/f316-comunicacao-entre-sistemas/m05-grpc/f316-m05-a01-iniciando-com-grpc.md) — Comunicação entre sistemas, 01:53, 5 menções
+- [Hello World em GraphQL](../cursos/fullcycle3/f337-microsservico-api-do-catalogo-com-net-back/m06-api-graphql-categoria/f337-m06-a02-hello-world-em-graphql.md) — Microsserviço: API do Catálogo com .Net ( Back-end ), 11:50, 28 menções
 - [gRPC vs Protocol Buffers](../cursos/fullcycle3/f316-comunicacao-entre-sistemas/m05-grpc/f316-m05-a07-grpc-vs-protocol-buffers.md) — Comunicação entre sistemas, 05:31, 12 menções
 - [Fazendo geração de código com protoc](../cursos/fullcycle3/f316-comunicacao-entre-sistemas/m05-grpc/f316-m05-a11-fazendo-geracao-de-codigo-com-protoc.md) — Comunicação entre sistemas, 04:02, 7 menções
-- [Incluindo a biblioteca do graphql no projeto](../cursos/fullcycle3/f334-microsservico-api-do-catalogo-com-java-back/m05-api-graphql-de-categoria/f334-m05-a03-incluindo-a-biblioteca-do-graphql-no-projeto.md) — Microsserviço: API do Catálogo com Java ( Back-end ), 01:57, 4 menções
-- [Conceitos básicos do graphql](../cursos/fullcycle3/f334-microsservico-api-do-catalogo-com-java-back/m05-api-graphql-de-categoria/f334-m05-a02-conceitos-basicos-do-graphql.md) — Microsserviço: API do Catálogo com Java ( Back-end ), 18:16, 30 menções
-- [Criando Schema GraphQL](../cursos/fullcycle3/f316-comunicacao-entre-sistemas/m04-graphql/f316-m04-a04-criando-schema-graphql.md) — Comunicação entre sistemas, 07:36, 13 menções
 
 **Também falam do tema:**
 
+- [Incluindo a biblioteca do graphql no projeto](../cursos/fullcycle3/f334-microsservico-api-do-catalogo-com-java-back/m05-api-graphql-de-categoria/f334-m05-a03-incluindo-a-biblioteca-do-graphql-no-projeto.md) — Microsserviço: API do Catálogo com Java ( Back-end ), 01:57, 4 menções
+- [Testes e2e com graphql](../cursos/fullcycle3/f339-microsservico-api-do-catalogo-com-php-back/m13-teste-e2e/f339-m13-a07-testes-e2e-com-graphql.md) — Microsserviço: API do Catálogo com PHP ( Back-end ), 05:50, 10 menções
+- [Conceitos básicos do graphql](../cursos/fullcycle3/f334-microsservico-api-do-catalogo-com-java-back/m05-api-graphql-de-categoria/f334-m05-a02-conceitos-basicos-do-graphql.md) — Microsserviço: API do Catálogo com Java ( Back-end ), 18:16, 30 menções
+- [Criação do arquivo SearchCastMember.graphql para testes](../cursos/fullcycle3/f337-microsservico-api-do-catalogo-com-net-back/m16-api-graphql-membro-de-elenco/f337-m16-a04-criacao-do-arquivo-searchcastmember-graphql-para.md) — Microsserviço: API do Catálogo com .Net ( Back-end ), 04:11, 8 menções
+- [Criando types no graphql](../cursos/fullcycle3/f339-microsservico-api-do-catalogo-com-php-back/m10-graphql/f339-m10-a02-criando-types-no-graphql.md) — Microsserviço: API do Catálogo com PHP ( Back-end ), 07:53, 12 menções
+- [Atualizando o schema GraphQL para os testes](../cursos/fullcycle3/f337-microsservico-api-do-catalogo-com-net-back/m11-api-graphql-genero/f337-m11-a10-atualizando-o-schema-graphql-para-os-testes.md) — Microsserviço: API do Catálogo com .Net ( Back-end ), 05:59, 11 menções
+- [Teste e2e do graphql de videos](../cursos/fullcycle3/f339-microsservico-api-do-catalogo-com-php-back/m17-videos/f339-m17-a17-teste-e2e-do-graphql-de-videos.md) — Microsserviço: API do Catálogo com PHP ( Back-end ), 05:01, 8 menções
+- [Criando Schema GraphQL](../cursos/fullcycle3/f316-comunicacao-entre-sistemas/m04-graphql/f316-m04-a04-criando-schema-graphql.md) — Comunicação entre sistemas, 07:36, 13 menções
+- [Criação das Test Fixtures](../cursos/fullcycle3/f337-microsservico-api-do-catalogo-com-net-back/m16-api-graphql-membro-de-elenco/f337-m16-a03-criacao-das-test-fixtures.md) — Microsserviço: API do Catálogo com .Net ( Back-end ), 05:45, 9 menções
+- [Testando graphql com client do postman](../cursos/fullcycle3/f339-microsservico-api-do-catalogo-com-php-back/m10-graphql/f339-m10-a04-testando-graphql-com-client-do-postman.md) — Microsserviço: API do Catálogo com PHP ( Back-end ), 08:24, 12 menções
 - [Introdução ao GraphQL](../cursos/fullcycle3/f316-comunicacao-entre-sistemas/m04-graphql/f316-m04-a02-introducao-ao-graphql.md) — Comunicação entre sistemas, 04:04, 6 menções
 - [Instalando compilador e plugins](../cursos/fullcycle3/f316-comunicacao-entre-sistemas/m05-grpc/f316-m05-a08-instalando-compilador-e-plugins.md) — Comunicação entre sistemas, 05:17, 7 menções
+- [Criando query de listar categorias com graphql](../cursos/fullcycle3/f339-microsservico-api-do-catalogo-com-php-back/m10-graphql/f339-m10-a03-criando-query-de-listar-categorias-com-graphql.md) — Microsserviço: API do Catálogo com PHP ( Back-end ), 05:24, 7 menções
+- [Criando api graphql de videos](../cursos/fullcycle3/f339-microsservico-api-do-catalogo-com-php-back/m17-videos/f339-m17-a18-criando-api-graphql-de-videos.md) — Microsserviço: API do Catálogo com PHP ( Back-end ), 13:25, 3 menções
+- [Graphql](../cursos/fullcycle3/f339-microsservico-api-do-catalogo-com-php-back/m01-introducao/f339-m01-a03-graphql.md) — Microsserviço: API do Catálogo com PHP ( Back-end ), 00:43, 3 menções
+- [Criação do arquivo SearchVideo.graphql para testes](../cursos/fullcycle3/f337-microsservico-api-do-catalogo-com-net-back/m20-api-graphql-video/f337-m20-a05-criacao-do-arquivo-searchvideo-graphql-para-testes.md) — Microsserviço: API do Catálogo com .Net ( Back-end ), 01:30, 3 menções
+- [Atualização do Schema no projeto de testes e2e](../cursos/fullcycle3/f337-microsservico-api-do-catalogo-com-net-back/m20-api-graphql-video/f337-m20-a03-atualizacao-do-schema-no-projeto-de-testes-e2e.md) — Microsserviço: API do Catálogo com .Net ( Back-end ), 01:52, 3 menções
 - [gRPC HTTP2 e Protocol Buffers](../cursos/fullcycle3/f316-comunicacao-entre-sistemas/m05-grpc/f316-m05-a04-grpc-http2-e-protocol-buffers.md) — Comunicação entre sistemas, 12:07, 17 menções
 - [Fazendo setup do projeto](../cursos/fullcycle3/f316-comunicacao-entre-sistemas/m05-grpc/f316-m05-a09-fazendo-setup-do-projeto.md) — Comunicação entre sistemas, 02:23, 3 menções
+- [Definindo o Schema](../cursos/fullcycle3/f337-microsservico-api-do-catalogo-com-net-back/m11-api-graphql-genero/f337-m11-a02-definindo-o-schema.md) — Microsserviço: API do Catálogo com .Net ( Back-end ), 08:45, 13 menções
+- [Criação do client GraphQL para Categoria](../cursos/fullcycle3/f337-microsservico-api-do-catalogo-com-net-back/m06-api-graphql-categoria/f337-m06-a08-criacao-do-client-graphql-para-categoria.md) — Microsserviço: API do Catálogo com .Net ( Back-end ), 10:21, 15 menções
+- [Criação das Test Fixtures](../cursos/fullcycle3/f337-microsservico-api-do-catalogo-com-net-back/m20-api-graphql-video/f337-m20-a04-criacao-das-test-fixtures.md) — Microsserviço: API do Catálogo com .Net ( Back-end ), 05:01, 7 menções
 - [Criando o schema do graphql e o category gateway em memória](../cursos/fullcycle3/f334-microsservico-api-do-catalogo-com-java-back/m05-api-graphql-de-categoria/f334-m05-a04-criando-o-schema-do-graphql-e-o-category-gateway.md) — Microsserviço: API do Catálogo com Java ( Back-end ), 12:29, 12 menções
 - [Gerando esqueleto do servidor GraphQL](../cursos/fullcycle3/f316-comunicacao-entre-sistemas/m04-graphql/f316-m04-a03-gerando-esqueleto-do-servidor-graphql.md) — Comunicação entre sistemas, 10:50, 14 menções
 - [Testes integrados da query de categoria](../cursos/fullcycle3/f334-microsservico-api-do-catalogo-com-java-back/m05-api-graphql-de-categoria/f334-m05-a06-testes-integrados-da-query-de-categoria.md) — Microsserviço: API do Catálogo com Java ( Back-end ), 09:56, 6 menções
+- [Criando o graphql e testes e2e de genre](../cursos/fullcycle3/f339-microsservico-api-do-catalogo-com-php-back/m15-genre/f339-m15-a16-criando-o-graphql-e-testes-e2e-de-genre.md) — Microsserviço: API do Catálogo com PHP ( Back-end ), 08:21, 6 menções
+- [Instalar o elasticsearch e o graphql](../cursos/fullcycle3/f339-microsservico-api-do-catalogo-com-php-back/m08-configurando-framework/f339-m08-a06-instalar-o-elasticsearch-e-o-graphql.md) — Microsserviço: API do Catálogo com PHP ( Back-end ), 02:59, 4 menções
 - [Implementando QueryCourses](../cursos/fullcycle3/f316-comunicacao-entre-sistemas/m04-graphql/f316-m04-a11-implementando-querycourses.md) — Comunicação entre sistemas, 04:17, 5 menções
+- [Atualização do Schema no projeto de testes e2e](../cursos/fullcycle3/f337-microsservico-api-do-catalogo-com-net-back/m16-api-graphql-membro-de-elenco/f337-m16-a02-atualizacao-do-schema-no-projeto-de-testes-e2e.md) — Microsserviço: API do Catálogo com .Net ( Back-end ), 07:08, 9 menções
+- [Criar graphql e teste e2e de cast members](../cursos/fullcycle3/f339-microsservico-api-do-catalogo-com-php-back/m16-cast-members/f339-m16-a08-criar-graphql-e-teste-e2e-de-cast-members.md) — Microsserviço: API do Catálogo com PHP ( Back-end ), 07:44, 6 menções
+- [Definindo nosso GraphQL schema](../cursos/fullcycle3/f342-microsservico-api-do-catalogo-com-python/m11-trabalhando-com-graphql/f342-m11-a01-definindo-nosso-graphql-schema.md) — Microsserviço: API do Catálogo com Python ( Back-end ), 11:38, 16 menções
 - [Montando servidor GraphQL](../cursos/fullcycle3/f331-portal-do-usuario-codeflix-react-js-front-end/m04-graphql/f331-m04-a01-montando-servidor-graphql.md) — Portal do usuário - Codeflix - React.js (Front-end), 14:43, 18 menções
-- [Formatos de comunicação](../cursos/fullcycle3/f316-comunicacao-entre-sistemas/m05-grpc/f316-m05-a05-formatos-de-comunicacao.md) — Comunicação entre sistemas, 06:16, 6 menções
-- [Boas-vindas ao módulo de api graphql de categoria](../cursos/fullcycle3/f334-microsservico-api-do-catalogo-com-java-back/m05-api-graphql-de-categoria/f334-m05-a01-boas-vindas-ao-modulo-de-api-graphql-de-categoria.md) — Microsserviço: API do Catálogo com Java ( Back-end ), 01:13, 2 menções
-- [Utilizando client GraphQL](../cursos/fullcycle3/f331-portal-do-usuario-codeflix-react-js-front-end/m04-graphql/f331-m04-a02-utilizando-client-graphql.md) — Portal do usuário - Codeflix - React.js (Front-end), 14:46, 16 menções
-- [REST vs gRPC](../cursos/fullcycle3/f316-comunicacao-entre-sistemas/m05-grpc/f316-m05-a06-rest-vs-grpc.md) — Comunicação entre sistemas, 04:58, 4 menções
-- [Gerando esqueleto de nossa aplicação](../cursos/fullcycle3/f316-comunicacao-entre-sistemas/m04-graphql/f316-m04-a05-gerando-esqueleto-de-nossa-aplicacao.md) — Comunicação entre sistemas, 06:40, 5 menções
-- [Implementando a query de categoria](../cursos/fullcycle3/f334-microsservico-api-do-catalogo-com-java-back/m05-api-graphql-de-categoria/f334-m05-a07-implementando-a-query-de-categoria.md) — Microsserviço: API do Catálogo com Java ( Back-end ), 08:55, 4 menções
-- [Criando o schema do graphql e o video gateway em memória](../cursos/fullcycle3/f334-microsservico-api-do-catalogo-com-java-back/m20-api-graphql-de-video/f334-m20-a01-criando-o-schema-do-graphql-e-o-video-gateway-em.md) — Microsserviço: API do Catálogo com Java ( Back-end ), 14:23, 6 menções
-- [Polimento dos testes e das configurações](../cursos/fullcycle3/f334-microsservico-api-do-catalogo-com-java-back/m05-api-graphql-de-categoria/f334-m05-a08-polimento-dos-testes-e-das-configuracoes.md) — Microsserviço: API do Catálogo com Java ( Back-end ), 08:35, 4 menções
-- [Interagindo com evans](../cursos/fullcycle3/f316-comunicacao-entre-sistemas/m05-grpc/f316-m05-a14-interagindo-com-evans.md) — Comunicação entre sistemas, 07:31, 4 menções
-- [Fazendo queries de Category](../cursos/fullcycle3/f316-comunicacao-entre-sistemas/m04-graphql/f316-m04-a08-fazendo-queries-de-category.md) — Comunicação entre sistemas, 05:26, 3 menções
-- [Configuração de testes integrados do graphql](../cursos/fullcycle3/f334-microsservico-api-do-catalogo-com-java-back/m05-api-graphql-de-categoria/f334-m05-a05-configuracao-de-testes-integrados-do-graphql.md) — Microsserviço: API do Catálogo com Java ( Back-end ), 01:49, 1 menções
-- [TDD e implementando a mutation de salvar video](../cursos/fullcycle3/f334-microsservico-api-do-catalogo-com-java-back/m20-api-graphql-de-video/f334-m20-a06-tdd-e-implementando-a-mutation-de-salvar-video.md) — Microsserviço: API do Catálogo com Java ( Back-end ), 25:12, 4 menções
-- [Testes de regressão manual via graphql](../cursos/fullcycle3/f334-microsservico-api-do-catalogo-com-java-back/m12-api-graphql-de-cast-member/f334-m12-a04-testes-de-regressao-manual-via-graphql.md) — Microsserviço: API do Catálogo com Java ( Back-end ), 03:59, 1 menções
-- [Dados encadeados](../cursos/fullcycle3/f316-comunicacao-entre-sistemas/m04-graphql/f316-m04-a12-dados-encadeados.md) — Comunicação entre sistemas, 16:40, 5 menções
-- [Trabalhando com streams bidirecionais](../cursos/fullcycle3/f316-comunicacao-entre-sistemas/m05-grpc/f316-m05-a19-trabalhando-com-streams-bidirecionais.md) — Comunicação entre sistemas, 07:45, 2 menções
-- [Criando resolver para Category](../cursos/fullcycle3/f316-comunicacao-entre-sistemas/m04-graphql/f316-m04-a06-criando-resolver-para-category.md) — Comunicação entre sistemas, 10:15, 3 menções
-- [Testes integrados da query de video](../cursos/fullcycle3/f334-microsservico-api-do-catalogo-com-java-back/m20-api-graphql-de-video/f334-m20-a02-testes-integrados-da-query-de-video.md) — Microsserviço: API do Catálogo com Java ( Back-end ), 12:56, 2 menções
-- [Implementando a mutation de salvar categoria](../cursos/fullcycle3/f334-microsservico-api-do-catalogo-com-java-back/m05-api-graphql-de-categoria/f334-m05-a09-implementando-a-mutation-de-salvar-categoria.md) — Microsserviço: API do Catálogo com Java ( Back-end ), 10:35, 2 menções
-- [Finalizando encadeamento de categorias](../cursos/fullcycle3/f316-comunicacao-entre-sistemas/m04-graphql/f316-m04-a13-finalizando-encadeamento-de-categorias.md) — Comunicação entre sistemas, 08:38, 2 menções
-- [Testes integrados da mutation de salvar categoria](../cursos/fullcycle3/f334-microsservico-api-do-catalogo-com-java-back/m05-api-graphql-de-categoria/f334-m05-a10-testes-integrados-da-mutation-de-salvar-categoria.md) — Microsserviço: API do Catálogo com Java ( Back-end ), 13:31, 2 menções
-- [Polimento dos testes e das configurações](../cursos/fullcycle3/f334-microsservico-api-do-catalogo-com-java-back/m20-api-graphql-de-video/f334-m20-a04-polimento-dos-testes-e-das-configuracoes.md) — Microsserviço: API do Catálogo com Java ( Back-end ), 23:27, 3 menções
-- [Criando nosso protofile](../cursos/fullcycle3/f316-comunicacao-entre-sistemas/m05-grpc/f316-m05-a10-criando-nosso-protofile.md) — Comunicação entre sistemas, 07:03, 1 menções
-- [Trabalhando com stream](../cursos/fullcycle3/f316-comunicacao-entre-sistemas/m05-grpc/f316-m05-a18-trabalhando-com-stream.md) — Comunicação entre sistemas, 09:06, 1 menções
 
-Mais 25 aulas: use a busca.
+Mais 91 aulas: use a busca.

@@ -1,0 +1,910 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.560
+Salve, beleza? Continuamos a passar aqui a nossa API do catálogo.
+
+2
+00:00:04.200 --> 00:00:14.700
+Agora nós vamos implementar esse criteria pattern para poder nos ajudar a organizar essa situação de consultar os registros,
+
+3
+00:00:14.700 --> 00:00:17.480
+tanto excluídos quanto não excluídos.
+
+4
+00:00:17.760 --> 00:00:24.400
+Na verdade, a gente pode até deixar ali como padrão, quando eu estou consultando de forma normal,
+
+5
+00:00:24.400 --> 00:00:24.540
+como padrão quando eu estou consultando de forma normal,
+
+6
+00:00:28.360 --> 00:00:30.900
+ele recupera os registros tanto excluídos de forma lógica e os registros normais.
+
+7
+00:00:31.600 --> 00:00:37.040
+Mas eu preciso de uma maneira mais fácil
+
+8
+00:00:37.040 --> 00:00:41.060
+de recuperar os registros fora os excluídos,
+
+9
+00:00:41.220 --> 00:00:43.040
+que são aqueles casos de uso de consulta,
+
+10
+00:00:43.420 --> 00:00:50.860
+que são os casos de uso que são acessíveis diretamente pelos usuários. Então, vamos aqui para ver como ficou essa
+
+11
+00:00:50.860 --> 00:00:59.940
+implementação. Primeiro, eu tenho... deixa eu pegar aqui os arquivos que eu fiz o
+
+12
+00:00:59.940 --> 00:01:06.440
+commit aqui. Então, esse aqui vai ser o primeiro arquivo, eu quero abrir o arquivo.
+
+13
+00:01:09.000 --> 00:01:15.680
+Então nós vamos ter um I criteria, vai ter um apply criteria passando aqui o contexto,
+
+14
+00:01:16.000 --> 00:01:21.100
+como eu estou colocando o contexto, isso aqui serve também se a gente quiser criar critérios
+
+15
+00:01:21.100 --> 00:01:27.060
+por repositório em memória, algo genérico, então n e retorna um n aqui.
+
+16
+00:01:27.580 --> 00:01:32.140
+Esse contrato não especifica o que ele recebe e o que ele devolve,
+
+17
+00:01:32.320 --> 00:01:37.800
+mas ele está deixando claro que eu preciso receber alguma coisa e devolver alguma coisa, com aquele método ali.
+
+18
+00:01:38.700 --> 00:01:49.080
+Então cada repositório que a gente tiver a partir de agora vai implementar esses dois métodos aqui. Esse ignore soft delete, que é para poder ignorar os registros
+
+19
+00:01:49.080 --> 00:01:53.400
+que estão excluídos, e para poder limpar o escopo.
+
+20
+00:01:53.460 --> 00:01:55.820
+O escopo tem relação com o criteria que a gente viu.
+
+21
+00:01:56.620 --> 00:02:00.660
+Eu acho que vai ser interessante a gente veja aqui, por exemplo,
+
+22
+00:02:00.660 --> 00:02:01.880
+o getCategory.
+
+23
+00:02:09.540 --> 00:02:14.820
+por exemplo, o getCategory. Eu quero buscar a categoria, mas essa categoria não pode estar excluída, tem que estar ativa. Poderia muito bem colocar aqui um deletedAt igual a null,
+
+24
+00:02:14.820 --> 00:02:19.920
+mas seria uma opção da gente implementar, não teria problema nenhum fazer dessa forma aqui,
+
+25
+00:02:19.920 --> 00:02:26.800
+mas a questão vai mais quando às vezes a gente precisa fazer um controle de quando ela é diferente de nula.
+
+26
+00:02:27.260 --> 00:02:32.240
+Como é que eu vou descrever essa situação aqui?
+
+27
+00:02:32.520 --> 00:02:48.300
+Então, o escopo é quando eu tenho um contexto que eu quero fazer ali a busca dos meus dados, ele vai ser aplicado de uma forma global e ele pode atingir qualquer
+
+28
+00:02:48.300 --> 00:02:52.020
+consulta que vai ter em uma chamada de método de
+
+29
+00:02:52.020 --> 00:02:55.900
+repositório. Então, eu posso fazer esse
+
+30
+00:02:55.900 --> 00:02:59.880
+ignore soft deleted, então isso aqui fica bem legal, fica deixando
+
+31
+00:02:59.880 --> 00:03:03.820
+claro que eu quero ignorar os excluídos, eu poderia ter
+
+32
+00:03:03.820 --> 00:03:05.480
+um outro nome para isso.
+
+33
+00:03:06.820 --> 00:03:10.740
+Então, significa que ele vai considerar isso aqui também na hora de fazer a busca.
+
+34
+00:03:10.860 --> 00:03:13.840
+Então, eu deixo o meu find aqui mais livre.
+
+35
+00:03:13.840 --> 00:03:17.180
+E eu posso ter escopos combinados também.
+
+36
+00:03:17.420 --> 00:03:22.940
+Vou ter um outro etc, etc aqui para poder fazer alguma outra coisa.
+
+37
+00:03:23.040 --> 00:03:26.460
+Até o active, se eu quisesse, poderia colocar também como Scope.
+
+38
+00:03:26.540 --> 00:03:28.140
+Como que isso vai funcionar no final das contas?
+
+39
+00:03:28.840 --> 00:03:32.480
+Então, eu posso ter métodos, posso colocar até um Scope no final, se eu quiser.
+
+40
+00:03:33.020 --> 00:03:35.600
+Esses métodos vão trabalhar com o Fluent Pattern,
+
+41
+00:03:35.780 --> 00:03:38.260
+a gente vai sempre retornar à instância do próprio repositório.
+
+42
+00:03:38.260 --> 00:03:42.380
+E eu posso limpar esses Scopes, porque uma vez que eu vou chamar esse Scope,
+
+43
+00:03:45.500 --> 00:03:46.280
+porque uma vez que eu vou chamar esse scope, é que ele é aplicado se eu fizer outras consultas logo após,
+
+44
+00:03:52.280 --> 00:03:52.360
+ele vai acabar aplicando aqui essa questão de ignorar os não excludes.
+
+45
+00:03:55.900 --> 00:03:56.600
+Então tem que limpar para o repositório voltar ao estado inicial.
+
+46
+00:04:02.020 --> 00:04:02.480
+Nessa variável aqui, nós vamos armazenar os scopes aplicados, que vão ser critérios.
+
+47
+00:04:05.120 --> 00:04:12.000
+Mas diferente de buscar pelos critérios, que eu vou combinando eles, os escopos, acaba sendo aplicado em todos os métodos. A gente
+
+48
+00:04:12.000 --> 00:04:16.020
+vai ver o que vai acontecer com o scope na hora que a gente vê aqui o
+
+49
+00:04:16.020 --> 00:04:20.640
+repositório de categoria. Então aqui eu guardo todos com o mapa
+
+50
+00:04:20.640 --> 00:04:27.320
+justamente para poder ter um controle e não repetir, porque aí, por exemplo, se eu faço um new
+
+51
+00:04:27.320 --> 00:04:31.820
+criteria XPTO, eu não vou
+
+52
+00:04:31.820 --> 00:04:35.620
+conseguir saber se eu já tenho esse cara aqui, a não ser que eu veja,
+
+53
+00:04:36.220 --> 00:04:39.800
+pegue a instância do objeto, verifique o
+
+54
+00:04:39.800 --> 00:04:44.040
+ponto name dele ali, então eu posso colocar uma string para saber se eu já
+
+55
+00:04:44.040 --> 00:04:48.120
+apliquei aquele critério ali para não aplicar duas vezes, depois a gente tem uma surpresa.
+
+56
+00:04:48.820 --> 00:04:51.560
+Então agora na hora que a gente vai implementar, o que vai acontecer?
+
+57
+00:04:52.980 --> 00:04:56.120
+Eu vou pegar o scope, que já está declarado lá no topo
+
+58
+00:04:56.120 --> 00:05:00.000
+do meu repositório, então eu vou colocar uma string qualquer, estou pegando a própria referência
+
+59
+00:05:00.000 --> 00:05:07.900
+do scope que eu criei para poder ignorar esses não excluídos e inicio esse scope. E aí esse scope, ele vai ser
+
+60
+00:05:07.900 --> 00:05:10.640
+o que a gente viu na última aula, ele vai
+
+61
+00:05:10.640 --> 00:05:16.000
+verificar que o must not, na verdade a gente está querendo
+
+62
+00:05:16.000 --> 00:05:19.880
+não pegar o que
+
+63
+00:05:19.880 --> 00:05:24.280
+tem deleted at, é assim que a gente faz um diferente de null no Elasticsearch.
+
+64
+00:05:24.680 --> 00:05:28.440
+Então quando ele vê que tem algum valor no deleted at do documento,
+
+65
+00:05:28.440 --> 00:05:31.960
+ele não vai retornar, must not, não deve
+
+66
+00:05:31.960 --> 00:05:36.440
+fazer, não deve trazer tal registro.
+
+67
+00:05:37.480 --> 00:05:40.080
+E é aquela análise que a gente fez aqui,
+
+68
+00:05:40.620 --> 00:05:43.800
+eu expliquei na última aula, que a gente tem que continuar concatenando as coisas,
+
+69
+00:05:44.260 --> 00:05:46.720
+porque é um criteria, então fica aqui.
+
+70
+00:05:47.160 --> 00:05:50.460
+Na hora que eu for aplicar esse scope, cadê o meu apply?
+
+71
+00:05:51.420 --> 00:05:54.160
+Eu vou passar a carry da minha consulta,
+
+72
+00:05:54.400 --> 00:05:58.600
+e aí eu aplico todos os meus scopes fazendo o apply criteria,
+
+73
+00:05:58.820 --> 00:06:00.700
+então eu iniciei com a carry que é passada,
+
+74
+00:06:01.140 --> 00:06:03.440
+ela vai modificando a carry com o reduce,
+
+75
+00:06:03.440 --> 00:06:06.980
+e aí depois eu retorno o resultado disso aqui, né?
+
+76
+00:06:08.240 --> 00:06:12.180
+Vou acabar retornando esse resultado. Então, por exemplo, na hora
+
+77
+00:06:12.180 --> 00:06:16.220
+que eu for excluir, eu posso querer
+
+78
+00:06:16.220 --> 00:06:20.140
+aplicar algum escopo, então ele está sendo aplicado aqui. Na hora que eu
+
+79
+00:06:20.140 --> 00:06:23.720
+for atualizar, que envolve consulta também,
+
+80
+00:06:24.120 --> 00:06:27.720
+eu aplico meu escopo. Na hora que eu vou fazer o
+
+81
+00:06:27.720 --> 00:06:31.900
+ExistById, também eu aplico o meu escopo. Então, todos vão ter
+
+82
+00:06:31.900 --> 00:06:35.980
+essa aplicação do escopo. O FindAll também, a mesma
+
+83
+00:06:35.980 --> 00:06:40.000
+coisa. Os únicos métodos que eu não vou fazer aqui a aplicação do
+
+84
+00:06:40.000 --> 00:06:43.640
+escopo, vão ser nos inserts. Não tem consulta nenhuma
+
+85
+00:06:43.640 --> 00:06:47.720
+sendo feita. Aqui eu não tenho os escopos, vão ser nos insetos, né? Não tem consulta nenhuma sendo feita, é que eu não tenho os escopos, mas daqui pra baixo
+
+86
+00:06:47.720 --> 00:06:52.000
+eu tenho. Então, aqui eu quero ignorar e também no list
+
+87
+00:06:52.000 --> 00:06:56.140
+all. Eu não preciso fazer mais nada a não ser
+
+88
+00:06:56.140 --> 00:06:57.860
+fazer um ignore soft delete.
+
+89
+00:07:01.080 --> 00:07:03.680
+A partir de agora, todo repositório vai implementar
+
+90
+00:07:03.680 --> 00:07:05.820
+esses dois métodos aqui.
+
+91
+00:07:05.820 --> 00:07:14.080
+E o apply eu deixei para que cada um faça, porque vai ser um método que não é acessível fora.
+
+92
+00:07:14.300 --> 00:07:22.980
+Então eu coloquei ele aqui embaixo como private, porque não tem sentido a gente ter isso aqui.
+
+93
+00:07:23.000 --> 00:07:23.680
+porque não tem sentido a gente ter isso aqui.
+
+94
+00:07:28.060 --> 00:07:28.760
+Então, nós temos aqui na parte do Elasticsearch,
+
+95
+00:07:33.220 --> 00:07:33.380
+a nossa infraestrutura aqui.
+
+96
+00:07:34.780 --> 00:07:36.880
+Onde eu coloquei esse critério?
+
+97
+00:07:40.900 --> 00:07:41.000
+O critério eu coloquei aqui, é porque o critério vai ser reusado,
+
+98
+00:07:42.580 --> 00:07:43.060
+então eu coloquei aqui na parte de Shared,
+
+99
+00:07:46.940 --> 00:07:51.580
+mas eu posso ter os critérios específicos de categoria implementar aquele search lá se for necessário, então ficaria aqui exatamente
+
+100
+00:07:51.580 --> 00:07:55.960
+nessa pasta. Também eu tenho o repositório em memória que eu fiz
+
+101
+00:07:55.960 --> 00:07:59.700
+modificação, então deixa eu encurtar aqui esse Shared
+
+102
+00:07:59.700 --> 00:08:04.200
+então aqui na parte de domain, que o repositório está aqui
+
+103
+00:08:04.200 --> 00:08:07.800
+criteria interface está nessa pasta,
+
+104
+00:08:08.700 --> 00:08:12.440
+aí a gente fez essa mudança, tem o critério em memória,
+
+105
+00:08:12.900 --> 00:08:17.460
+no caso em memória, ao invés de passar a carry, eu vou passar os dados.
+
+106
+00:08:17.460 --> 00:08:22.020
+Então se eu vou aplicar o critério aqui para o soft delete,
+
+107
+00:08:22.320 --> 00:08:26.100
+vai ser, eu quero filtrar todo que não esteja excluído.
+
+108
+00:08:26.520 --> 00:08:30.260
+Aí eu crio um método aqui para poder ficar fácil, porque essa restrição aqui ia causar
+
+109
+00:08:30.260 --> 00:08:35.840
+menos legibilidade. Então, eu estou vendo se tem deleteAdded na entidade, e aí se esse
+
+110
+00:08:35.840 --> 00:08:43.220
+deleteAdded é diferente de null, ele está excluído, caso contrário vai ser falso aqui.
+
+111
+00:08:43.740 --> 00:08:46.220
+Também se não tiver o deleteAdded, ele não está excluído.
+
+112
+00:08:46.840 --> 00:08:49.360
+Então, no caso aqui do repositório em memória,
+
+113
+00:08:49.620 --> 00:08:51.080
+a gente implementa lá o scope,
+
+114
+00:08:52.440 --> 00:08:54.780
+e aí eu vou aplicar o scope nos métodos.
+
+115
+00:08:54.900 --> 00:08:57.300
+Então, vou aplicando aqui no findById,
+
+116
+00:08:57.300 --> 00:08:59.040
+eu não apliquei porque eu apliquei no get.
+
+117
+00:08:59.720 --> 00:09:02.140
+Então, eu apliquei aqui, antes de fazer o find,
+
+118
+00:09:07.680 --> 00:09:15.360
+primeiro eu vou lá e aplico o escopo. Poderia aplicar o escopo depois também se eu quisesse. Então aqui eu aplico o escopo, antes de fazer o filter, também nos métodos, aí eu tenho
+
+119
+00:09:15.360 --> 00:09:20.800
+que aplicar também no update que já está aqui no get e no delete também.
+
+120
+00:09:20.800 --> 00:09:30.420
+Aqui é o applyS. E aqui no get. Quando eu quero pesquisar, antes de fazer o find, ele já delimita com o scope.
+
+121
+00:09:30.540 --> 00:09:48.200
+Então, o mesmo código que a gente tem lá do Elasticsearch, aqui é a aplicação do scope. Quando eu quero fazer o clear ali. Eu já acrescentei também testes para poder contemplar
+
+122
+00:09:48.200 --> 00:09:52.220
+isso, então agora o meu agregado aqui do teste de memória, ele tem o deleted
+
+123
+00:09:52.220 --> 00:09:56.160
+at, então a gente vai ter, por exemplo, quando eu faço o find
+
+124
+00:09:56.160 --> 00:09:58.100
+aí eu tenho aqui uma
+
+125
+00:09:58.100 --> 00:10:04.300
+um agregado que está excluído. Se eu aplicar o scope, eu tenho que testar
+
+126
+00:10:04.300 --> 00:10:06.280
+todos os métodos com o scope, pelo menos,
+
+127
+00:10:06.380 --> 00:10:08.740
+só para ver se o scope está sendo aplicado de forma correta.
+
+128
+00:10:09.460 --> 00:10:15.020
+Então, se eu fizer aqui o findOneBy, que aqui em cima eu já testei que é possível fazer pesquisa,
+
+129
+00:10:15.020 --> 00:10:18.220
+com ele excluído, eu vou ter como null.
+
+130
+00:10:18.720 --> 00:10:26.740
+Então, vou dando aqui os testes, para garantir que está tudo ok
+
+131
+00:10:26.740 --> 00:10:29.340
+a gente tem que ir passando em cada um dos testes
+
+132
+00:10:29.340 --> 00:10:31.000
+fica aí no commit para vocês darem uma olhada
+
+133
+00:10:31.000 --> 00:10:31.980
+sempre a mesma história
+
+134
+00:10:31.980 --> 00:10:34.280
+estou fazendo aqui agora o
+
+135
+00:10:34.280 --> 00:10:36.400
+qual que é esse método aqui, findOneBy
+
+136
+00:10:36.400 --> 00:10:39.220
+aplica-se também aqui
+
+137
+00:10:42.480 --> 00:10:44.460
+retorna todas as entidades e tudo mais
+
+138
+00:10:44.460 --> 00:10:45.060
+então a gente tem que fazer retorna todas as entidades e tudo mais.
+
+139
+00:10:47.740 --> 00:10:50.520
+Então, a gente tem que fazer mudança, cadê o repositório
+
+140
+00:10:50.520 --> 00:10:55.340
+categoria, a parte da infraestrutura
+
+141
+00:10:55.340 --> 00:11:00.400
+nos testes vai acabar mudando, por exemplo, quando eu tenho
+
+142
+00:11:00.400 --> 00:11:02.700
+o find, deixa eu ver aqui no
+
+143
+00:11:02.700 --> 00:11:05.080
+S1S só, aí eu quero fazer o find, deixa eu ver aqui no... tem um S só.
+
+144
+00:11:06.340 --> 00:11:08.320
+Aí eu quero fazer o find by ID
+
+145
+00:11:08.320 --> 00:11:09.560
+utilizando o escopo.
+
+146
+00:11:10.440 --> 00:11:12.020
+Ele existe lá na base de dados,
+
+147
+00:11:12.120 --> 00:11:13.800
+mas eu quero pesquisar que não esteja excluído.
+
+148
+00:11:14.620 --> 00:11:16.520
+Então a gente vai fazendo esses testes aqui.
+
+149
+00:11:17.920 --> 00:11:19.600
+Eu posso marcar ele...
+
+150
+00:11:19.600 --> 00:11:21.340
+Sempre a gente está marcando como excluído,
+
+151
+00:11:21.440 --> 00:11:24.440
+depois faz o update e faz o teste que tem que fazer embaixo.
+
+152
+00:11:29.240 --> 00:11:37.340
+Então vamos rodar aqui mais uma vez. Pronto. Inclusive deixa eu ver se eu tenho algum teste aqui na parte de use cases.
+
+153
+00:11:37.340 --> 00:11:43.920
+Por exemplo aqui no get, a gente poderia fazer
+
+154
+00:11:42.760 --> 00:11:43.760
+A gente poderia fazer...
+
+155
+00:11:48.760 --> 00:11:54.760
+Eu acho que no do save que eu fiz...
+
+156
+00:11:57.760 --> 00:12:01.760
+A gente poderia fazer testes aqui...
+
+157
+00:12:04.660 --> 00:12:08.360
+Ah não, no caso do save não precisa fazer, porque quando a gente está recebendo esse dado sincronizado ali,
+
+158
+00:12:08.420 --> 00:12:13.120
+não tem que desconsiderar se está excluído, a gente continua sincronizando ele.
+
+159
+00:12:13.220 --> 00:12:18.140
+No caso seria só do list e do get mesmo que acabam utilizando esses dois aqui, por exemplo.
+
+160
+00:12:19.120 --> 00:12:28.280
+Vou fazer aqui o de integração, porque eu tenho o caso em que eu consultei aqui algo que não existe,
+
+161
+00:12:28.280 --> 00:12:38.400
+mas se eu criar uma categoria, category fake, aí eu uso o repositório para poder fazer
+
+162
+00:12:38.400 --> 00:12:47.760
+o insert dela, na verdade eu posso até já marcar ela como excluída
+
+163
+00:12:47.760 --> 00:12:54.680
+aí se eu marcar ela como excluída e fizer a consulta
+
+164
+00:12:54.680 --> 00:13:00.820
+ela existe, mas ela vai lançar o erro por causa do ignore soft delete
+
+165
+00:13:00.820 --> 00:13:03.020
+então vou executar aqui
+
+166
+00:13:03.020 --> 00:13:04.740
+tá vendo?
+
+167
+00:13:08.400 --> 00:13:16.320
+então passou né posso aplicar isso aqui também para o lixo né
+
+168
+00:13:16.320 --> 00:13:20.000
+tem aqui o teste de integração
+
+169
+00:13:21.320 --> 00:13:30.540
+se você quiser se aproveitar aqui ó faço umategory 1 marcado como excluído, aí eu faço aqui um update dele.
+
+170
+00:13:32.160 --> 00:13:36.340
+Aí na hora de fazer a consulta, a gente só vai ter 1.
+
+171
+00:13:37.120 --> 00:13:44.600
+E aí dá para poder avaliar aqui somente os dados que foram retornados da Categoria 2, que não está excluída.
+
+172
+00:13:48.120 --> 00:13:49.120
+Aí, show de bola.
+
+173
+00:13:49.800 --> 00:13:53.200
+Então, pessoal, isso aqui é um design que a gente pode escolher,
+
+174
+00:13:53.320 --> 00:13:56.600
+como eu falei na aula anterior,
+
+175
+00:13:57.360 --> 00:13:59.960
+a gente tem que tomar muito cuidado na hora de tomar a decisão
+
+176
+00:13:59.960 --> 00:14:01.760
+de como a gente vai fazer essas coisas,
+
+177
+00:14:01.760 --> 00:14:03.680
+porque muitas vezes as coisas são mais simples,
+
+178
+00:14:03.680 --> 00:14:04.520
+de como a gente vai fazer essas coisas, porque muitas vezes as coisas são mais simples e um deleted
+
+179
+00:14:04.520 --> 00:14:11.800
+igual a null aqui seria suficiente, mas vai chegar um momento ali que você
+
+180
+00:14:11.800 --> 00:14:15.740
+tem que às vezes lidar com os excluídos e aí como
+
+181
+00:14:15.740 --> 00:14:19.580
+você vai começar a trabalhar dessa forma aqui, diferente de null
+
+182
+00:14:19.580 --> 00:14:23.940
+você vai ter que descrever isso de alguma forma, então isso aqui acaba ajudando
+
+183
+00:14:23.940 --> 00:14:25.780
+o conceito de scope,
+
+184
+00:14:25.880 --> 00:14:27.480
+ele muda todos os métodos.
+
+185
+00:14:27.640 --> 00:14:32.180
+O criteria vai acabar fazendo com que a gente tenha um search by criteria,
+
+186
+00:14:32.260 --> 00:14:34.300
+que você vai pesquisar pelos critérios.
+
+187
+00:14:35.380 --> 00:14:37.880
+Ele é baseado somente nos critérios, um método independente.
+
+188
+00:14:38.020 --> 00:14:42.440
+O scope afeta vários métodos do repositório,
+
+189
+00:14:43.100 --> 00:14:44.800
+então também é uma abordagem interessante.
+
+190
+00:14:48.180 --> 00:14:52.900
+Mas lembre-se, essas consultas que a gente está usando aqui são consultas muito simples e leves.
+
+191
+00:14:53.200 --> 00:14:55.340
+Então, o repositório aqui cabe muito bem.
+
+192
+00:14:55.340 --> 00:14:59.720
+Se a gente começar a trabalhar com consultas mais complexas,
+
+193
+00:15:00.140 --> 00:15:04.340
+aí criar um carrying, eu não gosto muito de...
+
+194
+00:15:05.300 --> 00:15:10.520
+A gente até poderia usar aqui o ESClient direto e já fazer a consulta aqui.
+
+195
+00:15:10.700 --> 00:15:12.540
+Se eu quero só retornar os dados.
+
+196
+00:15:13.020 --> 00:15:18.200
+Mas possivelmente a gente vai acabar tendo alguns use cases de consulta.
+
+197
+00:15:18.600 --> 00:15:21.860
+Então organizar uma camada, uma espécie de repositório,
+
+198
+00:15:22.060 --> 00:15:24.620
+porém que não tenha essa cumplicidade com o DDD.
+
+199
+00:15:26.460 --> 00:15:28.200
+Então usar esse carry vai ser bem mais interessante
+
+200
+00:15:28.200 --> 00:15:30.460
+e esse conceito acaba sendo aplicado lá também
+
+201
+00:15:30.460 --> 00:15:32.040
+por você não criar, ah, eu criei um carry
+
+202
+00:15:32.040 --> 00:15:34.560
+então eu posso ter 500 métodos de find
+
+203
+00:15:34.560 --> 00:15:36.600
+não, você não precisa ter 500 métodos de find
+
+204
+00:15:36.600 --> 00:15:38.700
+você faz
+
+205
+00:15:38.700 --> 00:15:40.560
+essa organização aí com esse design pattern
+
+206
+00:15:40.560 --> 00:15:42.760
+e você tem um carry sustentável
+
+207
+00:15:42.760 --> 00:15:47.660
+que vai ser refatorado ao longo do tempo e fica fácil para poder lidar.
+
+208
+00:15:47.840 --> 00:15:53.380
+Mas é aquela coisa, você sente o sintoma, você vê que é necessário.
+
+209
+00:15:53.580 --> 00:15:57.780
+Não acrescente esse design pattern ou qualquer outro design pattern sem necessidade.
+
+210
+00:15:58.940 --> 00:16:02.220
+Sempre o que vale muito bem, eu gosto muito do...
+
+211
+00:16:02.220 --> 00:16:03.660
+Eu já falei disso no curso anterior.
+
+212
+00:16:04.540 --> 00:16:10.360
+Eu sou muito a favor da intuição, o Evans fala muito disso no domínio do Rendesign,
+
+213
+00:16:10.940 --> 00:16:13.980
+porque quando você vai evoluindo na área de programação,
+
+214
+00:16:14.560 --> 00:16:18.860
+a sua intuição é um bom caminho para você poder ter um termômetro
+
+215
+00:16:18.860 --> 00:16:21.880
+do que você precisa fazer, qual decisão você precisa tomar.
+
+216
+00:16:22.420 --> 00:16:24.040
+Mas maravilha, pessoal, show de bola.
+
+217
+00:16:24.420 --> 00:16:26.160
+Então a gente fecha aqui os nossos
+
+218
+00:16:26.160 --> 00:16:27.960
+casos de uso de categoria.
+
+219
+00:16:29.080 --> 00:16:29.920
+Antes da gente ir lá
+
+220
+00:16:29.920 --> 00:16:32.080
+pra terminar o restante da parte
+
+221
+00:16:32.080 --> 00:16:33.960
+aí de categoria, nós vamos fazer diferente.
+
+222
+00:16:34.060 --> 00:16:35.480
+Nós vamos fazer todos os casos de uso
+
+223
+00:16:35.480 --> 00:16:37.320
+ali pra cast member,
+
+224
+00:16:37.940 --> 00:16:40.140
+gênero e vídeo. E depois a gente contempla
+
+225
+00:16:40.140 --> 00:16:42.000
+ali a parte cáfica
+
+226
+00:16:42.000 --> 00:16:44.000
+e GraphQL, que vai ser bem bacana.
+
+227
+00:16:44.080 --> 00:16:50.000
+Nessa parte a
+

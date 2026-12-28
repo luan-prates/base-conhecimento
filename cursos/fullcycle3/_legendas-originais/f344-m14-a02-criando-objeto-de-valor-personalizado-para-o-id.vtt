@@ -1,0 +1,462 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:01.500
+Salve, Deus. Beleza?
+
+2
+00:00:01.640 --> 00:00:03.500
+Continuamos a saga aqui no nosso Code Suite,
+
+3
+00:00:03.640 --> 00:00:05.100
+o nosso admin do catálogo.
+
+4
+00:00:05.240 --> 00:00:08.600
+Outra mudança necessária para que a gente construa
+
+5
+00:00:08.740 --> 00:00:11.000
+uma boa aplicação, vá fluindo bem,
+
+6
+00:00:11.140 --> 00:00:16.200
+é pegar aquele UUID, que é o nosso objeto de valor ali
+
+7
+00:00:16.340 --> 00:00:19.200
+que descreve o UUID,
+
+8
+00:00:19.340 --> 00:00:26.800
+e não usá-lo diretamente como UUID de entidades ou agregados.
+
+9
+00:00:26.940 --> 00:00:28.100
+Por quê?
+
+10
+00:00:29.000 --> 00:00:34.740
+Vai ser muito ruim a gente ter que descrever em cada método
+
+11
+00:00:36.360 --> 00:00:39.040
+que a gente tiver que passar, eu quero passar o Category ID.
+
+12
+00:00:39.160 --> 00:00:42.060
+Ele é a UUID, mas daqui a pouco vai ter o Cast Member,
+
+13
+00:00:42.200 --> 00:00:45.040
+o Genre, o Vídeo também,
+
+14
+00:00:45.160 --> 00:00:47.360
+todo mundo focado nesse ID.
+
+15
+00:00:47.500 --> 00:00:52.260
+Quando a gente quiser comparar se um UUID é igual ao outro,
+
+16
+00:00:53.040 --> 00:00:55.640
+a primeira comparação que a gente deveria fazer
+
+17
+00:00:56.040 --> 00:00:58.300
+é o tipo da classe.
+
+18
+00:00:58.940 --> 00:01:02.440
+E acaba que tudo vai ser igual,
+
+19
+00:01:03.080 --> 00:01:07.780
+nós podemos ser compelidos a passar um UUID
+
+20
+00:01:07.900 --> 00:01:11.380
+de uma entidade em um método de uma outra lá,
+
+21
+00:01:11.900 --> 00:01:15.000
+e às vezes acaba tendo um comportamento inesperado.
+
+22
+00:01:16.140 --> 00:01:18.640
+O que eu fiz aqui também de mudança na categoria,
+
+23
+00:01:18.780 --> 00:01:22.100
+ao invés de usar diretamente o UUID,
+
+24
+00:01:22.580 --> 00:01:25.040
+sempre, isso aqui é regra de ouro do DVD,
+
+25
+00:01:25.100 --> 00:01:30.440
+sempre a gente vai criar um nome aqui da entidade do agregado,
+
+26
+00:01:30.580 --> 00:01:33.640
+ID, estende de alguma coisa, ou você cria,
+
+27
+00:01:33.780 --> 00:01:35.540
+descreve aqui o seu ID.
+
+28
+00:01:37.580 --> 00:01:42.080
+Vamos pegar um exemplo de onde usar o UUID seria ruim.
+
+29
+00:01:43.300 --> 00:01:45.380
+Vamos pegar aqui o caso do repositório.
+
+30
+00:01:48.440 --> 00:01:51.200
+A gente tem aqui o iSearchableRepository,
+
+31
+00:01:51.300 --> 00:01:54.600
+em que nós recebemos aqui esse
+
+32
+00:01:56.740 --> 00:02:01.340
+EntityID para exclusão e para o FindByID.
+
+33
+00:02:03.960 --> 00:02:07.400
+Imagine que a gente vai ter lá na frente um vídeo.
+
+34
+00:02:07.860 --> 00:02:09.200
+Então, tem um vídeo,
+
+35
+00:02:10.040 --> 00:02:15.000
+vídeo ID, que ele fosse igual, a princípio, ao UUID.
+
+36
+00:02:16.700 --> 00:02:18.540
+Se a gente trabalhasse direto com o UUID
+
+37
+00:02:18.660 --> 00:02:20.800
+e eu tivesse o repositório de categoria,
+
+38
+00:02:21.700 --> 00:02:23.600
+categoria re, o que iria acontecer?
+
+39
+00:02:24.360 --> 00:02:28.940
+Se eu fizesse um FindByID,
+
+40
+00:02:30.460 --> 00:02:33.260
+ele iria aceitar que no TypeScript, não deveria.
+
+41
+00:02:33.400 --> 00:02:37.260
+Então, isso é uma deficiência de tipagem,
+
+42
+00:02:37.640 --> 00:02:40.240
+que também a gente tem que descrever com objeto de valor.
+
+43
+00:02:40.360 --> 00:02:44.400
+Se eu passar aqui esse vídeo aí, já deveria dar um...
+
+44
+00:02:44.540 --> 00:02:45.900
+Às vezes pode acontecer,
+
+45
+00:02:46.140 --> 00:02:47.140
+né?
+
+46
+00:02:48.540 --> 00:02:52.160
+Pode, às vezes, ter um método no repositório,
+
+47
+00:02:52.660 --> 00:02:55.500
+que você tem lá um método XPTO da vida,
+
+48
+00:02:56.040 --> 00:02:59.840
+que aí você recebe um CategoryID
+
+49
+00:03:00.160 --> 00:03:02.160
+e um GenuID, que é o gênero.
+
+50
+00:03:03.240 --> 00:03:05.900
+Mas vamos supor que você inverteu os parâmetros.
+
+51
+00:03:06.560 --> 00:03:08.360
+Aí você só vai perceber no teste
+
+52
+00:03:08.500 --> 00:03:10.900
+ou depois quando você subir a aplicação para a produção,
+
+53
+00:03:11.340 --> 00:03:15.000
+que a tipagem dos dois parâmetros que você acabou declarando
+
+54
+00:03:15.260 --> 00:03:16.300
+é igual.
+
+55
+00:03:16.440 --> 00:03:21.160
+Isso aqui não descreve muito bem o ID de cada entidade.
+
+56
+00:03:21.300 --> 00:03:25.000
+Então, usar um ID personalizado
+
+57
+00:03:25.440 --> 00:03:27.800
+vai fazer com que a gente, inclusive,
+
+58
+00:03:27.940 --> 00:03:31.460
+tenha aquela comparação aqui do equals.
+
+59
+00:03:33.000 --> 00:03:36.500
+A gente verifica se é NULL ou se é Undefined, se é FALSE.
+
+60
+00:03:37.200 --> 00:03:39.700
+Aí eu verifico o constructorName,
+
+61
+00:03:39.840 --> 00:03:41.940
+que vai pegar o próprio nome da classe.
+
+62
+00:03:42.240 --> 00:03:44.400
+Então, logo aqui de cara, eu não preciso nem olhar os dois,
+
+63
+00:03:44.400 --> 00:03:45.740
+eu posso, às vezes, ter...
+
+64
+00:03:48.900 --> 00:03:51.640
+Eu posso ter um CategoryID,
+
+65
+00:03:51.760 --> 00:03:53.160
+que no final das contas,
+
+66
+00:03:53.760 --> 00:03:58.000
+o valor dele é igual a um VideoID.
+
+67
+00:03:58.140 --> 00:04:02.660
+Se eu quiser colocar o valor ali do UI, vai acabar sendo,
+
+68
+00:04:02.800 --> 00:04:04.360
+mas se eu passar o equals,
+
+69
+00:04:04.500 --> 00:04:06.040
+e o equals é muito importante
+
+70
+00:04:06.500 --> 00:04:09.840
+para poder fazer verificações de repositório,
+
+71
+00:04:10.260 --> 00:04:12.500
+a gente pode fazer alguma verificação
+
+72
+00:04:12.500 --> 00:04:16.560
+num serviço ali que está sendo usado dentro de um UseCase.
+
+73
+00:04:16.840 --> 00:04:19.440
+Em eventos também pode ser utilizado.
+
+74
+00:04:19.740 --> 00:04:23.840
+Então, nós já temos uma linguagem para poder melhorar
+
+75
+00:04:24.700 --> 00:04:27.400
+a descrição deles e evitar determinados problemas.
+
+76
+00:04:27.540 --> 00:04:29.800
+Então, isso aqui é via de regra.
+
+77
+00:04:30.700 --> 00:04:33.560
+Sempre a entidade, coloque ali um objeto de valor,
+
+78
+00:04:34.640 --> 00:04:36.000
+porque o ID dela,
+
+79
+00:04:36.940 --> 00:04:41.300
+sendo isso aqui, vai permitir comparar melhor, descrever melhor
+
+80
+00:04:41.840 --> 00:04:44.240
+e forçar tipagem.
+
+81
+00:04:46.040 --> 00:04:48.040
+Principalmente em linguagens
+
+82
+00:04:49.040 --> 00:04:51.840
+que você tem tipagem dinâmica,
+
+83
+00:04:54.340 --> 00:04:56.500
+ajuda bastante aqui.
+
+84
+00:04:56.800 --> 00:05:01.640
+Você tem, por exemplo, em linguagens como Python e JavaScript,
+
+85
+00:05:01.760 --> 00:05:04.440
+que a tipagem é dinâmica, apesar das diferenças aqui,
+
+86
+00:05:04.560 --> 00:05:06.600
+que uma é tipagem forte e a outra é fraca.
+
+87
+00:05:07.700 --> 00:05:10.800
+Se a gente passar a criar aqui um ID personalizado também,
+
+88
+00:05:10.800 --> 00:05:13.060
+vai ajudar bastante.
+
+89
+00:05:13.200 --> 00:05:16.240
+Em linguagens que não são dinamicamente também,
+
+90
+00:05:16.360 --> 00:05:19.340
+definir igual seria muito ruim,
+
+91
+00:05:19.940 --> 00:05:21.740
+porque ele iria aceitar tudo, enfim.
+
+92
+00:05:21.860 --> 00:05:24.000
+Então, eu acho que você captou essa ideia.
+
+93
+00:05:24.460 --> 00:05:26.400
+Então, essa mudança já está feita aqui também
+
+94
+00:05:26.540 --> 00:05:28.600
+e fazendo essa mudança tem que
+
+95
+00:05:30.260 --> 00:05:33.400
+fazer um monte de mudanças nos testes.
+
+96
+00:05:33.540 --> 00:05:35.040
+Por isso que é bom os testes.
+
+97
+00:05:35.500 --> 00:05:38.700
+Aqui a gente vai ver, você vai ver nos commits lá,
+
+98
+00:05:39.200 --> 00:05:40.700
+que os testes estão validando tudo.
+
+99
+00:05:40.840 --> 00:05:42.160
+Quando a gente roda aqui,
+
+100
+00:05:43.200 --> 00:05:44.660
+está passando tudo.
+
+101
+00:05:44.800 --> 00:05:48.160
+Então, é isso aqui, para isso que serve o teste.
+
+102
+00:05:48.860 --> 00:05:51.360
+A aplicação, a gente não tem que ter medo de refatorar.
+
+103
+00:05:51.500 --> 00:05:52.960
+Se você está com medo de refatorar,
+
+104
+00:05:53.100 --> 00:05:54.260
+então tem alguma coisa errada.
+
+105
+00:05:54.400 --> 00:05:59.560
+A gente precisa adequar nomes, mudar coisas.
+
+106
+00:05:59.700 --> 00:06:03.260
+A aplicação não é algo de desenvolvimento,
+
+107
+00:06:03.400 --> 00:06:05.240
+não é algo escrito em pedra.
+
+108
+00:06:05.560 --> 00:06:09.540
+Sempre a gente vai ter um termo, uma mudança que vai melhorar
+
+109
+00:06:09.680 --> 00:06:12.900
+e a gente não pode ser impedido de fazer isso.
+
+110
+00:06:13.040 --> 00:06:14.500
+A gente não vai fazer ali
+
+111
+00:06:14.640 --> 00:06:17.540
+por conta de algumas questões de backlog,
+
+112
+00:06:17.680 --> 00:06:20.840
+mas a questão é se você tem medo de fazer
+
+113
+00:06:20.980 --> 00:06:21.980
+ou se você tem algum problema.
+
+114
+00:06:22.100 --> 00:06:23.140
+Então, maravilha, pessoal.
+
+115
+00:06:23.280 --> 00:06:26.040
+Vamos seguir na nossa saga, é isso aí e até a próxima.
+

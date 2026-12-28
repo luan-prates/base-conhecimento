@@ -1,0 +1,970 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.320
+Salve, beleza? Continua a nossa saga, que é a nossa API do catálogo.
+
+2
+00:00:04.840 --> 00:00:10.660
+Agora, vamos ver o CriteriaPattern implementado junto com o repositório do DDD,
+
+3
+00:00:11.000 --> 00:00:16.900
+trabalhando ali com o Elasticsearch, e nós vamos ver isso com o repositório de categoria.
+
+4
+00:00:16.900 --> 00:00:22.080
+Então, nós vamos entender a aplicação desse critério junto com o repositório do DDD,
+
+5
+00:00:22.400 --> 00:00:25.160
+e na próxima aula, nós vamos implementá-lo
+
+6
+00:00:25.160 --> 00:00:30.760
+para poder resolver aquela questão da exclusão lógica,
+
+7
+00:00:31.020 --> 00:00:35.360
+apesar que não é um filtro complexo, mas vai fazer sentido o que a gente vai fazer na próxima aula.
+
+8
+00:00:35.460 --> 00:00:37.880
+Mas enfim, então, bora aqui para o VS Code.
+
+9
+00:00:38.020 --> 00:00:43.820
+Na última aula, eu falei sobre esse arquivinho que eu criei aqui dentro da pasta aulas que está aqui em source,
+
+10
+00:00:43.820 --> 00:00:49.340
+lembrando mais uma vez que ele vai estar na branch main também,
+
+11
+00:00:49.340 --> 00:00:54.180
+mas aqui no exemplo de categorias, ou melhor, no exemplo de criterias,
+
+12
+00:00:55.460 --> 00:01:01.460
+ele vai estar implementado, eu fiz aqui um exemplo bacana com repositório de categoria.
+
+13
+00:01:01.980 --> 00:01:07.640
+Então, nós vamos ter aqui o criteria Elasticsearch.
+
+14
+00:01:07.820 --> 00:01:11.880
+Então, eu posso aplicar também esse critério em qualquer lugar que eu quiser.
+
+15
+00:01:12.060 --> 00:01:16.280
+Como eu já falei, em coleções de objetos. Então, eu posso acrescentar ele no repositório.
+
+16
+00:01:17.160 --> 00:01:20.200
+O que acaba acontecendo no repositório, que eu estava falando na última aula?
+
+17
+00:01:20.300 --> 00:01:24.240
+A gente vai criando lá o repositório, aí nós já temos ali por padrão.
+
+18
+00:01:24.240 --> 00:01:34.480
+Tem o findById, tem o find by id, tem o find by ids, que isso aqui também é importante, find one,
+
+19
+00:01:36.480 --> 00:01:41.440
+ali no critério, enfim, a gente acaba tendo alguns finds. E aí a tendência, quando a
+
+20
+00:01:41.440 --> 00:01:47.380
+aplicação vai evoluindo, você vê uma necessidade de fazer uma consulta mais específica,
+
+21
+00:01:47.420 --> 00:01:49.500
+porque muitas vezes você tem aqui o find,
+
+22
+00:01:50.400 --> 00:01:54.200
+pode ser um find by, find one,
+
+23
+00:01:54.200 --> 00:01:59.240
+e aqui você passa, por exemplo, o nome, descrição,
+
+24
+00:01:59.660 --> 00:02:06.160
+você passa todos os dados da entidade que você quer pesquisar.
+
+25
+00:02:06.240 --> 00:02:08.480
+Aqui eu buscaria um e aqui eu buscaria vários.
+
+26
+00:02:11.620 --> 00:02:12.760
+E esse seria o mais básico.
+
+27
+00:02:12.840 --> 00:02:16.220
+A gente sempre vai pesquisar ali pela igualdade.
+
+28
+00:02:17.040 --> 00:02:19.800
+Mas aí começa a ter alguns agregados
+
+29
+00:02:19.800 --> 00:02:31.600
+que você começa a ter intervalo de datas, intervalo de datas, intervalo numérico,
+
+30
+00:02:32.860 --> 00:02:38.440
+outras coisas que não é necessariamente fazer a igualdade.
+
+31
+00:02:38.440 --> 00:02:40.320
+E aí o que acaba acontecendo aqui?
+
+32
+00:02:40.440 --> 00:02:46.780
+Você consegue fazer, obviamente, colocar um objeto mais complexo mas aí
+
+33
+00:02:46.780 --> 00:02:51.380
+vai se tornando uma carga muito grande aqui pra esse método para poder fazer
+
+34
+00:02:51.380 --> 00:02:58.880
+essa consulta e tem que fazer find bit win alguma coisa datas
+
+35
+00:02:58.880 --> 00:03:03.640
+quando você vê você já tem n finds sendo feitos cada pessoa acrescentando
+
+36
+00:03:03.640 --> 00:03:07.440
+find e se perde o controle. E aqui
+
+37
+00:03:07.440 --> 00:03:10.580
+eu queria aproveitar também o momento para poder deixar
+
+38
+00:03:10.580 --> 00:03:15.540
+algo em alerta para vocês. O padrão repository
+
+39
+00:03:15.540 --> 00:03:18.860
+ele pode servir como uma consulta
+
+40
+00:03:18.860 --> 00:03:24.060
+mas o repository, o objetivo final dele é lidar
+
+41
+00:03:24.060 --> 00:03:27.400
+com o armazenamento do estado dos objetos
+
+42
+00:03:27.400 --> 00:03:29.840
+e recuperar eles até um certo ponto.
+
+43
+00:03:29.840 --> 00:03:38.080
+Ele não é um padrão que vai lidar com grande performance para consultas, por exemplo.
+
+44
+00:03:39.020 --> 00:03:45.720
+Então, se você precisa de algo mais complexo, consultas complexas,
+
+45
+00:03:45.800 --> 00:03:49.660
+fazer joins e outras coisas, o padrão repository
+
+46
+00:03:49.660 --> 00:03:52.720
+não seria recomendado. Aqui para a nossa aplicação ele vai servir.
+
+47
+00:03:53.100 --> 00:03:56.940
+A gente poderia criar um carry da vida
+
+48
+00:03:56.940 --> 00:04:01.220
+que vai ser um bem baixo nível, ele não vai lidar com
+
+49
+00:04:01.220 --> 00:04:04.660
+agregado, ele só vai recuperar o dado e retornar para o caso de uso
+
+50
+00:04:04.660 --> 00:04:05.700
+e já está bom no final das contas. Mas não vai lidar com o agregado, ele só vai recuperar o dado e retornar ali pro caso de uso e já
+
+51
+00:04:05.700 --> 00:04:07.740
+tá bom no final das contas, mas ele vai
+
+52
+00:04:07.740 --> 00:04:09.800
+organizar ali as consultas pra ficar
+
+53
+00:04:09.800 --> 00:04:11.800
+mais fácil o reuso disso
+
+54
+00:04:11.800 --> 00:04:13.760
+na aplicação. Então, poderia ter um
+
+55
+00:04:13.760 --> 00:04:14.520
+carry aqui
+
+56
+00:04:14.520 --> 00:04:17.660
+que seria tipo um table gateway.
+
+57
+00:04:19.900 --> 00:04:21.860
+É outro design pattern que a gente tem
+
+58
+00:04:21.860 --> 00:04:23.800
+que vai lidar necessariamente com
+
+59
+00:04:23.800 --> 00:04:29.380
+a tabela. Ele não tem essa complicidade de ter um para um ali com o agregado.
+
+60
+00:04:29.380 --> 00:04:36.160
+Então, tome cuidado para que você não coloque uma responsabilidade enorme.
+
+61
+00:04:36.460 --> 00:04:40.740
+Esse termômetro você vai adquirindo conforme você vai desenvolvendo ali.
+
+62
+00:04:41.380 --> 00:04:44.380
+Você pode começar com o repositório, depois quando você ver a necessidade,
+
+63
+00:04:44.740 --> 00:04:46.140
+ver que tem precisa de mais
+
+64
+00:04:46.140 --> 00:04:48.160
+performance, tem carries muito
+
+65
+00:04:48.160 --> 00:04:50.360
+complexas, separe isso
+
+66
+00:04:50.360 --> 00:04:52.000
+numa outra camada.
+
+67
+00:04:52.120 --> 00:04:54.140
+Crie ali uma classe de carry que faz aí as suas
+
+68
+00:04:54.140 --> 00:04:56.320
+consultas. E aí, esse padrão de criteria,
+
+69
+00:04:56.820 --> 00:04:58.300
+ele pode te ajudar nessas carries
+
+70
+00:04:58.300 --> 00:05:00.160
+também, para você não perder o
+
+71
+00:05:00.160 --> 00:05:02.020
+controle em cima dessa carry.
+
+72
+00:05:02.640 --> 00:05:03.240
+Beleza, então,
+
+73
+00:05:04.140 --> 00:05:06.580
+nós vamos ter aqui um criteria pattern,
+
+74
+00:05:06.580 --> 00:05:12.020
+da mesma forma que nós fizemos aqui quando não tinha banco de dados,
+
+75
+00:05:12.100 --> 00:05:17.860
+mas a diferença é que no apply criteria nós não vamos receber os dados,
+
+76
+00:05:17.940 --> 00:05:22.140
+porque os dados estão lá no Elasticsearch, estão externos à nossa aplicação.
+
+77
+00:05:22.980 --> 00:05:24.760
+Então, aqui eu recebi o contexto,
+
+78
+00:05:24.920 --> 00:05:26.180
+porque o contexto pode ser
+
+79
+00:05:26.180 --> 00:05:28.220
+a instância de uma Carry Builder
+
+80
+00:05:28.220 --> 00:05:30.220
+do ORM e pode
+
+81
+00:05:30.220 --> 00:05:32.080
+ser aqui, na verdade vai ser
+
+82
+00:05:32.080 --> 00:05:34.080
+o objeto Carry que a gente
+
+83
+00:05:34.080 --> 00:05:36.220
+monta para poder enviar lá para o Elasticsearch.
+
+84
+00:05:36.320 --> 00:05:38.240
+Então se eu quero fazer uma busca por nome,
+
+85
+00:05:38.800 --> 00:05:40.100
+eu vou receber o nome no construtor
+
+86
+00:05:40.100 --> 00:05:40.920
+da mesma forma.
+
+87
+00:05:42.060 --> 00:05:47.380
+E aqui eu vou receber a instância da Carry, que vai ser passada lá para o Elasticsearch.
+
+88
+00:05:47.840 --> 00:05:51.880
+Então, a ideia é que esse critério seja combinado com outros.
+
+89
+00:05:52.700 --> 00:05:54.040
+Então, eu tenho que tomar cuidado,
+
+90
+00:05:54.180 --> 00:05:57.720
+porque na hora de montar essa Carry DSL e Carry Container,
+
+91
+00:05:58.140 --> 00:06:00.860
+tem que preservar o que já tem.
+
+92
+00:06:01.080 --> 00:06:04.000
+Então, eu estou fazendo o REST Operator aqui nesse primeiro nível.
+
+93
+00:06:04.820 --> 00:06:08.020
+Aí eu vou usar o Bol, porque se eu tiver várias
+
+94
+00:06:08.020 --> 00:06:10.900
+cláusulas, eu tenho que usar o bool pra poder
+
+95
+00:06:10.900 --> 00:06:15.240
+manter tudo, porque aqui nesse bool eu posso ter
+
+96
+00:06:15.240 --> 00:06:20.060
+além do must, tem o must not, tem o should, tem outros
+
+97
+00:06:20.060 --> 00:06:24.080
+então eu tenho que fazer a concatenação aqui também, então nesse caso aqui eu vou fazer
+
+98
+00:06:24.080 --> 00:06:27.480
+um end, a gente tende a ir para o end
+
+99
+00:06:27.480 --> 00:06:30.680
+vou acrescentar a minha lógica do math
+
+100
+00:06:30.680 --> 00:06:33.440
+aqui dentro do must
+
+101
+00:06:33.440 --> 00:06:36.180
+mas eu posso ter outras coisas já no must
+
+102
+00:06:36.180 --> 00:06:37.560
+então aqui eu tenho que verificar
+
+103
+00:06:37.560 --> 00:06:39.680
+peraí, o que já veio aqui?
+
+104
+00:06:39.860 --> 00:06:40.640
+já tem must?
+
+105
+00:06:41.780 --> 00:06:43.320
+beleza, se ele já tiver must
+
+106
+00:06:43.320 --> 00:06:44.660
+ele é um objeto?
+
+107
+00:06:47.960 --> 00:06:51.980
+porque se ele for um objeto, então eu vou normalizar ele
+
+108
+00:06:51.980 --> 00:06:56.300
+aqui por um array para eu poder fazer o REST Operator jogar para cá. Caso contrário,
+
+109
+00:06:57.520 --> 00:06:59.960
+se ele não for objeto, ele vai ser um array, o REST Operator
+
+110
+00:06:59.960 --> 00:07:04.060
+também vai dar certo. Ou se não, aqui o se não do meu ternário,
+
+111
+00:07:04.800 --> 00:07:08.080
+vai ser um array vazio. Então, eu tenho o description
+
+112
+00:07:08.080 --> 00:07:12.000
+também que é a mesma coisa, só mudou exatamente o que a gente está fazendo a pesquisa.
+
+113
+00:07:13.340 --> 00:07:15.960
+E aí, eu tenho aqui um
+
+114
+00:07:15.960 --> 00:07:20.360
+end criteria. Recebo vários critérios, e aí no caso
+
+115
+00:07:20.360 --> 00:07:23.260
+o que a gente vai acabar fazendo aqui é até mais simples que
+
+116
+00:07:23.260 --> 00:07:25.860
+esse end aqui, né?
+
+117
+00:07:25.860 --> 00:07:28.920
+Se a gente for olhar, tem até mais fácil de ler.
+
+118
+00:07:29.000 --> 00:07:31.200
+Ele só está fazendo aqui o reduce, aplicando os critérios,
+
+119
+00:07:31.600 --> 00:07:34.720
+e ele vai rearmazenando a carry,
+
+120
+00:07:34.900 --> 00:07:37.920
+esse ACC aqui vai ser justamente a carry
+
+121
+00:07:37.920 --> 00:07:39.680
+que foi passada para cá por reduce, né?
+
+122
+00:07:39.680 --> 00:07:43.380
+Então, ele acaba sempre retornando um novo carry.
+
+123
+00:07:43.880 --> 00:07:47.000
+E aqui no main, nós temos o...
+
+124
+00:07:48.680 --> 00:07:51.200
+a lógica para poder brincar com tudo isso.
+
+125
+00:07:51.300 --> 00:07:53.860
+Então, estou usando o teste containers para poder ficar fácil.
+
+126
+00:07:54.260 --> 00:07:56.060
+Eu crio aqui um container reusável.
+
+127
+00:07:57.880 --> 00:08:01.220
+Inicio esse container, inicio a instância do sclient,
+
+128
+00:08:02.480 --> 00:08:06.540
+incluo o meu índice e crio ele com o mapeamento para ficar fácil sempre de
+
+129
+00:08:06.540 --> 00:08:10.620
+ficar rodando isso aqui várias vezes e crio ali o repositório. Então eu tenho quatro
+
+130
+00:08:10.620 --> 00:08:15.900
+categorias sendo criadas com o teste da Herabuilder, elas são criadas no Elasticsearch e aqui está o
+
+131
+00:08:15.900 --> 00:08:19.980
+primeiro critério. Vamos fazer aqui a
+
+132
+00:08:21.000 --> 00:08:26.140
+primeira brincadeira, npx test node, eu passo aqui
+
+133
+00:08:26.140 --> 00:08:32.220
+o meu Elasticsearch,
+
+134
+00:08:32.340 --> 00:08:34.120
+ele teve aqui, eu estou colocando
+
+135
+00:08:34.120 --> 00:08:36.060
+para poder fazer, mostrar como
+
+136
+00:08:36.060 --> 00:08:37.840
+ficou a carrier, bool com must,
+
+137
+00:08:37.900 --> 00:08:39.300
+só tem um critério só.
+
+138
+00:08:39.920 --> 00:08:41.040
+E aqui está o resultado.
+
+139
+00:08:41.900 --> 00:08:43.720
+Então, o que eu acabei fazendo
+
+140
+00:08:43.720 --> 00:08:47.700
+aqui no Repository Interface?
+
+141
+00:08:48.840 --> 00:08:51.960
+Eu acrescentei um search
+
+142
+00:08:51.960 --> 00:08:55.920
+by criteria, então eu posso passar vários critérios conforme eu quiser
+
+143
+00:08:55.920 --> 00:08:58.860
+e tenho o search output como resultado.
+
+144
+00:09:00.240 --> 00:09:03.700
+Aí, lá no category Elasticsearch,
+
+145
+00:09:04.340 --> 00:09:07.380
+vamos ter a implementação desse método.
+
+146
+00:09:08.760 --> 00:09:09.840
+Está por aqui.
+
+147
+00:09:10.800 --> 00:09:14.420
+Então, eu recebo todos os critérios, inicio o meu Carry como vazio.
+
+148
+00:09:14.940 --> 00:09:22.160
+A primeira coisa que eu faço é percorrer todo o critério e aplicá-lo e continuar mantendo o meu Carry.
+
+149
+00:09:22.280 --> 00:09:27.780
+Porque aí, na próxima interaçãoação passa esse carry modificado, enfim, aí aqui eu tenho o meu carry
+
+150
+00:09:27.780 --> 00:09:32.320
+que é passado para cá e depois o result, eu coloquei a informação, por exemplo, de paginação
+
+151
+00:09:32.320 --> 00:09:36.000
+e de perpage fixo, eu poderia melhorar
+
+152
+00:09:36.000 --> 00:09:40.020
+isso aqui, mas seria o search result só para poder manter aquela
+
+153
+00:09:40.020 --> 00:09:44.000
+lógica que a gente tem aí desse objeto que é retornado.
+
+154
+00:09:45.420 --> 00:09:48.460
+Então, aqui eu fiz a minha
+
+155
+00:09:48.460 --> 00:09:52.080
+busca por critério. Eu não preciso mais alterar. Se eu quiser criar mais
+
+156
+00:09:52.080 --> 00:09:56.640
+buscas, é só criar mais critérios. Eu não mudo o meu repositório.
+
+157
+00:09:56.880 --> 00:09:59.780
+Quanto menos mudanças, mais estabilidade.
+
+158
+00:10:00.700 --> 00:10:04.100
+Então, aqui se eu quiser criar um
+
+159
+00:10:04.100 --> 00:10:14.620
+outro critério por descrição, e aqui eu vou buscar, olha só, pelo nome Category 2 e pela descrição 4.
+
+160
+00:10:15.100 --> 00:10:26.020
+Obviamente, isso aqui não vai dar nenhum resultado, porque estou fazendo um end, e a gente vai ver como vai ficar aqui o carry. Então, olha que legal.
+
+161
+00:10:27.640 --> 00:10:29.760
+No must, temos as duas,
+
+162
+00:10:31.760 --> 00:10:32.720
+dois critérios.
+
+163
+00:10:32.960 --> 00:10:34.480
+Então, isso aqui é um end por causa do must.
+
+164
+00:10:34.760 --> 00:10:36.120
+Ele não vai conseguir encontrar nada.
+
+165
+00:10:36.200 --> 00:10:38.200
+O meu items veio vazio.
+
+166
+00:10:38.680 --> 00:10:41.700
+Mas aí, se eu pesquisar
+
+167
+00:10:41.700 --> 00:10:46.840
+pelo nome de categoria 2 e descrição 2,
+
+168
+00:10:46.920 --> 00:10:49.780
+aqui a descrição eu não sei qual é porque ela é criada de forma aleatória,
+
+169
+00:10:50.320 --> 00:10:53.040
+então eu tenho que ter o resultado ali da minha categoria 2.
+
+170
+00:10:57.960 --> 00:11:02.760
+Ela retornou aqui a minha categoria 2, com a descrição que foi pesquisada.
+
+171
+00:11:02.840 --> 00:11:09.020
+Olha como é que ficou o nosso critério. Então a gente pode criar algo desse tipo aqui
+
+172
+00:11:09.020 --> 00:11:13.160
+ou ter um criteria builder
+
+173
+00:11:13.160 --> 00:11:16.800
+se for ficando complexo, que aí
+
+174
+00:11:16.800 --> 00:11:20.640
+ele fica legível também. Enfim, isso aí é o design que
+
+175
+00:11:20.640 --> 00:11:24.640
+você vai acabar escolhendo. Então esse exemplo aqui, ele está
+
+176
+00:11:24.640 --> 00:11:27.940
+somente nesse branch que eu falei
+
+177
+00:11:27.940 --> 00:11:32.220
+com vocês, porque o repositório de categoria
+
+178
+00:11:32.220 --> 00:11:35.920
+não vai ter esse search by criteria.
+
+179
+00:11:36.260 --> 00:11:39.620
+Ele não tem necessidade desse critério aqui porque ele é muito simples.
+
+180
+00:11:39.620 --> 00:11:43.600
+Mas ele poderia ser implementado depois. Então, no main
+
+181
+00:11:43.600 --> 00:11:47.040
+eu retiro essa parte aqui,
+
+182
+00:11:47.380 --> 00:11:51.300
+mas a gente vai ter o criteria sendo implementado
+
+183
+00:11:51.300 --> 00:11:54.080
+para poder lidar com a questão de exclusão lógica
+
+184
+00:11:54.080 --> 00:11:57.320
+e a gente vai trabalhar com o conceito de scope.
+
+185
+00:11:58.240 --> 00:12:00.520
+Vai ser interessante para poder pesquisar
+
+186
+00:12:00.520 --> 00:12:05.520
+registros que estão excluídos ou não estão excluídos.
+
+187
+00:12:05.600 --> 00:12:06.560
+Então, isso aqui é muito legal.
+
+188
+00:12:06.680 --> 00:12:10.360
+Eu gosto muito de trabalhar com esse design pattern.
+
+189
+00:12:10.680 --> 00:12:11.980
+Isso aqui dá uma paz de espírito.
+
+190
+00:12:12.480 --> 00:12:15.080
+Quantas aplicações eu já não peguei,
+
+191
+00:12:15.840 --> 00:12:17.820
+perdem controle por conta dessas buscas.
+
+192
+00:12:17.960 --> 00:12:20.000
+Você vai criando ali e...
+
+193
+00:12:22.560 --> 00:12:25.980
+Fica muito preguiça de você
+
+194
+00:12:25.980 --> 00:12:30.020
+começar a fazer, por exemplo, o find by, você tem aqui um filter
+
+195
+00:12:30.020 --> 00:12:34.260
+e aí você começa a ter várias
+
+196
+00:12:34.260 --> 00:12:38.280
+vários critérios
+
+197
+00:12:38.280 --> 00:12:41.300
+e o que vai acabar acontecendo com o find by da vida
+
+198
+00:12:41.300 --> 00:12:47.540
+vamos pegar aqui um findBy.
+
+199
+00:12:52.760 --> 00:12:52.840
+Eu tenho aqui a possibilidade de buscar pelo ID e o isActive,
+
+200
+00:12:55.680 --> 00:12:56.440
+mas aí daqui a pouco vai acrescentando-se mais coisas,
+
+201
+00:12:59.640 --> 00:13:01.340
+e aí eu vou tendo aqui intermináveis ifs para ver se foi passada tal informação,
+
+202
+00:13:01.340 --> 00:13:06.460
+porque provavelmente elas não vão ser obrigatórias. Aí dependendo
+
+203
+00:13:06.460 --> 00:13:08.040
+aqui de uma coisa, pode
+
+204
+00:13:08.040 --> 00:13:09.980
+depender da outra, enfim, esse negócio vai
+
+205
+00:13:09.980 --> 00:13:11.260
+crescendo, vai criando
+
+206
+00:13:11.260 --> 00:13:14.240
+como se você tivesse colocado fermento
+
+207
+00:13:15.120 --> 00:13:16.000
+ali numa massa,
+
+208
+00:13:16.120 --> 00:13:18.200
+e depois você perde o controle disso aí, vai colocando
+
+209
+00:13:18.200 --> 00:13:19.420
+fermento, colocando fermento.
+
+210
+00:13:19.980 --> 00:13:22.200
+Então, para isso que existe
+
+211
+00:13:22.200 --> 00:13:24.040
+o Design Partner. A gente fala bastante
+
+212
+00:13:24.040 --> 00:13:26.040
+no canal Fulsao, aqui no curso,
+
+213
+00:13:26.800 --> 00:13:32.920
+que a gente nunca deve ter a paternidade de começar a usar Patterns de formas necessárias,
+
+214
+00:13:32.980 --> 00:13:35.560
+sem que a gente veja realmente que é preciso.
+
+215
+00:13:36.160 --> 00:13:40.320
+Porque tem gente que acha que o Design Pattern vai ser a solução para tudo,
+
+216
+00:13:40.320 --> 00:13:43.280
+começa a utilizar, isso é um sintoma muito comum,
+
+217
+00:13:43.440 --> 00:13:45.820
+porque você sente que você está fazendo as coisas errado,
+
+218
+00:13:46.420 --> 00:13:47.740
+mas aí lá na frente você vê que
+
+219
+00:13:47.740 --> 00:13:49.520
+usar pattern desnecessário
+
+220
+00:13:49.520 --> 00:13:51.640
+traz complexidade desnecessária.
+
+221
+00:13:52.060 --> 00:13:53.360
+Então, quando você vê que
+
+222
+00:13:53.360 --> 00:13:55.260
+vai começar a aumentar
+
+223
+00:13:55.260 --> 00:13:57.880
+esses métodos, você vê que é um
+
+224
+00:13:57.880 --> 00:13:59.640
+sintoma, então aplique
+
+225
+00:13:59.640 --> 00:14:01.880
+esse pattern. Então, o que eu estou
+
+226
+00:14:01.880 --> 00:14:03.620
+passando aqui para vocês não significa que
+
+227
+00:14:03.620 --> 00:14:05.960
+eu já teria que usar esse pattern logo Então, o que eu estou passando aqui para vocês não significa que eu já teria que usar esse pattern logo
+
+228
+00:14:05.960 --> 00:14:07.320
+de cara, mas a gente
+
+229
+00:14:07.320 --> 00:14:09.800
+está trazendo aqui para fins didáticos.
+
+230
+00:14:10.000 --> 00:14:12.020
+Você tem que conhecer e já saber
+
+231
+00:14:12.020 --> 00:14:13.760
+como solucionar problemas
+
+232
+00:14:13.760 --> 00:14:15.860
+que vão acabar acontecendo, porque
+
+233
+00:14:15.860 --> 00:14:17.360
+se você trabalha com
+
+234
+00:14:17.360 --> 00:14:20.020
+repository, domain design, são aplicações
+
+235
+00:14:20.020 --> 00:14:22.140
+maiores e aí você precisa
+
+236
+00:14:22.140 --> 00:14:24.020
+de manter esse
+
+237
+00:14:24.020 --> 00:14:27.440
+código bem ao longo do tempo, que é a ideia do Domain Dream Design e também
+
+238
+00:14:27.440 --> 00:14:31.800
+de usar Design Patro. Show de bola, pessoal. Na próxima aula nós vamos implementar
+
+239
+00:14:31.800 --> 00:14:35.700
+esse Criteria Patro com o Scope, que eu vou falar
+
+240
+00:14:35.700 --> 00:14:39.680
+na próxima aula e a gente termina essa parte aqui das nossas
+
+241
+00:14:39.680 --> 00:14:43.780
+dos nossos Use Cases. Então, é isso aí
+
+242
+00:14:43.780 --> 00:14:44.960
+e até a próxima.
+

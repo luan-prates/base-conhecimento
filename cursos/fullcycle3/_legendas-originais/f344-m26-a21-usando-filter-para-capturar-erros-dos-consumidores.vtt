@@ -1,0 +1,718 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.580
+Salve, Daz, beleza? Continuamos acessando aqui o nosso CodeFlix,
+
+2
+00:00:03.640 --> 00:00:04.680
+a suprimir do catálogo.
+
+3
+00:00:04.740 --> 00:00:06.780
+Depois a gente tem entendido aí as estratégias
+
+4
+00:00:06.840 --> 00:00:10.180
+de reprocessamento de mensagens, tratamento de erros.
+
+5
+00:00:10.240 --> 00:00:14.580
+Agora nós vamos começar a implementar isso ali na nossa aplicação.
+
+6
+00:00:14.640 --> 00:00:16.780
+Vai ser muito legal ver isso funcionando.
+
+7
+00:00:16.840 --> 00:00:18.080
+Vai ser muito top.
+
+8
+00:00:18.140 --> 00:00:20.280
+Então, nessa aula, eu quero mostrar
+
+9
+00:00:20.340 --> 00:00:23.280
+como utilizar aquele exception filter
+
+10
+00:00:23.340 --> 00:00:25.380
+para poder lidar com esses erros.
+
+11
+00:00:25.440 --> 00:00:29.480
+E o bom é que essa lib que a gente tem ali do go-level-up-wmq,
+
+12
+00:00:29.480 --> 00:00:33.360
+quando ela estoura um erro, ela cai lá no exception filter.
+
+13
+00:00:33.420 --> 00:00:37.960
+Aí se torna muito legal trabalhar com esse reprocessamento,
+
+14
+00:00:38.020 --> 00:00:42.080
+porque a gente pode delegar os erros que vão acontecendo
+
+15
+00:00:42.160 --> 00:00:44.180
+nos consumidores para essa camada
+
+16
+00:00:44.260 --> 00:00:49.080
+e não ficar colocando lá um monte de coisas dentro dos consumidores,
+
+17
+00:00:49.160 --> 00:00:53.380
+tornando mais complexo esse código.
+
+18
+00:00:53.460 --> 00:00:55.620
+Então, vamos aqui para o VS Code.
+
+19
+00:00:55.960 --> 00:01:02.960
+A primeira coisa que eu quero deixar bem claro aqui no consumidor,
+
+20
+00:01:03.020 --> 00:01:05.520
+nesse consumidor que nós temos,
+
+21
+00:01:05.600 --> 00:01:10.920
+é que quando eu tenho o retorno dessa função,
+
+22
+00:01:11.000 --> 00:01:16.360
+a biblioteca aceita que eu retorne aqui qual é a estratégia ali,
+
+23
+00:01:16.420 --> 00:01:18.260
+se ele vai fazer um EC, que é o padrão.
+
+24
+00:01:18.320 --> 00:01:22.020
+Se eu não retornar nada, como eu não tenho nenhum retorno aqui,
+
+25
+00:01:22.100 --> 00:01:23.460
+ele faz o EC ali por padrão.
+
+26
+00:01:23.500 --> 00:01:27.440
+Mas vamos supor que aconteceu aqui esse erro de validação,
+
+27
+00:01:27.500 --> 00:01:28.740
+aí eu olhasse aqui,
+
+28
+00:01:28.800 --> 00:01:33.800
+ah, eu tenho aqui um erro que é um instance off.
+
+29
+00:01:33.860 --> 00:01:36.400
+Se eu não me engano, aqui ele vai lançar um...
+
+30
+00:01:40.260 --> 00:01:43.400
+Esse carinha aqui, ele acaba lançando um bad request,
+
+31
+00:01:43.460 --> 00:01:45.060
+se eu não estou enganado.
+
+32
+00:01:45.140 --> 00:01:49.560
+Vamos simular, um bad request exception.
+
+33
+00:01:49.640 --> 00:01:52.200
+Então, nesse caso aqui, eu já quero jogar ela
+
+34
+00:01:52.300 --> 00:01:54.500
+para a minha fila morta que eu não tenho ainda.
+
+35
+00:01:54.580 --> 00:01:57.700
+Então, eu poderia fazer aqui um retorno de 1.000 NEC.
+
+36
+00:01:59.140 --> 00:02:00.540
+Está vendo ali, da Lib?
+
+37
+00:02:00.600 --> 00:02:02.280
+Aí eu tenho dois parâmetros,
+
+38
+00:02:02.340 --> 00:02:05.480
+mas da de um só aqui, que é o requeue,
+
+39
+00:02:05.540 --> 00:02:06.880
+fazer o requeue falso.
+
+40
+00:02:06.940 --> 00:02:09.040
+É um erro irrecuperável.
+
+41
+00:02:09.100 --> 00:02:11.340
+Então, isso aqui pode ser feito,
+
+42
+00:02:12.980 --> 00:02:15.300
+pode ter os seus consumidores aí tratando os erros
+
+43
+00:02:15.380 --> 00:02:16.940
+conforme eles quiserem,
+
+44
+00:02:17.000 --> 00:02:19.580
+circula aí com o trycatch e vai fazendo as coisas.
+
+45
+00:02:19.640 --> 00:02:22.040
+Mas o que a gente vai fazer é jogar essa responsabilidade
+
+46
+00:02:22.040 --> 00:02:24.720
+para essa camada do exception filter.
+
+47
+00:02:24.780 --> 00:02:26.080
+A ideia é justamente essa.
+
+48
+00:02:27.420 --> 00:02:31.380
+Então, vamos fazer aqui o seguinte.
+
+49
+00:02:32.920 --> 00:02:37.780
+Esse tratamento de erro, ele vai ficar aqui no módulo do...
+
+50
+00:02:38.840 --> 00:02:40.140
+do WebTMQ.
+
+51
+00:02:41.020 --> 00:02:45.940
+Então, vamos criar aqui com o nest, vai ficar mais fácil.
+
+52
+00:02:46.680 --> 00:02:50.020
+Vou criar um filter, vou chamar ele de...
+
+53
+00:02:51.020 --> 00:02:52.560
+WebTMQ...
+
+54
+00:02:56.320 --> 00:02:57.720
+WebTMQ...
+
+55
+00:02:59.960 --> 00:03:02.600
+ConsumeError.
+
+56
+00:03:03.520 --> 00:03:04.760
+Esse é assim que eu vou chamar.
+
+57
+00:03:06.420 --> 00:03:11.860
+Aí, estou com trocentas coisas aqui abertas na árvore do projeto.
+
+58
+00:03:11.920 --> 00:03:13.560
+Deixa eu reduzir tudo isso aqui.
+
+59
+00:03:15.320 --> 00:03:16.560
+Aí ele vai pegar...
+
+60
+00:03:16.700 --> 00:03:18.300
+Deixa eu reduzir aqui também.
+
+61
+00:03:21.100 --> 00:03:23.700
+Eu pego essa partezinha aqui e mando lá para...
+
+62
+00:03:25.300 --> 00:03:27.500
+para dentro aqui do meu módulo.
+
+63
+00:03:27.560 --> 00:03:29.300
+Então, eu tenho o exception filter.
+
+64
+00:03:34.900 --> 00:03:37.600
+Então, eu defini ainda qual erro que eu quero capturar.
+
+65
+00:03:37.660 --> 00:03:40.700
+Se eu deixar dessa forma que ele captura todos os erros...
+
+66
+00:03:42.500 --> 00:03:44.000
+E aqui vem a nossa lógica.
+
+67
+00:03:44.440 --> 00:03:45.940
+E aqui vem a nossa lógica.
+
+68
+00:03:48.900 --> 00:03:50.940
+Aí, aqui vem o primeiro problema
+
+69
+00:03:51.000 --> 00:03:54.740
+que quando a gente começa a ter vários tipos de contexto para poder lidar.
+
+70
+00:03:55.300 --> 00:04:00.900
+Porque a gente tem a parte de HTTP e tem a parte do WebTMQ agora.
+
+71
+00:04:01.340 --> 00:04:03.440
+E aí, eu posso ter exceptions filters,
+
+72
+00:04:03.500 --> 00:04:06.740
+mas a não ser que você gere um exception filter
+
+73
+00:04:06.800 --> 00:04:08.440
+que vai lidar com múltiplos contextos.
+
+74
+00:04:08.900 --> 00:04:11.100
+Esse aqui, ele quer lidar exatamente
+
+75
+00:04:11.160 --> 00:04:13.240
+quando a gente está lidando com consumidores.
+
+76
+00:04:14.140 --> 00:04:16.840
+E só, se acontecer um erro,
+
+77
+00:04:17.640 --> 00:04:20.140
+que às vezes pode ser o mesmo classe de erro
+
+78
+00:04:20.200 --> 00:04:21.840
+que foi lançado lá no HTTP,
+
+79
+00:04:21.900 --> 00:04:23.740
+isso aqui acabaria sendo lançado.
+
+80
+00:04:24.000 --> 00:04:26.140
+Se eu colocar aqui a XPTO error,
+
+81
+00:04:28.800 --> 00:04:33.040
+ele acabaria captando um erro lá, se fosse do HTTP.
+
+82
+00:04:33.100 --> 00:04:34.340
+Então, tem que tomar cuidado.
+
+83
+00:04:34.900 --> 00:04:36.840
+E a gente toma cuidado aqui.
+
+84
+00:04:37.700 --> 00:04:39.640
+Primeira coisa, vou fazer um if.
+
+85
+00:04:39.700 --> 00:04:42.200
+Se o host.getType
+
+86
+00:04:44.040 --> 00:04:45.340
+vai ser igual,
+
+87
+00:04:47.340 --> 00:04:49.640
+ou a gente poderia até inverter a lógica do if.
+
+88
+00:04:49.700 --> 00:04:53.040
+Se ele for diferente de RMQ,
+
+89
+00:04:53.940 --> 00:04:56.540
+que vai ser o valor que vai ser retornado aqui,
+
+90
+00:04:57.340 --> 00:04:58.340
+eu vou descartar.
+
+91
+00:04:58.840 --> 00:05:00.340
+Então, tome muito cuidado com isso.
+
+92
+00:05:00.400 --> 00:05:03.640
+Inclusive, aqui eu posso colocar que o tipo...
+
+93
+00:05:03.700 --> 00:05:06.440
+Senão, ele vai ficar cheando comigo por causa do generic.
+
+94
+00:05:08.700 --> 00:05:09.700
+Pronto.
+
+95
+00:05:10.200 --> 00:05:11.640
+Aqui, eu pego o tipo do contexto.
+
+96
+00:05:11.700 --> 00:05:13.340
+Se eu fizer esse getType,
+
+97
+00:05:14.040 --> 00:05:17.940
+quando foi lançado um erro do servidor HTTP,
+
+98
+00:05:18.000 --> 00:05:19.740
+isso aqui seria HTTP.
+
+99
+00:05:20.140 --> 00:05:22.840
+Então, aqui a gente já descarta logo de cara.
+
+100
+00:05:23.140 --> 00:05:25.140
+Então, vamos ver aqui o erro.
+
+101
+00:05:27.440 --> 00:05:30.240
+Dessa forma, eu consigo capturar todos os erros.
+
+102
+00:05:31.440 --> 00:05:33.740
+Aí, eu posso chegar aqui no meu...
+
+103
+00:05:35.840 --> 00:05:39.500
+Cadê o meu global filters?
+
+104
+00:05:39.560 --> 00:05:41.640
+Está dentro aqui de nesta.
+
+105
+00:05:44.140 --> 00:05:46.640
+Ali é o meu global config.
+
+106
+00:05:46.940 --> 00:05:48.840
+Agora, eu vou ter aqui mais um filtro,
+
+107
+00:05:48.900 --> 00:05:52.040
+que vai ser o REBT-MQ,
+
+108
+00:05:52.740 --> 00:05:54.340
+consumeErrorFilter.
+
+109
+00:05:57.140 --> 00:06:01.340
+Então, agora, quando eu lançar algum erro aqui, por exemplo,
+
+110
+00:06:02.140 --> 00:06:04.440
+no meu consumidor, a gente vai ver que...
+
+111
+00:06:07.040 --> 00:06:09.240
+vai ser possível fazer essa captura lá.
+
+112
+00:06:09.300 --> 00:06:10.540
+Vamos só fazer um teste.
+
+113
+00:06:11.180 --> 00:06:12.180
+Pronto.
+
+114
+00:06:12.280 --> 00:06:16.280
+Então, agora, vamos pegar aqui a fila em questão.
+
+115
+00:06:17.180 --> 00:06:19.180
+Vou publicar qualquer coisa lá.
+
+116
+00:06:28.280 --> 00:06:32.280
+E aqui, ele está lançando infinitas logs.
+
+117
+00:06:32.380 --> 00:06:33.580
+Deixa eu até parar isso aqui,
+
+118
+00:06:33.640 --> 00:06:35.680
+senão, daqui a pouco, sei lá o que pode acontecer,
+
+119
+00:06:35.740 --> 00:06:37.180
+que o meu VSCode explodir.
+
+120
+00:06:37.420 --> 00:06:40.120
+Esse console.log que está sendo lançado
+
+121
+00:06:40.180 --> 00:06:42.120
+é exatamente o que a gente colocou aqui.
+
+122
+00:06:43.220 --> 00:06:46.120
+Então, o consumidor estourou o erro
+
+123
+00:06:46.180 --> 00:06:48.120
+e a gente conseguiu fazer essa captura.
+
+124
+00:06:48.220 --> 00:06:50.120
+Então, agora, eu tenho um lugar centralizado
+
+125
+00:06:50.180 --> 00:06:51.620
+para poder lidar com esses erros.
+
+126
+00:06:51.680 --> 00:06:53.120
+Isso aqui é muito bom.
+
+127
+00:06:53.720 --> 00:06:55.620
+Eu posso fazer o que eu quiser aqui.
+
+128
+00:06:55.720 --> 00:07:00.120
+Eu posso pegar esse erro
+
+129
+00:07:00.180 --> 00:07:03.120
+e fazer um log de cada um desses erros.
+
+130
+00:07:03.560 --> 00:07:08.060
+Pegar esse erro e fazer um log dele.
+
+131
+00:07:09.960 --> 00:07:12.060
+Tendo em mente que agora...
+
+132
+00:07:14.460 --> 00:07:16.260
+tenho várias mensagens chegando,
+
+133
+00:07:16.320 --> 00:07:19.260
+lembre-se que o Nest tem um serviço de logger.
+
+134
+00:07:21.060 --> 00:07:24.460
+Posso simplesmente fazer aqui um logger.
+
+135
+00:07:24.520 --> 00:07:28.060
+E aí, você pode estar conectado com qualquer sistema de log.
+
+136
+00:07:28.120 --> 00:07:29.560
+Pode ser o seu console mesmo
+
+137
+00:07:29.620 --> 00:07:31.760
+que está rodando em desenvolvimento ou qualquer outro lugar.
+
+138
+00:07:31.800 --> 00:07:35.700
+Aí, você passa ali a sua exceção
+
+139
+00:07:35.760 --> 00:07:38.200
+e você está logando aquele erro que aconteceu.
+
+140
+00:07:39.800 --> 00:07:44.500
+Então, esse aqui é o primeiro passo que a gente vai lidar.
+
+141
+00:07:45.100 --> 00:07:49.000
+Mas essa configuração aqui, ela acaba pegando todos os erros,
+
+142
+00:07:49.060 --> 00:07:54.600
+mesmo que você esteja no contexto de HTTP.
+
+143
+00:07:54.660 --> 00:07:55.900
+Eu estou rodando ali o HTTP.
+
+144
+00:07:55.960 --> 00:07:58.400
+Como é um filtro global,
+
+145
+00:07:59.200 --> 00:08:01.400
+ele vai cair aqui nesse if e vai ser descartado.
+
+146
+00:08:01.400 --> 00:08:04.440
+Estou executando coisas desnecessárias.
+
+147
+00:08:05.000 --> 00:08:07.140
+Mas eu posso usar esse filtro local.
+
+148
+00:08:07.200 --> 00:08:09.140
+A gente não fez essa utilização ainda.
+
+149
+00:08:09.200 --> 00:08:11.840
+Lembrando que essas estruturas aí do Nest,
+
+150
+00:08:11.900 --> 00:08:16.840
+como interceptors, guards, filters,
+
+151
+00:08:17.800 --> 00:08:23.640
+essas estruturas podem ser usadas ali no contexto local.
+
+152
+00:08:23.700 --> 00:08:25.640
+Então, vai ser isso que a gente vai fazer.
+
+153
+00:08:25.700 --> 00:08:28.740
+Então, ao invés de usar isso aqui no contexto global,
+
+154
+00:08:29.740 --> 00:08:35.180
+nós vamos habilitar em cima aqui do consumidor.
+
+155
+00:08:35.740 --> 00:08:42.780
+E eu passo lá o meu new RAPTMQ consumeErrorFilter.
+
+156
+00:08:42.840 --> 00:08:44.380
+A gente instancia ele.
+
+157
+00:08:45.180 --> 00:08:46.180
+Foi de bola.
+
+158
+00:08:49.380 --> 00:08:50.380
+Então, ótimo.
+
+159
+00:08:52.580 --> 00:08:57.980
+Nós temos esse cara ali bonitinho,
+
+160
+00:08:57.980 --> 00:08:59.420
+ali bonitinho.
+
+161
+00:08:59.480 --> 00:09:01.420
+E aqui, vamos colocar...
+
+162
+00:09:02.680 --> 00:09:05.420
+Vamos ficar mostrando 500 coisas aqui.
+
+163
+00:09:05.780 --> 00:09:07.420
+Deixa eu colocar um monte de As,
+
+164
+00:09:07.980 --> 00:09:10.620
+para a gente poder ver se ele vai mostrar lá tudo bonitinho.
+
+165
+00:09:10.680 --> 00:09:14.020
+Então, não é global, mas eu vou tirar essa partezinha daqui.
+
+166
+00:09:14.680 --> 00:09:15.720
+Show de bola.
+
+167
+00:09:16.180 --> 00:09:20.420
+Agora, eu tinha uma mensagem que eu tinha publicado ali.
+
+168
+00:09:20.480 --> 00:09:21.480
+Então, olha só.
+
+169
+00:09:22.180 --> 00:09:23.180
+Aí sim,
+
+170
+00:09:26.380 --> 00:09:28.520
+nós temos uma otimização.
+
+171
+00:09:28.580 --> 00:09:31.420
+E mesmo assim, é bom colocar sempre o contexto mesmo,
+
+172
+00:09:31.480 --> 00:09:36.720
+que a gente vai aplicar sempre esse filter em cima de um consumidor.
+
+173
+00:09:37.080 --> 00:09:39.420
+Então, agora eu sei qualquer erro que cair aqui,
+
+174
+00:09:39.480 --> 00:09:42.520
+e no caso, não preciso mais do try-catch.
+
+175
+00:09:43.080 --> 00:09:47.320
+Qualquer erro que estourou vai ser capturado aqui pelo nosso filter,
+
+176
+00:09:48.120 --> 00:09:52.960
+e a gente vai conseguir trabalhar com o erro fazendo lá.
+
+177
+00:09:53.020 --> 00:09:55.060
+A gente vai fazer várias coisas aqui.
+
+178
+00:09:55.420 --> 00:09:57.560
+Então, pessoal, vamos seguir na nossa saga.
+
+179
+00:09:57.620 --> 00:09:59.860
+É isso aí, e até a próxima.
+

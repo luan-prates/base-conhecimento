@@ -1,0 +1,37 @@
+---
+tipo: aula
+curso: "Full Cycle 3.0"
+disciplina: "Microsserviço: Assinaturas com Python (Back-end)"
+modulo: "FastAPI"
+aula: 3
+titulo: "Teste e2e - Create Account"
+duracao: "07:20"
+status: transcrita
+conteudo_id: 15905
+video_id: "b9c02f40-0cf5-4fdc-b262-9fb2a3654367"
+temas: []
+---
+
+# Teste e2e - Create Account
+
+[Full Cycle 3.0](../../00-full-cycle-3.md) › [Microsserviço: Assinaturas com Python (Back-end)](../f343-microsservico-assinaturas-com-python-back-end.md) › [FastAPI](f343-m05-fastapi.md)
+
+← [CreateAccount API](../m05-fastapi/f343-m05-a02-createaccount-api.md) · [Subscription Model e Repository](../m06-integracao-keycloak/f343-m06-a01-subscription-model-e-repository.md) →
+
+## Transcrição
+
+**[00:00]** Pessoal, vamos então agora criar o nosso teste end-to-end para a nossa API de create account, que foi aquela que a gente implementou na última aula. Então, eu vou começar aqui, eu já criei um teste create user account, do lado aqui de test create plan, ok? Lembrando que o nosso conf test está dessa maneira, então a gente tem a session sendo injetada aqui no nosso client, e por fim esse client sendo retornado para que a gente possa utilizá-lo nos nossos testes. Então eu já deixei ele também pronto aqui, ok? E também já deixei um payload válido criado, praticamente eu me basei pegando aquele do browser e já adicionei os dados aqui para a gente não ter que ficar digitando e estou criando isso como uma fixture também só para eu reutilizar nos outros testeses aqui e é muito simples o que a gente tem que fazer, né? A gente basicamente vai ter que fazer uma requisição muito parecido com como a gente já fez. Então, começo fazendo o seguinte, client ponto post e aí eu passo a minha URL que vai ser barra e o meu é um eu só preciso digitar response corretamente.
+
+**[01:06]** E aí eu vou dar uma search response.statusCode igual a 201. E aí vamos primeiro rodar e ver o que acontece aqui. Olha só. O teste passou perfeitamente. Ótimo. Só que a gente pode fazer mais algumas assertions. A gente pode verificar que response.json no campo id vamos ver lá no nosso navegador de novo tem um user id e um imuserid então eu quero verificar que tem o user id e que tem o response.json imuserid só pra garantir que a gente, né? tá realmente retornando o que espera então não apenas o status code, mas também a resposta Como esperado Perfeito, então com isso a gente já conseguiu testar aqui Que a gente cria uma conta de usuário E agora a mesma coisa que a gente fez da outra vez A gente vai tentar criar com um e-mail duplicado Então eu vou pegar o mesmo payload aqui Vou fazer a requisição a primeira vez E vou fazer a requisição a primeira vez e vou fazer a requisição logo em sequência e ver o que acontece. Olha só. E o nosso teste falhou. E vamos tentar entender por que. Tá no statement, tarará, tarará, olha só, foi embora. Caramba. Ó, lá no final você vai ver que deu um Integrity Error, UnConstraintFailedUserAccount.email, então ele falhou porque ele tentou inserir no banco um email duplicado.
+
+**[02:31]** Teoricamente, quando você agora talvez esteja estranhando, teoricamente o nosso UserAccount era para lidar com isso, né? Olha só, ele vem aqui e se já existe um IAM User, ele deveria simplesmente retornar um erro. O problema, inclusive isso aqui está errado, tá? In IAM, por exemplo. Só faltava essa palavrinha. O problema é que, como eu não estou configurando essa dependência do off-service, que é uma dependência externa, ele está simplesmente instanciando um em memória toda vez que ele roda o teste, toda vez que ele cai aqui, desculpa, que ele cai nessa requisição, ele vai cair no use case e, desculpa, na rota, vai fazer a injeção de dependência e vai criar uma instância nova do nosso offService, tá bom? Mesmo que seja o nosso inMemory. Então o problema é que quando ele rodar o findByMail de novo, ele não vai encontrar porque ele vai estar sempre criando um novo uma nova instância desse objeto aqui, então a nossa lista de usuários vai estar vazia, uma das maneiras de resolver isso é a gente dando um override nesse nosso nessa nossa dependência da mesma maneira que a gente dá um override numa session então a gente vai vir aqui e definir um scope igual a function um of service e eu vou retornar o inMemoryOffService aqui. Ok? Então eu importo ele aqui e aqui no meu cliente eu passo o offService e por fim eu vou também... cadê getSessionOverride? def get of service override return of service. E aqui é claro, dependency overrides get of service e aqui eu importo o get of service de verdade, lembra? Lá na nossa
+
+**[04:18]** dependency.py e eu sobrescrevo ele com esse cara aqui. Então o que acontece? Esse cliente vai estar no escopo de uma função. Com a mesma instância da session. A mesma instância do off service. Então eu espero que agora. Ao invés de dar um erro no SQL. Tendo hora de fazer a inserção. Eu espero que ele dê um erro antes. Vamos ver o que vai acontecer. Clicar aqui. Olha só. Está mais interessante. Não Olha só, está mais interessante, não parece ter tido erro de SQL, vamos descer aqui. Agora sim, a gente está tendo um erro no nosso use case, um erro de aplicação dizendo que o usuário já está registrado no IAM. Então olha que legal, mesmo a gente utilizando o e-memory, é importante que a gente consiga sobrescrever as nossas dependências corretamente. E futuramente isso vai ser ainda mais importante quando a gente, no nosso use case, injetar um AuthenticatorService, que vai ser no caso um que interage com o KeyCloak, de verdade.
+
+**[05:10]** Então mesmo antes disso a gente já precisou fazer. Então agora o que eu posso fazer aqui? Vamos olhar de novo qual foi o erro que eu perdi aqui. Deixa eu rodar de novo o nosso teste. Acabei fechando a janela. Vamos descer lá. Olha só. User registered in IAM. Beleza. Então o que eu quero fazer? Na minha API, eu posso vir aqui. E eu vou tratar esse erro. Então eu vou trocar isso aqui por um try. Accept. E aí no caso, já esqueci de novo o nome do erro. Gente, desculpa. Aqui, user registered. Beleza. Accept SE. E aí, deixa eu importar. Então caso o usuário já exista, eu vou retornar um HTTP exception. Posso colocar aqui um 400. E com um detalhe igual ao erro como string.
+
+**[05:58]** Eu coloquei no lugar errado. Importar o HTTP exception do FastAPI. E prontinho. Agora a gente teoricamente vai rodar isso aqui, vou rodar esse cara aqui e vai ficar um pouco melhor a nossa search, olha só, 400 é diferente de 201, perfeito, então na verdade eu venho aqui e troco para 400 e não só isso como eu consigo ver aqui json no campo detail na verdade melhor ainda eu vou pegar aquela mensagem de erro aqui user-redex is registered e vou fazer o seguinte isso está em json.detail né no campo detail então te, teoricamente, agora, o meu teste tá passando e eu acabei de validar também o caso de um usuário já existir e fazendo a sobrescrita de dependência, OK? Eu vou deixar pra vocês como exercício implementar esse último caso aqui que vai ser bem simples, né? Basicamente, você pode pegar o modificar ele pra deixar ele inválido, verificar qualquer mensagem de erro e e escrever o seu teste, tá bom? Então, com isso, gente, a gente fecha aqui o nosso módulo, módulo cinco de e agora a gente vai partir pro nosso módulo seis onde a gente vai efetivamente fazer a né? Vai então espero vocês lá.
+
+---
+
+← [CreateAccount API](../m05-fastapi/f343-m05-a02-createaccount-api.md) · [Subscription Model e Repository](../m06-integracao-keycloak/f343-m06-a01-subscription-model-e-repository.md) →

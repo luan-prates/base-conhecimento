@@ -1,0 +1,250 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.660
+Lembra aquela interface que a gente criou de UnityOfWorks, ou seja, inspirada no UnityOfWorks
+
+2
+00:00:05.660 --> 00:00:09.040
+que faz a transaction do bebê, que vai que a gente presenta, onde a gente vai inserindo
+
+3
+00:00:09.040 --> 00:00:10.040
+um genre.
+
+4
+00:00:10.040 --> 00:00:14.600
+E ali tem uma inserção do genre e também das categorias do genre.
+
+5
+00:00:14.600 --> 00:00:18.080
+Então se em algum momento a gente tiver algum exception, a gente faz um rollback do banco
+
+6
+00:00:18.080 --> 00:00:20.640
+e volta exatamente para o estado que estava antes.
+
+7
+00:00:20.640 --> 00:00:25.800
+Agora a gente vai efetivamente implementar não a só a abstração que tinha, que era
+
+8
+00:00:25.800 --> 00:00:28.960
+a nossa interface, agora a gente vai fazer a implementação real, a classe concreta
+
+9
+00:00:28.960 --> 00:00:32.840
+que faz isso, e a responsabilidade da nossa infra.
+
+10
+00:00:32.840 --> 00:00:36.000
+Primeira coisa, vamos abrir aqui a nossa interface, onde que ela está?
+
+11
+00:00:36.000 --> 00:00:43.720
+A nossa interface está aqui no nosso source, dentro do nosso use case, dentro de interfaces,
+
+12
+00:00:43.720 --> 00:00:46.960
+temos aqui o nosso transact interface, então vamos implementar este cara agora, agora a
+
+13
+00:00:46.960 --> 00:00:52.320
+gente vai botar ele para funcionar, porque para utilizar o nosso use case de genre, precisa
+
+14
+00:00:52.320 --> 00:00:53.320
+ter este cara aqui.
+
+15
+00:00:53.320 --> 00:00:54.320
+Então beleza.
+
+16
+00:00:54.680 --> 00:00:58.720
+Então para implementar ele, a gente vai vir aqui dentro de repositories, vou criar aqui
+
+17
+00:00:58.720 --> 00:01:02.560
+um novo diretório chamado transactions, para ter mais ou menos a mesma estrutura que tem
+
+18
+00:01:02.560 --> 00:01:03.560
+aqui.
+
+19
+00:01:03.560 --> 00:01:16.280
+Transactions, ou transaction, e aqui vamos criar o nosso transaction, vamos chamar ele
+
+20
+00:01:16.280 --> 00:01:22.960
+de transactionDB, database, ou poderia ser simplesmente transaction, mas aí transaction
+
+21
+00:01:22.960 --> 00:01:28.360
+por si só, mas a ideia é que seria, por exemplo, um transaction que você pode fazer
+
+22
+00:01:28.360 --> 00:01:34.120
+uma transaction de uma fila de um RAPTMQ, ou de uma AMQP, enfim, então vou trabalhar
+
+23
+00:01:34.120 --> 00:01:37.560
+com o transactionDB, para deixar bem claro que é uma transaction relacionada ao parche
+
+24
+00:01:37.560 --> 00:01:38.560
+do banco de dados.
+
+25
+00:01:38.560 --> 00:02:05.880
+Vou chamar ele de dbTransaction, perfeito, o namespace é app, repository, e também
+
+26
+00:02:06.880 --> 00:02:18.880
+o nome da classe é dbTransaction, e ela precisa implementar, ou implementa, a nossa
+
+27
+00:02:18.880 --> 00:02:21.760
+interface, transaction interface, que é esta daqui.
+
+28
+00:02:21.760 --> 00:02:32.840
+Maravilha, como a gente implementa a interface, precisa implementar aqui o commit robot, porém
+
+29
+00:02:32.840 --> 00:02:37.560
+tem um ponto importante aqui agora, a gente está implementando o commit robot, mas para
+
+30
+00:02:37.560 --> 00:02:43.080
+transactions aqui, no caso, o largo eloquent, que é o STV record ali, no final das contas
+
+31
+00:02:43.080 --> 00:02:48.400
+lá debaixo dos fones ele utiliza o PDO, é o driver mesmo, então para isso a gente precisa
+
+32
+00:02:48.400 --> 00:02:52.960
+fazer um start, em que momento que eu vou fazer esse start?
+
+33
+00:02:52.960 --> 00:03:01.400
+No constructor, vamos passar aqui no constructor, e aqui no constructor eu vou pegar a nossa
+
+34
+00:03:01.400 --> 00:03:10.560
+passagem db, e nessa passagem db, a gente chama aqui o beginTransaction, porque toda
+
+35
+00:03:10.560 --> 00:03:15.440
+vez que a gente criar um new dbTransaction, ele já fica disponível para fazer o commit
+
+36
+00:03:15.440 --> 00:03:16.440
+ou o rollback.
+
+37
+00:03:16.440 --> 00:03:24.000
+A partir do momento que eu chamar o nosso commit, aí eu vou fazer aqui, pegamos novamente
+
+38
+00:03:24.000 --> 00:03:35.000
+a passagem db, e faço um commit, aqui o método commit, perfeito, e se deu falha, eu faço
+
+39
+00:03:35.000 --> 00:03:42.200
+um rollback, é só isso, e agora para finalizar, lembra aquelas questões de bind que a gente
+
+40
+00:03:42.200 --> 00:03:47.080
+fez, que é basicamente o seguinte, onde a gente vem injetar nessa interface aqui, eu
+
+41
+00:03:47.080 --> 00:03:51.040
+não quero que injeta essa interface, quero que injeta essa implementação, ou seja,
+
+42
+00:03:51.040 --> 00:03:56.520
+a gente pega uma instalação e joga uma implementação, então aqui a gente tem nossos
+
+43
+00:03:56.520 --> 00:04:03.600
+providers, também de app, providers, a gente está deixando que dê o nosso app das providers,
+
+44
+00:04:03.600 --> 00:04:09.040
+depois a gente pode criar um provider só para fazer esses binds aqui, no caso de transaction
+
+45
+00:04:09.040 --> 00:04:12.280
+a gente não pode trabalhar com singleton, que é um padrão que a gente vai seguir para
+
+46
+00:04:12.280 --> 00:04:21.280
+as outras implementações, então aqui para esse caso, que é o de db, db transaction,
+
+47
+00:04:21.280 --> 00:04:30.680
+a gente vai fazer a mesma coisa, mas eu não vou trabalhar com padrão singleton, então
+
+48
+00:04:30.680 --> 00:04:36.560
+a gente vai fazendo isso, app, bind, aqui no bind a gente passa a nossa abstração,
+
+49
+00:04:36.560 --> 00:04:37.560
+qual que é a abstração?
+
+50
+00:04:37.560 --> 00:04:47.200
+Essa cara daqui, onde a gente vem injetando a nossa transaction interface, não é para
+
+51
+00:04:47.200 --> 00:04:52.440
+utilizar a transaction interface, mas sim a classe concreta, que é justamente a transaction
+
+52
+00:04:52.440 --> 00:05:01.720
+que a gente acabou de criar, que é a nossa db transaction, e por que esse cara aqui
+
+53
+00:05:01.720 --> 00:05:04.280
+precisa não trabalhar com singleton?
+
+54
+00:05:04.280 --> 00:05:07.960
+Porque para cada vez que você injetar, é uma nova conexão, ou seja, ele realmente
+
+55
+00:05:07.960 --> 00:05:13.360
+precisa criar uma nova instância, nessa nossa db transaction, para conseguir fazer o rollback,
+
+56
+00:05:13.360 --> 00:05:17.040
+porque se você tiver várias conexões ali para fazer essas transações, se você tiver
+
+57
+00:05:17.040 --> 00:05:20.720
+com singleton, é a mesma conexão, então não vai funcionar, então nesse caso aqui
+
+58
+00:05:20.720 --> 00:05:25.000
+em especifico, a gente não trabalha com singleton, isso aqui é bem importante.
+
+59
+00:05:25.000 --> 00:05:29.960
+Feito isso, está tudo certo, a partir de agora, a nossa parte de transaction injetar
+
+60
+00:05:29.960 --> 00:05:33.880
+está ok, e depois no nosso teste de integração a gente vai validar se realmente está funcionando,
+
+61
+00:05:33.880 --> 00:05:34.880
+e eu te garanto que vai estar.
+
+62
+00:05:34.880 --> 00:05:36.880
+É isso aí, e bora para a nossa próxima aula.
+

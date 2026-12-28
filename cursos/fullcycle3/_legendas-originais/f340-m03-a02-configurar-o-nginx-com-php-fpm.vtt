@@ -1,0 +1,442 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:02.420
+Então, continuando aqui, o que é que a gente tem que fazer agora?
+
+2
+00:00:02.420 --> 00:00:07.000
+Justamente criar, por exemplo, posso utilizar outra ferramenta, o Apache ou o NGX,
+
+3
+00:00:07.000 --> 00:00:11.000
+mas no caso eu vou utilizar o próprio NGX, justamente para fazer esse Proxpass,
+
+4
+00:00:11.000 --> 00:00:15.000
+onde ele recebe as requisições, por exemplo, numa determinada porta,
+
+5
+00:00:15.000 --> 00:00:18.000
+posso falar que a porta 88, ou tanto faz, a porta aqui,
+
+6
+00:00:18.000 --> 00:00:23.000
+e vai redirecionar, e vai fazer justamente o redirecionamento batendo aqui no nosso PHPFPM.
+
+7
+00:00:23.000 --> 00:00:27.000
+Então, a gente já tem aqui o nosso container do PHPFPM, que é esse daqui,
+
+8
+00:00:27.000 --> 00:00:32.000
+eu até chamei de PHPFPM, tanto faz, simplesmente para deixar bem explícito o que é que ele faz,
+
+9
+00:00:32.000 --> 00:00:37.000
+mas vamos criar agora o nosso do NGX.
+
+10
+00:00:37.000 --> 00:00:42.000
+NGX é o nome do nosso serviço aqui, e aqui a gente utiliza uma imagem,
+
+11
+00:00:42.000 --> 00:00:46.000
+eu poderia obviamente criar um Dockerfile para o NGX, economizar ele,
+
+12
+00:00:46.000 --> 00:00:51.000
+eu poderia fazer tudo isso, mas eu posso simplesmente utilizar uma imagem ponta,
+
+13
+00:00:51.000 --> 00:00:56.000
+NGX na versão latest, versão mais atual, beleza?
+
+14
+00:00:56.000 --> 00:00:58.000
+Próxima coisa que a gente vai fazer, definir quais portas,
+
+15
+00:00:58.000 --> 00:01:03.000
+então eu vou expor a porta, por exemplo, 88 da minha máquina,
+
+16
+00:01:03.000 --> 00:01:08.000
+vou colocar entre aspas duplas, que evita erros, dependendo do seu operacional, 88,
+
+17
+00:01:08.000 --> 00:01:14.000
+e vou escutar a porta 80, que eu vou expor dentro do meu container do NGX, beleza?
+
+18
+00:01:14.000 --> 00:01:17.000
+Próxima coisa, volumes, ponto bem importante,
+
+19
+00:01:17.000 --> 00:01:21.000
+o volumes aqui é justamente esse mesmo Orkiddy, onde eu trabalhei aqui,
+
+20
+00:01:21.000 --> 00:01:25.000
+os volumes eu tenho que mapear para dentro, é a mesma coisa,
+
+21
+00:01:25.000 --> 00:01:32.000
+então ponto barra var, para pegar os arquivos local e mapear para dentro dos nossos volumes.
+
+22
+00:01:32.000 --> 00:01:37.000
+E por último agora, eu defino as nossas redes, quais redes vai estar,
+
+23
+00:01:37.000 --> 00:01:40.000
+tem que colocar na mesma rede para um conseguir comunicar com o outro,
+
+24
+00:01:40.000 --> 00:01:44.000
+porque dessa forma um container consegue comunicar com o outro através do nome,
+
+25
+00:01:44.000 --> 00:01:47.000
+e beleza, está definido.
+
+26
+00:01:47.000 --> 00:01:49.000
+Próxima coisa que a gente precisa fazer,
+
+27
+00:01:49.000 --> 00:01:52.000
+eu preciso criar um arquivo de configuração para fazer o Proxpass,
+
+28
+00:01:52.000 --> 00:01:56.000
+ou seja, para receber as execuções na porta 80 dentro do meu container,
+
+29
+00:01:56.000 --> 00:02:00.000
+e redirecionar para o meu container app, que é o do PHP e FPM.
+
+30
+00:02:00.000 --> 00:02:03.000
+Então o que eu vou fazer aqui, eu vou criar aqui na raiz do nosso projeto,
+
+31
+00:02:03.000 --> 00:02:06.000
+na raiz mesmo, diretório do Docker,
+
+32
+00:02:06.000 --> 00:02:08.000
+dentro do Docker eu vou criar um diretório chamado do NGX,
+
+33
+00:02:08.000 --> 00:02:10.000
+para ter as configurações específicas do NGX,
+
+34
+00:02:10.000 --> 00:02:14.000
+que eu podia ter do PHP e FPM aqui, enfim, PHP-IN para customizar,
+
+35
+00:02:14.000 --> 00:02:18.000
+e aqui eu vou criar um, por exemplo, app.conf,
+
+36
+00:02:18.000 --> 00:02:21.000
+poderia ser qualquer nome, tanto faz o nome aqui.
+
+37
+00:02:21.000 --> 00:02:25.000
+Esse cara que eu vou copiar para evitar isso, porque ele tem bastante detalhezinhos,
+
+38
+00:02:25.000 --> 00:02:27.000
+mas eu explico aqui como que funciona.
+
+39
+00:02:27.000 --> 00:02:30.000
+Um listing na porta 80,
+
+40
+00:02:30.000 --> 00:02:32.000
+o nosso index vai ser um index.php,
+
+41
+00:02:32.000 --> 00:02:35.000
+então ele vai tentar achar um arquivo chamado index.php,
+
+42
+00:02:35.000 --> 00:02:38.000
+eu defino o nosso document-root,
+
+43
+00:02:38.000 --> 00:02:42.000
+que é justamente aquele document que a gente mapeou lá para o nosso container,
+
+44
+00:02:42.000 --> 00:02:44.000
+onde está o nosso worker.d,
+
+45
+00:02:44.000 --> 00:02:46.000
+que é barra var www, perfeito,
+
+46
+00:02:46.000 --> 00:02:48.000
+e eu falei que vai ser dentro de publics,
+
+47
+00:02:48.000 --> 00:02:50.000
+um ponto bem importante, até mesmo pelas questões de segurança,
+
+48
+00:02:50.000 --> 00:02:52.000
+para não expor arquivos de configuração do nosso projeto.
+
+49
+00:02:52.000 --> 00:02:54.000
+O nosso document-root aqui.
+
+50
+00:02:54.000 --> 00:02:56.000
+Aqui entra a parte mais importante,
+
+51
+00:02:56.000 --> 00:03:01.000
+então vai pegar aqui as configurações de location do nosso .php,
+
+52
+00:03:01.000 --> 00:03:05.000
+e aqui ele vai fazer o test.tgi.pass,
+
+53
+00:03:05.000 --> 00:03:09.000
+que é justamente o prox.pass, mandando para um serviço chamado app,
+
+54
+00:03:09.000 --> 00:03:12.000
+presta bastante atenção, se eu colocar aqui o nome de app,
+
+55
+00:03:12.000 --> 00:03:15.000
+aqui tem que ser app, se eu colocar, por exemplo, php,
+
+56
+00:03:15.000 --> 00:03:18.000
+tem que ser php, então o nome que você colocar nesse serviço aqui,
+
+57
+00:03:18.000 --> 00:03:20.000
+tem que ser o mesmo nome, que senão não vai funcionar.
+
+58
+00:03:20.000 --> 00:03:22.000
+Aqui é só para gerar logs,
+
+59
+00:03:22.000 --> 00:03:24.000
+aqui as demais configurações, é tudo padrão,
+
+60
+00:03:24.000 --> 00:03:26.000
+que conforme a própria documentação do label,
+
+61
+00:03:26.000 --> 00:03:30.000
+manda você fazer os gerenciamentos, etc.
+
+62
+00:03:30.000 --> 00:03:32.000
+É um arquivo bem padrão,
+
+63
+00:03:32.000 --> 00:03:34.000
+configuração padrão,
+
+64
+00:03:34.000 --> 00:03:37.000
+e agora o que eu vou fazer para finalizar aqui o nosso setup?
+
+65
+00:03:37.000 --> 00:03:39.000
+Eu vou mapear,
+
+66
+00:03:39.000 --> 00:03:41.000
+nesse container,
+
+67
+00:03:41.000 --> 00:03:43.000
+este arquivo que a gente acabou de definir,
+
+68
+00:03:43.000 --> 00:03:46.000
+eu vou mapear ele, então eu vou copiar ele,
+
+69
+00:03:46.000 --> 00:03:48.000
+.docker,
+
+70
+00:03:48.000 --> 00:03:51.000
+nginx, nosso app.conf,
+
+71
+00:03:52.000 --> 00:03:56.000
+e eu vou mover ele para dentro do nosso container do nginx,
+
+72
+00:03:56.000 --> 00:03:58.000
+.ntc,
+
+73
+00:03:58.000 --> 00:04:00.000
+modifica as configurações do nginx,
+
+74
+00:04:01.000 --> 00:04:03.000
+nginx,
+
+75
+00:04:03.000 --> 00:04:05.000
+.conf.d,
+
+76
+00:04:08.000 --> 00:04:12.000
+com o nome de default.conf,
+
+77
+00:04:12.000 --> 00:04:15.000
+porque com isso você faz o replace de um arquivo que você já tem lá,
+
+78
+00:04:15.000 --> 00:04:17.000
+arquivo de .conf.
+
+79
+00:04:18.000 --> 00:04:20.000
+Perfeito?
+
+80
+00:04:20.000 --> 00:04:22.000
+Vamos ver se ficou tudo certo,
+
+81
+00:04:22.000 --> 00:04:24.000
+.ntc, .nginx, .conf.d e .conf.
+
+82
+00:04:24.000 --> 00:04:26.000
+É isso que a gente precisa.
+
+83
+00:04:27.000 --> 00:04:29.000
+Agora eu já posso subir este container,
+
+84
+00:04:29.000 --> 00:04:31.000
+e a gente já pode testar a nossa brincadeira.
+
+85
+00:04:32.000 --> 00:04:34.000
+.toj aqui,
+
+86
+00:04:34.000 --> 00:04:36.000
+.docker, compose,
+
+87
+00:04:36.000 --> 00:04:39.000
+.app-d, para subir também o nosso container do nginx,
+
+88
+00:04:39.000 --> 00:04:42.000
+a gente está fazendo o pull da imagem aqui, baixando ela,
+
+89
+00:04:44.000 --> 00:04:48.000
+foi, só que deu um erro aqui porque a minha porta 888 já está alocada, não tem problema,
+
+90
+00:04:48.000 --> 00:04:50.000
+pode remover um outro quando a gente já está utilizando esta porta,
+
+91
+00:04:50.000 --> 00:04:52.000
+ou eu posso vir aqui,
+
+92
+00:04:52.000 --> 00:04:54.000
+e expor a porta 888, 888,
+
+93
+00:04:54.000 --> 00:04:56.000
+vamos rodar o nosso projeto nesta porta aqui.
+
+94
+00:04:57.000 --> 00:04:58.000
+Perfeito.
+
+95
+00:04:58.000 --> 00:05:00.000
+Então agora se eu vier no browser,
+
+96
+00:05:00.000 --> 00:05:02.000
+o browser,
+
+97
+00:05:02.000 --> 00:05:04.000
+e acesse localhost
+
+98
+00:05:04.000 --> 00:05:06.000
+8888,
+
+99
+00:05:06.000 --> 00:05:08.000
+já tem que abrir o nosso HP Info.
+
+100
+00:05:09.000 --> 00:05:11.000
+Vou atacar,
+
+101
+00:05:17.000 --> 00:05:19.000
+e está aqui.
+
+102
+00:05:19.000 --> 00:05:22.000
+Vamos ver, a gente já tem a aplicação PHP, e eu consigo agora trabalhar nela.
+
+103
+00:05:22.000 --> 00:05:24.000
+Um ponto legal aqui,
+
+104
+00:05:24.000 --> 00:05:26.000
+eu posso vir aqui agora e dar simplesmente um
+
+105
+00:05:28.000 --> 00:05:30.000
+echo
+
+106
+00:05:32.000 --> 00:05:34.000
+teste,
+
+107
+00:05:35.000 --> 00:05:37.000
+atualiza aqui,
+
+108
+00:05:38.000 --> 00:05:40.000
+funciona perfeitamente,
+
+109
+00:05:40.000 --> 00:05:42.000
+e a gente já consegue trabalhar nesta aplicação.
+
+110
+00:05:42.000 --> 00:05:44.000
+É isso aí, e bora continuar.
+

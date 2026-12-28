@@ -1,0 +1,214 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.000
+Olá pessoal, sejam muito bem-vindos a mais uma aula do curso. Nós iremos nessa aula
+
+2
+00:00:04.000 --> 00:00:09.480
+continuar com os testes do nosso Use Case Update Media Status. E nesse cenário específico
+
+3
+00:00:09.480 --> 00:00:14.880
+nós iremos verificar qual é o comportamento esperado do Use Case quando, por algum motivo
+
+4
+00:00:14.880 --> 00:00:21.280
+qualquer, o serviço de encoder nos envia um status inválido, um status diferente de Completed
+
+5
+00:00:21.280 --> 00:00:26.400
+ou Error. Então o nosso serviço de encoder nunca deve nos enviar algum status diferente
+
+6
+00:00:26.400 --> 00:00:32.760
+desse. Se por algum motivo de erro em algum deploy, lá no serviço de encoder, onde foi
+
+7
+00:00:32.760 --> 00:00:38.160
+alterada essas constantes, o serviço de encoder nos enviar um status diferente, nós então
+
+8
+00:00:38.160 --> 00:00:42.680
+temos que lançar uma exceção. Nós iremos lançar a exceção do tipo Entity Validation
+
+9
+00:00:42.680 --> 00:00:49.120
+Exception para esse cenário específico. Bom, nós faremos o seguinte, nós copiaremos
+
+10
+00:00:49.120 --> 00:00:55.240
+o método que nós criamos na aula anterior e nós colaremos aqui na mesma classe, nós
+
+11
+00:00:55.240 --> 00:01:03.640
+vamos renomear para HandleWhenInvalidInput. Beleza. Nós vamos alterar o display name
+
+12
+00:01:03.640 --> 00:01:08.520
+do nosso effect. Nós precisamos do exemplo vir, da mesma forma como nós fizemos para
+
+13
+00:01:08.520 --> 00:01:14.600
+os casos anteriores. E agora nós precisamos, ao invés de um GetFailedEncodingInput, nós
+
+14
+00:01:14.600 --> 00:01:23.200
+precisamos de um GetInvalidStatusInput. Nós vamos pedir para o Visual Studio implementar
+
+15
+00:01:23.200 --> 00:01:28.400
+esse método para nós. Vamos navegar até a implementação. Nós precisamos alterar
+
+16
+00:01:28.400 --> 00:01:35.960
+a assinatura do método para Public e retornar um UpdateMediaStatusInput. E nós vamos renomear
+
+17
+00:01:35.960 --> 00:01:43.320
+ID para IDVideo, ou VideoID melhor dizendo. E nós vamos alterar a implementação para
+
+18
+00:01:43.320 --> 00:01:50.160
+retornar um NewUpdateMediaStatusInput. Só que ao invés de nós retornarmos aqui Error
+
+19
+00:01:50.160 --> 00:01:56.320
+ou Completed, nós vamos retornar, por exemplo, Processing. Processing é o status da mídia
+
+20
+00:01:56.320 --> 00:02:01.160
+quando nós acabamos de enviar essa mídia lá para o serviço de encoder utilizando o
+
+21
+00:02:01.160 --> 00:02:05.200
+RaptMQ. O outro status que nós temos é o status de Pending. Então no momento em que
+
+22
+00:02:05.200 --> 00:02:10.320
+nós criamos uma mídia, porém nós ainda não enviamos a mídia para o serviço de encoder
+
+23
+00:02:10.320 --> 00:02:15.600
+utilizando o RaptMQ, nós definimos o status como Pending. Nós vamos deixar aqui como
+
+24
+00:02:15.600 --> 00:02:20.040
+Processing mesmo. Ambos os status são inválidos para esse use case com o qual nós estamos
+
+25
+00:02:20.040 --> 00:02:24.800
+trabalhando. Nós vamos deixar um ErrorMessage aqui. Nós não vamos utilizar essa propriedade,
+
+26
+00:02:24.800 --> 00:02:34.320
+mas nós podemos deixar essa propriedade setada. Bom, nós iremos agora com esse Input InvalidStatus
+
+27
+00:02:34.320 --> 00:02:39.840
+aqui que nós criamos. Nós vamos utilizá-lo. Nós vamos configurar o VideoRepository da
+
+28
+00:02:39.840 --> 00:02:44.640
+mesma forma, então nós não precisamos alterar nada. Quando nós chamarmos o método Get
+
+29
+00:02:44.640 --> 00:02:50.680
+passando o ExampleVideo.id, nós esperamos retornar esse ExampleVideo. Certo? Agora nós
+
+30
+00:02:50.680 --> 00:02:55.280
+não teremos mais um Output no retorno dessa chamada. Como nós não temos esse Output,
+
+31
+00:02:55.280 --> 00:03:02.360
+nós vamos remover todas as validações. Nós não precisamos dessa validação do Output.
+
+32
+00:03:02.360 --> 00:03:07.600
+O status da mídia e o EncodedPath da mídia nós não precisamos validar porque ele não
+
+33
+00:03:07.600 --> 00:03:11.880
+deve ser alterado, então nós vamos deixar aqui. Ou nós podemos fazer o seguinte, né?
+
+34
+00:03:11.880 --> 00:03:23.880
+Vamos melhorar aqui, vamos colocar no Expected, no ExpectedEncodedPath, que vai ser o ExampleVideo.mídia.EncodedPath.
+
+35
+00:03:23.880 --> 00:03:36.880
+É o valor original, não deve ser alterado e da mesma forma para o status, que será o ExampleVideo.mídia.status, certo?
+
+36
+00:03:36.880 --> 00:03:46.880
+Então nós vamos ter essas duas variáveis aqui, onde nós validaremos se o status é igual ao ExpectedStatus.
+
+37
+00:03:46.880 --> 00:03:55.880
+E o EncodedPath should be ExpectedEncodedPath. Vamos só renomear aqui a variável para colocar o nome correto.
+
+38
+00:03:55.880 --> 00:04:01.880
+Perfeito! Como eu disse para vocês, nós não temos um Output, então nós vamos remover essa parte aqui.
+
+39
+00:04:01.880 --> 00:04:04.880
+Vamos deixar um Await, porque esse método é assíncrono.
+
+40
+00:04:04.880 --> 00:04:13.880
+Agora nós vamos criar uma Action e essa Action será uma chamada assíncrona do nosso UseCase.
+
+41
+00:04:13.880 --> 00:04:18.880
+Agora com essa Action definida, nós conseguimos fazer o seguinte.
+
+42
+00:04:18.880 --> 00:04:33.880
+Action should throwAsync um EntityValidationException e com uma mensagem, vou colocar aqui o WithMessage.
+
+43
+00:04:33.880 --> 00:04:37.880
+Vamos definir também uma variável para essa mensagem que nós esperamos.
+
+44
+00:04:37.880 --> 00:04:55.880
+Vou colocar aqui ExpectedErrorMessage, que será MediaStatus, ou melhor, vamos colocar aqui InvalidMediaStatus.
+
+45
+00:04:55.880 --> 00:05:06.880
+Perfeito! E nós vamos verificar se a nossa Action, ela lança esse EntityValidationException com a mensagem InvalidMediaStatus.
+
+46
+00:05:06.880 --> 00:05:11.880
+Nós precisamos só colocar um Await aqui, porque essa chamada é assíncrona.
+
+47
+00:05:11.880 --> 00:05:19.880
+E bom, nós precisamos verificar se o nosso VideoRepository é utilizado, chamando o método Get, passando o exemplo VideoID.
+
+48
+00:05:19.880 --> 00:05:25.880
+Porém aqui o nosso Update não pode ser chamado, né pessoal? Nós precisamos lançar a exceção antes de atualizar o vídeo.
+
+49
+00:05:25.880 --> 00:05:32.880
+Então nós vamos definir aqui que ao invés de ser chamado uma vez, esse método nunca deve ser chamado.
+
+50
+00:05:32.880 --> 00:05:39.880
+E a mesma coisa para o UnitOfWork, não tem uma transação a ser comitada, então nós vamos colocar aqui Times.never.
+
+51
+00:05:39.880 --> 00:05:45.880
+E é isso pessoal, o cenário de teste que eu havia pensado para esse UseCase são exatamente esses três.
+
+52
+00:05:45.880 --> 00:05:53.880
+Então na nossa implementação que será feita na próxima aula, nós vamos criar todo o nosso código baseado nesses três cenários de teste.
+
+53
+00:05:53.880 --> 00:05:57.880
+Eu espero que vocês tenham gostado, vejo vocês na próxima aula!
+

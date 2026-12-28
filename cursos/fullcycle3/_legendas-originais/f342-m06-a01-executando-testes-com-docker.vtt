@@ -1,0 +1,642 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.000
+Pessoal, nesse módulo agora, a gente vai começar a trabalhar um pouquinho com refatorações no nosso projeto.
+
+2
+00:00:06.340 --> 00:00:12.040
+Tanto a nível de infraestrutura dele, mexendo um pouquinho aqui no Docker Compose, no Docker File dele,
+
+3
+00:00:12.600 --> 00:00:13.860
+quanto a nível de código, é claro.
+
+4
+00:00:14.300 --> 00:00:19.420
+Então, eu acho que pode ser interessante para vocês darem um checkout na branch módulo 5,
+
+5
+00:00:19.420 --> 00:00:24.160
+ou seja, logo antes da gente iniciar esse módulo 6, para você ir acompanhando.
+
+6
+00:00:26.060 --> 00:00:28.160
+Ou você pode, a outra opção é se o seu repositório estiver funcionando normal até agora
+
+7
+00:00:28.160 --> 00:00:29.980
+sem nenhum problema, você pode ir aplicando
+
+8
+00:00:29.980 --> 00:00:31.620
+essas refatorações conforme a gente vai
+
+9
+00:00:31.620 --> 00:00:34.020
+ou até se tiver outras ideias e você quiser ir melhorando
+
+10
+00:00:34.020 --> 00:00:36.160
+enfim, fica a seu critério, só queria deixar claro
+
+11
+00:00:36.160 --> 00:00:37.860
+mais uma vez, eu estou partindo
+
+12
+00:00:37.860 --> 00:00:46.780
+eu aqui, a partir de agora, estou partindo desse estado, tá estado do módulo 5, como a gente terminou. Então, se você caiu aqui de paraquedas, fica aqui a dica, vem para esse módulo.
+
+13
+00:00:47.080 --> 00:00:50.660
+Se você está implementando o seu próprio projeto, não tem problema nenhum você seguir com ele.
+
+14
+00:00:51.400 --> 00:00:54.120
+Então, vamos partir para o módulo 6.
+
+15
+00:00:54.580 --> 00:00:59.980
+E a primeira coisa que a gente vai fazer nesse módulo 6 é criar um Dockerfile para o nosso projeto,
+
+16
+00:01:00.160 --> 00:01:02.120
+digamos assim, para a nossa aplicação principal.
+
+17
+00:01:05.560 --> 00:01:08.080
+Até agora, a gente está trabalhando com Docker Compose, criando containers para a nossa infraestrutura. Então a gente tem
+
+18
+00:01:08.080 --> 00:01:10.020
+um container para o Elasticsearch, tem um container
+
+19
+00:01:10.020 --> 00:01:11.940
+ali para o Kafka, para o Kafka Connect,
+
+20
+00:01:12.180 --> 00:01:14.000
+para o, nem sei o que mais, para o MySQL,
+
+21
+00:01:14.540 --> 00:01:15.620
+enfim, a gente tem esses containers,
+
+22
+00:01:16.040 --> 00:01:18.020
+mas a nossa aplicação até agora a gente está rodando
+
+23
+00:01:18.020 --> 00:01:19.980
+no nosso próprio terminal, diretamente
+
+24
+00:01:19.980 --> 00:01:25.900
+ali utilizando o Python virtual environment ou algo do tipo. Isso não é tão interessante. Por quê? Porque o ideal
+
+25
+00:01:25.900 --> 00:01:27.480
+é que você consiga rodar o seu projeto
+
+26
+00:01:27.480 --> 00:01:29.880
+totalmente no Docker, ou seja, totalmente
+
+27
+00:01:29.880 --> 00:01:31.760
+containerizável. Eu sempre esqueço
+
+28
+00:01:31.760 --> 00:01:34.280
+como fala essa palavra. Mas, basicamente,
+
+29
+00:01:34.320 --> 00:01:35.700
+o que a gente vai precisar agora é criar
+
+30
+00:01:35.700 --> 00:01:37.740
+um Dockerfile para o nosso projeto principal
+
+31
+00:01:37.740 --> 00:01:39.900
+para que a gente consiga executá-lo
+
+32
+00:01:39.900 --> 00:01:41.980
+também através do Docker e não
+
+33
+00:01:41.980 --> 00:01:43.580
+através diretamente do nosso terminal.
+
+34
+00:01:45.940 --> 00:01:46.260
+Claro também através do Docker, e não através diretamente do nosso terminal. Claro que as duas coisas podem funcionar, tá bom?
+
+35
+00:01:48.180 --> 00:01:48.680
+Mas é legal, porque aí você não precisa, por exemplo,
+
+36
+00:01:51.960 --> 00:01:52.160
+ah, tenho que rodar primeiro o Elasticsearch para depois executar PyTest.
+
+37
+00:01:56.160 --> 00:01:56.520
+Não, você consegue especificar isso através do seu próprio Docker Compose.
+
+38
+00:01:59.460 --> 00:02:00.180
+Então, chega de falação e vamos criar aqui o nosso Dockerfile,
+
+39
+00:02:01.140 --> 00:02:01.480
+aqui para o nosso projeto.
+
+40
+00:02:02.700 --> 00:02:04.380
+Então, vamos criar um Dockerfile.
+
+41
+00:02:04.740 --> 00:02:05.140
+Ok.
+
+42
+00:02:07.440 --> 00:02:07.860
+E eu vou copiar e colar o que eu tenho aqui de exemplo.
+
+43
+00:02:10.220 --> 00:02:10.660
+Então basicamente estou usando a imagem Python 10.12.
+
+44
+00:02:12.720 --> 00:02:12.820
+Estou garantindo que eu tenho o Python Buffered.
+
+45
+00:02:16.180 --> 00:02:16.320
+Para evitar que ele segure e faça buffering do terminal.
+
+46
+00:02:18.380 --> 00:02:18.780
+E sempre cuspa todos os resultados direto.
+
+47
+00:02:20.360 --> 00:02:20.440
+E estou setando o meu Python Path.
+
+48
+00:02:22.340 --> 00:02:22.740
+Então ele vai procurar a aplicação em barra app.
+
+49
+00:02:25.940 --> 00:02:26.020
+Por quê? Porque barra app vai ser também a minha área de trabalho,
+
+50
+00:02:28.300 --> 00:02:28.880
+digamos assim, meu diretório de trabalho no meu container.
+
+51
+00:02:30.320 --> 00:02:32.060
+E aí eu faço, eu copio os meus requirements, então eu
+
+52
+00:02:32.060 --> 00:02:34.140
+não sei se eu já tinha criado antes, mas caso não tivesse
+
+53
+00:02:34.140 --> 00:02:36.080
+criado antes aqui nas aulas, crie um
+
+54
+00:02:36.080 --> 00:02:37.540
+requirements.txt, ok?
+
+55
+00:02:38.140 --> 00:02:45.880
+Com esses valores aqui, com elasticsearch que a gente já instalou, com o pydense que a gente já instalou e com o pytest. Esses outros dois já estão aqui, mas não precisamos deles
+
+56
+00:02:45.880 --> 00:02:47.800
+agora. O ipython é até interessante,
+
+57
+00:02:48.000 --> 00:02:50.180
+eu gosto de utilizar, mas basicamente
+
+58
+00:02:50.180 --> 00:02:51.480
+temos então o requirements
+
+59
+00:02:51.480 --> 00:02:53.920
+e a gente fala que
+
+60
+00:02:53.920 --> 00:02:55.740
+vai executar o pip install
+
+61
+00:02:55.740 --> 00:02:57.840
+desses requirements e depois de fazer
+
+62
+00:02:57.840 --> 00:02:59.880
+essa instalação, a gente copia o que
+
+63
+00:02:59.880 --> 00:03:02.140
+está no nosso source para a nossa aplicação.
+
+64
+00:03:05.120 --> 00:03:06.120
+Isso é aquela técnica do Docker, se você fez o nosso curso de Docker,
+
+65
+00:03:07.940 --> 00:03:08.420
+como posso falar,
+
+66
+00:03:09.680 --> 00:03:11.980
+você alavancar, de você tirar uso das camadas que o Docker
+
+67
+00:03:11.980 --> 00:03:13.960
+faz de caching, ok? Então ele só vai
+
+68
+00:03:13.960 --> 00:03:16.120
+executar isso aqui totalmente de novo se realmente
+
+69
+00:03:16.120 --> 00:03:17.900
+algum requirement mudar e não vai
+
+70
+00:03:17.900 --> 00:03:19.660
+sempre precisar ficar executando aquilo.
+
+71
+00:03:19.800 --> 00:03:21.840
+Então essa camada aqui fica cacheada
+
+72
+00:03:21.840 --> 00:03:25.300
+e só o que mais muda, que é justamente a nossa aplicação,
+
+73
+00:03:25.780 --> 00:03:28.340
+que fica aqui nessa última camada do nosso Docker.
+
+74
+00:03:29.160 --> 00:03:31.160
+Então, com isso, a gente cria a nossa imagem.
+
+75
+00:03:32.000 --> 00:03:33.740
+Ah, aqui, agora acabei de ver as notas da aula.
+
+76
+00:03:34.040 --> 00:03:37.140
+Elas têm sim, agora sim eu falo do requirements.txt, ok?
+
+77
+00:03:37.480 --> 00:03:41.200
+Então, fica tranquilo, no módulo 6, nas aulas do módulo 6, nas notas,
+
+78
+00:03:45.880 --> 00:03:46.300
+tem lá direitinho a versão de cada aplicativo, de cada biblioteca que eu estou instalando aqui.
+
+79
+00:03:48.100 --> 00:03:48.320
+Beleza? E por fim,
+
+80
+00:03:50.040 --> 00:03:52.080
+como a gente quer conseguir, por exemplo, rodar os nossos testes utilizando também um container,
+
+81
+00:03:52.460 --> 00:03:54.180
+eu vou precisar criar mais um serviço
+
+82
+00:03:54.180 --> 00:03:55.400
+aqui no nosso Docker Compose,
+
+83
+00:03:56.020 --> 00:03:58.000
+que eu vou chamar só de testes. Então,
+
+84
+00:03:58.000 --> 00:03:59.720
+vamos criar aqui mais uma
+
+85
+00:03:59.720 --> 00:04:01.820
+indenização, o testes. Na verdade,
+
+86
+00:04:02.560 --> 00:04:04.480
+o testes, na verdade deixa eu copiar e explicar ao invés de ficar digitando tudo
+
+87
+00:04:04.480 --> 00:04:06.700
+e vamos ver
+
+88
+00:04:06.700 --> 00:04:08.480
+se ele formata, nunca formata certo
+
+89
+00:04:08.480 --> 00:04:10.520
+pra mim né, não tá facilitando minha vida, mas vamos lá
+
+90
+00:04:10.520 --> 00:04:12.780
+vamos fazer assim
+
+91
+00:04:12.780 --> 00:04:14.300
+acho que agora tá certo
+
+92
+00:04:14.300 --> 00:04:16.400
+então vamos lá, então eu tô fazendo testes
+
+93
+00:04:16.400 --> 00:04:18.580
+eu tô falando que a imagem de build que ele vai utilizar
+
+94
+00:04:18.580 --> 00:04:19.820
+é a que tá no próprio
+
+95
+00:04:19.820 --> 00:04:22.580
+na pasta local, ou seja, aqui ele vai
+
+96
+00:04:22.580 --> 00:04:26.580
+encontrar um docker file Eu vou definir o Python path como barra app,
+
+97
+00:04:26.840 --> 00:04:30.060
+só porque é onde justamente o Python vai buscar os arquivos dele.
+
+98
+00:04:30.180 --> 00:04:32.260
+Então, quando você faz import src,
+
+99
+00:04:32.720 --> 00:04:35.700
+ele sabe que esse rc tem que estar dentro de barra app, por exemplo.
+
+100
+00:04:35.700 --> 00:04:38.740
+Ele vai considerar esse barra app como se fosse um módulo do Python.
+
+101
+00:04:39.460 --> 00:04:41.140
+E aí eu estou definindo essa variável de ambiente,
+
+102
+00:04:41.600 --> 00:04:45.800
+que no nosso caso é o que eu estou utilizando, ElasticsearchTest host, e
+
+103
+00:04:45.800 --> 00:04:47.980
+olha que diferença agora. Ao invés de localhost
+
+104
+00:04:47.980 --> 00:04:49.680
+9201,
+
+105
+00:04:50.040 --> 00:04:51.500
+agora eu passo o nome,
+
+106
+00:04:52.080 --> 00:04:54.080
+o hostname do meu container de teste.
+
+107
+00:04:54.460 --> 00:04:55.720
+Que é justamente, olha só, o
+
+108
+00:04:55.720 --> 00:04:57.900
+ElasticsearchTest, tá bom? Então isso aqui é
+
+109
+00:04:57.900 --> 00:04:59.800
+importante. Opa, desculpa, isso aqui é o container name.
+
+110
+00:05:06.280 --> 00:05:06.400
+É o hostname, ElasticsearchTest. Então eu falo, olha, eu estou rodando o ElasticsearchTest na porta 9200 agora.
+
+111
+00:05:08.340 --> 00:05:08.780
+Não é mais 9201. Por quê?
+
+112
+00:05:12.460 --> 00:05:12.580
+Porque esse container de teste, para rodar os nossos testes,
+
+113
+00:05:15.500 --> 00:05:15.860
+ele vai estar rodando dentro da rede do nosso Docker Compose.
+
+114
+00:05:26.060 --> 00:05:26.140
+Então ele não está mais de fora do nosso host, olhando para o localhost 9201. Ele está dentro da própria rede, e dentro daquela rede ele vai encontrar um ElasticsearchTest, tá bom?
+
+115
+00:05:26.840 --> 00:05:27.580
+Esse hostname.
+
+116
+00:05:31.240 --> 00:05:31.340
+Então eu dou um container name, eu falo que o meu comando é o pytest, perfeito?
+
+117
+00:05:34.060 --> 00:05:34.820
+Ou seja, é o comando que eu quero que ele execute quando eu subir esse container.
+
+118
+00:05:39.500 --> 00:05:45.660
+E eu falo que ele depende do ElasticsearchTest estar healthy, ou seja, a partir de agora, quando eu rodar os meus testes, se o Elasticsearch test não estiver rodando, ele vai rodar pra mim, tá bom?
+
+119
+00:05:46.220 --> 00:05:48.140
+E Profile Test, mais uma vez, só pra garantir
+
+120
+00:05:48.140 --> 00:05:50.040
+que ele suba junto com esse cara aqui, faça parte
+
+121
+00:05:50.040 --> 00:05:50.860
+do mesmo profile.
+
+122
+00:05:51.740 --> 00:05:54.020
+Essa Ports é importante você expor, pra caso
+
+123
+00:05:54.020 --> 00:05:55.880
+você precise debugar os seus testes, tá bom?
+
+124
+00:05:55.980 --> 00:05:57.220
+Utilizando o Breakpoint.
+
+125
+00:05:57.780 --> 00:06:06.100
+Eu nunca sei se tem uma versão do Docker que não precisa mais disso, então eu sempre coloco aqui por via das dúvidas com isso eu consigo colocar um breakpoint nos meus testes e a partir do meu
+
+126
+00:06:06.100 --> 00:06:08.000
+terminal fazer com que o teste
+
+127
+00:06:08.000 --> 00:06:09.920
+pare ali em algum lugar e eu consiga debugar ele
+
+128
+00:06:09.920 --> 00:06:12.060
+ok? e volume.barra
+
+129
+00:06:12.060 --> 00:06:13.980
+app que é justamente o volume que a gente declarou
+
+130
+00:06:13.980 --> 00:06:16.200
+então eu estou falando que o meu volume na pasta
+
+131
+00:06:16.200 --> 00:06:17.740
+host, que é isso tudo aqui né
+
+132
+00:06:17.740 --> 00:06:19.720
+vai ser mapeado para o
+
+133
+00:06:19.720 --> 00:06:25.880
+barra app dentro do meu container. Ok? Então, com isso agora, teoricamente, a gente consegue
+
+134
+00:06:25.880 --> 00:06:28.300
+tanto executar o PyTest,
+
+135
+00:06:28.640 --> 00:06:30.060
+e você vai ver que, espero que tudo passe.
+
+136
+00:06:30.180 --> 00:06:31.000
+Perfeito, tudo passou.
+
+137
+00:06:31.360 --> 00:06:35.420
+Porque eu tenho o meu container aqui do ElasticsearchTest rodando.
+
+138
+00:06:35.420 --> 00:06:38.620
+E agora eu também consigo fazer um Docker Compose.
+
+139
+00:06:38.960 --> 00:06:40.200
+Eu quero rodar, tá bom?
+
+140
+00:06:40.220 --> 00:06:41.620
+Não preciso deixar esse container subindo.
+
+141
+00:06:42.340 --> 00:06:44.120
+rm test, tá bom?
+
+142
+00:06:45.720 --> 00:06:46.020
+Opa, não é test?
+
+143
+00:06:47.800 --> 00:06:48.060
+Deixa eu verificar aqui. Ah, test.
+
+144
+00:06:48.680 --> 00:06:49.600
+Ok, no plural.
+
+145
+00:06:51.260 --> 00:06:52.160
+Rodar esse container. Olha só.
+
+146
+00:06:53.660 --> 00:06:54.260
+Ele vai criar o container.
+
+147
+00:06:56.180 --> 00:06:56.360
+Vai executar o comando que eu passei pra ele.
+
+148
+00:06:57.520 --> 00:06:57.980
+E vai deletar o container.
+
+149
+00:07:00.180 --> 00:07:02.280
+E é isso que ele faz. Agora a gente consegue rodar o nosso test simplesmente com o docker compose run.
+
+150
+00:07:02.560 --> 00:07:03.940
+Rodando esse container de test.
+
+151
+00:07:09.020 --> 00:07:09.420
+Depois removendo o container, e assim a gente consegue, enfim, executar o nosso código.
+
+152
+00:07:13.620 --> 00:07:17.440
+Agora, qualquer pessoa que tenha o docker instalado na máquina dela, consegue fazer um checkout do nosso projeto e rodar sem ficar se preocupando em instalar o pytest, instalar
+
+153
+00:07:17.440 --> 00:07:19.840
+o python virtualenv, ativar e tudo mais.
+
+154
+00:07:20.220 --> 00:07:28.760
+Bom, então agora você ficou com essas duas opções, caso você esteja desenvolvendo localmente. Rodar o PyTest ou rodar o Docker Compose Run, menos RM, testes.
+
+155
+00:07:29.140 --> 00:07:31.940
+E é claro que você pode, eu acho que eu já até fiz isso aqui no Makefile,
+
+156
+00:07:32.840 --> 00:07:35.700
+você pode criar aqui, se quiser, um teste, por exemplo, tá bom?
+
+157
+00:07:36.220 --> 00:07:41.440
+E ele vai fazer esse comando para a gente, Docker Compose Run, menos RM, testes.
+
+158
+00:07:46.200 --> 00:07:48.140
+Então a gente consegue fazer um MakeT test e ele roda esse comando para a gente muito mais fácil. Então com isso a gente finaliza essa primeira pequena
+
+159
+00:07:48.140 --> 00:07:50.180
+refatoração que a gente fez aqui e é uma
+
+160
+00:07:50.180 --> 00:07:52.120
+refatoração mais de infraestrutura do que outra coisa.
+

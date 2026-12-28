@@ -1,0 +1,43 @@
+---
+tipo: aula
+curso: "Full Cycle 3.0"
+disciplina: "Admin catalogo de vídeo - Codeflix - .NET (Back-end)"
+modulo: "Videos API - Interface Adapters"
+aula: 9
+titulo: "Implementação do endpoint de criação de video"
+duracao: "09:33"
+status: transcrita
+conteudo_id: 10950
+video_id: "9268c80e-9b1d-490c-a56b-6483a51bad74"
+temas: []
+---
+
+# Implementação do endpoint de criação de video
+
+[Full Cycle 3.0](../../00-full-cycle-3.md) › [Admin catalogo de vídeo - Codeflix - .NET (Back-end)](../f336-admin-catalogo-de-video-codeflix-net-back-end.md) › [Videos API - Interface Adapters](f336-m20-videos-api-interface-adapters.md)
+
+← [Testes end to end do endpoint de criação de video para cenários de erro](../m20-videos-api-interface-adapters/f336-m20-a08-testes-end-to-end-do-endpoint-de-criacao-de-video.md) · [Implementando a persistência de videos e relacionamentos para testes](../m20-videos-api-interface-adapters/f336-m20-a10-implementando-a-persistencia-de-videos-e.md) →
+
+## Transcrição
+
+**[00:00]** Olá pessoal, sejam muito bem-vindos a mais uma aula aqui do nosso curso. E hoje nós iremos de fato implementar o endpoint de criação de vídeo, uma vez que todos os testes end-to-end para a criação de vídeo já foram definidos. Então o primeiro passo aqui que nós temos que executar é adicionar um novo controller no nosso projeto de API. E esse controller nós chamaremos de VideosController. Esse VideosController, pessoal, ele precisa herdar de Controller.base. E nós precisamos definir aqui algumas annotations, dizendo que essa classe é uma APIController e dizendo também que a rota para todos os endpoints aqui desse controller é o próprio nome do controller. Vou colocar aqui o controller. E dessa forma, quando nós precisarmos chamar algum dos endpoints do videosController, nós chamaremos através da rota videos. Beleza? Nós precisamos também definir aqui uma variável Na verdade é uma propriedade privada do tipo IMediator chamada Mediator. Essa propriedade pode ser ReadOnly porque nós iremos recebê-la através do construtor. Nós não precisamos atribuir nenhum outro valor a ela a partir do momento da criação do controller. Nós podemos transformar esse construtor aqui no ExpressionBody, certo? Beleza, já temos aqui as configurações iniciais do nosso controller.
+
+**[01:27]** Em seguida nós iremos criar aqui um método assíncrono que retorna um IActionResult chamado createVideo. E que nós iremos receber como parâmetro do body da requisição, por isso nós vamos informar fromBody, um createVideoAPIInput, que nós chamaremos de request. Nós também receberemos um cancellationToken, E aqui nós precisamos informar que esse método é um endpoint. Um endpoint que, por sua vez, é do método POST. Então, para nós chamarmos esse endpoint, nós precisamos utilizar o método POST do HTTP. E nós também precisamos definir aqui quais são os tipos de retorno desse endpoint. Nós vamos dizer que esse endpoint produz um response type do tipo API response, certo?
+
+**[02:24]** API Response Video Model Output e o status code de resposta para esse caso seria 201, que é o de criação. Sempre que nós estamos criando um recurso, nós retornamos o status code 201, que informa que o recurso foi criado. Nós vamos dizer também que esse endpoint, caso o usuário Passe algum dado inválido no formato incorreto, ele pode retornar um status code. status codes 400, pede o request. Esse endpoint também pode produzir um response type 422. Quando for 422, nós estaremos retornando um problem details que, inclusive, Temos aí cenário de teste para esse caso. Problem Details. E Status Codes 422 Unprocessable Entity. Perfeito, né pessoal? Bom, e agora para nós chamarmos o nosso use case, nós precisamos transformar esse request, que é um Create Video API Input, que nós definimos aí em uma das últimas aulas. Aqui mesmo no projeto de API, na pasta API Models, Create Video API Input.
+
+**[03:50]** Porém, o nosso useCase não espera esse CreateVideoApiInput. Ele espera um CreateVideoInput. Então, nós precisamos fazer essa transformação, esse mapeamento. Certo? Então, aqui, para facilitar, eu vou criar, na própria classe CreateVideoApiInput, um novo método. Na verdade, vou adicionar aqui o primeiro método, porque nós ainda não temos nenhum método dentro dessa classe. Esse método vai retornar um CreateVideoInput. Nós chamaremos ele de toCreateView. Nós não iremos aqui receber nenhum argumento. O que nós iremos retornar é um novo createVideoInput, certo? Eu vou deixar assim por enquanto, só pra nós darmos uma olhada aqui no controller como nós utilizaremos esse método, e é bem simples. Nós vamos transformar então o nosso request em createVideoInput. Beleza.
+
+**[04:50]** E agora, tendo esse input, nós podemos chamar o nosso Mediator. Nós vamos aqui chamar o Mediator e vamos enviar esse input passando o nosso Cancellation Token também. E é isso, pessoal. O nosso Use Case já foi chamado, nós já temos o Output. Agora nós vamos retornar no CreatedAtAction. Aqui nós iremos passar o nome do nosso método. Name of CreateVideo. Agora nós iremos passar o ID, o ID do nosso output. Também define a rota, né, para o nosso GET. Se eu quiser obter os detalhes desse vídeo que nós acabamos de criar, basta eu chamar aqui a mesma rota, porém adicionando o ID do vídeo. Output.id. E agora nós precisamos de fato retornar o nosso API Response.
+
+**[05:53]** é o response de videoModelOutput passando o nosso output porém nós não podemos esquecer aqui dar um await no nosso send uma vez que esse send ele é assíncrono ele retorna uma task perfeito pessoal então o nosso método para criação de vídeo nosso endpoint já foi criado agora nós vamos aqui definir o método toCreateVideoInput e que basta nós instanciarmos essa classe nós vamos passar o título Nós vamos passar a descrição, o ano de lançamento, se está aberto, se foi publicado, a duração. Vamos passar também o Rating, porém o Rating aqui é uma String, por isso nós precisamos converter para o enum. Beleza? Nós iremos passar as categorias, então, CategoriesId, AsReadOnly, uma vez que o nosso input espera uma lista read-only.
+
+**[06:51]** Agora nós temos os gêneros. Vamos passar também como read-only. E a mesma coisa para cast-members. id as read-only. Poderíamos passar aqui as demais propriedades, porém, como nós estamos criando somente o vídeo com as propriedades básicas e sem as mídias, de fato, nós não iremos informá-las aqui. Até porque elas têm valores de full atribuído, que é o null. Bom, temos aqui algumas reclamações do computador, né? Dizendo que esse title aqui, ele pode ser nulo. E o nosso createVideoInput está esperando nulo. Porém, na verdade ele pode esperar nulo, já que nós temos essa validação lá no nosso domínio, né? Nós temos a validação aqui de todas as classes do nosso domínio. Portanto, se o usuário não informar o título, nós teremos uma exceção no momento de validar o nosso domínio. Bom, title e description é nulo.
+
+**[07:49]** Eu acho que é isso. Vamos verificar aqui o que mais... Temos aqui... Ratings, né? CardRating, então nós vamos aqui no método toRating e dizer que esse RatingString aqui, ele também pode ser nulo. E se for nulo, ele vai cair aqui dentro do caso default e vai lançar uma exceção, o que é de fato o que nós esperamos. Beleza, e agora nós temos aqui os catégores genris e castmembers que de fato podem ser nulos, então nós vamos colocar aqui o nullable. Beleza, pessoal, agora nós vamos dar um build na solution. Vamos verificar se tudo está compilando. Todos os projetos compilam. Perfeito. Compilação executada com sucesso e agora é a hora da verdade. Nós precisamos verificar se os nossos testes estão passando. Estou aqui com o Docker Compose rodando.
+
+**[08:47]** todos os nossos containers. Já havia feito um teste aqui anteriormente. É por isso que nós temos aqui no nosso teste Explorer. Os testes passaram, mas é porque eu fiz esse teste anteriormente. E nós vamos executar novamente agora. Então vamos lá. Vamos dar um run. Vamos esperar que o projeto seja compilado. Vamos esperar que todos os testes rodem. Beleza. Bom pessoal, todos os nossos cinco testes passaram. Então tudo está funcionando perfeitamente como nós esperávamos. A partir da próxima aula nós começaremos a trabalhar com a listagem de vídeos. Espero que vocês tenham gostado. Vejo vocês na próxima aula.
+
+---
+
+← [Testes end to end do endpoint de criação de video para cenários de erro](../m20-videos-api-interface-adapters/f336-m20-a08-testes-end-to-end-do-endpoint-de-criacao-de-video.md) · [Implementando a persistência de videos e relacionamentos para testes](../m20-videos-api-interface-adapters/f336-m20-a10-implementando-a-persistencia-de-videos-e.md) →

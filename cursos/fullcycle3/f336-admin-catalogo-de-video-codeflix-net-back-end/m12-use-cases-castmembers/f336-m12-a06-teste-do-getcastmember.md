@@ -1,0 +1,69 @@
+---
+tipo: aula
+curso: "Full Cycle 3.0"
+disciplina: "Admin catalogo de vídeo - Codeflix - .NET (Back-end)"
+modulo: "Use Cases CastMembers"
+aula: 6
+titulo: "Teste do GetCastMember"
+duracao: "16:53"
+status: transcrita
+conteudo_id: 8859
+video_id: "afc5a93d-24e4-4593-9302-8f39bda2f2eb"
+temas: []
+---
+
+# Teste do GetCastMember
+
+[Full Cycle 3.0](../../00-full-cycle-3.md) › [Admin catalogo de vídeo - Codeflix - .NET (Back-end)](../f336-admin-catalogo-de-video-codeflix-net-back-end.md) › [Use Cases CastMembers](f336-m12-use-cases-castmembers.md)
+
+← [Testando o a validação de nome no CreateCastMember](../m12-use-cases-castmembers/f336-m12-a05-testando-o-a-validacao-de-nome-no-createcastmember.md) · [Implementando o GetCastMember](../m12-use-cases-castmembers/f336-m12-a07-implementando-o-getcastmember.md) →
+
+## Transcrição
+
+**[00:00]** Opa! Fala pessoal, tudo bom? Seja muito bem-vindo, muito bem-vindo a mais uma aula. Então, bora partir para o nosso próximo use case do Cache Member, que vai ser o GetCacheMember, ok? Seguindo o TDD, igual a gente vem fazendo. A gente vem aqui então, a gente já tem o nosso Cache Member aqui na pastinha, né? Create Cache Member. Vamos criar também o nosso GetCacheMember. Vem aqui na pastinha, GetCacheMember. E aí a gente segue aquela estrutura que a gente já vem seguindo, né? Vamos criar a fixture, depois o cache. Vou começar pela fixture aqui. A gente já ajeita ela e vai para o teste, que vai ser o GetCacheMemberTestFixer. GetCacheMemberTestFixer, beleza. Vai ser a nossa fixture aqui, a gente tira esses carinhas aqui que vieram.
+
+**[00:45]** Pode ser public mesmo, porque o teste vai ser public, vai usar ela. Então, ok. Esse carinha aqui, ele vai herdar do nosso Cache Member. GetCacheMemberUseCasesTestFixer, beleza. Cache Member Use Cases, ou BaseFixer na verdade, né? BaseFixer, beleza. Herdamos esse cara, vamos criar a nossa collection também, né? Então vai ser uma public, public class... Nosso nome da fixture mesmo, GetCacheMemberTestFixerCollection, beleza.
+
+**[01:30]** Esse cara aqui vai herdar da E-CollectionFixer, que vai receber a nossa fixture mesmo, né? E beleza, não vai implementar nada. E aqui a gente coloca o collection definition, que vai ser o nameof da nossa fixture, ok? Deixa eu importar aqui o XUnit. E beleza, tudo certinho então. Esse carinha aqui também não tem corpo, por enquanto. Beleza, a nossa fixture é isso. Vamos lá para o nosso código mesmo, né? GetCacheMemberTestFixer, agora vamos para o GetCacheMemberTest, que é o nosso teste.
+
+**[02:20]** GetCacheMemberTest, ok. GetCacheMemberTest, beleza. Esse carinha vai ser public, a gente pode tirar aqui toda essa galera que a gente não está usando. E esse carinha aqui, a gente vai marcar a collection que ele vai receber, né? Que vai ser a collection. E aí, nameof, a gente passa aqui o marcador da nossa collection, fixture collection. Using XUnit, beleza, então ele vai receber esse cara. Eu venho aqui então, private, readonly, o nosso GetCacheMemberTestFixer e vai ser a fixture. Ok, então também aqui já criei um construtor.
+
+**[03:05]** Eu vou criar aqui mesmo, que vai fazer a nossa fixture ser igual a GetCacheMemberTestFixer. Eu vou receber esse cara por aqui, né? E vai ser esse nosso carinha aqui. Beleza. E aqui eu posso até fazer em uma só. Ah, então vamos renomear aqui para fixture, né? Para também não ficar tão grande. Fixer, ok, pronto. Então, vamos começar os nossos testes, né? Eu já vou colocar aqui um fact, play name. Esse carinha aqui, a gente pode dar um nameof. Primeiro teste que a gente vai fazer vai ser um GetCacheMember mesmo, então GetCacheMember, ok.
+
+**[03:57]** Aí a gente vai também colocar um trait, trait para esse carinha. E aqui a gente vai seguir o padrão que a gente segue. Primeiro do trait aqui a gente coloca application, é a camada onde ele está. E a segunda parte a gente coloca o nome do use case, que é o GetCacheMember. E apenas o use case aqui, indicando que ele é o use case. Ok. O nosso teste aqui, a gente já sabe que vai ser a segunda, né? Async, então já pode ser async task. GetCacheMember. Ok. Apenas a base do teste. Então agora a base está pronta, a base da fixture, a base do teste, está tudo belezinha.
+
+**[04:42]** Bom, então agora vamos partir para escrever o nosso teste de fato, né? Vamos pensar então, o GetCacheMember a gente sabe que ele vai ter que bater na persistência para trazer aquele CacheMember que eu estou buscando, né? Vai ser pelo id. Então ele já sabe que ele vai usar o repositório, né? Ele vai recebendo um id ali no input. E acho que é isso, né? Não tem muito mais o que fazer. Então vamos lá, vamos criar primeiro o nosso repositório. RepositoryMock, que vai ser um new mock do repositório. Que vai ser o GetCacheMemberRepository. Usando o mesmo, beleza.
+
+**[05:28]** Usando também o nosso repositório. Belezinha. Então ok. E a gente sabe que ele vai precisar trazer, né? Trazer um item, fingir ali que achou algo ali. Então a gente vai acabar tendo que fazer ele trazer um item também. Vou colocar aqui só o nosso CacheMember. CacheMemberExample vai ser igual a nossa fixture. A gente já tem algo aqui que gera um CacheMember. GetRandom, GetValidName, a gente não tem, né? Vamos lá na nossa fixture então. E vamos criar algo aqui para gerar um CacheMember, né? A gente já gera o nome e já gera o RandomCacheMemberType.
+
+**[06:13]** A gente pode já gerar também o próprio CacheMember aqui. Então public vai retornar um CacheMember. E aqui a gente pode fazer GetExampleCacheMember. Ok, e o que ele vai fazer? Ele vai retornar um new CacheMember. Opa, na verdade aqui ele está pegando... Vamos ver se a gente consegue pôr o Domain aqui e já resolve. Domain.CacheMember A gente tem o Domain? Não, não temos o Domain. Mas eu acho que não precisa que a gente compartilhe a Namespace, né? Vamos ver o que ele está falando aqui. The type or Namespace CacheMember does not exist in the Namespace UnistachedDomain.
+
+**[07:04]** Ah, ele pegou UnistachedDomain, não a CatalogDomain. Eu poderia fazer isso aqui, ou CatalogDomain.CacheMember, né? O que poderia ficar meio grande aqui. Acho que se eu colocar só assim ele não vai conseguir se encontrar. Ele se perde, né? Ou eu posso dar o using nesse cara passando alias, que vai ficar melhor. Vamos lá. Using. Na verdade aqui a gente vai precisar colocar a Namespace completa, né? Então, FC CodeFix. Perfeito. E aqui a gente dá Domain.Entity. Um alias aqui tranquilo. Então, ele vai retornar Domain.Entity.CacheMember E aqui um New Domain.Entity.
+
+**[07:53]** Na verdade nem precisa, né? Então, aqui a gente vai dar um GetValidName. E um GetRandomMemberType. E retornar. Vai ser só um CacheMember de exemplo aí pra gente usar no teste. Perfeito. Então, aqui no nosso teste, eu já consigo dar um GetExampleCacheMember. Belezinha. Então, o CacheMember exemplo aqui tá show. E eu vou fazer o meu mock, né? Retornar esse cara quando ele for chamado Get. RepositoryMock.Setup. Fazer um setup aqui. Do nosso Get. E o nosso Get, ele recebe dois caras, né? Ele recebe primeiro o ID e depois um CancellationToken.
+
+**[08:39]** Então, o CancellationToken a gente já passa. Ah, na verdade. It.isN. CancellationToken. Qualquer CancellationToken tá tranquilo. E aqui também eu posso passar um It.isNGuide. Também qualquer Guide que vier já tá legal. Eu acho que será que já vai ficar boa. Já tá tranquilo aqui. E eu ponho um ReturnAsync, né? ReturnAsync. O que ele vai retornar? Vai ser o nosso CacheMember exemplo.
+
+**[09:24]** Na verdade, eu posso até passar esse cara aqui dentro. Ah, eu vou precisar testar ele. Não vou, então. Posso passar. Ah, vou sim. Vou precisar testar o retorno se tá batendo. Então, perfeito. Pelo menos o Arrange, de maneira geral, das dependências que a gente tem, é um repositório mockado, né? Ter o CacheMember ali fingindo um retorno. Na verdade, fazendo o repositório fingir um retorno, fingindo que bateu na persistência e trouxe um retorno, mockando essa parte aí. Ok? Então, agora a gente parte para o nosso Input. Esse cara não existe ainda, né? A gente vai criar ele. E aqui ele vai receber um id. E aí a gente pode usar até o CacheMember.id. CacheMember.id.
+
+**[10:11]** Ok. Aqui, a gente vai acabar tendo que ir até o nosso Input. Então, a gente vai criar o nosso Input. Ok. Aqui, a gente vai acabar tendo que ir até a Prevê, né? O CacheMember Input, ele vai estar lá no UseCase. Então, eu posso fazer isso aqui. Vim aqui. Cataloging. UseCase. Application, na verdade. UseCase. CacheMember. Aqui a gente já tem os outros dois. GetCacheMember. Essa vai ser a nossa Namespace. E eu coloco aqui UseCase no singular. Porque ele não dá conflito com a Namespace que já existe.
+
+**[10:58]** E a gente sabe que é esse UseCase específico. Então, aqui, esse Input vai estar nessa Namespace. Ok. E vai receber um id aqui. Belezinha. E a gente também vai criar o UseCase. Vai UseCase igual a new UseCase. GetCacheMember. Que vai ser o nosso UseCase de fato. E aqui eu passo pra ele o repositório de mod.object. Que ele vai receber por indicação de dependência. Então, .object. Ok. Aqui eu vou pegar o Output. Apenas pra facilitar a minha vida no teste. Depois que a gente fizer o retorno certinho. Eu vou alterar. Mas por enquanto pra facilitar a vida. Eu já vou colocar o retorno que ele vai ter aqui.
+
+**[11:45]** Que vai ser um CacheMemberOutputModel. Que é o que a gente fez nas últimas aulas. Que é o nosso modelo. CacheMember. Ah, na verdade é ModelOutput. ModelOutput. Ok. Output. Vai ser igual a. Deixa eu dar uma lente aqui. Do nosso UseCase. .handle. E esse handle. Ele segue aquela estrutura. Recebe o input. Depois recebe o nosso ConcelationToken. ConcelationToken.9. Belezinha. Certo, então. Aqui ele vai chamar.
+
+**[12:30]** Passando esse carinha. Em tese, né. Nosso Mock. Vai responder pro nosso UseCase. Com esse CacheMember de exemplo. E o UseCase vai entender que existia. Que trouxe. Vai mapear pro nosso Output. E vai trazer aqui pra fora. Então o que eu espero aqui no final. É que esse Output. Bata com o nosso CacheMember. Na verdade, né. Com o nosso CacheMember que a gente passou aqui no Mockado. E também espero que ele tenha chamado. O nosso Mock, né. Get com o ID correto. Então é isso que a gente vai testar aqui. Ok. Então vamos lá. Vamos pegar o Output primeiro, né. Output.true.binu. Opa. Should. Precisa dizer aqui. Precisa dizer. Should. Not be nulo.
+
+**[13:16]** Ok. Não deve ser nulo. O Output também. Output. Should. Opa. Na verdade, Output.id, né. .id. O id tem que ser o ID que a gente passou ali. Should be. Example. CacheMember. Na verdade, CacheMember. Example.id. Então aqui o id tem que bater. A gente sabe também que o name tem que bater e o type tem que bater. Então vem aqui. Name. Type. E a gente vem aqui também. Name. E type. Ah, deu uma oscilação de energia aqui. O monitor desligou. Então acabei tendo que cortar. Mas vamos voltar ali de onde eu estava, né.
+
+**[14:03]** Na verdade, pra você, nem vai parecer que tem uma oscilação nem nada, né. Mas você vai ver um corte abrupto aí. Mas vamos lá então. Bom, aqui eu já testei o id, testei o name, testei o type. Então, beleza. Aqui eu já consegui garantir que o meu mapeamento está ok. Vamos partir então para testar o nosso... Ver se o nosso repositório chamou bonitinho, né. Conforme a gente precisava. Aqui é repositório mock. Verify. Então eu quero verificar o que? Se ele chamou get. Então x.get. Daqui a pouco a gente trabalha mais aqui. Times 11. Ok, uma vez. E esse get aqui, eu espero, né, que ele venha com um cancellation token qualquer.
+
+**[14:49]** It.isany. Cancelation token, ok. Também espero que ele tenha vindo, né, com um... Com um id, né, com um guide ali. Que é o guide do nosso... Do nosso... Cache member agent por aqui. Então eu vou verificar aqui. Eu vou dar também um it. Is. Na verdade aí não vai ser o isany, vai ser o is mesmo. Aqui eu passo o guide. Guide. E aí eu passo o nome da função para checar. Então eu espero que o x seja exatamente igual ao meu cache member isan.id. Cache member isan.id.
+
+**[15:37]** Que na verdade é melhor, né, mais garante, verificar o input. Input.id. Que na verdade é o que foi no input, né, não necessariamente o que foi ali. Bom, eu vou fazer essa quebra aqui só para a gente conseguir ver melhor. E aqui é um ponto e vírgula. Beleza, então. É isso. Verifiquei também se ele chamou o repositório. Então acho que o nosso teste em tese é isso. Eu acho que ele nem vai passar, né, porque aqui a gente está distanciando classes que nem existem. Então acho que ele vai quebrar, mas vamos deixar. Boa, quebrou, né. GetCacheMember não existe. Então é isso aí que a gente vai implementar. Mas na próxima aula, beleza? E depois a gente faz aquela implementação de quando não existe, ter certeza que a exception vai ir para fora do nosso use case, né.
+
+**[16:27]** Porque a gente tem que garantir que a exception vai estar pulando para fora, né. Porque esse é um comportamento que a gente quer. Tem que garantir esse comportamento. Se a gente quisesse que tratasse ali dentro, aí a gente vai ter que ir para fora do nosso use case, né. Porque a gente tem que garantir que a exception vai estar pulando para fora, né. Porque esse é um comportamento que a gente quer. Tem que garantir esse comportamento. Se a gente quisesse que tratasse ali dentro, aí a gente vai ter que ir para fora do nosso use case. Se a gente quisesse que tratasse ali dentro, aí a gente vai ter que garantir o comportamento que tratou. Beleza? Mas bom, muito obrigado por estar comigo e até a próxima aula, hein. Valeu, obrigadão.
+
+---
+
+← [Testando o a validação de nome no CreateCastMember](../m12-use-cases-castmembers/f336-m12-a05-testando-o-a-validacao-de-nome-no-createcastmember.md) · [Implementando o GetCastMember](../m12-use-cases-castmembers/f336-m12-a07-implementando-o-getcastmember.md) →

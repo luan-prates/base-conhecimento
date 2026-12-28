@@ -1,0 +1,242 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.060
+Olá pessoal, sejam muito bem-vindos a mais uma aula aqui do nosso curso, e agora nós
+
+2
+00:00:04.060 --> 00:00:07.940
+vamos testar o que nós criamos na aula anterior, que é o nosso RabbitMQ Producer.
+
+3
+00:00:07.940 --> 00:00:13.640
+Nós faremos os testes em Trend, no próximo módulo provavelmente, porém sempre tem aquela
+
+4
+00:00:13.640 --> 00:00:18.400
+ansiedade de nós vermos funcionando na prática, certo, de nós vermos a mensagem chegando
+
+5
+00:00:18.400 --> 00:00:23.160
+lá no nosso RabbitMQ e poder consultar isso através do RabbitMQ Management, e é por isso
+
+6
+00:00:23.160 --> 00:00:28.520
+que temporariamente, só pra nós fazermos essa validação, eu vou criar aqui no nosso
+
+7
+00:00:28.520 --> 00:00:32.760
+projeto de testes unitários, e na raiz do projeto mesmo, até porque nós vamos remover
+
+8
+00:00:32.760 --> 00:00:42.760
+essa classe, uma classe chamada RabbitMQProducerTest, pra testar a publicação de mensagens.
+
+9
+00:00:42.760 --> 00:00:51.760
+Então, essa classe ela será pública, nós vamos criar um único método de teste, vai
+
+10
+00:00:51.760 --> 00:01:02.200
+ser um método assíncrono, chamaremos de SendMessageAsync, que é o nome do nosso método,
+
+11
+00:01:02.200 --> 00:01:07.200
+e nós vamos criar uma instância de producer, de RabbitMQProducer, vamos chamar aqui de
+
+12
+00:01:07.200 --> 00:01:20.080
+ProducerNewRabbitMQProducer, producer, isso, porém nós precisamos, claro, adicionar a
+
+13
+00:01:20.080 --> 00:01:26.720
+referência do nosso projeto de messaging, dentro do nosso projeto de unit test, vamos
+
+14
+00:01:26.720 --> 00:01:34.720
+verificar se nós já temos aqui a referência, beleza, importamos o using aqui do MessageProducer,
+
+15
+00:01:34.720 --> 00:01:40.920
+vamos remover aqui os usings necessários, e precisamos de dois parâmetros no RabbitMQProducer,
+
+16
+00:01:40.920 --> 00:01:46.720
+que é o Channel e o Options, a primeira coisa que nós vamos fazer então é definir o Channel,
+
+17
+00:01:46.720 --> 00:01:50.640
+pra definir o Channel nós precisamos de uma conexão, pra nós criarmos uma conexão
+
+18
+00:01:50.640 --> 00:01:57.440
+com o RabbitMQ, nós temos o ConnectionFactory, que é uma classe do RabbitMQClient, que nos
+
+19
+00:01:57.440 --> 00:02:01.400
+permite criar as conexões como o próprio nome já diz, então nós vamos aqui criar
+
+20
+00:02:01.400 --> 00:02:12.000
+uma Factory, NewConnectionFactory, no nosso RabbitMQClient, perdão, nós vamos passar
+
+21
+00:02:12.000 --> 00:02:17.200
+aqui o HostName, passaremos localhost, porque é o nosso container que está rodando na
+
+22
+00:02:17.200 --> 00:02:23.800
+nossa máquina local, nós teremos também o Username, certo, nosso Username é o que
+
+23
+00:02:23.800 --> 00:02:28.640
+nós definimos no nosso Docker Compose, então nós vamos dar uma olhada aqui no Docker Compose,
+
+24
+00:02:28.640 --> 00:02:36.160
+pegar aqui a dmVideos, beleza, dmVideos, a nossa Password, também nós definimos no
+
+25
+00:02:36.160 --> 00:02:47.000
+Docker Compose, 126456, e em termos de ConnectionFactory é isso, agora com essa Factory, nós conseguimos
+
+26
+00:02:47.000 --> 00:02:54.920
+criar uma conexão, chamando Factory.createConnection, e a partir dessa conexão nós conseguimos
+
+27
+00:02:54.920 --> 00:03:00.040
+criar um Model, nós chamaremos de Channel, conforme eu já expliquei na aula anterior,
+
+28
+00:03:01.040 --> 00:03:06.520
+qual é o motivo de eu estar chamando de Channel, quando nós temos aqui na Library o nome Model,
+
+29
+00:03:07.440 --> 00:03:14.800
+nós chamaremos aqui CreateModel, beleza, e eu não sei se vocês recordam, no final da aula anterior eu expliquei
+
+30
+00:03:14.800 --> 00:03:22.200
+para vocês que o nosso Channel, ele precisa ter um ConfirmSelect, para que a gente consiga esperar
+
+31
+00:03:22.200 --> 00:03:28.720
+pela confirmação de recebimento da mensagem lá no RabbitMQ, então nós vamos chamar aqui Channel.confirmSelect
+
+32
+00:03:29.200 --> 00:03:37.080
+.confirmSelect, beleza, nós não fizemos isso lá no nosso método SendMessageAsync,
+
+33
+00:03:37.080 --> 00:03:44.840
+porque nós não precisamos chamar essa configuração para toda a mensagem produzida, não, nós criamos o
+
+34
+00:03:44.840 --> 00:03:51.400
+Canal, nós configuramos o ConfirmSelect e pronto, para todas as mensagens serem produzidas, eu não
+
+35
+00:03:51.400 --> 00:03:56.600
+preciso chamar novamente esse ConfirmSelect, ele já vai estar padronizado, já vai estar com essa
+
+36
+00:03:56.600 --> 00:04:03.200
+configuração definida, beleza, é isso pessoal, o nosso Channel é esse, vamos passar o Channel, outra coisa
+
+37
+00:04:03.200 --> 00:04:09.160
+que nós precisamos passar é um Options de RabbitMQ Configuration, nós vamos chamar aqui RawOptions
+
+38
+00:04:09.160 --> 00:04:17.920
+e chamaremos o nosso Options.Options, isso aqui pegar o Options do Microsoft Extension Options,
+
+39
+00:04:18.040 --> 00:04:28.000
+Create e dar um New RabbitMQ Configuration, e a única coisa que nós precisamos passar é a nossa Exchange,
+
+40
+00:04:28.000 --> 00:04:33.080
+é porque nós já definimos aqui a ConnectionFactory, então nós não precisamos definir as outras
+
+41
+00:04:33.080 --> 00:04:42.680
+propriedades, Username, Username, Password, só Exchange, e a Exchange é VideoEvents, vamos só confirmar
+
+42
+00:04:42.680 --> 00:04:51.160
+aqui, se é essa mesma Exchange que nós estamos utilizando, é isso mesmo, VideoEvents, perfeito, e agora nós
+
+43
+00:04:51.160 --> 00:04:58.400
+conseguimos passar o nosso Options, agora nós vamos definir um evento, então, var event, esse evento
+
+44
+00:04:58.400 --> 00:05:05.760
+ele precisa ser do tipo VideoUploadedEvent, porque é o único evento que nós configuramos lá no
+
+45
+00:05:05.760 --> 00:05:14.760
+Appends, certo, na verdade nós precisamos passar aqui os dois argumentos no construtor, certo, o primeiro deles é o
+
+46
+00:05:14.760 --> 00:05:22.680
+ResourceId, então nós vamos chamar aqui um Guide, New Guide, e vamos passar aqui um Path qualquer,
+
+47
+00:05:22.680 --> 00:05:36.560
+vídeos.test.mp4, agora com o producer e com o evento, basta nós chamarmos producer.sendMessageAsync, passando o nosso
+
+48
+00:05:36.560 --> 00:05:44.560
+event, e aqui nós só damos um await para esperar o envio da mensagem, precisamos também de um CancellationToken, certo,
+
+49
+00:05:45.040 --> 00:06:00.040
+CancellationToken.none, vamos passar um CancellationToken.none mesmo aqui, e é isso pessoal, agora nós vamos abrir o nosso
+
+50
+00:06:00.040 --> 00:06:08.560
+TestExplorer, vamos aqui no nosso UnitTest, e nós já podemos ver aqui o teste que nós acabamos de criar, vamos dar uma
+
+51
+00:06:08.560 --> 00:06:19.560
+olhada aqui de novo no nosso Management, vamos olhar as Queues, nós temos o VideoCreatedQueue com 0 messages, então quando
+
+52
+00:06:19.560 --> 00:06:27.560
+nós executarmos esse teste, nós esperamos que uma mensagem seja enviada para a nossa fila VideoCreatedQueue, vamos dar um run,
+
+53
+00:06:28.560 --> 00:06:38.560
+esperar que a execução termine, bom pessoal, um bom sinal, o teste rodou com sucesso, agora vamos lá no nosso Management e nós temos
+
+54
+00:06:38.560 --> 00:06:48.560
+aqui uma mensagem, uma mensagem pronta para ser consumida, vamos então acessar MessageCreatedQueue, e nós vamos até o GetMessages,
+
+55
+00:06:48.560 --> 00:06:59.560
+vamos clicar em GetMessages, e nós temos aqui o Payload da mensagem, o ResourceID e o FilePath VideosTest.mp4, e o momento em que isso
+
+56
+00:06:59.560 --> 00:07:08.560
+aconteceu, perfeitamente conforme nós definimos, aqui vocês podem ver que não está em CamelCase ou em PascalCase, está em SnakeCase
+
+57
+00:07:08.560 --> 00:07:18.560
+conforme a policy que nós definimos, e é isso pessoal, aqui está o nosso Message Producer funcionando exatamente como nós esperávamos, e com isso
+
+58
+00:07:18.560 --> 00:07:28.560
+nós finalizamos esse módulo, no próximo módulo nós iremos criar a API, iremos criar os Endpoints, lá no nosso projeto de API, criaremos o
+
+59
+00:07:28.560 --> 00:07:39.560
+Controller para vídeos, então nós conseguiremos fazer um teste de ponta a ponta, iremos trabalhar também nos testes End-to-End, e nós já conseguiremos por exemplo
+
+60
+00:07:39.560 --> 00:07:50.560
+utilizar o Swagger para fazer as nossas validações manuais pessoal, espero que vocês tenham gostado bastante deste módulo, vejo vocês na próxima aula.
+

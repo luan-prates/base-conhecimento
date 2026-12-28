@@ -1,0 +1,770 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.520
+Salve, 10, beleza? Continuamos essa saga aqui na nossa API do catálogo.
+
+2
+00:00:03.600 --> 00:00:10.400
+Na última aula nós conseguimos consumir os eventos que vêm lá do MySQL através do tópico do Kafka via Kafka Connect,
+
+3
+00:00:10.960 --> 00:00:17.820
+mas a informação veio toda bagunçada, a gente não conseguiu ter acesso a um formato no JavaScript.
+
+4
+00:00:17.820 --> 00:00:23.660
+Isso acontece porque quando a mensagem é publicada, toda a mensagem que é publicada no Kafka,
+
+5
+00:00:24.260 --> 00:00:27.740
+ela fica num formato binário. Se você está publicando um texto comum
+
+6
+00:00:27.740 --> 00:00:31.760
+ou um JSON, então transformar esse binário para uma string
+
+7
+00:00:31.760 --> 00:00:36.120
+é bem simples. Agora, quando ela é publicada no formato
+
+8
+00:00:36.120 --> 00:00:38.640
+binário, com aquele esqueleto todo
+
+9
+00:00:38.640 --> 00:00:43.860
+lá do schema registry, ela não tem aquele formato que é mostrado
+
+10
+00:00:43.860 --> 00:00:45.920
+que a gente viu ali, todo bonitinho.
+
+11
+00:00:46.420 --> 00:00:51.060
+Ela é armazenada em binário, mas de uma outra forma.
+
+12
+00:00:51.060 --> 00:01:00.180
+Então, a gente precisa pegar esse binário, pegar qual é o esquema daquela mensagem
+
+13
+00:01:00.180 --> 00:01:11.180
+e aplicar um parse para que a gente pegue o binário e converta adequadamente essa informação e depois ainda coloque num objeto.
+
+14
+00:01:11.420 --> 00:01:16.340
+Então, esse é o nosso cenário. Vamos, então, brincar um pouquinho com isso aqui.
+
+15
+00:01:17.820 --> 00:01:28.140
+Eu ativei um group ID aleatório com o math handle aqui, porque toda vez que atualiza a aplicação ele gera um novo grouper ID
+
+16
+00:01:28.140 --> 00:01:32.060
+e aí eu não tenho que ficar esperando ele resetar.
+
+17
+00:01:33.000 --> 00:01:34.500
+E aí nós vamos
+
+18
+00:01:34.500 --> 00:01:38.000
+ativar aqui essa lógica
+
+19
+00:01:38.000 --> 00:01:44.580
+para poder ver a questão dos bytes, porque o segredo
+
+20
+00:01:44.580 --> 00:01:51.580
+para a gente poder saber como que a gente vai lidar com o schema registry vai ser os bytes.
+
+21
+00:01:51.580 --> 00:02:02.160
+Então eu vou rodar aqui o meu Kafka, chegando lá no meu outro microserviço, faço uma nova publicação e a gente tem aqui o resultado.
+
+22
+00:02:02.520 --> 00:02:06.280
+Então eu vou ter a mensagem toda maluca como ela vem para cá,
+
+23
+00:02:06.360 --> 00:02:09.620
+porque a gente não conseguiu deserializar ela de forma correta, ela vem até aqui.
+
+24
+00:02:10.240 --> 00:02:12.740
+E aqui estão todos os bytes dessa mensagem.
+
+25
+00:02:15.500 --> 00:02:18.680
+E algumas informações ali com relação aos bytes.
+
+26
+00:02:19.500 --> 00:02:22.640
+A gente consegue ver aqui no Red Panda,
+
+27
+00:02:23.140 --> 00:02:48.200
+através do esquema registry específico da categoria, que tem esse formato aqui, no tópico, se eu pegar uma mensagem qualquer, posso ter múltiplas mensagens diferentes sendo publicadas aqui, mas todas são do mesmo formato, a gente vê que o Red Panda identificou que essa mensagem tem um schema, porque não é obrigatório ter.
+
+28
+00:02:49.380 --> 00:02:51.500
+E o schema é justamente aquele que a gente estava olhando.
+
+29
+00:02:52.860 --> 00:02:57.160
+E como que o Red Panda conseguiu entender que é desse schema?
+
+30
+00:02:57.260 --> 00:02:58.920
+Justamente por conta dos bytes.
+
+31
+00:03:00.100 --> 00:03:05.460
+Quando eu tenho aqui esse primeiro byte chamado de Magic Byte zerado,
+
+32
+00:03:05.960 --> 00:03:10.360
+então já é um indício que eu tenho o Schema Registry.
+
+33
+00:03:10.660 --> 00:03:13.500
+Então a primeira coisa é analisar o Magic Byte se ele está zerado.
+
+34
+00:03:14.020 --> 00:03:20.200
+Depois os próximos quatro bytes vão definir qual é o ID do Schema Registry.
+
+35
+00:03:20.200 --> 00:03:23.580
+Todo Schema Registry tem um identificador único.
+
+36
+00:03:23.580 --> 00:03:25.160
+Todo schema registry aqui tem um identificador único.
+
+37
+00:03:34.720 --> 00:03:35.100
+Toda vez que eu entro nele aqui, eu tenho o ID dele aqui, o schema registry ID.
+
+38
+00:03:39.060 --> 00:03:40.100
+Então, se eu pegar um outro qualquer, a gente tem aqui o ID 1.
+
+39
+00:03:41.200 --> 00:03:42.420
+Isso aqui são os IDs deles.
+
+40
+00:03:47.840 --> 00:03:49.940
+Então, uma vez que ele viu que tem o Magic Byte e os próximos quatro então ele vai extrair ali o ID ele vai ver se
+
+41
+00:03:49.940 --> 00:03:51.160
+ele consegue
+
+42
+00:03:51.160 --> 00:03:54.000
+encontrar lá um schema registry, beleza então
+
+43
+00:03:54.000 --> 00:03:59.300
+com o schema registry eu consigo pegar minha mensagem, o binário e converter
+
+44
+00:03:59.300 --> 00:04:00.740
+pro formato que eu quero
+
+45
+00:04:00.740 --> 00:04:04.120
+é assim que funciona
+
+46
+00:04:04.120 --> 00:04:06.080
+essa questão. Então,
+
+47
+00:04:06.200 --> 00:04:08.240
+para a gente poder lidar
+
+48
+00:04:08.240 --> 00:04:09.920
+com o schema registry e converter
+
+49
+00:04:09.920 --> 00:04:12.080
+a nossa mensagem de uma
+
+50
+00:04:12.080 --> 00:04:14.200
+forma correta,
+
+51
+00:04:14.680 --> 00:04:16.040
+nós vamos precisar,
+
+52
+00:04:16.400 --> 00:04:17.860
+daria para poder fazer, na verdade,
+
+53
+00:04:18.160 --> 00:04:20.060
+tudo via HTTP na
+
+54
+00:04:20.060 --> 00:04:21.960
+mão mesmo, mas a gente tem
+
+55
+00:04:21.960 --> 00:04:24.160
+uma lib do próprio Kafka.js
+
+56
+00:04:24.160 --> 00:04:26.780
+para poder lidar com o Schema Registry,
+
+57
+00:04:26.780 --> 00:04:33.060
+você pode até dar uma olhadinha, ela se chama assim, Kafka.js barra Schema Registry,
+
+58
+00:04:33.340 --> 00:04:37.500
+mas nesse caso a Confluent já tem uma também, porque quando ela criou lá aquela lib que
+
+59
+00:04:37.500 --> 00:04:45.300
+eu já tinha falado, para poder suprir a questão da, no caso é Confluent Ink, né?
+
+60
+00:04:47.540 --> 00:04:47.660
+Ela acabou criando também uma lib de schema registry.
+
+61
+00:04:49.380 --> 00:04:49.620
+Então, essa lib que a gente vai instalar.
+
+62
+00:04:54.220 --> 00:04:55.320
+Então, npm install confluentink barra schema registry.
+
+63
+00:05:01.600 --> 00:05:02.060
+Vamos pegar aqui no NodeModules,
+
+64
+00:05:04.360 --> 00:05:04.540
+onde está o NestJS,
+
+65
+00:05:06.340 --> 00:05:08.800
+aí tem a parte aqui de Microservices,
+
+66
+00:05:11.700 --> 00:05:12.200
+Server, Kafka, JS.
+
+67
+00:05:14.500 --> 00:05:15.680
+O arquivo aí de 211 linhas, não é grande, né?
+
+68
+00:05:19.160 --> 00:05:23.400
+Esse cara aqui que faz criar um consumidor. Então ele recebe ali as opções, vai fazendo algumas configurações,
+
+69
+00:05:23.560 --> 00:05:27.800
+e esses dois métodos aqui definem serializadores e deserializadores.
+
+70
+00:05:29.240 --> 00:05:35.880
+O serializer serve para quando eu estou nessa situação de request reply, né?
+
+71
+00:05:36.000 --> 00:05:38.380
+Eu envio uma mensagem, recebo de volta.
+
+72
+00:05:38.940 --> 00:05:43.220
+Então, quando eu envio a resposta, ele acaba serializando para publicar de volta.
+
+73
+00:05:43.620 --> 00:05:45.120
+A gente não precisa mexer nisso aqui.
+
+74
+00:05:45.240 --> 00:05:49.620
+O que importa é o deserializer, porque ele vai pegar a mensagem do Kafka,
+
+75
+00:05:50.260 --> 00:05:54.740
+pega o buffer e esse buffer vai cair nessa instância aqui.
+
+76
+00:05:54.860 --> 00:05:57.320
+Então, ele analisa, se eu tenho um deserializer,
+
+77
+00:05:57.780 --> 00:05:59.820
+ele vai usar a instância desse deserializer.
+
+78
+00:06:00.360 --> 00:06:08.360
+Caso contrário, ele pega o deserializer padrão dele, que ele vai apenas fazer a conversão de buffer para string.
+
+79
+00:06:08.540 --> 00:06:13.100
+Então, o que a gente vai ter que fazer é criar uma classe, eu já criei ela aqui,
+
+80
+00:06:15.820 --> 00:06:28.500
+que é justamente essa classe, eu chamei ela de schema-hastree-deserializer, ela estende do padrão do nest. Porque vamos pensar assim, se eu não conseguir ver aquele magic byte
+
+81
+00:06:28.500 --> 00:06:32.600
+ali, não é uma mensagem do schema registry, eu uso a conversão
+
+82
+00:06:32.600 --> 00:06:35.700
+padrão, até fica mais rápido.
+
+83
+00:06:36.180 --> 00:06:39.740
+Então o que eu tenho que receber aqui, a instância do schema registry
+
+84
+00:06:39.740 --> 00:06:43.100
+da lib que nós instalamos,
+
+85
+00:06:44.740 --> 00:06:47.840
+aí nós vamos receber aqui a mensagem, esse value aqui,
+
+86
+00:06:48.020 --> 00:06:51.660
+porque o nome chama value, eu recebo a mensagem lá que tem o key
+
+87
+00:06:51.660 --> 00:06:55.700
+e o value. Em options, nós vamos
+
+88
+00:06:55.700 --> 00:06:59.700
+receber o tópico, mas ele
+
+89
+00:06:59.700 --> 00:07:00.840
+vem no nome de channel.
+
+90
+00:07:12.180 --> 00:07:17.300
+Então eu analiso se eu não recebi options, não vou receber aqui o topic, eu não tenho como lidar com nada na verdade, não preciso nem usar o serialize, eu já
+
+91
+00:07:17.300 --> 00:07:21.240
+retorno o formato que tem que ser retornado, aqui eu tenho que retornar no caso o topic,
+
+92
+00:07:21.420 --> 00:07:27.000
+esse pattern que ele precisa, e aqui a mensagem deserializada,
+
+93
+00:07:27.000 --> 00:07:36.000
+no caso aqui a gente quer converter para um objeto padrão do JavaScript. Beleza, passou
+
+94
+00:07:36.000 --> 00:07:46.380
+daqui, então eu vou pegar da mensagem o value dela, o byte 0, para ver se o Magic Byte está zerado.
+
+95
+00:07:46.840 --> 00:07:52.000
+Se ele está zerado, então nós vamos tentar fazer a conversão com o Schema Registry.
+
+96
+00:07:52.140 --> 00:07:55.100
+Caso contrário, a gente faz a conversão padrão.
+
+97
+00:07:55.540 --> 00:07:59.260
+A ideia é justamente essa, para não perder a compatibilidade.
+
+98
+00:07:59.260 --> 00:08:04.180
+Às vezes eu estou sumindo de um tópico que não está trabalhando com o Schema Registry nele.
+
+99
+00:08:04.180 --> 00:08:05.100
+eu estou consumindo ali de um tópico que não está trabalhando com esquema registry nele.
+
+100
+00:08:11.840 --> 00:08:19.340
+Aí para poder fazer essa desterilização, eu gero aqui um formato, uma instância com o Avro, né? O Avro é uma classe para poder serializar e desterilizar informações.
+
+101
+00:08:19.340 --> 00:08:22.780
+Esse formato foi criado pela Apache.
+
+102
+00:08:23.080 --> 00:08:26.220
+Então, estou criando um formato do árvore para deserializar.
+
+103
+00:08:26.460 --> 00:08:28.000
+Passo a instância do schema registry.
+
+104
+00:08:28.840 --> 00:08:31.340
+Aqui eu passo esse sergetyping.
+
+105
+00:08:31.460 --> 00:08:33.220
+Esse sergetyping é engraçado esse nome,
+
+106
+00:08:33.340 --> 00:08:37.700
+porque ele é a junção de serialização com deserialização.
+
+107
+00:08:38.280 --> 00:08:43.600
+Então, o que eu estou dizendo é que eu estou colocando uma opção
+
+108
+00:08:43.600 --> 00:08:47.560
+para deserializar o valor da mensagem.
+
+109
+00:08:47.660 --> 00:08:48.820
+Por isso que tem esse value aqui.
+
+110
+00:08:49.220 --> 00:08:52.660
+Porque eu posso estar querendo deserializar aqui.
+
+111
+00:08:54.400 --> 00:08:54.960
+Tá?
+
+112
+00:08:55.300 --> 00:08:56.380
+E tem outras opções.
+
+113
+00:08:56.380 --> 00:08:58.220
+Uma vez que eu tenho esse deserializer,
+
+114
+00:08:58.460 --> 00:09:03.460
+então, eu passo, eu chamo o método deserialize,
+
+115
+00:09:03.840 --> 00:09:06.360
+passando o tópico
+
+116
+00:09:06.360 --> 00:09:08.040
+e o valor da
+
+117
+00:09:08.040 --> 00:09:09.980
+mensagem, tá? E aqui eu
+
+118
+00:09:09.980 --> 00:09:11.080
+retorno o tópico.
+
+119
+00:09:12.320 --> 00:09:14.360
+Então a gente passa esse deserialize
+
+120
+00:09:14.360 --> 00:09:16.080
+na opção lá deserialize que eu tinha
+
+121
+00:09:16.080 --> 00:09:18.020
+mostrado. E aqui
+
+122
+00:09:18.020 --> 00:09:20.100
+eu crio a instância do schema registry. Depois a gente vai
+
+123
+00:09:20.100 --> 00:09:22.020
+ajustar isso aqui pra, tá aqui
+
+124
+00:09:22.020 --> 00:09:29.980
+em cima também pra ficar com variável de ambiente, né? O schema registry tá rodando dentro da rede do Docker ali na 8081 e na nossa máquina
+
+125
+00:09:29.980 --> 00:09:35.200
+ele tá rodando na 8483.
+
+126
+00:09:36.060 --> 00:09:46.960
+Tá rodando na 8083 a nossa máquina, 8081 que é a porta nativa dele.
+
+127
+00:09:49.800 --> 00:09:51.380
+Então, vamos ver aqui agora, vamos fazer um teste.
+
+128
+00:09:56.420 --> 00:09:57.160
+Vou executar o Kafka aqui, e lá no meu consumidor,
+
+129
+00:10:02.900 --> 00:10:09.980
+já posso só mostrar a mensagem que a gente vai ver exatamente o que vai acontecer. Então, ele já recarregou ali de novo, eu volto lá na minha aplicação aqui e gero uma nova categoria.
+
+130
+00:10:10.440 --> 00:10:16.740
+Então aqui está a minha mensagem agora sim organizada já no objeto nativo do JavaScript.
+
+131
+00:10:17.020 --> 00:10:24.840
+Então ele tem ali um tipo de envelope, ele tem o before, como eu estou criando a categoria, o before vem no e no after vem o valor, que é o value ali.
+
+132
+00:10:21.620 --> 00:10:23.520
+criando a categoria, o before vem no e no after vem o valor,
+
+133
+00:10:23.940 --> 00:10:24.840
+que é o value ali.
+
+134
+00:10:26.440 --> 00:10:27.900
+Não confundir esse value
+
+135
+00:10:27.900 --> 00:10:29.880
+com aquele value lá. Esse value aqui é o
+
+136
+00:10:29.880 --> 00:10:31.280
+valor pro campo, né?
+
+137
+00:10:31.800 --> 00:10:34.080
+Esse envelope inteiro é o value
+
+138
+00:10:34.080 --> 00:10:36.040
+da mensagem. Então tem as
+
+139
+00:10:36.040 --> 00:10:37.940
+informações que eu vou passar depois
+
+140
+00:10:37.940 --> 00:10:39.900
+por causa de uso, vão estar aqui. Mas aí tem informação de
+
+141
+00:10:39.900 --> 00:10:41.920
+source, a operação que é
+
+142
+00:10:41.920 --> 00:10:43.540
+create, né? Se for u é update,
+
+143
+00:10:43.880 --> 00:10:45.060
+se for d é delete
+
+144
+00:10:45.060 --> 00:10:48.660
+e tem aqui informações da transação que aconteceu
+
+145
+00:10:48.660 --> 00:10:55.740
+então pronto, a gente adiciona esse suporte aqui de forma bem simples
+
+146
+00:10:55.740 --> 00:10:59.160
+na verdade dá até para a gente poder fazer a brincadeira com o REPL
+
+147
+00:10:59.160 --> 00:11:02.840
+aí nós vamos pegar aqui a lib do schema registry
+
+148
+00:11:02.840 --> 00:11:04.840
+eu vou fazer aqui um import
+
+149
+00:11:04.840 --> 00:11:26.260
+na verdade eu tenho que pegar isso aqui tudo, Faço um const Aí eu pego
+
+150
+00:11:26.260 --> 00:11:30.140
+Aqui a lib
+
+151
+00:11:30.140 --> 00:11:31.460
+E aqui tem que ser required
+
+152
+00:11:31.460 --> 00:11:33.440
+Porque o import não vai funcionar ali
+
+153
+00:11:33.440 --> 00:11:33.760
+Então
+
+154
+00:11:33.760 --> 00:11:37.640
+Required
+
+155
+00:11:37.640 --> 00:11:40.540
+Passa aqui
+
+156
+00:11:40.540 --> 00:11:43.840
+Dessa forma
+
+157
+00:11:43.840 --> 00:11:54.480
+Beleza. Então, a gente importa aqui a lib e aí posso ir aqui no
+
+158
+00:11:54.480 --> 00:12:05.680
+comando do kafka e copiar aquele trecho para poder inicializar um schema registry. Então,
+
+159
+00:12:05.680 --> 00:12:09.040
+vou tentar colocar alguma coisa aqui para o terminal voltar.
+
+160
+00:12:09.040 --> 00:12:16.040
+Então vamos colocar assim, schema registry.
+
+161
+00:12:17.600 --> 00:12:25.420
+Aí eu faço schema registry.getSubject
+
+162
+00:12:25.420 --> 00:12:26.920
+como que é o nome do
+
+163
+00:12:26.920 --> 00:12:30.280
+o nome do método
+
+164
+00:12:30.280 --> 00:12:35.620
+é getSubject
+
+165
+00:12:35.620 --> 00:12:38.100
+getBySubject
+
+166
+00:12:38.100 --> 00:12:38.540
+em id
+
+167
+00:12:38.540 --> 00:12:44.280
+toda vez que eu faço alguma coisa
+
+168
+00:13:05.220 --> 00:13:09.260
+ele dá a zica, cadê o meu require, depois schema registry get
+
+169
+00:13:09.260 --> 00:13:12.920
+by subject
+
+170
+00:13:12.920 --> 00:13:14.160
+and id.
+
+171
+00:13:14.880 --> 00:13:17.780
+Aí nós vamos passar o subject, que é exatamente o quê?
+
+172
+00:13:21.780 --> 00:13:23.240
+Esse aqui é o subject.
+
+173
+00:13:23.280 --> 00:13:28.940
+Esse aqui é o subject.
+
+174
+00:13:30.700 --> 00:13:34.420
+E o id que eu sei que é 3.
+
+175
+00:13:36.220 --> 00:13:36.840
+Aí eu tenho que colocar a weight aqui.
+
+176
+00:13:39.140 --> 00:13:48.340
+E aí ele me dá exatamente aquele resultado, né? Então, o manuseio do schema registry é através de uma API, que são as chamadas HTTPs.
+
+177
+00:13:48.340 --> 00:13:56.060
+Eu registro lá um tipo e eu recupero esse tipo para poder serializar e deserializar informações.
+
+178
+00:13:56.480 --> 00:14:00.200
+Inclusive, eu acabei acrescentando aqui também no Kafka Connect,
+
+179
+00:14:01.400 --> 00:14:04.860
+na verdade não é relação, posso trabalhar com o schema registry,
+
+180
+00:14:31.280 --> 00:14:32.540
+na verdade pessoal, vou fazer isso aqui, vou colocar kafka aqui, para ficar de forma mais genérica, eu coloquei tenho uma API REST para poder brincar aqui com os esquemas.
+
+181
+00:14:36.040 --> 00:14:36.120
+Aqui eu consulto barra esquemas e eu consigo consultar todos.
+
+182
+00:14:41.000 --> 00:14:43.080
+Aquele barra IDs eu consulto somente pelo ID, enfim, tem várias formas. Então, vamos colocar aqui.
+
+183
+00:14:44.220 --> 00:14:47.800
+Criar um source com MySQL
+
+184
+00:14:47.800 --> 00:14:56.300
+consultar um schema registry pelo ID.
+
+185
+00:14:57.960 --> 00:14:59.100
+Então justamente
+
+186
+00:14:59.100 --> 00:15:03.300
+isso que está acontecendo aqui por trás
+
+187
+00:15:03.300 --> 00:15:09.980
+nós temos que ter acesso a esse esqueleto para poder fazer essa descerialização.
+
+188
+00:15:10.780 --> 00:15:13.880
+Então, agora que nós temos esse formato, fica fácil agora.
+
+189
+00:15:13.880 --> 00:15:18.560
+Nós ultrapassamos aqui as configurações necessárias.
+
+190
+00:15:20.180 --> 00:15:24.080
+E a gente vai colocar caso de uso aqui e fazer a lógica que a gente tem que fazer.
+
+191
+00:15:24.240 --> 00:15:26.200
+Então, maravilha! Vamos seguir a nossa saga.
+
+192
+00:15:26.380 --> 00:15:27.800
+É isso aí. E até a próxima.
+

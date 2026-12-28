@@ -1,0 +1,886 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:02.840
+Olá pessoal, sejam muito bem-vindos a mais uma aula aqui do nosso curso.
+
+2
+00:00:02.840 --> 00:00:05.920
+E agora que nós temos já o nosso repositório criado no Docker Hub,
+
+3
+00:00:05.920 --> 00:00:09.600
+nós vamos voltar para a nossa Pipeline para fazer o build da nossa imagem
+
+4
+00:00:09.600 --> 00:00:13.200
+e publicar essa imagem lá no nosso repositório, beleza?
+
+5
+00:00:13.200 --> 00:00:16.600
+Bom, a primeira coisa que eu farei aqui, pessoal, é a seguinte,
+
+6
+00:00:16.600 --> 00:00:21.120
+eu vou criar uma variável aqui dentro do nosso CMU,
+
+7
+00:00:21.120 --> 00:00:23.680
+então eu já vou mostrar pra vocês como nós conseguimos fazer isso.
+
+8
+00:00:23.680 --> 00:00:26.680
+De uma forma muito simples aqui abaixo das nossas triggers,
+
+9
+00:00:26.680 --> 00:00:29.800
+eu vou colocar env, beleza?
+
+10
+00:00:29.800 --> 00:00:34.640
+E aqui nós precisamos tomar cuidado com a indentação, são dois espaços,
+
+11
+00:00:34.640 --> 00:00:39.160
+eu vou criar aqui uma variável de ambiente chamada imageName
+
+12
+00:00:39.160 --> 00:00:41.840
+com o nome do nosso repositório, beleza?
+
+13
+00:00:41.840 --> 00:00:47.080
+Vou colocar aqui, fc3-admin-catálogo-de-vídeos-csharp, beleza?
+
+14
+00:00:47.080 --> 00:00:51.480
+Agora nós já conseguimos acessar essa variável em qualquer lugar do nosso arquivo.
+
+15
+00:00:51.480 --> 00:00:55.880
+E pessoal, o processo de build e publicação da imagem eu vou criar em um outro job,
+
+16
+00:00:55.960 --> 00:01:01.360
+então nós temos esse job aqui de testes que roda sequencialmente todos esses steps,
+
+17
+00:01:01.360 --> 00:01:05.600
+porém para ficar mais organizado eu criarei um novo job aqui,
+
+18
+00:01:05.600 --> 00:01:10.320
+nós vamos definir aqui um job chamado build, beleza?
+
+19
+00:01:10.320 --> 00:01:16.760
+Nós vamos definir também, pessoal, que o nome desse job será build and publish
+
+20
+00:01:16.760 --> 00:01:20.840
+e que ele vai rodar na mesma imagem que nós executamos os nossos testes,
+
+21
+00:01:20.840 --> 00:01:23.960
+então será aqui o Ubuntu latest.
+
+22
+00:01:25.880 --> 00:01:26.880
+Perfeito.
+
+23
+00:01:26.880 --> 00:01:30.400
+E agora, pessoal, nós precisamos informar algo bastante importante,
+
+24
+00:01:30.400 --> 00:01:35.680
+que é o seguinte, a propriedade needs que eu vou colocar aqui testes,
+
+25
+00:01:35.680 --> 00:01:37.560
+só garantir que é testes mesmo, beleza?
+
+26
+00:01:37.560 --> 00:01:38.840
+Testes, está certinho.
+
+27
+00:01:38.840 --> 00:01:40.080
+E o que significa isso, pessoal?
+
+28
+00:01:40.080 --> 00:01:42.640
+Significa que para executar esse job,
+
+29
+00:01:42.640 --> 00:01:47.200
+nós precisamos que o job de testes já tenha sido executado.
+
+30
+00:01:47.200 --> 00:01:51.040
+Caso contrário, os dois jobs estariam sendo executados em paralelo.
+
+31
+00:01:51.040 --> 00:01:52.440
+E qual é o problema disso?
+
+32
+00:01:52.440 --> 00:01:56.560
+O problema é que se nós tivermos algum erro na execução dos nossos testes,
+
+33
+00:01:56.560 --> 00:01:59.720
+imagina que a gente tenha feito push de alguma alteração
+
+34
+00:01:59.720 --> 00:02:02.520
+que tenha quebrado alguns dos nossos testes
+
+35
+00:02:02.520 --> 00:02:05.640
+e aí os dois jobs vão rodar em paralelo,
+
+36
+00:02:05.640 --> 00:02:07.840
+nós vamos ver que os testes falharam,
+
+37
+00:02:07.840 --> 00:02:10.560
+porém o stage de build não sabe disso,
+
+38
+00:02:10.560 --> 00:02:12.320
+porque ele está rodando ali ao mesmo tempo.
+
+39
+00:02:12.320 --> 00:02:14.240
+Então nós vamos acabar gerando uma imagem
+
+40
+00:02:14.240 --> 00:02:17.560
+e publicando uma imagem que possui um bug.
+
+41
+00:02:17.560 --> 00:02:21.240
+Então para que esse stage de build aqui seja executado,
+
+42
+00:02:21.240 --> 00:02:25.880
+é obrigatório que o stage de testes tenha sido executado com sucesso, beleza?
+
+43
+00:02:25.880 --> 00:02:28.840
+Então, uma informação importante para vocês.
+
+44
+00:02:28.840 --> 00:02:30.600
+Agora nós vamos definir os steps,
+
+45
+00:02:30.600 --> 00:02:35.280
+que é a parte mais importante mesmo da criação dos nossos jobs.
+
+46
+00:02:35.280 --> 00:02:37.880
+E nós vamos fazer aqui bem similar
+
+47
+00:02:37.880 --> 00:02:43.160
+ao que nós fizemos para esse outro job de testes aqui,
+
+48
+00:02:43.160 --> 00:02:48.320
+que é, por exemplo, fazer o checkout do nosso código, certo?
+
+49
+00:02:48.320 --> 00:02:51.200
+Em seguida, pessoal, nós vamos reaproveitar também aqui
+
+50
+00:02:51.200 --> 00:02:54.880
+um dos steps que nós criamos para o nosso job anterior,
+
+51
+00:02:54.880 --> 00:02:58.160
+que é o step de preparação do nosso ambiente aqui
+
+52
+00:02:58.160 --> 00:03:01.640
+para a instalação do .NET na versão 6.0.
+
+53
+00:03:01.640 --> 00:03:04.520
+Perfeito, agora nós já temos o nosso job preparado
+
+54
+00:03:04.520 --> 00:03:07.320
+e agora eu vou criar um step, pessoal,
+
+55
+00:03:07.320 --> 00:03:10.320
+que seria o step principal do nosso job.
+
+56
+00:03:10.320 --> 00:03:13.520
+É o step para o build e push das imagens.
+
+57
+00:03:13.520 --> 00:03:16.840
+Eu vou copiar, vou colar aqui para vocês
+
+58
+00:03:16.840 --> 00:03:19.760
+entenderem um pouco do que está acontecendo.
+
+59
+00:03:19.760 --> 00:03:23.440
+Bom, deixa eu só ajustar aqui a formatação,
+
+60
+00:03:23.440 --> 00:03:25.160
+ajustar a indentação.
+
+61
+00:03:27.160 --> 00:03:30.480
+Beleza, muito importante aqui essa parte,
+
+62
+00:03:30.480 --> 00:03:33.480
+um pouquinho chata, mas necessária, né?
+
+63
+00:03:36.640 --> 00:03:41.080
+Beleza, nós já temos aqui o build e push docker images
+
+64
+00:03:41.080 --> 00:03:43.960
+e nós estamos utilizando já uma action pré-definida,
+
+65
+00:03:43.960 --> 00:03:47.600
+uma action, na verdade, criada pela equipe aqui do docker.
+
+66
+00:03:47.600 --> 00:03:50.440
+A action se chama build push action,
+
+67
+00:03:50.440 --> 00:03:53.280
+a versão 4.1.1.
+
+68
+00:03:53.280 --> 00:03:55.760
+E aqui basta nós especificarmos algumas variáveis,
+
+69
+00:03:55.760 --> 00:03:57.920
+basta nós especificarmos alguns argumentos.
+
+70
+00:03:57.920 --> 00:04:00.040
+O contexto de criação dessa imagem,
+
+71
+00:04:00.040 --> 00:04:02.280
+onde ele vai rodar ali o docker build,
+
+72
+00:04:02.280 --> 00:04:05.200
+será na própria raiz do nosso repositório.
+
+73
+00:04:05.200 --> 00:04:08.640
+O arquivo, pessoal, esse arquivo aqui é o docker file.
+
+74
+00:04:08.640 --> 00:04:11.480
+O docker file é onde nós colocamos as definições
+
+75
+00:04:11.480 --> 00:04:15.360
+da nossa imagem, as definições do nosso container,
+
+76
+00:04:15.360 --> 00:04:18.000
+que já foi criado lá no início do curso.
+
+77
+00:04:18.000 --> 00:04:19.680
+Nós não precisamos alterá-lo.
+
+78
+00:04:19.680 --> 00:04:22.160
+É o arquivo que está lá no source,
+
+79
+00:04:22.160 --> 00:04:24.000
+dentro do projeto de API,
+
+80
+00:04:24.000 --> 00:04:26.160
+e o arquivo é o docker file, certo?
+
+81
+00:04:26.160 --> 00:04:28.480
+Push true, simplesmente uma fleca indicando que,
+
+82
+00:04:28.480 --> 00:04:31.520
+além de fazer o build, nós queremos também fazer o push da imagem.
+
+83
+00:04:31.520 --> 00:04:34.360
+E aqui nós precisamos especificar as tags,
+
+84
+00:04:34.360 --> 00:04:36.160
+então nós vamos colocar aqui
+
+85
+00:04:36.160 --> 00:04:38.880
+secrets.dockerhubuser,
+
+86
+00:04:38.880 --> 00:04:41.080
+dessa forma nós estamos acessando o valor
+
+87
+00:04:41.160 --> 00:04:43.680
+lá do nome do nosso repositório, do usuário,
+
+88
+00:04:43.680 --> 00:04:45.880
+do nosso repositório lá no docker hub,
+
+89
+00:04:45.880 --> 00:04:48.880
+que nós salvamos no secrets na aula anterior.
+
+90
+00:04:48.880 --> 00:04:51.480
+Se vocês estão bem recordados,
+
+91
+00:04:51.480 --> 00:04:52.880
+nós fizemos isso na aula anterior.
+
+92
+00:04:52.880 --> 00:04:55.280
+Na verdade eu já tinha definido aqui esse secret,
+
+93
+00:04:55.280 --> 00:04:58.080
+mas eu mostrei para vocês o processo de criação.
+
+94
+00:04:58.080 --> 00:04:59.840
+Barra o nome da nossa imagem
+
+95
+00:04:59.840 --> 00:05:01.480
+que nós definimos como variável de ambiente.
+
+96
+00:05:01.480 --> 00:05:05.200
+Então para acessar as variáveis aqui de dentro do arquivo yml,
+
+97
+00:05:05.200 --> 00:05:08.400
+nós colocamos env. e o nome da variável.
+
+98
+00:05:08.400 --> 00:05:11.200
+Em seguida nós colocamos a nossa tag.
+
+99
+00:05:11.200 --> 00:05:13.600
+No caso nós estamos colocando aqui build tag.
+
+100
+00:05:13.600 --> 00:05:15.600
+Mas aí vocês podem se perguntar,
+
+101
+00:05:15.600 --> 00:05:18.200
+de onde que vem essa build tag,
+
+102
+00:05:18.200 --> 00:05:20.800
+uma vez que nós não definimos essa variável de ambiente?
+
+103
+00:05:20.800 --> 00:05:22.400
+Muito bem observado,
+
+104
+00:05:22.400 --> 00:05:25.000
+nós vamos fazer a definição dessa build tag
+
+105
+00:05:25.000 --> 00:05:27.800
+em alguns steps aqui anteriores, beleza?
+
+106
+00:05:27.800 --> 00:05:30.200
+Nós vamos criar esses steps intermediários
+
+107
+00:05:30.200 --> 00:05:32.800
+para nós gerarmos um build tag.
+
+108
+00:05:32.800 --> 00:05:35.000
+E aqui nós também estamos definindo uma outra tag,
+
+109
+00:05:35.000 --> 00:05:36.400
+que é a tag latest.
+
+110
+00:05:36.400 --> 00:05:40.200
+Então dessa forma nós conseguimos fazer o download da imagem
+
+111
+00:05:40.200 --> 00:05:42.200
+sempre com a tag latest.
+
+112
+00:05:42.200 --> 00:05:45.800
+E nós vamos garantir que a nossa imagem sempre estará atualizada.
+
+113
+00:05:45.800 --> 00:05:49.200
+Nós não precisamos especificar aqui a tag exata
+
+114
+00:05:49.200 --> 00:05:52.400
+todas as vezes que ocorrer alguma atualização, perfeito?
+
+115
+00:05:52.400 --> 00:05:55.200
+Então nós vamos agora gerar os passos intermediários
+
+116
+00:05:55.200 --> 00:05:57.000
+para nós gerarmos o build tag
+
+117
+00:05:57.000 --> 00:05:58.600
+e também para nós fazermos o login.
+
+118
+00:05:58.600 --> 00:06:01.600
+Nós precisamos de logar lá no nosso repositório.
+
+119
+00:06:01.600 --> 00:06:03.600
+Vamos primeiro definir o build tag.
+
+120
+00:06:03.600 --> 00:06:06.200
+Eu vou copiar também aqui, são alguns comandos.
+
+121
+00:06:07.000 --> 00:06:09.400
+Para fazer essa definição de tag.
+
+122
+00:06:12.000 --> 00:06:14.800
+Beleza, da mesma forma que eu preciso ajustar a inventação
+
+123
+00:06:14.800 --> 00:06:17.200
+sempre que eu copio tem esse problema.
+
+124
+00:06:17.200 --> 00:06:20.200
+O nome do nosso step é setBuildTag
+
+125
+00:06:20.200 --> 00:06:24.200
+e nós estamos setando essa variável de ambiente da seguinte forma,
+
+126
+00:06:24.200 --> 00:06:29.000
+obtendo aqui a referência no nosso GitHub, o refName.
+
+127
+00:06:29.000 --> 00:06:34.200
+Nós estamos substituindo barra por underline.
+
+128
+00:06:34.200 --> 00:06:37.600
+Dessa forma nós não vamos ter aqui um nome incorreto,
+
+129
+00:06:37.600 --> 00:06:39.200
+um nome inválido.
+
+130
+00:06:39.200 --> 00:06:43.600
+E estamos também pegando o número da execução dessa pipeline,
+
+131
+00:06:43.600 --> 00:06:45.200
+que é um número incremental.
+
+132
+00:06:45.200 --> 00:06:48.800
+E estamos aqui salvando essa variável
+
+133
+00:06:48.800 --> 00:06:51.200
+que nós definimos em GitHub Env.
+
+134
+00:06:51.200 --> 00:06:56.000
+Dessa forma nós conseguimos acessá-la aqui em steps posteriores, beleza?
+
+135
+00:06:56.000 --> 00:07:00.800
+E o que nós fazemos aqui também é a definição de um outro step
+
+136
+00:07:00.800 --> 00:07:02.800
+que é um step simplesmente para debug,
+
+137
+00:07:02.800 --> 00:07:08.400
+simplesmente para nós vermos ali nos logs da execução da nossa pipeline
+
+138
+00:07:08.400 --> 00:07:12.200
+qual que é a branch, qual que é o número da execução
+
+139
+00:07:12.200 --> 00:07:16.400
+e qual que é a tag que nós definimos aqui como buildTag, certo?
+
+140
+00:07:16.400 --> 00:07:18.600
+Perfeito, então nós já temos aqui a nossa tag
+
+141
+00:07:18.600 --> 00:07:22.000
+e agora nós precisamos fazer o login no Docker Hub.
+
+142
+00:07:22.000 --> 00:07:24.200
+Então vamos lá, eu vou copiar também.
+
+143
+00:07:24.200 --> 00:07:28.200
+É uma action já pré-definida, muito simples de utilizar, pessoal.
+
+144
+00:07:28.200 --> 00:07:31.400
+Então vocês já podem ver o poder que são essas actions
+
+145
+00:07:31.400 --> 00:07:34.000
+que nós conseguimos reaproveitar.
+
+146
+00:07:34.000 --> 00:07:36.600
+Ficou muito fácil de utilizar.
+
+147
+00:07:36.600 --> 00:07:41.600
+A action, pessoal, se chama docker barra login action versão 2
+
+148
+00:07:41.600 --> 00:07:45.800
+e aqui passa a nós passarmos os argumentos, que são username e password.
+
+149
+00:07:45.800 --> 00:07:49.200
+Lembrando que nós estamos utilizando aqui o login no Docker Hub.
+
+150
+00:07:49.200 --> 00:07:52.400
+Caso vocês estejam utilizando algum outro container registry,
+
+151
+00:07:52.400 --> 00:07:57.600
+vocês têm que procurar por uma action compatível com esse container registry.
+
+152
+00:07:57.600 --> 00:07:58.800
+Perfeito?
+
+153
+00:07:59.000 --> 00:08:00.800
+Bom, eu creio que é isso.
+
+154
+00:08:00.800 --> 00:08:05.000
+Eu creio que nós não temos mais nenhuma definição aqui a ser feita.
+
+155
+00:08:05.000 --> 00:08:10.600
+Portanto, o que nós vamos fazer agora é abrir aqui a nossa solution.
+
+156
+00:08:10.600 --> 00:08:14.800
+Na verdade, deixa eu ajustar aqui.
+
+157
+00:08:17.600 --> 00:08:18.800
+Beleza.
+
+158
+00:08:18.800 --> 00:08:21.800
+Opa, git change, né?
+
+159
+00:08:21.800 --> 00:08:24.800
+Deixa eu ajustar o tamanho da janela.
+
+160
+00:08:24.800 --> 00:08:28.800
+Eu vou criar aqui um commit, uma mensagem qualquer.
+
+161
+00:08:28.800 --> 00:08:32.200
+Deixa eu verificar, vou colocar aqui 6, aula 6.
+
+162
+00:08:32.200 --> 00:08:40.800
+E publishing docker image, certo?
+
+163
+00:08:40.800 --> 00:08:44.600
+Vou dar um commit, commit all.
+
+164
+00:08:44.600 --> 00:08:51.200
+E agora, por algum motivo aqui, a janela do Visual Studio não está mostrando tudo.
+
+165
+00:08:51.200 --> 00:08:57.200
+Agora eu já ajustei ela e vou dar aqui um push nessas alterações.
+
+166
+00:08:57.200 --> 00:09:02.800
+Então, se nós voltarmos aqui para a execução da nossa pipeline,
+
+167
+00:09:02.800 --> 00:09:08.600
+aqui no nosso GitHub, vamos dar uma olhada.
+
+168
+00:09:08.600 --> 00:09:13.200
+Então, eu vou até actions.
+
+169
+00:09:13.200 --> 00:09:16.200
+Vou até CI do projeto FC3.
+
+170
+00:09:16.200 --> 00:09:20.200
+Vamos verificar aqui se já deu push certinho.
+
+171
+00:09:20.200 --> 00:09:22.200
+Origin CI.
+
+172
+00:09:22.200 --> 00:09:25.200
+Beleza, nós temos aqui CI já definido.
+
+173
+00:09:25.200 --> 00:09:29.200
+Bom, já era para o nosso workflow ter começado a rodar.
+
+174
+00:09:31.200 --> 00:09:37.200
+E por algum motivo, nós não estamos aqui visualizando a execução do nosso workflow.
+
+175
+00:09:37.200 --> 00:09:43.200
+Bom pessoal, por algum motivo que eu desconheço, a nossa pipeline não iniciou a execução mesmo.
+
+176
+00:09:43.200 --> 00:09:45.200
+Nós temos feito um push.
+
+177
+00:09:45.200 --> 00:09:49.200
+E uma das brands aqui que nós especificamos aqui como sendo uma das triggers.
+
+178
+00:09:49.200 --> 00:09:54.200
+Mas eu já vou aproveitar para mostrar para vocês uma outra forma de iniciar a pipeline, que seria a forma manual.
+
+179
+00:09:54.200 --> 00:09:59.200
+Pode ser que tenha alguma instabilidade ali no GitHub, ou algo do tipo ter acontecido.
+
+180
+00:09:59.200 --> 00:10:02.200
+Geralmente a gente faria um outro commit, alguma coisa assim.
+
+181
+00:10:02.200 --> 00:10:04.200
+Ou faria a execução manual.
+
+182
+00:10:04.200 --> 00:10:11.200
+Porém, para nós habilitarmos a execução manual, nós precisamos colocar aqui como um dos tipos de trigger o workflow dispatch.
+
+183
+00:10:11.200 --> 00:10:13.200
+Nós não precisamos especificar outros argumentos.
+
+184
+00:10:13.200 --> 00:10:15.200
+Basta nós colocarmos dessa forma aqui.
+
+185
+00:10:15.200 --> 00:10:17.200
+Nós vamos agora fazer o commit novamente.
+
+186
+00:10:17.200 --> 00:10:21.200
+Pode ser que agora ele seja executado corretamente.
+
+187
+00:10:21.200 --> 00:10:23.200
+Então vamos olhar aqui.
+
+188
+00:10:24.200 --> 00:10:25.200
+Vou salvar.
+
+189
+00:10:25.200 --> 00:10:26.200
+Salvar o arquivo.
+
+190
+00:10:26.200 --> 00:10:28.200
+E vou colocar
+
+191
+00:10:28.200 --> 00:10:34.200
+save workflow dispatch.
+
+192
+00:10:34.200 --> 00:10:36.200
+Vou dar um commit all.
+
+193
+00:10:36.200 --> 00:10:38.200
+Vou fazer o push novamente.
+
+194
+00:10:40.200 --> 00:10:41.200
+Successfully pushed.
+
+195
+00:10:41.200 --> 00:10:43.200
+Então, deu certo.
+
+196
+00:10:43.200 --> 00:10:48.200
+Agora nós vamos voltar até a nossa janela de workflows.
+
+197
+00:10:48.200 --> 00:10:56.200
+E aqui nós já temos agora, na verdade, o nosso workflow rodando sem nós termos que colocar de forma manual.
+
+198
+00:10:56.200 --> 00:10:59.200
+Então, às vezes acontecem essas instabilidades aqui, beleza?
+
+199
+00:10:59.200 --> 00:11:07.200
+Eu vou dar um refresh aqui para nós verificarmos se nós já conseguimos fazer a execução desse workflow de forma manual.
+
+200
+00:11:09.200 --> 00:11:11.200
+Vou verificar aqui.
+
+201
+00:11:14.200 --> 00:11:19.200
+Acho que como nós estamos aqui executando ele, nós não vamos conseguir colocar de forma manual por enquanto.
+
+202
+00:11:19.200 --> 00:11:22.200
+Porém, nós vamos conseguir visualizar a execução.
+
+203
+00:11:22.200 --> 00:11:29.200
+E agora, após a execução de todos os testes, nós começaremos a execução do build da imagem.
+
+204
+00:11:29.200 --> 00:11:32.200
+Vocês podem observar aqui que primeiro nós executamos os testes.
+
+205
+00:11:32.200 --> 00:11:36.200
+A parte de build em publish ainda não começou a ser executada.
+
+206
+00:11:36.200 --> 00:11:41.200
+Os testes precisam todos ser bem sucedidos para que esse outro job se inicie.
+
+207
+00:11:41.200 --> 00:11:47.200
+Então, eu vou dar um pause aqui na gravação dessa aula e eu volto com vocês assim que toda a pipeline terminar sua execução.
+
+208
+00:11:48.200 --> 00:11:51.200
+A execução da nossa pipeline já finalizou e finalizou com sucesso.
+
+209
+00:11:51.200 --> 00:11:59.200
+Vocês podem observar aqui que nós temos os dois jobs com o símbolo verdinho aqui de execução com sucesso.
+
+210
+00:11:59.200 --> 00:12:06.200
+A parte do teste demorou um pouco mais de três minutos e a parte de build e publicação da imagem cerca de um minuto e meio, beleza?
+
+211
+00:12:06.200 --> 00:12:11.200
+E agora, nos resta verificar se o repositório agora está atualizado com a nossa nova imagem.
+
+212
+00:12:11.200 --> 00:12:18.200
+Então, vou até repositórios, vou clicar aqui no meu repositório e nós já temos aqui duas tags.
+
+213
+00:12:18.200 --> 00:12:23.200
+Latest e CI4, que é o número da nossa execução e o nome da nossa branch.
+
+214
+00:12:23.200 --> 00:12:28.200
+Então, nós temos aqui duas tags, porém, se referem exatamente à mesma imagem.
+
+215
+00:12:28.200 --> 00:12:33.200
+Vocês podem observar aqui, inclusive, os logs do build e da publicação.
+
+216
+00:12:33.200 --> 00:12:41.200
+Nós temos aqui o print build tag e aqui nós estamos printando a branch CI e o número da execução 4.
+
+217
+00:12:41.200 --> 00:12:45.200
+Então, a tag ficou definida como sendo CI4.
+
+218
+00:12:45.200 --> 00:12:47.200
+Beleza, pessoal? Então, perfeito.
+
+219
+00:12:47.200 --> 00:12:53.200
+Agora basta nós executarmos essa imagem aqui na nossa máquina para verificar se está tudo funcionando.
+
+220
+00:12:53.200 --> 00:12:56.200
+Porém, nós iremos fazer isso na nossa próxima aula.
+
+221
+00:12:56.200 --> 00:12:58.200
+Portanto, vejo vocês lá.
+

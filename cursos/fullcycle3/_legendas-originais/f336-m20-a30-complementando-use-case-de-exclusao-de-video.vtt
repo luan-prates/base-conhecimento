@@ -1,0 +1,154 @@
+WEBVTT
+
+1
+00:00:00.520 --> 00:00:28.890
+Olá pessoal, sejam muito bem-vindos a mais uma aula aqui do nosso curso e nessa aula nós iremos complementar o use case de exclusão de vídeo, uma vez que atualmente nós estamos excluindo somente as mídias de vídeo, somente a mídia principal e o trailer, porém nós deveríamos excluir também as imagens relacionadas a um vídeo, porque nós vamos excluir o vídeo e as imagens vão permanecer lá no GCP, então elas vão ficar órfãs lá, vai ser simplesmente lixo lá no nosso storage e não é isso que nós queremos. Então nós vamos vir aqui
+
+2
+00:00:29.560 --> 00:00:59.360
+o nosso projeto, estou abrindo aqui a Solution Explorer, e antes de nós de fato trabalharmos no nosso Delete Video, que nós podemos ver que nós inclusive trabalhamos na aula anterior, onde nós estamos aqui obtendo o filepath do trailer e o filepath da mídia antes de excluir o vídeo do repositório, então nós conseguimos referenciá-los aqui posteriormente, o que nos permite excluir esses dois arquivos, porém agora nós precisamos adicionar também os outros três arquivos que são
+
+3
+00:00:59.820 --> 00:01:25.760
+Banner, Thumb e Thumb Half, beleza? Mas nós sempre trabalhamos com TDD, então nós iremos primeiro complementar os nossos testes unitários. Então nós vamos lá no nosso projeto de testes unitários. Mas antes disso, pessoal, vamos só rodar os nossos testes unitários e verificar se todos eles estão passando, se nós não temos nenhum problema, para nós garantirmos que, eventualmente, qualquer teste que fale
+
+4
+00:01:26.360 --> 00:01:53.620
+é porque nós mexemos em alguma coisa que nós não deveríamos ter mexido. Nós vamos aqui primeiro executar os testes unitários para garantir que tudo está ok. E perfeito. Todos os nossos 275 casos de teste passaram. Perfeito. Então nós vamos lá. Vamos aqui novamente procurar o projeto de testes unitários. Aqui temos o projeto. Temos a pasta Application, a pasta Video. E nós vamos trabalhar na pasta Delete Video.
+
+5
+00:01:54.090 --> 00:02:23.320
+que possui a classe DeleteVideoTeste. Beleza. Nós temos aqui uma exclusão de vídeo com algumas propriedades básicas do vídeo. Aqui nós temos uma exclusão de vídeo com todas as mídias. Então, esse daqui já é um primeiro caso de teste em que nós precisamos trabalhar. E nós já vamos começar por ele. Então, aqui nós temos aqui a atualização da mídia, a atualização do trailer. E agora, nós vamos também considerar a atualização da imagem, a atualização do banner, UpdateBanner.
+
+6
+00:02:23.810 --> 00:02:52.830
+e nós vamos pegar aqui um getValidImageFilePath atualização do banner, agora nós precisamos também atualizar vamos aqui pegar a variável certa, é isso nós vamos atualizar agora a Thumb pegando aqui um getValidImagePath e nós vamos fazer a mesma coisa agora para ThumbHeft
+
+7
+00:02:57.890 --> 00:03:26.240
+Beleza? Nós já temos aqui as três imagens adicionadas. Banner, Thumb e ThumbHalf. Aqui nós temos uma lista, FilePaths, que serve aqui para nós verificarmos se o nosso Storage Service foi chamado com o FilePath correto. Então, nós precisamos adicionar aqui, além desses dois FilePaths, nós precisamos adicionar também os FilePaths que nós acabamos de adicionar na nossa entidade de vídeo.
+
+8
+00:03:26.990 --> 00:03:55.790
+Vamos lá. Primeiro banner. Path. Beleza. Agora a mesma coisa para Thumb. Vamos aqui colocar um ponto de exclamação. Thumb half. Beleza. Nós já temos aqui a nossa file paths atualizada. Tudo certinho. Vamos verificar o que mais que nós temos que consertar aqui. Bom, nós temos aqui o nosso storage service com uma verificação.
+
+9
+00:03:56.180 --> 00:04:25.610
+se o método delete é chamado com file path válido, porém aqui ele coloca de forma explícita que esse método delete deve ser chamado exatamente duas vezes, porém agora nós esperamos que ele seja chamado cinco vezes, beleza? E aqui nós temos um outro verify no mesmo método delete, porém para qualquer string e também deve ser chamado cinco vezes. Nós temos esses dois verifies aqui, pessoal, porque às vezes nós podemos ter cinco chamadas com arquivos válidos,
+
+10
+00:04:25.960 --> 00:04:49.030
+porém por algum motivo ter outras chamadas com arquivos inválidos e não é o que nós queremos então nós verificamos que o método delete foi chamado de exatamente cinco vezes independente dos parâmetros porém aqui nós estamos verificando no verify de cima se ele foi chamado com os parâmetros corretos todas as cinco vezes, beleza? Então nós já temos aqui o nosso primeiro caso de teste já correto
+
+11
+00:04:49.470 --> 00:05:15.530
+Aqui nós temos outros casos de teste onde é verificado se o método delete funciona quando nós temos somente uma das mídias, no caso aqui o trailer e o outro caso de teste aqui para o mídia. Então nós vamos fazer a mesma coisa para cada uma das imagens. Nós vamos copiar todo esse método, o método delete video with only trailer and clear storage only for trailer, ou seja, excluir o vídeo
+
+12
+00:05:15.950 --> 00:05:44.960
+com somente o trailer e excluir, limpar o nosso storage somente para o trailer. Nós vamos criar um método semelhante a esse, porém agora chamado deleteVideoWithOnlyBanner and clearStorageOnlyForBanner. Perfeito. Vamos atualizar o nosso display name aqui. E ao invés de nós atualizarmos o trailer, nós vamos dar um update no banner. UpdateBanner.
+
+13
+00:05:45.670 --> 00:06:06.710
+getValidImagePath beleza agora nós precisamos aqui também ajustar o nosso verify que precisa ser chamado exatamente uma vez porém ao invés do filePath ser igual ao filePath do trailer o filePath precisa ser igual ao path do banner certo
+
+14
+00:06:07.670 --> 00:06:36.910
+Beleza, o outro Verify continua da mesma forma. E precisamos fazer a mesma coisa para os outros dois arquivos de imagem. Então vamos lá, vamos copiar novamente esse método. Aqui ao invés de nós trabalharmos com o Banner, nós vamos trabalhar com a Thumb. A Thumb. Mesma coisa aqui Thumb. Vamos atualizar o Display Name. Ao invés de Update Banner será Update.
+
+15
+00:06:37.450 --> 00:07:02.310
+E ao invés de compararmos com o path do banner, nós vamos comparar com o path da Thumb. Perfeito, já temos o nosso segundo caso de teste. E agora nós precisamos do nosso último caso de teste, que é o ThumbRef. Basta nós adicionarmos aqui um ref no nome do método, atualizar o displayName,
+
+16
+00:07:02.820 --> 00:07:30.730
+Vamos chamar o método UpdateThumbHalf com o ValidImagePath. Tudo certo. Porém aqui nós precisamos dar um Verify no ThumbHalf, não no Thumb. Beleza, pessoal. Era somente isso que nós precisávamos adicionar. Não consigo mais visualizar nenhum caso. Nós precisamos adicionar para essa exclusão dos arquivos de imagem do nosso GCP Storage. Então nós vamos executar os nossos testes e eles devem falhar.
+
+17
+00:07:30.910 --> 00:08:00.850
+Nós devemos ter quatro testes falhando, certo? Os três que nós criamos, que são novos, e o método onde nós verificamos um vídeo com todas as mídias que também devem falhar agora. Então, vamos só procurar aqui qual que é o nosso caso de teste, Delete Video. Temos aqui o nosso trait para Delete Video, com nove casos de teste. Temos aqui os três casos novos que nós criamos. Nós vamos executar todos para nós verificarmos se quatro deles vão falhar.
+
+18
+00:08:03.600 --> 00:08:26.600
+E é isso, pessoal. Exatamente quatro deles falharam. Por quê? Porque nós precisamos agora trabalhar na implementação do UseCase. Então nós vamos aqui no nosso UseCase DeleteVideo. Nós já temos aqui a exclusão do trailer e da mídia principal, porém, para ficar mais organizado, eu vou criar um novo método aqui, assíncrono, chamado ClearStorage.
+
+19
+00:08:31.040 --> 00:08:58.230
+Vamos criar dois métodos, né, pessoal, pra ficar ainda mais organizado. Vamos criar um ClearVideoMedias, ou seja, excluir as... limpar, né, as mídias de vídeo. E aqui nós vamos passar o MediaFilePath, que é o arquivo principal, e também o trailer. TrailerFilePath.
+
+20
+00:09:00.170 --> 00:09:29.460
+Beleza, vamos só adicionar uma quebra de linha aqui pra deixar ainda mais organizado. Vamos também passar aqui o Cancellation Token, porque nós estamos trabalhando com um método assíncrono. Então temos aqui o Cancellation Token. E agora nós vamos copiar essas quatro linhas de código aqui. Beleza, nós já temos aqui que o compilador não nos aponta nenhum erro, que já é uma coisa boa.
+
+21
+00:09:30.310 --> 00:09:57.690
+Então, nós vamos passar aqui primeiro o MediaFilePath, o TrailerFilePath e o CancellationToken. E nós precisamos dar um await. E agora nós vamos criar um novo método. Vamos deixar esse método aqui privado, né pessoal? Nós não precisamos expor esse método. Vamos criar um outro método privado, também assíncrono, agora chamado ClearImageMedias. Então, limpar as mídias de imagem.
+
+22
+00:09:59.010 --> 00:10:28.640
+onde nós iremos passar primeiro banner.filePath, depois thumb.filePath, por fim thumb.path.filePath e o cancellationToken. Beleza, então nós vamos fazer algo bem semelhante com o que nós temos aqui. Vamos até copiar esse if e essa chamada do nosso método delete do storageService
+
+23
+00:10:28.810 --> 00:10:56.720
+Porém aqui ao invés de trailer.filePath nós teremos o banner.filePath. Nós vamos fazer a mesma coisa para Thumb e ThumbHalf. Vamos substituir aqui Thumb e aqui ThumbHalf. Beleza, nós já temos aqui os nossos dois métodos. Vamos adicionar uma quebra de linha aqui também. Aqui nós temos simplesmente um warning.
+
+24
+00:10:56.910 --> 00:11:26.540
+dizendo que o MediaFilePath pode ser um nulo, porque nós temos aqui que se o trailer for nulo, o nosso TrailerFilePath também será um valor nulo. Porém, aqui no nosso método ClearVideoMedias, nós não colocamos esse MediaFilePath e TrailerFilePath como nullables. Então, nós vamos simplesmente adicionar aqui um ponto de interrogação e aqui nós podemos ver que esse warning já desapareceu. E agora nós vamos chamar o nosso ClearImage
+
+25
+00:11:26.810 --> 00:11:56.680
+Passando o nosso vídeo, banner path, agora vídeo, thumb path, vídeo, thumb half path, e por fim o nosso cancellation token. Vamos somente colocar aqui um ponto de interrogação para nós evitarmos uma no exception, certo?
+
+26
+00:11:58.050 --> 00:12:27.630
+Aqui nós não precisamos de um ponto de interrogação no vídeo, nós vamos colocar um ponto de exclamação. Porque nós sabemos que o vídeo, nesse ponto aqui, ele não será nulo, porque se ele for nulo, nós lançaremos uma exceção aqui na hora que nós chamamos o GET do repositório, certo? Então, eu posso colocar aqui um ponto de interrogação sem problemas. Vamos colocar também os métodos, na verdade os argumentos do método clearImageMedia como nullables. Eles podem ser nulos, eles não são obrigatórios.
+
+27
+00:12:28.340 --> 00:12:57.530
+E perfeito, nós já não temos mais nenhum warning. E é isso pessoal, nós precisávamos testar exatamente isso. Nós vamos dar um build na nossa solution. E vamos executar novamente os testes e verificar se agora eles estão passando. Vamos executar. O build foi executado com sucesso. Todos os testes agora foram executados com sucesso.
+
+28
+00:12:57.970 --> 00:13:25.070
+Porém, se nós executarmos os nossos testes end-to-end, nós verificaremos que eles irão falhar. Então, vamos lá. Vamos procurar o nosso delete video. Isso, delete video aqui. Deixa eu verificar. Delete video, isso. Nós temos três casos de teste e agora nós vamos executar. Certifique-se, pessoal, certifique-se de que
+
+29
+00:13:25.900 --> 00:13:48.020
+O container do nosso banco de dados MySQL está rodando na sua máquina, no Docker. Bom, acho que já foi executado e aqui nós não temos nenhuma falha. Vamos verificar o porquê que os testes não falharam. Vamos até o nosso delete video test.
+
+30
+00:13:56.370 --> 00:14:26.240
+Vamos novamente. Bom, pessoal, vamos verificar aqui. Ah, sim. Eu já entendi o que pode ter acontecido, pessoal. Muito importante. Aqui nós estamos verificando se o método deleteObjectAsync foi chamado exatamente duas vezes, porém, para os arquivos que estão dentro do AllMedias.
+
+31
+00:14:26.600 --> 00:14:54.240
+E no allMedias nós temos somente dois arquivos, que é o trailer e a mídia. Então quer dizer que esse verify aqui está certo, porque o método deleteObject foi chamado somente duas vezes para um arquivo que esteja dentro do allMedias. Então tá certo. Nós teremos um erro, pessoal, se nós fizermos igual nós fizemos lá no useCase. Nós vamos duplicar, duplicar esse verify,
+
+32
+00:14:55.100 --> 00:15:22.270
+E ao invés de nós colocarmos essa verificação aqui do nome do arquivo, nós vamos colocar N. Dessa forma, nós teremos exatamente quantas vezes o método deleteObject foi chamado, independente de quais parâmetros foram passados. Beleza, pessoal? Então, nós vamos colocar aqui, vamos deixar como 2. Vamos fazer a mesma coisa para o outro método de teste, onde nós verificamos o deleteObjectAsync.
+
+33
+00:15:24.970 --> 00:15:49.350
+nós vamos excluir essa verificação, vamos colocar it is n, beleza, e agora nós vamos executar os testes novamente. Então vamos lá, vamos rodar e vamos verificar se agora eles vão passar ou vão falhar. E agora nós temos um problema, né? Porque aqui está falando que
+
+34
+00:15:49.940 --> 00:16:19.000
+Era esperado que o mock fosse invocado exatamente duas vezes, porém foi invocado cinco vezes. Então, que bom. Nossa implementação parece que está correta. Vamos agora ajustar o nosso teste, certo? O nosso teste end-to-end. Então, aqui no all medias, agora, nós iremos colocar o video, banner, path. Nós vamos colocar também video, media. Não, não media, né? Thumb, quer dizer. Thumb.
+
+35
+00:16:19.630 --> 00:16:46.100
+F. Nós vamos fazer a mesma coisa para ThumbF. Beleza. E agora nós vamos colocar aqui, ao invés de nós esperarmos que o DeleteObject seja chamado duas vezes, nós esperamos que ele seja chamado cinco vezes. Os dois casos. E nós vamos fazer a mesma coisa para o outro caso de teste, que é o caso onde nós excluímos um vídeo com relacionamentos.
+
+36
+00:16:47.870 --> 00:17:13.200
+O nosso all midis agora precisa ter os 4 filepaths, ou desculpa, os 5 filepaths, melhor dizendo. E o método deleteObjectAsync do GCP Client precisa ser chamado exatamente 5 vezes. Vamos salvar, e agora os nossos testes precisam passar. Vamos esperar que o projeto compile e que os testes sejam executados, pessoal.
+
+37
+00:17:19.620 --> 00:17:47.800
+E é isso, pessoal. Todos os testes agora estão passando. Agora nós estamos, de fato, excluindo todas as mídias. Nós estamos confirmando isso através dos nossos testes unitários e os nossos testes de... e os nossos testes end-to-end, na verdade. Então, eu espero que vocês tenham gostado. Nós conseguimos visualizar a importância dos testes end-to-end bem feitos, dos testes unitários bem feitos, porque eles validam que aquilo que nós implementamos
+
+38
+00:17:48.070 --> 00:18:04.990
+de fato está se comportando como a área de negócios esperava, como o nosso domínio, o nosso negócio deve de fato se comportar. É muito importante nós termos cuidado com os testes. Espero que vocês tenham gostado e nós nos vemos na nossa próxima aula.
+

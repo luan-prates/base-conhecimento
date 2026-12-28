@@ -1,0 +1,462 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.500
+Vamos lá pessoal, agora a gente vai implementar aqui o nosso MessageBuzz, mas
+
+2
+00:00:04.500 --> 00:00:07.560
+para isso vamos primeiro entender mais uma vez como ele funciona.
+
+3
+00:00:07.560 --> 00:00:12.360
+Ele basicamente tem que mapear um evento para um handler.
+
+4
+00:00:12.360 --> 00:00:15.640
+Então o handler nada mais é, vai ser um método inclusive que também vai se
+
+5
+00:00:15.640 --> 00:00:20.480
+chamar handle, tá bom? Ele nada mais é do que alguma classe ou poderia ser até só
+
+6
+00:00:20.480 --> 00:00:25.520
+uma função que recebe, então uma full qualquer, que recebe um evento e faz
+
+7
+00:00:25.520 --> 00:00:29.240
+alguma coisa com esse evento. No nosso caso geralmente eu gosto de
+
+8
+00:00:29.240 --> 00:00:33.200
+colocar os handlers na camada de aplicação, porque geralmente eles vão
+
+9
+00:00:33.200 --> 00:00:37.760
+realmente pegar aquele evento, então muito parecido mais uma vez com uma view e
+
+10
+00:00:37.760 --> 00:00:42.560
+tudo mais, é como se um evento que chegou fosse a nossa requisição e o nosso
+
+11
+00:00:42.560 --> 00:00:46.400
+handler ali vai estar funcionando dessa vez mais ou menos como uma view que vai
+
+12
+00:00:46.400 --> 00:00:50.120
+chamar a aplicação correta, então use case por exemplo.
+
+13
+00:00:50.120 --> 00:00:54.840
+Então aqui no nosso caso a gente vai colocar um handler abstrato também na
+
+14
+00:00:54.840 --> 00:00:59.240
+nossa aplicação, então vou botar aqui um handler.py, tem aqui
+
+15
+00:00:59.240 --> 00:01:05.800
+handler, abc e ele vai ter só um método, abstract method, handle, inclusive
+
+16
+00:01:05.800 --> 00:01:08.840
+ele até colocou request, mas aqui não é request, aqui a gente está lidando com o
+
+17
+00:01:08.840 --> 00:01:13.760
+evento, então vai ser um event, tá bom? Então vou adicionar ele aqui, vou importar
+
+18
+00:01:13.760 --> 00:01:18.760
+esse abstract method, importar o abc e aqui no nosso caso eu vou colocar que os
+
+19
+00:01:18.760 --> 00:01:22.440
+nossos handlers não retornam nada, tá bom? De novo, não é a única maneira de
+
+20
+00:01:22.440 --> 00:01:25.520
+implementar, você pode fazer handlers que de alguma maneira retorna alguma coisa se
+
+21
+00:01:25.520 --> 00:01:29.480
+você quiser, mas no nosso caso ele realmente é uma função que é chamada
+
+22
+00:01:29.480 --> 00:01:32.400
+a partir do message bus e que vai fazer alguma coisa.
+
+23
+00:01:32.400 --> 00:01:36.040
+Então a gente tendo essa interface a gente consegue na verdade implementar
+
+24
+00:01:36.040 --> 00:01:40.320
+nosso message bus inteiro, porque pra ele pouco importa a implementação de um
+
+25
+00:01:40.320 --> 00:01:44.400
+handler de verdade, ele só tem que saber chamar o handler certo.
+
+26
+00:01:44.400 --> 00:01:48.880
+Então a gente vai fazer o seguinte, vamos corrigir isso aqui primeiro, depois vou
+
+27
+00:01:48.880 --> 00:01:53.200
+ajudar a identação, a gente tem o handler aqui, print handler events, a gente vai primeiro
+
+28
+00:01:53.200 --> 00:01:58.280
+escrever um teste para esse nosso message bus, então vamos vir aqui em testes, um
+
+29
+00:01:58.280 --> 00:02:07.040
+novo folder, para eventos, testmessagebus.py, tá bom? Então vou colocar testmessagebus
+
+30
+00:02:07.040 --> 00:02:13.960
+e eu vou dizer o seguinte, que ele testa que chama correct handler with events.
+
+31
+00:02:13.960 --> 00:02:18.880
+Então basicamente eu tô falando, você vai chamar um handler específico
+
+32
+00:02:18.880 --> 00:02:22.560
+quando você receber um evento, e aqui ele já adicionou várias, não vou utilizar
+
+33
+00:02:22.560 --> 00:02:27.640
+fixture aqui não, tá bom, não precisa. Então primeiro a gente vai ter o que? A gente vai ter
+
+34
+00:02:27.640 --> 00:02:32.280
+o nosso message bus, que vai ser uma instância de message bus.
+
+35
+00:02:32.280 --> 00:02:37.600
+Beleza. E agora o que eu preciso fazer? Eu quero fazer o seguinte, messagebus.handle
+
+36
+00:02:37.600 --> 00:02:42.720
+e ele até acertou aqui já que eu quero sim um dummy event, um dummy event, e eu
+
+37
+00:02:42.720 --> 00:02:48.760
+vou criar aqui mais uma vez o nosso dummy event, dummy event, herdando de evento,
+
+38
+00:02:48.760 --> 00:02:53.360
+mais uma vez, porque não interessa muito a implementação desse evento, mas aqui
+
+39
+00:02:53.360 --> 00:02:58.920
+interessa o tipo desse evento. Por quê? Porque o message bus, ele vai olhar qual
+
+40
+00:02:58.920 --> 00:03:02.480
+que é a classe daquele evento. Então quando ele vê um evento do tipo dummy
+
+41
+00:03:02.480 --> 00:03:07.000
+event, por exemplo, ele sabe que é para chamar o handler ABC, ou quando ele vê um
+
+42
+00:03:07.000 --> 00:03:10.480
+evento de que um novo vídeo foi atualizado, ele sabe que é para chamar um
+
+43
+00:03:10.480 --> 00:03:14.880
+certo handler do nosso domínio de vídeo, que vai fazer alguma coisa, ou do
+
+44
+00:03:14.880 --> 00:03:18.760
+nosso domínio de categoria, que vai fazer uma outra coisa, ou algo assim.
+
+45
+00:03:18.760 --> 00:03:22.200
+Então o nosso message bus, ele basicamente olha o tipo daquele evento e
+
+46
+00:03:22.200 --> 00:03:27.160
+passa aquele evento para um handler. Então eu vou chamar messagebus.handle
+
+47
+00:03:27.160 --> 00:03:31.720
+e o que eu quero garantir com isso? Eu quero garantir que o handler correto foi
+
+48
+00:03:31.720 --> 00:03:37.160
+chamado. Então pra isso significa que eu vou ter um fake handler. E agora, que fica
+
+49
+00:03:37.160 --> 00:03:40.160
+um pouco interessante, é como a gente pode fazer isso? Como a gente fala para o
+
+50
+00:03:40.160 --> 00:03:45.320
+nosso message bus, o mapeamento de evento para o handler. E mais uma vez, existem
+
+51
+00:03:45.320 --> 00:03:49.200
+várias e várias maneiras de fazer isso, e eu vou utilizar uma das que eu considero
+
+52
+00:03:49.200 --> 00:03:53.640
+mais simples, mas que funciona muito, muito bem, que é basicamente utilizando um
+
+53
+00:03:53.640 --> 00:03:56.760
+dicionário, tá bom? Eu vou basicamente pegar aqui o meu
+
+54
+00:03:56.760 --> 00:04:01.960
+handler, o meu handler não, desculpa, o meu message bus, e eu posso colocar isso aqui, por exemplo, um
+
+55
+00:04:01.960 --> 00:04:09.440
+init dele, e eu vou falar que ele tem uma lista de handlers aqui, handlers igual uma
+
+56
+00:04:09.440 --> 00:04:14.640
+lista. E basicamente essa lista vai ser o seguinte, vai ser, vai mapear o tipo de
+
+57
+00:04:14.640 --> 00:04:18.400
+um evento, tá bom? Então por isso que a gente utiliza esse type do typing, tá bom?
+
+58
+00:04:18.400 --> 00:04:28.600
+Então é a classe de um evento, para uma lista de handler. Então vamos botar isso aqui também.
+
+59
+00:04:28.600 --> 00:04:33.800
+Então basicamente essa é a tipagem dos meus handlers dentro do meu message bus.
+
+60
+00:04:33.800 --> 00:04:38.680
+Então o que eu vou fazer aqui? Para cada evento na minha lista de eventos, eu vou
+
+61
+00:04:38.680 --> 00:04:44.680
+ter o quê? Uma lista de handlers, certo? Então vou chamar cada um desses handlers.
+
+62
+00:04:44.680 --> 00:04:51.640
+Então for handler em self.handlers, e aí aqui eu tenho que pegar o tipo do meu
+
+63
+00:04:51.640 --> 00:04:55.840
+evento, lembra, evento aqui vai vir uma instância, e eu quero pegar a classe dele,
+
+64
+00:04:55.840 --> 00:05:01.120
+então basicamente eu tô indo nesse mapeamento de classe de um evento para a
+
+65
+00:05:01.120 --> 00:05:06.440
+lista dos meus handlers, e eu chamo então esse handle event, tá bem? Então é um
+
+66
+00:05:06.440 --> 00:05:10.040
+for loop só porque eu tô tratando aqui que cada evento na verdade pode ter
+
+67
+00:05:10.040 --> 00:05:14.680
+vários handlers sendo chamados, pode ser que o mesmo evento tenha handlers
+
+68
+00:05:14.680 --> 00:05:17.840
+específicos em diferentes domínios, por exemplo, no mesmo domínio, para fazer
+
+69
+00:05:17.840 --> 00:05:21.560
+coisas diferentes com aquele evento, assim você desacopla como as coisas
+
+70
+00:05:21.560 --> 00:05:24.040
+acontecem. Então basicamente essa é a minha
+
+71
+00:05:24.040 --> 00:05:28.120
+implementação, e o que eu quero fazer aqui? Eu preciso passar para o meu message
+
+72
+00:05:28.120 --> 00:05:34.280
+bus um certo handler. Então posso fazer basicamente message bus.handlers
+
+73
+00:05:34.280 --> 00:05:39.800
+no dummy event vai ser igual a um dummy handler, e aí é claro que eu vou ter que
+
+74
+00:05:39.800 --> 00:05:44.120
+mais uma vez criar esse dummy handler, ou posso simplesmente fazer o seguinte, dummy
+
+75
+00:05:44.120 --> 00:05:51.080
+handler igual a create auto spec do meu handler, tá muito difícil falar essas
+
+76
+00:05:51.080 --> 00:05:57.600
+palavras já, é trava-língua, create auto spec, então agora eu posso passar aqui
+
+77
+00:05:57.600 --> 00:06:03.360
+o meu dummy handler. Então basicamente eu tô falando, olha, esse é o seu mapeamento
+
+78
+00:06:03.360 --> 00:06:08.360
+de um dummy event para esse handler aqui, e agora eu vou chamar um evento
+
+79
+00:06:08.360 --> 00:06:15.360
+qualquer, vou até criar ele separado, event igual a dummy event, e eu passo esse evento
+
+80
+00:06:15.360 --> 00:06:21.240
+aqui, e agora sim eu posso garantir que, ou verificar que o meu dummy handler
+
+81
+00:06:21.240 --> 00:06:27.200
+.assert calls on with event. Então eu sei que parece uma volta muito grande, mas
+
+82
+00:06:27.200 --> 00:06:30.920
+basicamente a gente está testando que esse nosso mapeamento aqui, opa, aqui
+
+83
+00:06:30.920 --> 00:06:35.360
+funciona, tá bem? Inclusive a gente vai ver mais pra frente que a gente poderia
+
+84
+00:06:35.360 --> 00:06:39.400
+expor aqui, e é comum, muito comum, um método de registrar, é capaz de até
+
+85
+00:06:39.400 --> 00:06:44.120
+propor, olha lá, sabia, o método de registrar o novo handler, se você quiser registrar
+
+86
+00:06:44.120 --> 00:06:48.880
+os seus handlers, associar os eventos conforme a sua aplicação dinamicamente, mas
+
+87
+00:06:48.880 --> 00:06:52.080
+mais uma vez, eu vou optar por uma versão mais simples, eu não vou utilizar esse
+
+88
+00:06:52.080 --> 00:06:56.840
+register, mais pra frente eu vou aqui mesmo adicionar um evento, tá bom, com
+
+89
+00:06:56.840 --> 00:07:02.600
+nossa lista de handlers. Então com isso, deixa eu só corrigir aqui a indentação, e
+
+90
+00:07:02.600 --> 00:07:06.760
+vamos rodar o nosso teste, né, pra ver se realmente está funcionando, deixa eu vir aqui,
+
+91
+00:07:06.760 --> 00:07:13.160
+olha, falhou, vamos ver porque que falhou, message bus não tem atributo handlers,
+
+92
+00:07:13.160 --> 00:07:21.160
+curioso, deixa eu ver o que eu fiz aqui, ué, message bus tem um handlers aqui, self.handlers
+
+93
+00:07:21.160 --> 00:07:29.800
+é igual ao dicionário, vamos rodar de novo, só pra fechar aqui o terminal,
+
+94
+00:07:29.800 --> 00:07:36.520
+vamos lá, vamos lá, message bus object foi aqui no self.handlers type event,
+
+95
+00:07:36.520 --> 00:07:41.720
+ah, nossa gente, claro, eu tô fazendo a tipagem errada, aqui não é, não é assim,
+
+96
+00:07:41.720 --> 00:07:45.320
+senão ele acha que eu tô buscando já nesse atributo aqui, né, tô tentando acessar uma
+
+97
+00:07:45.480 --> 00:07:53.360
+lista, isso aqui é assim, e aí, opa, o que que tá errado aqui? Ah tá, é porque ele tá achando que
+
+98
+00:07:53.360 --> 00:07:57.280
+isso aqui é uma lista, não, peraí, faltou dizer que isso aqui é um dicionário, tá bem, então na
+
+99
+00:07:57.280 --> 00:08:01.880
+verdade, é, o meu handlers, ele é um dicionário, né, foi o que eu criei aqui, que mapeia, mais uma
+
+100
+00:08:01.880 --> 00:08:06.600
+vez, o tipo de um evento, então ele vai ver, vai fazer um match pelo tipo daquele evento, a
+
+101
+00:08:06.600 --> 00:08:12.880
+classe, a uma lista de handlers. Então, com isso, o nosso teste, vamos ver o que vai acontecer,
+
+102
+00:08:12.880 --> 00:08:18.720
+vai dar outro erro, vamos tentar entender o que aconteceu, mockspec não foi chamado, interessante,
+
+103
+00:08:18.720 --> 00:08:25.920
+vamos ver por quê, vamos lá, eu tenho messagebus.handlers dummy event, ah, pessoal, eu tive que
+
+104
+00:08:25.920 --> 00:08:30.080
+debugar aqui, tá bom, inclusive, recomendo, quando o seu teste começa a falhar de uma maneira que
+
+105
+00:08:30.080 --> 00:08:33.280
+você não consegue entender o que que tá acontecendo, eu recomendo, você vem aqui,
+
+106
+00:08:33.280 --> 00:08:37.920
+bota um breakpoint, por exemplo, eu botei aqui, ó, no handler.handle, tá bom, para verificar se
+
+107
+00:08:37.920 --> 00:08:43.880
+foi chamado ou não, e vou debugar, e aí eu fui debugando, eu vi que, olha, ele cai aqui sim, eu
+
+108
+00:08:43.880 --> 00:08:49.080
+verifiquei que o meu handler é o handler que eu esperava, e que ele chamou método.handle, então que
+
+109
+00:08:49.080 --> 00:08:53.640
+não tinha porque o meu teste tá falhando, então que o erro deve estar no meu teste, e eu lembrei
+
+110
+00:08:53.640 --> 00:08:59.520
+do clássico erro que eu cometo, que é, eu crio um autospec a partir da classe, e verifico se esse
+
+111
+00:08:59.520 --> 00:09:04.280
+autospec foi chamado, mas não é ele que foi chamado, é o método.handle que foi chamado, opa,
+
+112
+00:09:04.280 --> 00:09:09.200
+é o método dele que foi chamado, tá bem, então vamos rodar, beleza, com isso a gente escreveu um
+
+113
+00:09:09.200 --> 00:09:13.320
+teste aqui, para garantir que o nosso handler tá sendo chamado, e eu deixo como exercício
+
+114
+00:09:13.320 --> 00:09:18.320
+para você, escrever um outro teste, verificando que, se tiver mais de um handler, ele chama os
+
+115
+00:09:18.320 --> 00:09:22.320
+dois handlers, tá bem, então deixo para você aí esse exercício, e eu vejo vocês na próxima aula.
+

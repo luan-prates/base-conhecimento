@@ -1,0 +1,310 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:02.000
+Salve, Daz, beleza?
+
+2
+00:00:02.040 --> 00:00:03.860
+Continuando essa saga aqui do nosso CodeFix,
+
+3
+00:00:03.900 --> 00:00:05.860
+nosso admin do catálogo,
+
+4
+00:00:05.900 --> 00:00:07.560
+a gente está ajustando os detalhes
+
+5
+00:00:07.600 --> 00:00:09.860
+para começar os testes end-to-end.
+
+6
+00:00:09.900 --> 00:00:13.060
+Outro detalhe que a gente precisa ajustar
+
+7
+00:00:13.100 --> 00:00:16.560
+são os erros, as exceções,
+
+8
+00:00:16.600 --> 00:00:18.960
+algumas exceções que a gente trabalhou ali na API
+
+9
+00:00:19.000 --> 00:00:23.560
+que vão ser transformadas em erros HTTP.
+
+10
+00:00:23.600 --> 00:00:27.060
+E seria muito ruim que a gente ficasse fazendo try-catch,
+
+11
+00:00:27.100 --> 00:00:28.360
+fazendo os retornos ali,
+
+12
+00:00:28.360 --> 00:00:30.320
+quando a categoria não existir,
+
+13
+00:00:30.360 --> 00:00:33.620
+cria lá um try-catch no método e fica retornando.
+
+14
+00:00:33.660 --> 00:00:36.320
+Isso acaba se alastrando por toda a aplicação,
+
+15
+00:00:36.360 --> 00:00:39.520
+você precisa mudar o texto, mudar alguma coisa,
+
+16
+00:00:39.560 --> 00:00:42.020
+e aí tem que mudar em um monte de lugares.
+
+17
+00:00:42.060 --> 00:00:44.320
+A gente não precisa fazer dessa forma,
+
+18
+00:00:44.360 --> 00:00:47.120
+porque o Nest já centraliza,
+
+19
+00:00:47.160 --> 00:00:50.520
+ele tem ali um gate para poder capturar as exceções.
+
+20
+00:00:50.560 --> 00:00:53.020
+Ele captura qualquer exceção que está sendo lançada
+
+21
+00:00:53.060 --> 00:00:56.320
+dentro do código que está sendo executado pelo framework.
+
+22
+00:00:56.320 --> 00:01:00.580
+Então, vamos só ter uma ideia do que a gente precisa fazer aqui,
+
+23
+00:01:00.620 --> 00:01:02.980
+porque na próxima aula que a gente vai fazer essa implementação,
+
+24
+00:01:03.020 --> 00:01:05.980
+nessa aula aqui, eu só queria deixar claro,
+
+25
+00:01:06.020 --> 00:01:09.880
+vamos pegar o nosso projeto e fazer, não aqui um...
+
+26
+00:01:11.920 --> 00:01:15.780
+Um testwatch, mas um npm run dev.
+
+27
+00:01:15.820 --> 00:01:18.080
+Vamos pegar aqui um caso...
+
+28
+00:01:20.580 --> 00:01:22.080
+De...
+
+29
+00:01:22.120 --> 00:01:24.480
+Vamos colocar aqui um invalid, o UID,
+
+30
+00:01:24.480 --> 00:01:29.740
+só para eu poder gerar um UID válido aqui.
+
+31
+00:01:32.680 --> 00:01:37.540
+Se eu fizer um get localhost
+
+32
+00:01:37.580 --> 00:01:42.340
+na porta 3.000 barra categories mais o UID,
+
+33
+00:01:44.480 --> 00:01:45.540
+o que vai acontecer?
+
+34
+00:01:45.580 --> 00:01:47.740
+Ele vai retornar um erro 500,
+
+35
+00:01:47.780 --> 00:01:52.340
+mas, no final das contas, ele cuspiu um Not Found Error.
+
+36
+00:01:52.440 --> 00:01:56.600
+Então, a gente precisa colocar um erro mais adequado aqui.
+
+37
+00:01:56.640 --> 00:01:58.900
+Um 500 significa que é um erro do servidor,
+
+38
+00:01:58.940 --> 00:02:00.300
+mas, na verdade, o erro foi meu,
+
+39
+00:02:00.340 --> 00:02:04.100
+passei ali um ID de uma categoria que não existe,
+
+40
+00:02:04.140 --> 00:02:09.000
+ele deveria retornar aqui um 404 com a mensagem apropriada.
+
+41
+00:02:09.040 --> 00:02:11.300
+A gente também vai ter esse cenário
+
+42
+00:02:12.340 --> 00:02:16.800
+exatamente para a validação das entidades.
+
+43
+00:02:16.840 --> 00:02:18.800
+Então, se acabar chegando...
+
+44
+00:02:19.800 --> 00:02:22.760
+O que a gente já tem aqui o cenário,
+
+45
+00:02:22.800 --> 00:02:26.360
+se eu mandar um nome inválido,
+
+46
+00:02:26.400 --> 00:02:28.460
+ele vai retornar aqui um erro de validação
+
+47
+00:02:28.500 --> 00:02:31.460
+que o Class Validator já faz,
+
+48
+00:02:31.500 --> 00:02:33.860
+não chegou a bater nem no use case,
+
+49
+00:02:33.900 --> 00:02:36.360
+só ficou ali no nosso input.
+
+50
+00:02:36.400 --> 00:02:41.560
+4.2.2, unprocessable entity, show de bola.
+
+51
+00:02:41.600 --> 00:02:44.660
+Mas, se chegar ali em regras de negócio,
+
+52
+00:02:44.700 --> 00:02:47.160
+que a gente tem, por enquanto, uma regra de negócio mesmo,
+
+53
+00:02:47.160 --> 00:02:50.920
+que é aquele 255 que a gente valida no nome da categoria,
+
+54
+00:02:50.960 --> 00:02:52.520
+se chegar lá...
+
+55
+00:02:54.320 --> 00:02:57.220
+Vamos pegar aqui um caso desse.
+
+56
+00:02:58.160 --> 00:03:01.820
+Se eu absurdamente colocar aqui um monte de characters,
+
+57
+00:03:03.660 --> 00:03:07.020
+só para desencargo de consciência aqui,
+
+58
+00:03:07.060 --> 00:03:09.420
+estou mandando um monte de coisa,
+
+59
+00:03:09.460 --> 00:03:12.020
+e vamos fazer a chamada.
+
+60
+00:03:12.960 --> 00:03:15.220
+Ele vai dar um erro também,
+
+61
+00:03:15.320 --> 00:03:18.080
+porque ele estourou o Entity Validation Error.
+
+62
+00:03:18.120 --> 00:03:21.280
+Mas, nesse caso aqui, seria apropriado um outro status code.
+
+63
+00:03:21.320 --> 00:03:24.580
+A gente pode manter um 4.2.2.
+
+64
+00:03:24.620 --> 00:03:28.480
+Tem pessoas que gostam até de colocar um 400 no Bad Request.
+
+65
+00:03:28.520 --> 00:03:30.880
+Mas, também, a gente precisa de ter um status code melhor.
+
+66
+00:03:30.920 --> 00:03:35.080
+Então, nós precisamos fazer esse tratamento de erros no NestJS.
+
+67
+00:03:35.120 --> 00:03:39.680
+Então, na próxima aula, nós vamos fazer esse tratamento
+
+68
+00:03:39.720 --> 00:03:43.480
+para poder também deixar a nossa API pronta.
+
+69
+00:03:44.480 --> 00:03:47.140
+Vamos tirando aqui...
+
+70
+00:03:48.780 --> 00:03:50.280
+Ah, depois eu tiro.
+
+71
+00:03:51.180 --> 00:03:54.080
+Melhor, eu posso colocar aqui categoria 1.
+
+72
+00:03:54.120 --> 00:03:56.440
+Já ficou bem claro a nossa API aqui.
+
+73
+00:03:56.480 --> 00:03:58.880
+Na próxima aula, a gente já faz a implementação,
+
+74
+00:03:58.920 --> 00:04:00.280
+faz o teste disso,
+
+75
+00:04:00.320 --> 00:04:02.340
+e já deixa essa parte pronta também, a nossa API.
+
+76
+00:04:02.380 --> 00:04:03.680
+Então, é isso aí.
+
+77
+00:04:03.720 --> 00:04:04.940
+Até a próxima.
+

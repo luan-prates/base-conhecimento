@@ -1,0 +1,802 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:01.500
+Salve, Deus! Beleza?
+
+2
+00:00:01.540 --> 00:00:03.500
+Continua a nossa saga aqui no nosso Codefix.
+
+3
+00:00:03.540 --> 00:00:05.000
+Seja bem-vindo ao catálogo.
+
+4
+00:00:05.040 --> 00:00:09.500
+Agora que a gente já criou o bucket lá no Google Cloud Storage,
+
+5
+00:00:09.540 --> 00:00:12.500
+nós vamos, nessa aula, criar o serviço que vai permitir
+
+6
+00:00:12.540 --> 00:00:16.000
+que implemente aquele contrato do iStorage
+
+7
+00:00:16.040 --> 00:00:19.000
+para que a gente possa tanto armazenar os objetos,
+
+8
+00:00:19.040 --> 00:00:22.000
+armazenar as imagens e arquivos lá no Google Cloud
+
+9
+00:00:22.040 --> 00:00:24.500
+e também fazer a captura deles.
+
+10
+00:00:24.540 --> 00:00:27.500
+Então, já bora aqui para o nosso código?
+
+11
+00:00:28.500 --> 00:00:31.500
+Eu já fiz uma configuração aqui antes da aula
+
+12
+00:00:31.540 --> 00:00:34.000
+para vocês não ficarem vendo eu fazer o inline,
+
+13
+00:00:34.040 --> 00:00:35.500
+como eu falei na última aula,
+
+14
+00:00:35.540 --> 00:00:39.500
+daquele JSON lá das credenciais, do service account.
+
+15
+00:00:39.540 --> 00:00:42.500
+Então, principalmente aqui no teste,
+
+16
+00:00:42.540 --> 00:00:46.000
+no env test, que pega ali a parte de integração,
+
+17
+00:00:46.040 --> 00:00:50.500
+eu acabei criando uma variável Google Cloud Credentials
+
+18
+00:00:50.540 --> 00:00:52.000
+e eu passei tudo inline.
+
+19
+00:00:52.040 --> 00:00:54.000
+Cuidado, coloque tudo inline bonitinho
+
+20
+00:00:54.040 --> 00:00:56.500
+e a variável de ambiente vai facilitar aqui
+
+21
+00:00:56.500 --> 00:01:01.000
+porque no teste example ela vai ficar vazia,
+
+22
+00:01:02.500 --> 00:01:04.500
+nos outros env examples também.
+
+23
+00:01:04.540 --> 00:01:07.500
+Eu não vou colocar as minhas credenciais aqui.
+
+24
+00:01:07.540 --> 00:01:10.000
+É bom que a gente tenha o nome do bucket,
+
+25
+00:01:10.040 --> 00:01:13.500
+porque o nome do bucket não fica nas credenciais.
+
+26
+00:01:13.540 --> 00:01:15.000
+Isso aqui é necessário para saber
+
+27
+00:01:15.040 --> 00:01:18.500
+onde que a gente vai armazenar os nossos objetos.
+
+28
+00:01:19.500 --> 00:01:22.000
+Então, essas são as variáveis que a gente coloca
+
+29
+00:01:22.040 --> 00:01:25.000
+ao longo dos envs, beleza.
+
+30
+00:01:25.000 --> 00:01:29.500
+Agora, o próximo passo é que a gente instale aqui a lib.
+
+31
+00:01:30.500 --> 00:01:35.500
+Tem uma lib node que a gente consegue fazer essa integração
+
+32
+00:01:35.540 --> 00:01:37.000
+do próprio Google Cloud.
+
+33
+00:01:37.040 --> 00:01:43.000
+Então, vou instalar arroba googlecloud-storage.
+
+34
+00:01:43.040 --> 00:01:45.000
+Tem uma infinidade de coisas
+
+35
+00:01:49.000 --> 00:01:50.500
+que eu posso utilizar.
+
+36
+00:01:50.540 --> 00:01:52.500
+Até um detalhe que eu não comentei na última aula,
+
+37
+00:01:52.540 --> 00:01:54.500
+nós já vamos falando aqui.
+
+38
+00:01:54.500 --> 00:01:56.000
+Tanto essas imagens...
+
+39
+00:01:56.040 --> 00:02:00.000
+Até as imagens, na verdade, não tem um pré-processamento,
+
+40
+00:02:00.040 --> 00:02:02.000
+mas os vídeos vão ter.
+
+41
+00:02:02.040 --> 00:02:06.000
+As imagens nós poderíamos deixar como públicas,
+
+42
+00:02:07.000 --> 00:02:11.500
+e os mp4s não, porque vai ser público,
+
+43
+00:02:11.540 --> 00:02:14.500
+vai ser o outro formato lá, que vai ser o mpeg-dash,
+
+44
+00:02:14.540 --> 00:02:17.500
+que é explicado no microserviço de encoder
+
+45
+00:02:17.540 --> 00:02:21.000
+gravado com o Golang aqui no curso.
+
+46
+00:02:22.000 --> 00:02:25.000
+Então, está criado aqui.
+
+47
+00:02:25.040 --> 00:02:27.000
+Vamos...
+
+48
+00:02:28.000 --> 00:02:30.500
+Em shared, nós já temos a pasta storage,
+
+49
+00:02:30.540 --> 00:02:39.000
+então, nós vamos ter aqui o googlecloud.storage.ts.
+
+50
+00:02:39.040 --> 00:02:42.500
+Fica fácil agora fazer a implementação,
+
+51
+00:02:42.540 --> 00:02:46.500
+porque nós já temos o contrato.
+
+52
+00:02:46.500 --> 00:02:50.500
+Então, eu sei que isso tem que implementar o istorage,
+
+53
+00:02:51.500 --> 00:02:57.500
+e vai ser exigido que nós tenhamos o store e o get.
+
+54
+00:02:59.000 --> 00:03:01.000
+Mas antes disso aqui,
+
+55
+00:03:01.040 --> 00:03:05.000
+eu preciso de alguma coisa da lib que a gente acabou de instalar.
+
+56
+00:03:05.040 --> 00:03:07.500
+Para trabalhar com a injeção de dependência,
+
+57
+00:03:07.540 --> 00:03:10.500
+não vou fazer configuração nenhuma aqui,
+
+58
+00:03:10.540 --> 00:03:15.500
+nós vamos receber aqui o storage-sdk,
+
+59
+00:03:15.500 --> 00:03:24.000
+que vai ser o objeto do tipo googlecloud.storage.sdk.
+
+60
+00:03:24.040 --> 00:03:28.500
+Acho que ele não vai conseguir me dar isso aqui,
+
+61
+00:03:28.540 --> 00:03:31.500
+é porque, na verdade, chama storage.
+
+62
+00:03:35.000 --> 00:03:41.500
+Vou importar ele, e vou chamar ele de googlecloud.storage.sdk,
+
+63
+00:03:42.500 --> 00:03:44.500
+para ficar um nome melhor que storage,
+
+64
+00:03:44.540 --> 00:03:47.500
+porque o nome é muito neutro, confuso.
+
+65
+00:03:47.540 --> 00:03:51.500
+Colocar esses nomes é muito importante.
+
+66
+00:03:51.540 --> 00:03:53.000
+Então, aqui eu já recebo esse objeto,
+
+67
+00:03:53.040 --> 00:03:55.500
+não interessa para mim como ele é criado,
+
+68
+00:03:55.540 --> 00:03:58.500
+e eu quero o bucket que vai ser armazenado,
+
+69
+00:03:58.540 --> 00:04:03.000
+e a gente sabe que vai ter uma variável de ambiente associada a ele.
+
+70
+00:04:03.040 --> 00:04:04.500
+Bucket, na verdade, aqui.
+
+71
+00:04:04.540 --> 00:04:05.500
+Bucket name.
+
+72
+00:04:05.540 --> 00:04:06.500
+Beleza.
+
+73
+00:04:06.540 --> 00:04:09.000
+Então, na hora que eu vou fazer o storage,
+
+74
+00:04:09.000 --> 00:04:10.500
+é mais simples do que parece.
+
+75
+00:04:10.540 --> 00:04:13.500
+Na hora que eu vou fazer o store, é mais simples do que parece.
+
+76
+00:04:13.540 --> 00:04:18.000
+Olha só, eu vou fazer um store.sdk,
+
+77
+00:04:18.040 --> 00:04:22.500
+eu coloco o bucket, passo qual é o nome do bucket,
+
+78
+00:04:22.540 --> 00:04:26.000
+então, ele me dá uma instância do bucket aqui.
+
+79
+00:04:28.500 --> 00:04:33.000
+Aí, eu vou criar o arquivo que vai ser armazenado,
+
+80
+00:04:33.040 --> 00:04:36.000
+então, eu chamo bucket.file,
+
+81
+00:04:36.000 --> 00:04:39.000
+passando o object ID,
+
+82
+00:04:39.040 --> 00:04:42.000
+que vai ser exatamente onde o arquivo vai ser armazenado.
+
+83
+00:04:43.500 --> 00:04:45.000
+Então, armazenei.
+
+84
+00:04:45.040 --> 00:04:48.500
+Agora, eu uso o file.save,
+
+85
+00:04:48.540 --> 00:04:54.000
+passando quais são os dados que eu quero que sejam armazenados,
+
+86
+00:04:54.040 --> 00:04:58.500
+e no segundo parâmetro, eu consigo passar, por exemplo, metadados.
+
+87
+00:04:58.540 --> 00:05:01.000
+Um deles é aquele MIME type.
+
+88
+00:05:01.040 --> 00:05:05.000
+Aqui no content type, eu passo o MIME type do arquivo.
+
+89
+00:05:06.000 --> 00:05:08.000
+Coloquei ponto e vírgula aqui.
+
+90
+00:05:09.000 --> 00:05:11.000
+E está faltando...
+
+91
+00:05:11.040 --> 00:05:12.500
+O que eu errei?
+
+92
+00:05:12.540 --> 00:05:14.500
+Aqui, eu tenho que fechar, na verdade.
+
+93
+00:05:14.540 --> 00:05:16.000
+Ponto e vírgula.
+
+94
+00:05:16.040 --> 00:05:18.000
+Agora, sim, está certo.
+
+95
+00:05:19.000 --> 00:05:21.000
+E aqui, eu posso retornar...
+
+96
+00:05:21.040 --> 00:05:25.000
+Na verdade, ele retorna o quê aqui?
+
+97
+00:05:25.040 --> 00:05:26.500
+Retorna um promise void,
+
+98
+00:05:26.540 --> 00:05:30.000
+então, está dentro do que a gente espera que é excelente.
+
+99
+00:05:30.040 --> 00:05:32.500
+Nós podemos passar várias opções aqui,
+
+100
+00:05:32.500 --> 00:05:35.500
+eu consigo falar se ele é privado, se ele é público.
+
+101
+00:05:36.500 --> 00:05:39.500
+Então, até poderia colocar outras opções no meu...
+
+102
+00:05:41.000 --> 00:05:44.500
+Storage, conforme eu preciso.
+
+103
+00:05:44.540 --> 00:05:49.500
+Mas isso aqui já é bom para a gente poder entender o funcionamento.
+
+104
+00:05:50.500 --> 00:05:54.500
+No caso das imagens, eu poderia acrescentar aqui um...
+
+105
+00:05:55.500 --> 00:05:58.000
+Um public true ou false,
+
+106
+00:05:58.040 --> 00:06:01.500
+e aí ele iria armazenar, e essa informação ficaria...
+
+107
+00:06:03.500 --> 00:06:07.500
+No use case, eu tenho o payload das mídias aqui.
+
+108
+00:06:10.500 --> 00:06:11.500
+Então, eu poderia passar...
+
+109
+00:06:11.540 --> 00:06:13.500
+Ah, as imagens são públicas, né?
+
+110
+00:06:13.540 --> 00:06:15.500
+Então, eu poderia passar um public aqui.
+
+111
+00:06:15.540 --> 00:06:18.500
+Mas isso aí seria um detalhe a mais.
+
+112
+00:06:18.540 --> 00:06:21.500
+Na hora que eu quero pegar, capturar um objeto também,
+
+113
+00:06:21.540 --> 00:06:23.500
+é simples, olha só.
+
+114
+00:06:23.540 --> 00:06:27.500
+Eu uso um this storage.bucket.
+
+115
+00:06:28.500 --> 00:06:31.500
+Passando o bucket, tudo começa pelo bucket.
+
+116
+00:06:31.500 --> 00:06:33.500
+Que é onde eu vou pegar o arquivo, né?
+
+117
+00:06:33.540 --> 00:06:36.500
+E eu posso passar aqui file, passando o ID.
+
+118
+00:06:36.540 --> 00:06:39.500
+Eu não estou querendo pegar o ID específico,
+
+119
+00:06:39.540 --> 00:06:42.500
+então eu pego aqui o meu arquivo.
+
+120
+00:06:45.500 --> 00:06:46.500
+Beleza.
+
+121
+00:06:46.540 --> 00:06:49.500
+Isso aqui não vai pegar ainda o arquivo em si, né?
+
+122
+00:06:49.540 --> 00:06:53.500
+Ele só vai pegar a instância de um arquivo.
+
+123
+00:06:54.500 --> 00:07:00.500
+Então, a gente vai conseguir pegar o arquivo fazendo um download.
+
+124
+00:07:00.500 --> 00:07:03.500
+Aí o download vai ser uma promessa
+
+125
+00:07:03.540 --> 00:07:07.500
+em que eu consigo pegar aqui várias informações desse arquivo.
+
+126
+00:07:07.540 --> 00:07:09.500
+Eu consigo pegar os dados.
+
+127
+00:07:09.540 --> 00:07:11.500
+Na verdade, o download só pega o buffer, né?
+
+128
+00:07:11.540 --> 00:07:14.500
+Está vendo? Volta o buffer que a gente precisa.
+
+129
+00:07:14.540 --> 00:07:17.500
+Mas aqui eu preciso retornar uma imtype também, né?
+
+130
+00:07:17.540 --> 00:07:19.500
+Que é outra informação importante.
+
+131
+00:07:19.540 --> 00:07:21.500
+A gente sabe que é no metadata, né?
+
+132
+00:07:21.540 --> 00:07:27.500
+Então, eu tenho o acesso ao metadata fazendo um getMetadata.
+
+133
+00:07:28.500 --> 00:07:31.500
+Que vai acabar sendo também uma promessa.
+
+134
+00:07:32.500 --> 00:07:35.500
+E eu posso executar os dois em paralelo.
+
+135
+00:07:35.540 --> 00:07:37.500
+Então, eu vou fazer assim, ó.
+
+136
+00:07:37.540 --> 00:07:39.500
+const.
+
+137
+00:07:39.540 --> 00:07:46.500
+Eu quero pegar o metadata e o conteúdo.
+
+138
+00:07:46.540 --> 00:07:52.500
+Então, eu faço um const all.
+
+139
+00:07:54.500 --> 00:07:56.500
+Passando o file.
+
+140
+00:07:56.500 --> 00:07:59.500
+getMetadata, que é o primeiro que eu coloquei.
+
+141
+00:08:01.500 --> 00:08:03.500
+E o file download.
+
+142
+00:08:03.540 --> 00:08:06.500
+Que vai nos dar acesso aos dados, né?
+
+143
+00:08:06.540 --> 00:08:08.500
+Por isso que eu coloquei aqui content.
+
+144
+00:08:08.540 --> 00:08:10.500
+Poderia colocar data também.
+
+145
+00:08:10.540 --> 00:08:12.500
+Então, retorno aqui, olha só.
+
+146
+00:08:12.540 --> 00:08:15.500
+Retorno os dados.
+
+147
+00:08:15.540 --> 00:08:17.500
+Aí eu pego o content zero.
+
+148
+00:08:17.540 --> 00:08:23.500
+Vocês viram que o download vai acabar retornando um buffer em um array.
+
+149
+00:08:24.500 --> 00:08:30.500
+Então, tem que pegar a posição zero para poder pegar essa informação.
+
+150
+00:08:30.540 --> 00:08:32.500
+Aí tem uma imtype.
+
+151
+00:08:32.540 --> 00:08:38.500
+Imtype vai ser o mera também na posição zero, uma imtype.
+
+152
+00:08:38.540 --> 00:08:44.500
+E o name, a gente não precisa porque o name é o próprio id ali.
+
+153
+00:08:44.540 --> 00:08:46.500
+O que ele está cheando comigo?
+
+154
+00:08:46.540 --> 00:08:51.500
+Que eu esqueci de colocar um async aqui.
+
+155
+00:08:54.500 --> 00:08:56.500
+Aqui ele já está trabalhando com a promessa.
+
+156
+00:08:56.540 --> 00:08:59.500
+O id, que é só fazer uma formatação.
+
+157
+00:08:59.540 --> 00:09:03.500
+Não tem mais nenhum errinho.
+
+158
+00:09:03.540 --> 00:09:05.500
+Está tudo legal.
+
+159
+00:09:05.540 --> 00:09:09.500
+E aqui no content type, como eu falei que o imtype não é obrigatório.
+
+160
+00:09:09.540 --> 00:09:11.500
+Ele vem stringando a finite.
+
+161
+00:09:11.540 --> 00:09:15.500
+Então, está bonitinho ajustado o serviço.
+
+162
+00:09:15.540 --> 00:09:17.500
+Muito mais fácil do que parece.
+
+163
+00:09:17.540 --> 00:09:21.500
+Porque a gente já tem uma lib que abstrai todo o trabalho.
+
+164
+00:09:21.540 --> 00:09:25.500
+Eu conseguiria fazer essas chamadas utilizando o HTTP.
+
+165
+00:09:25.540 --> 00:09:28.500
+É o HTTP que está acontecendo a comunicação aqui por trás.
+
+166
+00:09:28.540 --> 00:09:34.500
+Mas ficar montando um client HTTP, conectando ali com um service,
+
+167
+00:09:34.540 --> 00:09:37.500
+account, seria muito ruim.
+
+168
+00:09:40.500 --> 00:09:44.500
+Com isso aqui já configurado, vamos terminar de fazer uma parte.
+
+169
+00:09:44.540 --> 00:09:48.500
+Eu acho que se a gente fizer acessar aquele config.
+
+170
+00:09:48.540 --> 00:09:54.500
+Porque é bom que a gente já pega a variável de ambiente
+
+171
+00:09:54.540 --> 00:09:56.500
+aqui do Google Cloud.
+
+172
+00:09:56.540 --> 00:10:00.500
+Vamos colocar aqui que eu tenho DB.
+
+173
+00:10:04.540 --> 00:10:09.500
+Eu quero pegar Google Cloud.
+
+174
+00:10:09.540 --> 00:10:12.500
+Eu poderia colocar separado.
+
+175
+00:10:12.540 --> 00:10:14.500
+Eu vou pegar separado.
+
+176
+00:10:14.540 --> 00:10:17.500
+Eu vou pegar o bucket name.
+
+177
+00:10:17.540 --> 00:10:22.500
+Então, a gente faz um config read env.
+
+178
+00:10:22.540 --> 00:10:26.500
+Retorna que o valor da variável está errado.
+
+179
+00:10:26.540 --> 00:10:33.500
+Porque a gente está colocando dessa forma aqui.
+
+180
+00:10:33.540 --> 00:10:40.500
+Agora, eu tenho o Google Credentials.
+
+181
+00:10:40.540 --> 00:10:43.500
+Aí eu faço o read env.
+
+182
+00:10:43.540 --> 00:10:45.500
+Eu tenho que tomar o devido cuidado aqui
+
+183
+00:10:45.540 --> 00:10:51.500
+porque o valor que eu vou retornar vai ser um JSONParse.
+
+184
+00:10:51.540 --> 00:10:55.500
+Passando a minha variável que eu vou até colar o nome dela.
+
+185
+00:10:55.540 --> 00:10:57.500
+Está vendo que está errado?
+
+186
+00:10:57.540 --> 00:10:59.500
+Porque as credenciais é de forma geral.
+
+187
+00:10:59.540 --> 00:11:01.500
+A gente poderia usar para outras coisas.
+
+188
+00:11:01.540 --> 00:11:04.500
+Então, estou pegando essa variável que vai ser lida aqui em line.
+
+189
+00:11:04.540 --> 00:11:09.500
+E ela vai gerar um objeto que vai ser usada
+
+190
+00:11:09.540 --> 00:11:11.500
+para poder montar esse carinha aqui,
+
+191
+00:11:11.540 --> 00:11:13.500
+que o nosso serviço já recebe.
+
+192
+00:11:13.540 --> 00:11:16.500
+Então, não se preocupe em como que vai ser montado.
+
+193
+00:11:16.540 --> 00:11:18.500
+Ele não conhece o config,
+
+194
+00:11:18.540 --> 00:11:23.500
+mas o config vai nos ajudar aqui com os nossos testes.
+
+195
+00:11:23.540 --> 00:11:25.500
+Tá, show de bola.
+
+196
+00:11:25.540 --> 00:11:28.500
+Então, vamos na próxima aula executar aqui os testes nisso.
+
+197
+00:11:28.540 --> 00:11:30.500
+E aí, tendo esse serviço pronto,
+
+198
+00:11:30.540 --> 00:11:33.500
+nós já conseguimos fazer os nossos uploads, pessoal.
+
+199
+00:11:33.540 --> 00:11:35.500
+Então, vamos seguir na nossa saga.
+
+200
+00:11:35.540 --> 00:11:37.500
+É isso aí e até a próxima.
+

@@ -1,0 +1,802 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.720
+Saudades, beleza? Continuamos a nossa saga aqui no nosso CodeFlix, nosso diminuído catálogo.
+
+2
+00:00:04.720 --> 00:00:08.760
+Na última aula nós criamos então a nossa imagem de produção, ela ficou o
+
+3
+00:00:08.760 --> 00:00:13.800
+máximo otimizada ali possível com aquela versão do Debian ali que já tinha 245
+
+4
+00:00:13.800 --> 00:00:19.400
+megas e acrescentou apenas 70 megas. A nossa aplicação mesmo está muito
+
+5
+00:00:19.400 --> 00:00:26.960
+otimizada, tá? Então, para que a gente possa até mesmo rodar localmente e
+
+6
+00:00:26.960 --> 00:00:31.200
+também usar essa imagem para poder rodar os testes e rodar todo o ambiente
+
+7
+00:00:31.200 --> 00:00:35.280
+que a gente precisa lá para poder validar a imagem, nós vamos precisar de um
+
+8
+00:00:35.280 --> 00:00:39.400
+Docker Compose para isso, né? Porque
+
+9
+00:00:39.400 --> 00:00:44.280
+eu vou precisar levantar mais QL, RAPTMQ, depois a gente precisa de outras
+
+10
+00:00:44.280 --> 00:00:48.120
+coisas. Então, é necessário o Docker Compose para poder orquestrar esses
+
+11
+00:00:48.120 --> 00:00:55.240
+containers e é o que a gente vai fazer nessa aula. Então, bora aqui para o VS Code.
+
+12
+00:00:55.240 --> 00:01:02.840
+Eu vou duplicar, acho que duplicar esse de Debian aqui já vai ser interessante.
+
+13
+00:01:04.640 --> 00:01:07.640
+Então,
+
+14
+00:01:12.440 --> 00:01:16.640
+vou colocar aqui um Docker Compose CI
+
+15
+00:01:17.640 --> 00:01:25.840
+e aqui nós vamos fazer, então, um build, não é mais de ponto, o contexto vai ser
+
+16
+00:01:25.840 --> 00:01:36.120
+ponto, mas o arquivo é um docker file.prod. Comand eu não preciso, que já está
+
+17
+00:01:36.120 --> 00:01:42.920
+definido lá o tail-s-dev-null, a porta 3000 continua, aqui volume eu não
+
+18
+00:01:42.920 --> 00:01:48.560
+tenho mais, porque a gente está focado mesmo ali na versão de produção. Posso
+
+19
+00:01:48.560 --> 00:01:55.960
+deixar essa cópia aqui do timezone-local-time, que é interessante para evitar
+
+20
+00:01:55.960 --> 00:02:03.720
+problemas. Esse extra-hosts, vou deixar, mas não era
+
+21
+00:02:03.720 --> 00:02:06.720
+necessário também.
+
+22
+00:02:07.520 --> 00:02:13.200
+A princípio é isso aqui. Sobre o banco de dados, a gente quer pegar aqui uma
+
+23
+00:02:13.200 --> 00:02:22.560
+versão com o temp-filesystem, muito importante, eu não vou usar volumes, isso
+
+24
+00:02:22.560 --> 00:02:28.520
+aqui vai acelerar os nossos testes, como já foi explicado aqui no curso. E para o
+
+25
+00:02:28.520 --> 00:02:37.600
+caso do ReptMQ, vai ser essa mesma coisa, porém, a gente vai utilizar o
+
+26
+00:02:37.600 --> 00:02:41.600
+temp-filesystem também, apontando para a barra var lib-reptmq, isso também
+
+27
+00:02:41.600 --> 00:02:47.200
+para poder dar mais uma acelerada ali no ReptMQ, é uma ferramenta leve, que vai
+
+28
+00:02:47.200 --> 00:02:53.560
+rodar ali totalmente em memória, toda a escrita que ele precisar fazer, vai acabar
+
+29
+00:02:53.560 --> 00:03:01.360
+sendo na memória, tá? Show de bola! Aí pessoal, para a gente poder, de fato,
+
+30
+00:03:01.360 --> 00:03:05.400
+testar isso aqui, vai precisar ser definido um volume, que eu vou colocar
+
+31
+00:03:05.400 --> 00:03:16.560
+aqui, que vai ser o .env, apontando para...
+
+32
+00:03:16.560 --> 00:03:21.720
+Aí que está o ponto aqui, acho que, vou colocar na pasta correta, não vai ter
+
+33
+00:03:21.720 --> 00:03:30.280
+problema, barra-node e barra-env, tá? Se a gente não tiver os envs lá dentro,
+
+34
+00:03:30.280 --> 00:03:32.640
+aqui, pelo menos, para poder colocar as variáveis de ambiente, vai dar muito
+
+35
+00:03:32.640 --> 00:03:39.760
+trabalho para poder brincar, né? Então, esse aqui é o ambiente mínimo
+
+36
+00:03:40.760 --> 00:03:47.760
+que a gente precisa. Então, vamos fazer o seguinte agora, docker-compose-f,
+
+37
+00:03:47.760 --> 00:03:55.760
+docker-compose.ci.yaml, up. Deixa eu até fazer a dal, sei lá se eu tenho alguma versão aqui,
+
+38
+00:03:55.760 --> 00:04:04.760
+e eu quero matar todos os containers, não tem nada, né? Então, vou fazer aqui um up,
+
+39
+00:04:04.760 --> 00:04:10.760
+deixa ele iniciar, ali, todos os containers,
+
+40
+00:04:12.760 --> 00:04:21.760
+irapt-mq, banco de dados, tudo iniciado em memória. Então, meu VS Code bugou aqui,
+
+41
+00:04:21.760 --> 00:04:28.760
+como é que eu abro um novo terminal? Voltou aqui, deixa eu...
+
+42
+00:04:28.760 --> 00:04:35.760
+Está totalmente bugado. Deixa eu tentar abrir um novo aqui, e aí eu excluo esse.
+
+43
+00:04:35.760 --> 00:04:43.760
+Então, a gente pode acessar aqui o app,
+
+44
+00:04:46.760 --> 00:04:53.760
+bash, na verdade, o problema disso aqui é porque ele está pegando os shell,
+
+45
+00:04:53.760 --> 00:04:59.760
+por causa que o container tem o mesmo nome, vamos fazer o seguinte aqui,
+
+46
+00:04:59.760 --> 00:05:03.760
+eu tenho que forçar o rebuild,
+
+47
+00:05:07.760 --> 00:05:13.760
+vai ter somente o bash lá, né? Então, vamos colocar aqui mesmo,
+
+48
+00:05:14.760 --> 00:05:17.760
+--build,
+
+49
+00:05:19.760 --> 00:05:23.760
+agora ele está recriando lá o app.
+
+50
+00:05:23.760 --> 00:05:40.760
+E ele está achando, por conta de alguma coisa, tem algum módulo aqui que é o chains
+
+51
+00:05:40.760 --> 00:05:48.760
+que está sendo usado nos builders, né?
+
+52
+00:05:54.760 --> 00:06:00.760
+Tem uma coisa que a gente vai ter que mudar aqui, pessoal, que vai ser o chains.
+
+53
+00:06:00.760 --> 00:06:07.760
+Eu coloquei ele como desenvolvimento,
+
+54
+00:06:11.760 --> 00:06:16.760
+na verdade, eu não posso fazer isso aqui, não. Vamos fazer o seguinte aqui, pera aí.
+
+55
+00:06:17.760 --> 00:06:22.760
+Vou fazer um app-build,
+
+56
+00:06:26.760 --> 00:06:31.760
+aí eu vou ter que entrar no container, lembre-se sempre de fazer as coisas dentro do container,
+
+57
+00:06:31.760 --> 00:06:35.760
+aí aqui eu vou fazer um uninstall
+
+58
+00:06:41.760 --> 00:06:43.760
+do chains,
+
+59
+00:06:46.760 --> 00:06:50.760
+que é justamente a questão do Terceira Builder,
+
+60
+00:06:51.760 --> 00:06:55.760
+a gente está importando aqui o chains,
+
+61
+00:07:00.760 --> 00:07:09.760
+ele está sendo usado aqui. A gente teria outras estratégias para poder não usar ele em produção,
+
+62
+00:07:09.760 --> 00:07:12.760
+mas aí a gente pode ver isso aqui depois,
+
+63
+00:07:13.760 --> 00:07:18.760
+questão que no momento a gente tem que instalar como dependência de desenvolvimento.
+
+64
+00:07:22.760 --> 00:07:27.760
+Beleza, então eu fiz essa mudança aqui, tem que fazer essa mudança lá dentro do container,
+
+65
+00:07:27.760 --> 00:07:30.760
+por questão de segurança, agora está ali.
+
+66
+00:07:31.760 --> 00:07:33.760
+Então, eu vou parar isso aqui,
+
+67
+00:07:35.760 --> 00:07:37.760
+tem que parar todos os containers,
+
+68
+00:07:39.760 --> 00:07:47.760
+eu vou rodar sempre com o "--build", para poder forçar a criação ali,
+
+69
+00:07:47.760 --> 00:07:50.760
+porque eu tenho um container com o mesmo nome.
+
+70
+00:07:53.760 --> 00:07:56.760
+Então, aqui vem o "-f",
+
+71
+00:07:59.760 --> 00:08:01.760
+agora ele vai fazer o processo de novo.
+
+72
+00:08:02.760 --> 00:08:08.760
+Terminou de subir todos os containers, mas o que me interessa aqui é exatamente os logs do app,
+
+73
+00:08:08.760 --> 00:08:10.760
+então vamos subindo aqui,
+
+74
+00:08:11.760 --> 00:08:14.760
+o app aqui tem 539 mil logs,
+
+75
+00:08:17.760 --> 00:08:18.760
+vamos ver
+
+76
+00:08:23.760 --> 00:08:25.760
+o que ele deu de zika aqui,
+
+77
+00:08:29.760 --> 00:08:31.760
+o que ele está tentando subir,
+
+78
+00:08:34.760 --> 00:08:36.760
+coloquei aqui o
+
+79
+00:08:39.760 --> 00:08:40.760
+container,
+
+80
+00:08:41.760 --> 00:08:43.760
+assim, está correto porque
+
+81
+00:08:47.760 --> 00:08:49.760
+na hora que ele for tentar subir
+
+82
+00:08:54.760 --> 00:08:57.760
+o container, ele está justamente rodando
+
+83
+00:09:00.760 --> 00:09:02.760
+o start project aqui, né?
+
+84
+00:09:03.760 --> 00:09:05.760
+A gente pode até colocar uma dependência
+
+85
+00:09:09.760 --> 00:09:12.760
+que depende do DB e do ReptMQ,
+
+86
+00:09:13.760 --> 00:09:18.760
+daria para poder trabalhar com o health check aqui para poder melhorar isso,
+
+87
+00:09:18.760 --> 00:09:20.760
+então aparentemente aqui já deu certo.
+
+88
+00:09:24.760 --> 00:09:25.760
+Olha só,
+
+89
+00:09:26.760 --> 00:09:30.760
+porque eu estou copiando o env que eu tenho aqui, então, ele já conseguiu
+
+90
+00:09:32.760 --> 00:09:35.760
+conectar ali no ReptMQ, subiu tudo bonitinho,
+
+91
+00:09:35.760 --> 00:09:37.760
+subiu tudo bonitinho, então,
+
+92
+00:09:38.760 --> 00:09:42.760
+estamos aí com a nossa versão de produção funcionando, vamos dar uma testada
+
+93
+00:09:43.760 --> 00:09:44.760
+aqui na API,
+
+94
+00:09:46.760 --> 00:09:47.760
+não estou interessado muito em
+
+95
+00:09:48.760 --> 00:09:49.760
+sucesso,
+
+96
+00:09:50.760 --> 00:09:53.760
+só quero ver se dá ok, até para ter sucesso aqui no
+
+97
+00:09:53.760 --> 00:09:54.760
+barra categories,
+
+98
+00:09:56.760 --> 00:09:57.760
+o problema
+
+99
+00:09:58.760 --> 00:09:59.760
+acaba sendo o token, né?
+
+100
+00:10:00.760 --> 00:10:02.760
+Mas apesar que eu acho que o token
+
+101
+00:10:06.760 --> 00:10:08.760
+vai pegar o env,
+
+102
+00:10:16.760 --> 00:10:18.760
+então, a princípio,
+
+103
+00:10:26.760 --> 00:10:30.760
+deveria funcionar, mas isso aqui é detalhe de variável de ambiente,
+
+104
+00:10:31.760 --> 00:10:35.760
+provavelmente está tendo discrepância aqui entre o meu
+
+105
+00:10:37.760 --> 00:10:40.760
+token gerado e a chave que está aqui,
+
+106
+00:10:41.760 --> 00:10:42.760
+pública, né?
+
+107
+00:10:42.760 --> 00:10:44.760
+Mas a minha aplicação já está funcionando,
+
+108
+00:10:45.760 --> 00:10:49.760
+na verdade, até lembrei o porquê, porque já passou o meu token que está
+
+109
+00:10:49.760 --> 00:10:51.760
+expirado, posso deixar rodando aqui,
+
+110
+00:10:53.760 --> 00:10:56.760
+mas o que eu posso fazer, como eu tenho o node aqui na minha máquina,
+
+111
+00:10:56.760 --> 00:10:59.760
+aqui sim eu posso usar o node da minha máquina, para não perder o
+
+112
+00:10:59.760 --> 00:11:00.760
+costume,
+
+113
+00:11:01.760 --> 00:11:02.760
+pegar esse novo token aqui,
+
+114
+00:11:04.760 --> 00:11:05.760
+e eu vou colocar
+
+115
+00:11:07.760 --> 00:11:08.760
+aqui nessa variável.
+
+116
+00:11:12.760 --> 00:11:14.760
+Então, vamos fazer aqui a...
+
+117
+00:11:17.760 --> 00:11:18.760
+isso já subiu?
+
+118
+00:11:26.760 --> 00:11:27.760
+Não.
+
+119
+00:11:43.760 --> 00:11:45.760
+Perdeu o erro para conectar no ReactMQ?
+
+120
+00:11:46.760 --> 00:11:48.760
+Vamos ver se os containers estão de pé.
+
+121
+00:11:52.760 --> 00:11:54.760
+Perdeu o status, está up,
+
+122
+00:11:54.760 --> 00:11:55.760
+está up.
+
+123
+00:11:56.760 --> 00:11:59.760
+Aí aqui, a gente pode fazer um...
+
+124
+00:12:01.760 --> 00:12:04.760
+isso aqui é uma estratégia muito comum, um restart
+
+125
+00:12:05.760 --> 00:12:06.760
+on
+
+126
+00:12:07.760 --> 00:12:08.760
+failure.
+
+127
+00:12:11.760 --> 00:12:12.760
+Quando...
+
+128
+00:12:13.760 --> 00:12:16.760
+como eu não coloquei um health check ainda, que é uma informação
+
+129
+00:12:17.760 --> 00:12:18.760
+que serve
+
+130
+00:12:20.760 --> 00:12:23.760
+para poder ver se o ReactMQ e o MySQL estão saudáveis, mas não sou
+
+131
+00:12:23.760 --> 00:12:27.760
+obrigado a colocar, ele vai reiniciar quando falhar.
+
+132
+00:12:31.760 --> 00:12:33.760
+E aí, o nest já...
+
+133
+00:12:34.760 --> 00:12:36.760
+o container vai ficar reiniciando eternamente.
+
+134
+00:12:37.760 --> 00:12:38.760
+Então, agora a minha aplicação está de pé.
+
+135
+00:12:39.760 --> 00:12:41.760
+Então, agora quando eu fizer aqui uma requisição para
+
+136
+00:12:44.760 --> 00:12:45.760
+categoria,
+
+137
+00:12:47.760 --> 00:12:48.760
+eu não criei o banco de dados.
+
+138
+00:12:49.760 --> 00:12:51.760
+Tem que rodar aqui um comando de...
+
+139
+00:12:52.760 --> 00:12:53.760
+eu poderia rodar o comando de migração.
+
+140
+00:12:54.760 --> 00:12:55.760
+Então, vamos fazer um docker
+
+141
+00:12:56.760 --> 00:12:57.760
+composes
+
+142
+00:12:58.760 --> 00:12:59.760
+f
+
+143
+00:12:59.760 --> 00:13:00.760
+exec
+
+144
+00:13:00.760 --> 00:13:01.760
+ap
+
+145
+00:13:01.760 --> 00:13:02.760
+bash
+
+146
+00:13:02.760 --> 00:13:04.760
+Eu poderia rodar aqui o npm
+
+147
+00:13:04.760 --> 00:13:05.760
+migrate
+
+148
+00:13:05.760 --> 00:13:06.760
+js, né?
+
+149
+00:13:06.760 --> 00:13:07.760
+Que está assim.
+
+150
+00:13:09.760 --> 00:13:10.760
+É um js mesmo.
+
+151
+00:13:11.760 --> 00:13:12.760
+Faço aqui o up.
+
+152
+00:13:13.760 --> 00:13:14.760
+Ele vai rodar
+
+153
+00:13:14.760 --> 00:13:15.760
+as migrações.
+
+154
+00:13:22.760 --> 00:13:23.760
+Pronto.
+
+155
+00:13:23.760 --> 00:13:24.760
+Então, agora
+
+156
+00:13:28.760 --> 00:13:29.760
+tá aí.
+
+157
+00:13:29.760 --> 00:13:31.760
+Eu posso criar uma categoria também.
+
+158
+00:13:34.760 --> 00:13:36.760
+Vamos só criar uma categoria
+
+159
+00:13:36.760 --> 00:13:37.760
+para download phantomware.
+
+160
+00:13:37.760 --> 00:13:38.760
+Para download phantomware.
+
+161
+00:13:42.760 --> 00:13:43.760
+Passando aqui o token, eu devo ser
+
+162
+00:13:43.760 --> 00:13:44.760
+possível de criar uma categoria.
+
+163
+00:13:44.760 --> 00:13:46.760
+Então, eu vou criar a categoria com essa versão
+
+164
+00:13:47.760 --> 00:13:48.760
+aqui de produção.
+
+165
+00:13:49.760 --> 00:13:51.760
+Tá aí. Minha aplicação totalmente funcionando.
+
+166
+00:13:51.760 --> 00:13:53.760
+E tem uma coisa que...
+
+167
+00:13:56.760 --> 00:13:59.760
+até eu percebi aqui que ele está rodando com os logs
+
+168
+00:14:01.760 --> 00:14:02.760
+bonitinhos, né?
+
+169
+00:14:03.760 --> 00:14:04.760
+Porque...
+
+170
+00:14:05.760 --> 00:14:08.760
+a gente não está com o node env production aqui.
+
+171
+00:14:08.760 --> 00:14:09.760
+Vamos fazer assim, ó.
+
+172
+00:14:09.760 --> 00:14:10.760
+print
+
+173
+00:14:11.760 --> 00:14:12.760
+env
+
+174
+00:14:14.760 --> 00:14:15.760
+print env
+
+175
+00:14:15.760 --> 00:14:16.760
+get
+
+176
+00:14:16.760 --> 00:14:17.760
+node
+
+177
+00:14:17.760 --> 00:14:18.760
+env
+
+178
+00:14:21.760 --> 00:14:22.760
+Aí não tem.
+
+179
+00:14:24.760 --> 00:14:25.760
+Então, a gente poderia colocar
+
+180
+00:14:28.760 --> 00:14:30.760
+na execução que está acontecendo
+
+181
+00:14:30.760 --> 00:14:32.760
+que a gente acabou colocando aqui
+
+182
+00:14:33.760 --> 00:14:34.760
+ou não.
+
+183
+00:14:34.760 --> 00:14:35.760
+Ah, a gente não colocou.
+
+184
+00:14:35.760 --> 00:14:37.760
+Então, tem uma coisa que está faltando aqui.
+
+185
+00:14:39.760 --> 00:14:40.760
+Estava estranhando.
+
+186
+00:14:42.760 --> 00:14:43.760
+Node env production.
+
+187
+00:14:44.760 --> 00:14:45.760
+Então, o que vai acontecer?
+
+188
+00:14:47.760 --> 00:14:49.760
+Agora, na hora que a gente rodar de novo
+
+189
+00:14:55.760 --> 00:14:56.760
+deixa ele recriar.
+
+190
+00:14:57.760 --> 00:14:58.760
+Ele vai rodar lá sem aqueles logs.
+
+191
+00:14:58.760 --> 00:14:59.760
+Coloridos.
+
+192
+00:15:01.760 --> 00:15:02.760
+Aí, tá vendo?
+
+193
+00:15:02.760 --> 00:15:03.760
+Sem os logs coloridos.
+
+194
+00:15:04.760 --> 00:15:05.760
+Versão aí de produção.
+
+195
+00:15:05.760 --> 00:15:06.760
+Maravilha, pessoal.
+
+196
+00:15:06.760 --> 00:15:07.760
+Então, fechamos essa parte.
+
+197
+00:15:07.760 --> 00:15:08.760
+Na próxima aula,
+
+198
+00:15:08.760 --> 00:15:11.760
+nós vamos começar o nosso CI.
+
+199
+00:15:11.760 --> 00:15:12.760
+É isso aí.
+
+200
+00:15:12.760 --> 00:15:13.760
+E até a próxima.
+

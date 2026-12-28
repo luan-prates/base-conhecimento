@@ -1,0 +1,1358 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:07.000
+Olá, seja muito bem-vindo a mais uma aula aqui do nosso curso, e para nós finalizarmos esse assunto sobre retries, nós iremos trabalhar na classe Kafka Consumer,
+
+2
+00:00:07.000 --> 00:00:13.000
+onde nós iremos adicionar tratativas de exceções, tratativas de erros para o consumo das mensagens,
+
+3
+00:00:13.000 --> 00:00:20.000
+iremos verificar o tipo do erro e iremos decidir se essa mensagem vai ser enviada para um tópico de DLQ ou para um tópico de retry,
+
+4
+00:00:20.000 --> 00:00:24.000
+de acordo com os parâmetros e as condições que nós já conversamos anteriormente, tá?
+
+5
+00:00:24.000 --> 00:00:32.000
+Então vamos lá, vamos abrir essa classe Kafka Consumer, nós iremos aqui então, em primeiro lugar, criar uma instância do nosso produtor,
+
+6
+00:00:32.000 --> 00:00:39.000
+porque agora nós precisamos reproduzir mensagens, não só consumir, então nós teremos aqui uma propriedade privada, read-only,
+
+7
+00:00:39.000 --> 00:00:48.000
+do tipo iProducer, onde nós precisamos informar o tipo daqui e o tipo do payload da mensagem, que no caso é string, string.
+
+8
+00:00:48.000 --> 00:00:54.000
+Nós iremos chamar de producer, beleza? E nós iremos criar essa instância de producer dentro do construtor,
+
+9
+00:00:54.000 --> 00:00:58.000
+porque nós não precisamos ficar criando um produtor para cada mensagem que der erro,
+
+10
+00:00:58.000 --> 00:01:07.000
+basta nós criarmos esse produtor no momento em que nós estamos instanciando e utilizá-lo sempre que nós precisarmos enviar mensagens para retry ou DLQ.
+
+11
+00:01:07.000 --> 00:01:13.000
+Então vamos lá, producer, vai ser igual ao new producer builder, então nós temos essa classe que nos auxilia com a criação do producer,
+
+12
+00:01:13.000 --> 00:01:19.000
+precisamos informar o tipo daqui, o tipo do payload, precisamos informar uma instância de producer config,
+
+13
+00:01:19.000 --> 00:01:26.000
+para isso nós teremos um método que vai nos retornar essa instância, então vamos chamar aqui esse método de getProducerConfig,
+
+14
+00:01:26.000 --> 00:01:33.000
+e nós vamos chamar aqui o build, beleza? Vamos aqui então implementar esse método getProducerConfig,
+
+15
+00:01:33.000 --> 00:01:40.000
+que vai nos retornar o producer config, beleza? Deixa eu pegar o nome dele aqui, e aqui nós teremos o seguinte,
+
+16
+00:01:40.000 --> 00:01:46.000
+nós teremos um new, onde nós vamos informar o BootstrapServers, que é igual a Configuration.BootstrapServers,
+
+17
+00:01:46.000 --> 00:01:53.000
+e nós temos uma série de outras propriedades aqui muito importantes, que é interessante que você entenda todas elas,
+
+18
+00:01:53.000 --> 00:02:01.000
+ou pelo menos a maioria delas, como por exemplo, propriedade que nos permite habilitar indepotência na produção de mensagens,
+
+19
+00:02:01.000 --> 00:02:07.000
+para garantir que nós não teremos mensagens duplicadas, nós temos aqui as opções de AXE, por exemplo,
+
+20
+00:02:07.000 --> 00:02:14.000
+que é a única opção que nós vamos setar, tá? Para as demais propriedades, eu recomendo que você dê uma olhada no curso do Wesley,
+
+21
+00:02:14.000 --> 00:02:21.000
+onde ele explica sobre todos esses detalhes de produtores, consumidores, e outros aspectos relacionados à Kafka,
+
+22
+00:02:21.000 --> 00:02:27.000
+então dê uma olhada lá, eu tenho certeza que você vai aprender bastante, e dê uma olhada também na documentação,
+
+23
+00:02:27.000 --> 00:02:33.000
+que de fato é ali onde você vai conseguir extrair todas as informações e todas as propriedades,
+
+24
+00:02:33.000 --> 00:02:39.000
+tudo aquilo que você consegue customizar no momento da criação do seu produtor, beleza?
+
+25
+00:02:39.000 --> 00:02:45.000
+Aqui no nosso caso, como nós estamos focando na parte prática, nós vamos setar simplesmente a propriedade AXE,
+
+26
+00:02:45.000 --> 00:02:50.000
+que para mim é uma das mais importantes quando nós estamos falando sobre produção de mensagens,
+
+27
+00:02:50.000 --> 00:02:57.000
+e esse AXE é um enum que possui três valores, ele possui o valor None, que significa o seguinte,
+
+28
+00:02:58.000 --> 00:03:03.000
+olha, o produtor entrega essa mensagem para o Kafka, e simplesmente envia a requisição, tá?
+
+29
+00:03:03.000 --> 00:03:09.000
+Eu não estou muito preocupado se a mensagem foi persistida ou não, você entregou, beleza, me retorna,
+
+30
+00:03:09.000 --> 00:03:13.000
+e eu vou considerar como sendo entregue com sucesso.
+
+31
+00:03:13.000 --> 00:03:19.000
+Nós temos uma outra opção, que é a opção Leader, nesse caso, o produtor ele só vai nos retornar,
+
+32
+00:03:19.000 --> 00:03:24.000
+dizendo que a mensagem foi entregue com sucesso, no momento em que a mensagem foi persistida,
+
+33
+00:03:24.000 --> 00:03:30.000
+lá na partição Leader, tá? Então, a mensagem foi enviada e foi persistida nessa partição.
+
+34
+00:03:30.000 --> 00:03:35.000
+Se ela não foi persistida, nós não temos o retorno do produtor, beleza?
+
+35
+00:03:35.000 --> 00:03:42.000
+E por fim, nós temos aqui a propriedade All, que garante que a mensagem foi persistida na partição Leader,
+
+36
+00:03:42.000 --> 00:03:44.000
+e também nas partições réplicas, tá?
+
+37
+00:03:44.000 --> 00:03:50.000
+Claro, esse All, ele é a opção que nos entrega uma performance um pouco mais degradada, né?
+
+38
+00:03:50.000 --> 00:03:54.000
+Uma performance não tão legal, porque nós temos uma operação síncrona,
+
+39
+00:03:54.000 --> 00:04:03.000
+nós precisamos ali que todas as partições conversem entre si, e garantam que essa mensagem esteja persistida em todas elas.
+
+40
+00:04:03.000 --> 00:04:06.000
+Porém, nós não temos aí a garantia de entrega da mensagem.
+
+41
+00:04:06.000 --> 00:04:11.000
+Para o nosso caso, nós vamos colocar All, porque nós não estamos tão preocupados assim com performance,
+
+42
+00:04:11.000 --> 00:04:16.000
+não vai fazer muita diferença para o nosso caso, mas quando nós estamos trabalhando, por exemplo,
+
+43
+00:04:16.000 --> 00:04:22.000
+com streaming de devices IoT, de dispositivos de IoT,
+
+44
+00:04:22.000 --> 00:04:28.000
+talvez essa opção aqui de All não seja muito legal, porque nós temos milhões de eventos sendo produzidos o tempo todo,
+
+45
+00:04:28.000 --> 00:04:33.000
+e às vezes a perda de uma mensagem não vai fazer tanta diferença, tá?
+
+46
+00:04:33.000 --> 00:04:36.000
+Então, cada caso, cada cenário é um cenário.
+
+47
+00:04:36.000 --> 00:04:41.000
+Para os casos em que você precisa de performance, mas precisa de uma mínima garantia de entrega,
+
+48
+00:04:41.000 --> 00:04:48.000
+eu recomendo que você utilize x.leader, que você garante que a mensagem, pelo menos, foi persistida lá na partição leader, beleza?
+
+49
+00:04:48.000 --> 00:04:53.000
+Mas, cada caso é um caso. No nosso caso, nós vamos deixar como All.
+
+50
+00:04:53.000 --> 00:04:56.000
+Perfeito, já temos aqui o nosso producer.
+
+51
+00:04:56.000 --> 00:04:59.000
+Porém, esse cara aqui, ele é um cara disposable.
+
+52
+00:04:59.000 --> 00:05:04.000
+É ideal que a gente faça o dispose do producer quando nós sabemos que nós não vamos utilizá-lo mais.
+
+53
+00:05:04.000 --> 00:05:09.000
+E para o nosso caso, quando nós temos um background service, nós podemos fazer o override de um método,
+
+54
+00:05:09.000 --> 00:05:14.000
+que é um método chamado no momento em que a nossa aplicação está sendo finalizada, tá?
+
+55
+00:05:14.000 --> 00:05:17.000
+E esse método é o método stopAsync.
+
+56
+00:05:17.000 --> 00:05:23.000
+Então, se nós termos aqui um override, nós podemos visualizar aqui o método stopAsync.
+
+57
+00:05:23.000 --> 00:05:28.000
+Nós vamos aqui fazer a sobrescrita desse método, né?
+
+58
+00:05:28.000 --> 00:05:31.000
+E nós teremos aqui o seguinte.
+
+59
+00:05:31.000 --> 00:05:37.000
+Antes de nós chamarmos o base.stopAsync, nós iremos chamar aqui o producer.dispose.
+
+60
+00:05:37.000 --> 00:05:40.000
+E beleza, nós já temos o dispose aqui no nosso producer.
+
+61
+00:05:40.000 --> 00:05:42.000
+Já temos a instância do nosso producer.
+
+62
+00:05:42.000 --> 00:05:45.000
+E agora, de fato, falta nós produzirmos as mensagens, né?
+
+63
+00:05:45.000 --> 00:05:50.000
+Nós iremos produzir no momento em que esse random message async tiver algum problema.
+
+64
+00:05:50.000 --> 00:05:52.000
+Vamos retornar alguma exceção.
+
+65
+00:05:52.000 --> 00:05:55.000
+Para isso, nós teremos um try aqui dentro, em todo esse método.
+
+66
+00:05:55.000 --> 00:05:57.000
+Então, vamos colocar aqui try.
+
+67
+00:05:57.000 --> 00:06:00.000
+Beleza, iremos fechar esse try aqui no final do método.
+
+68
+00:06:00.000 --> 00:06:02.000
+Iremos ter um catch.
+
+69
+00:06:02.000 --> 00:06:05.000
+Iremos aqui capturar todas as exceções.
+
+70
+00:06:05.000 --> 00:06:09.000
+Aí, no caso, você pode fazer um catch para cada tipo de exceção específica.
+
+71
+00:06:09.000 --> 00:06:13.000
+Mas aqui, para esse cenário, eu vou trazer uma alternativa, tá?
+
+72
+00:06:13.000 --> 00:06:15.000
+Nós teremos aqui um método.
+
+73
+00:06:15.000 --> 00:06:17.000
+Deixa eu criá-lo aqui.
+
+74
+00:06:17.000 --> 00:06:20.000
+Será um método privado, que vai nos retornar uma task.
+
+75
+00:06:20.000 --> 00:06:22.000
+É um método assíncrono.
+
+76
+00:06:22.000 --> 00:06:25.000
+E nós chamaremos esse cara aqui de onErrorAsync.
+
+77
+00:06:25.000 --> 00:06:29.000
+Nós receberemos aqui a exceção que foi gerada, exception.
+
+78
+00:06:29.000 --> 00:06:31.000
+Nós receberemos também a mensagem.
+
+79
+00:06:31.000 --> 00:06:33.000
+Então, teremos aqui message.
+
+80
+00:06:33.000 --> 00:06:35.000
+String, string.
+
+81
+00:06:35.000 --> 00:06:36.000
+Message.
+
+82
+00:06:36.000 --> 00:06:39.000
+E, por fim, nós teremos o nosso cancellation token.
+
+83
+00:06:39.000 --> 00:06:41.000
+Cancellation token.
+
+84
+00:06:41.000 --> 00:06:42.000
+Beleza.
+
+85
+00:06:42.000 --> 00:06:47.000
+Então, nós iremos chamar esse onErrorAsync,
+
+86
+00:06:47.000 --> 00:06:49.000
+passando a nossa exceção,
+
+87
+00:06:49.000 --> 00:06:53.000
+passando a mensagem e passando o cancellation token.
+
+88
+00:06:53.000 --> 00:06:57.000
+E aqui dentro nós faremos toda a tratativa de exceções, tá?
+
+89
+00:06:57.000 --> 00:07:00.000
+Bom, vamos tratar primeiro os casos em que nós precisamos enviar
+
+90
+00:07:00.000 --> 00:07:03.000
+a mensagem para um tópico de DLQ.
+
+91
+00:07:03.000 --> 00:07:06.000
+Nós temos o seguinte.
+
+92
+00:07:06.000 --> 00:07:09.000
+Nós temos uma exceção que, por exemplo,
+
+93
+00:07:09.000 --> 00:07:12.000
+teve um erro na desserialização da mensagem.
+
+94
+00:07:12.000 --> 00:07:15.000
+Nesse caso, não faz sentido enviarmos para um tópico de retry,
+
+95
+00:07:15.000 --> 00:07:18.000
+porque nós teremos esse erro de novo para cada um dos tópicos de retry.
+
+96
+00:07:18.000 --> 00:07:21.000
+Com certeza, nós temos exceções de negócio
+
+97
+00:07:21.000 --> 00:07:23.000
+que nós sabemos que não vão mudar.
+
+98
+00:07:23.000 --> 00:07:25.000
+Então, por exemplo, uma validação de um determinado campo
+
+99
+00:07:25.000 --> 00:07:28.000
+que não deveria ser nulo e veio nulo.
+
+100
+00:07:28.000 --> 00:07:31.000
+Nesse caso, não teve erro de desserialização,
+
+101
+00:07:31.000 --> 00:07:34.000
+porém teve uma falha na validação de negócio.
+
+102
+00:07:34.000 --> 00:07:37.000
+Também não faz sentido nós retentarmos.
+
+103
+00:07:37.000 --> 00:07:39.000
+E, bom, nós temos também um cenário em que nós estamos
+
+104
+00:07:39.000 --> 00:07:42.000
+no nosso último tópico de retry,
+
+105
+00:07:42.000 --> 00:07:44.000
+ou seja, não tem nenhum retry após ele.
+
+106
+00:07:44.000 --> 00:07:46.000
+Então, não faz sentido nós mandarmos para um tópico de retry,
+
+107
+00:07:46.000 --> 00:07:48.000
+porque não existe tópico de retry.
+
+108
+00:07:48.000 --> 00:07:54.000
+Nós vamos enviar diretamente para a DLQ, tá?
+
+109
+00:07:54.000 --> 00:07:56.000
+Então, vamos fazer o seguinte.
+
+110
+00:07:56.000 --> 00:07:58.000
+Deixa eu verificar aqui o que é que eu coloquei.
+
+111
+00:07:58.000 --> 00:08:01.000
+Nós vamos ter o primeiro cenário, que é o seguinte.
+
+112
+00:08:01.000 --> 00:08:10.000
+Se a nossa exceção é do tipo JSON exception,
+
+113
+00:08:10.000 --> 00:08:12.000
+que é a exceção retornada quando há um erro
+
+114
+00:08:12.000 --> 00:08:15.000
+na desserialização da mensagem,
+
+115
+00:08:15.000 --> 00:08:20.000
+e aqui nós podemos colocar not found, exception,
+
+116
+00:08:20.000 --> 00:08:23.000
+ou nós temos uma outra exceção de negócio,
+
+117
+00:08:23.000 --> 00:08:25.000
+se nós dermos uma olhada aqui em domain,
+
+118
+00:08:25.000 --> 00:08:27.000
+exceptions, nós temos not found exception,
+
+119
+00:08:27.000 --> 00:08:31.000
+e entity validation exception.
+
+120
+00:08:31.000 --> 00:08:33.000
+Poderíamos colocar assim sem problemas,
+
+121
+00:08:33.000 --> 00:08:35.000
+porém se nós adicionarmos outras exceções,
+
+122
+00:08:35.000 --> 00:08:39.000
+nós precisamos nos lembrar de sempre ficar adicionando
+
+123
+00:08:39.000 --> 00:08:41.000
+essas exceções aqui dentro,
+
+124
+00:08:41.000 --> 00:08:43.000
+e com certeza nós não vamos nos lembrar, tá?
+
+125
+00:08:43.000 --> 00:08:45.000
+Então, é uma boa prática.
+
+126
+00:08:45.000 --> 00:08:48.000
+Eu recomendo que a gente crie aqui uma exceção base.
+
+127
+00:08:48.000 --> 00:08:50.000
+Nós iremos então adicionar uma nova classe,
+
+128
+00:08:50.000 --> 00:08:55.000
+que será a classe BusinessRuleException.
+
+129
+00:08:55.000 --> 00:08:57.000
+Então, toda exceção de negócio,
+
+130
+00:08:57.000 --> 00:09:01.000
+ela precisa herdar ou estender
+
+131
+00:09:01.000 --> 00:09:03.000
+essa BusinessRuleException, tá?
+
+132
+00:09:03.000 --> 00:09:05.000
+Nós teremos aqui exception,
+
+133
+00:09:05.000 --> 00:09:07.000
+nós vamos criar um construtor,
+
+134
+00:09:07.000 --> 00:09:09.000
+generate code constructor,
+
+135
+00:09:09.000 --> 00:09:12.000
+nós vamos gerar esse construtor onde nós recebemos a mensagem.
+
+136
+00:09:12.000 --> 00:09:13.000
+Beleza.
+
+137
+00:09:13.000 --> 00:09:15.000
+Vamos criar essa classe como sendo abstrata, tá?
+
+138
+00:09:15.000 --> 00:09:17.000
+Pra nós não instanciarmos ela.
+
+139
+00:09:18.000 --> 00:09:19.000
+Perfeito.
+
+140
+00:09:19.000 --> 00:09:22.000
+Aqui nós podemos colocar esse construtor como sendo protected.
+
+141
+00:09:22.000 --> 00:09:25.000
+E agora, EntityValidationException não vai herdar exception,
+
+142
+00:09:25.000 --> 00:09:28.000
+vai herdar BusinessRuleException.
+
+143
+00:09:28.000 --> 00:09:31.000
+E a mesma coisa para o NotFound.
+
+144
+00:09:32.000 --> 00:09:33.000
+Perfeito.
+
+145
+00:09:33.000 --> 00:09:36.000
+Então, pra todas as exceções que nós formos criar,
+
+146
+00:09:36.000 --> 00:09:37.000
+que seja exceção de negócio,
+
+147
+00:09:37.000 --> 00:09:40.000
+nós estendemos de BusinessRuleException.
+
+148
+00:09:40.000 --> 00:09:42.000
+E agora no nosso onErrorAsync,
+
+149
+00:09:42.000 --> 00:09:46.000
+basta nós verificarmos se a exceção é do tipo
+
+150
+00:09:46.000 --> 00:09:47.000
+BusinessRuleException.
+
+151
+00:09:47.000 --> 00:09:51.000
+E aqui dentro nós vamos mandar a mensagem para a DLQ.
+
+152
+00:09:51.000 --> 00:09:53.000
+Porém, antes disso, vamos logar a mensagem, né?
+
+153
+00:09:53.000 --> 00:09:54.000
+Vamos logar o erro, melhor dizendo.
+
+154
+00:09:54.000 --> 00:09:56.000
+Então, vamos dar um logError.
+
+155
+00:09:56.000 --> 00:09:58.000
+Vamos passar aqui exception.
+
+156
+00:09:59.000 --> 00:10:00.000
+Perfeito.
+
+157
+00:10:00.000 --> 00:10:01.000
+Vamos passar o nosso template.
+
+158
+00:10:01.000 --> 00:10:04.000
+Deixa eu copiar o template aqui pra nós não perdermos tempo.
+
+159
+00:10:06.000 --> 00:10:08.000
+A mensagem de erro vai ser a seguinte.
+
+160
+00:10:09.000 --> 00:10:12.000
+Erro que não pode ser retentado, né?
+
+161
+00:10:12.000 --> 00:10:14.000
+Aconteceu um erro que não permite que a gente
+
+162
+00:10:14.000 --> 00:10:17.000
+faça a retentativa do processamento da mensagem.
+
+163
+00:10:17.000 --> 00:10:19.000
+Então, nós estamos enviando para a DLQ.
+
+164
+00:10:19.000 --> 00:10:22.000
+E nós vamos informar aqui qual que é o erro.
+
+165
+00:10:22.000 --> 00:10:24.000
+Exception.Message.
+
+166
+00:10:24.000 --> 00:10:27.000
+Dessa forma, nós temos o erro de forma mais acessível aqui.
+
+167
+00:10:27.000 --> 00:10:29.000
+E agora sim, vamos produzir a mensagem.
+
+168
+00:10:29.000 --> 00:10:32.000
+Producer.ProduceAsync.
+
+169
+00:10:32.000 --> 00:10:34.000
+O primeiro parâmetro é o tópico,
+
+170
+00:10:34.000 --> 00:10:37.000
+que no nosso caso é Configuration.DLQTopic.
+
+171
+00:10:37.000 --> 00:10:40.000
+Em seguida, nós precisamos informar a mensagem.
+
+172
+00:10:40.000 --> 00:10:42.000
+Então, basta nós passarmos diretamente a mensagem que nós recebermos.
+
+173
+00:10:43.000 --> 00:10:44.000
+Nós recebermos.
+
+174
+00:10:44.000 --> 00:10:46.000
+Nós poderíamos, por exemplo, adicionar algum header
+
+175
+00:10:46.000 --> 00:10:50.000
+para indicar que essa é uma mensagem que está sendo reprocessada.
+
+176
+00:10:50.000 --> 00:10:53.000
+Ou podemos simplesmente mandar a mensagem da forma como nós recebemos.
+
+177
+00:10:53.000 --> 00:10:54.000
+Message.
+
+178
+00:10:54.000 --> 00:10:57.000
+E por fim, nós vamos passar o nosso CancellationToken.
+
+179
+00:10:57.000 --> 00:10:58.000
+Beleza.
+
+180
+00:10:58.000 --> 00:11:00.000
+E agora basta nós retornarmos.
+
+181
+00:11:01.000 --> 00:11:06.000
+Agora, caso essa exceção não seja JSONException ou BusinessRuleException,
+
+182
+00:11:06.000 --> 00:11:09.000
+é uma exceção desconhecida, pode ser algum problema de infraestrutura,
+
+183
+00:11:09.000 --> 00:11:12.000
+algo que em breve pode ser solucionado.
+
+184
+00:11:12.000 --> 00:11:14.000
+Então, nós vamos retornar para o tópico de...
+
+185
+00:11:14.000 --> 00:11:17.000
+Nós vamos enviar, melhor dizendo, para o tópico de retry,
+
+186
+00:11:17.000 --> 00:11:20.000
+caso a gente tenha algum retry configurado.
+
+187
+00:11:20.000 --> 00:11:23.000
+Para que a gente saiba se a gente tem ou não um retry configurado,
+
+188
+00:11:23.000 --> 00:11:26.000
+vamos acessar aqui a nossa classe de configuração.
+
+189
+00:11:26.000 --> 00:11:28.000
+Esse Kafka...
+
+190
+00:11:28.000 --> 00:11:29.000
+Deixa eu verificar aqui.
+
+191
+00:11:29.000 --> 00:11:30.000
+KafkaConsumerConfiguration.
+
+192
+00:11:30.000 --> 00:11:31.000
+Isso.
+
+193
+00:11:31.000 --> 00:11:33.000
+Nós teremos um método aqui, que é o método...
+
+194
+00:11:34.000 --> 00:11:35.000
+que retorna um bool.
+
+195
+00:11:35.000 --> 00:11:37.000
+Na verdade, não será um método, né?
+
+196
+00:11:37.000 --> 00:11:38.000
+Pode ser uma propriedade.
+
+197
+00:11:39.000 --> 00:11:41.000
+HasRetry.
+
+198
+00:11:43.000 --> 00:11:45.000
+E esse cara aqui é bem simples.
+
+199
+00:11:45.000 --> 00:11:48.000
+Tem um retry se...
+
+200
+00:11:49.000 --> 00:11:51.000
+string...
+
+201
+00:11:52.000 --> 00:11:56.000
+isNotNullOrEmpty de que o retry topic.
+
+202
+00:11:56.000 --> 00:12:00.000
+Ou seja, se o retry topic for null ou for uma string vazia,
+
+203
+00:12:00.000 --> 00:12:02.000
+quer dizer que nós não temos um retry topic.
+
+204
+00:12:02.000 --> 00:12:04.000
+Nós não temos um tópico de retry configurado.
+
+205
+00:12:04.000 --> 00:12:05.000
+Beleza.
+
+206
+00:12:05.000 --> 00:12:07.000
+Então, nós temos aqui o nosso HasRetry.
+
+207
+00:12:07.000 --> 00:12:09.000
+Vamos voltar até o nosso KafkaConsumer.
+
+208
+00:12:09.000 --> 00:12:11.000
+E agora nós podemos fazer o seguinte.
+
+209
+00:12:11.000 --> 00:12:14.000
+Vamos obter o nome do nosso tópico.
+
+210
+00:12:14.000 --> 00:12:16.000
+eConfigurationHasRetry.
+
+211
+00:12:16.000 --> 00:12:18.000
+Ou seja, se nós tivermos um retry,
+
+212
+00:12:18.000 --> 00:12:22.000
+o nome do tópico vai ser Configuration.RetryTopic.
+
+213
+00:12:22.000 --> 00:12:26.000
+Caso contrário, nós vamos obter aqui a DLQ.
+
+214
+00:12:26.000 --> 00:12:27.000
+Beleza?
+
+215
+00:12:27.000 --> 00:12:29.000
+Vamos colocar aqui um ponto de exclamação
+
+216
+00:12:29.000 --> 00:12:33.000
+para dizer que nós com certeza temos essas duas propriedades.
+
+217
+00:12:33.000 --> 00:12:35.000
+Lembrando que nós estamos considerando
+
+218
+00:12:35.000 --> 00:12:39.000
+que todos os nossos consumidores terão pelo menos DLQ, tá?
+
+219
+00:12:39.000 --> 00:12:41.000
+Caso você esteja trabalhando em um cenário
+
+220
+00:12:41.000 --> 00:12:44.000
+que nem sempre teremos um tópico de DLQ,
+
+221
+00:12:44.000 --> 00:12:46.000
+aí você precisa verificar também
+
+222
+00:12:46.000 --> 00:12:48.000
+se você vai ter DLQ ou não, tá?
+
+223
+00:12:48.000 --> 00:12:50.000
+Mas no nosso caso, nós estamos considerando
+
+224
+00:12:50.000 --> 00:12:52.000
+que sempre haverá um tópico de DLQ.
+
+225
+00:12:52.000 --> 00:12:54.000
+Vamos logar aqui também o erro.
+
+226
+00:12:54.000 --> 00:12:56.000
+Então, vamos aqui ter um LogError
+
+227
+00:12:56.000 --> 00:12:59.000
+onde nós vamos passar a exceção novamente.
+
+228
+00:12:59.000 --> 00:13:02.000
+Porém, a nossa mensagem de dia será um pouquinho diferente.
+
+229
+00:13:02.000 --> 00:13:04.000
+Agora nós temos um erro que nos permite
+
+230
+00:13:04.000 --> 00:13:07.000
+tentar novamente o processamento da mensagem.
+
+231
+00:13:07.000 --> 00:13:09.000
+Nós vamos dizer que nós estamos enviando
+
+232
+00:13:09.000 --> 00:13:11.000
+para esse tópico específico
+
+233
+00:13:11.000 --> 00:13:13.000
+e o erro é o seguinte erro.
+
+234
+00:13:13.000 --> 00:13:15.000
+Deixa eu ajustar aqui a formatação.
+
+235
+00:13:15.000 --> 00:13:17.000
+Primeiro, nós vamos colocar o tópico.
+
+236
+00:13:17.000 --> 00:13:20.000
+Em seguida, nós vamos colocar a mensagem de erro.
+
+237
+00:13:20.000 --> 00:13:22.000
+Message.
+
+238
+00:13:22.000 --> 00:13:23.000
+Beleza.
+
+239
+00:13:23.000 --> 00:13:24.000
+Agora que nós já logamos o erro,
+
+240
+00:13:24.000 --> 00:13:26.000
+que nós já sabemos o que aconteceu,
+
+241
+00:13:26.000 --> 00:13:27.000
+vamos produzir a mensagem.
+
+242
+00:13:27.000 --> 00:13:28.000
+Producer.
+
+243
+00:13:28.000 --> 00:13:31.000
+E nós podemos aqui produzir de forma bem semelhante, tá?
+
+244
+00:13:31.000 --> 00:13:34.000
+A única coisa que vai alterar é o tópico.
+
+245
+00:13:34.000 --> 00:13:38.000
+Precisamos passar esse tópico.
+
+246
+00:13:38.000 --> 00:13:39.000
+Está perfeito.
+
+247
+00:13:39.000 --> 00:13:40.000
+Agora nós já temos aqui a garantia
+
+248
+00:13:40.000 --> 00:13:42.000
+de que as mensagens estão sendo produzidas
+
+249
+00:13:42.000 --> 00:13:47.000
+ou no tópico de retry ou no tópico de DLQ.
+
+250
+00:13:47.000 --> 00:13:48.000
+Além disso, tem uma coisa também
+
+251
+00:13:48.000 --> 00:13:50.000
+que nós não podemos nos esquecer que é o seguinte.
+
+252
+00:13:50.000 --> 00:13:52.000
+Para os tópicos de retry,
+
+253
+00:13:52.000 --> 00:13:55.000
+nós precisamos que, ao obter uma mensagem,
+
+254
+00:13:55.000 --> 00:13:57.000
+a gente aguarde alguns segundos
+
+255
+00:13:57.000 --> 00:13:59.000
+para que a gente dê tempo ao sistema
+
+256
+00:13:59.000 --> 00:14:01.000
+de se recuperar de alguma falha.
+
+257
+00:14:01.000 --> 00:14:03.000
+Algum componente externo também se recupera
+
+258
+00:14:03.000 --> 00:14:05.000
+de alguma falha nesse tempo.
+
+259
+00:14:05.000 --> 00:14:08.000
+E é por isso que nós vamos utilizar o backoff exponencial, tá?
+
+260
+00:14:08.000 --> 00:14:11.000
+Que eu já expliquei sobre isso em aulas anteriores.
+
+261
+00:14:11.000 --> 00:14:13.000
+Então, nós teremos o seguinte.
+
+262
+00:14:13.000 --> 00:14:16.000
+Nós vamos aqui novamente na classe de configuração
+
+263
+00:14:16.000 --> 00:14:18.000
+adicionar uma outra propriedade.
+
+264
+00:14:18.000 --> 00:14:19.000
+Existem outras formas de fazer, tá?
+
+265
+00:14:19.000 --> 00:14:21.000
+Então, essa daqui é a forma recomendada,
+
+266
+00:14:21.000 --> 00:14:23.000
+a forma que eu estou recomendando,
+
+267
+00:14:23.000 --> 00:14:25.000
+mas você pode implementar da sua maneira
+
+268
+00:14:25.000 --> 00:14:27.000
+sem nenhum problema.
+
+269
+00:14:27.000 --> 00:14:29.000
+Nós teremos aqui uma propriedade pública
+
+270
+00:14:29.000 --> 00:14:31.000
+do tipo int, que será
+
+271
+00:14:31.000 --> 00:14:36.000
+ConsumeDelaySeconds.
+
+272
+00:14:36.000 --> 00:14:38.000
+Ou seja, quanto tempo nós vamos esperar
+
+273
+00:14:38.000 --> 00:14:40.000
+em segundos para consumir essa mensagem.
+
+274
+00:14:40.000 --> 00:14:42.000
+GetSet,
+
+275
+00:14:42.000 --> 00:14:44.000
+acho que aqui nós podemos considerar como
+
+276
+00:14:44.000 --> 00:14:45.000
+privado, tá?
+
+277
+00:14:45.000 --> 00:14:47.000
+Por padrão, esse ConsumeDelaySeconds,
+
+278
+00:14:47.000 --> 00:14:49.000
+ele vai ser zero, tá?
+
+279
+00:14:49.000 --> 00:14:51.000
+O nosso consumidor principal não precisa esperar nada
+
+280
+00:14:51.000 --> 00:14:53.000
+para consumir uma mensagem.
+
+281
+00:14:53.000 --> 00:14:55.000
+Porém, para os retrys, nós temos aquela lógica
+
+282
+00:14:55.000 --> 00:14:57.000
+do backoff exponencial.
+
+283
+00:14:57.000 --> 00:14:59.000
+Então, quando nós estivermos criando uma
+
+284
+00:14:59.000 --> 00:15:01.000
+configuração de retry,
+
+285
+00:15:01.000 --> 00:15:03.000
+e nós fazemos isso através desse método
+
+286
+00:15:03.000 --> 00:15:05.000
+createRetryConfiguration,
+
+287
+00:15:05.000 --> 00:15:07.000
+nós vamos setar esse cara aqui para ser o seguinte.
+
+288
+00:15:07.000 --> 00:15:09.000
+Para ser aí
+
+289
+00:15:09.000 --> 00:15:11.000
+2 elevado ao nosso
+
+290
+00:15:11.000 --> 00:15:13.000
+retryIndex.
+
+291
+00:15:13.000 --> 00:15:15.000
+Opa, deixa eu ajustar.
+
+292
+00:15:15.000 --> 00:15:17.000
+retryIndex,
+
+293
+00:15:17.000 --> 00:15:19.000
+beleza?
+
+294
+00:15:19.000 --> 00:15:21.000
+E aqui nós precisamos simplesmente dar um
+
+295
+00:15:21.000 --> 00:15:23.000
+cast para int.
+
+296
+00:15:23.000 --> 00:15:25.000
+math.pol
+
+297
+00:15:25.000 --> 00:15:27.000
+Quando nós estamos trabalhando com potência,
+
+298
+00:15:27.000 --> 00:15:29.000
+nós utilizamos esse método aqui.
+
+299
+00:15:29.000 --> 00:15:31.000
+Então, no nosso primeiro retry, nós
+
+300
+00:15:31.000 --> 00:15:33.000
+teremos 2 elevado a 1, que é igual a 2.
+
+301
+00:15:33.000 --> 00:15:35.000
+No segundo, 2 elevado a 2, que é igual a 4.
+
+302
+00:15:35.000 --> 00:15:37.000
+No terceiro, 2 elevado a 3,
+
+303
+00:15:37.000 --> 00:15:39.000
+que é igual a 8. Depois nós teremos
+
+304
+00:15:39.000 --> 00:15:41.000
+16 e assim por diante, tá?
+
+305
+00:15:41.000 --> 00:15:43.000
+Então, agora nós já temos aqui o nosso
+
+306
+00:15:43.000 --> 00:15:45.000
+ConsumeDelaySeconds.
+
+307
+00:15:45.000 --> 00:15:47.000
+Nós vamos voltar até o nosso Kafka Consumer
+
+308
+00:15:47.000 --> 00:15:49.000
+e nós teremos a seguinte lógica.
+
+309
+00:15:49.000 --> 00:15:51.000
+Depois de nós obtermos a mensagem,
+
+310
+00:15:51.000 --> 00:15:53.000
+é importante que esse delay seja feito
+
+311
+00:15:53.000 --> 00:15:55.000
+depois de nós já recebermos a mensagem.
+
+312
+00:15:55.000 --> 00:15:57.000
+Nós vamos verificar se
+
+313
+00:15:57.000 --> 00:15:59.000
+Configuration.
+
+314
+00:15:59.000 --> 00:16:01.000
+Delay
+
+315
+00:16:01.000 --> 00:16:03.000
+ConsumeDelaySeconds é maior que 0.
+
+316
+00:16:03.000 --> 00:16:05.000
+Se for igual a 0 ou menor, o que não faz
+
+317
+00:16:05.000 --> 00:16:07.000
+sentido, nós não esperamos nada.
+
+318
+00:16:07.000 --> 00:16:09.000
+E nós vamos colocar aqui um Await
+
+319
+00:16:09.000 --> 00:16:11.000
+Task.
+
+320
+00:16:11.000 --> 00:16:13.000
+Delay. Vamos colocar aqui
+
+321
+00:16:13.000 --> 00:16:15.000
+Configuration.
+
+322
+00:16:15.000 --> 00:16:17.000
+ConsumeDelaySeconds. Porém, esse método
+
+323
+00:16:17.000 --> 00:16:19.000
+ele espera o inteiro, que seria
+
+324
+00:16:19.000 --> 00:16:21.000
+a quantidade de milissegundos.
+
+325
+00:16:21.000 --> 00:16:23.000
+Então, nós precisamos multiplicar aqui
+
+326
+00:16:23.000 --> 00:16:25.000
+por mil.
+
+327
+00:16:25.000 --> 00:16:27.000
+Certo? Dessa forma, nós já temos
+
+328
+00:16:27.000 --> 00:16:29.000
+o nosso delay configurado. Claro, nós
+
+329
+00:16:29.000 --> 00:16:31.000
+precisamos também passar o nosso Cancellation
+
+330
+00:16:31.000 --> 00:16:33.000
+Token. Deixa eu verificar
+
+331
+00:16:33.000 --> 00:16:35.000
+aqui que, no nosso caso, está como StopToken.
+
+332
+00:16:35.000 --> 00:16:37.000
+Beleza.
+
+333
+00:16:37.000 --> 00:16:39.000
+E eu acho que dessa forma, nós finalizamos
+
+334
+00:16:39.000 --> 00:16:41.000
+toda essa parte de Retries.
+
+335
+00:16:41.000 --> 00:16:43.000
+Porém, nós precisamos testar para verificar
+
+336
+00:16:43.000 --> 00:16:45.000
+se isso tudo está funcionando
+
+337
+00:16:45.000 --> 00:16:47.000
+e nós iremos fazer isso na nossa próxima aula.
+
+338
+00:16:47.000 --> 00:16:49.000
+Espero que você esteja gostando.
+
+339
+00:16:49.000 --> 00:16:51.000
+Nós nos vemos lá.
+

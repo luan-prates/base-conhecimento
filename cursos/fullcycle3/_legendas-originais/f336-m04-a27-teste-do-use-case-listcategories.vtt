@@ -1,0 +1,2398 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.000
+Opa! Fala pessoal, tudo bom? Seja muito bem-vindo e muito bem-vinda a mais uma aula.
+
+2
+00:00:05.000 --> 00:00:09.000
+E bom, na última aula a gente fechou o nosso Update Category, agora a gente chega no último
+
+3
+00:00:09.000 --> 00:00:13.000
+Use Case aí, relacionado à categoria, que vai ser a Vistagem de Categoria.
+
+4
+00:00:13.000 --> 00:00:19.000
+E bom, na nossa situação hipotética aqui, no nosso projeto hipotético, a gente conversou
+
+5
+00:00:19.000 --> 00:00:24.000
+com o P.O., conversou com os Stakeholders, e entramos num consenso, lembrando que
+
+6
+00:00:24.000 --> 00:00:28.000
+P.O., Stakeholders, etc., eles não vão trazer a feature pra gente fazer e vai ser daquele
+
+7
+00:00:28.000 --> 00:00:33.000
+ponto. Sempre é uma conversa entre o Dev e os especialistas do domínio pra chegar
+
+8
+00:00:33.000 --> 00:00:39.000
+num consenso de como encaixar melhor as coisas. Então, bom, a gente conversou ali com o P.O.,
+
+9
+00:00:39.000 --> 00:00:44.000
+com o Stakeholder, com quem nos trouxe a demanda e quem nos trouxe a demanda desse projeto,
+
+10
+00:00:44.000 --> 00:00:48.000
+e a gente chegou no ponto de que a Vistagem, pro operador que vai utilizar o sistema ali,
+
+11
+00:00:48.000 --> 00:00:56.000
+a Vistagem seria legal com o seguinte escopo. O operador vai conseguir filtrar, filtrar
+
+12
+00:00:56.000 --> 00:01:00.000
+no sentido de buscar, vai ter um campinho ali de busca, o operador vai conseguir buscar
+
+13
+00:01:00.000 --> 00:01:05.000
+pelo nome da categoria, o operador também vai conseguir paginar a tela, onde o operador
+
+14
+00:01:05.000 --> 00:01:10.000
+vai ver as Vistagens ali, vai ser algo paginado, ou algum sistema que precise utilizar, vai
+
+15
+00:01:10.000 --> 00:01:15.000
+buscar aquilo paginado, ok, paginado, então também é outro requisito aí, e além disso
+
+16
+00:01:15.000 --> 00:01:21.000
+também eu vou poder ordenar, ordenar por nome, mudar a ordem crescente, decrescente,
+
+17
+00:01:21.000 --> 00:01:27.000
+talvez ordenar também pela data de criação, enfim. Então a gente tem aí esses itens
+
+18
+00:01:27.000 --> 00:01:33.000
+do escopo, beleza? Bom, dito isso aí, só pra gente ficar à par na mesma página, vamos
+
+19
+00:01:33.000 --> 00:01:39.000
+começar, né, e conforme a gente vem seguindo aí, na TDD, vamos começar pelo nosso teste.
+
+20
+00:01:39.000 --> 00:01:42.000
+Então a gente vai adicionar uma pastinha aqui, que vai ser a nossa, opa, quase não,
+
+21
+00:01:42.000 --> 00:01:48.000
+pastinha, adicionar uma pastinha aqui, que vai ser o nosso ListCategories, que é o nome
+
+22
+00:01:48.000 --> 00:01:52.000
+do nosso User Case, ListCategories. ListCategories a gente já sabe que a gente vai precisar
+
+23
+00:01:52.000 --> 00:01:56.000
+de uma fixture pra ele, né, vamos criar o esqueleto da nossa fixture aqui, rapidinho,
+
+24
+00:01:56.000 --> 00:02:11.000
+ok, vai ser a nossa ListCategoriesTestFixture, ok, beleza, tirar as carinhas não utilizadas
+
+25
+00:02:11.000 --> 00:02:17.000
+aqui, mudar essa carinha para public, e bom, como sempre a gente sabe que a gente vai ter
+
+26
+00:02:17.000 --> 00:02:31.000
+a nossa collection, né, então vamos colocar aqui já a nossa public class ListCategoriesTestFixtureCollection.
+
+27
+00:02:31.000 --> 00:02:39.000
+E essa carinha vai herdar da nossa IFixtureCollection, e vai receber como parâmetro aqui do generic
+
+28
+00:02:39.000 --> 00:02:48.000
+o tipo da nossa fixture. Vamos só puxar essa carinha lá do XUnit, opa, na verdade eu sempre
+
+29
+00:02:48.000 --> 00:02:55.000
+inverto, é ICollectionFixture, ok, trazer o XUnit, marcar aqui que isso aqui é uma definição
+
+30
+00:02:55.000 --> 00:03:04.000
+de collection, e aí a gente utiliza o nameof da nossa fixture, beleza, opa, já é o nameof
+
+31
+00:03:04.000 --> 00:03:10.000
+da nossa fixture, e a nossa fixture, como vocês devem lembrar bem, a gente usa a BaseFixure,
+
+32
+00:03:10.000 --> 00:03:15.000
+né, que ela já vem o faker ali, BaseFixure. Talvez algo aí que vocês tenham sentido,
+
+33
+00:03:15.000 --> 00:03:19.000
+e eu ao desenvolver os testes também estou sentindo, que a gente repetiu, teve bastante
+
+34
+00:03:19.000 --> 00:03:24.000
+coisinhas ali que a gente repetiu entre as fixtures, né, e aí claro, sempre tomando
+
+35
+00:03:24.000 --> 00:03:30.000
+cuidado para ver o que é de fato redundante e duplicação de código, e o que é duplicação
+
+36
+00:03:30.000 --> 00:03:34.000
+acidental, né, o Robert Martin traz no livro dele, duplicação acidental como sendo aquilo
+
+37
+00:03:34.000 --> 00:03:39.000
+que até parece, os códigos são similares, porém eles mudam em ritmos diferentes, eles
+
+38
+00:03:39.000 --> 00:03:43.000
+mudam por objetivos diferentes, então pode ser que, por mais que eles pareçam, não
+
+39
+00:03:43.000 --> 00:03:48.000
+é legal você tentar unificar aquilo ali, porque vão mudar por motivos diferentes
+
+40
+00:03:48.000 --> 00:03:55.000
+e aí vai começar a ter uma baguncinha entre dois motivos de mudança diferente no mesmo
+
+41
+00:03:55.000 --> 00:03:59.000
+código, sempre que um monte de if, um monte de complexidade a mais, que seria muito maior
+
+42
+00:03:59.000 --> 00:04:04.000
+se fossem duas classes separadas. Enfim, eu digo isso apenas porque a gente acabou duplicando
+
+43
+00:04:04.000 --> 00:04:12.000
+algumas coisas ali, né, criar as nossas categorias de exemplo às vezes, criar o repositório,
+
+44
+00:04:12.000 --> 00:04:16.000
+a gente acabou criando isso em várias fixtures, e se a gente for ver de maneira geral, todas
+
+45
+00:04:16.000 --> 00:04:22.000
+as fixtures, todas as fixtures na verdade, né, que estão aí no contexto aqui dos use
+
+46
+00:04:22.000 --> 00:04:28.000
+cases relacionados à categoria, elas têm uma intersecção legal ali de métodos e
+
+47
+00:04:28.000 --> 00:04:33.000
+de exemplos e de coisinhas que a gente precisa pegar dos mocs e etc. Então vai ser legal
+
+48
+00:04:33.000 --> 00:04:37.000
+nas próximas aulas a gente vai fazer isso, a gente refatorar, depois que a gente terminar
+
+49
+00:04:37.000 --> 00:04:41.000
+os testes desse último use case, a gente refatorar as fixtures de maneira que a gente
+
+50
+00:04:41.000 --> 00:04:46.000
+consiga unificar aquilo que realmente pode ser unificado em uma clássica comum, a gente
+
+51
+00:04:46.000 --> 00:04:52.000
+cria um common aqui e as demais fixtures relacionadas aos testes que são relacionados
+
+52
+00:04:53.000 --> 00:04:58.000
+a use cases de categorias, a gente utiliza essa fixture comum, porém, claro, o que é
+
+53
+00:04:58.000 --> 00:05:02.000
+específico de cada teste vai continuar específico. Depois a gente passa revisando e vai ser um
+
+54
+00:05:02.000 --> 00:05:06.000
+exercício legal. Eu costumo fazer assim, enquanto estou escrevendo meus testes, eu
+
+55
+00:05:06.000 --> 00:05:12.000
+não fico já pensando muito no teste e na duplicação entre código de fixture, eu
+
+56
+00:05:12.000 --> 00:05:17.000
+escrevo, na hora que eu termino ali alguns use cases relacionados, aí eu paro para pensar
+
+57
+00:05:17.000 --> 00:05:23.000
+realmente e extrair o que eu consigo juntar em uma clássica comum, até porque enquanto
+
+58
+00:05:23.000 --> 00:05:28.000
+eu estou escrevendo os testes eu estou pensando muito mais na modelagem do meu, de certa
+
+59
+00:05:28.000 --> 00:05:33.000
+forma, do código de implementação de fato, da implementação dos use cases de fato,
+
+60
+00:05:33.000 --> 00:05:38.000
+mais do que na modelagem dos meus testes. Porém, também algo que o Robert Martin traz
+
+61
+00:05:38.000 --> 00:05:43.000
+no livro dele, no Clean Code, e no Clean Architecture ele fala também um pouco, é que os seus
+
+62
+00:05:43.000 --> 00:05:48.000
+testes têm que ser escritos com o mesmo cuidado, talvez, que você escreve o teu
+
+63
+00:05:48.000 --> 00:05:52.000
+código de produção, o teu código de implementação de fato. Por quê? Porque o teu teste vai
+
+64
+00:05:52.000 --> 00:05:56.000
+ter manutenção também e o objetivo do Clean Code é facilitar a manutenção. Então,
+
+65
+00:05:56.000 --> 00:06:01.000
+às vezes não adianta muito você deixar o teu código de implementação perfeito
+
+66
+00:06:01.000 --> 00:06:06.000
+para a manutenção e o teu código de teste bem mais ou menos ali. Então a gente tem
+
+67
+00:06:06.000 --> 00:06:09.000
+que também pôr muita atenção no código de teste, até porque se você segue o TDD
+
+68
+00:06:09.000 --> 00:06:13.000
+ou se você segue uma cobertura de teste alta, sempre que você mudar um código de
+
+69
+00:06:13.000 --> 00:06:17.000
+implementação você vai ter que voltar e alterar o teste. E aí, se ele tiver sido
+
+70
+00:06:17.000 --> 00:06:21.000
+feito de um jeito ruim para a manutenção, começa a dar problemas. Ok? Bom, dito isso
+
+71
+00:06:21.000 --> 00:06:25.000
+só para a gente, porque a gente vai repetir alguns métodos aqui também e algo já está
+
+72
+00:06:25.000 --> 00:06:29.000
+me incomodando um pouco, mas a gente já está terminando então os use cases aí, aí a gente
+
+73
+00:06:29.000 --> 00:06:32.000
+volta e refator essa parte. Beleza? Bom, vamos lá então.
+
+74
+00:06:33.000 --> 00:06:38.000
+Bom, uma vez criado a nossa fixture, o esqueleto da nossa fixture, vamos criar o esqueleto
+
+75
+00:06:38.000 --> 00:06:44.000
+do nosso teste também, que vai ser o nosso ListCategoriesTest. Eu vou só tirar aqui a
+
+76
+00:06:44.000 --> 00:06:56.000
+parte do fixture. Ok. Belezinha. Aqui vai ser public. Public. E bom, aqui a gente já
+
+77
+00:06:56.000 --> 00:07:02.000
+coloca a collection, é para avisar que ele vai pegar aquela fixture. Collection. Aqui
+
+78
+00:07:02.000 --> 00:07:13.000
+vai ser nameOf da nossa fixture. Beleza. Aqui a gente já coloca ela também, que vai
+
+79
+00:07:13.000 --> 00:07:21.000
+ser private, readOnly, ListCategoriesTestFixure. Poxa, legal, ele já soube certinho o que eu
+
+80
+00:07:21.000 --> 00:07:29.000
+ia fazer aqui. A inteligência está cada vez mais legal. Ok. Já vou também criar aqui
+
+81
+00:07:29.000 --> 00:07:36.000
+o nosso construtor, que vai injetar a fixture que veio de fora para estar dentro do nosso
+
+82
+00:07:36.000 --> 00:07:41.000
+teste. Beleza. Vamos criar aqui um Text. Great. O nosso primeiro teste vai ser a busca dando
+
+83
+00:07:41.000 --> 00:07:48.000
+certo, a busca que ele realmente vai lá e traz as categorias. Então, a gente vai fazer
+
+84
+00:07:48.000 --> 00:07:51.000
+isso. Vou colocar aqui o displayName. Ainda não tem um displayName, vou deixar em branco.
+
+85
+00:07:51.000 --> 00:07:58.000
+O Trace. A gente continua na nossa application, na camada de application, e também continuamos
+
+86
+00:07:58.000 --> 00:08:08.000
+nos useCases. Então, eu vou pegar só o nome do useCase aqui. ListCategories. UseCase. Beleza.
+
+87
+00:08:08.000 --> 00:08:15.000
+O Public. Como é que a gente sabe que vai ser um MapBlazing? Test. E esse aqui vai ser
+
+88
+00:08:15.000 --> 00:08:22.000
+ListCategories. List. Categories. Na verdade, a gente já está no teste de ListCategories,
+
+89
+00:08:22.000 --> 00:08:31.000
+só o List já será expressivo o suficiente baseado no contexto. Ok. Ok. Test. Bom, em
+
+90
+00:08:31.000 --> 00:08:36.000
+tese, o esqueleto do nosso teste está ok. Vamos só, então, aqui, colocar o NameOf.
+
+91
+00:08:36.000 --> 00:08:41.000
+NameOf List. Ele está reclamando, porque eu coloquei que retornou um teste que a gente
+
+92
+00:08:41.000 --> 00:08:47.000
+ainda não retornou, mas isso é o menor problema. A gente já, já coloca um método coincidência
+
+93
+00:08:47.000 --> 00:08:52.000
+e aí vai resolver esse problema. Então, pensando aqui na listagem, quem já fazia a listagem?
+
+94
+00:08:52.000 --> 00:08:57.000
+A gente vai receber ali um input de listagem. Esse input vai acabar tendo que carregar esses
+
+95
+00:08:57.000 --> 00:09:01.000
+dados que a gente falou que vamos ter, né, de paginação, vamos ter também de search,
+
+96
+00:09:01.000 --> 00:09:06.000
+né, de busca, vamos ter também de ordenação. Então, esse input vai carregar esses dados.
+
+97
+00:09:06.000 --> 00:09:12.000
+Aí vai chegar no repositório. O repositório, um legal aí pra gente fazer um método repositório
+
+98
+00:09:12.000 --> 00:09:16.000
+é o search, né, porque eu penso é o seguinte. Lá no repositório, a gente encara isso como
+
+99
+00:09:16.000 --> 00:09:21.000
+uma busca, um search. E aí, independente muito de onde é usado, a gente pensa nisso como
+
+100
+00:09:21.000 --> 00:09:26.000
+um search. Vai ser uma busca que vai passar os mesmos dados que a gente falou até aqui.
+
+101
+00:09:26.000 --> 00:09:32.000
+Porém, aqui, pensando no use case, a gente encara isso como uma listagem, né. Então, eu penso que
+
+102
+00:09:32.000 --> 00:09:36.000
+lá no repositório, a gente encara mais como um search porque pode ser utilizado em alguns lugares
+
+103
+00:09:36.000 --> 00:09:41.000
+que não sejam de listagem. Não sei, algum lugar específico que precisa trazer só o item
+
+104
+00:09:41.000 --> 00:09:50.000
+com uma certa ordem ou com uma certa busca, enfim, né. Só pra gente desacoplar aí e entender que
+
+105
+00:09:50.000 --> 00:09:55.000
+o use case de listagem está focado em, de fato, fazer a listagem, né, enquanto que o nosso
+
+106
+00:09:55.000 --> 00:10:01.000
+repositório está focado em prover uma busca para os use cases que precisarem, né, enfim,
+
+107
+00:10:01.000 --> 00:10:06.000
+de as partes do sistema que precisar naquela busca. Beleza? Bom, dito isso, é mais porque, então,
+
+108
+00:10:06.000 --> 00:10:12.000
+só pra gente ficar com essa visão que o input que a gente vai utilizar no repositório e o input que
+
+109
+00:10:12.000 --> 00:10:17.000
+a gente vai utilizar aqui no nosso use case, eles serão, nesse momento, né, como a gente está
+
+110
+00:10:17.000 --> 00:10:22.000
+criando agora, serão bem parecidos. Porém, eles têm objetivos de mudança diferentes, né.
+
+111
+00:10:22.000 --> 00:10:28.000
+O use case, ele tem os seus, as suas mudanças referentes aos casos de uso, então o input dele
+
+112
+00:10:28.000 --> 00:10:35.000
+vai mudar de acordo com o caso de uso de listagem, né. Enquanto que o nosso search lá do repositório,
+
+113
+00:10:35.000 --> 00:10:41.000
+ele vai mudar de acordo com as necessidades de prover buscas diferentes para todo o sistema,
+
+114
+00:10:41.000 --> 00:10:45.000
+não apenas para os casos de uso aí, para esse caso de uso específico, né.
+
+115
+00:10:45.000 --> 00:10:49.000
+Então, perfeito dito isso só porque a gente vai realmente, vai ser um dos casos que a gente citou ali
+
+116
+00:10:49.000 --> 00:10:55.000
+que talvez pareça uma duplicação, mas é uma duplicação acidental, no sentido de que o,
+
+117
+00:10:55.000 --> 00:11:01.000
+tanto a frequência de mudança quanto os motivos de mudança serão diferentes para ambos. Beleza?
+
+118
+00:11:01.000 --> 00:11:04.000
+Então vamos lá. Primeiramente, como a gente já falou bastante aí, a gente vai utilizar o repositório, né.
+
+119
+00:11:04.000 --> 00:11:11.000
+RepositoryMock, vai ser o mock do nosso repositório, e aí vai vir da fixture, né.
+
+120
+00:11:11.000 --> 00:11:24.000
+fixture.getRepositoryMock. Ok, a gente vai utilizar então o nosso repositório, e também já pensando, né,
+
+121
+00:11:24.000 --> 00:11:33.000
+a gente vai precisar mockar o retorno de uma listagem, né, de categorias mesmo.
+
+122
+00:11:33.000 --> 00:11:39.000
+Então, porque o repositório vai retornar uma listagem de categorias. Na verdade ele vai retornar um output ali
+
+123
+00:11:39.000 --> 00:11:44.000
+com a listagem, mas a gente já pensa que a gente vai precisar de uma listagem também.
+
+124
+00:11:44.000 --> 00:11:50.000
+Então, a gente vai lá criar a nossa fixture, esse getRepositoryMock. Vamos lá na nossa fixture.
+
+125
+00:11:52.000 --> 00:11:57.000
+A gente já tem um getRepositoryMock em algum lugar, acredito que no getCategory, né.
+
+126
+00:12:00.000 --> 00:12:07.000
+Na verdade no updateCategory a gente criou uma, na verdade não uma listagem, né, criou uma referência.
+
+127
+00:12:07.000 --> 00:12:12.000
+Então, vamos lá, aqui, updateCategoryFixer, a gente tem aqui o getValue de CategoryName,
+
+128
+00:12:12.000 --> 00:12:18.000
+na verdade a gente vai precisar do nosso getRepositoryMock, a gente vai precisar também criar uma
+
+129
+00:12:18.000 --> 00:12:24.000
+exemploCategory, perfeito, até aqui, isso aqui a gente vai precisar. Então, ok, vai ser bem parecido,
+
+130
+00:12:24.000 --> 00:12:28.000
+e aí entra aquele ponto, né, a gente tá vendo aí que a gente tá fazendo muito Ctrl-C, Ctrl-V,
+
+131
+00:12:28.000 --> 00:12:35.000
+então pode ser que a gente consiga ter uma classe base aí pra esses caras que a gente tá compartilhando
+
+132
+00:12:35.000 --> 00:12:39.000
+muito código, e aí a gente vai fazer esse refactoring em breve.
+
+133
+00:12:41.000 --> 00:12:46.000
+Ok, então aqui a gente já tem o nosso mock, né, que a gente utilizou aqui, perfeito, ele já deu o start,
+
+134
+00:12:46.000 --> 00:12:51.000
+e aqui a gente também tem os métodos pra estar criando uma categoria.
+
+135
+00:12:56.000 --> 00:13:00.000
+E conforme eu falei, em certo momento a gente vai precisar de uma lista de categoria, né,
+
+136
+00:13:00.000 --> 00:13:15.000
+public listCategory, então vamos só pegar aqui o generics, né, collection.generics, e nosso categório.
+
+137
+00:13:16.000 --> 00:13:26.000
+Ok, e aqui vai ser getExampleCategoriesList.
+
+138
+00:13:29.000 --> 00:13:35.000
+Ok, vai retornar uma lista de categoria de exemplo, né, a inteligência até ajudou um pouco aqui,
+
+139
+00:13:35.000 --> 00:13:38.000
+mas a gente vai precisar de também list, list igual.
+
+140
+00:13:38.000 --> 00:13:43.000
+Esse carinha aqui a gente pode passar um valor pra ser o tamanho, né,
+
+141
+00:13:43.000 --> 00:13:50.000
+list.length igual, por padrão ele retorna 10, uma lista de 10 categorias.
+
+142
+00:13:50.000 --> 00:14:00.000
+Então a gente faz um for aqui, o width, né, o width vai de 0 até 10, então length, que a gente passou, né,
+
+143
+00:14:01.000 --> 00:14:07.000
+e aí cada vez que ele passar ele vai vir aqui no list.add e adicionar uma categoria que ele vai gerar de exemplo
+
+144
+00:14:07.000 --> 00:14:11.000
+usando o método de cima aqui, o getExampleCategories, ok?
+
+145
+00:14:13.000 --> 00:14:21.000
+Então tá perfeito até aqui, ele vai gerar uma listagem, né, e aí tem o return, return list.
+
+146
+00:14:23.000 --> 00:14:27.000
+Belezinha então, a gente tá aí retornando a nossa getExampleCategoriesList,
+
+147
+00:14:28.000 --> 00:14:30.000
+e é o que a gente precisa realmente aqui.
+
+148
+00:14:31.000 --> 00:14:35.000
+Perfeito, a gente tem aí o nosso mock do repositório, né, e bom,
+
+149
+00:14:35.000 --> 00:14:40.000
+aqui então a gente pode pensar aí já no input que a gente vai estar recebendo, né,
+
+150
+00:14:40.000 --> 00:14:42.000
+no input que a gente vai estar passando pra usar aqui.
+
+151
+00:14:42.000 --> 00:14:51.000
+Então eu vou fazer o input já, o input igual a new ListCategoryInput.
+
+152
+00:14:52.000 --> 00:14:55.000
+Bom, esse input aqui ele vai receber algumas coisas, né,
+
+153
+00:14:55.000 --> 00:15:00.000
+eu vou até colocar os parâmetros nomeados pra ficar mais fácil de a gente compreender, né.
+
+154
+00:15:01.000 --> 00:15:03.000
+Primeiramente, né, conforme a gente falou, vai poder paginar.
+
+155
+00:15:03.000 --> 00:15:07.000
+Então page, que vai ser a página que eu quero buscar, vamos dizer que eu passe 2.
+
+156
+00:15:08.000 --> 00:15:15.000
+Aí o perPage, que vai ser o quantos itens por página, né,
+
+157
+00:15:15.000 --> 00:15:18.000
+então perPage a gente põe 15 aí, que é um número legal.
+
+158
+00:15:19.000 --> 00:15:23.000
+Também, conforme a gente falou, a gente vai ter a busca, né, também.
+
+159
+00:15:23.000 --> 00:15:28.000
+Então eu vou colocar um search aqui, que aí vai ser onde o usuário vai passar a busca que ele quer fazer,
+
+160
+00:15:28.000 --> 00:15:32.000
+e eu faço um search exemplar aqui de teste.
+
+161
+00:15:33.000 --> 00:15:39.000
+Também a gente vai ter a ordenação, né, que a gente havia falado.
+
+162
+00:15:39.000 --> 00:15:44.000
+Então aqui a gente pode pensar aí em ter um sort,
+
+163
+00:15:44.000 --> 00:15:50.000
+sort, que aí vai ser a ordenação da nossa listagem, né,
+
+164
+00:15:50.000 --> 00:15:54.000
+e o sort vai receber o nome do parâmetro, né, digamos que seja o nome.
+
+165
+00:15:55.000 --> 00:15:59.000
+Existem algumas maneiras de fazer essa ordenação, né, o sort ali,
+
+166
+00:15:59.000 --> 00:16:03.000
+a seleção do parâmetro que vai fazer a ordenação.
+
+167
+00:16:03.000 --> 00:16:07.000
+Aqui eu optei por colocar um string, eu acho que o string já vai nos atender de maneira satisfatória,
+
+168
+00:16:07.000 --> 00:16:09.000
+a gente não precisa errar muito bem,
+
+169
+00:16:09.000 --> 00:16:12.000
+mas também tem casos onde a gente pode querer colocar um menu
+
+170
+00:16:12.000 --> 00:16:15.000
+pra gente já colocar os parâmetros que podem ser alterados ali.
+
+171
+00:16:15.000 --> 00:16:18.000
+No nosso caso aqui da string, por exemplo, se colocam algo que não existe,
+
+172
+00:16:18.000 --> 00:16:22.000
+a gente vai ter um default, que vai ordenar por aquele default, que vai ser o name.
+
+173
+00:16:22.000 --> 00:16:26.000
+Se coloca um parâmetro que de fato dá mérito com algum parâmetro,
+
+174
+00:16:26.000 --> 00:16:29.000
+não um parâmetro de propriedade que já existe lá,
+
+175
+00:16:29.000 --> 00:16:32.000
+mas um parâmetro que no código a gente vai tratar e vai aceitar,
+
+176
+00:16:32.000 --> 00:16:36.000
+nem tudo vai ser ordenado, né, então a gente vai tratar o que é ou o que não é.
+
+177
+00:16:36.000 --> 00:16:38.000
+Já já a gente chega nessa parte, vocês vão entender melhor.
+
+178
+00:16:38.000 --> 00:16:41.000
+E claro, se a gente tem o sort, a gente também tem que ter a ordem desse sort,
+
+179
+00:16:41.000 --> 00:16:44.000
+e a gente vai colocar um dir aqui que vai ser a direction.
+
+180
+00:16:44.000 --> 00:16:49.000
+Esse dir, né, também vamos falar um pouco mais dele aí,
+
+181
+00:16:49.000 --> 00:16:51.000
+mas a gente vai ter um enum.
+
+182
+00:16:51.000 --> 00:16:57.000
+Esse enum a gente pode chamar de search order.
+
+183
+00:16:57.000 --> 00:17:00.000
+E aí vai ser um s aqui, vai ser ascendente.
+
+184
+00:17:00.000 --> 00:17:05.000
+A gente quer ordenar pelo nome de maneira crescente aí, né.
+
+185
+00:17:05.000 --> 00:17:08.000
+Crescente ou descrescente? Então vai ser de maneira crescente.
+
+186
+00:17:08.000 --> 00:17:11.000
+Ok, o nosso input meio que vai precisar ter isso, né.
+
+187
+00:17:11.000 --> 00:17:14.000
+A paginação que a gente falou, a busca que a gente falou,
+
+188
+00:17:14.000 --> 00:17:16.000
+e a ordenação que a gente falou.
+
+189
+00:17:16.000 --> 00:17:20.000
+Ok, só que esse input aqui, lembrando, é o input que vem no listcategories.
+
+190
+00:17:20.000 --> 00:17:22.000
+Vamos agora então fazer o nosso mock,
+
+191
+00:17:22.000 --> 00:17:26.000
+que vai ficar um pouco mais claro também a diferença entre o input que vem aqui
+
+192
+00:17:26.000 --> 00:17:28.000
+e o input que vai para o repositório,
+
+193
+00:17:28.000 --> 00:17:30.000
+que são momentos diferentes da aplicação, né,
+
+194
+00:17:30.000 --> 00:17:32.000
+então a gente tem que tratar eles diferentes,
+
+195
+00:17:32.000 --> 00:17:35.000
+porque o input do repositório, ele toma conta de uma coisa,
+
+196
+00:17:35.000 --> 00:17:38.000
+enquanto que o input do nosso use case toma conta de outra coisa.
+
+197
+00:17:39.000 --> 00:17:41.000
+Então aqui a gente faz um setup.
+
+198
+00:17:41.000 --> 00:17:43.000
+Setup nesse cara.
+
+199
+00:17:48.000 --> 00:17:50.000
+Na verdade não tem ainda, né, o search.
+
+200
+00:17:50.000 --> 00:17:52.000
+Então a gente vai fazer o search.
+
+201
+00:17:52.000 --> 00:17:56.000
+Esse search, ele vai receber qualquer...
+
+202
+00:17:57.000 --> 00:18:04.000
+Este search, perdão, ele vai receber qualquer input ali.
+
+203
+00:18:04.000 --> 00:18:06.000
+Na verdade qualquer não, ele vai receber um input específico.
+
+204
+00:18:06.000 --> 00:18:09.000
+Então a gente vai colocar aqui um input específico também,
+
+205
+00:18:09.000 --> 00:18:13.000
+e ele vai receber o conciliation token, né, porque ele é um cara assim.
+
+206
+00:18:13.000 --> 00:18:17.000
+Então vamos primeiro colocar o input que ele vai receber.
+
+207
+00:18:18.000 --> 00:18:20.000
+Então vamos aqui.
+
+208
+00:18:20.000 --> 00:18:22.000
+O primeiro parâmetro que ele vai receber vai ser um it.
+
+209
+00:18:22.000 --> 00:18:24.000
+Deixa eu só trazer aqui do meu queue.
+
+210
+00:18:24.000 --> 00:18:26.000
+it.is.
+
+211
+00:18:26.000 --> 00:18:29.000
+Então, em vez de usar o isn, eu poderia usar aqui um isn.
+
+212
+00:18:30.000 --> 00:18:32.000
+isn.
+
+213
+00:18:32.000 --> 00:18:34.000
+E falar que ele vai receber um search input.
+
+214
+00:18:35.000 --> 00:18:37.000
+Search input.
+
+215
+00:18:39.000 --> 00:18:43.000
+E aqui eu falo também que ele vai receber um it.isn.
+
+216
+00:18:44.000 --> 00:18:46.000
+Conciliation token.
+
+217
+00:18:47.000 --> 00:18:50.000
+Conciliation token.
+
+218
+00:18:52.000 --> 00:18:54.000
+Deixa eu só trazer aqui do threading.
+
+219
+00:18:54.000 --> 00:18:56.000
+Esse input de fato não existe, né.
+
+220
+00:18:56.000 --> 00:18:58.000
+Eu poderia colocar assim, né, então qualquer search input,
+
+221
+00:18:58.000 --> 00:18:59.000
+que é o que a gente vai fazer.
+
+222
+00:18:59.000 --> 00:19:02.000
+O nosso use case vai receber um list input,
+
+223
+00:19:02.000 --> 00:19:06.000
+e vai trabalhar esse list input e criar um search input,
+
+224
+00:19:06.000 --> 00:19:08.000
+que aí é o input próprio do repositório,
+
+225
+00:19:08.000 --> 00:19:10.000
+pra fazer essa busca. Beleza?
+
+226
+00:19:10.000 --> 00:19:13.000
+Só que aqui eu não quero deixar aberto assim, né,
+
+227
+00:19:13.000 --> 00:19:16.000
+eu quero falar especificamente o que eu quero que ele receba.
+
+228
+00:19:16.000 --> 00:19:18.000
+Então eu vou pôr is.
+
+229
+00:19:18.000 --> 00:19:20.000
+Um search input.
+
+230
+00:19:20.000 --> 00:19:24.000
+E o search input aqui eu vou passar alguns carinhas aqui, né,
+
+231
+00:19:24.000 --> 00:19:28.000
+fazer algumas validações, verificar se realmente ele está igual.
+
+232
+00:19:28.000 --> 00:19:31.000
+Porque eu preciso receber esses caras aqui, né.
+
+233
+00:19:31.000 --> 00:19:34.000
+Só que da maneira que o nosso search input vai trabalhar.
+
+234
+00:19:34.000 --> 00:19:38.000
+E o nosso search input, ele vai trabalhar de maneira parecida aí.
+
+235
+00:19:38.000 --> 00:19:40.000
+Só que aí só pra gente demonstrar essa diferença
+
+236
+00:19:40.000 --> 00:19:43.000
+entre o search e entre o list, né.
+
+237
+00:19:43.000 --> 00:19:46.000
+Eu pelo menos, não sei se faz sentido aí,
+
+238
+00:19:46.000 --> 00:19:49.000
+mas eu vejo o search mais quando eu tô falando de grid,
+
+239
+00:19:49.000 --> 00:19:51.000
+ou quando eu tô falando de ordenar tabelas, etc.
+
+240
+00:19:51.000 --> 00:19:54.000
+E aí quando eu tô falando ali no nosso repositório,
+
+241
+00:19:54.000 --> 00:19:56.000
+a gente pode colocar order e order by,
+
+242
+00:19:56.000 --> 00:19:59.000
+em vez de search e dir, a gente pode pôr order e order by.
+
+243
+00:19:59.000 --> 00:20:03.000
+Só pra gente demonstrar diferenças entre o input do use case
+
+244
+00:20:03.000 --> 00:20:05.000
+e entre o input do repositório.
+
+245
+00:20:05.000 --> 00:20:08.000
+Claro que no primeiro momento eles vão ficar muito parecidos,
+
+246
+00:20:08.000 --> 00:20:11.000
+mas na evolução de um sistema, na evolução do use case,
+
+247
+00:20:11.000 --> 00:20:13.000
+eles começam a se distanciar.
+
+248
+00:20:13.000 --> 00:20:16.000
+Então beleza, aqui a gente disse que a gente vai querer um search input.
+
+249
+00:20:16.000 --> 00:20:19.000
+E aqui eu vou falar que esse input,
+
+250
+00:20:19.000 --> 00:20:23.000
+esse search input, né,
+
+251
+00:20:23.000 --> 00:20:29.000
+o ponto page dele tem que ser igual ao meu input.page.
+
+252
+00:20:29.000 --> 00:20:32.000
+Input.page.
+
+253
+00:20:32.000 --> 00:20:34.000
+Opa, deixa eu ver aqui.
+
+254
+00:20:34.000 --> 00:20:37.000
+Input.page.
+
+255
+00:20:38.000 --> 00:20:44.000
+E o meu search input.perpage tem que ser igual também.
+
+256
+00:20:45.000 --> 00:20:49.000
+Só pra confirmar que o que de fato veio aqui no input
+
+257
+00:20:49.000 --> 00:20:51.000
+é o que de fato o meu use case tá passando, né.
+
+258
+00:20:51.000 --> 00:20:53.000
+Tá te chamando lá no repositório pra buscar.
+
+259
+00:20:53.000 --> 00:20:59.000
+Então o perpage tem que bater aqui também com o nosso input.perpage.
+
+260
+00:21:00.000 --> 00:21:05.000
+Também a gente vai verificar se o nosso search input,
+
+261
+00:21:05.000 --> 00:21:08.000
+se a busca dele, o ponto search, que vai ser também parecido,
+
+262
+00:21:08.000 --> 00:21:14.000
+ponto search, está batendo com o nosso input.search.
+
+263
+00:21:14.000 --> 00:21:15.000
+Ok.
+
+264
+00:21:15.000 --> 00:21:18.000
+Outro carinha também é a questão da ordenação.
+
+265
+00:21:18.000 --> 00:21:20.000
+Essa é a questão que a gente vai fazer um pouco diferente.
+
+266
+00:21:20.000 --> 00:21:23.000
+Então, o search input ponto,
+
+267
+00:21:23.000 --> 00:21:26.000
+aqui a gente chamou de order by, né,
+
+268
+00:21:26.000 --> 00:21:29.000
+lá no nosso use case a gente vai chamar de order by,
+
+269
+00:21:29.000 --> 00:21:32.000
+order by, que vai ser o campo pelo qual vai ser a ordenação,
+
+270
+00:21:32.000 --> 00:21:35.000
+tem que ser igual ao input.search.
+
+271
+00:21:35.000 --> 00:21:42.000
+E o nosso search input ponto order,
+
+272
+00:21:42.000 --> 00:21:45.000
+que esse de fato é o enum da ordem,
+
+273
+00:21:45.000 --> 00:21:49.000
+ele tem que ser igual ao nosso input ponto dir,
+
+274
+00:21:49.000 --> 00:21:51.000
+directional, né.
+
+275
+00:21:51.000 --> 00:21:53.000
+Ok, então aqui, por enquanto ele está dando erro, né,
+
+276
+00:21:53.000 --> 00:21:54.000
+porque ainda não existe o search input,
+
+277
+00:21:54.000 --> 00:21:57.000
+mas aqui a gente já está falando que o search, né,
+
+278
+00:21:57.000 --> 00:21:59.000
+aqui ainda não é um assert, né,
+
+279
+00:21:59.000 --> 00:22:01.000
+eu ainda não estou validando se ele passou igual.
+
+280
+00:22:01.000 --> 00:22:03.000
+Aqui o que eu estou fazendo é,
+
+281
+00:22:03.000 --> 00:22:06.000
+falando pra quando esses carinhas baterem com esses carinhas que eu passei,
+
+282
+00:22:06.000 --> 00:22:09.000
+ele vai retornar o que eu passar aqui.
+
+283
+00:22:09.000 --> 00:22:11.000
+Só que lá embaixo no nosso assert,
+
+284
+00:22:11.000 --> 00:22:13.000
+a gente vai fazer algo exatamente como esse daqui,
+
+285
+00:22:13.000 --> 00:22:15.000
+que aí vai ser um assertão de fato
+
+286
+00:22:15.000 --> 00:22:18.000
+pra gente verificar se ele chamou realmente com esses parâmetros, ok.
+
+287
+00:22:18.000 --> 00:22:20.000
+Por enquanto aqui ainda não é uma assertão,
+
+288
+00:22:20.000 --> 00:22:22.000
+ainda faz parte aí do nosso arrange,
+
+289
+00:22:22.000 --> 00:22:24.000
+que é somente pra gente ajeitar o nosso mock.
+
+290
+00:22:24.000 --> 00:22:26.000
+Ok, então aqui o que eu estou falando é que
+
+291
+00:22:26.000 --> 00:22:29.000
+quando ele chamar o search com esses parâmetros aqui,
+
+292
+00:22:29.000 --> 00:22:32.000
+ele vai me retornar esse cara aqui,
+
+293
+00:22:32.000 --> 00:22:38.000
+returns, returns, async,
+
+294
+00:22:38.000 --> 00:22:40.000
+returns async,
+
+295
+00:22:40.000 --> 00:22:43.000
+e aí ele vai me retornar um search output,
+
+296
+00:22:43.000 --> 00:22:46.000
+que aí é um outro carinha ainda que a gente,
+
+297
+00:22:46.000 --> 00:22:48.000
+a gente já vislumbrando, né,
+
+298
+00:22:48.000 --> 00:22:51.000
+porque lá no nosso repositório a gente vai receber um search input
+
+299
+00:22:51.000 --> 00:22:53.000
+e retornar um search output.
+
+300
+00:22:53.000 --> 00:22:57.000
+E esse search output, ele vai ser vinérico,
+
+301
+00:22:57.000 --> 00:22:58.000
+pensando em busca, né,
+
+302
+00:22:58.000 --> 00:22:59.000
+muita coisa que a gente vai fazer aqui,
+
+303
+00:22:59.000 --> 00:23:01.000
+muitas coisas que a gente vai estar fazendo aqui,
+
+304
+00:23:01.000 --> 00:23:03.000
+nessa busca de categoria,
+
+305
+00:23:03.000 --> 00:23:05.000
+a gente já pode ir com a mentalidade de que
+
+306
+00:23:05.000 --> 00:23:07.000
+todas as outras agregações ali,
+
+307
+00:23:07.000 --> 00:23:09.000
+elas também vão utilizar, né.
+
+308
+00:23:09.000 --> 00:23:13.000
+Então, tanto cache member, vídeo,
+
+309
+00:23:13.000 --> 00:23:16.000
+essa busca aqui, ela vai ser útil para todos esses carinhas,
+
+310
+00:23:16.000 --> 00:23:19.000
+então algumas partes aqui vai ser comum
+
+311
+00:23:19.000 --> 00:23:22.000
+e vai acabar sendo uma classe um pouco genérica
+
+312
+00:23:22.000 --> 00:23:23.000
+e alguns serão específicos,
+
+313
+00:23:23.000 --> 00:23:25.000
+mas a gente vai chegar nesse ponto.
+
+314
+00:23:25.000 --> 00:23:26.000
+Mas aqui então a gente já pensa que
+
+315
+00:23:26.000 --> 00:23:30.000
+returns async vai retornar um output search.
+
+316
+00:23:30.000 --> 00:23:31.000
+Esse output search,
+
+317
+00:23:31.000 --> 00:23:34.000
+eu ainda estou pensando no output search lá do repositório.
+
+318
+00:23:34.000 --> 00:23:37.000
+Depois a gente vai ter um list, categorias, outputs.
+
+319
+00:23:37.000 --> 00:23:39.000
+Esse output search,
+
+320
+00:23:39.000 --> 00:23:41.000
+a gente vai inserir um genérico pra ele,
+
+321
+00:23:41.000 --> 00:23:44.000
+só pra marcar o que ele vai estar trabalhando ali,
+
+322
+00:23:44.000 --> 00:23:46.000
+retornando, né, vai ser categória.
+
+323
+00:23:48.000 --> 00:23:49.000
+Categória, beleza.
+
+324
+00:23:49.000 --> 00:23:51.000
+O output search de fato ainda não existe,
+
+325
+00:23:51.000 --> 00:23:54.000
+então ele vai retornar esse cara aqui.
+
+326
+00:23:54.000 --> 00:23:56.000
+E esse cara aqui, novamente,
+
+327
+00:23:56.000 --> 00:23:58.000
+a gente vai receber alguns parâmetros
+
+328
+00:23:58.000 --> 00:23:59.000
+que eu vou colocar nomeado
+
+329
+00:23:59.000 --> 00:24:02.000
+pra gente também conseguir ver bem.
+
+330
+00:24:02.000 --> 00:24:04.000
+Na verdade esse nomeado aqui é só pra gente conseguir
+
+331
+00:24:04.000 --> 00:24:06.000
+ter uma leitura legal aqui desse teste, né,
+
+332
+00:24:06.000 --> 00:24:07.000
+e quando tem muitos parâmetros assim,
+
+333
+00:24:07.000 --> 00:24:09.000
+é legal a gente fazer nomeado, né.
+
+334
+00:24:09.000 --> 00:24:12.000
+Então, o nosso search output,
+
+335
+00:24:12.000 --> 00:24:14.000
+o que ele vai nos trazer,
+
+336
+00:24:14.000 --> 00:24:16.000
+ele vai trazer novamente a página
+
+337
+00:24:16.000 --> 00:24:18.000
+e a quantidade por página,
+
+338
+00:24:18.000 --> 00:24:20.000
+apenas por questão informativa, né,
+
+339
+00:24:20.000 --> 00:24:22.000
+se por acaso o próprio repositório
+
+340
+00:24:22.000 --> 00:24:24.000
+tiver mudado isso por algum motivo,
+
+341
+00:24:24.000 --> 00:24:25.000
+talvez não tenha a página 200,
+
+342
+00:24:25.000 --> 00:24:27.000
+ele trouxe a última que é a 90,
+
+343
+00:24:27.000 --> 00:24:30.000
+enfim, então a gente vai trazer page e o per page aqui.
+
+344
+00:24:30.000 --> 00:24:32.000
+Então, esse carinha, na verdade,
+
+345
+00:24:32.000 --> 00:24:34.000
+o returns async aqui pra gente dar um deal, né.
+
+346
+00:24:34.000 --> 00:24:35.000
+E aqui, claro, a gente está mocando,
+
+347
+00:24:35.000 --> 00:24:37.000
+mas já falando um pouco do que ele vai fazer
+
+348
+00:24:37.000 --> 00:24:40.000
+na hora que a gente for colocar realmente pra rodar.
+
+349
+00:24:40.000 --> 00:24:45.000
+Então, ele vai retornar um novo output search, né,
+
+350
+00:24:45.000 --> 00:24:49.000
+e esse output search vai ter o page,
+
+351
+00:24:49.000 --> 00:24:51.000
+conforme eu falei, page.
+
+352
+00:24:51.000 --> 00:24:52.000
+Aqui está em minúsculos, né,
+
+353
+00:24:52.000 --> 00:24:55.000
+porque vai ser parâmetro do construtor, né.
+
+354
+00:24:55.000 --> 00:24:58.000
+O page vai ser page 2, conforme a gente trouxe,
+
+355
+00:24:58.000 --> 00:25:00.000
+mas aí a gente pode pegar do próprio input,
+
+356
+00:25:00.000 --> 00:25:04.000
+input.page.
+
+357
+00:25:04.000 --> 00:25:07.000
+Também, né, o per page, per page.
+
+358
+00:25:07.000 --> 00:25:10.000
+Mentira, na verdade, vamos chamar de current page,
+
+359
+00:25:10.000 --> 00:25:12.000
+current page, vai fazer mais sentido.
+
+360
+00:25:12.000 --> 00:25:15.000
+Ele vai retornar o current page,
+
+361
+00:25:15.000 --> 00:25:17.000
+vai ser o input do page ali que eu pedi,
+
+362
+00:25:17.000 --> 00:25:22.000
+ele também vai retornar o input per page, per page.
+
+363
+00:25:22.000 --> 00:25:24.000
+Acho que os demais parâmetros,
+
+364
+00:25:24.000 --> 00:25:26.000
+o search, o sort, o dir, o direction,
+
+365
+00:25:26.000 --> 00:25:28.000
+não precisa ele retornar, não.
+
+366
+00:25:28.000 --> 00:25:31.000
+Ele precisa retornar os items, né, de fato,
+
+367
+00:25:31.000 --> 00:25:36.000
+e aí acho que a gente pode retornar isso
+
+368
+00:25:36.000 --> 00:25:38.000
+numa lista, né, uma lista read-only.
+
+369
+00:25:38.000 --> 00:25:41.000
+Então, vamos por aqui.
+
+370
+00:25:41.000 --> 00:25:43.000
+Items, next serão os items,
+
+371
+00:25:43.000 --> 00:25:45.000
+e ele vai retornar isso numa lista read-only.
+
+372
+00:25:45.000 --> 00:25:50.000
+E read-only list,
+
+373
+00:25:50.000 --> 00:25:54.000
+e read-only list, vamos só puxar aqui do next,
+
+374
+00:25:54.000 --> 00:25:57.000
+e vai ser uma lista de categoria mesmo,
+
+375
+00:25:57.000 --> 00:25:59.000
+os items aqui, conforme eu passei aqui
+
+376
+00:25:59.000 --> 00:26:01.000
+no meu output search categória,
+
+377
+00:26:01.000 --> 00:26:04.000
+ele vai colocar os items de categoria.
+
+378
+00:26:04.000 --> 00:26:07.000
+Na verdade, esse daqui é o cache, né,
+
+379
+00:26:07.000 --> 00:26:09.000
+que eu vou fazer para colocar aqui,
+
+380
+00:26:09.000 --> 00:26:12.000
+porque esse carinha vai vir do nosso fixture,
+
+381
+00:26:12.000 --> 00:26:18.000
+fixture.get, exemplo, categoria list.
+
+382
+00:26:18.000 --> 00:26:20.000
+Então, ok, é aqui desse cara que vem,
+
+383
+00:26:20.000 --> 00:26:22.000
+e também o nosso repositório,
+
+384
+00:26:22.000 --> 00:26:25.000
+ele vai acabar retornando um total para a gente,
+
+385
+00:26:26.000 --> 00:26:33.000
+e esse total vai vir, né,
+
+386
+00:26:33.000 --> 00:26:34.000
+ele vai vir do repositório.
+
+387
+00:26:34.000 --> 00:26:37.000
+Então, de fato, aqui eu vou colocar um total randômico aqui,
+
+388
+00:26:37.000 --> 00:26:39.000
+depois a gente faz isso de fato ser randômico,
+
+389
+00:26:39.000 --> 00:26:41.000
+mas eu vou colocar 70.
+
+390
+00:26:41.000 --> 00:26:43.000
+Ah, ele retornou um total de 70.
+
+391
+00:26:43.000 --> 00:26:46.000
+Esse total significa, tem 70 itens, né,
+
+392
+00:26:46.000 --> 00:26:48.000
+eu estou trazendo a página 2,
+
+393
+00:26:48.000 --> 00:26:50.000
+estou trazendo 15 por páginas,
+
+394
+00:26:50.000 --> 00:26:52.000
+e eu tenho um total de 70 itens ali.
+
+395
+00:26:52.000 --> 00:26:53.000
+Perfeito?
+
+396
+00:26:53.000 --> 00:26:56.000
+Então, é isso, né, o nosso output search,
+
+397
+00:26:56.000 --> 00:26:58.000
+é isso que a gente espera que ele traga, né,
+
+398
+00:26:58.000 --> 00:26:59.000
+um current page,
+
+399
+00:26:59.000 --> 00:27:01.000
+quantos itens por página ele está trazendo,
+
+400
+00:27:01.000 --> 00:27:04.000
+os itens que ele está trazendo e um total, ok?
+
+401
+00:27:04.000 --> 00:27:05.000
+Então, perfeito,
+
+402
+00:27:05.000 --> 00:27:09.000
+e lembrando que isso aqui é o que vai retornar do repositório,
+
+403
+00:27:09.000 --> 00:27:12.000
+ainda não é o que vai retornar do nosso use case.
+
+404
+00:27:12.000 --> 00:27:14.000
+Então, agora vamos, de fato, criar o use case,
+
+405
+00:27:14.000 --> 00:27:17.000
+var use case igual a,
+
+406
+00:27:17.000 --> 00:27:19.000
+a gente vai criar um novo use case,
+
+407
+00:27:20.000 --> 00:27:22.000
+list categories,
+
+408
+00:27:24.000 --> 00:27:26.000
+e esse carinha vai receber o repositório, né,
+
+409
+00:27:26.000 --> 00:27:29.000
+repository.mod.object,
+
+410
+00:27:29.000 --> 00:27:30.000
+perfeito,
+
+411
+00:27:30.000 --> 00:27:31.000
+ele só precisa do repositório, né,
+
+412
+00:27:31.000 --> 00:27:33.000
+ele não vai fazer nenhuma alteração de estado
+
+413
+00:27:33.000 --> 00:27:35.000
+para precisar do unit of work também,
+
+414
+00:27:35.000 --> 00:27:36.000
+perfeito até aqui,
+
+415
+00:27:36.000 --> 00:27:38.000
+a gente vai colocar o output aqui,
+
+416
+00:27:38.000 --> 00:27:41.000
+var output igual a,
+
+417
+00:27:41.000 --> 00:27:43.000
+normal weight,
+
+418
+00:27:43.000 --> 00:27:47.000
+use case.handle,
+
+419
+00:27:47.000 --> 00:27:49.000
+esse handle aqui, o que eu vou receber?
+
+420
+00:27:49.000 --> 00:27:51.000
+Eu vou receber, de fato, meu input,
+
+421
+00:27:51.000 --> 00:27:54.000
+e também vou receber o cancellation token, né,
+
+422
+00:27:54.000 --> 00:27:59.000
+cancellation token.9, ok?
+
+423
+00:27:59.000 --> 00:28:01.000
+Perfeito, esse cara aqui vai executar a busca
+
+424
+00:28:01.000 --> 00:28:03.000
+e vai me retornar o output da busca, né,
+
+425
+00:28:03.000 --> 00:28:07.000
+o output da busca a gente espera que seja,
+
+426
+00:28:07.000 --> 00:28:09.000
+bom, até o momento o output da busca,
+
+427
+00:28:09.000 --> 00:28:11.000
+o output do use case,
+
+428
+00:28:11.000 --> 00:28:15.000
+a gente vai trabalhar igual o output que veio do repositório,
+
+429
+00:28:15.000 --> 00:28:16.000
+porém, novamente,
+
+430
+00:28:16.000 --> 00:28:18.000
+esses caras têm responsabilidades distintas,
+
+431
+00:28:18.000 --> 00:28:20.000
+mudam por motivos distintos,
+
+432
+00:28:20.000 --> 00:28:21.000
+a gente vai criar dois caras,
+
+433
+00:28:21.000 --> 00:28:23.000
+por mais que eles se pareçam muito,
+
+434
+00:28:23.000 --> 00:28:25.000
+unificar esses caras,
+
+435
+00:28:25.000 --> 00:28:27.000
+eu vou estar colocando dois caras
+
+436
+00:28:27.000 --> 00:28:29.000
+que têm responsabilidades em dois lugares
+
+437
+00:28:29.000 --> 00:28:32.000
+e mudam por dois motivos diferentes
+
+438
+00:28:32.000 --> 00:28:33.000
+em um código unificado,
+
+439
+00:28:33.000 --> 00:28:36.000
+e isso na maioria das vezes já é provado, né,
+
+440
+00:28:36.000 --> 00:28:37.000
+com o tempo aí, com vários estudos,
+
+441
+00:28:37.000 --> 00:28:39.000
+o próprio Robert Martin fala isso
+
+442
+00:28:39.000 --> 00:28:41.000
+no livro Clean Architecture e no livro Clean Code,
+
+443
+00:28:41.000 --> 00:28:44.000
+que essa duplicação acidental não é legal
+
+444
+00:28:44.000 --> 00:28:45.000
+tentar eliminar,
+
+445
+00:28:45.000 --> 00:28:47.000
+porque é uma duplicação de uma duplicação real,
+
+446
+00:28:47.000 --> 00:28:48.000
+são motivos diferentes,
+
+447
+00:28:48.000 --> 00:28:49.000
+são objetivos diferentes,
+
+448
+00:28:49.000 --> 00:28:50.000
+e, novamente,
+
+449
+00:28:50.000 --> 00:28:52.000
+o objetivo do output da listagem
+
+450
+00:28:52.000 --> 00:28:54.000
+é ser o output do use case de listagem,
+
+451
+00:28:54.000 --> 00:28:56.000
+enquanto que o objetivo do output do repositório
+
+452
+00:28:56.000 --> 00:28:59.000
+é ser um output do search do repositório
+
+453
+00:28:59.000 --> 00:29:01.000
+que vai prover search,
+
+454
+00:29:01.000 --> 00:29:02.000
+não só para um use case,
+
+455
+00:29:02.000 --> 00:29:04.000
+mas para toda aplicação em todo lugar
+
+456
+00:29:04.000 --> 00:29:06.000
+que precisar de, de fato,
+
+457
+00:29:06.000 --> 00:29:09.000
+um search aí direto ali no repositório, beleza?
+
+458
+00:29:09.000 --> 00:29:10.000
+Dito isso,
+
+459
+00:29:10.000 --> 00:29:11.000
+mas só porque a gente vai fazer um,
+
+460
+00:29:11.000 --> 00:29:13.000
+talvez um carinha aqui
+
+461
+00:29:13.000 --> 00:29:14.000
+bem parecido com o outro,
+
+462
+00:29:14.000 --> 00:29:15.000
+aí a gente pode pensar,
+
+463
+00:29:15.000 --> 00:29:16.000
+mas por que a gente não unifica?
+
+464
+00:29:16.000 --> 00:29:17.000
+Não, esse cara realmente,
+
+465
+00:29:17.000 --> 00:29:18.000
+na minha cabeça,
+
+466
+00:29:18.000 --> 00:29:19.000
+não faz sentido unificar,
+
+467
+00:29:19.000 --> 00:29:20.000
+ou, enfim,
+
+468
+00:29:20.000 --> 00:29:22.000
+se unificar em breve,
+
+469
+00:29:22.000 --> 00:29:23.000
+quando as coisas começarem a fluir
+
+470
+00:29:23.000 --> 00:29:24.000
+para caminhos distintos,
+
+471
+00:29:24.000 --> 00:29:25.000
+vai ter que separar,
+
+472
+00:29:25.000 --> 00:29:26.000
+então melhor deixar separado,
+
+473
+00:29:26.000 --> 00:29:27.000
+porque talvez,
+
+474
+00:29:27.000 --> 00:29:28.000
+se em breve,
+
+475
+00:29:28.000 --> 00:29:29.000
+na hora que fluir para caminhos distintos,
+
+476
+00:29:29.000 --> 00:29:32.000
+a pessoa que pegar para fazer aquela feature
+
+477
+00:29:32.000 --> 00:29:33.000
+que vai fazer para caminhos distintos,
+
+478
+00:29:33.000 --> 00:29:35.000
+em vez de pensar em separar,
+
+479
+00:29:35.000 --> 00:29:37.000
+começar a tentar alterar o mesmo cara
+
+480
+00:29:37.000 --> 00:29:39.000
+para atender dois comportamentos, né,
+
+481
+00:29:39.000 --> 00:29:41.000
+para atender dois motivos de mudança diferente,
+
+482
+00:29:41.000 --> 00:29:43.000
+pode fazer um pouquinho de bagunça.
+
+483
+00:29:43.000 --> 00:29:44.000
+Enfim, né,
+
+484
+00:29:44.000 --> 00:29:45.000
+vamos lá então,
+
+485
+00:29:45.000 --> 00:29:46.000
+era mais para dizer isso,
+
+486
+00:29:46.000 --> 00:29:47.000
+então a gente precisa fazer,
+
+487
+00:29:47.000 --> 00:29:49.000
+confirmar com o nosso output,
+
+488
+00:29:49.000 --> 00:29:51.000
+should not be null,
+
+489
+00:29:51.000 --> 00:29:54.000
+na verdade eu acho que não é assim, né,
+
+490
+00:29:54.000 --> 00:29:56.000
+should not be null,
+
+491
+00:29:56.000 --> 00:29:58.000
+ele não pode ser nulo,
+
+492
+00:29:58.000 --> 00:29:59.000
+a gente também precisa confirmar
+
+493
+00:29:59.000 --> 00:30:01.000
+com o nosso output,
+
+494
+00:30:01.000 --> 00:30:04.000
+na verdade até esse list aqui,
+
+495
+00:30:04.000 --> 00:30:06.000
+acho que a gente pode colocar ele separado,
+
+496
+00:30:06.000 --> 00:30:07.000
+porque a gente tem que verificar
+
+497
+00:30:07.000 --> 00:30:08.000
+se os itens do nosso output,
+
+498
+00:30:08.000 --> 00:30:10.000
+realmente estão batendo
+
+499
+00:30:10.000 --> 00:30:14.000
+com os itens da lista aqui, ok?
+
+500
+00:30:14.000 --> 00:30:16.000
+Então vamos puxar esse carinha aqui,
+
+501
+00:30:16.000 --> 00:30:18.000
+vamos colocar aqui,
+
+502
+00:30:18.000 --> 00:30:23.000
+var categoriesList
+
+503
+00:30:23.000 --> 00:30:25.000
+igual a
+
+504
+00:30:25.000 --> 00:30:28.000
+picture.getExampleCategoriesList
+
+505
+00:30:28.000 --> 00:30:29.000
+ok,
+
+506
+00:30:29.000 --> 00:30:31.000
+e esse categoriesList aqui,
+
+507
+00:30:31.000 --> 00:30:33.000
+var categoriesExampleList
+
+508
+00:30:34.000 --> 00:30:39.000
+categoriesExampleList
+
+509
+00:30:39.000 --> 00:30:41.000
+vai ser retornado aqui,
+
+510
+00:30:41.000 --> 00:30:44.000
+categoriesExampleList
+
+511
+00:30:44.000 --> 00:30:45.000
+e bom,
+
+512
+00:30:45.000 --> 00:30:47.000
+é porque a gente vai ter que verificar também, né,
+
+513
+00:30:47.000 --> 00:30:49.000
+se a quantidade realmente está batendo,
+
+514
+00:30:49.000 --> 00:30:50.000
+e outra coisa também que a gente vai fazer,
+
+515
+00:30:50.000 --> 00:30:51.000
+vai ser entrar em cada item,
+
+516
+00:30:51.000 --> 00:30:52.000
+fazer um for list,
+
+517
+00:30:52.000 --> 00:30:54.000
+para verificar se os itens realmente
+
+518
+00:30:54.000 --> 00:30:56.000
+estão batendo também, né,
+
+519
+00:30:56.000 --> 00:30:57.000
+os itens do output estão batendo
+
+520
+00:30:57.000 --> 00:30:59.000
+com os itens da categoria ali,
+
+521
+00:30:59.000 --> 00:31:01.000
+e agora pensando bem,
+
+522
+00:31:01.000 --> 00:31:02.000
+acho que esse carinha aqui
+
+523
+00:31:02.000 --> 00:31:03.000
+vai ficar para a próxima aula,
+
+524
+00:31:03.000 --> 00:31:04.000
+a gente,
+
+525
+00:31:04.000 --> 00:31:05.000
+bom, por enquanto nessa aula
+
+526
+00:31:05.000 --> 00:31:07.000
+a gente fez o Arrange,
+
+527
+00:31:07.000 --> 00:31:09.000
+e de fato o Act, né,
+
+528
+00:31:09.000 --> 00:31:11.000
+então,
+
+529
+00:31:11.000 --> 00:31:12.000
+vou até tirar esse cara aqui,
+
+530
+00:31:12.000 --> 00:31:13.000
+que fica para a próxima aula
+
+531
+00:31:13.000 --> 00:31:16.000
+a gente fazer o nosso Assert.
+
+532
+00:31:16.000 --> 00:31:17.000
+Então aqui só recapitulando, né,
+
+533
+00:31:17.000 --> 00:31:19.000
+o nosso Arrange aí,
+
+534
+00:31:19.000 --> 00:31:21.000
+a gente vai precisar listar, né,
+
+535
+00:31:21.000 --> 00:31:22.000
+então a gente criou uma lista de categorias
+
+536
+00:31:22.000 --> 00:31:23.000
+aqui de exemplo,
+
+537
+00:31:23.000 --> 00:31:25.000
+a gente criou o nosso mock do repositório,
+
+538
+00:31:25.000 --> 00:31:27.000
+a gente já visbundou aqui
+
+539
+00:31:27.000 --> 00:31:29.000
+e pensou como vai ser o input
+
+540
+00:31:29.000 --> 00:31:31.000
+do use case de listagem de categoria,
+
+541
+00:31:31.000 --> 00:31:32.000
+vai receber página,
+
+542
+00:31:32.000 --> 00:31:33.000
+vai receber a quantidade por página,
+
+543
+00:31:33.000 --> 00:31:34.000
+vai receber a busca,
+
+544
+00:31:34.000 --> 00:31:37.000
+vai receber o campo que será
+
+545
+00:31:37.000 --> 00:31:38.000
+o campo de ordenação,
+
+546
+00:31:38.000 --> 00:31:40.000
+vai receber a direction da ordenação, né,
+
+547
+00:31:40.000 --> 00:31:42.000
+o setup aqui do search,
+
+548
+00:31:42.000 --> 00:31:43.000
+a gente vai fazer com que ele retorne
+
+549
+00:31:43.000 --> 00:31:44.000
+para a gente,
+
+550
+00:31:44.000 --> 00:31:46.000
+na verdade, ele recebe, né,
+
+551
+00:31:46.000 --> 00:31:48.000
+ele vai receber um search input,
+
+552
+00:31:48.000 --> 00:31:51.000
+e esse search é o nosso repositório
+
+553
+00:31:51.000 --> 00:31:52.000
+que vai ter esse método, né,
+
+554
+00:31:52.000 --> 00:31:55.000
+ele vai receber um search input,
+
+555
+00:31:55.000 --> 00:31:56.000
+onde vai ter page,
+
+556
+00:31:56.000 --> 00:31:57.000
+vai ter o per page,
+
+557
+00:31:57.000 --> 00:31:58.000
+vai ter o search também,
+
+558
+00:31:58.000 --> 00:31:59.000
+vai ter o order by,
+
+559
+00:31:59.000 --> 00:32:00.000
+vai ter o order, né,
+
+560
+00:32:00.000 --> 00:32:01.000
+order by é qual o campinho para ordenar,
+
+561
+00:32:01.000 --> 00:32:04.000
+order é a direção da ordenação,
+
+562
+00:32:04.000 --> 00:32:08.000
+se é ascendente ou se é decrescente, né,
+
+563
+00:32:08.000 --> 00:32:09.000
+perfeito,
+
+564
+00:32:09.000 --> 00:32:10.000
+cancelation token também, né,
+
+565
+00:32:10.000 --> 00:32:12.000
+que ele recebe por ser assíncrono,
+
+566
+00:32:12.000 --> 00:32:13.000
+e a gente vai fazer ele retornar
+
+567
+00:32:13.000 --> 00:32:14.000
+de maneira assíncrona
+
+568
+00:32:14.000 --> 00:32:15.000
+um output search,
+
+569
+00:32:15.000 --> 00:32:16.000
+que é o output do repositório também,
+
+570
+00:32:16.000 --> 00:32:18.000
+que vai ter a página corrente,
+
+571
+00:32:18.000 --> 00:32:20.000
+a quantas por página,
+
+572
+00:32:20.000 --> 00:32:21.000
+vai trazer os itens de fato,
+
+573
+00:32:21.000 --> 00:32:22.000
+que são os itens que a gente foi buscar,
+
+574
+00:32:22.000 --> 00:32:24.000
+e vai trazer o total de itens que tem ali, né,
+
+575
+00:32:24.000 --> 00:32:27.000
+que a gente consegue buscar, beleza?
+
+576
+00:32:27.000 --> 00:32:29.000
+Bom, dito isso,
+
+577
+00:32:29.000 --> 00:32:30.000
+é isso que a gente fez,
+
+578
+00:32:30.000 --> 00:32:31.000
+esse é o nosso arrange,
+
+579
+00:32:31.000 --> 00:32:33.000
+então a gente estanceou um use case aqui, né,
+
+580
+00:32:33.000 --> 00:32:35.000
+o list of categories,
+
+581
+00:32:35.000 --> 00:32:37.000
+e aí passou aqui o nosso mock,
+
+582
+00:32:37.000 --> 00:32:39.000
+e a gente deu o exit já,
+
+583
+00:32:39.000 --> 00:32:42.000
+agora a gente vai entrar na parte dos asserts,
+
+584
+00:32:42.000 --> 00:32:43.000
+asserts,
+
+585
+00:32:43.000 --> 00:32:44.000
+para verificar, né,
+
+586
+00:32:44.000 --> 00:32:45.000
+fazer as assertsões
+
+587
+00:32:45.000 --> 00:32:46.000
+e verificar realmente,
+
+588
+00:32:46.000 --> 00:32:47.000
+trouxe, não trouxe,
+
+589
+00:32:47.000 --> 00:32:48.000
+chamou, não chamou,
+
+590
+00:32:48.000 --> 00:32:50.000
+só que esse aí a gente vai fazer na próxima aula
+
+591
+00:32:50.000 --> 00:32:52.000
+para não prolongar muito essa aula,
+
+592
+00:32:52.000 --> 00:32:54.000
+essa parte da busca aí
+
+593
+00:32:54.000 --> 00:32:56.000
+é a parte um pouco mais complexa, né,
+
+594
+00:32:56.000 --> 00:32:58.000
+o nosso use case é um pouquinho mais complexo,
+
+595
+00:32:58.000 --> 00:33:00.000
+mas acho que é muito legal de fazer, beleza?
+
+596
+00:33:00.000 --> 00:33:01.000
+Espero que você tenha gostado aí,
+
+597
+00:33:01.000 --> 00:33:02.000
+até a próxima aula,
+
+598
+00:33:02.000 --> 00:33:03.000
+e abração, hein?
+
+599
+00:33:03.000 --> 00:33:04.000
+Obrigadão.
+

@@ -1,0 +1,410 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.080
+Olá, seja muito bem-vindo a mais uma aula aqui do nosso curso, e na aula de hoje nós
+
+2
+00:00:04.080 --> 00:00:09.200
+começaremos a trabalhar com o Use Case Search Category, busca de categorias.
+
+3
+00:00:09.200 --> 00:00:12.560
+Bom, primeiramente nós vamos começar pelos testes voluntários, né, como nós sempre
+
+4
+00:00:12.560 --> 00:00:17.400
+fazemos, mas é importante, antes de nós criarmos os testes, claro, nós entendermos
+
+5
+00:00:17.400 --> 00:00:23.800
+qual será o comportamento desse Use Case, e será novamente um Use Case muito simples.
+
+6
+00:00:23.800 --> 00:00:29.200
+Nós simplesmente iremos receber as informações de pesquisa do usuário, ou seja lá de onde
+
+7
+00:00:29.200 --> 00:00:34.920
+vieram essas informações de pesquisa, nós iremos pegar essas informações e enviar
+
+8
+00:00:34.920 --> 00:00:38.600
+para o repositório e retornar o output, simples assim.
+
+9
+00:00:38.600 --> 00:00:42.640
+Vamos se lembrar simplesmente como nós definimos o nosso repositório aqui no domínio, então
+
+10
+00:00:42.640 --> 00:00:49.280
+nós vamos navegar até a interface de categoria, o eCategoryRepository, que implementa a interface
+
+11
+00:00:49.280 --> 00:00:57.000
+iRepository, e aqui nós temos o searchAsync, que recebe um searchInput e retorna um searchOutput
+
+12
+00:00:57.000 --> 00:01:00.000
+de T, sendo que T é uma categoria.
+
+13
+00:01:00.000 --> 00:01:05.440
+Vamos dar uma olhada no searchInput, nós temos esses parâmetros aqui, o page, perPage,
+
+14
+00:01:05.440 --> 00:01:08.920
+searchOrderBy e order, bem simples.
+
+15
+00:01:08.920 --> 00:01:16.120
+E bom, nós não podemos expor esse searchInput para o mundo exterior, esse searchInput precisa
+
+16
+00:01:16.120 --> 00:01:20.520
+ser acessível simplesmente até a camada de aplicação, mas nós não podemos ter
+
+17
+00:01:20.520 --> 00:01:26.080
+um adapter enviando para a camada de aplicação o searchInput diretamente, nós vamos precisar
+
+18
+00:01:26.080 --> 00:01:31.240
+ter um DTO ali, então nós vamos ter um DTO exatamente com essa mesma estrutura na
+
+19
+00:01:31.240 --> 00:01:36.920
+camada de aplicação, nós iremos transformar esse DTO nesse searchInput, então nós enviaremos
+
+20
+00:01:36.920 --> 00:01:41.440
+esse searchInput para o repositório.
+
+21
+00:01:41.440 --> 00:01:47.840
+Vamos dar uma olhada também no output, o searchOutput possui o currentPage, o perPage,
+
+22
+00:01:47.840 --> 00:01:56.640
+o total e os itens, sendo que os itens são um regionList de T, onde T é categoria para
+
+23
+00:01:56.640 --> 00:01:57.640
+esse caso, tá bom?
+
+24
+00:01:57.640 --> 00:02:03.320
+E da mesma forma, nós não vamos expor o searchOutput para fora da camada de aplicação,
+
+25
+00:02:03.320 --> 00:02:08.680
+nós precisamos ter um DTO ali na camada de aplicação para expor esse output aí para
+
+26
+00:02:08.680 --> 00:02:11.480
+os adapters, beleza?
+
+27
+00:02:11.480 --> 00:02:14.640
+Eu gostaria simplesmente de fazer um ajuste, aproveitando que nós estamos aqui falando
+
+28
+00:02:14.640 --> 00:02:19.520
+dos repositórios, que é o seguinte, revisando um pouco as features que nós iremos desenvolver,
+
+29
+00:02:19.520 --> 00:02:23.680
+aquilo que nós precisamos ter aqui dentro desse microserviço, eu identifiquei que não
+
+30
+00:02:23.680 --> 00:02:30.080
+será necessário nós termos esse GetAsync, a busca pelo ID, para todas as nossas entidades,
+
+31
+00:02:30.080 --> 00:02:34.320
+talvez nós não iremos utilizá-lo para nenhuma das entidades, nós iremos verificar mais
+
+32
+00:02:34.320 --> 00:02:40.440
+adiante aí os requisitos com o front-end, com mais detalhes, porém até o momento,
+
+33
+00:02:40.440 --> 00:02:45.440
+até aquilo que nós já mapeamos, não será necessário nós usarmos o GetAsync, caso
+
+34
+00:02:45.440 --> 00:02:51.400
+nós precisemos de uma busca pelo ID, basta nós declararmos esse GetAsync diretamente
+
+35
+00:02:51.400 --> 00:02:58.000
+no repositório específico daquela entidade, portanto, eu vou remover esse método daqui
+
+36
+00:02:58.000 --> 00:03:02.960
+e nós iremos trabalhar nesse repositório genérico, simplesmente com o Save, o Delete
+
+37
+00:03:02.960 --> 00:03:03.960
+e o Search.
+
+38
+00:03:03.960 --> 00:03:08.680
+Agora que nós já temos essas considerações, agora que já está claro aquilo que nós precisamos
+
+39
+00:03:08.680 --> 00:03:15.840
+fazer, eu gostaria de começar os testes unitários, nós teremos primeiramente essa
+
+40
+00:03:15.840 --> 00:03:20.240
+aula simplesmente com o começo dos testes, nós iremos criar simplesmente a Feature,
+
+41
+00:03:20.240 --> 00:03:24.920
+que nós utilizaremos para esses testes e na próxima aula nós implementamos de fato
+
+42
+00:03:24.920 --> 00:03:26.720
+os testes unitários, beleza?
+
+43
+00:03:26.720 --> 00:03:32.600
+Então nós vamos até o nosso projeto UnitTest, nós iremos criar uma nova pasta, dentro da
+
+44
+00:03:32.600 --> 00:03:40.280
+pasta Category, que será a pasta SearchCategory, e aqui dentro da pasta SearchCategory, nós
+
+45
+00:03:40.280 --> 00:03:49.480
+teremos o arquivo SearchCategoryTestFeature, beleza?
+
+46
+00:03:49.480 --> 00:03:59.800
+Nós vamos colocar aqui essa Feature como pública e nós iremos estender CategoryUseCaseFeature,
+
+47
+00:03:59.880 --> 00:04:05.200
+e claro, nós precisamos também de um CollectionDefinition, então nós iremos fazer isso agora para nós
+
+48
+00:04:05.200 --> 00:04:06.200
+não esquecermos.
+
+49
+00:04:06.200 --> 00:04:14.800
+CollectionDefinition, nós iremos referenciar o nome da nossa Feature, que é SearchCategoryTestFeature,
+
+50
+00:04:14.800 --> 00:04:15.800
+beleza?
+
+51
+00:04:15.800 --> 00:04:25.200
+E agora nós vamos criar aqui a nossa classe, que se chamará SearchCategoryTestFeatureCollection,
+
+52
+00:04:25.200 --> 00:04:26.200
+ótimo?
+
+53
+00:04:26.200 --> 00:04:35.800
+E nós precisamos, claro, de implementar iCollectionFeature, referenciando a nossa Feature, beleza?
+
+54
+00:04:35.800 --> 00:04:39.600
+Isso aqui é o padrão, nós sempre fazemos isso para as nossas Features.
+
+55
+00:04:39.600 --> 00:04:44.960
+E aqui nós temos o seguinte, bom, para que nós consigamos testar o SearchCategory, nós
+
+56
+00:04:44.960 --> 00:04:49.600
+precisamos primeiro de um input válido, um input iria das informações de paginação,
+
+57
+00:04:49.600 --> 00:04:54.240
+as informações de busca, as informações de ordenação, e nós também precisamos
+
+58
+00:04:54.240 --> 00:04:59.200
+de mocar o repositório, e para esse moque nós precisamos retornar uma lista de categorias
+
+59
+00:04:59.200 --> 00:05:04.000
+válidas, então nós vamos precisar de dois métodos aqui na nossa Feature, um método
+
+60
+00:05:04.000 --> 00:05:08.880
+que cria esse input válido para nós, com valores aleatórios, e um outro método que
+
+61
+00:05:08.880 --> 00:05:15.440
+gera uma lista de categorias válidas, categorias essas, as categorias do domínio, as entidades
+
+62
+00:05:15.440 --> 00:05:19.840
+que nós estamos utilizando no domínio, beleza?
+
+63
+00:05:19.840 --> 00:05:24.000
+Então vamos lá, vamos começar pelo input, nós teremos aqui um método público e nós
+
+64
+00:05:24.000 --> 00:05:31.640
+teremos um SearchCategoryInput, que será o input do nosso UseCade, e nós chamaremos
+
+65
+00:05:31.640 --> 00:05:35.800
+aqui de GetSearchInput, beleza?
+
+66
+00:05:35.800 --> 00:05:40.600
+Nós iremos utilizar alguns valores aleatórios, e quem vai nos ajudar com essa tarefa é o
+
+67
+00:05:40.600 --> 00:05:47.800
+random, nós iremos utilizar um objeto random aqui, iremos dar um return em SearchCategoryInput,
+
+68
+00:05:47.800 --> 00:05:53.240
+lembrando que a estrutura desse SearchCategoryInput será exatamente igual a SearchInput que nós
+
+69
+00:05:53.240 --> 00:05:57.920
+temos dentro do domínio, então nós iremos ter um construtor onde nós receberemos Page,
+
+70
+00:05:57.920 --> 00:06:04.080
+PerPage, Search, OrderBy e Order, vamos lá, vamos começar com Page, então vou até colocar
+
+71
+00:06:04.080 --> 00:06:10.480
+aqui o nome do parâmetro para que fique claro, Page, e nós teremos aí um valor aleatório
+
+72
+00:06:10.480 --> 00:06:18.280
+entre 1 e 10, nós teremos o PerPage, e esse PerPage aqui, nós vamos colocar um valor
+
+73
+00:06:18.280 --> 00:06:27.120
+aleatório entre 10 e 20, sendo que esse PerPage é a quantidade de registros em cada
+
+74
+00:06:27.120 --> 00:06:33.440
+página, nós vamos ter o parâmetro Search também, opa, Search, e aqui nós vamos utilizar
+
+75
+00:06:33.440 --> 00:06:41.280
+o Faker, que nós sempre utilizamos para Strings, e nós iremos pegar um ProductName, nós teremos
+
+76
+00:06:41.280 --> 00:06:48.240
+o OrderBy, que indica o campo pelo qual nós queremos ordenar a nossa lista, e nós vamos
+
+77
+00:06:48.240 --> 00:06:55.600
+utilizar também o mesmo ProductName, ótimo, e por fim nós teremos o Order que define
+
+78
+00:06:55.600 --> 00:07:00.960
+se a lista estará em ordem ascendente ou descendente, e para isso nós teremos um random
+
+79
+00:07:00.960 --> 00:07:09.160
+aqui entre 0 e 2, sendo que esse 2 aqui, esse MaxValue, que é o segundo parâmetro, ele
+
+80
+00:07:09.160 --> 00:07:14.940
+indica o valor máximo, porém não inclui o próprio valor, não inclui o próprio 2,
+
+81
+00:07:14.940 --> 00:07:20.660
+então nós teremos aqui sempre 0 ou 1 sendo gerado nesse RandomNext, e aí nós podemos
+
+82
+00:07:20.660 --> 00:07:29.500
+fazer o seguinte, bom, se o valor gerado for igual a 0, nós teremos que o SearchOrder
+
+83
+00:07:29.500 --> 00:07:37.420
+será ascendente, caso contrário será descendente, dessa forma nós temos 50% de chance de ser
+
+84
+00:07:37.420 --> 00:07:44.140
+ascendente e 50% de chance de ser descendente, vamos só adicionar uma quebra de linha aqui
+
+85
+00:07:44.140 --> 00:07:48.580
+para ficar um pouco mais simples, um pouco mais fácil de nós visualizarmos.
+
+86
+00:07:48.580 --> 00:07:54.980
+Beleza, nós já temos o primeiro método implementado, e agora nós precisamos da nossa
+
+87
+00:07:54.980 --> 00:08:02.700
+lista de categoria, então nós vamos aqui retornar uma lista de categoria, para isso
+
+88
+00:08:02.700 --> 00:08:07.960
+nós precisamos criar um alias, porque nós estamos falando da categoria, da nossa camada
+
+89
+00:08:07.960 --> 00:08:13.500
+de domínio, e nós já temos uma NamespaceCategory, tanto no projeto de testes quanto no projeto
+
+90
+00:08:13.500 --> 00:08:19.660
+de Application, então nós vamos referenciar aqui CodeFlix, Catalog, Domain e Entity, agora
+
+91
+00:08:19.660 --> 00:08:29.260
+sim nós podemos utilizar o DomainEntity.Category, e nós teremos o GetCategoryList, e esse carinha
+
+92
+00:08:29.260 --> 00:08:34.500
+aqui vai ser bem simples, nós iremos também receber aqui um parâmetro opcional, chamado
+
+93
+00:08:34.500 --> 00:08:40.100
+Length, que será o tamanho da lista, então nós podemos especificar quantos itens nós
+
+94
+00:08:40.100 --> 00:08:44.860
+desejamos nessa lista, o valor default será 10, então se nós não especificarmos nenhum
+
+95
+00:08:44.860 --> 00:08:49.660
+valor nós teremos sempre 10. Nós teremos aqui um Enumerable, vamos utilizar essa classe
+
+96
+00:08:49.660 --> 00:08:55.540
+aqui para nos ajudar, o próprio Visual Studio já nos sugere o método Range, que vai de
+
+97
+00:08:55.540 --> 00:09:03.740
+zero até Length, porém aqui nós teremos um Select, para cada uma dessas iterações
+
+98
+00:09:03.740 --> 00:09:10.100
+nós vamos retornar um GetValidCategory, esse GetValidCategory nós já havíamos implementado
+
+99
+00:09:10.100 --> 00:09:15.140
+e ele faz parte do Category Use Case Fixture, e ótimo, dessa forma nós já temos uma lista
+
+100
+00:09:15.140 --> 00:09:21.460
+de categorias válida, com 10 elementos, como sendo o tamanho padrão, porém isso pode
+
+101
+00:09:21.460 --> 00:09:26.060
+ser customizado, e ótimo, nós já temos a nossa fixture, nós já temos tudo preparado
+
+102
+00:09:26.060 --> 00:09:30.620
+para construirmos os nossos testes unitários, portanto, vejo você na próxima aula.
+

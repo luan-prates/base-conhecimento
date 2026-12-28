@@ -1,0 +1,862 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:01.360
+Salve, Dez, beleza?
+
+2
+00:00:01.400 --> 00:00:03.360
+Continuando essa saga aqui do nosso CodeFlip,
+
+3
+00:00:03.400 --> 00:00:05.360
+nós estamos indo no catálogo.
+
+4
+00:00:05.400 --> 00:00:09.360
+Agora, vamos começar a brincadeira para valer ali no controller.
+
+5
+00:00:09.400 --> 00:00:12.860
+Nós vamos criar as lógicas dentro do controller.
+
+6
+00:00:12.900 --> 00:00:14.860
+Claro que o controller, em si, não vai ter a lógica.
+
+7
+00:00:14.900 --> 00:00:18.360
+A lógica está toda dentro do caso de uso para frente,
+
+8
+00:00:18.400 --> 00:00:22.360
+mas nós temos que pegar os serviços que já estão injetados
+
+9
+00:00:22.400 --> 00:00:25.360
+no nosso controller e terminar de fazer a ligação
+
+10
+00:00:25.400 --> 00:00:27.360
+para poder formar a nossa API REST.
+
+11
+00:00:27.720 --> 00:00:30.220
+Fez ali a ligação com os casos de uso,
+
+12
+00:00:30.260 --> 00:00:32.220
+a nossa API REST está pronta.
+
+13
+00:00:32.260 --> 00:00:35.220
+Como diria o outro, só falta testar.
+
+14
+00:00:35.260 --> 00:00:37.720
+Então, vamos aqui para o VS Code.
+
+15
+00:00:37.760 --> 00:00:41.720
+Eu quero começar com o caso de uso
+
+16
+00:00:41.760 --> 00:00:44.720
+de criação que vai ficar ligado com o create.
+
+17
+00:00:44.760 --> 00:00:49.720
+Então, a gente sabe que vai usar o create use case
+
+18
+00:00:49.760 --> 00:00:52.720
+que está aqui em cima, .execute.
+
+19
+00:00:52.760 --> 00:00:56.220
+Logo aqui, de cara, nós temos que pensar em passar
+
+20
+00:00:56.620 --> 00:00:58.080
+aquele input.
+
+21
+00:00:58.120 --> 00:01:01.580
+Nós recebemos aqui um create category input,
+
+22
+00:01:01.620 --> 00:01:06.580
+mas nós estamos recebendo um Boring,
+
+23
+00:01:06.620 --> 00:01:09.580
+é o corpo da requisição já totalmente formatado
+
+24
+00:01:09.620 --> 00:01:11.080
+para um objeto JavaScript,
+
+25
+00:01:11.120 --> 00:01:13.580
+com um tipo create category DTO,
+
+26
+00:01:13.620 --> 00:01:16.580
+que é algo que o Nest já gera,
+
+27
+00:01:16.620 --> 00:01:19.080
+esse formato de objeto de transferência de dados,
+
+28
+00:01:19.120 --> 00:01:21.080
+data transfer object,
+
+29
+00:01:21.120 --> 00:01:22.580
+que está vazio no momento,
+
+30
+00:01:22.620 --> 00:01:25.080
+que eu não posso passar aqui para o .execute,
+
+31
+00:01:25.480 --> 00:01:28.440
+mas ele vai falar que não é do mesmo tipo.
+
+32
+00:01:28.480 --> 00:01:32.440
+Ele vai falar que a gente está faltando ali
+
+33
+00:01:32.480 --> 00:01:33.940
+a propriedade, pelo menos o name,
+
+34
+00:01:33.980 --> 00:01:36.440
+que é o description e o execute,
+
+35
+00:01:36.480 --> 00:01:38.440
+não é obrigatório.
+
+36
+00:01:38.480 --> 00:01:42.440
+Aqui a gente tem algumas questões
+
+37
+00:01:42.480 --> 00:01:45.440
+a pensar de como nós vamos resolver isso,
+
+38
+00:01:45.480 --> 00:01:48.940
+porque primeiro, nós recebemos esse DTO,
+
+39
+00:01:48.980 --> 00:01:53.440
+eu poderia muito bem colocar aqui o nome,
+
+40
+00:01:53.800 --> 00:01:56.800
+que é string,
+
+41
+00:01:56.840 --> 00:01:59.800
+a descrição,
+
+42
+00:01:59.840 --> 00:02:01.300
+que é string também,
+
+43
+00:02:01.340 --> 00:02:04.800
+a gente pode até colocar que ela pode ser nula,
+
+44
+00:02:04.840 --> 00:02:06.300
+e o execute.
+
+45
+00:02:06.340 --> 00:02:08.800
+Esses dois não são obrigatórios,
+
+46
+00:02:08.840 --> 00:02:10.300
+a gente está trabalhando dessa forma,
+
+47
+00:02:10.340 --> 00:02:12.800
+então eu posso falar que eles são facultativos
+
+48
+00:02:12.840 --> 00:02:14.300
+aqui com a interrogação.
+
+49
+00:02:14.340 --> 00:02:16.300
+Agora, a gente vai ter algum erro?
+
+50
+00:02:16.340 --> 00:02:20.300
+Não, não temos nenhum erro,
+
+51
+00:02:20.340 --> 00:02:23.300
+mas a gente está passando os dados
+
+52
+00:02:23.400 --> 00:02:26.660
+para o useCase sem validar,
+
+53
+00:02:26.700 --> 00:02:30.660
+que é o intuito da gente ter gerado aquele category,
+
+54
+00:02:30.700 --> 00:02:32.660
+ou melhor, aquele createCategoryInput,
+
+55
+00:02:32.700 --> 00:02:34.660
+é justamente trabalhar aqui com a validação de dados.
+
+56
+00:02:34.700 --> 00:02:36.660
+Agora, todo arquivo vai ficar tentando
+
+57
+00:02:36.700 --> 00:02:38.660
+conversar por apóstrofe.
+
+58
+00:02:38.700 --> 00:02:40.660
+A gente não está validando os dados.
+
+59
+00:02:40.700 --> 00:02:43.660
+E como nós estamos trabalhando com o mesmo validador
+
+60
+00:02:43.700 --> 00:02:46.660
+que o Nest usa para poder validar os dados de uma request,
+
+61
+00:02:46.700 --> 00:02:50.660
+a gente pode aproveitar já direto
+
+62
+00:02:51.020 --> 00:02:55.020
+esse tipo aqui como o Bory.
+
+63
+00:02:55.060 --> 00:02:57.020
+Então, olha só o que a gente vai fazer.
+
+64
+00:02:57.060 --> 00:03:02.020
+Aqui eu vou passar o createCategoryInput.
+
+65
+00:03:05.020 --> 00:03:08.020
+Ele já vai saber fazer a hidratação aqui,
+
+66
+00:03:08.060 --> 00:03:10.020
+ele vai jogar todas as propriedades,
+
+67
+00:03:10.060 --> 00:03:11.520
+inclusive um detalhe importante,
+
+68
+00:03:11.560 --> 00:03:14.020
+ele não vai usar o construtor,
+
+69
+00:03:14.060 --> 00:03:16.020
+mas o construtor está aqui por conveniência
+
+70
+00:03:16.060 --> 00:03:19.020
+para poder ficar fácil de a gente gerar essa instância.
+
+71
+00:03:19.380 --> 00:03:23.380
+Aqui, por padrão, ele não vai fazer nenhuma validação,
+
+72
+00:03:23.420 --> 00:03:25.380
+porque a gente não colocou nada.
+
+73
+00:03:25.420 --> 00:03:28.380
+Eu poderia usar o usePipe,
+
+74
+00:03:28.420 --> 00:03:30.380
+o usePipes, na verdade, do Nest,
+
+75
+00:03:30.420 --> 00:03:34.380
+com o newValidationPipe,
+
+76
+00:03:34.420 --> 00:03:36.380
+para poder informar aqui para ele,
+
+77
+00:03:36.420 --> 00:03:39.380
+para ele poder fazer essa validação.
+
+78
+00:03:39.420 --> 00:03:42.380
+Então, isso aqui forçaria a validação
+
+79
+00:03:42.420 --> 00:03:45.380
+somente deste método.
+
+80
+00:03:45.420 --> 00:03:47.380
+Mas vamos pensar de um modo geral,
+
+81
+00:03:47.780 --> 00:03:49.740
+que a gente vai querer sempre que as nossas requests
+
+82
+00:03:49.780 --> 00:03:51.740
+sejam validadas.
+
+83
+00:03:51.780 --> 00:03:53.740
+Eu quero que esse comportamento
+
+84
+00:03:53.780 --> 00:03:56.740
+fique padrão para toda a minha aplicação.
+
+85
+00:03:56.780 --> 00:04:00.740
+Então, nós vamos chegar lá no main da aplicação.
+
+86
+00:04:04.780 --> 00:04:09.740
+Aqui eu vou passar o useGlobalPipes,
+
+87
+00:04:09.780 --> 00:04:10.740
+porque é global,
+
+88
+00:04:10.780 --> 00:04:16.740
+e passar o mesmo newValidationPipe.
+
+89
+00:04:17.780 --> 00:04:22.740
+Posso passar vários aqui, colocando vírgula.
+
+90
+00:04:22.780 --> 00:04:26.740
+Se eu quiser colocar outros aqui, eu passo mais um new.
+
+91
+00:04:26.780 --> 00:04:29.740
+Mas uma outra coisa que eu quero falar aqui
+
+92
+00:04:29.780 --> 00:04:32.740
+é que o erro,
+
+93
+00:04:32.780 --> 00:04:35.740
+quando ele identificar um problema de validação,
+
+94
+00:04:35.780 --> 00:04:37.740
+que ele retorne um 422,
+
+95
+00:04:37.780 --> 00:04:40.740
+porque quando ele acaba gerando um erro,
+
+96
+00:04:40.780 --> 00:04:42.740
+ele gera com um 400, que é um bad request,
+
+97
+00:04:42.780 --> 00:04:44.740
+que é um erro do usuário
+
+98
+00:04:44.780 --> 00:04:46.740
+que está passando as informações, que não está errado.
+
+99
+00:04:47.140 --> 00:04:52.100
+Mas o 422 acaba sendo melhor ainda do que o próprio 400,
+
+100
+00:04:52.140 --> 00:04:56.100
+melhorando mais a semântica da nossa API.
+
+101
+00:04:56.140 --> 00:04:59.100
+Então, ele já vai criar e já vai fazer a validação.
+
+102
+00:04:59.140 --> 00:05:04.100
+Então, olha só, se o caso de uso receber isso aqui,
+
+103
+00:05:04.140 --> 00:05:06.100
+já vai estar validado.
+
+104
+00:05:06.140 --> 00:05:07.100
+Então, isso é muito bom.
+
+105
+00:05:07.140 --> 00:05:08.100
+Aí você pode falar assim,
+
+106
+00:05:08.140 --> 00:05:10.100
+poxa, mas isso aí você já fez adequado
+
+107
+00:05:10.140 --> 00:05:14.100
+por causa que o Nestle utiliza o Class Validator?
+
+108
+00:05:14.460 --> 00:05:17.460
+Claro que se eu estivesse utilizando aqui como framework
+
+109
+00:05:17.500 --> 00:05:20.460
+para poder gerar toda a questão do REST para mim
+
+110
+00:05:20.500 --> 00:05:22.460
+como um express da vida,
+
+111
+00:05:22.500 --> 00:05:25.460
+a gente teria lá a nossa rota
+
+112
+00:05:25.500 --> 00:05:30.460
+dando como exemplo um app.post
+
+113
+00:05:30.500 --> 00:05:32.460
+barra categories.
+
+114
+00:05:32.500 --> 00:05:36.460
+Eu teria que gerar esse input
+
+115
+00:05:36.500 --> 00:05:39.460
+passando os dados da minha requisição.
+
+116
+00:05:39.500 --> 00:05:43.460
+Então, faria um new category melhor.
+
+117
+00:05:43.820 --> 00:05:46.820
+Create category input
+
+118
+00:05:46.860 --> 00:05:48.820
+passando aqui o request bar.
+
+119
+00:05:51.820 --> 00:05:54.820
+E aqui eu já faria essa validação.
+
+120
+00:05:54.860 --> 00:05:58.820
+A gente já usaria...
+
+121
+00:05:58.860 --> 00:06:04.820
+A gente não tem lá o create category.
+
+122
+00:06:04.860 --> 00:06:06.820
+Na verdade, é o contrário que a gente fez.
+
+123
+00:06:06.860 --> 00:06:09.820
+Eu não tenho aqui o método validate
+
+124
+00:06:09.860 --> 00:06:11.820
+que eu passo o próprio input
+
+125
+00:06:12.180 --> 00:06:15.180
+e daqui para frente eu escolho como que eu vou tratar esse erro.
+
+126
+00:06:15.220 --> 00:06:19.180
+A questão é que o ValidationPipe já vai fazer isso para mim.
+
+127
+00:06:19.220 --> 00:06:25.180
+Ele vai ajudar, quando ele vê que tem uma classe ligada com o Bory,
+
+128
+00:06:25.220 --> 00:06:27.180
+ele vai hidratar
+
+129
+00:06:27.220 --> 00:06:30.180
+e já tentar aplicar a validação com o Class Validator.
+
+130
+00:06:30.220 --> 00:06:32.180
+No outro framework que eu mantei isso,
+
+131
+00:06:32.220 --> 00:06:33.180
+eu teria essa situação aqui.
+
+132
+00:06:33.220 --> 00:06:36.180
+Mas olha só, toda a minha aplicação
+
+133
+00:06:36.220 --> 00:06:39.180
+que é o meu caso de uso ali com as entidades,
+
+134
+00:06:39.580 --> 00:06:41.540
+já está me dando as ferramentas
+
+135
+00:06:41.580 --> 00:06:44.540
+para poder lidar com essa validação de dados.
+
+136
+00:06:44.580 --> 00:06:46.540
+Então, vamos voltar para cá.
+
+137
+00:06:46.580 --> 00:06:53.540
+Aqui nós vamos fazer esse processamento
+
+138
+00:06:53.580 --> 00:06:57.540
+e aí eu tenho que pensar agora no resultado,
+
+139
+00:06:57.580 --> 00:06:59.540
+como que eu vou lidar aqui com o retorno.
+
+140
+00:06:59.580 --> 00:07:03.540
+Eu poderia fazer um retorno diretamente no meu output.
+
+141
+00:07:03.900 --> 00:07:06.900
+Esse Category Output estaria sendo retornado direto?
+
+142
+00:07:06.940 --> 00:07:07.900
+Sim.
+
+143
+00:07:07.940 --> 00:07:11.900
+Inclusive tem empresas, desenvolvedores e autores
+
+144
+00:07:11.940 --> 00:07:13.900
+que vão falar que sim.
+
+145
+00:07:13.940 --> 00:07:15.900
+Mas a gente vai trabalhar aqui
+
+146
+00:07:15.940 --> 00:07:18.900
+explicitamente com as camadas da Clean Architecture
+
+147
+00:07:18.940 --> 00:07:22.900
+justamente para poder separar a saída do caso de uso
+
+148
+00:07:22.940 --> 00:07:26.900
+com a necessidade de aplicação de transformação
+
+149
+00:07:26.940 --> 00:07:29.900
+para poder criar uma camada de apresentação
+
+150
+00:07:30.260 --> 00:07:34.260
+justamente para poder desvincular a saída do caso de uso
+
+151
+00:07:34.300 --> 00:07:37.260
+da necessidade do que tem que ser apresentado para o usuário
+
+152
+00:07:37.300 --> 00:07:41.260
+apesar dessa necessidade ser idêntica.
+
+153
+00:07:41.300 --> 00:07:44.260
+Mas o uso dessa camada é inteiramente caputativa.
+
+154
+00:07:44.300 --> 00:07:47.260
+Mas uma questão que o Uncle Bob fala sobre isso
+
+155
+00:07:47.300 --> 00:07:52.260
+é que se você retorna diretamente o seu output,
+
+156
+00:07:52.300 --> 00:07:57.260
+então qualquer necessidade de apresentação para o usuário
+
+157
+00:07:57.620 --> 00:08:01.620
+vai envolver uma mudança direta na estrutura do seu caso de uso
+
+158
+00:08:01.660 --> 00:08:03.620
+que é o que ele está retornando.
+
+159
+00:08:03.660 --> 00:08:05.620
+Então, fazendo essa desvinculação,
+
+160
+00:08:05.660 --> 00:08:07.620
+a gente separa essas camadas
+
+161
+00:08:07.660 --> 00:08:10.620
+do que é necessidade de apresentação para o usuário
+
+162
+00:08:10.660 --> 00:08:12.620
+do que o caso de uso retorna.
+
+163
+00:08:12.660 --> 00:08:15.620
+Mas no ambiente que você quer simplificar,
+
+164
+00:08:15.660 --> 00:08:19.620
+o meu Category Output é a mesma coisa do que o usuário precisa?
+
+165
+00:08:19.660 --> 00:08:22.620
+Não vejo problema nenhum em você retornar ele diretamente.
+
+166
+00:08:22.660 --> 00:08:25.620
+Então, esse ponto tem que ter uma simplicidade.
+
+167
+00:08:25.980 --> 00:08:27.980
+Então, esse ponto tem que ficar bem claro.
+
+168
+00:08:28.020 --> 00:08:32.980
+A gente tem que lidar com essas metodologias de desenvolvimento
+
+169
+00:08:33.020 --> 00:08:34.980
+de uma forma bem madura,
+
+170
+00:08:35.020 --> 00:08:38.980
+que eu não preciso necessariamente usar tudo à risca.
+
+171
+00:08:39.020 --> 00:08:42.980
+Às vezes, você usar tudo à risca pode mais é complicar o seu projeto
+
+172
+00:08:43.020 --> 00:08:45.980
+tendo em vista que o que você está fazendo é mais simples.
+
+173
+00:08:46.020 --> 00:08:46.980
+Maravilha, pessoal!
+
+174
+00:08:47.020 --> 00:08:49.980
+Então, feito isso aqui, a gente já entendeu o caso
+
+175
+00:08:50.020 --> 00:08:54.980
+que a gente está colocando justamente esse camaradinha
+
+176
+00:08:55.340 --> 00:08:57.340
+aqui para poder fazer a criação.
+
+177
+00:08:57.380 --> 00:09:05.340
+Inclusive, se eu quiser trabalhar com o conceito de DTO aqui,
+
+178
+00:09:05.380 --> 00:09:10.340
+se eu quiser, às vezes, trabalhar com esse camaradinha aqui,
+
+179
+00:09:10.380 --> 00:09:15.340
+eu posso fazer com que ele estenda
+
+180
+00:09:18.340 --> 00:09:21.340
+de Create Category Input.
+
+181
+00:09:25.340 --> 00:09:32.340
+E aqui eu passo o Create Category DTO.
+
+182
+00:09:32.380 --> 00:09:37.340
+Eu posso fazer isso também sem nenhum problema
+
+183
+00:09:38.340 --> 00:09:43.340
+num cenário em que, às vezes,
+
+184
+00:09:43.380 --> 00:09:46.340
+eu quero agregar outras validações aqui.
+
+185
+00:09:46.380 --> 00:09:48.340
+Eu tenho outros dados também que vão ser recebidos,
+
+186
+00:09:48.380 --> 00:09:50.340
+que eu vou fazer alguma coisa.
+
+187
+00:09:50.380 --> 00:09:54.340
+Eu poderia fazer isso também, mas eu vou tirar
+
+188
+00:09:54.700 --> 00:09:56.700
+isso daqui.
+
+189
+00:09:59.700 --> 00:10:03.700
+Inclusive, até para ficar melhor,
+
+190
+00:10:03.740 --> 00:10:09.700
+a gente poderia deixar como exemplo.
+
+191
+00:10:09.740 --> 00:10:12.700
+Eu não quero deixar nada confuso aqui.
+
+192
+00:10:12.740 --> 00:10:14.700
+Se eu deixar aqui dessa forma,
+
+193
+00:10:14.740 --> 00:10:18.700
+a gente vai estar passando o tipo do input,
+
+194
+00:10:19.060 --> 00:10:24.060
+ou melhor, do tipo do DTO aqui para dentro.
+
+195
+00:10:24.100 --> 00:10:26.060
+Eu não deixo problema dessa forma também,
+
+196
+00:10:26.100 --> 00:10:29.060
+porque a gente vai acabar usando uma forma assim para o update.
+
+197
+00:10:29.100 --> 00:10:31.060
+Então, eu vou acabar deixando dessa forma.
+
+198
+00:10:31.100 --> 00:10:35.060
+Mas tanto faz aqui passar o input ou o DTO,
+
+199
+00:10:35.100 --> 00:10:40.060
+que é um objeto que vai ser a mesma coisa.
+
+200
+00:10:40.100 --> 00:10:43.060
+Mas a gente tem que entender também outro cenário,
+
+201
+00:10:43.100 --> 00:10:48.060
+que às vezes a minha necessidade do que eu quero validar
+
+202
+00:10:48.460 --> 00:10:52.420
+na minha requisição é diferente do que eu quero passar para o meu input.
+
+203
+00:10:52.460 --> 00:10:54.420
+Então, muitas vezes, a gente pode também ter um DTO
+
+204
+00:10:54.460 --> 00:10:58.420
+que valida algumas informações
+
+205
+00:10:58.460 --> 00:11:03.420
+e deixar os outros dados para serem validados
+
+206
+00:11:03.460 --> 00:11:07.420
+pelo input do use case também.
+
+207
+00:11:07.460 --> 00:11:12.420
+A gente vai ver como ter esses dois tipos de validações aqui.
+
+208
+00:11:12.460 --> 00:11:14.420
+A gente vai ter uma validação específica aqui
+
+209
+00:11:14.460 --> 00:11:17.420
+e essa validação do input,
+
+210
+00:11:17.820 --> 00:11:19.780
+mesmo assim, utilizando a estrutura do NASH
+
+211
+00:11:19.820 --> 00:11:22.780
+para ele poder retornar o 4.2.2,
+
+212
+00:11:22.820 --> 00:11:24.780
+como a gente está acostumado,
+
+213
+00:11:24.820 --> 00:11:27.780
+que ele vai se realizar bonitinho ali com o caso ali dentro todos os dias.
+
+214
+00:11:27.820 --> 00:11:28.780
+Então, pessoal, vamos seguir na nossa saga.
+
+215
+00:11:28.820 --> 00:11:30.780
+É isso aí e até a próxima.
+

@@ -1,0 +1,1122 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.000
+Salve das belezas! Continuamos aqui no nosso CodeFlix,
+
+2
+00:00:04.040 --> 00:00:06.000
+ou seja, diminuindo o catálogo.
+
+3
+00:00:06.040 --> 00:00:10.000
+Vamos agora falar sobre o retry que nós vamos implementar aqui,
+
+4
+00:00:10.040 --> 00:00:13.000
+ou seja, para poder reprocessar mensagens que falharam,
+
+5
+00:00:13.040 --> 00:00:15.000
+que a gente não conseguiu processar.
+
+6
+00:00:15.040 --> 00:00:18.000
+A questão, como eu falei, não é se vai falhar.
+
+7
+00:00:18.040 --> 00:00:21.000
+Vai falhar, não tem como. A gente trabalha com mensageria,
+
+8
+00:00:21.040 --> 00:00:24.000
+tem rede envolvida, tem um monte de outros fatores,
+
+9
+00:00:24.040 --> 00:00:27.000
+a gente vai ter erros.
+
+10
+00:00:27.000 --> 00:00:31.000
+E nós precisamos saber muito bem reprocessar esses erros.
+
+11
+00:00:31.040 --> 00:00:35.000
+Eu quero voltar lá para aquele...
+
+12
+00:00:35.040 --> 00:00:38.000
+para aquele diagrama que a gente tinha criado.
+
+13
+00:00:38.040 --> 00:00:41.000
+Nós falamos aqui de duas estratégias.
+
+14
+00:00:41.040 --> 00:00:44.000
+Nós vamos utilizar um plugin para poder fazer o retry,
+
+15
+00:00:44.040 --> 00:00:48.000
+um plugin oficial da galera que mantém o RAPTMQ,
+
+16
+00:00:48.040 --> 00:00:51.000
+mas nós podemos também usar as dead letters
+
+17
+00:00:51.040 --> 00:00:54.000
+como estratégia de retry.
+
+18
+00:00:55.000 --> 00:00:58.000
+Os plugins, eles simplificam...
+
+19
+00:01:01.040 --> 00:01:03.000
+a estratégia de retry,
+
+20
+00:01:03.040 --> 00:01:08.000
+porque quando você consome a mensagem e tem um erro,
+
+21
+00:01:08.040 --> 00:01:11.000
+você republica ela com um tempo
+
+22
+00:01:11.040 --> 00:01:14.000
+para ela poder chegar na fila novamente.
+
+23
+00:01:14.040 --> 00:01:17.000
+Inclusive, você pode até atrasar
+
+24
+00:01:17.040 --> 00:01:20.000
+a primeira publicação dela ali
+
+25
+00:01:20.040 --> 00:01:23.000
+uns segundos, 20, 30 minutos, etc.
+
+26
+00:01:23.040 --> 00:01:28.000
+Então, a gente acaba tendo essa delayed exchange,
+
+27
+00:01:28.040 --> 00:01:31.000
+ela vai ter uma tabela com essas mensagens,
+
+28
+00:01:31.040 --> 00:01:34.000
+com o tempo ali, e ela vai controlando
+
+29
+00:01:34.040 --> 00:01:38.000
+quando ela vai mandando para Kiwi.
+
+30
+00:01:39.040 --> 00:01:43.000
+Esse aqui é o link da Libia,
+
+31
+00:01:43.040 --> 00:01:45.000
+que é oficial aqui do RAPTMQ,
+
+32
+00:01:45.040 --> 00:01:49.000
+que tem toda a documentação dela e etc.
+
+33
+00:01:49.040 --> 00:01:53.000
+E como a gente está lidando aqui sempre com
+
+34
+00:01:53.040 --> 00:01:57.000
+recomendações e pensamentos de arquitetura
+
+35
+00:01:57.040 --> 00:02:00.000
+com grandes aplicações, recomendo também que você leia
+
+36
+00:02:00.040 --> 00:02:03.000
+esse link que eu vou deixar aqui,
+
+37
+00:02:03.040 --> 00:02:07.000
+ele está logo aqui no começo,
+
+38
+00:02:08.000 --> 00:02:11.000
+que são as limitações desse plugin.
+
+39
+00:02:11.040 --> 00:02:14.000
+Nada é perfeito, dead letter não é perfeito,
+
+40
+00:02:14.040 --> 00:02:16.000
+o plugin também não é perfeito.
+
+41
+00:02:16.000 --> 00:02:19.000
+O pessoal está pensando no novo redesign
+
+42
+00:02:19.040 --> 00:02:21.000
+para poder melhorar o desempenho,
+
+43
+00:02:21.040 --> 00:02:24.000
+adicionar métricas ali no momento que
+
+44
+00:02:24.040 --> 00:02:28.000
+essa exchange delayed acaba recebendo as informações,
+
+45
+00:02:28.040 --> 00:02:31.000
+e também para poder otimizar a replicação e etc.
+
+46
+00:02:31.040 --> 00:02:33.000
+Então, dê uma lida aqui.
+
+47
+00:02:33.040 --> 00:02:35.000
+Então, podem ter cenários, principalmente
+
+48
+00:02:35.040 --> 00:02:39.000
+se você está usando o novo modo
+
+49
+00:02:39.040 --> 00:02:43.000
+do RAPTMQ com streams, pode não ser recomendado
+
+50
+00:02:43.040 --> 00:02:45.000
+você usar esse plugin.
+
+51
+00:02:46.000 --> 00:02:49.000
+A gente pode ter cenários que você utiliza
+
+52
+00:02:49.040 --> 00:02:53.000
+uma escala grande de mensagens
+
+53
+00:02:53.040 --> 00:02:55.000
+para poder fazer agendamento delas,
+
+54
+00:02:55.040 --> 00:02:59.000
+e aí você quer ter controle sobre o que está acontecendo.
+
+55
+00:02:59.040 --> 00:03:03.000
+Então, você pode ter que ratear um pouco
+
+56
+00:03:03.040 --> 00:03:05.000
+para poder trabalhar com esse cara,
+
+57
+00:03:05.040 --> 00:03:08.000
+mas para poder fazer retry, ele é excelente.
+
+58
+00:03:08.040 --> 00:03:11.000
+O volume de mensagens vai ser bem menor,
+
+59
+00:03:11.040 --> 00:03:14.000
+a gente não vai precisar ter o controle
+
+60
+00:03:14.000 --> 00:03:16.000
+de métricas em cima disso, enfim.
+
+61
+00:03:16.040 --> 00:03:21.000
+Então, fica aí o overview sobre a biblioteca,
+
+62
+00:03:21.040 --> 00:03:24.000
+deixando sempre claro que nada é perfeito.
+
+63
+00:03:24.040 --> 00:03:26.000
+A Deadlier também tem os seus devidos problemas
+
+64
+00:03:26.040 --> 00:03:31.000
+com sua fila original, ela pode mudar,
+
+65
+00:03:31.040 --> 00:03:35.000
+ela vai armazenando ali um monte de mensagens,
+
+66
+00:03:35.040 --> 00:03:36.000
+aí você tem que fazer mudanças,
+
+67
+00:03:36.040 --> 00:03:38.000
+e aí vai quebrar o comportamento,
+
+68
+00:03:38.040 --> 00:03:42.000
+mas se não der para você poder usar um retry,
+
+69
+00:03:42.040 --> 00:03:45.000
+se você não quiser usar também um retry com o plugin,
+
+70
+00:03:45.040 --> 00:03:47.000
+você pode usar com o próprio Deadletter.
+
+71
+00:03:47.040 --> 00:03:51.000
+Vai ser muito do que eu vou passar da lógica
+
+72
+00:03:51.040 --> 00:03:53.000
+com esse retry aqui.
+
+73
+00:03:53.040 --> 00:03:59.000
+A gente acaba publicando aí na Deadletter Queue,
+
+74
+00:03:59.040 --> 00:04:03.000
+aí ela vai com o tempo aqui para a nossa fila original,
+
+75
+00:04:03.040 --> 00:04:06.000
+e aí no header dela sempre vai ter um contador
+
+76
+00:04:06.040 --> 00:04:07.000
+de quantas vezes ela está passando,
+
+77
+00:04:07.040 --> 00:04:10.000
+aí você define o número de vezes
+
+78
+00:04:10.040 --> 00:04:16.000
+máximas que você vai tentar reprocessar, enfim.
+
+79
+00:04:16.040 --> 00:04:19.000
+Se quiser, a gente pode até fazer um módulo extra
+
+80
+00:04:19.040 --> 00:04:23.000
+com técnicas mais apuradas e avançadas ali com o NERSC.
+
+81
+00:04:23.040 --> 00:04:28.000
+Mas vamos dar uma brincada aqui com o próprio ReptMQ,
+
+82
+00:04:28.040 --> 00:04:32.000
+eu vou entrar aqui no docker,
+
+83
+00:04:32.040 --> 00:04:35.000
+compose, exec, ReptMQ, bash,
+
+84
+00:04:35.040 --> 00:04:38.000
+mas eu não vou fazer isso diretamente
+
+85
+00:04:38.000 --> 00:04:40.000
+porque tem o DevContainer,
+
+86
+00:04:40.040 --> 00:04:44.000
+então eu posso chegar aqui no container do ReptMQ,
+
+87
+00:04:44.040 --> 00:04:48.000
+é só a gente achar esse cara, né?
+
+88
+00:04:48.040 --> 00:04:50.000
+Cadê?
+
+89
+00:04:50.040 --> 00:04:52.000
+ReptMQ, esse aqui é o ReptMQ.
+
+90
+00:04:52.040 --> 00:04:55.000
+Então, vou fazer uma teste em New Window,
+
+91
+00:04:55.040 --> 00:04:58.000
+ele já vai me dar aqui o console.
+
+92
+00:04:59.000 --> 00:05:03.000
+Ele está instalando aqui pela primeira vez, né?
+
+93
+00:05:09.000 --> 00:05:11.000
+Foi aqui, ó.
+
+94
+00:05:15.000 --> 00:05:18.000
+Vamos abrir um terminal.
+
+95
+00:05:18.040 --> 00:05:21.000
+A gente vai rodar um comandinho,
+
+96
+00:05:21.040 --> 00:05:24.000
+e a gente vai ver aqui,
+
+97
+00:05:25.000 --> 00:05:29.000
+a gente vai rodar um comandinho
+
+98
+00:05:29.040 --> 00:05:32.000
+que vai ser justamente para poder listar
+
+99
+00:05:32.040 --> 00:05:34.000
+os diretórios dos plugins.
+
+100
+00:05:34.040 --> 00:05:37.000
+Eu quero mostrar para vocês como se instala
+
+101
+00:05:37.040 --> 00:05:39.000
+plugins aqui.
+
+102
+00:05:39.040 --> 00:05:41.000
+Então, se eu rodar esse diretório,
+
+103
+00:05:41.040 --> 00:05:44.000
+ele vai dar a resposta ali aonde que
+
+104
+00:05:44.040 --> 00:05:48.000
+ele está armazenando os plugins do ReptMQ,
+
+105
+00:05:48.040 --> 00:05:52.000
+e tem uma outra pasta que são os plugins
+
+106
+00:05:52.040 --> 00:05:53.000
+que estão habilitados.
+
+107
+00:05:53.040 --> 00:05:55.000
+Na verdade, isso aqui não é uma pasta,
+
+108
+00:05:55.040 --> 00:05:56.000
+é um arquivo.
+
+109
+00:05:56.040 --> 00:05:58.000
+Se eu fizer um catch nela,
+
+110
+00:05:58.040 --> 00:06:00.000
+ele tem ali como se fosse um array
+
+111
+00:06:00.040 --> 00:06:01.000
+dos plugins habilitados.
+
+112
+00:06:01.040 --> 00:06:03.000
+Então, tem o plugin do Management
+
+113
+00:06:03.040 --> 00:06:05.000
+e do Prometheus, se eu quiser fazer
+
+114
+00:06:05.040 --> 00:06:08.000
+a integração aí com o Prometheus.
+
+115
+00:06:08.040 --> 00:06:10.000
+Então, para poder fazer a instalação
+
+116
+00:06:10.040 --> 00:06:13.000
+de um plugin, pode ser um plugin que já
+
+117
+00:06:15.040 --> 00:06:17.000
+a gente consiga fazer habilitação.
+
+118
+00:06:17.040 --> 00:06:19.000
+Ele está offline, eu consigo fazer
+
+119
+00:06:19.040 --> 00:06:21.000
+a habilitação dele, é só rodar
+
+120
+00:06:21.000 --> 00:06:25.000
+um comandinho como o ReptMQ Plugins Enable,
+
+121
+00:06:25.040 --> 00:06:27.000
+mas esse plugin não está presente,
+
+122
+00:06:27.040 --> 00:06:29.000
+tem que fazer o download dele.
+
+123
+00:06:29.040 --> 00:06:31.000
+Então, o que a gente acaba fazendo aqui?
+
+124
+00:06:31.040 --> 00:06:35.000
+Vem em GitHub Releases,
+
+125
+00:06:35.040 --> 00:06:37.000
+que ele vai mostrar aqui todas as tags,
+
+126
+00:06:37.040 --> 00:06:41.000
+como a gente está usando a versão 3.8.
+
+127
+00:06:41.040 --> 00:06:43.000
+Aí eu pegaria aqui, por exemplo,
+
+128
+00:06:43.040 --> 00:06:45.000
+a 3.8.17, tem os assets,
+
+129
+00:06:45.040 --> 00:06:49.000
+e aí tem o plugin aqui construído
+
+130
+00:06:49.000 --> 00:06:52.000
+aí com o Erlang.
+
+131
+00:06:52.040 --> 00:06:55.000
+Então, eu baixo esse plugin exatamente
+
+132
+00:06:55.040 --> 00:06:57.000
+para a pasta de plugins aqui,
+
+133
+00:06:57.040 --> 00:07:01.000
+e aí roda aquele comando que está
+
+134
+00:07:04.000 --> 00:07:05.000
+presente aqui.
+
+135
+00:07:05.040 --> 00:07:07.000
+Ele sabe lá que vai procurar o plugin
+
+136
+00:07:07.040 --> 00:07:11.000
+na pasta e faz a habilitação dele
+
+137
+00:07:11.040 --> 00:07:12.000
+e fica disponível.
+
+138
+00:07:12.040 --> 00:07:14.000
+Sem esse plugin, não tem como a gente
+
+139
+00:07:14.040 --> 00:07:16.000
+fazer essa estratégia aí do
+
+140
+00:07:16.000 --> 00:07:18.000
+delete message.
+
+141
+00:07:18.040 --> 00:07:20.000
+Mas a gente não vai ficar fazendo isso
+
+142
+00:07:20.040 --> 00:07:23.000
+de forma manual, porque senão,
+
+143
+00:07:23.040 --> 00:07:25.000
+toda vez que eu reinicio esse container,
+
+144
+00:07:25.040 --> 00:07:27.000
+eu vou perder essas configurações.
+
+145
+00:07:27.040 --> 00:07:29.000
+Então, a gente vai fazer o seguinte,
+
+146
+00:07:29.040 --> 00:07:32.000
+eu vou chegar aqui na minha aplicação,
+
+147
+00:07:32.040 --> 00:07:35.000
+eu vou criar uma pasta ReptMQ,
+
+148
+00:07:39.000 --> 00:07:42.000
+e a gente vai criar um Dockerfile.
+
+149
+00:07:42.040 --> 00:07:44.000
+Eu já tenho esse Dockerfile pronto aqui,
+
+150
+00:07:44.000 --> 00:07:46.000
+na verdade, muito simples,
+
+151
+00:07:46.040 --> 00:07:48.000
+apenas mastigando tudo isso
+
+152
+00:07:48.040 --> 00:07:49.000
+que deve ser feito.
+
+153
+00:07:49.040 --> 00:07:51.000
+Então, vamos criar aqui
+
+154
+00:07:53.000 --> 00:07:55.000
+um Dockerfile,
+
+155
+00:07:59.000 --> 00:08:02.000
+que é justamente pegando a mesma imagem
+
+156
+00:08:02.040 --> 00:08:05.000
+do ReptMQ 3.8 Management Alpine,
+
+157
+00:08:05.040 --> 00:08:08.000
+está lá no nosso próprio Docker Compose.
+
+158
+00:08:08.040 --> 00:08:10.000
+Então, com o wget,
+
+159
+00:08:10.040 --> 00:08:12.000
+que já vem nessa imagem,
+
+160
+00:08:12.000 --> 00:08:14.000
+nós vamos puxar a versão
+
+161
+00:08:14.040 --> 00:08:16.000
+do plugin lá 3.8.17,
+
+162
+00:08:16.040 --> 00:08:18.000
+copiei aquele endereço,
+
+163
+00:08:18.040 --> 00:08:20.000
+e depois, uma vez que eu fiz o download,
+
+164
+00:08:20.040 --> 00:08:22.000
+eu vou mover esse arquivo
+
+165
+00:08:22.040 --> 00:08:25.000
+para a pasta de plugins.
+
+166
+00:08:25.040 --> 00:08:27.000
+Estou movendo até com o nome,
+
+167
+00:08:27.040 --> 00:08:29.000
+tirando ali a questão da versão.
+
+168
+00:08:29.040 --> 00:08:32.000
+E aí se roda o ReptMQPluginsEnabled
+
+169
+00:08:32.040 --> 00:08:34.000
+mais o nome do plugin.
+
+170
+00:08:34.040 --> 00:08:36.000
+Então, agora fica fácil
+
+171
+00:08:36.040 --> 00:08:39.000
+que a gente vai chegar aqui,
+
+172
+00:08:39.040 --> 00:08:41.000
+não vou usar mais
+
+173
+00:08:42.000 --> 00:08:48.000
+imagem, vou usar build.barra.docker.reptmq.
+
+174
+00:08:49.000 --> 00:08:51.000
+E aqui no dev também,
+
+175
+00:08:52.000 --> 00:08:54.000
+a gente vai colocar
+
+176
+00:08:54.040 --> 00:08:56.000
+essa mesma configuração, show de bola.
+
+177
+00:08:56.040 --> 00:08:58.000
+ReptMQ bonitinho ali,
+
+178
+00:08:58.040 --> 00:09:00.000
+agora eu tenho que matar tudo.
+
+179
+00:09:00.040 --> 00:09:02.000
+Então, faz aí o rebuild,
+
+180
+00:09:03.000 --> 00:09:05.000
+e deixa ele subindo,
+
+181
+00:09:05.040 --> 00:09:08.000
+e a gente já vai ter essa possibilidade
+
+182
+00:09:08.040 --> 00:09:10.000
+de criar essas filas,
+
+183
+00:09:10.000 --> 00:09:12.000
+as exchanges delayed.
+
+184
+00:09:12.040 --> 00:09:14.000
+A questão é que o delayed
+
+185
+00:09:14.040 --> 00:09:17.000
+é aplicado na exchange.
+
+186
+00:09:20.000 --> 00:09:23.000
+Deixa ele fazer aqui o processo novamente.
+
+187
+00:09:24.000 --> 00:09:26.000
+Acredito que não deve
+
+188
+00:09:27.000 --> 00:09:29.000
+ser difícil.
+
+189
+00:09:30.000 --> 00:09:32.000
+Ah, tocou outro VS Code,
+
+190
+00:09:32.040 --> 00:09:36.000
+deixa eu fechar o outro do ReptMQ,
+
+191
+00:09:36.040 --> 00:09:38.000
+por isso que ele deu o erro ali.
+
+192
+00:09:38.000 --> 00:09:41.000
+E agora, vamos fazer aqui
+
+193
+00:09:44.000 --> 00:09:46.000
+o attach new window novamente,
+
+194
+00:09:46.040 --> 00:09:49.000
+mais fácil para poder entrar lá no ReptMQ.
+
+195
+00:09:51.000 --> 00:09:53.000
+Aí eu faço o comando,
+
+196
+00:09:53.040 --> 00:09:55.000
+deixa eu pegar o comando aqui para não errar.
+
+197
+00:10:03.000 --> 00:10:05.000
+Então, vou fazer aqui um catch.
+
+198
+00:10:06.000 --> 00:10:08.000
+Então, está aqui o nosso plugin.
+
+199
+00:10:09.000 --> 00:10:12.000
+Agora, vamos relogar no ReptMQ.
+
+200
+00:10:13.000 --> 00:10:15.000
+Ele está totalmente zerado.
+
+201
+00:10:16.000 --> 00:10:18.000
+E aí, nós podemos adicionar aqui
+
+202
+00:10:18.040 --> 00:10:20.000
+a nossa nova exchange,
+
+203
+00:10:20.040 --> 00:10:22.000
+e olha só o que a gente vai ter aqui.
+
+204
+00:10:22.040 --> 00:10:25.000
+Para poder habilitar essa nova exchange,
+
+205
+00:10:25.040 --> 00:10:28.000
+eu coloco o xDelayedMessage.
+
+206
+00:10:28.040 --> 00:10:30.000
+Então, eu tenho o tipo
+
+207
+00:10:30.040 --> 00:10:34.000
+direct, fanout, headers, topic e o delayedMessage.
+
+208
+00:10:36.000 --> 00:10:38.000
+Aí que eu vou colocar o nome dela,
+
+209
+00:10:38.040 --> 00:10:41.000
+por exemplo, de testDelayed.
+
+210
+00:10:48.000 --> 00:10:50.000
+Na verdade, eu preciso colocar
+
+211
+00:10:52.000 --> 00:10:54.000
+aqui o type dela,
+
+212
+00:10:54.040 --> 00:10:56.000
+que vai ser direct.
+
+213
+00:10:58.000 --> 00:11:02.000
+Na verdade, é esse nomezinho aqui.
+
+214
+00:11:03.000 --> 00:11:05.000
+Porque, no final das contas,
+
+215
+00:11:05.040 --> 00:11:07.000
+ela se comporta como
+
+216
+00:11:08.000 --> 00:11:10.000
+um desses tipos.
+
+217
+00:11:11.000 --> 00:11:13.000
+Então, olha só a diferença que ela ficou.
+
+218
+00:11:15.000 --> 00:11:17.000
+Eu coloquei o nome errado,
+
+219
+00:11:17.040 --> 00:11:19.000
+mas tudo bem.
+
+220
+00:11:19.040 --> 00:11:20.000
+Não importa.
+
+221
+00:11:20.040 --> 00:11:22.000
+Vamos criar uma fila de testes aqui.
+
+222
+00:11:24.000 --> 00:11:26.000
+testQueue,
+
+223
+00:11:26.040 --> 00:11:29.000
+testDelayed.
+
+224
+00:11:32.000 --> 00:11:34.000
+Meu dedo está escrevendo errado.
+
+225
+00:11:35.000 --> 00:11:37.000
+A gente vai fazer aqui
+
+226
+00:11:37.040 --> 00:11:39.000
+um bind qualquer.
+
+227
+00:11:39.040 --> 00:11:41.000
+Só que tem que pegar o nome da...
+
+228
+00:11:41.040 --> 00:11:43.000
+Deixa eu criar essa fila,
+
+229
+00:11:43.040 --> 00:11:45.000
+senão depois isso vai ficar até na memória
+
+230
+00:11:45.040 --> 00:11:47.000
+do meu browser.
+
+231
+00:11:49.000 --> 00:11:51.000
+Vou matar essa exchange aqui.
+
+232
+00:11:56.000 --> 00:12:01.000
+Então, testDelayed.
+
+233
+00:12:01.000 --> 00:12:02.000
+Agora está certinho.
+
+234
+00:12:02.040 --> 00:12:04.000
+Aí aqui o tipo dela.
+
+235
+00:12:05.000 --> 00:12:07.000
+Aí aqui vem o direct.
+
+236
+00:12:08.000 --> 00:12:09.000
+Pronto.
+
+237
+00:12:09.040 --> 00:12:11.000
+Aí eu vou fazer o bind.
+
+238
+00:12:11.040 --> 00:12:12.000
+Pode ser o tanto lá quanto aqui.
+
+239
+00:12:12.040 --> 00:12:13.000
+Tanto faz.
+
+240
+00:12:13.040 --> 00:12:15.000
+Aí teste.
+
+241
+00:12:15.040 --> 00:12:17.000
+Deixa eu copiar certo aqui.
+
+242
+00:12:20.000 --> 00:12:21.000
+Pronto.
+
+243
+00:12:21.040 --> 00:12:23.000
+Então,
+
+244
+00:12:23.040 --> 00:12:25.000
+aqui vem a nossa fila.
+
+245
+00:12:25.040 --> 00:12:27.000
+Vou colocar aqui, por exemplo,
+
+246
+00:12:28.000 --> 00:12:30.000
+teste, né? Beleza.
+
+247
+00:12:31.000 --> 00:12:35.000
+Então, nós temos o nosso bind feito.
+
+248
+00:12:37.000 --> 00:12:40.000
+Agora, na hora que a gente vai
+
+249
+00:12:40.040 --> 00:12:43.000
+fazer aqui a publicação,
+
+250
+00:12:47.000 --> 00:12:50.000
+vou publicar através da exchange.
+
+251
+00:12:50.040 --> 00:12:53.000
+Publicar na fila, eu não consigo fazer...
+
+252
+00:12:53.040 --> 00:12:56.000
+Está vendo que ele mostra aqui as mensagens delayed,
+
+253
+00:12:56.040 --> 00:12:58.000
+quantas que estão atrasadas?
+
+254
+00:12:58.000 --> 00:13:01.000
+Aí eu vou publicar na routing key test.
+
+255
+00:13:01.040 --> 00:13:04.000
+Aí aqui em headers eu coloco o xdelay.
+
+256
+00:13:04.040 --> 00:13:07.000
+E aí vai ser em milissegundos
+
+257
+00:13:07.040 --> 00:13:08.000
+o quanto que eu quero atrasar.
+
+258
+00:13:08.040 --> 00:13:09.000
+Então, olha só.
+
+259
+00:13:09.040 --> 00:13:11.000
+Vou colocar 5 segundos.
+
+260
+00:13:13.000 --> 00:13:14.000
+E aqui o payload.
+
+261
+00:13:14.040 --> 00:13:15.000
+Publico.
+
+262
+00:13:15.040 --> 00:13:16.000
+A mensagem foi publicada,
+
+263
+00:13:16.040 --> 00:13:18.000
+mas não foi roteada.
+
+264
+00:13:18.040 --> 00:13:20.000
+Então, ela não está aqui na fila.
+
+265
+00:13:20.040 --> 00:13:23.000
+Vamos esperar os 5 segundos
+
+266
+00:13:24.000 --> 00:13:25.000
+que ela tem que vir para cá.
+
+267
+00:13:25.040 --> 00:13:27.000
+Pronto. Chegou.
+
+268
+00:13:27.000 --> 00:13:29.000
+Então, posso definir aqui um tempo grande.
+
+269
+00:13:29.040 --> 00:13:31.000
+Ele tem uma tabela que ele vai
+
+270
+00:13:31.040 --> 00:13:33.000
+administrar ali por trás.
+
+271
+00:13:33.040 --> 00:13:34.000
+Então, isso aqui serve também
+
+272
+00:13:34.040 --> 00:13:36.000
+como um agendamento de mensagens.
+
+273
+00:13:36.040 --> 00:13:37.000
+Bem simples, né?
+
+274
+00:13:37.040 --> 00:13:39.000
+Desde que você tem o plugin.
+
+275
+00:13:39.040 --> 00:13:42.000
+Então, nós já conseguimos fazer esse retry.
+
+276
+00:13:42.040 --> 00:13:43.000
+E é isso que a gente vai implementar
+
+277
+00:13:43.040 --> 00:13:44.000
+a partir da próxima aula, pessoal.
+
+278
+00:13:44.040 --> 00:13:46.000
+Vamos evoluindo na nossa saga.
+
+279
+00:13:46.040 --> 00:13:47.000
+É isso aí.
+
+280
+00:13:47.040 --> 00:13:48.000
+E até a próxima.
+

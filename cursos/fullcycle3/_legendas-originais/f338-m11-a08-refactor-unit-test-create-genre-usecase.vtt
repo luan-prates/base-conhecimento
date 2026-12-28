@@ -1,0 +1,1046 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.140
+O que que eu vou fazer agora? O que que nós vamos fazer agora?
+
+2
+00:00:03.140 --> 00:00:08.120
+Vou fazer uma melhoria nas nossas exceptions, ou seja, quando não encontrar categoria.
+
+3
+00:00:08.120 --> 00:00:12.020
+Ou seja, a categoria que a gente está recebendo, lá do nosso DTO de entrada.
+
+4
+00:00:12.020 --> 00:00:16.440
+Se não tivesse a categoria no banco, ao invés de falar simplesmente exception found, categoria found,
+
+5
+00:00:16.440 --> 00:00:22.520
+eu vou passar o ID de qual ou quais categorias que não foram encontradas no banco, acho interessante isso.
+
+6
+00:00:22.520 --> 00:00:27.000
+Esse nível maior de detalhamento para o usuário depois saber, apresentar o problema disso,
+
+7
+00:00:27.000 --> 00:00:31.920
+é justamente porque eu não passei as categorias X, Y, Z, ou passei as categorias erradas.
+
+8
+00:00:31.920 --> 00:00:36.360
+O importante é esse feedback para depois que a gente vai consumir essa API.
+
+9
+00:00:36.360 --> 00:00:40.500
+Ok, então, o que que nós vamos fazer?
+
+10
+00:00:40.500 --> 00:00:48.220
+Vamos entrar aqui dentro de Search, User Case, General, vamos em nosso Create General.
+
+11
+00:00:48.220 --> 00:00:52.640
+Vou diminuir esse som aqui que está muito grande.
+
+12
+00:00:52.640 --> 00:00:58.480
+Aqui já tem um bug, não é um bug, mas é porque eu estou fazendo o commit e depois o return.
+
+13
+00:00:58.480 --> 00:01:02.280
+Eu pensei que eu ia pegar isso aqui no teste de integração.
+
+14
+00:01:02.280 --> 00:01:06.720
+Certo? Agora sim, estou fazendo o commit antes do return, agora funciona.
+
+15
+00:01:06.720 --> 00:01:09.840
+E o que a gente vai trabalhar efetivamente é aqui.
+
+16
+00:01:09.840 --> 00:01:13.900
+Eu não vou simplesmente tratar dessa forma aqui, eu vou usar algo mais completo.
+
+17
+00:01:13.900 --> 00:01:16.560
+Vou comentar, não, contra o Cacheio.
+
+18
+00:01:16.560 --> 00:01:20.680
+A gente tem que explorar a exception sim, mas não só a exception genérica.
+
+19
+00:01:20.680 --> 00:01:23.680
+Antes disso, deixa eu só voltar aqui no nosso repositor.
+
+20
+00:01:23.680 --> 00:01:27.040
+Vou abrir aqui.
+
+21
+00:01:27.040 --> 00:01:31.440
+Aqui eu fiz dessa forma, basta simplesmente fazer o plug, que não precisa do get.
+
+22
+00:01:31.440 --> 00:01:36.120
+Mas, ainda assim, mesmo utilizando o plug dessa forma aqui, ele ainda me retorna o collection.
+
+23
+00:01:36.120 --> 00:01:37.880
+Então, o que a gente pode fazer?
+
+24
+00:01:37.880 --> 00:01:40.840
+Como eu quero um array, está bem claro que eu quero um array,
+
+25
+00:01:40.840 --> 00:01:46.000
+embora ele não vai gerar uma exception em si, porque a collection é um array no final das contas,
+
+26
+00:01:46.000 --> 00:01:47.800
+a gente pode fazer aqui.
+
+27
+00:01:47.800 --> 00:01:52.080
+Então, array, para ter um tipo específico de array.
+
+28
+00:01:52.080 --> 00:01:54.600
+Isso aqui já resolve para a gente, agora eu sei que está funcionando.
+
+29
+00:01:54.600 --> 00:01:57.200
+Exatamente o que a gente tem que ser.
+
+30
+00:01:57.200 --> 00:02:00.680
+Então, vou rir desse bug, que a gente vai pegar depois, no teste de integração,
+
+31
+00:02:00.680 --> 00:02:03.440
+assim eu espero que eu vá pegar.
+
+32
+00:02:03.440 --> 00:02:05.680
+Agora, então, o que a gente vai fazer?
+
+33
+00:02:05.680 --> 00:02:11.480
+Eu vou comparar essa lista de IDs que eu recebi lá do nosso input, ou seja, que veio do usuário.
+
+34
+00:02:11.520 --> 00:02:14.560
+Aqui para a gente tem o que a gente tem no banco, eu vou fazer o count dessa forma,
+
+35
+00:02:14.560 --> 00:02:18.120
+mas tem várias maneiras de a gente fazer isso.
+
+36
+00:02:18.120 --> 00:02:21.920
+Uma delas é utilizar esse array diff.
+
+37
+00:02:21.920 --> 00:02:24.520
+Cadê? Diff, este.
+
+38
+00:02:24.520 --> 00:02:29.600
+Aqui a gente pode passar os dois arrays, ou seja, o array de entrada,
+
+39
+00:02:29.600 --> 00:02:33.480
+com o array com os IDs que eu tenho no banco.
+
+40
+00:02:33.480 --> 00:02:37.480
+Então, o que estiver diferente, esse é o cara que me retorna.
+
+41
+00:02:37.480 --> 00:02:44.280
+Aqui tem uma variável chamada array diff, ou seja, o que estiver diferente, ele me retorna.
+
+42
+00:02:44.280 --> 00:02:46.280
+Ele vai me retornar um array com tudo que estiver diferente, por exemplo,
+
+43
+00:02:46.280 --> 00:02:51.680
+esse aqui tem vários IDs a mais, então retorna apenas esses IDs a mais.
+
+44
+00:02:51.680 --> 00:02:53.880
+Então, agora o que a gente pode fazer?
+
+45
+00:02:53.880 --> 00:03:01.680
+Eu passo um if, seCount, ou seja, se a quantidade de itens diferentes for maior do que zero,
+
+46
+00:03:01.680 --> 00:03:05.280
+ele já vai entrar no nosso if, e aqui a gente faz uma lógica.
+
+47
+00:03:05.280 --> 00:03:07.480
+E nessa lógica, o que nós podemos fazer?
+
+48
+00:03:07.480 --> 00:03:11.080
+Eu vou criar uma mensagem, e essa mensagem eu vou falar assim, por exemplo,
+
+49
+00:03:11.080 --> 00:03:15.680
+se for uma categoria diferente, eu vou pular categória, passo o ID da categoria, not found.
+
+50
+00:03:15.680 --> 00:03:20.480
+Se for várias, eu vou passar categorias, as categorias, os IDs delas, separado por vírgula,
+
+51
+00:03:20.480 --> 00:03:24.280
+e com isso, então, eu passo not found, da mesma forma.
+
+52
+00:03:24.280 --> 00:03:27.280
+Então, eu vou criar aqui a formatação, criar aqui a nossa mensagem.
+
+53
+00:03:30.080 --> 00:03:35.080
+Eu vou utilizar o sprintf para a gente criar a nossa string de formatagem.
+
+54
+00:03:36.080 --> 00:03:42.080
+Vou só instalar a section, com a nossa mensagem.
+
+55
+00:03:43.080 --> 00:03:52.080
+E no sprintf, eu vou passar assim, porcentagem, string, para receber, por exemplo, o cadegor,
+
+56
+00:03:52.080 --> 00:03:57.080
+que vai ser o texto, depois a gente vai passar aqui uma string com as strings,
+
+57
+00:03:57.080 --> 00:04:03.080
+ou seja, com os IDs que estão diferentes, e no final, not found.
+
+58
+00:04:04.080 --> 00:04:08.080
+E agora a gente passa estes parâmetros, ou seja,
+
+59
+00:04:08.080 --> 00:04:12.080
+para esse primeiro aqui, eu vou verificar se essa quantidade é maior do que 1,
+
+60
+00:04:12.080 --> 00:04:16.080
+estou usando a linha de baixo, para visualmente melhor,
+
+61
+00:04:17.080 --> 00:04:20.080
+então, para esse primeiro string que eu quero formatar aqui,
+
+62
+00:04:20.080 --> 00:04:29.080
+eu pego aqui o nosso countArrayDiff, se for maior do que 1,
+
+63
+00:04:30.080 --> 00:04:35.080
+então, a gente retorna categorias.
+
+64
+00:04:35.080 --> 00:04:40.080
+Caso ao contrário, se for igual a 1, eu retorno categoria.
+
+65
+00:04:43.080 --> 00:04:48.080
+E para essa outra daqui, a gente passa o ID com todas as categorias que estão diferentes,
+
+66
+00:04:48.080 --> 00:04:50.080
+ou seja, que estão diferentes de um array para o outro.
+
+67
+00:04:50.080 --> 00:04:53.080
+Aqui eu posso usar o implode, para transformar isso aqui para um string.
+
+68
+00:04:53.080 --> 00:04:58.080
+Então eu faço implode, implode, pego o nosso array,
+
+69
+00:04:59.080 --> 00:05:03.080
+aliás, eu coloco aqui o separador, na verdade, em vírgula,
+
+70
+00:05:05.080 --> 00:05:09.080
+e aqui eu passo o nosso array.
+
+71
+00:05:09.080 --> 00:05:12.080
+Então eu quero formar um código, passo o array em C.
+
+72
+00:05:13.080 --> 00:05:17.080
+Vou transformar esse array em um string, separando por vírgula.
+
+73
+00:05:18.080 --> 00:05:20.080
+E é isso.
+
+74
+00:05:20.080 --> 00:05:22.080
+Agora a gente pode testar.
+
+75
+00:05:22.080 --> 00:05:24.080
+Se eu abrir o nosso teste aqui, vamos abrir o nosso teste,
+
+76
+00:05:24.080 --> 00:05:30.080
+o nosso teste de WaitGeneratedCase e UnitTest,
+
+77
+00:05:30.080 --> 00:05:34.080
+venho aqui, vou rodar, vai passar da mesma forma,
+
+78
+00:05:35.080 --> 00:05:39.080
+mas agora eu vou testar a nossa acceptance, só para ver mesmo o que vai acontecer.
+
+79
+00:05:39.080 --> 00:05:48.080
+Então aqui, eu vou passar um ID a mais no nosso input de TIO,
+
+80
+00:05:48.080 --> 00:05:50.080
+ou seja, um ID que não está no banco.
+
+81
+00:05:51.080 --> 00:05:54.080
+FakeID,
+
+82
+00:05:56.080 --> 00:05:58.080
+trouxAcceptance, tem que estar na mesma,
+
+83
+00:05:58.080 --> 00:06:00.080
+aí eu faço a mesma categoria,
+
+84
+00:06:00.080 --> 00:06:03.080
+FakeIDNotFound, esse é o passo 12.
+
+85
+00:06:03.080 --> 00:06:06.080
+Lembrando que você pode fazer um teste específico para testar isso,
+
+86
+00:06:06.080 --> 00:06:10.080
+para validar, justamente, esse teste que a gente está fazendo aqui.
+
+87
+00:06:12.080 --> 00:06:16.080
+FakeIDTroux.
+
+88
+00:06:19.080 --> 00:06:24.080
+Olha só, categoria, FakeID, FakeIDTrouxNotFound.
+
+89
+00:06:24.080 --> 00:06:25.080
+Perfeito.
+
+90
+00:06:26.080 --> 00:06:29.080
+Agora ficou muito mais líquido o porquê que a gente estourou essa acceptance.
+
+91
+00:06:29.080 --> 00:06:35.080
+Aí só para melhorar aqui então, já para zerar isso, já que está ok,
+
+92
+00:06:35.080 --> 00:06:38.080
+aqui a gente já viu que está ok, criou e não tem nenhum bug mais,
+
+93
+00:06:38.080 --> 00:06:42.080
+cogimos isso daqui, o commit, o backtack certinho,
+
+94
+00:06:42.080 --> 00:06:44.080
+melhoramos bastante essa mensagem,
+
+95
+00:06:44.080 --> 00:06:47.080
+lembrando que você pode pensar outras lógicas aí também, talvez seja até mais simples.
+
+96
+00:06:48.080 --> 00:06:50.080
+Então o que nós vamos fazer?
+
+97
+00:06:50.080 --> 00:06:52.080
+Deixa eu remover esse comentário aqui.
+
+98
+00:06:55.080 --> 00:06:57.080
+Eu vou só criar um outro teste.
+
+99
+00:06:58.080 --> 00:07:01.080
+É como a gente está fazendo o teste, que eu vou simplesmente copiar e colar os testes,
+
+100
+00:07:01.080 --> 00:07:04.080
+só para testar aqui essas questões de NotFound e etc.
+
+101
+00:07:04.080 --> 00:07:10.080
+Aí você pode reaproveitar, você jogar cada um entre eles aqui para um método específico,
+
+102
+00:07:10.080 --> 00:07:13.080
+para não ter que ficar criando um mock duas vezes em dois métodos diferentes.
+
+103
+00:07:14.080 --> 00:07:17.080
+Como eu já vou ter mais de um teste nesse cara aqui,
+
+104
+00:07:18.080 --> 00:07:20.080
+eu vou...
+
+105
+00:07:26.080 --> 00:07:28.080
+utilizar o paired up,
+
+106
+00:07:33.080 --> 00:07:35.080
+fazer um mock reaproved.
+
+107
+00:07:41.080 --> 00:07:44.080
+Vou duplicar esse cara aqui e depois a gente vê o que é que eu posso aproveitar.
+
+108
+00:07:48.080 --> 00:07:52.080
+A gente vai fazer um teste createExceptions.
+
+109
+00:07:57.080 --> 00:07:59.080
+A gente testou justamente a exception.
+
+110
+00:07:59.080 --> 00:08:02.080
+Nesse caso aqui a gente está passando os valores fakes,
+
+111
+00:08:02.080 --> 00:08:05.080
+a gente poderia estar fazendo dois testes para pegar,
+
+112
+00:08:05.080 --> 00:08:07.080
+e aqui eu vou deixar a pasta certinha.
+
+113
+00:08:09.080 --> 00:08:11.080
+Só que nesse caso aqui a gente fez a exception.
+
+114
+00:08:11.080 --> 00:08:14.080
+Então eu faço aqui um list, um gif,
+
+115
+00:08:17.080 --> 00:08:19.080
+setException.
+
+116
+00:08:32.080 --> 00:08:34.080
+Então qual é a excepção que a gente espera?
+
+117
+00:08:34.080 --> 00:08:38.080
+É justamente a nossa NotFoundException,
+
+118
+00:08:38.080 --> 00:08:40.080
+que está lá no nosso tamanho.
+
+119
+00:08:40.080 --> 00:08:43.080
+Então a gente espera que estoure essa excepção aqui.
+
+120
+00:08:44.080 --> 00:08:48.080
+Vou só pastar aqui e depois a gente pensa como a gente reaproveita esses carinhas aqui,
+
+121
+00:08:48.080 --> 00:08:50.080
+ou seja, esses mockers que a gente criou.
+
+122
+00:08:51.080 --> 00:08:53.080
+Passou certinho, então está esperando a nossa excepção.
+
+123
+00:08:53.080 --> 00:08:55.080
+E agora você pode, por exemplo,
+
+124
+00:08:55.080 --> 00:08:58.080
+a gente está criando aqui um mock da entidade da mesma forma.
+
+125
+00:08:58.080 --> 00:09:00.080
+Então eu pego isso daqui,
+
+126
+00:09:00.080 --> 00:09:02.080
+dou um ctrl c,
+
+127
+00:09:02.080 --> 00:09:04.080
+crio aqui abaixo,
+
+128
+00:09:05.080 --> 00:09:10.080
+um private function mockTest.
+
+129
+00:09:14.080 --> 00:09:16.080
+E aqui a gente retorna isso.
+
+130
+00:09:18.080 --> 00:09:20.080
+mockTest.
+
+131
+00:09:25.080 --> 00:09:28.080
+Eu venho aqui, onde a gente mocou a entidade,
+
+132
+00:09:28.080 --> 00:09:31.080
+faço simplesmente um gif.
+
+133
+00:09:36.080 --> 00:09:38.080
+mockTest.
+
+134
+00:09:39.080 --> 00:09:42.080
+Como eu utilizo ela apenas aqui, eu já posso ir direto.
+
+135
+00:09:42.080 --> 00:09:44.080
+Eu vou tentar dar uma enxugada interessante aqui.
+
+136
+00:09:46.080 --> 00:09:50.080
+Até essa ideia a gente poderia jogar em um método específico para fazer isso,
+
+137
+00:09:50.080 --> 00:09:52.080
+não ter que duplicar.
+
+138
+00:09:53.080 --> 00:09:56.080
+Próximo vamos pegar aqui o nosso mockRepositor,
+
+139
+00:09:56.080 --> 00:09:59.080
+já que era o mesmo nos dois métodos.
+
+140
+00:10:09.080 --> 00:10:11.080
+mockRepositor.
+
+141
+00:10:17.080 --> 00:10:19.080
+Eu estou utilizando aqui,
+
+142
+00:10:19.080 --> 00:10:21.080
+como estou utilizando apenas aqui,
+
+143
+00:10:21.080 --> 00:10:24.080
+eu já jogo direto, faço um gif, mockRepositor.
+
+144
+00:10:30.080 --> 00:10:32.080
+Vou teletar isso daqui também,
+
+145
+00:10:32.080 --> 00:10:34.080
+já estou dando uma enxugada bem interessante.
+
+146
+00:10:34.080 --> 00:10:36.080
+Vamos agora mocar a nossa transição.
+
+147
+00:10:37.080 --> 00:10:41.080
+Aqui eu já jogo um gif, mockTransaction.
+
+148
+00:10:44.080 --> 00:10:46.080
+Vamos implementar a nossa mockTransaction.
+
+149
+00:11:07.080 --> 00:11:09.080
+Perfeito.
+
+150
+00:11:23.080 --> 00:11:25.080
+O que mais a gente pode melhorar?
+
+151
+00:11:29.080 --> 00:11:31.080
+O nosso mockCategoryRepositor também,
+
+152
+00:11:31.080 --> 00:11:33.080
+a gente pode jogar ele para um método,
+
+153
+00:11:33.080 --> 00:11:35.080
+já que eu estou utilizando ele em ambos os lugares,
+
+154
+00:11:35.080 --> 00:11:37.080
+já que eu estou utilizando ele em ambos os lugares,
+
+155
+00:11:38.080 --> 00:11:45.080
+eu que deixo o nosso mockCategoryRepositor.
+
+156
+00:12:05.080 --> 00:12:07.080
+Já que eu preciso desse UID,
+
+157
+00:12:07.080 --> 00:12:09.080
+eu vou jogar esse UID também,
+
+158
+00:12:09.080 --> 00:12:11.080
+para um método específico.
+
+159
+00:12:17.080 --> 00:12:19.080
+Apesar que o UID,
+
+160
+00:12:19.080 --> 00:12:21.080
+eu vou precisar comprar ele depois,
+
+161
+00:12:21.080 --> 00:12:23.080
+então eu vou recebê-lo aqui.
+
+162
+00:12:29.080 --> 00:12:31.080
+Vai precisar comprar ele depois,
+
+163
+00:12:31.080 --> 00:12:33.080
+então eu vou receber ele aqui.
+
+164
+00:12:35.080 --> 00:12:37.080
+Vou usar o mesmo UID.
+
+165
+00:12:37.080 --> 00:12:39.080
+Vou gerar o UID aqui mesmo,
+
+166
+00:12:39.080 --> 00:12:41.080
+o próprio método.
+
+167
+00:12:45.080 --> 00:12:47.080
+Vamos ver aqui,
+
+168
+00:12:47.080 --> 00:12:49.080
+o nosso mockRepositor.
+
+169
+00:12:49.080 --> 00:12:51.080
+Perfeito.
+
+170
+00:12:53.080 --> 00:12:55.080
+Até o nosso useCase aqui,
+
+171
+00:12:55.080 --> 00:12:57.080
+como ele vai ser bem semelhante,
+
+172
+00:12:57.080 --> 00:12:59.080
+a gente poderia jogar ele para um método específico,
+
+173
+00:12:59.080 --> 00:13:01.080
+mas aqui está tranquilo.
+
+174
+00:13:01.080 --> 00:13:03.080
+O que é que eu faço agora?
+
+175
+00:13:03.080 --> 00:13:05.080
+Eu vou fazer isso aqui,
+
+176
+00:13:05.080 --> 00:13:07.080
+antes de jogar esse teste.
+
+177
+00:13:07.080 --> 00:13:09.080
+Vamos ver aqui, vamos ver por quê.
+
+178
+00:13:15.080 --> 00:13:17.080
+Bem, o nosso mock recebeu o UID.
+
+179
+00:13:33.080 --> 00:13:35.080
+A gente está utilizando o nosso mockEntity.
+
+180
+00:13:41.080 --> 00:13:43.080
+O nosso mockRepositor está recebendo o nosso mockEntity.
+
+181
+00:13:43.080 --> 00:13:45.080
+Eu também vou ter que receber o UID,
+
+182
+00:13:45.080 --> 00:13:47.080
+porque eu preciso passar aqui.
+
+183
+00:13:51.080 --> 00:13:53.080
+Eu passo esse UID.
+
+184
+00:13:55.080 --> 00:13:57.080
+Agora eu volto lá, que está dando erro.
+
+185
+00:13:57.080 --> 00:13:59.080
+E aqui a gente passa o nosso UID.
+
+186
+00:14:03.080 --> 00:14:05.080
+Depois é até gerar no construtor,
+
+187
+00:14:05.080 --> 00:14:07.080
+é jogar ele no atributo aí.
+
+188
+00:14:07.080 --> 00:14:09.080
+É de cada caso.
+
+189
+00:14:09.080 --> 00:14:11.080
+A gente vai passar ele em cada método,
+
+190
+00:14:11.080 --> 00:14:13.080
+mas o importante é ir enxugando bastante esse cara daqui.
+
+191
+00:14:13.080 --> 00:14:15.080
+Não tem nenhum erro aqui, pelo menos no 1.8.
+
+192
+00:14:15.080 --> 00:14:17.080
+Volto o teste.
+
+193
+00:14:17.080 --> 00:14:19.080
+Falhou. O importante é por quê?
+
+194
+00:14:19.080 --> 00:14:21.080
+MockTransaction.
+
+195
+00:14:21.080 --> 00:14:23.080
+DefinePropertyMockTransaction.
+
+196
+00:14:27.080 --> 00:14:29.080
+O nosso MockTransaction.
+
+197
+00:14:33.080 --> 00:14:35.080
+Pode jogar para depois, para outro método,
+
+198
+00:14:35.080 --> 00:14:37.080
+mas vamos ver.
+
+199
+00:14:39.080 --> 00:14:41.080
+Aqui, MockTransaction.
+
+200
+00:14:41.080 --> 00:14:43.080
+É um método.
+
+201
+00:14:45.080 --> 00:14:47.080
+E está passando. Perfeito.
+
+202
+00:14:47.080 --> 00:14:49.080
+E só para
+
+203
+00:14:49.080 --> 00:14:51.080
+zerar aqui,
+
+204
+00:14:51.080 --> 00:14:53.080
+tem esse mock que eu vou jogar ele para um
+
+205
+00:14:53.080 --> 00:14:55.080
+outro método.
+
+206
+00:15:03.080 --> 00:15:05.080
+Vamos colocar aqui o nosso...
+
+207
+00:15:29.080 --> 00:15:31.080
+A gente também precisa do
+
+208
+00:15:31.080 --> 00:15:33.080
+UID.
+
+209
+00:15:45.080 --> 00:15:47.080
+Que bela reduzida, hein?
+
+210
+00:15:47.080 --> 00:15:49.080
+Modo de novo.
+
+211
+00:15:49.080 --> 00:15:51.080
+Vou copiar agora aqui.
+
+212
+00:15:55.080 --> 00:15:57.080
+Para cá.
+
+213
+00:16:01.080 --> 00:16:03.080
+Tudo isso.
+
+214
+00:16:03.080 --> 00:16:05.080
+Tudo isso.
+
+215
+00:16:07.080 --> 00:16:09.080
+Deixa a nossa set lá em cima.
+
+216
+00:16:09.080 --> 00:16:11.080
+Antes de criar aqui nosso class.
+
+217
+00:16:13.080 --> 00:16:15.080
+Perfeito, perfeito, perfeito.
+
+218
+00:16:15.080 --> 00:16:17.080
+Até aqui eu vou copiar também.
+
+219
+00:16:17.080 --> 00:16:19.080
+Neste caso.
+
+220
+00:16:19.080 --> 00:16:21.080
+Não precisa acerte aqui no final.
+
+221
+00:16:29.080 --> 00:16:31.080
+Não precisa acerte aqui no final.
+
+222
+00:16:31.080 --> 00:16:33.080
+O importante para a minha história é
+
+223
+00:16:33.080 --> 00:16:35.080
+se acerto, é o que está valendo.
+
+224
+00:16:37.080 --> 00:16:39.080
+Neste input de show,
+
+225
+00:16:39.080 --> 00:16:41.080
+a gente só vai passar aqui.
+
+226
+00:16:41.080 --> 00:16:43.080
+A gente está passando um...
+
+227
+00:16:43.080 --> 00:16:45.080
+MockCreateInputShow.
+
+228
+00:16:45.080 --> 00:16:47.080
+Esse id aqui,
+
+229
+00:16:47.080 --> 00:16:49.080
+eu vou chamar de
+
+230
+00:16:49.080 --> 00:16:51.080
+Ids, categoria Ids.
+
+231
+00:16:55.080 --> 00:16:57.080
+Vai ser um array.
+
+232
+00:16:57.080 --> 00:16:59.080
+Ele me permite
+
+233
+00:16:59.080 --> 00:17:01.080
+passar de forma fake esses valores.
+
+234
+00:17:01.080 --> 00:17:03.080
+Então aqui eu passo um array.
+
+235
+00:17:05.080 --> 00:17:07.080
+Deu erro lá no nosso primeiro.
+
+236
+00:17:07.080 --> 00:17:09.080
+Aqui eu mudei o formato dele.
+
+237
+00:17:11.080 --> 00:17:13.080
+A gente tem que passar um array.
+
+238
+00:17:15.080 --> 00:17:17.080
+Modelo aqui de novo, só para ver.
+
+239
+00:17:17.080 --> 00:17:19.080
+Está passando.
+
+240
+00:17:19.080 --> 00:17:21.080
+Beleza.
+
+241
+00:17:21.080 --> 00:17:23.080
+Neste daqui, para a gente conseguir fazer a nossa
+
+242
+00:17:23.080 --> 00:17:25.080
+exception.
+
+243
+00:17:25.080 --> 00:17:27.080
+E eu tenho que passar.
+
+244
+00:17:35.080 --> 00:17:37.080
+Eu tenho que passar aqui.
+
+245
+00:17:37.080 --> 00:17:39.080
+Um array diferente.
+
+246
+00:17:41.080 --> 00:17:43.080
+Fake
+
+247
+00:17:43.080 --> 00:17:45.080
+Valid
+
+248
+00:17:45.080 --> 00:17:47.080
+A gente poderia até fazer duas vezes,
+
+249
+00:17:47.080 --> 00:17:49.080
+mas como ficou mais fácil, um para testar
+
+250
+00:17:49.080 --> 00:17:51.080
+para uma categoria e o outro
+
+251
+00:17:51.080 --> 00:17:53.080
+para duas.
+
+252
+00:17:53.080 --> 00:17:55.080
+Mas enfim.
+
+253
+00:17:57.080 --> 00:17:59.080
+Passou também.
+
+254
+00:17:59.080 --> 00:18:01.080
+Estão passando todos os testes.
+
+255
+00:18:01.080 --> 00:18:03.080
+Porém agora a gente dá uma reportada bem interessante aqui
+
+256
+00:18:03.080 --> 00:18:05.080
+na nossa class de teste.
+
+257
+00:18:05.080 --> 00:18:07.080
+Olha só, o nosso create ficou bem chuto.
+
+258
+00:18:07.080 --> 00:18:09.080
+E o nosso createNotFound também
+
+259
+00:18:09.080 --> 00:18:11.080
+ficou bem chuto.
+
+260
+00:18:11.080 --> 00:18:13.080
+Está bem?
+
+261
+00:18:13.080 --> 00:18:15.080
+Estou feliz.
+

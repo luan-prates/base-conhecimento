@@ -1,0 +1,342 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:09.000
+Olá, seja muito bem-vindo a mais uma aula aqui do nosso curso. Como eu já adiantei pra você na aula anterior, nós iremos trabalhar agora na divisão dessa classe CategoryMessageRender.
+
+2
+00:00:09.000 --> 00:00:20.000
+Primeiro nós iremos criar uma outra classe que será a classe SaveCategoryMessageRender e nós já vamos criar também a classe DeleteCategoryMessageRender.
+
+3
+00:00:20.000 --> 00:00:24.000
+DeleteCategoryMessageRender.
+
+4
+00:00:24.000 --> 00:00:35.000
+Vamos trabalhar primeiro aqui na SaveCategoryMessageRender, onde nós teremos aqui a implementação da mesma interface, porque o tipo da mensagem, a estrutura da mensagem é exatamente a mesma.
+
+5
+00:00:35.000 --> 00:00:41.000
+Vamos importar aqui as referências, vamos implementar o método randomMessageAsync.
+
+6
+00:00:41.000 --> 00:00:47.000
+Nós teremos aqui uma dependência do mediator, então nós vamos criar essa propriedade privada ReadOnly.
+
+7
+00:00:47.000 --> 00:00:54.000
+Vamos novamente importar as referências e vamos aqui criar um construtor pra receber esse mediator.
+
+8
+00:00:54.000 --> 00:01:06.000
+Perfeito. E agora nós teremos essa lógica aqui dentro relacionada ao SaveCategoryInput, aqui replicada pra dentro do randomMessage da classe SaveCategoryMessageRender.
+
+9
+00:01:07.000 --> 00:01:15.000
+Nós iremos aqui deixar esse método assíncrono, aqui nós não precisamos desse break.
+
+10
+00:01:15.000 --> 00:01:23.000
+E beleza, nós temos um método bem simples agora, que ele recebe esse message model, converte em um SaveCategoryInput e envia pro mediator.
+
+11
+00:01:23.000 --> 00:01:28.000
+Bom, os nossos interface adapters, eles devem ser realmente simples.
+
+12
+00:01:28.000 --> 00:01:39.000
+A ideia deles é de fato receber um determinado input de um meio externo, converter esse input na forma que o useCase espera e passar esse input pra useCase.
+
+13
+00:01:39.000 --> 00:01:44.000
+A ideia é exatamente essa. Já temos então o nosso SaveCategoryMessageRender.
+
+14
+00:01:44.000 --> 00:01:53.000
+Em seguida nós vamos trabalhar no DeleteCategoryMessageRender, então nós teremos aqui a necessidade de utilizar um logger também,
+
+15
+00:01:53.000 --> 00:01:57.000
+porque no caso de nós termos um NotFoundException, nós estamos logando o erro.
+
+16
+00:01:57.000 --> 00:02:05.000
+Então vamos aqui navegar até DeleteCategoryMessageRender e nós vamos ter essas duas dependências, mediator e logger.
+
+17
+00:02:05.000 --> 00:02:11.000
+Nós teremos um construtor pra inicializar os campos, faremos a mesma coisa aqui para o logger.
+
+18
+00:02:11.000 --> 00:02:17.000
+Nós não podemos nos esquecer da interface, nós precisamos implementar essa mesma interface.
+
+19
+00:02:18.000 --> 00:02:23.000
+Vamos lá, MessageRenderCategoryPayloadModel também, da mesma forma.
+
+20
+00:02:23.000 --> 00:02:29.000
+Vamos implementar e aqui nós vamos copiar essa lógica, extrair essa lógica aqui do Delete.
+
+21
+00:02:31.000 --> 00:02:34.000
+Beleza, vamos aqui adicionar as quebras de linha.
+
+22
+00:02:34.000 --> 00:02:39.000
+Vamos colocar também esse método como sendo um método assíncrono.
+
+23
+00:02:39.000 --> 00:02:44.000
+Vamos importar o NotFoundException, importar as referências.
+
+24
+00:02:44.000 --> 00:02:51.000
+E perfeito, já não temos mais nenhum erro e já temos a lógica do DeleteCategory aqui dentro.
+
+25
+00:02:51.000 --> 00:02:57.000
+Bom, agora nós não precisamos mais do nosso CategoryMessageRender, então daqui a pouco nós vamos excluir,
+
+26
+00:02:57.000 --> 00:03:01.000
+porque pode ser que a gente precise dar uma olhada aqui.
+
+27
+00:03:01.000 --> 00:03:07.000
+Agora nós precisamos alterar o nosso ServiceRegistration, porque nós temos agora diversos MessageRenders.
+
+28
+00:03:07.000 --> 00:03:11.000
+Primeiro, nós não precisamos mais desse CategoryMessageRender,
+
+29
+00:03:11.000 --> 00:03:14.000
+então nós vamos comentar aqui e depois nós podemos remover.
+
+30
+00:03:14.000 --> 00:03:23.000
+Nós iremos agora adicionar um outro serviço que nós podemos colocar aqui no primeiro momento dessa forma,
+
+31
+00:03:23.000 --> 00:03:28.000
+SaveCategoryMessageRender, porém eu já adianto que isso não vai funcionar.
+
+32
+00:03:28.000 --> 00:03:32.000
+Não vai funcionar porque nós precisamos registrar o DeleteCategory também.
+
+33
+00:03:32.000 --> 00:03:39.000
+Para registrar o DeleteCategory com essa mesma abordagem, nós teremos que utilizar exatamente a mesma interface.
+
+34
+00:03:39.000 --> 00:03:45.000
+Qual é o problema? Na hora que nós tentarmos obter esse serviço, nós chamarmos um ServiceProvider,
+
+35
+00:03:45.000 --> 00:03:51.000
+passando esse tipo aqui, nós teremos duas instâncias que vão dar Match.
+
+36
+00:03:51.000 --> 00:03:55.000
+Nós teremos duas instâncias que fazem exatamente a mesma implementação.
+
+37
+00:03:55.000 --> 00:04:00.000
+Então o ServiceProvider, se eu não me engano, ele vai entregar o último serviço que foi registrado,
+
+38
+00:04:00.000 --> 00:04:03.000
+mas não é esse o caso, às vezes não é isso que a gente quer.
+
+39
+00:04:03.000 --> 00:04:10.000
+Então nós vamos diretamente registrar, sem passar a interface aqui, vamos registrar diretamente o próprio tipo.
+
+40
+00:04:10.000 --> 00:04:17.000
+E agora, para que funcione, aqui na linha 30, onde nós estamos registrando o nosso MessageRender,
+
+41
+00:04:17.000 --> 00:04:24.000
+ao invés de registrar dessa forma, nós primeiro vamos registrar o SaveCategoryMessageRender,
+
+42
+00:04:24.000 --> 00:04:29.000
+isso vai funcionar porque nós estamos registrando sem a interface, então é isso que nós queremos,
+
+43
+00:04:29.000 --> 00:04:31.000
+e aqui nós precisamos passar a nossa condição.
+
+44
+00:04:31.000 --> 00:04:41.000
+Então nós teremos aqui a nossa mensagem, nosso message, e qual é a lógica para que o SaveCategoryMessageRender seja chamado?
+
+45
+00:04:41.000 --> 00:04:46.000
+A mensagem precisa ter um payload com a operação de Create, Read ou Delete.
+
+46
+00:04:46.000 --> 00:04:49.000
+Então vamos colocar essa lógica aqui dentro.
+
+47
+00:04:49.000 --> 00:04:57.000
+Message.Payload.OperationIs, e nós vamos colocar aqui.
+
+48
+00:04:57.000 --> 00:05:00.000
+Deixa eu voltar e pegar o primeiro, Create.
+
+49
+00:05:02.000 --> 00:05:05.000
+Opa, deixa eu copiar aqui certinho.
+
+50
+00:05:05.000 --> 00:05:15.000
+IsCreateOr, em seguida nós vamos colocar aqui, ReadOr, qual que é o outro?
+
+51
+00:05:15.000 --> 00:05:18.000
+Update, então vamos colocar aqui Update.
+
+52
+00:05:18.000 --> 00:05:20.000
+E beleza, a lógica é essa.
+
+53
+00:05:20.000 --> 00:05:27.000
+Então quando nós tivermos uma mensagem que atender a essa condição, que o Operation for Create, Read or Delete,
+
+54
+00:05:27.000 --> 00:05:32.000
+nós queremos que o consumidor ele chame esse MessageRender.
+
+55
+00:05:32.000 --> 00:05:36.000
+Perfeito, agora basta nós fazermos a mesma coisa para o Delete.
+
+56
+00:05:36.000 --> 00:05:41.000
+Então nós vamos duplicar aqui, eu vou registrar agora o DeleteCategoryMessageRender,
+
+57
+00:05:41.000 --> 00:05:49.000
+e esse cara aqui, o único tipo de mensagem que ele consegue manipular é quando a operação for de Delete.
+
+58
+00:05:50.000 --> 00:05:55.000
+Perfeito, já temos toda a lógica necessária para que o nosso consumidor funcione.
+
+59
+00:05:55.000 --> 00:05:58.000
+Então deixa eu remover essa linha aqui que está comentada.
+
+60
+00:05:58.000 --> 00:06:03.000
+Agora eu vou excluir a classe CategoryMessageRender, não precisamos mais dela.
+
+61
+00:06:03.000 --> 00:06:06.000
+Vamos verificar aqui se nós temos algum erro.
+
+62
+00:06:06.000 --> 00:06:08.000
+Ah sim, nós temos aqui esse erro.
+
+63
+00:06:08.000 --> 00:06:15.000
+Nós precisamos de um logger de DeleteCategoryMessageRender, e a mesma coisa aqui no construtor.
+
+64
+00:06:15.000 --> 00:06:18.000
+Deixa eu adicionar quebra de linha aqui também para melhorar a visualização.
+
+65
+00:06:19.000 --> 00:06:21.000
+E eu acho que agora nós não temos mais nenhum erro.
+
+66
+00:06:21.000 --> 00:06:23.000
+Então vamos conferir se funciona.
+
+67
+00:06:23.000 --> 00:06:31.000
+Vamos executar novamente os nossos testes, e novamente eu vou pausar a aula e esperar que os testes sejam executados.
+
+68
+00:06:31.000 --> 00:06:36.000
+E aqui está, todos os testes foram executados, e todos eles foram executados com sucesso.
+
+69
+00:06:36.000 --> 00:06:43.000
+Então eu espero que você tenha gostado, eu espero que você tenha visto como foi interessante essa lógica para refraturar,
+
+70
+00:06:43.000 --> 00:06:47.000
+para deixar o nosso consumidor da forma mais genérica possível,
+
+71
+00:06:47.000 --> 00:06:52.000
+e também para segregar as responsabilidades dos nossos message handlers.
+
+72
+00:06:52.000 --> 00:06:56.000
+Agora nós temos aqui um pouco de complexidade no nosso Service Registration.
+
+73
+00:06:56.000 --> 00:07:04.000
+Ele tem que saber qual é a responsabilidade de cada um dos handlers, mas geralmente são condições simples.
+
+74
+00:07:04.000 --> 00:07:08.000
+E é especificamente porque nós estamos trabalhando com o Kafka Connect,
+
+75
+00:07:08.000 --> 00:07:13.000
+que ele nos entrega em um único tópico as mensagens relacionadas a uma tabela,
+
+76
+00:07:13.000 --> 00:07:20.000
+sejam relacionadas a operações de criação, leitura, atualização, exclusão e assim por diante.
+
+77
+00:07:20.000 --> 00:07:27.000
+Geralmente os cenários mais comuns que nós temos, pelo menos os cenários nos quais eu participei,
+
+78
+00:07:27.000 --> 00:07:32.000
+nas empresas em que eu trabalhei, geralmente nós temos um tópico com um propósito específico.
+
+79
+00:07:32.000 --> 00:07:38.000
+Isso é o mais comum. Então uma lógica desse tipo, às vezes, nem vai se aplicar na maioria dos casos.
+
+80
+00:07:38.000 --> 00:07:44.000
+Mas eu achei interessante trazer aqui essa segregação para que a gente tenha uma mente mais aberta
+
+81
+00:07:44.000 --> 00:07:52.000
+e consiga até pensar em possibilidades diferentes nos diversos desafios que nós tivermos na nossa experiência.
+
+82
+00:07:52.000 --> 00:07:59.000
+Talvez, eu acho que faça sentido nós criarmos aqui um Builder para facilitar um pouco o registro desses consumidores.
+
+83
+00:07:59.000 --> 00:08:03.000
+Porque para cada consumidor nós iremos ter toda essa lógica.
+
+84
+00:08:03.000 --> 00:08:11.000
+Eu acho que a gente consegue simplificar um pouquinho, pelo menos essa parte de obter a configuração, o logger e assim por diante.
+
+85
+00:08:11.000 --> 00:08:14.000
+Então nós faremos isso na nossa próxima aula. Vejo você lá!
+

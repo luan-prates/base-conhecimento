@@ -1,0 +1,318 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.980
+Agora que a gente já fez a toda a nossa configuração do nosso consumer, ou seja, a gente já tem
+
+2
+00:00:04.980 --> 00:00:08.780
+a nossa classic, o método que faz o consumer, tudo bonitinho, exatamente como nós precisamos.
+
+3
+00:00:08.780 --> 00:00:13.860
+O que a gente faz agora para conseguir pegar aquela mensagem que, no caso, o microserviço
+
+4
+00:00:13.860 --> 00:00:16.340
+de encoder, manda para a gente de volta.
+
+5
+00:00:16.340 --> 00:00:20.180
+Ele já está mandando para aquela nossa fila, que é justamente aquela fila que tem aquela
+
+6
+00:00:20.180 --> 00:00:26.060
+barret key, em microencoder, e agora o que a gente precisa fazer é fazer esse nosso
+
+7
+00:00:26.060 --> 00:00:29.860
+microserviço aqui, ter um consumer nele, para escutar isso.
+
+8
+00:00:29.860 --> 00:00:33.860
+E a forma de fazer isso é através de comandos, mas antes de fazer um comando, o que a gente
+
+9
+00:00:33.860 --> 00:00:34.860
+precisa entender?
+
+10
+00:00:34.860 --> 00:00:36.860
+Exatamente o que ele retorna para a gente.
+
+11
+00:00:36.860 --> 00:00:42.300
+Vamos olhar na própria documentação aqui, veja o que o encoder retorna.
+
+12
+00:00:42.300 --> 00:00:47.580
+No caso de sucesso, ele retorna o ID, o ID que a gente mandou, no caso, o ID que ele
+
+13
+00:00:47.580 --> 00:00:51.740
+mandou isso daqui, ele retorna um ID, um ID interno de lá, enfim, que importa para a
+
+14
+00:00:51.740 --> 00:00:54.340
+gente essa questão do vídeo.
+
+15
+00:00:54.340 --> 00:00:59.220
+Aí ele retorna aqui o encoder vídeo folder, qual for o folder que ele armazenou o vídeo
+
+16
+00:00:59.220 --> 00:01:00.220
+encoder?
+
+17
+00:01:00.220 --> 00:01:03.620
+Então veja aqui, nesse caso, o que seria o encoder vídeo folder?
+
+18
+00:01:03.620 --> 00:01:10.420
+Seria esse path aqui, ele manda isso, o resource ID é o mesmo resource ID que a gente mandou,
+
+19
+00:01:10.420 --> 00:01:17.420
+que é o ID do vídeo, e o file path é este nomezinho daqui, que no caso é o próprio
+
+20
+00:01:17.420 --> 00:01:19.500
+resource ID, enfim.
+
+21
+00:01:19.500 --> 00:01:21.380
+Então o que a gente precisa é essas informações.
+
+22
+00:01:21.380 --> 00:01:27.900
+Então vamos lá, uma vez que a gente já sabe o que tem de retorno, aliás, faltava algo
+
+23
+00:01:27.900 --> 00:01:33.860
+importante falar, no caso de falha, ele retorna o message, o resource ID, o file path e o
+
+24
+00:01:33.860 --> 00:01:37.820
+erro com o motivo do erro, ele não retorna status code, nada do tipo, então a gente
+
+25
+00:01:37.820 --> 00:01:42.580
+tem que tratar dessa forma, é bem comum a gente trabalhar com coisas que der errado
+
+26
+00:01:42.580 --> 00:01:46.780
+e mesmo assim mandar status code 200, é bem interessante essa dinâmica aqui.
+
+27
+00:01:46.780 --> 00:01:53.620
+Então eu vou criar um comando, para a gente conseguir testar isso, vou dar um CTRL J
+
+28
+00:01:53.620 --> 00:02:01.460
+aqui, vou criar o nosso comando, PHP item break response comment, vou chamar ele de
+
+29
+00:02:01.460 --> 00:02:13.380
+por exemplo, amqp comment, pode ser do jeito que você quiser, rept-meq-comment, vou deixar
+
+30
+00:02:13.380 --> 00:02:30.260
+bem acoplado nesse caso aqui, vou criar o nosso comando, beleza, então aqui é a assinatura
+
+31
+00:02:30.260 --> 00:02:35.460
+do nosso comando, vou chamar ele de kiwi, kiwi é do próprio árvore, então vou chamar
+
+32
+00:02:35.460 --> 00:02:57.300
+ele de rept-meq-consumer, fica um nome bem legal, é um consumer do rept-meq, e aqui
+
+33
+00:02:57.300 --> 00:03:01.580
+no handler onde que vai bater, então a gente tem que ele retorna lá, aquele fallback que
+
+34
+00:03:01.580 --> 00:03:13.940
+ele dá pra gente, então, o que que eu vou fazer aqui, eu vou criar um construtor, public function
+
+35
+00:03:13.940 --> 00:03:19.460
+struct, aqui no construtor eu vou precisar de duas coisas, eu vou precisar da nossa interface
+
+36
+00:03:19.460 --> 00:03:32.580
+do amqp, então amqp interface, vou chamar aqui de amqp, e eu vou precisar do nosso use case,
+
+37
+00:03:32.580 --> 00:03:35.660
+eu já vou declarar aqui, embora eu não vou utilizar por enquanto, vou declarar aqui,
+
+38
+00:03:35.660 --> 00:03:45.580
+então, aqui é o nosso use case, change encoded path video, chamar aqui de use case, beleza,
+
+39
+00:03:45.580 --> 00:03:51.460
+então já temos aqui os dois enxatados aqui pra mim, então agora que o nosso é amqp,
+
+40
+00:03:51.460 --> 00:04:02.540
+eu posso usar aquele consumer, então faço um disso, amqp, consumer, o que que no consumer
+
+41
+00:04:02.540 --> 00:04:06.940
+eu preciso passar, qual que é a kiwi, qual que é a exchange e uma clouser, ou seja,
+
+42
+00:04:06.940 --> 00:04:10.260
+uma função de callback, qual que é a kiwi, vamos passar aqui, qual que é a kiwi que
+
+43
+00:04:10.260 --> 00:04:19.180
+a gente está lidando, é justamente a nossa kiwi, que está aqui no microservice, eu peguei
+
+44
+00:04:19.180 --> 00:04:27.900
+microcatálogo, ficou errado esse cara aqui, bom que eu já corrijo, vou abrir aqui o que
+
+45
+00:04:27.900 --> 00:04:35.940
+a gente deixou o nome aqui, o nome da kiwi e o nome da kiwi é microcatálogo, vou erger
+
+46
+00:04:35.940 --> 00:04:52.660
+aqui, pegar aqui o nosso ename, config microservice.kiwiName, que no final vai ser microcatálogo, só pra
+
+47
+00:04:52.660 --> 00:05:09.940
+gente não pegar o valor direto, exchange, vamos pegar um fig, é exchange, sai lá no
+
+48
+00:05:09.940 --> 00:05:30.420
+microserviço de, no caso é exchange eu posso, vamos engenhar um arquivo aqui, qual que é
+
+49
+00:05:30.420 --> 00:05:34.860
+exchange, no caso, consumer, ou producer, ele está utilizando aquela amqp direct, ele
+
+50
+00:05:34.860 --> 00:05:46.740
+está utilizando, por default, ele está utilizando essa daqui, amqp direct, vou declarar aqui,
+
+51
+00:05:46.740 --> 00:05:51.620
+só de declarar mesmo, poderia passar ali direto, vai ser interessante a gente declarar,
+
+52
+00:05:51.620 --> 00:06:07.060
+o nosso aqui é microservices.microencoder.exchangeProducer, e aqui eu preciso passar uma função callback,
+
+53
+00:06:07.060 --> 00:06:36.940
+callback, e aqui eu vou passar uma função de callback, na clauser, vai de clauser,
+
+54
+00:06:36.940 --> 00:06:40.860
+ok, vamos criar essa função de callback, poderia passar ela direto, mas vai ficar
+
+55
+00:06:40.860 --> 00:06:48.940
+ruim de ver, posso criar essa função até fora aqui, aí aqui eu vou receber uma message,
+
+56
+00:06:48.940 --> 00:07:00.620
+que é o próprio conteúdo em si, que o microserviço retorna pra gente, aqui, beleza, e aqui dentro
+
+57
+00:07:00.620 --> 00:07:05.020
+a gente tem todas as informações daquele retorno, ou seja, aquele retorno lá, o response,
+
+58
+00:07:05.020 --> 00:07:09.780
+eu estou chamando de message, pode chamar de response, vou deixar message, porque nos
+
+59
+00:07:09.780 --> 00:07:14.100
+exemplos lá do site está de jeito, ou seja, no exemplo do GitHub foi dessa forma, então
+
+60
+00:07:14.100 --> 00:07:26.300
+que eu posso pegar o body, o body, eu pego aqui a parte de JSON, decode, pego nossa message,
+
+61
+00:07:26.300 --> 00:07:33.140
+pode, perfeito, e por enquanto eu vou simplesmente dar um print aqui, só pra gente ver, eu vou
+
+62
+00:07:33.140 --> 00:07:41.180
+dar um var dump, nisso, no body, só pra gente ver o que chegou aqui, e vamos ver agora o
+
+63
+00:07:41.180 --> 00:07:44.140
+que vai acontecer, como que a gente testa então esse nosso comando que a gente acabou
+
+64
+00:07:44.140 --> 00:07:50.300
+de criar, ele é bem simples na realidade, porque as vezes fica confuso, quando a gente
+
+65
+00:07:50.300 --> 00:07:53.980
+acabou de criar ele, então registramos ele com este comando aqui, então agora vai entrar
+
+66
+00:07:53.980 --> 00:08:10.700
+no meu terminal, eu poderia ter um container, se eu olhar aqui, um docker compose, eu poderia
+
+67
+00:08:10.700 --> 00:08:15.060
+ter um container aqui, que simplesmente rodaria esse comando pra mim, mas aí o treino inicia
+
+68
+00:08:15.060 --> 00:08:20.780
+toda hora, enfim, então como a ideia é simplesmente testar, eu vou vir aqui rodar agora o artisan,
+
+69
+00:08:20.780 --> 00:08:26.700
+PHP, artisan, e o nome do comando que eu acabei de testar, rept-mq-consumer, ver se tem algum
+
+70
+00:08:26.700 --> 00:08:31.060
+erro, não foi inicializado corretamente, um erro no nosso construtor, na foto eu chamo
+
+71
+00:08:31.060 --> 00:08:37.020
+nosso parent constructor, eu sempre esqueço isso, vamos vir aqui no nosso construtor, vamos
+
+72
+00:08:37.020 --> 00:08:51.540
+reescrever o construtor, eu vou usar um parent, e chamo constructor, coloca de novo o comando,
+
+73
+00:08:51.540 --> 00:08:59.260
+beleza, deixa eu ver o que aconteceu, vou dar um db aqui no nosso handler, só pra saber
+
+74
+00:08:59.260 --> 00:09:10.180
+se está chegando aqui, está chegando ali, beleza, por que o nosso consumer soltou, porque
+
+75
+00:09:10.180 --> 00:09:17.300
+se eu olhar aqui no nosso fabric, esse consumer que a gente tem aqui, o metaconsumer, enquanto
+
+76
+00:09:17.300 --> 00:09:24.060
+estiver consumindo algo, ele segura o processo, se não tiver nada, ele solta, então aqui
+
+77
+00:09:24.060 --> 00:09:33.260
+está ok, até não tem nada chegando aqui pra gente, e pra essa aula não ficar tão
+
+78
+00:09:33.260 --> 00:09:37.100
+mais longa, que ela já está bem longa, o que eu vou fazer, eu vou pausar aqui e a gente
+
+79
+00:09:37.100 --> 00:09:38.900
+continua testando isso aqui na próxima aula.
+

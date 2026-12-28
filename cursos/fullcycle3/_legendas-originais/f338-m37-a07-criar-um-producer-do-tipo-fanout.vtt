@@ -1,0 +1,258 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.860
+Então agora a gente vai criar o nosso producer, ou seja, nós vamos enviar a nossa mensagem,
+
+2
+00:00:04.860 --> 00:00:08.740
+vamos efetivamente agora criar o nosso método que faz isso, mas antes de isso a gente precisa
+
+3
+00:00:08.740 --> 00:00:12.900
+corrigir um bugzinho, não um bugzinho, mas uma falta de atenção.
+
+4
+00:00:12.900 --> 00:00:18.260
+Quando a gente trabalha com a QA do tipo fanout, eu não preciso passar, ou seja, quando eu
+
+5
+00:00:18.260 --> 00:00:21.460
+trabalho com um produtor do tipo fanout, eu não preciso passar qualquer QA, porque ele
+
+6
+00:00:21.460 --> 00:00:22.460
+vai mandar pra todos.
+
+7
+00:00:22.460 --> 00:00:26.180
+Se você olhar num simulador do Raptime QA, você vai entender essa dinâmica.
+
+8
+00:00:26.180 --> 00:00:31.640
+Então eu não preciso desse QA, eu simplesmente vou mandar isso e todo mundo que estiver ouvindo,
+
+9
+00:00:31.640 --> 00:00:33.360
+ele vai ouvir isso aqui.
+
+10
+00:00:33.360 --> 00:00:34.640
+É essa a ideia.
+
+11
+00:00:34.640 --> 00:00:38.440
+E é assim que o nosso microserviço de encoder lá do Golang tá trabalhando.
+
+12
+00:00:38.440 --> 00:00:45.360
+Então primeiramente eu vou corrigir aqui, nesse producer fanout, que o nome é bem descritivo,
+
+13
+00:00:45.360 --> 00:00:50.840
+eu removo aqui, tem que atualizar aqui também pra não dar erro, pronto.
+
+14
+00:00:50.840 --> 00:00:53.360
+Então precisa apenas do payload e qualquer exchange.
+
+15
+00:00:53.360 --> 00:00:56.660
+Então vamos agora pra prática.
+
+16
+00:00:56.660 --> 00:01:00.180
+Nós temos já aqui as nossas variáveis com a conexão e com o channel.
+
+17
+00:01:00.180 --> 00:01:06.420
+Então vamos pegar aqui o nosso producer fanout, que é o que nós vamos trabalhar, que é o
+
+18
+00:01:06.420 --> 00:01:07.420
+mais simples.
+
+19
+00:01:07.420 --> 00:01:12.860
+Eu faço dischannel.
+
+20
+00:01:12.860 --> 00:01:22.340
+Aqui nós temos vários métodos, um dos métodos, quer ver, é este daqui, exchange, veja,
+
+21
+00:01:23.320 --> 00:01:27.320
+eu posso usar o bind, eu posso declarar, eu posso seletar, eu posso usar o unbind, então
+
+22
+00:01:27.320 --> 00:01:30.480
+veja que eu posso fazer qualquer coisa aqui e tudo isso tá muito bem documentado naqueles
+
+23
+00:01:30.480 --> 00:01:31.480
+arquivos de exemplo.
+
+24
+00:01:31.480 --> 00:01:36.520
+Vamos fazer aqui um exchange declare, declare.
+
+25
+00:01:36.520 --> 00:01:40.840
+Aqui tá bem fácil, então veja, primeiro parâmetro é o exchange, posso passar com
+
+26
+00:01:40.840 --> 00:01:46.000
+parâmetros nomeados, então vamos passar o exchange, se eu trabalhar com parâmetros
+
+27
+00:01:46.000 --> 00:01:51.760
+nomeados fica mais fácil da gente entender, embora dá uma preguicinha de fazer assim.
+
+28
+00:01:51.760 --> 00:01:57.180
+O próximo é o tipo, como ela é fanout, o nosso próximo já fala que é fanout, então
+
+29
+00:01:57.180 --> 00:02:02.340
+a gente pode falar que ela é do tipo fanout, então para fazer esse tipo aqui, nós temos
+
+30
+00:02:02.340 --> 00:02:11.260
+esse amqp, que é do próprio package, exchange, type, e lá tem todos os tipos, aqui no caso
+
+31
+00:02:11.260 --> 00:02:18.900
+é o fanout, veja que tem aqui o value deste nosso fanout, o que mais a gente precisa
+
+32
+00:02:18.900 --> 00:02:31.880
+passar neste channel, o próximo é passivo, o valor de full é falso, eu posso deixar
+
+33
+00:02:31.880 --> 00:02:38.120
+com falso, eu vou deixar exatamente como eu copiei dos exemplos, que é algo que funcionou,
+
+34
+00:02:38.120 --> 00:02:46.800
+algo que funciona, você pode testar com outras opções, turnable, turnable true, o valor
+
+35
+00:02:46.800 --> 00:02:56.380
+de full também, auto delete, quando eu mando, ele vai auto se deletar para não ficar enviando
+
+36
+00:02:56.380 --> 00:03:00.620
+de novo, veja que o valor de full é true, vou deixar com true, mas se eu quiser deixar
+
+37
+00:03:00.620 --> 00:03:06.140
+falso, deixe falso, como você quiser, por exemplo, mandei, depois que eu mandei eu vou
+
+38
+00:03:06.140 --> 00:03:17.960
+deletar? Depende, eu vou passar um auto delete falso. Beleza? Agora a gente vai passar uma
+
+39
+00:03:17.960 --> 00:03:21.560
+mensagem, para passar essa mensagem, que é essa mensagem do nosso payload aqui, a gente
+
+40
+00:03:21.560 --> 00:03:34.360
+vai fazer um amqp message, um new amqp message, vamos dar uma chamada message, aí esse amqp
+
+41
+00:03:34.380 --> 00:03:38.180
+message, a gente passa o body, esse body aqui eu não posso simplesmente passar esse array
+
+42
+00:03:38.180 --> 00:03:42.820
+de dados, eu tenho que converter eles, como é um array, então eu vou passar aqui um
+
+43
+00:03:42.820 --> 00:03:52.780
+JSON encode, para converter esse array, nosso payload, e o segundo parâmetro, são as propriedades
+
+44
+00:03:52.780 --> 00:03:57.140
+que eu posso passar, entre elas, eu vou passar aqui um array, um content-type, então eu
+
+45
+00:03:57.140 --> 00:04:07.840
+vou passar aqui um content-type, e vou passar esses dados, com um setPlan, lembrando tudo
+
+46
+00:04:07.840 --> 00:04:11.800
+isso tendo aqueles exemplos, vale reforçar isso. Então pronto, nossa mensagem já está
+
+47
+00:04:11.800 --> 00:04:17.000
+configuradinha, através dessa classe aqui. Próximo passo então, já que a nossa classe
+
+48
+00:04:17.000 --> 00:04:22.440
+está configuradinha, está bonitinha, pegar nosso channel e publicar, a gente já tem
+
+49
+00:04:22.440 --> 00:04:32.500
+as configurações dele certinhas, agora eu faço um publish, basic publish, veja que
+
+50
+00:04:32.500 --> 00:04:37.500
+nós temos várias opções aqui, e eu vou utilizar essa basic publish, passando a mensagem.
+
+51
+00:04:37.500 --> 00:04:52.080
+Uma vez que eu fiz isso, a gente tem que fechar o canal, então eu posso fazer um dis-channel-close,
+
+52
+00:04:52.080 --> 00:05:05.080
+eu preciso fechar ele, e eu preciso fechar a conexão, dis-connection-close. Como toda
+
+53
+00:05:05.080 --> 00:05:09.380
+hora que eu publicar uma mensagem, ou consumir uma mensagem, eu preciso fechar o canal e
+
+54
+00:05:09.380 --> 00:05:13.580
+a conexão, o que eu vou fazer? Eu vou gerar isso aqui por dentro de métodos, a gente
+
+55
+00:05:13.580 --> 00:05:24.060
+respeita os princípios do SOLID também. Private, chamar de close-channel, e eu jogo
+
+56
+00:05:24.060 --> 00:05:48.160
+isso aqui para o nosso close-channel, e vamos ter o nosso close-connection. Depois que eu
+
+57
+00:05:48.160 --> 00:05:57.060
+publiquei a mensagem, eu chamo agora o nosso dis-close-channel, e agora eu vou fazer isso,
+
+58
+00:05:57.060 --> 00:06:05.060
+dis-close-connection, para fechar a conexão. Pronto, então recapitulando, a gente setou
+
+59
+00:06:05.060 --> 00:06:08.260
+as configurações aqui do nosso Exchange, passou o nome do Exchange, o tipo dela que
+
+60
+00:06:08.260 --> 00:06:13.980
+é fan-out, para respeitar o tipo do método, lá que ela é passiva, durável, auto-delete
+
+61
+00:06:13.980 --> 00:06:18.160
+falso, a gente pegou a nossa mensagem, o nosso payload ali, que é um array convertido
+
+62
+00:06:18.160 --> 00:06:25.220
+para JSON, passou ele para um content-type text-plain, e aqui a gente publicou a mensagem
+
+63
+00:06:25.220 --> 00:06:30.680
+no nosso Exchange. Por último, a gente fecha o canal, fecha a conexão, e agora é testar.
+
+64
+00:06:30.680 --> 00:06:32.880
+Então é isso aí, e bora para a nossa próxima aula.
+

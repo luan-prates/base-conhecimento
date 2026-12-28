@@ -1,0 +1,274 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.000
+Então, pessoal, pra entender melhor onde o nosso sistema, ou o sistema que a gente vai implementar,
+
+2
+00:00:05.000 --> 00:00:10.000
+está encaixado dentro da nossa empresa, a gente tem aqui esse diagrama C4.
+
+3
+00:00:10.000 --> 00:00:15.000
+Ele aqui, você vai ver que tem vários componentes, mas a gente vai passar aqui rapidinho, um por um,
+
+4
+00:00:15.000 --> 00:00:19.000
+e eu acho que vou deixar muito mais claro qual que é a nossa função aqui dentro, tá bom?
+
+5
+00:00:19.000 --> 00:00:23.000
+Então, começando aqui no canto esquerdo superior, eu vou dar um zoom,
+
+6
+00:00:23.000 --> 00:00:27.000
+você vê que a gente tem o nosso assinante, ou seja, ele assina a nossa plataforma
+
+7
+00:00:27.000 --> 00:00:31.000
+e ele interage com esse sistema aqui, justamente, que é um sistema responsável
+
+8
+00:00:31.000 --> 00:00:34.000
+pelo gerenciamento do plano das assinaturas.
+
+9
+00:00:34.000 --> 00:00:38.000
+Ele também vai interagir com o nosso front-end do catálogo de vídeos,
+
+10
+00:00:38.000 --> 00:00:41.000
+ou seja, basicamente, quando você entra em algum serviço de streaming
+
+11
+00:00:41.000 --> 00:00:45.000
+e você vê todos aqueles vídeos lá, aqui no caso é uma aplicação React,
+
+12
+00:00:45.000 --> 00:00:50.000
+é isso que vai estar mostrando pra esse nosso assinante quais são os vídeos que ele pode assistir.
+
+13
+00:00:50.000 --> 00:00:55.000
+E é claro que essa aplicação front-end também vai interagir aqui com uma aplicação back-end,
+
+14
+00:00:55.000 --> 00:00:58.000
+o nosso API do catálogo de vídeos,
+
+15
+00:00:58.000 --> 00:01:02.000
+e é interessante que ela é uma API que vai ser somente de leitura, tá bom?
+
+16
+00:01:02.000 --> 00:01:05.000
+A gente vai entender mais pra frente como isso funciona,
+
+17
+00:01:05.000 --> 00:01:08.000
+mas basicamente ela busca desse banco de dados aqui,
+
+18
+00:01:08.000 --> 00:01:12.000
+que vai ser alimentado através de um Kafka Connect, olha só quantos componentes,
+
+19
+00:01:12.000 --> 00:01:17.000
+e vai buscar justamente quais são os vídeos disponíveis que esse usuário aqui pode assistir.
+
+20
+00:01:17.000 --> 00:01:20.000
+E a gente vai ver também que tem, deixa eu ir aqui pra direita,
+
+21
+00:01:20.000 --> 00:01:24.000
+essa parte de administrador dos assinantes, tá bom?
+
+22
+00:01:24.000 --> 00:01:29.000
+Então você vai ver que é uma persona que interage também com esse sistema de gerenciamento de planos,
+
+23
+00:01:29.000 --> 00:01:32.000
+mas provavelmente com permissões e autorizações diferentes,
+
+24
+00:01:32.000 --> 00:01:35.000
+então ela vai estar ali gerenciando os planos dos nossos assinantes.
+
+25
+00:01:35.000 --> 00:01:39.000
+É diferente do nosso aqui, que seria um usuário normal, digamos assim.
+
+26
+00:01:39.000 --> 00:01:43.000
+E a gente tem aqui na direita o administrador do catálogo de vídeos,
+
+27
+00:01:43.000 --> 00:01:47.000
+que vai interagir com um front-end também, aqui o admin do catálogo de vídeos,
+
+28
+00:01:47.000 --> 00:01:50.000
+mais uma vez uma aplicação em React,
+
+29
+00:01:50.000 --> 00:01:56.000
+e essa aplicação vai falar também com o nosso back-end, ou o admin do catálogo de vídeos.
+
+30
+00:01:56.000 --> 00:01:59.000
+Esse é o projeto que a gente vai estar implementando,
+
+31
+00:01:59.000 --> 00:02:02.000
+é justamente o back-end pra administração do catálogo de vídeos,
+
+32
+00:02:02.000 --> 00:02:05.000
+e você vai ver que ele tem algumas funções aqui,
+
+33
+00:02:05.000 --> 00:02:08.000
+deixa eu tirar um pouquinho o zoom pra gente conseguir ver tudo,
+
+34
+00:02:08.000 --> 00:02:11.000
+ou melhor, botar aqui pra direita,
+
+35
+00:02:11.000 --> 00:02:14.000
+então ele vai fazer toda a questão justamente de gerenciar gêneros,
+
+36
+00:02:14.000 --> 00:02:17.000
+categorias, os vídeos e o elenco daqueles vídeos,
+
+37
+00:02:17.000 --> 00:02:22.000
+e além disso, ele tem várias interações aqui com, por exemplo, o nosso encoder de vídeos,
+
+38
+00:02:22.000 --> 00:02:27.000
+que vai ser um serviço separado, responsável por pegar um arquivo de vídeo, por exemplo, raw,
+
+39
+00:02:27.000 --> 00:02:31.000
+ou seja, cru, e codificar ele pro formato mpeg-,
+
+40
+00:02:31.000 --> 00:02:34.000
+que é um formato muito utilizado hoje em dia pra fazer streaming de vídeos,
+
+41
+00:02:34.000 --> 00:02:37.000
+onde ele quebra um arquivo em vários e milhares de pedaços,
+
+42
+00:02:37.000 --> 00:02:40.000
+pra que o cliente final não precise baixar o arquivo inteiro de uma vez,
+
+43
+00:02:40.000 --> 00:02:45.000
+mas na verdade baixe vários pedacinhos dele, e assim a gente consiga fazer um streaming.
+
+44
+00:02:45.000 --> 00:02:52.000
+Além disso, nosso componente de administração também interage aqui com um bucket de armazenamento de vídeos raw,
+
+45
+00:02:52.000 --> 00:02:56.000
+ou seja, sempre que a gente fala de raw é porque a gente tá falando do vídeo não codificado,
+
+46
+00:02:56.000 --> 00:02:58.000
+então assim, finge que o vídeo veio em mp4, não sei.
+
+47
+00:02:58.000 --> 00:03:05.000
+Então, aqui o nosso container vai ser justamente responsável por armazenar esses vídeos em mp4,
+
+48
+00:03:05.000 --> 00:03:06.000
+ou seja, não codificados.
+
+49
+00:03:06.000 --> 00:03:12.000
+E a gente tem aqui, no lado esquerdo, o contrário, o container dos vídeos que vão estar já codificados,
+
+50
+00:03:12.000 --> 00:03:17.000
+que é justamente onde o encoder vai salvar aqueles vídeos depois de terem sido codificados.
+
+51
+00:03:17.000 --> 00:03:23.000
+E aí você vai ver que tem várias setinhas aqui sobre os eventos que são realizados entre esses dois componentes,
+
+52
+00:03:23.000 --> 00:03:29.000
+por exemplo, o nosso catálogo de vídeos pode avisar que o administrador fez um novo upload de algum vídeo em formato cru.
+
+53
+00:03:29.000 --> 00:03:33.000
+E aí isso pode fazer aqui, ó, publicar um novo evento, que o vídeo foi enviado,
+
+54
+00:03:33.000 --> 00:03:39.000
+pra depois o nosso codificador poder baixar esse vídeo quando ele terminar de ser enviado.
+
+55
+00:03:39.000 --> 00:03:44.000
+Então, é assim que esse sistema vai se conversar e todos esses eventos aqui a gente vai entender mais pra frente,
+
+56
+00:03:44.000 --> 00:03:48.000
+mas é basicamente essa interação que vai ter entre o nosso sistema.
+
+57
+00:03:48.000 --> 00:03:53.000
+E um outro ponto que faltou aqui foi falar que todos eles vão estar utilizando o nosso Key Cloak,
+
+58
+00:03:53.000 --> 00:03:57.000
+todos não, perdão, os sistemas principais que precisam de alguma autenticação.
+
+59
+00:03:57.000 --> 00:04:00.000
+Então você vai ver várias setinhas aqui vindo pro Key Cloak,
+
+60
+00:04:00.000 --> 00:04:04.000
+que é uma solução open source de autenticação e permissionamento de aplicações.
+
+61
+00:04:05.000 --> 00:04:09.000
+Então assim a gente teve uma visão geral de como o nosso sistema empresarial funciona
+
+62
+00:04:09.000 --> 00:04:14.000
+e também de qual que o nosso time vai estar responsável, que é como se fosse esse sistema aqui,
+
+63
+00:04:14.000 --> 00:04:18.000
+só o back-end da parte de administração de vídeos,
+
+64
+00:04:18.000 --> 00:04:21.000
+mas a gente também vai ter sim que interagir com o Key Cloak, por exemplo,
+
+65
+00:04:21.000 --> 00:04:25.000
+pra fazer a nossa autenticação e vai ter também que interagir com esse banco de dados
+
+66
+00:04:25.000 --> 00:04:31.000
+que vai ser utilizado pelo Kafka Connect pra fazer a replicação desses dados pra outros serviços.
+
+67
+00:04:31.000 --> 00:04:33.000
+Enfim, é bastante coisa pra gente ver ao longo do curso,
+
+68
+00:04:33.000 --> 00:04:36.000
+mas eu acho que já está na hora da gente começar e colocar a mão na massa.
+

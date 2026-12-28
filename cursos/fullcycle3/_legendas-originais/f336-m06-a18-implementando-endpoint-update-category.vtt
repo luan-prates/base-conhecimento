@@ -1,0 +1,882 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.000
+Opa! Fala pessoal, tudo bom? Seja muito bem-vindo, muito bem-vindo a mais uma aula.
+
+2
+00:00:04.000 --> 00:00:08.760
+Bom, na última aula a gente fez o nosso teste aqui, o nosso teste do endpoint de
+
+3
+00:00:08.760 --> 00:00:14.360
+update. Tá falhando, né? Aí o red do 3D, do fluxo 3D, né? Agora a gente vai correr
+
+4
+00:00:14.360 --> 00:00:18.560
+atrás aí do nosso green, que é fazer o teste passar, de fato. Então, vamos lá.
+
+5
+00:00:18.560 --> 00:00:23.880
+A gente vai, bora pra nossa API, então. Aqui, só relembrando o teste, né? Eu acabei, eu
+
+6
+00:00:23.880 --> 00:00:27.160
+mando ali no category.id, né? Eu cadastro algumas categorias, pego uma dessas
+
+7
+00:00:27.160 --> 00:00:31.880
+categorias de exemplo, mando ali no category.id, o ID da categoria que eu
+
+8
+00:00:31.880 --> 00:00:36.840
+quero editar, né? Eu gerei aqui um novo input com dados randômicos aí, e aí eu
+
+9
+00:00:36.840 --> 00:00:42.000
+tento editar e verifico se os dados realmente alteraram, né? Bato tanto no
+
+10
+00:00:42.000 --> 00:00:46.400
+output que me veio da API, quanto lá no banco de dados, né? O output que vem da
+
+11
+00:00:46.400 --> 00:00:49.960
+API, lembrando, né? A gente sempre retorna um output com o estado daquela
+
+12
+00:00:49.960 --> 00:00:54.120
+agregação de como ficou. Então, foi uma decisão arquitetural que a gente tomou, né?
+
+13
+00:00:54.440 --> 00:00:58.440
+Então, a gente vai, a gente testa os dois, testa o output e verifica lá na persistência se
+
+14
+00:00:58.440 --> 00:01:03.720
+também está tudo certo. Beleza? Então, bora lá. Vamos lá no nosso endpoint,
+
+15
+00:01:03.720 --> 00:01:09.560
+category.id, ok? E agora a gente tem um update, né? O update é bem, também vai receber
+
+16
+00:01:09.560 --> 00:01:14.920
+aqui um ID, mas ele é bem próximo do nosso post, né? Então, eu vou acabar, vou dar um
+
+17
+00:01:14.920 --> 00:01:23.400
+ctrl-c aqui no post mesmo, aqui. E esse cara vai ser um put, né? Vou colocar um put
+
+18
+00:01:23.400 --> 00:01:30.680
+aqui, recebendo uma rota. E essa rota vai ser um ID de dois pontos seguidos, ok?
+
+19
+00:01:30.680 --> 00:01:36.680
+Bem parecido aqui com o que a gente fez nos outros. Belezinha até aí. E bom, ok, então.
+
+20
+00:01:36.680 --> 00:01:45.080
+Esse aqui vai ser o update. Update. Beleza, e o update? Certinho. From body.
+
+21
+00:01:45.080 --> 00:01:50.840
+Será que isso aqui ficou assim? Aqui no sistema estava assim também, não? No sistema não estava, né?
+
+22
+00:01:50.840 --> 00:01:55.320
+Estranho, ficou pra frente, mas beleza. Vai ter um update aqui, belezinha até aí.
+
+23
+00:01:55.320 --> 00:02:01.320
+From body, vai vir um input, mas na verdade não é o createCategoryInput, agora é o updateCategoryInput.
+
+24
+00:02:01.320 --> 00:02:05.720
+UpdateCategoryInput, beleza. Vou ter que trazer ele também, updateCategoryInput aí.
+
+25
+00:02:05.720 --> 00:02:10.680
+Nesse aqui a gente pode receber o input direto aqui. Vem um cancelation token, a gente passa o input
+
+26
+00:02:10.680 --> 00:02:19.640
+e ok. Em vez de createAdject aqui, a gente vai pegar um ok, um ok com o nosso output.
+
+27
+00:02:19.640 --> 00:02:26.440
+Bom, perfeito. Aqui a gente falou que ele pode produzir um código, né? Que é o nosso create,
+
+28
+00:02:26.440 --> 00:02:33.240
+mas na verdade agora vai ser um 200. Um 200, ok. Também falamos aí que ele pode reproduzir,
+
+29
+00:02:33.240 --> 00:02:40.760
+trazer ele pra gente um 400, que é um bad request, né? E ele pode, de fato, trazer um 400 aí
+
+30
+00:02:40.760 --> 00:02:48.280
+em algum caso que dê alguma falha no próprio, se o próprio payload que bateu aqui foi um payload
+
+31
+00:02:49.000 --> 00:02:55.480
+que não esteja legal, ele pode trazer um 400. 422, approachable int, também, no caso de ser
+
+32
+00:02:56.360 --> 00:02:59.880
+da entidade ali, né? A gente receber algum daqueles valores que a gente só pode aceitar.
+
+33
+00:03:00.520 --> 00:03:06.120
+E também tem o caso, né? Da gente tentar fazer o update de um cara que não existe, um 404 aqui, né?
+
+34
+00:03:06.120 --> 00:03:10.680
+Eu já vou colocar esses carinhas aqui, mas aí a gente, bom, o que a gente vai fazer agora é só esse, né?
+
+35
+00:03:10.680 --> 00:03:16.280
+Então aqui, meio que eu tô escrevendo um código aí que a gente ainda não testou.
+
+36
+00:03:16.280 --> 00:03:23.960
+Então vamos, seguindo as leis aí, as três leis do TDD, né? Não vou escrever código a mais do que o que eu
+
+37
+00:03:23.960 --> 00:03:28.520
+estou testando. Então vamos arrancar esses carinhas aqui, daqui a pouco a gente volta e a gente vai testar eles de fato.
+
+38
+00:03:28.520 --> 00:03:33.720
+Por enquanto, a única coisa aqui que o meu foco é retornar 200, quando atualizar, tá tudo certo.
+
+39
+00:03:33.720 --> 00:03:39.000
+Então beleza, é isso que eu vou fazer. Recebi o meu input aqui, belezinha. Mandei ele aqui, né?
+
+40
+00:03:39.000 --> 00:03:43.640
+Mandei o configuration token também. Vai me retornar aqui um output e eu retorno o output pra quem
+
+41
+00:03:43.720 --> 00:03:50.120
+chamou ele. Beleza? Vamos ver se isso é o suficiente pro nosso teste passar. Vou mandar todo mundo rodar.
+
+42
+00:03:50.120 --> 00:03:52.600
+Vamos minimizar esses carinhas.
+
+43
+00:04:01.560 --> 00:04:08.440
+Perfeito. Passou. Ou seja, ele foi realmente, alterou tudo lá no banco de dados, alterou tudo, belezinha.
+
+44
+00:04:08.600 --> 00:04:19.640
+Também o output veio alterado bonitinho, né? Então, bom, foi bem mais rápido aqui escrever o endpoint do que escrever os nossos testes, né?
+
+45
+00:04:19.640 --> 00:04:23.880
+Mas tem outros carinhas aí pra gente testar também. Vamos voltar aqui no nosso updateCategoryTest.
+
+46
+00:04:23.880 --> 00:04:29.080
+Tem um carinha também que eu quero testar, que é quando ele atualiza somente o nome, né?
+
+47
+00:04:31.000 --> 00:04:37.880
+Vamos ver aqui, vamos ver se vai atualizar somente o nome. UpdateCategoryOnlyName, né?
+
+48
+00:04:37.960 --> 00:04:45.560
+UpdateCategoryOnlyName. Vai atualizar somente o nome. Vou passar esse cara aqui.
+
+49
+00:04:48.600 --> 00:04:53.880
+E digamos que agora, né, eu quero um input. Eu vou até gerar um input aqui.
+
+50
+00:04:53.880 --> 00:05:00.520
+Vou gerar um ExempleInput antes. Vamos lá. Esse carinha vai ser o ExempleInput.
+
+51
+00:05:00.520 --> 00:05:06.120
+Na verdade, nem preciso disso, né? Esse daqui eu vou acabar gerando realmente um newInput aqui. Vamos lá.
+
+52
+00:05:08.840 --> 00:05:24.680
+Então vai ser um newInput. NewUpdateCategoryInput.
+
+53
+00:05:24.680 --> 00:05:31.080
+Esse UpdateCategoryInput, deixa eu tirar ele pra cá. Eu vou passar o id do meu ExempleCategory.id, né?
+
+54
+00:05:31.480 --> 00:05:41.480
+ExempleCategory.id. E vou passar somente o name novo, né? E o name novo vai ser o get, na verdade, fixer, né?
+
+55
+00:05:41.480 --> 00:05:56.280
+Fixer. Nossa, esse daqui tá muito louco. Deixa eu quebrar aqui que o Copilot tá fazendo bagunça aqui.
+
+56
+00:05:56.280 --> 00:06:09.080
+Ok. Então, ok. Fixer.getValidName. Ok. Vou pegar um nome de categoria válido.
+
+57
+00:06:09.080 --> 00:06:13.480
+E ok. O meu update vai ser só isso. Eu vou atualizar somente o name, beleza?
+
+58
+00:06:13.480 --> 00:06:20.680
+E aí eu passo esse input lá pro nosso CategoryModelOutput. E aqui, eu espero que o name seja o name que está no input.
+
+59
+00:06:20.680 --> 00:06:25.480
+Porém, eu espero que o description siga sendo a description que a gente já tinha antes.
+
+60
+00:06:25.480 --> 00:06:29.480
+Então, aqui o description, eu espero que continue sendo a description que eu já tinha antes.
+
+61
+00:06:29.480 --> 00:06:35.480
+O Exactive, eu espero que continue sendo o ExempleCategoryExactive que eu já tinha antes também.
+
+62
+00:06:35.480 --> 00:06:41.480
+E o mesmo aqui eu posso falar pra esse carinha, né? Eu espero que o nosso description siga igual.
+
+63
+00:06:41.480 --> 00:06:46.280
+E eu espero que o nosso Exactive siga igual também. Ok?
+
+64
+00:06:46.280 --> 00:06:50.280
+Então, vamos fazer um teste aí. Vamos rodar esse cara pra ver se o teste vai continuar passando.
+
+65
+00:06:50.280 --> 00:06:52.280
+Vamos rodar todo mundo.
+
+66
+00:06:58.280 --> 00:07:02.280
+Agora vai continuar passando não, né? Se esse novo teste já vai passar conforme o que a gente já tem.
+
+67
+00:07:02.280 --> 00:07:08.280
+E perfeito. Eu tentei atualizar somente o nome. Real. Atualizou somente o nome mesmo. Ok?
+
+68
+00:07:08.280 --> 00:07:15.280
+Então, vamos tentar atualizar tudo a certo status, né? Só o status final. Nome, description.
+
+69
+00:07:16.280 --> 00:07:24.280
+Vamos lá. Aqui no UpdateCategoryOnlyName vai ser UpdateCategoryNameAndDescription.
+
+70
+00:07:24.280 --> 00:07:27.280
+UpdateCategoryNameAndDescription. UpdateCategoryNameAndDescription.
+
+71
+00:07:27.280 --> 00:07:33.280
+E agora aqui no nosso input, eu vou colocar aqui também um novo fixture, né?
+
+72
+00:07:34.280 --> 00:07:42.280
+fixture.getValidCategoryDescription. Beleza.
+
+73
+00:07:43.280 --> 00:07:48.280
+Vamos colocar uma Description aqui também. E agora eu espero que a nossa Description realmente mude.
+
+74
+00:07:48.280 --> 00:07:53.280
+Então a Description agora tem que ser igual a Description desse cara, enquanto o nosso Exactive continua.
+
+75
+00:07:53.280 --> 00:07:58.280
+E a Description aqui também tem que ser igual a Description desse cara. Do input, né? Que é o cara que a gente passou.
+
+76
+00:07:58.280 --> 00:08:01.280
+Então, vamos lá. Vamos testar pra ver se vai mudar de fato.
+
+77
+00:08:02.280 --> 00:08:07.280
+UpdateCategoryNameAndDescription. Vamos ver se vai estar funcionando.
+
+78
+00:08:07.280 --> 00:08:14.280
+Ou seja, eu estou testando se eu passar somente parte pra atualizar, se ele atualiza de fato.
+
+79
+00:08:14.280 --> 00:08:17.280
+Se eu passo somente o nome, atualizou só o nome, deixou o resto igual.
+
+80
+00:08:17.280 --> 00:08:22.280
+Passei somente o nosso nome e descrição, ele também atualizou somente o nome e descrição.
+
+81
+00:08:22.280 --> 00:08:26.280
+Deixou o Exactive igual. Então, perfeito. Era isso que a gente precisava mesmo.
+
+82
+00:08:26.280 --> 00:08:30.280
+Os dois casos aí estão dando certo, né? Estão corretos.
+
+83
+00:08:30.280 --> 00:08:33.280
+Se a gente passar somente o Name ou se a gente passar somente o Name e Description.
+
+84
+00:08:33.280 --> 00:08:37.280
+Então, esses dois carinhas deram certo. Perfeito.
+
+85
+00:08:37.280 --> 00:08:39.280
+Então, a gente pode seguir.
+
+86
+00:08:39.280 --> 00:08:45.280
+Mas, um outro teste que é legal pra gente fazer, vai ser no caso dessa categoria não existir.
+
+87
+00:08:45.280 --> 00:08:47.280
+E tem que retornar um erro.
+
+88
+00:08:47.280 --> 00:08:52.280
+Então, eu vou acabar pegando esse mesmo carinha aqui, esse mesmo primeiro carinha que a gente fez.
+
+89
+00:08:52.280 --> 00:08:58.280
+Aqui eu testei o Update, ele atualizou e depois já começa a testar somente o nome, somente os carinhas.
+
+90
+00:08:58.280 --> 00:09:01.280
+Mas, vamos fazer aqui o erro também, né? E quando não existir.
+
+91
+00:09:02.280 --> 00:09:07.280
+Então, aqui eu vou falar aquele mesmo padrão, né?
+
+92
+00:09:07.280 --> 00:09:10.280
+Error when not found.
+
+93
+00:09:10.280 --> 00:09:14.280
+Ok. Aqui também. Error when not found.
+
+94
+00:09:14.280 --> 00:09:15.280
+Perfeito.
+
+95
+00:09:15.280 --> 00:09:20.280
+Aqui eu nem vou gerar um input qualquer, que é o que eu gerei aqui mesmo, né?
+
+96
+00:09:20.280 --> 00:09:27.280
+Porém, eu vou gerar aqui um random grid.
+
+97
+00:09:27.280 --> 00:09:35.280
+Que vai ser igual a grid.newgrid.
+
+98
+00:09:35.280 --> 00:09:37.280
+Belezinha.
+
+99
+00:09:37.280 --> 00:09:39.280
+Vamos fazer aqui, using system.
+
+100
+00:09:39.280 --> 00:09:43.280
+Ok. Então, aqui eu vou passar esse random grid aqui.
+
+101
+00:09:43.280 --> 00:09:46.280
+Random grid aqui. Belezinha.
+
+102
+00:09:46.280 --> 00:09:52.280
+Aqui, a gente vai receber, na verdade, o que será que é esse erro aqui?
+
+103
+00:09:52.280 --> 00:09:57.280
+Implemented distribution variable response.
+
+104
+00:09:57.280 --> 00:10:01.280
+Ah, tá. Esse cara já não existe, né? Então, verdade.
+
+105
+00:10:01.280 --> 00:10:04.280
+Então, aqui vai ser o id desse carinha.
+
+106
+00:10:04.280 --> 00:10:06.280
+Agora, resolve esse problema.
+
+107
+00:10:06.280 --> 00:10:08.280
+Beleza. Aqui vai ser um problema de details.
+
+108
+00:10:08.280 --> 00:10:10.280
+Problem.
+
+109
+00:10:10.280 --> 00:10:12.280
+Ao menos tem que ser, né?
+
+110
+00:10:12.280 --> 00:10:14.280
+Eu espero que seja um problema de details.
+
+111
+00:10:14.280 --> 00:10:16.280
+Beleza.
+
+112
+00:10:16.280 --> 00:10:18.280
+Ok. Lado MVC.
+
+113
+00:10:18.280 --> 00:10:21.280
+Eu espero que o response não seja nulo.
+
+114
+00:10:21.280 --> 00:10:23.280
+Espero que o output também não seja nulo.
+
+115
+00:10:23.280 --> 00:10:27.280
+E o output aqui, por enquanto, ele não faz diferença.
+
+116
+00:10:27.280 --> 00:10:31.280
+O que eu espero aqui, então, é que meu output...
+
+117
+00:10:31.280 --> 00:10:33.280
+Output, ponto.
+
+118
+00:10:35.280 --> 00:10:37.280
+Vamos por partes, né?
+
+119
+00:10:37.280 --> 00:10:39.280
+Primeiro, vamos começar pelo type.
+
+120
+00:10:39.280 --> 00:10:43.280
+Espero que o type, ponto, should be not found.
+
+121
+00:10:43.280 --> 00:10:45.280
+Até aqui, o compiler já acertou.
+
+122
+00:10:45.280 --> 00:10:47.280
+Enquanto que o type...
+
+123
+00:10:47.280 --> 00:10:50.280
+Type, eu quero que seja not found junto.
+
+124
+00:10:50.280 --> 00:10:52.280
+Not found. Ok?
+
+125
+00:10:52.280 --> 00:10:54.280
+Vamos para o próximo.
+
+126
+00:10:56.280 --> 00:10:58.280
+Output, ponto.
+
+127
+00:10:58.280 --> 00:11:00.280
+Detail.
+
+128
+00:11:00.280 --> 00:11:02.280
+O detail é categoria, o id é categoria.
+
+129
+00:11:02.280 --> 00:11:04.280
+Not found.
+
+130
+00:11:04.280 --> 00:11:06.280
+E aqui...
+
+131
+00:11:06.280 --> 00:11:08.280
+Só para interpolar.
+
+132
+00:11:08.280 --> 00:11:10.280
+Aqui eu coloco o id, né?
+
+133
+00:11:10.280 --> 00:11:12.280
+Aqui eu coloco o id, né?
+
+134
+00:11:12.280 --> 00:11:14.280
+Que é o id lá do random.
+
+135
+00:11:14.280 --> 00:11:16.280
+Random gif. Ok?
+
+136
+00:11:16.280 --> 00:11:18.280
+Aqui eu vou pôr exclamação, só para avisar que ele está ali.
+
+137
+00:11:18.280 --> 00:11:20.280
+E aí o status também, né?
+
+138
+00:11:20.280 --> 00:11:22.280
+Vamos já colocar o status aqui.
+
+139
+00:11:22.280 --> 00:11:24.280
+Output, ponto, status.
+
+140
+00:11:24.280 --> 00:11:26.280
+Que eu espero que seja, né?
+
+141
+00:11:26.280 --> 00:11:28.280
+E aqui eu coloco um...
+
+142
+00:11:28.280 --> 00:11:30.280
+Um int, né? Que ele vai ser um int aí.
+
+143
+00:11:32.280 --> 00:11:34.280
+E aqui a gente coloca...
+
+144
+00:11:34.280 --> 00:11:36.280
+Vamos colocar HTTP status.
+
+145
+00:11:36.280 --> 00:11:38.280
+HTTP status.
+
+146
+00:11:38.280 --> 00:11:40.280
+Codes, né?
+
+147
+00:11:40.280 --> 00:11:42.280
+Status codes, ponto, 404, né?
+
+148
+00:11:42.280 --> 00:11:44.280
+É o que eu espero.
+
+149
+00:11:44.280 --> 00:11:46.280
+Not found me retorna 404.
+
+150
+00:11:46.280 --> 00:11:48.280
+Vamos lá, 404.
+
+151
+00:11:48.280 --> 00:11:50.280
+Ok.
+
+152
+00:11:50.280 --> 00:11:52.280
+Tá, isso que eu espero.
+
+153
+00:11:52.280 --> 00:11:54.280
+Quando não encontrar, me retorna esses erros aqui.
+
+154
+00:11:54.280 --> 00:11:56.280
+Acredito eu que...
+
+155
+00:11:56.280 --> 00:11:58.280
+Se eu rodar aqui, já vai até estar ok, né?
+
+156
+00:11:58.280 --> 00:12:00.280
+É para estar ok aí.
+
+157
+00:12:00.280 --> 00:12:02.280
+Para já me retornar o not found.
+
+158
+00:12:02.280 --> 00:12:04.280
+Vamos lá.
+
+159
+00:12:06.280 --> 00:12:08.280
+Opa!
+
+160
+00:12:08.280 --> 00:12:10.280
+Na verdade, não, né?
+
+161
+00:12:10.280 --> 00:12:12.280
+Expected inunt HTTP.
+
+162
+00:12:12.280 --> 00:12:14.280
+Ok 200. Opa!
+
+163
+00:12:14.280 --> 00:12:16.280
+Eu fiz besteira aqui, eu deixei 200 aqui, né?
+
+164
+00:12:16.280 --> 00:12:18.280
+Na verdade...
+
+165
+00:12:18.280 --> 00:12:20.280
+Status, 404.
+
+166
+00:12:20.280 --> 00:12:22.280
+Not found. Perdão.
+
+167
+00:12:22.280 --> 00:12:24.280
+Vamos lá.
+
+168
+00:12:30.280 --> 00:12:32.280
+Rodando.
+
+169
+00:12:32.280 --> 00:12:34.280
+Beleza.
+
+170
+00:12:34.280 --> 00:12:36.280
+E tudo passou, realmente.
+
+171
+00:12:36.280 --> 00:12:38.280
+Not found trouxe not found.
+
+172
+00:12:38.280 --> 00:12:40.280
+Porém, aí a gente volta lá no nosso
+
+173
+00:12:40.280 --> 00:12:42.280
+CategoryController aqui, né?
+
+174
+00:12:42.280 --> 00:12:44.280
+E aqui no nosso Update,
+
+175
+00:12:44.280 --> 00:12:46.280
+agora a gente traz aquele carinha que a gente havia tirado.
+
+176
+00:12:46.280 --> 00:12:48.280
+Deixa eu ver...
+
+177
+00:12:48.280 --> 00:12:50.280
+Opa!
+
+178
+00:12:50.280 --> 00:12:52.280
+Deixa eu ver aqui, quer ver?
+
+179
+00:12:56.280 --> 00:12:58.280
+Era um ProduceResponse?
+
+180
+00:12:58.280 --> 00:13:00.280
+É, esses carinhas aqui, né?
+
+181
+00:13:00.280 --> 00:13:02.280
+Que eu tirei aquela hora.
+
+182
+00:13:04.280 --> 00:13:06.280
+Tá rodando aqui.
+
+183
+00:13:06.280 --> 00:13:08.280
+Aí, beleza.
+
+184
+00:13:08.280 --> 00:13:10.280
+Tem um BadRequest aí.
+
+185
+00:13:10.280 --> 00:13:12.280
+BadRequest a gente não trabalhou com ele ainda.
+
+186
+00:13:12.280 --> 00:13:14.280
+404 not found. É isso.
+
+187
+00:13:14.280 --> 00:13:16.280
+E o que ele já tinha, né?
+
+188
+00:13:16.280 --> 00:13:18.280
+O 200, que é o ok.
+
+189
+00:13:18.280 --> 00:13:20.280
+Esse cara aqui.
+
+190
+00:13:20.280 --> 00:13:22.280
+Opa!
+
+191
+00:13:22.280 --> 00:13:24.280
+Fiz besteira aqui. Na verdade, o 404
+
+192
+00:13:24.280 --> 00:13:26.280
+e o 200. Ok?
+
+193
+00:13:26.280 --> 00:13:28.280
+Que são os carinhas que eu testei, né? 200 quando dá certo.
+
+194
+00:13:28.280 --> 00:13:30.280
+E o nosso 404 agora
+
+195
+00:13:30.280 --> 00:13:32.280
+que eu acabei de testar, que é um cenário de erro, né?
+
+196
+00:13:32.280 --> 00:13:34.280
+Eu vou só trocar a ordem
+
+197
+00:13:34.280 --> 00:13:36.280
+desses carinhas.
+
+198
+00:13:36.280 --> 00:13:38.280
+Esse aqui é o cenário de certo,
+
+199
+00:13:38.280 --> 00:13:40.280
+esse aqui é o cenário de erro.
+
+200
+00:13:40.280 --> 00:13:42.280
+Tudo passando, ok?
+
+201
+00:13:42.280 --> 00:13:44.280
+A gente testou já o cenário
+
+202
+00:13:44.280 --> 00:13:46.280
+que ele não encontra e o cenário
+
+203
+00:13:46.280 --> 00:13:48.280
+que ele não encontra e o cenário
+
+204
+00:13:48.280 --> 00:13:50.280
+que dá tudo certinho, atualiza.
+
+205
+00:13:50.280 --> 00:13:52.280
+Inclusive, a gente testou atualizando por partes, né?
+
+206
+00:13:52.280 --> 00:13:54.280
+Atualizando só o name, atualizando
+
+207
+00:13:54.280 --> 00:13:56.280
+o name e categoria. Deu tudo certinho aí.
+
+208
+00:13:56.280 --> 00:13:58.280
+Belezinha. E na próxima aula,
+
+209
+00:13:58.280 --> 00:14:00.280
+a gente vai partir pra testar
+
+210
+00:14:00.280 --> 00:14:02.280
+ainda no update também, aquela questão
+
+211
+00:14:02.280 --> 00:14:04.280
+dos...das
+
+212
+00:14:04.280 --> 00:14:06.280
+restrições, né? Das invarianças
+
+213
+00:14:06.280 --> 00:14:08.280
+ali, da agregação, verificar se
+
+214
+00:14:08.280 --> 00:14:10.280
+está da next session, se está chegando
+
+215
+00:14:10.280 --> 00:14:12.280
+aqui o unprocessable range, se está
+
+216
+00:14:12.280 --> 00:14:14.280
+vindo as mensagens corretas. Então é o que a gente vai fazer
+
+217
+00:14:14.280 --> 00:14:16.280
+na próxima aula. Beleza?
+
+218
+00:14:16.280 --> 00:14:18.280
+Bom, espero que você tenha gostado aí. Muito obrigado por estar comigo
+
+219
+00:14:18.280 --> 00:14:20.280
+em mais uma aula e até a próxima, hein?
+
+220
+00:14:20.280 --> 00:14:22.280
+Abração.
+

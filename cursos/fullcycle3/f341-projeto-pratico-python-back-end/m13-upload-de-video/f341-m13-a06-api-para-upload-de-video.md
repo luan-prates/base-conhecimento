@@ -1,0 +1,41 @@
+---
+tipo: aula
+curso: "Full Cycle 3.0"
+disciplina: "Projeto prático - Python ( Back-end )."
+modulo: "Upload de Video"
+aula: 6
+titulo: "API para upload de video"
+duracao: "07:00"
+status: transcrita
+conteudo_id: 12819
+video_id: "5f21d728-e3e4-40dc-af5e-e9a083656cd7"
+temas: []
+---
+
+# API para upload de video
+
+[Full Cycle 3.0](../../00-full-cycle-3.md) › [Projeto prático - Python ( Back-end ).](../f341-projeto-pratico-python-back-end.md) › [Upload de Video](f341-m13-upload-de-video.md)
+
+← [DjangoORMVideoRepository](../m13-upload-de-video/f341-m13-a05-djangoormvideorepository.md) · [Teste manual da API com Postman](../m13-upload-de-video/f341-m13-a07-teste-manual-da-api-com-postman.md) →
+
+## Transcrição
+
+**[00:00]** Criamos o nosso use case, criamos o nosso repositório e agora estamos prontos para criar a nossa API. E pra isso você já deve estar cansado de fazer, já deve estar sabendo fazer de core. A gente vai vir aqui em URLs primeiro, no nosso projeto, URLS, e vai registrar uma nova rota, router.register, videos, opa, api, barra videos, certo? E é a mesma coisa, video, viewset, basename igual a video, ele vai falar que não existe, claro que não existe porque a gente não criou, mas já vamos aqui fazer source.django.projectviewapps. Estou utilizando muito do autocomplete, tá bom, porque mais uma vez, isso aqui é muito passo a passo, muito repetitivo. Ele vai falar, olha, não existe essa definição, claro que não existe porque eu não criei ainda. Eu vou vir aqui no viewset e eu vou copiar, deixa eu ver, não queria copiar tudo, vou pegar de outro lugar, peraí, deixa eu pegar aqui, videoapp, views, não tem nada, eu vou copiar uma, como posso dizer, uma API semi-pronta, tá bom, só com a interface definida dela, copiei, colei, de novo, nada novo aqui, tá bom gente?
+
+**[01:11]** Você vai ver só que a gente tem list, create, destroy, update, partial update, também com raise not implemented, tá bom, not implemented, erro. Lembra que eu comentei que a gente ia fazer um patch na nossa API quando a gente estiver subindo um novo vídeo? Então, eu quero me preocupar só com esse partial update por enquanto, tá bem? Se você já criou, inclusive, o create API ou list API e tudo mais, não tem problema nenhum, o importante é você entender o que a gente está fazendo agora é um patch nessa API. Então não precisa se preocupar muito com esses métodos aqui, tá bom, vou deixar eles aqui, só por referência, recomendo que você implemente eles também, acho que é um exercício legal, acho que eles vão ser relativamente simples também de fazer. E agora a gente vai fazer esse partial update aqui, que é um pouco diferente do que a gente fez até agora, porque a gente vai estar lidando com arquivos do Django.
+
+**[02:00]** Então, como que o Django lida com arquivos? Então a primeira coisa que a gente vai fazer é buscar um arquivo do nosso request. Pra fazer isso a gente vai fazer request e utilizar um files, que é um atributo especial do nosso request, tá bom? E ele vai olhar pra uma chave, que vai ser justamente o nome que você vai passar quando você estiver submetendo o seu formulário HTTP. Então aqui eu posso chamar, por exemplo, de videofile, se eu quiser, tá bem? E você já vai entender como que a gente preenche isso, como que a gente submete um arquivo binário para a nossa API, que vai ser um pouquinho diferente de como a gente utilizou o Postman até agora, porque a gente estava utilizando até agora com o JSON, e agora a gente vai ter que utilizar um formulário. E aí a gente tem o que? O file, a gente vai ter um conteúdo, e esse conteúdo vai ser file.read, olha que legal.
+
+**[02:49]** Simplesmente com esse método aqui, ele pega todo o conteúdo binário que está naquele arquivo que está sendo feito upload e armazena nessa minha variável contents, e eu tenho também o contents.type, que eu vou fazer file.contents.type. Olha como já facilita a nossa vida aqui, a nossa framework, file.contents.type. Então até agora eu fiz esse upload, eu estou assumindo que eu fiz o upload do arquivo, consegui ler o binário dele, consegui ler o tipo dele também. E por fim, eu já tenho um use case pronto, né? Então eu posso simplesmente instanciar meu use case, igual upload video, e aí eu vou passar para ele, apertei alguma coisa errada aqui, acho que eu apertei para dar esse arquivo no terminal, não era o que eu queria. Eu tenho esse upload video, e eu vou passar para ele o que? O meu repositório. Eu chamei de video repository? Então tá bom. Que vai ser o repositório que a gente acabou de criar, django-rm-video-repositório.
+
+**[03:38]** E uma storage, e aí que entra aquela parte fácil para a gente, que facilitou para a gente um pouco, é, cadê? Nossa storage service, né? Facilitou a gente ter criado um local storage, porque agora eu posso testar esse meu endpoint até de maneira end-to-end, fazendo uma requisição, e depois verificando se esse arquivo realmente está salvo lá no meu file system, no meu sistema. Então eu criei meu use case, e eu só tenho que executar meu use case agora, upload-video.execute, e aqui eu vou passar um input, input igual a upload-video.input. Isso aqui é até relativamente parecido com o que a gente fez nos testes, né? A gente tem o video id, que vai ser igual ao pk vindo, tá bom? Então a gente tem aqui, opa, um pk, que vai ser o video id, a gente tem um filename, que vai ser justamente o file.name, tá bom?
+
+**[04:30]** Então olha só, tudo isso você tem que ver na documentação do django, tá? É porque eu já olhei lá para ver como a gente lidava com isso, então o request.file retorna esse objeto file do django, e esse objeto vai ter essas funções, read, content type, vai ter a função name, tudo mais, content igual a content, e por fim, content type igual a content type que eu extraí. Então só adicionar em variável aqui, se quisesse poderia ter colocado aqui direto, file.read e file.content type, fica a critério de quem está implementando, e uma coisa que eu preciso me preocupar aqui é só que eu tenho que dar um try nesse cara, né? Porque pode dar um erro, então eu venho aqui, accept video not found. E o que acontece se for um video not found, aquele exception que eu tinha criado, eu vou retornar um response status 404 para o meu cliente, dizendo olha, o id que você passou aqui na nossa url, lembrando que ele faz aquele patch lá atrás, passando uma url, e passando um arquivo binário de vídeo, não foi encontrado.
+
+**[05:31]** E se esse caso tem sido encontrado, eu posso retornar aqui um return response status 200. Então você vai perceber que a gente tem uma view bem simples aqui, apesar de ter essas diferenças de como lidar com arquivo, inclusive, se eu não me engano, eu não utilizei aqui, mas tem até um file build serializer, ou algo assim, do Django REST framework, que no fim das contas, você percebeu que o que a gente está fazendo aqui, mais uma vez, é uma serialização do meu request. A diferença é que esse meu request agora vem com um arquivo um pouco diferente, que é o meu files, mas mais uma vez, perceba como as camadas estão bem separadas. A gente poderia chamar o nosso use case, por exemplo, da linha de comando, o que importa pra ele é que eu estaria passando bytes, o nome do arquivo e o tipo do meu arquivo, e aqui agora eu estou chamando esse use case a partir de uma view, que lida com uma requisição HTTP.
+
+**[06:17]** E esse é o formato de lidar com arquivos em uma requisição HTTP, que a nossa framework faz. Então o importante é isso. Tudo isso aqui, na verdade, é uma serialização. Eu poderia adicionar validações aqui, você poderia verificar se o content type é sim vídeo-mp4, tem várias coisas que você pode fazer, mas todas elas dizem respeito à sua view, porque ela está fazendo a serialização e, enfim, chamando o nosso use case. Então eu acho que é interessante, mais uma vez, entender que, apesar de ser um pouco diferente, ainda assim é o mesmo conceito, no fim das contas, pois a gente está na mesma camada. Então com isso, a gente está pronto agora para seguir, na nossa próxima aula, na verdade, vamos fazer uns testes manuais dessa view, utilizando o Postman, e eu vejo vocês lá.
+
+---
+
+← [DjangoORMVideoRepository](../m13-upload-de-video/f341-m13-a05-djangoormvideorepository.md) · [Teste manual da API com Postman](../m13-upload-de-video/f341-m13-a07-teste-manual-da-api-com-postman.md) →

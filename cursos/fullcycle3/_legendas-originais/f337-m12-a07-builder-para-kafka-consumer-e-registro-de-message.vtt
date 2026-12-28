@@ -1,0 +1,770 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.500
+Olá, seja muito bem-vindo a mais uma aula aqui do nosso curso. E bom, o desafio da aula de hoje é nós, de fato,
+
+2
+00:00:04.500 --> 00:00:09.500
+implementarmos o nosso Kafka Consumer Builder, uma vez que nós já entendemos quais são os métodos que nós
+
+3
+00:00:09.500 --> 00:00:13.500
+teremos nesse Builder, como esse Builder deve funcionar, certo?
+
+4
+00:00:13.500 --> 00:00:18.500
+Bom, primeiro, antes de nós começarmos, de fato, a implementar, vamos aqui só entender a linha de raciocínio
+
+5
+00:00:18.500 --> 00:00:24.000
+que eu vou seguir para a criação desse Builder, tá? Você pode seguir sua própria implementação, não tem nenhum problema,
+
+6
+00:00:24.000 --> 00:00:27.000
+mas eu vou trazer uma sugestão de implementação aqui que vai ser a seguinte.
+
+7
+00:00:27.500 --> 00:00:32.000
+Primeiramente, nós teremos aqui um método de extensão, não tem como nós fugirmos muito disso,
+
+8
+00:00:32.000 --> 00:00:36.500
+porque nós estamos chamando Edge Kafka Consumer a partir do nosso Service Collection.
+
+9
+00:00:36.500 --> 00:00:41.500
+Então, nós vamos estender o comportamento desse iServiceCollection, criando esse método de extensão
+
+10
+00:00:41.500 --> 00:00:47.500
+Edge Kafka Consumer, onde nós passamos o tipo genérico que representa o modelo da mensagem que nós estamos
+
+11
+00:00:47.500 --> 00:00:55.500
+recebendo do Kafka. Até aqui tudo bem? A ideia deste método é que a gente crie uma instância do nosso Builder
+
+12
+00:00:55.500 --> 00:01:02.500
+e retorne essa instância. Nós precisamos receber essa instância porque nós teremos aqui o Configure, o With
+
+13
+00:01:02.500 --> 00:01:09.000
+e todos esses métodos que fazem parte do Builder, por isso nós estamos retornando a instância de Builder.
+
+14
+00:01:09.000 --> 00:01:16.500
+Aqui dentro desse Edge Kafka Consumer, nós iremos também adicionar o nosso Hosted Service de Kafka Consumer
+
+15
+00:01:16.500 --> 00:01:21.500
+para um T-Message. T-Message vai ser o tipo genérico, que aqui no caso vai representar o CategoryPayloadModel,
+
+16
+00:01:21.500 --> 00:01:28.500
+que inclusive é a mesma coisa que nós colocamos aqui em cima. Nós teremos também aqui um FactoryMethod
+
+17
+00:01:28.500 --> 00:01:35.500
+para criar a instância de Kafka Consumer, porém claro, nós não teremos toda essa complexidade, porque a ideia é justamente
+
+18
+00:01:35.500 --> 00:01:41.500
+nós removermos a complexidade daqui e colocarmos dentro do nosso Builder. Então, ao invés de nós termos toda essa lógica,
+
+19
+00:01:41.500 --> 00:01:48.000
+nós vamos chamar aqui, por exemplo, Builder.Build. Claro, nós não temos essa instância de Builder aqui,
+
+20
+00:01:48.000 --> 00:01:55.000
+mas nós teremos lá dentro e nós iremos chamar aqui Builder.Build, retornando de fato o nosso Kafka Consumer.
+
+21
+00:01:55.000 --> 00:02:03.000
+Perfeito. Aqui nós vamos ter o Configure, que vai fazer parte desse Builder, onde nós vamos receber o ConfigurationSection
+
+22
+00:02:03.000 --> 00:02:11.000
+e a ideia desse método é que ele faça o Bind dessa sessão de configurações com esse cara aqui,
+
+23
+00:02:11.000 --> 00:02:18.000
+esse Kafka Consumer Configuration. Então, a ideia é que essa instância seja alimentada pelas propriedades que estão aqui
+
+24
+00:02:18.000 --> 00:02:27.000
+dentro desse ConfigurationSection. Ótimo, nós temos aqui logo em seguida um With, que mapeia esse MessageHandler
+
+25
+00:02:27.000 --> 00:02:32.000
+para essa condição específica. Então, nós temos sempre esse relacionamento de um With com um When.
+
+26
+00:02:32.000 --> 00:02:39.000
+Esses dois métodos, eles devem estar sempre aí vivendo em conjunto, não faz muito sentido nós criarmos um With aqui,
+
+27
+00:02:39.000 --> 00:02:45.000
+depois outro With aqui, depois outro With, porque nós não vamos saber como nós vamos relacionar, como nós vamos mapear
+
+28
+00:02:45.000 --> 00:02:54.000
+o MessageHandler com a sua devida condição. Portanto, para que não haja nenhum problema de nós termos alguma inconsistência,
+
+29
+00:02:54.000 --> 00:03:02.000
+ao invés de nós utilizarmos um único Builder, nós teremos dois Builders aqui dentro. Nós teremos o Builder principal,
+
+30
+00:03:02.000 --> 00:03:08.000
+responsável por criar a instância de Kafka Consumer, porém nós teremos o segundo Builder que será responsável por criar
+
+31
+00:03:08.000 --> 00:03:16.000
+esse mapeamento entre MessageHandler e uma condição específica. Então, o nosso Builder principal, ele vai ter uma lista
+
+32
+00:03:16.000 --> 00:03:24.000
+de MessageHandlerMappingBuilder, que vai ser o nome do nosso segundo Builder. Eu sei que são muitas informações,
+
+33
+00:03:24.000 --> 00:03:33.000
+pode parecer bastante confuso, porém à medida que nós desenvolvermos, você vai entender o motivo dessas decisões que eu tomei.
+
+34
+00:03:33.000 --> 00:03:41.000
+Beleza? A ideia é essa. A ideia é nós termos um método de extensão, um Builder principal e um Builder auxiliar aqui,
+
+35
+00:03:41.000 --> 00:03:48.000
+que vai mapear um MessageHandler com suas condições específicas. Vamos lá. Nessa aula, então, nós vamos criar aqui,
+
+36
+00:03:48.000 --> 00:03:55.000
+primeiramente, o nosso Add Kafka Consumer, que eu já disse que é um método de extensão. Portanto, nós teremos aqui um diretório
+
+37
+00:03:55.000 --> 00:04:04.000
+chamado Extensions. E aqui dentro, nós teremos uma única classe, que será a classe ServiceCollection.
+
+38
+00:04:04.000 --> 00:04:09.000
+Nós estamos trabalhando com Service Collection e nós estamos trabalhando com extensões do Service Collection.
+
+39
+00:04:09.000 --> 00:04:14.000
+Então, Service Collection Extensions. Nós já sabemos que para trabalhar com métodos de extensão, precisamos de criar
+
+40
+00:04:14.000 --> 00:04:20.000
+uma classe estática. Aqui nós teremos um método estático, que vai nos retornar uma instância do nosso Builder,
+
+41
+00:04:20.000 --> 00:04:32.000
+que nós chamaremos de Kafka Consumer Builder. Beleza? E nós teremos aqui o nome do método, que nós já definimos,
+
+42
+00:04:32.000 --> 00:04:37.000
+que é o Add Kafka Consumer. Nós precisamos passar aqui o tipo genérico, que é o tipo da mensagem.
+
+43
+00:04:37.000 --> 00:04:44.000
+Então, nós teremos aqui tMessage. Nós vamos receber aqui, como parâmetro, mais Service Collection.
+
+44
+00:04:44.000 --> 00:04:48.000
+Extendendo o comportamento desse Service Collection, nós vamos chamar de Services.
+
+45
+00:04:48.000 --> 00:04:54.000
+E nós já podemos também nos adiantar aqui e dizer que tMessage é um reference type.
+
+46
+00:04:54.000 --> 00:05:01.000
+Então, basta nós colocarmos aqui tMessage igual a uma classe. Beleza? Como eu já expliquei, a ideia desse método é
+
+47
+00:05:01.000 --> 00:05:08.000
+nós criarmos uma instância do nosso Builder. Vamos lá, vamos dar um New Kafka Consumer Builder.
+
+48
+00:05:08.000 --> 00:05:14.000
+Nós vamos retornar este Builder, isso nós sabemos, porém nós precisamos dizer para o nosso Service Collection
+
+49
+00:05:14.000 --> 00:05:22.000
+que nós queremos criar um Kafka Consumer de tMessage. Então, vamos lá. Vamos aqui Services, Add Hosted Service,
+
+50
+00:05:22.000 --> 00:05:29.000
+e nós vamos colocar aqui Kafka Consumer de tMessage. E aqui nós teremos o nosso Factory Method,
+
+51
+00:05:29.000 --> 00:05:38.000
+que vai ser, ou que vai receber, melhor dizendo, um Provider, e vai simplesmente chamar Builder.build.
+
+52
+00:05:38.000 --> 00:05:47.000
+Beleza, nós já temos aqui a lógica para subir um Hosted Service. Esse Provider, você pode pensar que nós poderemos
+
+53
+00:05:47.000 --> 00:05:53.000
+removê-lo daqui, porém, mais adiante nós iremos utilizá-lo, tá? Por isso que eu vou deixar ele aqui.
+
+54
+00:05:53.000 --> 00:05:59.000
+Então, beleza, nós podemos criar agora esse Kafka Consumer Builder, porém, antes, eu já adianto que nós vamos
+
+55
+00:05:59.000 --> 00:06:05.000
+precisar desse tMessage. O Kafka Consumer Builder, ele precisa conhecer esse tMessage. Então, já vamos colocar aqui
+
+56
+00:06:05.000 --> 00:06:13.000
+tMessage, e aqui também tMessage. Vamos copiar o nome dessa classe, e nós vamos adicionar um outro diretório,
+
+57
+00:06:13.000 --> 00:06:22.000
+que será o diretório Builders. Nós iremos aqui criar essa classe, Kafka Consumer Builder, nós esperamos aqui
+
+58
+00:06:22.000 --> 00:06:34.000
+que um tMessage, e vamos colocar a restrição, onde tMessage é um reference type. Perfeito, vamos voltar ao nosso
+
+59
+00:06:34.000 --> 00:06:41.000
+Service Collection Extensions, vamos importar a nossa namespace, e aqui nós vamos criar um método build.
+
+60
+00:06:41.000 --> 00:06:49.000
+Então, vamos criar esse método aqui dentro, que já nos entrega aqui um Kafka Consumer, tMessage, e ele vai fazer o build
+
+61
+00:06:49.000 --> 00:06:55.000
+desse cara. Nós não precisamos desse tMessage, tá? Esse tMessage, ele já está aqui em cima, nós não precisamos
+
+62
+00:06:55.000 --> 00:07:03.000
+dessa restrição aqui também, porque já está declarado o tMessage, e aqui nós vamos fazer o build. Porém, eu já vou adiantar
+
+63
+00:07:03.000 --> 00:07:10.000
+que nós vamos precisar de um cara dentro desse build, tá? Que vai ser o nosso Service Provider. Então, eu vou colocar
+
+64
+00:07:10.000 --> 00:07:16.000
+Provider aqui, e aqui no nosso Service Collection Extensions, eu já vou passar esse Provider para dentro do build, tá?
+
+65
+00:07:16.000 --> 00:07:22.000
+Por isso que eu não excluí ele. Então, dentro do build, nós estamos recebendo uma instância do Service Provider,
+
+66
+00:07:22.000 --> 00:07:29.000
+que vai ser essencial para a implementação deste método. Bom, vamos lá, vamos voltar ao nosso Service Registration Extensions,
+
+67
+00:07:29.000 --> 00:07:37.000
+nós vamos importar aqui a namespace do nosso Kafka Consumer, e agora nós podemos criar a implementação do nosso configure.
+
+68
+00:07:37.000 --> 00:07:45.000
+Vamos aqui criar este método, a ideia é que este método retorne uma instância do próprio Kafka Consumer Builder, tá?
+
+69
+00:07:45.000 --> 00:07:51.000
+Isso aqui é muito comum quando nós estamos trabalhando com Builder, eu tenho certeza que você já viu este tipo de implementação,
+
+70
+00:07:51.000 --> 00:07:57.000
+caso você já tenha trabalhado com este padrão. E aqui nós sempre retornamos a própria instância.
+
+71
+00:07:57.000 --> 00:08:04.000
+Neste método, nós estamos recebendo aqui a nossa sessão, então eu vou chamá-la simplesmente de Section, e a ideia é nós criarmos
+
+72
+00:08:04.000 --> 00:08:13.000
+uma instância de Kafka Consumer Configuration. Portanto, vamos aqui ter essa propriedade read-only, que será Kafka Consumer Configuration.
+
+73
+00:08:14.000 --> 00:08:20.000
+Beleza, nós iremos chamá-la de Configuration, e já vamos instanciá-la aqui mesmo.
+
+74
+00:08:20.000 --> 00:08:26.000
+E bom, para que a gente consiga alimentar aqui esta instância com as propriedades que vieram definidas na nossa sessão,
+
+75
+00:08:26.000 --> 00:08:37.000
+nós poderemos setar manualmente, ou poderemos fazer algo muito mais simples, que é Section.bind, passando a instância Configuration, tá?
+
+76
+00:08:37.000 --> 00:08:46.000
+Assim nós já fazemos o bind das propriedades desse Kafka Consumer Configuration com todas as propriedades definidas aqui no nosso Section.
+
+77
+00:08:46.000 --> 00:08:53.000
+Beleza, já temos a nossa configuração, já temos a instância da configuração em mãos, nós vamos utilizá-la aqui na instanciação do nosso Kafka Consumer,
+
+78
+00:08:53.000 --> 00:08:57.000
+basta nós passarmos essa instância de Configuration, que ela já vai estar definida.
+
+79
+00:08:57.000 --> 00:09:03.000
+Vamos voltar até o nosso Service Registration Extensions, e agora nós vamos implementar o with.
+
+80
+00:09:03.000 --> 00:09:11.000
+Então vamos aqui criar este método with, que vai nos retornar, como eu já expliquei, um outro Builder, a instância de um outro Builder.
+
+81
+00:09:11.000 --> 00:09:19.000
+Então vamos lá, nós teremos agora o nosso, nós iremos chamar de Message Render Mapping Builder.
+
+82
+00:09:19.000 --> 00:09:25.000
+É justamente isso que nós estamos criando, nós estamos criando um mapeamento de Message Renders.
+
+83
+00:09:25.000 --> 00:09:34.000
+Nós teremos aqui também o nosso tMessage, tMessage, beleza, e aqui esse t, ele representa o Message Render,
+
+84
+00:09:34.000 --> 00:09:39.000
+então se nós voltarmos aqui, nós temos o It Save Category Message Render.
+
+85
+00:09:39.000 --> 00:09:44.000
+Então nós vamos colocar aqui, tRender, para não confundir uma coisa com a outra, né?
+
+86
+00:09:44.000 --> 00:09:50.000
+E esse tRender aqui, nós podemos colocar uma restrição bem mais específica nele, né?
+
+87
+00:09:50.000 --> 00:09:58.000
+Nós podemos colocar aqui o r, tRender é igual a, e nós vamos olhar para esse Save Category Message Render como exemplo,
+
+88
+00:09:58.000 --> 00:10:07.000
+e vamos colocar aqui ó, e é uma instância de iMessage Render, iMessage Render de tMessage.
+
+89
+00:10:07.000 --> 00:10:17.000
+Beleza, assim a gente consegue garantir aí uma maior segurança nos tipos das classes que nós estamos mapeando.
+
+90
+00:10:18.000 --> 00:10:25.000
+Beleza, esse cara aqui, claro, ele não existe, e a ideia é justamente nós criarmos uma instância dele para nós retornarmos aqui.
+
+91
+00:10:25.000 --> 00:10:29.000
+Então vamos criar uma instância desse Message Render Mapping Builder.
+
+92
+00:10:31.000 --> 00:10:39.000
+Perfeito, esse cara aqui, ele vai receber um tMessage também, onde tMessage é o Reference Type,
+
+93
+00:10:40.000 --> 00:10:54.000
+Flash, perfeito, vamos voltar aqui no nosso Builder, e agora nós vamos simplesmente criar o nosso Mapping Builder,
+
+94
+00:10:54.000 --> 00:11:02.000
+vou chamar dessa forma para simplificar, que vai ser uma instância de Message Render Mapping Builder.
+
+95
+00:11:03.000 --> 00:11:13.000
+E nós vamos retornar esse cara, vamos retornar aqui, Mapping Builder, beleza, não temos mais erro aqui dentro,
+
+96
+00:11:13.000 --> 00:11:24.000
+vamos manter dessa forma, assim, eu acho que faz mais sentido talvez, não, nós vamos manter dessa forma,
+
+97
+00:11:24.000 --> 00:11:29.000
+porque nós vamos utilizar o tRender depois, nós teremos um método, nós podemos na verdade utilizá-lo agora,
+
+98
+00:11:29.000 --> 00:11:36.000
+para ficar um pouco mais claro, para a gente não deixar essa aula muito dividida e nós perdermos a linha de raciocínio.
+
+99
+00:11:36.000 --> 00:11:40.000
+Então aqui nós estamos criando essa instância de Message Render Mapping Builder,
+
+100
+00:11:40.000 --> 00:11:46.000
+porém nós precisamos dizer para esse cara aqui, que ele vai mapear esse tRender aqui,
+
+101
+00:11:46.000 --> 00:11:52.000
+então o tipo do Render já está definido, então nós teremos aqui dentro um outro método,
+
+102
+00:11:53.000 --> 00:12:00.000
+na verdade um primeiro método, nós ainda não criamos nenhum método para ele, que será um método chamado With.
+
+103
+00:12:00.000 --> 00:12:05.000
+Vamos lá, public, nós vamos retornar essa própria instância, nós vamos retornar esse próprio cara aqui,
+
+104
+00:12:05.000 --> 00:12:10.000
+nós iremos chamar o With, e vamos colocar aqui tRender também,
+
+105
+00:12:10.000 --> 00:12:15.000
+então tRender, e aqui nós vamos colocar a mesma restrição que nós colocamos nesse Builder,
+
+106
+00:12:15.000 --> 00:12:18.000
+esse Render, ele deve ser desse tipo específico.
+
+107
+00:12:21.000 --> 00:12:26.000
+Beleza, vamos fechar aqui, vamos importar as referências,
+
+108
+00:12:28.000 --> 00:12:31.000
+e nós vamos salvar esse tRender em algum lugar.
+
+109
+00:12:31.000 --> 00:12:36.000
+Então nós iremos criar aqui uma propriedade privada, chamada Read-only,
+
+110
+00:12:36.000 --> 00:12:41.000
+Read-only não, porque nós estamos colocando aqui, fazendo uma atribuição fora do consultor,
+
+111
+00:12:41.000 --> 00:12:45.000
+então vamos deixar só como Private, esse cara vai ser do tipo Type,
+
+112
+00:12:45.000 --> 00:12:51.000
+e nós vamos colocar aqui HandlerType, e nós já vamos aqui atribuir um NULL,
+
+113
+00:12:51.000 --> 00:12:56.000
+vamos atribuir um NULL de forma explícita, e agora nós podemos fazer essa atribuição,
+
+114
+00:12:56.000 --> 00:13:00.000
+HandlerType é igual a Type of tRender.
+
+115
+00:13:01.000 --> 00:13:06.000
+Beleza, e nós vamos retornar isso, nós vamos retornar essa própria instância.
+
+116
+00:13:06.000 --> 00:13:08.000
+Então o que é que nós estamos fazendo aqui?
+
+117
+00:13:08.000 --> 00:13:12.000
+Nós temos um método with, que tem um tipo genérico,
+
+118
+00:13:12.000 --> 00:13:16.000
+esse tipo genérico ele deve ser um IMessageHandler de tMessage,
+
+119
+00:13:16.000 --> 00:13:20.000
+e nós estamos atribuindo a uma propriedade privada, HandlerType,
+
+120
+00:13:20.000 --> 00:13:25.000
+e estamos aqui pegando o tipo de tRender, e depois nós retornamos a própria instância de Builder.
+
+121
+00:13:25.000 --> 00:13:28.000
+Então se nós voltarmos no nosso Kafka Configuration Builder,
+
+122
+00:13:28.000 --> 00:13:33.000
+nós não temos nenhum erro aqui, porém nós precisamos nos lembrar de registrar esse cara,
+
+123
+00:13:33.000 --> 00:13:37.000
+registrar o tRender que está vindo como parâmetro,
+
+124
+00:13:37.000 --> 00:13:42.000
+e o tRender no caso, se nós voltarmos aqui no nosso Service Registration Extensions,
+
+125
+00:13:42.000 --> 00:13:45.000
+é o SaveCategoryMessageHandler.
+
+126
+00:13:45.000 --> 00:13:48.000
+Então vamos lá, vamos navegar novamente para nós entendermos esse conceito,
+
+127
+00:13:48.000 --> 00:13:52.000
+with SaveCategoryMessageHandler,
+
+128
+00:13:52.000 --> 00:13:57.000
+e aí nós estamos criando uma instância de MessageHandlerMappingBuilder,
+
+129
+00:13:57.000 --> 00:14:00.000
+com esse tRender que nós acabamos de receber,
+
+130
+00:14:00.000 --> 00:14:05.000
+e retornamos essa própria instância MappingBuilder, certo? Beleza.
+
+131
+00:14:05.000 --> 00:14:09.000
+Vamos voltar aqui, agora nós precisamos implementar o nosso when,
+
+132
+00:14:09.000 --> 00:14:11.000
+então nós vamos aqui criar este método,
+
+133
+00:14:11.000 --> 00:14:17.000
+quando nós colocamos para criar o método, nós voltamos para o nosso MessageHandlerMappingBuilder.
+
+134
+00:14:17.000 --> 00:14:22.000
+E aqui nós vamos retornar novamente a mesma instância, tá?
+
+135
+00:14:22.000 --> 00:14:27.000
+Vamos retornar aqui a própria instância MessageHandlerMappingBuilder,
+
+136
+00:14:27.000 --> 00:14:29.000
+MappingBuilder com esse tMessage,
+
+137
+00:14:29.000 --> 00:14:34.000
+e ele já nos entrega aqui uma função que espera receber um objeto,
+
+138
+00:14:34.000 --> 00:14:36.000
+e que vai retornar um booleano.
+
+139
+00:14:36.000 --> 00:14:42.000
+Porém nós sabemos que esse objeto, ele é do tipo MessageModel de tMessage.
+
+140
+00:14:42.000 --> 00:14:46.000
+MessageModel de tMessage, deixa eu só adicionar uma quebra de linha,
+
+141
+00:14:46.000 --> 00:14:51.000
+e aqui eu vou chamar de predicate para manter o mesmo padrão de nomenclatura
+
+142
+00:14:51.000 --> 00:14:54.000
+que nós temos definido até aqui.
+
+143
+00:14:54.000 --> 00:14:59.000
+E agora nós vamos aqui definir esse cara como sendo também uma propriedade privada.
+
+144
+00:14:59.000 --> 00:15:02.000
+Vamos lá, vamos chamar aqui de predicate.
+
+145
+00:15:03.000 --> 00:15:09.000
+Vamos manter dessa forma aqui, nós vamos atribuir um NULL de forma explícita,
+
+146
+00:15:09.000 --> 00:15:12.000
+só para inicializar esse campo, e agora no predicate,
+
+147
+00:15:12.000 --> 00:15:16.000
+na verdade dentro do método when, nós vamos fazer a mesma atribuição.
+
+148
+00:15:16.000 --> 00:15:22.000
+predicate é igual a predicate, e vamos dar um return this.
+
+149
+00:15:22.000 --> 00:15:25.000
+Beleza, se nós voltarmos no nosso service registration,
+
+150
+00:15:25.000 --> 00:15:28.000
+agora nós já não temos mais erro nesses dois métodos,
+
+151
+00:15:28.000 --> 00:15:32.000
+e basta por fim, nós implementarmos esse end.
+
+152
+00:15:32.000 --> 00:15:36.000
+E nós vamos implementar esse cara aqui como sendo uma propriedade getOnly.
+
+153
+00:15:36.000 --> 00:15:41.000
+Beleza, temos aqui o end já implementado, deixa eu movê-lo aqui,
+
+154
+00:15:41.000 --> 00:15:43.000
+podemos deixar aqui dessa forma mesmo,
+
+155
+00:15:43.000 --> 00:15:49.000
+e a ideia desse cara é que ele retorne novamente uma instância de Kafka Consumer Builder.
+
+156
+00:15:49.000 --> 00:15:51.000
+Então como nós podemos fazer isso?
+
+157
+00:15:51.000 --> 00:15:55.000
+Basta nós recebermos a instância do nosso Builder como parâmetro,
+
+158
+00:15:55.000 --> 00:15:56.000
+e você já vai entender isso.
+
+159
+00:15:56.000 --> 00:16:00.000
+Nós teremos aqui um outro private,
+
+160
+00:16:01.000 --> 00:16:04.000
+e esse cara aqui agora ele pode ser de fato readOnly,
+
+161
+00:16:04.000 --> 00:16:09.000
+e esse cara aqui vai ser um Kafka Consumer Builder de The Message,
+
+162
+00:16:09.000 --> 00:16:12.000
+e nós vamos colocar aqui Kafka Consumer Builder.
+
+163
+00:16:12.000 --> 00:16:16.000
+Beleza, e aqui nós vamos inicializar esse campo no construtor.
+
+164
+00:16:16.000 --> 00:16:20.000
+Então deixa eu colocar aqui, inicializar o campo no construtor.
+
+165
+00:16:20.000 --> 00:16:24.000
+Beleza, nós temos aqui um errinho, deixa eu verificar,
+
+166
+00:16:24.000 --> 00:16:28.000
+na verdade não é um erro né, é um warning,
+
+167
+00:16:28.000 --> 00:16:36.000
+e agora basta nós colocarmos esse end aqui como sendo o nosso próprio Kafka Consumer Builder.
+
+168
+00:16:36.000 --> 00:16:42.000
+Opa, Kafka Consumer Builder, e nós já não temos mais nenhum erro.
+
+169
+00:16:42.000 --> 00:16:46.000
+Vamos colocar aqui dessa forma tá, de forma explícita,
+
+170
+00:16:46.000 --> 00:16:51.000
+aqui ele vai dar um warning dizendo que nós poderíamos inicializar esse end aqui dentro.
+
+171
+00:16:51.000 --> 00:16:53.000
+Nós poderíamos mesmo, mas eu vou deixar dessa forma aqui,
+
+172
+00:16:53.000 --> 00:16:59.000
+que eu acho que fica mais implícita ou mais explícita a nossa intenção.
+
+173
+00:16:59.000 --> 00:17:04.000
+Dessa forma, quando nós voltarmos para o nosso Service Registration Extensions,
+
+174
+00:17:04.000 --> 00:17:07.000
+nós podemos verificar que nós já não temos mais nenhum erro.
+
+175
+00:17:07.000 --> 00:17:12.000
+Então os nossos Builders, eles já possuem o contrato,
+
+176
+00:17:12.000 --> 00:17:17.000
+eles já possuem os métodos exatamente da forma como nós gostaríamos de utilizar,
+
+177
+00:17:17.000 --> 00:17:19.000
+nós não temos nenhum erro aqui.
+
+178
+00:17:19.000 --> 00:17:22.000
+O nosso Kafka Consumer Builder agora ele tem um problema,
+
+179
+00:17:22.000 --> 00:17:25.000
+que é o seguinte, o MessageHandlerMappingBuilder,
+
+180
+00:17:25.000 --> 00:17:28.000
+agora precisa de uma instância de Kafka Consumer Builder,
+
+181
+00:17:28.000 --> 00:17:31.000
+que é a própria instância, então nós podemos colocar aqui um this,
+
+182
+00:17:31.000 --> 00:17:34.000
+e beleza, já não temos mais nenhum erro.
+
+183
+00:17:34.000 --> 00:17:38.000
+E bom, nós já quase finalizamos a implementação dos nossos dois Builders,
+
+184
+00:17:38.000 --> 00:17:47.000
+a única coisa que nos falta agora é nós criarmos aqui a lógica do nosso método Build,
+
+185
+00:17:47.000 --> 00:17:49.000
+porque agora nós já temos a configuração,
+
+186
+00:17:49.000 --> 00:17:52.000
+nós já temos o MessageHandlerMappingBuilder,
+
+187
+00:17:52.000 --> 00:17:55.000
+que nós acabamos, acabou que nós não salvamos esse cara,
+
+188
+00:17:55.000 --> 00:17:58.000
+então nós precisamos salvar essa instância aqui,
+
+189
+00:17:58.000 --> 00:18:01.000
+porque nós utilizaremos ela dentro do Build.
+
+190
+00:18:01.000 --> 00:18:03.000
+Porém, para não deixar essa aula ainda mais longa,
+
+191
+00:18:03.000 --> 00:18:07.000
+nós vamos dar aqui uma pausa e nós vamos continuar na nossa próxima aula.
+
+192
+00:18:07.000 --> 00:18:08.000
+Até lá!
+

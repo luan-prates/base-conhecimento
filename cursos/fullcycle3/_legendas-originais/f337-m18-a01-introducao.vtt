@@ -1,0 +1,254 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.000
+Olá, seja muito bem-vindo a mais um módulo aqui do nosso curso e neste módulo nós começaremos
+
+2
+00:00:05.000 --> 00:00:09.600
+a falar sobre a entidade de vídeo e nós trabalharemos mais especificamente nas camadas
+
+3
+00:00:09.600 --> 00:00:12.040
+de domínio e de aplicação.
+
+4
+00:00:12.040 --> 00:00:15.560
+Bom, antes que a gente comece a criar os nossos testes, antes que a gente comece a pensar
+
+5
+00:00:15.560 --> 00:00:20.520
+na criação dessa entidade de vídeo, eu gostaria de mostrar pra você algumas diferenças
+
+6
+00:00:20.520 --> 00:00:24.320
+que nós teremos em relação ao Admin do catálogo de vídeos.
+
+7
+00:00:24.320 --> 00:00:29.480
+Então eu estou aqui com a classe Vídeo aberta, a classe que nós criamos lá no outro microserviço,
+
+8
+00:00:29.480 --> 00:00:34.240
+no microserviço do Admin, e eu estou aqui com todas as propriedades e métodos que essa
+
+9
+00:00:34.240 --> 00:00:35.240
+classe tem.
+
+10
+00:00:35.240 --> 00:00:40.840
+Bom, nós teremos aqui algumas alterações, nós teremos, claro, primeiramente o ID na
+
+11
+00:00:40.840 --> 00:00:44.800
+própria classe, já que nós não temos um Aggregate Root, assim como nós fizemos para
+
+12
+00:00:44.800 --> 00:00:50.320
+todas as outras classes, porém nós temos aqui duas flags, que são as flags Opened e
+
+13
+00:00:50.320 --> 00:00:51.320
+Published.
+
+14
+00:00:51.320 --> 00:00:58.720
+Essa Opened indica se o filme já foi lançado ou não, e essa Published indica se o filme
+
+15
+00:00:58.720 --> 00:01:04.320
+foi publicado ou não na nossa plataforma, porque às vezes o administrador pode cadastrar
+
+16
+00:01:04.320 --> 00:01:08.680
+um filme, mas esse filme vai ficar disponível somente no dia seguinte ou somente daqui a
+
+17
+00:01:08.680 --> 00:01:10.240
+alguns dias, tá?
+
+18
+00:01:10.240 --> 00:01:13.600
+Essas duas flags têm essa diferenciação.
+
+19
+00:01:13.600 --> 00:01:21.240
+E bom, para o nosso caso, para o cenário do microserviço da listagem de vídeos lá
+
+20
+00:01:21.240 --> 00:01:26.280
+no catálogo de vídeos, nós não precisamos dessas duas flags, tá?
+
+21
+00:01:26.280 --> 00:01:27.280
+Por quê?
+
+22
+00:01:27.280 --> 00:01:31.440
+Porque nós estamos interessados somente nos vídeos que já foram lançados e que
+
+23
+00:01:31.440 --> 00:01:34.440
+já foram publicados na plataforma, tá?
+
+24
+00:01:34.440 --> 00:01:39.000
+Então nós vamos ouvir aos eventos de alteração lá nos registros de vídeo, lá nos registros
+
+25
+00:01:39.000 --> 00:01:45.480
+da tabela de vídeo, porém nós vamos salvar os vídeos somente quando eles já estiverem
+
+26
+00:01:45.480 --> 00:01:47.760
+abertos e publicados.
+
+27
+00:01:47.760 --> 00:01:51.640
+Então nós nem precisamos aqui dessas duas flags, tá?
+
+28
+00:01:51.640 --> 00:01:56.760
+Porque nós sabemos que se eles estão lá é porque eles estão abertos e publicados.
+
+29
+00:01:56.760 --> 00:01:58.280
+E o que que acontece?
+
+30
+00:01:58.280 --> 00:02:03.080
+Quando nós recebermos um evento de alteração, por exemplo, de um vídeo, que a gente já
+
+31
+00:02:03.080 --> 00:02:08.920
+tenha lá no nosso catálogo de vídeos, mas alguma dessas flags for false, nós precisamos
+
+32
+00:02:08.920 --> 00:02:14.200
+excluir o vídeo, porque imagine um cenário em que por acidente o admin do catálogo de
+
+33
+00:02:14.200 --> 00:02:20.880
+vídeos salva um vídeo e coloca published e opened como true, mas na verdade ainda não
+
+34
+00:02:20.880 --> 00:02:22.440
+deveria ter sido publicado.
+
+35
+00:02:22.440 --> 00:02:26.560
+Então logo em seguida ele vai lá e altera pra false, ele faz um update e altera pra
+
+36
+00:02:26.560 --> 00:02:27.560
+false.
+
+37
+00:02:27.560 --> 00:02:34.120
+Bom, nesse caso, o primeiro evento fez com que a gente salvasse o vídeo lá no Elasticsearch.
+
+38
+00:02:34.120 --> 00:02:39.160
+O segundo evento, que é o evento de correção, deve fazer com que a gente exclua o vídeo,
+
+39
+00:02:39.160 --> 00:02:40.160
+tá?
+
+40
+00:02:40.160 --> 00:02:44.880
+Então nós precisamos estar cientes dessas alterações, nós precisamos manipular essas
+
+41
+00:02:44.880 --> 00:02:49.760
+condições lá no nosso código pra que a gente tenha uma consistência no nosso microserviço,
+
+42
+00:02:49.760 --> 00:02:50.760
+tá?
+
+43
+00:02:50.760 --> 00:02:54.680
+Além disso, algumas outras alterações que nós teremos estão relacionadas às mídias,
+
+44
+00:02:54.680 --> 00:02:55.680
+tá?
+
+45
+00:02:55.680 --> 00:03:00.360
+Porque aqui nós temos, por exemplo, o image, que possui simplesmente o path, tá?
+
+46
+00:03:00.360 --> 00:03:05.240
+Ele é um single value, single value object, então nós não precisamos necessariamente
+
+47
+00:03:05.240 --> 00:03:09.760
+o value object lá no nosso microserviço, já que nós estamos trazendo aqui uma abordagem
+
+48
+00:03:09.760 --> 00:03:15.000
+mais simples pra esse microserviço, já que ele é mais orientado a dados, tá?
+
+49
+00:03:15.000 --> 00:03:20.040
+E nós temos aqui o media, esse sim possui mais propriedades, além do file path, possui
+
+50
+00:03:20.040 --> 00:03:22.960
+o encoded path e o status.
+
+51
+00:03:22.960 --> 00:03:26.680
+Mas nós não precisamos nem do file path, nem do status, tá?
+
+52
+00:03:26.680 --> 00:03:31.000
+Porque nós estamos interessados simplesmente nas mídias que já foram encodadas, que já
+
+53
+00:03:31.000 --> 00:03:34.200
+estão prontas para serem utilizadas.
+
+54
+00:03:34.200 --> 00:03:37.080
+Então sempre nós vamos obter o encoded path.
+
+55
+00:03:37.080 --> 00:03:44.640
+Nesse caso, basta nós termos ali uma propriedade do tipo string com a URL dessa mídia, no
+
+56
+00:03:44.640 --> 00:03:48.040
+caso do vídeo em si, do filme e do trailer, tá?
+
+57
+00:03:48.040 --> 00:03:54.240
+Então todas essas propriedades, elas deixarão de ser value objects e passarão a ser strings,
+
+58
+00:03:54.240 --> 00:03:55.240
+tá?
+
+59
+00:03:55.240 --> 00:03:56.720
+E bom, eu acho que é isso, tá?
+
+60
+00:03:56.720 --> 00:04:01.560
+As alterações que nós teremos serão essas, são alterações simples, mas que é importante
+
+61
+00:04:01.560 --> 00:04:06.240
+nós ficarmos cientes delas antes de nós começarmos a trabalhar com os testes e a
+
+62
+00:04:06.240 --> 00:04:09.120
+desenvolver as nossas classes, tá?
+
+63
+00:04:09.120 --> 00:04:12.800
+Eu espero que você esteja gostando e nós nos vemos na nossa próxima aula.
+

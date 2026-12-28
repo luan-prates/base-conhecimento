@@ -1,0 +1,1026 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:01.300
+Salve, Deus, beleza?
+
+2
+00:00:01.560 --> 00:00:04.320
+Continua a nossa saga aqui na nossa API do catálogo
+
+3
+00:00:04.320 --> 00:00:06.620
+e a nossa mini saga agora nos testes.
+
+4
+00:00:06.740 --> 00:00:10.760
+Nós voltamos àquele teste de integração que nós estávamos vendo na última aula.
+
+5
+00:00:11.440 --> 00:00:15.000
+Então, eu passei ali aquele escopo inicial do teste.
+
+6
+00:00:15.000 --> 00:00:18.900
+A gente viu que tem, igual ao setup do Elasticsearch,
+
+7
+00:00:19.000 --> 00:00:21.900
+existe um setup do Kafka que ele vai levantar os containers.
+
+8
+00:00:22.080 --> 00:00:23.680
+A gente vai ver isso ainda com calma.
+
+9
+00:00:27.800 --> 00:00:27.900
+E também tem aquela parte ali do before each e do after each,
+
+10
+00:00:32.800 --> 00:00:32.900
+que monta o que é necessário para os testes poderem funcionar.
+
+11
+00:00:34.040 --> 00:00:34.200
+Então, bora lá.
+
+12
+00:00:38.640 --> 00:00:38.800
+Nós já temos aqui então a instância do microservice,
+
+13
+00:00:42.660 --> 00:00:43.320
+que é aquela mesma instância que tem aqui no bootstrap,
+
+14
+00:00:46.680 --> 00:00:46.800
+e o server do Kafka.
+
+15
+00:00:51.000 --> 00:00:51.320
+O objetivo foi fazer toda a preparação e o tópico também criado de forma manual.
+
+16
+00:00:53.460 --> 00:00:53.500
+Então, vamos para o primeiro teste.
+
+17
+00:00:57.860 --> 00:00:58.960
+Eu não quero trabalhar com esse teste de invalidação, que ele vai envolver outras coisas aqui.
+
+18
+00:01:01.860 --> 00:01:07.740
+Vamos para o teste de criação de categoria. Então eu defino a mensagem, vai ser o create lá com o C,
+
+19
+00:01:07.940 --> 00:01:11.640
+o before, no, e com o after, com as informações.
+
+20
+00:01:12.360 --> 00:01:14.460
+Aí eu faço um listen,
+
+21
+00:01:14.460 --> 00:01:17.840
+para que levante o consumidor.
+
+22
+00:01:18.100 --> 00:01:26.960
+Então o consumidor vai começar a ser ouvido.
+
+23
+00:01:27.080 --> 00:01:29.160
+E depois eu faço a publicação da mensagem.
+
+24
+00:01:29.480 --> 00:01:31.840
+Aquilo que eu falei do from beginning na última aula,
+
+25
+00:01:31.840 --> 00:01:37.780
+é que ele pode consumir do zero.
+
+26
+00:01:38.100 --> 00:01:41.460
+A gente poderia publicar a mensagem antes se for necessário.
+
+27
+00:01:41.780 --> 00:01:44.100
+Mas adicionei aqui a publicação depois.
+
+28
+00:01:44.240 --> 00:01:47.240
+Então, publico no tópico que é dinâmico,
+
+29
+00:01:47.840 --> 00:01:51.700
+nós estamos criando de forma aleatória para permitir que a gente rode teste de forma paralela,
+
+30
+00:01:51.700 --> 00:01:58.400
+e aqui vem a mensagem, então perceba, nesse caso nós não temos esquema registry,
+
+31
+00:01:58.620 --> 00:02:07.900
+nós não temos aquela formalidade para a mensagem estar no formato que veio lá do Kafka Connect.
+
+32
+00:02:08.020 --> 00:02:09.620
+A gente está publicando uma mensagem comum,
+
+33
+00:02:10.200 --> 00:02:14.060
+mas é no formato que eu espero lá no meu consumidor.
+
+34
+00:02:14.780 --> 00:02:16.580
+Então, nós vamos ver.
+
+35
+00:02:16.580 --> 00:02:26.640
+O objetivo desse teste não é ficar avaliando cada tipo de cada campo.
+
+36
+00:02:27.080 --> 00:02:30.640
+A gente consegue já com os testes de unidade fazer essa variação,
+
+37
+00:02:30.640 --> 00:02:33.540
+como a gente já discutiu lá na aula do teste de unidade.
+
+38
+00:02:33.660 --> 00:02:35.600
+Aqui eu quero fazer a publicação e ver se eu recebo.
+
+39
+00:02:35.700 --> 00:02:38.260
+Então, eu faço aqui a minha publicação,
+
+40
+00:02:39.780 --> 00:02:46.420
+espero um segundo, porque vai ter o tempo do consumidor pegar e fazer todo o processo dele. Então, estou fazendo aqui um sleep de um segundo porque vai ter o tempo do consumidor pegar e fazer todo o processo
+
+41
+00:02:46.420 --> 00:02:52.500
+dele então estou fazendo aqui um sleep de um segundo esse sleep eu acrescentei
+
+42
+00:02:52.500 --> 00:02:57.440
+ele lá no shared coloquei na parte aqui de domen uma parte de útils então
+
+43
+00:02:57.440 --> 00:03:03.380
+você atai em out com a promessa padrão do javascript então depois de um
+
+44
+00:03:03.380 --> 00:03:07.960
+segundo aí eu pegar o meu repositório e fazer um find
+
+45
+00:03:07.960 --> 00:03:11.820
+vou ver primeiro aqui se a categoria está
+
+46
+00:03:11.820 --> 00:03:16.300
+definida, porque se ele falhar aqui não preciso nem verificar
+
+47
+00:03:16.300 --> 00:03:18.500
+os outros, e aí verifico as outras informações
+
+48
+00:03:18.500 --> 00:03:23.900
+então, o que vai acontecer quando eu executar esse teste aqui? Ele vai
+
+49
+00:03:23.900 --> 00:03:28.960
+ter ali os containers do Kafka já sendo executados.
+
+50
+00:03:29.040 --> 00:03:34.860
+Eu falei disso na última aula, que na hora que ele for levantar o container do Kafka,
+
+51
+00:03:36.860 --> 00:03:38.860
+ele vai fazer com before all.
+
+52
+00:03:39.780 --> 00:03:43.520
+Então, como no Elasticsearch a gente faz apenas uma vez,
+
+53
+00:03:43.600 --> 00:03:51.920
+aqui eu faço apenas uma vez também, porque imagina, destruir o Kafka e levantar ele a cada teste vai ter um custo muito, mas muito alto.
+
+54
+00:03:53.920 --> 00:04:05.800
+Para poder fazer essa construção aqui do Kafka, tem uma lib para poder trabalhar com
+
+55
+00:04:05.800 --> 00:04:07.960
+o testcontainers
+
+56
+00:04:07.960 --> 00:04:09.240
+Kafka, tá? Nem toda
+
+57
+00:04:09.240 --> 00:04:11.660
+linguagem de programação que você
+
+58
+00:04:11.660 --> 00:04:12.880
+olha aqui com o testcontainer tem
+
+59
+00:04:12.880 --> 00:04:15.680
+todos os containers, né? Mas no caso
+
+60
+00:04:15.680 --> 00:04:16.360
+do Node tem.
+
+61
+00:04:17.380 --> 00:04:18.880
+Ela tá aqui, ó.
+
+62
+00:04:20.060 --> 00:04:21.580
+Eu fiz já a instalação dela.
+
+63
+00:04:21.580 --> 00:04:23.160
+Fiz simplesmente um
+
+64
+00:04:23.160 --> 00:04:24.920
+npm install
+
+65
+00:04:24.920 --> 00:04:28.540
+testcontainers barra
+
+66
+00:04:28.540 --> 00:04:30.040
+kafka
+
+67
+00:04:30.040 --> 00:04:36.140
+vamos dar uma olhadinha no código de como que esse kafka é construído
+
+68
+00:04:36.140 --> 00:04:40.000
+e olha que interessante né, porque pela primeira vez nós vamos ver
+
+69
+00:04:40.000 --> 00:04:42.800
+um... na verdade não aqui
+
+70
+00:04:42.800 --> 00:04:45.600
+tem que ser o JS.
+
+71
+00:04:45.600 --> 00:04:47.560
+Pela primeira vez
+
+72
+00:04:47.560 --> 00:04:50.240
+nós vamos ver uma construção
+
+73
+00:04:50.240 --> 00:04:54.500
+de uma instância aqui do testcontainers com dois containers, porque o Kafka
+
+74
+00:04:54.500 --> 00:04:56.780
+precisa do Zookeeper, né?
+
+75
+00:04:56.780 --> 00:05:01.820
+Então ele vai pegar aqui uma imagem padrão que é essa aqui, a gente tá usando
+
+76
+00:05:01.820 --> 00:05:05.460
+uma mais atual, tá usando a 752.
+
+77
+00:05:07.040 --> 00:05:15.060
+Aí ele vai fazer aqui a iniciação, de como tem que ser o Kafka e tudo mais, aquelas variáveis lá.
+
+78
+00:05:15.060 --> 00:05:21.460
+E aqui tem o ZooKeeper, que ele vai acabar iniciando também.
+
+79
+00:05:21.540 --> 00:05:24.780
+Vamos lá para o Start, tem um método aqui, Start.
+
+80
+00:05:22.520 --> 00:05:23.520
+iniciando também. Vamos lá para o start.
+
+81
+00:05:24.760 --> 00:05:26.620
+Tem um método aqui, start.
+
+82
+00:05:29.800 --> 00:05:30.580
+Então, ele vai fazer aqui o start,
+
+83
+00:05:34.000 --> 00:05:35.400
+que vai dar a instância do Kafka para a gente,
+
+84
+00:05:38.820 --> 00:05:39.880
+mas nesse contexto todo, ele vai acabar subindo aqui,
+
+85
+00:05:42.400 --> 00:05:46.560
+antes do container ser criado, ele faz toda a configuração. Ele sobe o Zookeeper e sobe o Kafka.
+
+86
+00:05:47.560 --> 00:05:52.140
+Nós temos um controle no teste containers
+
+87
+00:05:52.140 --> 00:05:55.220
+para poder adicionar essa dependência entre os containers.
+
+88
+00:05:55.440 --> 00:06:02.740
+Então, tem aqui uma estratégia de como você vai fazer essa espera entre os dois.
+
+89
+00:06:03.800 --> 00:06:06.940
+Depois a gente vai até ver numa configuração
+
+90
+00:06:06.940 --> 00:06:08.500
+como que a gente faz essa espera,
+
+91
+00:06:08.580 --> 00:06:11.760
+mas veja, a gente tem os dois containers sendo subidos.
+
+92
+00:06:11.920 --> 00:06:16.680
+Então, tente encontrar essas libs que já forneçam isso,
+
+93
+00:06:16.780 --> 00:06:19.940
+porque além de já configurar o container para você poder usar,
+
+94
+00:06:20.980 --> 00:06:23.780
+quando eu tenho a instância do started container,
+
+95
+00:06:23.780 --> 00:06:28.260
+aqui no logic search a gente já tinha visto isso, né?
+
+96
+00:06:29.440 --> 00:06:31.180
+Normalmente vem alguma coisa
+
+97
+00:06:31.180 --> 00:06:35.280
+Tipo, pra você poder fazer alguma operação
+
+98
+00:06:35.280 --> 00:06:36.800
+Além do exec padrão
+
+99
+00:06:36.800 --> 00:06:39.700
+Às vezes, tipo, vem um create index
+
+100
+00:06:39.700 --> 00:06:44.340
+Ele já abstrai pra você a questão ali de criar alguma coisa
+
+101
+00:06:44.340 --> 00:06:45.940
+De usar o container de alguma forma.
+
+102
+00:06:46.600 --> 00:06:53.560
+Então a gente está usando exatamente essa parte aqui do teste containers Kafka,
+
+103
+00:06:53.560 --> 00:07:01.600
+mas eu estou criando o meu Kafka container exatamente para poder expor duas funcionalidades,
+
+104
+00:07:02.080 --> 00:07:05.880
+de exclusão e de criação de tópico.
+
+105
+00:07:06.520 --> 00:07:09.300
+Então, eu estendo aqui do Started Kafka Container
+
+106
+00:07:09.300 --> 00:07:13.720
+para poder expor essas duas funcionalidades,
+
+107
+00:07:14.040 --> 00:07:16.920
+que é fazer um Isaac ali e chamar o Kafka Topics, né?
+
+108
+00:07:17.400 --> 00:07:20.040
+E aí você passa aqui qual é o tópico que você quer criar
+
+109
+00:07:20.040 --> 00:07:21.140
+ou que você quer excluir.
+
+110
+00:07:21.140 --> 00:07:24.120
+Então, esse meu Custom Kafka Container,
+
+111
+00:07:24.460 --> 00:07:26.020
+ele vai expor essa
+
+112
+00:07:26.020 --> 00:07:28.200
+instância aqui personalizada
+
+113
+00:07:28.200 --> 00:07:30.220
+ao invés da padrão, por isso que a gente
+
+114
+00:07:30.220 --> 00:07:32.500
+chamou aqui em cima
+
+115
+00:07:32.500 --> 00:07:33.960
+esse
+
+116
+00:07:33.960 --> 00:07:36.140
+create topic, né? Então,
+
+117
+00:07:36.260 --> 00:07:37.940
+aqui no nosso global
+
+118
+00:07:37.940 --> 00:07:38.820
+helpers
+
+119
+00:07:38.820 --> 00:07:42.180
+o que vai acontecer? Esquece
+
+120
+00:07:42.180 --> 00:07:44.060
+por enquanto essa questão aqui do connect
+
+121
+00:07:44.060 --> 00:07:56.020
+do schema registro que eu adicionei pra que seja um helper que é bem abrangente, mas eu posso passar tópicos que eu queira criar de forma antecipada também, se for necessário.
+
+122
+00:08:03.820 --> 00:08:07.880
+instância do meu Kafka container, então passo ali a minha instância com a imagem, quero reusar, né, pra não ficar criando várias
+
+123
+00:08:07.880 --> 00:08:10.660
+instâncias, e aqui vem a exposição de porta.
+
+124
+00:08:11.840 --> 00:08:15.540
+Lá dentro do container, ele vai continuar com a 9092, que é a padrão,
+
+125
+00:08:16.500 --> 00:08:19.900
+e aí eu vou sempre fixar na minha máquina a 9093,
+
+126
+00:08:20.300 --> 00:08:23.920
+né, e tem aquela história do tryStatContainer, se ele tentar iniciar
+
+127
+00:08:23.920 --> 00:08:26.360
+um outro outro ele vai
+
+128
+00:08:26.360 --> 00:08:30.220
+dar o erro e tal, ele gerencia
+
+129
+00:08:30.220 --> 00:08:32.540
+e entrega aqui pra gente, aí tem a questão
+
+130
+00:08:32.540 --> 00:08:34.340
+do schema registry e do
+
+131
+00:08:34.340 --> 00:08:36.520
+Kafka Connect que eu não vou mostrar agora
+
+132
+00:08:36.520 --> 00:08:37.960
+porque esse teste não está utilizando
+
+133
+00:08:37.960 --> 00:08:40.140
+ele está usando aqui 40 segundos
+
+134
+00:08:40.140 --> 00:08:41.540
+que já é um bom tempo
+
+135
+00:08:41.540 --> 00:08:44.340
+às vezes pode até ser um pouco mais, dependendo
+
+136
+00:08:44.340 --> 00:08:48.400
+da máquina, ele vai baixar a imagem do Kafka que não é muito grande, mas beleza.
+
+137
+00:08:48.580 --> 00:08:57.620
+Então, veja só que no before it, se eu ver que eu tenho tópicos ali, eu vou acabar usando aquele create topic para poder criar.
+
+138
+00:08:58.820 --> 00:09:06.500
+E se no after it tiver tópicos, a gente faz a exclusão. Mas, no final das contas, eu exponho ali todas as variáveis envolvidas.
+
+139
+00:09:06.600 --> 00:09:11.300
+Então, a instância do Kafka, o host já bonitinho para poder usar,
+
+140
+00:09:11.760 --> 00:09:14.340
+usando ali a porta 993.
+
+141
+00:09:14.980 --> 00:09:18.040
+Aí tem o schema hash do Kafka Connect, que eu não vou mostrar aqui nessa aula.
+
+142
+00:09:18.140 --> 00:09:23.140
+Então, são um pouco de linhas, não é complicado, mas abstrai bastante.
+
+143
+00:09:23.140 --> 00:09:26.480
+Então, aqui nós temos a criação da categoria.
+
+144
+00:09:27.940 --> 00:09:30.980
+Update é a mesma história. No caso,
+
+145
+00:09:32.100 --> 00:09:34.940
+eu já quero criar uma categoria lá com repositório.
+
+146
+00:09:37.600 --> 00:09:39.020
+Depois, a gente faz o
+
+147
+00:09:39.020 --> 00:09:42.560
+listing, faz a publicação da mensagem e avalia se
+
+148
+00:09:42.560 --> 00:09:45.900
+ela foi publicada ou não depois de um segundo.
+
+149
+00:09:46.020 --> 00:09:52.380
+No caso da exclusão, a mesma história, mas no final a gente sempre consulta ali com Ignore, Soft Delete,
+
+150
+00:09:52.380 --> 00:09:57.600
+senão o Find by ID vai acabar consultando, né? Então, quero ver se foi nu aqui.
+
+151
+00:09:58.340 --> 00:10:06.760
+Então, esse aqui é o nosso teste de integração e ele está fazendo um teste mínimo com a mensagem chegando aqui.
+
+152
+00:10:07.320 --> 00:10:10.640
+Além disso, deixa eu ver se tem mais alguma coisa que eu criei fora.
+
+153
+00:10:11.860 --> 00:10:15.800
+Eu já mostrei ali o setup do Kafka, a configuration.
+
+154
+00:10:17.220 --> 00:10:20.820
+Vai ter o teste ali da invalidação, que é importante,
+
+155
+00:10:20.820 --> 00:10:24.700
+que eu acho que é somente ele que falta aqui para a gente poder ver essa parte.
+
+156
+00:10:24.820 --> 00:10:26.360
+Então vamos ver aqui esse teste, tá?
+
+157
+00:10:28.040 --> 00:10:35.200
+Nós testamos o comportamento de sucesso, mas tem um comportamento aqui de fracasso, fora esse da validação,
+
+158
+00:10:35.200 --> 00:10:42.820
+que é justamente esse controle do New Validation Pipe já na mensagem que nós estamos recebendo.
+
+159
+00:10:42.820 --> 00:10:42.960
+já na mensagem que nós estamos recebendo.
+
+160
+00:10:48.860 --> 00:10:48.980
+Quero testar para ver se ele não vai aqui para a lógica do nosso consumidor,
+
+161
+00:10:52.040 --> 00:10:52.540
+se ele já trava aqui direto se a mensagem for inválida.
+
+162
+00:10:55.020 --> 00:10:55.840
+O teste aqui do tombstone event eu não coloquei.
+
+163
+00:11:00.360 --> 00:11:01.060
+Então vamos pensar assim, poxa, eu estou... Aqui é o problema.
+
+164
+00:11:03.180 --> 00:11:09.880
+Quando eu faço aqui o listen e o send, como que eu vou fazer para capturar, né?
+
+165
+00:11:09.920 --> 00:11:11.800
+Ver se ele lançou esse erro.
+
+166
+00:11:12.840 --> 00:11:20.320
+Não adianta colocar try catch ou algo do tipo aqui, que a gente não vai conseguir capturar esse erro, tá?
+
+167
+00:11:21.900 --> 00:11:45.160
+Então, eu estou utilizando a estratégia de ter um exception filter, mas a questão é que o exception filter eu tenho que registrar ele, a gente não registrou por exemplo nenhum exception filter aqui, eu poderia fazer um registro do exception filter aqui ou poderia fazer direto
+
+168
+00:11:45.160 --> 00:11:49.000
+é...
+
+169
+00:11:49.000 --> 00:11:52.880
+antes do listen aqui eu poderia pegar microservices
+
+170
+00:11:52.880 --> 00:11:57.240
+use global filter e passar o meu exception filter
+
+171
+00:11:57.240 --> 00:12:00.440
+mas mesmo assim como que a gente vai fazer pra fazer essa configuração
+
+172
+00:12:00.440 --> 00:12:03.940
+dinâmica e a acessão das informações então
+
+173
+00:12:03.940 --> 00:12:06.160
+eu fiz essa implementação aqui.
+
+174
+00:12:08.940 --> 00:12:10.480
+Eu criei uma classe
+
+175
+00:12:10.480 --> 00:12:14.780
+chamada de TestDynamicExceptionFilter.
+
+176
+00:12:14.780 --> 00:12:18.320
+Ela está servindo para esse contexto, mas ela serve para outras situações também.
+
+177
+00:12:19.300 --> 00:12:21.060
+Então, ela tem um método estático
+
+178
+00:12:21.060 --> 00:12:24.400
+em que eu vou passar
+
+179
+00:12:24.400 --> 00:12:31.220
+uma lógica para poder capturar a exceção
+
+180
+00:12:31.220 --> 00:12:36.700
+que foi lançada, que é justamente o método catch que está aqui, e quais exceções que
+
+181
+00:12:36.700 --> 00:12:37.700
+eu quero lançar.
+
+182
+00:12:37.700 --> 00:12:41.060
+Então, olha só o que ele vai fazer.
+
+183
+00:12:41.060 --> 00:12:46.480
+Para que eu torne genérico, não fique criando um exception filter para cada situação,
+
+184
+00:12:48.040 --> 00:12:54.300
+então, ele vai gerar uma classe dinâmica, passando todas as exceções que eu quero capturar,
+
+185
+00:12:54.920 --> 00:12:59.420
+e no onCatch ele vai executar a função que eu passar aqui.
+
+186
+00:13:00.860 --> 00:13:08.940
+Aí, eu faço a minha configuração aqui. Então, eu falo assim, olha, quando acontecer o erro,
+
+187
+00:13:12.120 --> 00:13:17.360
+então eu vou executar algumas coisas. Então, isso aqui está sendo usado dentro do próprio exception filter.
+
+188
+00:13:17.840 --> 00:13:24.600
+Eu vejo se o erro é um bad request exception, e aí eu quero pegar a response do erro,
+
+189
+00:13:24.060 --> 00:13:28.100
+exception, e aí eu quero pegar a response do erro, que é a instância que a gente acaba pegando a informação
+
+190
+00:13:28.100 --> 00:13:31.120
+eu vejo se tem lá as informações
+
+191
+00:13:31.120 --> 00:13:35.680
+de validação, e aí
+
+192
+00:13:35.680 --> 00:13:37.040
+eu estou expondo
+
+193
+00:13:37.040 --> 00:13:43.960
+eu até coloquei, eu não sou obrigado a passar as exceções
+
+194
+00:13:43.960 --> 00:13:45.820
+as exceções, né?
+
+195
+00:13:45.820 --> 00:13:47.240
+as exceções
+
+196
+00:13:47.240 --> 00:13:50.520
+como ela tá com esse hash operator que ela é passada
+
+197
+00:13:50.520 --> 00:13:51.440
+pra cá
+
+198
+00:13:51.440 --> 00:13:55.400
+eu posso capturar várias exceções com exception filter, mas eu não sou obrigado
+
+199
+00:13:55.400 --> 00:13:56.740
+se eu não passar nada
+
+200
+00:13:56.740 --> 00:14:00.440
+então ele captura tudo
+
+201
+00:14:00.440 --> 00:14:02.840
+se eu quisesse passar o bad request
+
+202
+00:14:02.840 --> 00:14:05.840
+poderia passar, mas aí Mas o que eu faço?
+
+203
+00:14:11.780 --> 00:14:12.460
+Isso aqui vai me retornar a classe.
+
+204
+00:14:14.400 --> 00:14:16.680
+Essa função me retorna a classe.
+
+205
+00:14:20.420 --> 00:14:20.940
+Então, aqui eu tenho a classe, a instância da classe.
+
+206
+00:14:22.800 --> 00:14:24.560
+Eu faço um new nela e registro.
+
+207
+00:14:29.720 --> 00:14:34.680
+Agora, eu não vou poder ter certeza que as minhas acessões aconteceram, então a gente usa aquele exception, assertion lá em cima. Eu estou fazendo aqui exatamente
+
+208
+00:14:34.680 --> 00:14:41.300
+duas acessões. Então eu sei que... peraí que minha câmera na hora que eu fiz esse sinal
+
+209
+00:14:41.300 --> 00:14:44.000
+aqui ela...
+
+210
+00:14:44.000 --> 00:14:46.000
+deixa eu voltar aqui...
+
+211
+00:14:52.000 --> 00:14:54.000
+Eu sei que ao final desse teste ele tem que ver
+
+212
+00:14:54.000 --> 00:14:56.000
+duas acessões. Então isso aqui vai me
+
+213
+00:14:56.000 --> 00:14:58.000
+garantir que isso aqui foi
+
+214
+00:14:58.000 --> 00:15:00.000
+executado, certo?
+
+215
+00:15:00.000 --> 00:15:02.000
+Então, eu fiz esse nível
+
+216
+00:15:02.000 --> 00:15:04.000
+pra poder ficar fácil, porque senão eu teria que
+
+217
+00:15:04.000 --> 00:15:08.080
+pra cada teste criar um exception filter para poder colocar isso aqui.
+
+218
+00:15:08.140 --> 00:15:12.840
+Eu poderia muito bem, se eu quisesse, criar uma classezinha aqui em cima.
+
+219
+00:15:12.940 --> 00:15:13.960
+Enfim, é um modo de trabalhar.
+
+220
+00:15:15.160 --> 00:15:20.340
+Eu fiz essa forma dinâmica também para a gente poder ir entendendo o uso do próprio nest.
+
+221
+00:15:21.620 --> 00:15:23.900
+Vamos ver aqui a execução do teste.
+
+222
+00:15:23.900 --> 00:15:25.220
+NEST, né? Vamos ver aqui a execução do teste.
+
+223
+00:15:28.240 --> 00:15:32.100
+Pronto. Os testes demoram um pouquinho mais para poder ser executados. Deixa eu executar.
+
+224
+00:15:33.240 --> 00:15:36.400
+Eles já estão com o container do Kafka de pé, né?
+
+225
+00:15:39.600 --> 00:15:41.880
+Tá vendo? Eles vão demorar um pouquinho mais.
+
+226
+00:15:41.940 --> 00:15:48.200
+Está vendo? Eles vão demorar um pouquinho mais.
+
+227
+00:15:52.440 --> 00:15:53.240
+Então eles estão demorando por volta de 3 segundos.
+
+228
+00:15:57.960 --> 00:15:58.120
+Considerando que nós temos aqui já o container do Elasticsext de pé, do Kafka,
+
+229
+00:16:01.540 --> 00:16:06.160
+o schema registry e o connect não estão sendo utilizados. Isso aqui é porque eu estava executando lá o outro teste que olha tudo, mas que ele também não
+
+230
+00:16:06.160 --> 00:16:10.540
+o outro teste vai usar tudo isso aqui de uma vez só
+
+231
+00:16:10.540 --> 00:16:14.060
+mas é porque tem todo esse trabalho, né, eu tenho que
+
+232
+00:16:14.060 --> 00:16:18.380
+rodar o teste container, ele vai ter que ver ali se o container
+
+233
+00:16:18.380 --> 00:16:22.480
+tá de pé, aí a gente faz a criação do tópico, aí depois
+
+234
+00:16:22.480 --> 00:16:28.080
+tem o consumidor rodando, tem o tempo do
+
+235
+00:16:28.080 --> 00:16:31.700
+consumidor, tá plugado bonitinho lá no
+
+236
+00:16:31.700 --> 00:16:35.520
+Kafka, aí eu tenho a produção da mensagem, enfim
+
+237
+00:16:35.520 --> 00:16:40.120
+a gente já vê aqui o que o teste já carrega
+
+238
+00:16:40.120 --> 00:16:43.040
+então se a gente pegasse
+
+239
+00:16:43.040 --> 00:17:06.880
+os use cases, onde está o nosso teste mod, poderia pegar os, depois aqui, fazer um override, provide, poderia pegar os use cases lá e fazer uns mocks, porque eu poderia testar eles em uma outra, em outro teste, numa outra camada. Então, show de bola, pessoal. Isso aqui seria um mínimo, né, pra gente poder
+
+240
+00:17:06.880 --> 00:17:12.020
+brincar. Eu testei que o consumidor tá recebendo ali a mensagem inválida lá,
+
+241
+00:17:12.020 --> 00:17:16.040
+o payload já está fazendo a validação, e eu recebo
+
+242
+00:17:16.040 --> 00:17:20.180
+aqui as mensagens, tô fazendo um teste sem o esquema registro,
+
+243
+00:17:20.260 --> 00:17:22.180
+né, tô vendo que está ok.
+
+244
+00:17:23.780 --> 00:17:26.180
+Não precisaria testar todos os casos aqui,
+
+245
+00:17:26.300 --> 00:17:28.160
+porque senão isso iria custar muito.
+
+246
+00:17:28.680 --> 00:17:31.900
+Então, a gente tem que fazer um outro tipo de teste
+
+247
+00:17:31.900 --> 00:17:34.140
+para poder ter essa variação maior.
+
+248
+00:17:34.220 --> 00:17:36.980
+Porque imagina, para cada teste aqui está demorando 3 segundos.
+
+249
+00:17:37.120 --> 00:17:42.040
+Claro que aí no cenário que a gente tem os testes rodando de forma paralela,
+
+250
+00:17:42.740 --> 00:17:45.120
+então eles vão rodando enquanto outros estão rodando também.
+
+251
+00:17:45.200 --> 00:17:48.420
+Mas enfim, aí é o design que você vai escolher da sua aplicação.
+
+252
+00:17:48.520 --> 00:17:51.540
+Na próxima aula, nós vamos ver um teste super carregado,
+
+253
+00:17:51.540 --> 00:17:54.480
+que é testando tudo para que você veja ali
+
+254
+00:17:54.480 --> 00:17:57.520
+o que é necessário fazer para poder levantar Kafka,
+
+255
+00:17:57.700 --> 00:18:01.740
+Connect, Schema Registry, vai ter o MySQL também, etc.
+
+256
+00:18:01.960 --> 00:18:04.740
+Então vamos seguir a nossa saga, é isso aí, e até a próxima.
+

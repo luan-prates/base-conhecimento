@@ -1,0 +1,934 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.800
+Olá pessoal, sejam muito bem-vindos a mais uma aula aqui do nosso curso.
+
+2
+00:00:03.800 --> 00:00:07.600
+Nas aulas anteriores nós estivemos trabalhando no nosso Unit of Work,
+
+3
+00:00:07.600 --> 00:00:12.400
+refatorando o construtor para receber as dependências necessárias para a publicação de eventos.
+
+4
+00:00:12.400 --> 00:00:17.400
+Nós também trabalhamos nos testes de integração, agora todos eles já estão passando.
+
+5
+00:00:17.400 --> 00:00:22.000
+Nós então estamos prontos para de fato trabalharmos o nosso método de commit.
+
+6
+00:00:22.000 --> 00:00:24.200
+E o que nós precisamos fazer ali, pessoal?
+
+7
+00:00:24.200 --> 00:00:27.400
+Nós precisamos percorrer todas as entidades,
+
+8
+00:00:27.400 --> 00:00:34.000
+todas as raízes de agregação que nós estivemos trabalhando durante o contexto daquela transação,
+
+9
+00:00:34.000 --> 00:00:38.400
+precisamos verificar se alguma delas emitiu algum evento,
+
+10
+00:00:38.400 --> 00:00:43.800
+e se tiver emitido nós precisamos publicar esses eventos através do nosso Event Publisher.
+
+11
+00:00:43.800 --> 00:00:47.600
+E pessoal, o Entity Framework vai nos ajudar demais com essa tarefa,
+
+12
+00:00:47.600 --> 00:00:51.200
+porque no Entity Framework nós temos o Change Tracker.
+
+13
+00:00:51.200 --> 00:00:57.000
+Então, como o próprio nome já diz, o Change Tracker rastreia todas as modificações,
+
+14
+00:00:57.000 --> 00:01:02.000
+todas as alterações nas nossas entidades dentro daquele contexto.
+
+15
+00:01:02.000 --> 00:01:03.600
+E o que significa isso?
+
+16
+00:01:03.600 --> 00:01:08.200
+Então, quando nós fazemos uma consulta usando o Entity Framework,
+
+17
+00:01:08.200 --> 00:01:16.400
+todas as entidades retornadas do banco de dados são adicionadas ao Change Tracker com um estado específico.
+
+18
+00:01:16.400 --> 00:01:19.000
+Esse estado é o Unchanged.
+
+19
+00:01:19.000 --> 00:01:25.200
+Faz todo sentido, porque nós acabamos de retornar as entidades e ainda nós não modificamos essas entidades.
+
+20
+00:01:25.400 --> 00:01:29.400
+Então, o Entity Framework marca essas entidades como Unchanged.
+
+21
+00:01:29.400 --> 00:01:34.800
+Se nós alterarmos qualquer uma das propriedades de qualquer uma das entidades,
+
+22
+00:01:34.800 --> 00:01:39.600
+as entidades alteradas serão marcadas como Modified.
+
+23
+00:01:39.600 --> 00:01:42.600
+Ou seja, quando nós darmos um Save Change,
+
+24
+00:01:42.600 --> 00:01:47.600
+essas entidades modificadas serão atualizadas no nosso banco de dados.
+
+25
+00:01:47.600 --> 00:01:52.400
+É assim que o Entity Framework sabe o que ele tem que fazer quando nós damos um Save Change.
+
+26
+00:01:52.400 --> 00:01:53.600
+É a mesma coisa para o Delete.
+
+27
+00:01:53.600 --> 00:01:59.600
+Então, quando nós deletamos uma entidade do contexto, ela é marcada como Deleted.
+
+28
+00:01:59.600 --> 00:02:07.200
+Porém, ela vai ser de fato excluída do banco de dados quando nós dermos um Save Change.
+
+29
+00:02:07.200 --> 00:02:09.400
+E também quando nós adicionamos uma entidade.
+
+30
+00:02:09.400 --> 00:02:15.800
+Nós criamos uma entidade no nosso domínio, nós damos um Add lá no nosso Entity Framework,
+
+31
+00:02:15.800 --> 00:02:22.200
+essa entidade vai ser adicionada ao nosso Change Tracker com um estado de Added.
+
+32
+00:02:22.200 --> 00:02:28.600
+Quando nós dermos um Save Change, o Entity Framework sabe que ele tem que dar um Insert naquela entidade.
+
+33
+00:02:28.600 --> 00:02:31.800
+E aqui eu trouxe para vocês a documentação do Entity Framework,
+
+34
+00:02:31.800 --> 00:02:36.000
+listando todos os states possíveis para as entidades.
+
+35
+00:02:36.000 --> 00:02:38.800
+O primeiro deles é o Detached,
+
+36
+00:02:38.800 --> 00:02:46.400
+que significa que a entidade está no contexto, porém ela não está sendo traqueada ou não está sendo rastreada.
+
+37
+00:02:46.400 --> 00:02:49.200
+O que significa que você pode modificar essa entidade
+
+38
+00:02:49.200 --> 00:02:53.000
+e o Entity Framework não vai saber que essa entidade foi alterada.
+
+39
+00:02:53.000 --> 00:02:57.400
+Ela estará no contexto, porém com o estado de Detached.
+
+40
+00:02:57.400 --> 00:03:01.600
+Beleza? Nada vai acontecer com essa entidade quando nós dermos um Save Change.
+
+41
+00:03:01.600 --> 00:03:03.400
+Quando isso vai acontecer, pessoal?
+
+42
+00:03:03.400 --> 00:03:10.200
+Bom, imagine que você tenha uma listagem, você precisa listar as entidades em uma determinada tabela,
+
+43
+00:03:10.200 --> 00:03:12.200
+mas você sabe que você não vai atualizar.
+
+44
+00:03:12.200 --> 00:03:14.600
+Você não vai atualizar, você não vai excluir, você não vai fazer nada.
+
+45
+00:03:14.600 --> 00:03:19.400
+Você simplesmente precisa retornar essas entidades como um Read Only.
+
+46
+00:03:19.400 --> 00:03:20.400
+Beleza?
+
+47
+00:03:20.400 --> 00:03:27.400
+Então, nesse caso, nós não precisamos que o Entity fique fazendo o rastreio das modificações dessa entidade.
+
+48
+00:03:27.400 --> 00:03:32.000
+E aí, para melhorar a performance, nós podemos dizer para o Entity Framework
+
+49
+00:03:32.000 --> 00:03:36.400
+que nós não queremos que essas entidades sejam rastreadas.
+
+50
+00:03:36.400 --> 00:03:43.600
+E aí nós podemos dar um Where, por exemplo, ou listar todas as entidades lá no nosso contexto
+
+51
+00:03:43.600 --> 00:03:51.600
+e colocar um As No Tracking, que significa que o Entity não vai rastrear todas as entidades retornadas por aquela consulta.
+
+52
+00:03:51.600 --> 00:03:52.600
+Beleza?
+
+53
+00:03:52.600 --> 00:03:54.600
+Temos o Added, que eu já expliquei.
+
+54
+00:03:54.600 --> 00:03:58.600
+Então, criamos uma entidade, adicionamos no contexto, e esse vai ser o estado da entidade.
+
+55
+00:03:58.600 --> 00:04:03.600
+Unchanged, no momento que nós fazemos uma Query, que nós fazemos uma consulta,
+
+56
+00:04:03.600 --> 00:04:09.600
+todas as entidades estão retornadas como Unchanged se nós não dermos um As No Tracking.
+
+57
+00:04:09.600 --> 00:04:13.600
+Modified, o próprio nome já diz, alteramos qualquer propriedade.
+
+58
+00:04:13.600 --> 00:04:15.600
+A entidade é alterada para Modified.
+
+59
+00:04:15.600 --> 00:04:19.600
+Deleted, quando nós deletamos uma entidade.
+
+60
+00:04:19.600 --> 00:04:20.600
+Beleza, pessoal?
+
+61
+00:04:20.600 --> 00:04:22.600
+E por que nós precisamos saber isso?
+
+62
+00:04:22.600 --> 00:04:31.600
+Bom, quando nós dermos o commit, nós podemos percorrer todas as entidades do nosso contexto do Entity Framework,
+
+63
+00:04:31.600 --> 00:04:35.600
+filtrar todas as nossas raízes de agregação,
+
+64
+00:04:35.600 --> 00:04:40.600
+e para cada uma dessas raízes de agregação nós podemos verificar se algum evento foi emitido.
+
+65
+00:04:40.600 --> 00:04:46.600
+E se foi emitido, nós podemos chamar o Elite Publisher para cada um desses eventos.
+
+66
+00:04:46.600 --> 00:04:52.600
+Após a publicação dos eventos, nós podemos limpar os eventos daquela raiz de agregação.
+
+67
+00:04:52.600 --> 00:04:54.600
+Beleza, pessoal?
+
+68
+00:04:54.600 --> 00:04:57.600
+E apesar de eu ter explicado aqui para vocês os estados,
+
+69
+00:04:57.600 --> 00:05:02.600
+eu acho que é importante para que a gente consiga entender como funciona o contexto do Entity Framework,
+
+70
+00:05:02.600 --> 00:05:05.600
+não nos interessa muito o estado nesse momento,
+
+71
+00:05:05.600 --> 00:05:08.600
+porque qualquer entidade, independente do estado,
+
+72
+00:05:08.600 --> 00:05:12.600
+que estiver no nosso contexto com qualquer evento,
+
+73
+00:05:12.600 --> 00:05:15.600
+precisa ser notificado, beleza?
+
+74
+00:05:15.600 --> 00:05:18.600
+Independente do estado, se foi excluído, se foi modificado, se não foi modificado,
+
+75
+00:05:18.600 --> 00:05:23.600
+se foi adicionado, se foi removido do Change Tracker, não interessa.
+
+76
+00:05:23.600 --> 00:05:28.600
+Se o domínio emitiu um evento, nós precisamos publicar.
+
+77
+00:05:28.600 --> 00:05:33.600
+Se não emitiu um evento, é porque é importante e precisa ser notificado, beleza?
+
+78
+00:05:33.600 --> 00:05:40.600
+Então agora com esse contexto do Entity Framework, nós podemos partir para a implementação, beleza?
+
+79
+00:05:40.600 --> 00:05:46.600
+Vou mostrar aqui para vocês o Visual Studio que já está aberto.
+
+80
+00:05:46.600 --> 00:05:52.600
+Nós vamos vir aqui no nosso Unit of Work, beleza?
+
+81
+00:05:52.600 --> 00:05:57.600
+No nosso projeto de infra, infradata.ef, Unit of Work.
+
+82
+00:05:57.600 --> 00:05:59.600
+E nós temos aqui o nosso commit.
+
+83
+00:05:59.600 --> 00:06:05.600
+Vou só refatorar aqui para transformar em Block Body, beleza?
+
+84
+00:06:05.600 --> 00:06:08.600
+E a primeira coisa que nós precisamos fazer, pessoal,
+
+85
+00:06:08.600 --> 00:06:13.600
+é identificar quais são as raízes de agregação que estão no nosso contexto.
+
+86
+00:06:13.600 --> 00:06:17.600
+Então nós vamos criar uma variável aqui chamada...
+
+87
+00:06:17.600 --> 00:06:20.600
+deixa eu verificar aqui se está certo...
+
+88
+00:06:20.600 --> 00:06:26.600
+var aggregateRoot, beleza?
+
+89
+00:06:26.600 --> 00:06:31.600
+E nós vamos chamar o nosso context e vamos acessar o Change Tracker.
+
+90
+00:06:31.600 --> 00:06:36.600
+Acessando o Change Tracker, pessoal, nós temos as entries.
+
+91
+00:06:36.600 --> 00:06:40.600
+As entries são todas as entidades que fazem parte do nosso contexto.
+
+92
+00:06:40.600 --> 00:06:45.600
+E aqui nós temos as entries com um tipo genérico.
+
+93
+00:06:45.600 --> 00:06:53.600
+E aqui o legal é que nós podemos utilizar esse método para filtrar somente os nossos aggregateRoot.
+
+94
+00:06:53.600 --> 00:06:56.600
+Todas as entidades que, na verdade, são um aggregateRoot
+
+95
+00:06:56.600 --> 00:07:01.600
+serão retornados por este método entriesAggregateRoot, beleza?
+
+96
+00:07:01.600 --> 00:07:04.600
+E agora o que nós precisamos verificar?
+
+97
+00:07:04.600 --> 00:07:09.600
+Se alguma dessas entidades, alguma dessas raízes de agregação,
+
+98
+00:07:09.600 --> 00:07:12.600
+então vamos colocar aqui aggregate,
+
+99
+00:07:12.600 --> 00:07:16.600
+possuem algum evento.
+
+100
+00:07:16.600 --> 00:07:20.600
+Events. Entity, na verdade, nós precisamos acessar Entity.
+
+101
+00:07:20.600 --> 00:07:22.600
+E se nós dermos uma olhada aqui,
+
+102
+00:07:22.600 --> 00:07:25.600
+nós temos várias outras informações relacionadas com essa entrada,
+
+103
+00:07:25.600 --> 00:07:29.600
+esse entry do nosso Entity Framework no nosso contexto.
+
+104
+00:07:29.600 --> 00:07:32.600
+Nós podemos verificar quais são os valores atuais.
+
+105
+00:07:32.600 --> 00:07:37.600
+Interessante que nós também podemos verificar quais são os valores antigos,
+
+106
+00:07:37.600 --> 00:07:39.600
+os original values.
+
+107
+00:07:39.600 --> 00:07:43.600
+Nós podemos acessar aqui, pessoal, uma série de propriedades,
+
+108
+00:07:43.600 --> 00:07:45.600
+uma série de métodos bastante interessantes.
+
+109
+00:07:45.600 --> 00:07:48.600
+Então, na verdade, eu vou renomear aqui ao invés de aggregate para entry,
+
+110
+00:07:48.600 --> 00:07:50.600
+porque, na verdade, nós estamos iterando
+
+111
+00:07:50.600 --> 00:07:53.600
+sobre as entradas do nosso Entity Framework.
+
+112
+00:07:53.600 --> 00:07:56.600
+E uma das propriedades é Entity,
+
+113
+00:07:56.600 --> 00:07:59.600
+que é justamente a entidade lá do nosso domínio, beleza?
+
+114
+00:07:59.600 --> 00:08:04.600
+Então, se nós dermos aqui um ponto, events,
+
+115
+00:08:04.600 --> 00:08:08.600
+nós podemos verificar se há algum evento, beleza?
+
+116
+00:08:08.600 --> 00:08:13.600
+E dessa forma, nós já temos todos os nossos aggregateRoot
+
+117
+00:08:13.600 --> 00:08:17.600
+com eventos do nosso domínio para essa transação específica.
+
+118
+00:08:17.600 --> 00:08:20.600
+Nós vamos simplesmente, pessoal, logar aqui para nós...
+
+119
+00:08:20.600 --> 00:08:23.600
+para ficar um pouco mais fácil de nós debugarmos
+
+120
+00:08:23.600 --> 00:08:25.600
+caso tenha algum problema.
+
+121
+00:08:25.600 --> 00:08:28.600
+Então, eu vou colocar aqui commit.
+
+122
+00:08:29.600 --> 00:08:31.600
+Commit, dois pontos.
+
+123
+00:08:31.600 --> 00:08:37.600
+E vou colocar aqui quantas raízes de agregação possuem evento.
+
+124
+00:08:37.600 --> 00:08:39.600
+Count.
+
+125
+00:08:40.600 --> 00:08:46.600
+Vamos colocar aqui a aggregate.
+
+126
+00:08:47.600 --> 00:08:50.600
+Vamos dar uma quebra de linha aqui.
+
+127
+00:08:50.600 --> 00:08:54.600
+AggregateRootWithEvents, beleza?
+
+128
+00:08:54.600 --> 00:08:59.600
+Que vai nos ajudar a fazer o debug caso nós precisemos.
+
+129
+00:08:59.600 --> 00:09:02.600
+E agora nós podemos dar um for each.
+
+130
+00:09:02.600 --> 00:09:05.600
+Então, para cada uma.
+
+131
+00:09:05.600 --> 00:09:07.600
+Na verdade, pessoal, vamos fazer um pouco melhor.
+
+132
+00:09:07.600 --> 00:09:09.600
+Ao invés de dar um for each aqui,
+
+133
+00:09:09.600 --> 00:09:11.600
+vamos coletar todos os eventos.
+
+134
+00:09:11.600 --> 00:09:13.600
+Então, vamos lá, chamar de events.
+
+135
+00:09:13.600 --> 00:09:15.600
+Events.
+
+136
+00:09:15.600 --> 00:09:21.600
+aggregateRoot.selectMany.
+
+137
+00:09:24.600 --> 00:09:27.600
+E chamaremos aqui de aggregate.
+
+138
+00:09:28.600 --> 00:09:32.600
+E aggregate.events.
+
+139
+00:09:32.600 --> 00:09:35.600
+Nós estamos retornando aqui, na verdade, pessoal.
+
+140
+00:09:35.600 --> 00:09:38.600
+Esse aggregateRoot aqui, se nós darmos uma olhada,
+
+141
+00:09:38.600 --> 00:09:42.600
+ele é um enumerable de EntityEntry.
+
+142
+00:09:42.600 --> 00:09:44.600
+E nós queremos, de fato, a nossa entidade.
+
+143
+00:09:44.600 --> 00:09:46.600
+Então, nós podemos dar um select aqui.
+
+144
+00:09:47.600 --> 00:09:49.600
+Select.
+
+145
+00:09:50.600 --> 00:09:52.600
+Entry.
+
+146
+00:09:52.600 --> 00:09:55.600
+E retornar a nossa Entity.
+
+147
+00:09:55.600 --> 00:09:56.600
+Beleza?
+
+148
+00:09:56.600 --> 00:09:59.600
+E agora, se nós darmos uma olhada aqui, nós temos acesso ao event.
+
+149
+00:09:59.600 --> 00:10:01.600
+E por que nós estamos dando um selectMany?
+
+150
+00:10:01.600 --> 00:10:05.600
+Porque nós queremos retornar todos os eventos
+
+151
+00:10:05.600 --> 00:10:07.600
+de todas as raízes de agregação.
+
+152
+00:10:07.600 --> 00:10:10.600
+E quando nós estamos trabalhando com um enumerable,
+
+153
+00:10:10.600 --> 00:10:13.600
+e nós queremos retornar através de um select,
+
+154
+00:10:13.600 --> 00:10:15.600
+nós damos um selectMany.
+
+155
+00:10:15.600 --> 00:10:16.600
+Se fosse somente um evento,
+
+156
+00:10:16.600 --> 00:10:18.600
+se fosse uma propriedade que não fosse um enumerable,
+
+157
+00:10:18.600 --> 00:10:19.600
+que não fosse uma lista,
+
+158
+00:10:19.600 --> 00:10:21.600
+nós utilizaríamos o select.
+
+159
+00:10:21.600 --> 00:10:22.600
+Beleza?
+
+160
+00:10:22.600 --> 00:10:25.600
+E aqui, pessoal, nós já temos todos os domain events
+
+161
+00:10:25.600 --> 00:10:27.600
+do nosso event.
+
+162
+00:10:27.600 --> 00:10:30.600
+Todos os domain events do nosso contexto
+
+163
+00:10:30.600 --> 00:10:32.600
+para essa transação específica.
+
+164
+00:10:32.600 --> 00:10:33.600
+Perfeito.
+
+165
+00:10:33.600 --> 00:10:35.600
+Vamos logar, também,
+
+166
+00:10:36.600 --> 00:10:38.600
+os eventos que nós temos aqui.
+
+167
+00:10:38.600 --> 00:10:41.600
+Vamos dar um logInformation.
+
+168
+00:10:41.600 --> 00:10:44.600
+E a gente vai ter algo semelhante com esse log aqui.
+
+169
+00:10:45.600 --> 00:10:46.600
+Beleza?
+
+170
+00:10:47.600 --> 00:10:50.600
+Coloca aqui, ao invés de agregateRoot,
+
+171
+00:10:50.600 --> 00:10:52.600
+nós vamos ter events.
+
+172
+00:10:54.600 --> 00:10:55.600
+Events.
+
+173
+00:10:55.600 --> 00:10:56.600
+Raised.
+
+174
+00:10:56.600 --> 00:10:57.600
+E agora, sim.
+
+175
+00:10:57.600 --> 00:10:59.600
+Agora nós podemos iterar
+
+176
+00:10:59.600 --> 00:11:02.600
+sobre cada um desses eventos.
+
+177
+00:11:02.600 --> 00:11:05.600
+Então, para cada evento em events.
+
+178
+00:11:05.600 --> 00:11:07.600
+O que nós precisamos fazer, pessoal?
+
+179
+00:11:07.600 --> 00:11:11.600
+Nós precisamos chamar o nosso eventPublisher.
+
+180
+00:11:12.600 --> 00:11:15.600
+Publisher.publishAsync,
+
+181
+00:11:15.600 --> 00:11:18.600
+passando o nosso event
+
+182
+00:11:18.600 --> 00:11:20.600
+e passando com a selectionToken,
+
+183
+00:11:20.600 --> 00:11:22.600
+que é exatamente com a selectionToken
+
+184
+00:11:22.600 --> 00:11:25.600
+que nós estamos recebendo como parâmetro.
+
+185
+00:11:25.600 --> 00:11:28.600
+Bom, como nós estamos somente com
+
+186
+00:11:28.600 --> 00:11:30.600
+uma linha de código aqui para esforit,
+
+187
+00:11:30.600 --> 00:11:33.600
+nós podemos remover as chaves.
+
+188
+00:11:34.600 --> 00:11:37.600
+E também, como nós estamos trabalhando
+
+189
+00:11:37.600 --> 00:11:39.600
+com um método assíncrono,
+
+190
+00:11:39.600 --> 00:11:42.600
+nós podemos somente dar um await.
+
+191
+00:11:42.600 --> 00:11:44.600
+Pessoal, é isso.
+
+192
+00:11:44.600 --> 00:11:46.600
+Então, vocês podem ver que o await framework
+
+193
+00:11:46.600 --> 00:11:48.600
+nos ajuda bastante com essa tarefa.
+
+194
+00:11:48.600 --> 00:11:51.600
+Porque imagina se nós tivéssemos que criar aqui
+
+195
+00:11:51.600 --> 00:11:54.600
+um contexto, na mão,
+
+196
+00:11:55.600 --> 00:11:57.600
+para armazenar todas as entidades alteradas
+
+197
+00:11:57.600 --> 00:11:58.600
+durante uma transação.
+
+198
+00:11:58.600 --> 00:12:00.600
+Isso daria um pouquinho de trabalho,
+
+199
+00:12:00.600 --> 00:12:04.600
+mas o await framework nos ajuda bastante com isso.
+
+200
+00:12:04.600 --> 00:12:05.600
+Para relembrar aqui,
+
+201
+00:12:05.600 --> 00:12:07.600
+para nós revisarmos o que nós acabamos de fazer,
+
+202
+00:12:07.600 --> 00:12:10.600
+nós estamos coletando do nosso change tracker
+
+203
+00:12:10.600 --> 00:12:12.600
+todos os aggregate routes
+
+204
+00:12:12.600 --> 00:12:14.600
+que possuem algum evento.
+
+205
+00:12:14.600 --> 00:12:15.600
+Beleza?
+
+206
+00:12:15.600 --> 00:12:18.600
+Em seguida, nós estamos coletando esses eventos
+
+207
+00:12:18.600 --> 00:12:21.600
+e estamos iterando
+
+208
+00:12:21.600 --> 00:12:23.600
+sobre todos esses eventos
+
+209
+00:12:23.600 --> 00:12:25.600
+e, então, publicando cada um deles.
+
+210
+00:12:25.600 --> 00:12:28.600
+Em seguida, nós damos um save change.
+
+211
+00:12:28.600 --> 00:12:30.600
+E é uma questão de escolha, pessoal.
+
+212
+00:12:30.600 --> 00:12:33.600
+Às vezes, vai depender do projeto, do time.
+
+213
+00:12:33.600 --> 00:12:35.600
+Eles vão desejar que
+
+214
+00:12:37.600 --> 00:12:39.600
+as alterações no banco de dados
+
+215
+00:12:39.600 --> 00:12:41.600
+sejam comitadas primeiro
+
+216
+00:12:41.600 --> 00:12:44.600
+e, em seguida, todos os eventos sejam publicados.
+
+217
+00:12:44.600 --> 00:12:46.600
+Ou, então, primeiro os eventos são publicados
+
+218
+00:12:46.600 --> 00:12:48.600
+e, em seguida, as alterações
+
+219
+00:12:48.600 --> 00:12:50.600
+são comitadas no banco de dados.
+
+220
+00:12:50.600 --> 00:12:52.600
+Aqui, no nosso caso, eu acho que faz total sentido
+
+221
+00:12:52.600 --> 00:12:54.600
+primeiro nós emitirmos o evento
+
+222
+00:12:54.600 --> 00:12:57.600
+porque, se der qualquer problema na emissão de eventos,
+
+223
+00:12:57.600 --> 00:12:59.600
+eu também não quero comitar
+
+224
+00:12:59.600 --> 00:13:01.600
+essa transação no banco de dados.
+
+225
+00:13:01.600 --> 00:13:02.600
+Beleza?
+
+226
+00:13:02.600 --> 00:13:04.600
+Pessoal, por hoje é só.
+
+227
+00:13:04.600 --> 00:13:06.600
+Na próxima aula, nós vamos
+
+228
+00:13:06.600 --> 00:13:09.600
+alterar os nossos testes de integração
+
+229
+00:13:09.600 --> 00:13:11.600
+para que nós consigamos testar
+
+230
+00:13:11.600 --> 00:13:13.600
+se essa publicação de eventos
+
+231
+00:13:13.600 --> 00:13:15.600
+está funcionando de fato.
+
+232
+00:13:15.600 --> 00:13:16.600
+Espero que vocês tenham gostado.
+
+233
+00:13:16.600 --> 00:13:18.600
+Vejo vocês na próxima aula.
+

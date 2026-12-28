@@ -1,0 +1,318 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.480
+Nesse módulo, nós vamos, na prática, criar o coração da nossa aplicação, ou seja,
+
+2
+00:00:04.480 --> 00:00:08.440
+a gente vai criar o nosso módulo de entidades, que é o domínio da nossa aplicação, focado
+
+3
+00:00:08.440 --> 00:00:12.320
+justamente em resolver os problemas que a gente tem que resolver, que é justamente
+
+4
+00:00:12.320 --> 00:00:17.440
+criar as nossas categorias, depois a gente vai criar a lógica para casting membranes,
+
+5
+00:00:17.440 --> 00:00:18.440
+para vídeos, etc.
+
+6
+00:00:18.440 --> 00:00:22.680
+Então, perceba, a gente vai estar trabalhando agora no coração da aplicação.
+
+7
+00:00:22.680 --> 00:00:28.160
+Nesse momento, a gente só foca na questão de implementação, ou seja, não tem que
+
+8
+00:00:28.160 --> 00:00:32.560
+pensar em detalhes técnicos, ou seja, qual framework eu vou utilizar, qual banco eu
+
+9
+00:00:32.560 --> 00:00:35.960
+vou utilizar, se eu vou trabalhar com IPIs, se eu vou trabalhar com aplicação web,
+
+10
+00:00:35.960 --> 00:00:37.760
+isso para mim, nesse momento, não importa.
+
+11
+00:00:37.760 --> 00:00:42.320
+Todas essas decisões, a gente adia de tomá-las depois, agora a gente foca na resolução
+
+12
+00:00:42.320 --> 00:00:43.320
+do problema.
+
+13
+00:00:43.320 --> 00:00:48.640
+E quando a gente pensa em entidade, muita gente pensa que esse conceito de trabalhar
+
+14
+00:00:48.640 --> 00:00:55.120
+pensando no domínio da aplicação é trazer mais complexidade, na verdade, não.
+
+15
+00:00:55.120 --> 00:00:59.360
+Na realidade, quando você trabalha com isso na prática, em projetos grandes, que é o
+
+16
+00:00:59.360 --> 00:01:03.800
+propósito aqui, você vai ver que, na verdade, isso traz mais simplicidade.
+
+17
+00:01:03.800 --> 00:01:09.240
+Obviamente, se você pensar um CRUD, não faz sentido trabalhar com DBD, com CleanArc,
+
+18
+00:01:09.240 --> 00:01:14.280
+com esses conceitos, que vai trazer um nível de complexidade inicial maior, mas, depois
+
+19
+00:01:14.280 --> 00:01:19.760
+que você pensa em projetos maiores, isso daqui faz total sentido.
+
+20
+00:01:19.760 --> 00:01:23.600
+E basicamente, o que é uma entidade que a gente vai trabalhar?
+
+21
+00:01:23.600 --> 00:01:27.160
+Daqui a pouco eu vou mostrar uma imagem clássica da arquitetura limpa, para você entender
+
+22
+00:01:27.160 --> 00:01:31.960
+exatamente em que ponto a gente está agora, mas, basicamente, entidade, você pode dá-la
+
+23
+00:01:31.960 --> 00:01:38.040
+como, por exemplo, um substantivo dentro do seu sistema, e, por exemplo, a gente tem aqui
+
+24
+00:01:38.040 --> 00:01:39.040
+a categoria.
+
+25
+00:01:39.040 --> 00:01:42.680
+A categoria é um substantivo dentro do nosso sistema, então, a gente vai ter uma entidade
+
+26
+00:01:42.680 --> 00:01:46.560
+que lida com a lógica de gestão de categoria.
+
+27
+00:01:46.560 --> 00:01:48.800
+Então, o que a gente tem em categoria?
+
+28
+00:01:48.800 --> 00:01:52.720
+Temos a criação, temos a edição, vamos a ela na categoria, então, todos esses recursos,
+
+29
+00:01:52.840 --> 00:01:58.880
+todas as nossas regras de negócio, ficam aqui dentro, e não é tão bem simplesmente
+
+30
+00:01:58.880 --> 00:02:03.760
+porque a gente pega uma class e joga ela para dentro de domínio, que é o que a gente vai
+
+31
+00:02:03.760 --> 00:02:08.760
+trabalhar aqui, ou seja, põe um diretório, domain, resource, core, por exemplo, domain,
+
+32
+00:02:08.760 --> 00:02:11.760
+e joga a nossa entidade ali dentro, não quer dizer que ela é uma entidade.
+
+33
+00:02:11.760 --> 00:02:16.400
+Se ela é uma entidade, ela, por exemplo, não pode ser anêmica, porque que uma entidade
+
+34
+00:02:16.400 --> 00:02:17.400
+é anêmica?
+
+35
+00:02:17.400 --> 00:02:21.120
+Se eu colocar, por exemplo, apenas atributos públicos, ou seja, propriedades públicas
+
+36
+00:02:21.120 --> 00:02:26.440
+na minha entidade, ela é anêmica, ela passa a ser um DTO, coisa que eu vou explicar depois,
+
+37
+00:02:26.440 --> 00:02:32.520
+mas perceba que ela precisa ter vários comportamentos, por exemplo, se autovalidar, ela precisa trabalhar
+
+38
+00:02:32.520 --> 00:02:37.720
+com tipagem bem rica, a gente tem que trabalhar com isso, e tem vários pontos, como, por
+
+39
+00:02:37.720 --> 00:02:41.880
+exemplo, respeitar os limites arquiteturais, então, é importante que como a gente trabalha
+
+40
+00:02:41.880 --> 00:02:47.080
+no coração da minha aplicação, eu não tenha acesso de forma alguma a camadas externas,
+
+41
+00:02:47.080 --> 00:02:50.920
+ou seja, não posso ter acesso a minha entidade, minhas entidades não, não posso ter acesso
+
+42
+00:02:50.920 --> 00:02:55.440
+a minhas applications, não posso ter acesso a minha camada de infra, e coisas do tipo.
+
+43
+00:02:55.440 --> 00:02:59.280
+Ponto importante também, como a gente trabalha agora com bastante com entidade, começando
+
+44
+00:02:59.280 --> 00:03:05.120
+pela entidade categoria, toda a entidade, ela é identificada, ou seja, identificada
+
+45
+00:03:05.120 --> 00:03:11.080
+pelo ID, toda a nossa entidade tem um ID, então, por mais que eu mude os valores dela,
+
+46
+00:03:11.080 --> 00:03:16.920
+por exemplo, vamos ter a categoria, vai ter o ID, o name, description, executive, etc.
+
+47
+00:03:16.920 --> 00:03:20.360
+Então, se eu altero o name e altero o description, é a mesma entidade, como que eu sei que é
+
+48
+00:03:20.360 --> 00:03:21.360
+a mesma entidade?
+
+49
+00:03:21.360 --> 00:03:24.720
+Pelo ID, então não importa se eu alterei os valores dela, e ela é feita realmente
+
+50
+00:03:24.720 --> 00:03:30.240
+para mudar, a identidade é a mesma, porque esse ID é um único, e esse ID é um objeto
+
+51
+00:03:30.240 --> 00:03:35.040
+de valor que depois eu vou explicar, relaxa, mas simplesmente entenda que uma entidade
+
+52
+00:03:35.040 --> 00:03:39.720
+é algo que é um identificador, e ele é um único no seu sistema, esse identificador
+
+53
+00:03:39.720 --> 00:03:44.920
+é único, os valores da entidade podem mudar, mas ela continua sendo a mesma, mais ou menos
+
+54
+00:03:44.920 --> 00:03:49.920
+esse conceito, e por enquanto não pense em banco de dados ainda, embora indiretamente
+
+55
+00:03:49.920 --> 00:03:53.640
+a nossa entidade vai sim se transformar em um banco de dados, ou seja, uma tabela do
+
+56
+00:03:53.640 --> 00:03:59.280
+banco de dados, com os dados do banco de dados, mas pensa a entidade simplesmente como a regra
+
+57
+00:03:59.280 --> 00:04:04.240
+do negócio, e tem bastante esse conceito, trabalhar com entidade não anêmica, tudo
+
+58
+00:04:04.240 --> 00:04:08.400
+isso a gente vai trabalhar neste motocore, e agora eu vou mostrar exatamente qual ponto
+
+59
+00:04:08.400 --> 00:04:12.680
+da arquitetura limpa a gente vai atacar, então tudo o que a gente fez agora, entenda
+
+60
+00:04:12.680 --> 00:04:17.360
+que a gente está exatamente neste ponto, então vamos lá, então neste ponto, a gente
+
+61
+00:04:17.360 --> 00:04:21.120
+está neste ponto central aqui, que é a nossa Zentidade, a gente vai trabalhar no coração
+
+62
+00:04:21.120 --> 00:04:25.040
+da nossa aplicação, no core principal, e quando a gente fala em entidade, também é
+
+63
+00:04:25.040 --> 00:04:30.360
+importante lembrar isso, não tem nada a ver com as entidades do teu módulo, do teu ARM,
+
+64
+00:04:30.360 --> 00:04:36.120
+nada a ver mesmo, aqui não tem nenhuma conexão com banco, é simplesmente a lógica, o coração
+
+65
+00:04:36.120 --> 00:04:40.760
+do nosso sistema, que é independente de tudo, e a ideia é justamente, por exemplo, eu pego
+
+66
+00:04:40.760 --> 00:04:46.280
+a minha entidade aqui, e levo para o Zend, e levo para outro framework, ou para o Laravel,
+
+67
+00:04:46.280 --> 00:04:50.400
+ou nem mesmo utilizo um framework, ela tem que funcionar da mesma forma, ou seja, ela
+
+68
+00:04:50.400 --> 00:04:56.360
+independe da tecnologia que eu vou utilizar, não importa, por exemplo, se é web, se é
+
+69
+00:04:56.360 --> 00:05:04.200
+uma UI, se é uma IoT, se eu vou acessar esse meu projeto através de uma API, não importa,
+
+70
+00:05:04.200 --> 00:05:09.160
+tudo isso é decisões que eu vou tomar depois, agora a gente vai atacar a complexidade do
+
+71
+00:05:09.160 --> 00:05:14.520
+negócio, ou seja, vamos trabalhar no coração do negócio, na lógica do negócio, independente
+
+72
+00:05:14.520 --> 00:05:19.880
+de questões mais técnicas, de decisões mais técnicas, então perceba, nesse momento
+
+73
+00:05:19.880 --> 00:05:25.040
+a gente está aqui, tem também toda a questão aqui de comunicação, então perceba que
+
+74
+00:05:25.040 --> 00:05:30.440
+eu não posso daqui comunicar com as camadas externas, mas as camadas externas podem comunicar
+
+75
+00:05:30.440 --> 00:05:35.400
+com as minhas entidades, e também tem as questões de impacto, por exemplo, se eu altero
+
+76
+00:05:35.400 --> 00:05:39.720
+uma entidade aqui, automaticamente ela vai impactar tudo para cá, então perceba que
+
+77
+00:05:39.720 --> 00:05:45.240
+tem esses pontos bem importantes, e obviamente na prática tudo vai fazer muito mais sentido.
+
+78
+00:05:45.240 --> 00:05:49.920
+Então é isso aí, se prepara porque vem coisa muito legal a partir de agora. Um grande abraço
+
+79
+00:05:49.920 --> 00:05:50.920
+e até lá.
+

@@ -1,0 +1,190 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.020
+Então o que a gente vai fazer agora? Eu vou mudar a forma como a gente faz essa
+
+2
+00:00:04.020 --> 00:00:07.580
+conexão com o Elasticsearch. Hoje, a gente simplesmente está usando o
+
+3
+00:00:07.580 --> 00:00:11.300
+construtor do próprio repositório. Então, considerando que a gente pode ter vários
+
+4
+00:00:11.300 --> 00:00:15.620
+repositórios, não é tão interessante deixar esse cara aqui. Depois eu vou isolar
+
+5
+00:00:15.620 --> 00:00:20.780
+essas arevas também, mas por ora eu vou simplificar nessa melhoria aqui. Ou seja, eu
+
+6
+00:00:20.780 --> 00:00:26.260
+tenho que tirar esse cara daqui urgente. Então, o que a gente vai fazer? A gente pode vir aqui
+
+7
+00:00:26.260 --> 00:00:30.400
+no nosso provider, também de app, temos nossos providers, aqui nós temos o nosso
+
+8
+00:00:30.400 --> 00:00:36.840
+app service provider. Aqui em register, eu posso trazer esse carinha pra cá.
+
+9
+00:00:38.400 --> 00:00:43.640
+Beleza? Vou importar aqui o nosso builder.
+
+10
+00:00:43.640 --> 00:00:49.440
+Ele se importou certinho. Beleza? Importou certinho. E como que a gente pode fazer isso aqui?
+
+11
+00:00:49.440 --> 00:00:55.920
+Eu posso ter uma interface e quando eu injetar essa interface e for utilizar
+
+12
+00:00:55.980 --> 00:01:03.140
+essa interface, automaticamente ele faz esse... ou seja, cria essa conexão pra mim.
+
+13
+00:01:03.140 --> 00:01:07.060
+É uma alternativa, ou eu posso utilizar esse client, que é o que ele me devolve.
+
+14
+00:01:07.060 --> 00:01:10.980
+A vantagem de utilizar esse client aqui, é que teria o autocomplete. Ou seja, porque
+
+15
+00:01:10.980 --> 00:01:16.180
+esse client, então, com outro quebrilho, ele tem vários métodos. Então, fica mais fácil.
+
+16
+00:01:16.180 --> 00:01:20.260
+Embora fique um pouco mais engessado, porque eu estou injetando diretamente um client,
+
+17
+00:01:20.260 --> 00:01:24.980
+uma classe concreta de um pacote, diretamente no repositório. Eu estou
+
+18
+00:01:24.980 --> 00:01:28.240
+injetando no meu repositório com isso. Por outro lado, eu tenho um autocomplete.
+
+19
+00:01:28.240 --> 00:01:32.680
+Então, eu tenho que avaliar bem os casos. Beleza? Então, o que eu vou fazer aqui?
+
+20
+00:01:32.680 --> 00:01:38.840
+Eu vou falar assim, automaticamente, então, quando eu injetar aqui, eu vou fazer um disque, app,
+
+21
+00:01:38.840 --> 00:01:42.240
+posso utilizar um singleton pra criar uma única instância. Então, quando eu injetar,
+
+22
+00:01:42.240 --> 00:01:47.520
+agora eu posso passar uma interface, como o disque, ou o próprio client.
+
+23
+00:01:47.520 --> 00:01:53.360
+Ou seja, quando eu injetar aquele client do Elasticsearch, o injetor client do Elasticsearch,
+
+24
+00:01:53.360 --> 00:01:56.340
+automaticamente, eu quero que faça isso aqui.
+
+25
+00:01:56.340 --> 00:02:02.700
+Então, eu retorno a function, e nessa function, vai fazer isso.
+
+26
+00:02:02.700 --> 00:02:12.540
+Ou seja, conectar com o Elasticsearch. Basicamente, é isso que eu preciso.
+
+27
+00:02:12.540 --> 00:02:16.740
+E o que muda? Posso remover isso aqui agora?
+
+28
+00:02:16.740 --> 00:02:25.800
+Beleza. Posso deixar aqui, mas, eu venho aqui, injeto o client,
+
+29
+00:02:25.800 --> 00:02:31.240
+aí eu já posso declarar essa propriedade diretamente aqui. Posso trazer isso aqui pra cá.
+
+30
+00:02:31.240 --> 00:02:43.080
+Removo isso daqui. Pronto, tá bonitinho. Vou dar uma refatorada nesse cara aqui.
+
+31
+00:02:43.080 --> 00:02:51.580
+A gente gosta de deixar assim. Beleza. E vamos testar isso.
+
+32
+00:02:51.580 --> 00:02:55.180
+Então, vem aqui agora, simplesmente o F5, continua funcionando da mesma forma, porém,
+
+33
+00:02:55.180 --> 00:03:00.020
+agora, perceba que ficou bem melhor a nossa dinâmica. Eu simplesmente injeto esse client,
+
+34
+00:03:00.020 --> 00:03:05.100
+que poderia ser uma interface, uma classe abstrata. Então, tendo essa nossa interface,
+
+35
+00:03:05.100 --> 00:03:09.780
+aí eu nem terei conhecimento de qual client que está utilizando pra conectar com o Elasticsearch.
+
+36
+00:03:09.780 --> 00:03:14.560
+Quem se viraria, seria justamente esse nosso conceito de Service Container aqui do Laravel.
+
+37
+00:03:14.560 --> 00:03:19.800
+Ele pegaria essa interface, quando utilizar essa interface, automaticamente ele faria conexão
+
+38
+00:03:19.800 --> 00:03:23.160
+com o pacote específico. Eventualmente, se eu precisasse mudar, eu vim aqui e mudava
+
+39
+00:03:23.160 --> 00:03:26.920
+simplesmente nessa linha. Então, mudaria o pacote sem problema algum, porque a gente
+
+40
+00:03:26.920 --> 00:03:32.760
+já ia trabalhando orientado à interface. É uma alternativa. Porém, se eu fizesse isso,
+
+41
+00:03:32.760 --> 00:03:38.640
+quando eu utilizasse o método search, automaticamente eu teria um erro. Obviamente, utilizando a
+
+42
+00:03:38.660 --> 00:03:43.140
+interface, aí eu poderia ter que implementar esse método search com as opções de parâmetros e etc.
+
+43
+00:03:43.140 --> 00:03:50.100
+Enfim, então, é uma pequena melhoria, porque agora, no mínimo, a conexão a gente jogou
+
+44
+00:03:50.100 --> 00:03:54.620
+para um Service Provider. E agora, eu simplesmente utilizo o pacote, sem me preocupar com o que
+
+45
+00:03:54.620 --> 00:03:59.220
+ele faz nessa conexão. Então, a gente delegou essa responsabilidade, e é uma mudança que
+
+46
+00:03:59.220 --> 00:04:04.980
+já dá uma diferença gigantesca, porque agora eu posso utilizar esse mesmo client em quantos
+
+47
+00:04:04.980 --> 00:04:09.800
+repositórios eu quiser, onde eu quiser utilizar. É isso aí, e bora para a nossa próxima aula.
+

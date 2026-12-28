@@ -1,0 +1,678 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:07.420
+Finalmente, chegamos a nossa última aula desse módulo, onde a gente vai, por fim, implementar
+
+2
+00:00:07.420 --> 00:00:08.420
+a nossa API.
+
+3
+00:00:08.420 --> 00:00:12.060
+Então, a gente foi tudo ali, né, criando toda a nossa infraestrutura ali por baixo
+
+4
+00:00:12.060 --> 00:00:17.460
+dos panos, criando o nosso modelo, o nosso repositório, várias outras coisas, pra finalmente
+
+5
+00:00:17.460 --> 00:00:20.340
+conseguir implementar aqui a nossa API.
+
+6
+00:00:20.340 --> 00:00:23.220
+Lembrando que a gente já tem um teste pra ela até, tá bom?
+
+7
+00:00:23.220 --> 00:00:27.060
+E que esse teste talvez vai ter que ser um pouquinho alterado, mas a gente vai agora
+
+8
+00:00:27.060 --> 00:00:29.540
+realmente ir pra nossa implementação.
+
+9
+00:00:29.540 --> 00:00:32.940
+E uma coisa interessante é que você vai perceber que todas as views vão ser bem parecidas
+
+10
+00:00:32.940 --> 00:00:37.020
+nesse sentido, de que elas praticamente têm três grandes etapas.
+
+11
+00:00:37.020 --> 00:00:41.100
+A etapa de entrada de dados, onde ela faz a extração daqueles dados que vieram na
+
+12
+00:00:41.100 --> 00:00:42.100
+nossa requisição.
+
+13
+00:00:42.100 --> 00:00:46.980
+A etapa de execução de algum processo, que ela basicamente vai, no nosso caso, vai chamar
+
+14
+00:00:46.980 --> 00:00:47.980
+um use case.
+
+15
+00:00:47.980 --> 00:00:52.540
+E no fim das contas, a etapa de construção de resposta, que é justamente ela pegando
+
+16
+00:00:52.540 --> 00:00:57.420
+o resultado daquele use case, ou se tiver um resultado, e retornando pro nosso cliente,
+
+17
+00:00:57.420 --> 00:00:58.420
+por fim das contas.
+
+18
+00:00:58.420 --> 00:01:04.020
+Então, nossa view fica algo bem limpo e bem responsável só pela parte dela ali,
+
+19
+00:01:04.020 --> 00:01:08.860
+que é fazer essa interação, deixa eu ver se eu até tô com o Clean Architecture aqui.
+
+20
+00:01:08.860 --> 00:01:12.820
+Ela basicamente faz justamente essa interação aqui, como se fosse um controller, entre o
+
+21
+00:01:12.820 --> 00:01:16.180
+nosso caso de uso e a nossa interface web, o nosso cliente que estaria ali fazendo uma
+
+22
+00:01:16.180 --> 00:01:17.180
+requisição.
+
+23
+00:01:17.180 --> 00:01:21.340
+Então, isso fica bem interessante quando a gente trabalha com esse modelo CleanArc.
+
+24
+00:01:21.340 --> 00:01:25.100
+É claro, mais uma vez, não é o jeito mais rápido, se você estivesse utilizando o Django
+
+25
+00:01:25.100 --> 00:01:29.620
+em toda a sua capacidade, você estaria ali utilizando Model, View, Sets, ou coisas do
+
+26
+00:01:29.620 --> 00:01:33.940
+tipo, que já fazem integração com o seu modelo, mas é uma outra filosofia de desenvolvimento.
+
+27
+00:01:33.940 --> 00:01:38.340
+A nossa é voltada pra essa estruturação e, claro, colocar na prática tudo que a gente
+
+28
+00:01:38.340 --> 00:01:42.900
+aprendeu aqui nos cursos da FullCycle sobre Clean Architecture e DDD.
+
+29
+00:01:42.900 --> 00:01:46.580
+Então, chega de falar e vamos finalmente implementar aqui a nossa API.
+
+30
+00:01:46.580 --> 00:01:49.340
+Então, o que ela vai fazer?
+
+31
+00:01:49.340 --> 00:01:54.780
+Primeiramente, ela tem que pegar os dados da nossa requisição e transformar em um
+
+32
+00:01:54.780 --> 00:01:55.780
+request.
+
+33
+00:01:55.780 --> 00:01:56.780
+Lembra aquele nosso ListCategoryRequest?
+
+34
+00:01:56.780 --> 00:02:05.540
+Então, vamos colocar alguma coisa, vou chamar de Input, o nosso ListCategoryRequest e, por
+
+35
+00:02:05.540 --> 00:02:07.500
+enquanto, você vai achar estranho, por quê?
+
+36
+00:02:07.500 --> 00:02:11.740
+Porque a gente não fez a parte de paginação ainda da nossa API, nem nada do tipo, do nosso
+
+37
+00:02:11.740 --> 00:02:12.740
+serviço.
+
+38
+00:02:12.740 --> 00:02:16.980
+Então, por enquanto, o nosso ListCategoryRequest existe, mas lembra que ele era um request
+
+39
+00:02:16.980 --> 00:02:17.980
+vazio.
+
+40
+00:02:17.980 --> 00:02:21.580
+Então, não vai ser o caso para as outras APIs que a gente implementar, por enquanto
+
+41
+00:02:21.580 --> 00:02:22.580
+é esse só.
+
+42
+00:02:22.580 --> 00:02:26.420
+Mas, de novo, vamos seguir esse padrão, porque depois, quando a gente tiver que passar, por
+
+43
+00:02:26.420 --> 00:02:31.300
+exemplo, paginação, a gente vai ter algo aqui, page igual o que vier no request, request.page
+
+44
+00:02:31.300 --> 00:02:32.300
+ou coisa do tipo.
+
+45
+00:02:32.300 --> 00:02:37.180
+Então, vai ficar já mais, já está consistente com como vai ser a nossa implementação no
+
+46
+00:02:37.180 --> 00:02:38.180
+futuro.
+
+47
+00:02:38.180 --> 00:02:43.180
+É claro que eu vou precisar ter a instância do meu UseCase, tá bom, que é o nosso ListCategory.
+
+48
+00:02:43.180 --> 00:02:50.660
+Deixa eu ver se estou escrevendo certo, ListCategory, e vamos importar ele também, beleza.
+
+49
+00:02:50.660 --> 00:02:54.540
+Vou dar um formato aqui, só para ele deixar direitinho nossos imports aqui em cima.
+
+50
+00:02:54.540 --> 00:02:55.540
+Show de bola.
+
+51
+00:02:55.540 --> 00:03:00.500
+E a gente sabe que em algum momento também vai ter o ListCategoryResponse, tá bom?
+
+52
+00:03:00.500 --> 00:03:02.900
+Então o nosso UseCase, ele acontece o quê?
+
+53
+00:03:02.900 --> 00:03:05.740
+Ele recebe um repositório, lembra?
+
+54
+00:03:05.740 --> 00:03:06.740
+Olha que interessante.
+
+55
+00:03:06.740 --> 00:03:09.940
+E agora, qual é o repositório que eu vou passar para ele?
+
+56
+00:03:09.940 --> 00:03:18.700
+Eu vou passar o meu django-orm-category-repository, então olha que interessante.
+
+57
+00:03:18.700 --> 00:03:22.620
+Eu não vou nem encostar naquele meu UseCase, tá bom?
+
+58
+00:03:22.620 --> 00:03:24.940
+Deixa eu importar aqui do django-project, não do source.
+
+59
+00:03:24.940 --> 00:03:28.460
+Mais para frente eu vou ver se eu consigo resolver esse problema de não poder colocar
+
+60
+00:03:28.460 --> 00:03:33.940
+o source aqui para coisas do Django, mas o que importa aqui é que agora, como eu fiz
+
+61
+00:03:33.940 --> 00:03:38.660
+essa injeção de dependência no meu UseCase, agora a minha view que sabe, olha, eu preciso
+
+62
+00:03:38.660 --> 00:03:44.540
+pegar aqui o django-orm-category-repository e passar para o meu UseCase, e eu não encosto
+
+63
+00:03:44.540 --> 00:03:47.340
+na minha aplicação, não encosto na minha camada de aplicação.
+
+64
+00:03:47.340 --> 00:03:51.060
+Então a gente poderia ter um outro desenvolvedor, inclusive, trabalhando aqui na API, só sabendo
+
+65
+00:03:51.060 --> 00:03:55.620
+qual que é o contrato de, qual que é a interface daquele meu UseCase, tá bom?
+
+66
+00:03:55.620 --> 00:03:59.180
+E é claro que eu vou precisar também executar esse UseCase em algum momento, né?
+
+67
+00:03:59.180 --> 00:04:05.420
+Então o meu response aqui, vou chamar de output, só para não confundir com o request-response
+
+68
+00:04:05.420 --> 00:04:10.580
+do nosso, da nossa API HTTP, inclusive tem gente que gosta de chamar já desde o começo,
+
+69
+00:04:10.580 --> 00:04:15.100
+ao invés de list-category-request, já chamaria de list-category-input, não tem problema
+
+70
+00:04:15.100 --> 00:04:16.100
+nenhum.
+
+71
+00:04:16.100 --> 00:04:18.900
+O que importa é você entender que é entrada e saída, né, que é uma requisição, uma
+
+72
+00:04:18.900 --> 00:04:19.900
+resposta.
+
+73
+00:04:19.900 --> 00:04:26.460
+Então eu vou chamar aqui de output, vai ser usecase.execute, e ele recebe o meu input,
+
+74
+00:04:26.460 --> 00:04:27.460
+claro.
+
+75
+00:04:27.460 --> 00:04:28.460
+Beleza?
+
+76
+00:04:28.460 --> 00:04:32.500
+E agora esse meu output, a gente sabe que ele vai ter alguma coisa, eu inclusive posso
+
+77
+00:04:32.500 --> 00:04:39.380
+ver aqui no meu list-category-response, ele vai ter um data, tá bom, com a nossa lista
+
+78
+00:04:39.380 --> 00:04:41.700
+de category-output.
+
+79
+00:04:41.700 --> 00:04:47.820
+Então vamos voltar lá no nosso, na nossa view, e eu vou ter que fazer um mapeamento
+
+80
+00:04:47.820 --> 00:04:52.380
+das minhas, dos meus categories-outputs para uma resposta, porque a minha view espera
+
+81
+00:04:52.380 --> 00:04:57.200
+uma resposta que seja um dicionário, ou uma lista com dicionário, e não simplesmente
+
+82
+00:04:57.200 --> 00:05:00.860
+um objeto Python direto, porque um DTO, por exemplo.
+
+83
+00:05:00.860 --> 00:05:01.860
+Por quê?
+
+84
+00:05:02.220 --> 00:05:05.340
+Porque o REST Framework, ele consegue lidar com dicionários e fazer o que a gente chama
+
+85
+00:05:05.340 --> 00:05:11.220
+de serialização desses objetos, e de listas também, para JSON, tá bom?
+
+86
+00:05:11.220 --> 00:05:18.100
+Então se eu só passasse aqui, por exemplo, vamos fazer aqui, data, deixa eu chamar aqui
+
+87
+00:05:18.100 --> 00:05:23.380
+de categories, vou fazer um mapeamento aqui, ou melhor, nem precisa chamar de categories
+
+88
+00:05:23.380 --> 00:05:24.380
+aqui.
+
+89
+00:05:24.380 --> 00:05:25.380
+Vamos fazer esse exemplo aqui?
+
+90
+00:05:25.380 --> 00:05:30.380
+Se eu só fizesse data igual output.data, isso aqui não funcionaria, porque o REST
+
+91
+00:05:30.380 --> 00:05:34.700
+Framework, ele não consegue fazer isso que a gente chama de serialização de um objeto
+
+92
+00:05:34.700 --> 00:05:36.060
+Python diretamente.
+
+93
+00:05:36.060 --> 00:05:40.380
+Ele conseguiria fazer da lista, mas quando ele encontrasse, por exemplo, um category-output,
+
+94
+00:05:40.380 --> 00:05:43.580
+ele não saberia exatamente como transformar isso em um JSON.
+
+95
+00:05:43.580 --> 00:05:47.580
+Então é por isso que a gente vai fazer essa serialização manualmente por enquanto, e
+
+96
+00:05:47.580 --> 00:05:51.300
+mais pra frente a gente vai ver outras ferramentas que facilitam muito isso pra gente, que seria
+
+97
+00:05:51.300 --> 00:05:55.580
+mais ou menos o que a gente teria como presenter, aqui a gente vai ter como um serializer.
+
+98
+00:05:55.580 --> 00:06:01.460
+Então a gente faz aqui o seguinte, categories, igual a uma lista, onde eu vou transformar
+
+99
+00:06:01.460 --> 00:06:08.020
+aqueles meus valores, inclusive, deixa eu escrolar certinho aqui, olha só o que o compiler
+
+100
+00:06:08.020 --> 00:06:09.020
+está sugerindo.
+
+101
+00:06:09.020 --> 00:06:15.060
+id, perfeito, esse que eu quero mesmo, string category.id, name category.name, description
+
+102
+00:06:15.060 --> 00:06:20.140
+category.description e exective category.exe, perfeitamente.
+
+103
+00:06:20.140 --> 00:06:24.100
+Isso aqui é importante lembrar que eu coloquei o string aqui só porque o id por padrão é
+
+104
+00:06:24.100 --> 00:06:29.060
+um objeto UUID, então a gente está serializando ele aqui manualmente, transformando ele numa
+
+105
+00:06:29.060 --> 00:06:34.580
+string porque JSON não entende UUID, ele entende só strings aqui nesse caso, ou inteiros
+
+106
+00:06:34.580 --> 00:06:37.220
+ou números booleanos e coisas do tipo.
+
+107
+00:06:37.220 --> 00:06:40.540
+Então aqui a gente consegue ter esse category vindo da onde?
+
+108
+00:06:40.540 --> 00:06:50.580
+Or, meu VS Code travou, beleza, or category in output.data, beleza, então aqui é a etapa
+
+109
+00:06:50.580 --> 00:06:55.260
+de serialização, aquilo que eu falei, é a etapa de montando essa minha resposta,
+
+110
+00:06:55.260 --> 00:07:01.660
+então a gente tem extração dos argumentos da requisição, execução do nosso use case
+
+111
+00:07:01.660 --> 00:07:09.660
+e por fim, montagem da nossa resposta e claro, responder ele aqui como categories, olha que
+
+112
+00:07:09.660 --> 00:07:10.660
+bacana.
+
+113
+00:07:10.660 --> 00:07:14.460
+Então agora, teoricamente, a gente já tem a nossa API funcionando e a gente tem que dar
+
+114
+00:07:14.460 --> 00:07:20.980
+uma atualizada nos testes dela, vamos ver aqui no nosso teste category API e olha só,
+
+115
+00:07:20.980 --> 00:07:24.780
+se eu rodar esse teste agora, você vai ver que ele vai falhar, ele vai falar que eu encontrei
+
+116
+00:07:24.780 --> 00:07:26.580
+uma lista vazia, por quê?
+
+117
+00:07:26.580 --> 00:07:32.100
+Porque eu não criei nada no nosso banco de dados ainda, então aqui eu vou fazer o seguinte,
+
+118
+00:07:32.100 --> 00:07:38.860
+eu vou pegar um repositório, tá bom, deixa eu pegar aqui o meu repositório, repository
+
+119
+00:07:38.860 --> 00:07:44.180
+igual a django.rm, categoria, vamos ver se ele vai autocompletar pra mim, beleza, categoria
+
+120
+00:07:44.180 --> 00:07:53.900
+repository, vou importar aqui, django.project.categoryapp.repository, importei ele, beleza, e vou fazer o seguinte,
+
+121
+00:07:53.900 --> 00:07:58.700
+repository.save, vou passar uma categoria aqui, então vamos criar duas categorias,
+
+122
+00:07:58.700 --> 00:08:04.540
+category movie, vamos ver se ele vai ser, tá, ele não vai ser tão esperto assim, beleza,
+
+123
+00:08:04.540 --> 00:08:07.780
+eu vou criar uma categoria movie, e estou utilizando aqui o copilot só pra gente ir
+
+124
+00:08:07.780 --> 00:08:10.940
+mais rápido, tá bom, e eu vou importar ela de onde?
+
+125
+00:08:10.940 --> 00:08:15.340
+Essa aqui não é do meu django.project, tá, essa aqui é lá do meu domínio, da minha
+
+126
+00:08:15.340 --> 00:08:21.220
+entidade, e vou criar aqui também uma categoria, description não, documentary, tá bom, name
+
+127
+00:08:21.220 --> 00:08:28.700
+igual a documentary, e description igual a, beleza, documentary description, show de bola,
+
+128
+00:08:28.700 --> 00:08:33.660
+então tenho duas entidades aqui que não são salvas ainda, e eu vou fazer o quê?
+
+129
+00:08:33.660 --> 00:08:42.020
+Save category movie, e vou duplicar essa linha, save category documentary, beleza,
+
+130
+00:08:42.020 --> 00:08:47.100
+então agora eu estou populando o meu banco de dados com objetos, no meu caso, meu banco
+
+131
+00:08:47.100 --> 00:08:52.980
+de dados aqui através do django.rm, através desse repositório, com duas entidades, beleza,
+
+132
+00:08:52.980 --> 00:08:57.660
+então agora eu tenho aqui, teoricamente toda o setup do meu teste, e agora sim eu posso
+
+133
+00:08:57.660 --> 00:09:01.940
+chamar essa API, e vamos ver o que acontece quando executa esse teste, olha só, ele deu
+
+134
+00:09:01.940 --> 00:09:05.980
+um erro, qual que é o erro, o id é diferente, claro que é diferente, por quê?
+
+135
+00:09:05.980 --> 00:09:10.140
+Porque o uuid, cada vez que ele é criado, ele é único, né, então eu não posso simplesmente
+
+136
+00:09:10.140 --> 00:09:15.180
+garantir que vai ser esse uuid aqui, o que eu posso fazer, eu posso pegar o category
+
+137
+00:09:15.180 --> 00:09:22.700
+movie.id, inclusive pra garantir eu posso fazer assim, category movie.name, category
+
+138
+00:09:22.700 --> 00:09:29.860
+movie.description, e executive, category movie.executive, basicamente eu estou falando, cara, eu só quero
+
+139
+00:09:29.860 --> 00:09:34.380
+garantir que a minha API está retornando exatamente o que eu esperava aqui, o que foi
+
+140
+00:09:34.380 --> 00:09:39.020
+passado aqui, se você quiser botar, escrever manualmente esses outros valores também pode
+
+141
+00:09:39.020 --> 00:09:44.180
+funcionar, tá bom, só vai ter que tomar cuidado com a ordenação, e aqui eu vou fazer
+
+142
+00:09:44.180 --> 00:09:51.780
+a mesma coisa, eu vou fazer category documentary.id, qual que é o nome, o nome que está na minha
+
+143
+00:09:52.780 --> 00:10:01.780
+documentary, vamos lá, category description, e por último, category documentary.executive,
+
+144
+00:10:01.780 --> 00:10:06.620
+então agora eu fiz o que, eu peguei os valores das entidades que eu criei aqui, beleza, e
+
+145
+00:10:06.620 --> 00:10:13.220
+estou passando para o meu teste, para a minha assertion, e vamos ver se vai funcionar, continuou
+
+146
+00:10:13.220 --> 00:10:14.900
+falhando, por quê?
+
+147
+00:10:14.900 --> 00:10:20.700
+Porque olha só, ele viu que 59A, parará, essa string é diferente de um uuid, e é
+
+148
+00:10:20.700 --> 00:10:22.580
+algo que faz sentido, né, por quê?
+
+149
+00:10:22.580 --> 00:10:28.060
+Porque aqui embaixo, deixa eu minimizar o nosso terminal, não é simplesmente .id,
+
+150
+00:10:28.060 --> 00:10:33.740
+porque esse .id é lá da nossa entidade, é um uuid, e eu converto ele para uma string
+
+151
+00:10:33.740 --> 00:10:39.580
+na minha view, então aqui eu tenho que fazer essa conversão para string, porque esse cara
+
+152
+00:10:39.580 --> 00:10:43.780
+aqui, ele basicamente está testando como se fosse um cliente fazendo a requisição
+
+153
+00:10:43.780 --> 00:10:48.860
+para a nossa API, e o cliente ele vai ver uma string com uuid dentro dela, então vamos
+
+154
+00:10:48.860 --> 00:10:54.180
+executar mais uma vez, e agora sim o nosso teste está passando, e olha que legal, se
+
+155
+00:10:54.180 --> 00:10:59.300
+a gente abrir o nosso Postman, você vai ver que a gente tem aqui a nossa requisição
+
+156
+00:10:59.300 --> 00:11:04.900
+ListCategory, beleza, olha só, http.localhost.api.categories, e agora eu posso fazer uma requisição para
+
+157
+00:11:04.900 --> 00:11:09.860
+o meu servidor, e você vai ver que ela está vindo aqui, olha só, perfeita, deixa eu colocar
+
+158
+00:11:09.860 --> 00:11:15.940
+um preview, não, queria deixar, ah, perfeito, pretty, pronto, a listagem com duas categorias,
+
+159
+00:11:15.940 --> 00:11:20.300
+lembrando que isso aqui agora já é os nossos dados de produção, já é aqueles dados
+
+160
+00:11:20.300 --> 00:11:24.420
+que eu criei quando eu fui no Django Admin lá anteriormente, então a nossa API está
+
+161
+00:11:24.420 --> 00:11:28.540
+funcionando, está com a resposta que eu espero, e olha que legal, a própria resposta que
+
+162
+00:11:28.540 --> 00:11:33.500
+eu tenho aqui é praticamente ela que eu utilizo para fazer o meu teste end-to-end, porque
+
+163
+00:11:33.500 --> 00:11:37.340
+no fim das contas o meu teste end-to-end ele verifica justamente qual que é a resposta
+
+164
+00:11:37.340 --> 00:11:42.740
+que está sendo passada para um usuário, e ainda tem muita coisa para a gente fazer
+
+165
+00:11:42.740 --> 00:11:46.420
+galera nessa API, tem coisa para a gente melhorar, tem a questão de serialização
+
+166
+00:11:46.420 --> 00:11:50.180
+ainda para a gente tratar, a questão de validação da nossa requisição, mas acho que esse módulo
+
+167
+00:11:50.180 --> 00:11:55.620
+já está bem grande, e a gente pelo menos fechou essa nossa Django API, a configuração
+
+168
+00:11:55.620 --> 00:11:59.740
+do nosso projeto Django, a nossa listagem, e a gente tem mais APIs para implementar no
+
+169
+00:11:59.740 --> 00:12:01.660
+próximo módulo, e eu vejo você lá.
+

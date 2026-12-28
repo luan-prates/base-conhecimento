@@ -1,0 +1,738 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.860
+E aí pessoal, vamos implementar agora os nossos testes end-to-end.
+
+2
+00:00:04.240 --> 00:00:08.340
+E eu criei aqui essa pasta testes, e na verdade já existia a pasta testes,
+
+3
+00:00:08.420 --> 00:00:12.120
+e eu criei aqui essa pasta end-to-end, e eu coloquei dois arquivos aqui.
+
+4
+00:00:12.500 --> 00:00:17.200
+O primeiro é o test create plan, e eu já coloquei três casos que eu vou querer testar aqui.
+
+5
+00:00:17.740 --> 00:00:21.460
+Um é criando o plano com sucesso, dando tudo certo.
+
+6
+00:00:26.000 --> 00:00:27.720
+O outro caso é caso eu tente criar um plano duplicado, ou seja, um plano que já existe, vou tentar criar, vai dar um erro.
+
+7
+00:00:28.460 --> 00:00:30.160
+E por fim, eu vou tentar criar um plano
+
+8
+00:00:30.160 --> 00:00:31.980
+com um dado inválido. Eu espero,
+
+9
+00:00:32.080 --> 00:00:34.200
+por exemplo, não passando o nome do plano, digamos assim,
+
+10
+00:00:34.600 --> 00:00:36.220
+eu espero receber um erro nesse caso.
+
+11
+00:00:36.840 --> 00:00:38.100
+A parte mais difícil disso aqui,
+
+12
+00:00:38.180 --> 00:00:40.160
+na verdade, nem mais difícil, mas um pouquinho mais complicada,
+
+13
+00:00:50.000 --> 00:00:55.000
+porque vai depender um pouco da framework que você está utilizando, como ela injeta dependências, como ela gerencia essas dependências, é esse conf test, que é aquele arquivo do Python onde a gente define as fixtures que podem ser utilizadas em todos os testes dentro dessa mesma pasta.
+
+14
+00:00:55.000 --> 00:01:00.500
+Então aqui você vai perceber que está um pouquinho parecido com como a nossa session de testes estava sendo criada antes,
+
+15
+00:01:00.500 --> 00:01:05.840
+mas com algumas diferenças. Então a primeira coisa que eu faço aqui, eu estou definindo o PyTestFactures
+
+16
+00:01:05.840 --> 00:01:08.220
+com o escopo Function, para garantir
+
+17
+00:01:08.220 --> 00:01:09.820
+que essa seção seja a mesma
+
+18
+00:01:09.820 --> 00:01:12.040
+em cada função, mas não
+
+19
+00:01:12.040 --> 00:01:13.920
+seja repetida, porque se eu tiver ali um teste
+
+20
+00:01:13.920 --> 00:01:16.200
+que cria um plano, e outro teste
+
+21
+00:01:16.200 --> 00:01:18.020
+separado que cria um plano com o mesmo nome,
+
+22
+00:01:18.460 --> 00:01:20.260
+se eu não botar o escopo por função,
+
+23
+00:01:25.960 --> 00:01:27.680
+ele vai utilizar a mesma seção, o mesmo banco de dados e vai dar um erro, porque vai dizer que o plano já existe quando eu tentar rodar o meu segundo teste.
+
+24
+00:01:28.080 --> 00:01:34.320
+E eu não quero que isso aconteça, mas ao mesmo tempo eu quero sim que a mesma seção na mesma função
+
+25
+00:01:34.320 --> 00:01:39.580
+utilize o mesmo banco de dados e não tem problema se ela tentar, por exemplo, conectar por um outro caminho,
+
+26
+00:01:39.760 --> 00:01:42.520
+chamar um outro repositório de novo ou chamar alguma coisa assim.
+
+27
+00:01:46.560 --> 00:01:47.800
+E é para isso que entram alguns argumentos aqui, como o ConnectArgs e o PoolClass, tá bom?
+
+28
+00:01:48.160 --> 00:01:50.600
+isso tudo está documentado lá no SQLModule também
+
+29
+00:01:50.600 --> 00:01:52.680
+como ele fala sobre como você vai realizar
+
+30
+00:01:52.680 --> 00:01:54.420
+os seus testes, mas basicamente
+
+31
+00:01:54.420 --> 00:01:56.640
+você quer permitir que diferentes
+
+32
+00:01:56.640 --> 00:01:58.480
+threads possam acessar esse banco de dados
+
+33
+00:01:58.480 --> 00:02:00.280
+e que elas utilizem o mesmo
+
+34
+00:02:00.280 --> 00:02:02.380
+pool de conexão para esse banco de dados
+
+35
+00:02:02.380 --> 00:02:06.000
+tá bom? então basicamente assim a gente garante que se eu estou
+
+36
+00:02:06.000 --> 00:02:08.140
+no mesmo teste, aquele mesmo banco
+
+37
+00:02:08.140 --> 00:02:10.100
+de dados está sendo utilizado, que no nosso caso
+
+38
+00:02:10.100 --> 00:02:12.160
+é um banco de dados em memória, mas
+
+39
+00:02:12.160 --> 00:02:14.300
+com isso aqui eu garanto que em testes
+
+40
+00:02:14.300 --> 00:02:16.340
+diferentes, em funções de testes diferentes
+
+41
+00:02:16.340 --> 00:02:17.960
+eu realmente esteja criando
+
+42
+00:02:17.960 --> 00:02:19.600
+todo um banco de dados do zero.
+
+43
+00:02:19.860 --> 00:02:21.740
+Então basicamente isso aqui vai ser executado
+
+44
+00:02:21.740 --> 00:02:23.660
+para cada test case nosso.
+
+45
+00:02:26.200 --> 00:02:26.520
+Com Bom, então basicamente isso aqui vai ser executado para cada test case nosso. Com tudo isso dito, o resto fica tudo igual.
+
+46
+00:02:31.000 --> 00:02:32.060
+E aqui o metadata creates all e por fim retornando a nossa seção.
+
+47
+00:02:36.600 --> 00:02:36.720
+E o interessante é que essa session não vai ser necessariamente utilizada diretamente no nosso teste, tá bom?
+
+48
+00:02:40.720 --> 00:02:41.120
+Na verdade ela vai ser utilizada aqui pelo nosso cliente, que vai ser o nosso test client.
+
+49
+00:02:45.760 --> 00:02:48.000
+Então, lembra que o FastAPI tem aquele lance de sobre escrever as suas dependências
+
+50
+00:02:48.000 --> 00:02:49.900
+a gente aqui tem por exemplo o dependencies
+
+51
+00:02:49.900 --> 00:02:51.880
+e a gente tem esse getSession
+
+52
+00:02:51.880 --> 00:02:53.860
+como uma dependência, a gente quer
+
+53
+00:02:53.860 --> 00:02:55.820
+justamente sobre escrever
+
+54
+00:02:55.820 --> 00:02:58.080
+essa sessão com a nossa sessão
+
+55
+00:02:58.080 --> 00:03:00.180
+de teste, então o que a gente
+
+56
+00:03:00.180 --> 00:03:01.760
+faz? A gente cria aqui uma função
+
+57
+00:03:01.760 --> 00:03:03.860
+getSessionOverride, só porque
+
+58
+00:03:03.860 --> 00:03:05.140
+é como ele injeta dependência e aí a gente faz esse A gente cria aqui uma função getSessionOverride, só porque é como ele injeta dependência
+
+59
+00:03:05.140 --> 00:03:09.240
+e aí a gente faz esse app.dependencyOverrides
+
+60
+00:03:09.240 --> 00:03:10.520
+getSession
+
+61
+00:03:10.520 --> 00:03:12.320
+aqui eu estou importando o getSession
+
+62
+00:03:12.320 --> 00:03:14.900
+de verdade, lá do meu banco de dados
+
+63
+00:03:14.900 --> 00:03:16.540
+por quê? Porque é ele
+
+64
+00:03:16.540 --> 00:03:18.660
+que é chamado quando as dependências estão sendo
+
+65
+00:03:18.660 --> 00:03:19.760
+configuradas aqui
+
+66
+00:03:19.760 --> 00:03:22.880
+e eu sobrescrevo
+
+67
+00:03:22.880 --> 00:03:24.220
+essa função pela minha função
+
+68
+00:03:24.220 --> 00:03:25.980
+getSessionOverride, que na verdade
+
+69
+00:03:25.980 --> 00:03:28.260
+retorna essa seção que eu estou recebendo
+
+70
+00:03:28.260 --> 00:03:29.880
+com o fixture. Então basicamente eu estou
+
+71
+00:03:29.880 --> 00:03:31.480
+utilizando aqui nessa
+
+72
+00:03:31.480 --> 00:03:33.820
+fixture para injetar minha seção e
+
+73
+00:03:33.820 --> 00:03:36.020
+para sobrescrever a dependência da
+
+74
+00:03:36.020 --> 00:03:37.960
+minha aplicação. Lembrando que esse app
+
+75
+00:03:37.960 --> 00:03:40.140
+aqui também é o app de verdade
+
+76
+00:03:40.140 --> 00:03:41.880
+lá de Source Infra API App
+
+77
+00:03:41.880 --> 00:03:43.060
+Import App.
+
+78
+00:03:44.060 --> 00:03:47.000
+E com isso eu finalmente posso criar o meu test client
+
+79
+00:03:47.000 --> 00:03:50.940
+isso aqui também do fast api, test client, import, test client
+
+80
+00:03:50.940 --> 00:03:54.860
+passando o meu app, eu dou um yield, por que um yield e não um return?
+
+81
+00:03:55.020 --> 00:03:59.000
+porque eu quero que depois que eu terminar de rodar o meu teste com essa fixture
+
+82
+00:03:59.000 --> 00:04:03.600
+qualquer teste que utiliza essa fixture, ele vai receber a referência dela aqui
+
+83
+00:04:03.600 --> 00:04:06.880
+mas depois ele vai dar um dependency-overrides.clear
+
+84
+00:04:06.880 --> 00:04:13.800
+para garantir que a gente está removendo qualquer override, qualquer sobrescrita de dependências aqui na nossa aplicação.
+
+85
+00:04:14.580 --> 00:04:18.560
+Então, com esse conf-test configurado, eu posso finalmente vir aqui no meu teste
+
+86
+00:04:18.560 --> 00:04:25.320
+e receber o meu client como o test-client e saber que ele vai utilizar sim o nosso
+
+87
+00:04:25.320 --> 00:04:28.100
+nossa seção de teste, ok?
+
+88
+00:04:28.440 --> 00:04:30.080
+Então vamos lá começar aqui e
+
+89
+00:04:30.080 --> 00:04:32.020
+fazer o nosso client ponto
+
+90
+00:04:32.020 --> 00:04:33.400
+ou melhor, response
+
+91
+00:04:33.400 --> 00:04:35.940
+igual a client ponto post
+
+92
+00:04:35.940 --> 00:04:37.880
+e aí eu passo aqui a minha url
+
+93
+00:04:37.880 --> 00:04:39.980
+que vai ser barra plans e passo
+
+94
+00:04:39.980 --> 00:04:42.180
+um json que vai ser o nosso payload
+
+95
+00:04:42.180 --> 00:04:44.100
+no fim das contas, né? E aí vamos
+
+96
+00:04:44.100 --> 00:04:45.280
+abrir lá o nosso use no fim das contas, né? E aí vamos abrir lá o nosso
+
+97
+00:04:45.280 --> 00:04:51.760
+use case, create plan use case, e vamos relembrar o que a gente precisa passar. A gente precisa
+
+98
+00:04:51.760 --> 00:04:57.300
+passar um nome e um monetary value, lembrando que como ele é um objeto aqui, ele fica nested,
+
+99
+00:04:57.700 --> 00:05:02.560
+então eu tenho que quebrar ele em mais atributos, né? Inclusive se a gente olhar lá na nossa
+
+100
+00:05:02.560 --> 00:05:05.100
+aplicação, a gente pode ver exatamente como
+
+101
+00:05:05.100 --> 00:05:10.560
+que estava sendo feita lá na nossa documentação né então vou copiar isso aqui vou vir aqui no
+
+102
+00:05:10.560 --> 00:05:19.080
+meu teste create plan e vou colar aqui esse meu Jason então aqui temos o Jason vou chamar de
+
+103
+00:05:19.080 --> 00:05:27.080
+standard mesmo price amount vou botar 10 e vrl botar 10.50 Porque é um decimal Vamos fazer assim, decimal
+
+104
+00:05:27.080 --> 00:05:29.420
+Na verdade, desculpa, aqui está como JSON
+
+105
+00:05:29.420 --> 00:05:31.980
+Então vou deixar um texto, 10.50
+
+106
+00:05:31.980 --> 00:05:33.820
+E verificar se ele consegue
+
+107
+00:05:33.820 --> 00:05:35.460
+Realmente converter esse texto direitinho
+
+108
+00:05:35.460 --> 00:05:37.480
+Então assim eu já começo a fazer o meu teste
+
+109
+00:05:37.480 --> 00:05:39.740
+E aí posso fazer só por enquanto uma search
+
+110
+00:05:39.740 --> 00:05:41.780
+Response.statusCode
+
+111
+00:05:41.780 --> 00:05:45.920
+Igual, igual a 201 E vou tentar executar esse teste e ver o que acontece.
+
+112
+00:05:46.900 --> 00:05:47.640
+Passou de primeira,
+
+113
+00:05:47.940 --> 00:05:49.620
+o que para mim já é impressionante.
+
+114
+00:05:50.040 --> 00:05:51.940
+Então, na verdade, a gente já conseguiu criar
+
+115
+00:05:51.940 --> 00:05:53.540
+o nosso teste, o que já é muito bom,
+
+116
+00:05:53.900 --> 00:05:55.820
+mas a gente pode verificar mais algumas
+
+117
+00:05:55.820 --> 00:05:57.880
+coisas na nossa resposta. A gente pode verificar
+
+118
+00:05:57.880 --> 00:05:59.500
+que a resposta.json
+
+119
+00:05:59.500 --> 00:06:01.860
+é o que a gente espera. Por exemplo, a gente
+
+120
+00:06:01.860 --> 00:06:06.300
+na verdade pode fazer o seguinte, ó, data igual response.json, e eu posso
+
+121
+00:06:06.300 --> 00:06:08.380
+fazer o seguinte, a search data
+
+122
+00:06:08.380 --> 00:06:10.220
+ela tem um id, lembra
+
+123
+00:06:10.220 --> 00:06:11.940
+que vinha um id na nossa resposta?
+
+124
+00:06:12.100 --> 00:06:12.880
+Vamos até olhar aqui, ó.
+
+125
+00:06:14.000 --> 00:06:15.880
+Olha aqui como era a nossa resposta. Era um id,
+
+126
+00:06:16.100 --> 00:06:18.280
+o nome, o preço, tá bom? Do que foi criado.
+
+127
+00:06:18.460 --> 00:06:20.300
+Era o que é o meu createSplineOutput.
+
+128
+00:06:25.700 --> 00:06:32.840
+Então a gente pode fazer que existe um ID no data e aí a gente pode garantir que olha a search data name é igual ao standard, pode garantir que a search data price amount é 10 e 50 e que a
+
+129
+00:06:32.840 --> 00:06:37.940
+search data price occurrence é brl por exemplo. E aí então o nosso teste fica um pouco mais
+
+130
+00:06:37.940 --> 00:06:42.560
+específico, vamos executar, continua passando, perfeito. Vamos só quebrar ele aqui por via das
+
+131
+00:06:42.560 --> 00:06:45.500
+dúvidas para garantir que ele realmente está executando. Falhou.
+
+132
+00:06:46.720 --> 00:06:46.820
+Exatamente o que a gente esperava.
+
+133
+00:06:48.320 --> 00:06:48.980
+BRL diferente de BR.
+
+134
+00:06:50.600 --> 00:06:51.180
+Então, nosso primeiro teste está falhando.
+
+135
+00:06:53.020 --> 00:06:53.320
+E agora eu quero criar um plano duplicado.
+
+136
+00:06:53.980 --> 00:06:54.380
+O que eu vou fazer?
+
+137
+00:06:55.860 --> 00:06:57.000
+Muito simples. Eu vou fazer o seguinte.
+
+138
+00:06:59.660 --> 00:07:00.900
+Eu vou executar esse mesmo código aqui.
+
+139
+00:07:02.020 --> 00:07:07.500
+Isso aqui vai passar, é claro. Est criando o teste, perfeito, passou inclusive se eu executar todos os testes, olha só
+
+140
+00:07:07.500 --> 00:07:12.320
+vai ver que os três passaram, inclusive os dois aqui, então ele não teve problema em duplicata
+
+141
+00:07:12.320 --> 00:07:16.640
+por quê? porque chegou aqui, ele criou o banco de dados, chegou aqui, ele criou o banco de dados
+
+142
+00:07:16.640 --> 00:07:19.820
+do zero de novo, conforme a gente configurou a nossa fixture
+
+143
+00:07:19.820 --> 00:07:24.400
+mas, se eu vier aqui agora e fizer isso de novo, duas vezes
+
+144
+00:07:24.400 --> 00:07:26.320
+vamos ver o que vai acontecer dentro desse teste?
+
+145
+00:07:28.200 --> 00:07:29.220
+Falhou, por quê?
+
+146
+00:07:29.980 --> 00:07:33.020
+400 é diferente de 201, por quê?
+
+147
+00:07:33.120 --> 00:07:38.180
+Porque se a gente olhar lá no nosso plano, na nossa rota, você vai ver que eu adicionei aqui, ó
+
+148
+00:07:38.180 --> 00:07:45.380
+Eu executo, e se ele receber o duplicateSplineError, ele retorna um 400 com uma string ainda dizendo qual foi o problema.
+
+149
+00:07:46.040 --> 00:07:50.800
+Então a gente pode aqui, na verdade, garantir que isso aqui é 400, tá bom? E a gente pode fazer
+
+150
+00:07:50.800 --> 00:07:57.660
+response.json e a searchData, acho que é detail se eu não me engano, a gente coloca a mensagem que
+
+151
+00:07:57.660 --> 00:08:02.280
+um plano com esse nome já existe e essa mensagem está vindo lá da nossa camada de aplicação, tá?
+
+152
+00:08:05.760 --> 00:08:11.040
+A planWithThisNameRedEx exist e a gente disse que a mensagem que vier a gente vai colocar no detail da resposta então eu acredito que agora
+
+153
+00:08:11.040 --> 00:08:17.880
+sim esse nosso teste vai passar perfeito passou como esperado e por fim a gente pode criar aqui
+
+154
+00:08:17.880 --> 00:08:21.960
+um com invalidez então fica muito fácil porque a gente só precisa pegar essa mesma requisição
+
+155
+00:08:21.960 --> 00:08:25.920
+jogar aqui e ao invés de nem eu eu vou, por exemplo, não passar nada.
+
+156
+00:08:26.520 --> 00:08:32.920
+E vamos dar uma search no status code, vamos fingir que é 201, como se fosse para dar certo.
+
+157
+00:08:33.180 --> 00:08:33.760
+Vamos executar.
+
+158
+00:08:34.540 --> 00:08:41.600
+Você vai ver que vai dar errado, vai dar um 422, que é o padrão, inclusive, do nosso, do SAPI, do Pydantic,
+
+159
+00:08:41.600 --> 00:08:43.480
+é retornar um 422, tá bom?
+
+160
+00:08:45.480 --> 00:08:46.060
+Se você pesquisar HTTP 422,
+
+161
+00:08:47.700 --> 00:08:48.080
+você vai ver que ele fala Unprocessable Entity.
+
+162
+00:08:50.040 --> 00:08:51.980
+É só o padrão que ele fala, dizendo que, olha, a gente entende essa requisição, mas não
+
+163
+00:08:51.980 --> 00:08:53.780
+conseguimos processar. Então,
+
+164
+00:08:54.380 --> 00:08:55.820
+não é que o seu request está necessariamente
+
+165
+00:08:55.820 --> 00:08:58.000
+mal formado, mas a gente não consegue processar ele
+
+166
+00:08:58.000 --> 00:09:06.460
+da maneira que foi fornecido, porque tem um nome faltando. Inclusive, a gente consegue fazer o seguinte, ó. Então, a gente vem aqui e coloca que aqui vai ser um 422,
+
+167
+00:09:06.660 --> 00:09:08.160
+na verdade. E se a gente quiser
+
+168
+00:09:08.160 --> 00:09:10.040
+ser muito específico, como a gente
+
+169
+00:09:10.040 --> 00:09:12.000
+não mudou a
+
+170
+00:09:12.000 --> 00:09:14.060
+resposta da FastAPI e tudo mais, a gente está
+
+171
+00:09:14.060 --> 00:09:16.180
+usando a resposta padrão, eu tive que copiar e colar
+
+172
+00:09:16.180 --> 00:09:17.760
+porque é uma syntax um pouquinho diferente, né?
+
+173
+00:09:18.320 --> 00:09:20.100
+Ele tem toda aquela estrutura de detalhe,
+
+174
+00:09:25.380 --> 00:09:30.060
+é uma lista com cada um dos erros que vieram, a gente está pegando a opção 0 e a mensagem e verificando que essa mensagem é string should have at least one character, tá bom?
+
+175
+00:09:30.340 --> 00:09:34.140
+Então eu descobri isso basicamente debugando mesmo, tá vendo o que vinha no response.json
+
+176
+00:09:34.140 --> 00:09:37.640
+e colocando aqui para garantir que está vindo essa mensagem, por quê?
+
+177
+00:09:37.720 --> 00:09:43.840
+Porque o nosso nome realmente precisava de pelo menos um valor, e ao executar você vai ver que o nosso teste passou, perfeito?
+
+178
+00:09:46.420 --> 00:09:50.500
+Então valor e ao executar você vai ver que o nosso teste passou, perfeito? Então, essa parte do ConfTest que eu disse que é um pouquinho mais complicada, mas ainda assim estamos falando de 20 linhas de
+
+179
+00:09:50.500 --> 00:09:54.940
+código mais ou menos e agora a gente consegue ter nossos testes end-to-end aqui criados
+
+180
+00:09:54.940 --> 00:09:59.540
+perfeitamente, tá bom? Então, com isso a gente fecha aqui a nossa primeira API, que é de Create
+
+181
+00:09:59.540 --> 00:10:05.180
+Plan e vocês vão ver que as outras vão ser mais simples ainda, porque a gente vai basicamente aplicar essa mesma estrutura,
+
+182
+00:10:11.040 --> 00:10:11.380
+criar a API, criar o test-end-to-end e o repositório, provavelmente, para cada uma dessas nossas APIs,
+
+183
+00:10:14.820 --> 00:10:15.160
+utilizando o SQL module e utilizando o FastAPI.
+
+184
+00:10:18.640 --> 00:10:19.000
+E com isso a gente termina aqui o módulo 4 e eu espero vocês no próximo módulo.
+

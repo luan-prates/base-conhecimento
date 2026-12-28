@@ -1,0 +1,1122 @@
+WEBVTT
+
+1
+00:00:00.720 --> 00:00:04.120
+Salve, Deus, beleza? Continua a nossa saga, que é a nossa API do catálogo.
+
+2
+00:00:04.580 --> 00:00:08.000
+Agora nós vamos fazer o teste de fato de reprocessamento de mensagens,
+
+3
+00:00:08.740 --> 00:00:14.040
+utilizando ali as duas abordagens, uma com o Kafka.js e a outra com a nova lib ali da Confluent.
+
+4
+00:00:14.280 --> 00:00:20.880
+Então, bora aqui para o código. Nós já tínhamos visto como que era a lógica,
+
+5
+00:00:20.940 --> 00:00:27.260
+e nós vamos voltar mais uma vez no código à medida que a gente vai fazendo os nossos testes, eu quero mostrar primeiramente
+
+6
+00:00:27.260 --> 00:00:32.120
+o command aqui do Kafka, vamos fazer
+
+7
+00:00:32.120 --> 00:00:35.420
+aqui o seguinte, eu quero comentar
+
+8
+00:00:35.420 --> 00:00:39.820
+esse aqui da conflite que nós vamos fazer depois, eu tinha
+
+9
+00:00:39.820 --> 00:00:43.200
+aquele Kafka config que estava separado, depois
+
+10
+00:00:43.200 --> 00:00:48.500
+ele usava aquela forma forma de colocar o transporte Kafka,
+
+11
+00:00:48.980 --> 00:00:55.880
+agora vai ser diferente, porque nós vamos usar o strategy para poder iniciar a instância do consumidor.
+
+12
+00:00:57.260 --> 00:01:11.800
+Então, eu vou passar o Kafka.js Retrieval Server, aí vem as configurações que já estavam antes aqui, e aí nós vamos ter as configurações do async retryconfig.
+
+13
+00:01:11.920 --> 00:01:26.080
+Essa configuração aqui, ela é obrigatória. Se eu chegar aqui e comentar, ele vai dar erro aqui de tipagem, tá? Então, nós vamos determinar qual é o número de retentativas.
+
+14
+00:01:27.460 --> 00:01:30.540
+Vou colocar o máximo aqui de 3.
+
+15
+00:01:31.600 --> 00:01:34.180
+E aí tem o retry delays que eu vou deixar logo embaixo.
+
+16
+00:01:35.080 --> 00:01:41.460
+Isso aqui é relativo ao tempo que ele vai esperar para poder fazer a execução da próxima tentativa.
+
+17
+00:01:42.200 --> 00:01:49.040
+Então, esse retry delays, ele espelha o que está em max retries.
+
+18
+00:01:49.040 --> 00:01:59.220
+Então se eu colocar aqui 10, então eu tenho que colocar aqui as 10 tempos relativos às 10 retentativas.
+
+19
+00:02:01.000 --> 00:02:09.060
+Essa opção aqui ela não é obrigatória, mas quando a gente acaba fazendo essa configuração, se cria algo desse tipo,
+
+20
+00:02:09.060 --> 00:02:13.480
+ou se não você cria uma progressão aritmética, enfim.
+
+21
+00:02:14.280 --> 00:02:20.600
+Esse Max Await Time, por enquanto eu vou deixar ele comentado aqui, que a gente vai ver algo sobre ele.
+
+22
+00:02:21.180 --> 00:02:23.660
+Essa aqui é uma outra abordagem que depois eu vou comentar.
+
+23
+00:02:25.680 --> 00:02:34.680
+sobre ele. Essa aqui é uma outra abordagem que depois eu vou comentar. E aqui qual é a forma que ele vai fazer a nomeação dos tópicos. Nós vamos basear sempre aqui com
+
+24
+00:02:34.680 --> 00:02:46.900
+essa configuração de AttemptBased em retry1, retry2 e assim por diante. Se eu mudar para delay-based,
+
+25
+00:02:47.580 --> 00:02:50.280
+então, ao invés dele usar as retentativas,
+
+26
+00:02:50.440 --> 00:02:51.920
+ele vai usar aqui os segundos.
+
+27
+00:02:52.680 --> 00:02:55.820
+Esse retry delays é definido sempre em segundos.
+
+28
+00:02:55.940 --> 00:02:58.840
+Então, o primeiro retry vai demorar um segundo,
+
+29
+00:02:59.000 --> 00:03:00.660
+o segundo, três segundos,
+
+30
+00:03:00.920 --> 00:03:02.300
+e o terceiro, nove segundos.
+
+31
+00:03:02.880 --> 00:03:06.240
+Então, se eu colocar aqui dessa forma delay-based
+
+32
+00:03:06.240 --> 00:03:14.640
+ele vai usar esse nome ali nos tópicos ao invés do índice do tópico. Então deixa
+
+33
+00:03:14.640 --> 00:03:29.380
+eu tirar essa parte aqui e vou deixar como attempt-based. Beleza. Outra coisa que eu já quero verificar é o erro filter.
+
+34
+00:03:29.680 --> 00:03:35.440
+Nós tínhamos colocado aqui o Kafka Contact para poder verificar se...
+
+35
+00:03:35.440 --> 00:03:39.720
+Porque esse erro filter está pegando tudo, não tem nenhum erro específico.
+
+36
+00:03:39.920 --> 00:03:44.760
+Então, se acontecer um erro de HTTP vai acabar caindo aqui, eu tenho que escapar.
+
+37
+00:03:44.760 --> 00:03:48.140
+Eu não posso fazer nada, aqui é somente para poder lidar com o Kafka.
+
+38
+00:03:48.780 --> 00:03:51.760
+E aqui eu estou verificando se ele tem a instância do context.
+
+39
+00:03:51.760 --> 00:03:57.700
+E esse context é para a parte que já se integra com o Kafka.js.
+
+40
+00:03:57.780 --> 00:04:03.640
+Eu tenho que considerar que vou usar a libel da confluence, é bom isso aqui ficar genérico, né?
+
+41
+00:04:03.440 --> 00:04:05.280
+vou usar a lib da confluent, é bom isso aqui ficar genérico.
+
+42
+00:04:08.360 --> 00:04:08.680
+Então, olhando aqui para o Kafka context,
+
+43
+00:04:11.240 --> 00:04:17.020
+ele estende de um base rpc context para o context que nós criamos da lib da confluent,
+
+44
+00:04:17.160 --> 00:04:18.160
+também ele estende.
+
+45
+00:04:18.280 --> 00:04:20.380
+Então, eu posso usar esse tipo aqui
+
+46
+00:04:20.380 --> 00:04:25.920
+para poder fazer a minha
+
+47
+00:04:25.920 --> 00:04:27.960
+validação. E aí a gente tem
+
+48
+00:04:27.960 --> 00:04:30.260
+que observar o seguinte, se daqui a pouco essa aplicação
+
+49
+00:04:30.260 --> 00:04:32.120
+tiver integração com outras coisas
+
+50
+00:04:32.120 --> 00:04:34.040
+que não são HTTP,
+
+51
+00:04:35.380 --> 00:04:35.980
+aí eu vou ter que
+
+52
+00:04:35.980 --> 00:04:36.860
+fazer uma validação
+
+53
+00:04:36.860 --> 00:04:39.900
+diferente, porque vamos supor que eu esteja
+
+54
+00:04:39.900 --> 00:04:41.900
+fazendo um consumo do Redis.
+
+55
+00:04:43.580 --> 00:04:47.460
+O contexto também vai ter algo pode ter algo desse tipo. Então isso aqui é só um consumo do Redis o contexto também pode ter algo desse tipo
+
+56
+00:04:47.460 --> 00:04:49.960
+então isso aqui é só um alerta
+
+57
+00:04:49.960 --> 00:04:53.680
+para que à medida que a aplicação vai mudando
+
+58
+00:04:53.680 --> 00:04:56.980
+isso aqui pode não satisfazer a nossa necessidade
+
+59
+00:04:56.980 --> 00:04:59.620
+mas beleza, então aqui está ok
+
+60
+00:04:59.620 --> 00:05:05.440
+eu vou aqui no consumidor de categoria.
+
+61
+00:05:10.440 --> 00:05:11.040
+Quando a gente faz esse validation pipe aqui transform,
+
+62
+00:05:14.020 --> 00:05:14.920
+deixa eu só verificar uma coisa em relação ao tipo.
+
+63
+00:05:16.080 --> 00:05:17.560
+Review Explorer.
+
+64
+00:05:19.560 --> 00:05:20.960
+Vou colocar aqui o troll.
+
+65
+00:05:28.460 --> 00:05:36.160
+Exception Factory. exception factory ele vai fazer aqui ele vai fazer um bad request
+
+66
+00:05:36.160 --> 00:05:40.560
+e eu já tinha acrescentado, eu só queria confirmar
+
+67
+00:05:40.560 --> 00:05:44.760
+eu coloquei, na verdade eu acredito que esse erro aqui ele não vai ser
+
+68
+00:05:44.760 --> 00:05:47.340
+disparado ali,
+
+69
+00:05:47.680 --> 00:05:50.740
+no momento que faz a validação, ele está lançando o Bad Request Exception,
+
+70
+00:05:50.860 --> 00:05:56.220
+mas a gente pode deixar esses erros aqui como erros que não são retentáveis,
+
+71
+00:05:56.340 --> 00:05:58.900
+ele já vai ter que mandar para a Dead Letter diretamente.
+
+72
+00:05:59.000 --> 00:06:12.340
+Show de bola! Então agora vamos fazer o seguinte, eu vou rodar o meu consumidor, eu acho até que eu tinha coisa, eu tinha algo a ser lido aqui ou não?
+
+73
+00:06:13.200 --> 00:06:31.140
+Eu estava brincando antes da aula, porque ele só deu erro para e 3 e o dlq, ele acabou enviando aqui.
+
+74
+00:06:34.000 --> 00:06:37.940
+Vamos fazer aqui o seguinte.
+
+75
+00:06:41.360 --> 00:06:49.980
+Se eu quiser retestar tudo do zero, para poder brincar e etc, vamos colocar aqui a exclusão
+
+76
+00:06:49.980 --> 00:06:57.880
+de todo mundo para ver como esse comportamento funciona.
+
+77
+00:06:57.880 --> 00:06:58.880
+Beleza.
+
+78
+00:06:58.880 --> 00:07:05.380
+Eu acho que não tem mais nada para consumir do tópico de Categories. Então, roda novamente.
+
+79
+00:07:08.760 --> 00:07:11.240
+Ele dá o erro em questão de eleição do líder.
+
+80
+00:07:11.480 --> 00:07:12.560
+Está tudo certinho.
+
+81
+00:07:13.400 --> 00:07:14.240
+Então, o que acontece?
+
+82
+00:07:14.760 --> 00:07:17.620
+Ele vai criar os três tópicos de retentativas.
+
+83
+00:07:18.740 --> 00:07:22.960
+O tópico da Dead Letter, onde vai ficar essas mensagens que a gente vai ter que ver depois,
+
+84
+00:07:24.100 --> 00:07:28.340
+não é criado no momento em que ele publicar a primeira vez vai ser criado.
+
+85
+00:07:29.240 --> 00:07:30.740
+Então, show de bola.
+
+86
+00:07:31.820 --> 00:07:38.000
+Vamos fazer aqui então a publicação de uma mensagem que é inválida.
+
+87
+00:07:42.880 --> 00:07:45.520
+Olha o que vai acontecer, ó.
+
+88
+00:07:51.220 --> 00:07:52.720
+Essa mensagem, ela já é enviada diretamente para a Dead Letter Kiwi.
+
+89
+00:07:57.440 --> 00:07:57.560
+Então, a gente já consegue ver essa mensagem aqui no novo tópico.
+
+90
+00:08:00.980 --> 00:08:01.720
+Ele foi criado no momento que ele foi fazer ali a publicação.
+
+91
+00:08:25.820 --> 00:08:25.920
+E está aqui a mensagem, né, então eu tenho a mensagem de erro que aconteceu e eu vou ter que fazer o rastreamento dela, enfim, é assim que acaba funcionando e tem o comportamento aqui exatamente do filter, né, que está desencadeando isso, porque quando é um erro não retentável,
+
+92
+00:08:27.860 --> 00:08:27.960
+ela lança exceção conforme o que eu falei para vocês.
+
+93
+00:08:32.860 --> 00:08:37.680
+Mas vamos fazer aqui agora o comportamento de um erro. Vou forçar aqui um erro XPTO.
+
+94
+00:08:42.680 --> 00:08:48.500
+E aí vai ser um erro genérico qualquer.
+
+95
+00:08:48.740 --> 00:08:53.080
+Aí aqui lembrar que ele vai fazer o join ali ainda do consumidor,
+
+96
+00:08:53.280 --> 00:08:56.040
+fazer o rebalanceamento do grupo de consumidores,
+
+97
+00:08:56.200 --> 00:09:01.960
+então ele demora até aparecer aquele nest successful, né?
+
+98
+00:09:03.640 --> 00:09:05.300
+Demora uns segundinhos ainda.
+
+99
+00:09:07.920 --> 00:09:09.180
+Ou a gente pode também criar
+
+100
+00:09:09.180 --> 00:09:11.900
+o grupo de consumidores com aquele nome aleatório.
+
+101
+00:09:11.980 --> 00:09:14.200
+Beleza. Então eu chego aqui agora.
+
+102
+00:09:16.200 --> 00:09:17.800
+O ponto, na verdade,
+
+103
+00:09:18.100 --> 00:09:19.660
+eu vou ter que fazer uma coisa aqui,
+
+104
+00:09:19.660 --> 00:09:21.540
+porque senão eu vou ter que publicar lá do MySQL.
+
+105
+00:09:21.740 --> 00:09:24.080
+Eu vou tirar essa validação aqui momentaneamente,
+
+106
+00:09:25.860 --> 00:09:30.320
+porque senão eu vou ter que chegar lá na outra aplicação, fazer um insert para ela poder pegar,
+
+107
+00:09:31.080 --> 00:09:36.300
+garantindo ali que o Kafka Connect está rodando, eu não preciso disso para poder testar esse reprocessamento.
+
+108
+00:09:37.180 --> 00:09:41.880
+Só quero de fato enviar qualquer mensagem ali, ela vai cair aqui, obviamente, agora não validada,
+
+109
+00:09:42.340 --> 00:09:48.260
+e já vai lançar o erro logo de cara, e aí a gente lança aquele retryable exception.
+
+110
+00:09:49.840 --> 00:09:51.560
+Pronto. Então, vamos lá.
+
+111
+00:09:52.580 --> 00:09:53.840
+Vou chegar aqui.
+
+112
+00:09:53.840 --> 00:10:02.060
+Na verdade, não no retry, tem que ser no tópico oficial.
+
+113
+00:10:03.420 --> 00:10:03.780
+Então,
+
+114
+00:10:07.080 --> 00:10:09.560
+produce valor 1, Oficial Então Produz Valor 1
+
+115
+00:10:09.560 --> 00:10:11.800
+Vamos lá
+
+116
+00:10:11.800 --> 00:10:16.220
+Tudo é muito rápido aqui
+
+117
+00:10:16.220 --> 00:10:18.560
+Exatamente para a gente poder testar de forma mais rápida
+
+118
+00:10:18.560 --> 00:10:20.260
+Na aula, eu coloquei 1 segundo
+
+119
+00:10:20.260 --> 00:10:21.120
+3 e 9
+
+120
+00:10:21.120 --> 00:10:23.380
+Então eu tenho uma progressão de 3
+
+121
+00:10:23.380 --> 00:10:27.440
+Mas olha só, sempre ele mostra ali o erro que aconteceu,
+
+122
+00:10:27.960 --> 00:10:31.260
+e ele tá mostrando as tentativas até que no final das contas,
+
+123
+00:10:32.760 --> 00:10:34.400
+ele tá mostrando aqui esse errinho,
+
+124
+00:10:34.400 --> 00:10:39.900
+e esse erro, ele acontece com o Kafka.js,
+
+125
+00:10:39.940 --> 00:10:41.860
+não vai acontecer lá com o da Confluent.
+
+126
+00:10:42.900 --> 00:10:45.800
+Quando o tempo para ele poder
+
+127
+00:10:45.800 --> 00:10:48.180
+reprocessar a mensagem
+
+128
+00:10:48.180 --> 00:10:49.500
+ele
+
+129
+00:10:49.500 --> 00:10:52.340
+está maior do que o tempo esperado,
+
+130
+00:10:52.540 --> 00:10:54.240
+então ele lança um erro
+
+131
+00:10:54.240 --> 00:10:56.260
+aqui de non-retriable error
+
+132
+00:10:56.260 --> 00:10:58.220
+e faz um stop no consumidor.
+
+133
+00:10:59.140 --> 00:11:00.100
+Por isso que eu
+
+134
+00:11:00.100 --> 00:11:01.780
+comentei essa linha aqui,
+
+135
+00:11:02.020 --> 00:11:04.380
+que ele faz um cálculo
+
+136
+00:11:04.380 --> 00:11:06.360
+internamente, então
+
+137
+00:11:06.360 --> 00:11:08.240
+é...
+
+138
+00:11:08.240 --> 00:11:10.340
+esse aqui tem um valor padrão que eu não lembro de cabeça,
+
+139
+00:11:10.520 --> 00:11:12.320
+mas a gente pode colocar, por exemplo, um tempo
+
+140
+00:11:12.320 --> 00:11:14.440
+aqui, isso aqui é em milissegundos, né, então tô colocando
+
+141
+00:11:14.440 --> 00:11:14.800
+aqui
+
+142
+00:11:14.800 --> 00:11:18.420
+um tempo bem
+
+143
+00:11:18.420 --> 00:11:20.120
+grande, é em milissegundos
+
+144
+00:11:20.120 --> 00:11:21.820
+ms, né,
+
+145
+00:11:22.640 --> 00:11:24.400
+milissegundos. Então aqui
+
+146
+00:11:24.400 --> 00:11:28.700
+dá... se eu colocar isso aqui dá 12 segundos
+
+147
+00:11:28.700 --> 00:11:30.280
+120 segundos
+
+148
+00:11:30.280 --> 00:11:32.660
+que é um tempo razoável
+
+149
+00:11:32.660 --> 00:11:34.800
+não teria problema nenhum, mas apenas
+
+150
+00:11:34.800 --> 00:11:36.560
+pra que a gente não tenha problemas
+
+151
+00:11:36.560 --> 00:11:37.740
+agora é quando
+
+152
+00:11:37.740 --> 00:11:40.760
+o consumidor iniciar novamente, ele pegou e enviou
+
+153
+00:11:40.760 --> 00:11:42.440
+uma mensagem lá pra
+
+154
+00:11:42.440 --> 00:11:44.380
+DLQ, que é esse XPTO
+
+155
+00:11:44.380 --> 00:11:46.900
+que é o erro que foi lançado.
+
+156
+00:11:47.040 --> 00:11:54.860
+Então a gente tem aqui mais agora a outra mensagem que acabou sendo publicada aqui.
+
+157
+00:11:55.400 --> 00:11:58.760
+Mas vamos dar uma olhada aqui nos tópicos de retentativa.
+
+158
+00:11:58.880 --> 00:12:01.420
+Olha só que interessante quando a gente olha para o header.
+
+159
+00:12:02.320 --> 00:12:07.960
+Quando eu olho para o header da mensagem, ele acrescenta aquele async retry
+
+160
+00:12:07.960 --> 00:12:15.740
+que está sendo usado lá pelos nossos servidores personalizados. Vamos pegar aqui Kafka.js.
+
+161
+00:12:18.460 --> 00:12:33.180
+Retryable. Está vendo? A gente está pegando ele aqui. Dentro dele nós temos qual é o tempo aqui daquela mensagem e no top qual é o tópico,
+
+162
+00:12:33.280 --> 00:12:36.160
+a abreviação de topic, qual é o tópico referente.
+
+163
+00:12:37.480 --> 00:12:45.280
+Então justamente o que acontece é que eu faço aqui a verificação se não é dead letter, ele vai pegar o que está no tópico
+
+164
+00:12:45.280 --> 00:12:47.180
+para poder encontrar
+
+165
+00:12:47.180 --> 00:12:49.820
+vou tirar esse console.log daqui
+
+166
+00:12:49.820 --> 00:12:51.620
+encontrar exatamente
+
+167
+00:12:51.620 --> 00:12:53.340
+o consumidor correspondente
+
+168
+00:12:53.340 --> 00:12:55.720
+porque eu estou
+
+169
+00:12:55.720 --> 00:12:57.660
+pegando do retry e
+
+170
+00:12:57.660 --> 00:12:59.660
+mandando para cá, mas eu não estou consumindo ele
+
+171
+00:12:59.660 --> 00:13:01.140
+diretamente, mas o consumidor
+
+172
+00:13:01.140 --> 00:13:03.860
+que está ativo aqui no node está olhando para ele
+
+173
+00:13:03.860 --> 00:13:07.100
+então isso vai acontecendo para os próximos também.
+
+174
+00:13:07.380 --> 00:13:14.680
+Então, estou aqui no retry 1, ele está apontando para cá.
+
+175
+00:13:15.440 --> 00:13:33.420
+Eu vou aqui para o 2, ele está apontando também para a retentativa 2 e o último, que é o attempt, esse att que é o attempt.
+
+176
+00:13:34.140 --> 00:13:37.600
+E aqui eu tenho o categories 3.
+
+177
+00:13:37.600 --> 00:13:45.840
+E no final das contas, quando faz aqui o consumo, ele já excedeu as retentativas, ele vai ser enviado para cá.
+
+178
+00:13:47.500 --> 00:13:53.320
+E, obviamente, eu tenho aqui as informações do que aconteceu.
+
+179
+00:13:53.760 --> 00:14:02.500
+Então, eu consigo verificar a qual tópico se refere, enfim, eu poderia mudar outras informações aqui também.
+
+180
+00:14:02.660 --> 00:14:06.500
+Então, é assim que acontece. Eu tenho que tomar o cuidado justamente
+
+181
+00:14:06.500 --> 00:14:08.800
+com esse Max Await Timer
+
+182
+00:14:08.800 --> 00:14:09.560
+porque se ele
+
+183
+00:14:09.560 --> 00:14:12.460
+demorar mais do que
+
+184
+00:14:13.460 --> 00:14:14.080
+está
+
+185
+00:14:14.080 --> 00:14:16.620
+mais que o cálculo dele padrão
+
+186
+00:14:16.620 --> 00:14:18.760
+então ele para ali, o consumidor
+
+187
+00:14:18.760 --> 00:14:20.900
+a gente tem aquele comportamento, ele não reinicia.
+
+188
+00:14:21.100 --> 00:14:22.000
+Aí eu poderia criar
+
+189
+00:14:22.000 --> 00:14:24.540
+mecanismos de fazer um half check
+
+190
+00:14:24.540 --> 00:14:26.140
+no processo e fazer
+
+191
+00:14:26.140 --> 00:14:28.140
+um restart nele, aí entraria
+
+192
+00:14:28.140 --> 00:14:30.260
+num outro ponto aqui que não tem a ver necessariamente
+
+193
+00:14:30.260 --> 00:14:32.200
+com o Kafka.js, mas
+
+194
+00:14:32.200 --> 00:14:34.440
+então é assim que acontece
+
+195
+00:14:34.440 --> 00:14:35.800
+o nosso
+
+196
+00:14:35.800 --> 00:14:40.000
+as nossas retentativas. Agora
+
+197
+00:14:40.000 --> 00:14:41.960
+vamos comentar essa parte aqui
+
+198
+00:14:41.960 --> 00:14:54.000
+e Agora vamos comentar essa parte aqui e vamos ativar da libda confluent.
+
+199
+00:14:54.000 --> 00:15:02.320
+É que vai ser um comportamento mais... na verdade esse aqui é o sem retentativa e é
+
+200
+00:15:02.320 --> 00:15:05.060
+esse aqui que é com retentativa, que já está configuradinho ali.
+
+201
+00:15:10.400 --> 00:15:11.060
+Show de bola.
+
+202
+00:15:11.240 --> 00:15:15.660
+Então, eu já deixei aqui as mesmas configurações, show de bola.
+
+203
+00:15:16.420 --> 00:15:20.560
+Vamos fazer aqui do zero, na verdade, aí agora os logs aqui vão ser diferentes, né?
+
+204
+00:15:21.860 --> 00:15:27.360
+A libda confluente produz outros logs outros logs. Vamos fazer aqui a tentativa
+
+205
+00:15:27.360 --> 00:15:33.440
+totalmente do zero. Então, matar o tópico de dead letter e o dos retries.
+
+206
+00:15:33.440 --> 00:15:42.080
+O ID do grupo de consumidor que está sendo usado é nestjs-group ali na configuração.
+
+207
+00:15:42.080 --> 00:15:45.300
+É até bom que a gente não confunde com outro, mas eu vou limpar,
+
+208
+00:15:45.440 --> 00:15:53.060
+tem que limpar ele aqui também, né, pra deixar tudo zeradinho. Então, tirar esse teste daqui.
+
+209
+00:15:57.060 --> 00:16:04.140
+De ter uma opção de excluir tópicos em batch, né, acho que seria muito perigoso uma opção como essa.
+
+210
+00:16:02.260 --> 00:16:04.160
+em batch, né, acho que seria muito perigoso uma opção como essa
+
+211
+00:16:04.160 --> 00:16:06.240
+você poderia ter, tipo, sei lá
+
+212
+00:16:06.240 --> 00:16:07.360
+algumas mensagens
+
+213
+00:16:07.360 --> 00:16:10.380
+antes de você fazer a confirmação
+
+214
+00:16:10.380 --> 00:16:11.100
+beleza, então
+
+215
+00:16:11.100 --> 00:16:13.420
+vamos rodar aqui
+
+216
+00:16:13.420 --> 00:16:15.560
+vou rodar novamente
+
+217
+00:16:15.560 --> 00:16:17.560
+até deixei
+
+218
+00:16:17.560 --> 00:16:20.240
+aqui um console.log
+
+219
+00:16:20.240 --> 00:16:22.240
+pra ele poder mostrar os tópicos que ele tá criando
+
+220
+00:16:22.240 --> 00:16:24.260
+então é a mesma história, o tópico de
+
+221
+00:16:24.260 --> 00:16:28.000
+categories ele já tinha antes e agora ele vai
+
+222
+00:16:28.000 --> 00:16:30.620
+criar os três tópicos aqui de retentativas, então
+
+223
+00:16:30.620 --> 00:16:34.740
+vamos começar pelo
+
+224
+00:16:34.740 --> 00:16:40.080
+cadê o nosso consumer
+
+225
+00:16:40.080 --> 00:16:44.300
+de categories, vou comentar
+
+226
+00:16:44.300 --> 00:16:45.860
+na verdade pode ser que eu possa deixar.
+
+227
+00:16:46.700 --> 00:16:47.880
+Se eu fizer um new pipe,
+
+228
+00:16:48.080 --> 00:16:49.460
+new validation pipe,
+
+229
+00:16:51.940 --> 00:16:52.520
+eu já consigo
+
+230
+00:16:52.520 --> 00:16:54.860
+testar aquela questão de validação, né?
+
+231
+00:16:56.980 --> 00:16:58.560
+Beleza. Então, agora,
+
+232
+00:16:58.620 --> 00:16:59.560
+se eu chegar aqui
+
+233
+00:16:59.560 --> 00:17:02.660
+em categories e colocar
+
+234
+00:17:02.660 --> 00:17:03.560
+uma mensagem
+
+235
+00:17:03.560 --> 00:17:08.100
+que é inválida, ela tem que ser enviada já para a dead letter.
+
+236
+00:17:08.560 --> 00:17:09.260
+Esse é o ponto, né?
+
+237
+00:17:10.400 --> 00:17:16.280
+Ele até criou aqui e nós temos a nossa mensagem, tá vendo?
+
+238
+00:17:18.720 --> 00:17:21.980
+E ele mostra aqui que ele enviou a mensagem para a dead letter, né?
+
+239
+00:17:22.000 --> 00:17:23.280
+Um bad request exception.
+
+240
+00:17:24.240 --> 00:17:26.360
+Agora, voltando aqui
+
+241
+00:17:26.360 --> 00:17:36.800
+para o consumidor, vou pegar aqui, vou salvar de novo, vai ter o XPTO ali, beleza, então
+
+242
+00:17:36.800 --> 00:17:50.160
+se eu publicar uma mensagem agora que vai ser consumida mas vou lançar um erro que é retentável
+
+243
+00:17:50.160 --> 00:17:54.700
+que vai acontecer, ele vai fazer a retentativa 2, 3
+
+244
+00:17:54.700 --> 00:17:57.080
+tá ali a mensagem
+
+245
+00:17:57.080 --> 00:17:58.820
+e depois
+
+246
+00:17:58.820 --> 00:18:03.280
+dos 9 segundos ele vai fazer, claro que demora um pouquinho mais porque ele tem que pegar a mensagem
+
+247
+00:18:03.280 --> 00:18:06.240
+mas ele faz o envio ali para
+
+248
+00:18:06.240 --> 00:18:12.000
+that letter. Então nós temos aqui
+
+249
+00:18:12.000 --> 00:18:15.440
+a nossa mensagem. A mensagem que ela
+
+250
+00:18:15.440 --> 00:18:19.940
+não foi consumida ali pelo validation pipe,
+
+251
+00:18:20.020 --> 00:18:24.400
+ela não tem headers, mas dá para a gente poder fazer, dá para poder acrescentar.
+
+252
+00:18:24.940 --> 00:18:31.500
+No caso da mensagem que foi consumida corretamente, ela tem esse header aqui, tá?
+
+253
+00:18:32.300 --> 00:18:36.320
+Mas a questão é essa, é assim que a gente faz esses reprocessamentos.
+
+254
+00:18:37.380 --> 00:18:41.560
+Na verdade, eu vou deixar para a próxima aula para a gente poder tirar algumas conclusões
+
+255
+00:18:41.560 --> 00:18:46.020
+sobre essa forma que a gente está trabalhando aqui,
+
+256
+00:18:46.620 --> 00:18:50.800
+que é uma forma que é usada por grandes aplicações, essa forma não bloqueante,
+
+257
+00:18:51.200 --> 00:18:54.240
+para a gente poder ter essa conclusão dessa parte de reprocessamento.
+
+258
+00:18:54.440 --> 00:19:02.040
+Mas também o cuidado aqui na hora de você fazer a sua configuração do Max Await Time
+
+259
+00:19:02.040 --> 00:19:06.140
+e determinar corretamente o número de
+
+260
+00:19:06.140 --> 00:19:08.140
+retentativas que
+
+261
+00:19:08.140 --> 00:19:09.840
+você precisa
+
+262
+00:19:09.840 --> 00:19:12.300
+isso vai de acordo com o seu contexto
+
+263
+00:19:12.300 --> 00:19:13.700
+não existe um número correto
+
+264
+00:19:13.700 --> 00:19:16.240
+não é um número mágico esse número 3
+
+265
+00:19:16.240 --> 00:19:18.240
+dependendo, eu posso ter
+
+266
+00:19:18.240 --> 00:19:20.120
+aqui números na casa de
+
+267
+00:19:20.120 --> 00:19:21.980
+dezenas de retentativas porque
+
+268
+00:19:21.980 --> 00:19:23.500
+isso faz sentido ali que
+
+269
+00:19:23.500 --> 00:19:26.580
+de fato nesse fluxo,
+
+270
+00:19:26.860 --> 00:19:29.000
+ela vai acabar sendo reprocessada.
+
+271
+00:19:29.060 --> 00:19:33.100
+Mas o ponto é que, para poder fazer uma configuração não bloqueante no Kafka,
+
+272
+00:19:34.100 --> 00:19:36.380
+a gente tem que fazer com multitópicos.
+
+273
+00:19:36.380 --> 00:19:40.820
+E olhando para essa lib que faz essa implementação, isso não é difícil de fazer,
+
+274
+00:19:41.420 --> 00:19:44.820
+até se você quiser se especializar nisso, seria um bom exercício.
+
+275
+00:19:46.080 --> 00:19:48.260
+Você não olha para a lib, faz a sua implementação
+
+276
+00:19:48.260 --> 00:19:49.860
+do zero e depois
+
+277
+00:19:49.860 --> 00:19:52.080
+faz a comparação ali, é bem
+
+278
+00:19:52.080 --> 00:19:54.100
+interessante essa parte. Show de bola, pessoal,
+
+279
+00:19:54.200 --> 00:19:55.760
+então vamos seguir a nossa saga, é isso aí,
+
+280
+00:19:56.140 --> 00:19:56.620
+e até a próxima.
+

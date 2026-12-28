@@ -1,0 +1,1078 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:12.000
+Olá pessoal, seja muito bem-vindo a mais uma aula e agora o nosso desafio é executar a migração do banco de dados no momento em que a nossa aplicação subir, caso o banco de dados não tenha sido criado ou esteja desatualizado, certo?
+
+2
+00:00:12.000 --> 00:00:24.000
+Nós vamos abrir aqui o Visual Studio agora e o arquivo que nós iremos alterar será o arquivo Configurations e nós vamos alterar aqui Connections Configuration.
+
+3
+00:00:24.000 --> 00:00:37.000
+Nós faremos o seguinte pessoal, nós precisamos de criar um novo método, eu chamaria esse método de Migrate Database, então eu vou até copiar ele aqui, toda a definição do método já para nós só analisarmos o que nós estamos fazendo.
+
+4
+00:00:37.000 --> 00:00:47.000
+É o seguinte, a primeira coisa é que nós obtemos a variável de ambiente AspNetCoreEnvironment e por que nós precisamos dessa variável de ambiente?
+
+5
+00:00:47.000 --> 00:00:56.000
+Caso essa variável de ambiente ela seja end-to-end test, nós precisamos de retornar aqui sem executar nada, por que?
+
+6
+00:00:56.000 --> 00:01:11.000
+Porque nos nossos testes end-to-end, a cada teste que nós executamos, nós destruímos o banco de dados, nós excluímos todas as tabelas e depois nós criamos as tabelas novamente para garantir a integridade dos nossos testes de cada um dos cenários.
+
+7
+00:01:11.000 --> 00:01:17.000
+Então, em caso de execução dos testes end-to-end, não se aplica essa migração de banco de dados.
+
+8
+00:01:17.000 --> 00:01:24.000
+Caso contrário, nós criamos aqui um escopo para os nossos services, uma vez que nós precisamos de acessar o nosso context.
+
+9
+00:01:24.000 --> 00:01:29.000
+E os contexts, pessoal, do Entity Framework, eles são sempre scoped.
+
+10
+00:01:29.000 --> 00:01:34.000
+Então, para nós obtermos um serviço scoped, nós precisamos criar um escopo primeiro.
+
+11
+00:01:34.000 --> 00:01:41.000
+Uma vez que nós tenhamos esse contexto, basta nós acessarmos a propriedade Database e chamarmos o Migrate e é isso.
+
+12
+00:01:41.000 --> 00:01:46.000
+Dessa forma, nós garantimos que o nosso banco de dados estará atualizado.
+
+13
+00:01:46.000 --> 00:01:49.000
+E agora nós precisamos ajustar uma coisa muito importante.
+
+14
+00:01:49.000 --> 00:01:56.000
+Nós precisamos que quando os nossos testes sejam executados, essa variável de ambiente aqui seja setada para end-to-end testes.
+
+15
+00:01:56.000 --> 00:02:05.000
+Então, nós iremos lá no nosso projeto de end-to-end testes, nós iremos até Base e até Custom Web Application Factory.
+
+16
+00:02:05.000 --> 00:02:15.000
+E aqui nas primeiras linhas do nosso configure Web Host, nós vamos setar essa variável de end-to-end testes.
+
+17
+00:02:15.000 --> 00:02:19.000
+Inclusive, nós podemos utilizá-la para o Builder Use Environment.
+
+18
+00:02:19.000 --> 00:02:22.000
+Esse Use Environment aqui, pessoal, ele serve para o seguinte.
+
+19
+00:02:22.000 --> 00:02:26.000
+Nós estamos setando o ambiente para end-to-end testes.
+
+20
+00:02:26.000 --> 00:02:32.000
+E dessa forma, nós garantimos que o arquivo AppSettings que será carregado será o arquivo AppSettings.end-to-end-teste.
+
+21
+00:02:32.000 --> 00:02:36.000
+Mas ele não seta a variável de ambiente AspNetCoreEnvironment.
+
+22
+00:02:36.000 --> 00:02:40.000
+Por isso, nós precisamos fazer na mão.
+
+23
+00:02:40.000 --> 00:02:45.000
+É por isso que aqui eu estou fazendo esse Environment.SetEnvironment.
+
+24
+00:02:45.000 --> 00:02:49.000
+AspNetCoreEnvironment, vírgula, Environment.
+
+25
+00:02:49.000 --> 00:02:53.000
+Dessa forma que nós garantimos que essa variável de ambiente está correta.
+
+26
+00:02:53.000 --> 00:02:57.000
+Vamos salvar. Vamos salvar aqui o arquivo MigrateDatabase.
+
+27
+00:02:57.000 --> 00:03:07.000
+E agora nós vamos até o nosso programa e nós precisamos de chamar app.MigrateDatabase.
+
+28
+00:03:07.000 --> 00:03:12.000
+Dessa forma, nós garantimos que sempre que a nossa aplicação subir, o banco de dados estará atualizado.
+
+29
+00:03:12.000 --> 00:03:17.000
+Às vezes em produção vocês não vão querer isso, porque às vezes o banco de dados é gerenciado por algum outro time,
+
+30
+00:03:17.000 --> 00:03:21.000
+por um tipo de DevOps, ou tem algum outro processo de migração.
+
+31
+00:03:21.000 --> 00:03:27.000
+Mas geralmente nós podemos executar esse MigrateDatabase com segurança,
+
+32
+00:03:27.000 --> 00:03:32.000
+caso toda a migração das tabelas, todas as alterações de banco de dados,
+
+33
+00:03:32.000 --> 00:03:37.000
+sejam de responsabilidade da nossa camada de dados da aplicação.
+
+34
+00:03:37.000 --> 00:03:44.000
+Agora que nós já temos isso configurado, nós podemos comitar essas alterações.
+
+35
+00:03:44.000 --> 00:03:48.000
+Então o que eu farei aqui será fazer todo o comite de alterações,
+
+36
+00:03:48.000 --> 00:03:53.000
+inclusive o comite das alterações que nós fizemos na aula anterior.
+
+37
+00:03:53.000 --> 00:03:59.000
+Tem tudo aqui, tem o arquivo Definitions, o arquivo ReptMQ.conf, o arquivo Init,
+
+38
+00:03:59.000 --> 00:04:06.000
+o programa aqui e o Connections Configuration com a definição do método MigrateDatabase.
+
+39
+00:04:07.000 --> 00:04:11.000
+Beleza. E nós vamos...
+
+40
+00:04:11.000 --> 00:04:23.000
+A aula 9, 9 e 10, nós vamos aqui colocar Executing Migrations.
+
+41
+00:04:23.000 --> 00:04:25.000
+Nós vamos dar um comite.
+
+42
+00:04:25.000 --> 00:04:29.000
+Eu estou aqui na branch CI, que é a branch que está configurada para esse módulo.
+
+43
+00:04:29.000 --> 00:04:34.000
+Vou dar um push. E como vocês já sabem, agora se iniciará o nosso processo
+
+44
+00:04:35.000 --> 00:04:38.000
+de testes lá no GitHub Actions.
+
+45
+00:04:38.000 --> 00:04:43.000
+O GitHub Actions fará o teste da nossa aplicação e depois fará o build da imagem
+
+46
+00:04:43.000 --> 00:04:45.000
+e a publicação no Docker Hub.
+
+47
+00:04:45.000 --> 00:04:50.000
+Só então nós voltaremos aqui para nós verificarmos se todas essas configurações
+
+48
+00:04:50.000 --> 00:04:56.000
+funcionarão e se a nossa aplicação vai rodar corretamente no nosso ambiente local.
+
+49
+00:04:56.000 --> 00:05:00.000
+Eu vou pausar a gravação dessa aula e quando finalizar a criação da imagem
+
+50
+00:05:00.000 --> 00:05:02.000
+eu volto com vocês.
+
+51
+00:05:02.000 --> 00:05:06.000
+Bom pessoal, como vocês podem verificar aqui, a pipeline foi executada com sucesso.
+
+52
+00:05:06.000 --> 00:05:09.000
+Vocês podem verificar que é exatamente o comite que nós acabamos de fazer.
+
+53
+00:05:09.000 --> 00:05:12.000
+Os testes rodaram com sucesso e o build e a publicação da imagem
+
+54
+00:05:12.000 --> 00:05:14.000
+também foi realizado com sucesso.
+
+55
+00:05:14.000 --> 00:05:17.000
+Nós vamos voltar até o Docker Compose.
+
+56
+00:05:17.000 --> 00:05:19.000
+Estou aqui com o Visual Studio Code aberto.
+
+57
+00:05:19.000 --> 00:05:24.000
+Gostaria simplesmente de adicionar aqui o Restart Unless Stopped,
+
+58
+00:05:24.000 --> 00:05:27.000
+porque com certeza, na primeira vez que nós entrarmos para subir a aplicação,
+
+59
+00:05:27.000 --> 00:05:34.000
+vai dar erro, porque talvez, provavelmente o Kikloke ainda não vai ter importado o Realm,
+
+60
+00:05:34.000 --> 00:05:37.000
+então os containers ainda estarão subindo.
+
+61
+00:05:37.000 --> 00:05:42.000
+Para garantir que nós não tenhamos problema, nós vamos colocar aqui o Restart Unless Stopped.
+
+62
+00:05:42.000 --> 00:05:45.000
+E nós precisamos dele também aqui no Kikloke, né?
+
+63
+00:05:45.000 --> 00:05:49.000
+Já que nós temos essa dependência com o banco de dados,
+
+64
+00:05:49.000 --> 00:05:53.000
+apesar de nós colocarmos o Dependzone aqui, nós sabemos que o processo da criação do schema
+
+65
+00:05:54.000 --> 00:06:00.000
+vai um pouco além da mudança de status do container para o starter.
+
+66
+00:06:00.000 --> 00:06:06.000
+Então, demora um pouquinho aí e nós precisamos de reiniciar o Kikloke novamente
+
+67
+00:06:06.000 --> 00:06:10.000
+quando ele é interrompido, porque o banco de dados ainda não foi criado.
+
+68
+00:06:10.000 --> 00:06:15.000
+Perfeito, eu acho que agora nós não precisamos alterar nada por enquanto.
+
+69
+00:06:15.000 --> 00:06:18.000
+Eu vou salvar esse Docker Compose, pessoal.
+
+70
+00:06:18.000 --> 00:06:24.000
+Agora eu vou voltar aqui no Docker Desktop e eu farei o seguinte,
+
+71
+00:06:24.000 --> 00:06:29.000
+eu vou excluir todos os containers aqui que eu já havia criado, certo?
+
+72
+00:06:29.000 --> 00:06:35.000
+Eu vou só fazer o seguinte, eu vou aqui no container de banco de dados e vou até Inspect,
+
+73
+00:06:35.000 --> 00:06:40.000
+e aqui vocês podem ver o volume que foi criado para esse container.
+
+74
+00:06:40.000 --> 00:06:44.000
+Foi um volume que nós não definimos de forma explícita, porém aqui o Docker,
+
+75
+00:06:44.000 --> 00:06:47.000
+ele escolheu um volume aleatório para nós, para salvar os dados.
+
+76
+00:06:47.000 --> 00:06:51.000
+Se nós copiarmos aqui esse código e nós formos até a aba Volumes,
+
+77
+00:06:51.000 --> 00:06:55.000
+nós vamos verificar que nós temos esse volume aqui,
+
+78
+00:06:55.000 --> 00:07:00.000
+esse volume que inclusive está em uso, nós vamos verificar se excluindo o container,
+
+79
+00:07:00.000 --> 00:07:03.000
+nós vamos excluir o volume também, só para garantir que de fato
+
+80
+00:07:03.000 --> 00:07:07.000
+nós não teremos nenhuma informação aqui salva na nossa máquina.
+
+81
+00:07:07.000 --> 00:07:12.000
+Beleza, eu volto aqui para a definição do Docker Compose e vou dar um Delete,
+
+82
+00:07:13.000 --> 00:07:15.000
+Delete Forever, beleza?
+
+83
+00:07:15.000 --> 00:07:20.000
+Vou voltar aqui em Volumes, vou tirar o filtro, vou colar novamente,
+
+84
+00:07:20.000 --> 00:07:27.000
+nós temos aqui o volume, põe ele não está em uso mais e eu vou excluir.
+
+85
+00:07:27.000 --> 00:07:33.000
+Beleza, uma vez excluído, nós precisamos também excluir a imagem da nossa aplicação.
+
+86
+00:07:33.000 --> 00:07:37.000
+Então, eu vou vir aqui, FC3 Admin Catálogo de Vídeo C Sharp,
+
+87
+00:07:37.000 --> 00:07:39.000
+e na verdade eu não preciso excluir, né?
+
+88
+00:07:39.000 --> 00:07:43.000
+Eu poderia dar simplesmente um Pull aqui para ele pegar a versão mais recente,
+
+89
+00:07:43.000 --> 00:07:47.000
+lembrando que a Tag é sempre Latest, então quando nós subimos,
+
+90
+00:07:47.000 --> 00:07:51.000
+o Docker Compose não identifica, na verdade o Docker não identifica
+
+91
+00:07:51.000 --> 00:07:56.000
+que há uma nova imagem lá no repositório, por isso que nós precisamos atualizar ela aqui,
+
+92
+00:07:56.000 --> 00:08:01.000
+ou senão nós teríamos que mudar a Tag para ele fazer o download dessa nova imagem.
+
+93
+00:08:01.000 --> 00:08:05.000
+Porém, perfeito, nós já estamos aqui com a imagem criada 3 minutos atrás,
+
+94
+00:08:05.000 --> 00:08:09.000
+vocês podem ver aqui no Created, 3 minutos atrás, está perfeito, é a imagem nova,
+
+95
+00:08:09.000 --> 00:08:15.000
+e agora nós vamos até o Visual Studio Code, e eu vou abrir aqui o terminal,
+
+96
+00:08:15.000 --> 00:08:23.000
+e nós vamos executar docker barra compose, ou traço, compose, up, menos D.
+
+97
+00:08:23.000 --> 00:08:29.000
+Beleza, os containers estão sendo iniciados, nós vamos voltar aqui em Containers,
+
+98
+00:08:29.000 --> 00:08:33.000
+nós vamos acessar o QCloak, que é um dos que demora um pouquinho mais,
+
+99
+00:08:33.000 --> 00:08:39.000
+nós vamos verificar se nós teremos algum erro aqui na inicialização desse container,
+
+100
+00:08:39.000 --> 00:08:46.000
+então vamos esperar aqui um pouquinho, talvez dessa vez nós não tenhamos nenhum problema,
+
+101
+00:08:46.000 --> 00:08:53.000
+pode acontecer de o banco de dados ser criado antes de o QCloak tentar fazer a importação do Realm,
+
+102
+00:08:53.000 --> 00:08:57.000
+vamos verificar se esse é o caso.
+
+103
+00:08:58.000 --> 00:09:02.000
+Vamos voltar aqui, na verdade, em banco de dados, vamos voltar no catálogo DB,
+
+104
+00:09:02.000 --> 00:09:05.000
+e vamos verificar se a importação aconteceu.
+
+105
+00:09:05.000 --> 00:09:12.000
+Nós temos aqui, olha, o entry point, nós temos aqui running docker entry point init DB,
+
+106
+00:09:12.000 --> 00:09:18.000
+o arquivo init.sql que nós criamos, então eu acho que o esquema já está criado,
+
+107
+00:09:18.000 --> 00:09:23.000
+então provavelmente nós não teremos problema aqui no QCloak, e eu acho que deu certo pessoal,
+
+108
+00:09:23.000 --> 00:09:28.000
+olha aqui, nós temos imported Realm FC3 roadflix, então perfeito,
+
+109
+00:09:28.000 --> 00:09:34.000
+aqui o QCloak já está rodando com sucesso, e agora eu gostaria de acessar o nosso Reptium aqui,
+
+110
+00:09:34.000 --> 00:09:41.000
+vamos verificar se nós temos log aqui, nós temos sim, nós temos importing concurrently one exchange,
+
+111
+00:09:41.000 --> 00:09:48.000
+ou seja, importando uma exchange, nós estamos importando duas filas e importando dois boundaries,
+
+112
+00:09:48.000 --> 00:09:52.000
+e nós temos aqui também a atribuição de permissões para o usuário dmv,
+
+113
+00:09:52.000 --> 00:09:55.000
+conforme nós definimos lá no arquivo de definições.
+
+114
+00:09:55.000 --> 00:10:01.000
+Então, perfeito pessoal, nós temos todos os nossos containers sendo configurados com sucesso,
+
+115
+00:10:01.000 --> 00:10:05.000
+vemos aqui também que o container da nossa aplicação está de pé,
+
+116
+00:10:05.000 --> 00:10:12.000
+e se vocês observarem também que interessante, nós temos os scripts de criação do banco de dados,
+
+117
+00:10:12.000 --> 00:10:19.000
+então nós temos aqui o create table, toda a criação das tabelas sendo feito corretamente,
+
+118
+00:10:19.000 --> 00:10:23.000
+nós temos aqui alguma exceção,
+
+119
+00:10:25.000 --> 00:10:34.000
+bom, eu espero que a aplicação tenha reiniciado, se houve algum erro aqui de fato que interrompeu a criação do container,
+
+120
+00:10:34.000 --> 00:10:38.000
+eu imagino que o container tenha reiniciado e nós não tenhamos tido nenhum problema.
+
+121
+00:10:38.000 --> 00:10:42.000
+Bom, para garantir, claro, nós vamos abrir o MySQL Workbench,
+
+122
+00:10:44.000 --> 00:10:47.000
+vamos verificar se está tudo ok aqui no Workbench,
+
+123
+00:10:47.000 --> 00:10:50.000
+eu já tenho configurado aqui uma conexão com o banco de dados,
+
+124
+00:10:52.000 --> 00:10:56.000
+e nós temos aqui pessoal, o banco de dados Catalog e o banco de dados Keycloak,
+
+125
+00:10:56.000 --> 00:11:01.000
+vocês podem ver que o banco de dados Keycloak já tem todas as suas tabelas aqui definidas corretamente,
+
+126
+00:11:01.000 --> 00:11:04.000
+Catalog também possui todas as tabelas,
+
+127
+00:11:04.000 --> 00:11:09.000
+e nós temos aqui inclusive no banco de dados Catalog o fMigrationsHistory,
+
+128
+00:11:09.000 --> 00:11:12.000
+que são as migrações do Entity Framework,
+
+129
+00:11:12.000 --> 00:11:17.000
+e nós temos aqui todas as migrações que estão salvas lá no nosso projeto,
+
+130
+00:11:17.000 --> 00:11:22.000
+lembrando que cabe a nós simplesmente criar as migrações,
+
+131
+00:11:22.000 --> 00:11:25.000
+nós precisamos de dar um addMigrations no projeto,
+
+132
+00:11:25.000 --> 00:11:32.000
+é preciso que aqui no projeto, vamos voltar aqui na Solutions Explorer só para vocês entenderem o que eu quero dizer,
+
+133
+00:11:32.000 --> 00:11:41.000
+é preciso que aqui no nosso projeto infra.data.ef, que já tenha as migrações aqui dentro,
+
+134
+00:11:41.000 --> 00:11:46.000
+se as migrações não estiverem aqui dentro, não vai funcionar, não vai ocorrer migração,
+
+135
+00:11:46.000 --> 00:11:52.000
+caso nós alteramos alguma coisa, nós precisarmos de alterar alguma coisa no esquema do banco de dados,
+
+136
+00:11:52.000 --> 00:11:57.000
+nós vamos alterar aqui os nossos mapeamentos, as nossas configurações,
+
+137
+00:11:57.000 --> 00:12:03.000
+vamos executar a migration, nós vamos aqui criar o arquivo dentro do diretório migrations,
+
+138
+00:12:03.000 --> 00:12:07.000
+porém nós não precisamos de dar um update no banco de dados,
+
+139
+00:12:07.000 --> 00:12:10.000
+quando a aplicação subir, ela que fará isso, beleza?
+
+140
+00:12:10.000 --> 00:12:14.000
+Então cabe a nós simplesmente gerar esses arquivos de migração aqui no projeto,
+
+141
+00:12:14.000 --> 00:12:18.000
+que no caso eles já são versionados, eles já estão subindo mesmo para o repositório,
+
+142
+00:12:18.000 --> 00:12:20.000
+então isso não será um problema.
+
+143
+00:12:20.000 --> 00:12:24.000
+E agora por fim, vamos verificar se a nossa aplicação está funcionando,
+
+144
+00:12:24.000 --> 00:12:27.000
+nós vamos aqui abrir o navegador,
+
+145
+00:12:29.000 --> 00:12:34.000
+nós vamos navegar até localhoche, nós definimos a porta 5000 e nós vamos até o Swagger,
+
+146
+00:12:34.000 --> 00:12:41.000
+e perfeito, nós temos aqui o Swagger da nossa aplicação sendo executado com sucesso,
+
+147
+00:12:41.000 --> 00:12:45.000
+nós precisamos de um token, então nós vamos abrir o postman aqui
+
+148
+00:12:45.000 --> 00:12:50.000
+e fazer todo aquele esqueminha de novo que nós sempre fazemos para obter um novo token,
+
+149
+00:12:51.000 --> 00:12:56.000
+nós vamos copiar o comando curl, eu vou até o Visual Studio Code,
+
+150
+00:12:56.000 --> 00:13:09.000
+só para colar o comando aqui e fazer a alteração da URL, para keycloak 8080.
+
+151
+00:13:10.000 --> 00:13:15.000
+Perfeito, nós vamos fazer um login para o usuário admin,
+
+152
+00:13:16.000 --> 00:13:21.000
+e agora nós vamos navegar até o nosso docker desktop,
+
+153
+00:13:21.000 --> 00:13:28.000
+nós vamos acessar o catalog bb, nós vamos até o terminal e nós vamos executar este comando,
+
+154
+00:13:28.000 --> 00:13:31.000
+perfeito, nós já temos aqui um access token,
+
+155
+00:13:32.000 --> 00:13:37.000
+vamos copiar esse access token, vamos até o Swagger da aplicação,
+
+156
+00:13:37.000 --> 00:13:44.000
+vamos dar um autorize aqui, nós vamos listar os membros de elenco,
+
+157
+00:13:44.000 --> 00:13:48.000
+fazer uma listagem, aqui nós temos o status 200 ok,
+
+158
+00:13:48.000 --> 00:13:52.000
+o que significa já que a nossa parte de autorização está funcionando perfeitamente,
+
+159
+00:13:52.000 --> 00:13:56.000
+vamos simplesmente criar aqui um membro de elenco que eu chamarei de teste,
+
+160
+00:13:56.000 --> 00:14:02.000
+tipo um mesmo, vou dar um execute, perfeito, nós temos um 201 created,
+
+161
+00:14:02.000 --> 00:14:05.000
+ou seja, a operação foi executada com sucesso,
+
+162
+00:14:05.000 --> 00:14:10.000
+vamos voltar na listagem e aqui está, a nossa aplicação está funcionando perfeitamente,
+
+163
+00:14:10.000 --> 00:14:16.000
+o que provavelmente não está funcionando pessoal, é o seguinte, é o upload de vídeos né,
+
+164
+00:14:16.000 --> 00:14:23.000
+então vamos criar aqui um vídeo e vamos colocar interstellar, um vídeo qualquer,
+
+165
+00:14:24.000 --> 00:14:29.000
+vamos colocar aqui descrição qualquer, ano de lançamento sei lá, pode ser qualquer um,
+
+166
+00:14:29.000 --> 00:14:34.000
+não estou querendo colocar informações exatas aqui, rating qualquer um também,
+
+167
+00:14:34.000 --> 00:14:39.000
+nós não vamos relacionar esse vídeo com categorias, com gêneros e nem com membros de elenco,
+
+168
+00:14:39.000 --> 00:14:43.000
+vamos executar, vamos verificar aqui se nós temos com sucesso,
+
+169
+00:14:43.000 --> 00:14:53.000
+provavelmente nós temos algum problema aqui, um 422 né,
+
+170
+00:14:53.000 --> 00:14:59.000
+vamos verificar se nós conseguimos identificar o problema através dos logs da nossa aplicação,
+
+171
+00:14:59.000 --> 00:15:05.000
+então nós vamos voltar aqui no app, opa, voltar aqui no admin videos app,
+
+172
+00:15:05.000 --> 00:15:12.000
+nós temos aqui as queries da nossa aplicação, beleza,
+
+173
+00:15:13.000 --> 00:15:16.000
+demos o dispose aqui,
+
+174
+00:15:20.000 --> 00:15:24.000
+eu não consegui identificar qual foi o erro que nós tivemos,
+
+175
+00:15:24.000 --> 00:15:30.000
+deixa eu tentar novamente, vamos verificar se nós esquecemos de algum detalhe aqui,
+
+176
+00:15:31.000 --> 00:15:37.000
+categorias, cast members, isso, está certo né, aparentemente nós não nos esquecemos de nada,
+
+177
+00:15:37.000 --> 00:15:40.000
+vamos executar novamente,
+
+178
+00:15:42.000 --> 00:15:47.000
+nós temos um erro aqui relacionado ao mediator, então vou dar uma olhadinha aqui,
+
+179
+00:15:47.000 --> 00:15:51.000
+tentar entender qual é esse problema, assim que eu entender o problema eu volto com vocês, beleza,
+
+180
+00:15:51.000 --> 00:15:55.000
+olá pessoal, estou de volta aqui, já consegui identificar o problema,
+
+181
+00:15:55.000 --> 00:15:59.000
+inclusive era uma alteração que eu já tinha planejado para colocar aqui,
+
+182
+00:15:59.000 --> 00:16:03.000
+porém eu ia mostrar para vocês o erro, porém eu imaginei que seria algum outro erro,
+
+183
+00:16:03.000 --> 00:16:06.000
+mas o problema está relacionado com as credenciais lá do GCP,
+
+184
+00:16:06.000 --> 00:16:11.000
+uma vez que, se vocês observarem aqui o use case create video,
+
+185
+00:16:11.000 --> 00:16:14.000
+nós temos uma dependência de storage service,
+
+186
+00:16:14.000 --> 00:16:18.000
+que é o serviço responsável por enviar as informações lá para o GCP,
+
+187
+00:16:18.000 --> 00:16:20.000
+lá para o nosso bucket criado no GCP,
+
+188
+00:16:20.000 --> 00:16:23.000
+se nós observarmos a implementação do storage client,
+
+189
+00:16:23.000 --> 00:16:28.000
+do storage service, melhor dizendo, nós temos uma dependência do storage client,
+
+190
+00:16:28.000 --> 00:16:33.000
+esse storage client aqui, ele vem lá do packet do Google, beleza,
+
+191
+00:16:33.000 --> 00:16:38.000
+e bom, a ideia é essa, quando o storage service for instanciado,
+
+192
+00:16:38.000 --> 00:16:42.000
+é preciso que haja um storage client autenticado,
+
+193
+00:16:42.000 --> 00:16:47.000
+para que a autenticação aconteça, nós precisamos ter as credenciais do nosso projeto,
+
+194
+00:16:47.000 --> 00:16:51.000
+ou as credenciais lá do nosso service account, que foi criado lá no GCP,
+
+195
+00:16:51.000 --> 00:16:55.000
+configurados aqui no projeto, e nós não havíamos feito isso,
+
+196
+00:16:55.000 --> 00:16:59.000
+seria o próximo passo aqui, mas foi por isso que deu problema,
+
+197
+00:16:59.000 --> 00:17:05.000
+após eu configurar, e fazer a chamada novamente da criação desse vídeo,
+
+198
+00:17:05.000 --> 00:17:10.000
+eu obtive um resultado de sucesso, 201, ou seja, o vídeo foi criado com sucesso,
+
+199
+00:17:10.000 --> 00:17:15.000
+e bom, qual que foi a alteração, como nós fazemos para que a nossa aplicação
+
+200
+00:17:15.000 --> 00:17:19.000
+utilize essas credenciais de acesso do GCP, é bem simples,
+
+201
+00:17:19.000 --> 00:17:22.000
+deixa eu fechar o terminal aqui, o que eu adicionei foi o seguinte,
+
+202
+00:17:22.000 --> 00:17:27.000
+eu fiz um mapeamento de volume, para que nós enviemos para o nosso container,
+
+203
+00:17:27.000 --> 00:17:34.000
+o arquivo gcp-credentials.json, então nas aulas onde nós aprendemos sobre o GCP,
+
+204
+00:17:34.000 --> 00:17:39.000
+e nas aulas também onde nós estávamos fazendo os testes manuais após a criação dos controllers,
+
+205
+00:17:39.000 --> 00:17:43.000
+eu salvei aqui no projeto, pessoal, não sei se vocês vão se acordar disso,
+
+206
+00:17:43.000 --> 00:17:47.000
+mas eu salvei o arquivo gcp-credentials.json,
+
+207
+00:17:47.000 --> 00:17:51.000
+que é o arquivo que nós fizemos o download após a criação da service account,
+
+208
+00:17:51.000 --> 00:17:55.000
+eu dei o nome aqui de gcp-credentials.json,
+
+209
+00:17:55.000 --> 00:17:59.000
+e vocês podem observar que esse arquivo não está sendo enviado para o repositório,
+
+210
+00:17:59.000 --> 00:18:05.000
+ele não pode ser enviado lá para o GitHub, porque seria aí um vazamento de informações sensíveis,
+
+211
+00:18:05.000 --> 00:18:08.000
+qualquer um com essa chave de acesso conseguiria acessar o nosso bucket,
+
+212
+00:18:08.000 --> 00:18:12.000
+e não é isso que a gente quer, beleza, então o arquivo está salvo aqui localmente,
+
+213
+00:18:12.000 --> 00:18:18.000
+o que eu estou fazendo é unicamente enviando esse mesmo arquivo para dentro do container,
+
+214
+00:18:18.000 --> 00:18:23.000
+para a pasta app, que é a pasta para onde são enviados todos os artefatos da nossa aplicação,
+
+215
+00:18:23.000 --> 00:18:29.000
+e aqui para um arquivo gcp-credentials.json, que é o mesmo nome de arquivo,
+
+216
+00:18:29.000 --> 00:18:34.000
+e beleza, o arquivo agora já está lá no nosso container,
+
+217
+00:18:34.000 --> 00:18:37.000
+tanto é que se nós olharmos aqui o docker desktop,
+
+218
+00:18:37.000 --> 00:18:42.000
+acessarmos o container adm-videos-app,
+
+219
+00:18:43.000 --> 00:18:48.000
+e nós formos até files, nós vamos ver aqui na pasta app,
+
+220
+00:18:48.000 --> 00:18:52.000
+o arquivo gcp-credentials, que está até aqui como mount, certo,
+
+221
+00:18:52.000 --> 00:18:54.000
+então o mapeamento foi feito com sucesso,
+
+222
+00:18:54.000 --> 00:18:58.000
+e aí nós precisamos informar a nossa aplicação onde esse arquivo está salvo,
+
+223
+00:18:58.000 --> 00:19:02.000
+e como nós fazemos isso, setando a variável de ambiente google-application-credentials,
+
+224
+00:19:02.000 --> 00:19:07.000
+então quando nós tentamos criar uma instância de um client qualquer lá do gcp,
+
+225
+00:19:07.000 --> 00:19:10.000
+ele procura por essa variável de ambiente,
+
+226
+00:19:10.000 --> 00:19:14.000
+ele verifica que essa variável de ambiente aponta para um arquivo json,
+
+227
+00:19:14.000 --> 00:19:17.000
+e esse arquivo json é justamente o arquivo com as credenciais,
+
+228
+00:19:17.000 --> 00:19:22.000
+e é por isso que agora a nossa aplicação está totalmente configurada, certo,
+
+229
+00:19:22.000 --> 00:19:26.000
+tanto é que eu vou voltar aqui até o swagger,
+
+230
+00:19:26.000 --> 00:19:29.000
+esse daqui é o id do vídeo que foi gerado para mim,
+
+231
+00:19:29.000 --> 00:19:34.000
+e eu vou agora descer aqui até o endpoint de upload de mídia,
+
+232
+00:19:34.000 --> 00:19:43.000
+vou colocar o id, vou dizer que eu estou fazendo upload de um arquivo do tipo vídeo,
+
+233
+00:19:43.000 --> 00:19:45.000
+e vou criar um arquivo aqui qualquer,
+
+234
+00:19:45.000 --> 00:19:49.000
+então deixa eu inclusive vir aqui no Visual Studio Code,
+
+235
+00:19:49.000 --> 00:19:55.000
+eu vou colocar aqui teste da aplicação, sandbox,
+
+236
+00:19:55.000 --> 00:19:57.000
+nós estamos aqui criando um ambiente sandbox,
+
+237
+00:19:57.000 --> 00:20:03.000
+vou criar esse arquivo, vou salvar ele, vou salvar ele aqui na minha área de trabalho,
+
+238
+00:20:03.000 --> 00:20:11.000
+vou colocar aqui teste.txt, certo, salvar, vou voltar até o swagger,
+
+239
+00:20:11.000 --> 00:20:15.000
+vou escolher esse arquivo que eu acabei de salvar,
+
+240
+00:20:15.000 --> 00:20:21.000
+então vou até aqui a minha área de trabalho, é o arquivo teste.txt,
+
+241
+00:20:21.000 --> 00:20:25.000
+vou selecionar esse arquivo, vocês podem verificar que é o arquivo que eu acabei de criar,
+
+242
+00:20:25.000 --> 00:20:27.000
+e vou dar um execute.
+
+243
+00:20:28.000 --> 00:20:32.000
+Perfeito, nós temos 204 aqui informando que a operação foi realizada com sucesso,
+
+244
+00:20:32.000 --> 00:20:36.000
+eu vou até o GCP, até a minha conta aqui no GCP,
+
+245
+00:20:36.000 --> 00:20:41.000
+eu já estou no nosso bucket e eu vou dar um refresh aqui, deixa eu dar um atualizar,
+
+246
+00:20:42.000 --> 00:20:46.000
+vocês podem ver aqui que já apareceu uma outra pasta, um outro diretório,
+
+247
+00:20:46.000 --> 00:20:48.000
+vamos dar uma olhada em qual que é o id do nosso vídeo,
+
+248
+00:20:48.000 --> 00:20:51.000
+o id é 75f, começa com 75f,
+
+249
+00:20:52.000 --> 00:20:59.000
+nós temos aqui uma pasta 75f, o arquivo mídia.txt, eu vou abrir ele,
+
+250
+00:21:00.000 --> 00:21:02.000
+e nós vamos fazer o download desse arquivo,
+
+251
+00:21:03.000 --> 00:21:07.000
+e olha aqui pessoal, teste da aplicação, está aqui com problema de encoding,
+
+252
+00:21:07.000 --> 00:21:11.000
+mas é justamente a informação que nós colocamos, Sandbox,
+
+253
+00:21:11.000 --> 00:21:14.000
+então o upload também está funcionando com sucesso,
+
+254
+00:21:14.000 --> 00:21:19.000
+e agora, por último, vamos fazer o seguinte, vamos acessar ali o ReptMQ,
+
+255
+00:21:19.000 --> 00:21:22.000
+vamos acessar o ReptMQ que está rodando nessa porta,
+
+256
+00:21:22.000 --> 00:21:25.000
+ADM vídeos, 1, 2, 3, 4, 5, 6,
+
+257
+00:21:25.000 --> 00:21:29.000
+vamos dar um login e vocês podem ver aqui já o envio da mensagem,
+
+258
+00:21:30.000 --> 00:21:34.000
+se nós observarmos aqui em Queue, nós temos aqui Video Created Queue,
+
+259
+00:21:35.000 --> 00:21:38.000
+é igual a 1 aqui, tem uma mensagem pronta para consumo,
+
+260
+00:21:38.000 --> 00:21:43.000
+então a integração também com o ReptMQ está funcionando perfeitamente pessoal,
+
+261
+00:21:43.000 --> 00:21:46.000
+dessa forma nós já temos todo o nosso ambiente configurado,
+
+262
+00:21:46.000 --> 00:21:49.000
+qualquer pessoa, mesmo que não tenha configurado nada na máquina,
+
+263
+00:21:49.000 --> 00:21:52.000
+tendo o Docker, basta dar um Docker Compose Up,
+
+264
+00:21:52.000 --> 00:21:55.000
+utilizando o Docker Compose que está na raiz do projeto,
+
+265
+00:21:55.000 --> 00:21:58.000
+e ele já terá acesso a nossa aplicação,
+
+266
+00:21:58.000 --> 00:22:01.000
+a imagem mais recente da nossa aplicação.
+
+267
+00:22:01.000 --> 00:22:04.000
+E pessoal, assim nós finalizamos mais um módulo do nosso curso,
+
+268
+00:22:04.000 --> 00:22:07.000
+eu espero que vocês tenham aprendido bastante,
+
+269
+00:22:07.000 --> 00:22:09.000
+e nós nos vemos no próximo módulo.
+

@@ -1,0 +1,386 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.500
+A forma como o nosso projeto é implementado até o momento, se eu crio, por exemplo, uma
+
+2
+00:00:04.500 --> 00:00:10.300
+entidade de categoria com uma quantidade inválida de nome, por exemplo, de descrição e etc,
+
+3
+00:00:10.300 --> 00:00:11.300
+ele vai aceitar.
+
+4
+00:00:11.300 --> 00:00:16.880
+Então, pensando no conceito de Domain Drive Design, essa entidade jamais poderia ser criada
+
+5
+00:00:16.880 --> 00:00:17.880
+de forma inválida.
+
+6
+00:00:17.880 --> 00:00:23.320
+Então, ela tem a autorresponsabilidade de se validar, para justamente isso que deixa
+
+7
+00:00:23.320 --> 00:00:27.160
+ela não ser anêmica, então isso é um ponto extremamente importante que o nosso projeto
+
+8
+00:00:27.160 --> 00:00:28.160
+ainda não tem.
+
+9
+00:00:28.680 --> 00:00:32.240
+Então, nós já criamos a nossa Clash Validator, que eu posso utilizar ela, não só posso,
+
+10
+00:00:32.240 --> 00:00:36.120
+mas eu vou, e agora a gente tem que validar esses cenários.
+
+11
+00:00:36.120 --> 00:00:42.760
+Então, deixa eu pegar aqui o nosso teste para a nossa entidade, inspeçor alguns cenários
+
+12
+00:00:42.760 --> 00:00:48.520
+aqui, e agora eu vou testar um outro cenário, ele é bem importante, é o que nós vamos
+
+13
+00:00:48.520 --> 00:00:49.520
+trabalhar agora.
+
+14
+00:00:49.520 --> 00:01:05.480
+O nosso teste, show exception, ele precisa lançar uma excepção, if name is invalid.
+
+15
+00:01:05.480 --> 00:01:09.520
+Então, se o nome for inválido, ela precisa lançar uma exceção, ou seja, o que é um
+
+16
+00:01:09.520 --> 00:01:10.520
+nome inválido?
+
+17
+00:01:10.520 --> 00:01:34.080
+Então, eu quero que tenha no mínimo 255 caracteres, aliás, eu quero que tenha no
+
+18
+00:01:34.080 --> 00:01:39.400
+mínimo 2 caracteres, no máximo 255, enfim.
+
+19
+00:01:39.640 --> 00:01:42.080
+Então, eu quero essas validações.
+
+20
+00:01:42.080 --> 00:01:46.240
+Isso daqui deveria lançar uma excepção, porque o estado dessa entidade está inválido,
+
+21
+00:01:46.240 --> 00:01:48.280
+essa entidade não está correta.
+
+22
+00:01:48.280 --> 00:01:49.280
+Então, o que eu espero?
+
+23
+00:01:49.280 --> 00:01:53.840
+Eu espero um close e lanço a excepção, essa excepção tem que ser justamente do
+
+24
+00:01:53.840 --> 00:02:00.000
+tipo, a gente já tem essa excepção, enter validation exception, eu nem preciso validar
+
+25
+00:02:00.000 --> 00:02:05.200
+a mensagem, porque a gente já tem os testes específicos da validação que já garantem
+
+26
+00:02:05.200 --> 00:02:06.200
+essas mensagens também.
+
+27
+00:02:06.200 --> 00:02:08.600
+Então, é uma mensagem que pra mim, nesse momento, tanto faz.
+
+28
+00:02:08.600 --> 00:02:15.320
+Se eu boto aqui, não vai passar, e não tem que passar mesmo, porque não lançou a excepção
+
+29
+00:02:15.320 --> 00:02:19.960
+que a gente precisa, significa que o estado desse cara aqui está inválido, então não
+
+30
+00:02:19.960 --> 00:02:22.800
+lançou a excepção que eu precisava, que é essa daqui.
+
+31
+00:02:22.800 --> 00:02:28.960
+Então, eu venho aqui nessa nossa categoria e vamos trabalhar, finalmente, a validação,
+
+32
+00:02:28.960 --> 00:02:30.520
+que é o conceito mais importante até então.
+
+33
+00:02:31.520 --> 00:02:36.960
+Então, a gente quer esse cara como privado, private, cuidado, tem que ser privado, porque
+
+34
+00:02:36.960 --> 00:02:41.560
+se não depois ele falha outros testes, quando eu for marcar essa class, tudo mais, então
+
+35
+00:02:41.560 --> 00:02:47.640
+tem que ser privado, private function, vamos criar aqui o nosso validator, validate, tanto
+
+36
+00:02:47.640 --> 00:02:48.640
+faz.
+
+37
+00:02:48.640 --> 00:02:52.120
+O que é o objetivo dela?
+
+38
+00:02:52.120 --> 00:02:57.120
+A validação tem que passar por esse cara aqui, no nosso construtor, talvez seja um objeto
+
+39
+00:02:57.120 --> 00:03:03.280
+da nossa class, então o nosso validate, mod validate, que é o melhor, a gente quer
+
+40
+00:03:03.280 --> 00:03:09.560
+que eu estou validando a própria class, então validate, e como que a gente valida então?
+
+41
+00:03:09.560 --> 00:03:15.960
+Nós já criamos uma estrutura de validação, que é o nosso domain validation, e aqui nós
+
+42
+00:03:15.960 --> 00:03:21.960
+temos algumas opções de validação, por exemplo, a quantidade mínima, máxima, a quantidade
+
+43
+00:03:21.960 --> 00:03:26.160
+mínima do nosso name, aqui eu passo o value, então qual que é o value?
+
+44
+00:03:26.200 --> 00:03:32.960
+Então eu pego, diz, name, e eu deixo a quantidade mínima, então no caso eu vou deixar o default,
+
+45
+00:03:32.960 --> 00:03:33.960
+3, está ótimo.
+
+46
+00:03:33.960 --> 00:03:35.960
+Qual é a nossa validação?
+
+47
+00:03:35.960 --> 00:03:40.760
+Vou pegar aqui, o exterm, max, então vou falar que a quantidade máxima de caracteres
+
+48
+00:03:40.760 --> 00:03:51.160
+do nome tem que ser, eu passo o value, do name, aí, então eu estou garantindo a quantidade
+
+49
+00:03:51.160 --> 00:03:55.440
+mínima, a quantidade máxima, e por último, eu vou validar também a nossa descrição,
+
+50
+00:03:55.440 --> 00:04:00.920
+a nossa description, vou utilizar aquela outra validação, que é o nosso exterm can,
+
+51
+00:04:00.920 --> 00:04:08.080
+no, ou seja, ela pode ser no, mas se formar, tem a quantidade máxima, então eu pego aqui
+
+52
+00:04:08.080 --> 00:04:12.800
+a nossa description, eu passo no, beleza, tem que dar certo, mas se eu passo a quantidade
+
+53
+00:04:12.800 --> 00:04:19.160
+de caracteres, aí eu vou falar que a quantidade máxima de caracteres vai ser 1000 caracteres,
+
+54
+00:04:19.160 --> 00:04:22.240
+está ótimo para a minha descrição, ou 10.000, quanto você quiser.
+
+55
+00:04:23.240 --> 00:04:26.640
+Então, beleza, isso aqui eu já estou validando a minha entidade, já não é uma entidade
+
+56
+00:04:26.640 --> 00:04:29.560
+anêmica ou mais, porque agora a gente adicionou uma validação.
+
+57
+00:04:29.560 --> 00:04:30.560
+Rodei?
+
+58
+00:04:30.560 --> 00:04:31.560
+Passou.
+
+59
+00:04:31.560 --> 00:04:32.560
+Por quê?
+
+60
+00:04:32.560 --> 00:04:36.880
+Porque, obviamente, estourou a nossa exception, e é assim que tem que ser, porque agora a
+
+61
+00:04:36.880 --> 00:04:39.760
+gente não cria mais uma entidade em um estado inválido.
+
+62
+00:04:39.760 --> 00:04:49.840
+Passo um passo agora, vamos validar aqui, a nossa, aí eu poderia ficar só testando
+
+63
+00:04:49.840 --> 00:05:04.080
+a quantidade mínima, máxima, então, Validation Is Name Invalid, vamos chamar aqui de Invalid
+
+64
+00:05:04.080 --> 00:05:05.080
+Mean.
+
+65
+00:05:05.080 --> 00:05:09.400
+Veja aqui, na verdade, primeiro a gente testou a quantidade mínima, agora que eu vou testar
+
+66
+00:05:09.400 --> 00:05:14.640
+a quantidade máxima, vamos para o máximo aqui, a gente pode pegar aquela factor, vamos
+
+67
+00:05:14.640 --> 00:05:25.520
+chamar aqui de Name, e vai receber a nossa factor, vamos pegar lá a nossa figure, create,
+
+68
+00:05:25.520 --> 00:05:37.560
+vamos ver se importa essa factor, create, eu vou criar uma sentença, com, por exemplo,
+
+69
+00:05:37.560 --> 00:05:42.720
+400 caracteres, a quantidade máxima é 255, ele já não pode aceitar, porque o nome aqui
+
+70
+00:05:42.720 --> 00:05:46.000
+está com uma quantidade de caracteres realmente abusiva.
+
+71
+00:05:46.000 --> 00:06:03.080
+Então, apenas um, posso deixar assim, beleza, vamos rodar isso aqui, passou também, legal.
+
+72
+00:06:03.080 --> 00:06:10.160
+Então, próximo cenário, agora vamos acessar a nossa description, onde a gente testou o
+
+73
+00:06:10.160 --> 00:06:15.000
+nome com o mínimo e o máximo, ambos estouraram, poderia testar a mensagem também, mas não
+
+74
+00:06:15.000 --> 00:06:16.000
+entra em critério aqui.
+
+75
+00:06:16.000 --> 00:06:26.720
+Agora vamos testar Description Invalid, então aqui é Description, se eu passo NULL, está
+
+76
+00:06:26.720 --> 00:06:33.720
+funcionando normal, beleza, está funcionando certinho, mas agora, eu vou passar aqui, Description
+
+77
+00:06:33.720 --> 00:06:39.320
+com uma quantidade de caracteres inválida, vou passar aqui, vou gerar um, o nome eu vou
+
+78
+00:06:39.320 --> 00:06:51.960
+passar Valid, o nome vai ter que ser ValidName, e aqui eu vou criar uma Description, a quantidade
+
+79
+00:06:51.960 --> 00:06:55.160
+que a gente deixou lá, a quantidade máxima de caracteres, foi 1000, então aqui eu vou
+
+80
+00:06:55.160 --> 00:07:02.600
+passar 4000 caracteres, e ele tem que estourar uma exception, porque o nosso nome aqui está
+
+81
+00:07:02.600 --> 00:07:06.760
+correto, então se eu fizer isso aqui, ele vai falhar, porque não vai estourar a exception,
+
+82
+00:07:06.760 --> 00:07:16.200
+porque meu name está ok, o nome aqui está ok, veja que vai falhar, tem que falhar mesmo,
+
+83
+00:07:16.200 --> 00:07:19.640
+porque não estourou a exception, porque o nome está ok, e agora se eu passo uma Description
+
+84
+00:07:19.640 --> 00:07:25.000
+Invalid, ele vai estourar a exception, maravilha, então todos os nossos testes aqui passaram
+
+85
+00:07:25.000 --> 00:07:26.000
+com sucesso.
+
+86
+00:07:27.000 --> 00:07:34.000
+Então, com isso, a gente conseguiu fechar também, e garantir que a nossa entidade está
+
+87
+00:07:34.000 --> 00:07:38.920
+sim sendo validada, e se eventualmente eu passar algum valor que está incorreto, ela
+
+88
+00:07:38.920 --> 00:07:41.400
+vai estourar uma exception, assim que tem que ser.
+
+89
+00:07:41.400 --> 00:07:46.800
+Os outros aqui eu não preciso testar, por exemplo, o boolean, boolean é true ou false,
+
+90
+00:07:46.800 --> 00:07:52.000
+então não tem o que validar, eu posso validar o comportamento, a gente vai fazer isso também,
+
+91
+00:07:52.000 --> 00:07:56.800
+o dateTime, a mesma coisa, o id, a própria tipagem que a gente trabalhou aqui, a tipagem
+
+92
+00:07:56.800 --> 00:08:02.800
+bem rica inclusive, aqui com o ValueObject e tudo mais, já garante os demais comportamentos,
+
+93
+00:08:02.800 --> 00:08:06.640
+no geral então, o que a gente precisava validar, que pode ter quantidade de caracteres, que
+
+94
+00:08:06.640 --> 00:08:12.480
+pode quebrar e criar a entidade num estado inválido, era o name e a description, e com
+
+95
+00:08:12.480 --> 00:08:17.880
+isso a gente já fez essa garantia e essa amarração também, então é isso aí, e
+
+96
+00:08:17.880 --> 00:08:18.800
+bora para a nossa próxima aula.
+

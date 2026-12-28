@@ -1,0 +1,326 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:09.440
+Salve, belaza? Continuando a nossa saga aqui, a nossa API do catálogo, vamos definir agora o contrato de repositório da categoria.
+
+2
+00:00:09.760 --> 00:00:22.660
+Como a gente falou na última aula, que vai ter dois métodos novos, então os repositórios, tanto em memória quanto do Lasticsearch, vão acabar implementando lá aquele findOneBy e o findBy também.
+
+3
+00:00:22.600 --> 00:00:23.020
+o run by e o find by também.
+
+4
+00:00:26.940 --> 00:00:27.160
+Mas no caso da categoria, como eu expliquei na última aula,
+
+5
+00:00:30.520 --> 00:00:31.260
+e é nessa aula que você tem que entender exatamente isso,
+
+6
+00:00:38.560 --> 00:00:39.200
+que na hora de listar as categorias lá para o front-end do assinante,
+
+7
+00:00:41.400 --> 00:00:43.420
+a gente não vai usar aquele método search padrão que foi criado no microserviço número 1,
+
+8
+00:00:43.420 --> 00:00:46.240
+porque o método search tem a paginação,
+
+9
+00:00:46.800 --> 00:00:48.840
+a gente pode jogar ali um per page alto,
+
+10
+00:00:49.340 --> 00:00:52.460
+mas pode causar confusão para poder listar todas as categorias.
+
+11
+00:00:52.760 --> 00:00:54.640
+A gente não vai ter muitas categorias,
+
+12
+00:00:54.780 --> 00:00:59.720
+então nós vamos usar o findBy com o isActive igual a true
+
+13
+00:00:59.720 --> 00:01:01.800
+para poder listar tudo.
+
+14
+00:01:02.180 --> 00:01:05.040
+Vai ser exatamente isso que a gente vai fazer.
+
+15
+00:01:05.140 --> 00:01:08.500
+Então, eu posso definir um contrato para a categoria
+
+16
+00:01:08.500 --> 00:01:10.080
+que não tem aquele método de busca.
+
+17
+00:01:10.180 --> 00:01:10.800
+Eu não vou usar.
+
+18
+00:01:11.220 --> 00:01:14.960
+Nós não separamos, nós não criamos dois tipos de contrato de repositório.
+
+19
+00:01:15.660 --> 00:01:18.160
+Um padrão ali que não tenha a busca
+
+20
+00:01:18.160 --> 00:01:20.640
+e outro que é aquele searchable.
+
+21
+00:01:20.980 --> 00:01:23.800
+Então, eu posso usar somente o iRepository na categoria
+
+22
+00:01:23.800 --> 00:01:27.500
+e foi isso que foi feito. Então, bora ver isso aqui.
+
+23
+00:01:27.620 --> 00:01:31.680
+Então, eu acabei criando o category.repository
+
+24
+00:01:31.680 --> 00:01:36.260
+e quando a gente olha aqui pra baixo,
+
+25
+00:01:36.740 --> 00:01:39.820
+inclusive isso aqui a gente vai colocar depois,
+
+26
+00:01:42.240 --> 00:01:43.780
+o iCategoryRepository
+
+27
+00:01:43.780 --> 00:01:45.720
+estende apenas na interface iRepository estende apenas a interface
+
+28
+00:01:45.720 --> 00:01:48.660
+iRepository, então ele não tem o search
+
+29
+00:01:48.660 --> 00:01:50.780
+quem tem o search é quem é
+
+30
+00:01:50.780 --> 00:01:53.280
+searchable
+
+31
+00:01:53.280 --> 00:01:55.540
+e aqui nós temos uma
+
+32
+00:01:55.540 --> 00:01:57.580
+até eu não falei disso na aula passada
+
+33
+00:01:57.580 --> 00:01:59.520
+mas convém falar nessa aula
+
+34
+00:01:59.520 --> 00:02:01.420
+o iRepository
+
+35
+00:02:01.420 --> 00:02:03.040
+também tem os
+
+36
+00:02:03.040 --> 00:02:11.340
+sortable fields porque como nós vamos ter aqui um método findBy, que tem o order,
+
+37
+00:02:11.880 --> 00:02:28.400
+então a gente tem aquele mapinha lá, na verdade isso aqui não é um mapinha, está em outra definição, eu vou habilitar a ordenação, ou seja, que estão permitidos para que possa ser
+
+38
+00:02:28.400 --> 00:02:39.760
+ordenado os registros. Então, tanto ele quanto o socialbot repository. Eu não posso ter, se eu tiver
+
+39
+00:02:39.760 --> 00:02:45.900
+alguém usando esse cara aqui e colocar, por exemplo, um number, aí vai dar zica, né?
+
+40
+00:02:45.920 --> 00:02:53.800
+Porque aqui ele vai falar que eu tenho duas definições de tipo para a mesma variável.
+
+41
+00:02:54.640 --> 00:03:00.900
+Então, ficou bem mais simples, eu não preciso implementar aquele método search e tudo mais.
+
+42
+00:03:01.400 --> 00:03:04.960
+Mas como tem o findBy, a gente vai ter a questão do filtro.
+
+43
+00:03:04.960 --> 00:03:05.920
+e tudo mais, mas como tem o find by, a gente vai ter a questão do filtro.
+
+44
+00:03:12.160 --> 00:03:12.640
+Eu criei um filtro como foi feito no microserviço número 1, eu posso filtrar por nome ou por isActive.
+
+45
+00:03:13.300 --> 00:03:22.080
+Então, eles não são obrigatórios, eu posso passar um ou outro na hora de fazer a minha
+
+46
+00:03:22.080 --> 00:03:28.100
+filtragem. Então, o search params, padrão, vai acabar utilizando esse filter,
+
+47
+00:03:28.620 --> 00:03:31.980
+e aí eu desativei o construtor para usar somente o create,
+
+48
+00:03:32.460 --> 00:03:35.100
+e aí eu passo ali as propriedades, aí tem o filtro,
+
+49
+00:03:35.960 --> 00:03:38.480
+o nome pode ser string ou null,
+
+50
+00:03:38.880 --> 00:03:43.000
+no final das contas se cria ali a instância,
+
+51
+00:03:43.460 --> 00:03:44.880
+passando as duas informações,
+
+52
+00:03:44.880 --> 00:03:48.260
+e as duas informações não são obrigatórias, utilizamos
+
+53
+00:03:48.260 --> 00:03:51.880
+optional chaining para evitar qualquer problema aqui de
+
+54
+00:03:51.880 --> 00:03:55.980
+a gente está chamando qualquer coisa de undefined. Aí tem que fazer aquela
+
+55
+00:03:55.980 --> 00:04:00.080
+normalização no filter, porque quando eu recebo as informações
+
+56
+00:04:00.080 --> 00:04:04.200
+vou analisar se tem alguma coisa no nome, então
+
+57
+00:04:04.200 --> 00:04:06.840
+eu forço o nome para string. No caso do
+
+58
+00:04:06.840 --> 00:04:13.240
+isActive, eu até deixei bem flexível aqui, imagina que, sei lá, por qualquer motivo
+
+59
+00:04:13.240 --> 00:04:21.320
+possa vir de um front-end, alguma coisa assim, vem um true em formato de string
+
+60
+00:04:21.320 --> 00:04:25.000
+ou a gente pode ter um 1 do ano passado, um string
+
+61
+00:04:25.000 --> 00:04:28.700
+então eu estou fazendo essa conversão, se ele for diferente de undefined
+
+62
+00:04:28.700 --> 00:04:33.740
+ele vai ser true, se ele for igual a true string
+
+63
+00:04:33.740 --> 00:04:36.560
+ou true nativo, ou 1
+
+64
+00:04:36.560 --> 00:04:40.880
+ou 1 em formato de string
+
+65
+00:04:40.880 --> 00:04:42.540
+caso contrário ele vai ser falso
+
+66
+00:04:42.540 --> 00:04:47.100
+se ele tiver um valor diferente de undefined.
+
+67
+00:04:47.280 --> 00:04:48.760
+Aí eu verifico se tem alguma coisa no filter,
+
+68
+00:04:48.900 --> 00:04:53.360
+caso tenha um objeto vazio, vai ser no caso contrário até o filter.
+
+69
+00:04:53.440 --> 00:04:58.820
+A gente fez isso bastante no microserviço número 1.
+
+70
+00:04:58.940 --> 00:05:00.880
+Então, esse aqui é o nosso contrato.
+
+71
+00:05:01.580 --> 00:05:04.440
+Definido isso aqui, a gente vai definir na próxima aula
+
+72
+00:05:04.440 --> 00:05:07.660
+o repositório em memória para depois partir
+
+73
+00:05:07.660 --> 00:05:12.200
+para o Elasticsearch. Então vejo que tem algumas diferenças, algumas questões. Eu nem vou
+
+74
+00:05:12.200 --> 00:05:15.860
+criar o teste para aquela parte, vou deixar como dever de casa para vocês. É bem simples
+
+75
+00:05:15.860 --> 00:05:19.580
+fazer aqueles testes ali, mas a gente está
+
+76
+00:05:19.580 --> 00:05:23.260
+modelando aqui o sistema com base nas necessidades.
+
+77
+00:05:23.980 --> 00:05:26.240
+Adequando exatamente o que a gente precisa
+
+78
+00:05:26.240 --> 00:05:30.700
+para poder satisfazer a API,
+
+79
+00:05:31.040 --> 00:05:33.820
+tanto com o REST quanto com o GraphQL que vai ser construído.
+
+80
+00:05:33.920 --> 00:05:35.580
+Então, pessoal, vamos continuar essa saga.
+
+81
+00:05:35.720 --> 00:05:37.220
+É isso aí e até a próxima.
+

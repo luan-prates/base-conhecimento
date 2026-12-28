@@ -1,0 +1,37 @@
+---
+tipo: aula
+curso: "Full Cycle 3.0"
+disciplina: "Microsserviço: API do Catálogo com .Net ( Back-end )"
+modulo: "API GraphQL - Gênero"
+aula: 4
+titulo: "Implementação da query SearchGenre"
+duracao: "08:17"
+status: transcrita
+conteudo_id: 12030
+video_id: "78152011-10c6-484d-9d80-2f6aefdadd70"
+temas: []
+---
+
+# Implementação da query SearchGenre
+
+[Full Cycle 3.0](../../00-full-cycle-3.md) › [Microsserviço: API do Catálogo com .Net ( Back-end )](../f337-microsservico-api-do-catalogo-com-net-back.md) › [API GraphQL - Gênero](f337-m11-api-graphql-genero.md)
+
+← [Testes e2e da query SearchGenre](../m11-api-graphql-genero/f337-m11-a03-testes-e2e-da-query-searchgenre.md) · [Melhorando a performance com DataLoaders](../m11-api-graphql-genero/f337-m11-a05-melhorando-a-performance-com-dataloaders.md) →
+
+## Transcrição
+
+**[00:00]** Olá seja muito bem-vindo a mais uma aula e nessa aula nós iremos criar a implementação da nossa query de fato aqui no nosso projeto de API. Então nós vamos abrir o projeto, nós vamos abrir aqui a pasta genries e dentro da pasta genry queries nós precisamos primeiro de criar um input, depois de enviar essa requisição ou esse input para o nosso use case através do mediator, receber o output e então transformar esse output em um search genry payload. Para que isso aconteça nós precisamos de ter aqui o nosso service, que é um serviço do tipo imediator, nós vamos colocar aqui mediator, agora nós vamos criar o nosso input, deixa eu colocar aqui var input é igual a new search genry input, search genry input, onde nós passamos o page, page, per page, o search, o sort e o direction.
+
+**[01:01]** Agora nós podemos declarar uma variável output, que vai receber uma task de mediator.send, passando aqui o nosso input e o nosso cancelation token. Eu disse uma task, mas na verdade nós temos o await aqui justamente para guardar a finalização da task, para que a gente receba de fato o task result, para que a gente já receba de fato o retorno do nosso use case. Agora nós teremos também o seguinte, nós vamos precisar criar um método auxiliar, para nós transformarmos esse cara, esse output aqui que nós vamos dar uma olhada, ele é do tipo search list output de genry model output, mas o que nós queremos retornar é um search genry payload, então nós teremos aqui um método estático, para nos auxiliar nessa conversão, será um método público estático, que vai retornar um search genry payload, com o nome from search list output, beleza, e nós vamos passar aqui como parâmetro o search list output de genry model output, vamos colocar aqui o nome de output somente, e nós vamos ter aqui o seguinte, nós vamos retornar um new search genry payload, onde nós precisamos passar o current page, então vamos pegar aqui o output.currentPage, nós teremos também o per page, então output per page
+
+**[02:41]** teremos o total, então output total, e agora nós teremos os itens de fato da nossa busca, teremos items é igual a output items, vamos projetar aqui os valores e transformarmos em um genry payload, então nós podemos fazer o seguinte, genry payload from, nós não temos o método, nós vamos precisar de criar esse método aqui também, um método estático dentro da classe genry payload, então nós faremos isso, nós vamos retornar aqui, nós teremos um método estático, que vai retornar um genry payload, chamado from genry model output, nós vamos receber esse genry model output, vamos colocar aqui como output, e nós vamos simplesmente retornar uma nova instância de genry payload, setando cada uma das propriedades, o id vai ser igual a output.id, o name vai ser igual a output.name, o isActive vai ser igual a output.isActive, o createdAt a mesma coisa, o output.createdAt, e o categories nós temos aquela transformação simples, categorias utilizamos aqui o select, e podemos fazer o seguinte, podemos pegar aqui o nosso category, dar um new genry, genry category payload, passando
+
+**[04:23]** categori.id, porém nós precisamos aqui colocar uma error function, categori.id, categori.name, beleza, nós já temos o nosso método criado, nós podemos simplificar aqui, colocando simplesmente esse new, vamos voltar aqui dentro do search genry payload, e chamar o nosso from genry model output, aqui de dentro, e nós podemos dar aqui o que é um toList, para ele parar de reclamar, vamos verificar, um toList, beleza, vamos simplificar também essa instanciação, esse new, agora nós vamos verificar aqui por que que nós ainda temos um erro, porque nós temos que colocar esse ponto e vírgula, vamos voltar para a nossa query, e agora nós conseguimos dar um return, search genry payload, from search list output, passando o nosso output, e agora nós já não temos mais nenhum erro, pelo menos nenhum erro de compilação, vamos confirmar isso, vamos dar um build na solution, eu já estou com os containers necessários para os nossos testes rodando, e dessa forma nós podemos navegar até a nossa aba de testes unitários, nós temos aqui os testes end-to-end, e temos aqui os testes de busca de gênero, então nós vamos executar esses testes, vamos rodar aqui, para todos os testes selecionados, vamos esperar que todos eles rodem, nós temos um erro, nós vamos verificar o que pode ser esse erro, assim, é sempre essa questão né, de data de criação, que nós temos essa diferenciação aqui, por conta da precisão, vamos dar uma olhada no que nós podemos fazer para resolver
+
+**[06:06]** esse problema, vamos até testes, vamos navegar aqui até graphic well, genry, search genry, beleza, eu não sei necessariamente o que nós fizemos para o de categoria, eu não me lembro agora, mas nós podemos pensar aqui numa outra, numa outra abordagem né, nós temos aqui o created at, então vamos colocar um assert simplesmente na data né, se nós temos a data correta, não nos interessa tanto o horário, vamos voltar aqui em date, em created at, também nesse outro, nesse outro cenário, e vamos colocar, nós vamos extrair a data, dessas datas de criação, ou seja, nós vamos remover o horário, e nós vamos fazer o assert dessa data, vamos voltar aos nossos testes, e vamos executá-los novamente.
+
+**[07:05]** Está executando, agora sim, nós temos um cenário de sucesso, porém nós temos outro cenário de erro né, ah sim, provavelmente nós esquecemos de colocar um idisposable aqui dentro, legal, esquecemos, então vamos colocar aqui o idisposable, que nós queremos que sempre que um cenário termine de ser executado, seja chamado o nosso método dispose responsável por fazer a limpeza das nossas, dos nossos índices, então nós podemos verificar aqui, que era esperado termos uma certa quantidade, era esperado termos 10, no retorno né, no nosso, na nossa busca lá no Elasticsearch, porém nós encontramos 70, por quê? Porque outros seis testes já tinham sido executados antes, e os documentos permaneciam lá, então nós vamos retornar, rodar novamente os mesmos testes, e vamos verificar se agora todos eles vão passar, beleza, todos estão passando, perfeito, e agora sim, todos os nossos 15 testes para o Search Genry passaram, foram executados com sucesso, e dessa forma nós finalizamos o Search Genry, espero que você tenha gostado, e nós nos vemos na nossa próxima aula.
+
+---
+
+← [Testes e2e da query SearchGenre](../m11-api-graphql-genero/f337-m11-a03-testes-e2e-da-query-searchgenre.md) · [Melhorando a performance com DataLoaders](../m11-api-graphql-genero/f337-m11-a05-melhorando-a-performance-com-dataloaders.md) →

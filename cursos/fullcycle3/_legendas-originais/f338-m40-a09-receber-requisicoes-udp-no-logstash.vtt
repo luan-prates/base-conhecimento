@@ -1,0 +1,266 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.920
+E agora, o que a gente vai fazer? Nós vamos receber agora regressões, entrada de dados
+
+2
+00:00:05.920 --> 00:00:10.080
+no log cache, não só a partir da porta 80, ou seja, uma regressão GAPTP. Posso até
+
+3
+00:00:10.080 --> 00:00:14.360
+tirar essa configuração aqui, só queria mostrar que realmente funciona. Porém, agora
+
+4
+00:00:14.360 --> 00:00:18.200
+a gente vai receber regressão do tipo UDP, que vai ser justamente essa tipo de conexão
+
+5
+00:00:18.200 --> 00:00:23.680
+UDP, para não trabalhar com TCP, vamos trabalhar somente com UDP, para receber essa regressão
+
+6
+00:00:23.680 --> 00:00:27.600
+do próprio Largo. Então, toda vez que ele gerar um log, utilizando o protocolo UDP,
+
+7
+00:00:27.600 --> 00:00:32.000
+eu não vou entrar em detalhes aqui, mas basicamente, a diferença, resumidamente,
+
+8
+00:00:32.000 --> 00:00:36.520
+o sujeito que você pesquisa mais, a diferença do TCP para o UDP, é que o UDP não precisa
+
+9
+00:00:36.520 --> 00:00:40.160
+estabelecer uma conexão, então não precisa verificar a conexão entre o ponto A e o ponto
+
+10
+00:00:40.160 --> 00:00:44.400
+B que está comunicando, ela está ativa? Não, não precisa verificar, ele simplesmente
+
+11
+00:00:44.400 --> 00:00:50.240
+manda os dados através desse fluxo com o UDP, e simples assim, isso inclusive é mais
+
+12
+00:00:50.240 --> 00:00:55.400
+rápido o processo. Imagina que o Largo, quando for gerar um log ali, trabalhando no TCP,
+
+13
+00:00:55.400 --> 00:01:00.040
+teria uma estrutura bloqueante, o que seria inimaginável, agora com o UDP não, ele manda
+
+14
+00:01:00.040 --> 00:01:04.680
+os dados através do streaming e fez sua parte. Então, é isso que a gente vai trabalhar.
+
+15
+00:01:04.680 --> 00:01:10.240
+Então, o primeiro ponto, aqui no Logstash, eu vou deixar isso daqui como exemplo, vou
+
+16
+00:01:10.240 --> 00:01:14.360
+criar agora uma nova entrada, que vai ser do tipo UDP, que é o nome do protocolo, o
+
+17
+00:01:14.360 --> 00:01:17.760
+Logstash permite, veja que eu já quase coloquei os dois pontos aqui, que é algo intuitivo,
+
+18
+00:01:17.760 --> 00:01:24.000
+então UDP, e eu posso especificar qual porta, exatamente como a gente fez aqui, então porte,
+
+19
+00:01:24.000 --> 00:01:30.240
+e eu falo que eu vou receber na porta 4718. Beleza, que é a porta de fluxo para o protocolo
+
+20
+00:01:30.240 --> 00:01:34.800
+UDP. Qual saída? Essa é a de out também, por enquanto essa é a de out, está linda
+
+21
+00:01:34.800 --> 00:01:39.880
+pra gente. Pronto, mudei essas configurações, o que eu tenho que fazer? Iniciar aqui o nosso
+
+22
+00:01:39.880 --> 00:01:47.000
+container do Logstash, mas antes disso, veja que agora eu estou escutando a nova porta,
+
+23
+00:01:47.000 --> 00:01:53.400
+se o serviço, que no caso o Largo, o container dele, que está rodando o Largo, tivesse na
+
+24
+00:01:53.400 --> 00:02:00.640
+mesma rede do ELK, ou seja, tivesse nessa rede aqui também, eu não precisaria expor
+
+25
+00:02:00.640 --> 00:02:08.040
+essa porta 4718, porque a comunicação poderia ser interna entre os nossos containers, porém
+
+26
+00:02:08.040 --> 00:02:12.360
+não é assim que o mundo funciona. Então, como são serviços separados, eu preciso
+
+27
+00:02:12.360 --> 00:02:17.240
+sim expor essa porta aqui também. Então você vai vir no seu Logstash e vamos expor
+
+28
+00:02:17.240 --> 00:02:28.160
+essa porta, que é a 4718. Eu vou escutar na porta 4718, que é a que a gente acabou
+
+29
+00:02:28.160 --> 00:02:35.240
+de expor lá. Legal? Porém, se eu expor dessa forma, o formato defaults, o docker, vai expor
+
+30
+00:02:35.240 --> 00:02:41.440
+a porta TCP, porém aqui a gente está trabalhando com o protocolo UDP, então eu preciso especificar
+
+31
+00:02:41.440 --> 00:02:46.640
+e aqui é uma reação do tipo UDP, então eu preciso mudar dessa forma. Então o que
+
+32
+00:02:46.640 --> 00:02:52.440
+que a gente faz agora? Eu vou vir aqui no nosso bash, vou derrubar todos os nossos containers,
+
+33
+00:02:52.440 --> 00:03:02.000
+vou fechar aqui para começar a ver, docker compose down, poderia só reiniciar o nosso
+
+34
+00:03:02.000 --> 00:03:07.480
+container do Logstash, recriar ele, mas acho mais interessante fazer todos. Vou em docker
+
+35
+00:03:07.480 --> 00:03:20.240
+compose, apenas ver. Vou já pegar as novas configurações e, legal, um docker fs, vamos
+
+36
+00:03:20.240 --> 00:03:24.560
+ver que isso agora expôs no nosso Logstash. Então veja que o nosso Logstash está expondo
+
+37
+00:03:24.560 --> 00:03:29.800
+a porta UDP, veja que se eu não tivesse colocado, ele expõe sempre a porta TCP, que no caso
+
+38
+00:03:29.800 --> 00:03:33.680
+a gente agora está trabalhando com um protocolo diferente. E como que eu faço para testar
+
+39
+00:03:33.680 --> 00:03:39.120
+isso daqui? Se você estiver no Windows, você pode testar com o Telnet, no caso do Linux
+
+40
+00:03:39.120 --> 00:03:44.800
+e do Mac, a gente tem outras formas de testar. Como eu vou fazer esse teste agora, vou abrir
+
+41
+00:03:44.800 --> 00:03:49.840
+aqui o nosso log só para ver os dados chegando, na reação TCP, vou deixar o nosso log aqui
+
+42
+00:03:49.840 --> 00:03:55.720
+rodando, eu posso pegar o terminal, deixa eu pegar aqui o terminal, eu vou trabalhar
+
+43
+00:03:55.720 --> 00:04:03.000
+diretamente com o Linux, aqui para vocês verem, aqui eu vou dar um echo, mandar qualquer
+
+44
+00:04:03.000 --> 00:04:10.040
+mensagem, vou mandar por exemplo, teste o Cypher, vou mandar esse aqui para outra saída
+
+45
+00:04:10.040 --> 00:04:18.760
+e aqui eu utilizo o serviço do NC, NC-W0, aqui eu passo o IP, então já vou mandar
+
+46
+00:04:18.760 --> 00:04:26.560
+essa nossa regressão do tipo, que no caso é uma regressão do tipo TCP, então 127.0.0.1,
+
+47
+00:04:26.560 --> 00:04:30.320
+que é a minha própria máquina, e qual porta que a gente expôs lá? A gente expôs a porta
+
+48
+00:04:30.320 --> 00:04:34.760
+4718, se eu não me engano foi isso, vou esperar terminar de subir aqui que senão não vai
+
+49
+00:04:34.760 --> 00:04:39.840
+dar certo. Basicamente eu estou pegando aqui o echo, pegando essa saída do echo, que é
+
+50
+00:04:39.840 --> 00:04:47.640
+esse teste full cycle, e mandando a regressão do tipo UDP, utilizando o NC, passando aqui
+
+51
+00:04:47.640 --> 00:04:52.480
+para este IP, que é o IP da minha própria máquina, que é o local roxo, na porta 4718
+
+52
+00:04:52.480 --> 00:04:57.560
+que é a porta que a gente expôs. Vou terminar aqui os logs, acho que já dá para mandar,
+
+53
+00:04:57.560 --> 00:05:02.600
+e vamos mandar aqui e vamos ver o que acontece. Mandou, veja que o UDP não está na verificação
+
+54
+00:05:02.600 --> 00:05:08.160
+se deu certo ou não, diferente do TCP ali, ele validaria se recebeu ou não. E veja que
+
+55
+00:05:08.160 --> 00:05:14.480
+ainda não está pronto para receber, mas, embora não estava pronto para receber, ele
+
+56
+00:05:14.480 --> 00:05:19.920
+não deu nenhum erro. Vou mandar aqui de novo, vamos ficar nos logs aqui olhando.
+
+57
+00:05:19.920 --> 00:05:28.400
+Vou ver aqui no meu postman também, para ver se ele continua respondendo. Talvez o
+
+58
+00:05:28.400 --> 00:05:33.720
+serviço não subiu, aqui está ok. Chegou aqui, veja que o HTTP chegou, vamos ver por
+
+59
+00:05:33.720 --> 00:05:45.600
+que isso aqui não chegou. O UDP ainda não chegou. Vou passar um parâmetro, um "-u",
+
+60
+00:05:45.600 --> 00:05:55.840
+o NC, "-u", "-w0", e o IP e a porta. Mandei de novo, opa, veja que chegou, está aqui
+
+61
+00:05:55.840 --> 00:06:03.040
+o nosso message, com o teste full cycle, perfeito. Vou mandar agora a nova mensagem com o UDP,
+
+62
+00:06:03.040 --> 00:06:08.640
+test2, veja que está chegando aqui, test2, message com test2, está falando qual host
+
+63
+00:06:08.640 --> 00:06:14.600
+que mandou, perfeito. Então veja que a gente conseguiu agora testar o nosso protocolo UDP
+
+64
+00:06:14.600 --> 00:06:19.760
+e o nosso Logstash está recebendo essa entrada do UDP e simplesmente pegando esses dados,
+
+65
+00:06:19.760 --> 00:06:25.120
+jogando em STD out, e a gente consegue ver os logs aqui. Então é isso aí, e bora para
+
+66
+00:06:25.120 --> 00:06:25.840
+a nossa próxima aula.
+

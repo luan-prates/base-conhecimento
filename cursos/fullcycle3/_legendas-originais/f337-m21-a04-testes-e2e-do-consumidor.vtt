@@ -1,0 +1,638 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.200
+Olá, seja muito bem-vindo a mais uma aula aqui do nosso curso. Na aula de hoje nós
+
+2
+00:00:04.200 --> 00:00:07.920
+continuaremos a trabalhar no projeto de testes end-to-end, criando aqui a
+
+3
+00:00:07.920 --> 00:00:11.720
+implementação para a classe Video Consumer Test. Mas antes disso, vamos
+
+4
+00:00:11.720 --> 00:00:16.520
+simplesmente corrigir esses erros que nós temos aqui na Video Consumer Test
+
+5
+00:00:16.520 --> 00:00:19.680
+Feature. Na verdade não são erros, simplesmente classes que nós ainda
+
+6
+00:00:19.680 --> 00:00:23.640
+precisamos implementar. Então nós vamos aqui começar a implementar a Video Payload
+
+7
+00:00:23.640 --> 00:00:28.360
+Model, que é o model do nosso evento. Então nós iremos navegar até o projeto
+
+8
+00:00:28.360 --> 00:00:33.000
+infra.message, nós vamos criar aqui um novo model, dentro da pasta model,
+
+9
+00:00:33.000 --> 00:00:37.120
+Video Payload Model, e aqui nós teremos uma única propriedade. Claro que no
+
+10
+00:00:37.120 --> 00:00:40.960
+evento nós teremos várias outras propriedades, porém nós precisamos
+
+11
+00:00:40.960 --> 00:00:45.580
+somente do ID, já que nós utilizaremos esse ID para chamar a API do catálogo de
+
+12
+00:00:45.580 --> 00:00:49.280
+vídeos. Beleza, temos aqui o nosso ID do tipo
+
+13
+00:00:49.280 --> 00:00:55.480
+Guide, já não temos mais o erro em Build Valid Message, perfeito.
+
+14
+00:00:55.480 --> 00:01:00.800
+Agora nós iremos também criar aqui a propriedade Video Consumer. Essa
+
+15
+00:01:00.800 --> 00:01:06.120
+propriedade está dentro da classe Kafka Configuration. Então vamos lá, deixa eu
+
+16
+00:01:06.120 --> 00:01:11.240
+duplicar aqui essa propriedade. Agora temos Video Consumer. Para que aconteça o
+
+17
+00:01:11.240 --> 00:01:15.040
+Binding das nossas configurações com essa propriedade,
+
+18
+00:01:15.040 --> 00:01:21.320
+nós precisamos adicionar ali no nosso arquivo Web Settings, um trecho aqui de
+
+19
+00:01:21.320 --> 00:01:26.640
+JSON, um bloco de configurações, com essa mesma chave. Então eu vou duplicar
+
+20
+00:01:26.640 --> 00:01:32.280
+Cast Member Consumer, e agora eu vou alterar a chave para Video Consumer.
+
+21
+00:01:32.280 --> 00:01:36.280
+Aqui nós teremos um outro grupo ID, lembrando que esse grupo ID aqui é um nome
+
+22
+00:01:36.280 --> 00:01:41.840
+arbitrário, você pode escolher o nome para o grupo ID, porém o tópico deve ser
+
+23
+00:01:41.840 --> 00:01:45.920
+o tópico correto, de acordo com os padrões de nomenclatura utilizados pelo
+
+24
+00:01:45.920 --> 00:01:53.560
+nosso MySQL Connector, lá no Debian. Beleza, temos aqui já definido o nosso
+
+25
+00:01:53.560 --> 00:01:57.520
+bloco de configurações, mas nós precisamos também de fazer isso para as
+
+26
+00:01:57.520 --> 00:02:02.080
+configurações do projeto de testes end-to-end. Vamos lá, vamos
+
+27
+00:02:02.080 --> 00:02:07.120
+alterar aqui para Video Consumer essa chave, perfeito.
+
+28
+00:02:07.120 --> 00:02:11.520
+Aqui nós vamos alterar também o grupo ID, vou manter o mesmo grupo ID e o mesmo
+
+29
+00:02:11.520 --> 00:02:17.480
+nome de tópicos. Kafka Configuration já está ok, agora nós precisamos por fim de
+
+30
+00:02:17.480 --> 00:02:22.880
+criar aqui o nosso vídeo Output Model, e essa classe ela pertence ao projeto de
+
+31
+00:02:22.880 --> 00:02:27.920
+HTTP Clients. Beleza, deixa eu adicionar aqui dentro,
+
+32
+00:02:27.920 --> 00:02:32.440
+queremos aqui vídeo Output Model, mas além dessa classe nós iremos ter uma
+
+33
+00:02:32.440 --> 00:02:37.440
+outra classe nesse mesmo arquivo para representar os relacionamentos, já que
+
+34
+00:02:37.440 --> 00:02:41.040
+nós iremos receber também as informações de categoria, gêneros e
+
+35
+00:02:41.040 --> 00:02:46.080
+Cast Members, então teremos aqui vídeo Output Model Relation, essa é uma classe
+
+36
+00:02:46.080 --> 00:02:50.320
+simples, nós lembramos ali que no Admin Catalogo de Vista nós retornamos sempre
+
+37
+00:02:50.320 --> 00:02:55.320
+o ID e o nome, na verdade nós precisamos até conferir isso, porque eu acho que
+
+38
+00:02:55.320 --> 00:03:00.720
+tem uma dessas entidades relacionadas, nós estamos retornando simplesmente o ID, mas
+
+39
+00:03:00.720 --> 00:03:05.800
+isso é fácil de nós corrigirmos, tá. E aqui nós já temos um problema, um problema
+
+40
+00:03:05.800 --> 00:03:10.840
+que eu não havia mencionado. Bom, para gênero e categoria nós precisamos do ID
+
+41
+00:03:10.840 --> 00:03:16.160
+do nome, porém para Cast Members nós precisamos de ID, nome e de tipo, nós temos
+
+42
+00:03:16.160 --> 00:03:20.600
+aquela propriedade Type que indica se aquele membro de elenco é um ator ou é
+
+43
+00:03:20.600 --> 00:03:27.040
+um diretor. A questão é que nós não recebemos essa propriedade da API, por
+
+44
+00:03:27.040 --> 00:03:30.800
+isso nós iremos utilizar uma outra abordagem aqui, nós teremos um passo
+
+45
+00:03:30.800 --> 00:03:35.960
+adicional na verdade, que é o seguinte, após nós recebermos as informações do
+
+46
+00:03:35.960 --> 00:03:41.520
+vídeo, nós iremos obter ali os IDs dos Cast Members relacionados e com esses
+
+47
+00:03:41.520 --> 00:03:47.360
+IDs nós vamos buscar as informações dos Cast Members lá no Elasticsearch, já
+
+48
+00:03:47.360 --> 00:03:52.200
+que nós devemos já ter essas entidades salvas no Elasticsearch, uma vez que
+
+49
+00:03:52.200 --> 00:03:58.000
+para eu criar um vídeo com Cast Members relacionados, esses Cast Members já
+
+50
+00:03:58.000 --> 00:04:02.200
+deveriam ter sido criados anteriormente, nós já deveríamos ter recebido um
+
+51
+00:04:02.200 --> 00:04:06.440
+evento de criação de Cast Member anteriormente e é por isso que nós
+
+52
+00:04:06.440 --> 00:04:10.120
+devemos ter essas informações lá no Elasticsearch, claro que pode ter
+
+53
+00:04:10.120 --> 00:04:14.440
+acontecido um erro, no momento de nós criarmos esse Cast Member por algum
+
+54
+00:04:14.440 --> 00:04:19.640
+motivo, aconteceu algum problema, então essa mensagem foi para a DLQ e no
+
+55
+00:04:19.640 --> 00:04:22.840
+momento de criar um vídeo relacionado a esses membros de elenco nós podemos ter
+
+56
+00:04:22.840 --> 00:04:28.640
+um erro, mas nós precisamos analisar aí a DLQ, isso aí já é um problema já
+
+57
+00:04:28.640 --> 00:04:33.400
+previsto, então nós faremos o seguinte, já que esse Video Model Output
+
+58
+00:04:33.400 --> 00:04:41.200
+Relation, ele será de fato utilizado somente para categorias e
+
+59
+00:04:41.200 --> 00:04:48.720
+também para gêneros, nós iremos ter dois métodos auxiliares aqui dentro, que vão
+
+60
+00:04:48.720 --> 00:04:54.520
+transformar esse objeto Video Model Output Relation em categoria e gênero, são
+
+61
+00:04:54.520 --> 00:04:58.280
+os objetos de domínio e nós teremos algo bem semelhante também para Video
+
+62
+00:04:58.280 --> 00:05:02.760
+Model Output, eu vou colocar aqui primeiro todas as propriedades, são
+
+63
+00:05:02.760 --> 00:05:06.040
+aquelas propriedades que nós já inclusive utilizamos dentro de Video Consumer
+
+64
+00:05:06.040 --> 00:05:10.560
+Task Feature, nós podemos verificar aqui que agora nós já não temos erro, mas nós
+
+65
+00:05:10.560 --> 00:05:14.280
+já iremos também adicionar aquele método que mapeia para um objeto de
+
+66
+00:05:14.280 --> 00:05:18.760
+domínio, mapeia para um objeto de vídeo, mas agora nós não temos todas as
+
+67
+00:05:18.760 --> 00:05:22.440
+informações de Cast Members, nós precisamos também do Type, por isso nós vamos
+
+68
+00:05:22.440 --> 00:05:29.720
+receber Cast Members aqui do exterior, nós vamos receber aqui esse Array de Cast Members
+
+69
+00:05:29.720 --> 00:05:34.120
+de fora, quando nós formos criar a nossa instância de vídeo, deixa eu importar
+
+70
+00:05:34.120 --> 00:05:40.760
+todos os Usings aqui que nós precisamos, e beleza, nós já não temos
+
+71
+00:05:40.760 --> 00:05:45.840
+mais nenhum erro aqui e temos útil vídeo criados, então espero que tenha
+
+72
+00:05:45.840 --> 00:05:50.400
+ficado claro essa parte aqui que nós precisamos de consultar Cast Members
+
+73
+00:05:50.400 --> 00:05:55.040
+exteriormente, já que nós não temos a propriedade Type aqui em Video Model
+
+74
+00:05:55.040 --> 00:05:59.160
+Output Relation, nós não recebemos da nossa API, então nós precisamos de buscar
+
+75
+00:05:59.160 --> 00:06:04.000
+todos esses Cast Members lá no Elasticsearch, após buscar no Elasticsearch
+
+76
+00:06:04.000 --> 00:06:08.680
+basta nós passarmos o resultado dos Cast Members aqui pra
+
+77
+00:06:08.680 --> 00:06:15.000
+dentro deste método e nós receberemos de volta um vídeo do nosso domínio, beleza?
+
+78
+00:06:15.520 --> 00:06:21.080
+Então, finalizando essa parte de Models aqui, agora sim, vamos de fato implementar
+
+79
+00:06:21.080 --> 00:06:26.480
+todos os nossos testes, vídeo Consumer Test. Para que a gente não perca muito tempo, eu já vou
+
+80
+00:06:26.480 --> 00:06:30.960
+copiar toda a implementação que eu havia desenvolvido aqui anteriormente e vou
+
+81
+00:06:30.960 --> 00:06:35.000
+colar aqui neste arquivo. Eu sugiro que você tente implementar esses
+
+82
+00:06:35.000 --> 00:06:39.920
+testes por você mesmo, já fizemos esse tipo de testes várias vezes, nós podemos
+
+83
+00:06:39.920 --> 00:06:44.800
+utilizar a classe Genuine Consumer Test como referência, já que é a mais próxima
+
+84
+00:06:45.000 --> 00:06:48.280
+já que nós temos requerimentos parecidos, porém aqui nós temos uma
+
+85
+00:06:48.280 --> 00:06:53.120
+complexidade a menos, que é o fato de que nós não precisamos de manipular
+
+86
+00:06:53.120 --> 00:06:58.120
+eventos de uma outra tabela, somente de uma única tabela. Então, tente fazer aí e
+
+87
+00:06:58.120 --> 00:07:03.680
+depois você volte e assista a minha abordagem, a minha solução, beleza?
+
+88
+00:07:03.680 --> 00:07:08.600
+Então, vamos lá. Aqui eu vou importar agora todos os Usings que não foram encontrados,
+
+89
+00:07:08.600 --> 00:07:15.200
+que nós não importamos ainda. Aqui eu tenho alguns erros, deixa eu verificar aqui.
+
+90
+00:07:15.200 --> 00:07:20.600
+Primeiro, o JSON Serializer, por algum motivo ele não importou o SystemText.json
+
+91
+00:07:20.600 --> 00:07:25.600
+Então, deixa eu adicionar este Using aqui manualmente.
+
+92
+00:07:25.600 --> 00:07:30.600
+GetValidVideo, nós não temos este método na nossa Feature, então deixa eu criar,
+
+93
+00:07:30.600 --> 00:07:37.600
+deixa eu passar este método, deixa eu ir lá, deixa eu navegar até Video Consumer Test Feature,
+
+94
+00:07:37.600 --> 00:07:44.600
+beleza? E aqui, então, nós teremos GetValidVideo, que o próprio Copilot já sugeriu para mim,
+
+95
+00:07:44.600 --> 00:07:51.600
+Data Generator, GetValidVideo, passando ID. Perfeito, ao voltar aqui nós já não temos mais este erro,
+
+96
+00:07:51.600 --> 00:07:55.600
+porém agora nós temos um erro aqui do Serializer Configuration.
+
+97
+00:07:55.600 --> 00:08:00.600
+Ah, sim, porque nós temos em dois projetos diferentes, mas neste caso nós vamos utilizar
+
+98
+00:08:00.600 --> 00:08:03.600
+aqui as configurações do projeto de HTTP Clients.
+
+99
+00:08:03.600 --> 00:08:07.600
+Nós temos um Response aqui que provavelmente deu conflito também,
+
+100
+00:08:07.600 --> 00:08:13.600
+e nós precisamos do Response do WireMock, beleza? Agora já não temos mais nenhum erro.
+
+101
+00:08:13.600 --> 00:08:16.600
+Então, vamos verificar aqui o que nós estamos fazendo.
+
+102
+00:08:16.600 --> 00:08:24.600
+Nós temos um primeiro método, que é uma Theory, onde nós testamos os eventos de criação ou de leitura.
+
+103
+00:08:24.600 --> 00:08:29.600
+Lembrando que eventos de leitura são o Snapshot que o Debian tira no primeiro momento,
+
+104
+00:08:29.600 --> 00:08:33.600
+quando ele se conecta pela primeira vez, ou então quando há algum erro,
+
+105
+00:08:33.600 --> 00:08:39.600
+quando ele perde o offset lido, quando ele tem um offset ali salvo,
+
+106
+00:08:39.600 --> 00:08:43.600
+porém este offset não se encontra nos arquivos de log lá do banco de dados,
+
+107
+00:08:43.600 --> 00:08:48.600
+então ele tira novamente o Snapshot, e são nestas situações que nós recebemos este evento de read,
+
+108
+00:08:48.600 --> 00:08:52.600
+e neste caso nós queremos salvar o vídeo quando isso acontecer.
+
+109
+00:08:52.600 --> 00:08:56.600
+Então vamos entender aqui. Primeiro nós criamos uma mensagem válida,
+
+110
+00:08:56.600 --> 00:09:00.600
+em seguida nós criamos um vídeo válido, um vídeo do nosso domínio,
+
+111
+00:09:00.600 --> 00:09:06.600
+em seguida nós temos aqui CastMembers, onde nós fazemos uma projeção de todos os membros de elenco,
+
+112
+00:09:06.600 --> 00:09:14.600
+mas nós estamos transformando estes membros de elenco em objetos do tipo CastMemberModel.
+
+113
+00:09:14.600 --> 00:09:18.600
+E por que nós fazemos isso? Porque nós precisamos indexá-los lá no Elasticsearch.
+
+114
+00:09:18.600 --> 00:09:25.600
+Lembra que eu disse anteriormente que nós vamos precisar consultar os membros de elenco lá no Elasticsearch?
+
+115
+00:09:25.600 --> 00:09:30.600
+É por isso que nós precisamos tê-los aqui. Aqui eu dou um refresh no nosso índice,
+
+116
+00:09:30.600 --> 00:09:37.600
+em seguida nós utilizamos este método auxiliar para obter um response da nossa API,
+
+117
+00:09:37.600 --> 00:09:46.600
+um response aqui de exemplo, a partir deste vídeo, nós então fazemos a serialização deste API response,
+
+118
+00:09:46.600 --> 00:09:54.600
+e então configuramos o nosso mock, para que sempre que for realizada uma chamada para vídeos barra vídeo ID,
+
+119
+00:09:54.600 --> 00:10:02.600
+especificamente o ID deste vídeo, a gente receba aqui este response específico,
+
+120
+00:10:02.600 --> 00:10:08.600
+é um response com status code 200, com content-type application, application JSON,
+
+121
+00:10:08.600 --> 00:10:11.600
+e com este API response body que nós setamos.
+
+122
+00:10:11.600 --> 00:10:15.600
+Interessante notar que nós colocamos também aqui com este header específico.
+
+123
+00:10:15.600 --> 00:10:20.600
+O que significa isso? Significa que se nós não passarmos o token de atualização,
+
+124
+00:10:20.600 --> 00:10:23.600
+o nosso mock não vai funcionar, ele não vai retornar 200.
+
+125
+00:10:23.600 --> 00:10:33.600
+E aí nós falamos que, dado este request, é para que o nosso mock responda com este response específico.
+
+126
+00:10:33.600 --> 00:10:39.600
+Pronto, já temos aqui todo o nosso arrange, todas as nossas configurações,
+
+127
+00:10:39.600 --> 00:10:45.600
+em seguida nós publicamos a nossa mensagem, aguardamos aqui dois segundos para que ela seja processada,
+
+128
+00:10:45.600 --> 00:10:48.600
+então passamos para a parte de verificação, para os nossos asserts.
+
+129
+00:10:48.600 --> 00:10:54.600
+Nós primeiro tentamos obter o vídeo a partir do Elasticsearch, utilizando aqui o ID,
+
+130
+00:10:54.600 --> 00:10:56.600
+então nós vamos lá no Elasticsearch e verificamos.
+
+131
+00:10:56.600 --> 00:11:02.600
+Existe um vídeo com esse ID salvo? Nós verificamos isso a partir do found should be true.
+
+132
+00:11:02.600 --> 00:11:09.600
+Em seguida nós verificamos se as informações salvas no Elasticsearch são as informações corretas,
+
+133
+00:11:09.600 --> 00:11:11.600
+então aquela verificação normal.
+
+134
+00:11:11.600 --> 00:11:18.600
+O interessante aqui é que nós verificamos castmembers, que deve ser equivalente a ID, name e type,
+
+135
+00:11:18.600 --> 00:11:23.600
+então aqui nós estamos verificando se o tipo também foi salvo corretamente a partir dos castmembers
+
+136
+00:11:23.600 --> 00:11:27.600
+que nós criamos aqui, que nós projetamos aqui.
+
+137
+00:11:27.600 --> 00:11:33.600
+Beleza, além disso nós verificamos aqui as entradas, verificamos se foram feitas as chamadas corretamente.
+
+138
+00:11:33.600 --> 00:11:39.600
+E perfeito, esse primeiro cenário aqui nós já entendemos, é semelhante aos outros que nós fizemos.
+
+139
+00:11:39.600 --> 00:11:45.600
+Agora nós testamos também o update, que é praticamente a mesma coisa, o que muda aqui é a nossa operação.
+
+140
+00:11:45.600 --> 00:11:49.600
+E nós também, para nós simularmos um cenário mais próximo da vida real,
+
+141
+00:11:49.600 --> 00:11:56.600
+nós estamos indexando alguns vídeos anteriormente e nós utilizamos o ID de um vídeo que já está indexado,
+
+142
+00:11:56.600 --> 00:11:59.600
+para que a gente verifique se vai funcionar corretamente também.
+
+143
+00:11:59.600 --> 00:12:03.600
+Então as configurações são exatamente as mesmas e as verificações também.
+
+144
+00:12:03.600 --> 00:12:08.600
+E por fim temos o delete, que é o mais simples de todos, onde nós geramos uma lista de exemplos,
+
+145
+00:12:08.600 --> 00:12:13.600
+indexamos essa lista, pegamos um vídeo qualquer aí dessa lista,
+
+146
+00:12:13.600 --> 00:12:21.600
+então mandamos uma mensagem aqui de delete com o ID deste exemplo que nós utilizamos aqui, que nós escolhemos.
+
+147
+00:12:21.600 --> 00:12:29.600
+Publicamos a mensagem, aguardamos 10 segundos, eu não sei porque está 10 aqui, deixa eu alterar para 2 segundos,
+
+148
+00:12:29.600 --> 00:12:35.600
+não precisa disso tudo, se nós precisarmos, se nós vermos aqui que não é suficiente, depois nós alteramos.
+
+149
+00:12:35.600 --> 00:12:39.600
+E aqui nós verificamos então que não há nenhum vídeo persistido com esse ID,
+
+150
+00:12:39.600 --> 00:12:43.600
+depois de a mensagem ter sido processada, certo?
+
+151
+00:12:43.600 --> 00:12:49.600
+Então foi muita coisa nessa aula, mas são todos tópicos muito importantes,
+
+152
+00:12:49.600 --> 00:12:51.600
+eu espero que você tenha gostado.
+
+153
+00:12:51.600 --> 00:12:55.600
+Antes de nós finalizarmos, deixa eu só verificar aqui em General Consumer Testes,
+
+154
+00:12:55.600 --> 00:12:59.600
+nós temos esse espaço de 10 segundos também, por algum motivo passou 10 segundos aqui,
+
+155
+00:12:59.600 --> 00:13:03.600
+e isso faz com que os nossos testes demorem bem mais a serem executados,
+
+156
+00:13:03.600 --> 00:13:09.600
+então deixa eu só conferir se nós não temos mais nenhuma ocorrência dessa de 10 segundos aqui.
+
+157
+00:13:09.600 --> 00:13:11.600
+Beleza, 2 segundos, tudo certo.
+
+158
+00:13:11.600 --> 00:13:17.600
+E assim, nós finalizamos mais uma aula, na próxima aula nós iremos começar de fato com as implementações,
+
+159
+00:13:17.600 --> 00:13:20.600
+eu espero que você tenha gostado, vejo você na nossa próxima aula.
+

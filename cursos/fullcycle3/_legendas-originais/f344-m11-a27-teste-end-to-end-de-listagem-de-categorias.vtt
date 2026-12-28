@@ -1,0 +1,638 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.200
+Alvo das Belezas, continuamos essa saga aqui no nosso Codefix,
+
+2
+00:00:03.320 --> 00:00:04.800
+nossa admin do catálogo.
+
+3
+00:00:04.920 --> 00:00:06.920
+Agora vamos para o teste Entity-Wind
+
+4
+00:00:07.060 --> 00:00:09.160
+da listagem de categorias
+
+5
+00:00:09.300 --> 00:00:10.860
+que vai envolver todos aqueles filtros,
+
+6
+00:00:11.000 --> 00:00:13.660
+paginação, ordenação e tudo mais.
+
+7
+00:00:13.800 --> 00:00:16.300
+Aqui nós temos uma pequena cilada,
+
+8
+00:00:16.420 --> 00:00:20.000
+justamente porque nós trocamos o banco de dados.
+
+9
+00:00:20.120 --> 00:00:22.260
+A gente não está usando mais o SQLite,
+
+10
+00:00:22.400 --> 00:00:24.000
+está usando o MySQL.
+
+11
+00:00:24.120 --> 00:00:26.120
+Então, vamos para o VS Code.
+
+12
+00:00:26.260 --> 00:00:28.460
+No momento, o teste está passando.
+
+13
+00:00:30.760 --> 00:00:33.760
+Eu fiz uma modificação dentro do repositório
+
+14
+00:00:33.900 --> 00:00:37.900
+do SQLite aqui.
+
+15
+00:00:40.960 --> 00:00:42.260
+Inclusive,
+
+16
+00:00:45.000 --> 00:00:47.460
+será que eu consigo...
+
+17
+00:00:51.100 --> 00:00:53.960
+Se eu desfazer, não sei se eu consigo refazer de volta.
+
+18
+00:00:55.160 --> 00:00:58.260
+Vamos pegar a linha conforme ela estava antes.
+
+19
+00:01:00.500 --> 00:01:02.060
+Posso até deixar comentado, né?
+
+20
+00:01:02.200 --> 00:01:03.260
+Opa, espera aí.
+
+21
+00:01:04.660 --> 00:01:06.660
+Não é isso, é essa aqui.
+
+22
+00:01:07.960 --> 00:01:09.460
+Não deixa eu pegar a linha?
+
+23
+00:01:14.760 --> 00:01:15.960
+Deixa eu copiar.
+
+24
+00:01:17.000 --> 00:01:19.060
+Isso aqui eu volto, não tem problema.
+
+25
+00:01:22.460 --> 00:01:24.460
+Então, essa aqui vai ficar comentada.
+
+26
+00:01:26.000 --> 00:01:27.760
+Isso aqui que eu adicionei não tem problema.
+
+27
+00:01:27.900 --> 00:01:29.560
+Agora, vamos fazer aqui o seguinte.
+
+28
+00:01:30.060 --> 00:01:31.820
+Eu vou salvar novamente.
+
+29
+00:01:35.420 --> 00:01:38.620
+A gente vai ver que o list vai dar zebra.
+
+30
+00:01:42.620 --> 00:01:44.120
+Vamos só dar uma olhadinha aqui.
+
+31
+00:01:44.260 --> 00:01:45.320
+O erro não é muito...
+
+32
+00:01:45.460 --> 00:01:49.120
+Agora que ele está aqui presente na minha cabeça,
+
+33
+00:01:49.260 --> 00:01:50.420
+é fácil falar isso,
+
+34
+00:01:50.560 --> 00:01:53.220
+mas ele não seria muito complicado de identificar
+
+35
+00:01:53.360 --> 00:01:55.420
+se você tivesse um pouco de atenção.
+
+36
+00:01:55.860 --> 00:01:56.820
+Então, ele está falando,
+
+37
+00:01:56.820 --> 00:02:01.280
+olha, eu tenho a comparação aqui de dois registros de categoria,
+
+38
+00:02:01.420 --> 00:02:06.580
+o esperado e o que veio lá do Response Board.
+
+39
+00:02:06.720 --> 00:02:09.080
+Quando a gente olha para o nome da categoria,
+
+40
+00:02:09.520 --> 00:02:11.680
+eu estou esperando três A maiúsculos,
+
+41
+00:02:11.820 --> 00:02:16.480
+e depois com um A em minúsculo no meio.
+
+42
+00:02:16.620 --> 00:02:19.080
+E o primeiro que ele veio foi com um A minúsculo
+
+43
+00:02:19.220 --> 00:02:21.580
+e depois com um A maiúsculo.
+
+44
+00:02:21.780 --> 00:02:26.740
+E aqui nós temos, obviamente, um problema na ordenação.
+
+45
+00:02:27.880 --> 00:02:29.640
+O que é que ela acontece?
+
+46
+00:02:29.780 --> 00:02:36.840
+Porque a forma como o SQL lida com a ordenação
+
+47
+00:02:38.980 --> 00:02:40.440
+em volta de uma string
+
+48
+00:02:40.580 --> 00:02:43.840
+não é como o SQLite está lidando.
+
+49
+00:02:43.980 --> 00:02:45.540
+Então, está vendo como é importante?
+
+50
+00:02:45.680 --> 00:02:48.640
+A gente tem que ter teste do banco de dados de produção
+
+51
+00:02:48.640 --> 00:02:51.700
+e a gente tem que ter teste do banco de dados de produção.
+
+52
+00:02:51.840 --> 00:02:53.900
+Não tem como, é um risco muito grande.
+
+53
+00:02:54.340 --> 00:02:56.300
+Você estaria ordenando aqui,
+
+54
+00:02:56.940 --> 00:03:00.700
+claro que não teria muitos problemas para o caso aqui da categoria,
+
+55
+00:03:00.840 --> 00:03:03.000
+mas vamos supor que fosse outra coisa muito importante,
+
+56
+00:03:03.140 --> 00:03:06.700
+você estaria deixando de ordenar conforme esperado.
+
+57
+00:03:06.840 --> 00:03:09.500
+Poderia trazer vários problemas para o sistema.
+
+58
+00:03:11.640 --> 00:03:16.900
+Então, para a gente poder manter essa ordenação via ASCII,
+
+59
+00:03:17.000 --> 00:03:20.660
+eu criei aqui uma configuração que vai ser um other by,
+
+60
+00:03:20.800 --> 00:03:23.500
+que eu posso passar aqui qual é o banco de dados
+
+61
+00:03:24.460 --> 00:03:27.760
+e dentro os campos como que eu espero ordená-los.
+
+62
+00:03:28.300 --> 00:03:31.660
+Então, o name, que é o único campo que a gente está ordenando,
+
+63
+00:03:31.800 --> 00:03:35.000
+eu recebo qual é a direção que eu vou ordenar,
+
+64
+00:03:35.140 --> 00:03:36.700
+se é ASCII ou se é DESCII,
+
+65
+00:03:36.840 --> 00:03:40.500
+e aqui eu estou criando um SQL how,
+
+66
+00:03:40.640 --> 00:03:44.300
+esse literal aqui do SQLizing,
+
+67
+00:03:44.440 --> 00:03:45.840
+permite que a gente passe uma expressão,
+
+68
+00:03:45.940 --> 00:03:48.900
+essa expressão não vai ser interpretada,
+
+69
+00:03:49.040 --> 00:03:51.100
+ela vai ser passada direto para o banco de dados.
+
+70
+00:03:51.240 --> 00:03:55.000
+Então, a gente está passando aqui exatamente o sortedir,
+
+71
+00:03:55.140 --> 00:03:57.740
+eu posso concatenar dessa forma, tem que tomar cuidado,
+
+72
+00:03:57.880 --> 00:04:04.100
+porque a gente já fez todas as validações naquele filtro lá.
+
+73
+00:04:04.240 --> 00:04:08.240
+Se a gente passar qualquer coisa, ele vai sempre ter o ASCII ou DESCII.
+
+74
+00:04:08.900 --> 00:04:13.180
+Então, ele vai acabar fazendo um other by
+
+75
+00:04:16.840 --> 00:04:19.000
+other by name,
+
+76
+00:04:19.140 --> 00:04:21.700
+mas ele vai usar o modo binário.
+
+77
+00:04:22.540 --> 00:04:26.100
+Então, no modo binário, a gente continua trabalhando com ASCII.
+
+78
+00:04:27.640 --> 00:04:30.400
+A questão é, se eu não quiser trabalhar com o modo binário,
+
+79
+00:04:30.540 --> 00:04:34.140
+eu tenho que mudar a forma que o SQLite trabalha por padrão,
+
+80
+00:04:34.280 --> 00:04:36.540
+para que o teste de integração e o end-to-end
+
+81
+00:04:36.680 --> 00:04:38.940
+não tenha essa discrepância.
+
+82
+00:04:40.080 --> 00:04:43.400
+Então, com essa tabelinha aqui, temos um método aqui embaixo,
+
+83
+00:04:43.500 --> 00:04:45.460
+que é esse formato sort,
+
+84
+00:04:45.600 --> 00:04:48.900
+que vai receber qual é o campo que eu quero ordenar,
+
+85
+00:04:49.040 --> 00:04:50.660
+qual é a direção,
+
+86
+00:04:50.800 --> 00:04:55.840
+aí ele vai pegar aqui o dialeto do SQLite,
+
+87
+00:04:55.960 --> 00:04:59.900
+para saber qual é o banco de dados que a gente está utilizando,
+
+88
+00:05:00.040 --> 00:05:03.240
+eu vou ver se esse dialeto está presente lá no meu other by.
+
+89
+00:05:03.360 --> 00:05:06.340
+Ele está presente, tem o campo que eu quero ordenar, beleza.
+
+90
+00:05:06.460 --> 00:05:10.800
+Então, eu vou jogar o sortedir, que vai ser uma funçãozinha lá,
+
+91
+00:05:10.940 --> 00:05:13.240
+e aqui ele retorna para mim como vai ser o other by.
+
+92
+00:05:13.300 --> 00:05:16.000
+Caso contrário, ele mantém a forma convencional,
+
+93
+00:05:16.140 --> 00:05:17.140
+como a gente tem aqui.
+
+94
+00:05:17.280 --> 00:05:19.600
+Então, eu vou deixar isso aqui comentado,
+
+95
+00:05:19.740 --> 00:05:23.840
+e vou ativar a nossa nova forma agora.
+
+96
+00:05:24.980 --> 00:05:32.980
+Então, salvando aqui novamente e rodando o teste,
+
+97
+00:05:33.100 --> 00:05:35.800
+vai passar tudo. Aqui é o modo binário.
+
+98
+00:05:35.940 --> 00:05:39.300
+A gente pode usar esse modo binário para todas as strings,
+
+99
+00:05:39.440 --> 00:05:40.480
+que é uma forma de trabalhar.
+
+100
+00:05:40.600 --> 00:05:42.800
+Tem muita gente que não conhece que é possível
+
+101
+00:05:42.900 --> 00:05:44.060
+trabalhar dessa forma,
+
+102
+00:05:44.200 --> 00:05:49.760
+aí ele vai usar aqui o ASCII como referência
+
+103
+00:05:49.900 --> 00:05:52.540
+para poder fazer a comparação entre o A maiúsculo e o A minúsculo.
+
+104
+00:05:52.660 --> 00:05:53.660
+Beleza.
+
+105
+00:05:53.800 --> 00:05:57.840
+Já aqui no nosso teste de listagem,
+
+106
+00:05:58.960 --> 00:06:01.700
+nós temos esses cenários.
+
+107
+00:06:01.840 --> 00:06:04.760
+Primeiro, quando a gente está...
+
+108
+00:06:04.900 --> 00:06:08.700
+Ele precisa retornar categorias ordenadas pelo created at,
+
+109
+00:06:08.840 --> 00:06:11.460
+quando o request carry é vazio,
+
+110
+00:06:11.460 --> 00:06:12.520
+ou seja, não está passando nada ali,
+
+111
+00:06:12.660 --> 00:06:15.320
+a gente está vendo se ele está retornando com o created at.
+
+112
+00:06:15.460 --> 00:06:19.320
+E um segundo cenário, utilizando paginação, filter e sort.
+
+113
+00:06:19.460 --> 00:06:24.800
+E aí, é a mesma coisa que a gente fez exatamente lá no teste de integração,
+
+114
+00:06:24.920 --> 00:06:30.000
+porém, aqui avaliando para valer a requisição e a resposta HTTP.
+
+115
+00:06:30.120 --> 00:06:33.800
+Então, pega os dados do arrange,
+
+116
+00:06:33.920 --> 00:06:38.420
+tem o mapa de entidades e o arrange passa o arrange para o test hit.
+
+117
+00:06:38.520 --> 00:06:42.080
+Aí, nós vamos passar aqui os parâmetros.
+
+118
+00:06:44.180 --> 00:06:46.680
+Podemos usar o URL certify1 do JavaScript,
+
+119
+00:06:46.820 --> 00:06:48.980
+porque eu passo o objeto para ele.
+
+120
+00:06:49.120 --> 00:06:53.420
+Se eu passo um objeto assim, aí ele vai acabar retornando...
+
+121
+00:06:54.720 --> 00:06:56.680
+Ele não coloca a interrogação,
+
+122
+00:06:56.820 --> 00:06:59.820
+ele vai colocar assim, name é igual a xpto
+
+123
+00:06:59.960 --> 00:07:03.860
+e o outro parâmetro é igual ao valor.
+
+124
+00:07:04.480 --> 00:07:05.860
+Com a string, ele já faz essa conversão,
+
+125
+00:07:05.980 --> 00:07:07.820
+a gente está passando ele aqui.
+
+126
+00:07:08.060 --> 00:07:11.580
+E aí, eu quero avaliar se...
+
+127
+00:07:11.720 --> 00:07:15.060
+Aqui tem que tomar o cuidado, porque eu tenho o data e o mirror,
+
+128
+00:07:15.180 --> 00:07:20.760
+eu estou pegando cada entidade aqui do nosso mapa.
+
+129
+00:07:22.680 --> 00:07:23.920
+As entidades esperadas...
+
+130
+00:07:24.060 --> 00:07:25.560
+Ou melhor, na entidade do mapa, não.
+
+131
+00:07:25.680 --> 00:07:28.820
+A entidade do mapa está sendo só para poder criar aqui.
+
+132
+00:07:28.960 --> 00:07:32.220
+As entidades esperadas, porque dentro do arrange
+
+133
+00:07:33.120 --> 00:07:36.620
+eu tenho aqui as entidades esperadas,
+
+134
+00:07:37.360 --> 00:07:40.680
+eu vou precisar pegar cada uma,
+
+135
+00:07:41.720 --> 00:07:44.860
+criar o category output,
+
+136
+00:07:46.080 --> 00:07:49.060
+pegar o presenter
+
+137
+00:07:50.680 --> 00:07:52.520
+e depois fazer a conversão.
+
+138
+00:07:52.660 --> 00:07:54.120
+A gente está fazendo essa lógica aqui
+
+139
+00:07:54.260 --> 00:07:57.560
+para não ficar grande a situação
+
+140
+00:07:57.680 --> 00:08:01.180
+de adaptar os dados da categoria que vão ficar no data.
+
+141
+00:08:01.320 --> 00:08:05.220
+Já o mirror vai ser o mirror que está esperado aqui.
+
+142
+00:08:05.360 --> 00:08:06.520
+Então, é dessa forma.
+
+143
+00:08:06.660 --> 00:08:08.280
+Aí tem que ter o 200 ali também.
+
+144
+00:08:09.220 --> 00:08:10.480
+Aqui é a mesma coisa.
+
+145
+00:08:11.880 --> 00:08:13.580
+O teste é idêntico.
+
+146
+00:08:13.720 --> 00:08:15.720
+O que vai mudar é só o método da fixture,
+
+147
+00:08:15.860 --> 00:08:18.820
+porque aqui são os dados não ordenados
+
+148
+00:08:20.080 --> 00:08:21.380
+e a gente faz a avaliação ali.
+
+149
+00:08:21.520 --> 00:08:26.520
+Então, aqui a gente viu um benefício grande da fixture mais uma vez.
+
+150
+00:08:26.960 --> 00:08:29.760
+Porque olha o tamanho do teste, ele tem apenas 80 linhas.
+
+151
+00:08:29.880 --> 00:08:34.320
+Inclusive, dá para otimizar esse trecho de código aqui
+
+152
+00:08:34.420 --> 00:08:37.120
+e porque eles são idênticos, eu poderia criar uma função
+
+153
+00:08:37.680 --> 00:08:39.920
+e ele abstrai mais código ainda, enfim.
+
+154
+00:08:40.880 --> 00:08:43.380
+E aí isso favorece que a gente possa ir criando
+
+155
+00:08:43.520 --> 00:08:47.220
+mais e mais cenários aqui para poder fazer os nossos testes.
+
+156
+00:08:47.360 --> 00:08:48.360
+Show de bola, pessoal.
+
+157
+00:08:48.480 --> 00:08:52.980
+Então, vencemos o teste aqui de listagem de categorias.
+
+158
+00:08:53.120 --> 00:08:54.380
+Vamos evoluir nossa saga.
+
+159
+00:08:54.520 --> 00:08:56.420
+É isso aí e até a próxima.
+

@@ -1,0 +1,638 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.000
+Então vamos lá, mão na massa agora. O que a gente vai fazer? Vamos subir o nosso microencoder
+
+2
+00:00:05.000 --> 00:00:09.000
+que é um microencoder feito em Golang, aqui tem todo o passo a passo como que sobe ele
+
+3
+00:00:09.000 --> 00:00:13.000
+e é exatamente o que a gente vai fazer a partir de agora. Hoje ele está nesse GitHub que talvez
+
+4
+00:00:13.000 --> 00:00:18.000
+pode mudar, mas aí você dá uma conferida aqui na descrição, se você tem algum erro, enfim.
+
+5
+00:00:18.000 --> 00:00:22.000
+Então basicamente é esse o projeto que a gente vai subir, aqui tem todo o passo a passo,
+
+6
+00:00:22.000 --> 00:00:27.000
+como manda fazer o clone, etc, o arquivo .env, a gente vai fazer exatamente o que está mandando aqui.
+
+7
+00:00:27.000 --> 00:00:34.000
+Vamos colocar aqui, aqui no meu terminal, lembrando que eu trabalho no WSL2, super recomendo também
+
+8
+00:00:34.000 --> 00:00:41.000
+que você trabalhe. Vamos ver aqui para medir o cycle, como a gente está fazendo esse projeto,
+
+9
+00:00:41.000 --> 00:00:52.000
+vamos usar um bitclone. Beleza, a gente fez o clone dele, então cd micro-serviço-encoder,
+
+10
+00:00:52.000 --> 00:00:58.000
+vou aumentar essa fonte, volto para cá e vamos ver o que está mandando.
+
+11
+00:00:58.000 --> 00:01:06.000
+Então vamos criar aqui o nosso arquivo .env a partir do exemplo, pp.env-example para .env.
+
+12
+00:01:06.000 --> 00:01:14.000
+O próximo passo é subir aqui os nossos containers, antes de subir o container,
+
+13
+00:01:14.000 --> 00:01:29.000
+vamos abrir aqui no WSL2, vamos dar um clone de ponto, vai dar para abrir, beleza,
+
+14
+00:01:29.000 --> 00:01:37.000
+só quero mostrar algumas questões sobre justamente esse arquivo .env, são pontos bem importantes,
+
+15
+00:01:38.000 --> 00:01:47.000
+vamos ver aqui o nosso ponto doente, qual bucket eu vou utilizar, as conexões, questões de teste,
+
+16
+00:01:47.000 --> 00:01:52.000
+o que eu preciso usar aqui, aqui a gente vai ter que autorizar o nome do bucket,
+
+17
+00:01:52.000 --> 00:01:58.000
+lembra o bucket que a gente tem lá no nosso console, vamos abrir aqui para mostrar,
+
+18
+00:01:59.000 --> 00:02:00.000
+achou,
+
+19
+00:02:02.000 --> 00:02:03.000
+no console,
+
+20
+00:02:05.000 --> 00:02:10.000
+estou dentro do projeto, já estou dentro do projeto, foi aquilo que a gente fez,
+
+21
+00:02:10.000 --> 00:02:14.000
+foi onde fizemos o upload, vou vir aqui em cloud storage, você pode pesquisar por aqui,
+
+22
+00:02:15.000 --> 00:02:25.000
+e aqui dentro tem o nosso nome do bucket, a gente criou o bucket com o nome o cycle-micro-admin-storage,
+
+23
+00:02:25.000 --> 00:02:31.000
+então vamos copiar este nome daqui, bastante atenção nesse espaço, são processos bem delicados,
+
+24
+00:02:32.000 --> 00:02:37.000
+volto para cá para o nosso ponto .env, atualiza aqui o nome do bucket, qual que é o bucket de entrada,
+
+25
+00:02:37.000 --> 00:02:42.000
+qual que é o bucket de saída, é o mesmo no nosso caso, todas as configurações pode deixar ok,
+
+26
+00:02:42.000 --> 00:02:48.000
+aqui a senha do webtmq, ele sobe aqui um container, ele vai subir aqui um container do webtmq,
+
+27
+00:02:48.000 --> 00:02:53.000
+que é o que a gente vai precisar para testar, vou deixar aberta essa aqui também, beleza,
+
+28
+00:02:54.000 --> 00:03:02.000
+o host, que é o nome do container, o porta, vhost, appname, esses nomes aqui são bem importantes,
+
+29
+00:03:02.000 --> 00:03:09.000
+eu vou deixar de full, qual que é o nome do consumidor para este microserviço aqui,
+
+30
+00:03:09.000 --> 00:03:14.000
+eu vou deixar como de vídeos, então presta bastante atenção, e quando ele mandar,
+
+31
+00:03:14.000 --> 00:03:20.000
+ou seja, quando eu quiser mandar algo para este microserviço aqui, qual que é o nome da Qiwi que vai receber,
+
+32
+00:03:20.000 --> 00:03:25.000
+ou seja, qual é o nome da Qiwi que vai chegar nele, vai ser vídeos, vou chamar de microencoder,
+
+33
+00:03:26.000 --> 00:03:30.000
+e quando ele mandar, ou seja, quando eu notificar, sair dele e falar, olha eu acabei de processar o vídeo,
+
+34
+00:03:30.000 --> 00:03:38.000
+para qual vai ser a nossa, ou seja, o nosso route key, eu vou chamar ele de microencoder,
+
+35
+00:03:38.000 --> 00:03:42.000
+pode ser qualquer nome, acho que inclusive é interessante você modificando esses nomes para entender nessa dinâmica,
+
+36
+00:03:42.000 --> 00:03:47.000
+então isto aqui é para identificar o nome deste, ou seja, quando eu quiser comunicar com este microserviço,
+
+37
+00:03:47.000 --> 00:03:52.000
+este é o nome da Qiwi, e este aqui é o nome que ele vai falar, olha, eu estou mandando para esta aqui,
+
+38
+00:03:52.000 --> 00:03:56.000
+e ele vai falar, olha, este cara aqui, ele está inclusive mandando para essa exchange,
+
+39
+00:03:56.000 --> 00:04:04.000
+amq, amqp, amq.direct, estou mandando para este cara, e este aqui vai ser o nome daqui,
+
+40
+00:04:05.000 --> 00:04:12.000
+esta wrap.amq.dlx aqui, ele simplesmente, a gente tem que criar esta nossa, tem como a gente criar através do nosso larval,
+
+41
+00:04:12.000 --> 00:04:18.000
+ou seja, lá no nosso outro microserviço, que é o microcatálogo, tem como a gente criar o nosso exchange,
+
+42
+00:04:18.000 --> 00:04:24.000
+a gente pode criar isto, e já fazer o bind com esta nossa, esta carinha aqui, com o nosso vídeo,
+
+43
+00:04:24.000 --> 00:04:30.000
+ou seja, eu crio a exchange, e já faço o bind com a fila, tem como a gente fazer isso,
+
+44
+00:04:30.000 --> 00:04:35.000
+mas eu vou fazer manual exatamente como está mandando a própria documentação aqui deste nosso microserviço,
+
+45
+00:04:35.000 --> 00:04:41.000
+este aqui de go, vou deixar com o nome dlx mesmo, pode ser qualquer nome, pode ser qualquer nome,
+
+46
+00:04:41.000 --> 00:04:46.000
+se você quiser chamar ela de abacaxi dourado, pode chamar de abacaxi dourado.
+
+47
+00:04:46.000 --> 00:04:53.000
+Outra configuração extremamente importante é esta daqui, este bucket credentials.json,
+
+48
+00:04:53.000 --> 00:05:00.000
+então neste cara aqui vai ficar aquelas mesmas configurações para ter acesso ao nosso bucket da Google,
+
+49
+00:05:00.000 --> 00:05:02.000
+então é exatamente isso.
+
+50
+00:05:02.000 --> 00:05:06.000
+Então a gente já criou este arquivo, que é um dos processos que ele manda lá,
+
+51
+00:05:09.000 --> 00:05:14.000
+agora o conteúdo dele, aqui no ponto dele não precisa mudar mais nada,
+
+52
+00:05:14.000 --> 00:05:18.000
+aí o conteúdo deste cara aqui, eu tenho que pegar deste daqui,
+
+53
+00:05:18.000 --> 00:05:23.000
+o nosso larvel, gente armazenada em storage, dentro de cloud,
+
+54
+00:05:23.000 --> 00:05:30.000
+google cloud, copiei aqui, precisa, jogo para cá.
+
+55
+00:05:30.000 --> 00:05:32.000
+Perfeito.
+
+56
+00:05:32.000 --> 00:05:36.000
+Lembrando que este arquivo aqui não é versionado e não pode, você não pode versionar este arquivo,
+
+57
+00:05:36.000 --> 00:05:41.000
+então o que no microserviço está perfeito, é isso que eu preciso.
+
+58
+00:05:41.000 --> 00:05:45.000
+Então vamos voltar aqui para a documentação, só para a gente ver o que tem que fazer.
+
+59
+00:05:45.000 --> 00:05:47.000
+Um pouco de coisa.
+
+60
+00:05:47.000 --> 00:05:49.000
+Documentação, beleza.
+
+61
+00:05:49.000 --> 00:05:55.000
+Então o próximo passo é subir os containers, vamos subir aqui os containers, como manda,
+
+62
+00:05:55.000 --> 00:05:57.000
+então ctrl j,
+
+63
+00:05:59.000 --> 00:06:04.000
+subir, vamos aguardar ele criar aqui, no meu caso isso é rápido, porque eu já tenho todas as imagens criadas.
+
+64
+00:06:06.000 --> 00:06:08.000
+Criou, perfeito.
+
+65
+00:06:09.000 --> 00:06:11.000
+Próximo passo.
+
+66
+00:06:12.000 --> 00:06:16.000
+Eu posso acessar agora o nosso gerenciador do RaptMQ,
+
+67
+00:06:16.000 --> 00:06:19.000
+pode vir aqui, veja que ele expõe esta porta,
+
+68
+00:06:20.000 --> 00:06:22.000
+sac localhost,
+
+69
+00:06:25.000 --> 00:06:28.000
+vou fazer logout para não sair do zero, então qual que é o usuário?
+
+70
+00:06:28.000 --> 00:06:34.000
+RaptMQ, que é aquele usuário que está lá no nosso .info, então raptmq,
+
+71
+00:06:34.000 --> 00:06:36.000
+e o password raptmq.
+
+72
+00:06:36.000 --> 00:06:38.000
+Beleza, estou aqui dentro.
+
+73
+00:06:42.000 --> 00:06:43.000
+Exchange.
+
+74
+00:06:43.000 --> 00:06:47.000
+Veja que não tem aquela exchange DLS, ou seja, lembra aquela exchange que a gente criou aqui,
+
+75
+00:06:47.000 --> 00:06:50.000
+tem que ir, cadê, cadê, cadê, nosso .env,
+
+76
+00:06:50.000 --> 00:06:53.000
+dlex, nossa exchange,
+
+77
+00:06:53.000 --> 00:06:57.000
+lembra que essa exchange pode ter qualquer nome, só é importante você lembrar desse nome aqui depois.
+
+78
+00:06:57.000 --> 00:07:00.000
+Então veja, a gente tem que criar essa exchange, então vamos criar ela,
+
+79
+00:07:00.000 --> 00:07:04.000
+como eu disse, eu poderia criar ela também a partir do nosso micro-serviço do larval.
+
+80
+00:07:04.000 --> 00:07:08.000
+Se eu conseguir fazer isso, eu vou mostrar inclusive como é prático fazer isso lá.
+
+81
+00:07:09.000 --> 00:07:12.000
+Então você vai vir aqui em exchange, vamos chamar a nossa exchange,
+
+82
+00:07:12.000 --> 00:07:14.000
+ela tem que ser do tipo, veja bastante,
+
+83
+00:07:14.000 --> 00:07:17.000
+ele fala aqui, ela tem que ser do tipo fanout,
+
+84
+00:07:17.000 --> 00:07:19.000
+ela é do tipo fanout,
+
+85
+00:07:20.000 --> 00:07:23.000
+pronto, temos a nossa exchange do tipo fanout.
+
+86
+00:07:25.000 --> 00:07:28.000
+A kiwi, a partir do momento que a gente rodar ele vai criar a nossa kiwi,
+
+87
+00:07:28.000 --> 00:07:31.000
+o nome da nossa kiwi é chamada videos,
+
+88
+00:07:31.000 --> 00:07:34.000
+depois a gente vai fazer o bind dessa nossa kiwi,
+
+89
+00:07:34.000 --> 00:07:36.000
+com a nossa exchange,
+
+90
+00:07:36.000 --> 00:07:39.000
+é importante, não esqueça isso, senão não vai dar certo.
+
+91
+00:07:39.000 --> 00:07:42.000
+Sem seguir esse passo a passo, exatamente o que eu estou fazendo aqui, bem delicado,
+
+92
+00:07:42.000 --> 00:07:44.000
+não vai funcionar.
+
+93
+00:07:44.000 --> 00:07:47.000
+Beleza, fiz isso, agora o que a gente vai fazer?
+
+94
+00:07:47.000 --> 00:07:50.000
+Vamos voltar lá para a documentação, para ver o que ele está mandando fazer aqui.
+
+95
+00:07:53.000 --> 00:07:56.000
+Aqui ele está falando que não precisa de criar um route aqui, beleza.
+
+96
+00:07:58.000 --> 00:08:03.000
+Agora é simplesmente rodar aqui o nosso make server.
+
+97
+00:08:03.000 --> 00:08:06.000
+Esse boneco aqui, esse encoder new app,
+
+98
+00:08:06.000 --> 00:08:09.000
+é o nome do container,
+
+99
+00:08:09.000 --> 00:08:11.000
+se você copiar com o comando make server,
+
+100
+00:08:11.000 --> 00:08:13.000
+vai compilar ali o google land,
+
+101
+00:08:13.000 --> 00:08:15.000
+não ctrl j,
+
+102
+00:08:15.000 --> 00:08:17.000
+coloca o nome aqui do nosso serviço,
+
+103
+00:08:17.000 --> 00:08:19.000
+coloque esse nome aqui,
+
+104
+00:08:20.000 --> 00:08:23.000
+docker, exec,
+
+105
+00:08:25.000 --> 00:08:29.000
+esse aqui é o nome do nosso container app,
+
+106
+00:08:29.000 --> 00:08:32.000
+e o comando aqui é make server.
+
+107
+00:08:32.000 --> 00:08:35.000
+Então, make server.
+
+108
+00:08:37.000 --> 00:08:40.000
+Veja, estou rodando o comando make server lá dentro desse container,
+
+109
+00:08:40.000 --> 00:08:42.000
+estou fazendo aqui, compilando ele, bonitinho.
+
+110
+00:08:42.000 --> 00:08:45.000
+A primeira vez que eu rodo, no teste que eu fiz, duas vezes, ele deu erro.
+
+111
+00:08:45.000 --> 00:08:47.000
+Então, o que eu recomendo você fazer?
+
+112
+00:08:47.000 --> 00:08:50.000
+Roda, ctrl c, mata o processo, roda de novo.
+
+113
+00:08:51.000 --> 00:08:53.000
+Vou tentar aqui para a gente ver.
+
+114
+00:08:57.000 --> 00:08:59.000
+Vamos aguardar aqui.
+
+115
+00:09:03.000 --> 00:09:05.000
+Terminou aqui.
+
+116
+00:09:05.000 --> 00:09:07.000
+Eu pausei o vídeo, veja que
+
+117
+00:09:07.000 --> 00:09:09.000
+deu uns erros, como eu disse,
+
+118
+00:09:09.000 --> 00:09:11.000
+não ctrl c, e roda de novo.
+
+119
+00:09:12.000 --> 00:09:14.000
+Veja que o servidor agora está rodando.
+
+120
+00:09:14.000 --> 00:09:16.000
+Então, toda vez, o que a gente precisa ter?
+
+121
+00:09:16.000 --> 00:09:18.000
+Não esqueça, inclusive eu sugiro que você abra um terminal,
+
+122
+00:09:18.000 --> 00:09:20.000
+e deixe esse comando aqui rodando.
+
+123
+00:09:20.000 --> 00:09:22.000
+Então, docker exec, o nome do container ali,
+
+124
+00:09:22.000 --> 00:09:24.000
+você pode pegar o container id,
+
+125
+00:09:24.000 --> 00:09:26.000
+tanto faz, o nome do container,
+
+126
+00:09:26.000 --> 00:09:28.000
+make server.
+
+127
+00:09:28.000 --> 00:09:30.000
+Então, com isso você vai ter o serviço de microencoder em pé.
+
+128
+00:09:30.000 --> 00:09:32.000
+Então, faz as configurações certinhas.
+
+129
+00:09:32.000 --> 00:09:34.000
+Esse é o ponto.
+
+130
+00:09:34.000 --> 00:09:36.000
+Faz as configurações certinhas,
+
+131
+00:09:36.000 --> 00:09:38.000
+cria o exchange, faz o bind.
+
+132
+00:09:38.000 --> 00:09:40.000
+Ah, está faltando o bind, eu ia esquecendo.
+
+133
+00:09:40.000 --> 00:09:42.000
+Agora a gente vai fazer o bind da fila.
+
+134
+00:09:42.000 --> 00:09:44.000
+Veja que criou a nossa fila,
+
+135
+00:09:44.000 --> 00:09:46.000
+chamada videos, como eu disse.
+
+136
+00:09:46.000 --> 00:09:48.000
+Então, vou clicar nela aqui.
+
+137
+00:09:48.000 --> 00:09:50.000
+Aqui embaixo, a gente vai fazer o bind.
+
+138
+00:09:50.000 --> 00:09:52.000
+Veja que não tem um bind com nada.
+
+139
+00:09:52.000 --> 00:09:54.000
+Lembra que a nossa
+
+140
+00:09:54.000 --> 00:09:56.000
+exchange lá chama dlx.
+
+141
+00:09:56.000 --> 00:09:58.000
+Vamos colocar dlx.
+
+142
+00:09:58.000 --> 00:10:00.000
+Não tem nenhum route key,
+
+143
+00:10:00.000 --> 00:10:02.000
+e manda fazer o bind.
+
+144
+00:10:02.000 --> 00:10:04.000
+Só isso. Não esqueça isso daqui.
+
+145
+00:10:04.000 --> 00:10:06.000
+Quase que eu deixei passar batido também.
+
+146
+00:10:06.000 --> 00:10:08.000
+Então, feito esse processo,
+
+147
+00:10:08.000 --> 00:10:10.000
+criou o exchange, criou a nossa query,
+
+148
+00:10:10.000 --> 00:10:12.000
+ou seja, o próprio micro-serviço da query
+
+149
+00:10:12.000 --> 00:10:14.000
+chamada video. Fez o bind das duas,
+
+150
+00:10:14.000 --> 00:10:16.000
+é isso.
+
+151
+00:10:16.000 --> 00:10:18.000
+Os dados do .exe estão ok, e você vai
+
+152
+00:10:18.000 --> 00:10:20.000
+ter esse servidorzinho aqui, esse comando rodando.
+
+153
+00:10:20.000 --> 00:10:22.000
+Então, deixe o terminal ali do lado aberto,
+
+154
+00:10:22.000 --> 00:10:24.000
+enfim, dá seus folhos.
+
+155
+00:10:24.000 --> 00:10:26.000
+Então, faz esse aqui, ele está rodando,
+
+156
+00:10:26.000 --> 00:10:28.000
+porque a gente vai precisar disso daqui rodando
+
+157
+00:10:28.000 --> 00:10:30.000
+para conseguir testar, para ele conseguir
+
+158
+00:10:30.000 --> 00:10:32.000
+processar os vídeos.
+
+159
+00:10:32.000 --> 00:10:34.000
+Então é isso aí, e bora para a nossa próxima aula.
+

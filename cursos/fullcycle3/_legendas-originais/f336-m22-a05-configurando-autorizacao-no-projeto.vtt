@@ -1,0 +1,1046 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:08.000
+Olá pessoal, sejam muito bem-vindos a mais uma aula aqui do nosso curso e na aula de hoje nós iremos finalmente habilitar a autorização do nosso projeto.
+
+2
+00:00:08.000 --> 00:00:12.000
+Dessa forma o usuário, além de estar autenticado, ele também precisa estar autorizado.
+
+3
+00:00:12.000 --> 00:00:18.000
+Ele também precisa ter as permissões corretas para cada um dos endpoints que ele deseja acessar.
+
+4
+00:00:18.000 --> 00:00:22.000
+Beleza? Mas antes eu gostaria de executar a aplicação aqui pra vocês.
+
+5
+00:00:22.000 --> 00:00:27.000
+Vou rodar aqui no Docker. Lembrando que nós já temos a autenticação habilitada, nós habilitamos na aula anterior.
+
+6
+00:00:27.000 --> 00:00:33.000
+E eu gostaria de colocar um breakpoint em um dos nossos controllers, mais especificamente aqui no Cast Members.
+
+7
+00:00:33.000 --> 00:00:37.000
+Vou aqui colocar um breakpoint dentro do método de listagem.
+
+8
+00:00:37.000 --> 00:00:41.000
+Então aqui no método list, coloquei um breakpoint.
+
+9
+00:00:41.000 --> 00:00:46.000
+Eu vou obter um token, na verdade já tem um token aqui que eu já havia obtido anteriormente.
+
+10
+00:00:46.000 --> 00:00:50.000
+Mostrei pra vocês a forma como nós conseguimos obter, certo?
+
+11
+00:00:50.000 --> 00:00:57.000
+Eu estou aqui com o usuário classifier. O usuário classifier, conforme nós definimos, ele possui acesso simplesmente aos endpoints relacionados.
+
+12
+00:00:57.000 --> 00:00:59.000
+A categorias e a gêneros.
+
+13
+00:00:59.000 --> 00:01:06.000
+Então nós criamos aí essa hierarquia, esses grupos aí, fictícios, nas últimas aulas,
+
+14
+00:01:06.000 --> 00:01:10.000
+pra que a gente conseguisse ilustrar todos esses conceitos de autorização.
+
+15
+00:01:10.000 --> 00:01:17.000
+Beleza, então eu tenho aqui o access token. Lembrando que nós temos que obter esse access token a partir de um dos nossos containers rodando na mesma rede
+
+16
+00:01:17.000 --> 00:01:26.000
+que está rodando o kikloke, porque nós precisamos fazer a chamada passando o hostname kikloke 2.8080, que é o audience correto.
+
+17
+00:01:26.000 --> 00:01:32.000
+Então vou copiar aqui, e eu já estou com o Swagger aberto, o Swagger já abriu aqui pra mim.
+
+18
+00:01:32.000 --> 00:01:35.000
+Vou só redimensionar a janela aqui do navegador.
+
+19
+00:01:35.000 --> 00:01:42.000
+Em autorize eu vou colar o token que nós obtivemos, vou fechar e vou chamar o Cast Member.
+
+20
+00:01:43.000 --> 00:01:49.000
+Beleza, nós já voltamos aqui pro Visual Studio, a execução já parou no breakpoint que nós colocamos.
+
+21
+00:01:49.000 --> 00:01:54.000
+Agora eu vou abrir aqui a janela de watch, pra que nós coloquemos aqui algumas variáveis,
+
+22
+00:01:54.000 --> 00:01:58.000
+chamemos alguns métodos pra que a gente consiga entender o que está acontecendo.
+
+23
+00:01:58.000 --> 00:02:03.000
+E bom, primeiro pessoal, cada um dos nossos controllers estende controller base.
+
+24
+00:02:03.000 --> 00:02:08.000
+Esse controller base ele possui uma propriedade muito interessante que é a propriedade user.
+
+25
+00:02:09.000 --> 00:02:13.000
+Dentro do user nós vamos ter acesso a todas as claims daquele usuário,
+
+26
+00:02:13.000 --> 00:02:17.000
+e as claims elas são obtidas a partir do token, conforme eu já mostrei pra vocês,
+
+27
+00:02:17.000 --> 00:02:21.000
+colando lá o token, por exemplo, no jwt.io.
+
+28
+00:02:21.000 --> 00:02:29.000
+Beleza, se nós abrirmos aqui o users, que eu já havia colocado aqui na nossa janela watch,
+
+29
+00:02:29.000 --> 00:02:31.000
+nós vamos ter aqui as claims.
+
+30
+00:02:31.000 --> 00:02:34.000
+Se nós abrirmos as claims e abrirmos aqui o Results View,
+
+31
+00:02:35.000 --> 00:02:41.000
+nós vamos ver aqui, por exemplo, a data de expiração, quem foi o emissor, quem que é o audience,
+
+32
+00:02:41.000 --> 00:02:47.000
+e muito interessante aqui também, na posição 11, nós temos a claim Realm Access,
+
+33
+00:02:47.000 --> 00:02:53.000
+e o valor dessa claim, pessoal, é um JSON, aqui está como string, mas está no formato JSON,
+
+34
+00:02:53.000 --> 00:02:58.000
+nós poderíamos dar um desserialize aqui nessa string.
+
+35
+00:02:58.000 --> 00:03:02.000
+E nós temos roles, e cada uma das roles desse usuário.
+
+36
+00:03:02.000 --> 00:03:06.000
+Então, nós temos aqui a role Categories e a role Genres,
+
+37
+00:03:06.000 --> 00:03:10.000
+que são as roles relacionadas ao grupo ao qual esse usuário pertence.
+
+38
+00:03:10.000 --> 00:03:11.000
+Então, perfeito, pessoal.
+
+39
+00:03:11.000 --> 00:03:16.000
+Por aqui, se nós criarmos um mecanismo de conseguirmos acessar essas roles,
+
+40
+00:03:16.000 --> 00:03:21.000
+de conseguirmos ler essas claims do usuário, e fazer um desserialize nessas roles,
+
+41
+00:03:21.000 --> 00:03:27.000
+e verificarmos se o usuário pertence a roles Cast Members,
+
+42
+00:03:27.000 --> 00:03:29.000
+no caso aqui nós estamos no controle Cast Members,
+
+43
+00:03:29.000 --> 00:03:33.000
+então nós verificaremos se o usuário pertence a roles Cast Members,
+
+44
+00:03:33.000 --> 00:03:37.000
+nós poderíamos liberar acesso, caso contrário, como é o caso desse usuário aqui,
+
+45
+00:03:37.000 --> 00:03:39.000
+nós teríamos que retornar no 403.
+
+46
+00:03:39.000 --> 00:03:43.000
+Porém, imagine o trabalho que nós teríamos de implementar isso,
+
+47
+00:03:43.000 --> 00:03:48.000
+método a método, fazermos desserialização, enfim, seria muito trabalhoso.
+
+48
+00:03:48.000 --> 00:03:53.000
+E é por isso que o .NET, pessoal, ele tem o role-based authorization,
+
+49
+00:03:53.000 --> 00:03:58.000
+que é um mecanismo muito simples de nós configurarmos autorização no nosso projeto.
+
+50
+00:03:58.000 --> 00:04:01.000
+E o que nós queremos, pessoal, é o seguinte, nós queremos aqui no Authorize,
+
+51
+00:04:01.000 --> 00:04:10.000
+dizer para o .NET que somente usuários com a role Catalog Cast Members,
+
+52
+00:04:10.000 --> 00:04:15.000
+é que podem acessar todos os métodos aqui de dentro desse controller, certo?
+
+53
+00:04:15.000 --> 00:04:20.000
+Porém, isso não funcionaria dessa forma, do jeito que o projeto está configurado hoje.
+
+54
+00:04:20.000 --> 00:04:23.000
+Não funcionaria por causa do seguinte.
+
+55
+00:04:23.000 --> 00:04:28.000
+Aqui eu tenho também na nossa janela Watch, a chamada do User.IsInRole,
+
+56
+00:04:28.000 --> 00:04:32.000
+que é um dos métodos do nosso Claims Principle,
+
+57
+00:04:32.000 --> 00:04:35.000
+toda instância de Claims Principle possui esse método,
+
+58
+00:04:35.000 --> 00:04:38.000
+que verifica se o usuário pertence a essa role específica.
+
+59
+00:04:38.000 --> 00:04:44.000
+Eu vou colocar aqui Catalog Genres, que é inclusive uma das roles que o nosso usuário tem,
+
+60
+00:04:44.000 --> 00:04:50.000
+que eu mostrei para vocês, esse usuário tem acesso às roles Catalog Genres e Catalog Categories.
+
+61
+00:04:51.000 --> 00:04:55.000
+Aqui deveria, então, nos retornar True, porém nos retorna False.
+
+62
+00:04:55.000 --> 00:04:59.000
+Nós poderíamos colocar qualquer outra coisa aqui, por exemplo, Cast Members,
+
+63
+00:04:59.000 --> 00:05:02.000
+que deveria retornar False e vai retornar False mesmo,
+
+64
+00:05:02.000 --> 00:05:05.000
+Catalog Cast Member ou Cast Members, não lembro agora exatamente,
+
+65
+00:05:05.000 --> 00:05:08.000
+mas enfim, todas as formas de retornar False,
+
+66
+00:05:08.000 --> 00:05:13.000
+porque o .NET não sabe como obter as roles de um token emitido pelo Key Cloak.
+
+67
+00:05:13.000 --> 00:05:17.000
+Cada Identity Provider, pessoal, possui um padrão diferente.
+
+68
+00:05:17.000 --> 00:05:21.000
+Cada Identity Provider coloca as roles do usuário em um campo específico.
+
+69
+00:05:21.000 --> 00:05:24.000
+Então, aqui para o Key Cloak, conforme eu mostrei para vocês,
+
+70
+00:05:24.000 --> 00:05:27.000
+nós temos o campo Realm Access, que possui as roles globais,
+
+71
+00:05:27.000 --> 00:05:31.000
+as roles que o usuário tem e que são compartilhadas entre todos os Clients,
+
+72
+00:05:31.000 --> 00:05:34.000
+todas as aplicações que estão cadastradas ali dentro,
+
+73
+00:05:34.000 --> 00:05:37.000
+e temos também roles específicas de cada Client.
+
+74
+00:05:37.000 --> 00:05:40.000
+No nosso caso, nós não estamos utilizando essas roles específicas,
+
+75
+00:05:40.000 --> 00:05:42.000
+nós estamos utilizando somente roles globais.
+
+76
+00:05:42.000 --> 00:05:45.000
+Então, nós precisamos, de alguma forma, mostrar para o .NET
+
+77
+00:05:45.000 --> 00:05:50.000
+onde ele pode obter essa lista de roles, certo?
+
+78
+00:05:50.000 --> 00:05:53.000
+Então, eu vou interromper aqui a execução.
+
+79
+00:05:53.000 --> 00:05:56.000
+Na verdade, eu vou continuar a execução aqui para vocês verem que
+
+80
+00:05:56.000 --> 00:06:00.000
+nós continuamos tendo acesso, então esse usuário continua com acesso
+
+81
+00:06:00.000 --> 00:06:04.000
+a esse Endpoint, beleza?
+
+82
+00:06:04.000 --> 00:06:07.000
+Eu já vou colocar aqui, pessoal, só para adiantar,
+
+83
+00:06:07.000 --> 00:06:11.000
+nós já vamos deixar aqui, Catalog, Cast Members.
+
+84
+00:06:11.000 --> 00:06:14.000
+Somente usuários com essa role tem acesso.
+
+85
+00:06:14.000 --> 00:06:17.000
+Vamos só verificar aqui no nosso Key Cloak
+
+86
+00:06:17.000 --> 00:06:22.000
+se, de fato, foi essa role que nós definimos.
+
+87
+00:06:22.000 --> 00:06:25.000
+Então, eu vou abrir aqui no navegador,
+
+88
+00:06:25.000 --> 00:06:28.000
+estou aqui com o Key Cloak aberto,
+
+89
+00:06:28.000 --> 00:06:31.000
+vou fazer o login no console, beleza?
+
+90
+00:06:31.000 --> 00:06:35.000
+Não precisei aqui de informar a senha porque eu já tinha aberto o Key Cloak antes,
+
+91
+00:06:35.000 --> 00:06:38.000
+selecionei o meu Realm, nós temos aqui as roles
+
+92
+00:06:38.000 --> 00:06:41.000
+e temos a role Catalog, Cast Members, perfeito.
+
+93
+00:06:41.000 --> 00:06:44.000
+Então, essa daqui é a role que o usuário precisa ter para acessar
+
+94
+00:06:44.000 --> 00:06:47.000
+esses Endpoints aqui.
+
+95
+00:06:47.000 --> 00:06:50.000
+O que nós precisamos fazer agora é ir até o nosso arquivo
+
+96
+00:06:50.000 --> 00:06:54.000
+Security Configuration e adicionar uma única linha aqui,
+
+97
+00:06:54.000 --> 00:06:58.000
+services.addKeyCloakAuthorization,
+
+98
+00:06:58.000 --> 00:07:02.000
+passando o mesmo Configuration.
+
+99
+00:07:03.000 --> 00:07:06.000
+E é isso. Dessa forma,
+
+100
+00:07:06.000 --> 00:07:09.000
+a nossa aplicação conseguirá
+
+101
+00:07:09.000 --> 00:07:13.000
+extrair todas as roles de um token emitido pelo Key Cloak.
+
+102
+00:07:13.000 --> 00:07:18.000
+Porém, nós precisamos também informar no nosso App Settings o seguinte,
+
+103
+00:07:18.000 --> 00:07:21.000
+a propriedade RolesSource.
+
+104
+00:07:21.000 --> 00:07:24.000
+Bom, de onde que virão as roles? Virão
+
+105
+00:07:24.000 --> 00:07:27.000
+o Realm Access, que são as roles globais,
+
+106
+00:07:27.000 --> 00:07:30.000
+ou elas serão roles específicas do client?
+
+107
+00:07:30.000 --> 00:07:34.000
+No nosso caso, são roles globais e, portanto, nós precisamos colocar
+
+108
+00:07:34.000 --> 00:07:38.000
+Realm. Se fossem roles específicas do client, pessoal, nós teríamos que
+
+109
+00:07:38.000 --> 00:07:42.000
+especificar Resource Access, dessa forma aqui.
+
+110
+00:07:42.000 --> 00:07:45.000
+Porém, nós estamos trabalhando com Realm, então nós vamos colocar Realm aqui.
+
+111
+00:07:45.000 --> 00:07:47.000
+Nós poderíamos colocar None também.
+
+112
+00:07:47.000 --> 00:07:50.000
+Dessa forma, nós continuaríamos sem acesso a essas roles.
+
+113
+00:07:50.000 --> 00:07:53.000
+Nós conseguiríamos acessar, porém, nós teríamos que fazer manualmente.
+
+114
+00:07:53.000 --> 00:07:56.000
+Nós não temos uma forma de ler as duas ao mesmo tempo, certo?
+
+115
+00:07:56.000 --> 00:07:59.000
+Então, se você tem uma aplicação que precisa de ler,
+
+116
+00:07:59.000 --> 00:08:03.000
+de concatenar todas as roles, tanto as roles globais quanto as específicas
+
+117
+00:08:03.000 --> 00:08:06.000
+por client, você teria que implementar isso manualmente.
+
+118
+00:08:06.000 --> 00:08:10.000
+Nós vamos colocar aqui Realm, não é o nosso caso, nós podemos ler somente
+
+119
+00:08:10.000 --> 00:08:12.000
+as roles globais.
+
+120
+00:08:12.000 --> 00:08:16.000
+E é isso, pessoal. E agora nós vamos verificar se
+
+121
+00:08:16.000 --> 00:08:20.000
+nós conseguimos chamar esse endpoint aqui, passando um token sem acesso,
+
+122
+00:08:20.000 --> 00:08:24.000
+um token pertencente a um usuário, que não está na role necessária
+
+123
+00:08:24.000 --> 00:08:27.000
+para acessar os endpoints de Cast Members.
+
+124
+00:08:27.000 --> 00:08:30.000
+Então, vamos lá. Temos aqui novamente o Swagger,
+
+125
+00:08:30.000 --> 00:08:34.000
+vou clicar aqui em Authorize, vou passar o token que nós obtivemos,
+
+126
+00:08:34.000 --> 00:08:38.000
+vou fechar, vou chamar Cast Members de novo,
+
+127
+00:08:38.000 --> 00:08:43.000
+clicar aqui em Try It Out, Executar, e nós já temos um 403.
+
+128
+00:08:43.000 --> 00:08:48.000
+Ou seja, o usuário está autenticado, porém não possui acesso a esse recurso.
+
+129
+00:08:48.000 --> 00:08:52.000
+Bom, o que nós vamos fazer agora? Vamos verificar se um usuário
+
+130
+00:08:52.000 --> 00:08:54.000
+com uma role correta consegue acessar, né?
+
+131
+00:08:54.000 --> 00:08:58.000
+Então, nós vamos fazer o seguinte, ao invés de obter um token para o classifier,
+
+132
+00:08:58.000 --> 00:09:02.000
+nós vamos obter um token para o usuário vídeos,
+
+133
+00:09:02.000 --> 00:09:05.000
+um usuário que possui essa role.
+
+134
+00:09:05.000 --> 00:09:11.000
+Vamos lá. Vou copiar aqui, vou colar aqui no nosso container,
+
+135
+00:09:11.000 --> 00:09:14.000
+no terminal do container, verdade, Paste.
+
+136
+00:09:14.000 --> 00:09:17.000
+Opa, deixa eu fazer novamente aqui.
+
+137
+00:09:19.000 --> 00:09:23.000
+Paste, beleza. Agora sim, obtive um novo access token para o usuário vídeos.
+
+138
+00:09:24.000 --> 00:09:30.000
+Vou copiar, vou voltar até o Swagger, vou efetuar o logout,
+
+139
+00:09:30.000 --> 00:09:34.000
+logout, perfeito, vou dar um Authorize, vou dar um Close aqui,
+
+140
+00:09:34.000 --> 00:09:36.000
+e vou chamar novamente.
+
+141
+00:09:36.000 --> 00:09:39.000
+E agora vocês podem inclusive ver aqui que o nosso Visual Studio já apareceu,
+
+142
+00:09:39.000 --> 00:09:43.000
+porque a nossa execução parou, ou seja, o usuário possui acesso.
+
+143
+00:09:43.000 --> 00:09:47.000
+Vamos dar um Continue, voltando aqui ao Swagger, nós vemos aqui um 200,
+
+144
+00:09:47.000 --> 00:09:52.000
+ou seja, nossa configuração funcionou perfeitamente.
+
+145
+00:09:52.000 --> 00:09:56.000
+Muito bom, nós vamos fechar aqui agora e vamos terminar de configurar o nosso Authorize.
+
+146
+00:09:56.000 --> 00:10:00.000
+Nós colocamos aqui Hard Code, porém a ideia não é essa,
+
+147
+00:10:00.000 --> 00:10:03.000
+a ideia é nós termos aqui constantes para essas roles,
+
+148
+00:10:03.000 --> 00:10:05.000
+então nós vamos criar uma classe com essas constantes.
+
+149
+00:10:05.000 --> 00:10:10.000
+E um detalhe importante, pessoal, talvez vocês já tenham até pensado nisso,
+
+150
+00:10:10.000 --> 00:10:13.000
+além de um usuário com a role Catalog as Members,
+
+151
+00:10:13.000 --> 00:10:17.000
+um usuário com a role Catalog Admin também pode acessar esses endpoints.
+
+152
+00:10:17.000 --> 00:10:20.000
+E é muito simples, basta nós colocarmos aqui separado por vírgula,
+
+153
+00:10:20.000 --> 00:10:23.000
+Catalog, Underline, Admin, e beleza.
+
+154
+00:10:23.000 --> 00:10:26.000
+Qualquer usuário, com qualquer uma dessas duas roles aqui,
+
+155
+00:10:26.000 --> 00:10:28.000
+conseguirá acessar todos os endpoints.
+
+156
+00:10:28.000 --> 00:10:30.000
+Agora vou dar um exemplo para vocês.
+
+157
+00:10:30.000 --> 00:10:35.000
+Imagine que para acessar aqui o Create,
+
+158
+00:10:35.000 --> 00:10:41.000
+o usuário precisa pertencer à role Catalog as Members e também à role Catalog Admin.
+
+159
+00:10:41.000 --> 00:10:42.000
+Como nós faremos isso?
+
+160
+00:10:42.000 --> 00:10:46.000
+Nós podemos fazer o seguinte, nós deixamos aqui Catalog as Members como global,
+
+161
+00:10:46.000 --> 00:10:50.000
+e nós colocamos aqui, especificamente para o método Create,
+
+162
+00:10:50.000 --> 00:10:57.000
+um novo Authorize, agora com a role Catalog, Underline, Admin.
+
+163
+00:10:57.000 --> 00:11:02.000
+Dessa forma o usuário só conseguirá acessar o método Create se ele possuir essas duas roles.
+
+164
+00:11:02.000 --> 00:11:06.000
+Então, espero que tenha ficado claro aí como funciona essa questão de hierarquia,
+
+165
+00:11:06.000 --> 00:11:11.000
+tudo que nós colocamos aqui como na notation referente ao controller,
+
+166
+00:11:11.000 --> 00:11:14.000
+será herdado por todos os endpoints.
+
+167
+00:11:14.000 --> 00:11:18.000
+Quando nós queremos algo específico, nós colocamos especificamente no método
+
+168
+00:11:18.000 --> 00:11:21.000
+que nós queremos aplicar essa autorização específica, beleza?
+
+169
+00:11:21.000 --> 00:11:24.000
+Então vou remover, e agora farei o seguinte,
+
+170
+00:11:24.000 --> 00:11:27.000
+aqui na nossa Solution pessoal, no projeto API,
+
+171
+00:11:27.000 --> 00:11:33.000
+nós vamos adicionar uma nova pasta, a pasta chamada Authorization,
+
+172
+00:11:33.000 --> 00:11:39.000
+e nós iremos criar uma classe chamada Roles, perfeito.
+
+173
+00:11:39.000 --> 00:11:42.000
+Essa classe será estática, porque nós teremos somente constantes aqui dentro,
+
+174
+00:11:42.000 --> 00:11:50.000
+então vamos definir aqui um const String Admin, que é a nossa primeira role,
+
+175
+00:11:50.000 --> 00:11:54.000
+e aqui nós teremos Catalog Admin.
+
+176
+00:11:54.000 --> 00:11:58.000
+A outra role que nós temos é a role de Gêneros, Gêneres,
+
+177
+00:11:58.000 --> 00:12:02.000
+então Catalog Gêneres.
+
+178
+00:12:02.000 --> 00:12:09.000
+Nós temos também Categories, vamos lá, Categories.
+
+179
+00:12:09.000 --> 00:12:15.000
+Nós temos também Vídeos, colocar Vídeos,
+
+180
+00:12:15.000 --> 00:12:17.000
+e nós temos também Cast Members, né?
+
+181
+00:12:17.000 --> 00:12:23.000
+Vamos aqui replicar, e vamos colocar Cast Members aqui.
+
+182
+00:12:23.000 --> 00:12:27.000
+Catalog Cast Members.
+
+183
+00:12:27.000 --> 00:12:29.000
+Perfeito pessoal, já definimos as nossas constantes,
+
+184
+00:12:29.000 --> 00:12:32.000
+agora nós vamos voltar aqui no nosso controller, e fazer o seguinte,
+
+185
+00:12:32.000 --> 00:12:35.000
+nós vamos utilizar a concatenação de strings,
+
+186
+00:12:35.000 --> 00:12:48.000
+e vamos definir aqui que as roles são Cast Members, e vírgula, Roles Admin.
+
+187
+00:12:48.000 --> 00:12:51.000
+Perfeito, nós vamos copiar essa linha de código,
+
+188
+00:12:51.000 --> 00:12:54.000
+e agora nós vamos ajustar todos os demais controllers,
+
+189
+00:12:54.000 --> 00:12:58.000
+vamos ajustar Categories,
+
+190
+00:12:58.000 --> 00:13:02.000
+nós vamos substituir Cast Members aqui por Categories,
+
+191
+00:13:02.000 --> 00:13:04.000
+Categories, perfeito,
+
+192
+00:13:04.000 --> 00:13:09.000
+nós vamos agora até o Gêneres Controller,
+
+193
+00:13:09.000 --> 00:13:13.000
+nós vamos definir aqui ao invés de Categories, Gêneres,
+
+194
+00:13:13.000 --> 00:13:19.000
+perfeito, e por fim nós vamos até Vídeos Controller.
+
+195
+00:13:19.000 --> 00:13:25.000
+Opa, deixa eu voltar aqui, copiar novamente, e colar.
+
+196
+00:13:25.000 --> 00:13:29.000
+E agora ao invés de Gêneres nós teremos Vídeos,
+
+197
+00:13:30.000 --> 00:13:36.000
+e é isso, nós vamos executar novamente a aplicação, e vamos testar.
+
+198
+00:13:36.000 --> 00:13:40.000
+Lembrando que nós estamos aqui com um token referente ao usuário vídeos,
+
+199
+00:13:40.000 --> 00:13:43.000
+então nós podemos acessar simplesmente o endpoint da entidade de vídeo,
+
+200
+00:13:43.000 --> 00:13:46.000
+e da entidade de Cast Members.
+
+201
+00:13:48.000 --> 00:13:51.000
+Lembrando pessoal aqui, o usuário vídeos,
+
+202
+00:13:51.000 --> 00:13:55.000
+ele é um usuário pertencente ao grupo Vídeos Manager,
+
+203
+00:13:56.000 --> 00:13:59.000
+e esse grupo, pessoal, ele possui as permissões,
+
+204
+00:13:59.000 --> 00:14:03.000
+tanto Catalogue Vídeos, quanto Catalogue Cast Members,
+
+205
+00:14:03.000 --> 00:14:06.000
+e é por isso que nós conseguimos acessar essas duas entidades,
+
+206
+00:14:06.000 --> 00:14:08.000
+os endpoints relacionados a essas duas entidades.
+
+207
+00:14:08.000 --> 00:14:11.000
+Nós vamos autorizar de novo com esse endpoint,
+
+208
+00:14:11.000 --> 00:14:15.000
+opa, está inválido, deixa eu copiar novamente aqui,
+
+209
+00:14:15.000 --> 00:14:19.000
+copy, vamos voltar, autorizar, perfeito,
+
+210
+00:14:19.000 --> 00:14:23.000
+Cast Members, beleza, nós precisamos receber um 200 aqui,
+
+211
+00:14:24.000 --> 00:14:27.000
+vamos esperar a execução, perfeito, recebemos um 200,
+
+212
+00:14:27.000 --> 00:14:31.000
+agora nós vamos até Categories, agora nós temos que receber um 403,
+
+213
+00:14:31.000 --> 00:14:35.000
+vamos executar, 403, perfeito, era o que nós esperávamos,
+
+214
+00:14:35.000 --> 00:14:39.000
+Gêneros, pessoal, também precisa ser 403, nós não temos acesso,
+
+215
+00:14:39.000 --> 00:14:43.000
+perfeito, 403, agora Vídeos, pessoal, nós temos acesso,
+
+216
+00:14:43.000 --> 00:14:47.000
+então vamos testar aqui, e beleza, 200,
+
+217
+00:14:47.000 --> 00:14:49.000
+temos aqui funcionando perfeitamente.
+
+218
+00:14:49.000 --> 00:14:54.000
+Vamos pegar um novo token, agora para o usuário Classifier,
+
+219
+00:14:54.000 --> 00:14:57.000
+esse usuário aqui, ele tem acesso tanto a Gêneros,
+
+220
+00:14:57.000 --> 00:15:00.000
+quanto a Categorias, então nós vamos aqui novamente
+
+221
+00:15:00.000 --> 00:15:04.000
+até o nosso container, vamos colar esse comando curl,
+
+222
+00:15:04.000 --> 00:15:08.000
+vamos copiar o Axis Token inteiro,
+
+223
+00:15:08.000 --> 00:15:12.000
+vamos copiar aqui, e vamos colar no Swagger
+
+224
+00:15:12.000 --> 00:15:15.000
+a janela de autorização, vamos dar logout,
+
+225
+00:15:15.000 --> 00:15:18.000
+autorizar, perfeito, vamos fechar,
+
+226
+00:15:18.000 --> 00:15:21.000
+agora Cast Members, precisamos retornar 403,
+
+227
+00:15:21.000 --> 00:15:26.000
+perfeito, retornou 403, Categorias, precisamos retornar 200,
+
+228
+00:15:26.000 --> 00:15:29.000
+perfeito, retornou 200, vamos lá, Gêneros,
+
+229
+00:15:29.000 --> 00:15:33.000
+precisamos retornar 200 também, perfeito, retornou 200,
+
+230
+00:15:33.000 --> 00:15:36.000
+e por fim, Vídeos, precisa retornar 403,
+
+231
+00:15:36.000 --> 00:15:40.000
+e perfeito, pessoal, funcionando exatamente conforme esperado,
+
+232
+00:15:40.000 --> 00:15:43.000
+e agora, por fim, nós vamos testar o usuário Admin,
+
+233
+00:15:43.000 --> 00:15:46.000
+que é o usuário que possui acesso a todos os Endpoints,
+
+234
+00:15:46.000 --> 00:15:49.000
+uma vez que ele pertence a Row, ou que ele pertence ao grupo,
+
+235
+00:15:49.000 --> 00:15:53.000
+Catalogue, Admins, que tem acesso a todas as Rows,
+
+236
+00:15:53.000 --> 00:15:55.000
+ou melhor, que tem acesso a Row, Catalogue, Admin,
+
+237
+00:15:55.000 --> 00:15:58.000
+que tem acesso a todos os Endpoints, beleza?
+
+238
+00:15:58.000 --> 00:16:01.000
+Ficou um pouco confuso aí, mas eu espero que vocês tenham entendido.
+
+239
+00:16:01.000 --> 00:16:05.000
+Vamos obter aqui um novo Token, Paste,
+
+240
+00:16:05.000 --> 00:16:09.000
+perfeito, usuário Admin, vamos copiar esse Token,
+
+241
+00:16:10.000 --> 00:16:14.000
+copie, vamos até o Swagger novamente,
+
+242
+00:16:14.000 --> 00:16:17.000
+vamos voltar para a tela de autorização,
+
+243
+00:16:17.000 --> 00:16:19.000
+vamos clicar em Autorize, dar Logout,
+
+244
+00:16:19.000 --> 00:16:21.000
+autorizar com esse novo Token, fechar,
+
+245
+00:16:21.000 --> 00:16:24.000
+e agora tudo tem que dar 200, pessoal,
+
+246
+00:16:24.000 --> 00:16:26.000
+perfeito, deu 200 aqui no Cast Members,
+
+247
+00:16:26.000 --> 00:16:31.000
+Categorias, 200 também, Gêneros,
+
+248
+00:16:32.000 --> 00:16:36.000
+200 também, perfeito, e por fim, Vídeos,
+
+249
+00:16:37.000 --> 00:16:39.000
+e deu 200 também.
+
+250
+00:16:39.000 --> 00:16:43.000
+Ou seja, nossa aplicação agora está devidamente autorizada, certo?
+
+251
+00:16:43.000 --> 00:16:45.000
+Porém, na próxima aula, pessoal,
+
+252
+00:16:45.000 --> 00:16:49.000
+eu vou mostrar para vocês que tem algumas coisas um pouco mais complexas,
+
+253
+00:16:49.000 --> 00:16:52.000
+nós podemos criar Policies de autorização
+
+254
+00:16:52.000 --> 00:16:55.000
+que permitem nós validarmos diferentes Claims,
+
+255
+00:16:55.000 --> 00:16:58.000
+ou diferentes Rows, de uma forma muito simples.
+
+256
+00:16:58.000 --> 00:17:00.000
+Então, quando nós temos cenários mais complexos,
+
+257
+00:17:00.000 --> 00:17:03.000
+onde nós temos diversas condições de autorização
+
+258
+00:17:03.000 --> 00:17:05.000
+para um determinado Endpoint,
+
+259
+00:17:05.000 --> 00:17:08.000
+nós podemos criar Policies,
+
+260
+00:17:08.000 --> 00:17:10.000
+e é isso que nós aprenderemos na próxima aula.
+
+261
+00:17:10.000 --> 00:17:13.000
+Eu espero que vocês tenham gostado, vejo vocês lá.
+

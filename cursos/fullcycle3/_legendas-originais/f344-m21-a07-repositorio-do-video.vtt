@@ -1,0 +1,810 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.680
+Salve das belezas! Conte a nossa saque, nosso code fix, nosso time do catálogo.
+
+2
+00:00:04.680 --> 00:00:09.600
+Chegou a hora, pessoal. Vamos implementar agora o repositório do vídeo, que vai ser
+
+3
+00:00:09.600 --> 00:00:16.560
+o repositório mais complexo que a gente tem no momento, mas tendo o mapeador e o
+
+4
+00:00:16.560 --> 00:00:21.560
+Union of York já prontos, por causa ali do gênero, a gente tem que utilizar o
+
+5
+00:00:21.560 --> 00:00:25.240
+Union of York nesse repositório, que tem várias coisas acontecendo e eu tenho que
+
+6
+00:00:25.240 --> 00:00:29.400
+garantir consistência nisso. O que vai ficar mais complexo vai ser
+
+7
+00:00:29.400 --> 00:00:34.840
+aquele método de busca, porque tem os três relacionados envolvidos.
+
+8
+00:00:34.840 --> 00:00:39.240
+Então, vou ter que ver ali qual foi o passado e aquela carry nossa que foi
+
+9
+00:00:39.240 --> 00:00:44.520
+desmontada, que a gente está fazendo de forma manual, vai acabar ficando mais
+
+10
+00:00:44.520 --> 00:00:50.240
+extensa, mais do mesmo. Então, bora aqui para o VSCode, que eu já tenho esse
+
+11
+00:00:50.240 --> 00:00:56.400
+repositório implementado. Então, tem aqui o vídeo, SQLite Repository, na pasta
+
+12
+00:00:56.400 --> 00:01:02.440
+SQLite. A diferença em relação ao gênero, aqui logo no topo, a gente vê que tem uma
+
+13
+00:01:02.440 --> 00:01:08.920
+variável de relations include, que é justamente porque a gente vai
+
+14
+00:01:08.920 --> 00:01:14.120
+repetir muito include nas operações, então toda hora fica repetindo essas
+
+15
+00:01:14.120 --> 00:01:19.280
+strings aqui. É bom colocar uma variável para poder ficar mais fácil, mas a
+
+16
+00:01:19.320 --> 00:01:26.760
+questão do other by é o que a gente já tem aí, categoria, castmember e gênero, não
+
+17
+00:01:26.760 --> 00:01:30.280
+muda nada. Então, vamos para a criação, olha só.
+
+18
+00:01:30.280 --> 00:01:36.960
+Se eu já tenho um mapeador que vai me entregar o model bonitinho, na verdade
+
+19
+00:01:36.960 --> 00:01:43.280
+não é o model, mas o objeto que está no formato do model, eu só passo ele.
+
+20
+00:01:43.280 --> 00:01:46.680
+Inclusive, eu tive que fazer uma mudança
+
+21
+00:01:49.880 --> 00:01:54.320
+aqui no mapeador, uma mudança por conta de tipo, não tem nenhuma mudança de lógica,
+
+22
+00:01:54.320 --> 00:02:01.040
+porque dessa forma que a gente está fazendo aqui, com esse filter,
+
+23
+00:02:01.040 --> 00:02:06.800
+o que vai acontecer com o imageMedias? Ele vai falar que é uma coleção de
+
+24
+00:02:06.800 --> 00:02:11.360
+imageMediaModel ou NULL, aí vai dar um erro aqui.
+
+25
+00:02:11.360 --> 00:02:17.920
+Ele vai falar, opa, não, NULL eu não aceito. Então, a gente apenas faz um casting ali da
+
+26
+00:02:17.920 --> 00:02:25.200
+tipagem, tanto no imageMediaModel, quanto no audioVideaModel, mas passando o
+
+27
+00:02:25.200 --> 00:02:28.400
+include com todo mundo, com os relacionados e com as duas tabelas de
+
+28
+00:02:28.400 --> 00:02:33.840
+upload, mais o int of work que a gente está recebendo aqui no construtor, pronto,
+
+29
+00:02:33.840 --> 00:02:40.440
+ele já vai fazer ali todas as operações. Aí tem o book insert que é a mesma
+
+30
+00:02:40.440 --> 00:02:44.720
+história, o findById é a mesma coisa também,
+
+31
+00:02:44.720 --> 00:02:49.320
+converte com o mapeador. Está vendo como o mapeador ajuda? Porque tira essa
+
+32
+00:02:49.320 --> 00:02:54.040
+responsabilidade de você ficar fazendo repetições e jogando essa
+
+33
+00:02:54.040 --> 00:02:58.200
+responsabilidade, isso não é responsabilidade do repositório, o repositório pega alguma coisa
+
+34
+00:02:58.200 --> 00:03:03.280
+ali e joga para o armazenamento, e pega do armazenamento e devolve. Posso ter uma
+
+35
+00:03:03.280 --> 00:03:07.680
+outra camada com essa responsabilidade de mapeamento, é uma dúvida muito comum.
+
+36
+00:03:07.680 --> 00:03:12.200
+Você joga essa responsabilidade para cá, muitas vezes você acaba só mudando o
+
+37
+00:03:12.200 --> 00:03:16.280
+mapeador e o repositório não muda nada. Então, tem o findById, o findAll, não tem
+
+38
+00:03:16.280 --> 00:03:19.880
+diferença nenhuma, não sei o que a gente está utilizando aqui, o relations
+
+39
+00:03:19.880 --> 00:03:25.240
+include, e aqui dentro do método get,
+
+40
+00:03:26.120 --> 00:03:31.040
+cadê o get? O get está aqui para baixo, eu acho.
+
+41
+00:03:31.040 --> 00:03:39.040
+O get, não, já passei. Vamos pesquisar.
+
+42
+00:03:41.040 --> 00:03:48.920
+Aqui ó, aí a gente utiliza mais uma vez o relations include. Vamos dar uma
+
+43
+00:03:48.920 --> 00:03:54.840
+olhadinha aqui no teste que nós temos, agora é interessante ver como que essas
+
+44
+00:03:54.840 --> 00:03:59.320
+transações vão acontecer. Eu vou colocar aqui que a gente vai
+
+45
+00:03:59.320 --> 00:04:07.040
+fazer, eu separei em set, sem as mídias e com as mídias. Vamos colocar um only aqui, e nós
+
+46
+00:04:07.040 --> 00:04:14.400
+podemos passar naquele setup.colizeForVideo, um log in GuaTrue.
+
+47
+00:04:14.400 --> 00:04:21.200
+Vai ser bem interessante olhar o que ele vai fazer ali no teste.
+
+48
+00:04:21.800 --> 00:04:27.920
+Quantos chars que nós vamos ter? Então, a princípio ele vai criar ali a tabela,
+
+49
+00:04:27.920 --> 00:04:33.680
+ele vai ter que criar tudo né, porque o vídeo depende de tudo, por isso que é o
+
+50
+00:04:33.680 --> 00:04:39.920
+agregado mais valioso que nós temos. Se a gente fosse fazer, trabalhando ali com
+
+51
+00:04:39.920 --> 00:04:44.600
+DDD, destilação de domínio, a gente cairia, está muito óbvio, que nossa aplicação
+
+52
+00:04:44.600 --> 00:04:50.200
+também é simples. Aí ele vai fazer ali os drops, porque a gente fez lá aquele sync
+
+53
+00:04:50.200 --> 00:04:59.240
+com o SQLite, aí ele vai criar a tabela de vídeos, aí não tem ordem, porque a
+
+54
+00:04:59.240 --> 00:05:04.360
+tabela de vídeos não tem, ela tem dependência lá com a tabela pivot, a
+
+55
+00:05:04.360 --> 00:05:09.160
+tabela pivot tem que ser criada depois da tabela principal, então ele vai criar a
+
+56
+00:05:09.160 --> 00:05:15.360
+tabela de vídeo com título, descrição, aí vem a tabela de imagem e mídias,
+
+57
+00:05:15.360 --> 00:05:21.680
+áudio, vídeo, mídia. A gente pode até ver que no caso, que o
+
+58
+00:05:21.680 --> 00:05:26.640
+SQLite não trabalha com o enum, então olha o status, ele coloca ali como um
+
+59
+00:05:26.640 --> 00:05:33.240
+text, no caso do MySQL a gente tem o campo enum, aí ele vai criar o índice lá
+
+60
+00:05:33.240 --> 00:05:38.720
+pra chave estrangeira, ele vai criar a tabela de categoria,
+
+61
+00:05:38.880 --> 00:05:47.200
+categoria vídeo, a tabela pivot, tabela de gênero, gênero vídeo, gênero é categoria,
+
+62
+00:05:47.200 --> 00:05:52.480
+ou melhor, categoria gênero, tabela de castmember, vamos dar uma olhada aqui agora na
+
+63
+00:05:52.480 --> 00:05:56.280
+hora do insert, então estou fazendo ali primeiro, para poder cadastrar um vídeo,
+
+64
+00:05:56.280 --> 00:06:02.600
+tem que ter uma categoria, tem que ter um gênero, relacionamento da categoria com
+
+65
+00:06:02.600 --> 00:06:08.160
+gênero e o castmember, mas aí na hora de fazer inserção com vídeo, eu faço inserção
+
+66
+00:06:08.160 --> 00:06:17.040
+com o vídeo, com os campos básicos, aí ele vai fazer a relação, tá vendo, a gente vai
+
+67
+00:06:17.040 --> 00:06:20.600
+ver que vai ter...
+
+68
+00:06:21.600 --> 00:06:28.520
+aqui na verdade eu não adicionei o unit of work, aqui no teste,
+
+69
+00:06:28.520 --> 00:06:34.080
+nesse aqui a gente acabou não fazendo, cadê o teste aqui?
+
+70
+00:06:34.120 --> 00:06:38.400
+a gente acabou não fazendo aqui, isso que é importante, porque ele vai fazer várias carries,
+
+71
+00:06:38.400 --> 00:06:43.320
+eu tenho que garantir consistência, eu tenho, o agregado ele é mais complexo, vai
+
+72
+00:06:43.320 --> 00:06:57.160
+envolver que, vamos contar o número de inserts que ele precisa fazer, 1, 2, 3, 4, 5, 6, 7, 8, 9,
+
+73
+00:06:57.160 --> 00:07:04.840
+9 né, porque tem os objetos de valores de upload, são vários, então tem 9 inserts,
+
+74
+00:07:04.840 --> 00:07:08.960
+tem que garantir que todos eles tenham sido executados, então a gente tem que ativar
+
+75
+00:07:08.960 --> 00:07:13.480
+aquele modo transação, e aqui a consulta, fazendo o include, ele vai fazer uma
+
+76
+00:07:13.480 --> 00:07:18.200
+consulta só, ele vai trabalhar com aquele comportamento de agger loading, para
+
+77
+00:07:18.200 --> 00:07:23.240
+poder fazer toda a busca de uma vez, então isso aqui é muito legal de se ver
+
+78
+00:07:23.240 --> 00:07:29.360
+funcionando, então deixa eu tirar isso aqui, e isso aqui também, aí você pode brincar com o
+
+79
+00:07:29.360 --> 00:07:36.320
+código, que já vai estar aí, e eu recomendo que você faça o seu também, os testes de
+
+80
+00:07:36.320 --> 00:07:41.520
+forma geral, vai envolver aí os relacionados, é o que a gente já viu
+
+81
+00:07:41.520 --> 00:07:49.760
+também, então faço ali a busca, as mídias, a busca com mídias, é bom de utilizar o
+
+82
+00:07:49.760 --> 00:07:54.200
+test data builder, é que eu não preciso ficar me preocupando em ficar gerando essas mídias,
+
+83
+00:07:54.200 --> 00:08:00.120
+não, ele já sabe gerar, eu já passo isso para o banco, depois faço a comparação do
+
+84
+00:08:00.120 --> 00:08:03.880
+que eu consultei do banco, do que eu gerei aqui, para ver se é igual, a gente faz o
+
+85
+00:08:03.880 --> 00:08:11.120
+let's show struct echo, que verifica tudo certinho, e não esqueça de colocar o assertion
+
+86
+00:08:11.120 --> 00:08:16.240
+null aqui, porque o find by id pode retornar null né, aí tem o método para
+
+87
+00:08:16.240 --> 00:08:21.680
+poder pegar todas, sem a mídia, com mídia, eu fiz essa separação para poder
+
+88
+00:08:21.680 --> 00:08:26.800
+garantir que a gente pegue, que vai acontecer esse cenário, a gente pegar o vídeo
+
+89
+00:08:26.800 --> 00:08:32.440
+com ou sem mídia, ou com alguma só, que poderia inclusive acrescentar esse teste
+
+90
+00:08:32.440 --> 00:08:41.920
+aqui, sempre tem um teste que você pode fazer, aí vai ter a parte lá do update, que a
+
+91
+00:08:42.040 --> 00:08:46.640
+gente vai fazer as mudanças, e aqui tá vendo que eu tô fazendo o replace né, que é
+
+92
+00:08:46.640 --> 00:08:51.560
+assim que a gente vai acabar fazendo lá nos casos de uso, para poder jogar os
+
+93
+00:08:51.560 --> 00:08:57.200
+uploads, atualizar os uploads, depois a gente vai fazendo as verificações, tem que
+
+94
+00:08:57.200 --> 00:09:03.680
+ter uma categoria, um gênero, um cast member, número de image mídia, número de
+
+95
+00:09:03.680 --> 00:09:10.320
+vídeo mídia, vamos dar uma voltada aqui para o repository, o que a gente vai ter
+
+96
+00:09:10.320 --> 00:09:17.640
+é diferente, que o Existence, que não tem diferença, segundo lá, o de gênero, e também
+
+97
+00:09:17.640 --> 00:09:23.880
+tem implementado de categoria, e de cast member, mas no update, eu estou
+
+98
+00:09:23.880 --> 00:09:30.240
+consultando o vídeo, se ele não existe eu lanço um erro, e aqui eu tenho que tomar
+
+99
+00:09:30.240 --> 00:09:37.640
+cuidado para não gerar uma, várias transações, que a gente tem que sempre
+
+100
+00:09:37.720 --> 00:09:42.760
+lembrar que uma transação no banco, ela é uma operação de rede, que tá acontecendo, e ela tem
+
+101
+00:09:42.760 --> 00:09:50.120
+uma determinada latência, então utilizando o promise all, é o cenário ideal, que ó, aqui
+
+102
+00:09:50.120 --> 00:09:57.240
+eu estou destruindo cada image mídia relacionada com o model, por isso que eu
+
+103
+00:09:57.240 --> 00:10:02.440
+tô passando o model e image mídia, a gente pode fazer o destroyer, mas nesse caso
+
+104
+00:10:02.440 --> 00:10:07.600
+aqui ele vai fazer todos os destroyers de uma vez só, aí eu tô passando o image
+
+105
+00:10:07.600 --> 00:10:15.040
+mídia, e do audio e vídeo mídia, tudo com o unit option worker, com uma transação, aí eu faço o
+
+106
+00:10:15.040 --> 00:10:20.920
+remove dos relacionados, que a gente pode usar os métodos lá dos recolais
+
+107
+00:10:20.920 --> 00:10:25.800
+typescript, então isso aqui vai ser numa tacada só, ele pum, manda todas as
+
+108
+00:10:25.800 --> 00:10:30.760
+transações, elas não têm dependências umas das outras, isso aqui acelera o nosso
+
+109
+00:10:30.760 --> 00:10:34.800
+processo, tem que tomar muito cuidado com isso, porque se eu não colocar o promise all,
+
+110
+00:10:34.800 --> 00:10:39.120
+ele vai fazer uma, e vai esperar que com certeza você vai estar fazendo ali com a
+
+111
+00:10:39.120 --> 00:10:45.120
+await, né, aí depois eu pego aqui as informações básicas que eu quero
+
+112
+00:10:45.120 --> 00:10:49.960
+atualizar, o unit of work aqui também, e depois vem os relacionados, então tô
+
+113
+00:10:49.960 --> 00:10:55.600
+fazendo os relacionados numa tacada só, a gente mapeia todas as mídias de imagem,
+
+114
+00:10:55.600 --> 00:11:02.320
+as mídias de áudio e vídeo, e os relacionados, fazendo com o promise all
+
+115
+00:11:02.320 --> 00:11:08.640
+também, para que ele faça todas as suas ações de uma vez só, vendo o log ali não
+
+116
+00:11:08.640 --> 00:11:13.680
+vai ter nenhuma diferença, mas a questão é que ele dispara tudo isso de uma vez só,
+
+117
+00:11:13.680 --> 00:11:18.240
+não tem nenhuma dependência entre elas, então isso que acelera o nosso processo
+
+118
+00:11:18.240 --> 00:11:24.720
+e utiliza menos o banco de dados, é por isso que o agregado, a gente tem que sempre
+
+119
+00:11:24.720 --> 00:11:29.840
+avaliar se ele está no tamanho correto, porque não tem uma resposta definitiva,
+
+120
+00:11:29.840 --> 00:11:35.480
+não tem uma resposta correta para você poder fazer sua modelagem, quanto mais
+
+121
+00:11:35.480 --> 00:11:41.040
+dados, mais relacionamentos o seu agregado tiver, mais ele vai ser complexo
+
+122
+00:11:41.040 --> 00:11:45.560
+para poder salvar e para poder recuperar, e o agregado ele delimita, ele tem um
+
+123
+00:11:45.560 --> 00:11:53.200
+limite da consistência e da recuperação, e isso tem que fazer sentido para a sua
+
+124
+00:11:53.200 --> 00:11:58.080
+aplicação também, seu modelo pode estar maravilhoso e tudo mais, mas a gente tem
+
+125
+00:11:58.120 --> 00:12:02.120
+que olhar no contexto de armazenamento, está fazendo sentido, isso está sendo
+
+126
+00:12:02.120 --> 00:12:07.680
+rápido para os requisitos não funcionais da aplicação, está atendendo, às vezes não,
+
+127
+00:12:07.680 --> 00:12:11.720
+tem que quebrar esse agregado, mas aqui, principalmente para a nossa aplicação
+
+128
+00:12:11.720 --> 00:12:17.680
+administrativa, isso aqui atende muito bem, o agregado não está grande, mas são
+
+129
+00:12:17.680 --> 00:12:22.320
+só dicas que você já deve ter aí na sua cabeça, na hora de fazer a exclusão também,
+
+130
+00:12:22.320 --> 00:12:30.000
+olha só, estou fazendo também com promise all, e um detalhe aqui do update, que eu
+
+131
+00:12:30.000 --> 00:12:36.280
+preferi fazer sempre, faz o delete de todo mundo,
+
+132
+00:12:38.480 --> 00:12:46.360
+aí faz o update do vídeo, e depois faz o insert de todo mundo, isso não vai ter um
+
+133
+00:12:46.480 --> 00:12:53.120
+grande impacto, porque são poucas transações, mas no caso até das imagens
+
+134
+00:12:53.120 --> 00:12:59.600
+dos vídeos mídias aqui, daria para a gente poder fazer o update naquela
+
+135
+00:12:59.600 --> 00:13:04.120
+posição específica, porque a gente não tem exatamente o vídeo related, que ele é
+
+136
+00:13:04.120 --> 00:13:08.600
+único ali para cada vídeo, conseguiria fazer o update, mas aí teria que acrescentar
+
+137
+00:13:08.600 --> 00:13:11.840
+uma outra lógica, mas eu quero abrir a cabeça de vocês, que é possível fazer de
+
+138
+00:13:11.840 --> 00:13:17.520
+outra maneira também, aí aqui no caso da exclusão, eu estou fazendo a exclusão
+
+139
+00:13:17.520 --> 00:13:26.640
+dos relacionados, com os relations aqui, pegando ali da associação,
+
+140
+00:13:26.640 --> 00:13:31.840
+e até não fiz aqui a exclusão
+
+141
+00:13:32.600 --> 00:13:39.960
+dos vídeos, daria para a gente poder fazer também, vamos colocar aqui,
+
+142
+00:13:40.440 --> 00:13:50.120
+daria para a gente poder pegar, const audio, vou colocar imagem mídia
+
+143
+00:13:53.040 --> 00:14:00.200
+model, vai ser a associação do imagem mídias target,
+
+144
+00:14:00.200 --> 00:14:07.760
+e pro audio vídeo mídia, vou até colocar em minúsculo aqui,
+
+145
+00:14:08.560 --> 00:14:14.560
+a gente pega o target ali, e posso acrescentar elas aqui também,
+
+146
+00:14:17.520 --> 00:14:21.360
+eu tenho que destruir somente onde está relacionado com o vídeo, sempre
+
+147
+00:14:21.360 --> 00:14:26.080
+acrescentando em anti-offer, porque se falhar, ele vai desfazer o que foi feito, aí
+
+148
+00:14:26.080 --> 00:14:34.080
+depois eu destruo aqui o vídeo, essa é a forma, destruindo tudo, poderíamos
+
+149
+00:14:34.080 --> 00:14:38.320
+trabalhar com a exclusão lógica, na verdade até seria recomendado para esse
+
+150
+00:14:38.320 --> 00:14:44.160
+tipo de situação aqui, aí ficaria bem mais fácil inclusive, porque era só
+
+151
+00:14:44.160 --> 00:14:51.320
+criar um campo aí, deleted at, e jogar um valor da data que foi excluído ali, mas
+
+152
+00:14:51.320 --> 00:14:55.080
+aí mudaria, na hora de recuperar o registro, só posso recuperar os que não estão
+
+153
+00:14:55.080 --> 00:15:02.200
+excluídos logicamente, no caso do método search, ele vai ser bem parecido com o do
+
+154
+00:15:02.200 --> 00:15:08.640
+gênero, mas mais extenso, porque nós vamos lidar com os vários relacionados,
+
+155
+00:15:08.640 --> 00:15:12.920
+então aqui em cima a gente está pegando a instância dos relacionados, através ali
+
+156
+00:15:12.920 --> 00:15:19.480
+do próprio módulo do vídeo, em associations a gente consegue extrair,
+
+157
+00:15:19.480 --> 00:15:24.600
+e aí eu quero ver se tem filtro, aí se tem, eu quero ver se tem filtro, tá, aí tem
+
+158
+00:15:24.600 --> 00:15:31.960
+alguma coisa em title, ou cast member, ou gênero, ou melhor, ou genres, ou cast member,
+
+159
+00:15:31.960 --> 00:15:38.800
+tá, então se tiver título, a gente vai fazer aquela condição, usando o
+
+160
+00:15:38.800 --> 00:15:44.400
+Carry Builder, essa condição usando o Carry Builder do Colise, mas fazendo também de
+
+161
+00:15:44.400 --> 00:15:49.640
+forma RAW, para poder fazer a junção aqui no count, né, aí o count, olha só como
+
+162
+00:15:49.640 --> 00:15:56.120
+que o count fica agora, porque eu tenho que ver, ah, eu tenho o cast member IDs na
+
+163
+00:15:56.120 --> 00:16:00.360
+filtragem, então tenho que acrescentar ele aqui no include,
+
+164
+00:16:00.360 --> 00:16:04.960
+para poder contar, baseado no filtro com o relacionado, tem o genres ID, é a mesma
+
+165
+00:16:04.960 --> 00:16:09.200
+coisa, cast members ID, aí é que eu tô convertendo para string, porque senão ele vai falar
+
+166
+00:16:09.200 --> 00:16:15.160
+que, ah, eu posso ter aqui uma coleção de string ou nu, e aí vai dar erro de
+
+167
+00:16:15.160 --> 00:16:20.200
+tipagem, beleza, aí a gente conta, aí depois tem ali aquela carry, para poder
+
+168
+00:16:20.200 --> 00:16:25.360
+selecionar os IDs do que a gente vai consultar, tem que ter a order aqui para
+
+169
+00:16:25.360 --> 00:16:30.840
+já poder garantir na ordem que a gente vai pegar, aí no final, faz aqui a consulta
+
+170
+00:16:30.840 --> 00:16:33.720
+de todo mundo, né,
+
+171
+00:16:34.800 --> 00:16:40.200
+passando o include, para poder pegar toda a galera, e faz aqui o search result, e aí
+
+172
+00:16:40.200 --> 00:16:45.600
+tem o format sort, que é a mesma coisa, para a gente poder usar lá, aquela, o binário
+
+173
+00:16:45.600 --> 00:16:53.960
+quando for uma SQL, então a gente tem esses testes aqui também, em relação à
+
+174
+00:16:53.960 --> 00:17:04.400
+exclusão, é, até no caso da exclusão, ele deu até, ele deu aqui como zero, eu acho
+
+175
+00:17:04.400 --> 00:17:11.760
+que ele já está criando com cascade delete, né, já está fazendo,
+
+176
+00:17:19.360 --> 00:17:23.160
+que a gente até poderia colocar para o banco de dados fazer a exclusão, mas
+
+177
+00:17:23.160 --> 00:17:27.880
+colocar aqui de forma manual também garante que não vai ter nenhum problema,
+
+178
+00:17:27.880 --> 00:17:33.840
+que eu estou excluindo os relacionados antes, para poder excluir o vídeo depois, mas se eu forçar
+
+179
+00:17:33.840 --> 00:17:38.240
+essa questão aí do cascade, eu não precisaria dessas linhas aqui, porque ele
+
+180
+00:17:38.240 --> 00:17:44.360
+excluiria automaticamente, então por isso que é bom conhecer o banco de dados.
+
+181
+00:17:44.360 --> 00:17:50.440
+Na questão da busca, a gente vai ter aqueles mesmos testes, né, quando eu não
+
+182
+00:17:50.440 --> 00:17:54.520
+tenho nada no search params, ele vai ter que ordenar pela data de criação, a gente
+
+183
+00:17:54.520 --> 00:17:59.000
+cria lá os registros e vê se eles estão invertidos, na hora de fazer a busca, aí
+
+184
+00:17:59.000 --> 00:18:07.120
+tem a busca pelo título aqui, na verdade, eu coloquei título aqui, tá name, né,
+
+185
+00:18:07.120 --> 00:18:12.120
+e é interessante fazer aqui uma variação de testes, inclusive até coloquei, ó, fazer
+
+186
+00:18:12.120 --> 00:18:18.560
+testes aí, fazendo a busca com os três relacionados ao mesmo tempo, eu
+
+187
+00:18:18.560 --> 00:18:22.960
+implementei mais aqui embaixo,
+
+188
+00:18:27.280 --> 00:18:32.120
+deixa eu comentar aqui sobre essas buscas,
+
+189
+00:18:34.120 --> 00:18:38.720
+inclusive eu peguei lá do gênero, então fica como dever de casa, aí eu posso
+
+190
+00:18:38.720 --> 00:18:44.120
+implementar depois, mas é mais ou menos o que a gente já viu aí nas aulas, você
+
+191
+00:18:44.160 --> 00:18:51.320
+delimita ali o cenário de entrada e faz a chamada da busca, testando o resultado, e
+
+192
+00:18:51.320 --> 00:18:55.280
+a gente tem que testar, obviamente, com o Unit of Work, então tem aquela parte de
+
+193
+00:18:55.280 --> 00:19:01.440
+testar ali o insert, o método insert, o rollback dele, então eu tô criando aqui
+
+194
+00:19:01.440 --> 00:19:07.800
+com todas as mídias, verificando se tá ok com o Unit of Work, agora o rollback, se
+
+195
+00:19:07.800 --> 00:19:13.240
+acontecer um rollback, então não tem que ter nada, vídeo muito menos e os
+
+196
+00:19:13.240 --> 00:19:18.040
+relacionados tudo zero, a gente pode fazer um count aí, para poder fazer a análise e
+
+197
+00:19:18.040 --> 00:19:22.880
+aí a gente vai testando com os outros também, tá, então pessoal, fechamos essa
+
+198
+00:19:22.880 --> 00:19:27.680
+parte aqui do repositório, eu já queria fechar aqui nessa aula, tanto o teste
+
+199
+00:19:27.680 --> 00:19:32.860
+quanto o repositório, pra gente poder ficar livre agora pra implementar o caso de
+
+200
+00:19:32.860 --> 00:19:37.240
+uso, que é o grande cerne agora da questão, que a gente vai ter o payload, vai
+
+201
+00:19:37.240 --> 00:19:41.360
+envolver eventos de domínio e mais um monte de outras coisas que a gente vai
+
+202
+00:19:41.360 --> 00:19:47.800
+focar mais aqui, que são coisas novas no curso, tá, então vamos seguir a nossa saga, é isso aí, e até a próxima.
+

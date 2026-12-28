@@ -1,0 +1,438 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.580
+Salve, beleza? Continuando a nossa saga aqui, a nossa API do catálogo, agora vamos para o mapeamento de dados.
+
+2
+00:00:06.580 --> 00:00:14.320
+Antes de criar o repositório, nós vamos trabalhar com o mesmo conceito que foi feito lá no microserviço anterior.
+
+3
+00:00:14.620 --> 00:00:20.040
+Eu pego os dados ali com a minha lib e vou converter para o agregado.
+
+4
+00:00:20.940 --> 00:00:24.300
+Então, a gente vai ter esse mesmo formato para o Elasticsearch também.
+
+5
+00:00:24.300 --> 00:00:24.460
+Então, a gente vai ter esse mesmo formato para o Elasticsearch também.
+
+6
+00:00:26.160 --> 00:00:28.160
+Eu vou consultar lá o documento, só que o documento já está...
+
+7
+00:00:29.120 --> 00:00:31.240
+vai vir em um formato bacana,
+
+8
+00:00:31.480 --> 00:00:34.800
+que é um objeto já fácil para poder manipular,
+
+9
+00:00:35.180 --> 00:00:36.920
+e eu converto para o agregado.
+
+10
+00:00:37.020 --> 00:00:39.320
+Então, eu já trouxe esse código pronto aqui,
+
+11
+00:00:39.360 --> 00:00:41.580
+que não tem sentido a gente fazer do zero,
+
+12
+00:00:42.740 --> 00:00:44.680
+porque a gente já viu isso lá,
+
+13
+00:00:44.760 --> 00:00:45.240
+exaustivamente, no microserviço anterior. não tem sentido a gente fazer do zero porque a gente já viu isso lá
+
+14
+00:00:45.240 --> 00:00:50.740
+exaustivamente no microserviço anterior, só vou ponderar as questões relevantes aqui.
+
+15
+00:00:50.740 --> 00:00:55.960
+Então, dentro aqui da parte de infra de categoria, eu criei a pasta DB, Elastic
+
+16
+00:00:55.960 --> 00:01:00.520
+Search, tem a pasta de testes que eu vou mostrar daqui a pouco, e eu criei o arquivo
+
+17
+00:01:00.520 --> 00:01:05.520
+aqui, Category Elastic Search. Então aqui eu tenho o mapeador, depois aqui embaixo eu viro o banco de
+
+18
+00:01:05.520 --> 00:01:10.140
+dados também. Então eu tenho a classe categoria ElasticsearchMapper que vai fazer o mapeamento
+
+19
+00:01:10.140 --> 00:01:16.920
+para transformar ali na entidade e para transformar em um documento para poder fazer alguma coisa lá
+
+20
+00:01:16.920 --> 00:01:27.960
+no Elasticsearch. Então aqui na entidade eu recebo o id e o documento. Aqui no documento, melhor, toEntity,
+
+21
+00:01:28.060 --> 00:01:32.500
+eu recebo o id e o documento para converter na entidade
+
+22
+00:01:32.500 --> 00:01:36.940
+e toDocument para converter no documento recebendo ali o agregado.
+
+23
+00:01:37.480 --> 00:01:40.060
+Por que eu estou separando o documento do id?
+
+24
+00:01:40.720 --> 00:01:44.840
+Porque quando a gente consulta, recupera ele lá do Elasticsearch,
+
+25
+00:01:44.960 --> 00:01:45.980
+vem separado
+
+26
+00:01:45.980 --> 00:01:48.460
+então eu não quis
+
+27
+00:01:48.460 --> 00:01:51.120
+colocar aqui no tipo do documento
+
+28
+00:01:51.120 --> 00:01:52.840
+em si, separar o ID
+
+29
+00:01:52.840 --> 00:01:54.740
+exatamente
+
+30
+00:01:54.740 --> 00:01:57.060
+para ficar fácil, depois a gente vai ver
+
+31
+00:01:57.060 --> 00:01:58.940
+no código que essa decisão
+
+32
+00:01:58.940 --> 00:02:01.220
+acaba criando ali uma legibilidade
+
+33
+00:02:01.220 --> 00:02:02.020
+melhor, apenas
+
+34
+00:02:02.020 --> 00:02:04.880
+essa decisão, mas aqui em cima
+
+35
+00:02:04.880 --> 00:02:07.660
+nós temos o tipo do documento. Então eu vou receber o
+
+36
+00:02:07.660 --> 00:02:11.320
+Category Name. Vai ser exatamente como está aqui.
+
+37
+00:02:12.340 --> 00:02:15.900
+Eu tenho o Category Name. Aqui vai ser
+
+38
+00:02:15.900 --> 00:02:18.980
+o Category Description, que é uma coisa que eu tenho que mudar.
+
+39
+00:02:21.060 --> 00:02:23.640
+Category Description provavelmente vai quebrar o teste.
+
+40
+00:02:24.380 --> 00:02:25.360
+Vou ter que corrigir. O IsActive, ovelmente vai quebrar o teste. Vou ter que corrigir.
+
+41
+00:02:26.200 --> 00:02:28.100
+O IsActiv, o CreatedAt e o Type.
+
+42
+00:02:30.720 --> 00:02:36.500
+O Type vai ser compartilhado entre os outros tipos de dados.
+
+43
+00:02:36.620 --> 00:02:39.940
+Então, eu posso ter um vídeo, posso ter uma categoria, posso ter um gênero.
+
+44
+00:02:40.400 --> 00:02:42.720
+Mas aqui o que a gente está interessado é em categoria.
+
+45
+00:02:42.720 --> 00:02:45.960
+Então, estou criando uma constante com esse valor que a gente vai usar,
+
+46
+00:02:46.180 --> 00:02:50.840
+ele depois ali, para poder armazenar um documento que seja do tipo de categoria.
+
+47
+00:02:51.380 --> 00:02:54.000
+Então, esse valor já está aqui em cima, não é uma constante, fica fácil.
+
+48
+00:02:54.380 --> 00:02:55.880
+Mas e se eu usar o type off?
+
+49
+00:02:56.780 --> 00:03:00.540
+Esse type aqui vai ser category.
+
+50
+00:03:01.120 --> 00:03:03.860
+Então, logo de cara, quando eu quero transformar para uma entidade,
+
+51
+00:03:03.980 --> 00:03:07.980
+recuperei os dados lá do Logic Search, se o document.type
+
+52
+00:03:07.980 --> 00:03:12.360
+for diferente de categoria, tem alguma coisa errada. Documento aqui é inválido.
+
+53
+00:03:12.500 --> 00:03:16.080
+Poderia também mostrar uma outra mensagem. Então, aqui vai ser apenas
+
+54
+00:03:16.080 --> 00:03:20.120
+posicionar ali com o construtor os dados
+
+55
+00:03:20.120 --> 00:03:23.800
+da categoria. Um detalhe que eu estou fazendo aqui
+
+56
+00:03:23.800 --> 00:03:27.500
+para o CreateAt, porque ele é uma data,
+
+57
+00:03:27.500 --> 00:03:35.240
+às vezes ele pode não vir uma data, o formato date do JavaScript, pela lib. Então eu estou
+
+58
+00:03:35.240 --> 00:03:45.880
+verificando se ele é do tipo date, beleza. Melhor se ele não for do tipo date. Então a gente cria a data, caso contrário,
+
+59
+00:03:46.200 --> 00:03:47.800
+eu só passo ela aqui para o campo.
+
+60
+00:03:47.980 --> 00:03:51.120
+Então essa aqui é apenas uma análise para poder evitar problemas.
+
+61
+00:03:51.240 --> 00:03:53.740
+Depois tem aquele validate lá para poder fazer a validação,
+
+62
+00:03:53.860 --> 00:03:56.140
+e ele estoura um erro de load anti-error,
+
+63
+00:03:56.500 --> 00:03:57.680
+que a gente já tinha feito lá.
+
+64
+00:03:58.280 --> 00:04:00.200
+Quando eu quero fazer aqui a conversão,
+
+65
+00:04:00.200 --> 00:04:06.720
+eu pego os dados da entidade e apenas gero o objeto correspondente
+
+66
+00:04:06.720 --> 00:04:07.880
+aqui ao tipo do type
+
+67
+00:04:07.880 --> 00:04:11.160
+o id, veja que o id eu não estou preocupado
+
+68
+00:04:11.160 --> 00:04:12.320
+aqui em
+
+69
+00:04:12.320 --> 00:04:15.280
+colocar ele no documento
+
+70
+00:04:15.280 --> 00:04:16.320
+porque ele está separado
+
+71
+00:04:16.320 --> 00:04:18.660
+a gente vai colocar ele
+
+72
+00:04:18.660 --> 00:04:20.160
+sempre lá, quase sempre
+
+73
+00:04:20.160 --> 00:04:21.820
+em um outro lugar, então
+
+74
+00:04:21.820 --> 00:04:24.700
+eu não quis fazer essa inclusão aqui
+
+75
+00:04:24.700 --> 00:04:27.340
+então na hora que eu estou criando esse documento de categoria,
+
+76
+00:04:27.540 --> 00:04:30.340
+o type vai ser o valor daqui da constante.
+
+77
+00:04:30.460 --> 00:04:33.920
+Então, ela está sendo usada como tipo e está sendo usada também como valor.
+
+78
+00:04:34.400 --> 00:04:36.480
+Então, agora, aqui nos testes,
+
+79
+00:04:37.920 --> 00:04:39.920
+esse aqui é o teste apenas para o mapeador.
+
+80
+00:04:40.920 --> 00:04:44.540
+Inclusive, eu tenho que resolver esse problema aqui do category description.
+
+81
+00:04:48.440 --> 00:04:52.560
+Aqui, na hora de criar o documento aqui também, que eu crio o documento, tenho o id e gero
+
+82
+00:04:52.560 --> 00:04:56.140
+a entidade, aí na hora de fazer a conversão aqui eu passo
+
+83
+00:04:56.140 --> 00:05:00.300
+o id do agregado separado, o valor
+
+84
+00:05:00.300 --> 00:05:03.940
+string mesmo, depois passo o documento e verifico
+
+85
+00:05:03.940 --> 00:05:06.720
+se ele é igual
+
+86
+00:05:06.720 --> 00:05:12.200
+à categoria aqui de cima, porque eu converti aqui para o agregado
+
+87
+00:05:12.200 --> 00:05:16.060
+e estou comparando agregado com agregado aqui. Esse outro teste que está aqui
+
+88
+00:05:16.060 --> 00:05:20.120
+que é a mesma coisa, na verdade a gente vai acrescentar depois a questão de exclusão lógica
+
+89
+00:05:20.120 --> 00:05:24.020
+eu vou explicar sobre isso. Eu já volto a deixar aqui, mas depois a gente vai
+
+90
+00:05:24.020 --> 00:05:26.100
+acrescentar um delete adiato aqui.
+
+91
+00:05:26.320 --> 00:05:27.540
+É só para...
+
+92
+00:05:27.540 --> 00:05:29.400
+Porque o delete adiato não vai ser obrigatório.
+
+93
+00:05:29.860 --> 00:05:32.100
+Então, tanto aqui quanto aqui,
+
+94
+00:05:32.980 --> 00:05:35.160
+eu vou deixar aqui apenas como uma sinalização.
+
+95
+00:05:35.320 --> 00:05:36.860
+Na hora de converter para o documento,
+
+96
+00:05:37.320 --> 00:05:40.240
+eu pego ali a minha entidade,
+
+97
+00:05:40.560 --> 00:05:47.340
+converto ela, comparo com o documento para ver se é igual Posso rodar de novo os meus testes aqui com a minha extensão
+
+98
+00:05:47.340 --> 00:05:49.940
+Os meus testes estão passando
+
+99
+00:05:49.940 --> 00:05:51.400
+Então isso aqui é simples demais
+
+100
+00:05:51.400 --> 00:05:54.040
+Eu não quero criar isso aqui do zero
+
+101
+00:05:54.040 --> 00:05:59.760
+Mas esses detalhes aqui com TypeScript são bem interessantes
+
+102
+00:05:59.760 --> 00:06:03.920
+A gente criar constante, não ficar repetindo esse valor categórico
+
+103
+00:06:03.920 --> 00:06:07.160
+Correr o risco de depois colocar um seminúsculo ou algo do tipo.
+
+104
+00:06:07.740 --> 00:06:11.360
+Então, essa organização aqui ajuda a evitar problemas.
+
+105
+00:06:11.540 --> 00:06:14.340
+Então, com o mapeador agora criado, pessoal,
+
+106
+00:06:14.400 --> 00:06:17.080
+a gente vai partir para o que interessa mesmo,
+
+107
+00:06:17.180 --> 00:06:18.500
+que vai ser o nosso repositório.
+
+108
+00:06:18.600 --> 00:06:19.800
+Então, vamos continuar essa saga.
+
+109
+00:06:19.940 --> 00:06:21.480
+É isso aí e até a próxima.
+

@@ -1,0 +1,906 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.000
+Agora, então, nós vamos fazer o nosso teste de IndicuEngine no nosso metastore do controller.
+
+2
+00:00:06.000 --> 00:00:13.000
+Não exatamente no metastore, mas na ação de cadastrar uma nova categoria, utilizando novamente o metastore do controller.
+
+3
+00:00:13.000 --> 00:00:18.000
+E é exatamente o que a gente vai fazer agora. E tem alguns bugs que a gente tem que pegar neste teste.
+
+4
+00:00:18.000 --> 00:00:22.000
+Então, vamos lá abrir o nosso teste de teste. Teste de IndicuEngine.
+
+5
+00:00:22.000 --> 00:00:34.000
+Aqui no final vamos escrever o método para testar a nossa ação de cadastrar, que é o nosso TOR.
+
+6
+00:00:44.000 --> 00:00:50.000
+E a gente tem que fazer dois tipos de testes aqui. O primeiro teste, onde eu vou passar, por exemplo,
+
+7
+00:00:50.000 --> 00:00:55.000
+não vou passar dados, eu quero validar se está retornando, se está realmente validando.
+
+8
+00:00:55.000 --> 00:01:01.000
+E depois a gente tem que fazer o cadastro real, onde eu vou passar dados reais para realmente passar pela nossa validação.
+
+9
+00:01:01.000 --> 00:01:05.000
+Inclusive, a nossa validação falta implementar ela, é importante a gente fazer este teste para pegar isso.
+
+10
+00:01:05.000 --> 00:01:10.000
+E tem que pegar estes dois cenários. Então, falhando o cadastro e o outro passando.
+
+11
+00:01:10.000 --> 00:01:12.000
+Então, eu vou testar agora as validações.
+
+12
+00:01:24.000 --> 00:01:34.000
+A request agora é do tipo POSTJSON. O nosso endpoint é justamente este aqui, o endpoint mesmo.
+
+13
+00:01:35.000 --> 00:01:40.000
+E a gente precisa passar, veja aqui no POSTJSON, o primeiro parâmetro é o RL, o segundo é o BUNNY,
+
+14
+00:01:40.000 --> 00:01:46.000
+ou seja, os dados da request, que é o payload que a gente vai mandar, e o terceiro opcional são os readers.
+
+15
+00:01:46.000 --> 00:01:50.000
+Talvez eu queira mandar um reader específico, aí você manda no terceiro parâmetro.
+
+16
+00:01:50.000 --> 00:01:54.000
+Ou seja, eu quero mandar um reader de autenticação, com autorization, com token reading, enfim.
+
+17
+00:01:55.000 --> 00:01:59.000
+Então, vou colocar uma variação aqui, chamada DATA.
+
+18
+00:02:00.000 --> 00:02:05.000
+São os dados que eu vou passar. Eu não vou passar nada justamente para cair nas nossas validações.
+
+19
+00:02:05.000 --> 00:02:10.000
+Ou seja, eu quero que falhem. Então, é exatamente isso que eu vou testar.
+
+20
+00:02:10.000 --> 00:02:13.000
+Vou armazenar isto aqui em uma variável chamada RESPONSE.
+
+21
+00:02:15.000 --> 00:02:19.000
+Volto a passar aqui o segundo parâmetro do nosso POSTJSON, nosso DATA.
+
+22
+00:02:21.000 --> 00:02:23.000
+E aqui eu vou fazer um RESPONSE.
+
+23
+00:02:24.000 --> 00:02:25.000
+Dá.
+
+24
+00:02:26.000 --> 00:02:29.000
+E o que eu tenho certeza que tem que retornar aqui, que precisa retornar para a gente?
+
+25
+00:02:29.000 --> 00:02:35.000
+Eu quero que o status code seja 422, que falha as validações.
+
+26
+00:02:45.000 --> 00:02:48.000
+E o status aqui é um 422.
+
+27
+00:02:48.000 --> 00:02:53.000
+Eu posso passar o 422, ou a gente segue o padrão como a gente fez os outros, pegando aqui o nosso RESPONSE.
+
+28
+00:02:53.000 --> 00:02:55.000
+Faz mais sentido.
+
+29
+00:02:57.000 --> 00:03:00.000
+E aqui a gente pega o nosso HTTP.
+
+30
+00:03:02.000 --> 00:03:05.000
+E é este daqui.
+
+31
+00:03:05.000 --> 00:03:08.000
+POSTJSON EDIT.
+
+32
+00:03:08.000 --> 00:03:12.000
+A gente vê que ele retorna com 422, perfeito. É isso.
+
+33
+00:03:13.000 --> 00:03:16.000
+Vou rodar o teste. Não vai passar.
+
+34
+00:03:16.000 --> 00:03:21.000
+Porque lá no nosso STORE a gente não implementou a validação.
+
+35
+00:03:21.000 --> 00:03:25.000
+Mas tem alguns bugs que eu vou mostrar como a gente pega estes bugs agora.
+
+36
+00:03:25.000 --> 00:03:27.000
+Algumas coisinhas que acabou passando batida.
+
+37
+00:03:27.000 --> 00:03:29.000
+Então, CTRL-ALT-R.
+
+38
+00:03:31.000 --> 00:03:34.000
+Não passou. Veja que tem uma série de erros aqui.
+
+39
+00:03:34.000 --> 00:03:38.000
+Inclusive, um dos erros que está dando é um erro de 200.
+
+40
+00:03:38.000 --> 00:03:41.000
+A gente vê que é um erro de 422, que é o que a gente espera do status code.
+
+41
+00:03:41.000 --> 00:03:43.000
+Mas não é só isso.
+
+42
+00:03:44.000 --> 00:03:47.000
+Vamos abrir aqui o nosso CategoryController.
+
+43
+00:03:50.000 --> 00:03:53.000
+Aqui no nosso STORE a gente está injetando o nosso STORE CategoryRequest.
+
+44
+00:03:53.000 --> 00:03:55.000
+E ele vai ficar as validações, ok?
+
+45
+00:03:56.000 --> 00:03:58.000
+ALT-R vai injetar PRO, tem que estar PRO.
+
+46
+00:03:58.000 --> 00:04:02.000
+E aqui no ROWS a gente não definiu as nossas regras.
+
+47
+00:04:02.000 --> 00:04:04.000
+Então, eu vou definir as regras de validação.
+
+48
+00:04:04.000 --> 00:04:06.000
+Então, por exemplo, no campo NAME.
+
+49
+00:04:07.000 --> 00:04:10.000
+O preenchimento é obrigatório, então REQUIRED.
+
+50
+00:04:10.000 --> 00:04:13.000
+A quantidade de caracteres mínima vai ser 3.
+
+51
+00:04:15.000 --> 00:04:18.000
+E a quantidade máxima vai ser 255.
+
+52
+00:04:18.000 --> 00:04:20.000
+Perfeito.
+
+53
+00:04:20.000 --> 00:04:22.000
+O que mais que eu vou validar?
+
+54
+00:04:22.000 --> 00:04:24.000
+Eu vou validar aqui o nosso...
+
+55
+00:04:24.000 --> 00:04:26.000
+O próximo ADDESCRIPTION.
+
+56
+00:04:27.000 --> 00:04:30.000
+ADDESCRIPTION, eu defini ela como STRING.
+
+57
+00:04:30.000 --> 00:04:32.000
+Então, o que eu basto é simplesmente passar aqui.
+
+58
+00:04:32.000 --> 00:04:34.000
+Só que o preenchimento da ADDESCRIPTION não é obrigatório.
+
+59
+00:04:34.000 --> 00:04:36.000
+Então, logo eu deixo ele como NULABLE.
+
+60
+00:04:36.000 --> 00:04:38.000
+Ou seja, eu não obrigo a informar ele.
+
+61
+00:04:38.000 --> 00:04:42.000
+Mas, se eu informar, a quantidade de caracteres vai ser 3.
+
+62
+00:04:42.000 --> 00:04:47.000
+E a máxima, como eu defini essa coluna como tipo STRING.
+
+63
+00:04:47.000 --> 00:04:49.000
+Então, eu vou deixar aqui como máxima 255.
+
+64
+00:04:49.000 --> 00:04:51.000
+Perfeito.
+
+65
+00:04:51.000 --> 00:04:54.000
+O mesmo eu vou fazer para o nosso ISACTIVE.
+
+66
+00:04:54.000 --> 00:04:57.000
+ISACTIVE.
+
+67
+00:05:00.000 --> 00:05:02.000
+Também é NULABLE, não é obrigatório informar.
+
+68
+00:05:03.000 --> 00:05:07.000
+Mas, se informar, é do tipo BOOLEAN.
+
+69
+00:05:07.000 --> 00:05:09.000
+TRUE ou FALSE.
+
+70
+00:05:09.000 --> 00:05:11.000
+Perfeito. As validações estão OK.
+
+71
+00:05:11.000 --> 00:05:14.000
+Então, a gente implementou mais um ponto que tinha faltado.
+
+72
+00:05:15.000 --> 00:05:17.000
+Mas, se eu voltar aqui no meu teste.
+
+73
+00:05:17.000 --> 00:05:19.000
+Vou CTRL ALT R aqui de novo.
+
+74
+00:05:19.000 --> 00:05:21.000
+Veja que ainda está retornando aqui.
+
+75
+00:05:21.000 --> 00:05:25.000
+A gente está esperando um status de 42, mas retornou um status de 200.
+
+76
+00:05:25.000 --> 00:05:27.000
+E por que isso?
+
+77
+00:05:27.000 --> 00:05:29.000
+O que eu sugiro que você faça?
+
+78
+00:05:29.000 --> 00:05:31.000
+A gente pode utilizar o XDEBUG aqui.
+
+79
+00:05:31.000 --> 00:05:35.000
+Como a gente trabalha com Remote Container, então fica bem fácil utilizar ele.
+
+80
+00:05:35.000 --> 00:05:38.000
+Mas, a gente também pode utilizar o recurso nativo do lar.
+
+81
+00:05:38.000 --> 00:05:39.000
+Eu vou para o debugger.
+
+82
+00:05:39.000 --> 00:05:41.000
+Por exemplo, vou dar um DD para saber se está chegando aqui.
+
+83
+00:05:41.000 --> 00:05:43.000
+Para você ver aqui, eu coloco ROWS.
+
+84
+00:05:43.000 --> 00:05:45.000
+Volto aqui no teste.
+
+85
+00:05:45.000 --> 00:05:47.000
+CTRL ALT R.
+
+86
+00:05:47.000 --> 00:05:49.000
+E veja que chegou lá.
+
+87
+00:05:49.000 --> 00:05:51.000
+Beleza. Então, está chegando a nossa validação.
+
+88
+00:05:51.000 --> 00:05:53.000
+Eu vou aqui.
+
+89
+00:05:53.000 --> 00:05:55.000
+Remove.
+
+90
+00:05:55.000 --> 00:05:58.000
+Se está chegando a validação, teoricamente está validando.
+
+91
+00:05:58.000 --> 00:06:01.000
+Então, quando ele valida, e a gente está usando um request do tipo JSON,
+
+92
+00:06:01.000 --> 00:06:04.000
+ou seja, com post.json aqui, passando os cabeceiros certinhos e tudo mais,
+
+93
+00:06:04.000 --> 00:06:06.000
+ele não vai redirecionar.
+
+94
+00:06:06.000 --> 00:06:09.000
+Por exemplo, se eu tivesse uma request web, ele redirecionaria.
+
+95
+00:06:09.000 --> 00:06:11.000
+Fazer um redirect back.
+
+96
+00:06:11.000 --> 00:06:14.000
+Quando eu faço um request JSON, ele simplesmente dá um return,
+
+97
+00:06:14.000 --> 00:06:16.000
+response.json, com os erros da validação.
+
+98
+00:06:16.000 --> 00:06:19.000
+Que é exatamente o que a gente precisa.
+
+99
+00:06:19.000 --> 00:06:21.000
+E por que não está dando certo?
+
+100
+00:06:21.000 --> 00:06:23.000
+Se a gente olhar aqui, vou dar um CTRL.
+
+101
+00:06:23.000 --> 00:06:25.000
+Link no nosso controller.
+
+102
+00:06:26.000 --> 00:06:29.000
+A nossa carta agora é o controller.
+
+103
+00:06:31.000 --> 00:06:33.000
+No metastore.
+
+104
+00:06:33.000 --> 00:06:35.000
+Vamos ver se está chegando aqui.
+
+105
+00:06:35.000 --> 00:06:37.000
+O importante é esse debug.
+
+106
+00:06:37.000 --> 00:06:39.000
+Veja que não chegou.
+
+107
+00:06:39.000 --> 00:06:41.000
+E ele continua me retornando status 200.
+
+108
+00:06:41.000 --> 00:06:43.000
+Aí você pode se pensar, por que não está chegando?
+
+109
+00:06:43.000 --> 00:06:45.000
+Você está validando certinho, não está redirecionando e nada.
+
+110
+00:06:47.000 --> 00:06:51.000
+O motivo é uma falha de implementação que a gente fez.
+
+111
+00:06:51.000 --> 00:06:53.000
+Porque, pense o seguinte, toda vez que estoura um exception aqui,
+
+112
+00:06:53.000 --> 00:06:55.000
+no caso um exception de validação,
+
+113
+00:06:55.000 --> 00:06:57.000
+aonde vai essas exceptions?
+
+114
+00:06:57.000 --> 00:06:59.000
+Lá, no nosso kernel de exceptions.
+
+115
+00:06:59.000 --> 00:07:01.000
+Ou seja, estamos escrevendo de app,
+
+116
+00:07:01.000 --> 00:07:03.000
+exceptions, nosso renderer.
+
+117
+00:07:03.000 --> 00:07:05.000
+Então tudo cai aqui.
+
+118
+00:07:05.000 --> 00:07:07.000
+E por que não estourou essa exception?
+
+119
+00:07:07.000 --> 00:07:09.000
+O que você pode fazer?
+
+120
+00:07:09.000 --> 00:07:11.000
+Vem aqui, dentro de renderer,
+
+121
+00:07:11.000 --> 00:07:13.000
+onde passa todas as requests.
+
+122
+00:07:15.000 --> 00:07:17.000
+A gente pega aqui,
+
+123
+00:07:17.000 --> 00:07:19.000
+nossa exception que foi estourada,
+
+124
+00:07:19.000 --> 00:07:21.000
+só para ver se está chegando aqui.
+
+125
+00:07:21.000 --> 00:07:23.000
+Estourou.
+
+126
+00:07:23.000 --> 00:07:25.000
+Veja que caiu lá.
+
+127
+00:07:25.000 --> 00:07:27.000
+Olha, a gente já está chegando onde está o problema.
+
+128
+00:07:27.000 --> 00:07:29.000
+Então, por que está chegando aqui
+
+129
+00:07:29.000 --> 00:07:31.000
+e por algum motivo não deu certo?
+
+130
+00:07:31.000 --> 00:07:33.000
+Se a exception for do tipo notFoundException,
+
+131
+00:07:33.000 --> 00:07:35.000
+a gente fez um tratamento.
+
+132
+00:07:35.000 --> 00:07:37.000
+Se for do tipo EntValidationException,
+
+133
+00:07:37.000 --> 00:07:39.000
+a gente fez um tratamento.
+
+134
+00:07:39.000 --> 00:07:41.000
+E se for outro tipo, a gente não fez nada.
+
+135
+00:07:41.000 --> 00:07:43.000
+Se você olhar aqui no teste nosso,
+
+136
+00:07:43.000 --> 00:07:45.000
+no .j,
+
+137
+00:07:45.000 --> 00:07:47.000
+se você rolar aqui para cima,
+
+138
+00:07:47.000 --> 00:07:49.000
+até encontrar onde está o teste,
+
+139
+00:07:49.000 --> 00:07:51.000
+a exception que gerou.
+
+140
+00:07:55.000 --> 00:07:57.000
+Enfim,
+
+141
+00:07:57.000 --> 00:07:59.000
+tem muita coisa, muita informação.
+
+142
+00:07:59.000 --> 00:08:01.000
+O que eu vou fazer?
+
+143
+00:08:01.000 --> 00:08:03.000
+Eu já sei que está chegando aqui.
+
+144
+00:08:03.000 --> 00:08:05.000
+Então o problema logo está aqui.
+
+145
+00:08:05.000 --> 00:08:07.000
+Como eu não fiz um tratamento específico
+
+146
+00:08:07.000 --> 00:08:09.000
+para outras exceptions, apenas para essas duas,
+
+147
+00:08:09.000 --> 00:08:11.000
+onde está o problema? Então o que a gente pode fazer?
+
+148
+00:08:11.000 --> 00:08:13.000
+Usar aqui um return
+
+149
+00:08:13.000 --> 00:08:15.000
+e chamar o parent, ou seja,
+
+150
+00:08:15.000 --> 00:08:17.000
+para tratar as outras exceptions como tratava antes.
+
+151
+00:08:17.000 --> 00:08:19.000
+Eu faço um parent,
+
+152
+00:08:19.000 --> 00:08:21.000
+chamo o método render,
+
+153
+00:08:21.000 --> 00:08:23.000
+o primeiro parâmetro
+
+154
+00:08:23.000 --> 00:08:25.000
+a gente passa a request,
+
+155
+00:08:25.000 --> 00:08:27.000
+e o segundo parâmetro
+
+156
+00:08:27.000 --> 00:08:29.000
+o próprio exception.
+
+157
+00:08:31.000 --> 00:08:33.000
+Foi isso. Dessa forma eu continuo tratando
+
+158
+00:08:33.000 --> 00:08:35.000
+também as outras exceções.
+
+159
+00:08:35.000 --> 00:08:37.000
+Não só essas duas aqui.
+
+160
+00:08:37.000 --> 00:08:39.000
+Fiz isso.
+
+161
+00:08:39.000 --> 00:08:41.000
+Resolvo esse problema.
+
+162
+00:08:41.000 --> 00:08:43.000
+Entro no .otr, saí,
+
+163
+00:08:43.000 --> 00:08:45.000
+vou lá, veja que pegou.
+
+164
+00:08:45.000 --> 00:08:47.000
+Veja como não passei o name,
+
+165
+00:08:47.000 --> 00:08:49.000
+ele retorna outra mensagem,
+
+166
+00:08:49.000 --> 00:08:51.000
+que é a mensagem de Foo,
+
+167
+00:08:51.000 --> 00:08:53.000
+inclusive a gente pode validar as mensagens,
+
+168
+00:08:53.000 --> 00:08:55.000
+tudo mais, tem como validar tudo isso,
+
+169
+00:08:55.000 --> 00:08:57.000
+a esse nível.
+
+170
+00:08:57.000 --> 00:08:59.000
+E a gente pode, inclusive aqui,
+
+171
+00:08:59.000 --> 00:09:01.000
+deixa eu ver se dá tempo,
+
+172
+00:09:01.000 --> 00:09:03.000
+validar essa estrutura.
+
+173
+00:09:03.000 --> 00:09:05.000
+Então quero verificar se retorna um errors ou um name.
+
+174
+00:09:05.000 --> 00:09:07.000
+Posso validar essa estrutura.
+
+175
+00:09:07.000 --> 00:09:09.000
+Name maintenance array.
+
+176
+00:09:09.000 --> 00:09:11.000
+Então,
+
+177
+00:09:11.000 --> 00:09:13.000
+veja que o status agora passou,
+
+178
+00:09:13.000 --> 00:09:15.000
+ok,
+
+179
+00:09:15.000 --> 00:09:17.000
+e vamos validar a estrutura.
+
+180
+00:09:17.000 --> 00:09:19.000
+No caso aqui,
+
+181
+00:09:19.000 --> 00:09:21.000
+a gente está validando quando não está passando o name,
+
+182
+00:09:21.000 --> 00:09:23.000
+depois você pode fazer um teste,
+
+183
+00:09:23.000 --> 00:09:25.000
+que é interessante, para ter uma cobertura maior,
+
+184
+00:09:25.000 --> 00:09:27.000
+e só passa um description com a quantidade
+
+185
+00:09:27.000 --> 00:09:29.000
+de caracteres maior do que deveria.
+
+186
+00:09:29.000 --> 00:09:31.000
+Aí você pode validar todos os cenários,
+
+187
+00:09:31.000 --> 00:09:33.000
+todas as opções possíveis,
+
+188
+00:09:33.000 --> 00:09:35.000
+para cobrir o máximo possível.
+
+189
+00:09:35.000 --> 00:09:37.000
+Então aqui eu vou fazer
+
+190
+00:09:37.000 --> 00:09:39.000
+1 a 7,
+
+191
+00:09:39.000 --> 00:09:41.000
+JSON e estrutura,
+
+192
+00:09:41.000 --> 00:09:43.000
+é este daqui,
+
+193
+00:09:43.000 --> 00:09:45.000
+e a gente passa a estrutura.
+
+194
+00:09:45.000 --> 00:09:47.000
+Qual é a estrutura lá?
+
+195
+00:09:47.000 --> 00:09:49.000
+Temos o message,
+
+196
+00:09:49.000 --> 00:09:51.000
+dentro de errors,
+
+197
+00:09:51.000 --> 00:09:53.000
+name.
+
+198
+00:09:53.000 --> 00:09:55.000
+Tem o message,
+
+199
+00:09:55.000 --> 00:09:57.000
+errors,
+
+200
+00:09:57.000 --> 00:09:59.000
+dentro de errors,
+
+201
+00:10:01.000 --> 00:10:03.000
+tem um array,
+
+202
+00:10:03.000 --> 00:10:05.000
+com name.
+
+203
+00:10:05.000 --> 00:10:07.000
+É isso, ctrl alt r,
+
+204
+00:10:07.000 --> 00:10:09.000
+opa, não passou porque a nossa estrutura
+
+205
+00:10:09.000 --> 00:10:11.000
+estava errada,
+
+206
+00:10:11.000 --> 00:10:13.000
+vamos ver aqui,
+
+207
+00:10:13.000 --> 00:10:15.000
+porque,
+
+208
+00:10:21.000 --> 00:10:23.000
+ctrl j,
+
+209
+00:10:25.000 --> 00:10:27.000
+tem erro na prova eclesa,
+
+210
+00:10:27.000 --> 00:10:29.000
+erro básico de principiante.
+
+211
+00:10:29.000 --> 00:10:31.000
+Esqueci o .j,
+
+212
+00:10:31.000 --> 00:10:33.000
+é foda.
+
+213
+00:10:33.000 --> 00:10:35.000
+E, voilá,
+
+214
+00:10:35.000 --> 00:10:37.000
+está passando certinho,
+
+215
+00:10:37.000 --> 00:10:39.000
+você validou então todos estes pontos,
+
+216
+00:10:39.000 --> 00:10:41.000
+agora validou o nosso
+
+217
+00:10:41.000 --> 00:10:43.000
+store, quando não passa
+
+218
+00:10:43.000 --> 00:10:45.000
+pelas regulações, e como eu disse, você pode
+
+219
+00:10:45.000 --> 00:10:47.000
+testar diferentes cenários,
+
+220
+00:10:47.000 --> 00:10:49.000
+você pode criar um outro teste aqui, no caso eu estou testando o name,
+
+221
+00:10:49.000 --> 00:10:51.000
+você pode fazer até dentro deste próprio teste aqui,
+
+222
+00:10:51.000 --> 00:10:53.000
+ou você pode fazer um teste onde não passa
+
+223
+00:10:53.000 --> 00:10:55.000
+description, ou passa description com muitos
+
+224
+00:10:55.000 --> 00:10:57.000
+caracteres, com poucos caracteres, para testar
+
+225
+00:10:57.000 --> 00:10:59.000
+todas as possibilidades. É isso aí,
+
+226
+00:10:59.000 --> 00:11:01.000
+e bora para o nosso próximo teste.
+

@@ -1,0 +1,698 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.760
+Vamos agora então criar o nosso próximo use case, que é justamente o use case de
+
+2
+00:00:04.760 --> 00:00:10.240
+listagem de uma categoria. Primeira coisa, vamos escrever o teste, mas se você quiser
+
+3
+00:00:10.240 --> 00:00:13.720
+fazer a primeira implementação depois de ter feito o teste, tanto faz.
+
+4
+00:00:13.720 --> 00:00:18.680
+Não fica confuso, enfim. Então aqui vamos fazer o nosso teste de unidade, aqui está dentro de use case,
+
+5
+00:00:18.680 --> 00:00:31.360
+a gente categora, aqui dentro nós vamos criar o nosso list no singular, categora, use case.
+
+6
+00:00:31.360 --> 00:00:51.360
+Vou copiar aqui o namespace desse outro, remove tudo isso, um list, categora, use case, unit test, perfeito.
+
+7
+00:00:52.360 --> 00:00:55.360
+Imposto o nosso teste case para estender dele.
+
+8
+00:01:08.360 --> 00:01:13.360
+Então o propósito desse teste aqui, não desse teste, mas da implementação de forma geral, é a gente
+
+9
+00:01:13.360 --> 00:01:17.360
+recuperar uma categoria pelo seu ID.
+
+10
+00:01:17.360 --> 00:01:20.360
+Aí entra um ponto bem importante, que também é uma discussão bem válida.
+
+11
+00:01:20.360 --> 00:01:25.360
+É o seguinte, se eu tenho que recuperar uma categoria que não existe, por exemplo, eu vou receber o ID
+
+12
+00:01:25.360 --> 00:01:32.360
+lá do meu controller, por exemplo, e esse ID foi um ID inválido, ou seja, um ID que não está no meu banco de dados.
+
+13
+00:01:32.360 --> 00:01:36.360
+Quem tem que estourar esse acerto? É meu use case? É meu repositório?
+
+14
+00:01:36.360 --> 00:01:42.360
+Alguns casos eu já vi a implementação diretamente no use case, que estoura nele, mas como é algo específico
+
+15
+00:01:42.360 --> 00:01:48.360
+do repositório, ou seja, do banco de dados, faz mais sentido estourar isso na camada de infra.
+
+16
+00:01:48.360 --> 00:01:51.360
+Por enquanto isso pode parecer confuso, mas a gente vai entender isso depois.
+
+17
+00:01:51.360 --> 00:01:56.360
+Porque, por exemplo, se eu tento recuperar um ID que não existe, uma categoria pelo ID que não existe,
+
+18
+00:01:56.360 --> 00:02:00.360
+eu tenho que estourar esse acerto para o usuário, ele tem que saber que tem um erro de 434 aí.
+
+19
+00:02:00.360 --> 00:02:02.360
+A gente tem que estourar essa exceção.
+
+20
+00:02:02.360 --> 00:02:08.360
+Então, faz mais sentido a gente estourar essa exceção na camada de infra.
+
+21
+00:02:08.360 --> 00:02:13.360
+Certo? A gente pode estourar aqui no use case, mas faz mais sentido estourar lá.
+
+22
+00:02:13.360 --> 00:02:16.360
+Por exemplo, se eu tentei recuperar uma categoria, nosso repositório devolveu um NULL,
+
+23
+00:02:16.360 --> 00:02:21.360
+vai estourar ali esse acerto. Mas aqui, eu vou deixar o próprio repositório estourar isso.
+
+24
+00:02:21.360 --> 00:02:23.360
+Legal.
+
+25
+00:02:23.360 --> 00:02:26.360
+Então, primeira coisa que a gente tem que ter.
+
+26
+00:02:26.360 --> 00:02:30.360
+A gente tem a imagem agora do que essa nossa use case vai fazer.
+
+27
+00:02:31.360 --> 00:02:36.360
+Ele vai receber um DTO com os dados que, por exemplo, eu posso filtrar.
+
+28
+00:02:36.360 --> 00:02:40.360
+Como, por exemplo, o ID.
+
+29
+00:02:40.360 --> 00:02:42.360
+Apenas isso.
+
+30
+00:02:42.360 --> 00:02:47.360
+Se eu fosse pressionar listagem de categorias, aí eu poderia receber, por exemplo, o name para filtrar,
+
+31
+00:02:47.360 --> 00:02:52.360
+eu poderia receber, se fosse paginação, eu poderia receber a página,
+
+32
+00:02:52.360 --> 00:02:57.360
+qual coluna que eu quero utilizar para paginar, para filtrar, a ordenação.
+
+33
+00:02:58.360 --> 00:03:01.360
+Então, tem esses pontos que a gente pode levar em consideração.
+
+34
+00:03:03.360 --> 00:03:06.360
+Então, aqui. Primeira coisa que a gente vai fazer.
+
+35
+00:03:06.360 --> 00:03:10.360
+Vamos criar o nosso Mockery da entidade, que eu vou precisar desse cara.
+
+36
+00:03:10.360 --> 00:03:12.360
+Vou botar a cópia daqui.
+
+37
+00:03:17.360 --> 00:03:21.360
+Não precisa desse ID. Se eu precisar, depois a gente trabalha nele.
+
+38
+00:03:21.360 --> 00:03:23.360
+Vou botar a cópia daqui.
+
+39
+00:03:28.360 --> 00:03:33.360
+Legal? Então, vou passar para lá o ID e eu vou passar o name.
+
+40
+00:03:38.360 --> 00:03:42.360
+Então, nós já temos o nosso Mockery da nossa entidade.
+
+41
+00:03:42.360 --> 00:03:44.360
+Perfeito.
+
+42
+00:03:44.360 --> 00:03:46.360
+Tem que impostar aqui para evitar erros.
+
+43
+00:03:46.360 --> 00:03:50.360
+Se você quiser nomear aqui é para S.
+
+44
+00:03:51.360 --> 00:03:59.360
+Agora, o Int Category é válido também, então ele faz.
+
+45
+00:03:59.360 --> 00:04:01.360
+Importar o nosso Mockery.
+
+46
+00:04:01.360 --> 00:04:04.360
+Importar o nosso ID.
+
+47
+00:04:06.360 --> 00:04:08.360
+Perfeito.
+
+48
+00:04:08.360 --> 00:04:12.360
+Então, a próxima coisa que a gente precisa é mockar o nosso repositório.
+
+49
+00:04:12.360 --> 00:04:14.360
+Repositor.
+
+50
+00:04:14.360 --> 00:04:17.360
+Exatamente como a gente fez aqui.
+
+51
+00:04:18.360 --> 00:04:20.360
+Copiando fica mais fácil.
+
+52
+00:04:21.360 --> 00:04:22.360
+Certo.
+
+53
+00:04:22.360 --> 00:04:25.360
+Então, a gente está simplesmente mockando esta Dclass.
+
+54
+00:04:25.360 --> 00:04:27.360
+Importar esta Dclass.
+
+55
+00:04:27.360 --> 00:04:30.360
+E, como a gente não tem o repositório ainda,
+
+56
+00:04:30.360 --> 00:04:32.360
+ele implementa esta interface.
+
+57
+00:04:32.360 --> 00:04:34.360
+Importar ela também.
+
+58
+00:04:35.360 --> 00:04:37.360
+O repositório vai ter um método.
+
+59
+00:04:37.360 --> 00:04:42.360
+FindById.
+
+60
+00:04:43.360 --> 00:04:47.360
+Nesta interface é este mesmo, o nome do método.
+
+61
+00:04:47.360 --> 00:04:49.360
+FindById.
+
+62
+00:04:49.360 --> 00:04:51.360
+Perfeito.
+
+63
+00:04:51.360 --> 00:04:54.360
+E ele vai me retornar a entidade.
+
+64
+00:04:54.360 --> 00:04:57.360
+Aqui eu não tenho que testar se estourou um exception ou não.
+
+65
+00:04:57.360 --> 00:05:01.360
+Este teste que estoura exception, como vai ficar na camada de repositório, seja na nossa infra,
+
+66
+00:05:01.360 --> 00:05:04.360
+eu testo no teste unidade da infra.
+
+67
+00:05:04.360 --> 00:05:06.360
+Perfeito.
+
+68
+00:05:06.360 --> 00:05:09.360
+Eu ainda posso indicar,
+
+69
+00:05:09.360 --> 00:05:11.360
+passar um parâmetro.
+
+70
+00:05:11.360 --> 00:05:13.360
+Para validar tudo isso.
+
+71
+00:05:13.360 --> 00:05:15.360
+Então, eu passo um if
+
+72
+00:05:15.360 --> 00:05:17.360
+e eu passo o parâmetro com o id.
+
+73
+00:05:17.360 --> 00:05:19.360
+Vou chamar de id. Fica mais coerente.
+
+74
+00:05:25.360 --> 00:05:26.360
+Legal?
+
+75
+00:05:26.360 --> 00:05:30.360
+Então, estou falando que o nosso repositório vai ter um método.
+
+76
+00:05:30.360 --> 00:05:31.360
+FindById.
+
+77
+00:05:31.360 --> 00:05:35.360
+Ele vai receber o id e vai retornar a nossa entidade.
+
+78
+00:05:35.360 --> 00:05:37.360
+Que é esta entidade aqui.
+
+79
+00:05:38.360 --> 00:05:42.360
+E agora a gente pode então criar um objeto.
+
+80
+00:05:44.360 --> 00:05:46.360
+Justamente o nosso use case.
+
+81
+00:05:46.360 --> 00:05:48.360
+Então, faço use case.
+
+82
+00:05:48.360 --> 00:05:50.360
+Recebo meu.
+
+83
+00:05:50.360 --> 00:05:52.360
+Não tem o nosso use case ainda.
+
+84
+00:05:52.360 --> 00:05:54.360
+Que é justamente o use case com este nome aqui.
+
+85
+00:05:55.360 --> 00:05:58.360
+Eu sou fixo no unit test.
+
+86
+00:06:00.360 --> 00:06:02.360
+E ele vai receber
+
+87
+00:06:03.360 --> 00:06:05.360
+no construtor
+
+88
+00:06:06.360 --> 00:06:08.360
+o repositório, o repositor.
+
+89
+00:06:10.360 --> 00:06:12.360
+Aqui a gente faz use case.
+
+90
+00:06:14.360 --> 00:06:17.360
+E chama o método execute.
+
+91
+00:06:19.360 --> 00:06:23.360
+E no método execute, a gente vai passar um DTU.
+
+92
+00:06:23.360 --> 00:06:25.360
+Eu vou chamar ele de, por exemplo,
+
+93
+00:06:25.360 --> 00:06:29.360
+versão DTU mais genérica.
+
+94
+00:06:29.360 --> 00:06:31.360
+Um DTU
+
+95
+00:06:31.360 --> 00:06:33.360
+para o nosso mock DTU.
+
+96
+00:06:33.360 --> 00:06:35.360
+Eu posso aproveitar.
+
+97
+00:06:43.360 --> 00:06:45.360
+A gente não tem este DTU ainda.
+
+98
+00:06:45.360 --> 00:06:47.360
+Vou chamar ele com o nome de
+
+99
+00:06:49.360 --> 00:06:51.360
+inputDTU.
+
+100
+00:06:51.360 --> 00:06:53.360
+Nome bem genérico.
+
+101
+00:06:53.360 --> 00:06:56.360
+Aí ele vai ter os parâmetros, por exemplo, id.
+
+102
+00:06:57.360 --> 00:06:59.360
+Name, e assim por diante.
+
+103
+00:07:00.360 --> 00:07:02.360
+Então, no parâmetro id,
+
+104
+00:07:02.360 --> 00:07:04.360
+eu passo o id
+
+105
+00:07:04.360 --> 00:07:06.360
+que eu quero filtrar.
+
+106
+00:07:09.360 --> 00:07:12.360
+E no método execute, a gente passa o nosso DTU.
+
+107
+00:07:17.360 --> 00:07:19.360
+Legal?
+
+108
+00:07:19.360 --> 00:07:21.360
+Então está.
+
+109
+00:07:21.360 --> 00:07:23.360
+Está implementado.
+
+110
+00:07:23.360 --> 00:07:25.360
+Confirmo. A gente criou o nosso mock da entidade.
+
+111
+00:07:25.360 --> 00:07:27.360
+Fizemos o mock do repositório.
+
+112
+00:07:28.360 --> 00:07:30.360
+E vai ter lá o método findById,
+
+113
+00:07:30.360 --> 00:07:32.360
+que recebe o id comparado, vai retornar
+
+114
+00:07:32.360 --> 00:07:34.360
+o repositório.
+
+115
+00:07:35.360 --> 00:07:37.360
+E não encontrar. Aí depois ele já é um exception,
+
+116
+00:07:37.360 --> 00:07:39.360
+mas aí já não é responsabilidade
+
+117
+00:07:39.360 --> 00:07:41.360
+deste teste de que validade seja o exception ou não.
+
+118
+00:07:42.360 --> 00:07:44.360
+Ele já estaria validando o comportamento
+
+119
+00:07:44.360 --> 00:07:46.360
+de outra unidade, não dessa.
+
+120
+00:07:47.360 --> 00:07:49.360
+A gente criou o nosso mock do DTU.
+
+121
+00:07:49.360 --> 00:07:51.360
+A gente não tem este DTU ainda.
+
+122
+00:07:51.360 --> 00:07:53.360
+Categora input DTU.
+
+123
+00:07:53.360 --> 00:07:55.360
+Vai ter também um parâmetro, ou seja,
+
+124
+00:07:55.360 --> 00:07:57.360
+no consultor o id, o primeiro parâmetro.
+
+125
+00:07:59.360 --> 00:08:01.360
+Fizemos aqui o nosso
+
+126
+00:08:01.360 --> 00:08:03.360
+newUseCase e, por final,
+
+127
+00:08:03.360 --> 00:08:05.360
+simplesmente a gente passa o nosso DTU.
+
+128
+00:08:05.360 --> 00:08:07.360
+Aí,
+
+129
+00:08:07.360 --> 00:08:09.360
+este retorno, eu já posso pegar aqui o nosso
+
+130
+00:08:09.360 --> 00:08:11.360
+responseUseCase
+
+131
+00:08:11.360 --> 00:08:13.360
+ou simplesmente
+
+132
+00:08:13.360 --> 00:08:15.360
+response
+
+133
+00:08:15.360 --> 00:08:17.360
+return.
+
+134
+00:08:17.360 --> 00:08:19.360
+E aqui,
+
+135
+00:08:19.360 --> 00:08:21.360
+eu já vou verificar.
+
+136
+00:08:27.360 --> 00:08:29.360
+Está certo.
+
+137
+00:08:29.360 --> 00:08:31.360
+Instância.
+
+138
+00:08:31.360 --> 00:08:33.360
+Para verificar se isto daqui,
+
+139
+00:08:33.360 --> 00:08:35.360
+ou seja,
+
+140
+00:08:35.360 --> 00:08:37.360
+vai me retornar um DTU correto.
+
+141
+00:08:39.360 --> 00:08:41.360
+Este DTU vai chamar categora
+
+142
+00:08:41.360 --> 00:08:43.360
+output
+
+143
+00:08:43.360 --> 00:08:45.360
+DTU.
+
+144
+00:08:45.360 --> 00:08:47.360
+Como é singular,
+
+145
+00:08:47.360 --> 00:08:49.360
+já torna uma categoria.
+
+146
+00:08:49.360 --> 00:08:51.360
+Vou chamar de categoria output
+
+147
+00:08:53.360 --> 00:08:55.360
+DTU.
+
+148
+00:08:55.360 --> 00:08:57.360
+Perfeito.
+
+149
+00:08:57.360 --> 00:08:59.360
+Não importa o tempo que a gente dá não.
+
+150
+00:08:59.360 --> 00:09:01.360
+Não tem estes caras ainda.
+
+151
+00:09:01.360 --> 00:09:03.360
+Por enquanto, eu simplesmente verifico
+
+152
+00:09:03.360 --> 00:09:05.360
+se tem retorno nisso.
+
+153
+00:09:05.360 --> 00:09:07.360
+E se eu já quiser também fazer as verificações,
+
+154
+00:09:07.360 --> 00:09:09.360
+para verificar se o valor está certo,
+
+155
+00:09:09.360 --> 00:09:11.360
+eu faço um disso.
+
+156
+00:09:11.360 --> 00:09:13.360
+Equals
+
+157
+00:09:13.360 --> 00:09:15.360
+o valor esperado é, por exemplo,
+
+158
+00:09:15.360 --> 00:09:17.360
+me retornar com este nome.
+
+159
+00:09:17.360 --> 00:09:19.360
+Se ele está armazenado na variável,
+
+160
+00:09:19.360 --> 00:09:21.360
+vai ficar mais fácil de testar.
+
+161
+00:09:21.360 --> 00:09:23.360
+Eu verifico
+
+162
+00:09:23.360 --> 00:09:25.360
+se retornou
+
+163
+00:09:25.360 --> 00:09:27.360
+justamente este cara.
+
+164
+00:09:29.360 --> 00:09:31.360
+response
+
+165
+00:09:31.360 --> 00:09:33.360
+name
+
+166
+00:09:33.360 --> 00:09:35.360
+justamente a categoria
+
+167
+00:09:35.360 --> 00:09:37.360
+que ele vai retornar, nosso DTU.
+
+168
+00:09:39.360 --> 00:09:41.360
+Eu vou verificar também seu ID, me retornou
+
+169
+00:09:43.360 --> 00:09:45.360
+categoria cujo
+
+170
+00:09:45.360 --> 00:09:47.360
+ID é este.
+
+171
+00:09:47.360 --> 00:09:49.360
+Perfeito, nosso teste está
+
+172
+00:09:49.360 --> 00:09:51.360
+criado e agora vou fazer a implementação
+
+173
+00:09:51.360 --> 00:09:53.360
+para passar por este teste.
+
+174
+00:09:53.360 --> 00:09:55.360
+Bora!
+

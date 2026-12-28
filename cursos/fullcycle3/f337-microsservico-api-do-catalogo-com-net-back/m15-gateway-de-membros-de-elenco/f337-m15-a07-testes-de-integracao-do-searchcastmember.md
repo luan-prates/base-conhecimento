@@ -1,0 +1,51 @@
+---
+tipo: aula
+curso: "Full Cycle 3.0"
+disciplina: "Microsserviço: API do Catálogo com .Net ( Back-end )"
+modulo: "Gateway de Membros de Elenco"
+aula: 7
+titulo: "Testes de integração do SearchCastMember"
+duracao: "09:59"
+status: transcrita
+conteudo_id: 12703
+video_id: "4ae13827-c106-45ce-b53c-414eb8f07566"
+temas: []
+---
+
+# Testes de integração do SearchCastMember
+
+[Full Cycle 3.0](../../00-full-cycle-3.md) › [Microsserviço: API do Catálogo com .Net ( Back-end )](../f337-microsservico-api-do-catalogo-com-net-back.md) › [Gateway de Membros de Elenco](f337-m15-gateway-de-membros-de-elenco.md)
+
+← [Implementação do DeleteCastMember](../m15-gateway-de-membros-de-elenco/f337-m15-a06-implementacao-do-deletecastmember.md) · [Implementação do SearchCastMember](../m15-gateway-de-membros-de-elenco/f337-m15-a08-implementacao-do-searchcastmember.md) →
+
+## Transcrição
+
+**[00:00]** Olá, seja muito bem-vindo a mais uma aula aqui do nosso curso, e nessa aula nós iremos criar os testes de integração para o SurgeCastMember. Então, nós vamos navegar até o projeto de testes de integração, e nós iremos aqui em CastMember criar um novo diretório, que será o diretório SurgeCastMember. E esse diretório, ele vai conter dois arquivos, que serão arquivos, serão na verdade, o arquivo de teste e o arquivo de feature. Então, nós teremos aqui SurgeCastMemberTest, e agora nós teremos o nosso arquivo de feature, que é a mesma coisa, só que com um feature como sufixo. Opa, coloquei aqui errado o nome, beleza. E bom, a implementação do SurgeCastMemberTest, assim como nós temos feito até aqui, vai se basear muito no SurgeCategory.
+
+**[00:45]** Então, nós teremos dois cenários de teste aqui, na verdade são dois métodos de teste, mas com vários inline data. Então, nós conseguimos testar vários cenários com um único método. Esse primeiro cenário, nós testamos, dado um termo de busca e um parâmetro de paginação, o page per page, nós verificamos se aquilo que nós recebemos como retorno, corresponde à quantidade de itens esperado. Então, nós vamos manter este mesmo cenário, e nós teremos aqui um outro cenário, um outro método, onde nós verificamos a parte de ordenação. Então, dado um parâmetro de ordenação, que indica qual o campo que deve ser utilizado como base para ordenação, e a direção dessa ordenação, nós verificamos se de fato o nosso use case, em conjunto com a camada de infraestrutura, nos retorna aquilo que nós esperamos.
+
+**[01:37]** Então, vamos lá. Nós vamos copiar aqui toda essa implementação do SurgeCategory. Beleza, vamos fechar essa classe, vamos substituir aqui, e vamos agora alterar todas as ocorrências de categoria para CastMember. Vamos dar um ReplaceAll, vamos verificar se nós temos categorias, temos aqui algumas ocorrências, vamos substituir por CastMembers, no plural. Beleza, vamos verificar se nós temos ocorrências com a letra minúscula. Temos algumas ocorrências também, então vamos substituir da mesma forma. ReplaceAll. Beleza, já temos aqui a nossa classe criada, apontando já para a feature que nós criamos, mas ainda não implementamos. Vamos dar uma olhada naquilo que nós precisamos ajustar. Nós temos aqui uma referência ao ServiceProvider.
+
+**[02:25]** Primeiro, nós vamos fazer o seguinte aqui na nossa testFeature de categoria. Nós verificamos que nós estamos estendendo de categoria testFeature, e nós devemos fazer algo similar para a nossa feature de SurgeCastMember. Nós precisamos estender de CastMember testFeature, que é a nossa featureBase. Então, quando nós voltamos aqui para a nossa classe de testes, nós já temos acesso ao ServiceProvider, porque esse ServiceProvider está definido nessa classe base. Nós precisamos importar aqui algumas referências, então nós faremos isso. Beleza, já temos bem menos erros aqui. Agora, nós precisamos alterar as nossas verificações, porque nós não temos, por exemplo, um description. Nós vamos ter aqui um type. O type nós temos.
+
+**[03:12]** Vamos verificar se nós temos algum outro campo aqui que nós não verificamos. id created at type e name. Eu acho que é isso, nós já estamos verificando tudo aqui. Nós não precisamos dar o assert no id, porque se o id for diferente, nós não teríamos encontrado o id aqui nessa busca pelo first, pelo primeiro elemento. Agora, aqui embaixo nós precisamos da mesma coisa. Nós vamos colocar aqui uma verificação do type. Então, nós substituímos os dois lados. E aqui nós temos um erro, provavelmente porque nós estamos utilizando um expected list, que vem de um CloneCastMembersListOrdered, que não foi implementado ainda.
+
+**[03:57]** Então, nós precisamos implementar este método. Então, nós vamos verificar, nós temos este GetCastMembersModelList aqui, que ele vem aqui desse CastMemberTestFeature, que é a nossa FeatureBase. Mas nós temos um erro pelo seguinte, porque aqui nós vamos precisar de uma outra implementação. Nós vamos precisar de uma sobrecarga deste método, pelo seguinte. Aqui nós passamos uma lista de nomes. Nós não passamos uma quantidade, nós passamos uma lista de nomes, que nós esperamos que essa lista de exemplos contenha, para que a gente saiba exatamente quais itens nós teremos nessa lista. E nós passamos essa lista de nomes para este método. Então, nós vamos precisar criar uma outra implementação para este GetCastMembersModelList.
+
+**[04:47]** Nós vamos fazer isso na nossa Feature específica deste caso de teste, porque nós não temos nenhuma outra necessidade de utilizar este método aqui. Então, vamos lá. Vamos até a nossa classe de Feature, SearchCastMemberFeature. Inclusive, nós teremos aqui a mesma necessidade que nós tivemos para o SearchCategoryTestFeature, que é GetCategoryModelList, essa sobrecarga. E nós temos também o CloneCategoriesListOrdered. Nós vamos precisar destes dois métodos, claro, agora, alterando para CastMember. Então, vamos lá. Category. Vamos alterar por CastMember. ReplaceAll. Eu acho que nós, vamos verificar aqui. Nós temos também o Corrências no plural.
+
+**[05:33]** Vamos lá. CastMembers. ReplaceAll. Eu acho que é isso, né. Então, nós temos aqui um Category com a letra minúscula. E vamos colocar agora CastMembers também com a letra minúscula. ReplaceAll. E temos também um Category com a letra minúscula, porém agora no singular. Então, aqui nós temos todas essas variações aqui dos nomes dessa entidade. Beleza. CastMemberModel nós podemos importar, porque nós já temos essa classe, né. Nós já criamos este CastMemberModel. Perfeito. E aqui nós vamos ter um erro, porque o que está acontecendo nessa feature, na verdade, é que nós estamos delegando a implementação, a lógica, desses métodos lá para o nosso Data Generator.
+
+**[06:18]** Então, nós precisamos criar estes métodos lá. Então, vamos lá. Primeiro, este CastMemberModel. Onde nós temos o count. Nós teremos uma variação desse cara aqui. Então, vamos aqui criar uma variação onde nós, ao invés de receber um int, nós vamos receber um Inumerable, do tipo String, com os Names, né. Então, ao invés também de utilizar aqui um count, nós podemos utilizar aqui o Names.Select diretamente. E aqui, nós vamos receber um Name como parâmetro. E nós vamos fazer o seguinte. Vamos verificar aqui. Nós vamos colocar um var CastMemberModel. Nós vamos criar um CastMemberModel aqui dentro, beleza.
+
+**[07:05]** E aqui nós vamos substituir o Name por este nome que nós estamos iterando. E ao fim, nós vamos retornar o nosso CastMemberModel. Então, nós estamos criando o CastMemberModel de exemplo, e alterando o nome, porque este nome é aleatório, para atender aqui as necessidades que nós temos. A lista de Names que foi passada como parâmetro, tá. Então, beleza. Já temos essa primeira implementação. Vamos voltar aqui, vamos criar agora essa segunda implementação, que é este CloneCastMembersListOrdered. Então, nós vamos receber uma lista de CastMembers, nós vamos receber um OrderBy, que indica o campo que será utilizado para a ordenação, e a direção de ordenação. Nós precisamos de ordenar essa lista de acordo com esses parâmetros, tá, para que a gente consiga comparar essa lista ordenada com o retorno do nosso UseCase e verificar se eles estão iguais, verificar se a ordenação foi feita corretamente.
+
+**[08:00]** Vamos verificar se nós temos algum outro método de ordenação aqui, para nós utilizarmos como base, né, algum outro método que faz essa ordenação, para que a gente não perca muito tempo. Vamos até o TestShared, né, nós vamos até a categoria DataGenerator, e aqui nós temos, né, nós vamos utilizar os mesmos parâmetros, que são os parâmetros Name, IdCreatedAt, como base para a ordenação. Então essas são as únicas três opções que nós temos. Para CastMembers será exatamente a mesma coisa, então eu vou copiar essa implementação, aqui eu vou alterar para CastMembersList, claro que eu preciso alterar o tipo dessa lista também, e o restante aqui permanece igual, né, nós não precisamos alterar mais nada, porque os campos são exatamente os mesmos, nós temos essa correspondência de campos.
+
+**[08:46]** Beleza, se nós voltarmos a nossa fixture, agora está ok, na verdade essa é a fixture de categoria, e isso me faz lembrar que nós temos também que implementar essa CollectionDefinition na nossa fixture de SearchCastMemberTestFisher. Então, vamos colocar aqui essa CollectionDefinition, vamos alterar o nome para manter o mesmo padrão que nós temos mantido até aqui. Beleza. Opa, eu acabei copiando errado, copiei errado aqui, pensei que tinha copiado e na verdade não tinha sido copiado. Meu mouse está dando um probleminha aqui, mas, beleza, já temos aqui agora a nossa CollectionDefinition.
+
+**[09:34]** Voltando agora até a nossa classe de testes, nós podemos verificar que nós não temos nenhum erro, né, tudo agora, nós não temos nenhuma indicação de que é um erro de compilação. Então, basta nós implementarmos o mouse repositório, que é a única peça, o único componente que falta, para nós verificarmos se esses testes de integração estão passando, tá. Nós faremos isso na nossa próxima aula, espero que você esteja gostando, nós nos vemos lá.
+
+---
+
+← [Implementação do DeleteCastMember](../m15-gateway-de-membros-de-elenco/f337-m15-a06-implementacao-do-deletecastmember.md) · [Implementação do SearchCastMember](../m15-gateway-de-membros-de-elenco/f337-m15-a08-implementacao-do-searchcastmember.md) →

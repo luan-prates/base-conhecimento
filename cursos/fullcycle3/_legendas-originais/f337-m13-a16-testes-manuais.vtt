@@ -1,0 +1,1214 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.960
+Olá, seja muito bem-vindo a mais uma aula aqui do nosso curso, e para nós finalizarmos
+
+2
+00:00:03.960 --> 00:00:07.920
+esse módulo, nós iremos testar, fazer alguns testes manuais, para verificar
+
+3
+00:00:07.920 --> 00:00:11.760
+tudo aquilo que nós desenvolvemos nesse módulo, funcionando na prática, tá? Nós
+
+4
+00:00:11.760 --> 00:00:15.320
+veremos a comunicação da nossa aplicação com a API do Admin do Catalogo de
+
+5
+00:00:15.320 --> 00:00:20.240
+Vídeos, também com o Key Cloak, verificaremos se o consumidor está de fato consumindo as
+
+6
+00:00:20.240 --> 00:00:24.480
+mensagens corretamente, e assim por diante. Mas primeiro, claro, nós precisamos
+
+7
+00:00:24.480 --> 00:00:29.200
+configurar o nosso ambiente, nós precisamos que todos os containers para
+
+8
+00:00:29.200 --> 00:00:33.080
+execução da nossa aplicação, e também para a execução da API do Admin do Catalogo de
+
+9
+00:00:33.080 --> 00:00:38.120
+Vídeos, estejam rodando corretamente. Então, eu já tenho aqui configurado, na
+
+10
+00:00:38.120 --> 00:00:41.480
+verdade, eu já tenho todos os containers rodando, eu coloquei os containers do
+
+11
+00:00:41.480 --> 00:00:45.600
+Elasticsearch para rodar, que são de fato do Elasticsearch e do Kibana, caso a gente
+
+12
+00:00:45.600 --> 00:00:50.520
+precise de verificar algum documento específico, ajustar algum índice ou algo
+
+13
+00:00:50.520 --> 00:00:53.200
+do tipo. Eu coloquei os containers do Kafka para
+
+14
+00:00:53.200 --> 00:00:58.440
+rodar também, com exceção do Control Center, que nós não precisamos. Coloquei
+
+15
+00:00:58.440 --> 00:01:03.680
+aqui para rodar o nosso Docker Compose lá do Admin do Catalogo de Vídeos, com
+
+16
+00:01:03.680 --> 00:01:09.480
+exceção do Filebit, que nós não precisamos, tá? E bom, vamos lá, vamos ajustar
+
+17
+00:01:09.480 --> 00:01:15.120
+aqui primeiro agora o nosso App Settings, nós temos aqui o App Settings de
+
+18
+00:01:15.120 --> 00:01:20.040
+Tests and Changes, e o nosso App Settings de Desenvolvimento está desatualizado.
+
+19
+00:01:20.040 --> 00:01:23.200
+Então, vamos pegar aqui essas configurações que nós adicionamos, a
+
+20
+00:01:23.200 --> 00:01:28.280
+partir de JRE Consumer até a parte de HTTP Clients, e vamos adicionar aqui
+
+21
+00:01:28.280 --> 00:01:34.280
+dentro, tá? Bom, nós temos que ajustar o Bootstrap Servers, agora para a Kafka 9092,
+
+22
+00:01:34.280 --> 00:01:40.480
+Kafka é o DNS do nosso container do Kafka rodando, rodando aqui na nossa
+
+23
+00:01:40.480 --> 00:01:43.800
+máquina, então, para a comunicação interna, quando nós estamos na mesma rede do
+
+24
+00:01:43.800 --> 00:01:50.120
+Docker, nós utilizamos esse DNS, que corresponde à chave lá da declaração do
+
+25
+00:01:50.120 --> 00:01:54.800
+container no nosso Docker Compose. E a porta para a comunicação também, na mesma
+
+26
+00:01:54.800 --> 00:02:00.280
+rede, é 9092. Vamos ajustar aqui desses dois consumidores, vamos manter o grupo
+
+27
+00:02:00.280 --> 00:02:07.600
+ID Topic da mesma forma, não vamos alterar, a URL do nosso Admin agora é outra,
+
+28
+00:02:07.600 --> 00:02:13.320
+agora nós teremos aqui simplesmente App, rodando na porta 80, esse App é o DNS,
+
+29
+00:02:13.320 --> 00:02:17.880
+conforme nós definimos lá no nosso Docker Compose, e aqui nós teremos para
+
+30
+00:02:17.880 --> 00:02:22.120
+o nosso Authentication Server, o seguinte, deixa eu pegar aqui para
+
+31
+00:02:22.120 --> 00:02:29.520
+garantir que estou pegando corretamente a URL, tá? É Kiklook 8080, então deixa eu
+
+32
+00:02:29.520 --> 00:02:35.080
+ajustar, beleza? As credenciais, nós vamos utilizar o nosso usuário
+
+33
+00:02:35.080 --> 00:02:42.880
+administrador, usuário admin, o Client ID aqui, ele será esse Client ID, beleza? E o
+
+34
+00:02:42.880 --> 00:02:48.640
+Client Secret será esse Client Secret. Eu já falei pra você que nós não devemos
+
+35
+00:02:48.640 --> 00:02:54.280
+nunca versionar arquivos com informações confidenciais, então eu vou
+
+36
+00:02:54.280 --> 00:02:58.400
+colocar aqui só para nós testarmos, e no momento em que eu for fazer o commit, eu
+
+37
+00:02:58.400 --> 00:03:02.160
+vou remover essas informações, beleza? Essas informações, elas podem ser
+
+38
+00:03:02.160 --> 00:03:06.480
+adicionadas através de variáveis de ambiente, através de Secrets, ou através
+
+39
+00:03:06.480 --> 00:03:10.960
+mesmo de alguma ferramenta que nos auxiliei com o gerenciamento desses
+
+40
+00:03:10.960 --> 00:03:16.320
+segredos, como é o caso, por exemplo, do Secrets Manager lá da AWS, o Azure
+
+41
+00:03:16.320 --> 00:03:22.520
+Key Vault, tem o serviço também do GCP, que agora não lembro o nome, então vai
+
+42
+00:03:22.520 --> 00:03:25.600
+depender aí muito da ferramenta que você estiver utilizando,
+
+43
+00:03:25.600 --> 00:03:29.480
+talvez mais adiante aí no curso nós verificamos a possibilidade de utilizar
+
+44
+00:03:29.480 --> 00:03:33.440
+variáveis de ambiente, tá? E nós vamos verificar como utilizá-las aqui de uma
+
+45
+00:03:33.440 --> 00:03:38.600
+forma mais simples e até de uma forma transparente, para que a gente consiga
+
+46
+00:03:38.600 --> 00:03:42.720
+utilizar como se fossem configurações vindas do arquivo de configuração, beleza?
+
+47
+00:03:43.200 --> 00:03:47.520
+Mas por enquanto vamos deixar assim, nós já poderíamos colocar nossa aplicação
+
+48
+00:03:47.520 --> 00:03:51.600
+para rodar, verificar se está funcionando, a questão é que eu testei antes da
+
+49
+00:03:51.600 --> 00:03:55.440
+gravação dessa aula e eu verifiquei que nós temos alguns ajustes que precisam ser
+
+50
+00:03:55.440 --> 00:04:02.680
+realizados, tá? Vamos lá, o primeiro desses ajustes é o seguinte, eu estou aqui com o
+
+51
+00:04:02.680 --> 00:04:07.200
+Swagger do Admin Catálogo de Vídeos, eu tenho alguns exemplos aqui, mas se nós
+
+52
+00:04:07.200 --> 00:04:12.520
+verificarmos o endpoint de obtenção de um gênero pelo ID, que é o endpoint que
+
+53
+00:04:12.520 --> 00:04:18.520
+nós estamos chamando, o resultado dessa chamada nos retorna aqui as informações
+
+54
+00:04:18.520 --> 00:04:23.720
+do gênero, porém encapsuladas em uma propriedade data, e nós não fizemos dessa
+
+55
+00:04:23.720 --> 00:04:29.040
+forma aqui na nossa aplicação, tá? Erro meu. Então nós vamos ajustar isso, nós vamos
+
+56
+00:04:29.040 --> 00:04:33.440
+criar uma classe para encapsular essas informações, vamos navegar aqui até o
+
+57
+00:04:33.440 --> 00:04:39.400
+projeto de HTTP Clients, vamos criar um model, aqui dentro de models, né? Nós
+
+58
+00:04:39.400 --> 00:04:45.720
+teremos uma nova classe que será Data Wrapper. Essa classe ela será genérica
+
+59
+00:04:45.720 --> 00:04:48.440
+para que a gente consiga utilizar também para os outros endpoints que nós
+
+60
+00:04:48.440 --> 00:04:53.720
+teremos mais adiante nos próximos módulos, esse T aqui é uma instância e
+
+61
+00:04:53.720 --> 00:04:58.960
+nós teremos a propriedade data com um construtor para facilitar a inicialização
+
+62
+00:04:58.960 --> 00:05:05.480
+desse objeto, beleza? Data Wrapper, tudo certinho, agora nós vamos navegar até o
+
+63
+00:05:05.480 --> 00:05:10.720
+nosso Client, Admin Catalog Client, deixa eu só ajustar aqui para nós
+
+64
+00:05:10.720 --> 00:05:16.640
+utilizarmos o Statement Body, vamos remover esse ToGenry e ajustar aqui
+
+65
+00:05:16.640 --> 00:05:21.680
+essa chamada, que agora nós não vamos retornar diretamente, nós teremos aqui um
+
+66
+00:05:21.680 --> 00:05:30.320
+response, ok? E esse response ele será um Data Wrapper de Genry Output Model, e aí
+
+67
+00:05:30.320 --> 00:05:34.120
+nós podemos retornar de fato esse response, nós sabemos que será
+
+68
+00:05:34.120 --> 00:05:40.800
+diferente de nulo, Data.ToGenry, perfeito. A questão também é,
+
+69
+00:05:40.800 --> 00:05:45.800
+provavelmente você já tenha notado, é que nós utilizamos aqui Snake Case como
+
+70
+00:05:45.800 --> 00:05:51.240
+padrão para serialização e deserialização na nossa API do Admin, e
+
+71
+00:05:51.240 --> 00:05:55.760
+nós não configuramos aqui esse GetFromJSONAsync para utilizar esse
+
+72
+00:05:55.760 --> 00:05:59.520
+mesmo padrão. E nós poderíamos simplesmente colocar as
+
+73
+00:05:59.520 --> 00:06:03.040
+annotations, assim como nós fizemos para a autenticação, então nós temos aqui
+
+74
+00:06:03.040 --> 00:06:08.680
+o AuthenticationResponseModel com essas annotations, mas para nós termos algo um
+
+75
+00:06:08.680 --> 00:06:12.240
+pouquinho mais organizado, nós vamos criar essas configurações, tá? Assim como
+
+76
+00:06:12.240 --> 00:06:17.640
+nós fizemos para a API do Admin do Catálogo de Vídeos, beleza?
+
+77
+00:06:17.640 --> 00:06:21.360
+Então não vou entrar em muitos detalhes, eu vou simplesmente executar os passos
+
+78
+00:06:21.360 --> 00:06:25.720
+aqui. A primeira coisa que nós precisamos fazer é criar uma classe dentro de um
+
+79
+00:06:25.720 --> 00:06:29.880
+diretório, esse diretório será o Diretório Configuration, deixa eu verificar aqui, na
+
+80
+00:06:29.880 --> 00:06:36.680
+verdade eu vou colocar esse diretório como sendo... pode ser Configuration mesmo, tá?
+
+81
+00:06:36.680 --> 00:06:40.720
+Vou deixar aqui por enquanto como Configuration, e aqui dentro eu terei uma
+
+82
+00:06:40.720 --> 00:06:46.960
+classe chamada SerializerConfiguration, e essa classe é bem simples, ela
+
+83
+00:06:46.960 --> 00:06:53.240
+simplesmente declara uma constante do tipo JSONSerializerOptions, utilizando
+
+84
+00:06:53.240 --> 00:06:59.160
+como padrão aí os defaults de serialização web, porém o PropertyNamePolicy
+
+85
+00:06:59.160 --> 00:07:04.240
+ele vai ser um JSONSnakeCasePolicy, tá? Que nós iremos implementar, então
+
+86
+00:07:04.240 --> 00:07:10.320
+vamos colocar esse cara aqui dentro, tá? Vamos colocar dentro de Configuração
+
+87
+00:07:10.320 --> 00:07:17.880
+mesmo, vamos criar essa classe, tá? JSONSnakeCasePolicy, beleza?
+
+88
+00:07:17.880 --> 00:07:23.440
+Essa classe também ela é bem simples, ela precisa implementar ou estender
+
+89
+00:07:23.440 --> 00:07:29.080
+o JsonNamingPolicy, melhor dizendo, e nós damos um override aqui no
+
+90
+00:07:29.080 --> 00:07:34.680
+ConvertName, onde nós pegamos o nome do campo e transformamos ele para
+
+91
+00:07:34.680 --> 00:07:38.760
+SnakeCase, e aqui nós temos um método de extensão que também precisa ser
+
+92
+00:07:38.760 --> 00:07:43.280
+implementado, que é o ToSnakeCase, então vamos adicionar um diretório aqui chamado
+
+93
+00:07:43.280 --> 00:07:47.680
+Extensions, onde nós vamos implementar essa lógica para transformar uma
+
+94
+00:07:47.680 --> 00:07:54.400
+String em SnakeCase, então deixa eu pegar aqui a classe String, deixa eu
+
+95
+00:07:54.400 --> 00:07:59.760
+colocar na pasta correta, beleza? String SnakeCaseExtensions, e a
+
+96
+00:07:59.760 --> 00:08:05.680
+implementação dessa classe será essa daqui, nós temos aqui um NameStrategy
+
+97
+00:08:05.680 --> 00:08:13.480
+que vem lá do NewtonSoft, e essa classe, na verdade esse NameStrategy aqui, que nós
+
+98
+00:08:13.480 --> 00:08:18.680
+estamos instanciando como sendo o SnakeCaseNameStrategy, ele já nos
+
+99
+00:08:18.680 --> 00:08:23.360
+fornece a lógica para transformar uma String em SnakeCase, é por isso que nós
+
+100
+00:08:23.360 --> 00:08:28.320
+obtemos ela aqui para utilizar nesse método ToSnakeCase, beleza?
+
+101
+00:08:28.320 --> 00:08:32.520
+Então, tudo certo aqui, agora vamos importar os Usings que nós precisamos
+
+102
+00:08:32.520 --> 00:08:37.880
+importar, que é esse ToSnakeCase, e agora eu acho que nós não temos nenhum
+
+103
+00:08:37.880 --> 00:08:40.520
+erro, tá? Agora nós precisamos referenciar, né?
+
+104
+00:08:40.520 --> 00:08:44.680
+Nós precisamos referenciar essa, essa policy que nós criamos, essas
+
+105
+00:08:44.680 --> 00:08:49.000
+configurações que nós criamos aqui dentro da nossa chamada, e como nós
+
+106
+00:08:49.000 --> 00:08:53.040
+fazemos isso? Nós temos o GetFromJSONAsync, e nós podemos passar um
+
+107
+00:08:53.040 --> 00:08:58.880
+parâmetro que seria, que seriam as configurações de fato de serialização,
+
+108
+00:08:58.880 --> 00:09:02.480
+então nós teremos aqui, como segundo parâmetro, o SerializerConfiguration
+
+109
+00:09:02.480 --> 00:09:07.920
+que nós criamos, e nós vamos referenciar SnakeCaseSerializationOptions,
+
+110
+00:09:07.920 --> 00:09:11.960
+para que quando nós recebermos a resposta lá da API do Admin
+
+111
+00:09:11.960 --> 00:09:16.880
+Catálogo de Vídeos, a gente consiga desserializar essa resposta
+
+112
+00:09:16.880 --> 00:09:22.240
+corretamente, perfeito? Então nós já temos aqui a lógica alterada dentro do
+
+113
+00:09:22.240 --> 00:09:26.560
+nosso client, mas claro, nós precisamos alterar também nos nossos testes, porque
+
+114
+00:09:26.560 --> 00:09:30.720
+os nossos testes não estão prevendo essa resposta, vamos navegar até
+
+115
+00:09:30.720 --> 00:09:36.200
+End-to-End Testes, vamos até Consumers, Genuine, Genuine Consumer Test, e aqui nós
+
+116
+00:09:36.200 --> 00:09:39.800
+teremos o seguinte, nós temos o gênero que nós serializamos, agora nós teremos
+
+117
+00:09:39.800 --> 00:09:47.640
+um API Response, vou chamar de API Response, vou criar um New Data Wrapper, e aqui eu
+
+118
+00:09:47.640 --> 00:09:54.240
+vou passar o tipo que é Genuine, lá da nossa entidade, e eu vou passar aqui a
+
+119
+00:09:54.240 --> 00:09:59.240
+instância de gênero, e agora para o API Response Body, nós iremos utilizar esse
+
+120
+00:09:59.240 --> 00:10:03.960
+API Response, e nós precisamos também alterar as configurações de
+
+121
+00:10:03.960 --> 00:10:09.320
+desserialização e serialização, para utilizar Serializer Configuration,
+
+122
+00:10:09.320 --> 00:10:17.680
+vindo lá do nosso HTTP Client, Snake Case Serializer Options, nós faremos isso
+
+123
+00:10:17.680 --> 00:10:24.720
+aqui para o nosso Update, e nós faremos isso também para o nosso outro método de
+
+124
+00:10:24.720 --> 00:10:35.040
+teste aqui, que é o de Read, Create or Read, vamos aqui ajustar também esse Serializer
+
+125
+00:10:35.040 --> 00:10:43.160
+para ser API Response, com essas opções de desserialização, beleza, agora sim os
+
+126
+00:10:43.160 --> 00:10:46.440
+nossos testes estão ok, claro que no final da aula eu vou colocar esses testes
+
+127
+00:10:46.440 --> 00:10:51.120
+para rodar, para verificar se de fato todos eles estão passando corretamente,
+
+128
+00:10:51.120 --> 00:10:54.800
+mas agora eu acho que nós podemos testar né, deixa eu verificar aqui se
+
+129
+00:10:54.800 --> 00:10:59.880
+tem mais algum ajuste que precisa ser feito, ah sim, tem um pequeno detalhe, que eu
+
+130
+00:10:59.880 --> 00:11:05.040
+também me esqueci, que se eu não me engano está aqui na parte de Clients, deixa eu
+
+131
+00:11:05.040 --> 00:11:09.800
+verificar aqui se é Clients, Genuine Output Model, aqui mesmo, nós temos o
+
+132
+00:11:09.800 --> 00:11:14.160
+seguinte, o nosso Genuine Output Model, ele tem as informações do gênero, e depois
+
+133
+00:11:14.160 --> 00:11:20.000
+nós transformamos esse Output, esse Model, em uma instância do nosso domínio, então
+
+134
+00:11:20.000 --> 00:11:24.040
+nós damos o New Genuine aqui dentro, inclusive nós podemos remover esse Genuine
+
+135
+00:11:24.040 --> 00:11:27.920
+aqui, a questão é que quando nós temos um gênero que não possui relacionamentos
+
+136
+00:11:27.920 --> 00:11:33.040
+com categorias, esse Categories, ele vem igual a Nulo, e nós não verificamos isso
+
+137
+00:11:33.040 --> 00:11:38.160
+aqui no nosso, nessa transformação, nesse método True Genuine, então nós vamos
+
+138
+00:11:38.160 --> 00:11:42.640
+simplesmente colocar aqui um ponto de interrogação, dizendo que categorias
+
+139
+00:11:42.640 --> 00:11:47.040
+pode ser Nulo, então nós vamos propagar aqui esse Nulo, para nós não termos um
+
+140
+00:11:47.040 --> 00:11:52.200
+Arguments No Exception, certo? Agora eu acho que sim, agora eu acho que tudo está
+
+141
+00:11:52.200 --> 00:11:58.880
+certo, agora nós podemos de fato executar aqui a nossa aplicação, vou executar
+
+142
+00:11:58.880 --> 00:12:03.720
+utilizando o Hardware mesmo, ele vai fazer o Build da imagem, um último detalhe é
+
+143
+00:12:03.720 --> 00:12:09.360
+que nós precisamos agora nos conectar a nossa API do catálogo de vídeos, que está
+
+144
+00:12:09.360 --> 00:12:14.200
+rodando em uma outra rede, e nós temos aqui a nossa aplicação rodando nessa
+
+145
+00:12:14.200 --> 00:12:19.760
+rede aqui ó, na Catalog API, que é onde roda o Kafka e assim por diante, a questão é que nós
+
+146
+00:12:19.760 --> 00:12:22.840
+não conseguimos passar mais uma rede aqui como argumento, então nós vamos
+
+147
+00:12:22.840 --> 00:12:30.600
+precisar nesse primeiro momento de nos conectar manualmente na rede
+
+148
+00:12:30.600 --> 00:12:34.600
+Service Catalog, já apareceu uma mensagem de erro aqui, é porque na verdade tinha
+
+149
+00:12:34.600 --> 00:12:40.480
+uma mensagem já inválida lá no tópico de retry número 3, é por isso que eu tenho
+
+150
+00:12:40.480 --> 00:12:45.360
+um erro aqui, mas nós vamos ignorar esse erro e vamos fazer essa adição da
+
+151
+00:12:45.360 --> 00:12:52.600
+nossa API, do nosso container que está rodando aqui, na rede do Admin do
+
+152
+00:12:52.600 --> 00:12:57.520
+Catálogo, tá? A rede é a Service Catalog, então nós rodamos Docker, Network, Connect,
+
+153
+00:12:57.520 --> 00:13:01.800
+Service Catalog, o nome da rede e a SQL Catalog API, que é o nome do
+
+154
+00:13:01.800 --> 00:13:06.760
+nosso container. Beleza, o nosso container já está agora nessa rede, já vai
+
+155
+00:13:06.760 --> 00:13:12.200
+conseguir se conectar corretamente. Bom, aqui no nosso banco de dados eu estou
+
+156
+00:13:12.200 --> 00:13:17.120
+com o Data Grip aberto, nós não temos gêneros, não temos gêneros e categorias
+
+157
+00:13:17.120 --> 00:13:21.320
+e não temos aqui categorias. A primeira coisa que nós faremos, então, é criar uma
+
+158
+00:13:21.320 --> 00:13:24.640
+categoria, tá? Porque depois nós vamos precisar criar um gênero relacionado com
+
+159
+00:13:24.640 --> 00:13:30.440
+essa categoria. Eu já tenho um exemplo aqui, primeiro eu vou obter um token, um
+
+160
+00:13:30.440 --> 00:13:36.320
+access token, então eu estou fazendo uma chamada lá para o nosso Key Cloak, agora
+
+161
+00:13:36.320 --> 00:13:41.360
+eu obtenho o token, beleza, e aqui eu vou fazer logout, porque eu já tenho um token
+
+162
+00:13:41.360 --> 00:13:46.560
+antigo, vou dar um autorize e vou criar essa categoria, tá? É uma categoria de
+
+163
+00:13:46.560 --> 00:13:53.800
+teste, um nome qualquer que eu criei aqui, vou dar um execute, beleza, temos esse
+
+164
+00:13:53.800 --> 00:13:59.080
+ID aqui dessa categoria, se nós formos até o banco de dados, nós veremos que
+
+165
+00:13:59.080 --> 00:14:05.000
+essa categoria foi adicionada ao banco de dados, aqui na nossa API, nos logs da
+
+166
+00:14:05.000 --> 00:14:08.840
+nossa aplicação, nós não temos nenhum log novo, mas se nós navegarmos até o
+
+167
+00:14:08.840 --> 00:14:13.640
+Banana Cake Pop, onde nós podemos fazer as chamadas para a nossa API GraphQL e
+
+168
+00:14:13.640 --> 00:14:18.000
+nós rodarmos aqui categorias, nós veremos que nós já temos uma categoria, ou seja,
+
+169
+00:14:18.000 --> 00:14:23.600
+essa categoria foi replicada e é justamente o ID que nós recebemos, tá? 4830,
+
+170
+00:14:23.600 --> 00:14:28.880
+exatamente esse. Agora, nós vamos verificar se de fato o consumidor de gêneros está
+
+171
+00:14:28.880 --> 00:14:32.200
+funcionando, porque nós não trabalhamos no consumidor de categorias, nós
+
+172
+00:14:32.200 --> 00:14:36.680
+trabalhamos no de gêneros neste modo. Então, deixa eu pegar esse ID aqui, que eu
+
+173
+00:14:36.680 --> 00:14:43.200
+vou utilizá-lo, beleza, eu vou até postGeneries, eu já tenho um gênero de
+
+174
+00:14:43.200 --> 00:14:48.800
+exemplo, eu vou só alterar o ID da categoria relacionada. E agora, nós vamos
+
+175
+00:14:48.800 --> 00:14:53.800
+verificar se vai funcionar corretamente, vamos dar um execute aqui, vamos verificar
+
+176
+00:14:53.800 --> 00:14:57.640
+o log das nossas aplicações e agora nós já temos vários logs, né?
+
+177
+00:14:57.640 --> 00:15:03.040
+Bom, vamos tentar entender esses logs. Nós temos um log aqui dizendo, olha, foi
+
+178
+00:15:03.040 --> 00:15:08.720
+iniciado o processamento desse HTTP request com o método GET para esse endpoint, que é o
+
+179
+00:15:08.720 --> 00:15:14.120
+endpoint de gêneros, né? Nós estamos aqui obtendo as informações desse gênero. Se
+
+180
+00:15:14.120 --> 00:15:20.840
+nós observarmos o ID, o ID é E49, começa com E49, e é justamente o ID do gênero que
+
+181
+00:15:20.840 --> 00:15:25.240
+nós acabamos de criar. Então, está certo, né? Logo em seguida, nós temos a mesma
+
+182
+00:15:25.240 --> 00:15:30.840
+log, está repetida. E por quê? Porque no momento em que nós enviamos essa
+
+183
+00:15:30.840 --> 00:15:35.040
+requisição para criar um gênero, nós criamos o registro na tabela de gêneros,
+
+184
+00:15:35.040 --> 00:15:39.320
+mas nós criamos também o registro na tabela de gêneros com categorias, porque
+
+185
+00:15:39.320 --> 00:15:42.680
+nós temos uma categoria relacionada com esse gênero. Então, nós vamos receber
+
+186
+00:15:42.680 --> 00:15:46.920
+dois eventos, e esses eventos acontecem ali quase que ao mesmo tempo, e é por isso
+
+187
+00:15:46.920 --> 00:15:52.120
+que nós temos esses logs duplicados aqui, beleza? Mas o resultado final não é
+
+188
+00:15:52.120 --> 00:15:56.360
+impactado, tá? Isso daqui não é o problema. Nós vamos ter, então, sempre esses logs
+
+189
+00:15:56.360 --> 00:16:00.680
+duplicados quando nós tivermos um registro em gêneros e um registro em gêneros
+
+190
+00:16:00.680 --> 00:16:03.800
+categorias. Beleza? Logo em seguida, nós temos aqui um
+
+191
+00:16:03.800 --> 00:16:08.560
+startProcessingRequestPost para o KeyCloak. Então, antes de nós recebermos
+
+192
+00:16:08.560 --> 00:16:13.400
+qualquer informação relacionada a essa chamada, nós fazemos uma chamada post
+
+193
+00:16:13.400 --> 00:16:17.200
+para o KeyCloak, porque antes de enviar essa requisição, nós precisamos de um token.
+
+194
+00:16:17.800 --> 00:16:22.720
+Beleza, temos esse post aqui duplicado. Logo em seguida, nós enviamos, o log diz
+
+195
+00:16:22.720 --> 00:16:29.560
+aqui, enviando esse request post lá para o KeyCloak, temos o log repetido, e nós
+
+196
+00:16:29.560 --> 00:16:34.520
+temos o recebimento com sucesso da resposta, tá? Nós temos aqui a resposta
+
+197
+00:16:34.520 --> 00:16:39.520
+recebida com 200, e a finalização do processamento também com essa resposta
+
+198
+00:16:39.520 --> 00:16:45.560
+sendo 200, tá? Então, deu tudo certo, autenticação. Em seguida, nós temos o log
+
+199
+00:16:45.560 --> 00:16:51.360
+de envio da requisição, de fato, né, para a nossa API, agora passando o token de
+
+200
+00:16:51.360 --> 00:16:58.520
+acesso, temos o token, o log duplicado aqui, e temos os resultados aqui de 200, ou
+
+201
+00:16:58.520 --> 00:17:05.680
+seja, a informação foi processada com sucesso, como nós podemos observar aqui, ao
+
+202
+00:17:05.680 --> 00:17:10.720
+fazer uma chamada na nossa API GraphQL. Nós temos o gênero salvo com a
+
+203
+00:17:10.720 --> 00:17:16.200
+categoria relacionada, tá? Bom, vamos fazer um teste, vamos remover esse
+
+204
+00:17:16.200 --> 00:17:19.080
+relacionamento aqui, então eu vou excluir na mão o relacionamento de categoria com
+
+205
+00:17:19.080 --> 00:17:22.640
+gênero, vou enviar aqui, e nós vamos verificar o
+
+206
+00:17:22.640 --> 00:17:28.760
+seguinte, bom, nós temos um erro, né, nós temos um erro aqui, retry1, beleza, vamos
+
+207
+00:17:28.760 --> 00:17:35.520
+verificar primeiro se deu tudo certo, eu acho que não vai dar certo aqui, não foi
+
+208
+00:17:35.520 --> 00:17:42.000
+atualizado, né, nós temos ainda essa categoria relacionada, se nós observarmos
+
+209
+00:17:42.000 --> 00:17:48.400
+aqui o erro que acontece, deixa eu verificar, ah, sim, bom, temos um
+
+210
+00:17:48.400 --> 00:17:51.520
+probleminha aqui, mas é um problema bem fácil de resolver, tá?
+
+211
+00:17:51.520 --> 00:17:59.840
+Vamos verificar o nosso handler, o nosso message handler, saveGenerate, saveGenerate
+
+212
+00:17:59.840 --> 00:18:05.640
+saveMessageHandler, nós obtemos o ID a partir de payload.after.id, quando nós
+
+213
+00:18:05.640 --> 00:18:08.960
+excluímos esse relacionamento, de fato, o que nós queremos é chamar o saveMessageHandler
+
+214
+00:18:08.960 --> 00:18:12.760
+porque não significa que o gênero foi excluído, tá, só o
+
+215
+00:18:12.760 --> 00:18:17.240
+relacionamento que foi alterado, então, é meio que um evento de atualização,
+
+216
+00:18:17.240 --> 00:18:23.200
+a questão é que, nesse evento, nós vamos receber o ID, não no after, nós vamos
+
+217
+00:18:23.200 --> 00:18:28.040
+receber o ID no before, tá, porque o registro foi excluído, então, o que nós
+
+218
+00:18:28.040 --> 00:18:32.840
+podemos fazer aqui, de forma mais simples, é dizer que esse after, ele pode ser
+
+219
+00:18:32.840 --> 00:18:41.480
+nulo, e caso ele seja nulo, pegue o ID do before, então, nós teremos aqui, before,
+
+220
+00:18:41.480 --> 00:18:46.080
+exatamente dessa forma, tá, dessa forma nós garantimos que nós vamos pegar o ID
+
+221
+00:18:46.080 --> 00:18:49.400
+correto, então, eu vou parar aqui a execução da
+
+222
+00:18:49.400 --> 00:18:56.000
+aplicação, eu vou até services, stop, e eu vou colocar a aplicação para rodar
+
+223
+00:18:56.000 --> 00:19:00.120
+de novo, tá, ela demora um pouquinho para parar a
+
+224
+00:19:00.120 --> 00:19:06.080
+execução, porque nós temos aí que nos desinscrever dos tópicos no Kafka e
+
+225
+00:19:06.080 --> 00:19:12.520
+assim por diante, beleza, temos aqui já a nossa aplicação que já iniciou, nós
+
+226
+00:19:12.520 --> 00:19:17.240
+precisamos de nos conectar à rede, para nós não termos nenhum problema, beleza,
+
+227
+00:19:17.240 --> 00:19:23.560
+vamos voltar aqui para services, e agora nós faremos o seguinte, deixa eu
+
+228
+00:19:23.560 --> 00:19:33.200
+alterar aqui esse gênero, tá, eu vou colocar aqui a genui1, e vou enviar, beleza,
+
+229
+00:19:33.200 --> 00:19:39.640
+vamos verificar aqui, se nós já vamos receber este evento,
+
+230
+00:19:39.640 --> 00:19:45.240
+bom, o gênero foi enviado, provavelmente era para nós termos recebido essa
+
+231
+00:19:45.240 --> 00:19:51.120
+mensagem, tá, ah sim, beleza, recebemos a mensagem, temos os logs aqui,
+
+232
+00:19:51.120 --> 00:19:54.960
+aparentemente agora deu tudo certo, tá, e nós podemos observar inclusive que nós
+
+233
+00:19:54.960 --> 00:19:59.240
+não temos logs duplicados, porque foi alterado simplesmente a tabela de gênero,
+
+234
+00:19:59.240 --> 00:20:04.440
+se nós olharmos o gênero aqui dentro, nós temos aqui gênero e teste, agora nós
+
+235
+00:20:04.440 --> 00:20:11.040
+teremos gênero e 1 sem categorias, tá, então, deu certo, a questão é que nós
+
+236
+00:20:11.040 --> 00:20:16.840
+precisamos de simular um cenário em que nós temos esse relacionamento aqui de
+
+237
+00:20:16.840 --> 00:20:24.240
+categoria com gênero, então, vamos criar esse relacionamento de novo, beleza,
+
+238
+00:20:24.240 --> 00:20:29.000
+relacionamento criado, vamos verificar agora se o gênero já foi atualizado,
+
+239
+00:20:29.000 --> 00:20:33.640
+beleza, o gênero já foi atualizado aqui dentro, agora nós vamos excluir, vamos
+
+240
+00:20:33.640 --> 00:20:39.240
+excluir, perfeito, vamos voltar aqui dentro e vamos verificar se deu certo a
+
+241
+00:20:39.240 --> 00:20:43.440
+atualização, deu certo, agora nós já temos o gênero sem esse relacionamento com
+
+242
+00:20:43.440 --> 00:20:48.000
+categoria, a questão é que nós continuamos tendo uma exceção aqui, nós
+
+243
+00:20:48.000 --> 00:20:52.600
+temos exceção aqui nos logs, nos testes que eu estava executando antes da aula, eu
+
+244
+00:20:52.600 --> 00:20:56.680
+verifiquei que quando nós temos um evento de exclusão, nós recebemos um
+
+245
+00:20:56.680 --> 00:21:01.040
+primeiro evento com as informações lá no campo before e nós recebemos um outro
+
+246
+00:21:01.040 --> 00:21:05.640
+evento também onde o payload é completamente nulo, não tem nenhum valor,
+
+247
+00:21:05.640 --> 00:21:09.280
+inclusive eu não entendi o porquê de isso estar acontecendo, tá, eu verifiquei
+
+248
+00:21:09.280 --> 00:21:13.680
+alguns fóruns, alguns questionamentos em relação a isso, aparentemente tem
+
+249
+00:21:13.680 --> 00:21:18.800
+alguma forma de ajustar, provavelmente nós vamos ajustar isso através das
+
+250
+00:21:18.800 --> 00:21:23.840
+configurações lá do Debian, mas eu não entrei a fundo, não testei, por enquanto
+
+251
+00:21:23.840 --> 00:21:28.040
+nós vamos deixar assim, acaba que a mensagem ela vai para a DLT, mas a nossa
+
+252
+00:21:28.040 --> 00:21:32.040
+aplicação continua rodando, tá, inclusive eu recomendo aí que você dê uma
+
+253
+00:21:32.040 --> 00:21:36.160
+olhada, é até um exercício interessante para nós, para você se exercitar e
+
+254
+00:21:36.160 --> 00:21:40.600
+conseguir aí resolver esses problemas, e esses problemas acontecem no nosso dia a
+
+255
+00:21:40.600 --> 00:21:46.960
+dia, sempre como programadores, tá, mas nós verificamos que já funciona, uma
+
+256
+00:21:46.960 --> 00:21:50.880
+última coisa que eu gostaria de fazer aqui é testar um evento de exclusão, né,
+
+257
+00:21:50.880 --> 00:21:55.560
+então vamos de fato excluir o gênero, nós excluímos aqui o relacionamento de
+
+258
+00:21:55.560 --> 00:21:59.640
+gênero contra categoria, o que não exclui o gênero, mas agora nós teremos um
+
+259
+00:21:59.640 --> 00:22:05.640
+evento em que nós vamos de fato excluir esse gênero,
+
+260
+00:22:05.640 --> 00:22:10.680
+nós temos aqui, aparentemente, ah sim, nós temos esse erro aqui, mas é o
+
+261
+00:22:10.680 --> 00:22:15.160
+mesmo erro que aconteceu, tá, esse erro é por causa do payload igual a nulo, mas
+
+262
+00:22:15.160 --> 00:22:20.520
+antes disso nós recebemos um evento válido e nós podemos verificar se isso
+
+263
+00:22:20.520 --> 00:22:25.800
+funcionou, rodando essa query de novo de gêneros e verificando que itens agora
+
+264
+00:22:25.800 --> 00:22:31.200
+não tem nenhum registro, então temos aqui tudo funcionando, para finalizar
+
+265
+00:22:31.200 --> 00:22:36.560
+vamos excluir essa categoria, deixa eu excluir essa categoria daqui, agora nós
+
+266
+00:22:36.560 --> 00:22:42.800
+vamos verificar aqui categorias, que também não possui nem um item, dessa
+
+267
+00:22:42.800 --> 00:22:48.640
+forma nós finalizamos os nossos testes, beleza, para de fato nós finalizarmos
+
+268
+00:22:48.640 --> 00:22:52.800
+aqui, não deixarmos nenhuma pendência, eu gostaria simplesmente rodar os testes
+
+269
+00:22:52.800 --> 00:22:57.600
+de novo, porque nós alteramos os testes para garantir que tudo está funcionando,
+
+270
+00:22:57.600 --> 00:23:01.200
+mas para isso eu vou precisar parar esses containers que já estão rodando, já
+
+271
+00:23:01.200 --> 00:23:05.720
+estão pesando aqui a minha máquina, rodar os containers para teste, e assim
+
+272
+00:23:05.720 --> 00:23:09.240
+que terminar a execução dos testes, eu volto com você para nós verificarmos o
+
+273
+00:23:09.240 --> 00:23:14.360
+resultado da execução desses testes. Os testes acabaram de executar e todos
+
+274
+00:23:14.360 --> 00:23:17.280
+eles foram executados com sucesso, tá, então nós não temos nenhum erro na
+
+275
+00:23:17.280 --> 00:23:20.720
+execução dos nossos testes, algo interessante que eu gostaria de
+
+276
+00:23:20.760 --> 00:23:24.760
+comentar aqui, é que nós podemos observar que a nossa pirâmide de testes, ela está
+
+277
+00:23:24.760 --> 00:23:29.040
+invertida, nós temos mais testes de testes end-to-end, logo em seguida nós
+
+278
+00:23:29.040 --> 00:23:33.040
+temos os testes de integração, em seguida nós temos os testes unitários em uma
+
+279
+00:23:33.040 --> 00:23:36.600
+menor quantidade, isso significa que está errado? não
+
+280
+00:23:36.600 --> 00:23:40.920
+necessariamente, tá, porque o cenário que nós temos para esse microserviço é um
+
+281
+00:23:40.920 --> 00:23:45.120
+cenário mais atípico, nós temos as nossas regras de negócio acontecendo lá
+
+282
+00:23:45.120 --> 00:23:49.240
+no admin do catálogo de vídeos, de fato, e aqui nós temos esse microserviço que
+
+283
+00:23:49.240 --> 00:23:54.680
+foi criado com a intenção simplesmente de fornecer uma interface mais flexível
+
+284
+00:23:54.680 --> 00:23:59.320
+para os seus clientes, né, nós estamos trabalhando aqui com o GraphQL, para isso
+
+285
+00:23:59.320 --> 00:24:02.880
+nós temos muita implementação na camada de infraestrutura, porque nós
+
+286
+00:24:02.880 --> 00:24:07.920
+precisamos ali implementar uma camada de mensageria, nós temos também uma
+
+287
+00:24:07.920 --> 00:24:11.720
+complexidade maior para persistência de dados, uma vez que agora nós estamos
+
+288
+00:24:11.720 --> 00:24:15.840
+trabalhando com o Elasticsearch para permitir uma maior performance para os
+
+289
+00:24:15.840 --> 00:24:21.520
+nossos clientes, e nós temos ali no meio um domínio bem simples, bem anêmico,
+
+290
+00:24:21.520 --> 00:24:25.840
+porque toda a regra de negócio, novamente, está lá no admin do catálogo de vídeos,
+
+291
+00:24:25.840 --> 00:24:29.960
+aqui nós estamos simplesmente obtendo os dados que já foram validados, que já
+
+292
+00:24:29.960 --> 00:24:37.000
+foram salvos lá no admin, beleza, então nós temos esse cenário um pouco mais atípico e
+
+293
+00:24:37.000 --> 00:24:42.640
+nós podemos ver essa complexidade técnica maior refletida aqui nos testes,
+
+294
+00:24:42.640 --> 00:24:47.840
+nós temos menos complexidade de negócio e mais complexidade técnica, isso não é
+
+295
+00:24:47.840 --> 00:24:52.320
+regra, tá, isso na verdade é exceção, esse cenário aqui é uma exceção, mas que é
+
+296
+00:24:52.320 --> 00:24:57.400
+totalmente justificável de acordo com a nossa necessidade, tá bom,
+
+297
+00:24:57.400 --> 00:25:02.120
+dessa forma nós finalizamos, finalizamos com sucesso mais um módulo, esse foi o
+
+298
+00:25:02.120 --> 00:25:05.960
+módulo mais denso, onde nós vimos muito conceito, onde nós implementamos muita
+
+299
+00:25:05.960 --> 00:25:10.760
+coisa, nós vimos, como acabei de dizer, muita complexidade técnica e com certeza
+
+300
+00:25:10.760 --> 00:25:14.360
+você aprendeu muita coisa, caso você tenha alguma dúvida, caso você não tenha
+
+301
+00:25:14.360 --> 00:25:18.760
+entendido algo, você tenha ficado perdido, você já sabe, é só nos procurar lá no
+
+302
+00:25:18.760 --> 00:25:22.760
+fórum, beleza, eu espero que você tenha gostado e nós nos vemos no nosso próximo
+
+303
+00:25:22.760 --> 00:25:25.160
+módulo.
+

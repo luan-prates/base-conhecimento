@@ -1,0 +1,334 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:02.000
+Continuamos a acessar aqui o nosso CodeFlip,
+
+2
+00:00:02.140 --> 00:00:03.440
+o nosso admin do catálogo.
+
+3
+00:00:03.560 --> 00:00:06.260
+Próximo caso de uso que nós vamos desenvolver
+
+4
+00:00:06.400 --> 00:00:08.640
+vai ser o de atualização.
+
+5
+00:00:08.760 --> 00:00:11.340
+Ele não tem muita diferença de criação,
+
+6
+00:00:11.460 --> 00:00:12.740
+apenas pelos quesitos,
+
+7
+00:00:12.860 --> 00:00:16.540
+que a gente pode atualizar de forma flexível
+
+8
+00:00:16.660 --> 00:00:17.660
+em todos os campos.
+
+9
+00:00:17.800 --> 00:00:20.000
+Eles não vão ser obrigatórios.
+
+10
+00:00:21.140 --> 00:00:24.000
+Eu tenho que passar o ID no input
+
+11
+00:00:24.140 --> 00:00:26.440
+e se a categoria não existir,
+
+12
+00:00:26.560 --> 00:00:29.240
+vou ter que passar o ID no input.
+
+13
+00:00:29.800 --> 00:00:32.380
+Vai ter que lançar um erro de Not Found
+
+14
+00:00:32.500 --> 00:00:34.040
+para as camadas mais exteriores
+
+15
+00:00:34.180 --> 00:00:35.940
+que estão utilizando o caso de uso.
+
+16
+00:00:36.080 --> 00:00:39.300
+Sejam notificados que essa categoria não existe.
+
+17
+00:00:39.440 --> 00:00:43.440
+No caso do API, vai acabar resultando lá no 404.
+
+18
+00:00:43.580 --> 00:00:45.540
+Então, bora dar uma olhada no código.
+
+19
+00:00:45.680 --> 00:00:47.240
+Eu já trouxe aqui o código.
+
+20
+00:00:48.440 --> 00:00:50.580
+Não tem nem por que a gente desenvolver isso do zero.
+
+21
+00:00:50.700 --> 00:00:53.240
+Então, a mesma dinâmica, a gente vai ter
+
+22
+00:00:53.940 --> 00:00:55.780
+o Update Category Use Case.
+
+23
+00:00:55.900 --> 00:00:58.080
+Ele está juntinho aqui com o de criação,
+
+24
+00:00:58.080 --> 00:01:03.080
+que vai implementar o nosso Use Case.
+
+25
+00:01:03.220 --> 00:01:05.120
+Recebe o repositório.
+
+26
+00:01:05.240 --> 00:01:11.240
+Então, o input é diferente do de criação,
+
+27
+00:01:11.980 --> 00:01:15.340
+porque todas as propriedades são facultativas,
+
+28
+00:01:16.820 --> 00:01:18.780
+porque aí eu posso atualizar somente
+
+29
+00:01:18.920 --> 00:01:21.740
+o que realmente precisa ser atualizado.
+
+30
+00:01:21.880 --> 00:01:25.880
+Mas o ID é o único que é obrigatório.
+
+31
+00:01:26.880 --> 00:01:29.380
+No Output, vai ser a mesma coisa do de criação.
+
+32
+00:01:29.520 --> 00:01:30.520
+Tem todos os dados ali.
+
+33
+00:01:30.640 --> 00:01:33.640
+Então, a primeira coisa que eu faço quando eu inicio aqui
+
+34
+00:01:33.780 --> 00:01:38.780
+é gerar o UUID para que eu possa fazer o Find.
+
+35
+00:01:38.920 --> 00:01:41.420
+Então, aqui ele vai retornar um NULL.
+
+36
+00:01:42.780 --> 00:01:46.780
+Inclusive, até seria bom que a gente estivesse aqui no contrato.
+
+37
+00:01:47.540 --> 00:01:49.180
+Ele está como NULL aqui.
+
+38
+00:01:52.320 --> 00:01:54.580
+Mas engraçado que ele não está aparecendo.
+
+39
+00:01:56.480 --> 00:01:57.980
+O que é que pode ser NULL?
+
+40
+00:02:02.820 --> 00:02:04.820
+O que é que eu tenho um E ou NULL?
+
+41
+00:02:09.680 --> 00:02:11.480
+Bom, mas fica a questão de tipo.
+
+42
+00:02:13.140 --> 00:02:15.940
+Se eu não tiver a categoria, ele vai lançar o erro ali.
+
+43
+00:02:16.080 --> 00:02:17.640
+Beleza, eu não processo mais nada.
+
+44
+00:02:17.780 --> 00:02:19.520
+Daqui para baixo, nós temos um código
+
+45
+00:02:19.640 --> 00:02:21.020
+para poder ter essa flexibilidade.
+
+46
+00:02:21.140 --> 00:02:22.320
+Eu vou analisar cada campo.
+
+47
+00:02:22.440 --> 00:02:23.820
+Ah, eu tenho o nome?
+
+48
+00:02:23.920 --> 00:02:27.360
+Aqui eu nem usei o if, dá para usar a operação lógica.
+
+49
+00:02:27.480 --> 00:02:31.120
+Se eu tiver algo no name, eu faço change name.
+
+50
+00:02:31.520 --> 00:02:33.720
+Agora, o caso da descrição,
+
+51
+00:02:36.160 --> 00:02:38.020
+como ela pode ser...
+
+52
+00:02:40.620 --> 00:02:43.860
+Não precisa ser necessariamente passada.
+
+53
+00:02:44.120 --> 00:02:46.320
+Eu tenho que tomar cuidado aqui, porque...
+
+54
+00:02:49.220 --> 00:02:52.620
+Eu tenho que analisar se ela está presente dentro do input.
+
+55
+00:02:53.920 --> 00:02:57.820
+Para poder fazer alguma coisa, para não fazer uma mudança.
+
+56
+00:02:59.580 --> 00:03:02.160
+Ao contrário do name, porque se eu tiver alguma coisa,
+
+57
+00:03:02.280 --> 00:03:05.460
+o name, se eu tiver, passei alguma coisa, eu mudo.
+
+58
+00:03:05.580 --> 00:03:07.860
+Agora, o description, eu tenho que tomar cuidado.
+
+59
+00:03:08.180 --> 00:03:11.820
+Somente se eu tiver um description
+
+60
+00:03:13.420 --> 00:03:16.420
+igual a undefined, igual a NULL, que foi passado,
+
+61
+00:03:17.020 --> 00:03:19.020
+a gente vai preferir trabalhar com NULL, beleza.
+
+62
+00:03:19.360 --> 00:03:20.120
+Então, ele está presente.
+
+63
+00:03:20.260 --> 00:03:23.020
+Agora, se eu tiver um input que não tem nada, aí eu não mexo.
+
+64
+00:03:23.460 --> 00:03:25.280
+Para o caso do isActive,
+
+65
+00:03:27.220 --> 00:03:28.520
+é bom fazer dois ifs,
+
+66
+00:03:28.660 --> 00:03:31.120
+porque às vezes pode ter um undefined nele também.
+
+67
+00:03:31.580 --> 00:03:32.820
+E aí, eu não vou fazer nada.
+
+68
+00:03:33.260 --> 00:03:36.420
+Mas olha como que o caso de uso, ele orquestra,
+
+69
+00:03:36.560 --> 00:03:39.220
+ele organizou a nossa operação.
+
+70
+00:03:39.520 --> 00:03:44.020
+Isso aqui está mostrando claramente que os campos só vão ser atualizados
+
+71
+00:03:44.720 --> 00:03:47.320
+se eles forem realmente passados.
+
+72
+00:03:49.060 --> 00:03:52.820
+E, no final das contas, faça o update e retorna-se os dados.
+
+73
+00:03:52.880 --> 00:03:55.280
+Então, a mesma coisa que a gente já viu do caso de uso
+
+74
+00:03:55.420 --> 00:03:58.280
+com apenas algumas variações.
+
+75
+00:03:58.420 --> 00:04:00.720
+Utilizando aqui apenas programação mesmo
+
+76
+00:04:00.860 --> 00:04:03.280
+para poder descrever a nossa necessidade.
+
+77
+00:04:03.420 --> 00:04:07.920
+Então, isso aqui caberia perfeitamente lá no patch do verbo rest
+
+78
+00:04:08.460 --> 00:04:12.120
+para fazer a atualização de forma parcial.
+
+79
+00:04:12.260 --> 00:04:12.920
+Maravilha, pessoal.
+
+80
+00:04:13.060 --> 00:04:16.420
+Então, na próxima aula, nós vamos olhar o teste de unidade
+
+81
+00:04:16.560 --> 00:04:18.020
+e também de integração.
+
+82
+00:04:18.160 --> 00:04:19.020
+Vamos seguir nossa saga.
+
+83
+00:04:19.160 --> 00:04:20.720
+É isso aí e até a próxima.
+

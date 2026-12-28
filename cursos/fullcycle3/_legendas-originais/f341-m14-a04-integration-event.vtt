@@ -1,0 +1,462 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.720
+Beleza pessoal, a gente agora criou o nosso MessageBuzz, é importante relembrar que ele
+
+2
+00:00:04.720 --> 00:00:09.640
+é um MessageBuzz genérico, ele não sabe se é um DomainEvent ou se é um IntegrationEvent,
+
+3
+00:00:09.640 --> 00:00:13.520
+ele só sabe, vamos até abrir ele aqui, ele só sabe que ele tem que pegar um evento e
+
+4
+00:00:13.520 --> 00:00:17.480
+chamar aqueles renders associados, seja qual for esse evento.
+
+5
+00:00:17.480 --> 00:00:21.960
+Então o que a gente quer fazer agora é disparar justamente o nosso IntegrationEvent, ou seja,
+
+6
+00:00:21.960 --> 00:00:26.360
+o evento que o nosso domínio vai disparar que é relevante para alguém de fora desse
+
+7
+00:00:26.360 --> 00:00:27.360
+domínio.
+
+8
+00:00:27.360 --> 00:00:34.200
+Para fazer isso, eu vou vir aqui no meu domínio, vamos lá no vídeo, eu vou aqui em DomainEvents
+
+9
+00:00:34.200 --> 00:00:38.840
+e vou criar um, desculpa, em DomainEvents não, DomainEvents é onde está o nosso evento
+
+10
+00:00:38.840 --> 00:00:44.000
+de domínio, então vai ser em Application, Events, e eu vou criar aqui, por exemplo,
+
+11
+00:00:44.000 --> 00:00:50.920
+um Events.py, podemos já chamar direto aqui, como achar melhor, vou chamar de Events.py,
+
+12
+00:00:50.920 --> 00:00:54.360
+na verdade a gente pode nem utilizar essa pasta se não quiser, se quiser pode criar
+
+13
+00:00:54.360 --> 00:00:59.080
+direto um IntegrationEvents, um módulo aqui, mas só como está com pastinha não tem problema,
+
+14
+00:00:59.080 --> 00:01:03.560
+vou criar aqui um IntegrationEvents.py, tá bom?
+
+15
+00:01:03.560 --> 00:01:07.480
+Lembrando que assim é como a gente está estruturando o nosso domínio, isso não é
+
+16
+00:01:07.480 --> 00:01:12.680
+uma regra específica, eu coloquei esse evento na camada de aplicação porque é ela que
+
+17
+00:01:12.680 --> 00:01:17.240
+vai disparar o evento de integração para domínios de fora, tá bom?
+
+18
+00:01:17.240 --> 00:01:23.540
+Então aqui eu quero, mais uma vez, um DataClass, FrozenGuardTrue, e eu vou criar aqui o meu
+
+19
+00:01:23.540 --> 00:01:30.220
+AudioVideoMediaUpdatedIntegrationEvent, e ele também é herde de eventos, tá bom?
+
+20
+00:01:30.220 --> 00:01:34.580
+Então vou importar o DataClass, vou importar o evento lá do Shared, e esse cara vai ter
+
+21
+00:01:34.580 --> 00:01:42.300
+só dois atributos, só que um desses atributos vai ser o ResourceId, que no nosso caso vai
+
+22
+00:01:42.300 --> 00:01:50.860
+ser justamente o atributo da nossa entidade, e um FilePath, só que na verdade o ResourceId
+
+23
+00:01:50.860 --> 00:01:52.380
+vai ser um pouquinho diferente, tá bom?
+
+24
+00:01:52.380 --> 00:01:56.380
+Isso é, mais uma vez, aqui já é como a gente vai fazer a integração com outras
+
+25
+00:01:56.380 --> 00:01:57.380
+aplicações.
+
+26
+00:01:57.380 --> 00:02:02.180
+A gente quer identificar tanto o ID do nosso recurso, por exemplo, a nossa entidade de
+
+27
+00:02:02.180 --> 00:02:07.420
+vídeo, quanto se é um vídeo ou um trailer, por exemplo, e a gente poderia criar um outro
+
+28
+00:02:07.420 --> 00:02:12.660
+atributo aqui, mas como esse projeto já está dentro de um projeto maior, a gente vai seguir
+
+29
+00:02:12.660 --> 00:02:18.900
+o padrão, que na verdade é o seguinte, vai ser um ID, o ID do nosso vídeo, ponto, e
+
+30
+00:02:18.900 --> 00:02:22.020
+a mídia, o MediaType, tá bem?
+
+31
+00:02:22.020 --> 00:02:28.860
+Ou seja, vai ser algo como, deixa eu botar aqui do lado de exemplo, 123123123.vídeo,
+
+32
+00:02:28.860 --> 00:02:29.860
+tá bem?
+
+33
+00:02:29.860 --> 00:02:33.180
+Vai ser essa string que a gente vai enviar, então a gente só vai seguir esse padrão,
+
+34
+00:02:33.180 --> 00:02:36.980
+é uma das maneiras que você pode fazer essa integração com outro sistema, foi como a
+
+35
+00:02:36.980 --> 00:02:38.860
+gente escolheu, beleza?
+
+36
+00:02:38.860 --> 00:02:45.420
+Então eu quero agora disparar esse evento lá no nosso caso de uso, UploadVideo, aqui
+
+37
+00:02:45.420 --> 00:02:49.220
+no final dele, depois de chamar o repositório, tá bom?
+
+38
+00:02:49.220 --> 00:02:50.220
+Lembra?
+
+39
+00:02:50.220 --> 00:02:59.140
+Após a transação terminar, ou transação principal, principal, o commit, então eu disparo
+
+40
+00:02:59.140 --> 00:03:05.540
+evento de integração, e mais uma vez, isso aqui é uma das maneiras de aplicar isso,
+
+41
+00:03:05.540 --> 00:03:09.420
+como eu falei lá no início, você poderia utilizar o UnitOfWorkPattern, se você quisesse
+
+42
+00:03:09.420 --> 00:03:14.860
+aqui, mas a gente está indo por um lado mais simples, então eu vou fazer aqui um self.messageBuzz,
+
+43
+00:03:15.300 --> 00:03:16.300
+.handle, né?
+
+44
+00:03:16.300 --> 00:03:24.900
+Handle, e aí eu passo a lista de eventos para ele, que no caso vai ser um evento só,
+
+45
+00:03:24.900 --> 00:03:29.220
+e vamos importar esse evento, e aqui eu tenho só a garantia que ele está sendo chamado
+
+46
+00:03:29.220 --> 00:03:34.100
+da maneira correta, então o resourceId vai ser exatamente a concatenação do meu vídeo
+
+47
+00:03:34.100 --> 00:03:36.980
+id com o MediaType vídeo, perfeito?
+
+48
+00:03:36.980 --> 00:03:41.540
+E o filePath, a gente até tem ele aqui, o string nosso filePath, que é o mesmo que
+
+49
+00:03:41.540 --> 00:03:44.740
+a gente já passou para outros lugares aqui em cima, beleza?
+
+50
+00:03:44.740 --> 00:03:49.460
+Então, só com isso, a gente já mexeu no nosso useCase para ele disparar um integration
+
+51
+00:03:49.460 --> 00:03:55.100
+event, olha como é simples, e é legal que agora, o commit do useCase, no fim das contas,
+
+52
+00:03:55.100 --> 00:04:00.500
+vai estar acontecendo, tá bom, corretamente, e depois ele só manda um .handle aqui, tá
+
+53
+00:04:00.500 --> 00:04:01.500
+bem?
+
+54
+00:04:01.500 --> 00:04:07.220
+E é claro que ele não tem esse self.messageBuzz, então o nosso useCase também tem que receber,
+
+55
+00:04:07.220 --> 00:04:14.700
+por injeção de dependência, o nosso messageBuzz, então vamos vir aqui, e vamos colocar o messageBuzz,
+
+56
+00:04:15.140 --> 00:04:23.380
+a interface é abstract.messageBuzz, tá bom, deixa eu corrigir isso aqui assim, e agora
+
+57
+00:04:23.380 --> 00:04:30.580
+eu só venho aqui, messageBuzz, igual a messageBuzz, pronto.
+
+58
+00:04:30.580 --> 00:04:36.340
+E agora já eu tenho o nosso useCase chamando o messageBuzz com esse método aqui, e é
+
+59
+00:04:36.340 --> 00:04:40.820
+claro que a gente precisa atualizar o nosso useCase, se você já tiver teste para ele,
+
+60
+00:04:40.820 --> 00:04:44.020
+por exemplo, você vai ter que vir aqui, vamos ver o que acontece, se eu rodar esse teste,
+
+61
+00:04:44.340 --> 00:04:49.380
+você vai ver que ele vai falhar, vamos ver onde, useCase, ó, esperava o messageBuzz
+
+62
+00:04:49.380 --> 00:04:53.020
+e não recebeu, então a gente vai passar o messageBuzz para ele, assim como a gente
+
+63
+00:04:53.020 --> 00:04:59.420
+fez com o storage, né, uma dependência externa, a gente vai fazer aqui o mock messageBuzz,
+
+64
+00:04:59.420 --> 00:05:06.340
+igual createOutSpec, e vamos passar para ele, messageBuzz, igual ao nosso mock messageBuzz,
+
+65
+00:05:06.340 --> 00:05:11.620
+e vamos rodar e ver o que acontece, olha só, deu um erro, vamos ver que erro que deu, talvez
+
+66
+00:05:11.620 --> 00:05:17.980
+aqui embaixo seja realmente mais fácil, vamos lá, vamos descer aqui, olha que interessante,
+
+67
+00:05:17.980 --> 00:05:22.940
+deu um que erro lá no nosso handler, olha só, porque não tem um áudio vídeo mídia
+
+68
+00:05:22.940 --> 00:05:28.420
+updated, então na verdade o nosso teste aqui, ou melhor, o nosso messageBuzz aqui, ele tem
+
+69
+00:05:28.420 --> 00:05:33.500
+um problema que é, ele está dando um erro, se algum handler aqui falhar ou se ele não
+
+70
+00:05:33.500 --> 00:05:38.100
+encontrar esse handler, tá bom, esse cara aqui, então tem duas coisas aqui que a gente
+
+71
+00:05:38.100 --> 00:05:42.500
+tem que se preocupar, uma delas é, a gente tem um erro quando um handler não está registrado
+
+72
+00:05:42.500 --> 00:05:47.460
+para um evento no nosso messageBuzz, e a outra é, caso tivesse acontecido um erro com algum
+
+73
+00:05:47.460 --> 00:05:51.220
+dos nossos handlers, isso aqui tudo ia falhar, e a gente não quer que isso aconteça, então
+
+74
+00:05:51.220 --> 00:05:56.660
+a gente pode aqui primeiro fazer um try, except exception, e, por exemplo, eu vou só printar
+
+75
+00:05:56.660 --> 00:06:00.260
+a exceção, eu poderia logar ela em algum lugar, só porque, porque eu não quero que
+
+76
+00:06:00.260 --> 00:06:05.140
+caso um dos handlers tenha algum problema, todos os outros falhem, não, eu quero que
+
+77
+00:06:05.140 --> 00:06:09.020
+olha, deu erro, beleza, eu vou logar aquele erro, depois eu vou investigar o que aconteceu,
+
+78
+00:06:09.020 --> 00:06:13.940
+mas eu quero continuar disparando outros eventos, ou melhor, fazendo outros tratamentos de eventos
+
+79
+00:06:13.940 --> 00:06:17.980
+que estão chegando, então essa é uma das coisas, e a outra é uma opção sua, tá
+
+80
+00:06:17.980 --> 00:06:23.260
+bom, isso aqui é uma opção de design, você prefere falhar logo caso tenha um evento sendo
+
+81
+00:06:23.260 --> 00:06:29.340
+enviado para o messageBuzz, ou você pode, se quiser, simplesmente ignorar caso não
+
+82
+00:06:29.340 --> 00:06:36.300
+tenha um handler para ele, então você pode fazer algo como, handlers igual, algo assim,
+
+83
+00:06:36.300 --> 00:06:41.420
+entendeu, eu vou tentar pegar nossos handlers, agora utilizando o get do Python, então ele
+
+84
+00:06:41.420 --> 00:06:46.420
+vai tentar buscar nesse dicionário aqui, essa chave, e caso não encontre, vai retornar
+
+85
+00:06:46.420 --> 00:06:52.380
+uma lista vazia, e aí aqui, esse handler não vai ser encontrado, digamos assim, quando
+
+86
+00:06:52.380 --> 00:06:57.460
+eu fizer essa iteração aqui, caso seja uma lista vazia, ele só não vai fazer nada para
+
+87
+00:06:57.460 --> 00:07:00.820
+aquele evento específico, então essa é uma das maneiras que você tem de tratar aquele
+
+88
+00:07:00.820 --> 00:07:06.740
+erro, tá bem, eu particularmente, eu acho que eu prefiro deixar, deixa eu pensar, o
+
+89
+00:07:06.740 --> 00:07:11.420
+erro acontecer antes, mas enfim, tem diversas maneiras que você pode fazer isso, caso o
+
+90
+00:07:11.420 --> 00:07:16.020
+seu erro esteja acontecendo antes, caso você queira seguir aquele padrão, significa que
+
+91
+00:07:16.020 --> 00:07:23.620
+você tem que vir aqui, e já registrar o seu evento, e um handler para ele, ou uma
+
+92
+00:07:23.620 --> 00:07:28.340
+lista de handlers, e assim vai, então eu vou aqui, por simplicidade, acho que eu vou
+
+93
+00:07:28.340 --> 00:07:33.260
+deixar o código fazendo esse, esse handlers tentando buscar, e caso não encontre, vai
+
+94
+00:07:33.260 --> 00:07:37.860
+para a lista vazia, e aqui, esse try except, então eu estou fazendo esse message bus,
+
+95
+00:07:37.860 --> 00:07:44.740
+ser o mais, como posso dizer, permissivo possível, tá bem, então caso, só, caso tenha um erro
+
+96
+00:07:44.740 --> 00:07:48.100
+ele continue o jogo, caso não tenha um handler para aquilo, ele continue o jogo, então ele
+
+97
+00:07:48.100 --> 00:07:51.620
+fica bem light nesse sentido, ele não está se preocupando com tantas coisas, e mais uma
+
+98
+00:07:51.620 --> 00:07:56.300
+vez isso é uma decisão de design, tá bom, não é uma regra, então agora, vamos rodar
+
+99
+00:07:56.300 --> 00:08:00.900
+o nosso teste de novo, cadê o nosso teste upload video, e ver o que acontece, agora
+
+100
+00:08:00.900 --> 00:08:07.100
+ele passou, perfeito, significa que eu estou conseguindo executar esse use case, mas não
+
+101
+00:08:07.100 --> 00:08:12.020
+significa o teste passar, não significa que o teste está certo, porque ele está incompleto,
+
+102
+00:08:12.020 --> 00:08:17.100
+faltou verificar que o meu mock message bus, ponto handle, é chamado, então na verdade
+
+103
+00:08:17.100 --> 00:08:27.740
+é, assert called on with, vamos ver se ele vai completar para mim, não completou, tá,
+
+104
+00:08:27.740 --> 00:08:31.620
+então eu quero verificar o seguinte, eu quero verificar que ele vai ser chamado com o seguinte
+
+105
+00:08:31.620 --> 00:08:37.100
+evento, audio video media updated integration event, acho que é isso que eu chamei né,
+
+106
+00:08:37.100 --> 00:08:43.260
+vamos ver, com os valores esperados, ou seja, o meu resource id vai ser o meu video.id e
+
+107
+00:08:43.260 --> 00:08:47.820
+media video type, e o meu file path vai ser justamente esse cara aqui ó, o mesmo que
+
+108
+00:08:47.820 --> 00:08:52.380
+a gente colocou aqui, tá bom, então agora sim, vamos ver se o nosso teste está realmente
+
+109
+00:08:52.380 --> 00:08:59.100
+funcionando, tá funcionando, e olha que interessante, agora eu testei que o meu use case está funcionando,
+
+110
+00:08:59.100 --> 00:09:04.460
+que o meu use case consegue falar com o message bus, tá bom, e que ele está enviando esse
+
+111
+00:09:04.460 --> 00:09:09.220
+evento para o message bus, se o message bus está fazendo o trabalho dele e está realmente
+
+112
+00:09:09.220 --> 00:09:14.020
+tratando aquele evento como deveria com o handler, aí é culpa do message bus, digamos
+
+113
+00:09:14.020 --> 00:09:19.220
+assim, é responsabilidade dele, tá bom, mas por enquanto a gente consegue fazer esse
+
+114
+00:09:19.220 --> 00:09:24.420
+integration event ser disparado através do nosso use case, e a gente vai ver como realmente
+
+115
+00:09:24.420 --> 00:09:27.860
+registrar agora um handler para esse evento na próxima aula.
+

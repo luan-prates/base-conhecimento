@@ -1,0 +1,582 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.840
+Olá, seja muito bem-vindo a mais uma aula aqui do nosso curso, e agora que nós já
+
+2
+00:00:03.840 --> 00:00:07.920
+testamos todas as operações que nós teremos dentro do nosso consumidor,
+
+3
+00:00:07.920 --> 00:00:10.800
+nós vamos partir de fato para a implementação desse consumidor.
+
+4
+00:00:10.800 --> 00:00:14.280
+Então vamos lá, no nosso projeto de messaging, nós iremos adicionar um novo
+
+5
+00:00:14.280 --> 00:00:18.040
+diretório aqui, que será o diretório de consumers, todos os nossos consumidores
+
+6
+00:00:18.040 --> 00:00:22.040
+estarão nesse diretório, e nós iremos adicionar aqui uma classe, que será a
+
+7
+00:00:22.040 --> 00:00:27.960
+classe Category Consumer, beleza? E agora vamos pensar nas dependências que nós
+
+8
+00:00:27.960 --> 00:00:33.040
+temos. Então nós vamos ter aqui primeiro o nosso Kafka Configuration, tá?
+
+9
+00:00:33.040 --> 00:00:36.040
+Esse cara aqui é o que vai dizer qual que é o Bootstrap Server, qual que é o
+
+10
+00:00:36.040 --> 00:00:40.080
+GroupID do nosso consumidor, e assim por diante, isso vindo lá das nossas
+
+11
+00:00:40.080 --> 00:00:45.280
+configurações no AppSettings, tá? Beleza, já tem o Kafka Configurations aqui, nós
+
+12
+00:00:45.280 --> 00:00:49.600
+vamos precisar também de um Logger, tá? Porque eu gostaria de logar aqui
+
+13
+00:00:49.600 --> 00:00:54.440
+algumas informações relacionadas ao consumo das mensagens e principalmente em
+
+14
+00:00:54.440 --> 00:00:58.800
+casos de erro, tá? Então é muito importante que nós temos o Logger, porém para isso nós
+
+15
+00:00:58.800 --> 00:01:04.400
+precisamos adicionar um Package, né? Nós não temos o Package aqui, responsável
+
+16
+00:01:04.400 --> 00:01:08.200
+por esse carinha aqui, pelo iLogger, e nós vamos fazer isso dentro do nosso projeto
+
+17
+00:01:08.200 --> 00:01:11.720
+Application, tá? Porque pode ser que lá no Application nós vamos precisar do
+
+18
+00:01:11.720 --> 00:01:17.280
+Logger também no futuro, e o projeto de messaging tem uma referência para o
+
+19
+00:01:17.280 --> 00:01:22.880
+Application, tá? Então deixa eu pegar aqui o nosso Package, vamos adicionar aqui,
+
+20
+00:01:22.880 --> 00:01:28.040
+beleza, é o Microsoft Extensions Login Abstractions, adicionado, e agora vamos
+
+21
+00:01:28.040 --> 00:01:32.480
+tentar importar, beleza, agora nós já conseguimos importar. E nós precisamos
+
+22
+00:01:32.480 --> 00:01:36.360
+também do Mediator para que quando nós recebermos a mensagem, fizermos a
+
+23
+00:01:36.360 --> 00:01:40.320
+desserialização dessa mensagem, a gente consiga enviar para o nosso Use Case.
+
+24
+00:01:40.320 --> 00:01:45.800
+Então nós vamos ter aqui, poderíamos ter, né, diretamente já uma referência ao
+
+25
+00:01:45.800 --> 00:01:49.880
+Mediator, porém o que nós temos que entender é o seguinte, nós vamos criar
+
+26
+00:01:49.880 --> 00:01:54.760
+uma instância de categoria Consumer, quando a aplicação for iniciada, e essa
+
+27
+00:01:54.760 --> 00:01:59.400
+única instância vai ficar ali num loop infinito lendo as mensagens.
+
+28
+00:01:59.400 --> 00:02:04.520
+Então esse categoria Consumer, ele vai ser um Singleton. O que isso significa?
+
+29
+00:02:04.520 --> 00:02:08.920
+Isso significa que quando nós recebermos uma mensagem e tentarmos enviar essa
+
+30
+00:02:08.920 --> 00:02:13.880
+mensagem para o nosso Use Case, nós podemos ter um problema, tá? Porque
+
+31
+00:02:13.880 --> 00:02:18.160
+alguns serviços, eles podem ser Scoped, e quando nós temos um serviço que nós
+
+32
+00:02:18.160 --> 00:02:22.040
+injetamos ele, ou configuramos ele como um serviço Scoped, nós precisamos
+
+33
+00:02:22.040 --> 00:02:27.680
+primeiro criar um Scope, para então nós utilizarmos aí as injeções de
+
+34
+00:02:27.680 --> 00:02:34.200
+dependências desse Scope, beleza? Então nós não iremos receber aqui uma
+
+35
+00:02:34.200 --> 00:02:38.640
+instância do Mediator diretamente, nós vamos receber ao invés disso, um
+
+36
+00:02:38.640 --> 00:02:45.120
+Service Provider, tá, mais Service Provider, beleza, Service Provider, e com
+
+37
+00:02:45.160 --> 00:02:50.400
+esse Service Provider em mãos, nós conseguimos criar um Scope, e desse
+
+38
+00:02:50.400 --> 00:02:54.240
+Scope nós conseguimos obter uma instância do nosso Mediator, e nós
+
+39
+00:02:54.240 --> 00:02:58.480
+estaremos dentro desse Scope, portanto qualquer serviço que precisar de ser
+
+40
+00:02:58.480 --> 00:03:02.880
+criado a partir do Scope, será criado sem nenhum problema, beleza? Então nós
+
+41
+00:03:02.880 --> 00:03:06.880
+temos aqui todas essas três dependências, por enquanto eu acho que é só isso que
+
+42
+00:03:06.880 --> 00:03:10.680
+nós precisamos, eu vou criar um construtor para que a
+
+43
+00:03:10.680 --> 00:03:16.480
+gente receba todas essas três instâncias, beleza, só que aqui o nosso
+
+44
+00:03:16.480 --> 00:03:21.040
+Kafka Configuration, nós precisamos lembrar que ele ele vai vir envelopado
+
+45
+00:03:21.040 --> 00:03:27.640
+em um IOptions, então vamos colocar aqui o IOptions, beleza?
+
+46
+00:03:27.640 --> 00:03:35.080
+E aqui basta nós colocarmos a Configuration.Value, perfeito, e bom,
+
+47
+00:03:35.080 --> 00:03:39.920
+esse cara aqui, ele será um Background Service, tá? Então nós vamos aqui
+
+48
+00:03:39.920 --> 00:03:46.160
+colocar Background Service, e nós vamos implementar o método ExecuteAsync, tá?
+
+49
+00:03:46.160 --> 00:03:50.000
+Para nós adicionarmos um serviço como HostedService, nós precisamos
+
+50
+00:03:50.000 --> 00:03:54.280
+implementar Background Service, e o ExecuteAsync é de fato a operação que
+
+51
+00:03:54.280 --> 00:04:00.320
+vai ser realizado nesse Background Service, tá? E o próprio, o próprio
+
+52
+00:04:00.320 --> 00:04:03.520
+container, né, de instância de dependências, o próprio .NET, no momento em que a
+
+53
+00:04:03.520 --> 00:04:08.360
+nossa API, ela é inicializada, no momento em que roda o Startup, todos os
+
+54
+00:04:08.360 --> 00:04:13.400
+Background Services adicionados como Hosted Services são iniciados, tá?
+
+55
+00:04:13.400 --> 00:04:17.440
+Então, beleza, nós temos aqui o nosso ExecuteAsync, e é dentro dele que nós
+
+56
+00:04:17.440 --> 00:04:21.920
+iremos trabalhar, tá bom? A primeira coisa que nós precisamos fazer é criar um
+
+57
+00:04:21.920 --> 00:04:26.040
+ConsumerConfig, para que então a gente consiga criar o nosso consumidor de fato.
+
+58
+00:04:26.040 --> 00:04:33.320
+Então vou ter um método aqui, que ele vai retornar um ConsumerConfig, beleza?
+
+59
+00:04:33.320 --> 00:04:42.320
+Nós chamaremos ele de GetConsumerConfig, e nós vamos retornar aqui um new, beleza?
+
+60
+00:04:42.320 --> 00:04:46.520
+Não precisamos aqui especificar o tipo, e nós vamos passar as propriedades, tá?
+
+61
+00:04:46.520 --> 00:04:49.080
+Por enquanto eu vou passar as propriedades mais importantes, por aí depois nós vamos
+
+62
+00:04:49.080 --> 00:04:53.040
+adicionar outras propriedades, tá? Só as propriedades de full aqui. Nós vamos
+
+63
+00:04:53.040 --> 00:04:58.360
+passar o BootstrapServers, que vem do nosso Configuration.BootstrapServers.
+
+64
+00:04:58.360 --> 00:05:03.520
+Nós teremos também o nosso GroupID, que neste caso também vem do Configuration,
+
+65
+00:05:03.520 --> 00:05:06.880
+porém nós precisamos acessar o CategoryConsumer, porque nós podemos
+
+66
+00:05:06.880 --> 00:05:11.000
+ter um GroupID diferente para cada consumidor, e nós vamos referenciar o
+
+67
+00:05:11.000 --> 00:05:14.080
+GroupID. Além disso, nós vamos adicionar aqui o
+
+68
+00:05:14.080 --> 00:05:21.360
+OutOfSetReset, e eu vou colocar aqui como OutOfSetResetEarliest, tá?
+
+69
+00:05:21.360 --> 00:05:24.920
+E o que esse cara aqui significa? No momento em que nós começarmos a
+
+70
+00:05:24.920 --> 00:05:29.120
+consumir os eventos de um determinado tópico, de uma determinada partição pela
+
+71
+00:05:29.120 --> 00:05:33.200
+primeira vez, o Kafka não tem salvo qual que foi o
+
+72
+00:05:33.200 --> 00:05:38.360
+último offset consumido por aquele consumidor, por aquele
+
+73
+00:05:38.360 --> 00:05:43.840
+ConsumerGroup, tá? E nesse caso ele não sabe por onde começar a consumir, e aí nós
+
+74
+00:05:43.840 --> 00:05:48.560
+especificamos aqui Earliest, que significa o seguinte, olha, comece a consumir a
+
+75
+00:05:48.560 --> 00:05:53.640
+partir da primeira mensagem, tá? Se nós colocarmos como Latest,
+
+76
+00:05:53.760 --> 00:05:59.040
+significa que nós queremos começar a consumir a partir da última mensagem, tá?
+
+77
+00:05:59.040 --> 00:06:03.320
+Então nós vamos ver a última mensagem, e depois nós veremos as mensagens que
+
+78
+00:06:03.320 --> 00:06:07.520
+chegarem a partir desse momento, tá? Então tem essa diferença.
+
+79
+00:06:07.520 --> 00:06:11.320
+Nós podemos colocar aqui também Error, que é o seguinte,
+
+80
+00:06:11.320 --> 00:06:18.400
+caso não haja essa informação de offset salva lá no Kafka, simplesmente não será
+
+81
+00:06:18.400 --> 00:06:22.240
+criado esse consumidor, a nossa aplicação vai lançar uma exceção, tá? Mas não é esse o
+
+82
+00:06:22.280 --> 00:06:26.480
+caso. Então nós vamos colocar aqui Earliest, dessa forma nós veremos todas as
+
+83
+00:06:26.480 --> 00:06:29.480
+mensagens que estão lá no Kafka no momento em que nós subirmos a nossa
+
+84
+00:06:29.480 --> 00:06:33.880
+aplicação. Isso daqui, novamente, acontece simplesmente no momento em que nós
+
+85
+00:06:33.880 --> 00:06:39.240
+estamos subindo um consumidor em um ConsumerGroup pela primeira vez, tá?
+
+86
+00:06:39.240 --> 00:06:44.680
+Ou então quando aconteceu algum erro e não foi salvo o offset lá no Kafka por
+
+87
+00:06:44.680 --> 00:06:49.040
+algum problema assim, que já é bem mais raro de acontecer. E bom, por enquanto, as
+
+88
+00:06:49.040 --> 00:06:54.440
+três propriedades que nós vamos setar são essas, tá? Dessa forma nós já temos o
+
+89
+00:06:54.440 --> 00:06:57.680
+ConsumerConfig, porém nós vamos adicionar algumas outras propriedades
+
+90
+00:06:57.680 --> 00:07:01.240
+adicionais na próxima aula, tá? Nós teremos uma aula simplesmente para falar
+
+91
+00:07:01.240 --> 00:07:04.880
+sobre essas propriedades. Beleza, nós já temos aqui um método para
+
+92
+00:07:04.880 --> 00:07:11.400
+se tornar um ConsumerConfig, portanto nós vamos pegar esse Config a partir da
+
+93
+00:07:11.400 --> 00:07:16.560
+chamada deste método. Agora nós vamos também setar uma variável chamada Topic,
+
+94
+00:07:16.560 --> 00:07:21.960
+que nós iremos obter a partir de Configuration, CategoryConsumer e Topic,
+
+95
+00:07:21.960 --> 00:07:26.280
+que é o nome do tópico que nós vamos consumir, tá? E agora com essas
+
+96
+00:07:26.280 --> 00:07:30.440
+configurações em mãos, com o tópico em mãos, nós podemos fazer o seguinte, nós
+
+97
+00:07:30.440 --> 00:07:35.800
+podemos criar o nosso consumidor. Então nós vamos aqui colocar no using, tá?
+
+98
+00:07:35.800 --> 00:07:40.520
+Para que ele dê o dispose depois ao final desse método, ao final da execução, e nós
+
+99
+00:07:40.520 --> 00:07:47.080
+teremos o new ConsumerBuilder, isso. E aqui nós precisamos passar o
+
+100
+00:07:47.080 --> 00:07:51.840
+tipo da chave, que no nosso caso vai ser string, e o tipo do payload, que no
+
+101
+00:07:51.840 --> 00:07:56.720
+nosso caso também será string, tá? Eu vou colocar aqui o config e nós damos um
+
+102
+00:07:56.720 --> 00:08:01.120
+build e dessa forma nós já temos o nosso consumidor. Com o consumidor em mãos, nós
+
+103
+00:08:01.120 --> 00:08:05.520
+precisamos nos inscrever em um tópico ou mais um tópico, tá? Nós podemos nos
+
+104
+00:08:05.520 --> 00:08:10.200
+inscrever em vários tópicos e para nós sabermos de qual tópico é uma
+
+105
+00:08:10.200 --> 00:08:14.040
+determinada mensagem, basta nós verificarmos a propriedade Topic da
+
+106
+00:08:14.040 --> 00:08:18.360
+mensagem que nós recebemos, tá? Mas no nosso caso nós queremos nos inscrever em
+
+107
+00:08:18.360 --> 00:08:23.040
+um único tópico. Então vamos colocar aqui Topic e beleza.
+
+108
+00:08:23.040 --> 00:08:26.840
+Dessa forma que nós já estamos dizendo para o Kafka que, olha, tem um novo
+
+109
+00:08:26.840 --> 00:08:30.560
+consumidor aqui, então, se possível, atribua uma
+
+110
+00:08:30.560 --> 00:08:35.600
+partição a esse consumidor, tá? Se já houverem consumidores para cada uma das
+
+111
+00:08:35.600 --> 00:08:42.360
+partições já ativos, esse cara aqui vai ficar ocioso, tá? Mas não é o caso aqui,
+
+112
+00:08:42.360 --> 00:08:46.440
+nós vamos ter um consumidor para cada partição, uma instância para cada
+
+113
+00:08:46.440 --> 00:08:50.120
+partição e, claro, nós estamos em ambiente de teste aqui, nós não vamos nos
+
+114
+00:08:50.120 --> 00:08:54.360
+preocupar com isso, tá? Mas em produção sempre nós precisamos lembrar que o
+
+115
+00:08:54.360 --> 00:08:59.600
+número, o número máximo de instâncias lendo de um tópico está totalmente
+
+116
+00:08:59.840 --> 00:09:03.640
+associado ao número de partições daquele tópico. Não adianta subir mais que sua
+
+117
+00:09:03.640 --> 00:09:07.840
+aplicação não vai escalar, beleza? Então tá, uma vez que nós temos aqui já o
+
+118
+00:09:07.840 --> 00:09:14.400
+nosso consumidor inscrito, nós precisamos de ter um loop aqui, que nós vamos rodar
+
+119
+00:09:14.400 --> 00:09:19.600
+enquanto não for solicitado o cancelamento desse serviço aqui, desse
+
+120
+00:09:19.600 --> 00:09:25.760
+background service e após isso acontecer, tá? Após nós recebermos aqui um
+
+121
+00:09:25.760 --> 00:09:29.920
+cancelation request, através desse stopping token que nós estamos recebendo,
+
+122
+00:09:29.920 --> 00:09:35.760
+nós queremos que o nosso consumidor, ele seja fechado, tá? E isso daqui é
+
+123
+00:09:35.760 --> 00:09:40.720
+extremamente importante, é muito, muito importante que a gente de fato feche o
+
+124
+00:09:40.720 --> 00:09:45.080
+consumidor, porque quando nós fechamos o consumidor, nós estamos dizendo, olha, se
+
+125
+00:09:45.080 --> 00:09:51.560
+não há, se existe algum offset que ainda não foi comitado, faça o commit desses
+
+126
+00:09:51.560 --> 00:09:58.360
+offsets e também significa que nós estamos informando para o Kafka que esse
+
+127
+00:09:58.360 --> 00:10:01.680
+consumidor ele já não lerá mais as mensagens, portanto, o Kafka pode
+
+128
+00:10:01.680 --> 00:10:07.040
+ignorá-lo e pode atribuir aquela partição que estava atribuída a esse
+
+129
+00:10:07.040 --> 00:10:11.880
+consumidor a um outro consumidor, tá? Caso contrário, vai demorar um longo tempo
+
+130
+00:10:11.880 --> 00:10:15.760
+até que o Kafka perceba que esse cara aqui caiu, que esse cara não está
+
+131
+00:10:15.760 --> 00:10:20.320
+consumindo mais e durante todo esse tempo nós teremos ali uma partição, uma ou
+
+132
+00:10:20.320 --> 00:10:25.880
+mais partições que não estão sendo consumidas, tá? Até que o Kafka entenda
+
+133
+00:10:25.880 --> 00:10:30.160
+que esse cara caiu e até que ele faça todo o rebalance, nós teremos aí um tempo
+
+134
+00:10:30.160 --> 00:10:34.680
+sem consumo de mensagens, beleza? Então, muito importante nós termos esse
+
+135
+00:10:34.680 --> 00:10:38.720
+consumer close aqui. E eu vou colocar só um async aqui, porque nós estamos
+
+136
+00:10:38.720 --> 00:10:44.600
+trabalhando com método assíncrono, tá? E aqui, dentro desse while, desse loop
+
+137
+00:10:44.600 --> 00:10:47.280
+aqui infinito, que na verdade é interrompido no momento em que nós
+
+138
+00:10:47.280 --> 00:10:52.600
+recebemos o cancellation request, nós iremos de fato processar a mensagem, tá?
+
+139
+00:10:52.600 --> 00:10:57.640
+Então, a estrutura básica de um consumidor será essa. Vocês verão que
+
+140
+00:10:57.640 --> 00:11:01.560
+para todos os consumidores que nós criarmos, nós teremos basicamente essa
+
+141
+00:11:01.560 --> 00:11:07.680
+estrutura, tanto é que nós podemos até pensar numa forma mais pra frente de
+
+142
+00:11:07.680 --> 00:11:12.360
+criar uma classe que encapsula essa lógica e nós ficarmos preocupados
+
+143
+00:11:12.360 --> 00:11:17.120
+depois em simplesmente criarmos de fato o handler da mensagem, tá? Mas nós vamos
+
+144
+00:11:17.120 --> 00:11:20.880
+pensar nisso um pouquinho mais adiante. Espero que você esteja gostando e nós
+
+145
+00:11:20.880 --> 00:11:24.160
+nos vemos na nossa próxima aula.
+

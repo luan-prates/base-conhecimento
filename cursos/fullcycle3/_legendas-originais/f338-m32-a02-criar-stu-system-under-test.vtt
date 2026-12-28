@@ -1,0 +1,226 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.240
+Então, a primeira coisa que a gente vai fazer aqui agora no nosso processo de refatoração,
+
+2
+00:00:04.240 --> 00:00:08.360
+mas não só de refatoração, mas principalmente no processo onde a gente vai testar nossas
+
+3
+00:00:08.360 --> 00:00:13.280
+exceptions, e inclusive essas exceptions podem ser testadas nos testes unitários, então
+
+4
+00:00:13.280 --> 00:00:16.040
+o que a gente tem que fazer agora?
+
+5
+00:00:16.040 --> 00:00:21.040
+Trabalhar justamente com um SUT, onde a gente vai trabalhar de forma que não tenha Codesmall
+
+6
+00:00:21.040 --> 00:00:24.960
+no nosso código, ou seja, a gente vai isolar através de um método.
+
+7
+00:00:24.960 --> 00:00:29.640
+Quem vai criar o nosso SUT, que é o padrão, que no caso é o nosso Use Case, eu poderia
+
+8
+00:00:29.640 --> 00:00:33.000
+chamar de Use Case, tanto faz, SUT é simplesmente um padrão que a comunidade segue, então
+
+9
+00:00:33.000 --> 00:00:38.080
+eu vou seguir nesse exemplo aqui, esse padrão, só pra gente ter várias dinâmicas diferentes.
+
+10
+00:00:38.080 --> 00:00:44.240
+Então, falando também sobre os testes unitários, aqui agora a gente vai testar então as exceptions,
+
+11
+00:00:44.240 --> 00:00:46.200
+quando acontecer a exception, o que acontece?
+
+12
+00:00:46.200 --> 00:00:50.200
+Os dados ficam orphans no banco, porque a gente vai validar que realmente os dados são
+
+13
+00:00:50.200 --> 00:00:54.160
+deletados, ou seja, o nosso processo de rollback ali funciona e funciona certinho, então agora
+
+14
+00:00:54.160 --> 00:00:56.240
+a gente vai testar na prática isso.
+
+15
+00:00:56.840 --> 00:01:01.200
+No teste unitário, a gente também poderia fazer isso, esses testes de exception, onde
+
+16
+00:01:01.200 --> 00:01:04.880
+a gente está malcando ali os retornos, a gente está malcando ali o retorno do upload
+
+17
+00:01:04.880 --> 00:01:09.360
+de arquivos, simplesmente retornando Spring, naquele próprio mock, eu poderia retornar
+
+18
+00:01:09.360 --> 00:01:13.800
+uma exception, e eu conseguiria, por exemplo, validar que lá no nosso Use Case não tem
+
+19
+00:01:13.800 --> 00:01:17.840
+nenhum try-catch, porque se tinha um try-catch ali, ele não sobe esse exception pra cima,
+
+20
+00:01:17.840 --> 00:01:22.680
+ou seja, pra camada de domínio, então eu conseguiria ter esse nível de comportamento
+
+21
+00:01:22.680 --> 00:01:25.160
+a mais no próprio teste unitário.
+
+22
+00:01:25.160 --> 00:01:29.640
+Mas, é só importante saber que tem esse nível de teste que a gente pode fazer.
+
+23
+00:01:29.640 --> 00:01:33.640
+Eu considero nesse caso aqui o teste de integração super, super importante, pra gente validar
+
+24
+00:01:33.640 --> 00:01:38.360
+que realmente o rollback está funcionando, não tem registro dos orphans no banco, e
+
+25
+00:01:38.360 --> 00:01:40.360
+é isso que a gente vai fazer agora.
+
+26
+00:01:40.360 --> 00:01:45.200
+Vamos abrir o nosso teste aqui, vamos dentro de testes, o teste feature, dentro de Core
+
+27
+00:01:45.200 --> 00:01:51.400
+Use, Use Case, nós temos aqui o nosso vídeo, eu vou abrir aqui o nosso base, e o que eu
+
+28
+00:01:51.400 --> 00:01:59.360
+vou fazer agora é a criação do nosso SUT, porque, se a gente olhar aqui, o nosso Use
+
+29
+00:01:59.360 --> 00:02:03.640
+Case, a criação dele, está dentro do nosso próprio método create, inclusive eu vou
+
+30
+00:02:03.640 --> 00:02:07.200
+deixar o nome aqui mais clarente, mas, por exemplo, test-action, porque esse mesmo teste
+
+31
+00:02:07.200 --> 00:02:10.880
+que a gente estava utilizando tanto pra fazer essa criação, quanto o update, a gente centralizou
+
+32
+00:02:10.880 --> 00:02:11.880
+nele.
+
+33
+00:02:11.880 --> 00:02:15.640
+Mas o grande ponto aqui, o code smell desse particle aqui, é que a gente está criando
+
+34
+00:02:15.640 --> 00:02:19.720
+esse objeto diretamente dentro desse método, ou seja, foi exclusivo pra ele.
+
+35
+00:02:20.320 --> 00:02:21.320
+O que eu vou fazer?
+
+36
+00:02:21.320 --> 00:02:26.840
+Vou dar um ctrl-x nisso daqui, sem dó, vou vir aqui abaixo, pra respeitar também o clean
+
+37
+00:02:26.840 --> 00:02:33.880
+code, isso aqui é chamado dos métodos que eu vou chamar dentro desse abaixo, vou deixar
+
+38
+00:02:33.880 --> 00:02:37.040
+ele abaixo, vai ter inclusive esse provider, faz mais sentido ainda.
+
+39
+00:02:41.040 --> 00:02:45.000
+Vou deixar ele como protegido, de forma que quem der essa classe consiga ter acesso ao
+
+40
+00:02:45.000 --> 00:02:55.680
+nosso makeSUT, não vou declarar nenhum tipo de retorno, e aqui simplesmente eu retorno
+
+41
+00:02:55.680 --> 00:02:57.280
+a criação do nosso objeto.
+
+42
+00:02:57.280 --> 00:02:58.280
+Pronto.
+
+43
+00:02:58.280 --> 00:03:02.560
+A partir de agora eu consigo utilizar isso daqui em outras classes também, sem ter que
+
+44
+00:03:02.560 --> 00:03:06.000
+ficar duplicando esse código, ou seja, a gente deixa com que nossa dinâmica seja muito melhor.
+
+45
+00:03:07.000 --> 00:03:16.200
+Então nós já temos nosso makeSUT, e aqui em cima, ao invés de chamar de useCase, eu
+
+46
+00:03:16.200 --> 00:03:24.600
+vou chamar de SUT, pra gente ter essas dinâmicas diferentes, eu passo um this makeSUT.
+
+47
+00:03:24.600 --> 00:03:25.600
+Pronto.
+
+48
+00:03:28.600 --> 00:03:32.600
+E agora aqui, onde eu estiver utilizando o useCase, eu chamo de SUT e pronto.
+
+49
+00:03:33.200 --> 00:03:36.200
+Vou rodar todos os testes, CTRL ALT L pra rodar todos os testes, no caso se você tiver
+
+50
+00:03:36.200 --> 00:03:41.400
+no makeCMD alguma coisa, dependendo da talha que você colocou, vamos rodar todos os testes
+
+51
+00:03:41.400 --> 00:03:42.400
+e ver se alguma coisa falha.
+
+52
+00:03:48.400 --> 00:03:49.400
+Pronto.
+
+53
+00:03:49.400 --> 00:03:53.400
+Então o nosso processo de criação do nosso SUT está pronto, e a partir de agora eu consigo
+
+54
+00:03:53.400 --> 00:03:57.400
+utilizar isso nas classes também, que é a ordem do nosso base-teste.
+
+55
+00:03:57.400 --> 00:04:02.400
+Então com isso agora a gente consegue fazer a nossa dinâmica de testar SCeptions também.
+
+56
+00:04:02.400 --> 00:04:05.200
+Então é isso aí, e bora pra nossa próxima aula.
+

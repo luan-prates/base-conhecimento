@@ -1,0 +1,702 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:01.680
+Salve, Deus! Beleza?
+
+2
+00:00:01.800 --> 00:00:03.580
+Continue a nossa saga aqui no nosso codiceio,
+
+3
+00:00:03.700 --> 00:00:05.380
+que você está assistindo do catálogo.
+
+4
+00:00:05.500 --> 00:00:08.280
+Vamos criar agora a API do vídeo, né?
+
+5
+00:00:08.400 --> 00:00:11.080
+A gente está chegando na reta final aqui do curso.
+
+6
+00:00:11.200 --> 00:00:13.880
+Tem algumas coisas ainda para nós vermos ali
+
+7
+00:00:14.000 --> 00:00:17.680
+como o Reptium Queue, o Queue Cloque, vai chegar nessa parte.
+
+8
+00:00:17.800 --> 00:00:24.080
+Mas isso aí vai ser com toda a regra de negócio já construída.
+
+9
+00:00:24.200 --> 00:00:29.280
+Então, nesse capítulo, nós vamos construir ali os endpoints
+
+10
+00:00:30.260 --> 00:00:35.260
+que estão criados nos seus respectivos casos de uso.
+
+11
+00:00:35.960 --> 00:00:40.560
+E nós vamos ter que fazer algumas integrações ali com o NET.
+
+12
+00:00:40.680 --> 00:00:43.160
+Por exemplo, tem aquela questão lá do Domain Event Manager,
+
+13
+00:00:43.280 --> 00:00:45.160
+tem o App Service.
+
+14
+00:00:45.280 --> 00:00:49.260
+Então, tem algumas coisinhas novas, mas, de forma geral,
+
+15
+00:00:50.560 --> 00:00:53.660
+criar os casos de uso, aquelas dependências todas ali,
+
+16
+00:00:53.780 --> 00:00:56.060
+basicamente vai ser criar providers,
+
+17
+00:00:56.840 --> 00:01:01.540
+criar o módulo do vídeo, colocando ali as questões do SQLite.
+
+18
+00:01:01.660 --> 00:01:08.540
+Então, vamos começar a ver aqui o que precisa de básico ali
+
+19
+00:01:08.660 --> 00:01:12.540
+para montar o módulo do vídeo.
+
+20
+00:01:12.660 --> 00:01:14.940
+Eu já criei aqui algumas coisas,
+
+21
+00:01:15.060 --> 00:01:18.140
+que são coisas repetidas que a gente já fez aqui no curso,
+
+22
+00:01:18.260 --> 00:01:20.440
+e muitas a gente vai acabar criando juntas.
+
+23
+00:01:20.520 --> 00:01:26.320
+Questão lá de configuração da variável de ambiente do Google Cloud,
+
+24
+00:01:26.440 --> 00:01:28.220
+eu nem mexi.
+
+25
+00:01:28.340 --> 00:01:30.620
+Então, o que eu já fiz aqui?
+
+26
+00:01:31.720 --> 00:01:34.320
+Isso que eu quero mostrar para vocês nessa aula.
+
+27
+00:01:34.440 --> 00:01:39.720
+Criei um vídeos módulo normal, como a gente já fez para os outros.
+
+28
+00:01:41.620 --> 00:01:43.220
+São esses arquivos, na verdade, que eu modifiquei,
+
+29
+00:01:43.340 --> 00:01:44.420
+que eu vou passando um a um,
+
+30
+00:01:44.540 --> 00:01:48.320
+que eu também tenho aqui a histórico do commit.
+
+31
+00:01:48.400 --> 00:01:50.900
+Então, vamos pegar aqui o módulo, que eu acho que vai ficar bem claro
+
+32
+00:01:51.020 --> 00:01:52.900
+o que seria necessário.
+
+33
+00:01:55.200 --> 00:01:57.100
+Em questão de banco de dados,
+
+34
+00:01:57.800 --> 00:02:01.400
+o vídeo depende de todo mundo da nossa aplicação.
+
+35
+00:02:01.520 --> 00:02:07.500
+Então, eu preciso colocar o for feature e chamar toda a galera.
+
+36
+00:02:08.600 --> 00:02:10.100
+Chamar todo mundo aqui.
+
+37
+00:02:14.300 --> 00:02:16.100
+Igual a gente fez, por exemplo,
+
+38
+00:02:19.200 --> 00:02:20.400
+o genres módulo,
+
+39
+00:02:22.200 --> 00:02:25.400
+que, inclusive, a gente pode até fazer uma coisa aqui que eu percebi.
+
+40
+00:02:26.300 --> 00:02:28.300
+A gente não precisa da categoria,
+
+41
+00:02:28.420 --> 00:02:30.700
+o category módulo que está sendo importado.
+
+42
+00:02:30.820 --> 00:02:32.300
+Então, vamos tirar aqui.
+
+43
+00:02:32.420 --> 00:02:36.200
+Eu não preciso dele, porque está sendo importado aqui nesse módulo.
+
+44
+00:02:37.800 --> 00:02:39.800
+Do gênero, eu não preciso,
+
+45
+00:02:39.920 --> 00:02:45.400
+porque está sendo importado o que eu nem importei.
+
+46
+00:02:45.800 --> 00:02:47.500
+Então, para poder ficar menor,
+
+47
+00:02:49.300 --> 00:02:51.300
+não ter esse código desnecessário aqui,
+
+48
+00:02:52.400 --> 00:02:53.900
+eu tenho o vídeo módulo,
+
+49
+00:02:54.020 --> 00:02:55.900
+relacionamento do vídeo com a categoria,
+
+50
+00:02:56.020 --> 00:02:57.500
+relacionamento do vídeo com o gênero,
+
+51
+00:02:57.620 --> 00:02:59.500
+relacionamento do vídeo com o castmember
+
+52
+00:02:59.620 --> 00:03:04.500
+e as duas tabelas que são correspondentes aos nossos uploads,
+
+53
+00:03:04.620 --> 00:03:08.100
+que vão acabar incidindo lá nos nossos objetos de valores.
+
+54
+00:03:09.700 --> 00:03:14.900
+E aí, como nós vamos precisar de validar todo o caso de uso,
+
+55
+00:03:15.020 --> 00:03:17.500
+na verdade, os dois casos de uso de criação de vídeos,
+
+56
+00:03:17.500 --> 00:03:20.580
+de criação de vídeo e de update,
+
+57
+00:03:20.700 --> 00:03:23.580
+que é necessário validar lá os IDs dos relacionados,
+
+58
+00:03:23.700 --> 00:03:26.480
+a gente vai precisar acessar o serviço de validação.
+
+59
+00:03:26.600 --> 00:03:31.680
+Então, a gente está importando aqui o módulo mais para isso
+
+60
+00:03:31.800 --> 00:03:36.280
+e dentro de providers, nós posicionamos lá os validadores.
+
+61
+00:03:36.400 --> 00:03:37.880
+Eu vou mostrar isso daqui a pouco.
+
+62
+00:03:38.000 --> 00:03:40.880
+Então, tem o controlador de vídeo,
+
+63
+00:03:41.000 --> 00:03:45.480
+a parte de repositório, os use cases.
+
+64
+00:03:46.160 --> 00:03:48.560
+E está aqui, se eu quiser utilizar...
+
+65
+00:03:50.760 --> 00:03:53.560
+Inclusive, isso aqui, na verdade, eu posso deixar comentado,
+
+66
+00:03:53.680 --> 00:03:57.960
+eu não sei exatamente se a gente vai usar o repositório do vídeo
+
+67
+00:03:58.080 --> 00:04:02.160
+em algum outro lugar, mas show de bola.
+
+68
+00:04:02.280 --> 00:04:05.360
+Então, essa aqui é o nosso arquivo.
+
+69
+00:04:05.960 --> 00:04:08.360
+Vamos direto para os provedores.
+
+70
+00:04:08.480 --> 00:04:11.560
+Aquele é grande, mas é o mesmo sistema que a gente já fez.
+
+71
+00:04:11.680 --> 00:04:15.060
+Então, tem a parte de repositório, a gente cria o repositório em memória,
+
+72
+00:04:15.340 --> 00:04:18.540
+o repositório padrão, que vai ser o do SQLite,
+
+73
+00:04:18.660 --> 00:04:21.240
+e recebe o vídeo módulo,
+
+74
+00:04:21.360 --> 00:04:24.040
+ele recebe o vídeo módulo Unit of Work.
+
+75
+00:04:24.160 --> 00:04:26.540
+Então, a gente está recebendo essas duas instâncias
+
+76
+00:04:26.660 --> 00:04:29.940
+declaradas aqui no Injection.
+
+77
+00:04:30.540 --> 00:04:32.340
+Aí tem o caso de uso de criação,
+
+78
+00:04:32.460 --> 00:04:34.540
+ele tem várias dependências,
+
+79
+00:04:34.660 --> 00:04:37.740
+tem o Unit of Work, repositório de vídeo,
+
+80
+00:04:37.860 --> 00:04:40.940
+aqueles três serviços de validação.
+
+81
+00:04:41.060 --> 00:04:43.340
+Então, a gente está declarando eles aqui.
+
+82
+00:04:43.420 --> 00:04:49.020
+Então, a gente já tinha o de categoria,
+
+83
+00:04:49.140 --> 00:04:53.220
+tem que criar o do gênero e o do Cast Member.
+
+84
+00:04:53.340 --> 00:04:58.220
+Então, eu já quero ir lá para poder deixar isso transparente para vocês.
+
+85
+00:04:59.020 --> 00:05:00.620
+Acabei criando a mesma coisa de categoria,
+
+86
+00:05:00.740 --> 00:05:02.420
+criei um Validations,
+
+87
+00:05:02.540 --> 00:05:06.420
+passei ele aqui para os provedores, tem o nome lá,
+
+88
+00:05:06.540 --> 00:05:09.420
+ele vai depender do repositório do gênero
+
+89
+00:05:09.540 --> 00:05:12.820
+e a dependência está declarada aqui.
+
+90
+00:05:12.900 --> 00:05:17.500
+E, obviamente, nós temos que registrar isso no módulo.
+
+91
+00:05:17.620 --> 00:05:19.900
+Então, ele está registrado aqui.
+
+92
+00:05:20.020 --> 00:05:28.900
+Então, eu fiz essa mesma questão para o Cast Member,
+
+93
+00:05:29.020 --> 00:05:30.700
+que ele tem a validação também.
+
+94
+00:05:30.820 --> 00:05:32.900
+A gente está importando ele aqui, a mesma história.
+
+95
+00:05:34.500 --> 00:05:37.300
+Aí tem o Update, que são as mesmas dependências,
+
+96
+00:05:37.420 --> 00:05:38.900
+então, a mesma coisa aqui.
+
+97
+00:05:39.780 --> 00:05:45.380
+Aí tem o caso de uso de Upload dos arquivos audiovisuais.
+
+98
+00:05:45.500 --> 00:05:49.780
+A gente precisa do App Service, Video Repo e o Storage.
+
+99
+00:05:49.900 --> 00:05:54.580
+O Storage, eu não tenho nada ainda.
+
+100
+00:05:54.700 --> 00:05:57.980
+A gente vai fazer o registro juntos aqui.
+
+101
+00:06:00.980 --> 00:06:02.780
+Deixa eu ver na hora que eu montei isso aqui,
+
+102
+00:06:02.900 --> 00:06:05.380
+se de fato eu não copiei nada do Storage.
+
+103
+00:06:05.780 --> 00:06:08.380
+Só está em Provided ali, a gente vai fazer juntos.
+
+104
+00:06:08.980 --> 00:06:10.980
+O App Service também eu não registrei.
+
+105
+00:06:11.100 --> 00:06:16.180
+Inclusive, rodando aqui o npx-tsc-noemit,
+
+106
+00:06:16.300 --> 00:06:21.380
+ele vai dar um erro, porque ele vai falar que...
+
+107
+00:06:23.580 --> 00:06:26.380
+Na verdade, o erro não é por isso.
+
+108
+00:06:26.500 --> 00:06:30.380
+Até eu fiz alguma coisa errada em questão de inversão aqui.
+
+109
+00:06:31.180 --> 00:06:36.580
+Ao contrário, eu estou utilizando o Unit of Work.
+
+110
+00:06:36.700 --> 00:06:38.380
+Nesse caso, é que eu estou utilizando o Unit of Work,
+
+111
+00:06:38.460 --> 00:06:40.660
+não o App Service, foi até bom que eu verifiquei.
+
+112
+00:06:40.780 --> 00:06:46.660
+Achei que era porque eu não tinha registrado o serviço aqui.
+
+113
+00:06:46.780 --> 00:06:49.660
+Ele não vai dar erro de tipagem por causa disso.
+
+114
+00:06:50.660 --> 00:06:56.860
+Então, aqui eu passo o Unit of Work.
+
+115
+00:06:57.660 --> 00:06:58.660
+Beleza.
+
+116
+00:06:58.780 --> 00:07:02.260
+Porque é bom trabalhar sempre fortemente tipado aqui
+
+117
+00:07:02.380 --> 00:07:03.460
+para evitar problemas.
+
+118
+00:07:03.580 --> 00:07:05.460
+Então, estou passando ali certinho.
+
+119
+00:07:06.340 --> 00:07:08.340
+Então, aqui dos áudios visuais.
+
+120
+00:07:08.460 --> 00:07:13.140
+Estou passando o App Service, o vídeo rei para o Storage.
+
+121
+00:07:13.260 --> 00:07:15.140
+E eu já estou colocando aqui que eu vou usar esse...
+
+122
+00:07:15.260 --> 00:07:18.140
+A gente vai registrar esse iStorage em algum lugar.
+
+123
+00:07:20.140 --> 00:07:23.140
+O App Service nós vamos registrar em algum lugar também.
+
+124
+00:07:23.260 --> 00:07:26.740
+E como ele é com uma classe ali abstrata,
+
+125
+00:07:26.860 --> 00:07:29.140
+não tem nenhuma interface associada,
+
+126
+00:07:29.260 --> 00:07:32.340
+a gente vai usar o próprio nome da classe como registro do serviço.
+
+127
+00:07:32.620 --> 00:07:36.220
+Aí tem o GetUseCase também que pega todos os repositórios,
+
+128
+00:07:36.340 --> 00:07:37.620
+estão declarados aqui.
+
+129
+00:07:37.740 --> 00:07:40.220
+E aquele caso de uso que vai ser usado
+
+130
+00:07:40.820 --> 00:07:42.220
+ali pelo consumidor do Reptium,
+
+131
+00:07:42.340 --> 00:07:43.620
+que é o que a gente vai criar depois.
+
+132
+00:07:43.740 --> 00:07:46.820
+Pega ali o Unit of Work, repositório de vídeo e passa.
+
+133
+00:07:46.940 --> 00:07:49.620
+Beleza. Então, criado aqui.
+
+134
+00:07:50.620 --> 00:07:53.820
+Outra coisa que eu fiz também foi o Controller.
+
+135
+00:07:53.940 --> 00:07:55.420
+O Controller eu não terminei,
+
+136
+00:07:55.540 --> 00:07:58.420
+eu só posicionei as informações básicas.
+
+137
+00:07:58.740 --> 00:08:01.020
+Então, nós vamos ter um barra vídeos.
+
+138
+00:08:01.500 --> 00:08:03.300
+E ali o caso de uso de criação,
+
+139
+00:08:03.420 --> 00:08:04.300
+o de update.
+
+140
+00:08:04.420 --> 00:08:05.900
+Na verdade, o de criação eu até fiz,
+
+141
+00:08:06.020 --> 00:08:07.900
+mas a gente vai ver isso aqui com calma.
+
+142
+00:08:09.900 --> 00:08:11.500
+O de criação, o de update.
+
+143
+00:08:11.620 --> 00:08:16.100
+Aí tem o payload do áudio, vídeo, mídia.
+
+144
+00:08:18.100 --> 00:08:19.900
+E o GetUseCase.
+
+145
+00:08:21.220 --> 00:08:23.300
+E eu tenho os métodos para poder criar o vídeo,
+
+146
+00:08:23.700 --> 00:08:26.300
+pegar um, atualizar.
+
+147
+00:08:27.100 --> 00:08:28.900
+E depois a gente vai discutir aqui
+
+148
+00:08:28.980 --> 00:08:30.580
+sobre formato do REST,
+
+149
+00:08:30.700 --> 00:08:35.180
+para poder satisfazer essa necessidade
+
+150
+00:08:35.300 --> 00:08:36.780
+de enviar os arquivos.
+
+151
+00:08:36.900 --> 00:08:39.180
+Mas isso é questão para outra aula.
+
+152
+00:08:40.380 --> 00:08:43.180
+Então, já temos aqui coisas básicas,
+
+153
+00:08:44.180 --> 00:08:46.580
+que é tudo que a gente já viu aqui no curso.
+
+154
+00:08:47.780 --> 00:08:48.980
+E eu criei os dois DTOs.
+
+155
+00:08:49.100 --> 00:08:52.780
+O DTO para quando a gente está criando o vídeo,
+
+156
+00:08:54.180 --> 00:08:56.980
+estendendo lá do Create Video Input,
+
+157
+00:08:57.460 --> 00:09:01.060
+e o Update, que faz aquele omit lá do ID,
+
+158
+00:09:01.180 --> 00:09:03.260
+gera aqui o novo DTO e passa para cá.
+
+159
+00:09:03.380 --> 00:09:07.460
+Então, até um caso curioso do Update,
+
+160
+00:09:07.580 --> 00:09:09.260
+a gente está vendo aqui que ele tem um N.
+
+161
+00:09:09.980 --> 00:09:11.860
+Depois a gente vai conversar sobre isso.
+
+162
+00:09:12.460 --> 00:09:18.260
+Mas, então a gente tem aqui o módulo vídeo fragmentado,
+
+163
+00:09:18.380 --> 00:09:20.860
+ele não vai funcionar, não posso nem rodar aqui.
+
+164
+00:09:22.060 --> 00:09:23.660
+Inclusive, eu tenho até que fazer uma coisa.
+
+165
+00:09:24.340 --> 00:09:26.540
+Eu tenho que colocar o Videos Module aqui,
+
+166
+00:09:26.660 --> 00:09:28.340
+já não posso esquecer.
+
+167
+00:09:29.340 --> 00:09:32.140
+Não posso nem rodar, porque tem coisas faltando.
+
+168
+00:09:32.260 --> 00:09:35.140
+Então, nós vamos configurando pouco a pouco.
+
+169
+00:09:35.260 --> 00:09:37.540
+E o objetivo nosso nesse capítulo
+
+170
+00:09:38.340 --> 00:09:40.340
+é justamente rodar o NPM.
+
+171
+00:09:40.460 --> 00:09:41.940
+A gente vai usar bastante ele
+
+172
+00:09:42.060 --> 00:09:44.140
+para poder levantar toda a aplicação ali
+
+173
+00:09:44.260 --> 00:09:45.540
+e ver se está tudo funcionando.
+
+174
+00:09:45.660 --> 00:09:48.740
+Então, vamos seguir na nossa saga, pessoal.
+
+175
+00:09:48.860 --> 00:09:50.940
+É isso aí e até a próxima.
+

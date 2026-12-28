@@ -1,0 +1,746 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:02.000
+Saudades, beleza? Continuamos.
+
+2
+00:00:02.140 --> 00:00:05.000
+Aqui é o nosso CodeFlix, nosso time do catálogo.
+
+3
+00:00:05.140 --> 00:00:09.000
+Para a gente poder fechar esse módulo aqui na parte de testes,
+
+4
+00:00:09.140 --> 00:00:14.000
+porque agora, fazendo ali a atribuição do guardião
+
+5
+00:00:14.140 --> 00:00:16.000
+no controller de categoria,
+
+6
+00:00:16.140 --> 00:00:19.000
+rodando os testes end-to-end, eles não vão funcionar,
+
+7
+00:00:19.140 --> 00:00:21.000
+os outros vão, né?
+
+8
+00:00:21.140 --> 00:00:25.000
+Então, como que a gente pode passar,
+
+9
+00:00:25.140 --> 00:00:28.000
+gerar esse token de uma forma eficiente?
+
+10
+00:00:28.000 --> 00:00:30.000
+Esse é o nosso objetivo aqui da aula.
+
+11
+00:00:30.140 --> 00:00:36.000
+Eu quero mostrar ali como que a gente faz de uma forma simplória
+
+12
+00:00:36.140 --> 00:00:38.000
+e depois organizando com o helper.
+
+13
+00:00:38.140 --> 00:00:40.000
+Então, bora lá, pessoal.
+
+14
+00:00:40.140 --> 00:00:43.000
+Quando a gente está trabalhando com supertest,
+
+15
+00:00:43.140 --> 00:00:47.000
+uma vez que eu delimito ali o meu request
+
+16
+00:00:47.140 --> 00:00:52.000
+e coloco qual é o verbo que eu vou usar mais à rota,
+
+17
+00:00:52.140 --> 00:00:56.000
+aí nós temos aqui o método set.
+
+18
+00:00:56.000 --> 00:01:00.000
+Então, eu posso passar aqui cookies, qualquer tipo de header.
+
+19
+00:01:00.140 --> 00:01:03.000
+Então, por exemplo, eu colocaria aqui a authorization
+
+20
+00:01:05.000 --> 00:01:08.000
+mais o meu bearer token.
+
+21
+00:01:09.000 --> 00:01:14.000
+Aí eu poderia pegar a instância do nest,
+
+22
+00:01:16.000 --> 00:01:17.000
+get,
+
+23
+00:01:19.000 --> 00:01:21.000
+jwtservice.
+
+24
+00:01:22.000 --> 00:01:26.000
+Nós temos o sign-in, ou sign, né?
+
+25
+00:01:26.140 --> 00:01:29.000
+Para poder gerar o token,
+
+26
+00:01:29.140 --> 00:01:35.000
+mas vamos concordar que isso aqui não seria nada produtivo.
+
+27
+00:01:35.140 --> 00:01:39.000
+Imaginem cada chamada, ficar fazendo essas linhas aí,
+
+28
+00:01:39.140 --> 00:01:42.000
+acaba aumentando a complexidade.
+
+29
+00:01:42.140 --> 00:01:44.000
+Então, se a gente gerar um helper
+
+30
+00:01:44.140 --> 00:01:47.000
+para poder nos ajudar com essas autenticações, é o ideal.
+
+31
+00:01:47.140 --> 00:01:49.000
+Foi isso que eu fiz aqui.
+
+32
+00:01:49.000 --> 00:01:52.000
+Então, ao invés de a gente fazer toda essa burocracia,
+
+33
+00:01:52.140 --> 00:01:54.000
+nós vamos chamar somente dessa forma.
+
+34
+00:01:54.140 --> 00:01:58.000
+Vai ter embutido no supertest um authenticate,
+
+35
+00:01:58.140 --> 00:02:03.000
+passa-se ali a instância do nest
+
+36
+00:02:03.140 --> 00:02:08.000
+e ele vai pegar o jwtservice, vai gerar um token,
+
+37
+00:02:08.140 --> 00:02:10.000
+vai colocar esse token no header.
+
+38
+00:02:10.140 --> 00:02:15.000
+Então, eu posso replicar isso para todo mundo conforme eu fiz aqui.
+
+39
+00:02:16.000 --> 00:02:18.000
+Então, como que isso vai ficar?
+
+40
+00:02:18.140 --> 00:02:24.000
+Nós temos que estender a parte de teste do supertest.
+
+41
+00:02:24.140 --> 00:02:28.000
+Eu acabei criando um helper, que ele vai ficar aqui na parte de shared.
+
+42
+00:02:31.000 --> 00:02:34.000
+E nós vamos importar a parte de teste do supertest,
+
+43
+00:02:36.000 --> 00:02:39.000
+que é essa parte que nós estamos utilizando aqui,
+
+44
+00:02:39.140 --> 00:02:41.000
+por debaixo dos panos.
+
+45
+00:02:41.000 --> 00:02:44.000
+E aí, no prototype dele, que vai ter aqueles métodos ali,
+
+46
+00:02:44.140 --> 00:02:47.000
+a gente vai acabar acrescentando um authenticate.
+
+47
+00:02:47.140 --> 00:02:49.000
+E aí, eu quero receber dois parâmetros,
+
+48
+00:02:49.140 --> 00:02:52.000
+o serviço, na verdade, a aplicação do nest,
+
+49
+00:02:52.140 --> 00:02:54.000
+e um forceadmin, que eu acho um parâmetro interessante,
+
+50
+00:02:54.140 --> 00:02:57.000
+porque às vezes a gente quer fazer um teste,
+
+51
+00:02:57.140 --> 00:03:01.000
+eu não quero gerar um token admin
+
+52
+00:03:01.140 --> 00:03:04.000
+para ver se ele vai retornar o A1403,
+
+53
+00:03:04.140 --> 00:03:07.000
+porque é importante que a gente teste ele cada vez,
+
+54
+00:03:07.000 --> 00:03:12.000
+porque é importante que a gente teste ele cada endpoint,
+
+55
+00:03:12.140 --> 00:03:15.000
+para ver se ele retorna o A403 se eu não for admin,
+
+56
+00:03:15.140 --> 00:03:20.000
+que é isso aí que vai ser ali a comprovação
+
+57
+00:03:20.140 --> 00:03:25.000
+que a gente tem aquele check e admin guard no controller.
+
+58
+00:03:25.140 --> 00:03:28.000
+Então, logo aqui na primeira linha dessa função,
+
+59
+00:03:28.140 --> 00:03:33.000
+nós pegamos o serviço jwtservice,
+
+60
+00:03:33.000 --> 00:03:37.000
+ele faz o sign e com a variável padrão aqui, que é true,
+
+61
+00:03:37.140 --> 00:03:42.000
+ela vai colocar lá o payload com realm access roles.
+
+62
+00:03:42.140 --> 00:03:44.000
+Caso contrário, aqui vai ser um vazio,
+
+63
+00:03:44.140 --> 00:03:53.000
+então ele vai ter lá somente o xpyat e o isherat.
+
+64
+00:03:54.000 --> 00:03:58.000
+Ele coloca o header aqui, pronto.
+
+65
+00:03:59.000 --> 00:04:04.000
+Então, isso aqui poderia ser chamado de diretamente no arquivo,
+
+66
+00:04:04.140 --> 00:04:10.000
+mas é bom que a gente chame isso ali naquela parte de carregar,
+
+67
+00:04:10.140 --> 00:04:14.000
+quando o jest se carrega no final das contas,
+
+68
+00:04:14.140 --> 00:04:16.000
+aí tem que tomar o devido cuidado aqui,
+
+69
+00:04:16.140 --> 00:04:18.000
+porque se eu não colocar esse comentário,
+
+70
+00:04:18.140 --> 00:04:24.000
+esse teste aqui, como ele está se referindo a um tipo,
+
+71
+00:04:24.140 --> 00:04:27.000
+porque ele acaba sendo um tipo,
+
+72
+00:04:27.000 --> 00:04:28.000
+aqui é porque eu já estendi ele,
+
+73
+00:04:28.140 --> 00:04:32.000
+mas lá dentro do próprio supertest,
+
+74
+00:04:32.140 --> 00:04:37.000
+vindo aqui, cadê o test?
+
+75
+00:04:37.140 --> 00:04:42.000
+O test é uma interface, mas no final das contas ele é uma classe.
+
+76
+00:04:42.140 --> 00:04:44.000
+Então, eu não consigo fazer...
+
+77
+00:04:44.140 --> 00:04:46.000
+uma interface não tem prototype, né?
+
+78
+00:04:46.140 --> 00:04:49.000
+Então, eu coloco justamente para o TypeScript ignorar isso aqui,
+
+79
+00:04:49.140 --> 00:04:51.000
+mas eu tenho que ter o import que está sendo usado
+
+80
+00:04:51.140 --> 00:04:54.000
+no momento que ele for convertido lá para o JavaScript.
+
+81
+00:04:54.000 --> 00:04:57.000
+É isso aqui que a gente está fazendo a nossa extensão.
+
+82
+00:04:57.140 --> 00:05:00.000
+Aí, não adianta nada eu fazer isso aqui,
+
+83
+00:05:00.140 --> 00:05:05.000
+e chegando no momento de usar o método,
+
+84
+00:05:05.140 --> 00:05:07.000
+o TypeScript vai falar que ele não existe,
+
+85
+00:05:07.140 --> 00:05:10.000
+porque ele vai pegar sempre lá da base do supertest.
+
+86
+00:05:10.140 --> 00:05:14.000
+Então, eu preciso fazer aquele override de tipo aí com o TypeScript.
+
+87
+00:05:14.140 --> 00:05:15.000
+Então, eu acabei fazendo o seguinte,
+
+88
+00:05:15.140 --> 00:05:19.000
+como eu tinha um arroba types dentro do core,
+
+89
+00:05:19.140 --> 00:05:21.000
+eu joguei ele para fora,
+
+90
+00:05:22.000 --> 00:05:23.000
+porque senão ia ficar muito confuso
+
+91
+00:05:23.140 --> 00:05:27.000
+de ter vários arrobas types espalhados pela aplicação.
+
+92
+00:05:27.140 --> 00:05:29.000
+Então, eu coloquei ele aqui em cima,
+
+93
+00:05:29.140 --> 00:05:32.000
+tem lá o do Jest que a gente fez lá no início do curso,
+
+94
+00:05:32.140 --> 00:05:37.000
+e o do supertest, que eu posso ter outras coisas também.
+
+95
+00:05:37.140 --> 00:05:40.000
+Então, a gente declara ali o módulo do supertest
+
+96
+00:05:40.140 --> 00:05:46.000
+e reescreve a interface test pegando aqui do superagent.
+
+97
+00:05:47.000 --> 00:05:51.000
+E aí, eu coloco ali o meu método que recebe o NextApplication
+
+98
+00:05:51.140 --> 00:05:54.000
+e o ForcedAdmin, que por padrão é igual a true,
+
+99
+00:05:54.140 --> 00:05:55.000
+tem que colocar isso aqui,
+
+100
+00:05:55.140 --> 00:05:58.000
+porque senão na hora de chamar o método,
+
+101
+00:05:58.140 --> 00:06:00.000
+ele vai exigir que eu passe o segundo parâmetro.
+
+102
+00:06:00.140 --> 00:06:01.000
+Pronto.
+
+103
+00:06:01.140 --> 00:06:06.000
+E o importante é que a gente rode aqui o mpx.sc no emit
+
+104
+00:06:06.140 --> 00:06:08.000
+e não tenha nada.
+
+105
+00:06:08.140 --> 00:06:13.000
+Então, agora eu consigo chegar aqui no meu end-to-end,
+
+106
+00:06:14.000 --> 00:06:17.000
+posso chamar até auto-indicate várias vezes.
+
+107
+00:06:18.000 --> 00:06:21.000
+Tem ali bonitinho o meu auto-complete.
+
+108
+00:06:21.140 --> 00:06:24.000
+Então, isso aqui dá uma outra dinâmica para os nossos tests.
+
+109
+00:06:24.140 --> 00:06:28.000
+Então, eu vou só rodar aqui o end-to-end aqui no de categoria
+
+110
+00:06:28.140 --> 00:06:31.000
+e vou deixar para vocês poderem brincar com os outros.
+
+111
+00:06:31.140 --> 00:06:34.000
+Ele vai passar todos os tests aqui.
+
+112
+00:06:35.000 --> 00:06:38.000
+Pronto. Já passou todos os testes, tudo bonitinho.
+
+113
+00:06:38.140 --> 00:06:41.000
+Vamos rodar somente os testes de integração e os unitários,
+
+114
+00:06:41.140 --> 00:06:46.000
+só para poder confirmar que está tudo ok
+
+115
+00:06:46.140 --> 00:06:49.000
+e alguma coisa falhou que eu tenho que ver ainda.
+
+116
+00:06:54.000 --> 00:06:57.000
+Está vendo que alguns testes falharam?
+
+117
+00:06:57.140 --> 00:07:00.000
+Então, eu vou voltar aqui no meu end-to-end
+
+118
+00:07:01.000 --> 00:07:04.000
+Está vendo que alguns testes falharam?
+
+119
+00:07:06.000 --> 00:07:08.000
+Porque eles estão dando
+
+120
+00:07:08.140 --> 00:07:12.000
+que a gente tem que ter a dependência ali do JWT Service.
+
+121
+00:07:13.000 --> 00:07:17.000
+Foi exatamente no teste de integração.
+
+122
+00:07:17.140 --> 00:07:21.000
+Então, aqui nós vamos ter mais uma dependência.
+
+123
+00:07:21.140 --> 00:07:24.000
+Está vendo lá atrás como eu falei que se a gente não colocasse as coisas nos módulos
+
+124
+00:07:24.140 --> 00:07:27.000
+ia ficar muito difícil montar o que a gente precisava?
+
+125
+00:07:27.000 --> 00:07:30.000
+Então, pronto. Aqui fica com o Alphimod.
+
+126
+00:07:41.000 --> 00:07:45.000
+E ainda assim ele está chiando comigo por conta...
+
+127
+00:07:51.000 --> 00:07:55.000
+Ah, tá. Tem outros lugares também que a gente vai acabar precisando.
+
+128
+00:07:56.000 --> 00:07:58.000
+Então, aqui...
+
+129
+00:08:03.000 --> 00:08:06.000
+Vou colocar Alphimod. Vamos ver outros lugares.
+
+130
+00:08:07.000 --> 00:08:09.000
+Aqui eu já coloquei.
+
+131
+00:08:09.140 --> 00:08:12.000
+Aqui no Videos Handler também.
+
+132
+00:08:14.000 --> 00:08:16.000
+Alphimod.
+
+133
+00:08:17.000 --> 00:08:21.000
+Como a gente importa a categoria no gênero,
+
+134
+00:08:21.140 --> 00:08:24.000
+então vai acabar tendo Alphimod aqui também.
+
+135
+00:08:27.000 --> 00:08:31.000
+De um modo geral, vamos pensar que nesses testes de integração
+
+136
+00:08:31.140 --> 00:08:34.000
+a gente não precisaria...
+
+137
+00:08:36.000 --> 00:08:39.000
+De importar o Alphimod, eu posso colocar um módulo fake.
+
+138
+00:08:39.140 --> 00:08:41.000
+Seria uma outra alternativa também interessante.
+
+139
+00:08:41.140 --> 00:08:44.000
+Apesar que eu já tenho o Alphimod aqui.
+
+140
+00:08:44.000 --> 00:08:48.000
+É interessante. Apesar que o JWT aí não vai representar...
+
+141
+00:08:53.000 --> 00:08:56.000
+Um grande processamento, mas tem essa estratégia também.
+
+142
+00:08:56.140 --> 00:09:00.000
+Quando você não precisa ali, não tem influência nenhuma...
+
+143
+00:09:02.000 --> 00:09:04.000
+Vamos rodar de novo aqui, porque eu quero que ele reduza
+
+144
+00:09:04.140 --> 00:09:08.000
+pelo menos o número de erros envolvidos.
+
+145
+00:09:08.140 --> 00:09:11.000
+Acho que agora vai fechar, hein?
+
+146
+00:09:12.000 --> 00:09:15.000
+Passou rápido aí com 6 segundos.
+
+147
+00:09:15.140 --> 00:09:18.000
+Maravilha, pessoal. O intuito é que a gente feche
+
+148
+00:09:18.140 --> 00:09:26.000
+esse caminho com os testes devidamente passando.
+
+149
+00:09:27.000 --> 00:09:33.000
+E aí vai fazer com que a gente tenha aqui uma transformação.
+
+150
+00:09:36.000 --> 00:09:38.000
+Eu quero rodar aqui os testes.
+
+151
+00:09:38.000 --> 00:09:41.000
+Vou pegar o de gênero, por exemplo, ver se eu quebrei.
+
+152
+00:09:41.140 --> 00:09:50.000
+Mesmo que eu não coloquei a parte de autenticação aqui em gênero.
+
+153
+00:09:50.140 --> 00:09:54.000
+Por exemplo, eu quero ver se ele vai passar.
+
+154
+00:09:54.140 --> 00:09:56.000
+Porque o intuito é esse.
+
+155
+00:09:56.140 --> 00:09:59.000
+Daqui a pouco a gente vai montar aí o nosso CI.
+
+156
+00:09:59.140 --> 00:10:01.000
+Eu acredito que vai passar tudo.
+
+157
+00:10:01.140 --> 00:10:06.000
+Só a gente não está testando a questão de autenticação.
+
+158
+00:10:06.000 --> 00:10:08.000
+Ficou de bola.
+
+159
+00:10:10.000 --> 00:10:13.000
+Mas um teste muito importante que a gente tem que fazer
+
+160
+00:10:13.140 --> 00:10:16.000
+em todos os lugares...
+
+161
+00:10:16.140 --> 00:10:20.000
+Eu vou até copiar o que eu já implementei aqui.
+
+162
+00:10:20.140 --> 00:10:26.000
+No começo de cada chamada, porque ela está protegida,
+
+163
+00:10:28.000 --> 00:10:32.000
+a gente tem que testar o não estar autenticado.
+
+164
+00:10:33.000 --> 00:10:35.000
+A gente tem que testar aqui o não estar autenticado.
+
+165
+00:10:35.000 --> 00:10:38.000
+Então, eu vou iniciar o meu helper.
+
+166
+00:10:38.140 --> 00:10:44.000
+Quero ver se vai retornar um 401 se eu não passar nenhum token.
+
+167
+00:10:44.140 --> 00:10:50.000
+E se vai retornar um 403, aqui eu posso colocar authenticate.
+
+168
+00:10:52.000 --> 00:10:57.000
+E aqui eu vou colocar falso, porque eu não vou ter o admin.
+
+169
+00:11:01.000 --> 00:11:04.000
+Deixa ele terminar e depois eu rodo o teste novamente.
+
+170
+00:11:04.000 --> 00:11:06.000
+Então, isso aqui tem que ser replicado.
+
+171
+00:11:06.140 --> 00:11:09.000
+Eu preciso garantir de fato que a minha autenticação
+
+172
+00:11:09.140 --> 00:11:11.000
+e autorização estão funcionando.
+
+173
+00:11:11.140 --> 00:11:15.000
+Então, isso vai em cada arquivo.
+
+174
+00:11:22.000 --> 00:11:24.000
+Vamos aguardar.
+
+175
+00:11:26.000 --> 00:11:28.000
+Então, veja como fica fácil o uso.
+
+176
+00:11:28.140 --> 00:11:31.000
+Passa ali o authenticate e já era.
+
+177
+00:11:32.000 --> 00:11:33.000
+Pronto.
+
+178
+00:11:33.140 --> 00:11:35.000
+Então, vou ter aqui em cima o teste.
+
+179
+00:11:35.140 --> 00:11:38.000
+Se ele retorna 401 quando não está autenticado
+
+180
+00:11:38.140 --> 00:11:42.000
+e 403 quando não está autenticado como admin.
+
+181
+00:11:42.140 --> 00:11:45.000
+Porque aqui a gente vai acabar gerando um token
+
+182
+00:11:45.140 --> 00:11:49.000
+que não vai ter lá aquela role admin catalog.
+
+183
+00:11:49.140 --> 00:11:52.000
+Fui de bola, pessoal. Então, fechamos aqui a autenticação.
+
+184
+00:11:52.140 --> 00:11:55.000
+Vamos avançando aqui para a gente poder finalizar
+
+185
+00:11:55.140 --> 00:11:57.000
+as outras tendências do curso.
+
+186
+00:11:57.140 --> 00:11:59.000
+É isso aí e até a próxima.
+

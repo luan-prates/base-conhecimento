@@ -1,0 +1,186 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.000
+Olá, sejam muito bem-vindos a mais uma aula aqui do nosso curso, e nessa aula nós iremos criar os testes end-to-end
+
+2
+00:00:06.000 --> 00:00:10.000
+para o consumidor de eventos de Cast Member, uma vez que nós já temos ali
+
+3
+00:00:10.000 --> 00:00:16.000
+a nossa fixture criada com os métodos que nós precisamos para gerar massa de teste, tá?
+
+4
+00:00:16.000 --> 00:00:21.000
+Então nós vamos navegar aqui até a pasta Consumers, dentro de Cast Member nós iremos trabalhar na pasta,
+
+5
+00:00:21.000 --> 00:00:25.000
+ou melhor dizendo, na classe Cast Member, Consumer, Teste.
+
+6
+00:00:25.000 --> 00:00:32.000
+Novamente nós iremos utilizar como base o consumidor de eventos de categoria, tá?
+
+7
+00:00:32.000 --> 00:00:38.000
+Nós teremos ali o mesmo comportamento, é por isso que os testes podem ser bem semelhantes aos testes de categoria.
+
+8
+00:00:38.000 --> 00:00:42.000
+Então nós vamos copiar, inclusive, toda essa implementação aqui, tá?
+
+9
+00:00:42.000 --> 00:00:49.000
+Com esses três métodos, vamos só revisá-los aqui, pra gente garantir se é isso mesmo que nós precisamos.
+
+10
+00:00:49.000 --> 00:00:56.000
+Nós temos aqui um primeiro método, que é o CategoryEvent, quando a operação de criação salva a categoria.
+
+11
+00:00:56.000 --> 00:01:03.000
+Aqui nós podemos até ajustar, nós podemos colocar quando há operação de criação ou de leitura, tá?
+
+12
+00:01:03.000 --> 00:01:09.000
+Porque nós estamos aqui recebendo dois tipos de operação, nós recebemos como parâmetro um InlineData,
+
+13
+00:01:09.000 --> 00:01:16.000
+onde o primeiro exemplo é um C, e o segundo exemplo é um R. C de Create e R de Read, tá?
+
+14
+00:01:16.000 --> 00:01:21.000
+Então pra essas duas operações, o comportamento deve ser exatamente o mesmo.
+
+15
+00:01:21.000 --> 00:01:29.000
+Lembrando que a operação de leitura acontece sempre que o Debisium, ele se conecta ao nosso banco de dados pela primeira vez,
+
+16
+00:01:29.000 --> 00:01:35.000
+começa a ler os arquivos de log, então ele tira primeiro um snapshot do banco de dados, tá?
+
+17
+00:01:35.000 --> 00:01:42.000
+Ele tira um snapshot de todas as informações lá no banco de dados e emite esses eventos com a operação de leitura, beleza?
+
+18
+00:01:43.000 --> 00:01:50.000
+Isso também pode acontecer quando, por algum motivo qualquer, o Debisium se desconecta do banco de dados,
+
+19
+00:01:50.000 --> 00:01:57.000
+fica algum tempo desconectado, e o arquivo de log que ele estava lendo anteriormente é excluído por algum motivo, tá?
+
+20
+00:01:57.000 --> 00:02:02.000
+Então ele não sabe de onde ele deve começar a ler porque o arquivo foi excluído.
+
+21
+00:02:02.000 --> 00:02:09.000
+Então ele tira um snapshot do banco de dados e começa a ler o arquivo de log a partir daquele momento, beleza?
+
+22
+00:02:09.000 --> 00:02:16.000
+Então vamos lá, eu já copiei aqui, deixa eu colar, opa, eu copiei na verdade só o nome do método aqui, né,
+
+23
+00:02:16.000 --> 00:02:20.000
+porque eu havia ajustado, então deixa eu copiar de novo toda a implementação.
+
+24
+00:02:20.000 --> 00:02:26.000
+Ah sim, mas eu havia falado somente desse primeiro método, né, quando a operação é de leitura ou de criação.
+
+25
+00:02:26.000 --> 00:02:34.000
+Mas nós temos também a operação de atualização, tá, que é bem semelhante, mas aqui nós estamos adicionando uns passos adicionais
+
+26
+00:02:35.000 --> 00:02:42.000
+que é o seguinte, nós primeiro criamos alguns registros, alguns documentos lá no Elasticsearch,
+
+27
+00:02:42.000 --> 00:02:52.000
+então nós pegamos as informações de um desses documentos, alteramos e enviamos o evento para verificar se o documento foi alterado com sucesso, tá?
+
+28
+00:02:52.000 --> 00:02:59.000
+Nós podemos ver aqui a indexação dos documentos, nós pegamos o exemplo a partir da lista gerada, tá, e assim por diante.
+
+29
+00:02:59.000 --> 00:03:03.000
+Então é só para nós termos um cenário mais próximo da realidade.
+
+30
+00:03:03.000 --> 00:03:06.000
+Nós temos também a operação de delete, que é a operação mais simples de todas,
+
+31
+00:03:06.000 --> 00:03:13.000
+claro que nós precisamos indexar ali alguns documentos no Elasticsearch, para que a gente tenha lá o documento que nós vamos excluir,
+
+32
+00:03:13.000 --> 00:03:21.000
+nós pegamos um desses documentos como exemplo, então construímos uma mensagem com o tipo, com a operação de delete,
+
+33
+00:03:21.000 --> 00:03:29.000
+e a partir desse exemplo que nós criamos e verificamos que de fato este documento foi excluído, tá?
+
+34
+00:03:29.000 --> 00:03:32.000
+É exatamente isso que nós precisamos para Cast Member.
+
+35
+00:03:32.000 --> 00:03:40.000
+Então nós vamos copiar toda a implementação, nós vamos até Cast Member Consumer, beleza, nós faremos aquela substituição,
+
+36
+00:03:40.000 --> 00:03:49.000
+nós estamos bem acostumados, Category per Cast Member, vamos verificar se nós temos esse Categories aqui no plural, não temos,
+
+37
+00:03:49.000 --> 00:04:00.000
+então é isso mesmo, parece que eu não apertei aqui o Replace All, então deixa eu fazer novamente, Category per Cast Member,
+
+38
+00:04:00.000 --> 00:04:07.000
+Replace All, vamos verificar aqui agora, Category com sem minúsculo, nós não temos essa ocorrência.
+
+39
+00:04:07.000 --> 00:04:12.000
+Beleza, vamos verificar quais são os erros que nós temos, nós precisamos de um Cast Member Model aqui,
+
+40
+00:04:12.000 --> 00:04:20.000
+então já importei o Use e nós precisamos agora de colocar o nosso Type, ao invés desse Description, esse IsActive,
+
+41
+00:04:20.000 --> 00:04:27.000
+então vamos ajustar aqui, beleza, nós não temos esse método GetValidCastMemberName,
+
+42
+00:04:27.000 --> 00:04:32.000
+mas nós temos aqui um GetValidName, só porque nós adotamos aí um padrão diferente,
+
+43
+00:04:32.000 --> 00:04:39.000
+mas nós podemos inclusive ajustar, vamos colocar GetValidCastMemberName, para manter o mesmo padrão,
+
+44
+00:04:39.000 --> 00:04:48.000
+aqui é a mesma coisa, nós precisamos de verificar o Type, beleza, e para o Delete nós já temos aqui o que nós precisamos,
+
+45
+00:04:48.000 --> 00:04:57.000
+não precisamos alterar nada, tá, e bom, é isso, esses são cenários que nós precisamos de testar para o nosso consumidor.
+
+46
+00:04:57.000 --> 00:05:03.000
+Na próxima aula nós iremos começar a criar os nossos Message Renders, eu espero que você esteja gostando, vejo você lá.
+

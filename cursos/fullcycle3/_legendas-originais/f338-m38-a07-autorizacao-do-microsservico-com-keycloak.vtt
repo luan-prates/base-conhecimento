@@ -1,0 +1,274 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.520
+Então o que a gente vai fazer agora? A gente já conseguiu garantir que somente o usuário
+
+2
+00:00:03.520 --> 00:00:08.520
+autenticado tenha acesso ao nosso microserviço, agora a gente vai fazer também todo o papel
+
+3
+00:00:08.520 --> 00:00:12.920
+de autorização, verificar se ele realmente pode fazer essa operação dentro deste microserviço.
+
+4
+00:00:12.920 --> 00:00:16.320
+Então vamos lá, a gente já sabe o que o usuário tem, agora o nosso papel é simplesmente
+
+5
+00:00:16.320 --> 00:00:20.440
+garantir isso. Então vou vir aqui na nossa rota, vou por enquanto
+
+6
+00:00:20.440 --> 00:00:27.080
+fizer na rota mesmo, take routes, API, nós temos a nossa rota aqui de teste. Como que
+
+7
+00:00:27.080 --> 00:00:31.000
+eu recupero então o token? Basicamente, você pode utilizar aqui a passagem
+
+8
+00:00:31.000 --> 00:00:39.080
+original, nela você pega o token, se eu pegar aqui o user, eu consigo pegar o user, só
+
+9
+00:00:39.080 --> 00:00:41.720
+que o user não vai ter nenhuma informação porque a gente não tem usuário no banco
+
+10
+00:00:41.720 --> 00:00:45.040
+de dados, se eu tivesse usuário no banco de dados, ele já tornaria o usuário para
+
+11
+00:00:45.040 --> 00:00:51.320
+gente todo bonitinho. No caso aqui eu vou pegar o token, só que ele me dá todo o payload
+
+12
+00:00:51.320 --> 00:00:55.560
+do token. Só para mostrar aqui, vou dar um dd nessa informação para a gente ver o que
+
+13
+00:00:55.560 --> 00:01:01.800
+nós temos, beleza? Vou botar aqui o nosso postman, vou tentar restar aqui de novo e
+
+14
+00:01:01.800 --> 00:01:06.520
+vamos ver. Aqui o nosso preview e está aqui o token, então veja que ele me deu o token
+
+15
+00:01:06.520 --> 00:01:11.000
+aqui no formato string. Então como ele deu esse cara aqui no formato string, eu posso
+
+16
+00:01:11.000 --> 00:01:24.680
+simplesmente fazer aqui um JSON decode. JSON decode. Vou decodificar esse token, e agora
+
+17
+00:01:25.000 --> 00:01:28.840
+o token foi expirado, mas tem um ponto bem importante também, porque o timeout desse
+
+18
+00:01:28.840 --> 00:01:33.480
+nosso token que gera aquilo está bem curto. Você pode mudar essas configurações aqui,
+
+19
+00:01:33.480 --> 00:01:38.680
+você pode vir aqui no seu próprio keycloak, no seu helm, pode vir aqui em tokens e mudar
+
+20
+00:01:38.680 --> 00:01:45.960
+aqui o lifetime dele. Enfim, vou botar aqui. O que eu vou fazer para facilitar aqui, para
+
+21
+00:01:45.960 --> 00:01:50.760
+evitar mudar as configurações etc? Vou autenticar de novo. Autentico de novo, lembrando
+
+22
+00:01:50.760 --> 00:01:53.960
+também que quando você autentica, você pode vir aqui no seu próprio keycloak, por
+
+23
+00:01:53.960 --> 00:01:57.560
+isso é bem interessante você brincar com isso. Vamos ver aqui as sessões. A gente
+
+24
+00:01:57.560 --> 00:02:01.480
+gerou duas sessões, porque eu autentiquei duas vezes. Você pode usar o logout das sessões,
+
+25
+00:02:01.480 --> 00:02:04.920
+ver as informações, qual o browser foi aberto, de onde foi aberto, informações
+
+26
+00:02:04.920 --> 00:02:11.400
+de IP, enfim, tem tudo aqui. Pode ver as sessões, está aqui o IP, enfim, quem foi o usuário.
+
+27
+00:02:11.400 --> 00:02:16.760
+Aqui nós temos o nosso payload. Ainda não tem o payload, então eu vou autenticar de
+
+28
+00:02:16.760 --> 00:02:22.600
+novo. Também autenticando três vezes, não tem problema. Pega o nosso token válido,
+
+29
+00:02:22.680 --> 00:02:30.280
+está válido por enquanto, acho que no river é essa request, e voilá. Veja, está bonitinho
+
+30
+00:02:30.280 --> 00:02:35.320
+aqui o nosso token, maravilha. Então, o que eu vou fazer? Eu vou armazenar isso aqui,
+
+31
+00:02:35.320 --> 00:02:45.960
+já que é o payload, temos aqui o nosso payload. Veja que no payload nós temos todas as informações
+
+32
+00:02:45.960 --> 00:02:49.800
+que eu preciso. Então, nós temos o nosso Helm Access, então eu vou armazenar esse
+
+33
+00:02:49.800 --> 00:03:00.840
+novo variável. Helm Access, passar por aqui, recebe o nosso payload, Helm Access, lembrando
+
+34
+00:03:00.840 --> 00:03:03.960
+que talvez pode não ver essa informação, então a gente utiliza aqui o nosso NoSQL
+
+35
+00:03:03.960 --> 00:03:12.600
+Operator. Do nosso Helm Access, a gente pode pegar aqui o nosso rows, pegamos aqui o nosso
+
+36
+00:03:12.600 --> 00:03:22.200
+rows, pegamos o nosso Helm Access, lembrando que pode ser nulo, então logo, como se aqui
+
+37
+00:03:22.200 --> 00:03:28.280
+retorne um array, em vez de ser um array de tokens, como se fosse um array, e não tiver
+
+38
+00:03:28.280 --> 00:03:31.160
+nada, se isso aqui for nulo, alguma coisa do tipo, ou for um array vazio, então a gente
+
+39
+00:03:31.160 --> 00:03:36.520
+tem um array vazio aqui, para evitar isso. Vou botar um dd só para a gente ver todos
+
+40
+00:03:36.600 --> 00:03:43.560
+este usuário, venho neste token, perfeito. E agora como que eu valido então? Para verificar
+
+41
+00:03:43.560 --> 00:03:53.160
+se o usuário tem essa permissão aqui, o admin catálogo, eu faço simplesmente um array,
+
+42
+00:03:53.160 --> 00:04:00.440
+vou botar bem bugadão aqui, verifico se o usuário tem essa permissão, ou seja, tem
+
+43
+00:04:00.440 --> 00:04:21.080
+esse papel, marque de essa variável, pass, true, perfeito, retorna um true, falso, retorna
+
+44
+00:04:21.080 --> 00:04:25.880
+um true, maravilha! Então esse é o que a gente precisa, basicamente é isso, a gente
+
+45
+00:04:25.880 --> 00:04:30.680
+extraiu isso aqui do nosso payload, fiz manual, porque esse package infelizmente ainda não
+
+46
+00:04:30.680 --> 00:04:37.720
+oferece isso, então uma vez que a gente fez isso, ver se ainda dá tempo, ainda dá tempo,
+
+47
+00:04:37.720 --> 00:04:44.120
+o que eu vou fazer? Eu posso criar aqui um gate para isso, vou vir aqui dentro de app,
+
+48
+00:04:44.120 --> 00:04:51.080
+providers, temos aqui o nosso office provider, e aqui dentro de boot, eu vou então criar
+
+49
+00:04:51.080 --> 00:05:03.640
+um novo gate. Qual que vai ser o nome desse gate aqui? Vou chamar ele de admin catálogo,
+
+50
+00:05:03.640 --> 00:05:10.440
+pode ser qualquer nome, vou passar uma função de callback, nessa função de callback se
+
+51
+00:05:10.440 --> 00:05:13.960
+eu passar aqui um usuário, ele já estaria para mim o usuário autenticado, como eu não
+
+52
+00:05:13.960 --> 00:05:18.760
+preciso da informação do usuário, então eu não vou passar nada. Vou recortar isso
+
+53
+00:05:18.760 --> 00:05:28.600
+daqui, vou trazer aqui para o nosso gate, onde que deve ser, corta a nossa pass, off,
+
+54
+00:05:28.600 --> 00:05:34.760
+eu pego o nosso access, payload, e aqui no final simplesmente retorne. Retornar true ou
+
+55
+00:05:34.760 --> 00:05:38.600
+falso para indicar se o usuário que eu estou verificando aqui, o usuário autenticado,
+
+56
+00:05:38.600 --> 00:05:44.760
+tem essa permissão ou não, mas tem este true ou não. Apenas isso, defini o nosso
+
+57
+00:05:44.760 --> 00:05:54.280
+gate, e como que eu utilizo ele então? Eu só vou mandar um sucesso. Para mim utilizar
+
+58
+00:05:54.280 --> 00:05:59.000
+esse cara então, aqui nesse array, eu vou passar uma outra verificação, que é o nosso
+
+59
+00:05:59.000 --> 00:06:05.000
+cam, e o nome do gate que eu acabei de criar, que chama admin catálogo, então estou verificando
+
+60
+00:06:05.000 --> 00:06:08.040
+que não só o autenticado, ou seja, precisa estar autenticado, mas também precisa ter
+
+61
+00:06:08.040 --> 00:06:15.640
+a permissão admin catálogo. Então basicamente é isso, bem simples. Volto aqui, retorno
+
+62
+00:06:15.640 --> 00:06:19.960
+um sucesso, porque esse usuário tem a permissão para fazer isso. A convolução de casca que
+
+63
+00:06:19.960 --> 00:06:23.480
+eu deixo, cria um novo usuário, faz o processo de autenticação por ele, mas esse usuário
+
+64
+00:06:23.480 --> 00:06:28.240
+você não coloca essa permissão, você vai ver, vai dar certinho, ou seja, esse usuário
+
+65
+00:06:28.240 --> 00:06:32.120
+mesmo ele estando autenticado, ele não vai conseguir acessar o nosso microserviço.
+
+66
+00:06:32.120 --> 00:06:35.880
+É um ponto bem importante, porque a gente fez o processo de autenticação, evitando
+
+67
+00:06:35.880 --> 00:06:40.840
+a dupla latência, e o processo de autorização. Então é isso aí, e bora para as nossas
+
+68
+00:06:40.840 --> 00:06:41.480
+próximas aulas.
+

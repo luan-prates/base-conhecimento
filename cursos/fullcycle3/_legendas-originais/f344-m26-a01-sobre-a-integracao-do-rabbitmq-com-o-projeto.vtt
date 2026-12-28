@@ -1,0 +1,454 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:02.000
+Salve das belezas, conte nossa,
+
+2
+00:00:02.040 --> 00:00:05.000
+saiba que o nosso CodeFlix está subindo o catálogo.
+
+3
+00:00:05.040 --> 00:00:08.000
+Agora chegou a hora de trabalhar com o Revit MQ
+
+4
+00:00:08.040 --> 00:00:12.000
+aqui na nossa aplicação para fechar aquele arco ali dos eventos,
+
+5
+00:00:12.040 --> 00:00:17.000
+na verdade, do evento quando o upload dos vídeos é feito.
+
+6
+00:00:17.040 --> 00:00:20.000
+Porque as imagens a gente vai fazer o deploy,
+
+7
+00:00:20.040 --> 00:00:23.000
+ou melhor, publicar lá no Google Cloud Storage,
+
+8
+00:00:23.040 --> 00:00:26.000
+inclusive essas imagens são públicas.
+
+9
+00:00:27.000 --> 00:00:30.000
+Então, nessa aula, eu quero conversar sobre
+
+10
+00:00:30.040 --> 00:00:34.000
+esse ecossistema do Revit MQ dentro do Nest,
+
+11
+00:00:34.040 --> 00:00:38.000
+o que nós vamos aplicar aqui durante esse capítulo,
+
+12
+00:00:38.040 --> 00:00:41.000
+para que você já saiba como vai ser a dinâmica das coisas.
+
+13
+00:00:41.040 --> 00:00:44.000
+Então, bora aqui para o VS Code.
+
+14
+00:00:44.040 --> 00:00:48.000
+No capítulo anterior, nós criamos um listener
+
+15
+00:00:48.040 --> 00:00:54.000
+que vai ser responsável por publicar o evento
+
+16
+00:00:56.040 --> 00:01:00.000
+que é o vídeo-áudio-mídia-replaced.
+
+17
+00:01:00.040 --> 00:01:05.000
+Vamos refrescar a memória que esse evento aqui vai ser lançado
+
+18
+00:01:10.000 --> 00:01:15.000
+aqui no replace-trailer ou no replace-vídeo.
+
+19
+00:01:16.000 --> 00:01:22.000
+Então, nós declaramos ali, posso fazer quantos uploads novos eu quiser,
+
+20
+00:01:22.000 --> 00:01:25.000
+sempre vai disparar esse evento,
+
+21
+00:01:25.040 --> 00:01:29.000
+ou seja, nós vamos ter que informar ao Revit MQ
+
+22
+00:01:29.040 --> 00:01:32.000
+que esse evento aconteceu, para que o outro microserviço
+
+23
+00:01:32.040 --> 00:01:36.000
+que codifica esses MP4s se ative lá, faça o processamento,
+
+24
+00:01:36.040 --> 00:01:38.000
+depois ele vai jogar de volta.
+
+25
+00:01:38.040 --> 00:01:42.000
+Então, nesse capítulo aqui, nós vamos tanto publicar no Revit MQ
+
+26
+00:01:42.040 --> 00:01:46.000
+e consumir as mensagens desse outro microserviço.
+
+27
+00:01:46.040 --> 00:01:49.000
+A gente não precisa rodar esse microserviço,
+
+28
+00:01:49.000 --> 00:01:56.000
+independente se ele é construído com uma linguagem de programação
+
+29
+00:01:56.040 --> 00:01:58.000
+ou poderia ser construído com qualquer coisa.
+
+30
+00:01:58.040 --> 00:02:02.000
+O que interessa é que a gente saiba o formato da mensagem que vem de volta,
+
+31
+00:02:02.040 --> 00:02:07.000
+até mesmo para a gente poder simplificar a execução aqui do Nest
+
+32
+00:02:07.040 --> 00:02:10.000
+e não ficar se preocupando com outros microserviços.
+
+33
+00:02:10.040 --> 00:02:16.000
+Então, a gente vai acabar acessando aqui um serviço de publicação
+
+34
+00:02:16.000 --> 00:02:19.000
+para poder fazer esse processo.
+
+35
+00:02:19.040 --> 00:02:21.000
+Nós vamos criar também o consumidor.
+
+36
+00:02:21.040 --> 00:02:25.000
+Vamos ter muitas coisas legais para aprender como manusear
+
+37
+00:02:25.040 --> 00:02:29.000
+essa questão do Revit MQ aqui nesse capítulo.
+
+38
+00:02:29.040 --> 00:02:32.000
+Então, acho que isso aqui ficou claro.
+
+39
+00:02:32.040 --> 00:02:39.000
+Agora, vamos para a questão do suporte ao Revit MQ pelo Nest.
+
+40
+00:02:39.040 --> 00:02:44.000
+Provavelmente, você já deva ter acessado a documentação do Nest
+
+41
+00:02:45.000 --> 00:02:49.000
+e notado que ele já tem ali um suporte para o Revit MQ.
+
+42
+00:02:49.040 --> 00:02:52.000
+Eu faço a instalação dessa lib aqui,
+
+43
+00:02:52.040 --> 00:02:55.000
+a configuração lá no main.ts
+
+44
+00:02:55.040 --> 00:03:00.000
+e depois nós vamos ter um serviço para poder publicar,
+
+45
+00:03:00.040 --> 00:03:02.000
+que é esse aqui que está sendo criado.
+
+46
+00:03:02.040 --> 00:03:05.000
+E através de um decorator message pattern,
+
+47
+00:03:05.040 --> 00:03:07.000
+eu consigo ouvir a mensagem de uma fila.
+
+48
+00:03:07.040 --> 00:03:12.000
+Então, basicamente, esse aqui é o suporte bem simples aí do Nest ES
+
+49
+00:03:13.000 --> 00:03:17.000
+que já atende ao que a gente precisa.
+
+50
+00:03:17.040 --> 00:03:19.000
+Eu não vou usar esse suporte.
+
+51
+00:03:19.040 --> 00:03:22.000
+Eu quero explicar o porquê aqui nessa aula.
+
+52
+00:03:22.040 --> 00:03:25.000
+Porque quando a gente trabalha com o Revit MQ,
+
+53
+00:03:25.040 --> 00:03:30.000
+normalmente a gente tende a trabalhar com as exchanges.
+
+54
+00:03:30.040 --> 00:03:33.000
+Espero que você tenha visto o nosso módulo de Revit MQ
+
+55
+00:03:33.040 --> 00:03:37.000
+para entender a base de como ele funciona.
+
+56
+00:03:37.040 --> 00:03:40.000
+Nós temos as exchanges, as filas
+
+57
+00:03:40.040 --> 00:03:45.000
+e as exchanges e as filas são ligadas através de um routing key.
+
+58
+00:03:45.040 --> 00:03:52.000
+E a gente não tem como descrever essa estrutura dentro do Nest.
+
+59
+00:03:52.040 --> 00:03:57.000
+A estrutura que ele dá aqui é que você ouve uma fila,
+
+60
+00:03:57.040 --> 00:04:01.000
+publica, pode até publicar numa exchange,
+
+61
+00:04:01.040 --> 00:04:03.000
+mas pode publicar na fila também e é isso.
+
+62
+00:04:03.040 --> 00:04:07.000
+Mas é interessante que a gente tem ali na nossa aplicação
+
+63
+00:04:07.000 --> 00:04:11.000
+uma estrutura para já poder criar essas filas de forma automática,
+
+64
+00:04:11.040 --> 00:04:13.000
+fazer esses binds.
+
+65
+00:04:13.040 --> 00:04:15.000
+Normalmente, a gente tem vários frameworks
+
+66
+00:04:15.040 --> 00:04:18.000
+que ajudam nesse processo.
+
+67
+00:04:18.040 --> 00:04:22.000
+Então, a gente vai acabar utilizando uma outra lib
+
+68
+00:04:22.040 --> 00:04:25.000
+que está aqui no GitHub do Go Level Up.
+
+69
+00:04:25.040 --> 00:04:29.000
+Eles têm várias libs para poder ajudar ali
+
+70
+00:04:29.040 --> 00:04:32.000
+a desenvolver aplicações no NestJS.
+
+71
+00:04:32.040 --> 00:04:34.000
+É até interessante que você veja aqui.
+
+72
+00:04:34.000 --> 00:04:40.000
+Tem um common deles que tem mais coisas além do common do Nest.
+
+73
+00:04:40.040 --> 00:04:46.000
+Um discovery para poder trabalhar com os providers,
+
+74
+00:04:46.040 --> 00:04:49.000
+prover decorators personalizados.
+
+75
+00:04:49.040 --> 00:04:52.000
+Essa aqui que é a do Revit MQ,
+
+76
+00:04:52.040 --> 00:04:55.000
+tem um para poder trabalhar com módulos e outras coisas também.
+
+77
+00:04:55.040 --> 00:04:58.000
+Depois dê uma olhadinha que é bem legal.
+
+78
+00:04:58.040 --> 00:05:03.000
+Então, essa lib aqui vai dar um suporte bem mais avançado
+
+79
+00:05:03.040 --> 00:05:06.000
+do Revit MQ dentro do Nest,
+
+80
+00:05:06.040 --> 00:05:08.000
+tem toda a documentação e tudo mais,
+
+81
+00:05:08.040 --> 00:05:13.000
+mas basicamente nós vamos ter um módulo for root
+
+82
+00:05:13.040 --> 00:05:19.000
+declarando qual é a URI de comunicação com o Revit MQ.
+
+83
+00:05:19.040 --> 00:05:23.000
+Tem outras opções também que é possível fazer,
+
+84
+00:05:23.040 --> 00:05:28.000
+mas nós vamos ter esse decorator aqui que é...
+
+85
+00:05:28.040 --> 00:05:31.000
+Deixa eu passar esse aqui.
+
+86
+00:05:32.000 --> 00:05:34.000
+Para poder gerar um consumidor,
+
+87
+00:05:34.040 --> 00:05:39.000
+porque a publicação vai ser a mesma coisa do padrão que o Nest tem,
+
+88
+00:05:39.040 --> 00:05:41.000
+mas é aqui que está a diferença.
+
+89
+00:05:41.040 --> 00:05:45.000
+Quando declaro um decorator em um serviço qualquer,
+
+90
+00:05:45.040 --> 00:05:49.000
+eu passo a exchange, a routing key e a fila.
+
+91
+00:05:49.040 --> 00:05:51.000
+Então, ele faz o assert.
+
+92
+00:05:51.040 --> 00:05:54.000
+Ele vai tentar criar a fila,
+
+93
+00:05:54.040 --> 00:05:56.000
+se ela já existir não vai fazer nada, obviamente,
+
+94
+00:05:56.040 --> 00:05:58.000
+mas ele já faz o byte com a exchange,
+
+95
+00:05:58.000 --> 00:06:01.000
+então, isso aqui já vai facilitar a nossa vida demais.
+
+96
+00:06:01.040 --> 00:06:05.000
+Tem muitas possibilidades com essa lib aqui,
+
+97
+00:06:05.040 --> 00:06:09.000
+questão de tratamento de erros e outras coisas.
+
+98
+00:06:09.040 --> 00:06:12.000
+Então, você já sabe o que vai ser usado.
+
+99
+00:06:12.040 --> 00:06:15.000
+Então, pessoal, o nosso desafio é esse,
+
+100
+00:06:15.040 --> 00:06:20.000
+integrar com essa lib, fazer com que o nosso core use ela
+
+101
+00:06:20.040 --> 00:06:24.000
+e publicar esses eventos lá para o outro microserviço
+
+102
+00:06:24.040 --> 00:06:27.000
+através do Revit MQ e quando esse microserviço
+
+103
+00:06:27.000 --> 00:06:29.000
+tiver codificado lá o vídeo,
+
+104
+00:06:29.040 --> 00:06:35.000
+ele vai publicar isso no bucket,
+
+105
+00:06:35.040 --> 00:06:37.000
+essa codificação toda,
+
+106
+00:06:37.040 --> 00:06:42.000
+e aí nós vamos utilizar aquele caso de uso que já está pronto,
+
+107
+00:06:42.040 --> 00:06:44.000
+já há eras atrás,
+
+108
+00:06:44.040 --> 00:06:47.000
+que é o processamento aqui para poder terminar
+
+109
+00:06:47.040 --> 00:06:52.000
+e, claro, a gente sempre espera que o processamento foi feito,
+
+110
+00:06:52.040 --> 00:06:54.000
+mas ele pode ter vindo com falha.
+
+111
+00:06:54.040 --> 00:06:56.000
+Então, maravilha.
+
+112
+00:06:56.040 --> 00:06:59.000
+Então, vamos seguindo aqui mais uma mini saga, é isso aí,
+
+113
+00:06:59.040 --> 00:07:01.000
+e até a próxima.
+

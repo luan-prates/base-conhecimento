@@ -1,0 +1,1234 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.400
+Opa! Fala pessoal, tudo bom? Seja muito bem-vindo e muito bem-vinda a mais uma aula.
+
+2
+00:00:04.400 --> 00:00:08.500
+E bom, nessa aula aqui a gente vai prosseguir aí com um pouco dos refactoring que a gente vem fazendo.
+
+3
+00:00:08.500 --> 00:00:12.100
+A gente já terminou os testes, né? Também já terminamos os nossos use cases, ficou bem legal.
+
+4
+00:00:12.100 --> 00:00:19.000
+E nessa aula eu vou trazer um carinha, né? Uma lib aí que eu utilizo bastante e é bastante utilizada no mercado de maneira geral
+
+5
+00:00:19.000 --> 00:00:25.400
+e facilita a nossa vida nas interações entre componentes, que é o mediator, né? Esse carinha aqui.
+
+6
+00:00:25.400 --> 00:00:30.200
+O que o mediator faz? Na verdade, primeiro vamos pensar no pattern que ele implementa.
+
+7
+00:00:30.200 --> 00:00:38.200
+O mediator implementa um pattern chamado mediator. Esse pattern chamado mediator, o intuito dele é diminuir o acoplamento
+
+8
+00:00:38.200 --> 00:00:45.000
+entre vários componentes que por algum motivo precisam se conhecer no sentido de um evento em um,
+
+9
+00:00:45.000 --> 00:00:48.400
+precisa se propagar em outro, se propagar em algumas ações em outros componentes.
+
+10
+00:00:48.400 --> 00:00:53.600
+Aí o mediator entra aí de uma maneira bem legal, né? Resolve bastante essas situações, esses problemas.
+
+11
+00:00:53.600 --> 00:00:59.600
+Diminui bastante o acoplamento e nos ajuda a ter uma separação de responsabilidade mais legalzinha.
+
+12
+00:00:59.600 --> 00:01:05.100
+Mas bom, explicando um pouco melhor o pattern mediator, o design pattern mediator do Gang of Four,
+
+13
+00:01:05.100 --> 00:01:11.100
+que está catalogado no livro design pattern do Gang of Four, o mediator funciona da seguinte maneira.
+
+14
+00:01:11.100 --> 00:01:19.100
+Imaginamos que a gente tenha uma tela, uma UI mesmo, uma tela ali. E essa tela tem dois botões, tem três campinhos de texto
+
+15
+00:01:19.100 --> 00:01:25.100
+e tem uns três checklists ali. Digamos que na hora que eu clico em um botão, eu preciso que aconteça algo no meu
+
+16
+00:01:25.100 --> 00:01:30.100
+campinho de texto, também algo nos meus checklists. Na hora que eu digito um textinho no outro campinho de texto,
+
+17
+00:01:30.100 --> 00:01:35.100
+eu preciso que algo aconteça no meu botão, desabilite o botão, aconteça algo nos checklists.
+
+18
+00:01:35.100 --> 00:01:41.100
+Enfim, é um exemplo forçado só para demonstrar esse cenário aí. E nesse cenário a gente tem um monte de componentes
+
+19
+00:01:41.100 --> 00:01:48.100
+que precisa se conhecer, uma emaranhada, uma rede de dependências e de utilização entre eles.
+
+20
+00:01:48.100 --> 00:01:56.100
+E nesse cenário, por exemplo, o meu botão conhece o meu campinho de texto e ele conversa diretamente com o meu
+
+21
+00:01:56.100 --> 00:02:03.100
+campinho de texto para, quando um clique acontece nele, o campinho de texto tome certas providências ali,
+
+22
+00:02:03.100 --> 00:02:10.100
+ocorra certa situação advinda desse clique no botão. Então, digamos que o campinho de texto, por algum motivo,
+
+23
+00:02:10.100 --> 00:02:16.100
+ele precisou alterar a assinatura dos métodos dele. Isso já vai ferrar um pouco com o botão, que agora vai ter que
+
+24
+00:02:16.100 --> 00:02:22.100
+ser alterado, e não só o botão, como todo mundo que precisava se comunicar com o campinho de texto nesse mesmo método.
+
+25
+00:02:22.100 --> 00:02:28.100
+Então, as alterações acabam se propagando para vários componentes e isso é um problema.
+
+26
+00:02:28.100 --> 00:02:33.100
+Então, o Pattern Mediator entra nessa situação para resolver a nossa vida da seguinte maneira.
+
+27
+00:02:33.100 --> 00:02:40.100
+Eu implemento o Mediator, esse Mediator é um carinha central, onde todos os eventos que acontecem, todos os comandos,
+
+28
+00:02:40.100 --> 00:02:45.100
+na verdade, no Pattern Mediator a gente chama de requisição, todas as requisições que a gente precisa executar,
+
+29
+00:02:45.100 --> 00:02:50.100
+ou comandos também, a gente manda para o Mediator e a gente não manda diretamente para os componentes,
+
+30
+00:02:50.100 --> 00:02:55.100
+ou seja, os componentes não se conhecem, eles têm um cara centralizado para fazer a comunicação.
+
+31
+00:02:55.100 --> 00:03:01.100
+Então, eu mando para o Mediator, ó, cliquei no botão, e aí o Mediator se encarrega de, poxa, se ele clicou no botão,
+
+32
+00:03:01.100 --> 00:03:07.100
+eu preciso fazer o campinho, né, disparar lá no campinho, chamar o método do campinho de texto para que ele faça isso,
+
+33
+00:03:07.100 --> 00:03:10.100
+eu preciso chamar lá o método do checkbox para que faça isso.
+
+34
+00:03:10.100 --> 00:03:15.100
+Dessa maneira, digamos que as assinaturas dos métodos do campinho de texto precisam mudar por algum motivo.
+
+35
+00:03:15.100 --> 00:03:21.100
+Ah, ficou bem fácil, né, agora se eu mudei, eu só preciso ir lá no meu Mediator e mudar no Mediator,
+
+36
+00:03:21.100 --> 00:03:24.100
+eu não preciso mudar em todos os componentes que conhecem esse cara.
+
+37
+00:03:24.100 --> 00:03:30.100
+Então, facilita um pouco aí a nossa vida, facilita bastante, na verdade, a nossa vida de manutenção,
+
+38
+00:03:30.100 --> 00:03:34.100
+e o Mediator também acabou desacoplando um pouco esses caras, né, porque em primeiro momento,
+
+39
+00:03:34.100 --> 00:03:38.100
+o botão conhece um monte de outros componentes que ele precisava propagar aquele clique.
+
+40
+00:03:38.100 --> 00:03:42.100
+Já no segundo momento, depois que a gente mandou o Mediator, o botão conhece o Mediator,
+
+41
+00:03:42.100 --> 00:03:46.100
+o Mediator que vai saber para quem ele propaga certo evento.
+
+42
+00:03:46.100 --> 00:03:50.100
+Então, é exatamente isso que a LibMediator faz também.
+
+43
+00:03:50.100 --> 00:03:55.100
+E aí, trazendo um pouco para o nosso cenário aí, né, de Clean Architecture, por exemplo,
+
+44
+00:03:55.100 --> 00:04:01.100
+ali a gente tem diversos Use Cases, né, e pensando que a gente vai expor isso em uma Web API,
+
+45
+00:04:01.100 --> 00:04:08.100
+através de Controllers, a gente vai precisar injetar dependências desses Use Cases no nosso Controller.
+
+46
+00:04:08.100 --> 00:04:15.100
+E aí, digamos que, poxa, um Controller ali tenha 6 Endpoints, né, ele cria, ele lista, ele busca um,
+
+47
+00:04:15.100 --> 00:04:18.100
+ele aprova, ele vai fazer diversas coisas.
+
+48
+00:04:18.100 --> 00:04:22.100
+Então, eu vou precisar dos 6 Use Cases injetados nesse Controller.
+
+49
+00:04:23.100 --> 00:04:26.100
+E aí, a gente já começa um pouquinho de dependência ali com os componentes,
+
+50
+00:04:26.100 --> 00:04:31.100
+e aí a gente pode estar utilizando o Puffer Mediator e a LibMediator,
+
+51
+00:04:31.100 --> 00:04:37.100
+para que eu introduza ali somente o Mediator, né, eu só injeto ele por dependência do Mediator,
+
+52
+00:04:37.100 --> 00:04:44.100
+e na hora que eu dou um Send naquele Input do Use Case, e o Mediator vai saber para onde ele manda.
+
+53
+00:04:44.100 --> 00:04:49.100
+Isso já vai ser total, a gente não precisa fazer nenhum tipo de programação ali no Mediator, né,
+
+54
+00:04:49.100 --> 00:04:51.100
+falar para ele quem que ele chama.
+
+55
+00:04:51.100 --> 00:04:56.100
+Ele já consegue, na verdade, reconhecer e já conhece todos os nossos Use Cases
+
+56
+00:04:56.100 --> 00:04:58.100
+através da injeção de dependência, né.
+
+57
+00:04:58.100 --> 00:05:01.100
+Então, eu só preciso passar o Input e dar um Send,
+
+58
+00:05:01.100 --> 00:05:06.100
+que ele já vai achar quem que é o cara que implementa o Handle daquele Input,
+
+59
+00:05:06.100 --> 00:05:08.100
+e já vai despachar naquele cara.
+
+60
+00:05:08.100 --> 00:05:09.100
+Então, vai ser bem legal.
+
+61
+00:05:09.100 --> 00:05:12.100
+Eu fiz um projeto aqui, pequeno, usando ele,
+
+62
+00:05:12.100 --> 00:05:15.100
+somente para demonstrar mesmo para vocês como que ele funciona.
+
+63
+00:05:15.100 --> 00:05:17.100
+Então, é bem o exemplo que a gente falou, né.
+
+64
+00:05:17.100 --> 00:05:20.100
+Eu fiz apenas aqui um Controller,
+
+65
+00:05:20.100 --> 00:05:26.100
+e, na verdade, esse Controller aqui, eu não precisei injetar os Use Cases, né.
+
+66
+00:05:26.100 --> 00:05:30.100
+Eu tenho aqui também os Use Cases, na verdade, entre aspas Use Cases, né,
+
+67
+00:05:30.100 --> 00:05:33.100
+eu tenho aqui Requests e Requests Handles, né,
+
+68
+00:05:33.100 --> 00:05:35.100
+que é para casar melhor com o Password Mediator.
+
+69
+00:05:35.100 --> 00:05:38.100
+Então, eu tenho aqui o meu Create Product,
+
+70
+00:05:38.100 --> 00:05:42.100
+eu tenho o meu Create Product Requests, que é a requisição do Create Product, né,
+
+71
+00:05:42.100 --> 00:05:44.100
+onde eu passei só um Product Name, né,
+
+72
+00:05:44.100 --> 00:05:48.100
+só para ser algo bem de exemplo aí para a gente.
+
+73
+00:05:48.100 --> 00:05:50.100
+Então, eu passo só um Product Name, né,
+
+74
+00:05:50.100 --> 00:05:51.100
+esse é o meu Create Product,
+
+75
+00:05:51.100 --> 00:05:53.100
+e eu uso as interfaces aí do Mediator, né,
+
+76
+00:05:53.100 --> 00:05:56.100
+é um Request que vai retornar um inteiro.
+
+77
+00:05:56.100 --> 00:05:58.100
+Aqui, na verdade, eu falo que é uma Request esse cara, né,
+
+78
+00:05:58.100 --> 00:06:00.100
+porque ele de fato é uma Request.
+
+79
+00:06:00.100 --> 00:06:04.100
+E aí, é análogo ao nosso BTO de Input dos Use Cases,
+
+80
+00:06:04.100 --> 00:06:07.100
+e aqui no Generics, eu passo o que ele vai retornar,
+
+81
+00:06:07.100 --> 00:06:09.100
+que é um inteiro, nesse caso.
+
+82
+00:06:09.100 --> 00:06:13.100
+No caso aqui, eu também criei uma Request para mudar preços, né,
+
+83
+00:06:13.100 --> 00:06:15.100
+então, eu tenho a Request para mudar preços,
+
+84
+00:06:15.100 --> 00:06:18.100
+que é esse aqui, Change Product Price Request, né,
+
+85
+00:06:18.100 --> 00:06:21.100
+na verdade, é uma requisição para alteração do preço,
+
+86
+00:06:21.100 --> 00:06:24.100
+e aí eu tenho o ID do Product e o novo preço, na verdade.
+
+87
+00:06:24.100 --> 00:06:27.100
+E aí, ele executa, ok?
+
+88
+00:06:27.100 --> 00:06:30.100
+E aí, eu tenho o Handle desse cara, que ele vai pegar os Handles aqui,
+
+89
+00:06:30.100 --> 00:06:35.100
+a única coisa que eu fiz foi dar um console.log e mandar um log aqui, né,
+
+90
+00:06:35.100 --> 00:06:38.100
+vai fazer tal coisa, e etc.
+
+91
+00:06:38.100 --> 00:06:42.100
+Então, eu tenho aqui o nosso Price, né, que implementa o Request,
+
+92
+00:06:42.100 --> 00:06:45.100
+nesse caso, como não tem retorno, eu não coloco nada no Generics,
+
+93
+00:06:45.100 --> 00:06:47.100
+então, esse cara implementa o Request.
+
+94
+00:06:47.100 --> 00:06:51.100
+Enquanto que esse cara aqui, que é o nosso Handle dessa Request,
+
+95
+00:06:51.100 --> 00:06:54.100
+ele implementa o Request Handler,
+
+96
+00:06:54.100 --> 00:06:57.100
+e esse Request Handler, ele...
+
+97
+00:06:57.100 --> 00:06:59.100
+eu passo aqui, né, qualquer Request,
+
+98
+00:06:59.100 --> 00:07:01.100
+se tivesse um retorno, como esse cara não tem retorno, eu não precisei,
+
+99
+00:07:01.100 --> 00:07:05.100
+mas se tivesse um retorno, eu passaria como segundo parâmetro do Generics aqui,
+
+100
+00:07:05.100 --> 00:07:08.100
+nesse caso aqui, eu tenho um retorno, né, no nosso Create Product,
+
+101
+00:07:08.100 --> 00:07:11.100
+que é um inteiro, então eu passo aqui, esse é um Request Handler,
+
+102
+00:07:11.100 --> 00:07:15.100
+que vai receber um Create Product Request e retornar um inteiro.
+
+103
+00:07:15.100 --> 00:07:18.100
+É bem legal, é bem simples também, e facilita bastante a nossa vida,
+
+104
+00:07:18.100 --> 00:07:22.100
+no sentido da gente não ter que ficar injetando vários e vários
+
+105
+00:07:22.100 --> 00:07:24.100
+use cases em nossos Controllers,
+
+106
+00:07:24.100 --> 00:07:27.100
+e também tem umas outras vantagens que a gente vai falar já já.
+
+107
+00:07:27.100 --> 00:07:30.100
+Enfim, eu fiz essas carinhas aqui,
+
+108
+00:07:30.100 --> 00:07:34.100
+pra injetar a dependência, aqui eu tenho algumas opções, né,
+
+109
+00:07:34.100 --> 00:07:36.100
+eu poderia injetar as dependências uma a uma,
+
+110
+00:07:36.100 --> 00:07:39.100
+e depois dar o Web Mediator, e ele conseguiria se encontrar,
+
+111
+00:07:39.100 --> 00:07:43.100
+ou aqui eu passo o tipo de uma...
+
+112
+00:07:43.100 --> 00:07:45.100
+o tipo de um dos Handles,
+
+113
+00:07:45.100 --> 00:07:47.100
+na verdade eu posso passar o tipo de qualquer...
+
+114
+00:07:47.100 --> 00:07:50.100
+eu posso passar a DLL que eu estou executando também,
+
+115
+00:07:50.100 --> 00:07:53.100
+porque nesse caso está tudo na mesma DLL,
+
+116
+00:07:53.100 --> 00:07:56.100
+então eu posso passar um Type, ou posso passar a DLL,
+
+117
+00:07:56.100 --> 00:08:00.100
+onde estão os Handles que eu quero já adicionar ao Mediator, né,
+
+118
+00:08:00.100 --> 00:08:03.100
+na verdade o que ele vai fazer aqui vai ser já adicionar
+
+119
+00:08:03.100 --> 00:08:05.100
+a direção de dependência desses casos pra gente,
+
+120
+00:08:05.100 --> 00:08:09.100
+então eu posso criar assim, uma vez que eu passo o Type de um Handle,
+
+121
+00:08:09.100 --> 00:08:13.100
+isso aqui ele já vai identificar qual que é a DLL desse Handle,
+
+122
+00:08:13.100 --> 00:08:17.100
+e já vai registrar todos os Handles daquela DLL,
+
+123
+00:08:17.100 --> 00:08:20.100
+então eu passei somente um aqui, mas ele já registrou todos,
+
+124
+00:08:20.100 --> 00:08:22.100
+ou seja, os dois que eu tinha.
+
+125
+00:08:22.100 --> 00:08:24.100
+Então é isso, eu dei o Web Mediator,
+
+126
+00:08:24.100 --> 00:08:27.100
+e ali no meu Controller, nada muito complicado,
+
+127
+00:08:27.100 --> 00:08:29.100
+eu só injeto o meu Mediator,
+
+128
+00:08:29.100 --> 00:08:32.100
+e venho aqui, então eu faço o que eu falei, né,
+
+129
+00:08:32.100 --> 00:08:34.100
+eu acabo o que eu só preciso,
+
+130
+00:08:34.100 --> 00:08:38.100
+eu até coloquei já pra receber aqui pelo Input do Controller a Request,
+
+131
+00:08:38.100 --> 00:08:40.100
+né, que a Request é o Create Product Request,
+
+132
+00:08:40.100 --> 00:08:44.100
+e eu dou um Mediator Scan, ele já vai saber o que ele faz.
+
+133
+00:08:44.100 --> 00:08:46.100
+Aqui na alteração de preço,
+
+134
+00:08:46.100 --> 00:08:50.100
+como eu recebi Part pela URL e Part pelo Body,
+
+135
+00:08:50.100 --> 00:08:54.100
+aí eu coloquei o Body pra já me passar um valor, um inteiro,
+
+136
+00:08:54.100 --> 00:08:57.100
+aqui é só pra evento mesmo, não faria isso em caso real.
+
+137
+00:08:57.100 --> 00:09:00.100
+Então, eu já recebo o Price aqui,
+
+138
+00:09:00.100 --> 00:09:04.100
+aí eu monto um Request, um New Change Product Price Request,
+
+139
+00:09:04.100 --> 00:09:07.100
+passo o ID, o novo preço, e dou o Mediator Scan,
+
+140
+00:09:07.100 --> 00:09:09.100
+então ele vai executar.
+
+141
+00:09:09.100 --> 00:09:11.100
+Aqui eu recebo uma resposta, retorno a resposta,
+
+142
+00:09:11.100 --> 00:09:14.100
+esse cara não tem resposta, então eu retorno o Content,
+
+143
+00:09:14.100 --> 00:09:17.100
+e vamos rodar só pra gente ver se o carinha está funcionando.
+
+144
+00:09:23.100 --> 00:09:27.100
+E bom, é bem tranquilo, né, enquanto eu rodo ali,
+
+145
+00:09:27.100 --> 00:09:30.100
+vocês viram aí que eu só injetei, né,
+
+146
+00:09:30.100 --> 00:09:33.100
+eu posso já passar ali o tipo pra ele já reconhecer a DLL
+
+147
+00:09:33.100 --> 00:09:36.100
+e já trazer todos os tipos que a gente precisa,
+
+148
+00:09:36.100 --> 00:09:37.100
+não precisa injetar um por um.
+
+149
+00:09:37.100 --> 00:09:39.100
+Eu poderia também injetar um por um também,
+
+150
+00:09:39.100 --> 00:09:41.100
+talvez pra ter um controle maior do que ele está injetando,
+
+151
+00:09:41.100 --> 00:09:45.100
+digamos que eu tenha Use Cases que eu quero injetar um ou outro.
+
+152
+00:09:45.100 --> 00:09:50.100
+Então, esse carinha aqui, deixa eu colocar ele aqui.
+
+153
+00:09:50.100 --> 00:09:53.100
+Então, ok, a gente pode aqui,
+
+154
+00:09:53.100 --> 00:09:55.100
+eu vou cadastrar um produto,
+
+155
+00:09:55.100 --> 00:10:02.100
+vou chamar esse produto aqui de Product, mesmo, Product01.
+
+156
+00:10:02.100 --> 00:10:04.100
+Então vou lá, cadastrei.
+
+157
+00:10:04.100 --> 00:10:06.100
+Se eu venho aqui nesse carinha,
+
+158
+00:10:06.100 --> 00:10:08.100
+aqui, Creating Product Input,
+
+159
+00:10:08.100 --> 00:10:11.100
+ou seja, ele já fez todo o fluxo ali.
+
+160
+00:10:11.100 --> 00:10:13.100
+Eu vou pegar mais um aqui, só pra,
+
+161
+00:10:13.100 --> 00:10:15.100
+na verdade eu vou dar um de alteração de preço,
+
+162
+00:10:15.100 --> 00:10:17.100
+pra gente ver.
+
+163
+00:10:17.100 --> 00:10:19.100
+Vou colocar aqui um ID 123,
+
+164
+00:10:19.100 --> 00:10:22.100
+e vou colocar o texto 155.
+
+165
+00:10:22.100 --> 00:10:24.100
+E dou um Change aqui.
+
+166
+00:10:25.100 --> 00:10:28.100
+Se eu venho aqui, ele já executou também.
+
+167
+00:10:28.100 --> 00:10:30.100
+Então ele criou aquele primeiro que eu chamei,
+
+168
+00:10:30.100 --> 00:10:31.100
+criou o produto.
+
+169
+00:10:31.100 --> 00:10:33.100
+Nessa segunda vez que eu chamei aqui,
+
+170
+00:10:33.100 --> 00:10:35.100
+ele deu um Change in Price,
+
+171
+00:10:35.100 --> 00:10:38.100
+do produto a edital para 155,
+
+172
+00:10:38.100 --> 00:10:39.100
+ou seja, ele já executou.
+
+173
+00:10:39.100 --> 00:10:41.100
+E o que a gente fez aqui foi apenas,
+
+174
+00:10:41.100 --> 00:10:44.100
+no Controller, eu chamo aqui um Send,
+
+175
+00:10:44.100 --> 00:10:47.100
+e ele já sabe rotear esse carinha lá pro nosso,
+
+176
+00:10:47.100 --> 00:10:50.100
+esse daqui por exemplo, que é o Create Product,
+
+177
+00:10:50.100 --> 00:10:52.100
+ele já sabe rotear lá pro Create Product Handle,
+
+178
+00:10:52.100 --> 00:10:55.100
+que executou ali, gerou um ID randômico aqui,
+
+179
+00:10:55.100 --> 00:10:56.100
+só de exemplo mesmo,
+
+180
+00:10:56.100 --> 00:10:58.100
+e executou, na verdade,
+
+181
+00:10:58.100 --> 00:11:01.100
+pintou a mensagem na tela.
+
+182
+00:11:01.100 --> 00:11:03.100
+E tem um outro carinha também que o Mediator faz.
+
+183
+00:11:03.100 --> 00:11:05.100
+Esse Mediator Send,
+
+184
+00:11:05.100 --> 00:11:08.100
+ele, você envia um comando pra um Handle só.
+
+185
+00:11:08.100 --> 00:11:10.100
+Você só vai enviar o comando pra um Handle.
+
+186
+00:11:10.100 --> 00:11:12.100
+Aí digamos que aconteceu algo aqui,
+
+187
+00:11:12.100 --> 00:11:15.100
+que eu quero notificar vários outros componentes.
+
+188
+00:11:15.100 --> 00:11:18.100
+Aí o Mediator também trabalha com Notification,
+
+189
+00:11:18.100 --> 00:11:20.100
+ele tem também a interface Innotification,
+
+190
+00:11:20.100 --> 00:11:22.100
+que foi um outro exemplo que eu fiz aqui também,
+
+191
+00:11:22.100 --> 00:11:23.100
+deixa eu só pegar.
+
+192
+00:11:29.100 --> 00:11:31.100
+Vamos aqui, a gente tem as Notifications também,
+
+193
+00:11:31.100 --> 00:11:32.100
+que é a mesma coisa,
+
+194
+00:11:32.100 --> 00:11:34.100
+eu defini uma Notification,
+
+195
+00:11:34.100 --> 00:11:36.100
+a Notification do produto criado.
+
+196
+00:11:36.100 --> 00:11:39.100
+Então, ela tem o nome do produto, na verdade,
+
+197
+00:11:39.100 --> 00:11:41.100
+e o ID do produto.
+
+198
+00:11:41.100 --> 00:11:44.100
+E ela implementa a interface Innotification.
+
+199
+00:11:44.100 --> 00:11:45.100
+E eu tenho os Handles dela,
+
+200
+00:11:45.100 --> 00:11:47.100
+eu tenho dois Handles aqui, na verdade.
+
+201
+00:11:47.100 --> 00:11:50.100
+O nosso Intelligence Product Created Notification Handle,
+
+202
+00:11:50.100 --> 00:11:53.100
+que vai, entre aspas,
+
+203
+00:11:53.100 --> 00:11:56.100
+adicionar o nosso novo produto ao sistema de inteligência
+
+204
+00:11:56.100 --> 00:11:59.100
+ou a parte de inteligência do sistema,
+
+205
+00:11:59.100 --> 00:12:01.100
+enfim, vai proceder de alguma maneira
+
+206
+00:12:01.100 --> 00:12:04.100
+com a parte de inteligência referente a esse novo produto criado.
+
+207
+00:12:04.100 --> 00:12:09.100
+E eu também tenho o nosso Promotions Product Created Notification,
+
+208
+00:12:09.100 --> 00:12:14.100
+que esse cara, digamos, ele vai proceder ali,
+
+209
+00:12:14.100 --> 00:12:18.100
+adicionar o nosso produto ao contexto de promoções,
+
+210
+00:12:18.100 --> 00:12:20.100
+ele vai adicionar um slot de promoção em algum lugar
+
+211
+00:12:20.100 --> 00:12:22.100
+sobre o nosso produto novo,
+
+212
+00:12:22.100 --> 00:12:24.100
+adicionar como lançamento, enfim.
+
+213
+00:12:24.100 --> 00:12:26.100
+Na verdade, hipotético, né?
+
+214
+00:12:26.100 --> 00:12:28.100
+Aqui ele vai só pintar uma mensagem
+
+215
+00:12:28.100 --> 00:12:30.100
+que adicionou o produto ao sistema de promoções
+
+216
+00:12:30.100 --> 00:12:32.100
+e adicionou o produto ao sistema de inteligência.
+
+217
+00:12:32.100 --> 00:12:34.100
+Esse aqui é o Innotification.
+
+218
+00:12:34.100 --> 00:12:36.100
+Esse cara, eu posso ter vários Handles
+
+219
+00:12:36.100 --> 00:12:38.100
+para a mesma Notificação,
+
+220
+00:12:38.100 --> 00:12:40.100
+porque uma Notificação é como se fosse um Broadcast.
+
+221
+00:12:40.100 --> 00:12:43.100
+Então, essa é a Notificação.
+
+222
+00:12:43.100 --> 00:12:44.100
+O que eu vou fazer?
+
+223
+00:12:44.100 --> 00:12:46.100
+Eu vou dar um exemplo aqui, lá no Create Product,
+
+224
+00:12:46.100 --> 00:12:48.100
+eu vou executar esse carinha para a gente
+
+225
+00:12:48.100 --> 00:12:50.100
+ver certinho ele rolando.
+
+226
+00:12:50.100 --> 00:12:54.100
+Aqui no Create Product, Handle, né?
+
+227
+00:12:54.100 --> 00:13:02.100
+Eu vou aqui e vou adicionar,
+
+228
+00:13:02.100 --> 00:13:06.100
+por injeção de dependência, o nosso Mediator.
+
+229
+00:13:07.100 --> 00:13:12.100
+Aqui vai ser Private, Red Only,
+
+230
+00:13:12.100 --> 00:13:15.100
+e Mediator, Mediator.
+
+231
+00:13:15.100 --> 00:13:18.100
+Na verdade, Mediator.
+
+232
+00:13:18.100 --> 00:13:21.100
+Aí eu vou adicionar esse carinha aqui no Constructor.
+
+233
+00:13:23.100 --> 00:13:26.100
+Belezinha, está injetando aqui o Mediator, então.
+
+234
+00:13:26.100 --> 00:13:28.100
+E aqui, logo após eu criar,
+
+235
+00:13:28.100 --> 00:13:31.100
+eu vou lançar a Notificação,
+
+236
+00:13:31.100 --> 00:13:34.100
+que vai ser o nosso Mediator,
+
+237
+00:13:34.100 --> 00:13:37.100
+Mediator.Publish,
+
+238
+00:13:37.100 --> 00:13:39.100
+a Notificação a gente publica.
+
+239
+00:13:39.100 --> 00:13:41.100
+Então, eu dou um Publish aqui,
+
+240
+00:13:41.100 --> 00:13:43.100
+e faço um New,
+
+241
+00:13:43.100 --> 00:13:45.100
+Product Created Notification,
+
+242
+00:13:45.100 --> 00:13:47.100
+e aqui na Notificação,
+
+243
+00:13:47.100 --> 00:13:49.100
+eu passo os parâmetros que ele espera receber,
+
+244
+00:13:49.100 --> 00:13:50.100
+que é o Product Name.
+
+245
+00:13:50.100 --> 00:13:52.100
+Então, eu pego aqui da Request, que veio,
+
+246
+00:13:52.100 --> 00:13:54.100
+Request.Product Name,
+
+247
+00:13:54.100 --> 00:13:56.100
+e também coloco o ID,
+
+248
+00:13:56.100 --> 00:13:58.100
+que eu direi randomicamente aqui.
+
+249
+00:13:58.100 --> 00:14:00.100
+É só um exemplo de uma Notificação mesmo,
+
+250
+00:14:01.100 --> 00:14:03.100
+para a gente ver o exemplo rodando.
+
+251
+00:14:03.100 --> 00:14:05.100
+Tem que ser Await, para eu esperar ele executar.
+
+252
+00:14:05.100 --> 00:14:07.100
+Na verdade, ele é Asyncro,
+
+253
+00:14:07.100 --> 00:14:09.100
+e eu quero esperar ele executar,
+
+254
+00:14:09.100 --> 00:14:11.100
+publicar a Notificação,
+
+255
+00:14:11.100 --> 00:14:13.100
+para depois retornar.
+
+256
+00:14:13.100 --> 00:14:15.100
+Então, vamos rodar.
+
+257
+00:14:15.100 --> 00:14:18.100
+E lembrando que a gente colocou dois Subscribers,
+
+258
+00:14:18.100 --> 00:14:21.100
+dois handles de Notificação,
+
+259
+00:14:21.100 --> 00:14:23.100
+nesse carinha.
+
+260
+00:14:23.100 --> 00:14:25.100
+Vamos ver aqui, tudo certinho.
+
+261
+00:14:25.100 --> 00:14:27.100
+Beleza, começou a rodar.
+
+262
+00:14:28.100 --> 00:14:30.100
+E agora eu vou criar um produto.
+
+263
+00:14:30.100 --> 00:14:32.100
+Eu venho aqui no Post,
+
+264
+00:14:32.100 --> 00:14:33.100
+Try,
+
+265
+00:14:33.100 --> 00:14:35.100
+e vou criar o
+
+266
+00:14:35.100 --> 00:14:37.100
+PRB02,
+
+267
+00:14:37.100 --> 00:14:39.100
+e mandei.
+
+268
+00:14:39.100 --> 00:14:41.100
+Então, aqui eu vejo que ele criou o produto,
+
+269
+00:14:41.100 --> 00:14:44.100
+e já publicou a Notificação,
+
+270
+00:14:44.100 --> 00:14:46.100
+e tanto o nosso Sistema de Inteligência,
+
+271
+00:14:46.100 --> 00:14:48.100
+quanto o nosso Sistema de Promotions,
+
+272
+00:14:48.100 --> 00:14:50.100
+já identificaram ali,
+
+273
+00:14:50.100 --> 00:14:52.100
+e executaram o que eles tiveram que executar,
+
+274
+00:14:52.100 --> 00:14:54.100
+referente a essa Notificação.
+
+275
+00:14:54.100 --> 00:14:56.100
+Então, é bem legal o Mediator,
+
+276
+00:14:56.100 --> 00:14:58.100
+porque ele nos ajuda a desacoplar um pouquinho,
+
+277
+00:14:58.100 --> 00:15:00.100
+também nos traz, na verdade,
+
+278
+00:15:00.100 --> 00:15:02.100
+algumas Features legais.
+
+279
+00:15:02.100 --> 00:15:04.100
+Espero que vocês gostem, também,
+
+280
+00:15:04.100 --> 00:15:06.100
+da experiência de trabalhar com ele.
+
+281
+00:15:06.100 --> 00:15:08.100
+Eu vejo isso sendo amplamente adotado no mercado.
+
+282
+00:15:08.100 --> 00:15:10.100
+Claro, eu poderia não adotar também,
+
+283
+00:15:10.100 --> 00:15:12.100
+eu poderia, talvez, realmente,
+
+284
+00:15:12.100 --> 00:15:14.100
+fazer, injetar o meu Use Case,
+
+285
+00:15:14.100 --> 00:15:16.100
+e chamar o meu Use Case,
+
+286
+00:15:16.100 --> 00:15:18.100
+dar o handle do
+
+287
+00:15:18.100 --> 00:15:20.100
+BitRate Input do Use Case,
+
+288
+00:15:20.100 --> 00:15:22.100
+lá no Controller,
+
+289
+00:15:22.100 --> 00:15:24.100
+para chamar o Use Case por lá.
+
+290
+00:15:24.100 --> 00:15:26.100
+Também, tudo tranquilo.
+
+291
+00:15:26.100 --> 00:15:28.100
+Mas o Mediator vem para facilitar um pouco a nossa vida,
+
+292
+00:15:28.100 --> 00:15:30.100
+para desacoplar um pouquinho as coisas.
+
+293
+00:15:30.100 --> 00:15:32.100
+Claro, ainda vai ter um pequeno acoplamento,
+
+294
+00:15:32.100 --> 00:15:34.100
+porque eu tenho ali o Input,
+
+295
+00:15:34.100 --> 00:15:36.100
+o Detailed Input
+
+296
+00:15:36.100 --> 00:15:38.100
+do Use Case.
+
+297
+00:15:38.100 --> 00:15:40.100
+Então, meio que eu já sei qual é o Use Case que eu vou chamar,
+
+298
+00:15:40.100 --> 00:15:42.100
+é meio que já acoplado de certa forma.
+
+299
+00:15:42.100 --> 00:15:44.100
+A gente distancia e organiza
+
+300
+00:15:44.100 --> 00:15:46.100
+um pouco mais as coisas,
+
+301
+00:15:46.100 --> 00:15:48.100
+deixa um pouco mais fácil a manutenção também.
+
+302
+00:15:48.100 --> 00:15:50.100
+Beleza? Então, na próxima aula,
+
+303
+00:15:50.100 --> 00:15:52.100
+a gente vai voltar ali para o nosso código,
+
+304
+00:15:52.100 --> 00:15:54.100
+e vai entrar no Reflector
+
+305
+00:15:54.100 --> 00:15:56.100
+para colocar o Mediator, que vai ser coisa simples,
+
+306
+00:15:56.100 --> 00:15:58.100
+a gente vai mudar apenas algumas coisinhas ali.
+
+307
+00:15:58.100 --> 00:16:00.100
+Beleza? Espero que vocês tenham gostado e até a próxima aula.
+
+308
+00:16:00.100 --> 00:16:02.100
+Abração, hein?
+

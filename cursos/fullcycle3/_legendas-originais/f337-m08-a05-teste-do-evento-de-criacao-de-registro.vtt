@@ -1,0 +1,266 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.680
+Olá, seja muito bem-vindo a mais uma aula aqui do nosso curso e na aula de hoje nós
+
+2
+00:00:03.680 --> 00:00:08.280
+iremos criar o nosso primeiro cenário de teste para o consumidor.
+
+3
+00:00:08.280 --> 00:00:12.080
+Nós iremos testar o que acontece na nossa aplicação quando nós recebermos um
+
+4
+00:00:12.080 --> 00:00:16.280
+evento de criação de um registro, ou seja, quando o Kafka nos entregar uma
+
+5
+00:00:16.280 --> 00:00:20.960
+mensagem dizendo que foi criado um novo registro lá na tabela de categorias no
+
+6
+00:00:20.960 --> 00:00:25.440
+banco de dados do Admin do Catalogo de Vídeos, beleza? Então vamos lá, vamos criar aqui uma
+
+7
+00:00:25.440 --> 00:00:29.560
+nova classe na pasta categoria, nós vamos criar uma classe chamada
+
+8
+00:00:29.560 --> 00:00:35.040
+CategoryConsumerTest e essa classe aqui ela fará parte de uma
+
+9
+00:00:35.040 --> 00:00:38.760
+CollectionFeature, então nós vamos definir aqui Collection e o nome da
+
+10
+00:00:38.760 --> 00:00:42.960
+Collection será o nome da própria Feature, né? CategoryConsumerTestFeature
+
+11
+00:00:42.960 --> 00:00:47.040
+Dessa forma nós podemos definir aqui uma propriedade privada do tipo
+
+12
+00:00:47.040 --> 00:00:50.760
+CategoryConsumerTestFeature, que nós chamaremos de Feature, e nós iremos
+
+13
+00:00:50.760 --> 00:00:55.080
+receber essa instância através do construtor, tá? Então eu vou gerar aqui um
+
+14
+00:00:55.080 --> 00:01:00.000
+construtor e beleza, além disso nós não podemos esquecer que essa classe ela
+
+15
+00:01:00.000 --> 00:01:06.240
+precisa ser Disposable, porque no método dispose nós precisamos excluir todos os
+
+16
+00:01:06.240 --> 00:01:10.880
+documentos lá do Elasticsearch, então vamos lá, vamos implementar este método e
+
+17
+00:01:10.880 --> 00:01:16.720
+agora nós podemos simplesmente vir aqui, chamar Feature.DeleteAll
+
+18
+00:01:16.720 --> 00:01:22.200
+Dessa forma, qualquer documento criado lá no índice de categorias no Elasticsearch
+
+19
+00:01:22.520 --> 00:01:27.760
+será excluído. Beleza, agora chegou a hora de nós definirmos o nosso método e o
+
+20
+00:01:27.760 --> 00:01:33.320
+nome desse método será o seguinte, será primeiro um método público que retorna
+
+21
+00:01:33.320 --> 00:01:37.680
+uma Task e será CategoryEventsWhenOperationIsCreatedSavesCategory
+
+22
+00:01:37.680 --> 00:01:42.600
+ou seja, nós vamos testar o CategoryEvents e quando a operação for de
+
+23
+00:01:42.600 --> 00:01:48.720
+criação ele deve salvar uma categoria. Ótimo, vamos definir aqui o Fact e o
+
+24
+00:01:48.720 --> 00:01:55.960
+Trait, referenciando o nome do próprio método, o Trait será E2E, de End-to-End
+
+25
+00:01:55.960 --> 00:02:01.080
+Consumers e será para a categoria, tá, aqui eu não vou diferenciar se é para
+
+26
+00:02:01.080 --> 00:02:05.400
+salvar ou excluir ou atualizar, porque nós vamos criar todos esses cenários
+
+27
+00:02:05.400 --> 00:02:10.480
+dentro dessa mesma classe, tá, nós vamos ter um único cenário para cada um
+
+28
+00:02:10.480 --> 00:02:15.320
+desses tipos de eventos, beleza, então vamos manter dessa forma aqui e a
+
+29
+00:02:15.320 --> 00:02:19.680
+primeira coisa que nós precisamos fazer, claro, é criar uma mensagem com a
+
+30
+00:02:19.680 --> 00:02:24.520
+operação de criação e publicar essa mensagem lá no Kafka, então vamos lá,
+
+31
+00:02:24.520 --> 00:02:29.720
+var message é igual a fixture e buildValidMessage, que é o método que nós
+
+32
+00:02:29.720 --> 00:02:33.880
+criamos na aula anterior e aqui nós vamos passar o C, que é a operação de
+
+33
+00:02:33.880 --> 00:02:37.680
+criação, tá, pode ser uma mensagem qualquer, nós não precisamos criar uma
+
+34
+00:02:37.680 --> 00:02:43.280
+mensagem baseado no model pré-criado, né, nós vamos chamar essa
+
+35
+00:02:43.280 --> 00:02:48.560
+sobrecarga aqui deste método, onde nós passamos simplesmente a operação, e agora
+
+36
+00:02:48.560 --> 00:02:53.960
+nós vamos de fato publicar a mensagem, então nós vamos aqui chamar fixture.publishMessageAsync
+
+37
+00:02:53.960 --> 00:03:00.400
+passando message, beleza, e nós vamos esperar aqui um tempo, eu vou
+
+38
+00:03:00.400 --> 00:03:04.600
+definir como 2 segundos, tá, porém se você perceber que esse tempo não é ideal, que o
+
+39
+00:03:04.600 --> 00:03:08.600
+seu consumidor ele não termina de processar essa mensagem em 2 segundos,
+
+40
+00:03:08.600 --> 00:03:11.880
+você pode aumentar esse tempo, tá, nos testes que eu fiz aqui 2 segundos foi
+
+41
+00:03:11.880 --> 00:03:17.480
+suficiente, então vou dar um taskDelay aqui 2000, e agora nós vamos fazer as
+
+42
+00:03:17.480 --> 00:03:21.680
+validações dessa mensagem, né, e aqui para nos ajudar, para nós não tomarmos
+
+43
+00:03:21.680 --> 00:03:26.280
+muito tempo, vamos dar uma olhada aqui no saveCategoryTest, que nós criamos
+
+44
+00:03:26.280 --> 00:03:31.080
+para os testes do nosso GraphQL, e nós temos um método saveCategory,
+
+45
+00:03:31.080 --> 00:03:35.400
+quando o input é válido, ele deve persistir a categoria, nós podemos
+
+46
+00:03:35.400 --> 00:03:41.360
+verificar aqui que os Asserts, eles são exatamente aquilo que nós precisamos, tá,
+
+47
+00:03:41.360 --> 00:03:45.280
+nós vamos utilizar Asserts bem parecidos com esses aqui, então eu vou
+
+48
+00:03:45.280 --> 00:03:51.000
+copiar da linha 29 até a linha 38, que a partir do momento em que ele busca o
+
+49
+00:03:51.000 --> 00:03:55.000
+documento salvo lá no Elasticsearch e faz as validações de cada uma das
+
+50
+00:03:55.000 --> 00:03:58.640
+propriedades, eu vou copiar, vou adicionar aqui,
+
+51
+00:03:58.640 --> 00:04:03.440
+este Elastic Client, nós podemos obter a partir da fixture, Elastic Client,
+
+52
+00:04:03.440 --> 00:04:08.880
+nós precisamos aqui de importar o CategoryModel, e aqui no lugar de Input,
+
+53
+00:04:08.880 --> 00:04:13.200
+nós faremos o seguinte, eu vou criar uma variável Input, e esse Input, ele será o
+
+54
+00:04:13.200 --> 00:04:20.320
+MessagePayloadAfter, lembrando que quando é um evento de
+
+55
+00:04:20.320 --> 00:04:25.400
+criação, somente o After que vem populado, tá, o Before, ele vem como Null,
+
+56
+00:04:25.400 --> 00:04:30.640
+então nós vamos considerar o nosso Input como sendo a propriedade After,
+
+57
+00:04:30.640 --> 00:04:37.120
+beleza, bom, aqui embaixo nós temos uma chamada ao DateTime, aqui eu vou colocar
+
+58
+00:04:37.120 --> 00:04:43.400
+só Date, tá, para que a gente não faça a validação do horário, tá, para que a
+
+59
+00:04:43.400 --> 00:04:48.360
+gente faça simplesmente a validação da data em si, porque sempre tem ali uma
+
+60
+00:04:48.360 --> 00:04:53.160
+questão de UTC, de conversão, então a gente não precisa entrar muito em
+
+61
+00:04:53.160 --> 00:04:57.160
+detalhes sobre isso, a gente só basta verificar se a data de fato está
+
+62
+00:04:57.160 --> 00:05:02.040
+correta e não o horário, e beleza, aqui para dar uma melhoradinha, eu vou só
+
+63
+00:05:02.040 --> 00:05:07.440
+renomear esse Input para Category, tá, vou colocar Category aqui, já foi
+
+64
+00:05:07.440 --> 00:05:12.400
+renomeado, e beleza, esse daqui é o nosso teste para o evento de criação de um
+
+65
+00:05:12.400 --> 00:05:16.240
+registro, para quando nós recebermos este evento no nosso consumidor.
+
+66
+00:05:16.240 --> 00:05:21.560
+Eu espero que você esteja gostando, e nós nos vemos na nossa próxima aula.
+

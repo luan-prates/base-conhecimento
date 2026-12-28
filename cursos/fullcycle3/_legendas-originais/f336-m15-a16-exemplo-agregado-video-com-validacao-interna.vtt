@@ -1,0 +1,670 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.840
+Opa! Fala pessoal, tudo bom? Seja muito bem-vindo, muito bem-vindo a mais uma aula.
+
+2
+00:00:03.840 --> 00:00:08.000
+Nesta aula a gente vai dar para o segmento, por enquanto, dos campos que a gente já tem implementado,
+
+3
+00:00:08.000 --> 00:00:13.080
+se a gente ver aqui o nosso Video Validator, a gente está validando a Description,
+
+4
+00:00:13.080 --> 00:00:17.160
+a gente também está validando o Title e, por enquanto, a gente tem regras apenas sobre esses campos.
+
+5
+00:00:17.160 --> 00:00:20.880
+A gente tem outras regras, tipo, o One é obrigatório, mas o One é um inteiro,
+
+6
+00:00:20.880 --> 00:00:25.720
+então não tem como passar no Null. Também o Opened, o Published é obrigatório,
+
+7
+00:00:25.720 --> 00:00:28.880
+mas também são booleanos, então não tem como passar no Null aqui.
+
+8
+00:00:28.880 --> 00:00:35.120
+Então, até aqui, tudo certinho, o nosso Validator está ok, porém, agora a gente vai fazer
+
+9
+00:00:35.120 --> 00:00:39.440
+de uma maneira um pouco diferente ali, a validação do vídeo.
+
+10
+00:00:39.440 --> 00:00:41.560
+A gente tem duas maneiras de seguir.
+
+11
+00:00:41.560 --> 00:00:45.400
+A gente pode continuar seguindo com o Always-Valid Domain,
+
+12
+00:00:45.400 --> 00:00:52.000
+aonde qualquer alteração que a gente faça, a gente já lança o Exception e, enfim, nem dê chance.
+
+13
+00:00:52.000 --> 00:00:56.680
+Ou, muitas vezes usado junto aqui com o Deferred Exception e com Notifications,
+
+14
+00:00:56.800 --> 00:01:02.160
+a gente não lança essa Exception direto pela rede de agregação
+
+15
+00:01:02.160 --> 00:01:09.160
+e deixa algum cliente externo, a classe, verificar o Notification e fazer o que ele quiser fazer
+
+16
+00:01:09.160 --> 00:01:11.360
+e lidar com ele da maneira que ele achar melhor,
+
+17
+00:01:11.360 --> 00:01:14.920
+seja lançando o Exception, seja fazendo alguma tratativa ali.
+
+18
+00:01:14.920 --> 00:01:20.840
+Então, a gente tem essa linha também, inclusive o Valverde não traz essa linha no livro,
+
+19
+00:01:20.840 --> 00:01:25.200
+só que essa linha sai um pouquinho do Always-Valid Domain,
+
+20
+00:01:25.200 --> 00:01:30.560
+porque isso me deu a brecha de ter a entidade em um estado inválido,
+
+21
+00:01:30.560 --> 00:01:33.640
+ter o agregado em um estado inválido por um certo período de tempo,
+
+22
+00:01:33.640 --> 00:01:38.760
+mas isso não é um problema, deixe que isso seja consciente e você faça as tratativas corretas.
+
+23
+00:01:38.760 --> 00:01:42.200
+Então, a gente vai fazer duas maneiras aqui nos próximos passos.
+
+24
+00:01:42.200 --> 00:01:50.800
+Primeiro, eu vou mostrar para você como você faria para ter a nossa entidade em raiz de agregação vídeo
+
+25
+00:01:50.800 --> 00:02:00.040
+ela se auto-validando, gerando Exception assim que algo saia do correto ali
+
+26
+00:02:00.040 --> 00:02:07.640
+e também depois a gente vai fazer algo parecido, só que fazendo ela não se auto-validar,
+
+27
+00:02:07.640 --> 00:02:12.800
+fazendo ela jogar para um terceiro, lidar com as Notifications, lidar com Validation,
+
+28
+00:02:12.800 --> 00:02:14.120
+que é como a gente vai subir.
+
+29
+00:02:14.120 --> 00:02:17.840
+Mas primeiro eu vou fazer ali com ela se validando só para mostrar para vocês
+
+30
+00:02:17.840 --> 00:02:20.200
+que são duas opções que dá para a gente fazer.
+
+31
+00:02:20.240 --> 00:02:22.960
+Escrevendo o Default Validation.
+
+32
+00:02:23.840 --> 00:02:28.000
+Então vamos lá, a gente já está com tudo aqui, então o meu vídeo aqui,
+
+33
+00:02:28.000 --> 00:02:31.120
+eu vou fazer um teste que ele tem que me dar uma Exception,
+
+34
+00:02:31.120 --> 00:02:37.600
+porque a gente já fez as validações, então se o Title estiver em branco
+
+35
+00:02:37.600 --> 00:02:43.880
+e se a Description for muito grande, ele tem que me lançar uma Exception com esses erros.
+
+36
+00:02:43.880 --> 00:02:46.400
+Então vamos lá, eu vou vir aqui.
+
+37
+00:02:50.200 --> 00:02:51.640
+Vou criar um novo teste.
+
+38
+00:03:01.080 --> 00:03:05.320
+E aqui então, eu vou lá, Instantiate.
+
+39
+00:03:07.160 --> 00:03:09.640
+Na verdade, é, Instantiate,
+
+40
+00:03:11.280 --> 00:03:12.280
+Throw,
+
+41
+00:03:13.720 --> 00:03:19.120
+Throw Exception when Title is not, Throw Exception.
+
+42
+00:03:19.120 --> 00:03:22.160
+Na verdade, eu não vou pôr when Title, porque a gente já validou cada item
+
+43
+00:03:22.160 --> 00:03:24.800
+especificamente lá na Validation, eu vou colocar aqui,
+
+44
+00:03:24.800 --> 00:03:28.680
+Throw Exception when not valid.
+
+45
+00:03:28.680 --> 00:03:30.080
+Apenas isso, ok?
+
+46
+00:03:31.160 --> 00:03:34.680
+Quando não estiver válido, lança a Exception, é isso que vai acontecer.
+
+47
+00:03:34.680 --> 00:03:38.320
+Então aqui, o Expected Title, eu vou colocar um título inválido.
+
+48
+00:03:41.680 --> 00:03:44.880
+Na verdade, o título inválido vai ser um título em branco,
+
+49
+00:03:44.880 --> 00:03:50.800
+e a Description inválida vai ser uma Description com Get Too Long Description, ok?
+
+50
+00:03:51.480 --> 00:03:56.000
+Então, ok, e aí eu vou dar aqui o Domain Entity vídeo,
+
+51
+00:03:57.120 --> 00:04:03.720
+criando ele, e aqui, na verdade, esse cara, eu espero que ele me gere uma Exception, ok?
+
+52
+00:04:03.720 --> 00:04:07.200
+Então vou vir aqui, agora, o que eu farei?
+
+53
+00:04:07.200 --> 00:04:12.880
+Eu vou criar a nossa Action, é, var Action igual.
+
+54
+00:04:13.880 --> 00:04:17.200
+E aí a Action vai ser isso aqui, eu vou estar instanciando esse cara.
+
+55
+00:04:19.200 --> 00:04:25.200
+Então aqui, Action.Should,
+
+56
+00:04:26.880 --> 00:04:31.400
+Throw, Domain Entity, Domain Exception, na verdade, acho que é Domain Validation, né?
+
+57
+00:04:32.880 --> 00:04:36.400
+Validation Exception, vamos revisar aqui lá no Domain.
+
+58
+00:04:36.400 --> 00:04:40.400
+Aqui a gente tem as Exceptions, e a gente tem Entity Validation Exception.
+
+59
+00:04:40.920 --> 00:04:46.920
+Então eu venho aqui, Throw, Entity Validation Exception.
+
+60
+00:04:48.920 --> 00:04:51.920
+Tem que melhorar o Entity Validation Exception, ok?
+
+61
+00:04:52.920 --> 00:04:56.920
+Pronto, e aí a mensagem a gente pode colocar,
+
+62
+00:04:58.920 --> 00:05:01.920
+é, na verdade, a gente não precisa colocar tudo aqui, né?
+
+63
+00:05:03.920 --> 00:05:06.920
+A mensagem vai ser somente Validation Errors, ok?
+
+64
+00:05:06.920 --> 00:05:08.920
+O restante aqui a gente pode tirar.
+
+65
+00:05:10.920 --> 00:05:12.920
+With Message Validation Errors, né?
+
+66
+00:05:13.920 --> 00:05:16.920
+E aqui acho que a gente consegue verificar a Exception.
+
+67
+00:05:16.920 --> 00:05:21.920
+With Inert Exception, With Message.
+
+68
+00:05:27.920 --> 00:05:30.920
+Deixa eu ver se aqui eu consigo pegar a Exception, Throw.
+
+69
+00:05:31.920 --> 00:05:34.920
+Esse Throw vai me retornar,
+
+70
+00:05:35.920 --> 00:05:37.920
+não sei se vai me retornar aqui.
+
+71
+00:05:40.920 --> 00:05:43.920
+Uma Exception Assertion, né? Ok, então.
+
+72
+00:05:44.920 --> 00:05:48.920
+With Message, a mensagem também me retorna uma Exception Assertion.
+
+73
+00:05:50.920 --> 00:05:51.920
+Ok.
+
+74
+00:05:52.920 --> 00:05:55.920
+Deixa eu só ver se eu consigo pegar essa Exception aqui.
+
+75
+00:05:56.920 --> 00:05:58.920
+And which var?
+
+76
+00:06:10.920 --> 00:06:13.920
+Porque nessa Exception vai nos retornar dois,
+
+77
+00:06:15.920 --> 00:06:18.920
+vai nos retornar duas mensagens e aí eu queria verificar aqui.
+
+78
+00:06:18.920 --> 00:06:21.920
+Deixa eu ver se isso se mete, se ele realmente vai...
+
+79
+00:06:35.920 --> 00:06:37.920
+Acabou me retornando uma.
+
+80
+00:06:38.440 --> 00:06:40.440
+Acabou me retornando uma.
+
+81
+00:06:42.440 --> 00:06:45.440
+Esse X aqui acaba sendo um Enumerable.
+
+82
+00:06:45.440 --> 00:06:48.440
+Entity Validation Exception.
+
+83
+00:06:48.440 --> 00:06:51.440
+Mas eu não entendi porque ele é um Enumerable, né?
+
+84
+00:06:51.440 --> 00:06:53.440
+É somente um retorno que vai retornar.
+
+85
+00:06:53.440 --> 00:06:57.440
+Mas bom, vamos por enquanto fazer a Validation com a mensagem.
+
+86
+00:06:58.440 --> 00:07:03.440
+Tem que nos retornar com a mensagem Validation Errors, ok?
+
+87
+00:07:03.960 --> 00:07:07.960
+Então, na hora que eu rodar, ele vai ter que me retornar com esse cara.
+
+88
+00:07:07.960 --> 00:07:12.960
+Aí na sequência a gente faz uma maneira que a gente pega a Exception e verifica as mensagens.
+
+89
+00:07:12.960 --> 00:07:14.960
+Mas então esse carinha aqui, se eu rodar,
+
+90
+00:07:14.960 --> 00:07:17.960
+provavelmente ele vai... não vai dar problema nenhum,
+
+91
+00:07:17.960 --> 00:07:20.960
+ele vai falar que não esperava uma Exception, que não aconteceu.
+
+92
+00:07:29.960 --> 00:07:31.960
+Ok, aqui, né?
+
+93
+00:07:32.480 --> 00:07:34.480
+Expected, né?
+
+94
+00:07:34.480 --> 00:07:38.480
+Então ele esperava uma Entity Validation Exception, né?
+
+95
+00:07:38.480 --> 00:07:40.480
+To be thrown, but no Exception was thrown.
+
+96
+00:07:40.480 --> 00:07:42.480
+Então uma Exception foi dada.
+
+97
+00:07:42.480 --> 00:07:43.480
+Por quê? Porque eu não estou validando, né?
+
+98
+00:07:43.480 --> 00:07:46.480
+Minha validação está em um caminho externo, né?
+
+99
+00:07:46.480 --> 00:07:48.480
+O new não chega a validar.
+
+100
+00:07:48.480 --> 00:07:52.480
+Então quando eu dou o new aqui, ele não está validando nada.
+
+101
+00:07:52.480 --> 00:07:55.480
+Ele só está preenchendo e mesmo que esteja em estado de inválido, continua assim.
+
+102
+00:07:55.480 --> 00:08:00.480
+Então agora a gente vai fazer uma maneira com que eu jogue o erro de Validation Errors,
+
+103
+00:08:00.480 --> 00:08:07.480
+caso eu dê um new ou dê um update e deixe o meu agregado em um valor inconsistente.
+
+104
+00:08:07.480 --> 00:08:09.480
+Então o próprio agregado já vai saltar esse Exception,
+
+105
+00:08:09.480 --> 00:08:13.480
+eu vou mostrar como fazer isso com Defraud Exception, Defraud Validation,
+
+106
+00:08:13.480 --> 00:08:15.480
+e depois a gente vai fazer como a gente vai fazer mesmo, né?
+
+107
+00:08:15.480 --> 00:08:19.480
+Depois a gente vai refatorar e deixar como a gente vai manter para os próximos capítulos,
+
+108
+00:08:19.480 --> 00:08:23.480
+que é deixar essa validação externa mesmo, mas apenas para mostrar.
+
+109
+00:08:23.480 --> 00:08:26.480
+Então eu vou vir aqui no meu vídeo mesmo, né?
+
+110
+00:08:26.480 --> 00:08:29.480
+Porque, bom, está quebrando, então agora bora fazer passar, né?
+
+111
+00:08:29.480 --> 00:08:36.480
+Então vamos lá na nossa entidade Vídeo, aqui no Domain, Entity, Vídeo, ok?
+
+112
+00:08:36.480 --> 00:08:40.480
+E aí aqui no Vídeo, né, a gente tem aqui o CreateDate, belezinha,
+
+113
+00:08:40.480 --> 00:08:42.480
+e aí a gente vai fazer igual a gente já vinha fazendo, né?
+
+114
+00:08:42.480 --> 00:08:46.480
+Eu vou criar aqui um Private, Validate.
+
+115
+00:08:46.480 --> 00:08:54.480
+Na verdade, esse Validate, ele nem vai ser Private, ele pode ser Public.
+
+116
+00:08:54.480 --> 00:09:00.480
+Na verdade, aqui como a gente vai validar internamente, ele vai acabar sendo Private mesmo, né?
+
+117
+00:09:00.480 --> 00:09:05.480
+Mas depois a gente vai refatorar e ele vai ser Public, porque a gente vai deixar para um cliente externo
+
+118
+00:09:05.480 --> 00:09:07.480
+validar e proceder como ele quiser.
+
+119
+00:09:07.480 --> 00:09:12.480
+Então aqui a gente vai fazer void desse cara, e aí conforme a gente vinha fazendo,
+
+120
+00:09:12.480 --> 00:09:16.480
+ao final aqui a gente vem e manda esse cara fazer isso, ok?
+
+121
+00:09:16.480 --> 00:09:19.480
+Então aqui, o que eu posso fazer?
+
+122
+00:09:19.480 --> 00:09:22.480
+Eu posso criar aqui então uma Notification, né?
+
+123
+00:09:22.480 --> 00:09:38.480
+var NotificationRender, NotificationRender igual new NotificationValidationRender, ok?
+
+124
+00:09:39.480 --> 00:09:41.480
+E aí eu posso criar também, né?
+
+125
+00:09:41.480 --> 00:09:49.480
+var Validator igual a new VideoValidator.
+
+126
+00:09:49.480 --> 00:09:53.480
+E aí esse VideoValidator vai ter o vídeo, né, que é esse próprio que a gente está,
+
+127
+00:09:53.480 --> 00:09:56.480
+está nele, e o NotificationRender, ok?
+
+128
+00:09:56.480 --> 00:10:00.480
+E aí eu chamo Validator.validate, Validate.
+
+129
+00:10:00.480 --> 00:10:03.480
+Ao final, verifico, né, se o meu NotificationRender tem erro,
+
+130
+00:10:03.480 --> 00:10:08.480
+NotificationRender.hasErrors.
+
+131
+00:10:08.480 --> 00:10:17.480
+Então, na verdade aqui, se tem erro, eu venho aqui, throw new,
+
+132
+00:10:17.480 --> 00:10:22.480
+DomainException, na verdade é,
+
+133
+00:10:22.480 --> 00:10:29.480
+ChangeValidationException.
+
+134
+00:10:29.480 --> 00:10:31.480
+E aí eu passo aqui exatamente para a mensagem, né?
+
+135
+00:10:31.480 --> 00:10:38.480
+ValidationErrors, ValidationErrors.
+
+136
+00:10:38.480 --> 00:10:42.480
+Deixa eu ver se era isso mesmo, ValidationErrors, ok.
+
+137
+00:10:42.480 --> 00:10:44.480
+Bom, aqui está reclamando,
+
+138
+00:10:44.480 --> 00:10:48.480
+Type in Notification, ah tá.
+
+139
+00:10:48.480 --> 00:10:54.480
+Eu poderia chamar de NotificationRender com h-, beleza.
+
+140
+00:10:54.480 --> 00:10:57.480
+Vamos ver agora se o nosso teste passa.
+
+141
+00:10:57.480 --> 00:10:59.480
+Venho aqui.
+
+142
+00:11:07.480 --> 00:11:10.480
+E agora ele validou realmente, validou certinho, né?
+
+143
+00:11:10.480 --> 00:11:16.480
+Ele teve a validação, a validação dentro da própria agregação,
+
+144
+00:11:16.480 --> 00:11:19.480
+e usando o deferred validation.
+
+145
+00:11:19.480 --> 00:11:23.480
+Ok, a validação aqui, o VideoValidator é um cara externo,
+
+146
+00:11:23.480 --> 00:11:25.480
+o NotificationRender é um cara externo, porém,
+
+147
+00:11:25.480 --> 00:11:28.480
+às vezes a gente fala, sempre que usa new é um acoplamento.
+
+148
+00:11:28.480 --> 00:11:33.480
+Mas se a gente for ver as ideias aqui, o próprio business aqui é acoplado,
+
+149
+00:11:33.480 --> 00:11:37.480
+o Video e o VideoValidator, eles são muito íntimos,
+
+150
+00:11:38.480 --> 00:11:42.480
+não tem como desacoplar, porque no próprio negócio eles são acoplados,
+
+151
+00:11:42.480 --> 00:11:45.480
+então realmente a gente acaba criando toda uma estrutura ali,
+
+152
+00:11:45.480 --> 00:11:49.480
+com validator e etc, para criar uma estrutura genérica,
+
+153
+00:11:49.480 --> 00:11:53.480
+mas o próprio VideoValidator e o Video, eles são acoplados com certeza.
+
+154
+00:11:53.480 --> 00:11:56.480
+Ok, então não tem importância a gente fazer isso aqui.
+
+155
+00:11:56.480 --> 00:12:00.480
+E aí, essa é uma maneira de eu fazer o self-validation aí no próprio agregado.
+
+156
+00:12:00.480 --> 00:12:03.480
+Então, ele próprio chama aqui e ele já joga exception.
+
+157
+00:12:03.480 --> 00:12:06.480
+Ah, beleza, mas aí eu queria que esse exception me levasse os erros também.
+
+158
+00:12:06.480 --> 00:12:10.480
+Então, eu posso adicionar aqui nessa EntityValidationException os erros
+
+159
+00:12:10.480 --> 00:12:14.480
+para depois verificar, que é o que a gente vai fazer na próxima aula aqui,
+
+160
+00:12:14.480 --> 00:12:18.480
+só para a gente fechar, como ficaria se o validate fosse interno.
+
+161
+00:12:18.480 --> 00:12:23.480
+Ok, e aí na próxima aula a gente adiciona a lista de erros nessa exception
+
+162
+00:12:23.480 --> 00:12:28.480
+e aí eu mostro para vocês ali como que a gente faria para pegar ali por fora.
+
+163
+00:12:28.480 --> 00:12:33.480
+E aí a gente fecha essa parte da validação, esse exemplo da validação interna
+
+164
+00:12:33.480 --> 00:12:35.480
+e aí a gente faz um refactor para deixar a validação externa
+
+165
+00:12:35.480 --> 00:12:38.480
+para a gente também poder ver essa outra maneira. Beleza?
+
+166
+00:12:38.480 --> 00:12:41.480
+Bom, muito obrigado por estar aqui mais uma aula e até a próxima.
+
+167
+00:12:41.480 --> 00:12:42.480
+Abraçamos, valeu hein!
+

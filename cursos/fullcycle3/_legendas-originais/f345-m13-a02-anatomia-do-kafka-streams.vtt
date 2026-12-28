@@ -1,0 +1,450 @@
+WEBVTT
+
+1
+00:00:00.320 --> 00:00:03.700
+Salve, Deus, beleza? Continuamos a nossa saga, que é a nossa API do catálogo.
+
+2
+00:00:04.320 --> 00:00:08.900
+Nós vamos ver agora a anatomia por trás do Kafka Streams.
+
+3
+00:00:09.000 --> 00:00:15.640
+Antes da gente ver ele funcionando, é necessário entender quais são os componentes,
+
+4
+00:00:16.040 --> 00:00:20.620
+como que ele vai entrar ali na nossa arquitetura, é necessário entender o conceito.
+
+5
+00:00:20.740 --> 00:00:22.640
+Então, bora aqui para a minha tela.
+
+6
+00:00:23.420 --> 00:00:28.060
+Nós temos hoje essa arquitetura do projeto, com o admin do catálogo fazendo
+
+7
+00:00:28.060 --> 00:00:31.980
+tudo no MySQL. O Kafka Connect pega
+
+8
+00:00:31.980 --> 00:00:36.000
+todas as mudanças que estão acontecendo no banco de dados
+
+9
+00:00:36.000 --> 00:00:40.300
+e acaba enviando aqui para tópicos no Kafka.
+
+10
+00:00:40.780 --> 00:00:43.760
+E aí o API do catálogo tem os consumidores
+
+11
+00:00:43.760 --> 00:00:48.140
+e acaba persistindo tudo no Elasticsearch.
+
+12
+00:00:48.720 --> 00:00:53.780
+Então dessa forma aqui nós temos uma comunicação assíncrona dos eventos,
+
+13
+00:00:54.040 --> 00:01:00.500
+nós temos menos acoplamento entre essas duas aplicações.
+
+14
+00:01:01.080 --> 00:01:19.180
+Então a ideia de agregar o Kafka Streams é para que a gente continue utilizando nesse contexto o Kafka Connect para poder continuar fazendo essa captura das informações e ajudar a fazer essa transferência de um lado para o outro.
+
+15
+00:01:25.080 --> 00:01:26.300
+justamente para que a gente não tenha lá aquele HTTP de volta,
+
+16
+00:01:28.240 --> 00:01:28.920
+igual eu tinha explicado na aula anterior.
+
+17
+00:01:31.980 --> 00:01:32.900
+Então, como que vai funcionar essa história aqui do Kafka Streams?
+
+18
+00:01:34.760 --> 00:01:36.600
+Kafka Streams vai estar aqui,
+
+19
+00:01:38.660 --> 00:01:44.620
+vai ser uma aplicação Java, e vai estar conectada no Kafka.
+
+20
+00:01:45.260 --> 00:01:49.180
+Então, à medida que o Kafka Connect vai pegando determinadas informações,
+
+21
+00:01:49.460 --> 00:01:53.740
+e a gente vai focar aqui no gênero e no vídeo.
+
+22
+00:01:53.740 --> 00:02:07.440
+Então, temos novas informações, novos inserts e updates de genres e vídeos,
+
+23
+00:02:08.320 --> 00:02:12.420
+nós vamos capturar as informações,
+
+24
+00:02:15.560 --> 00:02:20.000
+fazer um reprocessamento dessas informações
+
+25
+00:02:20.540 --> 00:02:37.040
+para gerar um novo stream com os dados completos de gênero e vídeo.
+
+26
+00:02:37.040 --> 00:02:39.240
+A ideia é justamente essa.
+
+27
+00:02:41.000 --> 00:02:46.500
+Então não muda nada em relação ao API do catálogo não tem que fazer nenhuma nova configuração,
+
+28
+00:02:47.720 --> 00:02:49.740
+o admin do catálogo nem o API do catálogo.
+
+29
+00:02:51.660 --> 00:02:58.140
+O que vai mudar na verdade vai ser uma nova aplicação que vai ser agregada nesse contexto.
+
+30
+00:02:59.020 --> 00:03:02.540
+Aí esse novo stream, obviamente ele vai para um tópico,
+
+31
+00:03:02.620 --> 00:03:06.300
+a gente vai ter um novo tópico para o gênero completo
+
+32
+00:03:06.300 --> 00:03:07.400
+e para o vídeo
+
+33
+00:03:07.400 --> 00:03:09.940
+continuando a ter os tópicos
+
+34
+00:03:09.940 --> 00:03:12.000
+que o Kafka Connect está capturando
+
+35
+00:03:12.000 --> 00:03:13.100
+as informações do MySQL
+
+36
+00:03:13.100 --> 00:03:16.000
+mas o consumidor
+
+37
+00:03:16.660 --> 00:03:17.900
+aqui do
+
+38
+00:03:17.900 --> 00:03:19.740
+API do catálogo vai consumir
+
+39
+00:03:19.740 --> 00:03:22.000
+os novos tópicos completos
+
+40
+00:03:22.560 --> 00:03:27.500
+não vai consumir os que o Kafka Connect,
+
+41
+00:03:27.560 --> 00:03:31.540
+ele só vai consumir lá para a categoria e para Cast Member.
+
+42
+00:03:32.080 --> 00:03:34.580
+Se a gente quiser também pegar a categoria e Cast Member
+
+43
+00:03:34.580 --> 00:03:36.900
+e jogar para o Kafka Streams, não há necessidade nenhuma,
+
+44
+00:03:37.420 --> 00:03:39.680
+mas poderia acontecer também.
+
+45
+00:03:39.680 --> 00:03:42.220
+Então, a ideia é essa.
+
+46
+00:03:42.580 --> 00:03:44.180
+Acho que isso aqui fica bem claro.
+
+47
+00:03:44.600 --> 00:03:50.920
+Agora, falando de Kafka Streams, é uma ferramenta construída pela Confluent,
+
+48
+00:03:51.360 --> 00:03:58.820
+que é uma das empresas que mais ajudam a evangelizar e a manter o Kafka,
+
+49
+00:03:58.960 --> 00:04:01.900
+que é uma ferramenta open source mantida ali pela Apache Foundation.
+
+50
+00:04:02.620 --> 00:04:10.200
+E aí eu queria deixar dois links de referências. Tem aqui a arquitetura do Kafka Streams que nós vamos falar daqui a pouco.
+
+51
+00:04:11.300 --> 00:04:14.680
+Aqui tem uma explicação breve de como que funcionam algumas coisas.
+
+52
+00:04:15.220 --> 00:04:19.100
+Mas você vai encontrar um material muito mais rico no site da própria Confluent.
+
+53
+00:04:19.820 --> 00:04:30.180
+Então, você encontra aqui mais sobre arquitetura, tem vídeos, tem links, tem exemplos que vão ser direcionados ali para o GitHub,
+
+54
+00:04:30.460 --> 00:04:31.900
+você pode baixar para a sua máquina.
+
+55
+00:04:32.640 --> 00:04:38.500
+E com a estrutura que a gente vai usar ali com o Docker, para poder rodar esse Java, não vou instalar Java nem nada,
+
+56
+00:04:39.100 --> 00:04:48.240
+aí você pode brincar à vontade, mas nós temos um material muito rico aqui na parte da Confluent. Eu quero falar justamente
+
+57
+00:04:48.240 --> 00:04:51.000
+sobre essa imagem aqui que ela ilustra
+
+58
+00:04:51.000 --> 00:04:55.680
+a arquitetura do Kafka Streams. Então,
+
+59
+00:04:55.900 --> 00:05:00.180
+a primeira coisa que eu quero definir aqui é o que é um Streams.
+
+60
+00:05:00.620 --> 00:05:03.860
+Você provavelmente já viu o módulo de Kafka do Full Cycle,
+
+61
+00:05:03.860 --> 00:05:29.140
+a gente já está trabalhando aqui, um streams é justamente essa sequência contínua de eventos ou mensagens que são enumeradas e elas não têm nenhum limite. que a gente recebe ali na partição do tópico. Então, tudo no Kafka Streams começa com o Input Streams.
+
+62
+00:05:29.460 --> 00:05:33.360
+Ele vai estar conectado num tópico de entrada,
+
+63
+00:05:33.700 --> 00:05:36.980
+que ele vai começar a capturar essas informações.
+
+64
+00:05:39.520 --> 00:05:43.860
+E essa informação é capturada através do consumidor,
+
+65
+00:05:43.860 --> 00:05:46.780
+porque o Kafka Streams também é um consumidor.
+
+66
+00:05:48.240 --> 00:05:51.520
+Então, ele vai capturar essa informação.
+
+67
+00:05:51.520 --> 00:06:01.780
+E aqui, onde tem essas bolinhas conectadas nesse desenho, parecendo como se fosse um átomo,
+
+68
+00:06:02.100 --> 00:06:04.560
+nós temos isso aqui chamado de topologia.
+
+69
+00:06:06.720 --> 00:06:07.360
+Topologia.
+
+70
+00:06:08.200 --> 00:06:12.400
+Topologia é justamente, como é que eu posso
+
+71
+00:06:12.400 --> 00:06:16.860
+a palavra correta para isso? Seria a estrutura de processamento
+
+72
+00:06:16.860 --> 00:06:20.260
+dessa informação, porque ela está chegando ali no consumidor,
+
+73
+00:06:20.900 --> 00:06:24.220
+então eu posso fazer inúmeras coisas com essa informação.
+
+74
+00:06:24.220 --> 00:06:30.440
+Eu posso fazer uma análise com outro tópico, eu posso fazer joins num banco de dados,
+
+75
+00:06:30.580 --> 00:06:33.900
+eu posso fazer transformações em cima dela e tudo mais.
+
+76
+00:06:34.440 --> 00:06:39.540
+E a partir dessa topologia que você vai pegando o dado, reprocessando,
+
+77
+00:06:40.540 --> 00:07:06.260
+você pode rearmazenar ele no Kafka de volta para que eu consiga fazer esses joins ou até mesmo ter uma tolerância a falhas que quando o consumidor do Kafka Streams você pode inflar o seu Kafka de tópicos ali
+
+78
+00:07:06.260 --> 00:07:10.860
+com os estados dos processamentos que vão sendo feitos
+
+79
+00:07:10.860 --> 00:07:15.680
+mas no final das contas, depois de passar por essa topologia
+
+80
+00:07:15.680 --> 00:07:19.940
+aí eu posso decidir o que eu quiser fazer com isso
+
+81
+00:07:19.940 --> 00:07:24.460
+mas acaba que a gente vai criar um novo dado
+
+82
+00:07:24.460 --> 00:07:34.920
+e publicar de volta no Kafka para que isso possa servir para um outro consumidor de Kafka Streams ou para alguma outra aplicação que é o nosso caso aqui.
+
+83
+00:07:35.180 --> 00:07:41.000
+Então vou ter um produtor gerando o que a gente chama de Output Kafka Streams.
+
+84
+00:07:42.300 --> 00:07:45.820
+Não sei se essa imagem aqui está dando para ver.
+
+85
+00:07:46.820 --> 00:07:48.660
+Aqui está escrito Output.
+
+86
+00:07:49.140 --> 00:07:53.080
+E aí nesse contexto, não é só uma lib comum de Java.
+
+87
+00:07:53.840 --> 00:07:58.960
+Quando ela lê mensagens, ela consegue ter um buffer dessas mensagens,
+
+88
+00:07:59.160 --> 00:08:05.540
+eu consigo trabalhar multitrading para poder processar essas mensagens de forma paralela,
+
+89
+00:08:06.140 --> 00:08:11.220
+tem configurações para que você seja tolerante à falha,
+
+90
+00:08:11.300 --> 00:08:15.300
+o próprio Kafka faz toda a implementação ali dividida em partições,
+
+91
+00:08:15.300 --> 00:08:19.780
+quanto mais partições você tiver, você consegue ter mais paralelismo,
+
+92
+00:08:20.340 --> 00:08:23.380
+mais tolerância a falhas, enfim.
+
+93
+00:08:23.900 --> 00:08:25.280
+Então, a ideia é justamente essa.
+
+94
+00:08:25.620 --> 00:08:29.380
+Então, esse consumidor aqui é justamente o programa Java, tá?
+
+95
+00:08:29.980 --> 00:08:30.780
+Então, é o Java.
+
+96
+00:08:31.840 --> 00:08:34.080
+Ele conecta lá no tópico de entrada
+
+97
+00:08:34.080 --> 00:08:39.540
+e depois produz a saída baseado na topologia.
+
+98
+00:08:40.180 --> 00:08:49.220
+Um programa Java pode ter múltiplos consumidores, como você quiser.
+
+99
+00:08:49.460 --> 00:08:54.220
+Tem como a gente organizar uma estrutura complexa.
+
+100
+00:08:54.480 --> 00:08:56.640
+Então, o que a gente vai acabar fazendo vai ser isso.
+
+101
+00:08:56.700 --> 00:09:05.260
+Nós vamos ter no nosso teste um consumidor que vai conectar lá no tópico de gênero e de vídeo.
+
+102
+00:09:05.360 --> 00:09:07.400
+Obviamente tem os tópicos relacionados,
+
+103
+00:09:08.480 --> 00:09:12.200
+mas ele vai conectar originalmente no tópico de gênero e no de vídeo.
+
+104
+00:09:12.880 --> 00:09:16.700
+E aí ele vai fazer aqui um join, algumas coisas,
+
+105
+00:09:16.760 --> 00:09:18.400
+a gente vai entender isso ao longo do processo
+
+106
+00:09:18.400 --> 00:09:21.940
+e vai gerar um novo evento e publicar no novo tópico,
+
+107
+00:09:21.940 --> 00:09:27.320
+que aí o nosso consumidor vai acabar ouvindo, tá?
+
+108
+00:09:27.720 --> 00:09:28.280
+Maravilha!
+
+109
+00:09:28.520 --> 00:09:34.220
+Então, a gente já entendeu aqui esse conceito inicial, nós vamos na próxima aula entender
+
+110
+00:09:34.220 --> 00:09:41.780
+sobre streams e tables, vai mudar a forma como você vê muitas coisas em tecnologia
+
+111
+00:09:42.720 --> 00:09:44.900
+e aí nós vamos chegar ali na parte da prática.
+
+112
+00:09:45.040 --> 00:09:47.540
+Então, vamos seguir a nossa saga, é isso aí e até a próxima!
+

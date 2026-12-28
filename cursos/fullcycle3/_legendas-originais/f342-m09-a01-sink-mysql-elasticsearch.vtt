@@ -1,0 +1,630 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.260
+Pessoal, a gente agora está no nosso módulo 9, onde a gente vai implementar praticamente tudo o que a gente fez até agora,
+
+2
+00:00:06.340 --> 00:00:10.100
+o domínio, a API, o caso de uso de listagem para a Genre.
+
+3
+00:00:10.340 --> 00:00:14.720
+Então, se você já fez até agora o de Category e fez o desafio também de Cast Member,
+
+4
+00:00:15.080 --> 00:00:17.680
+você vai perceber que aqui o de Genre é muito parecido também,
+
+5
+00:00:18.060 --> 00:00:22.820
+e aquela vantagem da gente estar utilizando toda essa arquitetura de certa forma com algumas abstrações,
+
+6
+00:00:25.160 --> 00:00:29.820
+como a parte da listagem de entidades. Então, aqui você vai perceber que eu tenho o módulo 9 todo separado, mais uma vez,
+
+7
+00:00:29.960 --> 00:00:33.960
+você pode olhar as notas se você quiser, principalmente para pegar os comandos de criação de tabelas,
+
+8
+00:00:34.040 --> 00:00:38.860
+essas coisas, e de exemplos, e a gente vai seguindo aqui cada aula fazendo uma partezinha,
+
+9
+00:00:39.140 --> 00:00:45.320
+se você achar que está muito fácil, pode pular acho que para 9.5 ou 9.6 que é quando começa a ficar interessante
+
+10
+00:00:45.320 --> 00:00:47.560
+porque a gente vai tratar um pouquinho da relação
+
+11
+00:00:47.560 --> 00:00:49.440
+de gêneros com categorias
+
+12
+00:00:49.440 --> 00:00:51.140
+e uma das maneiras que a gente vai
+
+13
+00:00:51.140 --> 00:00:53.200
+de certa forma lidar com isso, porque
+
+14
+00:00:53.200 --> 00:00:55.320
+ao contrário de categorias e cast members
+
+15
+00:00:55.320 --> 00:00:57.040
+que eram entidades isoladas
+
+16
+00:00:57.040 --> 00:00:59.720
+a partir de gênero e depois a partir de vídeo
+
+17
+00:00:59.720 --> 00:01:02.160
+também, a gente tem sim relacionamentos
+
+18
+00:01:02.160 --> 00:01:05.840
+então, chega de falação vamos partir agora para a nossa implementação
+
+19
+00:01:05.840 --> 00:01:08.280
+aqui nessa primeira aula a gente vai simplesmente
+
+20
+00:01:08.280 --> 00:01:10.260
+configurar toda a parte de sync
+
+21
+00:01:10.260 --> 00:01:12.100
+e do Elasticsearch, desculpa
+
+22
+00:01:12.100 --> 00:01:14.520
+de sync do MySQL para o Elasticsearch
+
+23
+00:01:14.520 --> 00:01:16.180
+para a tabela de gêneros
+
+24
+00:01:16.180 --> 00:01:18.100
+e para isso a primeira coisa que a gente vai fazer
+
+25
+00:01:18.100 --> 00:01:20.140
+é criar essa tabela gêneros
+
+26
+00:01:20.140 --> 00:01:22.180
+então deixa eu dar um clear aqui
+
+27
+00:01:22.180 --> 00:01:22.720
+rapidinho
+
+28
+00:01:22.720 --> 00:01:25.300
+então segundo, pronto
+
+29
+00:01:25.300 --> 00:01:27.540
+eu vou fazer o meu comando make mysql
+
+30
+00:01:27.540 --> 00:01:29.780
+que é basicamente conectando lá no nosso mysql
+
+31
+00:01:29.780 --> 00:01:30.560
+que já está rodando
+
+32
+00:01:30.560 --> 00:01:34.100
+então vamos verificar aqui, só deixa eu confirmar se eu já apaguei as tabelas
+
+33
+00:01:34.100 --> 00:01:35.660
+que eu também tinha implementado
+
+34
+00:01:35.660 --> 00:01:38.600
+então tem que apagar para fazer de novo com vocês agora
+
+35
+00:01:38.600 --> 00:01:40.640
+perfeito, então a primeira coisa que a gente vai fazer
+
+36
+00:01:40.640 --> 00:01:45.840
+é criar a nossa tabela e o comando está justamente aqui. Eu vou copiar, tá bom? Ah, claro,
+
+37
+00:01:45.960 --> 00:01:47.940
+e lembrando que isso aqui está baseado lá no nosso
+
+38
+00:01:47.940 --> 00:01:50.320
+domínio de gênero, lá do CodeFlix.
+
+39
+00:01:50.440 --> 00:01:51.980
+É, CatalogAdmin, se eu não me engano
+
+40
+00:01:51.980 --> 00:01:53.960
+é como a gente chamou. Posso até abrir aqui
+
+41
+00:01:53.960 --> 00:01:55.240
+de novo o repositório.
+
+42
+00:01:56.040 --> 00:01:58.080
+Deixa eu pegar aqui. CodeFlix
+
+43
+00:01:58.080 --> 00:02:06.240
+CatalogAdmin. Se você quiser dar dar uma olhadinha lá, você vai vir no nosso Source, Domains, ou melhor, Core, e aí você tem cada um dos
+
+44
+00:02:06.240 --> 00:02:11.780
+domínios, por exemplo, de gênero, tá vendo? Olha só, Domain, Gênero, perfeito. Então você vai ver que ele tem
+
+45
+00:02:11.780 --> 00:02:17.840
+praticamente os mesmos atributos e Category, o que é S-Member, no nosso caso aqui, a gente vai começar
+
+46
+00:02:17.840 --> 00:02:29.660
+só com o Name, além dos outros atributos de uma entidade qualquer, e depois a gente vai fazer a parte de relacionamento com catégoras, ok? Então, vamos começar bem simples, só com uma tabela que cria, tudo isso aqui é padrão, né?
+
+47
+00:02:29.700 --> 00:02:33.620
+O id, o isActive, o createdAt, o updatedAt, tudo padrão de todas as entidades.
+
+48
+00:02:34.220 --> 00:02:39.580
+Então, por enquanto, só o name que vai ser o único atributo relevante aqui para o nosso gênero, tá bom?
+
+49
+00:02:46.580 --> 00:02:47.320
+Então, vou copiar isso aqui, lá no nosso MySQL, colar, e só para confirmar, show tables.
+
+50
+00:02:50.140 --> 00:02:50.660
+Perfeito, agora a gente tem aqui a nossa tabela de gêneros.
+
+51
+00:02:54.260 --> 00:02:54.780
+E a gente pode inserir, né? Vamos aqui, ó, inserir gêneros de drama, por exemplo.
+
+52
+00:02:55.360 --> 00:02:56.420
+Deixa eu copiar.
+
+53
+00:02:59.100 --> 00:02:59.680
+E vou inserir mais um, vou inserir o romance.
+
+54
+00:03:00.980 --> 00:03:02.060
+Peraí, copiar aqui.
+
+55
+00:03:03.260 --> 00:03:09.420
+Não sei se eu consigo, vou digitar, insert into genders, name, values, romance. Maravilha. E vamos ver se
+
+56
+00:03:09.420 --> 00:03:13.560
+realmente tá lá, from genders. Ótimo, a gente já, você vai ver
+
+57
+00:03:13.560 --> 00:03:16.320
+que a gente já tem agora, dois elementos aqui inseridos na
+
+58
+00:03:16.320 --> 00:03:20.340
+nossa tabela, beleza? De gênero. Tá ativo, tudo certinho, tá
+
+59
+00:03:20.340 --> 00:03:30.020
+foi criado agora, atualizado agora também, porque não teve nenhuma atualização e daqui ó drama e romance perfeito o legal é que se o seu cá fica conecte estiver rodando direitinho vamos
+
+60
+00:03:30.020 --> 00:03:35.180
+achar o bidão do que peça aqui olha o meu conecte está rodando tá bom então lembrando tem um cá fica
+
+61
+00:03:35.180 --> 00:03:41.540
+conecte ele tem um make list connectors a gente vê quais são os conectores que a gente registrou
+
+62
+00:03:41.540 --> 00:03:46.380
+se o seu de biso tiver registrado corretamente é pra ele já estar observando
+
+63
+00:03:46.380 --> 00:03:47.620
+mudanças no banco de dados
+
+64
+00:03:47.620 --> 00:03:50.160
+e verificando que uma nova tabela foi criada
+
+65
+00:03:50.160 --> 00:03:52.040
+e automaticamente criar
+
+66
+00:03:52.040 --> 00:03:54.360
+o tópico referente a essa tabela
+
+67
+00:03:54.360 --> 00:03:55.920
+e capturar
+
+68
+00:03:55.920 --> 00:03:58.420
+aquela mudança de dados, o change data capture
+
+69
+00:03:58.420 --> 00:03:59.180
+no fim das contas
+
+70
+00:03:59.180 --> 00:04:02.100
+então se tudo der certo, é pra nosso
+
+71
+00:04:02.100 --> 00:04:06.120
+tópico estar aqui, list topics é pra ter um novo tópico de gêneros
+
+72
+00:04:06.120 --> 00:04:07.760
+tá bom? E
+
+73
+00:04:07.760 --> 00:04:10.100
+é pra ter as nossas mensagens
+
+74
+00:04:10.100 --> 00:04:12.020
+aqui, então eu vou usar esse meu comando do make
+
+75
+00:04:12.020 --> 00:04:13.940
+file, consume topic, vamos dar uma
+
+76
+00:04:13.940 --> 00:04:15.640
+olhadinha, gêneros
+
+77
+00:04:15.640 --> 00:04:18.100
+olha só, vamos pesquisar
+
+78
+00:04:18.100 --> 00:04:19.980
+por drama, por exemplo, olha só, tá aqui o nosso
+
+79
+00:04:19.980 --> 00:04:26.180
+drama, perfeito? Então você vê que tem um tópico com exatamente duas mensagens, drama e eu aposto que a outra é romance
+
+80
+00:04:26.180 --> 00:04:28.080
+tá aqui também. Então olha que legal
+
+81
+00:04:28.080 --> 00:04:30.000
+eu não tive que reiniciar meu Connect nem nada
+
+82
+00:04:30.000 --> 00:04:32.100
+pode acontecer de ter algum problema
+
+83
+00:04:32.100 --> 00:04:34.100
+às vezes, que por algum motivo seu Connect não foi bem
+
+84
+00:04:34.100 --> 00:04:36.040
+registrado, ou você precisou derrubar
+
+85
+00:04:36.040 --> 00:04:37.980
+e subir de novo, e aí pode rodar aquele nosso
+
+86
+00:04:37.980 --> 00:04:45.300
+comando do Docker, o Connect Setup mas nas vezes que eu testei pelo menos eu consegui só assim que eu registrava, ou melhor, assim que eu criava a tabela
+
+87
+00:04:45.300 --> 00:04:49.240
+e isso já era registrado aqui no nosso Kafka Connect, tá bom?
+
+88
+00:04:49.740 --> 00:04:55.220
+Então beleza, estou com o meu Kafka Connect funcionando, então aquela primeira parte da nossa arquitetura já está configurada, né?
+
+89
+00:04:55.520 --> 00:05:00.020
+Deixa eu até abrir aqui de novo o diagrama C4 para vocês, deixa eu pegar aqui rapidinho
+
+90
+00:05:00.020 --> 00:05:05.600
+um segundo, aqui, perfeito, achei
+
+91
+00:05:05.600 --> 00:05:08.080
+então é como se praticamente
+
+92
+00:05:08.080 --> 00:05:09.460
+essa parte a gente resolveu
+
+93
+00:05:09.460 --> 00:05:11.500
+o Kafka Connect também já resolveu
+
+94
+00:05:11.500 --> 00:05:13.280
+e já está obtendo o nosso
+
+95
+00:05:13.280 --> 00:05:15.660
+como posso dizer, os nossos dados
+
+96
+00:05:15.660 --> 00:05:17.760
+lá do nosso banco de dados
+
+97
+00:05:17.760 --> 00:05:19.920
+já está criando, já está obtendo
+
+98
+00:05:19.920 --> 00:05:21.940
+os dados, as mudanças do nosso banco de dados
+
+99
+00:05:21.940 --> 00:05:23.960
+e jogando para o broker
+
+100
+00:05:23.960 --> 00:05:25.780
+do nosso Kafka, em um tópico específico
+
+101
+00:05:25.780 --> 00:05:28.180
+falta agora a gente fazer a parte do Elasticsearch
+
+102
+00:05:28.180 --> 00:05:29.980
+então isso deve ser bem
+
+103
+00:05:29.980 --> 00:05:32.080
+bem simples, tá bom? Porque a gente também vai vir aqui
+
+104
+00:05:32.080 --> 00:05:34.040
+deixa eu voltar pro nosso código
+
+105
+00:05:34.040 --> 00:05:36.100
+a gente vai simplesmente
+
+106
+00:05:36.100 --> 00:05:38.140
+atualizar o nosso objeto
+
+107
+00:05:38.140 --> 00:05:40.100
+de configuração do Elasticsearch
+
+108
+00:05:40.100 --> 00:05:41.980
+que está em Kafka Connect
+
+109
+00:05:41.980 --> 00:05:46.200
+BIM, se eu não me engano olha só, eu tenho aqui o ElasticsearchSyncJSON
+
+110
+00:05:46.200 --> 00:05:48.060
+certo? Você vai ver que eu já tenho
+
+111
+00:05:48.060 --> 00:05:49.740
+aqui um tópico Categories
+
+112
+00:05:49.740 --> 00:05:52.080
+tem um tópico Cast Members, só falta
+
+113
+00:05:52.080 --> 00:05:53.960
+adicionar um novo tópico aqui, que vai ser o
+
+114
+00:05:53.960 --> 00:05:54.900
+catálogo, vou até copiar
+
+115
+00:05:54.900 --> 00:05:58.100
+CatálogoDB, CodeFlix
+
+116
+00:05:58.100 --> 00:05:59.340
+e Generous
+
+117
+00:05:59.340 --> 00:06:06.000
+ok? E aí uma vez que eu faço isso, é claro que eu preciso reiniciar o nosso conector.
+
+118
+00:06:06.400 --> 00:06:09.880
+E para isso a gente pode simplesmente deletar o conector e criá-lo novamente.
+
+119
+00:06:10.420 --> 00:06:15.260
+Então eu vou utilizar o delete connector, tá bom? Passando aqui o conector name Elasticsearch.
+
+120
+00:06:15.800 --> 00:06:19.540
+E só para não parecer que é magia, tudo isso eu tenho nesse meu makefile, ok?
+
+121
+00:06:20.020 --> 00:06:22.620
+Olha só, delete topic, delete connectors, delete connector.
+
+122
+00:06:27.620 --> 00:06:28.120
+É só aquelas requisições HTTP que a gente faz para o Kafka Connect para interagir.
+
+123
+00:06:31.400 --> 00:06:31.960
+Então, só tenho aqui no makefile para facilitar, até para eu lembrar do comando.
+
+124
+00:06:33.120 --> 00:06:33.420
+Então, vou fazer um delete connector.
+
+125
+00:06:35.140 --> 00:06:35.720
+Vou deletar o connector delasic search.
+
+126
+00:06:36.620 --> 00:06:36.960
+Perfeito, deletado.
+
+127
+00:06:48.040 --> 00:06:53.560
+E agora, eu vou rodar de novo o docker-compose-run-connect-setup. E, teoricoricamente a partir de agora é para ele ter registrado o conector certinho beleza e você vai ver que aqui ele mostra quais foram as configurações utilizadas tá bom então
+
+128
+00:06:53.560 --> 00:07:00.040
+você vai ver aqui ó catalogo DB guest members catalogo DB codeflix genders perfeito então
+
+129
+00:07:00.040 --> 00:07:05.780
+também já tá registrado lá lembrando que no Docker Compose, esse ConnectSerap, ele faz essa
+
+130
+00:07:05.780 --> 00:07:07.780
+magia, digamos assim, porque ele está
+
+131
+00:07:07.780 --> 00:07:09.560
+rodando esse cara aqui, o
+
+132
+00:07:09.560 --> 00:07:11.860
+ConnectSerap.sh, e na
+
+133
+00:07:11.860 --> 00:07:14.100
+sua vez, vai executar o post
+
+134
+00:07:14.100 --> 00:07:15.760
+lendo daquele JSON
+
+135
+00:07:15.760 --> 00:07:17.660
+que a gente tinha lá registrado, tá bom?
+
+136
+00:07:17.740 --> 00:07:19.180
+Então a gente só precisa atualizar esse JSON,
+
+137
+00:07:19.920 --> 00:07:21.980
+roda o nosso script, o nosso Docker Compose
+
+138
+00:07:21.980 --> 00:07:27.700
+que executa o script que consome esse JSON para enviar uma requisição para o nosso Kafka Connect.
+
+139
+00:07:28.060 --> 00:07:31.140
+Então, com tudo isso, a gente basicamente, ou melhor, só com isso aqui,
+
+140
+00:07:31.400 --> 00:07:33.740
+todo o resto é só configuração, a gente fica reiniciando o serviço,
+
+141
+00:07:34.320 --> 00:07:37.600
+é para o nosso Elasticsearch já estar funcionando como esperado.
+
+142
+00:07:38.080 --> 00:07:41.100
+E para verificar, a gente pode simplesmente ir no localhost,
+
+143
+00:07:45.940 --> 00:07:47.740
+9200, deve estar pequenininho na tela de vocês, porque o Chrome não dá zoom aqui mas basicamente eu estou indo no index
+
+144
+00:07:47.740 --> 00:07:50.080
+generous, que eu espero que tenha sido
+
+145
+00:07:50.080 --> 00:07:51.840
+criado automaticamente, quando eu
+
+146
+00:07:51.840 --> 00:07:54.140
+registrei o meu connector
+
+147
+00:07:54.140 --> 00:07:54.980
+do Elasticsearch
+
+148
+00:07:54.980 --> 00:07:58.140
+deixa o search aqui só para uma
+
+149
+00:07:58.140 --> 00:07:59.880
+busca em tudo, olha só
+
+150
+00:07:59.880 --> 00:08:02.160
+perfeito, já está com a resposta que a gente espera
+
+151
+00:08:02.160 --> 00:08:06.940
+vamos ver, drama está aqui, romance está aqui aqui então com isso a gente verifica que a gente já conseguiu
+
+152
+00:08:06.940 --> 00:08:08.280
+criar nossa tabela
+
+153
+00:08:08.280 --> 00:08:10.800
+enviar mudanças nessa tabela
+
+154
+00:08:10.800 --> 00:08:12.760
+para o nosso Debeezum e conectar
+
+155
+00:08:12.760 --> 00:08:14.760
+o nosso Elasticsearch Sync para enviar
+
+156
+00:08:14.760 --> 00:08:16.200
+esses dados do tópico
+
+157
+00:08:16.200 --> 00:08:18.240
+para o nosso banco Elasticsearch
+

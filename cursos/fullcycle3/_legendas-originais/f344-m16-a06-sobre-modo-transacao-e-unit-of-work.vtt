@@ -1,0 +1,1786 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:02.000
+Salve, Deus! Beleza?
+
+2
+00:00:02.000 --> 00:00:04.000
+Continuando a nossa saga aqui no nosso Code Fix,
+
+3
+00:00:04.000 --> 00:00:06.000
+assistindo o catálogo.
+
+4
+00:00:06.000 --> 00:00:09.000
+Essa aula vai ser muito esclarecedora
+
+5
+00:00:09.000 --> 00:00:13.000
+sobre como lidar com processos de negócio
+
+6
+00:00:13.000 --> 00:00:15.000
+que são mais complexos, tá?
+
+7
+00:00:15.000 --> 00:00:18.000
+Dependendo de como a gente toma as decisões
+
+8
+00:00:18.000 --> 00:00:20.000
+daqui pra frente na nossa aplicação,
+
+9
+00:00:20.000 --> 00:00:24.000
+nós podemos tornar muito difícil a manutenção dela
+
+10
+00:00:24.000 --> 00:00:27.000
+porque nós estamos tomando decisões
+
+11
+00:00:27.000 --> 00:00:29.000
+erradas de design,
+
+12
+00:00:29.000 --> 00:00:31.000
+colocando responsabilidades
+
+13
+00:00:31.000 --> 00:00:33.000
+que não são em determinadas camadas, tá?
+
+14
+00:00:33.000 --> 00:00:35.000
+Então, nessa aula, a gente vai falar
+
+15
+00:00:35.000 --> 00:00:37.000
+sobre o modo transação
+
+16
+00:00:37.000 --> 00:00:40.000
+tão necessário em bancos de dados
+
+17
+00:00:40.000 --> 00:00:43.000
+e também o padrão unit of work, né?
+
+18
+00:00:43.000 --> 00:00:46.000
+Que particularmente é um padrão que eu gosto bastante.
+
+19
+00:00:46.000 --> 00:00:48.000
+Então, bora aqui pro VS Code
+
+20
+00:00:48.000 --> 00:00:52.000
+ver um cenário que estava acontecendo na aula passada.
+
+21
+00:00:52.000 --> 00:00:53.000
+A gente viu isso.
+
+22
+00:00:53.000 --> 00:00:56.000
+No momento que eu faço ali um book insert
+
+23
+00:00:57.000 --> 00:01:00.000
+eu vou precisar inserir um gênero.
+
+24
+00:01:02.000 --> 00:01:05.000
+Mas agora ele vai acabar fazendo, no mínimo,
+
+25
+00:01:05.000 --> 00:01:07.000
+mais uma carry pra poder fazer um insert
+
+26
+00:01:07.000 --> 00:01:09.000
+lá na tabela pivot.
+
+27
+00:01:09.000 --> 00:01:11.000
+E a gente vê no histórico,
+
+28
+00:01:11.000 --> 00:01:14.000
+por isso que é bom colocar o login e o debug
+
+29
+00:01:14.000 --> 00:01:17.000
+do seu RM pra ver as carries que são executadas.
+
+30
+00:01:17.000 --> 00:01:19.000
+A gente vê que nesse processo,
+
+31
+00:01:19.000 --> 00:01:21.000
+todas as carries aqui,
+
+32
+00:01:21.000 --> 00:01:23.000
+principalmente nesse processo do insert,
+
+33
+00:01:24.000 --> 00:01:26.000
+aqui, que esse insert da categoria
+
+34
+00:01:26.000 --> 00:01:28.000
+é coisa lá do teste,
+
+35
+00:01:28.000 --> 00:01:31.000
+não temos uma garantia de consistência.
+
+36
+00:01:31.000 --> 00:01:35.000
+Porque se eu tiver um erro
+
+37
+00:01:35.000 --> 00:01:37.000
+nessa carry
+
+38
+00:01:37.000 --> 00:01:40.000
+ou em outras aqui dos relacionados,
+
+39
+00:01:40.000 --> 00:01:43.000
+eu posso ter criado o gênero
+
+40
+00:01:43.000 --> 00:01:47.000
+e não ter consolidado todos os relacionamentos.
+
+41
+00:01:47.000 --> 00:01:50.000
+Assim como se eu estiver lidando
+
+42
+00:01:50.000 --> 00:01:52.000
+com outros relacionamentos também,
+
+43
+00:01:52.000 --> 00:01:53.000
+tiver outras carries,
+
+44
+00:01:53.000 --> 00:01:55.000
+eu vou ter um processo de negócios,
+
+45
+00:01:55.000 --> 00:01:58.000
+ter os dados persistidos pela metade.
+
+46
+00:01:58.000 --> 00:02:02.000
+Enfim, uma operação dessa aqui
+
+47
+00:02:02.000 --> 00:02:04.000
+pode custar milhões
+
+48
+00:02:04.000 --> 00:02:07.000
+pra um sistema multiplicado
+
+49
+00:02:07.000 --> 00:02:10.000
+pelo número de vezes que essa operação
+
+50
+00:02:10.000 --> 00:02:12.000
+foi feita ali num determinado tempo.
+
+51
+00:02:12.000 --> 00:02:14.000
+Então, nesse caso aqui,
+
+52
+00:02:14.000 --> 00:02:16.000
+pra gente poder garantir consistência,
+
+53
+00:02:16.000 --> 00:02:19.000
+eu teria que trabalhar com o modo transação.
+
+54
+00:02:20.000 --> 00:02:22.000
+Eu teria que trabalhar com a ativação
+
+55
+00:02:22.000 --> 00:02:24.000
+desse modo transação no banco de dados,
+
+56
+00:02:24.000 --> 00:02:26.000
+porque o padrão é a gente trabalhar
+
+57
+00:02:26.000 --> 00:02:28.000
+com auto-commit.
+
+58
+00:02:28.000 --> 00:02:32.000
+Você já fez ali a carry do insert,
+
+59
+00:02:32.000 --> 00:02:33.000
+update ou delete,
+
+60
+00:02:33.000 --> 00:02:36.000
+ele já vai, de fato,
+
+61
+00:02:36.000 --> 00:02:42.000
+gravar aquilo no disco definitivamente.
+
+62
+00:02:42.000 --> 00:02:45.000
+Mas a gente pode trabalhar
+
+63
+00:02:45.000 --> 00:02:47.000
+com o modo manual,
+
+64
+00:02:47.000 --> 00:02:48.000
+que seria...
+
+65
+00:02:48.000 --> 00:02:50.000
+Vamos pegar aqui o caso
+
+66
+00:02:50.000 --> 00:02:53.000
+dentro do repositório.
+
+67
+00:02:53.000 --> 00:02:56.000
+Cadê o repositório?
+
+68
+00:02:56.000 --> 00:02:58.000
+De gênero...
+
+69
+00:02:58.000 --> 00:02:59.000
+Gênero aqui.
+
+70
+00:02:59.000 --> 00:03:01.000
+Vamos pegar.
+
+71
+00:03:01.000 --> 00:03:02.000
+Como que seria trabalhar
+
+72
+00:03:02.000 --> 00:03:03.000
+com o modo transação aqui?
+
+73
+00:03:03.000 --> 00:03:07.000
+Eu iniciaria um transaction
+
+74
+00:03:07.000 --> 00:03:09.000
+igual a await.
+
+75
+00:03:09.000 --> 00:03:11.000
+Pode ser isso que ele está fazendo aqui.
+
+76
+00:03:11.000 --> 00:03:12.000
+A gente está pegando a instância do SQLite
+
+77
+00:03:12.000 --> 00:03:14.000
+aqui pelo próprio módulo,
+
+78
+00:03:14.000 --> 00:03:16.000
+porque quando a gente inicia lá o SQLite,
+
+79
+00:03:16.000 --> 00:03:18.000
+ele joga a instância em cada módulo.
+
+80
+00:03:18.000 --> 00:03:23.000
+Então, eu inicio aqui a transação.
+
+81
+00:03:23.000 --> 00:03:25.000
+Isso aqui já vai fazer o start
+
+82
+00:03:25.000 --> 00:03:26.000
+ali da transação.
+
+83
+00:03:26.000 --> 00:03:28.000
+Aí, depois do finalzinho aqui,
+
+84
+00:03:28.000 --> 00:03:31.000
+a gente faz o transaction commit.
+
+85
+00:03:31.000 --> 00:03:33.000
+Tem que ser sempre com await.
+
+86
+00:03:33.000 --> 00:03:38.000
+Agora, ele vai executar aqui novamente.
+
+87
+00:03:38.000 --> 00:03:40.000
+Vamos pegar.
+
+88
+00:03:40.000 --> 00:03:42.000
+Como que vai ser um pouquinho diferente.
+
+89
+00:03:42.000 --> 00:03:45.000
+E, no caso, a gente está usando SQLite,
+
+90
+00:03:45.000 --> 00:03:48.000
+cada banco de dados ali pode ter o seu dialeto.
+
+91
+00:03:48.000 --> 00:03:51.000
+Então, eu tenho as duas operações
+
+92
+00:03:51.000 --> 00:03:53.000
+envolvidas com o transaction.
+
+93
+00:03:53.000 --> 00:03:57.000
+Então, eu consigo garantir todas as...
+
+94
+00:03:57.000 --> 00:04:00.000
+Nesse caso, a nossa ideia é trabalhar com a seed.
+
+95
+00:04:00.000 --> 00:04:02.000
+Eu preciso garantir consistência.
+
+96
+00:04:02.000 --> 00:04:04.000
+Eu preciso garantir durabilidade
+
+97
+00:04:04.000 --> 00:04:07.000
+dessa transação.
+
+98
+00:04:07.000 --> 00:04:10.000
+Se, por algum acaso,
+
+99
+00:04:10.000 --> 00:04:12.000
+se eu tiver várias queries aqui,
+
+100
+00:04:12.000 --> 00:04:14.000
+enquanto eu não tiver o commit,
+
+101
+00:04:14.000 --> 00:04:16.000
+de fato, isso não vai ser consistente
+
+102
+00:04:16.000 --> 00:04:18.000
+no banco de dados.
+
+103
+00:04:18.000 --> 00:04:20.000
+Se acontecer um erro,
+
+104
+00:04:20.000 --> 00:04:22.000
+eu consigo descartar tudo
+
+105
+00:04:22.000 --> 00:04:25.000
+fazendo um rollback.
+
+106
+00:04:25.000 --> 00:04:27.000
+Mas aqui tem um problema,
+
+107
+00:04:27.000 --> 00:04:29.000
+porque...
+
+108
+00:04:29.000 --> 00:04:32.000
+Então, já que eu estou fazendo
+
+109
+00:04:32.000 --> 00:04:34.000
+um insert de gênero,
+
+110
+00:04:34.000 --> 00:04:36.000
+eu tenho que colocar o modo transação aqui.
+
+111
+00:04:36.000 --> 00:04:38.000
+Está errado.
+
+112
+00:04:38.000 --> 00:04:41.000
+Porque da forma que a gente está trabalhando ali
+
+113
+00:04:41.000 --> 00:04:43.000
+com a arquitetura hexagonal
+
+114
+00:04:43.000 --> 00:04:46.000
+e também com a Clean Architecture,
+
+115
+00:04:46.000 --> 00:04:50.000
+imagina que o seu caso de uso
+
+116
+00:04:50.000 --> 00:04:54.000
+pode lidar com vários repositórios.
+
+117
+00:04:54.000 --> 00:04:57.000
+Isso é perfeitamente comum.
+
+118
+00:04:57.000 --> 00:04:59.000
+Então, se cada repositório seu
+
+119
+00:04:59.000 --> 00:05:03.000
+trabalha com o modo transação,
+
+120
+00:05:03.000 --> 00:05:07.000
+aí eu tenho aqui a minha primeira operação
+
+121
+00:05:07.000 --> 00:05:10.000
+e a segunda operação que está fazendo com...
+
+122
+00:05:10.000 --> 00:05:12.000
+Vamos supor que tem um repo 1
+
+123
+00:05:14.000 --> 00:05:16.000
+e um repo 2.
+
+124
+00:05:17.000 --> 00:05:20.000
+Então, aqui eu tenho a transação que garante aqui
+
+125
+00:05:20.000 --> 00:05:22.000
+e eu tenho a transação que garante aqui.
+
+126
+00:05:22.000 --> 00:05:24.000
+Mas e a conjuntura toda?
+
+127
+00:05:24.000 --> 00:05:27.000
+A gente vai trabalhar com outro transaction aqui.
+
+128
+00:05:27.000 --> 00:05:29.000
+Tem até como,
+
+129
+00:05:29.000 --> 00:05:32.000
+mas não tem sentido.
+
+130
+00:05:32.000 --> 00:05:33.000
+Por quê?
+
+131
+00:05:33.000 --> 00:05:37.000
+Porque o repositório é responsável
+
+132
+00:05:37.000 --> 00:05:40.000
+por fazer as operações de persistência.
+
+133
+00:05:41.000 --> 00:05:44.000
+Mas quem é responsável por garantir consistência
+
+134
+00:05:44.000 --> 00:05:47.000
+é a camada de aplicação.
+
+135
+00:05:47.000 --> 00:05:51.000
+Ou seja, é ela que orquestra,
+
+136
+00:05:51.000 --> 00:05:54.000
+é ela que toma as decisões de como que
+
+137
+00:05:54.000 --> 00:05:56.000
+o processo de negócio tem que ser feito.
+
+138
+00:05:56.000 --> 00:05:59.000
+Então, na verdade, quem tem que manifestar
+
+139
+00:05:59.000 --> 00:06:01.000
+é o use case.
+
+140
+00:06:02.000 --> 00:06:05.000
+O repositório, óbvio que ele vai precisar lidar ali
+
+141
+00:06:05.000 --> 00:06:07.000
+com as transações.
+
+142
+00:06:07.000 --> 00:06:09.000
+Inclusive, aqui no caso do SQLite,
+
+143
+00:06:09.000 --> 00:06:11.000
+a gente vai ter que passar uma opção aqui
+
+144
+00:06:11.000 --> 00:06:14.000
+com esse transaction criado.
+
+145
+00:06:15.000 --> 00:06:17.000
+Eu até não coloquei aqui, inclusive.
+
+146
+00:06:17.000 --> 00:06:21.000
+A gente teria que colocar aqui o transaction
+
+147
+00:06:21.000 --> 00:06:22.000
+para poder garantir.
+
+148
+00:06:22.000 --> 00:06:25.000
+Aí essas transações...
+
+149
+00:06:25.000 --> 00:06:27.000
+Não é porque está naquela sequência dos logs
+
+150
+00:06:27.000 --> 00:06:30.000
+que essas transações foram executadas
+
+151
+00:06:30.000 --> 00:06:33.000
+sob esse domínio do transaction.
+
+152
+00:06:33.000 --> 00:06:36.000
+Então, o repositório,
+
+153
+00:06:36.000 --> 00:06:38.000
+apesar da gente coçar a mãozinha,
+
+154
+00:06:38.000 --> 00:06:42.000
+vai, mas poxa, não é ele que vai definir?
+
+155
+00:06:42.000 --> 00:06:44.000
+Não, não é ele que vai definir.
+
+156
+00:06:46.000 --> 00:06:48.000
+Ele só vai obedecer às ordens
+
+157
+00:06:48.000 --> 00:06:51.000
+de quem está utilizando.
+
+158
+00:06:51.000 --> 00:06:53.000
+Então, esse é o primeiro ponto.
+
+159
+00:06:53.000 --> 00:06:57.000
+Então, vamos estabelecer aqui na aula
+
+160
+00:06:58.000 --> 00:07:01.000
+que um serviço de transação
+
+161
+00:07:01.000 --> 00:07:04.000
+que poderia até ser injetado ali no caso de uso
+
+162
+00:07:04.000 --> 00:07:08.000
+já seria suficiente para a gente poder trabalhar aqui.
+
+163
+00:07:08.000 --> 00:07:12.000
+Mas eu quero levantar um design pattern
+
+164
+00:07:12.000 --> 00:07:14.000
+que foi proposto lá no começo dos anos 2000
+
+165
+00:07:14.000 --> 00:07:16.000
+pelo Martin Fowler,
+
+166
+00:07:16.000 --> 00:07:18.000
+que é um design pattern muito poderoso
+
+167
+00:07:18.000 --> 00:07:20.000
+para poder lidar com esses processos
+
+168
+00:07:20.000 --> 00:07:24.000
+de negócio mais complexos.
+
+169
+00:07:25.000 --> 00:07:27.000
+É chamado do Unit of Work,
+
+170
+00:07:27.000 --> 00:07:30.000
+que eu já comentei dele aqui no curso.
+
+171
+00:07:30.000 --> 00:07:33.000
+O Unit of Work é justamente,
+
+172
+00:07:33.000 --> 00:07:35.000
+vamos pegar em nível de orientação a objetos,
+
+173
+00:07:35.000 --> 00:07:37.000
+vai ser uma classe
+
+174
+00:07:37.000 --> 00:07:42.000
+que vai manter uma lista de objetos
+
+175
+00:07:43.000 --> 00:07:47.000
+a serem manuseados no seu storage,
+
+176
+00:07:47.000 --> 00:07:49.000
+não necessariamente banco de dados.
+
+177
+00:07:49.000 --> 00:07:51.000
+Pode ser arquivo,
+
+178
+00:07:51.000 --> 00:07:54.000
+pode ser qualquer outro tipo de storage que você tenha,
+
+179
+00:07:54.000 --> 00:07:57.000
+mas a questão é que ele vai saber coordenar
+
+180
+00:07:57.000 --> 00:08:00.000
+a escrita desses objetos no banco,
+
+181
+00:08:00.000 --> 00:08:05.000
+otimizando essas mudanças que têm que acontecer.
+
+182
+00:08:05.000 --> 00:08:09.000
+Então, esse diagrama de classe aqui
+
+183
+00:08:09.000 --> 00:08:10.000
+que o Martin Fowler coloca,
+
+184
+00:08:10.000 --> 00:08:12.000
+inclusive esse aqui é o blog dele,
+
+185
+00:08:12.000 --> 00:08:13.000
+para quem não conhece,
+
+186
+00:08:13.000 --> 00:08:17.000
+esse aqui é um pouco do material que está lá no livro,
+
+187
+00:08:17.000 --> 00:08:19.000
+mas se você quiser adquirir o livro,
+
+188
+00:08:19.000 --> 00:08:21.000
+é esse Padrões de Arquitetura Corporativas
+
+189
+00:08:21.000 --> 00:08:26.000
+ou Enterprise Business,
+
+190
+00:08:26.000 --> 00:08:30.000
+eu não lembro o nome do livro direito,
+
+191
+00:08:31.000 --> 00:08:32.000
+se pode adquirir,
+
+192
+00:08:32.000 --> 00:08:35.000
+essa aqui é a versão traduzida,
+
+193
+00:08:35.000 --> 00:08:38.000
+mas ele fala,
+
+194
+00:08:38.000 --> 00:08:42.000
+no livro tem muito mais coisas sobre esse Unit of Work,
+
+195
+00:08:42.000 --> 00:08:44.000
+mas aqui a gente já entende como ele tem que funcionar.
+
+196
+00:08:44.000 --> 00:08:45.000
+Ele tem que ser um cara
+
+197
+00:08:45.000 --> 00:08:48.000
+que ele vai manter essa lista desses objetos
+
+198
+00:08:48.000 --> 00:08:50.000
+e numa paulada só,
+
+199
+00:08:50.000 --> 00:08:54.000
+ele vai mandar isso para o storage.
+
+200
+00:08:55.000 --> 00:08:59.000
+Então, esse alerta é muito importante,
+
+201
+00:08:59.000 --> 00:09:03.000
+porque quando você vai querer trabalhar
+
+202
+00:09:03.000 --> 00:09:07.000
+com esse Unit of Work,
+
+203
+00:09:07.000 --> 00:09:11.000
+possivelmente o seu URM não trabalha com ele por padrão,
+
+204
+00:09:11.000 --> 00:09:14.000
+e aí você acaba pesquisando no Google,
+
+205
+00:09:14.000 --> 00:09:15.000
+coloca lá,
+
+206
+00:09:15.000 --> 00:09:21.000
+Secolizing Unit of Work,
+
+207
+00:09:21.000 --> 00:09:24.000
+e obviamente vai vir trocentos artigos,
+
+208
+00:09:24.000 --> 00:09:27.000
+até mesmo algum exemplo de código no GitHub,
+
+209
+00:09:27.000 --> 00:09:29.000
+que faz essa implementação,
+
+210
+00:09:29.000 --> 00:09:32.000
+e a má notícia que eu tenho para poder te dar,
+
+211
+00:09:32.000 --> 00:09:34.000
+é que essa implementação está errada,
+
+212
+00:09:34.000 --> 00:09:39.000
+porque a implementação que vai vir do Unit of Work,
+
+213
+00:09:39.000 --> 00:09:40.000
+normalmente,
+
+214
+00:09:40.000 --> 00:09:45.000
+vai ser apenas o modo transação,
+
+215
+00:09:45.000 --> 00:09:47.000
+que é um dos quesitos.
+
+216
+00:09:47.000 --> 00:09:48.000
+Na verdade,
+
+217
+00:09:48.000 --> 00:09:50.000
+quando a gente for trabalhar com o Unit of Work,
+
+218
+00:09:50.000 --> 00:09:53.000
+seria mais ou menos apegado assim,
+
+219
+00:09:53.000 --> 00:09:56.000
+eu teria o Unit of Work,
+
+220
+00:09:56.000 --> 00:09:59.000
+ponto,
+
+221
+00:09:59.000 --> 00:10:00.000
+Add,
+
+222
+00:10:00.000 --> 00:10:04.000
+Objeto.
+
+223
+00:10:04.000 --> 00:10:05.000
+Unit of Work,
+
+224
+00:10:05.000 --> 00:10:06.000
+Add,
+
+225
+00:10:06.000 --> 00:10:08.000
+Objeto 2.
+
+226
+00:10:08.000 --> 00:10:11.000
+Aí, quando eu quisesse,
+
+227
+00:10:11.000 --> 00:10:13.000
+eu faria o Unit of Work, ponto,
+
+228
+00:10:13.000 --> 00:10:15.000
+Commit.
+
+229
+00:10:15.000 --> 00:10:17.000
+Esse Commit aqui,
+
+230
+00:10:17.000 --> 00:10:20.000
+não é necessariamente só fazer o Commit lá,
+
+231
+00:10:20.000 --> 00:10:21.000
+no banco de dados,
+
+232
+00:10:21.000 --> 00:10:23.000
+mas quando a gente faz o Add,
+
+233
+00:10:23.000 --> 00:10:28.000
+eu só estou adicionando numa listinha,
+
+234
+00:10:28.000 --> 00:10:30.000
+de objetos,
+
+235
+00:10:30.000 --> 00:10:32.000
+que vão ser gerenciados por esse Unit of Work.
+
+236
+00:10:32.000 --> 00:10:35.000
+Aqui também eu só adiciono numa listinha.
+
+237
+00:10:35.000 --> 00:10:38.000
+Eu não faço,
+
+238
+00:10:38.000 --> 00:10:39.000
+nenhum,
+
+239
+00:10:39.000 --> 00:10:42.000
+eu nem trisco no banco de dados aqui.
+
+240
+00:10:42.000 --> 00:10:43.000
+A gente só vai triscar no banco de dados aqui.
+
+241
+00:10:43.000 --> 00:10:45.000
+Então, ele vai pegar todas as listas,
+
+242
+00:10:45.000 --> 00:10:47.000
+que eu posso ter uma lista,
+
+243
+00:10:47.000 --> 00:10:48.000
+aqui é o Add,
+
+244
+00:10:48.000 --> 00:10:49.000
+quando eu quero incluir,
+
+245
+00:10:49.000 --> 00:10:52.000
+eu posso ter uma outra lista dos objetos a serem atualizados,
+
+246
+00:10:52.000 --> 00:10:54.000
+dos outros a serem excluídos.
+
+247
+00:10:54.000 --> 00:10:57.000
+Então, ele vai pegar tudo e vai descarregar,
+
+248
+00:10:57.000 --> 00:10:58.000
+no caso do banco de dados,
+
+249
+00:10:58.000 --> 00:10:59.000
+de uma vez só.
+
+250
+00:10:59.000 --> 00:11:01.000
+Então, que é bem performático,
+
+251
+00:11:01.000 --> 00:11:04.000
+porque ele pode abrir ali uma conexão,
+
+252
+00:11:04.000 --> 00:11:06.000
+descarrega tudo e acabou.
+
+253
+00:11:06.000 --> 00:11:08.000
+Mas o Unit of Work,
+
+254
+00:11:08.000 --> 00:11:10.000
+que a gente acaba encontrando,
+
+255
+00:11:10.000 --> 00:11:12.000
+de implementações de terceiro,
+
+256
+00:11:12.000 --> 00:11:14.000
+é o Unit of Work,
+
+257
+00:11:14.000 --> 00:11:16.000
+que esse Add aqui, na verdade,
+
+258
+00:11:16.000 --> 00:11:18.000
+ele vai lá e,
+
+259
+00:11:18.000 --> 00:11:20.000
+em vez de adicionar uma listinha,
+
+260
+00:11:20.000 --> 00:11:24.000
+ele está fazendo já o insert no banco.
+
+261
+00:11:24.000 --> 00:11:26.000
+Ah, e aqui está fazendo outro insert,
+
+262
+00:11:26.000 --> 00:11:28.000
+então, ele não está
+
+263
+00:11:28.000 --> 00:11:29.000
+preservando essa lista,
+
+264
+00:11:29.000 --> 00:11:31.000
+para depois fazer o descarregamento.
+
+265
+00:11:31.000 --> 00:11:33.000
+Ah, e aqui, esse commit, no final das contas,
+
+266
+00:11:33.000 --> 00:11:36.000
+ele vai ser só um Tronsatron commit.
+
+267
+00:11:36.000 --> 00:11:37.000
+Então, na verdade, a gente pode falar,
+
+268
+00:11:37.000 --> 00:11:40.000
+que é um Unit of Work falsificado.
+
+269
+00:11:40.000 --> 00:11:44.000
+Ele apenas está simulando um dos pontos,
+
+270
+00:11:44.000 --> 00:11:46.000
+que, na verdade, a transação acontece aqui.
+
+271
+00:11:46.000 --> 00:11:49.000
+A transação, ela inicia
+
+272
+00:11:50.000 --> 00:11:52.000
+e fecha aqui.
+
+273
+00:11:52.000 --> 00:11:53.000
+Nesse contexto,
+
+274
+00:11:53.000 --> 00:11:55.000
+eu vou varrer todos os objetos
+
+275
+00:11:55.000 --> 00:11:56.000
+que estão ali nas minhas listinhas,
+
+276
+00:11:56.000 --> 00:11:58.000
+e aí eu vou fazer o meu processamento.
+
+277
+00:11:59.000 --> 00:12:01.000
+Mas por que, então,
+
+278
+00:12:01.000 --> 00:12:04.000
+que essas implementações são erradas?
+
+279
+00:12:04.000 --> 00:12:07.000
+Primeiro, porque as pessoas não entendem
+
+280
+00:12:07.000 --> 00:12:09.000
+esse padrão do Unit of Work
+
+281
+00:12:09.000 --> 00:12:13.000
+e segundo, por causa do próprio design pattern
+
+282
+00:12:13.000 --> 00:12:14.000
+que o RM adota,
+
+283
+00:12:14.000 --> 00:12:17.000
+acaba dificultando essa implementação
+
+284
+00:12:17.000 --> 00:12:18.000
+do Unit of Work.
+
+285
+00:12:19.000 --> 00:12:20.000
+Eu vou dar um exemplo,
+
+286
+00:12:20.000 --> 00:12:21.000
+onde você pode encontrar
+
+287
+00:12:21.000 --> 00:12:25.000
+Unit of Work muito bons implementados,
+
+288
+00:12:25.000 --> 00:12:28.000
+que realmente segue a risca ali,
+
+289
+00:12:28.000 --> 00:12:29.000
+são performáticos,
+
+290
+00:12:29.000 --> 00:12:31.000
+que a ideia também é ter essa performance
+
+291
+00:12:31.000 --> 00:12:32.000
+de gerência dos objetos.
+
+292
+00:12:33.000 --> 00:12:34.000
+Para JavaScript,
+
+293
+00:12:34.000 --> 00:12:36.000
+a gente só tem, por enquanto,
+
+294
+00:12:36.000 --> 00:12:38.000
+o MicroRM,
+
+295
+00:12:38.000 --> 00:12:40.000
+que, inclusive, a gente consegue fazer
+
+296
+00:12:40.000 --> 00:12:41.000
+uma boa integração e connection,
+
+297
+00:12:41.000 --> 00:12:42.000
+muito bom.
+
+298
+00:12:42.000 --> 00:12:44.000
+Ele é inspirado no Doctrine do PHP
+
+299
+00:12:44.000 --> 00:12:46.000
+e no Hibernate do Java.
+
+300
+00:12:48.000 --> 00:12:50.000
+Então, também, o Hibernate e o Doctrine
+
+301
+00:12:50.000 --> 00:12:53.000
+trabalham com esse Unit of Work muito bem.
+
+302
+00:12:53.000 --> 00:12:56.000
+Para Java, a gente tem o JPA
+
+303
+00:12:56.000 --> 00:12:58.000
+e o Hibernate.
+
+304
+00:12:59.000 --> 00:13:02.000
+Para Python, tem o SQL...
+
+305
+00:13:04.000 --> 00:13:06.000
+chama SQL Alchemy.
+
+306
+00:13:09.000 --> 00:13:13.000
+Para .NET, tem o Ant Framework.
+
+307
+00:13:14.000 --> 00:13:16.000
+E todos esses carinhas aqui,
+
+308
+00:13:16.000 --> 00:13:18.000
+eles têm algo em comum.
+
+309
+00:13:18.000 --> 00:13:20.000
+Eles trabalham com um design pattern
+
+310
+00:13:20.000 --> 00:13:22.000
+chamado de Data Mapper,
+
+311
+00:13:22.000 --> 00:13:24.000
+ao contrário do SQLite e dos outros,
+
+312
+00:13:24.000 --> 00:13:28.000
+que trabalham com Active Record,
+
+313
+00:13:28.000 --> 00:13:29.000
+registro ativo.
+
+314
+00:13:29.000 --> 00:13:30.000
+E o que é interessante é que
+
+315
+00:13:30.000 --> 00:13:32.000
+esse registro ativo, o Active Record,
+
+316
+00:13:32.000 --> 00:13:33.000
+é um padrão proposto também
+
+317
+00:13:33.000 --> 00:13:36.000
+pelo Martin Fowler nesse livro.
+
+318
+00:13:36.000 --> 00:13:38.000
+Mas o Data Mapper é interessante
+
+319
+00:13:38.000 --> 00:13:40.000
+porque a gente cria as classes burrinhas.
+
+320
+00:13:40.000 --> 00:13:43.000
+Elas não têm comportamento nenhum.
+
+321
+00:13:43.000 --> 00:13:44.000
+As classes que a gente está acostumado
+
+322
+00:13:44.000 --> 00:13:46.000
+a não estender de nada.
+
+323
+00:13:46.000 --> 00:13:48.000
+E aí, você vai ter o Ent Manager
+
+324
+00:13:48.000 --> 00:13:50.000
+ali que se comporta como o Unit of Work,
+
+325
+00:13:50.000 --> 00:13:52.000
+mais formal,
+
+326
+00:13:52.000 --> 00:13:54.000
+para poder fazer as transações.
+
+327
+00:13:54.000 --> 00:13:55.000
+Então, as nossas entidades
+
+328
+00:13:55.000 --> 00:13:56.000
+acabam ficando livres
+
+329
+00:13:56.000 --> 00:13:59.000
+e a gente consegue ter apenas uma entidade.
+
+330
+00:13:59.000 --> 00:14:00.000
+É um comportamento que a gente
+
+331
+00:14:00.000 --> 00:14:02.000
+consegue ter com esses caras.
+
+332
+00:14:02.000 --> 00:14:04.000
+Então, o registro ativo acaba fazendo
+
+333
+00:14:04.000 --> 00:14:06.000
+com que a gente tenha...
+
+334
+00:14:06.000 --> 00:14:09.000
+Vamos pegar aqui o nosso modo.
+
+335
+00:14:09.000 --> 00:14:10.000
+Acaba fazendo com que a gente
+
+336
+00:14:10.000 --> 00:14:11.000
+sempre estenda de alguém
+
+337
+00:14:11.000 --> 00:14:14.000
+e ele incorpora todas as operações
+
+338
+00:14:14.000 --> 00:14:16.000
+de banco de dados.
+
+339
+00:14:16.000 --> 00:14:18.000
+Então, fica um pouco mais complicado
+
+340
+00:14:18.000 --> 00:14:19.000
+para você poder fazer
+
+341
+00:14:19.000 --> 00:14:21.000
+a sua implementação do Unit of Work,
+
+342
+00:14:21.000 --> 00:14:24.000
+porque se você for fazer aqui esse Edge
+
+343
+00:14:24.000 --> 00:14:29.000
+e não fazer nada a princípio,
+
+344
+00:14:29.000 --> 00:14:33.000
+você vai ter que criar aqui nesse commit
+
+345
+00:14:34.000 --> 00:14:37.000
+você vai ter que pegar esse cara.
+
+346
+00:14:37.000 --> 00:14:40.000
+Ah, esse cara é para poder fazer um save, né?
+
+347
+00:14:40.000 --> 00:14:42.000
+Então, eu vou fazer um save.
+
+348
+00:14:42.000 --> 00:14:44.000
+E aí, você precisa coordenar, às vezes,
+
+349
+00:14:44.000 --> 00:14:46.000
+tem uns relacionados que você vai empilhando
+
+350
+00:14:46.000 --> 00:14:48.000
+e você não acessa banco de dados.
+
+351
+00:14:48.000 --> 00:14:50.000
+Então, aqui você vai ter que saber
+
+352
+00:14:50.000 --> 00:14:52.000
+ordem de precedência,
+
+353
+00:14:52.000 --> 00:14:53.000
+algumas outras coisas.
+
+354
+00:14:53.000 --> 00:14:55.000
+Então, não é tão linear,
+
+355
+00:14:55.000 --> 00:14:56.000
+não é tão difícil também implementar
+
+356
+00:14:56.000 --> 00:14:57.000
+o Unit of Work,
+
+357
+00:14:57.000 --> 00:15:00.000
+mas o modo transação
+
+358
+00:15:00.000 --> 00:15:02.000
+é apenas um dos quesitos.
+
+359
+00:15:02.000 --> 00:15:03.000
+Então, já sabe,
+
+360
+00:15:03.000 --> 00:15:05.000
+se você estiver utilizando o Unit of Work
+
+361
+00:15:05.000 --> 00:15:07.000
+que você pegou de alguém,
+
+362
+00:15:07.000 --> 00:15:10.000
+você não vai ser preso, não é o crime,
+
+363
+00:15:10.000 --> 00:15:11.000
+mas você não está, de fato,
+
+364
+00:15:11.000 --> 00:15:14.000
+fazendo a implementação do Unit of Work.
+
+365
+00:15:14.000 --> 00:15:16.000
+A minha proposta aqui no curso
+
+366
+00:15:16.000 --> 00:15:18.000
+não é fazer uma implementação
+
+367
+00:15:18.000 --> 00:15:21.000
+de Unit of Work do SQLite,
+
+368
+00:15:21.000 --> 00:15:24.000
+porque a gente teria que gastar
+
+369
+00:15:24.000 --> 00:15:25.000
+várias linhas de código
+
+370
+00:15:25.000 --> 00:15:26.000
+que não é a proposta do curso.
+
+371
+00:15:26.000 --> 00:15:28.000
+O que eu vou fazer aqui
+
+372
+00:15:28.000 --> 00:15:30.000
+é simular um pouco
+
+373
+00:15:30.000 --> 00:15:32.000
+do que o Unit of Work faz.
+
+374
+00:15:32.000 --> 00:15:34.000
+Trabalhando com esse modo transação,
+
+375
+00:15:34.000 --> 00:15:37.000
+a gente vai adicionando esses objetos
+
+376
+00:15:37.000 --> 00:15:40.000
+que nós acabamos de fazer
+
+377
+00:15:40.000 --> 00:15:42.000
+uma persistência com eles,
+
+378
+00:15:42.000 --> 00:15:44.000
+mas não vai ser o Unit of Work
+
+379
+00:15:44.000 --> 00:15:45.000
+no final das contas,
+
+380
+00:15:45.000 --> 00:15:47.000
+para deixar bem claro isso.
+
+381
+00:15:47.000 --> 00:15:50.000
+Mas, já fazendo essa implementação,
+
+382
+00:15:50.000 --> 00:15:52.000
+depois, se você quiser agregar
+
+383
+00:15:52.000 --> 00:15:54.000
+o micro-RM para ter esse comportamento,
+
+384
+00:15:54.000 --> 00:15:55.000
+tudo bem.
+
+385
+00:15:55.000 --> 00:15:57.000
+O que eu quero deixar claro aqui
+
+386
+00:15:57.000 --> 00:16:01.000
+é que ninguém é obrigado
+
+387
+00:16:01.000 --> 00:16:03.000
+a usar o Unit of Work,
+
+388
+00:16:03.000 --> 00:16:05.000
+ele não é a verdade do universo,
+
+389
+00:16:05.000 --> 00:16:08.000
+ele também tem as suas devidas desvantagens,
+
+390
+00:16:08.000 --> 00:16:10.000
+porque enquanto um processo normal
+
+391
+00:16:10.000 --> 00:16:12.000
+acaba tendo mais acesso
+
+392
+00:16:12.000 --> 00:16:13.000
+a banco de dados,
+
+393
+00:16:13.000 --> 00:16:17.000
+porque você fica fazendo
+
+394
+00:16:17.000 --> 00:16:19.000
+a execução do insert,
+
+395
+00:16:19.000 --> 00:16:20.000
+o update lá e tal,
+
+396
+00:16:20.000 --> 00:16:22.000
+vários em seguida,
+
+397
+00:16:22.000 --> 00:16:24.000
+que tem como até a gente otimizar
+
+398
+00:16:24.000 --> 00:16:25.000
+e mandar de uma vez só,
+
+399
+00:16:25.000 --> 00:16:28.000
+se a gente quiser,
+
+400
+00:16:28.000 --> 00:16:30.000
+essa é uma das desvantagens
+
+401
+00:16:30.000 --> 00:16:31.000
+do modo normal,
+
+402
+00:16:31.000 --> 00:16:33.000
+mas o Unit of Work faz um acesso só,
+
+403
+00:16:33.000 --> 00:16:35.000
+mas ele tende a manter uma lista
+
+404
+00:16:35.000 --> 00:16:36.000
+muito grande de objetos,
+
+405
+00:16:36.000 --> 00:16:38.000
+se você tem um negócio,
+
+406
+00:16:38.000 --> 00:16:40.000
+um processo de negócio muito complexo,
+
+407
+00:16:40.000 --> 00:16:42.000
+porque ele vai mantendo essa lista
+
+408
+00:16:42.000 --> 00:16:44.000
+depois que ele vai descarregar lá.
+
+409
+00:16:44.000 --> 00:16:46.000
+Então, se você tiver objetos muito grandes,
+
+410
+00:16:46.000 --> 00:16:47.000
+muito complexos,
+
+411
+00:16:47.000 --> 00:16:48.000
+agregado a várias pessoas
+
+412
+00:16:48.000 --> 00:16:50.000
+que estão utilizando o software,
+
+413
+00:16:50.000 --> 00:16:51.000
+também pode não ser legal.
+
+414
+00:16:51.000 --> 00:16:54.000
+Então, nada é perfeito,
+
+415
+00:16:54.000 --> 00:16:56.000
+mas o Unit of Work consegue fazer
+
+416
+00:16:56.000 --> 00:16:58.000
+uma coordenação que facilita
+
+417
+00:16:58.000 --> 00:17:00.000
+esses processos mais complexos,
+
+418
+00:17:00.000 --> 00:17:01.000
+mas a gente consegue desenvolver
+
+419
+00:17:01.000 --> 00:17:03.000
+uma aplicação inteiramente com o SICOLAS.
+
+420
+00:17:03.000 --> 00:17:05.000
+A lição que a gente tem que tomar aqui no curso
+
+421
+00:17:05.000 --> 00:17:08.000
+é justamente ir conhecendo mais os ORMs,
+
+422
+00:17:08.000 --> 00:17:10.000
+os padrões que estão por trás,
+
+423
+00:17:10.000 --> 00:17:13.000
+então saber diferenciar Active Record
+
+424
+00:17:13.000 --> 00:17:15.000
+e Data Mapper é muito importante,
+
+425
+00:17:15.000 --> 00:17:17.000
+porque você sabe que se é Data Mapper,
+
+426
+00:17:17.000 --> 00:17:20.000
+quase certo que vai ter Unit of Work.
+
+427
+00:17:20.000 --> 00:17:22.000
+Se Active Record, até hoje eu não vi
+
+428
+00:17:22.000 --> 00:17:25.000
+um cara que trabalha com Unit of Work,
+
+429
+00:17:25.000 --> 00:17:26.000
+especificamente.
+
+430
+00:17:26.000 --> 00:17:28.000
+É muito difícil disso acontecer,
+
+431
+00:17:28.000 --> 00:17:30.000
+mas aí esse conhecimento faz com que
+
+432
+00:17:30.000 --> 00:17:32.000
+a gente saiba escolher muito bem
+
+433
+00:17:32.000 --> 00:17:34.000
+as questões para poder agregar
+
+434
+00:17:34.000 --> 00:17:35.000
+no nosso projeto.
+
+435
+00:17:35.000 --> 00:17:36.000
+Muitas vezes você acaba tendo
+
+436
+00:17:36.000 --> 00:17:38.000
+várias libs de persistência,
+
+437
+00:17:38.000 --> 00:17:40.000
+em alguns lugares você usa tal ali
+
+438
+00:17:40.000 --> 00:17:42.000
+que usa Active Record e outros
+
+439
+00:17:42.000 --> 00:17:44.000
+utiliza Unit of Work.
+
+440
+00:17:44.000 --> 00:17:46.000
+Então, espero que essa aula tenha sido
+
+441
+00:17:46.000 --> 00:17:48.000
+esclarecedora e a gente vai implementar
+
+442
+00:17:48.000 --> 00:17:53.000
+o nosso Unit of Work 10%
+
+443
+00:17:53.000 --> 00:17:55.000
+para que a gente possa gerenciar
+
+444
+00:17:55.000 --> 00:17:56.000
+essas transações.
+
+445
+00:17:56.000 --> 00:17:58.000
+Então, pessoal, vamos continuar
+
+446
+00:17:58.000 --> 00:18:00.000
+essa saga. É isso aí e até a próxima.
+

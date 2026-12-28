@@ -1,0 +1,35 @@
+---
+tipo: aula
+curso: "Full Cycle 3.0"
+disciplina: "Admin catalogo de vídeo - Codeflix - PHP"
+modulo: "Testes de integração casos de uso vídeos"
+aula: 6
+titulo: "Usar provider para variar as possibilidades dos testes"
+duracao: "06:14"
+status: transcrita
+conteudo_id: 8999
+video_id: "a0955b6f-03a2-42aa-9bde-d21701fc6e3b"
+temas: []
+---
+
+# Usar provider para variar as possibilidades dos testes
+
+[Full Cycle 3.0](../../00-full-cycle-3.md) › [Admin catalogo de vídeo - Codeflix - PHP](../f338-admin-catalogo-de-video-codeflix-php.md) › [Testes de integração casos de uso vídeos](f338-m31-testes-de-integracao-casos-de-uso-videos.md)
+
+← [Testar use case com arquivos](../m31-testes-de-integracao-casos-de-uso-videos/f338-m31-a05-testar-use-case-com-arquivos.md) · [Usar provider para variar as possibilidades dos testes com arquivos](../m31-testes-de-integracao-casos-de-uso-videos/f338-m31-a07-usar-provider-para-variar-as-possibilidades-dos.md) →
+
+## Transcrição
+
+**[00:00]** Agora, o que a gente vai fazer? Nós vamos testar as possibilidades diferentes. No caso aqui, a gente tem que mesmo pensar em estratégia. Quando eu vou testar a possibilidade diferente, o que eu preciso testar? Preciso testar o título? Poderia. Preciso testar a description? Poderia. O ano de lançamento, a oração, o opening? Poderia. O que é mais interessante pra gente porque tem uma dinâmica bem legal. A gente pode testar categorias, castmembers, genres, categorias de novo, repetindo, videofiles. Ou seja, eu vou testar isso. Então, eu vou trabalhar, vou limitar minhas possibilidades a essas partes que são mais dinâmicas, que é o que eu realmente preciso validar aqui. Isso daqui dificilmente vai dar problema. Dificilmente, porque a gente já tem o nosso teste de integração, da camada de repositório que já garante que funciona certinho. Então, eu sigo em paz em relação a isso. A gente garantiu também que passei algo. Quando me devolveu, devolveu essa mesma coisa? Então, dificilmente eu vou ter algum bug nesse processo. Então, eu estou em paz em relação a isso e eu vou trabalhar as possibilidades em relação a esses outros itens aqui. Então, vamos começar aqui por categorias, genres e castmembers, que são os IDs que eu recebo. A gente está gerando os valores aqui, simplesmente gerando a quantidade e para fazer esse nosso teste, eu vou trabalhar com o Provider. A gente já fez isso antes, eu vou repetir agora esse mesmo processo. Eu vou criar aqui um método que pode ser protegido, vou chamar ele de Provider, ou pode chamar de VideoProvider, o que você quiser. Vou deixar simplesmente Provider, falar que vai retornar um Array. Aqui eu retorno um Array e agora a gente começa a retornar as informações. Então, a primeira coisa que eu vou retornar aqui, o que eu preciso?
+
+**[01:45]** Eu vou precisar da quantidade de categorias que eu quero que gere, até mesmo para verificar se está gerando certinho. Então, eu vou receber esse parâmetro aqui, que vai vir do nosso Provider. Vamos ver se eu só defini o Provider aqui. Vamos que nós temos o nosso DataProvider, que vai ser justamente o nosso Provider. Vou chamar de DataProvider, acho que é o mais diferente desse nome. Só o Provider mesmo, para ficar diferente. Então, o primeiro parâmetro que eu vou receber vai ser um inteiro, chamado Categories, ou quantidade de categorias. Poderia deixar um valor defuse, caso eu quisesse. Então, aqui no nosso Provider, eu vou passar então o primeiro parâmetro, vou deixar com um nome. Eu poderia simplesmente passar aqui o valor, sendo, por exemplo, 1. Poderia passar 2, assim por diante, mas eu particularmente gosto de trabalhar com array e com key. Então, aqui eu vou passar Categories, para ficar bem claro. Quantidade 1. Beleza? O próximo, Generous e CastMembers, vamos fazer a mesma coisa. Então, Int Generous e Int CastMembers. Perfeito. Então, aqui eu vou passar também no nosso Provider, CastMembers e Generous. Só que eu vou passar 3, 3, 3. Aí eu posso falar na descrição, essa descrição é importante, para caso já era um Acception, para a gente saber exatamente qual é o Provider que gerou esse Acception. Aqui eu posso falar, test with all IDs. Ou seja, com os 3 IDs, tanto de Categories, Generous e CastMembers.
+
+**[03:32]** Aí depois a gente pode testar a possibilidade de onde eu passo Categories, onde eu passo Generous, assim por diante. Então, o nosso Provider vai garantir essa dinâmica. Então, agora, o que a gente vai fazer? Eu venho aqui e pego as nossas Categories, e aqui no nosso Vector, eu passo ela aqui. Então, se eu passar 0, vai criar nenhuma. Se eu passar 1, vai criar 1. Se eu passar 2, vai criar 2. Se eu passar 10, vai criar 10. Então, aqui eu passo Generous, e aqui eu passo CastMembers, que tem no caso a quantidade. Agora, no final, basta simplesmente, ao invés de fazer um count, no nosso nosso entrada, poderia fazer dessa forma aqui, mas tem o mesmo princípio. Poderia até fazer um equals aqui também. Vou fazer os dois, para a gente ter uma dinâmica bem interessante. Então, o que eu vou fazer?
+
+**[04:18]** A quantidade tem que ser, a gente já tem a quantidade agora em Categories, agora eu tenho a quantidade em CastMembers, em Generous, desculpa, e eu tenho a quantidade em CastMembers. Vou rodar aqui, para ver se continua tudo certo, já estou utilizando os Provider, CTRL ALT F, passou bonitinho, maravilha. Porém, agora a gente já tem uma dinâmica onde eu posso testar várias possibilidades. Eu vou aumentar a cobertura de teste aqui. Agora eu vou usar o index, assert equals, vou utilizar essa opção, é meio caro isso. Então, o que é que é esperado? A gente pode pegar o nosso input, para verificar se está retornando a mesma coisa, esse equals aqui é simplesmente para a gente validar. Estou validando o input, eu passei três categorias, ainda vou ter as mesmas três categorias, então eu vou usar um dos segmentais. Vamos agora fazer esse teste para Generous, e para CastMembers. CTRL ALT F, perfeito, então veja que aumentou ali a quantidade de assertões, com mais três, e passou. A vantagem do Provider é que agora eu posso vir aqui, e criar com outras possibilidades. Vou criar só dois, para não confundir, depois a gente vai mexer nessa carinha aqui. Agora eu vou testar com, with, AssertEquals, Generous, e CastMembers eu vou passar zero. Então veja que eu já mudei as possibilidades. CTRL ALT F, e veja
+
+**[05:58]** que aumentou a quantidade de assertões, e todas passaram. Então nesse caso aqui, eu estou passando agora, três categorias, três Generous e zero CastMembers, e funcionou certinho. Então com o Provider aqui já deu uma dinâmica bem interessante, e agora o céu é o limite para a gente testar várias variações, várias possibilidades.
+
+---
+
+← [Testar use case com arquivos](../m31-testes-de-integracao-casos-de-uso-videos/f338-m31-a05-testar-use-case-com-arquivos.md) · [Usar provider para variar as possibilidades dos testes com arquivos](../m31-testes-de-integracao-casos-de-uso-videos/f338-m31-a07-usar-provider-para-variar-as-possibilidades-dos.md) →

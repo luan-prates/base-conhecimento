@@ -1,0 +1,790 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:01.700
+Salve-das, beleza?
+
+2
+00:00:01.840 --> 00:00:05.000
+Conte-nos, saiba que nós somos o Flixus Team do catálogo.
+
+3
+00:00:05.140 --> 00:00:08.000
+Uma vez agora que o Unit of Your Work
+
+4
+00:00:08.140 --> 00:00:10.500
+tem acesso a todos os agregados
+
+5
+00:00:10.640 --> 00:00:13.100
+que estão fazendo parte da regra de negócios,
+
+6
+00:00:13.240 --> 00:00:14.900
+ele rastreia, ele armazena,
+
+7
+00:00:15.040 --> 00:00:17.800
+a gente conhece todos esses agregados,
+
+8
+00:00:17.940 --> 00:00:20.700
+ali na camada de aplicação,
+
+9
+00:00:20.840 --> 00:00:23.100
+onde estão os nossos use cases,
+
+10
+00:00:23.240 --> 00:00:26.500
+nós temos que ter algum agente, algum serviço
+
+11
+00:00:27.040 --> 00:00:30.760
+que vai pegar esses agregados do Unit of Your Work
+
+12
+00:00:30.900 --> 00:00:33.240
+e vai começar a despachar esses eventos
+
+13
+00:00:33.360 --> 00:00:36.960
+para que os ouvintes sejam notificados.
+
+14
+00:00:37.100 --> 00:00:38.960
+Então, bora aqui para o VSCode,
+
+15
+00:00:39.100 --> 00:00:41.100
+que vai ser um pouco daquela ideia
+
+16
+00:00:41.240 --> 00:00:45.040
+que a gente já fez com o próprio Aggregate Route.
+
+17
+00:00:45.160 --> 00:00:48.500
+Nós não temos o nosso mediator local,
+
+18
+00:00:48.640 --> 00:00:51.760
+então, o padrão mediator que coordena
+
+19
+00:00:52.540 --> 00:00:54.740
+a notificação entre os vários objetos,
+
+20
+00:00:54.800 --> 00:00:56.740
+nós vamos ter agora o mediator
+
+21
+00:00:56.880 --> 00:01:00.240
+para poder lidar ali na camada de aplicação.
+
+22
+00:01:01.400 --> 00:01:03.700
+Aí, então, eu vou criar um cara
+
+23
+00:01:04.880 --> 00:01:07.080
+aqui na parte de shared.
+
+24
+00:01:07.440 --> 00:01:09.600
+A gente tem a parte de eventos aqui,
+
+25
+00:01:09.740 --> 00:01:10.740
+ele tem a ver com...
+
+26
+00:01:10.880 --> 00:01:12.800
+Eu vou colocar uma parte de domínio em eventos
+
+27
+00:01:12.940 --> 00:01:14.940
+para ficar fácil de achar.
+
+28
+00:01:15.400 --> 00:01:20.800
+Então, eu vou chamar ele aqui de mediator,
+
+29
+00:01:20.940 --> 00:01:24.240
+ou a gente poderia colocar talvez um domain mediator.
+
+30
+00:01:25.740 --> 00:01:28.100
+Domain event mediator.
+
+31
+00:01:34.340 --> 00:01:40.600
+Então, eu vou ter um export domain event mediator.
+
+32
+00:01:41.880 --> 00:01:44.800
+Esse camaradinha vai receber aqui no construtor
+
+33
+00:01:46.600 --> 00:01:48.400
+o event emitter do Node.
+
+34
+00:01:49.400 --> 00:01:50.800
+A gente já usou ele aqui,
+
+35
+00:01:51.100 --> 00:01:55.260
+mas a gente está utilizando o event emitter 2,
+
+36
+00:01:57.060 --> 00:01:59.260
+que é mais eficiente, tem outras possibilidades,
+
+37
+00:01:59.400 --> 00:02:01.560
+mas é construído ali em cima do event emitter do Node.
+
+38
+00:02:02.260 --> 00:02:03.500
+Então, a primeira coisa,
+
+39
+00:02:04.200 --> 00:02:06.960
+eu vou registrar um listener
+
+40
+00:02:08.800 --> 00:02:10.360
+que vai ouvir um evento.
+
+41
+00:02:10.500 --> 00:02:12.160
+O evento vai ser a referência,
+
+42
+00:02:12.300 --> 00:02:14.760
+o nome da própria classe do evento.
+
+43
+00:02:14.900 --> 00:02:19.060
+Então, eu vou receber aqui qual é o evento que eu quero ouvir
+
+44
+00:02:20.060 --> 00:02:22.320
+e o handler que vai ser executado,
+
+45
+00:02:23.360 --> 00:02:24.420
+que eu vou colocar como N,
+
+46
+00:02:24.560 --> 00:02:28.720
+mas vai acabar sendo um método
+
+47
+00:02:28.860 --> 00:02:30.820
+que vai executar quando esse evento acontecer.
+
+48
+00:02:30.960 --> 00:02:33.620
+Então, a gente chega aqui com o event emitter on,
+
+49
+00:02:33.760 --> 00:02:36.720
+quando esse evento acontecer, eu vou executar o meu handler.
+
+50
+00:02:37.920 --> 00:02:41.320
+Acredito que isso aqui não seja novidade,
+
+51
+00:02:41.460 --> 00:02:44.120
+porque a gente já fez isso lá no agregado de vídeo.
+
+52
+00:02:44.260 --> 00:02:46.320
+Então, em algum lugar,
+
+53
+00:02:46.820 --> 00:02:49.980
+a gente vai rastrear todos os ouvintes
+
+54
+00:02:50.320 --> 00:02:51.580
+e ligá-los com os eventos,
+
+55
+00:02:51.720 --> 00:02:53.180
+eles já ficam ali preparadinhos,
+
+56
+00:02:53.320 --> 00:02:56.280
+quando acontecer o evento, ele vai ser executado.
+
+57
+00:02:57.320 --> 00:03:00.580
+Agora, eu preciso fazer a publicação dos eventos.
+
+58
+00:03:01.320 --> 00:03:06.180
+Então, eu publico eventos a partir de um agregado.
+
+59
+00:03:08.220 --> 00:03:11.180
+AggregateRoot é do tipo AggregateRoot.
+
+60
+00:03:11.980 --> 00:03:16.340
+Então, nós vamos extrair agora todos os eventos desse agregado.
+
+61
+00:03:17.280 --> 00:03:18.840
+Então, eu vou fazer aqui um for
+
+62
+00:03:18.980 --> 00:03:23.740
+para cada evento que eu tiver em Aggregate.
+
+63
+00:03:25.180 --> 00:03:28.440
+E aí, nós não temos lá os eventos aqui.
+
+64
+00:03:30.880 --> 00:03:36.740
+Esses eventos não são um set, dá para passá-los aqui no for.
+
+65
+00:03:37.580 --> 00:03:40.640
+A gente vai interagindo ou não.
+
+66
+00:03:40.840 --> 00:03:43.900
+O que ele... Ah, tá certo.
+
+67
+00:03:44.640 --> 00:03:46.200
+Então, primeira coisa,
+
+68
+00:03:47.240 --> 00:03:50.900
+eu vou pegar aqui qual é o event className,
+
+69
+00:03:52.240 --> 00:03:57.800
+que eu consigo pegar do evento constructor.name,
+
+70
+00:03:57.940 --> 00:03:59.600
+que eu tenho a instância do evento
+
+71
+00:04:00.140 --> 00:04:03.900
+que está armazenada ali na coleção de eventos do AggregateRoot.
+
+72
+00:04:04.040 --> 00:04:05.600
+Então, eu peguei o nome dele.
+
+73
+00:04:06.340 --> 00:04:09.400
+Aí, nós vamos chamar o evento emitter,
+
+74
+00:04:09.800 --> 00:04:11.660
+emit, async,
+
+75
+00:04:11.800 --> 00:04:15.760
+porque muito provavelmente esses ouvintes
+
+76
+00:04:16.100 --> 00:04:19.460
+vão executar código que vão ter promessa.
+
+77
+00:04:19.600 --> 00:04:21.960
+Então, aqui vai ter que ter um await.
+
+78
+00:04:22.400 --> 00:04:23.960
+Se eu colocar apenas o emit,
+
+79
+00:04:24.100 --> 00:04:27.160
+vamos supor que o meu método ali execute uma promessa,
+
+80
+00:04:28.100 --> 00:04:30.660
+eu tenha quatro ouvintes para aquele evento ali.
+
+81
+00:04:30.800 --> 00:04:32.060
+Eles vão executar em paralelo.
+
+82
+00:04:32.200 --> 00:04:38.660
+Aqui eu quero que cada ouvinte seja executado de forma sequencial,
+
+83
+00:04:38.760 --> 00:04:42.520
+senão a gente não teria controle sobre o que está sendo executado ali.
+
+84
+00:04:42.660 --> 00:04:48.720
+Então, eu vou emitir o evento pelo próprio nome da classe,
+
+85
+00:04:50.560 --> 00:04:56.060
+passando o objeto do evento para que o ouvinte seja notificado.
+
+86
+00:04:56.200 --> 00:05:01.520
+Então, esse nosso publish aqui, ele tem que ter esse async.
+
+87
+00:05:03.320 --> 00:05:04.320
+Beleza.
+
+88
+00:05:05.320 --> 00:05:08.280
+Então, olha só, a princípio não é muita coisa,
+
+89
+00:05:08.420 --> 00:05:14.380
+mas é um pouco complicado de colocar na cabeça
+
+90
+00:05:14.520 --> 00:05:17.580
+o que está acontecendo, de entender o que está acontecendo aqui.
+
+91
+00:05:17.720 --> 00:05:20.480
+Vamos colocar pelo menos uma pastinha de testes
+
+92
+00:05:21.860 --> 00:05:26.180
+para criar aqui um domênio,
+
+93
+00:05:27.860 --> 00:05:32.760
+event.mediator.ts e spec.
+
+94
+00:05:35.080 --> 00:05:36.080
+Esqueci.
+
+95
+00:05:37.920 --> 00:05:38.920
+Spec.
+
+96
+00:05:39.060 --> 00:05:42.260
+Então, tenho aqui o describe.
+
+97
+00:05:43.760 --> 00:05:46.580
+Vamos criar os nossos testes de unidade.
+
+98
+00:05:52.520 --> 00:05:55.720
+Aí a gente pode criar aqui um stub
+
+99
+00:05:57.120 --> 00:05:59.120
+aggregate.keyStand
+
+100
+00:06:01.420 --> 00:06:03.520
+de aggregate.root.
+
+101
+00:06:04.820 --> 00:06:08.120
+Ele vai exigir aqui duas coisas,
+
+102
+00:06:08.880 --> 00:06:11.820
+tem que implementar aqui um getEntityId,
+
+103
+00:06:11.960 --> 00:06:13.460
+vamos colocar aqui um id,
+
+104
+00:06:13.980 --> 00:06:18.980
+que vai ser um uid e apenas um name para ter alguma coisa.
+
+105
+00:06:19.320 --> 00:06:21.380
+Então, aqui a gente retorna
+
+106
+00:06:24.020 --> 00:06:27.420
+o thisId e aqui o toJson.
+
+107
+00:06:32.060 --> 00:06:33.060
+Beleza.
+
+108
+00:06:33.060 --> 00:06:38.260
+Então, vamos colocar aqui uma variável para o nosso mediator,
+
+109
+00:06:39.920 --> 00:06:44.360
+que vai ser do tipo set.
+
+110
+00:06:46.560 --> 00:06:49.060
+Estou fazendo com beforeEach para cada vez
+
+111
+00:06:49.200 --> 00:06:51.960
+ele criar a instância ali e a gente pode brincar com ela sempre.
+
+112
+00:06:52.100 --> 00:06:57.400
+Então, eu vou ter um mediator que vai ser um nil
+
+113
+00:06:57.740 --> 00:07:00.740
+da classe,
+
+114
+00:07:00.860 --> 00:07:03.460
+mas aí eu tenho que passar o event.emitter para ela.
+
+115
+00:07:04.260 --> 00:07:06.760
+Vamos colocar o event.emitter separado aqui.
+
+116
+00:07:10.060 --> 00:07:11.560
+Então, event.emitter.
+
+117
+00:07:15.560 --> 00:07:18.300
+Importei do lugar errado, tem que ser o event.emitter2.
+
+118
+00:07:19.260 --> 00:07:21.440
+Então, passamos para cá.
+
+119
+00:07:23.540 --> 00:07:24.540
+Beleza.
+
+120
+00:07:25.540 --> 00:07:28.540
+Agora, vamos fazer aqui
+
+121
+00:07:29.280 --> 00:07:35.280
+um método que ele precisa registrar handlers.
+
+122
+00:07:41.480 --> 00:07:45.000
+Aí eu chamo o meu mediator, vou fazer um register,
+
+123
+00:07:45.140 --> 00:07:47.840
+eu tenho que ter um evento aqui pelo menos acontecendo.
+
+124
+00:07:48.680 --> 00:07:52.240
+A gente nem precisa criar um método de ação aqui,
+
+125
+00:07:52.340 --> 00:07:57.840
+eu poderia colocar um action que eu recebo um name
+
+126
+00:07:59.080 --> 00:08:05.580
+e aí a gente acaba fazendo um...
+
+127
+00:08:07.280 --> 00:08:09.280
+Qual que é o método aqui? ApplyEvent.
+
+128
+00:08:09.900 --> 00:08:12.700
+Aí precisa de ter um evento, vamos criar aqui um evento.
+
+129
+00:08:16.540 --> 00:08:17.540
+Implement.
+
+130
+00:08:17.980 --> 00:08:19.440
+Aí, domain.event.
+
+131
+00:08:22.240 --> 00:08:23.440
+A gente vai precisar...
+
+132
+00:08:31.800 --> 00:08:34.440
+Quais são os dados aqui que eu não lembro de cabeça?
+
+133
+00:08:34.580 --> 00:08:35.580
+São esses aqui, né?
+
+134
+00:08:36.640 --> 00:08:46.540
+Então, esse aqui a gente já passa ali que é o UUID.
+
+135
+00:08:47.540 --> 00:08:50.540
+Aí eu tenho a data que ocorreu, eu posso gerar aqui dentro.
+
+136
+00:08:56.880 --> 00:09:00.140
+E o event.version é igual a 1.
+
+137
+00:09:00.280 --> 00:09:05.140
+Então, tem a data, tem a versão do evento.
+
+138
+00:09:05.280 --> 00:09:09.540
+Então, aqui a gente aplica o new stub.
+
+139
+00:09:10.680 --> 00:09:12.440
+Eu tenho que passar o name também.
+
+140
+00:09:13.080 --> 00:09:15.040
+Eu tenho que passar o name também.
+
+141
+00:09:15.180 --> 00:09:22.880
+Então, vamos aqui, nameString.
+
+142
+00:09:26.440 --> 00:09:28.780
+Então, aqui eu passo o thisName.
+
+143
+00:09:33.580 --> 00:09:40.340
+Então, agora aqui eu vou registrar o stub event.name
+
+144
+00:09:41.200 --> 00:09:42.600
+E aqui vem o listener.
+
+145
+00:09:46.080 --> 00:09:54.440
+Se eu quero fazer qualquer coisa, que seja um console.log da vida,
+
+146
+00:09:55.880 --> 00:09:59.940
+aqui a gente pode, na verdade, precisa publicar eventos.
+
+147
+00:10:00.080 --> 00:10:03.040
+A gente já faz um teste, não precisa ser um teste elaborado.
+
+148
+00:10:04.480 --> 00:10:09.840
+Então, a gente registrou aqui o listener no mediator.
+
+149
+00:10:11.000 --> 00:10:14.000
+Agora, eu vou fazer a geração do agregado,
+
+150
+00:10:14.140 --> 00:10:17.200
+aí eu faço aqui a action test, né?
+
+151
+00:10:17.840 --> 00:10:23.480
+Então, do mediator, eu faço o meu publish passando o meu agregado.
+
+152
+00:10:23.600 --> 00:10:26.640
+Então, isso aqui é uma promessa.
+
+153
+00:10:28.280 --> 00:10:29.280
+Vamos executar.
+
+154
+00:10:31.240 --> 00:10:36.280
+Vou até rodar aqui com esse teste do console.
+
+155
+00:10:36.600 --> 00:10:38.640
+Como que a gente garante que isso aqui está ok?
+
+156
+00:10:39.240 --> 00:10:43.780
+Eu posso colocar aqui que a gente espera, pelo menos, uma acertação.
+
+157
+00:10:50.380 --> 00:10:51.500
+Então, olha só, deu certo.
+
+158
+00:10:51.640 --> 00:10:55.300
+Se eu colocar aqui o teste 1, ele vai dar errado.
+
+159
+00:10:56.580 --> 00:10:58.900
+Então, significa que quando ele publicou,
+
+160
+00:10:59.980 --> 00:11:04.040
+o ouvinte, que ele tem que estar registrado antecipadamente,
+
+161
+00:11:04.780 --> 00:11:06.380
+recebe a notificação.
+
+162
+00:11:06.720 --> 00:11:10.340
+E aí, a gente pode trabalhar com algo mais elaborado,
+
+163
+00:11:10.480 --> 00:11:13.420
+como uma classe, como é tudo rendo, fazer outras coisas.
+
+164
+00:11:13.880 --> 00:11:15.580
+A gente vai acabar fazendo dessa forma,
+
+165
+00:11:15.720 --> 00:11:17.320
+mas aqui é só para entender de fato.
+
+166
+00:11:17.440 --> 00:11:21.520
+Então, o agregado pode ter 500 eventos
+
+167
+00:11:21.640 --> 00:11:25.640
+e a gente acaba fazendo a publicação de todos.
+
+168
+00:11:25.780 --> 00:11:28.680
+Então, vai ser esse domain event mediator
+
+169
+00:11:28.820 --> 00:11:31.420
+que nós vamos usar na camada de aplicação
+
+170
+00:11:31.540 --> 00:11:33.240
+para poder propagar os eventos.
+
+171
+00:11:34.180 --> 00:11:37.780
+E nós temos um evento, principalmente, para ser propagado...
+
+172
+00:11:37.900 --> 00:11:40.580
+Na verdade, são quantos eventos que a gente tem em vídeo?
+
+173
+00:11:42.740 --> 00:11:45.680
+Camada de domínio, nós temos os dois eventos.
+
+174
+00:11:45.800 --> 00:11:47.500
+Quando o vídeo é criado,
+
+175
+00:11:49.100 --> 00:11:54.380
+a aplicação do encoder não vai precisar dela
+
+176
+00:11:54.500 --> 00:11:58.780
+porque a gente não vai ter o pilote na criação,
+
+177
+00:11:58.900 --> 00:12:00.880
+mas esse evento aqui vai ser o principal
+
+178
+00:12:00.940 --> 00:12:04.220
+que vai acabar notificando lá a outra aplicação
+
+179
+00:12:04.340 --> 00:12:08.020
+que nós temos um novo pilote que aconteceu.
+
+180
+00:12:08.140 --> 00:12:10.340
+Mas isso aqui já deixa muito claro.
+
+181
+00:12:10.480 --> 00:12:12.820
+Então, posso registrar vários ouvintes
+
+182
+00:12:13.680 --> 00:12:17.140
+para o mesmo evento, para outros eventos e tudo mais.
+
+183
+00:12:19.020 --> 00:12:21.080
+E aí, a gente vai executando o que quiser.
+
+184
+00:12:21.220 --> 00:12:23.480
+Então, aqui é o que é importante,
+
+185
+00:12:23.620 --> 00:12:26.140
+aqui não está como promessa,
+
+186
+00:12:26.280 --> 00:12:30.220
+mas se eu tivesse, por exemplo, vários eventos sendo registrados,
+
+187
+00:12:30.980 --> 00:12:32.540
+daria até para a gente poder brincar
+
+188
+00:12:32.680 --> 00:12:36.140
+para ver se eles executam sequencialmente,
+
+189
+00:12:37.640 --> 00:12:41.940
+mas eu preciso que esse aqui execute e depois esse aqui execute,
+
+190
+00:12:42.080 --> 00:12:44.880
+porque a gente está executando várias coisas ao mesmo tempo
+
+191
+00:12:45.020 --> 00:12:46.820
+no decorrer da regra de negócio
+
+192
+00:12:46.940 --> 00:12:50.140
+e não pede totalmente o controle sobre o que está acontecendo.
+
+193
+00:12:50.280 --> 00:12:51.740
+Vou até deixar com o async
+
+194
+00:12:52.220 --> 00:12:56.940
+para passar aqui o teste com a promessa.
+
+195
+00:12:57.080 --> 00:12:58.140
+Show de bola, pessoal.
+
+196
+00:12:58.280 --> 00:12:59.880
+Então, vamos continuando aqui a nossa saga.
+
+197
+00:12:59.880 --> 00:13:01.940
+É isso aí e até a próxima.
+

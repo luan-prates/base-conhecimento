@@ -1,0 +1,578 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.000
+Finalmente, agora depois que a gente fez todas aquelas configurações que a gente tinha que fazer,
+
+2
+00:00:04.000 --> 00:00:08.000
+fez toda a configuração do VST Code, instalou todos os atalhos, fez tudo o que tinha que fazer,
+
+3
+00:00:08.000 --> 00:00:14.000
+ou seja, todo aquele trabalho verboso, agora nós vamos efetivamente implementar a nossa camada de infra.
+
+4
+00:00:14.000 --> 00:00:19.000
+Quero novamente ressaltar que a camada de infra é o próprio Largo, ou seja,
+
+5
+00:00:19.000 --> 00:00:22.000
+o próprio esqueleto do Largo, ele é a camada de infra.
+
+6
+00:00:22.000 --> 00:00:26.000
+É muito comum, por exemplo, você ter uma camada de infra quando você trabalha com o DDB.
+
+7
+00:00:26.000 --> 00:00:31.000
+Então você tem ali o domínio, os IKs, que é o Application, e a infra.
+
+8
+00:00:31.000 --> 00:00:33.000
+É muito comum ter essa subdivisão.
+
+9
+00:00:33.000 --> 00:00:38.000
+No caso de um projeto robusto, como o Largo já traz uma arquitetura, ou seja, um esqueleto pronto,
+
+10
+00:00:38.000 --> 00:00:42.000
+a nossa camada de infra, lógico, é o próprio Largo.
+
+11
+00:00:42.000 --> 00:00:47.000
+Eu até posso trabalhar aqui dentro de source, criar um subdiretório infra, jogar as coisas pra lá,
+
+12
+00:00:47.000 --> 00:00:51.000
+nossos repositores e tudo mais, mas o nosso trabalho vai ficar muito mais verboso,
+
+13
+00:00:51.000 --> 00:00:55.000
+o que no final das contas não justifica, considerando que o próprio Largo, de certa forma,
+
+14
+00:00:55.000 --> 00:00:58.000
+ele já é, sim, a nossa camada de infra.
+
+15
+00:00:58.000 --> 00:01:01.000
+E a gente vai implementar isso a partir de agora.
+
+16
+00:01:01.000 --> 00:01:03.000
+Então bora lá.
+
+17
+00:01:03.000 --> 00:01:06.000
+A primeira coisa que a gente vai fazer é criar o nosso Model.
+
+18
+00:01:06.000 --> 00:01:09.000
+Esse Model aqui, ele não é a entidade, é o Model.
+
+19
+00:01:09.000 --> 00:01:13.000
+É muito conhecido também o Model como entidade, a gente trata muito isso.
+
+20
+00:01:13.000 --> 00:01:18.000
+Mas, pensando aqui no DDB, nossa entidade, ela representa o coração da aplicação.
+
+21
+00:01:18.000 --> 00:01:23.000
+E agora a gente tem um Model, uma classe, que está ligada diretamente com a tabela do banco.
+
+22
+00:01:23.000 --> 00:01:26.000
+Agora sim, ela tem a parte de persistência.
+
+23
+00:01:26.000 --> 00:01:31.000
+Então agora sim, a entidade, nesse caso aqui que é um Model, ele está ligado ao banco.
+
+24
+00:01:31.000 --> 00:01:34.000
+É um requisito técnico do nosso projeto.
+
+25
+00:01:34.000 --> 00:01:37.000
+Vamos abrir aqui o terminal, CTRL J.
+
+26
+00:01:39.000 --> 00:01:41.000
+Vou lá dentro do meu container, certinho.
+
+27
+00:01:41.000 --> 00:01:43.000
+Já trabalhei com o remote container.
+
+28
+00:01:43.000 --> 00:01:46.000
+E agora o que a gente vai fazer?
+
+29
+00:01:46.000 --> 00:01:49.000
+Vou então criar o nosso Model e criar também o nosso arquivo de Migration.
+
+30
+00:01:49.000 --> 00:01:52.000
+A gente já sabe que a explicação está conectada ao banco, está tudo certinho.
+
+31
+00:01:52.000 --> 00:01:55.000
+Vamos pegar o PHP.
+
+32
+00:01:55.000 --> 00:01:59.000
+Model, vou criar aqui o Model de categoria.
+
+33
+00:01:59.000 --> 00:02:03.000
+E passar o parâmetro "-m", para criar também um arquivo de Migration correspondente.
+
+34
+00:02:03.000 --> 00:02:07.000
+Vamos aqui, criou dentro de Models, nosso Model de categoria.
+
+35
+00:02:07.000 --> 00:02:09.000
+Perfeito.
+
+36
+00:02:09.000 --> 00:02:12.000
+E dentro de Database, Migrations, nosso arquivo de Migration.
+
+37
+00:02:12.000 --> 00:02:15.000
+Deixa eu dar um CTRL B, para prestar atenção.
+
+38
+00:02:15.000 --> 00:02:17.000
+Depois eu vou prestar atenção no nosso terminal, CTRL J.
+
+39
+00:02:17.000 --> 00:02:19.000
+E o que a gente vai ter aqui?
+
+40
+00:02:19.000 --> 00:02:25.000
+Primeira coisa, eu não vou trabalhar com o ID, a gente vai trabalhar com o UID.
+
+41
+00:02:26.000 --> 00:02:30.000
+Então esse cara aqui vai ser do tipo ID.
+
+42
+00:02:30.000 --> 00:02:35.000
+Aí tem essas questões também, que a gente tem que fazer o caching depois.
+
+43
+00:02:36.000 --> 00:02:40.000
+Ele vai ser do tipo Index, é importante isso.
+
+44
+00:02:40.000 --> 00:02:45.000
+Na realidade nem é Index, eu tenho que falar que é Primary, ou seja, a chave primária.
+
+45
+00:02:45.000 --> 00:02:49.000
+E o nome da coluna vai ser ID, só que ela é do tipo UID.
+
+46
+00:02:49.000 --> 00:02:50.000
+Legal.
+
+47
+00:02:50.000 --> 00:02:52.000
+Próxima coisa que a gente tem aqui também.
+
+48
+00:02:52.000 --> 00:02:56.000
+O Name, vai ser um tipo String mesmo.
+
+49
+00:02:56.000 --> 00:02:58.000
+O que mais?
+
+50
+00:02:58.000 --> 00:03:01.000
+Teremos a nossa Description.
+
+51
+00:03:05.000 --> 00:03:07.000
+Teremos também o nosso Executive.
+
+52
+00:03:07.000 --> 00:03:11.000
+Esse aqui, lembrando que é Description, ele é enchimento opcional, no label.
+
+53
+00:03:16.000 --> 00:03:18.000
+E o Executive é do tipo Boolean.
+
+54
+00:03:23.000 --> 00:03:29.000
+Boolean, chamada Executive, não vai ser default NULL.
+
+55
+00:03:29.000 --> 00:03:32.000
+E o valor default vai ser TRUE.
+
+56
+00:03:33.000 --> 00:03:34.000
+Legal.
+
+57
+00:03:35.000 --> 00:03:37.000
+O nome não precisa ser único, nem nada tipo.
+
+58
+00:03:37.000 --> 00:03:41.000
+E aqui, opcionalmente, a gente vai trabalhar também com o Delete Cascade.
+
+59
+00:03:41.000 --> 00:03:42.000
+Fica opcional.
+
+60
+00:03:42.000 --> 00:03:44.000
+Delete Cascade não, desculpa.
+
+61
+00:03:44.000 --> 00:03:46.000
+O nosso Soft Delete.
+
+62
+00:03:46.000 --> 00:03:49.000
+Ou seja, a gente vai ter aquela coluna, chamada LeapTet,
+
+63
+00:03:49.000 --> 00:03:53.000
+que ele vai simplesmente preencher o valor dela para indicar que esse valor foi deletado.
+
+64
+00:03:53.000 --> 00:03:56.000
+E automaticamente, o Laravel já tem Middles globais,
+
+65
+00:03:56.000 --> 00:04:01.000
+e já filtra as categorias, os registros, eliminando todos aqueles que não foram deletados.
+
+66
+00:04:01.000 --> 00:04:05.000
+Ou seja, o valor dessa coluna é o valor default, que é NULL.
+
+67
+00:04:06.000 --> 00:04:09.000
+Vamos trabalhar com o nosso Soft Delete.
+
+68
+00:04:16.000 --> 00:04:17.000
+Apenas isso.
+
+69
+00:04:17.000 --> 00:04:20.000
+Acredito que a estrutura aqui está certinha.
+
+70
+00:04:20.000 --> 00:04:23.000
+Daqui a pouco a gente termina o trabalho do nosso módulo.
+
+71
+00:04:28.000 --> 00:04:30.000
+E agora, o que a gente faz?
+
+72
+00:04:31.000 --> 00:04:34.000
+Com o CTRL J, abre aqui o nosso terminal de novo.
+
+73
+00:04:35.000 --> 00:04:37.000
+E vou criar essa tabela.
+
+74
+00:04:37.000 --> 00:04:39.000
+Pegue a plate item, Migrate.
+
+75
+00:04:39.000 --> 00:04:41.000
+Criou a tabela certinho.
+
+76
+00:04:43.000 --> 00:04:45.000
+Vou abrir mais uma vez aquele arquivinho.
+
+77
+00:04:52.000 --> 00:04:54.000
+Equalize aqui.
+
+78
+00:04:54.000 --> 00:04:56.000
+Esse criou a tabela certinho.
+
+79
+00:04:56.000 --> 00:04:59.000
+Só estou conferindo mesmo, para ter certeza.
+
+80
+00:04:59.000 --> 00:05:01.000
+E está aqui.
+
+81
+00:05:02.000 --> 00:05:04.000
+Nossa tabela vai se estruturar exatamente como a gente precisa.
+
+82
+00:05:04.000 --> 00:05:06.000
+Inclusive o nosso deletado.
+
+83
+00:05:06.000 --> 00:05:07.000
+Que é um opcional.
+
+84
+00:05:07.000 --> 00:05:10.000
+Não entra aqui na regra do nosso projeto.
+
+85
+00:05:12.000 --> 00:05:14.000
+E para finalizar, o que a gente tem que fazer?
+
+86
+00:05:14.000 --> 00:05:18.000
+Eu posso declarar aqui o nome da coluna, ou seja, o nome da tabela que esse módulo aqui apresenta.
+
+87
+00:05:18.000 --> 00:05:19.000
+Mas não precisa.
+
+88
+00:05:19.000 --> 00:05:23.000
+Por default, nossa módulo categória vai dar ligado com a tabela categórias.
+
+89
+00:05:23.000 --> 00:05:25.000
+Nem precisa.
+
+90
+00:05:25.000 --> 00:05:27.000
+E o que a gente pode fazer aqui?
+
+91
+00:05:27.000 --> 00:05:30.000
+Eu tenho que passar a nossa fila boa.
+
+92
+00:05:32.000 --> 00:05:35.000
+Para indicar quais colunas podem ser preenchidas.
+
+93
+00:05:35.000 --> 00:05:37.000
+Vamos lá, pode preencher a coluna ID.
+
+94
+00:05:37.000 --> 00:05:39.000
+Isso que vai ser importante, porque se a ID já vem...
+
+95
+00:05:39.000 --> 00:05:41.000
+Como ela é uma ID, não vai ter perigo de questões de segurança.
+
+96
+00:05:41.000 --> 00:05:43.000
+Não tem problema.
+
+97
+00:05:43.000 --> 00:05:45.000
+Mas porque se a ID já vai vindo da nossa entidade.
+
+98
+00:05:45.000 --> 00:05:47.000
+Lá da nossa camada de domínio.
+
+99
+00:05:47.000 --> 00:05:49.000
+Então ele já traz essa ID aqui para me inserir.
+
+100
+00:05:50.000 --> 00:05:52.000
+Vai falar que pode inserir o name.
+
+101
+00:05:53.000 --> 00:05:55.000
+A description.
+
+102
+00:05:57.000 --> 00:05:59.000
+E o executive.
+
+103
+00:05:59.000 --> 00:06:01.000
+Perfeito.
+
+104
+00:06:03.000 --> 00:06:07.000
+A gente pode fazer o caching também, porque essa coluna aqui é do tipo string.
+
+105
+00:06:07.000 --> 00:06:11.000
+Ou seja, o ID, no caso do PHP, não tem um tipo específico para trabalhar com o ID.
+
+106
+00:06:11.000 --> 00:06:14.000
+Então, logo, ele lida com o ID com o tipo string.
+
+107
+00:06:14.000 --> 00:06:19.000
+Então, vou fazer o caching deste velho aqui para indicar que é um tipo string.
+
+108
+00:06:20.000 --> 00:06:22.000
+Então aqui eu faço um protect.
+
+109
+00:06:23.000 --> 00:06:25.000
+E passo aqui o cache.
+
+110
+00:06:25.000 --> 00:06:27.000
+Ou seja, eu fiz o cache de todos esses velhos aqui.
+
+111
+00:06:27.000 --> 00:06:29.000
+Eu sei cache.
+
+112
+00:06:29.000 --> 00:06:31.000
+Todas as colunas.
+
+113
+00:06:31.000 --> 00:06:33.000
+Vamos falar que a coluna ID.
+
+114
+00:06:33.000 --> 00:06:35.000
+Ela é do tipo string.
+
+115
+00:06:37.000 --> 00:06:39.000
+E a coluna executive.
+
+116
+00:06:40.000 --> 00:06:42.000
+Ela é do tipo boolean.
+
+117
+00:06:42.000 --> 00:06:44.000
+Ele vai fazer esse caching para a gente automar.
+
+118
+00:06:44.000 --> 00:06:46.000
+As outras eu podia fazer o cache de date.
+
+119
+00:06:46.000 --> 00:06:48.000
+Mas, por default, a árvore vai dizer que não tem necessidade.
+
+120
+00:06:48.000 --> 00:06:52.000
+Eu também vou declarar aqui para falar que esse ID não é auto-incremente.
+
+121
+00:06:52.000 --> 00:06:54.000
+Porque depois ela vai tentar auto-incrementar.
+
+122
+00:06:54.000 --> 00:06:57.000
+Ou seja, 0, 1, 2, 3, assim por diante.
+
+123
+00:06:57.000 --> 00:07:00.000
+Como é o valor do ID, então não tem isso.
+
+124
+00:07:02.000 --> 00:07:04.000
+Eu faço o replace da nossa propriedade.
+
+125
+00:07:04.000 --> 00:07:06.000
+Do tributo.
+
+126
+00:07:08.000 --> 00:07:10.000
+Chamado incrementing.
+
+127
+00:07:10.000 --> 00:07:12.000
+Incrementing.
+
+128
+00:07:14.000 --> 00:07:16.000
+E passo o valor.
+
+129
+00:07:18.000 --> 00:07:22.000
+O branquinho desses velhos aqui está lá no nosso módulo.
+
+130
+00:07:22.000 --> 00:07:24.000
+Legal?
+
+131
+00:07:30.000 --> 00:07:32.000
+E isso está feito.
+
+132
+00:07:32.000 --> 00:07:34.000
+O nosso módulo está pronto.
+
+133
+00:07:34.000 --> 00:07:36.000
+Inicialmente é isso que eu preciso.
+
+134
+00:07:36.000 --> 00:07:38.000
+E a partir disso a gente já consegue trabalhar.
+
+135
+00:07:38.000 --> 00:07:40.000
+Vamos fazer um teste de unidade aqui para os nossos módulos.
+
+136
+00:07:40.000 --> 00:07:42.000
+Para garantir que vai ter todos os atributos certinhos.
+
+137
+00:07:42.000 --> 00:07:44.000
+Para garantir que vai ter essa propriedade.
+
+138
+00:07:44.000 --> 00:07:46.000
+Vou mostrar depois nesse esquema bem interessante.
+
+139
+00:07:46.000 --> 00:07:52.000
+Onde a gente consegue criar, por exemplo, uma classe por tipo abstrata.
+
+140
+00:07:52.000 --> 00:07:56.000
+E eu garanto que todos os nossos módulos serão esses velhos.
+
+141
+00:07:56.000 --> 00:08:00.000
+Ou seja, o nosso fillable, o incrementing, o caching, e assim por diante.
+
+142
+00:08:00.000 --> 00:08:02.000
+E implementa também até as threads.
+
+143
+00:08:02.000 --> 00:08:04.000
+Isso vai ser importante para a gente.
+
+144
+00:08:04.000 --> 00:08:06.000
+Então, é isso aí. Bora!
+

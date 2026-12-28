@@ -1,0 +1,290 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.000
+Olá, seja muito bem-vindo a mais uma aula aqui do nosso curso. E na aula de hoje nós vamos começar a falar sobre data loaders.
+
+2
+00:00:06.000 --> 00:00:09.000
+Nós vamos entender qual o problema que os data loaders podem resolver.
+
+3
+00:00:09.000 --> 00:00:14.000
+Primeiro vamos voltar nos conceitos de GraphQL e entender a seguinte possibilidade.
+
+4
+00:00:14.000 --> 00:00:21.000
+Nós podemos em uma única requisição, em um único request, fazer chamadas a mesma query diversas vezes.
+
+5
+00:00:21.000 --> 00:00:24.000
+Então nós temos aqui, como exemplo, a query hero.
+
+6
+00:00:24.000 --> 00:00:32.000
+Essa query espera um parâmetro, que é o parâmetro episode, e ela nos retorna qual é o herói relacionado àquele episódio.
+
+7
+00:00:32.000 --> 00:00:38.000
+Nós poderíamos aqui, por exemplo, fazer uma requisição para obter o herói do episódio empire,
+
+8
+00:00:38.000 --> 00:00:42.000
+e depois fazer uma outra requisição para obter o herói do episódio jedi.
+
+9
+00:00:42.000 --> 00:00:48.000
+Mas, para facilitar, para nós termos uma melhor performance, nós podemos fazer isso em uma única requisição.
+
+10
+00:00:48.000 --> 00:00:56.000
+Basta nós especificarmos um alias para cada uma dessas queries, e aí o back-end vai nos retornar essas duas informações,
+
+11
+00:00:56.000 --> 00:01:01.000
+o resultado dessas duas queries, também em um único response, como nós temos aqui.
+
+12
+00:01:01.000 --> 00:01:07.000
+Beleza, nada demais. Da forma como nós construímos as nossas queries até aqui, nós podemos fazer algo semelhante.
+
+13
+00:01:07.000 --> 00:01:14.000
+Nós podemos fazer uma busca, ou fazer diversas buscas, diferentes em uma única requisição.
+
+14
+00:01:14.000 --> 00:01:20.000
+Qual é o problema disso? O problema é que nós vamos ter ali uma ida ao nosso banco de dados,
+
+15
+00:01:20.000 --> 00:01:27.000
+uma query lá no elasticsearch, para cada uma dessas queries, para cada um desses alias.
+
+16
+00:01:27.000 --> 00:01:33.000
+Não seria muito mais interessante se nós tivéssemos a possibilidade de agrupar todos esses parâmetros,
+
+17
+00:01:33.000 --> 00:01:38.000
+fazer uma única chamada ao nosso banco de dados, e depois retornar isso de uma única vez?
+
+18
+00:01:38.000 --> 00:01:41.000
+Bom, com certeza nós teríamos uma performance muito melhor.
+
+19
+00:01:41.000 --> 00:01:49.000
+Imagina que nós temos aqui, para essa requisição, sendo chamada essa query 20 vezes, por exemplo.
+
+20
+00:01:49.000 --> 00:01:55.000
+Imagine um cenário onde um cliente deseja fazer uma chamada em batch, ele deseja carregar os dados em batch.
+
+21
+00:01:55.000 --> 00:02:01.000
+Nós teríamos 20 vezes o nosso back-end fazendo uma requisição ao nosso banco de dados.
+
+22
+00:02:01.000 --> 00:02:07.000
+Então nós teríamos aí uma performance não tão legal. E aí que vem a ideia do data loader.
+
+23
+00:02:07.000 --> 00:02:13.000
+Com os data loaders, nós conseguimos agrupar todas essas requisições,
+
+24
+00:02:13.000 --> 00:02:17.000
+e conseguimos tratá-las como se fosse uma requisição única.
+
+25
+00:02:17.000 --> 00:02:22.000
+Por exemplo, aqui na documentação do Hot Chocolate, nós temos o GetPerson.
+
+26
+00:02:22.000 --> 00:02:25.000
+O GetPerson é uma query que recebe um ID.
+
+27
+00:02:25.000 --> 00:02:28.000
+Porém, ao invés de nós chamarmos diretamente o nosso use case,
+
+28
+00:02:28.000 --> 00:02:35.000
+nós estamos utilizando um PersonBatchDataLoader, onde nós damos um load async no ID.
+
+29
+00:02:35.000 --> 00:02:39.000
+E o que esse cara faz? O que é esse PersonBatchDataLoader?
+
+30
+00:02:39.000 --> 00:02:46.000
+Isso daqui é uma classe que implementa ou que estende BatchDataLoader de String e Person.
+
+31
+00:02:46.000 --> 00:02:53.000
+String, porque é o ID, o ID da pessoa, é o tipo do ID que nós estamos recebendo nessa query.
+
+32
+00:02:53.000 --> 00:03:00.000
+E Person, que é de fato o tipo de dados que nós estamos aqui esperando retornar nessa query.
+
+33
+00:03:00.000 --> 00:03:06.000
+E quando nós implementamos o BatchDataLoader, nós precisamos aqui implementar o método LoadBatchAsync.
+
+34
+00:03:06.000 --> 00:03:11.000
+E esse método, ele nos entrega um ReadOnlyList com todas as keys.
+
+35
+00:03:11.000 --> 00:03:16.000
+Então, quando nós damos um LoadAsync aqui, na verdade, nós estamos acumulando essas keys,
+
+36
+00:03:16.000 --> 00:03:22.000
+e depois o próprio Hot Chocolate, ele chama o LoadBatchAsync com todas as keys acumuladas.
+
+37
+00:03:22.000 --> 00:03:26.000
+E aí nós podemos ter uma chamada ao nosso repositório ou ao use case,
+
+38
+00:03:27.000 --> 00:03:31.000
+que espera uma lista de keys ao invés de um único ID, certo?
+
+39
+00:03:31.000 --> 00:03:35.000
+E aí nós precisamos transformar esse retorno aqui num Dictionary,
+
+40
+00:03:35.000 --> 00:03:40.000
+para que o Hot Chocolate saiba qual resposta é relacionada a qual ID,
+
+41
+00:03:40.000 --> 00:03:45.000
+e consiga retornar essa resposta para os alias que o cliente especificou,
+
+42
+00:03:45.000 --> 00:03:49.000
+para que a gente consiga diferenciar uma query da outra.
+
+43
+00:03:49.000 --> 00:03:52.000
+E bom, essa daqui é uma das formas que nós conseguimos fazer isso,
+
+44
+00:03:52.000 --> 00:03:55.000
+porém nós temos uma outra forma mais simples aqui,
+
+45
+00:03:55.000 --> 00:04:00.000
+que seria sem precisar criar essa classe, nós podemos utilizar um Delegate.
+
+46
+00:04:00.000 --> 00:04:06.000
+Nós utilizamos um ResolverContext, que nós recebemos aqui como parâmetro no nosso GatePerson,
+
+47
+00:04:06.000 --> 00:04:09.000
+que é injetado para nós a partir de injeção de dependência,
+
+48
+00:04:09.000 --> 00:04:14.000
+e nós utilizamos o BatchDataLoader e criamos um Delegate aqui
+
+49
+00:04:14.000 --> 00:04:18.000
+para fazer a lógica da chamada ao nosso use case, ao nosso repositório,
+
+50
+00:04:18.000 --> 00:04:21.000
+então transformarmos o resultado em um Dictionary.
+
+51
+00:04:21.000 --> 00:04:25.000
+E só essa alteração aqui já nos entrega uma performance muito melhor.
+
+52
+00:04:25.000 --> 00:04:28.000
+Bom, para nós fazermos isso para o Search,
+
+53
+00:04:28.000 --> 00:04:31.000
+eu acho que a gente não conseguiria fazer isso de uma forma muito simples,
+
+54
+00:04:31.000 --> 00:04:34.000
+porque primeiro nós estamos trabalhando com paginação diferente,
+
+55
+00:04:34.000 --> 00:04:37.000
+então como nós íamos em uma única query lá no Elasticsearch,
+
+56
+00:04:37.000 --> 00:04:41.000
+trazer resultados paginados de uma forma diferente,
+
+57
+00:04:41.000 --> 00:04:45.000
+e cada termo tem uma paginação diferente, pode ter uma ordenação diferente,
+
+58
+00:04:45.000 --> 00:04:49.000
+então assim, não compensa nós criarmos um BatchDataLoader para o Search.
+
+59
+00:04:50.000 --> 00:04:53.000
+Então eu pensei em nós criarmos um outro use case,
+
+60
+00:04:53.000 --> 00:04:57.000
+que seria um use case que faz uma busca por um Batch de IDs,
+
+61
+00:04:57.000 --> 00:05:00.000
+então um GetGeneratedByIDs,
+
+62
+00:05:00.000 --> 00:05:04.000
+e aí sim nós conseguimos com esse use case criar um DataLoader
+
+63
+00:05:04.000 --> 00:05:07.000
+para nós simplificarmos esse conceito.
+
+64
+00:05:07.000 --> 00:05:10.000
+A ideia é nós podermos fazer o seguinte,
+
+65
+00:05:10.000 --> 00:05:14.000
+nós podemos executar uma query passando o ID,
+
+66
+00:05:14.000 --> 00:05:17.000
+e nós podemos fazer isso várias vezes,
+
+67
+00:05:17.000 --> 00:05:20.000
+e quando essa requisição chegar ao nosso back-end,
+
+68
+00:05:20.000 --> 00:05:24.000
+a gente simplesmente faz uma única query ao Elasticsearch.
+
+69
+00:05:24.000 --> 00:05:29.000
+Então a ideia é essa, a ideia é nós termos um GetGeneratedByIDs,
+
+70
+00:05:29.000 --> 00:05:33.000
+nós implementarmos isso, criarmos os testes, e assim por diante.
+
+71
+00:05:33.000 --> 00:05:36.000
+Então nós começaremos a trabalhar nesse novo use case na próxima aula.
+
+72
+00:05:36.000 --> 00:05:39.000
+Eu espero que você esteja gostando, e nós nos vemos lá.
+

@@ -1,0 +1,1046 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.500
+Olá, pessoal, sejam muito bem-vindos a mais uma aula aqui do nosso curso.
+
+2
+00:00:03.500 --> 00:00:08.000
+E nós estamos chegando à etapa final do nosso desenvolvimento de Domain Events
+
+3
+00:00:08.000 --> 00:00:10.500
+para o admin do catálogo de vídeos.
+
+4
+00:00:10.500 --> 00:00:14.000
+Só para relembrar o nosso domínio, ele vai emitir um evento do tipo
+
+5
+00:00:14.000 --> 00:00:16.500
+Video Uploaded Event.
+
+6
+00:00:16.500 --> 00:00:19.500
+Este evento vai ser capturado lá no comitê da transação,
+
+7
+00:00:19.500 --> 00:00:21.500
+no nosso Unit of Work.
+
+8
+00:00:21.500 --> 00:00:25.000
+Nosso Unit of Work vai chamar o nosso Event Publisher,
+
+9
+00:00:25.500 --> 00:00:29.500
+que é responsável por obter o Event Handler
+
+10
+00:00:29.500 --> 00:00:33.000
+para este tipo específico de evento, que no nosso caso
+
+11
+00:00:33.000 --> 00:00:35.000
+vai ser um Event Handler bastante simples.
+
+12
+00:00:35.000 --> 00:00:38.500
+Ele simplesmente vai chamar o nosso Message Producer.
+
+13
+00:00:38.500 --> 00:00:41.500
+Nós já temos uma interface definida para o Message Producer.
+
+14
+00:00:41.500 --> 00:00:46.000
+Este Event Handler já está utilizando esta interface do Message Producer.
+
+15
+00:00:46.000 --> 00:00:49.500
+Porém, a implementação nós vamos criar na próxima aula.
+
+16
+00:00:49.500 --> 00:00:52.500
+Hoje eu vou mostrar para vocês como nós conseguimos
+
+17
+00:00:52.500 --> 00:00:57.000
+criar o nosso ambiente de testes para utilizar o ReptMQ localmente.
+
+18
+00:00:57.000 --> 00:01:00.000
+Nós vamos utilizar o Docker para isso.
+
+19
+00:01:00.000 --> 00:01:02.500
+Eu trouxe aqui um diagrama para vocês entenderem
+
+20
+00:01:02.500 --> 00:01:06.500
+como será feita a comunicação entre o nosso microserviço
+
+21
+00:01:06.500 --> 00:01:08.500
+e o serviço de encoder.
+
+22
+00:01:08.500 --> 00:01:11.000
+Nós vamos começar aqui na parte superior do diagrama
+
+23
+00:01:11.000 --> 00:01:13.000
+com o nosso microserviço.
+
+24
+00:01:13.000 --> 00:01:17.000
+O nosso microserviço, pessoal, vai criar uma mensagem
+
+25
+00:01:17.000 --> 00:01:21.500
+e vai passar uma Routing Key Video Created
+
+26
+00:01:21.500 --> 00:01:25.000
+para o nosso broker de mensageria, que é o ReptMQ.
+
+27
+00:01:25.000 --> 00:01:28.500
+Beleza? Nós teremos no ReptMQ uma Direct Exchange
+
+28
+00:01:28.500 --> 00:01:31.000
+com o nome Video Events.
+
+29
+00:01:31.000 --> 00:01:35.000
+E nós teremos um Binding, pessoal, um Binding para duas filas.
+
+30
+00:01:35.000 --> 00:01:37.500
+A primeira fila é a fila Video Created,
+
+31
+00:01:37.500 --> 00:01:40.500
+que está aqui na parte inferior, Video Created Kiwi.
+
+32
+00:01:40.500 --> 00:01:43.500
+E toda a mensagem que chegar no Direct Exchange
+
+33
+00:01:43.500 --> 00:01:46.500
+com a Routing Key Video Created
+
+34
+00:01:46.500 --> 00:01:48.500
+será encaminhada para essa fila.
+
+35
+00:01:48.500 --> 00:01:51.500
+Beleza? Nós temos também uma outra fila
+
+36
+00:01:51.500 --> 00:01:55.500
+aqui na parte superior, a fila Video Encoded Kiwi.
+
+37
+00:01:55.500 --> 00:01:58.000
+E essa fila, pessoal, vai receber todas as mensagens
+
+38
+00:01:58.000 --> 00:02:02.500
+que vierem com a Routing Key Video Encoded.
+
+39
+00:02:02.500 --> 00:02:05.500
+Beleza? Então, vamos seguir aqui
+
+40
+00:02:05.500 --> 00:02:08.500
+o fluxo da mensagem a partir do catálogo de vídeos.
+
+41
+00:02:08.500 --> 00:02:11.500
+Temos aqui a mensagem de Video Created
+
+42
+00:02:11.500 --> 00:02:13.500
+sendo enviada para a nossa Exchange.
+
+43
+00:02:13.500 --> 00:02:16.500
+Então, ela vai ser roteada para a fila Video Created Kiwi
+
+44
+00:02:16.500 --> 00:02:19.500
+e, por sua vez, essa mensagem vai ser consumida
+
+45
+00:02:19.500 --> 00:02:21.000
+pelo nosso serviço de encoder.
+
+46
+00:02:21.000 --> 00:02:23.500
+Esse serviço fará o encoding do vídeo
+
+47
+00:02:23.500 --> 00:02:26.500
+e, então, enviará uma mensagem
+
+48
+00:02:26.500 --> 00:02:29.500
+para a mesma Exchange, porém, agora
+
+49
+00:02:29.500 --> 00:02:32.500
+com uma Routing Key Video Encoded.
+
+50
+00:02:33.500 --> 00:02:37.000
+A Exchange, por sua vez, fará o roteamento dessa mensagem
+
+51
+00:02:37.000 --> 00:02:40.000
+para a fila Video Encoded, dizendo, olha,
+
+52
+00:02:40.000 --> 00:02:44.000
+o vídeo de ID tal já foi encodado.
+
+53
+00:02:44.000 --> 00:02:46.000
+Então, o que nós vamos fazer, pessoal?
+
+54
+00:02:46.000 --> 00:02:50.000
+Nós criaremos um consumidor em módulos futuros
+
+55
+00:02:50.000 --> 00:02:53.000
+que vai consumir mensagens dessa fila,
+
+56
+00:02:53.000 --> 00:02:56.000
+a fila Video Encoded, e, então, vai atualizar
+
+57
+00:02:56.000 --> 00:02:59.000
+o status da mídia para Encoded.
+
+58
+00:02:59.000 --> 00:03:01.500
+Beleza, pessoal? Esse é todo o fluxo.
+
+59
+00:03:01.500 --> 00:03:04.000
+Nós teremos um broker de mensageria
+
+60
+00:03:04.000 --> 00:03:06.500
+com uma única Exchange, porém,
+
+61
+00:03:06.500 --> 00:03:10.500
+duas filas sendo roteadas,
+
+62
+00:03:10.500 --> 00:03:13.000
+obtendo mensagens, na verdade,
+
+63
+00:03:13.000 --> 00:03:16.500
+foram roteadas utilizando a nossa Routing Key.
+
+64
+00:03:16.500 --> 00:03:19.000
+Pessoal, a ideia aqui não é nós entrarmos
+
+65
+00:03:19.000 --> 00:03:21.500
+nos conceitos de RAPT MQ.
+
+66
+00:03:21.500 --> 00:03:23.500
+Falando nisso, nós temos um curso aqui
+
+67
+00:03:23.500 --> 00:03:25.500
+na Full Cycle, exclusivamente
+
+68
+00:03:25.500 --> 00:03:28.500
+para nós entendermos sobre o RAPT MQ.
+
+69
+00:03:28.500 --> 00:03:31.000
+Recomendo que vocês dêem uma olhada lá.
+
+70
+00:03:31.000 --> 00:03:32.500
+A ideia é eu mostrar para vocês
+
+71
+00:03:32.500 --> 00:03:35.000
+como nós implementamos isso, tá bom?
+
+72
+00:03:35.000 --> 00:03:36.500
+E a primeira coisa que nós vamos fazer
+
+73
+00:03:36.500 --> 00:03:40.500
+é subir um container aqui no Docker
+
+74
+00:03:40.500 --> 00:03:43.000
+com o RAPT MQ rodando, beleza?
+
+75
+00:03:43.000 --> 00:03:45.000
+Eu vou fechar aqui o nosso...
+
+76
+00:03:45.000 --> 00:03:47.500
+o diagrama que foi criado.
+
+77
+00:03:47.500 --> 00:03:50.000
+E já estou aqui com a nossa Solution aberta
+
+78
+00:03:50.000 --> 00:03:51.500
+no Visual Studio.
+
+79
+00:03:51.500 --> 00:03:54.000
+Vou utilizar o Docker Compose
+
+80
+00:03:54.000 --> 00:03:56.000
+que nós já estávamos utilizando
+
+81
+00:03:56.000 --> 00:03:59.500
+para subir o nosso catálogo DB.
+
+82
+00:03:59.500 --> 00:04:03.000
+E vou criar aqui um novo service, pessoal.
+
+83
+00:04:03.000 --> 00:04:10.000
+Esse service eu chamarei de RAPT MQ.
+
+84
+00:04:10.000 --> 00:04:14.000
+Beleza. E qual será o nome do container, pessoal?
+
+85
+00:04:14.000 --> 00:04:15.500
+Vou pegar aqui.
+
+86
+00:04:15.500 --> 00:04:19.000
+Nós chamaremos este container
+
+87
+00:04:19.000 --> 00:04:23.500
+de Admin Videos RAPT MQ.
+
+88
+00:04:23.500 --> 00:04:25.500
+Nós também temos que definir a imagem.
+
+89
+00:04:25.500 --> 00:04:27.500
+A imagem que nós vamos utilizar
+
+90
+00:04:27.500 --> 00:04:32.500
+é a imagem RAPT MQ 3 Management, beleza?
+
+91
+00:04:32.500 --> 00:04:34.000
+Porque nós queremos ter acesso
+
+92
+00:04:34.000 --> 00:04:36.500
+ao Manager do RAPT MQ.
+
+93
+00:04:36.500 --> 00:04:38.500
+Eu vou mostrar para vocês como nós conseguimos acessar,
+
+94
+00:04:38.500 --> 00:04:43.000
+como nós conseguimos criar lá Exchange e filas.
+
+95
+00:04:43.000 --> 00:04:44.500
+Então, nós vamos utilizar essa imagem
+
+96
+00:04:44.500 --> 00:04:48.000
+para nós termos acesso a esse Management.
+
+97
+00:04:48.000 --> 00:04:50.500
+Nós teremos um hostname.
+
+98
+00:04:50.500 --> 00:04:55.500
+Chamaremos o hostname de RAPT MQ.
+
+99
+00:04:55.500 --> 00:04:58.500
+E nós precisamos definir algumas variáveis de ambiente, pessoal.
+
+100
+00:04:58.500 --> 00:05:03.500
+A primeira delas é qual que é o nosso default user.
+
+101
+00:05:03.500 --> 00:05:07.500
+Nós criaremos aqui um nome de usuário.
+
+102
+00:05:07.500 --> 00:05:10.500
+Bem simples, Admin Videos.
+
+103
+00:05:10.500 --> 00:05:13.500
+E também uma fila, na verdade,
+
+104
+00:05:13.500 --> 00:05:18.500
+uma senha para este usuário.
+
+105
+00:05:18.500 --> 00:05:20.500
+Bem simples também.
+
+106
+00:05:20.500 --> 00:05:21.500
+1, 2, 3, 4, 5, 6.
+
+107
+00:05:21.500 --> 00:05:23.500
+Pessoal, isto aqui não são configurações
+
+108
+00:05:23.500 --> 00:05:25.500
+de ambiente de produção, claro.
+
+109
+00:05:25.500 --> 00:05:28.500
+O mínimo aqui é da forma mais simples que eu encontrei
+
+110
+00:05:28.500 --> 00:05:31.500
+para nós rodarmos o RAPT MQ localmente.
+
+111
+00:05:31.500 --> 00:05:33.500
+Em produção, geralmente, nós já vamos ter
+
+112
+00:05:33.500 --> 00:05:35.500
+estes recursos criados.
+
+113
+00:05:35.500 --> 00:05:39.500
+Provavelmente tem um time de infraestrutura responsável
+
+114
+00:05:39.500 --> 00:05:41.500
+por fazer o gerenciamento
+
+115
+00:05:41.500 --> 00:05:43.500
+destes recursos de infraestrutura.
+
+116
+00:05:43.500 --> 00:05:47.500
+Então, isto daqui é só para nós rodarmos localmente.
+
+117
+00:05:47.500 --> 00:05:50.500
+Não utilizem isto para a produção, tá bom?
+
+118
+00:05:50.500 --> 00:05:53.500
+E nós precisamos agora fazer o Byte nas portas.
+
+119
+00:05:53.500 --> 00:05:56.500
+Nós temos duas portas aqui que nós precisamos fazer o Byte.
+
+120
+00:05:56.500 --> 00:05:59.500
+A primeira delas, pessoal, é a porta
+
+121
+00:05:59.500 --> 00:06:02.500
+através da qual nós vamos acessar
+
+122
+00:06:02.500 --> 00:06:06.500
+o nosso gerenciador, o nosso admin do RAPT MQ, tá bom?
+
+123
+00:06:06.500 --> 00:06:08.500
+É o que eu vou mostrar para vocês.
+
+124
+00:06:08.500 --> 00:06:12.500
+E a segunda porta é a porta através da qual
+
+125
+00:06:12.500 --> 00:06:15.500
+nós vamos, de fato, nos comunicar com o RAPT MQ.
+
+126
+00:06:15.500 --> 00:06:18.500
+Nós vamos publicar mensagens, nós vamos consumir mensagens.
+
+127
+00:06:18.500 --> 00:06:20.500
+É a porta 5672.
+
+128
+00:06:21.500 --> 00:06:25.500
+A porta do admin é bastante similar, 5672,
+
+129
+00:06:25.500 --> 00:06:29.500
+porém com um na frente, um 5672, beleza?
+
+130
+00:06:29.500 --> 00:06:33.500
+Eu vou salvar aqui, salvar aqui este Docker Compose file.
+
+131
+00:06:33.500 --> 00:06:37.500
+E o que eu vou fazer é, aqui no nosso PowerShell,
+
+132
+00:06:37.500 --> 00:06:40.500
+já estou aqui com o terminal do PowerShell aberto no Visual Studio,
+
+133
+00:06:40.500 --> 00:06:42.500
+estou aqui na raiz do projeto,
+
+134
+00:06:42.500 --> 00:06:45.500
+que é onde está salvo, inclusive, o nosso Docker Compose.
+
+135
+00:06:45.500 --> 00:06:48.500
+Então, basta nós darmos um Docker Compose
+
+136
+00:06:49.500 --> 00:06:54.500
+up-d, para ele sair aqui do console
+
+137
+00:06:54.500 --> 00:06:59.500
+após iniciar os nossos containers, beleza?
+
+138
+00:06:59.500 --> 00:07:03.500
+E agora, se nós abrirmos o nosso Docker Desktop,
+
+139
+00:07:03.500 --> 00:07:06.500
+nós vamos verificar que foi criado aqui para nós
+
+140
+00:07:06.500 --> 00:07:11.500
+estes dois containers, catalog-bb e admin-videos-rapt-mq.
+
+141
+00:07:11.500 --> 00:07:15.500
+E agora que os nossos dois containers já subiram,
+
+142
+00:07:15.500 --> 00:07:18.500
+nós vamos acessá-los, pessoal.
+
+143
+00:07:18.500 --> 00:07:20.500
+Nós vamos acessar o admin.
+
+144
+00:07:21.500 --> 00:07:25.500
+Deixa eu só abrir o navegador aqui para vocês visualizarem.
+
+145
+00:07:27.500 --> 00:07:29.500
+Isso aqui, beleza?
+
+146
+00:07:29.500 --> 00:07:32.500
+Deixa eu só ajustar aqui o tamanho da janela,
+
+147
+00:07:32.500 --> 00:07:35.500
+para ficar fácil de nós visualizarmos tudo.
+
+148
+00:07:39.500 --> 00:07:40.500
+Beleza, pessoal?
+
+149
+00:07:40.500 --> 00:07:43.500
+Nós vamos acessar aqui o local host,
+
+150
+00:07:43.500 --> 00:07:47.500
+justamente a porta que nós definimos lá, 15672.
+
+151
+00:07:49.500 --> 00:07:55.500
+Eu já tinha feito um login aqui no rapt-mq-management.
+
+152
+00:07:55.500 --> 00:08:00.500
+Deixa eu só abrir aqui uma nova janela anônima no perform,
+
+153
+00:08:00.500 --> 00:08:03.500
+para eu mostrar para vocês como nós fazemos o login.
+
+154
+00:08:03.500 --> 00:08:04.500
+Beleza?
+
+155
+00:08:04.500 --> 00:08:06.500
+Local host 15672.
+
+156
+00:08:06.500 --> 00:08:09.500
+E aqui nós precisamos passar o username e o password.
+
+157
+00:08:09.500 --> 00:08:15.500
+E são os mesmos que nós definimos aqui no nosso rapt-mq-service.
+
+158
+00:08:15.500 --> 00:08:17.500
+Admin-videos.
+
+159
+00:08:17.500 --> 00:08:19.500
+Vamos lá, admin-videos.
+
+160
+00:08:19.500 --> 00:08:21.500
+E a senha, 123456.
+
+161
+00:08:21.500 --> 00:08:22.500
+E vamos fazer o login.
+
+162
+00:08:22.500 --> 00:08:23.500
+Beleza, pessoal?
+
+163
+00:08:23.500 --> 00:08:25.500
+Nós já estamos aqui no console do rapt-mq.
+
+164
+00:08:25.500 --> 00:08:27.500
+E a primeira coisa que nós vamos fazer,
+
+165
+00:08:27.500 --> 00:08:29.500
+baseado naquele diagrama que eu mostrei para vocês,
+
+166
+00:08:29.500 --> 00:08:32.500
+é criar uma Direct Exchange.
+
+167
+00:08:32.500 --> 00:08:35.500
+Nós vamos vir aqui na aba Exchanges.
+
+168
+00:08:35.500 --> 00:08:38.500
+Vamos clicar aqui em Add a New Exchange.
+
+169
+00:08:38.500 --> 00:08:42.500
+Nós chamaremos essa Exchange de Video Events.
+
+170
+00:08:42.500 --> 00:08:44.500
+É o nome da Exchange que nós definimos
+
+171
+00:08:44.500 --> 00:08:46.500
+e que eu mostrei para vocês lá no diagrama.
+
+172
+00:08:46.500 --> 00:08:50.500
+Essa Exchange tem que ser direta e ela é durável.
+
+173
+00:08:50.500 --> 00:08:51.500
+Beleza?
+
+174
+00:08:51.500 --> 00:08:55.500
+Não precisamos aqui adicionar argumentos e nada mais.
+
+175
+00:08:55.500 --> 00:08:57.500
+E agora nós precisamos criar as nossas queries.
+
+176
+00:08:57.500 --> 00:09:01.500
+Lembrando que nós só temos uma Exchange, porém duas queries.
+
+177
+00:09:01.500 --> 00:09:04.500
+Nós vamos aqui na aba Queries.
+
+178
+00:09:04.500 --> 00:09:07.500
+E então, clicaremos em Add a New Query.
+
+179
+00:09:07.500 --> 00:09:08.500
+Beleza?
+
+180
+00:09:08.500 --> 00:09:11.500
+O nome dessa fila, pessoal, será Video Created Query.
+
+181
+00:09:11.500 --> 00:09:15.500
+Que é a fila para a qual nós vamos produzir as nossas mensagens,
+
+182
+00:09:15.500 --> 00:09:17.500
+que também é durável.
+
+183
+00:09:17.500 --> 00:09:19.500
+Vamos adicionar essa fila.
+
+184
+00:09:19.500 --> 00:09:22.500
+Agora nós vamos criar uma outra fila que é...
+
+185
+00:09:24.500 --> 00:09:26.500
+Podemos aqui simplesmente definir o nome, né?
+
+186
+00:09:26.500 --> 00:09:30.500
+Então vamos chamar essa outra fila de Video Encoded Query,
+
+187
+00:09:30.500 --> 00:09:32.500
+que também vai ser durável, e vamos adicionar essa query.
+
+188
+00:09:32.500 --> 00:09:33.500
+Beleza!
+
+189
+00:09:33.500 --> 00:09:35.500
+Já temos as duas filas aqui.
+
+190
+00:09:35.500 --> 00:09:38.500
+Porém, nós precisamos dizer para o RabbitMQ
+
+191
+00:09:38.500 --> 00:09:42.500
+que toda vez que a nossa Exchange, que nós já criamos,
+
+192
+00:09:42.500 --> 00:09:45.500
+receber uma mensagem com um Routing Key Video Created,
+
+193
+00:09:45.500 --> 00:09:50.500
+essa mensagem precisa ser roteada para a fila Video Created Query.
+
+194
+00:09:50.500 --> 00:09:53.500
+Nós podemos fazer isso acessando a fila que nós criamos.
+
+195
+00:09:53.500 --> 00:09:56.500
+Então nós estamos na fila Video Created Query.
+
+196
+00:09:56.500 --> 00:09:58.500
+E nós vamos em Bindings.
+
+197
+00:09:58.500 --> 00:10:04.500
+E nós vamos falar aqui que a partir da Exchange Video Events
+
+198
+00:10:04.500 --> 00:10:07.500
+para a Routing Key Video Created,
+
+199
+00:10:08.500 --> 00:10:10.500
+nós vamos definir um Bind,
+
+200
+00:10:10.500 --> 00:10:15.500
+que significa que tudo que chegar na Exchange Video Events
+
+201
+00:10:15.500 --> 00:10:18.500
+com uma Routing Key Video Created,
+
+202
+00:10:18.500 --> 00:10:21.500
+será direcionado para a Video Created Query.
+
+203
+00:10:21.500 --> 00:10:22.500
+Beleza!
+
+204
+00:10:22.500 --> 00:10:25.500
+Nós vamos fazer a mesma coisa para o nosso Video Encoded Query.
+
+205
+00:10:26.500 --> 00:10:28.500
+A partir da Exchange Video Events,
+
+206
+00:10:28.500 --> 00:10:31.500
+a parte com a Routing Key Video Encoded,
+
+207
+00:10:31.500 --> 00:10:33.500
+e vamos dar um Bind.
+
+208
+00:10:33.500 --> 00:10:36.500
+Agora nós vamos testar para verificar se está tudo funcionando.
+
+209
+00:10:36.500 --> 00:10:39.500
+Vamos clicar aqui na nossa Video Events Exchange
+
+210
+00:10:39.500 --> 00:10:41.500
+e nós vamos publicar uma mensagem.
+
+211
+00:10:41.500 --> 00:10:43.500
+Aqui temos a opção Publish Message.
+
+212
+00:10:43.500 --> 00:10:46.500
+Nós vamos definir uma Routing Key Video Created
+
+213
+00:10:46.500 --> 00:10:50.500
+e vamos definir um Payload aqui Video Criado.
+
+214
+00:10:51.500 --> 00:10:52.500
+Beleza!
+
+215
+00:10:52.500 --> 00:10:54.500
+E vamos publicar essa mensagem.
+
+216
+00:10:54.500 --> 00:10:56.500
+A mensagem foi publicada.
+
+217
+00:10:56.500 --> 00:11:00.500
+Agora, se nós formos para a aba, na verdade, Queues,
+
+218
+00:11:00.500 --> 00:11:04.500
+nós vamos ver que a alguns minutos nós teremos uma mensagem aqui.
+
+219
+00:11:04.500 --> 00:11:07.500
+Alguns minutos, não. Alguns segundos, pessoal, na verdade.
+
+220
+00:11:07.500 --> 00:11:10.500
+Que é o tempo aqui para o AppGMQ Management
+
+221
+00:11:10.500 --> 00:11:13.500
+atualizar o nosso dashboard.
+
+222
+00:11:13.500 --> 00:11:16.500
+Então, nós já temos uma mensagem aqui na Video Created Query.
+
+223
+00:11:16.500 --> 00:11:19.500
+Vamos dar uma olhada para ver se é a mensagem que nós enviamos.
+
+224
+00:11:19.500 --> 00:11:22.500
+Então, nós entramos aqui na nossa fila
+
+225
+00:11:22.500 --> 00:11:28.500
+e nós temos a opção de obter mensagens, Get Messages.
+
+226
+00:11:28.500 --> 00:11:29.500
+Beleza!
+
+227
+00:11:29.500 --> 00:11:31.500
+Nós vamos clicar aqui em Get Messages
+
+228
+00:11:31.500 --> 00:11:35.500
+e nós temos aqui uma mensagem com um Payload Video Criado.
+
+229
+00:11:35.500 --> 00:11:38.500
+Na verdade, nós colocamos Criado aqui.
+
+230
+00:11:38.500 --> 00:11:40.500
+Então, realmente foi a mensagem que nós enviamos.
+
+231
+00:11:40.500 --> 00:11:43.500
+Nós vamos dar um Push Messages
+
+232
+00:11:43.500 --> 00:11:45.500
+para limpar todas as mensagens da fila.
+
+233
+00:11:45.500 --> 00:11:46.500
+Beleza!
+
+234
+00:11:47.500 --> 00:11:49.500
+Agora, se nós voltarmos aqui em Queues,
+
+235
+00:11:49.500 --> 00:11:52.500
+nós veremos que nós não temos mais nenhuma mensagem nessa fila.
+
+236
+00:11:52.500 --> 00:11:54.500
+Então, já foi atualizado.
+
+237
+00:11:54.500 --> 00:11:57.500
+Nenhuma mensagem aqui vai ser consumida na fila Video Created.
+
+238
+00:11:57.500 --> 00:12:00.500
+Vamos também produzir uma mensagem no Exchange.
+
+239
+00:12:00.500 --> 00:12:04.500
+Vamos entrar agora com a Routing Key Video Encoded
+
+240
+00:12:04.500 --> 00:12:09.500
+e vamos criar aqui uma mensagem Video Encodado.
+
+241
+00:12:09.500 --> 00:12:13.500
+Vamos aportuguesar aqui essa palavra
+
+242
+00:12:13.500 --> 00:12:15.500
+e vamos publicar a mensagem.
+
+243
+00:12:15.500 --> 00:12:16.500
+Então, a mensagem é publicada.
+
+244
+00:12:16.500 --> 00:12:18.500
+Vamos dar uma olhada em Queues
+
+245
+00:12:18.500 --> 00:12:21.500
+e vamos observar a fila Video Encoded Queue.
+
+246
+00:12:22.500 --> 00:12:25.500
+E aqui, acabamos de receber a nossa mensagem
+
+247
+00:12:25.500 --> 00:12:27.500
+na fila Video Encoded Queue.
+
+248
+00:12:27.500 --> 00:12:30.500
+Vamos olhar se é a mensagem que nós de fato enviamos.
+
+249
+00:12:30.500 --> 00:12:32.500
+Vamos em Get Messages.
+
+250
+00:12:32.500 --> 00:12:34.500
+Vamos clicar em Get Messages
+
+251
+00:12:34.500 --> 00:12:37.500
+e temos aqui o Payload Video Encodado.
+
+252
+00:12:37.500 --> 00:12:39.500
+Vamos dar um Push nas mensagens.
+
+253
+00:12:39.500 --> 00:12:42.500
+Agora todas as mensagens foram excluídas.
+
+254
+00:12:42.500 --> 00:12:45.500
+As nossas filas agora não têm mais nenhuma mensagem.
+
+255
+00:12:45.500 --> 00:12:48.500
+Vamos só esperar aqui ser atualizado.
+
+256
+00:12:48.500 --> 00:12:49.500
+Beleza.
+
+257
+00:12:49.500 --> 00:12:51.500
+E pessoal, nosso ambiente agora já está preparado
+
+258
+00:12:51.500 --> 00:12:55.500
+para nós criarmos o nosso produtor de mensagens
+
+259
+00:12:55.500 --> 00:12:57.500
+no Admin do catálogo de vídeos.
+
+260
+00:12:57.500 --> 00:12:59.500
+E nós faremos isso na próxima aula.
+
+261
+00:12:59.500 --> 00:13:00.500
+Vejo vocês lá.
+

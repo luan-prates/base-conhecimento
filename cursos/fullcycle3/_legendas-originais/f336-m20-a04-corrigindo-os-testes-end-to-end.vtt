@@ -1,0 +1,146 @@
+WEBVTT
+
+1
+00:00:00.660 --> 00:00:29.240
+Olá, pessoal, sejam muito bem-vindos a mais uma aula aqui do nosso curso. E agora chegou o momento de nós trabalharmos aqui nos testes end-to-end do ListCastMembers, já que eles estão tendo alguns erros. E aí eu não sei se está acontecendo também com vocês, que às vezes esses erros acontecem, às vezes eles não acontecem. Parece um pouco aleatório, certo? Se nós dermos uma olhada, pessoal, tem algumas coisas que nos chamam a atenção. Vocês podem executar várias vezes aí do lado de vocês. Eu fiz isso várias vezes aqui.
+
+2
+00:00:29.750 --> 00:00:59.650
+E os testes onde os erros estão acontecendo são na parte de ordenação da listagem, onde nós estamos tentando ordenar pelo createdAt, ou seja, pela data de criação da entidade. E temos também aqui na hora de paginar. Quando nós estamos tentando paginar os registros aí de CastMembers, nós temos um erro. Vou começar aqui pela parte de paginação. Se nós dermos uma olhada na mensagem de erro, nós temos o seguinte, que
+
+3
+00:00:59.990 --> 00:01:29.110
+o número total de registros do nosso output deveria ser 10, porém nós encontramos 20. Já aconteceu algumas vezes de, ao invés de 20, termos aqui 30, enquanto eu estava executando. Então, a primeira coisa que eu pensei, bom, provavelmente existem dados no nosso banco de dados que foram gerados por outros casos de teste, porém que não foram excluídos antes de nós executarmos essa paginação.
+
+4
+00:01:30.410 --> 00:01:58.780
+E aí, eu pensei o seguinte, pessoal. Onde nós estamos limpando a nossa persistência de dados? Aqui no nosso list... Aqui nos... Na verdade, nas classes relacionadas ao CastMembers. Então, nós temos aqui um IDisposable. Se nós dermos uma olhada, nós temos no Dispose um CleanPersistence. Beleza, tá certo. É isso que nós esperávamos mesmo. Porém, o problema pode estar acontecendo em outras classes. Porque outras classes podem não ter
+
+5
+00:01:59.560 --> 00:02:27.200
+o Dispose e o Clean Persistence, que podem estar deixando ali resquícios de informação no nosso banco de dados. Então, após eu dar uma investigada, dar uma olhada, eu encontrei aqui na classe Create Cast Members. Então, vamos dar uma olhada aqui. Melhor nós abrirmos a Solution Explorer para ficar um pouco mais simples de nós encontrarmos. Então, aqui nos nossos testes end-to-end, no nosso API,
+
+6
+00:02:27.790 --> 00:02:50.520
+Aqui na parte de Cast Member, eu encontrei que o nosso Create Cast Member API Test, ele não possui um Disposable. Então nós vamos fazer aqui que ele implemente um IDisposable. IDisposable. Beleza? Vamos implementar aqui a interface padrão.
+
+7
+00:02:51.940 --> 00:03:18.730
+Agora o Dispose está dando um Not Implemented Exception. Deixa eu só mover ele aqui para o final do arquivo que eu acho que faz mais sentido. E que é bastante simples, né pessoal? Nós vamos simplesmente chamar a nossa fixture. Chamar o nosso CleanPersistenceMethod. Beleza? Então já temos uma classe corrigida. A outra classe que eu encontrei que também não tem o Disposable é o DeleteCastMemberAPITest.
+
+8
+00:03:19.340 --> 00:03:49.280
+Onde nós faremos exatamente a mesma coisa. Pra ficar mais fácil eu vou copiar aqui o método dispose. Vou adicionar aqui no final a nossa classe. Beleza? A outra classe é o getCastMember. Vamos chamar aqui um idisposable também. E aqui no final chamar o dispose. Beleza? Foi só isso que eu encontrei. Vamos dar uma olhada aqui no listCastMember. ListCastMember tá certo. Foi a classe que nós olhamos, na verdade.
+
+9
+00:03:49.750 --> 00:04:13.490
+O updateCastMember também não tem. Então vamos lá, vamos adicionar a disposable. E ao final vamos dar o disposeCleanPersistence. Beleza, agora nós vamos executar aqui novamente. Lembrando que nós estamos olhando por enquanto somente a parte de paginação. Então eu vou chamar aqui
+
+10
+00:04:15.740 --> 00:04:45.270
+Selecionei alguns outros casos de teste, algumas outras classes de teste para nós termos essa concorrência e verificarmos se o problema persiste. Vamos esperar que todos eles executem. Lembrando que para isso o container do MySQL deve estar rodando. E aqui nós já podemos ver que o nosso paginated foi executado com sucesso. O erro que nós tínhamos, nós já não temos mais. Porém, ainda na parte de ordenação, nós continuamos com o erro.
+
+11
+00:04:46.110 --> 00:05:14.600
+e temos erro novamente na parte do createdAt. Bom, vamos tentar entender aqui, através do output dos testes, qual seria o problema. Ele está dizendo que o id de um determinado registro, no index1, no indexi, na verdade, é diferente do esperado. Então, nós temos aqui ids diferentes. Se nós darmos uma olhada no nosso método ordering,
+
+12
+00:05:15.850 --> 00:05:43.690
+Nós temos aqui uma comparação entre cada um dos registros retornados no nosso output, certo? Com o que nós temos aqui obtido a partir dos exemplos, certo? Aqui nós temos o CloneListOrdered, que é responsável por pegar o que nós salvamos no banco de dados ao iniciar os testes, fazer a ordenação,
+
+13
+00:05:44.840 --> 00:06:13.630
+pela data de criação, então comparar cada um dos registros e é aqui que nós temos o problema. O que nós vamos fazer aqui, pessoal, para nos ajudar é adicionar alguns logs. Beleza? Nós já fizemos isso em outros casos de teste aqui, nós já adicionamos logs ao output e nós faremos isso novamente. Beleza? O que nós precisamos aqui, então, é do nosso ITest Output Helper. Certo? Eu vou adicionar ele aqui.
+
+14
+00:06:15.940 --> 00:06:43.310
+no início aqui da nossa classe ListCastMembersAPI e nós vamos adicionar esse cara também aqui dentro do teste OutputHelper, certo? Bom, vamos fazer o seguinte, vamos transformar isso daqui num um BlockBody e agora nós conseguimos atribuir de forma fácil e legível o nosso Output e com esse Output nós conseguimos escrever
+
+15
+00:06:43.900 --> 00:07:10.430
+no output dos testes então nós vamos escrever aqui nos testes que estão com o erro que é justamente no método ordering o que nós vamos fazer aqui é o seguinte pessoal antes de nós fazermos o assert nós vamos dar um output beleza e vamos escrever aqui na saída do nosso nosso programa examples certo nós vamos logar
+
+16
+00:07:10.770 --> 00:07:40.570
+justamente os exemplos que foram gerados aqui pela nossa fixture. Write line. Nós vamos dar um string join e vamos separar aqui um break line todos os nossos exemplos. O que nós estamos fazendo aqui, pessoal? Estamos gerando uma única string onde cada linha é um dos nossos exemplos, é um cast member. Porém, para isso funcionar corretamente,
+
+17
+00:07:40.800 --> 00:08:10.300
+nós precisamos aqui na classe castMember do nosso domínio implementar um trueString só pra nós termos uma visualização um pouco melhor nós vamos dar um override aqui no método trueString beleza e aqui nós vamos fazer o seguinte nós vamos exibir esse castMember da seguinte forma nós vamos exibir primeiro o id id
+
+18
+00:08:14.280 --> 00:08:43.160
+Em seguida nós vamos exibir o nome. E nós vamos exibir aqui o createdAt. Vamos colocar aqui o formato. Vamos colocar...
+
+19
+00:08:46.630 --> 00:09:12.670
+Vamos colocar só a hora, né? Faz mais sentido nós colocarmos só a hora porque nós estamos gerando todos esses exemplos aqui praticamente no mesmo momento. Então nós vamos colocar hora, minuto, segundo e nós vamos colocar também milissegundos. Nós vamos colocar aqui com bastante precisão. Vamos só dar uma olhada aqui qual que é a precisão máxima. Nós temos aqui
+
+20
+00:09:14.320 --> 00:09:42.020
+10 milionésimos de segundo. Então nós vamos colocar aqui essa precisão máxima, pessoal. Vou colocar a hora de novo aqui, minuto. Beleza? Então nós já temos esse cara aqui funcionando. Vamos verificar aqui. A ideia está nos dando uma sugestão de formatação. Vamos simplificar a interpolação. Beleza, fica melhor assim. Já temos o toString. Agora que nós já estamos logando
+
+21
+00:09:42.220 --> 00:10:12.160
+os nossos exemplos nós vamos logar o output, certo? Vamos dar um write line, vamos escrever aqui output, dois pontos, e nós vamos agora logar tudo que nós recebemos como output da chamada do nosso endpoint, certo? E vamos fazer a mesma coisa aqui. String join, porém ao invés de examples nós iremos passar o output, ponto,
+
+22
+00:10:12.880 --> 00:10:41.590
+data. E aqui nós precisamos também de um toString. Primeiro eu vou copiar aqui esse toString. Certo? E vamos aqui no data, vamos verificar qual é o tipo desse, qual é o tipo desse cara. Vamos aqui no nosso projeto de API. API Models. Dar uma olhada aqui em Controllers, né? CastMembers, vamos olhar
+
+23
+00:10:42.090 --> 00:11:10.730
+a parte de listagem, list, e nós temos como retorno castMember, model, output. E nós vamos também criar um override do nosso toString com as mesmas propriedades, id, name e createdAt. As propriedades são bem similares, porém aqui nós estamos com o model do nosso response e na outra classe nós estávamos alternando a nossa entidade, beleza? Então são duas classes diferentes, é por isso que nós precisamos de dois toString.
+
+24
+00:11:12.910 --> 00:11:42.230
+Vamos aqui somente falar para o nosso compilador que esse output não é nulo e nem o data. Beleza, agora nós vamos dar uma olhada, pessoal, no log de execução desses caras aqui. Vamos executar novamente. Vamos esperar que eles sejam executados. Executando... Beleza, os dois falharam novamente.
+
+25
+00:11:43.130 --> 00:12:11.700
+Vamos verificar aqui se nós temos um log. Beleza, nós temos o log aqui dos dois. Primeiro nós temos a primeira sessão aqui com os examples e depois nós temos o output. Então, se nós dermos uma olhada, vamos ver onde temos o problema aqui. Nós temos no id f620. F620, que é justamente esse cara aqui, o João Miguel. Então, o João Miguel no examples, ele é o penúltimo, porém no nosso output ele está sendo como o último.
+
+26
+00:12:12.370 --> 00:12:41.900
+E aqui nós já podemos entender o que está acontecendo somente olhando pelos dados que estão fornecidos aqui. Nós temos que o createdAt, aqui no exemplo, ele tem uma precisão maior do que no output, certo? Vocês podem ver aqui que ele termina com 51, porém aqui no output ele termina com 50. Os dois últimos aqui, né pessoal? Nós temos que o João Miguel, o createdAt dele termina com 51,
+
+27
+00:12:42.210 --> 00:13:09.240
+porém para o Danilo Souza nós temos que termina com 57. E aqui nós temos que os dois terminam com 50 no output. Então aqui a gente já mata a charada. O que está acontecendo é que quando nós persistimos as nossas entidades no banco de dados, o banco de dados não tem precisão suficiente para armazenar todos os dígitos de milissegundo. Eu já dei uma conferida, não tem como nós aumentarmos a precisão que já está definida.
+
+28
+00:13:09.880 --> 00:13:39.140
+Então o que nós precisamos aqui é encontrar um mecanismo para que esse problema não aconteça novamente. E o que nós podemos fazer? Bom, vamos tentar entender como esses exemplos aqui são gerados. Eu vou navegar até o getExamplesMembersList. Nós temos aqui um enumerable indo de 1 até a quantidade definida que a gente recebeu como parâmetro, na verdade. E aí para cada um desses valores, para cada um desses incrementos aqui do enumerable,
+
+29
+00:13:39.580 --> 00:14:08.910
+nós vamos criar um getExampleCastMember. E uma das soluções que eu imaginei aqui para esse problema, pessoal, é uma solução bem simples, você pode pensar em alguma coisa às vezes mais complicada, que traga uma complexidade um pouco maior, porém eu pensei nisso, é o seguinte, aqui no nosso select, eu vou colocar aqui um... um blockbody, certo? Vou dar um return no nosso getExampleCastMember,
+
+30
+00:14:09.230 --> 00:14:38.430
+Porém, antes de gerar um novo example cast member, o que eu vou fazer é dar um thread sleep. Então vamos lá, thread... thread... ponto sleep. E aqui basta nós esperarmos por um milissegundo, pessoal, porque a nossa precisão é muito insignificante no que refere aos erros que nós estamos tendo, certo? Beleza.
+
+31
+00:14:38.970 --> 00:15:08.400
+Dessa forma aqui, eu acho que nós já conseguimos resolver o nosso problema. Vamos dar uma olhada? Vou fixar aqui novamente o painel de testes. Vou aumentar aqui a nossa visualização. E agora eu vou executar novamente para nós vermos se a nossa solução funcionou ou não. Vamos esperar que todos os testes executem.
+
+32
+00:15:09.830 --> 00:15:39.530
+Pessoal, aqui está. Se nós darmos uma olhada aqui no log agora, nós veremos que não temos mais nenhum problema, porque nós temos uma diferença de 1 milissegundo entre cada um dos registros criados, e não temos mais nenhum problema aqui nos nossos testes. Então, para nós conferirmos que tudo continua funcionando, eu vou executar todos os testes end-to-end, agora de uma vez.
+
+33
+00:15:40.760 --> 00:16:07.290
+nós vamos garantir que nós não quebramos nenhum outro teste que já estava funcionando. É sempre uma boa prática nós irmos executando todos os testes à medida que nós trabalhamos e muitas vezes uma alteração, que às vezes nós pensamos não estar relacionada a alguma outra feature, pode na verdade estar relacionada e pode gerar um problema em algo que já estava funcionando. E agora nenhum problema.
+
+34
+00:16:08.960 --> 00:16:35.020
+Executamos mais da metade dos nossos testes end-to-end. Beleza, estamos agora nos testes de listagem de cache members. Olha, os testes de ordenação já passaram. Vamos esperar todos terminarem, falta pouco.
+
+35
+00:16:38.740 --> 00:17:07.940
+E é isso pessoal, tudo perfeito, tudo funcionando, já não temos mais esse problema nos nossos testes. Bom, pra garantir, vamos também executar aqui os nossos testes de integração e os nossos testes unitários, certo? Nós já temos aqui toda a nossa suite de testes passando. E é isso pessoal, agora nós já temos já a nossa aplicação toda funcionando, já temos o cenário perfeito aí pra nós começarmos a construir os endpoints relacionados à nossa entidade de vídeos.
+
+36
+00:17:08.410 --> 00:17:11.160
+Nós faremos isso a partir da próxima aula. Vejo vocês lá.
+

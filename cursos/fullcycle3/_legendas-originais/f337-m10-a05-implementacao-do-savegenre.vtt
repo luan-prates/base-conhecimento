@@ -1,0 +1,274 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.800
+Olá, seja muito bem-vindo a mais uma aula aqui do nosso curso, e agora que nós já
+
+2
+00:00:03.800 --> 00:00:07.100
+temos os testes criados para o SaveGenry, nós podemos partir para a
+
+3
+00:00:07.100 --> 00:00:12.100
+implementação do repositório. Então, dentro do projeto infra.data.es
+
+4
+00:00:12.100 --> 00:00:18.300
+nós vamos criar aqui um novo repositório com o nome genry-repository
+
+5
+00:00:18.300 --> 00:00:23.800
+e essa classe, ela implementa a genry-repository. Vamos utilizar aqui o
+
+6
+00:00:23.800 --> 00:00:28.800
+próprio Hider para nos ajudar com a implementação. Nós precisamos do client
+
+7
+00:00:28.800 --> 00:00:32.800
+do Elasticsearch, então nós vamos definir aqui um private read-only
+
+8
+00:00:32.800 --> 00:00:38.400
+iElasticClient, daremos o nome de client e vamos criar um construtor para nós
+
+9
+00:00:38.400 --> 00:00:43.200
+recebermos essa instância. Constructor, beleza. Aqui dentro do ch5, nós
+
+10
+00:00:43.200 --> 00:00:47.400
+precisamos transformar a nossa entidade, que vem do nosso domínio, no model para
+
+11
+00:00:47.400 --> 00:00:51.900
+ser enviado ao banco de dados, ao Elasticsearch. Então, nós vamos criar aqui um
+
+12
+00:00:52.000 --> 00:00:58.800
+model e nós podemos dar um new no gênero, mas eu prefiro criar um método
+
+13
+00:00:58.800 --> 00:01:03.300
+auxiliar estático aqui dentro do genry-model, que será o seguinte, será um
+
+14
+00:01:03.300 --> 00:01:08.900
+método público, estático, que vai nos retornar um genry-model e o nome desse
+
+15
+00:01:08.900 --> 00:01:14.600
+método será fromEntity. Então, nós vamos receber aqui um genry e nós vamos
+
+16
+00:01:14.600 --> 00:01:19.700
+instanciar esse genry-model. Então, vamos lá, dar um new genry-model,
+
+17
+00:01:20.300 --> 00:01:28.700
+onde nós vamos passar o id, que vem de genry.id, name, que vem de genry.name,
+
+18
+00:01:28.700 --> 00:01:39.500
+isActive, que vem de genry.isActive, createdAt, também, genry.createdAt,
+
+19
+00:01:39.500 --> 00:01:43.700
+e agora nós precisamos aqui fazer um map da nossa lista de categorias. Então,
+
+20
+00:01:43.700 --> 00:01:51.500
+categories é igual a genry.categories.select, e aqui nós podemos criar um
+
+21
+00:01:51.500 --> 00:01:54.200
+construtor, mas eu vou manter dessa forma aqui, para a gente não ter nenhum
+
+22
+00:01:54.200 --> 00:01:59.300
+problema quando nós estivermos utilizando o Elastic Client, que o Elastic
+
+23
+00:01:59.300 --> 00:02:03.900
+Client, ele vai transformar o nosso documento em instâncias desse genry-model.
+
+24
+00:02:03.900 --> 00:02:09.300
+Então, acho que se nós tivermos um construtor aqui público, mas com
+
+25
+00:02:09.300 --> 00:02:13.300
+parâmetros, se não tivermos um construtor público sem parâmetros, a
+
+26
+00:02:13.300 --> 00:02:16.900
+gente vai ter algum problema. Então, para evitar qualquer coisa, eu vou utilizar
+
+27
+00:02:16.900 --> 00:02:21.900
+dessa forma aqui mesmo, criando uma instanciação da seguinte maneira, new
+
+28
+00:02:21.900 --> 00:02:37.100
+genry-category-model, e aqui nós passamos o id, c.id, e o name, c.name.
+
+29
+00:02:37.100 --> 00:02:43.100
+Beleza, vamos colocar aqui um ponto e vírgula, vamos dar uma olhada em qual
+
+30
+00:02:43.100 --> 00:02:47.900
+entidade nós estamos recebendo, porque nós estamos, nós precisamos converter
+
+31
+00:02:47.900 --> 00:02:52.700
+para uma lista, né, faz sentido, toList, e perfeito, nós já temos aqui a nossa
+
+32
+00:02:52.700 --> 00:02:59.700
+conversão de uma entity, um genry, para um genry-model. Agora, nós podemos
+
+33
+00:02:59.700 --> 00:03:05.500
+aqui no nosso repositório, chamar genry-model.fromEntity, passando a
+
+34
+00:03:05.500 --> 00:03:11.900
+nossa entidade, nós vamos dar agora um await aqui, e vamos chamar o nosso
+
+35
+00:03:11.900 --> 00:03:18.300
+client., bom, para que a gente tenha um await, nós não podemos esquecer do
+
+36
+00:03:18.300 --> 00:03:27.700
+async, né, client.save, deixa eu só confirmar aqui, na verdade é índex, né, índex-document,
+
+37
+00:03:27.700 --> 00:03:36.500
+índex-document-async, nós vamos passar o tipo, que é o tipo genry-model, e nós
+
+38
+00:03:36.500 --> 00:03:43.900
+vamos passar aqui entity, e passar também o cancelation-token. Na verdade, nós
+
+39
+00:03:43.900 --> 00:03:48.900
+precisamos passar o model, né, nós transformamos o entity em um model, e aqui
+
+40
+00:03:48.900 --> 00:03:55.100
+por inferência, nós já temos que o .NET sabe que esse cara aqui é um genry-model,
+
+41
+00:03:55.100 --> 00:03:59.700
+né, então nós podemos remover aqui, e beleza, já temos o save-async. Vamos executar
+
+42
+00:03:59.700 --> 00:04:04.300
+os nossos testes, para isso nós precisamos de ter rodando no Docker o
+
+43
+00:04:04.500 --> 00:04:08.900
+.NET Search, no meu caso já estou com ele rodando, vou até aqui os testes de
+
+44
+00:04:08.900 --> 00:04:15.900
+integração, vou abrir save-genry, e vou executar. Vamos executar, run all.
+
+45
+00:04:20.100 --> 00:04:25.900
+E nós temos aqui um erro, e esse erro daqui é uma falha de mapeamento, tá, ele
+
+46
+00:04:25.900 --> 00:04:31.700
+não pode obter aqui o nome do campo, NashPropertyDescriptor, bom, esse problema
+
+47
+00:04:31.700 --> 00:04:36.900
+existe com certeza no mapeamento das categorias relacionadas ao gênero, então
+
+48
+00:04:36.900 --> 00:04:43.900
+vamos dar uma olhada aqui no mapeamento, dentro do ElasticSearchIndex, não,
+
+49
+00:04:43.900 --> 00:04:51.900
+ServiceRegistration, né, dentro do ServiceRegistration, na verdade nós não
+
+50
+00:04:51.900 --> 00:04:56.700
+temos esse mapeamento, né, então vamos colocar aqui um default mapping for, e
+
+51
+00:04:56.700 --> 00:05:04.100
+genryModel, né, genryModel, beleza, agora o nome do índice ele vem aqui de
+
+52
+00:05:04.100 --> 00:05:09.900
+genry, e o id vai ser a propriedade id mesmo, sem nenhum segredo. Vamos aproveitar
+
+53
+00:05:09.900 --> 00:05:15.500
+também e já adicionar a injeção de dependência para iGenryRepository e
+
+54
+00:05:15.500 --> 00:05:21.100
+genryRepository. Agora nós vamos dar uma olhada também no mapeamento que nós
+
+55
+00:05:21.100 --> 00:05:26.300
+colocamos para os nossos testes, então vamos dar uma olhada aqui no nosso
+
+56
+00:05:26.300 --> 00:05:33.500
+genryTestFixture, e nós temos o createGenryIndexAsync, e se nós observarmos
+
+57
+00:05:33.500 --> 00:05:41.200
+aqui com atenção, no nested genryCategoryModel, nós não colocamos qual
+
+58
+00:05:41.200 --> 00:05:45.100
+propriedade que representa essa lista de categorias, né, em nenhum lugar aqui nós
+
+59
+00:05:45.100 --> 00:05:51.500
+temos que esse genryCategoryModel aqui, ele está na propriedade categores do
+
+60
+00:05:51.500 --> 00:05:56.400
+nosso model, então nós esquecemos dessa parte aqui, eu me esqueci, né, claro, eu vou
+
+61
+00:05:56.400 --> 00:06:03.600
+colocar .name, vou colocar aqui genry, e vou colocar genryCategories, dessa
+
+62
+00:06:03.600 --> 00:06:08.100
+forma eu estou dizendo explicitamente que o campo categories, que ele vai mapear
+
+63
+00:06:08.100 --> 00:06:12.300
+para um campo com o nome categories com o c minúsculo, ele é do tipo genryCategoryModel
+
+64
+00:06:12.800 --> 00:06:18.100
+e segue esse mapeamento aqui. Então, eu acho que agora a gente não vai ter
+
+65
+00:06:18.100 --> 00:06:25.500
+mais nenhum problema, acho que sim, deixa eu voltar aqui no save genryTest e executar
+
+66
+00:06:25.500 --> 00:06:34.000
+novamente, run all, está demorando um pouquinho, é um bom sinal, e agora sim, os
+
+67
+00:06:34.000 --> 00:06:37.900
+nossos dois cenários executaram com sucesso. Eu espero que você esteja gostando e
+
+68
+00:06:37.900 --> 00:06:41.100
+nós nos vemos na nossa próxima aula.
+

@@ -1,0 +1,1338 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:02.000
+Continuando a nossa saga aqui, o nosso CodeFlix,
+
+2
+00:00:02.140 --> 00:00:03.800
+o nosso admin do catálogo.
+
+3
+00:00:03.940 --> 00:00:06.300
+Para a gente poder fechar esse capítulo,
+
+4
+00:00:06.440 --> 00:00:09.100
+eu quero testar tanto o database em módulo,
+
+5
+00:00:09.240 --> 00:00:11.800
+quanto o config em módulo, e no caso do database,
+
+6
+00:00:11.940 --> 00:00:14.200
+que vai ter a conexão com o MySQL,
+
+7
+00:00:14.340 --> 00:00:17.200
+eu já quero aplicar um teste com o MySQL,
+
+8
+00:00:17.340 --> 00:00:20.600
+que, por enquanto, tudo o que a gente fez foi com o SQLite.
+
+9
+00:00:20.740 --> 00:00:23.300
+Então, nós vamos ter que agregar
+
+10
+00:00:24.100 --> 00:00:26.700
+o MySQL ali com o Docker Compose,
+
+11
+00:00:26.840 --> 00:00:28.400
+para poder subir o nosso código,
+
+12
+00:00:28.400 --> 00:00:30.660
+o Docker Compose, para poder subir um container
+
+13
+00:00:30.800 --> 00:00:33.360
+que vai rodar uma instância ali do MySQL,
+
+14
+00:00:33.500 --> 00:00:35.800
+a gente vai rodar com o MySQL 8,
+
+15
+00:00:36.400 --> 00:00:39.100
+mas eu já adianto aqui um problema,
+
+16
+00:00:39.240 --> 00:00:40.840
+na verdade, não é em si um problema,
+
+17
+00:00:40.960 --> 00:00:47.000
+mas ele vai acabar sendo com o crescimento dessa aplicação.
+
+18
+00:00:47.260 --> 00:00:48.560
+Eu não estou falando do crescimento
+
+19
+00:00:48.700 --> 00:00:50.160
+só porque a gente vai adicionar mais coisas,
+
+20
+00:00:50.300 --> 00:00:52.300
+mas a longo prazo, vamos pensar assim.
+
+21
+00:00:53.200 --> 00:00:54.840
+Porque, em alguns momentos,
+
+22
+00:00:54.940 --> 00:00:58.300
+a gente vai querer testar com o banco de dados de produção,
+
+23
+00:00:58.440 --> 00:00:59.980
+que vai ser o próprio MySQL.
+
+24
+00:01:00.780 --> 00:01:03.580
+A gente vai pegar os testes end-to-end,
+
+25
+00:01:03.700 --> 00:01:05.380
+que são aquele topo da pirâmide,
+
+26
+00:01:05.640 --> 00:01:07.340
+e aplicar, de fato, com o MySQL,
+
+27
+00:01:07.480 --> 00:01:10.580
+porque nós precisamos testar com o banco de dados de produção.
+
+28
+00:01:11.500 --> 00:01:15.600
+E a dinâmica de testes vai ser criar as tabelas,
+
+29
+00:01:15.740 --> 00:01:18.500
+criar os dados, faz o que tem que fazer,
+
+30
+00:01:18.740 --> 00:01:21.380
+depois mata as tabelas, o outro teste cria de novo.
+
+31
+00:01:21.480 --> 00:01:27.720
+Então, esse processo vai ser muita leitura e escrita em disco,
+
+32
+00:01:27.940 --> 00:01:29.740
+que, obviamente, vai ser bem mais lento
+
+33
+00:01:29.880 --> 00:01:31.720
+do que o SQLite em memória.
+
+34
+00:01:32.140 --> 00:01:37.520
+Então, os nossos testes podem começar a ser executados bem lento,
+
+35
+00:01:37.740 --> 00:01:39.140
+e o nosso processo de CI,
+
+36
+00:01:39.280 --> 00:01:41.320
+o nosso desenvolvimento vai ficando comprometido.
+
+37
+00:01:41.780 --> 00:01:44.120
+Então, a minha ideia, aqui também nessa aula,
+
+38
+00:01:44.340 --> 00:01:47.520
+é já fazer uma configuração do MySQL
+
+39
+00:01:47.860 --> 00:01:51.280
+para otimizar, a gente vai trabalhar com o conceito de TempeFS.
+
+40
+00:01:51.420 --> 00:01:55.980
+Então, eu vou compartilhar com vocês um vídeo
+
+41
+00:01:56.120 --> 00:01:58.060
+que está no canal FullCycle,
+
+42
+00:01:59.120 --> 00:02:02.880
+que é exatamente esse aqui, você pode pesquisar.
+
+43
+00:02:03.020 --> 00:02:06.120
+Acelere seus testes com o banco de dados usando o TempeFS.
+
+44
+00:02:06.260 --> 00:02:09.880
+Aqui, eu falo mais sobre outros tipos de banco de dados,
+
+45
+00:02:10.020 --> 00:02:12.920
+não é o foco aqui das nossas aulas,
+
+46
+00:02:13.060 --> 00:02:15.960
+explico mais a fundo essa questão do TempeFS,
+
+47
+00:02:16.060 --> 00:02:18.720
+que é o Temporary File System,
+
+48
+00:02:18.860 --> 00:02:22.460
+que é você criar um sistema de arquivos em memória RAM,
+
+49
+00:02:22.600 --> 00:02:24.120
+ao invés deles serem no disco,
+
+50
+00:02:24.260 --> 00:02:27.160
+e, obviamente, o I.O. vai ser bem mais rápido.
+
+51
+00:02:27.300 --> 00:02:31.560
+Então, o Docker já incorpora esse conceito,
+
+52
+00:02:31.700 --> 00:02:36.220
+que é um conceito que sistemas operacionais têm.
+
+53
+00:02:36.520 --> 00:02:39.700
+Então, eu posso pegar uma pasta ali do container
+
+54
+00:02:39.820 --> 00:02:41.460
+e jogar ela para a memória.
+
+55
+00:02:41.720 --> 00:02:43.820
+No caso, a gente vai pegar a pasta do MySQL,
+
+56
+00:02:43.960 --> 00:02:45.400
+onde ele armazena o banco de dados,
+
+57
+00:02:45.460 --> 00:02:46.460
+e jogar para a memória,
+
+58
+00:02:46.600 --> 00:02:49.300
+isso vai acelerar toda a destruição,
+
+59
+00:02:49.440 --> 00:02:51.240
+a recriação do banco e tudo mais.
+
+60
+00:02:51.360 --> 00:02:54.000
+Então, fica aqui como referência para a aula.
+
+61
+00:02:54.460 --> 00:02:56.140
+E eu já tenho aqui a minha configuração,
+
+62
+00:02:56.260 --> 00:02:57.900
+já fiz outras configurações também,
+
+63
+00:02:58.040 --> 00:03:01.740
+e agora a gente vai ter um ambiente mais tunado
+
+64
+00:03:02.000 --> 00:03:04.660
+para poder atender a necessidades diferentes.
+
+65
+00:03:04.800 --> 00:03:07.500
+Então, aquele nosso Docker Compose YAML,
+
+66
+00:03:07.760 --> 00:03:10.300
+agora vai ter um serviço DB,
+
+67
+00:03:11.360 --> 00:03:14.200
+que vai apontar para o MySQL 8.0.30.
+
+68
+00:03:14.240 --> 00:03:15.240
+Estou pegando aqui uma versão,
+
+69
+00:03:15.360 --> 00:03:17.060
+pode ser qualquer versão 8.0, tanto faz,
+
+70
+00:03:17.460 --> 00:03:19.200
+mas é uma versão que já está na minha máquina.
+
+71
+00:03:19.540 --> 00:03:22.240
+E uma imagem traço Debian aqui para o MySQL
+
+72
+00:03:22.360 --> 00:03:24.060
+é uma imagem que é um pouco menor,
+
+73
+00:03:24.200 --> 00:03:27.460
+então a gente está querendo sempre imagens menores e tudo mais.
+
+74
+00:03:28.240 --> 00:03:30.360
+Então, se torna mais eficiente.
+
+75
+00:03:30.600 --> 00:03:31.940
+Para poder rodar o MySQL,
+
+76
+00:03:32.060 --> 00:03:34.860
+nós precisamos passar algumas variáveis de ambiente.
+
+77
+00:03:35.000 --> 00:03:36.740
+Aqui são as mínimas variáveis.
+
+78
+00:03:37.340 --> 00:03:39.440
+Eu passo o MySQL Database,
+
+79
+00:03:39.560 --> 00:03:42.100
+quando ele iniciar o container pela primeira vez,
+
+80
+00:03:42.400 --> 00:03:45.360
+vai criar um banco de dados chamado microvídeos.
+
+81
+00:03:46.300 --> 00:03:48.400
+E também estou delimitando aqui a senha do root,
+
+82
+00:03:48.540 --> 00:03:49.540
+que vai ser root.
+
+83
+00:03:49.660 --> 00:03:52.260
+Root e root fica fácil para poder trabalhar.
+
+84
+00:03:52.400 --> 00:03:56.160
+Então, no caso, essa configuração aqui é voltada para os testes,
+
+85
+00:03:56.900 --> 00:03:59.600
+porque o tmpfs está configurado,
+
+86
+00:03:59.740 --> 00:04:02.000
+que é apontado para o barravar libmysql,
+
+87
+00:04:02.140 --> 00:04:03.960
+que é onde o banco de dados é armazenado.
+
+88
+00:04:04.860 --> 00:04:07.660
+E o comportamento do tmpfs
+
+89
+00:04:08.460 --> 00:04:12.400
+é que quando o container aqui for parado,
+
+90
+00:04:12.520 --> 00:04:13.560
+você perde os dados.
+
+91
+00:04:14.160 --> 00:04:15.820
+Não precisa nem de você destruir.
+
+92
+00:04:16.120 --> 00:04:19.920
+Então, ele vai descarregar ali da memória, você perdeu.
+
+93
+00:04:20.460 --> 00:04:22.520
+Isso aqui a gente poderia usar até para desenvolvimento.
+
+94
+00:04:22.660 --> 00:04:25.560
+Enquanto estou desenvolvendo ali, o container está rodando,
+
+95
+00:04:25.800 --> 00:04:28.300
+o banco de dados está na memória.
+
+96
+00:04:28.420 --> 00:04:30.200
+Às vezes eu quero trabalhar com o volume,
+
+97
+00:04:30.320 --> 00:04:32.260
+a gente vai ter essa configuração aqui também,
+
+98
+00:04:32.500 --> 00:04:37.020
+mas isso aqui também acaba atendendo a várias necessidades.
+
+99
+00:04:37.020 --> 00:04:42.280
+Mas o foco aqui é mais a performance do MySQL para desenvolvimento.
+
+100
+00:04:42.760 --> 00:04:46.060
+Esse security options aqui,
+
+101
+00:04:46.180 --> 00:04:52.380
+que é uma tag que a gente pode passar para os containers,
+
+102
+00:04:52.520 --> 00:04:57.460
+nós estamos desabilitando aqui uma parte do MySQL 8,
+
+103
+00:04:57.580 --> 00:05:00.320
+porque fica dando warning, não tem influência nenhuma
+
+104
+00:05:01.060 --> 00:05:03.880
+para o nosso desenvolvimento ou nada do tipo.
+
+105
+00:05:03.880 --> 00:05:06.580
+É só mesmo para o warning não ativar,
+
+106
+00:05:06.780 --> 00:05:09.320
+nada a gente achar que está acontecendo algum erro.
+
+107
+00:05:12.320 --> 00:05:14.820
+Beleza, então, quando a gente subir aqui,
+
+108
+00:05:14.940 --> 00:05:17.420
+vamos subir essa aplicação com...
+
+109
+00:05:17.540 --> 00:05:20.040
+Deixa eu fazer um rebuild, já que eu fiz tudo isso.
+
+110
+00:05:20.640 --> 00:05:23.180
+Deixa eu ver se eu não fiz nada aqui no meu dev container.
+
+111
+00:05:23.380 --> 00:05:27.120
+Acho que eu não fiz nenhuma mudança excepcional aqui.
+
+112
+00:05:28.180 --> 00:05:30.380
+Então, vamos fazer aqui o rebuild.
+
+113
+00:05:30.940 --> 00:05:33.340
+Aí ele vai subir o container novamente.
+
+114
+00:05:35.520 --> 00:05:37.440
+Eu acredito que não deva demorar,
+
+115
+00:05:38.420 --> 00:05:40.020
+mas vamos aguardar aqui.
+
+116
+00:05:40.640 --> 00:05:43.640
+Pronto, já estamos aqui com o dev container.
+
+117
+00:05:44.740 --> 00:05:46.440
+O legal de trabalhar com ele é...
+
+118
+00:05:46.580 --> 00:05:51.480
+Ele tem a mesma funcionalidade da extensão docker
+
+119
+00:05:51.620 --> 00:05:53.680
+que não vai funcionar aqui nesse contexto,
+
+120
+00:05:53.820 --> 00:05:55.480
+porque ele precisa ver o docker
+
+121
+00:05:55.620 --> 00:05:57.780
+e dentro do container não tem o docker.
+
+122
+00:05:57.840 --> 00:06:00.840
+Vamos dar uma olhadinha aqui.
+
+123
+00:06:00.980 --> 00:06:03.040
+Ele está mostrando que a gente tem o app,
+
+124
+00:06:03.180 --> 00:06:04.740
+eu não sei por que ele está mostrando duplicado,
+
+125
+00:06:04.880 --> 00:06:06.840
+deve ser um bug aí do dev container.
+
+126
+00:06:07.940 --> 00:06:11.340
+Se a gente descer, nós vamos encontrar um computador com play,
+
+127
+00:06:11.720 --> 00:06:13.740
+que é justamente ali o DB.
+
+128
+00:06:14.440 --> 00:06:16.040
+Então, eu consigo,
+
+129
+00:06:16.180 --> 00:06:18.140
+porque eu estou conectado no container app,
+
+130
+00:06:18.280 --> 00:06:20.640
+eu consigo fazer um show container log
+
+131
+00:06:21.080 --> 00:06:24.840
+para poder avaliar aqui se o mais ou menos,
+
+132
+00:06:24.900 --> 00:06:29.100
+para poder avaliar aqui se o MySQL subiu ou não.
+
+133
+00:06:29.240 --> 00:06:31.200
+Se ele está com o play, obviamente ele está de pé
+
+134
+00:06:31.340 --> 00:06:35.200
+e aqui está tudo ok, ele está ali com o server rodando.
+
+135
+00:06:36.700 --> 00:06:42.100
+Inclusive, eu consigo fazer aqui a test em Windows,
+
+136
+00:06:42.240 --> 00:06:43.300
+isso aqui é muito legal,
+
+137
+00:06:43.440 --> 00:06:45.940
+porque às vezes você precisa entrar no container,
+
+138
+00:06:46.080 --> 00:06:50.840
+faz lá o exec, o nome do service mais o bash ou o sh.
+
+139
+00:06:51.180 --> 00:06:53.900
+Olha só, pessoal, aqui a gente está dentro
+
+140
+00:06:54.300 --> 00:06:59.560
+do MySQL, isso aqui está rodando em memória,
+
+141
+00:06:59.700 --> 00:07:02.160
+mas a gente está acessando o tempfs
+
+142
+00:07:03.700 --> 00:07:09.260
+pelo VS Code e essa pasta aqui é onde é o alvo,
+
+143
+00:07:09.560 --> 00:07:12.440
+é onde está o MySQL, a gente consegue fazer aqui
+
+144
+00:07:12.760 --> 00:07:14.960
+MySQL menos super root,
+
+145
+00:07:15.460 --> 00:07:17.760
+fazer aqui um show databases,
+
+146
+00:07:18.540 --> 00:07:20.300
+só para poder avaliar se está tudo ok.
+
+147
+00:07:20.440 --> 00:07:23.460
+Ele criou o nosso banco de dados, lá não tem uma tabela ainda,
+
+148
+00:07:23.800 --> 00:07:26.720
+então, eu não preciso fazer comandos
+
+149
+00:07:26.860 --> 00:07:30.920
+para poder entrar nos outros containers que eu tiver aqui.
+
+150
+00:07:31.060 --> 00:07:33.520
+Eu consigo ver logs, consigo até inspecionar
+
+151
+00:07:33.660 --> 00:07:36.720
+e fazer outras coisas também que eu queira, beleza.
+
+152
+00:07:37.860 --> 00:07:40.520
+Então, já com esse banco de dados aqui,
+
+153
+00:07:42.120 --> 00:07:45.620
+a gente consegue até... Vamos fazer aqui um inspect.
+
+154
+00:07:46.460 --> 00:07:47.520
+Eu perdi ele.
+
+155
+00:07:47.580 --> 00:07:49.580
+Estava aqui agora, por que ele sumiu?
+
+156
+00:07:53.080 --> 00:07:54.580
+Passou para cima.
+
+157
+00:07:56.080 --> 00:07:57.580
+Se eu fizer aqui um inspect,
+
+158
+00:07:57.720 --> 00:08:00.780
+que vai mostrar ali toda a configuração do container,
+
+159
+00:08:00.920 --> 00:08:03.880
+a gente vai ver o tempfs, vou colocar aqui o tempfs
+
+160
+00:08:04.780 --> 00:08:06.180
+e está aqui a nossa configuração.
+
+161
+00:08:06.320 --> 00:08:10.580
+Então, eu posso aplicar esse tempfs em qualquer pasta.
+
+162
+00:08:10.720 --> 00:08:14.080
+Normalmente, a gente vai colocar ali nas pastas onde está o meu arquivo,
+
+163
+00:08:14.080 --> 00:08:15.140
+em qualquer pasta.
+
+164
+00:08:15.280 --> 00:08:17.340
+Normalmente, a gente vai colocar ali nas pastas
+
+165
+00:08:17.480 --> 00:08:21.840
+ou na pasta que mais vai ser o gargalo ali do container.
+
+166
+00:08:21.980 --> 00:08:26.340
+É só você colocar mais um traço e colocar as outras pastas, beleza.
+
+167
+00:08:26.480 --> 00:08:30.140
+Então, isso aqui satisfaz o nosso ambiente para testes,
+
+168
+00:08:30.280 --> 00:08:33.740
+como a SQL vai acelerar, a gente vai vendo isso durante o curso
+
+169
+00:08:33.880 --> 00:08:35.740
+e também até um pouco para desenvolvimento,
+
+170
+00:08:35.880 --> 00:08:37.640
+mas em desenvolvimento, às vezes,
+
+171
+00:08:37.780 --> 00:08:40.540
+eu quero armazenar o banco de dados local,
+
+172
+00:08:40.680 --> 00:08:42.040
+por que eu vou desligar o container,
+
+173
+00:08:42.040 --> 00:08:44.800
+eu quero salvar aqueles dados ali.
+
+174
+00:08:45.740 --> 00:08:50.000
+Então, eu acabei criando aqui um docker-compose-dev,
+
+175
+00:08:50.740 --> 00:08:54.000
+que vai ter a mesma configuração,
+
+176
+00:08:54.140 --> 00:08:57.100
+mas a gente vai trocar o tempfs pelo volume.
+
+177
+00:08:57.240 --> 00:09:00.000
+A gente não coloca as duas configurações ao mesmo tempo.
+
+178
+00:09:00.700 --> 00:09:04.200
+Então, se eu rodar aqui com esse docker-compose-dev,
+
+179
+00:09:04.700 --> 00:09:08.800
+vou criar um volume, que é essa dbdeira que eu já tinha aqui.
+
+180
+00:09:09.400 --> 00:09:11.400
+Eu tinha rodado ele antes
+
+181
+00:09:12.060 --> 00:09:17.960
+e aí que vem a questão de como é fácil rodar isso
+
+182
+00:09:18.300 --> 00:09:21.960
+se eu não estiver pedindo para o VSCode rodar tudo para mim.
+
+183
+00:09:22.100 --> 00:09:26.160
+A gente pode fazer um docker-compose-f,
+
+184
+00:09:27.460 --> 00:09:30.360
+docker-compose-dev-yml,
+
+185
+00:09:30.500 --> 00:09:31.860
+a gente tem que passar "-f",
+
+186
+00:09:32.000 --> 00:09:35.360
+aí faz um up, o up em "-d",
+
+187
+00:09:35.500 --> 00:09:40.460
+enfim, como você quiser, a gente consegue subir esse ambiente aqui,
+
+188
+00:09:40.660 --> 00:09:42.820
+mas se eu quisesse trocar com o dev-container,
+
+189
+00:09:42.960 --> 00:09:45.620
+porque estou usando o dev-container e eu quero continuar.
+
+190
+00:09:45.960 --> 00:09:50.720
+O problema é justamente porque o dev-container.json
+
+191
+00:09:51.260 --> 00:09:53.720
+está no controle de versão.
+
+192
+00:09:54.000 --> 00:09:56.400
+Então, qualquer mudança que a gente fizer aqui
+
+193
+00:09:56.520 --> 00:10:01.720
+vai afetar a codebase e vai afetar o projeto de todo mundo.
+
+194
+00:10:01.860 --> 00:10:04.400
+Então, uma configuração que eu gosto de fazer
+
+195
+00:10:04.820 --> 00:10:09.100
+é deixar com que o dev-container.json
+
+196
+00:10:09.100 --> 00:10:10.840
+seja algo local,
+
+197
+00:10:12.260 --> 00:10:13.960
+a gente vai ignorar ele,
+
+198
+00:10:14.840 --> 00:10:17.260
+mas eu vou ter um example que vai ser um molde,
+
+199
+00:10:17.400 --> 00:10:20.760
+vai ser um template para que todo mundo possa trocar
+
+200
+00:10:20.900 --> 00:10:25.260
+de .example para somente o .json.
+
+201
+00:10:25.500 --> 00:10:27.800
+Nesse caso aqui, a gente tem que tomar cuidado,
+
+202
+00:10:27.940 --> 00:10:29.960
+porque como o arquivo estava no controle de versão,
+
+203
+00:10:30.340 --> 00:10:35.540
+eu tenho que fazer um git rm no arquivo "-cached",
+
+204
+00:10:36.540 --> 00:10:37.700
+para poder remover,
+
+205
+00:10:37.840 --> 00:10:39.700
+porque não adianta nada adicionar no git ignore
+
+206
+00:10:39.840 --> 00:10:42.900
+que ele vai continuar sendo mantido ali pelo git.
+
+207
+00:10:43.040 --> 00:10:46.400
+Então, agora ele fica até em cinza, eu não fiz o commit ainda,
+
+208
+00:10:46.780 --> 00:10:47.940
+e tem o .example.
+
+209
+00:10:48.080 --> 00:10:50.400
+Então, se eu quiser fazer a troca, o que eu faço?
+
+210
+00:10:50.540 --> 00:10:55.380
+Então, eu chego aqui e coloco .dev, que beleza.
+
+211
+00:10:55.800 --> 00:10:58.280
+Ele já está pedindo aqui para poder fazer o rebuild.
+
+212
+00:10:59.280 --> 00:11:02.940
+Vamos fazer o rebuild aqui só para poder validar
+
+213
+00:11:03.040 --> 00:11:06.500
+e o que ele deu aqui?
+
+214
+00:11:09.540 --> 00:11:11.100
+Na verdade, eu mudei o errado,
+
+215
+00:11:11.700 --> 00:11:15.100
+eu mudei o de baixo, devia ter mudado o de cima.
+
+216
+00:11:18.380 --> 00:11:21.400
+Aqui, que inclusive é o .yaml sem o A,
+
+217
+00:11:22.500 --> 00:11:28.600
+aqui, vamos fazer o rebuild de novo,
+
+218
+00:11:29.160 --> 00:11:32.960
+e deixo o devcontainer fazer toda a instalação novamente.
+
+219
+00:11:33.600 --> 00:11:36.760
+A gente vai até conseguir ver ali com o devcontainer
+
+220
+00:11:37.760 --> 00:11:40.260
+que tem um volume envolvido com o container,
+
+221
+00:11:40.400 --> 00:11:42.660
+porque no outro lado não tem o volume,
+
+222
+00:11:42.800 --> 00:11:44.560
+só tem o tempfs.
+
+223
+00:11:49.760 --> 00:11:51.860
+Aqui ele está, depende da internet,
+
+224
+00:11:52.000 --> 00:11:55.460
+está processando as extensões e tudo mais,
+
+225
+00:11:56.220 --> 00:11:57.720
+mas acho que não vai demorar.
+
+226
+00:11:57.860 --> 00:12:01.220
+Só de aparecer aqui a pastinha, a gente já consegue ver.
+
+227
+00:12:01.360 --> 00:12:04.220
+Então, vamos procurar aqui,
+
+228
+00:12:05.060 --> 00:12:08.020
+será que a gente consegue ver informações sobre esse cara?
+
+229
+00:12:10.720 --> 00:12:12.220
+Volumes.
+
+230
+00:12:14.220 --> 00:12:17.720
+Acho que aqui, selecionando ele, acho que eu não consigo ver,
+
+231
+00:12:17.860 --> 00:12:21.520
+mas se eu fizer um inspect aqui,
+
+232
+00:12:21.520 --> 00:12:23.080
+tem aqui o volume.
+
+233
+00:12:25.080 --> 00:12:28.780
+E eu não tenho mais o tempfs,
+
+234
+00:12:28.920 --> 00:12:30.780
+como eu tinha antes,
+
+235
+00:12:30.920 --> 00:12:32.480
+só para a gente poder garantir.
+
+236
+00:12:32.620 --> 00:12:37.580
+Então, agora eu estou apontando aqui para esse dbdata,
+
+237
+00:12:37.720 --> 00:12:40.680
+lembrando que ele tem que ficar no...
+
+238
+00:12:42.280 --> 00:12:44.580
+Vamos colocar mais um gitignore aqui,
+
+239
+00:12:44.720 --> 00:12:47.580
+então, ele tem que ficar no dbdata,
+
+240
+00:12:48.580 --> 00:12:51.640
+vamos colocar mais um gitignore aqui.
+
+241
+00:12:51.780 --> 00:12:55.640
+Estou preferindo, ultimamente, colocar gitignore-locais,
+
+242
+00:12:55.780 --> 00:12:59.640
+a gente vai colocar .docker dbdata,
+
+243
+00:13:00.580 --> 00:13:03.640
+aí ele vai ignorar essa pasta,
+
+244
+00:13:04.580 --> 00:13:06.140
+como deveria, né?
+
+245
+00:13:07.180 --> 00:13:09.140
+Será que ele está adicionando tudo aqui?
+
+246
+00:13:09.280 --> 00:13:10.640
+Pior que está.
+
+247
+00:13:10.780 --> 00:13:14.640
+Mas eu não fiz nenhum commit ainda.
+
+248
+00:13:15.580 --> 00:13:17.140
+Será que eu coloquei errado?
+
+249
+00:13:17.840 --> 00:13:19.800
+Está errado, né? Eu que estou errado.
+
+250
+00:13:19.940 --> 00:13:23.500
+Estou culpando o vscode, estou local.
+
+251
+00:13:23.640 --> 00:13:24.700
+Beleza.
+
+252
+00:13:25.240 --> 00:13:27.800
+Então, está ignorado aqui, foi de bola.
+
+253
+00:13:29.040 --> 00:13:30.700
+Então, a gente vai agora,
+
+254
+00:13:30.840 --> 00:13:32.800
+lembrando que isso vai para o repositório,
+
+255
+00:13:32.940 --> 00:13:34.700
+toda vez que você for pegar lá do zero,
+
+256
+00:13:34.840 --> 00:13:39.700
+agora você vai ter que fazer um copy
+
+257
+00:13:39.840 --> 00:13:41.400
+para poder gerar o JSON,
+
+258
+00:13:41.540 --> 00:13:43.300
+para trabalhar com o DevContainer,
+
+259
+00:13:43.440 --> 00:13:44.900
+senão você não vai conseguir.
+
+260
+00:13:45.040 --> 00:13:46.700
+Mas tem uma outra configuração aqui também
+
+261
+00:13:46.800 --> 00:13:48.960
+que eu quero deixar alerta para vocês,
+
+262
+00:13:49.100 --> 00:13:50.560
+que isso é muito legal,
+
+263
+00:13:51.100 --> 00:13:53.260
+que é esse docker-compose-override.
+
+264
+00:13:53.400 --> 00:13:56.260
+Porque o docker-compose é uma tecnologia
+
+265
+00:13:57.300 --> 00:14:00.060
+que nós temos os manifestos YAML,
+
+266
+00:14:00.200 --> 00:14:02.960
+que eu posso ter um docker-compose-f
+
+267
+00:14:03.100 --> 00:14:06.760
+docker1-yaml,
+
+268
+00:14:07.200 --> 00:14:10.760
+docker2-yaml, e por aí vai.
+
+269
+00:14:11.300 --> 00:14:14.660
+E o docker-compose acaba fazendo a mescla.
+
+270
+00:14:15.060 --> 00:14:18.320
+Quem está sempre por último,
+
+271
+00:14:18.760 --> 00:14:20.820
+tem precedência sobre o que está em primeiro.
+
+272
+00:14:20.960 --> 00:14:24.320
+Isso significa que se os dois tiverem informações
+
+273
+00:14:27.920 --> 00:14:29.820
+iguais, configurações iguais,
+
+274
+00:14:29.960 --> 00:14:31.320
+mas com valores diferentes,
+
+275
+00:14:31.460 --> 00:14:33.020
+a do segundo vai prevalecer.
+
+276
+00:14:33.160 --> 00:14:34.620
+Mas tem algumas peculiaridades,
+
+277
+00:14:34.760 --> 00:14:37.420
+dependendo do se estiver trabalhando com porta,
+
+278
+00:14:37.560 --> 00:14:38.720
+com volume, enfim.
+
+279
+00:14:39.460 --> 00:14:44.520
+Mas quando a gente faz somente um docker-compose-up,
+
+280
+00:14:45.660 --> 00:14:50.120
+que ele vai procurar um docker-compose-yaml aqui,
+
+281
+00:14:50.260 --> 00:14:51.520
+na raiz do projeto,
+
+282
+00:14:52.660 --> 00:14:57.320
+se eu tiver um docker-compose-override.yaml,
+
+283
+00:14:58.160 --> 00:15:01.520
+ele puxa automaticamente, isso é algo inerente dele.
+
+284
+00:15:01.860 --> 00:15:03.420
+Então, é uma opção também,
+
+285
+00:15:03.560 --> 00:15:07.720
+e aqui até poderia usar ela ao invés de usar o dev,
+
+286
+00:15:07.860 --> 00:15:09.020
+que é uma opção flexível,
+
+287
+00:15:09.160 --> 00:15:12.120
+que eu posso deixar isso aqui como exemplo.
+
+288
+00:15:13.020 --> 00:15:16.280
+Qualquer desenvolvedor localmente poderia gerar o seu override.
+
+289
+00:15:17.220 --> 00:15:21.780
+Aí, você pode colocar apenas o que você quer sobrescrever
+
+290
+00:15:21.920 --> 00:15:23.580
+da configuração default.
+
+291
+00:15:23.920 --> 00:15:27.980
+Então, por exemplo, se eu quisesse habilitar volume
+
+292
+00:15:28.120 --> 00:15:30.980
+tirando o tempfs padrão,
+
+293
+00:15:31.120 --> 00:15:32.980
+então eu coloco o meu volume,
+
+294
+00:15:33.620 --> 00:15:38.180
+porque o meu DB default não tem volume,
+
+295
+00:15:38.420 --> 00:15:41.180
+e aí eu posso pedir para ele poder fazer um reset
+
+296
+00:15:41.280 --> 00:15:43.840
+no tempfs, que acaba sendo um array,
+
+297
+00:15:43.980 --> 00:15:45.740
+porque eu posso ter várias opções ali.
+
+298
+00:15:45.880 --> 00:15:47.740
+Então, isso aqui é uma tag do yaml,
+
+299
+00:15:47.880 --> 00:15:49.540
+e eu posso passar aqui nu,
+
+300
+00:15:49.680 --> 00:15:52.340
+quando é uma informação simples, para poder resetar,
+
+301
+00:15:52.780 --> 00:15:53.840
+ou um array.
+
+302
+00:15:54.680 --> 00:15:58.540
+Mas essa configuração de override, ela vai funcionar
+
+303
+00:15:59.280 --> 00:16:03.740
+você rodando diretamente com o docker-compose-up,
+
+304
+00:16:04.980 --> 00:16:07.640
+com o dev container, no momento ainda não é compatível,
+
+305
+00:16:07.780 --> 00:16:10.240
+porque quando ele vai validar o yaml,
+
+306
+00:16:10.440 --> 00:16:12.200
+ele vai bater aqui e vai falar assim,
+
+307
+00:16:12.340 --> 00:16:14.100
+ah, isso aqui não é uma tag válida,
+
+308
+00:16:14.240 --> 00:16:17.400
+mas é uma tag válida ali dentro do contexto do yaml.
+
+309
+00:16:18.340 --> 00:16:20.700
+Eu acredito que futuramente a gente deva ter
+
+310
+00:16:21.040 --> 00:16:22.500
+uma compatibilidade com isso.
+
+311
+00:16:22.640 --> 00:16:25.000
+Lembrando, quando você passa o "-f",
+
+312
+00:16:25.440 --> 00:16:29.300
+ele não busca mais o ponto override por padrão, tá?
+
+313
+00:16:29.840 --> 00:16:32.100
+Mas a gente pode fazer aqui
+
+314
+00:16:33.140 --> 00:16:34.300
+uma brincadeira.
+
+315
+00:16:34.640 --> 00:16:35.600
+Vamos fazer aqui, ó.
+
+316
+00:16:35.900 --> 00:16:41.660
+Antes, eu quero fazer um docker-compose-config,
+
+317
+00:16:41.800 --> 00:16:46.660
+ele vai mostrar o manifesto geral que ele vai acabar rodando.
+
+318
+00:16:46.800 --> 00:16:48.460
+Então, ele tem o tempfs.
+
+319
+00:16:49.900 --> 00:16:54.460
+Aí, se eu chegar e fizer aqui com o override,
+
+320
+00:16:56.800 --> 00:16:59.960
+deixa eu copiar uma nova versão desse,
+
+321
+00:17:00.700 --> 00:17:01.960
+para não esquecer.
+
+322
+00:17:06.100 --> 00:17:07.860
+Agora, se eu fizer um docker-compose-config,
+
+323
+00:17:08.000 --> 00:17:10.760
+olha só, sumiu o tempfs que a gente resetou
+
+324
+00:17:10.900 --> 00:17:14.360
+e ficou somente o bind do volume apontando para a debedeira.
+
+325
+00:17:15.400 --> 00:17:16.860
+Então, isso aqui é muito legal.
+
+326
+00:17:18.500 --> 00:17:20.460
+Então, vou tirar ele daqui, então, fica o exemplo.
+
+327
+00:17:20.600 --> 00:17:23.260
+Eu poderia ter uma pasta também para ter esse docker-compose,
+
+328
+00:17:23.400 --> 00:17:25.760
+enfim, umas outras formas de organizar.
+
+329
+00:17:25.900 --> 00:17:28.860
+Posso ter um docker-compose por ambiente, por project.
+
+330
+00:17:29.000 --> 00:17:31.660
+Aqui já dá um conhecimento bacana sobre isso aí, pessoal.
+
+331
+00:17:31.800 --> 00:17:33.560
+Então, com isso aqui configurado,
+
+332
+00:17:33.660 --> 00:17:37.820
+agora a gente pode aplicar testes e trabalhar com MySQL aqui no curso,
+
+333
+00:17:37.960 --> 00:17:42.120
+e a gente vai dar esse gás para poder finalizar essa parte de categoria.
+
+334
+00:17:42.260 --> 00:17:45.460
+Então, vamos seguir a nossa saga. É isso aí e até a próxima.
+

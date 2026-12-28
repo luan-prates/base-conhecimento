@@ -1,0 +1,218 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.520
+Olá, seja muito bem-vindo a mais uma aula aqui do nosso curso e na aula de hoje nós
+
+2
+00:00:04.520 --> 00:00:09.320
+começaremos a criar os nossos testes unitários. Para que a gente crie os testes unitários
+
+3
+00:00:09.320 --> 00:00:14.080
+nós precisamos de uma fixture para nós gerarmos os dados de exemplo, tá? E é isso que nós
+
+4
+00:00:14.080 --> 00:00:21.120
+faremos nessa aula, nós vamos começar criando essa fixture. Essa fixture ela vai retornar,
+
+5
+00:00:21.120 --> 00:00:25.240
+ela vai ter na verdade o único método que retorna um gênero válido, que retorna uma
+
+6
+00:00:25.240 --> 00:00:29.960
+instância válida. Para que a gente construa isso, primeiro nós precisamos relembrar quais
+
+7
+00:00:29.960 --> 00:00:36.680
+são as propriedades de um gênero e elas são ID, nome, data de criação, uma flag
+
+8
+00:00:36.680 --> 00:00:42.280
+indicando se esse gênero é válido ou não e ela tem um relacionamento com categorias,
+
+9
+00:00:42.280 --> 00:00:47.320
+tá? Um gênero se relaciona com uma ou mais categorias. Lá no Admin do catálogo de vídeos
+
+10
+00:00:47.320 --> 00:00:53.760
+nós tínhamos uma lista com os IDs das categorias na classe de gêneros. Aqui nós vamos ter
+
+11
+00:00:53.760 --> 00:00:59.300
+uma lista de categorias, tá? Até porque o nosso repositório, ele vai nos retornar
+
+12
+00:00:59.300 --> 00:01:04.740
+a cada gênero com todas as suas categorias. Nós vamos salvar os gêneros com as categorias
+
+13
+00:01:04.740 --> 00:01:10.260
+em um único documento lá no Elasticsearch, tá? Então cada gênero terá um documento
+
+14
+00:01:10.260 --> 00:01:16.080
+e nesse documento já terá o relacionamento com as categorias, incluindo o ID e o nome,
+
+15
+00:01:16.080 --> 00:01:21.760
+beleza? Então vamos lá, vamos primeiro criar aqui o nosso Data Generator, tá? Nós faremos
+
+16
+00:01:21.760 --> 00:01:26.840
+isso no nosso projeto de testes compartilhado. Então eu irei adicionar uma nova classe que
+
+17
+00:01:26.840 --> 00:01:34.960
+será a classe JanuaryDataGenerator, tá? Beleza? E aqui dentro nós teremos primeiro
+
+18
+00:01:34.960 --> 00:01:39.760
+o método para nos retornar um nome válido, um nome de exemplo para os nossos gêneros.
+
+19
+00:01:39.760 --> 00:01:49.480
+Vamos lá, getValidName e nós vamos acessar o Faker, tá? Esse Faker, ele está disponível
+
+20
+00:01:49.480 --> 00:01:59.320
+no nosso Data Generator Base. Então, Faker.commerce.categories, pode ser categoria mesmo, vamos gerar uma
+
+21
+00:01:59.320 --> 00:02:04.560
+categoria e vamos pegar o primeiro elemento. Esse daqui pode ser o exemplo de nome para
+
+22
+00:02:04.560 --> 00:02:09.800
+gênero, pode ser qualquer coisa. Aqui nesse exemplo eu estou usando commerce.categories.
+
+23
+00:02:09.800 --> 00:02:14.200
+Em seguida nós teremos um método para nos retornar de fato um gênero. Então vamos
+
+24
+00:02:14.200 --> 00:02:18.960
+declarar aqui gênero, essa classe não existe claro, mas nós iremos criar aí nas próximas
+
+25
+00:02:18.960 --> 00:02:25.800
+aulas, getValidJanuary. Primeiro eu vou criar uma lista de categorias para que a gente
+
+26
+00:02:25.800 --> 00:02:31.240
+associe com esse gênero. Eu consigo criar isso de uma forma muito fácil utilizando
+
+27
+00:02:31.240 --> 00:02:37.000
+o CategoryDataGenerator, tá? Então vamos criar aqui uma propriedade privada read-only,
+
+28
+00:02:37.000 --> 00:02:42.560
+CategoryDataGenerator, vamos chamar aqui de CategoryDataGenerator e já vamos instanciar
+
+29
+00:02:42.720 --> 00:02:50.240
+esse cara. Beleza, vamos lá, Categories, nós teremos um array aqui com duas categorias,
+
+30
+00:02:50.240 --> 00:02:54.480
+tá? Por enquanto eu vou deixar só duas categorias aqui, mas pode ser que depois a gente customize
+
+31
+00:02:54.480 --> 00:03:01.160
+para esse método receber um número aqui de categorias que ele deseja ter como relacionamento
+
+32
+00:03:01.160 --> 00:03:08.040
+desse gênero. Ótimo, já temos as categorias, agora basta nós criarmos a instância de
+
+33
+00:03:08.040 --> 00:03:16.840
+gênero, NewGenerate. Primeiro argumento que nós teremos será o ID, opa, Guide, NewGuide,
+
+34
+00:03:16.840 --> 00:03:23.280
+logo em seguida getValidName, que será o nome do gênero. Nós teremos agora um booleano
+
+35
+00:03:23.280 --> 00:03:30.560
+que será a flag isActive, então getRandomBoolean. Em seguida teremos a data de criação, então
+
+36
+00:03:30.560 --> 00:03:39.880
+DateTime, opa, DateTime, se eu conseguir digitar, né? DateTime.now. E por fim nós
+
+37
+00:03:39.880 --> 00:03:49.000
+teremos as categorias relacionadas. Isso, e agora nós retornamos aqui, Genuine. E beleza,
+
+38
+00:03:49.000 --> 00:03:54.200
+nós já temos agora o nosso método que retorna um gênero válido. Vamos fechar essa classe
+
+39
+00:03:54.200 --> 00:03:58.000
+e agora nós podemos criar a nossa fixture aqui no projeto de testes unitários. Vamos
+
+40
+00:03:58.000 --> 00:04:04.760
+criar um diretório abaixo da pasta Domain barra Entity chamado Genry. E aqui nós vamos
+
+41
+00:04:04.760 --> 00:04:17.760
+adicionar a classe GenryTestFixture. Beleza, aqui nós vamos ter o nosso GenryDataGenerator,
+
+42
+00:04:17.760 --> 00:04:23.560
+esse cara aqui pode ser ReadOnly, porque nós vamos instanciar ele uma única vez. Pode
+
+43
+00:04:23.560 --> 00:04:32.760
+ser DataGenerator, vamos dar um new. Nós teremos um método aqui que vai retornar um
+
+44
+00:04:32.760 --> 00:04:37.440
+gênero, tá? Porém, nós vamos precisar passar todo a namespace e o nome da classe
+
+45
+00:04:37.440 --> 00:04:41.440
+aqui dentro, porque nós já temos uma namespace com o nome gênero que vai ser o nome da nossa
+
+46
+00:04:41.440 --> 00:04:47.960
+entidade. Então, para não dar confusão, vamos utilizar todo o namespace da classe
+
+47
+00:04:47.960 --> 00:04:54.200
+que nós vamos criar. CatalogueDomainEntityGenry, e aqui nós teremos o nome do método que é
+
+48
+00:04:54.200 --> 00:05:00.920
+GetValidGenry. A única coisa que esse método faz é chamar o nosso DataGenerator e chamar o
+
+49
+00:05:00.920 --> 00:05:07.720
+GetValidGenry. Ótimo, por enquanto esse é o único método que nós vamos expor na nossa
+
+50
+00:05:07.720 --> 00:05:12.720
+fixture, que é o suficiente para nós testarmos a nossa entidade. Além disso, nós precisamos
+
+51
+00:05:12.720 --> 00:05:19.440
+colocar aqui a nossa CollectionDefinition, tá? Então, nós teremos aqui a nossa CollectionDefinition
+
+52
+00:05:19.440 --> 00:05:24.360
+para a gente garantir que nós não vamos esquecer e rodar os testes, e vermos os testes falhando,
+
+53
+00:05:24.360 --> 00:05:29.720
+e precisarmos voltar aqui nessa feature. Por enquanto é isso, eu espero que você esteja
+
+54
+00:05:29.720 --> 00:05:31.720
+gostando. Nós nos vemos na nossa próxima aula.
+

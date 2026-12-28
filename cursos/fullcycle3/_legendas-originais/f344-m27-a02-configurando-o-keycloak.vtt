@@ -1,0 +1,978 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.600
+Salve, Dez, beleza? Continuando nossa saga aqui no nosso CodeFix,
+
+2
+00:00:03.720 --> 00:00:05.000
+nosso admin do catálogo.
+
+3
+00:00:05.120 --> 00:00:07.100
+Claro, para a gente poder trabalhar com o KeyCloak,
+
+4
+00:00:07.220 --> 00:00:09.200
+nós precisamos de rodar o KeyCloak
+
+5
+00:00:09.320 --> 00:00:11.200
+e a gente vai fazer isso com o Docker também.
+
+6
+00:00:11.320 --> 00:00:14.000
+Então, bora aqui para o VSCode,
+
+7
+00:00:14.120 --> 00:00:17.500
+que o nosso objetivo é deixar esse KeyCloak levantado,
+
+8
+00:00:17.620 --> 00:00:20.200
+rodando aí juntamente aqui com a nossa aplicação.
+
+9
+00:00:20.820 --> 00:00:22.500
+Como eu expliquei para vocês
+
+10
+00:00:22.620 --> 00:00:26.200
+que a gente não vai precisar ficar rodando o KeyCloak
+
+11
+00:00:26.320 --> 00:00:27.400
+para poder trabalhar,
+
+12
+00:00:27.500 --> 00:00:30.000
+vocês vão entendendo isso no decorrer das aulas,
+
+13
+00:00:30.120 --> 00:00:31.400
+mas já é um aviso.
+
+14
+00:00:32.200 --> 00:00:34.700
+Eu vou criar um Docker Compose separado
+
+15
+00:00:34.820 --> 00:00:38.000
+para permitir que a gente rode o KeyCloak
+
+16
+00:00:39.700 --> 00:00:41.000
+somente quando a gente quiser.
+
+17
+00:00:41.520 --> 00:00:45.700
+Apesar que eu posso ter vários serviços dentro de um Docker Compose
+
+18
+00:00:45.820 --> 00:00:47.500
+e rodar somente os que eu quiser,
+
+19
+00:00:48.400 --> 00:00:51.100
+mas como aí tem a questão do DevContainer,
+
+20
+00:00:51.220 --> 00:00:52.700
+aí toda vez vai ter que ficar fazendo o up,
+
+21
+00:00:52.820 --> 00:00:54.600
+passando somente os serviços que a gente quer,
+
+22
+00:00:54.700 --> 00:00:58.900
+é bom criar, eu posso ter quantos Docker Composes a gente quiser.
+
+23
+00:00:59.500 --> 00:01:02.100
+E mesmo criando esse Docker Compose separado,
+
+24
+00:01:02.220 --> 00:01:03.900
+que está aqui dentro do mesmo projeto,
+
+25
+00:01:05.500 --> 00:01:09.200
+se a gente quisesse fazer alguma comunicação do Nest direto
+
+26
+00:01:09.320 --> 00:01:11.100
+com o KeyCloak dentro da rede do Docker,
+
+27
+00:01:11.220 --> 00:01:13.400
+eles vão estar na mesma rede,
+
+28
+00:01:13.900 --> 00:01:16.100
+mesmo que estejam em Docker Composes separados,
+
+29
+00:01:16.220 --> 00:01:19.000
+mas é porque eles estão ali na mesma pasta
+
+30
+00:01:19.120 --> 00:01:21.000
+e o Docker Compose verifica isso.
+
+31
+00:01:21.600 --> 00:01:23.400
+Então, eu vou fazer o seguinte aqui.
+
+32
+00:01:24.400 --> 00:01:31.800
+Eu vou pegar aqui o docker-compose.keycloak.yaml
+
+33
+00:01:32.600 --> 00:01:34.300
+e vou jogar essa configuração aqui.
+
+34
+00:01:34.420 --> 00:01:37.100
+Eu estou pegando uma versão mais nova do KeyCloak,
+
+35
+00:01:37.800 --> 00:01:40.500
+que essa parte aqui da...
+
+36
+00:01:41.600 --> 00:01:44.000
+essa QIIO, não sei se pronuncia assim,
+
+37
+00:01:44.600 --> 00:01:47.200
+é um Container Registry lá da Red Hat,
+
+38
+00:01:47.600 --> 00:01:52.000
+que mantém aí o KeyCloak.
+
+39
+00:01:52.100 --> 00:01:55.800
+Então, cuidado quando você vier um JBoss,
+
+40
+00:01:56.200 --> 00:01:57.700
+eu não sei se eles atualizaram,
+
+41
+00:01:58.100 --> 00:02:01.500
+isso ficaria lá no Docker Hub,
+
+42
+00:02:01.900 --> 00:02:04.600
+se eu não me engano, acho que é alguma coisa JBoss KeyCloak,
+
+43
+00:02:04.900 --> 00:02:07.600
+eles não estavam atualizando para as últimas versões,
+
+44
+00:02:07.720 --> 00:02:09.900
+que eles mudaram a parte administrativa,
+
+45
+00:02:10.020 --> 00:02:12.000
+antes era AngularJS, colocaram React,
+
+46
+00:02:12.120 --> 00:02:13.600
+tem várias mudanças legais.
+
+47
+00:02:14.500 --> 00:02:17.500
+Então, pegue aqui sempre desse repositório a partir de agora.
+
+48
+00:02:18.400 --> 00:02:20.700
+Eu vou rodar o comando dev, porque aí
+
+49
+00:02:21.600 --> 00:02:23.500
+ele vai habilitar ali um servidor,
+
+50
+00:02:23.620 --> 00:02:26.600
+levantando aí com o H2, que é o banco de dados,
+
+51
+00:02:26.720 --> 00:02:29.000
+que é como se fosse um SQLite, mas é feito em Java,
+
+52
+00:02:29.400 --> 00:02:32.400
+e que não importa qual é o tipo de banco de dados,
+
+53
+00:02:32.520 --> 00:02:35.200
+não vai ter influência nenhuma aqui para o nosso desenvolvimento,
+
+54
+00:02:35.320 --> 00:02:37.700
+quanto mais simples a gente rodar, vai ser melhor.
+
+55
+00:02:38.100 --> 00:02:40.100
+Então, vai rodar ali na porta 8080,
+
+56
+00:02:40.400 --> 00:02:42.000
+com o usuário admin, admin.
+
+57
+00:02:42.120 --> 00:02:44.000
+Como eu estou aqui dentro do DevContainer,
+
+58
+00:02:45.000 --> 00:02:47.000
+eu não vou conseguir rodar isso,
+
+59
+00:02:47.120 --> 00:02:49.000
+deixa eu abrir aqui um novo...
+
+60
+00:02:51.100 --> 00:02:53.100
+Acho que esse aqui eu estou rodando o ReactMq.
+
+61
+00:02:53.500 --> 00:02:55.200
+Estou rodando ele de forma separada.
+
+62
+00:02:57.800 --> 00:02:59.900
+Vou deixar bem claro o que eu vou fazer aqui,
+
+63
+00:03:00.020 --> 00:03:01.500
+docker-compose-f,
+
+64
+00:03:03.000 --> 00:03:05.000
+docker-compose-keycloak.
+
+65
+00:03:07.400 --> 00:03:09.900
+Por que ele não está me dando auto-completar? Eu não sei.
+
+66
+00:03:11.000 --> 00:03:13.500
+Keycloak, yaml up.
+
+67
+00:03:16.200 --> 00:03:17.200
+Pronto.
+
+68
+00:03:17.800 --> 00:03:19.800
+Então, deixa ele fazendo a configuração
+
+69
+00:03:21.700 --> 00:03:23.700
+e coisas de quarkus e tudo mais.
+
+70
+00:03:23.820 --> 00:03:25.300
+Na hora que ele mostrar
+
+71
+00:03:26.300 --> 00:03:27.500
+que ele está disponível,
+
+72
+00:03:27.620 --> 00:03:29.700
+aqui ele está rodando o servidor em modo de desenvolvimento,
+
+73
+00:03:29.820 --> 00:03:31.500
+como a gente não colocou no banco de dados,
+
+74
+00:03:31.620 --> 00:03:34.300
+ele não tem que ficar rodando as migrações dele,
+
+75
+00:03:34.420 --> 00:03:36.000
+fazendo nada, é bem simples.
+
+76
+00:03:36.120 --> 00:03:39.800
+Então, vamos pegar aqui
+
+77
+00:03:43.000 --> 00:03:45.000
+localhost na porta 8080.
+
+78
+00:03:48.000 --> 00:03:50.000
+Vamos ver se a gente consegue rodar isso.
+
+79
+00:03:50.700 --> 00:03:52.500
+Logar aqui na parte administrativa.
+
+80
+00:03:52.620 --> 00:03:55.300
+Está aí. Toda a interface agora bonitinha.
+
+81
+00:03:56.400 --> 00:03:58.100
+O usuário administrativo.
+
+82
+00:04:00.300 --> 00:04:01.400
+E está tudo certo.
+
+83
+00:04:05.800 --> 00:04:07.100
+Uma coisa que eu quero fazer,
+
+84
+00:04:07.220 --> 00:04:10.200
+isso aqui não é devidamente obrigatório,
+
+85
+00:04:10.320 --> 00:04:12.300
+o Realm Master,
+
+86
+00:04:13.200 --> 00:04:15.800
+ele pode continuar existindo,
+
+87
+00:04:15.920 --> 00:04:18.800
+você pode continuar ele para gerenciar os outros realms,
+
+88
+00:04:19.300 --> 00:04:20.900
+mas só de prática aqui,
+
+89
+00:04:21.020 --> 00:04:22.900
+vamos criar um novo realm
+
+90
+00:04:23.020 --> 00:04:24.400
+e deixar isso já pronto.
+
+91
+00:04:24.520 --> 00:04:27.400
+Vou colocar Cold Flicks,
+
+92
+00:04:27.520 --> 00:04:31.400
+que seria aí o nosso projeto.
+
+93
+00:04:31.520 --> 00:04:34.100
+Então, tem um realm aqui que não é o master
+
+94
+00:04:34.220 --> 00:04:36.700
+e eu já quero deixar um usuário pronto
+
+95
+00:04:36.820 --> 00:04:38.900
+aqui para a gente poder brincar com ele.
+
+96
+00:04:40.600 --> 00:04:42.000
+Então, vou colocar aqui
+
+97
+00:04:42.120 --> 00:04:45.700
+um admin arroba user.com,
+
+98
+00:04:46.700 --> 00:04:47.900
+username,
+
+99
+00:04:48.020 --> 00:04:49.800
+que é o mais importante, estou colocando como e-mail,
+
+100
+00:04:49.920 --> 00:04:51.800
+mas tem o e-mail também.
+
+101
+00:04:51.920 --> 00:04:53.800
+Já vou colocar aqui o e-mail verificado,
+
+102
+00:04:53.920 --> 00:04:55.300
+a gente pode colocar essas políticas
+
+103
+00:04:55.420 --> 00:04:58.500
+que o usuário tem que redefinir senhas e coisas do tipo.
+
+104
+00:05:00.100 --> 00:05:03.100
+First name, last name não é importante.
+
+105
+00:05:03.220 --> 00:05:05.100
+Vou colocar admin, admin.
+
+106
+00:05:06.300 --> 00:05:08.600
+Então, fez aqui a criação
+
+107
+00:05:08.720 --> 00:05:13.300
+e eu já vou colocar aqui em credentials,
+
+108
+00:05:13.420 --> 00:05:15.300
+fazer um reset password,
+
+109
+00:05:15.500 --> 00:05:19.500
+vou colocar secret.
+
+110
+00:05:20.300 --> 00:05:22.100
+Acho que está bom, um bom password, não é?
+
+111
+00:05:23.300 --> 00:05:25.200
+Para, não é temporário.
+
+112
+00:05:26.800 --> 00:05:28.300
+Então, deixa eu salvar aqui o password,
+
+113
+00:05:28.420 --> 00:05:29.500
+tem o meu password
+
+114
+00:05:32.200 --> 00:05:35.600
+aí com o algoritmo de criptografia.
+
+115
+00:05:36.400 --> 00:05:38.600
+E aí a gente pode já fazer aqui um teste.
+
+116
+00:05:38.720 --> 00:05:41.200
+Eu já quero gerar um token nessa aula.
+
+117
+00:05:41.300 --> 00:05:44.000
+Deixa eu pegar aqui uma requisição que eu tenha.
+
+118
+00:05:47.100 --> 00:05:48.600
+Já tenho isso aqui pronto.
+
+119
+00:05:52.400 --> 00:05:56.800
+Vou deixar aqui fácil no API.http
+
+120
+00:05:56.920 --> 00:05:58.000
+que vocês podem pegar.
+
+121
+00:05:58.120 --> 00:06:01.600
+Então, eu faço um localhost na porta 8080,
+
+122
+00:06:02.600 --> 00:06:05.400
+passando o meu realm, que é codeflix.
+
+123
+00:06:07.000 --> 00:06:09.400
+Aí aqui eu quero gerar um novo token.
+
+124
+00:06:09.400 --> 00:06:12.600
+Lembrando que a requisição para poder gerar esse novo token,
+
+125
+00:06:15.200 --> 00:06:16.600
+a gente não passa um json,
+
+126
+00:06:17.600 --> 00:06:20.400
+o que Cloak utiliza o form URL encoded.
+
+127
+00:06:20.520 --> 00:06:23.000
+Então, vou passar aqui o usuário que vai ser user,
+
+128
+00:06:24.400 --> 00:06:28.000
+arrobauser.com, a senha vai ser secret.
+
+129
+00:06:29.400 --> 00:06:32.400
+Aí o grant type que eu estou usando aqui é o próprio password
+
+130
+00:06:32.520 --> 00:06:34.400
+e o client ID eu não tenho.
+
+131
+00:06:34.520 --> 00:06:35.600
+Então, nós vamos...
+
+132
+00:06:35.600 --> 00:06:38.400
+criar aqui um client ID.
+
+133
+00:06:39.800 --> 00:06:41.600
+E aí que é a questão, que eu não precisaria...
+
+134
+00:06:41.720 --> 00:06:46.800
+A nossa aplicação não precisaria ter um client ID
+
+135
+00:06:46.920 --> 00:06:49.000
+para poder fazer a verificação do token.
+
+136
+00:06:49.120 --> 00:06:50.800
+A gente só está gerando um aqui
+
+137
+00:06:52.200 --> 00:06:55.200
+para poder fazer a geração do token,
+
+138
+00:06:55.320 --> 00:06:58.200
+porque quem vai gerar o token, de onde ele vai vir?
+
+139
+00:06:58.320 --> 00:06:59.400
+Vai ser lá do front-end.
+
+140
+00:06:59.520 --> 00:07:00.800
+Nós temos a aplicação React,
+
+141
+00:07:00.920 --> 00:07:02.600
+a gente vai ter um client ID,
+
+142
+00:07:02.600 --> 00:07:04.400
+de onde ele vai vir? Vai ser lá do front-end.
+
+143
+00:07:04.520 --> 00:07:08.400
+Nós temos a aplicação React, que vai ter um módulo aí no curso.
+
+144
+00:07:09.000 --> 00:07:10.800
+O usuário vai lá, se autentica,
+
+145
+00:07:10.920 --> 00:07:13.800
+vai ter um client lá ligado ao front-end e tudo mais.
+
+146
+00:07:13.920 --> 00:07:20.800
+Então, a gente teria aqui um CodeFlixAdminFront-end.
+
+147
+00:07:20.920 --> 00:07:22.400
+Vou deixar dessa forma aqui.
+
+148
+00:07:23.600 --> 00:07:25.600
+Deixar bem claro o que a gente está fazendo.
+
+149
+00:07:26.400 --> 00:07:30.400
+Então, clico aqui em Next, não preciso fazer mais nada.
+
+150
+00:07:31.000 --> 00:07:32.000
+Beleza.
+
+151
+00:07:32.000 --> 00:07:37.600
+Então, eu tenho esse cara aqui, que eu vou jogar para cá.
+
+152
+00:07:38.200 --> 00:07:41.200
+Então, eu consigo fazer a minha chamada.
+
+153
+00:07:43.800 --> 00:07:45.800
+E o que ele deu de zika aqui?
+
+154
+00:07:46.200 --> 00:07:48.600
+Não estou rodando na porta 8080?
+
+155
+00:07:52.800 --> 00:07:54.600
+Ou será que o meu servidor não caiu?
+
+156
+00:07:55.600 --> 00:07:58.000
+Colocar o host na porta 8080.
+
+157
+00:07:58.120 --> 00:07:59.400
+Eu estou rodando aqui na porta 8080.
+
+158
+00:07:59.520 --> 00:08:01.000
+Deixa eu só atualizar isso aqui.
+
+159
+00:08:01.800 --> 00:08:02.800
+Está ok.
+
+160
+00:08:05.600 --> 00:08:08.600
+Ou o meu REST client bugou, fiz alguma coisa de errado aqui.
+
+161
+00:08:09.200 --> 00:08:13.400
+O problema é CodeFlix tudo juntinho.
+
+162
+00:08:16.400 --> 00:08:18.800
+E não devolveram uma resposta, que é estranho.
+
+163
+00:08:19.400 --> 00:08:20.600
+Colocar o REST client,
+
+164
+00:08:21.200 --> 00:08:23.600
+e não devolveram uma resposta, que é estranho.
+
+165
+00:08:24.200 --> 00:08:26.000
+Coloquei três hashtags.
+
+166
+00:08:28.400 --> 00:08:30.600
+Se for meu URL em code, está correto.
+
+167
+00:08:34.000 --> 00:08:39.400
+Vamos tentar usar um postman aqui para ver o que está acontecendo.
+
+168
+00:08:40.400 --> 00:08:44.400
+Então, deixa eu pegar um endereço que é mais fácil.
+
+169
+00:08:45.400 --> 00:08:49.400
+Deixa eu dar dois zooms aí para vocês conseguirem ver o que eu estou fazendo.
+
+170
+00:08:59.400 --> 00:09:01.400
+Então, aqui eu jogo o post.
+
+171
+00:09:02.400 --> 00:09:04.400
+E o que eu estou fazendo?
+
+172
+00:09:05.400 --> 00:09:07.400
+Então, aqui eu jogo o post.
+
+173
+00:09:08.400 --> 00:09:10.400
+Não quero enviar nada, só quero ver se ele vai...
+
+174
+00:09:12.400 --> 00:09:13.400
+Está.
+
+175
+00:09:15.400 --> 00:09:17.400
+No princípio aqui está ok.
+
+176
+00:09:18.400 --> 00:09:20.400
+Deveria pelo menos ter uma resposta de erro aqui.
+
+177
+00:09:21.400 --> 00:09:24.400
+Eu acredito que tenha alguma coisa errada, então vou fazer o seguinte.
+
+178
+00:09:27.400 --> 00:09:29.400
+Deixa eu fazer um rebuild.
+
+179
+00:09:31.400 --> 00:09:33.400
+Eu vou reiniciar tudo.
+
+180
+00:09:35.400 --> 00:09:39.400
+Alguma coisa era para ele dar um erro, não está acessível, alguma coisa assim.
+
+181
+00:09:40.400 --> 00:09:42.400
+Só joguei o endereço lá e deu certo.
+
+182
+00:09:48.400 --> 00:09:49.400
+Pronto.
+
+183
+00:09:50.400 --> 00:09:52.400
+Então, deixa eu instalar a extensão do REST client,
+
+184
+00:09:53.400 --> 00:09:55.400
+que aí vai ficar tudo com o syntax highlight aqui.
+
+185
+00:09:56.400 --> 00:09:58.400
+E tem alguma coisa...
+
+186
+00:09:59.400 --> 00:10:00.400
+Estranho.
+
+187
+00:10:01.400 --> 00:10:03.400
+Se eu fizer somente a requisição...
+
+188
+00:10:04.400 --> 00:10:06.400
+Sem passar os dados.
+
+189
+00:10:09.400 --> 00:10:10.400
+Tem algum bug aqui.
+
+190
+00:10:11.400 --> 00:10:13.400
+Eu verifiquei algumas coisas aqui no VS Code.
+
+191
+00:10:14.400 --> 00:10:17.400
+Tem algo bem curioso que quando ele está fazendo o local host,
+
+192
+00:10:18.400 --> 00:10:20.400
+parece que ele está fazendo de dentro do próprio container.
+
+193
+00:10:21.400 --> 00:10:24.400
+Então, ele não conseguiria sair para ver ali a porta 8080.
+
+194
+00:10:25.400 --> 00:10:27.400
+No caso, eu estou falando aqui do dev container.
+
+195
+00:10:28.400 --> 00:10:32.400
+Então, o que eu vou fazer para continuar utilizando o dev container?
+
+196
+00:10:33.400 --> 00:10:36.400
+Pode ser um bug da biblioteca, isso pode ser mudado depois.
+
+197
+00:10:37.400 --> 00:10:40.400
+Você verifique no momento que você está vendo essa aula.
+
+198
+00:10:41.400 --> 00:10:45.400
+Eu acabei habilitando aquela estratégia que a gente fala muito nos eventos
+
+199
+00:10:46.400 --> 00:10:50.400
+e também durante as aulas para poder comunicar containers
+
+200
+00:10:51.400 --> 00:10:52.400
+que estão em rede diferente.
+
+201
+00:10:53.400 --> 00:10:56.400
+Eu acabei habilitando a estratégia do host docker internal.
+
+202
+00:10:57.400 --> 00:11:03.400
+Então, a gente habilita ali um extra host dentro do container
+
+203
+00:11:04.400 --> 00:11:06.400
+e coloca essa linhazinha aqui.
+
+204
+00:11:07.400 --> 00:11:09.400
+Host docker interna equivale a host gateway.
+
+205
+00:11:10.400 --> 00:11:12.400
+Ele vai mudar o setup host do container.
+
+206
+00:11:13.400 --> 00:11:18.400
+Então, a gente vai ter aqui o 172.17.01,
+
+207
+00:11:19.400 --> 00:11:22.400
+que é o gateway do docker, que é a saída para onde os containers,
+
+208
+00:11:22.400 --> 00:11:25.400
+se eles querem bater na minha máquina, acessar a internet.
+
+209
+00:11:26.400 --> 00:11:30.400
+Vai ser esse IP, ele pode ser diferente entre os computadores.
+
+210
+00:11:31.400 --> 00:11:35.400
+Normalmente é esse IP, por isso que é bom colocar esse host gateway
+
+211
+00:11:36.400 --> 00:11:37.400
+que o docker vai pegar o IP do momento e jogar lá.
+
+212
+00:11:38.400 --> 00:11:40.400
+É mais seguro do que fixar esse IP aqui.
+
+213
+00:11:41.400 --> 00:11:44.400
+E aí, você faz a edição do seu setup host
+
+214
+00:11:44.400 --> 00:11:51.400
+para que ele bata no 127.0.0.1.
+
+215
+00:11:52.400 --> 00:11:57.400
+Então, para quem está aí no Mac ou no Linux mesmo nativo,
+
+216
+00:11:58.400 --> 00:12:01.400
+você vai fazer um vim etc.hosts,
+
+217
+00:12:02.400 --> 00:12:06.400
+aí você vai colocar 127.0.0.1 host docker interno.
+
+218
+00:12:07.400 --> 00:12:11.400
+E quando a gente fizer essa chamada aqui que vai sair do container,
+
+219
+00:12:12.400 --> 00:12:15.400
+vai bater na minha máquina e vai redirecionar
+
+220
+00:12:16.400 --> 00:12:17.400
+para o próprio localhost.
+
+221
+00:12:18.400 --> 00:12:21.400
+Para quem está no Windows, você tem que editar o arquivo,
+
+222
+00:12:22.400 --> 00:12:24.400
+se é dois pontos, barra Windows,
+
+223
+00:12:26.400 --> 00:12:29.400
+system32, barra drivers,
+
+224
+00:12:31.400 --> 00:12:34.400
+etc.hosts, precisa ser editado
+
+225
+00:12:35.400 --> 00:12:37.400
+num programa que você tenha permissão administrativa,
+
+226
+00:12:38.400 --> 00:12:39.400
+que está lá dentro da system32.
+
+227
+00:12:39.400 --> 00:12:41.400
+Aí você adiciona essa mesma linha,
+
+228
+00:12:42.400 --> 00:12:46.400
+127.0.0.1 host docker interno.
+
+229
+00:12:49.400 --> 00:12:51.400
+Mas se você não estiver usando o dive container aí também,
+
+230
+00:12:52.400 --> 00:12:53.400
+mantenha aqui localhost.
+
+231
+00:12:54.400 --> 00:12:57.400
+Estou mostrando aqui os desafios que a gente às vezes acaba tendo
+
+232
+00:12:58.400 --> 00:13:00.400
+por atualizações das próprias ferramentas
+
+233
+00:13:01.400 --> 00:13:02.400
+que a gente está utilizando durante a aula.
+
+234
+00:13:03.400 --> 00:13:05.400
+Então, ao fazer aqui a chamada,
+
+235
+00:13:06.400 --> 00:13:07.400
+eu tenho aqui o meu access token.
+
+236
+00:13:08.400 --> 00:13:10.400
+E ele retorna ali o refresh token também,
+
+237
+00:13:11.400 --> 00:13:12.400
+que é o objetivo da aula,
+
+238
+00:13:13.400 --> 00:13:15.400
+ter o QCloak funcionando e conseguir gerar um token
+
+239
+00:13:16.400 --> 00:13:17.400
+que eu já consigo brincar,
+
+240
+00:13:18.400 --> 00:13:20.400
+fazer algumas coisas aqui com o Nest, pessoal.
+
+241
+00:13:21.400 --> 00:13:23.400
+Então, QCloak instalado, tudo configurado,
+
+242
+00:13:24.400 --> 00:13:25.400
+vamos avançando aqui para a gente colocar
+
+243
+00:13:26.400 --> 00:13:27.400
+essa quantificação em prática.
+
+244
+00:13:28.400 --> 00:13:29.400
+É isso aí e até a próxima.
+

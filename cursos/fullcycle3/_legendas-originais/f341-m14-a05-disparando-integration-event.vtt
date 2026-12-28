@@ -1,0 +1,550 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.160
+Então pessoal, agora a gente precisa de um handler para esse evento que está
+
+2
+00:00:04.160 --> 00:00:08.000
+acontecendo, esse evento de integração. Então a gente vai no nosso MessageBuzz
+
+3
+00:00:08.000 --> 00:00:11.200
+e vai registrar aqui, finalmente, no nosso handler, o seguinte
+
+4
+00:00:11.200 --> 00:00:15.320
+Audio, Vídeo, Mídia, Updated, Integration, Events
+
+5
+00:00:15.320 --> 00:00:20.520
+Tá bom? O que ele vai fazer? Ele vai chamar um handler específico
+
+6
+00:00:20.520 --> 00:00:24.680
+que eu vou chamar de PublishAudioVideoMedia
+
+7
+00:00:24.680 --> 00:00:27.360
+UpdatedHandler
+
+8
+00:00:27.360 --> 00:00:33.120
+Então deixa eu importar esse cara aqui, e esse cara ainda não existe, né? Então eu vou ter que
+
+9
+00:00:33.120 --> 00:00:37.200
+criá-lo em algum momento. Então onde que a gente vai criar esse handler?
+
+10
+00:00:37.200 --> 00:00:41.600
+No nosso caso, como a gente está aqui na camada de aplicação, lidando com o evento
+
+11
+00:00:41.600 --> 00:00:45.160
+que acontece nela, que é para sair dela para o mundo exterior, digamos assim,
+
+12
+00:00:45.160 --> 00:00:48.480
+eu vou manter esses handlers na minha camada de aplicação também.
+
+13
+00:00:48.480 --> 00:00:51.240
+Então eu vou vir aqui no nosso domínio de vídeo
+
+14
+00:00:51.240 --> 00:00:55.360
+e posso criar aqui um arquivo Handlers, posso criar uma pasta Handlers, posso
+
+15
+00:00:55.360 --> 00:00:59.120
+colocar dentro de evento. Então vamos colocar aqui dentro de evento os nossos
+
+16
+00:00:59.120 --> 00:01:02.840
+handlers.py, tá bom? Então basicamente, você olha o seu projeto, você tem que ter uma
+
+17
+00:01:02.840 --> 00:01:07.320
+estrutura de arquivos que faz sentido. No nosso caso, uma que eu
+
+18
+00:01:07.320 --> 00:01:11.920
+acho que faz sentido é justamente eu ter meus eventos e eu posso olhar dentro dele
+
+19
+00:01:11.920 --> 00:01:15.280
+ok, esses são os handlers desse domínio aqui, então eu sei que de alguma maneira
+
+20
+00:01:15.280 --> 00:01:18.720
+esses handlers vão estar sendo chamados quando algum evento ocorrer.
+
+21
+00:01:18.720 --> 00:01:23.360
+No nosso caso, esses eventos, esses handlers estão registrados lá no MessageBuzz.
+
+22
+00:01:23.360 --> 00:01:30.400
+Então eu vou criar aqui o nosso PublishAudioVideoMediaUpdatedHandler que vai ser um handler.
+
+23
+00:01:30.400 --> 00:01:35.000
+Então vamos importar esse cara aqui. Como ele é um handler, ele precisa implementar,
+
+24
+00:01:35.000 --> 00:01:40.320
+qual método? O handle. Então eu tenho aqui um handle e eu achei que ele fosse completar
+
+25
+00:01:40.320 --> 00:01:46.400
+para mim, mas pelo visto ele não quis completar. E aqui ele recebe um evento qualquer, tá bom?
+
+26
+00:01:48.520 --> 00:01:52.120
+E aí ele vai basicamente ao PublishingAudioVideoMediaIntegrationEvents,
+
+27
+00:01:52.160 --> 00:01:55.560
+mas aqui a gente sabe que na verdade é um evento específico, né? Então, porque o
+
+28
+00:01:55.560 --> 00:02:00.680
+handler sempre lida com um evento específico. Então eu posso vir aqui e pegar esse tipo
+
+29
+00:02:00.680 --> 00:02:06.360
+do nosso integration event e substituir aqui, tá bom? Vamos importar, desde que esse cara
+
+30
+00:02:06.360 --> 00:02:12.840
+seja, ó, ele herda de event. Então, maravilha. Então agora, o que a gente quer fazer aqui?
+
+31
+00:02:12.840 --> 00:02:20.280
+A gente quer efetivamente disparar ou publicar esse evento para um RabbitMQ, mas pra isso
+
+32
+00:02:20.280 --> 00:02:24.920
+a gente não vai falar diretamente com o RabbitMQ, a gente vai falar com uma interface,
+
+33
+00:02:24.920 --> 00:02:31.240
+como sempre, né? Que eu vou chamar de EventDispatcher. Então, pra isso, eu vou aqui fazer o seguinte,
+
+34
+00:02:31.240 --> 00:02:46.040
+eu vou ter esse cara recebendo como injeção de dependência um EventDispatcher, e é como
+
+35
+00:02:46.040 --> 00:02:53.120
+sempre, self.EventDispatcher. E esse EventDispatcher, ele pode morar lá no nosso shared. Vamos
+
+36
+00:02:53.120 --> 00:03:01.120
+voltar aqui para o nosso shared, Events, vou botar aqui um EventDispatcher.py. Então,
+
+37
+00:03:01.120 --> 00:03:08.040
+vamos criar essa classe. Opa, não é nada, é só realmente uma classe assim, abstrata,
+
+38
+00:03:08.040 --> 00:03:14.920
+desculpa. E o que seria um EventDispatcher? Qual o método que ele tem? Um dispatch. Então,
+
+39
+00:03:14.920 --> 00:03:19.880
+vou botar os nomes aqui ajudando a gente. E ele vai disparar o quê? Um evento, que
+
+40
+00:03:19.880 --> 00:03:29.800
+é do tipo evento. Perfeito, então tá aqui, adicionei, vamos importar o ABC, importamos
+
+41
+00:03:29.800 --> 00:03:35.040
+o ABC. Então, agora tem um EventDispatcher, eu tenho o meu handler. Esse handler aqui recebendo
+
+42
+00:03:35.040 --> 00:03:40.040
+o EventDispatcher, não significa que todo EventHandler vai publicar um evento, por exemplo,
+
+43
+00:03:40.040 --> 00:03:45.320
+tá bom? Ele tá meio que forward, repassando esse evento para frente, para o mundo exterior,
+
+44
+00:03:45.320 --> 00:03:48.600
+mas esse handler é isso que ele faz, por isso que ele tem esse nome aqui, de publish,
+
+45
+00:03:48.600 --> 00:03:54.880
+ele faz um publish daquele, de um evento específico. Então, ele recebeu esse evento, e eu vou basicamente
+
+46
+00:03:54.880 --> 00:04:00.760
+chamar EventDispatcher.dispatchEvents. Então, é um handler muito, muito simples, é claro
+
+47
+00:04:00.760 --> 00:04:05.040
+que normalmente a gente teria uns prints aqui, por exemplo, um log, publishEvents, vamos até
+
+48
+00:04:05.040 --> 00:04:10.480
+que deixar ele aqui, eu gostei disso, publishEvents, tá bom? Só pra gente ver ele funcionando.
+
+49
+00:04:10.480 --> 00:04:16.120
+Vamos importar o EventDispatcher, e vamos garantir que o nosso MessageBuzz está com
+
+50
+00:04:16.120 --> 00:04:23.040
+ele aqui importado também. E aqui que entra a questão, aqui ele vai precisar receber
+
+51
+00:04:23.040 --> 00:04:28.120
+uma implementação daquele meu dispatcher, tá bom? Porque aqui é onde eu tô fazendo
+
+52
+00:04:28.120 --> 00:04:31.760
+toda a minha configuração, tá bom? Nesse meu MessageBuzz, eu tô fazendo a configuração
+
+53
+00:04:31.760 --> 00:04:36.800
+da minha aplicação. Então, ele quer receber um EventDispatcher, e é aqui que eu começo
+
+54
+00:04:36.800 --> 00:04:41.360
+a fazer as coisas mais específicas. Esse handler, especificamente, eu quero que ele
+
+55
+00:04:41.360 --> 00:04:47.960
+fale com o EventDispatcher, que vai ser um RabbitMQ, ele vai utilizar o RabbitMQDispatcher,
+
+56
+00:04:47.960 --> 00:04:53.120
+então eu vou vir aqui, RabbitMQDispatcher, tá bom? Inclusive, eu já posso até falar
+
+57
+00:04:53.120 --> 00:04:56.840
+pra qual fila ele vai disparar esse evento, e eu não sei se você lembra, a gente vai
+
+58
+00:04:56.840 --> 00:05:04.640
+disparar em uma fila videos.new, tá bem? Então, ok, mas quem que é esse RabbitMQDispatcher?
+
+59
+00:05:04.640 --> 00:05:10.560
+Esse cara vai estar lá na nossa infraestrutura, aqui, e eu posso colocar aqui em eventos mesmo,
+
+60
+00:05:10.560 --> 00:05:21.520
+tá bem? E por enquanto, ele vai ser aqui, RabbitMQDispatcher.py. Por enquanto, o importante
+
+61
+00:05:21.520 --> 00:05:26.480
+dele, a gente não vai implementar ele agora, é que ele é um EventDispatcher. E por que
+
+62
+00:05:26.480 --> 00:05:30.720
+que eu tô fazendo isso? E por que que ele tá no Shared? Porque ele é a nossa integração
+
+63
+00:05:30.720 --> 00:05:36.680
+com o mundo exterior, que outras camadas podem utilizar. É aquele famoso cross-domain, cross-cutting
+
+64
+00:05:36.680 --> 00:05:40.920
+domain concept, alguma coisa assim, eu não lembro o nome certinho, mas basicamente, qualquer
+
+65
+00:05:40.920 --> 00:05:45.520
+outro domínio que queira disparar um evento para o mundo exterior, que seja um Kafka,
+
+66
+00:05:45.520 --> 00:05:49.680
+seja um evento disparado por Redis, seja utilizando, não sei, Celery, ou qualquer coisa assim,
+
+67
+00:05:49.680 --> 00:05:54.800
+e no nosso caso, RabbitMQ, ele vai poder utilizar esse cara. E o que importa é que, se eu quiser
+
+68
+00:05:54.800 --> 00:05:59.480
+trocá-lo depois por outro Dispatcher, eu posso simplesmente implementar um Dispatcher
+
+69
+00:05:59.480 --> 00:06:05.320
+Kafka, que implemente a interface .dispatch, que recebe um evento, e aí sabe serializar
+
+70
+00:06:05.320 --> 00:06:09.840
+esse evento, sabe enviar esse evento para a infraestrutura dele. Então, eu tô aqui
+
+71
+00:06:09.840 --> 00:06:14.800
+com o RabbitMQDispatcher, por enquanto, ele só vai ter aqui um dispatch, tá bom? Que
+
+72
+00:06:14.800 --> 00:06:21.040
+não faz nada, só vou dar um print dele aqui, ó, dispatch in events, tá bem? Então, eu
+
+73
+00:06:21.040 --> 00:06:27.360
+vou botar aqui RabbitMQDispatcher in events, só pra ficar mais claro. E agora, eu posso
+
+74
+00:06:27.360 --> 00:06:32.560
+voltar lá no nosso message bus, e realmente cadastrar esse cara aqui, vou importá-lo,
+
+75
+00:06:32.560 --> 00:06:40.240
+e assim eu tenho o meu evento de integração sendo efetivamente disparado para o RabbitMQ.
+
+76
+00:06:40.240 --> 00:06:43.800
+Vamos rodar os nossos testes pra ver o que tá acontecendo até agora? Vários falharam.
+
+77
+00:06:43.800 --> 00:06:50.120
+Vamos ver porque que falharam. Eu tô aqui com o meu RabbitMQDispatcher, ah tá, eu passei
+
+78
+00:06:50.120 --> 00:06:54.480
+kills aqui, mas eu não coloquei aqui, né? Então, isso aqui não é na nossa entidade
+
+79
+00:06:54.480 --> 00:07:02.920
+event dispatcher, tá? Vai ser aqui, ó, kill igual a videos.new, por default, e self.kill
+
+80
+00:07:02.920 --> 00:07:10.600
+igual a kill. Então, só pra, vamos ver agora como estão nossos testes. Ainda se melhorou?
+
+81
+00:07:10.600 --> 00:07:14.880
+Beleza, tá tudo passando ainda, tá bom? E é claro, eu deixo pra você, mais uma vez,
+
+82
+00:07:14.880 --> 00:07:18.800
+o exercício, você pode escrever um teste específico para cada handler, tá bom? Eu
+
+83
+00:07:18.800 --> 00:07:23.240
+deixo pra você, fica o exercício, garantir que, olha, quando ele recebe um audio, vídeo,
+
+84
+00:07:23.240 --> 00:07:28.040
+mídia, updated integration event, ele tá chamando esse cara aqui, porque é uma configuraçãozinha
+
+85
+00:07:28.040 --> 00:07:31.760
+aqui do seu message bus que você pode testar, pra garantir que ela tá realmente funcionando,
+
+86
+00:07:31.760 --> 00:07:36.080
+pra garantir que tem um dispatcher, ou melhor, que tem um handler associado ao evento que
+
+87
+00:07:36.080 --> 00:07:41.720
+interessa pra você. E o que é interessante é que agora, se a gente rodar o nosso projeto,
+
+88
+00:07:41.720 --> 00:07:45.120
+eu acredito que a gente vai conseguir ver esses prints acontecendo quando a gente fizer
+
+89
+00:07:45.120 --> 00:07:50.600
+um patch do nosso vídeo. Vamos ver aqui, vamos rodar nosso evento, nosso evento no
+
+90
+00:07:50.600 --> 00:07:55.840
+nosso servidor, e vamos rodar aqui um patch qualquer no vídeo que eu tenho, deixa eu
+
+91
+00:07:55.840 --> 00:08:02.840
+aumentar um pouco a fonte pra gente ver, eu tô aqui com o postman, e eu vou dar um patch,
+
+92
+00:08:02.840 --> 00:08:08.840
+deu um 500, tá bom, por quê? Porque o nosso upload vídeo não está recebendo o nosso
+
+93
+00:08:08.840 --> 00:08:15.560
+message bus ainda. Então, lá onde acontece, nas nossas views do vídeo, em algum lugar
+
+94
+00:08:15.560 --> 00:08:21.960
+a gente tem o nosso upload vídeo, né, e aqui ele tá sem a nossa, ou melhor, o message
+
+95
+00:08:21.960 --> 00:08:26.880
+bus. Então, eu vou fazer o quê? Eu vou fazer aqui, ó, message bus igual a message bus.
+
+96
+00:08:26.880 --> 00:08:35.880
+Vamos importar, se ele vai deixar eu importar em algum momento, curioso, não tá deixando,
+
+97
+00:08:35.880 --> 00:08:50.120
+o meu VS Code deu uma endoidada aqui. Então, vamos importar ele, source.core.shared, opa,
+
+98
+00:08:50.120 --> 00:08:54.840
+vamos ver se o meu VS Code foi esperto, beleza, foi mais esperto que o meu VS Code, importou
+
+99
+00:08:54.840 --> 00:09:01.320
+aqui o meu message bus, eu tô realmente com alguma coisa errada aqui, ou o meu VS Code
+
+100
+00:09:01.320 --> 00:09:06.120
+que tá, nossa gente, demorei pra achar, mas era uma vírgula aqui que tava faltando,
+
+101
+00:09:06.120 --> 00:09:09.880
+ó, aí ele ficava assim. Enfim, agora que a vírgula tá aqui certinha, então não
+
+102
+00:09:09.880 --> 00:09:14.080
+era o VS Code que tava errado não, era eu mesmo. Eu acredito que a gente consiga fazer
+
+103
+00:09:14.080 --> 00:09:21.440
+esse patch. Ok, deu mais um erro dizendo que o meu Publish Audio Vídeo Media Update Handler
+
+104
+00:09:21.440 --> 00:09:25.760
+não é iterável, já até sei o que aconteceu. Lembra que aqui a gente tem que colocar um
+
+105
+00:09:25.760 --> 00:09:30.640
+tipo para uma lista, e aqui eu coloquei ele puro assim, ó, tá bom? E de novo, gente,
+
+106
+00:09:30.640 --> 00:09:34.680
+eu tô aqui fazendo teste manual, mas é claro que, idealmente, a gente teria um teste
+
+107
+00:09:34.680 --> 00:09:40.040
+de integração ou até teste end-to-end para essa view. Se você já escreveu ele, provavelmente
+
+108
+00:09:40.040 --> 00:09:44.080
+você pode só utilizar ele, você vai ter esses erros que eu tô tendo aqui, até conseguir
+
+109
+00:09:44.080 --> 00:09:49.640
+fazer um patch com 200 OK, finalmente, e vamos ver o nosso terminal? Vamos ver se a gente
+
+110
+00:09:49.640 --> 00:09:55.840
+consegue ver, olha só, publicando evento, Audio Vídeo Media Update Handler, tarará,
+
+111
+00:09:55.840 --> 00:10:01.640
+então essa mensagem tava lá no nosso Message Buzz, vamos ver aqui, na verdade não é no
+
+112
+00:10:01.640 --> 00:10:07.640
+Message Buzz, onde que tava? Deve ser no Handler, nosso Handler, vamos lá, tarará, e beleza,
+
+113
+00:10:07.640 --> 00:10:12.240
+Publish Event, tá bem? Esse tipo de evento, e olha o que temos aqui embaixo, RabbitMQ
+
+114
+00:10:12.240 --> 00:10:17.000
+Dispatch, a dispatch takes on position argument, but you were given, ué, o que será que aconteceu?
+
+115
+00:10:17.000 --> 00:10:20.760
+A gente deu algum erro, só que o problema é que a gente tá printando, né? Então
+
+116
+00:10:20.760 --> 00:10:26.040
+veio o print, que a gente faz aqui, ó, provavelmente o nosso Handle teve uma exceção, e a gente
+
+117
+00:10:26.040 --> 00:10:30.600
+tá imprimindo, qual foi o erro? Então a gente consegue vir aqui no nosso RabbitMQ Dispatch,
+
+118
+00:10:30.600 --> 00:10:42.400
+e ver que ele recebe um evento, tá bom? E ele tá sendo chamado lá pelo Handler, self.eventDispatcher.dispatch,
+
+119
+00:10:42.400 --> 00:10:45.840
+também passando o evento. Então eu confesso que eu não sei ainda o que aconteceu, vou
+
+120
+00:10:45.840 --> 00:10:52.320
+ter que entender melhor aqui, vamos lá. Qual foi o erro de novo? Então o que significa
+
+121
+00:10:52.320 --> 00:10:56.760
+esse erro? Significa que esse método, ele recebe só um position argument, mas recebeu
+
+122
+00:10:56.760 --> 00:11:02.440
+dois. Como assim? Olha só, no Python, quando a gente chama um método a partir de uma instância,
+
+123
+00:11:02.440 --> 00:11:07.920
+eventDispatcher.dispatch, a gente, na verdade, por baixo dos pandas, o que o Python faz,
+
+124
+00:11:07.920 --> 00:11:14.080
+ele chama o método dispatch, passa a instância como primeiro argumento aqui, tá bom? E o
+
+125
+00:11:14.080 --> 00:11:18.320
+atributo em si, o argumento que você passou, como segundo atributo. Então na verdade,
+
+126
+00:11:18.320 --> 00:11:23.320
+o nosso dispatch aqui, ele deve estar com algum erro, e olha só, o que tá faltando?
+
+127
+00:11:23.320 --> 00:11:27.600
+Tá faltando o nosso self, né gente? Faltou um self aqui. E provavelmente faltou também
+
+128
+00:11:27.600 --> 00:11:34.120
+no nosso RabbitMQ Dispatcher. Então basicamente eu só escrevi um método de instância aqui,
+
+129
+00:11:34.120 --> 00:11:38.400
+que eu chamei de self, eu chamei de event, né, coisa assim. Enfim, eu acredito que com
+
+130
+00:11:38.400 --> 00:11:44.160
+isso agora a gente consiga, vamos lá, rodar o nosso projeto, e vamos ver mais uma vez
+
+131
+00:11:44.160 --> 00:11:50.680
+o nosso Postman executar. Deu 200, mas deu 200 não significa que os handlers todos funcionaram.
+
+132
+00:11:50.680 --> 00:11:54.480
+Por quê? Porque eu não paro a execução do meu useCase caso um handler dê erro, porque
+
+133
+00:11:54.480 --> 00:12:01.260
+é como eu implementei o meu messageBuzz. Mas agora sim, publishEvent e RabbitMQ DispatchingEvent.
+
+134
+00:12:01.260 --> 00:12:06.640
+Então com isso a gente tá conseguindo agora disparar um evento para um RabbitMQ, por exemplo,
+
+135
+00:12:06.640 --> 00:12:10.960
+que é um RabbitMQ fake ainda, tá bom? E na próxima aula a gente vai ver como realmente
+
+136
+00:12:10.960 --> 00:12:16.040
+implementar esse RabbitMQ Dispatcher para ele enviar esse evento para o nosso servidor
+
+137
+00:12:16.040 --> 00:12:17.040
+RabbitMQ rodando.
+

@@ -1,0 +1,158 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:10.000
+Olá, sejam muito bem-vindos a mais uma aula aqui do nosso curso. E bom, continuando o assunto da aula anterior, nós precisamos de alguma forma simular uma chamada HTTP à API do Admin do Catálogo de Vídeos.
+
+2
+00:00:10.000 --> 00:00:16.000
+E pra isso nós vamos utilizar um package muito interessante que nós temos pra .NET, que é o wiremock.net.
+
+3
+00:00:16.000 --> 00:00:20.000
+Nós vamos instalar esse package num projeto de testes end-to-end.
+
+4
+00:00:20.000 --> 00:00:24.000
+E a primeira coisa que nós precisamos fazer é iniciar o nosso servidor local.
+
+5
+00:00:24.000 --> 00:00:34.000
+Então, pra isso, nós vamos utilizar aqui o comando wiremockserver.start, onde nós passamos uma porta, a porta onde vai rodar esse servidor,
+
+6
+00:00:34.000 --> 00:00:45.000
+e nós recebemos aqui uma instância de mockserver, uma instância de wiremockserver, que será utilizada pra nós, de fato, configurarmos as respostas pras nossas requisições, beleza?
+
+7
+00:00:45.000 --> 00:00:50.000
+Bom, isso significa que o nosso servidor vai rodar na porta 5555.
+
+8
+00:00:50.000 --> 00:00:58.000
+Então, antes que a gente se esqueça, vamos até o nosso appsettings, do nosso projeto de testes end-to-end, appsettings.end-to-endtest.json,
+
+9
+00:00:58.000 --> 00:01:08.000
+e aqui nós vamos colocar o seguinte, nós teremos aqui uma nova sessão de configuração, que será a sessão HTTP Clients, tá?
+
+10
+00:01:08.000 --> 00:01:21.000
+E aqui nós vamos colocar o Admin Catalog, beleza? E aqui nós vamos colocar, podemos colocar Admin Catalog Base URL.
+
+11
+00:01:21.000 --> 00:01:33.000
+Nós vamos colocar HTTP localhost na porta 5555, que foi a porta que nós configuramos pra o nosso servidor local, nosso servidor mockado, tá?
+
+12
+00:01:33.000 --> 00:01:45.000
+Vamos fechar aqui o nosso appsettings, vamos voltar aqui ao nosso primeiro cenário de teste, onde a operação é de criação, e por isso nós estamos salvando o gênero quando nós recebermos uma mensagem com a operação de criação.
+
+13
+00:01:45.000 --> 00:01:55.000
+Nesse caso, o ID que nós recebermos ali na nossa mensagem será utilizado pra nós enviarmos uma requisição, um GET, lá pra API do Admin Catálogo de Vídeos,
+
+14
+00:01:55.000 --> 00:02:01.000
+e nós esperamos que seja retornado o gênero, que inclusive é esse gênero aqui, que nós já criamos.
+
+15
+00:02:01.000 --> 00:02:08.000
+Então, a primeira coisa que nós vamos fazer é serializar esse gênero, tá? Porque nós esperamos aqui que o retorno seja um JSON.
+
+16
+00:02:08.000 --> 00:02:17.000
+Então, o retorno que nós esperamos é exatamente esse daqui. Deixa eu importar o system.txt.json, beleza?
+
+17
+00:02:17.000 --> 00:02:27.000
+Então, o retorno da nossa chamada nós esperamos que seja o gênero serializado, e aqui nós estamos colocando as configurações, o JSON Serializer Options,
+
+18
+00:02:27.000 --> 00:02:39.000
+e nós utilizamos aqui o JSON Serializer Defaults.web, que é a desserialização ou a configuração padrão pra serialização que é utilizada nas nossas APIs, tá?
+
+19
+00:02:39.000 --> 00:02:48.000
+Então, quando você cria uma API pela primeira vez, essa daqui é a forma como a serialização é configurada por padrão para a sua API, beleza?
+
+20
+00:02:48.000 --> 00:02:54.000
+Então, nós vamos utilizar aqui esse API Response Body como sendo o retorno da nossa chamada.
+
+21
+00:02:54.000 --> 00:03:04.000
+Pra isso, pra que isso aconteça corretamente, nós vamos utilizar o nosso mock server, nós vamos aqui dar um given, então, dado que,
+
+22
+00:03:04.000 --> 00:03:09.000
+aí nós vamos configurar o nosso request, tá? O request tem que atender alguns critérios específicos.
+
+23
+00:03:09.000 --> 00:03:20.000
+Nós vamos utilizar aqui o request.create, e aqui nós colocamos as condições. Primeiro, nós queremos que seja sempre que nós chamarmos,
+
+24
+00:03:20.000 --> 00:03:28.000
+ou que nós fizermos uma requisição no path generies, com o ID específico desse gênero que nós criamos, então vamos lá,
+
+25
+00:03:28.000 --> 00:03:39.000
+genry.id, e utilizando o método get. Então, sempre que for um get pra esse path, nós queremos que o nosso mock server responda com,
+
+26
+00:03:39.000 --> 00:03:45.000
+e nós vamos especificar aqui o response, response.create, e nós vamos dar os detalhes dessa resposta.
+
+27
+00:03:45.000 --> 00:03:51.000
+Primeiro, nós queremos que seja com status code de sucesso, então, com status code 200.
+
+28
+00:03:51.000 --> 00:04:00.000
+Nós queremos também que haja um header específico, with header, e nós vamos colocar aqui o header content-type application.json, tá?
+
+29
+00:04:00.000 --> 00:04:13.000
+Beleza, esse daqui é o formato do nosso response, e nós também queremos que o body da requisição seja esse api.response.body.
+
+30
+00:04:13.000 --> 00:04:20.000
+E beleza, dessa forma nós já configuramos o nosso mock server, tá? Então, sempre que houver uma chamada HTTP para genrys,
+
+31
+00:04:20.000 --> 00:04:29.000
+esse ID específico, ID desse gênero criado, utilizando o método get, o nosso mock server deve responder com status code 200,
+
+32
+00:04:29.000 --> 00:04:40.000
+o header content-type application.json, melhor dizendo, e com body, api.response.body, que é o nosso gênero serializado, certo?
+
+33
+00:04:40.000 --> 00:04:46.000
+Dessa forma nós já configuramos o nosso server, então nós vamos fazer exatamente a mesma coisa para o nosso outro cenário.
+
+34
+00:04:46.000 --> 00:04:53.000
+Nós vamos aqui copiar toda essa definição, e deixa eu colar aqui, que é exatamente o mesmo cenário, tá?
+
+35
+00:04:53.000 --> 00:04:58.000
+Nós vamos fazer da mesma forma também quando a operação é de update.
+
+36
+00:04:58.000 --> 00:05:05.000
+E dessa forma nós estamos já com a nossa chamada HTTP mockada, né, configurado corretamente.
+
+37
+00:05:05.000 --> 00:05:09.000
+De fato, lembrando que, de fato, acontece uma chamada HTTP, tá?
+
+38
+00:05:09.000 --> 00:05:16.000
+Um HTTP client é utilizado, é feito uma chamada através da rede, porém é feito para um servidor mockado.
+
+39
+00:05:16.000 --> 00:05:21.000
+Beleza? Eu espero que você tenha gostado, eu espero que você tenha aprendido, e nós nos vemos na nossa próxima aula.
+

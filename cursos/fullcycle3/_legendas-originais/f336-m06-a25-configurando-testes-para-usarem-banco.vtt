@@ -1,0 +1,6346 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.000
+Opa! Fala pessoal, tudo bom? Seja muito bem-vindo e muito bem-vinda a mais uma aula.
+
+2
+00:00:05.000 --> 00:00:10.000
+Na última aula a gente criou o nosso banco containerizado para a gente usar em desenvolvimento,
+
+3
+00:00:10.000 --> 00:00:15.000
+que é uma boa prática para a gente não precisar ficar instalando banco na nossa máquina
+
+4
+00:00:15.000 --> 00:00:19.000
+e também não ficar usando banco de memória, ficar um pouco mais próximo de produção.
+
+5
+00:00:19.000 --> 00:00:25.000
+E nessa aula aqui a gente vai avançar, porém a gente vai focar em fazer a estrutura,
+
+6
+00:00:25.000 --> 00:00:31.000
+utilizar o banco containerizado no teste primeiro, para depois a gente partir ali para IPI de fato.
+
+7
+00:00:31.000 --> 00:00:35.000
+Beleza? E vamos só fazer um teste aqui, vamos rodar a aplicação,
+
+8
+00:00:35.000 --> 00:00:42.000
+coisa que a gente fez muito mais ali pelos testes end-to-end e a gente acabou não fazendo,
+
+9
+00:00:42.000 --> 00:00:47.000
+não rodando ela aqui e vendo ela e etc. Vamos rodar ela aqui de maneira rápida.
+
+10
+00:00:47.000 --> 00:00:54.000
+Só esperar aparecer aqui. Está subindo o vídeo.
+
+11
+00:00:56.000 --> 00:01:01.000
+Bom, vamos lá então. Aqui está em memória por enquanto, continua em memória.
+
+12
+00:01:01.000 --> 00:01:05.000
+A gente consegue cadastrar uma categoria aqui, eu venho aqui, try out.
+
+13
+00:01:05.000 --> 00:01:12.000
+O nome da categoria vai ser Horror, a gente vai ter a description,
+
+14
+00:01:12.000 --> 00:01:21.000
+wait, horror movies, e vai estar ativa. Beleza.
+
+15
+00:01:21.000 --> 00:01:26.000
+Cliquei aqui, cadastrou, cadastrou com essa ID aqui, beleza.
+
+16
+00:01:26.000 --> 00:01:33.000
+Tudo bonitinho. Se eu venho aqui no get, vai me listar com esse carinha.
+
+17
+00:01:33.000 --> 00:01:38.000
+Listagem, listou aqui a nossa categoria terror.
+
+18
+00:01:38.000 --> 00:01:45.000
+Se eu vier aqui no punch para editar, eu quero editar o nome, vai continuar sendo horror,
+
+19
+00:01:45.000 --> 00:01:54.000
+mas a description vai ser other description, qualquer outra descrição, só para a gente editar mesmo.
+
+20
+00:01:54.000 --> 00:02:00.000
+Beleza. Bom, atualizou. Na verdade ele me trouxe um 404.
+
+21
+00:02:00.000 --> 00:02:05.000
+Verdade, esse aqui é um carinha que a gente tem que alterar.
+
+22
+00:02:05.000 --> 00:02:10.000
+Agora que quase que eu passei batido, inclusive dando essa revisão aqui mais para falar desse cara,
+
+23
+00:02:10.000 --> 00:02:12.000
+que depois eu lembrei que a gente passou.
+
+24
+00:02:12.000 --> 00:02:16.000
+Esse cara aqui não era para a gente receber o IG aqui, o IG está vindo aqui.
+
+25
+00:02:16.000 --> 00:02:18.000
+Esse é o IG que eu tenho que atualizar.
+
+26
+00:02:18.000 --> 00:02:24.000
+E a gente acabou, eu na verdade, acabei comendo bola aqui e deixando passar o IG aqui também.
+
+27
+00:02:24.000 --> 00:02:27.000
+Agora sim ele vai achar. Aí achou e atualizou.
+
+28
+00:02:27.000 --> 00:02:30.000
+Porém, nada a ver eu passar esse IG aqui. Por quê?
+
+29
+00:02:31.000 --> 00:02:35.000
+Enfim, o que eu preciso receber no payload, no body, é isso aqui.
+
+30
+00:02:35.000 --> 00:02:40.000
+Eu não posso deixar um cara aqui sobrando, poluindo a documentação ou até poluindo a classe que eu recebo lá.
+
+31
+00:02:40.000 --> 00:02:42.000
+A gente vai atuar nesse carinha, vai corrigir isso aí.
+
+32
+00:02:42.000 --> 00:02:47.000
+Logo após a gente resolver as questões aqui do banco de dados, passar o banco para o banco containerizado,
+
+33
+00:02:47.000 --> 00:02:51.000
+só para a gente não ficar quebrando as aulas, quebrando os assuntos.
+
+34
+00:02:51.000 --> 00:02:54.000
+A gente vai resolver esse cara já, já.
+
+35
+00:02:54.000 --> 00:02:59.000
+Fechando aí a questão dos bancos, a gente vai voltar aqui e corrigir esse carinha.
+
+36
+00:02:59.000 --> 00:03:00.000
+Vai ser bem legal aqui.
+
+37
+00:03:00.000 --> 00:03:06.000
+A gente vai acabar aqui uma abordagem onde a gente vai ter alguns DTOs que são próprios da camada de API.
+
+38
+00:03:06.000 --> 00:03:07.000
+E esse aqui é um deles.
+
+39
+00:03:07.000 --> 00:03:11.000
+Esse aqui é um DTO que não dá para compartilhar o DTO lá da camada Application,
+
+40
+00:03:11.000 --> 00:03:13.000
+porque a Application recebe o IG no mesmo payload.
+
+41
+00:03:13.000 --> 00:03:23.000
+Enquanto que o Controller, o RangePoint, ele vai receber no body isso e o IG como parâmetro de rota.
+
+42
+00:03:23.000 --> 00:03:29.000
+Então, isso aí vai ser um carinha que a gente vai atuar logo na sequência de ajeitar os bancos de dados.
+
+43
+00:03:29.000 --> 00:03:30.000
+Vamos aqui também dar um GET.
+
+44
+00:03:30.000 --> 00:03:32.000
+O GET também está bonitão, funcionando.
+
+45
+00:03:32.000 --> 00:03:34.000
+Beleza, pegou lá.
+
+46
+00:03:34.000 --> 00:03:37.000
+Se a gente der um DELETE, vamos deletar esse cara.
+
+47
+00:03:39.000 --> 00:03:41.000
+DELETEI, 204.
+
+48
+00:03:41.000 --> 00:03:44.000
+Não conta, a gente não precisa retornar nada.
+
+49
+00:03:44.000 --> 00:03:48.000
+Se eu vier aqui tentar dar o nosso GET de novo, agora deu 404.
+
+50
+00:03:48.000 --> 00:03:49.000
+Perfeito.
+
+51
+00:03:49.000 --> 00:03:50.000
+Tudo funcionando aqui.
+
+52
+00:03:50.000 --> 00:03:55.000
+O único ponto aí é o nosso update, que a gente vai ter que atuar nele, fazer uma correção ali,
+
+53
+00:03:55.000 --> 00:03:57.000
+para não receber o IG duplicado no body.
+
+54
+00:03:57.000 --> 00:04:00.000
+Mas a gente atua nele sim, sem problemas, já já.
+
+55
+00:04:00.000 --> 00:04:01.000
+Beleza?
+
+56
+00:04:01.000 --> 00:04:06.000
+Então está aí, está rodando, está bonitão, só que está rodando usando o nosso banco de memória.
+
+57
+00:04:06.000 --> 00:04:07.000
+E a gente vai corrigir isso aí.
+
+58
+00:04:07.000 --> 00:04:08.000
+Beleza?
+
+59
+00:04:08.000 --> 00:04:10.000
+Bom, então vamos lá.
+
+60
+00:04:11.000 --> 00:04:19.000
+Como eu falei, a gente vai focar aqui em colocar o banco de dados no ambiente end-to-end,
+
+61
+00:04:19.000 --> 00:04:22.000
+no teste end-to-end, mais do que aqui no API.
+
+62
+00:04:22.000 --> 00:04:26.000
+E depois, no próximo passo, a gente vem para configurar na API mesmo.
+
+63
+00:04:26.000 --> 00:04:28.000
+Então o que a gente precisa primeiro?
+
+64
+00:04:28.000 --> 00:04:30.000
+A gente precisa da connection string desse cara.
+
+65
+00:04:30.000 --> 00:04:32.000
+Na verdade, vamos voltar.
+
+66
+00:04:32.000 --> 00:04:35.000
+O teste end-to-end, a gente criou um banco ali na aula passada,
+
+67
+00:04:35.000 --> 00:04:39.000
+eu vou até, deixa eu só ir lá na caixinha onde a gente está.
+
+68
+00:04:39.000 --> 00:04:42.000
+Ele está aqui no meu desktop, na verdade.
+
+69
+00:04:42.000 --> 00:04:48.000
+OneDrive, área de trabalho, full cycle, isso.
+
+70
+00:04:48.000 --> 00:04:50.000
+E ele está aqui, né?
+
+71
+00:04:50.000 --> 00:04:52.000
+É o nosso Docker Compose aí que a gente criou.
+
+72
+00:04:52.000 --> 00:04:54.000
+Vou até dar um Docker Compose up.
+
+73
+00:04:54.000 --> 00:04:59.000
+Docker, opa, Docker Compose up.
+
+74
+00:04:59.000 --> 00:05:01.000
+Aí para ele subir.
+
+75
+00:05:01.000 --> 00:05:06.000
+Para ele não travar o PowerShell também.
+
+76
+00:05:06.000 --> 00:05:08.000
+Beleza, subiu ali.
+
+77
+00:05:08.000 --> 00:05:11.000
+Bom, está bonitão, né?
+
+78
+00:05:11.000 --> 00:05:15.000
+A gente consegue conectar pelo Workbench, igual a gente fez da outra vez.
+
+79
+00:05:15.000 --> 00:05:17.000
+Belezinha, tudo tranquilo até aí.
+
+80
+00:05:17.000 --> 00:05:23.000
+Porém, esse carinha é o nosso ambiente de desenvolvimento.
+
+81
+00:05:23.000 --> 00:05:27.000
+Eu não vou usar o ambiente de desenvolvimento para fazer o teste de integração,
+
+82
+00:05:27.000 --> 00:05:30.000
+porque senão eu posso ter alguns dados que eu quero desenvolver
+
+83
+00:05:30.000 --> 00:05:32.000
+com aqueles dados no meu ambiente de desenvolvimento.
+
+84
+00:05:32.000 --> 00:05:36.000
+E na hora que eu rodar os testes de end-to-end,
+
+85
+00:05:36.000 --> 00:05:38.000
+eles vão a todo momento apagar dados.
+
+86
+00:05:38.000 --> 00:05:41.000
+Apagar tudo, preparar, gravar de novo, apagar tudo
+
+87
+00:05:41.000 --> 00:05:44.000
+para conseguir gravar de novo, cada teste ser independente,
+
+88
+00:05:44.000 --> 00:05:45.000
+não usar dados de outros testes.
+
+89
+00:05:45.000 --> 00:05:47.000
+Então ele vai apagar meu banco diversas vezes.
+
+90
+00:05:47.000 --> 00:05:50.000
+E o banco de desenvolvimento é um banco que eu quero manter os dados dele.
+
+91
+00:05:50.000 --> 00:05:52.000
+Pelo menos enquanto no desenvolvimento eu quiser.
+
+92
+00:05:52.000 --> 00:05:53.000
+Quando eu não quiser, eu vou lá e apago.
+
+93
+00:05:54.000 --> 00:05:59.000
+Eu não vou rodar o meu teste end-to-end apontando para o meu banco de desenvolvimento.
+
+94
+00:05:59.000 --> 00:06:02.000
+Eu vou criar um novo banco para o teste end-to-end.
+
+95
+00:06:02.000 --> 00:06:05.000
+E não só um novo banco, eu vou criar um novo Docker Compose
+
+96
+00:06:05.000 --> 00:06:08.000
+focado no meu ambiente para teste end-to-end.
+
+97
+00:06:08.000 --> 00:06:10.000
+E é isso que a gente vai fazer então.
+
+98
+00:06:10.000 --> 00:06:12.000
+Eu vou pegar esse carinha aqui.
+
+99
+00:06:12.000 --> 00:06:13.000
+Aí tem algumas maneiras de fazer.
+
+100
+00:06:13.000 --> 00:06:15.000
+Eu poderia criar um Docker Compose novo aqui
+
+101
+00:06:15.000 --> 00:06:18.000
+e chamar ele de Docker Compose Integration.
+
+102
+00:06:18.000 --> 00:06:19.000
+Poderia.
+
+103
+00:06:19.000 --> 00:06:22.000
+Ou também eu poderia vir aqui no meu teste end-to-end
+
+104
+00:06:22.000 --> 00:06:24.000
+e criar aqui um novo arquivo que vai ser o meu Docker Compose.
+
+105
+00:06:24.000 --> 00:06:26.000
+Que é isso aí que eu vou fazer.
+
+106
+00:06:26.000 --> 00:06:27.000
+Mas existem outras maneiras de fazer.
+
+107
+00:06:27.000 --> 00:06:28.000
+Então eu vou vir aqui.
+
+108
+00:06:28.000 --> 00:06:30.000
+Add.
+
+109
+00:06:30.000 --> 00:06:32.000
+Levo new item.
+
+110
+00:06:32.000 --> 00:06:34.000
+Arquivo de texto.
+
+111
+00:06:34.000 --> 00:06:36.000
+Text.
+
+112
+00:06:36.000 --> 00:06:37.000
+Text file.
+
+113
+00:06:37.000 --> 00:06:38.000
+Ok.
+
+114
+00:06:38.000 --> 00:06:39.000
+Só porque eu não tenho YAML.
+
+115
+00:06:39.000 --> 00:06:40.000
+Mas vamos lá.
+
+116
+00:06:40.000 --> 00:06:42.000
+Vou criar um Docker Compose.
+
+117
+00:06:42.000 --> 00:06:45.000
+Docker Compose e YAML.
+
+118
+00:06:45.000 --> 00:06:46.000
+YAML.
+
+119
+00:06:46.000 --> 00:06:47.000
+Ok.
+
+120
+00:06:47.000 --> 00:06:48.000
+Criei de casa.
+
+121
+00:06:48.000 --> 00:06:49.000
+Eu vou vir aqui.
+
+122
+00:06:49.000 --> 00:06:50.000
+Ok.
+
+123
+00:06:50.000 --> 00:06:52.000
+Bem, bem parecido com esse carinha.
+
+124
+00:06:52.000 --> 00:06:54.000
+Vai ser um banco MySQL também.
+
+125
+00:06:54.000 --> 00:06:57.000
+Eu só vou chamar aqui ele de E2E.
+
+126
+00:06:57.000 --> 00:06:58.000
+End-to-end.
+
+127
+00:06:58.000 --> 00:07:00.000
+Aqui também.
+
+128
+00:07:00.000 --> 00:07:01.000
+Vamos chamar ele de E2E.
+
+129
+00:07:01.000 --> 00:07:02.000
+Opa.
+
+130
+00:07:02.000 --> 00:07:03.000
+E2E.
+
+131
+00:07:03.000 --> 00:07:04.000
+End-to-end.
+
+132
+00:07:04.000 --> 00:07:05.000
+Vai ser um MySQL também.
+
+133
+00:07:05.000 --> 00:07:06.000
+A porta eu não posso deixar.
+
+134
+00:07:06.000 --> 00:07:09.000
+Porque senão vai dar conflito com a porta que eu tenho ali.
+
+135
+00:07:09.000 --> 00:07:11.000
+Que eu tenho no meu banco de desenvolvimento.
+
+136
+00:07:11.000 --> 00:07:13.000
+No banco containerizado de desenvolvimento.
+
+137
+00:07:13.000 --> 00:07:15.000
+Então eu vou pôr 33060.
+
+138
+00:07:15.000 --> 00:07:17.000
+Vou aumentar um zero aqui.
+
+139
+00:07:17.000 --> 00:07:18.000
+E continua.
+
+140
+00:07:18.000 --> 00:07:19.000
+Porque essa aqui é a porta do container.
+
+141
+00:07:19.000 --> 00:07:21.000
+Ela continua sendo essa porta aqui mesmo.
+
+142
+00:07:21.000 --> 00:07:23.000
+E a porta externa fica sendo essa.
+
+143
+00:07:23.000 --> 00:07:24.000
+Ok.
+
+144
+00:07:24.000 --> 00:07:26.000
+E aqui o codeflix continua o codeflix.
+
+145
+00:07:26.000 --> 00:07:27.000
+Ok.
+
+146
+00:07:27.000 --> 00:07:28.000
+Bom.
+
+147
+00:07:28.000 --> 00:07:29.000
+Perfeito então.
+
+148
+00:07:29.000 --> 00:07:30.000
+Esse carinha ele vai subir.
+
+149
+00:07:30.000 --> 00:07:32.000
+Vai se pôr nessa porta aqui pra gente.
+
+150
+00:07:32.000 --> 00:07:33.000
+E até aí tudo bem.
+
+151
+00:07:33.000 --> 00:07:34.000
+Bom.
+
+152
+00:07:34.000 --> 00:07:36.000
+Eu vou só abrir o meu MySQL aqui.
+
+153
+00:07:36.000 --> 00:07:38.000
+MySQL Workbench na verdade, né.
+
+154
+00:07:38.000 --> 00:07:40.000
+Vou criar uma nova connection.
+
+155
+00:07:40.000 --> 00:07:41.000
+E vamos lá.
+
+156
+00:07:41.000 --> 00:07:42.000
+Bom.
+
+157
+00:07:42.000 --> 00:07:45.000
+Connection eu vou chamar ela de E2E.
+
+158
+00:07:45.000 --> 00:07:46.000
+End-to-end.
+
+159
+00:07:46.000 --> 00:07:48.000
+Aí vai ser o codeflix.
+
+160
+00:07:50.000 --> 00:07:51.000
+Codeflix.
+
+161
+00:07:51.000 --> 00:07:52.000
+Traço.
+
+162
+00:07:52.000 --> 00:07:53.000
+Catálogo.
+
+163
+00:07:54.000 --> 00:07:55.000
+Local.
+
+164
+00:07:56.000 --> 00:07:57.000
+Catálogo DB.
+
+165
+00:07:57.000 --> 00:07:58.000
+Local.
+
+166
+00:07:58.000 --> 00:07:59.000
+Ok.
+
+167
+00:08:01.000 --> 00:08:02.000
+Ok.
+
+168
+00:08:02.000 --> 00:08:03.000
+Continuo batendo aqui no local root.
+
+169
+00:08:03.000 --> 00:08:07.000
+Porém agora a porta é a 33060, né.
+
+170
+00:08:07.000 --> 00:08:08.000
+Root.
+
+171
+00:08:08.000 --> 00:08:09.000
+Aqui mesmo.
+
+172
+00:08:09.000 --> 00:08:11.000
+Eu venho aqui só pra pegar o password.
+
+173
+00:08:12.000 --> 00:08:13.000
+Ok.
+
+174
+00:08:13.000 --> 00:08:14.000
+Volto aqui.
+
+175
+00:08:14.000 --> 00:08:15.000
+Password.
+
+176
+00:08:15.000 --> 00:08:16.000
+Start and vault.
+
+177
+00:08:16.000 --> 00:08:17.000
+Coloco o password aqui.
+
+178
+00:08:17.000 --> 00:08:18.000
+Defuse cima?
+
+179
+00:08:18.000 --> 00:08:19.000
+Não.
+
+180
+00:08:19.000 --> 00:08:20.000
+Ok.
+
+181
+00:08:20.000 --> 00:08:21.000
+Então tem que conectar.
+
+182
+00:08:21.000 --> 00:08:22.000
+Esse carinha.
+
+183
+00:08:22.000 --> 00:08:23.000
+Vamos ver.
+
+184
+00:08:23.000 --> 00:08:24.000
+Não vai conectar, né.
+
+185
+00:08:24.000 --> 00:08:25.000
+Eu nem rodei.
+
+186
+00:08:25.000 --> 00:08:27.000
+Então não tem muito o que ele conectar.
+
+187
+00:08:27.000 --> 00:08:28.000
+Era metade erro.
+
+188
+00:08:28.000 --> 00:08:29.000
+Beleza.
+
+189
+00:08:29.000 --> 00:08:30.000
+Deu erro.
+
+190
+00:08:30.000 --> 00:08:31.000
+Era o que eu esperava mesmo.
+
+191
+00:08:31.000 --> 00:08:32.000
+Então vamos lá rodar esse cara.
+
+192
+00:08:32.000 --> 00:08:33.000
+Vamos rodar.
+
+193
+00:08:33.000 --> 00:08:36.000
+A gente criou um Docker Compose, mas a gente não rodou ele ainda.
+
+194
+00:08:36.000 --> 00:08:38.000
+Vamos lá rodar ele então.
+
+195
+00:08:38.000 --> 00:08:40.000
+Voltar nesse carinha aqui.
+
+196
+00:08:40.000 --> 00:08:42.000
+Agora então a gente vai lá no testes, né.
+
+197
+00:08:42.000 --> 00:08:44.000
+Que eu criei lá na paixão do testes.
+
+198
+00:08:44.000 --> 00:08:45.000
+CD.
+
+199
+00:08:46.000 --> 00:08:48.000
+Vai ser o teste end-to-end mesmo.
+
+200
+00:08:48.000 --> 00:08:49.000
+Ok.
+
+201
+00:08:49.000 --> 00:08:53.000
+Aqui eu vou fazer um carinha só pra não ficar...
+
+202
+00:08:53.000 --> 00:08:54.000
+Function.
+
+203
+00:08:55.000 --> 00:08:56.000
+Prompt.
+
+204
+00:08:58.000 --> 00:09:00.000
+E aqui eu vou passar isso aqui.
+
+205
+00:09:03.000 --> 00:09:04.000
+Aí.
+
+206
+00:09:04.000 --> 00:09:05.000
+Pronto.
+
+207
+00:09:05.000 --> 00:09:06.000
+Só pra ficar assim o promptzinho aqui.
+
+208
+00:09:06.000 --> 00:09:07.000
+Que não fica...
+
+209
+00:09:07.000 --> 00:09:08.000
+Na verdade...
+
+210
+00:09:09.000 --> 00:09:10.000
+Tá melhor.
+
+211
+00:09:10.000 --> 00:09:11.000
+Aí.
+
+212
+00:09:11.000 --> 00:09:14.000
+Bom, na verdade se você também quiser, quando você quiser mudar aqui o...
+
+213
+00:09:14.000 --> 00:09:17.000
+Esse carinha que fica aqui atrás, dá pra fazer um function prompt e...
+
+214
+00:09:17.000 --> 00:09:19.000
+Alterar do jeito que você achar melhor.
+
+215
+00:09:19.000 --> 00:09:20.000
+Beleza.
+
+216
+00:09:20.000 --> 00:09:21.000
+Só pra não ficar ocupando muito espaço.
+
+217
+00:09:21.000 --> 00:09:22.000
+Então aqui...
+
+218
+00:09:22.000 --> 00:09:26.000
+Eu tenho aqui o Docker Compose para o teste de integração que eu acabei de criar, né.
+
+219
+00:09:26.000 --> 00:09:28.000
+Se eu der um cat nele...
+
+220
+00:09:29.000 --> 00:09:30.000
+Tá aqui, né.
+
+221
+00:09:30.000 --> 00:09:31.000
+O que a gente criou aí.
+
+222
+00:09:31.000 --> 00:09:33.000
+A gente colocou uma porta com zero a mais.
+
+223
+00:09:33.000 --> 00:09:35.000
+E tudo belezinha.
+
+224
+00:09:35.000 --> 00:09:36.000
+Seguimos do jeito que estava, né.
+
+225
+00:09:36.000 --> 00:09:38.000
+O hostname dele vai ser esse cara aqui.
+
+226
+00:09:38.000 --> 00:09:39.000
+Então vamos lá.
+
+227
+00:09:40.000 --> 00:09:41.000
+Eu vou dar um Docker...
+
+228
+00:09:42.000 --> 00:09:43.000
+Docker Compose Up.
+
+229
+00:09:43.000 --> 00:09:44.000
+Aqui.
+
+230
+00:09:44.000 --> 00:09:46.000
+Docker Compose Up.
+
+231
+00:09:46.000 --> 00:09:49.000
+Traço o D pra ele mudar o console, né.
+
+232
+00:09:50.000 --> 00:09:52.000
+Detach aí pra ele deixar o processo rodar.
+
+233
+00:09:52.000 --> 00:09:53.000
+Bom, tá rodando.
+
+234
+00:09:53.000 --> 00:09:57.000
+Vou dar um Docker PS só pra gente ver os containers que estão rodando, né.
+
+235
+00:09:59.000 --> 00:10:01.000
+Docker PS.
+
+236
+00:10:01.000 --> 00:10:03.000
+Bom, a gente tem dois MySQL, né.
+
+237
+00:10:04.000 --> 00:10:05.000
+Deixa eu tentar...
+
+238
+00:10:05.000 --> 00:10:08.000
+Na verdade não dá pra dar no mouse aqui, senão vai ficar muito pequeno, né.
+
+239
+00:10:08.000 --> 00:10:11.000
+Mas se a gente vir aqui, a gente tem dois MySQL.
+
+240
+00:10:11.000 --> 00:10:12.000
+E o API, né.
+
+241
+00:10:12.000 --> 00:10:15.000
+Que o próprio Visual Studio aí já deixa ele rodando os camps.
+
+242
+00:10:15.000 --> 00:10:16.000
+Beleza?
+
+243
+00:10:16.000 --> 00:10:18.000
+Um aqui é o nosso banco de dados, né.
+
+244
+00:10:18.000 --> 00:10:20.000
+Category DB end-to-end.
+
+245
+00:10:20.000 --> 00:10:23.000
+E o outro é o nosso banco de dados de desenvolvimento.
+
+246
+00:10:23.000 --> 00:10:25.000
+Um é o banco de dados do teste end-to-end.
+
+247
+00:10:25.000 --> 00:10:26.000
+O outro de desenvolvimento.
+
+248
+00:10:26.000 --> 00:10:27.000
+Beleza?
+
+249
+00:10:27.000 --> 00:10:29.000
+Então, banco de dados de teste end-to-end.
+
+250
+00:10:29.000 --> 00:10:30.000
+Tá aí.
+
+251
+00:10:30.000 --> 00:10:31.000
+Tá lá, perfeito.
+
+252
+00:10:31.000 --> 00:10:33.000
+A gente já tem a primeira etapa concluída.
+
+253
+00:10:33.000 --> 00:10:35.000
+A gente já consegue conectar nele também, se a gente for aqui.
+
+254
+00:10:35.000 --> 00:10:37.000
+Aqui, tá aberto.
+
+255
+00:10:37.000 --> 00:10:39.000
+Na verdade só temos os tabelas do sistema, né.
+
+256
+00:10:39.000 --> 00:10:40.000
+Não temos outro ainda.
+
+257
+00:10:40.000 --> 00:10:42.000
+Então, conectar nele também tá ok.
+
+258
+00:10:42.000 --> 00:10:43.000
+Beleza?
+
+259
+00:10:43.000 --> 00:10:46.000
+Vamos então, seguir aí o nosso próximo passo.
+
+260
+00:10:47.000 --> 00:10:52.000
+Pra gente configurar os testes end-to-end pra rodar com o banco MySQL em container.
+
+261
+00:10:53.000 --> 00:10:55.000
+A gente vai precisar alterar algumas coisinhas, né.
+
+262
+00:10:55.000 --> 00:10:57.000
+Aqui no AppSettings, a gente vai ter que criar um carinha novo.
+
+263
+00:10:57.000 --> 00:11:00.000
+A gente tem esse AppSettings Development, né.
+
+264
+00:11:00.000 --> 00:11:01.000
+Que ainda não tem nada.
+
+265
+00:11:01.000 --> 00:11:03.000
+E a gente vai ter um AppSettings novo.
+
+266
+00:11:04.000 --> 00:11:07.000
+E esse AppSettings vai ser do ambiente end-to-end.
+
+267
+00:11:07.000 --> 00:11:09.000
+Eu vou até apagar isso aqui.
+
+268
+00:11:09.000 --> 00:11:11.000
+AppSettings, ponto, né.
+
+269
+00:11:13.000 --> 00:11:20.000
+E aqui eu vou chamar de end-to-end test.
+
+270
+00:11:21.000 --> 00:11:22.000
+O ambiente vai ser esse.
+
+271
+00:11:22.000 --> 00:11:23.000
+End-to-end test.
+
+272
+00:11:24.000 --> 00:11:25.000
+Ok?
+
+273
+00:11:25.000 --> 00:11:28.000
+Aqui eu tenho que adicionar um novo carinha que vai ser as nossas connection strings.
+
+274
+00:11:28.000 --> 00:11:29.000
+Connection.
+
+275
+00:11:31.000 --> 00:11:32.000
+Strings.
+
+276
+00:11:33.000 --> 00:11:38.000
+E aqui no Connection Strings, a gente pode colocar aí uma conexão com o banco, né.
+
+277
+00:11:38.000 --> 00:11:40.000
+Vamos colocar DB.
+
+278
+00:11:41.000 --> 00:11:42.000
+Catálogo DB.
+
+279
+00:11:42.000 --> 00:11:43.000
+Catálogo.
+
+280
+00:11:44.000 --> 00:11:45.000
+DB.
+
+281
+00:11:45.000 --> 00:11:47.000
+É, Catálogo DB tá ok.
+
+282
+00:11:47.000 --> 00:11:49.000
+Não precisamos colocar mais nada não.
+
+283
+00:11:50.000 --> 00:11:53.000
+E aqui, o que a gente tem nessa Connection String, né.
+
+284
+00:11:53.000 --> 00:11:55.000
+Como vai conectar aqui, tranquilinho.
+
+285
+00:11:56.000 --> 00:11:59.000
+A gente vai ter o nosso server.
+
+286
+00:11:59.000 --> 00:12:00.000
+Server.
+
+287
+00:12:00.000 --> 00:12:01.000
+Ok.
+
+288
+00:12:01.000 --> 00:12:03.000
+A gente também vai ter o nosso banco, né.
+
+289
+00:12:04.000 --> 00:12:05.000
+Database.
+
+290
+00:12:07.000 --> 00:12:09.000
+A gente também tem o User ID.
+
+291
+00:12:10.000 --> 00:12:12.000
+A gente tem o password, PWD.
+
+292
+00:12:13.000 --> 00:12:17.000
+E tá faltando um cara aqui, o server, o database, a porta.
+
+293
+00:12:17.000 --> 00:12:19.000
+A gente tem a porta também.
+
+294
+00:12:19.000 --> 00:12:20.000
+Ok.
+
+295
+00:12:21.000 --> 00:12:22.000
+Então, perfeito.
+
+296
+00:12:22.000 --> 00:12:23.000
+O server, local host.
+
+297
+00:12:23.000 --> 00:12:24.000
+Local host.
+
+298
+00:12:24.000 --> 00:12:25.000
+Ok.
+
+299
+00:12:25.000 --> 00:12:29.000
+A porta, 33.060, né.
+
+300
+00:12:29.000 --> 00:12:30.000
+Que a gente colocou.
+
+301
+00:12:30.000 --> 00:12:31.000
+Vamos só confirmar aqui.
+
+302
+00:12:31.000 --> 00:12:35.000
+No nosso Docker Compose, GTest End-to-End.
+
+303
+00:12:35.000 --> 00:12:37.000
+33.060.
+
+304
+00:12:37.000 --> 00:12:38.000
+Então é isso mesmo.
+
+305
+00:12:38.000 --> 00:12:39.000
+33.060.
+
+306
+00:12:39.000 --> 00:12:43.000
+O database, a gente pode chamar esse cara de catálogo.
+
+307
+00:12:43.000 --> 00:12:44.000
+Catálogo.
+
+308
+00:12:45.000 --> 00:12:47.000
+Ah, vou colocar um underline, né.
+
+309
+00:12:47.000 --> 00:12:48.000
+E2Z.
+
+310
+00:12:48.000 --> 00:12:49.000
+End-to-End.
+
+311
+00:12:49.000 --> 00:12:50.000
+Ok.
+
+312
+00:12:51.000 --> 00:12:53.000
+O User ID é o root, né.
+
+313
+00:12:53.000 --> 00:12:55.000
+Padrão aí, o nosso container, root.
+
+314
+00:12:55.000 --> 00:13:00.000
+E o password desse user aí vai ser o que a gente colocou ali.
+
+315
+00:13:00.000 --> 00:13:04.000
+O que a gente colocou no Docker Compose, que é esse codefix diferentão aqui.
+
+316
+00:13:04.000 --> 00:13:05.000
+Beleza.
+
+317
+00:13:05.000 --> 00:13:06.000
+Esse é o password.
+
+318
+00:13:06.000 --> 00:13:07.000
+Bom, perfeito, então.
+
+319
+00:13:07.000 --> 00:13:09.000
+Temos aí a nossa connection string aqui.
+
+320
+00:13:09.000 --> 00:13:10.000
+Perfeito até aqui.
+
+321
+00:13:10.000 --> 00:13:11.000
+Belezinha.
+
+322
+00:13:12.000 --> 00:13:20.000
+Aí a gente até pode copiar esse cara aqui para o nosso development, né.
+
+323
+00:13:20.000 --> 00:13:22.000
+F7 development aqui também.
+
+324
+00:13:23.000 --> 00:13:24.000
+Ok.
+
+325
+00:13:24.000 --> 00:13:25.000
+F7 development.
+
+326
+00:13:25.000 --> 00:13:28.000
+Aqui a diferença é que esse cara não vai bater aqui.
+
+327
+00:13:28.000 --> 00:13:31.000
+E talvez a gente vai ter que mudar esse localhost, mas depois a gente...
+
+328
+00:13:31.000 --> 00:13:34.000
+O F7 development vai ser para controlar a API.
+
+329
+00:13:34.000 --> 00:13:36.000
+Como a gente está focado no teste, vai ser o end-to-end o nosso foco.
+
+330
+00:13:36.000 --> 00:13:39.000
+Então vamos testar nele por enquanto.
+
+331
+00:13:39.000 --> 00:13:40.000
+Beleza, vou bater o localhost.
+
+332
+00:13:40.000 --> 00:13:42.000
+Porta 33.060.
+
+333
+00:13:42.000 --> 00:13:45.000
+Nosso database, catálogo end-to-end.
+
+334
+00:13:45.000 --> 00:13:46.000
+O User ID é o root.
+
+335
+00:13:46.000 --> 00:13:48.000
+E o password é isso.
+
+336
+00:13:48.000 --> 00:13:49.000
+Está perfeito aqui.
+
+337
+00:13:49.000 --> 00:13:51.000
+A configuração que a gente precisava.
+
+338
+00:13:51.000 --> 00:13:52.000
+Está no jeito.
+
+339
+00:13:52.000 --> 00:13:53.000
+Ok.
+
+340
+00:13:53.000 --> 00:13:57.000
+Bom, agora vamos lá para o nosso teste, né.
+
+341
+00:13:57.000 --> 00:14:00.000
+Pensando aqui no nosso teste, agora que a gente já ajeitou aqui o ambiente.
+
+342
+00:14:00.000 --> 00:14:02.000
+A gente também já tem o banco de dados.
+
+343
+00:14:02.000 --> 00:14:03.000
+Ajeitou não, né.
+
+344
+00:14:03.000 --> 00:14:04.000
+A gente começou a ajeitar aqui.
+
+345
+00:14:04.000 --> 00:14:06.000
+Ainda faltam umas coisinhas, mas a gente vai por partes aí.
+
+346
+00:14:06.000 --> 00:14:12.000
+Então a gente criou aqui um novo arquivinho de configuração para o ambiente end-to-end teste.
+
+347
+00:14:12.000 --> 00:14:13.000
+Ok.
+
+348
+00:14:13.000 --> 00:14:15.000
+Então a gente precisa usar esse ambiente no nosso teste.
+
+349
+00:14:15.000 --> 00:14:17.000
+Eu venho aqui no Custom Web Application Factory.
+
+350
+00:14:17.000 --> 00:14:19.000
+Tem alguns breakpoints perdidos aqui.
+
+351
+00:14:20.000 --> 00:14:21.000
+Vou só dar um...
+
+352
+00:14:22.000 --> 00:14:24.000
+Delete all breakpoints.
+
+353
+00:14:24.000 --> 00:14:25.000
+Ok.
+
+354
+00:14:25.000 --> 00:14:29.000
+Nesse carinha aqui, a gente fez algumas coisinhas, né.
+
+355
+00:14:29.000 --> 00:14:32.000
+Mas antes de desconfigurar os services, eu vou usar o Builder.
+
+356
+00:14:32.000 --> 00:14:33.000
+Builder.
+
+357
+00:14:33.000 --> 00:14:36.000
+E vou colocar aqui .useEnvironment.
+
+358
+00:14:36.000 --> 00:14:37.000
+Para ele mudar o ambiente.
+
+359
+00:14:37.000 --> 00:14:38.000
+UseEnvironment.
+
+360
+00:14:39.000 --> 00:14:43.000
+E aí, como a gente chama o nosso environment mesmo, foi end-to-end teste, né.
+
+361
+00:14:43.000 --> 00:14:47.000
+Então, end-to-end teste.
+
+362
+00:14:47.000 --> 00:14:48.000
+Ok, perfeito.
+
+363
+00:14:48.000 --> 00:14:50.000
+Builder. useEnvironment.
+
+364
+00:14:50.000 --> 00:14:51.000
+End-to-end teste.
+
+365
+00:14:51.000 --> 00:14:52.000
+Tá aí, bonitão.
+
+366
+00:14:52.000 --> 00:14:54.000
+E a gente tem o Builder. configureServices.
+
+367
+00:14:54.000 --> 00:14:56.000
+O configureServices a gente não...
+
+368
+00:14:56.000 --> 00:15:01.000
+A gente está usando ele aqui para colocar o banco em memória, né.
+
+369
+00:15:01.000 --> 00:15:04.000
+Então, pelo menos para isso, a gente não precisa mais desse cara, não.
+
+370
+00:15:04.000 --> 00:15:08.000
+O que a gente vai precisar dele vai ser para a gente...
+
+371
+00:15:09.000 --> 00:15:10.000
+Para a gente criar o banco, né.
+
+372
+00:15:10.000 --> 00:15:14.000
+Porque aqui no teste end-to-end não faz sentido a gente ficar rodando migration, né.
+
+373
+00:15:14.000 --> 00:15:17.000
+Até que no ambiente de desenvolvimento a gente vai utilizar a migration sim.
+
+374
+00:15:17.000 --> 00:15:20.000
+A gente vai só para a gente criar as migrations bonitinhas.
+
+375
+00:15:20.000 --> 00:15:25.000
+Mas aqui no teste end-to-end a gente vai dar o instru.created, o instru.deleted e boa, né.
+
+376
+00:15:25.000 --> 00:15:29.000
+Então, o que a gente vai precisar fazer aqui vai ser pegar o nosso...
+
+377
+00:15:29.000 --> 00:15:30.000
+O nosso ServiceProvider, né.
+
+378
+00:15:30.000 --> 00:15:32.000
+Vamos lá. var
+
+379
+00:15:33.000 --> 00:15:35.000
+ServiceProvider
+
+380
+00:15:36.000 --> 00:15:39.000
+Vai ser igual a services.buildServiceProvider.
+
+381
+00:15:39.000 --> 00:15:40.000
+Perfeito.
+
+382
+00:15:40.000 --> 00:15:44.000
+A gente vai estar pegando o ServiceProvider.
+
+383
+00:15:45.000 --> 00:15:46.000
+Por exemplo.
+
+384
+00:15:46.000 --> 00:15:49.000
+Depois desse ServiceProvider eu vou criar um...
+
+385
+00:15:50.000 --> 00:15:51.000
+Um escopo, né.
+
+386
+00:15:51.000 --> 00:15:52.000
+Então, eu vou dar um using aqui.
+
+387
+00:15:52.000 --> 00:15:53.000
+using
+
+388
+00:15:55.000 --> 00:15:56.000
+var scope
+
+389
+00:15:56.000 --> 00:15:58.000
+igual a ServiceProvider
+
+390
+00:15:59.000 --> 00:16:01.000
+ServiceProvider
+
+391
+00:16:03.000 --> 00:16:06.000
+ServiceProvider.createScope
+
+392
+00:16:06.000 --> 00:16:09.000
+Beleza. Para criar um escopo aqui só para a gente conseguir puxar.
+
+393
+00:16:09.000 --> 00:16:10.000
+O que a gente vai fazer aqui?
+
+394
+00:16:10.000 --> 00:16:15.000
+Eu estou fazendo isso aqui para a gente estar criando o início do banco de dados, né.
+
+395
+00:16:15.000 --> 00:16:17.000
+Eu já dei aqui o useEnvironment, né.
+
+396
+00:16:17.000 --> 00:16:19.000
+Para ele usar aqui para o...
+
+397
+00:16:20.000 --> 00:16:24.000
+Para IPA, aí para o server que o nosso test-end-to-end sobe.
+
+398
+00:16:24.000 --> 00:16:26.000
+Ser alterado para usar esse environment.
+
+399
+00:16:26.000 --> 00:16:28.000
+Pegar as variáveis de...
+
+400
+00:16:28.000 --> 00:16:32.000
+De configurações daquele AppSettings que a gente criou com esse...
+
+401
+00:16:32.000 --> 00:16:33.000
+Desse environment aqui.
+
+402
+00:16:33.000 --> 00:16:35.000
+Então, a gente já vai fazer isso.
+
+403
+00:16:35.000 --> 00:16:38.000
+E aqui o que eu vou fazer agora é fazer ele criar o banco ali, né.
+
+404
+00:16:38.000 --> 00:16:39.000
+Já criar a estrutura do banco.
+
+405
+00:16:39.000 --> 00:16:41.000
+Então, esse scope aqui.
+
+406
+00:16:41.000 --> 00:16:43.000
+Eu vou precisar pegar um...
+
+407
+00:16:43.000 --> 00:16:45.000
+Um serviço dele, né.
+
+408
+00:16:45.000 --> 00:16:47.000
+Que vai ser o banco de dados mesmo.
+
+409
+00:16:47.000 --> 00:16:49.000
+var dbService
+
+410
+00:16:51.000 --> 00:16:52.000
+Na verdade, o context, né.
+
+411
+00:16:52.000 --> 00:16:53.000
+Vou pegar o context mesmo.
+
+412
+00:16:54.000 --> 00:16:56.000
+var context igual a
+
+413
+00:16:57.000 --> 00:16:59.000
+ServiceProvider. Na verdade, scope, né.
+
+414
+00:16:59.000 --> 00:17:04.000
+scope.get
+
+415
+00:17:04.000 --> 00:17:06.000
+E...
+
+416
+00:17:10.000 --> 00:17:11.000
+Na verdade, esse scope aqui.
+
+417
+00:17:11.000 --> 00:17:13.000
+Deixa eu ver se está certo.
+
+418
+00:17:13.000 --> 00:17:15.000
+Que era para ele ter...
+
+419
+00:17:16.000 --> 00:17:18.000
+Alguns carinhas a mais.
+
+420
+00:17:19.000 --> 00:17:21.000
+É, scopeServiceProvider.
+
+421
+00:17:22.000 --> 00:17:23.000
+Ok.
+
+422
+00:17:23.000 --> 00:17:25.000
+get
+
+423
+00:17:25.000 --> 00:17:27.000
+getService, isso.
+
+424
+00:17:29.000 --> 00:17:30.000
+Belezinha aqui.
+
+425
+00:17:30.000 --> 00:17:33.000
+Aí aqui no getService eu passo o serviço que eu vou pegar, né.
+
+426
+00:17:33.000 --> 00:17:35.000
+No typeof.
+
+427
+00:17:35.000 --> 00:17:37.000
+Engraçado, ele não tinha aparecido o getService
+
+428
+00:17:37.000 --> 00:17:39.000
+na primeira vez que eu o tentei ali.
+
+429
+00:17:39.000 --> 00:17:41.000
+Ele estava carregando ainda.
+
+430
+00:17:41.000 --> 00:17:43.000
+O tipo que eu quero pegar aqui
+
+431
+00:17:43.000 --> 00:17:45.000
+é o nosso catálogo
+
+432
+00:17:45.000 --> 00:17:47.000
+e esse cara aqui, o dbContext.
+
+433
+00:17:47.000 --> 00:17:48.000
+Ok.
+
+434
+00:17:48.000 --> 00:17:50.000
+Então, ele vai me retornar um cara.
+
+435
+00:17:52.000 --> 00:17:54.000
+Do tipo, óbvio, né.
+
+436
+00:17:54.000 --> 00:17:56.000
+Mas aí eu já consigo...
+
+437
+00:17:56.000 --> 00:17:58.000
+Acho até que eu consigo passar esse cara aqui.
+
+438
+00:17:58.000 --> 00:18:00.000
+Deixa eu ver.
+
+439
+00:18:01.000 --> 00:18:03.000
+Vamos ver.
+
+440
+00:18:05.000 --> 00:18:07.000
+Conseguiria pegar... Ah!
+
+441
+00:18:07.000 --> 00:18:08.000
+Aí, perfeito.
+
+442
+00:18:08.000 --> 00:18:10.000
+Agora ele já vai trazer de fado aqui, já vai ser melhor.
+
+443
+00:18:10.000 --> 00:18:13.000
+Beleza, o nosso dbContext está aí.
+
+444
+00:18:13.000 --> 00:18:15.000
+Então, o que eu vou fazer agora
+
+445
+00:18:15.000 --> 00:18:17.000
+vai ser isso aqui,
+
+446
+00:18:17.000 --> 00:18:20.000
+ensureCreated, mas antes eu vou dar um ensureDeleted, né.
+
+447
+00:18:21.000 --> 00:18:26.000
+ensureDeleted.
+
+448
+00:18:26.000 --> 00:18:27.000
+Ok.
+
+449
+00:18:27.000 --> 00:18:28.000
+Aqui ele está reclamando, né.
+
+450
+00:18:28.000 --> 00:18:30.000
+Falando que, poxa, pode ser nulo.
+
+451
+00:18:30.000 --> 00:18:31.000
+Vamos fazer aqui.
+
+452
+00:18:31.000 --> 00:18:36.000
+If context is not nule,
+
+453
+00:18:36.000 --> 00:18:39.000
+aí a gente faz todo esse trabalho aqui.
+
+454
+00:18:40.000 --> 00:18:41.000
+Ok.
+
+455
+00:18:42.000 --> 00:18:43.000
+Ok.
+
+456
+00:18:47.000 --> 00:18:48.000
+Perfeito.
+
+457
+00:18:48.000 --> 00:18:51.000
+Na verdade, até o ideal aqui, né,
+
+458
+00:18:51.000 --> 00:18:53.000
+é que se o context for nulo,
+
+459
+00:18:53.000 --> 00:18:55.000
+aí a gente tem que dar bem ruim, né.
+
+460
+00:18:55.000 --> 00:18:57.000
+Já tem que dar um exception aqui.
+
+461
+00:18:57.000 --> 00:18:59.000
+Se o context for nulo,
+
+462
+00:18:59.000 --> 00:19:01.000
+já dá um throw,
+
+463
+00:19:01.000 --> 00:19:03.000
+e eu...
+
+464
+00:19:05.000 --> 00:19:09.000
+Na verdade, argument no exception, né.
+
+465
+00:19:09.000 --> 00:19:11.000
+No exception.
+
+466
+00:19:16.000 --> 00:19:18.000
+Argument no exception.
+
+467
+00:19:19.000 --> 00:19:20.000
+Use in system.
+
+468
+00:19:21.000 --> 00:19:22.000
+Ok.
+
+469
+00:19:23.000 --> 00:19:26.000
+E aqui eu dou só um nameOf.
+
+470
+00:19:28.000 --> 00:19:29.000
+Esse cara aqui.
+
+471
+00:19:30.000 --> 00:19:32.000
+Sai pior, na verdade.
+
+472
+00:19:33.000 --> 00:19:34.000
+Sai próximo.
+
+473
+00:19:34.000 --> 00:19:36.000
+Ok, só para você chegar aqui,
+
+474
+00:19:36.000 --> 00:19:37.000
+ele solta um exception, né.
+
+475
+00:19:37.000 --> 00:19:39.000
+Ah, vai nameOf mesmo.
+
+476
+00:19:39.000 --> 00:19:40.000
+Ok.
+
+477
+00:19:40.000 --> 00:19:41.000
+Beleza, então.
+
+478
+00:19:41.000 --> 00:19:43.000
+Só para você chegar aqui e não encontrar,
+
+479
+00:19:43.000 --> 00:19:44.000
+manda um exception, né.
+
+480
+00:19:44.000 --> 00:19:45.000
+Se encontrar, belezinha,
+
+481
+00:19:45.000 --> 00:19:46.000
+daí dbEnsureDeleted
+
+482
+00:19:46.000 --> 00:19:47.000
+para deletar qualquer risco
+
+483
+00:19:47.000 --> 00:19:49.000
+se o banco de dados tenha ficado despassado,
+
+484
+00:19:49.000 --> 00:19:51.000
+e context dbEnsureCreated
+
+485
+00:19:51.000 --> 00:19:52.000
+para recriar o banco ali.
+
+486
+00:19:52.000 --> 00:19:53.000
+Beleza.
+
+487
+00:19:53.000 --> 00:19:56.000
+Então, sempre que eu instanciar esse carinha,
+
+488
+00:19:56.000 --> 00:19:58.000
+ele vai criar um banco zerado ali, né.
+
+489
+00:19:58.000 --> 00:20:01.000
+Vai deletar e recriar um banco zerado para a gente.
+
+490
+00:20:01.000 --> 00:20:03.000
+A gente vai ver isso já já.
+
+491
+00:20:03.000 --> 00:20:05.000
+Vou só usar aqui aquele carinha novo, né,
+
+492
+00:20:05.000 --> 00:20:07.000
+de usar em uma linha só, que é até melhor.
+
+493
+00:20:07.000 --> 00:20:08.000
+Beleza.
+
+494
+00:20:08.000 --> 00:20:09.000
+Então é isso aí.
+
+495
+00:20:11.000 --> 00:20:12.000
+Deixa eu só ver aqui
+
+496
+00:20:12.000 --> 00:20:14.000
+se eu tenho aquele cara também.
+
+497
+00:20:14.000 --> 00:20:15.000
+Vou fazer um teste.
+
+498
+00:20:15.000 --> 00:20:17.000
+Argumento no exception.
+
+499
+00:20:17.000 --> 00:20:19.000
+Pelo menos não é argumento, né, mas...
+
+500
+00:20:19.000 --> 00:20:20.000
+ThrowIfNull.
+
+501
+00:20:20.000 --> 00:20:21.000
+Ah, boa.
+
+502
+00:20:21.000 --> 00:20:22.000
+Esse carinha aqui mesmo.
+
+503
+00:20:23.000 --> 00:20:24.000
+Aí, beleza.
+
+504
+00:20:24.000 --> 00:20:25.000
+Porque esse ThrowIfNull
+
+505
+00:20:25.000 --> 00:20:26.000
+já vai jogar exception, né,
+
+506
+00:20:26.000 --> 00:20:27.000
+se esse cara for nulo.
+
+507
+00:20:27.000 --> 00:20:28.000
+Então, beleza.
+
+508
+00:20:28.000 --> 00:20:29.000
+Argumento no exception,
+
+509
+00:20:29.000 --> 00:20:30.000
+ThrowIfNull.
+
+510
+00:20:30.000 --> 00:20:31.000
+E aí a gente segue.
+
+511
+00:20:31.000 --> 00:20:32.000
+Beleza.
+
+512
+00:20:32.000 --> 00:20:33.000
+Então, aqui o que eu fiz?
+
+513
+00:20:33.000 --> 00:20:36.000
+O segundo passo aí foi a gente configurar
+
+514
+00:20:36.000 --> 00:20:38.000
+para ele usar esse environment, né,
+
+515
+00:20:38.000 --> 00:20:40.000
+e o próximo passo foi a gente,
+
+516
+00:20:40.000 --> 00:20:42.000
+sempre que ele for subir
+
+517
+00:20:42.000 --> 00:20:44.000
+um novo serviço desse aqui, né,
+
+518
+00:20:44.000 --> 00:20:46.000
+o serviço para a gente fazer o teste
+
+519
+00:20:46.000 --> 00:20:48.000
+para a gente fazer o teste
+
+520
+00:20:48.000 --> 00:20:49.000
+para a gente bater nesse serviço aqui
+
+521
+00:20:49.000 --> 00:20:50.000
+que vai ser o nosso API,
+
+522
+00:20:50.000 --> 00:20:51.000
+que ele está subindo,
+
+523
+00:20:51.000 --> 00:20:54.000
+ele criar um banco novo em folha aqui.
+
+524
+00:20:54.000 --> 00:20:55.000
+Beleza?
+
+525
+00:20:55.000 --> 00:20:56.000
+Bom, ok então.
+
+526
+00:20:56.000 --> 00:20:58.000
+A gente precisa também,
+
+527
+00:20:58.000 --> 00:21:00.000
+a gente tem aqui, né,
+
+528
+00:21:00.000 --> 00:21:01.000
+o nosso API Client Continuo,
+
+529
+00:21:01.000 --> 00:21:03.000
+o nosso BaseFixer.
+
+530
+00:21:03.000 --> 00:21:04.000
+A gente vê aqui,
+
+531
+00:21:04.000 --> 00:21:06.000
+o nosso BaseFixer,
+
+532
+00:21:06.000 --> 00:21:07.000
+ele tem esse cara que ele limpa
+
+533
+00:21:07.000 --> 00:21:08.000
+a persistência sempre
+
+534
+00:21:08.000 --> 00:21:09.000
+para limpar e ele pega
+
+535
+00:21:09.000 --> 00:21:10.000
+esse CreateDB Context,
+
+536
+00:21:10.000 --> 00:21:12.000
+que ele pega daqui, né,
+
+537
+00:21:12.000 --> 00:21:14.000
+ele acaba pegando o banco em memória.
+
+538
+00:21:14.000 --> 00:21:16.000
+Então esse carinha aqui já era,
+
+539
+00:21:16.000 --> 00:21:17.000
+a gente vai ter que criar ele
+
+540
+00:21:17.000 --> 00:21:19.000
+de uma maneira diferente.
+
+541
+00:21:19.000 --> 00:21:21.000
+Aqui então a gente vai fazer
+
+542
+00:21:21.000 --> 00:21:26.000
+useMySQL, ok?
+
+543
+00:21:26.000 --> 00:21:29.000
+E aqui vai ser a string, né,
+
+544
+00:21:29.000 --> 00:21:31.000
+vamos ver aqui se ele já encontra
+
+545
+00:21:31.000 --> 00:21:33.000
+o que está faltando, o pacote,
+
+546
+00:21:33.000 --> 00:21:34.000
+não encontrou?
+
+547
+00:21:34.000 --> 00:21:36.000
+Então vamos lá.
+
+548
+00:21:36.000 --> 00:21:38.000
+A gente vai cadastrar aqui o pacote,
+
+549
+00:21:38.000 --> 00:21:39.000
+na verdade nesse cara,
+
+550
+00:21:39.000 --> 00:21:42.000
+a gente vai instalar o meu pacote,
+
+551
+00:21:42.000 --> 00:21:45.000
+manejo no getPackages,
+
+552
+00:21:45.000 --> 00:21:46.000
+browser, né,
+
+553
+00:21:46.000 --> 00:21:48.000
+pomelo, se eu não me engano,
+
+554
+00:21:48.000 --> 00:21:50.000
+vamos ver, pomelo,
+
+555
+00:21:50.000 --> 00:21:52.000
+entityFrameworkCore, mysql.
+
+556
+00:21:52.000 --> 00:21:53.000
+É isso aqui,
+
+557
+00:21:53.000 --> 00:21:55.000
+daqui a pouco a Microsoft recomenda
+
+558
+00:21:55.000 --> 00:21:57.000
+esse banco aqui,
+
+559
+00:21:57.000 --> 00:21:58.000
+na verdade esse banco não, né,
+
+560
+00:21:58.000 --> 00:22:01.000
+essa lib aqui para a conexão
+
+561
+00:22:01.000 --> 00:22:03.000
+do entityFrameworkCore com mysql.
+
+562
+00:22:03.000 --> 00:22:09.000
+Então vamos lá.
+
+563
+00:22:09.000 --> 00:22:11.000
+Ok, ali é só que eu coloquei
+
+564
+00:22:11.000 --> 00:22:13.000
+errado aqui mesmo, mas perfeito.
+
+565
+00:22:13.000 --> 00:22:15.000
+Então eu vou receber,
+
+566
+00:22:15.000 --> 00:22:17.000
+ele já encontrou esse cara, né,
+
+567
+00:22:17.000 --> 00:22:18.000
+vou receber uma string, vai ser a
+
+568
+00:22:18.000 --> 00:22:19.000
+connectionString, a primeira coisa
+
+569
+00:22:19.000 --> 00:22:21.000
+que eu recebo, e o segundo vai ser
+
+570
+00:22:21.000 --> 00:22:23.000
+a versão do server, né,
+
+571
+00:22:23.000 --> 00:22:25.000
+serverVersion, se eu não me engano,
+
+572
+00:22:25.000 --> 00:22:29.000
+ponto, isso, autodetect,
+
+573
+00:22:29.000 --> 00:22:31.000
+e eu passo a connectionString
+
+574
+00:22:31.000 --> 00:22:33.000
+para ele autodetectar de acordo
+
+575
+00:22:33.000 --> 00:22:35.000
+com a connectionString, ok?
+
+576
+00:22:35.000 --> 00:22:37.000
+Mas isso aqui,
+
+577
+00:22:37.000 --> 00:22:39.000
+a gente vai precisar pegar
+
+578
+00:22:39.000 --> 00:22:40.000
+a connectionString, tanto para cá,
+
+579
+00:22:40.000 --> 00:22:41.000
+quanto para cá, né?
+
+580
+00:22:41.000 --> 00:22:42.000
+Então eu vou criar um carinha novo
+
+581
+00:22:42.000 --> 00:22:44.000
+aqui em cima, vai ser um private,
+
+582
+00:22:44.000 --> 00:22:47.000
+private readonly,
+
+583
+00:22:47.000 --> 00:22:50.000
+vou chamar ele dbConnectionString, né,
+
+584
+00:22:50.000 --> 00:22:56.000
+dbConnectionString,
+
+585
+00:22:56.000 --> 00:22:58.000
+que, bom, não vai iniciar de jeito
+
+586
+00:22:58.000 --> 00:22:59.000
+nenhum por enquanto.
+
+587
+00:22:59.000 --> 00:23:01.000
+Ah, esse aqui, vai ser string?
+
+588
+00:23:01.000 --> 00:23:02.000
+Não, não deu certo.
+
+589
+00:23:02.000 --> 00:23:04.000
+Ok, dbConnectionString,
+
+590
+00:23:04.000 --> 00:23:06.000
+e aqui a gente vai colocar
+
+591
+00:23:06.000 --> 00:23:08.000
+a dbConnectionString aqui, né?
+
+592
+00:23:08.000 --> 00:23:09.000
+Porém, a gente precisa dela,
+
+593
+00:23:09.000 --> 00:23:10.000
+e como a gente pode pegar ela aí?
+
+594
+00:23:10.000 --> 00:23:12.000
+A gente pode fazer o seguinte,
+
+595
+00:23:12.000 --> 00:23:14.000
+vem aqui,
+
+596
+00:23:14.000 --> 00:23:17.000
+eu tenho aqui o meu WebFactor,
+
+597
+00:23:17.000 --> 00:23:18.000
+o WebAppFactor,
+
+598
+00:23:18.000 --> 00:23:20.000
+vou dar o WebAppFactor aqui,
+
+599
+00:23:20.000 --> 00:23:22.000
+ponto, getService,
+
+600
+00:23:22.000 --> 00:23:25.000
+eu posso pegar o serviço,
+
+601
+00:23:25.000 --> 00:23:27.000
+na verdade, vamos ver,
+
+602
+00:23:27.000 --> 00:23:29.000
+services, eu acho,
+
+603
+00:23:29.000 --> 00:23:31.000
+services, ponto,
+
+604
+00:23:31.000 --> 00:23:34.000
+getService, ok,
+
+605
+00:23:34.000 --> 00:23:35.000
+e aqui eu passo o tipo, né,
+
+606
+00:23:35.000 --> 00:23:36.000
+qual que eu quero?
+
+607
+00:23:36.000 --> 00:23:37.000
+Eu quero, eu quero,
+
+608
+00:23:37.000 --> 00:23:38.000
+typeof, na verdade,
+
+609
+00:23:38.000 --> 00:23:39.000
+isso aqui não vai dar certo
+
+610
+00:23:39.000 --> 00:23:40.000
+fazer assim não,
+
+611
+00:23:40.000 --> 00:23:41.000
+deixa eu só corrigir,
+
+612
+00:23:41.000 --> 00:23:45.000
+isso aqui, var configuration, ok?
+
+613
+00:23:45.000 --> 00:23:46.000
+var configuration, né,
+
+614
+00:23:46.000 --> 00:23:48.000
+vai ser o WebAppFactor,
+
+615
+00:23:48.000 --> 00:23:49.000
+services, getService,
+
+616
+00:23:49.000 --> 00:23:51.000
+typeof,
+
+617
+00:23:51.000 --> 00:23:53.000
+e configuration,
+
+618
+00:23:53.000 --> 00:23:54.000
+vou pegar a
+
+619
+00:23:54.000 --> 00:23:55.000
+serviço aqui de configuração, né,
+
+620
+00:23:55.000 --> 00:23:57.000
+vou precisar,
+
+621
+00:23:57.000 --> 00:23:59.000
+useMicrosoft, belezinha,
+
+622
+00:23:59.000 --> 00:24:02.000
+agora, com o configuration,
+
+623
+00:24:02.000 --> 00:24:03.000
+aí sim eu consigo colocar
+
+624
+00:24:03.000 --> 00:24:05.000
+a nossa ConnectionString aqui,
+
+625
+00:24:05.000 --> 00:24:07.000
+que vai ser igual a
+
+626
+00:24:07.000 --> 00:24:09.000
+o nosso
+
+627
+00:24:09.000 --> 00:24:10.000
+configuration,
+
+628
+00:24:10.000 --> 00:24:11.000
+que a gente acabou de pegar,
+
+629
+00:24:11.000 --> 00:24:13.000
+porém, ele ainda é um objeto, né,
+
+630
+00:24:13.000 --> 00:24:14.000
+a gente não
+
+631
+00:24:14.000 --> 00:24:15.000
+marcou ali o que ele
+
+632
+00:24:15.000 --> 00:24:16.000
+queria trazer,
+
+633
+00:24:16.000 --> 00:24:17.000
+vamos ver se ele já consegue
+
+634
+00:24:17.000 --> 00:24:19.000
+marcar aqui,
+
+635
+00:24:19.000 --> 00:24:23.000
+e configuration,
+
+636
+00:24:23.000 --> 00:24:27.000
+será que ele já traria?
+
+637
+00:24:27.000 --> 00:24:28.000
+Não, eu acho que esse carinha
+
+638
+00:24:28.000 --> 00:24:29.000
+aqui não é expert
+
+639
+00:24:29.000 --> 00:24:30.000
+o suficiente não,
+
+640
+00:24:30.000 --> 00:24:31.000
+ok então,
+
+641
+00:24:31.000 --> 00:24:32.000
+mas é que a gente faz um
+
+642
+00:24:32.000 --> 00:24:36.000
+cache, sem problemas,
+
+643
+00:24:36.000 --> 00:24:39.000
+e configuration aqui,
+
+644
+00:24:39.000 --> 00:24:44.000
+belezinha,
+
+645
+00:24:44.000 --> 00:24:45.000
+o que está dando erro,
+
+646
+00:24:45.000 --> 00:24:48.000
+será, vamos ver,
+
+647
+00:24:48.000 --> 00:24:50.000
+configuration may be new here,
+
+648
+00:24:50.000 --> 00:24:51.000
+é, pode ser,
+
+649
+00:24:51.000 --> 00:24:53.000
+vamos então fazer assim,
+
+650
+00:24:53.000 --> 00:24:55.000
+if
+
+651
+00:24:55.000 --> 00:24:57.000
+configuration
+
+652
+00:24:57.000 --> 00:25:00.000
+ponto
+
+653
+00:25:00.000 --> 00:25:01.000
+not new,
+
+654
+00:25:01.000 --> 00:25:02.000
+é, na verdade a gente pode até usar
+
+655
+00:25:02.000 --> 00:25:03.000
+aquela mesma questão que a gente
+
+656
+00:25:03.000 --> 00:25:04.000
+utilizou lá, né,
+
+657
+00:25:04.000 --> 00:25:06.000
+porque
+
+658
+00:25:06.000 --> 00:25:08.000
+aqui eu não quero que passe,
+
+659
+00:25:08.000 --> 00:25:10.000
+se for no argument,
+
+660
+00:25:10.000 --> 00:25:11.000
+no, opa,
+
+661
+00:25:11.000 --> 00:25:13.000
+argument no exception,
+
+662
+00:25:13.000 --> 00:25:15.000
+exception,
+
+663
+00:25:15.000 --> 00:25:17.000
+ponto,
+
+664
+00:25:17.000 --> 00:25:18.000
+vamos ver se já está usando
+
+665
+00:25:18.000 --> 00:25:19.000
+system, using system, né,
+
+666
+00:25:19.000 --> 00:25:21.000
+show if new,
+
+667
+00:25:21.000 --> 00:25:22.000
+configuration, ok,
+
+668
+00:25:22.000 --> 00:25:23.000
+se não existir configuration,
+
+669
+00:25:23.000 --> 00:25:24.000
+ele já vai dar um new aqui,
+
+670
+00:25:24.000 --> 00:25:25.000
+e boa,
+
+671
+00:25:25.000 --> 00:25:26.000
+então agora ele,
+
+672
+00:25:26.000 --> 00:25:27.000
+acho que ele já vai
+
+673
+00:25:27.000 --> 00:25:29.000
+retornar mais aqui,
+
+674
+00:25:29.000 --> 00:25:30.000
+aí o configuration,
+
+675
+00:25:30.000 --> 00:25:32.000
+eu tenho get connection string,
+
+676
+00:25:32.000 --> 00:25:33.000
+get connection string,
+
+677
+00:25:33.000 --> 00:25:34.000
+opa,
+
+678
+00:25:34.000 --> 00:25:36.000
+get connection string,
+
+679
+00:25:36.000 --> 00:25:37.000
+eita,
+
+680
+00:25:37.000 --> 00:25:38.000
+get connection string,
+
+681
+00:25:38.000 --> 00:25:39.000
+ok,
+
+682
+00:25:39.000 --> 00:25:40.000
+e aqui,
+
+683
+00:25:40.000 --> 00:25:41.000
+o nome da connection string
+
+684
+00:25:41.000 --> 00:25:42.000
+que a gente colocou,
+
+685
+00:25:42.000 --> 00:25:44.000
+deixa eu ver lá no nosso
+
+686
+00:25:44.000 --> 00:25:46.000
+API,
+
+687
+00:25:46.000 --> 00:25:47.000
+end to end,
+
+688
+00:25:47.000 --> 00:25:49.000
+é catálogo de B só,
+
+689
+00:25:49.000 --> 00:25:50.000
+beleza,
+
+690
+00:25:50.000 --> 00:25:52.000
+então vai ser catálogo de B,
+
+691
+00:25:52.000 --> 00:25:54.000
+catálogo de B,
+
+692
+00:25:54.000 --> 00:25:55.000
+e perfeito,
+
+693
+00:25:55.000 --> 00:25:56.000
+ok,
+
+694
+00:25:56.000 --> 00:25:57.000
+então se ele não achar
+
+695
+00:25:57.000 --> 00:25:58.000
+configuration,
+
+696
+00:25:58.000 --> 00:25:59.000
+ele também vai dar um exception aqui,
+
+697
+00:25:59.000 --> 00:26:00.000
+aí ele pega a DB configuration,
+
+698
+00:26:00.000 --> 00:26:02.000
+e deixa aqui,
+
+699
+00:26:02.000 --> 00:26:03.000
+que a gente vai estar utilizando
+
+700
+00:26:03.000 --> 00:26:04.000
+aqui embaixo, né,
+
+701
+00:26:04.000 --> 00:26:05.000
+então aqui,
+
+702
+00:26:05.000 --> 00:26:06.000
+ao invés desse carinha ser assim,
+
+703
+00:26:06.000 --> 00:26:08.000
+vou mandar a nossa
+
+704
+00:26:08.000 --> 00:26:09.000
+DB connection string,
+
+705
+00:26:09.000 --> 00:26:11.000
+e aqui a nossa DB connection string,
+
+706
+00:26:11.000 --> 00:26:12.000
+então ok,
+
+707
+00:26:12.000 --> 00:26:13.000
+sempre que eu chamar o nosso
+
+708
+00:26:13.000 --> 00:26:14.000
+clean persistence,
+
+709
+00:26:14.000 --> 00:26:15.000
+ele já vai,
+
+710
+00:26:15.000 --> 00:26:16.000
+já vai se achar melhor,
+
+711
+00:26:16.000 --> 00:26:17.000
+beleza,
+
+712
+00:26:17.000 --> 00:26:18.000
+bom,
+
+713
+00:26:18.000 --> 00:26:19.000
+acredito certinho aqui,
+
+714
+00:26:19.000 --> 00:26:20.000
+também,
+
+715
+00:26:20.000 --> 00:26:21.000
+né,
+
+716
+00:26:21.000 --> 00:26:22.000
+então agora,
+
+717
+00:26:22.000 --> 00:26:23.000
+tanto lá na hora
+
+718
+00:26:23.000 --> 00:26:24.000
+de subir o sistema
+
+719
+00:26:24.000 --> 00:26:25.000
+ali no webfactor,
+
+720
+00:26:25.000 --> 00:26:26.000
+webfactor,
+
+721
+00:26:26.000 --> 00:26:27.000
+quanto aqui para
+
+722
+00:26:27.000 --> 00:26:28.000
+puxar o contexto,
+
+723
+00:26:28.000 --> 00:26:30.000
+está tudo certo,
+
+724
+00:26:30.000 --> 00:26:31.000
+bom,
+
+725
+00:26:31.000 --> 00:26:32.000
+acho que é isso,
+
+726
+00:26:32.000 --> 00:26:33.000
+vamos rodar aí um,
+
+727
+00:26:33.000 --> 00:26:34.000
+rodar um teste,
+
+728
+00:26:34.000 --> 00:26:35.000
+só para a gente ver,
+
+729
+00:26:35.000 --> 00:26:36.000
+né,
+
+730
+00:26:36.000 --> 00:26:37.000
+pegar aqui o instrument test,
+
+731
+00:26:37.000 --> 00:26:38.000
+vou pegar o create,
+
+732
+00:26:38.000 --> 00:26:39.000
+o create usa o banco de dados,
+
+733
+00:26:39.000 --> 00:26:40.000
+né,
+
+734
+00:26:40.000 --> 00:26:41.000
+create,
+
+735
+00:26:41.000 --> 00:26:42.000
+eu vou até fazer o seguinte,
+
+736
+00:26:42.000 --> 00:26:43.000
+eu vou colocar o endpoint aqui,
+
+737
+00:26:43.000 --> 00:26:44.000
+nesse create category,
+
+738
+00:26:44.000 --> 00:26:45.000
+colocar o endpoint aqui,
+
+739
+00:26:45.000 --> 00:26:46.000
+e vou debugar,
+
+740
+00:26:46.000 --> 00:26:47.000
+porque aí a gente vai até ver
+
+741
+00:26:47.000 --> 00:26:48.000
+ele aparecer no banco
+
+742
+00:26:48.000 --> 00:26:49.000
+lá no nosso workbench,
+
+743
+00:26:49.000 --> 00:26:50.000
+ok,
+
+744
+00:26:50.000 --> 00:26:51.000
+se der tudo certo,
+
+745
+00:26:51.000 --> 00:26:52.000
+né,
+
+746
+00:26:52.000 --> 00:26:53.000
+vamos ver,
+
+747
+00:26:53.000 --> 00:26:54.000
+debug,
+
+748
+00:26:55.000 --> 00:26:56.000
+e eu coloquei o,
+
+749
+00:26:56.000 --> 00:26:57.000
+esse carinha aqui,
+
+750
+00:26:57.000 --> 00:26:58.000
+somente para ele não passar
+
+751
+00:26:58.000 --> 00:26:59.000
+lá no dispose,
+
+752
+00:26:59.000 --> 00:27:00.000
+para a gente ver
+
+753
+00:27:00.000 --> 00:27:01.000
+que ele criou o banco,
+
+754
+00:27:01.000 --> 00:27:02.000
+né,
+
+755
+00:27:02.000 --> 00:27:03.000
+porque se a gente deixar ele
+
+756
+00:27:03.000 --> 00:27:04.000
+chegar até o dispose,
+
+757
+00:27:04.000 --> 00:27:05.000
+no dispose ele vai excluir
+
+758
+00:27:05.000 --> 00:27:06.000
+o banco,
+
+759
+00:27:06.000 --> 00:27:07.000
+aí a gente não veria isso,
+
+760
+00:27:07.000 --> 00:27:08.000
+então ele chegou até aqui,
+
+761
+00:27:08.000 --> 00:27:09.000
+né,
+
+762
+00:27:09.000 --> 00:27:10.000
+se eu vier aqui no nosso workbench,
+
+763
+00:27:10.000 --> 00:27:11.000
+dar um refresh,
+
+764
+00:27:11.000 --> 00:27:12.000
+ok,
+
+765
+00:27:12.000 --> 00:27:13.000
+agora,
+
+766
+00:27:13.000 --> 00:27:14.000
+agora,
+
+767
+00:27:14.000 --> 00:27:15.000
+agora,
+
+768
+00:27:15.000 --> 00:27:16.000
+agora,
+
+769
+00:27:16.000 --> 00:27:17.000
+agora,
+
+770
+00:27:17.000 --> 00:27:18.000
+agora,
+
+771
+00:27:18.000 --> 00:27:19.000
+agora,
+
+772
+00:27:19.000 --> 00:27:20.000
+agora,
+
+773
+00:27:20.000 --> 00:27:21.000
+agora,
+
+774
+00:27:21.000 --> 00:27:22.000
+agora,
+
+775
+00:27:22.000 --> 00:27:23.000
+agora,
+
+776
+00:27:23.000 --> 00:27:24.000
+agora,
+
+777
+00:27:24.000 --> 00:27:25.000
+agora,
+
+778
+00:27:25.000 --> 00:27:26.000
+agora,
+
+779
+00:27:26.000 --> 00:27:27.000
+agora,
+
+780
+00:27:27.000 --> 00:27:28.000
+agora,
+
+781
+00:27:28.000 --> 00:27:29.000
+agora,
+
+782
+00:27:29.000 --> 00:27:30.000
+agora,
+
+783
+00:27:30.000 --> 00:27:31.000
+agora,
+
+784
+00:27:31.000 --> 00:27:32.000
+agora,
+
+785
+00:27:32.000 --> 00:27:33.000
+agora,
+
+786
+00:27:33.000 --> 00:27:34.000
+agora,
+
+787
+00:27:34.000 --> 00:27:35.000
+agora,
+
+788
+00:27:35.000 --> 00:27:36.000
+agora,
+
+789
+00:27:36.000 --> 00:27:37.000
+agora,
+
+790
+00:27:37.000 --> 00:27:38.000
+agora,
+
+791
+00:27:38.000 --> 00:27:39.000
+agora,
+
+792
+00:27:39.000 --> 00:27:40.000
+agora,
+
+793
+00:27:40.000 --> 00:27:41.000
+agora,
+
+794
+00:27:41.000 --> 00:27:42.000
+agora,
+
+795
+00:27:42.000 --> 00:27:43.000
+agora,
+
+796
+00:27:43.000 --> 00:27:44.000
+agora,
+
+797
+00:27:44.000 --> 00:27:45.000
+agora,
+
+798
+00:27:45.000 --> 00:27:46.000
+agora,
+
+799
+00:27:46.000 --> 00:27:47.000
+agora,
+
+800
+00:27:47.000 --> 00:27:48.000
+agora,
+
+801
+00:27:48.000 --> 00:27:49.000
+agora,
+
+802
+00:27:49.000 --> 00:27:50.000
+agora,
+
+803
+00:27:50.000 --> 00:27:51.000
+agora,
+
+804
+00:27:51.000 --> 00:27:52.000
+agora,
+
+805
+00:27:52.000 --> 00:27:53.000
+agora,
+
+806
+00:27:53.000 --> 00:27:54.000
+agora,
+
+807
+00:27:54.000 --> 00:27:55.000
+agora,
+
+808
+00:27:55.000 --> 00:27:56.000
+agora,
+
+809
+00:27:56.000 --> 00:27:57.000
+agora,
+
+810
+00:27:57.000 --> 00:27:58.000
+agora,
+
+811
+00:27:58.000 --> 00:27:59.000
+agora,
+
+812
+00:27:59.000 --> 00:28:00.000
+agora,
+
+813
+00:28:00.000 --> 00:28:01.000
+agora,
+
+814
+00:28:01.000 --> 00:28:02.000
+agora,
+
+815
+00:28:02.000 --> 00:28:03.000
+agora,
+
+816
+00:28:03.000 --> 00:28:04.000
+agora,
+
+817
+00:28:04.000 --> 00:28:05.000
+agora,
+
+818
+00:28:05.000 --> 00:28:06.000
+agora,
+
+819
+00:28:06.000 --> 00:28:07.000
+agora,
+
+820
+00:28:07.000 --> 00:28:08.000
+agora,
+
+821
+00:28:08.000 --> 00:28:09.000
+agora,
+
+822
+00:28:09.000 --> 00:28:10.000
+agora,
+
+823
+00:28:10.000 --> 00:28:11.000
+agora,
+
+824
+00:28:11.000 --> 00:28:12.000
+agora,
+
+825
+00:28:12.000 --> 00:28:13.000
+agora,
+
+826
+00:28:13.000 --> 00:28:14.000
+agora,
+
+827
+00:28:14.000 --> 00:28:15.000
+agora,
+
+828
+00:28:15.000 --> 00:28:16.000
+agora,
+
+829
+00:28:16.000 --> 00:28:17.000
+agora,
+
+830
+00:28:17.000 --> 00:28:18.000
+agora,
+
+831
+00:28:18.000 --> 00:28:19.000
+agora,
+
+832
+00:28:19.000 --> 00:28:20.000
+agora,
+
+833
+00:28:20.000 --> 00:28:21.000
+agora,
+
+834
+00:28:21.000 --> 00:28:22.000
+agora,
+
+835
+00:28:22.000 --> 00:28:23.000
+agora,
+
+836
+00:28:23.000 --> 00:28:24.000
+agora,
+
+837
+00:28:24.000 --> 00:28:25.000
+agora,
+
+838
+00:28:25.000 --> 00:28:26.000
+agora,
+
+839
+00:28:26.000 --> 00:28:27.000
+agora,
+
+840
+00:28:27.000 --> 00:28:28.000
+agora,
+
+841
+00:28:28.000 --> 00:28:29.000
+agora,
+
+842
+00:28:29.000 --> 00:28:30.000
+agora,
+
+843
+00:28:30.000 --> 00:28:31.000
+agora,
+
+844
+00:28:31.000 --> 00:28:32.000
+agora,
+
+845
+00:28:32.000 --> 00:28:33.000
+agora,
+
+846
+00:28:33.000 --> 00:28:34.000
+agora,
+
+847
+00:28:34.000 --> 00:28:35.000
+agora,
+
+848
+00:28:35.000 --> 00:28:36.000
+agora,
+
+849
+00:28:36.000 --> 00:28:37.000
+agora,
+
+850
+00:28:37.000 --> 00:28:38.000
+agora,
+
+851
+00:28:38.000 --> 00:28:39.000
+agora,
+
+852
+00:28:39.000 --> 00:28:40.000
+agora,
+
+853
+00:28:40.000 --> 00:28:41.000
+agora,
+
+854
+00:28:41.000 --> 00:28:42.000
+agora,
+
+855
+00:28:42.000 --> 00:28:43.000
+agora,
+
+856
+00:28:43.000 --> 00:28:44.000
+agora,
+
+857
+00:28:44.000 --> 00:28:45.000
+agora,
+
+858
+00:28:45.000 --> 00:28:46.000
+agora,
+
+859
+00:28:46.000 --> 00:28:47.000
+agora,
+
+860
+00:28:47.000 --> 00:28:48.000
+agora,
+
+861
+00:28:48.000 --> 00:28:49.000
+agora,
+
+862
+00:28:49.000 --> 00:28:50.000
+agora,
+
+863
+00:28:50.000 --> 00:28:51.000
+agora,
+
+864
+00:28:51.000 --> 00:28:52.000
+agora,
+
+865
+00:28:52.000 --> 00:28:53.000
+agora,
+
+866
+00:28:53.000 --> 00:28:54.000
+agora,
+
+867
+00:28:54.000 --> 00:28:55.000
+agora,
+
+868
+00:28:55.000 --> 00:28:56.000
+agora,
+
+869
+00:28:56.000 --> 00:28:57.000
+agora,
+
+870
+00:28:57.000 --> 00:28:58.000
+agora,
+
+871
+00:28:58.000 --> 00:28:59.000
+agora,
+
+872
+00:28:59.000 --> 00:29:00.000
+agora,
+
+873
+00:29:00.000 --> 00:29:01.000
+agora,
+
+874
+00:29:01.000 --> 00:29:02.000
+agora,
+
+875
+00:29:02.000 --> 00:29:03.000
+agora,
+
+876
+00:29:03.000 --> 00:29:04.000
+agora,
+
+877
+00:29:04.000 --> 00:29:05.000
+agora,
+
+878
+00:29:05.000 --> 00:29:06.000
+agora,
+
+879
+00:29:06.000 --> 00:29:07.000
+agora,
+
+880
+00:29:07.000 --> 00:29:08.000
+agora,
+
+881
+00:29:08.000 --> 00:29:09.000
+agora,
+
+882
+00:29:09.000 --> 00:29:10.000
+agora,
+
+883
+00:29:10.000 --> 00:29:11.000
+agora,
+
+884
+00:29:11.000 --> 00:29:12.000
+agora,
+
+885
+00:29:12.000 --> 00:29:13.000
+agora,
+
+886
+00:29:13.000 --> 00:29:14.000
+agora,
+
+887
+00:29:14.000 --> 00:29:15.000
+agora,
+
+888
+00:29:15.000 --> 00:29:16.000
+agora,
+
+889
+00:29:16.000 --> 00:29:17.000
+agora,
+
+890
+00:29:17.000 --> 00:29:18.000
+agora,
+
+891
+00:29:18.000 --> 00:29:19.000
+agora,
+
+892
+00:29:19.000 --> 00:29:20.000
+agora,
+
+893
+00:29:20.000 --> 00:29:21.000
+agora,
+
+894
+00:29:21.000 --> 00:29:22.000
+agora,
+
+895
+00:29:22.000 --> 00:29:23.000
+agora,
+
+896
+00:29:23.000 --> 00:29:24.000
+agora,
+
+897
+00:29:24.000 --> 00:29:25.000
+agora,
+
+898
+00:29:25.000 --> 00:29:26.000
+agora,
+
+899
+00:29:26.000 --> 00:29:27.000
+agora,
+
+900
+00:29:27.000 --> 00:29:28.000
+agora,
+
+901
+00:29:28.000 --> 00:29:29.000
+agora,
+
+902
+00:29:29.000 --> 00:29:30.000
+agora,
+
+903
+00:29:30.000 --> 00:29:31.000
+agora,
+
+904
+00:29:31.000 --> 00:29:32.000
+agora,
+
+905
+00:29:32.000 --> 00:29:33.000
+agora,
+
+906
+00:29:33.000 --> 00:29:34.000
+agora,
+
+907
+00:29:34.000 --> 00:29:35.000
+agora,
+
+908
+00:29:35.000 --> 00:29:36.000
+agora,
+
+909
+00:29:36.000 --> 00:29:37.000
+agora,
+
+910
+00:29:37.000 --> 00:29:38.000
+agora,
+
+911
+00:29:38.000 --> 00:29:39.000
+agora,
+
+912
+00:29:39.000 --> 00:29:40.000
+agora,
+
+913
+00:29:40.000 --> 00:29:41.000
+agora,
+
+914
+00:29:41.000 --> 00:29:42.000
+agora,
+
+915
+00:29:42.000 --> 00:29:43.000
+agora,
+
+916
+00:29:43.000 --> 00:29:44.000
+agora,
+
+917
+00:29:44.000 --> 00:29:45.000
+now,
+
+918
+00:29:45.000 --> 00:29:46.000
+now,
+
+919
+00:29:46.000 --> 00:29:47.000
+now,
+
+920
+00:29:47.000 --> 00:29:48.000
+now,
+
+921
+00:29:48.000 --> 00:29:49.000
+now,
+
+922
+00:29:49.000 --> 00:29:50.000
+now,
+
+923
+00:29:50.000 --> 00:29:51.000
+now,
+
+924
+00:29:51.000 --> 00:29:52.000
+now,
+
+925
+00:29:52.000 --> 00:29:53.000
+now,
+
+926
+00:29:53.000 --> 00:29:54.000
+now,
+
+927
+00:29:54.000 --> 00:29:55.000
+now,
+
+928
+00:29:55.000 --> 00:29:56.000
+now,
+
+929
+00:29:56.000 --> 00:29:57.000
+now,
+
+930
+00:29:57.000 --> 00:29:58.000
+now,
+
+931
+00:29:58.000 --> 00:29:59.000
+now,
+
+932
+00:29:59.000 --> 00:30:00.000
+now,
+
+933
+00:30:00.000 --> 00:30:01.000
+now,
+
+934
+00:30:01.000 --> 00:30:02.000
+now,
+
+935
+00:30:02.000 --> 00:30:03.000
+now,
+
+936
+00:30:03.000 --> 00:30:04.000
+now,
+
+937
+00:30:04.000 --> 00:30:05.000
+now,
+
+938
+00:30:05.000 --> 00:30:06.000
+now,
+
+939
+00:30:06.000 --> 00:30:07.000
+now,
+
+940
+00:30:07.000 --> 00:30:08.000
+now,
+
+941
+00:30:08.000 --> 00:30:09.000
+now,
+
+942
+00:30:09.000 --> 00:30:10.000
+now,
+
+943
+00:30:10.000 --> 00:30:11.000
+now,
+
+944
+00:30:11.000 --> 00:30:12.000
+now,
+
+945
+00:30:12.000 --> 00:30:13.000
+now,
+
+946
+00:30:13.000 --> 00:30:14.000
+now,
+
+947
+00:30:14.000 --> 00:30:15.000
+now,
+
+948
+00:30:15.000 --> 00:30:16.000
+now,
+
+949
+00:30:16.000 --> 00:30:17.000
+now,
+
+950
+00:30:17.000 --> 00:30:18.000
+now,
+
+951
+00:30:18.000 --> 00:30:19.000
+now,
+
+952
+00:30:19.000 --> 00:30:20.000
+now,
+
+953
+00:30:20.000 --> 00:30:21.000
+now,
+
+954
+00:30:21.000 --> 00:30:22.000
+now,
+
+955
+00:30:22.000 --> 00:30:23.000
+now,
+
+956
+00:30:23.000 --> 00:30:24.000
+now,
+
+957
+00:30:24.000 --> 00:30:25.000
+now,
+
+958
+00:30:25.000 --> 00:30:26.000
+now,
+
+959
+00:30:26.000 --> 00:30:27.000
+now,
+
+960
+00:30:27.000 --> 00:30:28.000
+now,
+
+961
+00:30:28.000 --> 00:30:29.000
+now,
+
+962
+00:30:29.000 --> 00:30:30.000
+now,
+
+963
+00:30:30.000 --> 00:30:31.000
+now,
+
+964
+00:30:31.000 --> 00:30:32.000
+now,
+
+965
+00:30:32.000 --> 00:30:33.000
+now,
+
+966
+00:30:33.000 --> 00:30:34.000
+now,
+
+967
+00:30:34.000 --> 00:30:35.000
+now,
+
+968
+00:30:35.000 --> 00:30:36.000
+now,
+
+969
+00:30:36.000 --> 00:30:37.000
+now,
+
+970
+00:30:37.000 --> 00:30:38.000
+now,
+
+971
+00:30:38.000 --> 00:30:39.000
+now,
+
+972
+00:30:39.000 --> 00:30:40.000
+now,
+
+973
+00:30:40.000 --> 00:30:41.000
+now,
+
+974
+00:30:41.000 --> 00:30:42.000
+now,
+
+975
+00:30:42.000 --> 00:30:43.000
+now,
+
+976
+00:30:43.000 --> 00:30:44.000
+now,
+
+977
+00:30:44.000 --> 00:30:45.000
+now,
+
+978
+00:30:45.000 --> 00:30:46.000
+now,
+
+979
+00:30:46.000 --> 00:30:47.000
+now,
+
+980
+00:30:47.000 --> 00:30:48.000
+now,
+
+981
+00:30:48.000 --> 00:30:49.000
+now,
+
+982
+00:30:49.000 --> 00:30:50.000
+now,
+
+983
+00:30:50.000 --> 00:30:51.000
+now,
+
+984
+00:30:51.000 --> 00:30:52.000
+now,
+
+985
+00:30:52.000 --> 00:30:53.000
+now,
+
+986
+00:30:53.000 --> 00:30:54.000
+now,
+
+987
+00:30:54.000 --> 00:30:55.000
+now,
+
+988
+00:30:55.000 --> 00:30:56.000
+now,
+
+989
+00:30:56.000 --> 00:30:57.000
+now,
+
+990
+00:30:57.000 --> 00:30:58.000
+now,
+
+991
+00:30:58.000 --> 00:30:59.000
+now,
+
+992
+00:30:59.000 --> 00:31:00.000
+now,
+
+993
+00:31:00.000 --> 00:31:01.000
+now,
+
+994
+00:31:01.000 --> 00:31:02.000
+now,
+
+995
+00:31:02.000 --> 00:31:03.000
+now,
+
+996
+00:31:03.000 --> 00:31:04.000
+now,
+
+997
+00:31:04.000 --> 00:31:05.000
+now,
+
+998
+00:31:05.000 --> 00:31:06.000
+now,
+
+999
+00:31:06.000 --> 00:31:07.000
+now,
+
+1000
+00:31:07.000 --> 00:31:08.000
+now,
+
+1001
+00:31:08.000 --> 00:31:09.000
+now,
+
+1002
+00:31:09.000 --> 00:31:10.000
+now,
+
+1003
+00:31:10.000 --> 00:31:11.000
+now,
+
+1004
+00:31:11.000 --> 00:31:12.000
+now,
+
+1005
+00:31:12.000 --> 00:31:13.000
+now,
+
+1006
+00:31:13.000 --> 00:31:14.000
+now,
+
+1007
+00:31:14.000 --> 00:31:15.000
+now,
+
+1008
+00:31:15.000 --> 00:31:16.000
+now,
+
+1009
+00:31:16.000 --> 00:31:17.000
+now,
+
+1010
+00:31:17.000 --> 00:31:18.000
+now,
+
+1011
+00:31:18.000 --> 00:31:19.000
+now,
+
+1012
+00:31:19.000 --> 00:31:20.000
+now,
+
+1013
+00:31:20.000 --> 00:31:21.000
+now,
+
+1014
+00:31:21.000 --> 00:31:22.000
+now,
+
+1015
+00:31:22.000 --> 00:31:23.000
+now,
+
+1016
+00:31:23.000 --> 00:31:24.000
+now,
+
+1017
+00:31:24.000 --> 00:31:25.000
+now,
+
+1018
+00:31:25.000 --> 00:31:26.000
+now,
+
+1019
+00:31:26.000 --> 00:31:27.000
+now,
+
+1020
+00:31:27.000 --> 00:31:28.000
+now,
+
+1021
+00:31:28.000 --> 00:31:29.000
+now,
+
+1022
+00:31:29.000 --> 00:31:30.000
+now,
+
+1023
+00:31:30.000 --> 00:31:31.000
+now,
+
+1024
+00:31:31.000 --> 00:31:32.000
+now,
+
+1025
+00:31:32.000 --> 00:31:33.000
+now,
+
+1026
+00:31:33.000 --> 00:31:34.000
+now,
+
+1027
+00:31:34.000 --> 00:31:35.000
+now,
+
+1028
+00:31:35.000 --> 00:31:36.000
+now,
+
+1029
+00:31:36.000 --> 00:31:37.000
+now,
+
+1030
+00:31:37.000 --> 00:31:38.000
+now,
+
+1031
+00:31:38.000 --> 00:31:39.000
+now,
+
+1032
+00:31:39.000 --> 00:31:40.000
+now,
+
+1033
+00:31:40.000 --> 00:31:41.000
+now,
+
+1034
+00:31:41.000 --> 00:31:42.000
+now,
+
+1035
+00:31:42.000 --> 00:31:43.000
+now,
+
+1036
+00:31:43.000 --> 00:31:44.000
+now,
+
+1037
+00:31:44.000 --> 00:31:45.000
+now,
+
+1038
+00:31:45.000 --> 00:31:46.000
+now,
+
+1039
+00:31:46.000 --> 00:31:47.000
+now,
+
+1040
+00:31:47.000 --> 00:31:48.000
+now,
+
+1041
+00:31:48.000 --> 00:31:49.000
+now,
+
+1042
+00:31:49.000 --> 00:31:50.000
+now,
+
+1043
+00:31:50.000 --> 00:31:51.000
+now,
+
+1044
+00:31:51.000 --> 00:31:52.000
+now,
+
+1045
+00:31:52.000 --> 00:31:53.000
+now,
+
+1046
+00:31:53.000 --> 00:31:54.000
+now,
+
+1047
+00:31:54.000 --> 00:31:55.000
+now,
+
+1048
+00:31:55.000 --> 00:31:56.000
+now,
+
+1049
+00:31:56.000 --> 00:31:57.000
+now,
+
+1050
+00:31:57.000 --> 00:31:58.000
+now,
+
+1051
+00:31:58.000 --> 00:31:59.000
+now,
+
+1052
+00:31:59.000 --> 00:32:00.000
+now,
+
+1053
+00:32:00.000 --> 00:32:01.000
+now,
+
+1054
+00:32:01.000 --> 00:32:02.000
+now,
+
+1055
+00:32:02.000 --> 00:32:03.000
+now,
+
+1056
+00:32:03.000 --> 00:32:04.000
+now,
+
+1057
+00:32:04.000 --> 00:32:05.000
+now,
+
+1058
+00:32:05.000 --> 00:32:06.000
+now,
+
+1059
+00:32:06.000 --> 00:32:07.000
+now,
+
+1060
+00:32:07.000 --> 00:32:08.000
+now,
+
+1061
+00:32:08.000 --> 00:32:09.000
+now,
+
+1062
+00:32:09.000 --> 00:32:10.000
+now,
+
+1063
+00:32:10.000 --> 00:32:11.000
+now,
+
+1064
+00:32:11.000 --> 00:32:12.000
+now,
+
+1065
+00:32:12.000 --> 00:32:13.000
+now,
+
+1066
+00:32:13.000 --> 00:32:14.000
+now,
+
+1067
+00:32:14.000 --> 00:32:15.000
+now,
+
+1068
+00:32:15.000 --> 00:32:16.000
+now,
+
+1069
+00:32:16.000 --> 00:32:17.000
+now,
+
+1070
+00:32:17.000 --> 00:32:18.000
+now,
+
+1071
+00:32:18.000 --> 00:32:19.000
+now,
+
+1072
+00:32:19.000 --> 00:32:20.000
+now,
+
+1073
+00:32:20.000 --> 00:32:21.000
+now,
+
+1074
+00:32:21.000 --> 00:32:22.000
+now,
+
+1075
+00:32:22.000 --> 00:32:23.000
+now,
+
+1076
+00:32:23.000 --> 00:32:24.000
+now,
+
+1077
+00:32:24.000 --> 00:32:25.000
+now,
+
+1078
+00:32:25.000 --> 00:32:26.000
+now,
+
+1079
+00:32:26.000 --> 00:32:27.000
+now,
+
+1080
+00:32:27.000 --> 00:32:28.000
+now,
+
+1081
+00:32:28.000 --> 00:32:29.000
+now,
+
+1082
+00:32:29.000 --> 00:32:30.000
+now,
+
+1083
+00:32:30.000 --> 00:32:31.000
+now,
+
+1084
+00:32:31.000 --> 00:32:32.000
+now,
+
+1085
+00:32:32.000 --> 00:32:33.000
+now,
+
+1086
+00:32:33.000 --> 00:32:34.000
+now,
+
+1087
+00:32:34.000 --> 00:32:35.000
+now,
+
+1088
+00:32:35.000 --> 00:32:36.000
+now,
+
+1089
+00:32:36.000 --> 00:32:37.000
+now,
+
+1090
+00:32:37.000 --> 00:32:38.000
+now,
+
+1091
+00:32:38.000 --> 00:32:39.000
+now,
+
+1092
+00:32:39.000 --> 00:32:40.000
+now,
+
+1093
+00:32:40.000 --> 00:32:41.000
+now,
+
+1094
+00:32:41.000 --> 00:32:42.000
+now,
+
+1095
+00:32:42.000 --> 00:32:43.000
+now,
+
+1096
+00:32:43.000 --> 00:32:44.000
+now,
+
+1097
+00:32:44.000 --> 00:32:45.000
+now,
+
+1098
+00:32:45.000 --> 00:32:46.000
+now,
+
+1099
+00:32:46.000 --> 00:32:47.000
+now,
+
+1100
+00:32:47.000 --> 00:32:48.000
+now,
+
+1101
+00:32:48.000 --> 00:32:49.000
+now,
+
+1102
+00:32:49.000 --> 00:32:50.000
+now,
+
+1103
+00:32:50.000 --> 00:32:51.000
+now,
+
+1104
+00:32:51.000 --> 00:32:52.000
+now,
+
+1105
+00:32:52.000 --> 00:32:53.000
+now,
+
+1106
+00:32:53.000 --> 00:32:54.000
+now,
+
+1107
+00:32:54.000 --> 00:32:55.000
+now,
+
+1108
+00:32:55.000 --> 00:32:56.000
+now,
+
+1109
+00:32:56.000 --> 00:32:57.000
+now,
+
+1110
+00:32:57.000 --> 00:32:58.000
+now,
+
+1111
+00:32:58.000 --> 00:32:59.000
+now,
+
+1112
+00:32:59.000 --> 00:33:00.000
+now,
+
+1113
+00:33:00.000 --> 00:33:01.000
+now,
+
+1114
+00:33:01.000 --> 00:33:02.000
+now,
+
+1115
+00:33:02.000 --> 00:33:03.000
+now,
+
+1116
+00:33:03.000 --> 00:33:04.000
+now,
+
+1117
+00:33:04.000 --> 00:33:05.000
+now,
+
+1118
+00:33:05.000 --> 00:33:06.000
+now,
+
+1119
+00:33:06.000 --> 00:33:07.000
+now,
+
+1120
+00:33:07.000 --> 00:33:08.000
+now,
+
+1121
+00:33:08.000 --> 00:33:09.000
+now,
+
+1122
+00:33:09.000 --> 00:33:10.000
+now,
+
+1123
+00:33:10.000 --> 00:33:11.000
+now,
+
+1124
+00:33:11.000 --> 00:33:12.000
+now,
+
+1125
+00:33:12.000 --> 00:33:13.000
+now,
+
+1126
+00:33:13.000 --> 00:33:14.000
+now,
+
+1127
+00:33:14.000 --> 00:33:15.000
+now,
+
+1128
+00:33:15.000 --> 00:33:16.000
+now,
+
+1129
+00:33:16.000 --> 00:33:17.000
+now,
+
+1130
+00:33:17.000 --> 00:33:18.000
+now,
+
+1131
+00:33:18.000 --> 00:33:19.000
+now,
+
+1132
+00:33:19.000 --> 00:33:20.000
+now,
+
+1133
+00:33:20.000 --> 00:33:21.000
+now,
+
+1134
+00:33:21.000 --> 00:33:22.000
+now,
+
+1135
+00:33:22.000 --> 00:33:23.000
+now,
+
+1136
+00:33:23.000 --> 00:33:24.000
+now,
+
+1137
+00:33:24.000 --> 00:33:25.000
+now,
+
+1138
+00:33:25.000 --> 00:33:26.000
+now,
+
+1139
+00:33:26.000 --> 00:33:27.000
+now,
+
+1140
+00:33:27.000 --> 00:33:28.000
+now,
+
+1141
+00:33:28.000 --> 00:33:29.000
+now,
+
+1142
+00:33:29.000 --> 00:33:30.000
+now,
+
+1143
+00:33:30.000 --> 00:33:31.000
+now,
+
+1144
+00:33:31.000 --> 00:33:32.000
+now,
+
+1145
+00:33:32.000 --> 00:33:33.000
+now,
+
+1146
+00:33:33.000 --> 00:33:34.000
+now,
+
+1147
+00:33:34.000 --> 00:33:35.000
+now,
+
+1148
+00:33:35.000 --> 00:33:36.000
+now,
+
+1149
+00:33:36.000 --> 00:33:37.000
+now,
+
+1150
+00:33:37.000 --> 00:33:38.000
+now,
+
+1151
+00:33:38.000 --> 00:33:39.000
+now,
+
+1152
+00:33:39.000 --> 00:33:40.000
+now,
+
+1153
+00:33:40.000 --> 00:33:41.000
+now,
+
+1154
+00:33:41.000 --> 00:33:42.000
+now,
+
+1155
+00:33:42.000 --> 00:33:43.000
+now,
+
+1156
+00:33:43.000 --> 00:33:44.000
+now,
+
+1157
+00:33:44.000 --> 00:33:45.000
+now,
+
+1158
+00:33:45.000 --> 00:33:46.000
+now,
+
+1159
+00:33:46.000 --> 00:33:47.000
+now,
+
+1160
+00:33:47.000 --> 00:33:48.000
+now,
+
+1161
+00:33:48.000 --> 00:33:49.000
+now,
+
+1162
+00:33:49.000 --> 00:33:50.000
+now,
+
+1163
+00:33:50.000 --> 00:33:51.000
+now,
+
+1164
+00:33:51.000 --> 00:33:52.000
+now,
+
+1165
+00:33:52.000 --> 00:33:53.000
+now,
+
+1166
+00:33:53.000 --> 00:33:54.000
+now,
+
+1167
+00:33:54.000 --> 00:33:55.000
+now,
+
+1168
+00:33:55.000 --> 00:33:56.000
+now,
+
+1169
+00:33:56.000 --> 00:33:57.000
+now,
+
+1170
+00:33:57.000 --> 00:33:58.000
+now,
+
+1171
+00:33:58.000 --> 00:33:59.000
+now,
+
+1172
+00:33:59.000 --> 00:34:00.000
+now,
+
+1173
+00:34:00.000 --> 00:34:01.000
+now,
+
+1174
+00:34:01.000 --> 00:34:02.000
+now,
+
+1175
+00:34:02.000 --> 00:34:03.000
+now,
+
+1176
+00:34:03.000 --> 00:34:04.000
+now,
+
+1177
+00:34:04.000 --> 00:34:05.000
+now,
+
+1178
+00:34:05.000 --> 00:34:06.000
+now,
+
+1179
+00:34:06.000 --> 00:34:07.000
+now,
+
+1180
+00:34:07.000 --> 00:34:08.000
+now,
+
+1181
+00:34:08.000 --> 00:34:09.000
+now,
+
+1182
+00:34:09.000 --> 00:34:10.000
+now,
+
+1183
+00:34:10.000 --> 00:34:11.000
+now,
+
+1184
+00:34:11.000 --> 00:34:12.000
+now,
+
+1185
+00:34:12.000 --> 00:34:13.000
+now,
+
+1186
+00:34:13.000 --> 00:34:14.000
+now,
+
+1187
+00:34:14.000 --> 00:34:15.000
+now,
+
+1188
+00:34:15.000 --> 00:34:16.000
+now,
+
+1189
+00:34:16.000 --> 00:34:17.000
+now,
+
+1190
+00:34:17.000 --> 00:34:18.000
+now,
+
+1191
+00:34:18.000 --> 00:34:19.000
+now,
+
+1192
+00:34:19.000 --> 00:34:20.000
+now,
+
+1193
+00:34:20.000 --> 00:34:21.000
+now,
+
+1194
+00:34:21.000 --> 00:34:22.000
+now,
+
+1195
+00:34:22.000 --> 00:34:23.000
+now,
+
+1196
+00:34:23.000 --> 00:34:24.000
+now,
+
+1197
+00:34:24.000 --> 00:34:25.000
+now,
+
+1198
+00:34:25.000 --> 00:34:26.000
+now,
+
+1199
+00:34:26.000 --> 00:34:27.000
+now,
+
+1200
+00:34:27.000 --> 00:34:28.000
+now,
+
+1201
+00:34:28.000 --> 00:34:29.000
+now,
+
+1202
+00:34:29.000 --> 00:34:30.000
+now,
+
+1203
+00:34:30.000 --> 00:34:31.000
+now,
+
+1204
+00:34:31.000 --> 00:34:32.000
+now,
+
+1205
+00:34:32.000 --> 00:34:33.000
+now,
+
+1206
+00:34:33.000 --> 00:34:34.000
+now,
+
+1207
+00:34:34.000 --> 00:34:35.000
+now,
+
+1208
+00:34:35.000 --> 00:34:36.000
+now,
+
+1209
+00:34:36.000 --> 00:34:37.000
+now,
+
+1210
+00:34:37.000 --> 00:34:38.000
+now,
+
+1211
+00:34:38.000 --> 00:34:39.000
+now,
+
+1212
+00:34:39.000 --> 00:34:40.000
+now,
+
+1213
+00:34:40.000 --> 00:34:41.000
+now,
+
+1214
+00:34:41.000 --> 00:34:42.000
+now,
+
+1215
+00:34:42.000 --> 00:34:43.000
+now,
+
+1216
+00:34:43.000 --> 00:34:44.000
+now,
+
+1217
+00:34:44.000 --> 00:34:45.000
+now,
+
+1218
+00:34:45.000 --> 00:34:46.000
+now,
+
+1219
+00:34:46.000 --> 00:34:47.000
+now,
+
+1220
+00:34:47.000 --> 00:34:48.000
+now,
+
+1221
+00:34:48.000 --> 00:34:49.000
+now,
+
+1222
+00:34:49.000 --> 00:34:50.000
+now,
+
+1223
+00:34:50.000 --> 00:34:51.000
+now,
+
+1224
+00:34:51.000 --> 00:34:52.000
+now,
+
+1225
+00:34:52.000 --> 00:34:53.000
+now,
+
+1226
+00:34:53.000 --> 00:34:54.000
+now,
+
+1227
+00:34:54.000 --> 00:34:55.000
+now,
+
+1228
+00:34:55.000 --> 00:34:56.000
+now,
+
+1229
+00:34:56.000 --> 00:34:57.000
+now,
+
+1230
+00:34:57.000 --> 00:34:58.000
+now,
+
+1231
+00:34:58.000 --> 00:34:59.000
+now,
+
+1232
+00:34:59.000 --> 00:35:00.000
+now,
+
+1233
+00:35:00.000 --> 00:35:01.000
+now,
+
+1234
+00:35:01.000 --> 00:35:02.000
+now,
+
+1235
+00:35:02.000 --> 00:35:03.000
+now,
+
+1236
+00:35:03.000 --> 00:35:04.000
+now,
+
+1237
+00:35:04.000 --> 00:35:05.000
+now,
+
+1238
+00:35:05.000 --> 00:35:06.000
+now,
+
+1239
+00:35:06.000 --> 00:35:07.000
+now,
+
+1240
+00:35:07.000 --> 00:35:08.000
+now,
+
+1241
+00:35:08.000 --> 00:35:09.000
+now,
+
+1242
+00:35:09.000 --> 00:35:10.000
+now,
+
+1243
+00:35:10.000 --> 00:35:11.000
+now,
+
+1244
+00:35:11.000 --> 00:35:12.000
+now,
+
+1245
+00:35:12.000 --> 00:35:13.000
+now,
+
+1246
+00:35:13.000 --> 00:35:14.000
+now,
+
+1247
+00:35:14.000 --> 00:35:15.000
+now,
+
+1248
+00:35:15.000 --> 00:35:16.000
+now,
+
+1249
+00:35:16.000 --> 00:35:17.000
+now,
+
+1250
+00:35:17.000 --> 00:35:18.000
+now,
+
+1251
+00:35:18.000 --> 00:35:19.000
+now,
+
+1252
+00:35:19.000 --> 00:35:20.000
+now,
+
+1253
+00:35:20.000 --> 00:35:21.000
+now,
+
+1254
+00:35:21.000 --> 00:35:22.000
+now,
+
+1255
+00:35:22.000 --> 00:35:23.000
+now,
+
+1256
+00:35:23.000 --> 00:35:24.000
+now,
+
+1257
+00:35:24.000 --> 00:35:25.000
+now,
+
+1258
+00:35:25.000 --> 00:35:26.000
+now,
+
+1259
+00:35:26.000 --> 00:35:27.000
+now,
+
+1260
+00:35:27.000 --> 00:35:28.000
+now,
+
+1261
+00:35:28.000 --> 00:35:29.000
+now,
+
+1262
+00:35:29.000 --> 00:35:30.000
+now,
+
+1263
+00:35:30.000 --> 00:35:31.000
+now,
+
+1264
+00:35:31.000 --> 00:35:32.000
+now,
+
+1265
+00:35:32.000 --> 00:35:33.000
+now,
+
+1266
+00:35:33.000 --> 00:35:34.000
+now,
+
+1267
+00:35:34.000 --> 00:35:35.000
+now,
+
+1268
+00:35:35.000 --> 00:35:36.000
+now,
+
+1269
+00:35:36.000 --> 00:35:37.000
+now,
+
+1270
+00:35:37.000 --> 00:35:38.000
+now,
+
+1271
+00:35:38.000 --> 00:35:39.000
+now,
+
+1272
+00:35:39.000 --> 00:35:40.000
+now,
+
+1273
+00:35:40.000 --> 00:35:41.000
+now,
+
+1274
+00:35:41.000 --> 00:35:42.000
+now,
+
+1275
+00:35:42.000 --> 00:35:43.000
+now,
+
+1276
+00:35:43.000 --> 00:35:44.000
+now,
+
+1277
+00:35:44.000 --> 00:35:45.000
+now,
+
+1278
+00:35:45.000 --> 00:35:46.000
+now,
+
+1279
+00:35:46.000 --> 00:35:47.000
+now,
+
+1280
+00:35:47.000 --> 00:35:48.000
+now,
+
+1281
+00:35:48.000 --> 00:35:49.000
+now,
+
+1282
+00:35:49.000 --> 00:35:50.000
+now,
+
+1283
+00:35:50.000 --> 00:35:51.000
+now,
+
+1284
+00:35:51.000 --> 00:35:52.000
+now,
+
+1285
+00:35:52.000 --> 00:35:53.000
+now,
+
+1286
+00:35:53.000 --> 00:35:54.000
+now,
+
+1287
+00:35:54.000 --> 00:35:55.000
+now,
+
+1288
+00:35:55.000 --> 00:35:56.000
+now,
+
+1289
+00:35:56.000 --> 00:35:57.000
+now,
+
+1290
+00:35:57.000 --> 00:35:58.000
+now,
+
+1291
+00:35:58.000 --> 00:35:59.000
+now,
+
+1292
+00:35:59.000 --> 00:36:00.000
+now,
+
+1293
+00:36:00.000 --> 00:36:01.000
+now,
+
+1294
+00:36:01.000 --> 00:36:02.000
+now,
+
+1295
+00:36:02.000 --> 00:36:03.000
+now,
+
+1296
+00:36:03.000 --> 00:36:04.000
+now,
+
+1297
+00:36:04.000 --> 00:36:05.000
+now,
+
+1298
+00:36:05.000 --> 00:36:06.000
+now,
+
+1299
+00:36:06.000 --> 00:36:07.000
+now,
+
+1300
+00:36:07.000 --> 00:36:08.000
+now,
+
+1301
+00:36:08.000 --> 00:36:09.000
+now,
+
+1302
+00:36:09.000 --> 00:36:10.000
+now,
+
+1303
+00:36:10.000 --> 00:36:11.000
+now,
+
+1304
+00:36:11.000 --> 00:36:12.000
+now,
+
+1305
+00:36:12.000 --> 00:36:13.000
+now,
+
+1306
+00:36:13.000 --> 00:36:14.000
+now,
+
+1307
+00:36:14.000 --> 00:36:15.000
+now,
+
+1308
+00:36:15.000 --> 00:36:16.000
+now,
+
+1309
+00:36:16.000 --> 00:36:17.000
+now,
+
+1310
+00:36:17.000 --> 00:36:18.000
+now,
+
+1311
+00:36:18.000 --> 00:36:19.000
+now,
+
+1312
+00:36:19.000 --> 00:36:20.000
+now,
+
+1313
+00:36:20.000 --> 00:36:21.000
+now,
+
+1314
+00:36:21.000 --> 00:36:22.000
+now,
+
+1315
+00:36:22.000 --> 00:36:23.000
+now,
+
+1316
+00:36:23.000 --> 00:36:24.000
+now,
+
+1317
+00:36:24.000 --> 00:36:25.000
+now,
+
+1318
+00:36:25.000 --> 00:36:26.000
+now,
+
+1319
+00:36:26.000 --> 00:36:27.000
+now,
+
+1320
+00:36:27.000 --> 00:36:28.000
+now,
+
+1321
+00:36:28.000 --> 00:36:29.000
+now,
+
+1322
+00:36:29.000 --> 00:36:30.000
+now,
+
+1323
+00:36:30.000 --> 00:36:31.000
+now,
+
+1324
+00:36:31.000 --> 00:36:32.000
+now,
+
+1325
+00:36:32.000 --> 00:36:33.000
+now,
+
+1326
+00:36:33.000 --> 00:36:34.000
+now,
+
+1327
+00:36:34.000 --> 00:36:35.000
+now,
+
+1328
+00:36:35.000 --> 00:36:36.000
+now,
+
+1329
+00:36:36.000 --> 00:36:37.000
+now,
+
+1330
+00:36:37.000 --> 00:36:38.000
+now,
+
+1331
+00:36:38.000 --> 00:36:39.000
+now,
+
+1332
+00:36:39.000 --> 00:36:40.000
+now,
+
+1333
+00:36:40.000 --> 00:36:41.000
+now,
+
+1334
+00:36:41.000 --> 00:36:42.000
+now,
+
+1335
+00:36:42.000 --> 00:36:43.000
+now,
+
+1336
+00:36:43.000 --> 00:36:44.000
+now,
+
+1337
+00:36:44.000 --> 00:36:45.000
+now,
+
+1338
+00:36:45.000 --> 00:36:46.000
+now,
+
+1339
+00:36:46.000 --> 00:36:47.000
+now,
+
+1340
+00:36:47.000 --> 00:36:48.000
+now,
+
+1341
+00:36:48.000 --> 00:36:49.000
+now,
+
+1342
+00:36:49.000 --> 00:36:50.000
+now,
+
+1343
+00:36:50.000 --> 00:36:51.000
+now,
+
+1344
+00:36:51.000 --> 00:36:52.000
+now,
+
+1345
+00:36:52.000 --> 00:36:53.000
+now,
+
+1346
+00:36:53.000 --> 00:36:54.000
+now,
+
+1347
+00:36:54.000 --> 00:36:55.000
+now,
+
+1348
+00:36:55.000 --> 00:36:56.000
+now,
+
+1349
+00:36:56.000 --> 00:36:57.000
+now,
+
+1350
+00:36:57.000 --> 00:36:58.000
+now,
+
+1351
+00:36:58.000 --> 00:36:59.000
+now,
+
+1352
+00:36:59.000 --> 00:37:00.000
+now,
+
+1353
+00:37:00.000 --> 00:37:01.000
+now,
+
+1354
+00:37:01.000 --> 00:37:02.000
+now,
+
+1355
+00:37:02.000 --> 00:37:03.000
+now,
+
+1356
+00:37:03.000 --> 00:37:04.000
+now,
+
+1357
+00:37:04.000 --> 00:37:05.000
+now,
+
+1358
+00:37:05.000 --> 00:37:06.000
+now,
+
+1359
+00:37:06.000 --> 00:37:07.000
+now,
+
+1360
+00:37:07.000 --> 00:37:08.000
+now,
+
+1361
+00:37:08.000 --> 00:37:09.000
+now,
+
+1362
+00:37:09.000 --> 00:37:10.000
+now,
+
+1363
+00:37:10.000 --> 00:37:11.000
+now,
+
+1364
+00:37:11.000 --> 00:37:12.000
+now,
+
+1365
+00:37:12.000 --> 00:37:13.000
+now,
+
+1366
+00:37:13.000 --> 00:37:14.000
+now,
+
+1367
+00:37:14.000 --> 00:37:15.000
+now,
+
+1368
+00:37:15.000 --> 00:37:16.000
+now,
+
+1369
+00:37:16.000 --> 00:37:17.000
+now,
+
+1370
+00:37:17.000 --> 00:37:18.000
+now,
+
+1371
+00:37:18.000 --> 00:37:19.000
+now,
+
+1372
+00:37:19.000 --> 00:37:20.000
+now,
+
+1373
+00:37:20.000 --> 00:37:21.000
+now,
+
+1374
+00:37:21.000 --> 00:37:22.000
+now,
+
+1375
+00:37:22.000 --> 00:37:23.000
+now,
+
+1376
+00:37:23.000 --> 00:37:24.000
+now,
+
+1377
+00:37:24.000 --> 00:37:25.000
+now,
+
+1378
+00:37:25.000 --> 00:37:26.000
+now,
+
+1379
+00:37:26.000 --> 00:37:27.000
+now,
+
+1380
+00:37:27.000 --> 00:37:28.000
+now,
+
+1381
+00:37:28.000 --> 00:37:29.000
+now,
+
+1382
+00:37:29.000 --> 00:37:30.000
+now,
+
+1383
+00:37:30.000 --> 00:37:31.000
+now,
+
+1384
+00:37:31.000 --> 00:37:32.000
+now,
+
+1385
+00:37:32.000 --> 00:37:33.000
+now,
+
+1386
+00:37:33.000 --> 00:37:34.000
+now,
+
+1387
+00:37:34.000 --> 00:37:35.000
+now,
+
+1388
+00:37:35.000 --> 00:37:36.000
+now,
+
+1389
+00:37:36.000 --> 00:37:37.000
+now,
+
+1390
+00:37:37.000 --> 00:37:38.000
+now,
+
+1391
+00:37:38.000 --> 00:37:39.000
+now,
+
+1392
+00:37:39.000 --> 00:37:40.000
+now,
+
+1393
+00:37:40.000 --> 00:37:41.000
+now,
+
+1394
+00:37:41.000 --> 00:37:42.000
+now,
+
+1395
+00:37:42.000 --> 00:37:43.000
+now,
+
+1396
+00:37:43.000 --> 00:37:44.000
+now,
+
+1397
+00:37:44.000 --> 00:37:45.000
+now,
+
+1398
+00:37:45.000 --> 00:37:46.000
+now,
+
+1399
+00:37:46.000 --> 00:37:47.000
+now,
+
+1400
+00:37:47.000 --> 00:37:48.000
+now,
+
+1401
+00:37:48.000 --> 00:37:49.000
+now,
+
+1402
+00:37:49.000 --> 00:37:50.000
+now,
+
+1403
+00:37:50.000 --> 00:37:51.000
+now,
+
+1404
+00:37:51.000 --> 00:37:52.000
+now,
+
+1405
+00:37:52.000 --> 00:37:53.000
+now,
+
+1406
+00:37:53.000 --> 00:37:54.000
+now,
+
+1407
+00:37:54.000 --> 00:37:55.000
+now,
+
+1408
+00:37:55.000 --> 00:37:56.000
+now,
+
+1409
+00:37:56.000 --> 00:37:57.000
+now,
+
+1410
+00:37:57.000 --> 00:37:58.000
+now,
+
+1411
+00:37:58.000 --> 00:37:59.000
+now,
+
+1412
+00:37:59.000 --> 00:38:00.000
+now,
+
+1413
+00:38:00.000 --> 00:38:01.000
+now,
+
+1414
+00:38:01.000 --> 00:38:02.000
+now,
+
+1415
+00:38:02.000 --> 00:38:03.000
+now,
+
+1416
+00:38:03.000 --> 00:38:04.000
+now,
+
+1417
+00:38:04.000 --> 00:38:05.000
+now,
+
+1418
+00:38:05.000 --> 00:38:06.000
+now,
+
+1419
+00:38:06.000 --> 00:38:07.000
+now,
+
+1420
+00:38:07.000 --> 00:38:08.000
+now,
+
+1421
+00:38:08.000 --> 00:38:09.000
+now,
+
+1422
+00:38:09.000 --> 00:38:10.000
+now,
+
+1423
+00:38:10.000 --> 00:38:11.000
+now,
+
+1424
+00:38:11.000 --> 00:38:12.000
+now,
+
+1425
+00:38:12.000 --> 00:38:13.000
+now,
+
+1426
+00:38:13.000 --> 00:38:14.000
+now,
+
+1427
+00:38:14.000 --> 00:38:15.000
+now,
+
+1428
+00:38:15.000 --> 00:38:16.000
+now,
+
+1429
+00:38:16.000 --> 00:38:17.000
+now,
+
+1430
+00:38:17.000 --> 00:38:18.000
+now,
+
+1431
+00:38:18.000 --> 00:38:19.000
+now,
+
+1432
+00:38:19.000 --> 00:38:20.000
+now,
+
+1433
+00:38:20.000 --> 00:38:21.000
+now,
+
+1434
+00:38:21.000 --> 00:38:22.000
+now,
+
+1435
+00:38:22.000 --> 00:38:23.000
+now,
+
+1436
+00:38:23.000 --> 00:38:24.000
+now,
+
+1437
+00:38:24.000 --> 00:38:25.000
+now,
+
+1438
+00:38:25.000 --> 00:38:26.000
+now,
+
+1439
+00:38:26.000 --> 00:38:27.000
+now,
+
+1440
+00:38:27.000 --> 00:38:28.000
+now,
+
+1441
+00:38:28.000 --> 00:38:29.000
+now,
+
+1442
+00:38:29.000 --> 00:38:30.000
+now,
+
+1443
+00:38:30.000 --> 00:38:31.000
+now,
+
+1444
+00:38:31.000 --> 00:38:32.000
+now,
+
+1445
+00:38:32.000 --> 00:38:33.000
+now,
+
+1446
+00:38:33.000 --> 00:38:34.000
+now,
+
+1447
+00:38:34.000 --> 00:38:35.000
+now,
+
+1448
+00:38:35.000 --> 00:38:36.000
+now,
+
+1449
+00:38:36.000 --> 00:38:37.000
+now,
+
+1450
+00:38:37.000 --> 00:38:38.000
+now,
+
+1451
+00:38:38.000 --> 00:38:39.000
+now,
+
+1452
+00:38:39.000 --> 00:38:40.000
+now,
+
+1453
+00:38:40.000 --> 00:38:41.000
+now,
+
+1454
+00:38:41.000 --> 00:38:42.000
+now,
+
+1455
+00:38:42.000 --> 00:38:43.000
+now,
+
+1456
+00:38:43.000 --> 00:38:44.000
+now,
+
+1457
+00:38:44.000 --> 00:38:45.000
+now,
+
+1458
+00:38:45.000 --> 00:38:46.000
+now,
+
+1459
+00:38:46.000 --> 00:38:47.000
+now,
+
+1460
+00:38:47.000 --> 00:38:48.000
+now,
+
+1461
+00:38:48.000 --> 00:38:49.000
+now,
+
+1462
+00:38:49.000 --> 00:38:50.000
+now,
+
+1463
+00:38:50.000 --> 00:38:51.000
+now,
+
+1464
+00:38:51.000 --> 00:38:52.000
+now,
+
+1465
+00:38:52.000 --> 00:38:53.000
+now,
+
+1466
+00:38:53.000 --> 00:38:54.000
+now,
+
+1467
+00:38:54.000 --> 00:38:55.000
+now,
+
+1468
+00:38:55.000 --> 00:38:56.000
+now,
+
+1469
+00:38:56.000 --> 00:38:57.000
+now,
+
+1470
+00:38:57.000 --> 00:38:58.000
+now,
+
+1471
+00:38:58.000 --> 00:38:59.000
+now,
+
+1472
+00:38:59.000 --> 00:39:00.000
+now,
+
+1473
+00:39:00.000 --> 00:39:01.000
+now,
+
+1474
+00:39:01.000 --> 00:39:02.000
+now,
+
+1475
+00:39:02.000 --> 00:39:03.000
+now,
+
+1476
+00:39:03.000 --> 00:39:04.000
+now,
+
+1477
+00:39:04.000 --> 00:39:05.000
+now,
+
+1478
+00:39:05.000 --> 00:39:06.000
+now,
+
+1479
+00:39:06.000 --> 00:39:07.000
+now,
+
+1480
+00:39:07.000 --> 00:39:08.000
+now,
+
+1481
+00:39:08.000 --> 00:39:09.000
+now,
+
+1482
+00:39:09.000 --> 00:39:10.000
+now,
+
+1483
+00:39:10.000 --> 00:39:11.000
+now,
+
+1484
+00:39:11.000 --> 00:39:12.000
+now,
+
+1485
+00:39:12.000 --> 00:39:13.000
+now,
+
+1486
+00:39:13.000 --> 00:39:14.000
+now,
+
+1487
+00:39:14.000 --> 00:39:15.000
+now,
+
+1488
+00:39:15.000 --> 00:39:16.000
+now,
+
+1489
+00:39:16.000 --> 00:39:17.000
+now,
+
+1490
+00:39:17.000 --> 00:39:18.000
+now,
+
+1491
+00:39:18.000 --> 00:39:19.000
+now,
+
+1492
+00:39:19.000 --> 00:39:20.000
+now,
+
+1493
+00:39:20.000 --> 00:39:21.000
+now,
+
+1494
+00:39:21.000 --> 00:39:22.000
+now,
+
+1495
+00:39:22.000 --> 00:39:23.000
+now,
+
+1496
+00:39:23.000 --> 00:39:24.000
+now,
+
+1497
+00:39:24.000 --> 00:39:25.000
+now,
+
+1498
+00:39:25.000 --> 00:39:26.000
+now,
+
+1499
+00:39:26.000 --> 00:39:27.000
+now,
+
+1500
+00:39:27.000 --> 00:39:28.000
+now,
+
+1501
+00:39:28.000 --> 00:39:29.000
+now,
+
+1502
+00:39:29.000 --> 00:39:30.000
+now,
+
+1503
+00:39:30.000 --> 00:39:31.000
+now,
+
+1504
+00:39:31.000 --> 00:39:32.000
+now,
+
+1505
+00:39:32.000 --> 00:39:33.000
+now,
+
+1506
+00:39:33.000 --> 00:39:34.000
+now,
+
+1507
+00:39:34.000 --> 00:39:35.000
+now,
+
+1508
+00:39:35.000 --> 00:39:36.000
+now,
+
+1509
+00:39:36.000 --> 00:39:37.000
+now,
+
+1510
+00:39:37.000 --> 00:39:38.000
+now,
+
+1511
+00:39:38.000 --> 00:39:39.000
+now,
+
+1512
+00:39:39.000 --> 00:39:40.000
+now,
+
+1513
+00:39:40.000 --> 00:39:41.000
+now,
+
+1514
+00:39:41.000 --> 00:39:42.000
+now,
+
+1515
+00:39:42.000 --> 00:39:43.000
+now,
+
+1516
+00:39:43.000 --> 00:39:44.000
+now,
+
+1517
+00:39:44.000 --> 00:39:45.000
+now,
+
+1518
+00:39:45.000 --> 00:39:46.000
+now,
+
+1519
+00:39:46.000 --> 00:39:47.000
+now,
+
+1520
+00:39:47.000 --> 00:39:48.000
+now,
+
+1521
+00:39:48.000 --> 00:39:49.000
+now,
+
+1522
+00:39:49.000 --> 00:39:50.000
+now,
+
+1523
+00:39:50.000 --> 00:39:51.000
+now,
+
+1524
+00:39:51.000 --> 00:39:52.000
+now,
+
+1525
+00:39:52.000 --> 00:39:53.000
+now,
+
+1526
+00:39:53.000 --> 00:39:54.000
+now,
+
+1527
+00:39:54.000 --> 00:39:55.000
+now,
+
+1528
+00:39:55.000 --> 00:39:56.000
+now,
+
+1529
+00:39:56.000 --> 00:39:57.000
+now,
+
+1530
+00:39:57.000 --> 00:39:58.000
+now,
+
+1531
+00:39:58.000 --> 00:39:59.000
+now,
+
+1532
+00:39:59.000 --> 00:40:00.000
+now,
+
+1533
+00:40:00.000 --> 00:40:01.000
+now,
+
+1534
+00:40:01.000 --> 00:40:02.000
+now,
+
+1535
+00:40:02.000 --> 00:40:03.000
+now,
+
+1536
+00:40:03.000 --> 00:40:04.000
+now,
+
+1537
+00:40:04.000 --> 00:40:05.000
+now,
+
+1538
+00:40:05.000 --> 00:40:06.000
+now,
+
+1539
+00:40:06.000 --> 00:40:07.000
+now,
+
+1540
+00:40:07.000 --> 00:40:08.000
+now,
+
+1541
+00:40:08.000 --> 00:40:09.000
+now,
+
+1542
+00:40:09.000 --> 00:40:10.000
+now,
+
+1543
+00:40:10.000 --> 00:40:11.000
+now,
+
+1544
+00:40:11.000 --> 00:40:12.000
+now,
+
+1545
+00:40:12.000 --> 00:40:13.000
+now,
+
+1546
+00:40:13.000 --> 00:40:14.000
+now,
+
+1547
+00:40:14.000 --> 00:40:15.000
+now,
+
+1548
+00:40:15.000 --> 00:40:16.000
+now,
+
+1549
+00:40:16.000 --> 00:40:17.000
+now,
+
+1550
+00:40:17.000 --> 00:40:18.000
+now,
+
+1551
+00:40:18.000 --> 00:40:19.000
+now,
+
+1552
+00:40:19.000 --> 00:40:20.000
+now,
+
+1553
+00:40:20.000 --> 00:40:21.000
+now,
+
+1554
+00:40:21.000 --> 00:40:22.000
+now,
+
+1555
+00:40:22.000 --> 00:40:23.000
+now,
+
+1556
+00:40:23.000 --> 00:40:24.000
+now,
+
+1557
+00:40:24.000 --> 00:40:25.000
+now,
+
+1558
+00:40:25.000 --> 00:40:26.000
+now,
+
+1559
+00:40:26.000 --> 00:40:27.000
+now,
+
+1560
+00:40:27.000 --> 00:40:28.000
+now,
+
+1561
+00:40:28.000 --> 00:40:29.000
+now,
+
+1562
+00:40:29.000 --> 00:40:30.000
+now,
+
+1563
+00:40:30.000 --> 00:40:31.000
+now,
+
+1564
+00:40:31.000 --> 00:40:32.000
+now,
+
+1565
+00:40:32.000 --> 00:40:33.000
+now,
+
+1566
+00:40:33.000 --> 00:40:34.000
+now,
+
+1567
+00:40:34.000 --> 00:40:35.000
+now,
+
+1568
+00:40:35.000 --> 00:40:36.000
+now,
+
+1569
+00:40:36.000 --> 00:40:37.000
+now,
+
+1570
+00:40:37.000 --> 00:40:38.000
+now,
+
+1571
+00:40:38.000 --> 00:40:39.000
+now,
+
+1572
+00:40:39.000 --> 00:40:40.000
+now,
+
+1573
+00:40:40.000 --> 00:40:41.000
+now,
+
+1574
+00:40:41.000 --> 00:40:42.000
+now,
+
+1575
+00:40:42.000 --> 00:40:43.000
+now,
+
+1576
+00:40:43.000 --> 00:40:44.000
+now,
+
+1577
+00:40:44.000 --> 00:40:45.000
+now,
+
+1578
+00:40:45.000 --> 00:40:46.000
+now,
+
+1579
+00:40:46.000 --> 00:40:47.000
+now,
+
+1580
+00:40:47.000 --> 00:40:48.000
+now,
+
+1581
+00:40:48.000 --> 00:40:49.000
+now,
+
+1582
+00:40:49.000 --> 00:40:50.000
+now,
+
+1583
+00:40:50.000 --> 00:40:51.000
+now,
+
+1584
+00:40:51.000 --> 00:40:52.000
+now,
+
+1585
+00:40:52.000 --> 00:40:53.000
+now,
+
+1586
+00:40:53.000 --> 00:40:54.000
+now,
+

@@ -1,0 +1,762 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:02.740
+Pessoal, a gente está agora indo mais para a esquerda aqui.
+
+2
+00:00:02.900 --> 00:00:07.840
+Então a gente terminou de configurar o nosso Kafka, ou melhor, já terminamos de configurar o nosso banco MySQL,
+
+3
+00:00:08.440 --> 00:00:13.140
+terminamos de configurar o nosso Kafka e o nosso Kafka Connect com o Debezio.
+
+4
+00:00:13.140 --> 00:00:17.640
+E agora vamos começar a configurar o nosso banco de dados, o Elasticsearch,
+
+5
+00:00:18.180 --> 00:00:25.400
+e junto com ele o Connector, ou o conector que vai buscar os dados e informações do nosso tópico do Kafka
+
+6
+00:00:25.400 --> 00:00:30.720
+e trazê-las para o nosso banco do Elasticsearch através do SYNC Elasticsearch.
+
+7
+00:00:31.100 --> 00:00:31.460
+Tranquilo?
+
+8
+00:00:31.800 --> 00:00:33.720
+Então agora a gente está entrando no módulo 3.
+
+9
+00:00:34.000 --> 00:00:36.200
+Isso significa que se você for no nosso repositório,
+
+10
+00:00:36.780 --> 00:00:38.020
+deixa eu pegar ele aqui mais uma vez,
+
+11
+00:00:38.700 --> 00:00:41.560
+eu vou sempre ficar fazendo referência para vocês não esquecerem que a gente tem,
+
+12
+00:00:45.660 --> 00:00:45.980
+você pode vir aqui no nosso repositório, você pode selecionar a branch 3, ok?
+
+13
+00:00:48.100 --> 00:00:48.400
+Você pode vir aqui, você pode olhar os commits,
+
+14
+00:00:50.380 --> 00:00:50.620
+você pode vir aqui em tags, por exemplo,
+
+15
+00:00:52.120 --> 00:00:52.980
+deixa eu voltar para o código principal,
+
+16
+00:00:56.080 --> 00:00:56.460
+tags, você vê que tem a tag para cada um desses módulos,
+
+17
+00:00:57.180 --> 00:00:58.480
+bastante tag, né?
+
+18
+00:00:59.580 --> 00:01:00.200
+Eita, já tem a tag, vamos lá.
+
+19
+00:01:02.540 --> 00:01:06.860
+3, 3.1, 3.2, 3.3. Então, caso você, poxa, me perdi, meu código não está funcionando direito,
+
+20
+00:01:07.440 --> 00:01:11.780
+teoricamente é para você estar no estado 2.3, que foi o último módulo,
+
+21
+00:01:11.880 --> 00:01:15.960
+foi a última aula do módulo 2, ou a própria tag M2.
+
+22
+00:01:16.320 --> 00:01:21.480
+Sempre essa tag sem o ponto depois, ela está identificando o final de um certo módulo.
+
+23
+00:01:21.840 --> 00:01:25.780
+Então você tem que estar no estado M2 para garantir que a gente está aí junto.
+
+24
+00:01:26.280 --> 00:01:28.100
+E o que isso significa? Significa que você tem que ter
+
+25
+00:01:28.100 --> 00:01:29.860
+coisas como aqui, o seu
+
+26
+00:01:29.860 --> 00:01:32.220
+K fica rodando, o seu MySQL
+
+27
+00:01:32.220 --> 00:01:34.440
+rodando e funcionando, o Connect funcionando
+
+28
+00:01:34.440 --> 00:01:36.020
+e nesses volumes aqui
+
+29
+00:01:36.020 --> 00:01:37.680
+e você tem que ter também
+
+30
+00:01:37.680 --> 00:01:39.920
+o seu Mi Make List
+
+31
+00:01:39.920 --> 00:01:41.040
+Connectors
+
+32
+00:01:41.040 --> 00:01:43.880
+listando o seu conector de Beasle
+
+33
+00:01:43.880 --> 00:01:46.100
+então o ideal é que aquele desafio lá
+
+34
+00:01:46.100 --> 00:01:47.860
+tenha sido feito também.
+
+35
+00:01:48.400 --> 00:01:50.360
+Então, com isso, estamos juntos, né?
+
+36
+00:01:50.420 --> 00:01:52.040
+Agora, no mesmo estado aqui
+
+37
+00:01:52.040 --> 00:01:54.680
+e podemos dar seguimento à nossa aula.
+
+38
+00:01:55.700 --> 00:01:56.840
+E é sempre importante
+
+39
+00:01:56.840 --> 00:01:58.420
+lembrar que não é um
+
+40
+00:01:58.420 --> 00:02:00.180
+opa, não é um curso
+
+41
+00:02:00.180 --> 00:02:02.480
+sobre Elasticsearch, tá bom? A gente vai
+
+42
+00:02:02.480 --> 00:02:04.500
+utilizar Elasticsearch, a gente vai entender
+
+43
+00:02:04.500 --> 00:02:05.480
+um pouquinho sobre como
+
+44
+00:02:05.480 --> 00:02:07.840
+indexar os documentos ali, sobre como
+
+45
+00:02:07.840 --> 00:02:09.180
+fazer um código Python que
+
+46
+00:02:09.180 --> 00:02:11.700
+faz uma busca no Elasticsearch,
+
+47
+00:02:12.100 --> 00:02:14.200
+mas a gente está com uma, digamos assim,
+
+48
+00:02:14.500 --> 00:02:15.860
+uma visão de ferramenta, tá bom?
+
+49
+00:02:15.860 --> 00:02:18.040
+Não de teoria, não de entender performance,
+
+50
+00:02:18.140 --> 00:02:19.720
+otimização e tudo mais,
+
+51
+00:02:20.000 --> 00:02:25.620
+porque senão deixaria de ser um projeto prático de Python, sobre como utilizar o Python para isso, e viraria um curso só de Elasticsearch.
+
+52
+00:02:26.020 --> 00:02:30.700
+Então, deixando mais uma vez claro, eu vou deixar os links nas nossas anotações para você,
+
+53
+00:02:30.840 --> 00:02:34.060
+se quiser se aprofundar, se quiser entender um pouco, testar diferentes configurações,
+
+54
+00:02:34.540 --> 00:02:36.880
+fique à vontade, inclusive é bom que você faça isso.
+
+55
+00:02:37.500 --> 00:02:41.060
+Mas aqui a gente está focado na parte mais prática das coisas.
+
+56
+00:02:46.840 --> 00:02:46.980
+Então, a primeira coisa que a gente vai fazer é criar o nosso Elasticsearch, certo?
+
+57
+00:02:51.720 --> 00:02:52.240
+Então, para isso, adivinha o que a gente vai fazer? Vai utilizar o Docker Compose mais uma vez.
+
+58
+00:02:57.520 --> 00:03:02.640
+Então, eu vou criar um novo serviço aqui no meu Docker Compose, chamado Elasticsearch, com o container name Elasticsearch, hostname Elasticsearch, e eu estou utilizando essa imagem aqui, tá bom?
+
+59
+00:03:06.840 --> 00:03:07.200
+Que é a imagem oficial do próprio ElasticIK Search. Deixa eu até mostrar para vocês de onde eu estou buscando isso.
+
+60
+00:03:07.640 --> 00:03:07.900
+Está aqui, ó.
+
+61
+00:03:08.100 --> 00:03:08.380
+Tá bom?
+
+62
+00:03:10.380 --> 00:03:10.880
+Hubdocker.com, underline LASIK Search.
+
+63
+00:03:14.120 --> 00:03:14.540
+O link também está nas notas do módulo 3 das nossas aulas.
+
+64
+00:03:14.900 --> 00:03:15.400
+Tranquilo?
+
+65
+00:03:16.540 --> 00:03:16.660
+Então, eu estou utilizando ela aqui.
+
+66
+00:03:17.480 --> 00:03:17.600
+Mais uma vez, aqui.
+
+67
+00:03:25.620 --> 00:03:26.100
+Em algum lugar você consegue ir como utilizar essa imagem, com detalhes e tudo mais.
+
+68
+00:03:29.600 --> 00:03:30.160
+E eu estou utilizando a versão 8.13.4, ok?
+
+69
+00:03:31.140 --> 00:03:31.960
+Na porta 9200.
+
+70
+00:03:34.780 --> 00:03:34.900
+E aqui estamos só colocando duas variáveis de ambiente muito simples,
+
+71
+00:03:38.000 --> 00:03:38.080
+que é dizendo que eu estou utilizando o modo de single node,
+
+72
+00:03:39.940 --> 00:03:40.400
+o Elasticsearch, mais uma vez o modo mais simples,
+
+73
+00:03:42.340 --> 00:03:45.460
+e que eu não estou utilizando questões de segurança. Então, SSL, HTTPS, que seja nada disso.
+
+74
+00:03:45.600 --> 00:03:49.180
+Então, a gente está, mais uma vez, não é algo que a gente utilizaria em produção em si.
+
+75
+00:03:49.540 --> 00:03:51.460
+A gente está aqui com a simplicidade, tá bom?
+
+76
+00:03:51.480 --> 00:03:53.700
+Para entender mais a parte didática aqui desse projeto.
+
+77
+00:03:54.580 --> 00:03:57.640
+E, por fim, temos um health check, mais uma vez, muito simples.
+
+78
+00:03:57.760 --> 00:04:00.720
+Ele vai fazer um curl aqui em localhost 9200.
+
+79
+00:04:01.420 --> 00:04:01.700
+Só isso.
+
+80
+00:04:06.500 --> 00:04:06.880
+Então, mais um half check. E eu defino aqui um volume, o ElasticsearchData,
+
+81
+00:04:07.740 --> 00:04:09.940
+sendo mapeado para esse caminho, na imagem
+
+82
+00:04:09.940 --> 00:04:11.240
+do nosso Elasticsearch.
+
+83
+00:04:11.660 --> 00:04:13.300
+E é claro que eu também tenho que colocar aqui embaixo
+
+84
+00:04:13.300 --> 00:04:15.820
+o meu ElasticsearchData declarado como
+
+85
+00:04:15.820 --> 00:04:17.300
+um volume do Docker.
+
+86
+00:04:18.000 --> 00:04:20.100
+Perfeito? Então, com isso, a gente consegue
+
+87
+00:04:20.100 --> 00:04:21.640
+agora rodar o nosso
+
+88
+00:04:21.640 --> 00:04:26.300
+Elasticsearch, Docker Compose nosso Elasticsearch docker-compose-up-elasticsearch, que é o nome do
+
+89
+00:04:26.300 --> 00:04:30.680
+serviço que eu declarei lá. E aí vai depender se você já tem mais de baixado ou não, quanto tempo,
+
+90
+00:04:30.680 --> 00:04:37.040
+tudo mais, parará. E depois de um tempinho a gente vai ver que ele deveria funcionar. Vamos ver.
+
+91
+00:04:37.820 --> 00:04:45.840
+Parece que foi. Eu não lembro qualquer mensagem que ele dava no final. Mas basicamente a gente pode testar de algumas maneiras se ele funcionou ou não. A gente pode vir aqui em localhost
+
+92
+00:04:45.840 --> 00:04:46.900
+9200.
+
+93
+00:04:47.980 --> 00:04:49.800
+Olha só. Perfeito. Já está funcionando.
+
+94
+00:04:50.120 --> 00:04:51.740
+É claro que a gente poderia também fazer isso
+
+95
+00:04:51.740 --> 00:04:53.820
+pelo próprio terminal. A gente pode fazer
+
+96
+00:04:53.820 --> 00:04:55.820
+aqui um curl get
+
+97
+00:04:55.820 --> 00:04:57.860
+9200. Mas o mais legal é que
+
+98
+00:04:57.860 --> 00:04:59.920
+a gente pode, inclusive, testar coisas como, por exemplo,
+
+99
+00:05:00.500 --> 00:05:06.840
+criar um novo índice com put no local host 9200 de codeflix então eu vou dar enter
+
+100
+00:05:06.840 --> 00:05:08.380
+você vai ver que ele vai falar knowledge true
+
+101
+00:05:08.380 --> 00:05:10.740
+index codeflix, então agora eu tenho
+
+102
+00:05:10.740 --> 00:05:12.800
+esse índice codeflix e eu posso
+
+103
+00:05:12.800 --> 00:05:14.920
+criar até um documento nele também
+
+104
+00:05:14.920 --> 00:05:16.580
+e pra criar documento no Elasticsearch
+
+105
+00:05:16.580 --> 00:05:18.820
+a gente tudo faz através de API HTTP
+
+106
+00:05:18.820 --> 00:05:20.660
+e mais uma vez, tudo isso está
+
+107
+00:05:20.660 --> 00:05:22.680
+nas nossas notas, eu não decorei nada disso
+
+108
+00:05:22.680 --> 00:05:25.620
+eu tenho tudo escrito justamente porque eu não consigo decorar, ó.
+
+109
+00:05:25.740 --> 00:05:27.800
+Tá bom? Então eu só tô copiando as notas
+
+110
+00:05:27.800 --> 00:05:29.880
+pra garantir que eu tô seguindo elas também, pra facilitar
+
+111
+00:05:29.880 --> 00:05:32.020
+pra vocês. Então, e pra mim,
+
+112
+00:05:32.140 --> 00:05:34.260
+claro, eu tô fazendo um post em localhost
+
+113
+00:05:34.260 --> 00:05:35.860
+no meu index
+
+114
+00:05:35.860 --> 00:05:37.220
+Codeflix que eu acabei de criar.
+
+115
+00:05:37.780 --> 00:05:39.460
+E tô criando aqui o documento com id 1.
+
+116
+00:05:45.900 --> 00:05:48.160
+É um document documento qualquer, ó, title, elastic sync connector, description, parará, e vou dar um enter. Ele deu tudo certo, e agora a gente consegue, inclusive,
+
+117
+00:05:48.720 --> 00:05:49.220
+buscar,
+
+118
+00:05:49.820 --> 00:05:50.980
+deixa eu fazer aqui a requisição,
+
+119
+00:05:52.360 --> 00:05:53.800
+buscar esse
+
+120
+00:05:53.800 --> 00:05:55.940
+cara aqui, ó, o índice 1, né, que foi o índice
+
+121
+00:05:55.940 --> 00:05:58.360
+que eu utilizei pra indexar aquele documento,
+
+122
+00:05:58.400 --> 00:05:59.840
+e underline doc no meu
+
+123
+00:05:59.840 --> 00:06:01.680
+índice CodeFlix. Olha, tá aqui, ó,
+
+124
+00:06:06.280 --> 00:06:07.000
+title, description, tudo direitinho. E se quiser ver melhor ainda, pode fazer, utilizar esse J aqui.
+
+125
+00:06:08.060 --> 00:06:09.800
+Mostra aqui direitinho, ó. Found.
+
+126
+00:06:10.800 --> 00:06:12.440
+Aqui vem primeiro os metadados
+
+127
+00:06:12.440 --> 00:06:14.060
+do próprio Elasticsearch,
+
+128
+00:06:14.140 --> 00:06:16.100
+de configuração, informações e tudo mais.
+
+129
+00:06:16.580 --> 00:06:17.440
+Se encontrou, não encontrou.
+
+130
+00:06:17.840 --> 00:06:20.040
+E sempre em Underline Source, vem
+
+131
+00:06:20.040 --> 00:06:21.720
+exatamente os dados
+
+132
+00:06:21.720 --> 00:06:26.200
+do documento que foi indexado. Então, é só um detalhe de como o Elasticsearch
+
+133
+00:06:26.200 --> 00:06:28.220
+funciona. Ele tem essa questão do índice dele,
+
+134
+00:06:28.660 --> 00:06:30.400
+o ID que você vai salvar para aquele documento,
+
+135
+00:06:30.680 --> 00:06:32.560
+e aqui dentro tem o documento
+
+136
+00:06:32.560 --> 00:06:34.340
+em si. Então, é como se fosse o body
+
+137
+00:06:34.340 --> 00:06:36.200
+daquele documento. Então, aqui é como se fosse
+
+138
+00:06:36.200 --> 00:06:38.160
+header e identificação,
+
+139
+00:06:38.440 --> 00:06:39.920
+e aqui o body daquele
+
+140
+00:06:39.920 --> 00:06:46.540
+documento. Então, perfeito, a gente está aqui com o nosso Elasticsearch funcionando, inclusive a gente pode até vir aqui, localhost
+
+141
+00:06:46.540 --> 00:06:48.360
+9200
+
+142
+00:06:49.000 --> 00:06:50.360
+codeflix
+
+143
+00:06:50.900 --> 00:06:52.320
+codeflix, underline doc
+
+144
+00:06:52.320 --> 00:06:54.360
+não lembro como que faz
+
+145
+00:06:54.360 --> 00:06:55.860
+aqui agora, perfeito, underline doc
+
+146
+00:06:55.860 --> 00:06:58.300
+barra 1, que é a mesma requisição que eu fiz ali
+
+147
+00:06:58.300 --> 00:07:00.120
+pelo terminal, tá bom? Você vai ver que
+
+148
+00:07:00.120 --> 00:07:02.040
+aparece aqui bonitinho. Então,
+
+149
+00:07:02.240 --> 00:07:06.920
+temos o nosso banco Elasticsearch subido, da EconDocker ComposeUp, funcionando,
+
+150
+00:07:07.020 --> 00:07:08.300
+conseguimos criar um índice nele,
+
+151
+00:07:08.400 --> 00:07:10.340
+conseguimos indexar documentos nesse índice,
+
+152
+00:07:10.600 --> 00:07:12.720
+ou nesse índex, e só para garantir
+
+153
+00:07:12.720 --> 00:07:14.340
+que a gente esteja em um estado que faça sentido,
+
+154
+00:07:14.820 --> 00:07:16.700
+eu vou deletar esse índice, porque, na verdade,
+
+155
+00:07:17.220 --> 00:07:25.660
+os nossos índices serão criados automaticamente pelo próprio ElasticsearchSync. Ele vai automaticamente ver os documentos, ou melhor,
+
+156
+00:07:25.840 --> 00:07:27.140
+não documentos, né?
+
+157
+00:07:27.640 --> 00:07:29.940
+As mensagens que estão salvas no nosso
+
+158
+00:07:29.940 --> 00:07:31.900
+Kafka Topic e ele vai criar
+
+159
+00:07:31.900 --> 00:07:33.920
+os índices e indexar os documentos
+
+160
+00:07:33.920 --> 00:07:36.060
+automaticamente de acordo com essas mensagens.
+
+161
+00:07:36.220 --> 00:07:37.620
+Tá bom? Então se for uma mensagem de criação,
+
+162
+00:07:38.040 --> 00:07:40.000
+ele vai saber o índice que é pra utilizar
+
+163
+00:07:40.000 --> 00:07:42.360
+pra criar aquela mensagem e pra indexar
+
+164
+00:07:42.360 --> 00:07:46.200
+o documento que vem no corpo daquela mensagem que a gente viu lá no outro módulo.
+
+165
+00:07:46.540 --> 00:07:47.740
+Tranquilo? Então, para isso,
+
+166
+00:07:47.840 --> 00:07:50.240
+vou deletar aqui o nosso índice.
+
+167
+00:07:50.440 --> 00:07:51.660
+Então, só dar um curl delete
+
+168
+00:07:51.660 --> 00:07:53.880
+no nosso localhost 9200 codeflix.
+
+169
+00:07:54.580 --> 00:07:56.060
+Não sei o que esse
+
+170
+00:07:56.060 --> 00:07:58.060
+abstract unique socket faz. Foi sem querer
+
+171
+00:07:58.060 --> 00:08:00.260
+que eu coloquei. Perfeito, deletei o nosso índice
+
+172
+00:08:00.260 --> 00:08:06.200
+só para deixar agora o nosso banco no estado inicial limpo, tranquilo? Então, mais uma vez, a gente tem
+
+173
+00:08:06.200 --> 00:08:08.060
+aqui, até deixei o link também no final
+
+174
+00:08:08.060 --> 00:08:10.660
+da nossa aula, com outras configurações,
+
+175
+00:08:10.860 --> 00:08:11.580
+deixa eu buscar aqui,
+
+176
+00:08:12.040 --> 00:08:13.980
+se você quiser ver um pouco mais
+
+177
+00:08:13.980 --> 00:08:15.880
+detalhes sobre como instalar o Docker
+
+178
+00:08:15.880 --> 00:08:18.020
+com o Elasticsearch, olha quanta opção
+
+179
+00:08:18.020 --> 00:08:20.020
+tem, ele mostra aqui como utilizar
+
+180
+00:08:20.020 --> 00:08:21.800
+o Kibana, você provavelmente,
+
+181
+00:08:26.160 --> 00:08:26.400
+dependendo de qual sistema operacional você usa você pode ter um problema ou outro, talvez vale a pena dar uma
+
+182
+00:08:26.400 --> 00:08:30.060
+verificação aqui, por exemplo, se você utiliza
+
+183
+00:08:30.060 --> 00:08:31.960
+o WSL ou coisas do tipo
+
+184
+00:08:31.960 --> 00:08:34.060
+mas basicamente tem muita informação aqui
+
+185
+00:08:34.060 --> 00:08:35.940
+maneira sobre como você consegue
+
+186
+00:08:35.940 --> 00:08:38.100
+rodar o Elasticsearch com o Docker
+
+187
+00:08:38.100 --> 00:08:39.880
+e eu estou seguindo essa opção aqui
+
+188
+00:08:39.880 --> 00:08:42.000
+de Start a Single Node Cluster
+
+189
+00:08:42.000 --> 00:08:44.400
+então um nó apenas do Elasticsearch
+
+190
+00:08:44.400 --> 00:08:48.000
+então com isso a gente está
+

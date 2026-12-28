@@ -1,0 +1,754 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.840
+Fala pessoal, bem-vindos ao nosso módulo de autenticação e agora tá na hora da gente
+
+2
+00:00:04.840 --> 00:00:09.360
+entender um pouquinho como que vai funcionar a autenticação nesse nosso projeto, porque
+
+3
+00:00:09.360 --> 00:00:14.260
+na verdade, eu não sei se você lembra bem desse nosso diagrama C4, se você perceber
+
+4
+00:00:14.260 --> 00:00:20.160
+aqui quem interage com o KeyCloak, na verdade é o nosso front-end, vou até dar mais um
+
+5
+00:00:20.160 --> 00:00:25.440
+zoom aqui ó, é o nosso front-end que interage com o KeyCloak, que é o nosso serviço de
+
+6
+00:00:25.440 --> 00:00:30.120
+identidade ou autenticação, então por que que a gente tá preocupado, então o que
+
+7
+00:00:30.120 --> 00:00:35.120
+que a gente tem que fazer aqui de autenticação no nosso domínio, nesse nosso contexto aqui,
+
+8
+00:00:35.120 --> 00:00:40.840
+que é o admin do catálogo de vídeos. Aqui na verdade a gente não tem que falar diretamente
+
+9
+00:00:40.840 --> 00:00:44.720
+com o KeyCloak, a gente vai sim, pra vocês vão entender um pouco mais por frente em alguns
+
+10
+00:00:44.720 --> 00:00:51.420
+momentos, mas na verdade a gente só receberia já um JWT, ou seja um token, um JSON Web
+
+11
+00:00:51.420 --> 00:00:57.580
+Token, um token de autenticação do nosso front-end, e aí aqui no nosso domínio, dentro
+
+12
+00:00:57.580 --> 00:01:04.020
+desse nosso componente, a gente só teria que validar esse JWT, e o legal de JWT é
+
+13
+00:01:04.020 --> 00:01:09.420
+uma tecnologia que permite com que um token seja validado sem você ter que falar com
+
+14
+00:01:09.420 --> 00:01:14.940
+outro serviço, então eu não tenho que olhar pro token e falar com o KeyCloak aqui, isso
+
+15
+00:01:14.940 --> 00:01:19.500
+seria inclusive muito ineficiente, imagina, pra toda requisição eu teria que verificar
+
+16
+00:01:19.500 --> 00:01:23.620
+que o token que o meu usuário tá passando naquela requisição, aqui um usuário ou
+
+17
+00:01:23.620 --> 00:01:28.580
+até um cliente nesse caso do front-end, eu teria que verificar que esse token é válido,
+
+18
+00:01:28.580 --> 00:01:32.140
+então eu faria uma outra requisição pra um serviço de autenticação, isso é bem
+
+19
+00:01:32.140 --> 00:01:35.940
+pouco eficiente, e não é isso que a gente vai fazer, a gente vai utilizar a tecnologia
+
+20
+00:01:35.940 --> 00:01:41.260
+JWT justamente porque ela permite que você tenha ali uma chave pública de um serviço,
+
+21
+00:01:41.260 --> 00:01:45.940
+no nosso caso uma chave pública por exemplo do KeyCloak, que foi utilizada em par com
+
+22
+00:01:45.940 --> 00:01:50.220
+uma chave privada para gerar o token, e a gente usa essa chave pública para então
+
+23
+00:01:50.220 --> 00:01:52.700
+validar o token que foi passado.
+
+24
+00:01:52.700 --> 00:01:56.340
+Então acho que na prática vai ficar um pouquinho mais simples de entender como isso tá acontecendo,
+
+25
+00:01:56.340 --> 00:02:01.060
+mas eu só queria começar dando essa breve introdução pra dizer que a nossa parte de
+
+26
+00:02:01.060 --> 00:02:06.660
+autenticação aqui na verdade é uma parte de autorização, a gente autoriza ou não
+
+27
+00:02:06.660 --> 00:02:12.620
+um certo usuário a fazer determinadas ações na nossa aplicação de acordo com o token
+
+28
+00:02:12.620 --> 00:02:17.460
+dele, e a gente vai lidar esse token usando a tecnologia do JWT, utilizando algumas bibliotecas
+
+29
+00:02:17.460 --> 00:02:19.260
+e isso a gente vai ver mais pra frente.
+
+30
+00:02:19.260 --> 00:02:22.900
+Então, dada essa introdução, a primeira coisa que a gente vai ter que fazer na verdade
+
+31
+00:02:22.900 --> 00:02:29.580
+para testar, de maneira mais prática, a gente vai sim rodar o KeyCloak na nossa máquina,
+
+32
+00:02:29.580 --> 00:02:34.540
+a gente vai configurar muito rapidinho o KeyCloak, já queria deixar claro também que a gente
+
+33
+00:02:34.540 --> 00:02:40.180
+tem um curso só para KeyCloak aqui na plataforma, então nele é onde a gente aborda toda a parte
+
+34
+00:02:40.180 --> 00:02:41.180
+teórica.
+
+35
+00:02:41.180 --> 00:02:44.620
+Aqui a gente não tá preocupado em entender toda a teoria do KeyCloak, a gente tá preocupado
+
+36
+00:02:44.620 --> 00:02:49.220
+em só rodá-lo, só porque a gente vai usá-lo para gerar um token inicial, mas lembrando
+
+37
+00:02:49.220 --> 00:02:55.160
+que essa geração de token na verdade não faz parte do nosso negócio aqui, da responsabilidade
+
+38
+00:02:55.160 --> 00:02:56.660
+desse nosso back-end, tá bom?
+
+39
+00:02:56.660 --> 00:03:00.180
+A gente só vai usar isso para fazer teste de maneira mais fácil, pra entender melhor
+
+40
+00:03:00.180 --> 00:03:01.180
+também, né?
+
+41
+00:03:01.180 --> 00:03:04.140
+Legal você ter o contexto como um todo assim, beleza?
+
+42
+00:03:04.140 --> 00:03:08.540
+Então com isso dito, vamos aqui pro site do KeyCloak, e eu já... só você jogar aqui
+
+43
+00:03:08.540 --> 00:03:11.580
+KeyCloak docker aí no Google, tá bom?
+
+44
+00:03:11.580 --> 00:03:14.620
+E aí você provavelmente já vai ver algo assim, tá vendo?
+
+45
+00:03:14.620 --> 00:03:18.220
+Ele tá na documentação do docker, como que eu posso rodar, então de novo, eu não
+
+46
+00:03:18.220 --> 00:03:23.340
+tô preocupado com vários detalhes, então o que eu vou fazer, eu vou copiar isso aqui
+
+47
+00:03:23.340 --> 00:03:25.820
+e vou rodar o nosso KeyCloak.
+
+48
+00:03:25.820 --> 00:03:31.660
+Então deixa eu abrir aqui o VSCode, beleza, abri aqui o VSCode, opa, pera aí, deixa eu
+
+49
+00:03:31.660 --> 00:03:36.300
+voltar, e vamos aqui então, abrir o terminal e vamos rodar aquele comando.
+
+50
+00:03:36.300 --> 00:03:40.380
+Vamos ver o que que vai acontecer, eu tô com o meu docker desktop rodando, e provavelmente
+
+51
+00:03:40.380 --> 00:03:41.380
+vai demorar um pouquinho, tá bom?
+
+52
+00:03:41.380 --> 00:03:45.020
+Porque eu tô rodando aqui pela primeira vez, pelo menos eu tinha parado o meu container
+
+53
+00:03:45.020 --> 00:03:49.060
+ou deletado antes, então eu vou cortar o vídeo, e daqui a pouco a gente volta quando
+
+54
+00:03:49.060 --> 00:03:50.060
+terminar de rodar.
+
+55
+00:03:50.060 --> 00:03:55.620
+Então, pessoal, voltando aqui, vocês vão ver que eu tô aqui no local host 8080, tá
+
+56
+00:03:55.620 --> 00:03:56.620
+bom?
+
+57
+00:03:56.620 --> 00:03:59.420
+Inclusive é onde ele tá rodando, se eu não me engano aqui ele falava isso.
+
+58
+00:03:59.420 --> 00:04:03.100
+Olha só, rodando aqui ó, na porta 8080, nosso container, beleza?
+
+59
+00:04:03.100 --> 00:04:07.100
+E você vai perguntar, ué, por que que você botou admin e aqui eu coloquei a senha admin?
+
+60
+00:04:07.100 --> 00:04:09.100
+Vamos clicar no olhinho, olha só.
+
+61
+00:04:09.100 --> 00:04:13.380
+Porque se você ver, a gente rodou o KeyCloak aqui, ele já sobe dizendo, olha, quem vai
+
+62
+00:04:13.380 --> 00:04:16.180
+ser o admin e qual que é o password desse admin, beleza?
+
+63
+00:04:16.180 --> 00:04:17.620
+É só um jeito mais fácil.
+
+64
+00:04:17.620 --> 00:04:21.940
+Aqui a gente já cria todo o nosso container, cria todo o nosso ambiente aqui do KeyCloak,
+
+65
+00:04:21.940 --> 00:04:26.900
+já com um usuário e senha, e vamos agora aqui configurar o KeyCloak rapidinho, beleza?
+
+66
+00:04:26.900 --> 00:04:30.700
+Então o objetivo dessa nossa aula aqui vai ser configurar o nosso KeyCloak e conseguir
+
+67
+00:04:30.700 --> 00:04:34.340
+fazer uma requisição para obter um token para ele.
+
+68
+00:04:34.340 --> 00:04:38.140
+Então a gente tá simulando como se fosse a nossa aplicação front-end, fazendo uma
+
+69
+00:04:38.140 --> 00:04:41.780
+autenticação com KeyCloak, porque depois nós vamos utilizar esse token para fazer
+
+70
+00:04:41.780 --> 00:04:43.820
+uns testes do nosso lado.
+
+71
+00:04:43.820 --> 00:04:48.540
+Então eu vou fazer um sign-in aqui, vamos rodar, vamos ver, esperar um pouquinho, tá
+
+72
+00:04:48.540 --> 00:04:49.540
+bom.
+
+73
+00:04:49.540 --> 00:04:52.580
+E aí a primeira coisa que a gente vai fazer é criar um realm, tá bom?
+
+74
+00:04:52.580 --> 00:04:56.260
+Tem aqui, a gente poderia usar o master, mas é interessante criar um realm separado pra
+
+75
+00:04:56.260 --> 00:05:00.220
+você ter realmente os conceitos separados do seu projeto.
+
+76
+00:05:00.220 --> 00:05:07.660
+Então eu vou criar aqui o realm CodeFlix, tá bom, então ele tá habilitado, criar,
+
+77
+00:05:07.660 --> 00:05:12.020
+eu nem sei se tem mais alguma coisa, pronto, criei o realm CodeFlix, sempre verifico se
+
+78
+00:05:12.020 --> 00:05:15.540
+você tá usando ele mesmo pra não se perder com seus clientes e usuários, e a gente tem
+
+79
+00:05:15.540 --> 00:05:21.340
+que justamente criar um usuário, né, então vamos vir aqui, users, create new user, e
+
+80
+00:05:21.340 --> 00:05:26.940
+aí eu vou colocar email tá verificado, vai ser tudo admin, tá bom, admin, arroba admin,
+
+81
+00:05:26.940 --> 00:05:31.340
+o nome é admin, o sobrenome é admin, beleza, não se preocupe com grupo nem nada, só marcar
+
+82
+00:05:31.340 --> 00:05:36.340
+essa opção de email já verificado, não tem certeza se precisaria dela pra fazer autenticação
+
+83
+00:05:36.340 --> 00:05:41.620
+ou não, mas tem uma coisa que a gente precisa, deixa eu ver, salvei, salvei, beleza, que
+
+84
+00:05:41.620 --> 00:05:47.740
+é vir aqui em credentials e definir um password pra ele, tem uma chance de acertar o password,
+
+85
+00:05:47.740 --> 00:05:51.780
+vai ser admin também, ó, admin, admin, beleza.
+
+86
+00:05:51.780 --> 00:05:55.940
+E outra coisa que também é o que eu vou fazer é desabilitar esse temporário, tá
+
+87
+00:05:55.940 --> 00:05:58.900
+bom, então eu tô falando que olha, eu tô definindo um password pra ele que já é o
+
+88
+00:05:58.900 --> 00:06:04.180
+password permanente, isso aqui é porque tem aquelas aplicações que deixam você setar
+
+89
+00:06:04.180 --> 00:06:08.500
+ou resetar o password pro usuário, mas aí quando esse usuário tentar acessar, ele é
+
+90
+00:06:08.500 --> 00:06:11.740
+obrigado a criar um novo password, então eu não quero isso, eu quero que esse seja
+
+91
+00:06:11.740 --> 00:06:15.820
+realmente o password do meu usuário, então de novo, tô fazendo aqui do jeito mais simples
+
+92
+00:06:15.820 --> 00:06:20.300
+possível tá, porque não é nosso domínio isso aqui, mas acho que é interessante a
+
+93
+00:06:20.300 --> 00:06:25.540
+gente fazer, vai ficar mais legal da gente rodar os nossos testes, verificar nossa aplicação,
+
+94
+00:06:26.140 --> 00:06:29.860
+se tem um password, vai ficar dando esse aviso de que tem um password vazado, né, porque
+
+95
+00:06:29.860 --> 00:06:34.140
+ele viu o local roxo 8080, password admin, enfim, não se preocupa com isso.
+
+96
+00:06:34.140 --> 00:06:39.700
+E agora falta a gente criar o nosso cliente, então aqui o cliente nesse caso vai representar
+
+97
+00:06:39.700 --> 00:06:44.540
+literalmente, ou melhor, vai representar não um usuário, né, então o Gabriel não é
+
+98
+00:06:44.540 --> 00:06:48.860
+necessariamente o cliente desse meu servidor de autenticação ou de identidade, um dos
+
+99
+00:06:48.860 --> 00:06:54.820
+nossos clientes, na verdade, vai ser o front-end, então vamos colocar aqui o nosso ID codeflix
+
+100
+00:06:54.820 --> 00:06:59.740
+front-end, e isso aqui é importante tá, o nome, essas outras coisas não precisa,
+
+101
+00:06:59.740 --> 00:07:06.780
+vou só sair dando next aqui, tá bom, então next, next, vou salvar, criei um novo cliente,
+
+102
+00:07:06.780 --> 00:07:11.340
+criei um novo cliente, trava-língua, beleza, então com isso a gente tá aqui configurado
+
+103
+00:07:11.340 --> 00:07:15.860
+o nosso Realm, dentro do Realm temos um usuário já para tentar fazer uma autenticação,
+
+104
+00:07:15.860 --> 00:07:19.860
+e criamos um cliente, que é como a gente vai informar para o QCLOOK, né, quem nós
+
+105
+00:07:19.860 --> 00:07:24.980
+somos, digamos assim, e fazer a obtenção de um token.
+
+106
+00:07:24.980 --> 00:07:29.220
+Então agora que a gente criou esse cliente, a gente vai fazer uma requisição aqui no
+
+107
+00:07:29.220 --> 00:07:33.420
+Postman, tá bom, deixa eu abrir meu Postman, eu acho que eu já tô até com ela pronta,
+
+108
+00:07:33.420 --> 00:07:38.580
+deixa eu verificar, peraí, vamos abrir aqui, expandir aqui, vamos lá, o que você precisa
+
+109
+00:07:38.580 --> 00:07:39.580
+passar?
+
+110
+00:07:39.580 --> 00:07:45.700
+Então primeiro, você precisa fazer uma requisição nessa rota aqui, tá, 8080, dizer qual é
+
+111
+00:07:45.700 --> 00:07:50.220
+o Realm que você tá fazendo a requisição, pra qual Realm você tá operando, CodeFlix,
+
+112
+00:07:50.220 --> 00:07:55.060
+o protocolo por padrão vai ser o OpenID Connect, e só que eu tô na rota token, de novo, isso
+
+113
+00:07:55.060 --> 00:07:58.620
+aqui eu não decoro não, tá gente, isso aqui você encontra na documentação dizendo
+
+114
+00:07:58.620 --> 00:08:06.900
+sobre como você consegue obter um token JWT, então vamos fazer, ou melhor, então vamos
+
+115
+00:08:06.900 --> 00:08:10.340
+fazer essa requisição e vamos só olhar rapidinho quais são os valores que a gente
+
+116
+00:08:10.340 --> 00:08:14.220
+tá passando aqui, e é importante ressaltar que não é como o JSON, tá bom, então você
+
+117
+00:08:14.220 --> 00:08:21.380
+seleciona aqui o XWWForm no seu Postman, ou se você quiser, você também pode fazer
+
+118
+00:08:21.380 --> 00:08:26.180
+por seu URL, tá bom, deixa eu ver se eu tenho aqui o exemplo, deixa eu abrir uma notinha
+
+119
+00:08:26.180 --> 00:08:31.940
+aqui pra mostrar, ó, não sei se vai ficar bom pra ver, mas tá aqui, tá vendo, basicamente
+
+120
+00:08:31.940 --> 00:08:38.900
+eu só tenho aqui uma seu URL e só importei ela no meu Postman pra fazer essa requisição.
+
+121
+00:08:38.900 --> 00:08:43.580
+Então aqui a gente passa o ClientID, o Realm já tá sendo passado aqui em cima, CodeFlix,
+
+122
+00:08:43.580 --> 00:08:48.900
+lembra, e aí o ClientID vai ser o meu CodeFlix front-end, GrantType, como que essa autenticação
+
+123
+00:08:48.900 --> 00:08:49.900
+está sendo feita?
+
+124
+00:08:49.900 --> 00:08:54.060
+Eu tô dizendo que, olha, vai ser feita através de um password, por quê?
+
+125
+00:08:54.060 --> 00:08:58.020
+Porque poderia ser também através de uma chave, você poderia gerar uma chave própria
+
+126
+00:08:58.020 --> 00:09:02.100
+para um cliente, tá bom, e você passaria essa chave para o cliente, aqui a gente tá
+
+127
+00:09:02.100 --> 00:09:07.300
+fazendo uma autenticação por password, ou seja, eu preciso de um username, que é justamente
+
+128
+00:09:07.300 --> 00:09:11.540
+o e-mail lá do usuário que a gente criou, e de um password, que foi o admin que a gente
+
+129
+00:09:11.540 --> 00:09:12.540
+colocou.
+
+130
+00:09:12.540 --> 00:09:16.900
+Se tudo der certo, ignora isso aqui embaixo, porque eu já tinha feito antes essa requisição,
+
+131
+00:09:16.900 --> 00:09:22.820
+a gente vai fazer esse post e vamos obter uma resposta positiva, show de bola, ele aqui
+
+132
+00:09:22.820 --> 00:09:28.580
+é 200, tá bom, e obtivemos um Access Token, e mais algumas outras coisas, tá vendo, olha
+
+133
+00:09:28.580 --> 00:09:32.340
+só, informação sobre em quanto tempo esse token expira, então se você estiver testando
+
+134
+00:09:32.340 --> 00:09:36.820
+e demorar muito, eu acho que isso aqui tá em segundos, então em 5 minutos o seu token
+
+135
+00:09:36.820 --> 00:09:40.420
+vai expirar, e aí você vai precisar gerar um outro token, tá bom?
+
+136
+00:09:40.420 --> 00:09:44.380
+Enfim, aí tem alguns detalhes, qual que é o tipo do token, é um token better e coisas
+
+137
+00:09:44.380 --> 00:09:51.740
+assim, e o legal é que a gente pode copiar esse Access Token, vamos tentar copiar aqui,
+
+138
+00:09:51.740 --> 00:09:59.340
+e jogar ele num site muito bacana, que é o JWT.io, basicamente você consegue inspecionar
+
+139
+00:09:59.340 --> 00:10:05.260
+um token JWT e ver quais são as informações que estão contidas nele, então você vai
+
+140
+00:10:05.260 --> 00:10:09.700
+ver que ele tem basicamente 3 grandes partes, tá bom, o header, o body, se eu não me engano,
+
+141
+00:10:09.700 --> 00:10:13.740
+ele chama de payload, tá bom, e por fim, a assinatura, que tem a ver justamente com
+
+142
+00:10:13.740 --> 00:10:18.340
+a criptografia dele, como que esse token é gerado e tudo mais, e se você perceber, pra
+
+143
+00:10:18.340 --> 00:10:23.820
+gente, tem alguns detalhes aqui só, que são o algoritmo utilizado, tá bom, RS256, inclusive
+
+144
+00:10:23.820 --> 00:10:28.860
+se você perceber, eu não sei se eu vou lembrar onde tem essa informação aqui no Keycloak,
+
+145
+00:10:28.860 --> 00:10:34.740
+mas eu tenho certeza que tem em algum lugar aqui, talvez em Helm's Settings, enfim, Keys,
+
+146
+00:10:34.740 --> 00:10:38.820
+eu acho que, enfim, em algum lugar no Keycloak você pode definir, tá bom, mas basicamente
+
+147
+00:10:38.940 --> 00:10:45.380
+a gente está usando o RS256 para gerar o token por padrão, beleza, o tipo, é um JWT,
+
+148
+00:10:45.380 --> 00:10:49.860
+e aqui no payload tem várias outras informações, inclusive, mais pra frente aqui nesse nosso
+
+149
+00:10:49.860 --> 00:10:54.460
+módulo, uma das que vai ser importante pra gente vai ser esse Realm Access, tá bom,
+
+150
+00:10:54.460 --> 00:10:59.100
+e o legal é isso, que o JWT é literalmente o JSON Web Token, porque você consegue lê-lo
+
+151
+00:10:59.100 --> 00:11:04.620
+como um JSON, ele é um JSON, então, na verdade, quando a gente consegue decodificar
+
+152
+00:11:04.620 --> 00:11:09.900
+esse token, né, e interpretá-lo de certa forma, a gente consegue ler todos esses valores,
+
+153
+00:11:09.900 --> 00:11:13.500
+então esse valor aqui vai ser importante pra gente, porque a gente vai definir roles
+
+154
+00:11:13.500 --> 00:11:17.340
+aqui dentro, tá bom, mais pra frente, a gente vai definir, por exemplo, que você é um
+
+155
+00:11:17.340 --> 00:11:22.620
+admin, ou que você é alguém que só está logado, então vamos verificar se você tem
+
+156
+00:11:22.620 --> 00:11:27.180
+um role de admin, tá bom, ou só se você tem um token que não tem esse role, enfim,
+
+157
+00:11:27.180 --> 00:11:30.780
+vamos tomar decisões em cima disso, então, é isso que eu queria mostrar pra vocês por
+
+158
+00:11:30.780 --> 00:11:35.820
+enquanto, a gente conseguiu gerar o nosso token JWT, a gente jogou aqui no JWT.io pra
+
+159
+00:11:35.820 --> 00:11:39.980
+verificar que esse token realmente faz sentido, né, ele tá aqui, ó, com um payload bonitinho,
+
+160
+00:11:39.980 --> 00:11:44.220
+e uma coisa que eu queria reforçar é que esse tipo de algoritmo que a gente utilizou,
+
+161
+00:11:44.220 --> 00:11:48.940
+o RS256, ele utiliza uma chave de criptografia pública-privada, eu acho que eu até comentei
+
+162
+00:11:48.940 --> 00:11:54.860
+isso anteriormente, e o legal é que justamente a chave privada fica lá no Keycloak, e ela
+
+163
+00:11:54.860 --> 00:12:00.020
+é utilizada para assinar um token e gerar um token a partir dela, e a gente só precisa
+
+164
+00:12:00.020 --> 00:12:05.700
+da chave pública para conseguir decodificar aquele token, assim a gente consegue garantir
+
+165
+00:12:05.700 --> 00:12:11.860
+que se a gente pegou a chave pública lá do Keycloak, olha só, tá aqui, ó, em RS256,
+
+166
+00:12:11.860 --> 00:12:16.220
+então eu tinha ido quase no lugar certo, eu tava em Realm Settings, Keys, e aí tem algumas
+
+167
+00:12:16.220 --> 00:12:20.460
+chaves aqui, a gente quer a RS256, e se a gente for pro lado, ele não tá deixando
+
+168
+00:12:20.460 --> 00:12:24.140
+isso, deixa eu tirar um pouco o zoom aqui, você vê que tem aqui, ó, Public Key, e
+
+169
+00:12:24.140 --> 00:12:27.780
+a gente vai utilizar essa chave aqui, tá bom, ela realmente é pública, por quê?
+
+170
+00:12:27.780 --> 00:12:33.060
+Porque ela pode ser compartilhada para diferentes clientes, e os clientes utilizam ela para
+
+171
+00:12:33.060 --> 00:12:38.740
+verificar que um certo token é originário do Keycloak, porque a gente sabe, né, a gente
+
+172
+00:12:38.740 --> 00:12:42.180
+confia que a gente pegou a chave pública aqui do Keycloak, tá bom, então isso vai
+
+173
+00:12:42.180 --> 00:12:45.980
+ser importante para a gente, porque uma vez que a gente copiou esse Public Key para a
+
+174
+00:12:45.980 --> 00:12:49.860
+nossa aplicação, que ela foi compartilhada com a gente, a gente não faz requisição
+
+175
+00:12:49.860 --> 00:12:53.420
+para o Keycloak na aplicação de verdade, a gente vai fazer, testando, quando gerar
+
+176
+00:12:53.420 --> 00:12:58.820
+um token e tudo mais, mas para ver, eu validar, esse token é realmente gerado pelo meu Keycloak,
+
+177
+00:12:58.820 --> 00:13:04.180
+pelo meu serviço de identificação aqui, o CodeFlix, eu consigo ver isso apenas através
+
+178
+00:13:04.180 --> 00:13:08.500
+dessa Public Key, então basicamente a gente salva ela num variável de ambiente, e é
+
+179
+00:13:08.500 --> 00:13:14.580
+isso é tudo que a gente precisa para decodificar um token JWT, e por isso que é tão interessante,
+
+180
+00:13:14.580 --> 00:13:18.740
+tão legal esse tipo de autenticação e criptografia, beleza?
+
+181
+00:13:18.740 --> 00:13:21.420
+Então com isso, acho que a gente já falou bastante, já vimos um pouquinho aqui do Keycloak,
+
+182
+00:13:21.420 --> 00:13:25.140
+já vimos um pouquinho, até como sobe no Docker, já vimos um pouquinho de JWT, lembrando
+
+183
+00:13:25.140 --> 00:13:28.740
+de novo aqui, a gente está passando de maneira mais rápida, porque não é para ser uma
+
+184
+00:13:28.740 --> 00:13:33.300
+parte teórica, a gente tem tudo isso sobre autenticação em outros cursos, outros módulos,
+
+185
+00:13:33.300 --> 00:13:36.460
+mas eu espero que tenha dado para entender um pouquinho sobre como a gente vai utilizar
+
+186
+00:13:36.460 --> 00:13:40.540
+isso no nosso projeto, e caso não tenha entendido, fica tranquilo que na próxima aula a gente
+
+187
+00:13:40.540 --> 00:13:43.260
+vai colocar a mão na massa e vai ficar muito mais claro, tá bom?
+
+188
+00:13:43.260 --> 00:13:44.020
+Então espero vocês lá.
+

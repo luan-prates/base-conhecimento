@@ -1,0 +1,182 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.000
+Olá, seja muito bem-vindo a mais uma aula aqui do nosso curso, e nessa aula nós faremos um teste manual,
+
+2
+00:00:05.000 --> 00:00:10.000
+nós verificaremos se a nossa API GraphQL está funcionando corretamente, e nós também falaremos sobre um problema
+
+3
+00:00:10.000 --> 00:00:16.000
+bastante comum quando nós estamos desenvolvendo esse tipo de API, quando nós estamos trabalhando com GraphQL, beleza?
+
+4
+00:00:16.000 --> 00:00:21.000
+Vamos aqui primeiramente atualizar o nosso Elasticsearch para que a gente tenha pelo menos um documento de exemplo
+
+5
+00:00:21.000 --> 00:00:28.000
+para que a gente consiga testar. Por isso eu já estou aqui com o DevTools do nosso Kibana aberto,
+
+6
+00:00:28.000 --> 00:00:34.000
+e eu tenho um exemplo de um vídeo aqui, que eu já defini o JSON, já defini todos os campos, tá?
+
+7
+00:00:34.000 --> 00:00:40.000
+Nesse documento eu tenho um gênero associado, uma categoria associada e um Cast Member associado.
+
+8
+00:00:40.000 --> 00:00:45.000
+Bom, eu vou executar aqui este comando, nós temos aqui o comando de atualizado, porque eu já havia na verdade
+
+9
+00:00:45.000 --> 00:00:50.000
+criado esse documento antes para testar, mas agora eu estou mostrando aqui que nós temos esse documento
+
+10
+00:00:50.000 --> 00:00:57.000
+de fato com essas informações, e assim nós podemos aqui navegar até a nossa API GraphQL,
+
+11
+00:00:57.000 --> 00:01:02.000
+eu já deixei a aplicação rodando, os containers já estão todos rodando, então eu já tenho aqui o meu
+
+12
+00:01:02.000 --> 00:01:07.000
+ambiente sandbox preparado. E eu coloquei aqui uma query com todos os campos que nós estamos expondo
+
+13
+00:01:07.000 --> 00:01:12.000
+para verificar se nós iremos receber essas informações de volta, eu não estou aqui definindo nenhum parâmetro
+
+14
+00:01:12.000 --> 00:01:18.000
+de busca, nem de ordenação, e nada do tipo, já que nós também verificamos isso lá nos nossos testes
+
+15
+00:01:18.000 --> 00:01:24.000
+end-to-end. Então vamos rodar aqui este comando, e beleza, temos aqui as informações de paginação default,
+
+16
+00:01:24.000 --> 00:01:33.000
+current page 1, per page 10, total 1, e nós temos aqui o nosso item, com todas as informações,
+
+17
+00:01:33.000 --> 00:01:39.000
+nós podemos aqui verificar cada um dos campos, e todos eles estão presentes, inclusive das nossas
+
+18
+00:01:39.000 --> 00:01:46.000
+entidades associadas, dos nossos agregados associados a vídeo.
+
+19
+00:01:46.000 --> 00:01:52.000
+Bom, o problema que eu mencionei é o seguinte, imagine que chegue para nós aqui o seguinte requerimento,
+
+20
+00:01:52.000 --> 00:01:58.000
+agora nós queremos além de listar todas essas informações, de expor todas as informações de vídeo,
+
+21
+00:01:58.000 --> 00:02:04.000
+nós queremos também expor as categorias relacionadas a cada um dos gêneros que nós temos aqui associados
+
+22
+00:02:04.000 --> 00:02:09.000
+a esse vídeo. Então se nós lembrarmos, nós temos aqui um relacionamento entre gêneros e categorias,
+
+23
+00:02:09.000 --> 00:02:16.000
+apesar de nós termos também aqui um relacionamento de filme ou de vídeo com categorias, mas nós temos também
+
+24
+00:02:16.000 --> 00:02:23.000
+de gêneros com categorias. Imagine que por algum motivo, um dos nossos clientes, um dos nossos consumidores,
+
+25
+00:02:23.000 --> 00:02:28.000
+eles desejam receber também essas categorias associadas a cada um dos gêneros, e eles desejariam receber
+
+26
+00:02:28.000 --> 00:02:36.000
+algo do tipo categorias, e que eles gostariam de receber id e name. Bom, é claro que nós temos um erro aqui,
+
+27
+00:02:36.000 --> 00:02:42.000
+porque nós não temos este campo, mas se nós tivéssemos esse cenário, qual seria a nossa solução?
+
+28
+00:02:42.000 --> 00:02:47.000
+Bom, nós poderíamos pensar aqui no primeiro momento, em trabalhar aqui no nosso getVideosAsync,
+
+29
+00:02:47.000 --> 00:02:56.000
+no nosso API Adapter, onde nós além de enviarmos um input para o nosso searchVideos useCase,
+
+30
+00:02:56.000 --> 00:03:04.000
+nós também enviaremos um input para o nosso useCase getGeneratedById. Então nós pegaremos todos os id,
+
+31
+00:03:04.000 --> 00:03:09.000
+todos os gêneros e id associados àquele vídeo, aos vídeos que nós recebemos como retorno,
+
+32
+00:03:09.000 --> 00:03:16.000
+e iremos então consultar o useCase de getGeneratedById. O problema que nós teríamos é que,
+
+33
+00:03:16.000 --> 00:03:24.000
+primeiro a complexidade, que nós teríamos que coletar esses id, e depois chamar o getGeneratedById,
+
+34
+00:03:24.000 --> 00:03:30.000
+e depois montar o nosso output, mas além disso nós teríamos também um problema de performance,
+
+35
+00:03:30.000 --> 00:03:36.000
+porque às vezes é algo que nem será muito requisitado pelos nossos usuários, é um cenário bastante específico,
+
+36
+00:03:36.000 --> 00:03:41.000
+e todas as vezes nós estamos carregando informações adicionais, nós estamos indo mais de uma vez
+
+37
+00:03:41.000 --> 00:03:46.000
+buscar informação no Elasticsearch, sendo que na maioria dos casos não é necessário.
+
+38
+00:03:46.000 --> 00:03:55.000
+E um dos benefícios que nós temos com o GraphQL é nós carregarmos dados, informações sob demanda.
+
+39
+00:03:55.000 --> 00:04:00.000
+Então quando o usuário pede uma informação, nós trazemos aquela informação. Se ele pede mais informações,
+
+40
+00:04:00.000 --> 00:04:05.000
+se nós precisarmos de ir até algum outro serviço, de consultar um outro banco de dados, nós fazemos isso,
+
+41
+00:04:05.000 --> 00:04:11.000
+mas o ideal é que isso seja feito sob demanda. O ideal é que a gente consiga implementar algo do tipo
+
+42
+00:04:11.000 --> 00:04:16.000
+Lazy Loading, por exemplo, aqui nos campos que nós estamos expondo, beleza?
+
+43
+00:04:16.000 --> 00:04:21.000
+Nós veremos aqui a melhor forma de nós resolvermos isso, é uma forma bastante prática,
+
+44
+00:04:21.000 --> 00:04:26.000
+mais simples do que você possa estar imaginando, porém nós faremos isso na nossa próxima aula.
+
+45
+00:04:26.000 --> 00:04:29.000
+Eu espero que você esteja gostando, vejo você lá!
+

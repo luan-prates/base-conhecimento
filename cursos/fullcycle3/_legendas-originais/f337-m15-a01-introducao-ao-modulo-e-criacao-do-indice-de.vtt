@@ -1,0 +1,398 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:07.000
+Olá, seja muito bem vindo a mais um módulo aqui do nosso curso. Neste módulo nós iremos trabalhar na implementação do repositório de Cast Member.
+
+2
+00:00:07.000 --> 00:00:12.000
+Nós já temos uma interface que nós definimos lá no nosso domínio e agora chegou a hora de nós implementarmos.
+
+3
+00:00:12.000 --> 00:00:17.000
+Para garantirmos que tudo está funcionando nós iremos criar testes de integração.
+
+4
+00:00:17.000 --> 00:00:24.000
+Nós não teremos testes unitários porque ali nós temos simplesmente uma implementação na camada de infraestrutura
+
+5
+00:00:24.000 --> 00:00:31.000
+que faz a comunicação com o Elasticsearch, então não faz muito sentido nós trabalharmos em testes unitários.
+
+6
+00:00:31.000 --> 00:00:37.000
+Nós teremos os testes de integração para garantir o correto funcionamento desse repositório.
+
+7
+00:00:37.000 --> 00:00:46.000
+Nesta aula nós iremos trabalhar simplesmente nesse projeto de testes compartilhado aqui no nosso FC Codeflix Catalog Tests Shared.
+
+8
+00:00:46.000 --> 00:00:51.000
+Nós iremos trabalhar mais especificamente na classe Elasticsearch Extensions
+
+9
+00:00:51.000 --> 00:00:58.000
+porque evidentemente para que a gente consiga executar os testes é preciso que nós já tenhamos o índice criado lá no Elasticsearch
+
+10
+00:00:58.000 --> 00:01:07.000
+e ao final desses testes é preciso que a gente também consiga excluir esse índice para garantir que os nossos testes sejam stateless.
+
+11
+00:01:07.000 --> 00:01:10.000
+Então vamos lá, deixa eu fechar aqui para melhorar um pouco a visualização.
+
+12
+00:01:10.000 --> 00:01:15.000
+A primeira coisa que nós teremos é a implementação do método para exclusão do índice, que é bem simples.
+
+13
+00:01:15.000 --> 00:01:20.000
+Então nós temos aqui, por exemplo, o método deleteGeneralIndex, que nós iremos copiar e colar
+
+14
+00:01:20.000 --> 00:01:25.000
+e nós iremos alterar o nome deste método para castMemberIndex
+
+15
+00:01:25.000 --> 00:01:31.000
+e que nós vamos definir uma nova constante dentro dessa classe estática ElasticsearchIndex.
+
+16
+00:01:31.000 --> 00:01:38.000
+Nós teremos agora castMember e aqui nós teremos o índice chamado castMembers.
+
+17
+00:01:39.000 --> 00:01:43.000
+Agora vamos alterar aqui para castMember.
+
+18
+00:01:43.000 --> 00:01:50.000
+Nós teremos a assinatura do nosso método de criação do índice que será o seguinte.
+
+19
+00:01:50.000 --> 00:01:54.000
+Nós vamos definir aqui o método createCastMemberIndexAssim.
+
+20
+00:01:54.000 --> 00:01:59.000
+Bom, nós já temos aqui duas implementações como exemplo, o createCategory e o createGeneral.
+
+21
+00:01:59.000 --> 00:02:03.000
+Então nós já estamos bem treinados para a criação desses índices
+
+22
+00:02:03.000 --> 00:02:08.000
+e nós não teremos nada de muito diferente aqui para o índice de castMember.
+
+23
+00:02:08.000 --> 00:02:12.000
+Então tudo o que nós já usamos para a criação dos índices anteriores
+
+24
+00:02:12.000 --> 00:02:16.000
+será utilizado para a criação desse novo índice e não teremos nada de novo.
+
+25
+00:02:16.000 --> 00:02:21.000
+Vamos lá, primeiramente nós iremos excluir o índice, assim como nós temos aqui para o GeneralIndex,
+
+26
+00:02:21.000 --> 00:02:26.000
+porque para que a gente consiga criar esse índice, é preciso que esse índice não exista.
+
+27
+00:02:26.000 --> 00:02:30.000
+E para a gente garantir que esse índice não existe, nós primeiro excluímos.
+
+28
+00:02:30.000 --> 00:02:35.000
+Inclusive nós temos aqui a chamada desse método deleteIndexAssim,
+
+29
+00:02:35.000 --> 00:02:38.000
+opa, eu acabei alterando aqui,
+
+30
+00:02:38.000 --> 00:02:42.000
+esse método aqui, que ele é o método mais genérico que recebe o nome do índice.
+
+31
+00:02:42.000 --> 00:02:47.000
+Mas nós temos também aqui esses métodos que já excluem diretamente o índice específico.
+
+32
+00:02:47.000 --> 00:02:49.000
+Então inclusive eu acho que eu vou revatorar,
+
+33
+00:02:50.000 --> 00:02:54.000
+revatorar isso daqui para ficar um pouco mais explícito.
+
+34
+00:02:54.000 --> 00:02:57.000
+Vamos lá, deleteGeneralIndex.
+
+35
+00:02:58.000 --> 00:03:01.000
+Ah sim, esses métodos aqui, na verdade,
+
+36
+00:03:01.000 --> 00:03:06.000
+eu acabei de verificar aqui que eles não são assíncronos,
+
+37
+00:03:06.000 --> 00:03:11.000
+e nós precisamos de manter esses métodos dessa forma, sem serem assíncronos,
+
+38
+00:03:11.000 --> 00:03:14.000
+pelo seguinte, se nós dermos uma olhada aqui onde está sendo utilizado,
+
+39
+00:03:14.000 --> 00:03:18.000
+nós utilizamos o dispose, e esse dispose não é assíncrono.
+
+40
+00:03:18.000 --> 00:03:22.000
+Então eu acho que nós podemos dar um rollback aqui,
+
+41
+00:03:22.000 --> 00:03:24.000
+vamos dar um Ctrl-Z, vamos manter da mesma forma,
+
+42
+00:03:24.000 --> 00:03:28.000
+porque dessa forma nós garantimos aqui que essa exclusão é assíncrona.
+
+43
+00:03:28.000 --> 00:03:32.000
+Então vamos deixar assim, nós iremos, eu vou só copiar aqui,
+
+44
+00:03:32.000 --> 00:03:35.000
+e colar aqui dentro desse novo método que eu defini,
+
+45
+00:03:35.000 --> 00:03:40.000
+porém agora passando o nome do índice correto, que é castMember.
+
+46
+00:03:40.000 --> 00:03:46.000
+Vamos lá, nós teremos aqui a base da criação do nosso índice,
+
+47
+00:03:46.000 --> 00:03:52.000
+que será indices.createAssíncronos, nós passamos o nome do nosso índice.
+
+48
+00:03:52.000 --> 00:03:56.000
+Então nós temos acesso ao seletor, e a partir desse seletor aqui,
+
+49
+00:03:56.000 --> 00:04:02.000
+que nós iremos fazer a definição de todas as propriedades que farão parte desse índice.
+
+50
+00:04:02.000 --> 00:04:06.000
+Vamos lá, a primeira coisa que nós iremos definir aqui é um map,
+
+51
+00:04:06.000 --> 00:04:10.000
+então nós estamos fazendo um mapeamento desse índice,
+
+52
+00:04:10.000 --> 00:04:19.000
+nós vamos definir aqui que a classe que vai mapear os documentos relacionados a esse índice
+
+53
+00:04:19.000 --> 00:04:22.000
+será a classe castMemberModel.
+
+54
+00:04:22.000 --> 00:04:26.000
+Então sempre que nós precisarmos salvar um documento do tipo castMember,
+
+55
+00:04:26.000 --> 00:04:29.000
+ou recuperar um documento do tipo castMember,
+
+56
+00:04:29.000 --> 00:04:36.000
+nós iremos utilizar esse model aqui como se fosse uma classe de serialização e desserialização.
+
+57
+00:04:36.000 --> 00:04:39.000
+Vamos definir essa classe, nós ainda não criamos,
+
+58
+00:04:39.000 --> 00:04:42.000
+mas nós vamos deixar o nome dessa classe aqui dessa forma.
+
+59
+00:04:42.000 --> 00:04:46.000
+Beleza, nós teremos agora o nosso mapeamento, nós iremos definir aqui,
+
+60
+00:04:46.000 --> 00:04:50.000
+e nós vamos mapear primeiro as propriedades,
+
+61
+00:04:50.000 --> 00:04:57.000
+e essas propriedades terão uma keyword, nós teremos aqui uma propriedade do tipo keyword,
+
+62
+00:04:57.000 --> 00:05:01.000
+vamos defini-la aqui, keyword, beleza,
+
+63
+00:05:01.000 --> 00:05:06.000
+e essa keyword aqui será o id do nosso castMember.
+
+64
+00:05:06.000 --> 00:05:11.000
+Então, vamos definir aqui name, nós teremos castMember,
+
+65
+00:05:11.000 --> 00:05:15.000
+e nós teremos aqui a propriedade id.
+
+66
+00:05:15.000 --> 00:05:19.000
+Beleza, então aqui nós estamos dizendo que nós teremos nesse índice,
+
+67
+00:05:19.000 --> 00:05:24.000
+todos os documentos desse índice terão possivelmente um id do tipo keyword,
+
+68
+00:05:24.000 --> 00:05:30.000
+e nós fazemos o mapeamento deste campo para essa propriedade aqui na classe castMemberModel.
+
+69
+00:05:30.000 --> 00:05:34.000
+Beleza, agora nós vamos definir uma propriedade do tipo text,
+
+70
+00:05:34.000 --> 00:05:38.000
+então deixa eu copiar aqui a definição dessa keyword, vai ficar um pouco mais simples,
+
+71
+00:05:38.000 --> 00:05:44.000
+e ao invés de keyword nós teremos aqui text, e o nome será name.
+
+72
+00:05:44.000 --> 00:05:50.000
+Porém, é interessante nós também mapearmos esse mesmo campo name para um outro campo,
+
+73
+00:05:50.000 --> 00:05:54.000
+fazermos uma cópia deste campo, agora para um campo do tipo keyword,
+
+74
+00:05:54.000 --> 00:05:58.000
+porque dessa forma nós conseguimos fazer busca exata,
+
+75
+00:05:58.000 --> 00:06:01.000
+e nós conseguimos também utilizar ordenação neste campo,
+
+76
+00:06:01.000 --> 00:06:06.000
+porque não é possível fazer ordenação em campos do tipo text.
+
+77
+00:06:06.000 --> 00:06:11.000
+Então nós iremos aqui definir agora .fields, beleza,
+
+78
+00:06:11.000 --> 00:06:19.000
+nós teremos aqui fs de fields, e aqui nós vamos definir agora um novo campo do tipo keyword,
+
+79
+00:06:19.000 --> 00:06:25.000
+onde nós teremos aqui, eu vou colocar cá de keyword, e vou colocar cá de novo .name,
+
+80
+00:06:25.000 --> 00:06:29.000
+que será o nome do campo, e nós teremos a mesma coisa aqui, tá,
+
+81
+00:06:29.000 --> 00:06:35.000
+castMember.name, porém agora nós precisamos adicionar um sufixo a esse campo,
+
+82
+00:06:35.000 --> 00:06:41.000
+então nós vamos colocar aqui sufixo, e vamos colocar keyword, beleza.
+
+83
+00:06:41.000 --> 00:06:46.000
+Dessa forma, quando nós quisermos utilizar o name, porém referenciar o campo do tipo keyword,
+
+84
+00:06:46.000 --> 00:06:49.000
+nós colocamos name.keyword.
+
+85
+00:06:49.000 --> 00:06:54.000
+Agora nós iremos definir aqui um campo do tipo number, vamos lá,
+
+86
+00:06:54.000 --> 00:06:58.000
+nós vamos definir aqui agora o type, porque esse type é um enum,
+
+87
+00:06:58.000 --> 00:07:01.000
+e o enum nada mais é do que o número, tá,
+
+88
+00:07:01.000 --> 00:07:08.000
+nós vamos colocar aqui name, na verdade eu deixei keyword, deixa eu voltar aqui para number, beleza,
+
+89
+00:07:08.000 --> 00:07:13.000
+e agora nós teremos um campo do tipo date, que será a data de criação, tá, o created at,
+
+90
+00:07:13.000 --> 00:07:18.000
+então deixa eu copiar aqui, inclusive, da criação do outro índice,
+
+91
+00:07:18.000 --> 00:07:21.000
+deixa eu só alterar de categoria para castMember,
+
+92
+00:07:21.000 --> 00:07:26.000
+e beleza, nós já temos aqui todos os campos definidos, tá, nós temos quatro campos, id, name,
+
+93
+00:07:26.000 --> 00:07:31.000
+o name, ele é duplicado, ele é um campo do tipo text, um campo do tipo keyword,
+
+94
+00:07:31.000 --> 00:07:35.000
+nós temos type e temos created at,
+
+95
+00:07:35.000 --> 00:07:39.000
+e dessa forma nós finalizamos aqui os ajustes no Elasticsearch Extensions,
+
+96
+00:07:39.000 --> 00:07:42.000
+evidentemente nós teremos esses erros de compilação aqui,
+
+97
+00:07:42.000 --> 00:07:46.000
+porque nós ainda não criamos a classe castMemberModule.
+
+98
+00:07:46.000 --> 00:07:50.000
+Dessa forma nós finalizamos essa aula, eu espero que você tenha gostado,
+
+99
+00:07:50.000 --> 00:07:52.000
+nós nos vemos na nossa próxima aula.
+

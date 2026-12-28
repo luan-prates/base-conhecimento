@@ -1,0 +1,186 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.120
+Olá, seja muito bem-vindo a mais uma aula aqui do nosso curso e na aula de hoje nós
+
+2
+00:00:04.120 --> 00:00:08.800
+iremos testar o cenário em que nós recebemos uma mensagem com a operação de atualização
+
+3
+00:00:08.800 --> 00:00:09.800
+de um registro.
+
+4
+00:00:09.800 --> 00:00:15.440
+E bom, nós poderíamos utilizar esse mesmo código aqui, mudando simplesmente a operação
+
+5
+00:00:15.440 --> 00:00:20.760
+que tudo deveria funcionar, uma vez que nós temos simplesmente um use case, save category,
+
+6
+00:00:20.760 --> 00:00:25.440
+que é utilizado tanto para a criação do registro quanto para a atualização.
+
+7
+00:00:25.440 --> 00:00:31.040
+Caso seja um evento de atualização, quando nós chamarmos o save category, o registro
+
+8
+00:00:31.040 --> 00:00:35.440
+será criado de qualquer forma, não dará nenhum problema, nenhum erro, caso o registro
+
+9
+00:00:35.440 --> 00:00:36.440
+ainda não exista.
+
+10
+00:00:36.440 --> 00:00:42.800
+Então vamos lá, mas para que a gente tenha alguma diferenciação aqui nos cenários,
+
+11
+00:00:42.800 --> 00:00:49.160
+eu vou primeiro fazer um insert de 10 registros lá no Elasticsearch, eu vou pegar um desses
+
+12
+00:00:49.160 --> 00:00:56.120
+registros e vou testar um cenário de atualização desse registro que já existe, só para que
+
+13
+00:00:56.120 --> 00:00:59.960
+a gente tenha uma variação desse cenário e a gente verifique se de fato funcionou.
+
+14
+00:00:59.960 --> 00:01:05.520
+Então eu vou copiar aqui todo esse método, porque ele vai servir de template para nós.
+
+15
+00:01:05.520 --> 00:01:12.640
+Então a única coisa que eu vou mudar aqui é quando o evento for de update, eu vou deixar
+
+16
+00:01:12.640 --> 00:01:17.680
+aqui como save category, porque no final das contas a operação é exatamente a mesma.
+
+17
+00:01:17.680 --> 00:01:25.320
+Então eu vou alterar aqui, beleza, agora nós vamos ter aqui a nossa mensagem, porém
+
+18
+00:01:25.320 --> 00:01:28.600
+será um pouquinho diferente essa parte aqui, tá.
+
+19
+00:01:28.600 --> 00:01:38.800
+Primeiro eu vou criar aqui o example list, que nós vamos setar aqui fixture.getCategoryModelList,
+
+20
+00:01:38.800 --> 00:01:42.920
+eu acho que o count aqui já é por default 10, mas nós vamos deixar aqui explícito
+
+21
+00:01:42.920 --> 00:01:48.640
+com valor 10, ele até sugere aqui para nós removermos, então nós vamos remover, beleza,
+
+22
+00:01:48.640 --> 00:01:54.480
+nós vamos adicionar agora toda essa lista aqui de exemplos no Elasticsearch, então
+
+23
+00:01:54.480 --> 00:02:12.000
+nós vamos chamar aqui fixture ElasticClient.indexManyAsync, passando exampleList, beleza, deixa eu só
+
+24
+00:02:12.000 --> 00:02:18.600
+colocar aqui no plural, para que a gente tenha um nome mais adequado, né, opa, se
+
+25
+00:02:18.600 --> 00:02:28.480
+eu conseguir alterar, deixa eu ver aqui, examplesList, beleza, nós já temos agora a nossa lista
+
+26
+00:02:28.480 --> 00:02:35.640
+de exemplos lá no Elasticsearch, agora nós vamos obter aqui um exemplo específico, tá,
+
+27
+00:02:35.640 --> 00:02:41.640
+nós podemos obter qualquer cara de dentro dessa lista aqui, porém nós vamos obter
+
+28
+00:02:41.640 --> 00:02:47.240
+o exemplo no índice 2, certo, e agora o nosso message, primeiro que a operação vai
+
+29
+00:02:47.240 --> 00:02:53.000
+ser uma operação de update, e aqui nós vamos passar esse example aqui para ser utilizado
+
+30
+00:02:53.000 --> 00:02:57.280
+como base para a criação dessa mensagem, tá, então essa mensagem vai ver com todos
+
+31
+00:02:57.280 --> 00:03:03.080
+os campos de acordo com o que foi definido aqui em example, agora nós vamos obter aqui
+
+32
+00:03:03.080 --> 00:03:07.440
+o catégore também a partir do after, tá, no caso de um evento de update nós temos
+
+33
+00:03:07.440 --> 00:03:11.520
+o before também, sendo preenchido, porém não nos interessa, nós simplesmente vamos
+
+34
+00:03:11.520 --> 00:03:16.760
+ignorar o before, o que nos interessa é o registro depois de atualizado, então beleza,
+
+35
+00:03:16.760 --> 00:03:23.640
+o resto aqui permanece exatamente a mesma coisa, e os acertos também, os acertos permanecem
+
+36
+00:03:23.640 --> 00:03:29.480
+a mesma coisa, tá, nós precisamos verificar se o que foi salvo lá no Elasticsearch é
+
+37
+00:03:29.480 --> 00:03:36.120
+exatamente igual ao que está na categoria, tá, para que a gente tenha simplesmente alguma
+
+38
+00:03:36.120 --> 00:03:41.200
+diferenciação aqui também, eu vou colocar esse catégore name com outro valor, tá,
+
+39
+00:03:41.200 --> 00:03:50.960
+então eu vou colocar aqui data generator, get valid, get valid, categoria name, tá,
+
+40
+00:03:50.960 --> 00:03:55.760
+então nós alteramos o nome da categoria depois que ela foi inserida lá no Elasticsearch,
+
+41
+00:03:55.760 --> 00:04:01.020
+nós emitimos um evento dessa mesma categoria, porém com o nome alterado, e nós verificamos
+
+42
+00:04:01.020 --> 00:04:07.140
+aqui se o nome, ele foi persistido de acordo com esse valor alterado, tá, e não com o
+
+43
+00:04:07.140 --> 00:04:13.660
+valor antigo, e é isso, o evento de update, né, quando nós recebermos um evento em que
+
+44
+00:04:13.660 --> 00:04:18.020
+o operation é update, eu acho que um teste bem legal para nós fazermos é exatamente
+
+45
+00:04:18.020 --> 00:04:23.100
+esse daqui, tá, muito simples, bem semelhante ao de criação de registro, eu espero que
+
+46
+00:04:23.100 --> 00:04:25.740
+você esteja gostando e nós nos vemos na nossa próxima aula.
+

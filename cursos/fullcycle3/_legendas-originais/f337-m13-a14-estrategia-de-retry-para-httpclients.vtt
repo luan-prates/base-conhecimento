@@ -1,0 +1,1698 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.000
+Olá, seja muito bem-vindo a mais uma aula aqui do nosso curso.
+
+2
+00:00:03.000 --> 00:00:06.000
+E para finalizar esse assunto sobre HTTP Clients,
+
+3
+00:00:06.000 --> 00:00:08.000
+eu gostaria de trazer o último conceito,
+
+4
+00:00:08.000 --> 00:00:10.000
+que é o conceito de retries.
+
+5
+00:00:10.000 --> 00:00:13.000
+Nós já vimos os retries para os nossos consumidores de eventos,
+
+6
+00:00:13.000 --> 00:00:16.000
+os consumidores de mensagens do Kafka.
+
+7
+00:00:16.000 --> 00:00:20.000
+Nós já entendemos como funciona, nós vimos aí que nós teremos
+
+8
+00:00:20.000 --> 00:00:23.000
+uma instância para cada tópico específico,
+
+9
+00:00:23.000 --> 00:00:26.000
+uma instância do consumidor para cada tópico, né?
+
+10
+00:00:26.000 --> 00:00:29.000
+E cada consumidor é responsável por criar o seu próprio tópico,
+
+11
+00:00:29.000 --> 00:00:33.000
+caso não exista, temos ali um delay no processamento de cada retry,
+
+12
+00:00:33.000 --> 00:00:36.000
+então nossa aplicação já está bastante resiliente.
+
+13
+00:00:36.000 --> 00:00:40.000
+Porém, tem um outro ponto que nós conseguimos adicionar mais resiliência,
+
+14
+00:00:40.000 --> 00:00:42.000
+que seria nos HTTP Clients.
+
+15
+00:00:42.000 --> 00:00:46.000
+Talvez, para esse cenário específico com o qual nós estamos trabalhando,
+
+16
+00:00:46.000 --> 00:00:51.000
+não faça tanto sentido ter esses retries no nosso HTTP Client, tá?
+
+17
+00:00:51.000 --> 00:00:54.000
+Porém, em muitos casos, na maioria dos cenários,
+
+18
+00:00:54.000 --> 00:00:57.000
+faz sentido ter esses retries, como processamento em batch,
+
+19
+00:00:57.000 --> 00:01:01.000
+ou então uma API que precisa fazer uma chamada HTTP para uma outra API.
+
+20
+00:01:01.000 --> 00:01:06.000
+É muito importante nós adicionarmos esses retries para essas chamadas, tá?
+
+21
+00:01:06.000 --> 00:01:10.000
+Bom, então vamos entender como nós podemos fazer isso da forma mais simples
+
+22
+00:01:10.000 --> 00:01:13.000
+e recomendado, inclusive, pela Microsoft.
+
+23
+00:01:13.000 --> 00:01:16.000
+Vamos navegar aqui até o nosso projeto de HTTP Clients.
+
+24
+00:01:16.000 --> 00:01:19.000
+E para que a gente consiga utilizar esses retries,
+
+25
+00:01:19.000 --> 00:01:21.000
+criar isso de uma forma mais simples,
+
+26
+00:01:21.000 --> 00:01:24.000
+nós vamos utilizar um package muito interessante,
+
+27
+00:01:24.000 --> 00:01:26.000
+que é o package Polly.
+
+28
+00:01:26.000 --> 00:01:30.000
+Ele é bastante famoso e nós podemos utilizar ele em diversos cenários,
+
+29
+00:01:30.000 --> 00:01:33.000
+não somente para HTTP Clients, tá?
+
+30
+00:01:33.000 --> 00:01:36.000
+Porém, nós vamos utilizar um package específico, né,
+
+31
+00:01:36.000 --> 00:01:40.000
+que ele encapsula a lógica de retries utilizando o policy,
+
+32
+00:01:40.000 --> 00:01:44.000
+mas é direcionado para HTTP, para os nossos clients.
+
+33
+00:01:44.000 --> 00:01:48.000
+E esse package é o seguinte, eu vou copiar ele aqui
+
+34
+00:01:48.000 --> 00:01:51.000
+e vou adicionar aqui no nosso projeto, tá?
+
+35
+00:01:51.000 --> 00:01:53.000
+Deixa eu adicionar ele aqui.
+
+36
+00:01:54.000 --> 00:01:56.000
+Microsoft Extensions HTTP Polly,
+
+37
+00:01:56.000 --> 00:02:01.000
+e eu estou utilizando aqui a versão 7.0.14, beleza?
+
+38
+00:02:01.000 --> 00:02:04.000
+Então, esse package aqui vai nos ajudar bastante.
+
+39
+00:02:04.000 --> 00:02:05.000
+Vamos lá.
+
+40
+00:02:05.000 --> 00:02:07.000
+Para que a gente consiga configurar esses retries,
+
+41
+00:02:07.000 --> 00:02:12.000
+nós vamos trabalhar aqui na nossa classe Service Registration Extensions.
+
+42
+00:02:12.000 --> 00:02:16.000
+E nós adicionamos esses retries criando policies, tá?
+
+43
+00:02:16.000 --> 00:02:18.000
+Nós podemos ter diversas policies,
+
+44
+00:02:18.000 --> 00:02:21.000
+e essas policies, elas de fato contêm a definição
+
+45
+00:02:21.000 --> 00:02:24.000
+de como deve ser essa estratégia de retry, tá?
+
+46
+00:02:24.000 --> 00:02:27.000
+Então, eu vou adicionar aqui um método privado nessa classe,
+
+47
+00:02:27.000 --> 00:02:30.000
+onde nós vamos criar essa policy.
+
+48
+00:02:30.000 --> 00:02:33.000
+Nós teremos aqui, podemos colocar esse método como estático,
+
+49
+00:02:33.000 --> 00:02:36.000
+e ele vai retornar uma async policy, tá?
+
+50
+00:02:36.000 --> 00:02:38.000
+Uma policy assíncrona.
+
+51
+00:02:38.000 --> 00:02:42.000
+E aqui nós precisamos colocar no HTTP response message
+
+52
+00:02:42.000 --> 00:02:44.000
+como sendo tipo genérico,
+
+53
+00:02:44.000 --> 00:02:49.000
+e nós teremos o nome do método que será getRetryPolicy.
+
+54
+00:02:50.000 --> 00:02:52.000
+Beleza.
+
+55
+00:02:52.000 --> 00:02:55.000
+Bom, para que a gente consiga criar essa policy,
+
+56
+00:02:55.000 --> 00:03:01.000
+nós precisamos utilizar aqui um HTTP Policy Extensions.
+
+57
+00:03:01.000 --> 00:03:04.000
+E aqui nós vamos ter os métodos que nós podemos configurar.
+
+58
+00:03:04.000 --> 00:03:08.000
+O primeiro deles é o handleTransientHttpError, tá?
+
+59
+00:03:08.000 --> 00:03:11.000
+Esse método aqui, ele é muito importante,
+
+60
+00:03:11.000 --> 00:03:13.000
+porque nós estamos dizendo que, olha,
+
+61
+00:03:13.000 --> 00:03:17.000
+para chamadas HTTP que fazem parte
+
+62
+00:03:17.000 --> 00:03:21.000
+ou que foram chamadas por um client que utiliza essa policy,
+
+63
+00:03:21.000 --> 00:03:23.000
+é para você manipular,
+
+64
+00:03:23.000 --> 00:03:27.000
+essa policy vai manipular esses erros transientes.
+
+65
+00:03:27.000 --> 00:03:29.000
+E o que são esses erros transientes?
+
+66
+00:03:29.000 --> 00:03:32.000
+Se nós olharmos aqui a documentação desse método,
+
+67
+00:03:32.000 --> 00:03:34.000
+nós teremos o seguinte.
+
+68
+00:03:34.000 --> 00:03:39.000
+As condições configuradas para serem manipuladas por essa policy são
+
+69
+00:03:39.000 --> 00:03:42.000
+erros de network, então erros de rede, né,
+
+70
+00:03:42.000 --> 00:03:45.000
+às vezes acontecer uma falha ali na rede
+
+71
+00:03:45.000 --> 00:03:47.000
+onde a sua aplicação está rodando,
+
+72
+00:03:47.000 --> 00:03:51.000
+você não conseguiu se conectar, se comunicar com o servidor.
+
+73
+00:03:51.000 --> 00:03:55.000
+Então esse erro aqui, ele vai ser manipulado por essa policy.
+
+74
+00:03:55.000 --> 00:04:00.000
+Erros da casa 500 também serão manipulados por essa policy.
+
+75
+00:04:00.000 --> 00:04:03.000
+E erros da casa 408, melhor dizendo, não da casa, né,
+
+76
+00:04:03.000 --> 00:04:08.000
+erros 408 que são os erros de requestTimeout.
+
+77
+00:04:08.000 --> 00:04:10.000
+E bom, o que isso significa?
+
+78
+00:04:10.000 --> 00:04:12.000
+Isso significa que qualquer outro erro,
+
+79
+00:04:12.000 --> 00:04:14.000
+qualquer outro status code,
+
+80
+00:04:14.000 --> 00:04:17.000
+400, 404, 401 e assim por diante,
+
+81
+00:04:17.000 --> 00:04:20.000
+eles não serão manipulados por essa policy.
+
+82
+00:04:20.000 --> 00:04:23.000
+Então se nós colocarmos aqui uma lógica de retry,
+
+83
+00:04:23.000 --> 00:04:27.000
+esse retry vai ser aplicado somente para essas condições,
+
+84
+00:04:27.000 --> 00:04:32.000
+para erros na rede, erros na casa 500 e erros 408.
+
+85
+00:04:32.000 --> 00:04:33.000
+Beleza?
+
+86
+00:04:33.000 --> 00:04:36.000
+Mas você pode se perguntar, e se eu quiser também fazer o retry
+
+87
+00:04:36.000 --> 00:04:38.000
+para algum outro tipo de erro?
+
+88
+00:04:38.000 --> 00:04:39.000
+Sem problemas, tá?
+
+89
+00:04:39.000 --> 00:04:42.000
+Aí você pode utilizar esse rresults.
+
+90
+00:04:42.000 --> 00:04:44.000
+E aí utilizando esse rresults,
+
+91
+00:04:44.000 --> 00:04:46.000
+você vai ter aqui o seu message
+
+92
+00:04:46.000 --> 00:04:48.000
+e você vai configurar a condição.
+
+93
+00:04:48.000 --> 00:04:50.000
+Message, status code,
+
+94
+00:04:50.000 --> 00:04:53.000
+e aí você pode colocar aqui igual a,
+
+95
+00:04:53.000 --> 00:04:56.000
+vamos edificar aqui, farbidden, por exemplo, 403.
+
+96
+00:04:56.000 --> 00:04:59.000
+Então você pode colocar a lógica que você quiser aqui.
+
+97
+00:04:59.000 --> 00:05:02.000
+Mas eu acho que esse handle transiente HTTP error aqui
+
+98
+00:05:02.000 --> 00:05:04.000
+é o que faz mais sentido, tá?
+
+99
+00:05:04.000 --> 00:05:08.000
+Nós queremos aí fazer essas tentativas nesses casos,
+
+100
+00:05:08.000 --> 00:05:11.000
+até porque se nós temos o erro 400,
+
+101
+00:05:11.000 --> 00:05:13.000
+dizendo que a mensagem é inválida, por exemplo,
+
+102
+00:05:13.000 --> 00:05:15.000
+dizendo que o request é inválido,
+
+103
+00:05:15.000 --> 00:05:17.000
+por que nós vamos tentar novamente?
+
+104
+00:05:17.000 --> 00:05:19.000
+O request vai continuar sendo inválido, tá?
+
+105
+00:05:19.000 --> 00:05:22.000
+Na maioria dos casos, a não ser que a gente tenha ali
+
+106
+00:05:22.000 --> 00:05:24.000
+uma validação que depende de uma informação
+
+107
+00:05:24.000 --> 00:05:27.000
+que ela pode ser adicionada posteriormente
+
+108
+00:05:27.000 --> 00:05:29.000
+enquanto essas chamadas estão sendo feitas.
+
+109
+00:05:29.000 --> 00:05:31.000
+Mas, via de regra,
+
+110
+00:05:31.000 --> 00:05:34.000
+nós queremos fazer retry desses erros específicos.
+
+111
+00:05:34.000 --> 00:05:36.000
+E para a gente configurar esse retry,
+
+112
+00:05:36.000 --> 00:05:40.000
+nós temos o método waitAndRetryAsync.
+
+113
+00:05:40.000 --> 00:05:42.000
+Nós vamos utilizar o async,
+
+114
+00:05:42.000 --> 00:05:45.000
+porque nós estamos trabalhando aqui com uma pólice assíncrona.
+
+115
+00:05:45.000 --> 00:05:47.000
+E aqui o primeiro método que nós temos,
+
+116
+00:05:47.000 --> 00:05:50.000
+ou o primeiro parâmetro, é a quantidade de retries, tá?
+
+117
+00:05:50.000 --> 00:05:52.000
+Você pode colocar aí 5, por exemplo, 3,
+
+118
+00:05:52.000 --> 00:05:54.000
+seja lá qual for o valor.
+
+119
+00:05:54.000 --> 00:05:56.000
+Para esse cenário específico aqui,
+
+120
+00:05:56.000 --> 00:05:57.000
+eu vou colocar só 2, tá?
+
+121
+00:05:57.000 --> 00:05:58.000
+Por quê?
+
+122
+00:05:58.000 --> 00:05:59.000
+Porque nós não queremos,
+
+123
+00:05:59.000 --> 00:06:01.000
+como eu já expliquei lá no módulo
+
+124
+00:06:01.000 --> 00:06:03.000
+que eu falei sobre retries,
+
+125
+00:06:03.000 --> 00:06:05.000
+nós não queremos que ali
+
+126
+00:06:05.000 --> 00:06:07.000
+o consumidor do tópico principal
+
+127
+00:06:07.000 --> 00:06:10.000
+fique muito tempo com uma mensagem, né?
+
+128
+00:06:10.000 --> 00:06:13.000
+Então, se nós colocarmos aqui 6 retries, por exemplo,
+
+129
+00:06:13.000 --> 00:06:15.000
+nós ficaremos com aquela mensagem parada
+
+130
+00:06:15.000 --> 00:06:17.000
+tentando processar aquela mensagem várias vezes,
+
+131
+00:06:17.000 --> 00:06:19.000
+o nosso consumidor ficará parado
+
+132
+00:06:19.000 --> 00:06:21.000
+e as outras mensagens que, às vezes,
+
+133
+00:06:21.000 --> 00:06:23.000
+podem ser processadas,
+
+134
+00:06:23.000 --> 00:06:25.000
+elas não serão processadas,
+
+135
+00:06:25.000 --> 00:06:27.000
+elas ficarão paradas na fila.
+
+136
+00:06:27.000 --> 00:06:29.000
+Então, nós vamos colocar aqui 2.
+
+137
+00:06:29.000 --> 00:06:31.000
+Isso aqui, inclusive, pode ser um parâmetro
+
+138
+00:06:31.000 --> 00:06:33.000
+que nós podemos colocar aqui
+
+139
+00:06:33.000 --> 00:06:35.000
+e receber essa quantidade como parâmetro.
+
+140
+00:06:35.000 --> 00:06:38.000
+Enfim, aí você pode utilizar a sua imaginação
+
+141
+00:06:38.000 --> 00:06:41.000
+de acordo, claro, com as suas necessidades.
+
+142
+00:06:41.000 --> 00:06:43.000
+Aqui eu vou colocar só 2.
+
+143
+00:06:43.000 --> 00:06:45.000
+O segundo método que nós temos aqui
+
+144
+00:06:45.000 --> 00:06:47.000
+é o seguinte,
+
+145
+00:06:47.000 --> 00:06:49.000
+a segunda, desculpa,
+
+146
+00:06:49.000 --> 00:06:50.000
+é o segundo argumento.
+
+147
+00:06:50.000 --> 00:06:52.000
+Nós temos o Sleep Duration Provider,
+
+148
+00:06:52.000 --> 00:06:54.000
+que é uma função
+
+149
+00:06:54.000 --> 00:06:56.000
+que ela vai receber aqui um argumento
+
+150
+00:06:56.000 --> 00:06:58.000
+do tipo inteiro
+
+151
+00:06:58.000 --> 00:07:00.000
+e esse argumento do tipo inteiro
+
+152
+00:07:00.000 --> 00:07:02.000
+vai determinar em qual iteração que está,
+
+153
+00:07:02.000 --> 00:07:04.000
+em qual retry que está.
+
+154
+00:07:04.000 --> 00:07:06.000
+Então, se nós estivermos no primeiro retry, será 1.
+
+155
+00:07:06.000 --> 00:07:08.000
+Se nós estivermos no segundo, será 2
+
+156
+00:07:08.000 --> 00:07:10.000
+e assim por diante.
+
+157
+00:07:10.000 --> 00:07:12.000
+Então, tem, inclusive, aqui toda a descrição
+
+158
+00:07:12.000 --> 00:07:14.000
+e é bem parecido com
+
+159
+00:07:14.000 --> 00:07:16.000
+o que nós criamos, eu acho,
+
+160
+00:07:16.000 --> 00:07:18.000
+aqui no nosso message,
+
+161
+00:07:18.000 --> 00:07:20.000
+se eu não estou enganado.
+
+162
+00:07:20.000 --> 00:07:22.000
+Deixa eu verificar aqui no Builder,
+
+163
+00:07:22.000 --> 00:07:24.000
+o nosso Kafka Consumer Builder
+
+164
+00:07:24.000 --> 00:07:26.000
+seria esse índex aqui do nosso retry.
+
+165
+00:07:26.000 --> 00:07:28.000
+A mesma coisa.
+
+166
+00:07:28.000 --> 00:07:30.000
+Então, como nós faremos isso?
+
+167
+00:07:30.000 --> 00:07:32.000
+Nós vamos ter aqui esse argumento, que será
+
+168
+00:07:32.000 --> 00:07:34.000
+o retryAttempt, nós poderíamos
+
+169
+00:07:34.000 --> 00:07:36.000
+colocar índex, retry, qualquer outra coisa,
+
+170
+00:07:36.000 --> 00:07:38.000
+eu vou colocar aqui retryAttempt
+
+171
+00:07:38.000 --> 00:07:40.000
+e nós vamos criar um
+
+172
+00:07:40.000 --> 00:07:42.000
+backoff exponencial, assim como nós fizemos
+
+173
+00:07:42.000 --> 00:07:44.000
+também para os nossos
+
+174
+00:07:44.000 --> 00:07:46.000
+consumidores, ou seja, nós vamos
+
+175
+00:07:46.000 --> 00:07:48.000
+utilizar aqui uma função exponencial.
+
+176
+00:07:48.000 --> 00:07:50.000
+Para isso, nós vamos utilizar
+
+177
+00:07:50.000 --> 00:07:52.000
+Math.Pol
+
+178
+00:07:52.000 --> 00:07:54.000
+que é
+
+179
+00:07:54.000 --> 00:07:56.000
+potência, nós vamos utilizar
+
+180
+00:07:56.000 --> 00:07:58.000
+aqui a base 2 e vamos criar
+
+181
+00:07:58.000 --> 00:08:00.000
+um retryAttempt.
+
+182
+00:08:00.000 --> 00:08:02.000
+Porém, nós esperamos
+
+183
+00:08:02.000 --> 00:08:04.000
+aqui um timespan, então nós vamos
+
+184
+00:08:04.000 --> 00:08:06.000
+encapsular isso daqui dentro de um
+
+185
+00:08:06.000 --> 00:08:08.000
+timespan
+
+186
+00:08:08.000 --> 00:08:10.000
+from seconds,
+
+187
+00:08:10.000 --> 00:08:12.000
+estamos trabalhando aqui com segundos, tá?
+
+188
+00:08:14.000 --> 00:08:16.000
+E, beleza.
+
+189
+00:08:16.000 --> 00:08:18.000
+Agora temos aqui o nosso retry
+
+190
+00:08:18.000 --> 00:08:20.000
+configurado. Deixa eu só ajustar aqui,
+
+191
+00:08:20.000 --> 00:08:22.000
+deixa eu fechar para ficar um pouco mais organizado.
+
+192
+00:08:22.000 --> 00:08:24.000
+Beleza. A lógica
+
+193
+00:08:24.000 --> 00:08:26.000
+é muito parecida com aquela do nosso
+
+194
+00:08:26.000 --> 00:08:28.000
+consumidor. Então nós já temos aqui
+
+195
+00:08:28.000 --> 00:08:30.000
+configurado o nosso wait and
+
+196
+00:08:30.000 --> 00:08:32.000
+retry e agora nós precisamos
+
+197
+00:08:32.000 --> 00:08:34.000
+configurar ou adicionar
+
+198
+00:08:34.000 --> 00:08:36.000
+essa policy
+
+199
+00:08:36.000 --> 00:08:38.000
+no nosso HTTP client.
+
+200
+00:08:38.000 --> 00:08:40.000
+Nós poderíamos aqui adicionar algumas outras
+
+201
+00:08:40.000 --> 00:08:42.000
+opções. Nós temos também a parte
+
+202
+00:08:42.000 --> 00:08:44.000
+de Circuit Breaker, que eu não vou
+
+203
+00:08:44.000 --> 00:08:46.000
+entrar em detalhes, mas que também é interessante.
+
+204
+00:08:46.000 --> 00:08:48.000
+Eu sugiro que você dê uma olhada na documentação
+
+205
+00:08:48.000 --> 00:08:50.000
+da Microsoft, tá? Inclusive
+
+206
+00:08:50.000 --> 00:08:52.000
+estou com essa documentação aqui aberta.
+
+207
+00:08:52.000 --> 00:08:54.000
+Nós temos aqui
+
+208
+00:08:54.000 --> 00:08:56.000
+primeiro, implementando chamadas
+
+209
+00:08:56.000 --> 00:08:58.000
+HTTP,
+
+210
+00:08:58.000 --> 00:09:00.000
+retry de chamadas HTTP
+
+211
+00:09:00.000 --> 00:09:02.000
+com backoff exponencial. Temos
+
+212
+00:09:02.000 --> 00:09:04.000
+toda essa explicação, o método que nós
+
+213
+00:09:04.000 --> 00:09:06.000
+criamos, tá? Tá tudo aqui.
+
+214
+00:09:06.000 --> 00:09:08.000
+E nós temos também o Circuit Breaker
+
+215
+00:09:08.000 --> 00:09:10.000
+Circuit Breaker
+
+216
+00:09:10.000 --> 00:09:12.000
+Pattern, que é um pattern bem interessante
+
+217
+00:09:12.000 --> 00:09:14.000
+também, porque
+
+218
+00:09:14.000 --> 00:09:16.000
+se nós tivermos aí, por exemplo, vários
+
+219
+00:09:16.000 --> 00:09:18.000
+consumidores, várias instâncias de um único consumidor
+
+220
+00:09:18.000 --> 00:09:20.000
+e todas essas instâncias
+
+221
+00:09:20.000 --> 00:09:22.000
+elas estão recebendo
+
+222
+00:09:22.000 --> 00:09:24.000
+um retorno de erro, um status code
+
+223
+00:09:24.000 --> 00:09:26.000
+de erro das chamadas HTTP,
+
+224
+00:09:26.000 --> 00:09:28.000
+significa provavelmente que essa
+
+225
+00:09:28.000 --> 00:09:30.000
+API, ela está
+
+226
+00:09:30.000 --> 00:09:32.000
+com algum problema, e se nós
+
+227
+00:09:32.000 --> 00:09:34.000
+ficarmos enviando mais e mais
+
+228
+00:09:34.000 --> 00:09:36.000
+chamadas, fazendo essas retentativas,
+
+229
+00:09:36.000 --> 00:09:38.000
+nós vamos estar quase que criando
+
+230
+00:09:38.000 --> 00:09:40.000
+um ataque
+
+231
+00:09:40.000 --> 00:09:42.000
+DOS, né? Inclusive
+
+232
+00:09:42.000 --> 00:09:44.000
+é o que fala aqui na documentação,
+
+233
+00:09:44.000 --> 00:09:46.000
+tá? Então a nossa aplicação pode
+
+234
+00:09:46.000 --> 00:09:48.000
+estar gerando esse ataque DOS
+
+235
+00:09:48.000 --> 00:09:50.000
+se nós utilizarmos esses
+
+236
+00:09:50.000 --> 00:09:52.000
+retros sem cuidado.
+
+237
+00:09:52.000 --> 00:09:54.000
+Então nós temos esse
+
+238
+00:09:54.000 --> 00:09:56.000
+pattern, que é o de Circuit Breaker
+
+239
+00:09:56.000 --> 00:09:58.000
+que ele possibilita nós configurarmos
+
+240
+00:09:58.000 --> 00:10:00.000
+aqui uma quantidade específica de
+
+241
+00:10:00.000 --> 00:10:02.000
+retros que deverão acontecer, e aí
+
+242
+00:10:02.000 --> 00:10:04.000
+depois a aplicação ela para de fazer
+
+243
+00:10:04.000 --> 00:10:06.000
+esses retros por algum tempo, ela
+
+244
+00:10:06.000 --> 00:10:08.000
+retorna imediatamente
+
+245
+00:10:08.000 --> 00:10:10.000
+uma exceção, e espera
+
+246
+00:10:10.000 --> 00:10:12.000
+por alguns segundos, e depois ela retorna
+
+247
+00:10:12.000 --> 00:10:14.000
+a fazer a chamada de fato, tá?
+
+248
+00:10:14.000 --> 00:10:16.000
+Pra dar tempo de esse
+
+249
+00:10:16.000 --> 00:10:18.000
+serviço com o qual nós estamos querendo nos
+
+250
+00:10:18.000 --> 00:10:20.000
+comunicar se recupere. Então
+
+251
+00:10:20.000 --> 00:10:22.000
+sugiro que você dê uma olhada, nós não
+
+252
+00:10:22.000 --> 00:10:24.000
+vamos implementar aqui, nós vamos criar
+
+253
+00:10:24.000 --> 00:10:26.000
+essa retry, essa policy, melhor
+
+254
+00:10:26.000 --> 00:10:28.000
+dizendo desse jeito, um pouco mais simples
+
+255
+00:10:28.000 --> 00:10:30.000
+e pra nós utilizarmos
+
+256
+00:10:30.000 --> 00:10:32.000
+essa policy, basta nós virmos aqui
+
+257
+00:10:32.000 --> 00:10:34.000
+e darmos um
+
+258
+00:10:34.000 --> 00:10:36.000
+HTTP Policy Render
+
+259
+00:10:36.000 --> 00:10:38.000
+passando o nosso GET retry
+
+260
+00:10:38.000 --> 00:10:40.000
+policy, tá? Então nós vamos adicionar
+
+261
+00:10:40.000 --> 00:10:42.000
+esse cara aqui, tanto
+
+262
+00:10:42.000 --> 00:10:44.000
+para o nosso Admin Catalog Client
+
+263
+00:10:44.000 --> 00:10:46.000
+como também para o nosso
+
+264
+00:10:46.000 --> 00:10:48.000
+Client de Autenticação, tá?
+
+265
+00:10:48.000 --> 00:10:50.000
+Nós queremos retry nesses dois
+
+266
+00:10:50.000 --> 00:10:52.000
+nesses dois cenários. Bom
+
+267
+00:10:52.000 --> 00:10:54.000
+eu disse que nós poderemos utilizar aqui um parâmetro
+
+268
+00:10:54.000 --> 00:10:56.000
+vamos utilizar, né? Vamos colocar
+
+269
+00:10:56.000 --> 00:10:58.000
+aqui a retry
+
+270
+00:11:00.000 --> 00:11:02.000
+count, né? A quantidade de retry
+
+271
+00:11:02.000 --> 00:11:04.000
+e nós vamos passar
+
+272
+00:11:04.000 --> 00:11:06.000
+aqui esse retry count
+
+273
+00:11:06.000 --> 00:11:08.000
+e bom, pra o nosso
+
+274
+00:11:08.000 --> 00:11:10.000
+Admin Catalog Client nós queremos só
+
+275
+00:11:10.000 --> 00:11:12.000
+dois retry, porque nós não queremos
+
+276
+00:11:12.000 --> 00:11:14.000
+aguardar muito tempo ou
+
+277
+00:11:14.000 --> 00:11:16.000
+fazer essa tentativa de uma mensagem
+
+278
+00:11:16.000 --> 00:11:18.000
+várias vezes em um único consumidor
+
+279
+00:11:18.000 --> 00:11:20.000
+então nós vamos colocar só dois
+
+280
+00:11:20.000 --> 00:11:22.000
+porém para a autenticação que acontece
+
+281
+00:11:22.000 --> 00:11:24.000
+uma única vez a cada 5 minutos
+
+282
+00:11:24.000 --> 00:11:26.000
+caso seja esse o período
+
+283
+00:11:26.000 --> 00:11:28.000
+configurado de expiração para o nosso
+
+284
+00:11:28.000 --> 00:11:30.000
+token, nós podemos deixar
+
+285
+00:11:30.000 --> 00:11:32.000
+um valor maior, nós podemos fazer
+
+286
+00:11:32.000 --> 00:11:34.000
+5 tentativas, tá? Pra que a gente
+
+287
+00:11:34.000 --> 00:11:36.000
+consiga obter esse
+
+288
+00:11:36.000 --> 00:11:38.000
+Axis Token que nós não estaremos impactando
+
+289
+00:11:38.000 --> 00:11:40.000
+a nossa aplicação
+
+290
+00:11:40.000 --> 00:11:42.000
+Beleza? Então nós já temos aqui o nosso
+
+291
+00:11:42.000 --> 00:11:44.000
+retry policy e um
+
+292
+00:11:44.000 --> 00:11:46.000
+outro, um último ponto que
+
+293
+00:11:46.000 --> 00:11:48.000
+eu gostaria de trazer aqui
+
+294
+00:11:48.000 --> 00:11:50.000
+vamos navegar até
+
+295
+00:11:50.000 --> 00:11:52.000
+o nosso client
+
+296
+00:11:52.000 --> 00:11:54.000
+de autenticação e eu
+
+297
+00:11:54.000 --> 00:11:56.000
+não sei se você lembra, mas nas aulas anteriores
+
+298
+00:11:56.000 --> 00:11:58.000
+quando nós copiamos esse código lá do
+
+299
+00:11:58.000 --> 00:12:00.000
+Postman, nós tínhamos a
+
+300
+00:12:00.000 --> 00:12:02.000
+seguinte linha de código aqui que eu acabei removendo
+
+301
+00:12:02.000 --> 00:12:04.000
+que é o Ensure Success Status
+
+302
+00:12:04.000 --> 00:12:06.000
+Code, tá? Eu removi porque
+
+303
+00:12:06.000 --> 00:12:08.000
+não era o momento de nós falarmos sobre aquilo, mas
+
+304
+00:12:08.000 --> 00:12:10.000
+vou dar uma pincelada aqui nesse conceito
+
+305
+00:12:10.000 --> 00:12:12.000
+quando nós enviamos uma chamada
+
+306
+00:12:12.000 --> 00:12:14.000
+HTTP e nós obtemos uma resposta
+
+307
+00:12:14.000 --> 00:12:16.000
+não quer dizer necessariamente
+
+308
+00:12:16.000 --> 00:12:18.000
+que essa é uma resposta de sucesso, tá?
+
+309
+00:12:18.000 --> 00:12:20.000
+Por exemplo, antes de nós
+
+310
+00:12:20.000 --> 00:12:22.000
+se nós não
+
+311
+00:12:22.000 --> 00:12:24.000
+passarmos aqui um username
+
+312
+00:12:24.000 --> 00:12:26.000
+e um password válidos, nós iremos
+
+313
+00:12:26.000 --> 00:12:28.000
+receber provavelmente um 401 ou
+
+314
+00:12:28.000 --> 00:12:30.000
+403. Nesse caso
+
+315
+00:12:30.000 --> 00:12:32.000
+nós não teremos uma exceção aqui
+
+316
+00:12:32.000 --> 00:12:34.000
+porém esse response
+
+317
+00:12:34.000 --> 00:12:36.000
+ele estará com status
+
+318
+00:12:36.000 --> 00:12:38.000
+code 403 ou 401
+
+319
+00:12:38.000 --> 00:12:40.000
+tá? E no momento
+
+320
+00:12:40.000 --> 00:12:42.000
+de nós lermos o content
+
+321
+00:12:42.000 --> 00:12:44.000
+aí sim nós provavelmente teremos uma exceção
+
+322
+00:12:44.000 --> 00:12:46.000
+porque nós não conseguiremos
+
+323
+00:12:46.000 --> 00:12:48.000
+fazer a serialização
+
+324
+00:12:48.000 --> 00:12:50.000
+a deserialização para
+
+325
+00:12:50.000 --> 00:12:52.000
+Autentication Response Model
+
+326
+00:12:52.000 --> 00:12:54.000
+e nós às vezes não vamos saber o motivo
+
+327
+00:12:54.000 --> 00:12:56.000
+tá? Então é interessante
+
+328
+00:12:56.000 --> 00:12:58.000
+nós colocarmos aqui, fazemos
+
+329
+00:12:58.000 --> 00:13:00.000
+essa chamada explicitamente
+
+330
+00:13:00.000 --> 00:13:02.000
+Ensure Success Status Code
+
+331
+00:13:02.000 --> 00:13:04.000
+pelo fato de
+
+332
+00:13:04.000 --> 00:13:06.000
+nós temos uma lógica aqui dentro
+
+333
+00:13:06.000 --> 00:13:08.000
+que garante que
+
+334
+00:13:08.000 --> 00:13:10.000
+qualquer status de erro
+
+335
+00:13:10.000 --> 00:13:12.000
+vai fazer com que a nossa aplicação lance uma exceção
+
+336
+00:13:12.000 --> 00:13:14.000
+lance uma exceção específica
+
+337
+00:13:14.000 --> 00:13:16.000
+mostrando qual que é
+
+338
+00:13:16.000 --> 00:13:18.000
+o status code e nos
+
+339
+00:13:18.000 --> 00:13:20.000
+informando também algumas outras
+
+340
+00:13:20.000 --> 00:13:22.000
+dados importantes
+
+341
+00:13:22.000 --> 00:13:24.000
+pra nós entendermos o problema, tá?
+
+342
+00:13:24.000 --> 00:13:26.000
+Então esse Ensure Success Status
+
+343
+00:13:26.000 --> 00:13:28.000
+Code aqui, ele é bem importante
+
+344
+00:13:28.000 --> 00:13:30.000
+se nós dermos uma olhada aqui, nós temos o seguinte
+
+345
+00:13:30.000 --> 00:13:32.000
+se não é um status
+
+346
+00:13:32.000 --> 00:13:34.000
+status code de sucesso, ele vai
+
+347
+00:13:34.000 --> 00:13:36.000
+lançar esse HTTP
+
+348
+00:13:36.000 --> 00:13:38.000
+Request Exception
+
+349
+00:13:38.000 --> 00:13:40.000
+então se nós quisermos manipular
+
+350
+00:13:40.000 --> 00:13:42.000
+um tipo específico de erro
+
+351
+00:13:42.000 --> 00:13:44.000
+basta nós colocarmos esse código aqui
+
+352
+00:13:44.000 --> 00:13:46.000
+encapsulado num
+
+353
+00:13:46.000 --> 00:13:48.000
+trycat e aí nós vamos manipular
+
+354
+00:13:48.000 --> 00:13:50.000
+as exceções do tipo
+
+355
+00:13:50.000 --> 00:13:52.000
+HTTP Request Exception
+
+356
+00:13:52.000 --> 00:13:54.000
+e nós vamos ter um status code, tá?
+
+357
+00:13:54.000 --> 00:13:56.000
+Então se nós
+
+358
+00:13:56.000 --> 00:13:58.000
+deixa eu verificar aqui se nós conseguimos
+
+359
+00:13:58.000 --> 00:14:00.000
+criar uma instância desse cara
+
+360
+00:14:00.000 --> 00:14:02.000
+nós teremos uma exceção
+
+361
+00:14:02.000 --> 00:14:04.000
+do tipo HTTP
+
+362
+00:14:04.000 --> 00:14:06.000
+Request Exception
+
+363
+00:14:06.000 --> 00:14:08.000
+vamos verificar aqui se eu consigo declará-la
+
+364
+00:14:08.000 --> 00:14:10.000
+dessa forma, beleza
+
+365
+00:14:10.000 --> 00:14:12.000
+e aí nós podemos
+
+366
+00:14:12.000 --> 00:14:14.000
+verificar qual é o status code
+
+367
+00:14:14.000 --> 00:14:16.000
+que nós recebemos na nossa chamada
+
+368
+00:14:16.000 --> 00:14:18.000
+a partir dessa exceção específica
+
+369
+00:14:18.000 --> 00:14:20.000
+então dessa forma nós conseguimos
+
+370
+00:14:20.000 --> 00:14:22.000
+manipular os erros da forma como nós
+
+371
+00:14:22.000 --> 00:14:24.000
+queremos, e bom
+
+372
+00:14:24.000 --> 00:14:26.000
+se nós quisermos mais detalhes aqui pra entender
+
+373
+00:14:26.000 --> 00:14:28.000
+quais são esses status code
+
+374
+00:14:28.000 --> 00:14:30.000
+de sucesso nós podemos verificar aqui
+
+375
+00:14:30.000 --> 00:14:32.000
+que é uma propriedade que indica que
+
+376
+00:14:32.000 --> 00:14:34.000
+status code deve estar entre 200
+
+377
+00:14:34.000 --> 00:14:36.000
+e 299
+
+378
+00:14:36.000 --> 00:14:38.000
+qualquer outro status code
+
+379
+00:14:38.000 --> 00:14:40.000
+vai indicar um erro, tá?
+
+380
+00:14:40.000 --> 00:14:42.000
+e nesse caso uma exceção será lançada
+
+381
+00:14:42.000 --> 00:14:44.000
+beleza, nós temos aqui já
+
+382
+00:14:44.000 --> 00:14:46.000
+o nosso Ensure Access status code
+
+383
+00:14:46.000 --> 00:14:48.000
+nós não precisamos disso
+
+384
+00:14:48.000 --> 00:14:50.000
+no nosso Admin Catalog Client
+
+385
+00:14:50.000 --> 00:14:52.000
+porque esse método de extensão
+
+386
+00:14:52.000 --> 00:14:54.000
+aqui, esse GetFromJSON
+
+387
+00:14:54.000 --> 00:14:56.000
+Async, se nós observarmos
+
+388
+00:14:56.000 --> 00:14:58.000
+a implementação dele, nós temos
+
+389
+00:14:58.000 --> 00:15:00.000
+aqui uma outra chamada, GetFromJSON
+
+390
+00:15:00.000 --> 00:15:02.000
+Async, nós temos
+
+391
+00:15:02.000 --> 00:15:04.000
+aqui de novo, GetFromJSON
+
+392
+00:15:04.000 --> 00:15:06.000
+Async, e aqui nós temos
+
+393
+00:15:06.000 --> 00:15:08.000
+o Response Ensure status code
+
+394
+00:15:08.000 --> 00:15:10.000
+tá, então internamente
+
+395
+00:15:10.000 --> 00:15:12.000
+nós já temos essa verificação, nós não
+
+396
+00:15:12.000 --> 00:15:14.000
+precisamos de adicioná-la aqui
+
+397
+00:15:14.000 --> 00:15:16.000
+pra outro cenário do Admin Catalog
+
+398
+00:15:16.000 --> 00:15:18.000
+Client, ou melhor, do Authentication
+
+399
+00:15:18.000 --> 00:15:20.000
+Client, nós estamos utilizando
+
+400
+00:15:20.000 --> 00:15:22.000
+aqui o SendAsync, que faz
+
+401
+00:15:22.000 --> 00:15:24.000
+parte do próprio Client, não é o método
+
+402
+00:15:24.000 --> 00:15:26.000
+de extensão, e aí nós
+
+403
+00:15:26.000 --> 00:15:28.000
+precisamos passar esse request aqui
+
+404
+00:15:28.000 --> 00:15:30.000
+que é do tipo
+
+405
+00:15:30.000 --> 00:15:32.000
+FormURLEncoded, então nesse caso
+
+406
+00:15:32.000 --> 00:15:34.000
+nós precisamos fazer dessa forma, nós primeiro
+
+407
+00:15:34.000 --> 00:15:36.000
+fazemos a chamada, verificamos
+
+408
+00:15:36.000 --> 00:15:38.000
+se existe, se o status code
+
+409
+00:15:38.000 --> 00:15:40.000
+é de sucesso, e depois nós lemos
+
+410
+00:15:40.000 --> 00:15:42.000
+a partir do content, então esse
+
+411
+00:15:42.000 --> 00:15:44.000
+método aqui, inclusive, ele
+
+412
+00:15:44.000 --> 00:15:46.000
+é chamado a partir do content, não
+
+413
+00:15:46.000 --> 00:15:48.000
+a partir do response, então
+
+414
+00:15:48.000 --> 00:15:50.000
+se nós tivermos um erro aqui no status code
+
+415
+00:15:50.000 --> 00:15:52.000
+esse ReadFromJSON
+
+416
+00:15:52.000 --> 00:15:54.000
+o SendAsync não fará essa tratativa
+
+417
+00:15:54.000 --> 00:15:56.000
+beleza, então acho que agora nós já
+
+418
+00:15:56.000 --> 00:15:58.000
+finalizamos essa parte sobre HTTP
+
+419
+00:15:58.000 --> 00:16:00.000
+Clients, eu acho que nós
+
+420
+00:16:00.000 --> 00:16:02.000
+aqui abordamos os tópicos
+
+421
+00:16:02.000 --> 00:16:04.000
+mais importantes que serão utilizados
+
+422
+00:16:04.000 --> 00:16:06.000
+aí na maioria dos cenários, tá
+
+423
+00:16:06.000 --> 00:16:08.000
+eu espero que você tenha gostado e
+
+424
+00:16:08.000 --> 00:16:10.000
+nós nos vemos na nossa próxima aula
+

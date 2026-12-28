@@ -1,0 +1,206 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.800
+Salve Dez, beleza? Continuamos essa saga aqui do nosso CodeSweep, nosso
+
+2
+00:00:03.800 --> 00:00:08.480
+admin do catálogo. Na última aula nós criamos o Mediator e vai ser aquele cara
+
+3
+00:00:08.480 --> 00:00:14.680
+que vai coordenar tanto os ouvintes dos eventos e também a publicação desses
+
+4
+00:00:14.680 --> 00:00:18.720
+eventos para que os ouvintes sejam notificados. A gente testou isso na última
+
+5
+00:00:18.720 --> 00:00:23.040
+aula. Acredito que tenha ficado bem claro o que vai acontecer, mas ainda assim a
+
+6
+00:00:23.040 --> 00:00:26.640
+gente vai ter que integrar ele com o Nest, vai acontecer algumas coisas ali na
+
+7
+00:00:26.640 --> 00:00:32.240
+frente. Mas tem algo que a gente precisa se preocupar e é algo muito comum de
+
+8
+00:00:32.240 --> 00:00:40.280
+acontecer. A gente precisa evitar que, às vezes, o método publish pode ser
+
+9
+00:00:40.280 --> 00:00:46.000
+executado com o mesmo agregado ou ficar disparando eventos duplicados e
+
+10
+00:00:46.000 --> 00:00:54.040
+acontecer consequências ruins. Tornar a nossa regra de negócio inconsistente, ter
+
+11
+00:00:54.040 --> 00:00:59.440
+resultados que não são os que a gente espera. Então, nessa aula, nós vamos
+
+12
+00:00:59.440 --> 00:01:04.720
+adicionar um controle para saber os eventos que já foram disparados e os
+
+13
+00:01:04.720 --> 00:01:07.600
+eventos que ainda não foram disparados. Então, toda vez que a gente chama ali o
+
+14
+00:01:07.600 --> 00:01:12.440
+Mediator, ele só vai disparar os novos eventos. Então, bora lá.
+
+15
+00:01:12.440 --> 00:01:19.400
+Chegando aqui no aggregate root, eu vou acrescentar aqui mais um set que vai ser
+
+16
+00:01:19.400 --> 00:01:31.240
+o DispatchedEvents que esse carinha aqui vai armazenar os eventos que foram
+
+17
+00:01:31.240 --> 00:01:38.720
+disparados. Então, a gente vai colocar aqui um
+
+18
+00:01:38.720 --> 00:01:50.960
+novo método que eu vou colocar, que se chama MarkEventAsDispatched. Eu passo, então, o
+
+19
+00:01:50.960 --> 00:01:57.320
+DomainEvent e acrescento ele ali.
+
+20
+00:01:58.320 --> 00:02:09.480
+Então, marquei ele. Aí, eu vou criar o outro método que eu vou colocar, como é que eu vou
+
+21
+00:02:09.480 --> 00:02:29.400
+chamar esse método? Eu vou chamar ele de OneCommittedEvents. Poderia ser um
+
+22
+00:02:29.400 --> 00:02:37.040
+Undispatched também, porque o one acaba dando uma boa impressão. Então, eu quero
+
+23
+00:02:37.040 --> 00:02:42.880
+pegar aqui todos os meus eventos do set. O compile até transformou já para um array.
+
+24
+00:02:42.880 --> 00:02:50.880
+Então, eu quero filtrá-los. Para cada evento que eu tiver, eu quero ver se esse
+
+25
+00:02:50.880 --> 00:02:53.480
+evento
+
+26
+00:02:55.280 --> 00:03:00.160
+não está presente nos eventos que já foram despachados. Então, eu pego aqui os
+
+27
+00:03:00.160 --> 00:03:06.720
+eventos que não foram despachados de fato. Então, vai ter uma pequena mudança
+
+28
+00:03:06.720 --> 00:03:13.680
+aqui, porque nós vamos, em vez de pegar os eventos diretamente, inclusive, isso aqui
+
+29
+00:03:13.680 --> 00:03:20.160
+poderia até ser privado, né? Não está colocando como tudo público. Eu quero pegar
+
+30
+00:03:20.160 --> 00:03:25.440
+somente os eventos que não foram despachados. E aí, toda vez que a gente
+
+31
+00:03:25.440 --> 00:03:30.800
+emitir aqui o evento, na verdade, eu já posso fazer antes aqui. Eu chamo o
+
+32
+00:03:30.800 --> 00:03:37.800
+AggregateRoute, vou marcar o evento como despachado.
+
+33
+00:03:37.800 --> 00:03:47.240
+Eu já quero aproveitar também e acrescentar um método aqui embaixo, porque, claro, a gente pode
+
+34
+00:03:47.240 --> 00:03:50.760
+chegar num nível de complexidade da nossa aplicação, que o agregado ali eu
+
+35
+00:03:50.760 --> 00:03:56.960
+quero limpar todos os eventos que ele tem. Às vezes eu posso querer mexer com ele
+
+36
+00:03:56.960 --> 00:04:02.800
+novamente. É perigoso, né? Tem eventos lá que estão sendo armazenados. Então, eu posso
+
+37
+00:04:02.800 --> 00:04:08.080
+ter um ClearEvents. Vou simplesmente fazer um Clear no Events e no DespatchEvents.
+
+38
+00:04:08.080 --> 00:04:18.320
+Então, isso aqui é mais uma melhoria importante aqui. Deixa eu só ver se eu
+
+39
+00:04:18.320 --> 00:04:24.920
+não esqueci nada. É isso aí. E a gente até poderia acrescentar um
+
+40
+00:04:24.920 --> 00:04:32.320
+teste aqui pra essa parte. Esse aqui é muito simples, né?
+
+41
+00:04:32.320 --> 00:04:38.720
+Fazer um testezinho aqui não faria mal. O Clear aqui também não faria mal, mas
+
+42
+00:04:38.720 --> 00:04:46.560
+agora a gente só vai pegar os eventos que não foram despachados. Até eu tô com um teste
+
+43
+00:04:47.120 --> 00:04:54.880
+rodando aqui, ó. O que interessa mais é o teste que a gente fez na aula anterior.
+
+44
+00:04:55.280 --> 00:05:02.800
+Cadê? É esse aqui mesmo. Porque quando eu vi a IdleMainEvent, eu falei
+
+45
+00:05:02.800 --> 00:05:08.480
+isso aqui não é um teste. É um teste que a gente colocou o stub. Então, ele acabou passando aqui, ó.
+
+46
+00:05:08.480 --> 00:05:16.280
+Aí, a questão que seria legal aqui pra poder fazer o teste, poderia tentar
+
+47
+00:05:16.280 --> 00:05:25.480
+publicar o evento de novo. E aí, o meu teste tem que passar, porque ele não vai
+
+48
+00:05:25.480 --> 00:05:31.560
+disparar o ouvinte novamente. Porque quando ele for tentar publicar, tá marcado
+
+49
+00:05:31.560 --> 00:05:37.720
+esse evento como já publicado. Então, ele não publica de novo. Então, show de bola.
+
+50
+00:05:37.720 --> 00:05:41.240
+Já criamos essa parte aqui. Vamos avançando pra gente poder terminar essa
+
+51
+00:05:41.240 --> 00:05:45.680
+implementação. É isso aí. E até a próxima.
+

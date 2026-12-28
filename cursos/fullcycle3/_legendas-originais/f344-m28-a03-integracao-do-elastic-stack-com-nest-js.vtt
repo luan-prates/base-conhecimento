@@ -1,0 +1,1294 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.300
+Faltas, beleza? Continuamos a saga aqui do nosso CodeFix,
+
+2
+00:00:03.440 --> 00:00:04.600
+ou seja, do catálogo.
+
+3
+00:00:04.740 --> 00:00:09.600
+Agora, vamos fazer toda a configuração aqui do Elastic Stack
+
+4
+00:00:09.740 --> 00:00:13.700
+para que a gente possa capturar os logs do nosso container
+
+5
+00:00:13.840 --> 00:00:15.400
+segundo o que a gente viu na última aula.
+
+6
+00:00:15.540 --> 00:00:18.600
+É bem legal de ver ali que aqueles logs vão para o arquivo
+
+7
+00:00:18.740 --> 00:00:22.400
+e o Docker Logs apenas está pegando o resultado daquilo
+
+8
+00:00:22.540 --> 00:00:26.300
+e entender também como o Linux trabalha com os processos,
+
+9
+00:00:26.440 --> 00:00:27.600
+tudo no arquivo, enfim.
+
+10
+00:00:27.900 --> 00:00:30.560
+Então, nesta aula, nós vamos gerar um Docker Compose
+
+11
+00:00:30.700 --> 00:00:33.760
+com tudo o que é necessário para poder levantar
+
+12
+00:00:33.900 --> 00:00:36.200
+Filebit, Logstash, Elasticsearch
+
+13
+00:00:37.100 --> 00:00:40.200
+e nós vamos fazer a captura dos logs do nest.
+
+14
+00:00:40.500 --> 00:00:42.600
+Então, bora aqui para o VS Code.
+
+15
+00:00:43.000 --> 00:00:46.700
+Eu já gerei um Docker Compose aqui, porque são algumas linhas,
+
+16
+00:00:46.840 --> 00:00:50.160
+não tem sentido a gente fazer isso aqui do zero,
+
+17
+00:00:51.040 --> 00:00:54.340
+vai ficar aí no próprio controle de versão.
+
+18
+00:00:54.500 --> 00:00:57.600
+Então, nós precisamos do Elasticsearch, do Kibana,
+
+19
+00:00:57.840 --> 00:01:02.340
+do Elasticsearch, Kibana, Logstash e Filebit.
+
+20
+00:01:02.480 --> 00:01:03.780
+Então, são quatro containers.
+
+21
+00:01:03.900 --> 00:01:10.900
+Não tem sentido colocar no Docker Compose natural
+
+22
+00:01:11.040 --> 00:01:13.440
+aqui da nossa aplicação, a gente roda quando quiser.
+
+23
+00:01:13.580 --> 00:01:14.700
+Lembrando que não vai ter influência,
+
+24
+00:01:14.840 --> 00:01:17.500
+a gente vai ter que fazer configuração nenhuma
+
+25
+00:01:17.640 --> 00:01:19.840
+no nosso container, é zero.
+
+26
+00:01:20.940 --> 00:01:22.240
+Não tem nenhuma mudança.
+
+27
+00:01:23.240 --> 00:01:25.780
+Então, vamos entender o que está aqui.
+
+28
+00:01:25.900 --> 00:01:28.040
+Primeiramente, nós temos que ter o banco de dados,
+
+29
+00:01:28.180 --> 00:01:30.540
+os logs vão ficar armazenados no Elasticsearch.
+
+30
+00:01:30.680 --> 00:01:32.980
+Elasticsearch é um banco de dados NoSQL,
+
+31
+00:01:33.240 --> 00:01:36.640
+muito utilizado para poder trabalhar com buscas inteligentes.
+
+32
+00:01:36.780 --> 00:01:41.780
+Então, a gente está pegando aqui do container registry da Elastic,
+
+33
+00:01:42.340 --> 00:01:45.140
+versão 7.17.9.
+
+34
+00:01:46.440 --> 00:01:49.840
+Tem uma configuração que eu deixei desabilitada aqui,
+
+35
+00:01:49.980 --> 00:01:50.980
+que são os volumes.
+
+36
+00:01:50.980 --> 00:01:53.340
+Se você quiser preservar esses logs,
+
+37
+00:01:53.480 --> 00:01:57.140
+dá para a gente poder trabalhar com o volume igual,
+
+38
+00:01:57.280 --> 00:01:59.880
+no caso de um MySQL, mas não tem necessidade.
+
+39
+00:02:00.280 --> 00:02:02.880
+Um detalhe para a gente poder trabalhar com esse volume aqui
+
+40
+00:02:03.020 --> 00:02:04.480
+e dar tudo certo,
+
+41
+00:02:04.780 --> 00:02:07.280
+você tem que fazer um mkdir antes.
+
+42
+00:02:07.420 --> 00:02:10.480
+Faz um mkdir por conta das permissões da pasta.
+
+43
+00:02:11.580 --> 00:02:13.780
+Só tem que fazer uma vez, óbvio.
+
+44
+00:02:14.240 --> 00:02:16.080
+E aí você roda o container para poder subir.
+
+45
+00:02:16.220 --> 00:02:20.120
+Como eu acho que se eu tinha uma ferramenta mega monstruosa,
+
+46
+00:02:20.520 --> 00:02:22.160
+posso rodar com múltiplos nós,
+
+47
+00:02:22.420 --> 00:02:24.520
+a gente vai rodar apenas com um nó
+
+48
+00:02:25.120 --> 00:02:29.380
+e habilita-se a porta 9200,
+
+49
+00:02:29.520 --> 00:02:31.260
+que é a porta padrão.
+
+50
+00:02:31.560 --> 00:02:34.320
+Inclusive, eu acho que essa porta, como está rodando tudo interno aqui,
+
+51
+00:02:34.460 --> 00:02:36.060
+acho que nem precisaria ficar habilitada,
+
+52
+00:02:36.180 --> 00:02:39.480
+mas dessa forma que a gente pode brincar ali no Postman,
+
+53
+00:02:39.620 --> 00:02:42.060
+aqui no REST Client com esse cara.
+
+54
+00:02:42.780 --> 00:02:43.780
+O Kibana,
+
+55
+00:02:44.520 --> 00:02:49.060
+que vai ser a ferramenta web que vai integrar tudo aqui,
+
+56
+00:02:49.160 --> 00:02:50.160
+então,
+
+57
+00:02:52.960 --> 00:02:55.900
+o Filebit, ele consegue acessar a coisa do Filebit,
+
+58
+00:02:56.020 --> 00:02:58.120
+do Logstash, do Elasticsearch.
+
+59
+00:02:58.960 --> 00:03:00.760
+É uma ferramenta também bem grande.
+
+60
+00:03:01.000 --> 00:03:03.400
+Então, estamos pegando aqui a imagem com a Mesomversão,
+
+61
+00:03:03.520 --> 00:03:06.460
+vou manter a Mesomversão para não ter problemas.
+
+62
+00:03:07.120 --> 00:03:09.160
+A porta que ele vai rodar é 5601,
+
+63
+00:03:09.300 --> 00:03:11.860
+essa aqui sim tem que estar devidamente habilitada
+
+64
+00:03:12.000 --> 00:03:15.360
+para a gente poder acessar no browser e ver tudo acontecendo.
+
+65
+00:03:16.120 --> 00:03:17.760
+E aqui a variável de ambiente,
+
+66
+00:03:18.000 --> 00:03:20.020
+para onde vai estar o Elasticsearch,
+
+67
+00:03:20.160 --> 00:03:22.620
+com o Elasticsearch na porta 9200.
+
+68
+00:03:23.800 --> 00:03:26.220
+O Logstash, que é a ferramenta de logs,
+
+69
+00:03:27.620 --> 00:03:29.220
+também a Mesomversão.
+
+70
+00:03:29.660 --> 00:03:31.220
+Aqui tem uma diferença,
+
+71
+00:03:31.360 --> 00:03:34.600
+que nós estamos habilitando um volume
+
+72
+00:03:34.720 --> 00:03:36.720
+para poder passar a configuração dele.
+
+73
+00:03:36.860 --> 00:03:40.360
+Veja que é um volume que vai ser read-only.
+
+74
+00:03:40.700 --> 00:03:43.800
+Então, esse arquivinho que está aqui na pasta .docker
+
+75
+00:03:43.920 --> 00:03:45.200
+vai apenas ficar como leitura,
+
+76
+00:03:45.260 --> 00:03:46.960
+isso aqui é só uma configuração
+
+77
+00:03:47.100 --> 00:03:50.260
+para poder acelerar essa transferência.
+
+78
+00:03:51.140 --> 00:03:54.960
+Isso aqui só vai funcionar quando você muda alguma coisa
+
+79
+00:03:55.100 --> 00:03:56.260
+e não iniciou o Logstash.
+
+80
+00:03:56.400 --> 00:03:58.460
+Se você muda alguma coisa aqui nesse conf,
+
+81
+00:03:58.600 --> 00:04:00.400
+tem que parar ele e rodar novamente.
+
+82
+00:04:00.540 --> 00:04:03.360
+Então, é a configuração de como ele funciona.
+
+83
+00:04:04.360 --> 00:04:06.360
+Então, está aqui o Logstash conf.
+
+84
+00:04:07.900 --> 00:04:12.000
+Como se fosse um arquivo de propriedades,
+
+85
+00:04:12.400 --> 00:04:14.260
+então, estou passando aqui
+
+86
+00:04:14.400 --> 00:04:17.900
+como o Filebits vai se comunicar com ele
+
+87
+00:04:18.040 --> 00:04:21.160
+através da porta 044.
+
+88
+00:04:21.800 --> 00:04:25.400
+Parte de filtros, que é o tratamento de dados,
+
+89
+00:04:25.540 --> 00:04:28.000
+a gente pode pegar os dados que estão chegando,
+
+90
+00:04:28.140 --> 00:04:30.660
+fazer modificações e transformações neles.
+
+91
+00:04:30.800 --> 00:04:33.200
+Por enquanto, a gente não tem nada aqui.
+
+92
+00:04:33.340 --> 00:04:37.100
+E a saída para onde ele vai enviar, de fato, esses dados,
+
+93
+00:04:37.240 --> 00:04:39.840
+eles vão ficar no banco de dados do Elasticsearch.
+
+94
+00:04:40.840 --> 00:04:43.100
+E, por último, o Filebit.
+
+95
+00:04:43.240 --> 00:04:44.840
+No caso do Filebit,
+
+96
+00:04:45.580 --> 00:04:49.240
+como nós vamos precisar fazer uma configuração aqui do arquivo
+
+97
+00:04:49.380 --> 00:04:51.700
+e alterar a permissãozinha nele,
+
+98
+00:04:52.040 --> 00:04:57.040
+eu acabei gerando um Dockerfile personalizado.
+
+99
+00:04:57.500 --> 00:05:02.300
+Então, vai copiar esse Filebit.yml aqui para o caminho em questão
+
+100
+00:05:02.440 --> 00:05:05.740
+para poder fazer a configuração desse Filebit.
+
+101
+00:05:06.200 --> 00:05:09.980
+E aqui que vem é o container que mais tem configurações,
+
+102
+00:05:10.100 --> 00:05:14.100
+porque a gente está habilitando aquela pasta
+
+103
+00:05:14.240 --> 00:05:15.680
+que a gente viu na última aula,
+
+104
+00:05:16.440 --> 00:05:18.900
+que tem acesso aos containers,
+
+105
+00:05:19.040 --> 00:05:21.680
+então, ele vai conseguir ver os logs de todo mundo,
+
+106
+00:05:21.800 --> 00:05:24.200
+inclusive outras coisas, se forem necessárias.
+
+107
+00:05:24.800 --> 00:05:27.240
+Para ele poder trabalhar com isso também,
+
+108
+00:05:27.380 --> 00:05:32.580
+é necessário que esse container tenha acesso ao Docker.
+
+109
+00:05:32.940 --> 00:05:34.340
+Ele vai se conectar no Docker.
+
+110
+00:05:34.480 --> 00:05:38.400
+Então, eu estou habilitando o socket do Docker,
+
+111
+00:05:41.980 --> 00:05:43.680
+copiando ele para dentro do container,
+
+112
+00:05:43.800 --> 00:05:44.940
+para ele poder ter acesso.
+
+113
+00:05:45.600 --> 00:05:48.500
+E aqui vem um volume apenas para poder manter as configurações
+
+114
+00:05:48.640 --> 00:05:50.480
+do próprio Filebit, o que não é obrigatório.
+
+115
+00:05:50.800 --> 00:05:54.100
+Eu já rodei isso aqui, então, ele mantém algumas coisas
+
+116
+00:05:56.540 --> 00:06:00.240
+que, na verdade, nem são necessárias.
+
+117
+00:06:00.780 --> 00:06:02.440
+E aqui o usuário root,
+
+118
+00:06:02.580 --> 00:06:06.700
+para que ele consiga lidar aqui com o Docker.
+
+119
+00:06:07.440 --> 00:06:09.480
+Porque, senão, se for usuário não-root,
+
+120
+00:06:09.600 --> 00:06:15.980
+aí tem que fazer várias modificações que não valem a pena.
+
+121
+00:06:16.900 --> 00:06:18.500
+Então, ele vai fazer o build
+
+122
+00:06:21.240 --> 00:06:24.180
+do Dockerfile, o Filebit, e vai levantar tudo.
+
+123
+00:06:24.300 --> 00:06:25.640
+Então, a gente vai fazer assim.
+
+124
+00:06:26.300 --> 00:06:29.240
+Eu vou, como eu estou com um container ali,
+
+125
+00:06:29.380 --> 00:06:30.440
+eu vou rodar de forma separada.
+
+126
+00:06:30.500 --> 00:06:34.780
+docker-compose-f docker-compose-lk,
+
+127
+00:06:36.040 --> 00:06:40.140
+que é a stack da Elastic,
+
+128
+00:06:40.580 --> 00:06:41.700
+eu vou fazer um up aqui.
+
+129
+00:06:42.580 --> 00:06:44.700
+Então, ele vai subir todo o processo para mim.
+
+130
+00:06:45.880 --> 00:06:49.900
+Pode demorar, porque são ferramentas um pouquinho pesadas.
+
+131
+00:06:50.900 --> 00:06:54.040
+Enquanto ele está subindo ali, vamos dar uma olhadinha aqui nesse arquivo.
+
+132
+00:06:54.160 --> 00:06:57.240
+Aqui que está o segredo das coisas do Filebit.
+
+133
+00:06:57.660 --> 00:07:00.440
+Então, isso aqui é um arquivo YAML, de como ele vai funcionar,
+
+134
+00:07:00.560 --> 00:07:02.240
+de como ele vai capturar as informações.
+
+135
+00:07:02.360 --> 00:07:05.100
+Ele vai ter aqui o modo auto-discover,
+
+136
+00:07:05.540 --> 00:07:08.360
+em que nós vamos utilizar um provedor do Docker.
+
+137
+00:07:09.900 --> 00:07:12.300
+E aí, vamos pensar que, ao acessar aquela pasta,
+
+138
+00:07:12.440 --> 00:07:13.740
+que é o arquivo do Filebit,
+
+139
+00:07:13.860 --> 00:07:16.240
+ele vai ter aqui o modo auto-discovery,
+
+140
+00:07:17.240 --> 00:07:19.900
+e aí, vamos pensar que, ao acessar aquela pasta
+
+141
+00:07:20.380 --> 00:07:22.380
+aqui do libcontainers,
+
+142
+00:07:22.500 --> 00:07:25.180
+ele poderia pegar qualquer coisa de qualquer container.
+
+143
+00:07:25.300 --> 00:07:28.300
+Então, a gente vai fazer um filtro dos containers
+
+144
+00:07:28.440 --> 00:07:30.440
+que nós queremos capturar.
+
+145
+00:07:30.980 --> 00:07:33.040
+E vai ser através de labels,
+
+146
+00:07:33.180 --> 00:07:36.340
+uma coisa que muita gente não sabe,
+
+147
+00:07:36.480 --> 00:07:38.180
+porque também, às vezes, ela não é muito importante,
+
+148
+00:07:38.300 --> 00:07:41.740
+você pode nem utilizar, são as labels dos containers.
+
+149
+00:07:41.880 --> 00:07:44.540
+Você pode falar, é como se fosse uma tagzinha para ele.
+
+150
+00:07:45.000 --> 00:07:47.000
+Então, a gente está colocando aqui um nome qualquer,
+
+151
+00:07:47.140 --> 00:07:48.480
+pode ser qualquer coisa.
+
+152
+00:07:49.280 --> 00:07:52.080
+Aí, eu habilitei aqui um FilebitCollector igual a true,
+
+153
+00:07:52.200 --> 00:07:54.400
+ou seja, eu estou colocando aqui uma label
+
+154
+00:07:54.540 --> 00:07:58.640
+que eu quero fazer a coleta desses logs.
+
+155
+00:07:59.040 --> 00:08:01.280
+Então, aqui no arquivo de configuração,
+
+156
+00:08:01.400 --> 00:08:02.600
+o que ele vai fazer?
+
+157
+00:08:03.040 --> 00:08:05.640
+Eu estou usando esse provided do Docker,
+
+158
+00:08:05.780 --> 00:08:07.300
+para ele poder acessar o Docker,
+
+159
+00:08:07.440 --> 00:08:10.980
+e aí, eu vou ter uma condição em que a label do container
+
+160
+00:08:11.100 --> 00:08:14.280
+tem que ter o FilebitCollector igual a true.
+
+161
+00:08:14.380 --> 00:08:17.040
+Nessa label, eu posso colocar 500 labels,
+
+162
+00:08:17.180 --> 00:08:20.040
+se eu quiser, no container, para vários propósitos.
+
+163
+00:08:20.180 --> 00:08:21.840
+Uma para poder documentar em labels,
+
+164
+00:08:21.980 --> 00:08:23.040
+às vezes, a gente pode colocar assim,
+
+165
+00:08:23.180 --> 00:08:24.980
+quem é o mantenedor, quem é o criador,
+
+166
+00:08:25.120 --> 00:08:28.540
+posso colocar qualquer informação, apenas são metadados.
+
+167
+00:08:29.480 --> 00:08:32.180
+Então, ele vai capturar somente esses carinhas,
+
+168
+00:08:32.320 --> 00:08:35.240
+aí, ele vai lá na pasta que nós compartilhamos
+
+169
+00:08:35.380 --> 00:08:37.180
+com o nosso container,
+
+170
+00:08:38.220 --> 00:08:39.780
+o volume está sincronizando ali,
+
+171
+00:08:39.920 --> 00:08:42.880
+ele vai pegar o ID do container em questão,
+
+172
+00:08:43.080 --> 00:08:45.040
+qualquer coisa log que estiver lá dentro,
+
+173
+00:08:45.180 --> 00:08:46.780
+porque a gente não sabe exatamente.
+
+174
+00:08:46.920 --> 00:08:49.340
+Poderia até, se eu quiser,
+
+175
+00:08:50.320 --> 00:08:52.340
+se eu não me engano, acho que o arquivo
+
+176
+00:08:55.240 --> 00:08:57.820
+é gerado nesse padrão, o nome do container,
+
+177
+00:08:57.940 --> 00:09:01.880
+mais um config no final, alguma coisa assim, também daria.
+
+178
+00:09:02.140 --> 00:09:05.980
+Mas, dessa forma aqui, fica mais genérica.
+
+179
+00:09:06.980 --> 00:09:09.620
+Aí, daqui para baixo, é como ele vai...
+
+180
+00:09:09.740 --> 00:09:11.720
+O que ele vai acabar capturando?
+
+181
+00:09:11.720 --> 00:09:17.580
+Nós vamos ter um objeto com os dados que ele captura lá,
+
+182
+00:09:18.380 --> 00:09:23.020
+e a gente vai dar ênfase aqui para a mensagem,
+
+183
+00:09:23.160 --> 00:09:24.160
+que é o conteúdo.
+
+184
+00:09:24.280 --> 00:09:27.880
+Então, ele está fazendo aqui uma conversão para um JSON,
+
+185
+00:09:29.320 --> 00:09:35.880
+e ele vai jogar isso para o Logstash 5044,
+
+186
+00:09:36.180 --> 00:09:38.020
+que é a mesma porta que a gente colocou aqui.
+
+187
+00:09:38.160 --> 00:09:39.720
+Então, tem que ter essas duas configurações
+
+188
+00:09:39.860 --> 00:09:41.160
+para eles poderem conversar.
+
+189
+00:09:41.400 --> 00:09:44.260
+Você não precisa entender a fundo isso aqui,
+
+190
+00:09:44.400 --> 00:09:45.760
+que nem é um intuito.
+
+191
+00:09:46.020 --> 00:09:49.360
+Isso aqui, inclusive, fica na própria documentação do Filebit,
+
+192
+00:09:49.760 --> 00:09:51.960
+mas a questão é entender o que está acontecendo.
+
+193
+00:09:52.100 --> 00:09:54.160
+Então, vamos acessar aqui...
+
+194
+00:09:56.500 --> 00:09:58.900
+Vou pegar aqui um browser privado.
+
+195
+00:09:59.860 --> 00:10:03.300
+Então, vamos rodar o Kibana.
+
+196
+00:10:04.020 --> 00:10:06.060
+Aqui é a nossa aplicação web.
+
+197
+00:10:06.200 --> 00:10:07.300
+Então, eu vou explorar...
+
+198
+00:10:08.240 --> 00:10:09.240
+Ele...
+
+199
+00:10:10.840 --> 00:10:13.960
+E venho aqui na parte de Discover,
+
+200
+00:10:15.240 --> 00:10:17.560
+e ele vai já ter criado um índice,
+
+201
+00:10:17.700 --> 00:10:20.540
+porque ele já pegou algumas coisas lá do meu container.
+
+202
+00:10:20.660 --> 00:10:25.640
+Então, ele criou um índice, e aqui eu quero capturar esse índice
+
+203
+00:10:25.760 --> 00:10:27.360
+para poder jogar na minha tela.
+
+204
+00:10:28.240 --> 00:10:31.100
+Então, está vendo que ele tem dois índices do Elasticsearch,
+
+205
+00:10:31.240 --> 00:10:34.100
+ou melhor, do Logstash, que criou para o Logstash.
+
+206
+00:10:34.240 --> 00:10:36.440
+Então, ele criou um índice para jogar na minha tela.
+
+207
+00:10:36.840 --> 00:10:38.980
+Então, ele criou um banco de dados Logstash,
+
+208
+00:10:39.100 --> 00:10:40.500
+com todos os dados ali,
+
+209
+00:10:40.640 --> 00:10:42.100
+e aqui eu quero colocar...
+
+210
+00:10:43.880 --> 00:10:46.600
+Pode ser Logstash asterisco.
+
+211
+00:10:46.740 --> 00:10:48.540
+Aqui eu estou colocando qual é o índice,
+
+212
+00:10:48.680 --> 00:10:50.880
+eu posso pegar vários,
+
+213
+00:10:51.000 --> 00:10:52.800
+mas aqui eu quero pegar somente esse.
+
+214
+00:10:52.940 --> 00:10:55.240
+Aquele outro lá é um alias para esse aqui.
+
+215
+00:10:55.540 --> 00:10:57.700
+E aí, eu tenho que colocar um campinho timestamp.
+
+216
+00:10:57.840 --> 00:10:58.940
+Então, ele vai criar...
+
+217
+00:11:00.580 --> 00:11:01.580
+Aqui...
+
+218
+00:11:02.240 --> 00:11:05.120
+Essa captura do que está vindo nesse índice.
+
+219
+00:11:05.240 --> 00:11:07.340
+Agora, eu vou aqui em...
+
+220
+00:11:11.920 --> 00:11:16.520
+Discover, e eu não tenho nada aqui ainda.
+
+221
+00:11:21.320 --> 00:11:23.180
+Vamos tentar colocar uma saída.
+
+222
+00:11:24.720 --> 00:11:25.980
+Já era para ter alguma coisa,
+
+223
+00:11:26.120 --> 00:11:28.180
+a não ser que eu tenha feito alguma coisa de errado.
+
+224
+00:11:28.240 --> 00:11:31.340
+Vamos tentar jogar uma saída igual a gente estava fazendo antes.
+
+225
+00:11:31.480 --> 00:11:33.620
+Isso aqui já vai gerar uma saída lá no log,
+
+226
+00:11:33.740 --> 00:11:37.140
+ele teria que fazer a captura.
+
+227
+00:11:39.240 --> 00:11:40.720
+Vou fazer aqui um refresh.
+
+228
+00:11:45.940 --> 00:11:48.980
+Acho que eu devo ter feito alguma mudança,
+
+229
+00:11:49.120 --> 00:11:52.180
+porque eu rodei antes de ficar fazendo aqueles copies para cá.
+
+230
+00:11:53.520 --> 00:11:56.180
+E agora, eu vou jogar uma saída aqui.
+
+231
+00:11:58.420 --> 00:11:59.920
+Aqui está tudo ok.
+
+232
+00:12:00.040 --> 00:12:04.580
+Eu tinha mudado tanto no dev quanto no outro aqui com o colector.
+
+233
+00:12:09.920 --> 00:12:11.220
+Demorou um pouquinho.
+
+234
+00:12:16.340 --> 00:12:17.920
+Então, aqui estão os meus logs.
+
+235
+00:12:18.040 --> 00:12:19.280
+Ele vai mostrar...
+
+236
+00:12:19.420 --> 00:12:22.120
+A gente tem acesso, por exemplo, ao nome do meu arquivo.
+
+237
+00:12:22.240 --> 00:12:24.320
+Então, ele vai mostrar o nome do meu arquivo.
+
+238
+00:12:24.320 --> 00:12:26.480
+Os meus logs, ele vai mostrar...
+
+239
+00:12:26.620 --> 00:12:28.960
+A gente tem acesso, por exemplo, ao nome do container.
+
+240
+00:12:29.080 --> 00:12:32.060
+O problema é que aqui, como eu dei um zoom, fica muito ruim.
+
+241
+00:12:32.580 --> 00:12:35.260
+Consigo pegar, por exemplo, o container ID,
+
+242
+00:12:35.380 --> 00:12:37.860
+que é aquele 2,3 que a gente tinha visto.
+
+243
+00:12:37.980 --> 00:12:39.860
+Tem aqui o nome da imagem.
+
+244
+00:12:39.980 --> 00:12:43.260
+Então, eu tenho todas as informações do container.
+
+245
+00:12:43.380 --> 00:12:46.120
+E se eu quiser ver o conteúdo da mensagem,
+
+246
+00:12:46.260 --> 00:12:50.760
+eu posso habilitar aqui, eu tenho as tagzinhas,
+
+247
+00:12:50.880 --> 00:12:52.320
+eu tenho aqui o messages.
+
+248
+00:12:52.460 --> 00:12:54.060
+Cadê o messages?
+
+249
+00:12:54.320 --> 00:12:56.320
+CAD
+
+250
+00:12:58.860 --> 00:13:01.580
+Acho que ele estava ordenado aqui, letrinha D.
+
+251
+00:13:02.660 --> 00:13:03.780
+Aqui.
+
+252
+00:13:03.920 --> 00:13:06.060
+É só a gente clicar aqui nesse mais.
+
+253
+00:13:09.060 --> 00:13:10.180
+Está vendo aqui os logs?
+
+254
+00:13:10.320 --> 00:13:12.160
+Como é que eu escondo esse gráfico aqui?
+
+255
+00:13:12.860 --> 00:13:14.060
+Headshort.
+
+256
+00:13:15.820 --> 00:13:17.060
+Aqui os logs.
+
+257
+00:13:17.260 --> 00:13:19.260
+CAD
+
+258
+00:13:21.620 --> 00:13:26.120
+Eu selecionei somente o message aqui,
+
+259
+00:13:26.260 --> 00:13:29.160
+que é o objeto, o escopo ali do que a gente está pegando.
+
+260
+00:13:29.300 --> 00:13:31.120
+Porque tem a data que eu estou pegando,
+
+261
+00:13:31.260 --> 00:13:34.800
+tem o conteúdo, tem as informações do container.
+
+262
+00:13:34.920 --> 00:13:37.860
+Então, isso aqui são todas as informações que são acessíveis.
+
+263
+00:13:38.000 --> 00:13:39.400
+É muita informação.
+
+264
+00:13:40.860 --> 00:13:42.660
+Aí, eu posso fazer o seguinte aqui.
+
+265
+00:13:42.660 --> 00:13:49.500
+Se eu fizer um CategoriesController,
+
+266
+00:13:51.260 --> 00:13:54.300
+fazendo um erro, jogando aqui um AAA,
+
+267
+00:13:55.960 --> 00:13:58.600
+vou fazer uma chamadinha ali para poder gerar um erro.
+
+268
+00:14:02.660 --> 00:14:04.460
+Ele está gerando aqui o AAA.
+
+269
+00:14:06.100 --> 00:14:08.860
+Então, vamos vir para cá e ver se a gente consegue
+
+270
+00:14:10.720 --> 00:14:12.260
+pegar essa informação.
+
+271
+00:14:13.660 --> 00:14:15.460
+A informação não estava vindo,
+
+272
+00:14:15.600 --> 00:14:18.860
+e eu me toquei aqui que precisava passar mais uma coisa no comando.
+
+273
+00:14:19.000 --> 00:14:21.560
+Então, o comando correto mesmo, definitivo,
+
+274
+00:14:22.460 --> 00:14:25.000
+tem que considerar esse I aqui.
+
+275
+00:14:29.060 --> 00:14:31.960
+E talvez alguns de vocês não conheçam,
+
+276
+00:14:32.100 --> 00:14:33.660
+dependendo da sua experiência com Linux,
+
+277
+00:14:33.800 --> 00:14:35.860
+nós temos esse I e dois Is.
+
+278
+00:14:36.000 --> 00:14:38.460
+Quando eu estou fazendo dois Is,
+
+279
+00:14:38.600 --> 00:14:41.460
+eu estou executando o primeiro e depois o outro.
+
+280
+00:14:41.500 --> 00:14:43.360
+Então, o primeiro tem que executar,
+
+281
+00:14:43.500 --> 00:14:45.360
+para depois o segundo comando executar.
+
+282
+00:14:45.500 --> 00:14:48.460
+Eu posso ter vários, posso ter um comando I,
+
+283
+00:14:48.940 --> 00:14:53.460
+e comando II, e vai.
+
+284
+00:14:53.940 --> 00:14:56.360
+Então, um vai executando após o outro.
+
+285
+00:14:56.640 --> 00:15:01.140
+O que acontece é que se esse cara aqui for um comando infinito,
+
+286
+00:15:01.540 --> 00:15:04.640
+esse outro cara aqui não vai executar.
+
+287
+00:15:05.840 --> 00:15:08.860
+Então, para isso que existe um I só,
+
+288
+00:15:09.360 --> 00:15:13.960
+porque aí esses dois lados aqui vão executar de forma paralela.
+
+289
+00:15:14.600 --> 00:15:17.100
+Mas aí ele vai pegar todas as saídas,
+
+290
+00:15:17.240 --> 00:15:20.440
+tanto o SD-AIR quanto o SD-OUT.
+
+291
+00:15:21.260 --> 00:15:22.260
+Então, pronto.
+
+292
+00:15:23.160 --> 00:15:24.260
+Tem que executar dessa forma.
+
+293
+00:15:24.400 --> 00:15:28.740
+Aí você vai ver aqui que agora não vai ter nenhum resultado aqui,
+
+294
+00:15:28.860 --> 00:15:32.000
+porque ele está pegando toda a saída e mandando
+
+295
+00:15:34.100 --> 00:15:37.360
+lá para o processo I, que vai gerar o log,
+
+296
+00:15:37.500 --> 00:15:39.540
+e que o Elasticsearch está, ou melhor,
+
+297
+00:15:39.660 --> 00:15:41.540
+que o FileBit está pegando, jogando para o Logstash,
+
+298
+00:15:41.660 --> 00:15:43.340
+mas jogando no Elasticsearch.
+
+299
+00:15:43.740 --> 00:15:46.840
+Então, a gente pode brincar aqui, acessando mais algumas vezes.
+
+300
+00:15:47.860 --> 00:15:51.060
+Posso colocar mais um monte de uns aqui.
+
+301
+00:15:51.940 --> 00:15:53.340
+Aí a aplicação vai recarregar,
+
+302
+00:15:53.460 --> 00:15:55.660
+a gente sabe como é que funcionam essas coisas.
+
+303
+00:15:56.260 --> 00:15:57.260
+Beleza.
+
+304
+00:15:58.060 --> 00:15:59.060
+Então,
+
+305
+00:16:00.660 --> 00:16:03.360
+vamos ver aqui, está vendo a saída?
+
+306
+00:16:03.500 --> 00:16:05.740
+Então, eu tenho aqui, eu estou colocando só o message,
+
+307
+00:16:05.840 --> 00:16:08.020
+porque senão ele coloca um monte de outras informações
+
+308
+00:16:08.140 --> 00:16:09.440
+e fica muito confuso.
+
+309
+00:16:10.840 --> 00:16:14.540
+A gente tem aqui todos os logs que foram adicionados.
+
+310
+00:16:16.280 --> 00:16:19.540
+Eu cliquei algumas vezes ali para ele poder lançar esses logs.
+
+311
+00:16:20.720 --> 00:16:22.620
+E aí eu tenho outras informações aqui.
+
+312
+00:16:22.740 --> 00:16:25.040
+Então, a partir dessas informações,
+
+313
+00:16:25.180 --> 00:16:29.040
+dá para poder fazer várias coisas, dashboards aqui no Kibana.
+
+314
+00:16:29.620 --> 00:16:31.240
+A gente consegue até
+
+315
+00:16:33.280 --> 00:16:35.180
+testar performance
+
+316
+00:16:36.320 --> 00:16:37.820
+e contar coisas.
+
+317
+00:16:38.280 --> 00:16:41.020
+Dá para fazer qualquer coisa aqui com o Kibana.
+
+318
+00:16:41.140 --> 00:16:44.720
+Então, é assim que a gente está fazendo para desenvolvimento,
+
+319
+00:16:44.840 --> 00:16:47.440
+mas para a produção você não precisa fazer isso,
+
+320
+00:16:47.920 --> 00:16:50.920
+porque o seu command ali vai ser o que vai rodar a aplicação
+
+321
+00:16:51.040 --> 00:16:54.320
+e ele que está fazendo a saída normal ali para os logs
+
+322
+00:16:57.140 --> 00:16:59.120
+do container ou do pod, pessoal.
+
+323
+00:16:59.240 --> 00:17:02.320
+Então, vamos seguir a nossa saga, é isso aí e até a próxima.
+

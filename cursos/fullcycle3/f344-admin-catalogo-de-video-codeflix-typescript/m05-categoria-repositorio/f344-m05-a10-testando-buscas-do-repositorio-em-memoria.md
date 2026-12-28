@@ -1,0 +1,55 @@
+---
+tipo: aula
+curso: "Full Cycle 3.0"
+disciplina: "Admin catalogo de vídeo - Codeflix - Typescript (Back-end)"
+modulo: "Categoria - Repositório"
+aula: 10
+titulo: "Testando buscas do repositório em memoria"
+duracao: "11:44"
+status: transcrita
+conteudo_id: 11555
+video_id: "b1517a73-12a0-4463-99ab-f340e8c57ae3"
+temas: []
+---
+
+# Testando buscas do repositório em memoria
+
+[Full Cycle 3.0](../../00-full-cycle-3.md) › [Admin catalogo de vídeo - Codeflix - Typescript (Back-end)](../f344-admin-catalogo-de-video-codeflix-typescript.md) › [Categoria - Repositório](f344-m05-categoria-repositorio.md)
+
+← [Criando método de busca personalizado no repositório em memória](../m05-categoria-repositorio/f344-m05-a09-criando-metodo-de-busca-personalizado-no.md) · [Criando repositório buscável em memória para Categoria](../m05-categoria-repositorio/f344-m05-a11-criando-repositorio-buscavel-em-memoria-para.md) →
+
+## Transcrição
+
+**[00:00]** Salve, Devs. Beleza? Continuando essa saga aqui do nosso CodeFlix, nosso divino catálogo. Agora que a gente já tem a abstração e memória de busca ali do repositório, nós temos que testar para a gente poder sempre testando aqui e vendo como que funcionam as coisas com teste no TypeScript. Então, bora lá para o nosso VSCode, só para recapitular a memória. Nós temos aqui a nossa abstração, que implementa o contrato, e ela estende do repositório em memória padrão. Então, vai ter ali o método search, que vai aplicar o filtro nos itens, passando o filtro. Vai aplicar depois a ordenação, pegando esses itens filtrados. Aí passa ali qual é o campo que vai ser ordenável e qual é a direção dele.
+
+**[00:46]** E aqui a gente tem que fazer a... Colocar os campos para que eles sejam permitidos de fazer essa ordenação. E depois a paginação, que a gente passa todo mundo ordenado, qual é a página que eu quero, o número de registro dos páginas, e aí retorna o resultado. Então, está aqui a minha implementação também. Eu fiz a mudança para a pasta de testes. A implementação é lógica, mais uma vez, o que a gente já viu aqui. Então, eu já trouxe isso para a gente poder ver aqui na aula. Como nós não temos uma entidade-alvo e também nenhum repositório, a gente vai ter que trabalhar com o conceito de stub, mais uma vez. Então, eu criei uma entidade, fake aqui, que vai ter ali o seu entidade, que é o UID, o nome, e o price, a mesma história de sempre.
+
+**[01:38]** E o nosso repositório buscável. Ele vai poder ser ordenável pelo nome que a gente tem na entidade. Aí tem aqui qual é a entidade. O applyFilter vai receber os itens para poder filtrar. Se eu não tiver nada, retorna os próprios itens. Se tiver, ele vai tentar fazer ali um arrayFilter. Vou ver se o que está sendo passado aqui, usando o lowercase ali para poder ter mais flexibilidade, está incluso em alguma coisa do nome, ou também se é o preço, é o tipo de filtro. Estou fazendo com o ON em vez de AND. Então, nós vamos ter aqui três... Na verdade, quatro suítes de testes. A gente separa para o applyFilter, para o applySort e para o applyPaginate.
+
+**[02:26]** Porque testando esses carinhas primeiro, eu tenho mais certeza que o search vai estar funcionando. É sempre bom a gente fazer esses microtestes para que o nosso teste aqui no search não fique muito concentrado, não fique muito grande. A gente já vai ter testado uma série de pequenas coisas no próprio filter. Então, quando eu estou falando do teste do filter, eu quero testar quando eu passar nada para ele e depois passar um valor, que são as duas possibilidades que eu tenho aqui. Eu posso passar uma string ou posso passar nada. Então, se eu não passar nada, primeiro, eu tenho que colocar alguns itens aqui no meu repositório. Ou melhor, aqui eu não preciso colocar, porque eu estou testando somente o applyFilter, ele já recebe os itens diretamente.
+
+**[03:17]** Então, a gente delimita. Aqui pode ter mais de um também, não precisa ser somente esse que eu coloquei. Eu quero ver se o método filter aqui dentro do array é chamado. Porque como a gente vai passar NULL, ele não pode ser chamado. Então, esses testes unitários, eles ajudam a testar a lógica do nosso código. Então, se eu passar NULL aqui os itens, ele vai ter que retornar lá, o filter não pode ter sido chamado. Então, eu uso aqui o NOTCH. Essa forma de testar aqui do Jest, dessas libs do JavaScript, são muito legais, porque isso deixa bem claro qual a intenção. Fica muito fácil de entender. Então, depois de executar aqui o applyFilter, que a gente faz dessa forma, porque o método é protegido, porque senão ele não vai deixar fazer assim. O TypeScript vai dar erro, a gente acessa dessa forma.
+
+**[04:06]** Eu quero ver se ele filtrou os mesmos itens, que não filtrou nada, e se não chamou o filter. Agora, quando eu passar parâmetros, aí é bom que a gente tenha pelo menos mais alguns itens. Se eu passo teste, tendo teste maiúsculo, teste minúsculo, no final das contas, ele vai ter que devolver item 0 e 1. E vai ter que ter chamado o filter lá também. Então, a gente coloca até aquele called times, que foi chamado uma vez. Agora eu passei 5 aqui, então vai ter que filtrar os dois também. E agora ele chamou 2. Quando a gente usa o SPY, ele faz um NOC, e a gente vai contando a cada chamada. Agora é no filter, então ele tem que ter retornado 0. A gente pode usar o LUT for haveLength, não precisa fazer outra coisa, fica bem fácil.
+
+**[04:55]** Agora eu quero fazer a aplicação do sort. Então, a gente delimita ali alguns itens. Eu quero aplicar quando o sort for NULL e NULL. Os itens ordenados vão ser o mesmo resultado da entrada. Se eu passar um campo com alguma coisa, olha esse caso aqui, que inclusive eu até vi que... A gente está testando o ordenado mais embaixo. Aqui é o shouldNoSortItems. Se eu passar um price, também eu estou testando aquela parte aqui do SortableFields, porque o price não está liberado. Então, ele não pode fazer nenhuma ordenação também. Então, a gente precisa testar esse case.
+
+**[05:41]** Agora, para o caso de ordenação, a gente vai trabalhar com o name. Se eu passar um name ASCII, então ele vai ter que ter a posição 1 primeiro, a posição 0 segundo e a posição 2 terceiro. Se for DESK, aí vai ao contrário. No caso da paginação, a gente vai acrescentar alguns itens lá e faz a brincadeira com PairPage. E com Pages, se eu pegar a primeira página com dois itens, vai ter que pegar a posição 0 e 1. Se eu pegar a página 2 com dois itens, 2 e 3. E a última página com 4. Se eu passar algo que... Por exemplo, uma página que não existe, que seria um bom cenário também, poderia até estar separado, mas aqui é bem propício.
+
+**[06:29]** Se eu passar um 4 com 2, ele tem que retornar vazio, porque eu não tenho essa página aqui, que é o que ele vai fazer aqui na nossa implementação. Ele vai passar aqui 4 com 2, ele vai retornar um array vazio, que é o que o Slice faz e que o banco de dados também deveria fazer. Agora, para o caso da busca, então, a gente vai querer fazer a busca aplicando a paginação quando os parâmetros são NULL. Porque quando eu vou querer filtrar, eu posso querer passar um newSearch para um vazio, e ele vai ter que aplicar apenas a paginação, porque filtro eu não tenho aqui. Ordenação também não, mas a paginação vai ser sempre obrigatória. Então, eu poderia criar...
+
+**[07:16]** Inclusive, vou até mudar aqui, está com ente maiúsculo. Se eu tiver 16 entidades que não interessam e são iguais, colocando diretamente no repositório, e eu faço a minha busca, então, no meu search result, eu vou ter que ter 15, que vai ser exatamente a mesma instância, ele fica fácil de testar, mas o total é de 16, a página corrente é 1, e o total de páginas, como a gente não passou nada, vai ser o 15, que está como padrão. Agora, eu quero aplicar a paginação e filtro. Então, eu tenho esses camaradinhas aqui, e se eu tentar buscar a primeira página com 2 por página, filtrando por teste, então, ele vai ter que ter o 0 e a posição 2. A gente não está fazendo nenhum tipo de ordenação aqui, então, ele vai pegar de forma sequencial.
+
+**[08:04]** Depois, quando a gente fizer a ordenação, ele vai fazer ali pela tabela ASCII. Então, o T maiúsculo vem antes do T minúsculo. Se eu não me engano, o A minúsculo começa com... o índice 97, e os maiúsculos estão para trás, e a gente vai ver esse resultado para cá. Mas então, a gente pode ter vários cenários aqui. Eu só coloquei 2, então, se eu tiver a página 1, vai pegar esses dois aqui, se tiver a página 2, ele vai pegar a posição 3, que é a última, e o A não é pego. Então, aqui a gente está testando a paginação e o filtro. Agora, a compaginação e o sort. Se eu passar, eu quero a página 1, com 2 por página, ordenado de forma ascendente, que ele vai fazer aqui, porque eu não passei nada.
+
+**[08:56]** Então, ele vai pegar... o 1 e o 0, que é A e B. E aqui, dessa forma, fica interessante trabalhar com aquela forma de arranging. Aqui embaixo, inclusive, eu nem estou... Ah, eu estou trabalhando com o test-heat aqui. Então, na hora que a gente faz aqui os testes... Vamos pegar aqui o caso do... A gente pode diminuir o número de parâmetros, mas isso aqui serve para a gente poder ler com calma, saber os parâmetros que estão sendo tipados para a gente. Tipados testados, a gente olha para cá e a gente consegue saber.
+
+**[09:44]** Com o J, a gente mostra ali todas as opções, mas a gente consegue passar e formatar isso de uma forma menor. Então, a gente vai passando as opções e também vai avaliando. Aqui nesse caso, desse teste de busca, como a gente sempre vai ter aqui em cima o repositório, na verdade, o repositório está sendo sempre criado. Criado novamente, mas acaba que a gente tem que colocar os itens. Então, eu prefiro colocar um before-each para sempre colocar os itens, para isso não ficar aqui embaixo. Então, tem os testes de forma paralela, fazendo avaliação aqui. E aí, o último teste, que é a avaliação de tudo.
+
+**[10:30]** Então, a gente delimita o cenário e vai colocando ali as variações. Poderia colocar muito mais variações que isso aqui, mas a nossa classe também é bem simples, pessoal. Então, aqui eu preferi usar a range em determinados lugares. Na verdade, eu poderia usar com o test-each para tudo, mas o test-each vai ajudar mais quando a gente estiver trabalhando com banco de dados, porque com vários testes paralelos, banco de dados é um pouco mais lento, então a gente acaba acelerando os testes. Aqui, a gente não vai ter um grande ganho de performance, mas a gente tem toda a nossa testagem aqui. É só rodar mais uma vez com o watch e já está tudo ok.
+
+**[11:20]** E a gente fecha aqui, então, o nosso repositório em memória de forma abstrata. Agora, a gente pode ter aqui o nosso repositório de categoria, e vai implementar essa busca também. Então, vamos evoluir nossa saga. É isso aí e até a próxima.
+
+---
+
+← [Criando método de busca personalizado no repositório em memória](../m05-categoria-repositorio/f344-m05-a09-criando-metodo-de-busca-personalizado-no.md) · [Criando repositório buscável em memória para Categoria](../m05-categoria-repositorio/f344-m05-a11-criando-repositorio-buscavel-em-memoria-para.md) →

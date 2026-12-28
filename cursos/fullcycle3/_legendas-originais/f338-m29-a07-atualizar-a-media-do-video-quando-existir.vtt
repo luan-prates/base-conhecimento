@@ -1,0 +1,206 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.080
+Agora eu quero trazer um problema que é muito difícil de a gente pegar, mesmo fazendo
+
+2
+00:00:04.080 --> 00:00:08.160
+o teste dessa forma que a gente está fazendo aqui, uma cobertura de teste muito bem feita,
+
+3
+00:00:08.160 --> 00:00:13.840
+às vezes passa batido, porque quando eu atualizo a mídia do vídeo, pode sim, a gente está
+
+4
+00:00:13.840 --> 00:00:18.160
+nocimento de 1 para 1, ele insira mais um registro, então com isso você vai tendo
+
+5
+00:00:18.160 --> 00:00:21.520
+vários registros ali, e quando você se dá conta disso, imagina um sistema grande, tem
+
+6
+00:00:21.520 --> 00:00:25.560
+ali milhares de inserções, então quando você se dá conta disso, o banco já está
+
+7
+00:00:25.560 --> 00:00:28.800
+estourado, está cheio de registros ali que não servem para nada, você nem sabe o que
+
+8
+00:00:28.800 --> 00:00:34.240
+vai fazer com isso, então para simular esse erro, o que eu vou fazer, vou chamar esse
+
+9
+00:00:34.240 --> 00:00:37.840
+cara aqui 3 vezes, então o que eu deveria fazer, eu deveria simplesmente fazer o update,
+
+10
+00:00:37.840 --> 00:00:42.320
+nunca inserir de novo, então logo a quantidade de mídias de vídeo na tabela, ou seja, a
+
+11
+00:00:42.320 --> 00:00:45.560
+quantidade de registros na tabela de mídias de vídeo, tem que ser 1, independente da
+
+12
+00:00:45.560 --> 00:00:49.200
+quantidade de vezes que eu chamei aqui, porque na primeira vez ele cria, e na segunda ela
+
+13
+00:00:49.200 --> 00:00:57.240
+update, na terceira update, e assim por diante, então vamos rodar aqui, e veja que já errou,
+
+14
+00:00:57.240 --> 00:01:04.120
+olha só, encontrou 3 registros, então perceba, que mesmo utilizando aqui o nosso update
+
+15
+00:01:04.120 --> 00:01:08.920
+do larval, que é muito bom, nesse caso aqui ele não serve para a gente, porque eu inseri
+
+16
+00:01:08.920 --> 00:01:09.920
+um novo, por que?
+
+17
+00:01:09.920 --> 00:01:16.200
+Porque os dados aqui mudou, então se eu mudo os dados, e passo o update do larval,
+
+18
+00:01:16.200 --> 00:01:20.760
+ele dá erro, então o que a gente vai fazer para resolver esse caso?
+
+19
+00:01:20.760 --> 00:01:25.240
+Existe uma técnica que a gente pode fazer, eu vou verificar se já existe um trailer,
+
+20
+00:01:25.240 --> 00:01:32.480
+então pega aqui, já existe, então faço aqui um first, se existir, esse cara aqui
+
+21
+00:01:32.480 --> 00:01:37.360
+retorna o próprio registro, então ele retorna o próprio registro, se não existir retorna
+
+22
+00:01:37.360 --> 00:01:42.000
+o novo, então já está sacada, então se eu estiver inserindo, o que eu vou fazer?
+
+23
+00:01:42.000 --> 00:01:47.800
+Eu vou passar aqui um create, se eu estiver atualizando, eu vou passar aqui um update,
+
+24
+00:01:47.800 --> 00:01:52.400
+só isso e nada mais, então isso aqui já vai resolver para a gente, então basicamente
+
+25
+00:01:52.400 --> 00:01:55.240
+o que eu preciso trocar aqui é o nome da action, então eu vou criar aqui uma varial
+
+26
+00:01:55.240 --> 00:02:05.360
+chamada action, então se existir a action vai ser create, se existir vai ser update,
+
+27
+00:02:05.360 --> 00:02:11.440
+caso contrário vai ser create, deixa eu ver se ficou certo, exato, então se existe update,
+
+28
+00:02:11.440 --> 00:02:16.480
+se não existe, create, então nós criamos a nossa action, aqui eu troco o nosso update
+
+29
+00:02:16.480 --> 00:02:24.360
+ou create, e passo a action que for dinâmica, roda aqui o teste de novo, e vamos ver por
+
+30
+00:02:24.360 --> 00:02:36.160
+que, olha, deu o mesmo erro, aqui, create ou update, beleza, é porque já existe, se
+
+31
+00:02:36.160 --> 00:02:59.400
+eu só zerar esses dados aqui, e vamos ver, vou criar aqui, 20db mesmo, certo, então
+
+32
+00:02:59.400 --> 00:03:07.280
+se existe é update, se não existe, create, então se existe esse relacionamento, o que
+
+33
+00:03:07.280 --> 00:03:10.840
+vai se relacionar é trailer, lá no nosso model, só para dar uma conferida, deixa eu
+
+34
+00:03:10.840 --> 00:03:18.320
+abrir aqui o nosso model vídeo, vídeo, o próprio model vídeo mesmo, deixa eu ver
+
+35
+00:03:18.320 --> 00:03:26.320
+se é trailer, trailer, está retornando, às vezes eu esqueço, retorna aqui, hash form,
+
+36
+00:03:26.320 --> 00:03:35.920
+está flutuando aqui pelo tipo, perfeito, e deixa eu ver por que esse cara aqui, não
+
+37
+00:03:35.920 --> 00:03:49.360
+retornou, deixa eu só dar um vardamp nesse carinha aqui, um vardamp, nisso, vou rodar
+
+38
+00:03:49.360 --> 00:03:57.560
+esse teste de novo, olha só, create, create, create, o primeiro deve ser create, o segundo
+
+39
+00:03:57.560 --> 00:04:04.760
+update, depois update, então, aqui, errado, algo errado não está certo, vou ver aqui
+
+40
+00:04:04.760 --> 00:04:11.520
+por que, pensar aqui, teoricamente está certo, deixa eu só dar um damp nesse cara aqui para
+
+41
+00:04:11.520 --> 00:04:25.800
+a gente ver, deixa eu rodar aqui de novo, e vamos ver, vamos ver, create, no, retornou
+
+42
+00:04:25.800 --> 00:04:32.440
+no, tá, esse cara aqui está retornando no, não pode retornar no, tem que retornar o
+
+43
+00:04:32.440 --> 00:04:41.520
+próprio, aqui, media types, passei vídeo, é por isso, lá no nosso relacionamento,
+
+44
+00:04:41.520 --> 00:04:51.560
+eu estou filtrando pelo media types correto, que no caso é trailer, facíl, é isso, rodo
+
+45
+00:04:51.560 --> 00:05:00.640
+de novo, e passou, deixa eu só remover aqueles dampzinhos lá, e aqui está perfeito, então
+
+46
+00:05:00.640 --> 00:05:04.400
+veja que agora eu estou garantindo que está inserindo, ou seja, dependente da quantidade
+
+47
+00:05:04.400 --> 00:05:08.600
+de vezes que eu chamar o update, ele tem apenas um, eu vou deixar duas vezes aqui, só para
+
+48
+00:05:08.600 --> 00:05:11.480
+deixar bem exemplificado, porque cada vez que eu faço a chamada, ele chama de novo,
+
+49
+00:05:11.480 --> 00:05:16.160
+faz update, faz vários processos, é só para garantir que realmente não está inserindo
+
+50
+00:05:16.160 --> 00:05:22.560
+novos registros, do teste novo, e está passando bonitinho, exatamente como eu preciso, é
+
+51
+00:05:22.560 --> 00:05:24.600
+isso aí, e bora para a nossa próxima aula.
+

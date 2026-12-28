@@ -1,0 +1,290 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.000
+Então agora a gente vai fazer a nossa autenticação no parte do back-end, então pra isso a gente
+
+2
+00:00:06.000 --> 00:00:10.720
+quer o nosso GUARD e o do keycloak no back-end, pra isso eu vou utilizar esse pacotezinho
+
+3
+00:00:10.720 --> 00:00:18.160
+aqui ó, do lado do keycloak GUARD, aqui o GitHub dele, beleza, ele é bem simples de
+
+4
+00:00:18.160 --> 00:00:23.960
+utilizar, aqui tem uma imagem expressando bem como que ele funciona, então a gente
+
+5
+00:00:23.960 --> 00:00:27.640
+faz primeiro a autenticação e depois eu consigo bater em qualquer back-end sem fazer
+
+6
+00:00:27.640 --> 00:00:34.240
+dupla latência, então esse é o grande ponto aqui, beleza, então vamos fazer a instalação
+
+7
+00:00:34.240 --> 00:00:50.320
+desse pacote, vem aqui no nosso projeto larvel, vou mudar de branch aqui, hitcheckout-b, chamar
+
+8
+00:00:50.320 --> 00:00:59.640
+essa branch aqui de keycloak, beleza, mudei de branch, retorno a branch keycloak e vamos
+
+9
+00:00:59.640 --> 00:01:06.160
+instalar esse pacote, fazendo a instalação, vamos aguardar que faça a instalação, enquanto
+
+10
+00:01:06.160 --> 00:01:11.360
+isso vamos voltar lá pra documentação, no próximo passo a gente vai publicar as
+
+11
+00:01:11.360 --> 00:01:21.360
+configurações dele, copio aqui, enquanto isso aqui, está terminando a instalação,
+
+12
+00:01:21.360 --> 00:01:25.960
+a gente vai conferir aqui, veja que ele é bem documentado, o legal desse pacote é isso,
+
+13
+00:01:25.960 --> 00:01:29.600
+muito bem documentado, obviamente também você pode implementar na mão, é uma alternativa,
+
+14
+00:01:29.600 --> 00:01:35.520
+ok, ele fala pra gente definir o GUARD, passa no driver chamado keycloak, posso provar
+
+15
+00:01:35.520 --> 00:01:40.360
+ideal users, tudo ok, a gente vai fazer essa configuração daqui a pouco, aqui como que
+
+16
+00:01:40.360 --> 00:01:44.200
+a gente faz pra passar um midware, então a gente passa um grupo midware, no alpha no
+
+17
+00:01:44.200 --> 00:01:51.560
+caso API, beleza, aqui como que a gente pega o token, então a gente pega o token puro,
+
+18
+00:01:51.560 --> 00:01:57.160
+aqui só exemplificando o payload do token, eu poderia verificar se o usuário já tem
+
+19
+00:01:57.160 --> 00:02:03.080
+um role, só que a gente vai fazer de uma forma diferente, que ele verifica o role diretamente
+
+20
+00:02:03.080 --> 00:02:07.520
+nas configurações do próprio token, a gente vai fazer uma dinâmica diferente, mas no
+
+21
+00:02:07.520 --> 00:02:12.960
+mesmo sentido aqui, beleza, então veja que tem uma série de passos que a gente tem que
+
+22
+00:02:12.960 --> 00:02:13.960
+tomar agora.
+
+23
+00:02:13.960 --> 00:02:27.440
+Vamos ver se terminou, está terminando, pronto, vamos gerar aqui o nosso arquivo de configuração,
+
+24
+00:02:27.440 --> 00:02:32.880
+esse arquivo de configuração é bem importante, vamos deixar ele aqui dentro, config keycloak,
+
+25
+00:02:32.880 --> 00:02:39.000
+beleza, ctrl B aqui pra fechar isso, primeira coisa que a gente precisa é o nosso Helm
+
+26
+00:02:39.000 --> 00:02:44.200
+public key, então vamos criar essa variável de ambiente, então o que a gente faz, vem
+
+27
+00:02:44.200 --> 00:02:49.840
+aqui primeiramente no nosso .env, exemplo, e define que é a variável de ambiente que
+
+28
+00:02:49.840 --> 00:03:07.880
+a gente vai precisar, salvo aqui, agora eu volto lá no nosso .env e coloco aqui, beleza,
+
+29
+00:03:07.880 --> 00:03:13.720
+aqui é o nosso public key, e onde vem essa public key?
+
+30
+00:03:13.720 --> 00:03:18.080
+Lá do nosso keycloak, então eu volto aqui no nosso keycloak, vai vir aqui em Helm settings,
+
+31
+00:03:18.080 --> 00:03:22.160
+você pode vir por aqui ou também pode vir por aqueles endpoints, que vem nesse primeiro
+
+32
+00:03:22.160 --> 00:03:40.560
+aqui, então eu copio essa public key com as aspas, e colo ela aqui, só isso e nada mais,
+
+33
+00:03:40.560 --> 00:03:45.440
+não precisa colocar mais informação nessa public key, porque esse próprio pacote ele
+
+34
+00:03:45.440 --> 00:03:50.600
+já consegue fazer ali o append, antes e depois do token, colocar ali os padrões que
+
+35
+00:03:50.600 --> 00:03:58.720
+um token precisa, então tá tranquilo em relação a isso, beleza, aqui toquei, onde
+
+36
+00:03:58.720 --> 00:04:03.200
+eu coloquei essa informação, cloud user from database, isso também tá bem documentado
+
+37
+00:04:03.200 --> 00:04:06.320
+lá, no caso a gente não tem nem banco de dados nesse projeto aqui, então eu coloco
+
+38
+00:04:06.320 --> 00:04:10.960
+false, porque se eu tivesse usuário no mesmo banco de dados, por exemplo, o keycloak estivesse
+
+39
+00:04:10.960 --> 00:04:15.400
+utilizando o banco de dados MySQL, e eu tivesse usuário no MySQL, eu poderia carregar esse
+
+40
+00:04:15.400 --> 00:04:19.840
+usuário a partir do banco de dados, a gente não faz sentido, deixa eu ver o que mais
+
+41
+00:04:19.840 --> 00:04:23.840
+que a gente tem que mudar aqui, outra coisa que a gente pode mudar aqui ó, ignore resource
+
+42
+00:04:23.840 --> 00:04:33.640
+validations, vou colocar come true, pra evitar erros aqui, ele vai validar, fazer já o ACL
+
+43
+00:04:33.640 --> 00:04:37.680
+por conta própria, que a gente não precisa nesse momento, e tem outras informações
+
+44
+00:04:37.680 --> 00:04:43.040
+que a gente poderia colocar aqui também, por enquanto tá tudo ok, bem simples as
+
+45
+00:04:43.040 --> 00:04:46.520
+configurações, bem simples mesmo, então não tem muito segredo aqui, não tem muito
+
+46
+00:04:46.520 --> 00:04:58.400
+o que fazer, beleza, então, a gente já fez a instalação do projeto, já colocou a nossa
+
+47
+00:04:58.400 --> 00:05:04.520
+chave aqui, e o que precisava fazer, por enquanto é isso, ainda tem mais uma configuração
+
+48
+00:05:04.520 --> 00:05:07.640
+que eu estava esquecendo, que é essa aqui, aqui ele fala também, a questão dos guards,
+
+49
+00:05:07.640 --> 00:05:12.120
+já vamos finalizar isso também pra deixar o projeto Laravel aqui já autenticado, certinho?
+
+50
+00:05:12.120 --> 00:05:17.960
+Então o que a gente vai fazer, eu vou vir aqui dentro de config, temos alpha, vamos
+
+51
+00:05:17.960 --> 00:05:23.040
+conferar com nossos guards, então veja o nosso guard de default web, eu posso passar
+
+52
+00:05:23.040 --> 00:05:30.280
+pra API, agora eu vou criar um novo guard, que a gente não tem ainda, que é o nosso
+
+53
+00:05:30.280 --> 00:05:40.040
+de API, vamos criar o nosso API, primeira configuração que a gente passa é o nosso
+
+54
+00:05:40.040 --> 00:05:46.960
+driver, deixa eu copiar daqui pra evitar erro, então qual que vai ser o nosso driver, vai
+
+55
+00:05:46.960 --> 00:05:57.600
+ser o KeyCloak, muito cuidado aqui pra não escrever nada errado, KeyCloak, o Provider
+
+56
+00:05:57.600 --> 00:06:01.480
+vai ser Users, tá aqui o nosso Provider, Users, vê se ele utiliza o próprio modo,
+
+57
+00:06:01.480 --> 00:06:07.760
+enfim, agora é o Client, tudo certinho, e é isso, e agora pra fazer a autenticação
+
+58
+00:06:07.760 --> 00:06:16.960
+o que a gente faz, eu venho aqui ó, na nossa rota, e tudo que eu quero autenticar, ou seja,
+
+59
+00:06:16.960 --> 00:06:21.240
+inclusive a rota barro poderia, obviamente, eu vou deixar ela sem autenticação, tudo
+
+60
+00:06:21.240 --> 00:06:28.000
+que eu quero autenticar, eu venho aqui agora, crio um grupo, vou criar um grupo que fica
+
+61
+00:06:28.000 --> 00:06:32.040
+mais fácil passar várias configurações, aqui eu posso passar várias configurações,
+
+62
+00:06:32.040 --> 00:06:37.040
+como por exemplo, eu posso aplicar um Midway, e aqui eu vou passar uma função de Closure,
+
+63
+00:06:37.040 --> 00:06:42.080
+uma callback, simplesmente para passar todas as nossas funções, ou seja, todas as nossas
+
+64
+00:06:42.080 --> 00:06:58.840
+rotas, pegar todas essas rotas aqui, ou aqui, beleza, vou ver esses espaços, e aqui eu
+
+65
+00:06:58.840 --> 00:07:07.640
+vou aplicar já um Midway, ou um Midway que eu vou aplicar, vou aplicar um ou mais, por
+
+66
+00:07:07.640 --> 00:07:09.640
+enquanto eu vou passar um array, porque eu vou ter mais um Midway que eu vou aplicar
+
+67
+00:07:09.640 --> 00:07:14.240
+aqui também, vai ter um Midway da permissão, então eu vou aplicar apenas a autenticação,
+
+68
+00:07:14.240 --> 00:07:19.840
+verificar se o usuário tá autenticado, então pra isso eu passo um alpha e API, só isso
+
+69
+00:07:19.840 --> 00:07:26.120
+e nada mais, então por hora, o que eu preciso é isso, então eu já não consigo mais acessar
+
+70
+00:07:26.120 --> 00:07:29.560
+essas rotas, é que eu sinto que tá autenticado, inclusive nossos testes nesse momento ele
+
+71
+00:07:29.560 --> 00:07:34.160
+já quebra, e tem que quebrar mesmo, porque precisa estar autenticado para conseguir acessar
+
+72
+00:07:34.160 --> 00:07:39.040
+nossos endpoints, então até aqui tá tudo ok, bom é isso aí, e bora continuar.
+

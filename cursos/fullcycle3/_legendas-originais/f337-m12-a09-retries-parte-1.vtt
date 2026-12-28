@@ -1,0 +1,1330 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.000
+Olá, seja muito bem-vindo a mais uma aula aqui do nosso curso.
+
+2
+00:00:03.000 --> 00:00:06.500
+E na aula de hoje nós daremos introdução a um assunto muito importante
+
+3
+00:00:06.500 --> 00:00:11.000
+quando nós estamos falando sobre resiliência nas nossas aplicações.
+
+4
+00:00:11.000 --> 00:00:14.000
+Bom, eu estou com o Kafka Consumer aqui aberto.
+
+5
+00:00:14.000 --> 00:00:17.000
+E se nós observarmos o método executeAsync,
+
+6
+00:00:17.000 --> 00:00:19.000
+que é o entry point do nosso consumidor,
+
+7
+00:00:19.000 --> 00:00:22.000
+nós temos aqui o nosso while, o nosso loop principal,
+
+8
+00:00:22.000 --> 00:00:25.000
+onde nós consumimos uma mensagem do Kafka
+
+9
+00:00:25.000 --> 00:00:29.000
+e nós entregamos essa mensagem para o handleMessageAsync.
+
+10
+00:00:29.000 --> 00:00:33.000
+Esse método é responsável por fazer a desserialização da mensagem
+
+11
+00:00:33.000 --> 00:00:37.000
+em uma instância do tipo messageModel de tMessage,
+
+12
+00:00:37.000 --> 00:00:39.000
+e em seguida procurar um messageHandler
+
+13
+00:00:39.000 --> 00:00:41.000
+para aquela mensagem específica
+
+14
+00:00:41.000 --> 00:00:44.000
+e chamar o handleMessageAsync
+
+15
+00:00:44.000 --> 00:00:46.000
+passando essa mensagem que foi desseralizada.
+
+16
+00:00:46.000 --> 00:00:49.000
+Nós podemos observar aqui que não existe nenhum pricate.
+
+17
+00:00:49.000 --> 00:00:53.000
+Em nenhum lugar do nosso código nós estamos fazendo a tratativa de exceções.
+
+18
+00:00:53.000 --> 00:00:57.000
+O que significa que se o nosso handler lançar uma exceção,
+
+19
+00:00:57.000 --> 00:01:00.000
+não fizer a tratativa correta das exceções,
+
+20
+00:01:00.000 --> 00:01:02.000
+nós também não estamos tratando
+
+21
+00:01:02.000 --> 00:01:04.000
+e, portanto, o nosso consumidor vai cair.
+
+22
+00:01:04.000 --> 00:01:07.000
+Nós vamos parar de consumir as mensagens
+
+23
+00:01:07.000 --> 00:01:09.000
+na primeira exceção que acontecer
+
+24
+00:01:09.000 --> 00:01:12.000
+e nós sabemos que falhas sempre acontecem.
+
+25
+00:01:12.000 --> 00:01:14.000
+Nós temos aqui um outro cenário
+
+26
+00:01:14.000 --> 00:01:16.000
+onde nós podemos ter uma exceção
+
+27
+00:01:16.000 --> 00:01:19.000
+antes mesmo de chamar o nosso messageHandler
+
+28
+00:01:19.000 --> 00:01:22.000
+que é no momento de desseralizar a mensagem.
+
+29
+00:01:22.000 --> 00:01:26.000
+Nós não estamos utilizando aqui, por exemplo, o schemaRegistry
+
+30
+00:01:26.000 --> 00:01:30.000
+que garante que as mensagens estarão sempre no formato específico.
+
+31
+00:01:30.000 --> 00:01:33.000
+Portanto, nós conseguimos produzir neste tópico
+
+32
+00:01:33.000 --> 00:01:36.000
+qualquer mensagem, de qualquer formato.
+
+33
+00:01:36.000 --> 00:01:38.000
+E aí nós temos um problema que é
+
+34
+00:01:38.000 --> 00:01:41.000
+nós teremos um erro de desseralização.
+
+35
+00:01:41.000 --> 00:01:44.000
+Então, nós temos esses dois cenários aqui
+
+36
+00:01:44.000 --> 00:01:46.000
+onde nós estamos mais propensos
+
+37
+00:01:46.000 --> 00:01:50.000
+a receber alguma falha, algum erro de algum tipo.
+
+38
+00:01:50.000 --> 00:01:53.000
+E quando nós trabalhamos com aplicações resilientes
+
+39
+00:01:53.000 --> 00:01:56.000
+um padrão muito comum e muito utilizado
+
+40
+00:01:56.000 --> 00:01:58.000
+é o padrão de retry.
+
+41
+00:01:58.000 --> 00:02:00.000
+Então, sempre que nós temos um erro
+
+42
+00:02:00.000 --> 00:02:02.000
+que pode ser recuperado
+
+43
+00:02:02.000 --> 00:02:04.000
+nós vamos tratar este erro.
+
+44
+00:02:04.000 --> 00:02:07.000
+Mas quando eu digo uma falha ou um erro que pode ser recuperado
+
+45
+00:02:07.000 --> 00:02:09.000
+o que eu quero dizer?
+
+46
+00:02:09.000 --> 00:02:11.000
+Por exemplo, nós temos aqui
+
+47
+00:02:11.000 --> 00:02:13.000
+o handle específico
+
+48
+00:02:13.000 --> 00:02:16.000
+que seria o handle de saveCategory, por exemplo.
+
+49
+00:02:16.000 --> 00:02:19.000
+Nós recebemos uma mensagem no formato válido.
+
+50
+00:02:19.000 --> 00:02:22.000
+Está tudo certo, porém, no momento de nós persistirmos
+
+51
+00:02:22.000 --> 00:02:24.000
+essa informação, nós não conseguimos
+
+52
+00:02:24.000 --> 00:02:26.000
+nos conectar com o Elasticsearch
+
+53
+00:02:26.000 --> 00:02:28.000
+por alguma instabilidade de rede.
+
+54
+00:02:28.000 --> 00:02:30.000
+Nós sabemos que essa instabilidade pode passar logo.
+
+55
+00:02:30.000 --> 00:02:32.000
+Logo, nós podemos conectar de novo.
+
+56
+00:02:32.000 --> 00:02:34.000
+Porém, naquele momento
+
+57
+00:02:34.000 --> 00:02:36.000
+nós não conseguimos nos conectar
+
+58
+00:02:36.000 --> 00:02:38.000
+então a nossa aplicação lança uma exceção.
+
+59
+00:02:38.000 --> 00:02:41.000
+O nosso use case lança aquela exceção.
+
+60
+00:02:41.000 --> 00:02:43.000
+Bom, neste caso, faz sentido às vezes nós esperarmos
+
+61
+00:02:43.000 --> 00:02:46.000
+alguns segundos e retentarmos.
+
+62
+00:02:46.000 --> 00:02:48.000
+Se o erro persistir, nós esperamos um pouquinho mais
+
+63
+00:02:48.000 --> 00:02:50.000
+e tentamos novamente.
+
+64
+00:02:50.000 --> 00:02:52.000
+Nós podemos fazer isso por uma
+
+65
+00:02:52.000 --> 00:02:54.000
+quantidade determinada de vezes.
+
+66
+00:02:54.000 --> 00:02:56.000
+Nós podemos estabelecer essa quantidade
+
+67
+00:02:58.000 --> 00:03:00.000
+antes, anteriormente.
+
+68
+00:03:00.000 --> 00:03:02.000
+Então, após N vezes
+
+69
+00:03:02.000 --> 00:03:04.000
+nós podemos ignorar aquela mensagem
+
+70
+00:03:04.000 --> 00:03:06.000
+descartar aquela mensagem de alguma forma
+
+71
+00:03:06.000 --> 00:03:08.000
+porque nós não conseguimos
+
+72
+00:03:08.000 --> 00:03:10.000
+processar aquela mensagem.
+
+73
+00:03:10.000 --> 00:03:12.000
+Em muitas situações, quando nós estamos falando
+
+74
+00:03:12.000 --> 00:03:14.000
+deste tipo de erro, nós vamos conseguir
+
+75
+00:03:14.000 --> 00:03:16.000
+reprocessar a mensagem, sei lá,
+
+76
+00:03:16.000 --> 00:03:18.000
+após 3 ou 4 tentativas
+
+77
+00:03:18.000 --> 00:03:20.000
+porque foi só uma instabilidade, foi algo
+
+78
+00:03:20.000 --> 00:03:22.000
+momentâneo. Então, o nosso consumidor
+
+79
+00:03:22.000 --> 00:03:24.000
+se recuperou daquela falha
+
+80
+00:03:24.000 --> 00:03:26.000
+e processou todas as mensagens.
+
+81
+00:03:26.000 --> 00:03:28.000
+Em alguns casos, não. Em alguns casos, essa mensagem
+
+82
+00:03:28.000 --> 00:03:30.000
+vai acabar ficando sem
+
+83
+00:03:30.000 --> 00:03:32.000
+ser processada, porém
+
+84
+00:03:32.000 --> 00:03:34.000
+nós vamos também verificar aqui uma forma
+
+85
+00:03:34.000 --> 00:03:36.000
+de nós não perdermos essa
+
+86
+00:03:36.000 --> 00:03:38.000
+mensagem, tá. Existem alguns
+
+87
+00:03:38.000 --> 00:03:40.000
+casos, porém, em que nós
+
+88
+00:03:40.000 --> 00:03:42.000
+não conseguimos nos recuperar de uma falha.
+
+89
+00:03:42.000 --> 00:03:44.000
+E um exemplo muito comum
+
+90
+00:03:44.000 --> 00:03:46.000
+é para o caso de uma mensagem com formato
+
+91
+00:03:46.000 --> 00:03:48.000
+inválido. Se a mensagem foi enviada
+
+92
+00:03:48.000 --> 00:03:50.000
+para aquele tópico específico
+
+93
+00:03:50.000 --> 00:03:52.000
+com um formato incorreto, por exemplo
+
+94
+00:03:52.000 --> 00:03:54.000
+nós estamos esperando aqui um JSON
+
+95
+00:03:54.000 --> 00:03:56.000
+e a mensagem ela vem com formato
+
+96
+00:03:56.000 --> 00:03:58.000
+de XML, por exemplo.
+
+97
+00:03:58.000 --> 00:04:00.000
+Ou nós esperávamos um campo com
+
+98
+00:04:00.000 --> 00:04:02.000
+tipo numérico e aquele
+
+99
+00:04:02.000 --> 00:04:04.000
+campo ele veio com
+
+100
+00:04:04.000 --> 00:04:06.000
+um formato de string, por exemplo.
+
+101
+00:04:06.000 --> 00:04:08.000
+Esse tipo de erro, nós
+
+102
+00:04:08.000 --> 00:04:10.000
+não conseguimos nos recuperar deles,
+
+103
+00:04:10.000 --> 00:04:12.000
+tá. Então, nós precisamos
+
+104
+00:04:12.000 --> 00:04:14.000
+já descartar essa mensagem imediatamente
+
+105
+00:04:14.000 --> 00:04:16.000
+e não faz sentido nós
+
+106
+00:04:16.000 --> 00:04:18.000
+retentarmos essa mensagem.
+
+107
+00:04:18.000 --> 00:04:20.000
+Nós temos o mesmo cenário para uma
+
+108
+00:04:20.000 --> 00:04:22.000
+validação de negócios, tá. Então, às vezes
+
+109
+00:04:22.000 --> 00:04:24.000
+nós temos uma validação com determinado campo
+
+110
+00:04:24.000 --> 00:04:26.000
+ele deve ter no mínimo três
+
+111
+00:04:26.000 --> 00:04:28.000
+caracteres e nós recebemos uma mensagem
+
+112
+00:04:28.000 --> 00:04:30.000
+com aquele campo com somente
+
+113
+00:04:30.000 --> 00:04:32.000
+dois caracteres. Não faz sentido
+
+114
+00:04:32.000 --> 00:04:34.000
+nós retentarmos, nós reprocessarmos
+
+115
+00:04:34.000 --> 00:04:36.000
+aquela mensagem porque ela
+
+116
+00:04:36.000 --> 00:04:38.000
+sempre retornará uma exceção,
+
+117
+00:04:38.000 --> 00:04:40.000
+ela sempre vai gerar uma exceção
+
+118
+00:04:40.000 --> 00:04:42.000
+na nossa aplicação, tá.
+
+119
+00:04:42.000 --> 00:04:44.000
+Então, nós precisamos ter em mente
+
+120
+00:04:44.000 --> 00:04:46.000
+esses dois tipos de erros
+
+121
+00:04:46.000 --> 00:04:48.000
+que podem acontecer na nossa
+
+122
+00:04:48.000 --> 00:04:50.000
+aplicação, beleza. E bom,
+
+123
+00:04:50.000 --> 00:04:52.000
+pra gente entender um pouquinho mais sobre
+
+124
+00:04:52.000 --> 00:04:54.000
+sobre os mecanismos de retry
+
+125
+00:04:54.000 --> 00:04:56.000
+eu trouxe aqui um
+
+126
+00:04:56.000 --> 00:04:58.000
+diagrama que pode
+
+127
+00:04:58.000 --> 00:05:00.000
+tentar nos ajudar a deixar mais clara a visualização
+
+128
+00:05:00.000 --> 00:05:02.000
+de como nós vamos tratar esse tipo de erro
+
+129
+00:05:02.000 --> 00:05:04.000
+que é o seguinte, nós temos
+
+130
+00:05:04.000 --> 00:05:06.000
+o nosso produtor que envia uma mensagem
+
+131
+00:05:06.000 --> 00:05:08.000
+para o tópico e o nosso
+
+132
+00:05:08.000 --> 00:05:10.000
+consumidor consome as mensagens
+
+133
+00:05:10.000 --> 00:05:12.000
+nesse tópico específico. O consumidor
+
+134
+00:05:12.000 --> 00:05:14.000
+como nós já vimos, o objetivo dele é
+
+135
+00:05:14.000 --> 00:05:16.000
+entregar essa mensagem pra camada de
+
+136
+00:05:16.000 --> 00:05:18.000
+aplicação, ou seja, pra um use case
+
+137
+00:05:18.000 --> 00:05:20.000
+e esse use case ele pode retornar
+
+138
+00:05:20.000 --> 00:05:22.000
+um erro. Quando isso acontecer
+
+139
+00:05:22.000 --> 00:05:24.000
+nós podemos aguardar
+
+140
+00:05:24.000 --> 00:05:26.000
+aí, por exemplo, dois segundos
+
+141
+00:05:26.000 --> 00:05:28.000
+e entregar de novo a mensagem pra use
+
+142
+00:05:28.000 --> 00:05:30.000
+case. Nós podemos então
+
+143
+00:05:30.000 --> 00:05:32.000
+caso haja algum outro erro
+
+144
+00:05:32.000 --> 00:05:34.000
+nós podemos aguardar mais quatro segundos
+
+145
+00:05:34.000 --> 00:05:36.000
+se acontecer um erro de novo
+
+146
+00:05:36.000 --> 00:05:38.000
+nós aguardamos oito segundos
+
+147
+00:05:38.000 --> 00:05:40.000
+e assim por diante, até uma determinada
+
+148
+00:05:40.000 --> 00:05:42.000
+quantidade de vezes pré-estabelecida
+
+149
+00:05:42.000 --> 00:05:44.000
+é importante
+
+150
+00:05:44.000 --> 00:05:46.000
+nós aguardarmos aí cada vez um pouquinho
+
+151
+00:05:46.000 --> 00:05:48.000
+mais, esse tipo de abordagem
+
+152
+00:05:48.000 --> 00:05:50.000
+é chamado de becofa
+
+153
+00:05:50.000 --> 00:05:52.000
+exponencial, a cada retentativa
+
+154
+00:05:52.000 --> 00:05:54.000
+nós estamos aguardando um tempo
+
+155
+00:05:54.000 --> 00:05:56.000
+maior que cresce de forma exponencial
+
+156
+00:05:56.000 --> 00:05:58.000
+pra que a gente dê tempo
+
+157
+00:05:58.000 --> 00:06:00.000
+ao sistema de se recuperar
+
+158
+00:06:00.000 --> 00:06:02.000
+daquela falha. Então, muito
+
+159
+00:06:02.000 --> 00:06:04.000
+importante isso. Bom, mas
+
+160
+00:06:04.000 --> 00:06:06.000
+em um determinado momento
+
+161
+00:06:06.000 --> 00:06:08.000
+caso o erro persista
+
+162
+00:06:08.000 --> 00:06:10.000
+caso seja, por exemplo, um bug
+
+163
+00:06:10.000 --> 00:06:12.000
+um caso específico ali, o que a gente chama
+
+164
+00:06:12.000 --> 00:06:14.000
+as vezes de edge case, que a gente não
+
+165
+00:06:14.000 --> 00:06:16.000
+previu nos nossos testes
+
+166
+00:06:16.000 --> 00:06:18.000
+e que gera um erro
+
+167
+00:06:18.000 --> 00:06:20.000
+em uma mensagem muito específica
+
+168
+00:06:20.000 --> 00:06:22.000
+em um input muito específico
+
+169
+00:06:22.000 --> 00:06:24.000
+nós não vamos nos recuperar deste erro
+
+170
+00:06:24.000 --> 00:06:26.000
+claro, e essa mensagem ela precisa
+
+171
+00:06:26.000 --> 00:06:28.000
+ser armazenada em algum lugar
+
+172
+00:06:28.000 --> 00:06:30.000
+pra que depois a gente analise essa mensagem
+
+173
+00:06:30.000 --> 00:06:32.000
+manualmente, entenda o motivo
+
+174
+00:06:32.000 --> 00:06:34.000
+que gerou aquela falha e depois
+
+175
+00:06:34.000 --> 00:06:36.000
+a gente consiga até mesmo reprocessar
+
+176
+00:06:36.000 --> 00:06:38.000
+essa mensagem. E é por isso que
+
+177
+00:06:38.000 --> 00:06:40.000
+após uma certa quantidade de vezes
+
+178
+00:06:40.000 --> 00:06:42.000
+que nós tentamos
+
+179
+00:06:42.000 --> 00:06:44.000
+reprocessar uma mensagem
+
+180
+00:06:44.000 --> 00:06:46.000
+nós enviamos essa mensagem pra o
+
+181
+00:06:46.000 --> 00:06:48.000
+DLQ, que nós chamamos
+
+182
+00:06:48.000 --> 00:06:50.000
+Dead Letter Queue, apesar de ter
+
+183
+00:06:50.000 --> 00:06:52.000
+queue aqui no nome nós estamos falando de tópico
+
+184
+00:06:52.000 --> 00:06:54.000
+mas é bastante comum
+
+185
+00:06:54.000 --> 00:06:56.000
+nós vermos com essa
+
+186
+00:06:56.000 --> 00:06:58.000
+nomenclatura de DLQ
+
+187
+00:06:58.000 --> 00:07:00.000
+então nós enviamos a mensagem pra DLQ
+
+188
+00:07:00.000 --> 00:07:02.000
+não tem nenhum consumidor atribuído
+
+189
+00:07:02.000 --> 00:07:04.000
+a DLQ, porque essas mensagens
+
+190
+00:07:04.000 --> 00:07:06.000
+elas provavelmente serão tratadas
+
+191
+00:07:06.000 --> 00:07:08.000
+manualmente, tá. Isso acontece
+
+192
+00:07:08.000 --> 00:07:10.000
+somente para os casos em que
+
+193
+00:07:10.000 --> 00:07:12.000
+nós não conseguimos reprocessar
+
+194
+00:07:12.000 --> 00:07:14.000
+a mensagem
+
+195
+00:07:14.000 --> 00:07:16.000
+após uma certa quantidade de
+
+196
+00:07:16.000 --> 00:07:18.000
+retries. Beleza
+
+197
+00:07:18.000 --> 00:07:20.000
+essa é uma abordagem válida
+
+198
+00:07:20.000 --> 00:07:22.000
+é interessante
+
+199
+00:07:22.000 --> 00:07:24.000
+porém ela tem um problema, tá
+
+200
+00:07:24.000 --> 00:07:26.000
+nós, enquanto nós
+
+201
+00:07:26.000 --> 00:07:28.000
+estamos com uma mensagem problemática
+
+202
+00:07:28.000 --> 00:07:30.000
+sendo consumida, todas as
+
+203
+00:07:30.000 --> 00:07:32.000
+mensagens que nós temos ainda pra ser consumidas
+
+204
+00:07:32.000 --> 00:07:34.000
+naquele tópico estão esperando que
+
+205
+00:07:34.000 --> 00:07:36.000
+esse reprocessamento aconteça. Então imagina
+
+206
+00:07:36.000 --> 00:07:38.000
+que a gente tenha aqui 4 retries
+
+207
+00:07:38.000 --> 00:07:40.000
+a gente tente reprocessar
+
+208
+00:07:40.000 --> 00:07:42.000
+uma mensagem por 4 vezes
+
+209
+00:07:42.000 --> 00:07:44.000
+nós vamos esperar da primeira vez
+
+210
+00:07:44.000 --> 00:07:46.000
+2 segundos, da segunda vez
+
+211
+00:07:46.000 --> 00:07:48.000
+4 segundos, da terceira
+
+212
+00:07:48.000 --> 00:07:50.000
+8 e por fim mais 16
+
+213
+00:07:50.000 --> 00:07:52.000
+segundos. Portanto
+
+214
+00:07:52.000 --> 00:07:54.000
+se nós tivermos um erro em todos
+
+215
+00:07:54.000 --> 00:07:56.000
+esses retries, nós iremos
+
+216
+00:07:56.000 --> 00:07:58.000
+ficar com o nosso consumidor parado
+
+217
+00:07:58.000 --> 00:08:00.000
+por 6 mais 8
+
+218
+00:08:00.000 --> 00:08:02.000
+que seria 14
+
+219
+00:08:02.000 --> 00:08:04.000
+mais 16 que seria
+
+220
+00:08:04.000 --> 00:08:06.000
+30 segundos. Então nós ficamos ali
+
+221
+00:08:06.000 --> 00:08:08.000
+30 segundos parados
+
+222
+00:08:08.000 --> 00:08:10.000
+tentando reprocessar
+
+223
+00:08:10.000 --> 00:08:12.000
+uma mensagem que no final
+
+224
+00:08:12.000 --> 00:08:14.000
+nós não conseguimos reprocessar
+
+225
+00:08:14.000 --> 00:08:16.000
+isso pode ser um problema, tá
+
+226
+00:08:16.000 --> 00:08:18.000
+as vezes essa abordagem
+
+227
+00:08:18.000 --> 00:08:20.000
+vai funcionar, porque as vezes você pensa
+
+228
+00:08:20.000 --> 00:08:22.000
+bom, se der um erro em uma
+
+229
+00:08:22.000 --> 00:08:24.000
+mensagem, com certeza eu não vou conseguir
+
+230
+00:08:24.000 --> 00:08:26.000
+processar as demais, mas as vezes
+
+231
+00:08:26.000 --> 00:08:28.000
+não é o caso, as vezes nós temos ali
+
+232
+00:08:28.000 --> 00:08:30.000
+nós estamos
+
+233
+00:08:30.000 --> 00:08:32.000
+consumindo mensagens que
+
+234
+00:08:32.000 --> 00:08:34.000
+tem algumas especificidades
+
+235
+00:08:34.000 --> 00:08:36.000
+e aquele erro aconteceu para aquela mensagem
+
+236
+00:08:36.000 --> 00:08:38.000
+específica, porque para aquele input
+
+237
+00:08:38.000 --> 00:08:40.000
+específico, nós precisamos fazer uma
+
+238
+00:08:40.000 --> 00:08:42.000
+chamada HTTP
+
+239
+00:08:42.000 --> 00:08:44.000
+e nós tivemos um erro nessa chamada HTTP
+
+240
+00:08:44.000 --> 00:08:46.000
+porém a mensagem seguinte, ela tem
+
+241
+00:08:46.000 --> 00:08:48.000
+um input diferente e para
+
+242
+00:08:48.000 --> 00:08:50.000
+esse outro input, nós não precisamos fazer essa
+
+243
+00:08:50.000 --> 00:08:52.000
+chamada HTTP. Então nós temos
+
+244
+00:08:52.000 --> 00:08:54.000
+cenários diferentes aí
+
+245
+00:08:54.000 --> 00:08:56.000
+e é o mesmo tópico, então não faz sentido
+
+246
+00:08:56.000 --> 00:08:58.000
+nós ficarmos parados
+
+247
+00:08:58.000 --> 00:09:00.000
+tentando reprocessar uma mensagem que no final
+
+248
+00:09:00.000 --> 00:09:02.000
+de contas não vai ser reprocessada
+
+249
+00:09:02.000 --> 00:09:04.000
+e temos ali várias
+
+250
+00:09:04.000 --> 00:09:06.000
+mensagens que podem ser processadas
+
+251
+00:09:06.000 --> 00:09:08.000
+e estão paradas. Então
+
+252
+00:09:08.000 --> 00:09:10.000
+para a gente solucionar esse problema
+
+253
+00:09:10.000 --> 00:09:12.000
+nós podemos utilizar
+
+254
+00:09:12.000 --> 00:09:14.000
+essa abordagem, onde nós temos
+
+255
+00:09:14.000 --> 00:09:16.000
+além do tópico principal, através
+
+256
+00:09:16.000 --> 00:09:18.000
+do qual nós estamos recebendo as nossas mensagens
+
+257
+00:09:18.000 --> 00:09:20.000
+nós teremos também tópicos
+
+258
+00:09:20.000 --> 00:09:22.000
+de retry. Então no momento em que
+
+259
+00:09:22.000 --> 00:09:24.000
+o nosso consumidor receber uma mensagem
+
+260
+00:09:24.000 --> 00:09:26.000
+entregar para o use case
+
+261
+00:09:26.000 --> 00:09:28.000
+e o use case nos
+
+262
+00:09:28.000 --> 00:09:30.000
+retornar um erro que seja
+
+263
+00:09:30.000 --> 00:09:32.000
+recuperável, que a gente identifique como um erro
+
+264
+00:09:32.000 --> 00:09:34.000
+que pode ser processado
+
+265
+00:09:34.000 --> 00:09:36.000
+nós imediatamente enviamos
+
+266
+00:09:36.000 --> 00:09:38.000
+para um tópico de retry e
+
+267
+00:09:38.000 --> 00:09:40.000
+pegamos a outra mensagem e já
+
+268
+00:09:40.000 --> 00:09:42.000
+continuamos com o processamento daquele tópico
+
+269
+00:09:42.000 --> 00:09:44.000
+nós esquecemos aquela mensagem, nós mandamos
+
+270
+00:09:44.000 --> 00:09:46.000
+ela para um outro tópico
+
+271
+00:09:46.000 --> 00:09:48.000
+então o nosso consumidor vai
+
+272
+00:09:48.000 --> 00:09:50.000
+estar sempre processando as mensagens
+
+273
+00:09:50.000 --> 00:09:52.000
+já envia para um outro tópico
+
+274
+00:09:52.000 --> 00:09:54.000
+e não espera nada, não espera nenhum segundo
+
+275
+00:09:54.000 --> 00:09:56.000
+bom, conectado
+
+276
+00:09:56.000 --> 00:09:58.000
+a esse tópico de retry, nós vamos ter
+
+277
+00:09:58.000 --> 00:10:00.000
+esse mesmo consumidor, porém uma outra
+
+278
+00:10:00.000 --> 00:10:02.000
+instância desse consumidor
+
+279
+00:10:02.000 --> 00:10:04.000
+nós temos a mesma lógica ali dentro, porém vai ser
+
+280
+00:10:04.000 --> 00:10:06.000
+uma outra instância conectada
+
+281
+00:10:06.000 --> 00:10:08.000
+a esse tópico de retry
+
+282
+00:10:08.000 --> 00:10:10.000
+a única diferença
+
+283
+00:10:10.000 --> 00:10:12.000
+é que esse consumidor, ele vai
+
+284
+00:10:12.000 --> 00:10:14.000
+esperar por dois segundos para
+
+285
+00:10:14.000 --> 00:10:16.000
+entregar a mensagem para o use case
+
+286
+00:10:16.000 --> 00:10:18.000
+porque esse consumidor sabe que ele está obtendo
+
+287
+00:10:18.000 --> 00:10:20.000
+a mensagem a partir de um tópico de retry
+
+288
+00:10:20.000 --> 00:10:22.000
+então ele espera por dois segundos
+
+289
+00:10:22.000 --> 00:10:24.000
+e então entrega ao use case
+
+290
+00:10:24.000 --> 00:10:26.000
+caso o use case
+
+291
+00:10:26.000 --> 00:10:28.000
+retorne o erro, ele vai entregar
+
+292
+00:10:28.000 --> 00:10:30.000
+para um segundo tópico de retry
+
+293
+00:10:30.000 --> 00:10:32.000
+e esse consumidor que está
+
+294
+00:10:32.000 --> 00:10:34.000
+plugado nesse segundo tópico de retry
+
+295
+00:10:34.000 --> 00:10:36.000
+vai aguardar quatro segundos
+
+296
+00:10:36.000 --> 00:10:38.000
+para então entregar a mensagem para o use case
+
+297
+00:10:38.000 --> 00:10:40.000
+e assim sucessivamente
+
+298
+00:10:40.000 --> 00:10:42.000
+e nós teremos aqui quantos retries
+
+299
+00:10:42.000 --> 00:10:44.000
+nós precisarmos, tá
+
+300
+00:10:44.000 --> 00:10:46.000
+e como eu disse, esse tipo de
+
+301
+00:10:46.000 --> 00:10:48.000
+abordagem onde nós aguardamos
+
+302
+00:10:48.000 --> 00:10:50.000
+cada vez mais um tempo maior
+
+303
+00:10:50.000 --> 00:10:52.000
+é chamado de backoff exponencial
+
+304
+00:10:52.000 --> 00:10:54.000
+no nosso caso nós estamos utilizando
+
+305
+00:10:54.000 --> 00:10:56.000
+aqui base 2
+
+306
+00:10:56.000 --> 00:10:58.000
+e nós temos aqui base 2 e o
+
+307
+00:10:58.000 --> 00:11:00.000
+N seria
+
+308
+00:11:00.000 --> 00:11:02.000
+o retry específico, a ordem
+
+309
+00:11:02.000 --> 00:11:04.000
+de retry com a qual
+
+310
+00:11:04.000 --> 00:11:06.000
+nós estamos trabalhando
+
+311
+00:11:06.000 --> 00:11:08.000
+beleza? no final, se nós não
+
+312
+00:11:08.000 --> 00:11:10.000
+conseguirmos processar essa mensagem
+
+313
+00:11:10.000 --> 00:11:12.000
+após N retries
+
+314
+00:11:12.000 --> 00:11:14.000
+nós de fato entregamos para
+
+315
+00:11:14.000 --> 00:11:16.000
+o DLQ, onde nós vamos
+
+316
+00:11:16.000 --> 00:11:18.000
+analisar essa mensagem posteriormente
+
+317
+00:11:18.000 --> 00:11:20.000
+de forma manual
+
+318
+00:11:20.000 --> 00:11:22.000
+certo? então nosso objetivo é esse
+
+319
+00:11:22.000 --> 00:11:24.000
+nosso objetivo a partir da
+
+320
+00:11:24.000 --> 00:11:26.000
+próxima aula é nós pensarmos nesse
+
+321
+00:11:26.000 --> 00:11:28.000
+mecanismo de retry
+
+322
+00:11:28.000 --> 00:11:30.000
+e a ideia é que a gente não mexa nos messages renders
+
+323
+00:11:30.000 --> 00:11:32.000
+provavelmente a gente vai
+
+324
+00:11:32.000 --> 00:11:34.000
+fazer uma alteração lá no delete
+
+325
+00:11:34.000 --> 00:11:36.000
+categoria que vai fazer sentido
+
+326
+00:11:36.000 --> 00:11:38.000
+porém como nós segregamos
+
+327
+00:11:38.000 --> 00:11:40.000
+deixamos regra de negócio de um lado
+
+328
+00:11:40.000 --> 00:11:42.000
+e complexidade técnica de outro
+
+329
+00:11:42.000 --> 00:11:44.000
+vai ser mais simples de nós fazermos
+
+330
+00:11:44.000 --> 00:11:46.000
+essa tratativa, beleza?
+
+331
+00:11:46.000 --> 00:11:48.000
+espero que você esteja animado, espero que você esteja
+
+332
+00:11:48.000 --> 00:11:50.000
+gostando e nós nos vemos na nossa próxima aula
+

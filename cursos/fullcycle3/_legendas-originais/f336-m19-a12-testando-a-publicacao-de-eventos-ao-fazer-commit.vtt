@@ -1,0 +1,426 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.680
+Olá pessoal sejam muito bem-vindos a mais uma aula aqui do nosso curso. Na aula anterior nós
+
+2
+00:00:04.680 --> 00:00:09.200
+trabalhamos no método commit para publicar todos os eventos publicados ou
+
+3
+00:00:09.200 --> 00:00:14.120
+emitidos pelo nosso domínio dentro de uma transação e agora nós vamos testar
+
+4
+00:00:14.120 --> 00:00:18.480
+para verificar se está funcionando. Então nós vamos aqui nos nossos
+
+5
+00:00:18.480 --> 00:00:24.040
+testes de integração, nós vamos na nossa classe Unit of Work Test e aqui pessoal
+
+6
+00:00:24.040 --> 00:00:29.520
+nós vamos fazer o seguinte, nós estamos testando se o nosso Unit of Work
+
+7
+00:00:29.520 --> 00:00:33.560
+está funcionando para uma lista de categorias que nós estamos salvando no
+
+8
+00:00:33.560 --> 00:00:38.840
+nosso contexto do Edge Framework. Então o que nós vamos fazer é adicionar um
+
+9
+00:00:38.840 --> 00:00:44.040
+evento em uma dessas categorias, criar um Event Handler e verificar se esse
+
+10
+00:00:44.040 --> 00:00:49.800
+Event Handler está sendo chamado após nós darmos o commit na transação.
+
+11
+00:00:49.800 --> 00:00:54.320
+Beleza? O primeiro passo para isso é nós criarmos um Domain Event Fake. Nós não
+
+12
+00:00:54.320 --> 00:00:58.240
+vamos utilizar a implementação que nós estamos utilizando no nosso domínio para
+
+13
+00:00:58.240 --> 00:01:02.440
+a gente ter aí uma certa independência e desacoplamento porque se nós
+
+14
+00:01:02.440 --> 00:01:07.160
+eventualmente no futuro não tivermos mais esse evento ou mudarmos alguma
+
+15
+00:01:07.160 --> 00:01:11.240
+coisa nesse evento os nossos testes não serão afetados por isso.
+
+16
+00:01:11.240 --> 00:01:16.720
+Nós vamos criar uma nova classe chamada Domain Event Fake.
+
+17
+00:01:16.720 --> 00:01:24.160
+Beleza? Essa classe ela precisa ser pública e ela precisa herdar o Domain Event.
+
+18
+00:01:24.160 --> 00:01:28.960
+Vamos remover todos os Usings que nós não estamos utilizando aqui.
+
+19
+00:01:28.960 --> 00:01:33.800
+A primeira coisa que nós vamos fazer é obter uma dessas categorias aqui de
+
+20
+00:01:33.800 --> 00:01:37.960
+exemplo. Nós vamos chamar aqui uma Category
+
+21
+00:01:37.960 --> 00:01:42.720
+With Event. E nós vamos pegar a primeira categoria
+
+22
+00:01:42.720 --> 00:01:46.480
+dessa lista, então nós vamos chamar aqui o First.
+
+23
+00:01:46.480 --> 00:01:52.000
+Beleza? Deixa eu só renomear aqui esta variável, somente para colocar essas
+
+24
+00:01:52.000 --> 00:02:00.600
+categorias aqui com C maiúsculo. Beleza? Agora nós vamos criar um evento
+
+25
+00:02:00.600 --> 00:02:06.760
+do tipo Domain Event Fake. E nós vamos também adicionar este
+
+26
+00:02:06.760 --> 00:02:12.640
+evento na nossa categoria, chamando o Raise Event.
+
+27
+00:02:12.640 --> 00:02:16.160
+Beleza, agora o nosso Domain já está preparado para a emissão de eventos, já está
+
+28
+00:02:16.160 --> 00:02:20.600
+emitindo os eventos na verdade, porém nós precisamos de um Event Handler. E pra isso
+
+29
+00:02:20.600 --> 00:02:23.880
+nós vamos utilizar um Mock. Apesar de nós estarmos trabalhando com testes de
+
+30
+00:02:23.880 --> 00:02:29.240
+integração, para esse caso específico não faz sentido nós utilizarmos um Event
+
+31
+00:02:29.240 --> 00:02:34.400
+Handler que nós tenhamos implementado. Nós vamos utilizar um Mock porque a ideia
+
+32
+00:02:34.400 --> 00:02:39.800
+é nós testarmos o commit. Nós testarmos se quando nós dermos o commit, nós estamos
+
+33
+00:02:39.800 --> 00:02:44.960
+chamando os Event Handlers corretamente. Beleza? Então nós vamos criar aqui um Mock, um
+
+34
+00:02:45.080 --> 00:02:54.960
+Event Handler Mock, que vai ser um New Mock, porém nós precisamos aqui adicionar a
+
+35
+00:02:54.960 --> 00:03:00.800
+dependência dessa Library Mock. Eu vou copiar aqui do nosso projeto de testes
+
+36
+00:03:00.800 --> 00:03:06.800
+unitários e vou adicionar aqui no csproj o nosso integration test.
+
+37
+00:03:06.800 --> 00:03:12.800
+Acho que já foi instalado a Library. Pronto, instalado. Vamos importar o using e
+
+38
+00:03:12.800 --> 00:03:22.280
+vamos criar o Mock para um IDomainEventHandler de DomainEventFake.
+
+39
+00:03:23.040 --> 00:03:27.960
+Beleza. Agora o que nós precisamos fazer é adicionar
+
+40
+00:03:27.960 --> 00:03:31.640
+esse Event Handler dentro do nosso Service Collection. Então nós vamos chamar
+
+41
+00:03:31.640 --> 00:03:38.040
+ServiceCollection.addSingleton, vamos adicionar como Singleton mesmo e vamos
+
+42
+00:03:38.040 --> 00:03:45.120
+passar a instância do Mock criado. E agora dessa forma, pessoal, nós conseguimos
+
+43
+00:03:45.120 --> 00:03:56.200
+verificar se esse Event Handler Mock foi chamado exatamente uma vez, através do
+
+44
+00:03:56.200 --> 00:04:03.760
+método handleAssync para o nosso DomainEventFake, ou um CancellationToken
+
+45
+00:04:03.760 --> 00:04:10.760
+qualquer que não nos interessa testar isso. Beleza, CancellationToken, é isso.
+
+46
+00:04:10.760 --> 00:04:16.480
+Vamos só adicionar essa quebra de linha aqui e vamos também pedir para verificar
+
+47
+00:04:16.480 --> 00:04:22.840
+se foi chamado exatamente uma vez. Perfeito. Outra coisa que nós podemos
+
+48
+00:04:22.840 --> 00:04:28.480
+verificar, que nós devemos verificar na verdade, é se o nosso commit limpou todos
+
+49
+00:04:28.480 --> 00:04:35.480
+os eventos do nosso CategoryWithEvents. Então os eventos agora devem ser vazios.
+
+50
+00:04:35.480 --> 00:04:40.360
+Não deve ter mais nenhum evento porque eles já foram publicados. E aí, isso
+
+51
+00:04:40.360 --> 00:04:46.880
+provavelmente já te lembrou que nós não limpamos os eventos lá no nosso
+
+52
+00:04:46.880 --> 00:04:51.280
+commit na aula anterior. Nós vamos fazer isso agora porque é muito simples.
+
+53
+00:04:51.280 --> 00:04:56.720
+Então nós vamos aqui de novo no nosso projeto de infra, abrir aqui o UnitOfWork
+
+54
+00:04:56.720 --> 00:05:02.920
+e aqui antes de nós darmos um SaveChange, nós vamos iterar sobre cada um dos
+
+55
+00:05:02.920 --> 00:05:07.480
+nossos Aggregates dentro do nosso AggregateRoot e nós vamos chamar o
+
+56
+00:05:07.480 --> 00:05:14.920
+ClearEvents. Beleza, pessoal? E agora nós vamos executar os testes para verificar se
+
+57
+00:05:14.920 --> 00:05:22.560
+está funcionando. Vou executar aqui novamente. Já havia executado aqui antes de
+
+58
+00:05:22.560 --> 00:05:27.240
+gravar essa aula. E vocês podem ver que nós temos um erro.
+
+59
+00:05:27.240 --> 00:05:32.080
+Se nós debugarmos aqui, primeiro vamos dar uma olhada aqui na mensagem. Então era
+
+60
+00:05:32.080 --> 00:05:35.640
+esperado que o nosso handleAsync fosse chamado uma vez, porém não foi chamado
+
+61
+00:05:35.640 --> 00:05:39.800
+nenhuma vez. Então o que pode estar acontecendo aqui, pessoal? Eu vou adicionar
+
+62
+00:05:39.800 --> 00:05:47.120
+aqui um breakpoint no nosso UnitOfWork commit. Vou dar um debug nesse teste e
+
+63
+00:05:47.120 --> 00:05:52.240
+nós vamos verificar o que está acontecendo. Primeiro vamos verificar se
+
+64
+00:05:52.280 --> 00:05:59.560
+o nosso AggregateRoot possui algum elemento. Sim. Então, essa parte aqui está
+
+65
+00:05:59.560 --> 00:06:05.480
+funcionando. Beleza. Vamos verificar aqui se nós conseguimos
+
+66
+00:06:05.480 --> 00:06:10.720
+acessar os eventos emitidos pelo nosso Categories. Temos aqui um DomainEventFake.
+
+67
+00:06:10.720 --> 00:06:16.080
+Beleza, perfeito. Então o problema deve estar dentro do nosso Publisher. Vamos dar uma
+
+68
+00:06:16.080 --> 00:06:21.000
+olhada aqui no que está acontecendo. Vamos verificar se temos algum handler e
+
+69
+00:06:21.000 --> 00:06:24.840
+aqui está o problema, pessoal. Vocês podem ver que esse array aqui está vazio, não tem
+
+70
+00:06:24.840 --> 00:06:32.680
+nenhum elemento. E aí, se nós relembrarmos aqui os nossos testes unitários para o
+
+71
+00:06:32.680 --> 00:06:36.640
+nosso PublishAsync, nós vamos entender o que aconteceu. Vamos dar uma olhada
+
+72
+00:06:36.640 --> 00:06:44.080
+aqui no PublishAsync. Deixa eu verificar onde está esse teste.
+
+73
+00:06:44.080 --> 00:06:47.880
+Não estou conseguindo navegar aqui, mas a gente consegue navegar por aqui
+
+74
+00:06:47.880 --> 00:06:53.880
+provavelmente. Aqui, pessoal. Lembram desse Dynamic?
+
+75
+00:06:53.880 --> 00:06:58.080
+Nós precisamos passar um Dynamic quando vamos publicar através do nosso EventPublisher.
+
+76
+00:06:58.080 --> 00:07:02.440
+Eu expliquei na aula onde nós estávamos fazendo esse teste, porém
+
+77
+00:07:02.440 --> 00:07:06.160
+posso explicar novamente. Nós dermos uma olhada aqui na nossa janela
+
+78
+00:07:06.160 --> 00:07:12.560
+imediata e nós verificarmos qual é o tipo de TDomainEvent e o nome desse
+
+79
+00:07:12.560 --> 00:07:16.400
+tipo, nós vamos verificar que é um DomainEvent e não um DomainEventFake.
+
+80
+00:07:16.400 --> 00:07:20.640
+E é por isso que o ServiceProvider não encontrou nenhum DomainEventHandler
+
+81
+00:07:20.640 --> 00:07:25.240
+para DomainEvent, porque nós não registramos um EventHandler para DomainEvent.
+
+82
+00:07:25.240 --> 00:07:30.640
+Nós registramos para DomainEventHandler, apesar de a instância que nós
+
+83
+00:07:30.640 --> 00:07:35.600
+passamos aqui ser uma instância de DomainEventFake, porém o
+
+84
+00:07:35.600 --> 00:07:41.440
+tipo dela é DomainEvent. E por que? Se nós olharmos aqui no nosso UnitOfWork,
+
+85
+00:07:41.960 --> 00:07:48.200
+nós vamos verificar que os nossos eventos são um Enumerable de DomainEvent.
+
+86
+00:07:48.200 --> 00:07:53.600
+Para nós fazermos funcionar, é bastante simples. É a mesma coisa que nós fizemos lá no nosso teste.
+
+87
+00:07:53.600 --> 00:07:59.560
+Nós damos um Cache para Dynamic. Quando nós passamos um Dynamic, o tipo
+
+88
+00:07:59.560 --> 00:08:06.280
+dessa variável, o tipo desse objeto que está sendo passado, ele será inferido em
+
+89
+00:08:06.280 --> 00:08:11.680
+time, em tempo de execução, e aí sim vai funcionar. Então, com o Dynamic aqui, nós
+
+90
+00:08:11.680 --> 00:08:17.920
+podemos executar de novo o nosso commit, e vamos verificar se está funcionando, e
+
+91
+00:08:17.920 --> 00:08:22.280
+agora sim foi executado com sucesso. Beleza, pessoal? Vamos só refatorar aqui uma coisa.
+
+92
+00:08:22.280 --> 00:08:26.680
+Quando nós estamos logando, nós estamos fazendo uma interpolação de string, porém no
+
+93
+00:08:26.680 --> 00:08:32.080
+log, nós não precisamos disso. Nós podemos simplesmente passar aqui um
+
+94
+00:08:32.080 --> 00:08:40.480
+querAggregateCount, eu vou remover aqui este símbolo de interpolação, e vou passar como
+
+95
+00:08:40.480 --> 00:08:44.160
+parâmetro. Dessa forma aqui fica um pouco mais organizado, porque se nós
+
+96
+00:08:44.160 --> 00:08:49.080
+utilizarmos, por exemplo, o Splunk para visualização de logs, nós conseguimos
+
+97
+00:08:49.080 --> 00:08:55.120
+fazer uma query utilizando esse AggregateCount aqui. Podemos verificar
+
+98
+00:08:55.120 --> 00:08:59.400
+quantas transações tiveram alterações em mais de 10 raízes de
+
+99
+00:08:59.400 --> 00:09:03.800
+agregação, por exemplo. Beleza? Nós vamos fazer a mesma coisa para os
+
+100
+00:09:03.800 --> 00:09:10.280
+eventos. Vamos passar aqui o EventCount, vamos no segundo argumento, e vamos dar um
+
+101
+00:09:10.280 --> 00:09:17.920
+EventCount aqui. Colocar o AggregateCount aqui no plural, para manter o
+
+102
+00:09:17.920 --> 00:09:23.080
+padrão, e pessoal, é isso que nós precisávamos fazer. Vamos executar
+
+103
+00:09:23.080 --> 00:09:28.280
+novamente todos os testes de integração, e todos os testes unitários, para validar
+
+104
+00:09:28.280 --> 00:09:32.040
+se nós não quebramos nada.
+
+105
+00:09:32.680 --> 00:09:37.920
+E está perfeito, pessoal. Então, a parte de publicação de eventos no commit de
+
+106
+00:09:37.920 --> 00:09:43.520
+uma transação já está concluída. Vejo vocês na próxima aula.
+

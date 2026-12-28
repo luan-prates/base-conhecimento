@@ -1,0 +1,682 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:01.320
+Salve, Deus, beleza?
+
+2
+00:00:01.580 --> 00:00:04.100
+Continuando a nossa saga aqui na nossa API do catálogo.
+
+3
+00:00:04.600 --> 00:00:08.300
+Agora nós vamos testar de forma manual o Categories Consumer
+
+4
+00:00:08.300 --> 00:00:11.200
+porque nós temos que fazer algumas modificações
+
+5
+00:00:11.200 --> 00:00:16.120
+e também vai ser interessante ver o fluxo acontecendo pela primeira vez
+
+6
+00:00:16.120 --> 00:00:19.880
+vindo ali do Kafka Connect, captura as informações do MySQL,
+
+7
+00:00:20.180 --> 00:00:22.280
+publica no tópico, nosso consumidor pega,
+
+8
+00:00:22.880 --> 00:00:26.280
+acessa os casos de uso e processa o que tem que processar no Elasticsearch.
+
+9
+00:00:26.400 --> 00:00:27.700
+Então, bora lá.
+
+10
+00:00:28.660 --> 00:00:38.100
+Eu estava brincando com os eventos anteriormente e eu vi que nós tínhamos que fazer uma correção aqui no repositório de categoria,
+
+11
+00:00:38.200 --> 00:00:41.820
+que foi o primeiro que nós criamos lá no método do update.
+
+12
+00:00:42.000 --> 00:00:43.340
+lá no método do update.
+
+13
+00:00:51.760 --> 00:00:52.080
+Aqui estava, na hora de fazer o update do documento, apenas source.description,
+
+14
+00:00:59.000 --> 00:00:59.100
+que não é aquela história de banco no SQL aceita, não tem um esquema bem definido,
+
+15
+00:01:00.660 --> 00:01:00.820
+então ele estava aceitando.
+
+16
+00:01:05.260 --> 00:01:05.460
+Então, na verdade, o que a gente está mapeando é CategoryDescription,
+
+17
+00:01:11.320 --> 00:01:12.120
+a gente recebe exatamente com o mesmo valor aqui, então essa foi apenas a única modificação.
+
+18
+00:01:17.540 --> 00:01:17.660
+No CastMember, acho que tinha só um SortParams que não estava sendo utilizado aqui,
+
+19
+00:01:19.280 --> 00:01:20.180
+foi essa mudança que eu fiz.
+
+20
+00:01:24.320 --> 00:01:31.020
+No Consumer, eu fiz algumas correções também, eu não tinha colocado o Inject variáveis aqui dos use cases, então eu não ia receber nenhuma instância, não ia funcionar.
+
+21
+00:01:32.260 --> 00:01:46.440
+Também eu adicionei aqui, tanto nos logs do update, create e do delete, o before e o after, para justamente ele mostrar ali os logs e ficar fácil de rastrear os eventos que estão chegando.
+
+22
+00:01:46.560 --> 00:01:49.200
+Isso aqui dá uma outra dinâmica ali para os logs.
+
+23
+00:01:49.600 --> 00:01:52.000
+A gente tem certeza das coisas que estão acontecendo.
+
+24
+00:01:52.800 --> 00:01:56.900
+Também aqui, eu tinha colocado, provavelmente você viu no último vídeo,
+
+25
+00:01:57.820 --> 00:02:02.300
+eu tinha colocado aqui o save cast member, ele ia dar errado também.
+
+26
+00:02:02.480 --> 00:02:07.040
+Então aqui é save category input, eu tinha colocado o tipo incorreto.
+
+27
+00:02:09.040 --> 00:02:16.780
+Isso aqui eu tinha colocado para poder realizar um teste. Então foram essas as modificações.
+
+28
+00:02:16.940 --> 00:02:24.100
+Então eu vou fazer o seguinte aqui. Eu já estou com o meu consumidor rodando.
+
+29
+00:02:24.100 --> 00:02:25.740
+com o meu consumidor rodando.
+
+30
+00:02:31.820 --> 00:02:32.820
+Também aqui no Elasticsearch HTTP,
+
+31
+00:02:35.420 --> 00:02:35.600
+eu acrescentei aqui no índice de aula,
+
+32
+00:02:37.900 --> 00:02:38.460
+que era o exemplo lá atrás, a gente consegue criar um índice,
+
+33
+00:02:42.280 --> 00:02:42.960
+vou usar ele como referência porque ele está aqui na minha variável de ambiente.
+
+34
+00:02:46.640 --> 00:02:53.920
+Eu já coloquei aqui toda a parte de mapeamento e settings que a gente precisa para poder criar esse índice e brincar com os eventos vindo e cadastrando as coisas no Elasticsearch.
+
+35
+00:02:54.080 --> 00:03:00.900
+Então aqui na parte de settings é aquela parte de Analyzer, de Filter e todo o mapping que eu converti aqui para JSON.
+
+36
+00:03:01.100 --> 00:03:08.000
+A mesma coisa que está lá no SMAP da minha aplicação então eu tenho o índice criado aqui, eu posso
+
+37
+00:03:08.000 --> 00:03:10.060
+fazer a exclusão dele, isso aqui também
+
+38
+00:03:10.060 --> 00:03:11.820
+eu acrescentei, e aí
+
+39
+00:03:11.820 --> 00:03:14.300
+eu crio o índice pra poder brincar
+
+40
+00:03:14.300 --> 00:03:16.140
+tá, isso aqui também
+
+41
+00:03:16.140 --> 00:03:18.040
+já está na aplicação
+
+42
+00:03:18.040 --> 00:03:20.000
+então, vamos fazer aqui o seguinte agora
+
+43
+00:03:20.000 --> 00:03:22.120
+eu vou pegar aqui
+
+44
+00:03:22.120 --> 00:03:24.060
+o projeto, número 1
+
+45
+00:03:24.060 --> 00:03:32.060
+nosso microserviço número 1, e vamos fazer aqui a criação de uma categoria.
+
+46
+00:03:34.920 --> 00:03:36.880
+Então, vou criar aqui uma categoria.
+
+47
+00:03:37.700 --> 00:03:41.000
+Agora, vamos ver o que ele vai mostrar aqui.
+
+48
+00:03:41.160 --> 00:03:46.500
+Então, nós temos o Process Operation C, que é o Create,
+
+49
+00:03:46.620 --> 00:03:47.980
+passando aqui as informações.
+
+50
+00:03:48.940 --> 00:03:54.660
+Então, agora eu consigo chegar aqui e fazer um search com o MatAll,
+
+51
+00:03:54.980 --> 00:03:55.900
+a gente já tinha isso aqui,
+
+52
+00:03:56.500 --> 00:03:58.160
+e ver o documento que ele acabou de criar.
+
+53
+00:03:58.300 --> 00:04:01.160
+Category Name, Description, Exactive, Create a Diat,
+
+54
+00:04:01.640 --> 00:04:03.800
+Delete a Diat, mais o tipo do documento.
+
+55
+00:04:03.800 --> 00:04:07.340
+E tem aqui o ID dele, que é justamente o uid.
+
+56
+00:04:07.640 --> 00:04:12.220
+Então, conseguimos fazer isso aqui com sucesso. Eu também acrescentei
+
+57
+00:04:12.220 --> 00:04:16.020
+aqui o path pegando o valor
+
+58
+00:04:16.020 --> 00:04:19.880
+da variável que já estava antes, porque aí eu não preciso ficar passando as informações, então
+
+59
+00:04:19.880 --> 00:04:23.780
+passo um name e um description separado aqui apenas para poder testar.
+
+60
+00:04:24.340 --> 00:04:30.580
+Então, agora eu tenho que ter a operação U.
+
+61
+00:04:32.580 --> 00:04:33.980
+Recebi aqui as informações.
+
+62
+00:04:35.120 --> 00:04:37.700
+E vamos consultar aqui novamente.
+
+63
+00:04:37.900 --> 00:04:40.660
+Eu vou ter esse documento agora alterado.
+
+64
+00:04:40.740 --> 00:04:44.080
+Antes ele estava aparecendo o description aqui também, porque estava errado lá.
+
+65
+00:04:44.900 --> 00:04:46.120
+Estava acrescentando mais um
+
+66
+00:04:46.120 --> 00:04:48.140
+campo desnecessário
+
+67
+00:04:48.140 --> 00:04:50.260
+então, show de bola, conseguimos fazer
+
+68
+00:04:50.260 --> 00:04:52.480
+também, então na ação
+
+69
+00:04:52.480 --> 00:04:52.980
+é
+
+70
+00:04:52.980 --> 00:04:56.160
+inclusive, uma outra coisa que eu
+
+71
+00:04:56.160 --> 00:04:58.060
+tinha esquecido de falar, eu coloquei um break
+
+72
+00:04:58.060 --> 00:05:00.120
+toda vez que você estiver trabalhando com switch case
+
+73
+00:05:00.120 --> 00:05:01.920
+em raras exceções que você tiver return
+
+74
+00:05:01.920 --> 00:05:03.940
+nos cases, mas
+
+75
+00:05:03.940 --> 00:05:05.360
+coloque sempre break, tá?
+
+76
+00:05:05.500 --> 00:05:08.660
+Porque senão vai dar zica.
+
+77
+00:05:09.520 --> 00:05:14.000
+Ele pode chegar aqui no outro case e acontecer uma surpresa.
+
+78
+00:05:16.420 --> 00:05:18.520
+Agora vamos pra exclusão, né?
+
+79
+00:05:18.600 --> 00:05:21.000
+Então eu vou chegar aqui e vou fazer exclusão.
+
+80
+00:05:24.440 --> 00:05:28.680
+Deixa eu ver se o meu consumidor não recarregou, ótimo
+
+81
+00:05:28.680 --> 00:05:32.020
+então tenho o delete aqui também
+
+82
+00:05:32.020 --> 00:05:33.920
+faço a minha exclusão, beleza
+
+83
+00:05:33.920 --> 00:05:36.320
+aí aqui
+
+84
+00:05:36.320 --> 00:05:40.840
+nós vamos ter uma série de erros sendo lançados, a gente vai falar sobre o tratamento de erro
+
+85
+00:05:40.840 --> 00:05:43.100
+ele vai começar a mostrar um monte de logs
+
+86
+00:05:43.100 --> 00:05:50.820
+ele faz restart do consumidor, isso aqui é a forma do Kafka.js de agir, nós vamos falar disso depois, não nesse momento agora.
+
+87
+00:05:51.920 --> 00:06:14.440
+Mas o que aconteceu? Ele chegou aqui com a operação de delete e fez a exclusão. Se eu tentar consultar os documentos que eu tenho aqui, olha só o que vai acontecer. Eu tenho ali o deleted que está com o valor, a gente não excluiu ele
+
+88
+00:06:14.440 --> 00:06:25.200
+definitivamente, a exclusão lógica. Então, aconteceu, mas o que que deu esse erro aqui? Vamos abrir aqui o Red Panda.
+
+89
+00:06:27.020 --> 00:06:30.000
+Vou recarregar aqui o meu tópico de Categories.
+
+90
+00:06:30.000 --> 00:06:33.000
+E a gente vê aqui as últimas...
+
+91
+00:06:33.900 --> 00:06:39.280
+As últimas mensagens recebidas.
+
+92
+00:06:39.620 --> 00:06:45.040
+Então, essa mensagem aqui foi a mensagem com o create.
+
+93
+00:06:46.960 --> 00:06:51.520
+Logo em seguida, nós enviamos uma de update, está aqui com o u.
+
+94
+00:06:52.260 --> 00:06:57.160
+E aí, veio essa aqui da exclusão, que é com o d.
+
+95
+00:06:57.760 --> 00:07:01.120
+Aí ele passa ali no before, todas as informações.
+
+96
+00:07:01.920 --> 00:07:10.860
+Eu até acho que eu também corrigi aqui, que eu estava passando, é que também eu corrigi, eu estava passando só ID, né,
+
+97
+00:07:10.860 --> 00:07:20.100
+então esses cuidados a gente tem que tomar nos testes, a gente conseguiria capturar essas questões, né, então é Category ID em vez de ID,
+
+98
+00:07:20.240 --> 00:07:26.780
+aqui também estava ID, eu coloquei Category ID, eu tinha visto que ele estava dando erro de validação.
+
+99
+00:07:27.360 --> 00:07:32.380
+Mas então, se acontecer a exclusão, o que aconteceu para ele ficar dando esses erros aqui?
+
+100
+00:07:33.320 --> 00:07:41.180
+Quando a gente faz essa captura de uma exclusão de um registro com o Kafka Connect através do Debezion,
+
+101
+00:07:41.260 --> 00:07:46.100
+isso não significa que com outros plugins isso funciona da mesma forma.
+
+102
+00:07:46.760 --> 00:07:50.180
+Nós vamos ter um segundo evento que é lançado.
+
+103
+00:07:50.180 --> 00:07:55.680
+Olha só, que o value está como...
+
+104
+00:07:55.680 --> 00:07:57.420
+Vou selecionar o mouse aqui.
+
+105
+00:07:57.580 --> 00:07:58.400
+Value is null.
+
+106
+00:07:58.940 --> 00:08:00.620
+Ele não tem nenhum valor.
+
+107
+00:08:01.200 --> 00:08:08.200
+Então, esse evento aqui, que tem o mesmo ID da categoria dos outros, ele acabou
+
+108
+00:08:08.200 --> 00:08:12.260
+chegando aqui no payload,
+
+109
+00:08:12.400 --> 00:08:16.340
+por isso que colocar uma validação aqui é importante, e a gente está exigindo
+
+110
+00:08:16.340 --> 00:08:20.020
+esse cdc payload dto, ou seja, ele tem que ter essas informações aqui
+
+111
+00:08:20.020 --> 00:08:24.120
+e a mensagem vai chegar como null. Ou seja, o class validator não vai
+
+112
+00:08:24.120 --> 00:08:25.880
+deixar nem entrar aqui no consumidor e ele já vai chegar como NULL. Ou seja, o ClassValidator não vai deixar nem entrar aqui no consumidor
+
+113
+00:08:25.880 --> 00:08:27.740
+e ele já vai lançar um erro.
+
+114
+00:08:27.900 --> 00:08:34.160
+Aí o Kafka.js aqui vai ficar louquinho tentando mandar essa mensagem um milhão de vezes
+
+115
+00:08:34.160 --> 00:08:37.300
+e aí sempre vai bater aqui e ele não deixa entrar.
+
+116
+00:08:37.300 --> 00:08:41.900
+Mas o que acontece para ele poder gerar isso aqui?
+
+117
+00:08:42.480 --> 00:08:46.360
+Essa linha que nós estamos vendo aqui.
+
+118
+00:08:47.100 --> 00:08:53.360
+Isso tem um nome chamado de Tombstone Event, tá?
+
+119
+00:08:54.100 --> 00:08:55.980
+Que é o evento da LAPID,
+
+120
+00:08:56.100 --> 00:08:58.080
+porque nós estamos fazendo rastreamento ali
+
+121
+00:08:58.080 --> 00:08:59.660
+dessa categoria com a edital,
+
+122
+00:08:59.660 --> 00:09:04.660
+e aconteceu que ela foi excluída lá no...
+
+123
+00:09:05.280 --> 00:09:08.000
+A gente está trabalhando com a exclusão lógica, mas a a gente está trabalhando com a exclusão lógica,
+
+124
+00:09:08.100 --> 00:09:11.240
+mas a gente não está trabalhando com a exclusão lógica lá no MySQL.
+
+125
+00:09:12.440 --> 00:09:17.340
+Então, essa lápide aqui é justamente um evento para poder selar,
+
+126
+00:09:17.920 --> 00:09:21.180
+e depois, na hora que for gerada aqui uma compactação
+
+127
+00:09:21.180 --> 00:09:26.900
+dessa captura de dados que o Kafka Connect está fazendo
+
+128
+00:09:26.900 --> 00:09:31.680
+e também aqui com o próprio Kafka, a gente pode já ter certeza
+
+129
+00:09:31.680 --> 00:09:35.220
+que esse ID eu não preciso armazenar.
+
+130
+00:09:35.500 --> 00:09:38.720
+Então, isso aqui é uma marcação.
+
+131
+00:09:39.220 --> 00:09:46.660
+Você pode procurar que esse Tombstone Event é um conceito usado em vários lugares, mas é isso que acontece.
+
+132
+00:09:46.820 --> 00:09:54.080
+Uma opção seria que a gente não capturasse esse evento, eu posso configurar o Kafka Connect
+
+133
+00:09:54.080 --> 00:09:59.400
+para poder fazer o descarte dele, mas ele é relevante em determinados contextos,
+
+134
+00:09:59.520 --> 00:10:01.900
+então isso não seria recomendado.
+
+135
+00:10:03.180 --> 00:10:09.380
+Aí, o que a gente vai ter que fazer é alguma forma de tratar ele aqui e descartar.
+
+136
+00:10:09.500 --> 00:10:13.140
+Se eu receber aquele evento ali, eu não vou mexer com ele.
+
+137
+00:10:13.200 --> 00:10:19.280
+A questão é como que a gente vai fazer essa implementação.
+
+138
+00:10:19.280 --> 00:10:23.020
+Eu vou deixar isso para a próxima aula, mas aqui fica então o nosso primeiro teste,
+
+139
+00:10:23.540 --> 00:10:26.640
+vendo o que as operações estão acontecendo,
+
+140
+00:10:27.440 --> 00:10:33.640
+e aqui eu já deixo um aviso, eu vou explicar melhor sobre isso na hora que a gente for fazer o tratamento de erros,
+
+141
+00:10:34.660 --> 00:10:44.820
+mas já avisando como que o Kafka.js trabalha por padrão, ele recebeu a mensagem, aconteceu um erro,
+
+142
+00:10:48.740 --> 00:10:49.520
+recebeu a mensagem, aconteceu um erro, e nós temos dois tipos de erros, que são os erros,
+
+143
+00:10:54.060 --> 00:10:54.980
+igual nós falamos lá com o ReptMQ, nós vamos ter os erros irrecuperáveis,
+
+144
+00:10:59.920 --> 00:11:09.280
+irrecuperáveis, e os recuperáveis. Se eu estou recebendo uma mensagem inválida, é um erro irrecuperável
+
+145
+00:11:09.280 --> 00:11:11.420
+Não tem porque eu ficar processando isso novamente
+
+146
+00:11:11.420 --> 00:11:17.340
+Mas o padrão dele aqui vai se lidar sempre com essas exceções que são lançadas
+
+147
+00:11:17.340 --> 00:11:18.800
+Como um erro recuperável
+
+148
+00:11:18.800 --> 00:11:24.780
+E aí ele fica criando ali um set timeout, vai processando isso, depois a gente fala
+
+149
+00:11:24.780 --> 00:11:25.200
+Então por isso que ele fica louquinho ali um set timeout, vai processando isso, depois a gente fala.
+
+150
+00:11:28.280 --> 00:11:28.700
+Então por isso que ele fica louquinho ali de ficar reprocessando, né?
+
+151
+00:11:33.660 --> 00:11:34.060
+Ele nem está buscando a mensagem lá no Kafka de novo, ele fica ali na memória,
+
+152
+00:11:37.280 --> 00:11:37.440
+fica fazendo um set timeout de forma exponencial.
+
+153
+00:11:41.740 --> 00:11:44.960
+Então tome cuidado na hora que você estiver vendo esses logs para não se desesperar, porque o que está acontecendo é o comportamento do próprio Kafka.js.
+
+154
+00:11:48.000 --> 00:11:52.060
+Agora, um outro comportamento também que a gente tem que ficar ligado, é se você estiver fazendo um teste como eu aqui
+
+155
+00:11:52.060 --> 00:11:56.240
+para que ele não faça aquele rebalance, ele demore toda vez que eu atualizar
+
+156
+00:11:56.240 --> 00:12:00.240
+o código com o math handle, ele vai sempre gerar um ID de um consumidor
+
+157
+00:12:00.240 --> 00:12:04.080
+um grupo de consumidor totalmente novo
+
+158
+00:12:04.080 --> 00:12:10.380
+então, se você tinha uma mensagem ali que estava travada ou algo assim,
+
+159
+00:12:11.540 --> 00:12:17.080
+se você salvar o seu código, ele vai gerar um novo grupo de consumidor,
+
+160
+00:12:17.920 --> 00:12:22.160
+então ele começa a consumir somente da próxima mensagem que chegar.
+
+161
+00:12:22.640 --> 00:12:25.500
+A não ser que a gente colocasse aqui um from beginning, né,
+
+162
+00:12:25.540 --> 00:12:29.320
+que dá para pedir para ele sempre reprocessar do zero,
+
+163
+00:12:29.400 --> 00:12:32.460
+que não faria sentido nesse caso, mas é um comportamento existente.
+
+164
+00:12:32.580 --> 00:12:34.460
+Então, fique ligado nisso.
+
+165
+00:12:34.460 --> 00:12:37.960
+Se eu mantivesse o mesmo ID do grupo de consumidores,
+
+166
+00:12:38.380 --> 00:12:41.220
+ele voltaria lá a consumir aquela mensagem que estava com problema.
+
+167
+00:12:41.360 --> 00:12:42.120
+Mas show de bola, pessoal.
+
+168
+00:12:45.980 --> 00:12:47.860
+Então, feito isso, nós vamos lidar com esse Tombstone Event na próxima aula
+
+169
+00:12:47.860 --> 00:12:49.900
+a gente vai ganhando cada vez mais conhecimento aqui com
+
+170
+00:12:49.900 --> 00:12:52.160
+Kafka, é isso aí e até a próxima
+

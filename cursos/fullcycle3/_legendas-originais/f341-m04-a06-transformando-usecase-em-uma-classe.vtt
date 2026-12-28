@@ -1,0 +1,946 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.120
+Agora, eu já tinha falado que está um pouco estranho o nosso método receber o
+
+2
+00:00:03.120 --> 00:00:05.240
+repositor aqui como primeiro parâmetro.
+
+3
+00:00:05.240 --> 00:00:08.400
+Eu fiz isso porque no Python a gente não pode passar um parâmetro
+
+4
+00:00:08.400 --> 00:00:11.400
+obrigatório, inclusive, olha só, ele deixou vermelho,
+
+5
+00:00:11.400 --> 00:00:13.840
+depois de parâmetros opcionais.
+
+6
+00:00:13.840 --> 00:00:15.840
+Então, eu até poderia deixar aqui,
+
+7
+00:00:15.840 --> 00:00:19.600
+mas ainda assim fica meio estranho, porque eu tenho nome, um repositório, descrição
+
+8
+00:00:19.600 --> 00:00:20.400
+e um executive.
+
+9
+00:00:20.400 --> 00:00:22.560
+Então, uma das maneiras que a gente tem para
+
+10
+00:00:22.560 --> 00:00:25.240
+melhorar como a gente estrutura os nossos use cases
+
+11
+00:00:25.240 --> 00:00:27.880
+é transformando ele em uma classe.
+
+12
+00:00:28.000 --> 00:00:29.800
+Primeiro, vamos fazer o seguinte,
+
+13
+00:00:29.800 --> 00:00:32.120
+vamos, deixa eu ver direitinho onde a gente está,
+
+14
+00:00:32.120 --> 00:00:34.680
+a gente está aqui em Application, tá bom?
+
+15
+00:00:34.680 --> 00:00:38.160
+Vamos mover essa exceção para fora do Create Category,
+
+16
+00:00:38.160 --> 00:00:38.720
+tá bem?
+
+17
+00:00:38.720 --> 00:00:41.480
+Porque, na verdade, ela pode ser até utilizada em outros use cases,
+
+18
+00:00:41.480 --> 00:00:43.120
+que a gente pode ver mais pra frente.
+
+19
+00:00:43.120 --> 00:00:49.560
+Eu vou criar, então, aqui um novo arquivo chamado exceptions.py
+
+20
+00:00:49.560 --> 00:00:52.240
+e vou mover isso aqui para lá.
+
+21
+00:00:52.240 --> 00:00:56.760
+Deixa eu refatorar, move symbol to,
+
+22
+00:00:56.760 --> 00:01:00.000
+eu acredito que eu posso fazer assim, exceptions.py.
+
+23
+00:01:00.000 --> 00:01:02.000
+Vamos ver se vai funcionar,
+
+24
+00:01:02.000 --> 00:01:04.920
+parece que funcionou e a melhor maneira de ver que funcionou
+
+25
+00:01:04.920 --> 00:01:07.840
+é rodando os nossos testes.
+
+26
+00:01:07.840 --> 00:01:10.480
+Então, vou rodar todos os testes do projeto e olha só, falhou,
+
+27
+00:01:10.480 --> 00:01:12.320
+por que falhou?
+
+28
+00:01:12.320 --> 00:01:15.360
+Deixa eu verificar,
+
+29
+00:01:15.360 --> 00:01:17.360
+Test Create Category,
+
+30
+00:01:17.360 --> 00:01:21.640
+vamos verificar lá no nosso Test Create Category o que está errado.
+
+31
+00:01:22.080 --> 00:01:27.280
+Test Application, Test Create Category,
+
+32
+00:01:27.280 --> 00:01:29.280
+Ah tá, perfeito, aqui, mais uma vez,
+
+33
+00:01:29.280 --> 00:01:30.920
+eu não estou passando um repositório para ele,
+
+34
+00:01:30.920 --> 00:01:32.720
+então, eu posso fazer aqui o seguinte,
+
+35
+00:01:32.720 --> 00:01:37.080
+eu posso passar o MagicMock em Memory Category Repository, tá bom?
+
+36
+00:01:37.080 --> 00:01:39.600
+E faltou, eu tinha que ter corrigido isso na outra aula, na verdade.
+
+37
+00:01:39.600 --> 00:01:41.480
+Vamos rodar mais uma vez,
+
+38
+00:01:41.480 --> 00:01:45.240
+aqui falhou também, o que falhou?
+
+39
+00:01:45.240 --> 00:01:48.920
+.calls.save
+
+40
+00:01:48.920 --> 00:01:51.080
+Ah, eu esqueci de voltar isso aqui para true.
+
+41
+00:01:51.080 --> 00:01:52.480
+Pronto, resolvido, então,
+
+42
+00:01:52.480 --> 00:01:55.120
+corrigimos os testes que eram para ter sido corrigidos antes,
+
+43
+00:01:55.120 --> 00:02:00.400
+aqui com Test Create Category Validated e com dados inválidos.
+
+44
+00:02:00.400 --> 00:02:04.360
+E agora sim, vou rodar os testes de toda a minha aplicação
+
+45
+00:02:04.360 --> 00:02:08.800
+e eu espero que todos estejam funcionando perfeito, 18 de 18.
+
+46
+00:02:08.800 --> 00:02:10.840
+Então, agora que a gente tem os nossos testes corrigidos,
+
+47
+00:02:10.840 --> 00:02:16.680
+a gente pode efetivamente começar a melhorar a estrutura aqui do nosso Create Category.
+
+48
+00:02:16.680 --> 00:02:20.000
+E para fazer isso, a gente vai criar uma classe,
+
+49
+00:02:20.000 --> 00:02:22.880
+Create Category, tá bom?
+
+50
+00:02:22.880 --> 00:02:25.280
+Então, ela aqui é uma classe normal
+
+51
+00:02:25.280 --> 00:02:30.120
+e eu vou criar aqui o seguinte, um init
+
+52
+00:02:30.120 --> 00:02:36.320
+e eu vou falar que ela recebe um repositório por padrão, olha só.
+
+53
+00:02:36.320 --> 00:02:39.280
+Então, quando eu criar o meu use case,
+
+54
+00:02:39.280 --> 00:02:40.760
+quando eu criar uma instância no use case,
+
+55
+00:02:40.760 --> 00:02:43.760
+eu vou precisar passar um repositório para ele
+
+56
+00:02:43.760 --> 00:02:46.000
+e o meu create, efetivamente,
+
+57
+00:02:46.000 --> 00:02:49.960
+vai virar um método que eu vou chamar de execute, tá bom?
+
+58
+00:02:50.120 --> 00:02:53.240
+Ele não vai receber só os parâmetros assim diretamente.
+
+59
+00:02:53.240 --> 00:02:57.800
+Eu vou, na verdade, passar um Create Category Request
+
+60
+00:02:57.800 --> 00:03:00.160
+ou só um request, por exemplo,
+
+61
+00:03:00.160 --> 00:03:03.080
+e já já a gente vai ver o que esse request faz
+
+62
+00:03:03.080 --> 00:03:08.520
+e ele retorna um objeto Create Category Response.
+
+63
+00:03:08.520 --> 00:03:11.360
+Então, já deixa eu adicionar a tipagem aqui também para ele,
+
+64
+00:03:11.360 --> 00:03:15.520
+Create Category Request e retorna o Create Category Response.
+
+65
+00:03:15.520 --> 00:03:16.680
+E o que vai acontecer?
+
+66
+00:03:16.720 --> 00:03:23.160
+Eu vou copiar tudo isso aqui para dentro do meu execute, tá bom?
+
+67
+00:03:23.160 --> 00:03:24.440
+Então, vamos lá.
+
+68
+00:03:24.440 --> 00:03:26.640
+Então, basicamente, toda a lógica do meu use case,
+
+69
+00:03:26.640 --> 00:03:28.880
+todo o passo a passo que estava acontecendo,
+
+70
+00:03:28.880 --> 00:03:31.920
+eu vou colocar dentro desse método execute.
+
+71
+00:03:31.920 --> 00:03:36.280
+Esse método recebe um objeto, ou seja, um DTO de requisição
+
+72
+00:03:36.280 --> 00:03:39.120
+com os valores que eu vou utilizar aqui dentro
+
+73
+00:03:39.120 --> 00:03:41.560
+e ele retorna um DTO de resposta.
+
+74
+00:03:41.560 --> 00:03:44.840
+E a gente vai criar esses DTOs agora utilizando Data Class
+
+75
+00:03:44.840 --> 00:03:48.160
+porque fica um pouco mais simples de definir a nossa classe.
+
+76
+00:03:48.160 --> 00:03:50.360
+Então, vamos importar o Data Class,
+
+77
+00:03:50.360 --> 00:03:55.920
+Class, Create Category Request.
+
+78
+00:03:55.920 --> 00:03:57.560
+E vamos ver se o Copilot vai ser esperto.
+
+79
+00:03:57.560 --> 00:03:58.480
+Olha só que interessante.
+
+80
+00:03:58.480 --> 00:04:01.560
+Ele já colocou aqui Name Description is Active.
+
+81
+00:04:01.560 --> 00:04:05.680
+A diferença é que a gente sabe que esse aqui é opcional
+
+82
+00:04:05.680 --> 00:04:07.400
+e esse aqui é true por default.
+
+83
+00:04:07.400 --> 00:04:08.200
+Olha que interessante.
+
+84
+00:04:08.200 --> 00:04:12.160
+Então, eu já defini a lógica da minha requisição, do meu input,
+
+85
+00:04:12.160 --> 00:04:14.360
+em um objeto, em uma classe, tá bom?
+
+86
+00:04:14.360 --> 00:04:15.480
+Então, fica muito mais simples,
+
+87
+00:04:15.480 --> 00:04:18.240
+muito mais estruturado o meu programa.
+
+88
+00:04:18.240 --> 00:04:19.640
+E aqui, ao invés de só chamar Name,
+
+89
+00:04:19.640 --> 00:04:22.600
+eu vou ter sempre Request.Name, Request.Description
+
+90
+00:04:22.600 --> 00:04:25.240
+e Request.isActive.
+
+91
+00:04:25.240 --> 00:04:26.600
+E na resposta, a mesma coisa.
+
+92
+00:04:26.600 --> 00:04:29.920
+A gente poderia retornar um UUID aqui,
+
+93
+00:04:29.920 --> 00:04:31.440
+direto, por exemplo, assim,
+
+94
+00:04:31.440 --> 00:04:35.240
+mas isso ia deixar o nosso use case assimétrico
+
+95
+00:04:35.240 --> 00:04:38.560
+porque ele recebe um objeto Request e retorna um tipo nativo,
+
+96
+00:04:38.560 --> 00:04:41.240
+um tipo, digamos, cru assim.
+
+97
+00:04:41.240 --> 00:04:42.000
+Então, não.
+
+98
+00:04:42.000 --> 00:04:43.840
+Então, eu vou fazer com que ele retorne, sim,
+
+99
+00:04:43.840 --> 00:04:45.840
+um CreateCategoryResponse,
+
+100
+00:04:45.840 --> 00:04:48.560
+ainda que esse CreateCategoryResponse
+
+101
+00:04:48.560 --> 00:04:51.920
+seja simplesmente um objeto aqui,
+
+102
+00:04:51.920 --> 00:04:55.240
+CreateCategoryResponse, com um id,
+
+103
+00:04:55.240 --> 00:04:58.440
+que é do tipo UUID, perfeito?
+
+104
+00:04:58.440 --> 00:04:59.640
+E o que faltou aqui dentro?
+
+105
+00:04:59.640 --> 00:05:01.960
+Faltou só eu trocar o meu repository.save
+
+106
+00:05:01.960 --> 00:05:05.760
+para self.repository.save
+
+107
+00:05:05.760 --> 00:05:08.520
+e adicionar o self no meu método aqui.
+
+108
+00:05:08.520 --> 00:05:10.560
+Então, assim, você vai perceber agora
+
+109
+00:05:10.560 --> 00:05:12.680
+que a gente vai ter que atualizar os nossos testes.
+
+110
+00:05:12.680 --> 00:05:14.480
+Fica muito mais claro que o nosso cliente,
+
+111
+00:05:14.480 --> 00:05:17.960
+ele vai ter que criar uma instância do meu use case,
+
+112
+00:05:17.960 --> 00:05:19.520
+passando as dependências
+
+113
+00:05:19.520 --> 00:05:22.640
+e depois executar esse use case.
+
+114
+00:05:22.640 --> 00:05:24.800
+Então, vamos verificar agora aqui nos nossos testes.
+
+115
+00:05:24.800 --> 00:05:26.160
+Eles vão estar falhando, com certeza,
+
+116
+00:05:26.160 --> 00:05:28.320
+até porque nem isso aqui mais existe.
+
+117
+00:05:28.320 --> 00:05:29.760
+Então, agora eu vou ter que mudar um pouquinho
+
+118
+00:05:29.760 --> 00:05:31.760
+para use case, por exemplo.
+
+119
+00:05:31.760 --> 00:05:35.920
+Vai ser CreateCategory, passando o meu repositório.
+
+120
+00:05:35.920 --> 00:05:38.080
+Então, vamos importar esse cara aqui.
+
+121
+00:05:38.080 --> 00:05:41.320
+Importei o CreateCategory.
+
+122
+00:05:41.320 --> 00:05:43.800
+E eu não passo mais esses valores aqui dentro, certo?
+
+123
+00:05:43.800 --> 00:05:46.440
+Eu, na verdade, vou fazer o seguinte.
+
+124
+00:05:46.440 --> 00:05:51.920
+Request igual CreateCategoryRequest, certo?
+
+125
+00:05:51.920 --> 00:05:54.640
+E aqui eu vou passar name igual filme,
+
+126
+00:05:54.640 --> 00:05:56.600
+description igual categoria para filmes
+
+127
+00:05:56.600 --> 00:05:58.360
+e executive como true.
+
+128
+00:05:58.360 --> 00:05:59.960
+Então, o Copilot foi bem inteligente
+
+129
+00:05:59.960 --> 00:06:01.400
+que ele percebeu que eram justamente
+
+130
+00:06:01.400 --> 00:06:03.520
+esses valores que eu passava aqui.
+
+131
+00:06:03.520 --> 00:06:06.240
+Eu não vou passar mais.
+
+132
+00:06:06.280 --> 00:06:08.000
+E a minha execução agora...
+
+133
+00:06:08.000 --> 00:06:10.240
+Deixa eu importar primeiro o meu request.
+
+134
+00:06:10.240 --> 00:06:12.200
+E aí, a minha execução, eu vou fazer o quê?
+
+135
+00:06:12.200 --> 00:06:16.720
+CategoryId igual useCase.execute
+
+136
+00:06:16.720 --> 00:06:19.120
+e eu passo o objeto de request.
+
+137
+00:06:19.120 --> 00:06:20.240
+Então, essa é uma das maneiras
+
+138
+00:06:20.240 --> 00:06:22.080
+de você estruturar os seus use cases.
+
+139
+00:06:22.080 --> 00:06:23.680
+E vai ficar ainda mais interessante
+
+140
+00:06:23.680 --> 00:06:25.400
+quando a gente começar a ver os outros use cases
+
+141
+00:06:25.400 --> 00:06:27.560
+porque todos eles vão ter o mesmo padrão.
+
+142
+00:06:27.560 --> 00:06:29.520
+Então, ainda que um tenha, a princípio,
+
+143
+00:06:29.520 --> 00:06:31.920
+mais atributos de entrada do que outro,
+
+144
+00:06:31.920 --> 00:06:35.120
+por exemplo, às vezes vai precisar só de um atributo,
+
+145
+00:06:35.120 --> 00:06:37.120
+ainda assim, todos eles são estáveis,
+
+146
+00:06:37.120 --> 00:06:38.760
+todos eles são parecidos da mesma maneira
+
+147
+00:06:38.760 --> 00:06:41.240
+porque todos eles recebem um objeto de request,
+
+148
+00:06:41.240 --> 00:06:43.040
+retornam um objeto de resposta
+
+149
+00:06:43.040 --> 00:06:44.680
+e a estrutura desses objetos
+
+150
+00:06:44.680 --> 00:06:47.480
+é o que vai diferenciar um pouquinho um do outro.
+
+151
+00:06:47.480 --> 00:06:50.240
+Então, agora a gente tem o .execute
+
+152
+00:06:50.240 --> 00:06:51.720
+e aqui embaixo eu tenho que fazer a mesma coisa.
+
+153
+00:06:51.720 --> 00:06:53.600
+Eu tenho que trocar ele para...
+
+154
+00:06:53.600 --> 00:06:58.080
+Vamos colocar aqui useCase igual a createCategory,
+
+155
+00:06:58.080 --> 00:07:00.120
+passar no meu repositório.
+
+156
+00:07:00.120 --> 00:07:02.200
+E agora, aqui eu vou fazer o quê?
+
+157
+00:07:02.200 --> 00:07:05.920
+useCase.execute com nome vazio.
+
+158
+00:07:05.920 --> 00:07:08.800
+Posso até deixar na mesma linha, fica mais bonitinho.
+
+159
+00:07:08.800 --> 00:07:10.880
+Olha só, perfeito.
+
+160
+00:07:10.880 --> 00:07:12.880
+Então, dessa maneira, eu acredito,
+
+161
+00:07:12.880 --> 00:07:14.440
+quando a gente rodar os nossos testes,
+
+162
+00:07:14.440 --> 00:07:16.720
+ou melhor, dessa maneira não só está mais claro
+
+163
+00:07:16.720 --> 00:07:18.280
+o que é cada passo,
+
+164
+00:07:18.280 --> 00:07:21.440
+inclusive você pode ver que aqui a gente está fazendo o quê?
+
+165
+00:07:21.440 --> 00:07:23.640
+O nosso setup, a gente está criando,
+
+166
+00:07:23.640 --> 00:07:26.960
+a gente chama de arrange também em alguns livros.
+
+167
+00:07:26.960 --> 00:07:29.040
+Você está arranjando o seu teste,
+
+168
+00:07:29.040 --> 00:07:31.920
+aqui a gente está executando o nosso teste,
+
+169
+00:07:31.920 --> 00:07:33.120
+o nosso useCase,
+
+170
+00:07:33.120 --> 00:07:36.480
+e, enfim, a gente está fazendo as nossas assertions.
+
+171
+00:07:36.480 --> 00:07:38.120
+A gente pode fazer a mesma coisa aqui.
+
+172
+00:07:38.120 --> 00:07:40.000
+Primeiro eu crio o meu useCase,
+
+173
+00:07:40.000 --> 00:07:41.080
+eu executo o meu useCase
+
+174
+00:07:41.080 --> 00:07:43.160
+e aqui eu faço mais algumas assertions.
+
+175
+00:07:43.160 --> 00:07:44.440
+Então, vamos executar isso aqui,
+
+176
+00:07:44.440 --> 00:07:47.200
+vamos verificar se está realmente funcionando.
+
+177
+00:07:47.200 --> 00:07:50.400
+Vamos para testes,
+
+178
+00:07:50.400 --> 00:07:53.800
+vamos rodar os nossos testes.
+
+179
+00:07:53.800 --> 00:07:55.160
+Olha que bacana,
+
+180
+00:07:55.160 --> 00:07:58.440
+todos os testes rodaram 16 de 16.
+
+181
+00:07:58.440 --> 00:08:00.360
+Então, na verdade, tem alguma coisa errada
+
+182
+00:08:00.360 --> 00:08:01.560
+aqui com o nosso pytest,
+
+183
+00:08:01.560 --> 00:08:03.560
+inclusive agora que eu vi, olha só.
+
+184
+00:08:03.560 --> 00:08:04.800
+Veja o log de erro,
+
+185
+00:08:04.800 --> 00:08:05.640
+deixa eu dar uma olhadinha,
+
+186
+00:08:05.640 --> 00:08:08.840
+o que aconteceu aqui?
+
+187
+00:08:08.840 --> 00:08:13.040
+Por que ele não encontrou essa classe?
+
+188
+00:08:13.040 --> 00:08:17.320
+Curioso, não consegue importar o nome createCategory.
+
+189
+00:08:17.320 --> 00:08:19.320
+Onde que foi isso?
+
+190
+00:08:19.320 --> 00:08:21.320
+Deixa eu voltar aqui para o meu createCategory,
+
+191
+00:08:21.320 --> 00:08:24.440
+ver se tem alguma coisa errada de import.
+
+192
+00:08:24.440 --> 00:08:26.920
+Não parece ter.
+
+193
+00:08:26.920 --> 00:08:29.840
+Curioso, teste, descobre do pytest que não está funcionando.
+
+194
+00:08:29.840 --> 00:08:33.480
+Eu não sei exatamente por que ele não encontrou.
+
+195
+00:08:33.480 --> 00:08:35.800
+Só porque eu mudei para classe, será?
+
+196
+00:08:35.800 --> 00:08:37.320
+Não, mas já estava como classe antes.
+
+197
+00:08:37.320 --> 00:08:38.480
+Então, deve ter algum import...
+
+198
+00:08:38.480 --> 00:08:40.920
+Ah, aqui, tem um import errado, olha só.
+
+199
+00:08:40.920 --> 00:08:43.800
+O createCategory é daqui do meu teste que estava errado.
+
+200
+00:08:43.800 --> 00:08:44.840
+Então, acho que agora...
+
+201
+00:08:44.840 --> 00:08:48.480
+Ah, perfeito, não fazia sentido ele estar falhando daquela maneira.
+
+202
+00:08:48.480 --> 00:08:50.520
+Vamos rodar todos os testes da aplicação.
+
+203
+00:08:50.520 --> 00:08:53.000
+Beleza, falhou, vamos ver por que agora.
+
+204
+00:08:53.000 --> 00:08:53.840
+Deixa eu verificar aqui.
+
+205
+00:08:53.840 --> 00:08:56.040
+Aqui a gente mostra mesmo quando tem algum erro,
+
+206
+00:08:56.040 --> 00:08:57.920
+porque todo mundo erra.
+
+207
+00:08:57.920 --> 00:08:59.920
+Teste createCategory...
+
+208
+00:09:02.360 --> 00:09:06.080
+CreateCategory executed got an expected keyword argument name.
+
+209
+00:09:06.080 --> 00:09:09.000
+Então, eu devo estar passando alguma coisa a mais para o meu execute.
+
+210
+00:09:09.000 --> 00:09:10.600
+Ah, sim, perfeito.
+
+211
+00:09:10.600 --> 00:09:12.040
+Não é name mais, né?
+
+212
+00:09:12.040 --> 00:09:15.360
+Aqui, na verdade, eu tenho que passar um request.
+
+213
+00:09:15.360 --> 00:09:17.400
+Inclusive, eu vou fazer um pouco diferente aqui, tá bom?
+
+214
+00:09:17.400 --> 00:09:19.320
+Ao invés de criar o objeto request aqui fora,
+
+215
+00:09:19.320 --> 00:09:21.280
+você pode criar aqui dentro também direto, tá bom?
+
+216
+00:09:21.280 --> 00:09:23.160
+name igual vazio.
+
+217
+00:09:23.160 --> 00:09:25.200
+Olha só, é uma outra maneira, tá bem?
+
+218
+00:09:25.200 --> 00:09:26.200
+Não tem regra.
+
+219
+00:09:26.200 --> 00:09:27.600
+Então, vamos executar.
+
+220
+00:09:27.600 --> 00:09:29.320
+Agora sim, o nosso teste passou.
+
+221
+00:09:29.320 --> 00:09:32.960
+Vamos executar todos os testes do projeto só por via das dúvidas.
+
+222
+00:09:32.960 --> 00:09:35.800
+Perfeito, 18 testes passando.
+
+223
+00:09:35.800 --> 00:09:36.520
+Ótimo.
+
+224
+00:09:36.520 --> 00:09:38.960
+Conseguimos, então, agora mudar o nosso use case
+
+225
+00:09:38.960 --> 00:09:40.880
+para uma estrutura de classe.
+
+226
+00:09:40.880 --> 00:09:42.160
+Por que a gente fez isso?
+
+227
+00:09:42.160 --> 00:09:44.240
+Porque fica mais simples não só de ver
+
+228
+00:09:44.240 --> 00:09:46.880
+o que que é o nosso input e output logo de cara.
+
+229
+00:09:46.880 --> 00:09:49.400
+Todo use case vai ter essa estrutura, como a gente vê.
+
+230
+00:09:49.400 --> 00:09:52.520
+Mais pra frente, a gente vai ver que a gente pode até abstrair isso.
+
+231
+00:09:52.520 --> 00:09:54.400
+E também ficou mais simples de ver como ocorre
+
+232
+00:09:54.400 --> 00:09:56.240
+a injeção de dependência aqui, por exemplo.
+
+233
+00:09:56.280 --> 00:09:59.440
+Olha só, na construção da nossa classe de use case,
+
+234
+00:09:59.440 --> 00:10:02.600
+o CreateCategory, a gente passa o repositório pra ele.
+
+235
+00:10:02.600 --> 00:10:05.400
+E depois, ao executar, a gente passa só a requisição
+
+236
+00:10:05.400 --> 00:10:07.200
+com os nossos atributos, beleza?
+

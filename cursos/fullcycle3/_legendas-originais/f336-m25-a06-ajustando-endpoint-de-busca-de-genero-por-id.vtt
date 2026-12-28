@@ -1,0 +1,1294 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.000
+Olá pessoal, sejam muito bem-vindos a mais uma aula aqui do nosso curso. Na aula anterior nós verificamos que a tela de edição de gênero
+
+2
+00:00:06.000 --> 00:00:15.000
+ela não está exibindo o nome das categorias relacionadas àquele gênero específico. Ela deixa ali aquele drop-down e branco sem a informação.
+
+3
+00:00:15.000 --> 00:00:25.000
+E nós entendemos que o front-end esperava que nós retornássemos no endpoint de busca de gênero pelo ID o nome de cada uma das categorias relacionadas àquele gênero.
+
+4
+00:00:25.000 --> 00:00:31.000
+E nós estamos se tornando nulo atualmente. Então nós precisamos fazer essa alteração no back-end.
+
+5
+00:00:31.000 --> 00:00:37.000
+Como é de prática, como nós temos feito até aqui, nós primeiro precisamos atualizar os nossos testes.
+
+6
+00:00:37.000 --> 00:00:43.000
+Nós vamos primeiramente, pessoal, só para facilitar um pouquinho a nossa vida, nós vamos até o projeto de aplicação.
+
+7
+00:00:43.000 --> 00:00:48.000
+Vamos abrir o GetGenry, que é o use case com o qual nós estamos trabalhando.
+
+8
+00:00:48.000 --> 00:00:54.000
+E nós faremos o seguinte, nós vamos, primeiro eu vou ajustar esse construtor aqui para usar um BlockBody.
+
+9
+00:00:54.000 --> 00:01:03.000
+E agora eu vou criar uma propriedade read-only privada aqui chamada iCategory, na verdade do tipo iCategoryRepository,
+
+10
+00:01:03.000 --> 00:01:10.000
+chamada iCategoryRepository, e nós iremos receber esse iCategoryRepository como parâmetro, tá bom?
+
+11
+00:01:11.000 --> 00:01:18.000
+Eu vou só colocar essa dependência aqui, porque dessa forma nós conseguimos compilar o projeto, vou dar um rebuild aqui,
+
+12
+00:01:18.000 --> 00:01:23.000
+e identificar os testes que estão quebrando, que estão com falha de compilação.
+
+13
+00:01:23.000 --> 00:01:26.000
+E aí nós conseguimos navegar mais facilmente até eles.
+
+14
+00:01:26.000 --> 00:01:31.000
+Vamos aqui para o primeiro teste, e o primeiro que nós abrimos é o teste de integração.
+
+15
+00:01:31.000 --> 00:01:37.000
+E nós temos aqui uma instanciação do GetGenry, porém sem receber o iCategoryRepository.
+
+16
+00:01:37.000 --> 00:01:40.000
+Beleza, basta nós criarmos aqui um CategoryRepository.
+
+17
+00:01:40.000 --> 00:01:48.000
+Então nós vamos criar aqui CategoryRepository, do tipo new CategoryRepository.
+
+18
+00:01:48.000 --> 00:01:54.000
+E aqui nós precisamos de um contexto, porém não é o dbContext, o dbArrangeContext.
+
+19
+00:01:54.000 --> 00:02:00.000
+Nós vamos pegar esse createDbContext aqui, utilizado no GenryRepository,
+
+20
+00:02:00.000 --> 00:02:06.000
+vamos extrair para uma variável chamada dbActContext, tá?
+
+21
+00:02:07.000 --> 00:02:11.000
+E nós vamos referenciar essa mesma variável em ambos os repositórios.
+
+22
+00:02:11.000 --> 00:02:15.000
+Então não havia sido feito isso antes, porque nós tínhamos simplesmente um repositório.
+
+23
+00:02:15.000 --> 00:02:22.000
+Agora nós temos dois, e nós queremos que esses dois repositórios recebam a mesma instância do contexto do banco de dados.
+
+24
+00:02:22.000 --> 00:02:27.000
+Perfeito, e agora nós podemos atualizar o construtor aqui do GetGenry.
+
+25
+00:02:27.000 --> 00:02:30.000
+E é isso, nós já não temos mais erro nesse cenário.
+
+26
+00:02:30.000 --> 00:02:37.000
+Esse cenário de teste aqui, pessoal, ele é um cenário de teste simples, que não vale do relacionamento entre gênero e categorias.
+
+27
+00:02:37.000 --> 00:02:43.000
+Porém, se nós virmos um pouco mais adiante, nós temos aqui o GetGenryWithCategoryRelations.
+
+28
+00:02:43.000 --> 00:02:47.000
+E nesse caso, sim, nós vamos trabalhar com as categorias relacionadas ao gênero.
+
+29
+00:02:47.000 --> 00:02:52.000
+Porém, vamos voltar aqui, nós temos um cenário de teste intermediário, que é um caso de erro, né?
+
+30
+00:02:52.000 --> 00:02:54.000
+Quando o gênero, ele não existe.
+
+31
+00:02:54.000 --> 00:02:56.000
+Vamos fazer o seguinte, nós temos o mesmo cenário.
+
+32
+00:02:56.000 --> 00:03:01.000
+O cenário em que nós criamos simplesmente o GetGenryRepository e não criamos a categoria Repository.
+
+33
+00:03:01.000 --> 00:03:06.000
+Como é bem simples, eu vou copiar essas três linhas que nós alteramos aqui.
+
+34
+00:03:06.000 --> 00:03:10.000
+Na verdade, eu vou copiar essas quatro, olha, da linha 32 até a linha 35,
+
+35
+00:03:10.000 --> 00:03:15.000
+onde nós criamos o DBContext, os dois repositórios e criamos também o nosso UseCase.
+
+36
+00:03:15.000 --> 00:03:22.000
+Vou copiar e vou colar aqui, em substituição dessas duas linhas que nós tínhamos.
+
+37
+00:03:22.000 --> 00:03:26.000
+E perfeito, agora nós já não temos mais erro nesse cenário.
+
+38
+00:03:26.000 --> 00:03:28.000
+Com certeza ele vai funcionar, né?
+
+39
+00:03:28.000 --> 00:03:33.000
+Porque nós estamos testando simplesmente se o UseCase retorna uma exceção,
+
+40
+00:03:33.000 --> 00:03:36.000
+lança uma exceção caso o gênero não exista.
+
+41
+00:03:36.000 --> 00:03:39.000
+Então, beleza, não teremos problema.
+
+42
+00:03:39.000 --> 00:03:42.000
+E agora, nós vamos trabalhar aqui no mais importante.
+
+43
+00:03:42.000 --> 00:03:45.000
+Mas antes disso, eu vou já substituir também essas duas linhas aqui,
+
+44
+00:03:45.000 --> 00:03:48.000
+a criação do repositório e do UseCase,
+
+45
+00:03:48.000 --> 00:03:55.000
+com a criação do DBContext dos dois repositórios e a atualização da criação do UseCase.
+
+46
+00:03:55.000 --> 00:03:59.000
+Perfeito. E agora, como nós vamos fazer essa atualização
+
+47
+00:03:59.000 --> 00:04:03.000
+para que nós não tenhamos problema nesse caso de teste?
+
+48
+00:04:03.000 --> 00:04:04.000
+Bom, bem simples, né?
+
+49
+00:04:04.000 --> 00:04:10.000
+Aqui nós temos um ToList e um ForIt, validando os relacionamentos.
+
+50
+00:04:10.000 --> 00:04:13.000
+E a única coisa que nós validamos são as categorias.
+
+51
+00:04:13.000 --> 00:04:17.000
+Essas categorias aqui desse relacionamento no output
+
+52
+00:04:17.000 --> 00:04:22.000
+estão presentes nas categorias relacionadas ao ExpectedGenery.
+
+53
+00:04:22.000 --> 00:04:26.000
+E nós esperamos que o nome seja nulo, porém, não mais, né?
+
+54
+00:04:26.000 --> 00:04:29.000
+Agora nós esperamos ter um nome válido aqui.
+
+55
+00:04:29.000 --> 00:04:31.000
+Então, nós vamos precisar fazer o seguinte.
+
+56
+00:04:31.000 --> 00:04:37.000
+Nós vamos criar aqui uma variável chamada RelatedCategory.
+
+57
+00:04:37.000 --> 00:04:42.000
+E nós vamos acessar o CategoriesExampleList.
+
+58
+00:04:42.000 --> 00:04:46.000
+Com a lista de categorias que nós criamos aqui como exemplo.
+
+59
+00:04:46.000 --> 00:04:51.000
+E nós utilizamos essa lista para relacionar com o gênero que nós estamos testando, tá?
+
+60
+00:04:51.000 --> 00:04:53.000
+É por isso que nós estamos referenciando aqui.
+
+61
+00:04:53.000 --> 00:04:55.000
+E nós iremos dar um Find.
+
+62
+00:04:55.000 --> 00:05:00.000
+Nós iremos buscar pela categoria aqui do nosso output, né?
+
+63
+00:05:00.000 --> 00:05:01.000
+Nós estamos em uma interação.
+
+64
+00:05:01.000 --> 00:05:08.000
+Então, nós vamos verificar qual é a categoria relacionada ao ID do RelationModel.
+
+65
+00:05:08.000 --> 00:05:10.000
+Vamos lá, categoria.
+
+66
+00:05:10.000 --> 00:05:11.000
+Opa!
+
+67
+00:05:11.000 --> 00:05:18.000
+Categoria.id igual a RelationModelId.
+
+68
+00:05:18.000 --> 00:05:19.000
+Perfeito!
+
+69
+00:05:19.000 --> 00:05:21.000
+Dessa forma, nós temos o RelatedCategory.
+
+70
+00:05:21.000 --> 00:05:30.000
+Então, agora nós podemos verificar se o nome do nosso RelationModel é igual a RelatedCategory.name.
+
+71
+00:05:30.000 --> 00:05:34.000
+Nós podemos dizer aqui que esse RelatedCategory não será um nulo.
+
+72
+00:05:34.000 --> 00:05:36.000
+Se for um nulo, nós temos um problema.
+
+73
+00:05:36.000 --> 00:05:42.000
+Então, nós podemos garantir aqui, para que o teste passe, esse RelatedCategory deve ser diferente de nulo.
+
+74
+00:05:42.000 --> 00:05:44.000
+E o nome deve ser igual.
+
+75
+00:05:44.000 --> 00:05:48.000
+Tanto o nome do RelationModel quanto o nome do RelatedCategory.
+
+76
+00:05:48.000 --> 00:05:49.000
+Beleza!
+
+77
+00:05:49.000 --> 00:05:51.000
+Nós já consertamos aqui os testes de integração.
+
+78
+00:05:51.000 --> 00:05:55.000
+Vamos novamente até a nossa aba de ErrorList.
+
+79
+00:05:55.000 --> 00:05:57.000
+Vamos verificar qual é o próximo erro que nós temos.
+
+80
+00:05:57.000 --> 00:06:01.000
+E agora nós somos direcionados para os testes unitários, beleza?
+
+81
+00:06:01.000 --> 00:06:05.000
+Nós vamos trabalhar agora nesses testes unitários.
+
+82
+00:06:05.000 --> 00:06:07.000
+O que nós iremos fazer aqui é o seguinte.
+
+83
+00:06:07.000 --> 00:06:16.000
+Nós precisamos de uma lista de categorias para que a gente consiga relacionar ao gênero que nós estamos testando aqui nesse caso de teste.
+
+84
+00:06:16.000 --> 00:06:19.000
+E esse caso de teste, ele já testa os relacionamentos.
+
+85
+00:06:19.000 --> 00:06:23.000
+Nós temos aqui, por exemplo, a validação das categorias relacionadas.
+
+86
+00:06:23.000 --> 00:06:28.000
+Então, nós não temos um caso em que nós testamos simplesmente um gênero sem relacionamentos
+
+87
+00:06:28.000 --> 00:06:31.000
+e outro caso de teste em que nós testamos os relacionamentos.
+
+88
+00:06:31.000 --> 00:06:33.000
+Então, aqui nós temos somente um cenário.
+
+89
+00:06:33.000 --> 00:06:36.000
+Então, nós vamos trabalhar nesse cenário, tá bom?
+
+90
+00:06:36.000 --> 00:06:42.000
+Então, nós precisamos primeiro aqui de example.categories
+
+91
+00:06:43.000 --> 00:06:46.000
+e nós vamos buscar da fixture.
+
+92
+00:06:46.000 --> 00:06:47.000
+Vamos verificar.
+
+93
+00:06:47.000 --> 00:06:52.000
+Bom, e aqui nós podemos verificar que nós não temos um método para nos dar uma lista de categorias.
+
+94
+00:06:52.000 --> 00:07:00.000
+E é por isso que nós vamos ter que buscar a implementação dessa geração de lista de categorias
+
+95
+00:07:00.000 --> 00:07:05.000
+através do category-based-feature.
+
+96
+00:07:05.000 --> 00:07:06.000
+Vamos verificar aqui.
+
+97
+00:07:06.000 --> 00:07:08.000
+Na verdade, nós estamos nos testes end-to-end, né?
+
+98
+00:07:08.000 --> 00:07:10.000
+Então, deixa eu fechar esse projeto.
+
+99
+00:07:10.000 --> 00:07:13.000
+Deixa eu navegar até os testes unitários.
+
+100
+00:07:13.000 --> 00:07:17.000
+Navegar até Application, porque nós estamos trabalhando na camada de aplicação.
+
+101
+00:07:17.000 --> 00:07:20.000
+Vou até Category, vou até Common.
+
+102
+00:07:20.000 --> 00:07:23.000
+Vou abrir Category Use Cases Base Feature.
+
+103
+00:07:23.000 --> 00:07:29.000
+E aqui nós temos toda a parte de criação de categoria válida, né?
+
+104
+00:07:29.000 --> 00:07:36.000
+Então, vamos criar aqui essa lista de categorias.
+
+105
+00:07:37.000 --> 00:07:38.000
+Deixa eu verificar.
+
+106
+00:07:38.000 --> 00:07:40.000
+Se nós não temos...
+
+107
+00:07:44.000 --> 00:07:45.000
+É, pode ser.
+
+108
+00:07:45.000 --> 00:07:49.000
+Acho que nós conseguimos utilizar mesmo esse carinha aqui.
+
+109
+00:07:51.000 --> 00:07:55.000
+E agora nós vamos navegar até fixture-get-example-genre.
+
+110
+00:07:56.000 --> 00:08:03.000
+Nós vamos colar aqui o trecho de código que nós copiamos, certo?
+
+111
+00:08:04.000 --> 00:08:05.000
+Perfeito.
+
+112
+00:08:05.000 --> 00:08:07.000
+Porém, nós precisamos de uma lista, né?
+
+113
+00:08:07.000 --> 00:08:08.000
+Nós vamos fazer o seguinte.
+
+114
+00:08:08.000 --> 00:08:15.000
+Nós vamos criar um método, IEnumerable, de domain-category.
+
+115
+00:08:15.000 --> 00:08:16.000
+Perfeito.
+
+116
+00:08:17.000 --> 00:08:23.000
+E vamos criar aqui get-example-categories.
+
+117
+00:08:24.000 --> 00:08:25.000
+Categories ou category.
+
+118
+00:08:25.000 --> 00:08:29.000
+Vamos verificar qual que é o padrão que nós estamos utilizando.
+
+119
+00:08:29.000 --> 00:08:31.000
+É, nós estamos utilizando no plural.
+
+120
+00:08:31.000 --> 00:08:33.000
+Então, vamos colocar categories list.
+
+121
+00:08:33.000 --> 00:08:34.000
+Perfeito.
+
+122
+00:08:34.000 --> 00:08:40.000
+E aqui nós vamos receber um count, que vai começar como 5, sendo o padrão.
+
+123
+00:08:41.000 --> 00:08:47.000
+E nós vamos criar um enumerable range 0 to count.
+
+124
+00:08:47.000 --> 00:08:49.000
+Nós vamos dar um select aqui.
+
+125
+00:08:49.000 --> 00:08:51.000
+E nós faremos o seguinte.
+
+126
+00:08:51.000 --> 00:08:57.000
+Nós vamos retornar um get-example-category.
+
+127
+00:08:58.000 --> 00:08:59.000
+Perfeito.
+
+128
+00:08:59.000 --> 00:09:02.000
+Assim, nós já temos uma listagem de categorias de exemplo,
+
+129
+00:09:02.000 --> 00:09:05.000
+que nós podemos referenciar aqui no get-genre-test.
+
+130
+00:09:05.000 --> 00:09:09.000
+Vamos lá, vamos chamar o método get-example-categories-list.
+
+131
+00:09:10.000 --> 00:09:11.000
+Beleza.
+
+132
+00:09:11.000 --> 00:09:13.000
+E o que nós podemos fazer é o seguinte.
+
+133
+00:09:13.000 --> 00:09:16.000
+Nós podemos utilizar essa lista de categorias que nós acabamos de gerar
+
+134
+00:09:16.000 --> 00:09:21.000
+e referenciar aqui no nosso example-genre.
+
+135
+00:09:22.000 --> 00:09:25.000
+Nós vamos ter que dar um select aqui nos IDs,
+
+136
+00:09:25.000 --> 00:09:29.000
+porque nós selecionamos simplesmente o ID da categoria
+
+137
+00:09:29.000 --> 00:09:32.000
+e nós precisamos transformar em uma lista.
+
+138
+00:09:32.000 --> 00:09:33.000
+Beleza.
+
+139
+00:09:33.000 --> 00:09:36.000
+Então, agora nós, só repassando aqui o que nós fizemos,
+
+140
+00:09:36.000 --> 00:09:39.000
+nós geramos uma lista de categorias, uma lista válida,
+
+141
+00:09:39.000 --> 00:09:42.000
+através do método get-example-categories-list,
+
+142
+00:09:42.000 --> 00:09:45.000
+que nós acabamos de copiar para dentro da nossa fixture.
+
+143
+00:09:45.000 --> 00:09:48.000
+Da fixture Genuine Use Cases Base Fixture.
+
+144
+00:09:48.000 --> 00:09:51.000
+Nós referenciamos todas essas categorias
+
+145
+00:09:51.000 --> 00:09:55.000
+com o exemplo de gênero que nós estamos criando aqui,
+
+146
+00:09:55.000 --> 00:09:59.000
+que é o gênero sendo utilizado no decorrer desse teste,
+
+147
+00:09:59.000 --> 00:10:01.000
+todo esse cenário de teste, tá bom?
+
+148
+00:10:01.000 --> 00:10:02.000
+Perfeito.
+
+149
+00:10:02.000 --> 00:10:06.000
+Nós já temos aqui o nosso exemplo-genre correto.
+
+150
+00:10:06.000 --> 00:10:09.000
+Nós precisamos também, pessoal, de um repositório, né?
+
+151
+00:10:09.000 --> 00:10:12.000
+Nós precisamos passar o repositório para dentro do Use Case
+
+152
+00:10:12.000 --> 00:10:14.000
+e aqui nós estamos trabalhando nos testes unitários,
+
+153
+00:10:14.000 --> 00:10:16.000
+portanto, nós vamos criar um MOC.
+
+154
+00:10:16.000 --> 00:10:23.000
+Nós vamos criar aqui Category Repository MOC.
+
+155
+00:10:25.000 --> 00:10:28.000
+E nós chamamos o Get Category Repository MOC,
+
+156
+00:10:28.000 --> 00:10:30.000
+que já está implementado na fixture, né?
+
+157
+00:10:30.000 --> 00:10:32.000
+Já havia sido implementado na fixture.
+
+158
+00:10:32.000 --> 00:10:33.000
+Perfeito.
+
+159
+00:10:33.000 --> 00:10:35.000
+Nós vamos copiar esse carinha aqui
+
+160
+00:10:35.000 --> 00:10:39.000
+e nós vamos utilizar ele dentro do construtor do get-genre.
+
+161
+00:10:39.000 --> 00:10:42.000
+Vamos referenciar aqui, get-object.
+
+162
+00:10:42.000 --> 00:10:48.000
+E, beleza, agora nós precisamos atualizar o nosso Verify.
+
+163
+00:10:48.000 --> 00:10:53.000
+Aqui nós estamos verificando simplesmente o ID das categorias.
+
+164
+00:10:53.000 --> 00:10:55.000
+Então, nós podemos fazer o seguinte agora, pessoal.
+
+165
+00:10:55.000 --> 00:11:00.000
+Nós vamos, deixa eu colocar aqui as chaves, né?
+
+166
+00:11:00.000 --> 00:11:02.000
+Um bloco, nós vamos criar um bloco.
+
+167
+00:11:02.000 --> 00:11:05.000
+Agora nós podemos manter essa verificação aqui.
+
+168
+00:11:05.000 --> 00:11:07.000
+Eu acho que não tem problema.
+
+169
+00:11:08.000 --> 00:11:11.000
+Na verdade, nós não precisamos dessa verificação.
+
+170
+00:11:11.000 --> 00:11:13.000
+Vamos fazer o seguinte.
+
+171
+00:11:13.000 --> 00:11:16.000
+Nós vamos iterar sobre categorias,
+
+172
+00:11:16.000 --> 00:11:19.000
+sobre, por exemplo, genre-categorias,
+
+173
+00:11:19.000 --> 00:11:21.000
+ou melhor, sobre o Output, né?
+
+174
+00:11:21.000 --> 00:11:24.000
+Vamos iterar sobre o Output Categories.
+
+175
+00:11:24.000 --> 00:11:27.000
+Vamos escrever isso dessa forma.
+
+176
+00:11:27.000 --> 00:11:30.000
+Nós vamos colocar aqui Category, tá bom?
+
+177
+00:11:30.000 --> 00:11:32.000
+Lembrando que esse Categories,
+
+178
+00:11:32.000 --> 00:11:36.000
+ele é uma lista de Genre Model Output Category.
+
+179
+00:11:36.000 --> 00:11:38.000
+Então, nós podemos fazer da seguinte forma.
+
+180
+00:11:38.000 --> 00:11:43.000
+Nós vamos criar uma variável aqui chamada Expected Category,
+
+181
+00:11:43.000 --> 00:11:45.000
+que é a categoria que nós esperamos
+
+182
+00:11:45.000 --> 00:11:49.000
+que seja a mesma categoria aqui sendo retornada no nosso Output.
+
+183
+00:11:49.000 --> 00:11:51.000
+E qual que é esse Expected Category?
+
+184
+00:11:51.000 --> 00:11:54.000
+Simples, nós vamos aqui utilizar esse exemplo Categories
+
+185
+00:11:54.000 --> 00:11:58.000
+e vamos dar um Find, ou um First, né?
+
+186
+00:11:58.000 --> 00:12:00.000
+Pode ser um First aqui.
+
+187
+00:12:01.000 --> 00:12:03.000
+Um.
+
+188
+00:12:04.000 --> 00:12:13.000
+Onde o ID é igual a Category.ID.
+
+189
+00:12:15.000 --> 00:12:17.000
+Nós podemos até fazer um pouco melhor.
+
+190
+00:12:17.000 --> 00:12:19.000
+Nós podemos colocar aqui Single, né?
+
+191
+00:12:19.000 --> 00:12:22.000
+Porque nós esperamos que seja simplesmente uma categoria.
+
+192
+00:12:22.000 --> 00:12:24.000
+Não faz sentido nós termos uma lista
+
+193
+00:12:24.000 --> 00:12:27.000
+com categorias com o mesmo ID, com IDs duplicados.
+
+194
+00:12:27.000 --> 00:12:29.000
+Beleza, agora que eu tenho o Expected Category
+
+195
+00:12:29.000 --> 00:12:32.000
+relacionado a essa categoria aqui que veio no Output,
+
+196
+00:12:32.000 --> 00:12:39.000
+nós podemos verificar se a CategoryName
+
+197
+00:12:39.000 --> 00:12:48.000
+é igual a ExpectedCategoryName.
+
+198
+00:12:48.000 --> 00:12:49.000
+Beleza, pessoal?
+
+199
+00:12:49.000 --> 00:12:51.000
+Então, só repassando aqui
+
+200
+00:12:51.000 --> 00:12:53.000
+pra termos certeza que está tudo entendido.
+
+201
+00:12:53.000 --> 00:12:57.000
+Nós estamos iterando sobre as categorias retornadas
+
+202
+00:12:57.000 --> 00:12:59.000
+pelo nosso Use Case.
+
+203
+00:12:59.000 --> 00:13:02.000
+Pra cada uma das categorias, nós buscamos
+
+204
+00:13:02.000 --> 00:13:04.000
+a categoria que nós geramos como exemplo
+
+205
+00:13:04.000 --> 00:13:06.000
+aqui dentro do exemplo Categories, tá bom?
+
+206
+00:13:06.000 --> 00:13:10.000
+E nós verificamos se o nome dessa categoria retornada no Output
+
+207
+00:13:10.000 --> 00:13:12.000
+corresponde ao Expected Category.
+
+208
+00:13:12.000 --> 00:13:16.000
+Corresponde ao que foi criado inicialmente aqui no início do nosso teste.
+
+209
+00:13:16.000 --> 00:13:17.000
+Então, beleza.
+
+210
+00:13:17.000 --> 00:13:19.000
+Nós já temos esse caso de teste aqui
+
+211
+00:13:19.000 --> 00:13:21.000
+perfeitamente funcionando.
+
+212
+00:13:21.000 --> 00:13:23.000
+E agora nós iremos trabalhar
+
+213
+00:13:23.000 --> 00:13:25.000
+no caso de teste em que há um erro
+
+214
+00:13:25.000 --> 00:13:28.000
+quando o gênero não é encontrado, certo?
+
+215
+00:13:28.000 --> 00:13:30.000
+Bom, nós precisamos de um repositório.
+
+216
+00:13:30.000 --> 00:13:32.000
+Então, nós vamos fazer a mesma coisa.
+
+217
+00:13:32.000 --> 00:13:35.000
+Nós vamos criar um repositório aqui dentro.
+
+218
+00:13:37.000 --> 00:13:40.000
+Nós vamos passar esse repositório
+
+219
+00:13:40.000 --> 00:13:43.000
+aqui pra dentro do nosso Use Case.
+
+220
+00:13:43.000 --> 00:13:45.000
+E nós não precisamos trabalhar em mais nada, né?
+
+221
+00:13:45.000 --> 00:13:48.000
+Porque o gênero nem mesmo foi encontrado.
+
+222
+00:13:48.000 --> 00:13:50.000
+Então, nós não temos nem mesmo uma chamada
+
+223
+00:13:50.000 --> 00:13:53.000
+pra dentro do Category Repository.
+
+224
+00:13:53.000 --> 00:13:54.000
+Certo, pessoal?
+
+225
+00:13:54.000 --> 00:13:55.000
+Então, beleza.
+
+226
+00:13:55.000 --> 00:13:57.000
+Nós já alteramos os testes unitários.
+
+227
+00:13:57.000 --> 00:13:59.000
+Já alteramos os testes de integração.
+
+228
+00:13:59.000 --> 00:14:02.000
+Nós não tivemos nenhum erro nos testes End-to-End
+
+229
+00:14:02.000 --> 00:14:05.000
+até porque nós não trabalhamos nesse nível aí
+
+230
+00:14:05.000 --> 00:14:07.000
+de instanciação de Use Case e esse tipo de coisa.
+
+231
+00:14:07.000 --> 00:14:09.000
+Porém, é bom que nós
+
+232
+00:14:09.000 --> 00:14:12.000
+tenhamos alguma validação também nos testes End-to-End
+
+233
+00:14:12.000 --> 00:14:15.000
+pra garantir que está funcionando tudo de ponta a ponta.
+
+234
+00:14:15.000 --> 00:14:17.000
+Então, nós vamos abrir aqui
+
+235
+00:14:17.000 --> 00:14:19.000
+o nosso projeto de testes End-to-End.
+
+236
+00:14:19.000 --> 00:14:21.000
+Vamos navegar até a pasta API.
+
+237
+00:14:21.000 --> 00:14:25.000
+Vamos até o Get-Generate-API-Test
+
+238
+00:14:25.000 --> 00:14:28.000
+e vamos dar uma olhada no que temos implementado.
+
+239
+00:14:28.000 --> 00:14:30.000
+Nós temos o primeiro cenário de teste
+
+240
+00:14:30.000 --> 00:14:32.000
+que faz a verificação de uma busca de gênero,
+
+241
+00:14:32.000 --> 00:14:34.000
+porém sem relacionamentos.
+
+242
+00:14:34.000 --> 00:14:36.000
+Nós podemos ver aqui o Target-Generate
+
+243
+00:14:36.000 --> 00:14:38.000
+que ele não possui nenhum relacionamento, né?
+
+244
+00:14:38.000 --> 00:14:41.000
+Não há nenhuma validação concernente a isso.
+
+245
+00:14:41.000 --> 00:14:43.000
+Nós temos um outro cenário de teste
+
+246
+00:14:43.000 --> 00:14:45.000
+que é o cenário de gênero não encontrado.
+
+247
+00:14:45.000 --> 00:14:47.000
+Não precisamos atuar nele também.
+
+248
+00:14:47.000 --> 00:14:50.000
+Nós temos o Get-Generate-With-Relations
+
+249
+00:14:50.000 --> 00:14:53.000
+e é aqui que nós precisamos trabalhar, né?
+
+250
+00:14:53.000 --> 00:14:55.000
+Nós temos o Target-Generate aqui
+
+251
+00:14:55.000 --> 00:14:57.000
+e depois nós temos uma iteração
+
+252
+00:14:57.000 --> 00:14:59.000
+sobre todos os gêneros
+
+253
+00:14:59.000 --> 00:15:01.000
+e um relacionamento desses gêneros
+
+254
+00:15:01.000 --> 00:15:03.000
+com uma quantidade aleatória
+
+255
+00:15:03.000 --> 00:15:05.000
+de categorias que é definida aqui
+
+256
+00:15:05.000 --> 00:15:07.000
+dentro desse For-It.
+
+257
+00:15:07.000 --> 00:15:09.000
+Bom, aqui no final nós temos também
+
+258
+00:15:09.000 --> 00:15:12.000
+uma projeção do Related Categories ID
+
+259
+00:15:12.000 --> 00:15:14.000
+que foi obtido a partir
+
+260
+00:15:14.000 --> 00:15:17.000
+do Categories retornado pela API
+
+261
+00:15:17.000 --> 00:15:20.000
+e temos a projeção simplesmente do ID.
+
+262
+00:15:20.000 --> 00:15:22.000
+E dessa forma nós podemos verificar
+
+263
+00:15:22.000 --> 00:15:25.000
+os IDs das categorias, né?
+
+264
+00:15:25.000 --> 00:15:28.000
+retornados pela API
+
+265
+00:15:28.000 --> 00:15:30.000
+e esses IDs eles precisam ser equivalentes
+
+266
+00:15:30.000 --> 00:15:32.000
+ao Target-Generate
+
+267
+00:15:32.000 --> 00:15:35.000
+e as categorias relacionadas a ele.
+
+268
+00:15:35.000 --> 00:15:38.000
+Bom, nós agora precisamos validar o nome, né?
+
+269
+00:15:38.000 --> 00:15:40.000
+Então eu acho que a forma mais simples
+
+270
+00:15:40.000 --> 00:15:42.000
+de nós fazermos isso vai ser da seguinte forma
+
+271
+00:15:42.000 --> 00:15:44.000
+nós vamos lá no For-It
+
+272
+00:15:45.000 --> 00:15:47.000
+em cada uma das categorias
+
+273
+00:15:47.000 --> 00:15:50.000
+relacionadas ao Related Categories ID
+
+274
+00:15:50.000 --> 00:15:52.000
+que são as categorias retornadas
+
+275
+00:15:54.000 --> 00:15:57.000
+aqui dentro do Output Data Categories
+
+276
+00:15:57.000 --> 00:15:59.000
+mas aí nós podemos fazer o seguinte
+
+277
+00:15:59.000 --> 00:16:01.000
+nós não precisamos dessa projeção, né?
+
+278
+00:16:01.000 --> 00:16:03.000
+Olha aqui, nós podemos iterar
+
+279
+00:16:03.000 --> 00:16:05.000
+sobre os objetos
+
+280
+00:16:05.000 --> 00:16:07.000
+sobre a lista, né, de Genuine Model
+
+281
+00:16:07.000 --> 00:16:09.000
+Output Category
+
+282
+00:16:09.000 --> 00:16:11.000
+nós não vamos precisar
+
+283
+00:16:11.000 --> 00:16:14.000
+dessa projeção aqui.
+
+284
+00:16:15.000 --> 00:16:17.000
+E agora nós vamos fazer o seguinte
+
+285
+00:16:17.000 --> 00:16:19.000
+nós vamos buscar
+
+286
+00:16:20.000 --> 00:16:23.000
+o Expected Category
+
+287
+00:16:25.000 --> 00:16:27.000
+o Expected Category nós podemos obter ele
+
+288
+00:16:27.000 --> 00:16:30.000
+a partir do Example Categories
+
+289
+00:16:30.000 --> 00:16:33.000
+perfeito, usando um Find
+
+290
+00:16:34.000 --> 00:16:36.000
+um Find através do ID
+
+291
+00:16:36.000 --> 00:16:38.000
+através da comparação de ID, né?
+
+292
+00:16:38.000 --> 00:16:40.000
+e aqui nós vamos renomear de Category ID
+
+293
+00:16:40.000 --> 00:16:42.000
+para simplesmente Category
+
+294
+00:16:42.000 --> 00:16:44.000
+e perfeito
+
+295
+00:16:44.000 --> 00:16:46.000
+agora basta nós verificarmos que
+
+296
+00:16:46.000 --> 00:16:48.000
+Category
+
+297
+00:16:48.000 --> 00:16:50.000
+Name
+
+298
+00:16:50.000 --> 00:16:52.000
+should
+
+299
+00:16:52.000 --> 00:16:54.000
+be Expected
+
+300
+00:16:54.000 --> 00:16:56.000
+Expected Category
+
+301
+00:16:56.000 --> 00:16:58.000
+Name
+
+302
+00:16:58.000 --> 00:17:00.000
+perfeito, perfeito
+
+303
+00:17:00.000 --> 00:17:02.000
+nós vamos colocar aqui um ponto, né
+
+304
+00:17:02.000 --> 00:17:04.000
+de exclamação
+
+305
+00:17:04.000 --> 00:17:06.000
+que nós sabemos que esse cara aqui
+
+306
+00:17:06.000 --> 00:17:08.000
+não está diferente de nulo, tá?
+
+307
+00:17:08.000 --> 00:17:10.000
+nós sabemos que esse cara foi salvo no banco de dados
+
+308
+00:17:10.000 --> 00:17:12.000
+e pertence ao Example Categories
+
+309
+00:17:12.000 --> 00:17:14.000
+beleza, pessoal
+
+310
+00:17:14.000 --> 00:17:16.000
+nós já alteramos os testes unitários, os testes
+
+311
+00:17:16.000 --> 00:17:18.000
+de integração e os testes
+
+312
+00:17:18.000 --> 00:17:20.000
+end-to-end
+
+313
+00:17:20.000 --> 00:17:22.000
+agora nós vamos simplesmente buildar o projeto
+
+314
+00:17:22.000 --> 00:17:24.000
+para verificar se não ficou nenhum problema de compilação
+
+315
+00:17:24.000 --> 00:17:26.000
+nós temos certeza que os testes
+
+316
+00:17:26.000 --> 00:17:28.000
+não vão passar, porque nós não temos
+
+317
+00:17:28.000 --> 00:17:30.000
+ainda a implementação do Use Case, né?
+
+318
+00:17:30.000 --> 00:17:32.000
+com esses ajustes aqui
+
+319
+00:17:32.000 --> 00:17:34.000
+de relacionamento com categoria
+
+320
+00:17:34.000 --> 00:17:36.000
+não vamos precisar fazer isso
+
+321
+00:17:36.000 --> 00:17:38.000
+porém nós faremos isso na próxima aula
+
+322
+00:17:38.000 --> 00:17:40.000
+eu espero que até aqui vocês tenham gostado
+
+323
+00:17:40.000 --> 00:17:42.000
+vejo vocês lá
+

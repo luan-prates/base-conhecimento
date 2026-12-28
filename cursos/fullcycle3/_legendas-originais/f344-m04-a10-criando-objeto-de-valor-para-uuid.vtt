@@ -1,0 +1,1298 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.000
+Salve, Daz, beleza? Continuamos essa saga aqui no nosso CodeFlix,
+
+2
+00:00:04.000 --> 00:00:06.000
+se adivinhem, do catálogo.
+
+3
+00:00:06.000 --> 00:00:09.000
+Agora que nós já temos uma abstração de objetos de valores,
+
+4
+00:00:09.000 --> 00:00:11.000
+nós vamos criar um objeto de valor
+
+5
+00:00:11.000 --> 00:00:14.000
+para condensar a lógica do nosso UUID,
+
+6
+00:00:14.000 --> 00:00:17.000
+que é o ID da entidade de categoria
+
+7
+00:00:17.000 --> 00:00:20.000
+e também das outras entidades que nós temos.
+
+8
+00:00:20.000 --> 00:00:22.000
+Então, nós vamos criar também essa abstração
+
+9
+00:00:22.000 --> 00:00:25.000
+para poder fazer essa separação e melhorar o nosso reúso.
+
+10
+00:00:25.000 --> 00:00:27.000
+Então, bora lá.
+
+11
+00:00:27.000 --> 00:00:32.000
+Como a gente vai também servir a todo mundo com esse ID,
+
+12
+00:00:32.000 --> 00:00:36.000
+seria bom que ele ficasse aqui na própria pasta Shared.
+
+13
+00:00:36.000 --> 00:00:38.000
+Então, dentro aqui de Domain,
+
+14
+00:00:38.000 --> 00:00:41.000
+eu vou acabar criando uma pastinha Value Objects
+
+15
+00:00:43.000 --> 00:00:45.000
+e a gente vai tendo outros objetos de valores aqui dentro.
+
+16
+00:00:45.000 --> 00:00:49.000
+Então, eu vou colocar assim, uuid.vo.ts.
+
+17
+00:00:49.000 --> 00:00:53.000
+Quero que tenha esse sufixo aqui
+
+18
+00:00:53.000 --> 00:00:56.000
+para poder deixar bem claro que ele é um objeto de valor,
+
+19
+00:00:56.000 --> 00:00:58.000
+ficar fácil de achar.
+
+20
+00:00:58.000 --> 00:01:01.000
+Porque deixar um uuid.ts,
+
+21
+00:01:01.000 --> 00:01:03.000
+a gente pensa, não é objeto de valor?
+
+22
+00:01:03.000 --> 00:01:04.000
+Se não é objeto de valor,
+
+23
+00:01:04.000 --> 00:01:06.000
+a gente já sabe as consequências disso.
+
+24
+00:01:06.000 --> 00:01:10.000
+Então, vamos criar aqui o nosso UUID.
+
+25
+00:01:10.000 --> 00:01:12.000
+Vou colocar dessa forma.
+
+26
+00:01:12.000 --> 00:01:16.000
+Ele vai estender de objeto de valor.
+
+27
+00:01:16.000 --> 00:01:18.000
+Então, nós vamos ter aqui o quê?
+
+28
+00:01:18.000 --> 00:01:21.000
+Um read-only com um ID.
+
+29
+00:01:21.000 --> 00:01:23.000
+Eu não vou passar ele direto no construtor
+
+30
+00:01:23.000 --> 00:01:25.000
+porque esse objeto de valor aqui,
+
+31
+00:01:25.000 --> 00:01:29.000
+ele tem um ponto crucial,
+
+32
+00:01:29.000 --> 00:01:31.000
+que é validar se o UUID está correto.
+
+33
+00:01:31.000 --> 00:01:35.000
+Então, a gente vai receber esse valor aqui,
+
+34
+00:01:35.000 --> 00:01:36.000
+que ele não vai ser obrigatório,
+
+35
+00:01:36.000 --> 00:01:39.000
+porque também, se ele não for passado,
+
+36
+00:01:39.000 --> 00:01:44.000
+é responsabilidade desse UUID gerar um novo UUID.
+
+37
+00:01:44.000 --> 00:01:47.000
+Então, é basicamente isso aqui que a gente tem.
+
+38
+00:01:47.000 --> 00:01:49.000
+O Coupar está tentando me dar sugestão.
+
+39
+00:01:50.000 --> 00:01:54.000
+Fiz aqui o super para Parent Class.
+
+40
+00:01:54.000 --> 00:01:55.000
+Aqui eu passo o ID.
+
+41
+00:01:55.000 --> 00:01:57.000
+Se eu não tiver valor, eu vou gerar.
+
+42
+00:01:57.000 --> 00:01:59.000
+Agora, como eu vou gerar esse valor?
+
+43
+00:01:59.000 --> 00:02:04.000
+Lá na parte de Cripto do Node.js,
+
+44
+00:02:04.000 --> 00:02:08.000
+a gente consegue ter aqui o Cripto handle UUID.
+
+45
+00:02:08.000 --> 00:02:11.000
+Já tem aqui desde a versão 16.
+
+46
+00:02:11.000 --> 00:02:13.000
+É ótimo para a gente poder fazer a geração,
+
+47
+00:02:13.000 --> 00:02:16.000
+mas ainda a gente não tem uma validação.
+
+48
+00:02:16.000 --> 00:02:18.000
+Mas também a gente poderia fazer uma validação
+
+49
+00:02:18.000 --> 00:02:21.000
+aqui via expressão regular,
+
+50
+00:02:21.000 --> 00:02:22.000
+que seria bem rápido,
+
+51
+00:02:22.000 --> 00:02:26.000
+mas já tem uma LIB muito bem consolidada
+
+52
+00:02:26.000 --> 00:02:27.000
+na comunidade Node,
+
+53
+00:02:27.000 --> 00:02:28.000
+que a gente pode utilizar aqui.
+
+54
+00:02:28.000 --> 00:02:32.000
+Então, vamos instalar aqui o UUID.
+
+55
+00:02:32.000 --> 00:02:34.000
+E aqui vem uma questão interessante
+
+56
+00:02:34.000 --> 00:02:40.000
+sobre o uso de LIBs nessa modelagem purista
+
+57
+00:02:40.000 --> 00:02:41.000
+que a gente está fazendo aqui
+
+58
+00:02:41.000 --> 00:02:43.000
+com os objetos de valores e entidades.
+
+59
+00:02:43.000 --> 00:02:47.000
+Ah, pode, mas lá o Uncle Bob diz para a gente não fazer
+
+60
+00:02:47.000 --> 00:02:49.000
+e coisas do tipo.
+
+61
+00:02:50.000 --> 00:02:51.000
+Aqui acho que ele vai pedir também
+
+62
+00:02:51.000 --> 00:02:54.000
+para a tipagem dele é separada.
+
+63
+00:02:54.000 --> 00:02:56.000
+Então, vamos instalar,
+
+64
+00:02:56.000 --> 00:02:59.000
+como menos menos seja, menos deve aqui.
+
+65
+00:02:59.000 --> 00:03:01.000
+Tem uma parte no livro da Clean Architecture
+
+66
+00:03:01.000 --> 00:03:05.000
+que o Uncle Bob fala da...
+
+67
+00:03:05.000 --> 00:03:10.000
+Vamos colocar assim, da...
+
+68
+00:03:10.000 --> 00:03:14.000
+quebra parcial da arquitetura.
+
+69
+00:03:14.000 --> 00:03:17.000
+Muitas vezes você não consegue uma arquitetura purista
+
+70
+00:03:17.000 --> 00:03:20.000
+por várias questões muitas vezes de negócio.
+
+71
+00:03:20.000 --> 00:03:22.000
+Nesse caso aqui,
+
+72
+00:03:22.000 --> 00:03:24.000
+é muito conveniente a gente usar esse UUID
+
+73
+00:03:24.000 --> 00:03:26.000
+porque ele já é muito bem consolidado,
+
+74
+00:03:26.000 --> 00:03:29.000
+ele vai gerar e consegue fazer essa validação.
+
+75
+00:03:29.000 --> 00:03:31.000
+Então, adicionar esse comportamento
+
+76
+00:03:31.000 --> 00:03:33.000
+que a gente sabe que nós estamos dependendo
+
+77
+00:03:33.000 --> 00:03:35.000
+dessa biblioteca,
+
+78
+00:03:35.000 --> 00:03:37.000
+mas no momento também que a gente quiser trocar esse cara
+
+79
+00:03:37.000 --> 00:03:38.000
+não vai ser difícil.
+
+80
+00:03:38.000 --> 00:03:40.000
+A gente vem aqui, troca a LIB
+
+81
+00:03:40.000 --> 00:03:43.000
+e vai ser a mesma coisa.
+
+82
+00:03:43.000 --> 00:03:46.000
+Aqui vai ser muito fácil.
+
+83
+00:03:46.000 --> 00:03:49.000
+É só fazer a geração aqui do UUID versão 4.
+
+84
+00:03:49.000 --> 00:03:50.000
+Beleza.
+
+85
+00:03:50.000 --> 00:03:52.000
+Agora vem a questão da validação.
+
+86
+00:03:52.000 --> 00:03:54.000
+A validação pode ser um método que eu não quero
+
+87
+00:03:54.000 --> 00:03:56.000
+colocar muita coisa ali no construtor.
+
+88
+00:03:56.000 --> 00:03:58.000
+Então, quero fazer a validação.
+
+89
+00:03:58.000 --> 00:04:02.000
+Quero ver aqui se isso é válido.
+
+90
+00:04:02.000 --> 00:04:04.000
+Então, tem um UUID validez
+
+91
+00:04:04.000 --> 00:04:07.000
+que a gente pode pegar aqui.
+
+92
+00:04:07.000 --> 00:04:10.000
+Eu acho que ele é dentro...
+
+93
+00:04:10.000 --> 00:04:13.000
+O Palit está me apontando aqui uma coisa.
+
+94
+00:04:13.000 --> 00:04:15.000
+O que me faz...
+
+95
+00:04:15.000 --> 00:04:17.000
+Não, ele está errado.
+
+96
+00:04:17.000 --> 00:04:19.000
+Eu não tenho esse validate.
+
+97
+00:04:19.000 --> 00:04:21.000
+Eu tenho esse validate aqui.
+
+98
+00:04:21.000 --> 00:04:23.000
+Aí eu vou colocar um UUID validate
+
+99
+00:04:23.000 --> 00:04:25.000
+porque aí
+
+100
+00:04:25.000 --> 00:04:27.000
+fica bem melhor do que usar só um validate.
+
+101
+00:04:27.000 --> 00:04:29.000
+Se fosse o mesmo nome do método
+
+102
+00:04:29.000 --> 00:04:30.000
+seria muito ruim.
+
+103
+00:04:30.000 --> 00:04:33.000
+Então, eu passo aqui o design.
+
+104
+00:04:33.000 --> 00:04:35.000
+Se não é válido,
+
+105
+00:04:35.000 --> 00:04:37.000
+então a gente pode lançar um erro,
+
+106
+00:04:37.000 --> 00:04:41.000
+mas eu não quero lançar um erro
+
+107
+00:04:41.000 --> 00:04:43.000
+dessa maneira aqui
+
+108
+00:04:43.000 --> 00:04:45.000
+porque é um erro genérico.
+
+109
+00:04:45.000 --> 00:04:47.000
+Depois, pra gente poder tratar isso é muito ruim.
+
+110
+00:04:47.000 --> 00:04:49.000
+Então, vamos criar aqui um erro
+
+111
+00:04:51.000 --> 00:04:53.000
+que vai ser o invalid
+
+112
+00:04:53.000 --> 00:04:55.000
+e o UUID error
+
+113
+00:04:55.000 --> 00:04:57.000
+estende do erro padrão do JavaScript.
+
+114
+00:04:57.000 --> 00:04:59.000
+Sempre estendendo do erro padrão.
+
+115
+00:04:59.000 --> 00:05:01.000
+Então, aqui eu posso passar
+
+116
+00:05:05.000 --> 00:05:07.000
+talvez uma mensagem, deixar uma mensagem
+
+117
+00:05:07.000 --> 00:05:09.000
+que não é obrigatória.
+
+118
+00:05:09.000 --> 00:05:11.000
+Eu vou passar aqui
+
+119
+00:05:11.000 --> 00:05:13.000
+vai ser a mensagem
+
+120
+00:05:13.000 --> 00:05:15.000
+ou
+
+121
+00:05:21.000 --> 00:05:23.000
+id
+
+122
+00:05:23.000 --> 00:05:25.000
+must be a valid
+
+123
+00:05:25.000 --> 00:05:27.000
+UUID
+
+124
+00:05:29.000 --> 00:05:31.000
+E vamos colocar o nome
+
+125
+00:05:31.000 --> 00:05:33.000
+também desse erro aqui
+
+126
+00:05:33.000 --> 00:05:35.000
+que depois pra fazer a comparação também é legal.
+
+127
+00:05:35.000 --> 00:05:37.000
+Então, eu coloco o mesmo nome
+
+128
+00:05:37.000 --> 00:05:39.000
+da classe aqui, isso aqui é uma convenção também.
+
+129
+00:05:39.000 --> 00:05:41.000
+Beleza, então eu lanço esse erro aqui
+
+130
+00:05:41.000 --> 00:05:43.000
+não vou nem passar nada
+
+131
+00:05:43.000 --> 00:05:45.000
+isso vai ser até bom
+
+132
+00:05:45.000 --> 00:05:47.000
+pra poder fazer os nossos testes.
+
+133
+00:05:47.000 --> 00:05:49.000
+Está aqui o nosso objeto de valor, então ele tem ali um
+
+134
+00:05:49.000 --> 00:05:51.000
+valor que a gente vai preservar
+
+135
+00:05:51.000 --> 00:05:53.000
+não é mudado
+
+136
+00:05:53.000 --> 00:05:55.000
+se eu precisar gerar um UUID
+
+137
+00:05:55.000 --> 00:05:57.000
+sem passar nada ele gera
+
+138
+00:05:57.000 --> 00:05:59.000
+se eu passar um valor, ele sempre vai
+
+139
+00:05:59.000 --> 00:06:01.000
+validar também. Então, o que a gente
+
+140
+00:06:01.000 --> 00:06:03.000
+precisa fazer aqui agora é um teste.
+
+141
+00:06:03.000 --> 00:06:05.000
+Então, eu vou colocar uma pastinha de testes aqui
+
+142
+00:06:07.000 --> 00:06:09.000
+Vamos criar
+
+143
+00:06:09.000 --> 00:06:11.000
+um uuid.vo.spec.ts
+
+144
+00:06:13.000 --> 00:06:15.000
+Então, eu descrevo a minha
+
+145
+00:06:15.000 --> 00:06:17.000
+suíte de teste
+
+146
+00:06:17.000 --> 00:06:19.000
+uuid
+
+147
+00:06:21.000 --> 00:06:23.000
+unit tests
+
+148
+00:06:29.000 --> 00:06:31.000
+A gente pode ver aqui
+
+149
+00:06:31.000 --> 00:06:33.000
+eu gosto de ver sempre os erros
+
+150
+00:06:33.000 --> 00:06:35.000
+antes, então a gente pode testar
+
+151
+00:06:35.000 --> 00:06:37.000
+o seguinte
+
+152
+00:06:37.000 --> 00:06:39.000
+ele precisa, deveria
+
+153
+00:06:39.000 --> 00:06:41.000
+lançar um erro
+
+154
+00:06:41.000 --> 00:06:43.000
+quando
+
+155
+00:06:43.000 --> 00:06:45.000
+o uuid
+
+156
+00:06:47.000 --> 00:06:49.000
+is invalid
+
+157
+00:06:49.000 --> 00:06:51.000
+pode ser assim
+
+158
+00:06:53.000 --> 00:06:55.000
+Então, nesse caso aqui a gente chama o
+
+159
+00:06:55.000 --> 00:06:57.000
+expect, a gente já viu isso aqui no curso
+
+160
+00:06:57.000 --> 00:06:59.000
+passa-se uma
+
+161
+00:06:59.000 --> 00:07:01.000
+função
+
+162
+00:07:01.000 --> 00:07:03.000
+pra gente poder executar aqui
+
+163
+00:07:03.000 --> 00:07:05.000
+o uuid passando qualquer
+
+164
+00:07:05.000 --> 00:07:07.000
+coisa, ele vai
+
+165
+00:07:07.000 --> 00:07:09.000
+lançar um erro e aí a gente
+
+166
+00:07:09.000 --> 00:07:11.000
+verifica aqui o erro. Então
+
+167
+00:07:11.000 --> 00:07:13.000
+a gente já viu que é possível passar
+
+168
+00:07:15.000 --> 00:07:17.000
+o TrollError
+
+169
+00:07:17.000 --> 00:07:19.000
+a gente já viu que é possível passar
+
+170
+00:07:19.000 --> 00:07:21.000
+um texto
+
+171
+00:07:21.000 --> 00:07:23.000
+mas eu posso passar também a instância
+
+172
+00:07:23.000 --> 00:07:25.000
+do erro, que também está valendo
+
+173
+00:07:25.000 --> 00:07:27.000
+pra poder fazer a verificação
+
+174
+00:07:27.000 --> 00:07:29.000
+Então, vamos rodar aqui
+
+175
+00:07:33.000 --> 00:07:35.000
+o teste
+
+176
+00:07:37.000 --> 00:07:39.000
+Passou, tudo bonitinho
+
+177
+00:07:39.000 --> 00:07:41.000
+Beleza
+
+178
+00:07:41.000 --> 00:07:43.000
+Então, a gente já viu esse erro
+
+179
+00:07:43.000 --> 00:07:45.000
+se eu passar um valor válido
+
+180
+00:07:45.000 --> 00:07:47.000
+agora vamos ver se
+
+181
+00:07:47.000 --> 00:07:49.000
+eu passar aqui um valor, ele vai gerar
+
+182
+00:07:49.000 --> 00:07:51.000
+será que o copilot vai
+
+183
+00:07:57.000 --> 00:07:59.000
+ele gerou aqui algo que eu até gostei
+
+184
+00:07:59.000 --> 00:08:01.000
+eu preciso criar um válido
+
+185
+00:08:01.000 --> 00:08:03.000
+e o id eu não estou passando nada
+
+186
+00:08:03.000 --> 00:08:05.000
+então aqui eu não quero fazer
+
+187
+00:08:05.000 --> 00:08:07.000
+essa verificação que ele está gerando
+
+188
+00:08:07.000 --> 00:08:09.000
+o objeto, eu só quero
+
+189
+00:08:09.000 --> 00:08:11.000
+verificar
+
+190
+00:08:11.000 --> 00:08:13.000
+se esse
+
+191
+00:08:13.000 --> 00:08:15.000
+id aqui
+
+192
+00:08:15.000 --> 00:08:17.000
+ele é definido
+
+193
+00:08:19.000 --> 00:08:21.000
+isso aqui é interessante, mas vamos fazer
+
+194
+00:08:21.000 --> 00:08:23.000
+um outro teste, depois a gente vai
+
+195
+00:08:25.000 --> 00:08:27.000
+questionar
+
+196
+00:08:27.000 --> 00:08:29.000
+isso aqui, vamos pegar
+
+197
+00:08:29.000 --> 00:08:31.000
+se ele precisa
+
+198
+00:08:35.000 --> 00:08:37.000
+aceitar um
+
+199
+00:08:37.000 --> 00:08:39.000
+uuid válido
+
+200
+00:08:39.000 --> 00:08:41.000
+então a gente vai
+
+201
+00:08:41.000 --> 00:08:43.000
+pegar um uuid, será que o copilot vai gerar
+
+202
+00:08:43.000 --> 00:08:45.000
+pra mim um aqui, então eu vou
+
+203
+00:08:45.000 --> 00:08:47.000
+gerar um, aí vejo se
+
+204
+00:08:47.000 --> 00:08:49.000
+o uuid é
+
+205
+00:08:51.000 --> 00:08:53.000
+o mesmo que eu estou passando ali
+
+206
+00:08:53.000 --> 00:08:55.000
+inclusive poderia ficar tendo uma variável
+
+207
+00:08:55.000 --> 00:08:57.000
+mas já passou
+
+208
+00:08:57.000 --> 00:08:59.000
+a gente viu se errou
+
+209
+00:08:59.000 --> 00:09:01.000
+se ele lança um erro
+
+210
+00:09:01.000 --> 00:09:03.000
+de validação
+
+211
+00:09:07.000 --> 00:09:09.000
+se foi criado um do zero
+
+212
+00:09:13.000 --> 00:09:15.000
+e se
+
+213
+00:09:15.000 --> 00:09:17.000
+ele aceitou um
+
+214
+00:09:17.000 --> 00:09:19.000
+a princípio está ok, mas a gente pode melhorar mais
+
+215
+00:09:19.000 --> 00:09:21.000
+esses testes ainda, aqui
+
+216
+00:09:21.000 --> 00:09:23.000
+eu poderia verificar
+
+217
+00:09:23.000 --> 00:09:25.000
+utilizando
+
+218
+00:09:25.000 --> 00:09:27.000
+essa importação aqui
+
+219
+00:09:29.000 --> 00:09:31.000
+de verificar se
+
+220
+00:09:31.000 --> 00:09:33.000
+uuid é válido
+
+221
+00:09:33.000 --> 00:09:35.000
+só mesmo pra desencargo
+
+222
+00:09:35.000 --> 00:09:37.000
+aqui, então a gente passa
+
+223
+00:09:37.000 --> 00:09:39.000
+o uuid.id
+
+224
+00:09:39.000 --> 00:09:41.000
+que tem o valor, ele precisa ser true
+
+225
+00:09:45.000 --> 00:09:47.000
+continuou passando, beleza, então isso aqui já dá
+
+226
+00:09:47.000 --> 00:09:49.000
+uma melhora, mas uma coisa que
+
+227
+00:09:49.000 --> 00:09:51.000
+acontece muito em testes unitários
+
+228
+00:09:51.000 --> 00:09:53.000
+que é importante a gente
+
+229
+00:09:53.000 --> 00:09:55.000
+veja se de fato
+
+230
+00:09:55.000 --> 00:09:57.000
+ele está chamando esse método
+
+231
+00:09:57.000 --> 00:09:59.000
+privado, que a gente consegue
+
+232
+00:09:59.000 --> 00:10:01.000
+testar esse método privado
+
+233
+00:10:01.000 --> 00:10:03.000
+dessa forma aqui com TypeScript
+
+234
+00:10:03.000 --> 00:10:05.000
+mas eu não quero nem testar dessa forma
+
+235
+00:10:05.000 --> 00:10:07.000
+aqui porque
+
+236
+00:10:07.000 --> 00:10:09.000
+inclusive se eu quiser testar, eu pego a instância
+
+237
+00:10:09.000 --> 00:10:11.000
+aqui do meu
+
+238
+00:10:11.000 --> 00:10:13.000
+uuid
+
+239
+00:10:13.000 --> 00:10:15.000
+se eu fizer dessa forma no formato
+
+240
+00:10:15.000 --> 00:10:17.000
+de acessar
+
+241
+00:10:17.000 --> 00:10:19.000
+a propriedade dessa forma, eu consigo acessar o método
+
+242
+00:10:19.000 --> 00:10:21.000
+mas o problema
+
+243
+00:10:21.000 --> 00:10:23.000
+aqui é justamente que
+
+244
+00:10:23.000 --> 00:10:25.000
+quando eu inicio esse
+
+245
+00:10:25.000 --> 00:10:27.000
+uuid, ele já está
+
+246
+00:10:27.000 --> 00:10:29.000
+executando o método validate
+
+247
+00:10:29.000 --> 00:10:31.000
+então seria interessante que a gente verificasse
+
+248
+00:10:31.000 --> 00:10:33.000
+se de fato esse método validate
+
+249
+00:10:33.000 --> 00:10:35.000
+está sendo chamado
+
+250
+00:10:35.000 --> 00:10:37.000
+então a gente pode criar aqui em cima
+
+251
+00:10:37.000 --> 00:10:39.000
+porque isso serve pra todos os testes
+
+252
+00:10:39.000 --> 00:10:41.000
+um validate
+
+253
+00:10:41.000 --> 00:10:43.000
+spy, nós vamos criar
+
+254
+00:10:43.000 --> 00:10:45.000
+um espião que vai ser um jest
+
+255
+00:10:45.000 --> 00:10:47.000
+spy on
+
+256
+00:10:47.000 --> 00:10:49.000
+chamando aqui o uuid
+
+257
+00:10:51.000 --> 00:10:53.000
+.prototype
+
+258
+00:10:55.000 --> 00:10:57.000
+pegando o método validate
+
+259
+00:10:57.000 --> 00:10:59.000
+nesse caso aqui como esse método
+
+260
+00:11:01.000 --> 00:11:03.000
+eu quero
+
+261
+00:11:03.000 --> 00:11:05.000
+vigiar ele pra todo mundo que for
+
+262
+00:11:05.000 --> 00:11:07.000
+gerado, eu uso o próprio
+
+263
+00:11:07.000 --> 00:11:09.000
+prototype do JavaScript
+
+264
+00:11:09.000 --> 00:11:11.000
+mas aqui como ele vai falar que é privado
+
+265
+00:11:11.000 --> 00:11:13.000
+a gente não consegue acessar esse cara
+
+266
+00:11:13.000 --> 00:11:15.000
+então a gente faz esse
+
+267
+00:11:15.000 --> 00:11:17.000
+aqui
+
+268
+00:11:17.000 --> 00:11:19.000
+então com esse spy aqui
+
+269
+00:11:19.000 --> 00:11:21.000
+nós vamos ter
+
+270
+00:11:21.000 --> 00:11:23.000
+o jest vai jogar
+
+271
+00:11:23.000 --> 00:11:25.000
+uma função por cima do validate
+
+272
+00:11:25.000 --> 00:11:27.000
+e nós vamos ter
+
+273
+00:11:27.000 --> 00:11:29.000
+metadados
+
+274
+00:11:29.000 --> 00:11:31.000
+de quantas vezes ela foi chamada
+
+275
+00:11:31.000 --> 00:11:33.000
+com quais parâmetros ela foi chamada
+
+276
+00:11:33.000 --> 00:11:35.000
+não tem nenhum parâmetro, mas o legal
+
+277
+00:11:35.000 --> 00:11:37.000
+é que a gente consegue ver aqui
+
+278
+00:11:37.000 --> 00:11:39.000
+depois que até teve o erro
+
+279
+00:11:39.000 --> 00:11:41.000
+o erro aconteceu dentro do validate
+
+280
+00:11:41.000 --> 00:11:43.000
+então eu espero que o validate
+
+281
+00:11:43.000 --> 00:11:45.000
+spy, ele foi
+
+282
+00:11:45.000 --> 00:11:47.000
+chamado
+
+283
+00:11:47.000 --> 00:11:49.000
+eu posso colocar assim, que ele vai
+
+284
+00:11:49.000 --> 00:11:51.000
+testar se foi chamado pelo menos uma vez
+
+285
+00:11:51.000 --> 00:11:53.000
+ou o times
+
+286
+00:11:53.000 --> 00:11:55.000
+pra falar, ah, ele foi chamado
+
+287
+00:11:55.000 --> 00:11:57.000
+uma vez, que as vezes
+
+288
+00:11:57.000 --> 00:11:59.000
+você está querendo
+
+289
+00:11:59.000 --> 00:12:01.000
+verificar de fato quantas vezes foi
+
+290
+00:12:01.000 --> 00:12:03.000
+chamado, que é importante fazer
+
+291
+00:12:03.000 --> 00:12:05.000
+essa checagem, então deu certo
+
+292
+00:12:05.000 --> 00:12:07.000
+também, aqui eu vou colocar a
+
+293
+00:12:07.000 --> 00:12:09.000
+mesma coisa, então esse teste
+
+294
+00:12:09.000 --> 00:12:11.000
+unitário, utilizando esse
+
+295
+00:12:11.000 --> 00:12:13.000
+spy, ele é
+
+296
+00:12:13.000 --> 00:12:15.000
+muito importante, porque ele condensa
+
+297
+00:12:17.000 --> 00:12:19.000
+a lógica do seu comportamento
+
+298
+00:12:19.000 --> 00:12:21.000
+a gente precisa saber de fato
+
+299
+00:12:21.000 --> 00:12:23.000
+todas
+
+300
+00:12:23.000 --> 00:12:25.000
+as etapas que foram passadas, então ele garante
+
+301
+00:12:25.000 --> 00:12:27.000
+isso justamente por conta
+
+302
+00:12:27.000 --> 00:12:29.000
+aqui do nosso
+
+303
+00:12:29.000 --> 00:12:31.000
+método está sendo chamado
+
+304
+00:12:31.000 --> 00:12:33.000
+dentro do construtor, então
+
+305
+00:12:33.000 --> 00:12:35.000
+na verdade esse spy aqui, ele é um mock
+
+306
+00:12:35.000 --> 00:12:37.000
+ele é um mock, o mock vai ser
+
+307
+00:12:37.000 --> 00:12:39.000
+uma estrutura que a gente
+
+308
+00:12:39.000 --> 00:12:41.000
+está controlando o comportamento
+
+309
+00:12:41.000 --> 00:12:43.000
+dela, eu poderia até
+
+310
+00:12:43.000 --> 00:12:45.000
+controlar aqui como esse método
+
+311
+00:12:45.000 --> 00:12:47.000
+iria ser executado
+
+312
+00:12:47.000 --> 00:12:49.000
+poderia substituir a lógica totalmente
+
+313
+00:12:49.000 --> 00:12:51.000
+desse método, em alguns momentos a gente
+
+314
+00:12:51.000 --> 00:12:53.000
+não quer testar determinados comportamentos
+
+315
+00:12:53.000 --> 00:12:55.000
+mas aqui eu só quero
+
+316
+00:12:55.000 --> 00:12:57.000
+que ele adicione uma camada por cima pra
+
+317
+00:12:57.000 --> 00:12:59.000
+a gente poder saber quando que ele foi
+
+318
+00:12:59.000 --> 00:13:01.000
+chamado, não precisa verificar parâmetros, porque não
+
+319
+00:13:01.000 --> 00:13:03.000
+tem parâmetro, então está aqui o
+
+320
+00:13:03.000 --> 00:13:05.000
+nosso UUID, pessoal show de bola
+
+321
+00:13:05.000 --> 00:13:07.000
+na próxima aula nós vamos usar ele lá
+
+322
+00:13:07.000 --> 00:13:09.000
+em categoria e terminar a implementação
+
+323
+00:13:09.000 --> 00:13:11.000
+do UUID, então vamos seguir a nossa
+
+324
+00:13:11.000 --> 00:13:13.000
+saga, é isso aí e até a próxima
+

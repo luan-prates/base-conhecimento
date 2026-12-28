@@ -1,0 +1,426 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.400
+Olá, seja muito bem-vindo a mais uma aula aqui do nosso curso e hoje nós iremos falar sobre o Kafka Connect
+
+2
+00:00:05.400 --> 00:00:11.600
+que é uma ferramenta sensacional que pode resolver aí uma série de problemas que nós temos de uma forma muito simples, tá?
+
+3
+00:00:11.600 --> 00:00:16.400
+Primeiramente eu trouxe uma definição bem breve, bem simples, para que a gente pense um pouco nela
+
+4
+00:00:16.400 --> 00:00:19.800
+porém eu acho que vai ficar mais claro quando eu trouxer alguns exemplos, tá?
+
+5
+00:00:19.800 --> 00:00:24.800
+Mas a definição é a seguinte, o Kafka Connect é um componente do ecossistema do Kafka
+
+6
+00:00:25.200 --> 00:00:31.000
+que nos permite importar dados de diferentes fontes no Kafka e vice-versa, tá?
+
+7
+00:00:31.000 --> 00:00:38.000
+Então a gente consegue mover dados de bancos de dados diversos ou de arquivos CSV, por exemplo
+
+8
+00:00:38.000 --> 00:00:44.400
+ou de APIs REST, seja lá o que for, para dentro do Kafka e também conseguimos fazer o caminho inverso, tá?
+
+9
+00:00:44.400 --> 00:00:50.200
+Uma vez que essas informações, que esses elementos estejam ali dentro do cluster do Kafka
+
+10
+00:00:50.200 --> 00:00:55.400
+nós conseguimos exportar essas informações para um outro banco de dados diverso, tá?
+
+11
+00:00:55.400 --> 00:00:59.600
+Para alguma outra fonte de dados qualquer. Então beleza, essa é a definição.
+
+12
+00:00:59.600 --> 00:01:05.400
+Vamos olhar um diagrama aqui que pode nos ilustrar um pouco isso que eu estou falando, tá?
+
+13
+00:01:05.400 --> 00:01:10.800
+Eu tenho do lado esquerdo aqui diferentes fontes de dados, né? Diferentes sources.
+
+14
+00:01:10.800 --> 00:01:16.400
+E eu quero transmitir essas informações dessas fontes de dados para dentro do cluster do Kafka
+
+15
+00:01:16.400 --> 00:01:19.200
+que nós temos aqui na nossa infraestrutura, tá?
+
+16
+00:01:19.200 --> 00:01:26.000
+Eu poderia muito bem ter uma aplicação rodando e lendo essas fontes de dados e enviando para o Kafka
+
+17
+00:01:26.000 --> 00:01:29.800
+porém é muito mais simples nós utilizarmos o Kafka Connect, tá?
+
+18
+00:01:29.800 --> 00:01:35.800
+Com o Kafka Connect nós podemos utilizar um conector específico para aquela fonte de dados
+
+19
+00:01:35.800 --> 00:01:41.600
+e esse conector ele é do tipo source, que vai se conectar a essa source, a essa fonte de dados
+
+20
+00:01:41.600 --> 00:01:44.800
+que pode ser, por exemplo, um banco de dados Postgres
+
+21
+00:01:45.000 --> 00:01:48.600
+e vai enviar essas informações, as informações que estão sendo adicionadas,
+
+22
+00:01:48.600 --> 00:01:55.200
+que estão sendo alteradas ali dentro do PostgreSQL para dentro do Kafka Cluster, tá?
+
+23
+00:01:55.200 --> 00:01:57.400
+Para dentro do nosso cluster.
+
+24
+00:01:57.400 --> 00:02:01.200
+E beleza, uma vez que esses eventos estejam ali dentro do cluster
+
+25
+00:02:01.200 --> 00:02:05.000
+nós podemos ter a nossa aplicação inscrita em um determinado tópico
+
+26
+00:02:05.000 --> 00:02:08.000
+lendo as informações de um determinado tópico
+
+27
+00:02:08.000 --> 00:02:12.000
+e manipulando esses eventos da forma como essa aplicação deseja, tá?
+
+28
+00:02:12.000 --> 00:02:17.200
+Porém, acontece muito também de nós, às vezes, não queremos manipular essas informações.
+
+29
+00:02:17.200 --> 00:02:21.000
+Nós queremos simplesmente transmitir de um banco de dados para outro
+
+30
+00:02:21.000 --> 00:02:29.600
+ou nós queremos transmitir, por exemplo, de arquivo CSV para dentro de um banco de dados MySQL, por exemplo, né?
+
+31
+00:02:29.600 --> 00:02:31.000
+Seria um exemplo.
+
+32
+00:02:31.000 --> 00:02:34.800
+Então, uma vez que essas informações estejam dentro do nosso Kafka Cluster
+
+33
+00:02:34.800 --> 00:02:37.400
+nós podemos utilizar um segundo conector
+
+34
+00:02:38.400 --> 00:02:41.200
+e utilizar o Kafka Connect junto com esse conector
+
+35
+00:02:41.200 --> 00:02:44.400
+para que a gente obtenha todos esses eventos que estão no cluster
+
+36
+00:02:44.400 --> 00:02:48.000
+e envia esses eventos diretamente para a nossa fonte de dados, tá?
+
+37
+00:02:48.000 --> 00:02:52.200
+Para o nosso banco de dados de destino.
+
+38
+00:02:52.200 --> 00:02:55.600
+Então, nós temos um conector que é um conector source
+
+39
+00:02:55.600 --> 00:03:00.000
+que pega os dados de uma determinada origem e envia para o cluster do Kafka
+
+40
+00:03:00.000 --> 00:03:03.200
+e nós temos um conector que eles chamam de sink
+
+41
+00:03:03.200 --> 00:03:07.600
+que pega os dados do Kafka e envia para um banco de dados de destino, tá?
+
+42
+00:03:07.600 --> 00:03:12.000
+Eu disse banco de dados, porém, entenda isso de uma forma mais ampla, tá?
+
+43
+00:03:12.000 --> 00:03:13.600
+Nós temos até, por exemplo, aqui
+
+44
+00:03:15.600 --> 00:03:20.200
+APIs, por exemplo, endpoints de uma API REST, como exemplo.
+
+45
+00:03:20.200 --> 00:03:24.200
+Nós temos também a Amazon S3 como exemplo
+
+46
+00:03:24.200 --> 00:03:26.800
+ou o conector JDBC, seja lá o que for, tá?
+
+47
+00:03:26.800 --> 00:03:30.600
+Então, nós temos aí uma variedade de opções
+
+48
+00:03:30.600 --> 00:03:34.800
+para nós transmitirmos dados de um lugar para o outro, tá?
+
+49
+00:03:34.800 --> 00:03:37.200
+Isso daqui encaixa muito bem com a nossa necessidade
+
+50
+00:03:37.200 --> 00:03:41.200
+porque nós queremos obter todas as alterações de dados que acontecem
+
+51
+00:03:41.200 --> 00:03:46.000
+lá no MySQL, do microserviço do administrador do catálogo de vídeos
+
+52
+00:03:46.000 --> 00:03:49.600
+para que a gente consiga transmitir essas informações lá para o Elasticsearch.
+
+53
+00:03:49.600 --> 00:03:53.600
+Dessa forma, nós vamos ter os nossos dois bancos de dados atualizados
+
+54
+00:03:53.600 --> 00:03:57.800
+e aí sempre que o administrador, por exemplo, fazer o upload de um vídeo
+
+55
+00:03:57.800 --> 00:04:03.400
+nós teremos esse novo vídeo ali referenciado lá no nosso banco de dados Elasticsearch
+
+56
+00:04:03.400 --> 00:04:08.400
+e quando o usuário acessar o catálogo ele vai conseguir visualizar esse vídeo ou esse filme, tá?
+
+57
+00:04:08.400 --> 00:04:12.400
+Então é isso. Porém, uma coisa que eu gostaria de deixar claro aqui
+
+58
+00:04:12.400 --> 00:04:18.400
+é que o Kafka Connect funciona de duas formas, tá?
+
+59
+00:04:18.400 --> 00:04:22.400
+Ele tem o query-based e o log-based.
+
+60
+00:04:22.400 --> 00:04:24.400
+E como seria isso, tá?
+
+61
+00:04:24.400 --> 00:04:29.400
+O query-based é o seguinte, o Kafka Connect, o conector do Kafka
+
+62
+00:04:29.400 --> 00:04:36.400
+ele vai ficar fazendo uma query a cada 10 segundos, por exemplo, nessa fonte de dados, tá?
+
+63
+00:04:36.400 --> 00:04:39.400
+Então vamos supor que a gente tem um banco de dados MySQL no nosso caso
+
+64
+00:04:39.400 --> 00:04:43.400
+e a gente quer a cada 10 segundos fazer uma query ali dentro
+
+65
+00:04:43.400 --> 00:04:46.400
+para nós identificarmos quais registros foram alterados.
+
+66
+00:04:46.400 --> 00:04:50.400
+Nós podemos fazer isso, por exemplo, utilizando uma coluna de timestamp
+
+67
+00:04:50.400 --> 00:04:52.400
+que seria a data de alteração do registro.
+
+68
+00:04:52.400 --> 00:04:56.400
+Então nós guardamos a última data de alteração que nós buscamos
+
+69
+00:04:56.400 --> 00:04:59.400
+e da próxima vez que nós buscarmos essas informações
+
+70
+00:04:59.400 --> 00:05:02.400
+nós vamos filtrar simplesmente os registros alterados
+
+71
+00:05:02.400 --> 00:05:07.400
+a partir dessa data de modificação que nós temos salvo aqui no Kafka Connect, tá?
+
+72
+00:05:07.400 --> 00:05:11.400
+Ou então poderia ser um ID, um número sequencial
+
+73
+00:05:11.400 --> 00:05:18.400
+que informa qual foi o último registro alterado ou a ordem dos registros alterados, tá?
+
+74
+00:05:18.400 --> 00:05:22.400
+Então nós temos essa maneira de capturar os dados
+
+75
+00:05:22.400 --> 00:05:25.400
+Nós temos aí um problema que nós temos que sempre ficar fazendo uma query
+
+76
+00:05:25.400 --> 00:05:30.400
+na nossa fonte de dados, nós temos que estar sempre buscando essas informações
+
+77
+00:05:30.400 --> 00:05:36.400
+Nós também não conseguimos capturar exclusão de registros, por exemplo, no banco de dados SQL
+
+78
+00:05:36.400 --> 00:05:42.400
+e nesse período de 10 segundos, se houverem várias modificações em um único registro
+
+79
+00:05:42.400 --> 00:05:45.400
+nós não conseguiremos enxergar essas modificações, tá?
+
+80
+00:05:45.400 --> 00:05:48.400
+Nós iremos enxergar simplesmente o estado final.
+
+81
+00:05:48.400 --> 00:05:53.400
+Então essa é uma forma, mas eu acho que a forma mais interessante é a log-based
+
+82
+00:05:53.400 --> 00:05:58.400
+onde o Kafka Connect vai ler o log daquele banco de dados, tá?
+
+83
+00:05:58.400 --> 00:06:00.400
+No caso de um banco de dados SQL
+
+84
+00:06:00.400 --> 00:06:06.400
+Então ele vai ali identificar todos os eventos que aconteceram naquele banco de dados
+
+85
+00:06:06.400 --> 00:06:11.400
+até mesmo alteração de esquema, exclusão de registros, alteração de registros e assim por diante
+
+86
+00:06:11.400 --> 00:06:13.400
+Então ele não vai perder nada, tá?
+
+87
+00:06:13.400 --> 00:06:17.400
+Todos os eventos que acontecerem dentro daquela fonte de dados
+
+88
+00:06:17.400 --> 00:06:22.400
+o Kafka Connect vai ser capaz de capturar essas alterações
+
+89
+00:06:22.400 --> 00:06:26.400
+e enviar esses eventos pra dentro do nosso cluster, tá?
+
+90
+00:06:26.400 --> 00:06:32.400
+E é justamente esse tipo de conexão, esse tipo de subscription, de inscrição
+
+91
+00:06:32.400 --> 00:06:34.400
+no nosso banco de dados que nós queremos fazer, tá?
+
+92
+00:06:34.400 --> 00:06:36.400
+A gente quer capturar todas as alterações
+
+93
+00:06:36.400 --> 00:06:40.400
+e quer obter essas alterações aí o mais rápido possível
+
+94
+00:06:40.400 --> 00:06:43.400
+Então é por isso que a gente vai utilizar um conector do tipo log-based
+
+95
+00:06:43.400 --> 00:06:50.400
+que no nosso caso ele vai ler o arquivo binário de logs do MySQL, tá bom?
+
+96
+00:06:50.400 --> 00:06:55.400
+Bom, então é isso, eu acho que deu pra entender mais ou menos a ideia do Kafka Connect, tá?
+
+97
+00:06:55.400 --> 00:06:59.400
+E esse tipo de necessidade onde nós precisamos transformar
+
+98
+00:06:59.400 --> 00:07:04.400
+ou precisamos capturar as alterações em uma fonte de dados e transmitir pra um outro lugar
+
+99
+00:07:04.400 --> 00:07:08.400
+é chamado de Change Data Capture, por isso CDC, tá?
+
+100
+00:07:08.400 --> 00:07:12.400
+É por isso que o título dessa sessão aqui é CDC
+
+101
+00:07:12.400 --> 00:07:16.400
+E bom, eu espero que você esteja gostando, eu espero que você esteja animado
+
+102
+00:07:16.400 --> 00:07:20.400
+na próxima aula a gente vai configurar o Kafka Connect, vai subir ele no Docker
+
+103
+00:07:20.400 --> 00:07:25.400
+e nós estaremos prontos pra começar a trabalhar com o conector do MySQL
+
+104
+00:07:25.400 --> 00:07:29.400
+e começar a capturar todas as alterações que acontecem lá no nosso banco de dados
+
+105
+00:07:29.400 --> 00:07:31.400
+do Admin do catálogo de vídeos
+
+106
+00:07:31.400 --> 00:07:33.400
+Vejo você na nossa próxima aula
+

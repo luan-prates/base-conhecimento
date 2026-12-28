@@ -1,0 +1,574 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.000
+Olá! Seja muito bem-vindo a mais uma aula aqui do nosso curso. E na aula de hoje nós vamos
+
+2
+00:00:04.000 --> 00:00:08.000
+configurar o nosso conector. Lembrando que esse conector, o Debian MySQL,
+
+3
+00:00:08.000 --> 00:00:12.000
+ele é um conector do tipo source, tá? Isso significa que o que ele faz é pegar as
+
+4
+00:00:12.000 --> 00:00:16.000
+informações lá do MySQL, ele vai ler os arquivos de log dos
+
+5
+00:00:16.000 --> 00:00:20.000
+bancos de dados que nós configurarmos, que nós especificarmos,
+
+6
+00:00:20.000 --> 00:00:24.000
+ele vai transformar cada evento que
+
+7
+00:00:24.000 --> 00:00:28.000
+está registrado nesses logs em mensagens e vai enviar para o Kafka, tá?
+
+8
+00:00:28.000 --> 00:00:32.000
+Então nós podemos, por exemplo, criar um consumidor
+
+9
+00:00:32.000 --> 00:00:36.000
+para ler essas mensagens, para ler esses eventos, ou então nós podemos
+
+10
+00:00:36.000 --> 00:00:40.000
+utilizar um outro conector do tipo sync para pegar esses
+
+11
+00:00:40.000 --> 00:00:44.000
+eventos e enviar para um outro banco de dados ou para outra fonte de dados
+
+12
+00:00:44.000 --> 00:00:48.000
+qualquer, tá? Então, para o nosso cenário específico
+
+13
+00:00:48.000 --> 00:00:52.000
+nós não iremos utilizar um conector do tipo sync, tá? Eu expliquei
+
+14
+00:00:52.000 --> 00:00:56.000
+o conector do tipo sync, que é bastante interessante, temos vários usos
+
+15
+00:00:56.000 --> 00:01:00.000
+para esse tipo de conector, porém, para o nosso caso, nós
+
+16
+00:01:00.000 --> 00:01:04.000
+temos ali eventos que são
+
+17
+00:01:04.000 --> 00:01:08.000
+gerados a partir de um banco de dados relacional e nós queremos salvar
+
+18
+00:01:08.000 --> 00:01:12.000
+as informações em um banco de dados não relacional. E aí a gente tem um problema,
+
+19
+00:01:12.000 --> 00:01:16.000
+que é o seguinte, imagine que nós façamos alguma alteração
+
+20
+00:01:16.000 --> 00:01:20.000
+lá na tabela de vídeos, tá? Nós alteramos ali, por exemplo,
+
+21
+00:01:20.000 --> 00:01:24.000
+o nome do vídeo ou a descrição, seja lá o que for. Quando nós
+
+22
+00:01:24.000 --> 00:01:28.000
+alterarmos os eventos, o evento de alteração, na verdade, nós vamos ter
+
+23
+00:01:28.000 --> 00:01:32.000
+simplesmente as informações que estão ali na tabela
+
+24
+00:01:32.000 --> 00:01:36.000
+de vídeos, tá? Nós não teremos, por exemplo, as informações de relacionamentos,
+
+25
+00:01:36.000 --> 00:01:40.000
+nós não iremos saber, por exemplo, quais são as categorias relacionadas com aquele
+
+26
+00:01:40.000 --> 00:01:44.000
+vídeo, quais são os gêneros relacionados com aquele vídeo, até porque
+
+27
+00:01:44.000 --> 00:01:48.000
+nós não alteramos essas informações e essas informações estão em
+
+28
+00:01:48.000 --> 00:01:52.000
+outras tabelas, tá? Então, nós não teremos essas informações. E no
+
+29
+00:01:52.000 --> 00:01:56.000
+caso do API do catálogo de vídeos, nós queremos manter todas essas
+
+30
+00:01:56.000 --> 00:02:00.000
+informações, todos esses relacionamentos, todo o agregado de
+
+31
+00:02:00.000 --> 00:02:04.000
+vídeo em um único documento, tá? Que faz muito mais sentido quando nós
+
+32
+00:02:04.000 --> 00:02:08.000
+pensamos do ponto de vista de um banco de dados não relacional.
+
+33
+00:02:08.000 --> 00:02:12.000
+Então, nós vamos ter ali um cenário em que nós precisamos
+
+34
+00:02:12.000 --> 00:02:16.000
+enriquecer o nosso evento, nós precisamos adicionar mais informações, tá?
+
+35
+00:02:16.000 --> 00:02:20.000
+E é por isso que nós não vamos utilizar o conector do tipo SYNC, nós vamos criar, na verdade,
+
+36
+00:02:20.000 --> 00:02:24.000
+um consumidor que vai ler esses eventos e que depois vai buscar
+
+37
+00:02:24.000 --> 00:02:28.000
+as informações adicionais de uma outra forma que nós veremos
+
+38
+00:02:28.000 --> 00:02:32.000
+mais pra frente, tá? Então, só pra fazer esse disclaimer, só pra que vocês saibam
+
+39
+00:02:32.000 --> 00:02:36.000
+o porquê de nós estarmos utilizando simplesmente o conector do tipo Source, beleza?
+
+40
+00:02:36.000 --> 00:02:40.000
+Eu estou aqui com a página do Control Center aberta, nós não temos nenhum
+
+41
+00:02:40.000 --> 00:02:44.000
+conector, tá? Nós vamos configurar ele agora. Porém, eu fiz algumas
+
+42
+00:02:44.000 --> 00:02:48.000
+alterações, tá? Aqui no Docker Compose. A primeira delas é
+
+43
+00:02:48.000 --> 00:02:52.000
+relacionado à versão do Debian. Nós tínhamos a versão
+
+44
+00:02:52.000 --> 00:02:56.000
+1.2.2 aqui no Docker Compose, porém, depois eu percebi que essa
+
+45
+00:02:56.000 --> 00:03:00.000
+versão é uma versão bastante desatualizada, tá? Por isso, eu atualizei para
+
+46
+00:03:00.000 --> 00:03:04.000
+2.2.1, fui lá, dei um Docker Compose
+
+47
+00:03:04.000 --> 00:03:08.000
+Down e excluí os volumes
+
+48
+00:03:08.000 --> 00:03:12.000
+e então rodei novamente, tá? Rodei novamente, agora beleza, não tem mais nenhum problema
+
+49
+00:03:12.000 --> 00:03:16.000
+e outra coisa também foi eu só coloquei um Dependence on Kafka, tá?
+
+50
+00:03:16.000 --> 00:03:20.000
+O Kafka Connect só faz sentido nós rodarmos ele
+
+51
+00:03:20.000 --> 00:03:24.000
+depois que nós já estivermos rodando o Kafka, beleza? Então, vamos lá
+
+52
+00:03:24.000 --> 00:03:28.000
+eu estou aqui com o arquivo Compost, na verdade, aberto
+
+53
+00:03:28.000 --> 00:03:32.000
+e nós iremos fazer uma chamada Post na porta 80.83
+
+54
+00:03:32.000 --> 00:03:36.000
+que é a porta que nós expomos lá da nossa API Rache
+
+55
+00:03:36.000 --> 00:03:40.000
+do Kafka Connect, tá? Vamos chamar o Path Connectors
+
+56
+00:03:40.000 --> 00:03:44.000
+o Post, ele significa que nós estamos querendo criar um novo
+
+57
+00:03:44.000 --> 00:03:48.000
+conector, tá? Nesse Path aqui e no bordo da requisição
+
+58
+00:03:48.000 --> 00:03:52.000
+nós vamos mandar as informações do nosso conector, tá? Nós teremos
+
+59
+00:03:52.000 --> 00:03:56.000
+aqui primeiro o nome do nosso conector, que será CatalogAdmin
+
+60
+00:03:56.000 --> 00:04:00.000
+pode ser um nome qualquer, nós teremos as configurações que são a classe
+
+61
+00:04:00.000 --> 00:04:04.000
+do nosso conector, a quantidade de tasks que estarão rodando e lendo desses logs
+
+62
+00:04:04.000 --> 00:04:08.000
+enviando essas informações para o Kafka, no nosso caso só uma task
+
+63
+00:04:08.000 --> 00:04:12.000
+estamos em ambiente de desenvolvimento, nós precisamos especificar
+
+64
+00:04:12.000 --> 00:04:16.000
+o HostName, tá? Como nós estamos trabalhando dentro de uma rede
+
+65
+00:04:16.000 --> 00:04:20.000
+do Docker, nós precisamos especificar aqui o HostName
+
+66
+00:04:20.000 --> 00:04:24.000
+que nós definimos lá no nosso Docker Compose, tá? Que é CatalogDB
+
+67
+00:04:24.000 --> 00:04:28.000
+nós vamos especificar a porta 3306, usuário root
+
+68
+00:04:28.000 --> 00:04:32.000
+a senha que nós definimos para o usuário root, em produção você vai
+
+69
+00:04:32.000 --> 00:04:36.000
+criar um novo usuário, tá? Especificamente para isso, mas aqui
+
+70
+00:04:36.000 --> 00:04:40.000
+por exemplo, vamos manter o usuário root, um ServerId aqui, que é um valor
+
+71
+00:04:40.000 --> 00:04:44.000
+aleatório, o tópico prefix, que é o seguinte
+
+72
+00:04:44.000 --> 00:04:48.000
+quando nós temos um evento de alteração em uma determinada tabela, esse
+
+73
+00:04:48.000 --> 00:04:52.000
+evento é enviado para um tópico específico, para os eventos
+
+74
+00:04:52.000 --> 00:04:56.000
+daquela tabela específica, tá? Então cada tabela vai ter um tópico
+
+75
+00:04:56.000 --> 00:05:00.000
+específico, porém nós podemos especificar um prefixo, então nós podemos dizer aqui
+
+76
+00:05:00.000 --> 00:05:04.000
+que todos esses tópicos vão ter o prefixo CatalogAdmin, tá?
+
+77
+00:05:04.000 --> 00:05:08.000
+Para nós termos um cluster ali mais organizado, e nós sabermos sobre
+
+78
+00:05:08.000 --> 00:05:12.000
+o que é aquele tópico. Nós vamos também especificar o banco
+
+79
+00:05:12.000 --> 00:05:16.000
+de dados que nós queremos incluir, o Database, que no nosso caso é Catalog
+
+80
+00:05:16.000 --> 00:05:20.000
+e é interessante que nós podemos especificar mais de um, tá? No nosso caso nós queremos
+
+81
+00:05:20.000 --> 00:05:24.000
+simplesmente esse Catalog, e aqui são informações
+
+82
+00:05:24.000 --> 00:05:28.000
+para alterações de esquema, até porque
+
+83
+00:05:28.000 --> 00:05:32.000
+o Debian também consegue nos emitir notificações
+
+84
+00:05:32.000 --> 00:05:36.000
+quando o esquema é alterado, beleza? Então vamos lá, eu vou
+
+85
+00:05:36.000 --> 00:05:40.000
+dar um Send aqui, e beleza, recebi um status aqui
+
+86
+00:05:40.000 --> 00:05:44.000
+201 created, sucesso, vamos dar uma olhada agora no
+
+87
+00:05:44.000 --> 00:05:48.000
+Control Center para ver se mudou alguma coisa, Control Center, aqui nós já temos
+
+88
+00:05:48.000 --> 00:05:52.000
+agora um conector, um conector que está rodando, que é do tipo
+
+89
+00:05:52.000 --> 00:05:56.000
+Source, e é o MySQL Connector, tá?
+
+90
+00:05:56.000 --> 00:06:00.000
+Se nós navegarmos até o menu Tópicos, nós veremos que foram criados vários tópicos
+
+91
+00:06:00.000 --> 00:06:04.000
+com o prefixo CatalogAdmin.Catalog, e em seguida o nome
+
+92
+00:06:04.000 --> 00:06:08.000
+da tabela, então cada tabela terá um tópico correspondente
+
+93
+00:06:08.000 --> 00:06:12.000
+no Kafka, qualquer evento que acontecer em uma tabela será enviado para
+
+94
+00:06:12.000 --> 00:06:16.000
+o seu tópico correspondente, beleza? Vamos aqui acessar por exemplo
+
+95
+00:06:16.000 --> 00:06:20.000
+o tópico de Gêneros, então nós podemos aqui navegar
+
+96
+00:06:20.000 --> 00:06:24.000
+até o menu Messages, e nós podemos escolher o offset 0, tá?
+
+97
+00:06:24.000 --> 00:06:28.000
+O offset 0 da partição 0, então nós vamos ver todas as mensagens a partir do offset
+
+98
+00:06:28.000 --> 00:06:32.000
+0 dessa partição, e nós já temos aqui uma mensagem.
+
+99
+00:06:32.000 --> 00:06:36.000
+Do lado esquerdo nós temos todos os campos dessa mensagem, primeiro nós temos aqui as informações
+
+100
+00:06:36.000 --> 00:06:40.000
+de metadata, por exemplo, tópico, partição, e assim por diante,
+
+101
+00:06:40.000 --> 00:06:44.000
+porém o mais importante é o campo value, que de fato é o payload da
+
+102
+00:06:44.000 --> 00:06:48.000
+mensagem, e aqui dentro nós vamos ter as informações de schema, que no momento
+
+103
+00:06:48.000 --> 00:06:52.000
+não nos interessa, nós teremos também a informação de payload, que é
+
+104
+00:06:52.000 --> 00:06:56.000
+na verdade aquilo que mais importa para nós, tá? Onde nós temos aqui o before,
+
+105
+00:06:56.000 --> 00:07:00.000
+que será preenchido com as informações antes da modificação daquele registro,
+
+106
+00:07:00.000 --> 00:07:04.000
+o after, que será preenchido com as informações após a modificação,
+
+107
+00:07:04.000 --> 00:07:08.000
+temos aqui source, que também é metadata, temos o campo op,
+
+108
+00:07:08.000 --> 00:07:12.000
+que significa operation, temos timestamp,
+
+109
+00:07:12.000 --> 00:07:16.000
+e transaction, tá? E aqui nós temos as informações da mensagem,
+
+110
+00:07:16.000 --> 00:07:20.000
+no lado direito, se nós navegarmos aqui, nós teremos por exemplo
+
+111
+00:07:20.000 --> 00:07:24.000
+aqui o before, payload before, deixa eu verificar se eu consigo
+
+112
+00:07:24.000 --> 00:07:28.000
+redimensionar aqui, o payload before ele é nulo, e aí nós temos aqui
+
+113
+00:07:28.000 --> 00:07:32.000
+agora os campos do payload after, o primeiro deles é o id, que é o id do
+
+114
+00:07:32.000 --> 00:07:36.000
+registro, temos aqui o nome desse gênero que é terror,
+
+115
+00:07:36.000 --> 00:07:40.000
+e assim por diante, então nós temos todas as informações do registro aqui,
+
+116
+00:07:40.000 --> 00:07:44.000
+uma série de informações adicionais, e nós temos aqui o operation
+
+117
+00:07:44.000 --> 00:07:48.000
+que no caso é R, e o que que significa esse R? É um R de
+
+118
+00:07:48.000 --> 00:07:52.000
+leitura, tá? Quando nós criamos o conector pela primeira vez, e ele se
+
+119
+00:07:52.000 --> 00:07:56.000
+conecta ao banco de dados, ele tira um snapshot do banco
+
+120
+00:07:56.000 --> 00:08:00.000
+de dados, tá? E ele vai enviar cada um dos registros de cada tabela
+
+121
+00:08:00.000 --> 00:08:04.000
+especificada lá nas nossas configurações, com esse operation
+
+122
+00:08:04.000 --> 00:08:08.000
+aqui com tipo R de leitura, e ele nunca mais vai mandar um evento
+
+123
+00:08:08.000 --> 00:08:12.000
+com esse operation igual a R, tá? Isso é só no momento
+
+124
+00:08:12.000 --> 00:08:16.000
+da criação do conector. À medida que nós alteramos as informações
+
+125
+00:08:16.000 --> 00:08:20.000
+do banco de dados, nós receberemos eventos com a operação igual a C de create,
+
+126
+00:08:20.000 --> 00:08:24.000
+U de update, e D de delete, tá? Então vamos dar uma
+
+127
+00:08:24.000 --> 00:08:28.000
+olhada em um exemplo, eu estou aqui com o banco de dados aberto, eu estou já com a
+
+128
+00:08:28.000 --> 00:08:32.000
+tabela de gêneros aberta no DataGrip, e eu vou alterar
+
+129
+00:08:32.000 --> 00:08:36.000
+o nome aqui de terror para action. Alterado,
+
+130
+00:08:36.000 --> 00:08:40.000
+vou fazer aqui o update dessa tabela, vou
+
+131
+00:08:40.000 --> 00:08:44.000
+voltar, e agora nós já podemos ver aqui que tem a mensagem, tá?
+
+132
+00:08:44.000 --> 00:08:48.000
+O Control Center vai lendo as mensagens aqui em real time,
+
+133
+00:08:48.000 --> 00:08:52.000
+quase em real time, né? E nós podemos ver aqui agora um registro com a
+
+134
+00:08:52.000 --> 00:08:56.000
+operação igual a U de update, que foi justamente o que nós fizemos,
+
+135
+00:08:56.000 --> 00:09:00.000
+e se nós navegarmos aqui, nós veremos que o nome agora é
+
+136
+00:09:00.000 --> 00:09:04.000
+action, e interessante também que nós temos agora o before, tá?
+
+137
+00:09:04.000 --> 00:09:08.000
+O before com todos os campos do registro antes
+
+138
+00:09:08.000 --> 00:09:12.000
+da alteração. Então, você pode verificar aqui que
+
+139
+00:09:12.000 --> 00:09:16.000
+o Kafka junto com o Kafka Connect
+
+140
+00:09:16.000 --> 00:09:20.000
+formam uma ferramenta muito poderosa para nós, nós conseguimos trabalhar de uma forma
+
+141
+00:09:20.000 --> 00:09:24.000
+muito simples, e nós temos acesso aqui a tudo que acontece no banco de dados, tá?
+
+142
+00:09:24.000 --> 00:09:28.000
+Bastante interessante, eu espero que você esteja gostando, eu espero que você esteja animado,
+
+143
+00:09:28.000 --> 00:09:30.000
+e nós nos vemos na nossa próxima aula.
+

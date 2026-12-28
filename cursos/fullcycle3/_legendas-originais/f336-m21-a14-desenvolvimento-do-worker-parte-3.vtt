@@ -1,0 +1,342 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.400
+Olá pessoal, sejam muito bem-vindos a mais uma aula do nosso curso e nessa aula nós
+
+2
+00:00:03.400 --> 00:00:07.560
+iremos trabalhar no cenário de erro no consumo de mensagens do serviço de
+
+3
+00:00:07.560 --> 00:00:11.880
+encoder, porém antes eu gostaria só de fazer um ajuste aqui em algo que nós
+
+4
+00:00:11.880 --> 00:00:16.120
+fizemos na aula anterior. Se vocês observarem pessoal o método send do
+
+5
+00:00:16.120 --> 00:00:20.000
+mediator que nós estamos utilizando para enviar o nosso input e assim chamar o
+
+6
+00:00:20.000 --> 00:00:25.800
+nosso use case, ele retorna uma task, ou seja, ele é um método assíncrono, portanto
+
+7
+00:00:25.800 --> 00:00:30.240
+nós vamos simplesmente colocar um await aqui, quer dizer que nós estamos
+
+8
+00:00:30.240 --> 00:00:35.600
+esperando pelo processamento dessa requisição, nós não vamos
+
+9
+00:00:35.600 --> 00:00:39.480
+executar as próximas linhas até que esse método assíncrono aqui seja
+
+10
+00:00:39.480 --> 00:00:43.640
+executado, nós não vamos colocar o await porque nós não estamos trabalhando em um
+
+11
+00:00:43.640 --> 00:00:49.800
+método assíncrono, o onMessageReceived não é assíncrono, uma vez que o
+
+12
+00:00:49.800 --> 00:00:55.520
+eventReceived ele espera um eventHandler que não seja assíncrono, certo?
+
+13
+00:00:55.520 --> 00:01:01.000
+Então dessa forma que nós garantimos que nós iremos dar o basicack somente
+
+14
+00:01:01.000 --> 00:01:06.240
+após o processamento da mensagem, e esse erro aqui pessoal foi muito, era um erro sério
+
+15
+00:01:06.240 --> 00:01:10.320
+se nós não tivéssemos colocado o await aqui, nós estaríamos dando o hack em todas
+
+16
+00:01:10.320 --> 00:01:15.200
+as mensagens e provavelmente as mensagens que não fossem processadas com sucesso
+
+17
+00:01:15.440 --> 00:01:20.840
+seriam excluídas da fila sem que nós soubéssemos, então muita atenção nessa
+
+18
+00:01:20.840 --> 00:01:24.480
+parte aqui. Perfeito, e agora nós vamos pensar no
+
+19
+00:01:24.480 --> 00:01:29.280
+cenário de erro, se nós irmos até o nosso useCase, o useCase que nós criamos nas
+
+20
+00:01:29.280 --> 00:01:33.960
+aulas anteriores, que é o useCaseUpdateMidStatus, nós veremos aqui pessoal que
+
+21
+00:01:33.960 --> 00:01:39.480
+nós temos um caso de exceção para quando o status do nosso request ele é
+
+22
+00:01:39.480 --> 00:01:44.440
+um status inválido, diferente de completed ou error, então nesse caso nós
+
+23
+00:01:44.440 --> 00:01:48.560
+podemos ter um EntityValidationException, e nós também temos uma exceção no
+
+24
+00:01:48.560 --> 00:01:53.680
+caso de o vídeo ID não ser encontrado, imagina que o serviço de encoder por
+
+25
+00:01:53.680 --> 00:01:56.960
+algum motivo nos envia o ID de um vídeo que não está cadastrado no nosso banco
+
+26
+00:01:56.960 --> 00:02:01.360
+de dados, o que não deveria acontecer, porém nós precisamos aí contornar todas
+
+27
+00:02:01.360 --> 00:02:09.360
+as situações, e nesse caso nós receberemos um NotFoundException, bom
+
+28
+00:02:09.360 --> 00:02:13.960
+e pessoal em ambos os casos em que nós temos uma requisição inválida, uma
+
+29
+00:02:13.960 --> 00:02:19.840
+requisição inválida, no sentido de nós recebermos uma informação que está fora
+
+30
+00:02:19.840 --> 00:02:24.160
+do acordo das nossas regras de negócio, ou uma informação que não existe no
+
+31
+00:02:24.160 --> 00:02:28.680
+nosso banco de dados, por exemplo, não faz sentido nós tentarmos reprocessar
+
+32
+00:02:28.680 --> 00:02:34.400
+essa mensagem, porque se nós colocarmos o evento na fila novamente, nós teremos
+
+33
+00:02:34.400 --> 00:02:38.280
+a mesma exceção, o mesmo problema na próxima vez que nós executarmos, são
+
+34
+00:02:38.280 --> 00:02:42.520
+erros de negócio, eixo de validação de negócio, e para esses casos nós vamos
+
+35
+00:02:42.520 --> 00:02:47.040
+logar o erro, porém nós vamos permitir a exclusão da mensagem, certo, nós não
+
+36
+00:02:47.040 --> 00:02:50.800
+vamos reprocessar a mensagem, porém imagina que nós tenhamos alguma outra
+
+37
+00:02:50.800 --> 00:02:57.160
+exceção, como por exemplo, algum erro de conexão com o banco de dados, ou algum
+
+38
+00:02:57.160 --> 00:03:01.960
+outro serviço ali que esteve disponível e que a nossa aplicação está dependendo
+
+39
+00:03:01.960 --> 00:03:06.840
+desse serviço, bom, esses erros pessoal, eles podem ser contornados, então pode ser
+
+40
+00:03:06.840 --> 00:03:11.360
+uma instabilidade numa conexão ali, que após alguns segundos o problema foi
+
+41
+00:03:11.360 --> 00:03:16.880
+resolvido, então o ideal é que nós, nesses casos de exceções, que não são
+
+42
+00:03:16.880 --> 00:03:20.480
+relativas a erros de negócio, a mensagens mal formatadas,
+
+43
+00:03:20.480 --> 00:03:26.000
+aí sim nós queremos que essa mensagem ela seja colocada de volta na fila para
+
+44
+00:03:26.000 --> 00:03:32.360
+ser reprocessada, certo, então nós faremos o seguinte, nós vamos encapsular todo esse
+
+45
+00:03:32.360 --> 00:03:39.280
+trecho de código aqui num block, num try block né, num bloco try, e nós iremos
+
+46
+00:03:39.280 --> 00:03:45.400
+capturar o exception, porém aqui nós vamos ter uma condição, então nós vamos
+
+47
+00:03:45.400 --> 00:03:53.440
+utilizar aqui a keyword when, para nós verificarmos se ex é um entity
+
+48
+00:03:53.440 --> 00:04:02.720
+validation exception, entity validation exception, ou um not found exception,
+
+49
+00:04:02.720 --> 00:04:08.720
+ambas exceções relacionadas ao domínio ou a aplicação, que nesse caso elas não
+
+50
+00:04:09.680 --> 00:04:15.080
+não estão sujeitas a retry, beleza, e quando isso acontecer pessoal, vamos lá,
+
+51
+00:04:15.080 --> 00:04:20.680
+vamos logar uma mensagem de erro aqui, e aí agora nesse momento, opa, deixa eu só
+
+52
+00:04:20.680 --> 00:04:26.600
+ajustar aqui meu teclado, beleza, vamos chamar o nosso logger e dar um log error aqui,
+
+53
+00:04:28.720 --> 00:04:34.280
+passando a nossa exceção como o primeiro parâmetro, e nós vamos informar a
+
+54
+00:04:34.280 --> 00:04:43.720
+mensagem, there was a business error in the message processing,
+
+55
+00:04:46.720 --> 00:04:54.920
+nós teremos aqui duas variáveis, dois argumentos, o delivery tag, que identifica a mensagem,
+
+56
+00:04:55.920 --> 00:05:05.680
+e nós teremos também a mensagem em si, certo, então nós vamos aqui, só adicionar uma quebra de
+
+57
+00:05:05.680 --> 00:05:11.640
+linha aqui nessa string, e nós vamos definir os dois parâmetros do nosso message template,
+
+58
+00:05:11.640 --> 00:05:17.920
+o primeiro deles é o delivery tag, então nós vamos pegar o event args, ponto delivery tag,
+
+59
+00:05:17.920 --> 00:05:22.520
+e agora nós precisamos da mensagem desserializada para string somente,
+
+60
+00:05:22.520 --> 00:05:30.560
+então nós temos acesso ao message, message string na verdade, aqui na linha 68, porém esse message
+
+61
+00:05:30.560 --> 00:05:35.040
+string pessoal, ele está dentro do bloco try, nós vamos fazer o seguinte, nós vamos definir
+
+62
+00:05:35.040 --> 00:05:43.040
+message string aqui fora do bloco try, e será um empty aqui no momento da inicialização, beleza,
+
+63
+00:05:43.040 --> 00:05:49.600
+e agora sim nós conseguimos utilizar o message string aqui no nosso log, perfeito, agora que
+
+64
+00:05:49.600 --> 00:05:56.400
+nós temos a exceção, nós podemos dizer para o ReptMQ que o message ReptMQ pode excluir a mensagem,
+
+65
+00:05:56.400 --> 00:06:02.480
+porém nós não faremos isso através de um basic eq, nós vamos fazer isso através de um basic neq,
+
+66
+00:06:02.480 --> 00:06:09.560
+nós vamos dizer para o ReptMQ que a mensagem não foi processada, e a mensagem, ela é identificada
+
+67
+00:06:09.560 --> 00:06:15.680
+pelo delivery tag, aqui múltiplo é false, nós vamos colocar aqui que nós não estamos tratando
+
+68
+00:06:15.680 --> 00:06:21.600
+muitas mensagens ao mesmo tempo, e requery, que é enviar a mensagem de novo para a fila,
+
+69
+00:06:21.600 --> 00:06:27.720
+nós vamos colocar como false também, dessa forma nós estamos dizendo para o ReptMQ que nós não
+
+70
+00:06:27.720 --> 00:06:32.480
+conseguimos processar a mensagem com sucesso, porém que a mensagem não deve ser enfileirada,
+
+71
+00:06:32.480 --> 00:06:37.760
+ela vai ser excluída de todas as formas, nós estamos rejeitando essa mensagem de forma consciente,
+
+72
+00:06:37.760 --> 00:06:42.880
+e beleza, agora nós vamos tratar os demais casos, então quando nós tivermos uma exceção,
+
+73
+00:06:42.880 --> 00:06:50.320
+e que não tiver essa condição aqui, válida, ou seja, não for o EntityValidationException e nem
+
+74
+00:06:50.320 --> 00:06:56.880
+o NotFoundException, nós iremos ter um log de erro também, porém agora não será um BusinessError,
+
+75
+00:06:56.880 --> 00:07:08.320
+mas sim um Unexpected, agora é um erro inesperado, então nós vamos logar a mesma coisa,
+
+76
+00:07:08.320 --> 00:07:17.720
+mas agora nós vamos reenfileirar a mensagem, então nós vamos dar um NEC na mensagem, porém
+
+77
+00:07:17.720 --> 00:07:22.440
+aqui o último parâmetro vai ser TRUE, nós vamos dizer que nós queremos que a mensagem seja enviada
+
+78
+00:07:22.440 --> 00:07:31.200
+de novo para a fila. Bom pessoal, eu creio que é isso, nós já tratamos aqui os casos de exceção,
+
+79
+00:07:31.200 --> 00:07:35.720
+vou só colocar um ponto de exclamação para dizer que o message aqui não deveria ser nulo,
+
+80
+00:07:36.600 --> 00:07:43.840
+e agora nós precisamos configurar as injeções de dependências, nós precisamos subir esse
+
+81
+00:07:43.840 --> 00:07:47.920
+consumidor aqui como um BackgroundService no momento que a nossa aplicação for inicializada,
+
+82
+00:07:47.920 --> 00:07:54.320
+nós precisamos configurar também todas as dependências desse consumidor, e nós precisamos
+
+83
+00:07:54.320 --> 00:07:59.360
+executar os nossos testes para verificar se a nossa implementação está em acordo com o que
+
+84
+00:07:59.360 --> 00:08:04.920
+nós esperamos e o que nós definimos nos nossos testes End-to-End, porém nós faremos isso na próxima aula.
+
+85
+00:08:04.920 --> 00:08:07.160
+Eu espero que vocês tenham gostado, vejo vocês lá!
+

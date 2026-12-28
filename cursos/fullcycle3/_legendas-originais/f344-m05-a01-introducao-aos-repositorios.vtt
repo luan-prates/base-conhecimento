@@ -1,0 +1,510 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:01.560
+Salve, Deus! Beleza?
+
+2
+00:00:01.600 --> 00:00:03.360
+Continuando essa saga aqui no nosso CodeFix,
+
+3
+00:00:03.400 --> 00:00:05.360
+vamos se juntar ao catálogo.
+
+4
+00:00:05.400 --> 00:00:08.160
+A gente terminou a criação da entidade de categoria,
+
+5
+00:00:08.200 --> 00:00:11.360
+agora vamos começar a falar sobre repositórios,
+
+6
+00:00:11.400 --> 00:00:13.560
+porque, de alguma forma ou de outra,
+
+7
+00:00:13.600 --> 00:00:18.360
+a gente vai pegar essas entidades e salvar nos bancos de dados.
+
+8
+00:00:18.400 --> 00:00:22.360
+Então, o que a gente tem que ficar ligado em relação a esses repositórios
+
+9
+00:00:22.400 --> 00:00:25.960
+é que repositório se tornou um conceito muito amplo.
+
+10
+00:00:26.000 --> 00:00:29.360
+Ele é usado em diversos lugares,
+
+11
+00:00:29.960 --> 00:00:35.320
+e esses conceitos, normalmente, não significam a mesma coisa.
+
+12
+00:00:35.360 --> 00:00:40.520
+Então, esse repositório que você usa no seu URM,
+
+13
+00:00:40.560 --> 00:00:44.720
+por exemplo, tem lá no micro-URM repositório,
+
+14
+00:00:44.760 --> 00:00:47.320
+no type-URM também tem repositório,
+
+15
+00:00:47.360 --> 00:00:50.320
+no SQLite também tem conceito de repositório,
+
+16
+00:00:50.360 --> 00:00:56.320
+esse repositório não é o mesmo repositório do Domain Design.
+
+17
+00:00:56.720 --> 00:00:58.280
+Mas, no final das contas,
+
+18
+00:00:58.320 --> 00:01:02.280
+o repositório acabou se tornando um conceito que vai ser uma camada
+
+19
+00:01:02.320 --> 00:01:05.280
+que vai lidar com uma entidade.
+
+20
+00:01:05.320 --> 00:01:09.280
+Mas a diferença em relação ao DDD
+
+21
+00:01:09.320 --> 00:01:14.280
+é que os repositórios do DDD lidam com as entidades do DDD,
+
+22
+00:01:14.320 --> 00:01:18.280
+ou seja, uma entidade que tem dados e comportamento,
+
+23
+00:01:18.320 --> 00:01:20.280
+uma entidade que tem uma modelagem rica.
+
+24
+00:01:20.320 --> 00:01:25.280
+Na verdade, os repositórios são criados a partir de agregados,
+
+25
+00:01:25.280 --> 00:01:27.240
+categoria é um agregado,
+
+26
+00:01:27.280 --> 00:01:31.240
+mas a gente vai chegar ainda nesse conceito aqui no curso.
+
+27
+00:01:31.280 --> 00:01:36.240
+Mas, a princípio, a gente sempre vai ter um repositório para cada agregado.
+
+28
+00:01:36.280 --> 00:01:38.240
+Para a entidade, a gente não tem.
+
+29
+00:01:38.280 --> 00:01:43.240
+Então, apesar de a gente não ter chegado ainda nesse conceito de agregado,
+
+30
+00:01:43.280 --> 00:01:45.240
+a gente vai criar esse repositório para a categoria,
+
+31
+00:01:45.280 --> 00:01:47.240
+mas lá na frente ele vai ser um agregado,
+
+32
+00:01:47.280 --> 00:01:49.240
+a gente vai entender o porquê.
+
+33
+00:01:49.280 --> 00:01:52.240
+Então, vamos fazer aqui o seguinte, pessoal.
+
+34
+00:01:53.200 --> 00:01:55.200
+A gente vai ter aqui um...
+
+35
+00:01:55.240 --> 00:01:57.200
+Vamos acabar criando
+
+36
+00:01:59.240 --> 00:02:03.200
+um category repository.ts
+
+37
+00:02:03.240 --> 00:02:06.200
+e o que a gente vai acabar criando aqui vai ser
+
+38
+00:02:08.240 --> 00:02:12.200
+uma interface.
+
+39
+00:02:13.240 --> 00:02:15.200
+Por quê?
+
+40
+00:02:15.240 --> 00:02:18.200
+A gente não sabe quem vai querer implementar o repositório,
+
+41
+00:02:18.240 --> 00:02:20.200
+como vai ser implementado.
+
+42
+00:02:20.200 --> 00:02:24.160
+Então, a gente vai criar aqui um category repository
+
+43
+00:02:24.200 --> 00:02:26.160
+e a gente vai criando os métodos.
+
+44
+00:02:26.200 --> 00:02:30.160
+Por exemplo, eu tenho lá o insert, eu recebo sempre
+
+45
+00:02:32.200 --> 00:02:34.160
+a minha entidade.
+
+46
+00:02:39.200 --> 00:02:43.160
+Ah, eu quero fazer um find também, eu vou retornar
+
+47
+00:02:45.200 --> 00:02:48.160
+a minha coleção de entidades.
+
+48
+00:02:49.160 --> 00:02:53.120
+O repositório do DDD não fica fragmentando isso.
+
+49
+00:02:53.160 --> 00:02:56.120
+Então, se eu vou fazer alguma coisa, eu passo a entidade.
+
+50
+00:02:56.160 --> 00:03:00.120
+Se eu vou retornar alguma coisa, eu lido com aquela entidade específica.
+
+51
+00:03:01.160 --> 00:03:04.120
+O Venom fala no livro vermelho que, eventualmente,
+
+52
+00:03:04.160 --> 00:03:08.120
+a gente precisa passar aqui como parâmetros
+
+53
+00:03:08.160 --> 00:03:10.120
+outras coisas que não sejam entidade,
+
+54
+00:03:10.160 --> 00:03:12.120
+por exemplo, para poder fazer um filtro,
+
+55
+00:03:12.160 --> 00:03:14.120
+aí eu posso trabalhar com objetos de valores, tudo bem.
+
+56
+00:03:14.160 --> 00:03:16.120
+Mas use objetos de valores,
+
+57
+00:03:16.120 --> 00:03:20.080
+porque eles são auto-validados, ele tem a imutabilidade,
+
+58
+00:03:20.120 --> 00:03:22.080
+são fáceis de testar.
+
+59
+00:03:22.120 --> 00:03:25.080
+Às vezes, também, um repositório pode retornar
+
+60
+00:03:27.120 --> 00:03:30.080
+algo que não seja necessariamente a entidade ou o agregado.
+
+61
+00:03:30.120 --> 00:03:33.080
+Se eu tiver um método para poder contar
+
+62
+00:03:35.120 --> 00:03:38.080
+quantas categorias tem, então eu devolvo um número.
+
+63
+00:03:38.120 --> 00:03:41.080
+Então, não tem esse radicalismo,
+
+64
+00:03:41.080 --> 00:03:43.040
+esse...
+
+65
+00:03:51.080 --> 00:03:56.040
+Essa visão que a gente tem que sempre trabalhar somente com a entidade.
+
+66
+00:03:56.080 --> 00:03:59.040
+Para as operações convencionais de CRUD
+
+67
+00:03:59.080 --> 00:04:01.040
+que a gente está acostumado a fazer,
+
+68
+00:04:01.080 --> 00:04:06.040
+sim, a gente vai trabalhar sempre com a entidade, com o agregado.
+
+69
+00:04:06.040 --> 00:04:11.000
+Mas envolve outras necessidades também no repositório,
+
+70
+00:04:11.040 --> 00:04:15.000
+como contar, como fazer outras determinadas operações.
+
+71
+00:04:15.040 --> 00:04:18.000
+Aí você devolve, às vezes, um objeto de valor aqui.
+
+72
+00:04:21.040 --> 00:04:24.000
+Você devolve um valor puro, não tem problema.
+
+73
+00:04:24.040 --> 00:04:25.000
+Cuidado com isso.
+
+74
+00:04:25.040 --> 00:04:28.000
+O que não pode ter dentro do seu repositório
+
+75
+00:04:28.040 --> 00:04:32.000
+vai ser o changeName.
+
+76
+00:04:32.040 --> 00:04:35.000
+Isso que normalmente nos ORMs tem.
+
+77
+00:04:35.000 --> 00:04:37.960
+Isso aqui é regra de negócio.
+
+78
+00:04:38.000 --> 00:04:40.960
+Isso não é método de repositório.
+
+79
+00:04:41.000 --> 00:04:44.960
+Repositório está preocupado apenas com uma questão
+
+80
+00:04:45.000 --> 00:04:47.960
+que é armazenamento, que é storage.
+
+81
+00:04:48.000 --> 00:04:50.960
+E não é armazenamento necessariamente em banco de dados.
+
+82
+00:04:51.000 --> 00:04:53.960
+Eu posso ter um repositório que armazena a minha categoria
+
+83
+00:04:54.000 --> 00:04:56.960
+num arquivo, num XML, no Excel.
+
+84
+00:04:58.000 --> 00:04:59.960
+A questão que o repositório vai cuidar
+
+85
+00:05:00.000 --> 00:05:02.960
+de recuperar desse storage e de mandar para lá.
+
+86
+00:05:02.960 --> 00:05:05.920
+Mas ele só preocupa com armazenamento.
+
+87
+00:05:05.960 --> 00:05:08.920
+Qualquer regra de negócio fica dentro da entidade.
+
+88
+00:05:08.960 --> 00:05:10.920
+Por isso que tem essa separação.
+
+89
+00:05:10.960 --> 00:05:13.920
+Às vezes eu vejo algumas pessoas confundindo.
+
+90
+00:05:13.960 --> 00:05:15.920
+Aí você vai colocando o seu changeName.
+
+91
+00:05:18.960 --> 00:05:21.920
+Fazer a venda aqui, sei lá, fazer a venda.
+
+92
+00:05:21.960 --> 00:05:24.920
+Não, você só vai salvar o estado da venda.
+
+93
+00:05:24.960 --> 00:05:26.920
+Você só tem a preocupação, de fato,
+
+94
+00:05:26.960 --> 00:05:28.920
+aquela preocupação estrita do CRUD.
+
+95
+00:05:28.960 --> 00:05:31.920
+Ela está aqui, que a gente já está mais que careca
+
+96
+00:05:31.920 --> 00:05:35.880
+de saber, mais que careca de fazer CRUD.
+
+97
+00:05:35.920 --> 00:05:37.880
+Isso vai ficar bem claro também
+
+98
+00:05:37.920 --> 00:05:39.880
+na hora que a gente fizer os casos de uso.
+
+99
+00:05:39.920 --> 00:05:41.880
+Essa separação do uso do repositório
+
+100
+00:05:41.920 --> 00:05:43.880
+para poder recuperar e armazenar.
+
+101
+00:05:43.920 --> 00:05:45.880
+E o uso da regra de negócio.
+
+102
+00:05:45.920 --> 00:05:47.880
+Então, a gente vai acabar
+
+103
+00:05:47.920 --> 00:05:50.880
+tendo aqui o nosso repositório.
+
+104
+00:05:50.920 --> 00:05:53.880
+Vamos pensar que esse repositório aqui
+
+105
+00:05:53.920 --> 00:05:57.880
+vai poder ser implementado de várias formas.
+
+106
+00:05:57.920 --> 00:05:59.880
+Ele pode ser em memória,
+
+107
+00:05:59.880 --> 00:06:02.840
+que a gente vai ter essa implementação aqui também.
+
+108
+00:06:02.880 --> 00:06:04.840
+Pelo SQLizer, que vai ser o carinha,
+
+109
+00:06:04.880 --> 00:06:08.840
+o ORM que vai nos dar suporte aqui ao banco de dados.
+
+110
+00:06:08.880 --> 00:06:10.840
+Então, por isso que ele vai ser uma interface
+
+111
+00:06:10.880 --> 00:06:12.840
+que aqui no meu domínio eu não posso definir.
+
+112
+00:06:12.880 --> 00:06:15.840
+Eu só vou definir o contrato do que tem que acontecer.
+
+113
+00:06:15.880 --> 00:06:18.840
+E como isso também vai ser bem parecido
+
+114
+00:06:18.880 --> 00:06:20.840
+com as outras entidades que a gente tem,
+
+115
+00:06:20.880 --> 00:06:22.840
+com Cast Member, com gênero, com vídeo.
+
+116
+00:06:22.880 --> 00:06:24.840
+Seria interessante ter um contrato
+
+117
+00:06:24.880 --> 00:06:27.840
+mais abstrato, de alto nível, que todo mundo implementa.
+
+118
+00:06:27.840 --> 00:06:29.800
+E se cada um tiver as suas próprias necessidades,
+
+119
+00:06:29.840 --> 00:06:31.800
+acaba-se implementando aqui
+
+120
+00:06:31.840 --> 00:06:35.800
+um método XPTO específico para categoria ou para vídeo.
+
+121
+00:06:35.840 --> 00:06:38.800
+Mas um contrato abstrato nos ajuda já
+
+122
+00:06:38.840 --> 00:06:40.800
+a ter um padrão para poder trabalhar
+
+123
+00:06:40.840 --> 00:06:42.800
+com todos os nossos repositórios.
+
+124
+00:06:42.840 --> 00:06:44.800
+Então, vamos começar a trabalhar
+
+125
+00:06:44.840 --> 00:06:46.800
+aqui no nosso módulo de repositório.
+
+126
+00:06:46.840 --> 00:06:48.800
+Uma nova saga aqui no nosso módulo.
+
+127
+00:06:48.840 --> 00:06:50.800
+É isso aí. E até a próxima.
+

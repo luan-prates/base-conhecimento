@@ -1,0 +1,850 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.400
+Olá, seja muito bem-vindo a mais uma aula aqui do nosso curso e na aula de hoje nós
+
+2
+00:00:03.400 --> 00:00:07.040
+iremos criar o nosso client. Então nós vamos adicionar um novo projeto aqui na
+
+3
+00:00:07.040 --> 00:00:10.840
+pasta sourcing, vamos clicar aqui no novo projeto, esse projeto nós estamos
+
+4
+00:00:10.840 --> 00:00:17.400
+utilizando aqui a versão 7 do SDK e o nome do projeto será FC, deixa eu remover
+
+5
+00:00:17.400 --> 00:00:24.320
+aqui, fccodeflix.catalog.infra, claro é um projeto que pertence a camada de
+
+6
+00:00:24.320 --> 00:00:30.880
+infraestrutura.httpclients, beleza? A pasta é a pasta source mesmo, deixa eu só
+
+7
+00:00:30.880 --> 00:00:36.720
+confirmar, beleza? Nessa pasta e vamos criar o nosso projeto. Projeto criado,
+
+8
+00:00:36.720 --> 00:00:43.160
+deixa eu só adicionar esse projeto aqui ao git, beleza? Agora nós teremos aqui, eu
+
+9
+00:00:43.160 --> 00:00:47.080
+vou remover essa classe, classe 1, não precisamos dela, nós vamos agora
+
+10
+00:00:47.080 --> 00:00:54.360
+adicionar uma outra classe com o nome ServiceRegistrationExtensions, beleza?
+
+11
+00:00:54.360 --> 00:00:57.960
+Aqui nós teremos todos os métodos de extensão para a nossa ServiceCollection,
+
+12
+00:00:57.960 --> 00:01:02.440
+registrando os clientes que nós iremos criar, nós sabemos que será somente um, mas no
+
+13
+00:01:02.440 --> 00:01:07.520
+futuro nós podemos ter mais de um client. E aqui nós teremos de fato uma pasta
+
+14
+00:01:07.520 --> 00:01:14.680
+chamada HTTPLines, tá? Beleza, por enquanto nós teremos somente
+
+15
+00:01:14.840 --> 00:01:21.640
+essa pasta e esse arquivo aqui na raiz do projeto. Aqui dentro de HTTPClients,
+
+16
+00:01:21.640 --> 00:01:29.640
+nós teremos um arquivo que será uma classe com o nome de AdminCatalogClient,
+
+17
+00:01:29.640 --> 00:01:38.600
+beleza? E nós iremos implementar o nosso gateway, AIAdminCatalogGateway,
+
+18
+00:01:38.600 --> 00:01:43.680
+né? Nós chamamos aqui de gateway, beleza? Vamos importar a referência do projeto e
+
+19
+00:01:43.680 --> 00:01:48.120
+vamos aqui importar o using e agora vamos implementar. Perfeito, agora nós
+
+20
+00:01:48.120 --> 00:01:53.280
+temos que implementar o getGatewayAsync. Para nós fazer uma chamada HTTP nós
+
+21
+00:01:53.280 --> 00:01:59.680
+precisamos de um HTTPClient. E bom, nós podemos pensar em simplesmente criar uma
+
+22
+00:01:59.680 --> 00:02:03.640
+instância desse HTTPClient, por exemplo, no construtor, né? Então nós teremos aqui um
+
+23
+00:02:03.640 --> 00:02:11.240
+private read-only, HTTPClient, melhor dizendo, né? Não temos essa
+
+24
+00:02:11.240 --> 00:02:17.160
+interface para HTTPClient, nós vamos chamar aqui de client somente, nós vamos
+
+25
+00:02:17.160 --> 00:02:21.320
+inicializar no construtor, mas na verdade nós não receberemos essa instância, tá?
+
+26
+00:02:21.320 --> 00:02:25.360
+Nós poderíamos aqui, no primeiro momento, pensar que basta nós criarmos aqui um
+
+27
+00:02:25.360 --> 00:02:32.880
+HTTPClient. Aí nós configuraríamos, por exemplo, o base address com uma nova URI e
+
+28
+00:02:32.880 --> 00:02:36.040
+assim por diante. Nós poderíamos adicionar, por exemplo, headers que
+
+29
+00:02:36.040 --> 00:02:39.000
+precisam estar presentes em todos os nossos requests,
+
+30
+00:02:39.000 --> 00:02:43.840
+nós poderíamos criar uma lógica aqui para a autenticação, que é algo, inclusive, que
+
+31
+00:02:43.840 --> 00:02:47.800
+nós vamos precisar, tá? Mas eu não me esqueci dessa parte, nós veremos isso um
+
+32
+00:02:47.800 --> 00:02:51.560
+pouco mais adiante. Enfim, nós poderíamos aqui criar esse
+
+33
+00:02:51.560 --> 00:02:56.680
+HTTPClient no construtor da nossa classe. Porém, dessa forma, nós estaríamos,
+
+34
+00:02:56.680 --> 00:03:02.480
+primeiro, acoplando o ciclo de vida do HTTPClient com o ciclo de vida da nossa
+
+35
+00:03:02.480 --> 00:03:06.840
+classe AdminCatalogClient, o que não é legal, o que pode gerar uma série de
+
+36
+00:03:06.840 --> 00:03:12.000
+problemas, tá? Problemas de DNS, por exemplo, uma vez que esse HTTPClient, ele
+
+37
+00:03:12.000 --> 00:03:19.080
+faz, ele reutiliza connections, ele faz cache de DNS e, às vezes, ele não valida o
+
+38
+00:03:19.080 --> 00:03:26.320
+tempo, o TTL do DNS e assim por diante. Então, podem acontecer problemas
+
+39
+00:03:26.320 --> 00:03:32.280
+relacionados com a instanciação direta do HTTPClient, tá?
+
+40
+00:03:32.280 --> 00:03:38.160
+A melhor forma de utilizar HTTPClient é utilizando o HTTPClient Factory, que é,
+
+41
+00:03:38.160 --> 00:03:43.120
+inclusive, a forma recomendada pela Microsoft. Então, de fato, nós vamos ter
+
+42
+00:03:43.120 --> 00:03:49.440
+aqui o seguinte, nós vamos receber a instância desse cliente aqui, através do
+
+43
+00:03:49.440 --> 00:03:54.920
+nosso construtor. E essa instância, ela terá seu ciclo de vida gerenciado pelo
+
+44
+00:03:54.920 --> 00:03:59.080
+próprio .NET, tá? Então, o próprio container de gestão de dependências, o próprio
+
+45
+00:03:59.080 --> 00:04:04.120
+Service Provider, vai fazer a gestão desse HTTPClient e dos seus respectivos
+
+46
+00:04:04.120 --> 00:04:09.000
+message renders. Então, eu gostaria de mostrar pra você essa documentação da
+
+47
+00:04:09.000 --> 00:04:14.680
+Microsoft, onde nós temos aqui o título da documentação é Make HTTP
+
+48
+00:04:14.680 --> 00:04:21.600
+Requests Using HTTPClient Factory in ASP.NET Core. Recomendo fortemente que você
+
+49
+00:04:21.600 --> 00:04:25.720
+leia essa documentação, ela é muito importante, muito interessante. Aqui ele
+
+50
+00:04:25.720 --> 00:04:30.640
+lista uma série de benefícios que nós teremos ao utilizar o HTTPClient Factory.
+
+51
+00:04:30.640 --> 00:04:37.960
+Por exemplo, nós teremos um lugar único e central pra gente configurar a
+
+52
+00:04:37.960 --> 00:04:43.160
+parte de Basic Client, por exemplo, de Base URL. Nós podemos adicionar os nossos
+
+53
+00:04:43.160 --> 00:04:46.800
+Message Handlers e assim por diante, como nós temos aqui, ó, a parte de
+
+54
+00:04:46.800 --> 00:04:50.920
+Middleware, via Delegating Handler, que nós veremos, muito provavelmente, na parte de
+
+55
+00:04:50.920 --> 00:04:55.960
+Autenticação. Nós temos a parte de Gerenciamento de Pooling e Lifetime,
+
+56
+00:04:55.960 --> 00:05:02.160
+Lifetime, desculpa, que é o ciclo de vida dos nossos HTTPClient Message
+
+57
+00:05:02.160 --> 00:05:07.480
+Handlers. E dessa forma, nós evitamos problemas de DNS, que é algo que foi
+
+58
+00:05:07.480 --> 00:05:10.840
+bastante comum, que aconteceu muito em várias aplicações, utilizando esses
+
+59
+00:05:10.840 --> 00:05:16.480
+HTTPClient instanciados manualmente. E nós podemos também configurar logs
+
+60
+00:05:16.480 --> 00:05:21.800
+específicos para cada um dos clientes. E, bom, como utilizar, então, esses HTTPClient
+
+61
+00:05:21.800 --> 00:05:25.880
+Factories? Nós temos algumas formas específicas.
+
+62
+00:05:25.880 --> 00:05:29.760
+Nós temos a forma mais simples, que é a seguinte, nós adicionamos no nosso
+
+63
+00:05:29.760 --> 00:05:34.240
+Service Provider, ou no nosso Service Collection, ou melhor dizendo, os HTTPClient.
+
+64
+00:05:34.240 --> 00:05:39.160
+Nós utilizamos esse método de extensão, addHttpClient, disponível em um
+
+65
+00:05:39.160 --> 00:05:42.800
+package específico, lá da Microsoft, que nós iremos utilizar.
+
+66
+00:05:42.800 --> 00:05:48.640
+Em seguida, nós simplesmente recebemos aqui, a partir desse container de
+
+67
+00:05:48.640 --> 00:05:52.400
+gestão de dependências, a partir do nosso Service Provider, a instância do nosso
+
+68
+00:05:52.400 --> 00:05:57.760
+HTTPClient Factory, tá? Então, onde quer que a gente precise de utilizar o HTTPClient,
+
+69
+00:05:57.760 --> 00:06:03.000
+a gente recebe essa instância de HTTPClient Factory.
+
+70
+00:06:03.000 --> 00:06:06.720
+Então, no momento de nós criarmos o client, basta nós chamarmos o método
+
+71
+00:06:06.720 --> 00:06:12.120
+createClient a partir dessa Factory, beleza? Aqui nós temos um exemplo, onde
+
+72
+00:06:12.120 --> 00:06:17.080
+ele primeiro configura o HTTP Request Message, com os headers específicos, com a
+
+73
+00:06:17.080 --> 00:06:22.200
+URL específica, logo em seguida, ele cria o client e envia essa requisição.
+
+74
+00:06:22.200 --> 00:06:25.960
+Nós temos uma outra forma, também, muito interessante, que são os Named Clients, tá?
+
+75
+00:06:25.960 --> 00:06:31.440
+Nós vamos utilizar aqui o addHttpClient, porém, nós passamos uma chave, que seria
+
+76
+00:06:31.440 --> 00:06:36.760
+o nome desse client, e nós colocamos as configurações específicas desse client, tá?
+
+77
+00:06:36.760 --> 00:06:41.400
+Até porque, em uma aplicação, pode ser que a gente tenha mais de um client, pode ser
+
+78
+00:06:41.400 --> 00:06:46.600
+que a gente tenha que fazer uma chamada HTTP para a API do Admin do Catalogo de
+
+79
+00:06:46.600 --> 00:06:50.920
+Vídeos, mas, no futuro, a gente pode querer, por exemplo, fazer uma integração com
+
+80
+00:06:50.920 --> 00:06:56.240
+Slack, para enviar uma mensagem sempre que acontecer um erro, ou algo do tipo.
+
+81
+00:06:56.240 --> 00:07:00.200
+Para nós integrarmos com Slack, nós temos que utilizar o client deles, nós temos que
+
+82
+00:07:00.200 --> 00:07:05.720
+fazer chamadas à API do Slack. Então, nós teremos configurações diferentes, por
+
+83
+00:07:05.720 --> 00:07:10.840
+exemplo, nós teremos um base address diferente, né, uma URL diferente,
+
+84
+00:07:10.840 --> 00:07:15.880
+nós podemos ter aqui headers diferentes, headers específicos para cada client, e
+
+85
+00:07:15.880 --> 00:07:21.880
+tudo isso nós configuramos no momento da configuração, da injeção de dependências,
+
+86
+00:07:21.880 --> 00:07:26.920
+tudo isso nós colocamos aqui, tá? E depois, para nós utilizarmos, nós novamente
+
+87
+00:07:26.920 --> 00:07:31.960
+utilizamos o httpClientFactory, porém, nós simplesmente chamamos aqui o createClient,
+
+88
+00:07:31.960 --> 00:07:38.520
+passando o nome do nosso client, né, no caso aqui, GitHub, e com isso, todas essas
+
+89
+00:07:38.520 --> 00:07:42.680
+configurações que nós definimos aqui, já serão importadas automaticamente, tá?
+
+90
+00:07:42.680 --> 00:07:47.160
+Esse client já conterá todas essas configurações que nós definimos antes,
+
+91
+00:07:47.160 --> 00:07:52.200
+então, aqui, nós podemos observar que não foi preciso, por exemplo, passar a URL
+
+92
+00:07:52.200 --> 00:07:57.080
+do client, o que facilita muito, né, no momento de nós, quando nós estamos
+
+93
+00:07:57.080 --> 00:08:01.960
+movendo entre ambientes diferentes, então, se nós estamos trabalhando em dev, a URL vai ser
+
+94
+00:08:01.960 --> 00:08:06.520
+uma, em produção vai ser outra, mas, geralmente, a rota, que o path da
+
+95
+00:08:06.520 --> 00:08:10.840
+requisição, geralmente, permanece a mesma, então, a única coisa que altera, seria
+
+96
+00:08:10.840 --> 00:08:15.320
+aqui, no momento da configuração, de injeção de dependências, né?
+
+97
+00:08:15.320 --> 00:08:20.680
+Nós vemos aqui, que os nossos, as classes, responsáveis por utilizar o client,
+
+98
+00:08:20.680 --> 00:08:25.160
+agora, ficam muito mais simples, né? O problema que nós temos, é esse nome
+
+99
+00:08:25.160 --> 00:08:29.080
+aqui, hardcode, que não é muito legal, né? Nós precisamos, aqui, compartilhar
+
+100
+00:08:29.080 --> 00:08:35.800
+este nome, entre o momento em que nós, o nome precisa ser o mesmo do nome
+
+101
+00:08:35.800 --> 00:08:41.240
+definido, no momento da configuração, e ele deve estar, também, em todas as
+
+102
+00:08:41.240 --> 00:08:44.920
+classes, que utilizaram esse client, né? Então, não deixa de ser um certo
+
+103
+00:08:44.920 --> 00:08:51.160
+acoplamento, aí, não deixa de ser um risco, de nós termos algum erro, algum bug, tá?
+
+104
+00:08:51.160 --> 00:08:55.080
+E aí, nós temos uma outra forma, que, para mim, é a mais interessante, que é a que
+
+105
+00:08:55.080 --> 00:08:58.520
+nós iremos utilizar. Nós temos uma classe, que ela é responsável,
+
+106
+00:08:58.520 --> 00:09:05.160
+simplesmente, por encapsular essa lógica, de chamadas HTTP, como, por exemplo, aqui,
+
+107
+00:09:05.160 --> 00:09:11.000
+GitHubService. Então, agora, ao invés de nós termos um client, um HTTP client,
+
+108
+00:09:11.000 --> 00:09:15.000
+diretamente, aqui, nesse name de client model, por exemplo, nós vamos ter uma
+
+109
+00:09:15.000 --> 00:09:19.400
+outra classe, que será uma classe de serviço, GitHubService, esse cara vai
+
+110
+00:09:19.400 --> 00:09:25.960
+receber essa instância de HTTP client, aqui, ele está configurando os headers,
+
+111
+00:09:25.960 --> 00:09:31.720
+o base address, assim por diante, e ele tem um método, onde ele, simplesmente, faz a
+
+112
+00:09:31.720 --> 00:09:38.040
+chamada HTTP, e entrega isso, desse realizado, para uma classe específica, tá?
+
+113
+00:09:38.040 --> 00:09:41.560
+Aqui, ele não tem nenhuma lógica, ele é, simplesmente, aí, vamos dizer, um
+
+114
+00:09:41.560 --> 00:09:47.160
+façade, né? Ele é, simplesmente, uma abstração para a nossa chamada HTTP, de
+
+115
+00:09:47.160 --> 00:09:53.640
+fato. E aí, aqui, nós adicionamos esse cara, como sendo um HTTP client, também,
+
+116
+00:09:53.640 --> 00:09:59.800
+porém, passando, aqui, agora, o tipo desse client. Então, automaticamente, há o
+
+117
+00:09:59.880 --> 00:10:06.200
+gerenciamento desse HTTP client, por parte do nosso service provider, e ele, e a
+
+118
+00:10:06.200 --> 00:10:10.520
+lógica, aqui, para esse client, está toda contida nessa classe. Mas, nós podemos,
+
+119
+00:10:10.520 --> 00:10:15.160
+também, colocar essas lógicas, aqui, colocar essas configurações, aqui, também,
+
+120
+00:10:15.160 --> 00:10:18.680
+no nosso, no momento da configuração de injeção de dependência, tá? Que é,
+
+121
+00:10:18.680 --> 00:10:22.680
+inclusive, o que nós iremos fazer, que eu acho que fica mais simples. E aí, para
+
+122
+00:10:22.680 --> 00:10:28.200
+utilizar, basta nós injetarmos esse, no caso, GitHubService, aqui, dentro do nosso
+
+123
+00:10:28.280 --> 00:10:34.920
+TypeClientModel. E, beleza, nós chamamos, aqui, o GetAspNetCoreDocsBranches
+
+124
+00:10:34.920 --> 00:10:41.640
+async. E, aqui, fica transparente, né? Na verdade, a classe TypeClientModel, nem
+
+125
+00:10:41.640 --> 00:10:49.320
+mesmo sabe que está acontecendo, ali, uma chamada HTTP, neste método. Ela não
+
+126
+00:10:49.320 --> 00:10:53.640
+sabe se é uma chamada HTTP, se é uma chamada de RPC, ela não sabe o que é. Ela,
+
+127
+00:10:53.640 --> 00:11:00.680
+basicamente, tem essa abstração, deste método, para obter, aqui, as branches das
+
+128
+00:11:00.680 --> 00:11:06.280
+documentações do AspNetCore, tá? Nós teremos uma abordagem bem similar a essa,
+
+129
+00:11:06.280 --> 00:11:12.440
+beleza? Nós temos, aqui, também, algumas outras possibilidades, tá? Utilizando
+
+130
+00:11:12.440 --> 00:11:17.560
+refit, também, que é algo bem interessante. Eu recomendo que você dê uma olhada, mas,
+
+131
+00:11:17.560 --> 00:11:22.680
+nós entendemos essa parte mais primordial. Depois, utilizar, aqui, algumas outras
+
+132
+00:11:22.680 --> 00:11:27.400
+coisas que vamos auxiliar, vai ser tranquilo, vai ser de boa, beleza? Eu
+
+133
+00:11:27.400 --> 00:11:32.680
+espero que tenha ficado compreendido essa parte de HTTP Clients e de como utilizá-los.
+
+134
+00:11:32.680 --> 00:11:36.760
+E, agora, nós vamos, aqui, então, implementar, de acordo com essas
+
+135
+00:11:36.760 --> 00:11:40.680
+recomendações. Nós sabemos que nós teremos a instância do nosso client, aqui.
+
+136
+00:11:40.680 --> 00:11:46.040
+Nós não vamos definir a nossa URL, aqui, dentro, o headers e nada do tipo, aqui. Nós
+
+137
+00:11:46.040 --> 00:11:49.000
+faremos isso no momento de nós configurarmos a gestão de dependência.
+
+138
+00:11:49.080 --> 00:11:54.280
+Então, até o momento, está certo, aqui, a nossa classe. Vamos, de fato, implementar o
+
+139
+00:11:54.280 --> 00:11:59.240
+getGenerateAsync. Isso é um método muito simples, tá? Então, sempre, esses
+
+140
+00:11:59.240 --> 00:12:02.600
+clients que nós implementarmos, eles devem ser simples, eles não devem possuir
+
+141
+00:12:02.600 --> 00:12:09.000
+muita lógica. Nós teremos, aqui, um await, porque nós iremos chamar o client e nós
+
+142
+00:12:09.000 --> 00:12:13.320
+temos um método de extensão, aqui, interessante, que é esse getFromJson,
+
+143
+00:12:13.400 --> 00:12:20.440
+que ele faz parte, aqui, do system.net.http.json, onde nós passamos o
+
+144
+00:12:20.440 --> 00:12:27.000
+model, passamos um tipo específico, aqui. Nós passamos o path do nosso
+
+145
+00:12:27.000 --> 00:12:33.960
+endpoint, que, no nosso caso, vai ser genuise, barra id, o id que foi enviado, e passamos,
+
+146
+00:12:33.960 --> 00:12:40.760
+aqui, o cancellation token, tá? Aqui, no nosso caso, esse T, nós sabemos que será um
+
+147
+00:12:40.760 --> 00:12:49.400
+TUB. Beleza, vamos só verificar se nós, se nós temos, aqui, se nós vamos conseguir
+
+148
+00:12:49.400 --> 00:12:53.400
+fazer essa desserialização, tá? Eu acho que nós não vamos conseguir fazer essa
+
+149
+00:12:53.400 --> 00:12:57.800
+desserialização direto, mas isso não é um problema. Nós podemos fazer o seguinte, eu
+
+150
+00:12:57.800 --> 00:13:01.960
+vou, então, transformar isso, daqui, no StatementBody. Acho que vai ficar melhor
+
+151
+00:13:01.960 --> 00:13:07.960
+assim. Nós iremos ter, aqui, uma pasta chamada Models,
+
+152
+00:13:07.960 --> 00:13:12.520
+onde nós teremos, aqui, uma classe chamada
+
+153
+00:13:12.520 --> 00:13:21.240
+GenreOutputModel,
+
+154
+00:13:21.240 --> 00:13:27.160
+onde nós teremos as informações do nosso gênero, né? Então, vamos, aqui, fazer o
+
+155
+00:13:27.160 --> 00:13:32.920
+seguinte, vamos definir as propriedades dessa, dessa classe. Nós teremos todas
+
+156
+00:13:32.920 --> 00:13:38.360
+as propriedades, aqui, inclusive, as categorias, né? Então, teremos tudo isso,
+
+157
+00:13:38.360 --> 00:13:43.320
+daqui, não precisamos dessa, dessa lista privada, não precisamos desse IReadOnlyList,
+
+158
+00:13:43.320 --> 00:13:51.400
+basta ser um Enumerable, e aqui, nós teremos o nosso GenreCategoryOutputModel,
+
+159
+00:13:51.400 --> 00:13:54.680
+que é uma classe que nós não implementamos, ainda, mas nós vamos
+
+160
+00:13:54.680 --> 00:13:59.000
+implementar, aqui, e essa classe, ela é bem simples, né? Ela tem, somente, duas
+
+161
+00:13:59.000 --> 00:14:09.800
+propriedades, que é o ID e o nome. Então, nós teremos um GuideId e um StringMain.
+
+162
+00:14:09.800 --> 00:14:15.480
+Vamos, só, atribuir um NULL, aqui, para nós não termos esse warning, e, aqui, nós
+
+163
+00:14:15.480 --> 00:14:21.640
+teremos, simplesmente, um GET e um SET, tá? Aqui, todas as nossas propriedades, elas
+
+164
+00:14:21.800 --> 00:14:29.720
+vão ser um SET público, então, vamos substituir o GuideId por nada, Replace, beleza? E, na
+
+165
+00:14:29.720 --> 00:14:35.760
+verdade, deixa eu voltar, aqui, que eu esqueci de fazer um, de atribuir NULL para NAME.
+
+166
+00:14:35.760 --> 00:14:41.480
+E, a mesma coisa, aqui, para os nossos catégores. Tá, vamos colocar NULL, aqui,
+
+167
+00:14:41.480 --> 00:14:48.680
+também, dessa forma. E, beleza, já temos, aqui, o nosso Model, tá? Para facilitar, nós já
+
+168
+00:14:48.680 --> 00:14:53.800
+vamos criar o seguinte, vamos criar, aqui, um método, que retorna Gênero, que será
+
+169
+00:14:53.800 --> 00:14:59.480
+ToGenerate. E, nós sabemos que nós vamos transformar esse Output em uma instância
+
+170
+00:14:59.480 --> 00:15:07.960
+de Gênero. Nós importamos, aqui, então, o nosso Use, e, aqui, nós teremos um NewGenerate,
+
+171
+00:15:07.960 --> 00:15:19.400
+usando id, name, isActive, createdAt, e, aqui, nós teremos uma projeção de categorias, vamos dar,
+
+172
+00:15:19.400 --> 00:15:31.400
+aqui, um Select, C é igual a NewCategory, onde nós passamos C.id e C.name. Beleza, agora, que nós já temos
+
+173
+00:15:31.400 --> 00:15:37.600
+esse Output, eu acho que, na verdade, podemos voltar, aqui, para um ExpressionBody, tá? Eu
+
+174
+00:15:37.600 --> 00:15:44.720
+acho que vai dar certo. Aqui, ao invés de passar Gênero, diretamente, nós vamos passar um GêneroOutputModel.
+
+175
+00:15:46.000 --> 00:15:55.440
+Beleza, e nós vamos ter, aqui, um ToGenerate. Perfeito, e, aqui, nós não podemos esquecer de
+
+176
+00:15:55.440 --> 00:16:01.680
+colocar que é um método assíncrono. Aqui, ele está reclamando que esse daqui pode retornar um NULL, mas eu vou
+
+177
+00:16:01.680 --> 00:16:09.200
+colocar aqui, que nós, para ele deixar de dar um Warning, eu vou colocar esse ponto de exclamação. Não vamos fazer
+
+178
+00:16:09.200 --> 00:16:15.120
+nenhuma tratativa, nesse momento, tá? Vamos deixar mais simples, assim, por enquanto. E, beleza, nós temos, aqui,
+
+179
+00:16:15.120 --> 00:16:21.520
+agora, a nossa implementação, a implementação do nosso Client, porém, nós precisamos registrar esse Client,
+
+180
+00:16:21.520 --> 00:16:28.240
+de alguma forma. É por isso que nós criamos a classe ServiceRegistrationExtensions. Aqui dentro, nós teremos um método
+
+181
+00:16:28.240 --> 00:16:34.240
+estático de extensão, é por isso que essa classe precisa ser estática. Nós vamos criar esse método
+
+182
+00:16:34.240 --> 00:16:43.440
+estático, que vai retornar uma ServiceCollection, iServiceCollection, opa, não é Container, é Collection.
+
+183
+00:16:44.400 --> 00:16:54.640
+Vamos instalar, aqui, esse cara. Beleza, instalado, e nós vamos adicionar, aqui, EdgeHttpClient.
+
+184
+00:16:55.600 --> 00:17:03.280
+Deixa eu verificar, aqui. Ah, agora sim, instalou, e agora nós importamos o Using, tá? Agora, nós vamos ter um
+
+185
+00:17:03.280 --> 00:17:12.880
+iServiceCollection, ServiceCollection, nós vamos chamar, aqui, de Services, e nós teremos, também, o iConfiguration,
+
+186
+00:17:12.880 --> 00:17:20.880
+tá? Nós vamos receber o Configuration, aqui, porque nós precisamos de utilizar, ou de obter, o BaseAddress
+
+187
+00:17:20.880 --> 00:17:29.200
+para o nosso Client. Então, vamos lá, Configuration, opa, nós acabamos, aqui, de instalar o package incorreto,
+
+188
+00:17:29.200 --> 00:17:35.360
+então, deixa eu voltar, aqui, deixa eu remover esse cara, esse iConfiguration, ele vem, na verdade, de Microsoft
+
+189
+00:17:35.360 --> 00:17:44.400
+Extensions, Configuration Abstractions, beleza, agora sim. E, agora, nós teremos o seguinte, nós vamos, aqui,
+
+190
+00:17:44.400 --> 00:17:54.640
+utilizar Services e EdgeHttpClient, só Client, tá? E, aqui, para esse cara, nós vamos precisar de instalar um outro
+
+191
+00:17:54.640 --> 00:18:05.200
+package, que eu vou copiar, aqui, e deixa eu instalá-lo, beleza? Esse package, aqui, Microsoft Extensions HTTP,
+
+192
+00:18:05.200 --> 00:18:14.320
+na versão 7.0.0, e, agora sim, nós temos o método EdgeHttpClient, e nós vamos registrar a Admin Catalog Gateway,
+
+193
+00:18:14.560 --> 00:18:21.680
+com a implementação Admin Catalog Client, e nós teremos as configurações do nosso Client, aqui, dentro.
+
+194
+00:18:25.040 --> 00:18:31.440
+Beleza? Deixa eu só fechar, aqui, para melhorar, um pouco, a visualização. Aqui, dentro, nós teremos o seguinte,
+
+195
+00:18:31.440 --> 00:18:41.200
+o nosso Client BaseAddress será igual a uma nova URI, onde nós iremos obter, aqui, Configuration, e nós vamos obter a chave
+
+196
+00:18:41.200 --> 00:18:46.480
+de onde está a nossa configuração. Então, se nós olharmos, aqui, o nosso AppSettings, EdgeRange, nós temos
+
+197
+00:18:46.480 --> 00:18:59.280
+HttpClient, vamos colocar, aqui, dois pontos, e Admin Catalog Base URL, beleza? Nós vamos colocar um ponto de exclamação,
+
+198
+00:18:59.280 --> 00:19:05.920
+também, dizendo que nós sabemos que isso não será NULL, e que basta nós retornarmos o próprio, os Services, né?
+
+199
+00:19:05.920 --> 00:19:14.000
+Basta nós retornarmos os Services, e onde nós precisarmos de adicionar o nosso HttpClient, basta nós adicionarmos.
+
+200
+00:19:14.000 --> 00:19:22.400
+Então, vamos lá, vamos, aqui, no projeto de API, em Program, fazer esse registro, né? Vamos colocar, aqui, depois de Use Cases,
+
+201
+00:19:22.400 --> 00:19:38.160
+o mesmo, nós podemos colocar EdgeHttpClient, passando o nosso Builder.Configuration. Vamos importar, aqui, a referência, beleza?
+
+202
+00:19:38.160 --> 00:19:48.320
+Agora, o nosso Client já está registrado, já está devidamente configurado, vamos dar, aqui, um Build na nossa Solution,
+
+203
+00:19:48.480 --> 00:19:56.640
+e, beleza, agora o projeto foi compilado com sucesso, nós vamos executar os nossos testes, para verificar se tudo está funcionando da forma como nós esperamos.
+
+204
+00:19:56.640 --> 00:20:04.240
+Então, nós vamos, aqui, até os nossos consumidores, vamos até os testes do January Consumer, e, aqui, nós iremos executar os nossos testes,
+
+205
+00:20:04.240 --> 00:20:12.720
+vamos rodar todos os testes, sabemos que a execução desses testes demoram, por isso, assim que terminar a execução, eu volto com a gravação da aula, beleza?
+
+206
+00:20:13.440 --> 00:20:22.720
+Os testes acabaram de ser executados, e todos eles falharam, pelo seguinte, ao haver feito alguns testes, eu acabei alterando a porta onde nós estamos subindo o IronMod, tá?
+
+207
+00:20:22.720 --> 00:20:31.760
+Então, eu vou colocar, aqui, novamente, a porta que nós configuramos, 5555, e a gente tem um outro problema, que é o seguinte, nós precisamos dar um Dispose nesse MockServer,
+
+208
+00:20:31.760 --> 00:20:39.920
+no momento em que nós interrompemos, ou no momento em que nós finalizamos a execução de cada cenário, tá? Porque, senão, o server, ele vai continuar de pé.
+
+209
+00:20:40.160 --> 00:20:53.200
+Então, nós faremos o seguinte, nós vamos, aqui, no nosso Dispose, e vamos mudar para o StatementBody, e, antes de nós excluirmos tudo, nós vamos utilizar, aqui, o método Dispose do MockServer, tá?
+
+210
+00:20:53.200 --> 00:21:02.320
+Eu vou colocar, aqui, para executar novamente, mas eu sei, também, que nós teremos um outro erro que vai acontecer, e ele está relacionado com as nossas chamadas HTTP, tá?
+
+211
+00:21:02.560 --> 00:21:15.280
+É um problema que demorou um tempinho para descobrir onde estava acontecendo esse erro, e não é um erro tão simples, mas, para que a gente não tenha uma aula tão longa, eu vou deixar para explicar esse problema na próxima aula,
+
+212
+00:21:15.280 --> 00:21:22.000
+para que a gente consiga corrigir esse problema juntos, beleza? Eu espero que você tenha gostado, e nós nos vemos na nossa próxima aula.
+

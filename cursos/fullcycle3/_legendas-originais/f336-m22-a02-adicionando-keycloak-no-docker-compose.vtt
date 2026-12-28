@@ -1,0 +1,474 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.120
+Olá pessoal, sejam muito bem-vindos a mais uma aula aqui do nosso curso, e na aula de
+
+2
+00:00:04.120 --> 00:00:09.000
+hoje nós iremos adicionar um novo container aqui no Docker Compose, nós iremos subir
+
+3
+00:00:09.000 --> 00:00:11.440
+o keycloak aqui na nossa máquina, beleza?
+
+4
+00:00:11.440 --> 00:00:16.740
+Então nós vamos lá, será uma aula bem simples, mais direcionada mesmo a um trecho
+
+5
+00:00:16.740 --> 00:00:21.080
+de código aqui no Docker Compose, e nós iremos rodar para verificar se está configurado
+
+6
+00:00:21.080 --> 00:00:22.080
+corretamente.
+
+7
+00:00:22.080 --> 00:00:29.160
+Então vamos lá, nós iremos chamar aqui esse container de keycloak, bem sugestivo,
+
+8
+00:00:29.160 --> 00:00:39.760
+nós iremos aqui agora definir o nosso container name como sendo adm-videos-keycloak, então
+
+9
+00:00:39.760 --> 00:00:45.120
+isso aqui não é um padrão, não é algo que deve ser seguido exatamente dessa forma,
+
+10
+00:00:45.120 --> 00:00:49.160
+vocês podem escolher aí um nome que vocês acharem mais adequado.
+
+11
+00:00:49.160 --> 00:00:55.760
+Como image, pessoal, eu vou colar aqui a imagem do keycloak, vocês podem utilizar uma versão
+
+12
+00:00:55.760 --> 00:01:02.120
+mais recente, eu vou pegar a versão 20.0.3, às vezes no momento que vocês estão vendo
+
+13
+00:01:02.120 --> 00:01:06.760
+esse vídeo, vendo essa aula, já terá uma versão mais atualizada, uma versão com algum
+
+14
+00:01:06.760 --> 00:01:12.240
+bug fix ou alguma coisa do tipo, porém, para o meu caso aqui, eu estarei utilizando essa
+
+15
+00:01:12.240 --> 00:01:13.240
+versão.
+
+16
+00:01:13.240 --> 00:01:19.000
+Hostname, nós iremos definir, e o hostname aqui será keycloak, então dessa forma, quando
+
+17
+00:01:19.000 --> 00:01:24.080
+nós quisermos nos comunicar com o keycloak, a partir de algum desses containers aqui do
+
+18
+00:01:24.080 --> 00:01:28.560
+RabbitMQ, ou do nosso banco de dados, ou da nossa própria aplicação, desde que ela
+
+19
+00:01:28.560 --> 00:01:33.560
+esteja na mesma rede, nós iremos acessar o hostname keycloak, beleza?
+
+20
+00:01:33.560 --> 00:01:38.720
+Agora nós vamos definir aqui algumas variáveis de ambiente, então nós vamos colocar environment,
+
+21
+00:01:38.720 --> 00:01:42.160
+e nós vamos definir as variáveis de ambiente necessárias.
+
+22
+00:01:42.160 --> 00:01:49.440
+A primeira delas, pessoal, é o keycloak-admin, que é o usuário-administrador do keycloak,
+
+23
+00:01:49.440 --> 00:01:50.440
+beleza?
+
+24
+00:01:51.440 --> 00:01:57.360
+Vou só ajustar aqui, o Visual Studio não formata muito bem esse email, então nós
+
+25
+00:01:57.360 --> 00:01:58.880
+precisamos ficar corrigindo.
+
+26
+00:01:58.880 --> 00:02:05.400
+Agora nós vamos definir a senha, keycloak-admin-password, que eu vou colocar como admin também, é só
+
+27
+00:02:05.400 --> 00:02:11.360
+para a nossa instância local aqui, então não serei criterioso nessa parte de autenticação,
+
+28
+00:02:11.360 --> 00:02:16.000
+porém, é claro que se fosse em produção, seria muito diferente.
+
+29
+00:02:16.000 --> 00:02:23.840
+Agora nós teremos também o keycloak-database, e pessoal, agora começa a parte de configuração
+
+30
+00:02:23.840 --> 00:02:28.440
+de banco de dados, uma vez que o keycloak, ele depende de um banco de dados para armazenar
+
+31
+00:02:28.440 --> 00:02:32.680
+as informações, informações de usuário, de roles, enfim, informações gerais relacionadas
+
+32
+00:02:32.680 --> 00:02:34.080
+ao keycloak.
+
+33
+00:02:34.080 --> 00:02:38.680
+Nós poderíamos deixar todas as opções como default, porém eu gostaria de especificar
+
+34
+00:02:38.680 --> 00:02:43.920
+aqui o MySQL, e gostaria de armazenar as informações no mesmo banco de dados que
+
+35
+00:02:43.920 --> 00:02:49.480
+nós estamos utilizando aqui para a nossa aplicação, na verdade, não no mesmo banco
+
+36
+00:02:49.480 --> 00:02:51.000
+de dados, pessoal.
+
+37
+00:02:51.000 --> 00:02:56.840
+Nós vamos utilizar o mesmo host, nós vamos utilizar esse mesmo container, porém será
+
+38
+00:02:56.840 --> 00:03:01.440
+um outro esquema, um outro banco de dados, beleza, porém, quando nós acessarmos o banco
+
+39
+00:03:01.440 --> 00:03:07.200
+de dados através do Workbench do MySQL, nós conseguiremos, por exemplo, visualizar o banco
+
+40
+00:03:07.200 --> 00:03:11.360
+de dados do keycloak, e nós teremos acesso às tabelas, a todas as informações que
+
+41
+00:03:11.360 --> 00:03:13.880
+estão sendo salvas ali, beleza?
+
+42
+00:03:13.880 --> 00:03:21.120
+Então, o primeiro parâmetro, que é kc underline db, indica qual que é o provider
+
+43
+00:03:21.120 --> 00:03:24.960
+do banco de dados, qual banco de dados nós estamos utilizando, nós poderíamos utilizar
+
+44
+00:03:24.960 --> 00:03:29.320
+também, por exemplo, o PostgreSQL, e tem algumas outras opções que nós poderíamos
+
+45
+00:03:29.320 --> 00:03:34.440
+utilizar, mas aqui nos interessa utilizar o MySQL, beleza?
+
+46
+00:03:34.440 --> 00:03:39.280
+Nós precisamos também informar o host desse banco de dados, então nós vamos colocar
+
+47
+00:03:39.280 --> 00:03:46.760
+aqui db, deixa eu copiar aqui, para garantir que não tem nada errado, db underline url
+
+48
+00:03:46.760 --> 00:03:51.440
+underline host, e aqui nós vamos colocar o host do nosso banco de dados, ou do host
+
+49
+00:03:51.440 --> 00:03:56.200
+aqui, que nós estamos utilizando como banco de dados na nossa aplicação, agora nós
+
+50
+00:03:56.200 --> 00:04:04.080
+vamos definir também a porta, onde o banco de dados está rodando, que é a porta 3306,
+
+51
+00:04:05.080 --> 00:04:14.080
+o próximo parâmetro que nós precisamos definir, pessoal, é o parâmetro kc db schema,
+
+52
+00:04:14.080 --> 00:04:18.880
+e nós daremos o nome do schema de Kiklowk, e aqui um ponto bastante importante, este
+
+53
+00:04:18.880 --> 00:04:24.200
+aqui é o nome do banco de dados no qual o Kiklowk salvará todas as informações, então
+
+54
+00:04:24.200 --> 00:04:28.560
+no momento em que o Kiklowk subir, o container do Kiklowk subir, é necessário que esse
+
+55
+00:04:28.560 --> 00:04:33.600
+banco de dados já esteja criado lá no MySQL, se ele não estiver criado, ocorrerá uma
+
+56
+00:04:33.600 --> 00:04:38.520
+falha e o container não subirá, inclusive nós faremos isso agora, eu vou copiar aqui
+
+57
+00:04:38.520 --> 00:04:44.120
+o nome que nós definimos, Kiklowk, vou abrir o MySQL Workbench, escolham aí o client de
+
+58
+00:04:44.120 --> 00:04:51.040
+MySQL que vocês preferirem, vou iniciar aqui uma nova query, e vou dar um create database
+
+59
+00:04:51.040 --> 00:04:56.840
+Kiklowk, vamos executar o comando, nós vamos no refresh, nós veremos aqui já o banco
+
+60
+00:04:56.840 --> 00:05:01.480
+de dados criado, nós daremos fazer isso de forma automática por enquanto, tem uma forma
+
+61
+00:05:01.480 --> 00:05:05.880
+de nós definirmos que caso o banco de dados não esteja criado ainda, no momento em que
+
+62
+00:05:05.880 --> 00:05:10.120
+o container subir, esse banco de dados será criado automaticamente, nós veremos isso
+
+63
+00:05:10.120 --> 00:05:15.880
+quando nós estivermos trabalhando com os testes end-to-end, beleza?
+
+64
+00:05:15.880 --> 00:05:20.720
+Agora nós precisamos definir um username e um password para acessar o banco de dados,
+
+65
+00:05:20.720 --> 00:05:28.280
+aqui no nosso caso nós vamos utilizar o usuário root mesmo, e nós vamos colocar a mesma senha
+
+66
+00:05:28.280 --> 00:05:36.280
+que nós definimos aqui para o nosso catálogo DB, essa senha é a senha do host, então
+
+67
+00:05:36.280 --> 00:05:40.440
+qualquer banco de dados que nós criarmos aqui, nós conseguiremos acessar através
+
+68
+00:05:40.440 --> 00:05:46.200
+desse usuário root e desse password aqui, bom pessoal, agora nós já definimos todas
+
+69
+00:05:46.200 --> 00:05:50.280
+as variáveis de ambiente, somente isso que nós precisávamos definir como variáveis
+
+70
+00:05:50.280 --> 00:05:54.400
+de ambiente, nós precisamos também fazer o byte de portas né, então nós vamos lá
+
+71
+00:05:54.400 --> 00:06:03.680
+portas, e nós vamos especificar o seguinte, que nós queremos expor através da porta
+
+72
+00:06:03.680 --> 00:06:11.720
+8443, a porta 8080 de dentro do container, o keycloak ele roda na porta 8080, e aqui
+
+73
+00:06:11.720 --> 00:06:16.360
+eu coloquei um valor aleatório, uma porta aleatória, que será a porta que nós utilizaremos
+
+74
+00:06:16.360 --> 00:06:20.920
+para nos conectar ao keycloak fora do container, beleza, porém quando nós estivermos dentro
+
+75
+00:06:20.920 --> 00:06:26.160
+da rede que nós estamos utilizando aqui, que é a service catalog, nós iremos utilizar
+
+76
+00:06:26.160 --> 00:06:31.800
+a porta 8080, beleza pessoal, esse byte de portas aqui também do docker precisa estar
+
+77
+00:06:31.800 --> 00:06:37.000
+bem claro e bem fixado na mente de vocês, vamos lá, agora nós vamos especificar um
+
+78
+00:06:37.000 --> 00:06:45.440
+comando, nós temos um comando aqui específico que nós precisamos rodar para iniciar a aplicação
+
+79
+00:06:45.440 --> 00:06:50.360
+que é a startdev, simplesmente colocando startdev aqui, já será suficiente para iniciar
+
+80
+00:06:50.360 --> 00:06:56.240
+o keycloak, e nós iremos especificar por fim pessoal, que esse container aqui, ele
+
+81
+00:06:56.240 --> 00:07:03.440
+depende do container do banco de dados, então se nós não tivermos o container do banco
+
+82
+00:07:03.440 --> 00:07:08.680
+de dados rodando, já funcionando, nós não conseguiríamos criar esse container do keycloak,
+
+83
+00:07:08.680 --> 00:07:13.800
+porque nós precisamos desse host do banco de dados, beleza, nós iremos dizer que esse
+
+84
+00:07:13.800 --> 00:07:20.320
+keycloak depende do banco de dados, certo, bom, eu vou salvar aqui, e agora nós vamos
+
+85
+00:07:20.320 --> 00:07:29.640
+tentar rodar o keycloak, eu vou abrir aqui o terminal, e eu digitarei o seguinte pessoal,
+
+86
+00:07:29.640 --> 00:07:35.920
+docker compose, comando que todos vocês já conhecem, up-d, para rodar em background,
+
+87
+00:07:35.920 --> 00:07:43.600
+e aqui nós já temos a mensagem dizendo que o container adm-videos-keycloak foi inicializado,
+
+88
+00:07:43.600 --> 00:07:49.840
+vamos dar uma olhada aqui no docker desktop, aqui vocês já podem ver que foi inicializado
+
+89
+00:07:49.840 --> 00:07:57.240
+o admin, o adm-videos-keycloak, eu vou acessar ele aqui para nós darmos uma olhada nos logs,
+
+90
+00:07:57.240 --> 00:08:05.400
+e bom pessoal, nós já temos aqui o nosso container rodando, temos um failed to add
+
+91
+00:08:05.400 --> 00:08:11.560
+a user admin, ao realm master, esse conceito de realm pessoal, vocês vão entender um
+
+92
+00:08:11.560 --> 00:08:18.360
+pouco melhor, mas ele é um conceito de organização, e toda vez que nós criamos uma nova instância
+
+93
+00:08:18.360 --> 00:08:22.640
+de keycloak sem nenhuma informação, ele já cria uma organização master, que é
+
+94
+00:08:22.640 --> 00:08:28.640
+a organização padrão, o realm master, certo, é isso que ele está dizendo aqui, bom, agora
+
+95
+00:08:28.640 --> 00:08:34.200
+nós vamos acessar aqui o keycloak através do nosso browser, eu vou mostrar uma janela
+
+96
+00:08:34.200 --> 00:08:42.080
+aqui do navegador para vocês, deixa eu só dimensionar ela corretamente aqui, e bom,
+
+97
+00:08:42.080 --> 00:08:47.680
+nós estamos fora da rede do container, portanto nós vamos acessar através de localhost,
+
+98
+00:08:47.680 --> 00:08:52.240
+se nós estivéssemos acessando em algum dos containers que estão na mesma rede, nós
+
+99
+00:08:52.240 --> 00:08:56.800
+iríamos acessar aqui através de keycloak, que foi o hostname que nós definimos, e a
+
+100
+00:08:56.800 --> 00:09:05.040
+porta 8443, e aqui pessoal, nós já temos acesso ao console do keycloak, então quando
+
+101
+00:09:05.040 --> 00:09:11.960
+nós acessamos aqui a parte de administração, administration console, nos é redirecionado
+
+102
+00:09:11.960 --> 00:09:18.360
+para uma tela para autenticação, nós iremos colocar aqui username, password que nós definimos
+
+103
+00:09:18.360 --> 00:09:23.920
+lá no nosso docker compose, e aqui está pessoal, temos o realm master, que eu disse
+
+104
+00:09:23.920 --> 00:09:28.480
+para vocês que é o realm padrão, temos aqui o fc3 codeflix, que é um realm que eu
+
+105
+00:09:28.480 --> 00:09:34.560
+já havia criado anteriormente, e como eu disse para vocês que eu estava utilizando
+
+106
+00:09:34.560 --> 00:09:38.960
+o banco de dados da aplicação, apesar de eu ter excluído o container aqui da minha
+
+107
+00:09:38.960 --> 00:09:43.760
+máquina aqui do docker compose, os dados permaneceram lá no banco de dados, então
+
+108
+00:09:43.760 --> 00:09:48.680
+quando eu criei novamente o container, ele viu a tabela, ele já viu que o banco de dados
+
+109
+00:09:48.680 --> 00:09:53.240
+existia lá no host de banco de dados, e trouxe todas as informações que já estavam
+
+110
+00:09:53.240 --> 00:09:58.240
+cadastradas, inclusive as informações do realm que eu havia criado, da organização
+
+111
+00:09:58.240 --> 00:09:59.240
+que eu havia criado.
+
+112
+00:09:59.240 --> 00:10:04.800
+E é isso pessoal, então naveguem, deem uma olhada aqui, simplesmente para vocês se habituarem
+
+113
+00:10:04.800 --> 00:10:10.160
+com esse console, simplesmente para vocês entenderem as opções que estão dispostas
+
+114
+00:10:10.160 --> 00:10:15.480
+aqui no menu, como clients, client scopes, então deem uma olhada, porém nós vamos
+
+115
+00:10:15.480 --> 00:10:21.560
+focar na criação dos recursos, os cadastros aqui que nós precisamos ter para nós habilitarmos
+
+116
+00:10:21.560 --> 00:10:27.000
+autenticação e autorização na nossa aplicação nas próximas aulas, nós faremos toda a configuração
+
+117
+00:10:27.000 --> 00:10:28.000
+juntos, beleza?
+
+118
+00:10:28.000 --> 00:10:31.520
+Eu espero que vocês tenham gostado, vejo vocês na nossa próxima aula.
+

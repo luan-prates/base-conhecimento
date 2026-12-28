@@ -1,0 +1,386 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.480
+Então na última aula a gente fez o nosso teste onde nós garantimos que quando
+
+2
+00:00:04.480 --> 00:00:09.400
+tiver algum erro de transaction, ele já zera a nossa tabela e com isso não vai ter
+
+3
+00:00:09.400 --> 00:00:13.200
+registro nos orphans. Agora o que a gente vai fazer o teste? Vou pegar aqui o nosso
+
+4
+00:00:13.200 --> 00:00:16.360
+use case só pra gente analisar o que a gente tem que testar de possibilidades e
+
+5
+00:00:16.360 --> 00:00:20.480
+exceções. O que a gente está testando agora é basicamente um banco de dados, verificar se
+
+6
+00:00:20.480 --> 00:00:25.560
+tem ou não registro nos orphans no banco. Então o próximo que a gente pode validar
+
+7
+00:00:25.560 --> 00:00:29.760
+aqui é o nosso próprio storage. Vamos verificar se por algum motivo tem algum
+
+8
+00:00:29.760 --> 00:00:35.680
+processo de acceptance desse cara aqui, o banco de dados está limpo ou ele chegou a
+
+9
+00:00:35.680 --> 00:00:39.440
+persistir. Então vou fazer primeiro um teste pra falhar, depois a gente vai fazer o
+
+10
+00:00:39.440 --> 00:00:49.440
+teste real. Vamos clicar aqui no nosso, vamos procurar com a annotation, teste, vou chamar ele aqui de
+
+11
+00:00:49.440 --> 00:00:55.040
+qualquer uma que eu coloquei de cá, transaction acceptance, que eu vou chamar então de
+
+12
+00:00:55.040 --> 00:01:05.240
+charge, upload, files, etc. Beleza, então esse que vai ser o nosso teste agora.
+
+13
+00:01:05.240 --> 00:01:19.040
+Vou pegar o nosso SUT, recebe o nosso dismake SUT, agora eu faço o nosso SUT
+
+14
+00:01:20.040 --> 00:01:29.040
+recebe, e pra testar arquivo agora, o que a gente precisa fazer pra testar esse arquivo aqui?
+
+15
+00:01:29.040 --> 00:01:38.040
+Nós já temos o nosso método que cria o nosso editor de entrada e o arquivo ele é opcional, então
+
+16
+00:01:38.040 --> 00:01:44.040
+a gente precisa passar de alguma forma pra conseguir fazer esse teste de arquivo.
+
+17
+00:01:44.040 --> 00:01:50.040
+Então eu preciso passar por o nosso editor de entrada, esse nosso videofile, vamos passar isso.
+
+18
+00:01:50.040 --> 00:01:57.040
+Vou mostrar primeiramente, pra não confundir, o nosso input, aqui eu pego o nosso método aqui em cima,
+
+19
+00:01:57.040 --> 00:02:06.040
+o nosso dis, input, editor, nele a gente tem vários parâmetros que são opcionais, um desses parâmetros
+
+20
+00:02:06.040 --> 00:02:15.040
+opcionais é o próprio videofile, eu vou passar esse videofile, videofile, e no videofile ele espera um
+
+21
+00:02:15.040 --> 00:02:20.040
+array, vou passar esse array aqui, vou ocupar isso mais atrapalhando que ajudando agora.
+
+22
+00:02:20.040 --> 00:02:25.040
+Então o que um vídeo tem? Basicamente, como eu já disse, no vídeo aqui a gente tem que trabalhar
+
+23
+00:02:25.040 --> 00:02:32.040
+pra passar pra cá aquele files, então vou passar esse cara pra cá, então eu vou passar todas as informações
+
+24
+00:02:32.040 --> 00:02:43.040
+então, por exemplo, vou passar o name do arquivo, vídeo mp4, vou passar tipo, mais o tempname,
+
+25
+00:02:43.040 --> 00:02:53.040
+o tempname que é só passar um pnp, e o error com a zero, são as informações que eu preciso, acho que eu não
+
+26
+00:02:53.040 --> 00:02:58.040
+esqueci nada, se eu tiver esquecido a gente vai ter um outro recado. Beleza? Então agora eu criei um
+
+27
+00:02:58.040 --> 00:03:04.040
+auditor de entrada onde eu estou passando um arquivo pra ele, que é só pra gente testar mesmo o evento,
+
+28
+00:03:04.040 --> 00:03:10.040
+lembrando que a gente tem um stub injetado lá que vai fazer isso, que vai simular esse processo.
+
+29
+00:03:13.040 --> 00:03:19.040
+Então agora o que a gente vai fazer? Eu pego o nosso sut, chamo o método exec, faço o nosso input,
+
+30
+00:03:20.040 --> 00:03:22.040
+auditor de entrada, perfeito?
+
+31
+00:03:29.040 --> 00:03:35.040
+E agora eu vou verificar se no banco não tem nenhum registro, isso aqui vai falhar porque no banco vai ter um registro
+
+32
+00:03:35.040 --> 00:03:43.040
+porque a gente não fez nenhum tipo de exception. Vou dar um ctrl cr aqui e veja que falhou porque no banco tem um registro,
+
+33
+00:03:43.040 --> 00:03:49.040
+porque justamente não teve um exception. E como que a gente vai conseguir testar isso?
+
+34
+00:03:49.040 --> 00:03:57.040
+Por mais que o nosso teste prático depois, ou seja, o exemplo em produção não mockado, não trabalhando com stub,
+
+35
+00:03:57.040 --> 00:04:05.040
+é justamente que vem do nosso base, pra gente entender a dinâmica, esse cara daqui, a gente criou o nosso sut.
+
+36
+00:04:05.040 --> 00:04:16.040
+Ele, a gente vai injetar, na prática mesmo, uma classe real, que vai fazer o upload de arquivos de forma real mesmo.
+
+37
+00:04:16.040 --> 00:04:23.040
+Porém aqui a gente criou um stub. Por mais que esse cara aqui, ele tivesse um evento vinculado a ele,
+
+38
+00:04:23.040 --> 00:04:28.040
+pra mim conseguir fazer aquele event listener e depois conseguir interceptar esse evento e fazer um exception,
+
+39
+00:04:28.040 --> 00:04:36.040
+aqui não é possível. Então a gente tem um stub que faz isso. Então como que eu consigo monitorar esse cara aqui,
+
+40
+00:04:36.040 --> 00:04:42.040
+por exemplo, como se ele fosse um evento? Faço simplesmente o nosso store, por exemplo,
+
+41
+00:04:42.040 --> 00:04:48.040
+eu faço um event, é possível deixar até no construtor, por exemplo, esse stub,
+
+42
+00:04:48.040 --> 00:04:53.040
+aí ele funcionaria tanto pro nosso store quanto pro elite.
+
+43
+00:05:00.040 --> 00:05:05.040
+E aqui no construtor dele, eu faço um event, e o event eu mando o nosso próprio class,
+
+44
+00:05:05.040 --> 00:05:09.040
+eu podia mandar um diss, mas eu vou mandar um string name.
+
+45
+00:05:09.040 --> 00:05:12.040
+Ou seja, eu estou disparando esse cara como evento, por quê?
+
+46
+00:05:12.040 --> 00:05:20.040
+Após o momento que eu disparei ele como evento, eu consigo vir aqui, no nosso create, e monitorar esse evento.
+
+47
+00:05:20.040 --> 00:05:26.040
+Vem aqui no nosso teste que eu estou fazendo, agora eu vou pegar aqui o nosso event listener,
+
+48
+00:05:26.040 --> 00:05:30.040
+qual evento que eu vou escutar? O nosso evento que eu acabei de disparar aqui,
+
+49
+00:05:30.040 --> 00:05:37.040
+o nosso stub que eu estou fazendo o evento dele, faço uma função de callback,
+
+50
+00:05:38.040 --> 00:05:42.040
+e aqui eu vou dar um db só pra gente ver se realmente está chegando aqui,
+
+51
+00:05:42.040 --> 00:05:48.040
+vamos com o import r, o db é o class de principiante,
+
+52
+00:05:56.040 --> 00:05:59.040
+estou escutando esse evento, ver que esse evento foi chamado,
+
+53
+00:06:00.040 --> 00:06:05.040
+acho que é isso que não está disparando o evento, porque ele cria esse cara antes,
+
+54
+00:06:05.040 --> 00:06:08.040
+não está chegando aqui, deixa eu conferir de novo,
+
+55
+00:06:08.040 --> 00:06:12.040
+veja que não caiu no nosso dump, é bom ter colocado um dump aqui pra testar.
+
+56
+00:06:12.040 --> 00:06:17.040
+Então o que eu vou fazer? Eu tiro isso aqui do construtor sem problema, e jogo ele pra cá,
+
+57
+00:06:17.040 --> 00:06:23.040
+aí só precisa testar o nosso delete também, joga um evento lá também, é algo bem simples.
+
+58
+00:06:29.040 --> 00:06:31.040
+Então ctrl alt r de novo,
+
+59
+00:06:34.040 --> 00:06:37.040
+não caiu aqui no nosso event stub, deixa eu ver por que,
+
+60
+00:06:41.040 --> 00:06:44.040
+deixa eu mudar aqui, não dá pra ter isso.
+
+61
+00:06:54.040 --> 00:06:56.040
+Depois eu vou colocar um db aqui pra ver se realmente está chegando aqui,
+
+62
+00:06:56.040 --> 00:06:59.040
+nesse store talvez não esteja chegando porque eu passei de alguma coisa errada,
+
+63
+00:06:59.040 --> 00:07:01.040
+enfim, talvez tenha algum outro bug que a gente não pegou.
+
+64
+00:07:03.040 --> 00:07:05.040
+Dei de novo, veja que não chegou.
+
+65
+00:07:05.040 --> 00:07:10.040
+Vou vir aqui ó, e dar um dd aqui, desse cara, pra ver se está chegando aqui no metastore do nosso stub.
+
+66
+00:07:13.040 --> 00:07:15.040
+r, ó, está chegando.
+
+67
+00:07:16.040 --> 00:07:17.040
+Sim.
+
+68
+00:07:18.040 --> 00:07:20.040
+E, como eu sei que está chegando aqui,
+
+69
+00:07:22.040 --> 00:07:24.040
+vou deixar um event,
+
+70
+00:07:25.040 --> 00:07:27.040
+então realmente está disparando um evento,
+
+71
+00:07:30.040 --> 00:07:32.040
+da classe certinha, fortify stub,
+
+72
+00:07:33.040 --> 00:07:34.040
+feito,
+
+73
+00:07:37.040 --> 00:07:38.040
+ctrl alt r,
+
+74
+00:07:39.040 --> 00:07:42.040
+realmente não tem problema aqui, não está escutando esse cara como um evento.
+
+75
+00:07:43.040 --> 00:07:44.040
+Simples.
+
+76
+00:07:46.040 --> 00:07:47.040
+Simples.
+
+77
+00:07:48.040 --> 00:07:50.040
+Veja que está chegando aqui, realmente está disparando um evento.
+
+78
+00:07:51.040 --> 00:07:54.040
+O que a gente pode fazer também pra testar, quando chega nesse caso aqui,
+
+79
+00:07:54.040 --> 00:07:56.040
+você pode pegar esse próprio event aqui, só pra ver se,
+
+80
+00:07:58.040 --> 00:07:59.040
+está chegando aqui, deixa eu só,
+
+81
+00:08:04.040 --> 00:08:05.040
+ctrl alt r,
+
+82
+00:08:07.040 --> 00:08:08.040
+veja que não chegou lá também,
+
+83
+00:08:12.040 --> 00:08:13.040
+veja que está chegando aqui,
+
+84
+00:08:14.040 --> 00:08:15.040
+está disparando um evento.
+
+85
+00:08:17.040 --> 00:08:18.040
+Simples.
+
+86
+00:08:19.040 --> 00:08:20.040
+Simples.
+
+87
+00:08:21.040 --> 00:08:22.040
+Simples.
+
+88
+00:08:23.040 --> 00:08:24.040
+Simples.
+
+89
+00:08:25.040 --> 00:08:26.040
+Simples.
+
+90
+00:08:27.040 --> 00:08:28.040
+Simples.
+
+91
+00:08:29.040 --> 00:08:30.040
+Simples.
+
+92
+00:08:31.040 --> 00:08:32.040
+Simples.
+
+93
+00:08:33.040 --> 00:08:34.040
+Simples.
+
+94
+00:08:35.040 --> 00:08:36.040
+Simples.
+
+95
+00:08:37.040 --> 00:08:38.040
+Simples.
+
+96
+00:08:39.040 --> 00:08:40.040
+Simples.
+

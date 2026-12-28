@@ -1,0 +1,1014 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:01.380
+Salve, Deus! Beleza?
+
+2
+00:00:01.500 --> 00:00:04.880
+Conte a nossa, saque nosso CodeFlix, nosso admin do catálogo.
+
+3
+00:00:05.000 --> 00:00:08.380
+Agora vamos fazer a última operação da nossa API REST,
+
+4
+00:00:08.500 --> 00:00:10.880
+que vai ser o search.
+
+5
+00:00:11.000 --> 00:00:13.880
+Vai ser a busca que vai envolver a paginação,
+
+6
+00:00:14.000 --> 00:00:15.880
+ordenação, filtro.
+
+7
+00:00:16.000 --> 00:00:20.880
+Tem todo esse aparato para a gente poder buscar as categorias.
+
+8
+00:00:21.000 --> 00:00:25.380
+E vai ter a questão de validação dos dados de entrada.
+
+9
+00:00:25.500 --> 00:00:27.880
+A gente vai discutir isso aqui no meio da aula
+
+10
+00:00:27.880 --> 00:00:32.760
+e também ver como que a gente recebe esses parâmetros
+
+11
+00:00:32.880 --> 00:00:34.760
+já mastigados ali pelo Nest.
+
+12
+00:00:34.880 --> 00:00:37.760
+Então, bora lá para o nosso VS Code.
+
+13
+00:00:37.880 --> 00:00:41.260
+Esse find all não representa o que a gente quer fazer.
+
+14
+00:00:41.380 --> 00:00:45.760
+Eu vou colocar aqui como o search, que é muito mais representativo.
+
+15
+00:00:45.880 --> 00:00:50.760
+E nós vamos precisar receber esses parâmetros de busca.
+
+16
+00:00:50.880 --> 00:00:55.760
+Então, tem esse decorator carry do nestjs common
+
+17
+00:00:56.140 --> 00:00:58.140
+que tem o mesmo efeito do boring,
+
+18
+00:00:58.260 --> 00:01:04.140
+mas ele vai pegar o que tem na URL dos carry parâmetros.
+
+19
+00:01:04.260 --> 00:01:07.640
+Então, se eu tiver um monte de carry parâmetros aqui,
+
+20
+00:01:08.640 --> 00:01:13.640
+a gente consegue pegar ou todos ou apenas um.
+
+21
+00:01:13.760 --> 00:01:16.140
+Se eu quiser pegar apenas o search aqui,
+
+22
+00:01:16.260 --> 00:01:18.140
+eu posso colocar assim, search.
+
+23
+00:01:18.760 --> 00:01:25.140
+Aí, a gente teria aqui um search igual a uma string.
+
+24
+00:01:25.140 --> 00:01:27.520
+Aí, eu posso colocar um outro carry
+
+25
+00:01:28.520 --> 00:01:31.020
+pegando apenas o limite e assim vai.
+
+26
+00:01:31.140 --> 00:01:33.520
+Mas, para o nosso caso aqui, é conveniente pegar todos.
+
+27
+00:01:33.640 --> 00:01:35.520
+Então, a gente vai fazer aqui o seguinte.
+
+28
+00:01:35.640 --> 00:01:38.020
+Nós vamos colocar esse carry.
+
+29
+00:01:39.520 --> 00:01:45.520
+E aí, vamos pensar que nós temos aqueles parâmetros lá do list.
+
+30
+00:01:45.640 --> 00:01:46.520
+Quer ver?
+
+31
+00:01:46.640 --> 00:01:51.520
+Nós não temos o list categories use case
+
+32
+00:01:51.640 --> 00:01:53.520
+com esses parâmetros aqui.
+
+33
+00:01:55.520 --> 00:02:04.520
+E, na verdade, a gente nem precisa fazer uma validação deles
+
+34
+00:02:04.640 --> 00:02:10.520
+porque nós estamos deixando que esses parâmetros de busca
+
+35
+00:02:10.640 --> 00:02:14.520
+cheguem de qualquer forma e nós estamos ajustando ali.
+
+36
+00:02:14.640 --> 00:02:17.520
+Nós vamos ter o cenário em outras entidades
+
+37
+00:02:17.640 --> 00:02:19.520
+que, principalmente no filtro,
+
+38
+00:02:19.640 --> 00:02:22.520
+vai ter uma informação que se eu passar algo inválido
+
+39
+00:02:22.900 --> 00:02:24.900
+vai ter uma informação que se eu passar algo inválido
+
+40
+00:02:25.020 --> 00:02:26.400
+ele vai lançar um erro.
+
+41
+00:02:26.520 --> 00:02:29.400
+Mas aqui, se eu passar qualquer coisa no filtro,
+
+42
+00:02:29.520 --> 00:02:34.400
+ele vai aceitar, no sortedit também ele vai aceitar,
+
+43
+00:02:34.520 --> 00:02:35.900
+no page ou no perpage.
+
+44
+00:02:36.020 --> 00:02:38.900
+Aquele nosso search parâmetro lá abstrato
+
+45
+00:02:39.020 --> 00:02:41.400
+vai acabar, de uma forma ou de outra,
+
+46
+00:02:41.520 --> 00:02:43.900
+gerando ali valores básicos.
+
+47
+00:02:44.020 --> 00:02:46.900
+Se eu passar um valor inválido aqui para o perpage, vai ser 15.
+
+48
+00:02:47.020 --> 00:02:49.900
+Se eu passar um valor inválido para a page, vai ser 1.
+
+49
+00:02:50.280 --> 00:02:54.280
+Então, esse nosso listcategories input
+
+50
+00:02:54.400 --> 00:02:59.280
+ele nem tem aquele DTO com validações envolvidas.
+
+51
+00:03:01.280 --> 00:03:04.280
+E eu poderia pensar em utilizar ele aqui.
+
+52
+00:03:04.400 --> 00:03:08.280
+Vamos supor que eu coloque assim, search parâmetros DTO
+
+53
+00:03:08.400 --> 00:03:16.280
+e aí eu coloque esse listcategories input.
+
+54
+00:03:16.400 --> 00:03:18.280
+Por que eu não estou conseguindo importar ele aqui?
+
+55
+00:03:18.660 --> 00:03:20.660
+Será que é porque...
+
+56
+00:03:20.780 --> 00:03:22.660
+Agora sim.
+
+57
+00:03:22.780 --> 00:03:29.660
+Isso aqui não vai fazer o Nest cuidar necessariamente
+
+58
+00:03:29.780 --> 00:03:32.660
+daqueles campos ali, quando eu passo um type do TypeScript.
+
+59
+00:03:32.780 --> 00:03:35.660
+É melhor a gente sempre trabalhar com uma classe.
+
+60
+00:03:35.780 --> 00:03:42.660
+Então, a gente vai criar aqui um searchcategories.dto.ts
+
+61
+00:03:42.780 --> 00:03:46.660
+aí eu vou criar a classe com o mesmo nome.
+
+62
+00:03:46.660 --> 00:03:49.040
+Então, é sempre melhor a gente criar uma classe
+
+63
+00:03:49.160 --> 00:03:54.040
+que vai implementar aquele maradinho.
+
+64
+00:03:54.160 --> 00:03:56.040
+Por que implementos aqui?
+
+65
+00:03:56.160 --> 00:04:00.040
+Porque o type do TypeScript se comporta como se fosse uma classe.
+
+66
+00:04:00.160 --> 00:04:04.040
+E aí eu posso colocar aqui...
+
+67
+00:04:04.160 --> 00:04:07.040
+Na verdade, eu preciso colocar os campos,
+
+68
+00:04:07.160 --> 00:04:12.040
+porque esses campos aqui são apenas decorativos.
+
+69
+00:04:12.160 --> 00:04:15.040
+Então, eu preciso declarar exatamente os campos
+
+70
+00:04:15.420 --> 00:04:19.420
+que eu quero lidar aqui, que fica claro também.
+
+71
+00:04:19.540 --> 00:04:26.420
+Aí aqui, no caso, eu tenho que importar o search direction
+
+72
+00:04:26.540 --> 00:04:29.420
+e o filtro aqui vai ser uma string.
+
+73
+00:04:29.540 --> 00:04:32.420
+Eu não quero usar esse category filter para cá.
+
+74
+00:04:36.420 --> 00:04:38.420
+Beleza.
+
+75
+00:04:38.540 --> 00:04:43.420
+Aqui eu não quero deixar claro que a gente pode passar um NULL
+
+76
+00:04:43.800 --> 00:04:45.800
+apesar de lá dentro a gente permitir.
+
+77
+00:04:45.920 --> 00:04:47.800
+A informação está facultativa,
+
+78
+00:04:47.920 --> 00:04:51.800
+mas tendo uma classe, ele ou vai estar com um valor undefined ou NULL.
+
+79
+00:04:51.920 --> 00:04:55.800
+Então, isso aqui já vai estar completamente implícito.
+
+80
+00:04:55.920 --> 00:04:59.800
+Então, aqui a gente vai usar esse searchcategories.dto.
+
+81
+00:04:59.920 --> 00:05:02.800
+Aí nós vamos chamar o nosso caso de uso,
+
+82
+00:05:02.920 --> 00:05:05.800
+de listagem, execute,
+
+83
+00:05:05.920 --> 00:05:09.800
+e a gente vai passar esse search para um DTO.
+
+84
+00:05:09.920 --> 00:05:11.300
+Beleza, não deu nem erro,
+
+85
+00:05:11.300 --> 00:05:16.180
+porque é o mesmo tipo que está aceitando lá dentro do caso de uso.
+
+86
+00:05:16.300 --> 00:05:18.180
+Então, aqui vai ser a mesma história.
+
+87
+00:05:18.300 --> 00:05:24.680
+Nós vamos chamar aqui a OHAsync para poder pegar o output.
+
+88
+00:05:24.800 --> 00:05:29.680
+E agora, que é a questão justamente de como a gente vai realizar isso aqui,
+
+89
+00:05:29.800 --> 00:05:32.180
+porque agora é uma coleção de categorias,
+
+90
+00:05:32.300 --> 00:05:35.180
+mas a gente tem que devolver ali metadados
+
+91
+00:05:35.300 --> 00:05:41.180
+que vão ter a paginação, o prepage, a última página.
+
+92
+00:05:41.300 --> 00:05:46.180
+Então, nós vamos precisar de um outro Presenter,
+
+93
+00:05:46.300 --> 00:05:49.180
+justamente para poder cuidar dessa parte.
+
+94
+00:05:49.300 --> 00:05:51.180
+Então, a gente vai declarar aqui um Presenter
+
+95
+00:05:51.300 --> 00:05:54.180
+justamente para poder descrever essa coleção.
+
+96
+00:05:54.300 --> 00:05:59.180
+Eu vou chamar ele de CategoryCollectionPresenter.
+
+97
+00:06:01.680 --> 00:06:05.180
+E aí nós vamos descrever essa coleção aqui.
+
+98
+00:06:05.300 --> 00:06:09.180
+Eu vou falar que nós vamos ter um Data,
+
+99
+00:06:09.180 --> 00:06:12.060
+que vai ser uma coleção desse Presenter aqui de cima,
+
+100
+00:06:13.860 --> 00:06:17.060
+que vão ser os dados que vão ser serializados.
+
+101
+00:06:17.180 --> 00:06:19.060
+E aí, no final das contas, depois,
+
+102
+00:06:19.180 --> 00:06:21.060
+a gente vai acabar tendo um retorno assim.
+
+103
+00:06:21.180 --> 00:06:24.560
+Nós vamos ter os dados com a coleção de categorias
+
+104
+00:06:24.680 --> 00:06:26.060
+sendo retornados aqui.
+
+105
+00:06:26.180 --> 00:06:32.060
+E nos metadados, aí que vai vir lá qual é a página corrente,
+
+106
+00:06:32.180 --> 00:06:36.060
+o last page, qual que é a última página,
+
+107
+00:06:36.180 --> 00:06:38.060
+para todo mundo saber, vai ser a 10.
+
+108
+00:06:38.060 --> 00:06:39.940
+E a gente vai acrescentando outros metadados.
+
+109
+00:06:40.060 --> 00:06:40.940
+Vai ser esse formato.
+
+110
+00:06:41.060 --> 00:06:42.940
+A gente não está preocupado, no momento,
+
+111
+00:06:43.060 --> 00:06:47.940
+em como organizar isso de uma forma melhor.
+
+112
+00:06:48.060 --> 00:06:50.940
+Mas esse Data aqui já vai nos ajudar com isso.
+
+113
+00:06:51.060 --> 00:06:53.940
+Então, o que eu vou fazer aqui no meu construtor?
+
+114
+00:06:54.060 --> 00:06:56.940
+Eu vou passar aqui o meu output,
+
+115
+00:06:57.060 --> 00:06:59.940
+que vai ser o listCategoriesInput.
+
+116
+00:07:01.940 --> 00:07:02.940
+Beleza.
+
+117
+00:07:03.060 --> 00:07:06.940
+Então, aqui nós vamos ter uma quebra
+
+118
+00:07:06.940 --> 00:07:07.820
+para nos ajudar.
+
+119
+00:07:07.940 --> 00:07:09.820
+Vamos colocar, assim, o output.
+
+120
+00:07:09.940 --> 00:07:14.820
+Eu quero quebrar ele nos itens que nós vamos ter
+
+121
+00:07:15.820 --> 00:07:17.820
+e nas propriedades de paginação.
+
+122
+00:07:17.940 --> 00:07:20.820
+Eu poderia chamar também de pagination
+
+123
+00:07:21.820 --> 00:07:22.820
+ou de search props,
+
+124
+00:07:22.940 --> 00:07:25.820
+porque nós vamos ter os itens
+
+125
+00:07:27.820 --> 00:07:28.820
+que vai ser uma coleção.
+
+126
+00:07:28.940 --> 00:07:32.820
+Vamos pegar aqui o caso do listCategoryOutput.
+
+127
+00:07:33.700 --> 00:07:35.700
+A gente tem aqui...
+
+128
+00:07:36.700 --> 00:07:37.700
+Melhor, estou colocando input.
+
+129
+00:07:37.820 --> 00:07:39.700
+Por que eu estou colocando input aqui?
+
+130
+00:07:40.700 --> 00:07:42.700
+Estou colocando input, mas é output.
+
+131
+00:07:42.820 --> 00:07:46.700
+Por isso que, colocando aqui o cursor em cima,
+
+132
+00:07:46.820 --> 00:07:48.700
+itens, vai ser uma coleção
+
+133
+00:07:48.820 --> 00:07:52.700
+dos outputs normais de categoria.
+
+134
+00:07:52.820 --> 00:07:54.700
+E a pagination output é o restante.
+
+135
+00:07:54.820 --> 00:07:58.700
+Total, página corrente, last page e etc.
+
+136
+00:07:58.820 --> 00:08:00.700
+Então, eu posso chegar aqui e falar, assim,
+
+137
+00:08:00.700 --> 00:08:02.580
+que o meu data vai ser
+
+138
+00:08:03.580 --> 00:08:07.580
+os meus itens mapeados
+
+139
+00:08:08.580 --> 00:08:09.580
+para o Presenter.
+
+140
+00:08:10.580 --> 00:08:11.580
+Então, isso aqui é legal,
+
+141
+00:08:11.700 --> 00:08:13.580
+porque a gente vai acabar devolvendo, assim,
+
+142
+00:08:14.580 --> 00:08:15.580
+aqui no controller,
+
+143
+00:08:15.700 --> 00:08:19.580
+um newCategoriesCollectionPresenter
+
+144
+00:08:20.580 --> 00:08:21.580
+passando o output.
+
+145
+00:08:22.580 --> 00:08:24.580
+E não interessa que eu tenha subobjetos
+
+146
+00:08:24.700 --> 00:08:27.580
+que têm esses decorators com class transformer,
+
+147
+00:08:27.700 --> 00:08:30.580
+ele vai conseguir identificar tudo
+
+148
+00:08:30.700 --> 00:08:34.580
+e aplicar todas as transformações necessárias
+
+149
+00:08:34.700 --> 00:08:37.580
+conforme a gente colocou aqui.
+
+150
+00:08:38.580 --> 00:08:43.580
+Mas vai ter o caso desses dados da paginação
+
+151
+00:08:44.580 --> 00:08:47.580
+que eu já quero ajustar para deixar pronto
+
+152
+00:08:48.580 --> 00:08:50.580
+as outras entidades também,
+
+153
+00:08:50.700 --> 00:08:53.580
+para a gente não ficar sendo repetitivo nesse sentido.
+
+154
+00:08:54.580 --> 00:08:57.580
+Então, eu quero criar essa parte aqui.
+
+155
+00:08:58.460 --> 00:09:01.460
+Vamos consolidar uma parte de Shared.
+
+156
+00:09:03.460 --> 00:09:05.460
+Inclusive, isso pode ser até um módulo.
+
+157
+00:09:05.580 --> 00:09:06.460
+Vamos fazer aqui, ó.
+
+158
+00:09:07.460 --> 00:09:11.460
+Vou criar o mpx nest-generate-module.
+
+159
+00:09:12.460 --> 00:09:14.460
+Vou ter um módulo chamado de Shared.
+
+160
+00:09:16.460 --> 00:09:18.460
+Ele vai criar esse módulo aqui na raiz.
+
+161
+00:09:18.580 --> 00:09:20.460
+A gente vai mover ele para cá.
+
+162
+00:09:22.460 --> 00:09:24.460
+Deixa ele atualizar as referências aqui e tudo mais.
+
+163
+00:09:25.340 --> 00:09:29.340
+Vou fazer um rename de SharedModule.
+
+164
+00:09:31.340 --> 00:09:33.340
+Ele fica como um módulo já pronto.
+
+165
+00:09:33.460 --> 00:09:35.340
+Eu não vou registrar nada no módulo,
+
+166
+00:09:35.460 --> 00:09:38.340
+mas aqui dentro eu vou colocar, assim,
+
+167
+00:09:38.460 --> 00:09:43.340
+um collection.presenter.ts.
+
+168
+00:09:43.460 --> 00:09:47.340
+Eu já tenho esse carinha aqui criado.
+
+169
+00:09:49.340 --> 00:09:53.340
+Então, ele vai ser uma classe abstrata
+
+170
+00:09:53.340 --> 00:09:55.220
+que todo mundo vai utilizar.
+
+171
+00:09:55.340 --> 00:09:57.220
+Então, essa nossa classe aqui vai estender
+
+172
+00:09:57.340 --> 00:09:59.220
+desse collection.presenter.
+
+173
+00:10:01.220 --> 00:10:05.220
+Ele vai exigir aqui que eu passe um super, né?
+
+174
+00:10:05.340 --> 00:10:10.220
+Então, eu posso colocar esse super aqui depois,
+
+175
+00:10:10.340 --> 00:10:13.220
+passando as minhas propriedades de paginação.
+
+176
+00:10:15.220 --> 00:10:18.220
+Aqui ele vai enchiar por causa que o super precisa estar
+
+177
+00:10:18.340 --> 00:10:20.220
+antes da gente usar o this.
+
+178
+00:10:21.100 --> 00:10:27.100
+Essa nossa classe aqui de collection.presenter,
+
+179
+00:10:27.220 --> 00:10:31.100
+ela está recebendo um tipo
+
+180
+00:10:33.100 --> 00:10:35.100
+das propriedades de paginação.
+
+181
+00:10:35.220 --> 00:10:38.100
+Então, eu vou criar aqui um outro carinha
+
+182
+00:10:41.100 --> 00:10:45.100
+que vai ser o pagination.presenter.ts.
+
+183
+00:10:45.980 --> 00:10:49.980
+Aí esse cara vai ter as propriedades
+
+184
+00:10:50.100 --> 00:10:51.980
+que vão ser recebidas no construtor.
+
+185
+00:10:52.100 --> 00:10:54.980
+Ele vai delimitar todas aquelas propriedades
+
+186
+00:10:55.100 --> 00:10:56.980
+que a gente precisa retornar.
+
+187
+00:10:57.100 --> 00:10:58.980
+Estou utilizando sempre o transform
+
+188
+00:10:59.100 --> 00:11:01.980
+para poder garantir que nenhuma informação
+
+189
+00:11:02.100 --> 00:11:04.980
+por qualquer acidente não seja um inteiro.
+
+190
+00:11:05.100 --> 00:11:07.980
+Então, o transform serve para a gente poder passar
+
+191
+00:11:08.100 --> 00:11:11.980
+o valor e garantir de fato que ele seja
+
+192
+00:11:12.860 --> 00:11:15.860
+um inteiro puro.
+
+193
+00:11:15.980 --> 00:11:17.860
+Então, isso aqui só vai agir
+
+194
+00:11:17.980 --> 00:11:19.860
+quando o class transformer ser aplicado.
+
+195
+00:11:19.980 --> 00:11:21.860
+Enquanto eu tiver o objeto na mão,
+
+196
+00:11:21.980 --> 00:11:22.860
+eu vou ter ali o valor.
+
+197
+00:11:22.980 --> 00:11:24.860
+Se eu quiser armazenar uma string aqui,
+
+198
+00:11:24.980 --> 00:11:27.860
+ele não vai se importar com isso.
+
+199
+00:11:27.980 --> 00:11:29.860
+Aqui agora, então,
+
+200
+00:11:32.860 --> 00:11:37.860
+depois que o VS Code tirar esse erro,
+
+201
+00:11:37.980 --> 00:11:40.860
+a gente recebe essas propriedades.
+
+202
+00:11:40.860 --> 00:11:43.740
+Eu gero esse apresentador aqui.
+
+203
+00:11:43.860 --> 00:11:45.740
+Olha que legal isso.
+
+204
+00:11:45.860 --> 00:11:49.740
+Esse apresentador, ele está dentro da minha coleção
+
+205
+00:11:49.860 --> 00:11:53.740
+para poder descrever essas propriedades
+
+206
+00:11:53.860 --> 00:11:56.740
+da minha paginação, mas eu estou utilizando
+
+207
+00:11:56.860 --> 00:12:00.740
+o decorator exclude do class transformer
+
+208
+00:12:00.860 --> 00:12:03.740
+que vai fazer com que esse objeto não seja serializado lá
+
+209
+00:12:03.860 --> 00:12:06.740
+para poder formar a resposta HTTP.
+
+210
+00:12:06.860 --> 00:12:09.740
+Mas no final das contas, a gente vai fazer
+
+211
+00:12:09.740 --> 00:12:13.620
+com que ele vire um meta,
+
+212
+00:12:13.740 --> 00:12:17.620
+que vai ser o alias para esse cara
+
+213
+00:12:17.740 --> 00:12:21.620
+que está combinado lá com o nosso front-end do React.
+
+214
+00:12:21.740 --> 00:12:24.620
+E aqui também, eu forço com que todo mundo
+
+215
+00:12:24.740 --> 00:12:28.620
+que estenda de mim, tem que ter um data
+
+216
+00:12:28.740 --> 00:12:31.620
+para poder especificar quais são os dados.
+
+217
+00:12:31.740 --> 00:12:34.620
+Então, no momento que eu estendi aqui
+
+218
+00:12:34.740 --> 00:12:36.620
+na minha...
+
+219
+00:12:37.500 --> 00:12:40.500
+Aqui, no momento que eu estendi, ele vai me obrigar
+
+220
+00:12:40.620 --> 00:12:42.500
+a só não colocar o data.
+
+221
+00:12:42.620 --> 00:12:46.500
+Ele vai chear, ele vai falar ali que eu tenho que ter o data.
+
+222
+00:12:46.620 --> 00:12:49.500
+Isso gera um padrão para todo mundo trabalhar de forma igual
+
+223
+00:12:49.620 --> 00:12:52.500
+e ele já está cuidando dessa parte do mera.
+
+224
+00:12:52.620 --> 00:12:54.500
+Se a gente ficar sendo repetitivo aqui,
+
+225
+00:12:54.620 --> 00:12:56.500
+acaba se tornando não produtivo.
+
+226
+00:12:56.620 --> 00:13:01.500
+Vai ser um comportamento idêntico entre as minhas entidades.
+
+227
+00:13:01.620 --> 00:13:05.500
+A gente ainda vai cuidar dessa questão da serialização,
+
+228
+00:13:05.500 --> 00:13:07.380
+ver se ela está realmente...
+
+229
+00:13:07.500 --> 00:13:11.380
+Se esse data e se esse mera vai ser serializado certinho.
+
+230
+00:13:11.500 --> 00:13:14.380
+Depois, na hora de fazer todos os testes,
+
+231
+00:13:14.500 --> 00:13:16.380
+vai ficar mais claro essa questão.
+
+232
+00:13:16.500 --> 00:13:19.380
+Mas aqui a gente já vê alguns comportamentos interessantes
+
+233
+00:13:19.500 --> 00:13:21.380
+em relação ao Cloud Transform,
+
+234
+00:13:21.500 --> 00:13:24.380
+que às vezes eu posso ter coisas que eu quero excluir.
+
+235
+00:13:24.500 --> 00:13:26.380
+Eu não quero que elas sejam serializadas.
+
+236
+00:13:26.500 --> 00:13:29.380
+Eu quero expor de outra forma.
+
+237
+00:13:29.500 --> 00:13:33.380
+O expose permite que a gente exponha ali...
+
+238
+00:13:33.380 --> 00:13:37.260
+Eu posso colocar ele tanto em uma variável quanto em um método.
+
+239
+00:13:37.380 --> 00:13:41.260
+Aqui é justamente para que a gente possa deixar mais claro.
+
+240
+00:13:41.380 --> 00:13:44.260
+Eu poderia colocar aqui em uma variável,
+
+241
+00:13:44.380 --> 00:13:48.260
+mas eu quero fazer um alias para o pagination.presenter.
+
+242
+00:13:48.380 --> 00:13:53.260
+Então, eu crio um getter falando que o nome dele vai ser mera.
+
+243
+00:13:53.380 --> 00:13:58.260
+Isso aqui é importante para como esse dado vai ser serializado depois.
+
+244
+00:13:58.380 --> 00:14:00.260
+Então, show de bola.
+
+245
+00:14:00.260 --> 00:14:03.140
+Já temos essa parte aqui também concluída.
+
+246
+00:14:03.260 --> 00:14:08.140
+Está aqui a nossa API perfeitamente pronta.
+
+247
+00:14:10.140 --> 00:14:14.140
+Olhando no final das contas, ela tem apenas 88 linhas,
+
+248
+00:14:14.260 --> 00:14:18.140
+justamente porque a gente colocou todas as nossas regras de negócio
+
+249
+00:14:18.260 --> 00:14:21.140
+dentro dos casos de uso.
+
+250
+00:14:21.260 --> 00:14:25.140
+O controle está sendo apenas um cliente desses casos de uso.
+
+251
+00:14:25.260 --> 00:14:26.140
+Maravilha, pessoal.
+
+252
+00:14:26.260 --> 00:14:28.140
+Então, vamos seguir na nossa saga.
+
+253
+00:14:28.260 --> 00:14:30.140
+É isso aí e até a próxima.
+

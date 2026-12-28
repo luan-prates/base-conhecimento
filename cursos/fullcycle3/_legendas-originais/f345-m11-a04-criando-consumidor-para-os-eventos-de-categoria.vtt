@@ -1,0 +1,842 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.300
+Salve, beleza? Continuamos a nossa API do catálogo.
+
+2
+00:00:03.460 --> 00:00:08.680
+Agora vamos criar o nosso primeiro consumidor que vai ser para consumir os eventos
+
+3
+00:00:08.680 --> 00:00:12.060
+que o Kafka Connect vai registrar nos tópicos de categoria.
+
+4
+00:00:13.000 --> 00:00:15.260
+Então, já vamos aqui para a nossa aplicação.
+
+5
+00:00:16.260 --> 00:00:19.940
+Como eu expliquei na última aula, nós vamos começar aqui com o Kafka.js.
+
+6
+00:00:19.940 --> 00:00:30.820
+Então, nós vamos instalar aqui o pacote de microservices do Nest e também o Kafka.js, para a gente poder ter esse suporte.
+
+7
+00:00:34.200 --> 00:00:34.920
+Maravilha!
+
+8
+00:00:36.480 --> 00:00:45.900
+Então, nós vamos criar aqui, na hora que eu rodar o comando do Nest, pra poder criar exatamente dentro dessa
+
+9
+00:00:45.900 --> 00:00:47.720
+pastinha aqui, vamos fazer assim
+
+10
+00:00:47.720 --> 00:00:50.640
+nest generate controller
+
+11
+00:00:50.640 --> 00:00:52.260
+nest
+
+12
+00:00:52.940 --> 00:00:53.940
+modules
+
+13
+00:00:53.940 --> 00:00:55.880
+barra categories
+
+14
+00:00:55.880 --> 00:00:56.700
+module
+
+15
+00:00:56.700 --> 00:00:59.140
+aí eu vou criar o
+
+16
+00:00:59.140 --> 00:01:01.520
+categories
+
+17
+00:01:01.520 --> 00:01:03.940
+se eu colocar consumer ali ele vai
+
+18
+00:01:03.940 --> 00:01:05.280
+colocar um nome mais difícil.
+
+19
+00:01:06.060 --> 00:01:07.280
+Então, tá aqui o meu...
+
+20
+00:01:10.120 --> 00:01:11.160
+Categories Controller.
+
+21
+00:01:11.620 --> 00:01:15.780
+A gente utiliza esse conceito de controller aqui, mas não tem rota nenhuma, né?
+
+22
+00:01:15.840 --> 00:01:17.480
+Justamente pelo ponto de entrada.
+
+23
+00:01:17.600 --> 00:01:21.440
+O consumidor é um ponto de entrada como um controller comum.
+
+24
+00:01:22.420 --> 00:01:22.500
+Tá?
+
+25
+00:01:23.660 --> 00:01:25.060
+E aqui vem a diferença
+
+26
+00:01:25.060 --> 00:01:29.360
+de utilizar... Eu posso
+
+27
+00:01:29.360 --> 00:01:31.460
+colocar um consumidor como
+
+28
+00:01:31.460 --> 00:01:32.760
+um provider?
+
+29
+00:01:33.900 --> 00:01:35.760
+Pode, mas, por exemplo, aqui,
+
+30
+00:01:35.880 --> 00:01:38.000
+ó, eu vou colocar esse carinha
+
+31
+00:01:38.000 --> 00:01:39.100
+no for root.
+
+32
+00:01:41.260 --> 00:01:43.380
+Nós vamos ter controllers.
+
+33
+00:01:49.200 --> 00:01:59.680
+Vão ser os consumidores, vão poder ser outras coisas. No Far Feature eu não importo, porque quando eu importo isso aqui em outro módulo, se tiver Categories, ele não vai considerar isso aqui.
+
+34
+00:02:09.320 --> 00:02:13.820
+então ele descarta os controllers, então por isso que é bom colocar por controllers por convenção do próprio framework e também para poder evitar que se tenha duplicação disso aqui.
+
+35
+00:02:14.300 --> 00:02:20.240
+Mas eu quero chamar isso aqui de consumer, obviamente, então vou chamar aqui de consumer,
+
+36
+00:02:21.580 --> 00:02:24.920
+faço update e aí categories consumer.
+
+37
+00:02:24.920 --> 00:02:27.000
+Faço update e aí categories consumer.
+
+38
+00:02:27.020 --> 00:02:27.940
+Tá.
+
+39
+00:02:31.560 --> 00:02:33.140
+A questão do teste aqui, depois a gente mexe nisso, não estou preocupado.
+
+40
+00:02:39.720 --> 00:02:41.220
+Agora, então, aqui nós vamos colocar, vou chamar de handle.
+
+41
+00:02:42.500 --> 00:02:43.500
+A gente vai receber os eventos aqui.
+
+42
+00:02:48.460 --> 00:02:49.780
+E aí nós temos dois decorators já do Nest para poder capturar esses eventos.
+
+43
+00:02:53.820 --> 00:02:54.900
+Nós temos o Event Pattern e o Message Pattern.
+
+44
+00:02:57.160 --> 00:02:57.840
+É muito importante que a gente saiba a diferença entre os dois.
+
+45
+00:03:08.560 --> 00:03:09.200
+O Message Pattern, ele é mais voltado quando eu tenho uma situação assim que alguém produziu uma mensagem,
+
+46
+00:03:12.000 --> 00:03:12.680
+mas ele fica aguardando já uma resposta.
+
+47
+00:03:17.880 --> 00:03:21.660
+Esse padrão aqui é chamado de request response.
+
+48
+00:03:24.160 --> 00:03:24.640
+Request reply, a gente pode chamar assim também.
+
+49
+00:03:26.540 --> 00:03:26.720
+Então, alguém produz, fica lá esperando a resposta,
+
+50
+00:03:28.420 --> 00:03:29.060
+a gente vai aqui e faz um retorno.
+
+51
+00:03:32.040 --> 00:03:33.480
+Então, o próprio Nest, ele já organiza isso sem que a gente tenha que fazer na mão.
+
+52
+00:03:33.480 --> 00:03:39.020
+Ele já devolve a resposta lá via tópico no Kafka.
+
+53
+00:03:39.420 --> 00:03:41.540
+Quando eu quero só ouvir o evento
+
+54
+00:03:41.540 --> 00:03:45.460
+e processar o que eu quiser sem ter essa necessidade de retorno,
+
+55
+00:03:45.880 --> 00:03:47.400
+então eu acabo usando o Event Pattern.
+
+56
+00:03:47.780 --> 00:03:53.500
+Então aqui vai ser MySQL.categories, que é justamente o nome do tópico, né,
+
+57
+00:03:54.700 --> 00:03:57.400
+que nós vimos lá na configuração com Kafka Connect.
+
+58
+00:03:57.780 --> 00:04:06.340
+Então aqui nós vamos receber o payload, eu coloco assim payload e
+
+59
+00:04:06.340 --> 00:04:09.640
+a mensagem, não vou chamar isso aqui de BOR
+
+60
+00:04:09.640 --> 00:04:13.800
+vou colocar aqui mensagem e vamos colocar um console.log
+
+61
+00:04:13.800 --> 00:04:16.600
+só para poder mostrar isso aqui por enquanto
+
+62
+00:04:16.600 --> 00:04:19.700
+e ver o que vai acontecer
+
+63
+00:04:19.700 --> 00:04:22.100
+então nós já estamos aqui
+
+64
+00:04:22.100 --> 00:04:25.800
+com o controller registrado.
+
+65
+00:04:26.620 --> 00:04:29.140
+Por enquanto, eu não tenho testes.
+
+66
+00:04:31.360 --> 00:04:37.380
+A gente vai configurar aqui um comando para poder rodar o Kafka, tá?
+
+67
+00:04:37.820 --> 00:04:40.140
+Vamos pensar o seguinte, na hora que eu estiver rodando essa aplicação,
+
+68
+00:04:40.260 --> 00:04:43.600
+ela vai ter a parte HTTP dela ali, que vai ter o GraphQL, o REST, etc.
+
+69
+00:04:44.700 --> 00:04:48.660
+Ela vai rodar num processo separado, o consumidor roda em outro processo.
+
+70
+00:04:49.240 --> 00:04:54.560
+Mas no Nest, eu consigo rodar no mesmo processo, tanto o HTTP como o Kafka.
+
+71
+00:04:54.760 --> 00:04:58.940
+Pode, às vezes, ter situações que eu possa fazer isso, mas é bem mais raro.
+
+72
+00:05:00.060 --> 00:05:03.240
+É muito melhor a gente ter os processos separados até mesmo, para poder controlar,
+
+73
+00:05:07.700 --> 00:05:07.760
+enfim, se eu tiver as duas coisas rodando no mesmo lugar, o HTTP pode atrapalhar o Kafka,
+
+74
+00:05:09.280 --> 00:05:10.020
+o Kafka pode atrapalhar o HTTP.
+
+75
+00:05:16.780 --> 00:05:22.500
+Por padrão, o Nest sempre configura aquele main.ts lá para poder rodar uma aplicação HTTP, porque quando ele faz esse Nest Factory aqui, na verdade o que ele está criando é um servidor do Express.
+
+76
+00:05:25.280 --> 00:05:29.280
+Então nós temos que criar um outro arquivo para que a gente possa fazer essa execução.
+
+77
+00:05:29.480 --> 00:05:34.040
+O que eu gosto de fazer nas minhas aplicações é criar aqui um command
+
+78
+00:05:34.040 --> 00:05:44.020
+e aí eu vou criar o kafka.cmd.ts.
+
+79
+00:05:44.820 --> 00:05:48.560
+Aí eu vou pegar essa parte do main, copiar pra cá
+
+80
+00:05:48.560 --> 00:05:53.700
+Aí o início aqui é diferente porque nós vamos fazer um connect microservice
+
+81
+00:05:53.700 --> 00:05:58.360
+E aí eu passo o meu módulo padrão
+
+82
+00:05:58.360 --> 00:06:01.340
+E aqui nós vamos passar algumas opções
+
+83
+00:06:01.340 --> 00:06:08.520
+Então, deixa eu tirar esse lista aqui por enquanto
+
+84
+00:06:08.520 --> 00:06:14.400
+tem que passar que o ep mod importa agora voltando diretório é que agora
+
+85
+00:06:14.400 --> 00:06:20.520
+vem as opções vão ver se ele vai e dar as opções
+
+86
+00:06:27.920 --> 00:06:33.020
+Vou colocar aqui transporte Vai ser transporte lá do pacote de microservices.cafica
+
+87
+00:06:33.020 --> 00:06:35.600
+E aqui eu vou passar as opções
+
+88
+00:06:35.600 --> 00:06:39.360
+Então, com o meu cliente
+
+89
+00:06:39.360 --> 00:06:41.500
+Como que eu vou me comunicar com o Kafka?
+
+90
+00:06:41.700 --> 00:06:43.240
+Como eu estou dentro da rede aqui
+
+91
+00:06:43.240 --> 00:06:44.520
+Ele vai estar rodando, né?
+
+92
+00:06:44.520 --> 00:06:51.280
+Eu posso me comunicar aqui na 9092 Tem tem as duas portas na verdade, acho que essa aqui já vai funcionar.
+
+93
+00:06:51.280 --> 00:06:57.780
+Isso aqui é o ID do grupo de consumidores, na verdade eu nem preciso, ele já delimita um,
+
+94
+00:06:58.280 --> 00:06:59.860
+é somente essa opção aqui mesmo.
+
+95
+00:06:59.980 --> 00:07:03.980
+Então eu pego aqui o meu app, faço um listen para ele poder rodar o meu consumidor.
+
+96
+00:07:05.360 --> 00:07:06.120
+Ficou de bola.
+
+97
+00:07:07.240 --> 00:07:15.240
+Antes que eu rode isso aqui, como eu reiniciei as configurações aqui do meu Kafka,
+
+98
+00:07:15.500 --> 00:07:18.660
+vamos fazer todo o processo de criar o Kafka Connect novamente.
+
+99
+00:07:18.660 --> 00:07:28.160
+Então, vou chegar aqui no meu arquivinho do Kafka Connect, fazer o send request, pronto.
+
+100
+00:07:28.880 --> 00:07:37.140
+Agora eu venho aqui no Red Panda e vejo se o meu carinha está running aqui.
+
+101
+00:07:37.560 --> 00:07:44.840
+Já estou com o microserviço número 1 executando, então ele já tem que voltar aqui com os tópicos, né?
+
+102
+00:07:44.840 --> 00:07:45.860
+E ele já captur voltar aqui com os tópicos, né?
+
+103
+00:07:49.100 --> 00:07:50.400
+E ele já capturou aqui as informações.
+
+104
+00:07:50.980 --> 00:07:52.160
+Show de bola.
+
+105
+00:07:54.860 --> 00:07:55.000
+Então eu tenho, na verdade, eu até coloquei o nome errado, né?
+
+106
+00:07:59.060 --> 00:08:00.700
+O nome do nosso evento tem o nome da tabela também.
+
+107
+00:08:02.340 --> 00:08:07.060
+Então vamos corrigir aqui.
+
+108
+00:08:08.780 --> 00:08:10.060
+Microvideos.categories, beleza.
+
+109
+00:08:11.520 --> 00:08:11.700
+Agora a gente já pode rodar.
+
+110
+00:08:16.500 --> 00:08:18.620
+Então para poder fazer a execução a gente faz um npm run start 2.dev menos menos, menos menos, enter file
+
+111
+00:08:18.620 --> 00:08:22.980
+para poder passar essa opção para o comando do nest e não para o npm.
+
+112
+00:08:28.760 --> 00:08:46.280
+essa opção para o comando do nest e não para o npm, então eu coloco aqui cmd barra kafka ponto cmd para ele rodar apenas o consumidor. Ok. Ele não está rodando aqui nessa porta, então vamos colocar a 29092. a... 29092.
+
+113
+00:08:47.700 --> 00:08:51.860
+Aí agora deu certo.
+
+114
+00:08:56.780 --> 00:09:00.720
+Então eu já tenho aqui toda a comunicação e tudo mais, eu consigo ir lá no Red Panda e ver aqui o meu grupo de consumidor.
+
+115
+00:09:00.720 --> 00:09:04.700
+Como eu não passo nenhuma informação ali, ele vai crer esse NestJS Group Server,
+
+116
+00:09:02.340 --> 00:09:04.740
+consumidor. Como eu não passo nenhuma informação ali, ele vai crer esse nest.js.group.server
+
+117
+00:09:04.740 --> 00:09:06.100
+que é a grupo ali,
+
+118
+00:09:06.260 --> 00:09:08.380
+o grupo de consumidores do nest,
+
+119
+00:09:08.480 --> 00:09:10.460
+do contexto do nest, que eu posso ter vários.
+
+120
+00:09:11.900 --> 00:09:12.420
+Eu vou ter
+
+121
+00:09:12.420 --> 00:09:14.160
+um membro que ele está
+
+122
+00:09:14.160 --> 00:09:16.140
+consumindo ali a questão de
+
+123
+00:09:16.140 --> 00:09:17.400
+categories, né? Então,
+
+124
+00:09:18.200 --> 00:09:19.760
+já está certinho aqui.
+
+125
+00:09:20.520 --> 00:09:21.400
+Agora, pessoal,
+
+126
+00:09:21.760 --> 00:09:24.220
+ele só vai consumir as novas mensagens
+
+127
+00:09:24.220 --> 00:09:25.700
+que chegarem ali.
+
+128
+00:09:26.540 --> 00:09:29.680
+Vamos lá para a...
+
+129
+00:09:30.880 --> 00:09:34.680
+Espera aí, essa aplicação...
+
+130
+00:09:36.240 --> 00:09:39.000
+Esse aqui é o meu microvídeo que eu estou rodando?
+
+131
+00:09:40.480 --> 00:09:41.680
+Deixa eu só ver se é...
+
+132
+00:09:43.620 --> 00:09:44.640
+É esse aqui sim.
+
+133
+00:09:45.800 --> 00:09:48.320
+Quase que eu fecho aqui o projeto.
+
+134
+00:09:49.560 --> 00:09:52.660
+Então vamos chegar aqui e criar uma nova categoria.
+
+135
+00:09:53.960 --> 00:09:54.600
+Pronto.
+
+136
+00:09:55.420 --> 00:09:56.660
+Criou essa nova categoria.
+
+137
+00:09:57.960 --> 00:10:02.720
+E aqui eu tenho a minha mensagem que veio, né?
+
+138
+00:10:02.720 --> 00:10:04.340
+a minha mensagem que veio, né?
+
+139
+00:10:10.120 --> 00:10:13.680
+Eu consigo pegar mais informações sobre essa mensagem colocando aqui o contexto.
+
+140
+00:10:13.680 --> 00:10:21.680
+Eu coloco esse ctx, vai ser o contexto, que é do tipo Kafka Context.
+
+141
+00:10:23.320 --> 00:10:28.840
+Então, vamos colocar aqui também o contexto que foi capturado.
+
+142
+00:10:30.440 --> 00:10:31.400
+Show de bola.
+
+143
+00:10:32.220 --> 00:10:35.720
+Aí ele vai reiniciar, o que eu tenho que tomar cuidado em relação a isso,
+
+144
+00:10:36.100 --> 00:10:38.360
+a qualquer lib que você esteja utilizando,
+
+145
+00:10:39.000 --> 00:10:43.120
+como nós estamos mantendo o mesmo ID do grupo de consumidores,
+
+146
+00:10:43.120 --> 00:10:44.880
+que é esse NestJS group server,
+
+147
+00:10:48.080 --> 00:10:51.460
+ele vai fazer um movimento chamado de rebalancing, então ele vai
+
+148
+00:10:51.460 --> 00:10:56.040
+distribuir os consumidores adequadamente nas partições
+
+149
+00:10:56.040 --> 00:10:59.480
+existentes, apesar de eu ter um consumidor só
+
+150
+00:10:59.480 --> 00:11:03.800
+esse movimento ele demora alguns segundos, então
+
+151
+00:11:03.800 --> 00:11:07.560
+às vezes em desenvolvimento a gente até passa um valor aleatório aqui
+
+152
+00:11:07.560 --> 00:11:12.200
+para poder forçar a execução mais rápida.
+
+153
+00:11:12.280 --> 00:11:13.940
+Vamos aguardar só mais um pouquinho.
+
+154
+00:11:14.860 --> 00:11:17.900
+Para que a gente comece a consumir mensagens de novo,
+
+155
+00:11:18.380 --> 00:11:23.840
+é necessário que apareça ali o Nest Microservices foi iniciado com sucesso, tá?
+
+156
+00:11:24.720 --> 00:11:28.160
+Enquanto ele ficar ali naquele info como ele estava antes, né?
+
+157
+00:11:28.160 --> 00:11:32.220
+Aqui que ele faz o movimento do rebalance, que na verdade ele tá chamando de joined, né?
+
+158
+00:11:33.440 --> 00:11:38.680
+Então agora nós conseguimos mostrar aqui os dois, as duas variáveis.
+
+159
+00:11:38.820 --> 00:11:42.480
+Vamos voltar aqui e fazer mais um insert novamente.
+
+160
+00:11:42.740 --> 00:11:48.320
+Vamos ver o que ele vai mostrar aqui. Então, esse buffer
+
+161
+00:11:48.320 --> 00:11:55.920
+é um buffer do próprio Node que tem a mensagem e o contexto do Kafka vem mais informações.
+
+162
+00:11:56.160 --> 00:12:05.800
+Então, nós temos o tópico que foi recebido, eu recebo tanto o producer quanto o consumer,
+
+163
+00:12:08.780 --> 00:12:11.380
+eu não lembro exatamente a ordem dos parâmetros, mas...
+
+164
+00:12:13.120 --> 00:12:14.320
+Essa aqui é a mensagem, tá?
+
+165
+00:12:19.960 --> 00:12:20.140
+Então, eu tenho aqui, que é uma struct passando esse category ID,
+
+166
+00:12:23.040 --> 00:12:23.740
+então ela vem nesse formato aqui, e o valor vem nesse buffer,
+
+167
+00:12:26.800 --> 00:12:27.720
+porque, por padrão, se eu enviar um JSON normal,
+
+168
+00:12:31.940 --> 00:12:32.480
+ele já vem aqui o objeto JavaScript, eu não preciso fazer nada, eu consigo manipular.
+
+169
+00:12:38.960 --> 00:12:39.600
+Mas como ele está vindo num esqueleto que é baseado ali no schema registry,
+
+170
+00:12:48.360 --> 00:12:51.980
+na hora que ele vai entregar a mensagem aqui para a gente, ele vê, opa, isso aqui não é um JSON que eu consigo manipular, então ele devolve o buffer como é recebido por padrão. A gente consegue até
+
+171
+00:12:51.980 --> 00:12:54.620
+fazer aqui, por exemplo, um message.
+
+172
+00:12:54.620 --> 00:12:57.760
+message.toString
+
+173
+00:12:57.760 --> 00:13:02.340
+Vamos ver o que a gente consegue pegar disso aqui.
+
+174
+00:13:02.420 --> 00:13:08.520
+Eu fiz aqui o save mais uma vez e ele vai demorar mais um pouquinho
+
+175
+00:13:08.520 --> 00:13:16.320
+para poder rebalancear. Então agora já funcionando aqui novamente, vamos fazer mais um envio.
+
+176
+00:13:18.820 --> 00:13:26.780
+E está aqui a mensagem. A mensagem começa daqui pra cá, ó.
+
+177
+00:13:27.300 --> 00:13:36.020
+Então ele vem tudo, parecendo quando a gente tá programando lá pelas primeiras vezes, que mostra os caracteres estranhos, né?
+
+178
+00:13:36.020 --> 00:13:45.880
+Então ele vem aqui algumas informações, o nome da categoria tá aqui, a descrição, mas aí vem algumas coisas do Debezion e etc.
+
+179
+00:13:45.880 --> 00:13:54.760
+A gente pode pegar aqui o formato da mensagem, vamos pegar aqui qual é o último,
+
+180
+00:13:54.760 --> 00:14:02.940
+essa última aqui, que é o offset 12, né? A gente pode até conferir com a mensagem
+
+181
+00:14:02.940 --> 00:14:05.660
+aqui,set 12
+
+182
+00:14:05.660 --> 00:14:12.320
+Então, o corpo da mensagem
+
+183
+00:14:12.320 --> 00:14:14.660
+É esse que tá aqui, né?
+
+184
+00:14:15.120 --> 00:14:16.720
+Aí você fala pra mim
+
+185
+00:14:16.720 --> 00:14:18.120
+Poxa, Luiz, mas
+
+186
+00:14:18.120 --> 00:14:20.260
+Isso aqui é um JSON, né?
+
+187
+00:14:20.300 --> 00:14:21.360
+Óbvio que isso aqui é um JSON
+
+188
+00:14:21.360 --> 00:14:25.460
+Ele tá sendo mostrado no formato de JSON
+
+189
+00:14:25.460 --> 00:14:27.980
+exatamente porque o Red Panda
+
+190
+00:14:27.980 --> 00:14:32.360
+ele tem acesso ao schema registry
+
+191
+00:14:32.360 --> 00:14:36.080
+aí a mensagem que ele está pegando
+
+192
+00:14:36.080 --> 00:14:37.900
+a mensagem ela está toda
+
+193
+00:14:37.900 --> 00:14:40.060
+no outro formato
+
+194
+00:14:40.060 --> 00:14:42.180
+e aí ele já está mostrando aqui o valor
+
+195
+00:14:42.180 --> 00:14:43.780
+já convertido
+
+196
+00:14:43.780 --> 00:14:49.940
+a mensagem que está dentro do Kafka não é exatamente essa aqui, tá?
+
+197
+00:14:50.540 --> 00:14:56.900
+Ela é, na verdade, mais próxima dessa mensagem.
+
+198
+00:15:00.880 --> 00:15:05.900
+Tá? Então, isso aqui esclarece muito de como que as coisas acabam funcionando.
+
+199
+00:15:06.000 --> 00:15:07.780
+Então, tem até o esquema aqui relacionado.
+
+200
+00:15:08.340 --> 00:15:11.080
+Tem esse esquema aqui relacionado.
+
+201
+00:15:13.020 --> 00:15:20.700
+A questão é que, justamente o que eu tinha falado antes, a gente consegue ler mensagens JSON normalmente.
+
+202
+00:15:21.340 --> 00:15:25.420
+Mas mensagens que estão nesse formato aqui, que precisam do esquema registro,
+
+203
+00:15:26.020 --> 00:15:28.100
+aí a história é outra, então a gente
+
+204
+00:15:28.100 --> 00:15:30.120
+vai precisar fazer
+
+205
+00:15:30.120 --> 00:15:31.620
+uma implementação pra poder
+
+206
+00:15:31.620 --> 00:15:34.160
+ler a mensagem com esquema registro, show de bola,
+
+207
+00:15:34.280 --> 00:15:36.180
+então, já temos ali o primeiro exemplo,
+
+208
+00:15:36.320 --> 00:15:38.020
+já aprendemos algumas coisas,
+
+209
+00:15:38.280 --> 00:15:40.240
+então, vamos seguir nossa saga, é isso aí,
+
+210
+00:15:40.720 --> 00:15:41.260
+e até a próxima.
+

@@ -1,0 +1,57 @@
+---
+tipo: aula
+curso: "Full Cycle 3.0"
+disciplina: "Admin catalogo de vídeo - Codeflix - .NET (Back-end)"
+modulo: "Domain Events"
+aula: 5
+titulo: "Testes unitários do DomainEventPublisher"
+duracao: "13:09"
+status: transcrita
+conteudo_id: 10791
+video_id: "58e317b8-806f-4973-9f5e-660e0b14645c"
+temas: []
+---
+
+# Testes unitários do DomainEventPublisher
+
+[Full Cycle 3.0](../../00-full-cycle-3.md) › [Admin catalogo de vídeo - Codeflix - .NET (Back-end)](../f336-admin-catalogo-de-video-codeflix-net-back-end.md) › [Domain Events](f336-m19-domain-events.md)
+
+← [Gerando o evento de Upload de Video](../m19-domain-events/f336-m19-a04-gerando-o-evento-de-upload-de-video.md) · [Implementação do DomainEventPublisher](../m19-domain-events/f336-m19-a06-implementacao-do-domaineventpublisher.md) →
+
+## Transcrição
+
+**[00:00]** Olá pessoal, sejam muito bem-vindos a mais uma aula aqui do nosso curso. Na aula de hoje eu trago pra vocês novamente o diagrama do livro Implementando o Domain Driven Design, do Vaughn Vernon, pra nós compararmos com o que nós desenvolvemos até agora e nós identificarmos quais são os nossos passos pra concluir toda a parte de Domain Events para o admin do catálogo de vídeos. Beleza? Na aula anterior, nós estivemos trabalhando lá no agregado de vídeo emitindo o evento que nós já criamos, que é o Video Uploaded Event. Então, esses dois componentes aqui, Aggregate e Event, já estão prontos, já estão implementados. Nós já temos uma interface para o Event Publisher, temos também interfaces para os Event Handlers, que aqui no caso do diagrama está como Subscriber.
+
+**[00:46]** E por que o Vaughn Vernon deu esse nome de Subscriber, pessoal? Porque nós precisamos de um mecanismo pra que os Event Handlers sejam inscritos dentro do Event Publisher pra manipular determinado tipo de evento. Beleza? Então, temos um tipo de evento e temos os Event Handlers pra aquele tipo de evento específico. Nós temos as interfaces já definidas, porém não temos a implementação nem para o Event Handler e nem para o Event Publisher. E é aqui que nós vamos trabalhar nessa aula. Porém, como nós trabalhamos com o TDD, nós vamos começar primeiro com os testes unitários. Beleza? Então, vamos lá. Vou abrir aqui o meu Visual Studio e eu tenho aqui aberto a nossa interface e Domain Event Publisher, que já foi definida nas aulas anteriores.
+
+**[01:31]** Temos o método publishAsync que retorna uma task e que recebe um Domain Event. Beleza? Então, nós vamos aqui na nossa Solution Explorer, nós vamos no nosso projeto Unit Test e na pasta Application. E por que Application? Porque apesar de a interface do nosso Domain Publisher estar no nosso domínio, quem é responsável por implementar o Domain Publisher é a camada de aplicação. Tá bom? Nós vamos criar aqui uma nova classe chamada DomainEventPublisherTest. Nós vamos transformar essa classe numa classe pública, como todos os outros testes.
+
+**[02:18]** Agora nós criaremos um método assíncrono chamado publishAsync, que é o nome do nosso método que estamos testando. Nós vamos definir aqui o fact e o trait. Eu vou copiar aqui de uma outra classe de teste para nós ganharmos tempo. Beleza? Vamos alterar o displayName aqui para ser publishAsync. E aqui nós vamos colocar DomainEventPublisher. A primeira coisa que nós vamos criar aqui, pessoal, é uma instância do nosso DomainEventPublisher. Claro, é ela que nós precisamos testar. Então nós vamos dar um new DomainEventPublisher.
+
+**[03:03]** Beleza? Nós vamos ter um erro aqui de compilação, porque nós não temos a implementação ainda, e isso é normal. E qual é a dependência que nós temos aqui desse DomainEventPublisher? Bom, como eu já mostrei para vocês, nós precisamos de um esquema, de um mecanismo de inscrições. Então, para um determinado tipo de evento, meu DomainEventPublisher deve sempre chamar esses event handlers. Então como nós podemos fazer isso, pessoal? Bom, nós poderíamos criar métodos aqui para gerenciar todas essas inscrições, porém nós podemos utilizar o ServiceProvider do ASP.NET Core para nós fazermos essa gerência de dependências, essa gestão de dependências e inscrições. E é isso que nós vamos fazer. Aqui eu não vou criar um MOC do ServiceProvider, eu vou criar um novo ServiceProvider.
+
+**[03:50]** Vocês vão ver que é bem simples trabalhar com ele, e vai até nos ajudar a resolver um problema já de cara que nós teríamos se nós estivéssemos utilizando o MOC. Tá bom? Aqui nesse caso é melhor nós trabalharmos direto com a instância do ServiceProvider. Então nós vamos lá. Para criar um ServiceProvider, nós precisamos de uma ServiceCollection. Através dela nós vamos registrar os nossos event handlers, então nós criamos um ServiceProvider a partir da ServiceCollection. Então vamos lá. ServiceCollection, new ServiceCollection. Beleza. E aqui eu já vou criar o nosso ServiceProvider. MyServiceCollection.buildServiceProvider. E nós vamos passar esse ServiceProvider ServiceProvider pra dentro do meu Domain Event Publisher.
+
+**[04:42]** Beleza, e agora nós precisamos inscrever os nossos event handlers. Então nós vamos criar MOC para os event handlers. Nós vamos vir aqui e criar um EventHandlerMOC1 e vamos dar um new MOC de IDomainEventHandler. Qual que seria o Domain Event que nós vamos trabalhar aqui? Bom, nós vamos precisar criar um fake. Nós temos o videoUploadedEvent, porém nós não queremos depender desse evento específico. Vamos criar um evento somente para esse teste, beleza? Nós vamos vir aqui na nossa própria application e vamos adicionar uma nova classe. Essa classe se chamará DomainEventFake.
+
+**[05:31]** Essa classe será pública e essa classe precisa herdar DomainEvent lá do nosso SeedWork no nosso domínio. Beleza, vamos remover os ilusões desnecessários. E aqui nós podemos registrar DomainEventFake. Pessoal, com isso daqui, o nosso publisher já é capaz de entender que sempre que ele receber um DomainEventFake, ele precisa chamar esse DomainEventHandler que é o nosso mock. Beleza? Na verdade, ele não vai entender nesse momento porque nós precisamos adicionar na nossa Service Collection. Então nós vamos adicionar como singleton nós vamos vir aqui EventHandlerMock1.object Por que eu coloquei EventHandlerMock1?
+
+**[06:20]** Porque nós vamos ter um novo EventHandler. Lembrando que para um tipo de evento nós podemos ter mais de um EventHandler, tá bom? E todos eles devem ser chamados. Então é interessante que nós testemos essa característica do nosso EventPublisher. E esse EventHandlerMock2 também será um new mock de DomainEventHandler para um DomainEventFake. Mas pessoal, seria interessante também se nós testarmos mais um terceiro tipo de EventHandler. Porém um EventHandler para um outro tipo de evento. E nesse caso, o nosso DomainEventPublisher também deve ser inteligente o suficiente para não chamar esse novo EventHandler, porque vai ser um novo tipo de evento. Então o que nós vamos fazer aqui? Nós vamos voltar na nossa classe DomainEventFake nós vamos renomear essa classe aqui. Na verdade primeiro eu vou criar uma nova classe e essa classe ela será chamada de forma bem explícita aqui, pra ficar claro qual que é a intenção.
+
+**[07:20]** DomainEventToNotBeHandled Bom, esse event nós não queremos manipulá-lo. E essa classe aqui, nós vamos renomeá-la para ser DomainEventToBeHandled Essa classe em contrapartida este evento, melhor dizendo precisa ser manipulado. Beleza. Temos aqui os dois eventos já definidos. Nós vamos criar um novo EventHandlerMock dessa vez o EventHandlerMock3 porém para o ToNotBeHandled Beleza. E nós vamos registrar todos os três. Então nós vamos registrar nós já temos registrado aqui o primeiro beleza, o primeiro. Vamos registrar o segundo e vamos registrar também o terceiro.
+
+**[08:14]** E agora o que nós precisamos fazer? Nós precisamos chamar de fato o nosso DomainEventPublisher Nós vamos então usar um await aqui e chamarmos o DomainEventPublisher PublishAsync. Olha, o Visual Studio já nos ajudou aqui até com o nome do método. E aqui nós precisamos passar um evento. E qual que seria o evento? Bom, vamos criar aqui um novo evento, certo? For Events NewDomainEvent ToBeHandled Beleza. Nós vamos passar este evento aqui para o nosso DomainEventPublishAsync. E o que nós esperamos que aconteça, pessoal? Nós esperamos que este EventHandler aqui ele precisa que o seu método Handle seja chamado com este evento.
+
+**[09:12]** Vamos verificar aqui porque nós temos um erro, porque nós precisamos passar um CancellationToken. Então, vamos colocar aqui it isAnyCancellationToken CancellationToken Vamos importar CancellationToken Beleza. Ele precisa ter sido chamado pelo menos uma vez. Na verdade exatamente uma vez. Ficou claro aqui, pessoal? Então, este EventHandlerMock1 que foi registrado para o DomainEventToBeHandled precisa ter sido chamado para este evento exatamente uma vez.
+
+**[09:58]** E a mesma coisa para o nosso EventHandler2 Todos os handlers para este evento precisam ser notificados. Porém, quando nós temos event handlers para outro tipo de evento nós esperamos que eles não sejam notificados. Não faz sentido. Eles não precisam saber deste evento. Eles querem saber sobre por exemplo, o DomainEvent ToNotBeHandled Certo? Então, aqui vai ser Never. E aqui a gente pode até colocar it isAny DomainEvent Na verdade aqui é 3 3 e o evento que será manipulado ou que espera que seja manipulado é este daqui.
+
+**[10:48]** Então, beleza. Vamos só quebrar aqui as linhas. E é isso, pessoal. Então, agora nós já temos aqui o nosso DomainEventPublisher com os testes necessários. Beleza? Então, nós estamos verificando se o nosso publisher é capaz de transmitir todos os eventos para os seus respectivos event handlers. Bom, um outro teste que nós podemos fazer aqui é para o caso de nós não termos nenhum event handler registrado para um tipo de evento. Então, eu vou copiar todo este método aqui e eu vou renomeá-lo para o seguinte nome NoActionWhenThereIsNoSubscriber Então, quando eu não tenho nenhum event handler inscrito, não preciso fazer nada, pessoal. Certo?
+
+**[11:40]** Vou só alterar aqui o nosso displayName e agora nós vamos ter, na verdade, dois event handler mock, somente dois. O mock1 para um event handler de DomainEvent ToNotBeHandled e o mock2 exatamente a mesma coisa. Nós não vamos ter um event handler para o nosso DomainEvent ToBeHandled. Beleza? Vamos remover esta linha de código aqui que não precisamos, que é relativo ao nosso handler3 O restante permanece igual, porém agora todos os handlers não serão chamados. Na verdade, nenhum deles será chamado. Então, vamos copiar aqui este trifo de código e vamos fazer o verify também para o handler2.
+
+**[12:32]** E é isso, pessoal. Essa parte aqui de service collection de injeção de dependência é um pouco complexa, porém se nós tivéssemos que fazer isso com método de inscrição com subscribes e tivéssemos que implementar tudo na mão, seria ainda muito mais difícil. Espero que tenha ficado claro. Se não tiver ficado claro, não desista. No próximo episódio aqui, na verdade, na nossa próxima aula nós implementaremos o publishAsync e aí todo esse comportamento e tudo o que nós testamos aqui ficará muito mais claro, tá bom, pessoal? Vejo vocês na aula seguinte.
+
+---
+
+← [Gerando o evento de Upload de Video](../m19-domain-events/f336-m19-a04-gerando-o-evento-de-upload-de-video.md) · [Implementação do DomainEventPublisher](../m19-domain-events/f336-m19-a06-implementacao-do-domaineventpublisher.md) →

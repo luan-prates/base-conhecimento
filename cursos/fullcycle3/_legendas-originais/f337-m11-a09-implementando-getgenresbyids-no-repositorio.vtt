@@ -1,0 +1,310 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.320
+Olá, seja muito bem-vindo a mais uma aula aqui do nosso curso. Na última aula nós
+
+2
+00:00:04.320 --> 00:00:09.160
+implementamos o teste de integração para o GetGamesByIds, porém, para que esse
+
+3
+00:00:09.160 --> 00:00:14.440
+teste passe, nós precisamos implementar um método aqui no JamRepository, que foi o
+
+4
+00:00:14.440 --> 00:00:20.080
+método GetGamesByIds, que nós declaramos na nossa interface na
+
+5
+00:00:20.080 --> 00:00:24.840
+última aula. Então, nós faremos o seguinte, vamos primeiro pensar no que nós
+
+6
+00:00:24.840 --> 00:00:30.560
+precisamos pesquisar aqui nesse método. Nós temos algo semelhante ao operador
+
+7
+00:00:30.560 --> 00:00:35.520
+IN, quando nós estamos trabalhando com o SQL, quando nós estamos trabalhando com o SQL.
+
+8
+00:00:35.520 --> 00:00:40.200
+Então, imagina que nós temos uma lista de IDs e nós queremos fazer uma busca em uma
+
+9
+00:00:40.200 --> 00:00:44.560
+determinada tabela lá no MySQL, onde nós queremos retornar todos os
+
+10
+00:00:44.560 --> 00:00:49.360
+documentos, ou todos os registros, melhor dizendo, que possuem aquela ID. Uma das
+
+11
+00:00:49.360 --> 00:00:54.520
+opções seria nós utilizarmos o IN, o operador IN. E para nós utilizarmos um
+
+12
+00:00:54.520 --> 00:00:58.320
+operação semelhante a essa aqui no Elasticsearch, nós temos uma forma
+
+13
+00:00:58.320 --> 00:01:03.360
+específica. Então, nós vamos primeiro declarar aqui uma variável
+
+14
+00:01:03.360 --> 00:01:09.600
+response, nós vamos trabalhar, claro, com o Elastic Client, deixa eu só declarar
+
+15
+00:01:09.600 --> 00:01:15.240
+esse método como assíncrono. Então, vamos chamar aqui o nosso client, vamos utilizar a
+
+16
+00:01:15.240 --> 00:01:19.840
+Search API, nós vamos aqui retornar uma lista de
+
+17
+00:01:20.480 --> 00:01:26.160
+model e que nós vamos utilizar o nosso seletor.
+
+18
+00:01:26.160 --> 00:01:31.400
+E claro, nós teremos aqui .query, nós queremos fazer uma query, porém essa
+
+19
+00:01:31.400 --> 00:01:35.200
+query é do tipo específico, ela é uma query booleana, uma query onde nós
+
+20
+00:01:35.200 --> 00:01:41.360
+utilizamos esses operadores booleanos. Então, nós vamos declarar aqui que
+
+21
+00:01:41.360 --> 00:01:47.880
+deixa eu declarar aqui certinho, que .bool.
+
+22
+00:01:47.920 --> 00:01:52.920
+Vamos colocar um .b aqui de booleano e nós vamos fazer um filtro. Então, se nós
+
+23
+00:01:52.920 --> 00:01:57.520
+darmos uma olhada aqui, nós temos a opção de fazer filtro. E o filtro que nós
+
+24
+00:01:57.520 --> 00:02:05.520
+queremos fazer, ele é um filtro que compara os termos de um documento, ou que
+
+25
+00:02:05.520 --> 00:02:09.880
+compara um documento com determinados termos. E nós especificamos dessa forma,
+
+26
+00:02:09.880 --> 00:02:17.480
+nós temos aqui terms, onde nós vamos ter um T de terms, beleza? E nós vamos
+
+27
+00:02:17.600 --> 00:02:22.080
+passar o nosso campo, o campo que nós queremos utilizar como comparação, como
+
+28
+00:02:22.080 --> 00:02:28.960
+base de comparação, é o campo id. Então, nós teremos aqui generic.id e nós
+
+29
+00:02:28.960 --> 00:02:33.560
+passamos os termos que estão sendo buscados, chamando novamente terms e nós
+
+30
+00:02:33.560 --> 00:02:40.280
+passamos os ids aqui. E beleza, nós já temos aqui a nossa implementação, deixa eu
+
+31
+00:02:40.280 --> 00:02:45.480
+só ajustar a alimentação, agora sim, e nós podemos aqui simplesmente dar um
+
+32
+00:02:45.480 --> 00:02:54.840
+return response.documents, vamos projetar a nossa lista como uma lista de
+
+33
+00:02:54.840 --> 00:02:59.760
+gêneros, então nós podemos fazer o seguinte, para cada documento
+
+34
+00:02:59.760 --> 00:03:06.040
+chame o método toEntity, já transforma esse documento em uma entidade, em seguida
+
+35
+00:03:06.040 --> 00:03:12.040
+nós damos um toList, beleza? Nós temos um erro aqui, vamos verificar qual é o
+
+36
+00:03:12.040 --> 00:03:16.720
+problema, ah sim, é porque eu acabei removendo o task aqui da assinatura do
+
+37
+00:03:16.720 --> 00:03:20.640
+método, e agora nós já não temos mais nenhum erro, temos aqui simplesmente uma
+
+38
+00:03:20.640 --> 00:03:25.040
+sugestão, um warning, que é para nós colocarmos um cancellation token, né?
+
+39
+00:03:25.040 --> 00:03:29.000
+Repassarmos o cancellation token. Então, vamos fazer isso, vamos passar aqui o
+
+40
+00:03:29.000 --> 00:03:32.920
+cancellation token, e agora nós já não temos mais nenhum warning.
+
+41
+00:03:32.920 --> 00:03:38.560
+Porém, apesar dessa forma aqui dar muito certo, ser uma forma correta, uma
+
+42
+00:03:38.560 --> 00:03:43.840
+forma válida, quando nós trabalhamos com buscas pelo ID, nós temos uma forma
+
+43
+00:03:43.840 --> 00:03:47.920
+mais específica de nós fazermos essa consulta. Então, vou fazer o seguinte, eu
+
+44
+00:03:47.920 --> 00:03:53.560
+vou comentar essa parte de termos aqui, e eu vou fazer a forma mais fácil, que é
+
+45
+00:03:53.560 --> 00:04:02.080
+chamando .ids e passando uma expression aqui, onde nós informamos os
+
+46
+00:04:02.080 --> 00:04:08.240
+valores dos IDs, que são IDs. Então, nós conseguimos simplificar toda essa busca
+
+47
+00:04:08.240 --> 00:04:16.800
+aqui, com o Terms, com a API Terms, através das buscas diretas pelo campo de
+
+48
+00:04:16.800 --> 00:04:22.400
+ID, dessa forma. Então, nós conseguimos aqui fazer a busca pelos IDs, mas eu
+
+49
+00:04:22.400 --> 00:04:27.080
+também gostaria de deixar comentado esse trecho aqui, porque é a forma como nós
+
+50
+00:04:27.080 --> 00:04:32.480
+vamos fazer uma busca em um outro campo, que não seja um campo de ID, certo? Então,
+
+51
+00:04:32.480 --> 00:04:37.440
+nós já temos o nosso repositório implementado, eu acho que eu não tenho o
+
+52
+00:04:37.440 --> 00:04:42.960
+meu Elasticsearch rodando aqui, então eu vou subir o container do Elasticsearch, vou
+
+53
+00:04:42.960 --> 00:04:47.480
+executar os testes, e logo em seguida eu volto com a gravação.
+
+54
+00:04:47.480 --> 00:04:51.720
+Já subi o container, já executei os testes, e nós temos aqui um erro, nós temos uma
+
+55
+00:04:51.720 --> 00:04:57.880
+falha na execução do teste, e eu imagino que o problema seja por conta de algo
+
+56
+00:04:57.880 --> 00:05:01.120
+que nós deveríamos ter executado aqui nos nossos testes. Se nós dermos uma
+
+57
+00:05:01.120 --> 00:05:05.680
+olhada em um outro cenário de teste, o Delete, deixa eu verificar aqui, na
+
+58
+00:05:05.680 --> 00:05:14.760
+verdade o Save, vamos verificar o Save, deixa eu verificar aqui o Search,
+
+59
+00:05:14.760 --> 00:05:21.120
+beleza. No Search, nós temos o Refresh Async. O que acontece? Muitas vezes nós
+
+60
+00:05:21.120 --> 00:05:25.080
+temos aí uma consistência eventual quando nós salvamos os documentos no
+
+61
+00:05:25.080 --> 00:05:29.600
+Elasticsearch, quando nós fazemos o índice desses documentos, indexamos os
+
+62
+00:05:29.600 --> 00:05:35.480
+documentos no Elasticsearch. Para garantir que nós vamos obter todos os
+
+63
+00:05:35.480 --> 00:05:41.000
+documentos salvos, todos os documentos indexados, após uma operação de índice,
+
+64
+00:05:41.000 --> 00:05:47.000
+nós precisamos utilizar esse Refresh Async. Então, eu vou copiar aqui, da
+
+65
+00:05:47.000 --> 00:05:52.640
+forma como nós temos para o Search, tá? Eu vou voltar aqui no nosso GetGermsByDistestes,
+
+66
+00:05:52.640 --> 00:05:57.720
+e aqui depois de indexar, eu já vou dar um Refresh. Vou importar aqui a
+
+67
+00:05:57.720 --> 00:06:01.640
+namespace que eu preciso importar, e beleza. Agora eu vou executar novamente
+
+68
+00:06:01.640 --> 00:06:08.360
+esse teste, e vamos verificar se agora nós corrigimos o problema.
+
+69
+00:06:08.360 --> 00:06:14.640
+O teste está executando, beleza. Executou e passou com sucesso, né? Passou com
+
+70
+00:06:14.640 --> 00:06:18.560
+sucesso é uma redundância. Ele executou e foi executado com sucesso,
+
+71
+00:06:18.560 --> 00:06:23.400
+executou e passou. Então, beleza. Nós temos agora o nosso Use Case, temos os
+
+72
+00:06:23.400 --> 00:06:27.920
+testes unitários para o Use Case, temos o repositório, temos os testes de
+
+73
+00:06:27.920 --> 00:06:32.240
+integração. Agora o que nos resta é começar a trabalhar com os testes em
+
+74
+00:06:32.240 --> 00:06:39.240
+Trend, e fazer a implementação do nosso, da nossa API GraphQL, utilizando, claro,
+
+75
+00:06:39.240 --> 00:06:43.800
+os Data Loaders, que é o objetivo de nós termos criado todas essas classes e esse
+
+76
+00:06:43.800 --> 00:06:48.040
+Use Case GetGermsByDistestes. Eu espero que você esteja gostando e
+
+77
+00:06:48.040 --> 00:06:51.640
+nós nos vemos na nossa próxima aula.
+

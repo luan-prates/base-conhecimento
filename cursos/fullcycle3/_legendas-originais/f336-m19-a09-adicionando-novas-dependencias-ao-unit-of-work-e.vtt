@@ -1,0 +1,562 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.680
+Olá pessoal, sejam muito bem-vindos a mais uma aula aqui do nosso curso e novamente eu
+
+2
+00:00:04.680 --> 00:00:08.760
+trouxe para vocês o diagrama lá do livro Implementando o Domain Driven Design do Von
+
+3
+00:00:08.760 --> 00:00:13.800
+Vernon que tem nos ajudado até aqui e agora nós vamos olhar para este diagrama, identificar
+
+4
+00:00:13.800 --> 00:00:18.440
+o que nós já construímos e identificar também o que ainda falta para nós construirmos.
+
+5
+00:00:18.440 --> 00:00:23.720
+Então aqui do lado esquerdo nós temos o nosso agregado que já consegue criar eventos,
+
+6
+00:00:23.720 --> 00:00:28.280
+nós criamos o método RaiseEvent lá no nosso AggregateRoute, então nós já temos essa
+
+7
+00:00:28.280 --> 00:00:32.840
+parte pronta, nós já estivemos trabalhando também no EventPublisher que recebe um evento
+
+8
+00:00:32.840 --> 00:00:37.280
+de um determinado tipo, verifica quais são os EventHandlers inscritos para aquele tipo
+
+9
+00:00:37.280 --> 00:00:41.280
+de evento e então encaminha este evento para cada um deles.
+
+10
+00:00:41.280 --> 00:00:46.160
+Nós já temos também o nosso EventHandler criado, que no caso aqui fazendo um paralelo
+
+11
+00:00:46.160 --> 00:00:54.200
+com o diagrama seria este ImmediateForwardingSubscriber, este cara é responsável por chamar o nosso
+
+12
+00:00:54.200 --> 00:00:59.000
+MessageProducer, que aqui no diagrama está como MessageQueue, que é uma interface que
+
+13
+00:00:59.000 --> 00:01:02.760
+nós já criamos, que nós já definimos, porém nós não implementamos essa interface
+
+14
+00:01:02.760 --> 00:01:08.600
+ainda no nosso código e este Adapter, este MessageProducer, ele será responsável por
+
+15
+00:01:08.600 --> 00:01:13.520
+enviar os eventos para o WebGMQ, então falta nós criarmos esse componente, porém, talvez
+
+16
+00:01:13.520 --> 00:01:19.040
+vocês já tenham percebido, mas em nenhum lugar do nosso código nós estamos chamando
+
+17
+00:01:19.040 --> 00:01:24.800
+o Publish do nosso EventPublisher, então apesar de aqui no desenho parecer que o agregado
+
+18
+00:01:24.800 --> 00:01:31.160
+é sempre responsável por invocar diretamente o Publish do EventPublisher, muitas vezes
+
+19
+00:01:31.160 --> 00:01:35.120
+não é isso que nós queremos, então no nosso caso pessoal, nós queremos emitir os
+
+20
+00:01:35.120 --> 00:01:40.200
+eventos somente no momento em que nós formos comitar a transação, então pode ser que
+
+21
+00:01:40.200 --> 00:01:45.560
+durante um UseCase, vamos pensar de uma forma genérica, não somente no nosso caso aqui
+
+22
+00:01:45.560 --> 00:01:52.160
+do VideoUploadedEvent, porém pode ter UseCases, pode acontecer de nós trabalharmos em UseCases
+
+23
+00:01:52.160 --> 00:01:57.840
+em que nós tenhamos vários eventos emitidos pelo domínio, nós queremos que esses eventos
+
+24
+00:01:57.840 --> 00:02:04.520
+eles sejam publicados somente no momento de comitar a transação, então tudo deu certo
+
+25
+00:02:04.520 --> 00:02:08.800
+no UseCase, agora basta nós comitarmos, e aí sim, antes de nós darmos o commit lá
+
+26
+00:02:08.800 --> 00:02:14.160
+no nosso Ant Framework, nós vamos emitir todos os eventos gerados pelo domínio, então
+
+27
+00:02:14.160 --> 00:02:20.200
+o lugar certo de nós implementarmos seria lá no nosso Unit of Work, e é isso que nós
+
+28
+00:02:20.200 --> 00:02:25.800
+vamos fazer, é exatamente isso que nós estaremos implementando nessa aula e na aula seguinte,
+
+29
+00:02:25.800 --> 00:02:26.800
+beleza?
+
+30
+00:02:26.800 --> 00:02:33.160
+Então eu vou abrir aqui o Visual Studio, e vamos pensar aqui pessoal, vamos olhar aqui
+
+31
+00:02:33.160 --> 00:02:40.160
+um pouco para o nosso Unit of Work, que está implementado no nosso projeto de infraestrutura,
+
+32
+00:02:40.160 --> 00:02:49.000
+então é o projeto infra.data.if, Ant Framework, e nós temos aqui o nosso commit, beleza?
+
+33
+00:02:49.000 --> 00:02:52.120
+Só que aí nós já podemos imaginar que nós vamos precisar de uma dependência que
+
+34
+00:02:52.120 --> 00:02:58.480
+é o nosso Event Publisher, então nós precisamos vir aqui e adicionar essa dependência, que
+
+35
+00:02:58.480 --> 00:03:04.760
+é o IDomainEventPublisher, nós vamos chamar aqui de Publisher mesmo, e aqui pessoal nós
+
+36
+00:03:04.760 --> 00:03:09.120
+vamos ter uma outra dependência, que vai ser o nosso Logger, porque nós utilizaremos
+
+37
+00:03:09.120 --> 00:03:13.720
+o Logger para logar todas as transações, todos os eventos, e nós temos um controle
+
+38
+00:03:13.720 --> 00:03:17.640
+do que está acontecendo, se nós tivermos algum problema, se nós tivermos que fazer
+
+39
+00:03:17.640 --> 00:03:24.720
+um troubleshoot, nós teremos o Logger aqui para nos ajudar, então eu vou criar aqui
+
+40
+00:03:24.720 --> 00:03:32.320
+uma propriedade do tipo Logger, Logger de Unit of Work, beleza?
+
+41
+00:03:32.320 --> 00:03:38.080
+Essa é a propriedade Logger, e agora nós precisamos de receber as instâncias dessas
+
+42
+00:03:38.080 --> 00:03:46.240
+dependências no nosso construtor, mas primeiro pessoal, eu vou só mudar aqui este construtor,
+
+43
+00:03:46.240 --> 00:03:51.560
+ao invés de ser um Expression Body, ser um Block Body, então nós temos aqui o nosso
+
+44
+00:03:51.560 --> 00:04:05.960
+DBContext, agora nós teremos o nosso IDomainEventPublisher, Publisher, nós teremos também o nosso Logger
+
+45
+00:04:05.960 --> 00:04:09.800
+do Unit of Work, beleza?
+
+46
+00:04:09.800 --> 00:04:17.240
+Nós vamos setar agora todas essas propriedades, Publisher e Logger, e agora pessoal nós temos
+
+47
+00:04:17.240 --> 00:04:22.680
+um problema, porque nós já temos vários testes criados para o Unit of Work, vários
+
+48
+00:04:22.680 --> 00:04:28.600
+testes que referenciam o Unit of Work, então nós precisamos refatorar esses testes para
+
+49
+00:04:28.600 --> 00:04:35.040
+agora enviar as instâncias desses itens aqui que nós precisamos trabalhar, então nós
+
+50
+00:04:35.040 --> 00:04:42.520
+vamos aqui primeiro dar um Build na nossa Solution, para nós identificarmos onde estão
+
+51
+00:04:42.520 --> 00:04:48.000
+acontecendo os problemas, nós temos aqui 30 erros pessoal, será um trabalho um pouco
+
+52
+00:04:48.000 --> 00:04:53.360
+repetitivo, mas quando vocês pegarem a ideia do que nós vamos fazer, vocês conseguem
+
+53
+00:04:53.360 --> 00:04:58.320
+replicar para todos os erros, então às vezes vocês podem até pular para o final da aula
+
+54
+00:04:58.320 --> 00:05:04.280
+se vocês quiserem replicar por conta própria, porque não vai ter muito segredo pessoal,
+
+55
+00:05:04.600 --> 00:05:13.560
+Então nós precisamos de um Domain Event Publisher, e aqui nós estamos no nosso Create Cast Members
+
+56
+00:05:13.560 --> 00:05:18.840
+no projeto Integration Tests, então nós estamos trabalhando com testes de integração,
+
+57
+00:05:18.840 --> 00:05:23.200
+nós precisamos da implementação real aqui, nós não queremos um mock, então é por isso
+
+58
+00:05:23.200 --> 00:05:26.720
+que nós vamos criar um Service Provider, por que pessoal?
+
+59
+00:05:26.720 --> 00:05:32.440
+Porque o nosso Domain Event Publisher, ele depende de um Service Provider, vocês se lembram?
+
+60
+00:05:32.440 --> 00:05:42.400
+Então nós vamos aqui criar primeiro o Service Collection, New Service Collection, nós vamos
+
+61
+00:05:42.400 --> 00:05:48.640
+criar agora um Service Provider a partir desse Service Collection, então nós vamos chamar
+
+62
+00:05:48.640 --> 00:05:54.360
+aqui Service Collection, Build Service Provider, agora sim, nós conseguimos criar o nosso
+
+63
+00:05:54.360 --> 00:06:05.880
+Domain Event Publisher, que é um Domain Event Publisher, e nós conseguimos passar
+
+64
+00:06:05.880 --> 00:06:11.880
+o Service Provider aqui para esse Publisher, beleza, então nós já conseguimos passar
+
+65
+00:06:11.880 --> 00:06:19.080
+aqui o nosso segundo argumento, e nós podemos utilizar também o nosso Service Provider
+
+66
+00:06:19.080 --> 00:06:22.400
+aqui para obter um Logger, certo?
+
+67
+00:06:22.400 --> 00:06:28.960
+Nós podemos vir aqui no Service Collection, dar um addLog, vai adicionar o console.net
+
+68
+00:06:28.960 --> 00:06:35.280
+como Default Logger aqui, nós podemos utilizar, utilizá-lo, nós vamos chamar aqui o nosso
+
+69
+00:06:35.280 --> 00:06:48.120
+Service Provider, e nós vamos obter este Logger através do método GetRequiredService,
+
+70
+00:06:48.120 --> 00:07:02.240
+Logger, e esse Logger, ele é o Logger do IUnit, na verdade do Unit of Work, beleza?
+
+71
+00:07:02.240 --> 00:07:10.360
+Vamos importar aqui o Logger, nós não temos o Logger, vamos tentar identificar aqui o
+
+72
+00:07:10.360 --> 00:07:20.280
+porquê, assim, nós precisamos adicionar aqui um novo símbolo aqui de maior, e agora
+
+73
+00:07:20.280 --> 00:07:29.760
+nós vamos importar o nosso using, Microsoft Extension Logging, Extensions Logging, beleza?
+
+74
+00:07:29.760 --> 00:07:36.760
+Bom, é isso pessoal, para os próximos casos de teste em que nós temos uma dependência
+
+75
+00:07:36.760 --> 00:07:44.360
+do Unit of Work, nós teremos que fazer a mesma coisa, então beleza, aqui nós já
+
+76
+00:07:44.360 --> 00:07:49.960
+não temos mais erro, vamos olhar aqui para o nosso Error List, ou até copiar aqui esse
+
+77
+00:07:49.960 --> 00:07:54.200
+trecho de código pessoal, que vai nos ajudar, beleza?
+
+78
+00:07:54.200 --> 00:08:02.120
+Então vamos lá, temos um outro Unit of Work aqui, continuando nos testes de integração,
+
+79
+00:08:02.120 --> 00:08:10.800
+nós vamos passar primeiro o Event Publisher, agora nós precisamos passar o Service Provider,
+
+80
+00:08:10.800 --> 00:08:25.240
+GetRequiredService, o ILogger, para o nosso Unit of Work, beleza, nós temos um outro
+
+81
+00:08:25.240 --> 00:08:40.000
+erro aqui nesse mesmo arquivo, então, vamos lá, Event Publisher, Service Provider, GetRequiredService,
+
+82
+00:08:40.000 --> 00:08:50.400
+ILogger, Unit of Work, vamos lá, copiando novamente, vamos verificar qual que é o nosso
+
+83
+00:08:50.400 --> 00:08:58.200
+próximo erro, beleza, vou fazer aqui pessoal, para facilitar um pouco, eu vou copiar até
+
+84
+00:08:58.200 --> 00:09:05.480
+mesmo a declaração do nosso Unit of Work aqui, vou copiar tudo isso daqui e vou substituir
+
+85
+00:09:05.480 --> 00:09:13.560
+aqui, só que aqui o nosso Unit of Work na verdade chama UOW, para facilitar, então
+
+86
+00:09:13.560 --> 00:09:23.240
+vou copiar de novo, e aqui embaixo a mesma coisa, ActDbContext, beleza, vamos para a
+
+87
+00:09:23.240 --> 00:09:30.960
+nossa outra classe, nós temos aqui um Unit of Work, vamos só renomear aqui para Unit
+
+88
+00:09:30.960 --> 00:09:38.520
+of Work, beleza, e vamos substituir aqui, só que agora nós temos ao invés de um ActDbContext,
+
+89
+00:09:38.520 --> 00:09:48.360
+um ActDbContext, aqui nós temos o Unit of Work, e é isso, mais um método corrigido
+
+90
+00:09:48.360 --> 00:09:56.720
+pessoal, temos mais três casos aqui, Unit of Work, precisamos corrigir aqui o nome dessa
+
+91
+00:09:56.720 --> 00:10:06.040
+variável, vamos lá, mais um, já vou corrigir aqui o nome da variável, chamá-la de Unit
+
+92
+00:10:06.040 --> 00:10:19.000
+of Work, vou substituir esse trecho de código, beleza, novamente, Unit of Work, Unit of Work,
+
+93
+00:10:19.000 --> 00:10:27.560
+e é isso, mais uma classe corrigida, vamos lá para o nosso próximo arquivo, temos algo
+
+94
+00:10:27.560 --> 00:10:36.880
+similar aqui, ActDbContext, beleza, vamos substituir aqui também, classe corrigida,
+
+95
+00:10:36.880 --> 00:10:42.800
+vamos para a próxima, estamos agora no Update Category Test, mesma coisa pessoal, sem nenhum
+
+96
+00:10:42.800 --> 00:10:51.760
+segredo aqui, copiar e colar, é sempre bom nós fazermos isso aqui olhando caso a caso,
+
+97
+00:10:51.760 --> 00:10:56.840
+porque às vezes nós podemos estar aqui copiando algum trecho de código incorreto, então
+
+98
+00:10:56.840 --> 00:11:01.440
+é bom termos atenção, é um trabalho um pouco repetitivo, mas que precisa ser feito
+
+99
+00:11:01.440 --> 00:11:08.120
+com atenção, beleza, temos ainda 15 erros restantes, 14 erros restantes, então vamos
+
+100
+00:11:08.120 --> 00:11:14.760
+lá, aqui nós já temos uma estrutura um pouquinho diferente, vou deixar eu copiar aqui tudo,
+
+101
+00:11:14.760 --> 00:11:23.840
+e agora vou passar o Unit of Work aqui, e aqui é o ActDbContext, beleza, estamos no
+
+102
+00:11:23.840 --> 00:11:36.000
+Create January Tests, vou copiar todo esse trecho de código aqui, vou substituir aqui,
+
+103
+00:11:36.000 --> 00:11:44.120
+beleza, funcionando, na verdade não, vamos ver aqui, nós esquecemos de copiar algo,
+
+104
+00:11:44.120 --> 00:11:49.320
+vou copiar na verdade pessoal, só esse trecho aqui para nós não termos nenhum problema,
+
+105
+00:11:49.320 --> 00:11:57.800
+então, ActDbContext, beleza, vamos substituir aqui esse Unit of Work pelo Unit of Work que
+
+106
+00:11:57.800 --> 00:12:05.560
+nós criamos, vamos lá pessoal, temos mais um, um erro aqui nesse arquivo, é o último
+
+107
+00:12:05.560 --> 00:12:15.160
+do arquivo, já estamos avançando bem, perfeito, agora nós temos somente mais 11 erros, vou
+
+108
+00:12:15.160 --> 00:12:25.840
+fechar aqui todas essas tabs, vamos lá, eu fechei aqui o arquivo, vamos procurar novamente
+
+109
+00:12:25.840 --> 00:12:31.600
+esses arquivos onde nós estávamos trabalhando, estávamos trabalhando na camada de Application,
+
+110
+00:12:31.600 --> 00:12:39.120
+Use Cases, estávamos no Create January, se eu não me engano, isso aqui, então, vamos
+
+111
+00:12:39.120 --> 00:12:46.080
+de novo copiar esse trecho de código e vamos lá para o Delete January, vamos substituir
+
+112
+00:12:46.080 --> 00:12:57.800
+essa instância pelo nosso Unit of Work que nós acabamos de criar, beleza, a mesma coisa
+
+113
+00:12:57.800 --> 00:13:03.920
+aqui, só atenção pessoal, porque nós temos aqui o ActDbContext sendo passado para dentro
+
+114
+00:13:03.920 --> 00:13:08.520
+do Unit of Work, nós temos que garantir que o Unit of Work que nós estamos criando
+
+115
+00:13:08.520 --> 00:13:13.160
+aqui, também esteja recebendo esse mesmo context, tá bom, porque nós temos aqui
+
+116
+00:13:13.160 --> 00:13:19.800
+em muitos casos um ActDbContext, um AssertDbContext, então às vezes pode acontecer alguma confusão
+
+117
+00:13:19.800 --> 00:13:24.200
+no momento de nós criarmos um novo Unit of Work, e aí quando der erro nós não vamos
+
+118
+00:13:24.200 --> 00:13:28.000
+saber onde está o problema, às vezes nós vamos gastar um determinado tempo para encontrar
+
+119
+00:13:28.000 --> 00:13:36.080
+esse problema, então, somente ter essa atenção, beleza, mais uma classe corrigida, vamos
+
+120
+00:13:36.080 --> 00:13:47.760
+para a próxima, deixa eu copiar aqui esse trecho de código novamente, certo, ActDbContext,
+
+121
+00:13:47.760 --> 00:14:00.880
+certinho, Unit of Work, vamos lá, temos mais alguns erros aqui nessa classe, ActDbContext,
+
+122
+00:14:00.880 --> 00:14:14.480
+perfeito, outro caso de teste, um erro, beleza, vamos substituir a instância do Unit of Work,
+
+123
+00:14:14.480 --> 00:14:32.400
+mais um, substituindo a instância do Unit of Work novamente, temos somente mais dois
+
+124
+00:14:32.400 --> 00:14:57.160
+erros nesse pessoal, substituindo essa instância, criando e colando, e o último pessoal dessa
+
+125
+00:14:57.160 --> 00:15:05.600
+classe, salvando, vamos verificar, temos somente mais três, finalmente finalizando,
+
+126
+00:15:05.600 --> 00:15:15.440
+perdi aqui o trecho de código, mas vou copiar aqui novamente dessa classe CreateDiary, perfeito,
+
+127
+00:15:15.440 --> 00:15:33.640
+vamos lá, Unit of Work DbContext, é um pouquinho diferente, assim, aqui nós vamos precisar
+
+128
+00:15:33.640 --> 00:15:41.040
+substituir o Unit of Work por Unit of Work infra, beleza, está funcionando, vamos copiar
+
+129
+00:15:41.040 --> 00:15:51.600
+todo esse trecho de código aqui e substituir onde nós temos erro aqui embaixo. Pessoal,
+
+130
+00:15:51.600 --> 00:15:59.440
+é isso, é isso, vamos dar um Rebuild na Solution, verificar se nós não quebramos
+
+131
+00:15:59.440 --> 00:16:06.120
+nada, beleza, o Build foi bem sucedido, porém, chegou a hora de nós testarmos, vamos verificar
+
+132
+00:16:06.120 --> 00:16:16.560
+aqui se nós temos algum erro, o Build foi concluído, agora está rodando os testes,
+
+133
+00:16:16.560 --> 00:16:24.520
+bom, já temos alguns erros aqui, uma série de erros, na verdade, né pessoal, vamos verificar
+
+134
+00:16:24.520 --> 00:16:33.440
+aqui se nós conseguimos encontrar o problema, que está relacionado, pessoal, com o nosso
+
+135
+00:16:33.440 --> 00:16:38.040
+Entity Framework e os mapeamentos. Então, na próxima aula, nós vamos corrigir todos
+
+136
+00:16:38.040 --> 00:16:42.720
+esses problemas que nós estamos tendo e todos os nossos testes de integração estarão
+
+137
+00:16:42.720 --> 00:16:47.560
+passando, então, nós vamos conseguir trabalhar lá no nosso Unit of Work, adicionando o nosso
+
+138
+00:16:47.560 --> 00:16:53.080
+Domain Event Publisher e nós, em seguida, trabalharemos no nosso Message Producer, que
+
+139
+00:16:53.080 --> 00:16:58.120
+finalmente será a parte de integração com o Revit MQ, uma das partes mais interessantes
+
+140
+00:16:58.120 --> 00:17:00.760
+deste módulo, por isso, vejo vocês na aula seguinte.
+

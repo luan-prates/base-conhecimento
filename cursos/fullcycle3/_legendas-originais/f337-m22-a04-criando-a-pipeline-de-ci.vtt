@@ -1,0 +1,470 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.800
+Olá, seja muito bem-vindo a mais uma aula aqui do nosso curso, e na aula de hoje nós
+
+2
+00:00:03.800 --> 00:00:08.480
+iremos falar sobre a nossa pipeline de integração contínua, nossa pipeline de
+
+3
+00:00:08.480 --> 00:00:12.960
+CI. E bom, o primeiro passo é nós criarmos um repositório para as nossas
+
+4
+00:00:12.960 --> 00:00:16.440
+imagens. Nós temos aqui, por exemplo, o Docker Hub, que é o nosso repositório
+
+5
+00:00:16.440 --> 00:00:21.200
+público, muito utilizado. Caso você tenha algum outro repositório que você já esteja
+
+6
+00:00:21.200 --> 00:00:26.360
+utilizando aí na sua empresa, ou seja, um repositório para um projeto pessoal, fique
+
+7
+00:00:26.360 --> 00:00:30.360
+à vontade para utilizá-lo, tá. Eu vou utilizar o Docker Hub, é gratuito, eu posso
+
+8
+00:00:30.360 --> 00:00:33.520
+manter o projeto público aqui sem nenhum problema, tá. E é por isso que eu criei
+
+9
+00:00:33.520 --> 00:00:39.040
+esse repositório FC3 API Catálogo de Vídeos, C-Sharp, aqui na
+
+10
+00:00:39.040 --> 00:00:44.120
+minha conta, beleza. Você pode até observar aqui que tem um last push de 35 minutos
+
+11
+00:00:44.120 --> 00:00:49.880
+atrás. E é esse repositório que eu vou utilizar na nossa pipeline de CI. Além
+
+12
+00:00:49.880 --> 00:00:54.680
+disso, é importante observar que nós precisamos dos secrets, tá. Nós precisamos
+
+13
+00:00:54.840 --> 00:01:01.280
+aqui de um Client ID e um Client Secret para que haja essa comunicação entre o
+
+14
+00:01:01.280 --> 00:01:06.320
+GitHub e o Docker Hub, para que a nossa action consiga fazer o
+
+15
+00:01:06.320 --> 00:01:12.160
+push da imagem aqui para o Docker Hub, tá. Você pode utilizar as credenciais
+
+16
+00:01:12.160 --> 00:01:17.160
+utilizadas para o outro projeto que nós criamos, para o Admin, caso você tenha
+
+17
+00:01:17.160 --> 00:01:22.760
+salvo aí o Client ID e o Client Secret. Esse não foi o meu caso, eu não tinha salvo e eu
+
+18
+00:01:22.760 --> 00:01:28.240
+não consigo visualizar isso novamente, por isso eu tive que criar um novo, novos
+
+19
+00:01:28.240 --> 00:01:33.200
+credenciais, né. Então, basta você navegar até o seu, a sua conta.
+
+20
+00:01:33.200 --> 00:01:39.680
+Deixa eu voltar aqui, para nós fazermos novamente. Até a sua conta, My Account, até Security e
+
+21
+00:01:39.680 --> 00:01:44.840
+aqui você pode criar um novo Access Token, beleza. Você pega essas informações e
+
+22
+00:01:44.840 --> 00:01:48.320
+salva essas informações aqui nas configurações do seu repositório no
+
+23
+00:01:48.320 --> 00:01:53.320
+GitHub. Então, se nós observarmos aqui, temos Secrets and Variables, nós podemos
+
+24
+00:01:53.320 --> 00:01:58.320
+navegar até Actions e aqui nós podemos criar os nossos Secrets. É importante
+
+25
+00:01:58.320 --> 00:02:03.480
+também observar este nome, porque nós iremos referenciá-los lá no nosso, no
+
+26
+00:02:03.480 --> 00:02:08.880
+nosso e-mail, beleza. Então, temos aqui Docker Hub Token e Docker Hub User, são
+
+27
+00:02:08.880 --> 00:02:13.480
+os dois Secrets que nós precisamos. Caso o seu repositório não esteja com as
+
+28
+00:02:13.480 --> 00:02:17.360
+Actions habilitadas, você pode habilita-las aqui nas configurações,
+
+29
+00:02:17.360 --> 00:02:22.520
+conforme eu já havia mostrado também no curso anterior, aqui nessa opção de
+
+30
+00:02:22.520 --> 00:02:27.160
+Actions Permissions, beleza. Bom, eu já tenho aqui a minha Action criada, eu já
+
+31
+00:02:27.160 --> 00:02:30.440
+criei anteriormente, para nós não perdermos tempo, já que eu mostrei para
+
+32
+00:02:30.440 --> 00:02:35.480
+você todo esse passo de criação da Pipeline no curso do Admin, eu vou só
+
+33
+00:02:35.480 --> 00:02:41.320
+mostrar para você agora o arquivo que foi criado aqui para essa Pipeline, que é
+
+34
+00:02:41.320 --> 00:02:46.360
+um arquivo muito baseado naquilo que nós criamos também para o projeto do Admin.
+
+35
+00:02:46.960 --> 00:02:51.600
+Primeiro, nós temos aqui as nossas Triggers, tá, então temos a parte do Push, sempre que
+
+36
+00:02:51.600 --> 00:02:55.200
+houver algum Push para as Branches Main, e aqui eu adicionei uma outra Branch que eu
+
+37
+00:02:55.200 --> 00:03:00.560
+estava testando, dev-ci, essa Pipeline vai ser executada. Ou então, sempre que
+
+38
+00:03:00.560 --> 00:03:05.520
+houver um Pull Request para a Branch Main, também será executada essa Pipeline, ou
+
+39
+00:03:05.520 --> 00:03:10.280
+nós teremos a opção também de dar um Trigger manual, tá, nós podemos iniciar
+
+40
+00:03:10.280 --> 00:03:15.080
+essa Pipeline manualmente, colocando aqui o Workflow Dispatch, beleza. Aqui eu tenho
+
+41
+00:03:15.080 --> 00:03:20.520
+simplesmente uma variável, que é a variável Image Name, que é o nome da imagem que eu
+
+42
+00:03:20.520 --> 00:03:26.320
+defini lá no Docker Hub, beleza. Temos agora os nossos Jobs, muito parecidos
+
+43
+00:03:26.320 --> 00:03:34.240
+também com os Jobs que nós criamos ali no Admin, eu tenho primeiro aqui o Job de
+
+44
+00:03:34.240 --> 00:03:40.400
+Teste, onde nós estamos rodando no Ubuntu versão 20.04, coloquei aqui nessa
+
+45
+00:03:40.400 --> 00:03:46.320
+versão porque essa daqui é a versão onde nós temos o Docker Compose disponível, e para
+
+46
+00:03:46.320 --> 00:03:50.560
+manter mais fácil, mais simples, eu mantive aqui essa versão fixa, conforme eu
+
+47
+00:03:50.560 --> 00:03:57.440
+expliquei também em aulas anteriores, tá. Aqui nós temos as Permissões, e temos os
+
+48
+00:03:57.440 --> 00:04:01.720
+Steps, que são bem simples, nós temos aqui um Setup, é importante observar que nós
+
+49
+00:04:01.720 --> 00:04:06.320
+colocamos a versão do .NET na versão 8.0, diferente lá do Admin, que está na versão 6,
+
+50
+00:04:06.920 --> 00:04:12.080
+nós iniciamos os Containers, e aqui você já pode observar uma diferença, eu estou
+
+51
+00:04:12.080 --> 00:04:17.680
+executando o Container do Docker Compose, que está dentro da pasta Integration
+
+52
+00:04:17.680 --> 00:04:23.160
+Tests, mas você pode se lembrar aí, que nós colocamos um Docker Compose dentro do
+
+53
+00:04:23.160 --> 00:04:29.600
+projeto de Shared, daquele projeto compartilhado. Por que eu fiz isso? Bom, eu
+
+54
+00:04:29.600 --> 00:04:33.640
+precisei segregar, tá. Então, se nós navegarmos aqui até a nossa aplicação, você vai
+
+55
+00:04:33.640 --> 00:04:39.680
+observar que eu tenho nesse projeto compartilhado, na verdade, eu removi do
+
+56
+00:04:39.680 --> 00:04:44.600
+projeto compartilhado o Docker Compose, e eu segmentei ele em um Docker Compose no
+
+57
+00:04:44.600 --> 00:04:49.880
+projeto de Testes, e outro Docker Compose no projeto de Teste de Integração, tá.
+
+58
+00:04:49.880 --> 00:04:53.720
+Eu disse primeiro no projeto de Teste, mas é preciso dizer no projeto de Testes e
+
+59
+00:04:53.720 --> 00:04:57.200
+End-to-End. Então, eu tenho aqui um Docker Compose no projeto de Testes e
+
+60
+00:04:57.200 --> 00:05:01.440
+Integração, no projeto de Teste de Integração, somente com o Elasticsearch,
+
+61
+00:05:01.440 --> 00:05:04.840
+porque no projeto de Teste de Integração, nós estamos utilizando somente o Elasticsearch
+
+62
+00:05:04.840 --> 00:05:10.480
+como uma dependência externa. Já aqui no projeto de Teste de End-to-End, eu tenho um
+
+63
+00:05:10.480 --> 00:05:14.800
+Docker Compose com todas aquelas dependências, o Elasticsearch, ZooKeeper,
+
+64
+00:05:14.800 --> 00:05:20.000
+Kafka, e temos esse container aqui também, InitKafka, tá. Então, dessa forma, nós
+
+65
+00:05:20.000 --> 00:05:23.960
+podemos executar ele de forma independente. E por que eu fiz isso? Porque
+
+66
+00:05:23.960 --> 00:05:28.040
+quando eu tentei rodar tudo junto, primeiro que a execução demorou
+
+67
+00:05:28.040 --> 00:05:32.600
+bastante, começou a travar, então sim, eu vi que não seria viável nós executarmos
+
+68
+00:05:32.600 --> 00:05:37.920
+todos os testes na nossa pipeline, uma vez que os runners que nós temos aqui, deixa eu
+
+69
+00:05:37.920 --> 00:05:42.120
+verificar se eu consigo mostrar pra você, nós temos aqui os runners, temos o
+
+70
+00:05:42.120 --> 00:05:48.000
+standard GitHub Hosted Runners e temos o Larger GitHub Hosted Runners, que é só
+
+71
+00:05:48.000 --> 00:05:54.440
+para, está disponível para planos aí Enterprise e para o plano de equipes, né.
+
+72
+00:05:55.040 --> 00:06:00.960
+Então, como eu não tenho esse plano, e a ideia não é pagar e ter um plano para
+
+73
+00:06:00.960 --> 00:06:06.840
+executar esses testes, eu mantivo o standard, que não é suficiente para rodar
+
+74
+00:06:06.840 --> 00:06:11.320
+todos os containers, para rodar os nossos testes, nós temos muita dependência,
+
+75
+00:06:11.320 --> 00:06:14.360
+você pode observar aí, rodando na sua máquina, que provavelmente os testes
+
+76
+00:06:14.360 --> 00:06:20.800
+demoram, então não foi viável rodar aqui nesse standard GitHub Hosted Runners,
+
+77
+00:06:20.920 --> 00:06:26.080
+por isso, eu estou rodando simplesmente os testes de integração e os testes
+
+78
+00:06:26.080 --> 00:06:31.360
+unitários, e não rodo os testes end-to-end, tá, mas é claro que caso você tenha aí a
+
+79
+00:06:31.360 --> 00:06:36.160
+possibilidade de rodar em um runner melhor, uma máquina melhor, faça isso,
+
+80
+00:06:36.160 --> 00:06:40.320
+rode também os testes end-to-end, tá. Então, por enquanto, estamos rodando somente
+
+81
+00:06:40.320 --> 00:06:46.200
+esses dois, integration tests e unit tests, beleza, bom, vamos voltar aqui no
+
+82
+00:06:46.200 --> 00:06:53.480
+nosso arquivo, para nós continuarmos inspecionando, temos aqui, então, a
+
+83
+00:06:53.480 --> 00:06:57.880
+execução desse Docker Compose, que vai rodar somente o Elasticsearch, damos um
+
+84
+00:06:57.880 --> 00:07:01.880
+restore, um build, e testamos, e aqui você pode observar que eu tenho um filtro, tá,
+
+85
+00:07:01.880 --> 00:07:07.240
+eu estou usando um filtro para executar somente os testes onde a namespace não
+
+86
+00:07:07.240 --> 00:07:12.680
+possui HRE testes, certo, dessa forma nós executamos somente unitários e
+
+87
+00:07:12.760 --> 00:07:18.840
+integração. Geramos aqui o report, o relatório, sem nada diferente, já para a
+
+88
+00:07:18.840 --> 00:07:22.680
+parte de build, nós rodamos no Ubuntu latest, sem nenhum problema, porque nós não
+
+89
+00:07:22.680 --> 00:07:27.880
+precisamos do Docker Compose aqui, utilizamos a versão 8.0, novamente, do
+
+90
+00:07:27.880 --> 00:07:34.960
+.NET, criamos aqui a nossa build tag, damos um log, né, logamos aqui as
+
+91
+00:07:34.960 --> 00:07:40.520
+informações necessárias, só para nós acompanharmos mesmo a execução do build,
+
+92
+00:07:40.520 --> 00:07:45.640
+e nós fazemos o login no Docker Hub, e aqui nós utilizamos o Docker Hub User e o
+
+93
+00:07:45.640 --> 00:07:50.600
+Docker Hub Token, que eu mostrei para você há poucos momentos, e aqui nesse ponto nós
+
+94
+00:07:50.600 --> 00:07:55.800
+fazemos o push da nossa imagem lá para o repositório que foi criado, beleza, e
+
+95
+00:07:55.800 --> 00:08:00.120
+dessa forma nós já temos aqui a nossa pipeline definida.
+
+96
+00:08:00.120 --> 00:08:04.200
+Além disso, uma única coisa que eu alterei aqui, é que algumas vezes quando
+
+97
+00:08:04.200 --> 00:08:09.160
+executava os testes, eu tinha alguns erros na parte de busca de castmembers, tá, e eu
+
+98
+00:08:09.160 --> 00:08:13.720
+observei que eu poderia corrigir este erro da seguinte forma, se eu navegar até
+
+99
+00:08:13.720 --> 00:08:21.680
+testes shared, até castmember data generator, beleza, aqui, nós temos sempre
+
+100
+00:08:21.680 --> 00:08:28.960
+aquele problema, né, de precisão de data, e às vezes a gente tem ali um problema na
+
+101
+00:08:28.960 --> 00:08:33.680
+ordenação, que às vezes a ordenação não segue o que nós estávamos esperando, porque a
+
+102
+00:08:33.680 --> 00:08:38.400
+ordenação, ela utiliza aí como um parâmetro a data de criação, e muitas
+
+103
+00:08:38.400 --> 00:08:43.080
+vezes, dependendo da prisão que nós estamos utilizando aqui, esses objetos
+
+104
+00:08:43.080 --> 00:08:48.080
+são criados de forma tão rápida, que a data de criação acaba sendo a mesma, tá, e
+
+105
+00:08:48.080 --> 00:08:51.280
+aí nós não vamos ter o resultado esperado. Para isso, para garantir que a
+
+106
+00:08:51.280 --> 00:08:55.680
+data de criação seja diferente, eu setei o createdAt aqui, depois nós
+
+107
+00:08:55.680 --> 00:09:00.480
+criamos o nosso mod, eu setei manualmente para dateTime e o tcNow, e eu
+
+108
+00:09:00.480 --> 00:09:05.760
+adicionei aqui os minutos de acordo com o índex do nosso select, tá, então dessa
+
+109
+00:09:05.760 --> 00:09:09.320
+forma nós garantimos que o createdAt vai ter uma boa diferença, uma
+
+110
+00:09:09.320 --> 00:09:14.320
+diferença de pelo menos um minuto entre um objeto, entre uma entidade e outra, tá,
+
+111
+00:09:14.320 --> 00:09:19.840
+então foi somente esse ajuste que eu fiz, eu acho que não deixei nada passar aqui,
+
+112
+00:09:19.840 --> 00:09:23.440
+deixa eu conferir, acho que não, acho que é isso,
+
+113
+00:09:23.440 --> 00:09:28.080
+tente executar aí a sua pipeline, cria a pipeline, execute ela aí, verifique se tudo
+
+114
+00:09:28.080 --> 00:09:32.400
+está certo, caso você tenha algum problema, você tem um repositório, você pode conferir
+
+115
+00:09:32.640 --> 00:09:37.680
+tudo que foi criado, caso você não resolva dessa forma, você pode me procurar no
+
+116
+00:09:37.680 --> 00:09:41.840
+fórum, que eu estarei sempre disponível, beleza? Espero que você tenha gostado dessa
+
+117
+00:09:41.840 --> 00:09:46.000
+aula, vejo você na nossa próxima aula!
+

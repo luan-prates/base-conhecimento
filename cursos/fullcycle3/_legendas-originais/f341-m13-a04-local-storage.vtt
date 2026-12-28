@@ -1,0 +1,930 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.720
+Aí você deve estar pensando, poxa tudo bem, agora a gente tem a interface de uma storage, né?
+
+2
+00:00:04.720 --> 00:00:09.320
+Mas eu quero efetivamente armazenar um arquivo, né? Quando eu executar esse use case
+
+3
+00:00:09.320 --> 00:00:12.160
+eu quero ser capaz de armazená-lo em algum lugar.
+
+4
+00:00:12.160 --> 00:00:16.480
+Então eu preciso de alguma forma ter uma implementação de uma storage pra fazer isso.
+
+5
+00:00:16.480 --> 00:00:18.760
+Aí você pensa, poxa, será que então já vou ter que ir lá
+
+6
+00:00:18.760 --> 00:00:21.760
+criar minha conta na AWS, criar minha conta no Google, coisa assim?
+
+7
+00:00:21.760 --> 00:00:26.360
+E a resposta é não, porque tem um, como eu posso dizer, uma certa dica que a gente pode fazer
+
+8
+00:00:26.560 --> 00:00:30.160
+que é a gente pode simplesmente criar uma storage local
+
+9
+00:00:30.160 --> 00:00:34.200
+utilizando o nosso próprio file system pra fazer testes locais.
+
+10
+00:00:34.200 --> 00:00:37.440
+Isso facilita muito, inclusive, muitos projetos que a gente trabalha
+
+11
+00:00:37.440 --> 00:00:40.680
+normalmente a gente sempre tem a opção de, nas configurações do projeto
+
+12
+00:00:40.680 --> 00:00:43.080
+quando a gente está fazendo uma bootstrap ou coisa assim
+
+13
+00:00:43.080 --> 00:00:45.800
+quando o desenvolvedor está rodando aquilo na máquina dele
+
+14
+00:00:45.800 --> 00:00:48.960
+pra não ficar gastando cota da AWS ou da Google
+
+15
+00:00:48.960 --> 00:00:51.680
+ele simplesmente salva aquele arquivo localmente.
+
+16
+00:00:51.680 --> 00:00:53.680
+O próprio Django, se eu não me engano, oferece isso
+
+17
+00:00:53.680 --> 00:00:56.880
+e aqui a gente vai implementar o nosso próprio, tá bom?
+
+18
+00:00:56.880 --> 00:01:01.160
+Então pra fazer isso, a gente vai primeiro vir aqui em Infraestrutura
+
+19
+00:01:01.160 --> 00:01:03.640
+criar uma pastinha chamada Storage, tá bom?
+
+20
+00:01:03.640 --> 00:01:06.880
+Jogar o nosso Abstract Storage Service pra cá
+
+21
+00:01:06.880 --> 00:01:09.360
+porque lembrando que está em Shared aqui
+
+22
+00:01:09.360 --> 00:01:11.680
+e aqui a gente vai criar também um outro cara
+
+23
+00:01:11.680 --> 00:01:15.040
+que vai ser o nosso Local Storage.
+
+24
+00:01:15.040 --> 00:01:17.640
+Então vou colocar aqui localstorage.py
+
+25
+00:01:17.640 --> 00:01:19.480
+Então a gente vai ter o Local Storage
+
+26
+00:01:19.480 --> 00:01:24.480
+ele vai importar de Abstract Storage Service
+
+27
+00:01:25.760 --> 00:01:27.960
+OpenStore, não, Storage Service
+
+28
+00:01:27.960 --> 00:01:30.480
+vou importar ele aqui
+
+29
+00:01:30.480 --> 00:01:33.680
+e ele vai simplesmente ter que seguir a mesma interface
+
+30
+00:01:33.680 --> 00:01:35.920
+bem definida daquele cara, tá bom?
+
+31
+00:01:35.920 --> 00:01:38.880
+Que está essa aqui, só que ele vai ter um pequeno detalhe
+
+32
+00:01:38.880 --> 00:01:41.240
+ele vai ter que ter o que a gente chama de um bucket definido
+
+33
+00:01:41.240 --> 00:01:43.400
+então a gente pode chamar aqui de tmpBucket
+
+34
+00:01:43.400 --> 00:01:45.000
+que é só um bucket temporário
+
+35
+00:01:45.000 --> 00:01:48.280
+eu recomendo que você utilize a pasta barra temp da sua máquina
+
+36
+00:01:48.280 --> 00:01:50.080
+como bucket, que vai ser mais ou menos
+
+37
+00:01:50.080 --> 00:01:53.960
+é como se fosse a raiz daquele nosso serviço de armazenamento
+
+38
+00:01:53.960 --> 00:01:55.280
+então vou colocar aqui algo como
+
+39
+00:01:55.280 --> 00:01:58.720
+//tmp//codeflixStorage
+
+40
+00:01:58.720 --> 00:02:00.720
+e eu quero fazer mais uma coisa nesse construtor
+
+41
+00:02:00.720 --> 00:02:03.080
+quando esse meu Local Storage for inicializado
+
+42
+00:02:03.080 --> 00:02:04.200
+pra ser utilizado
+
+43
+00:02:04.200 --> 00:02:06.000
+ele vai verificar se esse bucket existe
+
+44
+00:02:06.000 --> 00:02:08.120
+e caso não exista, ele vai criar
+
+45
+00:02:08.120 --> 00:02:09.800
+e pra fazer isso é muito fácil
+
+46
+00:02:09.800 --> 00:02:14.320
+eu tenho só o Exists, opa, ifNotExists, né?
+
+47
+00:02:14.320 --> 00:02:16.520
+que é um método do objeto Path, tá bom?
+
+48
+00:02:16.520 --> 00:02:18.800
+dessa nossa biblioteca do Python, PathLib
+
+49
+00:02:18.800 --> 00:02:21.000
+se não existe, eu quero criar
+
+50
+00:02:21.000 --> 00:02:25.280
+então eu vou fazer self.bucket.makeJir
+
+51
+00:02:25.280 --> 00:02:27.800
+e aí parents="true", por quê?
+
+52
+00:02:27.800 --> 00:02:30.080
+porque aí ele vai criar recursivamente
+
+53
+00:02:30.080 --> 00:02:31.520
+porque aqui no nosso caso, caso a gente fizesse
+
+54
+00:02:31.520 --> 00:02:33.720
+//abc//df
+
+55
+00:02:33.720 --> 00:02:36.800
+tudo bem, ele ia criar, ele ia ver se a pasta temp existe
+
+56
+00:02:36.800 --> 00:02:38.640
+se não existe, ele cria
+
+57
+00:02:38.640 --> 00:02:40.200
+mesma coisa aqui, não existe, cria
+
+58
+00:02:40.200 --> 00:02:41.600
+não existe, cria, não existe, cria
+
+59
+00:02:41.600 --> 00:02:42.640
+então assim vai
+
+60
+00:02:42.640 --> 00:02:45.600
+então no nosso caso a gente coloca esse parents="true",
+
+61
+00:02:45.600 --> 00:02:47.360
+e aqui a gente já começa a implementação
+
+62
+00:02:47.360 --> 00:02:48.360
+do nosso bucket
+
+63
+00:02:48.360 --> 00:02:50.480
+e no store, o que eu vou fazer?
+
+64
+00:02:50.480 --> 00:02:52.760
+eu vou pegar um fullPath
+
+65
+00:02:52.760 --> 00:02:56.360
+que vai ser o meu bucket.joinPath
+
+66
+00:02:56.360 --> 00:02:57.440
+filePath
+
+67
+00:02:57.440 --> 00:02:58.880
+ou a gente pode fazer simplesmente
+
+68
+00:02:58.880 --> 00:03:01.360
+self.bucket.barra.filePath
+
+69
+00:03:01.360 --> 00:03:04.640
+lembra que com PathLib a gente pode utilizar essa barrinha
+
+70
+00:03:04.640 --> 00:03:07.040
+então aqui ele tem aquele nosso arquivo, né?
+
+71
+00:03:07.040 --> 00:03:10.240
+//tmp, //codeflix, //sejondefor
+
+72
+00:03:10.240 --> 00:03:12.600
+que foi passado o filePath final, tá bom?
+
+73
+00:03:12.600 --> 00:03:13.880
+então perceba que
+
+74
+00:03:13.880 --> 00:03:14.800
+aqui
+
+75
+00:03:14.800 --> 00:03:17.200
+é o que a nossa camada de aplicação sabia
+
+76
+00:03:17.200 --> 00:03:19.800
+inclusive tá com contrabarra, não sei porquê
+
+77
+00:03:19.800 --> 00:03:23.200
+é o que ela passa pra ele, ela prefixou como ela queria, através de entidades que ela
+
+78
+00:03:23.200 --> 00:03:27.360
+conhecia, vídeos, o 1, 2, 3, 4, 5, 6, o ID do vídeo e o nome do arquivo
+
+79
+00:03:27.360 --> 00:03:29.000
+e aqui atrás é o que o nosso
+
+80
+00:03:29.000 --> 00:03:33.720
+sistema de armazenamento sabe, ele que definiu aqui que o bucket dele
+
+81
+00:03:33.720 --> 00:03:36.280
+vai ser um tmp, codeflix e stories
+
+82
+00:03:36.280 --> 00:03:39.920
+então agora que eu tenho esse fullPath, perceba que ele pode ter pastas
+
+83
+00:03:40.520 --> 00:03:44.720
+no caminho dele, eu vou ter que fazer a mesma coisa que eu fiz lá no nosso
+
+84
+00:03:44.720 --> 00:03:45.520
+construtor
+
+85
+00:03:45.520 --> 00:03:49.240
+só que agora utilizando esse fullPath.parent, tá bom?
+
+86
+00:03:49.240 --> 00:03:51.040
+se ele não existe
+
+87
+00:03:51.040 --> 00:03:52.720
+eu vou mais uma vez criar
+
+88
+00:03:52.720 --> 00:03:54.160
+então self.
+
+89
+00:03:54.160 --> 00:03:58.040
+opa, desculpa, self não, fullPath.makeDir
+
+90
+00:03:58.040 --> 00:03:58.800
+parent
+
+91
+00:03:58.800 --> 00:04:00.760
+igual a true
+
+92
+00:04:00.760 --> 00:04:04.760
+prontinho, assim eu tô criando aqui o meu caminho
+
+93
+00:04:04.760 --> 00:04:07.200
+com um detalhe, na verdade eu coloquei o fullPath aqui
+
+94
+00:04:07.200 --> 00:04:11.320
+mas o fullPath tá incluindo o nome do arquivo, eu não quero tentar criar essa
+
+95
+00:04:11.320 --> 00:04:13.200
+pasta aqui né, então eu quero criar
+
+96
+00:04:13.200 --> 00:04:15.160
+a pasta até o
+
+97
+00:04:15.160 --> 00:04:18.960
+a pasta raiz ou pai desse meu arquivo, então pra fazer isso
+
+98
+00:04:18.960 --> 00:04:22.120
+eu venho aqui, fullPath.parent
+
+99
+00:04:22.120 --> 00:04:23.480
+ponto
+
+100
+00:04:23.480 --> 00:04:24.720
+makeDir
+
+101
+00:04:24.720 --> 00:04:28.040
+então foi a mesma coisa, inclusive o compiler já tinha me corrigido aqui em cima e eu não
+
+102
+00:04:28.040 --> 00:04:30.600
+percebi, tá bom, então eu verifico se
+
+103
+00:04:30.600 --> 00:04:34.000
+o parent do fullPath que eu passei existe
+
+104
+00:04:34.000 --> 00:04:37.080
+porque é claro que esse meu arquivo aqui não vai existir ainda
+
+105
+00:04:37.080 --> 00:04:41.640
+e se esse parent não existe, eu crio todas as pastas até ele, tá bom?
+
+106
+00:04:41.640 --> 00:04:45.240
+então claro que isso aqui foi uma tentativa e erro, tá bom gente, quanto eu fui fazendo
+
+107
+00:04:45.240 --> 00:04:49.000
+é aqui só eu tô facilitando pra gente, pra gente não perder tanto tempo assim
+
+108
+00:04:49.000 --> 00:04:50.360
+e agora o que eu vou fazer?
+
+109
+00:04:50.360 --> 00:04:52.560
+eu vou simplesmente abrir um arquivo
+
+110
+00:04:52.560 --> 00:04:55.000
+nesse fullPath
+
+111
+00:04:55.000 --> 00:04:59.920
+eu vou abrir como escrita binária, tá bom, então wb, white, right e binary
+
+112
+00:04:59.920 --> 00:05:02.760
+como eu posso chamar aqui de file ou qualquer coisa assim
+
+113
+00:05:02.800 --> 00:05:05.400
+e eu vou simplesmente escrever nesse arquivo
+
+114
+00:05:05.400 --> 00:05:06.280
+então olha só
+
+115
+00:05:06.280 --> 00:05:07.800
+eu tô pegando o conteúdo
+
+116
+00:05:07.800 --> 00:05:09.000
+que eu recebi
+
+117
+00:05:09.000 --> 00:05:13.760
+eu tô abrindo com right binary um novo arquivo, tá bom, então se esse cara não
+
+118
+00:05:13.760 --> 00:05:14.400
+existir
+
+119
+00:05:14.400 --> 00:05:18.000
+ele vai ser criado, então ele vai criar direitinho um vídeo.mp4
+
+120
+00:05:18.000 --> 00:05:20.160
+e por fim eu escrevo o conteúdo binário
+
+121
+00:05:20.160 --> 00:05:21.680
+que tava no meu arquivo inicial
+
+122
+00:05:21.680 --> 00:05:25.080
+para esse meu arquivo vídeo.mp4
+
+123
+00:05:25.080 --> 00:05:28.320
+e aí aqui se a gente quiser a gente pode retornar alguma coisa, mas como eu não falei
+
+124
+00:05:28.320 --> 00:05:30.160
+que retornava nada, deixa eu confirmar
+
+125
+00:05:30.160 --> 00:05:32.120
+na nossa interface aqui
+
+126
+00:05:32.120 --> 00:05:36.560
+beleza, ele não retorna nada, então aqui eu não vou retornar nada, eu vou só escrever
+
+127
+00:05:36.560 --> 00:05:37.920
+e é isso, pronto
+
+128
+00:05:37.920 --> 00:05:40.200
+e assim eu terminei a implementação
+
+129
+00:05:40.200 --> 00:05:41.760
+de um localStorage
+
+130
+00:05:41.760 --> 00:05:44.240
+será que esse cara funciona mesmo? vamos fazer um teste?
+
+131
+00:05:44.240 --> 00:05:45.840
+vamos fazer o seguinte
+
+132
+00:05:45.840 --> 00:05:48.240
+eu vou limpar aqui tudo
+
+133
+00:05:48.240 --> 00:05:52.560
+eu vou tentar importar esse cara aqui no nosso terminal
+
+134
+00:05:52.560 --> 00:05:56.640
+então localStorage, então vamos abrir aqui um ipython
+
+135
+00:05:56.640 --> 00:05:59.920
+vamos ver o caminho dele
+
+136
+00:05:59.920 --> 00:06:06.400
+vamos lá, from source.shared, o core.shared, é isso?
+
+137
+00:06:06.400 --> 00:06:07.800
+deixa eu confirmar
+
+138
+00:06:07.800 --> 00:06:08.920
+source
+
+139
+00:06:08.920 --> 00:06:11.000
+core.shared
+
+140
+00:06:11.000 --> 00:06:14.640
+beleza, shared.infrastructure
+
+141
+00:06:14.640 --> 00:06:18.320
+.storage
+
+142
+00:06:18.320 --> 00:06:20.240
+.localStorage
+
+143
+00:06:20.240 --> 00:06:22.280
+import localStorage
+
+144
+00:06:22.280 --> 00:06:24.080
+então vamos importar esse cara aqui
+
+145
+00:06:24.080 --> 00:06:25.440
+funcionou, beleza
+
+146
+00:06:25.440 --> 00:06:27.240
+agora vamos fazer o seguinte
+
+147
+00:06:27.240 --> 00:06:30.280
+eu vou criar aqui o storage
+
+148
+00:06:30.280 --> 00:06:32.640
+igual ao localStorage, não vou passar nada
+
+149
+00:06:32.640 --> 00:06:33.880
+funcionou também
+
+150
+00:06:33.880 --> 00:06:38.200
+vamos ver o que tem, vou abrir mais uma janela aqui, lá no meu tmp
+
+151
+00:06:38.200 --> 00:06:40.680
+vamos lá para o cd bar tmp
+
+152
+00:06:40.680 --> 00:06:41.680
+olha só
+
+153
+00:06:41.680 --> 00:06:45.800
+na verdade aqui já existia, vou provar pra vocês que não tinha nada
+
+154
+00:06:45.800 --> 00:06:49.240
+deletei essa parte, codefix storage
+
+155
+00:06:49.240 --> 00:06:54.080
+e agora eu vou executar de novo, cadê o meu terminal?
+
+156
+00:06:54.080 --> 00:06:56.000
+eu vou executar de novo esse cara
+
+157
+00:06:56.000 --> 00:06:58.960
+teoricamente eu inicializei, é para ele criar
+
+158
+00:06:58.960 --> 00:07:00.120
+uma pasta lá
+
+159
+00:07:00.120 --> 00:07:03.760
+vamos ver se criou, olha só, criou a codefix storage, perfeito
+
+160
+00:07:03.760 --> 00:07:07.960
+ela tem alguma coisa? codefix storage, ls, nada
+
+161
+00:07:07.960 --> 00:07:09.880
+vou dar um ls aqui de novo, nadinha
+
+162
+00:07:09.880 --> 00:07:12.000
+beleza, então vamos voltar aqui para o nosso
+
+163
+00:07:12.000 --> 00:07:15.480
+o que eu quero fazer? eu quero fazer um storage.store
+
+164
+00:07:15.480 --> 00:07:17.000
+e eu vou passar meu file path
+
+165
+00:07:17.000 --> 00:07:18.880
+poderia ser tipo videos barra
+
+166
+00:07:18.880 --> 00:07:20.120
+123123
+
+167
+00:07:20.120 --> 00:07:21.040
+barra
+
+168
+00:07:21.040 --> 00:07:23.360
+video.mp4
+
+169
+00:07:23.360 --> 00:07:24.640
+esse é o meu file path
+
+170
+00:07:24.640 --> 00:07:27.240
+qual que é o conteúdo dele? vai ser um conteúdo qualquer
+
+171
+00:07:27.240 --> 00:07:28.760
+de binário, tá bom
+
+172
+00:07:28.760 --> 00:07:31.280
+e o contents type eu vou falar que é
+
+173
+00:07:31.280 --> 00:07:34.480
+video barra mp4
+
+174
+00:07:34.480 --> 00:07:38.480
+dei um store, ele não deu erro, vamos ver aqui o que aconteceu
+
+175
+00:07:38.480 --> 00:07:41.880
+ele criou a pasta videos, cd videos, entrei
+
+176
+00:07:41.880 --> 00:07:44.800
+criou a pasta 123, cd 123, entrei
+
+177
+00:07:44.800 --> 00:07:48.200
+tem aqui o meu video mp4, mas é claro que ele não vai funcionar
+
+178
+00:07:48.200 --> 00:07:51.680
+porque eu criei um arquivo binário de qualquer forma, ele não está codificado
+
+179
+00:07:51.680 --> 00:07:55.520
+corretamente, então ele vai falar, olha só, não conseguiu abrir esse arquivo
+
+180
+00:07:55.520 --> 00:07:56.320
+mas
+
+181
+00:07:56.320 --> 00:07:58.880
+funcionou como esperado, eu consegui
+
+182
+00:07:58.880 --> 00:08:01.320
+criar um arquivo utilizando esse meu local storage
+
+183
+00:08:01.320 --> 00:08:03.760
+e aí mais pra frente a gente vai ver justamente
+
+184
+00:08:03.760 --> 00:08:05.240
+como utilizar
+
+185
+00:08:05.240 --> 00:08:08.800
+esse cara aqui, local storage, no nosso use case
+
+186
+00:08:08.800 --> 00:08:12.120
+a gente vai fazer um upload utilizando o postman, tá bom
+
+187
+00:08:12.120 --> 00:08:14.200
+e outra coisa que eu queria mostrar pra vocês
+
+188
+00:08:14.200 --> 00:08:17.200
+eu até tenho o código pronto, só acho que eu não coloquei aqui
+
+189
+00:08:17.200 --> 00:08:20.200
+mas eu vou copiar de onde eu tenho
+
+190
+00:08:20.200 --> 00:08:24.320
+ah não, e caso eu estivesse utilizando o google cloud storage, por exemplo, você vai ver
+
+191
+00:08:24.320 --> 00:08:25.720
+olha como é simples
+
+192
+00:08:25.720 --> 00:08:29.360
+o nosso use case continua sem saber de nada, digamos assim, porque ele recebe esse
+
+193
+00:08:29.360 --> 00:08:30.680
+cara como dependência
+
+194
+00:08:30.680 --> 00:08:34.320
+e finge que você tem aqui um gcsstorage.py
+
+195
+00:08:34.320 --> 00:08:36.760
+e tá aqui um exemplo de código dele
+
+196
+00:08:36.760 --> 00:08:39.520
+deixa eu só corrigir o importe aqui dele
+
+197
+00:08:39.520 --> 00:08:43.560
+acho que é abstract storage service que eu chamei, né
+
+198
+00:08:43.560 --> 00:08:45.080
+beleza, corrigi o importe dele
+
+199
+00:08:45.080 --> 00:08:46.320
+perceba só aqui ó
+
+200
+00:08:46.320 --> 00:08:48.000
+eu tenho essa implementação
+
+201
+00:08:48.040 --> 00:08:51.400
+e é claro que a gente tem que fazer só a parte específica do google cloud storage
+
+202
+00:08:51.400 --> 00:08:54.840
+que é de autenticação, de como ele cria um bucket e tudo mais
+
+203
+00:08:54.840 --> 00:08:56.200
+mas perceba que
+
+204
+00:08:56.200 --> 00:08:58.120
+como a gente tem uma interface bem definida
+
+205
+00:08:58.120 --> 00:08:59.760
+olha só, a gente tem aqui o store
+
+206
+00:08:59.760 --> 00:09:03.800
+eu botei aqui um código qualquer só, que é criar um blob, que é um conceito do próprio
+
+207
+00:09:03.800 --> 00:09:04.480
+google
+
+208
+00:09:04.480 --> 00:09:07.840
+se não tiver content-type eu coloquei pra ele tentar adiviar o content-type
+
+209
+00:09:07.840 --> 00:09:09.120
+utilizando mimetypes
+
+210
+00:09:09.120 --> 00:09:09.920
+e por fim
+
+211
+00:09:09.920 --> 00:09:13.280
+faz um upload pra esse cara, e aqui no caso eu tô até retornando uma url, mas não
+
+212
+00:09:13.280 --> 00:09:15.600
+precisaria, se não quisesse, opa
+
+213
+00:09:15.600 --> 00:09:16.640
+e algo assim
+
+214
+00:09:16.640 --> 00:09:19.840
+então o interessante é você perceber que você está respeitando aquela interface
+
+215
+00:09:19.840 --> 00:09:21.560
+então posso trocar de local storage
+
+216
+00:09:21.560 --> 00:09:23.560
+para uma google cloud storage
+
+217
+00:09:23.560 --> 00:09:24.520
+como eu quiser
+
+218
+00:09:24.520 --> 00:09:26.680
+desde que a interface esteja sendo respeitada
+
+219
+00:09:26.680 --> 00:09:28.960
+e é isso que normalmente acontece quando a gente tem
+
+220
+00:09:28.960 --> 00:09:33.080
+o nosso aplicação sendo deployada na nossa máquina local, estaria utilizando uma local storage
+
+221
+00:09:33.080 --> 00:09:36.440
+e quando ela tá no ambiente, na nuvem, digamos assim, a gente utilizaria
+
+222
+00:09:36.440 --> 00:09:38.440
+por exemplo, um google cloud storage
+
+223
+00:09:38.440 --> 00:09:41.840
+então só deixei esse exemplo aqui, tá bom, não vou ficar aqui fazendo a parte de
+
+224
+00:09:41.840 --> 00:09:45.440
+configuração do google cloud storage, mas o código vai estar comitado também na
+
+225
+00:09:45.440 --> 00:09:46.280
+nossa branch
+
+226
+00:09:46.280 --> 00:09:50.240
+e deixei até aqui um link pra autenticação, como fazer autenticação
+
+227
+00:09:50.240 --> 00:09:52.840
+com o google cloud storage, beleza
+
+228
+00:09:52.840 --> 00:09:56.520
+então é isso que eu queria falar com vocês, essa estratégia de você criar
+
+229
+00:09:56.520 --> 00:09:59.120
+uma implementação pra sua interface
+
+230
+00:09:59.120 --> 00:10:02.560
+mesmo que seja só para testes no seu ambiente de desenvolvimento
+
+231
+00:10:02.560 --> 00:10:04.320
+mas facilita bastante a nossa vida
+
+232
+00:10:04.320 --> 00:10:07.520
+e na próxima aula a gente vai colocar essa implementação em prática
+

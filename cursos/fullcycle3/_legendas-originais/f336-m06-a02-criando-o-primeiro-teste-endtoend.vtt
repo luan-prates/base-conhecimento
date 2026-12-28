@@ -1,0 +1,3078 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.200
+Fala pessoal, tudo bom? Seja muito bem-vindo e muito bem-vinda a mais uma aula.
+
+2
+00:00:04.200 --> 00:00:06.800
+E bom, a gente vai dar prosseguimento com o nosso capítulo 5 aí.
+
+3
+00:00:06.800 --> 00:00:11.800
+A gente ainda está atacando a camada interface adapters, que é, na verdade, a última camada que a gente vai atacar.
+
+4
+00:00:11.800 --> 00:00:17.000
+E, porém, a gente está atacando a parte de cima, a parte ali da API, conforme a gente falou na última aula.
+
+5
+00:00:17.000 --> 00:00:20.400
+E, bom, vamos lá. Na verdade, a gente vai continuar seguindo com o TDD.
+
+6
+00:00:20.400 --> 00:00:23.000
+A gente vai primeiro fazer o teste, depois fazer o código.
+
+7
+00:00:23.000 --> 00:00:26.000
+Porém, agora vai ser um TDD com o nosso teste end-to-end, né?
+
+8
+00:00:26.000 --> 00:00:28.600
+O que o teste end-to-end tem de diferente do teste de integração?
+
+9
+00:00:28.600 --> 00:00:30.600
+A gente já falou lá no começo desse módulo, né?
+
+10
+00:00:30.600 --> 00:00:33.600
+O teste end-to-end, ele vai de ponta a ponta.
+
+11
+00:00:33.600 --> 00:00:38.200
+Ele entra ali pela API, pelo próprio input da API, né? Do controller, né?
+
+12
+00:00:38.200 --> 00:00:41.600
+Pelo próprio input da API, como se fosse a aplicação rodando ali, na verdade.
+
+13
+00:00:41.600 --> 00:00:43.200
+Mas, de vez em quando, a gente coloca ela para rodar.
+
+14
+00:00:43.200 --> 00:00:47.600
+A gente vai utilizar o nosso Web Server Factory para colocar a aplicação de fato para rodar.
+
+15
+00:00:47.600 --> 00:00:50.200
+E chamar ela, bater no endpoint.
+
+16
+00:00:50.200 --> 00:00:53.000
+E a gente vai fazer todo o caminho até o banco.
+
+17
+00:00:53.000 --> 00:00:55.600
+A gente vai tratar de duas maneiras o banco aqui.
+
+18
+00:00:55.600 --> 00:00:57.600
+A gente vai também utilizar o banco em memória.
+
+19
+00:00:57.600 --> 00:00:59.600
+Vai começar com o banco em memória.
+
+20
+00:00:59.600 --> 00:01:03.600
+E, na sequência, a gente vai passar para um banco em container, utilizando o Docker aí.
+
+21
+00:01:03.600 --> 00:01:04.600
+Beleza?
+
+22
+00:01:04.600 --> 00:01:10.600
+Mas, na verdade, o teste end-to-end tem várias linhas de pensamento aí.
+
+23
+00:01:10.600 --> 00:01:13.600
+Algumas pessoas gostam de deixar em memória para executar mais rápido.
+
+24
+00:01:13.600 --> 00:01:17.600
+Algumas pessoas gostam de deixar ele em um banco com container
+
+25
+00:01:17.600 --> 00:01:20.600
+para ficar o mais fiel possível ao ambiente de produção.
+
+26
+00:01:20.600 --> 00:01:23.600
+Claro, o ambiente de produção não vai ser um container.
+
+27
+00:01:23.600 --> 00:01:25.600
+Talvez seja, mas, na maioria das vezes, não é.
+
+28
+00:01:25.600 --> 00:01:28.600
+O ideal é que, às vezes, seja um serviço de banco ali.
+
+29
+00:01:28.600 --> 00:01:34.600
+E esse banco em container fica muito mais próximo do banco real,
+
+30
+00:01:34.600 --> 00:01:37.600
+o banco em produção, do que o banco em memória.
+
+31
+00:01:37.600 --> 00:01:38.600
+Então, varia.
+
+32
+00:01:38.600 --> 00:01:40.600
+Tem algumas pessoas que fazem de um jeito, algumas pessoas que fazem de outro.
+
+33
+00:01:40.600 --> 00:01:42.600
+Aqui eu vou mostrar as duas maneiras.
+
+34
+00:01:42.600 --> 00:01:45.600
+Aí você vê o seu cenário, vê os trade-offs.
+
+35
+00:01:45.600 --> 00:01:50.600
+O banco em container, com certeza, vai ser um pouco mais lento do que o banco em memória.
+
+36
+00:01:50.600 --> 00:01:53.600
+Porque vai acabar saindo de um host e indo até o banco.
+
+37
+00:01:53.600 --> 00:01:55.600
+O banco em memória já é mais rápido.
+
+38
+00:01:55.600 --> 00:02:00.600
+Porém, o banco em container é muito mais semelhante ao ambiente de produção,
+
+39
+00:02:00.600 --> 00:02:04.600
+onde vai ser um banco separado da sua aplicação e assim por diante.
+
+40
+00:02:04.600 --> 00:02:05.600
+Ok?
+
+41
+00:02:05.600 --> 00:02:08.600
+Bom, então vamos lá. Vamos criar aqui o nosso projeto.
+
+42
+00:02:08.600 --> 00:02:12.600
+Vou copiar o nome desse carinha aqui, só para facilitar.
+
+43
+00:02:12.600 --> 00:02:13.600
+Vamos lá.
+
+44
+00:02:13.600 --> 00:02:16.600
+Add on a new project.
+
+45
+00:02:17.600 --> 00:02:19.600
+Vamos procurar aqui o XUnit.
+
+46
+00:02:19.600 --> 00:02:21.600
+XUnitProject.
+
+47
+00:02:21.600 --> 00:02:23.600
+C Sharp, XUnitTestProject.
+
+48
+00:02:23.600 --> 00:02:25.600
+Isso mesmo.
+
+49
+00:02:25.600 --> 00:02:27.600
+A gente vai chamar ele aqui.
+
+50
+00:02:27.600 --> 00:02:32.600
+Vai ser end-to-end-tests.
+
+51
+00:02:32.600 --> 00:02:33.600
+Ok?
+
+52
+00:02:33.600 --> 00:02:36.600
+A gente vai colocar ele lá dentro do nosso testes aqui.
+
+53
+00:02:36.600 --> 00:02:38.600
+Beleza.
+
+54
+00:02:38.600 --> 00:02:39.600
+Ok também.
+
+55
+00:02:39.600 --> 00:02:41.600
+Então, vamos lá.
+
+56
+00:02:41.600 --> 00:02:43.600
+.NET 6, vamos manter.
+
+57
+00:02:46.600 --> 00:02:47.600
+Beleza.
+
+58
+00:02:47.600 --> 00:02:48.600
+Criou aqui.
+
+59
+00:02:48.600 --> 00:02:51.600
+Vou só apagar esse carinha.
+
+60
+00:02:51.600 --> 00:02:52.600
+Ok.
+
+61
+00:02:52.600 --> 00:02:57.600
+Bom, aqui a gente vai seguir com algumas coisas iguais que a gente teve nos outros.
+
+62
+00:02:57.600 --> 00:03:02.600
+Até aqui vai surgir alguns pontos de intersecção entre todos os projetos,
+
+63
+00:03:02.600 --> 00:03:05.600
+que a gente pode até pensar em criar um quarto projeto aqui,
+
+64
+00:03:05.600 --> 00:03:11.600
+que seria um shared, um compartilhado, um testes compartilhado.
+
+65
+00:03:11.600 --> 00:03:14.600
+Então, bom, vai ficar um pouco mais evidente conforme a gente for fazendo.
+
+66
+00:03:14.600 --> 00:03:20.600
+E cabe esse refactor aí com certeza para facilitar um pouco o dia-a-dia,
+
+67
+00:03:20.600 --> 00:03:21.600
+a manutenção dos testes.
+
+68
+00:03:21.600 --> 00:03:25.600
+Aqui talvez a gente não vai refatorar certinho, mas com certeza no dia-a-dia
+
+69
+00:03:25.600 --> 00:03:29.600
+cabe de você ver o que compensa você juntar em um lugar só.
+
+70
+00:03:29.600 --> 00:03:32.600
+Por exemplo, teve muitas regras ali da categoria,
+
+71
+00:03:32.600 --> 00:03:34.600
+do nome da categoria como ele é gerado,
+
+72
+00:03:34.600 --> 00:03:36.600
+que a gente duplicou em vários pontos.
+
+73
+00:03:36.600 --> 00:03:39.600
+A gente poderia talvez criar um pacote unificado de todos os testes aqui
+
+74
+00:03:39.600 --> 00:03:41.600
+e unificar depois esse cara lá.
+
+75
+00:03:41.600 --> 00:03:43.600
+Então, de lá a gente puxa para os nossos testes,
+
+76
+00:03:43.600 --> 00:03:46.600
+porque se as regras de nomenclatura que eu falo,
+
+77
+00:03:46.600 --> 00:03:49.600
+aquelas regras de descrição tem que ter tantos caracteres,
+
+78
+00:03:49.600 --> 00:03:52.600
+título tem que ter no mínimo dois, na verdade no mínimo três,
+
+79
+00:03:52.600 --> 00:03:54.600
+aí no máximo 255,
+
+80
+00:03:54.600 --> 00:03:57.600
+essas regras se mudarem, a gente muda somente naquele local.
+
+81
+00:03:57.600 --> 00:04:01.600
+Bom, criei o nosso end-to-end, vamos pegar ele.
+
+82
+00:04:01.600 --> 00:04:03.600
+A gente já excluiu aquela classe que estava aqui.
+
+83
+00:04:03.600 --> 00:04:05.600
+Vamos adicionar uns carinhas aqui.
+
+84
+00:04:05.600 --> 00:04:08.600
+Primeiro eu vou criar uma nova caixinha aqui,
+
+85
+00:04:08.600 --> 00:04:11.600
+que vai ser a API, onde vão ficar os testes da nossa API.
+
+86
+00:04:12.600 --> 00:04:14.600
+A API é assim, ok?
+
+87
+00:04:14.600 --> 00:04:17.600
+E bom, aqui também eu vou criar uma caixinha que vai ser o base,
+
+88
+00:04:17.600 --> 00:04:19.600
+conforme a gente já criou outras vezes,
+
+89
+00:04:19.600 --> 00:04:21.600
+eu vou ter um carinha que vai ser o base.
+
+90
+00:04:22.600 --> 00:04:24.600
+Base, ok?
+
+91
+00:04:24.600 --> 00:04:27.600
+E bom, esse base vai ser bastante semelhante
+
+92
+00:04:27.600 --> 00:04:29.600
+aqui ao nosso base que a gente tem aqui
+
+93
+00:04:29.600 --> 00:04:34.600
+na base fixers do integration test.
+
+94
+00:04:34.600 --> 00:04:35.600
+E outra coisa também,
+
+95
+00:04:35.600 --> 00:04:39.600
+algumas pessoas colocam o end-to-end no mesmo projeto do integration
+
+96
+00:04:39.600 --> 00:04:41.600
+e não tem nada de errado, né?
+
+97
+00:04:41.600 --> 00:04:44.600
+Eu gosto de fazer à parte, porque eu encaro ele um pouco diferente, né?
+
+98
+00:04:44.600 --> 00:04:47.600
+Conforme eu falei, eu vou de ponta a ponta,
+
+99
+00:04:47.600 --> 00:04:51.600
+às vezes eu coloco o banco, também ali, o banco real,
+
+100
+00:04:51.600 --> 00:04:53.600
+o banco em container, porém o banco real.
+
+101
+00:04:53.600 --> 00:04:55.600
+Então, esse é um teste que eu não costumo rodar ele
+
+102
+00:04:55.600 --> 00:04:58.600
+com tanta frequência quanto eu rodo para os dois de baixo.
+
+103
+00:04:58.600 --> 00:05:01.600
+Esse é um teste que eu rodo, com certeza, com frequência,
+
+104
+00:05:01.600 --> 00:05:03.600
+mas os dois de baixo eu rodo a todo momento,
+
+105
+00:05:03.600 --> 00:05:04.600
+durante o desenvolvimento.
+
+106
+00:05:04.600 --> 00:05:07.600
+Enquanto o teste end-to-end eu não rodo tanto assim.
+
+107
+00:05:07.600 --> 00:05:10.600
+E aí também, na configuração do pipeline também
+
+108
+00:05:10.600 --> 00:05:12.600
+ficou um pouco mais fácil a gente configurar o pipeline
+
+109
+00:05:12.600 --> 00:05:14.600
+para rodar esses testes separados,
+
+110
+00:05:14.600 --> 00:05:18.600
+porque esse teste aqui, pelo menos da maneira como a gente vai fazer até o final,
+
+111
+00:05:18.600 --> 00:05:23.600
+ele vai precisar de uma recompose para subir o banco ali no nosso pipeline.
+
+112
+00:05:23.600 --> 00:05:24.600
+É um pipeline de...
+
+113
+00:05:24.600 --> 00:05:27.600
+Tanto pipeline de deployment, que é legal a gente fazer os testes,
+
+114
+00:05:27.600 --> 00:05:30.600
+quanto pipeline de continuous integration também.
+
+115
+00:05:30.600 --> 00:05:31.600
+Beleza?
+
+116
+00:05:31.600 --> 00:05:32.600
+Bom, vamos continuar então.
+
+117
+00:05:32.600 --> 00:05:34.600
+Na verdade, vamos pegar aqui o base fixer.
+
+118
+00:05:35.600 --> 00:05:38.600
+Bom, vai ser extremamente parecido.
+
+119
+00:05:38.600 --> 00:05:40.600
+Então eu vou pegar esses carinhas aqui.
+
+120
+00:05:40.600 --> 00:05:42.600
+E aqui a gente pode até pensar,
+
+121
+00:05:42.600 --> 00:05:46.600
+se é extremamente parecido eu poderia colocar para esse pacote externo
+
+122
+00:05:46.600 --> 00:05:47.600
+que eu havia mencionado.
+
+123
+00:05:47.600 --> 00:05:49.600
+Bom, até posso mesmo.
+
+124
+00:05:49.600 --> 00:05:52.600
+Principalmente esse carinha aqui que a gente usou em todos.
+
+125
+00:05:52.600 --> 00:05:57.600
+Esse carinha aqui, o nosso teste unitário não tinha,
+
+126
+00:05:57.600 --> 00:06:00.600
+e também o nosso teste aqui que a gente vai fazer agora,
+
+127
+00:06:00.600 --> 00:06:02.600
+o teste end-to-end,
+
+128
+00:06:02.600 --> 00:06:05.600
+ele começa tendo algo parecido, mas depois a gente vai mudar.
+
+129
+00:06:05.600 --> 00:06:07.600
+Então esse carinha, o dbContext,
+
+130
+00:06:07.600 --> 00:06:11.600
+pode ser que não faça sentido a gente compartilhar,
+
+131
+00:06:11.600 --> 00:06:13.600
+não seria na hora que a gente fosse compartilhar um pacote, né?
+
+132
+00:06:13.600 --> 00:06:17.600
+Perfeito, então vamos dar para o nosso base aqui.
+
+133
+00:06:17.600 --> 00:06:19.600
+Vamos criar algo bem parecido.
+
+134
+00:06:19.600 --> 00:06:22.600
+Uma class, uma base fixer.
+
+135
+00:06:24.600 --> 00:06:25.600
+Ok.
+
+136
+00:06:25.600 --> 00:06:27.600
+Bom, esse carinha vai ser public.
+
+137
+00:06:27.600 --> 00:06:28.600
+Public.
+
+138
+00:06:28.600 --> 00:06:30.600
+Não teremos esses carinhas aqui.
+
+139
+00:06:32.600 --> 00:06:35.600
+E, bom, teremos algo bem semelhante, né?
+
+140
+00:06:35.600 --> 00:06:37.600
+Ele vai reclamar aqui o favor, né?
+
+141
+00:06:37.600 --> 00:06:39.600
+A gente não instalou o nosso blogos.
+
+142
+00:06:39.600 --> 00:06:40.600
+Cadê?
+
+143
+00:06:40.600 --> 00:06:42.600
+Vamos ver o que está lá, então vamos lá.
+
+144
+00:06:43.600 --> 00:06:45.600
+Independências.
+
+145
+00:06:45.600 --> 00:06:47.600
+Managem no getPackages.
+
+146
+00:06:47.600 --> 00:06:48.600
+Vamos aqui.
+
+147
+00:06:52.600 --> 00:06:53.600
+Ok.
+
+148
+00:06:54.600 --> 00:06:56.600
+Ok, esse carinha aqui.
+
+149
+00:06:57.600 --> 00:06:58.600
+Instalar.
+
+150
+00:07:03.600 --> 00:07:04.600
+Ok.
+
+151
+00:07:06.600 --> 00:07:09.600
+Bom, é, ele continua dando alguns problemas, mas a gente já vai lá resolver.
+
+152
+00:07:09.600 --> 00:07:11.600
+Bom, ele só está com um blogos aqui.
+
+153
+00:07:11.600 --> 00:07:14.600
+Vamos instalar também a fonte,
+
+154
+00:07:14.600 --> 00:07:16.600
+a fonte assertions.
+
+155
+00:07:16.600 --> 00:07:18.600
+Assertions.
+
+156
+00:07:20.600 --> 00:07:22.600
+Também é um carinha que nos ajuda bastante.
+
+157
+00:07:24.600 --> 00:07:25.600
+Ok.
+
+158
+00:07:25.600 --> 00:07:27.600
+Bom, por enquanto eu acho que é só.
+
+159
+00:07:27.600 --> 00:07:30.600
+Vamos ver aqui se está indo ok.
+
+160
+00:07:30.600 --> 00:07:32.600
+Vamos trazer ele aqui.
+
+161
+00:07:33.600 --> 00:07:34.600
+Ok.
+
+162
+00:07:34.600 --> 00:07:36.600
+Aqui também é o nosso catálogo.
+
+163
+00:07:36.600 --> 00:07:39.600
+Vai ser só adicionar aqui a referência para o data.
+
+164
+00:07:39.600 --> 00:07:40.600
+E F, né?
+
+165
+00:07:41.600 --> 00:07:42.600
+Ok.
+
+166
+00:07:43.600 --> 00:07:44.600
+Bom, acontece.
+
+167
+00:07:44.600 --> 00:07:46.600
+Coloquei esse catálogo.
+
+168
+00:07:46.600 --> 00:07:48.600
+Esse carinha aqui a gente vai precisar do InMemory, né?
+
+169
+00:07:48.600 --> 00:07:50.600
+Então eu vou lá instalar também o InMemory.
+
+170
+00:07:50.600 --> 00:07:53.600
+Bom, a gente vai começar utilizando o Buffer InMemory.
+
+171
+00:07:53.600 --> 00:07:56.600
+Então, a gente vai instalar ele aqui.
+
+172
+00:08:00.600 --> 00:08:01.600
+Buffer InMemory.
+
+173
+00:08:01.600 --> 00:08:03.600
+O ente de framework InMemory.
+
+174
+00:08:04.600 --> 00:08:05.600
+Ok.
+
+175
+00:08:13.600 --> 00:08:15.600
+Ok, instalamos.
+
+176
+00:08:17.600 --> 00:08:18.600
+Perfeito.
+
+177
+00:08:18.600 --> 00:08:20.600
+Bom, por enquanto tudo ok então.
+
+178
+00:08:20.600 --> 00:08:21.600
+Vamos lá.
+
+179
+00:08:21.600 --> 00:08:23.600
+Vamos chamar esse carinha aqui.
+
+180
+00:08:24.600 --> 00:08:25.600
+Ok.
+
+181
+00:08:25.600 --> 00:08:27.600
+Esse carinha não vai ser integration.
+
+182
+00:08:27.600 --> 00:08:29.600
+Vai ser end-to-end.
+
+183
+00:08:29.600 --> 00:08:31.600
+End-to-end.
+
+184
+00:08:33.600 --> 00:08:34.600
+End-to-end.
+
+185
+00:08:34.600 --> 00:08:37.600
+Às vezes a gente vê esse teste referenciado como E2E, né?
+
+186
+00:08:38.600 --> 00:08:40.600
+E2E, end-to-end.
+
+187
+00:08:40.600 --> 00:08:42.600
+Ou end-to-end assim com dois.
+
+188
+00:08:42.600 --> 00:08:44.600
+Ou end-to-end com um T.
+
+189
+00:08:44.600 --> 00:08:46.600
+Com um T ou two.
+
+190
+00:08:46.600 --> 00:08:47.600
+Bom.
+
+191
+00:08:47.600 --> 00:08:48.600
+Vamos lá então.
+
+192
+00:08:48.600 --> 00:08:49.600
+Codefix.
+
+193
+00:08:49.600 --> 00:08:50.600
+DelayContext.
+
+194
+00:08:50.600 --> 00:08:51.600
+Beleza.
+
+195
+00:08:51.600 --> 00:08:52.600
+Esse carinha aqui.
+
+196
+00:08:52.600 --> 00:08:54.600
+A gente não precisa dele mais não.
+
+197
+00:08:56.600 --> 00:08:59.600
+Esse carinha a gente não vai precisar.
+
+198
+00:08:59.600 --> 00:09:03.600
+Até porque a gente não vai inserir os dados assim.
+
+199
+00:09:03.600 --> 00:09:05.600
+Pensando aqui.
+
+200
+00:09:05.600 --> 00:09:10.600
+A gente vai acabar criando uma abstração para inserir os dados aqui.
+
+201
+00:09:10.600 --> 00:09:11.600
+Mas vamos lá.
+
+202
+00:09:11.600 --> 00:09:12.600
+Bom, aqui então.
+
+203
+00:09:12.600 --> 00:09:13.600
+Perfeito.
+
+204
+00:09:13.600 --> 00:09:14.600
+Nosso BaseFixer.
+
+205
+00:09:14.600 --> 00:09:18.600
+Vamos seguir aqui para o nosso API.
+
+206
+00:09:18.600 --> 00:09:21.600
+Então a gente vai começar fazendo os testes de categoria, né?
+
+207
+00:09:21.600 --> 00:09:22.600
+API por quê?
+
+208
+00:09:22.600 --> 00:09:23.600
+A gente vai testar a API, né?
+
+209
+00:09:23.600 --> 00:09:25.600
+Vai ser um end-to-end com a API.
+
+210
+00:09:25.600 --> 00:09:27.600
+Digamos que a hora que a gente tiver eventos e etc.
+
+211
+00:09:27.600 --> 00:09:30.600
+A gente cria aqui um listeners, né?
+
+212
+00:09:30.600 --> 00:09:33.600
+Para testar os listeners de eventos.
+
+213
+00:09:33.600 --> 00:09:37.600
+Enfim, a gente cria outras baixinhas para fazer outros testes de end-to-end aqui.
+
+214
+00:09:37.600 --> 00:09:38.600
+Ok?
+
+215
+00:09:38.600 --> 00:09:39.600
+API.
+
+216
+00:09:39.600 --> 00:09:40.600
+Category, né?
+
+217
+00:09:40.600 --> 00:09:43.600
+E aí a gente vai criar o nosso CreateCategory.
+
+218
+00:09:44.600 --> 00:09:47.600
+CreateCategory.
+
+219
+00:09:47.600 --> 00:09:48.600
+Beleza.
+
+220
+00:09:48.600 --> 00:09:53.600
+E aqui também a gente vai ter bastante métodos que vão ser comuns entre eles, né?
+
+221
+00:09:53.600 --> 00:09:55.600
+Um common aqui.
+
+222
+00:09:55.600 --> 00:10:01.600
+E no CreateCategory a gente já sabe que a gente vai ter alguns...
+
+223
+00:10:01.600 --> 00:10:05.600
+Dois carinhas que a gente sempre tem aí.
+
+224
+00:10:05.600 --> 00:10:09.600
+O nosso CreateCategory.
+
+225
+00:10:09.600 --> 00:10:12.600
+Na verdade hoje a gente vai pôr API Test, né?
+
+226
+00:10:12.600 --> 00:10:14.600
+Para o seu teste.
+
+227
+00:10:14.600 --> 00:10:17.600
+Os carinhas do público.
+
+228
+00:10:17.600 --> 00:10:20.600
+Vamos tirar esses carinhas aqui.
+
+229
+00:10:20.600 --> 00:10:22.600
+CreateCategory API Test.
+
+230
+00:10:22.600 --> 00:10:23.600
+Beleza.
+
+231
+00:10:23.600 --> 00:10:27.600
+E o nosso CreateCategory API Test Fixture.
+
+232
+00:10:27.600 --> 00:10:30.600
+Vamos opcionar também esse cara.
+
+233
+00:10:32.600 --> 00:10:35.600
+API Test Fixture.
+
+234
+00:10:36.600 --> 00:10:37.600
+Ok.
+
+235
+00:10:39.600 --> 00:10:40.600
+Perfeito.
+
+236
+00:10:40.600 --> 00:10:49.600
+Esse cara aqui, na verdade, eu ainda não vou estender ele do Base Fixture, porque eu
+
+237
+00:10:49.600 --> 00:10:51.600
+vou criar um outro...
+
+238
+00:10:51.600 --> 00:10:54.600
+Um Category Base Fixture aqui.
+
+239
+00:10:58.600 --> 00:11:03.600
+Category Base Fixture.
+
+240
+00:11:04.600 --> 00:11:07.600
+Então ele é o Category API Test Base Fixture.
+
+241
+00:11:07.600 --> 00:11:10.600
+Mas Category Base Fixture aqui no contexto está fácil de entender, né?
+
+242
+00:11:10.600 --> 00:11:13.600
+Que ele é tudo aqui que é relacionado à categoria.
+
+243
+00:11:13.600 --> 00:11:16.600
+Ele é a Fixture Base para esses caras.
+
+244
+00:11:17.600 --> 00:11:18.600
+Ok.
+
+245
+00:11:18.600 --> 00:11:20.600
+Vamos tirar esses caras daqui.
+
+246
+00:11:20.600 --> 00:11:25.600
+E esse carinha aqui a gente extende aqui de nosso Base Fixture.
+
+247
+00:11:26.600 --> 00:11:27.600
+Base Fixture.
+
+248
+00:11:27.600 --> 00:11:28.600
+Beleza.
+
+249
+00:11:29.600 --> 00:11:30.600
+Ok.
+
+250
+00:11:31.600 --> 00:11:35.600
+E a nossa Fixture aqui a gente estende dele, que é o Category Base Fixture.
+
+251
+00:11:35.600 --> 00:11:37.600
+Então eu vou estender.
+
+252
+00:11:38.600 --> 00:11:43.600
+Category Base Fixture.
+
+253
+00:11:45.600 --> 00:11:46.600
+Beleza.
+
+254
+00:11:46.600 --> 00:11:47.600
+Até aqui.
+
+255
+00:11:48.600 --> 00:11:53.600
+Aqui eu faço a nossa declaração da nossa Collection, né?
+
+256
+00:11:53.600 --> 00:11:55.600
+Mas vamos só ver o que ele falou aqui.
+
+257
+00:11:55.600 --> 00:11:56.600
+Ah tá.
+
+258
+00:11:56.600 --> 00:11:59.600
+O carinha que a gente está estendendo aqui ele é Internal, né?
+
+259
+00:11:59.600 --> 00:12:01.600
+Na verdade vamos corrigir aqui para Public.
+
+260
+00:12:01.600 --> 00:12:02.600
+Beleza.
+
+261
+00:12:03.600 --> 00:12:04.600
+E ok.
+
+262
+00:12:04.600 --> 00:12:06.600
+Então aqui a gente faz aqui o nosso Public.
+
+263
+00:12:06.600 --> 00:12:07.600
+Class.
+
+264
+00:12:08.600 --> 00:12:10.600
+Collection desse cara.
+
+265
+00:12:12.600 --> 00:12:13.600
+Ok.
+
+266
+00:12:13.600 --> 00:12:15.600
+Que vai herdar daqui.
+
+267
+00:12:16.600 --> 00:12:18.600
+Collection Fixture.
+
+268
+00:12:19.600 --> 00:12:21.600
+Que por genérico recebe esse cara.
+
+269
+00:12:22.600 --> 00:12:24.600
+Que por genérico recebe esse cara.
+
+270
+00:12:24.600 --> 00:12:26.600
+E abre e fecha aqui.
+
+271
+00:12:26.600 --> 00:12:27.600
+Perfeito.
+
+272
+00:12:27.600 --> 00:12:30.600
+Vou só passar esses dois pontos aqui para baixo.
+
+273
+00:12:31.600 --> 00:12:33.600
+Vou dar aí o Using X Unit aqui.
+
+274
+00:12:38.600 --> 00:12:39.600
+Bom.
+
+275
+00:12:39.600 --> 00:12:40.600
+Perfeito.
+
+276
+00:12:40.600 --> 00:12:42.600
+Então o esqueleto da nossa Fixture está aí, né?
+
+277
+00:12:42.600 --> 00:12:45.600
+O esqueleto aqui também é nosso Category Base Fixture.
+
+278
+00:12:45.600 --> 00:12:46.600
+Está aqui.
+
+279
+00:12:46.600 --> 00:12:50.600
+E aqui a gente pode também, outro carinha que a gente pode pegar um pouco aí.
+
+280
+00:12:51.600 --> 00:12:53.600
+É do nosso Base Fixture aqui, né?
+
+281
+00:12:53.600 --> 00:12:54.600
+Que ele tinha alguns carinhas, né?
+
+282
+00:12:54.600 --> 00:12:56.600
+O Get Valid Input Name.
+
+283
+00:12:56.600 --> 00:12:58.600
+Get Valid Category Description.
+
+284
+00:12:58.600 --> 00:13:00.600
+Get Random Boolean.
+
+285
+00:13:00.600 --> 00:13:02.600
+Até aqui pelo menos.
+
+286
+00:13:02.600 --> 00:13:03.600
+Vai ser legal.
+
+287
+00:13:03.600 --> 00:13:06.600
+Na verdade a lista...
+
+288
+00:13:06.600 --> 00:13:08.600
+A gente não precisa da lista por enquanto.
+
+289
+00:13:09.600 --> 00:13:11.600
+Vamos pegar esses carinhas aqui.
+
+290
+00:13:13.600 --> 00:13:14.600
+Ok.
+
+291
+00:13:14.600 --> 00:13:17.600
+Vamos dar na nossa Base Fixture.
+
+292
+00:13:17.600 --> 00:13:18.600
+E aqui novamente, né?
+
+293
+00:13:18.600 --> 00:13:20.600
+Aqui até aquele ponto que eu falei, né?
+
+294
+00:13:20.600 --> 00:13:22.600
+Depois a gente pode vir aí e refatorar.
+
+295
+00:13:22.600 --> 00:13:23.600
+Na verdade...
+
+296
+00:13:23.600 --> 00:13:26.600
+É porque aqui também não vai dar para a gente estender muito, né?
+
+297
+00:13:26.600 --> 00:13:28.600
+Senão vamos bem longe aí.
+
+298
+00:13:28.600 --> 00:13:32.600
+Mas em um ambiente real, no projeto real,
+
+299
+00:13:32.600 --> 00:13:36.600
+eu pegaria e refatoraria esses caras para um pacote que eu usaria nos testes.
+
+300
+00:13:36.600 --> 00:13:39.600
+E talvez no final desse módulo a gente faça isso mesmo.
+
+301
+00:13:39.600 --> 00:13:40.600
+Beleza?
+
+302
+00:13:40.600 --> 00:13:41.600
+Então vamos lá.
+
+303
+00:13:42.600 --> 00:13:47.600
+A gente pega ali para refatorar algumas coisas que fiquem melhores para a manutenção dos testes.
+
+304
+00:13:47.600 --> 00:13:48.600
+Ok.
+
+305
+00:13:48.600 --> 00:13:50.600
+GetValidCategoryName.
+
+306
+00:13:50.600 --> 00:13:52.600
+GetValidCategoryDescription.
+
+307
+00:13:52.600 --> 00:13:53.600
+GetRandomBoolean.
+
+308
+00:13:53.600 --> 00:13:56.600
+Para a gente fazer o nosso...
+
+309
+00:13:56.600 --> 00:13:58.600
+O nosso IsValid, né?
+
+310
+00:13:58.600 --> 00:14:00.600
+Na verdade o IsActive da categoria.
+
+311
+00:14:00.600 --> 00:14:01.600
+Ok.
+
+312
+00:14:01.600 --> 00:14:02.600
+Até aqui.
+
+313
+00:14:03.600 --> 00:14:04.600
+Bom.
+
+314
+00:14:04.600 --> 00:14:05.600
+Perfeito.
+
+315
+00:14:05.600 --> 00:14:10.600
+E aqui no nosso Base Fixture a gente pode criar o nosso Input, né?
+
+316
+00:14:10.600 --> 00:14:15.600
+E o nosso Input da categoria, por enquanto, vai ser o Input igual ao da nossa Application.
+
+317
+00:14:15.600 --> 00:14:17.600
+Então está um pouco mais fácil aí.
+
+318
+00:14:17.600 --> 00:14:19.600
+Aqui tem duas linhas de pensamento, né?
+
+319
+00:14:19.600 --> 00:14:25.600
+Tem uma galera que segue com o nosso teste...
+
+320
+00:14:25.600 --> 00:14:27.600
+Com o nosso teste End-to-End
+
+321
+00:14:27.600 --> 00:14:33.600
+sem conhecer nada do Application ou do Domain
+
+322
+00:14:33.600 --> 00:14:37.600
+ou de qualquer base de código ali do projeto, né?
+
+323
+00:14:37.600 --> 00:14:39.600
+Qualquer um desses projetos aqui.
+
+324
+00:14:39.600 --> 00:14:42.600
+Algumas pessoas seguem a linha de que o teste End-to-End
+
+325
+00:14:42.600 --> 00:14:45.600
+só conheça o contrato da API, né?
+
+326
+00:14:45.600 --> 00:14:49.600
+E aí, por exemplo, ah, eu tenho categoria, eu tenho que verificar se salvou na base,
+
+327
+00:14:49.600 --> 00:14:50.600
+algumas coisas assim.
+
+328
+00:14:50.600 --> 00:14:51.600
+Eu crio tudo aqui.
+
+329
+00:14:51.600 --> 00:14:54.600
+Eu crio um DTO de categoria ali,
+
+330
+00:14:54.600 --> 00:14:58.600
+um modo do Entity Framework para eu conseguir bater na base e checar.
+
+331
+00:14:58.600 --> 00:15:00.600
+Mas até aqui a gente não vai seguir essa linha, não.
+
+332
+00:15:00.600 --> 00:15:02.600
+Eu acredito que a gente pode conhecer, né?
+
+333
+00:15:02.600 --> 00:15:06.600
+Porque, na verdade, é só para a gente fazer um pouco aí, ser mais produtivo, né?
+
+334
+00:15:06.600 --> 00:15:08.600
+A gente conhece os inputs, conhece os outputs,
+
+335
+00:15:08.600 --> 00:15:10.600
+a gente conhece os modelos ali dentro,
+
+336
+00:15:10.600 --> 00:15:14.600
+mas para a gente conseguir apresentar, verificar se realmente salvou na base.
+
+337
+00:15:14.600 --> 00:15:18.600
+Então, eu posso usar o Category para bater lá e trazer um Category do banco, né?
+
+338
+00:15:18.600 --> 00:15:21.600
+Já aproveitando o meu DBContext e algumas coisas assim.
+
+339
+00:15:21.600 --> 00:15:22.600
+Mas tem algumas linhas, né?
+
+340
+00:15:22.600 --> 00:15:25.600
+Que realmente, esse teste aqui End-to-End
+
+341
+00:15:25.600 --> 00:15:28.600
+não conhece nada do código interno da aplicação.
+
+342
+00:15:28.600 --> 00:15:30.600
+Ele realmente implementa tudo o que ele precisa aqui por fora.
+
+343
+00:15:30.600 --> 00:15:34.600
+Por exemplo, esse input que a gente vai pegar aqui agora,
+
+344
+00:15:35.600 --> 00:15:38.600
+eu vou até dar um exemplo aqui mostrando para ele, né?
+
+345
+00:15:38.600 --> 00:15:40.600
+Por exemplo, aqui eu vou criar um input,
+
+346
+00:15:40.600 --> 00:15:41.600
+que vai ser...
+
+347
+00:15:41.600 --> 00:15:43.600
+Porque, dentro desses carinhas aqui,
+
+348
+00:15:43.600 --> 00:15:44.600
+perdão, né?
+
+349
+00:15:44.600 --> 00:15:46.600
+Eu fui no lugar errado aqui.
+
+350
+00:15:46.600 --> 00:15:48.600
+É esse mesmo, deixa eu só...
+
+351
+00:15:48.600 --> 00:15:50.600
+Ah, ok, né?
+
+352
+00:15:50.600 --> 00:15:54.600
+É que aqui eu peguei os nossos carinhas vazias aqui
+
+353
+00:15:54.600 --> 00:15:56.600
+e aqui eu vou ter um método para criar um input, né?
+
+354
+00:15:56.600 --> 00:16:00.600
+Vai ser o nosso public.
+
+355
+00:16:01.600 --> 00:16:10.600
+Ele vai retornar um createCategoryInput.
+
+356
+00:16:10.600 --> 00:16:13.600
+Deixa eu já trazer esse createCategoryInput.
+
+357
+00:16:14.600 --> 00:16:15.600
+Ok.
+
+358
+00:16:15.600 --> 00:16:23.600
+E vai ser getExampleInput.
+
+359
+00:16:23.600 --> 00:16:25.600
+E esse carinha vai...
+
+360
+00:16:30.600 --> 00:16:39.600
+A gente já tem aqui o nosso getValidCategoryName,
+
+361
+00:16:39.600 --> 00:16:46.600
+getValidCategoryDescription,
+
+362
+00:16:46.600 --> 00:16:48.600
+getValid...
+
+363
+00:16:48.600 --> 00:16:51.600
+Opa, na verdade é getRandom, né?
+
+364
+00:16:51.600 --> 00:16:54.600
+RandomBooling, que é seu executivo.
+
+365
+00:16:54.600 --> 00:16:55.600
+Bom, ok.
+
+366
+00:16:55.600 --> 00:16:57.600
+Aqui a gente pegou um createCategoryInput
+
+367
+00:16:57.600 --> 00:17:00.600
+porque a gente já sabe que o nosso input da categoria
+
+368
+00:17:00.600 --> 00:17:01.600
+vai ser...
+
+369
+00:17:01.600 --> 00:17:03.600
+O nosso input do endpoint vai ser algo semelhante,
+
+370
+00:17:03.600 --> 00:17:04.600
+pelo menos por enquanto,
+
+371
+00:17:04.600 --> 00:17:06.600
+então a gente vai seguir assim.
+
+372
+00:17:06.600 --> 00:17:08.600
+Porém, tem algumas linhas que não.
+
+373
+00:17:08.600 --> 00:17:12.600
+Eu não utilizaria um cara que veio lá de dentro do application.
+
+374
+00:17:12.600 --> 00:17:15.600
+Eu iria definir aqui por fora, no createCategory,
+
+375
+00:17:15.600 --> 00:17:17.600
+o createCategoryApiInput,
+
+376
+00:17:17.600 --> 00:17:19.600
+createCategoryApiOutput,
+
+377
+00:17:19.600 --> 00:17:20.600
+e seriam esses carinhas aqui,
+
+378
+00:17:20.600 --> 00:17:22.600
+apiInput e apiOutput,
+
+379
+00:17:22.600 --> 00:17:23.600
+que eu utilizaria para mandar.
+
+380
+00:17:23.600 --> 00:17:25.600
+Porque eu vou mandar para a API, né?
+
+381
+00:17:25.600 --> 00:17:27.600
+Então não precisa necessariamente ser esse cara.
+
+382
+00:17:27.600 --> 00:17:32.600
+Qualquer DTO que bater ali respeitando o contrato na API, né?
+
+383
+00:17:32.600 --> 00:17:36.600
+Porque no fim, o nosso apiClient, que vocês vão ver,
+
+384
+00:17:36.600 --> 00:17:37.600
+ele vai fazer uma chamada HTTP.
+
+385
+00:17:37.600 --> 00:17:40.600
+Ele vai transformar aquilo em JSON e chamar por JSON.
+
+386
+00:17:40.600 --> 00:17:42.600
+Então não precisaria necessariamente ser esse cara.
+
+387
+00:17:42.600 --> 00:17:44.600
+Então algumas pessoas saem na linha
+
+388
+00:17:44.600 --> 00:17:48.600
+de realmente mapear aqui os inputs e outputs da nossa categoria,
+
+389
+00:17:48.600 --> 00:17:50.600
+quando precisa checar se algo foi salvo no banco,
+
+390
+00:17:50.600 --> 00:17:52.600
+mapeia novamente aqui,
+
+391
+00:17:52.600 --> 00:17:54.600
+cria um DBContext que somente for o teste.
+
+392
+00:17:54.600 --> 00:17:56.600
+Eu sigo a linha de realmente,
+
+393
+00:17:56.600 --> 00:17:59.600
+ah, bom, eu posso ir lá, eu posso conhecer os inputs,
+
+394
+00:17:59.600 --> 00:18:00.600
+posso conhecer os outputs,
+
+395
+00:18:00.600 --> 00:18:02.600
+sendo que isso é para me dar produtividade, né?
+
+396
+00:18:02.600 --> 00:18:05.600
+E se eu alterar esse cara, eu já recebo o feedback aqui, né?
+
+397
+00:18:05.600 --> 00:18:07.600
+E para mim, pelo menos, eu prefiro.
+
+398
+00:18:07.600 --> 00:18:10.600
+Mas existem outras linhas também, né?
+
+399
+00:18:10.600 --> 00:18:12.600
+E até o que eu falei, ir lá no banco e checar,
+
+400
+00:18:12.600 --> 00:18:15.600
+algumas pessoas no teste end-to-end não fazem, né?
+
+401
+00:18:15.600 --> 00:18:17.600
+Testam apenas o input e o output
+
+402
+00:18:17.600 --> 00:18:18.600
+da nossa...
+
+403
+00:18:18.600 --> 00:18:20.600
+o input e o output da nossa...
+
+404
+00:18:20.600 --> 00:18:21.600
+do processo, né?
+
+405
+00:18:21.600 --> 00:18:23.600
+O input e o output da API.
+
+406
+00:18:23.600 --> 00:18:26.600
+Porém, eu, particularmente,
+
+407
+00:18:26.600 --> 00:18:27.600
+eu gosto de realmente,
+
+408
+00:18:27.600 --> 00:18:29.600
+ah, igual, criei essa categoria,
+
+409
+00:18:29.600 --> 00:18:31.600
+a gente vai mandar o input,
+
+410
+00:18:31.600 --> 00:18:32.600
+recebe o output,
+
+411
+00:18:32.600 --> 00:18:33.600
+vê se o output está ok,
+
+412
+00:18:33.600 --> 00:18:35.600
+e bater no banco e ver se algo está de fato no banco também, né?
+
+413
+00:18:35.600 --> 00:18:38.600
+Não só o output está ok, mas também se está salvo no banco,
+
+414
+00:18:38.600 --> 00:18:40.600
+ok, que isso é legal.
+
+415
+00:18:40.600 --> 00:18:43.600
+É... é... garantir 100%, né?
+
+416
+00:18:43.600 --> 00:18:44.600
+Garantir que o processo aqui,
+
+417
+00:18:44.600 --> 00:18:46.600
+o input e o output foi ok,
+
+418
+00:18:46.600 --> 00:18:48.600
+e garantir que o processo lá atrás também
+
+419
+00:18:48.600 --> 00:18:50.600
+funcionou perfeitamente como a gente esperava.
+
+420
+00:18:50.600 --> 00:18:51.600
+Então, vamos lá.
+
+421
+00:18:51.600 --> 00:18:52.600
+Aqui eu já gerei, né?
+
+422
+00:18:52.600 --> 00:18:54.600
+Um Create Category Input já,
+
+423
+00:18:54.600 --> 00:18:55.600
+para o nosso teste,
+
+424
+00:18:55.600 --> 00:18:57.600
+e agora vamos escrever o nosso primeiro teste, né?
+
+425
+00:18:58.600 --> 00:18:59.600
+Vamos lá.
+
+426
+00:18:59.600 --> 00:19:00.600
+Vai ser um set.
+
+427
+00:19:00.600 --> 00:19:03.600
+Ah, na verdade, deixa eu pegar primeiro a...
+
+428
+00:19:03.600 --> 00:19:05.600
+a gente fez aqui,
+
+429
+00:19:05.600 --> 00:19:06.600
+a nossa collection,
+
+430
+00:19:06.600 --> 00:19:08.600
+mas nem coloquei o collection definition.
+
+431
+00:19:08.600 --> 00:19:10.600
+Collection definition.
+
+432
+00:19:10.600 --> 00:19:11.600
+Name of.
+
+433
+00:19:11.600 --> 00:19:12.600
+Ok.
+
+434
+00:19:12.600 --> 00:19:14.600
+Aí eu pego esse carinha.
+
+435
+00:19:16.600 --> 00:19:17.600
+Ok.
+
+436
+00:19:17.600 --> 00:19:20.600
+E agora, a gente vai lá no nosso teste.
+
+437
+00:19:20.600 --> 00:19:22.600
+Que é esse cara.
+
+438
+00:19:22.600 --> 00:19:23.600
+Deixa eu só...
+
+439
+00:19:23.600 --> 00:19:24.600
+Ah, ok.
+
+440
+00:19:24.600 --> 00:19:25.600
+Nesse cara aqui,
+
+441
+00:19:25.600 --> 00:19:27.600
+a gente coloca a nossa collection,
+
+442
+00:19:27.600 --> 00:19:28.600
+que a gente vai usar.
+
+443
+00:19:29.600 --> 00:19:30.600
+Collection.
+
+444
+00:19:30.600 --> 00:19:31.600
+Opa.
+
+445
+00:19:39.600 --> 00:19:40.600
+Ok.
+
+446
+00:19:40.600 --> 00:19:42.600
+E aqui a gente segue.
+
+447
+00:19:42.600 --> 00:19:44.600
+Igual a gente fez nos outros, né?
+
+448
+00:19:44.600 --> 00:19:45.600
+Private.
+
+449
+00:19:45.600 --> 00:19:46.600
+Only.
+
+450
+00:19:46.600 --> 00:19:48.600
+A nossa fixture.
+
+451
+00:19:49.600 --> 00:19:50.600
+Opa.
+
+452
+00:19:51.600 --> 00:19:52.600
+Fixture.
+
+453
+00:19:52.600 --> 00:19:54.600
+E aqui a gente pega ela.
+
+454
+00:19:56.600 --> 00:19:57.600
+Create Constructor.
+
+455
+00:19:57.600 --> 00:19:58.600
+Fixture.
+
+456
+00:19:59.600 --> 00:20:00.600
+Perfect.
+
+457
+00:20:07.600 --> 00:20:08.600
+Ok.
+
+458
+00:20:08.600 --> 00:20:10.600
+Bom, primeiro aqui a gente vai...
+
+459
+00:20:10.600 --> 00:20:12.600
+Vou colocar set mesmo, né?
+
+460
+00:20:12.600 --> 00:20:15.600
+Deixa o display name vazio por enquanto.
+
+461
+00:20:16.600 --> 00:20:19.600
+Aqui a gente coloca o trait.
+
+462
+00:20:19.600 --> 00:20:20.600
+Trait.
+
+463
+00:20:22.600 --> 00:20:23.600
+Esse trait.
+
+464
+00:20:23.600 --> 00:20:26.600
+Aqui vai ser já o end-to-end, né?
+
+465
+00:20:27.600 --> 00:20:30.600
+End-to-end.
+
+466
+00:20:32.600 --> 00:20:33.600
+Opa.
+
+467
+00:20:35.600 --> 00:20:37.600
+E aqui a gente pode pôr...
+
+468
+00:20:37.600 --> 00:20:38.600
+Category.
+
+469
+00:20:40.600 --> 00:20:41.600
+Endpoints.
+
+470
+00:20:41.600 --> 00:20:43.600
+Ou aqui eu posso pôr end-to-end barra API.
+
+471
+00:20:45.600 --> 00:20:47.600
+E aqui Category Endpoints.
+
+472
+00:20:52.600 --> 00:20:54.600
+São os endpoints relacionados à categoria, né?
+
+473
+00:20:54.600 --> 00:20:55.600
+Ok.
+
+474
+00:20:55.600 --> 00:20:56.600
+Então vamos lá.
+
+475
+00:20:57.600 --> 00:20:58.600
+Public.
+
+476
+00:20:59.600 --> 00:21:00.600
+Task.
+
+477
+00:21:00.600 --> 00:21:02.600
+Bom, não precisa retornar nada.
+
+478
+00:21:02.600 --> 00:21:04.600
+Esse task vai ser o create, né?
+
+479
+00:21:04.600 --> 00:21:06.600
+Só vou testar se está criando de fato.
+
+480
+00:21:06.600 --> 00:21:07.600
+Create.
+
+481
+00:21:08.600 --> 00:21:09.600
+Category.
+
+482
+00:21:12.600 --> 00:21:13.600
+Ok.
+
+483
+00:21:13.600 --> 00:21:14.600
+Vamos importar aqui o task.
+
+484
+00:21:14.600 --> 00:21:16.600
+Esse carinha vai ser assíncrono.
+
+485
+00:21:17.600 --> 00:21:19.600
+E bom, e o que a gente precisa do input?
+
+486
+00:21:19.600 --> 00:21:20.600
+Var input.
+
+487
+00:21:20.600 --> 00:21:22.600
+Vai ser igual a nossa fixture.
+
+488
+00:21:22.600 --> 00:21:23.600
+Get.
+
+489
+00:21:24.600 --> 00:21:26.600
+Get endpoint input, né?
+
+490
+00:21:26.600 --> 00:21:27.600
+Get endpoint input.
+
+491
+00:21:27.600 --> 00:21:28.600
+Beleza.
+
+492
+00:21:29.600 --> 00:21:30.600
+Bom.
+
+493
+00:21:30.600 --> 00:21:32.600
+Uma vez que eu tenho o input.
+
+494
+00:21:32.600 --> 00:21:34.600
+Eu vou chamar a minha API.
+
+495
+00:21:34.600 --> 00:21:35.600
+Então vai ser var.
+
+496
+00:21:37.600 --> 00:21:38.600
+Output.
+
+497
+00:21:38.600 --> 00:21:39.600
+Igual.
+
+498
+00:21:40.600 --> 00:21:41.600
+Output.
+
+499
+00:21:41.600 --> 00:21:42.600
+Aqui.
+
+500
+00:21:42.600 --> 00:21:44.600
+A gente vai ter um carinha na nossa fixture.
+
+501
+00:21:44.600 --> 00:21:46.600
+O que a gente vai fazer nas próximas aulas.
+
+502
+00:21:46.600 --> 00:21:48.600
+Vai ser um carinha chamado API.
+
+503
+00:21:50.600 --> 00:21:52.600
+E aqui eu vou ter um push, né?
+
+504
+00:21:52.600 --> 00:21:53.600
+Que é para cadastrar.
+
+505
+00:21:55.600 --> 00:21:56.600
+E bom.
+
+506
+00:21:56.600 --> 00:21:59.600
+Aqui eu vou dar o tipo de saída também, né?
+
+507
+00:21:59.600 --> 00:22:00.600
+O tipo de saída.
+
+508
+00:22:00.600 --> 00:22:03.600
+A gente sabe que o tipo de saída sempre é o nosso.
+
+509
+00:22:04.600 --> 00:22:05.600
+Vem aqui.
+
+510
+00:22:05.600 --> 00:22:06.600
+Não é esse.
+
+511
+00:22:06.600 --> 00:22:07.600
+Esse aqui, né?
+
+512
+00:22:08.600 --> 00:22:09.600
+A gente está usando.
+
+513
+00:22:09.600 --> 00:22:10.600
+Quer dizer, quase sempre, né?
+
+514
+00:22:10.600 --> 00:22:11.600
+Mas o cadastrar.
+
+515
+00:22:11.600 --> 00:22:14.600
+O tipo de saída dele vai ser esse category model output.
+
+516
+00:22:14.600 --> 00:22:15.600
+Então eu peguei esse carinha aqui.
+
+517
+00:22:17.600 --> 00:22:20.600
+Vou avisar que esse é o tipo de saída.
+
+518
+00:22:20.600 --> 00:22:22.600
+E aqui eu vou passar o input.
+
+519
+00:22:23.600 --> 00:22:24.600
+Vamos lá.
+
+520
+00:22:26.600 --> 00:22:29.600
+Deixa eu só quebrar aqui para ficar um pouquinho mais fácil de ver.
+
+521
+00:22:29.600 --> 00:22:30.600
+Output.
+
+522
+00:22:30.600 --> 00:22:31.600
+Output.
+
+523
+00:22:31.600 --> 00:22:32.600
+Output.
+
+524
+00:22:32.600 --> 00:22:33.600
+Vou estar mandando esse carinha.
+
+525
+00:22:33.600 --> 00:22:35.600
+Isso aqui vai ser o retorno.
+
+526
+00:22:35.600 --> 00:22:37.600
+E eu vou estar mandando esse input.
+
+527
+00:22:37.600 --> 00:22:38.600
+Bom.
+
+528
+00:22:38.600 --> 00:22:41.600
+Aqui tem o cancellation token também, mas a gente não precisa passar nesse caso.
+
+529
+00:22:41.600 --> 00:22:42.600
+Ok.
+
+530
+00:22:42.600 --> 00:22:44.600
+Mandei o input porque é o teste, né?
+
+531
+00:22:44.600 --> 00:22:46.600
+Então a gente não precisa passar ele aqui.
+
+532
+00:22:47.600 --> 00:22:48.600
+Boa.
+
+533
+00:22:49.600 --> 00:22:50.600
+Ele vai proceder.
+
+534
+00:22:51.600 --> 00:22:52.600
+E...
+
+535
+00:22:52.600 --> 00:22:55.600
+Ah, na verdade aqui também a gente passa o URL.
+
+536
+00:22:55.600 --> 00:22:57.600
+Então eu vou ter que quebrar esse carinha aqui para ficar melhor.
+
+537
+00:23:00.600 --> 00:23:01.600
+Na verdade eu vou quebrar assim.
+
+538
+00:23:02.600 --> 00:23:07.600
+E o URL que a gente vai bater aqui vai ser a categories.
+
+539
+00:23:08.600 --> 00:23:09.600
+Ok.
+
+540
+00:23:09.600 --> 00:23:11.600
+Aí daria também para fazer um arquivo, né?
+
+541
+00:23:11.600 --> 00:23:13.600
+Um arquivo de...
+
+542
+00:23:13.600 --> 00:23:16.600
+Um arquivo de constantes com os endpoints.
+
+543
+00:23:16.600 --> 00:23:18.600
+Ou daria para ela seguir em maneiras, né?
+
+544
+00:23:18.600 --> 00:23:20.600
+Eu costumo deixar aqui mesmo o endpoint.
+
+545
+00:23:20.600 --> 00:23:24.600
+E aí se por acaso houver alteração eu venho alterando.
+
+546
+00:23:24.600 --> 00:23:27.600
+Ou quando for alteração, por exemplo, de versionamento e etc.
+
+547
+00:23:27.600 --> 00:23:28.600
+Eu deixo lá no meu post.
+
+548
+00:23:28.600 --> 00:23:31.600
+Já ele preparado para receber algum parâmetro sobre a versão da IPA.
+
+549
+00:23:31.600 --> 00:23:34.600
+E aí ele sabe que vai ser adicionado aqui.
+
+550
+00:23:34.600 --> 00:23:36.600
+Enfim, como for a questão de versionamento.
+
+551
+00:23:36.600 --> 00:23:38.600
+Mas aqui por enquanto a gente segue assim.
+
+552
+00:23:38.600 --> 00:23:39.600
+Eu vou bater no barra Categories.
+
+553
+00:23:39.600 --> 00:23:41.600
+Que é o endpoint Categories.
+
+554
+00:23:41.600 --> 00:23:43.600
+Vou passar esse input aqui.
+
+555
+00:23:43.600 --> 00:23:46.600
+Que é o input de exemplo ali do Create Category.
+
+556
+00:23:46.600 --> 00:23:48.600
+Em tese é para ele criar, né?
+
+557
+00:23:48.600 --> 00:23:49.600
+E aí como que eu faço?
+
+558
+00:23:49.600 --> 00:23:50.600
+Esse aqui foi o meu Arrange.
+
+559
+00:23:50.600 --> 00:23:51.600
+Onde eu...
+
+560
+00:23:51.600 --> 00:23:52.600
+Ali...
+
+561
+00:23:52.600 --> 00:23:54.600
+Fiz o meu input, né?
+
+562
+00:23:54.600 --> 00:23:57.600
+Ajeitei ali o meu input para enviar.
+
+563
+00:23:57.600 --> 00:23:58.600
+Fiz o meu Act, né?
+
+564
+00:23:58.600 --> 00:24:01.600
+De fato eu chamei a IPA e recebi aqui o Output.
+
+565
+00:24:01.600 --> 00:24:04.600
+E agora eu vou de fato testar esse cara, né?
+
+566
+00:24:04.600 --> 00:24:05.600
+Então o que eu vou fazer?
+
+567
+00:24:05.600 --> 00:24:09.600
+Por enquanto aqui só para a gente conseguir testar certinho.
+
+568
+00:24:09.600 --> 00:24:11.600
+Eu vou fazer assim.
+
+569
+00:24:11.600 --> 00:24:13.600
+E aqui eu vou verificar o que?
+
+570
+00:24:13.600 --> 00:24:15.600
+Se o Output...
+
+571
+00:24:15.600 --> 00:24:22.600
+Output.Truth.NotBeNull
+
+572
+00:24:22.600 --> 00:24:25.600
+O Output não deve ser nulo, né?
+
+573
+00:24:25.600 --> 00:24:34.600
+Também vou testar Output.Name
+
+574
+00:24:35.600 --> 00:24:39.600
+ShouldBe
+
+575
+00:24:39.600 --> 00:24:40.600
+E tem que ser o que?
+
+576
+00:24:40.600 --> 00:24:41.600
+Tem que ser o nosso Name, né?
+
+577
+00:24:41.600 --> 00:24:42.600
+O Name que a gente mandou.
+
+578
+00:24:42.600 --> 00:24:45.600
+Então tem que ser Output.Name
+
+579
+00:24:45.600 --> 00:24:46.600
+Beleza!
+
+580
+00:24:46.600 --> 00:24:50.600
+Também temos aí a Description e o Exactive.
+
+581
+00:24:50.600 --> 00:24:52.600
+Que são o que a gente mandou ali.
+
+582
+00:24:52.600 --> 00:24:55.600
+Description
+
+583
+00:24:55.600 --> 00:24:56.600
+E o Exactive
+
+584
+00:24:56.600 --> 00:24:58.600
+Exactive
+
+585
+00:24:58.600 --> 00:25:01.600
+ShouldBeInput
+
+586
+00:25:01.600 --> 00:25:04.600
+Nosso Input
+
+587
+00:25:04.600 --> 00:25:05.600
+Exactive
+
+588
+00:25:05.600 --> 00:25:07.600
+E aqui o nosso Description
+
+589
+00:25:07.600 --> 00:25:09.600
+Description
+
+590
+00:25:09.600 --> 00:25:11.600
+Ok
+
+591
+00:25:11.600 --> 00:25:12.600
+Bom
+
+592
+00:25:12.600 --> 00:25:14.600
+Perfeito até aqui.
+
+593
+00:25:14.600 --> 00:25:18.600
+Ele vai enviar e aí a gente espera que o nosso Output realmente tenha
+
+594
+00:25:18.600 --> 00:25:20.600
+Tenha certinho o que a gente enviou, né?
+
+595
+00:25:20.600 --> 00:25:22.600
+Que ele tenha cadastrado o que a gente enviou.
+
+596
+00:25:22.600 --> 00:25:24.600
+A gente pode verificar também, né?
+
+597
+00:25:24.600 --> 00:25:25.600
+Se o nosso...
+
+598
+00:25:25.600 --> 00:25:27.600
+Tanto o ID
+
+599
+00:25:27.600 --> 00:25:29.600
+ID
+
+600
+00:25:30.600 --> 00:25:32.600
+ShouldNotBeEmpty
+
+601
+00:25:32.600 --> 00:25:34.600
+NotBeEmpty
+
+602
+00:25:34.600 --> 00:25:36.600
+Não pode ser vazio, né?
+
+603
+00:25:36.600 --> 00:25:37.600
+Não pode ser um ID vazio.
+
+604
+00:25:37.600 --> 00:25:38.600
+E a Data também.
+
+605
+00:25:38.600 --> 00:25:39.600
+ShouldNotBeEmpty
+
+606
+00:25:39.600 --> 00:25:42.600
+A Data é a nossa
+
+607
+00:25:42.600 --> 00:25:44.600
+CreatedAt
+
+608
+00:25:44.600 --> 00:25:45.600
+.
+
+609
+00:25:45.600 --> 00:25:47.600
+Should
+
+610
+00:25:47.600 --> 00:25:48.600
+.
+
+611
+00:25:48.600 --> 00:25:51.600
+NotBe
+
+612
+00:25:51.600 --> 00:25:53.600
+NotBeStandardAs
+
+613
+00:25:53.600 --> 00:25:56.600
+Também a gente acerta aqui.
+
+614
+00:25:56.600 --> 00:25:59.600
+Default
+
+615
+00:25:59.600 --> 00:26:00.600
+DateTime
+
+616
+00:26:00.600 --> 00:26:03.600
+Não pode ser a Data Default.
+
+617
+00:26:03.600 --> 00:26:07.600
+Deixa eu ver o que que deu.
+
+618
+00:26:07.600 --> 00:26:10.600
+DefaultDateTime
+
+619
+00:26:10.600 --> 00:26:12.600
+Ok
+
+620
+00:26:12.600 --> 00:26:13.600
+Bom, perfeito aqui.
+
+621
+00:26:13.600 --> 00:26:14.600
+Então, testei o Output, né?
+
+622
+00:26:14.600 --> 00:26:15.600
+De todas as maneiras aqui.
+
+623
+00:26:15.600 --> 00:26:18.600
+E agora também, pra garantir, eu vou pegar
+
+624
+00:26:18.600 --> 00:26:20.600
+Var
+
+625
+00:26:20.600 --> 00:26:24.600
+Category
+
+626
+00:26:24.600 --> 00:26:26.600
+Na verdade, DB Category, né?
+
+627
+00:26:26.600 --> 00:26:27.600
+Var
+
+628
+00:26:27.600 --> 00:26:28.600
+DB
+
+629
+00:26:28.600 --> 00:26:29.600
+Category, né?
+
+630
+00:26:29.600 --> 00:26:30.600
+Que é a categoria do banco.
+
+631
+00:26:30.600 --> 00:26:31.600
+Vai ser igual.
+
+632
+00:26:31.600 --> 00:26:33.600
+Eu vou ter um outro carinha também na minha Fixer.
+
+633
+00:26:33.600 --> 00:26:34.600
+Eu sei.
+
+634
+00:26:34.600 --> 00:26:35.600
+Await
+
+635
+00:26:35.600 --> 00:26:36.600
+Underline
+
+636
+00:26:36.600 --> 00:26:37.600
+Fixer
+
+637
+00:26:37.600 --> 00:26:38.600
+.
+
+638
+00:26:38.600 --> 00:26:40.600
+Persistence
+
+639
+00:26:40.600 --> 00:26:41.600
+Que vai ser...
+
+640
+00:26:41.600 --> 00:26:43.600
+Na verdade, aqui a gente não vai usar o nosso context direto
+
+641
+00:26:43.600 --> 00:26:46.600
+Porque vai ser um melhor de abstrair.
+
+642
+00:26:46.600 --> 00:26:47.600
+Porque se a gente pensar bem
+
+643
+00:26:47.600 --> 00:26:49.600
+A gente fez toda uma arquitetura ali
+
+644
+00:26:49.600 --> 00:26:52.600
+Fácil de alterar componentes externos, né?
+
+645
+00:26:52.600 --> 00:26:54.600
+Fácil de mudar do Entity Framework
+
+646
+00:26:54.600 --> 00:26:56.600
+Pra um outro ORNM
+
+647
+00:26:56.600 --> 00:26:58.600
+Ou mudar pro Dapper, etc.
+
+648
+00:26:58.600 --> 00:27:00.600
+E se a gente for pensar, né?
+
+649
+00:27:00.600 --> 00:27:02.600
+Se eu chamar o meu DB Context aqui direto
+
+650
+00:27:02.600 --> 00:27:04.600
+Eu vou estar um pouco acoplado aí
+
+651
+00:27:04.600 --> 00:27:06.600
+A minha implementação, é claro, né?
+
+652
+00:27:06.600 --> 00:27:07.600
+Que eu tô testando.
+
+653
+00:27:07.600 --> 00:27:10.600
+Então, eu até poderia ter esse acoplamento.
+
+654
+00:27:10.600 --> 00:27:12.600
+Mas...
+
+655
+00:27:12.600 --> 00:27:13.600
+Mas pra facilitar também
+
+656
+00:27:13.600 --> 00:27:15.600
+Pra gente não ter que alterar muita coisa
+
+657
+00:27:15.600 --> 00:27:17.600
+Em um caso de virada, assim
+
+658
+00:27:17.600 --> 00:27:19.600
+De vids, etc.
+
+659
+00:27:19.600 --> 00:27:21.600
+É legal a gente fazer essas abstrações aqui
+
+660
+00:27:21.600 --> 00:27:24.600
+A gente não fez lá no teste de integração
+
+661
+00:27:24.600 --> 00:27:26.600
+Porque o teste de integração do repositório
+
+662
+00:27:26.600 --> 00:27:29.600
+A gente teve que fazer com o DB Context mesmo
+
+663
+00:27:29.600 --> 00:27:31.600
+Até o repositório receber um DB Context, né?
+
+664
+00:27:31.600 --> 00:27:33.600
+Então, já é bem acoplado
+
+665
+00:27:33.600 --> 00:27:35.600
+A tecnologia que é implementada no repositório, né?
+
+666
+00:27:35.600 --> 00:27:37.600
+O ORNM que a gente utiliza ali.
+
+667
+00:27:37.600 --> 00:27:39.600
+Então, não tinha muito o que fazer.
+
+668
+00:27:39.600 --> 00:27:42.600
+E nos nossos testes dos use cases
+
+669
+00:27:42.600 --> 00:27:44.600
+A gente poderia também seguir assim, né?
+
+670
+00:27:44.600 --> 00:27:45.600
+Mas como tava ali no teste de integração
+
+671
+00:27:45.600 --> 00:27:47.600
+A gente já havia feito todos os testes de integração
+
+672
+00:27:47.600 --> 00:27:49.600
+Dos repositórios com o DB Context
+
+673
+00:27:49.600 --> 00:27:50.600
+A gente fez com o DB Context também
+
+674
+00:27:50.600 --> 00:27:52.600
+Mas poderia utilizar uma abstração
+
+675
+00:27:52.600 --> 00:27:53.600
+Dessa maneira aqui
+
+676
+00:27:53.600 --> 00:27:54.600
+Porque nem sempre que eu...
+
+677
+00:27:54.600 --> 00:27:55.600
+Tipo, ah, eu mudei...
+
+678
+00:27:55.600 --> 00:27:57.600
+Mudei do Entity Framework para o Dapr
+
+679
+00:27:57.600 --> 00:27:59.600
+Nem por isso eu precisaria, né?
+
+680
+00:27:59.600 --> 00:28:03.600
+Alterar os meus testes de integração da application, né?
+
+681
+00:28:03.600 --> 00:28:04.600
+E da maneira como está ali
+
+682
+00:28:04.600 --> 00:28:07.600
+É também uma possibilidade de refactoring aí
+
+683
+00:28:07.600 --> 00:28:08.600
+De melhoria, né?
+
+684
+00:28:08.600 --> 00:28:10.600
+Mas aí a gente vai fazer aqui
+
+685
+00:28:10.600 --> 00:28:11.600
+Pra ficar bem claro aí
+
+686
+00:28:11.600 --> 00:28:13.600
+Como seria legal a gente abstrair talvez
+
+687
+00:28:13.600 --> 00:28:15.600
+Essa persistence, beleza?
+
+688
+00:28:15.600 --> 00:28:17.600
+Então, bom, aqui ok, né?
+
+689
+00:28:17.600 --> 00:28:18.600
+Fixed persistence
+
+690
+00:28:18.600 --> 00:28:20.600
+Eu vou dar um ponto
+
+691
+00:28:20.600 --> 00:28:22.600
+GetCategory
+
+692
+00:28:22.600 --> 00:28:24.600
+Na verdade nem em categoria, né?
+
+693
+00:28:24.600 --> 00:28:26.600
+A persistence já está no contexto de categoria
+
+694
+00:28:26.600 --> 00:28:28.600
+Então getById
+
+695
+00:28:28.600 --> 00:28:30.600
+E aqui eu passo o nosso
+
+696
+00:28:30.600 --> 00:28:32.600
+Na verdade, OutputId, né?
+
+697
+00:28:32.600 --> 00:28:34.600
+Output.id
+
+698
+00:28:34.600 --> 00:28:36.600
+Ok
+
+699
+00:28:36.600 --> 00:28:38.600
+Esse carinha vai nos retornar a categoria
+
+700
+00:28:38.600 --> 00:28:39.600
+Com aquele id
+
+701
+00:28:39.600 --> 00:28:41.600
+Então, novamente, eu faço algo bem parecido
+
+702
+00:28:41.600 --> 00:28:42.600
+Que eu fiz ali em cima
+
+703
+00:28:42.600 --> 00:28:44.600
+Eu faço que a nossa DB Category
+
+704
+00:28:44.600 --> 00:28:46.600
+ShouldNotBeNull
+
+705
+00:28:46.600 --> 00:28:48.600
+E, no fim, eu vou acabar
+
+706
+00:28:48.600 --> 00:28:50.600
+Testando novamente esses carinhas aqui
+
+707
+00:28:54.600 --> 00:28:56.600
+Só que da categoria que está no banco
+
+708
+00:28:56.600 --> 00:28:58.600
+Vamos lá de novo, né?
+
+709
+00:28:58.600 --> 00:29:00.600
+Eu preciso que o dbCategoryName
+
+710
+00:29:02.600 --> 00:29:04.600
+Seja igual a esse cara
+
+711
+00:29:04.600 --> 00:29:06.600
+dbCategory
+
+712
+00:29:06.600 --> 00:29:08.600
+Na verdade aqui, só pra ficar
+
+713
+00:29:08.600 --> 00:29:10.600
+Com a categoria, porque aí ele já vai conseguir
+
+714
+00:29:10.600 --> 00:29:12.600
+Interpretar certinho
+
+715
+00:29:12.600 --> 00:29:14.600
+Category
+
+716
+00:29:14.600 --> 00:29:16.600
+Ah, ele vai falar que eu estou
+
+717
+00:29:16.600 --> 00:29:18.600
+Utilizando como namespace
+
+718
+00:29:18.600 --> 00:29:20.600
+Na verdade é uma namespace
+
+719
+00:29:20.600 --> 00:29:22.600
+Eu estou tentando utilizar como
+
+720
+00:29:22.600 --> 00:29:24.600
+Nome de tipo
+
+721
+00:29:24.600 --> 00:29:26.600
+Então eu vou aqui
+
+722
+00:29:26.600 --> 00:29:28.600
+Mudar daqui pra frente
+
+723
+00:29:28.600 --> 00:29:30.600
+Domain
+
+724
+00:29:30.600 --> 00:29:32.600
+.Entity
+
+725
+00:29:32.600 --> 00:29:34.600
+E aqui
+
+726
+00:29:34.600 --> 00:29:36.600
+Eu posso colocar
+
+727
+00:29:36.600 --> 00:29:38.600
+Domain
+
+728
+00:29:38.600 --> 00:29:40.600
+Entity
+
+729
+00:29:40.600 --> 00:29:42.600
+Perfeito
+
+730
+00:29:42.600 --> 00:29:44.600
+E aqui também Entity
+
+731
+00:29:44.600 --> 00:29:46.600
+Category
+
+732
+00:29:46.600 --> 00:29:48.600
+Só pra tipar, né?
+
+733
+00:29:48.600 --> 00:29:50.600
+Depois a gente pode usar até o var aqui
+
+734
+00:29:50.600 --> 00:29:52.600
+Mas é só pro teste aqui ele conseguir entender
+
+735
+00:29:52.600 --> 00:29:54.600
+CategoryTemName, CategoryTemDescription
+
+736
+00:29:54.600 --> 00:29:56.600
+DelayCategory também vai ter
+
+737
+00:29:56.600 --> 00:29:58.600
+Execute, que tem que bater com o input
+
+738
+00:29:58.600 --> 00:30:00.600
+O id, que tem que ser diferente
+
+739
+00:30:00.600 --> 00:30:02.600
+Não pode ser vazio
+
+740
+00:30:02.600 --> 00:30:04.600
+E também o nosso createdAt
+
+741
+00:30:04.600 --> 00:30:06.600
+Que também tem que ser diferente da data default
+
+742
+00:30:06.600 --> 00:30:08.600
+Por que ele está falando que eu poderia
+
+743
+00:30:08.600 --> 00:30:10.600
+SimplifyDefault? Ah, legal
+
+744
+00:30:10.600 --> 00:30:12.600
+Então vamos lá
+
+745
+00:30:14.600 --> 00:30:16.600
+E bom, perfeito
+
+746
+00:30:16.600 --> 00:30:18.600
+Esse é o nosso teste
+
+747
+00:30:18.600 --> 00:30:20.600
+O nosso primeiro teste
+
+748
+00:30:20.600 --> 00:30:22.600
+Aqui já tem bastante coisa pra gente implementar
+
+749
+00:30:22.600 --> 00:30:24.600
+A gente vai precisar implementar esse API
+
+750
+00:30:24.600 --> 00:30:26.600
+A gente vai precisar implementar esse persistence
+
+751
+00:30:26.600 --> 00:30:28.600
+Isso só no teste
+
+752
+00:30:28.600 --> 00:30:30.600
+Fora o teste a gente vai precisar implementar
+
+753
+00:30:30.600 --> 00:30:32.600
+Com certeza a nossa API
+
+754
+00:30:32.600 --> 00:30:34.600
+O nosso projeto de API, beleza?
+
+755
+00:30:34.600 --> 00:30:36.600
+Mas bom, essa parte vai ficar
+
+756
+00:30:36.600 --> 00:30:38.600
+Pra próxima aula aí, espero que vocês tenham gostado
+
+757
+00:30:38.600 --> 00:30:40.600
+Desse início, vai ser bem legal
+
+758
+00:30:40.600 --> 00:30:42.600
+Esse módulo, é uma parte que eu gosto
+
+759
+00:30:42.600 --> 00:30:44.600
+Bastante mesmo, tanto
+
+760
+00:30:44.600 --> 00:30:46.600
+Test-End-To-End, quanto a API
+
+761
+00:30:46.600 --> 00:30:48.600
+De fato, usar ali
+
+762
+00:30:48.600 --> 00:30:50.600
+O AspNet
+
+763
+00:30:50.600 --> 00:30:52.600
+AspNet MVC ali, usar
+
+764
+00:30:52.600 --> 00:30:54.600
+Todo o aparato que o AspNet dá pra gente
+
+765
+00:30:54.600 --> 00:30:56.600
+Referente a criação de APIs
+
+766
+00:30:56.600 --> 00:30:58.600
+É muito, muito massa
+
+767
+00:30:58.600 --> 00:31:00.600
+Acho muito legal demais
+
+768
+00:31:00.600 --> 00:31:02.600
+Mas bom, é isso aí, espero que tenham gostado
+
+769
+00:31:02.600 --> 00:31:04.600
+E até a próxima aula, abração, até lá
+

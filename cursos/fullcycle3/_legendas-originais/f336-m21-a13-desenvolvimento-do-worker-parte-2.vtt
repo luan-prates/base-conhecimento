@@ -1,0 +1,862 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.000
+Olá, pessoal, sejam muito bem-vindos a mais uma aula aqui do nosso curso.
+
+2
+00:00:03.000 --> 00:00:07.000
+E na aula de hoje nós continuaremos trabalhando com o desenvolvimento do consumidor de eventos
+
+3
+00:00:07.000 --> 00:00:09.000
+do nosso serviço de encoder.
+
+4
+00:00:09.000 --> 00:00:13.000
+Nós iremos trabalhar mais especificamente no método onMessageReceived,
+
+5
+00:00:13.000 --> 00:00:19.000
+que é o método que será invocado todas as vezes que o nosso consumidor receber uma mensagem.
+
+6
+00:00:19.000 --> 00:00:23.000
+Por isso que nós adicionamos essa inscrição aqui do nosso método
+
+7
+00:00:23.000 --> 00:00:28.000
+no evento received do nosso consumidor aqui na linha 36, certo?
+
+8
+00:00:28.000 --> 00:00:33.000
+Então, esse método será invocado todas as vezes que o consumidor receber uma mensagem
+
+9
+00:00:33.000 --> 00:00:38.000
+e nós teremos acesso às informações da mensagem a partir do event args.
+
+10
+00:00:38.000 --> 00:00:43.000
+Nós precisamos desterilizar essa mensagem e transformar essa mensagem em um input.
+
+11
+00:00:43.000 --> 00:00:47.000
+E o input, pessoal, será o input updateMidStatusInput,
+
+12
+00:00:47.000 --> 00:00:50.000
+que é o input do updateMidStatusUseCase.
+
+13
+00:00:50.000 --> 00:00:55.000
+E nesse input nós temos o videoId e o status, ambas essas informações obrigatórias.
+
+14
+00:00:55.000 --> 00:00:58.000
+Então, nós precisamos passar sempre o videoId e o status.
+
+15
+00:00:58.000 --> 00:01:01.000
+Porém, em caso de sucesso nós teremos o encodedPath,
+
+16
+00:01:01.000 --> 00:01:04.000
+e em caso de erro nós teremos o errorMessage, beleza?
+
+17
+00:01:04.000 --> 00:01:08.000
+Então, nós vamos voltar aqui no nosso consumidor e nós faremos o seguinte,
+
+18
+00:01:08.000 --> 00:01:11.000
+nós vamos criar uma variável chamada rawMessage
+
+19
+00:01:11.000 --> 00:01:17.000
+e nós iremos ler o body do nosso evento, transformando ele em um array,
+
+20
+00:01:17.000 --> 00:01:21.000
+já que o body do nosso evento args é um readOnlyMemory
+
+21
+00:01:21.000 --> 00:01:26.000
+e nós transformamos ele em um array para que a gente consiga trabalhar com esses bytes.
+
+22
+00:01:26.000 --> 00:01:35.000
+Em seguida, pessoal, eu gostaria de transformar esse rawMessage num rawString,
+
+23
+00:01:35.000 --> 00:01:37.000
+ou num messageString.
+
+24
+00:01:37.000 --> 00:01:41.000
+Nós iremos simplesmente chamar aqui o encoding,
+
+25
+00:01:42.000 --> 00:01:44.000
+o encoding, o tf8getString,
+
+26
+00:01:44.000 --> 00:01:48.000
+dessa forma nós temos aqui o conteúdo da mensagem em string independente do formato,
+
+27
+00:01:48.000 --> 00:01:52.000
+independente se é JSON, se é XML ou seja lá o que for.
+
+28
+00:01:52.000 --> 00:01:54.000
+Bom, nós esperamos que seja sempre JSON, certo?
+
+29
+00:01:54.000 --> 00:01:57.000
+Mas se nós tivermos algum problema aqui na desserialização do evento,
+
+30
+00:01:57.000 --> 00:02:03.000
+nós ainda assim conseguimos logar a mensagem crua da forma como nós recebemos.
+
+31
+00:02:03.000 --> 00:02:07.000
+E é por isso, inclusive, que eu vou chamar aqui logger.logDebug.
+
+32
+00:02:07.000 --> 00:02:13.000
+Eu gostaria que esse log aqui acontecesse simplesmente quando nós estivermos trabalhando no debug.
+
+33
+00:02:13.000 --> 00:02:18.000
+E bom, pessoal, caso vocês não saibam, caso vocês ainda não entendam essa parte de log aqui,
+
+34
+00:02:18.000 --> 00:02:21.000
+nós temos diversos níveis de log.
+
+35
+00:02:21.000 --> 00:02:25.000
+Nós temos o logDebug, que é o log mais simples, mais baixo,
+
+36
+00:02:25.000 --> 00:02:29.000
+para simplesmente quando nós queremos ver alguma informação a nível de debug.
+
+37
+00:02:29.000 --> 00:02:34.000
+Nós temos o logInformation, em seguida, que é o segundo nível.
+
+38
+00:02:34.000 --> 00:02:40.000
+Depois nós temos também o logWarning e o logError.
+
+39
+00:02:40.000 --> 00:02:44.000
+Nós temos também o trace e o critical, que não são tanto utilizados assim.
+
+40
+00:02:44.000 --> 00:02:46.000
+Vou passar para vocês somente os principais.
+
+41
+00:02:46.000 --> 00:02:49.000
+Então, no primeiro nível nós temos debug, depois nós temos information,
+
+42
+00:02:49.000 --> 00:02:53.000
+depois nós temos warning e depois nós temos error.
+
+43
+00:02:53.000 --> 00:02:59.000
+Agora imagine que nós queiramos logar na nossa aplicação simplesmente o que for warning e error.
+
+44
+00:02:59.000 --> 00:03:03.000
+Nós não queremos information e nós não queremos debug também.
+
+45
+00:03:03.000 --> 00:03:05.000
+Nós queremos simplesmente warning e error.
+
+46
+00:03:05.000 --> 00:03:09.000
+Nós conseguimos fazer isso, pessoal, através do nosso app settings.
+
+47
+00:03:09.000 --> 00:03:14.000
+Então, se nós formos aqui no app settings, vocês verão que nós temos logIn e logLevel
+
+48
+00:03:14.000 --> 00:03:17.000
+e nós temos aqui o logLevelDefault.
+
+49
+00:03:17.000 --> 00:03:24.000
+Se nós colocarmos aqui, por exemplo, debug, todos os logs da nossa aplicação serão exibidos ou no console
+
+50
+00:03:24.000 --> 00:03:27.000
+ou serão enviados para o nosso repositório de logs.
+
+51
+00:03:27.000 --> 00:03:32.000
+Então, esse daqui seria um dos níveis mais baixos para nós configurarmos a nossa aplicação.
+
+52
+00:03:32.000 --> 00:03:34.000
+Geralmente nós não fazemos isso em produção, pessoal,
+
+53
+00:03:34.000 --> 00:03:39.000
+porque senão nós vamos inundar o nosso repositório de logs em produção.
+
+54
+00:03:39.000 --> 00:03:46.000
+E isso é um problema bem grande e também geralmente muito caro dependendo do provider que nós estamos utilizando.
+
+55
+00:03:46.000 --> 00:03:49.000
+Então, nós vamos voltar aqui para information.
+
+56
+00:03:49.000 --> 00:03:56.000
+E outra coisa interessante é que nós conseguimos especificar níveis de logs diferentes dependendo da namespace.
+
+57
+00:03:56.000 --> 00:04:03.000
+Então, quando os logs são originados em alguma namespace que pertence ao microsoft.aspnet core,
+
+58
+00:04:03.000 --> 00:04:07.000
+nós queremos que o nível de log seja de warning para cima.
+
+59
+00:04:07.000 --> 00:04:09.000
+Então, bastante interessante.
+
+60
+00:04:09.000 --> 00:04:15.000
+E aqui nós vamos colocar, somente para desenvolvimento, o nível default como debug.
+
+61
+00:04:17.000 --> 00:04:20.000
+Dessa forma nós vamos conseguir, quando nós estivermos rodando aqui localmente,
+
+62
+00:04:20.000 --> 00:04:24.000
+exibir esse log aqui que nós estamos criando para a nossa mensagem.
+
+63
+00:04:24.000 --> 00:04:29.000
+É importante nós não logarmos a mensagem todas as vezes no ambiente de produção.
+
+64
+00:04:30.000 --> 00:04:32.000
+Por isso que eu estou colocando aqui como log debug,
+
+65
+00:04:32.000 --> 00:04:35.000
+porque às vezes nós podemos receber milhões de mensagens por dia
+
+66
+00:04:35.000 --> 00:04:41.000
+e simplesmente exibir, logar a mensagem da forma como ela veio todas as vezes
+
+67
+00:04:41.000 --> 00:04:44.000
+não nos traz muita informação valiosa, informação útil.
+
+68
+00:04:44.000 --> 00:04:49.000
+Porque na maioria das vezes nós esperamos que as mensagens sejam processadas com sucesso.
+
+69
+00:04:49.000 --> 00:04:53.000
+Então, se foi processada com sucesso, nós não precisamos ter ela aqui no log.
+
+70
+00:04:53.000 --> 00:04:55.000
+Porém, é muito importante em caso de erro.
+
+71
+00:04:55.000 --> 00:05:00.000
+E nós vamos utilizar esse messageString para logar em caso de erro também.
+
+72
+00:05:01.000 --> 00:05:05.000
+Beleza, por enquanto nós vamos deixar aqui como log debug, sem nenhum problema.
+
+73
+00:05:05.000 --> 00:05:07.000
+Nós vamos criar agora um message.
+
+74
+00:05:07.000 --> 00:05:11.000
+E esse message, pessoal, vai ser de fato a mensagem desserializada.
+
+75
+00:05:11.000 --> 00:05:15.000
+Então, nós vamos acessar o JSON Serializer
+
+76
+00:05:15.000 --> 00:05:21.000
+e vamos dar um desserialize, passando aqui videoEncodedMessageDto,
+
+77
+00:05:21.000 --> 00:05:23.000
+que foi a classe que nós criamos na aula anterior.
+
+78
+00:05:23.000 --> 00:05:25.000
+Nós iremos passar um messageString.
+
+79
+00:05:25.000 --> 00:05:26.000
+Perfeito.
+
+80
+00:05:26.000 --> 00:05:31.000
+Porém, nós precisamos definir algumas opções aqui relacionadas à desserialização.
+
+81
+00:05:31.000 --> 00:05:33.000
+Então, nós vamos criar um JSON Options,
+
+82
+00:05:33.000 --> 00:05:37.000
+que é um new JSON Serializer Options.
+
+83
+00:05:37.000 --> 00:05:41.000
+E nós vamos definir o property NamingPolicy,
+
+84
+00:05:41.000 --> 00:05:43.000
+que será um...
+
+85
+00:05:43.000 --> 00:05:47.000
+Deixa eu visualizar aqui qual é o tipo que nós estamos utilizando.
+
+86
+00:05:48.000 --> 00:05:50.000
+Só um minuto.
+
+87
+00:05:50.000 --> 00:05:51.000
+Ah, sim.
+
+88
+00:05:51.000 --> 00:05:52.000
+Já encontrei aqui.
+
+89
+00:05:52.000 --> 00:05:55.000
+É o JSON Snake Case Policy.
+
+90
+00:05:56.000 --> 00:06:00.000
+Nós estamos utilizando essa policy aqui em vários outros lugares da nossa aplicação,
+
+91
+00:06:00.000 --> 00:06:02.000
+uma vez que o serviço de encoder,
+
+92
+00:06:02.000 --> 00:06:08.000
+ele trabalha com Snake Case e não com Pascal Case ou Camel Case, como nós utilizamos.
+
+93
+00:06:08.000 --> 00:06:14.000
+Perfeito. E agora nós precisamos passar esse JSON Options aqui para o nosso desserialize.
+
+94
+00:06:14.000 --> 00:06:16.000
+Ótimo. Agora nós já temos o nosso message.
+
+95
+00:06:16.000 --> 00:06:20.000
+Porém, esse message é do tipo Video Encoded Message, DTO.
+
+96
+00:06:20.000 --> 00:06:22.000
+E não é isso que nós vamos enviar para o Use Case.
+
+97
+00:06:22.000 --> 00:06:28.000
+Nós precisamos enviar para o Use Case, pessoal, um UpdateMediaStatusInput.
+
+98
+00:06:28.000 --> 00:06:33.000
+E é por isso que eu vou criar aqui um método que retorna uma informação desse tipo,
+
+99
+00:06:33.000 --> 00:06:37.000
+chamado GetUpdateMediaStatusInput.
+
+100
+00:06:37.000 --> 00:06:39.000
+UpdateMediaStatusInput.
+
+101
+00:06:39.000 --> 00:06:48.000
+E esse método vai receber como parâmetro um Video Encoded Message, DTO, chamado Message.
+
+102
+00:06:48.000 --> 00:06:50.000
+Beleza.
+
+103
+00:06:51.000 --> 00:06:54.000
+E nós teremos a seguinte implementação, pessoal.
+
+104
+00:06:54.000 --> 00:07:02.000
+Se a propriedade Video da nossa mensagem for diferente de NULL,
+
+105
+00:07:02.000 --> 00:07:06.000
+significa que nós estamos trabalhando com um caso de sucesso.
+
+106
+00:07:06.000 --> 00:07:09.000
+Então, novamente, eu vou mostrar para vocês, já mostrei para vocês várias vezes,
+
+107
+00:07:09.000 --> 00:07:11.000
+mas é só para nós termos isso bem claro.
+
+108
+00:07:11.000 --> 00:07:17.000
+Em caso de sucesso, nós vamos receber a variável, ou melhor, a propriedade Video setada.
+
+109
+00:07:17.000 --> 00:07:22.000
+Então, Video aqui, ela tem as informações Encoded Video Folder, Resource ID, File Path.
+
+110
+00:07:22.000 --> 00:07:27.000
+Porém, em caso de processo, nós não recebemos nada na propriedade Video,
+
+111
+00:07:27.000 --> 00:07:29.000
+nós recebemos na propriedade Message.
+
+112
+00:07:29.000 --> 00:07:35.000
+Então, nós vamos utilizar esse parâmetro para verificar se a mensagem é uma mensagem de sucesso ou de erro.
+
+113
+00:07:35.000 --> 00:07:42.000
+Então, se Video for diferente de NULL, nós vamos dar um return aqui em NewUpdateMediaStatusInput.
+
+114
+00:07:42.000 --> 00:07:48.000
+E nós vamos passar aqui o Video ID, que vem de Video.ResourceID,
+
+115
+00:07:48.000 --> 00:07:53.000
+que aqui no caso é uma String, porém nós precisamos dar um parse para Guide.
+
+116
+00:07:53.000 --> 00:07:54.000
+Beleza.
+
+117
+00:07:55.000 --> 00:07:58.000
+A outra propriedade que nós precisamos passar aqui é o MediaStatus.
+
+118
+00:07:58.000 --> 00:08:01.000
+E o MediaStatus, nós já sabemos que é um caso de sucesso,
+
+119
+00:08:01.000 --> 00:08:05.000
+então nós vamos colocar aqui diretamente o MediaStatusCompleted.
+
+120
+00:08:05.000 --> 00:08:08.000
+E agora nós precisamos passar o EncodedPath.
+
+121
+00:08:09.000 --> 00:08:14.000
+Vamos aqui definir o parâmetro de acordo com o seu nome, uma vez que é um parâmetro opcional.
+
+122
+00:08:14.000 --> 00:08:17.000
+Vamos deixar explícito aqui que nós estamos trabalhando com o EncodedPath.
+
+123
+00:08:17.000 --> 00:08:19.000
+Nós vamos precisar criar um novo método aqui.
+
+124
+00:08:19.000 --> 00:08:23.000
+Nós poderíamos fazer uma concatenação de Strings ali mesmo,
+
+125
+00:08:23.000 --> 00:08:28.000
+mas eu gostaria de criar um método aqui chamado, ou melhor, uma propriedade,
+
+126
+00:08:28.000 --> 00:08:37.000
+uma propriedade ReadOnly chamada FullEncodedVideoFilePath.
+
+127
+00:08:37.000 --> 00:08:45.000
+E será simplesmente o nosso EncodedVideoFolder barra FilePath.
+
+128
+00:08:47.000 --> 00:08:48.000
+FilePath.
+
+129
+00:08:49.000 --> 00:08:50.000
+Perfeito.
+
+130
+00:08:50.000 --> 00:08:54.000
+E agora basta nós utilizarmos essa propriedade para o EncodedPath.
+
+131
+00:08:54.000 --> 00:08:55.000
+Vamos lá.
+
+132
+00:08:55.000 --> 00:08:59.000
+Então, eu vou colocar aqui o meu EncodedVideoFilePath.
+
+133
+00:09:00.000 --> 00:09:01.000
+Perfeito.
+
+134
+00:09:01.000 --> 00:09:05.000
+E agora basta nós utilizarmos essa propriedade para o EncodedPath.
+
+135
+00:09:05.000 --> 00:09:06.000
+Vamos lá.
+
+136
+00:09:06.000 --> 00:09:10.000
+Video.FullEncodedVideoFilePath.
+
+137
+00:09:11.000 --> 00:09:14.000
+E agora nós já temos o nosso cenário de sucesso aqui.
+
+138
+00:09:14.000 --> 00:09:21.000
+Porém, caso essa condição seja falsa, nós vamos considerar que essa mensagem é uma mensagem de erro
+
+139
+00:09:21.000 --> 00:09:26.000
+e nós vamos dar um return aqui em UpdateMediaStatusInput,
+
+140
+00:09:26.000 --> 00:09:30.000
+fazendo quase a mesma coisa aqui, porém ao invés de acessar a propriedade Video,
+
+141
+00:09:30.000 --> 00:09:33.000
+nós iremos acessar a propriedade Message.
+
+142
+00:09:34.000 --> 00:09:39.000
+Agora o status da mídia, nós sabemos que nós estamos trabalhando com status de erro.
+
+143
+00:09:40.000 --> 00:09:44.000
+Opa, na verdade nós temos que dar um nil em UpdateMediaStatusInput.
+
+144
+00:09:45.000 --> 00:09:46.000
+Perfeito.
+
+145
+00:09:46.000 --> 00:09:53.000
+E agora nós vamos setar o ErrorMessage que nós obtemos através de MessageError,
+
+146
+00:09:54.000 --> 00:09:58.000
+diretamente em Message mesmo, na própria raiz do nosso objeto.
+
+147
+00:09:58.000 --> 00:09:59.000
+E é isso, pessoal.
+
+148
+00:09:59.000 --> 00:10:01.000
+Nós já temos o GetUpdateMediaStatusInput.
+
+149
+00:10:02.000 --> 00:10:08.000
+Portanto, nós iremos criar aqui uma variável Input que obtém GetUpdateMediaStatusInput
+
+150
+00:10:08.000 --> 00:10:13.000
+passando a mensagem que nós acabamos de desserializar.
+
+151
+00:10:14.000 --> 00:10:15.000
+Perfeito, pessoal.
+
+152
+00:10:15.000 --> 00:10:20.000
+Agora, em seguida, o que nós precisamos fazer é de fato chamar o nosso UseCase.
+
+153
+00:10:20.000 --> 00:10:21.000
+Porém, como nós vamos chamar o UseCase?
+
+154
+00:10:21.000 --> 00:10:23.000
+Nós vamos instanciar diretamente aqui.
+
+155
+00:10:23.000 --> 00:10:28.000
+Bom, se nós instanciarmos diretamente, nós vamos estar quebrando as regras do Solid.
+
+156
+00:10:28.000 --> 00:10:32.000
+Nós faremos o seguinte, nós vamos utilizar o nosso container de injeção de dependências
+
+157
+00:10:32.000 --> 00:10:38.000
+e é exatamente por isso que nós instanciamos aqui, ou que nós injetamos aqui no nosso construtor,
+
+158
+00:10:38.000 --> 00:10:40.000
+um ServiceProvider.
+
+159
+00:10:40.000 --> 00:10:45.000
+Então, nós vamos criar primeiro um Scope, já que nós estamos trabalhando com um Scoped,
+
+160
+00:10:45.000 --> 00:10:48.000
+um UseCase que está com LifeCycle definido como Scoped.
+
+161
+00:10:48.000 --> 00:10:51.000
+Então, nós precisamos definir um novo Scope.
+
+162
+00:10:51.000 --> 00:10:56.000
+Dessa forma, nós teremos também um Scope de UseCase para cada uma das mensagens.
+
+163
+00:10:56.000 --> 00:10:58.000
+Nós não estaremos compartilhando Scopes.
+
+164
+00:10:58.000 --> 00:11:01.000
+Dessa forma, nós temos como se fosse uma requisição.
+
+165
+00:11:01.000 --> 00:11:06.000
+Quando nós recebemos uma requisição na nossa API, na nossa interface de API,
+
+166
+00:11:06.000 --> 00:11:09.000
+nós definimos um Scope para cada requisição.
+
+167
+00:11:09.000 --> 00:11:11.000
+Na verdade, o próprio container de injeção de dependências faz isso,
+
+168
+00:11:11.000 --> 00:11:13.000
+cria um novo Scope para cada requisição.
+
+169
+00:11:13.000 --> 00:11:16.000
+Nós estamos fazendo exatamente a mesma coisa aqui no nosso consumidor,
+
+170
+00:11:16.000 --> 00:11:18.000
+porém, ao invés de nós trabalharmos com requisição,
+
+171
+00:11:18.000 --> 00:11:22.000
+nós estamos trabalhando com mensagens recebidas pelo Revit MQ.
+
+172
+00:11:22.000 --> 00:11:31.000
+Nós vamos criar um novo Scope a partir do ServiceProvider.createScope
+
+173
+00:11:31.000 --> 00:11:34.000
+e nós vamos acessar o Mediator.
+
+174
+00:11:34.000 --> 00:11:37.000
+Então, ao invés de nós chamarmos diretamente através do UseCase,
+
+175
+00:11:37.000 --> 00:11:39.000
+nós vamos chamar através do Mediator.
+
+176
+00:11:39.000 --> 00:11:40.000
+Então, vamos lá.
+
+177
+00:11:40.000 --> 00:11:49.000
+Scope.ServiceProvider.getRequiredService e Mediator.
+
+178
+00:11:51.000 --> 00:11:52.000
+Beleza.
+
+179
+00:11:52.000 --> 00:11:59.000
+Agora, simplesmente, nós vamos chamar aqui Mediator.send passando o nosso input
+
+180
+00:11:59.000 --> 00:12:02.000
+e nós configuraremos as injeções de dependências
+
+181
+00:12:02.000 --> 00:12:08.000
+para que quando o Mediator receber um input do tipo UpdateMidiStatusInput,
+
+182
+00:12:08.000 --> 00:12:12.000
+ele saiba que ele precisa enviar para o UpdateMidiStatusUseCase.
+
+183
+00:12:14.000 --> 00:12:15.000
+Perfeito.
+
+184
+00:12:15.000 --> 00:12:17.000
+Nós vamos passar aqui também um Cancellation Token.
+
+185
+00:12:17.000 --> 00:12:20.000
+Vamos passar um Cancellation Token None mesmo,
+
+186
+00:12:21.000 --> 00:12:24.000
+porque nós não temos acesso aqui ao Cancellation Token
+
+187
+00:12:24.000 --> 00:12:27.000
+que nós definimos, por exemplo, no ExecuteAsync.
+
+188
+00:12:28.000 --> 00:12:32.000
+Ou nós poderíamos até passar, setar aqui esse Stopping Token aqui,
+
+189
+00:12:32.000 --> 00:12:34.000
+mas eu acho que não tem necessidade, já que o nosso processamento
+
+190
+00:12:34.000 --> 00:12:37.000
+não é um processamento pesado, ele é um processamento bem simples.
+
+191
+00:12:37.000 --> 00:12:39.000
+Vamos deixar aqui como None mesmo.
+
+192
+00:12:40.000 --> 00:12:43.000
+Em seguida, pessoal, muito importante esse passo, muito importante.
+
+193
+00:12:43.000 --> 00:12:47.000
+Nós precisamos acessar aqui o Channel e dizer para o nosso Channel
+
+194
+00:12:47.000 --> 00:12:50.000
+que nós processamos a mensagem com sucesso.
+
+195
+00:12:51.000 --> 00:12:55.000
+E para que o ReptMQ saiba qual mensagem de fato foi processada,
+
+196
+00:12:56.000 --> 00:12:58.000
+para que ele saiba também qual ele deve excluir,
+
+197
+00:12:58.000 --> 00:13:04.000
+nós vamos passar o EventArgs.DeliveryTag.
+
+198
+00:13:04.000 --> 00:13:06.000
+Então, esse DeliveryTag é o que identifica a mensagem.
+
+199
+00:13:06.000 --> 00:13:09.000
+Quando nós dizemos assim para o nosso Channel,
+
+200
+00:13:09.000 --> 00:13:12.000
+olha, nós processamos a mensagem com sucesso,
+
+201
+00:13:12.000 --> 00:13:14.000
+pode dar um Hack na mensagem,
+
+202
+00:13:14.000 --> 00:13:18.000
+isso significa que o ReptMQ pode de fato excluir a mensagem
+
+203
+00:13:19.000 --> 00:13:22.000
+a qual se refere esse DeliveryTag que nós estamos passando.
+
+204
+00:13:23.000 --> 00:13:28.000
+Aqui há uma flag indicando se nós vamos excluir várias mensagens,
+
+205
+00:13:28.000 --> 00:13:30.000
+mas não é o caso, nós estamos excluindo somente uma,
+
+206
+00:13:30.000 --> 00:13:32.000
+nós vamos colocar aqui False.
+
+207
+00:13:33.000 --> 00:13:36.000
+E é isso pessoal, nós acabamos de tratar o cenário de sucesso.
+
+208
+00:13:36.000 --> 00:13:40.000
+Porém, o que acontece caso nós tenhamos alguma exceção
+
+209
+00:13:40.000 --> 00:13:42.000
+em qualquer parte desse processamento?
+
+210
+00:13:42.000 --> 00:13:46.000
+É importante também que a gente saiba qual o procedimento correto.
+
+211
+00:13:46.000 --> 00:13:48.000
+Então, nós vamos simplesmente ignorar essa mensagem,
+
+212
+00:13:48.000 --> 00:13:51.000
+ou nós queremos processar essa mensagem de novo,
+
+213
+00:13:51.000 --> 00:13:55.000
+e portanto a mensagem deve ser enviada de novo para a fila do ReptMQ.
+
+214
+00:13:55.000 --> 00:13:59.000
+Bom, nós vamos falar sobre esses cenários de exceção na próxima aula.
+
+215
+00:13:59.000 --> 00:14:01.000
+Porém, por hoje é só, vejo vocês lá.
+

@@ -1,0 +1,2262 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.860
+Opa! Fala pessoal, tudo bom? Seja muito bem-vindo, muito bem-vindo a mais uma aula.
+
+2
+00:00:03.860 --> 00:00:07.220
+Nesta aula aqui a gente vai tratar do tópico de migrations.
+
+3
+00:00:07.220 --> 00:00:11.740
+Ali no nosso teste de integração e no nosso teste de end-to-end também,
+
+4
+00:00:11.740 --> 00:00:15.200
+a gente acabou utilizando bastante a persistência,
+
+5
+00:00:15.200 --> 00:00:17.620
+porém ali a gente não precisou de migrations. Por quê?
+
+6
+00:00:17.620 --> 00:00:23.140
+Porque ali a gente conseguiu usar o componente do nosso Entity Framework,
+
+7
+00:00:23.140 --> 00:00:28.180
+o DB Context, o .database, .insureCreated,
+
+8
+00:00:28.180 --> 00:00:32.600
+que é o método que eu chamo ali, que eu faço a criação do banco instantaneamente.
+
+9
+00:00:32.600 --> 00:00:37.360
+E tem um ponto, o DB Context .database .insureDeleted,
+
+10
+00:00:37.360 --> 00:00:39.640
+que eu faço a delegação do banco instantaneamente também.
+
+11
+00:00:39.640 --> 00:00:44.980
+E para os testes isso é perfeito, eu só quero testar, levantar o banco na versão atual,
+
+12
+00:00:44.980 --> 00:00:47.660
+fazer o que eu tenho que fazer, testar e baixar o banco.
+
+13
+00:00:47.660 --> 00:00:51.080
+Então, isso é perfeito ali no ambiente de teste, ok?
+
+14
+00:00:51.080 --> 00:00:53.280
+Porém, falando em ambiente de desenvolvimento,
+
+15
+00:00:53.280 --> 00:00:55.200
+falando em ambiente de desenvolvimento publicado,
+
+16
+00:00:55.200 --> 00:00:56.920
+falando em ambiente de homologação publicado,
+
+17
+00:00:56.940 --> 00:00:58.980
+falando em ambiente de produção publicado,
+
+18
+00:00:58.980 --> 00:01:04.100
+esses caras aí eu não posso me dar o luxo de só rodar um comando que sobra o banco inteiro, né?
+
+19
+00:01:04.100 --> 00:01:06.580
+E aí, quando eu precisar fazer um rollback, alguma coisa assim.
+
+20
+00:01:06.580 --> 00:01:08.020
+Então, é para isso que servem as migrations, né?
+
+21
+00:01:08.020 --> 00:01:10.980
+Você já deve saber, as migrations são uma maneira que a gente tem
+
+22
+00:01:10.980 --> 00:01:14.020
+para versionar a estrutura de persistência, versionar o banco,
+
+23
+00:01:14.020 --> 00:01:16.740
+versionar as tabelas, versionar os novos campos e etc.
+
+24
+00:01:16.740 --> 00:01:19.700
+Então, dito isso aí, é o que a gente vai fazer nessa aula
+
+25
+00:01:19.700 --> 00:01:22.160
+e vou trazer aqui uma documentação da Microsoft,
+
+26
+00:01:22.160 --> 00:01:25.040
+até esse carinha aqui, né?
+
+27
+00:01:25.040 --> 00:01:27.420
+Eu até rodei ela para baixo para o pouco que o pessoal estava vendo,
+
+28
+00:01:28.160 --> 00:01:31.080
+mas é a documentação oficial do Entity Framework Core CLI,
+
+29
+00:01:31.080 --> 00:01:34.340
+que é o carinha que a gente vai estar utilizando aí para fazer as nossas migrations, né?
+
+30
+00:01:34.340 --> 00:01:37.720
+Majoritariamente no mercado, as migrations que eu vejo
+
+31
+00:01:37.720 --> 00:01:40.380
+ou utilizam o Entity Framework Core CLI, né?
+
+32
+00:01:40.380 --> 00:01:44.060
+A grande maioria, o Entity Framework, de maneira geral,
+
+33
+00:01:44.060 --> 00:01:46.300
+a grande maioria esmagadora.
+
+34
+00:01:46.300 --> 00:01:48.260
+Algumas utilizam front migrations, né?
+
+35
+00:01:48.260 --> 00:01:49.640
+Mas front migrations é bem simples.
+
+36
+00:01:49.660 --> 00:01:53.040
+Se você pegar aqui o conceito e pegar a maneira de utilizar o Entity Framework,
+
+37
+00:01:53.040 --> 00:01:55.920
+você também consegue utilizar a front migrations ali, né?
+
+38
+00:01:55.920 --> 00:01:58.600
+A front migrations é agnóstica, né?
+
+39
+00:01:58.600 --> 00:02:00.060
+Então, eu consigo...
+
+40
+00:02:00.060 --> 00:02:04.600
+Só que aí eu criei um projeto a parte só para as migrations, né?
+
+41
+00:02:04.600 --> 00:02:06.520
+Mas aí eu também não preciso utilizar o Entity Framework.
+
+42
+00:02:06.520 --> 00:02:09.320
+Mas, majoritariamente no mercado, a gente vai utilizar o Entity Framework.
+
+43
+00:02:09.320 --> 00:02:12.020
+Majoritariamente, as migrations vão ser com o Entity Framework.
+
+44
+00:02:12.020 --> 00:02:13.980
+Então, é por isso que a gente trouxe aqui para o curso.
+
+45
+00:02:13.980 --> 00:02:14.900
+Beleza?
+
+46
+00:02:14.900 --> 00:02:17.660
+Bom, dito isso, vamos seguir aqui, então,
+
+47
+00:02:17.680 --> 00:02:21.760
+que a gente precisa, primeiro, instalar o nosso .NET Install, né?
+
+48
+00:02:21.760 --> 00:02:24.180
+O nosso .NET EF CLI, né?
+
+49
+00:02:24.180 --> 00:02:27.600
+.NET Install Global .NET EF.
+
+50
+00:02:27.600 --> 00:02:29.140
+Ok? Então, eu vou copiar esse carinha.
+
+51
+00:02:29.140 --> 00:02:32.860
+Ah, e essa documentação aqui, se você buscar Entity Framework Core CLI,
+
+52
+00:02:32.860 --> 00:02:34.480
+você já vai cair na documentação oficial.
+
+53
+00:02:34.480 --> 00:02:35.660
+Mas eu vou deixar o link também aqui.
+
+54
+00:02:35.660 --> 00:02:37.980
+Eu vou tentar verificar se tem como eu deixar nessa aula
+
+55
+00:02:37.980 --> 00:02:41.740
+ou como material auxiliar aqui desse módulo, beleza?
+
+56
+00:02:41.740 --> 00:02:43.040
+E aí você consegue acessar por lá.
+
+57
+00:02:43.040 --> 00:02:47.120
+Mas se você buscar, vai ser o EF Core CLI.
+
+58
+00:02:47.120 --> 00:02:49.160
+É essa página que vai cair, beleza?
+
+59
+00:02:49.160 --> 00:02:52.160
+Bom, para instalar esse carinha, a gente vai precisar disso aqui, né?
+
+60
+00:02:52.160 --> 00:02:56.000
+Vou vir aqui, copiar esse cara e instalar.
+
+61
+00:02:56.000 --> 00:02:57.540
+Ok, ferramenta já instalada.
+
+62
+00:02:57.540 --> 00:03:00.120
+Beleza, eu já tenho ela realmente, então, tranquilo.
+
+63
+00:03:00.120 --> 00:03:01.920
+Bom, se você tem e faz tempo que não atualiza,
+
+64
+00:03:01.920 --> 00:03:03.260
+você pode dar um update.
+
+65
+00:03:03.260 --> 00:03:07.180
+Mas lembrando que esse update aqui é bom acompanhar a versão do projeto, né?
+
+66
+00:03:07.180 --> 00:03:10.340
+Não deixa essa ferramenta na última versão,
+
+67
+00:03:10.340 --> 00:03:12.560
+enquanto que a versão do Entity Framework no projeto
+
+68
+00:03:12.560 --> 00:03:15.940
+está umas cinco versões atrasadas e aí pode dar problemas.
+
+69
+00:03:15.960 --> 00:03:18.760
+Então, é bom você acompanhar a versão do .NET CLI,
+
+70
+00:03:18.760 --> 00:03:21.220
+do .NET Entity Framework CLI, né?
+
+71
+00:03:21.220 --> 00:03:24.260
+Com a versão que você está utilizando no seu projeto aí, beleza?
+
+72
+00:03:24.260 --> 00:03:26.600
+Mas eu vou já dar o update aqui também.
+
+73
+00:03:26.600 --> 00:03:28.100
+Eu acredito que eu já estou atualizado.
+
+74
+00:03:28.100 --> 00:03:31.900
+Beleza, eu estou realmente na versão mais recente, que é a 6.0.4, beleza?
+
+75
+00:03:31.900 --> 00:03:33.200
+Bom, seguindo um pouco aqui para baixo,
+
+76
+00:03:33.200 --> 00:03:38.120
+ele também fala aqui que eu vou precisar instalar o Entity Framework Core.design
+
+77
+00:03:38.120 --> 00:03:39.580
+lá no meu projeto de startup.
+
+78
+00:03:39.580 --> 00:03:40.700
+Beleza, a gente vai fazer isso.
+
+79
+00:03:40.720 --> 00:03:45.420
+Enfim, aqui para baixo ele tem diversos comandos,
+
+80
+00:03:45.420 --> 00:03:46.720
+bastante exemplos, etc.
+
+81
+00:03:46.720 --> 00:03:49.140
+É bom você vir aqui, dar uma lida geral,
+
+82
+00:03:49.140 --> 00:03:51.680
+pegar, entender cada comando, brincar um pouco, né?
+
+83
+00:03:51.680 --> 00:03:54.060
+Porque é super importante você dominar isso aqui.
+
+84
+00:03:54.060 --> 00:03:57.020
+Aqui a gente vai trazer alguns comandos para criar a nossa migration,
+
+85
+00:03:57.020 --> 00:03:58.560
+para executar a nossa migration,
+
+86
+00:03:58.560 --> 00:04:01.020
+mas a gente não vai falar de todos os comandos que a gente tem aí.
+
+87
+00:04:01.020 --> 00:04:03.320
+Então, é bom você vir aqui e se atualizar,
+
+88
+00:04:03.320 --> 00:04:05.620
+ver o que dá, o que dá para fazer, o que não dá,
+
+89
+00:04:05.620 --> 00:04:09.820
+e já ficar aí dominando essa ferramenta que é excepcional, beleza?
+
+90
+00:04:09.820 --> 00:04:10.700
+Bom, perfeito.
+
+91
+00:04:10.700 --> 00:04:14.440
+Então, feito isso aqui, só para eu ver que o .NET Framework,
+
+92
+00:04:14.440 --> 00:04:17.700
+a .NET, na verdade, Entity Framework CLI está instalado.
+
+93
+00:04:17.700 --> 00:04:21.620
+Eu coloquei um .NET EF aqui, só para ver que o EF CLI está aí.
+
+94
+00:04:21.620 --> 00:04:23.380
+Está bonitão, está belezinha.
+
+95
+00:04:23.380 --> 00:04:24.380
+Então, bora lá.
+
+96
+00:04:24.380 --> 00:04:25.540
+Para criar a nossa migration,
+
+97
+00:04:25.540 --> 00:04:29.300
+a gente já tem ali a nossa entidade de rede de criação,
+
+98
+00:04:29.300 --> 00:04:31.800
+Category, que está super bem modeladinha ali.
+
+99
+00:04:31.800 --> 00:04:34.380
+Então, a gente só precisa criar a tabela dela.
+
+100
+00:04:34.380 --> 00:04:36.600
+Então, eu vou criar a migration que cria a tabela dela.
+
+101
+00:04:36.600 --> 00:04:38.720
+E futuramente, se a gente adicionar novos campos, etc.,
+
+102
+00:04:38.740 --> 00:04:40.340
+vão ser novas versões do banco de dados,
+
+103
+00:04:40.340 --> 00:04:42.920
+vão ser novas migrations, etc., beleza?
+
+104
+00:04:42.920 --> 00:04:46.960
+Então, aqui, para criar essa migration, eu dou .NET EF,
+
+105
+00:04:46.960 --> 00:04:50.640
+Migrations, para avisar que eu vou lidar com as migrations aqui,
+
+106
+00:04:50.640 --> 00:04:51.880
+Migrations,
+
+107
+00:04:51.880 --> 00:04:54.760
+e aqui eu dou um Edge, que é para adicionar migrations.
+
+108
+00:04:54.760 --> 00:04:57.260
+Tem alguns outros comandos aí.
+
+109
+00:04:57.260 --> 00:05:00.440
+Se eu quiser ver os parâmetros do Edge, quais são,
+
+110
+00:05:00.440 --> 00:05:02.140
+eu posso dar um //help,
+
+111
+00:05:02.140 --> 00:05:04.560
+e aí ele vai mostrar todos os parâmetros aqui, ok?
+
+112
+00:05:04.560 --> 00:05:06.560
+Isso serve para todos os comandos que você for dar,
+
+113
+00:05:06.620 --> 00:05:07.700
+você pode dar um //help,
+
+114
+00:05:07.700 --> 00:05:09.920
+ou nem comando, você pode vir no modus aqui,
+
+115
+00:05:09.920 --> 00:05:13.460
+no Migrations, e dar um //help, vai funcionar, ok?
+
+116
+00:05:13.460 --> 00:05:14.540
+Mas vamos lá, então.
+
+117
+00:05:14.540 --> 00:05:17.960
+Aqui, eu vou adicionar a nossa tabela de Category,
+
+118
+00:05:17.960 --> 00:05:20.680
+e aqui é o momento que eu vou dar um nome para essa migration.
+
+119
+00:05:20.680 --> 00:05:26.140
+Então, vai ser createCategoryTable, ok?
+
+120
+00:05:26.140 --> 00:05:27.600
+Criar a tabela de Category.
+
+121
+00:05:27.600 --> 00:05:29.480
+Perfeito, é isso que a gente vai fazer.
+
+122
+00:05:29.480 --> 00:05:31.640
+E o próximo parâmetro, o traço S,
+
+123
+00:05:31.640 --> 00:05:34.180
+vai ser o meu projeto Startup, onde ele está.
+
+124
+00:05:34.180 --> 00:05:36.180
+Meu projeto Startup, a maioria das vezes,
+
+125
+00:05:36.180 --> 00:05:37.680
+e quase sempre, vai ser o nosso API,
+
+126
+00:05:37.680 --> 00:05:39.220
+é o nosso ponto de entrada,
+
+127
+00:05:39.220 --> 00:05:42.940
+que é onde a gente faz o Antiframe.useMySQL,
+
+128
+00:05:42.940 --> 00:05:46.600
+use algum outro banco, use SQL, e assim por diante.
+
+129
+00:05:46.600 --> 00:05:50.060
+Então, o projeto Startup é sempre o projeto de API,
+
+130
+00:05:50.060 --> 00:05:52.600
+que é ele que starta todos os outros aí, beleza?
+
+131
+00:05:52.600 --> 00:05:54.820
+Também tem o traço P, que é o meu projeto de infra,
+
+132
+00:05:54.820 --> 00:05:56.320
+é o projeto onde está o meu DBContext,
+
+133
+00:05:56.320 --> 00:05:58.520
+é o projeto onde está as minhas migrations,
+
+134
+00:05:58.520 --> 00:05:59.660
+e assim por diante.
+
+135
+00:05:59.660 --> 00:06:02.540
+Então, esse carinha aqui, também está ali no source,
+
+136
+00:06:03.280 --> 00:06:04.280
+source,
+
+137
+00:06:06.400 --> 00:06:09.520
+e esse cara aqui, infra.data.tf.
+
+138
+00:06:09.520 --> 00:06:13.160
+Então, esse cara é o nosso projeto de database.
+
+139
+00:06:13.160 --> 00:06:15.160
+Eu poderia dar um traço O aqui, para falar,
+
+140
+00:06:15.160 --> 00:06:18.920
+ah, eu quero soltar as migrations aqui na paixão Migrations,
+
+141
+00:06:18.920 --> 00:06:20.580
+ou na Migrations 2,
+
+142
+00:06:20.580 --> 00:06:21.920
+ou eu não quero chamar de Migrations,
+
+143
+00:06:21.920 --> 00:06:23.720
+eu quero chamar de Debuggerations.
+
+144
+00:06:23.720 --> 00:06:26.160
+Eu dou um traço O aqui, para falar a paixão
+
+145
+00:06:26.160 --> 00:06:28.500
+onde ele vai criar as migrations,
+
+146
+00:06:28.500 --> 00:06:31.760
+e essa paixão vai ser criada na raiz desse projeto aqui.
+
+147
+00:06:31.760 --> 00:06:33.100
+Na verdade, depende, na raiz, não.
+
+148
+00:06:33.100 --> 00:06:34.840
+Se eu passar aqui um caminho de pasta,
+
+149
+00:06:34.840 --> 00:06:36.340
+ele vai criar um caminho de pasta.
+
+150
+00:06:36.340 --> 00:06:37.760
+Mas, enfim, se eu não passar,
+
+151
+00:06:37.760 --> 00:06:39.340
+ele vai criar uma paixão chamada Migrations,
+
+152
+00:06:39.340 --> 00:06:41.260
+e é isso que eu quero por enquanto, ok?
+
+153
+00:06:41.260 --> 00:06:43.600
+Eu posso dar um traço-traço verboso aqui,
+
+154
+00:06:43.600 --> 00:06:45.760
+para ele trazer todos os detalhes,
+
+155
+00:06:45.760 --> 00:06:47.180
+falar tudo o que ele está executando,
+
+156
+00:06:47.180 --> 00:06:49.180
+ou eu posso dar um traço V,
+
+157
+00:06:49.180 --> 00:06:51.140
+só para ele me dar todos os detalhes
+
+158
+00:06:51.140 --> 00:06:52.260
+do que está rolando ali,
+
+159
+00:06:52.260 --> 00:06:55.020
+isso é bem importante para a gente fazer um troubleshooting legal
+
+160
+00:06:55.020 --> 00:06:56.640
+em caso de algum problema.
+
+161
+00:06:56.640 --> 00:06:58.140
+Ok, então, vou rodar a escala,
+
+162
+00:06:59.440 --> 00:07:00.760
+vamos ver o que acontece.
+
+163
+00:07:02.760 --> 00:07:05.760
+Bom, eu aqui, meu projeto Startup,
+
+164
+00:07:05.760 --> 00:07:08.260
+precisa de uma referência para o nosso
+
+165
+00:07:08.260 --> 00:07:10.260
+Entity Clear Core Design,
+
+166
+00:07:10.260 --> 00:07:12.260
+que é o que a gente até leu ali na documentação,
+
+167
+00:07:12.260 --> 00:07:14.760
+mas eu não havia colocado,
+
+168
+00:07:14.760 --> 00:07:15.760
+só para dar o problema,
+
+169
+00:07:15.760 --> 00:07:17.260
+para a gente ver onde que daria o problema.
+
+170
+00:07:17.260 --> 00:07:18.760
+Então, eu venho aqui no Source,
+
+171
+00:07:18.760 --> 00:07:19.760
+venho nesse cara,
+
+172
+00:07:19.760 --> 00:07:21.760
+eu vou ter aqui o Manage no Gappa Cases,
+
+173
+00:07:21.760 --> 00:07:23.760
+primeiramente, eu vou ver se não tem nenhum pacote
+
+174
+00:07:23.760 --> 00:07:25.760
+desatualizado do Entity Framework,
+
+175
+00:07:25.760 --> 00:07:27.760
+só para ver o que está rolando aqui.
+
+176
+00:07:27.760 --> 00:07:29.760
+Primeiramente, eu vou ver se não tem nenhum pacote
+
+177
+00:07:29.760 --> 00:07:31.760
+desatualizado do Entity Framework,
+
+178
+00:07:31.760 --> 00:07:33.760
+só para não dar problema com a versão.
+
+179
+00:07:35.760 --> 00:07:36.760
+E até tem, né?
+
+180
+00:07:36.760 --> 00:07:38.260
+Tem esse aqui, que é o In-Memory,
+
+181
+00:07:38.260 --> 00:07:40.260
+mas o In-Memory a gente nem utiliza mais,
+
+182
+00:07:40.260 --> 00:07:42.260
+então, na verdade, eu vou desinstalar ele.
+
+183
+00:07:42.260 --> 00:07:43.760
+A gente está utilizando o MySQL agora,
+
+184
+00:07:43.760 --> 00:07:45.760
+então, tá tranquilo.
+
+185
+00:07:45.760 --> 00:07:47.760
+Bom, desinstalei, ok, só tem esses dois.
+
+186
+00:07:47.760 --> 00:07:50.260
+Vou trazer o nosso pacote que a gente precisa instalar,
+
+187
+00:07:50.260 --> 00:07:51.760
+o Design.
+
+188
+00:07:51.760 --> 00:07:53.260
+Beleza, esse cara aqui mesmo,
+
+189
+00:07:53.260 --> 00:07:54.760
+versão 6.0.4,
+
+190
+00:07:54.760 --> 00:07:56.260
+belezinha, install.
+
+191
+00:07:58.760 --> 00:07:59.760
+Accept.
+
+192
+00:08:01.260 --> 00:08:02.760
+Vamos ver se instalou.
+
+193
+00:08:04.260 --> 00:08:05.760
+Será que ele está instalando?
+
+194
+00:08:07.760 --> 00:08:09.260
+Bom, agora falou que instalou.
+
+195
+00:08:09.760 --> 00:08:10.760
+Vamos vir aqui,
+
+196
+00:08:10.760 --> 00:08:12.760
+vou dar um rebuild aqui só para garantir.
+
+197
+00:08:12.760 --> 00:08:14.760
+Deixa eu só ver nas dependências,
+
+198
+00:08:14.760 --> 00:08:16.760
+pacotes,
+
+199
+00:08:16.760 --> 00:08:18.760
+e está aqui o Design, realmente.
+
+200
+00:08:18.760 --> 00:08:20.760
+Beleza, vou dar um rebuild só para ver
+
+201
+00:08:20.760 --> 00:08:22.760
+se continua tudo ok, tudo buildando.
+
+202
+00:08:23.260 --> 00:08:24.760
+Não teve conflito de pacote,
+
+203
+00:08:24.760 --> 00:08:25.760
+nem nada assim.
+
+204
+00:08:25.760 --> 00:08:27.260
+Beleza, tudo certinho, tudo buildando.
+
+205
+00:08:27.260 --> 00:08:28.760
+Vamos seguir, então.
+
+206
+00:08:28.760 --> 00:08:31.260
+Bom, vamos rodar novamente o nosso projeto aqui,
+
+207
+00:08:31.260 --> 00:08:33.760
+o nosso projeto, a nossa criação de migration.
+
+208
+00:08:36.760 --> 00:08:38.260
+Vou até aumentar um pouquinho aqui,
+
+209
+00:08:38.260 --> 00:08:39.760
+o tamanho da fonte.
+
+210
+00:08:41.760 --> 00:08:43.760
+Bom, legal aqui que a gente já vê que ele está usando
+
+211
+00:08:43.760 --> 00:08:44.760
+o environment development,
+
+212
+00:08:44.760 --> 00:08:46.760
+que dessa vez ele já passou daquela
+
+213
+00:08:46.760 --> 00:08:48.760
+parte que a gente tinha dado mesmo.
+
+214
+00:08:48.760 --> 00:08:50.760
+Aqui também usando
+
+215
+00:08:50.760 --> 00:08:52.760
+o extension hosting.
+
+216
+00:08:52.760 --> 00:08:54.760
+E agora está reclamando que ele não está conseguindo
+
+217
+00:08:54.760 --> 00:08:56.760
+se conectar ao MySQL,
+
+218
+00:08:56.760 --> 00:08:57.760
+aos hosts.
+
+219
+00:08:57.760 --> 00:08:59.760
+E realmente ele não
+
+220
+00:08:59.760 --> 00:09:01.760
+conseguiria mesmo,
+
+221
+00:09:01.760 --> 00:09:03.760
+porque se eu der o docker compose aqui,
+
+222
+00:09:03.760 --> 00:09:05.760
+se eu der o docker ps
+
+223
+00:09:05.760 --> 00:09:07.760
+e ver aqui o que está rolando,
+
+224
+00:09:07.760 --> 00:09:09.760
+acabou que eu pausei tudo.
+
+225
+00:09:09.760 --> 00:09:11.760
+Mas esse problema de conexão não é por causa disso.
+
+226
+00:09:11.760 --> 00:09:13.760
+Mas eu vou rodar, eu estou aqui na raiz do projeto,
+
+227
+00:09:13.760 --> 00:09:15.760
+então eu tenho o docker compose aqui,
+
+228
+00:09:15.760 --> 00:09:17.260
+que é o docker compose que a gente cria,
+
+229
+00:09:17.260 --> 00:09:18.760
+esse banco aí de desenvolvimento.
+
+230
+00:09:18.760 --> 00:09:20.760
+Vou dar um docker compose up,
+
+231
+00:09:20.760 --> 00:09:22.760
+docker compose up,
+
+232
+00:09:22.760 --> 00:09:24.760
+traço de D para ele
+
+233
+00:09:24.760 --> 00:09:26.760
+ficar desatachado.
+
+234
+00:09:26.760 --> 00:09:28.760
+Criou o meu serviço aqui,
+
+235
+00:09:28.760 --> 00:09:30.760
+na verdade criou a minha rede,
+
+236
+00:09:30.760 --> 00:09:32.760
+e criou o meu banco
+
+237
+00:09:32.760 --> 00:09:34.760
+de dados aí.
+
+238
+00:09:34.760 --> 00:09:36.760
+Deixa eu só dar um log nesse cara.
+
+239
+00:09:40.760 --> 00:09:42.760
+Só para ver se está tudo certinho.
+
+240
+00:09:42.760 --> 00:09:44.760
+A porta está
+
+241
+00:09:44.760 --> 00:09:46.760
+ready for connections.
+
+242
+00:09:46.760 --> 00:09:48.760
+Beleza, ready for connections, está pronto
+
+243
+00:09:48.760 --> 00:09:50.760
+para conexões. Então se eu rodar
+
+244
+00:09:50.760 --> 00:09:52.760
+aqui a minha
+
+245
+00:09:52.760 --> 00:09:54.760
+migration, será que ele vai conectar?
+
+246
+00:09:54.760 --> 00:09:56.760
+Bom, por enquanto ele ainda
+
+247
+00:09:56.760 --> 00:09:58.760
+não vai conseguir conectar, e a gente vai ver isso já já.
+
+248
+00:09:58.760 --> 00:10:00.760
+Por que ele não vai conseguir conectar? A gente viu que ele está
+
+249
+00:10:00.760 --> 00:10:02.760
+usando o environment, development,
+
+250
+00:10:02.760 --> 00:10:04.760
+que é o ambiente de desenvolvimento que a gente
+
+251
+00:10:04.760 --> 00:10:06.760
+criou aí. E
+
+252
+00:10:06.760 --> 00:10:08.760
+ok, não foi possível conectar ao MySQL
+
+253
+00:10:08.760 --> 00:10:10.760
+hosts, porém eu rodei,
+
+254
+00:10:10.760 --> 00:10:12.760
+eu vou provar que eu rodei
+
+255
+00:10:12.760 --> 00:10:14.760
+que ele está funcionando ali,
+
+256
+00:10:14.760 --> 00:10:16.760
+acessando ele pelo Workbench aqui.
+
+257
+00:10:16.760 --> 00:10:18.760
+Eu até tenho esse carinha aqui, cliquei,
+
+258
+00:10:18.760 --> 00:10:20.760
+acessei aqui, está aqui o banco, consegui
+
+259
+00:10:20.760 --> 00:10:22.760
+conectar nele, por enquanto só tenho dados
+
+260
+00:10:22.760 --> 00:10:24.760
+do sistema, mas o banco está aí, esse banco aqui
+
+261
+00:10:24.760 --> 00:10:26.760
+é o seu,
+
+262
+00:10:26.760 --> 00:10:28.760
+vou ver aqui no edit só para ver,
+
+263
+00:10:28.760 --> 00:10:30.760
+eu acessei localhost, root,
+
+264
+00:10:30.760 --> 00:10:32.760
+coloquei aquele password que está lá no nosso
+
+265
+00:10:32.760 --> 00:10:34.760
+docker compose,
+
+266
+00:10:34.760 --> 00:10:36.760
+então está belezinha, estou acessando realmente o banco,
+
+267
+00:10:36.760 --> 00:10:38.760
+o nosso banco de desenvolvimento.
+
+268
+00:10:38.760 --> 00:10:40.760
+E ele não está conectando,
+
+269
+00:10:40.760 --> 00:10:42.760
+porque se eu venho aqui no nosso
+
+270
+00:10:42.760 --> 00:10:44.760
+app settings, development,
+
+271
+00:10:44.760 --> 00:10:46.760
+que é o que ele está utilizando, eu acesso
+
+272
+00:10:46.760 --> 00:10:48.760
+o catálogo DB, esse catálogo
+
+273
+00:10:48.760 --> 00:10:50.760
+DB, ele
+
+274
+00:10:50.760 --> 00:10:52.760
+só é um host
+
+275
+00:10:52.760 --> 00:10:54.760
+válido se eu estiver na rede,
+
+276
+00:10:54.760 --> 00:10:56.760
+vou pegar aqui o
+
+277
+00:10:56.760 --> 00:10:58.760
+esse carinha,
+
+278
+00:10:58.760 --> 00:11:00.760
+vou deixar ele assim mesmo,
+
+279
+00:11:00.760 --> 00:11:02.760
+esse carinha só é válido se eu estiver na rede,
+
+280
+00:11:02.760 --> 00:11:04.760
+por exemplo, nessa rede aqui,
+
+281
+00:11:04.760 --> 00:11:06.760
+serve esse catálogo, aí vai existir
+
+282
+00:11:06.760 --> 00:11:08.760
+um serviço, na verdade um host
+
+283
+00:11:08.760 --> 00:11:10.760
+com domínio, com
+
+284
+00:11:10.760 --> 00:11:12.760
+dns, um host com web,
+
+285
+00:11:12.760 --> 00:11:14.760
+e esse catálogo DB que vai se resolver para esse cara.
+
+286
+00:11:14.760 --> 00:11:16.760
+Porém isso só vai funcionar quando eu estiver
+
+287
+00:11:16.760 --> 00:11:18.760
+nessa rede, essa rede é qual?
+
+288
+00:11:18.760 --> 00:11:20.760
+A rede ali do docker, quando eu executo minha
+
+289
+00:11:20.760 --> 00:11:22.760
+aplicação containerizada,
+
+290
+00:11:22.760 --> 00:11:24.760
+quando eu rodo o banco containerizado, eu coloquei
+
+291
+00:11:24.760 --> 00:11:26.760
+ambos na mesma rede que serve esse catálogo,
+
+292
+00:11:26.760 --> 00:11:28.760
+e aí ele consegue encontrar o catálogo
+
+293
+00:11:28.760 --> 00:11:30.760
+DB e consegue bater e se conectar,
+
+294
+00:11:30.760 --> 00:11:32.760
+etc. Aqui eu expus
+
+295
+00:11:32.760 --> 00:11:34.760
+a porta 3306 no meu
+
+296
+00:11:34.760 --> 00:11:36.760
+host, na minha máquina, então
+
+297
+00:11:36.760 --> 00:11:38.760
+se eu tentasse acessar localhost ali,
+
+298
+00:11:38.760 --> 00:11:40.760
+ele conseguiria, se o Jéssica aqui
+
+299
+00:11:40.760 --> 00:11:42.760
+na verdade, meu app settings
+
+300
+00:11:42.760 --> 00:11:44.760
+coloca localhost, ele até vai conseguir conectar.
+
+301
+00:11:44.760 --> 00:11:46.760
+Porém na hora que eu rodar com o docker, que eu vou estar
+
+302
+00:11:46.760 --> 00:11:48.760
+lá na rede docker e o meu localhost
+
+303
+00:11:48.760 --> 00:11:50.760
+vai ser somente aquele container, não vai ter
+
+304
+00:11:50.760 --> 00:11:52.760
+banco de dados, ele vai dar erro. Então,
+
+305
+00:11:52.760 --> 00:11:54.760
+eu mantenho esse cara aqui, e o que eu vou fazer
+
+306
+00:11:54.760 --> 00:11:56.760
+vai ser criar um novo ambiente,
+
+307
+00:11:56.760 --> 00:11:58.760
+que vai ser o ambiente migrations,
+
+308
+00:11:58.760 --> 00:12:00.760
+para quando eu for rodar as migrations, ok?
+
+309
+00:12:00.760 --> 00:12:02.760
+Então eu venho aqui nesse cara,
+
+310
+00:12:02.760 --> 00:12:04.760
+e vou criar aqui um novo ambiente.
+
+311
+00:12:06.760 --> 00:12:08.760
+Eu venho aqui,
+
+312
+00:12:08.760 --> 00:12:10.760
+vou tirar essas carinhas aqui,
+
+313
+00:12:10.760 --> 00:12:12.760
+esse ambiente vai ser migrations,
+
+314
+00:12:12.760 --> 00:12:16.760
+migrations, ok.
+
+315
+00:12:16.760 --> 00:12:18.760
+E aí na migrations vai ser exatamente
+
+316
+00:12:18.760 --> 00:12:20.760
+igual, exceto que eu vou ter localhost
+
+317
+00:12:20.760 --> 00:12:22.760
+aqui, localhost.
+
+318
+00:12:22.760 --> 00:12:24.760
+Beleza.
+
+319
+00:12:24.760 --> 00:12:26.760
+E aí, bom, agora a gente está
+
+320
+00:12:26.760 --> 00:12:28.760
+direcionando esse ambiente para o localhost, mas como
+
+321
+00:12:28.760 --> 00:12:30.760
+que eu faço para ele usar esse ambiente de
+
+322
+00:12:30.760 --> 00:12:32.760
+migrations aqui? Como que eu faço?
+
+323
+00:12:32.760 --> 00:12:34.760
+É bem simples até.
+
+324
+00:12:34.760 --> 00:12:36.760
+Aqui, se eu
+
+325
+00:12:36.760 --> 00:12:38.760
+olhar aqui nos meus profiles
+
+326
+00:12:38.760 --> 00:12:40.760
+de inicialização,
+
+327
+00:12:40.760 --> 00:12:42.760
+eu tenho
+
+328
+00:12:42.760 --> 00:12:44.760
+algumas carinhas aqui, e eu altero com environment
+
+329
+00:12:44.760 --> 00:12:46.760
+variables, asp.core.environment.
+
+330
+00:12:46.760 --> 00:12:48.760
+Então, eu altero esse cara
+
+331
+00:12:48.760 --> 00:12:50.760
+antes de rodar, coloco esse aqui como development,
+
+332
+00:12:50.760 --> 00:12:52.760
+enfim, eu faço a alteração
+
+333
+00:12:52.760 --> 00:12:54.760
+que eu quiser. Então, esse asp.core.environment
+
+334
+00:12:54.760 --> 00:12:56.760
+é o carinha que fala qual que é o
+
+335
+00:12:56.760 --> 00:12:58.760
+environment que vai ser usado, e o environment é o que
+
+336
+00:12:58.760 --> 00:13:00.760
+guia o nosso host
+
+337
+00:13:00.760 --> 00:13:02.760
+aí para puxar a nossa
+
+338
+00:13:02.760 --> 00:13:04.760
+arquiva de configuração, a nossa configuração.
+
+339
+00:13:04.760 --> 00:13:06.760
+Então, o development, ele pega o
+
+340
+00:13:06.760 --> 00:13:08.760
+development, agora o end-to-end a gente alterou
+
+341
+00:13:08.760 --> 00:13:10.760
+lá, use environment
+
+342
+00:13:10.760 --> 00:13:12.760
+end-to-end, aí ele pegava
+
+343
+00:13:12.760 --> 00:13:14.760
+esse arquivo aqui. Então, agora eu vou alterar
+
+344
+00:13:14.760 --> 00:13:16.760
+para esse cara, mas como que eu vou alterar minha linha de comando?
+
+345
+00:13:16.760 --> 00:13:18.760
+Basta eu alterar aquele,
+
+346
+00:13:18.760 --> 00:13:20.760
+aquela nossa variável de ambiente,
+
+347
+00:13:20.760 --> 00:13:22.760
+essa, asp.core.environment.
+
+348
+00:13:22.760 --> 00:13:24.760
+Então, o que eu vou fazer aqui vai ser, vou dar um
+
+349
+00:13:24.760 --> 00:13:26.760
+cifrão aí para alterar,
+
+350
+00:13:26.760 --> 00:13:28.760
+dois pontos, coloco esse cara aqui
+
+351
+00:13:28.760 --> 00:13:30.760
+e ele vai ser igual ao migrations,
+
+352
+00:13:30.760 --> 00:13:32.760
+migrations, ok?
+
+353
+00:13:32.760 --> 00:13:34.760
+Feito isso, eu
+
+354
+00:13:34.760 --> 00:13:36.760
+rodo novamente nossa migration.
+
+355
+00:13:36.760 --> 00:13:38.760
+Aqui, lembrando que a gente
+
+356
+00:13:38.760 --> 00:13:40.760
+está criando, não vai fazer nada no
+
+357
+00:13:40.760 --> 00:13:42.760
+banco, eu só preciso disso tudo aí,
+
+358
+00:13:42.760 --> 00:13:44.760
+mesmo, para estar criando. Então, beleza,
+
+359
+00:13:44.760 --> 00:13:46.760
+done, criou. E aqui,
+
+360
+00:13:46.760 --> 00:13:48.760
+se a gente vier aqui, use environment
+
+361
+00:13:48.760 --> 00:13:50.760
+migrations, a gente vê que ele realmente
+
+362
+00:13:50.760 --> 00:13:52.760
+entendeu o que era pausar o environment migrations,
+
+363
+00:13:52.760 --> 00:13:54.760
+conseguiu se conectar e conseguiu criar
+
+364
+00:13:54.760 --> 00:13:56.760
+as migrations. Se eu vier aqui na minha solution,
+
+365
+00:13:56.760 --> 00:13:58.760
+no meu projetinho de beta,
+
+366
+00:13:58.760 --> 00:14:00.760
+está aqui minhas migrations, bonitinhas,
+
+367
+00:14:00.760 --> 00:14:02.760
+beleza? Aqui,
+
+368
+00:14:02.760 --> 00:14:04.760
+inclusive, só que isso aqui é tudo código
+
+369
+00:14:04.760 --> 00:14:06.760
+gerado, então eu não mexo, eu deixo aí
+
+370
+00:14:06.760 --> 00:14:08.760
+do jeito que está, do jeito que veio mesmo,
+
+371
+00:14:08.760 --> 00:14:10.760
+ok? Ele está dando
+
+372
+00:14:10.760 --> 00:14:12.760
+alguns probleminhas aqui, mas a gente já vai ver isso.
+
+373
+00:14:12.760 --> 00:14:14.760
+Ele criou esse outro carinha também, que é o snapshot,
+
+374
+00:14:14.760 --> 00:14:16.760
+também não mexo, deixo da maneira como está.
+
+375
+00:14:16.760 --> 00:14:18.760
+Acho até que se eu, se eu
+
+376
+00:14:18.760 --> 00:14:20.760
+vier aqui, ele já vai me falar o que que ele,
+
+377
+00:14:20.760 --> 00:14:22.760
+qual que é,
+
+378
+00:14:22.760 --> 00:14:24.760
+qual que é o,
+
+379
+00:14:24.760 --> 00:14:26.760
+o pacote, né, que resolveria o problema.
+
+380
+00:14:26.760 --> 00:14:28.760
+Vamos ver, aqui. Ele fala que
+
+381
+00:14:28.760 --> 00:14:30.760
+Microsoft.Entry Framework Core Relational
+
+382
+00:14:30.760 --> 00:14:32.760
+já resolveria o problema.
+
+383
+00:14:32.760 --> 00:14:34.760
+Vamos instalar, então, a última versão,
+
+384
+00:14:34.760 --> 00:14:36.760
+aqui, no nosso pacote de infra.
+
+385
+00:14:36.760 --> 00:14:38.760
+E, na verdade, o nosso projeto de infra
+
+386
+00:14:38.760 --> 00:14:40.760
+também, acho que ele não conseguiu, né?
+
+387
+00:14:40.760 --> 00:14:42.760
+Package Installer Files
+
+388
+00:14:42.760 --> 00:14:44.760
+Rolling Back, porque a gente já tem alguns
+
+389
+00:14:44.760 --> 00:14:46.760
+projetos aqui que devem estar dando conflito.
+
+390
+00:14:46.760 --> 00:14:48.760
+Deixa eu ir no Manage Packages aqui.
+
+391
+00:14:48.760 --> 00:14:50.760
+Update.
+
+392
+00:14:50.760 --> 00:14:52.760
+Vamos ver o que está precisando de um update.
+
+393
+00:14:52.760 --> 00:14:54.760
+Entry Framework Core mesmo, né?
+
+394
+00:14:54.760 --> 00:14:56.760
+Ele está no 6.3. Eu vou
+
+395
+00:14:56.760 --> 00:14:58.760
+atualizar ele para o 6.0.4.
+
+396
+00:14:58.760 --> 00:15:00.760
+Accept.
+
+397
+00:15:00.760 --> 00:15:02.760
+Ok.
+
+398
+00:15:04.760 --> 00:15:06.760
+Bom, aqui ele fala que está tudo
+
+399
+00:15:06.760 --> 00:15:08.760
+atualizado. Esse carinha
+
+400
+00:15:08.760 --> 00:15:10.760
+aqui agora está no 6.4.
+
+401
+00:15:10.760 --> 00:15:12.760
+E agora a gente consegue vir aqui
+
+402
+00:15:12.760 --> 00:15:14.760
+e pedir para ele instalar esse cara de novo.
+
+403
+00:15:14.760 --> 00:15:16.760
+Que é o Microsoft.Entry Framework
+
+404
+00:15:16.760 --> 00:15:18.760
+Core Relational. Esse cara a gente precisa
+
+405
+00:15:18.760 --> 00:15:20.760
+mesmo dele para fazer as
+
+406
+00:15:20.760 --> 00:15:22.760
+migrations. Então, eu posso dar um
+
+407
+00:15:22.760 --> 00:15:24.760
+File Install. Ou eu poderia ir ali e instalar
+
+408
+00:15:24.760 --> 00:15:26.760
+o Relational também antes.
+
+409
+00:15:26.760 --> 00:15:28.760
+Tranquilo. Em tese agora, ele já resolveu
+
+410
+00:15:28.760 --> 00:15:30.760
+esse erro aí. Vamos dar um Build geral
+
+411
+00:15:30.760 --> 00:15:32.760
+para ver se está tudo buildando bonitinho.
+
+412
+00:15:32.760 --> 00:15:34.760
+Isso continua, né? Buildando.
+
+413
+00:15:40.760 --> 00:15:42.760
+E, perfeito. Tudo buildou
+
+414
+00:15:42.760 --> 00:15:44.760
+aqui. Belezinha.
+
+415
+00:15:44.760 --> 00:15:46.760
+Ok. Então, bom, nosso projeto
+
+416
+00:15:46.760 --> 00:15:48.760
+aí, a gente já criou as migrations. Tudo
+
+417
+00:15:48.760 --> 00:15:50.760
+redondinho. E agora para a gente
+
+418
+00:15:50.760 --> 00:15:52.760
+rodar as migrations. Como que a gente faz
+
+419
+00:15:52.760 --> 00:15:54.760
+então? Se eu vier aqui no banco,
+
+420
+00:15:54.760 --> 00:15:56.760
+ele criou as migrations, mas aqui no banco ainda
+
+421
+00:15:56.760 --> 00:15:58.760
+não tem nada. Até fechei o banco,
+
+422
+00:15:58.760 --> 00:16:00.760
+mas deixa eu abrir de novo. Aqui no banco só tem
+
+423
+00:16:00.760 --> 00:16:02.760
+o meu arquivo de sistemas aqui mesmo, né?
+
+424
+00:16:02.760 --> 00:16:04.760
+Eu posso vir aqui
+
+425
+00:16:04.760 --> 00:16:06.760
+para agora rodar a migration
+
+426
+00:16:06.760 --> 00:16:08.760
+e atualizar o meu banco. Eu vou executar
+
+427
+00:16:08.760 --> 00:16:10.760
+exatamente igual.
+
+428
+00:16:10.760 --> 00:16:12.760
+Vou dar o meu arquivo de startup.
+
+429
+00:16:12.760 --> 00:16:14.760
+Vou dar o meu arquivinho
+
+430
+00:16:14.760 --> 00:16:16.760
+de, na verdade, meu projeto startup.
+
+431
+00:16:16.760 --> 00:16:18.760
+Meu projeto de infra. Deixar
+
+432
+00:16:18.760 --> 00:16:20.760
+verbose. E aí, em vez de migrations
+
+433
+00:16:20.760 --> 00:16:22.760
+add o nome da migration, eu vou dar
+
+434
+00:16:22.760 --> 00:16:24.760
+database
+
+435
+00:16:24.760 --> 00:16:26.760
+update.
+
+436
+00:16:26.760 --> 00:16:28.760
+Ou seja, ele vai ver as migrations,
+
+437
+00:16:28.760 --> 00:16:30.760
+vai ver o que aqui ainda não está atualizado no banco
+
+438
+00:16:30.760 --> 00:16:32.760
+e vai atualizar. Vamos rodar esse cara.
+
+439
+00:16:32.760 --> 00:16:34.760
+Ok. Build
+
+440
+00:16:34.760 --> 00:16:36.760
+start.
+
+441
+00:16:36.760 --> 00:16:38.760
+Beleza. Conseguiu.
+
+442
+00:16:38.760 --> 00:16:40.760
+E rodou. Se eu volto
+
+443
+00:16:40.760 --> 00:16:42.760
+para aquecer um pouco, eu vejo aqui que ele
+
+444
+00:16:42.760 --> 00:16:44.760
+novamente está
+
+445
+00:16:44.760 --> 00:16:46.760
+usando o environment migrations.
+
+446
+00:16:46.760 --> 00:16:48.760
+Conseguiu rodar. Beleza. Encontrou
+
+447
+00:16:48.760 --> 00:16:50.760
+tudo ali. Encontrou algumas
+
+448
+00:16:50.760 --> 00:16:52.760
+migrations que não estavam rodadas,
+
+449
+00:16:52.760 --> 00:16:54.760
+que não foram executadas ainda.
+
+450
+00:16:54.760 --> 00:16:56.760
+Então, criando o banco catégorico,
+
+451
+00:16:56.760 --> 00:16:58.760
+criou o banco para a gente.
+
+452
+00:16:58.760 --> 00:17:00.760
+Logo na sequência, ele criou essa tabela,
+
+453
+00:17:00.760 --> 00:17:02.760
+afMigrationHistory, que é
+
+454
+00:17:02.760 --> 00:17:04.760
+ali para ele controlar o histórico e controlar
+
+455
+00:17:04.760 --> 00:17:06.760
+o que aqui já rodou.
+
+456
+00:17:06.760 --> 00:17:08.760
+Então, ele encontrou
+
+457
+00:17:08.760 --> 00:17:10.760
+o nosso
+
+458
+00:17:10.760 --> 00:17:12.760
+create da nossa tabela mesmo.
+
+459
+00:17:12.760 --> 00:17:14.760
+Já abriu aqui para baixo.
+
+460
+00:17:14.760 --> 00:17:16.760
+Aqui.
+
+461
+00:17:16.760 --> 00:17:18.760
+Nossa category também. Aí ele criou
+
+462
+00:17:18.760 --> 00:17:20.760
+a category aqui também.
+
+463
+00:17:20.760 --> 00:17:22.760
+Tudo belezinha.
+
+464
+00:17:22.760 --> 00:17:24.760
+Foi o que foi. Executou e dói.
+
+465
+00:17:24.760 --> 00:17:26.760
+Então, agora se eu venho aqui no nosso banco de dados
+
+466
+00:17:26.760 --> 00:17:28.760
+e dou um update aqui.
+
+467
+00:17:28.760 --> 00:17:30.760
+Update. Já vejo aqui
+
+468
+00:17:30.760 --> 00:17:32.760
+que o meu catégorico apareceu. Tem algumas
+
+469
+00:17:32.760 --> 00:17:34.760
+tabelas aqui também. afMigrationHistory,
+
+470
+00:17:34.760 --> 00:17:36.760
+para ele colocar o que ele rodou
+
+471
+00:17:36.760 --> 00:17:38.760
+e etc. Se eu entrar no categories
+
+472
+00:17:38.760 --> 00:17:40.760
+aqui, eu vejo que as colunas já estão
+
+473
+00:17:40.760 --> 00:17:42.760
+condizentes com o projeto.
+
+474
+00:17:42.760 --> 00:17:44.760
+Então, aquele problema que a gente estava
+
+475
+00:17:44.760 --> 00:17:46.760
+tendo, que ainda não
+
+476
+00:17:46.760 --> 00:17:48.760
+existe esse banco, não existe essa tabela,
+
+477
+00:17:48.760 --> 00:17:50.760
+agora a gente já não terá mais se a gente rodar.
+
+478
+00:17:50.760 --> 00:17:52.760
+Vamos verificar.
+
+479
+00:17:52.760 --> 00:17:54.760
+E aí a gente aprendeu como criar
+
+480
+00:17:54.760 --> 00:17:56.760
+a migration, como rodar a migration.
+
+481
+00:17:56.760 --> 00:17:58.760
+Beleza? Vamos só ver agora se ele vai
+
+482
+00:17:58.760 --> 00:18:00.760
+conectar, se ele vai salvar bonitinho, se vai dar tudo certo.
+
+483
+00:18:00.760 --> 00:18:02.760
+Vamos lá.
+
+484
+00:18:06.760 --> 00:18:08.760
+Ok. Catégorico de B.
+
+485
+00:18:10.760 --> 00:18:12.760
+Está rodando.
+
+486
+00:18:12.760 --> 00:18:14.760
+Rodou aqui também o nosso novo...
+
+487
+00:18:14.760 --> 00:18:16.760
+Novo não, né? A nossa migration aqui.
+
+488
+00:18:16.760 --> 00:18:18.760
+Ok. Deixa eu voltar esse cara
+
+489
+00:18:18.760 --> 00:18:20.760
+para cá. Ok. Está aqui.
+
+490
+00:18:20.760 --> 00:18:22.760
+Então, eu vou primeiramente criar uma migration.
+
+491
+00:18:22.760 --> 00:18:24.760
+Oh! Migration. Estou com migration na cabeça, né?
+
+492
+00:18:24.760 --> 00:18:26.760
+Criar uma categoria, beleza?
+
+493
+00:18:26.760 --> 00:18:28.760
+Vai ser a nossa
+
+494
+00:18:28.760 --> 00:18:30.760
+favor, né?
+
+495
+00:18:30.760 --> 00:18:32.760
+Offer of
+
+496
+00:18:32.760 --> 00:18:34.760
+Great
+
+497
+00:18:34.760 --> 00:18:36.760
+Offer Movies
+
+498
+00:18:38.760 --> 00:18:40.760
+E vai estar ativo assim.
+
+499
+00:18:40.760 --> 00:18:42.760
+Double click.
+
+500
+00:18:42.760 --> 00:18:44.760
+Ok. Agora a gente já está using MySQL.
+
+501
+00:18:44.760 --> 00:18:46.760
+Já está tudo belezinha.
+
+502
+00:18:46.760 --> 00:18:48.760
+E deu 201 aqui. Created, né? Opa!
+
+503
+00:18:48.760 --> 00:18:50.760
+Criou. Belezinha. Se eu vier lá no meu
+
+504
+00:18:50.760 --> 00:18:52.760
+Get, aqui.
+
+505
+00:18:52.760 --> 00:18:54.760
+Veio nesse cara.
+
+506
+00:18:54.760 --> 00:18:56.760
+Isso.
+
+507
+00:18:56.760 --> 00:18:58.760
+Vamos ver. E está aqui. A minha
+
+508
+00:18:58.760 --> 00:19:00.760
+Offer, né? Um item aí.
+
+509
+00:19:00.760 --> 00:19:02.760
+Nosso ID, belezinha.
+
+510
+00:19:02.760 --> 00:19:04.760
+Se eu vier aqui no nosso banco, eu posso vir aqui
+
+511
+00:19:04.760 --> 00:19:06.760
+no categories e dar o select.
+
+512
+00:19:06.760 --> 00:19:08.760
+E está aqui a nossa
+
+513
+00:19:08.760 --> 00:19:10.760
+categoria aí. Offer,
+
+514
+00:19:10.760 --> 00:19:12.760
+Great Offer Movies.
+
+515
+00:19:12.760 --> 00:19:14.760
+Deixa eu fechar esse carinha
+
+516
+00:19:14.760 --> 00:19:16.760
+aqui.
+
+517
+00:19:16.760 --> 00:19:18.760
+Beleza.
+
+518
+00:19:18.760 --> 00:19:20.760
+Isso. Então está tudo aqui.
+
+519
+00:19:20.760 --> 00:19:22.760
+Tudo belezinha, ok? Migration
+
+520
+00:19:22.760 --> 00:19:24.760
+rodou. Criou a nossa estrutura de banco.
+
+521
+00:19:24.760 --> 00:19:26.760
+Já está perfeito. Então é isso que a gente precisa. Quando a gente for
+
+522
+00:19:26.760 --> 00:19:28.760
+rodar, né? Ah! Acabei de subir aqui o ambiente.
+
+523
+00:19:28.760 --> 00:19:30.760
+Aí basta eu alterar
+
+524
+00:19:30.760 --> 00:19:32.760
+o meu environment
+
+525
+00:19:32.760 --> 00:19:34.760
+para Migrations e dar um
+
+526
+00:19:34.760 --> 00:19:36.760
+dele a Base Update. Aí ele vai atualizar
+
+527
+00:19:36.760 --> 00:19:38.760
+tudo para
+
+528
+00:19:38.760 --> 00:19:40.760
+o banco
+
+529
+00:19:40.760 --> 00:19:42.760
+ali que a gente está utilizando. Eu poderia
+
+530
+00:19:42.760 --> 00:19:44.760
+também, né? Criar novas Migrations.
+
+531
+00:19:44.760 --> 00:19:46.760
+A gente vai criar. Em breve a gente vai criar
+
+532
+00:19:46.760 --> 00:19:48.760
+bastante Migrations, né? A gente vai criar novas
+
+533
+00:19:48.760 --> 00:19:50.760
+entidades e raízes de agregação.
+
+534
+00:19:50.760 --> 00:19:52.760
+Enfim. A gente vai criar muita coisa
+
+535
+00:19:52.760 --> 00:19:54.760
+aí. Novos campos também.
+
+536
+00:19:54.760 --> 00:19:56.760
+Então a gente vai utilizar bastante Migrations para versionar
+
+537
+00:19:56.760 --> 00:19:58.760
+essas alterações na estrutura de
+
+538
+00:19:58.760 --> 00:20:00.760
+persistência. E vai ser bem legal.
+
+539
+00:20:00.760 --> 00:20:02.760
+E bom. Nessa aula aqui foi isso. Espero que
+
+540
+00:20:02.760 --> 00:20:04.760
+você tenha gostado. Espero que você, enfim,
+
+541
+00:20:04.760 --> 00:20:06.760
+tenha evoluído um pouco aí, né?
+
+542
+00:20:06.760 --> 00:20:08.760
+E agregado um pouco aí para você no seu conhecimento
+
+543
+00:20:08.760 --> 00:20:10.760
+já sobre Migrations, né?
+
+544
+00:20:10.760 --> 00:20:12.760
+Qualquer coisa, chama aí. A gente
+
+545
+00:20:12.760 --> 00:20:14.760
+conversa um pouco. Vai ser bem legal.
+
+546
+00:20:14.760 --> 00:20:16.760
+Enfim. Migrations é algo que a gente utiliza
+
+547
+00:20:16.760 --> 00:20:18.760
+muito no dia a dia, né? Não tem como
+
+548
+00:20:18.760 --> 00:20:20.760
+ter uma aplicação de grande forte
+
+549
+00:20:20.760 --> 00:20:22.760
+sem pensar em versionar o banco, seja com
+
+550
+00:20:22.760 --> 00:20:24.760
+Migrations. Enfim. Tem algumas outras
+
+551
+00:20:24.760 --> 00:20:26.760
+estratégias, mas majoritariamente a gente vai
+
+552
+00:20:26.760 --> 00:20:28.760
+ver Migrations. Beleza?
+
+553
+00:20:28.760 --> 00:20:30.760
+Então agora a gente já tem o nosso banco. A gente já não está usando
+
+554
+00:20:30.760 --> 00:20:32.760
+mais nada de banco de memória. A gente já está conseguindo
+
+555
+00:20:32.760 --> 00:20:34.760
+acessar aqui. Realmente
+
+556
+00:20:34.760 --> 00:20:36.760
+utilizando o banco. Tudo belezinha.
+
+557
+00:20:36.760 --> 00:20:38.760
+Aí tem aquele pequeno probleminha que a gente
+
+558
+00:20:38.760 --> 00:20:40.760
+havia mapeado aqui no PUT.
+
+559
+00:20:40.760 --> 00:20:42.760
+Essa ID aqui e essa ID aqui. E aí?
+
+560
+00:20:42.760 --> 00:20:44.760
+Está escrito isso, né? Então,
+
+561
+00:20:44.760 --> 00:20:46.760
+na próxima aula, a gente corrige
+
+562
+00:20:46.760 --> 00:20:48.760
+esse probleminha do PUT. E bom. É isso aí,
+
+563
+00:20:48.760 --> 00:20:50.760
+então. Espero que você tenha gostado. Muito obrigado
+
+564
+00:20:50.760 --> 00:20:52.760
+mesmo por estar comigo em mais uma aula. E até a próxima.
+
+565
+00:20:52.760 --> 00:20:54.760
+Abração.
+

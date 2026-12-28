@@ -1,0 +1,550 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.280
+Olá, pessoal, sejam muito bem-vindos a mais uma aula aqui do nosso curso.
+
+2
+00:00:03.280 --> 00:00:08.000
+E, bom, o nosso próximo passo quanto à construção da nossa pipeline de CI
+
+3
+00:00:08.000 --> 00:00:12.480
+é criar a imagem, fazer o build de uma imagem da nossa aplicação,
+
+4
+00:00:12.480 --> 00:00:15.600
+e então publicarmos essa imagem no repositório de imagens,
+
+5
+00:00:15.600 --> 00:00:17.600
+em um container registry.
+
+6
+00:00:17.600 --> 00:00:22.800
+E, pessoal, a maioria dos grandes provedores de cloud, como a AWS, GCP e Azure,
+
+7
+00:00:22.800 --> 00:00:25.600
+possuem seus próprios container registries.
+
+8
+00:00:25.600 --> 00:00:29.520
+E nós conseguimos publicar as nossas imagens nesses container registries
+
+9
+00:00:29.520 --> 00:00:32.160
+de uma forma muito simples e segura.
+
+10
+00:00:32.160 --> 00:00:33.600
+Geralmente esses serviços são gerenciados,
+
+11
+00:00:33.600 --> 00:00:37.200
+então nós não precisamos nos preocupar com armazenamento e coisas do tipo.
+
+12
+00:00:37.200 --> 00:00:40.880
+Porém, como nós estamos trabalhando aqui num projeto de teste,
+
+13
+00:00:40.880 --> 00:00:42.880
+nós estamos simplesmente aprendendo,
+
+14
+00:00:42.880 --> 00:00:46.000
+eu vou criar um repositório no Docker Hub,
+
+15
+00:00:46.000 --> 00:00:49.520
+porque nós conseguimos criar aqui repositórios públicos no Docker Hub
+
+16
+00:00:49.520 --> 00:00:50.960
+de forma gratuita.
+
+17
+00:00:50.960 --> 00:00:53.200
+Nós não precisamos pagar nada por isso, beleza?
+
+18
+00:00:53.200 --> 00:00:58.000
+Porém, nós precisamos ter ciência de que qualquer um consegue visualizar essas imagens,
+
+19
+00:00:58.000 --> 00:01:00.000
+consegue fazer o download dessas imagens,
+
+20
+00:01:00.000 --> 00:01:02.960
+e rodar essas imagens em qualquer lugar, beleza?
+
+21
+00:01:02.960 --> 00:01:04.960
+Na verdade, quando nós criamos uma conta gratuita,
+
+22
+00:01:04.960 --> 00:01:08.320
+nós temos a permissão para criar um repositório privado,
+
+23
+00:01:08.320 --> 00:01:09.360
+porém, somente um.
+
+24
+00:01:09.360 --> 00:01:13.360
+Se nós precisarmos de mais de um repositório privado aqui dentro do Docker Hub,
+
+25
+00:01:13.360 --> 00:01:16.240
+nós precisaríamos de criar uma conta paga, beleza?
+
+26
+00:01:16.240 --> 00:01:19.920
+Então, eu já estou aqui com o site do Docker Hub aberto,
+
+27
+00:01:19.920 --> 00:01:22.320
+acessem hub.docker.com,
+
+28
+00:01:22.320 --> 00:01:25.360
+vocês já verão a tela para criação de usuário,
+
+29
+00:01:25.360 --> 00:01:27.600
+o formulário de criação de usuário aqui.
+
+30
+00:01:27.600 --> 00:01:29.360
+Façam a criação da conta de vocês aí,
+
+31
+00:01:29.360 --> 00:01:32.240
+é bastante simples, bastante direta, não tem segredo.
+
+32
+00:01:32.240 --> 00:01:35.760
+Eu que já possuo uma conta, vou clicar aqui em Sign In,
+
+33
+00:01:35.760 --> 00:01:39.200
+vou informar o meu usuário,
+
+34
+00:01:39.200 --> 00:01:40.080
+beleza?
+
+35
+00:01:40.080 --> 00:01:43.040
+E vou informar também a minha senha.
+
+36
+00:01:45.440 --> 00:01:48.640
+E aqui nós temos acesso à tela inicial do Docker Hub,
+
+37
+00:01:48.640 --> 00:01:50.640
+como vocês podem ver aqui, eu não tenho nenhum repositório,
+
+38
+00:01:50.640 --> 00:01:54.720
+se eu clicar aqui em repositórios, vai falar There are no repositories,
+
+39
+00:01:54.720 --> 00:01:57.280
+caso vocês já tivessem, caso eu já tivesse repositórios,
+
+40
+00:01:57.280 --> 00:02:02.240
+eu veria aqui os meus repositórios listados aqui nessa tela, beleza?
+
+41
+00:02:02.240 --> 00:02:04.640
+Bom, então nós vamos lá, a primeira coisa que nós precisamos fazer
+
+42
+00:02:04.640 --> 00:02:06.880
+é criar um repositório, muito simples.
+
+43
+00:02:06.880 --> 00:02:09.280
+E o nome desse repositório, pessoal,
+
+44
+00:02:09.280 --> 00:02:12.320
+será o nome do nosso repositório lá no Docker Hub.
+
+45
+00:02:12.320 --> 00:02:16.880
+Então, deixa eu pegar aqui o nome certinho,
+
+46
+00:02:16.880 --> 00:02:20.080
+só para nós não colocarmos nada errado, beleza?
+
+47
+00:02:20.080 --> 00:02:24.240
+Será FC3 Admin Catálogo de Vídeos, C Sharp.
+
+48
+00:02:24.240 --> 00:02:25.920
+Nós podemos colocar uma descrição aqui,
+
+49
+00:02:26.000 --> 00:02:28.320
+porém eu vou deixar em branco, não é obrigatório.
+
+50
+00:02:28.320 --> 00:02:32.000
+Aqui vocês podem ver a visibilidade desse repositório,
+
+51
+00:02:32.000 --> 00:02:34.960
+que está aqui como público, vão manter como público,
+
+52
+00:02:34.960 --> 00:02:38.000
+porém vocês podem observar que nós temos a opção
+
+53
+00:02:38.000 --> 00:02:39.680
+de criar um repositório privado.
+
+54
+00:02:39.680 --> 00:02:42.080
+Então aqui temos uma mensagem dizendo que nós estamos usando
+
+55
+00:02:42.080 --> 00:02:44.400
+zero de um repositório privado.
+
+56
+00:02:44.400 --> 00:02:47.440
+Para obter mais, basta nós clicarmos aqui em Get More,
+
+57
+00:02:47.440 --> 00:02:51.680
+e nós teremos acesso a todos os planos do Docker Hub, beleza?
+
+58
+00:02:51.680 --> 00:02:55.280
+Deem uma olhada caso vocês precisem de criar repositórios privados.
+
+59
+00:02:55.360 --> 00:02:57.040
+Vamos clicar aqui em Create.
+
+60
+00:02:57.040 --> 00:02:59.520
+Beleza, nós já temos agora o nosso repositório.
+
+61
+00:02:59.520 --> 00:03:01.680
+Quando nós fizermos o build da nossa imagem,
+
+62
+00:03:01.680 --> 00:03:04.320
+seja na nossa máquina, seja lá no GitHub Actions,
+
+63
+00:03:04.320 --> 00:03:08.640
+nós podemos fazer o push dessa imagem para esse repositório, certo?
+
+64
+00:03:08.640 --> 00:03:11.040
+E é isso que nós vamos configurar nas próximas aulas.
+
+65
+00:03:11.040 --> 00:03:15.040
+Porém, nós precisamos também aqui de configurar um detalhe, pessoal.
+
+66
+00:03:15.040 --> 00:03:17.440
+Aqui na nossa conta, eu vou clicar aqui no meu usuário,
+
+67
+00:03:17.440 --> 00:03:20.960
+vou clicar em Account Settings, vou até a aba Security,
+
+68
+00:03:20.960 --> 00:03:23.600
+aqui do lado esquerdo, no menu esquerdo,
+
+69
+00:03:23.600 --> 00:03:26.000
+e vocês podem ver aqui que nós temos duas sessões,
+
+70
+00:03:26.000 --> 00:03:30.000
+uma sessão para Axis Token e uma sessão para Two-Factor Authentication.
+
+71
+00:03:30.000 --> 00:03:33.200
+Esses Axis Token aqui, pessoal, eles são muito importantes,
+
+72
+00:03:33.200 --> 00:03:38.000
+porque através deles, nós vamos conseguir fazer o login na nossa conta,
+
+73
+00:03:38.000 --> 00:03:40.080
+no nosso repositório aqui de containers,
+
+74
+00:03:40.080 --> 00:03:42.160
+e fazer o push das nossas imagens.
+
+75
+00:03:42.160 --> 00:03:45.280
+O GitHub Actions, para conseguir fazer o push dessas imagens,
+
+76
+00:03:45.280 --> 00:03:49.600
+a publicação dessas imagens, ele precisa de um Axis Token, certo?
+
+77
+00:03:49.600 --> 00:03:53.360
+Inclusive, eu já tenho um Axis Token aqui criado.
+
+78
+00:03:53.360 --> 00:03:56.880
+Eu vou até excluir, vou excluir esse Axis Token,
+
+79
+00:03:56.880 --> 00:04:00.480
+vou clicar aqui em Delete, Delete Forever, beleza?
+
+80
+00:04:00.480 --> 00:04:02.640
+Vou clicar aqui em New Axis Token,
+
+81
+00:04:02.640 --> 00:04:04.880
+e vou colocar aqui GitHub Actions Token,
+
+82
+00:04:04.880 --> 00:04:09.200
+porque esse será o Axis Token que nós configuraremos lá no nosso GitHub, certo?
+
+83
+00:04:09.200 --> 00:04:12.160
+As permissões, pessoal, nós podemos dar permissão de leitura,
+
+84
+00:04:12.160 --> 00:04:15.440
+escrita e exclusão, leitura e escrita, somente leitura,
+
+85
+00:04:15.440 --> 00:04:18.720
+e repositório público Read Only, beleza?
+
+86
+00:04:18.720 --> 00:04:21.120
+Nós vamos colocar aqui como Read and Write,
+
+87
+00:04:21.200 --> 00:04:25.200
+que nós só precisamos ler e escrever nesse repositório, certo?
+
+88
+00:04:25.200 --> 00:04:27.200
+Nós vamos clicar aqui em Generate,
+
+89
+00:04:27.200 --> 00:04:32.480
+e muito importante, agora nós precisamos aqui de copiar essa senha.
+
+90
+00:04:32.480 --> 00:04:34.960
+Então, nós não teremos que acessar essa senha novamente,
+
+91
+00:04:34.960 --> 00:04:39.840
+ela só é mostrada para nós nesse exato momento, certo?
+
+92
+00:04:39.840 --> 00:04:41.920
+E nós vamos,
+
+93
+00:04:41.920 --> 00:04:45.440
+poderemos clicar aqui também em Copy and Close, eu vou clicar,
+
+94
+00:04:45.440 --> 00:04:50.240
+e essa senha já está na minha área de transferência.
+
+95
+00:04:50.320 --> 00:04:52.400
+Agora eu vou acessar o GitHub,
+
+96
+00:04:52.400 --> 00:04:55.520
+vou acessar o nosso projeto, o nosso repositório,
+
+97
+00:04:55.520 --> 00:04:58.240
+vou até Settings, beleza?
+
+98
+00:04:58.240 --> 00:05:02.320
+Vou descer aqui nas opções do nosso menu lateral, do menu do lado esquerdo,
+
+99
+00:05:02.320 --> 00:05:05.680
+até Secrets and Variables, e vou clicar na opção Actions,
+
+100
+00:05:05.680 --> 00:05:09.920
+e aqui dentro, pessoal, nós conseguimos criar os nossos Secrets.
+
+101
+00:05:09.920 --> 00:05:12.880
+Então, para nós criarmos aqui um Secret,
+
+102
+00:05:12.880 --> 00:05:16.080
+basta nós criarmos em New Repository Secret,
+
+103
+00:05:16.080 --> 00:05:18.480
+onde nós colocamos o nome do nosso Secret
+
+104
+00:05:18.480 --> 00:05:20.720
+e colocamos o valor do Secret, beleza?
+
+105
+00:05:20.720 --> 00:05:23.920
+Porém, eu já havia criado aqui dois Secrets,
+
+106
+00:05:23.920 --> 00:05:26.800
+e nós conseguimos, inclusive, alterar esses Secrets.
+
+107
+00:05:26.800 --> 00:05:28.800
+Nós temos aqui o Docker Hub Token,
+
+108
+00:05:28.800 --> 00:05:31.760
+eu vou clicar aqui em Editar,
+
+109
+00:05:31.760 --> 00:05:35.680
+e vou colar esse novo Secret, que foi o Secret que eu acabei de gerar,
+
+110
+00:05:35.680 --> 00:05:37.760
+uma vez que eu excluí o outro Secret,
+
+111
+00:05:37.760 --> 00:05:40.320
+que era o Secret que estava nessa variável aqui.
+
+112
+00:05:40.320 --> 00:05:42.480
+Então, eu vou dar um Update aqui,
+
+113
+00:05:42.480 --> 00:05:44.400
+preciso informar a minha senha,
+
+114
+00:05:44.400 --> 00:05:47.440
+deixa eu informar a senha aqui do meu usuário,
+
+115
+00:05:47.520 --> 00:05:51.280
+beleza, já foi atualizado, vocês podem ver aqui, atualizado agora,
+
+116
+00:05:51.280 --> 00:05:56.720
+e o usuário, pessoal, ele é o nosso usuário aqui no Docker Hub.
+
+117
+00:05:56.720 --> 00:05:58.720
+No meu caso aqui, Gorgomos 96,
+
+118
+00:05:58.720 --> 00:06:01.440
+vocês vão colocar o usuário de vocês.
+
+119
+00:06:01.440 --> 00:06:05.680
+E dessa forma, nós conseguimos acessar esses Secrets lá na nossa Pipeline.
+
+120
+00:06:05.680 --> 00:06:07.760
+Quando nós formos fazer o login no Docker,
+
+121
+00:06:07.760 --> 00:06:10.400
+nós vamos utilizar esses Secrets aqui
+
+122
+00:06:10.400 --> 00:06:13.520
+para realizar essa operação de login, beleza?
+
+123
+00:06:13.520 --> 00:06:18.160
+Então, deixem configurado aí esses Secrets,
+
+124
+00:06:18.160 --> 00:06:20.560
+essas credenciais para vocês.
+
+125
+00:06:20.560 --> 00:06:23.600
+Eu vou voltar aqui e vou excluir,
+
+126
+00:06:23.600 --> 00:06:25.680
+fazer o delete desse Access Token,
+
+127
+00:06:25.680 --> 00:06:28.160
+já que eu estou mostrando esse Access Token.
+
+128
+00:06:28.160 --> 00:06:31.040
+A partir do momento que nós excluímos o Access Token,
+
+129
+00:06:31.040 --> 00:06:32.960
+ele se torna inútil.
+
+130
+00:06:32.960 --> 00:06:35.600
+Então, nós não conseguiremos fazer download mais,
+
+131
+00:06:35.600 --> 00:06:38.240
+ou melhor, nós não conseguiremos fazer o login mais
+
+132
+00:06:38.240 --> 00:06:41.040
+utilizando esse Secret, certo?
+
+133
+00:06:41.120 --> 00:06:43.680
+Então, nós já temos aqui agora tudo preparado
+
+134
+00:06:43.680 --> 00:06:47.440
+para nós criarmos o build da nossa aplicação
+
+135
+00:06:47.440 --> 00:06:49.040
+lá na nossa Pipeline.
+
+136
+00:06:49.040 --> 00:06:50.640
+Eu espero que vocês tenham gostado
+
+137
+00:06:50.640 --> 00:06:52.640
+e nós nos vemos na próxima aula.
+

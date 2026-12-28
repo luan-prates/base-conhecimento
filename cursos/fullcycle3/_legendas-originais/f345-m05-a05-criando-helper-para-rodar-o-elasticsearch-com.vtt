@@ -1,0 +1,950 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.860
+Salve, beleza? Continuamos a nossa API do catálogo.
+
+2
+00:00:04.060 --> 00:00:09.740
+Agora nós vamos criar um helper para poder organizar toda essa preparação do Elasticsearch.
+
+3
+00:00:09.900 --> 00:00:15.260
+Porque a gente vai levantar o container, esperando ali que ele dê certo tudo bonitinho.
+
+4
+00:00:15.780 --> 00:00:21.740
+E aí depois eu preciso montar aquela instância do sclient e disponibilizar lá para o teste.
+
+5
+00:00:21.740 --> 00:00:25.540
+A gente vai fazer algo semelhante que foi feito no microserviço anterior, aquele administrativo,
+
+6
+00:00:26.080 --> 00:00:27.860
+e a gente acabou fazendo ali um helper
+
+7
+00:00:27.860 --> 00:00:30.060
+para o Cicolize
+
+8
+00:00:30.060 --> 00:00:32.120
+e aí ficou fácil, toda vez
+
+9
+00:00:32.120 --> 00:00:33.900
+que precisava de um teste de integração. Então,
+
+10
+00:00:34.140 --> 00:00:35.500
+bora aqui para a nossa aplicação.
+
+11
+00:00:36.360 --> 00:00:37.900
+Eu acho que tem até um lixo que eu deixei
+
+12
+00:00:37.900 --> 00:00:40.020
+por algum motivo.
+
+13
+00:00:40.840 --> 00:00:45.040
+Estava fazendo o control C-c, ctrl-v de alguma coisa A gente vai chegar aqui
+
+14
+00:00:45.040 --> 00:00:46.800
+Na infraestrutura
+
+15
+00:00:46.800 --> 00:00:49.400
+Nós não temos os helpers globais
+
+16
+00:00:49.400 --> 00:00:50.520
+Aqui, acho que
+
+17
+00:00:50.520 --> 00:00:53.000
+A ideia do global vai ser interessante
+
+18
+00:00:53.000 --> 00:00:55.020
+Para que a gente saiba que está aqui
+
+19
+00:00:55.020 --> 00:00:56.340
+Eu não quero criar mais um arquivo
+
+20
+00:00:56.340 --> 00:00:59.140
+Vamos criar aqui
+
+21
+00:00:59.140 --> 00:01:00.780
+Vou chamar
+
+22
+00:01:00.780 --> 00:01:02.940
+Uma função
+
+23
+00:01:02.940 --> 00:01:10.680
+Vai ser o setup Elasticsearch já está um bom nome, né? Então pronto.
+
+24
+00:01:10.680 --> 00:01:19.140
+A gente vai chamar essa função sempre aqui no topo dos testes. Então vamos copiar essa
+
+25
+00:01:19.140 --> 00:01:27.520
+parte aqui que ela é mais ou menos o que está aqui para já adiantar nossa vida
+
+26
+00:01:29.040 --> 00:01:33.440
+e aqui a gente vai
+
+27
+00:01:33.920 --> 00:01:41.000
+importar o ElasticsearchService, o startedElasticsearchContainer
+
+28
+00:01:41.000 --> 00:01:44.960
+e o ElasticsearchContainer também
+
+29
+00:01:43.000 --> 00:01:46.980
+e o ElasticsearchContainer também.
+
+30
+00:01:48.480 --> 00:01:49.140
+A ID erro aqui embaixo,
+
+31
+00:01:50.480 --> 00:01:50.720
+essa aqui é questão de mapeamento,
+
+32
+00:01:52.640 --> 00:01:53.400
+esse repositório aqui a gente não vai ter.
+
+33
+00:01:55.040 --> 00:01:56.600
+Então agora vamos pensar num detalhe que mesmo que você não tenha experiência
+
+34
+00:01:56.600 --> 00:01:59.080
+com o TestContainer, você está vendo aqui as aulas,
+
+35
+00:01:59.920 --> 00:02:02.060
+é algo que já vai fazer muito sentido.
+
+36
+00:02:03.380 --> 00:02:08.660
+Imaginando que nós vamos ter vários testes sendo executados,
+
+37
+00:02:09.600 --> 00:02:13.580
+e muitas vezes alguns testes vão rodar em paralelo, que é um comportamento padrão
+
+38
+00:02:13.580 --> 00:02:25.620
+dessas libs como o JS, a cada vez que eu chamar esse scontainer start aqui, ele vai iniciar uma instância de container.
+
+39
+00:02:26.060 --> 00:02:27.420
+E, na verdade, seria bom que
+
+40
+00:02:27.420 --> 00:02:30.120
+eu iniciasse apenas uma instância
+
+41
+00:02:30.120 --> 00:02:31.900
+para todos os testes que eu vou
+
+42
+00:02:31.900 --> 00:02:33.940
+executar ali naquela vez.
+
+43
+00:02:34.200 --> 00:02:35.760
+Então, ao invés de
+
+44
+00:02:35.760 --> 00:02:37.820
+trabalhar um before each,
+
+45
+00:02:37.880 --> 00:02:39.620
+a gente vai até deixar esse before each aqui,
+
+46
+00:02:40.320 --> 00:02:41.960
+mas eu vou ter um before all.
+
+47
+00:02:41.960 --> 00:02:43.840
+Ele é executado
+
+48
+00:02:43.840 --> 00:02:46.060
+uma vez antes dos testes.
+
+49
+00:02:47.480 --> 00:02:53.020
+Então, a gente vai iniciar aqui o nosso container uma vez só.
+
+50
+00:02:54.820 --> 00:02:56.100
+Então, beleza.
+
+51
+00:03:00.320 --> 00:03:02.460
+Tá bom aqui esses nomes.
+
+52
+00:03:03.460 --> 00:03:13.100
+Não importa que é o nosso started container, então aqui eu não vou precisar dessa porta aqui por enquanto,
+
+53
+00:03:13.100 --> 00:03:24.200
+a gente vai iniciar o Elasticsearch Service, mas aqui eu consigo fazer de uma forma até mais dinâmica,
+
+54
+00:03:24.200 --> 00:03:24.300
+Aqui eu consigo fazer de uma forma até mais dinâmica.
+
+55
+00:03:26.540 --> 00:03:27.080
+Eu consigo pegar o StartedContainer,
+
+56
+00:03:27.440 --> 00:03:28.440
+get,
+
+57
+00:03:30.000 --> 00:03:32.000
+cadê a minha...
+
+58
+00:03:33.740 --> 00:03:35.340
+meu autocomplete.
+
+59
+00:03:36.360 --> 00:03:41.840
+Nós temos aqui o URL HTTP.
+
+60
+00:03:42.420 --> 00:03:43.460
+Get URL HTTP.
+
+61
+00:03:45.620 --> 00:03:46.680
+Get HTTP URL. URL http, get URL http
+
+62
+00:03:54.540 --> 00:04:07.900
+get http URL. Então eu não preciso fazer essa montagem passando a string na mão, isso já vai me devolver o endereço que eu preciso para o meu Node. E aqui nós temos a exclusão de um índice, e depois a criação dele, e depois a criação do mapa.
+
+63
+00:04:08.680 --> 00:04:13.420
+A ideia é que a gente trabalhe com um nome de índice aleatório,
+
+64
+00:04:13.540 --> 00:04:15.680
+isso inclusive vai ser interessante,
+
+65
+00:04:15.840 --> 00:04:21.380
+porque aí eu posso ter vários testes usando a mesma instância do Elasticsearch,
+
+66
+00:04:21.380 --> 00:04:23.340
+mas trabalhando com índices diferentes.
+
+67
+00:04:23.900 --> 00:04:28.220
+Então não tem conflito de os testes estarem trabalhando ali nos documentos,
+
+68
+00:04:28.320 --> 00:04:29.880
+criando, excluindo e etc.
+
+69
+00:04:30.380 --> 00:04:32.680
+Então cada teste vai ter o seu índice diferente.
+
+70
+00:04:32.800 --> 00:04:36.460
+Isso vai fazer com que a gente rode os nossos testes muito bem em paralelo,
+
+71
+00:04:36.560 --> 00:04:38.580
+quantos testes a gente quiser.
+
+72
+00:04:39.100 --> 00:04:43.660
+Então aqui em cima, eu vou criar um index name
+
+73
+00:04:43.660 --> 00:04:48.120
+que vai ser referente ao nome do índice que nós vamos ter.
+
+74
+00:04:49.800 --> 00:04:54.700
+Esse nome do índice não vai ficar no before all, porque ele vai ser executado uma vez só.
+
+75
+00:04:54.800 --> 00:04:56.260
+Ele vai ficar no before each.
+
+76
+00:04:56.360 --> 00:04:59.880
+Para cada teste, nós vamos ter um nome de índice diferente.
+
+77
+00:05:00.520 --> 00:05:06.200
+Eu poderia colocar um padrão teste, eu acho que é scurt mais um underscore
+
+78
+00:05:06.200 --> 00:05:09.460
+e colocar o crypto aqui do próprio node
+
+79
+00:05:09.460 --> 00:05:19.000
+com um handle int de 0 a...
+
+80
+00:05:19.000 --> 00:05:21.240
+Ele está dando a sugestão, isso aqui foi 1 milhão.
+
+81
+00:05:23.160 --> 00:05:24.500
+Pode ser de 1 milhão.
+
+82
+00:05:26.600 --> 00:05:28.840
+Então a gente tem aqui uma faixa bem bacana.
+
+83
+00:05:34.760 --> 00:05:35.240
+Beleza.
+
+84
+00:05:36.100 --> 00:05:37.860
+Ele está falando aqui que eu não usei a variável.
+
+85
+00:05:39.800 --> 00:05:42.600
+Então aqui eu tenho o meu índice.
+
+86
+00:05:43.500 --> 00:05:49.520
+Aí logo de cara, eu vou criar esse meu índice, eu não preciso excluir ele,
+
+87
+00:05:49.520 --> 00:05:55.180
+a gente sempre está pensando que esse índice não existe, porque a gente tem uma faixa aqui bem grande
+
+88
+00:05:55.180 --> 00:06:03.660
+para poder trabalhar. Então, aqui, eu vou criar esse meu índice com o index name.
+
+89
+00:06:03.660 --> 00:06:05.380
+Eu vou criar esse meu índice com o index name.
+
+90
+00:06:11.400 --> 00:06:11.620
+No momento que eu estou criando esse índice, eu posso passar um Borrow já com o mapa.
+
+91
+00:06:13.620 --> 00:06:15.240
+Então eu vou colocar mapping aqui.
+
+92
+00:06:15.800 --> 00:06:16.300
+Mappings.
+
+93
+00:06:18.020 --> 00:06:18.420
+Vai ser o ESMapping.
+
+94
+00:06:20.860 --> 00:06:21.520
+Exatamente por isso que a gente criou aquele mapa lá.
+
+95
+00:06:25.860 --> 00:06:26.000
+Ele já estava sendo usado aqui antes, mas agora a gente já passa direto.
+
+96
+00:06:29.200 --> 00:06:29.380
+Então, abstrair uma chamada fica mais rápido.
+
+97
+00:06:31.760 --> 00:06:32.040
+Então, eu vou tirar essa parte aqui.
+
+98
+00:06:32.500 --> 00:06:33.840
+Beleza.
+
+99
+00:07:05.020 --> 00:07:05.400
+Agora, no after it, eu posso fazer esclient.index.deldelete passando o index name, ele é uma variável, está aqui em cima, está global aqui na minha... aqui só para não ficar chiando. Beleza.
+
+100
+00:07:06.600 --> 00:07:07.500
+Então, esse aqui é o meu
+
+101
+00:07:07.500 --> 00:07:08.860
+helper.
+
+102
+00:07:09.860 --> 00:07:12.100
+Aí, obviamente, para que o teste
+
+103
+00:07:12.100 --> 00:07:14.400
+consiga lidar
+
+104
+00:07:14.400 --> 00:07:15.880
+com o que ele precisa,
+
+105
+00:07:15.980 --> 00:07:17.500
+nós vamos precisar retornar
+
+106
+00:07:17.500 --> 00:07:20.200
+as informações. Como eu falei
+
+107
+00:07:20.200 --> 00:07:21.800
+no curso anterior,
+
+108
+00:07:23.060 --> 00:07:24.120
+eu não posso
+
+109
+00:07:24.120 --> 00:07:26.660
+retornar diretamente aqui porque o
+
+110
+00:07:26.660 --> 00:07:31.740
+return já vai ser executado e essas variáveis só vão ser inicializadas nos
+
+111
+00:07:31.740 --> 00:07:36.440
+eventos do teste, nos eventos do Jest. Então a gente vai colocar assim
+
+112
+00:07:36.440 --> 00:07:46.700
+getSclient, eu posso fazer o getter para essas variáveis. E como vai colidir o nome,
+
+113
+00:07:49.420 --> 00:07:50.000
+eu posso passar tudo isso aqui para underscore.
+
+114
+00:07:52.120 --> 00:07:55.040
+Então, aqui fica underscore. Aqui fica underscore.
+
+115
+00:07:55.800 --> 00:07:57.420
+E aqui fica underscore.
+
+116
+00:07:58.360 --> 00:08:02.500
+Então, agora aqui embaixo, faço um get sClient,
+
+117
+00:08:03.440 --> 00:08:06.100
+retornando a variável
+
+118
+00:08:06.100 --> 00:08:07.880
+e vou fazendo para os outros também.
+
+119
+00:08:10.080 --> 00:08:11.000
+O pilot vai
+
+120
+00:08:11.000 --> 00:08:12.860
+me ajudar aqui.
+
+121
+00:08:14.780 --> 00:08:15.540
+E aqui eu quero
+
+122
+00:08:15.540 --> 00:08:17.800
+retornar a instância
+
+123
+00:08:17.800 --> 00:08:19.780
+do container. Eu vou
+
+124
+00:08:19.780 --> 00:08:21.920
+colocar, retornar
+
+125
+00:08:21.920 --> 00:08:30.000
+aqui o started container
+
+126
+00:08:34.000 --> 00:08:38.000
+e até seria interessante aqui também já ter um surl que é o url que a gente consegue lidar com
+
+127
+00:08:38.000 --> 00:08:42.000
+o elasticsearch, então a gente pode pegar
+
+128
+00:08:42.000 --> 00:08:47.200
+aquele get urlarch, então a gente pode pegar aquele get rlhtp, então beleza.
+
+129
+00:08:47.200 --> 00:08:52.400
+Certinho, então um helper que não demora muito a se fazer e a gente vai ter muito
+
+130
+00:08:52.400 --> 00:08:58.640
+benefício em cima disso aqui. O importante é que aqui nesse beforeEat que a gente vai
+
+131
+00:08:58.640 --> 00:09:05.340
+ter os 120, os dois minutos né, que é no início. Isso aqui que vai ser executado é muito rápido.
+
+132
+00:09:06.580 --> 00:09:07.920
+Tá? Fica ali dentro
+
+133
+00:09:07.920 --> 00:09:08.980
+dos cinco segundos mesmo.
+
+134
+00:09:09.680 --> 00:09:11.620
+Então a gente não precisa de mais nada dessa
+
+135
+00:09:11.620 --> 00:09:13.240
+parafernália toda aqui, ó.
+
+136
+00:09:14.580 --> 00:09:15.840
+Do stop também.
+
+137
+00:09:15.980 --> 00:09:17.640
+O stop, vamos
+
+138
+00:09:17.640 --> 00:09:18.600
+colocar ele aqui.
+
+139
+00:09:20.340 --> 00:09:21.300
+O started
+
+140
+00:09:21.300 --> 00:09:26.000
+container.stop
+
+141
+00:09:26.000 --> 00:09:28.160
+e aí vai parar
+
+142
+00:09:28.160 --> 00:09:32.620
+o container que nós iniciamos aqui
+
+143
+00:09:32.620 --> 00:09:36.360
+então a gente vai chegar aqui em cima
+
+144
+00:09:36.360 --> 00:09:38.860
+vamos chamar o setup
+
+145
+00:09:38.860 --> 00:09:41.380
+elasticsearch
+
+146
+00:09:41.380 --> 00:09:45.540
+aí eu vou chamar isso aqui de...
+
+147
+00:09:45.540 --> 00:09:47.540
+Vou ter um bom nome...
+
+148
+00:09:48.540 --> 00:09:49.580
+Shelper, né?
+
+149
+00:09:50.840 --> 00:09:51.400
+Shelper.
+
+150
+00:09:52.620 --> 00:09:55.520
+Aí, eu não preciso dessa...
+
+151
+00:09:55.520 --> 00:09:57.720
+Se bem que eu posso colocar essas duas variáveis aqui,
+
+152
+00:09:57.900 --> 00:10:00.260
+apesar do startedContainer, eu não preciso.
+
+153
+00:10:00.900 --> 00:10:02.860
+Posso deixar aqui o sclite.
+
+154
+00:10:03.640 --> 00:10:04.540
+Então, aqui no before...
+
+155
+00:10:07.680 --> 00:10:10.000
+Na verdade, no before, na verdade no before
+
+156
+00:10:17.400 --> 00:10:26.620
+ele é criado no beforeEach, criado a cada instância aqui, então no meu beforeEach, até para não mudar ali o que eu fiz nos testes, posso fazer exatamente aqui o copilot pegou o espírito da coisa, então isso tudo aqui eu acabo removendo
+
+157
+00:10:26.620 --> 00:10:31.400
+simples, não precisa nem do async aqui de cima
+
+158
+00:10:31.400 --> 00:10:41.620
+e muito menos do afterEach. Olha só que legal. Então tira isso aqui, isso aqui também sai
+
+159
+00:10:41.620 --> 00:10:51.000
+fica bem menor e agora vamos executar aqui o nosso teste. Então, embora executar, sempre ele vai dar aquele
+
+160
+00:10:51.000 --> 00:11:02.300
+deprecated, esse é normal, como eu já tinha avisado para vocês, desse módulo aqui do Node, e ele não
+
+161
+00:11:02.300 --> 00:11:09.040
+ele deu algum erro
+
+162
+00:11:12.000 --> 00:11:15.800
+eu já sei o que é que eu esqueci do repositório né
+
+163
+00:11:15.800 --> 00:11:22.200
+é preciso iniciar aqui o meu repositório
+
+164
+00:11:23.300 --> 00:11:29.800
+o que ele está achando? Ah, eu preciso do índice também. Então aqui são as duas variáveis, o índice é o segundo parâmetro.
+
+165
+00:11:29.960 --> 00:11:33.520
+Então aqui vai ser sHelper.indexName.
+
+166
+00:11:39.860 --> 00:11:40.340
+Beleza.
+
+167
+00:11:41.900 --> 00:11:44.000
+Inclusive vamos dar uma olhada aqui no que ele está...
+
+168
+00:11:44.000 --> 00:11:45.980
+Olha o containerzinho ali.
+
+169
+00:11:46.080 --> 00:11:47.880
+O Ryuk provavelmente matou o outro.
+
+170
+00:11:48.580 --> 00:11:49.160
+Que tinha criado.
+
+171
+00:11:51.040 --> 00:11:55.020
+E ele deu aqui que não conseguiu encontrar o índice.
+
+172
+00:11:55.100 --> 00:11:57.020
+Vamos ver se a gente esqueceu alguma coisa aqui.
+
+173
+00:11:57.020 --> 00:12:01.780
+Na hora de criar o índice aqui.
+
+174
+00:12:02.200 --> 00:12:04.420
+Eu crio o índice com o index name.
+
+175
+00:12:04.580 --> 00:12:06.540
+O index name está sendo passado aqui,
+
+176
+00:12:08.180 --> 00:12:14.780
+então, a princípio, tem algum await que eu esqueci aqui,
+
+177
+00:12:14.780 --> 00:12:21.000
+aqui fiz a criação, aqui também tem os dois, certo.
+
+178
+00:12:21.780 --> 00:12:25.440
+Na verdade o problema é que eu estou usando o índice e categories direto
+
+179
+00:12:25.440 --> 00:12:30.240
+agora a gente vai ter que... estou usando aqui em vários lugares
+
+180
+00:12:32.680 --> 00:12:37.520
+como que está? então a gente vai ter que... na verdade aqui já dá pra mudar
+
+181
+00:12:37.520 --> 00:12:42.160
+já dá pra pegar
+
+182
+00:12:53.500 --> 00:13:05.640
+a entidade onde está usando aqui e verificando se ela tem os dados. As mudanças que a gente tem que fazer. Aqui eu estou buscando pelos IDs, né?
+
+183
+00:13:05.780 --> 00:13:10.500
+Aqui poderia ser o repository.
+
+184
+00:13:11.500 --> 00:13:13.560
+Find by IDs.
+
+185
+00:13:21.060 --> 00:13:23.300
+E aqui eu vou pesquisar pelos IDs.
+
+186
+00:13:23.680 --> 00:13:26.680
+Aí ele vai me retornar aqui os que existem e os que
+
+187
+00:13:26.680 --> 00:13:27.680
+não existem.
+
+188
+00:13:27.680 --> 00:13:35.180
+E aí eu vou partir aqui do resultado.
+
+189
+00:13:35.180 --> 00:13:41.760
+Bem que... é, os que existem.
+
+190
+00:13:41.760 --> 00:13:46.100
+Vou pegar os que existem. Vou pegar os que existem
+
+191
+00:13:47.120 --> 00:13:54.400
+e aqui eu já tenho, na verdade, uma coleção de categorias, porque ele pesquisou os que existem
+
+192
+00:13:58.600 --> 00:14:02.000
+Na verdade eu já tinha feito, né?
+
+193
+00:14:11.120 --> 00:14:14.020
+tinha deixado comentário aqui, não tinha nem lembrado isso é melhor do que eu tinha feito antes
+
+194
+00:14:14.020 --> 00:14:16.220
+eu coloquei o nome da variável
+
+195
+00:14:16.220 --> 00:14:18.420
+melhor ali, beleza
+
+196
+00:14:18.420 --> 00:14:18.860
+então
+
+197
+00:14:18.860 --> 00:14:22.280
+com certeza, a gente pode rodar todos os testes também
+
+198
+00:14:22.280 --> 00:14:24.700
+inclusive a gente tem que rodar aqui antes de terminar a aula
+
+199
+00:14:24.700 --> 00:14:26.360
+aí ele vai demorar um pouquinho para poder criar o container Com certeza a gente pode rodar todos os testes também, inclusive a gente tem que rodar aqui antes de terminar a aula.
+
+200
+00:14:29.760 --> 00:14:31.440
+Aí ele vai demorar um pouquinho ali para poder criar o container.
+
+201
+00:14:34.580 --> 00:14:34.720
+Aí vamos aguardar e deu certo.
+
+202
+00:14:35.940 --> 00:14:36.760
+Então agora o que eu vou fazer?
+
+203
+00:14:54.560 --> 00:14:59.120
+Não precisa desse mapper aqui inclusive, aí a gente vai rodar todos os testes. Ele deu falha para conectar com o reaper, vamos executar de novo aqui.
+
+204
+00:14:59.760 --> 00:15:01.760
+O reaper no caso é o Ryuk.
+
+205
+00:15:02.960 --> 00:15:19.500
+Ele não conseguiu conectar. E tem um erro que eu fiz aqui na verdade,
+
+206
+00:15:19.500 --> 00:15:26.000
+que tem que ser um after all. Eu só posso excluir o índice aqui, melhor, o índice eu posso excluir no
+
+207
+00:15:26.000 --> 00:15:30.480
+after each, e o container, na verdade, eu não posso parar depois que o teste terminou,
+
+208
+00:15:30.480 --> 00:15:40.260
+eu só quero fazer no after all, tem essa quebra, e nós temos que fazer, é um erro
+
+209
+00:15:40.260 --> 00:15:47.000
+de semântica ali, não é nenhum erro de sintaxe, porque senão o outro teste fica
+
+210
+00:15:47.000 --> 00:15:51.660
+indisponível ali com o container, ele não vai conseguir fazer o que é necessário.
+
+211
+00:15:55.660 --> 00:16:02.020
+Vamos aguardar, olha só, o primeiro teste ali que ele demorou, demorou mais que isso
+
+212
+00:16:02.020 --> 00:16:05.900
+aqui, mas os outros testes foram bem mais rápidos.
+
+213
+00:16:06.000 --> 00:16:09.040
+Então a gente conseguiu rodar os nossos testes.
+
+214
+00:16:09.620 --> 00:16:11.000
+E olha só, eu não tenho nada, né?
+
+215
+00:16:11.020 --> 00:16:13.100
+Até o Ryuk caiu fora.
+
+216
+00:16:14.420 --> 00:16:17.500
+Também o Elasticsearch não existe.
+
+217
+00:16:18.060 --> 00:16:20.740
+Então agora eu posso testar facilmente,
+
+218
+00:16:21.440 --> 00:16:27.660
+levantando o container e usando entre os meus testes.
+
+219
+00:16:28.360 --> 00:16:30.080
+A gente vai fazer algumas melhorias ainda,
+
+220
+00:16:30.180 --> 00:16:32.000
+mas isso aqui já dá uma visão de como que é
+
+221
+00:16:32.000 --> 00:16:33.960
+legal. Imagina que você tem ali o Redis,
+
+222
+00:16:34.020 --> 00:16:36.220
+o Elasticsearch, o Kafka e mais um monte
+
+223
+00:16:36.220 --> 00:16:37.240
+de outras ferramentas.
+
+224
+00:16:37.880 --> 00:16:40.000
+Você faz essas configurações dos helpers, estou falando
+
+225
+00:16:40.000 --> 00:16:41.920
+mais especificamente para o Node, que é bem
+
+226
+00:16:41.920 --> 00:16:44.040
+legal de fazer esses testes, fazer esses
+
+227
+00:16:44.040 --> 00:16:46.160
+helpers simples. Você vai
+
+228
+00:16:46.160 --> 00:16:48.200
+iniciando e tal, pode montar todo o seu
+
+229
+00:16:48.200 --> 00:16:50.220
+ambiente, você sabe quantos containers estão
+
+230
+00:16:50.220 --> 00:16:52.280
+de pé, quando eles já estão
+
+231
+00:16:52.280 --> 00:16:54.260
+com as suas devidas ferramentas funcionando
+
+232
+00:16:54.260 --> 00:16:56.080
+e aí você roda os seus testes e
+
+233
+00:16:56.080 --> 00:16:57.800
+para quando for necessário
+
+234
+00:16:57.800 --> 00:17:00.180
+e aí você não tem mais nada rodando na sua
+
+235
+00:17:00.180 --> 00:17:01.780
+máquina. Mas a gente ainda vai
+
+236
+00:17:01.780 --> 00:17:04.060
+otimizar esse ambiente ainda para
+
+237
+00:17:04.060 --> 00:17:10.000
+permitir
+

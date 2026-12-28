@@ -1,0 +1,458 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.740
+Olá, seja muito bem-vindo a mais uma aula aqui do nosso curso, e agora nos resta simplesmente
+
+2
+00:00:04.740 --> 00:00:09.140
+implementarmos o método SearchGenry lá do nosso repositório. Então nós vamos começar
+
+3
+00:00:09.140 --> 00:00:12.900
+aqui nessa aula trabalhando com os testes de integração, e logo em seguida na próxima
+
+4
+00:00:12.900 --> 00:00:16.820
+aula nós criaremos de fato essa implementação. Vamos então criar aqui um novo diretório
+
+5
+00:00:16.820 --> 00:00:23.380
+na pasta Genry, que será o diretório SearchGenry. Teremos aqui dentro dois arquivos, a classe
+
+6
+00:00:23.380 --> 00:00:38.180
+principal de testes, SearchGenryTest, e teremos a fixture. SearchGenryTestFixture. Para o
+
+7
+00:00:38.180 --> 00:00:43.620
+nosso teste, nós iremos utilizar a mesma lógica que nós utilizamos para o SearchCategoryTest,
+
+8
+00:00:43.620 --> 00:00:47.100
+já que são dois use cases muito semelhantes. Eles não têm nenhuma regra específica de
+
+9
+00:00:47.100 --> 00:00:52.060
+negócio, e eles simplesmente fazem a busca de acordo com o termo específico, recebem
+
+10
+00:00:52.060 --> 00:00:56.940
+também informações de paginação, fazem a paginação, e a ordenação caso também
+
+11
+00:00:56.940 --> 00:01:01.820
+o usuário tenha enviado alguma informação de ordenação específica. Então é exatamente
+
+12
+00:01:01.820 --> 00:01:06.260
+o mesmo cenário, só o assert ali que vai mudar algum campo ou outro, e nós iremos
+
+13
+00:01:06.260 --> 00:01:11.100
+claro trabalhar com uma entidade, com um model diferente. Porém a lógica é a mesma, não
+
+14
+00:01:11.100 --> 00:01:15.740
+vamos colocar aqui e ficar copiando linha a linha, digitando linha a linha, porque nós
+
+15
+00:01:15.740 --> 00:01:19.820
+já fizemos isso várias vezes. Nós vamos poupar os nossos esforços para os próximos
+
+16
+00:01:19.820 --> 00:01:23.580
+módulos, onde nós iremos falar sobre algumas coisas novas, sobre alguns conceitos que nós
+
+17
+00:01:23.580 --> 00:01:29.860
+ainda não vimos, como por exemplo nós vamos falar sobre Data Loaders lá no nosso API
+
+18
+00:01:29.860 --> 00:01:34.620
+GraphQL, então nós vamos entender como nós podemos deixar as nossas chamadas GraphQL
+
+19
+00:01:34.620 --> 00:01:40.460
+muito mais performáticas. Nós vamos também trabalhar lá nos nossos consumidores do Kafka,
+
+20
+00:01:40.460 --> 00:01:44.780
+então nós vamos refatorar aquilo que nós já criamos, e vamos também criar componentes
+
+21
+00:01:44.780 --> 00:01:50.300
+que vamos facilitar no momento de nós criarmos novos consumidores, e iremos também falar
+
+22
+00:01:50.300 --> 00:01:56.140
+sobre o WithRise e sobre Dead Letter, beleza? Nós também iremos falar sobre HTTP Client,
+
+23
+00:01:56.140 --> 00:02:00.140
+então nós temos muita coisa nova aí para nós estudarmos, para nós aprendermos. Por
+
+24
+00:02:00.140 --> 00:02:05.700
+enquanto, aquilo que foi repetido nós copiamos e colamos e vamos alterando só para nós
+
+25
+00:02:05.700 --> 00:02:10.820
+implementarmos todas as funcionalidades do nosso sistema, beleza? Vamos aqui então até
+
+26
+00:02:10.820 --> 00:02:15.740
+o Search Category, e no Search Category nós temos o seguinte, nós temos primeiro um
+
+27
+00:02:15.740 --> 00:02:24.620
+teste que valida a pesquisa e valida a paginação. Então, dado um termo de busca, nós passamos
+
+28
+00:02:24.620 --> 00:02:29.540
+a quantidade de páginas, ou melhor, qual página que nós queremos obter, nós passamos
+
+29
+00:02:29.540 --> 00:02:34.300
+a quantidade de itens por página, nós passamos a quantidade de itens que nós esperamos que
+
+30
+00:02:34.300 --> 00:02:40.580
+seja retornado por essa busca, dado esses três parâmetros anteriores, e nós esperamos
+
+31
+00:02:40.580 --> 00:02:46.580
+também, nós passamos também a quantidade total de itens que deram match com a nossa
+
+32
+00:02:46.580 --> 00:02:52.260
+busca, tá? Então, é bem simples, não tem muito segredo, nós obtemos o nosso Service
+
+33
+00:02:52.260 --> 00:02:58.100
+Provider, o Mediator, o Elastic Client, nós geramos uma lista de Category Names aqui,
+
+34
+00:02:58.100 --> 00:03:02.380
+e essa lista ela nos ajudará com os nossos testes aqui, já que nós temos que passar
+
+35
+00:03:02.380 --> 00:03:07.780
+alguns termos, e nós temos que saber exatamente quantos itens vão dar match com esse termo,
+
+36
+00:03:08.380 --> 00:03:14.220
+tá? Nós, em seguida, criamos uma lista de Category Model a partir desses nomes de categorias
+
+37
+00:03:14.220 --> 00:03:20.260
+que nós criamos, nós fazemos o índice desses exemplos, né, dessa lista, e em seguida nós
+
+38
+00:03:20.260 --> 00:03:26.260
+chamamos o nosso Mediator, que, por sua vez, irá chamar o Use Case, e fazemos a verificação.
+
+39
+00:03:26.260 --> 00:03:30.900
+Então, verificamos se os itens foram retornados, se a nossa página corrente é exatamente a
+
+40
+00:03:30.900 --> 00:03:36.180
+página que nós passamos, se o per-page é exatamente igual ao per-page que nós passamos,
+
+41
+00:03:36.180 --> 00:03:40.540
+e assim por diante. Em seguida, verificamos se os nossos itens também possuem as propriedades
+
+42
+00:03:40.540 --> 00:03:44.860
+corretas, conforme foram indexadas lá no Elasticsearch.
+
+43
+00:03:44.860 --> 00:03:50.540
+Outro cenário de teste que nós temos é para ordenação. Então, nós utilizamos aí
+
+44
+00:03:50.540 --> 00:03:55.860
+um cenário para verificar a parte de busca e paginação, e outro para a parte de ordenação,
+
+45
+00:03:55.860 --> 00:04:00.460
+que segue um princípio bem semelhante. Só que esse, para que a gente consiga verificar
+
+46
+00:04:00.580 --> 00:04:06.260
+se a lista foi ordenada corretamente, nós temos um método especial aqui na nossa Feature,
+
+47
+00:04:06.260 --> 00:04:11.500
+que recebe uma lista de exemplos e ordena de acordo com os nossos parâmetros. Então,
+
+48
+00:04:11.500 --> 00:04:17.220
+nós ordenamos a lista previamente na nossa Feature, chamamos o nosso Use Case e verificamos
+
+49
+00:04:17.220 --> 00:04:23.220
+se o retorno do Use Case corresponde à ordenação dos nossos exemplos na nossa Feature. Certo?
+
+50
+00:04:23.380 --> 00:04:27.380
+Então, vamos aqui copiar, copiar toda a definição dessa classe.
+
+51
+00:04:29.940 --> 00:04:37.220
+Beleza! Vamos até o nosso SearchGeneryTest, e aqui nós vamos fazer aquela substituição básica,
+
+52
+00:04:37.220 --> 00:04:45.460
+Category por Genery. Nós vamos substituir aqui Categories por Generies. Vamos verificar se nós
+
+53
+00:04:45.460 --> 00:04:50.180
+temos Categories com letra minúscula, não temos. Vamos verificar se nós temos Category com letra
+
+54
+00:04:50.660 --> 00:04:57.620
+minúscula, e nós temos. Vamos substituir por Generies. Perfeito! Substituição concluída. Aqui
+
+55
+00:04:57.620 --> 00:05:02.700
+nós já podemos ver alguns problemas. Nós temos um Service Provider que ele não existe na nossa
+
+56
+00:05:02.700 --> 00:05:09.420
+Feature. Então, vamos até a Feature, e aqui basta nós implementarmos ou estendermos GeneryTestFeature,
+
+57
+00:05:09.420 --> 00:05:14.460
+e esse cara ele possui o nosso Service Provider. Vamos importar as referências que nós não temos
+
+58
+00:05:14.460 --> 00:05:20.820
+no nosso arquivo. Nós temos aqui um erro. Esse GetGeneryModelList aqui, na verdade, ele está
+
+59
+00:05:20.820 --> 00:05:25.460
+esperando um count. Então, nós precisamos criar uma sobrecarga deste método. Vamos fazer isso
+
+60
+00:05:25.460 --> 00:05:32.020
+exatamente agora. Vamos navegar até a nossa Feature. Eu vou navegar até a SearchGeneryTestFeature,
+
+61
+00:05:32.020 --> 00:05:37.740
+que ela é mais específica. Então, nós teremos aqui um public, e nós esperamos que esse cara
+
+62
+00:05:37.740 --> 00:05:48.660
+tenha um iList de GeneryModel. Deixe-me importar o GeneryModel. Nós esperamos receber como parâmetro
+
+63
+00:05:48.660 --> 00:05:55.140
+uma lista, um Enumerable, na verdade, de String, que serão os nomes desses gêneros que nós teremos.
+
+64
+00:05:55.140 --> 00:06:01.980
+Então, nós colocaremos aqui Names, e nós vamos chamar o nosso DataGenerator. Vamos passar esse
+
+65
+00:06:01.980 --> 00:06:08.260
+código, passando os Names, e nós não temos esse método implementado também lá no nosso DataGenerator.
+
+66
+00:06:08.260 --> 00:06:13.380
+Então, nós vamos precisar implementá-lo. Vamos navegar aqui. Nós temos esse carinha aqui que ele
+
+67
+00:06:13.380 --> 00:06:18.740
+recebe o count somente. Então, nós vamos utilizá-lo como exemplo. Vamos copiar a definição desse
+
+68
+00:06:18.740 --> 00:06:27.380
+método. Vamos colar aqui. Vamos alterar. Agora nós teremos um IEnumerable, que serão os nossos Names.
+
+69
+00:06:27.460 --> 00:06:34.100
+Nós podemos utilizar esse Names aqui no lugar do EnumerableRange, e aqui nós vamos utilizar esse
+
+70
+00:06:34.100 --> 00:06:40.500
+Name dentro do nosso Select, para nós fazermos o seguinte. Nós teremos uma variável Genery aqui, que
+
+71
+00:06:40.500 --> 00:06:47.460
+vai obter esse GeneryModel a partir de uma entidade. Então, nós podemos atribuir Name igual a Name.
+
+72
+00:06:47.460 --> 00:06:51.260
+Lembrando que esse gênero aqui, ele é um gênero da camada de infraestrutura. Então, é por isso que nós
+
+73
+00:06:51.260 --> 00:06:57.260
+conseguimos fazer esse set dessa forma aqui. Esse Name, ele está público. O set dele é público, porque
+
+74
+00:06:57.260 --> 00:07:02.260
+ele é uma regra de negócio. Ele é simplesmente um DTO, para nós conversarmos entre as camadas.
+
+75
+00:07:02.260 --> 00:07:11.380
+Return Genery. Perfeito. Já temos a implementação do nosso GetTeamModelList. Beleza? Não temos nenhum
+
+76
+00:07:11.380 --> 00:07:16.140
+erro aqui. Se nós voltarmos, nós já não temos nenhum problema. O compilador já não reclama,
+
+77
+00:07:16.140 --> 00:07:23.220
+o IntelliSense. Nós podemos remover esse Description da verificação dos nossos Items, e nós vamos
+
+78
+00:07:23.220 --> 00:07:34.820
+verificar um cara aqui, que vai ser o Categories. Categories, BeEquivalentTo, Categories. Perfeito.
+
+79
+00:07:34.820 --> 00:07:39.820
+Dessa forma, nós verificamos todas as propriedades. Deixa eu verificar aqui. Bom, estamos verificando tudo,
+
+80
+00:07:39.820 --> 00:07:45.980
+porque nós fazemos a busca pelo ID, em seguida nós verificamos Nomes, Active, CreatedAt, e Categorias.
+
+81
+00:07:45.980 --> 00:07:52.820
+Perfeito. O nosso primeiro cenário já está ok. Os exemplos aqui, os GeneryNames, eles estão ok. Nós
+
+82
+00:07:52.820 --> 00:07:58.140
+podemos utilizar os mesmos exemplos em Gênero, que nós utilizamos para Categorias, sem problema nenhum.
+
+83
+00:07:58.140 --> 00:08:05.340
+Nós vamos aqui, então, trabalhar no outro cenário, que é o SearchGenery. Quando nós recebermos um
+
+84
+00:08:05.340 --> 00:08:12.420
+SearchInput válido, e nós queremos ordenar essa lista de Gêneros. Bom, nós temos aqui que o
+
+85
+00:08:12.420 --> 00:08:18.460
+CloneGeneriesListOrdered não foi implementado. Então, nós vamos precisar ordenar, implementar
+
+86
+00:08:18.460 --> 00:08:25.900
+na verdade. Vamos aqui, novamente, até a nossa ficha. Nós teremos um cara que vai retornar um
+
+87
+00:08:25.900 --> 00:08:39.340
+iList, também de GeneryModel. E aqui nós vamos receber, vamos verificar aqui. Bom, para facilitar um pouco,
+
+88
+00:08:39.340 --> 00:08:44.540
+eu vou remover este método daqui, e vou pedir para o próprio Hider implementar para mim, né, criar
+
+89
+00:08:44.540 --> 00:08:51.500
+uma arquitetura. Aqui no retorno, nós vamos ter a iList de GeneryModel. E aqui nós vamos
+
+90
+00:08:51.500 --> 00:09:00.700
+simplesmente invocar o nosso DataGenerator. E vamos aqui, chamar o CloneGeneriesListOrdered,
+
+91
+00:09:00.700 --> 00:09:10.100
+passando, Examples, OrderBy, InputOrder. E agora nós podemos implementar este cara lá dentro também.
+
+92
+00:09:10.220 --> 00:09:17.540
+Perfeito, já temos aqui a lógica. Bom, nós podemos reaproveitar também a lógica do DataGenerator
+
+93
+00:09:17.540 --> 00:09:24.660
+de categorias. Então, vamos lá, CategoryDataGenerator. E nós temos aqui o CloneCategoriesListOrdered.
+
+94
+00:09:24.660 --> 00:09:33.900
+Vamos copiar aqui toda essa implementação, que é bem semelhante também, você vai ver. E que ao
+
+95
+00:09:33.900 --> 00:09:38.300
+invés de nós termos CategoriesList, nós vamos colocar Examples aqui. Ou melhor, vamos renomear
+
+96
+00:09:38.300 --> 00:09:45.540
+ele para Generies ou GeneryList. Vamos deixar assim. Aqui ao invés de CategoryModel, nós vamos
+
+97
+00:09:45.540 --> 00:09:51.580
+trabalhar com o GeneryModel, claro. Este Direction aqui, ele vai ser o InputOrder. Eu acho que faz
+
+98
+00:09:51.580 --> 00:09:57.500
+mais sentido. E beleza, nós temos a geração por nome, por ID e por CreatedAt. São exatamente os
+
+99
+00:09:57.500 --> 00:10:03.300
+mesmos campos que nós utilizamos lá em categoria. Não temos nenhuma diferença. Vamos voltar até a
+
+100
+00:10:03.300 --> 00:10:09.940
+Picture. Não temos nenhum erro aqui. Podemos voltar agora aos nossos testes. E aqui agora também
+
+101
+00:10:09.940 --> 00:10:14.860
+não temos mais nenhum erro. Vamos remover esse Description dessa validação. E vamos da mesma
+
+102
+00:10:14.860 --> 00:10:24.060
+forma adicionar um Categories aqui, que should be equivalent to Categories. Então, misturando bastante
+
+103
+00:10:24.060 --> 00:10:30.540
+inglês com português aqui, faz parte. Salvamos os dois cenários que nós temos, os dois
+
+104
+00:10:30.540 --> 00:10:36.660
+cenários que nós temos com vários exemplos. E agora, supostamente, se nós implementarmos o nosso
+
+105
+00:10:36.660 --> 00:10:44.140
+método, nós teremos aí um cenário de sucesso. Porém, não vamos nos esquecer, coisa que eu sempre me
+
+106
+00:10:44.140 --> 00:10:49.580
+esqueço, é que nós precisamos aqui de ter a nossa CollectionDefinition. Vamos colocar aqui
+
+107
+00:10:49.580 --> 00:10:55.420
+CollectionDefinition, NameOf, da nossa Fixture. Aqui nós teremos uma classe, que será o mesmo nome
+
+108
+00:10:55.420 --> 00:11:01.820
+da nossa Fixture, porém com sufixo de Collection. E esse cara, ele deve implementar ICollectionFixture
+
+109
+00:11:01.820 --> 00:11:10.940
+com o SearchGeneratedTextFixture. Beleza? Salvo. E aqui no nosso teste, nós precisamos de referenciar
+
+110
+00:11:10.940 --> 00:11:17.140
+também essa Collection. Então, vamos colocar aqui o nome da nossa Fixture, SearchGeneratedTextFixture.
+
+111
+00:11:17.140 --> 00:11:22.740
+E agora sim, provavelmente, não teremos nenhum problema, né? Espero que não. Na próxima aula, nós
+
+112
+00:11:22.740 --> 00:11:28.260
+implementaremos este método lá no nosso repositório, o método de busca, que é o método mais complexo,
+
+113
+00:11:28.260 --> 00:11:32.580
+por sinal. Porém, nós já fizemos isso para a categoria e a lógica é exatamente a mesma.
+
+114
+00:11:32.580 --> 00:11:35.460
+Eu espero que você esteja gostando e nós nos vemos na nossa próxima aula.
+

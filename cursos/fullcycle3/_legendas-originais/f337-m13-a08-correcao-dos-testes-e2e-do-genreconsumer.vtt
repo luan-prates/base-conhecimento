@@ -1,0 +1,1058 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.720
+Olá, seja muito bem-vindo a mais uma aula aqui do nosso curso e nessa aula nós
+
+2
+00:00:03.720 --> 00:00:07.040
+iremos corrigir os problemas que nós estamos tendo com os nossos testes
+
+3
+00:00:07.040 --> 00:00:11.120
+relacionados ao consumidor de eventos de gênero. E eu já adianto que essa aula
+
+4
+00:00:11.120 --> 00:00:14.400
+será um pouquinho mais complexa, nós teremos um conteúdo um pouco mais
+
+5
+00:00:14.400 --> 00:00:19.960
+denso, mais teórico, portanto eu recomendo que você preste bastante atenção em cada
+
+6
+00:00:19.960 --> 00:00:23.640
+detalhe que eu estiver passando, que eu estiver comentando, cada ajuste que nós
+
+7
+00:00:23.640 --> 00:00:30.000
+fizermos aqui na nossa aplicação, porque vai ser muito importante, tá? Bom, antes de
+
+8
+00:00:30.000 --> 00:00:33.960
+nós começarmos a tratar diretamente com o problema maior que nós temos aqui com
+
+9
+00:00:33.960 --> 00:00:37.160
+os nossos testes, eu gostaria de fazer alguns ajustes na
+
+10
+00:00:37.160 --> 00:00:41.000
+classe de consumer test, porque enquanto eu estava testando eu vi que
+
+11
+00:00:41.000 --> 00:00:45.240
+nós temos alguns outros problemas mais simples, bem mais simples na verdade,
+
+12
+00:00:45.240 --> 00:00:50.220
+então nós vamos ajustá-los primeiro. O primeiro problema que nós temos é que no
+
+13
+00:00:50.220 --> 00:00:54.900
+momento de nós configurarmos o nosso mock server, eu esqueci de colocar uma
+
+14
+00:00:54.900 --> 00:00:59.740
+barra, eu preciso colocar essa barra para indicar que a chamada, ela acontece na
+
+15
+00:00:59.740 --> 00:01:05.860
+raiz do path, tá? Então o jerrys está na raiz do path da nossa requisição, sem
+
+16
+00:01:05.860 --> 00:01:10.060
+essa barra aqui o nosso mock não vai funcionar, então colocando a barra aqui
+
+17
+00:01:10.060 --> 00:01:14.700
+agora nós já não vamos ter mais problemas relacionados com o mapeamento
+
+18
+00:01:14.700 --> 00:01:19.060
+do nosso mock server, tá? Ajustei os dois casos de teste que nós temos, tanto para
+
+19
+00:01:19.060 --> 00:01:24.540
+o update quanto para o create, aqui na verdade é create for read, tá? Nós estamos
+
+20
+00:01:24.540 --> 00:01:30.740
+testando as duas operações, então já ajustei aqui também o nome do teste.
+
+21
+00:01:30.740 --> 00:01:34.780
+Um outro problema que nós teremos aqui também é o seguinte, é esse bi-equivalente, eu até
+
+22
+00:01:34.780 --> 00:01:39.380
+fiquei em dúvida, né? Quando eu estava, quando nós estávamos criando aqui o código
+
+23
+00:01:39.380 --> 00:01:43.180
+para esse teste e eu descobri que na verdade ele não vai funcionar de fato,
+
+24
+00:01:43.180 --> 00:01:47.380
+porque esse jerry, ele faz parte do nosso domínio e no nosso domínio nós temos
+
+25
+00:01:47.500 --> 00:01:52.100
+propriedades adicionais, e esse bi-equivalente aqui ele espera que, nesse
+
+26
+00:01:52.100 --> 00:01:56.620
+caso, tanto o document quanto o jerry tenham exatamente as mesmas propriedades,
+
+27
+00:01:56.620 --> 00:02:01.340
+ele seja um reflexo uma classe da outra. Então nós vamos ter aqui que colocar uma
+
+28
+00:02:01.340 --> 00:02:05.900
+comparação de propriedade a propriedade. Eu já vou copiar aqui o código porque é um
+
+29
+00:02:05.900 --> 00:02:09.460
+código bem simples, nós fazemos a comparação das
+
+30
+00:02:09.460 --> 00:02:13.740
+propriedades de gênero e depois para categorias nós utilizamos o bi-equivalente
+
+31
+00:02:14.220 --> 00:02:18.740
+porém nós fazemos uma projeção das propriedades que nós iremos utilizar, tá?
+
+32
+00:02:18.740 --> 00:02:23.740
+Aqui no caso é id e name, beleza? Nós vamos fazer isso para os dois casos de
+
+33
+00:02:23.740 --> 00:02:28.740
+teste que nós temos aqui. Perfeito, então já ajustamos aqui a
+
+34
+00:02:28.740 --> 00:02:32.900
+gênero consumer test, porém se nós rodarmos nós veremos que os testes
+
+35
+00:02:32.900 --> 00:02:37.420
+continuam falhando. Eu já vou adiantar onde está o problema, tá? O problema está
+
+36
+00:02:37.420 --> 00:02:43.260
+aqui na nossa custom web application factory. Aqui dentro está o problema e
+
+37
+00:02:43.260 --> 00:02:47.860
+mais especificamente está aqui ó, nessa parte, tá? Nesse trecho de código. Eu vou
+
+38
+00:02:47.860 --> 00:02:52.100
+comentar e eu já vou colocar aqui para executar os nossos testes para que a
+
+39
+00:02:52.100 --> 00:02:56.980
+gente veja se eles vão funcionar ou não. Deixa só garantir aqui que tudo está
+
+40
+00:02:56.980 --> 00:03:01.660
+funcionando. Eu vou rodar novamente o meu init Kafka, tá? Para que ele faça a
+
+41
+00:03:01.660 --> 00:03:05.260
+exclusão de todos os tópicos e depois cria o tópico de categoria que não é mais
+
+42
+00:03:05.260 --> 00:03:10.220
+necessário, tá? A gente vai até ajustar esse docker-compose porque agora nós
+
+43
+00:03:10.220 --> 00:03:13.780
+não precisamos mais criar os tópicos, já que eles são criados pelo próprio
+
+44
+00:03:13.780 --> 00:03:18.180
+consumidor quando esses tópicos não existem. Vou colocar aqui para executar
+
+45
+00:03:18.180 --> 00:03:24.300
+agora os nossos testes e, bom, já vou explicando aqui qual é o problema, tá?
+
+46
+00:03:24.300 --> 00:03:28.700
+Primeiro nós precisamos entender o porquê que nós criamos esse trecho de
+
+47
+00:03:28.700 --> 00:03:32.300
+código, porque nós fizemos esse configure services. Talvez você não
+
+48
+00:03:32.300 --> 00:03:36.660
+lembre, mas eu expliquei a necessidade que nós temos de ter esse trecho de código
+
+49
+00:03:36.660 --> 00:03:41.860
+quando nós estávamos falando sobre os testes da nossa API GraphQL, né? Lembrando
+
+50
+00:03:41.860 --> 00:03:47.980
+que nós utilizamos o Strawberry Shake, que é um package, para facilitar aí as
+
+51
+00:03:47.980 --> 00:03:51.740
+nossas chamadas para APIs GraphQL. Então, nós não precisamos de manipular
+
+52
+00:03:51.740 --> 00:03:57.380
+HTTP Clients, nós não precisamos de ficar criando as requisições, as queries, as
+
+53
+00:03:57.380 --> 00:04:01.460
+mutations na mão. Nós utilizamos aí esse client que facilita
+
+54
+00:04:01.460 --> 00:04:05.380
+bastante a nossa vida, tá? Aqui nós já podemos ver até que os testes foram
+
+55
+00:04:05.420 --> 00:04:09.620
+executados, beleza? Porém, se nós só darmos os testes relacionados a GraphQL, nós
+
+56
+00:04:09.620 --> 00:04:14.060
+teremos um erro, porque esse trecho de código aqui faz com que a utilização do
+
+57
+00:04:14.060 --> 00:04:19.940
+nosso cliente funcione corretamente, beleza? A explicação que eu dei para esse
+
+58
+00:04:19.940 --> 00:04:25.020
+trecho de código você pode verificar, você pode rever lá na aula Criação da
+
+59
+00:04:25.020 --> 00:04:30.420
+Feature de Categoria, que faz parte da sessão API GraphQL pra sua categoria, tá?
+
+60
+00:04:30.740 --> 00:04:36.020
+Então, eu vou só colocar aqui, para que você consiga visualizar.
+
+61
+00:04:36.020 --> 00:04:42.060
+Beleza? Então, a aula é Criação da Feature de Categoria e a sessão é API GraphQL
+
+62
+00:04:42.060 --> 00:04:47.780
+Categoria. Mas, caso você não queira revisar essa aula, ou caso você lembre, né?
+
+63
+00:04:47.780 --> 00:04:52.460
+Caso você já saiba já o porquê de nós utilizarmos isso daqui, caso você se
+
+64
+00:04:52.460 --> 00:04:57.620
+lembre e caso você já tenha entendido o problema, eu recomendo que você pule essa
+
+65
+00:04:57.620 --> 00:05:01.460
+aula, você não precisa assistir a aula, eu vou deixar o commit lá, você pode olhar
+
+66
+00:05:01.460 --> 00:05:04.900
+no repositório o commit, a solução do problema, tudo que nós fizemos aqui
+
+67
+00:05:04.900 --> 00:05:10.340
+durante essa aula e você não precisa perder tempo com essa aula, tá? Agora, caso
+
+68
+00:05:10.340 --> 00:05:15.020
+você queira relembrar, eu vou relembrar todos os conceitos, para que a gente tenha
+
+69
+00:05:15.020 --> 00:05:20.100
+isso bem fixado, tá? Então, vamos lá. Bom, primeiro nós precisamos entender o
+
+70
+00:05:20.100 --> 00:05:24.260
+seguinte, como o client do Strawberry Shake funciona.
+
+71
+00:05:24.260 --> 00:05:27.900
+Para que a gente utilize o client do Strawberry Shake, nós precisamos de uma
+
+72
+00:05:27.900 --> 00:05:32.540
+Service Collection. Então, isso daqui está na própria documentação desse package.
+
+73
+00:05:32.540 --> 00:05:36.780
+Nós precisamos de uma Service Collection, para que, então, a gente faça a adição do
+
+74
+00:05:36.780 --> 00:05:41.460
+nosso client, lembrando que esse código aqui é gerado automaticamente
+
+75
+00:05:41.460 --> 00:05:46.220
+quando nós adicionamos os arquivos GraphQL com as nossas queries e mutations,
+
+76
+00:05:46.220 --> 00:05:51.180
+então, ele é gerado automaticamente. Nós configuramos aqui o nosso HTTP client
+
+77
+00:05:51.540 --> 00:05:57.220
+passando o Base Address. Após essa configuração, nós geramos um Service Provider
+
+78
+00:05:57.220 --> 00:06:02.340
+e nós obtemos o client. A interação com esse client, através dos métodos que nós
+
+79
+00:06:02.340 --> 00:06:07.420
+definimos de acordo com os arquivos GraphQL. Para nós relembrarmos, vamos
+
+80
+00:06:07.420 --> 00:06:11.820
+pegar um teste aqui, na pasta GraphQL Categories, por exemplo, nós temos aqui o
+
+81
+00:06:11.820 --> 00:06:17.900
+Delete Category Test e nós interagimos com o nosso client da seguinte forma, nós
+
+82
+00:06:17.900 --> 00:06:23.180
+chamamos o GraphQL Client, beleza, nós chamamos a nossa operação Delete
+
+83
+00:06:23.180 --> 00:06:27.980
+Category Operation e chamamos o método Execute Async. Então, aqui você pode
+
+84
+00:06:27.980 --> 00:06:32.340
+observar que nós não estamos lidando diretamente com um HTTP Client, mas é
+
+85
+00:06:32.340 --> 00:06:37.500
+claro que internamente, internamente aqui no nosso, nesse caso aqui no
+
+86
+00:06:37.500 --> 00:06:42.060
+Conference Client, ou seja, lá o client que nós estivermos utilizando, ele precisa de
+
+87
+00:06:42.060 --> 00:06:47.700
+ter um HTTP Client, porque no fundo, uma chamada GraphQL é uma chamada HTTP,
+
+88
+00:06:47.700 --> 00:06:51.660
+em formato específico, seguindo um protocolo específico, um protocolo de
+
+89
+00:06:51.660 --> 00:06:57.220
+comunicação específica, mas utiliza um HTTP Client, é importante notarmos isso.
+
+90
+00:06:57.220 --> 00:07:01.860
+Então, internamente, quando nós fazemos uma chamada, o próprio Strawberry Shake,
+
+91
+00:07:01.860 --> 00:07:06.420
+utilizando aqui a Service Collection e o Service Provider que nós acabamos de
+
+92
+00:07:06.420 --> 00:07:12.860
+construir, ele pede, ele solicita uma instância de HTTP Client para fazer essa
+
+93
+00:07:12.860 --> 00:07:18.860
+chamada, beleza. Então, para nós conseguirmos testar, o que que eu fiz
+
+94
+00:07:18.860 --> 00:07:22.700
+aqui no nosso Custom Web Application Factory? Ao invés de criar uma nova
+
+95
+00:07:22.700 --> 00:07:27.740
+Service Collection, um novo Service Provider, eu utilizei a própria Service Collection
+
+96
+00:07:27.740 --> 00:07:32.460
+do nosso Custom Web Application Factory, tá? Então, eu utilizei o próprio Service
+
+97
+00:07:32.460 --> 00:07:35.900
+Collection da nossa aplicação, da aplicação que nós estamos testando, para
+
+98
+00:07:35.900 --> 00:07:40.020
+que eu não precisasse de criar uma nova Service Collection, e beleza, é por isso
+
+99
+00:07:40.020 --> 00:07:45.900
+que nós temos aqui, Services, Add Catalog Client, que é o nome do nosso Client, e nós
+
+100
+00:07:45.900 --> 00:07:51.300
+estamos configurando o HTTP Client aqui, com o Base Address igual a esse Base URL, tá?
+
+101
+00:07:51.300 --> 00:07:57.500
+Esse Base URL, depois, ele é utilizado nos nossos, nas nossas Fixtures, então, se eu
+
+102
+00:07:57.500 --> 00:08:02.260
+der uma olhada aqui em categoria Test Feature Base, eu tenho aqui o meu Web
+
+103
+00:08:02.260 --> 00:08:07.100
+Application Factory, eu crio um Client, e eu passo aqui para dentro do nosso, das
+
+104
+00:08:07.100 --> 00:08:12.860
+configurações do nosso Client, o Base Address, que corresponde a esse Base URL,
+
+105
+00:08:12.860 --> 00:08:17.420
+que nós definimos aqui no Custom Web Application Factory.
+
+106
+00:08:17.420 --> 00:08:22.460
+Então, beleza, eu acho que ficou claro aqui, como nós utilizamos esse Configure
+
+107
+00:08:22.460 --> 00:08:28.020
+Services, para adicionar o Catalog Client. Agora, falta nós entendermos o porquê
+
+108
+00:08:28.020 --> 00:08:31.980
+dessa linha de código aqui, porque nós estamos adicionando um novo HTTP
+
+109
+00:08:31.980 --> 00:08:38.740
+Message Handler Builder, e nós criamos aqui um Test Server HTTP Message Handler Builder.
+
+110
+00:08:38.740 --> 00:08:42.460
+Bom, para que a gente entenda, primeiro, é necessário que a gente entenda esse
+
+111
+00:08:42.460 --> 00:08:47.340
+conceito aqui de HTTP Client Message Handler, que eu também já expliquei, mas
+
+112
+00:08:47.340 --> 00:08:50.540
+que é muito interessante nós revisarmos, porque nós vamos utilizar esses caras
+
+113
+00:08:50.540 --> 00:08:53.420
+aqui, para nós trabalharmos com autenticação, tá? Para nós fazermos a
+
+114
+00:08:53.420 --> 00:08:58.540
+autenticação, no momento de nós fazermos as nossas chamadas à API do Catalogo de
+
+115
+00:08:58.540 --> 00:09:03.340
+Vídeos, a API do Admin do Catalogo de Vídeos, melhor dizendo. Bom, uma instância de HTTP
+
+116
+00:09:03.340 --> 00:09:06.700
+Client, ela é composta por uma série, por uma
+
+117
+00:09:06.700 --> 00:09:12.180
+cadeia de HTTP Message Handlers, tá? Então, esses Message Handlers, de fato, é que
+
+118
+00:09:12.180 --> 00:09:17.820
+manipulam os Requests e os Responses. Nós temos aqui, como Handler principal,
+
+119
+00:09:17.820 --> 00:09:23.180
+esse HTTP Client Handler, tá? Que é chamado de Handler Primário.
+
+120
+00:09:23.180 --> 00:09:27.380
+Esse cara é o cara que, de fato, pega aquela requisição, envia para a rede, tá?
+
+121
+00:09:27.380 --> 00:09:32.460
+Através da porta, através do socket que está aberto, envia para a rede e
+
+122
+00:09:32.460 --> 00:09:37.140
+recebe a requisição e depois retorna, recebe a resposta, melhor dizendo, e depois
+
+123
+00:09:37.140 --> 00:09:42.260
+retorna essa resposta para cada um dos Handlers, aqui, anteriores, que
+
+124
+00:09:42.260 --> 00:09:46.940
+aqui, no caso, são Custom Handlers. Então, nós podemos criar quantos Custom Handlers
+
+125
+00:09:46.940 --> 00:09:51.140
+nós quisermos. Por exemplo, se nós quisermos ter um Handler de Cache, nós
+
+126
+00:09:51.140 --> 00:09:56.300
+podemos criar esse Custom Handler como sendo um Handler de Cache, adicionarmos
+
+127
+00:09:56.300 --> 00:10:00.180
+ele como sendo o primeiro Handler. Nesse caso, quando esse Handler obter aquele
+
+128
+00:10:00.180 --> 00:10:05.980
+Request e ele observar que ele já tem uma resposta cacheada para aquele Request,
+
+129
+00:10:05.980 --> 00:10:10.980
+ele simplesmente retorna a resposta sem enviar a requisição para os demais
+
+130
+00:10:10.980 --> 00:10:15.620
+Handlers. Então, para quem está utilizando aquele HTTP Client, pode parecer que foi
+
+131
+00:10:15.620 --> 00:10:20.940
+feita uma chamada HTTP, de fato, mas não. Esse Handler aqui, antes mesmo de enviar
+
+132
+00:10:20.940 --> 00:10:25.420
+para o Handler responsável por enviar para a rede, ele já pegou aquela
+
+133
+00:10:25.420 --> 00:10:30.380
+resposta cacheada e já retornou ela, tá? Então, nós podemos trabalhar com esses
+
+134
+00:10:30.380 --> 00:10:34.620
+Handlers de uma forma muito interessante.
+
+135
+00:10:34.620 --> 00:10:38.660
+Beleza! Então, agora nós já temos aqui entendido o comportamento de HTTP Client,
+
+136
+00:10:38.660 --> 00:10:43.180
+dos Message Handlers, temos o Message Handler primário e os Message Handlers
+
+137
+00:10:43.180 --> 00:10:48.740
+adicionais ou customizados. E agora, nós precisamos aqui entender o
+
+138
+00:10:48.740 --> 00:10:51.260
+seguinte. Quando nós estamos trabalhando com os
+
+139
+00:10:51.260 --> 00:10:56.700
+testes end-to-end, nós utilizamos esse Web Application Factory, tá? E esse Web
+
+140
+00:10:56.700 --> 00:10:59.820
+Application Factory permite que a gente configura os serviços que nós vamos
+
+141
+00:10:59.820 --> 00:11:05.140
+testar e, através dele, que nós subimos a nossa aplicação. Porém, a aplicação, quando
+
+142
+00:11:05.140 --> 00:11:11.060
+nós subimos ela, ela não sobe, por exemplo, no... ela não sobe no Kestrel, ela não
+
+143
+00:11:11.060 --> 00:11:15.900
+sobe em nenhum desses servidores que nós utilizamos em produção. Ela sobe num
+
+144
+00:11:15.900 --> 00:11:21.700
+test server, que é um servidor em memória. E esse servidor em memória,
+
+145
+00:11:21.700 --> 00:11:25.860
+ainda que a gente configure aqui uma porta, configure uma URL, ele, na verdade,
+
+146
+00:11:25.860 --> 00:11:30.300
+não abre um socket, tá? Todas essas configurações e tudo que ele faz é
+
+147
+00:11:30.300 --> 00:11:35.420
+virtual, é em memória. Então, não tem, na verdade, ali uma comunicação através da
+
+148
+00:11:35.420 --> 00:11:41.340
+rede. Ele sobe, esse test server, sobe a aplicação dentro desse test server e,
+
+149
+00:11:41.500 --> 00:11:47.140
+para que a gente consiga interagir com esse servidor em memória, onde não tem
+
+150
+00:11:47.140 --> 00:11:52.140
+um byte de porta e nada do tipo, nós precisamos de utilizar esse cara aqui,
+
+151
+00:11:52.140 --> 00:11:56.540
+esse Create Client, tá? Quando nós damos esse Create Client, a nossa aplicação sobe e
+
+152
+00:11:56.540 --> 00:12:02.260
+este método retorna um HTTP Client, que aí, sim, nós vamos utilizá-lo para fazer as
+
+153
+00:12:02.260 --> 00:12:09.540
+nossas chamadas HTTP, simular, né? Na verdade, essas chamadas HTTP que estão
+
+154
+00:12:09.540 --> 00:12:13.980
+aí interagindo com a nossa aplicação. Então, esse Create Client, ele abre um
+
+155
+00:12:13.980 --> 00:12:17.380
+canal para que a gente consiga se comunicar com a aplicação que está
+
+156
+00:12:17.380 --> 00:12:22.260
+rodando dentro do nosso test server. Mas você pode observar aqui que nós
+
+157
+00:12:22.260 --> 00:12:27.660
+simplesmente ignoramos esse HTTP Client, porque nós estamos testando a nossa API
+
+158
+00:12:27.660 --> 00:12:32.860
+GraphQL e, para isso, nós utilizamos o Strawberry Shake, tá? Então, se nós
+
+159
+00:12:32.860 --> 00:12:37.740
+navegarmos aqui até os nossos testes relacionados ao GraphQL,
+
+160
+00:12:37.740 --> 00:12:42.380
+deixa eu pegar aqui o Category Test Fixture, nós vamos ter aqui o
+
+161
+00:12:42.380 --> 00:12:49.780
+GraphQL Client, que nós obtemos a partir do nosso Service Provider e aqui nós
+
+162
+00:12:49.780 --> 00:12:54.140
+damos um Get Required Service Catalog Client. Então, nós fizemos a configuração do
+
+163
+00:12:54.140 --> 00:13:00.580
+nosso Client e nós obtemos ele aqui. E, bom, aqui que está o problema, né?
+
+164
+00:13:00.580 --> 00:13:05.260
+Porque, na hora de nós obtermos esse Catalog Client e interagirmos com ele,
+
+165
+00:13:05.260 --> 00:13:09.300
+na hora que nós fizermos uma chamada utilizando esse Catalog Client, ele vai
+
+166
+00:13:09.300 --> 00:13:14.380
+solicitar ao Service Provider uma instância de HTTP Client e esse HTTP
+
+167
+00:13:14.380 --> 00:13:18.500
+Client vai ser um HTTP Client normal, com um primary handler que envia uma
+
+168
+00:13:18.500 --> 00:13:22.380
+requisição através da rede. Na hora que essa requisição for enviada através da
+
+169
+00:13:22.380 --> 00:13:26.540
+rede, vai dar um erro. Por quê? Porque não tem nenhuma aplicação ali que dê o
+
+170
+00:13:26.540 --> 00:13:31.700
+bind, que tem um socket aberto e que se comunica através daquela porta, tá? O
+
+171
+00:13:31.700 --> 00:13:36.180
+nosso servidor aqui que está sendo testado, ele está em memória somente e ele não
+
+172
+00:13:36.180 --> 00:13:40.780
+tem nenhum socket aberto. Então, a solução que nós encontramos foi a
+
+173
+00:13:40.780 --> 00:13:46.260
+seguinte. Nós registramos aqui na nossa aplicação, através da Service Collection,
+
+174
+00:13:46.260 --> 00:13:52.220
+nós registramos o HTTP Message Handler Builder customizado, que é esse cara aqui, tá?
+
+175
+00:13:52.220 --> 00:13:58.260
+E o que nós fazemos? Nós setamos o primary handler como sendo o handler
+
+176
+00:13:58.260 --> 00:14:03.660
+criado pelo nosso test server. E é justamente esse handler aqui que
+
+177
+00:14:03.660 --> 00:14:07.460
+estabelece o canal de comunicação com o nosso test server.
+
+178
+00:14:07.460 --> 00:14:11.260
+Então, dessa forma nós estamos aí configurando a nossa aplicação para que
+
+179
+00:14:11.260 --> 00:14:16.980
+sempre que for criado um HTTP Client, seja utilizado como handler primário, tá?
+
+180
+00:14:16.980 --> 00:14:21.900
+Seja, e para que esse cara aqui, esse handler primário, seja igual ao handler
+
+181
+00:14:21.900 --> 00:14:26.380
+do nosso test server. E dessa forma nós conseguimos estabelecer uma
+
+182
+00:14:26.380 --> 00:14:31.060
+comunicação com a nossa aplicação. Dessa forma, o Client GraphQL que nós
+
+183
+00:14:31.060 --> 00:14:36.220
+utilizamos aqui nos nossos testes, deixa eu abrir aqui novamente, esse GraphQL Client
+
+184
+00:14:36.220 --> 00:14:42.460
+aqui, ele vai utilizar por trás dos panos um HTTP Client que utiliza o primary
+
+185
+00:14:42.460 --> 00:14:48.340
+handler como sendo o handler do nosso test server, beleza? Então, isso tem que
+
+186
+00:14:48.340 --> 00:14:52.420
+ficar bastante claro a lógica que nós utilizamos para desenvolver aqui os
+
+187
+00:14:52.420 --> 00:14:58.780
+nossos testes, beleza? O problema de nós fazermos isso, é que agora, qualquer
+
+188
+00:14:58.780 --> 00:15:03.180
+aplicação ou qualquer classe que solicitar o HTTP Client dentro da nossa
+
+189
+00:15:03.180 --> 00:15:09.940
+aplicação, vai ter uma instância de HTTP Client com esse handler do test server.
+
+190
+00:15:09.940 --> 00:15:17.380
+Inclusive, aqui no nosso, na nossa camada de aplicação, no nosso use case, aqui em
+
+191
+00:15:17.380 --> 00:15:23.620
+January, em Save January, quando nós criarmos essa instância de HTTP Catalog
+
+192
+00:15:23.620 --> 00:15:28.940
+Gateway, tá? Então, deixa eu ir aqui até a implementação desse cara, e o nosso
+
+193
+00:15:28.940 --> 00:15:32.660
+Service Provider criar essa instância de Admin Catalog Client, nós vamos receber
+
+194
+00:15:32.660 --> 00:15:37.540
+esse HTTP Client com esse handler apontando para test server. E na hora de
+
+195
+00:15:37.540 --> 00:15:42.340
+nós fazermos a requisição, ao invés de nós mandarmos essa requisição pela rede
+
+196
+00:15:42.340 --> 00:15:45.620
+de fato, tá? Ou seja, nós estamos querendo fazer uma
+
+197
+00:15:45.620 --> 00:15:50.780
+requisição lá para o iremoc, que nós configuramos e que subiu na porta 5555,
+
+198
+00:15:50.780 --> 00:15:54.660
+se eu não estou enganado, na hora de nós fazermos essa requisição, na verdade, nós
+
+199
+00:15:54.660 --> 00:16:00.020
+vamos estar fazendo uma requisição para o nosso próprio test server, e nós vamos
+
+200
+00:16:00.020 --> 00:16:06.820
+receber um 404, dizendo que a rota não foi encontrada, beleza? Então, esse é o
+
+201
+00:16:06.820 --> 00:16:10.660
+problema, nós precisamos de diferenciar as duas coisas.
+
+202
+00:16:10.660 --> 00:16:17.100
+O GraphQL Client, de fato, precisa conversar com o test server, tá? Já esse
+
+203
+00:16:17.100 --> 00:16:21.340
+client aqui, ele precisa ser um client verdadeiro, ele precisa ser um client que
+
+204
+00:16:21.340 --> 00:16:26.420
+vai utilizar esse HTTP Client Render, aqui, primário, como sendo o handler nativo,
+
+205
+00:16:26.420 --> 00:16:31.460
+tá? O render que, de fato, faz a comunicação através da rede. Então, nós
+
+206
+00:16:31.460 --> 00:16:35.140
+precisamos de alguma forma de resolver esse problema. É por isso que, quando nós
+
+207
+00:16:35.140 --> 00:16:39.660
+comentamos aqui, essas linhas de código funcionou, melhor
+
+208
+00:16:39.660 --> 00:16:44.460
+dizendo, né? Porque agora nós já não temos mais esse novo HTTP Message
+
+209
+00:16:44.460 --> 00:16:49.100
+Render Builder, nós estamos utilizando o Builder padrão, e aí, nós já não temos
+
+210
+00:16:49.100 --> 00:16:53.780
+mais nenhum problema. O problema vai acontecer nos testes do GraphQL. Então, a
+
+211
+00:16:53.780 --> 00:16:57.620
+forma de nós resolvermos isso, na verdade, é bem simples. Ao invés de nós
+
+212
+00:16:57.620 --> 00:17:02.180
+utilizarmos essa Service Collection, a Service Collection da aplicação, para
+
+213
+00:17:02.180 --> 00:17:06.860
+fazermos aqui a injeção do nosso Catalogue Client, nós vamos criar uma
+
+214
+00:17:06.860 --> 00:17:09.900
+nova Service Collection. Então, vamos lá. Nós teremos aqui um
+
+215
+00:17:09.900 --> 00:17:15.460
+método Build GraphQL Client, que eu vou definir aqui. E aqui, você pode visualizar
+
+216
+00:17:15.460 --> 00:17:20.020
+que nós estamos configurando os mesmos serviços, estamos
+
+217
+00:17:20.020 --> 00:17:23.580
+configurando aqui o Message Render Builder, estamos adicionando o Catalogue
+
+218
+00:17:23.580 --> 00:17:28.100
+Client, assim, por diante. Mas, agora, nós queremos um novo Service Provider, porque
+
+219
+00:17:28.100 --> 00:17:31.820
+nós temos uma nova Service Collection, e aqui, nós estamos retornando, já, a
+
+220
+00:17:31.820 --> 00:17:36.220
+instância do nosso Catalogue Client. Dessa forma, nós não precisamos fazer
+
+221
+00:17:36.220 --> 00:17:40.420
+isso dentro da nossa aplicação. A nossa aplicação, agora, vai criar os HTTP
+
+222
+00:17:40.420 --> 00:17:44.260
+Clients de forma normal, tá? Da forma como nós configuramos a nossa
+
+223
+00:17:44.260 --> 00:17:49.380
+aplicação, da forma como já é nativa. E, agora, nós teremos um outro Service
+
+224
+00:17:49.380 --> 00:17:53.740
+Collection, com outro Service Provider, nos entregando aqui o nosso Client
+
+225
+00:17:53.740 --> 00:17:58.420
+customizado. E aí, nós teremos, então, aqui, o seguinte, eu vou adicionar uma outra
+
+226
+00:17:58.420 --> 00:18:03.500
+propriedade nessa classe, que vai ser a propriedade GraphQL Client, tá? E nós
+
+227
+00:18:03.500 --> 00:18:09.420
+vamos setar esse cara aqui dentro, deixa eu colocá-lo aqui, como sendo o nosso
+
+228
+00:18:09.420 --> 00:18:14.500
+Build HTTP Client. Para que isso tudo funcione, nós vamos
+
+229
+00:18:14.500 --> 00:18:20.020
+precisar navegar aqui até os nossos testes, os testes do GraphQL, e aqui, na
+
+230
+00:18:20.020 --> 00:18:23.980
+Fixture Common, de Categorias, ao invés de nós obtermos a Catalogue Client por
+
+231
+00:18:23.980 --> 00:18:29.180
+aqui, nós vamos chamar, simplesmente, HTTP, ou, melhor dizendo, Web App Factory
+
+232
+00:18:29.780 --> 00:18:35.580
+GraphQL Client, beleza? E faremos aqui a mesma coisa também para
+
+233
+00:18:35.580 --> 00:18:43.500
+Genry Test Fixture. Vamos lá, GraphQL Client, agora sim, a nossa
+
+234
+00:18:43.500 --> 00:18:48.380
+aplicação já tem tudo para funcionar corretamente, se eu executar agora todos
+
+235
+00:18:48.380 --> 00:18:54.140
+os testes, deixa eu executar aqui, somente os testes end-to-end, agora, eles devem estar
+
+236
+00:18:54.140 --> 00:19:02.420
+funcionando com sucesso, tá? Então, são vários conceitos, foram aí, várias, vários
+
+237
+00:19:02.420 --> 00:19:05.660
+conceitos teóricos, né, que a gente teve que entender primeiro, para que a gente
+
+238
+00:19:05.660 --> 00:19:09.500
+entendesse o problema que nós estávamos tendo. Mas esse conhecimento, ele é
+
+239
+00:19:09.500 --> 00:19:12.900
+importante, e nós vamos utilizar, principalmente, essa parte aqui de
+
+240
+00:19:12.900 --> 00:19:16.420
+Message Renders, para que a gente consiga adicionar uma camada de
+
+241
+00:19:16.420 --> 00:19:21.540
+autenticação para as nossas chamadas a API do Admin do Catálogo de Vídeos, né?
+
+242
+00:19:21.540 --> 00:19:24.540
+Então, nós estamos criando os nossos testes sem autenticação, por enquanto,
+
+243
+00:19:24.540 --> 00:19:28.820
+funciona tudo, porque nós temos aí um servidor mockado, mas, na vida real, nós
+
+244
+00:19:28.820 --> 00:19:32.700
+vamos precisar nos autentificar primeiro. Então, nós teremos um Message Render
+
+245
+00:19:32.700 --> 00:19:38.060
+aqui, antes de, de fato, enviar a requisição, que fará o seguinte, olha, se o
+
+246
+00:19:38.060 --> 00:19:41.620
+request já contém um header de autorização, beleza, pode enviar a
+
+247
+00:19:41.620 --> 00:19:47.220
+requisição. Caso não existe esse header de autorização, eu vou solicitar um novo
+
+248
+00:19:47.220 --> 00:19:53.060
+token, e vou atribuir esse token aqui, e vou adicionar, na verdade, esse token
+
+249
+00:19:53.060 --> 00:19:58.380
+dentro do header de autorização dessa request, e vou enviar essa, essa request,
+
+250
+00:19:58.380 --> 00:20:02.740
+tá? E algo interessante que pode acontecer é o seguinte, é o cache do token. Então, ele
+
+251
+00:20:02.740 --> 00:20:08.140
+obteve o token, ele colocou o token na requisição, e ele salva o token ali no
+
+252
+00:20:08.140 --> 00:20:11.780
+cache de memória, por exemplo. Quando vier uma outra requisição, se essa
+
+253
+00:20:11.780 --> 00:20:16.340
+requisição não tiver o token, ele pode verificar se esse token, que está salvo
+
+254
+00:20:16.340 --> 00:20:21.460
+no cache, ainda é válido. Se for válido, basta utilizar esse mesmo token, e não
+
+255
+00:20:21.460 --> 00:20:28.340
+precisa solicitar um novo token, beleza? E para a nossa aplicação, lá para, para o
+
+256
+00:20:28.340 --> 00:20:32.180
+client que nós criamos, né, tudo isso fica transparente, nós não precisamos de
+
+257
+00:20:32.180 --> 00:20:39.740
+lidar com os tokens diretamente, nós criamos essa camada só para fazer esse
+
+258
+00:20:39.740 --> 00:20:44.380
+gerenciamento, né, dos tokens, beleza? Então, eu acho que é um conhecimento
+
+259
+00:20:44.380 --> 00:20:48.860
+muito importante, é um pouco complexo, então eu recomendo que você, caso você tenha
+
+260
+00:20:48.860 --> 00:20:53.980
+alguma dúvida, caso ainda não tenha ficado claro, me procure lá no fórum, tá? Coloque
+
+261
+00:20:53.980 --> 00:20:58.140
+sua dúvida lá no fórum, que nós vamos trocar uma ideia aí, e eu espero que você
+
+262
+00:20:58.140 --> 00:21:01.980
+então entenda. E aqui é possível observar que todos os nossos testes de
+
+263
+00:21:01.980 --> 00:21:06.740
+end-to-end agora passaram, beleza? Eu espero que você tenha entendido, eu espero que você
+
+264
+00:21:06.740 --> 00:21:11.660
+tenha gostado, e nós nos vemos na nossa próxima aula.
+

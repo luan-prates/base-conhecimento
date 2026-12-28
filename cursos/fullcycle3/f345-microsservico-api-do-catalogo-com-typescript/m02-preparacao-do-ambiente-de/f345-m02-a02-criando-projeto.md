@@ -1,0 +1,45 @@
+---
+tipo: aula
+curso: "Full Cycle 3.0"
+disciplina: "Microsserviço: API do Catálogo com TypeScript ( Back-end )"
+modulo: "Preparação do ambiente de desenvolvimento"
+aula: 2
+titulo: "Criando projeto"
+duracao: "10:52"
+status: transcrita
+conteudo_id: 13752
+video_id: "e9ee6e6b-3f96-4688-9b1c-1731044a774b"
+temas: []
+---
+
+# Criando projeto
+
+[Full Cycle 3.0](../../00-full-cycle-3.md) › [Microsserviço: API do Catálogo com TypeScript ( Back-end )](../f345-microsservico-api-do-catalogo-com-typescript.md) › [Preparação do ambiente de desenvolvimento](f345-m02-preparacao-do-ambiente-de.md)
+
+← [Sobre IDE e extensões](../m02-preparacao-do-ambiente-de/f345-m02-a01-sobre-ide-e-extensoes.md) · [Integração com Docker](../m02-preparacao-do-ambiente-de/f345-m02-a03-integracao-com-docker.md) →
+
+## Transcrição
+
+**[00:00]** Salve, Deus, beleza? Continuando a nossa saga aqui na nossa API do catálogo, finalmente nós vamos começar a meter a mão na massa. Então, nessa aula nós vamos criar o projeto nestJS, como eu falei, nós vamos aproveitar muita, mas muita coisa do projeto anterior. Então, inclusive nessa aula aqui, acho que eu vou até manter o VSCode aberto, que eu vou copiando algumas coisas, eu quero deixar bem transparente exatamente o projeto que eu já tenho aqui. Mas, como eu falei lá na dinâmica das aulas, é toda essa criação de projetos, as coisas básicas, eu já estou partindo do princípio que vocês sabem. Então, bora lá criar o nosso projeto? Vamos lá! Eu vou utilizar a última versão do Node, que está disponível no momento ali, lá na comunidade do Node.js.org, que a versão está até aqui do lado, né?
+
+**[00:56]** O MySQL está mostrando que é 21.7.1, tá? Então, se você tiver uma versão 21 aí, não tem problema. Essa versão que trouxe muitas novidades, inclusive até mesmo do NodeTestRunner, que eu vou reservar uma aula só para poder falar sobre esse cara, também que é algo relevante para você que está programando usando o Node.js para poder criar os seus sistemas, você precisa, pelo menos, de conhecer esse cara, tá? Então, beleza! A gente poderia já agregar o Docker aqui e criar todo o Nest dentro de um container Docker, isso é perfeitamente possível, mas toda essa conveniência de já ter o Node na máquina, é melhor a gente usar o NestJS CLI direto aqui, tá? Então, não esqueça, de vez em quando, de atualizar aí o seu arroba NestJS CLI, para você poder criar o projeto já com as suas dependências atualizadas. Eu fiz isso aqui, inclusive, antes da aula. Então, a gente vai fazer o nosso tão famoso Nest New. Eu vou colocar o nome do projeto, assim ó, micro vídeos, como o outro, aí catalogue, porque o primeiro era Admin, para catalogue, traz TypeScript, tá? Vou usar o npm, a gente não tem grande diferença entre os gerenciadores de pacote, o pnpm tem sido utilizado por bastante pessoas também, depois deu uma olhadinha nele, então vamos aguardar aqui o final dessa instalação. É o mesmo projeto, não mudou nada, a gente está pegando a última versão do NestJS. Inclusive, acho que a versão que a gente está utilizando do Nest, aqui no primeiro projeto, é a versão 10, deve ser 10.1, 10
+
+**[02:47]** alguma coisa, então a gente está mantendo aí a mesma faixa de versão. Nós não vamos ter grandes novidades, a não ser algumas atualizações, principalmente no SWC, que sempre vem corrigindo e trazendo melhorias, acelerando aí, tanto o build, quanto a compilação, que vai nos ajudar também nos testes. Beleza, então vamos lá, micro vídeos, catalogue, TypeScript. Vou puxar o projeto pra cá. O projeto já está disponível aí na hora que você acessar as aulas. Deixa eu só dar dois uns, que é o que é normalmente fácil.
+
+**[03:33]** Qual que é a primeira configuração que eu quero fazer aqui? Inclusive, até uma dica que eu não passei na aula passada, que é algo bem pessoal, eu utilizo uma extensãozinha aqui de histórico, além do próprio git, por esse local history aqui. Inclusive, o próprio VSCode hoje mantém o histórico dos arquivos, mas aqui ele cria uma pasta .history no projeto, que ele vai versionando toda a modificação que você vai salvando, ele gera uma nova versão do arquivo ali. Às vezes eu faço alguma coisa errada no git, esse aqui é como se fosse o fallback. Então, a primeira coisa, vou adicionar um .history aqui. Você pode ver que muitos projetos que eu faço, eu adiciono esse cara. Vamos primeiro para o testconfig.
+
+**[04:22]** Inclusive, depois eu tenho até que, acho que eu já posso até fazer. Eu acho que eu vou depois criar um branch para esse cara, mas aqui no nosso projeto oficial, vou usar uma extensão chamada de peacock e vou colocar aqui o nest. O node é nest também, mas pelo menos para poder fazer a modificação, para você entender a troca que eu estou fazendo aqui. Então, vou pegar o meu testconfig e jogar ele para cá. Não tem diferenças, a não ser o que a gente incluiu no curso, que foi o path, que nós vamos ter a pastinha do core. Não vou apontar aqui agora, mas já está apontado aqui o alias. E o SmoduleInteroperability, que acaba normalizando os common modules, os ECMAScript modules, e a gente não tem mais que usar o wildcard para poder fazer o import. Ele normaliza tudo isso para a gente. O restante das configurações são idênticas. Na verdade, eu acho que a gente apresentou isso aqui. Eu não sei se a gente, nós não mudamos esse StrictNodeChecks.
+
+**[05:49]** E agora, eu copiei, mas eu posso reverter. É, o NodeChecks também nós mudamos. Então, foi durante o último curso, foi essa mudança que a gente fez, essa aqui e essa. O restante é tudo idêntico. O build não vai mudar nada, vai ficar da forma que está. Agora, vamos para o SWC. O SWC vai ser a nossa referência, tanto para poder fazer o build da aplicação, e principalmente para ser o compilador para JavaScript. Então, eu vou copiar ele para cá, e já vou aproveitar e fazer o install dele. Então, a gente vai fazer o install dele e do SWC Core, que são as duas dependências que nós necessitamos. Deixa eu até olhar se não está faltando nenhuma dependência aqui.
+
+**[06:48]** A gente precisa também do CLI. Então, vamos adicionar. Espero que eu passe a opção "-d", que é a mesma coisa. E aí, nós temos que habilitar aquela opção no Compiler Options, para ele poder usar o SWC. Então, aqui. Já habilitei, bonitinho, beleza. E eu já posso fazer a mudança aqui também do Jest, porque eu não quero ficar usando a configuração que ele está passando. Ele sempre coloca aqui dentro, esse Jest. Então, vou remover essa configuração daqui. E nós vamos pegar o nosso arquivo .ts lá do outro projeto. Então, passamos para cá. Em termos de configurações, acredito que não tenha que mudar nada, porque nós não configuramos muitas coisas também. Por enquanto, a gente não tem aqui esse Expect Helpers. Depois, a gente acaba ativando esse cara. Apesar que, a gente vai precisar ali, tem um Expect para poder trabalhar com os objetos de valores. Mas, depois, a gente acrescenta essa parte. Clear Mark, Update Provider. Está tudo ok. Aí, ele já está puxando aqui os Specs. Qualquer coisa que tem Spec.ts. E ele já está usando aqui o SWC. Beleza. Aí, já vamos... Na verdade, vou fazer o seguinte.
+
+**[08:34]** Se alguém quer clonar esse projeto. Como que a gente criou aqui o ArrobaCore? Ah, não foi ArrobaCore, foi só Core. Então, vamos fazer o seguinte aqui. Vou colocar já o Core. Nós vamos trabalhar. Aí, o Git não vai aceitar uma pasta vazia. Eu já deixo aqui, porque você pode fazer também o download dessa versão aqui do projeto. E partir daí, que às vezes você está com o curso um pouco mais à frente e pode ter alguma incompatibilidade. Enfim, isso aí resolve muitos problemas de suporte. Vamos fazer aqui o seguinte, então. Eu quero rodar o StartDev. Ele está rodando aqui bonitinho. Aí, a gente pode acessar aqui no browser.
+
+**[09:28]** CallRules, já está a 3.000. Está ali o Hello World. E nós podemos rodar algum teste. Vou pegar aqui o teste do Controller. Está aí, passando. Então, está tudo ok. Inclusive, ele conseguiu identificar... O importante é ele conseguir identificar a minha configuração do Jest. Inclusive, eu tenho que... Eu me removi do Package.json, não removi? Package.json, sim, removi. Então, ele acabou pegando. Porque se eu tentar fazer aquela mudança ali, quebrando esse arquivo, por exemplo, ele tem que falhar. Aí, eu falho. Então, ele está puxando Show de bola. Então, esse aqui é o nosso projeto. Nós temos aqui a base do que é necessário. Depois, nós vamos até mudar aqui os testes end-to-end, que vão servir lá na frente para o GraphQL. Nós vamos mudar esse cara aqui, mas nós vamos mexer aqui agora. Esse aqui é o básico que a gente precisa no momento. Show de bola, pessoal.
+
+**[10:36]** Então, terminado essa configuração aqui, agora vamos partir para a parte de Docker. Na verdade, a gente vai fazer o Docker em vários momentos durante o curso, mas nós já vamos fazer aquela configuração básica. Então, vamos continuar nossa saga. É isso aí e até a próxima.
+
+---
+
+← [Sobre IDE e extensões](../m02-preparacao-do-ambiente-de/f345-m02-a01-sobre-ide-e-extensoes.md) · [Integração com Docker](../m02-preparacao-do-ambiente-de/f345-m02-a03-integracao-com-docker.md) →

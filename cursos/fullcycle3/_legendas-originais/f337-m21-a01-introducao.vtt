@@ -1,0 +1,374 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.000
+Olá, seja muito bem-vindo a mais uma aula, e seja também muito bem-vindo a mais um módulo.
+
+2
+00:00:05.000 --> 00:00:09.000
+Neste módulo nós iremos implementar CBC para o agregado de vídeo.
+
+3
+00:00:09.000 --> 00:00:15.000
+E para o agregado de vídeo nós teremos uma complexidade adicional, da mesma forma como nós tivemos para o agregado de gênero.
+
+4
+00:00:15.000 --> 00:00:19.000
+Por quê? Porque para gênero, por exemplo, nós temos aqui a tabela principal,
+
+5
+00:00:19.000 --> 00:00:22.000
+onde nós gravamos as informações de cada um dos gêneros,
+
+6
+00:00:22.000 --> 00:00:27.000
+porém nós temos uma segunda tabela, que é uma tabela que associa gênero com categoria.
+
+7
+00:00:27.000 --> 00:00:34.000
+Uma vez que nós temos um relacionamento N para N entre essas duas entidades, entre esses dois agregados.
+
+8
+00:00:34.000 --> 00:00:39.000
+E a complexidade está primeiro no fato em que nós, quando alteramos aqui um gênero,
+
+9
+00:00:39.000 --> 00:00:43.000
+nós recebemos o evento simplesmente com as informações dessa tabela.
+
+10
+00:00:43.000 --> 00:00:48.000
+Nós não recebemos no evento as informações das categorias relacionadas a esse gênero.
+
+11
+00:00:48.000 --> 00:00:54.000
+Por isso, nós precisamos, no momento em que nós recebemos um evento de atualização,
+
+12
+00:00:54.000 --> 00:00:57.000
+ou qualquer evento que aconteceu nessa tabela de gênero,
+
+13
+00:00:57.000 --> 00:01:02.000
+obter esse ID, e com esse ID nós precisamos chamar a API do Admin do catálogo de vídeos,
+
+14
+00:01:02.000 --> 00:01:09.000
+que vai nos retornar todas as informações desse gênero, inclusive das categorias associadas.
+
+15
+00:01:09.000 --> 00:01:14.000
+Então sim, nós iremos persistir essas informações lá no Elasticsearch.
+
+16
+00:01:14.000 --> 00:01:17.000
+Bom, além disso, nós temos a seguinte complexidade adicional,
+
+17
+00:01:17.000 --> 00:01:23.000
+que é ouvir os eventos que acontecem também na tabela de Gêneros e Categorias.
+
+18
+00:01:23.000 --> 00:01:28.000
+Porque nós podemos aqui simplesmente remover, por exemplo, uma dessas associações,
+
+19
+00:01:28.000 --> 00:01:30.000
+remover aqui o registro 2.
+
+20
+00:01:30.000 --> 00:01:34.000
+Nesse caso, não há nenhuma alteração na tabela de Gêneros, na tabela principal,
+
+21
+00:01:34.000 --> 00:01:40.000
+mas nós precisamos ser notificados de que aconteceu uma alteração no agregado de gênero.
+
+22
+00:01:40.000 --> 00:01:46.000
+Nós precisamos ser notificados de que houve a remoção de uma categoria associada a esse gênero.
+
+23
+00:01:47.000 --> 00:01:53.000
+E neste caso, quando nós recebermos um evento, seja ele qual for aqui de Gêneros e Categorias,
+
+24
+00:01:53.000 --> 00:01:59.000
+nós precisamos obter novamente o ID do gênero e buscar toda a informação atualizada do gênero,
+
+25
+00:01:59.000 --> 00:02:06.000
+e então atualizar esse gênero também com as categorias associadas agora atualizadas.
+
+26
+00:02:06.000 --> 00:02:11.000
+Além disso, neste módulo nós iremos solucionar um problema que acabou ficando pendente dos módulos anteriores,
+
+27
+00:02:11.000 --> 00:02:17.000
+que eu inclusive sugeri para que você desse uma pesquisada e tentasse resolver por si mesmo,
+
+28
+00:02:17.000 --> 00:02:22.000
+mas caso você não tenha resolvido, caso você não tenha entendido, nós iremos resolver.
+
+29
+00:02:22.000 --> 00:02:24.000
+E bom, qual é esse problema?
+
+30
+00:02:24.000 --> 00:02:28.000
+É aquele evento adicional que nós recebemos quando nós excluímos um registro.
+
+31
+00:02:28.000 --> 00:02:32.000
+Então, sempre quando nós excluímos um registro, nós vamos receber o evento de exclusão
+
+32
+00:02:32.000 --> 00:02:37.000
+e nós vamos receber as informações do registro excluído no campo Before.
+
+33
+00:02:37.000 --> 00:02:42.000
+Porém, depois disso, nós sempre recebemos um outro evento adicional, também de exclusão,
+
+34
+00:02:42.000 --> 00:02:47.000
+porém nesse caso nós recebemos simplesmente a chave, porém o payload ele vem vazio.
+
+35
+00:02:47.000 --> 00:02:52.000
+Então, na época eu até disse que eu não havia entendido o porquê de nós recebermos este evento,
+
+36
+00:02:52.000 --> 00:02:57.000
+porém eu dei uma pesquisada, eu entendi que tem um motivo para nós recebermos este evento,
+
+37
+00:02:57.000 --> 00:02:58.000
+e na verdade é um motivo importante.
+
+38
+00:02:58.000 --> 00:03:02.000
+Então, nós vamos entender o porquê de nós termos este evento
+
+39
+00:03:02.000 --> 00:03:07.000
+e nós vamos também entender como nós podemos solucionar este problema do lado da nossa aplicação
+
+40
+00:03:07.000 --> 00:03:09.000
+ou até mesmo lá no DeVisio.
+
+41
+00:03:09.000 --> 00:03:14.000
+Bom, vamos simular este problema para nós relembrarmos, pode ser às vezes que você não se lembre,
+
+42
+00:03:14.000 --> 00:03:20.000
+mas eu tenho aqui a tabela de gêneros com categorias, eu tenho também a aplicação rodando,
+
+43
+00:03:20.000 --> 00:03:24.000
+nós podemos visualizar os logs da aplicação aqui, eu já havia limpado o console
+
+44
+00:03:24.000 --> 00:03:29.000
+para que nós consigamos aqui identificar os logs de uma forma mais rápida.
+
+45
+00:03:29.000 --> 00:03:35.000
+Além disso, eu tenho aqui também o Banana Kick Pop, se nós rodarmos aqui esta query,
+
+46
+00:03:35.000 --> 00:03:39.000
+nós veremos que nós temos um gênero com duas categorias associadas,
+
+47
+00:03:39.000 --> 00:03:43.000
+que é justamente aqui as informações que nós temos no MySQL.
+
+48
+00:03:43.000 --> 00:03:49.000
+Então, as informações do MySQL já foram replicadas para o Elasticsearch.
+
+49
+00:03:49.000 --> 00:03:55.000
+Nós iremos então excluir este registro, eu vou excluir simplesmente a associação entre gênero e categoria,
+
+50
+00:03:55.000 --> 00:04:00.000
+então deixa eu remover esta linha e vou dar o commit desta alteração.
+
+51
+00:04:00.000 --> 00:04:06.000
+Se nós executarmos esta query aqui novamente, nós verificaremos que de fato o nosso gênero já foi atualizado.
+
+52
+00:04:06.000 --> 00:04:10.000
+Agora nós temos simplesmente uma única categoria associada com o gênero.
+
+53
+00:04:10.000 --> 00:04:16.000
+A questão é que se nós observarmos os logs da nossa aplicação, nós temos aqui um erro.
+
+54
+00:04:16.000 --> 00:04:24.000
+E o erro acontece pelo seguinte, nós temos aqui que value cannot be null, parâmetro JSON.
+
+55
+00:04:24.000 --> 00:04:31.000
+E é o erro que eu acabei de mencionar, é o erro que acontece quando nós recebemos uma mensagem com payload vazio.
+
+56
+00:04:31.000 --> 00:04:36.000
+Então nós vamos entender aqui como nós podemos solucionar este problema.
+
+57
+00:04:36.000 --> 00:04:43.000
+Além disso, algo que inclusive eu não havia mostrado nos testes, mas nós podemos ter um problema adicional.
+
+58
+00:04:43.000 --> 00:04:49.000
+Eu vou limpar estes logs aqui, vou dar um clear all, e eu vou simular a exclusão de um gênero.
+
+59
+00:04:49.000 --> 00:04:53.000
+Na verdade eu não vou simular, na verdade eu vou excluir este gênero.
+
+60
+00:04:53.000 --> 00:04:59.000
+Então eu vou até o Swagger, deixa eu pegar o ID aqui só para garantir que o ID é o mesmo, pegar o ID do gênero.
+
+61
+00:04:59.000 --> 00:05:02.000
+Beleza, eu já tenho aqui, já é o ID correto.
+
+62
+00:05:02.000 --> 00:05:07.000
+E eu vou fazer esta exclusão, vou executar aqui este endpoint.
+
+63
+00:05:07.000 --> 00:05:11.000
+Beleza, recebemos um 204, então é para dar tudo certo.
+
+64
+00:05:11.000 --> 00:05:19.000
+Se nós executarmos a query aqui, nós teremos que não existe nenhum gênero cadastrado, que é de fato o que nós esperamos.
+
+65
+00:05:19.000 --> 00:05:25.000
+A questão é que se nós navegarmos de novo até os logs na nossa aplicação, nós teremos um erro.
+
+66
+00:05:25.000 --> 00:05:33.000
+Nós temos novamente aqui o erro de velho penalti binu, beleza, porém nós temos um segundo tipo de erro, que é o seguinte.
+
+67
+00:05:33.000 --> 00:05:41.000
+A resposta da nossa chamada HTTP não indica sucesso, ela indicou 404, o que faz sentido.
+
+68
+00:05:41.000 --> 00:05:48.000
+Este erro faz sentido pelo motivo de que nós recebemos aqui um evento de exclusão do JamesCategories,
+
+69
+00:05:48.000 --> 00:05:54.000
+sempre que nós recebemos este evento de exclusão de JamesCategories, nós tentamos atualizar o gênero.
+
+70
+00:05:54.000 --> 00:06:01.000
+Nós fazemos uma chamada lá para a API do Admin Catálogo de Vídeos, para nós obtermos as informações atualizadas do gênero.
+
+71
+00:06:01.000 --> 00:06:07.000
+A questão é que nós não temos mais este gênero, este gênero acabou de ser excluído.
+
+72
+00:06:07.000 --> 00:06:12.000
+Nós excluímos aqui este registro associado, porque o nosso gênero também foi excluído.
+
+73
+00:06:12.000 --> 00:06:15.000
+E é por isso que nós recebemos um 404.
+
+74
+00:06:15.000 --> 00:06:23.000
+Bom, o evento aqui da tabela de gênero, o evento de exclusão do gênero propriamente dito, nós recebemos também e nós processamos.
+
+75
+00:06:23.000 --> 00:06:29.000
+Nós excluímos a NELASC SEARCH, porém nós vamos ter estas mensagens aqui de erro,
+
+76
+00:06:29.000 --> 00:06:34.000
+essas mensagens, estes eventos com erro, pelo fato de que nós não estamos tratando isto.
+
+77
+00:06:34.000 --> 00:06:40.000
+Nós vamos receber estes 404 e vamos acabar enviando estas mensagens para a DLQ,
+
+78
+00:06:40.000 --> 00:06:47.000
+o que vai ofuscar aí o nosso monitoramento, já que nós teremos ali mensagens que não deveriam estar na DLQ
+
+79
+00:06:47.000 --> 00:06:55.000
+e às vezes uma mensagem que deveria estar ali, que nós deveríamos nos atentar a esta mensagem, pode passar despercebido.
+
+80
+00:06:55.000 --> 00:07:00.000
+Então nós vamos atualizar tudo isto, nós vamos entender os problemas que estão acontecendo aqui
+
+81
+00:07:00.000 --> 00:07:07.000
+e nós também vamos seguir uma abordagem um pouco diferente que nós fizemos para gênero.
+
+82
+00:07:07.000 --> 00:07:12.000
+Nós vamos simplesmente nos inscrever as alterações de vídeos.
+
+83
+00:07:12.000 --> 00:07:20.000
+Então ao invés de nós ouvirmos também os eventos de alterações de vídeos, CAST MEMBERS, vídeos CATEGORIES e vídeos GENUINES,
+
+84
+00:07:20.000 --> 00:07:23.000
+nós vamos simplesmente olhar para a tabela de vídeos.
+
+85
+00:07:23.000 --> 00:07:28.000
+E aí você pode se perguntar, como nós vamos ser notificados de alterações nestas outras tabelas relacionadas?
+
+86
+00:07:28.000 --> 00:07:31.000
+E aí nós veremos isto um pouquinho mais para frente.
+
+87
+00:07:31.000 --> 00:07:36.000
+Mas esta nova abordagem somente será possível porque nós temos acesso à fonte emissora,
+
+88
+00:07:36.000 --> 00:07:44.000
+nós temos acesso ao Admin do catálogo de vídeos e ali nós podemos alterar a aplicação para atender a esta nova necessidade.
+
+89
+00:07:44.000 --> 00:07:52.000
+De uma forma muito simples, que vai nos ajudar bastante, porém eu vou deixar a abordagem que nós utilizamos para gêneros sem alteração,
+
+90
+00:07:52.000 --> 00:07:59.000
+vou deixar desta mesma forma, porque em muitos casos nós não temos a oportunidade ou a opção de alterarmos a fonte emissora.
+
+91
+00:07:59.000 --> 00:08:04.000
+Então às vezes nós temos que contornar as situações e trabalhar com aquilo que nós temos.
+
+92
+00:08:04.000 --> 00:08:08.000
+Beleza? Então nós temos muito para nós vermos aqui no decorrer deste módulo.
+
+93
+00:08:08.000 --> 00:08:11.000
+Eu espero que você esteja animado e vejo você na nossa próxima aula.
+

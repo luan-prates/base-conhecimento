@@ -1,0 +1,330 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.080
+Olá pessoal, sejam muito bem-vindos a mais uma aula aqui do nosso curso, e agora a nossa
+
+2
+00:00:04.080 --> 00:00:07.800
+API já está devidamente autorizada, nós já estamos verificando as permissões do
+
+3
+00:00:07.800 --> 00:00:12.120
+usuário antes que ele acesse qualquer um dos nossos endpoints, já está tudo conforme
+
+4
+00:00:12.120 --> 00:00:17.760
+nós planejamos, porém, a título de curiosidade, a título de conhecimento, eu gostaria de
+
+5
+00:00:17.760 --> 00:00:22.560
+compartilhar com vocês, nessa aula, uma outra forma de nós validarmos o usuário, de nós
+
+6
+00:00:22.560 --> 00:00:26.800
+validarmos as claims do usuário, para verificar se ele tem acesso ou não a um determinado
+
+7
+00:00:26.800 --> 00:00:31.080
+endpoint, porque muitas vezes nós podemos ter cenários um pouco mais complexos do que
+
+8
+00:00:31.080 --> 00:00:35.880
+simplesmente verificar se o usuário pertence ou não a uma role, e é aí que entram as
+
+9
+00:00:35.880 --> 00:00:41.160
+policies pessoal, as policies nos permitem criar lógicas mais complexas de autorização,
+
+10
+00:00:41.160 --> 00:00:45.840
+e através de uma determinada policy que possui um nome específico, nós conseguimos reutilizar
+
+11
+00:00:45.840 --> 00:00:50.560
+essa lógica em quaisquer endpoints que nós precisarmos, beleza, e vocês vão aprender
+
+12
+00:00:50.560 --> 00:00:55.520
+aqui na prática né, à medida que eu for desenvolvendo, vocês vão entendendo como
+
+13
+00:00:55.520 --> 00:01:00.320
+funcionam as policies, beleza, então nós vamos lá, nós começamos pessoal, abrindo
+
+14
+00:01:00.320 --> 00:01:07.280
+aqui o arquivo security configuration, e aqui antes de nós darmos um add que coloca autorization,
+
+15
+00:01:07.280 --> 00:01:17.840
+nós vamos dar um add, add authorization, e aqui nós recebemos um options, e aqui nós
+
+16
+00:01:17.840 --> 00:01:25.120
+vamos definir o seguinte pessoal, para esse options aqui, nós vamos adicionar uma policy,
+
+17
+00:01:25.120 --> 00:01:29.640
+e aí antes pessoal, para nós não termos aqui um hardcode, na pasta authorization,
+
+18
+00:01:29.640 --> 00:01:34.000
+na mesma pasta onde nós criamos as nossas roles, as constantes para as nossas roles,
+
+19
+00:01:34.000 --> 00:01:41.920
+nós vamos criar uma outra classe chamada policies, será uma classe estática, nós
+
+20
+00:01:41.920 --> 00:01:52.480
+não precisamos instanciá-la, e nós teremos aqui uma constante com uma policy chamada
+
+21
+00:01:52.480 --> 00:02:00.640
+videos manager, beleza, e o nome dela será videos manager, o valor dessa constante será
+
+22
+00:02:00.640 --> 00:02:06.160
+videos manager, perfeito, agora nós vamos voltar aqui, e o primeiro parâmetro pessoal
+
+23
+00:02:06.160 --> 00:02:13.240
+do nosso add policy é o nome da policy, então nós vamos referenciar essa mesma constante
+
+24
+00:02:13.240 --> 00:02:24.480
+que nós acabamos de criar, policies.videosmanager, e aqui nós temos de fato a nossa policy,
+
+25
+00:02:24.480 --> 00:02:32.920
+que é o que contém as regras para autorização, os comandos aqui de autorização dessa policy,
+
+26
+00:02:32.920 --> 00:02:38.480
+então nós teremos aqui o builder da policy, e aqui pessoal, nós temos o seguinte método,
+
+27
+00:02:38.480 --> 00:02:43.720
+nós poderíamos utilizar require role, porém nós temos aqui o require realm roles, que
+
+28
+00:02:43.720 --> 00:02:48.680
+são específicos do Kikloke, beleza, se nós utilizarmos simplesmente require role,
+
+29
+00:02:48.680 --> 00:02:56.200
+não funcionaria integrado com o Kikloke, esse require role pessoal, é específico
+
+30
+00:02:56.200 --> 00:03:00.080
+para quando nós temos um token com uma estrutura muito simples, onde nós temos ali no token
+
+31
+00:03:00.080 --> 00:03:06.200
+um campo roles, e todas as roles na própria raiz do token, na própria raiz do JSON do
+
+32
+00:03:06.200 --> 00:03:10.960
+nosso token decodificado, beleza, como nós estamos trabalhando com Kikloke, nós temos
+
+33
+00:03:10.960 --> 00:03:15.800
+uma estrutura um pouco mais complexa, então nós precisamos utilizar esse require realm
+
+34
+00:03:15.800 --> 00:03:21.720
+roles, que vem do nosso Kikloke auth services authorization, e aqui nós faremos o seguinte
+
+35
+00:03:21.720 --> 00:03:33.480
+pessoal, nós vamos colocar roles, videos, e roles, admin, pessoal, o que que eu acabei
+
+36
+00:03:33.480 --> 00:03:40.720
+de fazer aqui, bom, nós definimos uma policy, em que o endpoint que esteja associado a
+
+37
+00:03:40.720 --> 00:03:45.960
+essa policy, ou que contém essa policy de autorização, somente permitirá acesso
+
+38
+00:03:45.960 --> 00:03:54.000
+a usuários que possuem uma dessas duas roles, ou a role de videos, ou a role de admins,
+
+39
+00:03:54.000 --> 00:04:00.520
+e dessa forma nós podemos ir até o nosso controller de videos, e substituir aqui autorize
+
+40
+00:04:00.520 --> 00:04:07.640
+roles, onde nós passamos as roles por policy, e referenciarmos a nossa policy, então nós
+
+41
+00:04:07.640 --> 00:04:12.840
+vamos aqui acessar policies.videosmanager, então aqui nós não precisamos mais ficar
+
+42
+00:04:12.840 --> 00:04:18.560
+concatenando as nossas roles e assim por diante, nós temos essa policy aqui de autorização
+
+43
+00:04:18.560 --> 00:04:23.520
+já configurada com toda a lógica aqui dentro, beleza, pessoal, isso é muito interessante
+
+44
+00:04:23.520 --> 00:04:28.840
+porque nós poderíamos também, por exemplo, adicionar aqui alguma lógica um pouco mais
+
+45
+00:04:28.840 --> 00:04:37.240
+complexa, como por exemplo, require username, nós poderíamos dizer aqui, somente um determinado
+
+46
+00:04:37.240 --> 00:04:46.240
+usuário é que pode acessar aquele endpoint, ou então, require claim, e aqui nós colocaremos
+
+47
+00:04:46.240 --> 00:04:50.240
+aqui qual que é a claim que o usuário precisaria ter, opcionalmente nós poderíamos também
+
+48
+00:04:50.240 --> 00:04:55.400
+definir um valor para aquela claim, então nós conseguimos aqui criar regras bastante
+
+49
+00:04:55.400 --> 00:05:00.840
+complexas de autorização, utilizando qualquer claim de dentro do nosso token, e reaproveitar
+
+50
+00:05:00.840 --> 00:05:07.280
+toda essa lógica em diversos endpoints, beleza, então nós vamos agora testar né, nós temos
+
+51
+00:05:07.280 --> 00:05:13.640
+aqui a nossa policy, já definimos aqui dentro de videoscontroller, a nossa policy videosmanager,
+
+52
+00:05:13.640 --> 00:05:21.440
+nós vamos fazer a mesma coisa também para, não, aqui nós precisamos ter somente, só
+
+53
+00:05:21.440 --> 00:05:27.640
+para videosmanager né, até porque nós estamos aqui colocando uma verificação,
+
+54
+00:05:27.640 --> 00:05:33.440
+se a role é de videos ou a role é de admin, e isso aplica simplesmente para videoscontroller,
+
+55
+00:05:33.440 --> 00:05:38.080
+beleza, então eu vou só remover aqui os usernames que não estão sendo utilizados,
+
+56
+00:05:38.080 --> 00:05:48.520
+e eu vou iniciar o nosso docker, deixa eu só, deixa eu só voltar aqui, e beleza, todos
+
+57
+00:05:48.520 --> 00:05:52.720
+os meus containers já estão inicializados, então nós não teremos nenhum problema aqui,
+
+58
+00:05:52.720 --> 00:05:58.480
+nós vamos esperar que o nosso swagger se abra, garantam também pessoal que os containers
+
+59
+00:05:58.480 --> 00:06:05.600
+de vocês já subiram já, já estão habilitados, beleza, perfeito, nós temos aqui o nosso
+
+60
+00:06:05.600 --> 00:06:12.360
+swagger, e o que nós iremos fazer agora é obter um token de acesso, então eu vou acessar
+
+61
+00:06:12.360 --> 00:06:17.880
+aqui meu catálogo DB, terminal, e eu já havia solicitado um token anteriormente, solicitei
+
+62
+00:06:18.240 --> 00:06:21.960
+e eu toquei para o usuário admin, portanto esse token ele deve ter autorização aos
+
+63
+00:06:21.960 --> 00:06:29.080
+endpoints de video, nós vamos copiar aqui, nós vamos colar o token dentro de authorize,
+
+64
+00:06:29.080 --> 00:06:34.080
+dentro de available authorizations, nessa tela, e agora nós vamos até videos, e nós
+
+65
+00:06:34.080 --> 00:06:41.840
+vamos tentar listar os videos, vamos dar um execute, e beleza pessoal, nós recebemos
+
+66
+00:06:41.840 --> 00:06:46.800
+um status code 200, o que significa que o nosso usuário está autorizado, porém agora
+
+67
+00:06:46.800 --> 00:06:54.760
+é importante que a gente teste também se o nosso usuário, o usuário por exemplo
+
+68
+00:06:54.760 --> 00:07:01.200
+classifier, eu creio que foi um dos usuários que nós criamos, se ele possui ou não acesso
+
+69
+00:07:01.200 --> 00:07:07.280
+a esse endpoint, ele não deve possuir, então a nossa IP ela deve retornar 403 quando esse
+
+70
+00:07:07.280 --> 00:07:12.360
+usuário fizer uma chamada, nós vamos colar aqui esse comando, porque agora nós vamos
+
+71
+00:07:12.360 --> 00:07:19.280
+pedir um token para o usuário classifier, beleza, nós já temos aqui o nosso token,
+
+72
+00:07:19.280 --> 00:07:25.040
+vamos copiar, vamos voltar até o swagger, vamos utilizar esse novo token, vamos clicar
+
+73
+00:07:25.040 --> 00:07:32.080
+em authorize, vamos fechar, vamos voltar aqui em videos, e agora nós temos um 403, porém
+
+74
+00:07:32.080 --> 00:07:38.880
+se nós chamarmos aqui por exemplo a listagem de categorias, nós teremos um 200 ok, porque
+
+75
+00:07:38.880 --> 00:07:41.720
+esse usuário possui acesso a categorias.
+
+76
+00:07:41.720 --> 00:07:46.640
+Então ficou claro pessoal, nós podemos utilizar autorização baseada em roles, onde nós
+
+77
+00:07:46.640 --> 00:07:52.440
+especificamos as roles que o usuário tem acesso, ou quando nós temos validações
+
+78
+00:07:52.440 --> 00:07:57.760
+e verificações muito mais complexas, com uma série de regras ou com roles diferentes,
+
+79
+00:07:57.760 --> 00:08:03.640
+ou nós precisamos verificar outras claims, nós podemos utilizar as policies que vão
+
+80
+00:08:03.640 --> 00:08:04.920
+nos ajudar bastante.
+
+81
+00:08:04.920 --> 00:08:08.640
+Então eu espero que vocês tenham gostado e nós nos vemos na nossa próxima aula.
+
+82
+00:08:08.880 --> 00:08:09.380
+Tchau.
+

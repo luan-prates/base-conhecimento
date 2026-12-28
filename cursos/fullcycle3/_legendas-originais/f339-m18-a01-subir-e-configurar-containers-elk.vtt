@@ -1,0 +1,594 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.000
+Então agora vamos na prática trabalhar com o nosso módulo de ELK.
+
+2
+00:00:05.000 --> 00:00:09.000
+Então a primeira coisa que a gente precisa fazer, obviamente, é subir os contêineres.
+
+3
+00:00:09.000 --> 00:00:13.000
+Eu poderia, obviamente, subir os contêineres de forma separada, ou seja, ter um próprio Dockerfile
+
+4
+00:00:13.000 --> 00:00:16.000
+em um outro folder, simplesmente para subir os contêineres.
+
+5
+00:00:16.000 --> 00:00:21.000
+A gente precisa do contêiner do Elasticsearch, do Logstash e, obviamente, do Kibana,
+
+6
+00:00:21.000 --> 00:00:26.000
+simplesmente para se acessar e ver do bolo, para a gente visualizar os dados e etc.
+
+7
+00:00:26.000 --> 00:00:28.000
+Enfim, então a gente precisa disso.
+
+8
+00:00:28.000 --> 00:00:32.000
+Como eu disse, posso subir separado. Uma vez que eu subir separado, o que seria importante fazer?
+
+9
+00:00:32.000 --> 00:00:39.000
+Aqui no nosso Dockerfile, eu poderia declarar uma rede externa, chamada, por exemplo, ELK,
+
+10
+00:00:39.000 --> 00:00:42.000
+e conectar todos esses contêineres aqui nessa rede externa e com isso a gente conseguiria
+
+11
+00:00:42.000 --> 00:00:44.000
+fazer a comunicação entre eles.
+
+12
+00:00:44.000 --> 00:00:49.000
+Outra alternativa, que talvez é mais simples, eu vim aqui simplesmente nesse arquivo
+
+13
+00:00:49.000 --> 00:00:52.000
+e incluí os contêineres aqui, que é o que eu vou fazer.
+
+14
+00:00:52.000 --> 00:00:55.000
+Então eu vou incluí-los aqui, colar. É importante que você copie também para evitar isso,
+
+15
+00:00:55.000 --> 00:00:58.000
+já que são pequenos detalhes bem importantes.
+
+16
+00:00:58.000 --> 00:01:04.000
+Então eu colo aqui e eu já tenho todos os contêineres que eu preciso para eles funcionarem.
+
+17
+00:01:04.000 --> 00:01:08.000
+Primeiramente, obviamente, o do Elasticsearch, aqui bonitinho.
+
+18
+00:01:08.000 --> 00:01:11.000
+Estou utilizando essa versão. Por que eu estou utilizando essa versão?
+
+19
+00:01:11.000 --> 00:01:13.000
+Existe uma versão mais nova, E8 ou alguma coisa.
+
+20
+00:01:13.000 --> 00:01:16.000
+Mas eu utilizo essa aqui porque é uma versão que eu já utilizo há muitos anos
+
+21
+00:01:16.000 --> 00:01:21.000
+e eu tenho bastante confiança nessa versão, por isso eu vou utilizar essa daqui.
+
+22
+00:01:21.000 --> 00:01:23.000
+Beleza.
+
+23
+00:01:23.000 --> 00:01:25.000
+Então eu declaro aqui o nosso Elasticsearch.
+
+24
+00:01:25.000 --> 00:01:27.000
+Utilizo aqui essa imagem com essa versão específica.
+
+25
+00:01:27.000 --> 00:01:29.000
+Declaro o nome do contêiner.
+
+26
+00:01:29.000 --> 00:01:34.000
+Aqui eu simplesmente declaro o volume, onde que vai armazenar os dados do Elasticsearch.
+
+27
+00:01:34.000 --> 00:01:38.000
+Veja que aqui embaixo eu monto esse volume, que é bem importante.
+
+28
+00:01:38.000 --> 00:01:42.000
+Eu monto esse volume, para mapear os volumes aqui do Elasticsearch.
+
+29
+00:01:42.000 --> 00:01:45.000
+Há algumas variáveis de remédio que ele precisa, no caso o single note,
+
+30
+00:01:45.000 --> 00:01:47.000
+para a gente que está ótimo.
+
+31
+00:01:47.000 --> 00:01:49.000
+E aqui eu exponho essas duas portas.
+
+32
+00:01:49.000 --> 00:01:53.000
+Especialmente essa 9200 que a gente precisa aqui para fazer a comunicação entre eles.
+
+33
+00:01:53.000 --> 00:01:58.000
+Esse extra roxo é simplesmente para eu conseguir, por exemplo, fazer a comunicação entre os contêiners,
+
+34
+00:01:58.000 --> 00:02:00.000
+que é algo bem importante.
+
+35
+00:02:00.000 --> 00:02:03.000
+O lockstash, que é quem vai pegar os dados que eu vou mandar, por exemplo,
+
+36
+00:02:03.000 --> 00:02:06.000
+para a nossa aplicação Larval, para dentro do Elasticsearch.
+
+37
+00:02:06.000 --> 00:02:10.000
+Ele lembra que eu podia mandar para o Elasticsearch, eu podia mandar para qualquer outra fonte.
+
+38
+00:02:10.000 --> 00:02:13.000
+Então ele tem os inputs, que é as entradas, que no caso vai ser a nossa aplicação.
+
+39
+00:02:13.000 --> 00:02:16.000
+E ele tem os outputs, que são as saídas.
+
+40
+00:02:16.000 --> 00:02:18.000
+Existem N opções.
+
+41
+00:02:18.000 --> 00:02:22.000
+Novamente, a versão tem que ser exatamente a mesma aqui do Elasticsearch,
+
+42
+00:02:22.000 --> 00:02:24.000
+para não ter nenhum problema de coerência.
+
+43
+00:02:24.000 --> 00:02:28.000
+É claro, eu falo para sempre iniciar aqui no volumes.
+
+44
+00:02:28.000 --> 00:02:31.000
+Simplesmente estou mapeando aqui, os arquivos estão dentro do diretor lockstash,
+
+45
+00:02:31.000 --> 00:02:33.000
+que ainda não existe, eu vou mapear isso daqui a pouco,
+
+46
+00:02:33.000 --> 00:02:36.000
+para dentro desse diretor aqui, lockstashdir.
+
+47
+00:02:36.000 --> 00:02:38.000
+Pode ser qualquer diretório.
+
+48
+00:02:38.000 --> 00:02:40.000
+Depois lá dentro do container eu rodo esse comando,
+
+49
+00:02:40.000 --> 00:02:43.000
+lockstash-f, para passar qual é o path do caminho,
+
+50
+00:02:43.000 --> 00:02:46.000
+ou seja, qual é o arquivo que a gente vai pôr lá para dentro.
+
+51
+00:02:46.000 --> 00:02:49.000
+No caso, eu estou considerando esse aqui, o chaser lockstash-conf.
+
+52
+00:02:49.000 --> 00:02:53.000
+Falo que ele depende do container do Elasticsearch,
+
+53
+00:02:53.000 --> 00:02:57.000
+simplesmente porque eu vou fazer a comunicação com ele, então eu preciso dele.
+
+54
+00:02:57.000 --> 00:02:59.000
+Eu estou mapeando essa porta 8080,
+
+55
+00:02:59.000 --> 00:03:02.000
+que vai mostrar que eu posso pegar um input de uma regressão HTTP.
+
+56
+00:03:02.000 --> 00:03:05.000
+No caso aqui eu vou simplificar esse nosso processo,
+
+57
+00:03:05.000 --> 00:03:07.000
+simplesmente gera o log e está ótimo.
+
+58
+00:03:08.000 --> 00:03:10.000
+Exponho a porta 9600,
+
+59
+00:03:10.000 --> 00:03:12.000
+e essa outra aqui é a que a gente precisa,
+
+60
+00:03:12.000 --> 00:03:15.000
+essa aqui vai ser bem importante para a gente ver os logs dessa porta.
+
+61
+00:03:15.000 --> 00:03:17.000
+Aqui algumas outras variáveis que ele precisa,
+
+62
+00:03:17.000 --> 00:03:21.000
+e por último, essa configuração para conseguir fazer a comunicação entre os containers.
+
+63
+00:03:21.000 --> 00:03:24.000
+Kibana, mesma coisa, então eu pego o kibana,
+
+64
+00:03:24.000 --> 00:03:26.000
+mesma versão do Elasticsearch e do lockstash,
+
+65
+00:03:26.000 --> 00:03:29.000
+dou o nome do container, falo para reiniciar,
+
+66
+00:03:29.000 --> 00:03:31.000
+exponho a porta 5601,
+
+67
+00:03:31.000 --> 00:03:34.000
+aqui eu falo qual é o Elasticsearch URL,
+
+68
+00:03:34.000 --> 00:03:36.000
+ou seja, para ele fazer a conexão com o Elasticsearch,
+
+69
+00:03:36.000 --> 00:03:38.000
+passando aqui as informações dele,
+
+70
+00:03:38.000 --> 00:03:40.000
+no caso o nome do container,
+
+71
+00:03:40.000 --> 00:03:42.000
+o serviço e a porta,
+
+72
+00:03:42.000 --> 00:03:44.000
+falo que também depende do Elasticsearch,
+
+73
+00:03:44.000 --> 00:03:46.000
+e isso daqui, ou seja,
+
+74
+00:03:46.000 --> 00:03:48.000
+para fazer a comunicação entre os containers.
+
+75
+00:03:48.000 --> 00:03:50.000
+Feito isso está tudo certo, então o que eu vou fazer?
+
+76
+00:03:50.000 --> 00:03:55.000
+Aqui, como eu estou trabalhando com o remote container,
+
+77
+00:03:55.000 --> 00:03:57.000
+eu não consigo então,
+
+78
+00:03:57.000 --> 00:04:00.000
+mandar esse comando do docker dentro do remote container,
+
+79
+00:04:00.000 --> 00:04:02.000
+então eu terei que sair dele.
+
+80
+00:04:02.000 --> 00:04:04.000
+Fica mais fácil acessar o projeto pelo terminal,
+
+81
+00:04:04.000 --> 00:04:07.000
+acessando o projeto dentro de fullcycle,
+
+82
+00:04:07.000 --> 00:04:09.000
+dentro de fullcycle,
+
+83
+00:04:09.000 --> 00:04:11.000
+eu tenho aqui um
+
+84
+00:04:11.000 --> 00:04:16.000
+fullcycle-app-larvel,
+
+85
+00:04:16.000 --> 00:04:18.000
+exatamente o que a gente está aqui,
+
+86
+00:04:18.000 --> 00:04:20.000
+estou dentro da branch lk, que é a que eu estou gravando agora,
+
+87
+00:04:20.000 --> 00:04:22.000
+estou usando isso aqui,
+
+88
+00:04:22.000 --> 00:04:24.000
+beleza,
+
+89
+00:04:24.000 --> 00:04:26.000
+e agora eu posso dar um docker
+
+90
+00:04:26.000 --> 00:04:29.000
+compose-app-d,
+
+91
+00:04:29.000 --> 00:04:32.000
+para subir esses três containers que a gente acabou de criar.
+
+92
+00:04:32.000 --> 00:04:34.000
+No meu caso vai ser bem rápido,
+
+93
+00:04:34.000 --> 00:04:35.000
+porque eu já tenho essas imagens,
+
+94
+00:04:35.000 --> 00:04:37.000
+se ele simplesmente baixou do cache,
+
+95
+00:04:37.000 --> 00:04:39.000
+e está tudo certo, se eu dar um docker ps,
+
+96
+00:04:39.000 --> 00:04:41.000
+vai ver que elas estão todas rodando aqui,
+
+97
+00:04:41.000 --> 00:04:43.000
+e é isso que a gente precisa, o importante é lembrar,
+
+98
+00:04:43.000 --> 00:04:45.000
+o Elasticsearch demora um tempinho para subir,
+
+99
+00:04:45.000 --> 00:04:47.000
+então se eventualmente demora bastante
+
+100
+00:04:47.000 --> 00:04:49.000
+tempo para subir, ou quando você
+
+101
+00:04:49.000 --> 00:04:51.000
+sair 9.2.0.0, ele pode demorar um pouquinho,
+
+102
+00:04:51.000 --> 00:04:53.000
+por exemplo, vou abrir aqui,
+
+103
+00:04:53.000 --> 00:04:55.000
+nova guia,
+
+104
+00:04:56.000 --> 00:04:58.000
+vou abrir aqui um localhost,
+
+105
+00:04:58.000 --> 00:05:01.000
+9.2.0.0,
+
+106
+00:05:01.000 --> 00:05:03.000
+olha só, ele já está respondendo,
+
+107
+00:05:03.000 --> 00:05:05.000
+no seu caso talvez não vai responder,
+
+108
+00:05:05.000 --> 00:05:07.000
+outro ponto que pode ser interessante
+
+109
+00:05:07.000 --> 00:05:09.000
+para você,
+
+110
+00:05:09.000 --> 00:05:11.000
+é que se eu quisesse trabalhar com password
+
+111
+00:05:11.000 --> 00:05:13.000
+aqui no Elasticsearch, poderia,
+
+112
+00:05:13.000 --> 00:05:15.000
+funcionaria normal, nas configurações
+
+113
+00:05:15.000 --> 00:05:17.000
+desse arquivo aqui,
+
+114
+00:05:17.000 --> 00:05:19.000
+e teoricamente deveria estar tudo errado,
+
+115
+00:05:19.000 --> 00:05:21.000
+porque eu não criei esse arquivo,
+
+116
+00:05:21.000 --> 00:05:23.000
+vamos criar ele aqui agora,
+
+117
+00:05:23.000 --> 00:05:25.000
+depois a gente modifica ele,
+
+118
+00:05:25.000 --> 00:05:27.000
+no meu caso talvez saia com cache, por isso que não
+
+119
+00:05:27.000 --> 00:05:29.000
+deu erro, então a gente tem que criar aqui esse diretor lockstash,
+
+120
+00:05:29.000 --> 00:05:31.000
+e dentro desse lockstash,
+
+121
+00:05:31.000 --> 00:05:33.000
+.conf,
+
+122
+00:05:33.000 --> 00:05:35.000
+aqui,
+
+123
+00:05:35.000 --> 00:05:37.000
+lockstash,
+
+124
+00:05:41.000 --> 00:05:43.000
+a gente cria esse arquivo,
+
+125
+00:05:43.000 --> 00:05:45.000
+aqui,
+
+126
+00:05:51.000 --> 00:05:53.000
+não criou, deixa eu criar de novo então,
+
+127
+00:05:53.000 --> 00:05:55.000
+vou criar aqui o nosso lockstash,
+
+128
+00:05:55.000 --> 00:05:57.000
+dentro de lockstash,
+
+129
+00:05:59.000 --> 00:06:01.000
+aqui,
+
+130
+00:06:05.000 --> 00:06:07.000
+estou dando erro de leitura aqui,
+
+131
+00:06:07.000 --> 00:06:09.000
+não é o vscode, só reiniciar ele aqui que
+
+132
+00:06:09.000 --> 00:06:11.000
+está certo,
+
+133
+00:06:11.000 --> 00:06:13.000
+iniciar o vscode,
+
+134
+00:06:15.000 --> 00:06:17.000
+não estou conseguindo escrever,
+
+135
+00:06:17.000 --> 00:06:19.000
+estou com o remote container, pode ter dado um probleminha aqui,
+
+136
+00:06:19.000 --> 00:06:21.000
+enfim,
+
+137
+00:06:21.000 --> 00:06:23.000
+eu também subi mais containers,
+
+138
+00:06:23.000 --> 00:06:25.000
+vamos criar o nosso lockstash,
+
+139
+00:06:25.000 --> 00:06:27.000
+aqui eu vou criar o nosso lockstash.conf,
+
+140
+00:06:27.000 --> 00:06:29.000
+beleza,
+
+141
+00:06:33.000 --> 00:06:35.000
+o que eu vou fazer, vou matar meus containers aqui,
+
+142
+00:06:35.000 --> 00:06:37.000
+subir de novo, mas o importante é ter esse arquivo aqui dentro,
+
+143
+00:06:37.000 --> 00:06:39.000
+cobre seus containers com esse arquivo,
+
+144
+00:06:39.000 --> 00:06:41.000
+a gente trabalha nas configurações dele,
+
+145
+00:06:41.000 --> 00:06:43.000
+então, por hora, o que a gente precisa é isso,
+
+146
+00:06:43.000 --> 00:06:45.000
+o importante é ter todos os nossos containers aqui
+
+147
+00:06:45.000 --> 00:06:47.000
+rodando e funcionando certinho,
+
+148
+00:06:47.000 --> 00:06:49.000
+então é isso aí, e bora para a nossa próxima aula.
+

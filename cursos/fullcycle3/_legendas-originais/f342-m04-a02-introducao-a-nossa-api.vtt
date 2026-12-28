@@ -1,0 +1,242 @@
+WEBVTT
+
+1
+00:00:00.180 --> 00:00:05.820
+Bem-vindos ao nosso módulo 4, onde a gente vai finalmente começar a desenvolver a nossa API.
+
+2
+00:00:06.180 --> 00:00:09.820
+Então, até agora a gente praticamente não escreveu código Python nenhum, né?
+
+3
+00:00:09.820 --> 00:00:12.940
+A gente estava só com configuração de Apache Kafka e tudo mais.
+
+4
+00:00:14.260 --> 00:00:17.940
+Então, agora a gente finalmente vai começar a desenvolver um pouco de código.
+
+5
+00:00:18.420 --> 00:00:22.820
+Então, eu gostaria só de fazer uma breve revisão de como vai ser a nossa API, tá bom?
+
+6
+00:00:25.040 --> 00:00:30.680
+Então, lembrando, a gente vai ter ter acho que eu tenho aqui nas nossas anotações a importante caso você esteja meio perdido não sabe exatamente como
+
+7
+00:00:30.680 --> 00:00:35.120
+seu código ficou fez os testes ali não sabe exatamente qual configuração de estar lembra
+
+8
+00:00:35.120 --> 00:00:41.420
+sempre de fazer um git checkout para tag aqui m3 tá bom ou m3.4 que foi a nossa última é que
+
+9
+00:00:41.420 --> 00:00:46.020
+aí você vai estar no mesmo estado antes da gente inicializar o módulo 4. Então, por exemplo, você pode fazer aqui
+
+10
+00:00:46.020 --> 00:00:47.600
+um git checkout, git
+
+11
+00:00:47.600 --> 00:00:49.760
+checkout tags m3,
+
+12
+00:00:50.040 --> 00:00:51.740
+tá bom? Como deve estar
+
+13
+00:00:51.740 --> 00:00:53.800
+esse seu estado atual?
+
+14
+00:00:54.120 --> 00:00:55.640
+Deve ter esse docker-compose
+
+15
+00:00:55.640 --> 00:00:57.540
+com o MySQL, o Kafka,
+
+16
+00:00:57.700 --> 00:00:59.700
+o Connect, o
+
+17
+00:00:59.700 --> 00:01:01.980
+Connect Setup e o Elasticsearch definidos,
+
+18
+00:01:02.120 --> 00:01:04.240
+tá bom? E, inclusive, um docker-compose
+
+19
+00:01:04.240 --> 00:01:05.360
+up, inclusive, um Docker Compose up
+
+20
+00:01:05.360 --> 00:01:07.960
+assim, deve
+
+21
+00:01:07.960 --> 00:01:09.520
+subir todos esses serviços.
+
+22
+00:01:09.860 --> 00:01:11.640
+Então, o Kafka, você vê que é o Kafka, o MySQL,
+
+23
+00:01:11.800 --> 00:01:13.840
+todos eles sendo inicializados.
+
+24
+00:01:14.380 --> 00:01:15.920
+E também ele deve rodar aquele nosso
+
+25
+00:01:15.920 --> 00:01:17.780
+Connect Setup, registrando
+
+26
+00:01:17.780 --> 00:01:19.980
+também o seu conector do Elasticsearch
+
+27
+00:01:19.980 --> 00:01:21.680
+Sync e do Debezium.
+
+28
+00:01:21.840 --> 00:01:23.700
+Então, é nesse estado que a gente deve estar
+
+29
+00:01:23.700 --> 00:01:26.120
+agora, pra continuar aqui
+
+30
+00:01:26.120 --> 00:01:28.100
+prosseguindo o nosso desenvolvimento.
+
+31
+00:01:28.260 --> 00:01:29.400
+Beleza? Então,
+
+32
+00:01:30.160 --> 00:01:31.840
+uma breve introdução aqui à nossa API.
+
+33
+00:01:32.200 --> 00:01:33.940
+A gente já tinha até visto antes, né? Não vou ficar
+
+34
+00:01:33.940 --> 00:01:36.060
+mostrando aqui de novo, mas basicamente vai ser
+
+35
+00:01:36.060 --> 00:01:37.900
+uma API super simples que consegue
+
+36
+00:01:37.900 --> 00:01:39.340
+fazer aqui uma rota categories
+
+37
+00:01:39.340 --> 00:01:41.500
+e que tem todas essas opções de
+
+38
+00:01:41.500 --> 00:01:44.020
+paginação, ou seja, um page e prepage.
+
+39
+00:01:46.940 --> 00:01:51.420
+E caso e que tem todas essas opções de paginação, ou seja, um page e prepage, e caso você não lembre, literalmente o prepage eu digo quantos elementos vão ser retornados em cada requisição, digamos assim, em cada página,
+
+40
+00:01:51.980 --> 00:01:54.100
+e a página eu digo justamente em qual página eu estou.
+
+41
+00:01:54.300 --> 00:01:58.200
+Então se ao todo eu tenho 10 elementos e eu falo que o meu prepage é 5,
+
+42
+00:01:58.540 --> 00:02:00.920
+eu vou ter duas páginas, cada uma com 5 elementos.
+
+43
+00:02:05.860 --> 00:02:08.140
+Aqui eu vou ter um sort, dizendo por qual atributo eu vou estar fazendo a ordenação e a direção dizendo
+
+44
+00:02:08.140 --> 00:02:10.480
+qual direção, ascendente ou decrescente
+
+45
+00:02:10.480 --> 00:02:11.960
+eu vou estar fazendo
+
+46
+00:02:11.960 --> 00:02:13.840
+crescente ou decrescente
+
+47
+00:02:13.840 --> 00:02:15.360
+ou ascendente e descendente
+
+48
+00:02:15.360 --> 00:02:17.700
+eu vou estar fazendo aqui a minha ordenação
+
+49
+00:02:17.700 --> 00:02:20.220
+e eu também tenho essa busca que vai literalmente
+
+50
+00:02:20.220 --> 00:02:22.060
+buscar um valor dentro de
+
+51
+00:02:22.060 --> 00:02:26.460
+um atributo e é básico dentro de um desculpa, ao longo de todos os nossos documentos
+
+52
+00:02:26.460 --> 00:02:28.260
+indexados e esse aqui
+
+53
+00:02:28.260 --> 00:02:30.120
+é o nosso contrato, tá? Então
+
+54
+00:02:30.120 --> 00:02:32.260
+nessa aula aqui é basicamente só pra gente se situar
+
+55
+00:02:32.260 --> 00:02:34.300
+onde nós estamos, qual vai ser a nossa API
+
+56
+00:02:34.300 --> 00:02:36.240
+de catégoras que a gente vai começar a construir
+
+57
+00:02:36.240 --> 00:02:38.480
+tá bom? E daqui pra frente a gente vai começar
+
+58
+00:02:38.480 --> 00:02:40.080
+a realmente criar ali o nosso
+
+59
+00:02:40.080 --> 00:02:41.860
+use case, o nosso domínio e tudo mais
+
+60
+00:02:41.860 --> 00:02:45.000
+e eu
+

@@ -1,0 +1,214 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.760
+Continuando então a implementação do nosso repositório aqui, o que é que a gente vai
+
+2
+00:00:03.760 --> 00:00:04.760
+fazer agora?
+
+3
+00:00:04.760 --> 00:00:06.320
+Vamos só recapitalar o que foi feito.
+
+4
+00:00:06.320 --> 00:00:12.000
+A gente definiu aqui a nossa propriedade Client, tendo aqui o Client do Elasticsearch, a gente
+
+5
+00:00:12.000 --> 00:00:16.600
+deixou bem acoplado aqui com esse pacote, depois a gente vai refatorar isso.
+
+6
+00:00:16.600 --> 00:00:20.240
+Aqui em parâmetros a gente define o nosso índice, então qual o índice que esse repositório
+
+7
+00:00:20.240 --> 00:00:25.560
+específico está trabalhando, deixei fixado com o de categoria, lembrando que depois desses
+
+8
+00:00:25.560 --> 00:00:29.920
+prefixos aqui, para não ter que ficar repetindo isso em todos, a gente pode pensar uma maneira
+
+9
+00:00:29.920 --> 00:00:30.920
+de melhorar isso.
+
+10
+00:00:30.920 --> 00:00:36.000
+No construtor desse cara, automaticamente ele faz a conexão com o Elasticsearch, passando
+
+11
+00:00:36.000 --> 00:00:39.560
+aqui o usuário e o password, lembrando que a gente está fazendo diretamente aqui, depois
+
+12
+00:00:39.560 --> 00:00:42.920
+tem que refatorar isso de forma legal, porque não foi interessante.
+
+13
+00:00:42.920 --> 00:00:49.120
+E aqui no nosso find all, a gente verifica aqui, se informou um valor para o filter,
+
+14
+00:00:49.120 --> 00:00:53.640
+nosso filtro já vai funcionar, informou, aí a gente passa no body, desses dois parâmetros
+
+15
+00:00:53.640 --> 00:00:57.920
+que eu passo para o Elasticsearch, a gente passa uma query para fazer um match da informação
+
+16
+00:00:57.920 --> 00:01:02.720
+que está aqui, vamos olhar a estrutura, onde está essa informação, a gente tem aqui
+
+17
+00:01:02.720 --> 00:01:07.280
+o hits, o Elasticsearch a gente tem aqui o hits, dentro do hits são os hits que são
+
+18
+00:01:07.280 --> 00:01:12.200
+os próprios dados em si, que em hits a gente tem todas as informações, ou seja, qual
+
+19
+00:01:12.200 --> 00:01:17.640
+que é a relação, a quantidade de registro e tudo mais, o score e etc, são coisas do
+
+20
+00:01:17.640 --> 00:01:21.080
+Elasticsearch em si, coisas que a gente pode explorar obviamente.
+
+21
+00:01:21.080 --> 00:01:25.240
+E dentro de hits, tem um array com todos os registros, no caso é um array com 10 registros.
+
+22
+00:01:25.240 --> 00:01:30.080
+Beleza, então a gente tem um array com esses 10 registros aqui, vamos melhorar esse nosso
+
+23
+00:01:30.080 --> 00:01:38.080
+debug, eu vou simplesmente retornar isso aqui, beleza, então eu retorno isso, e aqui eu
+
+24
+00:01:38.080 --> 00:01:44.560
+simplesmente posso dar um return nisso, porque aí a gente tem um objeto JSON, ficou bem
+
+25
+00:01:44.560 --> 00:01:48.800
+mais fácil de ver, beleza, lembrando que isso aqui só funciona porque eu tenho essa
+
+26
+00:01:48.800 --> 00:01:53.480
+extensão chamada JSONFormatter, uma extensão bem interessante aí, então a gente tem que
+
+27
+00:01:53.480 --> 00:02:00.520
+hit, olha só que é com todos os nossos registros, eu regulho o array, dentro de cada item, dentro
+
+28
+00:02:00.520 --> 00:02:05.200
+de after, nós temos as informações em si, como esse aqui tem as informações, o outro
+
+29
+00:02:05.200 --> 00:02:11.360
+tem dentro de after, por isso que aqui, a gente coloca dentro de after, e eu estou pegando
+
+30
+00:02:11.360 --> 00:02:16.800
+na propriedade name, se eventualmente eu quiser fazer mais filtros, é só colocar after.email,
+
+31
+00:02:16.800 --> 00:02:25.120
+after.item, enfim, então basicamente essa é a dinâmica, e da mesma forma que eu fiz
+
+32
+00:02:25.120 --> 00:02:30.120
+isso aqui, nessa implementação desse jeito aqui, então para fazer nesse método de call,
+
+33
+00:02:30.120 --> 00:02:35.400
+no findone, não muda nada, então basicamente, vamos só fazer o nosso findone, só para
+
+34
+00:02:35.400 --> 00:02:44.280
+testar, vou copiar essa lógica aqui, beleza, vou deixar o nosso troll embaixo,
+
+35
+00:02:47.800 --> 00:02:53.360
+aqui a gente passa o ID, aí eu não preciso verificar se o ID existe, eu vou filtrar pela
+
+36
+00:02:53.360 --> 00:03:02.200
+coluna ID, passo o ID aqui, e voilá, então a gente fez o nosso parâmetros, atualizamos
+
+37
+00:03:02.200 --> 00:03:06.200
+o nosso body, para filtrar pelo ID, eu vou considerar que vai ser utilizado, depois a
+
+38
+00:03:06.200 --> 00:03:09.360
+gente vai fazer técnicas aqui para verificar se encontrou ou não esse valor, porque se
+
+39
+00:03:09.360 --> 00:03:13.520
+não encontrou, eu tenho que dar um except, eu não tenho que falar, olha, esse cara não
+
+40
+00:03:13.520 --> 00:03:22.280
+foi encontrado, aí o que a gente pode fazer, eu vou dar um db aqui, esse é o response,
+
+41
+00:03:22.280 --> 00:03:28.200
+então vou dar um db aqui, só para a gente ver o que retornou, agora aqui eu faço um
+
+42
+00:03:28.200 --> 00:03:33.840
+return no nosso findone, passando o ID, qual que é o ID, deixa eu pegar o ID de qualquer
+
+43
+00:03:33.840 --> 00:03:40.360
+um aqui, deixa eu escolher de forma aleatória, vou pegar esse aqui, aqui o ID é do tipo
+
+44
+00:03:40.360 --> 00:03:50.640
+o ID, legal, vou copiar esse valor, passo para cá, atualizo aqui, e beleza, vejo que
+
+45
+00:03:50.640 --> 00:03:55.960
+encontrou, retornou apenas um registro, porque tem apenas esse registro, perfeito, então
+
+46
+00:03:55.960 --> 00:04:02.120
+perceba que a gente conseguiu filtrar pelo ID do registro, então com isso a gente conseguiu
+
+47
+00:04:02.120 --> 00:04:07.440
+trazer tanto todos os registros que existem na tabela, não a tabela, que existem no índice
+
+48
+00:04:07.440 --> 00:04:13.800
+de categorias, e também a gente trouxe um único registro, obviamente tem muita filtração
+
+49
+00:04:13.800 --> 00:04:17.760
+para fazer aqui ainda, mas já está bem encaminhado, e é mais ou menos o que a gente precisa,
+
+50
+00:04:17.760 --> 00:04:23.680
+a próxima filtração que a gente pode fazer é justamente remover essas informações
+
+51
+00:04:23.680 --> 00:04:26.400
+elétricas que você vai acertar diretamente aqui, a gente pode jogar para uma variável
+
+52
+00:04:26.400 --> 00:04:30.120
+de ambiente, a gente pode criar um arquivo de configuração, não só pode, como deve,
+
+53
+00:04:30.120 --> 00:04:32.360
+então é isso aí, e bora para a nossa próxima aula.
+

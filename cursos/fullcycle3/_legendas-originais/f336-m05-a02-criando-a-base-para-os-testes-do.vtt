@@ -1,0 +1,878 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.700
+Opa! Fala pessoal, tudo bom? Sejam muito bem-vindos, muito bem-vindos a mais uma aula.
+
+2
+00:00:04.700 --> 00:00:07.200
+E bom, conforme a gente falou na última aula, que foi a de introdução,
+
+3
+00:00:07.200 --> 00:00:12.500
+nesse capítulo a gente vai atacar a camada de Interface Adapters, né,
+
+4
+00:00:12.500 --> 00:00:16.000
+mais referente à camada de infra, né, a parte de infra dessa camada.
+
+5
+00:00:16.000 --> 00:00:19.800
+Quando eu falo a parte de infra, é a parte dos dados mesmo, né, a parte da...
+
+6
+00:00:19.800 --> 00:00:25.300
+a parte que interfaceia o nosso ORM e o contrato que a gente colocou lá no nosso domênio, né,
+
+7
+00:00:25.300 --> 00:00:27.800
+que é a parte onde a gente, de fato, implementa os repositórios.
+
+8
+00:00:27.800 --> 00:00:31.600
+Então vai ser a parte onde a gente vai estar atacando aí, nesse capítulo, beleza?
+
+9
+00:00:31.600 --> 00:00:35.800
+E bom, a gente vai continuar seguindo com um TDD, porém agora vai ser um TDD um pouco diferente.
+
+10
+00:00:35.800 --> 00:00:40.100
+A gente não vai fazer teste unitário mocando todas as dependências,
+
+11
+00:00:40.100 --> 00:00:44.800
+como a gente fazia nos Views e Pages e na Domain, porque lá fazia bastante sentido.
+
+12
+00:00:44.800 --> 00:00:48.100
+Mas aqui na camada de infra já é algo que não tem tanta inteligência,
+
+13
+00:00:48.100 --> 00:00:53.300
+já é algo que a gente precisa mais verificar se ele está conseguindo fazer a interface legal,
+
+14
+00:00:53.300 --> 00:00:57.300
+se ele está conseguindo servir ali como um gateway certinho, né.
+
+15
+00:00:57.300 --> 00:01:02.100
+E para isso é melhor a gente fazer o teste integrado, já realmente chamar o dbContext real,
+
+16
+00:01:02.100 --> 00:01:09.100
+já realmente usar o dbContext ali, já fazer um GET com um dbContext preenchido, de fato, com dados reais ali.
+
+17
+00:01:09.100 --> 00:01:12.100
+Enfim, né, não mocando, porque se a gente mocar é uma camada tão fina,
+
+18
+00:01:12.100 --> 00:01:15.800
+que se a gente mocar, no fim a gente vai estar testando praticamente o nosso próprio mock, né,
+
+19
+00:01:15.800 --> 00:01:20.100
+a gente vai retornar o mock e retornar de volta e não faz muito sentido testar.
+
+20
+00:01:20.100 --> 00:01:24.100
+Então por isso que na parte de infra, bom, claro, né, existem casos e casos,
+
+21
+00:01:24.100 --> 00:01:27.400
+tem gente que às vezes gosta, tem gente que às vezes vê utilidade ali,
+
+22
+00:01:27.400 --> 00:01:30.100
+às vezes dependendo de uma regra muito complexa que você tem,
+
+23
+00:01:30.100 --> 00:01:34.100
+realmente vale a pena você ir lá e fazer um teste unitário também
+
+24
+00:01:34.100 --> 00:01:39.100
+para alguns métodos específicos também, pode ser que valha a pena sim.
+
+25
+00:01:39.100 --> 00:01:41.600
+E também varia um pouco aí, né, de cultura, né,
+
+26
+00:01:41.600 --> 00:01:45.100
+algumas pessoas fazem testes unitários em todas as partes, então também pode ser.
+
+27
+00:01:45.100 --> 00:01:50.100
+Mas, pelo menos em grandes projetos que eu passei aí, na grande maioria, esmagadora,
+
+28
+00:01:50.100 --> 00:01:53.400
+a gente não testa unitariamente as questões ali do repositório,
+
+29
+00:01:53.400 --> 00:01:56.400
+a gente testa já integração mesmo, beleza?
+
+30
+00:01:56.400 --> 00:01:58.400
+Então vamos lá, vamos para esse carinha.
+
+31
+00:01:58.400 --> 00:02:01.400
+E bom, a gente, conforme eu falei, vai continuar seguindo aí o TDD,
+
+32
+00:02:01.400 --> 00:02:03.900
+então vamos primeiro criar o nosso teste.
+
+33
+00:02:03.900 --> 00:02:05.900
+E para criar o nosso teste a gente vai criar um carinha novo,
+
+34
+00:02:05.900 --> 00:02:11.400
+a gente não vai misturar aqui o nosso catálogo de unit tests com os testes de integração.
+
+35
+00:02:11.400 --> 00:02:14.400
+Então eu só vou copiar aqui o nome dele para criar um novo.
+
+36
+00:02:14.400 --> 00:02:21.400
+Add, new project, aqui no new project a gente pega XUnitProject, ok.
+
+37
+00:02:22.400 --> 00:02:25.400
+Aqui a gente só muda esse carinha para integration tests.
+
+38
+00:02:25.400 --> 00:02:30.400
+Integration tests, ok.
+
+39
+00:02:30.400 --> 00:02:35.400
+Aqui também, ao invés de a gente colocar aqui na raiz, a gente coloca no testes, né,
+
+40
+00:02:35.400 --> 00:02:37.400
+a pastinha vai ser a testes.
+
+41
+00:02:37.400 --> 00:02:39.400
+E ok, é isso.
+
+42
+00:02:39.400 --> 00:02:43.400
+Continuamos aí, seguimos com .NET 6.0, perfeito.
+
+43
+00:02:45.400 --> 00:02:49.400
+Bom, perfeito, eles viram um testezinho aqui que a gente não precisa.
+
+44
+00:02:50.400 --> 00:02:52.400
+Verificar as dependências aqui.
+
+45
+00:02:54.400 --> 00:02:57.400
+A gente já tem o XUnit, já tem o Coverlet, já tem bastante coisinha legal,
+
+46
+00:02:57.400 --> 00:03:03.400
+porém vamos pegar alguns carinhas úteis ali que a gente viu nos testes unitários, né,
+
+47
+00:03:03.400 --> 00:03:11.400
+e aqui vai ser igual também o nosso blocos, é bem útil, então vamos trazer ele aqui.
+
+48
+00:03:11.400 --> 00:03:15.400
+Esse aqui, ok, pode ser a última versão mesmo.
+
+49
+00:03:15.400 --> 00:03:20.400
+E outro cara também que faz bastante útil, né, a gente viu aí para dar um pouco de,
+
+50
+00:03:20.400 --> 00:03:24.400
+uma legibilidade melhor, uma expressividade talvez melhor também para o nosso teste,
+
+51
+00:03:24.400 --> 00:03:26.400
+é o nosso Fluent Assertions.
+
+52
+00:03:26.400 --> 00:03:30.400
+Fluent Assertions, ok.
+
+53
+00:03:31.400 --> 00:03:34.400
+Aqui, Fluent Assertions, belezinha.
+
+54
+00:03:34.400 --> 00:03:37.400
+Vamos aqui também pegar ele.
+
+55
+00:03:38.400 --> 00:03:42.400
+Beleza, instalando esses dois carinhas são o que a gente vai precisar aí para os testes.
+
+56
+00:03:42.400 --> 00:03:45.400
+Se aparecer mais alguma dependência, a gente vai instalando no caminho.
+
+57
+00:03:45.400 --> 00:03:48.400
+Bom, a estrutura de pastinhas aqui,
+
+58
+00:03:48.400 --> 00:03:54.400
+a gente não vai testar os testes da nossa Info, dos nossos dados,
+
+59
+00:03:54.400 --> 00:03:56.400
+da implementação dos nossos repositórios.
+
+60
+00:03:56.400 --> 00:04:00.400
+Também vamos testar de maneira, da forma do teste de integração,
+
+61
+00:04:00.400 --> 00:04:02.400
+os nossos Use Cases também.
+
+62
+00:04:02.400 --> 00:04:05.400
+Vai ser o próximo passo que a gente vai voltar nos Use Cases e testar novamente,
+
+63
+00:04:05.400 --> 00:04:09.400
+só que agora testar novamente, realmente fazendo integração indo até o banco, ok.
+
+64
+00:04:09.400 --> 00:04:14.400
+Então aqui a gente vai criar primeiro a pastinha que vai ser referente aos nossos repositórios.
+
+65
+00:04:14.400 --> 00:04:20.400
+E aí, na verdade, primeiro eu vou colocar aqui, vai ser a camada, vai ser infra,
+
+66
+00:04:20.400 --> 00:04:24.400
+aí a gente pode colocar .deira, .ef.
+
+67
+00:04:24.400 --> 00:04:27.400
+Aqui eu vou testar a camada de infra.
+
+68
+00:04:28.400 --> 00:04:33.400
+Camada de infra, a parte de deira ali,
+
+69
+00:04:33.400 --> 00:04:36.400
+eu costumo, eu gosto de criar projetos separados,
+
+70
+00:04:36.400 --> 00:04:41.400
+infra .deira, infra .servicebus, infra .eventbus,
+
+71
+00:04:41.400 --> 00:04:46.400
+também infra .serviços de torceiros,
+
+72
+00:04:46.400 --> 00:04:48.400
+eu costumo criar projetos separados.
+
+73
+00:04:48.400 --> 00:04:52.400
+Também tem a abordagem de criar um projeto só em infra e colocar tudo ali dentro também, tudo bem.
+
+74
+00:04:52.400 --> 00:04:57.400
+Acho que projetos separados fica mais fácil de você trocar componentes,
+
+75
+00:04:57.400 --> 00:04:59.400
+eu quero trocar alguma coisa, sei lá,
+
+76
+00:04:59.400 --> 00:05:02.400
+eu quero trocar o .entryfirm por .dapper também, forçando um exemplo.
+
+77
+00:05:02.400 --> 00:05:05.400
+Aí eu consigo trocar a .dll ali e tá tranquilo,
+
+78
+00:05:05.400 --> 00:05:08.400
+não preciso trocar os arquivos em uma caixinha e etc.
+
+79
+00:05:08.400 --> 00:05:12.400
+Mas bom, infra .deira .entryframer que é o que a gente vai testar,
+
+80
+00:05:12.400 --> 00:05:14.400
+infra .deira .entryframer, vou esquecer esse carinha.
+
+81
+00:05:14.400 --> 00:05:16.400
+E aqui a gente cria os repositórios.
+
+82
+00:05:16.400 --> 00:05:19.400
+Repositórios.
+
+83
+00:05:20.400 --> 00:05:22.400
+Repositórios, ok.
+
+84
+00:05:22.400 --> 00:05:26.400
+E o nosso primeiro carinha vai ser o repositório da categoria, de fato.
+
+85
+00:05:26.400 --> 00:05:28.400
+Então a gente já cria aqui categoria e repositório.
+
+86
+00:05:29.400 --> 00:05:31.400
+New folder,
+
+87
+00:05:33.400 --> 00:05:35.400
+categoria,
+
+88
+00:05:35.400 --> 00:05:39.400
+repositório, que vai ser o nosso primeiro carinha que a gente vai testar.
+
+89
+00:05:39.400 --> 00:05:43.400
+E aí, como o repositório já vai ter vários métodos,
+
+90
+00:05:43.400 --> 00:05:48.400
+a gente não vai acabar não tendo muitos arquivos de teste, igual nos use cases.
+
+91
+00:05:48.400 --> 00:05:53.400
+Cada use case é um carinha individual, independente,
+
+92
+00:05:53.400 --> 00:05:55.400
+então a gente vai acabar testando cada um.
+
+93
+00:05:55.400 --> 00:05:58.400
+O repositório já vai ter um arquivo de teste só,
+
+94
+00:05:58.400 --> 00:06:01.400
+vai fazer vários testes dos vários métodos dele.
+
+95
+00:06:01.400 --> 00:06:03.400
+Beleza? Então vamos lá.
+
+96
+00:06:03.400 --> 00:06:06.400
+Aqui o nosso categoria e repositório.
+
+97
+00:06:06.400 --> 00:06:07.400
+Belezinha.
+
+98
+00:06:07.400 --> 00:06:09.400
+A gente cria o nosso arquivinho de teste.
+
+99
+00:06:14.400 --> 00:06:18.400
+Categoria e repositório.
+
+100
+00:06:18.400 --> 00:06:20.400
+Categoria e repositório de teste.
+
+101
+00:06:20.400 --> 00:06:21.400
+Teste.
+
+102
+00:06:22.400 --> 00:06:23.400
+Ok.
+
+103
+00:06:23.400 --> 00:06:26.400
+E também criamos o nosso categoria e repositório de teste fixer,
+
+104
+00:06:26.400 --> 00:06:30.400
+que a gente vai seguir a mesma abordagem que a gente seguiu nos testes identitários.
+
+105
+00:06:30.400 --> 00:06:32.400
+Testes,
+
+106
+00:06:33.400 --> 00:06:34.400
+fixer.
+
+107
+00:06:35.400 --> 00:06:36.400
+Ok.
+
+108
+00:06:36.400 --> 00:06:39.400
+Vamos aqui trabalhar no primeiro da fixer.
+
+109
+00:06:41.400 --> 00:06:44.400
+Vou tirar esse carinha daqui, belezinha.
+
+110
+00:06:46.400 --> 00:06:49.400
+Vai ser public, public, fixer.
+
+111
+00:06:49.400 --> 00:06:50.400
+E a gente segue...
+
+112
+00:06:50.400 --> 00:06:54.400
+Na verdade, aqui também vai ser legal a gente criar a nossa base fixer.
+
+113
+00:06:54.400 --> 00:06:56.400
+Eu vou criar uma faixinha na raiz chamada base,
+
+114
+00:06:56.400 --> 00:07:00.400
+porque é a mesma coisa que a gente fez lá no teste unitário.
+
+115
+00:07:00.400 --> 00:07:01.400
+Base.
+
+116
+00:07:01.400 --> 00:07:03.400
+E aqui a gente vai ter uma base fixer.
+
+117
+00:07:04.400 --> 00:07:06.400
+E por que não referenciar o teste unitário?
+
+118
+00:07:06.400 --> 00:07:09.400
+É porque esses caras têm objetivos diferentes.
+
+119
+00:07:09.400 --> 00:07:13.400
+Então pode ser que a minha classe base aqui no teste de integração
+
+120
+00:07:13.400 --> 00:07:16.400
+possa ter mais do que somente o nosso teste...
+
+121
+00:07:16.400 --> 00:07:18.400
+Somente o nosso fixer.
+
+122
+00:07:18.400 --> 00:07:20.400
+Pode ser que talvez...
+
+123
+00:07:20.400 --> 00:07:22.400
+A gente vai vendo aí durante o desenvolvimento,
+
+124
+00:07:22.400 --> 00:07:27.400
+mas talvez o DB.NET caiba em uma classe genérica aqui também.
+
+125
+00:07:27.400 --> 00:07:30.400
+Mas a gente vai entender e descobrir isso mais para frente.
+
+126
+00:07:30.400 --> 00:07:31.400
+Beleza?
+
+127
+00:07:31.400 --> 00:07:32.400
+Então vamos lá.
+
+128
+00:07:33.400 --> 00:07:36.400
+Aqui esse carinha vai ser a nossa base fixer.
+
+129
+00:07:36.400 --> 00:07:37.400
+Base fixer.
+
+130
+00:07:39.400 --> 00:07:40.400
+Belezinha.
+
+131
+00:07:41.400 --> 00:07:43.400
+Esse é um cara public mesmo.
+
+132
+00:07:43.400 --> 00:07:45.400
+Vou deixar esse carinha aqui.
+
+133
+00:07:49.400 --> 00:07:52.400
+Conforme a gente fez no outro, ele vai ter um protected.
+
+134
+00:07:52.400 --> 00:07:53.400
+Protected.
+
+135
+00:07:55.400 --> 00:07:56.400
+Faker.
+
+136
+00:07:59.400 --> 00:08:01.400
+Vai ser o nosso faker mesmo.
+
+137
+00:08:01.400 --> 00:08:02.400
+Faker.
+
+138
+00:08:03.400 --> 00:08:04.400
+Faker.
+
+139
+00:08:06.400 --> 00:08:07.400
+GetSet.
+
+140
+00:08:10.400 --> 00:08:11.400
+GetSet.
+
+141
+00:08:14.400 --> 00:08:15.400
+Ok.
+
+142
+00:08:15.400 --> 00:08:18.400
+Deixa eu só pegar aqui o faker do nosso bogus.
+
+143
+00:08:20.400 --> 00:08:21.400
+Ok.
+
+144
+00:08:21.400 --> 00:08:22.400
+Using bogus.
+
+145
+00:08:25.400 --> 00:08:26.400
+Beleza.
+
+146
+00:08:26.400 --> 00:08:28.400
+Aqui ele está retomado, porque é non-nullable.
+
+147
+00:08:28.400 --> 00:08:30.400
+E eu não coloquei no constructor.
+
+148
+00:08:30.400 --> 00:08:31.400
+Vamos fazer isso agora.
+
+149
+00:08:31.400 --> 00:08:32.400
+Constructor.
+
+150
+00:08:32.400 --> 00:08:34.400
+Bom, pode receber o faker sim.
+
+151
+00:08:34.400 --> 00:08:36.400
+Mas a gente vai tirar ele aqui.
+
+152
+00:08:36.400 --> 00:08:38.400
+Não vou reescrever esse não.
+
+153
+00:08:38.400 --> 00:08:40.400
+E aqui por enquanto só tem um faker.
+
+154
+00:08:40.400 --> 00:08:41.400
+Vou deixar só.
+
+155
+00:08:41.400 --> 00:08:42.400
+New.
+
+156
+00:08:42.400 --> 00:08:43.400
+Faker.
+
+157
+00:08:43.400 --> 00:08:44.400
+Opa.
+
+158
+00:08:44.400 --> 00:08:45.400
+New faker.
+
+159
+00:08:45.400 --> 00:08:48.400
+E aí a gente coloca ele como pt-underline-br.
+
+160
+00:08:48.400 --> 00:08:50.400
+pt-underline-br.
+
+161
+00:08:52.400 --> 00:08:53.400
+Perfeito.
+
+162
+00:08:53.400 --> 00:08:55.400
+Então a nossa base fixer está aqui.
+
+163
+00:08:55.400 --> 00:08:59.400
+Então agora aqui na nossa testfixer a gente erra da base fixer.
+
+164
+00:09:02.400 --> 00:09:03.400
+Base fixer.
+
+165
+00:09:06.400 --> 00:09:07.400
+Ok.
+
+166
+00:09:09.400 --> 00:09:14.400
+E também a gente faz conforme a gente fez no site do editor.
+
+167
+00:09:14.400 --> 00:09:16.400
+Então a gente precisa daquela collection também.
+
+168
+00:09:16.400 --> 00:09:21.400
+Então a gente vai ter que ter um category repository testfixer.
+
+169
+00:09:23.400 --> 00:09:24.400
+Collection.
+
+170
+00:09:24.400 --> 00:09:26.400
+Public class.
+
+171
+00:09:27.400 --> 00:09:28.400
+Ok.
+
+172
+00:09:28.400 --> 00:09:30.400
+Esse cara vai errar do i.
+
+173
+00:09:32.400 --> 00:09:33.400
+Fixer.
+
+174
+00:09:35.400 --> 00:09:36.400
+Collection.
+
+175
+00:09:37.400 --> 00:09:40.400
+E aí vai ser uma coleção desse carinha aqui.
+
+176
+00:09:45.400 --> 00:09:46.400
+Beleza.
+
+177
+00:09:46.400 --> 00:09:48.400
+Vamos tentar puxar aqui o document.
+
+178
+00:09:48.400 --> 00:09:51.400
+Na verdade novamente eu coloquei invertido.
+
+179
+00:09:51.400 --> 00:09:53.400
+Aí collection fixer.
+
+180
+00:09:55.400 --> 00:09:56.400
+Beleza.
+
+181
+00:09:57.400 --> 00:09:59.400
+Bom, esse carinha aqui está reclamando.
+
+182
+00:10:01.400 --> 00:10:05.400
+Already contains definition for category repository testfixer.
+
+183
+00:10:05.400 --> 00:10:06.400
+Ah, é verdade.
+
+184
+00:10:06.400 --> 00:10:08.400
+Esqueci de chamar de collection esse cara.
+
+185
+00:10:08.400 --> 00:10:09.400
+Collection.
+
+186
+00:10:09.400 --> 00:10:12.400
+E aqui a gente coloca que é uma definição de collection.
+
+187
+00:10:12.400 --> 00:10:15.400
+Então collection definition.
+
+188
+00:10:17.400 --> 00:10:18.400
+Name of.
+
+189
+00:10:19.400 --> 00:10:21.400
+E a nossa fixer.
+
+190
+00:10:26.400 --> 00:10:27.400
+Perfeito.
+
+191
+00:10:28.400 --> 00:10:34.400
+Bom, nosso próximo passo então é a gente ir no nosso teste
+
+192
+00:10:34.400 --> 00:10:40.400
+e injetar a nossa category repository testfixer.
+
+193
+00:10:40.400 --> 00:10:43.400
+A base fixer a gente ergou lá já.
+
+194
+00:10:43.400 --> 00:10:45.400
+Public esse carinha.
+
+195
+00:10:45.400 --> 00:10:47.400
+Esse carinha aqui a gente tira.
+
+196
+00:10:47.400 --> 00:10:49.400
+Public class.
+
+197
+00:10:49.400 --> 00:10:51.400
+Category repository testfixer.
+
+198
+00:10:51.400 --> 00:10:54.400
+E aqui a gente coloca qual que é a collection que ele vai receber.
+
+199
+00:10:56.400 --> 00:10:57.400
+Collection.
+
+200
+00:10:58.400 --> 00:10:59.400
+Opa.
+
+201
+00:10:59.400 --> 00:11:01.400
+E bom, vai ser name of.
+
+202
+00:11:03.400 --> 00:11:04.400
+A nossa fixer.
+
+203
+00:11:07.400 --> 00:11:10.400
+E aqui a gente importa o exigent.
+
+204
+00:11:10.400 --> 00:11:12.400
+Então, belezinha né.
+
+205
+00:11:12.400 --> 00:11:15.400
+Só dar uma buildada geral aqui para ver se está tudo certinho.
+
+206
+00:11:15.400 --> 00:11:18.400
+E bom, pelo menos o esqueleto é do nosso teste.
+
+207
+00:11:18.400 --> 00:11:24.400
+Vocês percebem que vai ser bem semelhante ao que a gente fez ali nos use cases.
+
+208
+00:11:25.400 --> 00:11:27.400
+Porém, agora vai ser um teste de integração.
+
+209
+00:11:27.400 --> 00:11:29.400
+Então, a gente vai criar um banco de memória.
+
+210
+00:11:29.400 --> 00:11:31.400
+Não vamos mocar né.
+
+211
+00:11:31.400 --> 00:11:33.400
+A gente realmente vai injetar a library context.
+
+212
+00:11:33.400 --> 00:11:37.400
+E na próxima aula a gente começa a escrever os nossos testes aí né.
+
+213
+00:11:37.400 --> 00:11:40.400
+Não vou começar a escrever já para também não prolongar muito essa aula.
+
+214
+00:11:40.400 --> 00:11:42.400
+A gente já está passando um pouquinho dos 10 minutos.
+
+215
+00:11:42.400 --> 00:11:45.400
+Então, na próxima aula a gente foca na escrita dos testes.
+
+216
+00:11:45.400 --> 00:11:46.400
+Ok.
+
+217
+00:11:46.400 --> 00:11:48.400
+Bom, espero que você tenha gostado aí.
+
+218
+00:11:48.400 --> 00:11:49.400
+E até a próxima aula.
+
+219
+00:11:49.400 --> 00:11:50.400
+Abração hein.
+

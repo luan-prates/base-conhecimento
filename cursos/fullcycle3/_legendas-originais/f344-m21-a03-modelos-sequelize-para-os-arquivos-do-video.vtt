@@ -1,0 +1,1422 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:01.760
+Salve, Devs. Beleza?
+
+2
+00:00:01.900 --> 00:00:03.560
+Continuamos acessando aqui o nosso CodeFix,
+
+3
+00:00:03.700 --> 00:00:05.260
+assistindo o catálogo.
+
+4
+00:00:05.400 --> 00:00:09.160
+Vamos agora modelar aqueles objetos de valores
+
+5
+00:00:09.300 --> 00:00:12.260
+dos arquivos, dos uploads que a gente tem na nossa aplicação,
+
+6
+00:00:12.400 --> 00:00:16.260
+ali das imagens e também dos vídeos no SQL Live,
+
+7
+00:00:16.400 --> 00:00:20.360
+para que a gente possa ter o nosso modelo do vídeo completo.
+
+8
+00:00:20.500 --> 00:00:23.060
+Então, como eu estava falando no final da última aula,
+
+9
+00:00:23.200 --> 00:00:26.960
+quando você lê ali a literatura do Domain Dream Design,
+
+10
+00:00:27.060 --> 00:00:30.300
+tanto o Blue Book quanto o Red Book,
+
+11
+00:00:30.420 --> 00:00:33.200
+você não vai encontrar respostas quanto a isso.
+
+12
+00:00:33.320 --> 00:00:35.500
+Mas no Red Book, o Vernon,
+
+13
+00:00:35.620 --> 00:00:37.460
+quando começa a trabalhar com repositórios,
+
+14
+00:00:37.600 --> 00:00:41.920
+ele dá algumas dicas de como você pode tomar algumas decisões.
+
+15
+00:00:42.060 --> 00:00:44.960
+Mas a questão é que o Domain Dream Design
+
+16
+00:00:45.100 --> 00:00:47.760
+ataca a complexidade no coração do software.
+
+17
+00:00:47.900 --> 00:00:51.860
+Ele se preocupa em como você vai armazenar os seus dados.
+
+18
+00:00:52.000 --> 00:00:57.000
+Isso aí é um conhecimento que você tem que adquirir
+
+19
+00:00:57.120 --> 00:00:58.220
+fora do Domain Dream Design,
+
+20
+00:00:58.360 --> 00:01:02.760
+é um conhecimento que você tem que estudar o seu banco de dados,
+
+21
+00:01:02.900 --> 00:01:04.920
+tem que entender como você armazena dados,
+
+22
+00:01:05.060 --> 00:01:06.720
+tem que conhecer muito bem
+
+23
+00:01:06.860 --> 00:01:09.100
+como o seu banco de dados trabalha com os dados
+
+24
+00:01:09.220 --> 00:01:13.400
+e também como o seu agregado está formado ali,
+
+25
+00:01:13.520 --> 00:01:16.400
+qual vai ser o impacto da decisão que você tomar
+
+26
+00:01:16.520 --> 00:01:19.700
+na hora de salvar e na hora de recuperar os dados.
+
+27
+00:01:19.840 --> 00:01:22.300
+Porque quanto mais fragmentado,
+
+28
+00:01:22.440 --> 00:01:24.940
+nós podemos ter um custo computacional maior,
+
+29
+00:01:25.060 --> 00:01:27.500
+posso usar mais memória,
+
+30
+00:01:27.640 --> 00:01:30.000
+posso ter que fazer mais consultas e etc.
+
+31
+00:01:30.140 --> 00:01:31.500
+Isso pode ser ruim.
+
+32
+00:01:31.640 --> 00:01:36.360
+Então, às vezes, você pode colocar tudo em uma tabela só,
+
+33
+00:01:36.500 --> 00:01:39.760
+usar campos JSON, o seu banco de dados permitir.
+
+34
+00:01:39.900 --> 00:01:42.240
+Não existe limite, não existe resposta correta.
+
+35
+00:01:42.360 --> 00:01:44.660
+O que eu falei na última aula, a resposta correta.
+
+36
+00:01:44.800 --> 00:01:47.960
+Para isso é que não existe resposta correta.
+
+37
+00:01:48.060 --> 00:01:51.300
+Você tem que ver o contexto que se aplica.
+
+38
+00:01:51.420 --> 00:01:53.720
+Então, vamos aqui para o VSCode,
+
+39
+00:01:53.860 --> 00:01:56.700
+para a gente poder discutir essa implementação.
+
+40
+00:01:57.520 --> 00:02:01.000
+Nós temos os banners,
+
+41
+00:02:01.120 --> 00:02:04.960
+na verdade, as imagens aqui, que vai ter o nome e location.
+
+42
+00:02:05.100 --> 00:02:07.120
+Vamos colocar aqui um comentário.
+
+43
+00:02:07.260 --> 00:02:11.500
+Nome e location, os dois vão ter.
+
+44
+00:02:14.260 --> 00:02:17.700
+Na verdade, são três imagens, são dois arquivos de vídeo.
+
+45
+00:02:17.800 --> 00:02:19.600
+E aqui eu vou ter quatro campos,
+
+46
+00:02:19.740 --> 00:02:23.960
+que é o nome, os dois locations e o status.
+
+47
+00:02:24.840 --> 00:02:27.060
+Então, dado que eu tenho um objeto de valor
+
+48
+00:02:27.200 --> 00:02:28.500
+que tem mais campos,
+
+49
+00:02:28.640 --> 00:02:32.900
+e nós temos um banco de dados tradicional, SQL,
+
+50
+00:02:34.400 --> 00:02:36.700
+o primeiro pensamento nosso
+
+51
+00:02:36.840 --> 00:02:39.100
+vai ser armazenar isso aqui em uma tabela.
+
+52
+00:02:39.240 --> 00:02:44.700
+Mas eu tenho que tomar cuidado na hora de escolher
+
+53
+00:02:44.840 --> 00:02:46.660
+armazenar em uma tabela separada,
+
+54
+00:02:46.760 --> 00:02:50.720
+porque o nosso objeto de valor não tem um ID.
+
+55
+00:02:51.760 --> 00:02:55.920
+E aí, a primeira coisa que você faz é jogar um ID aqui.
+
+56
+00:02:56.720 --> 00:02:58.660
+Deixar esse ID livre aqui.
+
+57
+00:02:59.920 --> 00:03:01.760
+A gente tem que lembrar que objetos de valores
+
+58
+00:03:01.900 --> 00:03:05.520
+são livres de efeitos colaterais.
+
+59
+00:03:06.700 --> 00:03:10.820
+É para que eles não tenham as mesmas consequências da entidade
+
+60
+00:03:10.960 --> 00:03:12.500
+que os dados vão sendo modificados.
+
+61
+00:03:12.620 --> 00:03:15.320
+Sempre quando um objeto de valor tiver que ser modificado,
+
+62
+00:03:15.320 --> 00:03:17.220
+no caso, vai ser gerado um novo objeto de valor.
+
+63
+00:03:17.360 --> 00:03:20.820
+Ele é fácil para testar, ele é mais livre de bugs.
+
+64
+00:03:20.960 --> 00:03:24.420
+Então, colocar um ID aqui não está errado,
+
+65
+00:03:25.060 --> 00:03:27.920
+porque se você tomar essa decisão,
+
+66
+00:03:28.060 --> 00:03:32.160
+acaba sendo uma conveniência por conta do armazenamento.
+
+67
+00:03:32.280 --> 00:03:35.980
+Mas chega nesse ID, não precisa nem ser read-only,
+
+68
+00:03:36.120 --> 00:03:39.560
+e o torne privado, para que fique claro ali,
+
+69
+00:03:39.680 --> 00:03:41.620
+coloque um comentário em cima,
+
+70
+00:03:41.780 --> 00:03:46.880
+para que aquele ID sirva apenas como um ID oculto,
+
+71
+00:03:47.020 --> 00:03:48.760
+que é necessário para o armazenamento.
+
+72
+00:03:48.880 --> 00:03:52.720
+Não tem cenário perfeito se você está trabalhando com o ID.
+
+73
+00:03:52.860 --> 00:03:57.560
+Então, isso aqui, inclusive, é falado pelo Vernon
+
+74
+00:03:57.680 --> 00:03:59.660
+no livro do Redbook.
+
+75
+00:04:00.280 --> 00:04:03.820
+Privado aqui, toda vez que você mexer com esse ID,
+
+76
+00:04:03.960 --> 00:04:06.060
+vai dar um certo incômodo ali com o TypeScript,
+
+77
+00:04:06.180 --> 00:04:10.080
+porque você não vai conseguir atribuí-lo diretamente,
+
+78
+00:04:10.180 --> 00:04:11.980
+vai ter que colocar algum comentário,
+
+79
+00:04:12.120 --> 00:04:16.540
+vai ter que usar aquela anotação do TypeScript
+
+80
+00:04:16.680 --> 00:04:18.540
+para poder fazer a manipulação.
+
+81
+00:04:18.680 --> 00:04:20.020
+Então, isso aqui não tem problema.
+
+82
+00:04:20.140 --> 00:04:23.120
+A questão é que esse ID não pode fazer parte da modelagem,
+
+83
+00:04:23.240 --> 00:04:24.540
+para ficar confuso,
+
+84
+00:04:24.680 --> 00:04:28.440
+porque senão a gente perde esse vínculo
+
+85
+00:04:28.580 --> 00:04:32.340
+com o conceito do objeto de valor.
+
+86
+00:04:33.020 --> 00:04:35.120
+Então, uma opção seria a tabela.
+
+87
+00:04:35.820 --> 00:04:39.020
+Eu poderia criar uma tabela para os banners,
+
+88
+00:04:39.080 --> 00:04:43.160
+uma tabela para o Thumbnail, Thumbnail Ref,
+
+89
+00:04:43.280 --> 00:04:44.160
+Trailer, Video Media.
+
+90
+00:04:44.280 --> 00:04:46.960
+Poderia criar uma tabela para todo mundo.
+
+91
+00:04:47.880 --> 00:04:49.020
+Seria uma opção.
+
+92
+00:04:49.160 --> 00:04:50.480
+Mas também, hoje em dia,
+
+93
+00:04:50.620 --> 00:04:53.280
+como os bancos tradicionais têm campos JSON,
+
+94
+00:04:54.560 --> 00:04:57.020
+seria uma outra opção que eu vejo também interessante,
+
+95
+00:04:57.160 --> 00:05:02.960
+porque esses arquivos aqui
+
+96
+00:05:03.080 --> 00:05:05.680
+não vão ter nenhum momento de pesquisa,
+
+97
+00:05:05.820 --> 00:05:07.460
+não vão estar naqueles filtros,
+
+98
+00:05:07.520 --> 00:05:09.120
+dificilmente vai fazer parte.
+
+99
+00:05:09.260 --> 00:05:11.320
+Apesar de que hoje os JSONs,
+
+100
+00:05:11.460 --> 00:05:14.320
+tanto o MySQL, o Postgres e outros bancos,
+
+101
+00:05:14.960 --> 00:05:16.060
+já estão muito avançados,
+
+102
+00:05:16.200 --> 00:05:18.660
+que permitem que você faça consultas complexas
+
+103
+00:05:18.800 --> 00:05:20.400
+com usuários e tudo mais.
+
+104
+00:05:20.800 --> 00:05:23.600
+Então, a vantagem de trabalhar com JSON,
+
+105
+00:05:23.720 --> 00:05:25.920
+ao contrário de trabalhar com tabelas,
+
+106
+00:05:26.520 --> 00:05:28.920
+é porque a gente não teria que fazer um join.
+
+107
+00:05:29.160 --> 00:05:32.420
+Então, os dados seriam carregados mais facilmente
+
+108
+00:05:32.560 --> 00:05:34.520
+utilizando menos memória.
+
+109
+00:05:34.800 --> 00:05:36.520
+E, claro, utilizando tabelas,
+
+110
+00:05:36.620 --> 00:05:37.780
+a gente vai segregando,
+
+111
+00:05:37.920 --> 00:05:41.260
+fragmentando mais o nosso modelo de dados.
+
+112
+00:05:42.260 --> 00:05:44.260
+Então, o que eu vou abordar aqui?
+
+113
+00:05:44.380 --> 00:05:46.980
+Eu já mostrei para vocês essas duas formas.
+
+114
+00:05:47.420 --> 00:05:49.780
+Até antes de falar como eu vou abordar.
+
+115
+00:05:50.220 --> 00:05:51.620
+Conheça o seu banco de dados
+
+116
+00:05:51.760 --> 00:05:54.020
+e saiba do impacto, principalmente,
+
+117
+00:05:54.320 --> 00:05:56.720
+na hora que você vai gravar e recuperar.
+
+118
+00:05:57.060 --> 00:06:01.320
+Às vezes, você está fragmentando tanto o seu agregado aqui,
+
+119
+00:06:01.460 --> 00:06:03.260
+que talvez o seu agregado tenha que ser quebrado
+
+120
+00:06:03.380 --> 00:06:04.580
+em um agregado menor,
+
+121
+00:06:04.880 --> 00:06:06.940
+ou você está quebrando em muitas tabelas,
+
+122
+00:06:07.080 --> 00:06:10.140
+que na hora que vai fazer o join está ficando muito complicado,
+
+123
+00:06:10.280 --> 00:06:11.380
+está sendo muito custoso,
+
+124
+00:06:11.520 --> 00:06:15.040
+dado o número de agregados ali que vão ser manipulados
+
+125
+00:06:15.340 --> 00:06:17.180
+por vários usuários ao mesmo tempo,
+
+126
+00:06:17.440 --> 00:06:19.180
+e também na hora de salvar isso.
+
+127
+00:06:19.520 --> 00:06:22.580
+Tem impacto, porque você vai estar manipulando várias tabelas,
+
+128
+00:06:22.720 --> 00:06:26.140
+aí coloca o modo transação e tem um custo maior.
+
+129
+00:06:26.980 --> 00:06:29.540
+Então, qual vai ser a abordagem que eu vou utilizar?
+
+130
+00:06:29.680 --> 00:06:31.740
+Ou melhor, antes disso também.
+
+131
+00:06:32.380 --> 00:06:35.780
+Se eu estivesse trabalhando com um banco NoSQL,
+
+132
+00:06:35.900 --> 00:06:36.780
+não teria muito problema,
+
+133
+00:06:36.900 --> 00:06:39.400
+porque eu poderia colocar isso tudo dentro de um mesmo documento.
+
+134
+00:06:39.540 --> 00:06:41.400
+Então, a questão sempre é essa.
+
+135
+00:06:41.640 --> 00:06:42.980
+Conheça o seu banco de dados.
+
+136
+00:06:43.440 --> 00:06:45.900
+Mas o que a gente vai acabar fazendo aqui, então?
+
+137
+00:06:47.640 --> 00:06:51.000
+Eu poderia criar uma tabela para cada um deles,
+
+138
+00:06:51.940 --> 00:06:54.280
+mas dado que eles são idênticos,
+
+139
+00:06:54.400 --> 00:06:59.900
+exceto pelo MIME Types e o Size,
+
+140
+00:06:59.900 --> 00:07:04.860
+eu poderia criar uma tabela para poder organizar as imagens
+
+141
+00:07:05.500 --> 00:07:07.460
+e outra, o trailer.
+
+142
+00:07:08.140 --> 00:07:10.240
+Então, o que eu vou acabar fazendo aqui?
+
+143
+00:07:11.600 --> 00:07:14.160
+Eu vou criar um novo arquivo,
+
+144
+00:07:18.300 --> 00:07:22.500
+que eu vou chamar de vídeo.
+
+145
+00:07:27.460 --> 00:07:29.160
+Eu poderia colocar até de forma genérica,
+
+146
+00:07:29.160 --> 00:07:31.160
+depois, se a gente quiser, se muda...
+
+147
+00:07:31.300 --> 00:07:34.160
+A gente não colocou lá, por exemplo, um imageMedia?
+
+148
+00:07:34.300 --> 00:07:39.500
+Eu vou colocar assim, imagemMedia.model.ts.
+
+149
+00:07:41.560 --> 00:07:45.600
+Então, a gente vai exportar aqui...
+
+150
+00:07:49.400 --> 00:07:50.400
+Esse cara.
+
+151
+00:07:51.860 --> 00:07:55.960
+Vou colocar imageMedia.model.
+
+152
+00:07:56.960 --> 00:08:00.300
+Vai estender do model do Cicolase.
+
+153
+00:08:02.360 --> 00:08:04.060
+E as propriedades aqui em cima.
+
+154
+00:08:04.200 --> 00:08:06.200
+Então, export...
+
+155
+00:08:08.600 --> 00:08:10.600
+A gente está usando o type, em vez de...
+
+156
+00:08:11.700 --> 00:08:12.700
+Está usando o type.
+
+157
+00:08:13.500 --> 00:08:14.500
+Type.
+
+158
+00:08:15.300 --> 00:08:16.700
+Essas vão ser as propriedades.
+
+159
+00:08:16.820 --> 00:08:18.900
+Então, eu tenho o ID da minha...
+
+160
+00:08:19.860 --> 00:08:21.560
+Então, estou criando essa tabela aqui.
+
+161
+00:08:21.700 --> 00:08:24.160
+Poderia colocar um vídeo como prefixo.
+
+162
+00:08:25.960 --> 00:08:28.800
+Mas eu só quero facilitar aqui com o nome,
+
+163
+00:08:28.920 --> 00:08:30.320
+para ele não ficar um pouco maior.
+
+164
+00:08:30.460 --> 00:08:32.160
+Então, eu vou ter o ID daquilo,
+
+165
+00:08:32.300 --> 00:08:35.700
+porque sempre tudo na tabela é interessante ter o ID.
+
+166
+00:08:36.020 --> 00:08:38.020
+Aí, a imagem vai ter o nome,
+
+167
+00:08:38.860 --> 00:08:41.000
+vai ter a localização.
+
+168
+00:08:42.420 --> 00:08:43.500
+Isso aqui é básico.
+
+169
+00:08:43.860 --> 00:08:45.820
+E o relacionamento com o próprio vídeo,
+
+170
+00:08:46.620 --> 00:08:48.360
+que vai ser uma string.
+
+171
+00:08:51.520 --> 00:08:54.400
+Então, como isso aqui vai satisfazer as minhas três imagens,
+
+172
+00:08:55.100 --> 00:08:57.340
+para qualquer vídeo que eu tenho,
+
+173
+00:08:58.900 --> 00:09:00.140
+como que eu vou saber
+
+174
+00:09:00.740 --> 00:09:03.360
+o que essa imagem é, se ela é um thumbnail,
+
+175
+00:09:04.500 --> 00:09:06.960
+se ela é um banner, ou se é um thumbnail ref?
+
+176
+00:09:07.500 --> 00:09:10.200
+Então, a gente pode colocar aqui um vídeo
+
+177
+00:09:10.960 --> 00:09:12.960
+related field.
+
+178
+00:09:13.200 --> 00:09:14.360
+Olha só o que eu vou fazer.
+
+179
+00:09:15.100 --> 00:09:16.500
+Vou criar aqui um enum.
+
+180
+00:09:17.400 --> 00:09:18.900
+Export enum.
+
+181
+00:09:19.900 --> 00:09:23.900
+ImageMediaRelatedField.
+
+182
+00:09:25.640 --> 00:09:27.440
+Aí, a gente vai ter aqui o banner,
+
+183
+00:09:28.960 --> 00:09:29.960
+o thumbnail,
+
+184
+00:09:30.440 --> 00:09:31.640
+e o thumbnail ref.
+
+185
+00:09:32.160 --> 00:09:34.640
+Então, vai ser do tipo do enum.
+
+186
+00:09:36.040 --> 00:09:37.040
+Está vendo que agora,
+
+187
+00:09:37.160 --> 00:09:39.440
+o nosso modelo está bem diferente,
+
+188
+00:09:39.560 --> 00:09:41.960
+tem diferenças em relação
+
+189
+00:09:43.840 --> 00:09:45.360
+ao Domain Dream Design?
+
+190
+00:09:45.700 --> 00:09:47.940
+A gente não tem esse comprometimento
+
+191
+00:09:48.040 --> 00:09:50.040
+nós temos que fazer
+
+192
+00:09:52.200 --> 00:09:54.200
+o modelo conforme é vantajoso
+
+193
+00:09:54.340 --> 00:09:56.340
+para armazenar esses dados.
+
+194
+00:09:58.280 --> 00:10:01.040
+Então, aqui, nós vamos declarar agora os campos.
+
+195
+00:10:02.300 --> 00:10:04.700
+Vamos colocar um primary key
+
+196
+00:10:06.200 --> 00:10:07.200
+e um colon.
+
+197
+00:10:18.940 --> 00:10:20.940
+Para o ImageMedia.
+
+198
+00:10:21.080 --> 00:10:23.880
+Vamos colocar aqui um declare para ele.
+
+199
+00:10:24.000 --> 00:10:25.500
+E veja só, nesse caso aqui,
+
+200
+00:10:25.640 --> 00:10:28.840
+o meu ImageMedia, ele nem vai ser...
+
+201
+00:10:29.980 --> 00:10:33.080
+O nosso modelo nem vai conhecer a existência dele.
+
+202
+00:10:33.200 --> 00:10:36.280
+Então, esse UUID aqui, nós podemos gerar
+
+203
+00:10:36.700 --> 00:10:39.200
+utilizando o próprio SQLite.
+
+204
+00:10:39.540 --> 00:10:42.040
+Eu não preciso ter controle dele.
+
+205
+00:10:42.480 --> 00:10:44.480
+Então, aqui vai ser um type.
+
+206
+00:10:44.540 --> 00:10:46.040
+Ou melhor, type não.
+
+207
+00:10:46.180 --> 00:10:47.180
+Default value.
+
+208
+00:10:50.220 --> 00:10:52.220
+Passando aqui o UUID.
+
+209
+00:10:52.340 --> 00:10:54.220
+Eu não tenho lá o meu objeto de valor
+
+210
+00:10:54.340 --> 00:10:56.340
+que gera novos UUIDs.
+
+211
+00:10:58.940 --> 00:10:59.940
+Então, posso usar.
+
+212
+00:11:01.420 --> 00:11:02.420
+Aqui.
+
+213
+00:11:04.220 --> 00:11:05.220
+Um UUID.
+
+214
+00:11:05.340 --> 00:11:07.620
+Ele vai gerar ali no momento de salvar.
+
+215
+00:11:07.740 --> 00:11:10.420
+Aí, nós vamos ter o name,
+
+216
+00:11:10.540 --> 00:11:12.540
+que é o nome do nosso arquivo.
+
+217
+00:11:13.340 --> 00:11:15.880
+O name, que é uma string.
+
+218
+00:11:16.000 --> 00:11:17.400
+Eu não preciso colocar...
+
+219
+00:11:17.540 --> 00:11:19.040
+Na verdade, acho que até é bom.
+
+220
+00:11:20.000 --> 00:11:21.800
+Porque, senão, depois ele pode
+
+221
+00:11:22.740 --> 00:11:24.480
+entender que é um outro tipo de dado.
+
+222
+00:11:24.600 --> 00:11:26.600
+Vou colocar aqui que é um tipo string.
+
+223
+00:11:28.400 --> 00:11:29.400
+255.
+
+224
+00:11:30.600 --> 00:11:32.800
+A mesma coisa para o location.
+
+225
+00:11:35.640 --> 00:11:37.980
+Aí, nós vamos ter o relacionamento agora
+
+226
+00:11:38.740 --> 00:11:40.040
+com o video ID.
+
+227
+00:11:40.980 --> 00:11:42.300
+Então, aqui,
+
+228
+00:11:43.140 --> 00:11:46.800
+eu vou declarar que ele é um forage key.
+
+229
+00:11:48.100 --> 00:11:49.600
+Apontando para o video model.
+
+230
+00:11:50.080 --> 00:11:51.480
+E aqui, eu importo o video model.
+
+231
+00:11:53.600 --> 00:11:55.880
+Eu poderia colocar aqui um...
+
+232
+00:11:56.000 --> 00:12:00.480
+Acho que o relacionamento é o belongs to.
+
+233
+00:12:01.180 --> 00:12:03.280
+Para poder capturar a instância do vídeo inteiro,
+
+234
+00:12:03.400 --> 00:12:05.280
+mas a gente não precisa fazer nesse caso.
+
+235
+00:12:05.600 --> 00:12:07.680
+E aí, restou aqui a última coluna,
+
+236
+00:12:08.340 --> 00:12:09.380
+que vai ser...
+
+237
+00:12:09.500 --> 00:12:11.880
+Na verdade, não precisa disso aqui tudo.
+
+238
+00:12:12.700 --> 00:12:14.400
+Poderia até ser um enum, né?
+
+239
+00:12:15.540 --> 00:12:17.680
+Mas vai que surgem novas...
+
+240
+00:12:17.800 --> 00:12:20.200
+Apesar que daria para poder acrescentar várias.
+
+241
+00:12:20.740 --> 00:12:23.640
+Eu vou acrescentar aqui um tipo mais genérico.
+
+242
+00:12:24.240 --> 00:12:26.540
+Colocando um data type.
+
+243
+00:12:28.740 --> 00:12:31.200
+String com 20.
+
+244
+00:12:31.640 --> 00:12:34.000
+Até já está mais do que o suficiente.
+
+245
+00:12:34.140 --> 00:12:35.840
+Mas poderia ser um enum aqui também.
+
+246
+00:12:37.840 --> 00:12:40.180
+Aí que eu tenho o meu video related.
+
+247
+00:12:40.300 --> 00:12:41.300
+Então, pronto.
+
+248
+00:12:41.600 --> 00:12:44.400
+Está aqui a minha abstração...
+
+249
+00:12:49.000 --> 00:12:50.040
+das imagens.
+
+250
+00:12:50.840 --> 00:12:53.040
+Aí, o que eu falei, se eu quisesse colocar
+
+251
+00:12:53.160 --> 00:12:55.240
+uma tabela específica para o vídeo.
+
+252
+00:12:55.660 --> 00:12:57.760
+Porque aí outros poderiam ter também
+
+253
+00:12:58.100 --> 00:12:59.760
+seus arquivos de upload.
+
+254
+00:13:02.060 --> 00:13:03.840
+Se eu começar a ter modelos,
+
+255
+00:13:03.960 --> 00:13:05.940
+se eu começar a ter modelos
+
+256
+00:13:06.860 --> 00:13:08.100
+entre essas imagens aqui,
+
+257
+00:13:08.240 --> 00:13:10.540
+que os dados vão ser distintos,
+
+258
+00:13:10.640 --> 00:13:12.980
+eu poderia criar uma tabela para cada um.
+
+259
+00:13:13.200 --> 00:13:14.540
+Então, por isso que eu estou falando que
+
+260
+00:13:14.680 --> 00:13:16.040
+é interessante entender o contexto.
+
+261
+00:13:16.180 --> 00:13:17.540
+Para o nosso contexto aqui, não vale a pena
+
+262
+00:13:17.680 --> 00:13:19.800
+criar uma tabela para cada um.
+
+263
+00:13:20.100 --> 00:13:23.900
+As nossas imagens ali já estão bem modeladas.
+
+264
+00:13:24.040 --> 00:13:25.400
+Se tiver que acrescentar alguma coisa,
+
+265
+00:13:25.540 --> 00:13:26.800
+vai acrescentar para todas,
+
+266
+00:13:26.940 --> 00:13:28.200
+que é uma vantagem que a gente tem aqui
+
+267
+00:13:28.340 --> 00:13:30.040
+para o nosso modelo, né?
+
+268
+00:13:31.200 --> 00:13:32.600
+Então, pronto.
+
+269
+00:13:32.740 --> 00:13:38.200
+Está aqui com a nossa imagem já feita.
+
+270
+00:13:38.540 --> 00:13:40.400
+A gente pode fazer agora para o vídeo.
+
+271
+00:13:41.540 --> 00:13:44.000
+Ou melhor, vamos fazer aqui um detalhe ainda
+
+272
+00:13:44.140 --> 00:13:46.100
+para poder ficar melhor essa tabela,
+
+273
+00:13:46.240 --> 00:13:48.600
+porque eu tenho que colocar um table, né?
+
+274
+00:13:49.940 --> 00:13:51.000
+Um table.
+
+275
+00:13:52.640 --> 00:13:54.300
+Vai ter o table name.
+
+276
+00:13:55.600 --> 00:13:57.500
+Vou chamar de imageMedia mesmo.
+
+277
+00:13:57.940 --> 00:13:59.300
+Timestamp tem que ser falso,
+
+278
+00:13:59.440 --> 00:14:01.100
+senão depois ele vai esfiar.
+
+279
+00:14:01.440 --> 00:14:02.900
+E eu posso colocar aqui
+
+280
+00:14:03.500 --> 00:14:06.300
+uma chave única de unicidade.
+
+281
+00:14:07.000 --> 00:14:09.800
+Isso que ele gera para a tabela, né?
+
+282
+00:14:10.800 --> 00:14:12.260
+Eu tenho que falar assim,
+
+283
+00:14:12.400 --> 00:14:14.760
+eu não posso ter campo repetido.
+
+284
+00:14:15.400 --> 00:14:18.260
+Aqui eu tenho que colocar
+
+285
+00:14:19.400 --> 00:14:21.360
+uma vírgula aqui e UNIC,
+
+286
+00:14:21.500 --> 00:14:24.260
+até o TypeScript já acionou ali.
+
+287
+00:14:25.000 --> 00:14:27.760
+Eu não posso ter um registro repetido
+
+288
+00:14:27.900 --> 00:14:29.360
+com o mesmo videoID
+
+289
+00:14:29.500 --> 00:14:31.560
+e com o mesmo videoRelatedField.
+
+290
+00:14:31.700 --> 00:14:35.760
+Então, se eu tiver lá um videoID 1, 2, 3, banner,
+
+291
+00:14:36.700 --> 00:14:38.660
+eu não posso ter outro banner.
+
+292
+00:14:38.860 --> 00:14:39.920
+É só um banner.
+
+293
+00:14:40.360 --> 00:14:41.120
+O vídeo.
+
+294
+00:14:41.260 --> 00:14:43.920
+Então, isso aqui também ajuda a gente recuperar
+
+295
+00:14:44.060 --> 00:14:45.520
+de forma mais fácil,
+
+296
+00:14:45.660 --> 00:14:47.820
+porque, olha só que interessante,
+
+297
+00:14:47.960 --> 00:14:49.520
+na hora que a gente for recuperar,
+
+298
+00:14:50.260 --> 00:14:52.720
+é só eu passar o ID do vídeo
+
+299
+00:14:53.960 --> 00:14:58.820
+e eu sei o que é cada registro ali
+
+300
+00:14:58.960 --> 00:15:00.920
+com o tipo aqui.
+
+301
+00:15:01.060 --> 00:15:03.620
+Então, eu sei montar esse agregado.
+
+302
+00:15:03.760 --> 00:15:06.720
+A gente não vai se preocupar muito com o ID,
+
+303
+00:15:06.860 --> 00:15:08.420
+apesar dele existir.
+
+304
+00:15:08.860 --> 00:15:12.420
+Então, isso é muito comum de eu ter um modelo de dados,
+
+305
+00:15:12.560 --> 00:15:14.820
+eu ter lá a minha tabela, o meu armazenamento,
+
+306
+00:15:14.960 --> 00:15:17.920
+que tem as suas devidas diferenças do meu domínio.
+
+307
+00:15:18.060 --> 00:15:20.220
+E é por isso que o Domain Drain Design é legal,
+
+308
+00:15:20.360 --> 00:15:23.020
+porque é no domínio que a gente está preocupado
+
+309
+00:15:23.160 --> 00:15:26.120
+em resolver as questões do coração do software.
+
+310
+00:15:26.260 --> 00:15:29.220
+Armazenamento pode, às vezes, coincidir,
+
+311
+00:15:29.360 --> 00:15:35.920
+mas a gente fica muito vacinado com o RM,
+
+312
+00:15:36.060 --> 00:15:37.520
+com a forma de armazenar ali
+
+313
+00:15:37.520 --> 00:15:42.080
+e modelando o agregado convenientemente,
+
+314
+00:15:42.220 --> 00:15:46.180
+porque senão vai ficar muito ruim com o RM.
+
+315
+00:15:46.320 --> 00:15:48.980
+Isso pode ser até importante,
+
+316
+00:15:49.120 --> 00:15:51.380
+porque também você não vai criar um agregado
+
+317
+00:15:51.520 --> 00:15:54.780
+que vai ser muito complicado de lidar
+
+318
+00:15:54.920 --> 00:15:56.280
+na hora de fazer o armazenamento.
+
+319
+00:15:56.420 --> 00:15:58.980
+Mas, quando você está modelando o seu agregado,
+
+320
+00:15:59.120 --> 00:16:04.180
+você deve se preocupar em descrever as operações de negócio,
+
+321
+00:16:04.320 --> 00:16:06.280
+resolver essas operações.
+
+322
+00:16:06.480 --> 00:16:10.240
+O armazenamento não tem uma complexidade
+
+323
+00:16:10.380 --> 00:16:11.740
+com as suas regras de negócio.
+
+324
+00:16:11.880 --> 00:16:14.740
+Você está apenas persistindo o estado disso.
+
+325
+00:16:15.380 --> 00:16:19.740
+A gente pode pegar também, nessa aula aqui,
+
+326
+00:16:20.880 --> 00:16:25.540
+eu vou até pegar o meu outro model,
+
+327
+00:16:25.680 --> 00:16:26.740
+porque ele vai ser igualzinho.
+
+328
+00:16:26.880 --> 00:16:30.440
+Vamos colocar aqui, áudio, vídeo, mídia.
+
+329
+00:16:30.580 --> 00:16:33.240
+Então, eu vou colocar ele também de forma genérica aqui,
+
+330
+00:16:33.440 --> 00:16:35.240
+.model.ts.
+
+331
+00:16:35.380 --> 00:16:38.040
+Eu vou jogar ele para cá, que eu tenho a implementação dele aqui.
+
+332
+00:16:39.700 --> 00:16:44.300
+Então, nós vamos ter um video-related field,
+
+333
+00:16:44.440 --> 00:16:48.200
+mas aqui eu nem coloquei o enum, por ter somente os dois.
+
+334
+00:16:48.340 --> 00:16:51.800
+Na verdade, eu posso colocar o que eu coloquei aqui em cima.
+
+335
+00:16:52.640 --> 00:16:53.800
+Pronto.
+
+336
+00:16:55.000 --> 00:16:57.600
+Aí, eu vou criar uma tabela de áudio, vídeo, mídia,
+
+337
+00:16:57.740 --> 00:16:59.240
+sempre no plural.
+
+338
+00:16:59.380 --> 00:17:01.700
+A mesma questão lá do UNIC,
+
+339
+00:17:02.400 --> 00:17:03.600
+mas na hora de fazer o armazenamento,
+
+340
+00:17:03.740 --> 00:17:06.300
+que vai mudar em relação ao status, que é um enum,
+
+341
+00:17:06.440 --> 00:17:08.300
+que a gente vai ter esses status dependentes,
+
+342
+00:17:08.440 --> 00:17:11.560
+processando com pleto e falha.
+
+343
+00:17:12.000 --> 00:17:15.160
+Aí, o video-related é a mesma coisa.
+
+344
+00:17:15.440 --> 00:17:18.700
+Enfim, então, a outra tabela para poder contemplar os vídeos.
+
+345
+00:17:18.840 --> 00:17:20.760
+A gente vai ver como montar isso ainda.
+
+346
+00:17:20.900 --> 00:17:23.460
+Eu vou mostrar isso aqui no capítulo,
+
+347
+00:17:23.700 --> 00:17:28.460
+mas isso aqui já, eu tenho certeza que vai gerar novas dúvidas,
+
+348
+00:17:28.700 --> 00:17:30.660
+mas já esclareceu algumas.
+
+349
+00:17:30.760 --> 00:17:35.520
+Inclusive, aqui, o encoded location, o nulo dele é true,
+
+350
+00:17:35.660 --> 00:17:37.420
+porque ele pode ser nulo.
+
+351
+00:17:39.560 --> 00:17:40.760
+Então, pronto, pessoal.
+
+352
+00:17:40.900 --> 00:17:44.060
+Feito isso aqui, vai esclarecer melhor nas próximas aulas,
+
+353
+00:17:44.200 --> 00:17:46.160
+quando a gente fizer a recuperação e a montagem disso,
+
+354
+00:17:46.300 --> 00:17:47.960
+mas vamos seguindo a nossa saga, então.
+
+355
+00:17:48.100 --> 00:17:50.160
+É isso aí e até a próxima.
+

@@ -1,0 +1,818 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.480
+Salve, 10, beleza? Conte na nossa saga que é a nossa API do catálogo.
+
+2
+00:00:03.580 --> 00:00:09.120
+Para terminar essa questão com Kafka Streams, vamos ver a implementação do consumidor com o gênero.
+
+3
+00:00:09.240 --> 00:00:11.760
+Então, já bora ver aqui o código.
+
+4
+00:00:12.700 --> 00:00:29.600
+É o código que nós utilizamos para a categoria com a diferença que nós vamos ter um event pattern, não precisa nem ser aquele kconnect que nós criamos ali,
+
+5
+00:00:29.720 --> 00:00:32.440
+por conta lá, para ele poder colocar o prefixo na frente,
+
+6
+00:00:32.580 --> 00:00:37.620
+pode ser o próprio event pattern, simplesmente puxando o genres aggregate.
+
+7
+00:00:38.200 --> 00:00:41.760
+Ele vai receber a mensagem, tanto criação quanto update,
+
+8
+00:00:41.880 --> 00:00:44.000
+nós já temos um caso de uso que processa isso.
+
+9
+00:00:44.000 --> 00:00:48.340
+Mas a questão é que o DTO aqui, que vai ser diferente,
+
+10
+00:00:48.480 --> 00:00:52.140
+então eu criei um DTO separado. Como
+
+11
+00:00:52.140 --> 00:00:56.520
+ele é idêntico ao save genre input,
+
+12
+00:00:57.160 --> 00:00:59.960
+a única diferença vai ser o operation, então
+
+13
+00:00:59.960 --> 00:01:04.180
+a gente coloca aqui uma validação nele, se é C ou se é U
+
+14
+00:01:04.180 --> 00:01:08.040
+e tudo mais, aí no payload
+
+15
+00:01:08.040 --> 00:01:11.280
+o new validation pipe, ele já valida logo de cara
+
+16
+00:01:11.280 --> 00:01:14.480
+e eu posso passar aqui a própria informação pro
+
+17
+00:01:14.480 --> 00:01:19.880
+save e general input, na verdade se eu quiser passar o save dá
+
+18
+00:01:19.880 --> 00:01:24.120
+descartando o operation, né? E aí eu tenho o separado
+
+19
+00:01:24.120 --> 00:01:28.260
+aqui pra poder fazer a exclusão. E a questão
+
+20
+00:01:28.260 --> 00:01:32.160
+é que ele vai continuar recebendo quando
+
+21
+00:01:32.160 --> 00:01:36.120
+tiver select, quando tiver um
+
+22
+00:01:36.120 --> 00:01:40.160
+create, um update, esse consumidor aqui
+
+23
+00:01:40.160 --> 00:01:44.080
+vai, na verdade esse render vai receber esses
+
+24
+00:01:44.080 --> 00:01:45.700
+eventos.
+
+25
+00:01:50.760 --> 00:01:51.120
+Eu até não vou mostrar isso, mas fica também um material adicional para vocês poderem estudar.
+
+26
+00:01:58.360 --> 00:01:59.660
+Tem como a gente fazer filter, tem como fazer filter já para evitar que o meu consumidor fique descartando mensagens.
+
+27
+00:02:08.940 --> 00:02:09.200
+Apesar disso ser bem rápido, mas eu estou utilizando os recursos necessários. Aí daria para poder trabalhar com esse conceito de fazer esse descarte aí também,
+
+28
+00:02:11.740 --> 00:02:11.860
+ou tomar outras providências.
+
+29
+00:02:13.960 --> 00:02:21.960
+Mas isso aqui já estaria de bom tamanho. Então, esse consumer, ele já fica registrado.
+
+30
+00:02:24.960 --> 00:02:25.320
+O que a gente fez aqui em questão de categoria. registrado
+
+31
+00:02:25.320 --> 00:02:28.120
+o que a gente fez aqui em questão do
+
+32
+00:02:28.120 --> 00:02:30.460
+de categoria
+
+33
+00:02:30.460 --> 00:02:32.020
+a gente colocou
+
+34
+00:02:32.020 --> 00:02:34.800
+direto aqui no for root
+
+35
+00:02:34.800 --> 00:02:40.020
+então
+
+36
+00:02:40.020 --> 00:02:41.220
+vou colocar debaixo do
+
+37
+00:02:41.220 --> 00:02:42.440
+imports
+
+38
+00:02:42.440 --> 00:02:43.800
+então aqui vai ser
+
+39
+00:02:43.800 --> 00:02:50.000
+genres consumer Vou colocar debaixo do imports. Então aqui vai ser genres, consumer.
+
+40
+00:02:50.000 --> 00:03:00.000
+Então vamos rodar aqui o npm start com o kafka.
+
+41
+00:03:00.000 --> 00:03:11.320
+Eu estou com o debug do... deixa eu tentar desativar o debug do VS Code.
+
+42
+00:03:15.320 --> 00:03:16.620
+Quero desabilitar.
+
+43
+00:03:18.000 --> 00:03:20.680
+Às vezes o VS Code dá pau assim, ó.
+
+44
+00:03:21.680 --> 00:03:26.280
+Só funciona quando você faz o rebuild de volta. Vou fazer o rebuild aqui.
+
+45
+00:03:28.040 --> 00:03:33.780
+É um bug que acontece com... na verdade até fora do dev container também. Quando
+
+46
+00:03:33.780 --> 00:03:39.960
+você ativa esse debug e fecha e reabre o VS Code, ele passa a não funcionar, você
+
+47
+00:03:39.960 --> 00:03:49.860
+reabre ele de volta, ele volta a funcionar uma vez que você desativou pronto, coloquei aqui pra poder fazer a execução, agora deu certinho
+
+48
+00:03:49.860 --> 00:03:53.140
+mostrou aqui os logs, vou até verificar aqui o Kafka
+
+49
+00:03:53.140 --> 00:03:57.260
+command que a gente tá usando, provavelmente o server com
+
+50
+00:03:57.260 --> 00:04:00.860
+o retryable do aconfluent
+
+51
+00:04:00.860 --> 00:04:06.020
+tanto faz, no final das contas o que importa é o consumidor funcionar, né?
+
+52
+00:04:06.660 --> 00:04:08.580
+Depois a gente vai organizar essas informações
+
+53
+00:04:08.580 --> 00:04:10.020
+que estão hardcoded aqui.
+
+54
+00:04:10.820 --> 00:04:12.400
+Beleza, então,
+
+55
+00:04:14.560 --> 00:04:16.300
+no caso aqui da...
+
+56
+00:04:18.300 --> 00:04:21.200
+pegar o category consumer,
+
+57
+00:04:22.580 --> 00:04:33.960
+se colocamos logs aqui, não colocamos? É bom colocar um log aqui, para
+
+58
+00:04:33.960 --> 00:04:49.640
+que a gente veja que ele está processando, né? A gente não sabe se pode acontecer um um erro ou não. Aqui eu posso... porque eu não tenho o after, vai ser o PowerPillMessage
+
+59
+00:04:49.640 --> 00:04:59.020
+ali com o string wi-fi. Show. Aí ele vai mostrar ainda ali a parte do rebalance, mas
+
+60
+00:04:59.020 --> 00:05:05.080
+dá tempo da gente fazer todo o processo agora. Então vamos lá. Estou com o meu Kafka Streams rodando,
+
+61
+00:05:05.220 --> 00:05:06.940
+Tom Gradle W Run.
+
+62
+00:05:08.860 --> 00:05:11.840
+Já estou também com a minha outra aplicação rodando.
+
+63
+00:05:13.480 --> 00:05:14.980
+Roda ela novamente aqui só.
+
+64
+00:05:16.080 --> 00:05:16.640
+Precaução.
+
+65
+00:05:18.160 --> 00:05:21.340
+E aí nós vamos criar um novo gênero.
+
+66
+00:05:21.340 --> 00:05:23.340
+Aí criou um novo gênero.
+
+67
+00:05:30.120 --> 00:05:53.400
+Agora vamos esperar aqui um log, vou até colocar um selecionado que a gente sabe quando os logs se movimentaram. Pronto. Vamos pegar aqui, primeiro, esse 63FA, só para a gente poder certificar que essa informação foi publicada.
+
+68
+00:05:54.040 --> 00:06:11.260
+Beleza. A nossa aplicação não conseguiu processar a informação corretamente e foi lá para o retry, né?
+
+69
+00:06:11.260 --> 00:06:13.500
+A gente vê que está funcionando realmente.
+
+70
+00:06:22.600 --> 00:06:40.020
+E aqui ele mostra até o descartar, porque quando a gente olha que ele fez o rebalance, ele vai descartar, ele mostrou ali, então tem o read que ele descartou, e agora ele vai fazer o processamento.
+
+71
+00:06:45.180 --> 00:06:46.580
+O índice que não existe Eu esqueci de fazer
+
+72
+00:06:46.580 --> 00:06:49.720
+Quando eu matei todos os containers
+
+73
+00:06:49.720 --> 00:06:51.160
+Ele
+
+74
+00:06:51.160 --> 00:06:55.480
+Não criou o índice aqui
+
+75
+00:06:55.480 --> 00:06:59.480
+Agora eu tenho que só olhar
+
+76
+00:06:59.480 --> 00:07:00.660
+Uma coisa em relação
+
+77
+00:07:00.660 --> 00:07:07.260
+Ao mapeamento.
+
+78
+00:07:08.400 --> 00:07:08.540
+Genre is deleted.
+
+79
+00:07:10.560 --> 00:07:11.620
+Ah, o mapeamento eu acho que eu já tinha atualizado.
+
+80
+00:07:12.540 --> 00:07:12.740
+O mapeamento estava ok.
+
+81
+00:07:15.300 --> 00:07:19.500
+Então, vou fazer aqui um put para ele poder gerar o índice com o mapeamento.
+
+82
+00:07:19.620 --> 00:07:21.400
+Beleza, então a gente tem um tratamento de erro.
+
+83
+00:07:21.460 --> 00:07:22.800
+Já foi para dead letter.
+
+84
+00:07:24.420 --> 00:07:25.380
+Infelizmente, né?
+
+85
+00:07:28.600 --> 00:07:29.120
+Aconteceu.
+
+86
+00:07:32.400 --> 00:07:37.700
+Agora vamos mandar um novo aqui.
+
+87
+00:07:37.700 --> 00:07:45.660
+E agora parece que já foi.
+
+88
+00:07:48.180 --> 00:07:49.600
+Vamos atualizar.
+
+89
+00:07:50.380 --> 00:07:51.740
+Aí o 79 está ali.
+
+90
+00:07:54.140 --> 00:07:59.240
+E ele deu erro de AntevalidationError.
+
+91
+00:08:02.540 --> 00:08:04.980
+Ele veio processar.
+
+92
+00:08:04.980 --> 00:08:07.080
+Vamos verificar se tem alguma informação
+
+93
+00:08:07.080 --> 00:08:10.440
+faltando ou discrepante, porque provavelmente
+
+94
+00:08:10.440 --> 00:08:15.840
+vou pegar essas informações aqui
+
+95
+00:08:15.840 --> 00:08:21.640
+a gente pode confirmar
+
+96
+00:08:21.640 --> 00:08:27.000
+primeiro com save a gente pode confirmar
+
+97
+00:08:27.840 --> 00:08:30.240
+primeiro com save
+
+98
+00:08:30.240 --> 00:08:31.620
+genre
+
+99
+00:08:31.620 --> 00:08:34.400
+input
+
+100
+00:08:34.400 --> 00:08:36.260
+então eu tenho
+
+101
+00:08:36.260 --> 00:08:43.180
+genre id tá certo, o name tá ok, o isactive
+
+102
+00:08:43.180 --> 00:08:45.000
+isactive está aqui embaixo
+
+103
+00:08:45.000 --> 00:08:50.000
+a gente está deixando ele ser vários formatos
+
+104
+00:08:50.000 --> 00:08:55.000
+e o CreatedAt
+
+105
+00:08:55.000 --> 00:08:58.000
+a gente também não logou o erro, que seria interessante logar
+
+106
+00:08:58.000 --> 00:09:16.480
+CategoriesId Aqui a gente pega todas as informações
+
+107
+00:09:16.480 --> 00:09:20.180
+Aí também eu fiz um save aqui também
+
+108
+00:09:20.180 --> 00:09:24.120
+Eu vou olhar exatamente o que é pra gente poder ver ali
+
+109
+00:09:24.120 --> 00:09:26.660
+Mas é só questão de erro de validação mesmo.
+
+110
+00:09:27.300 --> 00:09:30.980
+E na verdade o erro é meu mesmo, o erro bem básico aqui, né?
+
+111
+00:09:30.980 --> 00:09:37.080
+Porque ele tá dando aquele AntValidationError porque ele não tem a categoria, né?
+
+112
+00:09:38.380 --> 00:09:43.300
+Então, é claro que a gente tem que criar a categoria antes, senão não vai funcionar.
+
+113
+00:09:43.940 --> 00:09:45.420
+Então vamos fazer aqui o seguinte, ó.
+
+114
+00:09:47.000 --> 00:09:47.580
+Isso é óbvio.
+
+115
+00:09:47.940 --> 00:09:49.800
+Bom que você não passa pelo mesmo erro.
+
+116
+00:09:49.900 --> 00:09:52.740
+Então vamos criar aqui a categoria antes.
+
+117
+00:09:56.060 --> 00:10:00.420
+Aí ele fez a operação bonitinha, ela tem que constar lá no banco de dados, beleza.
+
+118
+00:10:01.240 --> 00:10:06.060
+Então agora, como já está nessa variável aqui, eu posso
+
+119
+00:10:06.060 --> 00:10:07.920
+criar o meu gênero
+
+120
+00:10:07.920 --> 00:10:08.220
+então
+
+121
+00:10:08.220 --> 00:10:14.220
+vamos aguardar
+
+122
+00:10:14.220 --> 00:10:17.740
+ele se mexer aqui
+
+123
+00:10:22.620 --> 00:10:24.200
+tomara que ele já não tenha se mexido
+
+124
+00:10:24.200 --> 00:10:25.000
+eu acho que não
+
+125
+00:10:25.000 --> 00:10:35.000
+Se ele fazer aquela análise ali e tal, ele demora pelo menos uns 5 a 10 segundos, beleza
+
+126
+00:10:35.000 --> 00:10:36.000
+Então agora...
+
+127
+00:10:37.460 --> 00:10:40.460
+Aí processou sem erro
+
+128
+00:10:40.460 --> 00:10:47.000
+Então agora a prova dos 9 é justamente consultarmos o documento.
+
+129
+00:10:47.000 --> 00:10:57.500
+Você já tem aqui o endpoint para isso, já né. O problema é justamente saber qual é
+
+130
+00:10:57.500 --> 00:11:08.580
+o... na UID a gente sabe, né. A gente sabe qual é a id que é esse aqui então aqui
+
+131
+00:11:08.580 --> 00:11:11.160
+vamos passar
+
+132
+00:11:11.160 --> 00:11:14.580
+e tá aí o nosso documento
+
+133
+00:11:15.720 --> 00:11:17.880
+genre
+
+134
+00:11:17.880 --> 00:11:20.140
+está tudo certo
+
+135
+00:11:20.140 --> 00:11:23.940
+genre name e tudo mais
+
+136
+00:11:23.940 --> 00:11:25.760
+pronto aí o caso de fazer aí já é o name e tudo mais pronto
+
+137
+00:11:25.760 --> 00:11:29.040
+aí o caso de fazer
+
+138
+00:11:29.040 --> 00:11:31.400
+para o vídeo
+
+139
+00:11:31.400 --> 00:11:33.600
+o model de vídeo
+
+140
+00:11:33.600 --> 00:11:34.780
+vamos pegar aqui o vídeo
+
+141
+00:11:34.780 --> 00:11:36.840
+ponto aggregate
+
+142
+00:11:36.840 --> 00:11:39.920
+o vídeo tem três relacionamentos
+
+143
+00:11:39.920 --> 00:11:41.920
+ele tem categoria, gênero
+
+144
+00:11:41.920 --> 00:11:42.640
+e cast member
+
+145
+00:11:42.640 --> 00:11:47.280
+para poder fazer o consumidor muito simples
+
+146
+00:11:47.280 --> 00:11:51.340
+no caso aqui do Kafka Streams
+
+147
+00:11:51.340 --> 00:11:54.480
+eu vou deixar como dever de casa pra vocês
+
+148
+00:11:54.480 --> 00:11:59.020
+vamos voltar aqui pro Streaming Aggregates Application
+
+149
+00:11:59.020 --> 00:12:05.440
+eu teria esse mesmo aqui pra transaction
+
+150
+00:12:05.440 --> 00:12:09.280
+pro vídeo
+
+151
+00:12:09.280 --> 00:12:11.400
+esse aqui seria, criaria um
+
+152
+00:12:11.400 --> 00:12:13.280
+pro vídeo, e aqui três
+
+153
+00:12:13.280 --> 00:12:14.940
+um pra categoria
+
+154
+00:12:14.940 --> 00:12:17.660
+um pra gênero
+
+155
+00:12:17.660 --> 00:12:19.080
+e outro pra cast member
+
+156
+00:12:19.080 --> 00:12:21.280
+pra poder fazer o rastreamento, é o mesmo código
+
+157
+00:12:21.280 --> 00:12:23.500
+até pra criar uma abstração
+
+158
+00:12:23.500 --> 00:12:23.820
+será?
+
+159
+00:12:24.740 --> 00:12:26.740
+dá pra fazer algumas coisas no Java
+
+160
+00:12:26.740 --> 00:12:30.220
+Criar somente uma classe
+
+161
+00:12:30.220 --> 00:12:31.800
+Acho que ficaria bagunçado
+
+162
+00:12:31.800 --> 00:12:34.840
+Enfim, aí seria outra seara, né?
+
+163
+00:12:34.920 --> 00:12:36.220
+Você consegue fazer isso
+
+164
+00:12:36.220 --> 00:12:37.720
+Criar aqui uma topologia
+
+165
+00:12:37.720 --> 00:12:38.860
+A gente teria algo assim, ó
+
+166
+00:12:38.860 --> 00:12:41.000
+Video aggregate
+
+167
+00:12:41.000 --> 00:12:44.220
+Topology
+
+168
+00:12:44.220 --> 00:12:48.320
+Config aggregate topology config
+
+169
+00:12:48.320 --> 00:12:51.840
+e aí
+
+170
+00:12:51.840 --> 00:12:55.960
+poderia rodar os dois ao mesmo tempo.
+
+171
+00:12:56.860 --> 00:12:59.800
+Aí entrariam outras questões, pode colocar multitread,
+
+172
+00:12:59.900 --> 00:13:03.980
+multiprocessos, para poder processar mais rápido, isso aí vai de acordo
+
+173
+00:13:03.980 --> 00:13:06.100
+com o que é necessário, mas a gente consegue fazer
+
+174
+00:13:06.100 --> 00:13:07.760
+toda essa situação
+
+175
+00:13:07.760 --> 00:13:09.900
+então, é isso pessoal, né
+
+176
+00:13:09.900 --> 00:13:11.340
+que legal todo esse
+
+177
+00:13:11.340 --> 00:13:13.840
+conhecimento
+
+178
+00:13:13.840 --> 00:13:15.900
+então, estude
+
+179
+00:13:15.900 --> 00:13:17.940
+bastante isso aí, recomendo
+
+180
+00:13:17.940 --> 00:13:19.000
+que você brinque
+
+181
+00:13:19.000 --> 00:13:21.900
+mesmo que você não vá utilizar, se você não está
+
+182
+00:13:21.900 --> 00:13:23.820
+utilizando Kafka nesse
+
+183
+00:13:23.820 --> 00:13:26.220
+momento agora, tenho certeza que
+
+184
+00:13:26.220 --> 00:13:28.360
+vai te dar mais conhecimento em Java,
+
+185
+00:13:28.860 --> 00:13:30.240
+você vai entender mais esse conceito
+
+186
+00:13:30.240 --> 00:13:32.340
+de stream, que é um conceito que existe
+
+187
+00:13:32.340 --> 00:13:34.040
+no próprio Node,
+
+188
+00:13:34.520 --> 00:13:36.220
+existe no Java que está sendo utilizado
+
+189
+00:13:36.220 --> 00:13:38.400
+ali também, fora da questão de Kafka,
+
+190
+00:13:38.820 --> 00:13:39.660
+são conceitos
+
+191
+00:13:39.660 --> 00:13:42.260
+se você quer ser um profissional qualificado,
+
+192
+00:13:42.860 --> 00:13:44.340
+você tem que saber lidar.
+
+193
+00:13:44.660 --> 00:13:48.840
+Você vai saber conversar mais sobre isso, você vai ter contato com outras pessoas
+
+194
+00:13:48.840 --> 00:13:53.400
+e vai ter confiança no que você está falando, enfim.
+
+195
+00:13:53.400 --> 00:14:01.240
+Você vai evoluir como profissional e pense que várias outras pessoas,
+
+196
+00:14:01.800 --> 00:14:06.060
+muitas pessoas no mercado não estão preocupadas com isso,
+
+197
+00:14:06.200 --> 00:14:07.820
+só querem saber o básico.
+
+198
+00:14:08.180 --> 00:14:10.060
+É isso aqui que vai diferir você.
+
+199
+00:14:10.860 --> 00:14:13.620
+Eu costumo falar que conhecimento nunca a gente joga fora.
+
+200
+00:14:13.720 --> 00:14:15.540
+Mesmo que isso aqui você não vá usar o Kafka,
+
+201
+00:14:16.100 --> 00:14:19.420
+só isso aqui já vai te dar conhecimento que vai te ajudar em muitas outras coisas
+
+202
+00:14:19.420 --> 00:14:21.260
+no que você faz no seu dia a dia.
+
+203
+00:14:21.680 --> 00:14:23.620
+Então, maravilha, vamos evoluir nossa saga.
+
+204
+00:14:23.780 --> 00:14:25.260
+É isso aí e até a próxima.
+

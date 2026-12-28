@@ -1,0 +1,1062 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.320
+Olá, seja muito bem-vindo a mais uma aula aqui do nosso curso e na aula de hoje nós
+
+2
+00:00:04.320 --> 00:00:08.960
+iremos finalmente implementar a loja de processamento de cada mensagem recebida
+
+3
+00:00:08.960 --> 00:00:12.080
+aqui deste tópico, tá? Porém, antes de nós de fato começarmos com a
+
+4
+00:00:12.080 --> 00:00:15.440
+implementação, eu gostaria de fazer simplesmente um adendo em relação à
+
+5
+00:00:15.440 --> 00:00:20.800
+aula anterior, que talvez você esteja aí já se perguntando o que que acontece no
+
+6
+00:00:20.800 --> 00:00:25.000
+momento em que nós recebermos um cancellation request aqui através do nosso
+
+7
+00:00:25.000 --> 00:00:28.920
+stop in token, uma vez que nós estamos com o auto-commit
+
+8
+00:00:28.920 --> 00:00:33.160
+habilitado aqui para o nosso consumidor. Bom, no momento em que nós recebermos
+
+9
+00:00:33.160 --> 00:00:37.080
+esse cancellation request, pode ser que nós já tenhamos processado várias
+
+10
+00:00:37.080 --> 00:00:41.200
+mensagens que já tenham sido marcadas como processadas, ou seja, nós já
+
+11
+00:00:41.200 --> 00:00:45.920
+tenhamos dado o store offset, porém elas ainda não tenham sido comitadas, tá?
+
+12
+00:00:45.920 --> 00:00:50.680
+Lembrando que o intervalo padrão de commit das mensagens é de 5 segundos
+
+13
+00:00:51.040 --> 00:00:55.040
+quando nós habilitamos o auto-commit, tá? Esse valor, claro, pode ser alterado, mas
+
+14
+00:00:55.040 --> 00:00:59.240
+vamos imaginar que é 5 segundos. Bom, houve uma solicitação, se passaram 3
+
+15
+00:00:59.240 --> 00:01:03.000
+segundos depois do último processo de commit e houve uma solicitação de
+
+16
+00:01:03.000 --> 00:01:07.720
+cancellation request aqui para a nossa aplicação. Nesse momento, nós vamos sair
+
+17
+00:01:07.720 --> 00:01:12.400
+do while, tá? Existem várias mensagens que ainda não foram comitadas, porém, nós
+
+18
+00:01:12.400 --> 00:01:17.200
+temos o consumer close aqui, que no momento em que nós damos esse close, o
+
+19
+00:01:17.280 --> 00:01:22.680
+nosso cliente, ele envia o commit, né, o commit request lá para o Kafka, dizendo
+
+20
+00:01:22.680 --> 00:01:29.440
+que todas essas mensagens, até esse offset aqui, até o offset marcado como o
+
+21
+00:01:29.440 --> 00:01:33.760
+último offset que foi processado, né, foram processados e, de fato, você pode
+
+22
+00:01:33.760 --> 00:01:37.160
+salvar esse offset. Na hora que outro consumidor pegar essa
+
+23
+00:01:37.160 --> 00:01:41.280
+partição, se inscrever nessa partição, ele vai começar a ler a partir dessa
+
+24
+00:01:41.280 --> 00:01:46.120
+última mensagem processada, tá? Por isso que eu disse que o consumer close é
+
+25
+00:01:46.120 --> 00:01:51.120
+muito importante. O close, ele faz o commit de todas as mensagens processadas
+
+26
+00:01:51.120 --> 00:01:57.200
+até aquele momento, mesmo com o auto-commit habilitado, certo? Então, algo
+
+27
+00:01:57.200 --> 00:02:01.200
+muito importante que não pode ser negligenciado. Beleza, vamos lá, vamos
+
+28
+00:02:01.200 --> 00:02:05.920
+começar aqui com o processamento das nossas mensagens, tá? Nós vamos fazer o
+
+29
+00:02:05.920 --> 00:02:10.360
+seguinte, a primeira coisa que nós precisamos fazer é obter uma instância
+
+30
+00:02:10.360 --> 00:02:14.840
+do nosso consumer result, uma instância de consumer result, né, na verdade, nós vamos
+
+31
+00:02:14.840 --> 00:02:20.560
+chamar o nosso consumer e nós vamos chamar o método consume, tá?
+
+32
+00:02:20.560 --> 00:02:25.000
+Consume. Opa, se eu conseguir digitar aqui, né,
+
+33
+00:02:25.000 --> 00:02:30.440
+consume. Beleza, se nós quisermos, nós não precisamos passar nenhum parâmetro
+
+34
+00:02:30.440 --> 00:02:34.840
+aqui para esse cara, tá? Porém, eu gostaria de passar um parâmetro aqui que
+
+35
+00:02:34.840 --> 00:02:40.000
+seria o tempo em que nós, o tempo que nós vamos esperar até que haja alguma
+
+36
+00:02:40.000 --> 00:02:44.600
+mensagem para ser consumida, tá? Então, eu vou colocar aqui time span e eu vou
+
+37
+00:02:44.600 --> 00:02:55.240
+colocar from seconds, 30 e eu vou colocar aqui o millisecond, tá? E o que significa
+
+38
+00:02:55.240 --> 00:02:59.200
+isso aqui? No momento em que nós pedirmos para o Kafka nos entregar uma
+
+39
+00:02:59.200 --> 00:03:03.640
+mensagem a partir daquele offset, caso não haja nenhuma mensagem para aquele
+
+40
+00:03:03.640 --> 00:03:07.440
+offset específico, nós vamos aguardar até 30 segundos até que
+
+41
+00:03:07.440 --> 00:03:12.840
+apareça uma mensagem. Caso não apareça nenhuma mensagem até esses 30 segundos,
+
+42
+00:03:12.840 --> 00:03:18.680
+nós vamos sair daqui, esse consume ele vai ser desbloqueado, né? Nossa thread vai
+
+43
+00:03:18.680 --> 00:03:23.400
+ser desbloqueada e nós vamos passar para outra iteração do while, tá? E nós vamos
+
+44
+00:03:23.400 --> 00:03:29.440
+dar um outro consume. Então, beleza, nós poderíamos manter aqui zero, que se eu não
+
+45
+00:03:29.440 --> 00:03:32.920
+me engano, ele vai manter esse consume bloqueado até que haja uma mensagem,
+
+46
+00:03:32.920 --> 00:03:38.200
+então, infinitamente. Nós podemos também passar um cancellation token, tá? Ou seja,
+
+47
+00:03:38.520 --> 00:03:44.800
+interromper o consume no momento em que houver um cancellation request, tá? Caso não
+
+48
+00:03:44.800 --> 00:03:49.240
+haja nenhuma mensagem lá para ser consumida, mas eu gostaria de deixar aqui
+
+49
+00:03:49.240 --> 00:03:54.280
+com esse tempo aqui para que de tempos em tempos a gente chame esse consume aqui,
+
+50
+00:03:54.280 --> 00:03:58.080
+a gente fique nesse loop até que um cancellation request seja entregue, tá?
+
+51
+00:03:58.080 --> 00:04:05.160
+Na verdade, eu até testei passando esse stop token aqui, mas por algum motivo o
+
+52
+00:04:05.160 --> 00:04:09.640
+consume não estava sendo liberado quando eu enviava um cancellation request, tá?
+
+53
+00:04:09.640 --> 00:04:16.120
+Então, eu achei melhor manter dessa forma aqui com esses 30 segundos, porém, nós
+
+54
+00:04:16.120 --> 00:04:20.440
+temos um problema que nós não temos um consume assim que para o cliente do Kafka,
+
+55
+00:04:20.440 --> 00:04:26.040
+tá? O que que significa? No momento em que nós dermos um consume, a thread será
+
+56
+00:04:26.040 --> 00:04:31.560
+bloqueada. Então, nós teremos um bloqueio da nossa thread e ela ficará ociosa,
+
+57
+00:04:31.560 --> 00:04:36.720
+esperando uma mensagem até que haja uma mensagem ou até que esse tempo aqui
+
+58
+00:04:36.720 --> 00:04:40.400
+passe. Isso aqui é um problema bem grande, inclusive, para os nossos testes, tá?
+
+59
+00:04:40.400 --> 00:04:47.160
+Porque no momento em que nós subimos o nosso teste server, todo o processamento
+
+60
+00:04:47.160 --> 00:04:51.800
+acontece em uma única thread, né? O processamento de inicialização de todos
+
+61
+00:04:51.800 --> 00:04:58.240
+os hosted services e da própria API e no momento em que ele começa a consumir, ele
+
+62
+00:04:58.240 --> 00:05:02.320
+vai liberar a thread e aí a nossa aplicação ela fica parada, os nossos testes eles não
+
+63
+00:05:02.320 --> 00:05:06.880
+rodam, tá? E nós precisamos que a thread seja liberada para que a gente vá lá e
+
+64
+00:05:06.880 --> 00:05:11.360
+envia uma mensagem para o Kafka, então, todo o processamento ocorra, tá? E uma
+
+65
+00:05:11.360 --> 00:05:16.160
+forma da gente resolver esse problema, da gente não ter a thread bloqueada, é nós
+
+66
+00:05:16.160 --> 00:05:23.760
+fazermos o seguinte, eu vou dar um await aqui, vou dar um task.run e aí aqui sim eu
+
+67
+00:05:23.760 --> 00:05:31.360
+vou passar o nosso consumer, tá? Consumer.consume, vou passar aqui de novo,
+
+68
+00:05:31.360 --> 00:05:38.560
+acabou apagando aqui, deixa eu passar aqui 30 segundos e eu vou passar aqui
+
+69
+00:05:38.560 --> 00:05:43.120
+como segundo parâmetro o stopToken, tá? Então, dessa forma, quando houver um
+
+70
+00:05:43.120 --> 00:05:48.040
+cancellationRequest, esse task.run aqui vai ser interrompido, nós vamos parar de
+
+71
+00:05:48.040 --> 00:05:52.320
+consumir a mensagem, tá? Nós temos um erro aqui, deixa eu ver se eu consigo
+
+72
+00:05:52.320 --> 00:06:01.840
+ver qual que é o problema, deixa eu verificar aqui,
+
+73
+00:06:04.000 --> 00:06:09.520
+ah sim, a assinatura, né, do método, nós precisamos passar uma action, né? Nós
+
+74
+00:06:09.520 --> 00:06:13.360
+precisamos passar uma function aqui para dentro do nosso task.run. Então, beleza,
+
+75
+00:06:13.360 --> 00:06:18.000
+dessa forma aqui nós já liberamos a nossa thread e agora com o consumer.result
+
+76
+00:06:18.000 --> 00:06:23.520
+nós podemos fazer o seguinte, nós podemos verificar se consumer.result for
+
+77
+00:06:23.520 --> 00:06:28.680
+igual a NULL, que significa que nós atingimos os 30 segundos aqui, porém
+
+78
+00:06:28.680 --> 00:06:34.320
+não teve nenhuma mensagem, nós não recebemos nenhuma mensagem, ou então
+
+79
+00:06:34.320 --> 00:06:41.280
+consumer.result is Partition EOF, ou seja, nós alcançamos o final da partição, não
+
+80
+00:06:41.280 --> 00:06:49.480
+recebemos nenhuma mensagem, ou Stopping Token is CancellationRequest, tá? Continue.
+
+81
+00:06:49.480 --> 00:06:54.600
+Na verdade, eu acho que se eu não me engano, caso atinja os 30 milissegundos
+
+82
+00:06:54.600 --> 00:07:00.000
+e não haja nenhuma mensagem para ser consumida,
+
+83
+00:07:00.000 --> 00:07:04.080
+não sei se eu falei 30 milissegundos ou 30 segundos, né? Na verdade são 30 segundos, tá?
+
+84
+00:07:04.080 --> 00:07:08.520
+Então, caso eu fale errado, você entende que são 30 segundos aqui.
+
+85
+00:07:08.520 --> 00:07:13.920
+Caso atinja esses 30 segundos, se eu não me engano, nós vamos receber uma instância de
+
+86
+00:07:13.920 --> 00:07:18.400
+consumer.result diferente de NULL, onde essa condição aqui vai ser verdadeira, tá?
+
+87
+00:07:18.400 --> 00:07:23.800
+Essa condição aqui que eu coloquei como NULL, só para garantir, tá? Só uma garantia, eu acho
+
+88
+00:07:23.800 --> 00:07:27.960
+que a gente pode cair nesse caso aqui no momento em que nós recebermos um
+
+89
+00:07:27.960 --> 00:07:32.200
+Stopping Token, tá? Nós vamos receber uma solicitação de cancelamento da
+
+90
+00:07:32.200 --> 00:07:36.920
+execução desse processo e aí nós podemos sair desse consumer aqui sem nós
+
+91
+00:07:36.920 --> 00:07:41.000
+recebermos o consumer.result, tá? É por isso que nós checamos esse NULL e essa outra
+
+92
+00:07:41.000 --> 00:07:47.000
+condição aqui é para o caso os 30 segundos se passarem sem que haja nenhuma mensagem, tá?
+
+93
+00:07:47.000 --> 00:07:51.440
+E nós verificamos aqui também se foi solicitado um cancelation request. Então,
+
+94
+00:07:51.440 --> 00:07:55.520
+nós colocamos aqui todas as condições possíveis para que a gente saia dessa
+
+95
+00:07:55.520 --> 00:08:00.640
+condição, tá? Para que a gente saia desse loop, na verdade. Então, nesse caso, continue.
+
+96
+00:08:00.640 --> 00:08:06.400
+Caso seja um cancelation request, na hora que nós voltarmos aqui para o while, ele vai
+
+97
+00:08:06.400 --> 00:08:11.560
+ficar em while, tá? Para as outras duas condições aqui, nós vamos simplesmente
+
+98
+00:08:11.560 --> 00:08:16.600
+voltar a tentar consumir a mensagem. Então, beleza. Agora, com a mensagem em mãos, nós
+
+99
+00:08:16.600 --> 00:08:20.440
+faremos o seguinte. Nós vamos criar um outro método aqui para ficar um pouco
+
+100
+00:08:20.440 --> 00:08:27.520
+mais organizado. Será o método private, será o método assíncrono, que nós chamaremos de
+
+101
+00:08:27.520 --> 00:08:37.000
+método message-assync, beleza? E esse cara aqui, ele vai receber um message de string
+
+102
+00:08:37.000 --> 00:08:45.200
+string, onde o primeiro parâmetro aqui é o tipo da nossa key e o segundo parâmetro é o
+
+103
+00:08:45.200 --> 00:08:49.680
+tipo da nossa mensagem, tá? Nós vamos colocar aqui message, nós vamos colocar
+
+104
+00:08:49.680 --> 00:08:54.200
+cancelation token e cancelation token. E aqui dentro, de fato, estará a lógica de
+
+105
+00:08:54.200 --> 00:08:58.240
+implementamento dessa mensagem. E, bom, como eu já expliquei em alguma das aulas
+
+106
+00:08:58.240 --> 00:09:02.760
+anteriores, nós precisamos criar um scope primeiro e, a partir desse scope, nós vamos
+
+107
+00:09:02.760 --> 00:09:07.600
+obter uma instância do mediator. Então, vamos lá. Vamos dar um using var scope é
+
+108
+00:09:07.600 --> 00:09:14.480
+igual a serviceProvider createScope. Perfeito. Agora, com o scope em mãos,
+
+109
+00:09:14.480 --> 00:09:23.720
+mediator scope serviceProvider e nós podemos dar um getRequiredService
+
+110
+00:09:23.720 --> 00:09:31.760
+passando aqui a nossa interface, a imediator. Ótimo. Bom, agora nós já temos aqui o nosso
+
+111
+00:09:31.760 --> 00:09:35.800
+serviço, o único serviço que nós precisamos para essa chamada, para esses
+
+112
+00:09:35.800 --> 00:09:40.160
+use cases que nós teremos aqui dentro do random message. Porém, primeiro nós
+
+113
+00:09:40.160 --> 00:09:45.960
+vamos fazer um deserialize da mensagem, tá? Então, vamos lá. Nós vamos ter aqui o nosso
+
+114
+00:09:45.960 --> 00:09:55.120
+messageModel, nós vamos chamar o JSON serializer, serializer em systemtext.json,
+
+115
+00:09:55.120 --> 00:10:00.400
+tá? Nós vamos usar o systemtext, nós vamos chamar o deserialize e aqui nós
+
+116
+00:10:00.400 --> 00:10:05.560
+vamos deserializar para messageModel, que foi o model que nós criamos nas aulas
+
+117
+00:10:05.560 --> 00:10:11.200
+anteriores e aqui passando o categoria payload model, tá? E a única coisa que
+
+118
+00:10:11.200 --> 00:10:17.480
+nós precisamos passar aqui é o nosso message.value. Em aulas posteriores nós
+
+119
+00:10:17.480 --> 00:10:22.760
+iremos criar, na verdade, algumas opções customizadas de deserialização, tá? Porque
+
+120
+00:10:22.760 --> 00:10:25.920
+nós teremos um probleminha aqui se nós utilizarmos as opções default de
+
+121
+00:10:25.920 --> 00:10:29.360
+deserialização. Porém, por enquanto, vamos manter dessa forma aqui para que a
+
+122
+00:10:29.360 --> 00:10:33.600
+gente acompanhe primeiro essa lógica de consumo. Agora que nós já temos o nosso
+
+123
+00:10:33.600 --> 00:10:39.960
+messageModel, nós precisamos verificar se esse evento, ou qual é a operação
+
+124
+00:10:39.960 --> 00:10:44.240
+relacionada a este evento, tá? A operação que aconteceu lá no banco de dados. Se
+
+125
+00:10:44.240 --> 00:10:50.320
+essa mensagem é uma mensagem de criação de registro, de atualização, de exclusão ou de
+
+126
+00:10:50.320 --> 00:10:54.160
+leitura que acontece no momento do snapshot, tá? Para isso nós vamos ter aqui
+
+127
+00:10:54.160 --> 00:10:59.200
+um switch statement e nós vamos utilizar como expression o nosso
+
+128
+00:10:59.200 --> 00:11:05.080
+messageModel.payload. Vamos só dizer aqui que esse messageModel, nós sabemos que ele é
+
+129
+00:11:05.080 --> 00:11:10.840
+diferente de nulo, tá? Eu acabei adicionando alguma coisa aqui, um bookmark aqui, que eu
+
+130
+00:11:10.840 --> 00:11:16.960
+na verdade nem sei como é que tira, mas beleza. Deixa eu verificar aqui, depois eu dou uma
+
+131
+00:11:16.960 --> 00:11:24.200
+olhada aqui. Então, payload.operation. Deixa eu colocar operation aqui, que dessa
+
+132
+00:11:24.200 --> 00:11:30.160
+forma nós estamos conseguindo utilizar o nosso enum. Case messageModel.operation.forCreate
+
+133
+00:11:30.160 --> 00:11:38.840
+ou, né, nós vamos ter o mesmo comportamento aqui, caso seja read e o
+
+134
+00:11:38.840 --> 00:11:46.160
+mesmo comportamento também, caso seja update, tá? Em todos esses casos, nós vamos
+
+135
+00:11:46.160 --> 00:11:52.040
+chamar o nosso useCase safeCategory, tá? Esse cara, ele é indepotente, ou seja,
+
+136
+00:11:52.040 --> 00:11:56.000
+ele vai enviar a mesma mensagem várias vezes, que ele vai processar sem nenhum
+
+137
+00:11:56.000 --> 00:12:00.840
+problema, tá? Uma vez que nós temos a chave ali, caso já haja uma categoria com
+
+138
+00:12:00.840 --> 00:12:05.360
+aquela chave no nosso banco de dados, essa categoria será atualizada, caso não
+
+139
+00:12:05.360 --> 00:12:10.800
+exista, essa categoria será criada, tá? A operação de read, relembrando, é a operação
+
+140
+00:12:10.800 --> 00:12:15.680
+de snapshot que acontece no momento em que o nosso conector, o Debian, se
+
+141
+00:12:15.680 --> 00:12:21.480
+conecta ao MySQL e começa a enviar as mensagens ou os eventos para o Kafka, tá?
+
+142
+00:12:21.480 --> 00:12:25.160
+Nesse momento ele tira o snapshot do banco de dados. Então, beleza, nós já temos
+
+143
+00:12:25.160 --> 00:12:30.680
+aqui os nossos três cases, né, que vão ter o processamento de forma bem
+
+144
+00:12:30.680 --> 00:12:35.520
+semelhante e nós vamos criar aqui uma variável saveInput, que será o nosso
+
+145
+00:12:35.520 --> 00:12:41.280
+messageModel, payload e aqui nós vamos acessar o after, tá? Em todos esses
+
+146
+00:12:41.280 --> 00:12:46.000
+eventos, a mensagem que nós queremos obter, o payload da mensagem que nós
+
+147
+00:12:46.000 --> 00:12:50.240
+queremos obter está no campo after e nós teremos aqui uma chamada
+
+148
+00:12:50.240 --> 00:12:54.360
+ao toSaveCategoryInput, que foi o método que nós criamos aqui para o
+
+149
+00:12:54.360 --> 00:12:58.720
+nosso model, tá? E agora, simplesmente, basta nós chamarmos o nosso mediator,
+
+150
+00:12:58.720 --> 00:13:06.160
+passarmos o send com o saveInput e o nosso cancelationToken e dar um break
+
+151
+00:13:06.160 --> 00:13:11.600
+aqui ao final. Perfeito. Agora, a última condição que nós precisamos verificar é
+
+152
+00:13:11.600 --> 00:13:16.960
+o case do delete. Então, nós vamos ter aqui o delete e nós vamos ter agora um
+
+153
+00:13:16.960 --> 00:13:21.360
+deleteInput, tá? Fazendo algo bem semelhante com o que nós fizemos aqui,
+
+154
+00:13:21.360 --> 00:13:26.280
+porém, agora, ao invés de nós acessarmos o after, nós precisamos acessar o before, tá?
+
+155
+00:13:26.280 --> 00:13:29.760
+Porque, no caso do delete, nós não temos nada no after porque o registro foi
+
+156
+00:13:29.760 --> 00:13:35.720
+excluído. ToDeleteCategoryInput, beleza, e nós iremos chamar novamente o
+
+157
+00:13:35.720 --> 00:13:41.680
+mediator, passando esse deleteInput e o nosso cancelationToken, opa,
+
+158
+00:13:41.840 --> 00:13:47.920
+cancelationToken. Nós vamos dar um break aqui novamente e agora nós teremos aqui o
+
+159
+00:13:47.920 --> 00:13:51.880
+caso default, caso a operação não seja nenhuma dessas, tá? O que não deveria
+
+160
+00:13:51.880 --> 00:13:54.200
+acontecer, portanto, nesse caso, nós vamos,
+
+161
+00:13:54.200 --> 00:13:59.040
+simplesmente, logar uma mensagem de erro e sair, tá? Então, nós vamos colocar aqui em
+
+162
+00:13:59.040 --> 00:14:04.440
+validOperation a operação que nós recebemos, seja ela qual for, que vem do
+
+163
+00:14:04.440 --> 00:14:08.680
+messageModelPayloadOperation, tá? Eu acho que faz até mais sentido nós
+
+164
+00:14:08.680 --> 00:14:14.320
+colocarmos o OP aqui, para que, caso a gente receba algum OP diferente do que a
+
+165
+00:14:14.320 --> 00:14:17.480
+gente já definiu ali no nosso mapeamento para o Zenon, a gente consiga
+
+166
+00:14:17.480 --> 00:14:22.320
+logar ele aqui, beleza? Então, é isso. O processamento da nossa mensagem é
+
+167
+00:14:22.320 --> 00:14:26.800
+exatamente esse daqui, tá? Algo que nós precisamos estar atentos é a questão das
+
+168
+00:14:26.800 --> 00:14:32.520
+exceções, tá? Para o caso aqui do delete, por exemplo, nós lançamos uma exceção
+
+169
+00:14:32.520 --> 00:14:37.360
+quando um determinado ID não existe. Isso não deveria acontecer, tá? Mas, caso
+
+170
+00:14:37.360 --> 00:14:42.240
+aconteça, basta nós ignorarmos, tá? Caso aconteça, significa que, por algum
+
+171
+00:14:42.240 --> 00:14:45.800
+motivo, nós não temos o registro no banco de dados e, como é uma operação de
+
+172
+00:14:45.800 --> 00:14:50.320
+delete, esse é, justamente, o resultado que nós esperamos, tá? Então, nós, inclusive,
+
+173
+00:14:50.320 --> 00:14:53.840
+podemos colocar aqui um try,
+
+174
+00:14:53.840 --> 00:15:05.240
+um try, e um catch aqui, né? Catch, beleza?
+
+175
+00:15:07.960 --> 00:15:13.120
+Beleza, eu vou colocar aqui, nós queremos dar um catch, simplesmente, no not found,
+
+176
+00:15:13.120 --> 00:15:21.000
+tá? Not found exception, nós vamos passar um ex aqui e vamos dar um logger, tá? Eu
+
+177
+00:15:21.000 --> 00:15:28.440
+vou logar aqui como erro, vou passar o ex e vou dizer aqui, category
+
+178
+00:15:28.440 --> 00:15:36.840
+not found, tá? Nós podemos passar aqui, talvez, a mensagem, vamos passar um
+
+179
+00:15:36.840 --> 00:15:42.680
+ex aqui, para que a gente saiba qual foi a mensagem que nós recebemos, tá? Aí nós
+
+180
+00:15:42.680 --> 00:15:48.720
+podemos pegar o próprio message, ponto velho, tá? E a gente loga a mensagem
+
+181
+00:15:48.720 --> 00:15:54.920
+inteira, dessa forma. Bom, e beleza, é isso aqui que nós precisávamos fazer, tá? É
+
+182
+00:15:54.920 --> 00:15:58.800
+claro que esse método aqui pode ser melhorado, tá? Porém, eu não vou refatorar
+
+183
+00:15:58.800 --> 00:16:03.440
+ele nesse exato momento, depois, até porque depois eu gostaria de fazer uma
+
+184
+00:16:03.440 --> 00:16:07.920
+preocupação maior aqui. Eu gostaria de ter uma forma de nós, simplesmente, a
+
+185
+00:16:07.920 --> 00:16:14.240
+partir desse momento, nos preocuparmos com essa lógica de implementação aqui, tá?
+
+186
+00:16:14.240 --> 00:16:18.400
+Essa lógica de implementação seria a única coisa com a qual nós nos
+
+187
+00:16:18.400 --> 00:16:22.080
+preocuparíamos. Aí, no momento de nós configurarmos as injeções de
+
+188
+00:16:22.080 --> 00:16:28.120
+dependências, nós simplesmente diríamos o seguinte, olha, para esse tópico aqui, esse
+
+189
+00:16:28.120 --> 00:16:32.680
+é o message handler, quando essa condição for verdadeira, tá? Então, nós vamos
+
+190
+00:16:32.680 --> 00:16:36.640
+trabalhar em algo nesse sentido, porém, será para as próximas sessões aí, para os
+
+191
+00:16:36.640 --> 00:16:43.000
+próximos, para os próximos capítulos, vamos dizer. E bom, uma outra coisa que nós
+
+192
+00:16:43.000 --> 00:16:48.120
+devemos pensar também é o seguinte, em caso de algum erro genérico, tá? Algum
+
+193
+00:16:48.120 --> 00:16:52.480
+erro que nós não estamos prevendo aqui. Vamos supor, um problema de conexão com
+
+194
+00:16:52.480 --> 00:16:58.120
+o Elasticsearch, tá? Uma instabilidade na nossa rede. O que deve acontecer? Bom, uma
+
+195
+00:16:58.440 --> 00:17:04.520
+das estratégias mais comuns que eu tenho visto, com as quais eu já trabalhei, foi a
+
+196
+00:17:04.520 --> 00:17:11.400
+estratégia de tópicos de retry, tá? Então, nós vamos ter ali outros tópicos, tá? Para
+
+197
+00:17:11.400 --> 00:17:14.600
+cada um dos tópicos que nós teremos aqui na nossa aplicação, nós teremos outros
+
+198
+00:17:14.600 --> 00:17:19.960
+tópicos para retry. Então, no momento em que nós tivermos alguma exceção aqui, que
+
+199
+00:17:19.960 --> 00:17:24.160
+seja de rede, que seja algum problema que nós não prevemos, que não seja uma
+
+200
+00:17:24.160 --> 00:17:27.760
+exceção de negócio, tá? Porque se exceção de negócio, não faz sentido nós
+
+201
+00:17:27.760 --> 00:17:31.200
+tratarmos, tá? Nós temos que verificar isso à parte. Não faz sentido nós
+
+202
+00:17:31.200 --> 00:17:34.960
+tentarmos novamente, porque da próxima vez que nós tentarmos, com certeza vai dar
+
+203
+00:17:34.960 --> 00:17:39.560
+erro de novo, já que às vezes é alguma string mal formatada, algum valor que tem
+
+204
+00:17:39.560 --> 00:17:43.240
+uma regra de negócio por trás que não permite aquele valor, ou algo do tipo, tá?
+
+205
+00:17:43.240 --> 00:17:47.520
+Geralmente não faz sentido nós retentarmos nesses casos, tá? Porém, algum
+
+206
+00:17:47.520 --> 00:17:51.800
+problema de rede, por exemplo, nós podemos tentar dois segundos depois e pode ser
+
+207
+00:17:51.920 --> 00:17:58.320
+essa mensagem com sucesso, tá? Nesse caso, uma das abordagens é o seguinte, nós
+
+208
+00:17:58.320 --> 00:18:04.080
+iríamos reenviar essa mensagem para um segundo tópico. E esse será um tópico
+
+209
+00:18:04.080 --> 00:18:07.920
+simplesmente para receber esses retries, tá? Essas tentativas, essas mensagens que não
+
+210
+00:18:07.920 --> 00:18:13.520
+foram processadas ainda. E aí nós teremos um outro consumidor para esse tópico de
+
+211
+00:18:13.520 --> 00:18:19.440
+retry, que recebe essa mensagem, aguarda dois segundos e tenta processá-la
+
+212
+00:18:19.440 --> 00:18:24.840
+novamente. Caso não aconteça o processo com sucesso, o processamento com sucesso,
+
+213
+00:18:24.840 --> 00:18:30.120
+nós podemos ter esse consumidor enviando essa mensagem para um terceiro tópico, que
+
+214
+00:18:30.120 --> 00:18:34.520
+agora vai esperar quatro segundos, por exemplo, quatro ou seis segundos, e vai
+
+215
+00:18:34.520 --> 00:18:39.680
+tentar novamente. E nós podemos ter quantos retries nós precisamos, né? Até cinco,
+
+216
+00:18:39.680 --> 00:18:45.640
+seis retries, caso seja necessário. Mas no final, pode ser algum erro que, de fato,
+
+217
+00:18:45.640 --> 00:18:49.920
+não compensa fazer o retry, que não tem como, né? E aí, nesse caso, nós vamos ter
+
+218
+00:18:49.920 --> 00:18:55.120
+um outro tópico, um último tópico, que será um tópico de Dead Letter Queue, DLQ,
+
+219
+00:18:55.120 --> 00:19:00.240
+que também é muito comum, e nós enviamos essa mensagem que não foi processada para
+
+220
+00:19:00.240 --> 00:19:05.080
+esse tópico, para que a gente depois verifique manualmente, tenha um processo ali, que nós
+
+221
+00:19:05.080 --> 00:19:09.640
+vamos entender o que aconteceu com essas mensagens, tá? Então, geralmente, essas são as estratégias.
+
+222
+00:19:09.760 --> 00:19:16.240
+Então, é muito simples. Nós teríamos aqui um try-catch, e dentro desse catch, nós iríamos
+
+223
+00:19:16.240 --> 00:19:22.520
+fazer a produção dessa mensagem para esse tópico de retry, tá? Eu imagino que, muito
+
+224
+00:19:22.520 --> 00:19:29.280
+provavelmente, nós não vamos exemplificar aqui, tá? Até porque é simples, e talvez não agregaria
+
+225
+00:19:29.280 --> 00:19:33.960
+muito, tá? Os conceitos de simplesmente produzir uma mensagem, que nós já vimos como nós
+
+226
+00:19:33.960 --> 00:19:38.720
+produzimos mensagem lá nos nossos testes end-to-end, e consumo de mensagens é exatamente a mesma coisa
+
+227
+00:19:38.760 --> 00:19:44.040
+que nós estamos fazendo aqui, tá? Então, talvez a gente não faça isso, mas que já fique entendido
+
+228
+00:19:44.040 --> 00:19:49.040
+para você, quando você precisar de uma estratégia de retry, você pode usar essa estratégia, que é
+
+229
+00:19:49.040 --> 00:19:55.880
+uma estratégia bastante comum, tá? E aí você pode se perguntar, bom, por que eu não tento fazer essa
+
+230
+00:19:55.880 --> 00:20:03.520
+estratégia de retry dentro do próprio consumidor? Pelo fato de que você vai estar interrompendo as
+
+231
+00:20:03.520 --> 00:20:09.640
+suas mensagens de serem processadas por um tempo, talvez aí de 16, 20 segundos, tá? Se você implementar
+
+232
+00:20:09.640 --> 00:20:15.840
+todo o que eles chamam de back-off strategy, né? De aguardar alguns segundos e tentar novamente,
+
+233
+00:20:15.840 --> 00:20:23.160
+se você implementar isso aqui dentro, aí você vai ter uma série de mensagens que vão demorar
+
+234
+00:20:23.160 --> 00:20:29.040
+muito tempo a ser processadas, tá? As suas mensagens vão ficar todas enfileiradas ali, esperando todo
+
+235
+00:20:29.040 --> 00:20:34.720
+esse retry que você está fazendo, tá? Então, é por isso que a gente não faz isso no mesmo tópico,
+
+236
+00:20:34.720 --> 00:20:41.200
+aqui dentro do mesmo consumidor. Ter retrys também pode causar um certo problema, que é o seguinte,
+
+237
+00:20:41.200 --> 00:20:46.240
+às vezes você quer garantir a ordem das mensagens. No caso de você querer garantir a ordem das mensagens,
+
+238
+00:20:46.240 --> 00:20:52.480
+você tem um problema, porque imagine que nós estamos falando de um tópico de movimentações bancárias,
+
+239
+00:20:52.480 --> 00:21:02.080
+e você recebe uma mensagem de compra, por exemplo, de um débito em uma conta bancária, tá? E não
+
+240
+00:21:02.080 --> 00:21:08.760
+teve o processamento dessa mensagem com sucesso. Você manda para um tópico de retry, que vai
+
+241
+00:21:08.760 --> 00:21:15.240
+esperar alguns segundos para processar essa mensagem. Mas logo em seguida, você recebe uma
+
+242
+00:21:15.240 --> 00:21:20.600
+mensagem de estorno, uma mensagem para fazer o estorno daquele débito que não foi processado.
+
+243
+00:21:20.600 --> 00:21:25.840
+E você tem um problema, que você vai estar tentando fazer o estorno de um débito que ainda
+
+244
+00:21:25.840 --> 00:21:31.840
+não aconteceu, tá? Então, aí você tem que pensar em outras estratégias. Uma das estratégias, por
+
+245
+00:21:31.840 --> 00:21:40.080
+exemplo, é salvar aqui dessa mensagem no banco de dados, e caso você receba uma outra mensagem
+
+246
+00:21:40.080 --> 00:21:45.520
+com essa mesma aqui, você também envia essa mensagem para o tópico de retry, tá? No momento
+
+247
+00:21:45.520 --> 00:21:50.800
+em que todas essas mensagens com essa aqui forem processadas, você simplesmente vai lá e exclui
+
+248
+00:21:50.800 --> 00:21:57.520
+essa informação do seu banco de dados, do seu storage, tá? Mas você pode observar aí que nós
+
+249
+00:21:57.520 --> 00:22:02.760
+já estamos adicionando uma série de complexidades, tá? Então, na verdade, é complexo, né? A gente
+
+250
+00:22:02.760 --> 00:22:08.640
+trabalhar aí com mensageria, com consumo de mensagens, nós temos que pensar em todos esses
+
+251
+00:22:08.640 --> 00:22:15.720
+tipos, tá? Então, para finalizar, nós vamos simplesmente dar um await aqui e chamar o nosso
+
+252
+00:22:15.720 --> 00:22:23.640
+random message async, passando consumer result, e nós temos aqui várias informações de metadata como,
+
+253
+00:22:23.640 --> 00:22:27.480
+por exemplo, o tópico, tá? Que é uma informação muito importante caso nós estejamos consumindo
+
+254
+00:22:27.480 --> 00:22:33.000
+de mais de um tópico diferente. Nós temos aqui o nosso spartition iof, que significa que não há
+
+255
+00:22:33.000 --> 00:22:38.280
+mais nenhuma mensagem naquela partição. E nós temos offset, nós temos aqui uma série de opções,
+
+256
+00:22:38.440 --> 00:22:44.400
+mas o que nos interessa no momento é o message, e nós vamos passar aqui o stop talking para dentro
+
+257
+00:22:44.400 --> 00:22:50.920
+desse método, e beleza, nós finalizamos aqui essa parte. Claro, não podemos nos esquecer do
+
+258
+00:22:50.920 --> 00:22:59.120
+nosso consumer.storeoffset, passando o nosso consume result, tá? Se nós não tivermos esse
+
+259
+00:22:59.120 --> 00:23:03.280
+storeoffset aqui, nós vamos ir processando as mensagens, processando na hora que a nossa
+
+260
+00:23:03.280 --> 00:23:09.280
+instância cair e outra instância subir, nós vamos reprocessar todas as mensagens aí para sempre,
+
+261
+00:23:09.280 --> 00:23:13.520
+nunca vamos sair do lugar, tá? Então é isso, eu espero que você tenha gostado, que você tenha
+
+262
+00:23:13.520 --> 00:23:18.680
+aprendido bastante, são muitos conceitos, mas todo esse código está lá no GitHub, você pode baixar,
+
+263
+00:23:18.680 --> 00:23:24.680
+você pode estudar cada uma das linhas de código aqui e associar com as explicações, e com certeza
+
+264
+00:23:24.680 --> 00:23:30.040
+você vai entender, tá? Caso você não entenda, temos aqui o fórum disponível para tirar todas
+
+265
+00:23:30.040 --> 00:23:33.280
+as respostas que você tenha. Nós nos vemos na nossa próxima aula.
+

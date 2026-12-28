@@ -1,0 +1,582 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.840
+Salve Deus, beleza? Vamos continuar a nossa saga, que é a nossa API do catálogo.
+
+2
+00:00:05.420 --> 00:00:12.080
+Agora nós precisamos mudar o test data builder da categoria, porque eu preciso não só criar o agregado,
+
+3
+00:00:12.200 --> 00:00:17.620
+mas em algumas oportunidades eu vou precisar criar aquela versão minimalista do agregado,
+
+4
+00:00:17.700 --> 00:00:21.460
+que vai ser aquele nested category. Então, bora aqui para o código.
+
+5
+00:00:23.460 --> 00:00:27.740
+Em vários testes a gente vai acabar precisando, inclusive lá para o vídeo também.
+
+6
+00:00:27.740 --> 00:00:34.480
+Então, nós vamos alterar aqui o nosso test data builder.
+
+7
+00:00:35.040 --> 00:00:42.640
+Poderia criar um builder separado para essa entidade, não tem exatamente uma forma de fazer isso.
+
+8
+00:00:42.620 --> 00:00:43.300
+exatamente uma forma de fazer isso.
+
+9
+00:00:46.920 --> 00:00:47.500
+Inclusive, o Stephen Freeman lá no livro que eu já apontei,
+
+10
+00:00:50.500 --> 00:00:51.140
+lá no curso anterior, nesse curso aqui, também não diz nada sobre isso.
+
+11
+00:00:55.900 --> 00:00:58.640
+Ele fala que você tem que ter um padrão ali para poder criar as suas entidades para os testes ou as suas classes, não só as entidades,
+
+12
+00:00:59.140 --> 00:01:00.400
+para poder facilitar a vida.
+
+13
+00:01:00.900 --> 00:01:05.580
+Então, vamos pensar aqui o que vai ser necessário em relação a
+
+14
+00:01:05.580 --> 00:01:07.660
+essa categoria e
+
+15
+00:01:07.660 --> 00:01:09.960
+a sua versão minimalista. Alguns
+
+16
+00:01:09.960 --> 00:01:12.000
+momentos, às vezes, eu vou precisar criar só a
+
+17
+00:01:12.000 --> 00:01:13.960
+versão minimalista. Em outros momentos,
+
+18
+00:01:14.060 --> 00:01:15.940
+somente o agregado. Ou, às vezes,
+
+19
+00:01:15.960 --> 00:01:17.900
+os dois ao mesmo tempo, porque eu estou querendo criar
+
+20
+00:01:17.900 --> 00:01:20.280
+o agregado, persistir
+
+21
+00:01:20.280 --> 00:01:21.860
+ele lá no banco de dados, no
+
+22
+00:01:21.860 --> 00:01:27.720
+Elasticsearch, e a versão minimalista para poder relacionar com a categoria e fazer outras coisas, enfim. Então, eu vou precisar, às vezes,
+
+23
+00:01:28.360 --> 00:01:31.040
+de ambos ao mesmo tempo. Então, vamos fazer aqui o seguinte,
+
+24
+00:01:32.100 --> 00:01:36.040
+aqui em cima, nós vamos criar um enum para poder
+
+25
+00:01:36.040 --> 00:01:40.320
+ficar fácil de saber qual é o modo que nós vamos estabelecer.
+
+26
+00:01:40.460 --> 00:01:50.000
+Então, eu vou ter esse Category Fake Mode. Então, eu posso tentar criar, posso querer criar somente o agregado, apenas o Nested ou os dois ao mesmo tempo.
+
+27
+00:01:50.520 --> 00:02:11.000
+Então agora aqui no construtor, nós vamos receber aqui um Private Mode, porque ele já fica sendo da classe, né? Como a gente está fazendo da forma aqui, eu vou colocar o mode aqui que vai ser exatamente o meu enum ali de cima.
+
+28
+00:02:11.000 --> 00:02:16.000
+Então aqui eu recebo o meu mode somente.
+
+29
+00:02:16.000 --> 00:02:26.020
+E vou falar que por padrão, se eu não fizer nada aqui, eu vou passar somente o agregado,
+
+30
+00:02:26.140 --> 00:02:32.560
+eu vou querer criar somente o agregado para que a gente não perca o comportamento padrão.
+
+31
+00:02:32.920 --> 00:02:35.420
+Então, pronto, armazeno ele aqui.
+
+32
+00:02:36.320 --> 00:02:51.620
+Tá, então eu vou ter que ter métodos estáticos para poder fazer a geração desses caras. Eu já tenho aqui esses métodos, então, por exemplo, se eu quiser criar uma categoria e um nested,
+
+33
+00:02:51.620 --> 00:03:03.220
+eu vou chamar aqui o meu construtor, agora está vendo como vai ficar aqui o meu array de retorno, né?
+
+34
+00:03:03.620 --> 00:03:06.500
+Então, aqui eu importo o meu nested category.
+
+35
+00:03:06.500 --> 00:03:20.300
+Ah, eu quero criar vários, então tenho the categories and nested, então aqui both para os dois.
+
+36
+00:03:20.300 --> 00:03:26.040
+Ah, eu quero criar somente o nested.
+
+37
+00:03:26.520 --> 00:03:29.020
+Então eu passo ele aqui. Agora fica bem fácil.
+
+38
+00:03:29.300 --> 00:03:32.900
+E eu quero criar às vezes uma leva de nested também.
+
+39
+00:03:34.000 --> 00:03:38.240
+Você pode ir criando quantos métodos estáticos forem necessários.
+
+40
+00:03:38.560 --> 00:03:45.680
+Porque a gente vai aproveitar para poder fazer a nossa junção aqui embaixo agora.
+
+41
+00:03:45.840 --> 00:03:49.920
+Então, o que vai acontecer, que agora ficou um pouco mais complexo,
+
+42
+00:03:50.040 --> 00:03:51.740
+não é tão simples gerar aqui a categoria.
+
+43
+00:03:51.840 --> 00:03:55.640
+A gente vai ter que olhar o modo, mas vai ser apenas alguns ifs
+
+44
+00:03:55.640 --> 00:03:57.940
+que nós vamos ter que implementar.
+
+45
+00:03:58.560 --> 00:04:01.520
+Então, vamos adiantar essa parte aqui.
+
+46
+00:04:02.160 --> 00:04:04.240
+Deixa eu pegar o código que eu já tenho pronto.
+
+47
+00:04:04.240 --> 00:04:08.180
+Eu vou copiar ele pra gente poder entender
+
+48
+00:04:08.180 --> 00:04:11.680
+juntos aqui o que vai acontecer
+
+49
+00:04:11.680 --> 00:04:15.520
+então deixa eu copiar essa parte
+
+50
+00:04:15.520 --> 00:04:17.980
+deixa eu ver onde que ele tá fechando aqui
+
+51
+00:04:17.980 --> 00:04:22.780
+o map tá fechando aqui
+
+52
+00:04:22.780 --> 00:04:28.640
+então vou copiar essa parte aqui e tiro aqui.
+
+53
+00:04:29.000 --> 00:04:29.260
+Pronto.
+
+54
+00:04:30.700 --> 00:04:35.160
+Então, logo quando eu vou varrer o número de objetos que eu quero criar,
+
+55
+00:04:35.320 --> 00:04:36.000
+eu vou olhar o modo.
+
+56
+00:04:36.000 --> 00:04:39.960
+Se vai ser apenas o nested, então eu vou gerar o meu agregado,
+
+57
+00:04:40.540 --> 00:04:43.060
+aí faço ali a validação dele e retorno ele.
+
+58
+00:04:43.420 --> 00:04:46.560
+Se for apenas o agregado, na verdade o nested, né,
+
+59
+00:04:46.640 --> 00:04:49.180
+se for apenas o agregado, então eu gero ele valido, pronto.
+
+60
+00:04:49.260 --> 00:04:54.260
+Se for os dois, então eu vou gerar a duplinha, vou fazer o validate,
+
+61
+00:04:54.720 --> 00:04:57.240
+e aí eu retorno os dois aqui.
+
+62
+00:04:57.820 --> 00:05:07.580
+E aí no final das contas, né, se eu estou criando apenas um objeto que eu pego a posição 0
+
+63
+00:05:07.580 --> 00:05:11.000
+e o categories de qualquer forma
+
+64
+00:05:11.000 --> 00:05:15.440
+aí aqui eu tenho o retorno
+
+65
+00:05:15.440 --> 00:05:19.720
+se caso ele acabar retornando ambos aqui
+
+66
+00:05:19.720 --> 00:05:21.000
+que ele vai retornar essa posição
+
+67
+00:05:21.000 --> 00:05:30.640
+que eu estou fazendo dessa forma, eu vou ter sempre, a primeira
+
+68
+00:05:30.640 --> 00:05:35.780
+posição, eu vou ter um array dessa forma aqui, vou ter, por exemplo, category e nested,
+
+69
+00:05:35.780 --> 00:05:47.540
+tá? Estou colocando ali a posição 0, mas ele pegaria ainda um array, tá? Beleza. Então vamos ajustar tudo bonitinho aqui.
+
+70
+00:05:48.640 --> 00:05:51.980
+Show de bola. Eu não preciso fazer nenhuma mudança, mas agora
+
+71
+00:05:51.980 --> 00:05:55.980
+vamos ver como que fica aqui no teste. Na hora que eu pego aqui
+
+72
+00:05:55.980 --> 00:05:59.840
+o faker, se eu faço um build,
+
+73
+00:06:00.460 --> 00:06:01.520
+qual é o tipo que eu tenho?
+
+74
+00:06:04.260 --> 00:06:05.480
+Category.
+
+75
+00:06:13.320 --> 00:06:15.640
+Se eu pego o meu test data builder, fake builder, ponto... Quero criar o agregado e o nested.
+
+76
+00:06:17.020 --> 00:06:21.600
+Aí eu faço o build, ele vai devolver justamente, isso aqui é chamado de tupla, né?
+
+77
+00:06:22.100 --> 00:06:25.840
+Tá vendo? Ele devolve as duas posições aqui se caso
+
+78
+00:06:25.840 --> 00:06:28.300
+eu quiser criar apenas o nested
+
+79
+00:06:28.300 --> 00:06:32.420
+ele vai devolver apenas o nested category
+
+80
+00:06:32.420 --> 00:06:34.220
+e se eu quiser criar vários
+
+81
+00:06:34.220 --> 00:06:35.700
+nested category
+
+82
+00:06:35.700 --> 00:06:38.400
+ele vai devolver ali um array
+
+83
+00:06:38.400 --> 00:06:39.680
+então, pronto
+
+84
+00:06:39.680 --> 00:06:42.600
+aí eu já tenho os testes
+
+85
+00:06:42.600 --> 00:06:44.520
+ajustados aqui, não tem porque também
+
+86
+00:06:44.520 --> 00:06:51.960
+a gente fazer do zero.
+
+87
+00:06:52.640 --> 00:06:59.300
+Então eu já fiz aqui os ajustes criando uma categoria Unested e tudo mais.
+
+88
+00:06:59.880 --> 00:07:04.200
+Então aqui eu não preciso nem de dock para poder rodar, é só fazer a execução direta.
+
+89
+00:07:04.200 --> 00:07:15.880
+Por exemplo, vamos pegar esse método aqui, pronto, e aí eu vou executar todos aqui só pra poder validar,
+
+90
+00:07:16.720 --> 00:07:25.120
+está tudo ok. Então temos todos os métodos passando, tem ali o campo que a gente já tinha criado do deleted at.
+
+91
+00:07:25.260 --> 00:07:26.060
+Enfim, tá?
+
+92
+00:07:26.840 --> 00:07:32.120
+E a gente tem que pensar o seguinte, que nós vamos ter o mesmo cenário,
+
+93
+00:07:32.120 --> 00:07:36.120
+o mesmíssimo cenário exatamente para o gênero.
+
+94
+00:07:37.180 --> 00:07:43.040
+Porque lá no vídeo, o vídeo está relacionado com o gênero
+
+95
+00:07:43.040 --> 00:07:46.600
+e nós vamos ter um subdocumento
+
+96
+00:07:46.600 --> 00:07:55.540
+do gênero lá no vídeo. Então aqui no fake builder temos também a referência
+
+97
+00:07:55.540 --> 00:08:05.660
+pro nested genre. Então isso aqui também, vamos pegar aqui para que isso fique devidamente feito.
+
+98
+00:08:13.680 --> 00:08:19.900
+Então eu vou ter aqui o nestedGenre.entity.ts Então aqui tem o validator também, que eu tenho que criar o subvalidator.
+
+99
+00:08:20.680 --> 00:08:25.260
+Também esses validators aqui validam pouquíssimos dados
+
+100
+00:08:25.260 --> 00:08:29.620
+então gênero.validator.ts
+
+101
+00:08:29.620 --> 00:08:34.280
+aqui eu vou, só tem o nome também para poder fazer a validação
+
+102
+00:08:34.280 --> 00:08:36.020
+mas tem que ser colocado aqui
+
+103
+00:08:36.020 --> 00:08:40.020
+então eu vou estabelecer que eu tenho o gênero
+
+104
+00:08:40.020 --> 00:08:42.960
+o nome, se ele está ativo ou não, se ele está excluído ou não
+
+105
+00:08:42.960 --> 00:08:45.400
+tem aqui a criação dele e aqueles outros métodos lá que já são batidos o nome, se ele está ativo ou não, se ele está excluído ou não.
+
+106
+00:08:49.560 --> 00:08:50.340
+E aqui a criação dele e aqueles outros métodos lá que já são batidos.
+
+107
+00:08:53.540 --> 00:08:53.700
+Para o test data builder do gênero também eu vou ter as mudanças.
+
+108
+00:09:05.640 --> 00:09:05.760
+Então eu vou até copiar aqui as mudanças e ver se ele está com o import certinho. Então, nós temos o mesmo formato aqui,
+
+109
+00:09:10.520 --> 00:09:12.040
+também eu poderia criar um tipo mais abstrato para ele, né?
+
+110
+00:09:17.680 --> 00:09:17.740
+Então, nós temos aqui os mesmos métodos,
+
+111
+00:09:20.260 --> 00:09:24.160
+é a mesma lógica, a única diferença é que tem um relacionamento, que aí, no caso, está se criando ali com o map, né?
+
+112
+00:09:32.060 --> 00:09:33.520
+Então, está aqui. Deixa eu ver se eu tenho os testes deles aqui também.
+
+113
+00:09:47.360 --> 00:09:52.240
+Então, de testes, eu já tinha criado com o nested, vou jogar eles para cá, já tá certinho aqui tem o teste, eu tenho o teste aqui também do nestedgenre, não custa nada né
+
+114
+00:09:52.240 --> 00:09:57.740
+então nestedgenre.entity.spec.ts
+
+115
+00:09:57.740 --> 00:10:01.940
+vou colar pra cá, deixa ver se deu erro no import né
+
+116
+00:10:01.940 --> 00:10:04.700
+posso fazer aqui o
+
+117
+00:10:04.700 --> 00:10:08.000
+vou fazer um...
+
+118
+00:10:08.000 --> 00:10:12.000
+parte do domínio aqui da categoria importante
+
+119
+00:10:12.000 --> 00:10:16.000
+tá tudo rodando...
+
+120
+00:10:16.000 --> 00:10:20.000
+Na verdade eu tenho que colocar apóstrofe aqui.
+
+121
+00:10:24.000 --> 00:10:27.000
+Era melhor ter colocado o domínio, né, porque ele vai exigir que eu laje que
+
+122
+00:10:27.240 --> 00:10:34.240
+search vai dar erro. Ó, então, aqui vem a parte de gênero também, pra gente poder
+
+123
+00:10:37.060 --> 00:10:43.160
+fechar essa parte. Então já fica pronto lá pro vídeo, eu já consigo criar então
+
+124
+00:10:43.160 --> 00:10:45.600
+o meu nested genre que eu vou precisar lá
+
+125
+00:10:45.600 --> 00:10:48.320
+então vai ser essa abordagem que nós vamos utilizar
+
+126
+00:10:48.320 --> 00:10:50.280
+vai ficar bem mais simples depois
+
+127
+00:10:50.280 --> 00:10:53.080
+pra poder fazer toda essa manipulação
+
+128
+00:10:53.080 --> 00:10:56.760
+então veja que é interessante essa questão do test data builder
+
+129
+00:10:56.760 --> 00:11:00.380
+que eu consigo ir fazendo as adaptações conforme for necessário
+
+130
+00:11:00.380 --> 00:11:01.880
+a gente tem um modelo mais de leitura
+
+131
+00:11:01.880 --> 00:11:05.440
+que está usando essa subentidade
+
+132
+00:11:05.440 --> 00:11:12.680
+aí e faz a criação dos dois ao mesmo tempo. Inclusive eu acho que dá pra ver aqui na
+
+133
+00:11:12.680 --> 00:11:28.140
+criação do nested aqui, que é o que eu já tinha copiado olha só que interessante, eu faço aqui, aqui eu só preciso
+
+134
+00:11:28.140 --> 00:11:32.120
+criar o nested na verdade, eu preciso criar a categoria porque
+
+135
+00:11:32.120 --> 00:11:36.240
+eu não vou colocar ela lá no Elasticsearch, então fica simples
+
+136
+00:11:36.240 --> 00:11:39.740
+para poder fazer captura disso, eu prefiro trabalhar
+
+137
+00:11:39.740 --> 00:11:43.960
+focado ali no agregado porque eu sei que as coisas vão vir de lá
+
+138
+00:11:43.960 --> 00:11:45.760
+se quiser separar, como eu falei, não tem
+
+139
+00:11:45.760 --> 00:11:47.940
+nenhum problema, vai ter situações
+
+140
+00:11:47.940 --> 00:11:49.900
+que a gente vai lá e eu não quero
+
+141
+00:11:49.900 --> 00:11:50.800
+criar, quero criar
+
+142
+00:11:50.800 --> 00:11:53.760
+o agregado
+
+143
+00:11:53.760 --> 00:11:55.900
+e o nested, show de bola pessoal, então
+
+144
+00:11:55.900 --> 00:11:57.960
+vamos continuar nossa saga, é isso aí
+
+145
+00:11:57.960 --> 00:11:59.160
+e até a próxima
+

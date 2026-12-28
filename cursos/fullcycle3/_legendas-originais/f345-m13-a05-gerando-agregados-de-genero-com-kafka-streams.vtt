@@ -1,0 +1,590 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:26.480
+Salve, 10, beleza? Continuamos essa saga aqui na nossa API do catálogo, então chegou a hora, nós vamos fazer agora o nosso teste com Kafka Streams para poder fazer aquela consolidação ali do gênero, tendo em vista que se eu faço uma operação de insert ou de update no gênero, vai envolver aquela tabela de category genres que vai ter lá os relacionados, a gente pode ter vários relacionados, enfim,
+
+2
+00:00:26.760 --> 00:00:30.800
+nós temos que consolidar o gênero com as informações básicas,
+
+3
+00:00:31.000 --> 00:00:37.440
+mais o relacionamento com categoria, para que a nossa aplicação Node possa receber a informação
+
+4
+00:00:37.440 --> 00:00:41.600
+e simplesmente usar lá o caso de uso da forma que ele já está.
+
+5
+00:00:41.600 --> 00:00:47.680
+O caso de uso recebe as informações completas e faz as operações. Então, voltando aqui para a nossa aplicação Java,
+
+6
+00:00:48.380 --> 00:00:51.920
+eu estava rodando aquele
+
+7
+00:00:51.920 --> 00:00:56.080
+comando do exemplo da última aula, que fica aí para vocês, e também o código fonte
+
+8
+00:00:56.080 --> 00:00:59.740
+eu vou colocar num projeto separado. Ele vai ficar lá no dev
+
+9
+00:00:59.740 --> 00:01:03.960
+full cycle e você pode baixá-lo normalmente.
+
+10
+00:01:07.860 --> 00:01:11.880
+Então, está aqui o meu projetinho, eu não vou rodar ele no momento, mas eu vou chegar aqui para não ter
+
+11
+00:01:11.880 --> 00:01:15.660
+confusão, eu vou tirar o meu input topic, a nossa
+
+12
+00:01:15.660 --> 00:01:19.660
+key table e o output topic.
+
+13
+00:01:19.820 --> 00:01:24.000
+Então, ele vai ficar vazio. Então, a gente vai fazer todo o processo do zero.
+
+14
+00:01:24.000 --> 00:01:28.000
+E aqui vem até uma dica, você pode olhar
+
+15
+00:01:28.000 --> 00:01:32.040
+para o tanto de memória que está sendo gasto,
+
+16
+00:01:32.080 --> 00:01:35.520
+porque a gente está rodando duas aplicações com o DevContainer, o Kafka já é pesado,
+
+17
+00:01:35.560 --> 00:01:39.040
+o Elasticsearch também, apesar da gente ter limitado o tanto de memória.
+
+18
+00:01:39.880 --> 00:01:43.420
+Eu vou rodar aqui o comando de drop cache,
+
+19
+00:01:43.560 --> 00:01:45.180
+apesar que eu não preciso, né?
+
+20
+00:01:45.740 --> 00:01:50.300
+Mas, por causa do WSL, lembrar que isso aqui pode dar uma reduzida na memória.
+
+21
+00:01:50.380 --> 00:01:53.040
+Mas aqui está sendo 13 GB de execução.
+
+22
+00:01:53.040 --> 00:01:56.980
+Mas também eu estou rodando o Docker Desktop, 3 VSCodes, né?
+
+23
+00:01:57.040 --> 00:02:00.980
+Porque esse é o outro VSCode aqui da aplicação do microserviço número 1.
+
+24
+00:02:01.220 --> 00:02:03.020
+Conta também que ele está rodando de dentro do WSL.
+
+25
+00:02:03.720 --> 00:02:04.780
+Então, a primeira coisa.
+
+26
+00:02:09.720 --> 00:02:10.620
+Subir o do microserviço número 1, conta também que ele está rodando de dentro do WSL. Então, a primeira coisa, subir o Kafka, está de pé,
+
+27
+00:02:13.680 --> 00:02:18.560
+aí eu vou chegar aqui e vou executar a minha aplicação do microserviço número 1 lá com o meu Docker Compose de desenvolvimento
+
+28
+00:02:18.560 --> 00:02:25.120
+e já vou deixar aqui
+
+29
+00:02:25.120 --> 00:02:27.140
+o bash
+
+30
+00:02:27.140 --> 00:02:29.500
+sendo executado, tá?
+
+31
+00:02:29.500 --> 00:02:30.440
+Beleza.
+
+32
+00:02:30.440 --> 00:02:35.320
+Então subiu aqui o MySQL, eu posso chegar aqui na minha aplicação
+
+33
+00:02:35.320 --> 00:02:38.380
+e utilizar
+
+34
+00:02:38.380 --> 00:02:41.520
+aquele Kafka HTTP pra gente poder criar
+
+35
+00:02:41.520 --> 00:02:44.500
+a instância lá do Kafka Connection.
+
+36
+00:02:44.500 --> 00:02:49.860
+Então a partir disso, ele vai ter que criar os tópicos aqui para a gente,
+
+37
+00:02:50.000 --> 00:02:52.500
+então, criou os tópicos lá das tabelas,
+
+38
+00:02:54.800 --> 00:02:57.560
+temos também o schema registry, tá?
+
+39
+00:02:59.240 --> 00:03:02.820
+E aqui, provavelmente, ele já deve ter capturado gêneros, né,
+
+40
+00:03:02.820 --> 00:03:06.840
+que eu tenho alguns lá, e aqui eu tenho que tomar um devido cuidado, por quê?
+
+41
+00:03:06.840 --> 00:03:13.240
+Para a gente poder fazer o teste agora com o Kafka Streams, ele funcionar corretamente,
+
+42
+00:03:13.900 --> 00:03:17.520
+eu tenho que criar pelo menos um gênero.
+
+43
+00:03:17.600 --> 00:03:21.880
+Ele pegou os gêneros que já estavam lá no banco de dados,
+
+44
+00:03:22.860 --> 00:03:28.520
+mas o Kafka Connect por padrão, ele não vai gerar aqui o tópico
+
+45
+00:03:28.520 --> 00:03:34.340
+que vai capturar os modos transações que foram ativos nas transações que foram feitas,
+
+46
+00:03:34.500 --> 00:03:37.480
+porque ele está pegando as já existentes.
+
+47
+00:03:38.380 --> 00:03:42.180
+Porque as novas transações que nós fizermos através da API
+
+48
+00:03:42.180 --> 00:03:44.860
+vai abrir lá o modo transação e tudo mais,
+
+49
+00:03:47.980 --> 00:03:50.360
+e então ele vai conseguir criar esse novo tópico. Então eu vou fazer o seguinte, vou chegar aqui
+
+50
+00:03:50.360 --> 00:03:55.680
+não sei se o meu... vou gerar um token novo, só por
+
+51
+00:03:55.680 --> 00:03:56.800
+precaução
+
+52
+00:03:56.800 --> 00:04:02.000
+vou pegar aqui um token JWT novo
+
+53
+00:04:02.000 --> 00:04:09.200
+jogo pra cá, então rodo a minha API.
+
+54
+00:04:17.160 --> 00:04:21.160
+Aí se você quiser fazer a execução, dá para fazer a execução dos três, né,
+
+55
+00:04:21.160 --> 00:04:25.100
+os três VS Codes sem DevContainer.
+
+56
+00:04:25.920 --> 00:04:28.380
+Você simplesmente executa, no caso do Kafka Streams,
+
+57
+00:04:28.400 --> 00:04:29.600
+aí você vai ter autocomplete,
+
+58
+00:04:29.680 --> 00:04:31.180
+a não ser que você instale o Java na máquina.
+
+59
+00:04:31.300 --> 00:04:34.760
+Eu estou dando uma sugestão para poder economizar memória, né?
+
+60
+00:04:35.300 --> 00:04:38.320
+Então, aqui, nós vamos criar uma categoria
+
+61
+00:04:38.320 --> 00:04:40.760
+para ele poder colocar nessa variávelzinha aqui.
+
+62
+00:04:41.500 --> 00:04:43.200
+Eu vou lá e crio um gênero.
+
+63
+00:04:48.820 --> 00:04:51.780
+Então, agora, ele vai gerar o tópico de transaction aqui pra gente.
+
+64
+00:05:05.040 --> 00:05:06.520
+Então tenho a transação, tenho o begin e tenho o end. Tenho o begin e tenho o end, que ele usou duas transações aqui.
+
+65
+00:05:06.960 --> 00:05:10.140
+Maravilha.
+
+66
+00:05:11.480 --> 00:05:15.140
+Então, agora...
+
+67
+00:05:17.280 --> 00:05:17.480
+Acho que tem um detalhe que eu esqueci na última aula.
+
+68
+00:05:22.360 --> 00:05:22.540
+É necessário fazer o build antes para poder fazer a execução da aplicação.
+
+69
+00:05:23.620 --> 00:05:26.400
+Acho que o run... Acho que ele até faz o build, mas se der erro,
+
+70
+00:05:26.480 --> 00:05:30.460
+você faz aqui o build antes.
+
+71
+00:05:31.860 --> 00:05:32.960
+Eu vou fazer agora o run.
+
+72
+00:05:35.960 --> 00:05:39.020
+Ele vai executar o meu projeto principal.
+
+73
+00:05:43.000 --> 00:05:46.860
+E aí a gente tem que ver se o processo se mantém de pé aqui
+
+74
+00:05:46.860 --> 00:05:51.200
+porque se ele terminar, é porque aconteceu algum erro
+
+75
+00:05:51.200 --> 00:05:55.160
+ele não conseguiu enxergar o tópico, o Kafka não está disponível, alguma coisa assim
+
+76
+00:05:55.160 --> 00:05:59.260
+então, lembrando nesse exemplo que nós não estamos
+
+77
+00:05:59.260 --> 00:06:02.740
+utilizando o Keytable porque eu não tenho nenhum valor
+
+78
+00:06:02.740 --> 00:06:07.880
+que eu tenha que ficar atualizando e contabilizando ao longo do tempo.
+
+79
+00:06:07.960 --> 00:06:12.560
+A gente só quer ficar recebendo fluxo, fazer um processamento e jogar para o outro lado.
+
+80
+00:06:12.980 --> 00:06:16.500
+Então nós utilizamos aqui o keystream, que aparece bastante.
+
+81
+00:06:17.080 --> 00:06:24.820
+Diferente do exemplo da última aula, nós vamos ver aqui que nós temos vários tópicos.
+
+82
+00:06:28.140 --> 00:06:36.220
+Isso aqui é criado à medida da sua configuração ali. Mas o que eu quero fazer aqui é justamente o meu teste. A configuração que eu coloquei
+
+83
+00:06:36.220 --> 00:06:40.840
+não é o fromBegin, ele não está pegando os gêneros do começo. Eu vou pegar os gêneros
+
+84
+00:06:40.840 --> 00:06:45.760
+a partir de agora que eu vou publicar as novas mudanças nos
+
+85
+00:06:45.760 --> 00:06:49.360
+novos gêneros eu posso tanto fazer o update quanto o insert
+
+86
+00:06:49.360 --> 00:06:56.940
+então vou chegar aqui e vou publicar um novo gênero
+
+87
+00:06:56.940 --> 00:07:02.260
+aí vamos aguardar até bom que eu coloquei o select a gente sabe quando os
+
+88
+00:07:02.260 --> 00:07:05.860
+logs se movimentarem vamos aguardar os logs se movimentarem. Vamos aguardar os logs se movimentarem.
+
+89
+00:07:07.500 --> 00:07:08.400
+Se movimentou.
+
+90
+00:07:09.520 --> 00:07:13.440
+Então, eu vou atualizar essa página.
+
+91
+00:07:15.780 --> 00:07:16.720
+E está aqui.
+
+92
+00:07:17.220 --> 00:07:19.280
+Esse aqui é o nosso tópico de saída.
+
+93
+00:07:20.300 --> 00:07:22.720
+Então, olha o que eu tenho aqui.
+
+94
+00:07:24.720 --> 00:07:30.760
+Eu já tinha criado outro gênero antes, esse aqui é o que eu criei agora.
+
+95
+00:07:32.020 --> 00:07:33.360
+Esse aqui era o anterior.
+
+96
+00:07:35.200 --> 00:07:46.800
+Está aqui o meu gênero já completo. ele tem o id, o nome se está ativo, data de criação
+
+97
+00:07:46.800 --> 00:07:50.020
+e o relacionado e a operação de create
+
+98
+00:07:50.020 --> 00:07:52.540
+se for no caso o update que a gente está rastreando
+
+99
+00:07:52.540 --> 00:07:55.720
+ele vai estar aqui constando como U
+
+100
+00:07:55.720 --> 00:08:00.820
+então agora sempre quando eu criar
+
+101
+00:08:00.820 --> 00:08:02.920
+novos gêneros
+
+102
+00:08:02.920 --> 00:08:08.240
+já vou ter nesse tópico, a gente pode até colocar
+
+103
+00:08:08.240 --> 00:08:09.540
+aqui um auto refresh
+
+104
+00:08:09.540 --> 00:08:15.980
+o gênero completo, então não muda nada mais na nossa aplicação
+
+105
+00:08:15.980 --> 00:08:18.820
+ela se mantém independente como a gente estava conversando
+
+106
+00:08:18.820 --> 00:08:22.600
+antes, porque ele faz o refresh a cada
+
+107
+00:08:22.600 --> 00:08:31.500
+10 segundos, provavelmente agora depois a gente já vai ter mais um ou não.
+
+108
+00:08:35.900 --> 00:08:37.260
+Vamos aguardar.
+
+109
+00:08:39.580 --> 00:08:43.920
+Se a ansiedade estiver batendo muito forte, a gente faz mais um aqui.
+
+110
+00:08:43.920 --> 00:08:49.660
+Então veio mais esse, até batendo aqui o 6, 5, 2, etc.
+
+111
+00:08:49.660 --> 00:08:53.920
+É o nosso novo gênero.
+
+112
+00:08:55.880 --> 00:09:02.260
+Nessa aula eu não quero explicar os detalhes de como o código funciona, a gente vai ver isso na próxima aula.
+
+113
+00:09:02.280 --> 00:09:03.100
+funciona, a gente vai ver isso na próxima aula.
+
+114
+00:09:03.620 --> 00:09:06.600
+Mas tudo isso é através
+
+115
+00:09:06.600 --> 00:09:08.500
+da transação
+
+116
+00:09:08.500 --> 00:09:10.380
+que ocorreu e a gente vai fazer
+
+117
+00:09:10.380 --> 00:09:12.260
+joins através dos tópicos como
+
+118
+00:09:12.260 --> 00:09:14.380
+se eles fossem tabelas
+
+119
+00:09:14.380 --> 00:09:15.300
+de bancos de dados.
+
+120
+00:09:18.520 --> 00:09:20.300
+Está vendo que tem aqui o
+
+121
+00:09:20.300 --> 00:09:22.500
+join? Isso aqui são nomes
+
+122
+00:09:22.500 --> 00:09:24.200
+que eu não coloquei, ele vai
+
+123
+00:09:24.200 --> 00:09:26.760
+administrando para não ter colisão e etc
+
+124
+00:09:26.760 --> 00:09:31.660
+ele vai criando, aqui nós temos esses
+
+125
+00:09:31.660 --> 00:09:33.080
+changelogs, que são
+
+126
+00:09:33.080 --> 00:09:39.080
+algumas coisas ele não consegue renderizar, porque depende da forma que você está
+
+127
+00:09:39.080 --> 00:09:42.200
+trabalhando com as informações, mas
+
+128
+00:09:42.200 --> 00:10:09.720
+eu não tenho aqui, ele não consegue renderizar aqui, isso vai mais da interface, porque dependendo do formato que você gera aqui, então no caso do RedPanda ele não está entendendo como ele vai renderizar ela que ele está tentando usar ali um tamanho, mas o formato de dados é diferente. Mas ele fez aqui os joins, ele vai consolidando isso ao longo do tempo.
+
+129
+00:10:09.720 --> 00:10:25.840
+Então, nesse contexto aqui eu posso criar vários processos, várias threads para poder acelerar essa sincronização, mas esse é o poder que eu tenho. Imagina de pegar...
+
+130
+00:10:30.300 --> 00:10:35.200
+Vamos pegar aqui a... A gente está rastreando do Start Transaction até o Comit,
+
+131
+00:10:36.020 --> 00:10:39.220
+imaginando, às vezes, que eu tivesse mais gêneros relacionados, né?
+
+132
+00:10:40.640 --> 00:10:44.680
+Eu estou rastreando todo esse bloco da transação que aconteceu
+
+133
+00:10:44.680 --> 00:10:47.400
+para poder consolidar o meu agregado.
+
+134
+00:10:47.720 --> 00:10:53.100
+Justamente por isso que eu coloquei o nome do tópico de Jamvas Aggregate.
+
+135
+00:10:53.540 --> 00:11:05.420
+Então, você vai encontrar muitas pessoas montando agregados através de Kafka Streaming você pode, às vezes, estar pegando tópicos de sistemas diferentes
+
+136
+00:11:05.420 --> 00:11:08.080
+pra poder consolidar o dado
+
+137
+00:11:08.080 --> 00:11:10.360
+que você precisa ali e você gera a saída
+
+138
+00:11:10.360 --> 00:11:11.960
+lá com o seu agregado
+
+139
+00:11:11.960 --> 00:11:14.320
+bonitinho pra poder fazer alguma coisa
+
+140
+00:11:14.320 --> 00:11:16.020
+com ele
+
+141
+00:11:16.020 --> 00:11:16.420
+então
+
+142
+00:11:16.420 --> 00:11:20.040
+isso aqui seria muito complicado de
+
+143
+00:11:20.040 --> 00:11:22.080
+fazer o rastreamento
+
+144
+00:11:22.680 --> 00:11:24.000
+sem um Kafka Streaming
+
+145
+00:11:24.000 --> 00:11:25.340
+da vida, show de bola pessoal, então
+
+146
+00:11:25.340 --> 00:11:27.840
+vamos seguir a nossa saga, é isso aí
+
+147
+00:11:27.840 --> 00:11:28.800
+e até a próxima
+

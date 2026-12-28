@@ -1,0 +1,874 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.200
+Salve, Deus, beleza? Continuamos essa saga aqui, a nossa API do catálogo.
+
+2
+00:00:04.360 --> 00:00:07.800
+Agora vamos implementar para valer ali o ifreuse,
+
+3
+00:00:07.880 --> 00:00:12.760
+para poder satisfazer essa execução paralela dos testes ali com gesture,
+
+4
+00:00:12.880 --> 00:00:17.080
+porque na última aula nós fizemos o teste daquele ifreuse e não funcionou.
+
+5
+00:00:17.500 --> 00:00:19.720
+E agora você vai entender por que não funcionou,
+
+6
+00:00:19.820 --> 00:00:22.220
+e aí a gente vai fazer a nossa implementação.
+
+7
+00:00:22.320 --> 00:00:23.160
+Então vamos lá, pessoal.
+
+8
+00:00:26.200 --> 00:00:27.980
+A gente tinha visto aqui que o if reuse reaproveita o container a partir de um hash.
+
+9
+00:00:29.540 --> 00:00:29.940
+Você
+
+10
+00:00:29.940 --> 00:00:31.860
+reaproveita o container que está executando, ele não
+
+11
+00:00:31.860 --> 00:00:33.980
+cria um novo, mas quando a gente fez aquela
+
+12
+00:00:33.980 --> 00:00:34.560
+execução
+
+13
+00:00:34.560 --> 00:00:37.840
+apontando aqui para essa pasta,
+
+14
+00:00:37.960 --> 00:00:39.440
+que ele vai executar os dois
+
+15
+00:00:39.440 --> 00:00:41.340
+para refrescar a memória,
+
+16
+00:00:41.800 --> 00:00:43.620
+talvez você esteja vendo essa aula de forma
+
+17
+00:00:43.620 --> 00:00:47.640
+pulsa, ele vai executar aqui todos os testes, mas esses dois aqui,
+
+18
+00:00:47.740 --> 00:00:51.340
+essa aqui é a réplica desse, e vai executar de modo paralelo, uma das formas
+
+19
+00:00:51.340 --> 00:00:54.960
+da gente trabalhar, forçar a execução paralela
+
+20
+00:00:54.960 --> 00:00:59.380
+no Jest. E aí, mesmo tendo o if reuse aqui
+
+21
+00:00:59.380 --> 00:01:02.200
+no nosso global helpers, ele vai
+
+22
+00:01:02.200 --> 00:01:06.840
+criar dois containers, um container para poder executar os testes
+
+23
+00:01:06.840 --> 00:01:10.440
+desse arquivo e outro container para poder executar os testes do outro arquivo.
+
+24
+00:01:10.440 --> 00:01:15.480
+Por que esse withReuse não deu certo? Vamos imaginar que como ele vai
+
+25
+00:01:15.480 --> 00:01:21.380
+executar de forma paralela, tanto esse arquivo como o outro vão executar a
+
+26
+00:01:21.380 --> 00:01:27.140
+função e logo de cara esse beforeAll vai ser chamado.
+
+27
+00:01:28.640 --> 00:01:31.920
+Se eu já tiver um container rodando, como esse que está aqui,
+
+28
+00:01:32.420 --> 00:01:37.660
+e agora eu fizer a execução, a gente vai ver que somente um container vai ficar de pé.
+
+29
+00:01:37.660 --> 00:01:41.660
+Então, a gente vai ver que...
+
+30
+00:01:46.440 --> 00:01:48.720
+Está vendo que ele não levantou mais?
+
+31
+00:01:48.780 --> 00:01:49.780
+Porque o container já está criado.
+
+32
+00:01:49.860 --> 00:01:53.840
+Mas a questão é que quando eu não tenho o container criado,
+
+33
+00:01:53.900 --> 00:01:57.540
+ele tem que levantar apenas um para poder satisfazer aos dois.
+
+34
+00:01:58.740 --> 00:02:00.260
+Quando o container não está criado,
+
+35
+00:02:00.360 --> 00:02:10.800
+vamos imaginar que isso aqui vai ser executado ao mesmo tempo e aí ele olha se tem alguma coisa executando para o processo do Jest1
+
+36
+00:02:10.800 --> 00:02:16.760
+ele vai olhar e não tem. Aí o outro também está executando ao mesmo tempo e vai olhar e não tem
+
+37
+00:02:16.760 --> 00:02:22.080
+então os dois vão criar o container a partir do teste containers, justamente
+
+38
+00:02:22.080 --> 00:02:26.940
+por isso, porque o ifreuse ele não vai aqui esperar, não tem nenhum gargalo,
+
+39
+00:02:27.040 --> 00:02:31.700
+um funil, para ele ter várias
+
+40
+00:02:31.700 --> 00:02:35.880
+solicitações e ele criar apenas uma. A gente vai ter que fazer a lógica de programação
+
+41
+00:02:35.880 --> 00:02:39.880
+mesmo na mão. Então, é importante que você entenda o porquê
+
+42
+00:02:39.880 --> 00:02:41.020
+que isso aqui está acontecendo.
+
+43
+00:02:42.180 --> 00:02:48.940
+Esse tipo de situação que a gente vai fazer vai envolver o artifício de um
+
+44
+00:02:48.940 --> 00:02:57.740
+errinho do Docker, muito característico que quando você tenta rodar um container, melhor, mais de um
+
+45
+00:02:57.740 --> 00:03:07.500
+container na mesma porta, fazendo bind para a sua máquina. Se eu estou fazendo o bind da porta 3000 para uma XPTO lá do container,
+
+46
+00:03:07.600 --> 00:03:10.840
+eu não posso ter um outro container fazendo o bind também para 3000 na minha máquina.
+
+47
+00:03:11.380 --> 00:03:15.460
+Posso ter dois processos alocados ali para a mesma porta.
+
+48
+00:03:15.660 --> 00:03:18.480
+Então a gente vai usar justamente essa estratégia.
+
+49
+00:03:19.620 --> 00:03:28.700
+Quando a gente tentar executar aqui um container com a porta mapeada, vamos fazer assim, eu
+
+50
+00:03:28.700 --> 00:03:36.140
+vou fazer um if exposed ports, e aqui a gente passa um mapa, que eu vou falar que a porta
+
+51
+00:03:36.140 --> 00:03:42.420
+do container que vai ser executada vai ser a 9200, e a do host, como a gente já tem
+
+52
+00:03:42.420 --> 00:03:45.920
+o dockerfile de dev, e já está usando aqui a 9200
+
+53
+00:03:45.920 --> 00:03:47.800
+então eu não vou expor na minha máquina
+
+54
+00:03:47.800 --> 00:03:49.680
+nessa porta. Vamos expor na
+
+55
+00:03:49.680 --> 00:03:50.520
+9300.
+
+56
+00:03:52.700 --> 00:03:54.080
+Então ao fazer isso aqui
+
+57
+00:03:54.080 --> 00:03:56.020
+agora, o teste containers não
+
+58
+00:03:56.020 --> 00:03:57.920
+vai de forma dinâmica fazer
+
+59
+00:03:57.920 --> 00:04:00.280
+o bind para uma porta aleatória
+
+60
+00:04:00.280 --> 00:04:01.900
+para a minha máquina. Ele vai sempre
+
+61
+00:04:01.900 --> 00:04:04.040
+usar essa porta aqui. E aí que está o pulo
+
+62
+00:04:04.040 --> 00:04:09.240
+do gato. Quando a gente rodar os nossos testes, vai acontecer um erro.
+
+63
+00:04:12.240 --> 00:04:17.980
+Na verdade aqui, como o container já está rodando, não aconteceu um erro, né? Mas vamos fazer aqui o
+
+64
+00:04:17.980 --> 00:04:25.860
+seguinte, docker ps, aí vou fazer um stop no ad AD3 então não tem container nenhum
+
+65
+00:04:25.860 --> 00:04:28.660
+e agora eu posso rodar novamente
+
+66
+00:04:28.660 --> 00:04:30.560
+os meus testes
+
+67
+00:04:30.560 --> 00:04:31.960
+já deu erro
+
+68
+00:04:31.960 --> 00:04:37.040
+erro característico
+
+69
+00:04:37.040 --> 00:04:38.840
+quando a gente está subindo um container
+
+70
+00:04:38.840 --> 00:04:39.580
+com o docker
+
+71
+00:04:39.580 --> 00:04:41.580
+ele vai falar ali
+
+72
+00:04:41.580 --> 00:04:45.000
+o failed port is already allocated.
+
+73
+00:04:46.140 --> 00:04:46.980
+Allocated, né?
+
+74
+00:04:47.520 --> 00:04:50.800
+A porta já está alocada.
+
+75
+00:04:51.520 --> 00:04:55.480
+Então, com esse artifício aqui,
+
+76
+00:04:55.560 --> 00:04:58.560
+eu consigo impedir que vários containers sejam criados,
+
+77
+00:04:58.640 --> 00:05:01.440
+porque eu fiz um mais com a porta específica.
+
+78
+00:05:02.420 --> 00:05:06.040
+Aí vamos pensar que essa estratégia vai servir lá para o Kafka, vai servir para outras
+
+79
+00:05:06.040 --> 00:05:07.760
+coisas também. Então,
+
+80
+00:05:08.060 --> 00:05:10.100
+eu vou criar aqui uma
+
+81
+00:05:10.100 --> 00:05:11.560
+função que eu vou chamar assim,
+
+82
+00:05:11.740 --> 00:05:12.700
+de try
+
+83
+00:05:12.700 --> 00:05:15.920
+start container.
+
+84
+00:05:17.380 --> 00:05:18.080
+E a gente
+
+85
+00:05:18.080 --> 00:05:19.680
+vai receber aqui a função
+
+86
+00:05:19.680 --> 00:05:21.580
+que vai iniciar esse container,
+
+87
+00:05:22.220 --> 00:05:23.840
+vai ser uma função que devolve
+
+88
+00:05:23.840 --> 00:05:24.780
+uma promessa.
+
+89
+00:05:27.780 --> 00:05:31.860
+A gente não sabe o que vai iniciar esse container, vai ser uma função que devolve uma promessa. A gente não sabe o que vai ter aqui, que é a instância do container iniciado.
+
+90
+00:05:31.860 --> 00:05:39.980
+Então eu posso usar um generic, para que o retorno que tiver aqui da promessa,
+
+91
+00:05:40.080 --> 00:05:45.240
+na verdade vai ser o retorno dessa função que eu executar
+
+92
+00:05:45.240 --> 00:05:48.580
+beleza
+
+93
+00:05:48.580 --> 00:05:51.920
+então o COMPARET nessa aqui
+
+94
+00:05:51.920 --> 00:05:52.660
+não vai conseguir
+
+95
+00:05:52.660 --> 00:05:54.740
+adivinhar o que eu vou fazer
+
+96
+00:05:54.740 --> 00:05:57.700
+então eu vou retornar aqui o meu FN
+
+97
+00:05:57.700 --> 00:05:59.640
+obviamente o meu FN ali vai ter
+
+98
+00:05:59.640 --> 00:06:01.360
+esse código aqui de start
+
+99
+00:06:01.360 --> 00:06:03.880
+vai ter esse código aqui
+
+100
+00:06:03.880 --> 00:06:05.460
+o objetivo é devolver o container iniciado, mas eu vou código aqui de start, vai ter esse código aqui.
+
+101
+00:06:08.340 --> 00:06:08.800
+O objetivo é devolver o container iniciado.
+
+102
+00:06:14.540 --> 00:06:16.540
+Mas eu vou colocar um try catch envolvendo essa função,
+
+103
+00:06:17.860 --> 00:06:18.860
+e aqui eu recebo o erro.
+
+104
+00:06:23.300 --> 00:06:25.780
+Eu sei capturar aqui quando um erro tem relação com aquela porta que não pode ser utilizada. Então, eu vou fazer o seguinte.
+
+105
+00:06:26.080 --> 00:06:29.000
+Quando o erro não for...
+
+106
+00:06:33.000 --> 00:06:34.000
+da porta...
+
+107
+00:06:36.000 --> 00:06:39.320
+is already allocated,
+
+108
+00:06:39.860 --> 00:06:41.500
+eu vou lançar aqui um erro.
+
+109
+00:06:42.600 --> 00:06:44.200
+Se acontecer alguma outra coisa,
+
+110
+00:06:44.300 --> 00:06:47.940
+o container não foi iniciado por qualquer outro motivo, eu tenho que olhar.
+
+111
+00:06:48.640 --> 00:06:52.000
+Agora, se foi por esse aqui, eu vou lançar...
+
+112
+00:06:54.420 --> 00:07:01.900
+Na verdade, se o erro foi por porta já utilizada, eu não vou fazer nada.
+
+113
+00:07:01.900 --> 00:07:04.300
+Justamente para poder escapar desse erro.
+
+114
+00:07:04.300 --> 00:07:06.160
+eu não vou fazer nada, é justamente para poder escapar desse erro.
+
+115
+00:07:09.240 --> 00:07:09.740
+Então eu vou circular isso aqui, eu tenho certeza que muitas pessoas,
+
+116
+00:07:12.240 --> 00:07:13.240
+ou faz tempo que eu não utilizar uma estrutura dessa,
+
+117
+00:07:14.780 --> 00:07:16.800
+eu fiquei um bom tempo sem utilizar, que é um do-while.
+
+118
+00:07:17.300 --> 00:07:22.920
+Eu poderia inverter também se quisesse, para poder usar um while, com for, enfim,
+
+119
+00:07:23.040 --> 00:07:28.500
+mas o do-while aqui vai ser interessante, porque a gente vai fazer uma tentativa
+
+120
+00:07:28.500 --> 00:07:32.100
+infinita, obviamente não infinita porque o Jest tem o limite
+
+121
+00:07:32.100 --> 00:07:35.260
+de execução das coisas, mas eu vou retentando
+
+122
+00:07:35.260 --> 00:07:38.940
+aqui, iniciar o meu container
+
+123
+00:07:38.940 --> 00:07:43.580
+enquanto o erro for de porta que já está alocado
+
+124
+00:07:43.580 --> 00:07:48.660
+ou seja, para eu tentar pegar o container que alguém já iniciou antes,
+
+125
+00:07:49.320 --> 00:07:54.500
+para esse processamento paralelo aí que o container não está rodando,
+
+126
+00:07:54.500 --> 00:07:55.380
+alguém vai iniciar.
+
+127
+00:07:55.540 --> 00:08:00.580
+Então, eu que não consegui fazer o start dele, ele está dando o erro para mim,
+
+128
+00:08:00.940 --> 00:08:03.960
+e só alguma hora eu vou conseguir pegar aquele container.
+
+129
+00:08:04.180 --> 00:08:06.780
+Sempre a gente vai ficar fazendo aqui com if use, né?
+
+130
+00:08:09.020 --> 00:08:11.640
+Então, deixa eu ver se tá faltando alguma coisa aqui.
+
+131
+00:08:13.260 --> 00:08:15.240
+Eu posso colocar um export também,
+
+132
+00:08:15.660 --> 00:08:19.720
+pelo que a gente não vai usar isso em outro lugar. E aqui no final das contas ele vai devolver
+
+133
+00:08:19.720 --> 00:08:22.920
+o container. Beleza. Então agora, o que a gente vai fazer aqui?
+
+134
+00:08:24.060 --> 00:08:25.640
+Essa funçãoz ela vai ajudar
+
+135
+00:08:25.640 --> 00:08:34.520
+demais porque no before all eu vou usar um await try startContainer vou passar a
+
+136
+00:08:34.520 --> 00:08:46.260
+função assíncrona aqui e aí pega esse código aqui e passa pra cá
+
+137
+00:08:46.620 --> 00:08:54.240
+então vou iniciar aqui meu container bonitinho o exposed ports tudo ok
+
+138
+00:08:54.240 --> 00:08:59.320
+então aqui na verdade daria até pra gente poder
+
+139
+00:08:59.320 --> 00:09:06.500
+fazer direto aqui já o start não precisa de duas linhas para isso, e aqui
+
+140
+00:09:06.500 --> 00:09:07.660
+eu coloco o return.
+
+141
+00:09:09.820 --> 00:09:10.580
+E aqui
+
+142
+00:09:10.580 --> 00:09:12.140
+nós passamos para o
+
+143
+00:09:12.140 --> 00:09:13.320
+started container.
+
+144
+00:09:15.620 --> 00:09:16.460
+É o que eu estou
+
+145
+00:09:16.460 --> 00:09:18.420
+retornando aqui embaixo. Então, sem
+
+146
+00:09:18.420 --> 00:09:20.280
+essa funçãozinha aqui,
+
+147
+00:09:20.360 --> 00:09:22.360
+imagina ficar replicando, strike at, o código
+
+148
+00:09:22.360 --> 00:09:24.120
+ia ficar muito complicado.
+
+149
+00:09:31.400 --> 00:09:39.680
+Então, estou de bola. Agora vamos fazer o teste, a prova dos 9 aqui. Eu tenho que contar na executando? Tem. Então vamos fazer um docker stop f19
+
+150
+00:09:39.680 --> 00:09:45.980
+e aí a gente faz a execução dos dois arquivos.
+
+151
+00:09:47.480 --> 00:09:48.080
+Então vamos dar uma olhadinha.
+
+152
+00:09:48.380 --> 00:09:50.960
+Opa.
+
+153
+00:09:54.020 --> 00:09:55.900
+Ele iniciou um container só e também não pode falhar, né?
+
+154
+00:09:57.000 --> 00:09:59.520
+Ele deu aqui o...
+
+155
+00:10:02.160 --> 00:10:04.700
+Ele mostrou que o erro não era para mostrar.
+
+156
+00:10:09.760 --> 00:10:17.280
+Deixa eu ver se eu chamei certo aqui, tá a minha função íncrona, aí eu passei aqui com await e se o erro
+
+157
+00:10:17.280 --> 00:10:20.760
+port is already unlocked
+
+158
+00:10:21.360 --> 00:10:30.660
+bom, tem alguma coisa que faltou aqui, vamos... Deixa eu fazer o stop de uma vez aqui, que eu tenho esse helperzinho, que é mais fácil
+
+159
+00:10:30.660 --> 00:10:34.500
+que eu ficar pegando o ID do container.
+
+160
+00:10:34.500 --> 00:10:40.380
+É por algum motivo ele tá caindo aqui ainda.
+
+161
+00:10:40.380 --> 00:10:46.720
+Então tem alguma coisa errada, porque eu comi bola aqui Eu expus o meu container
+
+162
+00:10:46.720 --> 00:10:47.980
+Na porta 9300
+
+163
+00:10:47.980 --> 00:10:49.600
+Aqui ele vai
+
+164
+00:10:49.600 --> 00:10:52.400
+É pra ele
+
+165
+00:10:52.400 --> 00:10:53.800
+Lançar o erro
+
+166
+00:10:53.800 --> 00:10:56.640
+Tá circulando aqui
+
+167
+00:10:56.640 --> 00:10:59.280
+Tem a promessa
+
+168
+00:10:59.280 --> 00:11:02.200
+Provavelmente
+
+169
+00:11:02.200 --> 00:11:04.640
+Aqui é por conta de alguma questão
+
+170
+00:11:04.640 --> 00:11:12.800
+Do await provavelmente aqui é por conta de alguma questão do await, porque aqui eu retorno o async e o start.
+
+171
+00:11:12.800 --> 00:11:17.740
+O que está faltando aqui, eu estava até dando uma revisão para ganhar tempo aqui na aula,
+
+172
+00:11:17.840 --> 00:11:20.800
+a gente tem que colocar um await aqui,
+
+173
+00:11:24.160 --> 00:11:27.620
+inclusive vai ter que colocar aí sync
+
+174
+00:11:27.620 --> 00:11:30.320
+porque eu tenho que forçar
+
+175
+00:11:30.320 --> 00:11:31.880
+o erro a acontecer
+
+176
+00:11:31.880 --> 00:11:33.660
+exatamente aqui nesse catch
+
+177
+00:11:33.660 --> 00:11:36.200
+porque da forma que
+
+178
+00:11:36.200 --> 00:11:38.360
+a gente está forçando
+
+179
+00:11:38.360 --> 00:11:40.160
+a chamada passando
+
+180
+00:11:40.160 --> 00:11:40.860
+essa função
+
+181
+00:11:40.860 --> 00:11:44.540
+o erro não está sendo estourado aqui dentro
+
+182
+00:11:44.540 --> 00:11:46.560
+muitas vezes esse entendimento essa função, o erro não está sendo estourado aqui dentro.
+
+183
+00:11:46.560 --> 00:11:52.180
+Muitas vezes esse entendimento é importante com JavaScript. Agora sim ele
+
+184
+00:11:52.180 --> 00:11:56.080
+vai dar certo. Aconteceu. Então olha só o tempo agora que a gente gastou para
+
+185
+00:11:56.080 --> 00:12:03.760
+poder executar os testes. Na verdade o meu teste está errado, mas deixa eu só
+
+186
+00:12:03.760 --> 00:12:05.340
+parar aqui o meu container, porque eu tenho que parar o container. O meu teste está errado, mas deixa eu só parar aqui o meu container
+
+187
+00:12:05.340 --> 00:12:07.800
+porque eu tenho que parar o container
+
+188
+00:12:07.800 --> 00:12:09.780
+meu teste ainda não foi validado
+
+189
+00:12:09.780 --> 00:12:12.020
+fui apressado aqui
+
+190
+00:12:12.020 --> 00:12:14.520
+ele vai iniciar, tudo bonitinho
+
+191
+00:12:14.520 --> 00:12:16.580
+depois que ele
+
+192
+00:12:16.580 --> 00:12:17.660
+tiver o container
+
+193
+00:12:17.660 --> 00:12:20.380
+vai mais rápido, agora sim
+
+194
+00:12:20.380 --> 00:12:23.840
+acredito que vai passar, pronto
+
+195
+00:12:23.840 --> 00:12:25.060
+passou e demorou 14 segundos, agora a gente vai ver que uma segunda execução, como ele vai reusar o container assim. Acredito que vai passar. Pronto.
+
+196
+00:12:26.160 --> 00:12:27.860
+Passou e demorou 14 segundos. Agora a gente vai ver que uma
+
+197
+00:12:27.860 --> 00:12:29.900
+segunda execução, como ele vai reusar o container,
+
+198
+00:12:30.520 --> 00:12:31.520
+vai ser bem mais rápida.
+
+199
+00:12:32.580 --> 00:12:34.340
+Enquanto ele gastou 14 segundos,
+
+200
+00:12:34.560 --> 00:12:35.500
+aqui ele gastou 5.
+
+201
+00:12:37.880 --> 00:12:38.760
+Então, pronto.
+
+202
+00:12:41.080 --> 00:12:41.740
+Então, veja só.
+
+203
+00:12:41.860 --> 00:12:43.860
+Esse conhecimento que a gente está vendo aqui
+
+204
+00:12:43.860 --> 00:12:47.880
+na aula, esse conhecimento não tem na documentação, isso não é falado.
+
+205
+00:12:48.260 --> 00:12:54.600
+Isso aqui foi, inclusive eu não preciso do stop, até vamos alinhar todo esse raciocínio aqui.
+
+206
+00:12:54.600 --> 00:13:08.040
+A ideia é que a gente não fique matando os containers, os containers fiquem disponíveis para que a gente possa ter performance na execução dos nossos
+
+207
+00:13:08.040 --> 00:13:12.300
+testes. A ideia é justamente essa, porque senão vai ficar
+
+208
+00:13:12.300 --> 00:13:16.140
+muito lento ele ficar iniciando o container todas as vezes. E esses conhecimentos
+
+209
+00:13:16.140 --> 00:13:20.160
+que a gente está vendo, isso que não tem na documentação, é algo que eu
+
+210
+00:13:20.160 --> 00:13:24.240
+estudei justamente para poder alinhar todos esses objetivos de ter
+
+211
+00:13:24.240 --> 00:13:26.200
+performance na execução dos testes, pessoal.
+
+212
+00:13:26.320 --> 00:13:33.240
+Então, é um conhecimento ímpar que a gente está trazendo aqui no Full Cycle.
+
+213
+00:13:33.980 --> 00:13:36.680
+Para terminar, a gente vai ter algumas configurações aqui ainda
+
+214
+00:13:36.680 --> 00:13:40.600
+e tem o lance de colocar o Dev Container,
+
+215
+00:13:40.820 --> 00:13:44.300
+na verdade, a gente rodar esse teste de containers dentro de um container doc
+
+216
+00:13:44.300 --> 00:13:47.760
+para a gente poder terminar esse capítulo aqui. Então está
+
+217
+00:13:47.760 --> 00:13:51.480
+bem interessante isso que a gente está fazendo, mas vamos seguir a nossa saga, é isso aí
+
+218
+00:13:51.480 --> 00:13:52.580
+e até a próxima.
+

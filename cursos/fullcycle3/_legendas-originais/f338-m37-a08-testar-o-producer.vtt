@@ -1,0 +1,498 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.640
+Agora chegou a hora da verdade, a hora da gente realmente testar nosso producer.
+
+2
+00:00:04.640 --> 00:00:09.520
+É importante deixar todos os processos aqui rodando, ou seja, eu tenho aqui meu terminal
+
+3
+00:00:09.520 --> 00:00:13.960
+aqui ó, rodando aqui o micro-serviço do Golang, às vezes é interessante você dar
+
+4
+00:00:13.960 --> 00:00:18.000
+uma reiniciada aí, ele dá um ctrl-c, mata o serviço, inicia de novo, ele tá rodando
+
+5
+00:00:18.000 --> 00:00:19.000
+aqui.
+
+6
+00:00:19.000 --> 00:00:24.280
+Próxima coisa que a gente tem que deixar claro também aqui ó, o meu serviço do Reptium
+
+7
+00:00:24.280 --> 00:00:29.760
+aqui ó, tá em pé, então o nosso container tá rodando, aqui no Google Drive, não no
+
+8
+00:00:29.760 --> 00:00:34.120
+Google Drive, no Google Cloud Storage, também tá bonitinho, sem nenhum arquivo, o dinheiro
+
+9
+00:00:34.120 --> 00:00:37.040
+tá zerado aqui, isso que é importante.
+
+10
+00:00:37.040 --> 00:00:41.720
+Eu vou abrir depois mais o meu arquivo Bench, por enquanto tô tranquilo, mas antes de qualquer
+
+11
+00:00:41.720 --> 00:00:44.520
+coisa, só pra gente entender ali a nossa dinâmica de evento, embora eu já expliquei
+
+12
+00:00:44.520 --> 00:00:51.760
+isso antes, antes do nosso código, antes da tela aqui aberta agora, quando dispara
+
+13
+00:00:51.760 --> 00:00:57.040
+um evento lá, a gente já tem aqui o nosso evento, nosso vídeo event, ele vai disparar
+
+14
+00:00:57.040 --> 00:01:02.440
+um evento, e no caso esse evento vem lá do domínio, esse nosso evento que vem do domínio,
+
+15
+00:01:02.440 --> 00:01:07.240
+ele já tá ligado a esse listing aqui ó, esse Slic3r, tem de vídeo um micro-serviço
+
+16
+00:01:07.240 --> 00:01:12.000
+de encoder, onde a gente já tem esse cara aqui que tá fazendo log por enquanto, e só
+
+17
+00:01:12.000 --> 00:01:15.280
+pra gente ver se realmente tá chegando aqui, o que é que nós temos aqui, se tá tudo
+
+18
+00:01:15.280 --> 00:01:24.960
+ok mesmo, a gente pode encabar um DD, eu vou só abrir aqui o nosso event service provider,
+
+19
+00:01:24.960 --> 00:01:30.160
+veja aqui, quando dispara um evento lá do nosso domínio, que a gente tem o nosso video
+
+20
+00:01:30.160 --> 00:01:34.360
+created event, que é justamente o evento do ano passado, que é o que a gente tem que
+
+21
+00:01:34.360 --> 00:01:38.480
+ver, ele tá ligado a esse Slic3r, que é o nosso end video do micro-encoder, que é
+
+22
+00:01:38.480 --> 00:01:43.160
+onde a gente tá debugando agora, fazendo um DD aqui, o vídeo não tá enviando nada
+
+23
+00:01:43.160 --> 00:01:48.520
+ainda, e não tem nenhuma conexão com o Reptium aqui, ou nada do tipo, então eu entro
+
+24
+00:01:48.520 --> 00:01:55.920
+no meu postman, vou mandar aqui criar um vídeo, tá aqui o nosso preview, e tá aqui o nosso
+
+25
+00:01:55.920 --> 00:01:59.960
+debug, então veja que fez o upload do vídeo, tá chegando aqui certinho, então o que que
+
+26
+00:01:59.960 --> 00:02:03.720
+eu preciso passar pro nosso micro-encoder, na documentação tem isso, eu preciso passar
+
+27
+00:02:03.720 --> 00:02:08.600
+um resource, e eu preciso passar o filepath, o resource é o id do vídeo, e o filepath
+
+28
+00:02:08.600 --> 00:02:13.320
+é onde ele foi armazenado, então se eu olhar aqui ó, vou voltar aqui pra nossa nuvem,
+
+29
+00:02:13.320 --> 00:02:18.880
+se eu atualizar esse cara, vai ver que tem o nosso vídeo aqui, só que ele vai ter que
+
+30
+00:02:18.880 --> 00:02:23.000
+não foi processado, não foi nada, posso até deixar ele aqui, vou deixar esse cara
+
+31
+00:02:23.000 --> 00:02:25.880
+aqui porque eu só queria mostrar, que ele tá fazendo o upload bonitinho, a gente já
+
+32
+00:02:25.880 --> 00:02:31.080
+sabe que isso funciona, a gente já testou isso, tem várias métricas aqui, tá aqui,
+
+33
+00:02:31.080 --> 00:02:39.240
+perfeito, nosso vídeo mp4, ok, então beleza, a gente já sabe que tá chegando aqui, então
+
+34
+00:02:39.240 --> 00:02:43.280
+o que que eu tenho que fazer agora, acho que você já matou a ideia, aqui no construtor
+
+35
+00:02:43.280 --> 00:02:51.080
+eu vou injetar a nossa interface, eu não vou injetar a nossa class, vou injetar a interface,
+
+36
+00:02:51.080 --> 00:03:06.080
+onde eu vou declarar aqui direto, é private, nossa interface amqp interface, vamos chamar de amqp,
+
+37
+00:03:06.080 --> 00:03:17.880
+e agora, eu faço um giz amqp, produceFileOut, que é o métrico que a gente implementou na aula passada,
+
+38
+00:03:17.880 --> 00:03:26.880
+e aqui no payload, eu vou passar o nosso array com os dados, é o nosso event payload,
+
+39
+00:03:26.880 --> 00:03:33.880
+o array que a gente acabou de debugar, e o próximo parâmetro que a gente vai passar
+
+40
+00:03:33.880 --> 00:03:40.880
+é exchange, vamos passar exchange, exchange, qual que é exchange?
+
+41
+00:03:40.880 --> 00:03:48.880
+exchange, a gente tem esse exchange lá em config, microservices, vou abrir esse arquivo,
+
+42
+00:03:48.880 --> 00:03:54.880
+ou seja, qual que é o exchange que o nosso microservice em golang tá atendendo, vou pegar aqui,
+
+43
+00:03:54.880 --> 00:04:07.880
+microencoder go, microencoder go, exchange, que no caso vai ser dlx,
+
+44
+00:04:07.880 --> 00:04:13.880
+cuidado que o arquivo de configuração ele faz cache, então as vezes você colocou a configuração da exchange ali e depois mudou,
+
+45
+00:04:13.880 --> 00:04:19.880
+pode ser que você dá problema depois, então pronto, vamos mandar esse lá para o nosso producer,
+
+46
+00:04:19.880 --> 00:04:23.880
+e agora a gente vai testar, vamos ver se vai ter algum exception, se vai funcionar de primeira,
+
+47
+00:04:23.880 --> 00:04:32.880
+se vai funcionar de primeira, tem uma grande vitória, vem aqui, mandar,
+
+48
+00:04:32.880 --> 00:04:38.880
+deu um erro aqui, falando que a nossa interface, a mqp interface not found,
+
+49
+00:04:38.880 --> 00:04:46.880
+tem que prever que a gente vai ter uma ideia melhor, a mqp services not found,
+
+50
+00:04:47.880 --> 00:04:58.880
+vamos ver se importei aqui bonitinho, importei, mqp services,
+
+51
+00:04:58.880 --> 00:05:14.880
+vamos ver aqui, vou conferir os namespaces, apps, services, mqp,
+
+52
+00:05:14.880 --> 00:05:29.880
+mqp services, clica ok, vai lá no nosso bind, no nosso app service provider,
+
+53
+00:05:29.880 --> 00:05:33.880
+na verdade a gente criou um clear service provider, tem art service provider,
+
+54
+00:05:34.880 --> 00:05:41.880
+vamos ver aqui, a gente está usando o bind do services, mqp interface,
+
+55
+00:05:41.880 --> 00:05:51.880
+e a gente está jogando o nosso php mqp service, é o nome do package,
+
+56
+00:05:51.880 --> 00:05:56.880
+então vamos fazer o seguinte, só para depois a gente ver o que é isso,
+
+57
+00:05:56.880 --> 00:05:59.880
+está dando erro no bind, enfim, vamos voltar aqui no nosso serviço,
+
+58
+00:05:59.880 --> 00:06:04.880
+para a gente ter essa ansiedade de testar logo, aumento aqui por enquanto,
+
+59
+00:06:04.880 --> 00:06:18.880
+vou criar então essa propriedade aqui, private amqp, e aqui eu faço um x amqp,
+
+60
+00:06:18.880 --> 00:06:25.880
+e vou injetar, vou colocar diretamente aqui, o nosso mqp services, pronto,
+
+61
+00:06:25.880 --> 00:06:32.880
+vou importar esse cara, e vamos de novo, volto para cá, mando enviar de novo,
+
+62
+00:06:34.880 --> 00:06:40.880
+está dizendo que esse cara não existe, está dando o mesmo erro, mqp services não existe,
+
+63
+00:06:40.880 --> 00:06:44.880
+se eu só rodar os testes aqui, para ver se é um problema no bind ali,
+
+64
+00:06:44.880 --> 00:06:46.880
+qualquer coisa eu comento até o nosso serviço ali,
+
+65
+00:06:46.880 --> 00:06:48.880
+vamos ver,
+
+66
+00:06:52.880 --> 00:06:56.880
+vamos salvar essa interface, o nome do arquivo está certo também, pode ser isso,
+
+67
+00:06:56.880 --> 00:07:06.880
+amqp interface,
+
+68
+00:07:16.880 --> 00:07:25.880
+vou voltar aqui,
+
+69
+00:07:25.880 --> 00:07:27.880
+está dando erro aqui,
+
+70
+00:07:27.880 --> 00:07:42.880
+está dando erro,
+
+71
+00:07:43.880 --> 00:07:55.880
+ok, interface corrigindo o nome do arquivo, erro bem idiota,
+
+72
+00:08:00.880 --> 00:08:02.880
+vou testar aqui de novo,
+
+73
+00:08:03.880 --> 00:08:08.880
+foi, vamos ver por que,
+
+74
+00:08:08.880 --> 00:08:10.880
+agora vamos ver aqui,
+
+75
+00:08:10.880 --> 00:08:12.880
+vamos ver primeiramente na nuvem,
+
+76
+00:08:12.880 --> 00:08:14.880
+aqui se fez o upload do arquivo,
+
+77
+00:08:20.880 --> 00:08:24.880
+processou alguma coisa, mandou alguma coisa para o app.amq,
+
+78
+00:08:24.880 --> 00:08:26.880
+vamos ver aqui nas filas,
+
+79
+00:08:27.880 --> 00:08:30.880
+foi, então está aqui o arquivo,
+
+80
+00:08:30.880 --> 00:08:32.880
+deixa eu ver aqui,
+
+81
+00:08:32.880 --> 00:08:34.880
+final 18,
+
+82
+00:08:36.880 --> 00:08:38.880
+está aqui o final 18,
+
+83
+00:08:38.880 --> 00:08:40.880
+aqui o 18,
+
+84
+00:08:40.880 --> 00:08:42.880
+foi o que a gente fez o upload,
+
+85
+00:08:42.880 --> 00:08:44.880
+aí o microencoder processou o arquivo com sucesso,
+
+86
+00:08:44.880 --> 00:08:46.880
+e gerou aqui para a gente este aqui,
+
+87
+00:08:46.880 --> 00:08:48.880
+este aqui,
+
+88
+00:08:48.880 --> 00:08:50.880
+este aqui,
+
+89
+00:08:52.880 --> 00:08:54.880
+ele,
+
+90
+00:09:00.880 --> 00:09:02.880
+deixa eu ver se ele realmente processou,
+
+91
+00:09:02.880 --> 00:09:04.880
+foi um que a gente fez teste,
+
+92
+00:09:04.880 --> 00:09:06.880
+vamos ver com o nosso console do microencoder,
+
+93
+00:09:06.880 --> 00:09:08.880
+que a gente vai ter uma ideia,
+
+94
+00:09:08.880 --> 00:09:10.880
+historicamente está tudo ok,
+
+95
+00:09:12.880 --> 00:09:14.880
+ele pode estar processando ainda,
+
+96
+00:09:14.880 --> 00:09:16.880
+agora um tempinho, vou processar aqui,
+
+97
+00:09:16.880 --> 00:09:18.880
+vai dividir, vai fazer vários processos,
+
+98
+00:09:18.880 --> 00:09:20.880
+separar áudio, vídeo,
+
+99
+00:09:20.880 --> 00:09:22.880
+e aplica uma série de processos ali nele,
+
+100
+00:09:26.880 --> 00:09:28.880
+depois de a gente conferir isso,
+
+101
+00:09:28.880 --> 00:09:30.880
+o que eu quero fazer agora,
+
+102
+00:09:30.880 --> 00:09:32.880
+deixa eu voltar aqui,
+
+103
+00:09:34.880 --> 00:09:36.880
+vou voltar aqui,
+
+104
+00:09:36.880 --> 00:09:38.880
+tirar essa classe concreta,
+
+105
+00:09:38.880 --> 00:09:40.880
+e voltar aqui para a nossa interface,
+
+106
+00:09:44.880 --> 00:09:46.880
+sempre interface, nunca com classe concreta,
+
+107
+00:09:46.880 --> 00:09:48.880
+deixa aqui já arrumadinho, bonitinho,
+
+108
+00:09:50.880 --> 00:09:52.880
+a gente vai estar aqui de novo,
+
+109
+00:09:52.880 --> 00:09:54.880
+vou deletar tudo isso,
+
+110
+00:10:00.880 --> 00:10:02.880
+guarda ele deletar aqui,
+
+111
+00:10:06.880 --> 00:10:08.880
+enquanto ele deleta,
+
+112
+00:10:08.880 --> 00:10:10.880
+já posso vir cá,
+
+113
+00:10:10.880 --> 00:10:12.880
+deletou,
+
+114
+00:10:12.880 --> 00:10:14.880
+tenho aqui o nosso postman, e mando de novo,
+
+115
+00:10:16.880 --> 00:10:18.880
+tem um arquivo aqui de 916,
+
+116
+00:10:22.880 --> 00:10:24.880
+esse aqui,
+
+117
+00:10:24.880 --> 00:10:26.880
+está dando alguma coisa,
+
+118
+00:10:30.880 --> 00:10:32.880
+simplesmente fez o upload,
+
+119
+00:10:32.880 --> 00:10:34.880
+mandou para o producer,
+
+120
+00:10:34.880 --> 00:10:36.880
+e a gente não teve nenhum retorno, então o que eu vou fazer,
+
+121
+00:10:36.880 --> 00:10:38.880
+vou pausar aqui, e depois a gente vai verificar,
+
+122
+00:10:38.880 --> 00:10:40.880
+se realmente esse trem vai chegar lá no
+
+123
+00:10:40.880 --> 00:10:42.880
+nosso microserviço de encoder,
+
+124
+00:10:42.880 --> 00:10:44.880
+a gente pode verificar no banco, enfim.
+

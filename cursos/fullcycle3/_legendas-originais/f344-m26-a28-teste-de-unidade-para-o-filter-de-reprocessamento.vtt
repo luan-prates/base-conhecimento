@@ -1,0 +1,430 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.000
+Salve, Daz, beleza? Continuamos essa saga aqui no nosso CodeFlix, assistindo o catálogo.
+
+2
+00:00:05.000 --> 00:00:08.000
+Agora, vamos testar aquele exception filter, né?
+
+3
+00:00:08.000 --> 00:00:11.000
+É muito importante que ele esteja, de fato, funcionando.
+
+4
+00:00:11.000 --> 00:00:15.000
+Então, a gente pode criar ali o teste de unidade, o teste de integração.
+
+5
+00:00:15.000 --> 00:00:18.000
+Eu já fiz aqui o teste de unidade.
+
+6
+00:00:18.000 --> 00:00:21.000
+E o teste de integração nós vamos fazer juntos.
+
+7
+00:00:22.000 --> 00:00:25.000
+Eu vou até colocar aqui, unit test.
+
+8
+00:00:25.000 --> 00:00:33.000
+Eu coloquei ele dentro da pastinha, já tem uma pastinha ali para ele, então está ali.
+
+9
+00:00:33.000 --> 00:00:40.000
+Para poder fazer o teste de unidade nesse cara, não preciso me importar com decorator,
+
+10
+00:00:40.000 --> 00:00:44.000
+com injeção de dependência, eu poderia fazer apenas um nil
+
+11
+00:00:44.000 --> 00:00:49.000
+e passar ali uma instância de um amq pelido e, obviamente, mockado.
+
+12
+00:00:49.000 --> 00:00:53.000
+Mas eu acabei fazendo aqui, isso que eu gosto de fazer às vezes nos testes,
+
+13
+00:00:53.000 --> 00:01:06.000
+eu crio um módulo fake, passando o exception filter como serviço
+
+14
+00:01:06.000 --> 00:01:12.000
+e aqui provendo o que eu quero mockar, fazendo o use value ali do publish.fn,
+
+15
+00:01:12.000 --> 00:01:17.000
+que a única coisa que a gente está usando dele aqui embaixo é o publish, né?
+
+16
+00:01:17.000 --> 00:01:18.000
+Beleza.
+
+17
+00:01:18.000 --> 00:01:20.000
+Então, posso ter ali um teste se ele está definido.
+
+18
+00:01:20.000 --> 00:01:32.000
+Aí vem o teste do nosso cat e a primeira coisa que eu quero ver é se ele não deveria fazer o retry
+
+19
+00:01:32.000 --> 00:01:38.000
+se eu não tenho, se o erro is not, is non-retryable.
+
+20
+00:01:38.000 --> 00:01:48.000
+Ele não deveria reprocessar o erro se ele não é um retryable,
+
+21
+00:01:48.000 --> 00:01:54.000
+que é essa palavra que a gente acabou criando aqui para poder ficar fácil de entender.
+
+22
+00:01:54.000 --> 00:01:56.000
+Então, olha só o arco desse teste.
+
+23
+00:01:56.000 --> 00:02:02.000
+Está sendo feito o mock aqui do host, porque o host é um parâmetro importante,
+
+24
+00:02:02.000 --> 00:02:10.000
+logo aqui no começo, verifica-se se o type é rmq.
+
+25
+00:02:10.000 --> 00:02:14.000
+Então, estou fazendo aqui...
+
+26
+00:02:14.000 --> 00:02:17.000
+Na verdade, isso aqui a gente nem...
+
+27
+00:02:17.000 --> 00:02:20.000
+Poderia até fazer um expect dele aqui, né?
+
+28
+00:02:22.000 --> 00:02:26.000
+É bom colocar um fn aqui embaixo.
+
+29
+00:02:27.000 --> 00:02:38.000
+Poderia até... A primeira coisa que eu vou fazer é se host.gettype foi chamado.
+
+30
+00:02:40.000 --> 00:02:48.000
+Se a gente está colocando aqui o mock, ou se não, coloca o valor padrão, uma função que retorna o rmq.
+
+31
+00:02:49.000 --> 00:02:56.000
+Quando a gente quer ver se esse switch aqui, na verdade, está sendo utilizado...
+
+32
+00:03:06.000 --> 00:03:09.000
+Estou fazendo um shouldRetry.
+
+33
+00:03:12.000 --> 00:03:17.000
+Na verdade, essa partezinha aqui não deveria nem ter, nem precisa,
+
+34
+00:03:17.000 --> 00:03:19.000
+porque ela não é necessária.
+
+35
+00:03:19.000 --> 00:03:25.000
+É bom que ela não esteja presente, porque aí, se acontecer alguma coisa e ela ser executada,
+
+36
+00:03:25.000 --> 00:03:27.000
+deveria dar um erro, né?
+
+37
+00:03:29.000 --> 00:03:35.000
+Então, eu delimito aqui um erro, que é um erro que é não recuperável, não reprocessável,
+
+38
+00:03:35.000 --> 00:03:38.000
+e passo o erro para o cat com o host dessa maneira.
+
+39
+00:03:38.000 --> 00:03:45.000
+Então, o gettype tem que ser chamado, o result tem que ser um NEC com req e false,
+
+40
+00:03:45.000 --> 00:03:48.000
+e o switch.grpc...
+
+41
+00:03:50.000 --> 00:03:55.000
+Na verdade, eu deixei ele aqui em cima, porque ele não pode ter sido chamado, né?
+
+42
+00:03:55.000 --> 00:03:58.000
+Poderia colocar só um getfn mesmo?
+
+43
+00:03:58.000 --> 00:04:01.000
+Não precisa nem de fazer mais nada, pode ficar mais simples.
+
+44
+00:04:01.000 --> 00:04:05.000
+É importante ver se ele não passou daqui, porque se ele passar, ele vai chamar o switch.grpc.
+
+45
+00:04:05.000 --> 00:04:08.000
+Então, esse aqui é o nosso primeiro teste.
+
+46
+00:04:08.000 --> 00:04:19.000
+Agora, eu deveria retentar se o erro isRetryable e o retryCount é menor que o máximo de retentativas.
+
+47
+00:04:19.000 --> 00:04:21.000
+Então, vai ser o mesmo arco aqui.
+
+48
+00:04:21.000 --> 00:04:26.000
+Eu tenho o gettype que retorna o rmq.
+
+49
+00:04:26.000 --> 00:04:35.000
+Inclusive, eu posso chegar aqui e fazer um expect do host gettype que foi chamado.
+
+50
+00:04:36.000 --> 00:04:45.000
+E aí, nós vamos pegar o switch.grpc e retornar o objeto,
+
+51
+00:04:45.000 --> 00:04:49.000
+porque ele vai ter que acessar aqui o contexto.
+
+52
+00:04:49.000 --> 00:04:53.000
+E aí, do contexto, eu estou fazendo um mock da mensagem,
+
+53
+00:04:53.000 --> 00:04:56.000
+das informações, porque a mensagem tem muita coisa.
+
+54
+00:04:56.000 --> 00:05:01.000
+Eu quero colocar dentro dela as propriedades com os headers,
+
+55
+00:05:02.000 --> 00:05:07.000
+e eu disse porque vai ter a routing key e o conteúdo da mensagem ao buffer,
+
+56
+00:05:07.000 --> 00:05:10.000
+que é o que a gente acaba trabalhando.
+
+57
+00:05:13.000 --> 00:05:19.000
+E, obviamente, esse host não é totalmente um arguments.host,
+
+58
+00:05:19.000 --> 00:05:23.000
+então, a gente está colocando aqui justamente para poder fazer a conversão.
+
+59
+00:05:23.000 --> 00:05:28.000
+Então, eu passo para cá, eu tenho que ver se o gettype foi chamado.
+
+60
+00:05:29.000 --> 00:05:34.000
+Aí, como eu estou passando o xretrycount igual a 1,
+
+61
+00:05:34.000 --> 00:05:37.000
+ele vai tentar republicar novamente.
+
+62
+00:05:37.000 --> 00:05:40.000
+Então, o meu objetivo é ver se ele vai chegar aqui,
+
+63
+00:05:40.000 --> 00:05:45.000
+se ele faz o publish, se o publish é chamado.
+
+64
+00:05:45.000 --> 00:05:48.000
+Inclusive, eu posso até abstrair essa linha, porque isso já é feito aqui.
+
+65
+00:05:48.000 --> 00:05:53.000
+Se ele vai ser chamado com a exchange em questão,
+
+66
+00:05:53.000 --> 00:05:58.000
+passando a routing key que foi definida aqui como test,
+
+67
+00:05:59.000 --> 00:06:05.000
+se é um buffer frontest também, que é o conteúdo da mensagem,
+
+68
+00:06:05.000 --> 00:06:09.000
+o correlationId que eu não coloquei aqui, que vai ser um defined,
+
+69
+00:06:09.000 --> 00:06:12.000
+e aí, se o retrycount é igual a 2,
+
+70
+00:06:12.000 --> 00:06:18.000
+e se o xdelay é igual a 5000, que é os 5 segundos, que é definido aqui.
+
+71
+00:06:18.000 --> 00:06:23.000
+Então, ao chegar aqui no publish e ver se os parâmetros
+
+72
+00:06:23.000 --> 00:06:26.000
+estão sendo passados corretos, já é o suficiente.
+
+73
+00:06:26.000 --> 00:06:30.000
+Eu até poderia, uma coisa que eu não fiz aqui,
+
+74
+00:06:30.000 --> 00:06:36.000
+que seria mais um teste, mais uma alternativa
+
+75
+00:06:36.000 --> 00:06:39.000
+para poder fazer uma boa verificação,
+
+76
+00:06:39.000 --> 00:06:44.000
+testar de forma separada, o shouldRetry, o retry também,
+
+77
+00:06:44.000 --> 00:06:50.000
+que a gente garante, de fato, que o comportamento está mais correto ainda.
+
+78
+00:06:50.000 --> 00:06:55.000
+Aí eu fiz aqui um outro teste, que ele não deveria retentar
+
+79
+00:06:55.000 --> 00:07:02.000
+se o erro retryable e o retrycount é maior que o número de retentativas.
+
+80
+00:07:02.000 --> 00:07:09.000
+Na verdade, ele pode ser maior ou igual, não necessariamente maior.
+
+81
+00:07:09.000 --> 00:07:14.000
+Então, aqui a gente faz o mesmo arco, com o xretrycount,
+
+82
+00:07:14.000 --> 00:07:18.000
+eu tenho que ter retornado aqui um NEC falso.
+
+83
+00:07:18.000 --> 00:07:24.000
+E até seria interessante, antes, verificar se ele acabou de,
+
+84
+00:07:24.000 --> 00:07:33.000
+se ele executou o switch, o gRPC, o haveBeCount,
+
+85
+00:07:33.000 --> 00:07:38.000
+porque se ele fez essa execução, significa que ele passou
+
+86
+00:07:38.000 --> 00:07:41.000
+aqui dos erros que não são retentáveis.
+
+87
+00:07:41.000 --> 00:07:47.000
+Então, ele chegou aqui e ele acabou fazendo, na verdade, até o retry,
+
+88
+00:07:47.000 --> 00:07:51.000
+seria interessante a gente fazer uma avaliação.
+
+89
+00:07:51.000 --> 00:07:56.000
+Então, vamos colocar aqui um retrySpy.
+
+90
+00:07:56.000 --> 00:08:02.000
+Vou pegar o próprio filter aqui e vamos colocar um SM para ele não chiar.
+
+91
+00:08:02.000 --> 00:08:06.000
+Então, eu tenho que ter executado também o retry.
+
+92
+00:08:06.000 --> 00:08:09.000
+Na verdade, ele tem que ter executado o retry.
+
+93
+00:08:11.000 --> 00:08:13.000
+Ou melhor, não, né?
+
+94
+00:08:13.000 --> 00:08:18.000
+Ao contrário, aqui, ele não tem que ter executado o retry.
+
+95
+00:08:23.000 --> 00:08:28.000
+É, tá certo, ele tem que ter executado o show do retry e o retry não.
+
+96
+00:08:29.000 --> 00:08:32.000
+Então, o teste estava correto.
+
+97
+00:08:32.000 --> 00:08:42.000
+Eu estou errado, porque se o tryCount é 3 ou maior que 3,
+
+98
+00:08:42.000 --> 00:08:45.000
+ele vai parar aqui no if e vai vir para cá.
+
+99
+00:08:45.000 --> 00:08:47.000
+Então, a gente viu que ele não veio para cá.
+
+100
+00:08:47.000 --> 00:08:50.000
+Então, esses comportamentos nossos são essenciais.
+
+101
+00:08:50.000 --> 00:08:53.000
+Se eu não tiver isso aqui devidamente garantido,
+
+102
+00:08:53.000 --> 00:08:57.000
+o meu reprocessamento não vai acontecer.
+
+103
+00:08:57.000 --> 00:09:03.000
+Inclusive, aqui vai virar uma zona que a gente depois vai perder totalmente o controle.
+
+104
+00:09:03.000 --> 00:09:07.000
+Então, testes de unidade são muito importantes aqui.
+
+105
+00:09:07.000 --> 00:09:08.000
+Show de bola, pessoal.
+
+106
+00:09:08.000 --> 00:09:12.000
+Então, criamos isso aqui e na próxima aula a gente fecha com o teste de integração.
+
+107
+00:09:12.000 --> 00:09:14.000
+Então, é isso aí e até a próxima.
+

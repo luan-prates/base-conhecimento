@@ -1,0 +1,866 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.200
+Olá, seja muito bem-vindo a mais uma aula aqui do nosso curso, e para nós finalizarmos
+
+2
+00:00:04.200 --> 00:00:09.880
+esse módulo, nós iremos criar também o consumidor de eventos para outro tópico que
+
+3
+00:00:09.880 --> 00:00:13.760
+é o tópico de relacionamento de gênero com categorias, tá?
+
+4
+00:00:13.760 --> 00:00:18.740
+Na verdade, nós não precisamos de criar um novo consumidor, nós vamos registrar simplesmente
+
+5
+00:00:18.740 --> 00:00:25.400
+uma nova instância de um consumidor, utilizando o MessageRenderSaveEDMMessageRender que nós
+
+6
+00:00:25.400 --> 00:00:29.960
+já criamos, mas nós vamos entender agora como nós podemos fazer isso, tá?
+
+7
+00:00:29.960 --> 00:00:36.220
+Então, vamos navegar aqui até o nosso AppSettings, de Dash to End, onde nós temos aqui a configuração
+
+8
+00:00:36.220 --> 00:00:41.040
+do nosso consumidor para esse tópico, né, catalog.admin.catalog.genders.
+
+9
+00:00:41.040 --> 00:00:45.560
+Agora nós vamos duplicar essa sessão porque nós teremos uma outra configuração, que
+
+10
+00:00:45.560 --> 00:00:50.600
+será a configuração do tópico de relacionamento entre gênero e categoria.
+
+11
+00:00:50.600 --> 00:00:56.120
+E bom, vamos se lembrar aqui por que nós precisamos de ter esse consumidor.
+
+12
+00:00:56.120 --> 00:01:00.440
+O nosso agregado de gênero, ele é composto pelas informações de gênero, como o nome,
+
+13
+00:01:00.440 --> 00:01:06.640
+as flags Active, CreatedAt, o ID, e eu acho que é isso, né, eu acho que são essas propriedades.
+
+14
+00:01:06.640 --> 00:01:11.560
+Porém, além disso, nós temos também as categorias relacionadas a esse gênero.
+
+15
+00:01:11.560 --> 00:01:16.240
+Então, o agregado que traz essas informações é o agregado de gênero.
+
+16
+00:01:16.240 --> 00:01:21.880
+O problema é que as informações do gênero estão salvas na tabela de gêneros, e aqui
+
+17
+00:01:21.880 --> 00:01:27.120
+nós escutamos os eventos de alterações nessa tabela através desse tópico, já os
+
+18
+00:01:27.120 --> 00:01:31.800
+relacionamentos de gênero com categoria estão salvos em uma outra tabela.
+
+19
+00:01:31.800 --> 00:01:36.800
+E o tópico correspondente às alterações que acontecem nessa tabela é esse tópico
+
+20
+00:01:36.800 --> 00:01:37.800
+GendersCategories.
+
+21
+00:01:37.800 --> 00:01:44.420
+Então é por isso que nós precisamos ouvir esses dois tópicos, porque quando essa tabela
+
+22
+00:01:44.420 --> 00:01:49.520
+de GendersCategories for alterada, não significa necessariamente que houve uma alteração no
+
+23
+00:01:49.520 --> 00:01:54.880
+registro correspondente a esse gênero aqui dentro dessa tabela de gêneros.
+
+24
+00:01:54.880 --> 00:02:01.560
+E nós podemos ter, por exemplo, também um evento de exclusão aqui nessa tabela de
+
+25
+00:02:01.560 --> 00:02:06.800
+gêneros com categorias, e nesse caso não significa necessariamente que foi excluído
+
+26
+00:02:06.800 --> 00:02:07.800
+o gênero, tá?
+
+27
+00:02:07.800 --> 00:02:12.360
+Às vezes nós excluímos somente aquele relacionamento com aquela categoria específica, mas o gênero
+
+28
+00:02:12.360 --> 00:02:13.840
+continua lá.
+
+29
+00:02:13.840 --> 00:02:23.640
+Nesse caso, nós não podemos chamar o DeleteGeneralMessageRender, nesse caso, nós vamos chamar também o SaveGeneralMessageRender,
+
+30
+00:02:23.640 --> 00:02:24.640
+por quê?
+
+31
+00:02:24.640 --> 00:02:29.280
+Nós temos o ID do gênero ali na mensagem, no evento, nós podemos chamar a API do Admin
+
+32
+00:02:29.280 --> 00:02:34.280
+do Catálogo de Vídeos, que vai nos retornar o agregado inteiro com as informações atualizadas,
+
+33
+00:02:34.280 --> 00:02:40.280
+ou seja, aquele relacionamento que foi excluído, ele não estará ali nas categorias relacionadas
+
+34
+00:02:40.280 --> 00:02:47.800
+àquele gênero, e nós simplesmente persistimos esse gênero atualizado, e nós teremos ali
+
+35
+00:02:47.800 --> 00:02:53.040
+somente um único documento para as informações do gênero com os seus relacionamentos, tá?
+
+36
+00:02:53.040 --> 00:02:58.520
+Até por isso que nós, para esse tópico específico, nós teremos um único MessageRender, beleza?
+
+37
+00:02:58.520 --> 00:03:04.960
+Então eu espero que tenha ficado claro, e eu vou fazer o seguinte, eu vou copiar aqui
+
+38
+00:03:04.960 --> 00:03:09.560
+esse gênero de categoria Consumer, vou navegar até Message, até Configuration, até cá
+
+39
+00:03:09.560 --> 00:03:14.560
+Kafka Configuration, vou duplicar essa linha e declarar aqui o nosso gênero de categoria
+
+40
+00:03:14.560 --> 00:03:15.560
+Consumer, tá?
+
+41
+00:03:15.560 --> 00:03:19.800
+Bom, já que nós estamos trabalhando aqui, vamos até o Service Registration Extensions,
+
+42
+00:03:19.800 --> 00:03:22.640
+eu gostaria de fazer simplesmente uma melhora aqui, tá?
+
+43
+00:03:22.640 --> 00:03:28.000
+Nós temos algumas constantes aqui que representam a sessão de configuração para um consumidor
+
+44
+00:03:28.000 --> 00:03:33.360
+específico, porém nós não precisamos disso, basta nós utilizarmos o nome da própria
+
+45
+00:03:33.360 --> 00:03:39.200
+propriedade da configuração, tá, Kafka Configuration.CategoryConsumer, e a mesma
+
+46
+00:03:39.200 --> 00:03:48.200
+coisa também para gênero, beleza, o gênero Consumer, e aqui, o que nós precisamos fazer
+
+47
+00:03:48.200 --> 00:03:53.920
+é o seguinte, nós precisamos adicionar um novo consumidor, porém agora nós vamos ter
+
+48
+00:03:53.920 --> 00:04:00.660
+um certo probleminha, que é o seguinte, esse gênero PayloadModel aqui, ele não serve
+
+49
+00:04:00.660 --> 00:04:04.600
+como PayloadModel desse novo tópico, por quê?
+
+50
+00:04:04.600 --> 00:04:09.560
+Porque nós temos a propriedade ID aqui, que é o ID do gênero, e já nessa outra
+
+51
+00:04:09.560 --> 00:04:15.360
+tabela que mostra o relacionamento entre gênero e categoria, nós temos dois campos, que são
+
+52
+00:04:15.360 --> 00:04:22.240
+os campos GENERALID e CATEGORYID, então no momento de nós tentarmos desserializar o
+
+53
+00:04:22.240 --> 00:04:27.200
+evento para GENERALPAYLOADMODEL, esse ID aqui, ele vai estar vazio, porque não tem nenhuma
+
+54
+00:04:27.200 --> 00:04:34.560
+propriedade ID, nós deveríamos fazer a desserialização para uma propriedade com o nome GENERALID.
+
+55
+00:04:34.560 --> 00:04:39.360
+A gente poderia fazer uma gambiarra, será que colocar aqui uma nova propriedade GENERALID
+
+56
+00:04:39.360 --> 00:04:46.400
+aqui, e lá no nosso handler fazer uma verificação, se um for NULL, utiliza o outro, mas eu acho
+
+57
+00:04:46.400 --> 00:04:48.760
+essa solução muito ruim, sinceramente.
+
+58
+00:04:48.760 --> 00:04:55.560
+Nós temos, nós poderemos duplicar aqui, criar um novo PayloadModel, criar um novo MessageHandler,
+
+59
+00:04:55.560 --> 00:05:01.240
+enfim, nós temos várias opções, porém a que eu achei mais simples tá, é a seguinte,
+
+60
+00:05:01.240 --> 00:05:04.200
+nós faremos da seguinte forma, pode não ser uma solução muito elegante, mas é uma
+
+61
+00:05:04.200 --> 00:05:10.160
+solução que vai funcionar, nós vamos transformar essa propriedade aqui em uma propriedade virtual,
+
+62
+00:05:10.160 --> 00:05:15.960
+opa, virtual, beleza, o que é que significa virtual, significa que agora nós podemos
+
+63
+00:05:15.960 --> 00:05:21.680
+estender essa classe, e podemos sobrescrever essa propriedade, então vamos lá, nós vamos
+
+64
+00:05:21.680 --> 00:05:28.440
+criar um novo Model, vamos até Models aqui, e criar a classe GENERALICATEGORYPAYLOADMODEL,
+
+65
+00:05:28.440 --> 00:05:36.880
+GENERALICATEGORYPAYLOADMODEL, que é um GENUINE, um GENUINEPAYLOADMODEL também, que estende
+
+66
+00:05:36.880 --> 00:05:41.680
+GENUINEPAYLOADMODEL, a diferença é que aqui nós vamos ter um override dessa propriedade,
+
+67
+00:05:41.680 --> 00:05:47.480
+nós temos a mesma propriedade ID, porém nós estamos sobrescrevendo ela, e estamos
+
+68
+00:05:47.480 --> 00:05:54.800
+adicionando uma notation aqui, pra dizer que agora, quando nós desserializarmos para GENERALICATEGORYPAYLOADMODEL,
+
+69
+00:05:54.800 --> 00:06:00.720
+essa ID vai corresponder ao campo GENUINEID do JSON, beleza, então eu espero que você
+
+70
+00:06:00.720 --> 00:06:05.760
+já tenha entendido onde eu quero chegar com isso, agora nós já temos um PayloadModel
+
+71
+00:06:05.760 --> 00:06:10.840
+pra esse topo específico, a questão é que nós precisamos registrar esse cara, né,
+
+72
+00:06:10.840 --> 00:06:14.960
+então se nós virmos aqui até o nosso Service Registration Extensions, vamos registrar pra
+
+73
+00:06:14.960 --> 00:06:19.360
+nós verificarmos o que que acontece, se vai funcionar corretamente, nós vamos pegar aqui
+
+74
+00:06:19.360 --> 00:06:27.800
+essa seção até RETRIES, opa, eu acabei clicando aqui onde não deveria, beleza, então
+
+75
+00:06:27.800 --> 00:06:34.880
+ADD CONSUMER, porém agora nós estamos adicionando para GENERALICATEGORYPAYLOADMODEL, e aqui
+
+76
+00:06:34.880 --> 00:06:40.120
+nós vamos ter somente um MESSAGE RENDER, como eu já expliquei, que é esse MESSAGE
+
+77
+00:06:40.120 --> 00:06:44.240
+RENDER aqui, SAVE GENERAL MESSAGE RENDER, quando nós estamos trabalhando com um único
+
+78
+00:06:44.240 --> 00:06:51.920
+MESSAGE RENDER, nós podemos utilizar o WITH DEFAULT, e aí por fim, nós vamos registrar,
+
+79
+00:06:51.920 --> 00:06:56.480
+né, vamos fazer o REGISTER aqui, já que nós não temos nenhuma condição específica
+
+80
+00:06:56.480 --> 00:07:02.920
+pra esse MESSAGE RENDER, ele será chamado sempre, nós temos um erro, por quê?
+
+81
+00:07:02.920 --> 00:07:11.120
+Porque o SAVE GENERAL MESSAGE RENDER, ele implementa um I-MESSAGE RENDER de GENERALICATEGORYPAYLOADMODEL,
+
+82
+00:07:11.120 --> 00:07:18.800
+apesar de GENERALICATEGORYPAYLOADMODEL ser também um GENERALICATEGORYPAYLOADMODEL,
+
+83
+00:07:18.800 --> 00:07:23.720
+um MESSAGE RENDER de GENERALICATEGORYPAYLOADMODEL não é a mesma coisa de um MESSAGE RENDER
+
+84
+00:07:23.720 --> 00:07:26.440
+de GENERALICATEGORYMODEL e vice-versa, tá?
+
+85
+00:07:26.440 --> 00:07:30.800
+Então, esse daqui é um cenário muito importante de nós entendermos, acontece muitas vezes
+
+86
+00:07:30.800 --> 00:07:34.000
+quando nós estamos trabalhando, por exemplo, com listas, com collections, onde nós temos
+
+87
+00:07:34.000 --> 00:07:39.800
+o tipo genérico, e às vezes nós queremos ali trabalhar com subtipos desse tipo genérico,
+
+88
+00:07:39.800 --> 00:07:43.240
+e aí nós temos um certo trabalhinho para fazer o CACHE, né, às vezes nós temos que
+
+89
+00:07:43.240 --> 00:07:49.440
+trabalhar, que manipular item por item dentro dessa lista, a mesma coisa aqui, não funciona
+
+90
+00:07:49.440 --> 00:07:53.880
+desse jeito, não funciona nós deixarmos aqui somente como GENERAL PAYLOADMODEL, nós
+
+91
+00:07:53.880 --> 00:07:58.480
+vamos ter que utilizar um tipo genérico, nós vamos ter que utilizar um T aqui, e aqui
+
+92
+00:07:58.480 --> 00:08:02.800
+nós teremos um T ao invés de GENERAL PAYLOADMODEL, a questão é que nós podemos colocar uma
+
+93
+00:08:02.800 --> 00:08:08.720
+restrição, nós podemos dizer que T, ele é do tipo GENERAL PAYLOADMODEL, certo?
+
+94
+00:08:08.720 --> 00:08:13.640
+E dessa forma o nosso RANDOM MESSAGE é assim, que agora ele vai manipular um MESSAGE MODEL
+
+95
+00:08:13.640 --> 00:08:14.640
+de T.
+
+96
+00:08:14.640 --> 00:08:20.000
+Beleza, agora o nosso SAVE GENERAL MESSAGE RENDER continua funcionando, se nós navegarmos
+
+97
+00:08:20.000 --> 00:08:25.240
+aqui nós teremos um problema, que é o seguinte, agora nós precisamos especificar esse tipo
+
+98
+00:08:25.240 --> 00:08:30.600
+genérico, que no nosso caso aqui, para o tópico principal é GENERAL PAYLOADMODEL,
+
+99
+00:08:30.600 --> 00:08:35.800
+e para o tópico de relacionamentos é GENERAL CATEGORY PAYLOADMODEL, e já não há mais
+
+100
+00:08:35.800 --> 00:08:36.800
+erros aqui.
+
+101
+00:08:36.880 --> 00:08:40.840
+O erro que nós temos agora é no registro do próprio MESSAGE RENDER, que nós precisamos
+
+102
+00:08:40.840 --> 00:08:42.560
+passar esse tipo genérico.
+
+103
+00:08:42.560 --> 00:08:48.520
+Uma forma que nós temos, agora a título de curiosidade, é passar dessa forma e duplicar,
+
+104
+00:08:48.520 --> 00:08:52.680
+passar para GENERAL PAYLOADMODEL e GENERAL CATEGORY PAYLOADMODEL, porém para nós não
+
+105
+00:08:52.680 --> 00:08:58.520
+duplicarmos, nós podemos fazer o seguinte, eu vou remover aqui esse tipo genérico, e
+
+106
+00:08:58.520 --> 00:09:04.120
+agora eu vou colocar um TYPE OF como parâmetro, e passar aqui dentro o SAVE GENERAL MESSAGE
+
+107
+00:09:04.120 --> 00:09:06.720
+RENDER, e deixar aqui o GENERICS aberto.
+
+108
+00:09:06.720 --> 00:09:12.800
+Dessa forma nós registramos esse RENDER para qualquer tipo genérico que nós tivermos.
+
+109
+00:09:12.800 --> 00:09:16.520
+Só não podemos esquecer das configurações, agora nós temos que obter as configurações
+
+110
+00:09:16.520 --> 00:09:20.560
+a partir de GENERIC CATEGORY CONSUMER.
+
+111
+00:09:20.560 --> 00:09:26.120
+Beleza, nós já temos aqui tudo registrado, tudo certinho, a questão é que nós não
+
+112
+00:09:26.120 --> 00:09:30.720
+estamos testando isso, nós estamos testando simplesmente as mensagens que vêm do tópico
+
+113
+00:09:30.720 --> 00:09:32.320
+principal, o tópico de gêneros.
+
+114
+00:09:33.040 --> 00:09:38.120
+Bom, nós poderíamos duplicar os nossos testes, e agora gerar uma mensagem naquele formato
+
+115
+00:09:38.120 --> 00:09:43.480
+de GENERIC CATEGORY PAYLOADMODEL, e fazer o teste para ele, mas a classe de testes,
+
+116
+00:09:43.480 --> 00:09:47.760
+a feature, seria muito semelhante, tá, e eu acho que faz mais sentido nós tentarmos
+
+117
+00:09:47.760 --> 00:09:54.640
+alterar a classe de testes já existente, para testar os dois cenários, os dois tópicos.
+
+118
+00:09:54.640 --> 00:09:58.720
+Essa já é uma parte um pouquinho mais complexa, mas eu espero que você me acompanhe aqui e
+
+119
+00:09:58.720 --> 00:10:02.000
+nós vamos entender como vai funcionar isso, tá.
+
+120
+00:10:02.000 --> 00:10:07.560
+Vamos até a GENERIC CONSUMER TESTE, e aqui a primeira coisa que nós precisamos alterar
+
+121
+00:10:07.560 --> 00:10:10.880
+é o seguinte, é a mensagem que nós estamos construindo.
+
+122
+00:10:10.880 --> 00:10:14.960
+Agora nós vamos ter um cenário em que nós construímos uma mensagem, em que nós criamos
+
+123
+00:10:14.960 --> 00:10:20.600
+uma mensagem do tipo GENERIC CATEGORY MESSAGE MODEL, ou PAYLOAD MODEL, e outro cenário
+
+124
+00:10:20.600 --> 00:10:25.040
+em que nós criamos uma mensagem do tipo GENERIC PAYLOAD MODEL.
+
+125
+00:10:25.040 --> 00:10:28.600
+E bom, como nós vamos saber qual mensagem criarmos?
+
+126
+00:10:28.600 --> 00:10:34.200
+Nós teremos aqui um outro argumento no nosso INLINE DATA, que vai ser o nome do model que
+
+127
+00:10:34.200 --> 00:10:37.200
+nós estaremos considerando, que nós estaremos testando.
+
+128
+00:10:37.200 --> 00:10:42.400
+Vamos considerar aqui GENERIC PAYLOAD MODEL, para esses dois cenários, e nós vamos receber
+
+129
+00:10:42.400 --> 00:10:53.600
+aqui essa string, sendo MESSAGE TYPE, beleza, e agora o que muda é que essa mensagem aqui
+
+130
+00:10:53.600 --> 00:10:58.160
+agora ela não será do tipo GENERIC PAYLOAD MODEL como nós temos aqui, ó, o BUILD VALUE
+
+131
+00:10:58.160 --> 00:11:03.480
+de MESSAGE, ele nos entrega um MESSAGE MODEL de GENERIC PAYLOAD MODEL, não, agora nós
+
+132
+00:11:03.480 --> 00:11:06.720
+não sabemos exatamente qual vai ser o tipo dessa mensagem, então nós vamos colocar
+
+133
+00:11:06.720 --> 00:11:14.440
+como DYNAMIC, tá, vamos colocar essa mensagem como DYNAMIC, aqui ele me dá um erro, eu
+
+134
+00:11:14.440 --> 00:11:18.600
+não entendi muito bem o porquê desse erro aqui, mas para nós corrigirmos, vamos colocar
+
+135
+00:11:18.600 --> 00:11:23.720
+aqui esse, vamos colocar o tipo de forma explícita, esse GENERIC de forma explícita
+
+136
+00:11:23.720 --> 00:11:31.040
+aqui, que é a ideia para me dar esse erro aqui, beleza, nós teremos esse DYNAMIC aqui,
+
+137
+00:11:31.040 --> 00:11:34.320
+e aqui para nós sabermos exatamente o tipo da mensagem que nós vamos construir, nós
+
+138
+00:11:34.320 --> 00:11:42.440
+vamos verificar o seguinte, nós vamos verificar se MESSAGE TYPE é igual a NAME OF GENERIC
+
+139
+00:11:42.440 --> 00:11:49.680
+CATEGORY PAYLOAD MODEL, se sim, se for este o caso, nós vamos construir uma mensagem
+
+140
+00:11:49.680 --> 00:11:56.920
+desse tipo específico, caso contrário, nós teremos uma mensagem de outro tipo, que
+
+141
+00:11:56.920 --> 00:12:03.280
+no nosso caso é do tipo GENERIC PAYLOAD MODEL, então deixa eu ajustar aqui, GENERIC PAYLOAD
+
+142
+00:12:03.280 --> 00:12:08.280
+MODEL, beleza, agora nós já temos uma mensagem dinâmica, uma mensagem que de acordo com
+
+143
+00:12:08.280 --> 00:12:12.760
+o MESSAGE TYPE que nós passamos no INLINE DATA, ele vai construir essa mensagem com
+
+144
+00:12:12.760 --> 00:12:18.080
+esse tipo específico, falando nisso, já vamos duplicar aqui esses dois INLINE DATA,
+
+145
+00:12:18.080 --> 00:12:23.560
+beleza, agora nós teremos o INLINE DATA para GENERIC CATEGORY PAYLOAD MODEL, os dois
+
+146
+00:12:23.560 --> 00:12:28.720
+cenários também para GENERIC CATEGORY PAYLOAD MODEL, bom, nós precisamos então alterar
+
+147
+00:12:28.720 --> 00:12:34.160
+o nosso método BUILD VALID MESSAGE, né, vamos navegar até ele, vamos navegar aqui,
+
+148
+00:12:34.160 --> 00:12:40.280
+nós temos esse método BUILD VALID MESSAGE, que agora vai ter um tipo genérico, vamos
+
+149
+00:12:40.280 --> 00:12:47.960
+colocar aqui esse tipo genérico, nós sabemos que esse T, ele é um GENERIC PAYLOAD MODEL,
+
+150
+00:12:47.960 --> 00:12:55.560
+beleza, GENERIC PAYLOAD MODEL, aqui agora nós iremos alterar o nosso MESSAGE para um
+
+151
+00:12:55.560 --> 00:13:03.280
+tipo MESSAGE MODEL de T, beleza, e agora esse GENERIC PAYLOAD aqui, ele pode ser de dois
+
+152
+00:13:03.280 --> 00:13:08.280
+tipos, né, GENERIC PAYLOAD MODEL ou GENERIC CATEGORY PAYLOAD MODEL, então vamos verificar,
+
+153
+00:13:08.280 --> 00:13:16.400
+vamos verificar se o tipo de T é igual ao tipo primeiro de GENERIC CATEGORY PAYLOAD
+
+154
+00:13:16.400 --> 00:13:23.480
+MODEL, tá, se for esse o caso, nós teremos uma instância de GENERIC CATEGORY PAYLOAD
+
+155
+00:13:23.480 --> 00:13:27.800
+MODEL, tá, se o T que nós estamos recebendo aqui como tipo genérico é um GENERIC CATEGORY
+
+156
+00:13:27.800 --> 00:13:33.160
+PAYLOAD MODEL, nós iremos criar um GENERIC CATEGORY PAYLOAD MODEL, na verdade não é
+
+157
+00:13:33.160 --> 00:13:42.040
+NAME OF, é TYPE OF, beleza, caso contrário, nós teremos aqui uma instância de GENERIC
+
+158
+00:13:42.040 --> 00:13:46.560
+PAYLOAD MODEL, a questão é que esse cara aqui, ele precisa ter visibilidade fora do
+
+159
+00:13:46.560 --> 00:13:53.760
+IF, então nós vamos declarar aqui como sendo um tipo dinâmico, tá, declarando aqui, removendo
+
+160
+00:13:53.760 --> 00:14:01.320
+o VAR desse IF ELSE, e agora o restante funciona perfeitamente, tá, nós temos um outro método
+
+161
+00:14:01.320 --> 00:14:06.720
+aqui que faz chamada esse BUILD VALID MESSAGE, mas agora nós vamos ter o mesmo cenário,
+
+162
+00:14:06.720 --> 00:14:16.040
+tipos genéricos, beleza, nós vamos ter aqui um WHERE, opa, WHERE T, é um GENERIC PAYLOAD
+
+163
+00:14:16.040 --> 00:14:22.160
+MODEL e basta nós passarmos esse T aqui dentro, opa, coloquei errado aqui, agora sim, se nós
+
+164
+00:14:22.160 --> 00:14:27.120
+voltarmos até o GENERIC CONSUMER TEST, nós já não temos mais um erro no momento da
+
+165
+00:14:27.120 --> 00:14:31.680
+criação da nossa mensagem, tudo continua funcionando, com exceção, claro, aqui do
+
+166
+00:14:31.680 --> 00:14:37.840
+nosso UPDATE, né, então, aqui no UPDATE nós vamos testar esses dois cenários, deixa
+
+167
+00:14:37.840 --> 00:14:42.560
+eu verificar se faz sentido nós testarmos, vamos, vamos testar esses dois cenários também,
+
+168
+00:14:42.560 --> 00:14:49.040
+vamos ter um INLINE DATA aqui, apesar que não faz muito sentido, porque os registros
+
+169
+00:14:49.040 --> 00:14:53.920
+eles não são alterados, né, nessa tabela, ou eles são adicionados ou eles são excluídos,
+
+170
+00:14:53.920 --> 00:14:58.360
+não faz sentido eu pegar um registro e alterar a categoria daquele registro específico,
+
+171
+00:14:58.360 --> 00:15:02.720
+faz sentido eu excluir um registro e adicionar um novo, então, eu acho que nós podemos
+
+172
+00:15:02.720 --> 00:15:07.680
+deixar dessa forma aqui, e nós vamos construir uma mensagem agora, nós sabemos que nós
+
+173
+00:15:07.680 --> 00:15:14.680
+iremos testar simplesmente o tipo GENERIC PAYLOAD MODEL, e aqui no DELETE, melhor dizendo,
+
+174
+00:15:14.680 --> 00:15:23.480
+também, GENERIC PAYLOAD MODEL, bom, aparentemente nós não temos nenhum erro de compilação,
+
+175
+00:15:23.480 --> 00:15:27.240
+ah sim, tem um outro detalhe que eu já estava me esquecendo, que é o seguinte, aqui na
+
+176
+00:15:27.240 --> 00:15:31.680
+linha 48 nós estamos publicando a mensagem, se nós darmos uma olhada na implementação
+
+177
+00:15:31.680 --> 00:15:37.200
+desse PUBLISH MESSAGE ASYNC, nós recebemos um objeto, uma mensagem com o tipo OBJECT,
+
+178
+00:15:37.200 --> 00:15:42.320
+e nós enviamos aqui para o PUBLISH MESSAGE ASYNC, lá da nossa FIXTURE BASE, passando
+
+179
+00:15:42.320 --> 00:15:47.080
+as configurações do GENERIC CONSUMER, mas agora nós não queremos somente as configurações
+
+180
+00:15:47.080 --> 00:15:52.000
+do GENERIC CONSUMER, nós queremos uma configuração diferente de acordo com o tipo da mensagem,
+
+181
+00:15:52.000 --> 00:15:56.600
+então vamos primeiro refatorar esse PUBLISH MESSAGE ASYNC, para ao invés de nós recebermos
+
+182
+00:15:56.600 --> 00:16:02.200
+aqui esses dois argumentos, nós recebermos diretamente o Kafka Consumer Configuration,
+
+183
+00:16:02.200 --> 00:16:06.960
+tá, vai ser um pouco mais fácil, se nós tivermos essa refatoração, que nós vamos
+
+184
+00:16:06.960 --> 00:16:12.880
+passar para os WEB SERVERS, e aqui nós passamos CONFIGURATION.TOPIC, beleza, vamos voltar
+
+185
+00:16:12.880 --> 00:16:16.440
+aqui e nós teremos o seguinte, ao invés de nós recebermos somente o objeto aqui,
+
+186
+00:16:16.440 --> 00:16:24.320
+nós vamos receber um MESSAGE MODEL de T, teremos esse T genérico, onde T, opa, deixa
+
+187
+00:16:24.320 --> 00:16:31.640
+eu ajustar aqui, onde T é um GME PAYLOAD MODEL, e agora nós precisamos verificar o
+
+188
+00:16:31.640 --> 00:16:41.400
+tipo de T, então TYPE OF T, se for igual a TYPE OF GME CATEGORY PAYLOAD MODEL, nós
+
+189
+00:16:41.400 --> 00:16:48.520
+vamos passar Kafka Configuration.GME CATEGORY CONSUMER, caso contrário, nós passamos
+
+190
+00:16:48.520 --> 00:16:57.840
+o GME CONSUMER, opa, beleza, vamos aqui ajustar o formato, perfeito, não temos nenhum erro
+
+191
+00:16:57.840 --> 00:17:03.360
+aqui, eu acho que nós teremos um erro aqui para a categoria, vamos alterar então, vamos
+
+192
+00:17:03.360 --> 00:17:10.200
+passar aqui diretamente CATEGORY CONSUMER, beleza, e eu acho que tudo certo, né, eu
+
+193
+00:17:10.200 --> 00:17:15.000
+acho que agora nós já não precisamos alterar mais nada, agora nós já temos aqui a publicação
+
+194
+00:17:15.000 --> 00:17:21.760
+da mensagem e a verificação do tipo da mensagem para a escolha do tópico para qual essa mensagem
+
+195
+00:17:21.760 --> 00:17:26.720
+será enviada, então vamos lá, vamos executar os testes agora, mas nós sabemos que esses
+
+196
+00:17:26.720 --> 00:17:31.440
+testes demoram um pouquinho, eu vou colocar para rodar aqui e logo em seguida nós verificamos
+
+197
+00:17:31.440 --> 00:17:38.000
+o resultado desses testes, e aqui está, todos os testes foram executados com sucesso, só
+
+198
+00:17:38.000 --> 00:17:42.800
+um ponto de atenção que é o seguinte, para o DELETE GENUINE aqui, quando a operação
+
+199
+00:17:42.800 --> 00:17:48.800
+é de delete, eu tive alguns erros quando eu estava tentando rodar, e eu precisei aumentar
+
+200
+00:17:48.800 --> 00:17:54.040
+o delay, eu coloquei aqui para 10 segundos, e isso acontece dada a natureza de consistência
+
+201
+00:17:54.040 --> 00:17:57.840
+eventual que nós temos quando nós estamos trabalhando com o Elasticsearch, então às
+
+202
+00:17:57.840 --> 00:18:03.320
+vezes você exclui algo do Elasticsearch, e logo em seguida quando você pesquisa novamente
+
+203
+00:18:03.320 --> 00:18:08.040
+aquele mesmo documento, ele te entrega o documento porque ele tem essa consistência
+
+204
+00:18:08.040 --> 00:18:14.640
+eventual, aconteceu algumas vezes aqui comigo, por isso eu aumentei esse delay, outras vezes
+
+205
+00:18:14.640 --> 00:18:20.520
+que eu já havia testado isso não tinha acontecido, então eu suponho que seja alguma coisa relacionada
+
+206
+00:18:20.520 --> 00:18:25.960
+a performance da minha máquina, ou algo do tipo, depois talvez eu pesquise mais a fundo
+
+207
+00:18:25.960 --> 00:18:29.920
+sobre isso para ver se tem alguma forma de nós melhorarmos aqui essa questão, essa
+
+208
+00:18:29.920 --> 00:18:35.280
+performance, mas você pode ajustar aqui esse valor para o valor que melhor te atender,
+
+209
+00:18:35.280 --> 00:18:36.280
+beleza?
+
+210
+00:18:36.280 --> 00:18:41.480
+Então eu espero que você tenha gostado, e agora de fato nós concluímos os consumidores
+
+211
+00:18:41.480 --> 00:18:46.800
+de eventos para todos os eventos relacionados a gênero, e na próxima aula nós vamos testar
+
+212
+00:18:46.800 --> 00:18:51.600
+manualmente, nós vamos subir aqui o container, fazer um debug, ou então só colocar para
+
+213
+00:18:51.600 --> 00:18:57.680
+rodar mesmo e analisar os logs, já com a nossa API, ou melhor, com os nossos consumidores
+
+214
+00:18:57.680 --> 00:19:03.280
+batendo de fato lá na API do Admin do Catálogo de Vídeos, batendo também lá no QCloak,
+
+215
+00:19:03.280 --> 00:19:05.040
+então nós vamos testar todo o fluxo, beleza?
+
+216
+00:19:05.040 --> 00:19:08.040
+Eu espero que você tenha gostado, nós nos vemos na nossa próxima aula.
+

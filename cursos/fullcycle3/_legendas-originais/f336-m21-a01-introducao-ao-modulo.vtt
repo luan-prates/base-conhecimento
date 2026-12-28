@@ -1,0 +1,230 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.420
+Olá pessoal, sejam muito bem-vindos a mais um módulo do nosso curso.
+
+2
+00:00:04.420 --> 00:00:09.480
+Bom, em alguns módulos anteriores nós trabalhamos com o Domain Events, e ali nós criamos um
+
+3
+00:00:09.480 --> 00:00:14.800
+Message Producer, e esse Message Producer, ele é responsável por enviar uma mensagem
+
+4
+00:00:14.800 --> 00:00:20.500
+para o RabbitMQ sempre que o usuário realiza o upload de uma mídia de vídeo, dessa forma
+
+5
+00:00:20.500 --> 00:00:25.800
+o serviço de encoder, ele é notificado que este evento aconteceu, então ele realiza
+
+6
+00:00:25.800 --> 00:00:31.360
+o download dessa mídia, realiza o processamento que ele precisa realizar, salva o arquivo
+
+7
+00:00:31.360 --> 00:00:37.680
+processado em um outro diretório, então ele nos envia uma mensagem dizendo que o arquivo
+
+8
+00:00:37.680 --> 00:00:42.560
+foi processado e informando também o diretório onde o arquivo processado está.
+
+9
+00:00:42.560 --> 00:00:48.560
+Bom, nós já temos a parte que envia as mensagens para o RabbitMQ, a parte que notifica o serviço
+
+10
+00:00:48.560 --> 00:00:53.440
+de encoder, porém nós não temos nenhum consumidor que está ouvindo a esses eventos
+
+11
+00:00:53.440 --> 00:00:58.000
+do serviço de encoder, e é isso que nós faremos nesse módulo pessoal, nós criaremos
+
+12
+00:00:58.000 --> 00:01:04.000
+esse consumidor, e o serviço de encoder ele irá nos notificar também através do RabbitMQ,
+
+13
+00:01:04.000 --> 00:01:08.360
+assim como nós produzimos uma mensagem no RabbitMQ para que então o serviço de encoder
+
+14
+00:01:08.360 --> 00:01:14.000
+seja notificado, o serviço de encoder produzirá uma mensagem no RabbitMQ para que nós sejamos
+
+15
+00:01:14.000 --> 00:01:16.240
+notificados, certo?
+
+16
+00:01:16.240 --> 00:01:22.080
+Eu trouxe aqui para vocês qual que será o padrão de retorno de mensagem pelo encoder,
+
+17
+00:01:22.080 --> 00:01:26.920
+então todas as mensagens que o encoder nos enviará terá esse mesmo padrão.
+
+18
+00:01:26.920 --> 00:01:32.680
+Em caso de sucesso nós receberemos um ID, esse ID ele identifica o processamento pelo
+
+19
+00:01:32.680 --> 00:01:38.200
+encoder, ele não significa muita coisa para a gente, nós teremos aqui o output bucket
+
+20
+00:01:38.200 --> 00:01:44.120
+path, que é o bucket onde o arquivo processado foi salvo, certo?
+
+21
+00:01:44.120 --> 00:01:50.960
+Nós teremos um campo status, e esse campo ele virá sempre com a palavra completed,
+
+22
+00:01:50.960 --> 00:01:56.040
+dizendo aqui que o processamento foi concluído com sucesso, nós teremos também o campo
+
+23
+00:01:56.040 --> 00:02:01.160
+vídeo pessoal, e no campo vídeo nós teremos o encoded video folder, que é a pasta onde
+
+24
+00:02:01.160 --> 00:02:07.040
+o arquivo foi salvo após o processamento, nós teremos também o resource ID, e esse
+
+25
+00:02:07.040 --> 00:02:12.080
+ID é justamente o ID do vídeo, é o ID que nós enviamos quando o usuário faz o upload
+
+26
+00:02:12.080 --> 00:02:17.560
+de uma nova mídia, então dessa forma nós conseguimos associar este evento a um vídeo
+
+27
+00:02:17.560 --> 00:02:21.760
+na nossa base de dados, então esse campo aqui é bastante importante para a gente,
+
+28
+00:02:21.760 --> 00:02:27.920
+e temos também o file path, esse file path é o caminho do arquivo no GCP, porém do
+
+29
+00:02:27.920 --> 00:02:31.680
+nosso lado, é o caminho do arquivo original, certo?
+
+30
+00:02:31.680 --> 00:02:35.280
+Nós também não vamos utilizar esse campo, porque nós já temos ele salvo lá na nossa
+
+31
+00:02:35.280 --> 00:02:41.720
+base de dados, o mais importante aqui mesmo é o resource ID e o encoded video folder,
+
+32
+00:02:41.720 --> 00:02:45.080
+nós teremos também um campo error aqui, que estará vazio, esse campo não faz tanto
+
+33
+00:02:45.080 --> 00:02:50.400
+sentido, porém, por algum motivo o serviço de encoder nos enviará este campo com conteúdo
+
+34
+00:02:50.400 --> 00:02:51.400
+vazio.
+
+35
+00:02:51.400 --> 00:02:57.360
+Temos informações também de data de criação e data de atualização, porém, caso aconteça
+
+36
+00:02:57.360 --> 00:03:01.960
+um erro no processamento, o formato da mensagem é diferente, nós teremos uma mensagem em
+
+37
+00:03:01.960 --> 00:03:07.440
+outro formato, e esse formato é o seguinte, nós teremos um campo message, com outros
+
+38
+00:03:07.440 --> 00:03:11.840
+dois campos aqui alinhados, resource ID novamente, o ID do vídeo, conforme eu expliquei para
+
+39
+00:03:11.840 --> 00:03:18.280
+vocês, e o file path, que é o caminho do arquivo original, o caminho do vídeo original.
+
+40
+00:03:18.280 --> 00:03:24.680
+Se vocês observarem, o campo message, no caso de um erro no processamento, possui o
+
+41
+00:03:24.680 --> 00:03:30.400
+mesmo formato do campo vídeo em caso de sucesso, a diferença é que em caso de erro nós não
+
+42
+00:03:30.400 --> 00:03:37.320
+teremos encoded video folder, o que faz sentido, já que ocorreu um problema no processamento,
+
+43
+00:03:37.320 --> 00:03:43.000
+portanto, nós não temos um caminho onde o arquivo processado foi salvo, porque o arquivo
+
+44
+00:03:43.000 --> 00:03:48.720
+não foi processado, na verdade, então, nós teremos aqui algo bem similar, em relação
+
+45
+00:03:48.720 --> 00:03:53.560
+ao vídeo e a mensagem, e nós teremos também agora o campo error, porém, agora com motivo
+
+46
+00:03:53.560 --> 00:03:59.840
+do erro, agora nós teremos alguma informação valiosa aqui em relação ao erro, onde nós
+
+47
+00:03:59.840 --> 00:04:04.600
+podemos inclusive logar essa mensagem de erro, então, quando nós estivermos trabalhando
+
+48
+00:04:04.600 --> 00:04:11.000
+com observabilidade, nós podemos listar todos os erros que estão acontecendo no serviço
+
+49
+00:04:11.000 --> 00:04:12.000
+de encoder.
+
+50
+00:04:12.000 --> 00:04:18.240
+E é isso, pessoal, bom, quando nós recebemos uma mensagem do RabbitMQ, nós recebemos um
+
+51
+00:04:18.240 --> 00:04:23.200
+array de bytes, antes de desserializar essa mensagem, nós não sabemos se é uma mensagem
+
+52
+00:04:23.200 --> 00:04:30.160
+de sucesso ou de erro, portanto, nós precisamos encontrar uma forma de desserializar essa
+
+53
+00:04:30.200 --> 00:04:35.000
+mensagem, independente de qual seja o seu status, e após desseralizada, nós vamos
+
+54
+00:04:35.000 --> 00:04:40.160
+verificar se é uma mensagem de sucesso ou uma mensagem de erro, então, nós temos muita
+
+55
+00:04:40.160 --> 00:04:45.600
+coisa para fazer ainda, nós temos muito o que aprender, eu estou animado e ansioso para
+
+56
+00:04:45.600 --> 00:04:50.240
+compartilhar o que eu aprendi com vocês, espero que vocês também estejam animados,
+
+57
+00:04:50.240 --> 00:04:52.400
+portanto, nós nos encontramos na próxima aula.
+

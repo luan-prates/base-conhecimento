@@ -1,0 +1,49 @@
+---
+tipo: aula
+curso: "Full Cycle 3.0"
+disciplina: "Admin catalogo de vídeo - Codeflix - Typescript (Back-end)"
+modulo: "Apronfundando em validações"
+aula: 1
+titulo: "Sobre validação de sintaxe vs validação de domínio"
+duracao: "11:29"
+status: transcrita
+conteudo_id: 11569
+video_id: "2cda2793-bc92-4e67-a234-15d8d50b2c23"
+temas: []
+---
+
+# Sobre validação de sintaxe vs validação de domínio
+
+[Full Cycle 3.0](../../00-full-cycle-3.md) › [Admin catalogo de vídeo - Codeflix - Typescript (Back-end)](../f344-admin-catalogo-de-video-codeflix-typescript.md) › [Apronfundando em validações](f344-m09-apronfundando-em-validacoes.md)
+
+← [Desafio - Cobertura de testes Typescript e Casos de uso de categoria](../m08-categoria-casos-de-uso/f344-m08-a13-desafio-cobertura-de-testes-typescript-e-casos-de.md) · [Sobre lançamento de exceções do validar entidades](../m09-apronfundando-em-validacoes/f344-m09-a02-sobre-lancamento-de-excecoes-do-validar-entidades.md) →
+
+## Transcrição
+
+**[00:00]** Saudades, beleza? Continuo acessando aqui o nosso CodeFlix, acessando o catálogo. Agora, nesse capítulo, nós vamos falar sobre um assunto especificamente que é validação. Esse assunto é muito controverso no sentido que vários autores, vários desenvolvedores entendem a validação no contexto da nossa aplicação de modo diferente. Esse entendimento controverso não é ruim porque não existe necessariamente uma resposta 100% correta. O que vai existir é o contexto que você tem que desenvolver do seu problema e como você vai lidar com essa validação.
+
+**[00:48]** Mas algo que a gente já deve ter em mente, agora que a gente já está trabalhando bastante com essas metodologias como arquitetura hexagonal, clean attack ou domain-driven design, é que o conceito de validação está presente em cada camada do nosso software. Ele começa lá no front-end, pegando uma aplicação web ou não, mas a gente tem lá uma tela que o usuário vai digitar um texto ou uma data, a gente está fazendo uma validação lá antes que ele submeta do formulário. Quando a gente envia essa informação via post para um servidor web, vamos supor que seja o Indinex da vida, ele vai validar ali se o nosso BORI não está excedendo o tamanho limite, outras validações acontecem, aí chega lá na nossa aplicação o JSON que eu estou recebendo ali na minha API REST também é validado, se ele está no formato aceitável. Então, a gente vai tendo uma sequência de validações até que se chega nessa camada de domínio e a gente processa o que é necessário. Então, o que eu quero discutir com vocês aqui nessa aula é justamente se essas validações que nós estamos colocando estritamente lá dentro do domínio, porque no momento que a nossa validação está toda concentrada lá, se ela vai ser realmente eficiente para esse tipo de aplicação ou se a gente poderia utilizar uma outra abordagem. Então, bora lá para o nosso VS Code.
+
+**[02:26]** O que a gente fez aqui até o momento foi criar a nossa entidade categoria e sempre quando a gente tem alguma operação que vai envolver ali uma entrada de dados, o activate e o deactivate não precisa de validação, porque tem uma outra regra com o complexo envolvido, a gente só está colocando no true ou false, mas toda validação está concentrada nesse validator que está separado, tornando a nossa entidade mais simples e a gente acaba verificando aqui se o nome é maior que 255 caracteres, se ele é string, se ele não é vazio, a descrição se ele é uma string, ele no caso é opcional e se o isActive ele vai ser um valor booleano.
+
+**[03:14]** Então, a gente faz essas verificações dentro do nosso domínio onde é a parte mais preciosa. Quando a gente vai trabalhar com esse conceito de validação agora que a gente já é mais entendido sobre isso, nós podemos dividir em duas categorias de validações. Validações domain validations ou validações de domínio versus syntax validations. Validações de domínio seria justamente essas validações mais preciosas que quando a gente conversa lá com o domínio expert ele fala assim quando você vai fazer determinada coisa o salário da pessoa precisa ser 5 mil reais ou menos. São aquelas regras cruciais para o negócio. A gente não está falando aqui de informação precisa ser um número, precisa ser uma string. Isso é um syntax.
+
+**[04:18]** Quando a gente trabalha com uma linguagem de programação, a gente avalia a syntax e vê se realmente eu estou abrindo e fechando chave se a função está realmente construída de forma correta. A gente está analisando base. Então, essas validações que nós estamos incluindo aqui como se é string, se não é nulo são validações de sintaxe. A única validação que a gente pode colocar aqui como validação de fato de domínio é essa, é a única que é a validação se tem 255 caracteres ou menos. A gente conversou lá isso aqui, claro que a gente está usando o banco de dados ali como limite do var char, mas a gente está simulando que o nome da categoria tem que ter no máximo 255 caracteres. O restante são validações de sintaxe. Então, por exemplo, vamos imaginar um cenário que a gente tenha que receber aqui uma data.
+
+**[05:26]** Então, a validação do formato em si da data é uma validação de sintaxe. A gente consegue ver ali se o dia, o mês e o ano estão condizentes com o formato de data. Mas aí, se eu preciso analisar que essa data tem que ser no intervalo ou no ano específico, aí já é uma regra de domínio. Aí vem muito o embate de onde que a gente vai colocar essas regras. O que a gente fez aqui, a gente está colocando validações de domínio e validações de sintaxe dentro do domínio. Essa abordagem é inteiramente ok, ela concentra ali no domínio, mas qual que é o problema desse tipo de abordagem aqui?
+
+**[06:18]** É que ela vai acabar sobrecarregando o domínio com essas validações, sendo que nós temos outras camadas externas desse software que vão acabar usando a nossa camada de aplicação. E a gente vai ter uma camada direta daqui a pouco que a gente vai construir, que são os controllers. Então, a gente vai ter lá o nest com os controladores e eles vão utilizar esses casos de uso. Então, vamos pegar aqui o caso da criação. Eu recebo aqui o input, que é esse type, aí que vem o dilema. A gente deixa mesmo para a categoria fazer a validação ali, se o nome é null, se o nome é string, ou será que a gente poderia delegar isso para uma camada mais externa?
+
+**[07:18]** Porque essas duas validações aqui, elas não têm a ver com o domínio. Elas têm a ver com sintaxe. Tem necessidade da gente... é retórico obviamente a resposta. Aí a gente acaba fazendo não, pera aí, eu quero continuar aqui com a categoria validando esses detalhes e aí você acaba colocando essas mesmas validações no controller. Então, você chega lá, no caso do nest, a gente tem o class validator também, com os DTOs, e aí você coloca essas mesmas validações aqui, exceto, vamos colocar que essa aqui é de domínio, a gente não quer ficar duplicando, mas as outras vão acabar sendo duplicadas.
+
+**[08:06]** E a gente acaba tendo então essa dispersão de validação com duplicação delas, que é inteiramente desnecessária. Pode ter situações que dado o número de agentes externos que vão acessar o seu projeto, você concentrar essas validações mais primordiais, as validações de sintaxe, pode ser interessante. O nosso caso aqui, a gente está trabalhando diretamente com uma API REST, mesmo que viesse de um outro lugar. A gente pode deixar o nosso domínio mais limpo, mais responsável pela validação somente de regras de domínio, então a gente vai deixar somente essa validação aqui embutida.
+
+**[08:56]** Ah, mas e as outras? A gente pode fazer a validação da própria entrada de dados, próprio input. A gente pode já ter aqui uma validação falando assim, eu já estou com esse cara aqui validado, então vai restar somente outras regras específicas de domínio e se ele entrou aqui é porque ele está validado. E aí a gente vai ver somente aqui a questão da data. Se a gente poderia deixar um campo, principalmente quando eu recebo um objeto de valor com um parâmetro, aí eu posso deixar um isNotEmpty ali, só pra poder consolidar que aquilo ali não é nulo, mas essas informações aqui não tem sentido nenhum da gente ficar mantendo elas aqui, justamente porque a gente vai ganhar performance em jogar validações de sintaxe mais pra fora da nossa aplicação. Então esse é o nosso desafio aqui pessoal, então fica aqui a lição dessa aula justamente sobre as validações.
+
+**[10:04]** Em alguns projetos vai valer a pena você ter essa, inclusive tem um livro que eu não lembro o nome agora, tem um livro que fala sobre isso, sobre você pode pesquisar sobre Primitives Domain. Que vão falar dessas validações primitivas aqui. É um assunto que diverge em muitos autores. Então por isso que a gente tem que entender qual o tipo de domínio que a gente tem e a questão é que validações de sintaxe elas podem ser retiradas do domínio e vão acabar simplificando o domínio. Muitas pessoas vão falar assim, poxa mas eu preciso saber aqui que na hora que eu vou carregar esse nome se ele não é nulo, mas aqui na nossa camada de aplicação eu já posso garantir isso.
+
+**[11:02]** Então eu tiro essa responsabilidade daqui e deixo exatamente somente para as regras cruciais de negócio. Até o momento a gente não tem uma regra crucial de negócio aqui. O nosso modelo de categoria por enquanto é muito simples. Então o nosso desafio aqui é melhorar essa validação para permitir que a gente separe validação de domínio e de validação de sintaxe. Então bora nossa nova saga aqui no capítulo. É isso aí e até a próxima.
+
+---
+
+← [Desafio - Cobertura de testes Typescript e Casos de uso de categoria](../m08-categoria-casos-de-uso/f344-m08-a13-desafio-cobertura-de-testes-typescript-e-casos-de.md) · [Sobre lançamento de exceções do validar entidades](../m09-apronfundando-em-validacoes/f344-m09-a02-sobre-lancamento-de-excecoes-do-validar-entidades.md) →

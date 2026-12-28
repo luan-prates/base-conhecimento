@@ -1,0 +1,546 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.000
+Salve, Dez, beleza? Continuamos essa saga aqui no nosso CodeFix.
+
+2
+00:00:04.000 --> 00:00:07.000
+Na verdade, agora a gente acaba mudando para uma mini-saga,
+
+3
+00:00:07.000 --> 00:00:10.000
+que primeiro foi a saga da configuração do ReptMQ,
+
+4
+00:00:10.000 --> 00:00:14.000
+a organização dos eventos e a publicação deles.
+
+5
+00:00:14.000 --> 00:00:17.000
+Agora a gente muda para o consumo.
+
+6
+00:00:17.000 --> 00:00:22.000
+Então, essa mensagem aqui vai lá para o microserviço do encoder de vídeo.
+
+7
+00:00:22.000 --> 00:00:25.000
+Vamos entender muito bem o que vai acontecer lá.
+
+8
+00:00:25.000 --> 00:00:31.000
+A gente subiu o arquivo do trailer ou do vídeo para o Google Cloud Storage,
+
+9
+00:00:31.000 --> 00:00:39.000
+o .mp4, e aí esse .mp4 vai ser convertido para um formato MPEG-DASH,
+
+10
+00:00:39.000 --> 00:00:44.000
+inclusive até um formato que você está vendo as aulas com esse formato.
+
+11
+00:00:44.000 --> 00:00:47.000
+A gente usa ele aqui dentro da Full Cycle,
+
+12
+00:00:47.000 --> 00:00:51.000
+que ele serve dentro de vários motivos para a gente poder aplicar, por exemplo,
+
+13
+00:00:51.000 --> 00:00:57.000
+a DRM, que é essa tecnologia de proteção de conteúdo
+
+14
+00:00:57.000 --> 00:01:01.000
+que pode ser aplicada a vários tipos de arquivos,
+
+15
+00:01:01.000 --> 00:01:06.000
+e um deles é o próprio conteúdo de vídeo.
+
+16
+00:01:06.000 --> 00:01:11.000
+Então, o .mp4 vai ser convertido nesse MPEG-DASH,
+
+17
+00:01:11.000 --> 00:01:17.000
+que acaba sendo fragmentado em centenas ou até milhares de pedacinhos,
+
+18
+00:01:17.000 --> 00:01:19.000
+dependendo do tamanho do vídeo.
+
+19
+00:01:19.000 --> 00:01:23.000
+Toda vez que você está vendo um conteúdo,
+
+20
+00:01:23.000 --> 00:01:26.000
+esses pedacinhos estão sendo baixados,
+
+21
+00:01:26.000 --> 00:01:30.000
+e aí nós aplicamos essa proteção da DRM,
+
+22
+00:01:30.000 --> 00:01:33.000
+mas também essa fragmentação acaba tendo outros benefícios.
+
+23
+00:01:33.000 --> 00:01:36.000
+A questão não é falar disso nessa aula,
+
+24
+00:01:36.000 --> 00:01:41.000
+mas é só para a gente poder entender que esse microserviço vai pegar esse .mp4,
+
+25
+00:01:41.000 --> 00:01:44.000
+vai converter para esse formato,
+
+26
+00:01:44.000 --> 00:01:49.000
+ele vai publicar esse caminho ao qual ele fez essa conversão
+
+27
+00:01:49.000 --> 00:01:51.000
+lá no Google Cloud Storage de novo,
+
+28
+00:01:51.000 --> 00:01:54.000
+ele vai publicar esses pedacinhos lá,
+
+29
+00:01:54.000 --> 00:01:57.000
+e ele publica a mensagem no Web2MQ falando
+
+30
+00:01:57.000 --> 00:02:01.000
+opa, fiz aí a publicação, deu tudo certo,
+
+31
+00:02:01.000 --> 00:02:04.000
+então pega aí e nós, como admin,
+
+32
+00:02:04.000 --> 00:02:09.000
+nós vamos capturar isso para poder acessar aquele caso de uso lá de processar,
+
+33
+00:02:09.000 --> 00:02:12.000
+porque aí o vídeo vai estar completo,
+
+34
+00:02:12.000 --> 00:02:15.000
+ele pode estar publicado,
+
+35
+00:02:15.000 --> 00:02:20.000
+ele vai poder estar acessível para os assinantes
+
+36
+00:02:20.000 --> 00:02:23.000
+via o segundo microserviço que nós vamos desenvolver depois.
+
+37
+00:02:23.000 --> 00:02:24.000
+A ideia é justamente essa.
+
+38
+00:02:24.000 --> 00:02:28.000
+Então, o nosso objetivo daqui para frente é criar esse consumidor
+
+39
+00:02:28.000 --> 00:02:34.000
+que recebe essas informações e que termina de fazer esse processamento com o vídeo,
+
+40
+00:02:34.000 --> 00:02:37.000
+e com isso a gente fecha todas as regras de negócio
+
+41
+00:02:37.000 --> 00:02:41.000
+que a gente teria de fato do core business da nossa aplicação.
+
+42
+00:02:41.000 --> 00:02:44.000
+Então, bora criar o nosso consumidor.
+
+43
+00:02:44.000 --> 00:02:46.000
+Eu não quero fazer muita coisa nessa aula,
+
+44
+00:02:46.000 --> 00:02:48.000
+só quero criar o consumidor de fato.
+
+45
+00:02:48.000 --> 00:02:51.000
+Então, o consumidor, como eu já tinha falado para vocês
+
+46
+00:02:51.000 --> 00:02:54.000
+algumas aulas para trás, ele vai ser um serviço também do Nest,
+
+47
+00:02:54.000 --> 00:02:56.000
+com essa lib, né?
+
+48
+00:02:56.000 --> 00:03:01.000
+Então, a gente pode criar assim, ó, videos.consumer.
+
+49
+00:03:01.000 --> 00:03:10.000
+Então, vou ter aqui uma classe que vai ser videos.consumer,
+
+50
+00:03:11.000 --> 00:03:14.000
+então aqui em cima tem um injectable.
+
+51
+00:03:19.000 --> 00:03:24.000
+Poderia, se a gente quisesse, até chamar isso aqui de consumers, tá?
+
+52
+00:03:24.000 --> 00:03:26.000
+Eu vou explicar o porquê.
+
+53
+00:03:26.000 --> 00:03:29.000
+Vamos colocar consumers aqui.
+
+54
+00:03:30.000 --> 00:03:36.000
+Então, nós vamos ter lá o processamento com um caso de uso
+
+55
+00:03:36.000 --> 00:03:39.000
+que se chama process audio-vídeo-media.
+
+56
+00:03:39.000 --> 00:03:44.000
+Então, vamos colocar assim, ó, on process video,
+
+57
+00:03:44.000 --> 00:03:48.000
+que vai ser o método que vai receber a mensagem lá do ReptMQ.
+
+58
+00:03:49.000 --> 00:03:53.000
+E essa mensagem vai ter um vídeo,
+
+59
+00:03:53.000 --> 00:03:58.000
+que nós vamos ter o resource ID,
+
+60
+00:04:01.000 --> 00:04:04.000
+o encoded video folder,
+
+61
+00:04:04.000 --> 00:04:08.000
+qual é a pasta lá que ele colocou os pedacinhos, né?
+
+62
+00:04:08.000 --> 00:04:10.000
+Não vai ter somente o quê.
+
+63
+00:04:10.000 --> 00:04:14.000
+Eu mando só um arquivo de vídeo para o MP4,
+
+64
+00:04:14.000 --> 00:04:16.000
+ele vai acabar gerando vários.
+
+65
+00:04:16.000 --> 00:04:18.000
+Então, vai ter a pasta lá.
+
+66
+00:04:20.000 --> 00:04:22.000
+E qual é o status, né?
+
+67
+00:04:22.000 --> 00:04:24.000
+Qual é o status disso aqui?
+
+68
+00:04:26.000 --> 00:04:34.000
+Que pode ser completed ou failed.
+
+69
+00:04:35.000 --> 00:04:37.000
+Beleza.
+
+70
+00:04:37.000 --> 00:04:40.000
+Então, esse aqui é o nosso formato, tá?
+
+71
+00:04:40.000 --> 00:04:44.000
+A gente já vai receber a mensagem, bonitinho aqui dessa forma.
+
+72
+00:04:44.000 --> 00:04:49.000
+Aí, para que isso aqui receba as mensagens do ReptMQ,
+
+73
+00:04:49.000 --> 00:04:54.000
+nós vamos chamar aquele decorator rept-subscribe
+
+74
+00:04:54.000 --> 00:04:57.000
+e que nós vamos passar as informações,
+
+75
+00:04:57.000 --> 00:05:02.000
+tanto da fila, da exchange, do routing key,
+
+76
+00:05:02.000 --> 00:05:04.000
+que ele já vai gerar tudo para a gente.
+
+77
+00:05:04.000 --> 00:05:05.000
+Nós já vimos isso aqui.
+
+78
+00:05:05.000 --> 00:05:12.000
+Então, eu vou usar a exchange amq-direct
+
+79
+00:05:13.000 --> 00:05:18.000
+com a routing key, que vai ser videos.convert,
+
+80
+00:05:19.000 --> 00:05:21.000
+e a fila.
+
+81
+00:05:22.000 --> 00:05:24.000
+Aí, é bom colocar pelo menos um prefixo, né?
+
+82
+00:05:24.000 --> 00:05:26.000
+Para o nosso microserviço.
+
+83
+00:05:26.000 --> 00:05:29.000
+Vamos colocar assim, microvideos,
+
+84
+00:05:30.000 --> 00:05:32.000
+que é o nosso ecossistema,
+
+85
+00:05:33.000 --> 00:05:35.000
+barra admin, tá bom?
+
+86
+00:05:35.000 --> 00:05:37.000
+O traço admin, enfim.
+
+87
+00:05:39.000 --> 00:05:40.000
+Foi de bola.
+
+88
+00:05:40.000 --> 00:05:43.000
+Aí, para a gente já poder fazer um teste nessa aula,
+
+89
+00:05:43.000 --> 00:05:48.000
+vamos colocar um console.log da mensagem recebida.
+
+90
+00:05:48.000 --> 00:05:50.000
+Lembrando que isso aqui é apenas a tipagem, né?
+
+91
+00:05:50.000 --> 00:05:55.000
+A mensagem pode chegar com qualquer outro formato não esperado.
+
+92
+00:05:55.000 --> 00:05:58.000
+Eu tenho o consumidor que precisa ser registrado,
+
+93
+00:05:58.000 --> 00:06:00.000
+nós podemos colocar
+
+94
+00:06:05.000 --> 00:06:11.000
+export-consumers,
+
+95
+00:06:13.000 --> 00:06:14.000
+aí aqui.
+
+96
+00:06:14.000 --> 00:06:16.000
+Na verdade, eu acho que isso aqui nem vale a pena.
+
+97
+00:06:20.000 --> 00:06:23.000
+Vou colocar direto no módulo aqui.
+
+98
+00:06:26.000 --> 00:06:28.000
+Em uma configuração além,
+
+99
+00:06:28.000 --> 00:06:31.000
+eu poderia depois transferir para lá,
+
+100
+00:06:31.000 --> 00:06:34.000
+mas tá bom aqui por enquanto, tá?
+
+101
+00:06:35.000 --> 00:06:37.000
+Então, vamos rodar
+
+102
+00:06:37.000 --> 00:06:39.000
+npm run,
+
+103
+00:06:39.000 --> 00:06:41.000
+start dev,
+
+104
+00:06:41.000 --> 00:06:44.000
+e ver o que ele vai aprontar lá no RabbitMQ.
+
+105
+00:06:45.000 --> 00:06:47.000
+Vou acessar aqui admin,
+
+106
+00:06:47.000 --> 00:06:49.000
+então nós temos aqui a nossa fila,
+
+107
+00:06:49.000 --> 00:06:52.000
+com o bind feito videosconvert.
+
+108
+00:06:53.000 --> 00:06:57.000
+Então vai ser a fila que a nossa aplicação vai receber a mensagem.
+
+109
+00:06:57.000 --> 00:07:02.000
+Aí lembrando que a Lib só aceita o formato JSON,
+
+110
+00:07:02.000 --> 00:07:04.000
+então se a gente publicar qualquer coisa fora aqui,
+
+111
+00:07:04.000 --> 00:07:07.000
+o nosso consumidor nem vai receber a mensagem,
+
+112
+00:07:07.000 --> 00:07:11.000
+porque a Lib lá vai acabar descartando ela.
+
+113
+00:07:13.000 --> 00:07:15.000
+Vamos colocar aqui um hello world,
+
+114
+00:07:15.000 --> 00:07:19.000
+só para demonstrar que pode chegar qualquer coisa lá,
+
+115
+00:07:19.000 --> 00:07:21.000
+publiquei aqui,
+
+116
+00:07:21.000 --> 00:07:23.000
+então tá aqui o hello world,
+
+117
+00:07:23.000 --> 00:07:26.000
+chegou aqui no nosso consumidor.
+
+118
+00:07:26.000 --> 00:07:30.000
+Por que eu acabei colocando videosconsumers?
+
+119
+00:07:30.000 --> 00:07:35.000
+Porque uma vez que eu posso colocar esse decorator aqui num método,
+
+120
+00:07:35.000 --> 00:07:37.000
+eu posso colocar ele em outros métodos,
+
+121
+00:07:37.000 --> 00:07:44.000
+então eu posso concentrar vários consumidores num método só.
+
+122
+00:07:44.000 --> 00:07:47.000
+Cuidado quando eu tô falando disso aqui, tá?
+
+123
+00:07:48.000 --> 00:07:50.000
+Eu tô falando de vários consumidores,
+
+124
+00:07:50.000 --> 00:07:53.000
+eu não tô falando que ele vai rodar vários processos.
+
+125
+00:07:55.000 --> 00:08:03.000
+Tô falando apenas que ele vai abrir vários channels.consume,
+
+126
+00:08:05.000 --> 00:08:09.000
+focado na classe que nós estamos colocando esses decorators.
+
+127
+00:08:09.000 --> 00:08:16.000
+Então às vezes pode ser interessante que você coloque tudo num serviço só,
+
+128
+00:08:16.000 --> 00:08:21.000
+fica mais fácil para eu poder manusear todos os eventos que estão chegando.
+
+129
+00:08:21.000 --> 00:08:22.000
+Maravilha, pessoal.
+
+130
+00:08:22.000 --> 00:08:24.000
+Então já temos aqui o nosso consumidor,
+
+131
+00:08:24.000 --> 00:08:30.000
+agora a questão é pegar aí o nosso caso de uso,
+
+132
+00:08:30.000 --> 00:08:32.000
+fazer o processamento,
+
+133
+00:08:32.000 --> 00:08:34.000
+nós vamos ter validação de dados,
+
+134
+00:08:34.000 --> 00:08:35.000
+tratamento de erros,
+
+135
+00:08:35.000 --> 00:08:38.000
+nós vamos ter muitos assuntos legais aí nas próximas aulas.
+
+136
+00:08:38.000 --> 00:08:41.000
+Vamos seguir a nossa saga, é isso aí e até a próxima.
+

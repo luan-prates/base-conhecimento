@@ -1,0 +1,90 @@
+WEBVTT
+
+1
+00:00:00.470 --> 00:00:30.050
+Olá pessoal, sejam muito bem-vindos a mais uma aula aqui do nosso curso. E nessa aula nós iremos implementar, de fato, o endpoint de atualização de vídeo no nosso controller. Então nós iremos aqui na nossa Solution Explorer, iremos abrir a classe VideosController, e aqui ao final da classe nós iremos adicionar um novo método. Nós iremos chamar esse método de UpdateVideo. Esse método, ele é um método assíncrono, como todos os demais, e também retorna um ActionResult, que será o UpdateVideo.
+
+2
+00:00:30.830 --> 00:00:58.200
+Beleza. Nós vamos aqui adicionar as annotations. Será o htp-boot. E aqui nós precisamos receber um guide na rota da nossa requisição, assim como nós temos o getById. Nós iremos aqui colocar um id, que será recebido como parâmetro no nosso método. E é por isso que nós iremos também definir uma annotation fromRoute.
+
+3
+00:01:01.390 --> 00:01:27.900
+para o parâmetro GUIDE ID. Beleza? Nós também precisamos colocar de forma explícita aqui o que nós esperamos retornar dessa API. Então, nós iremos ter um PRODUCES, RESPONSE TYPE. Primeiro, para o caso de sucesso, nós teremos um TYPE OF API RESPONSE VIDEO MODEL OUTPUT.
+
+4
+00:01:28.730 --> 00:01:56.960
+Então nós teremos também um segundo parâmetro que é o statusCode.statusCodes.status200. Ok. E esse daqui é o cenário de sucesso. Nós também precisamos colocar aqui de forma explícita. Nós esperamos produzir quando nós tivermos um erro. Nós teremos aqui um problema de tails. Problem.
+
+5
+00:01:57.920 --> 00:02:27.030
+de Tails com o status code 404, né? Quando nós tivermos um ID de um vídeo que não está cadastrado no nosso banco de dados. Nós teremos um outro caso de erro, ou seja, nós retornaremos um outro problem de Tails, porém para o caso nós teremos um input inválido, assim como nós testamos na aula anterior. E para esse caso nós teremos o 422. Unprocessable entity. Beleza, pessoal? É isso que nós precisamos definir em termos de
+
+6
+00:02:27.550 --> 00:02:57.340
+Annotations. Agora nós precisamos dizer também que nós queremos receber do body da requisição um UpdateVideoAPIInput. Nós chamaremos de APIInput. Beleza. Nós iremos receber um CancellationToken, já que esse método aqui é um método assíncrono. Nós teremos aqui o CancellationToken. Perfeito. E agora nós precisamos chamar o nosso mediator passando o nosso input.
+
+7
+00:02:57.880 --> 00:03:25.970
+Porém, pessoal, nós não vamos passar diretamente o API Input. Esse API Input aqui, nós criamos ele somente como um DTO, um DTO, que é um Data Transfer Object, e nós iremos transformar esse DTO em um Input que está definido aqui no nosso Application, que seria o Input Update Video Input. Nós fizemos isso, pessoal, porque nós temos aqui, por exemplo, o Video ID, que nós não receberemos do Byte da requisição,
+
+8
+00:03:26.450 --> 00:03:55.390
+mas, sim, da rota, sim, o ID que nós definimos ali como o que virá do path, da requisição, e também nós não estamos esperando que os usuários nos enviem o banner, nem o Thumb, nem o ThumbRef, certo? Então, é por isso que nós definimos um API input diferente do input do nosso use case. Então, nós precisamos montar esse input do use case. Para nós não termos aqui
+
+9
+00:03:55.940 --> 00:04:25.930
+um new UpdateVideoInput, várias linhas aqui definidas aqui no nosso controller, eu irei fazer é o seguinte, eu vou abrir aqui a classe que nós criamos no APIModels, Video, UpdateVideo, APIInput, eu irei criar um novo método, que será um método public que retorna um UpdateVideoInput lá da nossa aplicação,
+
+10
+00:04:26.400 --> 00:04:56.150
+e chamará toInput. Perfeito. E aqui nós iremos definir o seguinte, que esse método vai receber um id, que é o id que está vindo lá da nossa rota. E agora nós iremos, aqui nós nem precisamos de um block body, basta nós termos aqui uma única linha de código, que será o nosso newUpdateVideoInput. E agora nós precisamos passar cada um dos parâmetros. Nós vamos passar o id,
+
+11
+00:04:56.730 --> 00:05:25.960
+o título, a descrição, o ano de lançamento, se está aberto, se está publicado, a duração, duration, nós precisamos passar também o rating, só que aqui nós precisamos transformar esse rating pessoal, que é uma string aqui no nosso API Input, nós precisamos transformar no enum, e nós temos aqui o toRating, que é um método de extensão,
+
+12
+00:05:26.430 --> 00:05:55.820
+para string que transforma uma string no enum de rate. Beleza? O próximo parâmetro que nós temos que passar aqui é o generic ids. Nós iremos passar generic ids. O outro parâmetro é o categories ids. Beleza? E por fim, nós temos o cast members ids. Nós temos outros parâmetros aqui, como nós vimos, o banner, thumb e thumb half. Porém, nós não temos esses parâmetros aqui no API input.
+
+13
+00:05:56.470 --> 00:06:22.670
+Portanto, nós iremos ignorá-los, já que eles tem o valor default, que é o no. Beleza, pessoal? Então, nós já temos aqui um método auxiliar que nós vamos referenciar no nosso useCase. Nós já vamos aqui dar um await. Na verdade, nós vamos criar uma variável output. Nós iremos atribuir a essa variável o retorno da chamada do nosso useCase.
+
+14
+00:06:22.910 --> 00:06:49.690
+E nós chamamos o nosso useCase usando o mediator. Então nós veremos aqui await, mediator, send. Nós vamos referenciar o nosso API input, API input, chamar o método toInput, passando o ID que nós recebemos na nossa requisição. E aí nós teremos o nosso cancellationToken como segundo parâmetro. Beleza.
+
+15
+00:06:50.230 --> 00:07:19.200
+Já temos aqui a chamada do nosso use case. E por fim, nós iremos retornar um OK com um new API response encapsulando o nosso video model output. Iremos passar aqui o nosso output. Beleza, pessoal? Então, esse daqui é um método de atualização de vídeo. Ele é um PUT. Ele produz um API response de video model output.
+
+16
+00:07:19.840 --> 00:07:47.840
+E pra esse caso ele retornará um 200 OK. E ele também pode produzir um 404 e um 402, ambos retornando um Problem Details. E agora sim, nós podemos executar os nossos testes end-to-end. Então primeiro, eu irei aqui na nossa Solution Explorer, e irei fazer um Rebuild da Solution. Irei compilar a Solution novamente. Nós não temos nenhum erro de compilação, nós vamos abrir o nosso teste Explorer,
+
+17
+00:07:48.430 --> 00:08:15.080
+e nós iremos executar os testes que nós criamos nas últimas aulas. Então, nós temos aqui o Update Video. Temos quatro casos de teste para esse endpoint. Nós iremos, então, rodar todos esses testes. Vamos esperar aí que a nossa API suba e que os testes sejam executados. Beleza, dos quatro cenários de teste que nós criamos, nós temos que somente um deles falhou. Então, nós vamos dar uma olhada aqui.
+
+18
+00:08:15.630 --> 00:08:45.370
+nós temos que o erro acontece ao verificar o Categories, ao verificar as categorias retornadas pela nossa API. Vamos até olhar aqui qual que é a linha exata em que acontece. Nós temos aqui um link para a linha em que acontece o erro, então nós iremos clicar aqui. E nós temos na linha 146 o seguinte, pessoal. Output Data Categories should be equivalent to Example Categories. E de onde esse Example Categories vem, pessoal?
+
+19
+00:08:46.090 --> 00:09:15.560
+tem da lista de categorias que nós geramos aqui no início e que serve de base para os nossos testes. Porém, nós não deveríamos estar comparando com essa lista, nós deveríamos estar comparando com o target categories, porque primeiro nós utilizamos todas essas categorias da lista example categories para relacionar com cada um dos vídeos que nós geramos aqui como exemplo também. Então, cada vídeo está relacionado com todas as categorias. E o que nós testamos é o seguinte,
+
+20
+00:09:15.890 --> 00:09:42.780
+Agora nós queremos atualizar o vídeo na posição 5. Nós queremos que ele esteja relacionado somente com a categoria no elemento de posição 1. Então nós deveríamos comparar com o target categories e não com o example categories. Nós vamos aqui fazer o seguinte. Nós temos na linha 144 uma referência ao target categories e aqui nós estamos criando o nosso vídeo model output related aggregate.
+
+21
+00:09:43.180 --> 00:10:10.150
+com o ID dessa categoria da lista Target. Então nós deveríamos ter de fato comparado com esse Expected Categories aqui. Provavelmente foi só um typo, foi só um erro de digitação que nós tivemos aqui no momento de testar. Se nós olharmos os demais cenários aqui, para entidades relacionadas, parece que está tudo certo. Nós temos aqui para Gêneros o Expected Genres, e para Cast Members nós temos o Expected Cast Members, então está certo.
+
+22
+00:10:10.920 --> 00:10:37.400
+Beleza, nós já corrigimos. Vamos rodar novamente e verificar se agora os nossos... Na verdade, se agora esse teste específico aqui irá passar. Nosso projeto está compilando. Vamos esperar que a API suba. E perfeito. Agora o nosso teste passou. Então, todos os nossos cenários de testes já estão passando com sucesso. Eu espero que vocês tenham gostado dessa aula. Vejo vocês na próxima aula.
+

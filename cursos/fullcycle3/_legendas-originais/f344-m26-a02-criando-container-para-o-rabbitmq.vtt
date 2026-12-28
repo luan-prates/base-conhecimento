@@ -1,0 +1,526 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.400
+Salve, dars, beleza? Continuamos a saga aqui no nosso CodeSix,
+
+2
+00:00:03.540 --> 00:00:04.600
+assim, no catálogo.
+
+3
+00:00:04.740 --> 00:00:09.900
+Agora, na nossa nova saga aqui sobre integração com o RabbitMQ,
+
+4
+00:00:10.040 --> 00:00:14.200
+para poder fechar o arco aí do evento do upload do vídeo,
+
+5
+00:00:14.340 --> 00:00:18.200
+vamos criar um container do RabbitMQ com o Docker
+
+6
+00:00:18.340 --> 00:00:20.400
+para já deixar esse ambiente pronto
+
+7
+00:00:20.540 --> 00:00:24.200
+e a gente vai conectar a nossa aplicação ali no RabbitMQ.
+
+8
+00:00:24.340 --> 00:00:26.600
+Então, bora aqui para o VSCode.
+
+9
+00:00:27.600 --> 00:00:32.500
+Espero que você já tenha feito, como eu mencionei na última aula,
+
+10
+00:00:32.640 --> 00:00:36.000
+o módulo básico de RabbitMQ,
+
+11
+00:00:36.140 --> 00:00:38.400
+para que você saiba os conceitos básicos,
+
+12
+00:00:38.540 --> 00:00:40.000
+está muito recomendado.
+
+13
+00:00:41.140 --> 00:00:44.700
+Então, eu vou colocar aqui um container para o RabbitMQ
+
+14
+00:00:44.840 --> 00:00:46.300
+no Docker Compose.
+
+15
+00:00:46.440 --> 00:00:51.100
+Não tem nenhuma configuração diferenciada aqui para a Dev.
+
+16
+00:00:53.100 --> 00:00:54.600
+Então, vou deixar ele aqui.
+
+17
+00:00:54.900 --> 00:00:57.900
+Não preciso habilitar volume, não vejo necessidade.
+
+18
+00:00:58.700 --> 00:01:02.900
+Não sei que você queira guardar as informações das filas,
+
+19
+00:01:03.040 --> 00:01:05.200
+a gente vai usar bastante aqui para...
+
+20
+00:01:11.700 --> 00:01:15.900
+O caminho para você poder guardar as informações do RabbitMQ
+
+21
+00:01:16.040 --> 00:01:18.100
+é exatamente esse var lib aqui,
+
+22
+00:01:18.200 --> 00:01:19.900
+que, por exemplo, eu poderia colocar...
+
+23
+00:01:23.500 --> 00:01:25.100
+RabbitMQData,
+
+24
+00:01:28.000 --> 00:01:30.600
+apontando para cá, mas eu não preciso de nada disso
+
+25
+00:01:30.740 --> 00:01:32.300
+em uma outra configuração,
+
+26
+00:01:33.400 --> 00:01:36.300
+a não ser que você tenha um caso que você vai desenvolvendo,
+
+27
+00:01:36.440 --> 00:01:40.400
+tem que guardar as mensagens, e aí você coloca o volume.
+
+28
+00:01:40.540 --> 00:01:43.700
+Enfim, a gente já aprendeu sobre essa questão de volume
+
+29
+00:01:43.840 --> 00:01:45.400
+durante todo o full cycle.
+
+30
+00:01:45.400 --> 00:01:47.100
+Esse rostname não precisa.
+
+31
+00:01:47.540 --> 00:01:51.600
+Vou usar essa imagem aqui, 3.8 Management Alpine,
+
+32
+00:01:52.200 --> 00:01:55.600
+porque vai vir com a interface administrativa
+
+33
+00:01:55.740 --> 00:01:59.500
+e a gente vai conseguir ver ali as filas, as exchanges,
+
+34
+00:02:00.000 --> 00:02:02.600
+consegue brincar com o consumo,
+
+35
+00:02:03.500 --> 00:02:06.100
+publicar mensagens na fila e tudo mais.
+
+36
+00:02:06.240 --> 00:02:09.200
+Então, é uma imagenzinha pequena que vem com a interface gráfica.
+
+37
+00:02:09.700 --> 00:02:14.300
+A porta que a gente precisa expor é apenas a porta da interface web,
+
+38
+00:02:14.340 --> 00:02:18.400
+porque a porta padrão do RabbitMQ, que é 5672,
+
+39
+00:02:18.540 --> 00:02:21.200
+vai estar disponível já dentro da rede do Docker.
+
+40
+00:02:21.600 --> 00:02:24.000
+Não precisa estar exposta, mas isso é o que precisa.
+
+41
+00:02:24.600 --> 00:02:28.300
+E aí é necessário que a gente tenha as duas variáveis aqui
+
+42
+00:02:28.440 --> 00:02:31.000
+para poder definir o acesso à área administrativa.
+
+43
+00:02:31.540 --> 00:02:34.500
+Então, se define ali o default user e o default password.
+
+44
+00:02:34.640 --> 00:02:37.600
+Tem o usuário administrativo para poder brincar.
+
+45
+00:02:39.000 --> 00:02:40.300
+Então, pronto com isso aqui.
+
+46
+00:02:40.440 --> 00:02:42.800
+Agora, a gente vai iniciar a nossa aplicação
+
+47
+00:02:42.800 --> 00:02:46.100
+sempre com o MySQL e com o RabbitMQ também,
+
+48
+00:02:46.700 --> 00:02:50.400
+que é necessário para que a gente possa trabalhar.
+
+49
+00:02:50.540 --> 00:02:55.000
+Então, vamos aguardar aqui o DevContainer.
+
+50
+00:02:55.140 --> 00:02:57.200
+Lembrando, se você não estiver usando o DevContainer,
+
+51
+00:02:57.340 --> 00:03:02.900
+faça apenas um docker compose up e ele já vai subir o container também.
+
+52
+00:03:04.200 --> 00:03:06.800
+Como essa imagem já está na minha máquina,
+
+53
+00:03:06.940 --> 00:03:08.700
+não teve que baixar, foi bem rápido.
+
+54
+00:03:10.000 --> 00:03:12.700
+Maravilha. Então, agora a gente tem o RabbitMQ,
+
+55
+00:03:12.840 --> 00:03:14.800
+vamos acessar esse cara.
+
+56
+00:03:15.900 --> 00:03:18.100
+Deixa eu clicar aqui em mais uma aba.
+
+57
+00:03:18.240 --> 00:03:21.400
+Então, vai ser 15672.
+
+58
+00:03:25.540 --> 00:03:26.900
+Coloquei a porta certa.
+
+59
+00:03:28.300 --> 00:03:29.600
+15672.
+
+60
+00:03:34.060 --> 00:03:36.400
+Aconteceu algumas dicas, será que o meu...
+
+61
+00:03:38.800 --> 00:03:40.500
+Rabbit, vamos dar uma olhada.
+
+62
+00:03:43.800 --> 00:03:44.800
+Aqui.
+
+63
+00:03:58.200 --> 00:04:00.200
+Essa aqui, que é a aplicação.
+
+64
+00:04:00.340 --> 00:04:02.600
+Vamos fazer um docker compose ps.
+
+65
+00:04:02.740 --> 00:04:05.800
+O RabbitMQ, por algum motivo, crashou.
+
+66
+00:04:05.800 --> 00:04:08.400
+Vamos tentar fazer um warp dele aqui.
+
+67
+00:04:27.100 --> 00:04:31.100
+Aparentemente está ok, porque ele não subiu o container.
+
+68
+00:04:32.100 --> 00:04:33.100
+Agora foi.
+
+69
+00:04:33.240 --> 00:04:34.240
+Ai, que estranho.
+
+70
+00:04:35.500 --> 00:04:42.400
+Bom, deixa eu fazer esse processo aqui, porque a gente está puxando...
+
+71
+00:04:42.540 --> 00:04:44.500
+Deixa eu ver o DevContainer, tem alguma coisa estranha.
+
+72
+00:04:44.640 --> 00:04:47.200
+Ah, está, a gente está puxando a parte de Dev, não é?
+
+73
+00:04:47.340 --> 00:04:49.700
+Então, na verdade, isso aqui está errado.
+
+74
+00:04:49.840 --> 00:04:51.400
+Por isso que eu vi, estranho.
+
+75
+00:04:51.540 --> 00:04:53.900
+Tem uma configuração errada ali em cima,
+
+76
+00:04:54.040 --> 00:04:56.500
+então, a gente tem que fazer um docker compose up.
+
+77
+00:04:56.640 --> 00:04:58.700
+Então, vamos fazer um docker compose up.
+
+78
+00:04:59.100 --> 00:05:04.100
+Tem uma configuração errada ali, então, aqui viria para cá.
+
+79
+00:05:04.240 --> 00:05:06.900
+A gente está usando o Dev aqui, no DevContainer.
+
+80
+00:05:14.000 --> 00:05:17.300
+E aqui uma configuração sem o...
+
+81
+00:05:17.440 --> 00:05:21.600
+Eu poderia usar um volume temporário também.
+
+82
+00:05:24.900 --> 00:05:27.800
+O RabbitMQ, se eu for trabalhar de forma intensa com ele,
+
+83
+00:05:28.040 --> 00:05:32.300
+ele vai escrever muitos dados no disco, somente se for intenso.
+
+84
+00:05:32.440 --> 00:05:35.500
+A gente poderia colocar ele aqui também.
+
+85
+00:05:38.700 --> 00:05:41.700
+Inclusive, aquela configuração que eu tinha feito,
+
+86
+00:05:41.840 --> 00:05:46.100
+eu acho que a minha aplicação, essa configuração aqui,
+
+87
+00:05:46.240 --> 00:05:48.200
+é interessante de colocar no Dev.
+
+88
+00:05:49.200 --> 00:05:52.800
+Ele está pegando aqui docker compose atual.
+
+89
+00:05:53.800 --> 00:05:55.800
+Inclusive, eu vou até colocar...
+
+90
+00:06:00.100 --> 00:06:01.600
+Ela aqui também.
+
+91
+00:06:04.200 --> 00:06:06.600
+Para a gente poder evitar problema de hora.
+
+92
+00:06:06.740 --> 00:06:09.700
+Lá atrás, quando eu resetei o container
+
+93
+00:06:09.840 --> 00:06:11.600
+para fazer o teste do payload, deu certo,
+
+94
+00:06:11.740 --> 00:06:15.400
+por conta que o horário ali no momento estava ok.
+
+95
+00:06:15.540 --> 00:06:18.600
+Mas isso aqui normaliza para poder evitar problemas.
+
+96
+00:06:18.740 --> 00:06:19.700
+Beleza.
+
+97
+00:06:19.900 --> 00:06:22.400
+Aí aqui no docker compose normal,
+
+98
+00:06:24.040 --> 00:06:25.200
+vamos colocar...
+
+99
+00:06:27.840 --> 00:06:30.600
+A configuração aqui do RabbitMQ também.
+
+100
+00:06:33.240 --> 00:06:35.200
+Beleza. Vamos fazer aqui o rebuild.
+
+101
+00:06:36.300 --> 00:06:38.100
+Agora a gente tem aqui a interface.
+
+102
+00:06:38.240 --> 00:06:40.500
+Então, admin, admin, para eu poder entrar.
+
+103
+00:06:42.040 --> 00:06:44.300
+Temos aqui o único nó.
+
+104
+00:06:45.300 --> 00:06:49.600
+E tem muito espaço em disco.
+
+105
+00:06:49.740 --> 00:06:54.000
+Está utilizando aí 150 MB de memória,
+
+106
+00:06:54.140 --> 00:06:55.600
+uma linguagem Erlang,
+
+107
+00:06:55.740 --> 00:06:58.200
+não temos nenhuma conexão, nenhum canal,
+
+108
+00:06:58.340 --> 00:07:01.200
+as exchanges padrões, nenhuma fila.
+
+109
+00:07:01.340 --> 00:07:03.000
+E a parte aqui dos usuários.
+
+110
+00:07:03.140 --> 00:07:06.100
+Então, já estamos prontos aqui com o RabbitMQ.
+
+111
+00:07:07.100 --> 00:07:10.600
+Aí um detalhe importante sobre essa questão aqui das configurações,
+
+112
+00:07:10.740 --> 00:07:13.300
+como a gente lá atrás fez o DevContainer,
+
+113
+00:07:13.400 --> 00:07:16.300
+fez o DevContainer, Jason, não ficar no controle de versão
+
+114
+00:07:16.440 --> 00:07:19.200
+e ter ali um exemplo.
+
+115
+00:07:19.340 --> 00:07:24.600
+Eu estou rodando, inclusive, ele aqui com a parte de dev,
+
+116
+00:07:24.740 --> 00:07:31.300
+que acaba usando o banco de dados aqui com o volume.
+
+117
+00:07:31.440 --> 00:07:34.200
+Eu poderia, se eu quisesse, colocar o volume aqui também.
+
+118
+00:07:34.340 --> 00:07:39.700
+E esse outro docker compose, como eu tenho o tempfs,
+
+119
+00:07:39.840 --> 00:07:42.900
+poderia colocar um tempfs aqui para o RabbitMQ também.
+
+120
+00:07:44.300 --> 00:07:47.000
+Esse aqui a gente poderia trabalhar.
+
+121
+00:07:47.140 --> 00:07:49.560
+Inclusive, aqui se eu quisesse mudar, tirar o dev
+
+122
+00:07:49.700 --> 00:07:52.560
+e mudar para o docker compose, o habitual poderia.
+
+123
+00:07:54.200 --> 00:07:56.800
+Apesar que, como às vezes eu reinicio a minha aplicação
+
+124
+00:07:56.940 --> 00:08:01.640
+e eu tenho os dados, se eu reiniciar, eu perco os dados.
+
+125
+00:08:01.760 --> 00:08:05.160
+Então, eu acho que utilizar o docker compose de dev
+
+126
+00:08:05.300 --> 00:08:07.360
+vai ser melhor por enquanto. Show de bola.
+
+127
+00:08:07.500 --> 00:08:12.300
+Então, já temos o RabbitMQ rodando com a interface gráfica web.
+
+128
+00:08:12.440 --> 00:08:14.640
+A gente vai usá-la bastante durante as aulas.
+
+129
+00:08:14.760 --> 00:08:16.140
+Então, vamos avançando aqui
+
+130
+00:08:16.260 --> 00:08:18.060
+para a gente poder fazer essa integração, pessoal.
+
+131
+00:08:18.200 --> 00:08:20.560
+É isso aí e até a próxima.
+

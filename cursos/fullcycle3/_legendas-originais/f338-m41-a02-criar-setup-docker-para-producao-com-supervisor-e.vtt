@@ -1,0 +1,446 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.480
+Então agora a gente vai criar um setup docker muito mais robusto, para isso eu vou utilizar
+
+2
+00:00:05.480 --> 00:00:11.040
+este setup aqui, basicamente um fork que eu fiz deste outro, mas por que eu fiz um fork
+
+3
+00:00:11.040 --> 00:00:13.080
+e dou uma customizada nele?
+
+4
+00:00:13.080 --> 00:00:26.200
+Porque neste docker file dele aqui, olha só o original, o suol dele, ele está utilizando
+
+5
+00:00:27.200 --> 00:00:31.960
+versão do open suol, e ele estava dando erro com o larve octane, embora seja um setup
+
+6
+00:00:31.960 --> 00:00:36.480
+especifico para o larve octane, ele estava dando erro, talvez em algum momento ele atualize
+
+7
+00:00:36.480 --> 00:00:41.440
+isso, eu também mandei um pull request, vamos aguardar, fica de olho neste repositório
+
+8
+00:00:41.440 --> 00:00:46.040
+aqui, ou utiliza simplesmente este meu, fica a teu critério, ou utiliza um que você queira
+
+9
+00:00:46.040 --> 00:00:52.360
+criar personalizado, utilizei talvez o chat apt para te ajudar, interessante este desafio,
+
+10
+00:00:52.360 --> 00:00:57.880
+o chat apt ele cria algumas coisas bem legais, então vamos utilizá-lo aqui, aqui tem todo
+
+11
+00:00:57.880 --> 00:01:02.440
+o passo a passo, o que a gente tem que fazer, quais são os recursos que ele provê, este
+
+12
+00:01:02.440 --> 00:01:08.600
+gerais opcache, o redis, este é match, enfim, todas as extensões que a gente precisa, realmente
+
+13
+00:01:08.600 --> 00:01:14.680
+precisa, aqui ele simplesmente recomenda que a gente altera também o nosso octane.php,
+
+14
+00:01:14.680 --> 00:01:23.160
+beleza, então vamos, vou copiar nosso dockerfile, podia criar um dockerfile para produção
+
+15
+00:01:23.160 --> 00:01:31.360
+especifico de produção, dockerfile.production, seria uma alternativa, vou aqui repassar o
+
+16
+00:01:31.360 --> 00:01:38.760
+meu, como eu estou em uma branch especifica, vou fazer isso sem medo nenhum, mas perceba
+
+17
+00:01:38.760 --> 00:01:43.960
+aqui que é bem intuitivo, porque basicamente o dockerfile, ele vai habilitando coisa por
+
+18
+00:01:43.960 --> 00:01:49.400
+coisa e está muito bem documentado, então está muito fácil de entender, estou falando
+
+19
+00:01:49.400 --> 00:01:53.440
+só qual que é a versão do php que nós vamos utilizar, qual que é a versão do composer,
+
+20
+00:01:53.440 --> 00:02:02.720
+no caso a latest, aqui para definir o user group, o próprio user, as extensões, habilita
+
+21
+00:02:02.720 --> 00:02:06.240
+instalando elas aqui, habilita a extensão por extensão, no caso o pdel maisql que a
+
+22
+00:02:06.240 --> 00:02:12.560
+gente utilizou, enfim, embora possa parecer robusto, é algo relativamente simples este
+
+23
+00:02:12.560 --> 00:02:16.760
+setup aqui, o diferencial dele para aquele outro que a gente tinha, é que ele tem mais
+
+24
+00:02:16.760 --> 00:02:21.880
+recursos que são habilitados opcionalmente, está tudo bem documentado lá também, mas
+
+25
+00:02:21.880 --> 00:02:27.280
+em especifico, ele tem o suol habilitado, mas veja que para habilitar o suol é algo
+
+26
+00:02:27.280 --> 00:02:34.080
+bem simples, é duas linhas, basicamente aqui eu faço a instalação do suol, aqui você
+
+27
+00:02:34.080 --> 00:02:42.280
+vai instalar o suol com o pico, pico instala o suol e habilita a extensão, só isso, beleza,
+
+28
+00:02:42.280 --> 00:02:46.600
+então a gente já criou aqui o nosso docker file, o que mais que eu preciso, eu preciso
+
+29
+00:02:46.600 --> 00:02:52.320
+criar aqui, esse docker ignore, bem importante isso daqui, porque quando ele for fazer o
+
+30
+00:02:52.320 --> 00:02:57.800
+build da imagem, ele vai copiar toda a nossa aplicação para dentro do container, então
+
+31
+00:02:57.800 --> 00:03:00.960
+eu tenho que falar assim, tudo que não é para mandar, porque isso vai deixar a nossa
+
+32
+00:03:00.960 --> 00:03:05.560
+imagem mais leve, então tudo que você tentar evitar enviar para dentro da tua imagem, que
+
+33
+00:03:05.560 --> 00:03:10.840
+é o build final da tua aplicação, melhor, eu vou pegar aqui o nosso docker ignore, vou
+
+34
+00:03:11.000 --> 00:03:16.480
+salvar essa cara daqui, vou colocar aqui na rede do nosso projeto, nosso docker ignore,
+
+35
+00:03:16.480 --> 00:03:18.960
+veja que no caso como a gente está com o remote container, eu posso adicionar mais algumas
+
+36
+00:03:18.960 --> 00:03:25.840
+coisinhas, eu só copio o que tem aqui, posso adicionar aqui também, por exemplo, o diretor
+
+37
+00:03:25.840 --> 00:03:39.880
+docker, posso adicionar o nosso dev container, nosso github, eu acho que já tem aqui o github,
+
+38
+00:03:39.880 --> 00:03:49.600
+não tem, vamos adicionar ele também, .github, enfim, adiciona o máximo de arquivos possível
+
+39
+00:03:49.600 --> 00:03:57.040
+para serem ignorados, ok, deixa eu ver mais o que a gente precisa, a gente pode utilizar,
+
+40
+00:03:57.040 --> 00:04:01.640
+não só pode, mas vamos utilizar esses arquivos aqui, vamos criar esse diretório, deployment
+
+41
+00:04:01.640 --> 00:04:07.080
+octane, tem as configurações do php, onde a gente vai definir limites de upload, personalização
+
+42
+00:04:07.080 --> 00:04:17.280
+do php em si, vamos criar aqui esse diretório, criamos, e aqui dentro tem alguns arquivos
+
+43
+00:04:17.280 --> 00:04:22.600
+bem importantes, vamos copiar um por um, vamos pegar esse entry point, basicamente esse entry
+
+44
+00:04:22.600 --> 00:04:30.280
+point aqui, ele roda o optimize cache, discover, event cache, config cache, justamente para
+
+45
+00:04:30.280 --> 00:04:34.480
+cachear algumas coisas do larval, para ele ser mais otimizado, então perceba que é
+
+46
+00:04:34.480 --> 00:04:39.080
+um setup sim, ele otimiza bastante a questão do larval, especifico para produção, o
+
+47
+00:04:39.080 --> 00:04:43.800
+que a gente precisa nesse momento, vamos criar aqui o nosso entry point, eu sugiro, o que
+
+48
+00:04:43.800 --> 00:04:51.800
+é mais interessante, vou até fazer isso para a gente ganhar tempo aqui, vou dar um
+
+49
+00:04:51.800 --> 00:04:59.680
+ctrl j, abrir meu terminal aqui, vou vir aqui, vou dar um clone nesse projeto, vamos clonar
+
+50
+00:04:59.680 --> 00:05:04.080
+mais isso aqui, para evitar de criar arquivo por aqui, coisa por coisa, para ficar mais
+
+51
+00:05:04.080 --> 00:05:15.800
+simples para a gente, vou clonar aqui, um git clone, agora vou dar simplesmente um mover,
+
+52
+00:05:15.800 --> 00:05:21.240
+ou arrasto aqui manualmente, tudo faz, arrasto o deployment para a raiz, os outros eu já
+
+53
+00:05:21.240 --> 00:05:30.760
+copiei, aqui eu posso dar um rm-rf, esse deployment, no nosso, nesse cara que eu acabei
+
+54
+00:05:30.760 --> 00:05:36.120
+de copiar, ou deleto para aqui mesmo, fica mais fácil, é deployment mesmo, é um deployment
+
+55
+00:05:36.120 --> 00:05:40.920
+que eu acabei de criar nesse larval octane dockerfile, se eu não esqueci nada, cliquei,
+
+56
+00:05:40.920 --> 00:05:52.320
+ok, é isso, legal, com isso agora a gente já tem um setup docker mais atualizado, esse
+
+57
+00:05:52.320 --> 00:05:56.400
+docker composo, por enquanto pode deixar exatamente como está aqui, a gente poderia simplesmente
+
+58
+00:05:56.400 --> 00:06:01.040
+talvez utilizar imagens ou cada item aqui, especificando versões, ou especificando um
+
+59
+00:06:01.040 --> 00:06:07.600
+dockerfile diferente, porque aqui, a gente está fazendo um build com um dockerfile que
+
+60
+00:06:07.600 --> 00:06:15.400
+a gente acabou de utilizar, eu podia utilizar um dockerfile production, ou local, enfim,
+
+61
+00:06:15.400 --> 00:06:21.160
+aqui com isso você consegue ter o ambiente de desenvolvimento e o ambiente de produção,
+
+62
+00:06:21.160 --> 00:06:24.520
+ou eu também poderia fazer o contrário, criar um docker production para ser o setup
+
+63
+00:06:24.520 --> 00:06:29.360
+de produção, beleza, deixa eu conferir se está tudo ok, nosso deployment, vou mostrar
+
+64
+00:06:29.360 --> 00:06:32.840
+um pouco mais ele aqui, é interessante, para ficar bem claro, no deployment eu já falei
+
+65
+00:06:32.840 --> 00:06:37.920
+um pouco sobre ele, aqui para as configurações do OPCache, é bem importante também, veja
+
+66
+00:06:37.920 --> 00:06:41.760
+que esse setup já traz o JIT também atualizado, então veja que é um setup que realmente
+
+67
+00:06:41.760 --> 00:06:48.080
+para aguentar porrada, nesse nível de aplicação aqui, essa aplicação larval com PHP, ela
+
+68
+00:06:48.080 --> 00:06:51.360
+aguenta e competir com qualquer outro tipo de aplicação, então uma aplicação ponto
+
+69
+00:06:51.360 --> 00:06:54.960
+net que tem um desempenho muito bom, ela pode chegar chegando que essa aqui não fica para
+
+70
+00:06:54.960 --> 00:06:59.560
+trás não, se a gente tiver uma aplicação com Go, enfim, se você fizer um teste bem
+
+71
+00:06:59.560 --> 00:07:03.960
+de marketing, nesse caso aqui, dá uma briga bem interessante, tem que eu pegar a PIN
+
+72
+00:07:03.960 --> 00:07:08.400
+com as configurações, no nosso aqui, upload max file size, eu posso aumentar esse cara
+
+73
+00:07:08.400 --> 00:07:20.200
+aqui, por exemplo, para 1GB, posso aumentar nosso post max file size, enfim, porque como
+
+74
+00:07:20.200 --> 00:07:23.800
+a gente trabalha com upload de arquivos, aí você coloca aqui conforme quiser, vou deixar
+
+75
+00:07:23.800 --> 00:07:30.520
+100MB mesmo, mas você obviamente pode mudar esses valores, nós temos aqui um supervisor
+
+76
+00:07:30.520 --> 00:07:36.080
+app, esse aqui caso eu estivesse utilizando o Orison, basicamente o que ele está fazendo,
+
+77
+00:07:36.080 --> 00:07:40.320
+esse aqui é o grande ponto para a gente, veja que ele está rodando a nossa aplicação,
+
+78
+00:07:40.320 --> 00:07:44.000
+nossa aplicação, depois eu vou mostrar o docify, importante mais uma coisinha, porque
+
+79
+00:07:44.000 --> 00:07:50.920
+ele copia os arquivos dessa aplicação para dentro desse diretório, é o barra var wwhtml,
+
+80
+00:07:50.920 --> 00:07:54.480
+ele copia todos esses arquivos para lá, e lá ele vai estar rodando esse comando artisan
+
+81
+00:07:54.480 --> 00:08:01.680
+octane start, utilizando o suo, veja que aqui eu já estou forçando para ser o suo, o 000
+
+82
+00:08:01.680 --> 00:08:05.880
+só para especificar o host, expondo a porta 9000, então automaticamente esse nosso projeto
+
+83
+00:08:05.880 --> 00:08:11.200
+vai expor a porta 9000, desculpa, só para ele indicar o número de workers, isso que
+
+84
+00:08:11.200 --> 00:08:15.720
+é tudo bem explicado também na configuração do Largo, quantidade máxima de request, etc,
+
+85
+00:08:15.720 --> 00:08:20.720
+enfim, então basicamente aqui a gente está deixando, utilizando o supervisor para garantir
+
+86
+00:08:20.720 --> 00:08:24.800
+que o octane vai estar sempre rodando, então a gente nem precisa mais do nginx, obviamente
+
+87
+00:08:24.800 --> 00:08:31.040
+eu poderia colocar o nginx, o octane faz o proxy averso, manda para o octane e o octane
+
+88
+00:08:31.040 --> 00:08:34.680
+responde como tem que responder, mas nesse caso aqui, o próprio octane já consegue
+
+89
+00:08:34.680 --> 00:08:40.560
+fazer esse front, receber esse request e mantém tudo aqui, legal que agora, a nossa aplicação
+
+90
+00:08:40.560 --> 00:08:46.520
+ela roda em memória, isso é um ponto que vai dar um ganho de performance inimaginável,
+
+91
+00:08:46.520 --> 00:08:49.600
+quando essa aplicação roda em memória, ela é muito mais rápida, porque não precisa
+
+92
+00:08:49.600 --> 00:08:55.560
+toda hora fazer IO de disco, então o octane ele realmente é bem apelão nesse caso aqui,
+
+93
+00:08:55.560 --> 00:08:59.480
+nesse sentido aqui, e como a gente não trabalhou um dos problemas do octane, é questão de
+
+94
+00:08:59.480 --> 00:09:03.800
+trabalhar com variáveis estáticas, e como a gente não trabalhou com variáveis estáticas,
+
+95
+00:09:03.800 --> 00:09:07.320
+ou seja, a gente não tem uma lógica que tem valores estáticos, então não vamos ter
+
+96
+00:09:07.320 --> 00:09:12.360
+problema nessa aplicação, então estou em paz em relação a isso também, então
+
+97
+00:09:12.360 --> 00:09:16.560
+veja que é um setup relativamente simples, você poderia também utilizar o supervisor
+
+98
+00:09:16.560 --> 00:09:22.200
+aqui para rodar o Orison, que o Orison a gente consegue rodar filas, enfim, mas no
+
+99
+00:09:22.200 --> 00:09:28.680
+caso a gente utilizou o RaptureMQ, aqui tudo bonitinho, inclusive aqui no supervisor, os
+
+100
+00:09:28.680 --> 00:09:31.000
+comandos que a gente tem, aquele comando que a gente criou, eu posso criar aqui uma nova
+
+101
+00:09:31.000 --> 00:09:41.080
+entrada, um command, aí eu passo aqui o PHP, o path da nossa aplicação e o comando que
+
+102
+00:09:41.080 --> 00:09:44.120
+eu quero que ele fique sempre rodando, então perceba, agora a gente tem um setup pronto
+
+103
+00:09:44.120 --> 00:09:52.520
+para isso, porque a gente tem um serviço aqui, um comando, que é o RaptureMQ consumer,
+
+104
+00:09:52.520 --> 00:09:57.600
+eu posso fechar esse comando sempre rodando aqui também, então veja que agora as coisas
+
+105
+00:09:57.600 --> 00:10:01.720
+realmente fazem muito sentido, porque eu só estou mostrando os caminhos possíveis e tudo
+
+106
+00:10:01.720 --> 00:10:07.320
+que você pode fazer, o nosso setup está pronto, deixa eu só mostrar aqui para finalizar,
+
+107
+00:10:07.320 --> 00:10:21.400
+antes de fazer o build, ele copia os arquivos, tenta copiar para a .var, .www, .html, e depois
+
+108
+00:10:21.400 --> 00:10:24.400
+ele simplesmente copia os arquivos, então se eu olhar aqui, eu tenho um comando copy,
+
+109
+00:10:24.400 --> 00:10:30.840
+vou copiar o composer primeiro e depois copiar os arquivos deste local, como o nosso talker
+
+110
+00:10:30.840 --> 00:10:35.160
+faz aqui, copia todos os arquivos aqui para dentro do container e vai estar rodando dentro
+
+111
+00:10:35.160 --> 00:10:40.080
+de .var, .www, .html, então essa é a dinâmica.
+

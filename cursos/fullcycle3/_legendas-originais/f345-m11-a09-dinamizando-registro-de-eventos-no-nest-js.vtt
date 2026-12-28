@@ -1,0 +1,774 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.900
+Salve, beleza? Continua essa saga aqui na nossa API do catálogo.
+
+2
+00:00:04.520 --> 00:00:12.180
+Agora, nós vamos fazer uma melhoria ali na aplicação para poder melhorar o registro do tópico lá do Kafka,
+
+3
+00:00:12.360 --> 00:00:16.640
+que nós queremos capturar os eventos através do Kafka Connect.
+
+4
+00:00:16.640 --> 00:00:26.020
+Nós temos uma questão a ser ajustada, isso inclusive já foi assunto de eixo lá na comunidade do Nest no GitHub.
+
+5
+00:00:26.580 --> 00:00:30.980
+Vamos pensar nesse nome que está presente aqui.
+
+6
+00:00:30.980 --> 00:00:37.240
+O nome do tópico é mysql.microvideos.categories.
+
+7
+00:00:37.360 --> 00:00:39.100
+O nome do tópico é exatamente esse.
+
+8
+00:00:49.740 --> 00:00:50.220
+que é o prefixo, que a gente define o que a gente quiser,
+
+9
+00:00:52.940 --> 00:00:53.060
+que está como um SQL, o nome do banco de dados,
+
+10
+00:00:54.360 --> 00:01:00.680
+mais o nome da tabela. O nome da tabela vai ser o mesmo em desenvolvimento e em produção,
+
+11
+00:01:01.420 --> 00:01:02.020
+não vai mudar.
+
+12
+00:01:02.660 --> 00:01:05.980
+Mas o prefixo as vezes pode ser
+
+13
+00:01:05.980 --> 00:01:07.920
+diferente, mas principalmente o banco
+
+14
+00:01:07.920 --> 00:01:08.560
+de dados
+
+15
+00:01:08.560 --> 00:01:11.360
+não tem como a gente
+
+16
+00:01:11.360 --> 00:01:13.660
+frisar
+
+17
+00:01:13.660 --> 00:01:16.200
+tem que ser micro vídeos e ponto final
+
+18
+00:01:16.200 --> 00:01:17.640
+então vamos
+
+19
+00:01:17.640 --> 00:01:19.960
+pensar que esses
+
+20
+00:01:19.960 --> 00:01:21.480
+dois valores daqui pra trás
+
+21
+00:01:21.480 --> 00:01:23.940
+tem que ser dinâmicos
+
+22
+00:01:23.940 --> 00:01:25.200
+e aí é o problema
+
+23
+00:01:25.200 --> 00:01:28.140
+com a definição de decorators
+
+24
+00:01:28.140 --> 00:01:29.180
+aqui com o nest. Então,
+
+25
+00:01:29.860 --> 00:01:31.660
+isso que foi aberto,
+
+26
+00:01:32.960 --> 00:01:33.980
+eu acredito que isso
+
+27
+00:01:33.980 --> 00:01:36.120
+deva ser resolvido em
+
+28
+00:01:36.120 --> 00:01:38.140
+futuras versões do nest, que a gente passe
+
+29
+00:01:38.140 --> 00:01:39.800
+sei lá, algo aqui que
+
+30
+00:01:39.800 --> 00:01:41.700
+dê pra acessar o
+
+31
+00:01:41.700 --> 00:01:43.340
+config service,
+
+32
+00:01:43.340 --> 00:01:49.240
+ou alguma coisa que permita que esse valor que esteja definido aqui seja um valor dinâmico.
+
+33
+00:01:49.680 --> 00:01:51.980
+Isso é perfeitamente comum.
+
+34
+00:01:53.440 --> 00:02:00.000
+E como a gente não tem essa possibilidade, então dificulta tanto essa configuração para...
+
+35
+00:02:00.520 --> 00:02:06.720
+Porque até poderia passar variável de ambiente, mas aí limita a forma que você tem que carregar a informação,
+
+36
+00:02:07.160 --> 00:02:11.160
+não vai dar certo em muitos casos, vai atrapalhar os testes também.
+
+37
+00:02:11.600 --> 00:02:19.440
+Então, a gente vai configurar aqui nessa aula o dinamismo da definição dessa informação aqui
+
+38
+00:02:19.440 --> 00:02:25.100
+para que nos ajude no ambiente de testes, desenvolvimento e também de produção.
+
+39
+00:02:25.260 --> 00:02:27.280
+Isso aqui vai ficar totalmente dinâmico.
+
+40
+00:02:28.140 --> 00:02:33.820
+Então, o que a gente vai ter que acabar fazendo é criar um novo decorator
+
+41
+00:02:33.820 --> 00:02:39.560
+para poder substituir esse event pattern, mas esse decorator novo,
+
+42
+00:02:40.120 --> 00:02:48.060
+ele vai ter que gerar um event pattern no método que eu já estou usando ele
+
+43
+00:02:48.060 --> 00:02:52.620
+e pegar um valor dinâmico que a gente vai definir via variável de ambiente.
+
+44
+00:02:52.760 --> 00:02:54.080
+Então a ideia é justamente essa.
+
+45
+00:02:54.780 --> 00:03:01.440
+Não é complicado fazer essa implementação, mas eu já trouxe aqui para a gente poder discutir o que é necessário.
+
+46
+00:03:01.440 --> 00:03:07.760
+Então, no primeiro caso, nós vamos definir um novo decorator no modo do nest,
+
+47
+00:03:08.580 --> 00:03:16.360
+criando aqui essa função que eu chamei de KafkaConnectEventPattern, então eu vou passar aqui uma variávelzinha,
+
+48
+00:03:16.580 --> 00:03:27.740
+e aí tem o setMetadata que acaba registrando ali o metadato que a gente precisa. Então, o nosso consumer aqui
+
+49
+00:03:27.740 --> 00:03:31.460
+agora vai ficar assim, ó.
+
+50
+00:03:33.480 --> 00:03:35.940
+Kafka Connect Pattern. Nós vamos passar
+
+51
+00:03:35.940 --> 00:03:39.880
+apenas Categories. Eu não vou precisar
+
+52
+00:03:39.880 --> 00:03:43.780
+mais saber do prefixo e saber do nome
+
+53
+00:03:43.780 --> 00:03:45.300
+do banco de dados.
+
+54
+00:03:48.640 --> 00:03:49.000
+Isso vão ser configurações que vão vir via variável de ambiente.
+
+55
+00:03:50.600 --> 00:03:51.740
+Então, defini esse decorator.
+
+56
+00:03:56.860 --> 00:04:00.840
+Aí eu vou ter um serviço que vai ser levantado no início da aplicação, inclusive ela vai usar, a gente já usou bibliotecas do GoLevelUp,
+
+57
+00:04:00.980 --> 00:04:06.220
+que a gente usou do ReptMQ, então? Então, vamos fazer a instalação da biblioteca aqui,
+
+58
+00:04:06.360 --> 00:04:10.300
+porque nós vamos usar essa lib
+
+59
+00:04:10.300 --> 00:04:14.600
+para descobrir todos os lugares que nós estamos utilizando
+
+60
+00:04:14.600 --> 00:04:16.200
+esse nosso novo decorator.
+
+61
+00:04:16.760 --> 00:04:20.480
+Então, esse serviço aqui vai ser iniciado juntamente com o nest.
+
+62
+00:04:21.100 --> 00:04:24.160
+Pega o config.service, porque nós vamos pegar o prefixo,
+
+63
+00:04:24.160 --> 00:04:27.840
+o nome do banco via variável de ambiente, e está aqui o
+
+64
+00:04:27.840 --> 00:04:31.860
+discoverService. Aí vai ser esse método que vai
+
+65
+00:04:31.860 --> 00:04:35.240
+começar a brincadeira. Então, com o discoverService,
+
+66
+00:04:35.240 --> 00:04:38.880
+eu quero pegar os métodos
+
+67
+00:04:38.880 --> 00:04:43.040
+e controllers que tem o metadata
+
+68
+00:04:43.040 --> 00:04:45.300
+aqui que nós definimos lá no decorator,
+
+69
+00:04:47.380 --> 00:04:50.560
+que é justamente esse nome aqui que está nessa constante.
+
+70
+00:04:51.060 --> 00:04:52.740
+Então, a gente rastreia todos os métodos aqui.
+
+71
+00:04:54.620 --> 00:04:57.360
+Então, para cada método que eu encontrar,
+
+72
+00:04:57.360 --> 00:05:04.380
+eu quero extrair qual vai ser o nome do tópico.
+
+73
+00:05:04.380 --> 00:05:05.340
+qual vai ser o nome do tópico.
+
+74
+00:05:10.360 --> 00:05:11.580
+Porque a gente não colocou aqui o nome do tópico, o subnome.
+
+75
+00:05:12.340 --> 00:05:12.520
+Categories.
+
+76
+00:05:14.360 --> 00:05:15.500
+Então, eu pego esse nome aqui.
+
+77
+00:05:21.160 --> 00:05:22.140
+Então, eu vou redecorar esse método com o event pattern,
+
+78
+00:05:35.040 --> 00:05:50.300
+passando o nome desse tópico aqui, mas esse método eu passo qual é o meumicrovideos e aqui eu estou passando o categories.
+
+79
+00:05:50.380 --> 00:05:59.560
+Ele vai juntar, porque aqui eu consigo desse method meta pegar justamente o nome do tópico.
+
+80
+00:05:59.640 --> 00:06:03.800
+Aqui eu pego o nome do tópico e aqui eu pego o valor lá do config service.
+
+81
+00:06:04.640 --> 00:06:07.760
+Beleza. Então,
+
+82
+00:06:07.760 --> 00:06:11.280
+ele vai redecorar novamente com o event pattern,
+
+83
+00:06:11.880 --> 00:06:15.660
+show de bola. A questão é que,
+
+84
+00:06:15.880 --> 00:06:19.380
+primeiro, nós temos que registrar esse serviço
+
+85
+00:06:19.380 --> 00:06:21.500
+aqui no Kafka,
+
+86
+00:06:22.680 --> 00:06:30.200
+vamos aqui no Kafka, vamos aqui no Kafka module, tem que criar um Kafka module, né?
+
+87
+00:06:31.420 --> 00:06:53.000
+Vamos pegar um módulo qualquer aqui, então vou fazer um Kafka module, melhor, kafka.mod.ts, então isso aqui vira um kafkamod, tiro todas essas outras coisas
+
+88
+00:06:53.000 --> 00:07:07.280
+daqui e na parte dos provedores aqui eu vou registrar aquele key connect event pattern register
+
+89
+00:07:07.280 --> 00:07:11.880
+e ele vai ser usado fora daqui, tá? Então eu vou colocar um export
+
+90
+00:07:11.880 --> 00:07:14.820
+pra que ele seja usado fora
+
+91
+00:07:14.820 --> 00:07:20.320
+e aí a gente pode colocar
+
+92
+00:07:20.320 --> 00:07:23.880
+que esse Kafka module ele tá
+
+93
+00:07:23.880 --> 00:07:26.000
+a princípio eu não vou colocar um global aqui que esse Kafka module está...
+
+94
+00:07:30.000 --> 00:07:34.000
+a princípio eu não vou colocar um global aqui, que eu acho que a gente consegue pegar a informação, depois se for necessário a gente acaba
+
+95
+00:07:34.000 --> 00:07:38.000
+colocando, mas eu preciso importar aqui nesse cara o
+
+96
+00:07:38.000 --> 00:07:42.000
+discovery module lá do golevelup
+
+97
+00:07:42.000 --> 00:07:45.760
+nsjs discover, para usar aquele serviço lá.
+
+98
+00:07:46.620 --> 00:07:47.800
+Tá? Então,
+
+99
+00:07:47.920 --> 00:07:50.040
+vamos rodar aqui só pra ver se
+
+100
+00:07:50.040 --> 00:07:56.000
+ele vai mostrar algum erro a princípio.
+
+101
+00:07:56.280 --> 00:07:56.860
+Não, né? Então,
+
+102
+00:07:57.620 --> 00:07:59.860
+aqui ainda nós não temos
+
+103
+00:07:59.860 --> 00:08:02.060
+ele em funcionamento.
+
+104
+00:08:02.060 --> 00:08:03.800
+Eu vou ter que chegar exatamente
+
+105
+00:08:03.800 --> 00:08:06.640
+aqui no meu command
+
+106
+00:08:06.640 --> 00:08:11.720
+antes que eu faça o listen, é aqui no listen que ele vai
+
+107
+00:08:11.720 --> 00:08:14.680
+extrair todos os event patterns
+
+108
+00:08:14.680 --> 00:08:19.880
+e aí ele vai rodar um for each lá pra poder fazer o
+
+109
+00:08:19.880 --> 00:08:23.500
+consumer run, que é do Kafka.js
+
+110
+00:08:23.500 --> 00:08:26.900
+e aí ele pega todo o tópico ali e começa a ouvir o tópico.
+
+111
+00:08:27.040 --> 00:08:28.380
+Então, é aqui que acontece.
+
+112
+00:08:28.780 --> 00:08:37.800
+Aí, a gente vai fazer aqui, então, a gente pode chamar o serviço antes.
+
+113
+00:08:37.800 --> 00:08:52.700
+Na verdade, é só fazer assim, app.get, aí eu quero pegar o keyConnect eventPatternHeadster, mais o método do HeadsterKeyConnectTopicDecorator,
+
+114
+00:08:54.420 --> 00:09:01.340
+que é justamente aquele método que eu coloquei, coloquei esse nome aqui, as instruções para a gente sempre lembrar o que ele acaba fazendo.
+
+115
+00:09:01.340 --> 00:09:05.120
+Então, aqui ele vai decorar com o Event Pattern
+
+116
+00:09:05.120 --> 00:09:06.320
+aí depois
+
+117
+00:09:06.320 --> 00:09:08.760
+vai funcionar tudo bonitinho.
+
+118
+00:09:08.760 --> 00:09:11.080
+Então o que a gente tem que fazer aqui agora
+
+119
+00:09:11.080 --> 00:09:15.560
+é definir variáveis de ambiente, eu vou definir aqui
+
+120
+00:09:15.560 --> 00:09:17.280
+é...
+
+121
+00:09:17.280 --> 00:09:19.560
+um Kafka
+
+122
+00:09:19.560 --> 00:09:21.720
+Connect
+
+123
+00:09:21.720 --> 00:09:23.100
+Prefix
+
+124
+00:09:23.100 --> 00:09:25.000
+a gente pode colocar MySQL
+
+125
+00:09:25.000 --> 00:09:27.660
+microvideos.
+
+126
+00:09:29.760 --> 00:09:32.280
+Então eu vou definir esse valor aqui também.
+
+127
+00:09:33.860 --> 00:09:35.920
+No teste a mesma coisa.
+
+128
+00:09:35.920 --> 00:09:39.220
+E no example a mesma coisa.
+
+129
+00:09:41.420 --> 00:09:44.040
+Pronto. Então agora
+
+130
+00:09:44.040 --> 00:09:49.420
+eu tenho que fazer a mudança no meu configmod, porque agora eu tenho novas informações.
+
+131
+00:09:49.420 --> 00:10:05.540
+Então vamos colocar aqui o type, vou colocar kafka-env-type, aí eu coloco a informação. KafkaEnvyType
+
+132
+00:10:05.540 --> 00:10:09.880
+aí eu coloco a informação, a gente até poderia aproveitar
+
+133
+00:10:09.880 --> 00:10:13.580
+também, né, vamos aproveitar a oportunidade e colocar
+
+134
+00:10:13.580 --> 00:10:16.180
+um Kafka
+
+135
+00:10:16.180 --> 00:10:21.660
+Brokers aqui, né, porque às vezes a gente pode
+
+136
+00:10:21.660 --> 00:10:25.040
+desconectar mais Brokers, então eu vou deixar no plural mesmo, então aqui tá sendo, qual valor que a gente tá desconectar mais brokers, então vou deixar no plural mesmo.
+
+137
+00:10:28.280 --> 00:10:28.720
+Então aqui está sendo, qual valor que a gente está utilizando?
+
+138
+00:10:34.420 --> 00:10:35.600
+O K fica na porta 29092.
+
+139
+00:10:38.180 --> 00:10:41.260
+Então já fica essa informação aqui também.
+
+140
+00:10:51.580 --> 00:11:10.600
+Isso aqui vai ser uma string, isso aqui também vai ser, eu vou deixar string por enquanto, mas poderia ser um array, né, aí defini aqui a informação, agora eu defino aqui o objeto do meu esquema, e aqui embaixo, agora eu passo a minha nova configuração. Então,
+
+141
+00:11:10.600 --> 00:11:18.260
+aqui agora eu posso definir o Kafka. Ele sugeriu isso aqui, eu tenho que só conferir se eu
+
+142
+00:11:18.260 --> 00:11:25.560
+estou pegando exatamente da Kafka Connectix e depois Brokers.
+
+143
+00:11:26.060 --> 00:11:26.500
+Tá bom.
+
+144
+00:11:27.180 --> 00:11:32.240
+Então, eu tenho no Configuration também e fazer essa mudança aqui.
+
+145
+00:11:32.500 --> 00:11:33.320
+Então, eu venho em Kafka.
+
+146
+00:11:35.840 --> 00:11:40.080
+Eu faço override do Connect, Prefix ou pego da variável de ambiente.
+
+147
+00:11:41.920 --> 00:11:43.400
+E aqui Brokers é a mesma história.
+
+148
+00:11:45.820 --> 00:11:48.380
+Show de bola. Então, a gente fez bastante modificação
+
+149
+00:11:48.380 --> 00:11:48.980
+aqui né
+
+150
+00:11:48.980 --> 00:11:50.340
+agora
+
+151
+00:11:50.340 --> 00:11:56.480
+ele falou que não conseguiu encontrar o serviço
+
+152
+00:11:56.480 --> 00:11:57.320
+né
+
+153
+00:11:57.320 --> 00:11:59.620
+vamos vir aqui
+
+154
+00:11:59.620 --> 00:12:00.700
+eu estou com export
+
+155
+00:12:00.700 --> 00:12:02.580
+vou colocar um global aqui
+
+156
+00:12:02.580 --> 00:12:04.580
+vai ser necessário
+
+157
+00:12:04.580 --> 00:12:09.380
+colocar um global aqui, vai ser necessário colocar um global.
+
+158
+00:12:09.380 --> 00:12:32.340
+Ele não conseguiu achar ainda, eu estou usando o Kafka, ah no HTTP eu não precisar de consumidor de Kafka,
+
+159
+00:12:32.340 --> 00:12:36.340
+mas a gente coloca aqui porque às vezes eu posso colocar a instância de um produtor
+
+160
+00:12:36.880 --> 00:12:40.380
+para produzir mensagens, e ela pode estar configurada nesse módulo.
+
+161
+00:12:40.900 --> 00:12:47.500
+Então eu vou deixar essa configuração aqui, vamos voltar e tirar o global, para ver se agora ele consegue achar
+
+162
+00:12:47.500 --> 00:12:51.940
+ele conseguiu achar, porque daquele app ali eu consigo pegar qualquer
+
+163
+00:12:51.940 --> 00:12:56.240
+serviço, então está certo, por enquanto a gente não precisa do global
+
+164
+00:12:56.240 --> 00:12:57.500
+tá
+
+165
+00:12:57.500 --> 00:13:04.100
+mas aqui, a gente consegue ver aqui que ele já conseguiu
+
+166
+00:13:04.100 --> 00:13:08.580
+fazer o registro, e claro, para a gente poder fazer o teste, o que é necessário?
+
+167
+00:13:08.580 --> 00:13:14.460
+Fazer uma criação e ver se a gente consegue receber o evento.
+
+168
+00:13:14.580 --> 00:13:15.920
+Consegui receber o evento.
+
+169
+00:13:17.320 --> 00:13:21.400
+Então, essa aqui é uma forma de fazer um dinamismo.
+
+170
+00:13:24.100 --> 00:13:27.920
+fazer um dinamismo. Você cria um serviço que rastreia o seu novo decorator e aplica o outro lá
+
+171
+00:13:27.920 --> 00:13:32.400
+que você precisa, passando a informação dinâmica
+
+172
+00:13:32.400 --> 00:13:35.780
+que foi o que a gente acabou fazendo.
+
+173
+00:13:36.320 --> 00:13:38.360
+Exatamente com esse trecho aqui.
+
+174
+00:13:41.720 --> 00:13:44.160
+Traindo com o Discover Service
+
+175
+00:13:44.160 --> 00:13:46.260
+que dá para fazer isso com o próprio Nest,
+
+176
+00:13:46.380 --> 00:13:52.560
+mas o Discover Service do Go Level Up é bem mais fácil de trabalhar.
+
+177
+00:13:53.340 --> 00:13:56.180
+Então, é necessário a gente saber essa informação também.
+
+178
+00:13:56.900 --> 00:14:00.240
+Então, agora o nosso consumer fica somente aqui com Categories.
+
+179
+00:14:00.800 --> 00:14:04.440
+Fica agora muito mais fácil de fazer a configuração em produção,
+
+180
+00:14:04.440 --> 00:14:06.120
+nos testes e etc
+
+181
+00:14:06.120 --> 00:14:07.980
+eu posso definir meu banco de dados
+
+182
+00:14:07.980 --> 00:14:10.440
+se a gente quiser criar um teste
+
+183
+00:14:10.440 --> 00:14:11.600
+num nível mais
+
+184
+00:14:11.600 --> 00:14:16.220
+absurdo ali de ferramentas
+
+185
+00:14:16.220 --> 00:14:18.480
+posso envolver o MySQL, levantar Kafka
+
+186
+00:14:18.480 --> 00:14:20.380
+levantar esquema registro e tudo mais
+
+187
+00:14:20.380 --> 00:14:22.420
+então eu posso definir da forma
+
+188
+00:14:22.420 --> 00:14:24.120
+que eu quiser e agora com aquele
+
+189
+00:14:24.120 --> 00:14:27.940
+configurei o configuration tudo mais, então eu posso definir da forma que eu quiser, e agora com aquele configuration,
+
+190
+00:14:28.940 --> 00:14:34.020
+eu queria falar duas palavras ao mesmo tempo, configuration já dinâmico ali,
+
+191
+00:14:34.020 --> 00:14:37.800
+e permite que a gente faça qualquer tipo de configuração, como está ficando aqui.
+
+192
+00:14:37.900 --> 00:14:55.320
+Então, pessoal, está ficando legal essa parte, agora a gente já consegue brincar aqui com alguns testes de integração, testes de unidade não tinha necessidade de fazer essa configuração, mas agora a gente vai ver de fato os testes ali para poder consolidar essa parte e avançar aqui no nosso curso.
+
+193
+00:14:55.440 --> 00:14:57.140
+Então é isso aí e até a próxima.
+

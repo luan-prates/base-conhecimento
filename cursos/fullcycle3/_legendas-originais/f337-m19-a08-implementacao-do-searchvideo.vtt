@@ -1,0 +1,402 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.000
+Olá, seja muito bem-vindo a mais uma aula aqui do nosso curso. Nesta aula, nós iremos
+
+2
+00:00:04.000 --> 00:00:08.100
+implementar o método SearchAsync lá no repositório de vídeo. Nós iremos
+
+3
+00:00:08.100 --> 00:00:12.160
+utilizar a mesma abordagem que nós utilizamos para os demais repositórios.
+
+4
+00:00:12.160 --> 00:00:15.920
+Vamos dar uma olhada aqui, portanto, no repositório de gênero, para nós
+
+5
+00:00:15.920 --> 00:00:18.680
+relembrarmos como funciona essa implementação.
+
+6
+00:00:18.680 --> 00:00:23.680
+Nós temos aqui uma chamada ao SearchAsync, deixa eu subir aqui um
+
+7
+00:00:23.680 --> 00:00:27.840
+pouquinho, na verdade, essa é a implementação, o SearchAsync, então nós utilizamos o
+
+8
+00:00:27.840 --> 00:00:34.080
+client para acessar a API SearchAsync, onde nós informamos qual é o model que
+
+9
+00:00:34.080 --> 00:00:38.240
+nós iremos utilizar, para que o client saiba qual é o índice e também qual é o
+
+10
+00:00:38.240 --> 00:00:42.520
+formato que ele deve utilizar como base para essa realização. Então, ele vai nos
+
+11
+00:00:42.520 --> 00:00:45.120
+entregar aqui uma lista de gênero e model.
+
+12
+00:00:45.120 --> 00:00:49.520
+Nós passamos agora as informações relacionadas à query, à busca, por isso
+
+13
+00:00:49.520 --> 00:00:53.200
+nós temos aqui query, nós temos um match, porque nós vamos fazer um match
+
+14
+00:00:53.360 --> 00:00:57.920
+entre um termo específico e um campo específico também dos nossos documentos, e
+
+15
+00:00:57.920 --> 00:01:03.800
+nós informamos aqui qual é esse campo, a partir do método field, passamos aqui o
+
+16
+00:01:03.800 --> 00:01:09.320
+name, nós utilizamos o name aqui na entidade de gênero, nós vamos utilizar
+
+17
+00:01:09.320 --> 00:01:14.880
+title na entidade de vídeo, e nós passamos o termo de busca como parâmetro do
+
+18
+00:01:14.880 --> 00:01:21.720
+método query, e essa daqui é a parte de busca do nosso general model.
+
+19
+00:01:21.720 --> 00:01:26.040
+Nós estamos comparando o name com esse input search. Logo em seguida, nós temos
+
+20
+00:01:26.040 --> 00:01:31.440
+informações de paginação, sem segredo, um from e um size, e por fim, temos também a
+
+21
+00:01:31.440 --> 00:01:37.120
+parte de ordenação, onde nós criamos essa sort expression, é esse método aqui, que
+
+22
+00:01:37.120 --> 00:01:42.800
+de acordo com um order by e um order, que seria mais apropriado directional,
+
+23
+00:01:42.800 --> 00:01:48.480
+nós vamos aqui montar esse sort expression, bem semelhante ao que nós
+
+24
+00:01:48.480 --> 00:01:54.120
+fizemos na aula anterior, mas em que nós estamos utilizando os métodos,
+
+25
+00:01:54.120 --> 00:02:00.480
+as APIs do Elastic Client. Bom, nós fazemos uma ordenação aqui, por exemplo,
+
+26
+00:02:00.480 --> 00:02:05.000
+em ordem assinante do nome, porém é importante nós lembrarmos que nós não
+
+27
+00:02:05.000 --> 00:02:10.240
+conseguimos fazer ordenação utilizando campos de texto, os campos de texto
+
+28
+00:02:10.240 --> 00:02:14.280
+default, que são tokenizados e que permitem buscas por aproximação e assim por
+
+29
+00:02:14.280 --> 00:02:18.960
+diante. Por isso que nós utilizamos o suffix keyword, porque nós temos ali
+
+30
+00:02:18.960 --> 00:02:24.480
+mapeado esse campo, que é um campo que ele vai receber ali o mesmo termo do
+
+31
+00:02:24.480 --> 00:02:30.400
+campo, a mesma informação, melhor dizendo, do campo name, porém ele é indexado da
+
+32
+00:02:30.400 --> 00:02:34.560
+forma como ele é recebido, então não é feito nenhuma tratativa e dessa forma nós
+
+33
+00:02:34.560 --> 00:02:38.680
+conseguimos fazer uma busca exata e conseguimos utilizar também esse campo
+
+34
+00:02:38.680 --> 00:02:44.840
+keyword para fazer ordenação, beleza? O demais aqui não tem segredo, nós temos o
+
+35
+00:02:44.840 --> 00:02:51.480
+created at, que é um campo de data, mas todo o resto aqui já é conhecido e não
+
+36
+00:02:51.480 --> 00:02:54.960
+tem nenhum segredo, não tem nenhum comentário que eu possa adicionar, tá?
+
+37
+00:02:54.960 --> 00:02:59.360
+Então, beleza, nós vamos seguir essa mesma lógica, vamos aqui acessar o nosso
+
+38
+00:02:59.360 --> 00:03:04.920
+vídeo repository e primeiro nós vamos criar este método para criar o nosso
+
+39
+00:03:04.920 --> 00:03:09.560
+search expression, então eu vou pegar aqui, é bem semelhante, é bem semelhante ao que nós
+
+40
+00:03:09.560 --> 00:03:15.960
+acabamos de utilizar para a parte de gênero, deixa eu colar ele, beleza, e nós
+
+41
+00:03:15.960 --> 00:03:19.400
+temos aqui a única alteração, na verdade, é relacionada ao campo, ao nome do
+
+42
+00:03:19.400 --> 00:03:24.000
+campo, porque antes em gênero nós chamamos name e agora nós temos title, por isso que
+
+43
+00:03:24.000 --> 00:03:28.240
+nós recebemos aqui title e aqui também nós referenciamos title, mas o resto
+
+44
+00:03:28.240 --> 00:03:33.480
+permanece igual. Agora vamos para o search async, onde nós vamos ter aquela
+
+45
+00:03:33.480 --> 00:03:39.720
+primeira parte, nós acabamos também de repassar, beleza, aqui deixa eu só alterar o
+
+46
+00:03:39.720 --> 00:03:45.000
+nome do client, perfeito, nós estamos aqui fazendo uma chamada assíncrona para o
+
+47
+00:03:45.000 --> 00:03:50.360
+search async e estamos utilizando também o campo name, o campo title, melhor
+
+48
+00:03:50.360 --> 00:03:53.440
+dizendo, como base, aqui nós não colocamos keyword, porque nós queremos
+
+49
+00:03:53.440 --> 00:03:58.600
+justamente essa busca para aproximação que não é permitida para os campos do
+
+50
+00:03:58.600 --> 00:04:05.040
+tipo keyword, from, size e sort, todos os demais aqui, permanece igual. Agora nós
+
+51
+00:04:05.040 --> 00:04:08.840
+vamos transformar essa lista, porque esse response aqui, se nós observarmos o tipo
+
+52
+00:04:08.840 --> 00:04:13.040
+dele, ele é um iSearchResponse de video model, e aqui nós conseguimos
+
+53
+00:04:13.040 --> 00:04:17.440
+acessar os documentos que foram retornados nessa busca, e nós precisamos
+
+54
+00:04:17.440 --> 00:04:23.440
+transformar esses documentos numa lista de entidades, uma lista de vídeo, e é por
+
+55
+00:04:23.440 --> 00:04:27.760
+isso que nós fazemos essa projeção, nós projetamos os documentos aqui e
+
+56
+00:04:27.800 --> 00:04:33.040
+transformamos eles em entidade, mas esse toEntity aqui ainda não existe no nosso
+
+57
+00:04:33.040 --> 00:04:36.440
+vídeo model, e é por isso que nós precisamos implementar, então vamos aqui
+
+58
+00:04:36.440 --> 00:04:41.600
+retornar um vídeo a partir desse toEntity, não precisamos desse tipo genérico aqui
+
+59
+00:04:41.600 --> 00:04:46.520
+dentro, e nós vamos criar esse vídeo, então faremos da seguinte forma, primeiro
+
+60
+00:04:46.520 --> 00:04:51.280
+nós instanciamos, utilizando o construtor padrão que nós criamos, nós
+
+61
+00:04:51.280 --> 00:04:56.560
+temos aqui um midi, esse aqui no final, beleza, e nós adicionamos categorias, gêneros
+
+62
+00:04:56.560 --> 00:05:03.760
+e testMembers, aqui eu tenho um erro aqui em gênero, deixa eu verificar o porquê,
+
+63
+00:05:03.760 --> 00:05:09.400
+ah sim, nós precisamos adicionar um novo construtor aqui dentro, porque nós não
+
+64
+00:05:09.400 --> 00:05:13.960
+temos todas essas informações de gênero, então nós podemos simplesmente ter um
+
+65
+00:05:13.960 --> 00:05:24.120
+construtor aqui, gênero, onde nós iremos receber o nosso id e o nosso name, beleza, e
+
+66
+00:05:24.120 --> 00:05:29.000
+aqui nós podemos utilizar um this e utilizar alguns valores aqui arbitrários
+
+67
+00:05:29.000 --> 00:05:32.400
+para as demais propriedades, na verdade não arbitrários, porque são valores que fazem
+
+68
+00:05:32.400 --> 00:05:37.480
+sentido, nós vamos colocar aqui esse gênero como sendo ativo, então na verdade
+
+69
+00:05:37.480 --> 00:05:44.800
+true, o createdAt nós podemos colocar como sendo dateTimeNow, beleza, e que
+
+70
+00:05:44.800 --> 00:05:49.360
+categorias nós vamos passar null, nós temos uma condição aqui né, se for
+
+71
+00:05:49.360 --> 00:05:53.520
+diferente de null nós adicionamos, caso contrário nós deixamos categorias aí
+
+72
+00:05:53.600 --> 00:05:59.960
+como sendo o valor defaults, uma lista vazia, e beleza, nós já temos aqui o nosso
+
+73
+00:05:59.960 --> 00:06:04.440
+construtor, o construtor que nós precisamos, se nós voltarmos e acessarmos o
+
+74
+00:06:04.440 --> 00:06:08.720
+trench, nós veremos que nós não temos mais erro aqui dentro do videoModel, e
+
+75
+00:06:08.720 --> 00:06:13.480
+agora que nós já temos essa lista de vídeos, nós precisamos aqui colocar essa
+
+76
+00:06:13.480 --> 00:06:19.840
+lista dentro do nosso searchOutput, então faremos isso e iremos preencher também os
+
+77
+00:06:19.840 --> 00:06:24.560
+demais campos, então vamos retornar aqui o newSearchOutput, passamos o
+
+78
+00:06:24.560 --> 00:06:29.440
+inputPage, o inputPerPage, e aqui nós temos o toro dentro do nosso
+
+79
+00:06:29.440 --> 00:06:34.360
+response e passamos também a lista de vídeos que nós mapeamos aqui a partir
+
+80
+00:06:34.360 --> 00:06:39.080
+dos documentos, beleza, temos o nosso searchAsync implementado, com
+
+81
+00:06:39.080 --> 00:06:43.120
+certeza é o método mais complexo dos nossos repositórios, mas que depois que
+
+82
+00:06:43.120 --> 00:06:47.440
+a gente aprende a utilizar aí, já fica mais automático a utilização deste
+
+83
+00:06:47.440 --> 00:06:51.280
+método. Agora nós vamos navegar até os testes que nós criamos, então vamos até
+
+84
+00:06:51.280 --> 00:06:56.480
+integrationTest, vídeo, vamos até searchVideo e vamos executar todos os
+
+85
+00:06:56.480 --> 00:07:01.360
+testes que foram criados, então deixa eu executar aqui todos eles, vamos dar um runAll,
+
+86
+00:07:01.360 --> 00:07:05.480
+vamos esperar que o projeto seja compilado e que os testes sejam
+
+87
+00:07:05.480 --> 00:07:10.240
+executados. Nós temos alguns erros aqui, vamos verificar,
+
+88
+00:07:10.240 --> 00:07:15.000
+ah sim, provavelmente, na verdade não provavelmente né, com certeza nós
+
+89
+00:07:15.000 --> 00:07:20.080
+esquecemos algo muito importante que é o idisposable, nós podemos observar aqui
+
+90
+00:07:20.080 --> 00:07:24.920
+que parece que existem muito mais documentos do que nós esperamos, por quê?
+
+91
+00:07:24.920 --> 00:07:28.320
+Porque nós não estamos excluindo os documentos após a finalização da
+
+92
+00:07:28.320 --> 00:07:32.600
+execução de um teste, então quando o próximo executa já existem
+
+93
+00:07:32.600 --> 00:07:38.560
+documentos salvos lá no Elasticsearch, então nós precisamos desse idisposable e
+
+94
+00:07:38.560 --> 00:07:42.960
+nós precisamos de aqui também, no dispose, excluir todos os documentos, nós já
+
+95
+00:07:42.960 --> 00:07:46.440
+fazemos isso, o problema é que a nossa classe ela não estava implementando o
+
+96
+00:07:46.440 --> 00:07:50.360
+idisposable, então esse método não estava sendo chamado, agora nós vamos
+
+97
+00:07:50.360 --> 00:07:57.240
+executar novamente todos os métodos aqui de teste do searchVideo, beleza, e todos
+
+98
+00:07:57.240 --> 00:08:02.160
+eles agora foram executados com sucesso e dessa forma nós finalizamos mais um
+
+99
+00:08:02.160 --> 00:08:05.680
+módulo aqui do nosso curso, eu espero que você tenha gostado,
+
+100
+00:08:05.680 --> 00:08:10.520
+nós nos vemos na nossa próxima aula, no nosso próximo módulo.
+

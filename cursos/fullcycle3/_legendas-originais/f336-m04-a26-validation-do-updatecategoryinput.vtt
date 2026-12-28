@@ -1,0 +1,938 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.500
+Opa! Fala pessoal, tudo bom? Sejam muito bem-vindos e muito bem-vindas a mais uma aula.
+
+2
+00:00:04.500 --> 00:00:17.000
+E bom, na última aula a gente fez ali a questão dos tests, né, para ver se as nossas exceptions de domínio saiam para fora do use case, né, as exceptions ali do update da category e deu certo, deu certinho, beleza?
+
+3
+00:00:17.000 --> 00:00:20.000
+E agora a gente fechou o use case ali de maneira geral.
+
+4
+00:00:20.000 --> 00:00:27.500
+Mas tem um ponto aí bem legal da gente verificar nesse use case específico, no nosso update category, porque tem aquela questão da validação, né?
+
+5
+00:00:27.500 --> 00:00:37.500
+E voltando ali o que a gente conversou, as validações que são pertinentes à agregação, a gente deixa para a agregação validar, porque é ela que cuida do que ela entende ali.
+
+6
+00:00:37.500 --> 00:00:44.500
+O use case, a validação do use case, a gente pode deixar mais para uma validação de formato, de ver o imposto no formato correto,
+
+7
+00:00:44.500 --> 00:00:51.500
+às vezes alguma validação pertinente ao use case, e esse use case em específico, o update, ele tem os dois tipos de validação.
+
+8
+00:00:51.500 --> 00:01:00.500
+Por exemplo, a gente já fez a validação da categoria, que foi quando eu passava um nome de categoria que era 2, 1 caractere, né,
+
+9
+00:01:00.500 --> 00:01:07.500
+que a gente não pode, uma invariante aí da nossa agregação categoria não aceita esse name pequenininho.
+
+10
+00:01:07.500 --> 00:01:09.500
+Então ele vai dar uma exception de domínio.
+
+11
+00:01:09.500 --> 00:01:15.500
+Esse exception de domínio está sendo validado lá na nossa camada de domínio, está correto e está no exception, né?
+
+12
+00:01:15.500 --> 00:01:20.500
+Então, perfeito, a gente não precisa validar isso aqui no use case, no validation do use case.
+
+13
+00:01:20.500 --> 00:01:29.500
+Porém, o input também do update categoria, ele tem um ID, e esse ID não é validado lá na nossa categoria, na nossa agregação, né?
+
+14
+00:01:29.500 --> 00:01:35.500
+Esse ID vai ser utilizado pelo use case para buscar aquela categoria que eu quero alterar e alterar.
+
+15
+00:01:35.500 --> 00:01:39.500
+Porém, se vem um grid vazio, eu poderia validar aqui, né?
+
+16
+00:01:39.500 --> 00:01:43.500
+O meu próprio use case pode lidar com isso, conforme a gente fez em alguns outros use case.
+
+17
+00:01:43.500 --> 00:01:49.500
+E eu resolvi fazer esse validation aqui também para a gente mostrar que, às vezes, o mesmo input ali, né?
+
+18
+00:01:49.500 --> 00:01:54.500
+Ele vai ter questões que eu vou ter que validar no meu validation do próprio use case.
+
+19
+00:01:54.500 --> 00:02:01.500
+Por exemplo, o ID, o ID vir vazio, eu valido aqui no próprio use case, porque o próprio use case tem que se respaldar contra isso.
+
+20
+00:02:01.500 --> 00:02:12.500
+Porém, agora, a categoria vir nu ou vazia, name não vir nu ou vazio, isso aí eu posso deixar para a minha própria agregação, para o meu domínio validar, né?
+
+21
+00:02:12.500 --> 00:02:23.500
+Eu já vi, por vezes, a gente vê projetos onde a validação do use case também contempla essas validações detalhadas da nossa categoria.
+
+22
+00:02:23.500 --> 00:02:28.500
+Porém, aí você acaba duplicando essa lógica para o cara da frente.
+
+23
+00:02:28.500 --> 00:02:39.500
+E essa duplicação causa redundância, causa também um ponto aí que pode acabar criando uma incongruência de uma regra que está de um jeito lá na frente do use case e de outro jeito na nossa agregação.
+
+24
+00:02:39.500 --> 00:02:46.500
+Então, eu, pelo menos, e grande parte dos grandes pensadores representativos aqui em Arquitecture, o próprio Robert Martin,
+
+25
+00:02:46.500 --> 00:02:56.500
+seguimos a linha aí de que, poxa, não vou validar o que é do meu domínio, o que é da validação da minha agregação,
+
+26
+00:02:56.500 --> 00:02:59.500
+eu não vou validar no use case o que é comum da agregação.
+
+27
+00:02:59.500 --> 00:03:05.500
+Eu deixo para a agregação validar, para a minha raiz de agregado aí, raiz de agregação e entidade de categoria, por exemplo.
+
+28
+00:03:05.500 --> 00:03:08.500
+Ah, o nome não pode passar 255 caracteres?
+
+29
+00:03:08.500 --> 00:03:13.500
+Eu deixo para ela validar isso, porque é uma regra comum para todos os use cases que utilizam ela.
+
+30
+00:03:13.500 --> 00:03:15.500
+Bom, espero que tenha ficado claro aí.
+
+31
+00:03:15.500 --> 00:03:18.500
+E é por isso que eu achei interessante a gente criar a validação desse carinha,
+
+32
+00:03:18.500 --> 00:03:23.500
+porque esse carinha, o input dele tem um id, que é da responsabilidade do use case validar,
+
+33
+00:03:23.500 --> 00:03:30.500
+porque o use case tem que se responsabilizar quando está a haver um id nulo, um id vazio, um id informático incorreto.
+
+34
+00:03:30.500 --> 00:03:35.500
+Beleza. E é de responsabilidade do nosso domínio, da nossa agregação,
+
+35
+00:03:35.500 --> 00:03:42.500
+se respaldar referente a dados que podem deixar a nossa agregação em estado inválido.
+
+36
+00:03:42.500 --> 00:03:44.500
+Então vamos lá.
+
+37
+00:03:44.500 --> 00:03:49.500
+Dito isso, vamos então para o código, vamos criar aqui o nosso teste de validação,
+
+38
+00:03:49.500 --> 00:03:54.500
+que a gente vai criar a validação desse use case, e para isso a gente já aprendeu o primeiro, a gente cria o teste.
+
+39
+00:03:54.500 --> 00:03:57.500
+Então vamos lá. Vou criar aqui um novo teste.
+
+40
+00:03:57.500 --> 00:03:59.500
+New class.
+
+41
+00:03:59.500 --> 00:04:07.500
+Aqui eu tenho o UpdateCategoryTest. Na verdade vai ser o UpdateCategoryInputValidatorTest.
+
+42
+00:04:07.500 --> 00:04:15.500
+Ok. Perfeito. Eu tenho esse carinha aqui então. É público na nossa class.
+
+43
+00:04:15.500 --> 00:04:19.500
+E ok. Esse é um teste. E bom, vamos colocar a fixture aqui.
+
+44
+00:04:19.500 --> 00:04:31.500
+Eu coloco Connection, NameOf, UpdateCategoryTestFixture. Beleza.
+
+45
+00:04:31.500 --> 00:04:35.500
+Aqui também eu coloco esse carinha. E vamos de bora.
+
+46
+00:04:35.500 --> 00:04:41.500
+Então ok. Nosso teste aqui, na verdade falta um pouquinho para a gente ter o nome escrito.
+
+47
+00:04:41.500 --> 00:04:50.500
+Ok. Coloca a injeção aqui da nossa fixture. Private Spread Only.
+
+48
+00:04:50.500 --> 00:05:01.500
+Fixture. E aqui a gente gera um construtor. GenerateConstructor. E giramos esse construtor aqui.
+
+49
+00:05:01.500 --> 00:05:05.500
+Beleza.
+
+50
+00:05:05.500 --> 00:05:15.500
+Ok. A gente vai pegar a fixture. A gente já injetou a fixture em nosso teste e a gente tem o nosso teste pronto.
+
+51
+00:05:15.500 --> 00:05:17.500
+Vamos então fazer a primeira validação.
+
+52
+00:05:17.500 --> 00:05:21.500
+Na verdade eu já vou começar validando o teste que vai dar ruim.
+
+53
+00:05:21.500 --> 00:05:28.500
+Qual o teste que vai dar ruim? Quando o ID vier vazio. Quando o input vier com um ID vazio.
+
+54
+00:05:28.500 --> 00:05:40.500
+Então vamos lá. Vai ser um set. Set. NameOf. Na verdade DisplayName, NameOf, DisplayName, NameOf.
+
+55
+00:05:40.500 --> 00:05:43.500
+Por enquanto a gente não coloca nada aqui. Já já a gente vai colocar.
+
+56
+00:05:43.500 --> 00:05:52.500
+Vamos aqui fazer o trade também. Trade. A gente segue na Application. Application.
+
+57
+00:05:52.500 --> 00:05:59.500
+Esse carinha aqui é o UpdateCapillaryInputValidator, que é o carinha que a gente está testando.
+
+58
+00:05:59.500 --> 00:06:06.500
+E ainda nos UseCases. UseCases. Ok.
+
+59
+00:06:06.500 --> 00:06:11.500
+Aqui então a gente já pode começar o nosso teste. Public. Void.
+
+60
+00:06:11.500 --> 00:06:24.500
+E aqui eu quero que ele. Na verdade não é throw. Eu quero que ele. Don't validate when empty grid.
+
+61
+00:06:27.500 --> 00:06:34.500
+Ok. Don't validate when empty grid. Não valida quando vier um grid vazio.
+
+62
+00:06:34.500 --> 00:06:41.500
+E aqui primeiro eu vou ter o nosso input. Input igual a. Vamos chamar a nossa fixture.
+
+63
+00:06:41.500 --> 00:06:53.500
+Fixture.getValidInput. GetValidCategoryName. Vai ser getValidInput.
+
+64
+00:06:53.500 --> 00:06:57.500
+E se a gente lembra bem, a gente pode passar aqui um ID.
+
+65
+00:06:58.500 --> 00:07:04.500
+Eu posso passar um ID aqui. E então eu vou passar um grid.
+
+66
+00:07:06.500 --> 00:07:12.500
+Um grid.emptyGrid. Então eu já vou passar um ID vazio aqui pra dentro.
+
+67
+00:07:13.500 --> 00:07:18.500
+Ok. Que é o que ele não poderia ter. E aqui eu vou fazer um var.
+
+68
+00:07:18.500 --> 00:07:32.500
+Validator. Igual a. New. Vai ser na verdade o UpdateCategory. InputValidator.
+
+69
+00:07:32.500 --> 00:07:37.500
+O carinha que a gente vai instanciar aqui. Não recebe nada. É só ele mesmo.
+
+70
+00:07:37.500 --> 00:07:43.500
+Ele não edita ainda. Perfeito. E aqui a gente vai chamar o nosso Validator. ValidateInput.
+
+71
+00:07:43.500 --> 00:07:48.500
+E a gente vai ter a resposta desse cara. Var.Response.
+
+72
+00:07:50.500 --> 00:07:57.500
+Na verdade ValidateResult né. ValidateResult. Vai ser isso.
+
+73
+00:07:58.500 --> 00:08:07.500
+ValidateResult então. A gente vai agora fazer os testes. ValidateResult. Should. Not Renew.
+
+74
+00:08:07.500 --> 00:08:19.500
+Ok. Não deve ser Nulo. E ValidateResult. IsValid. Should. Be True.
+
+75
+00:08:19.500 --> 00:08:23.500
+Não. Na verdade Should be False né. Que tem que ser falso. Não tem que ser validado.
+
+76
+00:08:23.500 --> 00:08:27.500
+Tem que ser IsValid falso. E aí a gente tem os resultados né.
+
+77
+00:08:27.500 --> 00:08:41.500
+ValidateResult. Errors. Should. HaveCount. Deve ter uma mensagem de erro né.
+
+78
+00:08:41.500 --> 00:08:47.500
+Exatamente uma mensagem de erro. E aí a gente pega o nosso primeiro erro.
+
+79
+00:08:47.500 --> 00:08:58.500
+Error0. ErrorMessage. Should. Be.
+
+80
+00:09:00.500 --> 00:09:06.500
+Não. A mensagem de erro tem que ser né. Aqui o nome do campo que vai ser Id.
+
+81
+00:09:06.500 --> 00:09:13.500
+Id. Must. Not be Empty.
+
+82
+00:09:18.500 --> 00:09:24.500
+Ok. Então. Bom. Aqui a gente vai precisar também fazer o Using desse carinha.
+
+83
+00:09:24.500 --> 00:09:30.500
+Porque esse carinha vai ficar lá junto com o UpdateCategory. Então vai ser Using.
+
+84
+00:09:30.500 --> 00:09:36.500
+Vamos aproveitar aqui esse atalho. Já está metade aqui já pronto.
+
+85
+00:09:36.500 --> 00:09:46.500
+Ok. Category vai ser na camada de Application. UseCases.Category.UpdateCategory.
+
+86
+00:09:46.500 --> 00:09:51.500
+Ok. Vai ser aqui que vai ficar o nosso Validator. Vai ser o UpdateCategory.InputValidator.
+
+87
+00:09:51.500 --> 00:09:57.500
+Beleza. Bom. Então aqui está o nosso set né. Aqui no Arrange.
+
+88
+00:09:57.500 --> 00:10:01.500
+Eu vou instanciar o Input. Vou instanciar o Validator. Esse Input é o Empty.
+
+89
+00:10:01.500 --> 00:10:05.500
+Que eu não posso aceitar. Aí logo aqui no nosso Act né.
+
+90
+00:10:05.500 --> 00:10:07.500
+A gente vai executar o que a gente fala que tem que executar.
+
+91
+00:10:07.500 --> 00:10:11.500
+Vai pegar o ValidateResult do Validator.Validate naquele Input.
+
+92
+00:10:11.500 --> 00:10:15.500
+O ValidateResult por sua vez. Não pode ser NULL.
+
+93
+00:10:15.500 --> 00:10:20.500
+O IsValid dele tem que ser falso né. Porque não é válido né.
+
+94
+00:10:20.500 --> 00:10:22.500
+O ID de categoria é válido porque é vazio.
+
+95
+00:10:22.500 --> 00:10:28.500
+E o Errors tem que ter um erro. E o primeiro erro tem que ser o ID não pode ser vazio.
+
+96
+00:10:28.500 --> 00:10:32.500
+Ok. E bom. Aqui acredito eu que vai ser isso.
+
+97
+00:10:32.500 --> 00:10:36.500
+A gente tem que adicionar aqui também o FluentValidation.
+
+98
+00:10:36.500 --> 00:10:46.500
+FluentValidator vai ser o que a gente vai usar para de fato criar essa validação.
+
+99
+00:10:46.500 --> 00:10:48.500
+Inclusive bom. A gente já tem os testes aí então.
+
+100
+00:10:48.500 --> 00:10:52.500
+Esse aqui é o teste na ApplicationUpdateCategoryInputValidator.
+
+101
+00:10:52.500 --> 00:10:54.500
+Se a gente tentar rodar não vai rodar.
+
+102
+00:10:54.500 --> 00:11:00.500
+Porque a gente está tentando instanciar ali uma classe que a gente nem criou ela ainda.
+
+103
+00:11:00.500 --> 00:11:02.500
+Ok. Então vamos lá criar a nossa classe.
+
+104
+00:11:02.500 --> 00:11:05.500
+Aqui é a UpdateCategoryInputValidator.
+
+105
+00:11:05.500 --> 00:11:08.500
+Vai ficar lá no nosso UseCase mesmo.
+
+106
+00:11:08.500 --> 00:11:11.500
+UseCase, Category, UpdateCategory.
+
+107
+00:11:11.500 --> 00:11:13.500
+A gente cria um novo carinha aqui.
+
+108
+00:11:13.500 --> 00:11:15.500
+Uma nova class.
+
+109
+00:11:15.500 --> 00:11:19.500
+Essa class vai ser a UpdateCategoryInputValidator mesmo.
+
+110
+00:11:19.500 --> 00:11:20.500
+Ok.
+
+111
+00:11:20.500 --> 00:11:25.500
+Bom. Vai ser public. E aqui a gente vai usar o FluentValidation né.
+
+112
+00:11:27.500 --> 00:11:28.500
+Ok.
+
+113
+00:11:28.500 --> 00:11:29.500
+Ok.
+
+114
+00:11:29.500 --> 00:11:33.500
+Eu aviso aqui que vai ser utilizando o point.
+
+115
+00:11:33.500 --> 00:11:35.500
+Opa. Na verdade eu não preciso né.
+
+116
+00:11:35.500 --> 00:11:43.500
+Na verdade aqui vai ser AbstractValidator.
+
+117
+00:11:43.500 --> 00:11:47.500
+AbstractValidator do UpdateCategoryInput.
+
+118
+00:11:49.500 --> 00:11:51.500
+UpdateCategoryInput.
+
+119
+00:11:52.500 --> 00:11:57.500
+Perfeito. Aqui eu uso o Use in the FluentValidation. Ok.
+
+120
+00:11:57.500 --> 00:11:59.500
+Aqui eu crio um construtor.
+
+121
+00:11:59.500 --> 00:12:03.500
+Construtor né. O setor ele já é o snippet pro construtor.
+
+122
+00:12:03.500 --> 00:12:08.500
+Ok. E aqui eu faço o readfor do id.
+
+123
+00:12:09.500 --> 00:12:10.500
+Tiro o ponto id.
+
+124
+00:12:11.500 --> 00:12:12.500
+Opa.
+
+125
+00:12:12.500 --> 00:12:13.500
+Id.
+
+126
+00:12:14.500 --> 00:12:16.500
+Ponto should.
+
+127
+00:12:17.500 --> 00:12:19.500
+Na verdade ponto not.
+
+128
+00:12:19.500 --> 00:12:21.500
+Not no né. Not empty.
+
+129
+00:12:21.500 --> 00:12:23.500
+Not empty. Ok.
+
+130
+00:12:23.500 --> 00:12:25.500
+Já ia colocando aqui should not be empty.
+
+131
+00:12:25.500 --> 00:12:30.500
+Mas o should not be empty é do Fluent Assertions né.
+
+132
+00:12:30.500 --> 00:12:31.500
+Na verdade é um teste.
+
+133
+00:12:31.500 --> 00:12:35.500
+Esse aqui a gente só precisa avisar que esse id não pode ser vazio né.
+
+134
+00:12:35.500 --> 00:12:36.500
+Ok.
+
+135
+00:12:36.500 --> 00:12:37.500
+E aqui como é só ele.
+
+136
+00:12:37.500 --> 00:12:41.500
+A gente sempre precisa substituir aqui o corpo inteiro do método.
+
+137
+00:12:41.500 --> 00:12:43.500
+Pronto. Ok.
+
+138
+00:12:43.500 --> 00:12:44.500
+E é isso.
+
+139
+00:12:44.500 --> 00:12:48.500
+Nosso validator é esse carinha que vai validar o id.
+
+140
+00:12:48.500 --> 00:12:51.500
+Se ele realmente não vai ser vazio.
+
+141
+00:12:51.500 --> 00:12:52.500
+Perfeito.
+
+142
+00:12:52.500 --> 00:12:56.500
+Então aqui agora eu posso ver e tentar rodar esse carinha.
+
+143
+00:12:56.500 --> 00:12:59.500
+Em tese é pra ele passar.
+
+144
+00:12:59.500 --> 00:13:01.500
+É porque ele vai tentar validar.
+
+145
+00:13:01.500 --> 00:13:06.500
+Ele vai inserir um carinha que tem que dar validation false.
+
+146
+00:13:06.500 --> 00:13:08.500
+E deu validation false mesmo.
+
+147
+00:13:08.500 --> 00:13:09.500
+Perfeito até aqui.
+
+148
+00:13:09.500 --> 00:13:11.500
+Então vamos criar um segundo carinha.
+
+149
+00:13:11.500 --> 00:13:14.500
+Um segundo teste que é o cenário que dá certo né.
+
+150
+00:13:14.500 --> 00:13:17.500
+Quando eu passo um input válido.
+
+151
+00:13:18.500 --> 00:13:20.500
+Aqui eu vou chamar só de validate.
+
+152
+00:13:21.500 --> 00:13:27.500
+Porque vai ser a validate when valid né.
+
+153
+00:13:27.500 --> 00:13:28.500
+Vai ficar redundante.
+
+154
+00:13:28.500 --> 00:13:29.500
+Mas pronto.
+
+155
+00:13:29.500 --> 00:13:32.500
+Só pra validar quando for válido né.
+
+156
+00:13:32.500 --> 00:13:33.500
+Ok.
+
+157
+00:13:33.500 --> 00:13:34.500
+Validate when valid.
+
+158
+00:13:34.500 --> 00:13:35.500
+Perfeito.
+
+159
+00:13:35.500 --> 00:13:37.500
+E aqui eu não passo.
+
+160
+00:13:37.500 --> 00:13:39.500
+Porque se eu não passar ele vai gerar um id randômico.
+
+161
+00:13:39.500 --> 00:13:40.500
+E aí independente de...
+
+162
+00:13:40.500 --> 00:13:41.500
+Não vai existir né.
+
+163
+00:13:41.500 --> 00:13:42.500
+É só pro teste.
+
+164
+00:13:42.500 --> 00:13:45.500
+Mas o teste vai validar só se não é um id vazio.
+
+165
+00:13:45.500 --> 00:13:46.500
+E não vai ser um id vazio.
+
+166
+00:13:46.500 --> 00:13:48.500
+Então aqui realmente não pode ser nulo.
+
+167
+00:13:48.500 --> 00:13:51.500
+Is valid dessa vez tem que ser true.
+
+168
+00:13:51.500 --> 00:13:52.500
+Should be true.
+
+169
+00:13:52.500 --> 00:13:53.500
+Opa.
+
+170
+00:13:53.500 --> 00:13:54.500
+Should be true.
+
+171
+00:13:54.500 --> 00:13:55.500
+Beleza.
+
+172
+00:13:55.500 --> 00:13:56.500
+Errors.
+
+173
+00:13:56.500 --> 00:13:57.500
+Errors.
+
+174
+00:13:57.500 --> 00:13:59.500
+Account tem que ser zero.
+
+175
+00:13:59.500 --> 00:14:01.500
+E não vai ter um erro aqui.
+
+176
+00:14:01.500 --> 00:14:04.500
+Vamos ver se esse carinha também já vai estar passando.
+
+177
+00:14:05.500 --> 00:14:06.500
+Vamos rodar novamente.
+
+178
+00:14:09.500 --> 00:14:10.500
+E perfeito.
+
+179
+00:14:10.500 --> 00:14:13.500
+Quando vem válido ele realmente retorna o válido.
+
+180
+00:14:13.500 --> 00:14:14.500
+Deu certo né.
+
+181
+00:14:14.500 --> 00:14:15.500
+Quando veio um input válido.
+
+182
+00:14:15.500 --> 00:14:17.500
+E quando veio um input não válido ele deu ruim.
+
+183
+00:14:17.500 --> 00:14:18.500
+Deu o erro.
+
+184
+00:14:18.500 --> 00:14:20.500
+Talvez esperava de fato.
+
+185
+00:14:20.500 --> 00:14:21.500
+Então perfeito.
+
+186
+00:14:21.500 --> 00:14:22.500
+Fizemos aí o nosso validator.
+
+187
+00:14:22.500 --> 00:14:24.500
+Já o teste também do nosso validator.
+
+188
+00:14:24.500 --> 00:14:26.500
+E aqui só reforçando né.
+
+189
+00:14:26.500 --> 00:14:29.500
+É muito importante ter sempre em mente essa questão.
+
+190
+00:14:29.500 --> 00:14:31.500
+De onde fica a sua validação né.
+
+191
+00:14:31.500 --> 00:14:35.500
+Validações que são pertinentes a agregação.
+
+192
+00:14:35.500 --> 00:14:39.500
+E validações que existem independente dos use cases.
+
+193
+00:14:39.500 --> 00:14:42.500
+O melhor lugar para elas é na agregação de fato.
+
+194
+00:14:42.500 --> 00:14:46.500
+E validações aí que são pertinentes somente a use case.
+
+195
+00:14:46.500 --> 00:14:47.500
+Somente a use case.
+
+196
+00:14:47.500 --> 00:14:49.500
+De um use case para o outro muda né.
+
+197
+00:14:49.500 --> 00:14:50.500
+Por exemplo.
+
+198
+00:14:50.500 --> 00:14:52.500
+Esse use case aqui o ID não pode ser NULL.
+
+199
+00:14:52.500 --> 00:14:55.500
+Mas em um outro use case pode ser que o ID possa ser NULL.
+
+200
+00:14:55.500 --> 00:14:58.500
+E aí se for NULL na verdade ele vai criar ao invés de buscar.
+
+201
+00:14:58.500 --> 00:14:59.500
+Enfim.
+
+202
+00:14:59.500 --> 00:15:01.500
+Então essa validação é pertinente ao use case.
+
+203
+00:15:01.500 --> 00:15:02.500
+Ok.
+
+204
+00:15:03.500 --> 00:15:04.500
+E bom.
+
+205
+00:15:04.500 --> 00:15:05.500
+Essa aula era isso.
+
+206
+00:15:05.500 --> 00:15:08.500
+Era mais para mostrar aí novamente o validator né.
+
+207
+00:15:08.500 --> 00:15:12.500
+E mostrar essa ideia de quais as validações que ficam no use case.
+
+208
+00:15:12.500 --> 00:15:15.500
+Quais as validações que ficam na agregação né.
+
+209
+00:15:15.500 --> 00:15:17.500
+A gente tem que saber separar bem.
+
+210
+00:15:17.500 --> 00:15:21.500
+E em alguns projetos a gente vê que isso não é tão bem separado assim.
+
+211
+00:15:21.500 --> 00:15:22.500
+E bom.
+
+212
+00:15:22.500 --> 00:15:23.500
+Se a gente buscar.
+
+213
+00:15:23.500 --> 00:15:26.500
+A gente vê ali em alguns grupos do Google Groups né.
+
+214
+00:15:26.500 --> 00:15:28.500
+Alguns grupos antigos.
+
+215
+00:15:28.500 --> 00:15:31.500
+O próprio Robert Martin participava ativamente ali.
+
+216
+00:15:31.500 --> 00:15:33.500
+E respondia a bastante questões sobre validação.
+
+217
+00:15:33.500 --> 00:15:37.500
+Inclusive foi um desses textos dele que me fez ter essa visão mais clara né.
+
+218
+00:15:37.500 --> 00:15:38.500
+De verificar.
+
+219
+00:15:38.500 --> 00:15:42.500
+O que aqui é validação que deveria estar na agregação.
+
+220
+00:15:42.500 --> 00:15:43.500
+Então deixa na agregação.
+
+221
+00:15:43.500 --> 00:15:47.500
+Eu não vou fazer de maneira redundante e ter essa validação espalhada em vários pontos.
+
+222
+00:15:47.500 --> 00:15:50.500
+Até porque aí são vários pontos para dar uma intenção.
+
+223
+00:15:50.500 --> 00:15:52.500
+São vários pontos que mudariam pelo mesmo motivo.
+
+224
+00:15:52.500 --> 00:15:54.500
+E complica um pouco né.
+
+225
+00:15:54.500 --> 00:15:59.500
+A gente sabe que ali na frente alguém vai acabar fazendo uma validação em um lugar.
+
+226
+00:15:59.500 --> 00:16:00.500
+Não vai replicar em outro.
+
+227
+00:16:00.500 --> 00:16:04.500
+E aí vai começar a ficar meio complicado administrar isso aí.
+
+228
+00:16:04.500 --> 00:16:05.500
+Beleza.
+
+229
+00:16:05.500 --> 00:16:06.500
+Mas bom.
+
+230
+00:16:06.500 --> 00:16:07.500
+É isso aí.
+
+231
+00:16:07.500 --> 00:16:09.500
+A gente terminou então o nosso update de categoria de vez agora.
+
+232
+00:16:09.500 --> 00:16:12.500
+Espero que vocês tenham gostado aí da aula.
+
+233
+00:16:12.500 --> 00:16:13.500
+E até a próxima.
+
+234
+00:16:13.500 --> 00:16:14.500
+Abração.
+

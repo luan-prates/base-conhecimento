@@ -1,0 +1,734 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:11.000
+Olá, seja muito bem-vindo a mais uma aula aqui do nosso curso. Para que a gente consiga testar um cenário aqui de erro, nós vamos utilizar esse mesmo método que nós criamos na aula anterior como base.
+
+2
+00:00:11.000 --> 00:00:21.000
+Nós vamos duplicá-lo aqui. Nós vamos alterar o nome, né. Agora nós estamos testando quando o input, ele é inválido. E aqui nós esperamos que seja lançada uma exceção.
+
+3
+00:00:21.000 --> 00:00:35.000
+Vamos ajustar aqui o display name. Perfeito. E aqui nós podemos remover todas essas exceções aqui, porque nós não precisamos verificar se foi criado o documento ou as propriedades do documento criado,
+
+4
+00:00:35.000 --> 00:00:43.000
+até porque nós esperamos que nenhum documento tenha sido criado. Por isso, a propriedade found, ela agora deve ser falsa.
+
+5
+00:00:43.000 --> 00:00:51.000
+Porque quando nós buscamos por um documento com esse ID, nós esperamos não encontrar nenhum documento, porque deu erro na execução do use case.
+
+6
+00:00:51.000 --> 00:01:00.000
+Ótimo. O que mais que nós precisamos aqui? Nós precisamos agora de um input inválido. Então, vamos colocar getInvalidInput. Excelente.
+
+7
+00:01:00.000 --> 00:01:12.000
+E agora, esse send aqui, ele deve retornar uma exceção. Por isso, nós não vamos ter o output. Nós vamos ter aqui uma action. Então, vamos definir essa action aqui da seguinte forma.
+
+8
+00:01:12.000 --> 00:01:23.000
+E agora, com essa action em mãos, nós conseguimos verificar se ela lança uma exceção assíncrona, né. Nós estamos falando de um método assíncrono.
+
+9
+00:01:23.000 --> 00:01:35.000
+E a exceção é do tipo EntityValidationException, porque nós temos aqui o input inválido, né. O nome é inválido e para esses casos de input inválido, nós sempre lançamos a exceção EntityValidationException.
+
+10
+00:01:35.000 --> 00:01:51.000
+E nós vamos definir também uma variável chamada ExpectedMessage. Vamos olhar a mensagem que é gerada aqui no nosso Domain Validation.
+
+11
+00:01:51.000 --> 00:02:03.000
+E para os casos em que uma string é nula ou empty, nós vamos copiar essa mensagem de erro. Beleza. E aqui, nós vamos colocar name, né.
+
+12
+00:02:03.000 --> 00:02:10.000
+Porque nós sabemos que a propriedade name, nesse método aqui, ela está como nula. E é essa mensagem de erro que nós esperamos receber.
+
+13
+00:02:10.000 --> 00:02:25.000
+E agora nós podemos, aqui nessa mesma linha de código, utilizar o ExpectedMessage através do método WithMessage. Nós temos aqui um warning, porque esse método ele é assíncrono, então nós vamos colocar um await.
+
+14
+00:02:25.000 --> 00:02:36.000
+E bom, o cenário para quando o input é inválido é esse daqui. Nós já estamos testando, já provavelmente vai funcionar, esperamos que funcione.
+
+15
+00:02:36.000 --> 00:02:46.000
+Porém, às vezes você pode estar se perguntando, bom, para que isso tudo funcione, é preciso que já haja um índice criado lá no Elasticsearch.
+
+16
+00:02:46.000 --> 00:02:56.000
+E nós não configuramos nada de criação aqui de índice. Bom, na verdade, se nós implementarmos o nosso repositório, muito provavelmente esses testes já vão passar.
+
+17
+00:02:56.000 --> 00:03:06.000
+Porque no momento em que nós, através do client do Elasticsearch, pedimos que seja indexado um documento, caso o índice ele não exista, ele vai ser criado.
+
+18
+00:03:06.000 --> 00:03:16.000
+E nesse caso ele também vai criar um mapeamento, que seria, vamos dizer assim, o esquema do índice, baseado nas propriedades enviadas nessa requisição.
+
+19
+00:03:16.000 --> 00:03:28.000
+Já funcionaria, porém, eu acho que seria muito melhor se nós criássemos o índice da forma como nós esperamos que ele seja criado em produção, para que a gente tenha um cenário mais próximo da realidade.
+
+20
+00:03:28.000 --> 00:03:38.000
+E aqui nós poderíamos ter diferentes abordagens. Nós podemos, por exemplo, criar um método que cria esse índice para cada teste.
+
+21
+00:03:38.000 --> 00:03:45.000
+Então, cada teste ele faz a criação do índice, e nós implementamos um método dispose, que faz a exclusão do índice.
+
+22
+00:03:45.000 --> 00:03:51.000
+Nós poderíamos ter também, lá no nosso docker compose, um script para a criação desses índices.
+
+23
+00:03:51.000 --> 00:03:58.000
+Então, sempre que nós subíssemos a instância do Elasticsearch, esses índices seriam automaticamente criados.
+
+24
+00:03:58.000 --> 00:04:06.000
+A vantagem desse cenário é que é muito mais simples aqui, para o nosso código, e também o nosso código se torna mais performático,
+
+25
+00:04:06.000 --> 00:04:13.000
+porque nós não temos esse bottleneck, esse gargalo de ter que criar um índice para cada cenário.
+
+26
+00:04:13.000 --> 00:04:18.000
+E a criação do índice geralmente demora um pouquinho, pelo menos nos testes que eu estava realizando.
+
+27
+00:04:19.000 --> 00:04:28.000
+Mas eu acho que seria muito mais produtivo, na verdade não produtivo, mas que seria mais benéfico se nós utilizássemos o client do Elasticsearch
+
+28
+00:04:28.000 --> 00:04:37.000
+e fazer a criação manual aqui dentro do nosso projeto. E ao finalizar a execução dos testes, os índices fossem excluídos.
+
+29
+00:04:37.000 --> 00:04:41.000
+Porém, eu acho que não é necessário nós fazermos isso para cada cenário de teste.
+
+30
+00:04:42.000 --> 00:04:49.000
+Como todos os cenários de teste aqui dentro, por exemplo, do SaveCategory vão utilizar o mesmo índice,
+
+31
+00:04:49.000 --> 00:05:00.000
+nós podemos criar o índice para o primeiro cenário de teste e excluir após todos os cenários de teste dessa classe aqui serem finalizados.
+
+32
+00:05:00.000 --> 00:05:04.000
+E uma forma de nós fazermos isso é fazermos através da fixture.
+
+33
+00:05:04.000 --> 00:05:14.000
+Então, se nós implementarmos aqui dentro dessa fixture, a criação do índice no construtor da fixture e depois a exclusão do índice no dispose dessa fixture,
+
+34
+00:05:14.000 --> 00:05:26.000
+nós teremos que todos os testes que estão vinculados a essa fixture, eles já terão acesso a esses índices no momento em que começar a execução dos testes
+
+35
+00:05:26.000 --> 00:05:32.000
+e o índice será excluído somente após todos os cenários de teste serem finalizados.
+
+36
+00:05:32.000 --> 00:05:43.000
+Lembrando que quando nós utilizamos uma CollectionFicture, nós estamos compartilhando uma mesma instância para todas as classes que utilizam essa mesma CollectionFicture.
+
+37
+00:05:43.000 --> 00:05:45.000
+Então, eu acho que esse é o cenário mais interessante.
+
+38
+00:05:45.000 --> 00:05:52.000
+Criar o índice no momento da instanciação da fixture e excluí-lo no dispose da fixture.
+
+39
+00:05:52.000 --> 00:05:53.000
+Então, vamos lá. Vamos fazer isso.
+
+40
+00:05:53.000 --> 00:05:56.000
+E nós vamos fazer isso dentro do CategoryTestFicture.
+
+41
+00:05:57.000 --> 00:06:03.000
+Então, eu vou abrir aqui a classe, eu vou copiar a definição do método e vou colar aqui para que a gente consiga analisar.
+
+42
+00:06:03.000 --> 00:06:10.000
+Então, ao invés de nós fazermos linha a linha, eu acho mais produtivo nós simplesmente analisarmos porque possui uma certa complexidade aqui dentro.
+
+43
+00:06:10.000 --> 00:06:19.000
+Não é tão simples de visualizar, porque nós temos muitos métodos alinhados, porém, quando nós entendemos a lógica, até que fica simples.
+
+44
+00:06:19.000 --> 00:06:25.000
+É o seguinte, dentro do método createCategoryIndex, que nós estamos definindo aqui, eu vou até colocar ele como privado.
+
+45
+00:06:25.000 --> 00:06:28.000
+Nós vamos obter o Elastic Client.
+
+46
+00:06:28.000 --> 00:06:32.000
+Com o Client em mãos, nós vamos chamar a propriedade índices.
+
+47
+00:06:32.000 --> 00:06:38.000
+Então, todos os métodos que nos possibilitam manipular os índices, eles são acessados através da propriedade índices.
+
+48
+00:06:38.000 --> 00:06:40.000
+Nós vamos criar um novo índice.
+
+49
+00:06:40.000 --> 00:06:47.000
+E nós vamos criar com o nome elasticSearchIndex.category, que na verdade é uma constante que nós vamos definir agora.
+
+50
+00:06:47.000 --> 00:06:49.000
+Então, deixa eu pegar aqui essa constante.
+
+51
+00:06:49.000 --> 00:06:52.000
+Vamos definir, para que a gente não esqueça depois.
+
+52
+00:06:52.000 --> 00:07:01.000
+Nós vamos definir dentro do projeto de infra, para que a gente consiga utilizar também nos nossos repositórios, nos nossos mapeamentos dentro do projeto de infra.
+
+53
+00:07:01.000 --> 00:07:02.000
+Então, vamos lá.
+
+54
+00:07:02.000 --> 00:07:10.000
+elasticSearchIndex será uma classe pública, estática, static.
+
+55
+00:07:10.000 --> 00:07:15.000
+Nós vamos colocar aqui um public const string, chamado category.
+
+56
+00:07:15.000 --> 00:07:18.000
+E aqui o nome será categories.
+
+57
+00:07:18.000 --> 00:07:20.000
+Nós queremos que o índice esteja no plural.
+
+58
+00:07:20.000 --> 00:07:22.000
+Vamos revolver todos os usings não utilizados.
+
+59
+00:07:22.000 --> 00:07:25.000
+E agora voltando, nós já não temos mais nenhum problema aqui dentro.
+
+60
+00:07:25.000 --> 00:07:27.000
+E aqui nós temos uma action.
+
+61
+00:07:27.000 --> 00:07:36.000
+Então, o createAsync primeiro recebe o nome do índice, e depois uma action com tudo o que nós queremos definir de opcional dentro desse índice.
+
+62
+00:07:36.000 --> 00:07:38.000
+E nós queremos definir o mapeamento.
+
+63
+00:07:38.000 --> 00:07:41.000
+Para isso, nós passamos aqui o nosso model.
+
+64
+00:07:41.000 --> 00:07:49.000
+Então, nós temos uma correspondência, mapeamento entre uma classe e de fato as propriedades ou os campos dentro do nosso índice.
+
+65
+00:07:49.000 --> 00:07:52.000
+Map, nós vamos passar uma outra action.
+
+66
+00:07:52.000 --> 00:07:55.000
+Nós vamos definir as propriedades dentro desse map.
+
+67
+00:07:55.000 --> 00:07:57.000
+Aqui nós temos uma outra action.
+
+68
+00:07:57.000 --> 00:08:01.000
+E aqui para cada um dos campos, nós definimos primeiro o tipo do campo.
+
+69
+00:08:01.000 --> 00:08:04.000
+Então, nós estamos mapeando aqui o ID.
+
+70
+00:08:04.000 --> 00:08:07.000
+E o ID nós queremos que ele seja do tipo keyword.
+
+71
+00:08:07.000 --> 00:08:09.000
+Lembrando que o nosso ID é um guide.
+
+72
+00:08:09.000 --> 00:08:12.000
+Então, ele pode ser representado no Elasticsearch como uma string.
+
+73
+00:08:12.000 --> 00:08:16.000
+Porém, nós não queremos que seja do tipo teste.
+
+74
+00:08:16.000 --> 00:08:22.000
+Que não seja um campo que nos permita fazer busca parcial, porque não faz o menor sentido.
+
+75
+00:08:22.000 --> 00:08:26.000
+Quando nós buscamos pelo ID, nós sempre buscamos ele através da keyword.
+
+76
+00:08:26.000 --> 00:08:30.000
+Nós sempre buscamos ele por uma busca sem ser parcial, uma busca completa.
+
+77
+00:08:30.000 --> 00:08:34.000
+E em seguida, após nós definirmos aqui keyword, que é o tipo do campo.
+
+78
+00:08:34.000 --> 00:08:38.000
+Nós definimos uma outra action, onde nós temos a propriedade name,
+
+79
+00:08:38.000 --> 00:08:41.000
+que representa qual é o nome do campo.
+
+80
+00:08:41.000 --> 00:08:46.000
+Nós poderíamos colocar aqui uma string, dessa forma, por exemplo, ID.
+
+81
+00:08:46.000 --> 00:08:51.000
+Porém, para nós não termos hardcode, nós podemos passar uma action
+
+82
+00:08:51.000 --> 00:08:55.000
+e passar o nome da propriedade que está sendo mapeada para esse campo.
+
+83
+00:08:55.000 --> 00:08:57.000
+No nosso caso é a propriedade ID.
+
+84
+00:08:57.000 --> 00:09:01.000
+E o próprio Elasticsearch vai aplicar as convenções de nomenclatura
+
+85
+00:09:01.000 --> 00:09:03.000
+baseado no nome do campo.
+
+86
+00:09:03.000 --> 00:09:07.000
+Então, o Elasticsearch, se eu não me engano, ele utiliza SnakeCase.
+
+87
+00:09:07.000 --> 00:09:10.000
+Então, ele vai transformar o nome dessa propriedade em SnakeCase.
+
+88
+00:09:10.000 --> 00:09:15.000
+Se for CamelCase, ele vai colocar CamelCase, mas eu acho que é SnakeCase mesmo.
+
+89
+00:09:15.000 --> 00:09:19.000
+Beleza, nós mapeamos aqui o nosso primeiro campo, que é o campo ID.
+
+90
+00:09:19.000 --> 00:09:22.000
+Em seguida, nós estamos mapeando o campo name.
+
+91
+00:09:22.000 --> 00:09:26.000
+E esse campo name aqui é interessante, porque nós queremos que ele seja um multifield.
+
+92
+00:09:26.000 --> 00:09:31.000
+Conforme eu já expliquei lá, quando nós estávamos olhando algumas operações básicas do Elasticsearch.
+
+93
+00:09:31.000 --> 00:09:36.000
+Um campo multifield, ele pega um único valor e mapeia para dois campos diferentes,
+
+94
+00:09:36.000 --> 00:09:39.000
+indexa para dois ou mais campos diferentes.
+
+95
+00:09:39.000 --> 00:09:43.000
+Nós queremos que um dos campos seja do tipo text,
+
+96
+00:09:43.000 --> 00:09:47.000
+então que ele permita o fulltext search, que ele permita busca parcial.
+
+97
+00:09:47.000 --> 00:09:50.000
+E o nome desse campo que vai permitir busca parcial será name,
+
+98
+00:09:50.000 --> 00:09:52.000
+será baseado aqui na propriedade name.
+
+99
+00:09:52.000 --> 00:09:56.000
+Porém, nós queremos ter um outro campo, um outro índice desse mesmo campo,
+
+100
+00:09:56.000 --> 00:09:59.000
+que será do tipo keyword.
+
+101
+00:09:59.000 --> 00:10:04.000
+E o nome será, na verdade não será a categoria suffix keyword,
+
+102
+00:10:04.000 --> 00:10:09.000
+será categoria.name.suffix keyword.
+
+103
+00:10:09.000 --> 00:10:11.000
+Dessa forma, nós estamos dizendo o seguinte,
+
+104
+00:10:11.000 --> 00:10:16.000
+olhe, crie um campo com o nome name, que seja do tipo text,
+
+105
+00:10:16.000 --> 00:10:23.000
+e crie um outro campo com o nome name, porém com o sufixo keyword, que seja do tipo keyword.
+
+106
+00:10:23.000 --> 00:10:27.000
+Dessa forma, nós conseguimos fazer busca parcial utilizando o campo name,
+
+107
+00:10:27.000 --> 00:10:32.000
+e conseguimos fazer uma busca exata utilizando o campo name.keyword.
+
+108
+00:10:32.000 --> 00:10:34.000
+É isso que esse método suffix aqui faz.
+
+109
+00:10:34.000 --> 00:10:38.000
+Esse método é um método de extensão do Elasticsearch Client.
+
+110
+00:10:38.000 --> 00:10:40.000
+Então, acho que ficou claro aqui.
+
+111
+00:10:40.000 --> 00:10:43.000
+Nós estamos mapeando um único campo, uma única propriedade,
+
+112
+00:10:43.000 --> 00:10:47.000
+para dois campos distintos lá dentro do Elasticsearch,
+
+113
+00:10:47.000 --> 00:10:52.000
+que nos permite fazer uma busca parcial e uma busca exata, um match exato.
+
+114
+00:10:52.000 --> 00:10:56.000
+Em seguida, nós estamos mapeando o description, que vai ser somente do tipo text.
+
+115
+00:10:56.000 --> 00:11:00.000
+Nós estamos mapeando também o isActive, que é um campo booleano,
+
+116
+00:11:00.000 --> 00:11:05.000
+e nós estamos mapeando o createdAt, que é do tipo data.
+
+117
+00:11:05.000 --> 00:11:10.000
+Então, perfeito, nós temos esse carinha aqui dentro, dentro do nosso CategoryTestFeature,
+
+118
+00:11:10.000 --> 00:11:15.000
+e nós queremos que esse índice, ele seja criado no momento da instanciação da nossa feature.
+
+119
+00:11:15.000 --> 00:11:17.000
+Então, nós vamos chamar esse método aqui dentro.
+
+120
+00:11:17.000 --> 00:11:20.000
+Primeiro, nós vamos adicionar uma nova linha aqui.
+
+121
+00:11:21.000 --> 00:11:23.000
+É só ajustar a formatação.
+
+122
+00:11:23.000 --> 00:11:26.000
+Beleza, nós vamos chamar o createCategoryIndex.
+
+123
+00:11:26.000 --> 00:11:31.000
+Deixa eu colocar async aqui, só para nós lembrarmos que esse método é assíncrono,
+
+124
+00:11:31.000 --> 00:11:34.000
+e nós vamos chamar o getAwaiter, getResult,
+
+125
+00:11:34.000 --> 00:11:37.000
+porque o nosso construtor não é assíncrono e nem pode ser assíncrono.
+
+126
+00:11:37.000 --> 00:11:44.000
+E bom, quando todos os testes relacionados a esse CategoryTestFeature aqui forem finalizados,
+
+127
+00:11:44.000 --> 00:11:46.000
+nós queremos que esse índice seja excluído.
+
+128
+00:11:46.000 --> 00:11:51.000
+Então, nós faremos o seguinte, nós precisamos implementar,
+
+129
+00:11:51.000 --> 00:11:55.000
+a interface é exposable, então vamos aqui implementar essa interface.
+
+130
+00:11:55.000 --> 00:12:01.000
+Nós vamos ter um método dispose, e aqui dentro nós vamos excluir o índice.
+
+131
+00:12:01.000 --> 00:12:08.000
+E é muito simples, para nós excluirmos o índice, nós vamos obter o elasticClient novamente.
+
+132
+00:12:08.000 --> 00:12:12.000
+O elasticClient nós obtemos a partir do serviceProvider,
+
+133
+00:12:12.000 --> 00:12:17.000
+serviceProvider.getRequiredService, elasticClient,
+
+134
+00:12:17.000 --> 00:12:23.000
+e agora nós vamos chamar elasticClient.índices.delete.
+
+135
+00:12:23.000 --> 00:12:27.000
+Poderíamos chamar delete assim, mas como dispose ele não é assíncrono,
+
+136
+00:12:27.000 --> 00:12:31.000
+nós vamos chamar como delete apenas, e basta nós passearmos o nome do índice,
+
+137
+00:12:31.000 --> 00:12:39.000
+então nós vamos utilizar a mesma constante aqui, elasticSearchIndices.category.
+
+138
+00:12:40.000 --> 00:12:42.000
+Beleza, nós já temos esse cenário.
+
+139
+00:12:42.000 --> 00:12:47.000
+Porém, nós precisamos também de um outro ajuste aqui, que é o seguinte,
+
+140
+00:12:47.000 --> 00:12:50.000
+quando nós finalizamos um cenário, finalizamos a execução de um cenário,
+
+141
+00:12:50.000 --> 00:12:55.000
+nós queremos que os documentos que porventura tenham sido salvos lá dentro desse índice,
+
+142
+00:12:55.000 --> 00:13:00.000
+sejam excluídos, para que no próximo cenário nós tenhamos o índice vazio.
+
+143
+00:13:00.000 --> 00:13:06.000
+Nós não podemos ter aí testes que sejam stateful, nós queremos testes stateless.
+
+144
+00:13:06.000 --> 00:13:08.000
+Quando nós iniciamos a execução de um cenário,
+
+145
+00:13:08.000 --> 00:13:12.000
+nós queremos que os nossos recursos estejam num estado original,
+
+146
+00:13:12.000 --> 00:13:18.000
+num estado previsível, num estado onde não haja documentos salvos,
+
+147
+00:13:18.000 --> 00:13:20.000
+documentos que nós não esperamos que estejam lá.
+
+148
+00:13:20.000 --> 00:13:28.000
+Então, nós vamos implementar um novo método, e esse método, ele será chamado deleteAll.
+
+149
+00:13:28.000 --> 00:13:33.000
+Na verdade, vamos criar um método síncrono, deleteAll,
+
+150
+00:13:33.000 --> 00:13:37.000
+que vai pegar todos os documentos dentro desse índice e vai excluir.
+
+151
+00:13:37.000 --> 00:13:42.000
+Então, nós vamos aqui obter novamente o Elastic Client, perfeito?
+
+152
+00:13:42.000 --> 00:13:48.000
+E agora, com esse Elastic Client, nós podemos chamar o deleteByQuery.
+
+153
+00:13:48.000 --> 00:13:54.000
+Nós vamos passar o CategoryModel para que ele saiba qual é o índice que nós estamos trabalhando aqui.
+
+154
+00:13:54.000 --> 00:14:00.000
+E nós temos aqui uma action, então nós vamos chamar essa propriedade de del, de delete,
+
+155
+00:14:00.000 --> 00:14:03.000
+e nós vamos passar uma query aqui.
+
+156
+00:14:03.000 --> 00:14:07.000
+Então, ele vai excluir todos os documentos que deem match com essa query.
+
+157
+00:14:07.000 --> 00:14:10.000
+Então, nós queremos uma query que deem match com todos os documentos.
+
+158
+00:14:10.000 --> 00:14:15.000
+Nós podemos fazer isso da seguinte forma, utilizar uma query string,
+
+159
+00:14:15.000 --> 00:14:21.000
+nós vamos definir ela aqui como qs, e esse qs aqui será o seguinte,
+
+160
+00:14:21.000 --> 00:14:26.000
+terá uma query onde nós vamos passar simplesmente esse asterisco, que significa tudo.
+
+161
+00:14:26.000 --> 00:14:29.000
+Então, pegue todos os documentos e exclua todos eles.
+
+162
+00:14:29.000 --> 00:14:34.000
+E bom, nós queremos que esse deleteAll seja chamado ao finalizar a execução de cada cenário.
+
+163
+00:14:34.000 --> 00:14:42.000
+Para isso, basta nós virmos aqui nos nossos testes, implementarmos o idisposable,
+
+164
+00:14:42.000 --> 00:14:49.000
+vamos lá, implementar a interface, e aqui basta nós chamarmos o método que nós acabamos de implementar,
+
+165
+00:14:49.000 --> 00:14:54.000
+feature.deleteAll, beleza.
+
+166
+00:14:54.000 --> 00:15:00.000
+Dessa forma, ao finalizar a execução de cada um dos cenários, todos os documentos serão excluídos.
+
+167
+00:15:00.000 --> 00:15:05.000
+Então, vamos simplesmente relembrar aqui o que nós fizemos, repassar para que fique bastante claro.
+
+168
+00:15:05.000 --> 00:15:11.000
+É muita coisa, às vezes é difícil nós entendermos o lifecycle dessas features e dos testes.
+
+169
+00:15:11.000 --> 00:15:17.000
+Primeiro, nós temos aqui a associação do nosso saveCategoryTest com uma collection feature,
+
+170
+00:15:17.000 --> 00:15:22.000
+e essa collection feature, ela tem um nome, saveCategoryTestFeature.
+
+171
+00:15:22.000 --> 00:15:27.000
+Bom, todas as classes de teste que também fazem parte dessa mesma collection,
+
+172
+00:15:27.000 --> 00:15:32.000
+elas terão uma única instância de saveCategoryTestFeature.
+
+173
+00:15:32.000 --> 00:15:38.000
+Então, a mesma instância dessa feature será utilizada para todas as classes de teste
+
+174
+00:15:38.000 --> 00:15:41.000
+que estão dentro dessa collection, para todos os cenários.
+
+175
+00:15:41.000 --> 00:15:48.000
+Então, antes de os testes começarem a ser executados, uma instância de saveCategoryTestFeature será criada.
+
+176
+00:15:48.000 --> 00:15:52.000
+Nesse momento, o índice de categoria também será criado,
+
+177
+00:15:52.000 --> 00:15:59.000
+e ao finalizar a execução de todos esses testes, de todos os cenários, esse índice será excluído.
+
+178
+00:15:59.000 --> 00:16:02.000
+Porém, para cada um dos cenários, ao finalizar cada um dos cenários,
+
+179
+00:16:02.000 --> 00:16:08.000
+esse método dispose será chamado que vai excluir os documentos dentro da feature.
+
+180
+00:16:08.000 --> 00:16:10.000
+Ou melhor, os documentos dentro do índice.
+
+181
+00:16:10.000 --> 00:16:12.000
+Agora ficou certo.
+
+182
+00:16:12.000 --> 00:16:15.000
+Eu espero que você tenha entendido, eu espero que você tenha gostado.
+
+183
+00:16:15.000 --> 00:16:17.000
+Vejo você na nossa próxima aula.
+

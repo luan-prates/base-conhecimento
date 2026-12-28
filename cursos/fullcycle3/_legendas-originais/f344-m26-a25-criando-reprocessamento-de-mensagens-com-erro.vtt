@@ -1,0 +1,866 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:02.000
+Continuando a nossa saga aqui no nosso CodeFix,
+
+2
+00:00:02.140 --> 00:00:04.000
+assistindo o catálogo,
+
+3
+00:00:04.140 --> 00:00:09.000
+nós vamos começar a construir aqui o nosso retry
+
+4
+00:00:10.140 --> 00:00:12.500
+com o retmq, então,
+
+5
+00:00:12.640 --> 00:00:14.800
+toda vez que eu tiver um erro recuperável,
+
+6
+00:00:14.940 --> 00:00:18.800
+nós vamos tentar reprocessar a mensagem algumas vezes,
+
+7
+00:00:18.940 --> 00:00:23.000
+reentregando ela para a fila depois de um tempo de atraso,
+
+8
+00:00:23.140 --> 00:00:29.000
+utilizando aí o nosso plugin de delayed exchange.
+
+9
+00:00:29.400 --> 00:00:30.400
+Exchange.
+
+10
+00:00:30.540 --> 00:00:33.800
+Então, bora começar aqui com o VS Code.
+
+11
+00:00:36.500 --> 00:00:40.700
+A primeira coisa que eu vou fazer é chegar aqui no retmq
+
+12
+00:00:42.400 --> 00:00:45.900
+e eu vou criar uma nova exchange
+
+13
+00:00:47.240 --> 00:00:50.600
+para ter essa configuração do delay.
+
+14
+00:00:51.240 --> 00:00:52.900
+Então, vamos colocar assim,
+
+15
+00:00:53.040 --> 00:00:57.200
+eu vou continuar utilizando uma exchange do estilo direct,
+
+16
+00:00:57.600 --> 00:01:01.500
+então, para poder ficar bem claro o que ela faz,
+
+17
+00:01:01.640 --> 00:01:06.600
+eu vou colocar amq.direct.delayed,
+
+18
+00:01:06.740 --> 00:01:10.500
+acho que fica claro a intenção dela.
+
+19
+00:01:10.640 --> 00:01:15.340
+Aí, o tipo dela, enquanto eu coloco ali direct ou topic,
+
+20
+00:01:15.800 --> 00:01:20.000
+vai ser aquele tipo do xDelayedMessage.
+
+21
+00:01:21.340 --> 00:01:23.400
+Aí, eu tenho que colocar aqui nas opções,
+
+22
+00:01:23.540 --> 00:01:26.400
+senão ele vai chiar comigo, que ela é do tipo direct,
+
+23
+00:01:26.740 --> 00:01:33.600
+então, aqui nos argumentos, o xDelayedType é igual a direct.
+
+24
+00:01:33.740 --> 00:01:34.740
+Pronto.
+
+25
+00:01:35.200 --> 00:01:37.300
+Então, pessoal, a gente vai fazer o seguinte,
+
+26
+00:01:38.440 --> 00:01:42.600
+para poder manter essa configuração aqui bem simples,
+
+27
+00:01:42.740 --> 00:01:45.000
+dele já criar tudo o que é necessário,
+
+28
+00:01:45.640 --> 00:01:51.000
+nós vamos ligar agora a nossa fila a essa nova exchange,
+
+29
+00:01:51.140 --> 00:01:55.900
+porque aí, quando alguém quiser publicar,
+
+30
+00:01:57.400 --> 00:02:01.500
+acaba publicando com a exchange delayed,
+
+31
+00:02:01.640 --> 00:02:06.800
+e se eu não passar o xDelayed na hora de publicar a mensagem,
+
+32
+00:02:06.940 --> 00:02:10.800
+ela chega instantaneamente na fila, a gente não perde o comportamento.
+
+33
+00:02:11.600 --> 00:02:14.200
+Mas essa configuração aqui, ela ajuda muito,
+
+34
+00:02:14.340 --> 00:02:17.900
+porque nós já vamos ter o bind com a fila,
+
+35
+00:02:18.540 --> 00:02:21.600
+então, não precisa fazer mais nada.
+
+36
+00:02:21.740 --> 00:02:25.200
+Quanto mais a gente minimizar essas configurações,
+
+37
+00:02:25.260 --> 00:02:26.260
+vai ser melhor.
+
+38
+00:02:27.200 --> 00:02:30.800
+Aí, a gente tem que chegar aqui no REBT e matar a fila,
+
+39
+00:02:30.940 --> 00:02:33.540
+porque é aquela situação que eu falei do assert.
+
+40
+00:02:35.940 --> 00:02:39.200
+Na verdade, eu já tinha resetado o REBT MQ,
+
+41
+00:02:39.340 --> 00:02:41.800
+eu não rodei aqui ainda, então, ótimo.
+
+42
+00:02:43.540 --> 00:02:48.500
+Vamos rodar a nossa aplicação para ver se ele vai chiar
+
+43
+00:02:48.640 --> 00:02:52.600
+na hora de criar a fila, se vai dar algum pitim,
+
+44
+00:02:53.240 --> 00:02:56.240
+algum pitim, e ele deu.
+
+45
+00:03:00.200 --> 00:03:02.740
+É que ele está chiando aqui.
+
+46
+00:03:06.960 --> 00:03:10.140
+Ah, é verdade, eu não posso colocar MQ.
+
+47
+00:03:13.300 --> 00:03:18.200
+Vamos colocar aqui direct.delayed.
+
+48
+00:03:23.600 --> 00:03:31.800
+E aí, eu vou precisar mudar aqui para esse nome.
+
+49
+00:03:36.940 --> 00:03:38.440
+Recarregou, beleza.
+
+50
+00:03:39.140 --> 00:03:44.200
+Então, nós temos aqui a nossa fila.
+
+51
+00:03:47.100 --> 00:03:50.700
+Está ali com a configuração de Exchange e está...
+
+52
+00:03:53.600 --> 00:03:57.000
+ligada aqui a nossa Exchange delayed.
+
+53
+00:03:57.140 --> 00:03:58.140
+Show de bola.
+
+54
+00:03:59.540 --> 00:04:03.340
+Então, nós sabemos, nós já vimos isso aqui acontecer,
+
+55
+00:04:03.460 --> 00:04:06.140
+quando qualquer tipo de erro acontecer,
+
+56
+00:04:06.760 --> 00:04:09.340
+ele vai lá para o filter.
+
+57
+00:04:09.460 --> 00:04:16.500
+Nós temos o nosso filter aqui, que captura todo tipo de erro.
+
+58
+00:04:17.260 --> 00:04:20.400
+E também, nós já temos uma listinha de erros
+
+59
+00:04:20.400 --> 00:04:23.940
+que não são reprocessáveis.
+
+60
+00:04:24.060 --> 00:04:28.060
+Ele já vai descartar aqui na hora, vai cair lá na nossa dead letter.
+
+61
+00:04:31.740 --> 00:04:36.340
+Aí, pessoal, para a gente poder ver aqui essa questão de processamento,
+
+62
+00:04:36.460 --> 00:04:41.200
+a gente vai pegar aqui o contexto que nós estamos trabalhando.
+
+63
+00:04:41.340 --> 00:04:47.700
+Vou pegar aqui o host.switchToRPC.
+
+64
+00:04:48.160 --> 00:04:49.160
+RPC.
+
+65
+00:04:50.300 --> 00:04:54.300
+Para, justamente, eu conseguir capturar a mensagem.
+
+66
+00:04:55.640 --> 00:04:59.100
+Vou pegar a mensagem que o consumidor recebeu.
+
+67
+00:04:59.240 --> 00:05:02.600
+Então, olha que legal, que esse getContext aqui,
+
+68
+00:05:03.040 --> 00:05:05.500
+eu consigo capturar a mensagem,
+
+69
+00:05:06.300 --> 00:05:08.400
+eu posso colocar o tipo dela,
+
+70
+00:05:10.440 --> 00:05:13.500
+que vai ser constantMessage,
+
+71
+00:05:13.640 --> 00:05:15.640
+a gente já usou isso aqui durante as aulas.
+
+72
+00:05:16.640 --> 00:05:21.640
+Então, a gente importa ali do mqplib e fica legal
+
+73
+00:05:21.780 --> 00:05:25.380
+para poder trabalhar aqui com as informações dela, tá?
+
+74
+00:05:27.380 --> 00:05:31.880
+Aí, eu quero criar um método para saber se eu preciso,
+
+75
+00:05:32.000 --> 00:05:34.640
+se eu deveria fazer, vamos colocar assim,
+
+76
+00:05:34.780 --> 00:05:36.680
+se eu deveria fazer o retry.
+
+77
+00:05:36.800 --> 00:05:38.880
+Então, vai ser um método privado,
+
+78
+00:05:40.880 --> 00:05:43.640
+que eu vou chamar de shouldRetry,
+
+79
+00:05:43.740 --> 00:05:44.740
+shouldRetry.
+
+80
+00:05:45.380 --> 00:05:48.100
+Passo aqui, na verdade,
+
+81
+00:05:48.240 --> 00:05:52.380
+a gente precisaria apenas dos headers da mensagem,
+
+82
+00:05:53.000 --> 00:05:55.700
+porque aí vem uma coisa com que o Bob fala no Clean Code,
+
+83
+00:05:55.840 --> 00:05:58.300
+se você passa a mensagem inteira,
+
+84
+00:05:58.780 --> 00:06:01.400
+se imagina que você está usando várias coisas da mensagem,
+
+85
+00:06:01.540 --> 00:06:03.580
+mas a gente vai precisar apenas dos headers.
+
+86
+00:06:04.140 --> 00:06:07.780
+Então, vamos colocar aqui messageHeaders,
+
+87
+00:06:08.280 --> 00:06:13.480
+eu acho que o tipo é messagePropertyHeaders.
+
+88
+00:06:14.500 --> 00:06:18.000
+Eu consigo importar esse tipo aqui.
+
+89
+00:06:20.500 --> 00:06:22.500
+Aí que está. Vamos ver.
+
+90
+00:06:27.300 --> 00:06:28.800
+Vou pegar o tipo aqui de baixo.
+
+91
+00:06:33.980 --> 00:06:36.500
+Vamos ver se a gente consegue ver a definição dele.
+
+92
+00:06:37.500 --> 00:06:41.360
+Nossa, será que o ConsumeMessage também não conseguiu pegar?
+
+93
+00:06:41.500 --> 00:06:44.560
+Peraí, tem alguma coisa bem errada aqui.
+
+94
+00:06:46.160 --> 00:06:47.560
+Deixa eu ver, message...
+
+95
+00:06:52.660 --> 00:06:54.560
+Eu não peguei o ConsumeMessage?
+
+96
+00:06:55.660 --> 00:06:57.360
+Ou será que eu estou sem type?
+
+97
+00:06:57.960 --> 00:06:59.360
+Ah, é isso.
+
+98
+00:06:59.960 --> 00:07:02.560
+Só está faltando aqui, que eu esqueci de instalar.
+
+99
+00:07:02.720 --> 00:07:05.120
+Só está faltando aqui, que eu esqueci de instalar.
+
+100
+00:07:06.320 --> 00:07:08.820
+A tipagem do mqp-lib é separada?
+
+101
+00:07:12.420 --> 00:07:14.220
+Vamos ver agora se ele vai me dar.
+
+102
+00:07:15.220 --> 00:07:16.520
+Sim, agora sim.
+
+103
+00:07:16.660 --> 00:07:19.920
+E aqui, messagePropertyHeaders.
+
+104
+00:07:24.220 --> 00:07:26.220
+Vou voltar essa parte aqui.
+
+105
+00:07:27.320 --> 00:07:29.620
+Pronto. Então, eu tenho os headers na mão,
+
+106
+00:07:29.760 --> 00:07:31.720
+qual que é o meu objetivo aqui?
+
+107
+00:07:32.620 --> 00:07:35.920
+É verificar...
+
+108
+00:07:38.120 --> 00:07:41.720
+Eu já sei que são erros reprocessáveis,
+
+109
+00:07:41.860 --> 00:07:44.420
+mas a gente vai ter uma quantidade máxima
+
+110
+00:07:45.120 --> 00:07:48.620
+para poder reprocessar.
+
+111
+00:07:48.760 --> 00:07:50.920
+Isso aqui vai ser definido por padrão.
+
+112
+00:07:51.060 --> 00:07:54.520
+A gente poderia criar uma configuração por mensagem e tudo mais,
+
+113
+00:07:54.960 --> 00:07:58.920
+mas eu vou definir um valor simbólico aqui como 3.
+
+114
+00:07:59.080 --> 00:08:02.880
+Então, a gente vai verificar aqui em messageHeaders.
+
+115
+00:08:04.080 --> 00:08:08.080
+Sim, isso aqui vai ser a gente que vai criar.
+
+116
+00:08:08.220 --> 00:08:12.180
+Não existe isso nesse delayedMessage ali,
+
+117
+00:08:12.320 --> 00:08:13.580
+ele não vai criar isso.
+
+118
+00:08:13.720 --> 00:08:17.280
+Nós vamos ter um xRetryCount,
+
+119
+00:08:18.680 --> 00:08:22.580
+que eu vou contando a cada vez que a mensagem vai passando aqui.
+
+120
+00:08:23.240 --> 00:08:29.240
+Aí, eu poderia ver se esse xRetryCount
+
+121
+00:08:29.380 --> 00:08:33.040
+é menor que 3, o máximo de retentativas.
+
+122
+00:08:33.180 --> 00:08:37.980
+Então, isso aqui seria apenas uma operação lógica.
+
+123
+00:08:38.120 --> 00:08:40.140
+Então, até para poder ficar mais fácil
+
+124
+00:08:40.280 --> 00:08:42.580
+de não ficar trabalhando com aquelas strings ali,
+
+125
+00:08:42.720 --> 00:08:46.720
+vamos definir aqui mais uma variável estática,
+
+126
+00:08:47.340 --> 00:08:50.140
+que vai ser o máximo de retentativas.
+
+127
+00:08:50.140 --> 00:08:54.740
+Eu vou colocar o maxRetries, vai ser igual a 3.
+
+128
+00:08:55.500 --> 00:09:03.500
+E readOnlyRetryCountHeader, pode ser.
+
+129
+00:09:05.540 --> 00:09:07.000
+Com esse nomezinho aqui.
+
+130
+00:09:07.140 --> 00:09:10.180
+Aí, a gente vai fazer a seguinte análise.
+
+131
+00:09:10.700 --> 00:09:12.680
+Eu já vou colocar um return direto.
+
+132
+00:09:13.300 --> 00:09:15.880
+Não tenho garantias que eu vou ter headers,
+
+133
+00:09:15.980 --> 00:09:19.740
+então, na verdade, headers eu tenho.
+
+134
+00:09:19.880 --> 00:09:21.940
+Eu não tenho garantia que a primeira vez
+
+135
+00:09:22.080 --> 00:09:23.340
+que a mensagem está chegando aqui,
+
+136
+00:09:23.480 --> 00:09:25.140
+eu não vou ter esse header lá.
+
+137
+00:09:25.280 --> 00:09:27.140
+Então, eu tenho que verificar se eu tenho esse header.
+
+138
+00:09:27.280 --> 00:09:28.440
+Eu vou fazer assim.
+
+139
+00:09:31.440 --> 00:09:33.440
+Vamos colocar isso aqui na variável.
+
+140
+00:09:33.500 --> 00:09:39.500
+Então, eu coloquei ali a constante.
+
+141
+00:09:40.600 --> 00:09:48.600
+Aí, eu quero ver se eTryHeader está presente em messageHeaders,
+
+142
+00:09:48.740 --> 00:09:51.100
+que, na verdade, esse messageHeaders aqui,
+
+143
+00:09:51.240 --> 00:09:52.500
+ele acaba sendo...
+
+144
+00:09:52.640 --> 00:09:55.100
+Eu coloquei errado? Ah, eu coloquei errado.
+
+145
+00:09:55.240 --> 00:09:57.100
+Ele acaba sendo um messageHeader,
+
+146
+00:09:57.240 --> 00:09:59.100
+que é o mesmo que o tryHeader,
+
+147
+00:09:59.240 --> 00:10:01.100
+mas ele acaba sendo um messageHeader.
+
+148
+00:10:01.100 --> 00:10:02.960
+Coloquei errado? Ah, coloquei errado.
+
+149
+00:10:03.100 --> 00:10:07.960
+Ele acaba sendo um objeto chave-valor.
+
+150
+00:10:08.100 --> 00:10:11.260
+Ele tem algumas linhas definidas,
+
+151
+00:10:11.400 --> 00:10:16.160
+mas é key-value, objeto simples.
+
+152
+00:10:16.300 --> 00:10:24.260
+Eu quero ver se eu tiver o retry em headers.
+
+153
+00:10:27.960 --> 00:10:29.960
+Aí, eu posso fazer a análise.
+
+154
+00:10:29.960 --> 00:10:39.720
+Na verdade, se eu não tiver esse header dentro de messageHeaders,
+
+155
+00:10:39.860 --> 00:10:43.020
+então, é para eu poder fazer o reprocessamento
+
+156
+00:10:43.160 --> 00:10:49.520
+ou, sim, messageHeaders na posição eTryHeaders
+
+157
+00:10:49.660 --> 00:10:54.820
+por menor que o máximo de retentativas.
+
+158
+00:10:55.820 --> 00:10:57.480
+Se ele não estiver aqui,
+
+159
+00:10:57.620 --> 00:11:01.680
+ele vai ser a mensagem que está passando pela primeira vez,
+
+160
+00:11:01.820 --> 00:11:03.680
+essa primeira cláusula.
+
+161
+00:11:03.820 --> 00:11:08.180
+A segunda já tem, e eu tenho que verificar se o valor é menor.
+
+162
+00:11:08.320 --> 00:11:10.680
+O que ele está achando comigo?
+
+163
+00:11:12.820 --> 00:11:14.680
+Vamos colocar...
+
+164
+00:11:18.820 --> 00:11:20.180
+Isso aqui sobre parênteses,
+
+165
+00:11:20.320 --> 00:11:22.680
+porque eu só quero verificar se o valor é menor.
+
+166
+00:11:22.680 --> 00:11:24.540
+Isso aqui sobre parênteses,
+
+167
+00:11:24.680 --> 00:11:27.540
+porque é só essa análise que eu quero fazer.
+
+168
+00:11:27.680 --> 00:11:30.540
+Então, eu vou fazer aqui um if,
+
+169
+00:11:30.680 --> 00:11:35.540
+shouldRetryMessagePropertiesHeaders.
+
+170
+00:11:35.680 --> 00:11:37.540
+É aqui que a gente pega os headers.
+
+171
+00:11:37.680 --> 00:11:39.540
+Então, significa que se eu entrar nesse if,
+
+172
+00:11:39.680 --> 00:11:42.540
+é para eu poder fazer o reprocessamento.
+
+173
+00:11:42.680 --> 00:11:47.540
+Caso contrário, eu já excedi o número de tentativas.
+
+174
+00:11:47.680 --> 00:11:48.540
+Então, o que eu vou fazer?
+
+175
+00:11:48.680 --> 00:11:50.540
+A mesma estratégia aqui de cima.
+
+176
+00:11:50.540 --> 00:11:52.400
+Um neck.requeueFalse.
+
+177
+00:11:52.540 --> 00:11:55.400
+Para que essa mensagem, que era reprocessável,
+
+178
+00:11:55.540 --> 00:11:59.400
+mas a gente tentou fazer e não deu certo,
+
+179
+00:11:59.540 --> 00:12:01.400
+ela vai lá para a dead letter.
+
+180
+00:12:01.540 --> 00:12:05.400
+Algo que precisa ficar bem claro aqui na nossa cabeça,
+
+181
+00:12:07.540 --> 00:12:10.400
+esse número de retentativas que eu estou colocando aqui,
+
+182
+00:12:10.540 --> 00:12:12.400
+ele é bem simbólico.
+
+183
+00:12:12.540 --> 00:12:17.400
+E eu recomendo, inclusive, que ele possa ser até maior,
+
+184
+00:12:18.400 --> 00:12:24.260
+porque é grande o número de falhas que podem acontecer
+
+185
+00:12:24.400 --> 00:12:26.260
+no meio de um projeto.
+
+186
+00:12:26.400 --> 00:12:28.260
+Você pode ter um banco de dados que está fora do ar,
+
+187
+00:12:28.400 --> 00:12:32.260
+pode ter um monte de outras coisas acontecendo,
+
+188
+00:12:32.400 --> 00:12:36.260
+e três tentativas vai aumentar muito a chance dela
+
+189
+00:12:36.400 --> 00:12:38.260
+ir para a dead letter,
+
+190
+00:12:39.400 --> 00:12:41.260
+sendo que a gente poderia retentar mais
+
+191
+00:12:41.400 --> 00:12:44.260
+com a chance dela ser reprocessada.
+
+192
+00:12:44.400 --> 00:12:46.260
+Quanto mais cair na dead letter, vai dar mais trabalho
+
+193
+00:12:46.260 --> 00:12:51.120
+para poder fazer uma auditoria dessas mensagens.
+
+194
+00:12:52.260 --> 00:12:55.120
+É claro que esse número aqui é um número
+
+195
+00:12:57.260 --> 00:12:59.120
+que é um chutômetro aqui no momento,
+
+196
+00:12:59.260 --> 00:13:01.120
+e você pode criar alguns critérios
+
+197
+00:13:01.260 --> 00:13:04.120
+para poder fazer essa definição.
+
+198
+00:13:05.260 --> 00:13:07.120
+Você pode ter algumas métricas na sua aplicação
+
+199
+00:13:07.260 --> 00:13:09.120
+para poder fazer essa definição.
+
+200
+00:13:09.260 --> 00:13:12.120
+Você sabe, baseado em alguns dados,
+
+201
+00:13:13.120 --> 00:13:19.980
+que se você tentar umas 10 vezes já é suficiente para poder...
+
+202
+00:13:22.120 --> 00:13:24.980
+Agora, quando você não tem nenhum tipo de dado,
+
+203
+00:13:25.120 --> 00:13:26.980
+coloque um número bem alto.
+
+204
+00:13:28.120 --> 00:13:31.980
+Se você colocar um número 10 com o intervalo de tempo
+
+205
+00:13:32.120 --> 00:13:33.980
+que a gente vai definir ainda,
+
+206
+00:13:35.120 --> 00:13:37.980
+pode ser até progressivo ou constante,
+
+207
+00:13:38.120 --> 00:13:40.980
+com um tempo razoável,
+
+208
+00:13:40.980 --> 00:13:44.840
+já vai ser interessante, já vai ficar minutos retentando
+
+209
+00:13:45.980 --> 00:13:51.840
+com a chance de ser um erro que é reprocessável.
+
+210
+00:13:51.980 --> 00:13:56.840
+Então, vai aumentar a chance de você conseguir se livrar dessa mensagem.
+
+211
+00:13:56.980 --> 00:13:57.840
+Maravilha, pessoal!
+
+212
+00:13:57.980 --> 00:13:58.840
+Fizemos aqui a primeira parte.
+
+213
+00:13:58.980 --> 00:14:01.840
+Na próxima aula, nós vamos terminar o método aqui
+
+214
+00:14:01.980 --> 00:14:03.840
+para ter tempo de testar, tudo bonitinho,
+
+215
+00:14:03.980 --> 00:14:06.840
+e a gente encerra essa parte aqui de tratamento de erro.
+
+216
+00:14:06.980 --> 00:14:08.840
+Então, é isso aí e até a próxima.
+

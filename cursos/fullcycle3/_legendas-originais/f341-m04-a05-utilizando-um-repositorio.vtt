@@ -1,0 +1,498 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.600
+E aqui, pessoal, tem uma pequena coisa que ainda está me incomodando, não sei se vocês
+
+2
+00:00:03.600 --> 00:00:07.720
+já perceberam, que a gente está com um User Case Create Category.
+
+3
+00:00:07.720 --> 00:00:11.440
+Quando você pensa em um usuário que quer criar uma categoria, lembrando que, no fim
+
+4
+00:00:11.440 --> 00:00:17.560
+das contas, isso está dentro do nosso domínio, da nossa aplicação de catálogo, eu espero
+
+5
+00:00:17.560 --> 00:00:23.520
+que, quando eu abra novamente essa aplicação, a minha categoria criada ainda esteja lá.
+
+6
+00:00:23.520 --> 00:00:26.720
+Ou seja, eu espero que ela seja persistida.
+
+7
+00:00:26.720 --> 00:00:32.000
+E uma categoria ser persistida é justamente responsabilidade da nossa camada de aplicação,
+
+8
+00:00:32.000 --> 00:00:36.520
+e não da nossa entidade, porque a nossa entidade está só restrita, ou seja, está só preocupada
+
+9
+00:00:36.520 --> 00:00:41.920
+em manter aquela camada dela, ou seja, manter a própria instância dela íntegra, ou seja,
+
+10
+00:00:41.920 --> 00:00:46.080
+sem nenhuma regra de validação sendo quebrada ou coisas do tipo.
+
+11
+00:00:46.080 --> 00:00:51.400
+Mas o nosso Create Category aqui, se você perceber, ele cria a instância, categoria,
+
+12
+00:00:51.400 --> 00:00:57.320
+e retorna o ID dela, só que em momento nenhum essa instância está sendo salva em um banco
+
+13
+00:00:57.320 --> 00:01:02.480
+de dados, ou em um arquivo de texto que seja, ou em um banco de dados através da rede,
+
+14
+00:01:02.480 --> 00:01:03.480
+em lugar nenhum.
+
+15
+00:01:03.480 --> 00:01:06.760
+Ela está só sendo guardada na nossa memória e jogada fora.
+
+16
+00:01:06.760 --> 00:01:11.200
+Então essa é uma boa hora pra gente começar a se preocupar com essa parte de persistência,
+
+17
+00:01:11.200 --> 00:01:14.680
+e a primeira coisa que você deve estar pensando é, ah, beleza, então agora a gente vai configurar
+
+18
+00:01:14.680 --> 00:01:19.600
+o nosso banco de dados, nosso ORM e tudo mais, e calma, ainda não.
+
+19
+00:01:19.640 --> 00:01:23.120
+Ou seja, quando a gente segue uma filosofia de arquitetura limpa, Clean Architecture,
+
+20
+00:01:23.120 --> 00:01:25.880
+a gente consegue postergar essas decisões.
+
+21
+00:01:25.880 --> 00:01:29.560
+Então, ao invés de já agora introduzir um banco de dados, ou introduzir algum sistema
+
+22
+00:01:29.560 --> 00:01:34.160
+de persistência, a gente vai trabalhar com uma abstração, que são o que você provavelmente
+
+23
+00:01:34.160 --> 00:01:36.640
+já viu, os repositórios.
+
+24
+00:01:36.640 --> 00:01:41.280
+Então pra isso a gente vai, na verdade, utilizar um repositório na memória mesmo, só pra
+
+25
+00:01:41.280 --> 00:01:46.640
+abstrair essa persistência, pra que de alguma maneira no futuro, quando a gente efetivamente
+
+26
+00:01:46.640 --> 00:01:50.680
+estiver utilizando um repositório que vai depender, sim, de um banco de dados, a nossa
+
+27
+00:01:50.680 --> 00:01:55.720
+mudança é muito trivial, é muito simples, porque a gente vai já saber lidar com o repositório,
+
+28
+00:01:55.720 --> 00:02:01.280
+porque a gente abstraiu a nossa conexão com o banco de dados através desse repositório.
+
+29
+00:02:01.280 --> 00:02:05.840
+Então a primeira coisa que eu vou fazer aqui é criar na nossa camada de infra, eu vou
+
+30
+00:02:05.840 --> 00:02:15.880
+criar só um novo aqui, InMemoryCategoryRepository.py, tá bom?
+
+31
+00:02:15.880 --> 00:02:21.840
+Então ele vai ser o nosso InMemoryCategoryRepository, beleza?
+
+32
+00:02:21.840 --> 00:02:27.640
+Então é uma classe, muito simples, e eu vou fazer ela receber, aqui, uma coleção de
+
+33
+00:02:27.640 --> 00:02:35.400
+categorias, por exemplo aqui, None, por padrão, e eu vou colocar aqui self.categories é igual
+
+34
+00:02:35.400 --> 00:02:39.880
+a elas, ou seja, o que eu passei pra ele, ou uma lista vazia.
+
+35
+00:02:39.880 --> 00:02:44.120
+Isso aqui é só porque, caso eu queira inicializar o meu repositório já com alguma coleção
+
+36
+00:02:44.120 --> 00:02:49.200
+de objetos, no nosso caso esses objetos são categorias, eu posso fazer isso, senão ele
+
+37
+00:02:49.200 --> 00:02:51.600
+vai inicializar como uma lista vazia, tá bom?
+
+38
+00:02:51.600 --> 00:02:55.280
+Então a gente vai utilizar uma lista, só como uma abstração de uma coleção que
+
+39
+00:02:55.280 --> 00:02:58.880
+poderia estar no banco de dados, ou em qualquer lugar assim, mas no caso a gente tem um repositório
+
+40
+00:02:58.880 --> 00:03:00.720
+que está na nossa memória.
+
+41
+00:03:00.720 --> 00:03:06.680
+E esse repositório vai ter um método, por exemplo, save, que recebe uma categoria e
+
+42
+00:03:06.680 --> 00:03:10.880
+simplesmente adiciona essa categoria na nossa lista de categorias.
+
+43
+00:03:10.880 --> 00:03:15.040
+E assim eu tenho o meu repositório definido aqui, por enquanto ele tem só o método save,
+
+44
+00:03:15.040 --> 00:03:19.560
+esse método também poderia ser create, e qualquer outro nome desse parecido, o que
+
+45
+00:03:19.560 --> 00:03:24.160
+importa é que ele, por enquanto, é responsável por pegar uma entidade, tá bom, uma instância
+
+46
+00:03:24.160 --> 00:03:26.440
+dessa entidade, e persisti-la.
+
+47
+00:03:26.440 --> 00:03:32.120
+E mais uma vez, se ele vai persistir num bloco de notas, num banco de dados, ou até em memória,
+
+48
+00:03:32.120 --> 00:03:34.920
+isso vai depender da implementação de cada repositório.
+
+49
+00:03:34.920 --> 00:03:38.120
+Mais pra frente a gente vai ver que a gente vai definir uma interface direitinha pra nosso
+
+50
+00:03:38.120 --> 00:03:42.320
+repositório, mas por enquanto, isso aqui é o suficiente pra gente, e a gente vai
+
+51
+00:03:42.320 --> 00:03:48.600
+vir aqui no nosso createCategory, e a gente poderia fazer algo assim, repository, igual
+
+52
+00:03:48.600 --> 00:03:52.320
+em memoryCategory, repository, e importar, certo?
+
+53
+00:03:52.320 --> 00:03:53.320
+Mas qual o problema disso?
+
+54
+00:03:53.320 --> 00:03:59.400
+E primeiro que tá escrito errado, né, vamos trocar aqui pra repository, e não reposotory,
+
+55
+00:03:59.400 --> 00:04:00.720
+e qual que é o problema disso?
+
+56
+00:04:00.720 --> 00:04:04.200
+Isso faz com que quando eu vá testar que o meu repositório está sendo efetivamente
+
+57
+00:04:04.200 --> 00:04:08.040
+chamado, eu vou precisar fazer um mock de um jeito um pouco diferente, vou precisar dar
+
+58
+00:04:08.040 --> 00:04:12.880
+um patch nessa minha classe, e verificar aqui na importação dela, enfim, é um pouco
+
+59
+00:04:12.880 --> 00:04:17.440
+mais complicado, e aí que entra o que a gente chama de injeção de dependências.
+
+60
+00:04:17.440 --> 00:04:18.440
+Por quê?
+
+61
+00:04:18.440 --> 00:04:23.200
+Porque eu vou pegar esse meu useCase, e deixa eu só formatar um pouquinho melhor aqui, vamos
+
+62
+00:04:23.200 --> 00:04:29.640
+quebrar esses argumentos, um em cada linha, e eu vou injetar a dependência no meu useCase,
+
+63
+00:04:29.640 --> 00:04:33.760
+ou seja, o meu useCase aqui, ele vai depender de um repositório, tá bom?
+
+64
+00:04:33.760 --> 00:04:38.240
+Por enquanto eu vou deixar assim essa tipagem aqui mesmo, beleza?
+
+65
+00:04:38.240 --> 00:04:44.240
+E eu vou fazer o seguinte aqui, o repositório vai ser igual a repositório, or, aí sim
+
+66
+00:04:44.240 --> 00:04:50.160
+eu crio o meu repository, essa é uma opção, ou na verdade eu posso até forçá-lo a receber
+
+67
+00:04:50.160 --> 00:04:51.560
+um repositório, tá bom?
+
+68
+00:04:51.560 --> 00:04:56.560
+Então, por exemplo, eu posso fazer aqui o seguinte, eu vou dizer que ele sempre tem
+
+69
+00:04:56.560 --> 00:05:00.000
+que receber um repositório, e eu vou colocar ele aqui no começo, eu sei que é um pouco
+
+70
+00:05:00.000 --> 00:05:04.160
+estranho chamar o createCategory passando o repositório como a primeira coisa, mas
+
+71
+00:05:04.160 --> 00:05:08.320
+na próxima aula a gente vai melhorar o nosso useCase e vai transformá-lo numa classe,
+
+72
+00:05:08.320 --> 00:05:13.040
+então fica um pouco mais clara e separado a parte de injeção de dependência e a parte
+
+73
+00:05:13.040 --> 00:05:15.240
+de execução do nosso useCase.
+
+74
+00:05:15.240 --> 00:05:19.560
+Por simplicidade, confia em mim pra simplificar um pouquinho agora, então deixa o repository
+
+75
+00:05:19.560 --> 00:05:22.920
+sendo chamado aqui como a primeira coisa do nosso método, tá bom?
+
+76
+00:05:22.920 --> 00:05:29.880
+E aqui no final, caso uma exceção não seja lançada, eu simplesmente vou fazer repository.save
+
+77
+00:05:29.880 --> 00:05:33.080
+a categoria que foi criada, beleza?
+
+78
+00:05:33.080 --> 00:05:38.760
+E com isso eu estou modificando o meu useCase, mas faltou, na verdade, eu modificar o meu
+
+79
+00:05:38.760 --> 00:05:39.760
+teste, né?
+
+80
+00:05:39.760 --> 00:05:45.160
+Então, na verdade, aqui eu tenho o meu teste createCategory e faltou verificar aqui, quando
+
+81
+00:05:45.160 --> 00:05:48.600
+eu crio uma categoria com validData, eu faço o que?
+
+82
+00:05:48.600 --> 00:05:51.920
+Na verdade, vamos executar e você vai ver que o nosso teste vai estar falhando, olha
+
+83
+00:05:51.920 --> 00:05:52.920
+só.
+
+84
+00:05:52.920 --> 00:05:53.920
+Por quê?
+
+85
+00:05:53.920 --> 00:05:55.760
+Porque ele precisava receber um repositório, tá bom?
+
+86
+00:05:55.760 --> 00:06:00.880
+Está faltando esse argumento, então eu vou fazer o seguinte, aqui eu vou passar repository
+
+87
+00:06:00.880 --> 00:06:06.280
+igual, e ao invés de passar uma instância mesmo do nosso repositório em memory, eu
+
+88
+00:06:06.280 --> 00:06:15.800
+posso passar um magicMock que vai envolver o meu inMemoryCategoryRepository, tá bom?
+
+89
+00:06:15.800 --> 00:06:25.240
+Esse magicMock, na verdade, deixa eu criar ele separado aqui, vamos colocar aqui, mockRepository,
+
+90
+00:06:25.240 --> 00:06:32.040
+e aqui está tudo quebrado, deixa eu dar um enter, rapidinho, pronto, repository igual
+
+91
+00:06:32.040 --> 00:06:33.040
+a mockRepository.
+
+92
+00:06:33.040 --> 00:06:39.840
+Ou seja, eu estou criando um mock a partir de um tipo, no nosso caso, um inMemoryCategoryRepository,
+
+93
+00:06:39.840 --> 00:06:40.840
+tá bom?
+
+94
+00:06:40.840 --> 00:06:45.840
+E é esse mock que eu estou passando para a minha função, ou seja, fica muito mais
+
+95
+00:06:45.840 --> 00:06:49.680
+fácil de escrever um teste para ela, porque eu só tenho que me preocupar em injetar,
+
+96
+00:06:49.680 --> 00:06:54.040
+ou seja, no meu teste eu injeto um mock e na minha aplicação real, ou seja, quem vai
+
+97
+00:06:54.040 --> 00:06:55.400
+utilizar aquele meu use case?
+
+98
+00:06:55.400 --> 00:07:00.240
+Mais pra frente a gente vai ver que vai ser, por exemplo, na camada HTTP, na nossa API,
+
+99
+00:07:00.240 --> 00:07:05.080
+ela vai chamar o nosso use case, ela vai precisar injetar uma dependência, ou a gente pode
+
+100
+00:07:05.080 --> 00:07:09.320
+utilizar alguma ferramenta, uma framework de injeção de dependências, e aí, mais
+
+101
+00:07:09.320 --> 00:07:13.760
+uma vez, a responsabilidade de receber essa dependência, ou de criar essa dependência,
+
+102
+00:07:13.760 --> 00:07:17.560
+não é da nossa aplicação, mas sim de quem está usando a nossa aplicação, seja um
+
+103
+00:07:17.560 --> 00:07:22.920
+código de teste, seja um código de cliente, como uma API HTTP, então aqui a gente só
+
+104
+00:07:22.920 --> 00:07:28.280
+cria o nosso mock, e passa, mais uma vez, o nosso mock, e eu espero o que agora?
+
+105
+00:07:28.280 --> 00:07:35.880
+Falta fazer uma assertion aqui, o meu mock repository.saved.calls é só um dos métodos
+
+106
+00:07:35.880 --> 00:07:40.680
+que existem no nosso MagicMock, e eu posso deixar o link para a biblioteca desse MagicMock
+
+107
+00:07:40.680 --> 00:07:44.640
+para vocês, para vocês verem, tem muita coisa lá, ah, e um detalhe é que ela, na
+
+108
+00:07:44.640 --> 00:07:48.000
+verdade, é da biblioteca padrão do Python, tá bom?
+
+109
+00:07:48.080 --> 00:07:52.960
+Vem aqui do unittest.mock, o pytest também tem os próprios mocks dele, mas por enquanto
+
+110
+00:07:52.960 --> 00:07:57.360
+eu acho mais simples usar o MagicMock mesmo, ele resolve a maioria dos nossos problemas.
+
+111
+00:07:57.360 --> 00:08:02.120
+Então o que importa é que você criou esse objeto, passou aqui, e verificou que o método
+
+112
+00:08:02.120 --> 00:08:06.960
+save dele foi chamado, e se quiser deixar mais claro, você pode colocar aqui, por exemplo,
+
+113
+00:08:06.960 --> 00:08:08.640
+isTrue, tá bom?
+
+114
+00:08:08.640 --> 00:08:12.960
+E vamos rodar, e agora sim, o nosso teste rodou, verificou que esse método foi chamado,
+
+115
+00:08:12.960 --> 00:08:17.200
+se quiser trocar aqui, por exemplo, para false, verificar que esse teste agora vai falhar,
+
+116
+00:08:17.200 --> 00:08:20.280
+olha só, ele deu um assertion erro, por quê?
+
+117
+00:08:20.280 --> 00:08:22.960
+Porque o método save foi chamado.
+
+118
+00:08:22.960 --> 00:08:27.160
+Então isso que é interessante, quando a gente começa a estruturar o nosso projeto,
+
+119
+00:08:27.160 --> 00:08:31.560
+programar, né, implementar o nosso projeto, sem pensar tanto nos detalhes, como, ah, qual
+
+120
+00:08:31.560 --> 00:08:36.800
+banco de dados eu estou utilizando, vou utilizar um SQLAlchemy como ORM, vou utilizar o Django
+
+121
+00:08:36.800 --> 00:08:40.720
+ORM, meio que não interessa muito agora, o que importa é que a sua aplicação está
+
+122
+00:08:40.720 --> 00:08:45.320
+fazendo a lógica que é esperada dela, que é criar uma categoria, tratar qualquer exceção
+
+123
+00:08:45.320 --> 00:08:50.520
+que ocorra na criação dessa categoria, e persistir essa categoria no banco de dados,
+
+124
+00:08:50.520 --> 00:08:55.200
+porque essa orquestração, mais uma vez, é responsabilidade da nossa camada de aplicação.
+

@@ -1,0 +1,242 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.660
+Pessoal, acabei comentando na outra aula e esqueci de mostrar o diagrama rapidinho.
+
+2
+00:00:03.880 --> 00:00:06.500
+Só lembrando que esse aqui, quando eu falo do Clean Architecture,
+
+3
+00:00:06.760 --> 00:00:08.720
+eu sempre estou falando desse diagrama aqui, tá bom?
+
+4
+00:00:09.200 --> 00:00:13.100
+Onde a gente pode ver que as nossas entidades estão sempre aqui no centro, né?
+
+5
+00:00:13.180 --> 00:00:14.780
+E ele aponta de fora para dentro.
+
+6
+00:00:14.920 --> 00:00:17.880
+Então, a gente chama de detalhes tudo que está mais para fora.
+
+7
+00:00:18.440 --> 00:00:21.060
+É justamente essa ideia que a gente está aqui nessa camada de web,
+
+8
+00:00:26.060 --> 00:00:28.040
+junto mais ou menos ali com o controller, tem os presenters e tudo mais mas a gente está nessa camada aqui de fora, é onde a gente vai implementar
+
+9
+00:00:28.040 --> 00:00:29.740
+esse nosso resolver, tá bom?
+
+10
+00:00:30.020 --> 00:00:31.860
+que é nada mais do que um avio
+
+11
+00:00:31.860 --> 00:00:34.060
+também do Django, que é literalmente aquela
+
+12
+00:00:34.060 --> 00:00:35.720
+entidade que vai receber uma requisição
+
+13
+00:00:35.720 --> 00:00:38.160
+e vai chamar um caso de uso
+
+14
+00:00:38.160 --> 00:00:40.140
+e retornar esse caso de uso
+
+15
+00:00:40.140 --> 00:00:48.380
+ou melhor, o output desse caso de uso no formato esperado. Bom, então sempre que eu falar Clean Architecture e tudo mais, eu estou falando desse diagrama aqui, ok?
+
+16
+00:00:48.780 --> 00:00:53.700
+Então, gente, vamos implementar aquele nosso GetCategories, que por enquanto está só retornando dados mocados,
+
+17
+00:00:54.260 --> 00:00:57.160
+e vocês vão perceber que a implementação é bem, bem simples, né?
+
+18
+00:00:57.620 --> 00:01:03.500
+A gente basicamente tem que chamar o nosso UseCase e retornar a resposta do nosso UseCase.
+
+19
+00:01:08.340 --> 00:01:10.200
+Então, para isso, eu vou fazer o seguinte. Eu vou criar aqui o nosso useCase igual a listCategory.
+
+20
+00:01:12.000 --> 00:01:15.820
+Repository igual a Elasticsearch Category Repository. Vamos importar ele aqui.
+
+21
+00:01:16.100 --> 00:01:20.300
+Importamos o nosso useCase. Aqui a gente está definindo qual repositório a gente vai utilizar.
+
+22
+00:01:20.300 --> 00:01:24.140
+No nosso caso, eu quero utilizar realmente o Elasticsearch Repository.
+
+23
+00:01:27.600 --> 00:01:31.700
+Para a categoria. E aí a gente tem que dar um execute, né? Um output.execute. Mas qual que é o problema
+
+24
+00:01:31.700 --> 00:01:35.840
+entre aspas aqui? É que esse output, ele não é um result
+
+25
+00:01:35.840 --> 00:01:39.700
+ele não é o meta aqui do GraphQL, nem nada do tipo. Ele é o tipo
+
+26
+00:01:39.700 --> 00:01:46.480
+próprio dele, tá bom? Ele tem o... vamos lá ver aqui o nosso execute aqui é o listoutput, tá vendo? Ele é bom ele tem o vamos lá ver aqui o nosso execute aqui o list output tá vendo ele é
+
+27
+00:01:46.480 --> 00:01:51.880
+ele tem uma tipagem parecida mas é claro que não são os mesmos tipos então a gente precisa fazer
+
+28
+00:01:51.880 --> 00:01:59.680
+um mapeamento do nosso output do use case para o nosso output né digamos assim da nossa API
+
+29
+00:01:59.680 --> 00:02:07.080
+mais uma vez muito similar com o que a gente chama de serialização. Então, sem mais enrolação, deixa eu passar aqui o input padrão só.
+
+30
+00:02:07.500 --> 00:02:09.380
+Input igual listCategory.
+
+31
+00:02:11.380 --> 00:02:11.820
+CategoryInput.
+
+32
+00:02:12.660 --> 00:02:14.040
+Com dados default por enquanto.
+
+33
+00:02:14.920 --> 00:02:16.600
+Beleza. Importamos aqui.
+
+34
+00:02:17.160 --> 00:02:18.060
+E a gente vai fazer o seguinte.
+
+35
+00:02:18.240 --> 00:02:19.080
+Return result.
+
+36
+00:02:20.580 --> 00:02:24.000
+A gente vai ter data igual uma lista de...
+
+37
+00:02:25.220 --> 00:02:27.300
+Olha, ele até está me facilitando aqui para mim, tá bom?
+
+38
+00:02:27.420 --> 00:02:30.320
+Olha só, eu estou utilizando list comprehension para montar o data dele.
+
+39
+00:02:30.940 --> 00:02:34.380
+Lembrando que esse category aqui é o nosso category desse arquivo,
+
+40
+00:02:34.480 --> 00:02:35.620
+e não o nosso category domain.
+
+41
+00:02:36.380 --> 00:02:40.000
+Mas esses categories aqui em output.data são realmente do domain.
+
+42
+00:02:40.480 --> 00:02:44.060
+Então, mais uma vez, percebe que a dependência é da nossa API,
+
+43
+00:02:44.060 --> 00:02:47.040
+da camada mais externa para a camada mais interna
+
+44
+00:02:47.040 --> 00:02:49.220
+O nosso caso de uso depende da identidade de categoria
+
+45
+00:02:49.220 --> 00:02:54.020
+E a nossa rota graficial, o nosso resolver
+
+46
+00:02:54.020 --> 00:02:57.320
+Ele depende também do output desse caso de uso
+
+47
+00:02:57.320 --> 00:03:00.560
+Que no caso é um output.data definido aqui
+
+48
+00:03:00.560 --> 00:03:04.000
+Então a gente montou o data e a gente precisa montar o meta também
+
+49
+00:03:04.000 --> 00:03:04.920
+Que vai ser igual a meta
+
+50
+00:03:04.920 --> 00:03:12.480
+E aí eu vou passar... Opa, vamos seguir aqui. Perfeito. Page igual output.meta.page, output.meta.prepage,
+
+51
+00:03:12.480 --> 00:03:19.380
+meta.sort, meta.direction. E assim a gente monta o nosso resolver. E eu acredito que com isso a gente
+
+52
+00:03:19.380 --> 00:03:25.320
+já possa agora... Deixa eu abrir aqui a nossa API mais uma vez, vou dar um reload só por via das dúvidas,
+
+53
+00:03:25.680 --> 00:03:31.580
+rodar, e você vai perceber que a nossa resposta agora já está trazendo realmente os dados do
+
+54
+00:03:31.580 --> 00:03:36.040
+nosso repositório, lembra? Que estão lá na nossa API, olha que legal. E se eu quiser aqui também,
+
+55
+00:03:36.140 --> 00:03:41.340
+por exemplo, description, ele vai trazer o description de cada um deles, perfeito como a gente quer,
+
+56
+00:03:47.420 --> 00:03:47.860
+e se quiser também, até esqueci o outro, a read, né? Por exemplo, traz os IDs também de cada uma das nossas categorias.
+
+57
+00:03:51.100 --> 00:03:51.580
+E é claro que você também pode querer o meta, por exemplo, quero saber a página,
+
+58
+00:03:55.620 --> 00:03:56.400
+page, sort e direção, e ele retorna aqui embaixo.
+
+59
+00:03:59.240 --> 00:03:59.660
+Tá vendo? Olha o nosso contrato, bem parecido com o nosso contrato da nossa API,
+
+60
+00:04:02.400 --> 00:04:03.000
+o meta aqui e os nossos ter aqui, perfeito?
+

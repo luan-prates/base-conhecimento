@@ -89,6 +89,8 @@ _Página gerada: não edite aqui, escreva nas suas notas._
 
 Nenhuma aula com foco neste tema.
 
-## Full Cycle 3.0 — 0 aulas
+## Full Cycle 3.0 — 1 aulas
 
-Nenhuma aula com foco neste tema.
+**Comece por estas:**
+
+- [Refatorando testes com dados randômicos e MemberData](../cursos/fullcycle3/f336-admin-catalogo-de-video-codeflix-net-back-end/m03-dominio-categoria/f336-m03-a13-refatorando-testes-com-dados-randomicos-e.md) — Admin catalogo de vídeo - Codeflix - .NET (Back-end), 12:14, 5 menções

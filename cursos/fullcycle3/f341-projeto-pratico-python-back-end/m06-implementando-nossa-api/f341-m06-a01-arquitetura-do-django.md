@@ -1,0 +1,41 @@
+---
+tipo: aula
+curso: "Full Cycle 3.0"
+disciplina: "Projeto prático - Python ( Back-end )."
+modulo: "Implementando nossa API"
+aula: 1
+titulo: "Arquitetura do Django"
+duracao: "06:37"
+status: transcrita
+conteudo_id: 12352
+video_id: "34e696ce-6ecf-4a15-8738-3f981fc15728"
+temas: []
+---
+
+# Arquitetura do Django
+
+[Full Cycle 3.0](../../00-full-cycle-3.md) › [Projeto prático - Python ( Back-end ).](../f341-projeto-pratico-python-back-end.md) › [Implementando nossa API](f341-m06-implementando-nossa-api.md)
+
+← [Código-Fonte](../m05-casos-de-uso-category-parte-2/f341-m05-a08-codigo-fonte.md) · [Instalando o Django](../m06-implementando-nossa-api/f341-m06-a02-instalando-o-django.md) →
+
+## Transcrição
+
+**[00:00]** E aí pessoal, sejam bem-vindos ao nosso módulo 5 onde a gente vai finalmente começar a trabalhar na nossa API. E eu estou aqui, como vocês já deveriam imaginar, mais uma vez com o nosso diagrama da Clean Architecture, mostrando aqui só que, olha, a gente já tinha trabalhado nos Use Cases e nas Entities, beleza? E agora é hora da gente começar a expor esses nossos Use Cases, nossos casos de uso, para o mundo exterior. Então, para isso, a gente vai ter que navegar para as camadas mais acima, ou seja, a gente vai começar a trabalhar com Controllers, com a parte web, vamos trabalhar, é claro, com banco de dados, os Gators conectando esse banco de dados, enfim, a gente vai para a camada mais externa do nosso diagrama, aqui do nosso diagrama da Clean Architecture, tá bom? Então, é aqui, por exemplo, que vai entrar a nossa Web Framework, que vai entrar como a gente lida com uma requisição, como a gente faz essa requisição chegar a uma certa função para, então, ser traduzida para o nosso Use Case, tudo isso vai ficar claro conforme a gente caminha.
+
+**[00:55]** Eu só queria mostrar esse diagrama aqui para vocês lembrarem, sempre que a gente estiver trabalhando, significa que a gente está trabalhando de uma maneira com que eu consigo mudar a minha camada mais externa, por exemplo, a gente vai utilizar o Django, o Django Framework, para fazer todo esse trabalho, mas a gente poderia sim, no futuro, alterar a nossa camada externa sem ter que mexer nos nossos Use Cases e nas nossas Entities, beleza? Então, aqui eu quero primeiro desenhar para vocês, rapidinho, um pouquinho sobre a arquitetura do Django, que no fim das contas vai ser muito parecido com a arquitetura de muitas outras Web Frameworks. Então, eu coloquei aqui só alguns componentes e vamos ver como eles se conectam. Então, basicamente, aqui na esquerda eu tenho um cliente, e lembrando que o cliente, pode ser um navegador web, pode ser alguém fazendo requisição utilizando o seu URL pelo terminal, pode ser o nosso Postman, pode ser um monte de coisa, pode ser um aplicativo mobile, mas no nosso caso, como a gente está construindo uma PayRest, que se conecta através de HTTP, não interessa quem seja esse cliente, o que importa é que ele vai fazer uma requisição HTTP para a nossa Framework, tá bom?
+
+**[01:59]** Então, eu vou colocar aqui menorzinho, vou colocar aqui, Request HTTP, ou HTTP Request, né? Tá bom? E é a partir daqui que a gente começa a entrar na nossa Framework em si, deixa eu colocar esse tracinho um pouquinho mais fino, então, aqui eu vou começar a falar dos componentes do Django, beleza? E o que acontece? O nosso primeiro componente do Django é o que a gente chama de roteador, ou as URLs do Django, que nada mais é do que ele vai pegar, por exemplo, uma requisição feita em barra API, barra Categories, por exemplo, ele sabe extrair dessa URL, e ele sabe fazer o roteamento dela para uma certa função dentro do nosso servidor, e essa função vai ser justamente o que a gente chama de uma View no Django. Então esse é um ponto que é importante você ter em mente, que na maioria das Web Services, quando a gente fala de View, é mais a parte de HTML, o template, ou algo assim.
+
+**[02:51]** No Django, o termo View, na verdade, funciona mais como um controlador, então meio que como uma entidade principal ali, para fazer a orquestração dessa requisição que chegou nela, ou seja, que o roteador enviou para ela, e então fazer a orquestração entre falar com o nosso modelo, falar com o template, falar com o serializer, beleza? Então o que importa é só que esse roteador vai extrair as informações dessa URL, poderia ter aqui, por exemplo, um ID que era para ser extraído, ou algo assim, e vai chamar a View correta, por exemplo, a View de Listar Categorias. Essa View, por sua vez, como um controlador, ela vai fazer, por exemplo, uma consulta no nosso modelo, que no caso do Django, isso aqui seria, por exemplo, o modelo do nosso Django ORM, e esse modelo, que por sua vez, ou melhor, esse ORM, que fala diretamente com o banco de dados.
+
+**[03:37]** Então essa View poderia fazer uma consulta no banco de dados, ela poderia pegar os dados de retorno dessa consulta, por exemplo, para renderizar um template HTML, que no caso, a gente não vai trabalhar com um template HTML, tá bom? Só tô mostrando aqui pra você entender a estrutura como um todo. Ou até ela poderia, ao invés de usar um template HTML, utilizar um serializer, que a gente vai entender um pouco mais pra frente o que é um serializer, que na verdade ele não faz parte do Django em si, mas o serializer nada mais é do que uma ferramenta para você traduzir objetos, por exemplo, binários de Python para um objeto JSON, pra sua camada HTTP, digamos assim, pra sua web. Então, por exemplo, quando a gente chama o nosso GetCategory, ou aqui vamos usar o ListCategory, finge que a gente tá naquele use case que retorna uma lista de aqueles category outputs, que são objetos Python, é só um DTO, o nosso serializer ele consegue pegar esse DTO e converter pra uma resposta, por exemplo, JSON, que a nossa camada HTTP consegue entender, que eu não posso só jogar um objeto binário lá e vai dar certo, entendeu?
+
+**[04:39]** Então o serializer geralmente é responsável por essa função, e também ele pode ser utilizado por outra função que é traduzir, fazer o caminho contrário, que é traduzir uma requisição HTTP, ou seja, aqueles dados, por exemplo, que vêm em JSON, para um objeto Python. Mas isso a gente vai ver mais pra frente, pode ficar tranquilo, e o que importa é que essa view, ela vai ser uma função que no fim das contas, ela recebe um request como parâmetro, então vou colocar aqui function, que recebe um request, e retorna uma response, tá bom? E tanto esse request quanto o response são tipos específicos da plataforma Django, da framework Django, e a gente vai ver direitinho quando a gente implementar como ela funciona. E aí só pra deixar claro, geralmente no model é onde a gente vai definir aquele nosso mapeamento objeto relacional, que vai ser basicamente, ah, categoria, eu vou criar um modelo, uma classe categoria, que vai ser traduzida pra uma tabela no meu banco de dados também chamada categoria, com os atributos que eu adicionei ali, beleza?
+
+**[05:38]** E é claro que depois toda essa rota que ele faz aqui a view, ela vai então no fim das contas retornar pro nosso roteador, e o nosso roteador vai retornar pro cliente uma resposta HTTP, correto? Que é justamente aquilo que a gente consegue ver no navegador, ou no nosso postman, então a gente, ali no cliente, tá naquela camada mais externa, que só entende o que é HTTP, e conforme a gente passa, a gente vai entrando nessas camadas mais internas, né? Então eu tô na web aqui, que olha, eu entendo HTTP, é isso que eu sei falar, e eu chego no controller, que ele já consegue fazer o mapeamento aqui, o controller e o roteador estão juntos, tá bom? Que ele consegue fazer o mapeamento dessa URL pra qual função vai ser chamada, e assim a gente vai adentrando as camadas, deixando elas bem definidas. Então eu sei que foi um pouco corrido aqui, mas eu acho que é só uma introdução pro Django pra você entender quando eu falar Vue, quando eu falar Serializer, ou coisa assim, mais pra frente, e é claro que a gente agora, colocando a mão na massa, e realmente implementando, vai ficar tudo muito mais claro.
+
+**[06:34]** Então pega a sua água, pega o seu café, e vamos continuar.
+
+---
+
+← [Código-Fonte](../m05-casos-de-uso-category-parte-2/f341-m05-a08-codigo-fonte.md) · [Instalando o Django](../m06-implementando-nossa-api/f341-m06-a02-instalando-o-django.md) →

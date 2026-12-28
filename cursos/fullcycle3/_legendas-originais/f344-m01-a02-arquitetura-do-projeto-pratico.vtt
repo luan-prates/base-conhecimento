@@ -1,0 +1,482 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.200
+Começando a nossa saga aqui no nosso admin do catálogo,
+
+2
+00:00:03.320 --> 00:00:05.200
+a nossa aplicação administrativa,
+
+3
+00:00:05.320 --> 00:00:07.600
+nessa aula, nós vamos entender
+
+4
+00:00:07.720 --> 00:00:09.900
+a arquitetura do nosso projeto
+
+5
+00:00:10.020 --> 00:00:13.500
+e também a arquitetura desse primeiro microserviço
+
+6
+00:00:13.620 --> 00:00:14.900
+que nós vamos construir.
+
+7
+00:00:15.020 --> 00:00:16.900
+Então, vamos lá, pessoal.
+
+8
+00:00:18.000 --> 00:00:21.200
+Esse diagrama aqui é um diagrama C4, muito utilizado
+
+9
+00:00:21.320 --> 00:00:24.200
+para que a gente possa ter essa amplitude,
+
+10
+00:00:24.320 --> 00:00:28.400
+essa visão de que a gente está construindo um microserviço
+
+11
+00:00:28.400 --> 00:00:32.100
+e essa visão de sistemas e também outras coisas.
+
+12
+00:00:32.220 --> 00:00:34.800
+O diagrama C4 é muito bom porque a gente trabalha ali
+
+13
+00:00:34.920 --> 00:00:37.600
+programando ele, não tem que ficar fazendo
+
+14
+00:00:39.200 --> 00:00:40.800
+nada de arrastar setinha,
+
+15
+00:00:40.920 --> 00:00:43.400
+então, você consegue ir mantendo ao longo do tempo.
+
+16
+00:00:43.520 --> 00:00:45.900
+Dê uma olhada, se você não conhece, que é bem legal.
+
+17
+00:00:47.300 --> 00:00:52.700
+Então, vamos começar aqui pela administração dos vídeos.
+
+18
+00:00:52.820 --> 00:00:56.300
+A gente vai ter ali o perfil de um administrador
+
+19
+00:00:56.300 --> 00:00:57.800
+que ele vai gerenciar...
+
+20
+00:01:01.000 --> 00:01:03.100
+Será que eu consigo puxar um zoom aqui?
+
+21
+00:01:03.700 --> 00:01:07.100
+Ele vai gerenciar o catálogo de vídeos,
+
+22
+00:01:07.220 --> 00:01:09.200
+então, nós vamos ter cadastro de categorias,
+
+23
+00:01:09.320 --> 00:01:11.500
+vídeos, cast member, gêneros.
+
+24
+00:01:12.200 --> 00:01:14.600
+Mais tarde, a gente fala um pouco melhor sobre isso,
+
+25
+00:01:14.720 --> 00:01:16.600
+mas aí vai ter o front-end,
+
+26
+00:01:16.720 --> 00:01:20.400
+nós vamos ter o modo de react da parte administrativa,
+
+27
+00:01:20.520 --> 00:01:23.000
+nós vamos construir uma SPA
+
+28
+00:01:23.400 --> 00:01:25.400
+que vai conversar com essa aplicação
+
+29
+00:01:25.500 --> 00:01:28.400
+que nós vamos construir aqui nesse módulo,
+
+30
+00:01:28.520 --> 00:01:31.900
+que é o back-end do admin do catálogo de vídeos.
+
+31
+00:01:32.900 --> 00:01:34.900
+Então, tudo que o admin vai fazer lá no front-end
+
+32
+00:01:35.020 --> 00:01:38.300
+vai ser mandado para cá via uma API REST.
+
+33
+00:01:38.700 --> 00:01:40.900
+Esse é o nosso objetivo.
+
+34
+00:01:41.700 --> 00:01:45.300
+À medida que a gente vai fazendo tudo aqui nessa API REST,
+
+35
+00:01:45.420 --> 00:01:47.200
+que vai ter um banco de dados,
+
+36
+00:01:47.720 --> 00:01:50.900
+a gente vai enviando para o Kafka Connect,
+
+37
+00:01:51.120 --> 00:01:53.500
+a gente tem um módulo aqui no Full Cycle,
+
+38
+00:01:53.800 --> 00:01:56.600
+para poder sincronizar com a API do catálogo
+
+39
+00:01:56.720 --> 00:01:59.800
+que vai servir os assinantes da nossa aplicação.
+
+40
+00:02:00.400 --> 00:02:03.500
+Então, esse aqui é o outro microserviço que a gente tem.
+
+41
+00:02:03.900 --> 00:02:06.400
+Mas, à medida que nós vamos mantendo
+
+42
+00:02:07.000 --> 00:02:08.700
+os dados dessa aplicação,
+
+43
+00:02:08.820 --> 00:02:12.000
+nós vamos ter os uploads dos vídeos.
+
+44
+00:02:12.120 --> 00:02:15.300
+A gente tem ali um trailer, o vídeo oficial,
+
+45
+00:02:16.300 --> 00:02:18.400
+tem também as imagens, mas esses vídeos,
+
+46
+00:02:18.520 --> 00:02:23.000
+eles precisam ser convertidos de um formato MP4 para MPG Dash.
+
+47
+00:02:23.600 --> 00:02:27.500
+Então, nós vamos, através do ReptMQ mensageiria,
+
+48
+00:02:27.900 --> 00:02:29.400
+foi feito o upload,
+
+49
+00:02:29.800 --> 00:02:31.600
+nós vamos subir para o storage
+
+50
+00:02:32.200 --> 00:02:35.100
+e aí vai para esse encoder de vídeo,
+
+51
+00:02:35.220 --> 00:02:36.800
+que é uma aplicação Golang,
+
+52
+00:02:37.000 --> 00:02:39.500
+que também já tem um módulo disponível no Full Cycle,
+
+53
+00:02:39.620 --> 00:02:41.900
+ele vai fazer a conversão para MPG Dash
+
+54
+00:02:42.300 --> 00:02:47.700
+e a gente vai estar com a nossa tarefa concluída aqui.
+
+55
+00:02:47.820 --> 00:02:50.000
+Então, essa aqui é a primeira comunicação também
+
+56
+00:02:50.400 --> 00:02:52.400
+que nós vamos ver aqui nesse módulo.
+
+57
+00:02:52.400 --> 00:02:54.100
+A gente vai ver o ReptMQ,
+
+58
+00:02:54.400 --> 00:02:57.200
+juntamente com o Node e com o Nest.
+
+59
+00:02:58.600 --> 00:03:00.600
+Toda autenticação é provida
+
+60
+00:03:00.900 --> 00:03:03.300
+por um sistema centralizado, que é o Kikloke.
+
+61
+00:03:03.600 --> 00:03:06.700
+Nós temos o módulo também já aí no Full Cycle.
+
+62
+00:03:07.000 --> 00:03:10.100
+Então, quando o admin quer logar aqui nesse front-end,
+
+63
+00:03:10.220 --> 00:03:13.400
+usar a API, ele vai ter que logar ali no Kikloke.
+
+64
+00:03:13.520 --> 00:03:15.900
+Todo mundo vai ter que, de alguma forma,
+
+65
+00:03:16.300 --> 00:03:17.900
+passar aqui pelo Kikloke.
+
+66
+00:03:18.000 --> 00:03:23.000
+Mas aí eu tenho aqui o API do catálogo de vídeos,
+
+67
+00:03:23.120 --> 00:03:24.500
+que aqui é o assinante acessando,
+
+68
+00:03:24.620 --> 00:03:27.100
+ele acessa o serviço de assinatura
+
+69
+00:03:27.400 --> 00:03:30.400
+para poder gerenciar a assinatura, fazer o pagamento ali
+
+70
+00:03:31.000 --> 00:03:33.500
+e vai ter o front-end dele
+
+71
+00:03:34.000 --> 00:03:35.300
+para poder consumir
+
+72
+00:03:36.600 --> 00:03:40.500
+e assistir todo o nosso conteúdo, o nosso CodeFlix.
+
+73
+00:03:42.200 --> 00:03:44.200
+E aí ele vai pegando aqui tudo do catálogo.
+
+74
+00:03:44.320 --> 00:03:45.900
+Então, essas duas aplicações aqui
+
+75
+00:03:46.000 --> 00:03:49.800
+sendo conectadas via o Kafka Connect,
+
+76
+00:03:49.920 --> 00:03:52.500
+que ele vai sincronizar os dados do MySQL
+
+77
+00:03:52.620 --> 00:03:54.700
+para o Elasticsearch, que vai estar aqui.
+
+78
+00:03:55.000 --> 00:03:57.200
+Então, a nossa arquitetura,
+
+79
+00:03:57.600 --> 00:03:59.300
+ela não é difícil de entender,
+
+80
+00:03:59.500 --> 00:04:01.500
+mas nada é tão simples quanto parece.
+
+81
+00:04:01.620 --> 00:04:02.800
+Olhando agora no nível,
+
+82
+00:04:02.920 --> 00:04:07.000
+porque o C4 é legal que a gente consegue ir aprofundando níveis,
+
+83
+00:04:07.120 --> 00:04:09.600
+não que eu fiz isso aqui, eu apenas mudei de imagem,
+
+84
+00:04:10.100 --> 00:04:14.100
+mas eu poderia criar um diagrama que eu clicasse ali
+
+85
+00:04:14.900 --> 00:04:17.300
+e criei agora no nível do meu back-end.
+
+86
+00:04:17.420 --> 00:04:20.300
+Então, nós vamos ter aqui a nossa API REST.
+
+87
+00:04:20.900 --> 00:04:22.600
+Aqui eu não quero falar do front-end,
+
+88
+00:04:22.720 --> 00:04:25.700
+o front-end só vai se comunicar ali via REST,
+
+89
+00:04:25.820 --> 00:04:27.500
+mas está no outro módulo.
+
+90
+00:04:27.620 --> 00:04:29.300
+Nós vamos nos concentrar aqui.
+
+91
+00:04:29.420 --> 00:04:31.200
+Então, nós vamos ter essa aplicação
+
+92
+00:04:31.500 --> 00:04:34.100
+que vai utilizar o DDD, Clean Architecture, etc.,
+
+93
+00:04:34.220 --> 00:04:35.800
+com um banco de dados MySQL.
+
+94
+00:04:36.200 --> 00:04:38.900
+E aí todo o armazenamento dos uploads dos vídeos,
+
+95
+00:04:39.020 --> 00:04:41.000
+nós vamos usar o Google Cloud Storage.
+
+96
+00:04:41.120 --> 00:04:43.500
+Então, fez o upload de vídeo direto lá na cloud,
+
+97
+00:04:43.700 --> 00:04:46.400
+a gente vai ver isso mais para frente no curso
+
+98
+00:04:46.520 --> 00:04:49.500
+e tudo o que vai sendo feito, nós vamos...
+
+99
+00:04:50.500 --> 00:04:53.000
+Na verdade, não precisa fazer nada na aplicação,
+
+100
+00:04:53.120 --> 00:04:56.500
+o Kafka Connect já vai plugar aqui no MySQL automaticamente
+
+101
+00:04:56.800 --> 00:05:01.100
+e os dados vão sendo sincronizados a partir do Debezian no MySQL.
+
+102
+00:05:01.500 --> 00:05:04.900
+Também tem outras coisas que a gente poderia utilizar.
+
+103
+00:05:05.020 --> 00:05:07.400
+E quando o payload é feito para cá,
+
+104
+00:05:07.800 --> 00:05:10.300
+a gente vai mandar uma mensagem lá para o encoder de vídeo
+
+105
+00:05:10.420 --> 00:05:13.200
+via ReptMQ falando que tem um novo payload aí.
+
+106
+00:05:13.300 --> 00:05:16.600
+Ele vai buscar o vídeo lá no storage,
+
+107
+00:05:16.900 --> 00:05:19.800
+faz a conversão de MP4 para o MPEG e DASH,
+
+108
+00:05:20.000 --> 00:05:21.800
+republica o vídeo
+
+109
+00:05:23.200 --> 00:05:29.300
+e a gente recebe uma mensagem de volta via ReptMQ
+
+110
+00:05:29.500 --> 00:05:31.900
+falando, beleza, está ok.
+
+111
+00:05:32.020 --> 00:05:36.200
+Porque aí a gente sabe que esse vídeo,
+
+112
+00:05:36.320 --> 00:05:38.100
+quanto para que seja um filme, uma série,
+
+113
+00:05:38.220 --> 00:05:40.700
+está totalmente preparado
+
+114
+00:05:40.800 --> 00:05:43.400
+para que seja assistido pelos nossos assinantes.
+
+115
+00:05:43.520 --> 00:05:46.200
+A gente vai ter um controle de saber
+
+116
+00:05:46.320 --> 00:05:50.600
+se o vídeo está em todas as informações prontas.
+
+117
+00:05:51.700 --> 00:05:53.700
+Aí, sim, ele vai ficar disponível lá.
+
+118
+00:05:53.820 --> 00:05:57.600
+Então, está aí a arquitetura do nosso projeto prático.
+
+119
+00:05:57.800 --> 00:06:00.900
+Vamos, então, dando start aí na nossa saga.
+
+120
+00:06:01.020 --> 00:06:03.100
+É isso aí e até a próxima.
+

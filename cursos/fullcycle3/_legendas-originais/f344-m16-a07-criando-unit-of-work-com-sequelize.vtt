@@ -1,0 +1,1102 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:01.340
+Salve, Deus. Beleza?
+
+2
+00:00:01.460 --> 00:00:03.340
+Continuando a saga aqui no nosso Code Freak,
+
+3
+00:00:03.460 --> 00:00:04.740
+você de vindo do catálogo.
+
+4
+00:00:04.860 --> 00:00:08.140
+Na última aula, nós falamos bastante sobre o modo de transação,
+
+5
+00:00:08.260 --> 00:00:10.740
+conhecemos o padrão ali do Event Offer Work.
+
+6
+00:00:10.860 --> 00:00:12.660
+Então, como eu expliquei para vocês,
+
+7
+00:00:13.260 --> 00:00:17.860
+quando a gente tem uma lib que trabalha com Active Record,
+
+8
+00:00:19.140 --> 00:00:23.040
+normalmente, a gente não vai ter Event Offer Work ali para trabalhar,
+
+9
+00:00:23.160 --> 00:00:25.740
+que ele acaba implementando transação
+
+10
+00:00:25.860 --> 00:00:29.140
+e acaba nos ajudando ali com aquelas situações do gênero e outras coisas,
+
+11
+00:00:29.380 --> 00:00:33.140
+mais complexas da nossa aplicação.
+
+12
+00:00:34.780 --> 00:00:37.940
+Então, nós temos que ter pelo menos um serviço de transação,
+
+13
+00:00:38.080 --> 00:00:40.080
+mas a gente vai criar esse Event Offer Work,
+
+14
+00:00:40.200 --> 00:00:42.300
+que vai implementar um dos conceitos,
+
+15
+00:00:42.440 --> 00:00:44.340
+que é trabalhar com o modo transação,
+
+16
+00:00:44.480 --> 00:00:49.040
+e fazendo isso, a gente acaba deixando claro ali a intenção
+
+17
+00:00:49.180 --> 00:00:50.880
+e também depois, se eu quiser trocar a lib,
+
+18
+00:00:51.000 --> 00:00:55.440
+mas, assim, isso, às vezes, é muito loucura para determinados projetos,
+
+19
+00:00:55.540 --> 00:01:00.440
+outros de grande porte, de grande logividade, acaba acontecendo.
+
+20
+00:01:00.580 --> 00:01:03.280
+Então, nós vamos criar aqui um padrão para poder trocar,
+
+21
+00:01:03.400 --> 00:01:07.000
+se você quiser depois agregar aí um micro-RM, não vai ser complicado,
+
+22
+00:01:07.140 --> 00:01:09.800
+mas, então, a gente vai ter esse serviço transação
+
+23
+00:01:10.640 --> 00:01:12.840
+que vai espelhar as ideias do Event Offer Work.
+
+24
+00:01:12.980 --> 00:01:15.500
+Então, bora aqui para o VS Code.
+
+25
+00:01:16.540 --> 00:01:19.380
+A primeira coisa que a gente vai fazer aqui no módulo shared,
+
+26
+00:01:19.500 --> 00:01:22.140
+que vai ser reusado aqui pelos outros,
+
+27
+00:01:22.500 --> 00:01:23.680
+na parte de repositório,
+
+28
+00:01:23.740 --> 00:01:25.840
+porque ele tem a ver muito com os repositórios,
+
+29
+00:01:25.980 --> 00:01:29.680
+eu vou criar um Unit Offer Work
+
+30
+00:01:33.380 --> 00:01:35.680
+.interface.ts.
+
+31
+00:01:36.620 --> 00:01:39.620
+Então, a gente vai ter aqui uma interface,
+
+32
+00:01:41.880 --> 00:01:45.080
+que até o Copilot já sugeriu ali o próprio nome.
+
+33
+00:01:45.680 --> 00:01:49.920
+Então, aqui, a gente vai criar algumas coisas necessárias a princípio
+
+34
+00:01:50.040 --> 00:01:53.040
+e depois a gente vai agregar outras coisas lá no vídeo.
+
+35
+00:01:53.240 --> 00:01:54.640
+E a gente vai ter outras necessidades.
+
+36
+00:01:54.780 --> 00:01:56.940
+Então, de qualquer forma,
+
+37
+00:01:57.080 --> 00:02:00.280
+como aqui eu vou trabalhar com o modo transação,
+
+38
+00:02:01.380 --> 00:02:04.200
+o Unit Offer Work nativo não precisaria de um start,
+
+39
+00:02:04.340 --> 00:02:07.700
+eu preciso de um start para poder iniciar a minha transação,
+
+40
+00:02:07.840 --> 00:02:13.400
+o commit para poder finalizar a transação ali
+
+41
+00:02:13.540 --> 00:02:14.900
+e persistir todo mundo,
+
+42
+00:02:15.040 --> 00:02:18.040
+e o rollback para desfazer tudo o que foi feito.
+
+43
+00:02:18.680 --> 00:02:22.180
+Então, tudo isso aqui é promise void,
+
+44
+00:02:22.240 --> 00:02:24.740
+não tem que retornar nada.
+
+45
+00:02:26.240 --> 00:02:30.940
+Aí eu quero colocar aqui também um outro método,
+
+46
+00:02:31.080 --> 00:02:33.040
+que isso aqui vai ser importante para os repositórios,
+
+47
+00:02:33.180 --> 00:02:35.040
+que vai ser um getTransaction,
+
+48
+00:02:35.780 --> 00:02:36.980
+que vai retornar um N,
+
+49
+00:02:37.120 --> 00:02:39.740
+que quem estiver implementando isso aqui que vai definir,
+
+50
+00:02:39.880 --> 00:02:41.640
+que vai ser a instância ali do transaction,
+
+51
+00:02:41.780 --> 00:02:43.780
+que normalmente o RN tem,
+
+52
+00:02:43.920 --> 00:02:46.720
+e no caso desse colize a gente vai acabar precisando
+
+53
+00:02:46.840 --> 00:02:49.380
+para poder toda a transação que acontecer,
+
+54
+00:02:49.680 --> 00:02:53.440
+a gente vai colocando a instância do transaction.
+
+55
+00:02:53.580 --> 00:02:57.480
+Além disso, o último método que eu quero colocar aqui é um do,
+
+56
+00:02:58.720 --> 00:03:00.380
+que vamos imaginar o seguinte,
+
+57
+00:03:00.520 --> 00:03:02.720
+agora que eu estiver trabalhando com esse Unit Offer Work
+
+58
+00:03:05.140 --> 00:03:06.680
+nos use cases,
+
+59
+00:03:06.820 --> 00:03:10.980
+que é o use case que vai definir onde começa e onde termina,
+
+60
+00:03:11.120 --> 00:03:13.120
+então a gente vai fazer lá o start,
+
+61
+00:03:14.120 --> 00:03:16.020
+aí depois faz o commit,
+
+62
+00:03:17.020 --> 00:03:20.020
+e aí tem que ficar colocando um try catch,
+
+63
+00:03:21.160 --> 00:03:23.560
+se acontecer uma zika qualquer,
+
+64
+00:03:24.760 --> 00:03:26.360
+aí faz o rollback.
+
+65
+00:03:27.680 --> 00:03:29.280
+A gente vai ficar fazendo isso aqui sempre,
+
+66
+00:03:29.420 --> 00:03:31.180
+e vai ser sempre assim,
+
+67
+00:03:31.860 --> 00:03:35.020
+então o do vai ser justamente para poder abstrair isso.
+
+68
+00:03:35.160 --> 00:03:38.620
+Eu vou passar aqui uma work function,
+
+69
+00:03:39.760 --> 00:03:41.820
+que vai acabar recebendo,
+
+70
+00:03:41.960 --> 00:03:43.820
+ela vai ser uma função,
+
+71
+00:03:43.820 --> 00:03:45.180
+vai ser uma função,
+
+72
+00:03:45.320 --> 00:03:47.360
+então ela vai receber aqui a instância,
+
+73
+00:03:47.480 --> 00:03:48.760
+que eu vou chamar o o,
+
+74
+00:03:48.880 --> 00:03:53.060
+toda vez que eu colocar o o é o acrônimo do Unit Offer Work
+
+75
+00:03:53.180 --> 00:03:54.480
+para poder ficar mais fácil.
+
+76
+00:03:54.620 --> 00:03:56.980
+Então, eu recebo aqui a instância do próprio Unit Offer Work
+
+77
+00:03:57.120 --> 00:03:59.720
+apenas para poder ficar mais fácil,
+
+78
+00:03:59.860 --> 00:04:02.160
+e aí eu posso devolver alguma coisa,
+
+79
+00:04:02.920 --> 00:04:03.720
+aqui uma promessa,
+
+80
+00:04:03.860 --> 00:04:05.820
+porque vai executar com promessa mesmo,
+
+81
+00:04:05.960 --> 00:04:08.680
+então isso aqui vai ser sempre uma promessa
+
+82
+00:04:08.820 --> 00:04:12.960
+que acaba retornando uma promessa desse próprio T.
+
+83
+00:04:13.560 --> 00:04:16.500
+Então, esse T pode ser um generic que a gente define aqui,
+
+84
+00:04:16.620 --> 00:04:17.820
+que aí tem um...
+
+85
+00:04:17.960 --> 00:04:19.860
+o que eu acabar retornando
+
+86
+00:04:20.000 --> 00:04:21.560
+na hora que eu colocar essa função,
+
+87
+00:04:21.700 --> 00:04:23.460
+vamos supor que eu retorno um inteiro,
+
+88
+00:04:24.760 --> 00:04:29.260
+ele acaba colocando inteiro aqui automaticamente,
+
+89
+00:04:29.400 --> 00:04:31.860
+a gente acaba usando essa estratégia
+
+90
+00:04:35.300 --> 00:04:37.400
+da inferência do generic,
+
+91
+00:04:37.520 --> 00:04:40.160
+que é algo bem bacana do generic do TypeScript,
+
+92
+00:04:40.260 --> 00:04:43.360
+que vem aí do Java, do C Sharp.
+
+93
+00:04:43.500 --> 00:04:44.760
+Então, nós temos isso aqui,
+
+94
+00:04:44.900 --> 00:04:48.660
+agora, na parte de infra de database,
+
+95
+00:04:49.620 --> 00:04:57.260
+no SQLite, eu vou acabar criando o Unit Offer Work
+
+96
+00:04:58.220 --> 00:04:59.460
+para o SQLite.
+
+97
+00:05:00.420 --> 00:05:03.060
+Então, vai ser uma classe com o mesmo nome,
+
+98
+00:05:03.200 --> 00:05:04.660
+Unit Offer Work.
+
+99
+00:05:10.560 --> 00:05:14.220
+SQLite implementa a interface.
+
+100
+00:05:17.660 --> 00:05:18.720
+Aí aqui,
+
+101
+00:05:20.520 --> 00:05:23.020
+vou pedir para ele implementar todos os métodos, beleza,
+
+102
+00:05:23.160 --> 00:05:25.420
+tem todos os métodos ali implementados.
+
+103
+00:05:26.520 --> 00:05:28.820
+Aí, aqui no caso do SQLite,
+
+104
+00:05:28.960 --> 00:05:31.420
+a primeira coisa que eu preciso fazer
+
+105
+00:05:31.560 --> 00:05:35.620
+é que no construtor eu vou receber a instância do SQLite, claro.
+
+106
+00:05:36.220 --> 00:05:39.880
+Então, aqui eu não preciso nem colocar o SQLite do TypeScript,
+
+107
+00:05:40.020 --> 00:05:43.280
+eu vou colocar o SQLite do próprio SQLite,
+
+108
+00:05:43.420 --> 00:05:45.680
+que o SQLite do TypeScript é a herda dele,
+
+109
+00:05:45.820 --> 00:05:48.480
+então, eu vou colocar o mais genérico.
+
+110
+00:05:49.920 --> 00:05:53.280
+Então, quando eu iniciar aqui uma transação,
+
+111
+00:05:53.920 --> 00:05:55.220
+esse é o primeiro passo,
+
+112
+00:05:56.560 --> 00:05:59.280
+eu vou precisar guardar a instância daquele transaction,
+
+113
+00:05:59.420 --> 00:06:01.760
+que inclusive a gente conversou na aula passada.
+
+114
+00:06:01.880 --> 00:06:04.280
+Então, eu vou criar aqui uma variável priva
+
+115
+00:06:04.280 --> 00:06:05.940
+desse transaction,
+
+116
+00:06:07.280 --> 00:06:10.940
+cuidado, porque tem vários aqui, tem que ser o do SQLite ali.
+
+117
+00:06:11.080 --> 00:06:12.540
+Então, quando eu iniciar,
+
+118
+00:06:13.020 --> 00:06:17.540
+eu passo um distransaction é igual ao SQLite transaction,
+
+119
+00:06:17.680 --> 00:06:23.440
+que inclusive isso aqui é async e aqui é o await.
+
+120
+00:06:25.740 --> 00:06:28.240
+Mas vamos supor que eu chame esse start ali,
+
+121
+00:06:28.380 --> 00:06:30.640
+eu estou dentro do use case, eu chamo ele várias vezes,
+
+122
+00:06:30.640 --> 00:06:32.200
+eu não quero iniciar uma nova transação,
+
+123
+00:06:32.340 --> 00:06:34.700
+que acaba bagunçando tudo.
+
+124
+00:06:34.840 --> 00:06:39.900
+Então, eu faço um if que se eu não tiver o transaction,
+
+125
+00:06:41.240 --> 00:06:43.200
+aí eu inicio, caso contrário.
+
+126
+00:06:43.340 --> 00:06:44.900
+Então, beleza.
+
+127
+00:06:45.040 --> 00:06:46.900
+Para o caso do commit,
+
+128
+00:06:48.640 --> 00:06:52.900
+vai ser simples, a gente simplesmente faz o commit aqui
+
+129
+00:06:55.640 --> 00:06:57.200
+e faz o commit.
+
+130
+00:06:58.000 --> 00:07:01.560
+E faz o await e aqui é async.
+
+131
+00:07:02.700 --> 00:07:03.960
+Beleza.
+
+132
+00:07:05.000 --> 00:07:06.560
+Aqui para o holdback,
+
+133
+00:07:07.200 --> 00:07:09.960
+faz um distransaction holdback.
+
+134
+00:07:11.560 --> 00:07:16.460
+E aí coloca await aqui e holdback.
+
+135
+00:07:16.600 --> 00:07:19.260
+Se eu quiser pegar a minha transação,
+
+136
+00:07:19.400 --> 00:07:21.160
+só faço um return.
+
+137
+00:07:21.300 --> 00:07:22.760
+Então, veja que ele não está sendo difícil,
+
+138
+00:07:22.900 --> 00:07:25.260
+mas aqui a gente está criando mais uma variação,
+
+139
+00:07:25.560 --> 00:07:28.420
+mas aqui a gente está criando mais um serviço de transação,
+
+140
+00:07:28.560 --> 00:07:32.720
+mas depois, na hora que a gente for trabalhar com os eventos
+
+141
+00:07:33.860 --> 00:07:35.020
+de domínio,
+
+142
+00:07:35.160 --> 00:07:38.120
+aí ele vai se comportar um pouquinho mais como
+
+143
+00:07:40.060 --> 00:07:41.520
+um unit of work.
+
+144
+00:07:43.960 --> 00:07:46.320
+Uma coisa que eu tenho que tomar cuidado aqui,
+
+145
+00:07:46.460 --> 00:07:50.520
+que na hora que eu vou fazer o commit e o holdback,
+
+146
+00:07:50.660 --> 00:07:52.420
+eu tenho que ter transaction.
+
+147
+00:07:52.560 --> 00:07:54.620
+E aí eu quero lançar um erro aqui nos dois casos,
+
+148
+00:07:54.620 --> 00:07:55.780
+se eu não tiver.
+
+149
+00:07:55.920 --> 00:08:02.780
+Então, vamos criar aqui embaixo um private validate transaction.
+
+150
+00:08:03.920 --> 00:08:05.280
+Então, eu olho.
+
+151
+00:08:06.420 --> 00:08:08.380
+Se eu não tiver transaction,
+
+152
+00:08:09.620 --> 00:08:11.280
+aí eu posso lançar um erro aqui.
+
+153
+00:08:11.420 --> 00:08:13.380
+Eu não vou criar um erro personalizado no momento,
+
+154
+00:08:13.520 --> 00:08:19.480
+mas a gente coloca um no transaction started.
+
+155
+00:08:20.920 --> 00:08:23.180
+Já está mais que suficiente.
+
+156
+00:08:23.280 --> 00:08:31.440
+Então, a gente vai fazer aqui um validate transaction
+
+157
+00:08:33.480 --> 00:08:35.640
+e validate transaction antes de fazer.
+
+158
+00:08:35.780 --> 00:08:38.340
+Aí depois, se eu executar o commit,
+
+159
+00:08:38.480 --> 00:08:41.340
+eu posso querer, às vezes, trabalhar com a transação de novo,
+
+160
+00:08:41.480 --> 00:08:44.840
+então eu anulo ela aqui e anulo ela aqui.
+
+161
+00:08:44.980 --> 00:08:48.440
+Então, a gente vai colocar aqui em cima,
+
+162
+00:08:48.580 --> 00:08:50.340
+como tem aquele struct no lado,
+
+163
+00:08:50.480 --> 00:08:52.740
+por isso que é bom trabalhar com o TypeScript,
+
+164
+00:08:53.280 --> 00:08:54.280
+com os structs.
+
+165
+00:08:54.420 --> 00:09:00.940
+Agora sim, eu vou ser exigido de colocar um null aqui.
+
+166
+00:09:01.380 --> 00:09:04.340
+Então, ele vai falar, opa, pode ser possivelmente null,
+
+167
+00:09:04.480 --> 00:09:06.040
+mas como a gente já validou a transação,
+
+168
+00:09:06.180 --> 00:09:07.840
+aqui eu garanto com assertion null
+
+169
+00:09:07.980 --> 00:09:09.880
+e aqui eu garanto também com assertion null.
+
+170
+00:09:10.020 --> 00:09:11.020
+Beleza.
+
+171
+00:09:11.140 --> 00:09:13.540
+Agora, no caso aqui do nosso do,
+
+172
+00:09:13.680 --> 00:09:15.740
+o que a gente vai acabar fazendo?
+
+173
+00:09:15.880 --> 00:09:17.240
+Um try-catch.
+
+174
+00:09:19.080 --> 00:09:22.840
+Então, já vamos colocar aqui esse try-catch.
+
+175
+00:09:23.480 --> 00:09:28.540
+Primeira coisa, eu vou olhar se eu tiver a transação.
+
+176
+00:09:34.780 --> 00:09:37.440
+Se eu já tiver a transação, às vezes eu estou fazendo o do
+
+177
+00:09:37.940 --> 00:09:39.240
+e eu fiz o start antes,
+
+178
+00:09:39.380 --> 00:09:41.440
+então eu já tenho aqui a instância da transação.
+
+179
+00:09:41.580 --> 00:09:44.940
+Então, eu vou chamar o meu workfn,
+
+180
+00:09:45.240 --> 00:09:47.840
+passando eu mesmo como referência,
+
+181
+00:09:48.120 --> 00:09:50.340
+porque a gente não recebe o próprio unit of work,
+
+182
+00:09:50.540 --> 00:09:54.500
+então, eu passo o await para poder esperar isso acontecer,
+
+183
+00:09:54.640 --> 00:09:57.900
+isso vai ter um resultado que é quem está usando o que define
+
+184
+00:09:58.500 --> 00:10:01.000
+e aí a gente devolve esse resultado
+
+185
+00:10:01.940 --> 00:10:03.700
+e coloca um null no transaction.
+
+186
+00:10:06.300 --> 00:10:07.700
+E a gente continua utilizando.
+
+187
+00:10:10.440 --> 00:10:12.100
+Então, aqui, beleza.
+
+188
+00:10:12.240 --> 00:10:13.940
+Depois a gente vê essa questão do erro.
+
+189
+00:10:14.240 --> 00:10:16.140
+Agora, se eu não tiver a transação,
+
+190
+00:10:16.500 --> 00:10:19.000
+então a gente pode usar aqui o próprio fn
+
+191
+00:10:19.000 --> 00:10:21.160
+e também do transaction do SQLizer.
+
+192
+00:10:21.300 --> 00:10:22.900
+Então, eu já faço assim,
+
+193
+00:10:23.300 --> 00:10:26.560
+this SQLizer transaction,
+
+194
+00:10:27.300 --> 00:10:29.500
+ele aceita passar uma função,
+
+195
+00:10:31.400 --> 00:10:36.200
+que é que eu recebo o transaction,
+
+196
+00:10:36.340 --> 00:10:38.260
+que eu vou chamar de T, a instância dele,
+
+197
+00:10:39.400 --> 00:10:47.660
+e aí nós colocamos, por enquanto, aqui o T igual a transaction,
+
+198
+00:10:47.660 --> 00:10:51.020
+porque é esse transaction que os repositórios vão acabar utilizando.
+
+199
+00:10:51.160 --> 00:10:52.920
+Aí eu executo a minha função,
+
+200
+00:10:55.400 --> 00:10:58.420
+executei aqui a função, coloquei o null.
+
+201
+00:11:03.420 --> 00:11:05.620
+Eu tenho que retornar esse cara.
+
+202
+00:11:07.360 --> 00:11:08.960
+Dá para a gente poder retornar,
+
+203
+00:11:09.100 --> 00:11:11.560
+inclusive aqui eu estou esquecendo de fazer uma coisa.
+
+204
+00:11:12.860 --> 00:11:15.760
+O erro daqui era que está faltando o await.
+
+205
+00:11:17.720 --> 00:11:18.720
+Aí,
+
+206
+00:11:20.960 --> 00:11:23.860
+eu já posso matar aqui o meu transaction,
+
+207
+00:11:24.000 --> 00:11:25.820
+faço return, então o que eu retornar aqui
+
+208
+00:11:25.960 --> 00:11:29.660
+vai ser o que vai retornar aqui, e pronto.
+
+209
+00:11:30.300 --> 00:11:35.220
+Aí, se caso der alguma zica nisso que eu estou fazendo,
+
+210
+00:11:36.160 --> 00:11:38.460
+a gente só mata a transação.
+
+211
+00:11:42.600 --> 00:11:44.220
+Quando eu estou falando em matar na transação,
+
+212
+00:11:44.360 --> 00:11:46.160
+não estou matando no banco de dados,
+
+213
+00:11:46.160 --> 00:11:48.720
+eu estou anulando ela, colocando um null nela.
+
+214
+00:11:49.660 --> 00:11:50.960
+Porque assim, se eu tiver
+
+215
+00:11:53.720 --> 00:11:57.960
+um UnitOfWorks colize, aí eu vou fazer um do.
+
+216
+00:12:00.960 --> 00:12:04.220
+Aí eu tenho essa arrow function para poder lidar aqui,
+
+217
+00:12:04.660 --> 00:12:06.900
+aí eu posso fazer alguma coisa com o ou,
+
+218
+00:12:07.020 --> 00:12:08.620
+mas se eu já estou aqui dentro,
+
+219
+00:12:08.760 --> 00:12:11.400
+o que normalmente a gente vai fazer é o bis, repo, um,
+
+220
+00:12:11.820 --> 00:12:14.560
+insert, não vai mudar a forma da gente trabalhar,
+
+221
+00:12:14.560 --> 00:12:16.560
+eu posso fazer insert e outras coisas também.
+
+222
+00:12:18.360 --> 00:12:24.300
+Então, ou ele vai executar aqui com essa transação,
+
+223
+00:12:34.660 --> 00:12:38.560
+ou vai executar aqui, se eu não tiver.
+
+224
+00:12:39.020 --> 00:12:42.500
+Aqui, se eu tiver a transação
+
+225
+00:12:45.560 --> 00:12:48.600
+e eu vou ter iniciado ela com start,
+
+226
+00:12:49.500 --> 00:12:52.060
+porque caiu nesse if que eu vou acabar executando aqui,
+
+227
+00:12:52.200 --> 00:13:00.100
+então, seria interessante que eu fizesse um rollback nela antes.
+
+228
+00:13:06.060 --> 00:13:07.360
+E aí, eu vou usar o optional chain,
+
+229
+00:13:07.500 --> 00:13:12.320
+porque às vezes eu já não tenho ela para evitar qualquer problema,
+
+230
+00:13:13.320 --> 00:13:15.780
+mas aí eu coloco ela como null aqui.
+
+231
+00:13:16.820 --> 00:13:20.060
+Agora, aqui eu não tenho que me preocupar,
+
+232
+00:13:20.180 --> 00:13:26.460
+porque se ele der algum erro aqui,
+
+233
+00:13:26.580 --> 00:13:28.520
+ele já está fazendo o rollback.
+
+234
+00:13:29.460 --> 00:13:32.660
+Inclusive, tem como fazer uma verificação.
+
+235
+00:13:35.820 --> 00:13:40.060
+Com transaction, não tem como fazer uma verificação aqui,
+
+236
+00:13:40.160 --> 00:13:41.520
+porque se ele der um erro,
+
+237
+00:13:47.360 --> 00:13:48.800
+a gente está colocando ele aqui,
+
+238
+00:13:48.920 --> 00:13:52.400
+se der um erro aqui, eu vou ter o transaction,
+
+239
+00:13:52.520 --> 00:13:54.520
+eu vou tentar fazer o rollback.
+
+240
+00:13:56.260 --> 00:13:59.400
+Então, aqui eu vou fazer um...
+
+241
+00:14:04.860 --> 00:14:06.420
+Se eu tentar fazer o rollback,
+
+242
+00:14:11.060 --> 00:14:13.000
+esse rollback aqui seria o manual,
+
+243
+00:14:14.120 --> 00:14:16.600
+eu tenho que só tomar o devido cuidado.
+
+244
+00:14:16.720 --> 00:14:20.600
+Aqui eu vou colocar esse cara no outro método,
+
+245
+00:14:20.720 --> 00:14:24.200
+try, rollback.
+
+246
+00:14:27.400 --> 00:14:31.800
+E aí, a gente acaba fazendo isso aqui com o try.
+
+247
+00:14:32.340 --> 00:14:35.060
+Posso colocar um console error aqui,
+
+248
+00:14:35.200 --> 00:14:38.160
+só para saber o que aconteceu.
+
+249
+00:14:38.300 --> 00:14:41.060
+Aqui eu tento fazer esse rollback.
+
+250
+00:14:46.660 --> 00:14:48.540
+Porque se acontecer um erro aqui,
+
+251
+00:14:50.140 --> 00:14:52.340
+ou eu poderia saber se ele veio aqui dentro,
+
+252
+00:14:53.660 --> 00:14:56.340
+também acho que é possível fazer esse rollback.
+
+253
+00:14:56.460 --> 00:14:58.340
+Então, eu vou tentar fazer esse rollback.
+
+254
+00:14:58.340 --> 00:15:00.000
+Para saber se ele veio aqui dentro,
+
+255
+00:15:01.340 --> 00:15:03.000
+também acho que seria melhor.
+
+256
+00:15:11.540 --> 00:15:19.600
+If auto transaction igual a false.
+
+257
+00:15:20.240 --> 00:15:24.280
+Então, se ele entrar aqui, a gente vai colocá-lo como true.
+
+258
+00:15:25.480 --> 00:15:26.600
+Tem que ser com let.
+
+259
+00:15:29.340 --> 00:15:31.440
+E eu terei que ir lá para cima.
+
+260
+00:15:34.840 --> 00:15:36.680
+Então, eu coloco como true.
+
+261
+00:15:47.040 --> 00:15:54.240
+E aí, eu verifico se não é auto,
+
+262
+00:15:54.880 --> 00:15:56.140
+que eu vou fazer o rollback.
+
+263
+00:15:59.340 --> 00:16:00.340
+Pronto.
+
+264
+00:16:00.480 --> 00:16:04.080
+Eu sei que se ele não entrou aqui, o que eu tenho que fazer.
+
+265
+00:16:04.200 --> 00:16:06.480
+E mesmo assim, se eu não tiver o transaction aqui,
+
+266
+00:16:06.600 --> 00:16:08.080
+eu não corro o risco também de dar erro,
+
+267
+00:16:08.200 --> 00:16:09.680
+porque ele vai fazer a verificação.
+
+268
+00:16:09.800 --> 00:16:12.940
+Ele só vai executar o rollback se a variável existir.
+
+269
+00:16:13.080 --> 00:16:14.080
+Então, pronto.
+
+270
+00:16:15.480 --> 00:16:19.800
+Já está aqui, zero bala, o nosso Unit of Work.
+
+271
+00:16:19.940 --> 00:16:21.600
+A gente vai fazer o teste na próxima aula,
+
+272
+00:16:21.740 --> 00:16:24.880
+só para a gente poder validar esse funcionamento.
+
+273
+00:16:25.000 --> 00:16:26.400
+Então, pessoal, vamos seguir nossa saga.
+
+274
+00:16:26.540 --> 00:16:27.540
+É isso aí.
+
+275
+00:16:28.340 --> 00:16:29.400
+Até a próxima.
+

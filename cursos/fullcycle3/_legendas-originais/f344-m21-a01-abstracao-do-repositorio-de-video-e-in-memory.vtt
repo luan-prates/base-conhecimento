@@ -1,0 +1,638 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:01.500
+Salve, Deus! Beleza?
+
+2
+00:00:01.640 --> 00:00:04.600
+Continuamos aqui no nosso CodeFlix, nosso time do catálogo,
+
+3
+00:00:04.740 --> 00:00:08.000
+partindo agora para o repositório de vídeo.
+
+4
+00:00:08.740 --> 00:00:12.500
+Nós vamos responder, inclusive, várias dúvidas comuns
+
+5
+00:00:12.640 --> 00:00:14.400
+quando a gente está trabalhando com o DDD.
+
+6
+00:00:14.540 --> 00:00:17.500
+Agora que nós temos um agregado complexo,
+
+7
+00:00:17.640 --> 00:00:21.600
+como que a gente vai lidar ali com os objetos de valores?
+
+8
+00:00:21.740 --> 00:00:24.640
+Vai ser uma nova tabela? Vão ser novos campos e etc.?
+
+9
+00:00:25.100 --> 00:00:27.400
+Isso são dúvidas muito comuns
+
+10
+00:00:27.960 --> 00:00:33.140
+e que o domênio do design não vai responder nem o clean architecture.
+
+11
+00:00:33.860 --> 00:00:37.940
+Como a gente fala que essas literaturas não têm todas as respostas.
+
+12
+00:00:38.860 --> 00:00:43.200
+Por isso que elas são mais conhecimentos agregadores
+
+13
+00:00:43.700 --> 00:00:47.900
+para a nossa carreira do que algo que a gente deva venerar.
+
+14
+00:00:48.040 --> 00:00:50.100
+Isso tem que ficar bem claro na sua mente.
+
+15
+00:00:50.800 --> 00:00:55.640
+Então, nesse capítulo, nós vamos montar ali o repositório,
+
+16
+00:00:55.740 --> 00:00:57.300
+montar o modo do SQL Live,
+
+17
+00:00:57.440 --> 00:01:03.300
+discutir como que seria interessante modelar ali no banco de dados,
+
+18
+00:01:03.440 --> 00:01:06.400
+as tabelas, se é tabela, se é campo e tudo mais.
+
+19
+00:01:06.780 --> 00:01:08.500
+Então, você vai sair desse capítulo
+
+20
+00:01:08.640 --> 00:01:12.040
+já com várias dessas dúvidas esclarecidas.
+
+21
+00:01:12.180 --> 00:01:18.080
+Nessa aula, eu quero mostrar aquela abstração básica do repositório,
+
+22
+00:01:18.200 --> 00:01:23.440
+que a gente acaba criando uma interface para os parâmetros,
+
+23
+00:01:23.580 --> 00:01:25.000
+tem aquela questão do filtro
+
+24
+00:01:25.100 --> 00:01:26.740
+e também tem o repositório em memória.
+
+25
+00:01:26.860 --> 00:01:28.900
+Então, eu já quero deixar tudo isso pronto na aula.
+
+26
+00:01:29.040 --> 00:01:31.860
+Então, bora aqui para o VS Code, pessoal.
+
+27
+00:01:33.660 --> 00:01:35.940
+Então, aqui está o nosso vídeo repositório
+
+28
+00:01:36.060 --> 00:01:38.240
+que está lá dentro de domain
+
+29
+00:01:38.360 --> 00:01:40.100
+e dado que o que a gente tem em domain,
+
+30
+00:01:40.240 --> 00:01:44.360
+se a gente quiser começar a quebrar em pastas, não seria ruim.
+
+31
+00:01:45.000 --> 00:01:52.060
+Mas no nosso repositório, nós vamos conseguir filtrar os vídeos
+
+32
+00:01:52.160 --> 00:01:55.820
+e isso a gente está com o intuito aqui na parte administrativa.
+
+33
+00:01:56.220 --> 00:01:59.460
+Se eu estivesse lá na aplicação do assinante,
+
+34
+00:01:59.600 --> 00:02:01.920
+o nosso filtro tinha que ter uma descrição,
+
+35
+00:02:02.060 --> 00:02:06.500
+poderia ter outras coisas, na verdade, seria bom ter mais campos
+
+36
+00:02:06.620 --> 00:02:10.420
+para que o cliente conseguisse encontrar o que ele precisa.
+
+37
+00:02:10.560 --> 00:02:15.520
+Mas a gente vai filtrar contendo qualquer coisa no título,
+
+38
+00:02:15.660 --> 00:02:17.920
+se eu digitar a letrinha A, ele vai pesquisar
+
+39
+00:02:18.060 --> 00:02:21.220
+e eu posso pesquisar também pelos relacionados,
+
+40
+00:02:21.320 --> 00:02:23.320
+que é interessante para a gente poder lidar
+
+41
+00:02:23.460 --> 00:02:25.680
+principalmente no SQLite.
+
+42
+00:02:25.820 --> 00:02:28.860
+Então, nós temos aqui o vídeo Search Patterns,
+
+43
+00:02:28.980 --> 00:02:31.580
+que é a mesma coisa que a gente já fez aqui no curso,
+
+44
+00:02:31.720 --> 00:02:33.480
+mas agora com os relacionados,
+
+45
+00:02:33.620 --> 00:02:35.680
+lembrando que o filtro não é obrigatório,
+
+46
+00:02:35.820 --> 00:02:39.020
+então a gente coloca a interrogação aqui em Todos,
+
+47
+00:02:39.160 --> 00:02:42.020
+a interrogação, se eu quiser filtrar por todo mundo,
+
+48
+00:02:42.160 --> 00:02:44.280
+estou restringindo cada vez mais a minha busca.
+
+49
+00:02:44.420 --> 00:02:48.520
+Eu vou filtrar pelo filtro contendo o Categories IDs,
+
+50
+00:02:48.520 --> 00:02:51.180
+o General IDs e o Cast Members ID.
+
+51
+00:02:53.320 --> 00:02:57.280
+Como nós estamos validando com o input
+
+52
+00:02:57.420 --> 00:03:00.180
+os GIDs que estão vindo para cá,
+
+53
+00:03:00.320 --> 00:03:03.320
+então, a gente não precisa fazer nada aqui,
+
+54
+00:03:03.460 --> 00:03:06.880
+eu só hidrato, e ainda assim, se correr o risco
+
+55
+00:03:07.020 --> 00:03:08.880
+de chegar alguma coisa inválida,
+
+56
+00:03:09.020 --> 00:03:11.480
+ele vai lançar um erro aqui que a gente trata lá
+
+57
+00:03:11.620 --> 00:03:14.780
+com o exception filter que a gente já viu aqui no curso.
+
+58
+00:03:14.920 --> 00:03:16.480
+Então, no final das contas,
+
+59
+00:03:16.580 --> 00:03:19.280
+a gente pega aqui, converte todo mundo
+
+60
+00:03:20.080 --> 00:03:22.380
+que eu posso receber como string,
+
+61
+00:03:22.520 --> 00:03:24.940
+eu quero sempre tratar com objeto de valor
+
+62
+00:03:25.080 --> 00:03:27.720
+para a gente poder ter o nosso domínio sólido,
+
+63
+00:03:27.840 --> 00:03:29.480
+passa ali tudo para o filter,
+
+64
+00:03:29.620 --> 00:03:31.920
+então, sempre a gente vai ter o filter
+
+65
+00:03:32.040 --> 00:03:35.480
+na hora de criar ali o vídeo Search Pattern,
+
+66
+00:03:35.620 --> 00:03:37.780
+como a gente já fez para os outros.
+
+67
+00:03:37.920 --> 00:03:41.420
+Na hora de estabelecer aquele setter
+
+68
+00:03:41.540 --> 00:03:44.440
+para poder normalizar todas as informações,
+
+69
+00:03:45.440 --> 00:03:49.840
+a gente verifica ali se ele não veio como vazio,
+
+70
+00:03:49.980 --> 00:03:54.400
+se ele é diferente de objeto,
+
+71
+00:03:54.540 --> 00:03:58.880
+porque, nesse caso, se a gente não tiver alguma coisa,
+
+72
+00:03:59.000 --> 00:04:01.100
+ele vai ser nulo, caso contrário,
+
+73
+00:04:01.240 --> 00:04:02.700
+a gente vai testar todo mundo.
+
+74
+00:04:02.840 --> 00:04:04.280
+Agora, como eu tenho muitas propriedades,
+
+75
+00:04:04.400 --> 00:04:06.500
+a gente usa aquele Pattern,
+
+76
+00:04:06.640 --> 00:04:09.080
+eu costumo esquecer o nome dele,
+
+77
+00:04:09.940 --> 00:04:16.340
+é o Circuito Evaluation,
+
+78
+00:04:16.480 --> 00:04:18.740
+Short Circuit Evaluation.
+
+79
+00:04:23.720 --> 00:04:25.820
+Aqui fica fácil, não precisa ficar fazendo um monte de ifs,
+
+80
+00:04:25.940 --> 00:04:30.540
+então, verifico ali se tem alguma coisa na categoria,
+
+81
+00:04:30.680 --> 00:04:33.340
+então, a gente vai colocar, caso contrário,
+
+82
+00:04:33.480 --> 00:04:35.620
+eu vou descartar a mesma coisa para o gênero,
+
+83
+00:04:35.720 --> 00:04:39.360
+para o Cast Member e o título a mesma coisa.
+
+84
+00:04:40.720 --> 00:04:44.060
+Aí, eu verifico se eu tenho alguma coisa,
+
+85
+00:04:45.380 --> 00:04:46.480
+se eu não tiver, vai ser nulo,
+
+86
+00:04:46.620 --> 00:04:48.660
+se eu tiver, vai ser o próprio filter que eu estou gerando aqui
+
+87
+00:04:48.780 --> 00:04:51.580
+para poder facilitar na hora de fazer a verificação.
+
+88
+00:04:51.720 --> 00:04:55.020
+E na hora de fazer aqui o Search Result,
+
+89
+00:04:55.160 --> 00:04:57.420
+a gente vai retornar o vídeo mesmo,
+
+90
+00:04:57.560 --> 00:05:00.920
+então, não tem nada muito de novo
+
+91
+00:05:01.060 --> 00:05:03.060
+do que a gente já não viu aqui no curso
+
+92
+00:05:03.300 --> 00:05:06.720
+e tem ali a interface do Ivy de repositório.
+
+93
+00:05:06.860 --> 00:05:10.500
+O que vai ter de diferente no repositório em memória,
+
+94
+00:05:10.620 --> 00:05:12.700
+que, inclusive, eu já até criei a pastinha aqui,
+
+95
+00:05:12.820 --> 00:05:18.020
+infra, db, memory, vai ser a parte do filtro.
+
+96
+00:05:18.160 --> 00:05:22.900
+Como eu tenho várias coisas a serem analisadas
+
+97
+00:05:23.020 --> 00:05:24.100
+para poder filtrar,
+
+98
+00:05:24.220 --> 00:05:27.600
+então, dentro do método filter que eu estou passando todos os itens,
+
+99
+00:05:27.720 --> 00:05:29.600
+a gente vai ter as cláusulas.
+
+100
+00:05:29.720 --> 00:05:32.700
+Então, tem o ContainsTitle, ContainsCategoriesIDs,
+
+101
+00:05:32.760 --> 00:05:35.300
+ContainsGenresID,
+
+102
+00:05:35.440 --> 00:05:39.060
+então, aqui, na verdade, até é plural, não coloquei.
+
+103
+00:05:40.740 --> 00:05:42.200
+E aqui também está faltando.
+
+104
+00:05:42.840 --> 00:05:46.940
+Então, a gente vai pegar cada item e vai fazer a devida análise,
+
+105
+00:05:47.060 --> 00:05:51.800
+claro, vendo se eu estou querendo filtrar por aquilo,
+
+106
+00:05:51.940 --> 00:05:54.100
+caso contrário, ele nem vai fazer,
+
+107
+00:05:54.240 --> 00:05:56.540
+porque a gente está usando aqui o end.
+
+108
+00:05:57.400 --> 00:06:00.500
+Então, estou vendo se o termo que eu estou querendo pesquisar
+
+109
+00:06:00.500 --> 00:06:03.600
+está contido no título, fazendo lowercase,
+
+110
+00:06:03.740 --> 00:06:08.300
+e aí, os relacionados, a gente verifica se aquele item ali
+
+111
+00:06:08.440 --> 00:06:11.800
+tem algum dos categories IDs, ou GenresIDs,
+
+112
+00:06:11.940 --> 00:06:16.300
+ou CacheMembersIDs no vídeo em questão.
+
+113
+00:06:16.440 --> 00:06:18.640
+Aí, como são muitos,
+
+114
+00:06:19.700 --> 00:06:22.640
+eu fiz uma organização,
+
+115
+00:06:22.760 --> 00:06:26.000
+isso é que permitiria que o nosso filtro aumentasse,
+
+116
+00:06:26.400 --> 00:06:29.700
+e não é uma preocupação em ficar fazendo um código muito bom em memória,
+
+117
+00:06:29.840 --> 00:06:33.240
+mas nessa hora que a gente vai testando o nosso conhecimento,
+
+118
+00:06:33.960 --> 00:06:36.060
+eu criei aqui um mapa,
+
+119
+00:06:36.860 --> 00:06:42.440
+que vai ser uma coleção que vai ter o valor do filtro,
+
+120
+00:06:43.000 --> 00:06:46.440
+e o resultado, que vai ser um true ou falso,
+
+121
+00:06:46.560 --> 00:06:47.760
+que vai ser um booleano.
+
+122
+00:06:50.300 --> 00:06:55.100
+Então, eu vou filtrar pela posição zero,
+
+123
+00:06:55.240 --> 00:06:56.600
+ou seja, todo mundo que for true aqui,
+
+124
+00:06:56.740 --> 00:06:58.500
+significa que eu estou querendo filtrar.
+
+125
+00:06:59.500 --> 00:07:00.940
+Filtrei pela posição zero.
+
+126
+00:07:01.560 --> 00:07:05.440
+Aí, eu quero ver se o item que eu estou querendo filtrar,
+
+127
+00:07:05.560 --> 00:07:06.940
+que ele tem que retornar true,
+
+128
+00:07:07.060 --> 00:07:11.660
+eu posso usar o Avery do JavaScript,
+
+129
+00:07:11.800 --> 00:07:17.200
+porque vamos supor que somente esse aqui e esse aqui foram passados.
+
+130
+00:07:17.760 --> 00:07:21.000
+Então, só vai retornar true aqui,
+
+131
+00:07:21.140 --> 00:07:26.300
+se a posição um for true aqui e aqui.
+
+132
+00:07:29.060 --> 00:07:34.660
+Então, ele varre ali somente se for true
+
+133
+00:07:34.800 --> 00:07:36.240
+para todo mundo que foi passado.
+
+134
+00:07:36.860 --> 00:07:40.000
+O Apply Sort não mudou nada, então nós temos isso aqui,
+
+135
+00:07:40.140 --> 00:07:43.100
+e no teste em memória, que eu acrescentei,
+
+136
+00:07:43.240 --> 00:07:46.260
+é mais do que a gente viu também no curso,
+
+137
+00:07:46.400 --> 00:07:48.040
+apenas o test data build ali,
+
+138
+00:07:48.160 --> 00:07:50.300
+porque aqui eu não estou muito preocupado com as mídias,
+
+139
+00:07:50.440 --> 00:07:52.340
+então não tem filtro por mídia também,
+
+140
+00:07:52.460 --> 00:07:53.440
+então a gente pode criar sempre,
+
+141
+00:07:53.560 --> 00:07:56.240
+por isso que é interessante ter aquelas variações ali.
+
+142
+00:07:56.440 --> 00:07:59.500
+E eu tenho um método para poder filtrar ali por categorias IDs,
+
+143
+00:07:59.640 --> 00:08:03.000
+poderia criar para cada relacionamento,
+
+144
+00:08:03.140 --> 00:08:06.740
+porque o relacionamento acaba adicionando uma certa complexidade.
+
+145
+00:08:06.880 --> 00:08:11.100
+Eu fiz aqui uma filtragem por título e por categorias ID,
+
+146
+00:08:11.240 --> 00:08:14.580
+então a gente passa os dois somente no Apply Filter.
+
+147
+00:08:14.700 --> 00:08:17.180
+Tem um método também para ver dois relacionados.
+
+148
+00:08:18.300 --> 00:08:21.000
+Estou criando quatro categorias, um gênero.
+
+149
+00:08:21.140 --> 00:08:22.980
+Aí, a gente cria ali os vídeos,
+
+150
+00:08:23.120 --> 00:08:28.920
+veja que somente esse aqui vai ter o gênero que a gente passou,
+
+151
+00:08:29.040 --> 00:08:34.520
+os outros vão ser gerados pelo próprio test data builder,
+
+152
+00:08:34.640 --> 00:08:38.840
+então quando eu filtrar pela categoria e pelo gênero,
+
+153
+00:08:38.980 --> 00:08:42.980
+ele vai ter que retornar somente o 2, que é 0, 1 e 2.
+
+154
+00:08:43.440 --> 00:08:44.880
+Então, aqui já dá para a gente poder ver,
+
+155
+00:08:45.020 --> 00:08:48.380
+aí tem ali o Sort Param Null,
+
+156
+00:08:48.520 --> 00:08:52.220
+que é a questão de ordenar pelo created at de forma decrescente, enfim.
+
+157
+00:08:52.560 --> 00:08:55.560
+Então, aqui está o nosso repositório já pronto
+
+158
+00:08:55.980 --> 00:08:58.580
+para a gente poder chegar agora com o SQLite, pessoal.
+
+159
+00:08:58.720 --> 00:09:02.280
+Então, vamos seguir a nossa saga, é isso aí e até a próxima.
+

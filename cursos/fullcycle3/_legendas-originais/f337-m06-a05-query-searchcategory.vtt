@@ -1,0 +1,830 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:07.000
+Olá, seja muito bem-vindo a mais uma aula aqui do nosso curso. E na aula de hoje nós vamos expor, através da nossa API GraphQL, a busca de categoria.
+
+2
+00:00:07.000 --> 00:00:12.000
+Então, nós vamos primeiro, antes de implementarmos, entender como funciona o Search Category.
+
+3
+00:00:12.000 --> 00:00:16.000
+Nós vamos relembrar como funciona o Use Case e o Search Category, beleza?
+
+4
+00:00:16.000 --> 00:00:24.000
+Bom, para nós chamarmos esse Use Case, nós poderíamos pensar em criar uma query no nosso GraphQL, de forma a receber um input,
+
+5
+00:00:24.000 --> 00:00:32.000
+exatamente como nós temos aqui, do tipo Search Category Output, e nós poderíamos retornar também o Search List Output de categoria Model Output.
+
+6
+00:00:32.000 --> 00:00:39.000
+Então, nós simplesmente chamaríamos o nosso Use Case, passando o input que nós recebemos lá no GraphQL,
+
+7
+00:00:39.000 --> 00:00:48.000
+e retornaríamos o próprio Search List Output de categoria Model Output que o Use Case está retornando, tá?
+
+8
+00:00:48.000 --> 00:00:56.000
+Porém, nós precisamos pensar que agora nós estamos expondo as nossas informações, os nossos recursos, com um esquema pré-definido.
+
+9
+00:00:56.000 --> 00:01:04.000
+Então, o usuário consegue navegar através desse esquema, ele consegue ver os tipos dos dados que ele está recebendo e que ele está enviando também.
+
+10
+00:01:04.000 --> 00:01:13.000
+Então, se nós simplesmente fizéssemos isso, retornássemos um Search List Output de categoria Model Output, da forma como o Use Case retorna,
+
+11
+00:01:13.000 --> 00:01:23.000
+lá no esquema da nossa query nós teríamos um tipo mais ou menos assim, Search List Output of Category Model Output.
+
+12
+00:01:23.000 --> 00:01:28.000
+Então, eu acho que não é um nome muito legal para nós expormos, não é um tipo muito interessante para nós expormos, né?
+
+13
+00:01:28.000 --> 00:01:36.000
+É interessante nós seguirmos sempre as convenções, e como eu já expliquei, a convenção aqui, de acordo com a documentação do próprio Hot Chocolate,
+
+14
+00:01:36.000 --> 00:01:44.000
+é nós retornarmos o tipo, que seja de uma forma explícita, que diga de fato o que é aquela informação, com o sufixo de Payload, tá?
+
+15
+00:01:44.000 --> 00:01:54.000
+Então, nós vamos criar um DTO aqui no nosso projeto API, e nós vamos mapear o retorno do nosso Use Case para esse DTO,
+
+16
+00:01:54.000 --> 00:01:59.000
+para que a gente exponha o tipo correto, e dessa forma também nós ganhamos com independência, né?
+
+17
+00:01:59.000 --> 00:02:07.000
+Nós ganhamos com desacoplamento, nós temos um Adapter, um API Adapter, totalmente desacoplado na nossa camada de aplicação.
+
+18
+00:02:07.000 --> 00:02:14.000
+Nós podemos mudar a camada de aplicação e não ter interferência no nosso Adapter, no nosso API.
+
+19
+00:02:14.000 --> 00:02:20.000
+Então, vamos lá, deixa eu remover isso daqui, vamos voltar aqui para a camada de API, e nós teremos o seguinte,
+
+20
+00:02:20.000 --> 00:02:29.000
+aqui dentro de Categories, eu vou criar uma classe, que será a classe Search Category, com o nome da nossa Query,
+
+21
+00:02:29.000 --> 00:02:34.000
+e com o sufixo Payload, que é o padrão que nós estamos adotando, beleza?
+
+22
+00:02:34.000 --> 00:02:40.000
+E aqui nós vamos colocar as informações aqui da pasta Common, né? Deixa eu verificar aqui, não.
+
+23
+00:02:40.000 --> 00:02:43.000
+É aqui no Search List Output, nós vamos retornar essas informações.
+
+24
+00:02:43.000 --> 00:02:53.000
+Current Page, Per Page, Total e Items, sendo isso uma lista de Category Payload, como nós definimos aqui também no nosso projeto de API.
+
+25
+00:02:53.000 --> 00:03:01.000
+Porém, como essa estrutura aqui é compartilhada, nós vamos utilizar essa mesma estrutura para todas as demais entidades,
+
+26
+00:03:01.000 --> 00:03:06.000
+todos os demais recursos, nós vamos criar uma classe abstrata, assim como nós fizemos na camada de aplicação.
+
+27
+00:03:06.000 --> 00:03:19.000
+Então, nós vamos criar uma pasta Common, aqui dentro, dentro do projeto API, e nós teremos aqui uma classe chamada Search Payload.
+
+28
+00:03:19.000 --> 00:03:24.000
+Deixa eu copiar a definição dela, porque nós não precisamos nos preocupar, já que é muito simples, né?
+
+29
+00:03:24.000 --> 00:03:31.000
+Não precisa fazer aí propriedade a propriedade. Beleza, esse Search Payload, ele possui um tipo genérico,
+
+30
+00:03:31.000 --> 00:03:38.000
+ele recebe um tipo genérico T-Payload, e ele possui as propriedades Current Page, Per Page, Total e Items,
+
+31
+00:03:38.000 --> 00:03:45.000
+sendo esse Item um Read-Only List do tipo T-Payload. Perfeito, agora nós vamos voltar aqui em Search List Output,
+
+32
+00:03:45.000 --> 00:03:50.000
+na verdade não Search List Output, né? Nós vamos voltar para Search Category Payload,
+
+33
+00:03:50.000 --> 00:04:07.000
+e agora nós vamos estender Search Payload. Beleza, vamos importar aqui o Using, nós vamos colocar Category Payload.
+
+34
+00:04:07.000 --> 00:04:14.000
+Perfeito, e aqui nós não precisamos já definir mais muita coisa, né? Nós poderíamos simplesmente manter dessa forma,
+
+35
+00:04:14.000 --> 00:04:19.000
+e quando nós recebêssemos o retorno do nosso Use Case, nós faremos um mapeamento para esse Search Category Payload.
+
+36
+00:04:19.000 --> 00:04:25.000
+Porém, eu acho que seria muito mais interessante se nós tivéssemos um método estático aqui dentro, que já faça esse mapeamento.
+
+37
+00:04:25.000 --> 00:04:31.000
+Então, eu vou copiar a definição desse método também, para nós darmos uma olhada aqui e entendermos o que está acontecendo.
+
+38
+00:04:31.000 --> 00:04:35.000
+Então, é um método estático que retorna um próprio Search Category Payload,
+
+39
+00:04:35.000 --> 00:04:42.000
+e ele recebe um Search List Output de Category Model Output, que é justamente o tipo de retorno do nosso Use Case.
+
+40
+00:04:42.000 --> 00:04:46.000
+Então, nós simplesmente retornamos uma instância desse Search Category Payload,
+
+41
+00:04:46.000 --> 00:04:53.000
+com todas as informações conforme nós recebemos aqui no parâmetro de entrada do nosso From Search List Output,
+
+42
+00:04:53.000 --> 00:04:55.000
+e nós fazemos o mapeamento de cada um dos itens.
+
+43
+00:04:55.000 --> 00:05:00.000
+Nós transformamos cada um dos itens em Category Payload,
+
+44
+00:05:00.000 --> 00:05:05.000
+chamando o método From Category Model Output, que nós já implementamos nas aulas anteriores.
+
+45
+00:05:05.000 --> 00:05:10.000
+Beleza? Então, nós já temos aqui agora os nossos Payloads, né?
+
+46
+00:05:11.000 --> 00:05:14.000
+Bom, então vamos lá. Vamos criar agora a nossa Query, né?
+
+47
+00:05:14.000 --> 00:05:20.000
+Nós vamos ter, na verdade, uma classe chamada Category Queries,
+
+48
+00:05:20.000 --> 00:05:24.000
+onde nós vamos implementar todas as Queries relacionadas à categoria.
+
+49
+00:05:24.000 --> 00:05:27.000
+Aqui, no nosso caso, nós vamos ter somente uma Query, tá?
+
+50
+00:05:27.000 --> 00:05:33.000
+Nós vamos ter o método assíncrono, claro, estamos trabalhando sempre com métodos assíncronos,
+
+51
+00:05:33.000 --> 00:05:38.000
+e nós vamos retornar a classe que nós acabamos de criar, Search Category Payload.
+
+52
+00:05:38.000 --> 00:05:43.000
+Nós chamaremos de Get Categories Async.
+
+53
+00:05:44.000 --> 00:05:52.000
+E, relembrando, o Hot Chocolate, ele remove esse prefixo Get, e ele remove também o sufixo Async.
+
+54
+00:05:52.000 --> 00:05:56.000
+Então, ele vai expor esse recurso, essa Query, esse Field, né?
+
+55
+00:05:56.000 --> 00:06:01.000
+Trazendo para a nomenclatura do GraphQL, como Categories, sendo o C com letra minúscula.
+
+56
+00:06:01.000 --> 00:06:06.000
+E aqui nós poderíamos receber o Search Category Input,
+
+57
+00:06:06.000 --> 00:06:08.000
+assim como nós temos lá no nosso Use Case,
+
+58
+00:06:08.000 --> 00:06:14.000
+mas eu acho que seria muito mais interessante se nós passássemos os parâmetros individualmente, tá?
+
+59
+00:06:14.000 --> 00:06:18.000
+Eu acho que não faz muito sentido nós criarmos uma instância de Input para passar aqui dentro.
+
+60
+00:06:18.000 --> 00:06:22.000
+Acho que faz sentido nós passarmos cada uma das propriedades de forma individual,
+
+61
+00:06:22.000 --> 00:06:25.000
+até porque cada uma delas já possui valores default.
+
+62
+00:06:25.000 --> 00:06:26.000
+Então, vamos lá.
+
+63
+00:06:26.000 --> 00:06:31.000
+Nós teremos aqui o Page, o parâmetro Page, que tem o valor default 1,
+
+64
+00:06:31.000 --> 00:06:39.000
+parâmetro PerPage, do tipo Int, PerPage, opa, deixa eu ajustar aqui,
+
+65
+00:06:39.000 --> 00:06:42.000
+que possui o valor padrão 10.
+
+66
+00:06:42.000 --> 00:06:48.000
+Nós vamos ter também o Search, que é o termo de busca, que possui o valor padrão vazio.
+
+67
+00:06:48.000 --> 00:06:54.000
+O Sort, que vai indicar qual é o campo que será utilizado para ordenação, que também possui o valor vazio.
+
+68
+00:06:54.000 --> 00:06:57.000
+Nós temos o SearchOrder.
+
+69
+00:06:57.000 --> 00:07:00.000
+E uma coisa interessante é que nós podemos especificar enums também,
+
+70
+00:07:00.000 --> 00:07:04.000
+como parâmetros, como argumentos de cada um dos nossos fields,
+
+71
+00:07:04.000 --> 00:07:07.000
+e esses enums eles estarão explícitos lá no esquema.
+
+72
+00:07:07.000 --> 00:07:12.000
+Então, ele vai nos obrigar a utilizar simplesmente aqueles valores já pré-definidos, tá?
+
+73
+00:07:12.000 --> 00:07:14.000
+Os valores pré-definidos desse enum.
+
+74
+00:07:14.000 --> 00:07:22.000
+Agora nós teremos o parâmetro Direction, que terá o valor default como ascendente.
+
+75
+00:07:22.000 --> 00:07:28.000
+Nós teremos também o nosso CancellationToken,
+
+76
+00:07:28.000 --> 00:07:34.000
+que possui o valor default, né, nós precisamos passar um argumento aqui, um valor default na verdade,
+
+77
+00:07:34.000 --> 00:07:41.000
+uma vez que os valores anteriores, os parâmetros anteriores também possuem um valor default.
+
+78
+00:07:41.000 --> 00:07:45.000
+E nós precisamos do nosso serviço, né, para o nosso serviço nós não temos uma instância padrão,
+
+79
+00:07:45.000 --> 00:07:50.000
+uma instância default, portanto nós precisamos defini-la como sendo o primeiro argumento.
+
+80
+00:07:50.000 --> 00:07:53.000
+Então nós vamos colocar aqui como Service,
+
+81
+00:07:53.000 --> 00:07:56.000
+vamos passar aqui Mediator,
+
+82
+00:07:56.000 --> 00:08:00.000
+Mediator, através do Mediator nós vamos invocar o nosso UseCase.
+
+83
+00:08:00.000 --> 00:08:03.000
+E beleza, nós já temos aqui a definição do nosso field, né,
+
+84
+00:08:03.000 --> 00:08:08.000
+com todos os parâmetros que esse field necessita, todos eles opcionais.
+
+85
+00:08:08.000 --> 00:08:10.000
+Então vamos lá, primeiro nós precisamos criar um input,
+
+86
+00:08:10.000 --> 00:08:16.000
+nós vamos criar um SearchCategoryInput, beleza,
+
+87
+00:08:16.000 --> 00:08:22.000
+o primeiro argumento é o Page, depois o PerPage, depois o Search, depois o Sort,
+
+88
+00:08:22.000 --> 00:08:27.000
+e por fim, opa, Sort,
+
+89
+00:08:27.000 --> 00:08:32.000
+Sort, beleza, e por fim o Direction.
+
+90
+00:08:32.000 --> 00:08:38.000
+Beleza, agora com o input em mãos, nós já podemos chamar o nosso Output.
+
+91
+00:08:38.000 --> 00:08:42.000
+Através de uma chamada assíncrona, nós vamos colocar Await,
+
+92
+00:08:42.000 --> 00:08:47.000
+Mediator, Send, Input e Cancellation Token.
+
+93
+00:08:47.000 --> 00:08:49.000
+Ótimo.
+
+94
+00:08:49.000 --> 00:08:53.000
+E agora basta nós mapearmos esse Output, que é do tipo
+
+95
+00:08:53.000 --> 00:08:56.000
+SearchListOutput de CategoryModelOutput,
+
+96
+00:08:56.000 --> 00:08:59.000
+para o nosso tipo de retorno, SearchCategoryPayload.
+
+97
+00:08:59.000 --> 00:09:04.000
+Vamos lá, Return, Search, CategoryPayload,
+
+98
+00:09:04.000 --> 00:09:08.000
+FromSearchListOutput, e nós passamos o Output aqui dentro.
+
+99
+00:09:08.000 --> 00:09:12.000
+E é isso, nós já temos a nossa query definida para a nossa API.
+
+100
+00:09:12.000 --> 00:09:16.000
+Porém, como nós fizemos para a classe CategoryMutations,
+
+101
+00:09:16.000 --> 00:09:19.000
+nós também precisamos passar aqui dentro de Program,
+
+102
+00:09:19.000 --> 00:09:22.000
+nós precisamos especificar que essa é uma classe que será utilizada para
+
+103
+00:09:22.000 --> 00:09:24.000
+expor as nossas queries, tá?
+
+104
+00:09:24.000 --> 00:09:26.000
+Porém, aqui nós temos um problema, né?
+
+105
+00:09:26.000 --> 00:09:29.000
+Nós primeiro estamos adicionando aqui um QueryType Query,
+
+106
+00:09:29.000 --> 00:09:32.000
+que foi o nosso HelloWorld que nós criamos,
+
+107
+00:09:32.000 --> 00:09:35.000
+e nós não conseguimos expor outro tipo
+
+108
+00:09:35.000 --> 00:09:38.000
+através desse método AddQueryType, tá?
+
+109
+00:09:38.000 --> 00:09:40.000
+Então, o que nós podemos fazer?
+
+110
+00:09:40.000 --> 00:09:43.000
+Eu vou remover esse cara aqui, até porque nós não estamos utilizando,
+
+111
+00:09:43.000 --> 00:09:46.000
+então eu vou até excluir esse query aqui.
+
+112
+00:09:46.000 --> 00:09:50.000
+Eu poderia agora colocar o tipo CategoryQueries,
+
+113
+00:09:50.000 --> 00:09:53.000
+porém nós teremos depois queries para as outras entidades também,
+
+114
+00:09:53.000 --> 00:09:55.000
+então não faz muito sentido, né?
+
+115
+00:09:55.000 --> 00:09:57.000
+Aqui eu vou deixar em branco, sem nenhum tipo.
+
+116
+00:09:57.000 --> 00:10:01.000
+Para a mutação, eu vou deixar em branco também,
+
+117
+00:10:01.000 --> 00:10:04.000
+e o que nós podemos fazer é chamar o Add,
+
+118
+00:10:05.000 --> 00:10:10.000
+TypeExtension, e aí nós vamos passar CategoryQueries,
+
+119
+00:10:12.000 --> 00:10:15.000
+e nós vamos chamar de novo TypeExtension,
+
+120
+00:10:15.000 --> 00:10:20.000
+passando CategoryMutations.
+
+121
+00:10:22.000 --> 00:10:25.000
+Beleza, e aqui nós já não temos mais nenhum problema, tá?
+
+122
+00:10:25.000 --> 00:10:28.000
+Porém, para que isso funcione, nós precisamos passar aqui
+
+123
+00:10:28.000 --> 00:10:33.000
+uma annotation para especificar se é do tipo Query ou do tipo Mutation.
+
+124
+00:10:33.000 --> 00:10:34.000
+Então, vamos lá.
+
+125
+00:10:34.000 --> 00:10:39.000
+Para o Get, ou melhor dizendo, para a classe CategoryQueries,
+
+126
+00:10:39.000 --> 00:10:41.000
+nós vamos adicionar essa anotação aqui,
+
+127
+00:10:41.000 --> 00:10:45.000
+ExtendObjectType com OperationTypeNamesQuery,
+
+128
+00:10:45.000 --> 00:10:49.000
+e nós teremos aqui algo semelhante para a Mutation,
+
+129
+00:10:49.000 --> 00:10:51.000
+CategoryMutations, porém aqui ao invés de Query,
+
+130
+00:10:51.000 --> 00:10:54.000
+nós vamos colocar Mutation, e é isso.
+
+131
+00:10:54.000 --> 00:10:57.000
+Deixa eu remover esse using que não está sendo utilizado aqui dentro.
+
+132
+00:10:57.000 --> 00:11:02.000
+Aqui no Query nós temos também alguns usings que não estão sendo utilizados,
+
+133
+00:11:02.000 --> 00:11:07.000
+e agora basta nós executarmos a nossa aplicação
+
+134
+00:11:07.000 --> 00:11:09.000
+e verificarmos se está funcionando, tá?
+
+135
+00:11:09.000 --> 00:11:15.000
+Lembrando que nós precisamos ter o nosso Elasticsearch já rodando no Docker.
+
+136
+00:11:15.000 --> 00:11:17.000
+Beleza, a aplicação compilou, já iniciou aqui,
+
+137
+00:11:17.000 --> 00:11:20.000
+nós vamos simplesmente esperar que o navegador se abra
+
+138
+00:11:20.000 --> 00:11:24.000
+para que a gente consiga navegar pelo schema da nossa API GraphQL.
+
+139
+00:11:27.000 --> 00:11:29.000
+Perfeito, acabou de se abrir aqui.
+
+140
+00:11:30.000 --> 00:11:32.000
+Nós temos já um documento criado,
+
+141
+00:11:32.000 --> 00:11:35.000
+conforme as Queries que nós fizemos na aula anterior,
+
+142
+00:11:35.000 --> 00:11:38.000
+na verdade não as Queries, mas as Mutations que nós executamos.
+
+143
+00:11:38.000 --> 00:11:41.000
+Vamos dar uma olhada agora em SchemaDefinition, tá?
+
+144
+00:11:41.000 --> 00:11:45.000
+Agora nós temos um TypeQuery que possui um field Categories
+
+145
+00:11:45.000 --> 00:11:49.000
+que espera todos esses parâmetros, um Page com valor default 1,
+
+146
+00:11:49.000 --> 00:11:53.000
+então o interessante também é que nós recebemos os valores defaults aqui no schema.
+
+147
+00:11:53.000 --> 00:11:55.000
+Nós expomos esses valores defaults,
+
+148
+00:11:55.000 --> 00:11:59.000
+PerPage, Search, Sort e Direction,
+
+149
+00:11:59.000 --> 00:12:03.000
+como eu já disse, expondo também o nosso enum,
+
+150
+00:12:03.000 --> 00:12:06.000
+que tem o valor ASCII como valor padrão,
+
+151
+00:12:06.000 --> 00:12:08.000
+porém aceita ASCII ou DESCII.
+
+152
+00:12:08.000 --> 00:12:11.000
+Nós temos as mutações que nós já definimos,
+
+153
+00:12:11.000 --> 00:12:13.000
+o Sort é a categoria Payload que nós acabamos de definir,
+
+154
+00:12:13.000 --> 00:12:17.000
+que possui um QueryPage, um PerPage, um Total e um Items
+
+155
+00:12:17.000 --> 00:12:19.000
+do tipo Array de categoria Payload.
+
+156
+00:12:19.000 --> 00:12:21.000
+E aqui nós temos também, eu esqueci de mencionar,
+
+157
+00:12:21.000 --> 00:12:24.000
+que a nossa Query retorna o SortCategoryPayload,
+
+158
+00:12:24.000 --> 00:12:27.000
+que é justamente esse tipo que nós acabamos de mencionar aqui.
+
+159
+00:12:27.000 --> 00:12:31.000
+Então é isso, nós já temos o nosso schema da forma como nós queríamos,
+
+160
+00:12:31.000 --> 00:12:33.000
+agora nós vamos criar a nossa Query, né?
+
+161
+00:12:33.000 --> 00:12:34.000
+Vamos lá.
+
+162
+00:12:34.000 --> 00:12:38.000
+Vamos definir aqui Categories, o nome do nosso field,
+
+163
+00:12:38.000 --> 00:12:44.000
+nós precisamos passar os campos que nós desejamos receber como retorno,
+
+164
+00:12:44.000 --> 00:12:45.000
+eu não vou passar nenhum argumento,
+
+165
+00:12:45.000 --> 00:12:48.000
+vou deixar todos os argumentos com os valores padrões,
+
+166
+00:12:48.000 --> 00:12:50.000
+com os valores default,
+
+167
+00:12:50.000 --> 00:12:55.000
+e eu quero receber aqui o Total e o Items.
+
+168
+00:12:55.000 --> 00:12:59.000
+E o Items eu quero receber o Id e o nome.
+
+169
+00:12:59.000 --> 00:13:02.000
+Vamos rodar aqui para verificar se vai funcionar.
+
+170
+00:13:02.000 --> 00:13:05.000
+E beleza, funcionou, nós recebemos aqui Categories,
+
+171
+00:13:05.000 --> 00:13:09.000
+nós não temos nenhum item na nossa tabela,
+
+172
+00:13:09.000 --> 00:13:11.000
+no nosso índice lá no Elasticsearch,
+
+173
+00:13:11.000 --> 00:13:14.000
+e nós temos, claro, o nosso Array vazio aqui dentro.
+
+174
+00:13:14.000 --> 00:13:16.000
+Então nós vamos chamar o SaveCategory,
+
+175
+00:13:16.000 --> 00:13:19.000
+beleza, nós salvamos aqui uma nova categoria,
+
+176
+00:13:19.000 --> 00:13:21.000
+agora se nós rodarmos a nossa Query,
+
+177
+00:13:21.000 --> 00:13:25.000
+agora nós temos aqui um total de itens,
+
+178
+00:13:25.000 --> 00:13:28.000
+que é 1, nós temos simplesmente o item, nós acabamos de salvá-lo,
+
+179
+00:13:28.000 --> 00:13:32.000
+e nós recebemos a informação conforme nós pedimos.
+
+180
+00:13:32.000 --> 00:13:35.000
+Vamos só adicionar alguns outros campos aqui para nós verificarmos,
+
+181
+00:13:35.000 --> 00:13:39.000
+vou colocar o PerPage e o Total.
+
+182
+00:13:39.000 --> 00:13:41.000
+O Total nós já tínhamos, né?
+
+183
+00:13:41.000 --> 00:13:43.000
+Então deixa eu remover aqui o Total.
+
+184
+00:13:44.000 --> 00:13:50.000
+Beleza, deixa eu trazer também a Descrição e o IsActive.
+
+185
+00:13:50.000 --> 00:13:55.000
+Vou rodar, perfeito, nós temos aqui o resultado conforme nós esperávamos.
+
+186
+00:13:55.000 --> 00:13:58.000
+Eu vou colocar um parâmetro de busca aqui, um Search,
+
+187
+00:13:58.000 --> 00:14:02.000
+onde eu vou colocar Horror,
+
+188
+00:14:02.000 --> 00:14:06.000
+deixa eu colocar entre aspas duplas, beleza.
+
+189
+00:14:06.000 --> 00:14:10.000
+Quando eu executo, eu recebo a mesma informação,
+
+190
+00:14:10.000 --> 00:14:12.000
+porém se eu colocar alguma coisa aqui bem diferente,
+
+191
+00:14:12.000 --> 00:14:16.000
+um Action, por exemplo, aí eu não vou ter nenhum resultado, certo?
+
+192
+00:14:16.000 --> 00:14:18.000
+Deixa eu remover esse Search,
+
+193
+00:14:18.000 --> 00:14:27.000
+nós podemos também colocar o Page 2 e o PerPage 5, por exemplo.
+
+194
+00:14:27.000 --> 00:14:31.000
+Vou rodar aqui, nós temos um total de 1 item,
+
+195
+00:14:31.000 --> 00:14:33.000
+que deu Match na nossa busca,
+
+196
+00:14:33.000 --> 00:14:36.000
+porém nós não temos nenhum item aqui retornado no nosso Array,
+
+197
+00:14:36.000 --> 00:14:38.000
+porque nós pedimos pela página 2.
+
+198
+00:14:38.000 --> 00:14:40.000
+Se nós pedimos pela página 1,
+
+199
+00:14:40.000 --> 00:14:44.000
+aí sim nós recebemos o item conforme nós pedimos, né?
+
+200
+00:14:44.000 --> 00:14:46.000
+Então, aparentemente tudo funcionando,
+
+201
+00:14:46.000 --> 00:14:49.000
+nós estamos simplesmente fazendo um proxy para o nosso Use Case,
+
+202
+00:14:49.000 --> 00:14:53.000
+e nós criamos alguns DTOs para adequar o schema
+
+203
+00:14:53.000 --> 00:14:55.000
+para ficar de acordo com as convenções.
+
+204
+00:14:55.000 --> 00:14:58.000
+Então é isso, nós acabamos de criar o nosso Search Category,
+
+205
+00:14:58.000 --> 00:15:01.000
+expondo ele através da nossa API GraphQL.
+
+206
+00:15:01.000 --> 00:15:03.000
+Eu espero que você esteja gostando,
+
+207
+00:15:03.000 --> 00:15:05.000
+vejo você na nossa próxima aula.
+

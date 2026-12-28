@@ -1,0 +1,962 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.260
+Pessoal, vamos implementar agora o nosso use case de save video, tá bom?
+
+2
+00:00:04.420 --> 00:00:09.240
+É só lembrando que ele entra aqui, ele vai ser chamado pelo nosso Kafka Consumer, tá bom?
+
+3
+00:00:09.800 --> 00:00:15.120
+Que vai ter consumido uma mensagem de que um vídeo foi criado ou atualizado lá no nosso banco de dados.
+
+4
+00:00:15.700 --> 00:00:18.980
+Aí a mensagem foi gerada e enviada para o tópico certo do Kafka.
+
+5
+00:00:18.980 --> 00:00:23.020
+E esse Consumer vai estar realmente consumindo as mensagens desse tópico.
+
+6
+00:00:26.340 --> 00:00:28.120
+É interessante, a gente pode escolher a nossa estratégia se a gente quer consumir apenas o ID do
+
+7
+00:00:28.120 --> 00:00:30.200
+vídeo, por exemplo, e trazer todos os
+
+8
+00:00:30.200 --> 00:00:31.780
+dados a partir da requisição HTTP
+
+9
+00:00:31.780 --> 00:00:34.180
+ou a abordagem que eu escolhi, que é o seguinte
+
+10
+00:00:34.180 --> 00:00:36.320
+nesse payload da mudança que aconteceu
+
+11
+00:00:36.320 --> 00:00:38.180
+no nosso banco de dados, a gente realmente
+
+12
+00:00:38.180 --> 00:00:39.940
+tem os dados mais atuais do vídeo
+
+13
+00:00:39.940 --> 00:00:42.000
+só que não contém os dados
+
+14
+00:00:42.000 --> 00:00:48.600
+relacionais dele com outras entidades, como a tabela de banner, a tabela de cast member, gêneros e categorias, tá bom?
+
+15
+00:00:48.920 --> 00:00:53.960
+Então, os dados que forem do vídeo, eu posso sim utilizar o que vem do payload, beleza?
+
+16
+00:00:54.560 --> 00:00:59.400
+E depois fazer a minha requisição HTTP para pegar somente esses dados relacionais,
+
+17
+00:00:59.460 --> 00:01:03.340
+que é como eu estou chamando, categorias, cast members, gêneros e banner, tudo bem?
+
+18
+00:01:05.720 --> 00:01:05.920
+Então, essa vai ser a nossa estratégia, basicamente.
+
+19
+00:01:07.340 --> 00:01:07.720
+Não vai ser um use case muito complicado.
+
+20
+00:01:09.160 --> 00:01:09.620
+Eu só queria deixar isso aqui claro com você.
+
+21
+00:01:12.480 --> 00:01:12.580
+E a gente não vai implementar essa API de vídeo data, tá bom?
+
+22
+00:01:16.000 --> 00:01:17.940
+O que a gente vai fazer é criar como se fosse um fake HTTP client e retorna uma resposta padrão.
+
+23
+00:01:18.040 --> 00:01:19.920
+A gente vai definir essa resposta lá como JSON padrão.
+
+24
+00:01:26.740 --> 00:01:27.040
+E futuramente a gente poderia importar a biblioteca que contém o Codeflix, Client ou algo do tipo.
+
+25
+00:01:31.760 --> 00:01:32.400
+Acho que vai fazer mais sentido quando a gente definir aqui as interfaces e começar realmente a colocar a mão na massa.
+
+26
+00:01:34.500 --> 00:01:34.940
+Então, vamos lá para o nosso... Opa, peraí.
+
+27
+00:01:37.100 --> 00:01:37.960
+Vamos lá para a nossa aplicação.
+
+28
+00:01:39.600 --> 00:01:40.500
+Eu vou criar aqui um novo caso de uso.
+
+29
+00:01:43.220 --> 00:01:46.540
+E vai ser o SaveVideo, tá bom? Eu estou chamando de Save porque tanto a criação quanto a atualização
+
+30
+00:01:46.540 --> 00:01:49.920
+o consumer vai chamar esse caso de uso aqui, beleza?
+
+31
+00:01:50.300 --> 00:01:52.340
+Então a gente vai ter a classe SaveVideo
+
+32
+00:01:52.340 --> 00:01:55.460
+e aí vai ter um init, como sempre
+
+33
+00:01:55.460 --> 00:01:58.760
+e ele vai receber agora duas coisas
+
+34
+00:01:58.760 --> 00:02:01.620
+uma delas vai ser, claro, o VideoRepository
+
+35
+00:02:01.620 --> 00:02:02.940
+que ele realmente precisa
+
+36
+00:02:02.940 --> 00:02:08.560
+e a outra vai ser o que eu estou chamando de CodeFlixClient, tá bom? Que a gente vai criar depois essa interface,
+
+37
+00:02:09.020 --> 00:02:14.660
+vai ser um CodeFlixClient aqui, a nossa classe, e ele vai fazer .repository
+
+38
+00:02:14.660 --> 00:02:18.580
+igual a repository, como sempre, né? Essa injeção de dependência, e vocês vão ver
+
+39
+00:02:18.580 --> 00:02:19.980
+a questão toda.
+
+40
+00:02:22.440 --> 00:02:26.620
+E o legal de fazer isso, como sempre, é que facilita a gente escrever testes unitários
+
+41
+00:02:26.620 --> 00:02:29.740
+inclusive, tendo essa interface bem definida
+
+42
+00:02:29.740 --> 00:02:33.380
+facilita muito a gente a simplesmente ignorar
+
+43
+00:02:33.380 --> 00:02:35.680
+como que esse cliente vai ser implementado
+
+44
+00:02:35.680 --> 00:02:38.420
+e se a gente mudar de usar HTTP para usar um GraphQL
+
+45
+00:02:38.420 --> 00:02:40.900
+ou usar, não sei, uma chamada ali por gRPC
+
+46
+00:02:40.900 --> 00:02:45.000
+não tem problema, desde que ele siga a nossa interface, tá bom?
+
+47
+00:02:45.000 --> 00:02:50.000
+Então a gente vai definir aqui uma interface, vai definir, por exemplo, deixa eu inclusive já ter a tela aqui
+
+48
+00:02:50.000 --> 00:02:55.000
+salvando as nossas anotações, a gente pode jogar depois ela para um outro lugar, mas basicamente
+
+49
+00:02:55.000 --> 00:03:00.000
+essa interface que eu tenho, beleza? E deixa eu pegar os nossos DTOs também, que eu não quero
+
+50
+00:03:00.000 --> 00:03:05.260
+ficar aqui digitando um monte de DTOs para vocês. Deixa eu buscar aqui rapidinho.
+
+51
+00:03:06.700 --> 00:03:07.400
+Aqui, DTOs.
+
+52
+00:03:07.840 --> 00:03:08.100
+Perfeito.
+
+53
+00:03:09.780 --> 00:03:10.420
+Vou copiar e colar aqui por enquanto.
+
+54
+00:03:12.460 --> 00:03:13.520
+Depois a gente muda o lugar, tá bem?
+
+55
+00:03:13.920 --> 00:03:14.020
+Olha só.
+
+56
+00:03:14.880 --> 00:03:15.380
+Então, o que eu fiz aqui?
+
+57
+00:03:19.120 --> 00:03:22.940
+Eu criei classes, data models, que representam, ou seja, DTOs, que representam a resposta que vem dessa minha API.
+
+58
+00:03:28.220 --> 00:03:32.220
+Geralmente, essas classes estariam implementadas na própria documentação do cliente que a gente estivesse utilizando. Então basicamente
+
+59
+00:03:32.220 --> 00:03:35.440
+eu vou utilizar aqui só para a gente ter uma tipagem certinha da nossa interface
+
+60
+00:03:35.440 --> 00:03:40.260
+então basicamente eu vou ter um CategoryResponse com ID, Name, Description, CastMembersPonse
+
+61
+00:03:40.260 --> 00:03:45.900
+com ID, Name e Type, GenResp, com id name banner response, com name
+
+62
+00:03:45.900 --> 00:03:47.900
+e raw location aqui, e aqui o
+
+63
+00:03:47.900 --> 00:03:49.720
+raw location é porque o banner, se eu não me engano
+
+64
+00:03:49.720 --> 00:03:51.800
+lá no nosso outro objeto, ele realmente
+
+65
+00:03:51.800 --> 00:03:54.040
+só tinha a raw location, ele não era encoded
+
+66
+00:03:54.040 --> 00:03:55.900
+quem era encoded eram os objetos
+
+67
+00:03:55.900 --> 00:03:57.560
+de mídia, tá bom? tipo vídeo
+
+68
+00:03:57.560 --> 00:04:00.020
+então o vídeo você poderia ter o raw e o encoded
+
+69
+00:04:00.020 --> 00:04:02.100
+location, ou no nosso caso
+
+70
+00:04:02.100 --> 00:04:06.080
+para a nossa API final a gente poderia retornar só o encoded, então por isso que está o
+
+71
+00:04:06.080 --> 00:04:08.000
+role aqui, esse rate está aqui, eu vou
+
+72
+00:04:08.000 --> 00:04:09.320
+só importar de outro lugar
+
+73
+00:04:09.320 --> 00:04:12.100
+e aqui eu basicamente criei como
+
+74
+00:04:12.100 --> 00:04:14.100
+que seria uma resposta desse nosso cliente
+
+75
+00:04:15.020 --> 00:04:16.140
+e aqui embaixo está com o nosso
+
+76
+00:04:16.140 --> 00:04:18.040
+code fix client, importa de
+
+77
+00:04:18.040 --> 00:04:19.480
+abc porque ele é abstrato
+
+78
+00:04:19.480 --> 00:04:26.200
+e tem o método abstrato, no nosso caso, por exemplo, é o getVideo, tá bom? E aí aqui você pode ver que eu tenho esse videoResponse,
+
+79
+00:04:26.800 --> 00:04:28.900
+e já está todo tipado direitinho, perfeito?
+
+80
+00:04:29.660 --> 00:04:32.080
+Inclusive aqui eu percebi que esse listDict está errado, tá?
+
+81
+00:04:32.140 --> 00:04:34.680
+Aqui você pode colocar já categoryResponse,
+
+82
+00:04:35.380 --> 00:04:37.320
+aqui você pode colocar castMemberResponse,
+
+83
+00:04:37.560 --> 00:04:39.180
+e aqui você pode colocar o jamResponse,
+
+84
+00:04:47.240 --> 00:04:47.820
+e aqui bannerResponse, sem problema algum. Beleza? Então, com isso, a gente está aqui com a nossa tipagem certinha,
+
+85
+00:04:53.280 --> 00:04:53.480
+a gente tem que importar o nosso VideoRepository, nosso CodeFlix está definido, e a gente vai, efetivamente,
+
+86
+00:04:58.300 --> 00:04:58.640
+para a implementação do nosso UseCase. Vai ser algo muito, muito simples.
+
+87
+00:05:06.360 --> 00:05:08.240
+A gente vai ter um Execute, um Input, um SaveVideoInputs, e mais mais uma vez vamos criar também essa classe e o que é o saveVideoInput?
+
+88
+00:05:08.360 --> 00:05:11.740
+lembrando que ele vai ser chamado a partir do nosso consumer
+
+89
+00:05:11.740 --> 00:05:15.920
+para salvar um vídeo, o mínimo que eu preciso são os dados do vídeo
+
+90
+00:05:15.920 --> 00:05:19.340
+que não são relacionais, então eu preciso desses dados aqui
+
+91
+00:05:19.340 --> 00:05:22.660
+id, título, launch, year, rating, active
+
+92
+00:05:22.660 --> 00:05:26.760
+então eu já tenho aqui esse DTO pronto também, olha, o save video input,
+
+93
+00:05:27.120 --> 00:05:31.280
+olha, id, title, launch year, rating, created ads, updated ads, executive.
+
+94
+00:05:31.880 --> 00:05:37.160
+Então, todos esses dados, eles já vêm para a gente, inclusive, através do lado do nosso consumer, tá bom?
+
+95
+00:05:37.280 --> 00:05:43.180
+Então, mas, lembrando, caso a application layer, ela é agnóstica,
+
+96
+00:05:43.220 --> 00:05:46.120
+ela não sabe que ela está sendo chamada por um consumer, mas ela sabe
+
+97
+00:05:46.120 --> 00:05:48.080
+que os dados do vídeo que são não relacionais
+
+98
+00:05:48.640 --> 00:05:50.140
+eu só consigo, eu tenho que
+
+99
+00:05:50.140 --> 00:05:52.320
+passar para a minha camada de aplicação
+
+100
+00:05:52.320 --> 00:05:54.320
+e a gente escolheu
+
+101
+00:05:54.320 --> 00:05:56.160
+fazer assim e os dados relacionais
+
+102
+00:05:56.160 --> 00:05:57.800
+buscar através de uma chamada HTTP
+
+103
+00:05:57.800 --> 00:05:59.960
+pode ser que faça sentido
+
+104
+00:05:59.960 --> 00:06:02.060
+você escolher que é não, o input é apenas o
+
+105
+00:06:02.060 --> 00:06:06.440
+ID do vídeo, eu quero pegar tudo através da chamada HTTP mas pode ser que a sua chamada HTTP
+
+106
+00:06:06.440 --> 00:06:07.820
+não tenha necessariamente tudo, enfim
+
+107
+00:06:07.820 --> 00:06:10.400
+são decisões que você pode tomar de acordo com o seu projeto
+
+108
+00:06:10.400 --> 00:06:12.120
+não faz muita diferença aqui pra gente
+
+109
+00:06:12.120 --> 00:06:14.100
+eu vou só seguir essa estratégia aqui
+
+110
+00:06:14.100 --> 00:06:16.060
+que era o que a gente já tinha falado que ia fazer
+
+111
+00:06:16.060 --> 00:06:18.500
+então a gente tem execute aqui
+
+112
+00:06:18.500 --> 00:06:20.540
+e vai simplesmente fazer algo como
+
+113
+00:06:20.540 --> 00:06:25.480
+httpdata do meu vídeo, que vai ser o que? Vai ser um video response, tá bom?
+
+114
+00:06:27.600 --> 00:06:28.040
+response
+
+115
+00:06:28.040 --> 00:06:31.200
+igual self.codeflix.client
+
+116
+00:06:31.200 --> 00:06:32.040
+get video
+
+117
+00:06:32.040 --> 00:06:33.700
+e aí a gente pode meio que
+
+118
+00:06:33.700 --> 00:06:36.060
+não é parciar, mas montar
+
+119
+00:06:36.060 --> 00:06:38.060
+os dados que a gente precisa para o nosso
+
+120
+00:06:38.060 --> 00:06:40.100
+vídeo, que vão ser as categories
+
+121
+00:06:40.100 --> 00:06:42.080
+e na verdade é um
+
+122
+00:06:42.080 --> 00:06:43.560
+set, lembra que é um set?
+
+123
+00:06:43.920 --> 00:06:46.600
+de uuid category.id
+
+124
+00:06:46.600 --> 00:06:48.280
+for category
+
+125
+00:06:48.280 --> 00:06:49.680
+em httpdata
+
+126
+00:06:49.680 --> 00:06:52.140
+.categories
+
+127
+00:06:52.140 --> 00:06:54.600
+então eu estou meio que passeando aqui
+
+128
+00:06:54.600 --> 00:06:55.780
+o que ele está dando errado
+
+129
+00:06:55.780 --> 00:06:58.500
+string none got uuid
+
+130
+00:06:58.500 --> 00:06:59.160
+instead
+
+131
+00:06:59.160 --> 00:07:02.700
+ah, perfeito, eu não preciso disso porque eu já estou
+
+132
+00:07:02.700 --> 00:07:03.940
+assumindo que a minha resposta
+
+133
+00:07:03.940 --> 00:07:08.360
+esse httpdata no video response já vai vir formatado direitinho,
+
+134
+00:07:08.580 --> 00:07:10.220
+ou seja, desculpa, tipado corretamente.
+
+135
+00:07:10.520 --> 00:07:14.980
+Então, categoria id, beleza, eu vou ter castmembers,
+
+136
+00:07:15.300 --> 00:07:17.260
+vai ser a mesma coisa, castmember.id,
+
+137
+00:07:17.740 --> 00:07:19.400
+for castmember, e eu vou ter generous.
+
+138
+00:07:19.980 --> 00:07:22.720
+Mais uma vez, a mesma coisa, e banner URL,
+
+139
+00:07:23.280 --> 00:07:26.880
+que vai ser httpdata.banner.rawlocation.
+
+140
+00:07:27.300 --> 00:07:33.400
+Então, uma vez que eu montei esses valores aqui, eu posso efetivamente criar o meu vídeo
+
+141
+00:07:33.400 --> 00:07:39.640
+como uma entidade que vai receber primeiro todos os dados do meu input,
+
+142
+00:07:39.640 --> 00:07:47.700
+então, model, dump, mode, e aqui eu vou usar o mode igual a Python, igual bom? Não, igual a JSON, e realmente eu quero que ele se mantenha como objetos,
+
+143
+00:07:48.140 --> 00:07:49.700
+como valores Python quando necessário.
+
+144
+00:07:50.120 --> 00:07:52.540
+Então, por exemplo, um datetime aqui não vai ser convertido para string,
+
+145
+00:07:52.620 --> 00:07:54.120
+vai continuar como objeto datetime.
+
+146
+00:07:54.700 --> 00:07:58.600
+Então eu estou expandindo todos os valores que vieram no meu input,
+
+147
+00:07:59.040 --> 00:08:01.040
+ou seja, esses valores aqui, perfeito?
+
+148
+00:08:01.040 --> 00:08:06.580
+E depois eu estou passando aqui embaixo para ele os outros valores que eu preciso.
+
+149
+00:08:07.020 --> 00:08:19.300
+Categories, Cast Members, Genres e por fim, Banner URL. Beleza? Então agora eu basicamente estou montando
+
+150
+00:08:19.300 --> 00:08:23.840
+esse meu vídeo corretamente, essa entidade aqui, com os valores que ele precisa. Deixa eu importar.
+
+151
+00:08:24.000 --> 00:08:30.400
+corretamente essa entidade aqui com os valores que ele precisa, deixa eu importar pro Domain e verificar se ele está certinho, setID, categorias, acho que eu tenho alguma coisa
+
+152
+00:08:30.400 --> 00:08:35.200
+que está passando a mais, não, acho que está certinho, beleza, então mais uma vez gente
+
+153
+00:08:35.200 --> 00:08:40.320
+use case padrão, ele orquestra alguma coisa que tem que acontecer, tá bom, então aqui
+
+154
+00:08:40.320 --> 00:08:45.880
+tem o data do cliente, você pega esses dados aqui, faz algum tipo de serialização,
+
+155
+00:08:46.000 --> 00:08:49.480
+aqui é uma serialização muito básica, na verdade é só, não é nem uma serialização,
+
+156
+00:08:49.640 --> 00:08:53.920
+ele só está mapeando para o formato que a gente quer que o nosso vídeo esteja, tá bom?
+
+157
+00:08:53.920 --> 00:09:02.420
+E por fim, self.repository.saveVideo, e aí você vai perceber que esse método não existe a princípio
+
+158
+00:09:02.420 --> 00:09:04.500
+e a gente vai ter que criar ele lá.
+
+159
+00:09:04.880 --> 00:09:11.880
+Então vamos lá no nosso videoRepository e olha só, ele é addedRepository,
+
+160
+00:09:11.880 --> 00:09:20.700
+mas ele tem um método a mais, um abstractMethod aqui, methods, vai importar, def save e recebe
+
+161
+00:09:20.700 --> 00:09:25.200
+uma entidade de vídeo. Perfeito? Prontinho.
+
+162
+00:09:25.740 --> 00:09:27.760
+Agora você vai ver que aqui vai ter parado de reclamar.
+
+163
+00:09:28.140 --> 00:09:30.940
+Então perceba que aqui só o vídeo repositório tem isso, tá?
+
+164
+00:09:30.960 --> 00:09:33.480
+Aquele repositório genérico só tem o search
+
+165
+00:09:33.480 --> 00:09:37.020
+e aqui a gente tem o vídeo repositório com método especial, tá bom?
+
+166
+00:09:37.200 --> 00:09:38.200
+O save no caso.
+
+167
+00:09:39.480 --> 00:09:42.520
+E agora falta um pequeno detalhe que é a implementação
+
+168
+00:09:42.520 --> 00:09:46.240
+realmente do nosso HTTP client né então a gente
+
+169
+00:09:46.240 --> 00:09:52.880
+precisa de um cliente e é desse codifico o xflix client tá bom que faça o que a gente quer é
+
+170
+00:09:52.880 --> 00:09:58.600
+basicamente a nossa retornar a resposta do vídeo para isso vamos começar a primeira fazer uma
+
+171
+00:09:58.600 --> 00:10:06.700
+pequena refatoração aqui aqui infra eu vou criar a gente até aqui uma pasta codeflix client tá bom? e dentro dela
+
+172
+00:10:06.700 --> 00:10:08.340
+eu vou criar aqui
+
+173
+00:10:08.340 --> 00:10:11.120
+codeflix client
+
+174
+00:10:11.120 --> 00:10:14.320
+e ele vai ser
+
+175
+00:10:14.320 --> 00:10:16.820
+nossa classe, opa deixa eu copiar
+
+176
+00:10:16.820 --> 00:10:18.540
+daqui, é mais fácil, eu vou pegar
+
+177
+00:10:18.540 --> 00:10:20.800
+essa classe aqui, eu vou mover
+
+178
+00:10:20.800 --> 00:10:22.500
+para source
+
+179
+00:10:22.500 --> 00:10:23.640
+infra
+
+180
+00:10:23.640 --> 00:10:30.140
+onde que tava mesmo? infrara CodeFlix Client barra CodeFlix Client.py
+
+181
+00:10:31.040 --> 00:10:32.800
+Movi para lá, tá bom?
+
+182
+00:10:32.800 --> 00:10:35.000
+E posso mover todos esses outros DTOs também.
+
+183
+00:10:35.460 --> 00:10:39.500
+Então vou fazer um book move aqui e a sua ideia talvez tenha algo parecido.
+
+184
+00:10:39.560 --> 00:10:41.560
+Eu gosto muito disso aqui na PyCharm.
+
+185
+00:10:41.560 --> 00:10:45.620
+Todos esses response eu vou colocar aqui em
+
+186
+00:10:45.620 --> 00:10:48.080
+trueApplicationOn, vai ser mais uma vez
+
+187
+00:10:48.080 --> 00:10:49.640
+codeflixClient
+
+188
+00:10:49.640 --> 00:10:52.240
+barra, a gente pode criar aqui um dto.py
+
+189
+00:10:52.240 --> 00:10:53.580
+por exemplo, tá bom? Ou
+
+190
+00:10:53.580 --> 00:10:55.720
+response.py, algo assim
+
+191
+00:10:55.720 --> 00:10:58.060
+acho que eu coloquei no lugar
+
+192
+00:10:58.060 --> 00:10:59.940
+errado, porque sumiu
+
+193
+00:10:59.940 --> 00:11:02.100
+opa, então
+
+194
+00:11:02.100 --> 00:11:03.320
+peraí, isso aqui na verdade
+
+195
+00:11:03.320 --> 00:11:05.180
+ele eu quero mover
+
+196
+00:11:05.180 --> 00:11:06.860
+pra cá, gente, vamos lá
+
+197
+00:11:06.860 --> 00:11:08.020
+repatorar
+
+198
+00:11:08.020 --> 00:11:11.360
+perfeito, então dentro de infra
+
+199
+00:11:11.360 --> 00:11:13.180
+CodeFlix Client, tá bom?
+
+200
+00:11:13.240 --> 00:11:15.040
+a gente tem o CodeFlix Client em si
+
+201
+00:11:15.040 --> 00:11:16.360
+o nosso abstrato
+
+202
+00:11:16.360 --> 00:11:19.180
+tem os DTOs, ok?
+
+203
+00:11:19.440 --> 00:11:21.100
+então estão todos aqui, espero que os
+
+204
+00:11:21.100 --> 00:11:22.380
+importes estejam certos, né?
+
+205
+00:11:22.940 --> 00:11:45.940
+se minha ideia me facilitouou e agora falta a gente criar, deixa eu ver se eu esqueci alguma coisa, ah claro, o nosso HTTP, HTTP CodeFlix Client, ou só HTTP Client, como você achar melhor chamar de HTTP CodeFlixClient e herda de CodeFlixClient.
+
+206
+00:11:46.940 --> 00:11:51.260
+E aí, se ele herda de CodeFlixClient, é claro que ele tem que implementar,
+
+207
+00:11:51.260 --> 00:11:55.220
+implementa abstract methods, o nosso getVideo, olha só.
+
+208
+00:11:55.820 --> 00:11:59.680
+E aí, aqui que eu falei que a gente vai ter os dados fake, tá bom?
+
+209
+00:11:59.960 --> 00:12:02.500
+Eu copiei aqui das nossas anotações de aula.
+
+210
+00:12:03.100 --> 00:12:05.880
+Eu basicamente estou fingindo, olha, ele vai sempre retornar isso aqui.
+
+211
+00:12:06.160 --> 00:12:08.520
+Tá bom? Olha só, uma categoria, uma lista de categorias,
+
+212
+00:12:08.900 --> 00:12:11.080
+uma lista de cast members, uma lista de gêneros.
+
+213
+00:12:11.320 --> 00:12:11.640
+Perfeito?
+
+214
+00:12:12.220 --> 00:12:13.680
+E aí tudo aqui como vídeo response.
+
+215
+00:12:14.120 --> 00:12:15.960
+Você pode, se quiser, fazer...
+
+216
+00:12:15.960 --> 00:12:17.800
+não utilizar essa expansão de dicionário,
+
+217
+00:12:17.900 --> 00:12:18.560
+digitar cada um.
+
+218
+00:12:28.220 --> 00:12:28.780
+Tá bom? Eu só achei mais fácil pegar esse exemplo aqui, mas basicamente a gente está montando aquele nosso video response. Tem alguma coisa errada? Deixa eu ver. Video response, banner,
+
+219
+00:12:30.120 --> 00:12:33.240
+deixa eu ver se eu esqueci de alguma coisa.
+
+220
+00:12:36.040 --> 00:12:36.160
+Não, está certo. Video response é um banner com name e raw location.
+
+221
+00:12:40.100 --> 00:12:44.060
+Perfeito. Então está tudo certinho, está tudo batendo as chaves, batendo com como a gente definiu os nossos objetos lá. Perfeito? Então com isso
+
+222
+00:12:44.060 --> 00:12:46.420
+a gente tem uma implementação fake aqui de HTTP. É claro que na vida real a gente definiu os nossos objetos lá, perfeito? Então, com isso, a gente tem uma implementação fake aqui de HTTP.
+
+223
+00:12:46.920 --> 00:12:49.420
+É claro que na vida real a gente estaria chamando uma API,
+
+224
+00:12:49.640 --> 00:12:51.820
+fazendo um request, uma requisição externa ou algo do tipo,
+
+225
+00:12:52.440 --> 00:12:55.460
+mas o legal é que a gente já, talvez fique claro para você ver
+
+226
+00:12:55.460 --> 00:12:57.480
+como a gente consegue separar as camadas
+
+227
+00:12:57.480 --> 00:12:59.360
+quando a gente tem uma interface bem definida.
+
+228
+00:12:59.660 --> 00:13:01.360
+Isso a gente vem falando desde o outro projeto.
+
+229
+00:13:06.020 --> 00:13:07.820
+Inclusive, escrever um teste unitário, você vai perceber que seria mais ou menos algo assim que você faria para escrever um teste unitário, você injetaria
+
+230
+00:13:07.820 --> 00:13:09.980
+um fake client para a sua
+
+231
+00:13:09.980 --> 00:13:11.480
+API utilizar
+
+232
+00:13:11.480 --> 00:13:13.740
+desculpa, para a sua API utilizar não, para o seu
+
+233
+00:13:13.740 --> 00:13:15.560
+caso de uso utilizar, tá bom?
+
+234
+00:13:16.180 --> 00:13:18.000
+e na próxima aula a gente vai
+
+235
+00:13:18.000 --> 00:13:20.120
+ver como que ficaria um consumer
+
+236
+00:13:20.120 --> 00:13:21.980
+que pode chamar esse
+
+237
+00:13:21.980 --> 00:13:25.060
+use case aqui, tá bom? Lembrando, ele não é chamado a partir de uma API,
+
+238
+00:13:26.260 --> 00:13:26.700
+de um post request, nada assim,
+
+239
+00:13:28.280 --> 00:13:28.540
+mas a partir de um consumer do Kafka.
+
+240
+00:13:29.740 --> 00:13:30.000
+Eu espero vocês na próxima aula.
+

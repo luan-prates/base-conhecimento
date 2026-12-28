@@ -1,0 +1,378 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.560
+Salve, 10 Beleza? Continua nossa saga aqui na nossa API do catálogo.
+
+2
+00:00:04.160 --> 00:00:07.840
+Nós vamos falar agora sobre como que a biblioteca da Confluent,
+
+3
+00:00:07.840 --> 00:00:13.000
+que serve como uma alternativa ao Kafka JS, trabalha com o reprocessamento dos erros.
+
+4
+00:00:14.000 --> 00:00:19.200
+Aqui nós não vamos fazer ainda a implementação definitiva da nossa aplicação,
+
+5
+00:00:19.360 --> 00:00:24.700
+só quero mostrar como que ela funciona para que você entenda o comportamento da biblioteca.
+
+6
+00:00:24.800 --> 00:00:25.260
+Então vamos lá.
+
+7
+00:00:27.120 --> 00:00:33.100
+Eu estou aqui com a documentação aberta porque é importante que na hora que a gente chega aqui na parte
+
+8
+00:00:33.100 --> 00:00:40.340
+acho que é do guia de migração, ele vai falar aqui de retry.
+
+9
+00:00:46.520 --> 00:00:48.240
+retry nós temos
+
+10
+00:00:48.240 --> 00:00:51.940
+aqui a parte de retries que é
+
+11
+00:00:51.940 --> 00:00:54.760
+idêntica ao KafkaJS, tem lá
+
+12
+00:00:54.760 --> 00:01:00.780
+o max retry time, o initial retry time, o retries factor e o
+
+13
+00:01:00.780 --> 00:01:02.600
+multiplicador
+
+14
+00:01:02.600 --> 00:01:11.940
+a questão que essas informações aqui, elas só servem para o
+
+15
+00:01:11.940 --> 00:01:18.680
+producer, tá? Porque a gente pode pensar nessa questão de reprocessamento com o produtor.
+
+16
+00:01:18.680 --> 00:01:25.920
+Eu estou tentando publicar uma mensagem no Kafka, mas eu não estou conseguindo por
+
+17
+00:01:25.920 --> 00:01:28.240
+N motivos, rede, qualquer outra coisa
+
+18
+00:01:28.240 --> 00:01:29.900
+então eu não vou ser
+
+19
+00:01:29.900 --> 00:01:31.920
+não vou desistir tão fácil
+
+20
+00:01:31.920 --> 00:01:34.400
+posso retentar
+
+21
+00:01:34.400 --> 00:01:36.060
+ali algumas vezes
+
+22
+00:01:36.060 --> 00:01:39.860
+então aquelas configurações
+
+23
+00:01:39.860 --> 00:01:42.460
+servem para aquele mesmo contexto exponencial
+
+24
+00:01:42.460 --> 00:01:43.820
+a progressão exponencial
+
+25
+00:01:43.820 --> 00:01:48.000
+que nós estávamos falando na última aula mas mas no contexto do produtor. E nós temos
+
+26
+00:01:48.000 --> 00:01:52.060
+essa configuração de retentativa
+
+27
+00:01:52.060 --> 00:01:54.720
+ao produzir uma mensagem no próprio Kafka.js também.
+
+28
+00:01:56.300 --> 00:02:00.100
+Se você colocar producer aqui, nós vamos ter
+
+29
+00:02:00.100 --> 00:02:04.000
+essa mesma lógica ali, dele ficar retentando, ele faz ali um
+
+30
+00:02:07.360 --> 00:02:11.920
+set timeout da mesma forma, tá? Mas o Kafka, ou melhor, o Confluent JavaScript
+
+31
+00:02:11.920 --> 00:02:16.120
+Client, não tem retentativa
+
+32
+00:02:16.120 --> 00:02:19.840
+igual ao Kafka.js, né, dessa
+
+33
+00:02:19.840 --> 00:02:23.100
+progressão exponencial. O que ele vai fazer
+
+34
+00:02:23.100 --> 00:02:26.880
+vai ser apenas ficar retentando a mensagem
+
+35
+00:02:26.880 --> 00:02:33.080
+de forma infinita. É assim que ele faz. Vamos chegar aqui e comentar a configuração do
+
+36
+00:02:33.080 --> 00:02:46.660
+KafkaJS e reativar novamente da Confluent. Então aqui ele vai fazer o consumo, tudo bonitinho e tudo mais.
+
+37
+00:02:49.360 --> 00:02:59.080
+Então estou aqui com essas configurações que eu tenho que comentar,
+
+38
+00:02:59.080 --> 00:03:07.100
+senão ele não vai dar certo. Dá certo, né?
+
+39
+00:03:09.100 --> 00:03:09.860
+De bola
+
+40
+00:03:09.860 --> 00:03:15.100
+A princípio
+
+41
+00:03:15.100 --> 00:03:17.380
+Tá tudo ok
+
+42
+00:03:17.380 --> 00:03:18.080
+Tá tudo
+
+43
+00:03:18.080 --> 00:03:20.860
+Conectado aqui
+
+44
+00:03:20.860 --> 00:03:23.880
+Então agora vamos fazer aqui uma publicação
+
+45
+00:03:23.880 --> 00:03:26.180
+No tópico
+
+46
+00:03:26.180 --> 00:03:30.780
+eu não coloquei from beginning ali, né
+
+47
+00:03:30.780 --> 00:03:37.880
+por isso que ele não tinha consumido, mas olha só o que vai acontecer, ele vai ficar
+
+48
+00:03:38.840 --> 00:03:46.320
+consumindo aqui a mensagem e tentando
+
+49
+00:03:46.320 --> 00:03:50.440
+reprocessar, cada vez a gente vai ficar acumulando mais
+
+50
+00:03:50.440 --> 00:03:53.700
+erros e mais erros aqui
+
+51
+00:03:53.700 --> 00:03:57.600
+aí nesse caso, obviamente a gente vai ter uma forma
+
+52
+00:03:57.600 --> 00:04:01.960
+que nós vamos implementar aqui, mas numa situação
+
+53
+00:04:01.960 --> 00:04:08.440
+que eu poderia fazer, utilizar o exception filter pra ver se o erro ele não é
+
+54
+00:04:08.440 --> 00:04:12.620
+reprocessável, aí dentro do exception filter
+
+55
+00:04:12.620 --> 00:04:15.940
+eu pego essa mensagem
+
+56
+00:04:15.940 --> 00:04:19.960
+e mando ela pra outro lugar, não quero falar disso no momento, mas eu mandaria ela pra outro
+
+57
+00:04:19.960 --> 00:04:24.260
+lugar, e dentro do exception filter eu converto
+
+58
+00:04:24.260 --> 00:04:25.500
+um erro num sucesso.
+
+59
+00:04:27.440 --> 00:04:31.200
+A gente vai ver isso na hora que a gente fizer a nossa implementação.
+
+60
+00:04:31.760 --> 00:04:36.080
+Agora, para o caso de retentativas, ele vai ficar fazendo a retentativa de forma
+
+61
+00:04:36.080 --> 00:04:40.380
+infinita, aí nós poderíamos
+
+62
+00:04:40.380 --> 00:04:43.860
+usar alguma estratégia para poder fazer uma contagem.
+
+63
+00:04:43.860 --> 00:04:51.600
+Eu poderia usar um Redis ou qualquer outra coisa que não ficasse dentro do container
+
+64
+00:04:51.600 --> 00:04:56.020
+para poder contar o número de retries.
+
+65
+00:04:56.800 --> 00:05:00.780
+Aí se eu tiver chegado nesse limite, eu poderia fazer uma implementação,
+
+66
+00:05:00.880 --> 00:05:05.500
+inclusive até semelhante ao do Kafka.js, eu pego e mando essa mensagem
+
+67
+00:05:05.500 --> 00:05:07.860
+pra um outro lugar, mas
+
+68
+00:05:07.860 --> 00:05:10.320
+aqui a gente cairia naquela mesma situação
+
+69
+00:05:10.320 --> 00:05:11.940
+do Kafka.js
+
+70
+00:05:11.940 --> 00:05:14.040
+porque dessa forma aqui
+
+71
+00:05:14.040 --> 00:05:16.480
+a gente mantém o consumidor
+
+72
+00:05:16.480 --> 00:05:18.120
+preso ali naquele tópico
+
+73
+00:05:18.120 --> 00:05:18.540
+ele só
+
+74
+00:05:18.540 --> 00:05:22.520
+tá consumindo até aquela mensagem
+
+75
+00:05:22.520 --> 00:05:24.140
+nas próximas mensagens que estão
+
+76
+00:05:24.140 --> 00:05:32.380
+vindo, ele não consome enquanto a gente não fizer alguma coisa com essa mensagem que está presa.
+
+77
+00:05:33.480 --> 00:05:38.340
+Então, no caso dessa biblioteca da Confluence, ela reprocessa infinitas vezes,
+
+78
+00:05:38.880 --> 00:05:50.260
+deixando que você defina como que seja feita a sua lógica. Pode ser que em novas versões eles implementem alguma coisa,
+
+79
+00:05:51.660 --> 00:05:55.260
+ou talvez até um reprocessamento mais sofisticado,
+
+80
+00:05:55.800 --> 00:05:58.240
+mas por enquanto é isso que a gente tem.
+
+81
+00:05:58.460 --> 00:06:01.040
+Porque de um certo ponto, pessoal,
+
+82
+00:06:01.700 --> 00:06:08.100
+é muito variada a necessidade de como você vai fazer esse
+
+83
+00:06:08.100 --> 00:06:13.580
+reprocessamento, como eu estava falando que não existe um modo correto, então
+
+84
+00:06:13.580 --> 00:06:21.680
+trazer já algo embutido na biblioteca ajuda, mas normalmente isso é deixado a
+
+85
+00:06:21.680 --> 00:06:27.120
+cargo da própria empresa. Você vai encontrar, obviamente, em outros frameworks,
+
+86
+00:06:27.460 --> 00:06:32.660
+essa questão de reprocessamento já é bem rebuscada, já é bem implementada.
+
+87
+00:06:32.760 --> 00:06:34.480
+Por exemplo, o caso do próprio Spring.
+
+88
+00:06:34.600 --> 00:06:37.120
+Se você olhar ali a integração do Spring com o Kafka,
+
+89
+00:06:37.620 --> 00:06:41.000
+você já vai ter esse reprocessamento feito.
+
+90
+00:06:41.100 --> 00:06:45.100
+Mas também ele não é complicado de implementar
+
+91
+00:06:45.100 --> 00:06:48.800
+mas show de bola, então, vimos essa parte
+
+92
+00:06:48.800 --> 00:06:52.920
+aqui da biblioteca da Confluent, na próxima aula nós vamos fazer a nossa implementação
+
+93
+00:06:52.920 --> 00:06:56.860
+definitiva aqui para poder reprocessar esses erros, vamos continuar essa saga
+
+94
+00:06:56.860 --> 00:06:58.360
+é isso aí, e até a próxima
+

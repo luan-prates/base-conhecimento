@@ -1,0 +1,530 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.960
+Nessa aula pessoal, a gente vai ver como decodificar um token JWT que veio do nosso Keycloak.
+
+2
+00:00:06.960 --> 00:00:11.080
+Bom, então na verdade quando eu digo veio do nosso Keycloak é porque a gente, como
+
+3
+00:00:11.080 --> 00:00:15.520
+administrador configurando aquele sistema, sabe que ele veio do Keycloak porque na verdade
+
+4
+00:00:15.520 --> 00:00:20.440
+para o JWT o que ele vai saber verificar é a assinatura de acordo com a chave pública
+
+5
+00:00:20.440 --> 00:00:21.440
+que foi fornecida.
+
+6
+00:00:21.440 --> 00:00:25.200
+Então, para ele, tanto faz se você está vindo de um Keycloak ou não, ele só vai
+
+7
+00:00:25.200 --> 00:00:28.720
+dizer, olha, de acordo com a chave pública que você me forneceu e o token que você
+
+8
+00:00:28.720 --> 00:00:34.280
+me deu realmente ela bate, ela está correta com esse token, então esse token foi gerado
+
+9
+00:00:34.280 --> 00:00:38.280
+pelo mesmo lugar que te deu essa chave pública, mas você que tem que saber de onde veio essa
+
+10
+00:00:38.280 --> 00:00:39.280
+chave pública.
+
+11
+00:00:39.280 --> 00:00:40.280
+Tranquilo?
+
+12
+00:00:40.280 --> 00:00:41.280
+Então, vamos lá.
+
+13
+00:00:41.280 --> 00:00:46.160
+Eu estou aqui utilizando a PyJWT, que é uma biblioteca de Python muito simples para gerar
+
+14
+00:00:46.160 --> 00:00:51.840
+e lidar com tokens JWT, como o nome sugere, e a gente tem que instalá-la primeiro.
+
+15
+00:00:51.840 --> 00:00:55.080
+Talvez eu já tenha instalado no meu ambiente, mas caso você não tenha, você vai dar um
+
+16
+00:00:55.080 --> 00:00:58.280
+pip e instala o PyJWT.
+
+17
+00:00:58.280 --> 00:01:03.320
+Eu tive alguns problemas com a minha versão do Python, eu tive que usar o 3.11, tá bem?
+
+18
+00:01:03.320 --> 00:01:07.800
+Então, caso você esteja no 3.12, é capaz de você encontrar alguns problemas, eu recomendo
+
+19
+00:01:07.800 --> 00:01:10.280
+que você use o 3.11, beleza?
+
+20
+00:01:10.280 --> 00:01:14.680
+E eu tive que instalar, inclusive, a biblioteca Cryptography, não lembro se foi porque eu
+
+21
+00:01:14.680 --> 00:01:20.400
+estava no 3.12 ou no 3.11, exatamente, mas porque uma das coisas que a nossa biblioteca
+
+22
+00:01:20.400 --> 00:01:25.440
+PyJWT depende é um algoritmo de criptografia, e ela não implementa esses algoritmos de
+
+23
+00:01:25.440 --> 00:01:28.800
+criptografia, ela tenta utilizar do Cryptography, tá bom?
+
+24
+00:01:28.800 --> 00:01:31.680
+Então, eu não tenho certeza se você vai precisar instalar, eu tive uns problemas e
+
+25
+00:01:31.680 --> 00:01:36.480
+acabei instalando, mas eu só recomendo utilizar a versão do Python 3.11.
+
+26
+00:01:36.480 --> 00:01:40.040
+Deixa eu limpar isso aqui, então, ele estando instalado, vamos seguir aqui o que ele diz
+
+27
+00:01:40.040 --> 00:01:44.880
+na documentação, olha só, vai importar a biblioteca, vai definir, aqui eu não preciso
+
+28
+00:01:44.880 --> 00:01:46.440
+definir a chave privada, tá bom?
+
+29
+00:01:46.440 --> 00:01:52.280
+Porque na verdade, a privada é utilizada para gerar um token JWT, então na verdade
+
+30
+00:01:52.280 --> 00:01:57.560
+eu quero um decode, você vai ver que, por exemplo, decoded, ele chama JWT, vou dar um
+
+31
+00:01:57.560 --> 00:02:02.520
+zoom aqui, caso não esteja muito grande, olha só, decoded, ou seja, pegar um token
+
+32
+00:02:02.520 --> 00:02:08.000
+decodificado, ele chama o método decoded, onde eu passo um token codificado, com alguma
+
+33
+00:02:08.000 --> 00:02:12.680
+chave privada, e uma chave pública, e eu digo, tenho que dizer quais são os algoritmos
+
+34
+00:02:12.680 --> 00:02:17.840
+que ele vai utilizar, e no nosso caso, a gente, inclusive, também vai utilizar o RS-256.
+
+35
+00:02:17.840 --> 00:02:22.640
+Então perceba que a questão da chave de criptografia assimétrica é justamente isso,
+
+36
+00:02:22.640 --> 00:02:28.400
+você utiliza uma privada para assinar um token, ou para codificar um token, e uma pública
+
+37
+00:02:28.400 --> 00:02:32.680
+para decodificar esse token, e assim o algoritmo de criptografia garante que você só consegue
+
+38
+00:02:32.680 --> 00:02:38.080
+decodificar com a chave que foi gerada a partir, a partir não, juntamente com aquela chave
+
+39
+00:02:38.080 --> 00:02:39.640
+privada, tá bom?
+
+40
+00:02:39.640 --> 00:02:44.280
+Então para codificar, a gente utiliza aqui, private key, beleza?
+
+41
+00:02:44.280 --> 00:02:48.440
+E para decodificar, a gente utiliza a public key.
+
+42
+00:02:48.440 --> 00:02:52.040
+Então vamos só escrever um exemplo muito simples para ver se a gente consegue realmente
+
+43
+00:02:52.040 --> 00:02:55.160
+fazer isso com o nosso token JWT.
+
+44
+00:02:55.160 --> 00:03:00.320
+Então vou importar aqui, pai, pai JWT não, acho que é só JWT, beleza?
+
+45
+00:03:00.320 --> 00:03:04.240
+Eu vou ter, vamos lá, vamos pegar aqui o exemplo, eu preciso de uma chave privada?
+
+46
+00:03:04.240 --> 00:03:06.280
+Não, eu preciso de uma chave pública, certo?
+
+47
+00:03:06.280 --> 00:03:11.080
+Então vou pegar aqui, public key, igual, e aí tem uma coisa importante, que ele até
+
+48
+00:03:11.080 --> 00:03:17.520
+me ajudou aqui, ó, tem que ter 5 ifens, begin public key, 5 ifens de novo, uma quebra
+
+49
+00:03:17.520 --> 00:03:20.320
+de linha, e aí toda essa chave pública, tá bom?
+
+50
+00:03:20.320 --> 00:03:24.400
+Então vou dar um tab, então são 5 ifens aqui, e 5 ifens aqui, tá bom?
+
+51
+00:03:24.400 --> 00:03:28.280
+Essa parte chatinha, mas geralmente isso a gente coloca numa variável de ambiente uma
+
+52
+00:03:28.280 --> 00:03:30.080
+vez só, e esquece também, né?
+
+53
+00:03:30.080 --> 00:03:31.960
+Então não é como se fosse um grande problema.
+
+54
+00:03:31.960 --> 00:03:37.080
+Mas basicamente você tem aqui, ó, public key, iniciar nossa public key, e aqui no final,
+
+55
+00:03:37.080 --> 00:03:44.560
+se ele vai me ajudar, barra N, end, não vai colocar pra mim tudo não, public key, beleza,
+
+56
+00:03:44.560 --> 00:03:48.360
+então 5, opa, pera aí, isso aqui tá errado, hein?
+
+57
+00:03:48.360 --> 00:03:53.640
+Deixa eu, isso aqui vem só depois, então o compiler te ajudou, me atrapalhou um pouquinho,
+
+58
+00:03:53.640 --> 00:03:57.120
+mas basicamente você vai ver que é justamente o que tá aqui também na documentação.
+
+59
+00:03:57.120 --> 00:04:02.840
+Aqui ele está usando bytes, só porque ele quis, não sei se faz diferença, vou fazer
+
+60
+00:04:02.840 --> 00:04:03.840
+igual, né?
+
+61
+00:04:03.840 --> 00:04:06.920
+Eu vou usar ela como bytes, essa string aqui, vamos utilizar ela como bytes, só por via
+
+62
+00:04:06.920 --> 00:04:07.920
+das dúvidas.
+
+63
+00:04:07.920 --> 00:04:12.040
+Então vamos ver, eu botei 5 ifens, begin public key, contra barra N, e aqui ele nem
+
+64
+00:04:12.040 --> 00:04:13.040
+mostrou, né?
+
+65
+00:04:13.040 --> 00:04:15.120
+Mas no final também tem que ter o end public key, tá bom?
+
+66
+00:04:15.120 --> 00:04:20.360
+Então aqui, ó, end public key, e aí, deixa eu ver se eu botei contra barra N no lugar
+
+67
+00:04:20.360 --> 00:04:25.360
+certo, toda chave vem aqui, pula uma linha, end public key, pula outra linha, beleza.
+
+68
+00:04:25.360 --> 00:04:30.040
+E agora a gente precisa substituir essa nossa chave aqui do meio, e qual é a chave que
+
+69
+00:04:30.040 --> 00:04:31.040
+a gente vai pegar?
+
+70
+00:04:31.040 --> 00:04:36.840
+Aquela lá do nosso aqui, cloak, essa public key aqui.
+
+71
+00:04:36.840 --> 00:04:41.520
+Então vamos copiar, copiei ela toda, beleza, então tô aqui com a public key.
+
+72
+00:04:41.520 --> 00:04:47.160
+O que mais eu preciso fazer, seguindo aqui a documentação do nosso JWT, eu preciso,
+
+73
+00:04:47.160 --> 00:04:48.760
+eu vou assumir que eu tenho um token já, né?
+
+74
+00:04:48.760 --> 00:04:52.840
+Então vamos fazer o seguinte, vamos fazer o token igual, e aqui eu vou passar, quem?
+
+75
+00:04:52.840 --> 00:04:53.840
+O meu token.
+
+76
+00:04:53.840 --> 00:04:57.760
+Vamos só por via das dúvidas, como a gente pode ter demorado mais de 5 minutos, eu vou
+
+77
+00:04:57.760 --> 00:04:59.600
+gerar um novo token, tá bom?
+
+78
+00:04:59.600 --> 00:05:03.680
+Olha só, perfeito, consegui gerar um novo token, vou copiar esse cara aqui, cuidado
+
+79
+00:05:03.680 --> 00:05:05.760
+pra não copiar mais do que você deveria, tá?
+
+80
+00:05:05.760 --> 00:05:11.240
+É só esse valor aqui, e aí vou colar, beleza, gerei aqui um token, e a gente tem menos de
+
+81
+00:05:11.240 --> 00:05:15.160
+5 minutos para conseguir verificar isso aqui, tá bom?
+
+82
+00:05:15.160 --> 00:05:18.080
+Então vamos voltar aqui, o que mais eu tenho que fazer?
+
+83
+00:05:18.080 --> 00:05:25.240
+Agora eu tenho que copiar esse cara, decoded, opa, peraí, vamos lá, tá bem devagar, não
+
+84
+00:05:25.240 --> 00:05:32.160
+tem problema, porque decoded, vamos ver aqui, e aí eu passo, encoded aqui, na verdade,
+
+85
+00:05:32.160 --> 00:05:33.720
+vai ser o meu token, tá bom?
+
+86
+00:05:33.720 --> 00:05:39.880
+Apublic aqui é o que eu tenho, e o algoritmo eu sei que é o rs256, e aqui a gente vai
+
+87
+00:05:39.880 --> 00:05:43.040
+ter um pequeno problema, mas vamos rodar pra vocês verem o que vai acontecer.
+
+88
+00:05:43.040 --> 00:05:45.840
+Opa, peraí, eu tenho que dar um print, né?
+
+89
+00:05:45.840 --> 00:05:54.160
+Print decoded, dois pontos, decoded, beleza, e vamos tentar rodar isso aqui com o nosso
+
+90
+00:05:54.160 --> 00:05:59.360
+Python, clica aqui, run python file.
+
+91
+00:05:59.360 --> 00:06:02.960
+Você vai ver que teve um erro aqui dentro do nosso projeto, na verdade dentro da biblioteca
+
+92
+00:06:02.960 --> 00:06:09.680
+do JWT, invalid audience error, invalid audience, e esse é um problema pequeno que é muito
+
+93
+00:06:09.680 --> 00:06:10.680
+fácil de resolver.
+
+94
+00:06:10.680 --> 00:06:17.640
+Se você olhar lá no nosso token gerado pelo Kikloke, ele tem uma audiência em algum
+
+95
+00:06:17.640 --> 00:06:20.600
+lugar aqui, ó, aud account, tá bom?
+
+96
+00:06:20.600 --> 00:06:25.400
+Então isso aqui só indica a audiência para quem aquele token é, ou para quem ele é
+
+97
+00:06:25.400 --> 00:06:26.400
+usado.
+
+98
+00:06:26.400 --> 00:06:30.920
+Por padrão, o token do Kikloke, ele vem como audiência account, então a gente só precisa
+
+99
+00:06:30.920 --> 00:06:34.000
+colocar isso também na hora de decodificar esse nosso token, tá bom?
+
+100
+00:06:34.000 --> 00:06:37.480
+Então, sem nenhum grande mistério, isso aqui é account, se não me engano, no Kikloke,
+
+101
+00:06:37.480 --> 00:06:41.720
+é a maneira dele indicar que é o token que geralmente vai ser utilizado para gerenciamento
+
+102
+00:06:41.720 --> 00:06:46.360
+da conta do cliente, do usuário, na verdade, por exemplo, perfil dele, nome, esse tipo
+
+103
+00:06:46.360 --> 00:06:47.360
+de coisa.
+
+104
+00:06:47.360 --> 00:06:51.640
+Então, é só algo que o Kikloke adiciona por padrão, nem todos os serviços vão ter
+
+105
+00:06:51.640 --> 00:06:56.200
+isso aqui, inclusive acho que no Kikloke dá para configurar para não ter isso, mas como
+
+106
+00:06:56.200 --> 00:06:59.960
+deu esse erro aqui, a gente só vai vir e corrigir de uma maneira muito simples, que
+
+107
+00:06:59.960 --> 00:07:05.520
+é colocando aqui, audience, olha só, ele até botou para a gente, account, e pronto,
+
+108
+00:07:05.520 --> 00:07:10.680
+só estou querendo fazer na hora de decodificar, olha, tem que bater com a mesma audiência
+
+109
+00:07:10.680 --> 00:07:12.440
+do que o token foi gerado.
+
+110
+00:07:12.440 --> 00:07:16.760
+Então vamos tentar rodar mais uma vez, run python file, e olha que legal, talvez não
+
+111
+00:07:16.920 --> 00:07:21.560
+seja tão fácil de ver, mas se você olhar bem, você vai ver que, olha, decoded, e aqui
+
+112
+00:07:21.560 --> 00:07:27.640
+está o nosso JSON, vamos criar um novo arquivo e você vai ver, eu consigo formatar isso
+
+113
+00:07:27.640 --> 00:07:33.000
+aqui, mais ou menos, formatou, olha só, está aqui o nosso JSON, beleza?
+
+114
+00:07:33.000 --> 00:07:38.240
+Certinho, realm access, olha, os roles estão aqui também, olha que maravilha, perfeito,
+
+115
+00:07:38.240 --> 00:07:43.080
+offline access, default roles codeflix, o resource access, está tudo aqui, então assim
+
+116
+00:07:43.080 --> 00:07:48.080
+a gente conseguiu verificar que eu consigo aqui, você perceber, ele não fez requisição
+
+117
+00:07:48.080 --> 00:07:53.160
+nenhuma, eu posso inclusive, eu posso desligar a minha internet aqui e rodar isso de novo
+
+118
+00:07:53.160 --> 00:07:58.240
+e isso também vai funcionar, vamos lá, vamos testar, vai que eu estou mentindo para vocês,
+
+119
+00:07:58.240 --> 00:08:05.440
+vamos rodar isso aqui, run python file, decodificou, porque ele só está utilizando o algoritmo
+
+120
+00:08:05.440 --> 00:08:09.120
+rs256, está bem?
+
+121
+00:08:09.120 --> 00:08:12.520
+Então com isso a gente conseguiu verificar que o nosso token realmente funciona, que
+
+122
+00:08:12.520 --> 00:08:17.680
+a gente consegue decodificá-lo e consegue ler um JSON, e a partir do momento, gente,
+
+123
+00:08:17.680 --> 00:08:22.400
+que a gente consegue decodificar o token, a gente já garantiu que a gente está verificando
+
+124
+00:08:22.400 --> 00:08:26.640
+que aquele token é um token autêntico, do nosso provedor, de quem forneceu a chave pública,
+
+125
+00:08:26.640 --> 00:08:31.960
+e agora tem um JSON que eu só tenho que ler e parciar para verificar as minhas rotas,
+
+126
+00:08:31.960 --> 00:08:35.120
+nas minhas rotas eu tenho que verificar, olha, eu quero ler esse token e quero ver se ele
+
+127
+00:08:35.120 --> 00:08:39.200
+tem, por exemplo, um role, ou até ver se o token é válido primeiro, antes de deixar
+
+128
+00:08:39.200 --> 00:08:41.000
+o meu usuário fazer qualquer coisa.
+
+129
+00:08:41.000 --> 00:08:44.200
+Então depois que a gente tira essa parte de autenticação e autorização da frente,
+
+130
+00:08:44.200 --> 00:08:48.880
+o resto é muito simples, é só lógica de programação e essa lógica a gente vai aplicar
+
+131
+00:08:48.880 --> 00:08:49.880
+na próxima aula.
+
+132
+00:08:49.880 --> 00:08:50.560
+Vejo vocês lá.
+

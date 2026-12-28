@@ -1,0 +1,694 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.900
+Olá, seja muito bem-vindo a mais uma aula aqui do nosso curso, e agora que nós já
+
+2
+00:00:03.900 --> 00:00:08.360
+temos todos os testes de integração para o Search Category, nós podemos trabalhar
+
+3
+00:00:08.360 --> 00:00:09.360
+no repositório.
+
+4
+00:00:09.360 --> 00:00:14.660
+Então, vamos até a nossa Solution Explorer, vamos abrir a classe Category Repository,
+
+5
+00:00:14.660 --> 00:00:17.960
+e nós vamos acessar aqui o método SearchAsync.
+
+6
+00:00:17.960 --> 00:00:21.480
+Vamos colocar um Async aqui nesse método, como o próprio nome do método diz, esse
+
+7
+00:00:21.480 --> 00:00:23.680
+é um método assíncrono.
+
+8
+00:00:23.680 --> 00:00:27.520
+Antes de nós começarmos a implementar, eu gostaria simplesmente que nós fizéssemos
+
+9
+00:00:27.520 --> 00:00:33.520
+um exercício de como seria essa query se nós estivéssemos utilizando um HTTP Client
+
+10
+00:00:33.520 --> 00:00:36.720
+qualquer, se nós tivéssemos que montar essa query na mão.
+
+11
+00:00:36.720 --> 00:00:42.480
+Bom, vamos criar um JSON aqui, eu vou adicionar um comentário aqui, com a estrutura desse
+
+12
+00:00:42.480 --> 00:00:45.080
+JSON da forma como nós gostaríamos.
+
+13
+00:00:45.080 --> 00:00:51.280
+Então, nós teremos aqui o nosso JSON, onde o primeiro parâmetro seria o parâmetro query.
+
+14
+00:00:51.280 --> 00:00:56.640
+Então, vamos nos recordar daquela aula onde nós trabalhamos lá no DevTools do Kibana.
+
+15
+00:00:56.640 --> 00:00:59.760
+Quando nós fazemos um overview sobre o Elasticsearch.
+
+16
+00:00:59.760 --> 00:01:03.200
+Para a busca, nós utilizamos o parâmetro query.
+
+17
+00:01:03.200 --> 00:01:08.280
+Em seguida, nós precisamos especificar o tipo de busca que nós estamos fazendo.
+
+18
+00:01:08.280 --> 00:01:13.320
+Para o caso de uma busca do tipo FullTextSearch, nós vamos especificar match, que é exatamente
+
+19
+00:01:13.320 --> 00:01:14.320
+o que nós queremos aqui.
+
+20
+00:01:14.320 --> 00:01:20.000
+Nós queremos um FullTextSearch no índice de categorias, e nós precisamos especificar
+
+21
+00:01:20.000 --> 00:01:21.000
+quais são os campos.
+
+22
+00:01:21.000 --> 00:01:24.720
+E no nosso caso, o campo que nós vamos utilizar é o campo name.
+
+23
+00:01:24.800 --> 00:01:27.920
+Então, nós vamos permitir que o usuário faça uma busca pelo nome da categoria.
+
+24
+00:01:27.920 --> 00:01:28.920
+Beleza.
+
+25
+00:01:28.920 --> 00:01:32.600
+Uma vez que eu tenho o campo name, eu posso passar alguns parâmetros aqui de como eu
+
+26
+00:01:32.600 --> 00:01:36.840
+quero que essa busca seja realizada, porém o mais importante deles, e o único que nós
+
+27
+00:01:36.840 --> 00:01:41.600
+vamos utilizar, é novamente o parâmetro query, que é a expressão que nós estamos
+
+28
+00:01:41.600 --> 00:01:42.600
+buscando.
+
+29
+00:01:42.600 --> 00:01:46.360
+Então, imagine que nós estamos buscando pela categoria com o nome action, ou pelas
+
+30
+00:01:46.360 --> 00:01:49.480
+categorias que possuem o nome action nelas.
+
+31
+00:01:49.480 --> 00:01:50.480
+Então, vamos lá.
+
+32
+00:01:50.480 --> 00:01:51.480
+Action.
+
+33
+00:01:51.480 --> 00:01:55.640
+Qualquer categoria que tenha esse termo, será retornada nessa pesquisa.
+
+34
+00:01:55.640 --> 00:02:02.440
+Então, essa daqui é a estrutura para a busca, para a pesquisa, porém, nós também precisamos
+
+35
+00:02:02.440 --> 00:02:04.200
+ter cuidado com a paginação.
+
+36
+00:02:04.200 --> 00:02:11.160
+Imagine que nós coloquemos aqui algum termo que nos retorne, por exemplo, mil categorias,
+
+37
+00:02:11.160 --> 00:02:13.200
+se fosse o caso.
+
+38
+00:02:13.200 --> 00:02:16.480
+Nós teríamos ali o nosso front-end sobrecarregado com muita informação.
+
+39
+00:02:16.480 --> 00:02:18.080
+Então, isso não é muito legal.
+
+40
+00:02:18.080 --> 00:02:20.200
+Nós precisamos colocar a paginação.
+
+41
+00:02:20.200 --> 00:02:24.520
+E para isso, nós vamos colocar mais alguns parâmetros aqui nessa busca.
+
+42
+00:02:24.520 --> 00:02:32.480
+Nós vamos colocar vírgula aqui, e nós vamos especificar o front-end e também o size.
+
+43
+00:02:32.480 --> 00:02:36.920
+O front-end, como o próprio nome já diz, é o registro inicial que nós queremos retornar.
+
+44
+00:02:36.920 --> 00:02:42.240
+Então, imagine que nós estamos na página 1, então, nós estamos na página 1 aqui
+
+45
+00:02:42.240 --> 00:02:46.240
+dessa busca por action, e nós queremos retornar 10 registros.
+
+46
+00:02:46.280 --> 00:02:50.960
+O front-end será o registro inicial, como é a página 1, o registro inicial é o 0.
+
+47
+00:02:50.960 --> 00:02:55.200
+Nós precisamos lembrar que esse front-end é índice 0, ele é base 0.
+
+48
+00:02:55.200 --> 00:03:00.520
+Então, nós vamos colocar 0 aqui, e como nós queremos 10 registros por página, o size
+
+49
+00:03:00.520 --> 00:03:02.080
+também é 10.
+
+50
+00:03:02.080 --> 00:03:05.920
+Caso a gente queira a página 2, o front-end precisa ser 10.
+
+51
+00:03:05.920 --> 00:03:11.040
+Caso a gente queira a página 3, o front-end precisa ser 20, e assim por diante.
+
+52
+00:03:11.040 --> 00:03:16.520
+Então, nós vamos precisar de ter um cálculo aqui para nós transformarmos página em registro
+
+53
+00:03:16.520 --> 00:03:18.640
+inicial, página em front-end.
+
+54
+00:03:18.640 --> 00:03:22.760
+Nós faremos isso lá no nosso search input.
+
+55
+00:03:22.760 --> 00:03:27.000
+Além da paginação, nós temos também a ordenação, então, nós vamos especificar
+
+56
+00:03:27.000 --> 00:03:31.760
+aqui sort, bem sugestivo, né, todos os nomes eles nos ajudam a identificar o que é que
+
+57
+00:03:31.760 --> 00:03:36.200
+nós estamos buscando, quais são os parâmetros que nós estamos passando.
+
+58
+00:03:36.200 --> 00:03:40.960
+E o sort, ele espera um array, ele espera uma lista, porque nós podemos ordenar por
+
+59
+00:03:40.960 --> 00:03:45.000
+mais de um campo diferente, né, nós podemos ter uma ordenação primeiro por nome, e depois
+
+60
+00:03:45.000 --> 00:03:49.960
+por ID, que é exatamente uma das nossas condições aqui, uma das nossas possibilidades.
+
+61
+00:03:49.960 --> 00:03:51.760
+Então, vamos colocar esse cenário.
+
+62
+00:03:51.760 --> 00:03:58.240
+O primeiro aqui é o campo nome, porém, não sei se você se recorda, mas para um campo
+
+63
+00:03:58.240 --> 00:04:04.120
+do tipo text, um campo que nós utilizamos para fazer full-text search, nós não podemos
+
+64
+00:04:04.120 --> 00:04:06.360
+utilizar esse mesmo campo para ordenação.
+
+65
+00:04:06.360 --> 00:04:11.800
+Para campos do tipo texto, nós precisamos de, na verdade, para texto nós precisamos
+
+66
+00:04:11.800 --> 00:04:16.200
+de um campo do tipo keyword, para que a gente consiga fazer ordenação, e é por isso que
+
+67
+00:04:16.200 --> 00:04:19.760
+nós criamos o campo name, como sendo um campo multi-field.
+
+68
+00:04:19.760 --> 00:04:24.840
+Então, para nós acessarmos essa mesma informação, porém, agora, que nos possibilita fazer ordenação,
+
+69
+00:04:24.840 --> 00:04:28.920
+nós precisamos passar name.keyword, beleza.
+
+70
+00:04:28.920 --> 00:04:33.680
+E, em seguida, nós passamos qualquer direção da ordenação, no nosso caso, ascendente.
+
+71
+00:04:33.680 --> 00:04:39.760
+Eu vou colocar aqui uma vírgula, eu vou copiar essa mesma expressão, e eu vou alterar aqui
+
+72
+00:04:39.760 --> 00:04:45.640
+de name.keyword para ID, e agora o ID, eu não preciso colocar o keyword, porque o próprio
+
+73
+00:04:45.640 --> 00:04:48.480
+campo ID, ele é somente do tipo keyword, tá.
+
+74
+00:04:48.480 --> 00:04:54.280
+O ID, ele não é do tipo text, que nos permite fazer uma busca parcial.
+
+75
+00:04:54.280 --> 00:04:55.280
+Então, é isso.
+
+76
+00:04:55.280 --> 00:05:00.400
+Eu acho que a nossa pesquisa, ela precisa ser exatamente essa, tá.
+
+77
+00:05:00.400 --> 00:05:05.680
+Então, o client do Elasticsearch, montar a busca, montar a requisição HTTP, são esses
+
+78
+00:05:05.680 --> 00:05:07.720
+os parâmetros que devem ser passados.
+
+79
+00:05:07.720 --> 00:05:08.720
+Então, vamos lá.
+
+80
+00:05:08.720 --> 00:05:11.560
+Nós já estamos prontos para utilizar o client.
+
+81
+00:05:11.560 --> 00:05:16.480
+Nós teremos aqui uma variável response, que é a variável através da qual nós receberemos
+
+82
+00:05:16.480 --> 00:05:22.680
+todos os documentos, nós vamos chamar await client, e aqui dentro nós vamos chamar o
+
+83
+00:05:22.680 --> 00:05:27.280
+search async, porém, nós precisamos especificar qual o tipo do documento.
+
+84
+00:05:27.280 --> 00:05:30.320
+Ategory model, beleza.
+
+85
+00:05:30.320 --> 00:05:34.400
+Deixa eu adicionar uma quebra de linha aqui para ficar mais fácil nós entendermos.
+
+86
+00:05:34.400 --> 00:05:38.920
+Nós precisamos passar uma expression aqui para o search async, eu vou chamar essa expression
+
+87
+00:05:38.920 --> 00:05:41.720
+aqui de s, certo.
+
+88
+00:05:41.720 --> 00:05:46.760
+E agora, nós precisamos especificar o parâmetro query, conforme nós colocamos aqui no JSON.
+
+89
+00:05:46.760 --> 00:05:49.280
+Então, ponto query.
+
+90
+00:05:49.280 --> 00:05:55.160
+Vou colocar aqui uma outra expression, agora com o nome de que, beleza.
+
+91
+00:05:55.160 --> 00:05:59.920
+Eu vou adicionar uma quebra de linha novamente, beleza.
+
+92
+00:05:59.920 --> 00:06:06.600
+Em seguida, nós precisamos especificar o parâmetro match, então vamos lá, ponto match.
+
+93
+00:06:06.600 --> 00:06:12.920
+Eu vou colocar m aqui de match, da mesma forma, beleza.
+
+94
+00:06:12.920 --> 00:06:17.480
+Nós precisamos também especificar os campos, então vamos colocar aqui field, no nosso
+
+95
+00:06:17.480 --> 00:06:24.520
+caso, o campo que nós estamos buscando é o campo name, então f, f ponto name.
+
+96
+00:06:24.600 --> 00:06:31.760
+E nós precisamos, por fim, passar o query, passar a busca que nós estamos fazendo, query,
+
+97
+00:06:31.760 --> 00:06:36.840
+e nós vamos passar input ponto search, exatamente isso, beleza.
+
+98
+00:06:36.840 --> 00:06:40.760
+Essa primeira parte aqui da nossa requisição já foi montada, nós precisamos agora trabalhar
+
+99
+00:06:40.760 --> 00:06:41.760
+na paginação.
+
+100
+00:06:41.760 --> 00:06:46.440
+A parte de ordenação nós não faremos nessa aula, nós faremos na aula posterior, na próxima
+
+101
+00:06:46.440 --> 00:06:47.440
+aula.
+
+102
+00:06:47.440 --> 00:06:48.440
+Então vamos lá.
+
+103
+00:06:48.440 --> 00:06:52.880
+É depois do query, então depois que nós fechamos aqui o query, nós começamos a trabalhar
+
+104
+00:06:52.880 --> 00:06:53.880
+na indentação.
+
+105
+00:06:54.240 --> 00:07:01.640
+Então depois aqui do parênteses do query, nós vamos colocar ponto from, beleza, e ponto
+
+106
+00:07:01.640 --> 00:07:02.640
+size.
+
+107
+00:07:02.640 --> 00:07:08.400
+Para o size basta nós colocarmos aqui input per page, porém para o from nós precisamos
+
+108
+00:07:08.400 --> 00:07:09.400
+de um pequeno cálculo.
+
+109
+00:07:09.400 --> 00:07:13.440
+Para que a gente não fique repetindo esse cálculo todas as vezes que nós precisarmos
+
+110
+00:07:13.440 --> 00:07:19.560
+de fazer uma busca, eu vou navegar até o search input, vou navegar até a classe aqui,
+
+111
+00:07:19.560 --> 00:07:26.480
+e eu vou criar aqui uma propriedade, uma propriedade regional chamada from, com o seguinte
+
+112
+00:07:26.480 --> 00:07:37.200
+cálculo, page menos um, vezes per page, porque nós precisamos de algo da seguinte forma,
+
+113
+00:07:37.200 --> 00:07:41.760
+imagina que o usuário peça pela página um, então nós teremos aqui um menos um, que
+
+114
+00:07:41.760 --> 00:07:46.720
+é zero, vezes dez, que continua sendo zero, registro inicial zero, beleza.
+
+115
+00:07:46.720 --> 00:07:53.200
+Se a página for dois, nós vamos ter dois menos um, que é um, vezes dez, portanto dez,
+
+116
+00:07:53.200 --> 00:07:59.160
+e por fim se a página for três, três menos um, dois, vezes dez, vinte, e é exatamente
+
+117
+00:07:59.160 --> 00:08:01.120
+aquilo que nós precisamos, tá.
+
+118
+00:08:01.120 --> 00:08:04.880
+Então temos essa fórmula aqui que vai nos ajudar para todas as pesquisas.
+
+119
+00:08:04.880 --> 00:08:11.680
+Vamos voltar até o nosso método, input from, perfeito, como eu já disse, nós não trabalharemos
+
+120
+00:08:11.680 --> 00:08:17.680
+agora com a ordenação, nós vamos simplesmente colocar aqui o nosso cancellation token, né,
+
+121
+00:08:17.680 --> 00:08:24.960
+é sempre importante nós propagarmos o cancellation token, cancellation token, ótimo, e aqui
+
+122
+00:08:24.960 --> 00:08:31.200
+nós temos o response, que é do tipo, vamos olhar aqui, iSearchResponse, nós precisamos
+
+123
+00:08:31.200 --> 00:08:37.560
+agora acessar a nossa lista de categorias, e nós fazemos isso da seguinte forma, response,
+
+124
+00:08:37.560 --> 00:08:43.920
+opa, deixa eu ajustar aqui, response.documents, esse document, se nós olharmos o tipo dele,
+
+125
+00:08:43.920 --> 00:08:48.200
+ele é um read-only collection de categoria model, perfeitamente o que nós precisamos
+
+126
+00:08:48.200 --> 00:08:49.200
+aqui.
+
+127
+00:08:49.200 --> 00:08:54.000
+Porém, o que o método retorna é uma lista de categorias do nosso domínio, então nós
+
+128
+00:08:54.000 --> 00:09:00.080
+precisamos transformar esse cara aqui em entidade, nós vamos utilizar o método select, doc,
+
+129
+00:09:00.080 --> 00:09:07.400
+e nós teremos a doc.toEntity, e vamos dar um toList aqui para fazer o evaluate dessa
+
+130
+00:09:07.400 --> 00:09:14.320
+lista, beleza, e nós precisamos, por fim, retornar o search output, né, essas categorias
+
+131
+00:09:14.320 --> 00:09:22.880
+elas estarão dentro do nosso search output, vamos lá, vamos dar um return new search
+
+132
+00:09:22.880 --> 00:09:28.080
+output de categoria, e nós vamos passar os parâmetros, primeiro é a página corrente,
+
+133
+00:09:28.080 --> 00:09:35.320
+a página atual, né, que é o page, depois o per-page, que é o per-page também do input,
+
+134
+00:09:35.320 --> 00:09:39.320
+o total, nós conseguimos obter ele aqui do nosso response, e nós temos um cara aqui
+
+135
+00:09:39.320 --> 00:09:45.720
+chamado total, porém, nós esperamos um total do tipo int, e esse total aqui, ele é do
+
+136
+00:09:45.720 --> 00:09:51.280
+tipo long, então nós vamos fazer um parse aqui, um cache, né, na verdade, não um parse,
+
+137
+00:09:51.280 --> 00:09:56.640
+um cache para int, e por fim nós precisamos de um read-only list de categoria, então
+
+138
+00:09:56.640 --> 00:10:03.360
+nós vamos passar o nosso categories, e é isso, agora sim nós já temos o nosso search
+
+139
+00:10:03.360 --> 00:10:07.840
+output, e nos resta então testar para verificar se está funcionando da forma como nós gostaríamos,
+
+140
+00:10:07.840 --> 00:10:14.760
+né, vamos aqui dar um rebuild na nossa solução, o container do Elasticsearch precisa estar
+
+141
+00:10:14.760 --> 00:10:20.760
+rodando, vamos olhar o output, todos os projetos foram compilados com sucesso, deixa eu abrir
+
+142
+00:10:20.880 --> 00:10:29.200
+aqui a minha test explorer, beleza, e agora eu vou, deixa eu dar um clean, para que a gente não
+
+143
+00:10:29.200 --> 00:10:35.400
+tenha esse estado aqui, esse estado dos testes, né, que eu já havia executado eles antes,
+
+144
+00:10:35.400 --> 00:10:40.280
+eu vou executar somente os testes do search category, deixa eu dar um run aqui para nós
+
+145
+00:10:40.280 --> 00:10:44.680
+verificarmos, bom, nós já sabemos que os testes de ordenação não devem passar, porém, vamos
+
+146
+00:10:44.680 --> 00:10:54.640
+verificar se os testes de busca somente eles vão passar, ok, nenhum dos testes passaram né,
+
+147
+00:10:54.640 --> 00:11:02.080
+então vamos verificar o que pode estar acontecendo, vamos olhar aqui a mensagem de erro, diz que o
+
+148
+00:11:02.080 --> 00:11:08.680
+nome do índice é nulo, para o tipo especificado, e não há nenhum default index, então nós vamos
+
+149
+00:11:08.680 --> 00:11:14.560
+olhar aqui na implementação do nosso teste, e nós temos aqui o problema né, nós estamos gerando
+
+150
+00:11:14.680 --> 00:11:20.040
+um exemplo de categorias aqui, porém nós deveríamos chamar ao invés de index document, que index é
+
+151
+00:11:20.040 --> 00:11:24.560
+simplesmente o único tipo de documento, nós deveríamos chamar index many, então foi um erro
+
+152
+00:11:24.560 --> 00:11:30.280
+que eu cometi aqui, enquanto estava criando os testes, e a mesma coisa também para o outro
+
+153
+00:11:30.280 --> 00:11:36.600
+teste né, nós temos aqui index document, porém é index many, beleza, um erro já foi consertado,
+
+154
+00:11:36.600 --> 00:11:41.920
+vamos verificar aqui novamente, vamos rodar para verificar se continuamos com o mesmo problema,
+
+155
+00:11:45.200 --> 00:11:50.880
+e agora os nossos testes começaram a passar, vamos verificar se todos eles passam, e nós temos
+
+156
+00:11:50.880 --> 00:11:56.920
+somente um caso em que o teste não passou né, deixa eu verificar que caso é esse, bom, esse é o caso
+
+157
+00:11:56.920 --> 00:12:02.240
+em que nós fazemos uma busca por robôs, robots, então vamos dar uma olhada na nossa lista aqui,
+
+158
+00:12:02.240 --> 00:12:09.280
+primeiro nós temos o nosso inline data, que diz o seguinte, a página atual é a página 1, a página
+
+159
+00:12:09.280 --> 00:12:13.800
+que nós queremos retornar é a página 1, nós queremos 5 itens por página, nós queremos uma
+
+160
+00:12:14.320 --> 00:12:20.720
+região, um registro e o total de itens retornados aí no nosso match, ou total de itens na verdade,
+
+161
+00:12:20.720 --> 00:12:27.920
+que deram match né, com a nossa pesquisa é 1, porém aqui na nossa categoria names list, nós
+
+162
+00:12:27.920 --> 00:12:33.240
+temos duas categorias que tem o nome robots, então deveria ser 2 aqui nesses dois campos,
+
+163
+00:12:33.240 --> 00:12:39.400
+2 aqui e 2 aqui também, foi um erro também na hora de definir o inline data, deixa eu dar um
+
+164
+00:12:39.400 --> 00:12:45.560
+build nessa solution, e agora nós vamos executar novamente todos esses testes,
+
+165
+00:12:48.120 --> 00:12:55.160
+vamos aguardar que eles sejam executados, bom na verdade não foi executado né, não vai ser executado
+
+166
+00:12:55.160 --> 00:13:01.800
+o teste que nós alteramos, porque o Visual Studio fez o build dele e rodou simplesmente os outros
+
+167
+00:13:01.800 --> 00:13:06.600
+testes que não foram alterados, então nós vamos executar agora simplesmente esse cara aqui com a
+
+168
+00:13:06.600 --> 00:13:13.640
+data de criação, que é o caso do robots, vamos lá, vamos esperar que finalize, e beleza, finalizou,
+
+169
+00:13:13.640 --> 00:13:19.800
+o teste executou com sucesso, os testes de ordenação com certeza vão falhar, se algum deles passarem
+
+170
+00:13:19.800 --> 00:13:25.200
+por sorte, por algum motivo nós colocamos ali na ordem que estava esperando o caso de teste,
+
+171
+00:13:25.200 --> 00:13:31.000
+porém eu acho que não vai ser o caso né, seria muita sorte, opa, não seria né, aqui nós temos o
+
+172
+00:13:31.000 --> 00:13:36.640
+teste, o caso de ordenação pela data de criação, que retornou com sucesso, porém nós vamos
+
+173
+00:13:36.640 --> 00:13:40.560
+implementar essa ordenação na próxima aula, eu espero que você tenha gostado, vejo você lá.
+

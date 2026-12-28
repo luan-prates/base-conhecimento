@@ -139,7 +139,7 @@ Mais 10 aulas: use a busca.
 
 Mais 285 aulas: use a busca.
 
-## Full Cycle 3.0 — 218 aulas
+## Full Cycle 3.0 — 308 aulas
 
 **Comece por estas:**
 
@@ -161,7 +161,9 @@ Mais 285 aulas: use a busca.
 - [Utilizando proxy para acessar API do Kubernetes](../cursos/fullcycle3/f305-kubernetes/m04-services/f305-m04-a04-utilizando-proxy-para-acessar-api-do-kubernetes.md) — Kubernetes, 06:07, 18 menções
 - [Criando cluster multi node](../cursos/fullcycle3/f305-kubernetes/m02-iniciando-com-kubernetes/f305-m02-a05-criando-cluster-multi-node.md) — Kubernetes, 09:11, 23 menções
 - [Criando banco de dados MySQL](../cursos/fullcycle3/f302-docker/m08-docker-compose/f302-m08-a03-criando-banco-de-dados-mysql.md) — Docker, 08:05, 20 menções
+- [Adicionando Elastic Search ao docker compose](../cursos/fullcycle3/f336-admin-catalogo-de-video-codeflix-net-back-end/m24-observabilidade/f336-m24-a02-adicionando-elastic-search-ao-docker-compose.md) — Admin catalogo de vídeo - Codeflix - .NET (Back-end), 03:52, 11 menções
 - [Modelos deployment kong kubernetes](../cursos/fullcycle3/f308-api-gateway-com-kong-e-kubernetes/m01-conceitos-basicos/f308-m01-a03-modelos-deployment-kong-kubernetes.md) — API Gateway com Kong e Kubernetes, 08:20, 22 menções
+- [Rodar o laravel 11 com docker](../cursos/fullcycle3/f340-microsservico-assinaturas-com-php-back-end/m08-comecando-com-o-laravel/f340-m08-a02-rodar-o-laravel-11-com-docker.md) — Microsserviço: Assinaturas com PHP (Back-end), 04:36, 11 menções
 - [Criando a estrutura de sandbox com docker](../cursos/fullcycle3/f330-admin-catalogo-de-video-codeflix-java-back/m33-ambiente-sandbox/f330-m33-a04-criando-a-estrutura-de-sandbox-com-docker.md) — Admin catalogo de vídeo - Codeflix - Java (Back-end), 15:04, 28 menções
 - [Criando Dockerfile](../cursos/fullcycle3/f304-integracao-continua/m04-ci-com-docker/f304-m04-a01-criando-dockerfile.md) — Integração contínua, 05:22, 12 menções
 - [Docker entrypoint exec](../cursos/fullcycle3/f302-docker/m04-trabalhando-com-imagens/f302-m04-a05-docker-entrypoint-exec.md) — Docker, 10:29, 17 menções
@@ -171,20 +173,18 @@ Mais 285 aulas: use a busca.
 - [Instalando Kind](../cursos/fullcycle3/f305-kubernetes/m02-iniciando-com-kubernetes/f305-m02-a02-instalando-kind.md) — Kubernetes, 09:44, 18 menções
 - [Rodando mysql local com docker](../cursos/fullcycle3/f330-admin-catalogo-de-video-codeflix-java-back/m05-springboot-e-configuracoes/f330-m05-a04-rodando-mysql-local-com-docker.md) — Admin catalogo de vídeo - Codeflix - Java (Back-end), 03:07, 8 menções
 - [Rodando elasticsearch com docker](../cursos/fullcycle3/f334-microsservico-api-do-catalogo-com-java-back/m06-configurando-elasticsearch/f334-m06-a02-rodando-elasticsearch-com-docker.md) — Microsserviço: API do Catálogo com Java ( Back-end ), 08:20, 13 menções
+- [Fazer build da aplicação laravel com docker](../cursos/fullcycle3/f338-admin-catalogo-de-video-codeflix-php/m41-build/f338-m41-a03-fazer-build-da-aplicacao-laravel-com-docker.md) — Admin catalogo de vídeo - Codeflix - PHP, 05:10, 11 menções
 - [Dependência entre containers](../cursos/fullcycle3/f302-docker/m08-docker-compose/f302-m08-a07-dependencia-entre-containers.md) — Docker, 11:01, 18 menções
 - [Build e execução da aplicação junto do docker compose](../cursos/fullcycle3/f330-admin-catalogo-de-video-codeflix-java-back/m33-ambiente-sandbox/f330-m33-a05-build-e-execucao-da-aplicacao-junto-do-docker.md) — Admin catalogo de vídeo - Codeflix - Java (Back-end), 21:08, 32 menções
+- [Executando testes com Docker](../cursos/fullcycle3/f342-microsservico-api-do-catalogo-com-python/m06-abstraindo-e-organizando/f342-m06-a01-executando-testes-com-docker.md) — Microsserviço: API do Catálogo com Python ( Back-end ), 07:54, 20 menções
+- [Subindo o ElasticSearch no docker](../cursos/fullcycle3/f337-microsservico-api-do-catalogo-com-net-back/m04-overview-sobre-o-elasticsearch/f337-m04-a04-subindo-o-elasticsearch-no-docker.md) — Microsserviço: API do Catálogo com .Net ( Back-end ), 06:33, 13 menções
+- [Integração com Docker](../cursos/fullcycle3/f345-microsservico-api-do-catalogo-com-typescript/m02-preparacao-do-ambiente-de/f345-m02-a03-integracao-com-docker.md) — Microsserviço: API do Catálogo com TypeScript ( Back-end ), 09:58, 17 menções
 - [Publicando portas com nginx](../cursos/fullcycle3/f302-docker/m03-iniciando-com-docker/f302-m03-a03-publicando-portas-com-nginx.md) — Docker, 11:50, 21 menções
 - [Criando imagem Docker](../cursos/fullcycle3/f313-gitops/m02-na-pratica/f313-m02-a03-criando-imagem-docker.md) — GitOps, 05:41, 9 menções
 - [Criando primeiro cluster com Kind](../cursos/fullcycle3/f305-kubernetes/m02-iniciando-com-kubernetes/f305-m02-a04-criando-primeiro-cluster-com-kind.md) — Kubernetes, 06:29, 11 menções
 - [Hello World](../cursos/fullcycle3/f302-docker/m03-iniciando-com-docker/f302-m03-a01-hello-world.md) — Docker, 08:42, 15 menções
+- [Criar imagem docker php fpm 8](../cursos/fullcycle3/f340-microsservico-assinaturas-com-php-back-end/m03-ambiente/f340-m03-a01-criar-imagem-docker-php-fpm-8.md) — Microsserviço: Assinaturas com PHP (Back-end), 11:49, 18 menções
+- [Adicionando Kibana ao docker compose](../cursos/fullcycle3/f336-admin-catalogo-de-video-codeflix-net-back-end/m24-observabilidade/f336-m24-a03-adicionando-kibana-ao-docker-compose.md) — Admin catalogo de vídeo - Codeflix - .NET (Back-end), 03:11, 6 menções
 - [Trabalhando com host](../cursos/fullcycle3/f302-docker/m05-networks/f302-m05-a03-trabalhando-com-host.md) — Docker, 03:36, 13 menções
-- [Inicializando docker swarm](../cursos/fullcycle3/f312-ansible/m03-trabalhando-com-playbooks/f312-m03-a07-inicializando-docker-swarm.md) — Ansible, 12:15, 19 menções
-- [Crd plugins](../cursos/fullcycle3/f308-api-gateway-com-kong-e-kubernetes/m03-kong-kubernetes/f308-m03-a01-crd-plugins.md) — API Gateway com Kong e Kubernetes, 07:49, 13 menções
-- [Dando push na imagem automaticamente](../cursos/fullcycle3/f304-integracao-continua/m04-ci-com-docker/f304-m04-a04-dando-push-na-imagem-automaticamente.md) — Integração contínua, 08:33, 12 menções
-- [Entendendo imagens e DockerHub](../cursos/fullcycle3/f302-docker/m04-trabalhando-com-imagens/f302-m04-a01-entendendo-imagens-e-dockerhub.md) — Docker, 09:21, 34 menções
-- [Configurando app node com docker-compose](../cursos/fullcycle3/f302-docker/m08-docker-compose/f302-m08-a04-configurando-app-node-com-docker-compose.md) — Docker, 05:50, 7 menções
-- [Executando Ubuntu](../cursos/fullcycle3/f302-docker/m03-iniciando-com-docker/f302-m03-a02-executando-ubuntu.md) — Docker, 09:46, 14 menções
-- [Container acessando nossa maquina](../cursos/fullcycle3/f302-docker/m05-networks/f302-m05-a04-container-acessando-nossa-maquina.md) — Docker, 05:57, 17 menções
-- [Kong ingress](../cursos/fullcycle3/f308-api-gateway-com-kong-e-kubernetes/m03-kong-kubernetes/f308-m03-a02-kong-ingress.md) — API Gateway com Kong e Kubernetes, 12:23, 17 menções
 
-Mais 178 aulas: use a busca.
+Mais 268 aulas: use a busca.

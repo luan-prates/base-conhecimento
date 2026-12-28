@@ -1,0 +1,39 @@
+---
+tipo: aula
+curso: "Full Cycle 3.0"
+disciplina: "Microsserviço: API do Catálogo com PHP ( Back-end )"
+modulo: "ELK (Elastic Search)"
+aula: 1
+titulo: "Subir e configurar containers elk"
+duracao: "06:48"
+status: transcrita
+conteudo_id: 11779
+video_id: "efc7bb00-f3ac-4612-a094-601bc28bc19c"
+temas: []
+---
+
+# Subir e configurar containers elk
+
+[Full Cycle 3.0](../../00-full-cycle-3.md) › [Microsserviço: API do Catálogo com PHP ( Back-end )](../f339-microsservico-api-do-catalogo-com-php-back.md) › [ELK (Elastic Search)](f339-m18-elk-elastic-search.md)
+
+← [Criando api graphql de videos](../m17-videos/f339-m17-a18-criando-api-graphql-de-videos.md) · [Configurar input e output do logstash](../m18-elk-elastic-search/f339-m18-a02-configurar-input-e-output-do-logstash.md) →
+
+## Transcrição
+
+**[00:00]** Então agora vamos na prática trabalhar com o nosso módulo de ELK. Então a primeira coisa que a gente precisa fazer, obviamente, é subir os contêineres. Eu poderia, obviamente, subir os contêineres de forma separada, ou seja, ter um próprio Dockerfile em um outro folder, simplesmente para subir os contêineres. A gente precisa do contêiner do Elasticsearch, do Logstash e, obviamente, do Kibana, simplesmente para se acessar e ver do bolo, para a gente visualizar os dados e etc. Enfim, então a gente precisa disso. Como eu disse, posso subir separado. Uma vez que eu subir separado, o que seria importante fazer? Aqui no nosso Dockerfile, eu poderia declarar uma rede externa, chamada, por exemplo, ELK, e conectar todos esses contêineres aqui nessa rede externa e com isso a gente conseguiria fazer a comunicação entre eles. Outra alternativa, que talvez é mais simples, eu vim aqui simplesmente nesse arquivo e incluí os contêineres aqui, que é o que eu vou fazer.
+
+**[00:52]** Então eu vou incluí-los aqui, colar. É importante que você copie também para evitar isso, já que são pequenos detalhes bem importantes. Então eu colo aqui e eu já tenho todos os contêineres que eu preciso para eles funcionarem. Primeiramente, obviamente, o do Elasticsearch, aqui bonitinho. Estou utilizando essa versão. Por que eu estou utilizando essa versão? Existe uma versão mais nova, E8 ou alguma coisa. Mas eu utilizo essa aqui porque é uma versão que eu já utilizo há muitos anos e eu tenho bastante confiança nessa versão, por isso eu vou utilizar essa daqui. Beleza. Então eu declaro aqui o nosso Elasticsearch. Utilizo aqui essa imagem com essa versão específica. Declaro o nome do contêiner. Aqui eu simplesmente declaro o volume, onde que vai armazenar os dados do Elasticsearch. Veja que aqui embaixo eu monto esse volume, que é bem importante.
+
+**[01:38]** Eu monto esse volume, para mapear os volumes aqui do Elasticsearch. Há algumas variáveis de remédio que ele precisa, no caso o single note, para a gente que está ótimo. E aqui eu exponho essas duas portas. Especialmente essa 9200 que a gente precisa aqui para fazer a comunicação entre eles. Esse extra roxo é simplesmente para eu conseguir, por exemplo, fazer a comunicação entre os contêiners, que é algo bem importante. O lockstash, que é quem vai pegar os dados que eu vou mandar, por exemplo, para a nossa aplicação Larval, para dentro do Elasticsearch. Ele lembra que eu podia mandar para o Elasticsearch, eu podia mandar para qualquer outra fonte. Então ele tem os inputs, que é as entradas, que no caso vai ser a nossa aplicação. E ele tem os outputs, que são as saídas. Existem N opções. Novamente, a versão tem que ser exatamente a mesma aqui do Elasticsearch, para não ter nenhum problema de coerência.
+
+**[02:24]** É claro, eu falo para sempre iniciar aqui no volumes. Simplesmente estou mapeando aqui, os arquivos estão dentro do diretor lockstash, que ainda não existe, eu vou mapear isso daqui a pouco, para dentro desse diretor aqui, lockstashdir. Pode ser qualquer diretório. Depois lá dentro do container eu rodo esse comando, lockstash-f, para passar qual é o path do caminho, ou seja, qual é o arquivo que a gente vai pôr lá para dentro. No caso, eu estou considerando esse aqui, o chaser lockstash-conf. Falo que ele depende do container do Elasticsearch, simplesmente porque eu vou fazer a comunicação com ele, então eu preciso dele. Eu estou mapeando essa porta 8080, que vai mostrar que eu posso pegar um input de uma regressão HTTP. No caso aqui eu vou simplificar esse nosso processo, simplesmente gera o log e está ótimo. Exponho a porta 9600, e essa outra aqui é a que a gente precisa, essa aqui vai ser bem importante para a gente ver os logs dessa porta.
+
+**[03:15]** Aqui algumas outras variáveis que ele precisa, e por último, essa configuração para conseguir fazer a comunicação entre os containers. Kibana, mesma coisa, então eu pego o kibana, mesma versão do Elasticsearch e do lockstash, dou o nome do container, falo para reiniciar, exponho a porta 5601, aqui eu falo qual é o Elasticsearch URL, ou seja, para ele fazer a conexão com o Elasticsearch, passando aqui as informações dele, no caso o nome do container, o serviço e a porta, falo que também depende do Elasticsearch, e isso daqui, ou seja, para fazer a comunicação entre os containers. Feito isso está tudo certo, então o que eu vou fazer? Aqui, como eu estou trabalhando com o remote container, eu não consigo então, mandar esse comando do docker dentro do remote container, então eu terei que sair dele.
+
+**[04:02]** Fica mais fácil acessar o projeto pelo terminal, acessando o projeto dentro de fullcycle, dentro de fullcycle, eu tenho aqui um fullcycle-app-larvel, exatamente o que a gente está aqui, estou dentro da branch lk, que é a que eu estou gravando agora, estou usando isso aqui, beleza, e agora eu posso dar um docker compose-app-d, para subir esses três containers que a gente acabou de criar. No meu caso vai ser bem rápido, porque eu já tenho essas imagens, se ele simplesmente baixou do cache, e está tudo certo, se eu dar um docker ps, vai ver que elas estão todas rodando aqui, e é isso que a gente precisa, o importante é lembrar, o Elasticsearch demora um tempinho para subir, então se eventualmente demora bastante tempo para subir, ou quando você sair 9.2.0.0, ele pode demorar um pouquinho, por exemplo, vou abrir aqui, nova guia, vou abrir aqui um localhost, 9.2.0.0, olha só, ele já está respondendo, no seu caso talvez não vai responder, outro ponto que pode ser interessante para você, é que se eu quisesse trabalhar com password aqui no Elasticsearch, poderia, funcionaria normal, nas configurações desse arquivo aqui, e teoricamente deveria estar tudo errado, porque eu não criei esse arquivo, vamos criar ele aqui agora, depois a gente modifica ele, no meu caso talvez saia com cache, por isso que não deu erro, então a gente tem que criar aqui esse diretor lockstash, e dentro desse lockstash, .conf, aqui, lockstash, a gente cria esse arquivo,
+
+**[05:43]** aqui, não criou, deixa eu criar de novo então, vou criar aqui o nosso lockstash, dentro de lockstash, aqui, estou dando erro de leitura aqui, não é o vscode, só reiniciar ele aqui que está certo, iniciar o vscode, não estou conseguindo escrever, estou com o remote container, pode ter dado um probleminha aqui, enfim, eu também subi mais containers, vamos criar o nosso lockstash, aqui eu vou criar o nosso lockstash.conf, beleza, o que eu vou fazer, vou matar meus containers aqui, subir de novo, mas o importante é ter esse arquivo aqui dentro, cobre seus containers com esse arquivo, a gente trabalha nas configurações dele, então, por hora, o que a gente precisa é isso, o importante é ter todos os nossos containers aqui rodando e funcionando certinho, então é isso aí, e bora para a nossa próxima aula.
+
+---
+
+← [Criando api graphql de videos](../m17-videos/f339-m17-a18-criando-api-graphql-de-videos.md) · [Configurar input e output do logstash](../m18-elk-elastic-search/f339-m18-a02-configurar-input-e-output-do-logstash.md) →

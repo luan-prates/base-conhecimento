@@ -1,0 +1,37 @@
+---
+tipo: aula
+curso: "Full Cycle 3.0"
+disciplina: "Microsserviço: API do Catálogo com .Net ( Back-end )"
+modulo: "Agregado de Vídeo"
+aula: 9
+titulo: "Implementação do use case SaveVideo"
+duracao: "07:03"
+status: transcrita
+conteudo_id: 12726
+video_id: "ddf09fff-fff5-41f6-9b35-52a0487b8580"
+temas: []
+---
+
+# Implementação do use case SaveVideo
+
+[Full Cycle 3.0](../../00-full-cycle-3.md) › [Microsserviço: API do Catálogo com .Net ( Back-end )](../f337-microsservico-api-do-catalogo-com-net-back.md) › [Agregado de Vídeo](f337-m18-agregado-de-video.md)
+
+← [Testes unitários do use case SaveVideo](../m18-agregado-de-video/f337-m18-a08-testes-unitarios-do-use-case-savevideo.md) · [Testes unitários do use case DeleteVideo](../m18-agregado-de-video/f337-m18-a10-testes-unitarios-do-use-case-deletevideo.md) →
+
+## Transcrição
+
+**[00:00]** Olá, seja muito bem-vindo a mais uma aula aqui do nosso curso. Nesta aula, nós iremos criar o use case save video. Então, aqui no projeto de aplicação, dentro da pasta de use cases, nós teremos um novo diretório, que será o diretório vídeo. Aqui dentro, nós vamos criar dois diretórios, por enquanto, um diretório que será o diretório common e o outro que será o diretório save video. Nós teremos aqui, save video. Na pasta common, nós iremos criar o nosso vídeo model output, uma vez que todos os use cases, aqueles que vão retornar algum resultado, algum valor, eles vão utilizar esse vídeo model output como um model, como o próprio nome sugere, como um model para o output. Então, vamos lá. Vamos adicionar essa classe. Deixa eu pegar o nome dela certinho. Nós vamos adicionar a classe vídeo model output. E não tem segredo, tá? É uma classe com as mesmas propriedades que nós temos lá na própria entidade, com a diferença de que nós teremos aqui uma classe auxiliar para representar os relacionamentos, tá? E além disso, nós não teremos também aquele velho object mídias. Nós vamos colocar todas aquelas urls na própria classe, na classe vídeo model output. Então, eu vou copiar aqui, colar todas as propriedades. Nós podemos ver aqui, id, título, descrição e assim por diante. Podemos ver aqui as urls, não vamos ter mais aquela classe mídias. E nós teremos aqui também uma outra classe vídeo model output relation, que é uma classe para representar o relacionamento de vídeo com outras entidades. Nós podemos utilizar uma única classe, porque para todos esses relacionamentos, nós vamos utilizar somente o id e o name. Tanto para categorias, gêneros e cast
+
+**[01:40]** members. Então, nós já vamos definir, inclusive, essa classe, tá? Essa classe vídeo model output relation. Deixa eu colocar ela aqui. Uma classe bem simples. Então, nós teremos aqui vídeo model output relation, beleza? Com um id, um nome. Aqui o compiler sugeriu um order, mas nós não precisamos desse order. E nós vamos ter um construtor dessa forma, tá? Vamos importar aqui o using para o rating. E nós teremos agora um método estático para nos auxiliar a transformar uma instância de vídeo, uma instância da entidade vídeo, nesse vídeo model output. Então, nós teremos aqui esse método estático, que eu vou colocar aqui. Nós não precisamos perder tempo implementando linha a linha. A ideia é a seguinte, nós vamos instanciar o vídeo model output. Nós retamos cada uma das propriedades.
+
+**[02:34]** Essas propriedades, elas tem o private set, mas nós estamos dentro da mesma classe. Então, nós podemos retar sem nenhum problema. Deixa eu verificar aqui qual que é a sugestão que o que o Raider está utilizando. Ah, sim! Estamos dando uma sugestão aqui para simplificar um pouco a inicialização. Então, nós estamos retando cada uma das propriedades e aqui para os relacionamentos nós fazemos uma projeção. Nós transformamos catégorias lá do nosso domínio em vídeo model output relation, beleza? E damos um as read-only aqui no final, porque nós estamos expondo essas listas, essas collections como read-only list, beleza? Então, nós já temos aqui o nosso método. Nós vamos criar esse alias, para nós não termos conflito de namespaces aqui. Nós teremos domain entity, que é igual a FC, FC CodeFlips Catalog, domain entity. Beleza, não temos nenhum erro, aparentemente tudo certo aqui nessa classe.
+
+**[03:35]** Agora, nós vamos de fato para a pasta save video, onde primeiro nós vamos adicionar o nosso input. Então, nós teremos aqui save video input, que é uma classe muito simples. Ela vai implementar o while request e nós sabemos que o useCase save video vai retornar um video model output. Então, é por isso que nós teremos aqui video model output, que é o retorno do nosso useCase. E como eu já adiantei, nós teremos aqui uma única propriedade que é o id do vídeo. Podemos deixar só com o get, porque nós podemos ter aqui um construtor. Beleza, temos já o nosso input aqui definido. Nós podemos criar agora a nossa interface. Então, nós teremos aqui a saveVideo. Essa interface aqui, ela vai implementar a IRequestHandler, onde o input é saveVideoInput e o output é videoModelOutput. E agora sim, nós vamos criar o useCase, a classe que representa o useCase. Será a classe saveVideo. Aqui nós já vamos colocar a implementação ISaveVideo. Beleza, aqui nós vamos implementar essa classe. E bom, vamos agora colocar as dependências. Private, read-only, nós teremos aqui o nosso repositório. Então, IVideoRepository. Nós vamos chamar de VideoRepository. E nós também precisamos do gateway. Então, vamos colocar aqui um IAdminCatalogGateway. Nós vamos chamar de CatalogGateway. E nós iremos inicializar esses campos aqui no construtor. Beleza, inicializado. Por fim,
+
+**[05:17]** nós teremos aqui a implementação do método handle, que será o seguinte. Primeiro, nós obtemos um vídeo. Então, nós teremos aqui var vídeo. Vamos só colocar esse método aqui como sendo um método assíncrono. Nós teremos awaitCatalogGateway e vamos obter o vídeo a partir de Request.id e vamos reencaminhar aqui o CancellationToken. Com o vídeo em mãos, nós podemos salvar esse vídeo. Então, nós vamos aqui, VideoRepository.SaveAsync e vamos passar também o CancellationToken. Por fim, nós vamos retornar o nosso vídeo ModelOutput a partir desse vídeo que foi retornado pelo nosso gateway. E dessa forma, nós finalizamos aqui o nosso UseCase. Normalmente é um UseCase bem simples, mas é claro que nós não podemos deixar de verificar se tudo está funcionando executando os nossos testes. Vamos lá, na nossa classe de testes, vídeo, saveVideo. Nós precisamos ajustar aqui, provavelmente, alguns imports, algumas coisas desse tipo. Vamos importar aqui. Esse saveVideo aqui está dando conflitos por questão de namespace, né. Então, nós podemos fazer o seguinte. Nós vamos criar um alias. Vamos aqui, colocar um using. UseCase vai ser igual a FC, CodeFlix, Catalog, Application, UseCase, Video, saveVideo. Beleza?
+
+**[06:40]** Vamos utilizar esse alias aqui. Perfeito. E agora, aparentemente, nós já não temos mais nenhum erro, né. Vamos agora verificar se os nossos testes rodam. Na verdade, nosso único cenário de teste, né. Nós temos somente um. E perfeito. SaveValidVideo aqui foi executado com sucesso. Espero que você tenha gostado. Nós nos vemos na nossa próxima aula.
+
+---
+
+← [Testes unitários do use case SaveVideo](../m18-agregado-de-video/f337-m18-a08-testes-unitarios-do-use-case-savevideo.md) · [Testes unitários do use case DeleteVideo](../m18-agregado-de-video/f337-m18-a10-testes-unitarios-do-use-case-deletevideo.md) →

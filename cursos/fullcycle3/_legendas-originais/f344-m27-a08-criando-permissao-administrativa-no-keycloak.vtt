@@ -1,0 +1,370 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.000
+Salve das belezas! Conte na nossa saga aqui no nosso CodeFlix assumindo o catálogo.
+
+2
+00:00:05.000 --> 00:00:11.000
+Agora vamos pensar sobre a autorização, porque a autenticação estando feita,
+
+3
+00:00:11.000 --> 00:00:17.000
+nós temos que pensar que vão existir categorias de usuários no nosso sistema.
+
+4
+00:00:17.000 --> 00:00:23.000
+Vão ter usuários administrativos, a princípio, e os assinantes.
+
+5
+00:00:23.000 --> 00:00:26.000
+Por enquanto, a gente não está lidando com os assinantes,
+
+6
+00:00:26.000 --> 00:00:30.000
+mas vamos pensar que todo mundo vai utilizar o Key Cloak para se autenticar.
+
+7
+00:00:30.000 --> 00:00:34.000
+E da forma que está ali, se eu tenho o assinante autenticado,
+
+8
+00:00:34.000 --> 00:00:37.000
+ele vai conseguir acessar a minha API administrativa.
+
+9
+00:00:37.000 --> 00:00:40.000
+E isso é uma falha, uma falha bem grande.
+
+10
+00:00:40.000 --> 00:00:44.000
+Então, nós precisamos criar uma regra de autorização,
+
+11
+00:00:44.000 --> 00:00:49.000
+permitindo que somente usuários administrativos consigam acessar a nossa API.
+
+12
+00:00:49.000 --> 00:00:52.000
+E a gente vai usar o Key Cloak para isso. Então, vamos lá!
+
+13
+00:00:53.000 --> 00:00:59.000
+Dentro do Key Cloak, nós temos muitas formas de trabalhar com autorização.
+
+14
+00:00:59.000 --> 00:01:07.000
+A gente pode trabalhar com RBAC, pode trabalhar com uma série da vida.
+
+15
+00:01:07.000 --> 00:01:14.000
+Tem a parte, inclusive, de authorization que você coloca dentro dos clients.
+
+16
+00:01:14.000 --> 00:01:17.000
+Enfim, existem vários níveis.
+
+17
+00:01:17.000 --> 00:01:20.000
+O que a gente precisa aqui é apenas relacionar o usuário
+
+18
+00:01:20.000 --> 00:01:22.000
+com uma role administrativa.
+
+19
+00:01:22.000 --> 00:01:27.000
+A gente não tem permissões mais apuradas, mais específicas.
+
+20
+00:01:27.000 --> 00:01:32.000
+Tipo assim, não, tem o admin, mas ele não pode excluir vídeo, por exemplo.
+
+21
+00:01:33.000 --> 00:01:37.000
+Então, nós podemos usar aqui o Helm Roles.
+
+22
+00:01:39.000 --> 00:01:49.000
+Que são roles, são papéis que são globais no Helm.
+
+23
+00:01:51.000 --> 00:01:55.000
+Eu posso também criar grupos que pode associar com essas Helm Roles.
+
+24
+00:01:55.000 --> 00:01:57.000
+Aí eu tenho as permissões dos clients.
+
+25
+00:01:57.000 --> 00:02:01.000
+O client lembra sempre que é associado a uma aplicação.
+
+26
+00:02:01.000 --> 00:02:04.000
+Eu posso ter as roles aplicadas ao client.
+
+27
+00:02:04.000 --> 00:02:08.000
+O que ele pode fazer ali naquele client, naquele outro.
+
+28
+00:02:08.000 --> 00:02:10.000
+Então, tem as permissões específicas.
+
+29
+00:02:10.000 --> 00:02:17.000
+Mas, para o nosso caso aqui, uma permissão genérica de Helm já é mais que suficiente.
+
+30
+00:02:17.000 --> 00:02:21.000
+Então, eu vou criar aqui uma permissão, uma role,
+
+31
+00:02:21.000 --> 00:02:23.000
+que eu vou chamar de Admin Catalog.
+
+32
+00:02:23.000 --> 00:02:26.000
+Vocês viram isso lá no Generate Token.
+
+33
+00:02:29.000 --> 00:02:31.000
+Vai ficar claro porque eu estou colocando esse nome.
+
+34
+00:02:31.000 --> 00:02:33.000
+É um nome que pode ser qualquer coisa.
+
+35
+00:02:34.000 --> 00:02:35.000
+Eu vou colocar esse nome aqui.
+
+36
+00:02:35.000 --> 00:02:55.000
+E eu posso colocar role que define autorização para usar a parte administrativa do CodeFlix.
+
+37
+00:02:59.000 --> 00:03:02.000
+Essa role pode ter atributos personalizados.
+
+38
+00:03:03.000 --> 00:03:06.000
+Que aí é um chave-valor que você pode colocar como você quiser.
+
+39
+00:03:06.000 --> 00:03:11.000
+E aqui nós temos os usuários que estão relacionados com essa role.
+
+40
+00:03:11.000 --> 00:03:12.000
+Não tem nenhum usuário no momento.
+
+41
+00:03:12.000 --> 00:03:14.000
+Então, eu posso ir lá para usuários.
+
+42
+00:03:14.000 --> 00:03:16.000
+Eu tenho aqui o meu usuário.
+
+43
+00:03:16.000 --> 00:03:25.000
+E na parte de role mapping, eu posso atribuir a role para ele.
+
+44
+00:03:26.000 --> 00:03:28.000
+Então, está vendo aqui.
+
+45
+00:03:29.000 --> 00:03:33.000
+Inclusive, essa parte de description, se eu quiser fazer uma tradução,
+
+46
+00:03:33.000 --> 00:03:36.000
+eu posso criar uma tag para ela.
+
+47
+00:03:36.000 --> 00:03:40.000
+E esse, por exemplo, role-offline-access, ele ficaria no lugar.
+
+48
+00:03:40.000 --> 00:03:42.000
+E traduziria um monte de linguagem também.
+
+49
+00:03:43.000 --> 00:03:45.000
+Então, eu faço aqui a atribuição para ele.
+
+50
+00:03:47.000 --> 00:03:48.000
+Show de bola.
+
+51
+00:03:49.000 --> 00:03:53.000
+Então, voltando lá na role, vamos ver se ele está bonitinho lá.
+
+52
+00:03:53.000 --> 00:03:54.000
+Está aqui o meu usuário.
+
+53
+00:03:55.000 --> 00:03:57.000
+Agora, vamos pegar aqui.
+
+54
+00:03:58.000 --> 00:04:01.000
+Vamos gerar um novo token no QCLOKE.
+
+55
+00:04:07.000 --> 00:04:09.000
+Está aqui a parte de geração de token.
+
+56
+00:04:09.000 --> 00:04:14.000
+Então, eu pego esse token e quero inspecioná-lo lá no JWTIU.
+
+57
+00:04:24.000 --> 00:04:29.000
+Aqui no payload, nós temos as informações padrões de um JWT.
+
+58
+00:04:29.000 --> 00:04:32.000
+Mas, daqui para baixo, são informações do QCLOKE.
+
+59
+00:04:32.000 --> 00:04:38.000
+Então, eu tenho a parte de resource access, que é mais específica.
+
+60
+00:04:38.000 --> 00:04:40.000
+Eu consigo delimitar permissões.
+
+61
+00:04:42.000 --> 00:04:44.000
+Pode criar, pode atualizar.
+
+62
+00:04:44.000 --> 00:04:47.000
+A gente pode fazer coisas desse tipo aqui nessa parte.
+
+63
+00:04:48.000 --> 00:04:50.000
+Então, eu não tenho que mexer com ela.
+
+64
+00:04:50.000 --> 00:04:52.000
+E tem a parte de realm access,
+
+65
+00:04:52.000 --> 00:04:56.000
+que são as permissões que ele vai ter ali no realm,
+
+66
+00:04:56.000 --> 00:04:58.000
+mas que a gente está usando conceitualmente
+
+67
+00:04:58.000 --> 00:05:04.000
+para poder nos ajudar a restringir ali o acesso administrativo.
+
+68
+00:05:04.000 --> 00:05:09.000
+Então, ele coloca ali já a role que está associada com o usuário.
+
+69
+00:05:09.000 --> 00:05:15.000
+Então, no final das contas, fora a questão básica aqui do token,
+
+70
+00:05:16.000 --> 00:05:17.000
+eu poderia validar...
+
+71
+00:05:17.000 --> 00:05:19.000
+É, na verdade, acaba sendo validado.
+
+72
+00:05:19.000 --> 00:05:22.000
+O tempo de expiração pode ser validado, outras coisas também.
+
+73
+00:05:22.000 --> 00:05:25.000
+O que eu preciso, na verdade, para autorização,
+
+74
+00:05:25.000 --> 00:05:28.000
+é somente esse formato aqui de dados.
+
+75
+00:05:29.000 --> 00:05:31.000
+E eu posso gerar esse formato.
+
+76
+00:05:31.000 --> 00:05:33.000
+Não preciso ficar dependendo do QCLOKE.
+
+77
+00:05:33.000 --> 00:05:35.000
+Por isso que eu falei com vocês que não é necessário.
+
+78
+00:05:35.000 --> 00:05:40.000
+Então, por isso que eu coloquei exatamente dessa forma aqui.
+
+79
+00:05:40.000 --> 00:05:45.000
+Porque ele vai vir lá com o realm access roles, mas a minha role.
+
+80
+00:05:45.000 --> 00:05:50.000
+Então, eu já vou ter, no momento que eu gerar esse token aqui,
+
+81
+00:05:53.000 --> 00:05:56.000
+node generate token,
+
+82
+00:05:56.000 --> 00:05:58.000
+a gente pode pegar esse token
+
+83
+00:06:04.000 --> 00:06:05.000
+e jogar ele pra cá.
+
+84
+00:06:05.000 --> 00:06:10.000
+Então, ele vai ter lá o meu realm access.
+
+85
+00:06:10.000 --> 00:06:12.000
+Por isso que a gente não precisa do QCLOKE.
+
+86
+00:06:13.000 --> 00:06:14.000
+Então, show de bola.
+
+87
+00:06:14.000 --> 00:06:16.000
+Uma vez que a gente tem essa configuração feita,
+
+88
+00:06:17.000 --> 00:06:20.000
+nós vamos, na próxima aula,
+
+89
+00:06:20.000 --> 00:06:23.000
+criar o guardião, vai ser mais um guardião,
+
+90
+00:06:23.000 --> 00:06:27.000
+pra poder descrever essa processão aí de autorização, pessoal.
+
+91
+00:06:27.000 --> 00:06:29.000
+Então, vamos seguir na nossa saga.
+
+92
+00:06:29.000 --> 00:06:31.000
+É isso aí e até a próxima.
+

@@ -1,0 +1,570 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.160
+Pessoal, vamos ver o nosso consumer finalmente funcionando, tá bom?
+
+2
+00:00:03.360 --> 00:00:07.980
+Então, mais uma vez, vamos brevemente recapitular aqui o nosso diagrama.
+
+3
+00:00:08.040 --> 00:00:08.260
+Cadê?
+
+4
+00:00:08.780 --> 00:00:11.320
+A gente tem que ter uma mudança na nossa tabela, né?
+
+5
+00:00:11.400 --> 00:00:13.160
+Então, para isso, vamos criar a nossa tabela.
+
+6
+00:00:13.600 --> 00:00:14.500
+E eu vou copiar aqui.
+
+7
+00:00:14.840 --> 00:00:17.560
+Eu tinha nas minhas anotações aqui, ó, create table videos, tá bom?
+
+8
+00:00:18.280 --> 00:00:19.080
+Vamos copiar aqui.
+
+9
+00:00:19.720 --> 00:00:22.540
+E vamos rodar no nosso make my SQL.
+
+10
+00:00:25.000 --> 00:00:28.000
+Eu vou criar uma tabela então, show tables, está aqui a tabela vídeos criada
+
+11
+00:00:28.000 --> 00:00:31.000
+perfeito, e vamos inserir alguma coisa nela também
+
+12
+00:00:31.000 --> 00:00:33.000
+também vou buscar aqui das minhas notas
+
+13
+00:00:33.000 --> 00:00:36.000
+vou inserir só título, launch year e rating, tá bom?
+
+14
+00:00:36.000 --> 00:00:40.000
+então vamos inserir, vamos selecionar from videos
+
+15
+00:00:40.000 --> 00:00:46.420
+olha só, já está com duas coisas, acho que eu já até tinha inser alguma coisa antes nela, mas tudo bem, não tem problema, está duplicado.
+
+16
+00:00:47.000 --> 00:00:54.840
+O que importa é a gente ter aqui o nosso tópico criado, tá bom? Vídeos, e ele tem que ter mensagem também, tá bom?
+
+17
+00:00:55.360 --> 00:00:59.080
+Vamos ver se tem uma operação de criação.
+
+18
+00:00:59.220 --> 00:01:02.620
+Aqui, OPC, aqui embaixo, está vendo? A última, a mais recente.
+
+19
+00:01:06.220 --> 00:01:07.740
+Então, perfeito. Então, a princípio, o nosso Kafka Connect tá funcionando Como esperado, o Debezion
+
+20
+00:01:07.740 --> 00:01:09.280
+Está buscando as mensagens
+
+21
+00:01:09.280 --> 00:01:12.280
+Como posso dizer? Está buscando as mensagens
+
+22
+00:01:12.280 --> 00:01:14.260
+Lá do nosso MySQL, né? E jogando
+
+23
+00:01:14.260 --> 00:01:15.480
+Pro nosso Kafka Topic
+
+24
+00:01:15.480 --> 00:01:17.520
+E agora falta a gente efetivamente
+
+25
+00:01:17.520 --> 00:01:20.440
+Rodar o nosso consumer
+
+26
+00:01:20.440 --> 00:01:27.940
+Então, pra isso, a gente vai Precisar de um comando do Docker, que está aqui. É muito parecido com a nossa API, inclusive, ele vai fazer um build da nossa
+
+27
+00:01:27.940 --> 00:01:31.700
+própria aplicação aqui, só que eu mudo o nome do container, mudo o hostname,
+
+28
+00:01:32.360 --> 00:01:36.140
+passo o meu Python path e passar o nosso Elasticsearch host,
+
+29
+00:01:36.220 --> 00:01:40.000
+que vai ser utilizado como variável de ambiente, lá no nosso, todo no nosso
+
+30
+00:01:40.000 --> 00:01:45.340
+use case, quando ele for chamado. E o importante importante aqui é esse eu coloco um command
+
+31
+00:01:45.340 --> 00:01:47.700
+que é basicamente o comando que vai ser executado
+
+32
+00:01:47.700 --> 00:01:49.480
+quando esse container ir ser iniciado
+
+33
+00:01:49.480 --> 00:01:51.780
+chamando python src
+
+34
+00:01:51.780 --> 00:01:53.620
+infra kafka consumer
+
+35
+00:01:53.620 --> 00:01:55.740
+.py e se você for em consumer
+
+36
+00:01:55.740 --> 00:01:57.660
+.py você vai ver lá embaixo que ele tem
+
+37
+00:01:57.660 --> 00:01:59.840
+justamente, olha, if name igual a main
+
+38
+00:01:59.840 --> 00:02:02.120
+ou seja, quando esse arquivo estiver sendo executado
+
+39
+00:02:02.120 --> 00:02:03.880
+ele cria um kafka consumer
+
+40
+00:02:03.880 --> 00:02:05.920
+esse aqui é o do Confluent, tá bom?
+
+41
+00:02:06.520 --> 00:02:08.000
+Ele faz o subscribe no tópico
+
+42
+00:02:08.000 --> 00:02:10.540
+e, por fim, ele cria o meu Consumer,
+
+43
+00:02:10.660 --> 00:02:14.040
+que é um wrapper desse Consumer do Kafka, do Confluent, perfeito?
+
+44
+00:02:14.240 --> 00:02:16.140
+E dá um Consumer.start,
+
+45
+00:02:16.380 --> 00:02:20.040
+que faz tudo aquilo que a gente viu de ficar escutando novas mensagens.
+
+46
+00:02:21.000 --> 00:02:21.780
+Então, com isso,
+
+47
+00:02:22.140 --> 00:02:26.420
+opa, tem aqui no docker compose, eu coloco que ele depende do Kafka, claro, porque ele tem que ter o broker
+
+48
+00:02:26.420 --> 00:02:27.840
+rodando, tá bom
+
+49
+00:02:27.840 --> 00:02:30.520
+e service health, e eu tenho que ter um volume
+
+50
+00:02:30.520 --> 00:02:32.420
+também pra garantir que caso eu mude alguma coisa
+
+51
+00:02:32.420 --> 00:02:34.500
+aqui no meu consumer, ele seja atualizado
+
+52
+00:02:34.500 --> 00:02:36.800
+conforme, né, mapeando
+
+53
+00:02:36.800 --> 00:02:38.880
+o meu volume do host para o volume
+
+54
+00:02:38.880 --> 00:02:39.640
+do meu container
+
+55
+00:02:39.640 --> 00:02:42.800
+então com isso eu acredito que eu posso fazer agora
+
+56
+00:02:42.800 --> 00:02:44.340
+um docker compose
+
+57
+00:02:44.340 --> 00:02:48.340
+up consumer e ver o que vai acontecer.
+
+58
+00:02:49.780 --> 00:02:54.760
+Olha só, parece que o consumer recebeu uma mensagem.
+
+59
+00:02:55.320 --> 00:02:57.160
+Vamos ver se faz sentido com a nossa mensagem.
+
+60
+00:02:57.280 --> 00:02:58.640
+Aqui, o title, the godfather.
+
+61
+00:02:59.460 --> 00:03:00.700
+Não faz sentido, tá bom?
+
+62
+00:03:01.320 --> 00:03:06.660
+A gente já viu que ele chamou aquele log que tinha lá nele e por fim, olha, um info,
+
+63
+00:03:06.660 --> 00:03:13.560
+vídeo event handler, creating video with payload, todo o payload daquele vídeo, olha que legal.
+
+64
+00:03:13.560 --> 00:03:19.440
+Então, vamos lá no nosso consumer, vamos ver aqui mais ou menos o que aconteceu, ele chamou handler,
+
+65
+00:03:19.440 --> 00:03:26.180
+vamos no nosso vídeo event handler, a gente tem um log aqui. Tem Handle Updated, Updated Video,
+
+66
+00:03:26.280 --> 00:03:27.980
+Creating Video with Payload.
+
+67
+00:03:28.200 --> 00:03:29.620
+Foi justamente isso que a gente chamou.
+
+68
+00:03:29.620 --> 00:03:31.380
+Tá bom? E aí, teoricamente,
+
+69
+00:03:31.700 --> 00:03:33.220
+isso chamou o nosso Use Case.
+
+70
+00:03:33.740 --> 00:03:35.920
+Tá bom? Então, o nosso Use Case foi chamado.
+
+71
+00:03:36.380 --> 00:03:37.580
+Lembrando que, ó, aqui não tem
+
+72
+00:03:37.580 --> 00:03:39.760
+nada de catégoras, gêneros, nem nada
+
+73
+00:03:39.760 --> 00:03:46.520
+assim. Aí ele tá mostrando as informações do LASIK Search, finalmente deu um put no catálogo DB CodeFlick
+
+74
+00:03:46.520 --> 00:03:47.860
+Vídeos, significa que ele
+
+75
+00:03:47.860 --> 00:03:50.300
+deve ter criado aquilo no meu LASIK Search
+
+76
+00:03:50.300 --> 00:03:51.460
+então eu posso abrir aqui
+
+77
+00:03:51.460 --> 00:03:53.380
+localhost
+
+78
+00:03:53.380 --> 00:03:55.740
+categorias não, vai ser em vídeos
+
+79
+00:03:55.740 --> 00:03:58.240
+você vai ver que já tem, olha
+
+80
+00:03:58.240 --> 00:04:00.120
+tem os dois vídeos na verdade
+
+81
+00:04:00.120 --> 00:04:01.560
+porque a gente criou duplicado lá
+
+82
+00:04:01.560 --> 00:04:04.520
+perfeito, catálogo DB, tá aqui o The Godfather
+
+83
+00:04:04.520 --> 00:04:05.160
+tá bom? E inclusive você porque a gente criou duplicado lá. Perfeito, o catálogo DB está aqui, o The Godfather.
+
+84
+00:04:05.340 --> 00:04:05.720
+Está bom?
+
+85
+00:04:08.180 --> 00:04:10.660
+E, inclusive, você vai perceber que ele já está aqui com Categories, Generals, Cast Member e Banner.
+
+86
+00:04:11.060 --> 00:04:14.200
+É o que está vindo lá da nossa chamada HTTP fake.
+
+87
+00:04:14.540 --> 00:04:14.760
+Está bom?
+
+88
+00:04:15.160 --> 00:04:16.280
+Então, o que aconteceu?
+
+89
+00:04:16.460 --> 00:04:19.880
+A gente chamou o UseCase, passando os dados do input.
+
+90
+00:04:20.380 --> 00:04:28.580
+O nosso UseCase chamou a API HTTP e por fim chamou o nosso repositório. Então, a gente já persiste os vídeos agora aqui com os valores dele,
+
+91
+00:04:28.680 --> 00:04:30.940
+com catégoras, gêneros, castMembers e banner também.
+
+92
+00:04:31.500 --> 00:04:35.660
+Então, com isso a gente consegue ver exatamente o nosso vídeo aqui funcionando.
+
+93
+00:04:38.520 --> 00:04:41.900
+O chato é que a nossa API, né, lá, o nosso, desculpa, a nossa API não,
+
+94
+00:04:42.460 --> 00:04:45.200
+nossa API HTTP, nosso cliente Deixa eu abrir aqui
+
+95
+00:04:45.200 --> 00:04:48.520
+Ele tá fake, ele tá retornando sempre alguma coisa
+
+96
+00:04:48.520 --> 00:04:50.880
+Mas se quiser, vamos mudar aqui pra Pulp Fiction
+
+97
+00:04:50.880 --> 00:04:52.000
+Tá bom?
+
+98
+00:04:52.860 --> 00:04:54.580
+Eu não sei se eu vou ter que reiniciar
+
+99
+00:04:54.580 --> 00:04:55.280
+O nosso consumer
+
+100
+00:04:55.280 --> 00:04:57.800
+Mas deixa eu
+
+101
+00:04:57.800 --> 00:05:01.180
+Se eu rodar agora, não é pra ter mudado nada
+
+102
+00:05:01.180 --> 00:05:03.100
+Então não é pra ter Pulp Fiction aqui
+
+103
+00:05:03.100 --> 00:05:03.740
+Tá bom?
+
+104
+00:05:04.040 --> 00:05:06.000
+Mas se eu inserir um novo vídeo.
+
+105
+00:05:06.280 --> 00:05:07.840
+Vamos abrir aqui o Make My SQL.
+
+106
+00:05:09.100 --> 00:05:11.280
+Deixa eu pegar aqui o nosso comando de Insert.
+
+107
+00:05:11.500 --> 00:05:12.180
+Mais uma vez.
+
+108
+00:05:14.620 --> 00:05:15.020
+Vamos lá.
+
+109
+00:05:16.040 --> 00:05:16.480
+Insert.
+
+110
+00:05:17.020 --> 00:05:17.500
+Aqui ó.
+
+111
+00:05:17.500 --> 00:05:18.080
+Pulp Fiction.
+
+112
+00:05:19.300 --> 00:05:19.860
+Tá bom?
+
+113
+00:05:20.640 --> 00:05:21.520
+Inserir Pulp Fiction.
+
+114
+00:05:22.540 --> 00:05:26.300
+Teoricamente agora é para ele ter criado um novo vídeo, ó, tem
+
+115
+00:05:26.300 --> 00:05:26.800
+três
+
+116
+00:05:26.800 --> 00:05:30.140
+PupFiction, olha só, aqui embaixo
+
+117
+00:05:30.140 --> 00:05:32.420
+PupFiction, tá bom? Conforme esperado
+
+118
+00:05:32.420 --> 00:05:34.500
+por quê? Porque ele buscou isso lá do nosso
+
+119
+00:05:34.500 --> 00:05:36.260
+use case e veio a partir da
+
+120
+00:05:36.260 --> 00:05:38.340
+mensagem do debisium que veio a partir do que
+
+121
+00:05:38.340 --> 00:05:39.720
+a gente inseriu na nossa tabela
+
+122
+00:05:39.720 --> 00:05:46.620
+inclusive é esperado que a nossa API também esteja funcionando. Lembrando que isso aqui a gente só está verificando que o Elasticsearch está funcionando,
+
+123
+00:05:47.120 --> 00:05:51.520
+mas a nossa API é em localhost 2.8000 em vídeos.
+
+124
+00:05:52.020 --> 00:05:52.820
+Olha que legal.
+
+125
+00:05:53.400 --> 00:05:56.840
+Está aqui, Pulp Fiction e os dois The Godfather.
+
+126
+00:05:57.480 --> 00:06:00.800
+E inclusive, vamos ver se o nosso, por exemplo, Search está funcionando.
+
+127
+00:06:01.200 --> 00:06:04.540
+The Godfather, perfeito, retornou os dois filmes The Godfather.
+
+128
+00:06:09.240 --> 00:06:12.440
+E vamos buscar por Pulp, retornou só o Pulp Fiction Então é assim que a gente consegue, inclusive você já pode verificar aqui
+
+129
+00:06:12.440 --> 00:06:17.420
+Todas as categorias, todos os atributos relacionados também já estão aqui
+
+130
+00:06:17.420 --> 00:06:22.020
+Então assim a gente consegue fechar aqui o nosso módulo de vídeo
+
+131
+00:06:22.020 --> 00:06:25.540
+E daqui para frente vai ficar um pouco mais leve, tá bom? A gente vai mexer um pouquinho só.
+
+132
+00:06:25.880 --> 00:06:27.680
+Só falta fazer a parte de autenticação
+
+133
+00:06:27.680 --> 00:06:30.140
+da nossa, de uma chave JWT
+
+134
+00:06:30.140 --> 00:06:32.180
+que vai vir a partir do nosso cliente,
+
+135
+00:06:32.220 --> 00:06:33.980
+né? Front-end. E falta
+
+136
+00:06:33.980 --> 00:06:35.840
+também a gente adicionar um endpoint
+
+137
+00:06:35.840 --> 00:06:37.800
+pra GraphQL, pra fazer consultas
+
+138
+00:06:37.800 --> 00:06:46.840
+GraphQL. E o legal é que como a gente entende que essa parte de fora do círculo do CleanArc é um detalhe você vai ver como é muito mais fácil, uma vez que você tem os seus casos de uso
+
+139
+00:06:46.840 --> 00:06:50.140
+digamos assim, bem tipados, encapsulados e bem definidos
+
+140
+00:06:50.140 --> 00:06:54.200
+você vai só adicionar agora uma nova API ali, GraphQL, para fazer consultas
+
+141
+00:06:54.200 --> 00:06:58.660
+então a gente vai ter só que seguir a documentação de alguma biblioteca de GraphQL para fazer isso
+
+142
+00:06:58.660 --> 00:07:01.920
+então acho que vai ficar bem mais simples daqui pra frente e eu espero ver vocês lá
+

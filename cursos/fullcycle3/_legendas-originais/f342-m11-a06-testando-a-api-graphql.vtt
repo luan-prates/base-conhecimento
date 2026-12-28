@@ -1,0 +1,854 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:07.840
+Pessoal, agora para testar essa nossa API que a gente tem aqui, a gente pode fazer simplesmente um outro teste end-to-end
+
+2
+00:00:07.840 --> 00:00:13.620
+que vai bater nessa nossa API com a requisição, ou seja, imitando o que essa requisição aqui está fazendo.
+
+3
+00:00:14.180 --> 00:00:18.420
+Se você perceber, ele tem aqui no payload uma query, olha só, não sei se dá para ver bonitinho,
+
+4
+00:00:18.880 --> 00:00:25.580
+mas basicamente é uma string mesmo, um query com uma string aqui dentro, e é o formato do GraphQL de fazer consultas
+
+5
+00:00:25.580 --> 00:00:28.080
+então a gente vai simplesmente bater na API
+
+6
+00:00:28.080 --> 00:00:30.360
+nossa de Categories, com esse payload
+
+7
+00:00:30.360 --> 00:00:32.940
+e verificar se a resposta é como a gente espera
+
+8
+00:00:32.940 --> 00:00:34.760
+porque aqui é claro, ela está formatadinha
+
+9
+00:00:34.760 --> 00:00:36.500
+mas se você perceber e vier em preview
+
+10
+00:00:36.500 --> 00:00:38.740
+você vê que tem sim a resposta como esperado
+
+11
+00:00:38.740 --> 00:00:41.080
+Categories, Data, Meta
+
+12
+00:00:41.080 --> 00:00:42.740
+tudo direitinho, perfeito?
+
+13
+00:00:43.220 --> 00:00:48.140
+então vamos fazer isso. E a gente vai se basear muito, deixa eu fechar aqui algumas coisas,
+
+14
+00:00:49.080 --> 00:00:57.620
+no nosso teste end-to-end de listagem de categorias que já existe. Então, eu vou copiar esse cara aqui, vou chamar de test list category
+
+15
+00:00:57.620 --> 00:01:06.000
+GraphQL, GraphQL API, beleza? E vou atualizar algumas coisas. Um ponto importante é que
+
+16
+00:01:06.000 --> 00:01:07.940
+a utilização desse dependency override
+
+17
+00:01:07.940 --> 00:01:09.580
+aqui não funciona
+
+18
+00:01:09.580 --> 00:01:11.780
+com o nosso GraphQL, tá bom?
+
+19
+00:01:11.820 --> 00:01:13.880
+Porque o nosso resolver não tem aquela questão de
+
+20
+00:01:13.880 --> 00:01:16.160
+injeção de dependência do fast API.
+
+21
+00:01:16.600 --> 00:01:18.140
+Então a gente vai fazer de uma maneira um pouquinho
+
+22
+00:01:18.140 --> 00:01:20.000
+diferente. Pra isso, a gente
+
+23
+00:01:20.000 --> 00:01:21.900
+pode, na verdade, apagar
+
+24
+00:01:21.900 --> 00:01:23.880
+esse test client aqui, ok?
+
+25
+00:01:24.040 --> 00:01:27.680
+Não vou utilizá-lo aqui diretamente, mas eu continuo com o meu Elasticsearch
+
+26
+00:01:27.680 --> 00:01:31.580
+repository populado, então aqui eu não vou tê-lo,
+
+27
+00:01:32.220 --> 00:01:35.720
+tá bom? E o que eu vou fazer? Ao invés de response
+
+28
+00:01:35.720 --> 00:01:40.020
+simplesmente, parará, eu vou fazer testclient.get em GraphQL
+
+29
+00:01:40.020 --> 00:01:43.840
+e na verdade aqui é um ponto post e se eu não me engano
+
+30
+00:01:43.840 --> 00:01:45.000
+é data JSON
+
+31
+00:01:45.000 --> 00:01:48.440
+query, dois pontos, query
+
+32
+00:01:48.440 --> 00:01:50.360
+e eu vou definir esse objeto ainda, tá bom?
+
+33
+00:01:50.780 --> 00:01:52.060
+então isso aqui é basicamente
+
+34
+00:01:52.060 --> 00:01:54.320
+a requisição que a gente faz
+
+35
+00:01:54.320 --> 00:01:56.480
+aqui, se você perceber nosso payload
+
+36
+00:01:56.480 --> 00:01:58.460
+você vai ver que ele passa, olha, o objeto aqui
+
+37
+00:01:58.460 --> 00:02:00.480
+query, se você quiser clicar em view source
+
+38
+00:02:00.480 --> 00:02:02.320
+ele até mostra pra você, sem estar
+
+39
+00:02:02.320 --> 00:02:05.340
+passeado, olha só, eu vou até copiar isso pra gente ter uma ideia
+
+40
+00:02:05.340 --> 00:02:06.940
+vamos botar aqui
+
+41
+00:02:06.940 --> 00:02:09.960
+o chato é que não tá formatado, né? deixa eu ver se eu
+
+42
+00:02:09.960 --> 00:02:11.380
+jogar em outro arquivo
+
+43
+00:02:11.380 --> 00:02:13.300
+ele vai formatar pra gente
+
+44
+00:02:13.300 --> 00:02:15.340
+não formatou por causa das quebras de linha
+
+45
+00:02:15.340 --> 00:02:17.880
+mas basicamente, eu tenho um exemplo aqui
+
+46
+00:02:17.880 --> 00:02:19.760
+e eu vou copiar pra vocês verem
+
+47
+00:02:19.760 --> 00:02:22.000
+basicamente o que acontece
+
+48
+00:02:22.640 --> 00:02:23.880
+aqui é isso, olha
+
+49
+00:02:23.880 --> 00:02:28.180
+a nossa query nada mais é do que esse objeto aqui
+
+50
+00:02:28.180 --> 00:02:32.880
+ele vai ter categories, data, os atributos que a gente quer
+
+51
+00:02:32.880 --> 00:02:36.380
+e meta, e os atributos que a gente quer também desse meta, tá bom?
+
+52
+00:02:36.780 --> 00:02:40.200
+então basicamente eu estou montando essa string, estou passando ela para cá
+
+53
+00:02:40.200 --> 00:02:46.180
+é claro que no test client eu tenho que criar aqui o nosso teste client app
+
+54
+00:02:46.180 --> 00:02:50.620
+e lembra eu não estou sobre escrevendo as dependências dele ainda então eu tenho
+
+55
+00:02:50.620 --> 00:02:53.880
+que dizer para esse nosso método para esse nosso resolver para não utilizar esse
+
+56
+00:02:53.880 --> 00:02:58.180
+repositório diretamente a gente vai fazer o seguinte eu vou mudar aqui para
+
+57
+00:02:58.180 --> 00:03:03.640
+get category repository
+
+58
+00:03:03.640 --> 00:03:06.000
+a gente vai importar, existir essa função importá-la tá bom então Category Repository Category Repository, ok
+
+59
+00:03:06.000 --> 00:03:08.000
+a gente vai importar, existir essa função
+
+60
+00:03:08.000 --> 00:03:10.000
+importá-la, tá bom? Então basicamente ela é
+
+61
+00:03:10.000 --> 00:03:12.000
+nossa função lá de dependências
+
+62
+00:03:12.000 --> 00:03:14.000
+gerencia qual dependência vai ser retornada
+
+63
+00:03:14.000 --> 00:03:16.000
+então olha, Elasticsearch Category Repository
+
+64
+00:03:16.000 --> 00:03:18.000
+e é claro que num projeto de verdade você
+
+65
+00:03:18.000 --> 00:03:20.000
+poderia ter isso como arquivo de configuração
+
+66
+00:03:20.000 --> 00:03:22.000
+você poderia ter aqui um mapa, um mapeamento
+
+67
+00:03:22.000 --> 00:03:26.840
+automático de por exemplo verificar em qual ambiente eu estou rodando, em qual repositório pode ser retornado, tá bom?
+
+68
+00:03:27.020 --> 00:03:31.180
+Você, enfim, pode fazer diversas coisas, o que importa é que a sua dependência está aqui separada.
+
+69
+00:03:31.920 --> 00:03:38.160
+E a gente precisa dizer agora, lá no nosso teste, que quando essa função aqui for chamada, o getCategoryRepository,
+
+70
+00:03:38.160 --> 00:03:44.340
+eu, na verdade, eu quero fazer com que ele retorne um repositório populado mock, né?
+
+71
+00:03:42.440 --> 00:03:44.000
+fazer com que ele retorne um repositório populado mock
+
+72
+00:03:44.000 --> 00:03:45.220
+que é esse nosso
+
+73
+00:03:45.220 --> 00:03:47.840
+populated category repository
+
+74
+00:03:47.840 --> 00:03:50.160
+para fazer isso a gente pode vir aqui
+
+75
+00:03:50.160 --> 00:03:52.040
+no nosso teste e utilizar
+
+76
+00:03:52.040 --> 00:03:53.660
+o patch do próprio python
+
+77
+00:03:53.660 --> 00:03:56.380
+isso aqui é da biblioteca de unit test do próprio python
+
+78
+00:03:56.380 --> 00:03:57.620
+você dá import
+
+79
+00:03:57.620 --> 00:04:00.160
+você tem que importar de unit test.mock.patch
+
+80
+00:04:01.180 --> 00:04:02.360
+e eu vou
+
+81
+00:04:02.360 --> 00:04:04.080
+passar aqui o arquivo do método
+
+82
+00:04:04.080 --> 00:04:06.740
+que eu estou mockando então Então eu estou mockando o
+
+83
+00:04:06.740 --> 00:04:17.360
+infra API GraphQL, o arquivo schema, o método getCategoryRepository. Isso é importante, tá bom?
+
+84
+00:04:17.400 --> 00:04:22.040
+A gente não está mockando o arquivo lá onde ele está definido, independences. A gente está fazendo
+
+85
+00:04:22.040 --> 00:04:27.760
+um mock justamente no arquivo de teste que eu executando, então quero vir aqui nesse arquivo de schema que estou
+
+86
+00:04:27.760 --> 00:04:32.300
+executando, ele tem importado essa dependência o getCategoryRepository
+
+87
+00:04:32.300 --> 00:04:37.580
+esse módulo, essa função e é ela que estou sobrescrevendo aqui, tá bom?
+
+88
+00:04:37.580 --> 00:04:40.680
+Na própria documentação do Python tem uma explicação sobre porque a gente moca
+
+89
+00:04:40.680 --> 00:04:45.460
+digamos assim, no local onde está testando e não no local global, beleza?
+
+90
+00:04:48.080 --> 00:04:48.800
+Então, basicamente, é isso que eu estou fazendo, esse patch aqui.
+
+91
+00:04:50.000 --> 00:04:53.900
+Eu vou... E uma vez que eu faço esse arroba patch, eu utilizo esse decorator,
+
+92
+00:04:54.340 --> 00:04:57.980
+ele expõe para mim um mock que eu posso chamar do que eu quiser,
+
+93
+00:04:58.080 --> 00:05:00.920
+eu posso chamar de ABC, por exemplo, mas é claro, para fazer sentido,
+
+94
+00:05:05.060 --> 00:05:05.120
+eu vou chamar de mock get category repository, tá bom?
+
+95
+00:05:07.720 --> 00:05:08.360
+Que é esse nosso, ou melhor, mock category repository.
+
+96
+00:05:11.780 --> 00:05:12.480
+E aqui eu vou ter também o populated category repository.
+
+97
+00:05:15.220 --> 00:05:16.880
+E deixa eu ajustar a tipagem, que isso aqui na verdade é um magic mock, tá bom?
+
+98
+00:05:17.920 --> 00:05:19.060
+Import magic mock.
+
+99
+00:05:21.160 --> 00:05:21.420
+E a primeira coisa que eu vou fazer no meu teste é o seguinte,
+
+100
+00:05:24.960 --> 00:05:28.760
+eu vou falar que esse mock, ou seja, essa função aqui que está sendo mockada ela ao ser chamada vai retornar o que?
+
+101
+00:05:28.760 --> 00:05:33.620
+retornar o nosso populatedCategoryRepository então basicamente quando esse
+
+102
+00:05:33.620 --> 00:05:35.900
+resolver for chamado olha o que vai acontecer
+
+103
+00:05:35.900 --> 00:05:40.520
+repository igual a getCategoryRepository esse objeto vai ser um mock quando
+
+104
+00:05:40.520 --> 00:05:44.900
+aquele teste estiver sendo executado e retorna o nosso populatedCategoryRepository
+
+105
+00:05:44.900 --> 00:05:45.580
+então é só uma voltinha um pouco mais chata de fazer mas é o quando aquele teste estiver sendo executado e retorna o nosso populatedCategoryRepository
+
+106
+00:05:45.580 --> 00:05:48.060
+então é só uma voltinha um pouco mais chata de fazer
+
+107
+00:05:48.060 --> 00:05:49.840
+mas o princípio é muito parecido com
+
+108
+00:05:49.840 --> 00:05:51.920
+injeção de dependência, mas é que infelizmente
+
+109
+00:05:51.920 --> 00:05:53.760
+strawberry ainda não tem o jeito simples
+
+110
+00:05:53.760 --> 00:05:55.400
+de a gente injetar como dependência aqui
+
+111
+00:05:55.400 --> 00:05:57.340
+ele assume que todos os atributos
+
+112
+00:05:57.340 --> 00:05:59.200
+todos os argumentos do resolver
+
+113
+00:05:59.200 --> 00:06:02.000
+são para serem expostos para o nosso cliente
+
+114
+00:06:07.540 --> 00:06:08.320
+e não é o nosso caso. Aqui a gente quer buscar esse repositório de um método.
+
+115
+00:06:10.200 --> 00:06:10.800
+E assim a gente conseguiu, então, primeiro,
+
+116
+00:06:12.080 --> 00:06:12.700
+definir o nosso repositório.
+
+117
+00:06:13.580 --> 00:06:14.100
+Aqui tem a nossa query.
+
+118
+00:06:15.540 --> 00:06:15.660
+Aqui a gente está fazendo a nossa requisição,
+
+119
+00:06:18.060 --> 00:06:18.580
+que eu mudei de get para post e mudei para GraphQL.
+
+120
+00:06:19.860 --> 00:06:20.540
+A nossa query aqui, perfeito?
+
+121
+00:06:22.120 --> 00:06:25.600
+O status code realmente é 200. E agora, vamos executar esse teste e ver o que acontece?
+
+122
+00:06:27.540 --> 00:06:27.840
+Provavelmente vai ter algumas coisas que vão dar errado.
+
+123
+00:06:28.840 --> 00:06:29.540
+Deixa eu limpar aqui.
+
+124
+00:06:29.920 --> 00:06:29.960
+Então vamos lá.
+
+125
+00:06:33.260 --> 00:06:33.700
+Docker, compose, run, test by test.
+
+126
+00:06:35.160 --> 00:06:35.540
+Eu quero rodar só aquele arquivo, tá bom?
+
+127
+00:06:36.280 --> 00:06:36.440
+Vamos ver o que acontece.
+
+128
+00:06:36.780 --> 00:06:38.060
+Olha só.
+
+129
+00:06:39.700 --> 00:06:40.160
+Beleza, deu algumas coisas diferentes.
+
+130
+00:06:41.360 --> 00:06:41.820
+Deu um data none.
+
+131
+00:06:42.800 --> 00:06:42.900
+E o que será que deu?
+
+132
+00:06:43.300 --> 00:06:47.760
+Olha só. cannot square fields per page on type meta. Did you mean per page?
+
+133
+00:06:48.240 --> 00:06:51.280
+O camel case aqui, tá vendo? Então, olha que interessante.
+
+134
+00:06:51.660 --> 00:06:55.800
+Não sei se vocês perceberam, mas quando eu tava fazendo as nossas consultas aqui,
+
+135
+00:06:56.480 --> 00:06:59.720
+toda hora eu clico nesse cara sem querer, o per page tá sendo automaticamente
+
+136
+00:06:59.720 --> 00:07:05.740
+convertido pra camel case. E isso é uma configuração do nosso próprio esquema, tá bom? Isso é uma
+
+137
+00:07:05.740 --> 00:07:10.640
+decisão que o Strawberry fez por padrão, quando estiver importando alguma coisa, o Strawberry
+
+138
+00:07:10.640 --> 00:07:16.080
+Auto vai trazer o tipo de SnakeCase e vai converter para CamelCase, porque parece que é o padrão
+
+139
+00:07:16.080 --> 00:07:20.140
+para o GraphQL, mas eu não quero isso, eu quero que a nossa API seja um PeerUnderlyingPage também.
+
+140
+00:07:25.160 --> 00:07:30.540
+Então, o que a gente pode fazer? Eu posso vir aqui no nosso schema e, se eu não me engano, eu deixei mais uma vez nas anotações da aula o link para a documentação. E a gente vai trocar
+
+141
+00:07:30.540 --> 00:07:40.380
+aqui, onde eu gero o meu schema, eu passo um config igual strawberry config auto camel case
+
+142
+00:07:40.380 --> 00:07:46.200
+equals false. E a gente tem que importar isso aqui strawberry schema config
+
+143
+00:07:46.200 --> 00:07:47.560
+cuidado para não importar do Django, tá bom?
+
+144
+00:07:49.060 --> 00:07:50.000
+e eu acredito que
+
+145
+00:07:50.000 --> 00:07:52.460
+isso, vamos rodar aqui, vamos executar mais uma vez
+
+146
+00:07:52.460 --> 00:07:54.040
+olha só, eu dei um reload
+
+147
+00:07:54.040 --> 00:07:55.820
+você vai perceber que o prepage agora está errado
+
+148
+00:07:55.820 --> 00:07:57.560
+e ele já até fala, você não quis dizer
+
+149
+00:07:57.560 --> 00:07:59.260
+prepage underline page?
+
+150
+00:07:59.620 --> 00:08:01.040
+exatamente isso que eu quis dizer
+
+151
+00:08:01.040 --> 00:08:06.700
+olha, mais uma vez, está funcionando. Maravilha! Vamos executar nosso teste mais uma vez e vamos ver o que acontece.
+
+152
+00:08:07.940 --> 00:08:12.260
+Olha só, agora está um pouquinho diferente. Ele deu deferring items. E se a gente
+
+153
+00:08:12.260 --> 00:08:16.380
+executar com esse "-vv", no final, ele é mais verboso.
+
+154
+00:08:16.460 --> 00:08:20.120
+Ele vai mostrar um pouco mais detalhes do que está acontecendo. Talvez não esteja
+
+155
+00:08:20.120 --> 00:08:26.540
+tão claro de ver aqui, mas basicamente o GraphQL, o Endpoint GraphQL, ele por padrão
+
+156
+00:08:26.540 --> 00:08:32.120
+já traz os seus dados envelopados em um objeto data. Então o que acontece? A gente acaba tendo
+
+157
+00:08:32.120 --> 00:08:39.560
+data, dois pontos, um objeto onde tem categories, dois pontos, que é um outro objeto, com data e meta.
+
+158
+00:08:39.560 --> 00:08:48.740
+Isso é porque a gente poderia ter, por exemplo, categories e também poderia, e é inclusive o que a gente vai ter, cast members, genres e vídeos, todos no mesmo endpoint,
+
+159
+00:08:48.980 --> 00:08:52.840
+que é justamente uma das qualidades, digamos assim, uma das vantagens do GraphQL,
+
+160
+00:08:53.000 --> 00:08:56.780
+é que você expõe um único endpoint para o seu cliente e a partir desse endpoint ele consegue dizer
+
+161
+00:08:56.780 --> 00:09:00.980
+ah, eu quero buscar categorias e cast members ao mesmo tempo, numa mesma requisição.
+
+162
+00:09:07.740 --> 00:09:14.220
+Então, a gente precisa ajustar aqui no nosso teste a nossa API para retornar um data e na verdade deixa até fazer assim para ficar mais fácil. Vamos lá, aqui é um data
+
+163
+00:09:14.220 --> 00:09:28.700
+dois pontos, catégories dois pontos, aí sim eu vou jogar esse data aqui para dentro. Olha só, acho que está certinho. Ele está reclamando de alguma coisa? Vamos ver se está
+
+164
+00:09:28.700 --> 00:09:33.200
+fechando o Duplicate. Não, tá bom, sem problema. Então, joguei aqui para dentro. Por quê? Porque eu
+
+165
+00:09:33.200 --> 00:09:36.380
+poderia ter, por exemplo, aqui ó, eu tenho Categories, da mesma maneira eu poderia ter aqui
+
+166
+00:09:36.380 --> 00:09:46.480
+Cast Members, entendeu? Cast Members, e aí teria também para ele Data e Meta. Beleza? então é isso que eu quis dizer ah, mas
+
+167
+00:09:46.480 --> 00:09:48.880
+putz, meio esquisito de ver isso aqui pelo terminal
+
+168
+00:09:48.880 --> 00:09:50.380
+realmente é meio chato de ver
+
+169
+00:09:50.380 --> 00:09:52.660
+mas, geralmente o que eu faço quando
+
+170
+00:09:52.660 --> 00:09:54.660
+eu começo a ver, poxa, o que está dando errado aqui na nossa
+
+171
+00:09:54.660 --> 00:09:56.460
+requisição? eu venho aqui em network
+
+172
+00:09:56.460 --> 00:09:58.600
+e vejo exatamente qual é a resposta
+
+173
+00:09:58.600 --> 00:10:00.640
+que está vindo, então eu dou um preview e você vai
+
+174
+00:10:00.640 --> 00:10:02.020
+perceber, olha só a resposta que vem
+
+175
+00:10:02.020 --> 00:10:05.760
+data, dois pontos, categories, com data e meta
+
+176
+00:10:05.760 --> 00:10:09.900
+então isso aqui já é dica que você tem, você pode copiar por exemplo se quiser
+
+177
+00:10:09.900 --> 00:10:15.340
+ou enviar um response crua, assim, e você vai perceber, ah então é essa a resposta que eu espero
+
+178
+00:10:15.340 --> 00:10:20.600
+lembrando a gente está testando nossa API, end to end, então a gente tem que verificar realmente o contrato dessa API
+
+179
+00:10:20.600 --> 00:10:27.060
+então com isso a gente já deve ter dado mais um passo aqui para o nosso teste, vamos rodar mais uma vez
+
+180
+00:10:27.060 --> 00:10:31.160
+Perfeito, ele deu algumas diferenças agora que estão bem mais fáceis de identificar
+
+181
+00:10:31.160 --> 00:10:35.980
+A gente não tem esses campos, createdAt, executiveUpdatedAt
+
+182
+00:10:35.980 --> 00:10:39.580
+Perfeito, e tem um outro detalhe aqui, que essa é uma questão do próprio
+
+183
+00:10:39.580 --> 00:10:47.080
+Strawberry, tá bom? Como ele trata string, na verdade como trata enums, enumerações, e ao contrário do Fast API
+
+184
+00:10:47.080 --> 00:10:48.560
+com o PyDentsy, que ele vai utilizar
+
+185
+00:10:48.560 --> 00:10:49.960
+o value do nosso enum
+
+186
+00:10:49.960 --> 00:10:52.620
+então a gente tem aqui, por exemplo, deixa eu
+
+187
+00:10:52.620 --> 00:10:54.580
+abrir, for direction
+
+188
+00:10:54.580 --> 00:10:56.700
+a gente tem assim
+
+189
+00:10:56.700 --> 00:10:58.260
+ask, ask, desk, desk
+
+190
+00:10:58.260 --> 00:11:00.960
+o Fast API, ele vai trazer o value
+
+191
+00:11:00.960 --> 00:11:02.620
+enquanto o nosso
+
+192
+00:11:02.620 --> 00:11:04.720
+enquanto o strawberry, ele vai
+
+193
+00:11:04.720 --> 00:11:06.440
+trazer o name do nosso enum
+
+194
+00:11:06.440 --> 00:11:09.760
+tá bom é por isso que tem gente que não gosta muito de usar enum ou recomendo
+
+195
+00:11:09.760 --> 00:11:14.380
+quando utilizar enum sempre fazer esse auto ele vai trazer por padrão esse
+
+196
+00:11:14.380 --> 00:11:17.940
+valor aqui então ele por padrão seria a exceto do maiúsculo e não teria essa
+
+197
+00:11:17.940 --> 00:11:21.360
+discrepância como não quero mudar o projeto todo agora eu vou simplesmente
+
+198
+00:11:21.360 --> 00:11:30.200
+não me preocupar muito com isso e assumir que a resposta da API ali para o nosso teste, ou melhor, para o nosso teste não, a resposta da nossa API GraphQL
+
+199
+00:11:30.200 --> 00:11:36.160
+realmente vai vir com ele em maiúsculo e não minúsculo. Então ASC, tudo maiúsculo, sem problema nenhum.
+
+200
+00:11:36.580 --> 00:11:40.840
+Tem como sim você alterar o seu resolver e injetar para ele uma função de como ele vai fazer esse mapeamento,
+
+201
+00:11:49.200 --> 00:11:55.400
+mas aí é detalhe demais e não acho que faz sentido a gente se preocupar com isso agora idealmente o strawberry teria uma configuração para como ele quer que se comporte em NUMS não encontrei, encontrei uma issue no GitHub, mas que ainda está aberta há anos, não acho que vai ser resolvida tão cedo
+
+202
+00:11:55.400 --> 00:12:05.920
+então a gente basicamente tem que limpar esses atributos aqui, created, added, updated e isActive perfeito, e vamos rodar o nosso teste mais uma vez e verificar se agora ele
+
+203
+00:12:05.920 --> 00:12:07.920
+passou, passou com louvor
+
+204
+00:12:07.920 --> 00:12:09.860
+maravilha, então assim que a gente tem agora
+
+205
+00:12:09.860 --> 00:12:11.980
+a nossa API GraphQL sendo testada
+
+206
+00:12:11.980 --> 00:12:13.580
+verificando que vem com todas as coisas
+
+207
+00:12:13.580 --> 00:12:16.180
+por exemplo, se eu tirar o direction daqui e rodar de novo
+
+208
+00:12:16.180 --> 00:12:17.860
+você vai perceber que ele vai dar um erro
+
+209
+00:12:17.860 --> 00:12:19.860
+dizendo que olha, não veio esse campo
+
+210
+00:12:19.860 --> 00:12:21.920
+direction, por quê? Porque o cliente não
+
+211
+00:12:21.920 --> 00:12:26.000
+solicitou esse campo então agora você tem aqui um teste instruente
+
+212
+00:12:26.000 --> 00:12:28.640
+que você pode replicar para outros casos de teste se você quiser
+
+213
+00:12:28.640 --> 00:12:31.000
+e com isso a gente finaliza mais essa aula
+

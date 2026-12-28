@@ -1,0 +1,98 @@
+WEBVTT
+
+1
+00:00:00.590 --> 00:00:27.940
+Olá pessoal, sejam muito bem-vindos a mais uma aula aqui do nosso curso. E na aula de hoje nós vamos trabalhar no Use Case de Upload de Mídias, uma vez que na aula anterior nós alteramos os nossos testes unitários para agora considerar os arquivos de imagem, o Banner, Thumb e ThumbHalf. E agora nós executamos os testes, os testes falharam, o que já era esperado, e agora nós vamos trabalhar no Use Case para fazer com que esses testes passem. Porém, antes de nós irmos lá para o nosso Use Case, pessoal, eu percebi aqui
+
+2
+00:00:28.260 --> 00:00:57.310
+um dos casos de teste do nosso UploadMediasTest está duplicado. Então, nós temos dois ClearStorage em CommitErrorCase. Isso aqui é porque o displayName lá do nosso fact está incorreto. Então, eu vou clicar em um deles e aqui nós já temos o método já errado. Nós temos um método com um nome bem grande, né? Nós vamos referenciar esse mesmo nome aqui no nosso displayName, beleza? Então, se nós dermos agora um commit, na verdade não um commit, um build, desculpa.
+
+3
+00:00:58.600 --> 00:01:25.010
+Vamos dar um build e vamos verificar se agora o nome é alterado aqui no nosso teste Explorer. Vamos executar os testes aqui novamente para ver se agora atualiza, se reflete aqui. E agora sim. Agora nós temos o nome corretamente, não temos mais casos de teste com o nome duplicado. Beleza. Vamos até o nosso use case agora. Vamos abrir aqui o UploadMedias.
+
+4
+00:01:26.740 --> 00:01:54.490
+Nós temos um método UploadVideo, UploadTrailer, e agora eu vou gerar um único método aqui, pessoal, método privado chamado UploadImages. Podia fazer a mesma coisa que foi feita aqui para trailer e vídeo, porém eu vou criar aqui todo esse upload de imagens num único método, beleza? E que eu posso utilizar como referência, inclusive,
+
+5
+00:01:56.540 --> 00:02:22.320
+o próprio uploadTrailer então nós vamos utilizar aqui esse método a servir de base para o nosso uploadImages beleza nós vamos copiar aqui a implementação do uploadTrailer e que primeiro ao invés de nós verificarmos o trailerFile nós vamos verificar o banner vamos verificar aqui o nome desses
+
+6
+00:02:22.740 --> 00:02:51.300
+essas propriedades pessoal vamos seguir o mesmo padrão que estava sendo seguido antes então nós temos o vídeo file trailer file e banner nós vamos se nomear para banner file manter o mesmo sufixo né assim nós mantemos aí algo um certo padrão certo temos um sufixo em todos os parâmetros beleza já refatorei para refatorar aqui no Visual Studio caso você não saiba você seleciona o nome da propriedade e
+
+7
+00:02:51.870 --> 00:03:18.460
+E aperta CTRL R R duas vezes, beleza? Nós vamos agora referenciar o banner. Então se eu quisesse, por exemplo, refatorar esse banner file a partir daqui mesmo eu conseguiria. Eu poderia colocar banner file 2. Se eu apertar F12, eu sou direcionado para o upload medias input, onde eu tenho o banner file 2. Porém eu vou voltar aqui para banner file, porque era só um exemplo. Para vocês verem essa funcionalidade.
+
+8
+00:03:20.290 --> 00:03:47.960
+Bom, por algum motivo parece que ele não atualizou aqui no Banner File, não refatorou no Upload Medias, né? Vamos verificar se nós temos algum erro de compilação aqui. Vamos dar um Rebuild. Bom, por algum motivo o Visual Studio não refatorou todas as ocorrências, né? Então vamos tentar novamente colocar... É, ele fala que não tem jeito de refatorar. Então nós vamos ter que alterar o nome manualmente, provavelmente algum problema aqui no...
+
+9
+00:03:49.180 --> 00:04:18.490
+no próprio Visual Studio. Vamos lá, vamos colocar o subfixo file. Perfeito, agora nós vamos dar um build novamente na nossa solution. E é isso, agora sim está tudo funcionando. E aqui nós vamos obter um filename, porém para o banner, certo? Banner. E aqui ao invés de pegar a extensão do...
+
+10
+00:04:20.090 --> 00:04:49.300
+o trailer nós vamos pegar do banner, do banner file extension. Perfeito, ao invés também de pegar aqui o trailer file nós vamos pegar o banner file. E é isso, para o banner nós já temos aqui a implementação correta, vamos copiar essa mesma implementação e vamos replicar para thumb file, beleza, thumb file aqui, thumb file aqui nessas duas ocorrências e por fim nós vamos referenciar a propriedade thumb
+
+11
+00:04:50.130 --> 00:05:18.550
+do vídeo do nosso domínio. E agora, por fim, ThumbRef. ThumbRef. Vamos atualizar aqui na linha 84, linha 85, também atualizar aqui na linha 81. E que ao invés de Thumb, ThumbRef. É isso pessoal, o nosso Upload Images já está ok. Vamos somente chamar ele aqui depois de nós fazermos o upload do trailer.
+
+12
+00:05:19.860 --> 00:05:48.750
+Vamos passar o input, o vídeo e o cancellation token. E é isso, pessoal. Nosso upload images já está implementado. Porém, nós precisamos também trabalhar aqui no Clear Storage. Lembrando, quando nós temos algum erro no momento de fazer o commit da transação ou de chamar o update lá do nosso repositório, nós precisamos excluir os arquivos que nós acabamos de enviar lá para o nosso GCP, lá para o nosso Storage Service. Então, nós vamos fazer as mesmas verificações que nós fazemos para o trailer, para o vídeo,
+
+13
+00:05:49.310 --> 00:06:16.720
+para as imagens e chamar o método delete. Então, se o bannerFile é nulo e o banner do nosso domínio também é nulo, nós vamos excluir o bannerPath. Também não é nulo, né? Na verdade, se o bannerFile não é nulo e o banner do vídeo também não é nulo, nós podemos excluir.
+
+14
+00:06:18.930 --> 00:06:48.440
+E agora nós vamos fazer a mesma coisa para Thumb e ThumbRef. Então vou copiar aqui. Thumb. E por fim, ThumbRef. Bom, e é isso pessoal. Agora o nosso ClearStorage também já está correto, aparentemente, né. Pra nós conferirmos se a nossa alteração
+
+15
+00:06:48.980 --> 00:07:15.830
+Está certa, nós precisamos buildar o projeto e executar os nossos testes. Então, vamos lá, uploadMediaStats. Nós temos dois erros, né? Vamos verificar aqui por quê. Primeiro, nós temos um erro nuclearStorageInCommitErrorCase, que é justamente onde nós trabalhamos na aula anterior. Nós vamos verificar aqui que era esperado que esse método fosse chamado cinco vezes, porém foi chamado somente
+
+16
+00:07:16.300 --> 00:07:43.980
+duas vezes. Vamos verificar aqui qual que é o método, né? É o método delete. Vamos olhar aqui se nós estamos excluindo certo, nós estamos passando aqui o banner, thumb e a thumb half. Ah sim, já entendi pessoal, o que aconteceu? Aqui no nosso upload images, nós estamos verificando se o nosso banner file não é nulo. Se não for nulo, nós criamos um novo nome de arquivo
+
+17
+00:07:44.310 --> 00:08:07.940
+para esse banner.file e fazemos o upload e então nós estamos atualizando o trailer ao invés de nós atualizarmos de fato o banner. Então, um erro aqui grosseiro, mas agora nós vamos corrigir. Nós fazemos a mesma coisa também para o thumb.file. Então nós vamos aqui colocar update.thumb e por fim update.thumbf.
+
+18
+00:08:10.050 --> 00:08:38.770
+Por que que deu esse problema, pessoal? Porque na hora de chamar o delete, ele estava chamando o delete para o que... Para o nulo, né? Para um valor nulo. Porque nós não estávamos atualizando nem a thumb, nem o banner, e nem o thumb.ref. Então esses valores acabavam sendo os anteriores e não o uploadedFilePath que nós recebemos aqui para o arquivo que acabou de subir, certo? Então o nosso teste aqui realmente está se comportando como nós gostaríamos que se comportasse.
+
+19
+00:08:39.210 --> 00:09:07.730
+Perfeito, após essa alteração, nós rodamos o teste e o teste agora está passando. Porém, nós temos um outro caso de teste aqui que falhou. Vamos executar novamente. Bom, continuamos com o erro e nós vamos tentar identificar o que está acontecendo. Primeiro, nós vamos identificar o que esse caso de teste aqui está testando, já que foi um dos casos de teste em que nós não trabalhamos. Bom, vamos verificar aqui. Limpar.
+
+20
+00:09:08.150 --> 00:09:36.090
+somente um arquivo no storage, quando acontecer um erro no commit, caso seja fornecido somente um arquivo. Então vamos lá. Primeiro nós estamos criando um vídeo, depois nós estamos atualizando o trailer e a mídia. Então esse vídeo já possui um trailer, já possui uma mídia. E agora nós estamos gerando um input válido aqui, porém sem o trailer. Então nós geramos o input com o vídeo principal,
+
+21
+00:09:36.770 --> 00:10:03.310
+com o banner, com Thumb e Thumb have. Beleza. Nós preparamos aqui os nossos mocks, fazemos todas as configurações necessárias do mock. Aqui nós configuramos que o nosso commit deve lançar uma exceção. Nós estamos verificando que o nosso storage service foi chamado uma vez para o upload e uma vez para o delete.
+
+22
+00:10:03.550 --> 00:10:32.070
+Porém, não deveria ser uma vez, pessoal, deveria ser quatro vezes. E por que deveria ser quatro vezes? Porque nós estamos fazendo o upload de quatro arquivos. Então, nós enviamos, novamente, a mídia principal, o banner, thumb e thumb half. Nós só não estamos enviando o trailer. Então, nós precisamos chamar o delete para esses quatro arquivos que nós estamos enviando, beleza? Bom, para não modificarmos esse teste, porque a ideia aqui é
+
+23
+00:10:32.710 --> 00:10:59.570
+fazer a verificação quando nós enviamos somente um arquivo, vamos passar aqui o withBannerFile false, withThumbFile false, e o withThumbHeftFile também false. Dessa forma, pessoal, o nosso input vai conter somente a mídia principal, que é o que esse caso de teste aqui está testando, certo? Nós vamos de novo executar os testes do uploadMidiasTest,
+
+24
+00:11:02.340 --> 00:11:20.670
+E agora sim, nós temos que todos os testes passaram. Vamos executar agora todos os testes unitários da nossa aplicação. Temos que todos os testes também passaram, então agora o nosso Use Case está pronto, está preparado. Na próxima aula, nós já vamos começar a trabalhar com os testes end-to-end e vejo vocês lá.
+

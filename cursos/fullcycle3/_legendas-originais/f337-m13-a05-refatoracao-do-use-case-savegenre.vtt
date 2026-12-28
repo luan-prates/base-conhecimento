@@ -1,0 +1,834 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.600
+Olá, seja muito bem-vindo a mais uma aula aqui do nosso curso e agora que nós já
+
+2
+00:00:03.600 --> 00:00:07.000
+temos algum cenário de teste, pelo menos para os casos em que nós recebemos um
+
+3
+00:00:07.000 --> 00:00:11.480
+evento com operação de criação, leitura ou atualização,
+
+4
+00:00:11.480 --> 00:00:15.440
+nós podemos de fato trabalhar no nosso consumidor, tá? A primeira coisa que nós
+
+5
+00:00:15.440 --> 00:00:20.680
+podemos fazer é criar o nosso Save Genre Message Render e fazer o registro desse
+
+6
+00:00:20.680 --> 00:00:25.000
+Message Render. Esse Message Render, ele vai obter as informações do evento,
+
+7
+00:00:25.000 --> 00:00:29.800
+converter em um input definido aqui na camada de aplicação e enviar
+
+8
+00:00:29.800 --> 00:00:34.600
+através do Mediator para o Use Case correspondente, que no nosso caso é o
+
+9
+00:00:34.600 --> 00:00:40.040
+Save Genre. Então, se nós navegarmos aqui, nós temos o Save Genre Use Case, que
+
+10
+00:00:40.040 --> 00:00:44.640
+espera receber um Save Genre Input com todas as informações do agregado de
+
+11
+00:00:44.640 --> 00:00:48.400
+gênero, inclusive as categorias relacionadas. E aqui nós temos um
+
+12
+00:00:48.400 --> 00:00:52.520
+problema, tá? Porque eu expliquei para você nas aulas anteriores que nós não
+
+13
+00:00:52.520 --> 00:00:58.640
+teremos todas essas informações em um único evento que nós recebermos lá do
+
+14
+00:00:58.640 --> 00:01:01.560
+Kafka Connect, por isso nós vamos ter um processo de
+
+15
+00:01:01.560 --> 00:01:06.240
+enriquecimento. Nós vamos obter simplesmente o ID, nós vamos fazer uma
+
+16
+00:01:06.240 --> 00:01:11.200
+chamada HTTP API do Admin Catálogo de Vídeos e vamos obter todas as
+
+17
+00:01:11.200 --> 00:01:17.880
+informações do agregado, certo? Porém, essa parte de enriquecimento, ela deve ser
+
+18
+00:01:17.880 --> 00:01:21.960
+feita na camada de aplicação. Na minha opinião, na minha concepção, faz muito
+
+19
+00:01:21.960 --> 00:01:26.080
+mais sentido nós colocarmos isso na camada de aplicação, tá? Nós poderíamos
+
+20
+00:01:26.240 --> 00:01:30.080
+pensar em colocar dentro do Message Handler, porém eu acho que isso já não
+
+21
+00:01:30.080 --> 00:01:34.280
+fica tão legal. Então, nós vamos refatorar o nosso Use Case para agora
+
+22
+00:01:34.280 --> 00:01:39.160
+fazer essa chamada HTTP. Porém, nós não podemos simplesmente criar uma instância
+
+23
+00:01:39.160 --> 00:01:43.440
+de HTTP Client aqui dentro e fazer essa chamada, não faz sentido, isso não é
+
+24
+00:01:43.440 --> 00:01:49.320
+responsabilidade da camada de aplicação. Manipulação de HTTP Client, esse tipo de
+
+25
+00:01:49.320 --> 00:01:54.800
+coisa, acontece dentro da camada de infraestrutura, tá? E quando nós
+
+26
+00:01:54.800 --> 00:01:58.960
+precisamos que a nossa camada de aplicação interaja com a camada de
+
+27
+00:01:58.960 --> 00:02:04.120
+infraestrutura, nós criamos um Gateway, tá? Repositório é um tipo de Gateway, tá?
+
+28
+00:02:04.120 --> 00:02:10.240
+Um Gateway mais específico, especializado em persistir os agregados. Para outros
+
+29
+00:02:10.240 --> 00:02:14.920
+tipos de Gateway, nós podemos simplesmente criar um diretório chamado Gateway lá
+
+30
+00:02:14.920 --> 00:02:19.880
+no nosso projeto de domínio e definir as interfaces ali dentro, tá? E é isso que
+
+31
+00:02:20.000 --> 00:02:24.840
+nós vamos fazer. Então, eu vou fechar essas duas classes, vou fechar aqui o
+
+32
+00:02:24.840 --> 00:02:30.160
+projeto de aplicação, vou criar um diretório dentro do projeto de domínio
+
+33
+00:02:30.160 --> 00:02:35.240
+chamado Gateways, beleza? E aqui nós teremos o nosso Gateway, que será uma
+
+34
+00:02:35.240 --> 00:02:44.480
+interface chamada IAdminCatalogGateway. E aqui nós vamos ter o nosso, será
+
+35
+00:02:44.480 --> 00:02:51.240
+aqui, o método que retorna uma task de gênero e nós vamos obter aqui, ou na
+
+36
+00:02:51.240 --> 00:02:56.280
+verdade nós vamos chamar esse método de GetGenerateAsync, recebendo o ID do
+
+37
+00:02:56.280 --> 00:03:01.960
+gênero e um Cancellation Token, beleza? E antes de fato nós refatorarmos o
+
+38
+00:03:01.960 --> 00:03:06.680
+nosso UseCase, nós vamos trabalhar nos nossos testes, tá? Começando aqui com os
+
+39
+00:03:06.680 --> 00:03:12.320
+testes unitários. Então, vamos até a pasta de aplicação, UseCaseGenerate, até SaveGenerate
+
+40
+00:03:12.320 --> 00:03:18.880
+UseCaseTest. E aqui dentro nós temos o primeiro cenário, que é para salvar
+
+41
+00:03:18.880 --> 00:03:22.440
+um, nós estamos verificando aqui o cenário em que nós salvamos um gênero
+
+42
+00:03:22.440 --> 00:03:26.520
+válido, para isso nós criamos um mock do repositório e instanciamos o UseCase
+
+43
+00:03:26.520 --> 00:03:30.960
+passando esse repositório. Agora nós temos uma outra dependência, tá? Então, vou
+
+44
+00:03:30.960 --> 00:03:34.920
+navegar até a implementação desse GetMockRepository e eu vou duplicar
+
+45
+00:03:34.920 --> 00:03:41.200
+este método. E agora nós teremos aqui dentro um IAdminCatalogGateway, que será o
+
+46
+00:03:41.200 --> 00:03:45.640
+retorno desse método, e ele vai retornar aqui um IAdminCatalogGateway, um
+
+47
+00:03:45.640 --> 00:03:53.240
+substituto para esse Gateway. Vamos alterar o nome para GetMockAdminCatalogGateway,
+
+48
+00:03:53.240 --> 00:03:59.520
+beleza? Vamos voltar aqui dentro, vamos obter esse Gateway,
+
+49
+00:03:59.520 --> 00:04:05.560
+Picture.GetMockAdminCatalogGateway, e aqui nós vamos passar esse Gateway para o
+
+50
+00:04:05.560 --> 00:04:10.880
+nosso repositório, beleza? E claro, nós precisamos configurar esse Gateway para
+
+51
+00:04:10.880 --> 00:04:14.640
+retornar um gênero válido quando ele for chamado.
+
+52
+00:04:14.640 --> 00:04:22.400
+Então, nós teremos aqui, Gateway.GetGenericAssync, nós vamos precisamos aqui de
+
+53
+00:04:22.400 --> 00:04:27.280
+definir um ID, e para isso, vamos já fazer o seguinte aqui para facilitar um
+
+54
+00:04:27.280 --> 00:04:34.400
+pouco. Nós vamos aqui definir um Generic, Picture.GetValidGeneric, então nós vamos
+
+55
+00:04:34.400 --> 00:04:39.280
+obter primeiro um gênero válido aleatório, vamos pegar o ID desse gênero
+
+56
+00:04:39.280 --> 00:04:44.560
+e definir aqui no nosso GetGenericAssync, vamos definir aqui qualquer
+
+57
+00:04:44.560 --> 00:04:51.880
+Cancellation Token, e beleza? E quando esse GetGenericAssync for chamado, deve ser
+
+58
+00:04:51.880 --> 00:04:58.720
+retornado uma Task com o resultado Genuine, tá?
+
+59
+00:04:58.720 --> 00:05:04.800
+Dessa forma, sempre que esse Gateway, ele for chamado através do método GetGenericAssync,
+
+60
+00:05:04.800 --> 00:05:10.800
+passando esse ID específico, o próprio Generic deve ser retornado, beleza?
+
+61
+00:05:10.800 --> 00:05:14.840
+Agora, nós temos aqui um ValidInput, nós nem precisamos mais desse método, na
+
+62
+00:05:14.840 --> 00:05:18.680
+verdade, né? Então, nós vamos fazer o seguinte, nós vamos simplesmente dar um
+
+63
+00:05:18.680 --> 00:05:27.040
+Save.GenericInput e passar um ID aqui, aleatório, nós devemos, na verdade, passar
+
+64
+00:05:27.040 --> 00:05:30.880
+o Generic.ID, tá? Devemos passar esse ID, porque é esse ID que está
+
+65
+00:05:30.880 --> 00:05:35.600
+configurado aqui no nosso Mock. Então, beleza, já temos o nosso Input, temos
+
+66
+00:05:35.600 --> 00:05:40.360
+aqui o Output, e agora nós estamos comparando cada uma das propriedades do
+
+67
+00:05:40.360 --> 00:05:44.920
+Output com o Input, porém, isso não pode acontecer mais, uma vez que nós vamos
+
+68
+00:05:44.920 --> 00:05:49.360
+alterar o Input para possuir somente o ID. Nós precisamos comparar essas
+
+69
+00:05:49.360 --> 00:05:55.280
+propriedades com o Genuine. Então, nós vamos colocar aqui Name, deve ser igual a
+
+70
+00:05:55.280 --> 00:05:59.240
+GenuineName, createdAt, e assim por diante. Aqui, nós vamos ter esse Bee
+
+71
+00:05:59.240 --> 00:06:04.200
+equivalente, mas nós precisamos fazer uma projeção, porque as categorias do
+
+72
+00:06:04.200 --> 00:06:09.400
+Output, elas possuem, simplesmente, ID e Name, enquanto as categorias do nosso
+
+73
+00:06:09.400 --> 00:06:14.080
+domínio possuem todas as informações de categoria, né? Possuem aqui, também,
+
+74
+00:06:14.080 --> 00:06:18.720
+Description, IsActive e CreatedAt. Então, nós vamos fazer uma projeção,
+
+75
+00:06:18.720 --> 00:06:27.280
+simplesmente, daquilo que nós precisamos, que no nosso caso é o ID e o Name.
+
+76
+00:06:27.360 --> 00:06:34.240
+Beleza, agora sim. Nós temos, logo em seguida, um método SaveInvalidGem,
+
+77
+00:06:34.240 --> 00:06:37.920
+onde nós estamos testando a criação de um gênero inválido, que não deve ser
+
+78
+00:06:37.920 --> 00:06:43.120
+criado, porém, já não faz tanto sentido, porque agora, o nosso useCase, ele não vai
+
+79
+00:06:43.120 --> 00:06:47.200
+ser responsável por criar uma instância de gênero. Quem vai ser responsável por
+
+80
+00:06:47.200 --> 00:06:51.680
+criar uma instância de gênero, será a implementação do nosso Gateway. Nós vamos,
+
+81
+00:06:51.680 --> 00:06:56.080
+simplesmente, chamar um método, obter esse agregado, que nós sabemos que é
+
+82
+00:06:56.080 --> 00:07:01.000
+válido, porque se foi criado no agregado, ele deve ser válido. Se ele não for
+
+83
+00:07:01.000 --> 00:07:05.000
+válido, não deveria nem mesmo ter sido criado anteriormente, uma exceção teria
+
+84
+00:07:05.000 --> 00:07:11.320
+sido lançada, tá? Então, nós não precisamos de ter este método aqui. Por isso, nós
+
+85
+00:07:11.320 --> 00:07:16.560
+vamos removê-lo. E, beleza. Dessa forma, nós temos aqui o nosso teste unitário,
+
+86
+00:07:16.560 --> 00:07:19.720
+com o único cenário, porque agora o nosso useCase, na verdade, vai ser até um
+
+87
+00:07:19.720 --> 00:07:24.080
+pouco mais simples. E é isso. Vamos, aqui, fechar todas essas
+
+88
+00:07:24.080 --> 00:07:29.440
+classes. E, agora, nós vamos trabalhar no nosso projeto de testes de
+
+89
+00:07:29.440 --> 00:07:34.680
+integração. Nós temos, aqui, também o Save Genry, tá? Então, vamos, aqui, navegar até o
+
+90
+00:07:34.680 --> 00:07:40.400
+Save Genry. E, aqui, vamos dar uma olhada no seguinte. Ao invés de nós obtermos
+
+91
+00:07:40.400 --> 00:07:46.920
+este GetValidInput, novamente, nós vamos, simplesmente, dar um Save Genry Input.
+
+92
+00:07:46.920 --> 00:07:51.720
+Nós vamos criar um Input, aqui, e nós vamos passar um Guide qualquer.
+
+93
+00:07:51.720 --> 00:07:58.080
+Nós vamos passar no New Guide, tá? Porém, o que nós precisamos nos atentar, aqui, é que,
+
+94
+00:07:58.080 --> 00:08:03.280
+quando nós criamos os nossos testes de integração, nós estamos utilizando essa
+
+95
+00:08:03.280 --> 00:08:08.960
+feature, aqui, Save Genry Test Feature, que estende Genry Test Feature. E, aqui, no
+
+96
+00:08:08.960 --> 00:08:14.760
+construtor da nossa feature, nós estamos criando um Service Provider específico,
+
+97
+00:08:14.760 --> 00:08:18.760
+tá? Então, vamos dar uma olhada. Na verdade, nós vamos até Base Feature, se eu não
+
+98
+00:08:18.760 --> 00:08:24.040
+me engano, isso. Aqui, em Base Feature, no construtor, nós criamos um Service Provider
+
+99
+00:08:24.040 --> 00:08:28.360
+para configurar todos os serviços relacionados aos nossos testes de
+
+100
+00:08:28.360 --> 00:08:31.320
+integração. Então, aqui, nós precisamos de
+
+101
+00:08:31.320 --> 00:08:38.000
+garantir que o nosso Gateway, o Gateway que seja utilizado, aqui, no Service Provider,
+
+102
+00:08:38.000 --> 00:08:42.280
+seja um Gateway Fake, ou seja um Mock. No nosso caso, nós vamos criar um Fake, tá?
+
+103
+00:08:42.280 --> 00:08:47.840
+Até para mostrar uma alternativa, aí, à criação de Mocks. Vamos lá, acompanha, aqui,
+
+104
+00:08:47.840 --> 00:08:53.200
+porque pode ser, são muitos passos, né? Às vezes, a gente pode ficar perdido. Mas,
+
+105
+00:08:53.200 --> 00:08:58.320
+vamos, aqui, criar um diretório, chamado Fakes. Nós vamos criar um Fake do nosso
+
+106
+00:08:58.320 --> 00:09:02.560
+Gateway, beleza? Vamos criar essa classe, que será a classe
+
+107
+00:09:02.560 --> 00:09:10.160
+AdminCatalogGatewayFake. Essa classe, ela vai implementar a
+
+108
+00:09:10.160 --> 00:09:15.240
+interface que nós criamos, né? AdminCatalogGateway, nós vamos implementar,
+
+109
+00:09:15.240 --> 00:09:19.200
+aqui, e que nós vamos implementar o seguinte, quando esse método for chamado,
+
+110
+00:09:19.200 --> 00:09:24.960
+nós vamos retornar um TaskFromResult, e nós vamos passar, aqui, dentro, um gênero
+
+111
+00:09:24.960 --> 00:09:30.280
+qualquer, um gênero aleatório, desde que seja válido. Para isso, vamos definir, aqui, o
+
+112
+00:09:30.280 --> 00:09:36.320
+nosso GenerateDataGenerator, que nós vamos chamar de DataGenerator, beleza?
+
+113
+00:09:36.320 --> 00:09:40.680
+Vamos instanciar esse cara, aqui, dentro mesmo, e que nós vamos passar o
+
+114
+00:09:40.680 --> 00:09:46.080
+DataGenerator.GetValidGenry. Agora, nós não precisamos mais de definir
+
+115
+00:09:46.080 --> 00:09:51.200
+esse tipo genérico, beleza? Então, sempre que nós utilizarmos esse Fake, será
+
+116
+00:09:51.200 --> 00:09:57.360
+retornado um gênero aleatório, com o ID. Nós vamos só passar esse ID, aqui. Quando
+
+117
+00:09:57.360 --> 00:10:02.480
+nós passamos o ID, nós criamos um gênero aleatório, com esse ID especificado,
+
+118
+00:10:02.480 --> 00:10:07.680
+beleza? Mas, agora, como nós fazemos para a nossa aplicação entender que, quando ela
+
+119
+00:10:07.680 --> 00:10:11.240
+estiver rodando para a execução dos testes de integração,
+
+120
+00:10:11.240 --> 00:10:17.040
+ela precisa utilizar essa implementação Fake, do nosso AdminCatalogGateway.
+
+121
+00:10:17.040 --> 00:10:21.880
+Simples, né? Se nós voltarmos até o BaseFeature, nós temos, aqui, a adição de todos os
+
+122
+00:10:21.880 --> 00:10:28.520
+nossos serviços, e nós vamos adicionar, aqui, por fim, um serviço Singleton,
+
+123
+00:10:28.520 --> 00:10:32.920
+que vai ser o nosso AdminCatalogGateway, e a implementação para esse serviço vai
+
+124
+00:10:32.920 --> 00:10:38.520
+ser a AdminCatalogGatewayFake. Então, beleza. Dessa forma, quando nós criamos o
+
+125
+00:10:38.520 --> 00:10:43.280
+ServiceProvider para os nossos testes de integração, a implementação do Gateway
+
+126
+00:10:43.280 --> 00:10:47.720
+é uma implementação Fake. Quando nós criarmos a implementação real,
+
+127
+00:10:47.720 --> 00:10:51.760
+nós vamos fazer o registro da implementação real, e lá, na nossa
+
+128
+00:10:51.760 --> 00:10:59.240
+aplicação, nós vamos chamar, de fato, essa aplicação, ou esse
+
+129
+00:10:59.240 --> 00:11:03.680
+serviço real, tá? Mas, vamos passo a passo, depois nós entendemos se nós vamos
+
+130
+00:11:03.680 --> 00:11:09.160
+precisar alterar isso daqui, ou não. Beleza? Temos, aqui, já a nossa Feature
+
+131
+00:11:09.160 --> 00:11:15.600
+corretamente configurada, tudo certinho. Vamos voltar, aqui, na nossa
+
+132
+00:11:15.600 --> 00:11:21.400
+classe de testes. Agora, nós vamos ter, aqui, o seguinte, nós não podemos mais
+
+133
+00:11:21.400 --> 00:11:25.360
+fazer essa validação, onde nós comparamos o documento com o input,
+
+134
+00:11:25.360 --> 00:11:29.800
+porque o nosso input contém, simplesmente, o ID, e nós não sabemos,
+
+135
+00:11:29.800 --> 00:11:35.280
+também, quais são as informações do gênero que nós enviamos, ou que nós
+
+136
+00:11:35.280 --> 00:11:39.280
+estamos criando, lá no nosso Fake, tá? Então, nós vamos remover toda essa
+
+137
+00:11:39.280 --> 00:11:44.720
+validação, aqui. Vamos deixar, somente, do ID. A única coisa que nós conseguimos
+
+138
+00:11:44.720 --> 00:11:48.960
+comparar é o output com o documento salvo. Isso daqui é suficiente.
+
+139
+00:11:48.960 --> 00:11:54.240
+Então, quando nós retornarmos um output específico do nosso UseCase,
+
+140
+00:11:54.240 --> 00:11:57.480
+essas informações do output, elas devem ser equivalentes às informações que foram
+
+141
+00:11:57.480 --> 00:12:01.680
+salvas, lá, no Elasticsearch, tá? Então, é por isso que nós vamos manter essa
+
+142
+00:12:01.680 --> 00:12:06.040
+comparação. Agora, nós temos um cenário em que nós enviamos o input inválido, que,
+
+143
+00:12:06.040 --> 00:12:10.960
+novamente, já não faz muito sentido, tá? Porque nós vamos ter, simplesmente, o ID,
+
+144
+00:12:10.960 --> 00:12:15.560
+ali. Se o ID estiver mal formatado, nós teremos uma exceção, antes mesmo de
+
+145
+00:12:15.560 --> 00:12:20.800
+chegar ao UseCase. Então, nós vamos remover esse cara, aqui, já não faz mais
+
+146
+00:12:20.800 --> 00:12:26.240
+sentido. E, perfeito! Nós já temos os nossos testes corrigidos, né?
+
+147
+00:12:26.240 --> 00:12:31.320
+Eles não estão passando, claro, porque nós temos que ajustar, aqui, de fato, a
+
+148
+00:12:31.320 --> 00:12:35.240
+nossa implementação. Então, vamos navegar até o nosso SaveGenerateInput e, já,
+
+149
+00:12:35.240 --> 00:12:40.200
+vamos alterar. Nós vamos ter, simplesmente, o ID, aqui.
+
+150
+00:12:40.200 --> 00:12:45.640
+Beleza! Vamos, aqui, remover todas essas propriedades. Vamos remover tudo que foi
+
+151
+00:12:45.640 --> 00:12:50.720
+definido, anteriormente. Vamos excluir essa classe, que, já, não faz mais sentido.
+
+152
+00:12:50.720 --> 00:12:55.160
+Beleza! Agora, se nós verificarmos, aqui, nós não temos erros nos nossos testes de
+
+153
+00:12:55.160 --> 00:13:01.400
+integração. O nosso GenUIDatorGenerator, ele vai ter um erro, aqui, onde nós
+
+154
+00:13:01.400 --> 00:13:08.400
+estamos obtendo um ValidInput. Nós estamos obtendo, aqui, para esses casos em
+
+155
+00:13:08.400 --> 00:13:12.360
+que eu acho que nós não precisamos mais, tá? Então, deixa eu remover, aqui, esses
+
+156
+00:13:12.360 --> 00:13:16.960
+caras. Nós não vamos precisar mais dele, tanto o GetValidInput, quanto o
+
+157
+00:13:16.960 --> 00:13:20.760
+GetInvalidSaveGenerateInput. Nós não vamos precisar deles.
+
+158
+00:13:20.760 --> 00:13:25.080
+Vamos até os nossos, as nossas fixtures, que estão dando erro, aqui, que eu acho
+
+159
+00:13:25.080 --> 00:13:29.560
+que nós, inclusive, podemos excluí-las. Aqui, nós temos nenhuma referência. Então,
+
+160
+00:13:29.560 --> 00:13:34.040
+vamos excluir esse SaveGenerateUseCaseTestFixture. Nós não precisamos.
+
+161
+00:13:34.040 --> 00:13:40.600
+Aqui, em SaveGenerateUseCaseTest, nós vamos utilizar a fixture genérica, a
+
+162
+00:13:40.600 --> 00:13:44.760
+fixture que está definida, aqui, na nossa pasta, como, tá? Então, vamos importar, aqui, as
+
+163
+00:13:44.760 --> 00:13:50.880
+referências. Beleza. Nós temos um erro, aqui, claro. O
+
+164
+00:13:50.880 --> 00:13:55.680
+nosso UseCase ainda não foi refatorado. Então, agora, está certo.
+
+165
+00:13:55.680 --> 00:14:00.440
+Deixa eu ajustar, aqui, os Uses dessa classe. Beleza.
+
+166
+00:14:00.440 --> 00:14:06.400
+O que mais que nós precisamos alterar? Vamos, aqui, até o nosso IntegrationTest,
+
+167
+00:14:06.400 --> 00:14:10.440
+até GenUID. Deixa eu verificar, aqui, o SaveGenerateTestFeature. Eu acho que nós
+
+168
+00:14:10.560 --> 00:14:14.600
+não precisamos mais dessa fixture, aqui, também. Beleza. Só que, agora, nós
+
+169
+00:14:14.600 --> 00:14:21.960
+precisamos, também, utilizar a fixture genérica. Então, tarefinha, aqui, de refatoração, que só
+
+170
+00:14:21.960 --> 00:14:25.080
+nos dá confiança, mesmo, porque nós temos os nossos testes muito bem
+
+171
+00:14:25.080 --> 00:14:27.560
+estruturados. Então, nós podemos refatorar, aí, sem
+
+172
+00:14:27.560 --> 00:14:33.480
+problema. Se, depois, os testes passarem, está tudo certo. Beleza.
+
+173
+00:14:33.480 --> 00:14:41.280
+Temos, aqui, tudo certinho. O que mais? Agora, vamos, né? Eu acho que, de fato, nós
+
+174
+00:14:41.280 --> 00:14:46.680
+podemos trabalhar, aqui, no nosso UseCase. Vamos, até GenUID. Vamos, até SaveGenerateTestFeature.
+
+175
+00:14:46.680 --> 00:14:52.560
+E, aqui, dentro, nós já não vamos ter mais isso. Nós vamos remover, aqui, esse cara.
+
+176
+00:14:52.560 --> 00:14:58.960
+Nós teremos, aqui, dentro, um Private Region Only IAdminCatalogGateway, com o
+
+177
+00:14:58.960 --> 00:15:02.800
+nome Gateway. Vamos, inicializar esse cara, aqui, dentro do
+
+178
+00:15:02.800 --> 00:15:10.360
+construtor. Perfeito. E, agora, aqui, nós teremos o seguinte. Gateway.getGMAsync,
+
+179
+00:15:10.360 --> 00:15:15.960
+passando o Repatch.id, passando, também, o CancellationToken. Agora, nós temos o
+
+180
+00:15:15.960 --> 00:15:22.880
+nosso gênero. Precisamos dar um await, aqui, dentro. E, nós podemos salvar o gênero. Então, a
+
+181
+00:15:22.880 --> 00:15:26.720
+partir do momento que nós recebermos o gênero, lá, do nosso Gateway, significa
+
+182
+00:15:26.720 --> 00:15:31.040
+que, dentro do nosso agregado inteiro e válido, nós podemos persistir no nosso
+
+183
+00:15:31.040 --> 00:15:35.520
+repositório, da forma como ele está. E, nós retornamos esse gênero. E, agora, sim,
+
+184
+00:15:35.520 --> 00:15:39.760
+nós já não temos erro, aqui, no nosso SaveGenerateTestFeature. Nós temos um erro, aqui, no
+
+185
+00:15:39.760 --> 00:15:44.160
+nosso, nos nossos testes End-to-End. Deixa eu verificar. Ah, sim, é esse
+
+186
+00:15:44.160 --> 00:15:47.960
+GeneratePayloadModel, que nós não definimos. Para que a gente não tenha esse erro, eu vou, já,
+
+187
+00:15:47.960 --> 00:15:52.040
+definir essa classe. Ela é bem simples. Nós vamos ter, simplesmente, o nosso ID, aqui.
+
+188
+00:15:52.040 --> 00:15:58.600
+Então, deixa eu ir até o nosso Messaging, até os nossos Models. E, deixa eu definir, aqui,
+
+189
+00:15:58.600 --> 00:16:06.200
+dentro, essa classe, GenePayloadModel, com um GuideID. Vamos colocar, aqui, o Get
+
+190
+00:16:06.200 --> 00:16:11.720
+setPublicos. E, agora, nós já não temos, mais, nenhum erro. Bom, para verificar se, de fato,
+
+191
+00:16:11.720 --> 00:16:15.880
+está funcionando, nós vamos executar, tanto os testes de integração, quanto os
+
+192
+00:16:15.880 --> 00:16:19.600
+testes voluntários. Por enquanto, não vamos executar os testes End-to-End, tá? Porque,
+
+193
+00:16:19.600 --> 00:16:24.160
+nós vamos testar, simplesmente, a refatoração do nosso UseCase, nesse
+
+194
+00:16:24.160 --> 00:16:29.200
+primeiro momento. Vamos lá, vamos rodar todos os testes. Bom, se funcionar, de
+
+195
+00:16:29.200 --> 00:16:36.880
+primeira, é algo inesperado. Mas, vamos verificar, aqui. Sempre que acontece essas
+
+196
+00:16:36.880 --> 00:16:41.320
+refatorações, aí, geralmente, quebra algum teste. Mas, é algo bem normal.
+
+197
+00:16:41.320 --> 00:16:45.360
+Aparentemente, os testes voluntários, né, deram tudo certo. Não, aparentemente, todos
+
+198
+00:16:45.360 --> 00:16:49.240
+executaram com sucesso. Os testes de integração, por enquanto, estão executando
+
+199
+00:16:49.240 --> 00:16:56.400
+com sucesso. Vamos lá. SearchCategory, DeleteCategory. Nós não alteramos esses
+
+200
+00:16:56.400 --> 00:17:01.000
+testes. Então, eu acho que deu tudo certo, de primeira. Então, o nosso UseCase foi
+
+201
+00:17:01.000 --> 00:17:04.600
+refatorado da forma como nós precisávamos. Agora, sim, nós estamos
+
+202
+00:17:04.600 --> 00:17:09.480
+prontos para, de fato, criar o nosso MessageRender. Eu espero que você tenha
+
+203
+00:17:09.480 --> 00:17:13.440
+gostado. Caso você tenha tido alguma dúvida, você tenha ficado perdido, volte
+
+204
+00:17:13.440 --> 00:17:19.200
+nessa aula. Tente fazer, aí, na sua casa, da forma como você achar melhor. Se você
+
+205
+00:17:19.200 --> 00:17:22.840
+tiver alguma sugestão de melhoria, se você pensar que algo fica melhor
+
+206
+00:17:22.840 --> 00:17:26.520
+implementado de alguma outra forma, eu, realmente, recomendo que você faça esse
+
+207
+00:17:26.520 --> 00:17:31.000
+exercício, até para você ir aprendendo cada vez mais, tá? Espero que você tenha
+
+208
+00:17:31.000 --> 00:17:34.760
+gostado e nós nos vemos na nossa próxima aula.
+

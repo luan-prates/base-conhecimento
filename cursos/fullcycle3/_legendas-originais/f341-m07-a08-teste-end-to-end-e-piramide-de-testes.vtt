@@ -1,0 +1,598 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.080
+A gente terminou agora as nossas APIs e eu queria voltar um pouquinho no tópico que
+
+2
+00:00:04.080 --> 00:00:07.600
+a gente falou já há um tempo atrás sobre a pirâmide de testes.
+
+3
+00:00:07.600 --> 00:00:14.440
+Deixa eu até abrir aqui o nosso test pyramid, deixa eu achar aqui, vamos lá, não sei se
+
+4
+00:00:14.440 --> 00:00:19.600
+você já lembra dessa imagem, mas basicamente é como a gente diz que a gente tem num projeto
+
+5
+00:00:19.600 --> 00:00:23.960
+normalmente a gente vai ter mais testes unitários, um pouco menos testes de serviço, que são
+
+6
+00:00:23.960 --> 00:00:28.840
+testes um pouco mais abrangentes, e menos ainda testes de UI, que no nosso caso um teste
+
+7
+00:00:28.840 --> 00:00:34.840
+de UI é basicamente um teste que tenta representar a interação de um usuário com a nossa API.
+
+8
+00:00:34.840 --> 00:00:38.840
+Como no nosso caso a gente está realmente trabalhando só com uma API REST, a gente
+
+9
+00:00:38.840 --> 00:00:44.280
+não tem um front-end exibindo essa API ainda, o nosso teste UI, na verdade, vai ser um teste
+
+10
+00:00:44.280 --> 00:00:48.360
+com mais integração, que é inclusive aqui, como você pode ver a setinha para cima, e
+
+11
+00:00:48.360 --> 00:00:52.560
+que vai ser como se tivesse alguém fazendo requisições para a API.
+
+12
+00:00:52.560 --> 00:00:56.000
+Você vai ver bastante a diferença de como a gente vai testar agora um caso, como se
+
+13
+00:00:56.000 --> 00:00:59.680
+fosse um usuário interagindo com a nossa API, diferentemente como a gente fez os testes
+
+14
+00:00:59.680 --> 00:01:03.960
+até agora, que eram um pouco mais específicos, num caso, olha, ele está criando, ou ele
+
+15
+00:01:03.960 --> 00:01:08.000
+está deletando, mas nunca, ah, ele cria, ele deleta e depois ele vê que realmente
+
+16
+00:01:08.000 --> 00:01:11.880
+a lista está, só utilizando as APIs, ele vê que a listagem agora está sem aquele
+
+17
+00:01:11.880 --> 00:01:12.880
+elemento.
+
+18
+00:01:12.880 --> 00:01:15.840
+Acho que vai ficar um pouco mais claro quando a gente colocar a mão na massa, eu só queria
+
+19
+00:01:15.840 --> 00:01:20.120
+mostrar mais uma vez isso aqui, porque a maioria dos projetos que você mexer, é bom você
+
+20
+00:01:20.120 --> 00:01:26.120
+tentar focar nisso, focar em vários inuitestes para casos muito específicos, teste de serviço
+
+21
+00:01:26.120 --> 00:01:30.000
+para garantir que a sua integração está funcionando de certa forma, e UI para garantir
+
+22
+00:01:30.000 --> 00:01:34.560
+que o seu fluxo de operações, o usuário ali, mexendo com o seu projeto, interagindo
+
+23
+00:01:34.560 --> 00:01:39.800
+com o seu projeto, seja ele uma API ou seja ele um front-end, também está funcionando.
+
+24
+00:01:39.800 --> 00:01:42.520
+Então vamos voltar aqui para o nosso projeto, tá bom?
+
+25
+00:01:42.520 --> 00:01:47.160
+E vamos criar, eu vou criar uma pasta aqui, dentro de source, geralmente você pode chamar
+
+26
+00:01:47.160 --> 00:01:52.240
+ela só de teste se quiser, aqui eu vou colocar testes end-to-end, que geralmente é o nome
+
+27
+00:01:52.240 --> 00:01:58.520
+que a gente dá para esses testes mais abrangentes, de fim a fim, e por que eu criei ela aqui
+
+28
+00:01:58.520 --> 00:02:00.000
+e não criei dentro de Django Project?
+
+29
+00:02:00.000 --> 00:02:03.320
+Na verdade eu poderia ter criado dentro de Django Project, mas eu acho mais importante
+
+30
+00:02:03.320 --> 00:02:07.600
+ela ficar um pouco acima, porque ela vai estar falando sobre operações e realmente usos
+
+31
+00:02:07.600 --> 00:02:10.520
+que um usuário nosso pode ter interagindo com o sistema.
+
+32
+00:02:10.520 --> 00:02:14.240
+Então mesmo que a gente pare de usar Django depois, teoricamente é para ser bem fácil
+
+33
+00:02:14.240 --> 00:02:18.720
+de trocar esse end-to-end, que aqui a gente vai utilizar sim o API Client do Django REST
+
+34
+00:02:18.720 --> 00:02:23.720
+Framework, mas futuramente se a gente quiser trocar, é só usar qualquer outro cliente
+
+35
+00:02:23.720 --> 00:02:26.040
+que faça requisições para a nossa API, tá bom?
+
+36
+00:02:26.040 --> 00:02:30.840
+A gente vai usar o API Client por facilidade, porque a gente não quer subir todo o servidor
+
+37
+00:02:30.840 --> 00:02:35.680
+de teste que consegue receber requisições HTTP, que sobe o banco próprio, a gente não
+
+38
+00:02:35.680 --> 00:02:39.080
+quer fazer isso manualmente, então a gente vai utilizar a nossa framework que já faz
+
+39
+00:02:39.080 --> 00:02:40.080
+isso para a gente, tá bom?
+
+40
+00:02:40.080 --> 00:02:43.280
+Que é o próprio Django, que sobe um banco para a gente de teste quando a gente roda
+
+41
+00:02:43.280 --> 00:02:44.280
+esses testes.
+
+42
+00:02:44.280 --> 00:02:47.520
+Então eu vou criar aqui um teste que vai fazer o seguinte.
+
+43
+00:02:47.520 --> 00:02:54.800
+Ele vai se chamar testUserCanCreateAndEditCategory.py, então percebe que o nome dele já é algo
+
+44
+00:02:54.800 --> 00:02:57.000
+mais um pouco maior, né?
+
+45
+00:02:57.000 --> 00:03:02.240
+Eu vou até aqui, classTestCreateAndEditCategory.
+
+46
+00:03:02.240 --> 00:03:06.160
+E até agora, tudo bem, nada muito diferente, mas você vai perceber, deixa eu adicionar
+
+47
+00:03:06.160 --> 00:03:13.160
+o nosso mark aqui do PyTest, agora você vai ver que, olha, testUserCanCreateAndEditCategory,
+
+48
+00:03:13.160 --> 00:03:14.160
+beleza?
+
+49
+00:03:14.160 --> 00:03:20.160
+Não precisaria nem da classe, já que eu estou fazendo um teste com o nome assim, tá bom?
+
+50
+00:03:20.160 --> 00:03:24.120
+Não precisaria da classe, você pode fazer o teste direto, mas, enfim, caso a gente pense
+
+51
+00:03:24.120 --> 00:03:30.240
+em outros use cases aqui, eu vou colocar um API Client, na verdade não, desculpa, não
+
+52
+00:03:30.240 --> 00:03:34.080
+vou colocar o API Client aqui, não, não precisa, eu vou fazer o seguinte, API Client
+
+53
+00:03:34.080 --> 00:03:38.680
+igual API Client, e vamos ver se ele vai conseguir importar, não consegue importar
+
+54
+00:03:38.680 --> 00:03:46.000
+manualmente, enfim, eu vou desistir de ficar utilizando o importe automático, importe
+
+55
+00:03:46.000 --> 00:03:50.400
+API Client, beleza, então importei aqui do REST Framework, tá bom?
+
+56
+00:03:50.400 --> 00:03:56.480
+E a gente vai começar fazendo o seguinte, ListResponse, eu vou fazer um get em API Categories,
+
+57
+00:03:56.480 --> 00:04:01.240
+e aqui, olha, verifica que lista está vazia, lista está vazia, tá bom?
+
+58
+00:04:01.240 --> 00:04:06.240
+Então eu vou dar uma search, ListResponse, ponto data, igual isso aqui, beleza?
+
+59
+00:04:06.240 --> 00:04:11.240
+Vamos rodar, olha só, já passou, tranquilo, então a gente está verificando que, olha,
+
+60
+00:04:11.240 --> 00:04:15.240
+nosso usuário acabou de acessar nossa API, não tinha feito nada antes, a API está vazia,
+
+61
+00:04:15.240 --> 00:04:16.240
+perfeito.
+
+62
+00:04:16.240 --> 00:04:21.240
+Agora o usuário vai criar uma categoria, então vamos lá, createResponse, vai ser
+
+63
+00:04:21.240 --> 00:04:22.240
+o que?
+
+64
+00:04:22.240 --> 00:04:27.240
+Vai ser API Client, ponto post, né, e onde que ele vai fazer esse post?
+
+65
+00:04:27.240 --> 00:04:32.240
+Ele vai ser na nossa barra API, barra Categories, e ele vai passar um data, né, e aí aqui
+
+66
+00:04:32.240 --> 00:04:36.240
+a gente pode colocar, como sempre, nosso move e moveDescription, perfeito?
+
+67
+00:04:36.240 --> 00:04:42.240
+Então, tá bom, agora eu estou com o meu usuário aqui criando alguma coisa, e eu quero verificar
+
+68
+00:04:42.240 --> 00:04:43.240
+justamente o que?
+
+69
+00:04:43.240 --> 00:04:49.240
+Eu quero verificar que a minha resposta é a search, createResponse, ponto statusCode,
+
+70
+00:04:49.240 --> 00:04:53.240
+nem precisaria botar isso aqui, mas se quiser pode colocar, tá bom, eu vou colocar o número
+
+71
+00:04:53.240 --> 00:04:59.240
+mesmo, 201, mas, na verdade acho que é só isso que eu preciso, e agora é importante
+
+72
+00:04:59.240 --> 00:05:00.240
+eu ter o que?
+
+73
+00:05:00.240 --> 00:05:04.240
+CategoryId, vou botar createdCategoryId, que vai ser o que?
+
+74
+00:05:04.240 --> 00:05:10.240
+createResponse.dataId, então vamos lá, vamos rodar isso aqui, até agora o nosso teste
+
+75
+00:05:10.240 --> 00:05:14.240
+está passando, significa que eu consegui listar, significa que eu consegui criar, e
+
+76
+00:05:14.240 --> 00:05:15.240
+o que eu quero verificar agora?
+
+77
+00:05:15.240 --> 00:05:21.240
+Se eu sou um usuário, depois que eu crio, eu vou ver se realmente a minha listagem funcionou,
+
+78
+00:05:21.240 --> 00:05:22.240
+então eu vou fazer o que?
+
+79
+00:05:22.240 --> 00:05:27.240
+Vou verificar aqui, ó, perfeito, verifico que a categoria criada aparece na listagem,
+
+80
+00:05:27.240 --> 00:05:34.240
+inclusive, aí eu posso fazer aqui de novo listResponse, igual apiclient.getCategories,
+
+81
+00:05:34.240 --> 00:05:41.240
+e eu vou dar uma search que listResponse.data é igual a data, e aqui agora eu tenho uma
+
+82
+00:05:41.240 --> 00:05:46.240
+listagem que eu vou ter a minha categoria criada, e agora você vai entender porque
+
+83
+00:05:46.240 --> 00:05:50.240
+que eu peguei aqui o id dela, tá bom, porque eu precisava verificar que, olha, realmente
+
+84
+00:05:50.240 --> 00:05:55.240
+está aqui criada, e que o id dela é esse aqui, vamos rodar até aqui e ver o que acontece,
+
+85
+00:05:55.240 --> 00:06:00.240
+perfeito, nosso teste continua passando, tá bom, então, criei uma categoria, verifiquei
+
+86
+00:06:00.240 --> 00:06:06.240
+que ela foi listada, agora eu vou vir aqui, por exemplo, e vou fazer, ó, editaCategoriaCriada,
+
+87
+00:06:06.240 --> 00:06:08.240
+tá bom, então o que que eu vou fazer?
+
+88
+00:06:08.240 --> 00:06:17.240
+Eu vou fazer um updateRequest, né, updateRequest, igual a apiclient.put, perfeito, e olha só,
+
+89
+00:06:17.240 --> 00:06:21.240
+mais uma vez, o id que eu tinha criado aqui, tá vendo, olha só, createdCategoryId, e
+
+90
+00:06:21.240 --> 00:06:25.240
+eu tô mudando de filme pra documentary, e vamos fazer tudo, então vamos falar que active
+
+91
+00:06:25.240 --> 00:06:30.240
+agora é falsa também, beleza, e eu posso dar uma search aqui no nosso status code,
+
+92
+00:06:30.240 --> 00:06:35.240
+e é interessante você perceber que eu não preciso me preocupar, na verdade, muito com
+
+93
+00:06:35.240 --> 00:06:39.240
+esse status code, eu tô colocando aqui só pra deixar mais completo, mas como eu tô
+
+94
+00:06:39.240 --> 00:06:44.240
+testando o meu fluxo de usuário, eu não tô preocupado com a resposta HTTP, eu tô
+
+95
+00:06:44.240 --> 00:06:48.240
+preocupado com o que tá, como se fosse aparecendo na tela, tô preocupado com o que está sendo
+
+96
+00:06:48.240 --> 00:06:52.240
+respondido pela minha API, principalmente no campo dela, tá bom?
+
+97
+00:06:52.240 --> 00:06:57.240
+Então, eu vou colocar mais uma vez, .completude, mas não é necessário, vamos ver se esse
+
+98
+00:06:57.240 --> 00:07:02.240
+update funcionou, vamos rodar mais uma vez, então, opa, vamos lá, beleza, já deu um
+
+99
+00:07:02.240 --> 00:07:06.240
+erro, por isso o ponto sóbvio é que isso não tem atributo status, porque não é status,
+
+100
+00:07:06.240 --> 00:07:15.240
+acho que é status code, .status code, vamos rodar mais uma vez o teste, passou, então
+
+101
+00:07:15.240 --> 00:07:19.240
+continuamos seguindo aqui com o nosso usuário, agora editor, então vamos lá, a listagem
+
+102
+00:07:19.240 --> 00:07:24.240
+tava vazia, eu criei, eu verifiquei que agora a minha categoria existe naquela listagem,
+
+103
+00:07:24.240 --> 00:07:28.240
+eu fiz um update dessa minha categoria, e agora o que eu posso verificar?
+
+104
+00:07:28.240 --> 00:07:32.240
+Que a categoria editada está aparecendo na minha listagem, então mais uma vez, list response,
+
+105
+00:07:32.240 --> 00:07:36.240
+vamos deixar o .completude completar, porque vai ser muito parecido aqui, e eu vou fazer
+
+106
+00:07:36.240 --> 00:07:37.240
+agora o que?
+
+107
+00:07:37.240 --> 00:07:45.240
+A search list response, list response.data, vai ser igual a data, e olha só, a mesma
+
+108
+00:07:45.240 --> 00:07:50.240
+coisa de antes, poderia ter copiado e colado, só que o ideal mesmo, mas agora aqui está
+
+109
+00:07:50.240 --> 00:07:55.240
+documentary, documentary description, e os actives está falso, vamos rodar aqui, e vamos
+
+110
+00:07:55.240 --> 00:08:01.240
+ver se nosso teste realmente funciona, perfeito, nosso teste funcionou, então agora a gente
+
+111
+00:08:01.240 --> 00:08:03.240
+tem um teste bem amplo, está vendo?
+
+112
+00:08:03.240 --> 00:08:07.240
+Olha que legal, ele é bem amplo aqui, ele verifica que o usuário consegue criar e editar,
+
+113
+00:08:07.240 --> 00:08:08.240
+tá bom?
+
+114
+00:08:08.240 --> 00:08:14.240
+Inclusive eu queria deixar para vocês, esse dever de casa, de você fazer agora um teste
+
+115
+00:08:14.240 --> 00:08:19.240
+para outros casos, pensa agora, o usuário consegue criar e editar, pensa agora um teste
+
+116
+00:08:19.240 --> 00:08:21.240
+que o usuário consegue criar e deletar, tá bom?
+
+117
+00:08:21.240 --> 00:08:26.240
+Então cria lá um test, user can create and delete category, você vai verificar que a
+
+118
+00:08:26.240 --> 00:08:29.240
+categoria foi criada, você vai chamar o delete, você vai verificar que agora a lista
+
+119
+00:08:29.240 --> 00:08:34.240
+está vazia, e você pode pensar nesse caso de uso, o que que normalmente acontece, aqui
+
+120
+00:08:34.240 --> 00:08:38.240
+por exemplo, eu não dei o get no id ainda, mas você poderia fazer isso, é claro que
+
+121
+00:08:38.240 --> 00:08:42.240
+a nossa pi é muito simples, porque ela é praticamente um crude, mas eu acho importante
+
+122
+00:08:42.240 --> 00:08:45.240
+você ter essa visão, que eu sou da pirâmide de teste.
+
+123
+00:08:45.240 --> 00:08:47.240
+Esses testes, eles são mais abrangentes, tá bom?
+
+124
+00:08:47.240 --> 00:08:52.240
+Eles mostram para você que, olha, em geral aqui, esse fluxo está funcionando, e geralmente
+
+125
+00:08:52.240 --> 00:08:57.240
+eles são menos estáveis, ou seja, são mais instáveis que testes unitários e testes
+
+126
+00:08:57.240 --> 00:08:58.240
+serviços.
+
+127
+00:08:58.240 --> 00:08:59.240
+E o que significa?
+
+128
+00:08:59.240 --> 00:09:01.240
+Significa que é mais fácil deles quebrarem, tá bom?
+
+129
+00:09:01.240 --> 00:09:04.240
+Porque eles estão, mais uma vez, batendo em várias coisas.
+
+130
+00:09:04.240 --> 00:09:08.240
+Então normalmente, uma aplicação bem feita e bem testada, ela vai ter esses testes mais
+
+131
+00:09:08.240 --> 00:09:11.240
+abrangentes, e vai ter testes unitários também.
+
+132
+00:09:11.240 --> 00:09:12.240
+Por quê?
+
+133
+00:09:12.240 --> 00:09:15.240
+Porque normalmente o abrangente vai dizer, cara, esse fluxo aqui quebrou, e o seu teste
+
+134
+00:09:15.240 --> 00:09:18.240
+unitário vai dizer, olha, é essa parte aqui que quebrou.
+
+135
+00:09:18.240 --> 00:09:21.240
+Por exemplo lá, o isactive lá não estava sendo passado.
+
+136
+00:09:21.240 --> 00:09:24.240
+Então o seu teste unitário vai pegar isso, dizendo, olha, talvez o seu serializer esteja
+
+137
+00:09:24.240 --> 00:09:29.240
+errado, talvez está faltando uma coisinha aqui, ou outra coisa em outro lugar.
+
+138
+00:09:29.240 --> 00:09:30.240
+Beleza?
+
+139
+00:09:30.240 --> 00:09:34.240
+Então deixo de dever de casa para vocês pensarem em outro cenário desses, outro cenário
+
+140
+00:09:34.240 --> 00:09:38.240
+que tenha um usuário utilizando ali, fazendo requisições na API, e escrever o teste para
+
+141
+00:09:38.240 --> 00:09:39.240
+isso.
+
+142
+00:09:39.240 --> 00:09:41.240
+E essa aqui é a nossa última aula do módulo, tá bom?
+
+143
+00:09:41.240 --> 00:09:47.240
+E eu vou também deixar para vocês um desafio de implementar o patch, que é um HTTP request
+
+144
+00:09:47.240 --> 00:09:53.240
+que edita só partes da nossa entidade, do nosso recurso.
+
+145
+00:09:53.240 --> 00:09:57.240
+Então eu vou deixar bem escrito para vocês aqui um exercício, tá bom, para vocês fazerem.
+
+146
+00:09:57.240 --> 00:10:01.240
+Então, dever de casa, criar mais um teste de caso de uso, e o desafio desse módulo
+
+147
+00:10:01.240 --> 00:10:07.240
+que a gente finaliza agora toda a nossa parte de categoria, é criar a nossa API para atualizar
+
+148
+00:10:07.240 --> 00:10:09.240
+o recurso parcialmente.
+
+149
+00:10:09.240 --> 00:10:10.240
+Beleza?
+

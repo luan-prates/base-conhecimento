@@ -1,0 +1,162 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:10.000
+Olá pessoal, sejam muito bem-vindos a mais uma aula aqui do nosso curso. Na aula de hoje nós continuaremos a trabalhar com o cenário de teste do Use Case Update Media Status,
+
+2
+00:00:10.000 --> 00:00:22.000
+assim como nós fizemos na aula anterior, onde nós validamos o comportamento do nosso Use Case para o caso em que o serviço de encoder realize o processamento de encoding com sucesso
+
+3
+00:00:22.000 --> 00:00:30.000
+e nos notifique que de fato o arquivo foi processado e nos envie também o path onde o arquivo foi salvo lá no GCP.
+
+4
+00:00:30.000 --> 00:00:41.000
+Bom, ficou só uma pendência que eu gostaria de corrigir. No final da aula eu disse para vocês que nós precisávamos verificar que o Unit of Work havia sido chamado
+
+5
+00:00:41.000 --> 00:00:50.000
+a partir do método commit, então nós precisamos comitar as alterações de status da mídia no nosso repositório, porém ao invés de colocar Verify eu coloquei Setup,
+
+6
+00:00:50.000 --> 00:00:56.000
+basta nós colocarmos Verify aqui no lugar de Setup e nós já não temos mais um erro de compilação aqui.
+
+7
+00:00:56.000 --> 00:01:04.000
+Nós temos também um warning aqui no nosso Use Case, dizendo que temos algumas propriedades read-only que não foram instanciadas, o que faz sentido,
+
+8
+00:01:04.000 --> 00:01:11.000
+nós esquecemos de instanciar, então nós vamos instanciar o nosso Read Repository, que é o Mock, beleza?
+
+9
+00:01:11.000 --> 00:01:25.000
+Nós precisamos instanciar também o nosso Unit of Work e nós precisamos instanciar o nosso Use Case, será um Use Case.updateMediaStatus
+
+10
+00:01:25.000 --> 00:01:35.000
+e nós passaremos para esse Use Case como primeiro parâmetro a instância do nosso repositório, nós vamos passar como segundo parâmetro a instância do Unit of Work
+
+11
+00:01:35.000 --> 00:01:47.000
+e nós teremos aqui também um terceiro parâmetro, que será simplesmente um Logger, nós vamos importar aqui o Logger, nós precisamos importar o Logger
+
+12
+00:01:47.000 --> 00:01:59.000
+do Microsoft Extensions Logging, então eu vou definir aqui, ilogger passando Use Case updateMediaStatus
+
+13
+00:02:00.000 --> 00:02:11.000
+Bom, parece que o Visual Studio importou aqui a namespace incorreta, vamos verificar se nós conseguimos encontrar essa namespace
+
+14
+00:02:11.000 --> 00:02:19.000
+Ele está pedindo para nós instalarmos o Package Microsoft Extensions Log Abstractions, então vamos instalar
+
+15
+00:02:19.000 --> 00:02:24.000
+Beleza, já não temos mais um erro de compilação aqui
+
+16
+00:02:24.000 --> 00:02:31.000
+E bom pessoal, para nós testarmos o cenário de erro no encoding, nós podemos utilizar como base esse mesmo caso de teste que nós criamos na aula anterior
+
+17
+00:02:31.000 --> 00:02:43.000
+porque vai ser bastante semelhante, então nós vamos aqui copiar e colar esse mesmo caso de teste, nós iremos renomear esse método para HandleWhenFailed
+
+18
+00:02:44.000 --> 00:02:54.000
+Precisamos atualizar também o DisplayName, o Trait nós vamos deixar da mesma forma, nós precisamos de um vídeo válido, nós precisamos de um input válido
+
+19
+00:02:54.000 --> 00:03:03.000
+porém um input agora para o caso de erro, então nós vamos navegar até a nossa fixture, vamos duplicar esse método GetSucceededInCodeInput
+
+20
+00:03:03.000 --> 00:03:13.000
+agora esse método se chamará GetFailedInCodeInput, onde nós receberemos o vídeo ID, nós teremos aqui o status da mídia sendo Error
+
+21
+00:03:13.000 --> 00:03:21.000
+e ao invés de EncodedPath nós teremos um ErrorMessage, e a mensagem nós vamos definir aqui mesmo, que será
+
+22
+00:03:21.000 --> 00:03:34.000
+There was an error while trying to encode video, então houve um erro enquanto tentávamos fazer o encode do vídeo, certo?
+
+23
+00:03:34.000 --> 00:03:46.000
+nós já temos aqui esse método que nós podemos referenciar e utilizar no nosso caso de teste, então ao invés de GetSucceeded, GetFailedInCodeInput
+
+24
+00:03:46.000 --> 00:03:53.000
+o nosso repositório precisa retornar o exemplo vídeo, quando nós chamarmos o método Get passando o ID do vídeo de exemplo que nós geramos
+
+25
+00:03:53.000 --> 00:04:03.000
+então esse mock aqui está correto, nós teremos um VideoModelOutput sendo retornado pelo EasyCase também da mesma forma, então nós não vamos mudar nada aqui
+
+26
+00:04:03.000 --> 00:04:12.000
+as verificações do Output continuam exatamente da mesma forma, nós vamos retornar todas as propriedades do vídeo de acordo com o VideoModelOutput
+
+27
+00:04:12.000 --> 00:04:19.000
+porém agora nós temos um status diferente, o status da mídia pessoal neste momento será Error
+
+28
+00:04:21.000 --> 00:04:32.000
+e o nosso EncodedPath será Nulo, nós não estamos salvando a mensagem de erro no nosso domínio, nós não temos uma coluna específica para isso no nosso banco de dados
+
+29
+00:04:32.000 --> 00:04:42.000
+nós podemos deixar isso como responsabilidade da parte de observabilidade, então nós iremos ao invés de salvar o status de erro no banco de dados
+
+30
+00:04:42.000 --> 00:04:50.000
+nós iremos fazer um log dessa mensagem de erro e nós podemos utilizar ferramentas de monitoramento, de observabilidade
+
+31
+00:04:50.000 --> 00:04:59.000
+para monitorar os casos de erro e identificar os problemas que aconteceu durante o nosso consumo de eventos do serviço de encoder, beleza?
+
+32
+00:04:59.000 --> 00:05:05.000
+então nós não vamos salvar, nós não precisamos verificar essa propriedade, inclusive é por isso que nós definimos aqui
+
+33
+00:05:05.000 --> 00:05:13.000
+um Mock de um Logger no nosso EasyCase, nós utilizaremos essa instância de Logger para logar a mensagem de erro
+
+34
+00:05:13.000 --> 00:05:24.000
+bom pessoal, quanto a esse cenário era isso que nós precisávamos testar, nós precisamos verificar também se o VideoRepository está sendo chamado
+
+35
+00:05:24.000 --> 00:05:29.000
+de acordo com o que nós definimos aqui no Setup, nós vamos verificar também se o método Update é chamado
+
+36
+00:05:29.000 --> 00:05:35.000
+e esse Update ele deve ser chamado passando a instância de ExampleVideo exatamente uma vez
+
+37
+00:05:35.000 --> 00:05:40.000
+e da mesma forma o UnitOfWork também precisa comitar a transação, certo?
+
+38
+00:05:40.000 --> 00:05:49.000
+nós trabalharemos em um terceiro cenário de teste na próxima aula, um cenário em que o status da mídia ele não é nem Completed e nem Error
+
+39
+00:05:49.000 --> 00:05:54.000
+então é um status inválido e nesse caso o nosso EasyCase precisa lançar uma exceção
+
+40
+00:05:54.000 --> 00:05:57.000
+faremos isso na próxima aula, vejo vocês lá
+

@@ -5,7 +5,7 @@ curso: "Full Cycle 3.0"
 
 # Full Cycle 3.0
 
-Full Cycle · 1927 itens · 281h53
+Full Cycle · 4047 itens · 585h57
 
 ## Disciplinas
 
@@ -44,6 +44,28 @@ Full Cycle · 1927 itens · 281h53
 33. [Encoder de Vídeo com Go Lang - Codeflix](f333-encoder-de-video-com-go-lang-codeflix/f333-encoder-de-video-com-go-lang-codeflix.md) — 9 módulos, 43 itens, 8h49
 34. [Microsserviço: API do Catálogo com Java ( Back-end )](f334-microsservico-api-do-catalogo-com-java-back/f334-microsservico-api-do-catalogo-com-java-back.md) — 25 módulos, 173 itens, 27h52
 35. [Microsserviço: Assinaturas com Java (Back-end)](f335-microsservico-assinaturas-com-java-back-end/f335-microsservico-assinaturas-com-java-back-end.md) — 20 módulos, 86 itens, 20h28
+
+### Projeto prático em .Net
+
+36. [Admin catalogo de vídeo - Codeflix - .NET (Back-end)](f336-admin-catalogo-de-video-codeflix-net-back-end/f336-admin-catalogo-de-video-codeflix-net-back-end.md) — 25 módulos, 601 itens, 108h01
+37. [Microsserviço: API do Catálogo com .Net ( Back-end )](f337-microsservico-api-do-catalogo-com-net-back/f337-microsservico-api-do-catalogo-com-net-back.md) — 22 módulos, 205 itens, 28h35
+
+### Projeto prático em PHP
+
+38. [Admin catalogo de vídeo - Codeflix - PHP](f338-admin-catalogo-de-video-codeflix-php/f338-admin-catalogo-de-video-codeflix-php.md) — 41 módulos, 453 itens, 47h09
+39. [Microsserviço: API do Catálogo com PHP ( Back-end )](f339-microsservico-api-do-catalogo-com-php-back/f339-microsservico-api-do-catalogo-com-php-back.md) — 19 módulos, 153 itens, 15h51
+40. [Microsserviço: Assinaturas com PHP (Back-end)](f340-microsservico-assinaturas-com-php-back-end/f340-microsservico-assinaturas-com-php-back-end.md) — 14 módulos, 143 itens, 13h59
+
+### Projeto prático em Python
+
+41. [Projeto prático - Python ( Back-end ).](f341-projeto-pratico-python-back-end/f341-projeto-pratico-python-back-end.md) — 15 módulos, 117 itens, 16h18
+42. [Microsserviço: API do Catálogo com Python ( Back-end )](f342-microsservico-api-do-catalogo-com-python/f342-microsservico-api-do-catalogo-com-python.md) — 12 módulos, 55 itens, 7h30
+43. [Microsserviço: Assinaturas com Python (Back-end)](f343-microsservico-assinaturas-com-python-back-end/f343-microsservico-assinaturas-com-python-back-end.md) — 6 módulos, 29 itens, 4h47
+
+### Projeto prático em TypeScript
+
+44. [Admin catalogo de vídeo - Codeflix - Typescript (Back-end)](f344-admin-catalogo-de-video-codeflix-typescript/f344-admin-catalogo-de-video-codeflix-typescript.md) — 30 módulos, 270 itens, 43h23
+45. [Microsserviço: API do Catálogo com TypeScript ( Back-end )](f345-microsservico-api-do-catalogo-com-typescript/f345-microsservico-api-do-catalogo-com-typescript.md) — 13 módulos, 94 itens, 18h26
 
 ## Transcrições pendentes ou parciais
 
@@ -135,3 +157,63 @@ Full Cycle · 1927 itens · 281h53
 - [Implementando o método findAll do gateway de video](f334-microsservico-api-do-catalogo-com-java-back/m21-gateway-de-video/f334-m21-a08-implementando-o-metodo-findall-do-gateway-de-video.md) — Microsserviço: API do Catálogo com Java ( Back-end ), Gateway de video
 - [Modificando a entidade account através de comandos](f335-microsservico-assinaturas-com-java-back-end/m03-agregado-account/f335-m03-a05-modificando-a-entidade-account-atraves-de-comandos.md) — Microsserviço: Assinaturas com Java (Back-end), Agregado Account (parcial)
 - [Mapenado accountId para o keycloak no signup](f335-microsservico-assinaturas-com-java-back-end/m17-ajustes-gerais/f335-m17-a01-mapenado-accountid-para-o-keycloak-no-signup.md) — Microsserviço: Assinaturas com Java (Back-end), Ajustes Gerais (parcial)
+- [Refatorando entidade categoria usando DomainValidation](f336-admin-catalogo-de-video-codeflix-net-back-end/m03-dominio-categoria/f336-m03-a18-refatorando-entidade-categoria-usando.md) — Admin catalogo de vídeo - Codeflix - .NET (Back-end), Domínio Categoria (parcial)
+- [Teste do Use Case CreateCategory](f336-admin-catalogo-de-video-codeflix-net-back-end/m04-use-cases-categoria/f336-m04-a02-teste-do-use-case-createcategory.md) — Admin catalogo de vídeo - Codeflix - .NET (Back-end), Use Cases - Categoria (parcial)
+- [Criando a base para os testes do CategoryRepository](f336-admin-catalogo-de-video-codeflix-net-back-end/m05-infra-interface-adapters/f336-m05-a02-criando-a-base-para-os-testes-do.md) — Admin catalogo de vídeo - Codeflix - .NET (Back-end), Infra - Interface Adapters (parcial)
+- [Implementando Search do CategoryRepository](f336-admin-catalogo-de-video-codeflix-net-back-end/m05-infra-interface-adapters/f336-m05-a11-implementando-search-do-categoryrepository.md) — Admin catalogo de vídeo - Codeflix - .NET (Back-end), Infra - Interface Adapters (parcial)
+- [Implementando o Unit of Work](f336-admin-catalogo-de-video-codeflix-net-back-end/m05-infra-interface-adapters/f336-m05-a16-implementando-o-unit-of-work.md) — Admin catalogo de vídeo - Codeflix - .NET (Back-end), Infra - Interface Adapters (parcial)
+- [Criando filtro global de exception](f336-admin-catalogo-de-video-codeflix-net-back-end/m06-api-interface-adapters/f336-m06-a10-criando-filtro-global-de-exception.md) — Admin catalogo de vídeo - Codeflix - .NET (Back-end), API - Interface Adapters (parcial)
+- [Criando filtro global de exception](f336-admin-catalogo-de-video-codeflix-net-back-end/m06-api-interface-adapters/f336-m06-a11-criando-filtro-global-de-exception.md) — Admin catalogo de vídeo - Codeflix - .NET (Back-end), API - Interface Adapters (parcial)
+- [Configurando testes para usarem banco](f336-admin-catalogo-de-video-codeflix-net-back-end/m06-api-interface-adapters/f336-m06-a25-configurando-testes-para-usarem-banco.md) — Admin catalogo de vídeo - Codeflix - .NET (Back-end), API - Interface Adapters (parcial)
+- [Fazendo um teste com contrato snake case](f336-admin-catalogo-de-video-codeflix-net-back-end/m06-api-interface-adapters/f336-m06-a32-fazendo-um-teste-com-contrato-snake-case.md) — Admin catalogo de vídeo - Codeflix - .NET (Back-end), API - Interface Adapters (parcial)
+- [Implementando o Insert do GenreRepository](f336-admin-catalogo-de-video-codeflix-net-back-end/m09-genres-infra-interface-adapters/f336-m09-a03-implementando-o-insert-do-genrerepository.md) — Admin catalogo de vídeo - Codeflix - .NET (Back-end), Genres Infra - Interface Adapters (parcial)
+- [Teste integrado CreateGenre com relacionamentos](f336-admin-catalogo-de-video-codeflix-net-back-end/m09-genres-infra-interface-adapters/f336-m09-a30-teste-integrado-creategenre-com-relacionamentos.md) — Admin catalogo de vídeo - Codeflix - .NET (Back-end), Genres Infra - Interface Adapters (parcial)
+- [Teste do endpoint de delete](f336-admin-catalogo-de-video-codeflix-net-back-end/m10-genres-api-interface-adapters/f336-m10-a07-teste-do-endpoint-de-delete.md) — Admin catalogo de vídeo - Codeflix - .NET (Back-end), Genres API - Interface Adapters (parcial)
+- [Teste da resposta de erro quando tentar relacionar com categoria inexistente](f336-admin-catalogo-de-video-codeflix-net-back-end/m10-genres-api-interface-adapters/f336-m10-a14-teste-da-resposta-de-erro-quando-tentar.md) — Admin catalogo de vídeo - Codeflix - .NET (Back-end), Genres API - Interface Adapters
+- [Iniciando o teste da entidade e raiz de agregação CastMember](f336-admin-catalogo-de-video-codeflix-net-back-end/m11-dominio-castmembers/f336-m11-a02-iniciando-o-teste-da-entidade-e-raiz-de-agregacao.md) — Admin catalogo de vídeo - Codeflix - .NET (Back-end), Domínio - CastMembers (parcial)
+- [Iniciando a implementação da entidade CastMember](f336-admin-catalogo-de-video-codeflix-net-back-end/m11-dominio-castmembers/f336-m11-a03-iniciando-a-implementacao-da-entidade-castmember.md) — Admin catalogo de vídeo - Codeflix - .NET (Back-end), Domínio - CastMembers (parcial)
+- [Implementando o use case CreateCastMember](f336-admin-catalogo-de-video-codeflix-net-back-end/m12-use-cases-castmembers/f336-m12-a03-implementando-o-use-case-createcastmember.md) — Admin catalogo de vídeo - Codeflix - .NET (Back-end), Use Cases CastMembers (parcial)
+- [Teste do DeleteCastMember](f336-admin-catalogo-de-video-codeflix-net-back-end/m12-use-cases-castmembers/f336-m12-a09-teste-do-deletecastmember.md) — Admin catalogo de vídeo - Codeflix - .NET (Back-end), Use Cases CastMembers (parcial)
+- [Implementando o ListCastMembers](f336-admin-catalogo-de-video-codeflix-net-back-end/m12-use-cases-castmembers/f336-m12-a17-implementando-o-listcastmembers.md) — Admin catalogo de vídeo - Codeflix - .NET (Back-end), Use Cases CastMembers (parcial)
+- [Teste do CreateCastMember simples](f336-admin-catalogo-de-video-codeflix-net-back-end/m13-infra-castmembers/f336-m13-a21-teste-do-createcastmember-simples.md) — Admin catalogo de vídeo - Codeflix - .NET (Back-end), Infra CastMembers (parcial)
+- [Caso de teste do Validate em caso de estado inválido](f336-admin-catalogo-de-video-codeflix-net-back-end/m15-domain-video/f336-m15-a19-caso-de-teste-do-validate-em-caso-de-estado.md) — Admin catalogo de vídeo - Codeflix - .NET (Back-end), Domain video (parcial)
+- [Implementando a entidade Media](f336-admin-catalogo-de-video-codeflix-net-back-end/m15-domain-video/f336-m15-a30-implementando-a-entidade-media.md) — Admin catalogo de vídeo - Codeflix - .NET (Back-end), Domain video (parcial)
+- [Implementando o relacionamento com categorias no useCase](f336-admin-catalogo-de-video-codeflix-net-back-end/m16-videos-use-cases/f336-m16-a12-implementando-o-relacionamento-com-categorias-no.md) — Admin catalogo de vídeo - Codeflix - .NET (Back-end), Videos - Use Cases (parcial)
+- [Implementando a validação do relacionamento com as categorias](f336-admin-catalogo-de-video-codeflix-net-back-end/m16-videos-use-cases/f336-m16-a14-implementando-a-validacao-do-relacionamento-com.md) — Admin catalogo de vídeo - Codeflix - .NET (Back-end), Videos - Use Cases (parcial)
+- [Implementando no use case Create Video o relacionamento com genres](f336-admin-catalogo-de-video-codeflix-net-back-end/m16-videos-use-cases/f336-m16-a16-implementando-no-use-case-create-video-o.md) — Admin catalogo de vídeo - Codeflix - .NET (Back-end), Videos - Use Cases (parcial)
+- [Setup para os testes do use case DeleteVideo](f336-admin-catalogo-de-video-codeflix-net-back-end/m16-videos-use-cases/f336-m16-a41-setup-para-os-testes-do-use-case-deletevideo.md) — Admin catalogo de vídeo - Codeflix - .NET (Back-end), Videos - Use Cases (parcial)
+- [Implementando o cenário feliz do ListVideos](f336-admin-catalogo-de-video-codeflix-net-back-end/m16-videos-use-cases/f336-m16-a61-implementando-o-cenario-feliz-do-listvideos.md) — Admin catalogo de vídeo - Codeflix - .NET (Back-end), Videos - Use Cases (parcial)
+- [Testando update do video sem relacionamentos adicionando relacionamentos](f336-admin-catalogo-de-video-codeflix-net-back-end/m16-videos-use-cases/f336-m16-a86-testando-update-do-video-sem-relacionamentos.md) — Admin catalogo de vídeo - Codeflix - .NET (Back-end), Videos - Use Cases (parcial)
+- [Testando o update do banner no UpdateVideo](f336-admin-catalogo-de-video-codeflix-net-back-end/m16-videos-use-cases/f336-m16-a89-testando-o-update-do-banner-no-updatevideo.md) — Admin catalogo de vídeo - Codeflix - .NET (Back-end), Videos - Use Cases (parcial)
+- [Implementando os relacionamentos no VideoRepository](f336-admin-catalogo-de-video-codeflix-net-back-end/m17-videos-repository/f336-m17-a08-implementando-os-relacionamentos-no.md) — Admin catalogo de vídeo - Codeflix - .NET (Back-end), Vídeos - Repository (parcial)
+- [Assertions dos relacionamentos nos testes do Insert](f336-admin-catalogo-de-video-codeflix-net-back-end/m17-videos-repository/f336-m17-a09-assertions-dos-relacionamentos-nos-testes-do.md) — Admin catalogo de vídeo - Codeflix - .NET (Back-end), Vídeos - Repository (parcial)
+- [Testes da mutation SearchCategory](f337-microsservico-api-do-catalogo-com-net-back/m06-api-graphql-categoria/f337-m06-a13-testes-da-mutation-searchcategory.md) — Microsserviço: API do Catálogo com .Net ( Back-end ), Api GraphQL - Categoria
+- [Criar a camada de aplicação usecase](f338-admin-catalogo-de-video-codeflix-php/m04-camada-de-aplicacao-categorias/f338-m04-a02-criar-a-camada-de-aplicacao-usecase.md) — Admin catalogo de vídeo - Codeflix - PHP, Camada de aplicação categorias (parcial)
+- [Criar testes e implementar deletar categoria](f338-admin-catalogo-de-video-codeflix-php/m08-criar-controllers-de-categorias-e/f338-m08-a08-criar-testes-e-implementar-deletar-categoria.md) — Admin catalogo de vídeo - Codeflix - PHP, Criar controllers de categorias e testes com TDD (parcial)
+- [Teste e2e listar categoria e interceptar exceptions do domínio](f338-admin-catalogo-de-video-codeflix-php/m09-api-e-testes-e2e-nas-categorias/f338-m09-a05-teste-e2e-listar-categoria-e-interceptar.md) — Admin catalogo de vídeo - Codeflix - PHP, API e testes e2e nas categorias (parcial)
+- [Testar e implementar o usecase de deletar genre](f338-admin-catalogo-de-video-codeflix-php/m11-usecase-de-generos/f338-m11-a11-testar-e-implementar-o-usecase-de-deletar-genre.md) — Admin catalogo de vídeo - Codeflix - PHP, Usecase de gêneros (parcial)
+- [TDD e model de gênero](f338-admin-catalogo-de-video-codeflix-php/m12-infrastructure-genres/f338-m12-a01-tdd-e-model-de-genero.md) — Admin catalogo de vídeo - Codeflix - PHP, Infrastructure genres (parcial)
+- [Testar e implementar o pagination genres](f338-admin-catalogo-de-video-codeflix-php/m12-infrastructure-genres/f338-m12-a10-testar-e-implementar-o-pagination-genres.md) — Admin catalogo de vídeo - Codeflix - PHP, Infrastructure genres (parcial)
+- [Criando-o-controller-de-cast-member](f338-admin-catalogo-de-video-codeflix-php/m18-api-de-cast-members/f338-m18-a02-criando-o-controller-de-cast-member.md) — Admin catalogo de vídeo - Codeflix - PHP, Api de cast members (parcial)
+- [Testar atributos da classe e usar o objeto de valor de uuid](f338-admin-catalogo-de-video-codeflix-php/m20-entidade-video/f338-m20-a04-testar-atributos-da-classe-e-usar-o-objeto-de.md) — Admin catalogo de vídeo - Codeflix - PHP, Entidade vídeo (parcial)
+- [Criar factory de vídeo](f338-admin-catalogo-de-video-codeflix-php/m27-parametrizacoes-da-camada-de-infra/f338-m27-a12-criar-factory-de-video.md) — Admin catalogo de vídeo - Codeflix - PHP, Parametrizações da camada de Infra (parcial)
+- [O que precisamos testar no teste de integração dos casos de usos de vídeo](f338-admin-catalogo-de-video-codeflix-php/m31-testes-de-integracao-casos-de-uso-videos/f338-m31-a01-o-que-precisamos-testar-no-teste-de-integracao.md) — Admin catalogo de vídeo - Codeflix - PHP, Testes de integração casos de uso vídeos
+- [Teste 2e2 e implementar o store da api](f338-admin-catalogo-de-video-codeflix-php/m33-api-com-tdd-e-testes-e2e-api-de-videos/f338-m33-a15-teste-2e2-e-implementar-o-store-da-api.md) — Admin catalogo de vídeo - Codeflix - PHP, API com TDD e testes e2e api de videos (parcial)
+- [Ferramentas para o módulo atual](f338-admin-catalogo-de-video-codeflix-php/m37-rabbitmq/f338-m37-a03-ferramentas-para-o-modulo-atual.md) — Admin catalogo de vídeo - Codeflix - PHP, RabbitMQ (parcial)
+- [Passando a função de callback no consumer](f338-admin-catalogo-de-video-codeflix-php/m37-rabbitmq/f338-m37-a13-passando-a-funcao-de-callback-no-consumer.md) — Admin catalogo de vídeo - Codeflix - PHP, RabbitMQ (parcial)
+- [Criar e testar o repositório de cast member](f339-microsservico-api-do-catalogo-com-php-back/m16-cast-members/f339-m16-a05-criar-e-testar-o-repositorio-de-cast-member.md) — Microsserviço: API do Catálogo com PHP ( Back-end ), Cast members (parcial)
+- [Usando objeto de valor uuid na entidade de plano](f340-microsservico-assinaturas-com-php-back-end/m04-entidade-de-plano/f340-m04-a05-usando-objeto-de-valor-uuid-na-entidade-de-plano.md) — Microsserviço: Assinaturas com PHP (Back-end), Entidade de Plano (parcial)
+- [Finalizando caso de uso de editar plano parte final](f340-microsservico-assinaturas-com-php-back-end/m07-camada-de-aplicacao-do-plano/f340-m07-a18-finalizando-caso-de-uso-de-editar-plano-parte.md) — Microsserviço: Assinaturas com PHP (Back-end), Camada de Aplicação do Plano (parcial)
+- [Testar o delete](f340-microsservico-assinaturas-com-php-back-end/m09-camada-de-infra-de-planos/f340-m09-a11-testar-o-delete.md) — Microsserviço: Assinaturas com PHP (Back-end), Camada de Infra de Planos (parcial)
+- [Testando e validando os retornos do adapter de paginação](f340-microsservico-assinaturas-com-php-back-end/m09-camada-de-infra-de-planos/f340-m09-a16-testando-e-validando-os-retornos-do-adapter-de.md) — Microsserviço: Assinaturas com PHP (Back-end), Camada de Infra de Planos (parcial)
+- [Criar o agregado de subscription transaction](f340-microsservico-assinaturas-com-php-back-end/m11-finalizando-as-entidades/f340-m11-a21-criar-o-agregado-de-subscription-transaction.md) — Microsserviço: Assinaturas com PHP (Back-end), Finalizando as entidades (parcial)
+- [Definido a interface de evento de domínio e evento de criação de usuário](f340-microsservico-assinaturas-com-php-back-end/m13-eventos-de-dominio/f340-m13-a02-definido-a-interface-de-evento-de-dominio-e.md) — Microsserviço: Assinaturas com PHP (Back-end), Eventos de Domínio (parcial)
+- [Testes e2e e interceptar exceptions no laravel](f340-microsservico-assinaturas-com-php-back-end/m14-final/f340-m14-a09-testes-e2e-e-interceptar-exceptions-no-laravel.md) — Microsserviço: Assinaturas com PHP (Back-end), Final (parcial)
+- [Criando o nosso banco MySQL](f342-microsservico-api-do-catalogo-com-python/m02-configurando-kafka-e-banco-de-dados/f342-m02-a01-criando-o-nosso-banco-mysql.md) — Microsserviço: API do Catálogo com Python ( Back-end ), Configurando Kafka e banco de dados
+- [Configurando o Kafka](f342-microsservico-api-do-catalogo-com-python/m02-configurando-kafka-e-banco-de-dados/f342-m02-a02-configurando-o-kafka.md) — Microsserviço: API do Catálogo com Python ( Back-end ), Configurando Kafka e banco de dados
+- [Configurando o Debezium](f342-microsservico-api-do-catalogo-com-python/m02-configurando-kafka-e-banco-de-dados/f342-m02-a03-configurando-o-debezium.md) — Microsserviço: API do Catálogo com Python ( Back-end ), Configurando Kafka e banco de dados
+- [Testando ElasticsearchCategoryRepository.](f342-microsservico-api-do-catalogo-com-python/m04-api-de-categoria/f342-m04-a01-testando-elasticsearchcategoryrepository.md) — Microsserviço: API do Catálogo com Python ( Back-end ), API de categoria
+- [Ordenação](f342-microsservico-api-do-catalogo-com-python/m05-integrando-elasticsearch/f342-m05-a03-ordenacao.md) — Microsserviço: API do Catálogo com Python ( Back-end ), Integrando Elasticsearch
+- [Caso de uso ListGenre](f342-microsservico-api-do-catalogo-com-python/m09-genre/f342-m09-a03-caso-de-uso-listgenre.md) — Microsserviço: API do Catálogo com Python ( Back-end ), Genre
+- [Otimizando a busca de categorias](f342-microsservico-api-do-catalogo-com-python/m09-genre/f342-m09-a09-otimizando-a-busca-de-categorias.md) — Microsserviço: API do Catálogo com Python ( Back-end ), Genre
+- [Montagem do CI com Gihtub Action parte 1](f344-admin-catalogo-de-video-codeflix-typescript/m29-integracao-continua/f344-m29-a06-montagem-do-ci-com-gihtub-action-parte-1.md) — Admin catalogo de vídeo - Codeflix - Typescript (Back-end), Integração Contínua (parcial)

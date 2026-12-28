@@ -1,0 +1,738 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.000
+Olá, seja muito bem-vindo a mais uma aula aqui do nosso curso.
+
+2
+00:00:03.000 --> 00:00:06.600
+E, bom, agora nós já temos o nosso Kafka Consumer refatorado,
+
+3
+00:00:06.600 --> 00:00:08.200
+já é um consumer genérico.
+
+4
+00:00:08.200 --> 00:00:10.500
+Nós temos os nossos message renders divididos,
+
+5
+00:00:10.500 --> 00:00:12.500
+já de acordo com suas responsabilidades.
+
+6
+00:00:12.500 --> 00:00:16.200
+Nós já testamos, então, tudo está funcionando corretamente.
+
+7
+00:00:16.200 --> 00:00:18.500
+Porém, tem uma coisa ainda que não está legal,
+
+8
+00:00:18.500 --> 00:00:20.800
+que é o nosso Service Registration Extension.
+
+9
+00:00:20.800 --> 00:00:23.000
+Agora nós temos uma complexidade muito grande
+
+10
+00:00:23.000 --> 00:00:25.500
+para nós configurarmos o nosso Kafka Consumer.
+
+11
+00:00:25.500 --> 00:00:29.600
+Nós precisamos instanciá-lo manualmente, de forma explícita,
+
+12
+00:00:29.600 --> 00:00:33.600
+para isso, nós precisamos obter todas as dependências antes,
+
+13
+00:00:33.600 --> 00:00:37.100
+enviar essas dependências aqui para o nosso consumer
+
+14
+00:00:37.100 --> 00:00:38.600
+através do construtor,
+
+15
+00:00:38.600 --> 00:00:42.100
+e, em seguida, nós precisamos fazer a adição dos message renders
+
+16
+00:00:42.100 --> 00:00:48.100
+com as respectivas condições para que eles sejam criados e invocados.
+
+17
+00:00:48.100 --> 00:00:51.600
+Bom, nós temos uma complexidade aqui para a criação de um objeto.
+
+18
+00:00:51.600 --> 00:00:54.600
+E, quando nós pensamos em complexidade para a instanciação,
+
+19
+00:00:54.600 --> 00:00:57.600
+em complexidade para a criação de instâncias,
+
+20
+00:00:57.600 --> 00:01:01.600
+nós logo pensamos em design patterns criacionais.
+
+21
+00:01:01.600 --> 00:01:04.600
+Então, se nós quisermos aqui estruturar melhor
+
+22
+00:01:04.600 --> 00:01:06.600
+a criação desse Kafka Consumer,
+
+23
+00:01:06.600 --> 00:01:10.100
+nós podemos utilizar um design pattern criacional.
+
+24
+00:01:10.100 --> 00:01:12.600
+Temos ali, por exemplo, o Factory Method,
+
+25
+00:01:12.600 --> 00:01:15.600
+temos o Abstracted Factory, temos o Singleton,
+
+26
+00:01:15.600 --> 00:01:18.600
+temos o Prototype e temos também o Builder.
+
+27
+00:01:18.600 --> 00:01:22.600
+E o Builder, eu acho que é o que faz mais sentido para o nosso cenário.
+
+28
+00:01:22.600 --> 00:01:24.600
+Então, caso você já conheça o Builder,
+
+29
+00:01:24.600 --> 00:01:27.100
+com certeza vai ser tranquilo para você seguir esse passo a passo
+
+30
+00:01:27.100 --> 00:01:32.600
+que nós faremos aqui para criar esse Builder para o Kafka Consumer.
+
+31
+00:01:32.600 --> 00:01:35.100
+Caso contrário, vai ser uma oportunidade para você aprender
+
+32
+00:01:35.100 --> 00:01:39.100
+e nós já vamos ver isso logo na prática, sem muita teoria.
+
+33
+00:01:39.100 --> 00:01:43.100
+Vamos ver como ele funciona para que você entenda a ideia.
+
+34
+00:01:43.100 --> 00:01:46.100
+Podem parecer muitos passos, pode parecer complexo,
+
+35
+00:01:46.100 --> 00:01:49.100
+mas eu recomendo que você revise essas aulas,
+
+36
+00:01:49.100 --> 00:01:52.100
+que você assista mais de uma vez caso você não entenda,
+
+37
+00:01:52.100 --> 00:01:55.600
+porque é algo que nós utilizamos no nosso dia a dia
+
+38
+00:01:55.600 --> 00:01:57.600
+e pode nos ajudar bastante.
+
+39
+00:01:57.600 --> 00:01:59.600
+Eu já vi sendo utilizado em muitos projetos,
+
+40
+00:01:59.600 --> 00:02:02.100
+já precisei implementar algumas vezes.
+
+41
+00:02:02.100 --> 00:02:05.100
+Então, eu acho que vale muito a pena nós entendermos
+
+42
+00:02:05.100 --> 00:02:09.600
+como funciona esse design, esse padrão de design criacional.
+
+43
+00:02:09.600 --> 00:02:12.600
+Bom, antes de nós começarmos de fato a criar esse Builder,
+
+44
+00:02:12.600 --> 00:02:16.600
+vamos pensar primeiro em como nós utilizaríamos o Builder.
+
+45
+00:02:16.600 --> 00:02:19.100
+Então, vamos imaginar que nós já temos o Builder criado,
+
+46
+00:02:19.100 --> 00:02:21.100
+que a lógica para a criação já está ali.
+
+47
+00:02:21.100 --> 00:02:24.600
+Como nós gostaríamos que esse Builder fosse chamado?
+
+48
+00:02:24.600 --> 00:02:27.100
+Como nós gostaríamos de interagir com ele?
+
+49
+00:02:27.100 --> 00:02:28.600
+Vamos pensar no seguinte, então.
+
+50
+00:02:28.600 --> 00:02:31.100
+Vamos ignorar essa parte aqui por enquanto
+
+51
+00:02:31.100 --> 00:02:34.100
+e vamos fazer da seguinte forma.
+
+52
+00:02:34.100 --> 00:02:36.100
+Nós teremos aqui os nossos services,
+
+53
+00:02:36.100 --> 00:02:38.100
+claro, tudo começa a partir dos nossos services.
+
+54
+00:02:38.100 --> 00:02:42.600
+Afinal de contas, nós precisamos configurar o Service Provider.
+
+55
+00:02:42.600 --> 00:02:49.100
+Nós teremos aqui, eu pensei em nós termos um método de extensão
+
+56
+00:02:49.100 --> 00:02:52.600
+chamado Add Kafka Consumer,
+
+57
+00:02:52.600 --> 00:02:56.100
+passando aqui o tipo genérico, categoria Payload Model,
+
+58
+00:02:56.100 --> 00:02:58.600
+que é o tipo de mensagem que nós iremos consumir
+
+59
+00:02:58.600 --> 00:03:00.600
+nesse Kafka Consumer.
+
+60
+00:03:00.600 --> 00:03:03.100
+Esse daqui seria o método inicial,
+
+61
+00:03:03.100 --> 00:03:06.100
+que seria um método de extensão,
+
+62
+00:03:06.100 --> 00:03:09.100
+onde de fato o nosso Builder seria instanciado,
+
+63
+00:03:09.100 --> 00:03:11.100
+o Builder seria criado,
+
+64
+00:03:11.100 --> 00:03:14.600
+ele seria também adicionado no nosso Service Provider
+
+65
+00:03:14.600 --> 00:03:17.600
+para que quando o Service Provider tentasse subir
+
+66
+00:03:17.600 --> 00:03:21.100
+no nosso Hosted Service, ele já tivesse ali o Builder em mãos
+
+67
+00:03:21.100 --> 00:03:23.100
+e ele já conseguisse chamar o método Build.
+
+68
+00:03:23.100 --> 00:03:25.600
+Nós vamos ver na prática como isso funciona.
+
+69
+00:03:25.600 --> 00:03:26.600
+Então, beleza.
+
+70
+00:03:26.600 --> 00:03:29.600
+Temos aqui o primeiro método adicionado.
+
+71
+00:03:29.600 --> 00:03:34.100
+Nós precisamos, para nós criarmos o nosso Kafka Consumer,
+
+72
+00:03:34.100 --> 00:03:36.600
+das configurações para conexão com o Kafka
+
+73
+00:03:36.600 --> 00:03:38.600
+e do nome do tópico, por exemplo,
+
+74
+00:03:38.600 --> 00:03:41.100
+para que a gente consiga ouvir
+
+75
+00:03:41.100 --> 00:03:44.100
+ou receber as mensagens desse tópico específico.
+
+76
+00:03:44.100 --> 00:03:49.100
+Então, nós podemos ter aqui um método chamado Configure.
+
+77
+00:03:49.100 --> 00:03:52.100
+Configure, ele de fato já viria do nosso Builder.
+
+78
+00:03:52.100 --> 00:03:54.100
+Nós teremos aqui Configure.
+
+79
+00:03:54.100 --> 00:03:56.100
+E aqui nós podemos passar,
+
+80
+00:03:56.100 --> 00:03:59.100
+eu pensei para nós termos aqui uma abordagem mais genérica,
+
+81
+00:03:59.100 --> 00:04:02.100
+nós poderíamos passar a seção da configuração
+
+82
+00:04:02.100 --> 00:04:06.100
+onde nós temos essas configurações desse consumidor.
+
+83
+00:04:06.100 --> 00:04:08.100
+Então, nós podemos fazer da seguinte forma.
+
+84
+00:04:08.100 --> 00:04:12.100
+Nós vamos receber aqui como parâmetro no Edge Consumers agora
+
+85
+00:04:12.100 --> 00:04:14.100
+uma instância de iConfiguration.
+
+86
+00:04:14.100 --> 00:04:16.100
+Vamos receber aqui um iConfiguration.
+
+87
+00:04:16.100 --> 00:04:18.100
+Nós já podemos, inclusive,
+
+88
+00:04:18.100 --> 00:04:21.100
+navegar aqui até o nosso projeto de API, até Program,
+
+89
+00:04:21.100 --> 00:04:25.100
+e enviar aqui Builder.Configuration.
+
+90
+00:04:25.100 --> 00:04:31.100
+Beleza, aqui no nosso Configure nós teríamos Configuration.GetSection
+
+91
+00:04:31.100 --> 00:04:35.100
+e nós poderíamos passar aqui Kafka Configuration.
+
+92
+00:04:37.100 --> 00:04:41.100
+Que é a chave da nossa configuração lá no nosso App Settings
+
+93
+00:04:41.100 --> 00:04:44.100
+que é justamente esse cara que nós estamos aqui dando Binding.
+
+94
+00:04:44.100 --> 00:04:47.100
+Então, nós iríamos passar Category.Consumer.
+
+95
+00:04:47.100 --> 00:04:50.100
+Vamos só conferir se é isso mesmo.
+
+96
+00:04:50.100 --> 00:04:51.100
+Deixa eu verificar aqui.
+
+97
+00:04:51.100 --> 00:04:53.100
+Mas eu imagino que é isso mesmo.
+
+98
+00:04:53.100 --> 00:04:56.100
+App Settings, nós temos aqui Category.Consumer.
+
+99
+00:04:56.100 --> 00:04:57.100
+Perfeito.
+
+100
+00:04:57.100 --> 00:05:00.100
+Então, as configurações elas estão presentes nessa seção.
+
+101
+00:05:00.100 --> 00:05:04.100
+Mas para simplificar nós podemos fazer algo ainda mais simples.
+
+102
+00:05:04.100 --> 00:05:06.100
+Vamos primeiro criar uma constante aqui.
+
+103
+00:05:06.100 --> 00:05:10.100
+Será uma constante privada do tipo String
+
+104
+00:05:10.100 --> 00:05:14.100
+e nós chamaremos de Kafka.Configuration.Section.
+
+105
+00:05:16.100 --> 00:05:17.100
+Beleza.
+
+106
+00:05:19.100 --> 00:05:21.100
+Esse cara aqui será o Kafka.Configuration
+
+107
+00:05:21.100 --> 00:05:23.100
+e nós teremos aqui uma outra constante
+
+108
+00:05:23.100 --> 00:05:26.100
+chamada, deixa eu só ajustar,
+
+109
+00:05:26.100 --> 00:05:33.100
+Category.Consumer.Configuration.Section
+
+110
+00:05:34.100 --> 00:05:36.100
+onde nós iremos passar a chave
+
+111
+00:05:36.100 --> 00:05:39.100
+para a configuração do nosso Category.Consumer.
+
+112
+00:05:39.100 --> 00:05:40.100
+Beleza.
+
+113
+00:05:40.100 --> 00:05:43.100
+Dessa forma nós já podemos substituir esse cara aqui dentro.
+
+114
+00:05:43.100 --> 00:05:45.100
+E aqui nós podemos fazer o seguinte,
+
+115
+00:05:45.100 --> 00:05:48.100
+nós podemos obter aqui um Kafka.Configuration
+
+116
+00:05:49.100 --> 00:05:51.100
+Kafka.Configuration
+
+117
+00:05:51.100 --> 00:05:55.100
+que vai ser Configuration.GetSection
+
+118
+00:05:55.100 --> 00:06:00.100
+e nós vamos passar aqui o nosso Kafka.Configuration.Section.
+
+119
+00:06:00.100 --> 00:06:01.100
+Beleza.
+
+120
+00:06:01.100 --> 00:06:03.100
+Dessa forma nós podemos aqui,
+
+121
+00:06:03.100 --> 00:06:07.100
+então, utilizar esse Kafka.Configuration que nós obtivemos
+
+122
+00:06:07.100 --> 00:06:09.100
+e obter de dentro dessa seção
+
+123
+00:06:09.100 --> 00:06:13.100
+a seção Category.Consumer.Configuration.Section.
+
+124
+00:06:14.100 --> 00:06:15.100
+Perfeito.
+
+125
+00:06:15.100 --> 00:06:18.100
+Já temos aqui, então, a obteção da nossa configuração.
+
+126
+00:06:19.100 --> 00:06:22.100
+Em seguida, uma vez que nós tenhamos configurado já
+
+127
+00:06:22.100 --> 00:06:26.100
+o nosso consumidor para que ele se conecte ao Kafka
+
+128
+00:06:26.100 --> 00:06:28.100
+nós precisamos especificar o Service Renders.
+
+129
+00:06:28.100 --> 00:06:31.100
+Então, nós vamos aqui ter um método
+
+130
+00:06:31.100 --> 00:06:32.100
+que eu vou chamar o If
+
+131
+00:06:32.100 --> 00:06:36.100
+e o tipo do Service, do Message Render, melhor dizendo.
+
+132
+00:06:36.100 --> 00:06:37.100
+Message Render.
+
+133
+00:06:37.100 --> 00:06:41.100
+Então, teremos aqui o It Save Category Message Render.
+
+134
+00:06:41.100 --> 00:06:44.100
+Esse aqui é o primeiro Render que nós iremos registrar.
+
+135
+00:06:44.100 --> 00:06:46.100
+Mas, para que esse Render seja chamado
+
+136
+00:06:46.100 --> 00:06:49.100
+é preciso que uma condição seja atendida.
+
+137
+00:06:49.100 --> 00:06:51.100
+Então, nós podemos, em seguida,
+
+138
+00:06:51.100 --> 00:06:54.100
+ter um método aqui, que será o método WAN
+
+139
+00:06:55.100 --> 00:06:57.100
+ponto WAN
+
+140
+00:06:57.100 --> 00:07:00.100
+e aqui, de fato, nós vamos especificar essa condição
+
+141
+00:07:00.100 --> 00:07:01.100
+que nós colocamos aqui embaixo.
+
+142
+00:07:01.100 --> 00:07:03.100
+Então, vamos, inclusive, replicar aqui.
+
+143
+00:07:04.100 --> 00:07:05.100
+Perfeito.
+
+144
+00:07:05.100 --> 00:07:09.100
+Temos aqui, agora, a estrutura básica do nosso Builder.
+
+145
+00:07:09.100 --> 00:07:14.100
+Se nós lermos o que nós acabamos de codificar, nós temos
+
+146
+00:07:14.100 --> 00:07:16.100
+adicione o Kafka Consumer
+
+147
+00:07:16.100 --> 00:07:19.100
+para consumir as mensagens do tipo Category Payload Model.
+
+148
+00:07:19.100 --> 00:07:22.100
+Configure a partir da configuração
+
+149
+00:07:22.100 --> 00:07:27.100
+que está na seção Category Consumer Configuration Section.
+
+150
+00:07:27.100 --> 00:07:32.100
+Utilize esse Message Render, Save Category Message Render
+
+151
+00:07:32.100 --> 00:07:36.100
+quando a operação no payload da mensagem for
+
+152
+00:07:36.100 --> 00:07:39.100
+Create, Read or Update.
+
+153
+00:07:39.100 --> 00:07:40.100
+Beleza.
+
+154
+00:07:40.100 --> 00:07:43.100
+Temos aqui, já, o nosso primeiro Message Render adicionado.
+
+155
+00:07:43.100 --> 00:07:46.100
+Porém, nós precisamos adicionar mais Message Renders.
+
+156
+00:07:46.100 --> 00:07:48.100
+Para o caso de categoria, temos somente mais um.
+
+157
+00:07:48.100 --> 00:07:50.100
+Como nós poderíamos fazer isso?
+
+158
+00:07:50.100 --> 00:07:54.100
+Poderíamos ter aqui, agora, uma propriedade chamada End.
+
+159
+00:07:54.100 --> 00:07:55.100
+Certo?
+
+160
+00:07:55.100 --> 00:07:58.100
+Só para que fique mais fluente a linguagem,
+
+161
+00:07:58.100 --> 00:08:00.100
+a forma como nós estamos codificando.
+
+162
+00:08:00.100 --> 00:08:03.100
+E aqui nós poderíamos repetir essa mesma lógica.
+
+163
+00:08:03.100 --> 00:08:07.100
+With e esse Message Render aqui.
+
+164
+00:08:08.100 --> 00:08:09.100
+E a condição.
+
+165
+00:08:09.100 --> 00:08:16.100
+When Message, Message Payload Operation is Delete.
+
+166
+00:08:17.100 --> 00:08:18.100
+E é isso.
+
+167
+00:08:18.100 --> 00:08:21.100
+Eu havia pensado na forma de utilização desse Builder
+
+168
+00:08:21.100 --> 00:08:23.100
+exatamente desse jeito.
+
+169
+00:08:23.100 --> 00:08:26.100
+Nós temos o configure primeiro, nós temos depois o With,
+
+170
+00:08:26.100 --> 00:08:28.100
+Message Render.
+
+171
+00:08:28.100 --> 00:08:30.100
+Quando determinada condição for verdadeira.
+
+172
+00:08:30.100 --> 00:08:32.100
+E com outro Message Render,
+
+173
+00:08:32.100 --> 00:08:35.100
+quando essa outra condição for verdadeira.
+
+174
+00:08:35.100 --> 00:08:36.100
+E assim por diante.
+
+175
+00:08:36.100 --> 00:08:39.100
+Nós podemos, aqui, encadear quantos Message Renders,
+
+176
+00:08:39.100 --> 00:08:42.100
+com quantas condições forem necessárias
+
+177
+00:08:42.100 --> 00:08:45.100
+para que o nosso consumidor funcione.
+
+178
+00:08:45.100 --> 00:08:48.100
+E dessa forma, nós temos a estrutura básica do nosso Builder.
+
+179
+00:08:48.100 --> 00:08:50.100
+Porém, agora, nós precisamos pensar
+
+180
+00:08:50.100 --> 00:08:52.100
+como nós iremos implementar isso.
+
+181
+00:08:52.100 --> 00:08:54.100
+Como nós iremos fazer com que isso funcione.
+
+182
+00:08:54.100 --> 00:08:56.100
+E nós faremos isso na nossa próxima aula.
+
+183
+00:08:56.100 --> 00:08:57.100
+Então, eu espero que vocês estejam gostando.
+
+184
+00:08:57.100 --> 00:08:59.100
+E nós nos vemos lá.
+

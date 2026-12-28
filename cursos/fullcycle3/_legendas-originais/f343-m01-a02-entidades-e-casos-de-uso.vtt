@@ -1,0 +1,834 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.180
+Pessoal, então eu estou aqui no nosso repositório, talvez a URL esteja um pouquinho pequena para vocês.
+
+2
+00:00:05.500 --> 00:00:08.800
+Ah, tá bom, aqui aparece maior. No Codeflix Subscription, tá bom?
+
+3
+00:00:08.920 --> 00:00:12.860
+Então, mais uma vez, eu vou utilizar esse repositório para a gente poder acompanhar as aulas,
+
+4
+00:00:13.000 --> 00:00:15.160
+botar aqui algumas anotações e tudo mais.
+
+5
+00:00:15.700 --> 00:00:18.940
+E na aula de hoje eu queria só passar com vocês aqui pelo Readme
+
+6
+00:00:18.940 --> 00:00:22.260
+e comentar um pouquinho sobre a nossa aplicação em mais detalhes.
+
+7
+00:00:25.120 --> 00:00:27.880
+Então é como se a gente estivesse dando um deep dive, estivesse entrando naquele quadradinho,
+
+8
+00:00:28.220 --> 00:00:29.780
+vou mostrar, ao invés de ficar só falando,
+
+9
+00:00:30.320 --> 00:00:33.560
+nesse quadradinho aqui, e vamos entender o que tem nele.
+
+10
+00:00:33.800 --> 00:00:36.660
+Só que ao invés de usar um diagrama UML, eu achei que não precisava,
+
+11
+00:00:36.940 --> 00:00:40.100
+então eu só utilizei uma linguagem livre mesmo, com Markdown,
+
+12
+00:00:40.360 --> 00:00:42.160
+com alguns outros diagramas simples.
+
+13
+00:00:45.760 --> 00:00:46.200
+Então a gente tem aqui as nossas entidades.
+
+14
+00:00:48.420 --> 00:00:48.880
+E a gente vai ter praticamente três entidades.
+
+15
+00:00:53.220 --> 00:00:53.780
+A gente vai ter uma entidade que vai ser o plano, que vai ter nome e preço, basicamente.
+
+16
+00:00:56.460 --> 00:00:56.600
+E aí, por enquanto, a gente ainda não está falando aqui diretamente,
+
+17
+00:01:01.620 --> 00:01:01.660
+mas para quem já sabe um pouquinho de DDD, já deve imaginar que esse preço vai ser um Value Object, né?
+
+18
+00:01:03.980 --> 00:01:07.520
+Porque eu não posso simplesmente colocar um valor aqui aqui geralmente é bom você colocar um valor associado por exemplo uma moeda
+
+19
+00:01:07.520 --> 00:01:11.760
+por exemplo dólar ou real então só guarda essa informação e provavelmente
+
+20
+00:01:11.760 --> 00:01:15.840
+esse país vai ser um velho object tá bom a gente vai ter aqui o nosso usuário
+
+21
+00:01:15.840 --> 00:01:19.320
+chamando na verdade conta de usuário ou e os recortes porque eu acho que vai
+
+22
+00:01:19.320 --> 00:01:25.220
+ficar mais é acho que faz mais sentido porque para o que isso. A gente vai ter, além do ID dele,
+
+23
+00:01:25.240 --> 00:01:27.020
+eu não estou colocando o ID aqui das entidades, tá bom?
+
+24
+00:01:27.080 --> 00:01:28.440
+Todas elas vão ter o ID próprio.
+
+25
+00:01:28.940 --> 00:01:31.540
+Mas além do ID próprio, ele vai ter esse IAM,
+
+26
+00:01:31.940 --> 00:01:34.660
+que é de Identity Access Manager,
+
+27
+00:01:35.120 --> 00:01:37.220
+ou alguns chamam de Identity Access Provider.
+
+28
+00:01:37.600 --> 00:01:45.080
+Basicamente é o ID que está registrado no Key Cloak, tá bom? Então, para a gente garantir que a gente tenha a visão desse usuário,
+
+29
+00:01:45.180 --> 00:01:47.460
+digamos assim, para o nosso sistema como um todo também,
+
+30
+00:01:47.780 --> 00:01:51.780
+a gente grava aqui quem que é esse usuário em relação ao Key Cloak
+
+31
+00:01:51.780 --> 00:01:55.740
+que é utilizado por todo o nosso sistema e não só pelo nosso microserviço.
+
+32
+00:01:56.060 --> 00:01:58.760
+Então, basicamente, a gente vai ter o ID interno, digamos assim,
+
+33
+00:01:59.160 --> 00:02:05.360
+quem que é o ID interno que representa esse usuário e mapeado para um ID externo, até coloquei aqui o external provider.
+
+34
+00:02:08.000 --> 00:02:08.260
+Vai ter o nome, vai ter o e-mail e vai ter o billing address.
+
+35
+00:02:11.580 --> 00:02:11.720
+E mais uma vez, muito provavelmente esse billing address não é só uma string,
+
+36
+00:02:16.400 --> 00:02:18.120
+a gente não quer colocar ali uma string, então provavelmente a gente vai utilizar aqui um value object para representar um endereço.
+
+37
+00:02:18.960 --> 00:02:26.080
+E por fim, a nossa entidade mais importante, na verdade, que basicamente faz o link entre um plano e um usuário é a nossa subscription.
+
+38
+00:02:26.440 --> 00:02:28.000
+Então, ela vai ter uma chave para um
+
+39
+00:02:28.000 --> 00:02:29.420
+usuário, tá bom? User ID.
+
+40
+00:02:29.880 --> 00:02:32.040
+Uma chave para um plano, um plano que exista.
+
+41
+00:02:32.540 --> 00:02:34.260
+Vai ter a data de início, a data de fim
+
+42
+00:02:34.260 --> 00:02:36.260
+e o status. E, inicialmente,
+
+43
+00:02:36.300 --> 00:02:37.760
+a gente vai trabalhar só com dois status.
+
+44
+00:02:37.900 --> 00:02:40.240
+Basicamente, se ela está ativa ou inativa.
+
+45
+00:02:40.840 --> 00:02:57.880
+E, por fim, ela também vai ter aqui um isTrial, porque o nosso usuário, a gente vai ver isso logo aqui embaixo, nos nossos casos de uso, ele pode se inscrever e ter um tempo de trial, mesmo que o pagamento dele não funcione, por exemplo, ele pode estar ali, por exemplo, 7 dias em que ele vai estar utilizando aquela plataforma sem pagar.
+
+46
+00:03:01.780 --> 00:03:02.460
+esse trial na nossa subscription, tá bom?
+
+47
+00:03:04.160 --> 00:03:06.080
+E aí, de novo, na nossa, existem milhares e milhares de maneiras da gente
+
+48
+00:03:06.080 --> 00:03:08.020
+implementar isso. A gente vai optar pela maneira
+
+49
+00:03:08.020 --> 00:03:09.540
+que eu considero um pouco mais simples, que é
+
+50
+00:03:09.540 --> 00:03:12.020
+cada usuário só pode ter uma subscription.
+
+51
+00:03:12.240 --> 00:03:13.800
+Então, ela vai estar ativa ou inativa.
+
+52
+00:03:14.420 --> 00:03:16.140
+Tem plataformas, dependendo do
+
+53
+00:03:16.140 --> 00:03:18.560
+quanto você precisa, por exemplo, de auditabilidade,
+
+54
+00:03:19.060 --> 00:03:27.060
+que vai preferir que toda vez que o usuário se inscreve, cria uma nova instância da subscription e desativa a outra. E desativa no sentido de deleta, sabe? Faz um soft delete.
+
+55
+00:03:27.520 --> 00:03:28.880
+Enfim, detalhes de implementação.
+
+56
+00:03:29.720 --> 00:03:31.880
+A gente poderia, você pode escolher o que você quiser.
+
+57
+00:03:32.220 --> 00:03:38.040
+Eu vou seguir com essa, que inclusive é a que está representada aqui no nosso diagrama, o EERD, né?
+
+58
+00:03:38.160 --> 00:03:39.400
+Entity Relationship Diagram.
+
+59
+00:03:39.680 --> 00:03:43.540
+Literalmente um diagrama que representa a relação entre essas entidades.
+
+60
+00:03:43.560 --> 00:03:44.380
+um diagrama que representa a relação entre essas entidades.
+
+61
+00:03:47.900 --> 00:03:47.940
+Então, a gente tem aqui o User Account, ele tem uma Subscription, tá bom?
+
+62
+00:03:49.900 --> 00:03:50.380
+E aqui está representando que é um para um.
+
+63
+00:03:53.360 --> 00:03:53.860
+Então, um User Account, ele tem apenas uma Subscription,
+
+64
+00:03:56.900 --> 00:03:57.500
+e a Subscription só pode estar associada a apenas um usuário, é claro.
+
+65
+00:04:00.380 --> 00:04:00.820
+E uma Subscription, por sua vez, ela tem um plano, tá bom?
+
+66
+00:04:03.820 --> 00:04:06.740
+Então, uma Subscription tem que ter um plano, tem e apenas um Porém um plano é claro que ele pode estar associado
+
+67
+00:04:06.740 --> 00:04:08.460
+A múltiplas subscriptions
+
+68
+00:04:08.460 --> 00:04:10.280
+Você vai lá no Netflix da vida
+
+69
+00:04:10.280 --> 00:04:11.480
+Tem o plano standard
+
+70
+00:04:11.480 --> 00:04:14.360
+E é claro que outras pessoas também podem estar se inscrevendo
+
+71
+00:04:14.360 --> 00:04:15.280
+Nesse plano standard
+
+72
+00:04:15.280 --> 00:04:18.380
+Mas a sua inscrição só vai ser para o standard
+
+73
+00:04:18.380 --> 00:04:19.400
+Não faz sentido você
+
+74
+00:04:19.400 --> 00:04:21.800
+Ah não, estou inscrito aqui no padrão e também no premium
+
+75
+00:04:21.800 --> 00:04:26.060
+Isso não faz sentido Então você vê que é um diagrama bem simples, tá? A gente utilizou, inclusive,
+
+76
+00:04:26.180 --> 00:04:28.160
+o Mermaid pra renderizar isso,
+
+77
+00:04:28.260 --> 00:04:28.880
+que é bem bacana.
+
+78
+00:04:30.020 --> 00:04:32.180
+E agora vamos falar brevemente dos nossos casos
+
+79
+00:04:32.180 --> 00:04:34.060
+de uso. Então, eu vou começar aqui
+
+80
+00:04:34.060 --> 00:04:35.640
+o nosso projeto, talvez depois a gente
+
+81
+00:04:35.640 --> 00:04:38.040
+queira implementar algum a mais, algum a menos,
+
+82
+00:04:38.420 --> 00:04:46.360
+enfim, queira mudar um pouquinho, mas a princípio eu pensei nesses cinco casos de uso pra gente implementar aqui junto, tá bom? Que vai ser o que basicamente
+
+83
+00:04:46.360 --> 00:04:51.340
+é criar o usuário e aqui eu tô colocando o que é quem é o
+
+84
+00:04:51.340 --> 00:04:54.100
+ator principal, né? Quem é o ator desse caso de uso. Ou
+
+85
+00:04:54.100 --> 00:04:58.840
+seja, um usuário consegue se inscrever em um plano. E aqui
+
+86
+00:04:58.840 --> 00:05:01.780
+você vai perceber que eu tenho o sistema como um ator. O nosso
+
+87
+00:05:01.780 --> 00:05:05.220
+ator principal vai ser o sistema porque é como se a gente estivesse ali.
+
+88
+00:05:07.240 --> 00:05:07.320
+A gente pode implementar o que a gente chama de um Chrome Job,
+
+89
+00:05:09.400 --> 00:05:09.960
+ou algo assim, que é um serviço que fica rodando,
+
+90
+00:05:11.540 --> 00:05:12.120
+desculpa, uma tarefa que fica rodando,
+
+91
+00:05:13.840 --> 00:05:16.080
+e, por exemplo, todo dia ela verifica as pessoas que estão inscritas
+
+92
+00:05:16.080 --> 00:05:18.000
+e se está vencendo aquela assinatura de alguém.
+
+93
+00:05:18.480 --> 00:05:26.220
+Então, finge queifica a assinatura do Gabriel e vai tentar
+
+94
+00:05:26.220 --> 00:05:28.120
+fazer uma renovação daquela assinatura
+
+95
+00:05:28.120 --> 00:05:30.140
+e aí esse sistema é quem seria
+
+96
+00:05:30.140 --> 00:05:32.120
+o Interactor, ou o ator do nosso
+
+97
+00:05:32.120 --> 00:05:33.840
+caso de uso de renovação.
+
+98
+00:05:34.420 --> 00:05:36.560
+E eu coloquei o User e o Admin porque teoricamente
+
+99
+00:05:36.560 --> 00:05:38.260
+a gente poderia também permitir com que
+
+100
+00:05:38.260 --> 00:05:40.600
+o usuário fosse lá e renovasse
+
+101
+00:05:40.600 --> 00:05:46.160
+a subscription dele, tá bom? Eu acho que a gente não vai implementar essa parte do usuário, mas eu quis deixar aqui
+
+102
+00:05:46.160 --> 00:05:48.240
+como opção, porque eu sei, por exemplo,
+
+103
+00:05:48.320 --> 00:05:50.160
+eu gosto de jogar videogame, eu sei
+
+104
+00:05:50.160 --> 00:05:51.920
+que na PSN da Sony,
+
+105
+00:05:52.320 --> 00:05:54.160
+você pode sim, antes dos seus 12
+
+106
+00:05:54.160 --> 00:05:55.840
+meses, por exemplo, de PS Plus acabar,
+
+107
+00:05:56.380 --> 00:05:58.100
+você pode ali no mês 6, você pode
+
+108
+00:05:58.100 --> 00:05:59.960
+comprar e renovar outro ano.
+
+109
+00:06:00.300 --> 00:06:02.340
+O que acontece? Ela vai e estende
+
+110
+00:06:02.340 --> 00:06:05.040
+aquela data final por mais um ano.
+
+111
+00:06:06.760 --> 00:06:06.900
+Então, deixei aqui essa opção também.
+
+112
+00:06:09.940 --> 00:06:10.060
+E é claro que o administrador, basicamente o administrador, na verdade,
+
+113
+00:06:12.380 --> 00:06:12.840
+é como se ele sempre pudesse fazer qualquer uma dessas ações.
+
+114
+00:06:16.100 --> 00:06:16.620
+Então, ele pode ir lá e forçadamente renovar o plano de um usuário.
+
+115
+00:06:19.820 --> 00:06:25.020
+Caso o usuário teve algum problema, teve que mandar um e-mail para o suporte ou algo assim, o administrador consegue ir lá com as informações de pagamento do usuário e realizar isso para ele.
+
+116
+00:06:25.320 --> 00:06:26.760
+Então é uma outra opção que a gente deixa.
+
+117
+00:06:27.900 --> 00:06:31.220
+A de cancelar a subscription, o próprio usuário pode ir lá e falar,
+
+118
+00:06:31.480 --> 00:06:38.220
+cancelar minha subscription, ou o administrador, o usuário tiver algum problema, não pagou, enfim, pode ir lá e também fazer isso.
+
+119
+00:06:38.840 --> 00:06:42.000
+E por fim, o create plan, que é essa exclusiva do nosso administrador,
+
+120
+00:06:46.200 --> 00:06:46.420
+que é basicamente quem vai entrar e vai registrar quais são os planos que existem.
+
+121
+00:06:49.440 --> 00:06:49.520
+No caso, a gente vai trabalhar, por exemplo, só com o padrão e o premium,
+
+122
+00:06:52.640 --> 00:06:53.140
+mas ele poderia criar outros planos, cada um com preço diferente.
+
+123
+00:06:55.460 --> 00:06:55.840
+E, de novo, a gente está começando com um negócio simples,
+
+124
+00:06:57.380 --> 00:06:57.520
+mas é claro que esse negócio poderia evoluir,
+
+125
+00:07:01.200 --> 00:07:07.880
+poderia ter planos que dão direitos a coisas diferentes, um plano que tem o que a gente chama de um conjunto de features e às vezes umas features vão estar em um plano e em outro, enfim
+
+126
+00:07:07.880 --> 00:07:12.160
+você pode ir com isso ao infinito, mas aqui a gente vai trabalhar com a parte mais
+
+127
+00:07:12.160 --> 00:07:16.480
+simples, tá bom? E aqui a gente tem basicamente, eu quis deixar o fluxo
+
+128
+00:07:16.480 --> 00:07:19.940
+a gente chama de flowchart, basicamente o fluxo de execução de algum
+
+129
+00:07:19.940 --> 00:07:26.180
+desses use cases, por exemplo, o signup de um usuário, ele vai se inscrever. A gente tem esse mediator
+
+130
+00:07:26.180 --> 00:07:27.980
+que pode ser também, muitas pessoas chamam de
+
+131
+00:07:27.980 --> 00:07:30.260
+orquestrador, tá bom? Ou controller
+
+132
+00:07:30.260 --> 00:07:32.060
+mesmo. Ele basicamente vai receber
+
+133
+00:07:32.060 --> 00:07:34.220
+esses dados de sign up, vai criar
+
+134
+00:07:34.220 --> 00:07:36.100
+o usuário no Keycloak, vai pegar
+
+135
+00:07:36.100 --> 00:07:38.040
+esse ID de volta do Keycloak e com o resto
+
+136
+00:07:38.040 --> 00:07:40.220
+das informações, vai criar o nosso
+
+137
+00:07:40.220 --> 00:07:45.480
+usuário, ou melhor, criar uma nova entidade aqui, User Account. Até coloquei aqui, Input Data with
+
+138
+00:07:45.480 --> 00:07:47.580
+IAM ID,
+
+139
+00:07:47.820 --> 00:07:49.700
+o ID que vem aqui do e-cloak.
+
+140
+00:07:50.120 --> 00:07:51.860
+Beleza? Tem também
+
+141
+00:07:51.860 --> 00:07:53.400
+o User Subscription, que ele, né,
+
+142
+00:07:53.460 --> 00:07:55.580
+quer me inscrever em algum plano.
+
+143
+00:07:55.960 --> 00:07:57.940
+Eu tenho que fazer uma cobrança de pagamento dele.
+
+144
+00:07:58.640 --> 00:07:59.700
+Caso o pagamento dê certo,
+
+145
+00:08:00.140 --> 00:08:01.880
+eu crio uma subscription para ele padrão,
+
+146
+00:08:05.460 --> 00:08:08.920
+então é regular subscription, e eu salvo ela no nosso banco. Caso o pagamento dê errado, eu vou querer notificar esse usuário,
+
+147
+00:08:09.160 --> 00:08:12.200
+e aí mais para frente a gente vai ver sobre como essa notificação pode acontecer.
+
+148
+00:08:12.720 --> 00:08:17.420
+Lembrando que a gente aqui não está escrevendo, ah, enviar um e-mail, ou então mandar um SMS,
+
+149
+00:08:17.820 --> 00:08:22.200
+ou algo assim, a gente está criando notificação justamente para a gente começar a ter essa ideia de negócio,
+
+150
+00:08:25.580 --> 00:08:25.940
+de que é algo abstrato, a gente quer notificar o usuário.
+
+151
+00:08:27.240 --> 00:08:27.560
+Como essa notificação vai acontecer?
+
+152
+00:08:29.940 --> 00:08:30.280
+Pode ser que a nossa implementação seja uma por e-mail,
+
+153
+00:08:32.820 --> 00:08:32.900
+seja por SMS, seja por, não sei, Telegram,
+
+154
+00:08:34.080 --> 00:08:34.520
+não sei qual a outra opção, WhatsApp.
+
+155
+00:08:36.940 --> 00:08:37.300
+Pode ser que a gente tenha ali um sistema de notificação por WhatsApp,
+
+156
+00:08:39.460 --> 00:08:46.320
+para quem utiliza um sistema de notificação por Slack. Então, assim, é algo que é comum de acontecer, tá bom? A gente tem essa questão de notificação, muitas vezes a gente se prende,
+
+157
+00:08:46.400 --> 00:08:49.020
+ah, não, no meu trabalho mesmo, ah, vamos fazer para o Slack.
+
+158
+00:08:49.480 --> 00:08:52.620
+Aí depois a gente quer mandar para o e-mail, aí tem que mudar a implementação ali,
+
+159
+00:08:52.720 --> 00:08:55.520
+ficar colocando um if e um, um if e outro, enfim, fica um pouco confuso.
+
+160
+00:08:55.960 --> 00:09:09.280
+Quando você pensa de maneira mais abstraída para esse tipo de coisa, já facilita. Então você entende que eu quero notificar alguém e você pode fazer isso de várias maneiras. E aí, por fim, depois de notificar o usuário, a gente também cria a trial subscription.
+
+161
+00:09:09.700 --> 00:09:13.940
+Significa que a gente vai colocar esse usuário numa trial, num teste, num período de teste,
+
+162
+00:09:14.300 --> 00:09:16.040
+e por fim, salva a subscription dele também.
+
+163
+00:09:17.420 --> 00:09:26.340
+Aqui tem o fluxo de renovação, que vai ser um dos fluxos um pouquinho mais complicados, mais elaborados, e quando chega a data de renovação, lá o nosso job está rodando,
+
+164
+00:09:26.420 --> 00:09:29.620
+chegou o dia de renovar a subscription do usuário Alice.
+
+165
+00:09:30.240 --> 00:09:32.640
+A gente vai tentar cobrar o pagamento dele.
+
+166
+00:09:33.520 --> 00:09:35.440
+Aqui na esquerda, se o pagamento deu certo,
+
+167
+00:09:35.840 --> 00:09:36.940
+a gente vai renovar.
+
+168
+00:09:37.060 --> 00:09:37.680
+E o que é renovar?
+
+169
+00:09:37.940 --> 00:09:39.400
+É estender essa inscrição.
+
+170
+00:09:39.400 --> 00:09:41.300
+Então eu vou na data final da minha inscrição,
+
+171
+00:09:41.600 --> 00:09:42.380
+na inscrição da Alice,
+
+172
+00:09:45.940 --> 00:09:46.080
+e data final da minha inscrição, da inscrição da Alice e estendo ali por 30 dias, por exemplo. E no fim das contas eu salvo.
+
+173
+00:09:47.260 --> 00:09:48.340
+Então, caso normal.
+
+174
+00:09:50.100 --> 00:09:52.060
+Caso o pagamento dê errado, eu mais uma vez vou notificar. Olha só, tentei aqui
+
+175
+00:09:52.060 --> 00:09:54.300
+fazer uma renovação e não consegui.
+
+176
+00:09:54.920 --> 00:09:55.980
+E olha que interessante.
+
+177
+00:09:56.220 --> 00:09:57.780
+Eu vou verificar se é um trial.
+
+178
+00:09:58.500 --> 00:10:07.440
+Se for um trial, eu vou cancelar essa inscrição, porque é como se eu já tivesse dado uma chance para esse usuário. E lembrando, isso aqui, gente, é regra de negócio, tá bom?
+
+179
+00:10:07.500 --> 00:10:10.940
+É o que o seu parceiro de negócios vai dizer como ele quer que funcione.
+
+180
+00:10:11.340 --> 00:10:14.400
+Pode ser que ele diga, olha, se falhou, já cancela direto.
+
+181
+00:10:14.660 --> 00:10:15.300
+Não tem dessa, não.
+
+182
+00:10:15.840 --> 00:10:17.380
+Aqui, no nosso caso, a gente dá uma chance.
+
+183
+00:10:26.300 --> 00:10:27.720
+A gente vê, olha, ele cancelar a subscription tá bom? E aí você pode escolher, quero notificar aqui, na verdade, depois de
+
+184
+00:10:27.720 --> 00:10:29.740
+ver se é trial e falar, olha
+
+185
+00:10:29.740 --> 00:10:31.820
+sua subscription foi cancelada
+
+186
+00:10:31.820 --> 00:10:33.640
+às vezes o próprio cancel subscription
+
+187
+00:10:33.640 --> 00:10:36.420
+lança um evento que vai ser capturado pelo nosso sistema
+
+188
+00:10:36.420 --> 00:10:38.240
+pra enviar um e-mail
+
+189
+00:10:38.240 --> 00:10:39.980
+e aí você já entende como
+
+190
+00:10:39.980 --> 00:10:45.960
+isso pode funcionar de várias maneiras. E por fim, se não for um trial, a gente vai converter para trial.
+
+191
+00:10:46.120 --> 00:10:47.900
+Então é como se a gente desse uma chance. Poxa, esse
+
+192
+00:10:47.900 --> 00:10:49.880
+usuário já estava pagando. Porque falhou
+
+193
+00:10:49.880 --> 00:10:52.060
+uma vez o pagamento, eu vou converter para trial.
+
+194
+00:10:52.420 --> 00:10:54.060
+E depois eu posso, mais uma
+
+195
+00:10:54.060 --> 00:10:55.740
+vez, eu posso capturar esse evento,
+
+196
+00:10:55.860 --> 00:10:58.020
+deixar ele salvo no RabbitMQ, por exemplo, para depois
+
+197
+00:10:58.020 --> 00:10:59.980
+tentar reprocessar esse pagamento.
+
+198
+00:11:06.300 --> 00:11:06.360
+Eu posso mandar um e-mail e deixar o usuário tentar resolver? Enfim, várias coisas podem acontecer. Aqui a gente está com um sistema mais simples, tá bom?
+
+199
+00:11:09.920 --> 00:11:10.320
+Então, basicamente, vou converter para trial e vou salvar a subscription dele.
+
+200
+00:11:13.620 --> 00:11:13.880
+E aqui eu não coloquei, mas provavelmente a gente gostaria de avisar o usuário.
+
+201
+00:11:15.200 --> 00:11:15.720
+Olha, você está no trial.
+
+202
+00:11:18.560 --> 00:11:26.100
+Então, depois acho que eu até vou mudar esse notify payment failure para depois, porque a notificação vai depender do que está acontecendo, você talvez queira uma notificação mais específica ou pode ser um side effect de uma
+
+203
+00:11:26.100 --> 00:11:28.000
+dessas ações aqui, enfim, fica aí
+
+204
+00:11:28.000 --> 00:11:30.060
+essa discussão, então acho que a gente
+
+205
+00:11:30.060 --> 00:11:31.980
+já está com bastante falação, está na hora da gente começar
+
+206
+00:11:31.980 --> 00:11:34.020
+a colocar a mão na massa, já vimos aqui por alto
+
+207
+00:11:34.020 --> 00:11:35.760
+como vai ser o nosso sistema e o que ele vai fazer
+
+208
+00:11:35.760 --> 00:11:37.340
+e eu espero vocês na próxima aula
+

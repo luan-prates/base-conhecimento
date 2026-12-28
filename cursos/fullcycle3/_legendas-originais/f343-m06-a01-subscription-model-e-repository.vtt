@@ -1,0 +1,386 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.200
+Vamos lá pessoal, agora a gente está no módulo 6 e a gente vai tratar, ou melhor, implementar a nossa API de Subscribe to Plan.
+
+2
+00:00:06.700 --> 00:00:09.820
+E a primeira coisa que a gente precisa é definir o nosso modelo.
+
+3
+00:00:10.120 --> 00:00:15.080
+Então mais uma vez, vamos copiar aqui e vamos criar o nosso Subscription Model.
+
+4
+00:00:15.940 --> 00:00:20.440
+Vamos alterar os nomes aqui necessários para Subscription Model.
+
+5
+00:00:21.680 --> 00:00:23.040
+Não é mais User Account.
+
+6
+00:00:23.800 --> 00:00:29.480
+A gente agora na verdade tem aqui Subscriptions e vamos começar a
+
+7
+00:00:29.480 --> 00:00:36.200
+alterar as coisas, não tem mais é userId, mas na verdade a gente tem uma userId e vai ser um
+
+8
+00:00:36.200 --> 00:00:44.360
+UUID e vai ser uma foreignKey e para fazer uma foreignKey a gente diz assim ó, pronto,
+
+9
+00:00:44.360 --> 00:00:47.980
+UserAccounts.id e eu vou colocá-la como um index também, tá bom?
+
+10
+00:00:47.980 --> 00:00:51.200
+Porque a gente vai poder fazer busca, por exemplo, pelo id do usuário se a gente quiser.
+
+11
+00:00:51.720 --> 00:00:53.800
+Eu gostaria que isso fosse otimizado.
+
+12
+00:00:54.740 --> 00:01:01.600
+Enfim, então é assim, essa é a sintaxe para definir uma chave estrangeira no nosso modelo do SQL Modo, muito simples, né?
+
+13
+00:01:02.020 --> 00:01:06.140
+Mas ela não tem uma chave estrangeira só pra userID. A subscription, ela
+
+14
+00:01:06.140 --> 00:01:08.120
+liga um usuário a um plano, certo?
+
+15
+00:01:08.620 --> 00:01:10.200
+Então a gente tem que ter aqui, deixa eu comentar
+
+16
+00:01:10.200 --> 00:01:12.140
+isso tudo, não vou apagar isso tudo,
+
+17
+00:01:12.620 --> 00:01:13.140
+um planID,
+
+18
+00:01:13.140 --> 00:01:14.940
+e também vai ser
+
+19
+00:01:14.940 --> 00:01:16.520
+uuid field
+
+20
+00:01:16.520 --> 00:01:18.060
+foreign
+
+21
+00:01:18.060 --> 00:01:21.100
+key igual a plans
+
+22
+00:01:21.100 --> 00:01:23.080
+ponto, exatamente, plans ponto id
+
+23
+00:01:23.080 --> 00:01:24.880
+index igual a true.
+
+24
+00:01:25.640 --> 00:01:26.060
+Perfeito.
+
+25
+00:01:27.760 --> 00:01:30.180
+E aí os outros campos que a gente tem vão ser o startDate, que vai ser um dateTime.
+
+26
+00:01:30.720 --> 00:01:32.140
+Vão ser o endDate,
+
+27
+00:01:32.620 --> 00:01:33.600
+que também vai ser um dateTime.
+
+28
+00:01:35.200 --> 00:01:35.340
+E,
+
+29
+00:01:35.480 --> 00:01:36.500
+espera aí,
+
+30
+00:01:36.940 --> 00:01:40.120
+strale, que vai ser um booleano.
+
+31
+00:01:41.040 --> 00:01:41.800
+Eu vou colocar como
+
+32
+00:01:41.800 --> 00:01:42.600
+default falso.
+
+33
+00:01:44.860 --> 00:01:46.820
+E a gente tem por fim o status
+
+34
+00:01:46.820 --> 00:01:48.840
+eu vou representar aqui como uma string
+
+35
+00:01:48.840 --> 00:01:51.340
+tá bom? e eu vou colocar aqui como default
+
+36
+00:01:51.340 --> 00:01:53.300
+a minha subscription
+
+37
+00:01:53.300 --> 00:01:55.500
+status.active
+
+38
+00:01:55.500 --> 00:01:56.940
+não sei se você lembra desse valor
+
+39
+00:01:56.940 --> 00:01:58.900
+faz tanto tempo que a gente escreveu ele
+
+40
+00:01:58.900 --> 00:02:01.580
+mas basicamente a gente tem o active e o cancelled
+
+41
+00:02:01.580 --> 00:02:03.180
+ok? então
+
+42
+00:02:03.180 --> 00:02:06.300
+com isso eu acho que eu já peguei todos os valores que eu precisava
+
+43
+00:02:06.300 --> 00:02:08.140
+e eu preciso, é claro, atualizar
+
+44
+00:02:08.140 --> 00:02:09.780
+aqui de user account
+
+45
+00:02:09.780 --> 00:02:11.860
+para uma subscription.
+
+46
+00:02:13.740 --> 00:02:14.180
+Subscription.
+
+47
+00:02:15.300 --> 00:02:16.340
+Importar o meu domínio.
+
+48
+00:02:17.420 --> 00:02:18.180
+Eu retorno
+
+49
+00:02:18.180 --> 00:02:19.780
+uma subscription model.
+
+50
+00:02:20.060 --> 00:02:22.160
+Perfeito. E aí, eu espero
+
+51
+00:02:22.160 --> 00:02:24.140
+que o Copilot me ajude aqui. Vamos ver.
+
+52
+00:02:25.440 --> 00:02:29.140
+Perfeito. User ID, PlanId, pegando dele direitinho.
+
+53
+00:02:29.340 --> 00:02:31.800
+Todos os campos estão definidos. Ótimo.
+
+54
+00:02:32.180 --> 00:02:34.700
+E a mesma coisa agora aqui, ao invés de UserAccount.
+
+55
+00:02:35.360 --> 00:02:37.060
+Model é um Subscription.
+
+56
+00:02:37.840 --> 00:02:40.880
+Model. Subscription. Model.
+
+57
+00:02:41.320 --> 00:02:43.200
+E retorna um Subscription.
+
+58
+00:02:43.580 --> 00:02:44.420
+Tomei Object, né?
+
+59
+00:02:48.340 --> 00:02:55.960
+E aí a mesma coisa. Return. Vamos ver se ele vai me facilitar aqui. Perfeito, subscriptionModel, todos os valores definidos. Olha que legal,
+
+60
+00:02:55.960 --> 00:03:02.320
+isso aqui é importante, tá? Ele converte a string, ok? Em um enum para garantir que está seguindo
+
+61
+00:03:02.320 --> 00:03:07.840
+direitinho a tipagem do nosso domínio. Então, como sempre, a nossa infraestrutura depende do domínio e não
+
+62
+00:03:07.840 --> 00:03:11.840
+o contrário. Então, ela segue a regra do nosso domínio e com isso
+
+63
+00:03:11.840 --> 00:03:15.920
+a gente já tem o nosso módulo definido. E o nosso repositório, como
+
+64
+00:03:15.920 --> 00:03:19.360
+sempre, muito, muito fácil. A gente vai copiar esse cara aqui
+
+65
+00:03:19.360 --> 00:03:24.060
+e ao invés de user account vai ser subscription repository.
+
+66
+00:03:28.480 --> 00:03:30.600
+Então, eu vou trocar aqui User Account por... Não estou conseguindo trocar, vamos ver...
+
+67
+00:03:30.600 --> 00:03:31.020
+Ah, pronto.
+
+68
+00:03:31.580 --> 00:03:32.180
+Subscription.
+
+69
+00:03:32.820 --> 00:03:35.440
+Ele importa de Subscription Repository.
+
+70
+00:03:35.800 --> 00:03:37.460
+A gente já definiu a interface lá atrás.
+
+71
+00:03:38.260 --> 00:03:39.000
+E vamos verificar?
+
+72
+00:03:39.240 --> 00:03:42.520
+Ele tem um FindById, FindByUserName e um Save.
+
+73
+00:03:42.960 --> 00:03:44.140
+Desculpa, ByUserId.
+
+74
+00:03:47.560 --> 00:03:50.920
+Lembra a gente conseguia achar dado um usuário qual que é a subscription dele, né? Então, a gente tem que ter um find by
+
+75
+00:03:50.920 --> 00:03:57.520
+id, find by user id e inclusive vou deixar o corpality corrigir
+
+76
+00:03:57.520 --> 00:03:59.440
+pra mim e ele na verdade tá até errado porque ele tá com
+
+77
+00:03:59.440 --> 00:04:03.320
+model e eu vou trocar todos esses por model por
+
+78
+00:04:03.320 --> 00:04:05.000
+enquanto e depois vamos ajeitando.
+
+79
+00:04:05.000 --> 00:04:13.000
+Vamos lá. Então aqui eu apaguei, vamos importar novamente. Eu quero achar por id. Aqui ao invés de
+
+80
+00:04:13.000 --> 00:04:21.000
+user account id, subscription id. Ao invés de option user account eu retorno o optional subscription.
+
+81
+00:04:21.000 --> 00:04:36.020
+O meu statement eu vou buscar na tabela de subscription, vou buscar qual tem o id igual ao id que eu passei, perfeito, executo meu statement na minha seção e retorno por fim um toEntity do meu resultado, se ele existe, se não eu só retorno none, beleza.
+
+82
+00:04:42.820 --> 00:04:43.520
+Statements, Subscription Model, perfeito.
+
+83
+00:04:46.960 --> 00:04:47.640
+Executo meus Statements e retorno, caso ele exista.
+
+84
+00:04:49.800 --> 00:04:50.600
+E por fim, salvar, não é User Account.
+
+85
+00:04:52.640 --> 00:04:54.400
+Aqui vai ser, peraí.
+
+86
+00:04:56.940 --> 00:04:58.040
+User Account, vou trocar para Subscription.
+
+87
+00:04:58.640 --> 00:04:59.300
+Subscription.
+
+88
+00:05:01.240 --> 00:05:02.660
+E aqui também, Subscription.
+
+89
+00:05:06.580 --> 00:05:08.460
+Então eu estou salvando um domínio subscription, eu crio um modelo a partir dele, adiciono o modelo nessa seção
+
+90
+00:05:08.460 --> 00:05:10.100
+e faço um commit dessa seção
+
+91
+00:05:10.100 --> 00:05:12.340
+perfeito, atualizei os imports
+
+92
+00:05:12.340 --> 00:05:14.400
+formatei o nosso código
+
+93
+00:05:14.400 --> 00:05:16.520
+e agora nosso repositório
+
+94
+00:05:16.520 --> 00:05:18.560
+está pronto pessoal, muito muito fácil né
+
+95
+00:05:18.560 --> 00:05:20.240
+vamos então terminar a aula por aqui
+
+96
+00:05:20.240 --> 00:05:21.660
+e eu espero vocês na próxima aula
+

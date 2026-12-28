@@ -1,0 +1,582 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.780
+Agora tá na hora da gente criar o nosso repositório para a nossa entidade de gênero, então aquele
+
+2
+00:00:06.780 --> 00:00:12.840
+objeto responsável por persistir e trazer do nosso banco de dados essa entidade.
+
+3
+00:00:12.840 --> 00:00:21.500
+Então esse repositório vai ser um pouquinho diferente porque ao contrário do nosso repositório
+
+4
+00:00:21.500 --> 00:00:26.300
+de categoria, que era bem mais simples, ele só lidava com categoria, esse nosso repositório
+
+5
+00:00:26.300 --> 00:00:31.320
+é o que vai lidar com a complexidade de um objeto associado, que no nosso caso a gente
+
+6
+00:00:31.320 --> 00:00:34.120
+viu que gêneros são associados a categorias.
+
+7
+00:00:34.120 --> 00:00:42.760
+Então vamos lá para o nosso repository.py, a gente vai chamar ele de DjangoORM-GenryRepository,
+
+8
+00:00:42.760 --> 00:00:49.760
+e aí a gente vai ter que importar aquela nossa interface que vai ser a GenryRepository,
+
+9
+00:00:49.760 --> 00:00:50.760
+se eu lembro bem.
+
+10
+00:00:51.760 --> 00:00:57.000
+Deixa eu confirmar aqui, vamos ver se eu posso importar, perfeito, tá ele aqui, e é claro
+
+11
+00:00:57.000 --> 00:01:02.360
+que a gente agora tem que implementar todos os métodos que já existem nessa interface.
+
+12
+00:01:02.360 --> 00:01:08.360
+Inclusive eu posso copiar aqui, colar, tirar as abstracts, só para garantir que eu estou
+
+13
+00:01:08.360 --> 00:01:13.400
+seguindo a assinatura correta, beleza, e vamos começar a implementar.
+
+14
+00:01:13.400 --> 00:01:19.320
+Primeiro vamos corrigir esses imports, o UUID, acredito que seja só isso que eu preciso,
+
+15
+00:01:19.320 --> 00:01:23.720
+e agora vamos pensar no que vai ser o nosso save, lembra que a nossa entidade de gênero
+
+16
+00:01:23.720 --> 00:01:30.200
+ela vem com um conjunto de IDs, desculpa, ela vem com as categorias como IDs.
+
+17
+00:01:30.200 --> 00:01:35.760
+Então a princípio eu vou querer criar aqui um GenryModule, que vai ser o GenryORM, e
+
+18
+00:01:35.760 --> 00:01:49.240
+esse GenryORM, difícil falar essa palavra, vai ser daqui.
+
+19
+00:01:49.240 --> 00:01:54.200
+Então aqui para salvar essa entidade, a gente vai ter que usar o nosso ORM, esse Genry,
+
+20
+00:01:54.200 --> 00:01:58.560
+e para não dar confusão, inclusive acho que eu importei errado, para não dar confusão
+
+21
+00:01:58.560 --> 00:02:06.240
+eu vou colocar aqui as GenryORM, por exemplo, se quiser chamar de GenryModule, também funciona.
+
+22
+00:02:06.240 --> 00:02:12.840
+Então para não dar muita confusão, a gente vai importar o Genry agora sim do CoreDomainGenry.
+
+23
+00:02:12.840 --> 00:02:17.960
+Então esse aqui é o lugar certo, então a gente recebe uma entidade, e a gente lida,
+
+24
+00:02:17.960 --> 00:02:21.320
+ou melhor, esse nosso repositório depende do nosso ORM.
+
+25
+00:02:21.320 --> 00:02:27.080
+Então ele vai fazer o seguinte, ele vai criar, eita copiei, não copiei, a gente tivesse copiado,
+
+26
+00:02:27.080 --> 00:02:34.480
+ele vai pegar aqui o GenryORM, e vai dar um objects.create, passando os atributos que vieram
+
+27
+00:02:34.480 --> 00:02:41.840
+aqui da nossa entidade, por exemplo, name igual a genry.name, beleza, id igual a genry.id,
+
+28
+00:02:41.840 --> 00:02:47.800
+porque caso ele esteja passando o id, eu posso criar sim o nosso modelo já com esse id,
+
+29
+00:02:47.800 --> 00:02:51.160
+mas para o nosso usuário lá na API a gente não está expondo essa opção, mas como
+
+30
+00:02:51.160 --> 00:02:56.320
+a gente expõe na nossa entidade, nos nossos use cases, a gente tem que colocar aqui também.
+
+31
+00:02:56.320 --> 00:03:01.280
+E o executive, tá bom, então genry.executive, então basicamente, muito parecido com o que
+
+32
+00:03:01.280 --> 00:03:05.920
+a gente fez lá com o category, beleza, nada de novo aqui, só que aí eu vou associar
+
+33
+00:03:05.920 --> 00:03:12.240
+isso aqui no meu GenryModule, beleza, só para identificar que é o modelo do Django
+
+34
+00:03:12.240 --> 00:03:16.240
+aqui no caso, e agora a gente vai fazer algo diferente, por quê?
+
+35
+00:03:16.240 --> 00:03:21.640
+Porque aqui em genry eu tenho as categorias que foram passadas, certo, genry.categories,
+
+36
+00:03:21.640 --> 00:03:27.480
+beleza, que se você lembra bem, é um conjunto de uuids, e o que eu quero fazer?
+
+37
+00:03:27.480 --> 00:03:33.080
+Eu quero criar a relação entre o meu gênero e essas categorias, e o legal é que para
+
+38
+00:03:33.080 --> 00:03:39.280
+fazer isso é muito fácil com o Django, você simplesmente vai fazer genryModule.categories,
+
+39
+00:03:39.280 --> 00:03:43.280
+lembra que a gente viu aquele descritor que facilita a nossa vida para essa relação
+
+40
+00:03:43.280 --> 00:03:50.480
+many-to-many, e o Copilot até acertou aqui que é setGenry.categories, olha que bacana,
+
+41
+00:03:50.480 --> 00:03:54.400
+ele já sabe que você está passando aqui, ele consegue identificar que você está passando
+
+42
+00:03:54.400 --> 00:04:00.440
+primary keys, ou você poderia estar passando diretamente DjangoModules mesmo, mas o Django
+
+43
+00:04:00.440 --> 00:04:05.000
+para ele é uma primary key, ou o module ele consegue resolver essa questão, então basicamente
+
+44
+00:04:05.000 --> 00:04:09.680
+aqui eu posso só passar as primary keys, que são conjuntos de uuids, e o Django vai
+
+45
+00:04:09.680 --> 00:04:13.100
+criar essa relação para mim, beleza?
+
+46
+00:04:13.100 --> 00:04:17.920
+Então com isso a gente já faz o nosso repositório save, ele funcionar, e só tem um detalhe
+
+47
+00:04:17.920 --> 00:04:23.640
+aqui que eu quero adicionar, que a gente tem que tomar cuidado porque às vezes essa operação
+
+48
+00:04:23.640 --> 00:04:28.960
+pode funcionar, o .create, e essa pode falhar por algum motivo, e a gente quer garantir
+
+49
+00:04:28.960 --> 00:04:34.440
+que ou ela consegue fazer a operação completa, ou a gente faz um rollback de tudo, e para
+
+50
+00:04:34.440 --> 00:04:38.840
+isso a gente pode utilizar o transactionAtomic do Django.
+
+51
+00:04:38.840 --> 00:04:42.560
+Eu já vi gente utilizando, por exemplo, o padrão unitOfWork, que no final de contas
+
+52
+00:04:42.560 --> 00:04:47.340
+vai fazer como se fosse um envelope em volta desse transactionAtomic, que é justamente
+
+53
+00:04:47.340 --> 00:04:52.080
+o jeito que a gente tem para, inclusive está errado aqui o import, deixa eu verificar aqui
+
+54
+00:04:52.080 --> 00:04:58.320
+de onde eu importei direitinho, é de DjangoDB, eu não sei porque que ele não está, Django.DB
+
+55
+00:04:58.320 --> 00:05:00.720
+import transaction, tá bom?
+
+56
+00:05:00.720 --> 00:05:04.960
+Então basicamente ele garante que tudo que está dentro desse bloco, dentro desse contexto,
+
+57
+00:05:04.960 --> 00:05:08.200
+é uma transação atômica, tranquilo?
+
+58
+00:05:08.200 --> 00:05:11.320
+Então agora vamos escrever um teste para o nosso repositório, vamos criar aqui a nossa
+
+59
+00:05:11.320 --> 00:05:13.400
+pasta test, tá bom?
+
+60
+00:05:13.400 --> 00:05:19.560
+E vamos botar um testRepository.py, só para garantir que o nosso método está realmente
+
+61
+00:05:19.560 --> 00:05:20.560
+funcionando.
+
+62
+00:05:20.560 --> 00:05:27.720
+Então vamos lá, eu vou ter aqui o testSavePyTest.mark.djangoDB, que a gente precisa porque a gente vai sim acessar
+
+63
+00:05:27.720 --> 00:05:32.880
+o banco de dados, e eu vou colocar aqui que ele consegue salvar um gênero no banco de
+
+64
+00:05:32.880 --> 00:05:33.880
+dados.
+
+65
+00:05:33.880 --> 00:05:38.080
+Então primeiro vamos pensar num caso mais simples, onde eu tenho um gênero sendo passado
+
+66
+00:05:38.080 --> 00:05:42.800
+sem nada, inclusive vamos ver se o Copilot vai facilitar minha vida ou vai atrapalhar.
+
+67
+00:05:42.800 --> 00:05:48.400
+Primeiro deixa eu importar aqui o PyTest, o gênero eu quero importar de Domain, tá
+
+68
+00:05:48.400 --> 00:05:49.400
+bom?
+
+69
+00:05:49.400 --> 00:05:52.560
+Então estou criando o gênero Domain, que só tem um nome por enquanto, eu quero importar
+
+70
+00:05:52.560 --> 00:05:57.920
+o meu Django ORM Repository com certeza, e eu quero, antes de fazer o save, eu gosto
+
+71
+00:05:57.920 --> 00:06:03.320
+de fazer aquele esquema que a gente verifica, olha só, deixa eu importar o meu repositório
+
+72
+00:06:03.320 --> 00:06:09.600
+e vou importar também o meu modelo, o meu Django Model, vamos lá, repository.models
+
+73
+00:06:09.600 --> 00:06:12.800
+import gênero as gênero ORM.
+
+74
+00:06:12.800 --> 00:06:16.400
+Eu gosto de fazer o seguinte, o meu repositório, ele no fim das contas vai estar interagindo
+
+75
+00:06:16.400 --> 00:06:25.120
+com o ORM, então eu verifico aqui primeiro que o meu objects.count é igual a zero, basicamente
+
+76
+00:06:25.120 --> 00:06:29.360
+estou verificando que não existe nada ainda no meu ORM, tá bom, basicamente no meu banco
+
+77
+00:06:29.360 --> 00:06:30.360
+de dados.
+
+78
+00:06:30.400 --> 00:06:36.160
+E aí eu chamo um repository.save, tá bom, adicionando esse meu gênero, e eu verifico
+
+79
+00:06:36.160 --> 00:06:41.240
+que, olha só, o count foi pra 1, e aí você pode fazer outras coisas, inclusive como verificar
+
+80
+00:06:41.240 --> 00:06:45.000
+que, olha só, eu posso pegar esse primeiro, eu posso só dar um get aqui, porque só tem
+
+81
+00:06:45.000 --> 00:06:49.580
+um elemento de qualquer forma, tá bem, e eu verifico que, olha, o modelo que foi salvo
+
+82
+00:06:49.580 --> 00:06:54.600
+realmente bate com o modelo, a entidade, os valores que a minha entidade tinha.
+
+83
+00:06:54.600 --> 00:06:58.160
+Então eu verifico que o id é realmente o id da minha entidade, eu verifico que o nome
+
+84
+00:06:58.160 --> 00:07:02.280
+é realmente o nome da minha entidade, e eu verifico que isActive, ou se você quiser
+
+85
+00:07:02.280 --> 00:07:08.080
+ser mais explícito, você pode colocar que isActive é igual a true, e eu vou executar
+
+86
+00:07:08.080 --> 00:07:12.880
+esse método aqui, esse teste, e já passou de primeira, vou até verificar se realmente
+
+87
+00:07:12.880 --> 00:07:17.160
+passou de primeira, né, vamos quebrar ele aqui de propósito, só pra ver se ele realmente
+
+88
+00:07:17.160 --> 00:07:22.160
+tá falhando, beleza, ele tá falhando, porque ele encontrou um objeto no nosso banco, então
+
+89
+00:07:22.160 --> 00:07:26.920
+assim a gente já tem o nosso teste que consegue salvar um gênero no banco de dados.
+
+90
+00:07:26.920 --> 00:07:33.280
+E agora tem um outro caso, que é o que ele consegue salvar gênero with categories, beleza,
+
+91
+00:07:33.280 --> 00:07:36.840
+e eu acho que o Copelos vai me ajudar também, vamos ver se ele vai ser esperto, ou talvez
+
+92
+00:07:36.840 --> 00:07:37.840
+não.
+
+93
+00:07:37.840 --> 00:07:41.720
+Então beleza, eu mesmo vou digitando aqui, eu vou ter um repositório, que vai ser o
+
+94
+00:07:41.720 --> 00:07:47.800
+meu Django rmgen repository, e eu vou precisar do meu category repository também, né, porque
+
+95
+00:07:47.800 --> 00:07:53.480
+agora eu vou ter que estar persistindo categorias no meu banco de dados.
+
+96
+00:07:54.240 --> 00:08:00.080
+Aí uma coisa importante é que essas categorias aqui, que foram passadas, elas precisam existir,
+
+97
+00:08:00.080 --> 00:08:04.000
+tá bom, eu não posso simplesmente adicionar o primary key de um objeto que não existe
+
+98
+00:08:04.000 --> 00:08:05.000
+no banco.
+
+99
+00:08:05.000 --> 00:08:07.800
+Se eu fizer isso, ele vai dar um erro lá no banco de dados falando, olha, eu não consegui
+
+100
+00:08:07.800 --> 00:08:10.800
+encontrar a referência pra essa primary key.
+
+101
+00:08:10.800 --> 00:08:13.920
+Então por isso que a gente vai precisar, por exemplo, criar uma categoria aqui, e
+
+102
+00:08:13.920 --> 00:08:20.760
+eu vou chamar de category, eu vou chamar de name igual a action, por exemplo, e eu vou
+
+103
+00:08:20.760 --> 00:08:28.000
+importar a categoria lá do nosso domínio, domain de category, tá bem, e eu vou fazer
+
+104
+00:08:28.000 --> 00:08:34.920
+category repository.save essa categoria aqui, beleza, então até agora, tudo que eu fiz
+
+105
+00:08:34.920 --> 00:08:39.960
+foi só criar uma categoria no meu banco de dados, porque eu vou passá-la para o meu
+
+106
+00:08:39.960 --> 00:08:40.960
+gênero agora.
+
+107
+00:08:40.960 --> 00:08:46.760
+Então agora eu crio um gênero name action, e aí a gente pode fazer, por exemplo, gênero.addcategory
+
+108
+00:08:47.760 --> 00:08:53.040
+.id, tá bom, então essa é uma das maneiras, ou, claro, você poderia ter passado aqui
+
+109
+00:08:53.040 --> 00:08:58.200
+categories igual, e aí você passa o category id aqui, tá bom, sem problema nenhum.
+
+110
+00:08:58.200 --> 00:09:03.840
+Ambas opções funcionam, porque a gente quer testar, e agora a gente faz aquele assertion
+
+111
+00:09:03.840 --> 00:09:11.760
+só de gemorm.objects.count é igual a zero, beleza, e por fim a gente faz a parte importante
+
+112
+00:09:11.760 --> 00:09:17.960
+que é salvar esse gênero, só que agora esse gênero tem categorias associadas, então
+
+113
+00:09:17.960 --> 00:09:22.920
+a gente vai ter que fazer umas assertions a mais aqui, eu vou fazer um objects.count
+
+114
+00:09:22.920 --> 00:09:29.160
+igual a um, por exemplo, e eu vou continuar aqui e fazer outras assertions que o meu saved
+
+115
+00:09:29.160 --> 00:09:41.040
+generate, e eu posso fazer essas outras assertions aqui também, por exemplo, mas como eu já
+
+116
+00:09:41.040 --> 00:09:44.800
+fiz em cima, e aqui ela está específica dizendo que ele realmente está persistindo
+
+117
+00:09:44.800 --> 00:09:51.760
+o meu objeto com os atributos dele, aqui eu estou focado nas minhas entidades relacionadas
+
+118
+00:09:51.760 --> 00:10:13.840
+na verdade, então eu vou chamar aqui de relatedCategory igual a
+
+119
+00:10:14.840 --> 00:10:23.440
+.categories.first, ou se quiser colocar um .get para garantir que realmente é dela que
+
+120
+00:10:23.440 --> 00:10:24.440
+eu estou falando.
+
+121
+00:10:24.440 --> 00:10:40.240
+O gênero model vai ser o que a gente buscou, vai buscar do banco de dados, já já, .categories.get
+
+122
+00:10:40.240 --> 00:10:44.120
+por exemplo, porque, vamos ver quem é esse gênero model primeiro, eu vou fazer o seguinte,
+
+123
+00:10:44.120 --> 00:10:51.200
+vai ser genrm.objects.get id igual a genr.id, tá bom?
+
+124
+00:10:51.200 --> 00:10:55.920
+Então só eu estou aqui primeiro, persistiu o meu objeto no banco de dados, e igual eu
+
+125
+00:10:55.920 --> 00:10:59.200
+fiz aqui em cima, pegando o gênero model, eu estou pegando ele de novo aqui, beleza?
+
+126
+00:10:59.200 --> 00:11:03.320
+Só que ao invés de first, eu estou dando um get pelo id, só para ser mais específico,
+
+127
+00:11:03.320 --> 00:11:07.840
+e agora eu quero pegar a relatedCategory, e a relatedCategory ela vai vir a partir do
+
+128
+00:11:07.840 --> 00:11:12.560
+gênero model, .categories, lembra que a gente podia acessar com aquela facilidade
+
+129
+00:11:12.560 --> 00:11:13.560
+do Django?
+
+130
+00:11:13.560 --> 00:11:14.560
+.get.
+
+131
+00:11:14.560 --> 00:11:20.920
+E aí eu posso fazer, por exemplo, aqui, a search relatedCategory.id é realmente igual
+
+132
+00:11:20.920 --> 00:11:22.760
+ao category id.
+
+133
+00:11:22.760 --> 00:11:26.040
+Então basicamente eu estou dando como se fosse dois passos no banco de dados, eu estou
+
+134
+00:11:26.040 --> 00:11:30.920
+indo no meu modelo gênero, verificando que ele foi criado, estou pegando as relações
+
+135
+00:11:30.920 --> 00:11:36.000
+que o banco de dados tem de gênero com categorias, e verificando que essa categoria foi realmente
+
+136
+00:11:36.000 --> 00:11:38.400
+persistida com o valor que eu esperava.
+
+137
+00:11:38.400 --> 00:11:39.400
+Entendeu?
+
+138
+00:11:39.400 --> 00:11:43.080
+Então aqui, por exemplo, inclusive eu coloquei gênero action, gênero na verdade aqui deveria
+
+139
+00:11:43.080 --> 00:11:49.680
+ser, por exemplo, romance, e a gente pode até verificar aqui, a search relatedCategory.name
+
+140
+00:11:49.680 --> 00:11:58.060
+igual a action, que é a categoria aqui, que na verdade deveria ser movie, e eu troquei
+
+141
+00:11:58.060 --> 00:12:01.720
+o que é gênero e o que é categoria, pronto, agora sim, então a gente tem a categoria
+
+142
+00:12:02.440 --> 00:12:07.120
+tem o gênero filme, tem o gênero romance, e criou a relação entre esses dois, beleza?
+
+143
+00:12:07.120 --> 00:12:10.280
+Então com isso a gente conseguiu criar o primeiro método aqui, o primeiro teste na
+
+144
+00:12:10.280 --> 00:12:14.600
+verdade para o nosso método safe, e é claro que tem outros métodos para a gente implementar,
+
+145
+00:12:14.600 --> 00:12:16.240
+mas isso a gente vai deixar para a próxima aula.
+

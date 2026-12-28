@@ -1,0 +1,554 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.600
+Pessoal, agora eu queria mostrar para vocês, basicamente eu juntei aqueles passos que a gente fez usando o shell,
+
+2
+00:00:05.960 --> 00:00:09.760
+aqui nesse script, nesse arquivo em DB init.
+
+3
+00:00:10.420 --> 00:00:13.820
+Mais para frente a gente vai entender porque estou fazendo assim e a gente vai utilizá-lo.
+
+4
+00:00:14.360 --> 00:00:19.680
+Mas basicamente aqui a gente tem a mesma URL, a database URL sendo definida,
+
+5
+00:00:20.280 --> 00:00:27.660
+a gente tem a engine sendo criada, e aí a gente tem esse método createDB and tables, que vai ser chamado lá para frente quando a gente começar...
+
+6
+00:00:27.660 --> 00:00:28.780
+Lá para frente não, logo mais.
+
+7
+00:00:29.200 --> 00:00:31.280
+Quando a gente fizer a nossa aplicação FastAPI.
+
+8
+00:00:31.680 --> 00:00:35.260
+Na inicialização do FastAPI, eu quero sempre chamar esse método aqui,
+
+9
+00:00:35.420 --> 00:00:38.080
+createDB and tables, para garantir que as tabelas estão criadas.
+
+10
+00:00:38.520 --> 00:00:41.580
+Se elas já estiverem criadas, ele vai olhar essa engine,
+
+11
+00:00:48.740 --> 00:00:49.460
+ele consegue identificar se essas tabelas já estão criadas ou não, se não estiverem, ele vai criá-las, se já estiverem criadas, ele não vai fazer nada, ok?
+
+12
+00:00:53.220 --> 00:00:58.180
+E aqui a gente tem esse getSession que utiliza um iterator ou generator do Python para garantir que quando a gente estiver utilizando isso principalmente como dependência do FastAPI,
+
+13
+00:00:58.520 --> 00:01:00.180
+isso vai ficar mais claro também mais para frente,
+
+14
+00:01:07.800 --> 00:01:12.700
+essa aqui é a sintaxe que o próprio FastAPI SQL Modo recomenda utilizar. Basicamente o que acontece é que ele garante que eu retorne a seção, o objeto de seção, mas depois que esse objeto é utilizado e aquele fluxo termina, ele volta pra cá
+
+15
+00:01:12.700 --> 00:01:18.900
+e por fim o contextManager vai chamar o exit, o método exit do nosso objeto session.
+
+16
+00:01:18.900 --> 00:01:26.140
+E aí se a gente for olhar por baixo dos panos o que acontece, olha só. A gente tem aqui essa session do próprio SQL Alchemy. Você vai ver que tem um exit
+
+17
+00:01:26.140 --> 00:01:27.980
+que basicamente é para fechar
+
+18
+00:01:27.980 --> 00:01:29.980
+a nossa sessão. Então é só um jeito
+
+19
+00:01:29.980 --> 00:01:32.080
+legal de a gente garantir que a nossa sessão está sendo aberta
+
+20
+00:01:32.080 --> 00:01:34.280
+e fechada corretamente. É muito parecido
+
+21
+00:01:34.280 --> 00:01:35.780
+quando a gente lida com arquivos
+
+22
+00:01:35.780 --> 00:01:37.960
+de texto que a gente faz o with
+
+23
+00:01:37.960 --> 00:01:40.120
+open. É exatamente
+
+24
+00:01:40.120 --> 00:01:45.760
+o mesmo conceito, tá bom? Então, aqui a gente retorna esse context manager, na verdade, pro nosso pra quem tiver
+
+25
+00:01:45.760 --> 00:01:49.480
+utilizando ele e no final esse vai ser chamado sem meu cliente
+
+26
+00:01:49.480 --> 00:01:53.140
+se precisar se preocupar em chamá-lo, tá bem? E aqui por
+
+27
+00:01:53.140 --> 00:01:55.900
+fim eu só tô exportando todos esses objetos, o create DB
+
+28
+00:01:55.900 --> 00:02:00.760
+get session e esse é o que a gente vai ver nessa aula aqui,
+
+29
+00:02:00.760 --> 00:02:05.100
+tá bom? Então, basicamente, não tem muito mistério, se você abrir ele aqui, eu criei
+
+30
+00:02:05.100 --> 00:02:11.560
+DB, repositories, SQL model plan repository, o importante é que ele herde do plan repository,
+
+31
+00:02:11.800 --> 00:02:16.660
+que está definido lá no nosso domínio, tá bem? E por herdar dele, ele vai ter que definir três
+
+32
+00:02:16.660 --> 00:02:26.180
+atributos, que é o findByName, o findById e o save, ok? Então, a gente deixa esses três métodos definidos e você vai perceber que a
+
+33
+00:02:26.180 --> 00:02:28.280
+implementação é bem simples, assim, dá pra
+
+34
+00:02:28.280 --> 00:02:30.280
+a gente ler, não precisa ficar lendo documentação
+
+35
+00:02:30.280 --> 00:02:31.760
+pra entender o que tá acontecendo, olha só
+
+36
+00:02:31.760 --> 00:02:34.120
+ele vai criar um statement, por exemplo
+
+37
+00:02:34.120 --> 00:02:36.040
+pro findByName, um statement
+
+38
+00:02:36.040 --> 00:02:38.200
+que é uma representação de um objeto, de uma
+
+39
+00:02:38.200 --> 00:02:39.240
+query no banco de dados
+
+40
+00:02:39.240 --> 00:02:42.560
+ele vai fazer um select no meu modelo
+
+41
+00:02:42.560 --> 00:02:45.320
+tá bom? planModel, não é no domínio, ok?
+
+42
+00:02:49.100 --> 00:02:49.420
+Onde, ou seja, um where, o nome dele seja igual ao nome passado.
+
+43
+00:02:50.900 --> 00:02:51.100
+Olha que sintaxe muito interessante.
+
+44
+00:02:53.660 --> 00:02:54.080
+Eu, particularmente, acho muito mais elegante do que a do Django.
+
+45
+00:02:56.520 --> 00:02:59.720
+Eu acho muito mais fácil de ler, é muito mais próximo do SQL, sem ter que ficar se preocupando com escrever SQL cru.
+
+46
+00:03:00.720 --> 00:03:01.640
+E, por fim, o resultado.
+
+47
+00:03:06.060 --> 00:03:07.800
+Ele, basicamenteamente vai ter que utilizar esse statement E executá-lo em uma sessão Mais uma vez a nossa sessão está aberta
+
+48
+00:03:07.800 --> 00:03:09.520
+Dentro dela coisas acontecem
+
+49
+00:03:09.520 --> 00:03:11.500
+E nesse caso aqui a gente está executando uma leitura
+
+50
+00:03:11.500 --> 00:03:13.620
+E vai buscar a primeira que aparecer
+
+51
+00:03:13.620 --> 00:03:16.240
+E aí por fim eu faço um toEntity
+
+52
+00:03:16.240 --> 00:03:17.720
+Com o meu resultado
+
+53
+00:03:17.720 --> 00:03:20.120
+Se existe resultado, se não eu retorno nulo
+
+54
+00:03:20.120 --> 00:03:22.520
+Porque o findMyName pode retornar nulo
+
+55
+00:03:22.520 --> 00:03:25.640
+Olha, é o optional aqui, ok? E aí o findById, gente,
+
+56
+00:03:25.640 --> 00:03:31.940
+exatamente a mesma coisa, só que, claro, onde planModel.id é igual ao planId passado e o
+
+57
+00:03:31.940 --> 00:03:35.660
+único que é um pouquinho diferente é o nosso save, olha que legal, ele vai pegar um plano,
+
+58
+00:03:35.660 --> 00:03:46.820
+vai transformar esse plano no planModel, como sempre, ok? Então, fromEntity e por fim, ele vai dar um add nesse modo na nossa session e vai dar o commit.
+
+59
+00:03:47.320 --> 00:03:50.140
+Então tudo isso aqui basicamente é aquilo que a gente fez no nosso script.
+
+60
+00:03:50.280 --> 00:03:52.660
+Não acho que tem muito mistério para isso aqui.
+
+61
+00:03:53.200 --> 00:03:53.320
+Ok?
+
+62
+00:03:54.100 --> 00:03:58.360
+E o legal, pessoal, é que para testar esse repositório, a gente basicamente tem que injetar uma seção.
+
+63
+00:03:58.880 --> 00:04:04.140
+E o SQLite permite que a gente utilize seções em memória, sem precisar persistir em um arquivo,
+
+64
+00:04:06.840 --> 00:04:07.320
+para não ter que ficar me preocupando em criar e excluir um arquivo.
+
+65
+00:04:12.020 --> 00:04:12.420
+E a sintaxe é bem parecida, na verdade muito igual com como a gente cria a engine aqui.
+
+66
+00:04:14.780 --> 00:04:15.240
+Por exemplo, create engine, que eu vou importar.
+
+67
+00:04:19.020 --> 00:04:24.780
+E aí aqui ao invés de URL eu vou colocar SQLite e ao invés disso aqui eu coloco dois pontos, memory dois pontos e fecho.
+
+68
+00:04:27.200 --> 00:04:32.900
+Com isso ele acabou de criar uma engine em memória tá bom então o banco tá em memória e eu vou criar uma session igual a
+
+69
+00:04:32.900 --> 00:04:45.860
+session passando a minha engine e aí eu basicamente agora import colocar isso aqui como uma fixture se eu quiser
+
+70
+00:04:45.860 --> 00:04:48.380
+pytest.fixture.def.session
+
+71
+00:04:48.380 --> 00:04:50.360
+deixa eu importar
+
+72
+00:04:50.360 --> 00:04:51.040
+o pytest
+
+73
+00:04:51.040 --> 00:04:56.620
+tá reclamando
+
+74
+00:04:56.620 --> 00:04:57.960
+ah tá, claro
+
+75
+00:04:57.960 --> 00:05:00.340
+porque tá utilizando o mesmo nome
+
+76
+00:05:00.340 --> 00:05:02.140
+de cima, e aqui eu dou um return
+
+77
+00:05:02.140 --> 00:05:03.880
+session engine, pronto
+
+78
+00:05:03.880 --> 00:05:06.320
+e agora eu posso fazer, por exemplo, teste
+
+79
+00:05:06.320 --> 00:05:08.480
+test save
+
+80
+00:05:08.480 --> 00:05:09.880
+plan to db
+
+81
+00:05:09.880 --> 00:05:12.060
+recebe uma session
+
+82
+00:05:12.060 --> 00:05:14.280
+e o que eu faço? repo igual
+
+83
+00:05:14.280 --> 00:05:15.940
+sqlmodel plan
+
+84
+00:05:15.940 --> 00:05:18.220
+repository, passando a minha session pra ele
+
+85
+00:05:18.220 --> 00:05:20.800
+deixa eu importar
+
+86
+00:05:20.800 --> 00:05:23.980
+e aí a gente faz aquele mesmo passo a passo
+
+87
+00:05:23.980 --> 00:05:25.220
+cadê aquele nosso script?
+
+88
+00:05:25.820 --> 00:05:28.220
+A gente tinha um script, create plan using.
+
+89
+00:05:28.940 --> 00:05:30.360
+Perfeito, vou copiar daqui, tá bom?
+
+90
+00:05:31.180 --> 00:05:32.440
+Plan igual plan name.
+
+91
+00:05:32.640 --> 00:05:33.700
+Vamos importar todo mundo.
+
+92
+00:05:34.340 --> 00:05:35.220
+Monetary value.
+
+93
+00:05:36.220 --> 00:05:36.580
+Feito.
+
+94
+00:05:37.860 --> 00:05:39.740
+Vamos criar aqui o nosso SQL model.
+
+95
+00:05:40.620 --> 00:05:42.600
+Na verdade, não, desculpa, não preciso dessa parte.
+
+96
+00:05:42.700 --> 00:05:45.360
+Porque essa parte agora é o meu repositório que faz, né?
+
+97
+00:05:45.560 --> 00:05:48.520
+Então basicamente o meu repositório vai fazer tudo isso aqui.
+
+98
+00:05:49.120 --> 00:05:55.260
+Então eu só tenho o meu plan como domínio e agora eu posso fazer repo.save passando o meu plan.
+
+99
+00:05:55.900 --> 00:05:57.280
+E vamos executar e ver o que acontece?
+
+100
+00:05:58.740 --> 00:06:00.600
+Olha, falhou. Vamos tentar entender o que aconteceu.
+
+101
+00:06:00.600 --> 00:06:04.260
+Um monte de erro, geralmente está aqui embaixo.
+
+102
+00:06:03.600 --> 00:06:10.740
+que que aconteceu? Ah, um monte de erro, geralmente tá aqui embaixo. Ah, sim, no tá bom, tá certo, é porque eu não criei,
+
+103
+00:06:10.740 --> 00:06:13.020
+né, a tabela. Então, na verdade, o que que a gente
+
+104
+00:06:13.020 --> 00:06:16.740
+precisa fazer aqui? Ao invés de simplesmente eu vou chamar de
+
+105
+00:06:16.740 --> 00:06:25.840
+e aqui eu vou chamar o vamos ver se ele vai funcionar, ele vai utilizar a própria
+
+106
+00:06:25.840 --> 00:06:27.580
+end, não posso, então na verdade eu vou
+
+107
+00:06:27.580 --> 00:06:28.980
+fazer o seguinte
+
+108
+00:06:28.980 --> 00:06:31.900
+pronto, eu vou
+
+109
+00:06:31.900 --> 00:06:33.080
+chamar esse método aqui
+
+110
+00:06:33.080 --> 00:06:35.680
+tá bom, aqui dentro, quando eu pegar minha seção
+
+111
+00:06:35.680 --> 00:06:37.860
+então sempre que eu pegar minha seção de teste, inclusive se quiser
+
+112
+00:06:37.860 --> 00:06:39.880
+chamar de getTestSession, alguma coisa assim
+
+113
+00:06:39.880 --> 00:06:41.220
+não tem problema
+
+114
+00:06:41.220 --> 00:06:43.740
+ou inclusive pode deixar com fixture também
+
+115
+00:06:43.740 --> 00:06:45.160
+byTest.fixture
+
+116
+00:06:45.160 --> 00:06:47.060
+E eu acredito que não faça diferença
+
+117
+00:06:47.060 --> 00:06:48.380
+Vamos rodar aqui mais uma vez
+
+118
+00:06:48.380 --> 00:06:50.240
+E agora o teste passou
+
+119
+00:06:50.240 --> 00:06:51.940
+Mas será que realmente foi criada?
+
+120
+00:06:52.280 --> 00:06:53.000
+Vamos fazer o seguinte
+
+121
+00:06:53.000 --> 00:06:54.520
+Agora eu consigo fazer
+
+122
+00:06:54.520 --> 00:06:56.840
+SavedPlan
+
+123
+00:06:56.840 --> 00:06:59.100
+Igual a repo.find
+
+124
+00:06:59.100 --> 00:07:00.000
+By id
+
+125
+00:07:00.000 --> 00:07:01.820
+Plan.id
+
+126
+00:07:01.820 --> 00:07:03.920
+E a search
+
+127
+00:07:03.920 --> 00:07:06.680
+SavedPlan Por exemplo, vou dar uma search
+
+128
+00:07:06.680 --> 00:07:08.060
+que ele existe, e vamos executar
+
+129
+00:07:08.060 --> 00:07:10.140
+e perfeito, nosso teste passou
+
+130
+00:07:10.140 --> 00:07:12.380
+então é assim que a gente consegue escrever testes
+
+131
+00:07:12.380 --> 00:07:14.120
+para o nosso repositório, tá bom? Se a gente quiser
+
+132
+00:07:14.120 --> 00:07:16.580
+eu não vou escrever todos, porque todos os repositórios
+
+133
+00:07:16.580 --> 00:07:18.600
+vão ser muito, muito simples, gente, basicamente vai ser
+
+134
+00:07:18.600 --> 00:07:20.600
+executando um statement, fazendo
+
+135
+00:07:20.600 --> 00:07:22.720
+uma busca e persistindo, mas é claro
+
+136
+00:07:22.720 --> 00:07:26.580
+que ter testes é importante, principalmente se você tivesse mais lógicas embutidas nele.
+
+137
+00:07:27.020 --> 00:07:32.640
+Eu só quis mostrar esse detalhezinho, tá bom? De criar testes utilizando esse em memória, o que eu acho muito interessante,
+
+138
+00:07:33.100 --> 00:07:37.480
+para não ter que ficar se preocupando com o arquivo, e acho que estamos prontos para partir para a próxima aula.
+

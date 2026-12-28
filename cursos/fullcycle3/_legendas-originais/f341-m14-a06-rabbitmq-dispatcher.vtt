@@ -1,0 +1,674 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.600
+E aí, pessoal? Agora a gente vai efetivamente utilizar o RabbitMQ aqui, tá bom?
+
+2
+00:00:04.600 --> 00:00:07.900
+Vamos rodar o servidor dele, utilizando o Docker, inclusive.
+
+3
+00:00:07.900 --> 00:00:12.800
+E eu queria deixar claro, primeiro, que eu recomendo muito que você faça esse tutorial do RabbitMQ, tá bom?
+
+4
+00:00:12.800 --> 00:00:18.400
+Só jogar RabbitMQ, tutorial, Python ou qualquer coisa assim, que você vai entender um pouquinho mais dos conceitos que a gente está falando.
+
+5
+00:00:18.400 --> 00:00:21.300
+Eles aqui entram em mais detalhes sobre algumas coisas.
+
+6
+00:00:21.300 --> 00:00:25.800
+E, inclusive, claro, recomendo que você assista o nosso curso sobre o RabbitMQ.
+
+7
+00:00:25.800 --> 00:00:30.300
+A gente tem um curso aqui na FullCycle, com algumas aulas com Wesley, sobre o RabbitMQ, tá bom?
+
+8
+00:00:30.300 --> 00:00:35.300
+Eu, particularmente, não sou super experiente no RabbitMQ, mas só dando uma olhadinha no tutorial, usando um pouquinho de ajuda ali,
+
+9
+00:00:35.300 --> 00:00:40.200
+eu consegui montar o nosso código aqui e eu vou passá-lo para vocês agora.
+
+10
+00:00:40.200 --> 00:00:46.100
+Eu achei melhor fazer assim, porque como eu não sou muito familiar, se eu fosse digitar isso, eu ia errar muitas vezes, a aula ia acabar ficando muito longa.
+
+11
+00:00:46.100 --> 00:00:53.100
+Então, eu achei mais fácil. Basicamente, eu segui ali a documentação, utilizei um pouquinho ali do chat IPT para me ajudar a escrever esse código,
+
+12
+00:00:53.100 --> 00:00:56.600
+e mudei algumas coisas só para a nossa aplicação, para fazer um pouco mais de sentido.
+
+13
+00:00:56.600 --> 00:01:01.100
+Então, eu queria explicar aqui com vocês um pouquinho o que esse Event Dispatcher vai fazer,
+
+14
+00:01:01.100 --> 00:01:05.600
+que, na verdade, é o RabbitMQ Dispatcher que importa do Event Dispatcher.
+
+15
+00:01:05.600 --> 00:01:12.100
+Então, a primeira coisa, quando esse objeto for criado, a gente pode passar um host e uma fila para ele.
+
+16
+00:01:12.100 --> 00:01:17.100
+Então, basicamente, qual é a fila que ele vai estar utilizando para enviar as mensagens que ele receber.
+
+17
+00:01:17.100 --> 00:01:18.600
+E, claro, qual o host também.
+
+18
+00:01:18.600 --> 00:01:25.600
+Então, por padrão, eu já coloquei localhost e videos.new, mas se você quisesse mandar para uma outra, utilizar esse Dispatcher em outro domínio, por exemplo,
+
+19
+00:01:25.600 --> 00:01:28.600
+agora para utilizar uma outra fila, você poderia também.
+
+20
+00:01:28.600 --> 00:01:33.600
+E eu criei duas variáveis, a conexão e o canal como nulas. Já já vamos entender porquê.
+
+21
+00:01:33.600 --> 00:01:37.600
+Quando eu chamo o método Dispatch nele, eu vou fazer algumas coisas.
+
+22
+00:01:37.600 --> 00:01:40.100
+Lembrando, isso aqui é a implementação do RabbitMQ.
+
+23
+00:01:40.100 --> 00:01:45.100
+Mais uma vez, se você estivesse utilizando o Redis ou utilizando o Kafka, isso seria um pouquinho diferente,
+
+24
+00:01:45.100 --> 00:01:50.100
+mas o que importa é você ter esses mesmos conceitos com você, que ele só precisa saber lidar com um evento.
+
+25
+00:01:50.100 --> 00:01:52.100
+Como ele vai lidar com esse evento?
+
+26
+00:01:52.100 --> 00:01:55.100
+Ele primeiro vai verificar se a conexão não existe ainda.
+
+27
+00:01:55.100 --> 00:01:58.600
+Por quê? Para não ficar criando uma conexão nova toda vez que um evento chegar.
+
+28
+00:01:58.600 --> 00:02:00.100
+Então, eu basicamente verifico.
+
+29
+00:02:00.100 --> 00:02:05.100
+Olha, se não tem conexão, então, basicamente, eu vou criar a conexão com o RabbitMQ, uma Blocking Connection,
+
+30
+00:02:05.100 --> 00:02:08.100
+passando os parâmetros, self.host.
+
+31
+00:02:08.100 --> 00:02:11.100
+Então, basicamente, é só um jeito de você criar a conexão.
+
+32
+00:02:11.100 --> 00:02:18.100
+E você precisa de um canal, porque o RabbitMQ, na verdade, ele pode manter uma única conexão TCP com o servidor do seu cliente,
+
+33
+00:02:18.100 --> 00:02:21.100
+com o servidor RabbitMQ, e criar vários canais.
+
+34
+00:02:21.100 --> 00:02:23.100
+Se eu não me engano, eles chamam isso de conexão multiplexada.
+
+35
+00:02:23.100 --> 00:02:27.100
+Então, você pode ter quatro canais ali, através dessa mesma conexão,
+
+36
+00:02:27.100 --> 00:02:33.100
+e o RabbitMQ consegue se comunicar, fazer a comunicação entre o seu cliente, o servidor deles,
+
+37
+00:02:33.100 --> 00:02:36.100
+entre vários canais de maneira paralela.
+
+38
+00:02:36.100 --> 00:02:40.100
+Então, aqui no nosso caso, como a gente está enviando só uma mensagem por enquanto, não tem problema nenhum,
+
+39
+00:02:40.100 --> 00:02:42.100
+a gente utiliza só um canal mesmo.
+
+40
+00:02:42.100 --> 00:02:45.100
+Então, você percebe aqui que a gente está no connection.channel.
+
+41
+00:02:45.100 --> 00:02:48.100
+E a gente faz esse queue declare, que o que ele faz?
+
+42
+00:02:48.100 --> 00:02:53.100
+Caso a fila não exista, ele vai criar essa fila lá no servidor do RabbitMQ.
+
+43
+00:02:53.100 --> 00:02:57.100
+Então, tudo isso aqui vai ser feito a primeira vez que essa nossa instância é utilizada,
+
+44
+00:02:57.100 --> 00:03:01.100
+porque depois, ela, teoricamente, já vai ter a referência da conexão.
+
+45
+00:03:01.100 --> 00:03:07.100
+E, por fim, assumindo que a conexão já está estabelecida, ele, basicamente, vai se chamar o basic publish.
+
+46
+00:03:07.100 --> 00:03:11.100
+E aí, aqui, tem alguns detalhezinhos que a gente não precisa entrar em detalhes,
+
+47
+00:03:11.100 --> 00:03:15.100
+mas essa exchange, a gente está utilizando a default deles, que, basicamente, diz
+
+48
+00:03:15.100 --> 00:03:22.100
+envie para a fila que tenha o mesmo valor dessa routing key que você passou.
+
+49
+00:03:22.100 --> 00:03:27.100
+É porque tem vários métodos de você definir para qual fila o RabbitMQ vai enviar uma mensagem.
+
+50
+00:03:27.100 --> 00:03:30.100
+A gente, na verdade, nunca envia diretamente para uma fila.
+
+51
+00:03:30.100 --> 00:03:34.100
+Ele cai nesse exchange, e esse exchange, de acordo com as regras que foram definidas,
+
+52
+00:03:34.100 --> 00:03:36.100
+vai enviar a mensagem para a fila correta.
+
+53
+00:03:36.100 --> 00:03:42.100
+Então, a exchange default, que é com string vazia aqui, vai, basicamente, enviar para a fila que você colocou o nome,
+
+54
+00:03:42.100 --> 00:03:46.100
+que dá um match no valor que está sendo passado como routing key.
+
+55
+00:03:46.100 --> 00:03:49.100
+Então, esse é o detalhe desses dois parâmetros aqui.
+
+56
+00:03:49.100 --> 00:03:51.100
+E, por último, é o parâmetro mais fácil.
+
+57
+00:03:51.100 --> 00:03:55.100
+Só que eu estou fazendo, se você vai perceber, um JSON.dumps do meu evento,
+
+58
+00:03:55.100 --> 00:03:59.100
+porque eu não posso, simplesmente, passar aqui um evento,
+
+59
+00:03:59.100 --> 00:04:02.100
+porque o RabbitMQ não vai saber o que é isso.
+
+60
+00:04:02.100 --> 00:04:05.100
+Então, a gente precisa fazer uma serialização desse evento.
+
+61
+00:04:05.100 --> 00:04:07.100
+Então, a gente podia fazer ela manualmente aqui.
+
+62
+00:04:07.100 --> 00:04:10.100
+A gente podia utilizar um dicionário, transformar em JSON.
+
+63
+00:04:10.100 --> 00:04:12.100
+Então, a gente faz, basicamente, isso.
+
+64
+00:04:12.100 --> 00:04:15.100
+A gente, primeiro, transforma o nosso evento, que é um data class,
+
+65
+00:04:15.100 --> 00:04:17.100
+utilizando o sdict em um dicionário.
+
+66
+00:04:17.100 --> 00:04:20.100
+E, a partir daí, eu consigo transformar isso em um JSON,
+
+67
+00:04:20.100 --> 00:04:24.100
+utilizando o JSON.dumps, que é uma biblioteca que já vem instalada no Python por padrão.
+
+68
+00:04:24.100 --> 00:04:31.100
+E, assim, eu faço a serialização daquele meu evento, também, em um JSON como texto.
+
+69
+00:04:31.100 --> 00:04:34.100
+E, assim, simplesmente assim, eu faço esse evento e consigo enviá-lo.
+
+70
+00:04:34.100 --> 00:04:39.100
+E, aqui, até eu coloquei, olha, print, enviei o evento para fila tal, tá bom?
+
+71
+00:04:39.100 --> 00:04:42.100
+E, por fim, eu tenho esse método que a gente nem está utilizando no momento,
+
+72
+00:04:42.100 --> 00:04:48.100
+que é um close connection, só para, caso você estivesse fazendo uma estruturação do RabbitMQ,
+
+73
+00:04:48.100 --> 00:04:50.100
+subindo junto com a aplicação e fechando junto com a aplicação,
+
+74
+00:04:50.100 --> 00:04:54.100
+você poderia sempre fechar essa conexão, só para evitar que ela ficasse aberta à toa.
+
+75
+00:04:54.100 --> 00:04:57.100
+Mas, não precisa se preocupar com isso agora.
+
+76
+00:04:57.100 --> 00:05:00.100
+Agora, então, tendo esse RabbitMQ Dispatcher implementado,
+
+77
+00:05:00.100 --> 00:05:03.100
+a gente só precisa rodar esse servidor, né?
+
+78
+00:05:03.100 --> 00:05:05.100
+E, para isso, a gente vai utilizar o docker.
+
+79
+00:05:05.100 --> 00:05:07.100
+Então, está aqui um comando do docker para rodar o RabbitMQ.
+
+80
+00:05:07.100 --> 00:05:10.100
+Vamos só ver direitinho o que esse comando está fazendo.
+
+81
+00:05:10.100 --> 00:05:14.100
+Então, eu faço docker run -"d", para dizer que eu vou rodar esse container no modo detach,
+
+82
+00:05:14.100 --> 00:05:19.100
+ou seja, eu vou rodá-lo e ele não vai ficar travado ali no meu terminal, ele vai rodar no background.
+
+83
+00:05:19.100 --> 00:05:22.100
+Eu falo que o meu hostname vai ser RabbitMQ.
+
+84
+00:05:22.100 --> 00:05:27.100
+Caso eu quisesse referenciá-lo na minha rede, algo assim, eu poderia utilizar esse nome aqui.
+
+85
+00:05:27.100 --> 00:05:29.100
+E que o nome do meu container também vai ser RabbitMQ.
+
+86
+00:05:29.100 --> 00:05:31.100
+E aí, eu preciso expor duas portas.
+
+87
+00:05:31.100 --> 00:05:35.100
+A 5672, que é a porta padrão que o servidor do RabbitMQ roda,
+
+88
+00:05:35.100 --> 00:05:38.100
+que é onde ele vai estar recebendo e enviando mensagens.
+
+89
+00:05:38.100 --> 00:05:43.100
+E a porta 15672, que é a porta de gerenciamento do RabbitMQ.
+
+90
+00:05:43.100 --> 00:05:47.100
+E, basicamente, estou dizendo que eu estou utilizando essa imagem aqui, tá bom?
+
+91
+00:05:47.100 --> 00:05:51.100
+Então, eu vou copiar esse comando e vou rodar no nosso terminal.
+
+92
+00:05:51.100 --> 00:05:53.100
+Vou abrir uma nova aba do terminal aqui.
+
+93
+00:05:53.100 --> 00:05:55.100
+Primeiro tem que ter o docker.
+
+94
+00:05:55.100 --> 00:05:56.100
+O docker tem que estar rodando, é claro.
+
+95
+00:05:56.100 --> 00:05:58.100
+Vamos aqui estartar o meu docker.
+
+96
+00:05:59.100 --> 00:06:02.100
+Beleza, agora que o meu docker estartou, eu vou dar o docker run.
+
+97
+00:06:02.100 --> 00:06:05.100
+Ah, na verdade, eu vou deixar esse comando todo aqui na mesma linha,
+
+98
+00:06:05.100 --> 00:06:07.100
+só pra ficar mais fácil de executá-lo.
+
+99
+00:06:07.100 --> 00:06:09.100
+Tá bom? Então, eu vou copiar.
+
+100
+00:06:09.100 --> 00:06:10.100
+Colei.
+
+101
+00:06:10.100 --> 00:06:11.100
+Vamos rodar aqui.
+
+102
+00:06:11.100 --> 00:06:12.100
+Olha só.
+
+103
+00:06:12.100 --> 00:06:14.100
+Deu um erro, falando que o nome já está sendo utilizado.
+
+104
+00:06:14.100 --> 00:06:17.100
+Provavelmente porque eu já tinha um RabbitMQ rodando.
+
+105
+00:06:17.100 --> 00:06:19.100
+Deixa eu fazer o seguinte.
+
+106
+00:06:20.100 --> 00:06:22.100
+containerName barra RabbitMQ.
+
+107
+00:06:22.100 --> 00:06:25.100
+Então, eu vou fazer um docker remove RabbitMQ.
+
+108
+00:06:25.100 --> 00:06:27.100
+Eu acho que agora eu consigo rodar.
+
+109
+00:06:27.100 --> 00:06:28.100
+Perfeito, olha só.
+
+110
+00:06:28.100 --> 00:06:30.100
+Rodou o meu container do RabbitMQ.
+
+111
+00:06:30.100 --> 00:06:32.100
+Deu o id do meu container.
+
+112
+00:06:32.100 --> 00:06:34.100
+Eu posso dar um docker ps.
+
+113
+00:06:34.100 --> 00:06:35.100
+Vejo que ele está rodando aqui.
+
+114
+00:06:35.100 --> 00:06:39.100
+E agora eu vou acessar a porta 5672.
+
+115
+00:06:39.100 --> 00:06:43.100
+Ou melhor, localhost 15672.
+
+116
+00:06:43.100 --> 00:06:46.100
+E você vai ver que você vai ter uma interface aqui bonitinha.
+
+117
+00:06:46.100 --> 00:06:47.100
+E eu vou...
+
+118
+00:06:47.100 --> 00:06:49.100
+A senha por padrão é guest.
+
+119
+00:06:49.100 --> 00:06:50.100
+E guest, tá bom?
+
+120
+00:06:50.100 --> 00:06:52.100
+Então, o mesmo usuário e senha.
+
+121
+00:06:53.100 --> 00:06:55.100
+E aqui a gente tem o nosso RabbitMQ rodando, finalmente.
+
+122
+00:06:55.100 --> 00:06:58.100
+E aí você vai ver que, se a gente vier em Queues, por exemplo,
+
+123
+00:06:58.100 --> 00:07:00.100
+não tem nada, certo?
+
+124
+00:07:00.100 --> 00:07:03.100
+Eu posso até vir aqui e criar uma fila manualmente.
+
+125
+00:07:03.100 --> 00:07:04.100
+Mas não é o que eu quero fazer.
+
+126
+00:07:04.100 --> 00:07:06.100
+O que é que eu quero fazer?
+
+127
+00:07:06.100 --> 00:07:08.100
+Eu quero disparar um evento.
+
+128
+00:07:08.100 --> 00:07:12.100
+Inclusive, vamos ver se a gente já estava criando esse RabbitMQ.
+
+129
+00:07:12.100 --> 00:07:14.100
+Lá no nosso message bus.
+
+130
+00:07:14.100 --> 00:07:15.100
+Beleza, já está aqui, né?
+
+131
+00:07:15.100 --> 00:07:17.100
+Maravilha.
+
+132
+00:07:17.100 --> 00:07:19.100
+Então, na verdade, eu quero disparar o meu evento.
+
+133
+00:07:19.100 --> 00:07:22.100
+E esse evento é disparado a partir desse patch aqui, tá bom?
+
+134
+00:07:22.100 --> 00:07:26.100
+E verificar que esse evento está realmente chegando lá no nosso RabbitMQ.
+
+135
+00:07:26.100 --> 00:07:28.100
+Então, eu vou fazer esse patch.
+
+136
+00:07:28.100 --> 00:07:29.100
+Deu 200.
+
+137
+00:07:29.100 --> 00:07:31.100
+Vamos olhar o nosso terminal da aplicação.
+
+138
+00:07:31.100 --> 00:07:32.100
+Então, cadê?
+
+139
+00:07:32.100 --> 00:07:33.100
+Aqui, ó.
+
+140
+00:07:33.100 --> 00:07:35.100
+Publish event.
+
+141
+00:07:35.100 --> 00:07:37.100
+Áudio, vídeo, mídia.
+
+142
+00:07:37.100 --> 00:07:41.100
+E agora ele falou, sent esse cara aqui para a fila.
+
+143
+00:07:41.100 --> 00:07:44.100
+E esse sent já está dentro desse nosso RabbitMQ, certo?
+
+144
+00:07:44.100 --> 00:07:46.100
+Então, será que ele realmente foi?
+
+145
+00:07:46.100 --> 00:07:48.100
+Vamos ver aqui no nosso Google Chrome.
+
+146
+00:07:48.100 --> 00:07:49.100
+Olha só.
+
+147
+00:07:49.100 --> 00:07:51.100
+Ele já criou a fila videos.new.
+
+148
+00:07:51.100 --> 00:07:55.100
+E se a gente enviar aqui, você vai ver que ele tem o status direitinho da fila que foi...
+
+149
+00:07:55.100 --> 00:07:56.100
+Queues, né?
+
+150
+00:07:56.100 --> 00:07:57.100
+Foi enviada para...
+
+151
+00:07:57.100 --> 00:07:59.100
+Da fila, não da mensagem, que foi enviada para a fila.
+
+152
+00:07:59.100 --> 00:08:02.100
+E aqui embaixo, deixa eu minimizar.
+
+153
+00:08:02.100 --> 00:08:03.100
+Vai ter um Get Message.
+
+154
+00:08:03.100 --> 00:08:07.100
+Você pode clicar e ver exatamente a mensagem que chegou.
+
+155
+00:08:07.100 --> 00:08:08.100
+Olha só.
+
+156
+00:08:08.100 --> 00:08:10.100
+Exatamente o payload que a gente tinha.
+
+157
+00:08:10.100 --> 00:08:11.100
+Então, é isso, galera.
+
+158
+00:08:11.100 --> 00:08:14.100
+Agora a gente já consegue enviar uma mensagem para o RabbitMQ.
+
+159
+00:08:14.100 --> 00:08:15.100
+Tá bom?
+
+160
+00:08:15.100 --> 00:08:17.100
+Teoricamente, ou na verdade, na prática,
+
+161
+00:08:17.100 --> 00:08:20.100
+quando a gente integrar o nosso projeto todo com o nosso encoder,
+
+162
+00:08:20.100 --> 00:08:25.100
+ele estaria escutando ou observando essa fila do mesmo servidor RabbitMQ
+
+163
+00:08:25.100 --> 00:08:27.100
+e conseguiria ver essa mensagem que chegou aqui.
+
+164
+00:08:27.100 --> 00:08:32.100
+Então, ele saberia que é para buscar o vídeo nesse path.
+
+165
+00:08:32.100 --> 00:08:35.100
+E ele sabe que é um vídeo e sabe qual é a UID dessa entidade também
+
+166
+00:08:35.100 --> 00:08:41.100
+para depois fazer a codificação, o encode dele e retornar essa mensagem para a gente.
+
+167
+00:08:41.100 --> 00:08:44.100
+Mas, por enquanto, está bom demais e vamos seguir para a próxima aula.
+
+168
+00:08:45.100 --> 00:08:46.100
+Até a próxima aula.
+

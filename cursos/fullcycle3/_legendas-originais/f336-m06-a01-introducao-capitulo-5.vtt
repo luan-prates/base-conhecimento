@@ -1,0 +1,306 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.000
+Opa! Fala pessoal, tudo bom? Seja muito bem-vindo e muito bem-vinda a mais uma aula
+
+2
+00:00:04.000 --> 00:00:07.700
+e a mais um capítulo. A gente entra então no nosso capítulo 5 aí.
+
+3
+00:00:07.700 --> 00:00:12.000
+A gente segue, né, criando aí o microserviço que vai ser o admin do catálogo de vídeos,
+
+4
+00:00:12.000 --> 00:00:15.200
+o back-end do admin do catálogo de vídeos, a gente segue nele.
+
+5
+00:00:15.200 --> 00:00:20.200
+E agora a gente entra aí na parte da API, a gente segue na camada de interface adapters,
+
+6
+00:00:20.200 --> 00:00:24.400
+porém, agora a gente vai para outra ponta do interface adapters, a API, que é onde
+
+7
+00:00:24.400 --> 00:00:28.800
+entram as requests, é o cadê que conversa com o nosso user case, traduz as requests
+
+8
+00:00:28.800 --> 00:00:34.200
+que vêm para HTTP para os DTOs que o nosso user case precisa, e faz o inverso também, né,
+
+9
+00:00:34.200 --> 00:00:38.000
+traduz a resposta com o IDTO para o que o nosso cliente precisa.
+
+10
+00:00:38.000 --> 00:00:41.800
+Então é esse carinha aí que a gente vai estar atacando nesse capítulo, beleza?
+
+11
+00:00:41.800 --> 00:00:45.000
+Bom, vamos seguir aqui um pouquinho. Aqui é só para a gente se situar, né,
+
+12
+00:00:45.000 --> 00:00:47.600
+onde a gente está aí na Clean Architecture, o que a gente vai fazer?
+
+13
+00:00:47.600 --> 00:00:52.800
+A gente estava aqui nos gateways, né, os gateways de banco de dados ou os repositórios, né,
+
+14
+00:00:52.800 --> 00:00:56.800
+porque na verdade o gateway é bem genético, repositório já tem um significado para o domínio
+
+15
+00:00:56.800 --> 00:01:02.200
+muito mais específico, né, mas o repositório de certa forma é um gateway para o banco de dados.
+
+16
+00:01:02.200 --> 00:01:05.600
+Então a gente implementou aqui os nossos repositórios, as nossas questões de infra,
+
+17
+00:01:05.600 --> 00:01:09.600
+de persistência ali, e agora a gente vai para essa ponta aqui, os controllers,
+
+18
+00:01:09.600 --> 00:01:12.600
+que ainda são a camada verdinha, né, que é a nossa interface adapters,
+
+19
+00:01:12.600 --> 00:01:17.000
+que é os carinhas que, poxa, vai bater aqui uma requisição web e vai chegar nele, né,
+
+20
+00:01:17.000 --> 00:01:21.200
+ele vai traduzir, na verdade o próprio .NET já traduz o JSON para a gente ali,
+
+21
+00:01:21.200 --> 00:01:24.600
+o payload, né, todas as questões de infra, ele já recebe um objeto,
+
+22
+00:01:24.600 --> 00:01:28.200
+e aí o que a gente vai precisar fazer vai ser eventualmente mapear esse objeto
+
+23
+00:01:28.200 --> 00:01:32.600
+para os objetivos que a gente precisa aqui, ou simplesmente chamar aqui os nossos use cases
+
+24
+00:01:32.600 --> 00:01:36.800
+e depois também mapear o retorno aí para algo que faça sentido para o nosso client, né,
+
+25
+00:01:36.800 --> 00:01:39.000
+para quem chamou a gente aí, beleza?
+
+26
+00:01:39.000 --> 00:01:42.600
+Então é aqui que a gente está, é aqui que a gente vai atacar os controllers, né,
+
+27
+00:01:42.600 --> 00:01:46.400
+as questões de API aí, a gente vai fazer bastante coisa legal,
+
+28
+00:01:46.400 --> 00:01:52.400
+vai envolver questões de filtro de exception, né, global, para pegar todas as exceptions,
+
+29
+00:01:52.400 --> 00:01:56.800
+também vai envolver bastante coisinhas legais aí, vai envolver alguns mapeamentos também aqui,
+
+30
+00:01:56.800 --> 00:02:01.800
+vai envolver algumas questões interessantes, por exemplo, né, nessa situação nossa hipotética aqui,
+
+31
+00:02:01.800 --> 00:02:06.000
+digamos que a gente está desenvolvendo para uma aplicação que já existe,
+
+32
+00:02:06.000 --> 00:02:10.000
+e de fato é o que está acontecendo, a gente está desenvolvendo para um front-end que já existe,
+
+33
+00:02:10.000 --> 00:02:15.600
+e esse front-end que já existe, que é o nosso front-end do admin que está atrás dos vídeos,
+
+34
+00:02:15.600 --> 00:02:19.000
+ele já se prepara para receber alguns payloads, né,
+
+35
+00:02:19.000 --> 00:02:21.800
+ele já está preparado para receber alguns tipos de payloads,
+
+36
+00:02:21.800 --> 00:02:26.200
+e para a gente, que é o de .NET, vai ser alguns payloads um pouquinho diferentes, por quê?
+
+37
+00:02:26.200 --> 00:02:29.400
+Porque não vai ser camel case, como a gente é acostumado, né,
+
+38
+00:02:29.400 --> 00:02:32.800
+a responder as nossas APIs com camel case, pascal case,
+
+39
+00:02:32.800 --> 00:02:38.600
+na verdade o payload vai ser sneak case, né, que vai ser aquele separado por underline, tudo minúsculo,
+
+40
+00:02:38.600 --> 00:02:43.200
+então vai ser legal que a gente vai criar alguns mappers aí de JSON, né,
+
+41
+00:02:43.200 --> 00:02:49.000
+alguns carinhas aí para transformar o JSON que a gente usa no dia-a-dia,
+
+42
+00:02:49.000 --> 00:02:54.200
+que é o JSON DPU do .NET, né, que é o JSON que transforma em pascal case ali,
+
+43
+00:02:54.200 --> 00:02:58.200
+a gente vai transformar esse carinha, a gente vai criar um novo carinha, na verdade,
+
+44
+00:02:58.200 --> 00:03:03.200
+que transforma em sneak case, então a gente vai acabar recebendo sneak case e respondendo sneak case.
+
+45
+00:03:03.200 --> 00:03:07.600
+E aqui é um exemplo, né, de algo que vai acontecer bastante, né, no dia-a-dia de trabalho aí,
+
+46
+00:03:07.600 --> 00:03:09.800
+acontece no meu dia-a-dia de trabalho bastante,
+
+47
+00:03:09.800 --> 00:03:12.400
+poxa, eu prefiro responder de certa maneira,
+
+48
+00:03:12.400 --> 00:03:16.400
+mas eventualmente eu vou trabalhar com um sistema, vou trabalhar com API, vou trabalhar com client,
+
+49
+00:03:16.400 --> 00:03:20.000
+que já é opinado ali, ele já espera receber de certa forma.
+
+50
+00:03:20.000 --> 00:03:25.800
+E, até aqui trazendo, né, o controller é exatamente o cara específico para fazer isso, né,
+
+51
+00:03:25.800 --> 00:03:29.400
+porque, por exemplo, o nosso user case responde um DTO,
+
+52
+00:03:29.400 --> 00:03:33.200
+e aí o controller vai pegar esse DTO e vai mapear do jeito que o client precisa.
+
+53
+00:03:33.200 --> 00:03:36.800
+Ah, o client precisa de sneak case? Ele vai fazer isso? Beleza.
+
+54
+00:03:36.800 --> 00:03:40.800
+Outra coisinha também, que a gente vai ter algumas questões aí no nosso payload,
+
+55
+00:03:40.800 --> 00:03:43.800
+que vão divergir um pouquinho do padrão que a gente,
+
+56
+00:03:43.800 --> 00:03:46.600
+que muitas vezes a gente vê algumas aplicações, né, e, novamente,
+
+57
+00:03:46.600 --> 00:03:51.000
+é algo que acontece no dia-a-dia, é algo aqui que vai acontecer aqui no nosso projeto,
+
+58
+00:03:51.000 --> 00:03:56.400
+porque o nosso front-end, ele já espera receber dois, na verdade, o payload de resposta,
+
+59
+00:03:56.400 --> 00:04:00.800
+ele espera receber dois carinhas, né, um mera e um deira.
+
+60
+00:04:00.800 --> 00:04:07.200
+O mera são os metadados ali do nosso payload, e o deira são, de fato, os dados do nosso payload.
+
+61
+00:04:07.200 --> 00:04:10.600
+Então, vai acabar, aí a gente já viu que a gente vai ter algumas divergências, né,
+
+62
+00:04:10.600 --> 00:04:13.400
+do que a gente vê muito aí sendo o default, né, do próprio .NET,
+
+63
+00:04:13.400 --> 00:04:17.800
+que é responder como passar o case, o camel case, e também responder direto, né,
+
+64
+00:04:17.800 --> 00:04:22.800
+no payload o objeto, né, e aqui a gente vai ter dois carinhas, o mera e o deira, aí,
+
+65
+00:04:22.800 --> 00:04:25.000
+porque o nosso front-end espera receber um mera.
+
+66
+00:04:25.000 --> 00:04:30.000
+Por exemplo, o mera, nas questões de paginação, os metadados são, tipo,
+
+67
+00:04:30.000 --> 00:04:32.600
+a página em que eu estou, a quantidade de itens que eu tenho,
+
+68
+00:04:32.600 --> 00:04:38.600
+e aí o deira são os itens, de fato, né, os dados ali são os itens, de fato, que eu retornei.
+
+69
+00:04:38.600 --> 00:04:42.000
+Então, vai ser um mapeamento aí também para a gente fazer, vai ser algo legal,
+
+70
+00:04:42.000 --> 00:04:45.200
+e vai ser algo legal que a gente vai demonstrar como que a gente pode,
+
+71
+00:04:45.200 --> 00:04:50.800
+igual, o nosso front-end precisa disso, mas o nosso user case não tem nada a ver com o que o front-end precisa.
+
+72
+00:04:50.800 --> 00:04:55.400
+Então, a gente vai isolar, de fato, na camada onde esse tipo de transformação tem que ser isolada,
+
+73
+00:04:55.400 --> 00:04:59.800
+que é a camada que faz a tradução do que entra para o nosso user case e do que sai.
+
+74
+00:04:59.800 --> 00:05:04.600
+Então, é isso aí que a gente vai fazer, e vai ser um ótimo exemplo aí de algumas coisinhas assim, beleza?
+
+75
+00:05:04.600 --> 00:05:09.000
+Bom, então vamos lá, espero que vocês gostem, está sendo um prazer estar aqui com vocês,
+
+76
+00:05:09.000 --> 00:05:12.000
+e até a próxima aula. Abração, hein? Valeu!
+

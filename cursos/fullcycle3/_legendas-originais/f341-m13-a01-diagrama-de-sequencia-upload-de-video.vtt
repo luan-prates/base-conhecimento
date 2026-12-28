@@ -1,0 +1,850 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.000
+Chegamos, finalmente, no nosso módulo de fazer o upload de um vídeo.
+
+2
+00:00:05.000 --> 00:00:09.000
+Então, até agora, a gente só criou aquela entidade vídeo, ou o nosso agregado,
+
+3
+00:00:09.000 --> 00:00:12.500
+mas a gente não tem nenhum arquivo de mídia adicionado a ele ainda.
+
+4
+00:00:12.500 --> 00:00:16.000
+Então, a gente vai sempre, pra tentar diferenciar quando falar de vídeo e vídeo,
+
+5
+00:00:16.000 --> 00:00:20.000
+a gente vai tentar sempre falar vídeo, a entidade, e vídeo mídia, ou a mídia,
+
+6
+00:00:20.000 --> 00:00:24.000
+que é o arquivo de mídia adicionado àquela entidade, tá bom?
+
+7
+00:00:24.000 --> 00:00:27.000
+E, pra começar aqui, eu queria mostrar pra vocês esse diagrama,
+
+8
+00:00:27.000 --> 00:00:32.000
+que é um diagrama de sequência. Eu acho que ele é muito útil pra visualizar o fluxo da sua aplicação.
+
+9
+00:00:32.000 --> 00:00:36.000
+Inclusive, ele foi feito utilizando essa ferramenta aqui, o Mermaid.
+
+10
+00:00:36.000 --> 00:00:39.000
+Eu acredito que tá meio pequeno, aqui é difícil de dar zoom,
+
+11
+00:00:39.000 --> 00:00:41.500
+mas, enfim, recomendo que vocês deem uma olhada nesse site depois,
+
+12
+00:00:41.500 --> 00:00:45.000
+porque facilita muito pra criar um diagrama de sequência, tá vendo?
+
+13
+00:00:45.000 --> 00:00:49.000
+Você pode ver aqui que eu coloquei um texto, e ele gera esse diagrama aqui do lado direito,
+
+14
+00:00:49.000 --> 00:00:53.000
+olha só, que é o mesmo diagrama que a gente tá vendo aqui.
+
+15
+00:00:53.000 --> 00:00:55.500
+Então, vamos dar uma olhadinha no que a gente vai fazer nesse módulo,
+
+16
+00:00:55.500 --> 00:00:59.500
+e, na verdade, até um spoiler do que vamos ver no próximo módulo, tá bom?
+
+17
+00:00:59.500 --> 00:01:04.500
+Então, aqui, a gente tem o nosso cliente, e a gente já implementou essa primeira parte, né,
+
+18
+00:01:04.500 --> 00:01:09.500
+que é o cliente, deixa eu colocar um zoom aqui mais consistente, botar em 250%.
+
+19
+00:01:09.500 --> 00:01:13.500
+A gente tem o nosso cliente, que ele fez um post para vídeos, certo?
+
+20
+00:01:13.500 --> 00:01:16.500
+E ele criava um vídeo não publicado ainda, por quê?
+
+21
+00:01:16.500 --> 00:01:20.500
+Porque ele só criou aquele vídeo, digamos assim, com os metadados dele,
+
+22
+00:01:20.500 --> 00:01:24.500
+com o título, os cast members, qual gênero, categoria e tudo mais,
+
+23
+00:01:24.500 --> 00:01:27.500
+mas ele ainda não tem um arquivo de mídia adicionado.
+
+24
+00:01:27.500 --> 00:01:30.500
+Então, não adianta nada, esse vídeo tá não publicado,
+
+25
+00:01:30.500 --> 00:01:33.500
+que é aquele atributo published, igual a falso.
+
+26
+00:01:33.500 --> 00:01:38.500
+E agora, depois desse post, ele tá aqui dizendo, olha, chama o createVideoUserCase,
+
+27
+00:01:38.500 --> 00:01:42.500
+que inclusive até tinha aqui, poderia ter uma setinha, depois eu ajeito isso, tá bom?
+
+28
+00:01:42.500 --> 00:01:45.500
+Então, createVideoUserCase vai chamar esse cara aqui,
+
+29
+00:01:45.500 --> 00:01:51.500
+e, por fim, ele vai criar um domain módulo, esse user case vai criar um domain módulo
+
+30
+00:01:51.500 --> 00:01:54.500
+e persistir esse domain módulo certinho, com o published como falso.
+
+31
+00:01:54.500 --> 00:01:59.500
+Agora, a gente tá nessa parte aqui, onde a gente vai atualizar o nosso vídeo,
+
+32
+00:01:59.500 --> 00:02:01.500
+que já existe, com uma mídia.
+
+33
+00:02:01.500 --> 00:02:05.500
+Então, eu vou criar um API de patch, por quê?
+
+34
+00:02:05.500 --> 00:02:07.500
+Porque eu não tô trocando todos os atributos daquela minha entidade,
+
+35
+00:02:07.500 --> 00:02:10.500
+eu quero adicionar um atributo àquela minha entidade,
+
+36
+00:02:10.500 --> 00:02:12.500
+que no caso vai ser um arquivo de mídia, tá bom?
+
+37
+00:02:12.500 --> 00:02:16.500
+Então, você vai ver que eu faço aqui uma barra vídeos id,
+
+38
+00:02:16.500 --> 00:02:18.500
+e eu vou passar também um arquivo binário,
+
+39
+00:02:18.500 --> 00:02:21.500
+a gente vai ver direitinho como fazer isso, inclusive utilizando o Postman,
+
+40
+00:02:21.500 --> 00:02:23.500
+tá bom? Vai ser bem interessante, que vai entender um pouquinho mais,
+
+41
+00:02:23.500 --> 00:02:27.500
+caso você nunca tenha feito, sobre como funciona upload de arquivos.
+
+42
+00:02:27.500 --> 00:02:31.500
+E a partir do momento que a gente faz esse patch, né, pro nosso servidor aqui,
+
+43
+00:02:31.500 --> 00:02:34.500
+o nosso servidor, no nosso caso a nossa API ou a nossa view,
+
+44
+00:02:34.500 --> 00:02:38.500
+vai inicializar ou iniciar o uploadVideoUserCase,
+
+45
+00:02:38.500 --> 00:02:40.500
+que vai ser esse nosso user case aqui,
+
+46
+00:02:40.500 --> 00:02:43.500
+que vai ser o user case principal que a gente vai trabalhar nesse módulo.
+
+47
+00:02:43.500 --> 00:02:46.500
+Então, esse user case vai fazer o upload,
+
+48
+00:02:46.500 --> 00:02:49.500
+deixa eu tentar ver se consigo mostrar o user case e a setinha ao mesmo tempo.
+
+49
+00:02:49.500 --> 00:02:53.500
+Ele vai fazer o upload do arquivo que vem, binário, para um storage,
+
+50
+00:02:53.500 --> 00:02:56.500
+e esse storage aqui a gente vai trabalhar com uma interface abstrata,
+
+51
+00:02:56.500 --> 00:03:00.500
+ele poderia ser um Google Cloud, poderia ser utilizando o Amazon ou algo assim,
+
+52
+00:03:00.500 --> 00:03:04.500
+e a gente vai trabalhar inclusive, vai implementar um storage em memória mesmo,
+
+53
+00:03:04.500 --> 00:03:06.500
+em memória não, em disco, tá bom?
+
+54
+00:03:06.500 --> 00:03:10.500
+Só pra facilitar aqui os nossos testes, nossa aplicação local.
+
+55
+00:03:10.500 --> 00:03:12.500
+E aí depois de fazer o upload pro storage,
+
+56
+00:03:12.500 --> 00:03:16.500
+ele vai persistir o vídeo e o audio-vídeo-mídia,
+
+57
+00:03:16.500 --> 00:03:20.500
+que é aquele value object associado à nossa entidade vídeo.
+
+58
+00:03:20.500 --> 00:03:24.500
+Então, muito padrão até agora, a única diferença é realmente essa chamada aqui pro storage,
+
+59
+00:03:24.500 --> 00:03:26.500
+que a gente vai ver, vai ser bem interessante,
+
+60
+00:03:26.500 --> 00:03:29.500
+e ele então persiste no nosso vídeo repository.
+
+61
+00:03:29.500 --> 00:03:31.500
+E por que é importante isso aqui?
+
+62
+00:03:31.500 --> 00:03:35.500
+Se você já fez o curso de DDD aqui da Full Cycle, ou até o de CleanArc,
+
+63
+00:03:35.500 --> 00:03:40.500
+a gente sempre bate nesse ponto de que a gente tem um repositório para cada agregado,
+
+64
+00:03:40.500 --> 00:03:45.500
+e não para cada entidade ou modelo, no nosso caso, que seria o audio-vídeo-model,
+
+65
+00:03:45.500 --> 00:03:46.500
+que é um value object.
+
+66
+00:03:46.500 --> 00:03:50.500
+Então a gente tem um repositório para o agregado vídeo,
+
+67
+00:03:50.500 --> 00:03:54.500
+e esse repositório, ele vai ser responsável por persistir no banco de dados,
+
+68
+00:03:54.500 --> 00:03:57.500
+seja como for que está sendo persistido, não interessa pro nosso caso de uso,
+
+69
+00:03:57.500 --> 00:04:01.500
+nem pro nosso domínio, ele que é responsável por fazer a persistência,
+
+70
+00:04:01.500 --> 00:04:04.500
+tanto do, digamos assim, o agregado, a entidade principal daquele agregado,
+
+71
+00:04:04.500 --> 00:04:07.500
+que é o nosso vídeo, quanto das entidades relacionadas,
+
+72
+00:04:07.500 --> 00:04:11.500
+como, por exemplo, um audio-vídeo-mídia representando o arquivo de vídeo,
+
+73
+00:04:11.500 --> 00:04:14.500
+ou representando o trailer, ou representando a imagem.
+
+74
+00:04:14.500 --> 00:04:17.500
+Então, tendo esse ponto aqui avisado já,
+
+75
+00:04:17.500 --> 00:04:21.500
+esse nosso use case, por fim, vai chamar o método do nosso domênio,
+
+76
+00:04:21.500 --> 00:04:23.500
+no nosso domênio-model, aqui em cima,
+
+77
+00:04:23.500 --> 00:04:28.500
+que é o método updateVideo com aquele audio-vídeo-mídia.
+
+78
+00:04:28.500 --> 00:04:29.500
+Então, no fim das contas, ele só vai falar,
+
+79
+00:04:29.500 --> 00:04:32.500
+olha, eu quero atualizar o vídeo que essa entidade tem.
+
+80
+00:04:32.500 --> 00:04:35.500
+Então eu passo o meu objeto aqui, o audio-vídeo-mídia,
+
+81
+00:04:35.500 --> 00:04:37.500
+e o interessante é que, até agora,
+
+82
+00:04:37.500 --> 00:04:40.500
+mesmo que eu já tenha adicionado agora um value object
+
+83
+00:04:40.500 --> 00:04:44.500
+representando o vídeo-mídia naquela minha entidade,
+
+84
+00:04:44.500 --> 00:04:47.500
+ele continua como published igual a falso.
+
+85
+00:04:47.500 --> 00:04:49.500
+Por quê? Porque na nossa plataforma,
+
+86
+00:04:49.500 --> 00:04:51.500
+um vídeo só é efetivamente publicado
+
+87
+00:04:51.500 --> 00:04:56.500
+depois que o arquivo de mídia dele foi codificado.
+
+88
+00:04:56.500 --> 00:04:58.500
+E aí entra a parte que a gente vai ver no próximo módulo,
+
+89
+00:04:58.500 --> 00:05:00.500
+mas eu queria te dar um pequeno spoiler aqui.
+
+90
+00:05:00.500 --> 00:05:02.500
+A gente vai ter o nosso agregado-vídeo
+
+91
+00:05:02.500 --> 00:05:05.500
+disparando o que a gente chama de domain event,
+
+92
+00:05:05.500 --> 00:05:09.500
+e esse evento aqui vai ser o audio-vídeo-mídia updated.
+
+93
+00:05:09.500 --> 00:05:12.500
+Então, basicamente, o domínio foi chamado,
+
+94
+00:05:12.500 --> 00:05:14.500
+o método dele, updateVideo.
+
+95
+00:05:14.500 --> 00:05:16.500
+O domínio sabe que, olha,
+
+96
+00:05:16.500 --> 00:05:19.500
+essa ação é uma ação importante para outras pessoas,
+
+97
+00:05:19.500 --> 00:05:22.500
+esse evento é um evento importante para outras pessoas,
+
+98
+00:05:22.500 --> 00:05:24.500
+outros observadores.
+
+99
+00:05:24.500 --> 00:05:26.500
+Então, o agregado dispara um evento,
+
+100
+00:05:26.500 --> 00:05:27.500
+esse evento de domínio, ou seja,
+
+101
+00:05:27.500 --> 00:05:29.500
+um evento que vem diretamente do nosso domain-model,
+
+102
+00:05:29.500 --> 00:05:32.500
+falando, olha, meu vídeo foi atualizado.
+
+103
+00:05:32.500 --> 00:05:35.500
+E aí a gente, mais uma vez, vai ver na próxima aula,
+
+104
+00:05:35.500 --> 00:05:36.500
+ou melhor, no próximo módulo,
+
+105
+00:05:36.500 --> 00:05:38.500
+que isso vai ser enviado para,
+
+106
+00:05:38.500 --> 00:05:39.500
+deixa eu tirar o zoom aqui um pouquinho,
+
+107
+00:05:39.500 --> 00:05:42.500
+o nosso RabbitMQDispatcher,
+
+108
+00:05:42.500 --> 00:05:45.500
+que vai ser basicamente o componente
+
+109
+00:05:45.500 --> 00:05:49.500
+que vai literalmente disparar um evento para a nossa fila,
+
+110
+00:05:49.500 --> 00:05:52.500
+e lá nessa fila, um outro serviço,
+
+111
+00:05:52.500 --> 00:05:54.500
+no nosso caso, o serviço encoder,
+
+112
+00:05:54.500 --> 00:05:55.500
+vai estar ouvindo isso,
+
+113
+00:05:55.500 --> 00:05:58.500
+ele vai observar eventos nessa nova fila,
+
+114
+00:05:58.500 --> 00:05:59.500
+vídeos new,
+
+115
+00:05:59.500 --> 00:06:01.500
+e lá, esse serviço separado do nosso,
+
+116
+00:06:01.500 --> 00:06:03.500
+ele vai fazer a codificação.
+
+117
+00:06:03.500 --> 00:06:06.500
+E por fim, depois que essa codificação foi feita,
+
+118
+00:06:06.500 --> 00:06:09.500
+a gente vai ter na nossa aplicação um consumer,
+
+119
+00:06:09.500 --> 00:06:11.500
+ou seja, alguém que vai estar ali observando eventos
+
+120
+00:06:11.500 --> 00:06:13.500
+para então fazer alguma coisa,
+
+121
+00:06:13.500 --> 00:06:14.500
+tomar alguma ação em cima disso,
+
+122
+00:06:14.500 --> 00:06:16.500
+também tem gente que gosta de chamar de handler,
+
+123
+00:06:16.500 --> 00:06:18.500
+aquele que handle algum evento,
+
+124
+00:06:18.500 --> 00:06:21.500
+a gente vai ter esse consumer rodando do nosso lado
+
+125
+00:06:21.500 --> 00:06:22.500
+ou escutando a fila,
+
+126
+00:06:22.500 --> 00:06:25.500
+ou melhor, escutando eventos na fila videos.converted,
+
+127
+00:06:25.500 --> 00:06:26.500
+por quê?
+
+128
+00:06:26.500 --> 00:06:28.500
+Porque é essa fila que o nosso codificador
+
+129
+00:06:28.500 --> 00:06:30.500
+joga ou dispara o novo evento.
+
+130
+00:06:30.500 --> 00:06:32.500
+Então, quando o novo evento chegar nessa fila,
+
+131
+00:06:32.500 --> 00:06:34.500
+a gente sabe que o novo vídeo foi convertido.
+
+132
+00:06:34.500 --> 00:06:38.500
+Então, esse nosso consumer vai processar esse vídeo recebido,
+
+133
+00:06:38.500 --> 00:06:39.500
+processar esse evento,
+
+134
+00:06:39.500 --> 00:06:42.500
+basicamente vai funcionar como se fosse uma view
+
+135
+00:06:42.500 --> 00:06:44.500
+recebendo um request do Django,
+
+136
+00:06:44.500 --> 00:06:45.500
+vai ser muito parecido.
+
+137
+00:06:45.500 --> 00:06:46.500
+Ele vai receber lá um payload,
+
+138
+00:06:46.500 --> 00:06:49.500
+vai transformar o payload nos inputs para um use case,
+
+139
+00:06:49.500 --> 00:06:51.500
+e vai chamar justamente esse use case aqui,
+
+140
+00:06:51.500 --> 00:06:53.500
+o process video use case.
+
+141
+00:06:54.500 --> 00:06:56.500
+E esse use case, por sua vez,
+
+142
+00:06:56.500 --> 00:06:59.500
+vai chamar o método process no nosso domain model,
+
+143
+00:06:59.500 --> 00:07:00.500
+tá bom?
+
+144
+00:07:00.500 --> 00:07:01.500
+A video.process,
+
+145
+00:07:01.500 --> 00:07:03.500
+passando agora qual o estado,
+
+146
+00:07:03.500 --> 00:07:04.500
+o status daquela mídia,
+
+147
+00:07:04.500 --> 00:07:06.500
+ela foi processada com sucesso ou não,
+
+148
+00:07:06.500 --> 00:07:07.500
+teve algum problema.
+
+149
+00:07:07.500 --> 00:07:09.500
+E caso tenha sido processado com sucesso,
+
+150
+00:07:09.500 --> 00:07:12.500
+vai finalmente passar qual que é a encoded location,
+
+151
+00:07:12.500 --> 00:07:14.500
+porque até agora a gente só tinha a raw location,
+
+152
+00:07:14.500 --> 00:07:16.500
+que era como se fosse a URL
+
+153
+00:07:16.500 --> 00:07:20.500
+de onde o nosso vídeo em formato cru.mp4 está,
+
+154
+00:07:20.500 --> 00:07:22.500
+e agora a gente tem a encoded location,
+
+155
+00:07:22.500 --> 00:07:25.500
+como que a nossa aplicação acessa o vídeo encoded,
+
+156
+00:07:25.500 --> 00:07:26.500
+codificado.
+
+157
+00:07:26.500 --> 00:07:28.500
+E agora sim a gente tem aqui,
+
+158
+00:07:28.500 --> 00:07:29.500
+publica-se completo,
+
+159
+00:07:29.500 --> 00:07:30.500
+o que significa isso?
+
+160
+00:07:30.500 --> 00:07:31.500
+Esse nosso domain model,
+
+161
+00:07:31.500 --> 00:07:33.500
+ele vai ter o método process,
+
+162
+00:07:33.500 --> 00:07:35.500
+que vai verificar essas coisas,
+
+163
+00:07:35.500 --> 00:07:36.500
+vai verificar, olha,
+
+164
+00:07:36.500 --> 00:07:37.500
+o status é completo?
+
+165
+00:07:37.500 --> 00:07:38.500
+Beleza, se for completo,
+
+166
+00:07:38.500 --> 00:07:40.500
+eu vou publicar esse vídeo,
+
+167
+00:07:40.500 --> 00:07:41.500
+chamando também o método lá,
+
+168
+00:07:41.500 --> 00:07:43.500
+self.publish,
+
+169
+00:07:43.500 --> 00:07:44.500
+para aí então,
+
+170
+00:07:44.500 --> 00:07:46.500
+deixar aquele vídeo disponível
+
+171
+00:07:46.500 --> 00:07:49.500
+para ser listado para os nossos usuários.
+
+172
+00:07:49.500 --> 00:07:51.500
+Só então aquele vídeo fica disponível.
+
+173
+00:07:51.500 --> 00:07:52.500
+E por fim,
+
+174
+00:07:52.500 --> 00:07:54.500
+acaba esse nosso grande,
+
+175
+00:07:54.500 --> 00:07:55.500
+digamos assim,
+
+176
+00:07:55.500 --> 00:07:57.500
+aqui a nossa vida do domain model acabou,
+
+177
+00:07:57.500 --> 00:07:59.500
+mas o nosso process feed use case
+
+178
+00:07:59.500 --> 00:08:02.500
+ainda precisa fazer a persistência daquele vídeo,
+
+179
+00:08:02.500 --> 00:08:04.500
+como praticamente todo use case aqui
+
+180
+00:08:04.500 --> 00:08:05.500
+que interage com os nossos modelos
+
+181
+00:08:05.500 --> 00:08:06.500
+ou nossos agregados,
+
+182
+00:08:06.500 --> 00:08:07.500
+ele no fim das contas
+
+183
+00:08:07.500 --> 00:08:09.500
+vai precisar fazer a persistência.
+
+184
+00:08:09.500 --> 00:08:10.500
+Por quê?
+
+185
+00:08:10.500 --> 00:08:11.500
+Porque a gente teve aqui, olha,
+
+186
+00:08:11.500 --> 00:08:13.500
+ações mutando ou mudando
+
+187
+00:08:13.500 --> 00:08:15.500
+a nossa entidade,
+
+188
+00:08:15.500 --> 00:08:16.500
+e por fim ele faz a persistência,
+
+189
+00:08:16.500 --> 00:08:17.500
+mais uma vez,
+
+190
+00:08:17.500 --> 00:08:19.500
+utilizando o vídeo repository.
+
+191
+00:08:19.500 --> 00:08:20.500
+E com isso,
+
+192
+00:08:20.500 --> 00:08:22.500
+a gente vai ter terminado
+
+193
+00:08:22.500 --> 00:08:24.500
+essa grande parte de upload de vídeo,
+
+194
+00:08:24.500 --> 00:08:25.500
+disparar eventos,
+
+195
+00:08:25.500 --> 00:08:26.500
+consumir eventos,
+
+196
+00:08:26.500 --> 00:08:27.500
+vai ser bem interessante
+
+197
+00:08:27.500 --> 00:08:28.500
+trabalhar daqui para frente,
+
+198
+00:08:28.500 --> 00:08:29.500
+tá bom?
+
+199
+00:08:29.500 --> 00:08:30.500
+A gente, mais uma vez,
+
+200
+00:08:30.500 --> 00:08:32.500
+vai andar cada vez mais rápido,
+
+201
+00:08:32.500 --> 00:08:34.500
+mas é claro que sempre que surgir alguma dúvida,
+
+202
+00:08:34.500 --> 00:08:35.500
+você pode perguntar,
+
+203
+00:08:35.500 --> 00:08:36.500
+você pode pedir ajuda,
+
+204
+00:08:36.500 --> 00:08:37.500
+você pode dar sugestões,
+
+205
+00:08:37.500 --> 00:08:38.500
+e como sempre,
+
+206
+00:08:38.500 --> 00:08:40.500
+eu vou deixar o código organizado lá
+
+207
+00:08:40.500 --> 00:08:41.500
+por branch no nosso repositório
+
+208
+00:08:41.500 --> 00:08:43.500
+para você ir acompanhando também.
+
+209
+00:08:43.500 --> 00:08:44.500
+Então, chega de diagrama,
+
+210
+00:08:44.500 --> 00:08:45.500
+chega de faladeira,
+
+211
+00:08:45.500 --> 00:08:46.500
+vamos partir para o código
+
+212
+00:08:46.500 --> 00:08:48.500
+e vejo vocês na próxima aula.
+

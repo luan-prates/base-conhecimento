@@ -1,0 +1,914 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.100
+Olá, pessoal. Sejam muito bem-vindos a mais uma aula aqui do nosso curso.
+
+2
+00:00:03.100 --> 00:00:07.400
+Nesta aula, nós iremos continuar trabalhando nas refatorações necessárias
+
+3
+00:00:07.400 --> 00:00:12.400
+para a criação dos testes end-to-end do nosso consumidor de eventos do serviço de encoder.
+
+4
+00:00:12.400 --> 00:00:17.100
+Eu gostaria só de voltar aqui na implementação que nós fizemos na aula anterior,
+
+5
+00:00:17.100 --> 00:00:19.200
+no nosso Custom Web Application Factory,
+
+6
+00:00:19.200 --> 00:00:22.900
+onde nós definimos o setup do RAPT MQ no momento
+
+7
+00:00:22.900 --> 00:00:27.600
+em que o nosso Web Host Builder chama o configo de serviços.
+
+8
+00:00:27.600 --> 00:00:31.400
+Então, neste momento, nós subimos o nosso RAPT MQ
+
+9
+00:00:31.400 --> 00:00:36.000
+para garantir que quando o consumidor de eventos começar a consumir os eventos,
+
+10
+00:00:36.000 --> 00:00:39.100
+nós já tenhamos o RAPT MQ totalmente configurado.
+
+11
+00:00:39.100 --> 00:00:43.900
+Perfeito. Nós queremos também, no momento em que nós finalizarmos os testes,
+
+12
+00:00:43.900 --> 00:00:48.100
+finalizarmos a execução dos testes que estão utilizando
+
+13
+00:00:48.100 --> 00:00:50.100
+esse Custom Web Application Factory,
+
+14
+00:00:50.100 --> 00:00:52.600
+essa instância de Custom Web Application Factory,
+
+15
+00:00:52.600 --> 00:00:56.900
+nós queremos que todos os recursos do RAPT MQ sejam excluídos
+
+16
+00:00:56.900 --> 00:00:58.900
+após a execução dos testes.
+
+17
+00:00:58.900 --> 00:01:02.200
+Porém, nós não temos controle sobre isso neste momento.
+
+18
+00:01:02.200 --> 00:01:04.200
+Da forma como está aqui,
+
+19
+00:01:04.200 --> 00:01:07.200
+será chamado dispose do Custom Web Application Factory,
+
+20
+00:01:07.200 --> 00:01:09.200
+porém, o .NET que controlará
+
+21
+00:01:09.200 --> 00:01:13.200
+e que definirá o momento em que o dispose será chamado.
+
+22
+00:01:13.200 --> 00:01:15.900
+Nós podemos contornar isso, pessoal, da seguinte forma.
+
+23
+00:01:15.900 --> 00:01:17.900
+Nós sabemos que a fixture
+
+24
+00:01:17.900 --> 00:01:23.900
+ela é destruída, ou seja, o método dispose de uma fixture é chamada
+
+25
+00:01:23.900 --> 00:01:27.400
+no momento em que os testes vinculados a ela são executados.
+
+26
+00:01:27.400 --> 00:01:29.400
+Isso nós sabemos. O XUnit
+
+27
+00:01:29.400 --> 00:01:33.900
+se certifica de que o dispose é chamado quando os testes se finalizam.
+
+28
+00:01:33.900 --> 00:01:35.900
+Então, nós podemos fazer o seguinte.
+
+29
+00:01:35.900 --> 00:01:40.900
+Na base fixture, que é a fixture que todas as outras fixtures herdam,
+
+30
+00:01:40.900 --> 00:01:45.900
+nós vamos implementar a interface idisposable.
+
+31
+00:01:47.400 --> 00:01:51.900
+E nós iremos aqui trabalhar no método dispose simplesmente fazendo o seguinte.
+
+32
+00:01:51.900 --> 00:01:54.900
+Chamando a nossa instância de WebAppFactory
+
+33
+00:01:54.900 --> 00:01:56.900
+e dando um dispose.
+
+34
+00:01:56.900 --> 00:02:02.900
+Dessa forma, nós garantimos que o disposeAsync que nós implementamos é chamado.
+
+35
+00:02:02.900 --> 00:02:04.900
+Como que eu sei disso, pessoal?
+
+36
+00:02:04.900 --> 00:02:08.900
+Bom, aqui no dispose do WebAppFactory
+
+37
+00:02:08.900 --> 00:02:10.900
+nós temos a chamada do método dispose
+
+38
+00:02:10.900 --> 00:02:14.900
+e nós temos aqui o disposeAsync sendo chamado,
+
+39
+00:02:14.900 --> 00:02:16.900
+que é exatamente o que nós implementamos,
+
+40
+00:02:16.900 --> 00:02:20.900
+o que nós temos o override aqui no Custom Web Application Factory.
+
+41
+00:02:20.900 --> 00:02:25.900
+Perfeito. Então, nós já temos aqui uma das pendências já concluídas.
+
+42
+00:02:25.900 --> 00:02:27.900
+Uma outra pendência que nós temos, pessoal,
+
+43
+00:02:27.900 --> 00:02:30.900
+é que além de nós criarmos a fila VideoCreated,
+
+44
+00:02:30.900 --> 00:02:32.900
+nós precisamos também criar a fila VideoEncoded.
+
+45
+00:02:32.900 --> 00:02:34.900
+Agora, nós estamos tratando com duas filas.
+
+46
+00:02:34.900 --> 00:02:38.900
+Nós estamos trabalhando com a fila que o serviço de encoder ouve
+
+47
+00:02:38.900 --> 00:02:41.900
+e que nós publicamos nela através da nossa Exchange,
+
+48
+00:02:41.900 --> 00:02:44.900
+que possui um bind para essa fila.
+
+49
+00:02:44.900 --> 00:02:47.900
+Porém, nós vamos trabalhar agora com o consumidor de eventos.
+
+50
+00:02:47.900 --> 00:02:52.900
+E esse consumidor de eventos irá ouvir os eventos da fila VideoEncodedQueue.
+
+51
+00:02:52.900 --> 00:02:54.900
+Nós precisamos trabalhar também com essa fila,
+
+52
+00:02:54.900 --> 00:02:56.900
+portanto, ela já precisa ser criada.
+
+53
+00:02:56.900 --> 00:02:59.900
+Beleza. Nós iremos, então, fazer o seguinte.
+
+54
+00:02:59.900 --> 00:03:02.900
+Ao invés de nós definirmos aqui uma constante,
+
+55
+00:03:02.900 --> 00:03:04.900
+como nós temos para VideoCreatedQueue,
+
+56
+00:03:04.900 --> 00:03:08.900
+nós vamos obter o nome dessa fila através do nosso arquivo de configurações,
+
+57
+00:03:08.900 --> 00:03:10.900
+portanto, através do RedMQConfiguration.
+
+58
+00:03:10.900 --> 00:03:12.900
+Nós iremos definindo uma propriedade aqui,
+
+59
+00:03:12.900 --> 00:03:17.900
+chamada VideoEncodedQueue.
+
+60
+00:03:20.900 --> 00:03:21.900
+GetSet.
+
+61
+00:03:21.900 --> 00:03:26.900
+E bom, vocês podem se perguntar por que nós também não definimos aqui a VideoCreatedQueue.
+
+62
+00:03:26.900 --> 00:03:31.900
+E o motivo é porque a nossa aplicação não precisa conhecer a VideoCreatedQueue.
+
+63
+00:03:31.900 --> 00:03:35.900
+A nossa aplicação, para publicar eventos, precisa conhecer somente a Exchange.
+
+64
+00:03:35.900 --> 00:03:39.900
+E dependendo da RoutingKey que nós utilizamos para publicar este evento,
+
+65
+00:03:39.900 --> 00:03:43.900
+o próprio RedMQ fará o direcionamento dessa mensagem para a fila correta.
+
+66
+00:03:43.900 --> 00:03:49.900
+Então, VideoCreatedQueue não é uma fila que a nossa aplicação precisa conhecer.
+
+67
+00:03:49.900 --> 00:03:52.900
+Os nossos testes precisam conhecer, porque nós estamos simulando o cenário real.
+
+68
+00:03:52.900 --> 00:03:54.900
+Porém, a nossa aplicação não.
+
+69
+00:03:54.900 --> 00:03:58.900
+Já a fila VideoEncodedQueue é a fila que o nosso consumidor irá utilizar
+
+70
+00:03:58.900 --> 00:04:00.900
+para receber todos os eventos.
+
+71
+00:04:00.900 --> 00:04:03.900
+Então, é por isso que nós definimos aqui no RedMQConfiguration.
+
+72
+00:04:03.900 --> 00:04:07.900
+E este valor, ele virá através do nosso AppSettings.
+
+73
+00:04:07.900 --> 00:04:12.900
+Então, nós já vamos definir aqui o valor dessa fila dentro do AppSettings
+
+74
+00:04:12.900 --> 00:04:13.900
+do nosso projeto End-to-End.
+
+75
+00:04:13.900 --> 00:04:16.900
+Depois nós definimos ali para o nosso ambiente de desenvolvimento.
+
+76
+00:04:16.900 --> 00:04:20.900
+Porém, para o ambiente de testes, nós já vamos definir como sendo
+
+77
+00:04:20.900 --> 00:04:24.900
+Video.Encoded.Queue.
+
+78
+00:04:24.900 --> 00:04:27.900
+Seguindo o padrão que nós sempre seguimos até aqui.
+
+79
+00:04:28.900 --> 00:04:32.900
+Perfeito, nós já temos aqui acesso ao VideoEncodedQueue.
+
+80
+00:04:32.900 --> 00:04:36.900
+E dessa forma, nós podemos trabalhar no setup RedMQ
+
+81
+00:04:36.900 --> 00:04:40.900
+duplicando essas duas linhas de código, QueueDeclare e QueueBind.
+
+82
+00:04:40.900 --> 00:04:51.900
+Porém, agora nós vamos criar RedMQConfiguration.VideoEncodedQueue.
+
+83
+00:04:51.900 --> 00:04:55.900
+E nós faremos um bind dessa mesma fila com a mesma Exchange,
+
+84
+00:04:55.900 --> 00:04:57.900
+porém agora com uma outra RoutingKey.
+
+85
+00:04:57.900 --> 00:04:58.900
+Então, nós faremos o seguinte.
+
+86
+00:04:58.900 --> 00:05:01.900
+Vamos reanomear essa RoutingKey que nós utilizamos até aqui,
+
+87
+00:05:02.900 --> 00:05:06.900
+para VideoCreatedRoutingKey,
+
+88
+00:05:06.900 --> 00:05:09.900
+porque nós precisamos de uma outra RoutingKey,
+
+89
+00:05:09.900 --> 00:05:12.900
+que seria a VideoEncodedRoutingKey.
+
+90
+00:05:12.900 --> 00:05:15.900
+Vamos ajustar o valor dela para VideoEncoded.
+
+91
+00:05:15.900 --> 00:05:18.900
+Perfeito, e agora basta nós referenciarmos ela aqui.
+
+92
+00:05:18.900 --> 00:05:22.900
+VideoEncodedRoutingKey.
+
+93
+00:05:22.900 --> 00:05:24.900
+Vamos só dar uma quebra de linha aqui,
+
+94
+00:05:24.900 --> 00:05:26.900
+para melhorar um pouco a visibilidade.
+
+95
+00:05:28.900 --> 00:05:29.900
+Beleza.
+
+96
+00:05:29.900 --> 00:05:32.900
+E agora nós temos também que excluir essa fila,
+
+97
+00:05:32.900 --> 00:05:34.900
+e excluir esse bind.
+
+98
+00:05:34.900 --> 00:05:37.900
+Então, nós duplicaremos essas duas linhas de código aqui
+
+99
+00:05:37.900 --> 00:05:39.900
+no método TER da RedMQ.
+
+100
+00:05:40.900 --> 00:05:42.900
+Porém agora, dando um bind na fila
+
+101
+00:05:42.900 --> 00:05:45.900
+RedMQConfiguration.VideoEncodedQueue.
+
+102
+00:05:47.900 --> 00:05:49.900
+Excluindo essa mesma fila depois,
+
+103
+00:05:49.900 --> 00:05:54.900
+porém aqui um bind precisa ser na RoutingKey.VideoEncodedRoutingKey.
+
+104
+00:05:55.900 --> 00:05:56.900
+E é isso, pessoal.
+
+105
+00:05:56.900 --> 00:05:58.900
+Esses dois métodos aqui já estão ajustados
+
+106
+00:05:58.900 --> 00:06:00.900
+da forma como nós gostaríamos,
+
+107
+00:06:00.900 --> 00:06:03.900
+da forma como nós precisávamos.
+
+108
+00:06:03.900 --> 00:06:07.900
+Agora, eu gostaria também de alterar algo aqui com vocês.
+
+109
+00:06:07.900 --> 00:06:10.900
+Nós temos aqui na nossa VideoBaseFixture
+
+110
+00:06:11.900 --> 00:06:15.900
+o ReadMessagesFromRedMQ,
+
+111
+00:06:15.900 --> 00:06:17.900
+que nós estamos utilizando
+
+112
+00:06:17.900 --> 00:06:22.900
+lá no nosso teste UploadVideo.
+
+113
+00:06:22.900 --> 00:06:25.900
+Então, após nós chamarmos a nossa API,
+
+114
+00:06:25.900 --> 00:06:27.900
+o nosso endpoint que faz o upload de mídia,
+
+115
+00:06:27.900 --> 00:06:29.900
+nós lemos a mensagem do RedMQ
+
+116
+00:06:29.900 --> 00:06:32.900
+para verificar se de fato o RedMQ está sendo notificado
+
+117
+00:06:32.900 --> 00:06:34.900
+após o upload de vídeo.
+
+118
+00:06:35.900 --> 00:06:36.900
+Perfeito.
+
+119
+00:06:36.900 --> 00:06:37.900
+Nós temos esse método,
+
+120
+00:06:37.900 --> 00:06:39.900
+mas eu gostaria de alterar essa classe
+
+121
+00:06:39.900 --> 00:06:40.900
+para agora termos um outro método
+
+122
+00:06:40.900 --> 00:06:43.900
+que nós também vamos utilizar lá nos nossos testes,
+
+123
+00:06:44.900 --> 00:06:46.900
+que seria o método
+
+124
+00:06:46.900 --> 00:06:52.900
+PurgeRedMQKills.
+
+125
+00:06:54.900 --> 00:06:56.900
+Este método fará o seguinte, pessoal.
+
+126
+00:06:56.900 --> 00:06:59.900
+Vamos obter aqui o Channel,
+
+127
+00:07:01.900 --> 00:07:03.900
+o Channel do RedMQ,
+
+128
+00:07:03.900 --> 00:07:06.900
+através do nosso WebAppFactory,
+
+129
+00:07:06.900 --> 00:07:08.900
+RedMQ Channel, perfeito.
+
+130
+00:07:08.900 --> 00:07:11.900
+E nós vamos chamar o método KillPurge,
+
+131
+00:07:11.900 --> 00:07:13.900
+que limpa uma fila.
+
+132
+00:07:13.900 --> 00:07:16.900
+Se porventura houverem mensagens dentro dessa fila,
+
+133
+00:07:16.900 --> 00:07:18.900
+essa fila será limpa,
+
+134
+00:07:18.900 --> 00:07:20.900
+todas as mensagens serão excluídas.
+
+135
+00:07:20.900 --> 00:07:22.900
+Nós daremos o Purge
+
+136
+00:07:22.900 --> 00:07:25.900
+em WebAppFactory.
+
+137
+00:07:26.900 --> 00:07:29.900
+Nós precisamos aqui acessar VideoCreatedKill.
+
+138
+00:07:29.900 --> 00:07:31.900
+Vamos aqui tornar essas constantes públicas.
+
+139
+00:07:31.900 --> 00:07:34.900
+Na verdade, nós vamos até defini-las como
+
+140
+00:07:35.900 --> 00:07:36.900
+propriedades.
+
+141
+00:07:36.900 --> 00:07:38.900
+Então, vamos definir aqui essa
+
+142
+00:07:38.900 --> 00:07:40.900
+constante aqui como uma propriedade agora,
+
+143
+00:07:40.900 --> 00:07:43.900
+chamada VideoCreatedKill, uma propriedade read-only.
+
+144
+00:07:43.900 --> 00:07:45.900
+Dessa forma, nós conseguimos aqui
+
+145
+00:07:45.900 --> 00:07:47.900
+no nosso VideoBaseFeature
+
+146
+00:07:47.900 --> 00:07:50.900
+acessar VideoCreatedKill.
+
+147
+00:07:50.900 --> 00:07:51.900
+Perfeito.
+
+148
+00:07:51.900 --> 00:07:53.900
+Nós faremos o mesmo agora
+
+149
+00:07:53.900 --> 00:07:58.900
+para RedMQConfiguration.VideoEncodedKill.
+
+150
+00:07:59.900 --> 00:08:01.900
+Bom, vamos alterar aqui o nome do método,
+
+151
+00:08:01.900 --> 00:08:02.900
+porque eu coloquei o nome errado,
+
+152
+00:08:02.900 --> 00:08:03.900
+coloquei um T aqui a mais,
+
+153
+00:08:03.900 --> 00:08:06.900
+agora está certo, PurgeRedMQKills.
+
+154
+00:08:07.900 --> 00:08:09.900
+Bom, onde nós vamos usar esse método, pessoal?
+
+155
+00:08:09.900 --> 00:08:11.900
+Nós vamos utilizar
+
+156
+00:08:11.900 --> 00:08:14.900
+após nós executarmos cada cenário de teste
+
+157
+00:08:14.900 --> 00:08:16.900
+vinculado ao RedMQ,
+
+158
+00:08:16.900 --> 00:08:19.900
+cada cenário de teste em que nós interagemos com o RedMQ.
+
+159
+00:08:19.900 --> 00:08:22.900
+O único que nós temos até agora é
+
+160
+00:08:23.900 --> 00:08:25.900
+o UploadVideo
+
+161
+00:08:25.900 --> 00:08:27.900
+dentro do UploadMedias API Test.
+
+162
+00:08:27.900 --> 00:08:29.900
+Então, nós iremos aqui ao final
+
+163
+00:08:29.900 --> 00:08:34.900
+chamar Feature.PurgeRedMQKills.
+
+164
+00:08:34.900 --> 00:08:37.900
+Dessa forma, nós garantimos que após executarmos os testes,
+
+165
+00:08:37.900 --> 00:08:40.900
+as nossas filas estarão no seu estado original
+
+166
+00:08:40.900 --> 00:08:43.900
+e não interferirá nos demais testes que nós executarmos.
+
+167
+00:08:43.900 --> 00:08:44.900
+Beleza?
+
+168
+00:08:45.900 --> 00:08:48.900
+Bom, eu acho que era só isso que nós precisávamos de refatorar.
+
+169
+00:08:48.900 --> 00:08:51.900
+Vamos fazer o seguinte, nós vamos
+
+170
+00:08:51.900 --> 00:08:54.900
+dar um Build na nossa Solution.
+
+171
+00:09:01.900 --> 00:09:03.900
+Vamos voltar aqui no VideoBaseFeature
+
+172
+00:09:03.900 --> 00:09:05.900
+e vamos remover essa Routing aqui,
+
+173
+00:09:05.900 --> 00:09:07.900
+porque nós já não precisamos mais dela.
+
+174
+00:09:07.900 --> 00:09:09.900
+Nós temos aqui também uma variável,
+
+175
+00:09:09.900 --> 00:09:12.900
+uma constante, melhor dizendo, chamada VideoCreatedKill.
+
+176
+00:09:12.900 --> 00:09:15.900
+Porém, nós já temos essa mesma constante
+
+177
+00:09:15.900 --> 00:09:17.900
+lá no nosso WebAppFactory,
+
+178
+00:09:17.900 --> 00:09:19.900
+então nós não precisamos dela aqui.
+
+179
+00:09:19.900 --> 00:09:21.900
+Nós vamos referenciá-la
+
+180
+00:09:21.900 --> 00:09:25.900
+através do nosso WebAppFactory
+
+181
+00:09:25.900 --> 00:09:27.900
+VideoCreatedKill.
+
+182
+00:09:27.900 --> 00:09:29.900
+Perfeito. Ajustamos.
+
+183
+00:09:29.900 --> 00:09:32.900
+Vamos remover todos os Usings que nós não utilizamos mais.
+
+184
+00:09:32.900 --> 00:09:35.900
+Vamos Buildar novamente o projeto.
+
+185
+00:09:36.900 --> 00:09:39.900
+Nós já não temos nenhum erro de compilação
+
+186
+00:09:39.900 --> 00:09:41.900
+e agora nós executaremos todos os testes
+
+187
+00:09:41.900 --> 00:09:44.900
+para verificar se eles estão funcionando corretamente.
+
+188
+00:09:49.900 --> 00:09:51.900
+Vamos aguardar alguns instantes
+
+189
+00:09:51.900 --> 00:09:53.900
+até que a nossa aplicação suba.
+
+190
+00:09:54.900 --> 00:09:56.900
+Bom, já compilou a aplicação,
+
+191
+00:09:56.900 --> 00:09:59.900
+os testes estão sendo executados
+
+192
+00:10:00.900 --> 00:10:03.900
+e todos os testes agora finalizaram com sucesso.
+
+193
+00:10:03.900 --> 00:10:05.900
+Porém, eu gostaria de verificar com vocês
+
+194
+00:10:05.900 --> 00:10:07.900
+lá no ReptMQ Management
+
+195
+00:10:07.900 --> 00:10:10.900
+se de fato as filas e a Exchange foram excluídos.
+
+196
+00:10:10.900 --> 00:10:13.900
+Então, eu vou abrir aqui o Management
+
+197
+00:10:13.900 --> 00:10:15.900
+junto com vocês.
+
+198
+00:10:16.900 --> 00:10:18.900
+Vamos acessar aqui
+
+199
+00:10:19.900 --> 00:10:21.900
+Localhost.
+
+200
+00:10:21.900 --> 00:10:24.900
+A porta pessoal que nós definimos para o container de testes
+
+201
+00:10:24.900 --> 00:10:27.900
+é 25672.
+
+202
+00:10:27.900 --> 00:10:29.900
+Eu já havia logado aqui no Management
+
+203
+00:10:29.900 --> 00:10:32.900
+por isso que ele não solicitou usuário e senha.
+
+204
+00:10:33.900 --> 00:10:35.900
+Nós temos aqui
+
+205
+00:10:37.900 --> 00:10:39.900
+na aba Exchanges,
+
+206
+00:10:39.900 --> 00:10:42.900
+vocês podem ver que nós não temos nenhuma Exchange
+
+207
+00:10:43.900 --> 00:10:44.900
+customizada.
+
+208
+00:10:44.900 --> 00:10:47.900
+Nós só temos as Exchanges próprias do ReptMQ.
+
+209
+00:10:47.900 --> 00:10:50.900
+Nós não temos a Exchange aqui Video.Exchange, por exemplo.
+
+210
+00:10:50.900 --> 00:10:52.900
+Em Kills, nós não temos nenhuma Kill,
+
+211
+00:10:52.900 --> 00:10:54.900
+nós não temos nenhuma fila.
+
+212
+00:10:54.900 --> 00:10:56.900
+Se vocês derem uma olhada aqui em Overview,
+
+213
+00:10:56.900 --> 00:10:59.900
+nós temos inclusive um pico aqui dizendo que
+
+214
+00:10:59.900 --> 00:11:02.900
+uma mensagem foi enviada.
+
+215
+00:11:02.900 --> 00:11:04.900
+Ou seja, nós trabalhamos
+
+216
+00:11:04.900 --> 00:11:08.900
+nos testes end-to-end, nós executamos os nossos testes end-to-end.
+
+217
+00:11:08.900 --> 00:11:11.900
+Nós trabalhamos aqui com uma mensagem, nós enviamos uma mensagem
+
+218
+00:11:12.900 --> 00:11:14.900
+e após isso nós lemos a mensagem,
+
+219
+00:11:14.900 --> 00:11:16.900
+excluímos a fila, damos um purge
+
+220
+00:11:16.900 --> 00:11:19.900
+e nós excluímos também os próprios recursos,
+
+221
+00:11:19.900 --> 00:11:22.900
+os recursos da Exchange e os recursos de fila.
+
+222
+00:11:22.900 --> 00:11:25.900
+Então, nosso teste está funcionando como deveria.
+
+223
+00:11:25.900 --> 00:11:28.900
+Agora, finalmente, na próxima aula nós iremos de fato criar a classe
+
+224
+00:11:28.900 --> 00:11:31.900
+responsável por testar o nosso consumidor de eventos.
+
+225
+00:11:31.900 --> 00:11:34.900
+Agora nós já temos ali os métodos auxiliares
+
+226
+00:11:34.900 --> 00:11:37.900
+que vão nos possibilitar realizar esses testes.
+
+227
+00:11:37.900 --> 00:11:40.900
+Eu espero que vocês tenham gostado, eu espero que vocês tenham entendido.
+
+228
+00:11:40.900 --> 00:11:42.900
+Vejo vocês na próxima aula.
+

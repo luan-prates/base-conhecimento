@@ -1,0 +1,226 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.360
+Olá, sejam muito bem-vindos a mais uma aula aqui do nosso curso e na aula de hoje nós
+
+2
+00:00:04.360 --> 00:00:08.240
+iremos adicionar um novo projeto a nossa solution e nós iremos adicionar nesse
+
+3
+00:00:08.240 --> 00:00:13.280
+projeto todos os nossos consumidores, categoria consumer, gênero consumer e
+
+4
+00:00:13.280 --> 00:00:17.240
+assim por diante. Para cada um dos agregados que nós teremos, nós iremos
+
+5
+00:00:17.240 --> 00:00:20.880
+adicionar os consumidores nesse novo projeto e cada um desses consumidores
+
+6
+00:00:20.880 --> 00:00:25.160
+eles serão um background service, ou seja, nós iremos adicionar cada um deles
+
+7
+00:00:25.160 --> 00:00:29.960
+como hosted service na nossa API, muito semelhante àquilo que nós fizemos
+
+8
+00:00:29.960 --> 00:00:34.400
+lá no Admin e Catálogo de Vídeos. E eu sei que esse não é o cenário ideal, em
+
+9
+00:00:34.400 --> 00:00:38.760
+ambiente de produção geralmente nós, provavelmente, nós não faríamos isso. Nós
+
+10
+00:00:38.760 --> 00:00:43.000
+teríamos provavelmente uma console application rodando todos esses
+
+11
+00:00:43.000 --> 00:00:48.320
+consumidores e nós teríamos ali dois packages que nós iríamos fazer o
+
+12
+00:00:48.320 --> 00:00:52.440
+deploy deles em ambientes provavelmente separados, nós iríamos escalar esses
+
+13
+00:00:52.440 --> 00:00:58.400
+serviços de forma totalmente diferente, de forma separada, até porque é o que
+
+14
+00:00:58.400 --> 00:01:03.240
+faz sentido, porque muitas vezes a nossa API ela vai ter ali vários
+
+15
+00:01:03.240 --> 00:01:09.320
+acessos e nós vamos precisar escalar ela em várias tasks ou em vários
+
+16
+00:01:09.320 --> 00:01:13.920
+containers no Kubernetes, por exemplo, ou seja, lá o serviço que estiver rodando, porém
+
+17
+00:01:13.920 --> 00:01:17.560
+para os nossos consumidores nós não precisamos disso. Nós podemos ter ali,
+
+18
+00:01:17.560 --> 00:01:23.880
+por exemplo, três instâncias para cada consumidor ou três instâncias rodando
+
+19
+00:01:23.880 --> 00:01:28.560
+todos os consumidores conectados a cada uma das três partições de cada tópico,
+
+20
+00:01:28.560 --> 00:01:34.400
+por exemplo, e isso é o suficiente. Então, nós não precisaríamos escalar isso da
+
+21
+00:01:34.400 --> 00:01:39.320
+mesma forma como nós escalamos a nossa API, mas a ideia aqui é que fique mais
+
+22
+00:01:39.320 --> 00:01:46.200
+simples de nós entendermos e a ideia de criar projetos separados também é bem
+
+23
+00:01:46.200 --> 00:01:50.520
+tranquilo, seria muito fácil nós criarmos projetos separados aqui, porém não
+
+24
+00:01:50.520 --> 00:01:54.520
+agregaria muito, eu criar cada um dos projetos, configurar todas as
+
+25
+00:01:54.520 --> 00:01:58.840
+gestões de dependências e assim por diante, até por isso que nós decidimos
+
+26
+00:01:58.840 --> 00:02:04.000
+colocar todos esses consumidores como hosted services, beleza? A mesma
+
+27
+00:02:04.000 --> 00:02:08.480
+explicação que eu dei ali para o Admin do catálogo de vídeos, tá? Então vamos lá,
+
+28
+00:02:08.480 --> 00:02:12.880
+nós iremos aqui então adicionar um novo projeto na pasta source, new project, ele
+
+29
+00:02:12.880 --> 00:02:24.120
+será um class library e o nome do projeto será fccodeflixcatalog.infra.messaging
+
+30
+00:02:24.120 --> 00:02:31.480
+Beleza? Esse será o nome do nosso projeto, o diretório do projeto já existe,
+
+31
+00:02:31.480 --> 00:02:35.560
+existe porque eu já havia criado em outra branch, então só um momento que eu vou
+
+32
+00:02:35.560 --> 00:02:42.040
+excluir aqui o diretório desse projeto, tá? Vamos lá, source, inframessaging, beleza?
+
+33
+00:02:42.040 --> 00:02:49.400
+Diretório excluído, agora sim, agora eu consigo criar sem nenhum problema,
+
+34
+00:02:49.400 --> 00:02:54.760
+o projeto foi adicionado aqui, eu vou só adicionar ele ao Git para manter aqui
+
+35
+00:02:54.760 --> 00:02:59.680
+essas classes em vermelho, né? Como se fosse um erro, eu vou excluir essa classe 1
+
+36
+00:02:59.680 --> 00:03:04.120
+aqui que nós não precisamos dela e eu vou adicionar as dependências que nós
+
+37
+00:03:04.120 --> 00:03:10.440
+precisamos, tá? Então eu vou abrir aqui o nosso csproje, eu vou criar um itemgroup,
+
+38
+00:03:10.800 --> 00:03:16.920
+beleza? E eu vou adicionar aqui todas as referências, tá? Deixa eu copiar, deixa eu
+
+39
+00:03:16.920 --> 00:03:21.320
+colar aqui, e o que nós precisamos é do Confluent Kafka, eu estou usando a versão
+
+40
+00:03:21.320 --> 00:03:26.600
+2.2.0 e nós vamos precisar desses dois packages aqui da Microsoft para nos
+
+41
+00:03:26.600 --> 00:03:31.240
+auxiliar com a parte de injeção de dependências, de configurações e assim
+
+42
+00:03:31.240 --> 00:03:35.200
+por diante, nós veremos aí onde nós iremos utilizar isso, tá? Mas em termos de
+
+43
+00:03:35.200 --> 00:03:39.240
+dependência, por enquanto, é isso que nós precisamos. Além disso, eu vou adicionar
+
+44
+00:03:39.240 --> 00:03:43.120
+algumas pastas aqui dentro, que serão necessárias para nós organizarmos de
+
+45
+00:03:43.120 --> 00:03:47.880
+forma mais, de uma forma melhor o nosso projeto, tá? Nós teremos uma pasta de
+
+46
+00:03:47.880 --> 00:03:51.920
+models, onde nós criaremos as classes que vão representar os models das
+
+47
+00:03:51.920 --> 00:03:56.720
+mensagens, dos payloads das mensagens e assim por diante, nós teremos também uma
+
+48
+00:03:56.720 --> 00:04:03.080
+classe chamada JSON Converters, vamos lá, JSON Converters, nós vamos precisar
+
+49
+00:04:03.080 --> 00:04:08.160
+criar aí alguns converters customizados para nós fazermos o deserialize das
+
+50
+00:04:08.160 --> 00:04:11.760
+mensagens e também será bastante importante para nós serializarmos as
+
+51
+00:04:11.760 --> 00:04:16.080
+mensagens quando nós estivermos testando, tá? Nós iremos criar também o outro
+
+52
+00:04:16.080 --> 00:04:19.480
+diretório, que será um diretório de configuration.
+
+53
+00:04:19.480 --> 00:04:24.880
+Beleza? E, bom, por enquanto é isso, tá? A ideia dessa aula é simplesmente nós
+
+54
+00:04:24.880 --> 00:04:28.880
+termos aí a estrutura do nosso projeto já definida e na próxima aula nós vamos
+
+55
+00:04:28.880 --> 00:04:32.480
+começar de fato com a implementação, lembrando, porém, que nós temos que
+
+56
+00:04:32.480 --> 00:04:37.160
+pensar primeiro nos testes. Portanto, vejo você na próxima aula.
+

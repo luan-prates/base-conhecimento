@@ -1,0 +1,1010 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.480
+Olá, seja muito bem-vindo a mais uma aula aqui do nosso curso e agora que você já
+
+2
+00:00:03.480 --> 00:00:07.160
+entendeu qual estratégia de retry nós iremos adotar no nosso projeto,
+
+3
+00:00:07.160 --> 00:00:10.520
+nós de fato partiremos para a implementação. Eu já estou aqui com a
+
+4
+00:00:10.520 --> 00:00:15.360
+classe Service Registration Extensions aberta, onde nós declaramos o nosso
+
+5
+00:00:15.360 --> 00:00:19.640
+Kafka Consumer utilizando o Kafka Consumer Builder que nós criamos.
+
+6
+00:00:19.640 --> 00:00:23.960
+Porém, agora nós não iremos criar uma única instância de um consumidor.
+
+7
+00:00:23.960 --> 00:00:27.840
+Nós precisamos criar a instância principal para o tópico principal que
+
+8
+00:00:27.840 --> 00:00:31.640
+está sendo consumido, porém nós teremos também uma instância para cada um dos
+
+9
+00:00:31.640 --> 00:00:34.560
+tópicos de retry. Então, nós precisamos informar para o
+
+10
+00:00:34.560 --> 00:00:38.800
+Consumer Builder, pelo menos, a quantidade de retries que nós teremos para esse
+
+11
+00:00:38.800 --> 00:00:42.160
+tópico. Então, nós podemos fazer da seguinte forma, nós podemos ter um
+
+12
+00:00:42.160 --> 00:00:48.160
+método aqui, with retries, onde nós informamos a quantidade de retries.
+
+13
+00:00:48.160 --> 00:00:51.320
+Nós podemos colocar aqui três, por exemplo, que é um número que eu acho
+
+14
+00:00:51.320 --> 00:00:55.320
+interessante aqui para o nosso cenário, mas cada cenário vai ter uma
+
+15
+00:00:55.320 --> 00:00:59.880
+quantidade específica de retries, certo? Então, esse valor é customizado.
+
+16
+00:00:59.880 --> 00:01:03.960
+Nós podemos aqui implementar esse método. Então, vamos implementar esse
+
+17
+00:01:03.960 --> 00:01:08.560
+método e pensar como seria a lógica para a criação dessas instâncias de
+
+18
+00:01:08.560 --> 00:01:14.080
+consumidores. Vamos aqui criar um método with retries, que vai retornar a própria
+
+19
+00:01:14.080 --> 00:01:18.480
+instância de Kafka Consumer Builder. Então, essa própria instância será retornada.
+
+20
+00:01:18.480 --> 00:01:25.800
+Nós podemos vir aqui e dar um return this, e aqui nós recebemos o retryCount.
+
+21
+00:01:25.800 --> 00:01:29.680
+Nós vamos chamar aqui de retryCount. Podemos especificar um valor default.
+
+22
+00:01:29.680 --> 00:01:35.160
+Vamos colocar aqui um valor default de 3, e nós vamos agora ter uma propriedade
+
+23
+00:01:35.160 --> 00:01:40.720
+privada, um private field, que será do tipo inteiro, e será aqui o nosso
+
+24
+00:01:40.720 --> 00:01:46.400
+retryCount, que será atribuído neste método.
+
+25
+00:01:46.400 --> 00:01:51.880
+Beleza, retryCount. Agora o nosso builder já sabe a quantidade de instâncias que
+
+26
+00:01:51.880 --> 00:01:56.600
+devem ser criadas, que devem ser adicionadas. Bom, antes de nós partirmos
+
+27
+00:01:56.600 --> 00:02:01.080
+aqui, antes de nós trabalharmos dentro do método build, criarmos métodos adicionais,
+
+28
+00:02:01.080 --> 00:02:07.320
+nós precisamos pensar em como o nosso Kafka Consumer vai trabalhar. Quando ele
+
+29
+00:02:07.320 --> 00:02:12.040
+quiser identificar que aconteceu algum erro que pode ser recuperado, ele precisa
+
+30
+00:02:12.040 --> 00:02:16.720
+enviar aquela mensagem para o próximo tópico de retry. Por que eu digo próximo?
+
+31
+00:02:16.720 --> 00:02:21.160
+Bom, o tópico principal, ele vai ter o tópico de retry número 1, então ele vai
+
+32
+00:02:21.160 --> 00:02:25.240
+precisar mandar a mensagem para o tópico de retry número 1. Já o tópico de retry
+
+33
+00:02:25.240 --> 00:02:28.400
+número 1, quando ele tiver um mesmo problema, um erro que também pode ser
+
+34
+00:02:28.400 --> 00:02:32.520
+recuperado, pode ser recuperado posteriormente, ele vai enviar para o
+
+35
+00:02:32.520 --> 00:02:38.040
+tópico de retry, porém agora para o tópico de retry número 2. É a mesma coisa, o 2 vai receber
+
+36
+00:02:38.040 --> 00:02:42.600
+essa mensagem, se acontecer um erro, ele vai enviar para o tópico de retry
+
+37
+00:02:42.600 --> 00:02:49.080
+número 3 e esse tópico de retry número 3 vai enviar para a DLQ. Para o caso de
+
+38
+00:02:49.080 --> 00:02:54.400
+nós termos erros que não são recuperáveis, que não podem ser reprocessados, não
+
+39
+00:02:54.400 --> 00:02:59.000
+fazem sentido nós reprocessarmos esses erros, nós vamos enviar diretamente para
+
+40
+00:02:59.000 --> 00:03:02.600
+o tópico de retry, independente de qual consumidor esteja trabalhando naquele
+
+41
+00:03:02.600 --> 00:03:07.400
+momento, tá? Então, esse é o funcionamento. Bom, se nós dermos uma
+
+42
+00:03:07.400 --> 00:03:14.080
+olhada aqui no nosso Kafka Consumer, vamos navegar aqui, nós temos a criação
+
+43
+00:03:14.080 --> 00:03:18.800
+aqui da instância do consumidor e nós temos a inscrição em um tópico
+
+44
+00:03:18.800 --> 00:03:24.040
+específico. E esse tópico, ele vem na nossa instância de configuração, então
+
+45
+00:03:24.040 --> 00:03:27.840
+nós podemos navegar até essa instância de configuração e adicionar mais duas
+
+46
+00:03:27.840 --> 00:03:33.080
+possibilidades. Uma delas será retry topic,
+
+47
+00:03:33.080 --> 00:03:38.600
+get set, e nós vamos aqui atribuir um NULL por enquanto, esse cara aqui ele pode ser
+
+48
+00:03:38.600 --> 00:03:46.200
+NULL, tá? Porque ele é opcional e nós teremos também o nosso DLQ topic. No nosso
+
+49
+00:03:46.200 --> 00:03:50.160
+caso, nós sempre teremos um DLQ, mas nós vamos deixar aqui como opcional também,
+
+50
+00:03:50.160 --> 00:03:54.920
+porque nós vamos atribuir esse DLQ em um momento posterior à criação, tá? Então,
+
+51
+00:03:54.920 --> 00:04:01.400
+nós vamos deixar aqui como um get set, nós nem precisamos desse NULL aqui, porque
+
+52
+00:04:01.400 --> 00:04:07.720
+for the full já é NULL, então nós temos esse retry topic e esse DLQ topic, e dessa
+
+53
+00:04:07.720 --> 00:04:11.800
+forma o nosso consumidor já consegue acessar esses dois tópicos, perfeito.
+
+54
+00:04:11.800 --> 00:04:16.960
+Vamos voltar aqui ao nosso Kafka Consumer Builder, e agora o nosso build, ele
+
+55
+00:04:16.960 --> 00:04:21.120
+supostamente precisaria criar aí, ou retornar uma lista de instâncias de
+
+56
+00:04:21.120 --> 00:04:25.880
+Kafka Consumer, de acordo com a quantidade de retries. O problema é que
+
+57
+00:04:25.880 --> 00:04:30.440
+esse método, se nós olharmos aqui onde ele é utilizado, ele é utilizado dentro do
+
+58
+00:04:30.440 --> 00:04:36.880
+Factory, aqui no momento do registro do Hosted Service, e esse método, ele deve
+
+59
+00:04:36.880 --> 00:04:41.600
+retornar uma única instância, tá? Quando nós adicionamos um Hosted Service, é
+
+60
+00:04:41.600 --> 00:04:45.840
+esperado que uma única instância seja criada, nós não podemos criar mais uma
+
+61
+00:04:45.840 --> 00:04:50.680
+instância. Então, nós teríamos que ter aqui um loop, por exemplo, onde nós
+
+62
+00:04:50.680 --> 00:04:56.200
+adicionaríamos uma instância para cada um dos retries, e claro, a instância
+
+63
+00:04:56.200 --> 00:05:00.520
+principal. O problema é que, nesse momento, nós não sabemos a quantidade de
+
+64
+00:05:00.520 --> 00:05:04.600
+retries que nós teremos, tá? Esse método aqui, a única coisa que ele faz é criar um
+
+65
+00:05:04.600 --> 00:05:08.680
+builder e retornar esse builder, para então ser configurado. Então, nós não
+
+66
+00:05:08.680 --> 00:05:13.160
+sabemos a quantidade de retries nesse momento. Portanto, nós vamos remover aqui
+
+67
+00:05:13.160 --> 00:05:19.120
+essa declaração, nós sabemos que não faz sentido nós adicionarmos aqui dentro
+
+68
+00:05:19.160 --> 00:05:23.920
+do nosso Service Collection esse serviço, então nós vamos retornar aqui, simplesmente,
+
+69
+00:05:23.920 --> 00:05:28.640
+a instância. A ideia agora é que a gente crie cada uma dessas instâncias, ou que a
+
+70
+00:05:28.640 --> 00:05:34.240
+gente faça o registro desses Hosted Services dentro do Kafka Consumer
+
+71
+00:05:34.240 --> 00:05:38.160
+Builder, porque é ele quem conhece a quantidade de retries. Então, nós vamos
+
+72
+00:05:38.160 --> 00:05:42.080
+passar os services para dentro do Kafka Consumer Builder, para que ele consiga
+
+73
+00:05:42.080 --> 00:05:46.440
+fazer esse registro. Então, vamos passar aqui os services, e nós iremos
+
+74
+00:05:46.440 --> 00:05:51.240
+criar um construtor, aqui, que vai receber essa instância. Então, nós teremos aqui
+
+75
+00:05:51.240 --> 00:05:57.320
+private, read-only, iServiceCollection, nós iremos chamar aqui de services, beleza?
+
+76
+00:05:57.320 --> 00:06:03.000
+E nós iremos inicializar no construtor. Perfeito, nós já temos aqui os services.
+
+77
+00:06:03.000 --> 00:06:06.600
+Agora, vamos pensar, então, como vai funcionar esse registro. Nós temos a
+
+78
+00:06:06.600 --> 00:06:10.680
+quantidade de retries, nós temos os services, agora basta nós registrarmos. Vamos lá,
+
+79
+00:06:10.680 --> 00:06:14.760
+então. Vamos criar aqui um método, que será um método que, por enquanto, vai retornar
+
+80
+00:06:14.760 --> 00:06:19.200
+e, depois, nós podemos alterar isso, e nós chamaremos esse método de register.
+
+81
+00:06:19.200 --> 00:06:27.000
+Perfeito, vamos adicionar, primeiro, o tópico principal. Para isso, eu gostaria
+
+82
+00:06:27.000 --> 00:06:31.960
+de renomear aqui esse configuration, essa instância que nós estamos
+
+83
+00:06:31.960 --> 00:06:36.280
+criando no momento da inicialização dessa classe, da instanciação dessa
+
+84
+00:06:36.280 --> 00:06:42.120
+classe. Nós iremos, aqui, chamar esse cara de mainConfiguration, porque essa daqui
+
+85
+00:06:42.120 --> 00:06:47.640
+é a configuração padrão, a configuração principal do tópico principal. E esse
+
+86
+00:06:47.640 --> 00:06:53.680
+cara, nós precisamos nos lembrar que ele vai ter as propriedades BootstrapServers,
+
+87
+00:06:53.680 --> 00:06:58.360
+GroupID e Topic, vindo lá do nosso AppSettings. Então, essas são as únicas três
+
+88
+00:06:58.360 --> 00:07:03.800
+propriedades que nós estamos recebendo. Nós vamos precisar atribuir essas outras
+
+89
+00:07:03.800 --> 00:07:07.960
+duas propriedades. E, para cada um dos Kafka Consumers que nós iremos criar, para
+
+90
+00:07:07.960 --> 00:07:12.720
+cada instância, nós precisamos criar uma nova instância de configuração, tá, porque o
+
+91
+00:07:12.720 --> 00:07:16.960
+tópico vai ser diferente, o E-try vai ser diferente, e assim por diante. Então, vamos lá.
+
+92
+00:07:16.960 --> 00:07:25.000
+Vamos aqui no nosso método register, e nós teremos aqui, services.addHostedService
+
+93
+00:07:25.000 --> 00:07:32.480
+HostedService, nós iremos fazer do mesmo jeito, né. Kafka Consumer de
+
+94
+00:07:32.480 --> 00:07:39.640
+T-Message, e agora nós teremos aqui o nosso Provider, vamos chamar aqui de
+
+95
+00:07:39.640 --> 00:07:47.280
+Provider, e nós iremos chamar agora Build, passando o nosso Provider. Porém, como eu
+
+96
+00:07:47.280 --> 00:07:52.600
+já disse, nós teremos uma instância de configuração para cada instância de
+
+97
+00:07:52.600 --> 00:07:57.520
+Kafka Consumer que nós estamos registrando. Portanto, aqui dentro do Build, e você já
+
+98
+00:07:57.520 --> 00:08:01.480
+vai entender logo aí o motivo de eu estar fazendo isso, nós iremos receber aqui um
+
+99
+00:08:01.480 --> 00:08:06.280
+código Kafka Consumer Configuration, que eu vou chamar de Configuration, e aqui eu
+
+100
+00:08:06.280 --> 00:08:10.320
+vou alterar Main Configuration para Configuration, e vou passar agora o Main
+
+101
+00:08:10.320 --> 00:08:14.040
+Configuration para esse primeiro caso, tá. Então, nós estamos registrando, simplesmente,
+
+102
+00:08:14.040 --> 00:08:19.240
+o tópico principal. Porém, essa configuração, como você já sabe, ela tem
+
+103
+00:08:19.240 --> 00:08:22.840
+simplesmente aquelas três primeiras propriedades, e não tem o retry topic, nem
+
+104
+00:08:22.840 --> 00:08:29.240
+o DLQ. Vamos setar primeiro o DLQ, tá. MainConfiguration.DLQTopic, e uma
+
+105
+00:08:29.240 --> 00:08:33.920
+opção que nós temos é a seguinte, nós podemos fazer da seguinte forma, nós
+
+106
+00:08:33.920 --> 00:08:39.360
+podemos ter aqui MainConfiguration.Topic, o nome do tópico principal, e
+
+107
+00:08:39.360 --> 00:08:44.840
+podemos aqui dar um append, colocar um sufixo de DLQ. Porém, para ficar um pouco
+
+108
+00:08:44.840 --> 00:08:50.520
+mais clean, eu gostaria de criar o seguinte, vamos aqui na pasta Extensions,
+
+109
+00:08:50.520 --> 00:08:57.960
+e vamos adicionar uma classe chamada String Extensions. Aqui nós iremos
+
+110
+00:08:57.960 --> 00:09:01.320
+usar o método de extensão, então vamos aqui criar essa classe como sendo
+
+111
+00:09:01.320 --> 00:09:06.120
+estática, um método estático que retorna uma String, e nós iremos chamar esse
+
+112
+00:09:06.120 --> 00:09:14.960
+método de TrueDLQTopic, onde nós iremos estender aqui o nosso topicName,
+
+113
+00:09:14.960 --> 00:09:20.240
+e, beleza, por enquanto só isso. E aqui nós vamos colocar aquela lógica, né. Então,
+
+114
+00:09:20.240 --> 00:09:26.600
+vamos aqui pegar essa concatenação, passar aqui para dentro, porém, ao invés
+
+115
+00:09:26.600 --> 00:09:32.320
+de tudo isso aqui, nós iremos só passar o topicName, e beleza, nós teremos aqui o
+
+116
+00:09:32.320 --> 00:09:35.600
+nosso tópico de DLQ. Nós já podemos aproveitar que nós estamos com essa
+
+117
+00:09:35.600 --> 00:09:41.680
+classe aqui aberta, e nós iremos criar um outro método, que vai ser o TrueRetryTopic,
+
+118
+00:09:41.680 --> 00:09:45.840
+porque nós vamos precisar desse cara, né. Nós vamos precisar também criar os
+
+119
+00:09:45.840 --> 00:09:51.800
+tópicos de retry. E o padrão que nós vamos adotar será o seguinte, nós teremos aqui o
+
+120
+00:09:51.800 --> 00:09:57.800
+topicName também, que é o tópico principal, né, vamos dizer assim, e nós teremos a
+
+121
+00:09:57.800 --> 00:10:02.440
+seguinte concatenação. Esse daqui é um padrão, tá. Então, você pode adotar o
+
+122
+00:10:02.440 --> 00:10:06.560
+padrão que você quiser, você conversa com seu time, adota o padrão que você
+
+123
+00:10:06.560 --> 00:10:11.440
+quiser. Isso daqui é a minha sugestão. Nós teremos aqui topicName, e nós vamos
+
+124
+00:10:11.440 --> 00:10:16.360
+colocar aqui, como sufixo, um retry, porém, nós teremos vários retrys. Então, nós
+
+125
+00:10:16.360 --> 00:10:19.680
+precisamos colocar aqui um número para indicar qual que é a ordem daquele retry.
+
+126
+00:10:19.680 --> 00:10:24.360
+Para isso, nós iremos receber aqui um parâmetro inteiro, que será o parâmetro,
+
+127
+00:10:24.360 --> 00:10:30.400
+nós vamos chamar de retryIndex, beleza. Nós vamos colocar dessa forma. Portanto,
+
+128
+00:10:30.400 --> 00:10:35.200
+se nós tivermos ali um tópico chamado Categories, o tópico de retry, o primeiro
+
+129
+00:10:35.200 --> 00:10:41.720
+tópico de retry será Categories, traço retry, traço 1, e assim por diante. Beleza,
+
+130
+00:10:41.720 --> 00:10:46.560
+vamos fechar essa classe, vamos voltar aqui. Agora, nós podemos simplificar isso
+
+131
+00:10:46.560 --> 00:10:57.560
+da seguinte forma, mainConfigurationTopic.toDLQTopic, e nós
+
+132
+00:10:57.560 --> 00:11:01.440
+precisamos também setar o tópico de retry, porém, nós teremos um tópico de
+
+133
+00:11:01.440 --> 00:11:06.720
+retry só se o usuário tiver informado aqui um retryCount maior do que 0. Então,
+
+134
+00:11:06.720 --> 00:11:14.560
+nós vamos verificar. Se o retryCount for maior do que 0, nós vamos ter
+
+135
+00:11:14.560 --> 00:11:25.600
+mainConfiguration.retryTopic vai ser igual a mainConfiguration.topic.toRetryTopic,
+
+136
+00:11:25.600 --> 00:11:31.200
+e nós teremos aqui o índice 1, porque nós estamos falando do nosso primeiro
+
+137
+00:11:31.200 --> 00:11:36.080
+retry. E agora sim, agora nós já temos o nosso serviço adicionado aqui, porém, nós
+
+138
+00:11:36.080 --> 00:11:38.760
+temos uma única instância, nós adicionamos uma única instância, nós
+
+139
+00:11:38.760 --> 00:11:42.240
+precisamos adicionar as instâncias para os retries. Então, nós teremos um
+
+140
+00:11:42.240 --> 00:11:57.760
+loop de 1 até a quantidade de retries. Então, se nós temos 3 retries, nós
+
+141
+00:11:57.760 --> 00:12:04.080
+teremos um loop com 3 interações. Beleza? Vamos aqui transformar isso numa
+
+142
+00:12:04.080 --> 00:12:08.480
+lista, que se nós transformarmos em uma lista, nós podemos utilizar o método
+
+143
+00:12:08.480 --> 00:12:15.680
+get, onde nós vamos receber o índice, que começa com 1 e vai até a quantidade
+
+144
+00:12:15.680 --> 00:12:22.840
+de retries. Bom, agora nós vamos adicionar aqui esse hostedService com essa
+
+145
+00:12:22.840 --> 00:12:26.600
+configuração. Porém, a configuração não pode ser a mesma, nós precisamos de criar
+
+146
+00:12:26.600 --> 00:12:32.240
+uma outra configuração. Então, nós vamos navegar aqui até o mainConfiguration,
+
+147
+00:12:32.240 --> 00:12:37.160
+até a classe Kafka, consumerConfiguration, e nós vamos criar um método que vai nos
+
+148
+00:12:37.920 --> 00:12:44.480
+auxiliar com a criação de uma nova instância dessa configuração. Nós teremos
+
+149
+00:12:44.480 --> 00:12:49.920
+aqui um método público, que vai retornar no Kafka, consumerConfiguration, e esse
+
+150
+00:12:49.920 --> 00:12:54.920
+método, ele será o método createRetryConfiguration. Então, nós vamos aí
+
+151
+00:12:54.920 --> 00:13:00.480
+criar uma configuração de retry, pensando que essa instância aqui é a instância de
+
+152
+00:13:00.480 --> 00:13:06.360
+configuração do tópico principal. Bom, vamos lá. Vamos ter aqui um new,
+
+153
+00:13:06.360 --> 00:13:10.800
+nós vamos passar o BootstrapServers como sendo o próprio BootstrapServers,
+
+154
+00:13:10.800 --> 00:13:15.600
+nós vamos passar o grupoId como sendo o próprio grupoId, e agora já começa a
+
+155
+00:13:15.600 --> 00:13:20.160
+mudar um pouquinho, né? O nosso tópico não vai ser o mesmo tópico, ele vai ser
+
+156
+00:13:20.160 --> 00:13:24.680
+um tópico de retry, porém, nós precisamos do índice. Então, nós vamos receber como
+
+157
+00:13:24.680 --> 00:13:32.000
+parâmetro um retryIndex aqui dentro. Com esse retryIndex, é fácil, né? Nós
+
+158
+00:13:32.000 --> 00:13:40.280
+vamos aqui chamar o topic.toRetryTopic, passando esse retryIndex, e beleza,
+
+159
+00:13:40.280 --> 00:13:47.000
+nós teremos aqui agora também um retryTopic. Porém, nem sempre nós teremos
+
+160
+00:13:47.000 --> 00:13:52.840
+um retry, porque no caso de nós estarmos trabalhando, por exemplo, com três retries,
+
+161
+00:13:52.840 --> 00:13:58.880
+a configuração do consumidor do retry de número 3 vai ter um retryTopic
+
+162
+00:13:58.880 --> 00:14:02.240
+atribuir NULL, porque esse cara não tem nenhum tópico de retry, ele vai mandar
+
+163
+00:14:02.240 --> 00:14:06.000
+diretamente para a DLQ. Então, nós precisamos saber disso. Para nós sabermos,
+
+164
+00:14:06.000 --> 00:14:11.920
+nós teremos aqui um bool, que vai ser um HasNextRetry. Nós vamos saber se
+
+165
+00:14:11.920 --> 00:14:16.680
+essa configuração, ela vai permitir um próximo tópico de retry. Então, nós vamos
+
+166
+00:14:16.680 --> 00:14:22.160
+aqui verificar o seguinte, caso não tenha um próximo retry, nós vamos aqui
+
+167
+00:14:22.160 --> 00:14:28.400
+atribuir NULL. Se não, nós vamos fazer essa mesma lógica aqui, nós vamos criar um
+
+168
+00:14:28.400 --> 00:14:34.280
+nome do tópico de retry, porém agora para retryIndex mais 1. Então, se o tópico
+
+169
+00:14:34.280 --> 00:14:40.760
+é o tópico de retry 2, o próximo tópico de retry será o tópico 3. 2 mais 1
+
+170
+00:14:40.760 --> 00:14:48.840
+igual a 3, certo? E DLQ não muda. Então, DLQTopic vai ser igual a DLQTopic
+
+171
+00:14:48.840 --> 00:14:53.680
+para todos os consumidores. Perfeito, já temos esse método aqui que vai nos
+
+172
+00:14:53.680 --> 00:14:58.480
+ajudar. Então, se nós voltarmos aqui no nosso Kafka Consumer Builder, nós
+
+173
+00:14:58.480 --> 00:15:02.080
+podemos fazer o seguinte, nós podemos criar uma nova instância de
+
+174
+00:15:02.080 --> 00:15:07.000
+configuração. Então, nós teremos aqui var configuration é igual a main
+
+175
+00:15:07.000 --> 00:15:12.200
+configuration, a configuração principal, .createRetryConfiguration, e agora
+
+176
+00:15:12.200 --> 00:15:16.680
+basta nós passarmos aqui o index, por isso que ele começa em 1. Então, se o
+
+177
+00:15:16.680 --> 00:15:20.720
+retryCount é igual a 3, nós teremos 1, 2, 3, e é exatamente o que nós
+
+178
+00:15:20.720 --> 00:15:25.320
+precisamos. Nós vamos ter aqui o index, e agora nós precisamos passar o flag se
+
+179
+00:15:25.320 --> 00:15:29.120
+tem ou não retry. E nós podemos fazer o seguinte, nós podemos criar essa
+
+180
+00:15:29.120 --> 00:15:34.320
+variável hasNextRetry, que é igual a index menor do que retryCount. Por quê?
+
+181
+00:15:34.320 --> 00:15:38.280
+Quando o index foi exatamente igual a retryCount, quer dizer que é o último
+
+182
+00:15:38.280 --> 00:15:43.040
+tópico de retry, e esse cara não tem retry. Então, nós vamos aqui colocar
+
+183
+00:15:43.040 --> 00:15:48.760
+hasNextRetry. E beleza, dessa forma que nós já temos a nossa configuração, e nós
+
+184
+00:15:48.760 --> 00:15:53.320
+não podemos deixar de colocar aqui esse configuration
+
+185
+00:15:53.320 --> 00:15:58.720
+como parâmetro para o nosso método build. Dessa forma, nós estamos
+
+186
+00:15:58.720 --> 00:16:04.520
+adicionando todos os nossos hosted services da forma como nós precisamos.
+
+187
+00:16:04.520 --> 00:16:08.680
+Porém, nós temos um problema. Se nós rodarmos aqui, lógico que nós ainda
+
+188
+00:16:08.680 --> 00:16:14.040
+precisamos ajustar o nosso Kafka Consumer, porém, nós estamos adicionando vários
+
+189
+00:16:14.040 --> 00:16:19.120
+hosted services do mesmo tipo. E esse tipo de coisa aqui não é permitido, tá?
+
+190
+00:16:19.120 --> 00:16:22.680
+Nós não teremos nenhum erro em tempo de execução. Na hora que a aplicação subir,
+
+191
+00:16:22.680 --> 00:16:27.720
+aparentemente, nós não veremos nenhum problema, porém, somente o primeiro
+
+192
+00:16:27.720 --> 00:16:32.400
+serviço registrado, o primeiro hosted service que nós adicionamos é que será
+
+193
+00:16:32.400 --> 00:16:38.880
+instanciado, que será inicializado, tá? E bom, não há uma forma de nós fazermos,
+
+194
+00:16:38.880 --> 00:16:43.920
+de nós adicionarmos vários hosted services com o mesmo tipo. Portanto, eu
+
+195
+00:16:43.920 --> 00:16:47.560
+tive que procurar aí uma solução alternativa, e o que eu encontrei, tá?
+
+196
+00:16:47.560 --> 00:16:53.280
+Inclusive, em alguns fóruns e algumas discussões lá no GitHub, foi o
+
+197
+00:16:53.280 --> 00:16:59.120
+seguinte, nós podemos adicionar um singleton, porém, como tipo, nós
+
+198
+00:16:59.120 --> 00:17:05.880
+precisamos colocar aqui um IHostedService, dessa forma. Então, sempre que a
+
+199
+00:17:05.880 --> 00:17:10.960
+nossa aplicação subir, e nós tivermos hosted services adicionados como singleton,
+
+200
+00:17:11.120 --> 00:17:15.760
+esses serviços, eles são inicializados automaticamente. Se nós colocarmos
+
+201
+00:17:15.760 --> 00:17:19.120
+qualquer coisa diferente, os nossos serviços não serão inicializados, tá?
+
+202
+00:17:19.120 --> 00:17:24.120
+Porque esses caras aqui, eles são inicializados sob demanda. Então, nós
+
+203
+00:17:24.120 --> 00:17:28.200
+adicionamos um singleton, porém, ele não é utilizado em nenhum lugar, ele nunca
+
+204
+00:17:28.200 --> 00:17:32.800
+será instanciado. Ele será instanciado uma única vez, porém, na primeira vez em
+
+205
+00:17:32.800 --> 00:17:37.360
+que ele for necessário. Porém, se nós utilizarmos o IHostedService,
+
+206
+00:17:37.360 --> 00:17:41.960
+automaticamente, a aplicação subiu, o container de ingestão de dependências
+
+207
+00:17:41.960 --> 00:17:47.320
+vai verificar que existem IHostedServices adicionados, e ele
+
+208
+00:17:47.320 --> 00:17:50.600
+automaticamente vai subir essas instâncias, tá? Então, não existe lazy
+
+209
+00:17:50.600 --> 00:17:56.560
+loading para o IHostedService. Nós vamos fazer exatamente a mesma coisa aqui,
+
+210
+00:17:56.560 --> 00:18:03.400
+dentro da nossa criação, do nosso loop de criação dos consumidores de
+
+211
+00:18:04.120 --> 00:18:09.600
+e eu acho que, por enquanto, é só isso, tá? Já deu para nós termos uma noção de
+
+212
+00:18:09.600 --> 00:18:15.320
+como nós registramos, ou de como nós vamos subir essas instâncias. Mas, um último
+
+213
+00:18:15.320 --> 00:18:18.760
+detalhe, tá? Antes de nós trabalharmos aqui no nosso Kafka Consumer, nós iremos
+
+214
+00:18:18.760 --> 00:18:24.160
+trabalhar no Kafka Consumer nas próximas aulas, porém, para finalizar essa aula, nós
+
+215
+00:18:24.160 --> 00:18:28.560
+precisamos chamar esse register em algum lugar. Então, se nós voltarmos aqui no
+
+216
+00:18:28.560 --> 00:18:35.120
+IHostedService, Registration Extensions, e nós olharmos aqui, parece que não há
+
+217
+00:18:35.120 --> 00:18:40.160
+nenhum lugar legal onde nós poderíamos chamar esse register, porque se nós
+
+218
+00:18:40.160 --> 00:18:44.400
+olharmos aqui o WAN, não faz sentido nós chamarmos aqui dentro do WAN, porque nós
+
+219
+00:18:44.400 --> 00:18:49.720
+não sabemos se nós teremos aí mais message handlers sendo adicionados. Então, o que eu
+
+220
+00:18:49.720 --> 00:18:55.200
+pensei foi o seguinte, tá? Nós iremos aqui, de forma explícita, chamar um método
+
+221
+00:18:55.200 --> 00:19:00.680
+register, desse jeito. Depois que nós chamarmos o método register, não faz
+
+222
+00:19:00.680 --> 00:19:05.000
+sentido nós registrarmos mais nenhum message handler, tá? E nós nem vamos conseguir,
+
+223
+00:19:05.000 --> 00:19:08.960
+porque esse cara aqui, por enquanto, ele está retornando void, nós não conseguimos
+
+224
+00:19:08.960 --> 00:19:13.080
+fazer mais nada além disso. Nós podemos verificar aqui que nós não temos esse
+
+225
+00:19:13.080 --> 00:19:18.520
+método, por quê? Porque o WAN, ele vai retornar uma instância de message handler
+
+226
+00:19:18.520 --> 00:19:23.080
+mapping builder. Então, o que nós podemos fazer é criar aqui um método, vou deixar
+
+227
+00:19:23.080 --> 00:19:28.280
+ele por enquanto, que será o método register, beleza? E a única coisa que ele faz é
+
+228
+00:19:28.280 --> 00:19:33.760
+delegar para o nosso Kafka Consumer Builder, chamando aqui o register. Perfeito, se nós
+
+229
+00:19:33.760 --> 00:19:38.120
+voltarmos, agora nós já não temos mais nenhum erro. E se nós tentarmos aqui fazer
+
+230
+00:19:38.120 --> 00:19:41.760
+alguma outra coisa, nós já não conseguimos. Então, o register, ele é como se fosse o
+
+231
+00:19:41.760 --> 00:19:46.480
+build, tá? Ele é o último método que nós chamamos no momento de nós registrarmos
+
+232
+00:19:46.480 --> 00:19:52.560
+o nosso Kafka Consumer. Bom, como um padrão, como uma boa prática, sempre que nós
+
+233
+00:19:52.560 --> 00:19:55.560
+estamos registrando serviços e trabalhando com service collection, com
+
+234
+00:19:55.560 --> 00:20:01.000
+extensões de service collection, é normal que a gente retorne, ao final, a própria
+
+235
+00:20:01.000 --> 00:20:04.120
+instância do service collection, para que a gente consiga fazer encadeamentos desse
+
+236
+00:20:04.120 --> 00:20:08.600
+tipo aqui, né? Nós deixamos aí o registro de uma forma um pouco mais fluente.
+
+237
+00:20:08.600 --> 00:20:13.760
+Portanto, vamos aqui navegar até o método register novamente, e ao invés de nós
+
+238
+00:20:13.760 --> 00:20:17.960
+retornarmos void, nós vamos retornar o nosso service collection. Então, nós
+
+239
+00:20:17.960 --> 00:20:22.720
+teremos aqui service collection, e vamos retornar services. Agora, se nós
+
+240
+00:20:22.720 --> 00:20:30.240
+navegarmos também até o message handler mapping builder, nós iremos mudar a
+
+241
+00:20:30.240 --> 00:20:34.360
+assinatura para retornar no service collection. Beleza, nós estamos retornando
+
+242
+00:20:34.360 --> 00:20:40.120
+o service collection, o que nos permite fazer algo da seguinte forma, tá? Você, às
+
+243
+00:20:40.120 --> 00:20:43.680
+vezes, pode preferir desse jeito, então tem toda uma questão de preferência.
+
+244
+00:20:43.680 --> 00:20:48.760
+Então, você pode manter desse jeito aqui, ou então, você pode registrar dessa
+
+245
+00:20:48.760 --> 00:20:52.760
+forma, né? Conseguimos dar um add Kafka Consumer, é importante colocar uma
+
+246
+00:20:52.760 --> 00:20:57.600
+indentação aqui, para ficar um pouco mais fácil de nós entendermos, e nós temos
+
+247
+00:20:57.600 --> 00:21:03.720
+aqui o nosso, o registro dos message handlers, o registro do Kafka Consumer
+
+248
+00:21:03.720 --> 00:21:09.560
+com os retrais, de uma forma encadeada. Então, nós podemos aqui vir e remover
+
+249
+00:21:10.560 --> 00:21:15.320
+E pronto, nós já alteramos o nosso Kafka Consumer Builder, para agora ele conseguir
+
+250
+00:21:15.320 --> 00:21:19.800
+criar todas as instâncias necessárias para trabalhar com o tópico principal, e
+
+251
+00:21:19.800 --> 00:21:24.520
+também com os consumidores de retry. Espero que você tenha gostado, espero que
+
+252
+00:21:24.520 --> 00:21:28.960
+você esteja gostando, esteja aprendendo bastante. Nós nos vemos na nossa próxima aula.
+

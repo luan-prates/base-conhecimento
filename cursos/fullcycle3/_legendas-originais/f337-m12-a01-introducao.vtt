@@ -1,0 +1,230 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.400
+Olá, seja muito bem-vindo a mais um módulo aqui do nosso curso.
+
+2
+00:00:03.400 --> 00:00:06.800
+A próxima feature que nós iremos implementar no nosso microserviço
+
+3
+00:00:06.800 --> 00:00:09.000
+é o consumidor de eventos de gêneros.
+
+4
+00:00:09.000 --> 00:00:11.800
+Então, sempre que acontecer um evento de alteração,
+
+5
+00:00:11.800 --> 00:00:13.900
+de criação ou de exclusão de gênero
+
+6
+00:00:13.900 --> 00:00:15.700
+lá no Admin do Catálogo de Vídeos,
+
+7
+00:00:15.700 --> 00:00:17.400
+nós queremos ser notificados
+
+8
+00:00:17.400 --> 00:00:19.800
+para que, então, a gente consiga manter sincronizado
+
+9
+00:00:19.800 --> 00:00:23.800
+o Elasticsearch com o MySQL do Admin do Catálogo.
+
+10
+00:00:23.800 --> 00:00:24.800
+Beleza?
+
+11
+00:00:24.800 --> 00:00:27.600
+Bom, nós poderíamos aqui pensar numa forma mais simples,
+
+12
+00:00:27.600 --> 00:00:31.600
+que seria simplesmente criar uma outra classe chamada
+
+13
+00:00:31.600 --> 00:00:34.600
+GenreConsumer com esse mesmo código
+
+14
+00:00:34.600 --> 00:00:38.200
+e vir aqui alterando onde for categoria nós colocamos gênero.
+
+15
+00:00:38.200 --> 00:00:42.400
+Porém, isso está completamente contrário ao princípio DRY,
+
+16
+00:00:42.400 --> 00:00:45.600
+que é Don't Repeat Yourself, não se repita.
+
+17
+00:00:45.600 --> 00:00:51.400
+Então, se nós criássemos essa duplicidade de código,
+
+18
+00:00:51.400 --> 00:00:53.200
+num primeiro momento pareceria mais simples,
+
+19
+00:00:53.200 --> 00:00:57.200
+porém, nós poderíamos esquecer de alterar em determinado ponto
+
+20
+00:00:57.200 --> 00:01:01.400
+o que acarretaria num bug no nosso sistema.
+
+21
+00:01:01.400 --> 00:01:05.600
+Se nós precisássemos de alterar a lógica de consumo de mensagens,
+
+22
+00:01:05.600 --> 00:01:08.000
+nós teríamos ali um outro problema,
+
+23
+00:01:08.000 --> 00:01:10.800
+porque nós teríamos que alterar em vários lugares diferentes.
+
+24
+00:01:10.800 --> 00:01:12.000
+Então, não é legal.
+
+25
+00:01:12.000 --> 00:01:15.800
+Sempre que nós pudermos evitar duplicar trechos de código,
+
+26
+00:01:15.800 --> 00:01:17.800
+nós devemos fazer, nós devemos criar aí
+
+27
+00:01:17.800 --> 00:01:20.400
+uma forma mais genérica de trabalhar.
+
+28
+00:01:20.400 --> 00:01:21.400
+E é isso que nós faremos,
+
+29
+00:01:21.400 --> 00:01:24.400
+nós criaremos um Kafka Consumer genérico.
+
+30
+00:01:24.400 --> 00:01:26.400
+Além disso, nós teremos também a oportunidade
+
+31
+00:01:26.400 --> 00:01:29.600
+de refatorar esse handle de mensagens aqui,
+
+32
+00:01:29.600 --> 00:01:33.200
+porque nós temos em único método várias operações.
+
+33
+00:01:33.200 --> 00:01:35.600
+Nós temos aqui em único método o código
+
+34
+00:01:35.600 --> 00:01:38.000
+que pode ser alterado por motivos diferentes,
+
+35
+00:01:38.000 --> 00:01:41.800
+o que vai totalmente contra o Single Responsibility Principle,
+
+36
+00:01:41.800 --> 00:01:45.000
+que é o primeiro princípio do SOLID, certo?
+
+37
+00:01:45.000 --> 00:01:47.000
+Então, nós vamos remover também essa parte
+
+38
+00:01:47.000 --> 00:01:50.000
+para o que nós iremos chamar de Message Handlers.
+
+39
+00:01:50.000 --> 00:01:52.800
+Além disso, nós estaremos nos adequando também
+
+40
+00:01:52.800 --> 00:01:55.600
+ao Clean Architecture, porque se nós observarmos
+
+41
+00:01:55.600 --> 00:01:57.800
+essa imagem que já é bem conhecida,
+
+42
+00:01:57.800 --> 00:01:59.600
+nós temos essa camada mais externa,
+
+43
+00:01:59.600 --> 00:02:02.600
+que é a camada de Frameworks e Drivers.
+
+44
+00:02:02.600 --> 00:02:05.600
+Então, nós temos aqui, por exemplo, a External Interfaces.
+
+45
+00:02:05.600 --> 00:02:08.000
+Nós poderíamos considerar isso como sendo
+
+46
+00:02:08.000 --> 00:02:10.200
+a interação com o driver do Kafka.
+
+47
+00:02:10.200 --> 00:02:13.400
+E nós temos aqui a camada verde, que é a Interface Adapters,
+
+48
+00:02:13.400 --> 00:02:16.000
+que é a interface responsável, por exemplo,
+
+49
+00:02:16.000 --> 00:02:18.600
+por obter essa mensagem do Kafka
+
+50
+00:02:18.600 --> 00:02:23.200
+e transformar essa mensagem no formato que o Use Case espera.
+
+51
+00:02:23.200 --> 00:02:25.600
+Então, nós estamos misturando responsabilidades.
+
+52
+00:02:25.600 --> 00:02:27.800
+Nós temos em uma única classe
+
+53
+00:02:27.800 --> 00:02:31.400
+código relacionado a essas duas camadas aqui.
+
+54
+00:02:31.400 --> 00:02:35.200
+Nós vamos fazer essa separação a partir da próxima aula.
+
+55
+00:02:35.200 --> 00:02:37.400
+Beleza? Então, eu espero que você esteja gostando,
+
+56
+00:02:37.400 --> 00:02:38.800
+que você esteja animado,
+
+57
+00:02:38.800 --> 00:02:40.800
+e nós nos vemos na nossa próxima aula.
+

@@ -1,0 +1,366 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.000
+Muito bem, na última aula, a gente viu que os nossos testes de integração estão falhando.
+
+2
+00:00:04.000 --> 00:00:08.000
+Olha só, deixa eu rodar aqui de novo e deixa eu aumentar aqui pra gente.
+
+3
+00:00:08.000 --> 00:00:11.000
+Vários testes falhando e todos eles são os nossos testes de integração.
+
+4
+00:00:11.000 --> 00:00:14.000
+Então, acho que fica mais fácil de ver isso aqui.
+
+5
+00:00:14.000 --> 00:00:16.000
+Olha só.
+
+6
+00:00:16.000 --> 00:00:19.000
+Perfeito, todos eles, ó, use case integration falhando.
+
+7
+00:00:19.000 --> 00:00:24.000
+Então, a gente precisa, no fim das contas, a gente pode ver qual é o erro que está dando
+
+8
+00:00:24.000 --> 00:00:32.000
+e eu tenho quase certeza que é porque a gente não implementou o método update no nosso repositório.
+
+9
+00:00:32.000 --> 00:00:38.000
+Então, a gente vai vir no nosso InMemoryCategoryRepository, que herda da minha interface CategoryRepository
+
+10
+00:00:38.000 --> 00:00:44.000
+e vai implementar o método update.
+
+11
+00:00:44.000 --> 00:00:48.000
+Então, inclusive, eu poderia ter criado esse save aqui como create, talvez,
+
+12
+00:00:48.000 --> 00:00:53.000
+pra deixar mais claro que um está salvando no banco e o outro está atualizando uma entidade que existe no banco.
+
+13
+00:00:53.000 --> 00:00:58.000
+Mas aqui está tudo bem, vamos deixar o save por enquanto e esse aqui como update.
+
+14
+00:00:58.000 --> 00:01:04.000
+E ele é parecido, porque ele também recebe uma entidade, a Category, ele não retorna nada.
+
+15
+00:01:04.000 --> 00:01:07.000
+E como a gente pode implementar esse update?
+
+16
+00:01:07.000 --> 00:01:12.000
+A gente pode fazer o seguinte, a gente pode pegar a nossa categoria antiga, por exemplo,
+
+17
+00:01:12.000 --> 00:01:16.000
+oldCategory igual a self.getById.
+
+18
+00:01:16.000 --> 00:01:20.000
+Eu vou verificar se ela existe, né, if oldCategory.
+
+19
+00:01:20.000 --> 00:01:25.000
+Se ela existe, eu faço uma remoção dela na minha própria lista, parecido com o delete.
+
+20
+00:01:25.000 --> 00:01:29.000
+Inclusive, eu posso até chamar o delete aqui se eu quiser, por exemplo, delete.
+
+21
+00:01:29.000 --> 00:01:37.000
+Mas vou deixar aqui, faço uma remoção e adiciono novamente, ou melhor, adiciono a minha nova categoria.
+
+22
+00:01:37.000 --> 00:01:40.000
+Enfim, como esse repositório aqui é um repositório em memória,
+
+23
+00:01:40.000 --> 00:01:44.000
+que a gente não está se importando tanto com a ordem que ele está colocando ou não,
+
+24
+00:01:44.000 --> 00:01:46.000
+a gente está fazendo isso aqui bem simples.
+
+25
+00:01:46.000 --> 00:01:50.000
+Se a gente quisesse, a gente poderia fazer algo mais específico, como pegar na nossa lista,
+
+26
+00:01:50.000 --> 00:01:54.000
+porque no fim das contas esse repositório está implementado como uma lista,
+
+27
+00:01:54.000 --> 00:02:01.000
+ir nessa lista, ver a posição que a categoria antiga estava e trocar pela categoria nova, algo assim.
+
+28
+00:02:01.000 --> 00:02:06.000
+Mas o que importa é que no fim das contas a gente só não tem a categoria antiga e tem a categoria nova.
+
+29
+00:02:06.000 --> 00:02:12.000
+Lembrando, a gente está preocupado mais com o que o update faz do que como ele está sendo implementado aqui,
+
+30
+00:02:12.000 --> 00:02:17.000
+principalmente porque mais pra frente a gente vai trocar esse repositório por um repositório de verdade,
+
+31
+00:02:17.000 --> 00:02:22.000
+como por exemplo, usando um ORM ou algo do tipo, que realmente utilize um banco de dados.
+
+32
+00:02:22.000 --> 00:02:26.000
+Então a gente não precisa se preocupar tanto com a implementação.
+
+33
+00:02:26.000 --> 00:02:29.000
+Eu acho que essa implementação aqui vai ser boa o suficiente pra gente.
+
+34
+00:02:29.000 --> 00:02:34.000
+Se você quiser lançar uma exceção, caso não encontre a única categoria, tudo bem também.
+
+35
+00:02:34.000 --> 00:02:38.000
+Eu vou deixar assim só pra deixar mais simples, por enquanto.
+
+36
+00:02:38.000 --> 00:02:43.000
+Com isso eu acho que a maioria dos nossos testes vão estar passando, ou na verdade todos eles.
+
+37
+00:02:43.000 --> 00:02:49.000
+Só que é claro, a gente não tem o nosso teste de integração, que é o que a gente está preocupado no fim das contas.
+
+38
+00:02:49.000 --> 00:02:59.000
+Então vamos fazer o seguinte, vamos vir aqui, em integration, vamos criar um novo teste, testUpdateCategory.
+
+39
+00:02:59.000 --> 00:03:04.000
+E como no nosso teste de unidade a gente já testou várias coisas, vários casos,
+
+40
+00:03:04.000 --> 00:03:12.000
+aqui eu vou me preocupar mais com o happy path, como por exemplo, testCanUpdateCategoryNameAndDescription.
+
+41
+00:03:12.000 --> 00:03:14.000
+Algo assim, tá bom?
+
+42
+00:03:14.000 --> 00:03:17.000
+Acho que isso aqui já vai ser o suficiente pra gente.
+
+43
+00:03:17.000 --> 00:03:23.000
+E é claro que você pode ter outros casos de teste aqui, mas pra facilitar, como a gente já tem bastante casos de unidade ali,
+
+44
+00:03:23.000 --> 00:03:29.000
+testando cada valor, quando eu passo só um e não passo outro, aqui eu vou testar, por exemplo, passando nome e descrição.
+
+45
+00:03:29.000 --> 00:03:36.000
+Então eu posso fazer mais uma vez, categoria igual a categoria, vou dar um tab aqui, mas eu provavelmente vou remover algumas coisas.
+
+46
+00:03:36.000 --> 00:03:42.000
+Olha só, então essa é a minha categoria que já existia, vamos importar, vamos importar e o id.
+
+47
+00:03:42.000 --> 00:03:46.000
+Na verdade eu nem preciso ficar passando um id pra ela, eu estou passando toda hora,
+
+48
+00:03:46.000 --> 00:03:52.000
+mas aqui eu não preciso me preocupar porque ele vai ser criado automaticamente, o executive também.
+
+49
+00:03:52.000 --> 00:04:00.000
+E agora a vez de mockRepository, eu vou realmente ter um InMemoryCategoryRepository,
+
+50
+00:04:00.000 --> 00:04:04.000
+deixa eu copiar isso daqui, deixa eu voltar pro nosso teste.
+
+51
+00:04:04.000 --> 00:04:07.000
+InMemoryCategoryRepository, vamos importar.
+
+52
+00:04:07.000 --> 00:04:13.000
+E lembra que a gente pode passar pra ele uma lista, essa é uma das opções de fazer esse teste, tá bom?
+
+53
+00:04:13.000 --> 00:04:18.000
+Eu posso passar aqui uma lista, ou a gente pode fazer algo mais interessante, como um teste de integração,
+
+54
+00:04:18.000 --> 00:04:23.000
+a gente pode efetivamente chamar o save, que vai salvar uma categoria.
+
+55
+00:04:23.000 --> 00:04:30.000
+Então assim eu já estou garantindo que, olha, estou chamando um método do meu repositório já pra garantir essa integração maior nesse teste,
+
+56
+00:04:30.000 --> 00:04:34.000
+ao invés de só, entre aspas, mocar o que já estaria naquele repositório.
+
+57
+00:04:34.000 --> 00:04:37.000
+Então eu chamo um save, como se alguém tivesse criado essa categoria antes,
+
+58
+00:04:37.000 --> 00:04:45.000
+e agora sim eu vou fazer o nosso useCase aqui, recebendo o repositório, vou importar o updateCategoryRequest,
+
+59
+00:04:45.000 --> 00:04:50.000
+e percebe que agora estou passando tanto o nome quanto a descrição, tá bom?
+
+60
+00:04:50.000 --> 00:04:56.000
+E eu vou, claro, executar esse request, e tem uma coisa interessante aqui, que é diferente um pouco do nosso unit test,
+
+61
+00:04:56.000 --> 00:05:02.000
+onde a gente estava verificando que o estado da nossa categoria que a gente tinha criado aqui tinha sido alterado,
+
+62
+00:05:02.000 --> 00:05:08.000
+aqui na verdade eu quero garantir que, no banco, foi salva uma categoria atualizada de certa forma.
+
+63
+00:05:08.000 --> 00:05:14.000
+Então eu quero garantir que a categoria que vem do meu banco, por exemplo, a updateCategory,
+
+64
+00:05:14.000 --> 00:05:21.000
+então vamos fazer o que? repository.getById, eu quero garantir que quando eu busco essa categoria do banco,
+
+65
+00:05:21.000 --> 00:05:28.000
+pelo id lá inicial, que foi atribuída essa categoria aqui, que essa updateCategory tem os valores que eu quero,
+
+66
+00:05:28.000 --> 00:05:38.000
+que eu quero, por exemplo, o nome dela é série, e que o updateCategory.description é igual a categoria para séries.
+
+67
+00:05:38.000 --> 00:05:43.000
+Então percebe um pouco essa diferença, mais uma vez, do teste de integração para o teste de unidade.
+
+68
+00:05:43.000 --> 00:05:48.000
+No teste de integração você pode utilizar mais valores, digamos assim, de um outro componente.
+
+69
+00:05:48.000 --> 00:05:54.000
+Então aqui a gente está testando o nosso useCase, mas está tudo bem a gente utilizar o método do nosso repositório
+
+70
+00:05:54.000 --> 00:05:59.000
+para facilitar o nosso teste. Então percebe essa diferença de unit test para integration test,
+
+71
+00:05:59.000 --> 00:06:05.000
+onde realmente a gente está testando mais as integrações do nosso useCase com o componente que ele utiliza,
+
+72
+00:06:05.000 --> 00:06:10.000
+como o nosso repository. Então aqui eu garanto que eu busquei do meu repositório alguma coisa,
+
+73
+00:06:10.000 --> 00:06:15.000
+e que essa alguma coisa, ela realmente foi atualizada com os valores passados na minha requisição.
+
+74
+00:06:15.000 --> 00:06:21.000
+Então ele é um pouco mais alto nível, digamos assim. Então é claro, a gente tem que executar esse teste
+
+75
+00:06:21.000 --> 00:06:28.000
+que está acontecendo, e perfeito, passou como esperado. Então com isso eu vou deixar para vocês de exercício
+
+76
+00:06:28.000 --> 00:06:34.000
+escrever mais alguns casos por esse teste aqui, se você quiser. Por exemplo, consegue atualizar nome e descrição
+
+77
+00:06:34.000 --> 00:06:40.000
+e desativar uma categoria na mesma requisição. E eu também queria deixar para vocês algumas coisas
+
+78
+00:06:40.000 --> 00:06:49.000
+que ficaram faltando. Se você perceber no nosso useCase, a gente não está verificando se categoria existe.
+
+79
+00:06:51.000 --> 00:06:56.000
+Então o que a gente vai fazer caso ela não exista? E a dica que eu dou para vocês é se basear no que a gente faz
+
+80
+00:06:56.000 --> 00:07:02.000
+no getCategory, perfeito? Que ele vai dar uma exceção, por exemplo, caso essa categoria não exista.
+
+81
+00:07:02.000 --> 00:07:08.000
+Então a gente vai ter que verificar isso aqui também. E outra coisa que a gente não está verificando é se a gente
+
+82
+00:07:08.000 --> 00:07:15.000
+criou uma categoria, no fim das contas, válida. Então antes de persistir ela no banco, que é o que a gente faz aqui
+
+83
+00:07:15.000 --> 00:07:21.000
+ou no nosso repositório, a gente vai precisar verificar se esse bloco de código que está fazendo mutações
+
+84
+00:07:21.000 --> 00:07:27.000
+da nossa entidade, se ele está criando uma entidade inválida. Ou seja, você provavelmente vai precisar fazer
+
+85
+00:07:27.000 --> 00:07:32.000
+algo parecido com o que a gente faz quando a gente tenta criar uma categoria, que é verificar, por exemplo,
+
+86
+00:07:32.000 --> 00:07:39.000
+se teve alguma exceção no domínio sendo lançada. Então eu vou deixar isso de exercício para vocês, verificar se
+
+87
+00:07:39.000 --> 00:07:45.000
+essa categoria existe, se não existe, o que é para acontecer. E lembre-se, escreve teste unitário para isso também
+
+88
+00:07:45.000 --> 00:07:51.000
+e se quiser também colocar um teste de integração para esse caso de erro. E outra coisa é, essa categoria que eu estou
+
+89
+00:07:51.000 --> 00:07:56.000
+tentando criar, ou melhor, essa categoria que eu estou atualizando, eu estou atualizando ela para valores válidos?
+
+90
+00:07:56.000 --> 00:08:02.000
+Se sim, tudo bem, perfeito, persiste no banco. E se não, também lança uma exceção de categoria inválida.
+
+91
+00:08:02.000 --> 00:08:05.000
+Então fica esse exercício para vocês e vamos continuar.
+

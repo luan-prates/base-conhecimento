@@ -1,0 +1,410 @@
+WEBVTT
+
+1
+00:00:00.280 --> 00:00:03.900
+Salve, das belezas! Conte a nossa saga aqui, a nossa API do catálogo.
+
+2
+00:00:04.360 --> 00:00:09.040
+Agora, no novo capítulo, nós vamos começar a trabalhar com os use cases de categoria.
+
+3
+00:00:09.780 --> 00:00:14.240
+Algumas coisas vão ser muito parecidas com o que nós fizemos no curso anterior
+
+4
+00:00:14.240 --> 00:00:17.060
+do microserviço de admin do catálogo,
+
+5
+00:00:17.660 --> 00:00:21.980
+que a gente acabou usando o lio repositório para poder criar, poder consultar e tudo mais.
+
+6
+00:00:22.560 --> 00:00:27.480
+Mas, aqui, as necessidades de criação desses casos de uso
+
+7
+00:00:27.480 --> 00:00:31.280
+são diferentes lá do outro microserviço, porque aqui
+
+8
+00:00:31.280 --> 00:00:35.820
+nós queremos sincronizar os dados que estão vindo
+
+9
+00:00:35.820 --> 00:00:40.300
+lá do MySQL do microserviço número 1.
+
+10
+00:00:40.800 --> 00:00:43.960
+Eles vão vir via Apache Kafka, mas a gente não vai...
+
+11
+00:00:43.960 --> 00:00:45.360
+Na verdade, Kafka Connect. Vai ter o Kafka no meio ali. mas a gente não vai na verdade Kafka Connect
+
+12
+00:00:45.360 --> 00:00:47.840
+vai ter o Kafka no meio ali, mas a gente não tem que se
+
+13
+00:00:47.840 --> 00:00:48.620
+preocupar com isso agora
+
+14
+00:00:48.620 --> 00:00:51.760
+a gente tem que criar os casos de uso
+
+15
+00:00:51.760 --> 00:00:53.700
+conforme for necessário
+
+16
+00:00:53.700 --> 00:00:54.880
+então vai ser interessante
+
+17
+00:00:54.880 --> 00:00:57.720
+a criação desses casos de uso porque
+
+18
+00:00:57.720 --> 00:01:01.720
+nós temos um banco de dados diferentes
+
+19
+00:01:01.720 --> 00:01:03.460
+um banco de dados
+
+20
+00:01:03.460 --> 00:01:09.600
+diferente e isso vai fazer com que a gente tenha que fazer algumas adaptações
+
+21
+00:01:09.600 --> 00:01:17.060
+na lógica desses casos de uso, então nós vamos aprender várias coisas novas durante esse capítulo aqui.
+
+22
+00:01:17.060 --> 00:01:22.040
+Então, nessa aula eu quero esclarecer qual é a ideia, o que a gente vai precisar fazer de fato.
+
+23
+00:01:22.160 --> 00:01:27.840
+Então, vamos refrescar a memória com base no que a gente vem falando aqui durante a parte
+
+24
+00:01:27.840 --> 00:01:32.060
+prática do Full Cycle, falei também nas aulas iniciais.
+
+25
+00:01:32.620 --> 00:01:36.120
+Nós temos ali o microserviço de admin.
+
+26
+00:01:36.640 --> 00:01:38.880
+Deixa eu só fazer uma coisa aqui, porque aí fica fácil
+
+27
+00:01:38.880 --> 00:01:44.380
+poder apontar aqui para vocês. Então, eu tenho um microserviço
+
+28
+00:01:44.380 --> 00:01:45.600
+de admin, ele vai mandando tudo aqui para vocês. Então, tem um microserviço de admin.
+
+29
+00:01:46.480 --> 00:01:50.780
+Ele vai mandando tudo aqui para o MySQL, vai salvando tudo.
+
+30
+00:01:51.640 --> 00:01:56.820
+Nós vamos sincronizar com o consumidor através do Kafka Connect.
+
+31
+00:01:57.380 --> 00:02:00.220
+O Kafka Connect vai conectar diretamente no MySQL
+
+32
+00:02:00.220 --> 00:02:10.360
+e tudo que vai sendo feito, os inserts, updates e deletes, ele vai mandando aqui para o nosso consumidor.
+
+33
+00:02:10.560 --> 00:02:15.940
+Então, o que o consumidor vai fazer é acessar os use cases que nós estamos criando.
+
+34
+00:02:16.760 --> 00:02:20.000
+Então, é uma sincronização que nós estamos fazendo.
+
+35
+00:02:20.660 --> 00:02:26.460
+A gente vai sincronizar os dados de categoria, cast member, gênero e vídeo.
+
+36
+00:02:27.520 --> 00:02:32.760
+Mas, fora as consultas,
+
+37
+00:02:32.820 --> 00:02:35.680
+que depois também a gente vai ter a parte com o GraphQL também,
+
+38
+00:02:35.980 --> 00:02:40.280
+a gente vai ter tanto HTTP quanto GraphQL,
+
+39
+00:02:40.900 --> 00:02:44.340
+o que a gente vai fazer no final das contas é salvar e excluir.
+
+40
+00:02:45.740 --> 00:02:51.800
+Então, na verdade, quando eu receber aqui o insert e o delete,
+
+41
+00:02:54.540 --> 00:02:59.440
+nós vamos ter apenas um caso de uso de salvar, vai ser assim para todos.
+
+42
+00:02:59.920 --> 00:03:04.060
+Porque se eu estou recebendo, a primeira coisa que eu faço é ver se eu tenho aquele registro,
+
+43
+00:03:04.640 --> 00:03:08.060
+se eu tiver, eu atualizo conforme o que eu estou recebendo, a primeira coisa que eu faço é ver se eu tenho aquele registro. Se eu tiver, eu atualizo conforme o que eu estou recebendo.
+
+44
+00:03:08.200 --> 00:03:12.560
+Caso contrário, eu gero um novo documento aqui no Elasticsearch.
+
+45
+00:03:12.560 --> 00:03:15.880
+E obviamente, para poder fazer a exclusão,
+
+46
+00:03:16.460 --> 00:03:20.900
+pegou um delete aqui, a gente vai fazer uma exclusão lógica,
+
+47
+00:03:21.060 --> 00:03:24.200
+mas eu vou explicar sobre isso depois.
+
+48
+00:03:24.200 --> 00:03:25.000
+exclusão lógica, mas eu vou explicar sobre isso depois.
+
+49
+00:03:29.980 --> 00:03:35.320
+A exclusão lógica vai nos ajudar a ter uma consistência melhor dos nossos dados e evitar fazer muitas mudanças através dos documentos.
+
+50
+00:03:35.420 --> 00:03:40.020
+A gente não precisa entender isso agora, mas vai ser um conceito também
+
+51
+00:03:40.020 --> 00:03:43.120
+que a gente vai ter aqui no curso.
+
+52
+00:03:43.220 --> 00:03:45.360
+Exclusão lógica, inclusive com Elasticsearch.
+
+53
+00:03:46.060 --> 00:03:48.620
+Nós vamos ter os casos de uso e de consulta,
+
+54
+00:03:48.620 --> 00:03:52.020
+que nós vamos fazer exatamente aqui nesse capítulo.
+
+55
+00:03:52.340 --> 00:03:55.260
+Mas os casos de uso e de consulta não vão sair muito
+
+56
+00:03:55.260 --> 00:03:57.840
+do que a gente já viu no microserviço anterior,
+
+57
+00:03:58.020 --> 00:04:02.860
+exceto porque a gente vai trabalhar com um pattern
+
+58
+00:04:02.860 --> 00:04:09.500
+chamado de criteria. Eu já falei dele aqui. Criteria ou filter ou
+
+59
+00:04:09.500 --> 00:04:17.820
+scope. Tem vários nomes na verdade. Esse pattern aqui vai ser muito legal. Porque ele vai permitir
+
+60
+00:04:17.820 --> 00:04:22.260
+que a gente tenha os nossos repositórios. Na verdade não é somente você precisa aplicar em
+
+61
+00:04:22.260 --> 00:04:25.760
+repositório, mas em qualquer abstração de consulta,
+
+62
+00:04:26.360 --> 00:04:29.360
+na verdade, qualquer abstração que lida com dados,
+
+63
+00:04:29.480 --> 00:04:32.120
+a gente consegue aplicar esse criteria
+
+64
+00:04:32.120 --> 00:04:33.860
+sem ficar criando aqueles métodos
+
+65
+00:04:33.860 --> 00:04:38.700
+find, active, end, end, end, end,
+
+66
+00:04:38.700 --> 00:04:41.100
+aqueles métodos malucos
+
+67
+00:04:41.100 --> 00:04:44.040
+que ninguém mais sabe utilizar.
+
+68
+00:04:44.480 --> 00:04:46.320
+E também mesmo que a gente possa passar
+
+69
+00:04:46.320 --> 00:04:48.000
+numa consulta vários
+
+70
+00:04:48.000 --> 00:04:50.220
+parâmetros ali do que a gente quer ou não,
+
+71
+00:04:50.340 --> 00:04:52.140
+acaba se tornando bem complexo.
+
+72
+00:04:53.180 --> 00:04:53.660
+Porque
+
+73
+00:04:53.660 --> 00:04:56.160
+você vai ter que passar um objeto ali
+
+74
+00:04:56.160 --> 00:04:58.080
+que vai contemplar um
+
+75
+00:04:58.080 --> 00:04:59.900
+end, o or, dá pra trabalhar com
+
+76
+00:04:59.900 --> 00:05:01.820
+especification, que é um conceito aí do
+
+77
+00:05:01.820 --> 00:05:03.020
+domain design, mas enfim.
+
+78
+00:05:03.780 --> 00:05:06.180
+Até não incluir aqui, mas também está embutido.
+
+79
+00:05:06.260 --> 00:05:08.940
+Mas o que a gente vai se concentrar principalmente vai ser
+
+80
+00:05:08.940 --> 00:05:12.820
+nessa parte desses dois casos de uso.
+
+81
+00:05:12.820 --> 00:05:16.720
+Então, já está claro, tudo que vai acontecendo de insert, update e delete,
+
+82
+00:05:17.180 --> 00:05:19.940
+o Kafka vai passando aqui para o nosso consumidor do Nest,
+
+83
+00:05:20.200 --> 00:05:22.040
+que nós vamos criar no momento posterior.
+
+84
+00:05:22.700 --> 00:05:27.700
+A ideia também é que a gente gere esses casos de uso todos
+
+85
+00:05:27.700 --> 00:05:30.520
+antes de depois ir criar esse consumidor.
+
+86
+00:05:30.900 --> 00:05:35.500
+Depois criar o GraphQL e a API HTTP também,
+
+87
+00:05:35.600 --> 00:05:37.160
+que a gente deixa tudo isso ajustado,
+
+88
+00:05:37.700 --> 00:05:44.320
+aí vai sobrar a parte de infraestrutura ali com o Nest no final das contas.
+
+89
+00:05:44.660 --> 00:05:45.840
+Show de bola, pessoal.
+
+90
+00:05:46.000 --> 00:05:47.580
+Então, feito isso,
+
+91
+00:05:48.020 --> 00:05:49.840
+melhor, deixa eu mudar aqui que
+
+92
+00:05:49.840 --> 00:05:51.460
+eu fiz
+
+93
+00:05:51.460 --> 00:05:53.060
+algum atalho.
+
+94
+00:05:55.060 --> 00:05:56.160
+Meu atalho não está
+
+95
+00:05:56.160 --> 00:05:57.420
+funcionando por conta de quê?
+
+96
+00:05:58.300 --> 00:05:59.060
+Agora voltou.
+
+97
+00:05:59.900 --> 00:06:01.020
+Depois da gente ter
+
+98
+00:06:01.020 --> 00:06:04.000
+entendido essa parte, vamos começar
+
+99
+00:06:04.000 --> 00:06:05.380
+a meter a mão na massa aqui.
+
+100
+00:06:05.520 --> 00:06:08.760
+A gente vai ter uma boa dinâmica com esse capítulo.
+
+101
+00:06:08.980 --> 00:06:09.380
+É isso aí.
+
+102
+00:06:10.020 --> 00:06:10.580
+E até a próxima.
+

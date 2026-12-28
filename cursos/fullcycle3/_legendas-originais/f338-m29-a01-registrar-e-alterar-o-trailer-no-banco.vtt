@@ -1,0 +1,414 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:02.480
+Continuando, o que é que a gente vai fazer agora?
+
+2
+00:00:02.480 --> 00:00:05.400
+Agora a gente vai lá no repositório e continuar fazendo os testes.
+
+3
+00:00:05.400 --> 00:00:10.560
+Agora a gente vai fazer o teste de mídia, que é o processo da alteração da mídia.
+
+4
+00:00:10.560 --> 00:00:15.440
+Então lembra que tem dois passos, primeiramente a gente faz a inserção do vídeo no banco
+
+5
+00:00:15.440 --> 00:00:20.000
+e depois com esse vídeo que já existe, a gente vai simplesmente alterar a mídia dele.
+
+6
+00:00:20.000 --> 00:00:23.480
+E quando eu digo alterar a mídia, não é simplesmente só a mídia, que seria o próprio
+
+7
+00:00:23.480 --> 00:00:29.160
+trailer, a própria mídia do vídeo, que é o vídeo do vídeo, o Thumb, Thumb Health,
+
+8
+00:00:29.160 --> 00:00:31.160
+Banner e etc.
+
+9
+00:00:31.160 --> 00:00:34.120
+Nesse caso aqui, quando eu digo mídia, é de forma geral, então a gente vai começar
+
+10
+00:00:34.120 --> 00:00:38.560
+agora a trabalhar nessas features e também fazer os testes, obviamente para que a gente
+
+11
+00:00:38.560 --> 00:00:39.560
+vai tudo funcionar certinho.
+
+12
+00:00:39.560 --> 00:00:44.920
+Então, deixa eu abrir aqui o nosso teste, não controlei, posso pesquisar aqui pelo
+
+13
+00:00:44.920 --> 00:01:00.960
+nosso VideoEloquentRepositor, eu vou pegar o nosso próprio VideoEloquentRepositor.
+
+14
+00:01:00.960 --> 00:01:10.680
+Temos aqui o nosso UpdateMidia, eu vou trabalhar justamente nesse cara, por enquanto eu vou
+
+15
+00:01:10.680 --> 00:01:15.000
+deixar a lógica aqui, mas depois o que a gente vai fazer?
+
+16
+00:01:15.000 --> 00:01:19.480
+Eu vou jogar isso aqui para uma Trait ou para uma classe auxiliar, porque dessa forma a
+
+17
+00:01:19.480 --> 00:01:24.600
+gente consegue trabalhar com o princípio do Single Responsibility, ou seja, a responsabilidade
+
+18
+00:01:24.600 --> 00:01:25.600
+única.
+
+19
+00:01:25.600 --> 00:01:30.080
+Porque se esse nosso UpdateMidia, ele vai fazer a alteração tanto da própria mídia
+
+20
+00:01:30.080 --> 00:01:34.480
+do vídeo, trailer e etc, então vai ficar bem confuso, além de ele virar um linguição,
+
+21
+00:01:34.480 --> 00:01:39.160
+ou seja, vai ter várias coisas nele, vai ficar confuso, então o que a gente vai fazer?
+
+22
+00:01:39.160 --> 00:01:45.680
+Nós vamos agora então, por enquanto fazer aqui, mas depois eu vou subir e dividir.
+
+23
+00:01:45.680 --> 00:01:52.200
+Então aqui eu recebo a entidade, eu vou no caso, alterar a mídia dela, ela já tem a
+
+24
+00:01:52.200 --> 00:01:53.200
+mídia dela.
+
+25
+00:01:53.200 --> 00:01:58.680
+Então, a primeira coisa que eu preciso fazer é recuperar esse cara aqui no banco, eu posso
+
+26
+00:01:58.680 --> 00:02:01.320
+fazer exatamente como a gente fez aqui, eu vou instalar um exception caso eu encontre,
+
+27
+00:02:01.320 --> 00:02:06.240
+fica a seu critério, porque eu considero que quando chega nesse passo aqui, considerando
+
+28
+00:02:06.240 --> 00:02:10.200
+que o nosso User Case, quem for utilizar esse repositório já passou um ID correto,
+
+29
+00:02:10.200 --> 00:02:14.680
+então teoricamente está tudo ok, mas a gente pode fazer isso aqui, não tem problema, não
+
+30
+00:02:14.680 --> 00:02:22.120
+muda nada, ou seja, encontro pelo ID, vamos encontrar aqui o nosso ID, como que eu pego
+
+31
+00:02:22.120 --> 00:02:23.120
+o ID?
+
+32
+00:02:23.120 --> 00:02:29.880
+Então eu pego a nossa Entity, que eu recebo aqui, Entity, ID, beleza, então se não encontra,
+
+33
+00:02:29.880 --> 00:02:34.760
+a gente dá um vídeo not found, Storage Exception, embora teoricamente se chegou ok, porque realmente
+
+34
+00:02:34.760 --> 00:02:42.320
+passou uma entidade que já foi persistida no banco, não vale ressaltar isso, beleza,
+
+35
+00:02:42.320 --> 00:02:46.120
+então agora eu vou persistir isso daqui, como que a gente vai fazer?
+
+36
+00:02:46.120 --> 00:02:51.760
+Então a gente já tem aqui a nossa Entity, é importante a gente entender a dinâmica,
+
+37
+00:02:51.760 --> 00:02:56.440
+lá na nossa Entity, nós temos o relacionamento, deixa eu abrir ela aqui, a nossa Entity de
+
+38
+00:02:56.440 --> 00:03:02.600
+vídeo, não Entity, é o nosso Model, bastante cuidado com isso, é aqui o nosso Model de
+
+39
+00:03:02.600 --> 00:03:09.120
+vídeo, e veja que nós já temos o nosso, eu vou trabalhar com o trailer, para não
+
+40
+00:03:09.120 --> 00:03:12.400
+confundir, eu vou fazer o exemplo com o trailer, que depois a gente vai poder estender esse
+
+41
+00:03:12.400 --> 00:03:16.120
+mesmo exemplo para os outros, então nós já temos que um meta-atório e um relacionamento,
+
+42
+00:03:16.120 --> 00:03:21.840
+a partir desse relacionamento que a gente consegue fazer a alteração, o update, etc.
+
+43
+00:03:21.840 --> 00:03:33.240
+Então eu pego aqui o nosso trailer, beleza, é isso daqui, e aqui eu consigo manipular
+
+44
+00:03:33.240 --> 00:03:37.640
+o trailer, um ponto interessante, o que é interessante aqui no Largo, ele tem e ajuda
+
+45
+00:03:37.640 --> 00:03:47.920
+a gente bastante, ele tem um método chamado Update for Create, e nesse Update for Create,
+
+46
+00:03:47.920 --> 00:03:52.400
+ele vai funcionar, entre aspas, só que tem alguns pontos que a gente tem que se atentar
+
+47
+00:03:52.400 --> 00:04:00.800
+em relação a ele, e ele funciona, mas, mas, mas, mas, quando a gente altera e muda os
+
+48
+00:04:00.800 --> 00:04:05.480
+valores, ele faz uma nova inserção, e aqui a gente tem um relacionamento de 1 para 1,
+
+49
+00:04:05.480 --> 00:04:08.400
+isso que traria um bug, que talvez a gente não pegaria no teste, pelo menos num teste
+
+50
+00:04:08.400 --> 00:04:13.120
+inicial, num teste mais simples, e esse bug estouraria em algum momento, em algum momento
+
+51
+00:04:13.120 --> 00:04:16.680
+esse bug ia aparecer e ia ser difícil depois até de corrigir ele, porque imagina, a gente
+
+52
+00:04:16.680 --> 00:04:20.080
+tem um relacionamento de 1 para 1 e você vai inserindo vários registros, então dá
+
+53
+00:04:20.080 --> 00:04:25.360
+uma inconsistência bem grande, eu vou utilizar o Update for Create aqui só para deixar como
+
+54
+00:04:25.360 --> 00:04:31.160
+exemplo, mas depois eu vou mudar essa dinâmica, então agora vamos então inserir os dados
+
+55
+00:04:31.160 --> 00:04:35.280
+do trailer, então vou considerar que eu tenho um trailer aqui, não estou nem fazendo um
+
+56
+00:04:35.280 --> 00:04:38.920
+if para verificar se a gente passou o trailer, então o que é que a gente vai inserir, então
+
+57
+00:04:38.920 --> 00:04:43.800
+agora vamos inserir na tabela de mídias, utilizando aquele relacionamento, vamos abrir
+
+58
+00:04:43.800 --> 00:04:47.160
+aqui a nossa tabela de mídias, só para a gente ver o que é que nós temos, a nossa
+
+59
+00:04:47.160 --> 00:04:55.120
+mídia, deixa ele aqui, mídia table, então a gente vai inserindo nessa tabela, o video
+
+60
+00:04:55.120 --> 00:05:00.880
+ID eu não preciso colocar, porque ele vai pegar através do relacionamento, eu preciso
+
+61
+00:05:00.880 --> 00:05:09.040
+colocar o file path, vamos colocar o file path, qual que é o file path, o file path
+
+62
+00:05:09.040 --> 00:05:12.040
+a gente tem na nossa entidade, veja que está preenchendo aqui para mim, então nós temos
+
+63
+00:05:12.040 --> 00:05:18.160
+a nossa entidade, recebi como parâmetro, lá na entidade a gente tem um método que
+
+64
+00:05:18.160 --> 00:05:23.440
+retorna esse nosso trailer, deixa eu ver o nome aqui para não ter erro, vamos abrir
+
+65
+00:05:23.440 --> 00:05:30.760
+a nossa entidade, agora é a entidade de vídeo, deixa eu achar ela aqui, não ctrl F, trailer,
+
+66
+00:05:30.760 --> 00:05:35.600
+nós temos o nosso trailer file, que retorna justamente a mídia, então vou retornar aqui
+
+67
+00:05:35.600 --> 00:05:40.960
+e pegar o nosso trailer file, isso que é um objeto de valor, e lá no objeto de valor
+
+68
+00:05:40.960 --> 00:05:45.360
+a gente tem, deixa eu abrir o nosso objeto de valor para não confundir, nosso objeto
+
+69
+00:05:45.360 --> 00:05:53.560
+de valor chamado mídia, tab object, e nós temos o nosso file path, então estou pegando
+
+70
+00:05:53.560 --> 00:05:57.280
+este file path, que é o que eu realmente vou salvar no banco, então eu pego o nosso
+
+71
+00:05:57.280 --> 00:06:03.120
+file path, aqui está dando um erro, porque essa entidade aqui ele considera a entidade
+
+72
+00:06:03.120 --> 00:06:10.680
+sendo a própria entity e não a classe de vídeo, que é uma entidade também, beleza,
+
+73
+00:06:10.680 --> 00:06:13.680
+vamos terminar o processo aqui, que mais que eu tenho que colocar, que eu tenho no nosso
+
+74
+00:06:13.680 --> 00:06:18.480
+mídia, nós temos o mídia status e o encoded path, as vezes eu posso ter esse valor ou
+
+75
+00:06:18.480 --> 00:06:23.440
+não, mas de qualquer forma eu vou persistir isso no banco, vamos colocar o mídia status
+
+76
+00:06:23.440 --> 00:06:28.840
+e o encoded path, então agora temos o encoded path e o mídia status, vamos pegar o mídia
+
+77
+00:06:28.840 --> 00:06:37.080
+status, como que eu pego o mídia status, então eu pego o nosso trailer, trailer file,
+
+78
+00:06:37.080 --> 00:06:43.120
+e aqui eu pego o nosso mídia, cadê o mídia, ele é um enum, mídia status, então eu pego
+
+79
+00:06:43.120 --> 00:06:50.240
+o mídia status, que é um enum, mídia status, como ele é um enum, eu vou persistir no banco,
+
+80
+00:06:50.240 --> 00:06:56.720
+então perceba que no banco, a gente está apenas aqui, que é o valor desse nosso mídia
+
+81
+00:06:56.720 --> 00:07:00.280
+status, se você quiser abrir aqui só para ver, então se é completado, então vai ser
+
+82
+00:07:00.280 --> 00:07:07.680
+1, pendente 2, processo do 0 e assim por diante, então eu vou pegar o value desse cara, então
+
+83
+00:07:07.680 --> 00:07:16.360
+aqui eu passo o value, então estou pegando o value do nosso enum, e por último, agora
+
+84
+00:07:16.360 --> 00:07:23.200
+eu vou persistir também o encoded path, então aqui eu passo o nosso encoded path, e aqui
+
+85
+00:07:23.200 --> 00:07:29.720
+eu pego do nosso mídia, o encoded path, que pode ser um string vazia, e o banco aceita
+
+86
+00:07:29.720 --> 00:07:40.080
+esse tipo, perfeito, é exatamente isso que a gente precisa, aqui no caso eu simplesmente
+
+87
+00:07:40.080 --> 00:07:43.720
+mostrei que existe esse cara, ou seja, que está retornando no trailer, mas aqui a gente
+
+88
+00:07:43.720 --> 00:07:52.120
+pode fazer um if também, ou seja, verificar se essa entidade tem um trailer, então faço
+
+89
+00:07:52.120 --> 00:07:56.880
+um if, porque senão ele retorna NULL, aí eu poderia pegar o armazenamento na variável
+
+90
+00:07:56.880 --> 00:08:02.480
+para não ter que fazer isso de novo, novamente, vou marcar aqui, por exemplo, trailer, perceba
+
+91
+00:08:02.480 --> 00:08:11.360
+isso, se existir, eu pego esse código aqui, e jogo para cá, bonitinho, e aqui eu pego
+
+92
+00:08:11.360 --> 00:08:18.440
+a nossa variável trailer, e utilizo ela aqui, é muito mais intuito, perfeito, então
+
+93
+00:08:18.440 --> 00:08:23.040
+com esse processo que a gente já faz a inserção da mídia do vídeo, que no caso é o trailer,
+
+94
+00:08:23.040 --> 00:08:26.960
+que é uma mídia do vídeo, então com isso a gente já consegue resolver este caso.
+
+95
+00:08:26.960 --> 00:08:32.360
+Tem alguns pontos que a gente tem que se atentar, especialmente no nosso próprio model em si,
+
+96
+00:08:32.360 --> 00:08:35.240
+porque aqui agora, nesse processo que a gente está fazendo aqui de inserção, utilizando
+
+97
+00:08:35.240 --> 00:08:39.880
+o update e o create, não importa, ele já está fazendo essa inserção a partir do
+
+98
+00:08:39.880 --> 00:08:45.280
+modelo, vamos olhar aqui o nosso model, deixa eu abrir um model de mídia aqui, que está
+
+99
+00:08:45.280 --> 00:08:50.160
+utilizando esse model, e esse model não está completo, embora a gente tenha que ir ao table,
+
+100
+00:08:50.160 --> 00:08:54.400
+especificar qual tabela que está relacionada, a gente não somente retorna o vídeo, nossa
+
+101
+00:08:54.400 --> 00:08:59.080
+mídia, enfim, ele não está pronto, tem alguns pontos que a gente tem que se atentar e trabalhar
+
+102
+00:08:59.080 --> 00:09:00.080
+nele.
+
+103
+00:09:00.080 --> 00:09:02.560
+Então é isso aí, e bora para a nossa próxima aula.
+

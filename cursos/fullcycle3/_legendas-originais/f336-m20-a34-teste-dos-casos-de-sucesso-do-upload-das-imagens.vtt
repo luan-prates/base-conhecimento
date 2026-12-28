@@ -1,0 +1,230 @@
+WEBVTT
+
+1
+00:00:00.470 --> 00:00:30.370
+Olá pessoal, sejam muito bem-vindos a mais uma aula aqui do nosso curso. E na aula de hoje nós iremos trabalhar nos testes end-to-end do endpoint de upload de mídias. Então nós iremos trabalhar mais especificamente com os casos de sucesso. Lembrando que o nosso endpoint recebe somente um arquivo por vez e nós sabemos o tipo do arquivo através do parâmetro type que vem na rota da requisição. Beleza? Então nós precisamos criar um cenário de teste para cada um desses tipos específicos de arquivo, que seriam o banner,
+
+2
+00:00:30.640 --> 00:01:00.340
+Thumb, ThumbHeft, o arquivo principal, a mídia principal do vídeo e o trailer. Certo, pessoal? Então, antes de nós começarmos a criar, de fato, os nossos cenários, eu gostaria somente de fazer uma correção em uma das constantes que eu criei na aula anterior aqui na VideoBaseFixture, que é a constante VideoCreatedKiwi. O valor dessa constante está incorreto, pessoal, porque eu esqueci de um D aqui depois do Create. Então, só está faltando esse D aqui, só para nós termos aqui um nome mais
+
+3
+00:01:01.250 --> 00:01:29.370
+Próximo da realidade, na verdade o nome mesmo da nossa fila. Eu vou deixar aqui a fila como VideoCreatedCue, certo? Vou salvar esse arquivo. Uma outra coisa que eu gostaria de fazer também é deixar essas duas propriedades aqui, VideoPersistence e CastMemberPersistence com os modificadores de acesso. Vou tirar o ReadOnly aqui dessas duas propriedades. Eu vou defini-las aqui com o Get e com o PrivateSet. Dessa forma nós não conseguimos alterar
+
+4
+00:01:30.190 --> 00:01:59.140
+essas duas propriedades fora da classe VideoBaseFixture. Perfeito, nós temos aqui a nossa VideoBaseFixture já corrigida. E agora eu vou abrir a Solution Explorer e no projeto End-to-End Testes nós criaremos um novo diretório aqui na pasta API Video chamado UploadMedias. E nesse diretório, pessoal, nós iremos adicionar uma nova classe. A classe UploadMedias.
+
+5
+00:01:59.730 --> 00:02:26.070
+API test. Nós vamos aqui fazer o básico, né, que é deixar essa classe pública. Essa classe, ela precisa implementar o idisposable. Nós precisamos de uma instância de videobase fixture. Nós vamos definir aqui uma instância privada de videobase fixture. Beleza. Essa instância nós iremos receber através do construtor. Então, nós vamos aqui definir
+
+6
+00:02:30.220 --> 00:02:55.380
+um construtor para essa classe recebendo a nossa fixture vamos usar um expression body perfeito agora nós vamos por fim implementar o nosso idisposable e que no método dispose nós chamamos o clean persistence da nossa fixture vamos lá fixture clean persistence e para que o nosso
+
+7
+00:02:55.970 --> 00:03:24.150
+a nossa classe de teste ela receba um videoBaseFixture corretamente nós precisamos de colocar aqui a collection que nós utilizaremos para esse teste. Então vamos definir aqui collection name of videoBaseFixture. Perfeito pessoal, nós já vamos aqui remover e ordenar todos os usings da nossa classe. Nós precisamos de adicionar aqui mais um parênteses, perfeito, agora está certo.
+
+8
+00:03:24.690 --> 00:03:54.430
+E nós vamos criar o nosso primeiro cenário de teste. Criaremos um método assíncrono chamado UploadBanner. Beleza, vamos definir o FactTutorate. Nós faremos isso copiando aqui de um outro caso de teste, só pra não perdermos tempo. Certo, vamos atualizar agora o DisplayName e vamos atualizar também o trait. Agora nós estamos trabalhando aqui com UploadBanner.
+
+9
+00:03:54.860 --> 00:04:24.460
+de mídias, upload mídias. Perfeito, pessoal. E o que nós vamos testar aqui? Bom, nós primeiro precisamos inserir uma lista de vídeos válida no nosso banco de dados. Nós precisamos pegar um dos IDs gerados nessa lista de vídeos. Precisamos gerar um arquivo também válido e enviar para o nosso endpoint. Após o envio para o nosso endpoint, nós precisamos verificar se o response está certo. Precisamos também verificar se o vídeo foi atualizado lá no banco de dados.
+
+10
+00:04:24.950 --> 00:04:52.610
+E o que precisa ser atualizado no banco de dados, pessoal? Bom, o arquivo que nós estamos atualizando, lá que seria a entidade do tipo mídia relacionada àquele vídeo, ele deve ter o file path apontando para o nome do arquivo que nós salvamos lá no GCP, certo? Então quer dizer que a entidade mídia associada ao vídeo deve estar atualizada. Nós também precisamos verificar se o nosso storage client foi chamado corretamente.
+
+11
+00:04:53.000 --> 00:05:22.680
+Então, se de fato foi enviado para o GCP o arquivo, o conteúdo do arquivo corretamente, e o nome do arquivo também está certo nesse envio. Certo, pessoal? Então, nós começaremos primeiro gerando uma lista de vídeos de exemplo. Então, nós chamaremos aqui de Example Videos. Nós vamos chamar a nossa fixture. Chamar, na verdade, Get Video Collection. Aqui nós vamos passar, sei lá, cinco vídeos somente. E agora nós vamos aqui chamar a nossa fixture, chamar Video Persistence.
+
+12
+00:05:23.100 --> 00:05:48.300
+e inserir a lista de vídeos que nós geramos. Perfeito, agora nós vamos escolher um dos vídeos para nós obtermos aqui um ID. Vamos escolher o vídeo na posição 2. E vamos aqui referenciar a propriedade ID. Bom, uma outra coisa que nós precisamos declarar aqui também é o Media Type. É esse tipo de mídia aqui que nós utilizaremos
+
+13
+00:05:49.260 --> 00:06:18.150
+para identificar o tipo de arquivo que nós estamos enviando. Então, nós vamos começar com o banner, até pelo nome aqui do método que nós criamos. Perfeito. Bom, como eu disse para vocês, nós precisamos verificar se o Storage Client está sendo chamado com o nome do arquivo correto e se lá no nosso, na nossa entidade de mídia, a propriedade filePath ou path está apontando também corretamente para esse nome. Então, nós vamos criar aqui um var
+
+14
+00:06:18.990 --> 00:06:48.960
+expected filename. Pessoal, o nome desse arquivo nós geramos através do storage, storage filename.create, que é um método auxiliar, então vamos dar uma olhada aqui. Aqui nós passamos o ID do vídeo, o property name, o property name seria o banner, thumb, enfim, o que identifica o tipo do arquivo e a extensão. E aqui nós temos a concatenação do ID com o property name e o extension.
+
+15
+00:06:49.280 --> 00:07:15.390
+porém eu gostaria somente de alterar aqui pessoal ao invés de nós termos um hífen separando o id do nome do arquivo nós teremos uma barra e porque bom lá no console do gcp o gcp ele organiza os nossos objetos em diretórios mas é somente a parte visual tá é quando o gcp ele vê uma uma barra ele entende que aquilo poderia ser uma pasta então ele agrupa
+
+16
+00:07:15.980 --> 00:07:43.990
+todos os arquivos de acordo com esse prefixo aqui. O prefixo id, nós temos uma barra, então nós vamos ver um diretório lá no GCP com o id do vídeo. Então se nós quisermos consultar todas as mídias relacionadas àquele vídeo, basta nós procurarmos pela pasta nomeada de acordo com o id do vídeo, certo? Então nós vamos colocar aqui, uma série de testes aqui irá falhar, porém não tem problema, depois nós vamos corrigir esses testes.
+
+17
+00:07:45.140 --> 00:08:14.100
+Beleza, nós vamos voltar para o Upload Media API Test. E aqui no Create nós precisamos passar o nosso Video ID, como eu acabei de explicar para vocês. Nós precisamos passar o Property Name. E a forma como nós estamos fazendo isso lá nos Use Cases, pessoal, é através do seguinte. Vamos aqui antes definir um alias chamado Domain Entities. Que aponta para fccodeflixcatalog.domain.entity.
+
+18
+00:08:14.770 --> 00:08:43.440
+E aqui nós teremos o nameOfDomainEntities.video.banner que é o nome da propriedade que define aqui o tipo do arquivo. Perfeito, e a extensão nós vamos fazer o seguinte. Vamos criar aqui uma outra variável chamada file. E nós vamos utilizar a nossa fixture para gerar esse file. Então nós vamos fixture.getValidImageFileInput já que nós estamos trabalhando com arquivos.
+
+19
+00:08:44.790 --> 00:09:13.510
+Perfeito, e agora nós vamos utilizar aqui file.extension. E uma outra coisa que nós precisamos definir aqui, no arrange do nosso método, seria o expected content. E por que, pessoal? Porque nós queremos saber se de fato o conteúdo do arquivo está sendo enviado corretamente lá para o GCP. Nós faremos o seguinte, file.fileStreamToContent
+
+20
+00:09:14.020 --> 00:09:42.240
+String, já que esse file String é um String. Porém, nós não temos o método toContentString, porque nós iremos criar ele agora. Então, nós vamos criar um método de extensão chamado toContentString. Nós faremos isso aqui na pasta Extensions, onde nós adicionaremos uma nova pasta chamada String. Opa, coloquei errado, é String, certo? E agora nós iremos adicionar uma nova classe, classe String
+
+21
+00:09:43.500 --> 00:10:12.700
+Extensions. Essa classe, pessoal, ela será pública e ela também será estática. Eu acho que ela pode ser interna. Vamos dar uma olhada aqui. E nós não vamos precisar referenciar essa classe em algum outro projeto. Então, classe estática, vamos definir um método estático que retorna uma string chamada toContentString, onde nós passamos aqui um system. Na verdade, já vamos colocar aqui um stream diretamente.
+
+22
+00:10:13.200 --> 00:10:42.850
+e nós importamos o system.io vamos chamar esse parâmetro de stream bom vamos colocar aqui system de forma explícita system.io.stream beleza bom a primeira coisa que nós precisamos fazer quando nós trabalhamos com stream pessoal é garantir que o nosso
+
+23
+00:10:43.310 --> 00:11:12.700
+o ponteiro de leitura está na posição inicial ou na posição que nós desejamos ler. Então aqui no caso nós queremos ler a partir da origem, a partir da posição zero, certo? Seq origin begin. Nós fazemos isso porque algum outro processo pode já ter lido esse stream e nesse caso o ponteiro de leitura estará lá no final e aí nós não leiremos nada. Então nós colocamos aqui o ponteiro de leitura na posição zero e garantimos que nós leiremos todo o stream.
+
+24
+00:11:14.090 --> 00:11:42.720
+Bom, e agora nós vamos fazer o seguinte, nós iremos começar a leitura desse stream, porém para isso nós precisamos criar um stream reader, vou chamar aqui de reader, que será um stream reader, passando o stream no construtor, e aí basta nós retornarmos reader.readToEnd. Dessa forma nós estamos retornando o conteúdo do nosso stream. Perfeito, então agora nós já temos aqui esse método toContentStream,
+
+25
+00:11:43.090 --> 00:12:12.050
+content string, nós vamos só importar o using. E agora nós podemos de fato fazer a chamada da nossa API, já que nós temos aqui tudo configurado da forma como nós precisamos. Porém, nós vamos precisar de criar um método novo, pessoal. Vocês vão entender o porquê. Vamos aqui definir a nossa tupla, que é response output. Nós vamos atribuir a essa tupla o retorno do nosso API client e nós chamaremos o método post form
+
+26
+00:12:12.810 --> 00:12:42.660
+data, que não existe. Nós iremos criar. Bom, nós teremos aqui um tipo genérico, que será o object, porque não nos interessa, na verdade, o tipo de retorno aqui. Vocês vão entender o porquê também. Nós teremos a rota, e a rota para esse endpoint é videos, barra o id do vídeo. Então, video id, barra medias, e o tipo da mídia, então, barra media type.
+
+27
+00:12:43.660 --> 00:13:12.040
+Perfeito. E nós iremos passar aqui o file, o file que nós criamos. Então nós já temos aqui a nossa chamada, porém agora resta nos implementar esse método. Então vamos lá, vamos até utilizar o Visual Studio aqui para nos ajudar com a implementação padrão. Vamos navegar até esse caso de teste. Na verdade, navegar até esse método, né, que foi implementado. Esse método, pessoal.
+
+28
+00:13:12.450 --> 00:13:39.300
+Ele será assíncrono, então vamos colocar aqui um task. E vamos definir os tipos. Nós teremos um HTTP... Será um HTTP response message. E um T output. Certo? Que é o tipo genérico aqui que nós esperamos que a nossa API retorne. E aí nós vamos colocar aqui que...
+
+29
+00:13:41.540 --> 00:14:09.990
+esse toutput ele é uma instância nós vamos colocar o r toutput é uma class igual nós fizemos aqui para os outros métodos beleza então nós já temos aqui o nosso post form data e o que nós iremos fazer é implementar esse método da seguinte forma nós iremos criar um file content que será um stream content beleza e o stream content ele receberá o nosso
+
+30
+00:14:11.730 --> 00:14:40.720
+FileStream do nosso argumento File. Agora nós vamos especificar aqui o ContentType, então nós teremos File, Content, Headers, ContentType, e o ContentType aqui será MediaType, Header, Value. Nós iremos passar o nosso File.ContentType, certo? Vamos só adicionar esse Uzinho aqui. Beleza.
+
+31
+00:14:40.890 --> 00:15:10.350
+Ah, vamos só renomear aqui também esse parâmetro v para route, que será a nossa rota que nós receberemos aqui. Bom, agora nós já temos o nosso file content, que é o conteúdo que vai na nossa requisição, porém nós precisamos encapsular esse content em um outro content. Nós vamos definir aqui uma variável chamada content, que será uma instância de multipart formDataContent,
+
+32
+00:15:11.030 --> 00:15:35.450
+Beleza? Nós colocamos aqui um using, porque esse multi-platform data content, ele implementa o idisposable, então nós queremos que seja dado dispose aqui no conteúdo da nossa requisição após ela ser enviada. E nós precisamos, nesse content, adicionar o file content que nós geramos. File content.
+
+33
+00:15:36.590 --> 00:16:05.420
+Por que que nós temos aqui dois contents, né? Qual que é a ideia desse file content e esse outro content? Bom, no multipart form data nós podemos enviar mais de um arquivo. Então é por isso que nós temos aqui esse file content sendo encapsulado dentro do multipart form data content. Nós poderíamos enviar vários arquivos, porém não é isso que o nosso endpoint espera. Nosso endpoint espera somente um arquivo. E além do file content, pessoal, nós podemos passar
+
+34
+00:16:06.510 --> 00:16:35.910
+A chave que identifica esse arquivo, que será MediaFile. E por que MediaFile? Como eu expliquei pra vocês na aula anterior também. Creio que foi na aula anterior ou em alguma das últimas aulas. E nós até adicionamos aqui os comentários no nosso MediaController. O nosso arquivo ele é identificado através da chave MediaFile, tá bom? É assim que o nosso front-end irá enviar cada um dos arquivos. É por isso que nós colocamos aqui MediaFile. E nós podemos também especificar o nome do arquivo. E o nome do arquivo será... Vamos colocar aqui Media...
+
+35
+00:16:37.090 --> 00:17:05.370
+ponto e a extensão do arquivo. Então, file.extension. Perfeito. Nós temos aqui uma sugestão do Visual Studio, onde ele diz que essa collection pode ser inicializada de uma forma mais simples. E aqui ele gerou essa forma simplificada. Bom, eu não sei até quando isso é mais simples, né? Fica assim até um pouco difícil a leitura no primeiro momento, mas depois a gente se acostuma. Nós vamos deixar assim mesmo conforme sugerido.
+
+36
+00:17:06.080 --> 00:17:35.530
+E agora com esse content nós de fato conseguimos finalmente chamar o nosso HttpClient. Nós iremos lá chamar o HttpClient.post assim que já que o nosso método ele é um post na rota que foi enviada pelo usuário que chamou esse método com o content. Perfeito. E agora nós já podemos fazer o seguinte. Antes de nós dar um return nós vamos ler o output do nosso response chamando o método get
+
+37
+00:17:36.170 --> 00:18:02.780
+Output, que é um método auxiliar aqui dentro da nossa classe. E Output passando o nosso response. Então vamos navegar até o GetOutput só para nós relembrarmos. Nós temos aqui o GetOutput que recebe o HTTP response message, lê o conteúdo como uma string e faz a desserialização desse conteúdo para o tipo que nós passamos aqui como tipo genérico. Então, perfeito. E agora sim nós podemos dar um return
+
+38
+00:18:03.950 --> 00:18:28.030
+Passando o response e o output. Output. Beleza. Vamos só dizer que esse HTTP response message, ele é nullable e que o nosso output também é nullable. Beleza, pessoal. Então, nós já temos aqui o nosso método criado. Aqui nós temos um erro, porque nós precisamos dar um await, já que esse método, ele é assíncrono.
+
+39
+00:18:28.470 --> 00:18:56.580
+E agora sim. Agora nós já fizemos a chamada da nossa API e chegou o momento mais importante que é nós fazermos as verificações do retorno dessa API. Então nós vamos lá. O nosso response, ele não deve ser nulo. O status code do nosso response, ele deve ser... Vamos lá. HTTP content. HTTP status code, na verdade.
+
+40
+00:18:56.970 --> 00:19:26.030
+.nocontent. Porque nós fizemos upload do arquivo, não nos interessa nenhum retorno dessa API. Então o nosso endpoint não precisa retornar nada além do status code 204, que é o nocontent. Então nós vamos só importar o using. Beleza. O nosso output, ele deve ser nulo. Como eu acabei de dizer, não nos interessa o output, não nos interessa o body da requisição. E agora nós vamos fazer o seguinte, nós vamos declarar uma variável chamada videoFromDB.
+
+41
+00:19:27.760 --> 00:19:52.660
+E nós iremos pesquisar no nosso banco de dados através da nossa Video Persistence. Então vamos chamar aqui Video Persistence. E vamos chamar o método GetById passando VideoId. Perfeito. O VideoFromDB não pode ser nulo, então nós vamos adicionar VideoFromDB should not be null.
+
+42
+00:19:53.520 --> 00:20:18.630
+E agora nós precisamos validar se nesse vídeo que nós lemos do banco de dados o banner possui um file path ou um path igual ao expected filename. Certo, pessoal? Então nós criamos aqui esse expected filename.
+
+43
+00:20:19.200 --> 00:20:46.770
+Esse daqui é o nome do arquivo que vai ser enviado lá para o GCP. Então lá no GCP esse será o nome do arquivo, esse será o nome que identificará o arquivo. E aí nós validamos se nós atualizamos o path do banner lá no nosso banco de dados com esse nome. Porque aí depois quando nós quisermos fazer o download desse arquivo, nós vamos consultar o path do banner e aí nós conseguimos baixar o arquivo corretamente. Então, muito importante essa verificação.
+
+44
+00:20:47.180 --> 00:21:15.550
+E agora nós vamos verificar o seguinte, pessoal. Vamos chamar a nossa fixture, o nosso WebAppFactory, o nosso StorageClient, que é um mock que nós criamos, já que nós não conseguimos testar o StorageClient localmente, e vamos dar um verify. E esse verify será lá no método uploadObjectAsync. Bom, nesse método, o primeiro parâmetro é o bucketName.
+
+45
+00:21:16.150 --> 00:21:43.590
+Não nos interessa aqui saber o nome do bucket name, nós teremos isso através do arquivo de configuração. Então, nós vamos aqui só importar o using do mock. Então, pode ser qualquer string, esse primeiro parâmetro. Vamos utilizar o itisn string. Já o segundo parâmetro, pessoal, vamos só olhar aqui qual que é o segundo parâmetro corretamente, pra nós garantirmos que nós estamos fazendo corretamente. Vamos navegar.
+
+46
+00:21:48.100 --> 00:22:16.550
+Na verdade nós estamos chamando o método errado, né pessoal? É uploadObjectAsync. Por isso que nós não estávamos conseguindo encontrar o override correto aqui desse método. Então o primeiro é o bucket, como eu disse pra vocês. O segundo é o objectName. E o objectName é o nosso expected filename. Perfeito. O segundo é o contentType. Então o contentType que nós esperamos aqui é o nosso file.contentType.
+
+47
+00:22:17.980 --> 00:22:46.200
+O terceiro parâmetro aqui, pessoal, provavelmente vocês não estão conseguindo visualizar aqui, mas deixa eu ver se eu tenho alguma outra forma aqui de mostrar pra vocês a assinatura desse método. Ah, sim. Aqui está, aqui fica bem melhor, né? Então temos uploadObjectAsync, onde o primeiro é o bucket, o segundo é o objectName, o terceiro é o contentType, e o quarto é o source, que seria o próprio conteúdo do arquivo, né? E aí nós conseguimos fazer o seguinte.
+
+48
+00:22:47.530 --> 00:23:11.580
+Nós vamos aqui dar um it.is, que é um stream. E nós teremos aqui stream. E nós chamaremos o to, deixa eu só importar aqui, o using do stream, que é o system.io. E agora nós conseguimos chamar o toContentString, que deve ser igual a expectedContent.
+
+49
+00:23:12.150 --> 00:23:38.810
+Então, o que nós estamos fazendo é o seguinte, pessoal, nós estamos verificando se o stream enviado para o método uploadObjectAsync, o conteúdo desse stream é exatamente igual ao expectedContent. O expectedContent nós chamamos de contentStream a partir do fileStream que nós geramos aqui nesse getValidImageFileInput, certo? Então, assim nós nos asseguramos que de fato
+
+50
+00:23:39.240 --> 00:24:08.780
+o nosso GCP Client está recebendo a informação corretamente. O outro parâmetro aqui que nós temos é um Upload Object Options, que nós não estamos passando, não nos interessa, então pode ser qualquer Upload Object Options da Lib do GCP. E por fim, nós também temos um qualquer IProgress de IUpload.
+
+51
+00:24:10.370 --> 00:24:40.340
+Não nos interessa também saber o que foi passado nesse parâmetro, beleza? Então, se nós olharmos aqui nesse método, vamos só garantir se é isso mesmo. Nós temos o bucket, o object name, content type, o stream, está sendo chamado aqui de source, o options e nós temos um cancellation token também que nós esquecemos de passar. Então, vamos voltar aqui no nosso teste e antes do iProgress, iUploadProgress, nós vamos aqui colocar um itznCancellationToken.
+
+52
+00:24:40.710 --> 00:25:08.080
+Token. Cancellation. Token. E é isso, pessoal. E esse método aqui, ele precisa ter sido chamado uma vez, porque nós estamos enviando só um arquivo, certo? Então, times o 11. Perfeito. E é isso. Bom, para o banner, é esse o teste que nós precisamos fazer. E, na verdade, para todas as imagens, nós temos algo bem semelhante.
+
+53
+00:25:08.490 --> 00:25:37.450
+A única coisa que vai mudar é o MediaType. E aqui no ExpectedFilename nós teremos um nome referenciando Thumbnail ou ThumbnailHalf. E aqui ao invés de nós consultarmos o Banner.Path nós vamos consultar o Thumb.Path ou o ThumbHalf.Path. E é por isso que nós vamos simplesmente copiar, copiar esse método e
+
+54
+00:25:38.020 --> 00:26:07.200
+replicar ele mais duas vezes. O primeiro método que nós criamos aqui, que nós replicamos, será o Upload Thumb. Beleza, Upload Thumb. Aqui nós vamos mudar o MediaType para ThumbNail. Então, lembrando aqui o que nós colocamos no nosso VideosController. Temos aqui que os tipos são Vídeo, Trailer, Banner e ThumbNail. Então, vamos garantir que está correto.
+
+55
+00:26:07.530 --> 00:26:37.490
+Thumbnail, beleza. Aqui nós vamos referenciar o Thumb. Perfeito. E agora nós vamos verificar se o Thumb foi referenciado corretamente aqui no nosso vídeo que nós salvamos no banco de dados. E o demais aqui permanece o mesmo. E agora nós vamos também fazer a mesma coisa para ThumbRef. Certo? Vamos atualizar aqui o Display Name também. Vamos verificar se nós atualizamos para Thumb. Atualizamos. Então está certo. Aqui nós teremos ThumbnailRef.
+
+56
+00:26:37.720 --> 00:27:06.680
+Então vamos copiar aqui do nosso controller. ThumbnailRef. Perfeito. Aqui na hora de pegar o nome do arquivo nós precisamos referenciar também o ThumbnailRef, ThumbRef. E aqui no vídeo FromDB nós precisamos consultar a propriedade ThumbRef. E é isso pessoal. Bom, em termos de imagem é isso. Agora nós precisamos trabalhar também com as mídias de vídeo. O vídeo principal e o trailer. Porém nós já fizemos muita coisa nessa aula.
+
+57
+00:27:06.970 --> 00:27:11.470
+Nós trabalharemos nesses casos específicos na próxima aula e espero vocês lá.
+

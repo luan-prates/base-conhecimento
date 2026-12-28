@@ -1,0 +1,362 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.500
+Opa! Fala pessoal, tudo bom? Seja muito bem-vindo, muito bem-vindo a mais uma aula.
+
+2
+00:00:03.500 --> 00:00:07.240
+Na taula que a gente vai falar um pouquinho aí sobre a nossa validação, né?
+
+3
+00:00:07.240 --> 00:00:11.140
+Até então, as nossas validações ali têm sido bem simples, até.
+
+4
+00:00:11.140 --> 00:00:13.940
+E aí a gente está conseguindo fazê-las na própria entidade, né?
+
+5
+00:00:13.940 --> 00:00:16.000
+Que é, conforme a gente já vem falando, né?
+
+6
+00:00:16.000 --> 00:00:18.440
+A própria entidade ali, a raiz de agregação.
+
+7
+00:00:18.440 --> 00:00:20.640
+Na verdade, o agregado, né?
+
+8
+00:00:20.640 --> 00:00:25.940
+Ele tem que saber se validar, validar suas constraints, suas invariantes.
+
+9
+00:00:25.940 --> 00:00:28.240
+Saber manter o seu estado válido, né?
+
+10
+00:00:28.240 --> 00:00:29.740
+E a gente vai falando bastante.
+
+11
+00:00:29.740 --> 00:00:33.140
+E aí, para a gente mostrar várias maneiras de fazer essa validação, né?
+
+12
+00:00:33.140 --> 00:00:37.540
+A gente vai trazer, nesse capítulo, uma outra maneira de fazer a validação também, né?
+
+13
+00:00:37.540 --> 00:00:39.840
+Do estado da entidade em raiz de agregação ali.
+
+14
+00:00:39.840 --> 00:00:41.940
+Que é a Deferred Validation, né?
+
+15
+00:00:41.940 --> 00:00:46.340
+Que, Deferred Validation ali, que o Val Varno,
+
+16
+00:00:46.340 --> 00:00:50.940
+que ele traz no livro dele aqui, implementando o DDB da capa vermelha, né?
+
+17
+00:00:50.940 --> 00:00:55.240
+Ele fala bastante, esse conceito veio do Ward Cunningham,
+
+18
+00:00:55.240 --> 00:01:00.840
+que tem um artigo ou livro ali que referente a checagem de estado de entidades
+
+19
+00:01:00.840 --> 00:01:03.440
+e atributos, né? De entidades.
+
+20
+00:01:03.440 --> 00:01:06.340
+E aí, ele traz esse carinha, Deferred Validation.
+
+21
+00:01:06.340 --> 00:01:08.040
+E o que é o Deferred Validation?
+
+22
+00:01:08.040 --> 00:01:12.440
+A gente já sabe aqui que a nossa entidade tem que sempre estar em um estado válido, né?
+
+23
+00:01:12.440 --> 00:01:15.740
+Isso aí a gente vai seguir assim.
+
+24
+00:01:15.740 --> 00:01:19.740
+Porém, o próprio Val Varno, ele traz aqui falando que,
+
+25
+00:01:19.740 --> 00:01:22.440
+poxa, mas às vezes a validação é tão complexa
+
+26
+00:01:22.540 --> 00:01:26.540
+e ela muda tanto que ela muda em ritmo diferente da própria entidade.
+
+27
+00:01:26.540 --> 00:01:29.140
+E ela acaba tendo uma lógica muito forte, né?
+
+28
+00:01:29.140 --> 00:01:32.240
+Ela acaba, às vezes a entidade acaba que,
+
+29
+00:01:32.240 --> 00:01:34.340
+a entidade fica sobrecarregada de responsabilidade,
+
+30
+00:01:34.340 --> 00:01:38.040
+pela responsabilidade de ter que validar toda aquela lógica e saber todo aquele processo.
+
+31
+00:01:38.040 --> 00:01:41.740
+Por mais que seja a lógica de validação da própria entidade.
+
+32
+00:01:41.740 --> 00:01:46.640
+Então, o que ele propõe aqui, o que é proposto pelo Ward Cunningham,
+
+33
+00:01:46.640 --> 00:01:50.840
+é criar uma classe de validação daquela entidade.
+
+34
+00:01:50.840 --> 00:01:54.640
+Por exemplo, a gente vai ter um vídeo e a gente vai ter uma classe ali que vai validar o vídeo.
+
+35
+00:01:54.640 --> 00:01:58.440
+E, além disso, a gente vai falar um pouco mais na hora que chegar na parte da validação.
+
+36
+00:01:58.440 --> 00:02:02.140
+A gente vai ter também uma outra classe ali, que é o Validation Handler, pra gente lidar.
+
+37
+00:02:02.140 --> 00:02:05.040
+A gente vai trazer também o conceito de Notification também.
+
+38
+00:02:05.040 --> 00:02:08.240
+Então, a gente não vai acabar não dando uma exception por cada erro.
+
+39
+00:02:08.240 --> 00:02:12.040
+A gente vai acabar trazendo ali e dando um erro
+
+40
+00:02:12.040 --> 00:02:14.940
+aonde ele carrega a notificação de todos os erros que ocorreram, né?
+
+41
+00:02:14.940 --> 00:02:16.340
+Através de um Validation Handler.
+
+42
+00:02:16.340 --> 00:02:19.940
+Enfim, falando aqui mais, pra gente se preparar, porque vai ser bem bacana.
+
+43
+00:02:19.940 --> 00:02:24.540
+A gente vai trazer esse novo conceito, nova maneira de validar as suas entidades de raiz de agregação,
+
+44
+00:02:24.540 --> 00:02:29.040
+que é essa Deferred Validation, onde eu tenho uma classe, né?
+
+45
+00:02:29.040 --> 00:02:31.340
+Uma classe diferente da minha entidade,
+
+46
+00:02:31.340 --> 00:02:34.540
+que dentro da minha entidade eu vou acabar estanciando essa classe.
+
+47
+00:02:34.540 --> 00:02:37.540
+Aí você pode falar, poxa, mas eu vou estanciar, então eu vou ter um acoplamento.
+
+48
+00:02:37.540 --> 00:02:39.540
+E sim, vai acabar acontecendo um acoplamento,
+
+49
+00:02:39.540 --> 00:02:44.340
+porque a minha entidade tem um acoplamento com a validação dela, né?
+
+50
+00:02:44.340 --> 00:02:46.340
+Então, não é um acoplamento ruim aqui.
+
+51
+00:02:46.340 --> 00:02:48.340
+É um acoplamento que realmente tem que existir, né?
+
+52
+00:02:48.740 --> 00:02:54.740
+Ela realmente precisa se validar ali, então ela precisa saber quem valida ela.
+
+53
+00:02:54.740 --> 00:02:57.740
+E a não ser que a gente sempre separasse esse cara,
+
+54
+00:02:57.740 --> 00:03:02.740
+aí eu conseguiria criar entidades com valor estado inválido.
+
+55
+00:03:02.740 --> 00:03:07.740
+Então, acabaria que aí eu perderia o meu Always Valid domain,
+
+56
+00:03:07.740 --> 00:03:11.740
+que é um conceito que a gente segue de nunca ter uma entidade inválida
+
+57
+00:03:11.740 --> 00:03:13.740
+trafegando ali no meu processo, né?
+
+58
+00:03:13.740 --> 00:03:17.240
+Por exemplo, se uma entidade ficar inválida, automaticamente vai ser gerado um erro.
+
+59
+00:03:17.240 --> 00:03:20.240
+Então, eu tenho certeza que se uma entidade está ali, é porque ela é válida, né?
+
+60
+00:03:20.240 --> 00:03:24.240
+Isso já foi validado antes, eu não preciso ficar validando em todo o processo que eu for fazer.
+
+61
+00:03:24.240 --> 00:03:26.240
+Então, a gente vai trazer esse novo conceito aí,
+
+62
+00:03:26.240 --> 00:03:28.240
+esse novo jeito de validar a entidade, fazer Forward Validation,
+
+63
+00:03:28.240 --> 00:03:33.240
+onde eu quebro, né, eu vou ter a minha entidade, que ela vai carregar ali o seu estado,
+
+64
+00:03:33.240 --> 00:03:37.240
+porém eu vou ter a validação em uma classe que é a classe de validação, né?
+
+65
+00:03:37.240 --> 00:03:40.240
+E eu também vou trazer um Validation Handle aí
+
+66
+00:03:40.240 --> 00:03:44.240
+pra gente fazer toda a parte de Notifications ali também.
+
+67
+00:03:44.240 --> 00:03:46.240
+Vai ser bem legal, só trazendo uma apanhada aqui
+
+68
+00:03:46.240 --> 00:03:48.240
+pra gente já falando aí, pra gente já se preparando aí
+
+69
+00:03:48.240 --> 00:03:50.240
+que a validação vai ser um pouco diferente.
+
+70
+00:03:50.240 --> 00:03:52.240
+E esse é o objetivo aqui, né?
+
+71
+00:03:52.240 --> 00:03:54.240
+É mostrar N maneiras de fazer.
+
+72
+00:03:54.240 --> 00:03:57.240
+Então, a gente vai trazer essa validação diferente do que a gente já tem feito até agora.
+
+73
+00:03:57.240 --> 00:04:00.240
+O que a gente já tem feito até agora tá dando super certo também.
+
+74
+00:04:00.240 --> 00:04:03.240
+Então, cabe a você verificar esse novo modelo de fazer a validação,
+
+75
+00:04:03.240 --> 00:04:04.240
+o modelo que a gente já tem feito,
+
+76
+00:04:04.240 --> 00:04:07.240
+e pra cada domínio ali, pra cada entidade você decidir, né?
+
+77
+00:04:07.240 --> 00:04:08.240
+Entre um e outro.
+
+78
+00:04:08.240 --> 00:04:11.240
+Um é mais simples, o outro é um pouco mais complexo,
+
+79
+00:04:11.240 --> 00:04:14.240
+porém o outro desacopla ali um pouco a entidade,
+
+80
+00:04:14.240 --> 00:04:16.240
+a gente não precisa mais saber como ela se valida,
+
+81
+00:04:16.240 --> 00:04:18.240
+isso em alguns cenários pode ser muito bom.
+
+82
+00:04:18.240 --> 00:04:19.240
+Beleza?
+
+83
+00:04:19.240 --> 00:04:21.240
+Mas bom, queria trazer isso aí pra vocês,
+
+84
+00:04:21.240 --> 00:04:25.240
+que a gente vai seguir, e vai seguir bem, bem especificamente
+
+85
+00:04:25.240 --> 00:04:27.240
+o que o Valgar não traz ali no Deferred Validation,
+
+86
+00:04:27.240 --> 00:04:30.240
+inclusive aconselho vocês a lerem esse capítulo aí.
+
+87
+00:04:30.240 --> 00:04:32.240
+E bom, é isso nessa aula,
+
+88
+00:04:32.240 --> 00:04:35.240
+só pra trazer um pouco aí do que a gente vai fazer diferente nesse capítulo,
+
+89
+00:04:35.240 --> 00:04:36.240
+e até a próxima aula então.
+
+90
+00:04:36.240 --> 00:04:37.240
+Abração. Valeu!
+

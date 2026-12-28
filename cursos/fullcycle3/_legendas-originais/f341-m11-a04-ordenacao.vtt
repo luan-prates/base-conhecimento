@@ -1,0 +1,494 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.000
+E aí pessoal, agora a gente tá aqui na nossa API e eu queria mostrar uma coisa pra vocês.
+
+2
+00:00:05.000 --> 00:00:10.640
+Olha só, a gente tem aqui documentário, move e action nessa ordem né, porque é a
+
+3
+00:00:10.640 --> 00:00:15.200
+ordem que elas foram criadas e por padrão o nosso banco de dados lá tá basicamente
+
+4
+00:00:15.200 --> 00:00:20.160
+retornando na ordem que esses valores, essas instâncias foram criadas e a gente gostaria
+
+5
+00:00:20.160 --> 00:00:24.680
+de permitir, por exemplo, que o nosso usuário dissesse como ele quer ordenar as respostas
+
+6
+00:00:24.680 --> 00:00:25.680
+dessa nossa API.
+
+7
+00:00:25.680 --> 00:00:30.240
+E uma das maneiras de fazer isso em APIs REST é através do query param.
+
+8
+00:00:30.240 --> 00:00:35.080
+Geralmente ele vem depois do ponto de interrogação, aqui no final da nossa URL, e a gente pode
+
+9
+00:00:35.080 --> 00:00:40.440
+dar um nome como, por exemplo, orderBy de ordenação igual a um atributo.
+
+10
+00:00:40.440 --> 00:00:45.000
+Aqui no nosso caso a gente poderia utilizar o atributo name, significa que eu gostaria
+
+11
+00:00:45.000 --> 00:00:50.860
+que aparecesse então action, documentary e depois move nessa listagem, tá bom?
+
+12
+00:00:50.860 --> 00:00:54.120
+Então é essa ordenação que a gente vai fazer agora no nosso projeto.
+
+13
+00:00:54.120 --> 00:00:59.000
+A gente vai vir aqui na nossa API, deixa eu minimizar isso aqui, eu tô nas views do
+
+14
+00:00:59.000 --> 00:01:00.360
+nosso category, tá bom?
+
+15
+00:01:00.360 --> 00:01:06.800
+Na parte de listagem e eu quero justamente pegar um query param que foi passado e eu
+
+16
+00:01:06.800 --> 00:01:09.600
+posso inclusive botar um padrão também pra ele.
+
+17
+00:01:09.600 --> 00:01:12.920
+Então pra fazer isso aqui no Django REST Framework a gente pode fazer uma variável
+
+18
+00:01:12.920 --> 00:01:19.360
+chamada orderBy igual a request.queryParams e mais uma vez eu não decoro isso tudo,
+
+19
+00:01:19.360 --> 00:01:23.440
+inclusive que o Copilot tá me ajudando, ele já tá dando aqui o .queryParams que é um
+
+20
+00:01:23.440 --> 00:01:28.000
+dicionário .get que é o método do meu dicionário pra onde eu posso passar uma
+
+21
+00:01:28.000 --> 00:01:34.840
+chave e eu posso passar um valor padrão caso essa chave não seja encontrada, tá bom?
+
+22
+00:01:34.840 --> 00:01:35.840
+Por quê?
+
+23
+00:01:35.840 --> 00:01:42.840
+Porque quando eu faço orderBy equals name na minha URL, a minha própria framework
+
+24
+00:01:42.840 --> 00:01:47.640
+sabe transformar isso nesse dicionário que é o .queryParams, tá bom?
+
+25
+00:01:47.640 --> 00:01:52.200
+Então basicamente eu tô pegando aqui o atributo que foi passado, se não eu coloco
+
+26
+00:01:52.200 --> 00:01:53.880
+como default o valor name.
+
+27
+00:01:53.880 --> 00:01:59.720
+Ah, beleza, agora eu tenho isso aqui na nossa view, mas como que eu faço para toda a minha
+
+28
+00:01:59.720 --> 00:02:04.000
+API, todo o meu useCase realmente ordenar esses valores?
+
+29
+00:02:04.000 --> 00:02:08.000
+A gente precisa de alguma maneira passar isso pro nosso useCase, né?
+
+30
+00:02:08.000 --> 00:02:13.720
+E agora que a gente vai finalmente passar alguma coisa para o nosso listCategoryRequest,
+
+31
+00:02:13.720 --> 00:02:14.720
+a gente vai fazer isso como?
+
+32
+00:02:14.720 --> 00:02:19.040
+A gente vai vir aqui, basicamente, e vai dizer que ele vai ter um atributo chamado
+
+33
+00:02:19.040 --> 00:02:22.560
+orderBy que recebe esse valor, tá bom?
+
+34
+00:02:22.560 --> 00:02:26.880
+Então assim, você basicamente vai ter que vir no seu listCategoryRequest, em vez de
+
+35
+00:02:26.880 --> 00:02:32.320
+pass, né, que não tem nada, você vai ter aqui um orderBy que vai ser uma string.
+
+36
+00:02:32.320 --> 00:02:36.280
+E aí se você quiser, você pode colocar como default ela ser uma string vazia, não
+
+37
+00:02:36.280 --> 00:02:37.280
+tem problema nenhum.
+
+38
+00:02:37.280 --> 00:02:42.160
+Ou se você quiser, você já pode definir ela como uma string que recebe o name, por
+
+39
+00:02:42.160 --> 00:02:43.160
+default.
+
+40
+00:02:43.160 --> 00:02:47.920
+Então assim, todo mundo que chamar o meu useCase sem passar um atributo aqui necessariamente
+
+41
+00:02:47.920 --> 00:02:50.160
+vai receber a ordem default.
+
+42
+00:02:50.160 --> 00:02:54.860
+Como o nosso caso só tem name e description, que é o que faria sentido, isso acaba sendo
+
+43
+00:02:54.860 --> 00:02:58.840
+mais simples, né, então é fácil decidir usar o name como default, mas, mais uma vez,
+
+44
+00:02:58.840 --> 00:03:05.160
+o usuário poderia sim querer passar aqui description na hora de ordenar o nosso retorno,
+
+45
+00:03:05.160 --> 00:03:07.600
+o retorno da nossa coleção de categorias.
+
+46
+00:03:07.600 --> 00:03:11.840
+Isso é importante você entender que a gente está descendo em camadas, né, então eu
+
+47
+00:03:11.840 --> 00:03:17.200
+estou aqui na camada da API, recebendo isso através da URL, mas isso tem que ser passado
+
+48
+00:03:17.200 --> 00:03:22.960
+para a minha camada de aplicação, tá bom, através do meu request, ListCategoryRequest,
+
+49
+00:03:22.960 --> 00:03:27.640
+e é claro que aqui eu tenho que, de alguma maneira, implementar essa lógica.
+
+50
+00:03:27.640 --> 00:03:30.920
+E no nosso caso, utilizando o Python, isso é até bem simples de ser implementado.
+
+51
+00:03:30.920 --> 00:03:31.920
+Por quê?
+
+52
+00:03:31.920 --> 00:03:38.040
+Porque a gente pode pegar esse data aqui, que é uma lista, e aplicar nessa lista, em
+
+53
+00:03:38.040 --> 00:03:44.200
+volta dela, o método sorted do Python, que ele literalmente pega uma lista e ordena ela
+
+54
+00:03:44.200 --> 00:03:46.880
+através de alguma função.
+
+55
+00:03:46.880 --> 00:03:51.560
+E a gente faz isso assim, key igual a lambda, que é basicamente uma função anônima do
+
+56
+00:03:51.560 --> 00:04:00.200
+Python, e eu vou fazer assim, getAttributeCategory do requestOrderBy, olha só, vamos explicar
+
+57
+00:04:00.200 --> 00:04:01.880
+aqui rapidinho o que está acontecendo.
+
+58
+00:04:01.880 --> 00:04:06.680
+Key é um atributo, ou melhor, é um argumento dessa função sorted, que é basicamente
+
+59
+00:04:06.680 --> 00:04:10.800
+qual chave tem que ser utilizada para eu fazer a ordenação, porque o Python, por padrão,
+
+60
+00:04:10.800 --> 00:04:14.960
+não sabe como buscar ordenar esses elementos, esses data classes.
+
+61
+00:04:14.960 --> 00:04:20.320
+E aí eu falo para ele, olha, você vai utilizar essa função aqui, lambda, que ela pega cada
+
+62
+00:04:20.320 --> 00:04:27.280
+categoria, cada elemento dessa sua coleção, dessa sua lista, e eu vou pegar um atributo.
+
+63
+00:04:27.280 --> 00:04:30.080
+Aqui no nosso caso, a gente vai pegar, por exemplo, o atributo name.
+
+64
+00:04:30.080 --> 00:04:34.080
+Então aqui, basicamente, ele vai estar pegando o atributo name, o valor do atributo name,
+
+65
+00:04:34.080 --> 00:04:39.000
+na verdade, esse getAttribute, ele vai receber uma instância e uma string, e vai tentar
+
+66
+00:04:39.000 --> 00:04:44.560
+pegar o atributo daquela instância, então aqui, se eu passar name, ele vai tentar fazer
+
+67
+00:04:44.560 --> 00:04:50.400
+category.name, tá bom, e vai utilizar isso como chave para a ordenação.
+
+68
+00:04:50.400 --> 00:04:54.280
+Toda essa volta, basicamente, para dizer que eu estou ordenando esses meus elementos por
+
+69
+00:04:54.280 --> 00:04:59.280
+nome, tá bom, se eu passasse description, seria a mesma coisa, ele ia basicamente utilizar
+
+70
+00:04:59.280 --> 00:05:02.880
+a description para ordenar os meus elementos.
+
+71
+00:05:02.880 --> 00:05:07.040
+E com isso, eu acredito que a gente já tenha feito tudo o que a gente precisa para vir aqui
+
+72
+00:05:07.040 --> 00:05:13.360
+no nosso Postman, fazer uma requisição, e você vai ver agora que veio Action, Documentary
+
+73
+00:05:13.360 --> 00:05:14.360
+e Movie.
+
+74
+00:05:14.360 --> 00:05:15.360
+Olha que legal.
+
+75
+00:05:15.360 --> 00:05:19.360
+E tem uma coisa mais interessante ainda, se a gente vir aqui e rodar os nossos testes,
+
+76
+00:05:19.360 --> 00:05:21.280
+você vai perceber que um deles falhou.
+
+77
+00:05:21.280 --> 00:05:22.760
+Olha que interessante.
+
+78
+00:05:22.760 --> 00:05:27.400
+Ele disse que os itens estão diferentes, vamos ver que teste é esse, vamos abrir aqui,
+
+79
+00:05:27.400 --> 00:05:33.760
+vamos lá, olha só, eu tenho, antes esse teste estava passando, que ele criava um Movie,
+
+80
+00:05:33.760 --> 00:05:39.080
+ele criava um Documentary, certo, aqui o nosso teste de View, tá bom, e aqui ele esperava
+
+81
+00:05:39.080 --> 00:05:43.120
+que retornasse um Movie e um Documentary, por que está falhando?
+
+82
+00:05:43.120 --> 00:05:47.400
+Porque agora, a gente, por padrão, está ordenando por Name, então a gente tem que
+
+83
+00:05:47.400 --> 00:05:52.520
+vir aqui e trocar essa ordem para garantir que o nosso teste está respeitando o que
+
+84
+00:05:52.520 --> 00:05:56.680
+a gente quer, que primeiro vem Documentary e depois vem Movie.
+
+85
+00:05:56.680 --> 00:06:01.240
+Então, mais uma vez, a gente foi passando a nossa camada de API para a nossa camada
+
+86
+00:06:01.240 --> 00:06:06.000
+de Use de Aplicação, onde aqui na aplicação está acontecendo essa ordenação, inclusive
+
+87
+00:06:06.000 --> 00:06:10.240
+no futuro a gente vai falar um pouquinho sobre isso, a gente poderia realizar essa ordenação
+
+88
+00:06:10.240 --> 00:06:15.360
+no nosso Banco de Dados, então na verdade a gente passaria esse atributo aqui, no nosso
+
+89
+00:06:15.360 --> 00:06:20.360
+caso o OrderBy, seja qual for o atributo que passou, a gente passaria ele para uma camada
+
+90
+00:06:20.360 --> 00:06:24.440
+ainda mais inferior, digamos assim, para o nosso repositório, para no repositório ele
+
+91
+00:06:24.440 --> 00:06:28.640
+transformar esse OrderBy em uma consulta para o nosso Banco de Dados fazendo ordenação
+
+92
+00:06:28.640 --> 00:06:29.640
+lá.
+
+93
+00:06:29.640 --> 00:06:32.400
+Então, a gente precisa ver isso agora, porque o principal era a gente entender que a nossa
+
+94
+00:06:32.400 --> 00:06:37.360
+API tem que estar respondendo o nosso contrato esperado e no nosso contrato definido lá
+
+95
+00:06:37.360 --> 00:06:42.560
+direitinho, quando a gente encaixar esse projeto no nosso grande projeto, a nossa API tem que
+
+96
+00:06:42.560 --> 00:06:45.760
+ter ordenação, é uma das coisas que ela precisa ter, tá bom?
+
+97
+00:06:45.760 --> 00:06:48.920
+Na próxima aula, inclusive, a gente vai ver outra coisa que é a Paginação, e eu acho
+
+98
+00:06:48.920 --> 00:06:53.600
+legal você entender como cada camada está fazendo a sua responsabilidade, digamos assim,
+
+99
+00:06:53.600 --> 00:06:59.600
+aqui a responsabilidade dele é buscar esse atributo do Curiparam, aqui é fazer a ordenação,
+
+100
+00:06:59.600 --> 00:07:02.520
+ou poderia até passar para o repositório e fazer essa ordenação.
+
+101
+00:07:02.520 --> 00:07:06.080
+Mas, por enquanto, isso é o suficiente para a gente, e é claro, eu recomendo que você
+
+102
+00:07:06.080 --> 00:07:10.880
+tente escrever um teste, ou melhor, que você tente fazer agora essa ordenação pela descrição.
+
+103
+00:07:10.880 --> 00:07:11.880
+Como seria isso?
+
+104
+00:07:11.880 --> 00:07:14.640
+Será que se eu só vir aqui, trocar, vai funcionar?
+
+105
+00:07:14.640 --> 00:07:18.560
+E recomendo que você escreva também um novo método aqui em TestViews, tá bom?
+
+106
+00:07:18.560 --> 00:07:23.560
+Do seu CategoryApp, que você escreva aqui um novo teste para a sua API, garantindo que
+
+107
+00:07:23.560 --> 00:07:31.040
+se você passar aqui, por exemplo, orderBy igual a description, como que esse resultado
+
+108
+00:07:31.040 --> 00:07:32.040
+vai vir?
+
+109
+00:07:32.040 --> 00:07:35.540
+Então, copia esse teste aqui, cria um outro teste para você entender direitinho essa
+
+110
+00:07:35.540 --> 00:07:39.160
+parte de ordenação, para você garantir que sua API está funcionando, e é claro,
+
+111
+00:07:39.160 --> 00:07:42.600
+mais uma vez, aqui a gente está andando um pouquinho mais rápido agora, e não estamos
+
+112
+00:07:42.600 --> 00:07:47.000
+voltando nos testes que a gente já escreveu, mas o ideal é que você escreva também testes
+
+113
+00:07:47.000 --> 00:07:51.760
+para a sua camada de aplicação, porque no fim das contas, quem realmente está fazendo
+
+114
+00:07:51.760 --> 00:07:55.560
+a ordenação, a lógica, está aqui na camada de aplicação, tá bom?
+
+115
+00:07:55.560 --> 00:07:59.440
+Inclusive, a gente fez essa abordagem super simples, mas teriam várias coisas que viriam
+
+116
+00:07:59.440 --> 00:08:00.440
+com isso.
+
+117
+00:08:00.440 --> 00:08:05.840
+A gente poderia ter, por exemplo, validação de que a chave, o orderBy que está sendo passado,
+
+118
+00:08:05.840 --> 00:08:09.440
+é realmente um atributo válido na nossa entidade, porque senão a gente poderia passar
+
+119
+00:08:09.440 --> 00:08:14.200
+aqui qualquer coisa, como, não sei, idade, e idade não é um atributo válido.
+
+120
+00:08:14.200 --> 00:08:18.160
+Enfim, tem muita coisa que a gente pode ir aumentando aqui, em uma coisa tão simples
+
+121
+00:08:18.160 --> 00:08:20.600
+como ordenação, que muitas vezes a gente não pensa.
+
+122
+00:08:20.600 --> 00:08:23.640
+E isso que eu acho legal desses projetos práticos, às vezes a gente acaba implementando
+
+123
+00:08:23.640 --> 00:08:24.840
+algo e aprendendo um pouquinho mais.
+

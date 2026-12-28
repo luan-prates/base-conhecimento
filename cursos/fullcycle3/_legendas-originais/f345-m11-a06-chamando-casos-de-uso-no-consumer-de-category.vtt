@@ -1,0 +1,498 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:09.060
+Salve Deus, beleza? Continuando a nossa saga aqui na nossa API do catálogo, agora vamos construir aqui a lógica do nosso consumidor
+
+2
+00:00:09.060 --> 00:00:17.120
+para que a gente possa receber ali as informações da criação, da atualização e da exclusão e conseguir chamar os nossos use cases.
+
+3
+00:00:17.120 --> 00:00:23.720
+Então, bora lá. Primeira coisa que eu vou fazer aqui é limpar esse context que eu não vou precisar.
+
+4
+00:00:23.720 --> 00:00:27.780
+aqui é limpar esse context que eu não vou precisar e esses comentários aqui também não
+
+5
+00:00:27.780 --> 00:00:31.100
+eu sei que eu recebo aqui
+
+6
+00:00:31.100 --> 00:00:35.580
+inclusive eu não sei se eu tenho, vou colocar envelope
+
+7
+00:00:35.580 --> 00:00:39.960
+tem aqui no histórico ainda
+
+8
+00:00:39.960 --> 00:00:43.900
+eu recebo essa mensagem, eu já sei que ela vem nesse formato aqui
+
+9
+00:00:43.900 --> 00:00:48.760
+mas a gente vai ter que ver se ela é uma mensagem de criação, de atualização, de exclusão.
+
+10
+00:00:49.480 --> 00:00:51.920
+É bom que a gente trabalhe fortemente tipado.
+
+11
+00:00:52.700 --> 00:00:55.360
+Então, eu já vou começar fazendo uma coisa aqui.
+
+12
+00:00:55.540 --> 00:01:00.480
+Eu vou criar um KafkaMod, que a gente vai ter as coisas do Kafka aqui.
+
+13
+00:01:00.700 --> 00:01:07.500
+Começando por aquele serializador que eu tinha criado na aula passada
+
+14
+00:01:07.500 --> 00:01:11.680
+deixa eu ver se ele atualizou aqui o import dele, beleza
+
+15
+00:01:11.680 --> 00:01:16.020
+então o import está atualizado ali, e aí nós podemos
+
+16
+00:01:16.020 --> 00:01:17.280
+ter um DTO
+
+17
+00:01:17.280 --> 00:01:24.320
+vou criar, deixa eu puxar, ver se eu consigo puxar ele para cá, porque até agora que o VS Code
+
+18
+00:01:24.320 --> 00:01:28.020
+é chato de uma certa forma, eu vou colocar aqui um
+
+19
+00:01:28.020 --> 00:01:30.800
+cdc.dto.ts
+
+20
+00:01:30.800 --> 00:01:36.500
+e eu quero criar aqui um DTO no formato
+
+21
+00:01:36.500 --> 00:01:39.300
+dos dados que eu recebo do Kafka Connect
+
+22
+00:01:39.300 --> 00:01:44.020
+então, usando o class validator
+
+23
+00:01:44.020 --> 00:01:46.760
+nós vamos receber qual é a operação,
+
+24
+00:01:46.760 --> 00:01:48.780
+eu criei aqui um enum para poder ficar fácil,
+
+25
+00:01:48.960 --> 00:01:52.940
+eu posso estar recebendo, foi feita uma operação de leitura,
+
+26
+00:01:53.120 --> 00:01:57.420
+ele também captura essa informação, tem o create, update e delete.
+
+27
+00:01:58.320 --> 00:02:03.240
+Então, aqui eu valido, a gente pode fazer essa validação no momento que essa mensagem é recebida.
+
+28
+00:02:03.220 --> 00:02:03.880
+A gente pode fazer essa validação no momento que essa mensagem é recebida.
+
+29
+00:02:13.480 --> 00:02:22.300
+Agora, no caso do after, eu sei que se ela vier aqui diferente de null, ela tem que ser um objeto. E aí eu poderia fazer a validação já nesse DTO, mas tem o useCase que faz a validação para a gente.
+
+30
+00:02:22.440 --> 00:02:23.260
+Então, não é necessário.
+
+31
+00:02:23.340 --> 00:02:27.400
+No caso do before também, se ele for diferente de null, eu quero que ele seja um objeto.
+
+32
+00:02:28.200 --> 00:02:32.400
+Esse cdcmessage aqui não precisa, é só esse aqui que está correto.
+
+33
+00:02:32.960 --> 00:02:36.740
+Então nós já temos um formato que eu posso chegar aqui na minha mensagem
+
+34
+00:02:36.740 --> 00:02:40.520
+e falar que ela é do tipo cdc payload dto.
+
+35
+00:02:44.360 --> 00:02:46.600
+E aí se eu quiser fazer uma validação,
+
+36
+00:02:47.820 --> 00:02:49.920
+eu posso colocar aqui um validation pipe.
+
+37
+00:02:50.540 --> 00:02:52.960
+Depois a gente vai falar sobre o tratamento de erros aqui,
+
+38
+00:02:53.140 --> 00:02:56.540
+como que isso funciona, tá?
+
+39
+00:02:56.880 --> 00:03:00.160
+Mas agora, muda totalmente o cenário, né?
+
+40
+00:03:00.620 --> 00:03:04.720
+Porque eu tenho aqui o op,
+
+41
+00:03:04.720 --> 00:03:08.640
+que eu consigo saber exatamente qual é a operação
+
+42
+00:03:08.640 --> 00:03:10.480
+eu tenho as outras informações também
+
+43
+00:03:10.480 --> 00:03:14.820
+então a gente vai fazer agora a construção
+
+44
+00:03:14.820 --> 00:03:21.300
+aqui do handle, a gente vai fazer um switch case
+
+45
+00:03:21.300 --> 00:03:28.380
+porque pode vir aqui coisas que a gente não quer. Então vamos
+
+46
+00:03:28.380 --> 00:03:47.800
+colocar o que pode vir aqui. Eu posso ter um caso para o read, para o U e para o D, que são as operações de CRUD que vão vir.
+
+47
+00:03:47.800 --> 00:03:57.340
+Se caso acontecer aqui um read, vamos colocar um logger aqui em cima do nest, então vou
+
+48
+00:03:57.340 --> 00:04:06.460
+criar aqui um private logger, vai ser igual a new logger, aí eu passo aqui a instância da classe,
+
+49
+00:04:08.860 --> 00:04:12.660
+e aqui eu importo o logger do nest.
+
+50
+00:04:13.360 --> 00:04:16.060
+Para eu fazer um console.log e fazer algo mais profissional,
+
+51
+00:04:16.280 --> 00:04:20.820
+eu posso colocar aqui um log de informação, porque isso aqui não vai ser um erro.
+
+52
+00:04:20.820 --> 00:04:27.800
+Se chegar uma mensagem info, essas tagzinhas que o Nest coloca é importante, porque isso depois
+
+53
+00:04:27.800 --> 00:04:31.420
+serve para poder buscar os logs, né? Então aqui eu coloco
+
+54
+00:04:31.420 --> 00:04:35.800
+o nome da...
+
+55
+00:04:41.280 --> 00:04:45.040
+Na hora que ele está colocando aqui o log, deixa eu só pensar numa coisa.
+
+56
+00:04:46.840 --> 00:04:49.420
+É interessante depois colocar o nome da classe.
+
+57
+00:04:50.560 --> 00:04:56.120
+Então, vou passar isso aqui para template string.
+
+58
+00:04:57.960 --> 00:05:02.720
+Então, aqui eu passo categories.consumer.name.
+
+59
+00:05:02.720 --> 00:05:11.300
+E aí eu coloco Eu vou descartar
+
+60
+00:05:11.300 --> 00:05:16.020
+DiscardingReadOperation
+
+61
+00:05:16.020 --> 00:05:22.480
+O meu VS Code está com um tab que fica ativando aqui
+
+62
+00:05:22.480 --> 00:05:23.580
+Aí, voltou
+
+63
+00:05:23.580 --> 00:05:24.680
+Pronto
+
+64
+00:05:24.680 --> 00:05:27.100
+Tô de bola Então aqui eu já descartei Um tab que fica ativando aqui. Aí, voltou. Pronto.
+
+65
+00:05:27.540 --> 00:05:28.380
+Tô de bola.
+
+66
+00:05:29.460 --> 00:05:29.580
+Então aqui eu já descartei.
+
+67
+00:05:33.540 --> 00:05:35.540
+Agora vem o caso do create, update e o delete. Então nós podemos criar aqui...
+
+68
+00:05:37.500 --> 00:05:39.620
+Dois casos de uso.
+
+69
+00:05:39.680 --> 00:05:41.780
+Vamos colocar aqui o save use case.
+
+70
+00:05:42.380 --> 00:05:49.000
+Que vai ser do tipo save category use case e o private
+
+71
+00:05:49.000 --> 00:06:05.880
+delete use case, certo? Então, vamos fazer a exclusão que é mais fácil. Eu poderia colocar sempre com login, né?
+
+72
+00:06:05.880 --> 00:06:08.500
+Agora que o VS Code viu ali, o Copilot,
+
+73
+00:06:09.340 --> 00:06:10.900
+a gente chama aqui um...
+
+74
+00:06:10.900 --> 00:06:12.640
+Tem que ser com a wait, tá? Cuidado,
+
+75
+00:06:12.900 --> 00:06:16.020
+porque senão a operação, ela inicia,
+
+76
+00:06:16.020 --> 00:06:18.600
+depois ela é quicada.
+
+77
+00:06:19.360 --> 00:06:22.460
+A gente tem que esperar ela acontecer aqui no consumidor.
+
+78
+00:06:24.060 --> 00:06:29.840
+Então, aqui eu passo o message.before.id.
+
+79
+00:06:30.000 --> 00:06:38.140
+No caso da exclusão, o before vai vir com as informações e o after vai vir no.
+
+80
+00:06:38.740 --> 00:06:41.500
+Então eu não consigo pegar a informação para poder passar.
+
+81
+00:06:42.420 --> 00:06:55.460
+Aqui a gente na verdade está passando um id, ah, está errado aqui, tem que ser id dessa forma para ficar certinho.
+
+82
+00:06:56.060 --> 00:07:06.920
+Agora, quando eu tenho a operação de create, e aqui é importante colocar um break, né, vou colocar break aqui. Não tá legal.
+
+83
+00:07:08.000 --> 00:07:11.100
+Na criação e na atualização, nós vamos chamar o mesmo caso de uso.
+
+84
+00:07:11.100 --> 00:07:16.100
+A primeira coisa que eu vou fazer aqui vai ser...
+
+85
+00:07:18.140 --> 00:07:20.100
+Colocar as informações...
+
+86
+00:07:20.940 --> 00:07:53.000
+Vamos pegar aqui o contexto do caso de uso, porque nós temos aqui as informações já na classe e já um validate para poder fazer a nossa validação se caso necessário. interessante que a gente colocasse essas informações num objeto, vou fazer assim,
+
+87
+00:07:53.000 --> 00:08:05.820
+input before validate. Eu vou colocar o category id é igual a message.after.id.
+
+88
+00:08:06.420 --> 00:08:10.240
+Aí depois vem o name, vem a description,
+
+89
+00:08:10.240 --> 00:08:18.380
+o isActive, e o createAdded.
+
+90
+00:08:19.080 --> 00:08:22.200
+Aqui são as informações antes de fazer a validação.
+
+91
+00:08:22.280 --> 00:08:26.000
+A gente fez essa mesma situação lá com o ReptMQ.
+
+92
+00:08:26.000 --> 00:08:32.000
+Então aqui eu chamo um await new validation pipe
+
+93
+00:08:32.000 --> 00:08:42.000
+e aqui eu vou passar aqui, só por conveniência, que o erro é 422, mas a gente não tem contexto de http aqui,
+
+94
+00:08:42.000 --> 00:08:47.420
+e para ele poder fazer o transform das informações, fazer o casting.
+
+95
+00:08:47.420 --> 00:08:54.420
+Então aqui a gente faz um transform passando o nosso input before validation,
+
+96
+00:08:55.180 --> 00:09:05.780
+aí que eu passo para ele que o tipo é BORRY e que o meta type vai ser o saveCategoryInput.
+
+97
+00:09:05.780 --> 00:09:08.860
+A gente fez isso lá exatamente com o ReptMq.
+
+98
+00:09:08.860 --> 00:09:12.760
+Então isso aqui nos retorna o input
+
+99
+00:09:12.760 --> 00:09:16.120
+pós-validação.
+
+100
+00:09:16.120 --> 00:09:19.280
+Então eu posso fazer aqui o await
+
+101
+00:09:19.280 --> 00:09:24.720
+passando o meu caso de uso. Pronto.
+
+102
+00:09:24.720 --> 00:09:34.780
+Então essa aqui é a nossa lógica. É porque aqui não... dava até pra gente poder pegar o input direto, porque ele já tem aqui a validação,
+
+103
+00:09:44.700 --> 00:09:48.880
+o erro já bonitinho, a gente consegue pegar essas informações já mastigadas ali no error filter
+
+104
+00:09:48.880 --> 00:09:51.840
+e fica melhor. Então esse aqui é o nosso
+
+105
+00:09:51.840 --> 00:09:56.400
+consumer, vou falar aquela velha situação
+
+106
+00:09:56.400 --> 00:10:00.720
+que se você falar para seus gestores deveria tomar um puxão de orelha
+
+107
+00:10:00.720 --> 00:10:04.280
+eu terminei, só falta testar. A gente terminou aqui
+
+108
+00:10:04.280 --> 00:10:05.960
+isso só falta testar. Com todo oou aqui, isso só falta testar.
+
+109
+00:10:06.080 --> 00:10:08.220
+Com todo o conhecimento que a gente já tem no curso,
+
+110
+00:10:08.780 --> 00:10:10.000
+não, é difícil testar. A gente
+
+111
+00:10:10.000 --> 00:10:11.660
+sabe testar isso aqui de forma
+
+112
+00:10:11.660 --> 00:10:14.020
+unitária. Eu posso
+
+113
+00:10:14.020 --> 00:10:15.460
+passar as informações,
+
+114
+00:10:16.360 --> 00:10:18.120
+usar a SPI com o
+
+115
+00:10:18.120 --> 00:10:19.220
+Jest pra saber se
+
+116
+00:10:19.220 --> 00:10:22.020
+chegou aqui no log. Poderia
+
+117
+00:10:22.020 --> 00:10:25.680
+até, se eu quisesse, colocar um mock aqui no use case
+
+118
+00:10:25.680 --> 00:10:31.280
+para não usar ali um Elasticsearch e avaliar, testar essas validações aqui, enfim, né.
+
+119
+00:10:32.060 --> 00:10:36.020
+A gente já tem material para poder fazer todos esses testes,
+
+120
+00:10:37.080 --> 00:10:39.940
+mas a gente vai brincar com algumas coisas legais aqui,
+
+121
+00:10:40.100 --> 00:10:43.240
+mas a toada vai ser justamente essa.
+
+122
+00:10:43.320 --> 00:10:44.000
+Show de bola, pessoal!
+
+123
+00:10:44.140 --> 00:10:48.060
+Então, nas próximas aulas a gente vai ver se aquilo está funcionando,
+
+124
+00:10:48.160 --> 00:10:50.720
+então vamos seguir a nossa saga, é isso aí, e até a próxima!
+

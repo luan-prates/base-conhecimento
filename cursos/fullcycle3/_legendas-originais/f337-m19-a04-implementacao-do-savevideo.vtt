@@ -1,0 +1,266 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.000
+Olá, seja muito bem-vindo a mais uma aula aqui do nosso curso. Nesta aula nós iremos criar a
+
+2
+00:00:04.000 --> 00:00:07.680
+implementação do método SaveAsync lá no repositório de vídeo.
+
+3
+00:00:07.680 --> 00:00:11.120
+Então vamos lá, nós vamos abrir aqui a pasta Source, vamos abrir o projeto de
+
+4
+00:00:11.120 --> 00:00:17.000
+infraestrutura, a partir data.es, elasticsearch, vamos até Repositories e aqui nós
+
+5
+00:00:17.000 --> 00:00:20.960
+vamos primeiro criar o repositório, nós não havíamos criado ainda a classe, então
+
+6
+00:00:20.960 --> 00:00:25.840
+nós vamos criar aqui vídeo, repository, beleza, e nós vamos aqui, claro,
+
+7
+00:00:25.840 --> 00:00:30.680
+implementar iVideoRepository, vamos implementar aqui todos os
+
+8
+00:00:30.680 --> 00:00:35.760
+métodos de forma padrão, lançando uma exceção non-implemented exception, e agora
+
+9
+00:00:35.760 --> 00:00:38.800
+nós teremos aqui uma referência ao Elastic Client, então nós teremos um
+
+10
+00:00:38.800 --> 00:00:44.400
+private-read-only iElasticClient, vamos importar aqui os usings, nós precisamos
+
+11
+00:00:44.400 --> 00:00:47.880
+importar este using do Elastic Client e precisamos também inicializar este
+
+12
+00:00:47.880 --> 00:00:52.280
+campo através do construtor. Bom, já temos o Elastic Client em mãos,
+
+13
+00:00:52.280 --> 00:00:56.560
+agora fica simples, né, nós vamos primeiro transformar essa entidade de
+
+14
+00:00:56.560 --> 00:01:00.560
+vídeo que nós estamos recebendo aqui no método SaveAsync em um
+
+15
+00:01:00.560 --> 00:01:04.520
+VideoModel, que é aquela classe que nós criamos de acordo com a modelagem de
+
+16
+00:01:04.520 --> 00:01:08.400
+banco de dados, que não corresponde necessariamente à nossa modelagem de
+
+17
+00:01:08.400 --> 00:01:12.880
+domínio. Então nós teremos o seguinte, nós vamos aqui ter o nosso
+
+18
+00:01:12.880 --> 00:01:20.080
+model, que será definido a partir de VideoModel.FromEntity, que é o método que
+
+19
+00:01:20.080 --> 00:01:24.160
+nós ainda iremos criar. Então, inclusive, já vamos criar, vamos interromper aqui o
+
+20
+00:01:24.160 --> 00:01:29.760
+desenvolvimento do método por enquanto, para nós criarmos este FromEntity aqui
+
+21
+00:01:29.760 --> 00:01:33.680
+dentro. E é um método simples, é um método de mapeamento, nós vamos se
+
+22
+00:01:33.680 --> 00:01:38.840
+tornar aqui um VideoModel, beleza, e nós teremos aqui um simples mapeamento, por
+
+23
+00:01:38.840 --> 00:01:43.680
+isso eu vou só copiar e colar, porque não tem muito segredo, né, ao invés de
+
+24
+00:01:43.680 --> 00:01:49.280
+Entity aqui, eu vou colocar Video, para nós mantermos aqui o nome mais adequado. E bom,
+
+25
+00:01:49.280 --> 00:01:54.160
+eu acho que o que vale a pena nós saltarmos aqui as URLs novamente, elas
+
+26
+00:01:54.160 --> 00:01:58.520
+vêm do value object medias, e nós temos também os relacionamentos onde nós
+
+27
+00:01:58.520 --> 00:02:03.080
+fazemos uma projeção para se adaptar aqui ao modelo de banco de dados, né, para
+
+28
+00:02:03.080 --> 00:02:07.360
+categoria e gênero nós utilizamos somente o ID e o nome, para
+
+29
+00:02:07.360 --> 00:02:12.840
+CastMembers nós utilizamos o ID, o nome e o type. Beleza, então nós já temos aqui o
+
+30
+00:02:12.840 --> 00:02:17.240
+nosso VideoModel, se nós voltarmos nós já não temos mais erro na chamada do
+
+31
+00:02:17.240 --> 00:02:22.640
+método fromEntity, e agora que nós temos o Model, vamos aqui
+
+32
+00:02:22.640 --> 00:02:26.680
+utilizar o await, para isso nós precisamos transformar esse método no método
+
+33
+00:02:26.680 --> 00:02:31.080
+assíncrono, nós colocamos aqui a annotation async, ou melhor dizendo a
+
+34
+00:02:31.080 --> 00:02:37.600
+keyword async, e agora nós vamos chamar client e index document async, conforme
+
+35
+00:02:37.600 --> 00:02:42.400
+nós temos aqui o próprio GitHub Copilot sugerindo. Além disso, vamos repassar
+
+36
+00:02:42.400 --> 00:02:45.960
+aqui o cancellation token, nós recebemos esse cancellation token, nós
+
+37
+00:02:45.960 --> 00:02:50.760
+podemos repassá-lo aqui. E o método saveAsync, assim como nós fizemos para as
+
+38
+00:02:50.760 --> 00:02:54.400
+outras entidades, é bastante simples, não tem nenhum segredo, simplesmente a
+
+39
+00:02:54.400 --> 00:03:00.080
+indexação de um documento. Lembrando que nós não
+
+40
+00:03:00.080 --> 00:03:05.320
+precisamos diferenciar update de criação, porque o próprio Elastic Client,
+
+41
+00:03:05.320 --> 00:03:09.000
+o próprio Elasticsearch, na verdade, ele identifica qual é aqui, e se aquele
+
+42
+00:03:09.000 --> 00:03:13.520
+documento já existe, ele simplesmente sobrescreve. Beleza, então nós já temos
+
+43
+00:03:13.640 --> 00:03:18.120
+o método aqui implementado, nós vamos fazer a injeção de dependências,
+
+44
+00:03:18.120 --> 00:03:22.920
+então vamos até aqui, service registration extensions, onde nós
+
+45
+00:03:22.920 --> 00:03:29.600
+teremos o nosso iVideoRepository, que está mapeado para VideoRepository.
+
+46
+00:03:29.600 --> 00:03:34.280
+Vamos também colocar o mapeamento, o default mapping aqui, para o nosso
+
+47
+00:03:34.280 --> 00:03:38.400
+videoModel, assim como nós fizemos também para os outros models. Então, o
+
+48
+00:03:38.400 --> 00:03:43.040
+mapeamento para videoModel, ele vai corresponder aqui ao índice de nome
+
+49
+00:03:43.040 --> 00:03:47.080
+vídeo, que foi a constante que nós já criamos, e novamente, a propriedade que
+
+50
+00:03:47.080 --> 00:03:51.960
+representa o ID do documento, é a propriedade ID. Beleza, eu acho que nós
+
+51
+00:03:51.960 --> 00:03:55.400
+não precisamos adicionar mais nada aqui por enquanto. Agora vamos navegar até os
+
+52
+00:03:55.400 --> 00:03:58.840
+nossos testes, nós podemos verificar que não há mais nenhum erro, nós não
+
+53
+00:03:58.840 --> 00:04:03.640
+temos mais nenhuma mensagem de erro aqui nos projetos de teste.
+
+54
+00:04:03.640 --> 00:04:09.680
+Nós podemos, aqui em integration tests, acessar vídeo, acessar save video test, e
+
+55
+00:04:09.680 --> 00:04:14.480
+executar os testes. Lembrando que o Docker precisa estar rodando aqui com
+
+56
+00:04:14.480 --> 00:04:18.880
+os nossos containers. Beleza, na verdade eu coloquei os containers
+
+57
+00:04:18.880 --> 00:04:24.080
+errados para rodar, então deixa eu colocar aqui novamente, deixa eu abrir aqui,
+
+58
+00:04:24.080 --> 00:04:29.960
+nós temos o nosso FC CodeFlix, catalogo testes, então deixa eu interromper aqui
+
+59
+00:04:29.960 --> 00:04:35.800
+esses containers que estão rodando, vou executar os containers corretos, beleza,
+
+60
+00:04:35.800 --> 00:04:41.760
+talvez demore um pouquinho aqui para nós identificarmos, ou para o container ser
+
+61
+00:04:41.760 --> 00:04:44.680
+inicializado, mas nós vamos colocar para rodar aqui de novo, verificar se agora
+
+62
+00:04:44.680 --> 00:04:49.440
+nós temos a execução com sucesso, e beleza, nós temos agora o nosso save video
+
+63
+00:04:49.440 --> 00:04:54.800
+quando o input é válido, sendo salvo com sucesso, sendo persistido com sucesso, beleza?
+
+64
+00:04:54.800 --> 00:04:58.560
+Então nós finalizamos assim a parte do save video, e na próxima aula nós
+
+65
+00:04:58.560 --> 00:05:02.120
+começaremos a trabalhar com o delete video. Espero que você esteja gostando,
+
+66
+00:05:02.120 --> 00:05:05.560
+vejo você na nossa próxima aula!
+

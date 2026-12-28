@@ -1,0 +1,774 @@
+WEBVTT
+
+1
+00:00:00.320 --> 00:00:03.940
+Salve, Daz, beleza? Continuando essa saga aqui na nossa API do catálogo,
+
+2
+00:00:04.540 --> 00:00:08.500
+vamos criar agora o nosso primeiro use case de categoria,
+
+3
+00:00:08.620 --> 00:00:12.000
+que vai ser o use case que vai sincronizar a categoria
+
+4
+00:00:12.540 --> 00:00:17.160
+para ou criá-la ou atualizá-la ali na nossa base de dados,
+
+5
+00:00:17.260 --> 00:00:18.000
+que é o Elasticsearch.
+
+6
+00:00:18.720 --> 00:00:20.200
+Então, como eu expliquei na aula anterior,
+
+7
+00:00:21.360 --> 00:00:28.480
+o objetivo desses casos de uso de salvar dados, eles são para poder sincronizar, eles não
+
+8
+00:00:28.480 --> 00:00:34.780
+tem o objetivo ali de um usuário estar fazendo alguma coisa direta, a gente tem que sempre se
+
+9
+00:00:34.780 --> 00:00:47.420
+tocar disso, é sincronização. Então, eu vou receber, a gente vai ter essa preocupação com o consumer depois em relação a se está recebendo o insert, o update, enfim
+
+10
+00:00:47.420 --> 00:00:49.260
+mas o nosso use case
+
+11
+00:00:49.260 --> 00:00:52.220
+ele vai receber os dados dessa categoria
+
+12
+00:00:52.220 --> 00:00:54.860
+e nós temos que descobrir se é para poder salvar
+
+13
+00:00:54.860 --> 00:00:57.440
+ou se é para poder atualizar
+
+14
+00:00:57.440 --> 00:01:00.160
+então nós vamos ter apenas um use case
+
+15
+00:01:00.160 --> 00:01:01.320
+para poder fazer isso
+
+16
+00:01:01.320 --> 00:01:02.660
+a gente não vai fazer a separação
+
+17
+00:01:02.660 --> 00:01:04.620
+poderia fazer dois use case separados
+
+18
+00:01:04.620 --> 00:01:07.060
+mas um use case só já
+
+19
+00:01:07.060 --> 00:01:09.500
+contempla
+
+20
+00:01:09.500 --> 00:01:10.540
+e eu quero
+
+21
+00:01:10.540 --> 00:01:12.480
+até ver uma coisa aqui
+
+22
+00:01:12.480 --> 00:01:14.460
+a cabeça, porque
+
+23
+00:01:14.460 --> 00:01:17.040
+a gente trabalha bastante com os conceitos
+
+24
+00:01:17.040 --> 00:01:18.900
+que o Uncle Bob fala ali também
+
+25
+00:01:18.900 --> 00:01:19.520
+do Solid
+
+26
+00:01:19.520 --> 00:01:22.620
+e esse conceito do S
+
+27
+00:01:22.620 --> 00:01:24.320
+da Single Responsibility
+
+28
+00:01:24.320 --> 00:01:26.540
+ele é muito deturpado.
+
+29
+00:01:26.620 --> 00:01:35.580
+Inclusive, eu fiz um vídeo no canal Full Cycle que vocês podem ver o que significa mesmo, ao pé da letra, esse Single Responsibility.
+
+30
+00:01:35.580 --> 00:01:40.780
+Você pode pensar assim, poxa, mas então o Use Case não está tendo duas responsabilidades?
+
+31
+00:01:40.940 --> 00:01:42.760
+Não, não é o número de coisas que ele está fazendo.
+
+32
+00:01:44.680 --> 00:01:49.540
+O Single Responsibility tem a ver com a intenção de usuário.
+
+33
+00:01:50.060 --> 00:01:56.460
+Ele serve a responsabilidade única, é que ele atenda ali a um grupo de usuário.
+
+34
+00:01:56.900 --> 00:02:06.900
+Aqui no caso, esse use case, ele vai atender a uma condição específica de sincronização. Não tem um usuário envolvido ali.
+
+35
+00:02:07.600 --> 00:02:13.100
+Mas a gente se baseia se ele tem responsabilidade única ou não nesse caso.
+
+36
+00:02:13.740 --> 00:02:16.660
+Ele vai ter vários motivos para poder mudar,
+
+37
+00:02:16.840 --> 00:02:21.120
+porque ele poderia estar atendendo vários grupos de usuários diferentes.
+
+38
+00:02:22.600 --> 00:02:25.980
+E aí teria conflitos na hora de fazer a mudança,
+
+39
+00:02:26.060 --> 00:02:27.980
+porque um grupo de usuários ia criar uma coisa,
+
+40
+00:02:28.380 --> 00:02:29.880
+entrar em conflito com outro,
+
+41
+00:02:30.300 --> 00:02:33.520
+e aí a manutenção desse caso de uso ia ficar prejudicada no caso.
+
+42
+00:02:33.660 --> 00:02:36.100
+Single responsibility, a gente pode aplicar qualquer coisa
+
+43
+00:02:36.100 --> 00:02:37.460
+no meio do nosso código.
+
+44
+00:02:38.760 --> 00:02:42.740
+O nosso objetivo ali é salvar ou atualizar.
+
+45
+00:02:43.240 --> 00:02:45.520
+Não vai ter nenhum conflito em volta disso.
+
+46
+00:02:45.900 --> 00:02:48.800
+Inclusive, isso vai até simplificar a nossa operação,
+
+47
+00:02:48.920 --> 00:02:49.620
+deixando mais fácil.
+
+48
+00:02:49.720 --> 00:02:51.800
+Poxa, eu quero fazer alguma coisa ali para a categoria
+
+49
+00:02:51.800 --> 00:02:53.200
+para poder salvar ou atualizar.
+
+50
+00:02:53.280 --> 00:02:55.520
+Já tem um caso de uso só que faz isso.
+
+51
+00:02:55.580 --> 00:02:57.120
+Não preciso fazer nenhuma lógica mais.
+
+52
+00:02:57.220 --> 00:02:58.180
+Então, eu queria deixar isso claro.
+
+53
+00:02:58.180 --> 00:03:02.260
+Então, vamos aqui para a nossa implementação.
+
+54
+00:03:03.100 --> 00:03:04.780
+Eu não vou fazer a implementação do zero,
+
+55
+00:03:07.520 --> 00:03:07.720
+porque para a nossa implementação. Eu não vou fazer a implementação do zero, porque não tem necessidade,
+
+56
+00:03:09.400 --> 00:03:09.520
+dado a lógica que a gente tem aqui,
+
+57
+00:03:13.200 --> 00:03:13.760
+a gente vai repassar e o código-fonte fica disponível para vocês.
+
+58
+00:03:16.320 --> 00:03:16.600
+Então, nós vamos ter um save,
+
+59
+00:03:17.840 --> 00:03:18.380
+category EasyCase,
+
+60
+00:03:21.300 --> 00:03:23.240
+ele vai implementar aquela interface como a gente fez no outro módulo lá de EasyCase,
+
+61
+00:03:23.360 --> 00:03:28.040
+tem o output, input, output, aí eu posso devolver aqui o
+
+62
+00:03:28.040 --> 00:03:31.900
+output, a promessa dele, mas no caso aqui obviamente
+
+63
+00:03:31.900 --> 00:03:35.460
+a gente vai sempre trabalhar com a promessa porque vai ter sempre operações
+
+64
+00:03:35.460 --> 00:03:40.020
+síncronas, então eu recebo aqui o
+
+65
+00:03:40.020 --> 00:03:44.120
+repositório, a interface dele, os
+
+66
+00:03:44.120 --> 00:03:50.540
+dados, depois a gente dá uma olhadinha aqui nesses dados, mas eu vou receber o
+
+67
+00:03:50.540 --> 00:04:00.760
+CategoryID. Esse CategoryID aqui, inclusive, até para não falar algo errado, ele é obrigatório. Então, eu gero o meu
+
+68
+00:04:00.760 --> 00:04:07.760
+objeto de valor e tento consultar no meu repositório. Se ele existir, a gente vai fazer o update.
+
+69
+00:04:07.920 --> 00:04:09.960
+Então, fiz aqui um método separado, senão criação.
+
+70
+00:04:10.080 --> 00:04:12.560
+Olha só, esse execute aqui.
+
+71
+00:04:13.080 --> 00:04:13.860
+Bem simples, né?
+
+72
+00:04:14.340 --> 00:04:22.360
+Então, para o caso de criar, faço os mesmos dados, faço a criação do agregado.
+
+73
+00:04:34.580 --> 00:04:41.580
+do agregado, e aí se tiver algum erro de validação ele vai lançar esse erro como a gente já fez lá no outro curso, faz o insert e devolve aqui os dados. E aqui a gente está trabalhando com aquele conceito também de CQS, inclusive eu recomendo que você dê uma olhada no canal Fullcycle que eu...
+
+74
+00:04:42.000 --> 00:04:43.000
+o full cycle que eu...
+
+75
+00:04:45.440 --> 00:04:46.500
+Melhor, CQS.
+
+76
+00:04:49.800 --> 00:04:54.880
+Eu fiz um vídeo também muito bacana mostrando ali o que o Bertrand Meyer fala sobre esse princípio.
+
+77
+00:04:55.660 --> 00:04:58.560
+Aqui eu não estou preocupado em retornar os dados de categoria.
+
+78
+00:04:58.660 --> 00:05:00.280
+Se alguém quiser pegar os dados de categoria,
+
+79
+00:05:00.480 --> 00:05:03.120
+use o use case de consulta.
+
+80
+00:05:03.440 --> 00:05:05.940
+Mas a gente precisa informar para quem está usando
+
+81
+00:05:05.940 --> 00:05:09.720
+isso nesse caso, se eu estou criando ou se estou atualizando. Então nesse caso aqui
+
+82
+00:05:09.720 --> 00:05:16.200
+estou criando, então o created vai ser igual a true. Então eu só retorno o id e isso.
+
+83
+00:05:16.200 --> 00:05:21.480
+Para o caso da atualização, recebo os dados e a categoria que foi consultada, que a
+
+84
+00:05:21.480 --> 00:05:25.540
+gente vai fazer mudanças nela, porque a gente já passou ela aqui,
+
+85
+00:05:25.540 --> 00:05:37.580
+para o método. Então, se a categoria não existir, inclusive, o erro poderia até estar aqui em cima,
+
+86
+00:05:37.660 --> 00:05:47.540
+poderia... na verdade não pode estar certa, porque às vezes eu faço a lógica e repenso depois,
+
+87
+00:05:47.540 --> 00:05:49.360
+porque aqui se ela não existir está ok.
+
+88
+00:05:49.360 --> 00:06:01.000
+Mas aqui também, essa aqui na verdade não tem sentido pessoal, pensando melhor aqui
+
+89
+00:06:01.000 --> 00:06:06.980
+a gente vai revendo as coisas, porque se ela não existir eu vou criar se ela existir eu vou atualizar
+
+90
+00:06:06.980 --> 00:06:08.860
+então eu recebo aqui os dados
+
+91
+00:06:08.860 --> 00:06:11.120
+e vou acessando ali
+
+92
+00:06:11.120 --> 00:06:13.980
+os métodos do agregado
+
+93
+00:06:13.980 --> 00:06:15.780
+change name, change description
+
+94
+00:06:15.780 --> 00:06:17.120
+ativar ou desativar
+
+95
+00:06:17.120 --> 00:06:19.900
+e aqui tem uma mudança em relação
+
+96
+00:06:19.900 --> 00:06:21.460
+ao microserviço anterior
+
+97
+00:06:21.460 --> 00:06:23.440
+porque eu tenho mudança também da data de criação
+
+98
+00:06:23.440 --> 00:06:24.720
+porque as vezes ela pode acontecer
+
+99
+00:06:24.720 --> 00:06:27.320
+então também eu tenho change para poder fazer isso.
+
+100
+00:06:28.140 --> 00:06:32.300
+Caso tenha algum erro de validação, a gente estoura o erro, depois faz o update
+
+101
+00:06:32.300 --> 00:06:36.200
+ali, e aí retorna aqui o idconcreated
+
+102
+00:06:36.760 --> 00:06:40.200
+igual a false, isso aqui acaba sendo
+
+103
+00:06:40.980 --> 00:06:43.460
+retornado aqui pelo caso de uso.
+
+104
+00:06:44.020 --> 00:06:45.640
+Beleza.
+
+105
+00:06:47.580 --> 00:06:48.120
+Com essa mudança que eu fiz aqui,
+
+106
+00:06:51.480 --> 00:06:51.680
+eu vou até executar novamente todos os testes.
+
+107
+00:06:53.600 --> 00:06:53.900
+Eu vou repassar eles aqui com vocês.
+
+108
+00:06:54.360 --> 00:06:54.920
+Passou.
+
+109
+00:06:57.380 --> 00:06:58.160
+Por isso que é bom ter testes, fazer essas mudanças ali.
+
+110
+00:06:59.880 --> 00:07:00.040
+E já tem aqui os testes de integração,
+
+111
+00:07:01.660 --> 00:07:02.500
+que já estão usando o teste container.
+
+112
+00:07:03.900 --> 00:07:05.880
+Eu fiz test teste simples também.
+
+113
+00:07:06.400 --> 00:07:07.620
+De bola.
+
+114
+00:07:08.860 --> 00:07:08.940
+Vamos aqui para o input.
+
+115
+00:07:10.580 --> 00:07:11.320
+O input também tem o mesmo formato.
+
+116
+00:07:14.340 --> 00:07:15.020
+Então, esse DTO de entrada aqui,
+
+117
+00:07:17.040 --> 00:07:20.260
+ele vai ter todas essas informações. Então, diferente lá do outro microserviço,
+
+118
+00:07:21.140 --> 00:07:24.980
+que o executivo, se não me engano, não era obrigatório,
+
+119
+00:07:30.920 --> 00:07:31.100
+a data de criação era a aplicação que controlava, aqui a proposta já é diferente.
+
+120
+00:07:40.240 --> 00:07:47.180
+Eu sou obrigado a receber o category item, receber o name, description, eu sou obrigado, mas ele pode vir como o null, o executivo é passado, e a data de criação não é a gente que define, vai ser o dado que está vindo.
+
+121
+00:07:47.340 --> 00:07:52.100
+Então, todos os dados são obrigatórios, aí a gente tem aqui a especificação deles e a validação.
+
+122
+00:07:52.420 --> 00:08:03.800
+Por causa aqui da data, tem a validação mais específica, porque eu estou vendo aqui se ele é uma data,
+
+123
+00:08:06.900 --> 00:08:13.680
+específica porque eu estou vendo aqui se ele é uma data mas quando eu recebo o valor estou vendo se ele for uma instância de data
+
+124
+00:08:13.680 --> 00:08:18.240
+vou usar esse valor caso contrário eu passo que estou recebendo a lição e 8
+
+125
+00:08:18.240 --> 00:08:30.040
+meses era um pro mil deite então e se é que acaba normalizando, enfim, essa validação que acontece aqui.
+
+126
+00:08:30.180 --> 00:08:33.960
+Esse construtor recebe os dados, passa para cada propriedade,
+
+127
+00:08:34.380 --> 00:08:36.780
+e tem o validate ali, como a gente já tinha feito.
+
+128
+00:08:37.260 --> 00:08:43.280
+Então, tem todas as validações específicas, se o Category1 e o ID, enfim,
+
+129
+00:08:43.400 --> 00:08:46.640
+então, todos os campos são obrigatórios no final das contas.
+
+130
+00:08:47.580 --> 00:08:55.000
+Além disso, a gente tem aquele, inclusive isso aqui por enquanto eu não quero colocar,
+
+131
+00:08:55.220 --> 00:09:12.520
+que é a exclusão lógica, isso aqui é até um lixo, e deixa eu fazer aqui um npx tsc no emit para ver se estou alguma coisa fora dos testes
+
+132
+00:09:12.520 --> 00:09:18.240
+tá ok então tem aqui o nosso mapeador para o output
+
+133
+00:09:18.240 --> 00:09:26.300
+aqui vai ser mais para consulta depois inclusive posso não acrescentar ele agora aqui no commit em relação aos testes, são testes
+
+134
+00:09:26.300 --> 00:09:27.040
+também simples
+
+135
+00:09:27.040 --> 00:09:30.240
+ele precisa, aqui no caso
+
+136
+00:09:30.240 --> 00:09:32.400
+do teste de unidade
+
+137
+00:09:32.400 --> 00:09:34.420
+estou mais preocupado se ele vai chamar
+
+138
+00:09:34.420 --> 00:09:36.100
+o createCategory quando
+
+139
+00:09:36.100 --> 00:09:38.460
+a categoria não existe no banco de dados
+
+140
+00:09:38.460 --> 00:09:40.080
+então
+
+141
+00:09:40.080 --> 00:09:42.600
+a gente faz a avaliação
+
+142
+00:09:42.600 --> 00:09:44.080
+se aquele método é chamado
+
+143
+00:09:44.080 --> 00:09:51.840
+quando eu passo aqui um save category input, eu não tenho nada ali no meu repositório em memória.
+
+144
+00:09:52.040 --> 00:09:56.320
+Caso eu queira fazer o update, aí eu vou avaliar ele também.
+
+145
+00:09:56.320 --> 00:10:02.200
+Então, eu estou colocando aqui um JestFn nos métodos.
+
+146
+00:10:02.320 --> 00:10:04.480
+Ele não vai ser executado de fato, é que eu só quero avaliar.
+
+147
+00:10:05.140 --> 00:10:06.580
+O teste vem mais aqui abaixo.
+
+148
+00:10:06.740 --> 00:10:08.220
+Então, ele precisa
+
+149
+00:10:08.220 --> 00:10:10.700
+lançar aqui um erro
+
+150
+00:10:10.700 --> 00:10:12.860
+quando a entidade
+
+151
+00:10:12.860 --> 00:10:14.340
+não é válida, precisa
+
+152
+00:10:14.340 --> 00:10:16.080
+criar a categoria.
+
+153
+00:10:18.660 --> 00:10:20.460
+Aí, no caso, quando se chama ali
+
+154
+00:10:20.460 --> 00:10:22.340
+o Category, essa separação aqui do Describe
+
+155
+00:10:22.340 --> 00:10:24.220
+ajuda bastante. Ele precisa lançar um erro
+
+156
+00:10:24.220 --> 00:10:28.080
+quando a entidade não é válida, ele precisa atualizar a categoria, passa os dados
+
+157
+00:10:28.080 --> 00:10:32.120
+e faz a verificação. Já para o teste de integração,
+
+158
+00:10:32.260 --> 00:10:35.480
+a gente está preocupado com a operação em si,
+
+159
+00:10:35.480 --> 00:10:39.200
+o teste de unidade, a gente faz
+
+160
+00:10:39.200 --> 00:10:43.360
+verificações mais simples, então inicia ali o repositório, aqui a gente já está fazendo o setup
+
+161
+00:10:43.360 --> 00:10:46.100
+com o helper, fica bem simples.
+
+162
+00:10:46.840 --> 00:10:48.260
+Aí eu faço a criação da categoria,
+
+163
+00:10:48.600 --> 00:10:50.100
+verifico os dados bonitinho,
+
+164
+00:10:50.280 --> 00:10:52.340
+consulto para poder avaliar
+
+165
+00:10:52.340 --> 00:10:53.540
+e a atualização também.
+
+166
+00:10:53.960 --> 00:10:54.900
+A mesma coisa, fiz
+
+167
+00:10:54.900 --> 00:10:57.820
+algo
+
+168
+00:10:57.820 --> 00:10:59.140
+bem simples aqui,
+
+169
+00:10:59.680 --> 00:11:01.680
+que a gente não tem que criar do zero.
+
+170
+00:11:01.800 --> 00:11:03.360
+Então, já fica aí no commit.
+
+171
+00:11:03.360 --> 00:11:19.820
+Então, show de bola pessoal. Então, já fica aí no commit. Então, show de bola, pessoal. Então, já temos esses dois, na verdade, são dois casos de uso em um só. Mas, lembrando, essa ideia do single responsibility. A gente precisa entender muito bem esse princípio, que ele tem a ver mais com o grupo de usuários.
+
+172
+00:11:23.920 --> 00:11:27.340
+e ele inclusive utiliza a lei de Conway que fala que a estrutura organizacional da empresa
+
+173
+00:11:27.340 --> 00:11:28.540
+reflete no software
+
+174
+00:11:28.540 --> 00:11:31.120
+então se você tiver ali um DBA
+
+175
+00:11:31.120 --> 00:11:33.640
+se você tiver um front-ender, back-ender
+
+176
+00:11:33.640 --> 00:11:36.540
+você vai tender a ter essas coisas produzidas
+
+177
+00:11:36.540 --> 00:11:38.680
+também isso acaba refletindo com
+
+178
+00:11:38.680 --> 00:11:41.180
+os setores da empresa acabam refletindo também
+
+179
+00:11:41.180 --> 00:11:43.060
+o que você vai ter no software
+
+180
+00:11:43.060 --> 00:11:44.680
+então a ideia do use case
+
+181
+00:11:44.680 --> 00:11:46.160
+é ser focada num grupo
+
+182
+00:11:46.160 --> 00:11:47.260
+de usuário. Aqui eu não tenho
+
+183
+00:11:47.260 --> 00:11:50.020
+vários grupos que vão
+
+184
+00:11:50.020 --> 00:11:51.940
+usar esse use case,
+
+185
+00:11:52.400 --> 00:11:54.240
+então, convém
+
+186
+00:11:54.240 --> 00:11:55.240
+fazer com
+
+187
+00:11:55.240 --> 00:11:58.180
+essas duas operações no use case
+
+188
+00:11:58.180 --> 00:12:00.140
+só. Então, use case de save.
+
+189
+00:12:00.220 --> 00:12:01.940
+Ah, eu poderia fazer de forma separada? Sim.
+
+190
+00:12:02.300 --> 00:12:04.240
+Seria outra abordagem, não estaria errada também,
+
+191
+00:12:04.660 --> 00:12:06.580
+mas é muito mais fácil colocar tudo num lugar só
+
+192
+00:12:06.580 --> 00:12:08.400
+Então, vamos seguir na nossa saga
+
+193
+00:12:08.400 --> 00:12:10.200
+É isso aí, e até a próxima
+

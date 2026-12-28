@@ -1,0 +1,686 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.740
+Salve, beleza? Conte na nossa saga que é a nossa API do catálogo.
+
+2
+00:00:03.900 --> 00:00:08.300
+Agora vamos implementar o caso de uso que vai salvar o gênero.
+
+3
+00:00:08.440 --> 00:00:12.980
+Vai ser bem simples também, mas tem um ponto agora que vai envolver ali as categorias.
+
+4
+00:00:13.680 --> 00:00:18.600
+A gente vai precisar fazer um pouco parecido com o que foi no microserviço anterior,
+
+5
+00:00:19.280 --> 00:00:22.240
+mas vai ser diferente ali por conta da questão dos excluídos.
+
+6
+00:00:22.320 --> 00:00:24.120
+A gente vai implementar esses métodos juntos.
+
+7
+00:00:24.120 --> 00:00:28.000
+Então, bora aqui para o nosso código. Eu já trouxe
+
+8
+00:00:28.000 --> 00:00:32.000
+algumas coisas implementadas, então, primeira coisa, o nosso caso de uso de
+
+9
+00:00:32.000 --> 00:00:36.000
+salvar, ele vai receber uma classe que tem o id do gênero
+
+10
+00:00:36.000 --> 00:00:40.000
+que precisa ser um UID, ele é obrigatório, o nome do gênero,
+
+11
+00:00:40.000 --> 00:00:44.000
+a listagem de IDs,
+
+12
+00:00:44.000 --> 00:00:47.500
+tem o executivo que a gente já tinha feito essa partezinha aqui,
+
+13
+00:00:47.760 --> 00:00:52.880
+e aí tem a data de criação, aquela mesma história, então isso aqui não tem diferença.
+
+14
+00:00:53.380 --> 00:01:00.500
+Então nós vamos receber aqui esse input, e aí se o gênero existir eu vou atualizar,
+
+15
+00:01:00.500 --> 00:01:02.340
+caso contrário eu vou criar.
+
+16
+00:01:03.000 --> 00:01:07.220
+Mas claro, eu preciso saber se essas categorias que estão chegando aqui,
+
+17
+00:01:07.340 --> 00:01:13.600
+elas existem no Elasticsearch, senão eu não posso permitir que se crie ou que se atualize.
+
+18
+00:01:14.060 --> 00:01:19.260
+Então, tanto no caso da criação, quanto no update,
+
+19
+00:01:20.600 --> 00:01:25.760
+nós vamos ter aqui um método para poder pegar os nested categories props,
+
+20
+00:01:25.920 --> 00:01:30.380
+porque eu estou usando o método de sync nested categories.
+
+21
+00:01:30.720 --> 00:01:41.040
+Ele vai receber ali as propriedades, vai montar o mapa com as nested categories.
+
+22
+00:01:41.640 --> 00:01:45.580
+É difícil falar, posso acrescentar um S depois do nested categories, né? É difícil falar, posso acrescentar um s depois do nested, né?
+
+23
+00:01:46.180 --> 00:01:51.640
+Então, ele vai pegar aqui e fazer a criação lá com o factory method, tá?
+
+24
+00:01:51.960 --> 00:01:56.600
+Então, por isso que eu chamei exatamente disso aqui, porque eu não estou criando ele, né?
+
+25
+00:01:56.600 --> 00:02:01.480
+Quem é responsável por criar é o próprio agregado.
+
+26
+00:02:01.980 --> 00:02:02.420
+Beleza.
+
+27
+00:02:03.560 --> 00:02:08.420
+Então, vamos fazer aqui o seguinte. Eu vou criar ele aqui embaixo.
+
+28
+00:02:08.860 --> 00:02:10.260
+Vai ser um método privado.
+
+29
+00:02:11.700 --> 00:02:16.040
+Get categories props.
+
+30
+00:02:16.040 --> 00:02:20.040
+Dá para ver o que a IA está fazendo aqui? É, a IA está fazendo tudo
+
+31
+00:02:20.040 --> 00:02:23.380
+errado, né? A IA, dessa vez, ela não acertou. Então, nós vamos receber
+
+32
+00:02:23.380 --> 00:02:24.760
+os IDs
+
+33
+00:02:24.760 --> 00:02:29.000
+das categorias.
+
+34
+00:02:29.000 --> 00:02:37.000
+E aí a primeira coisa que eu vou fazer é this categoryRep que eu já recebi lá no construtor,
+
+35
+00:02:37.000 --> 00:02:47.540
+eu quero usar aquele método findByIDs que a gente já criou, a gente já sabe o que ele faz. Então eu passo aqui um categories
+
+36
+00:02:47.540 --> 00:02:51.380
+ID
+
+37
+00:02:51.380 --> 00:02:56.000
+e eu tenho que passar uma coleção de objetos de valores, né?
+
+38
+00:02:56.600 --> 00:02:59.320
+Então eu tenho que fazer a conversão aqui. Então, map
+
+39
+00:02:59.320 --> 00:03:03.060
+para cada ID que eu tiver
+
+40
+00:03:03.060 --> 00:03:06.080
+vou fazer um new category id
+
+41
+00:03:06.080 --> 00:03:07.660
+que já tá importado lá em cima
+
+42
+00:03:07.660 --> 00:03:09.800
+na minha aplicação, pronto
+
+43
+00:03:09.800 --> 00:03:10.400
+então
+
+44
+00:03:10.400 --> 00:03:14.120
+o que que ele tá chiando aqui comigo
+
+45
+00:03:14.120 --> 00:03:14.620
+que eu
+
+46
+00:03:14.620 --> 00:03:18.100
+eu não fiz aqui um new
+
+47
+00:03:18.100 --> 00:03:23.820
+ah, tá faltando na verdade
+
+48
+00:03:23.820 --> 00:03:26.160
+fechar uma chavezinha aqui
+
+49
+00:03:26.160 --> 00:03:27.820
+Aí falta
+
+50
+00:03:27.820 --> 00:03:29.360
+Quer dizer, parênteses, né?
+
+51
+00:03:30.680 --> 00:03:31.980
+Então esse cara aqui
+
+52
+00:03:31.980 --> 00:03:32.800
+Ele me devolve
+
+53
+00:03:32.800 --> 00:03:36.340
+Os que existem e os que não existem
+
+54
+00:03:36.340 --> 00:03:38.400
+É um pouco parecido com o que a gente já fez
+
+55
+00:03:38.400 --> 00:03:39.820
+Lá no outro microserviço
+
+56
+00:03:39.820 --> 00:03:41.080
+Então aqui
+
+57
+00:03:41.080 --> 00:03:43.740
+Eu tenho o exists
+
+58
+00:03:43.740 --> 00:03:49.740
+Que eu vou chamar de categoriesExists,
+
+59
+00:03:49.740 --> 00:03:57.200
+e o notExists de notCategoriesExists.
+
+60
+00:03:57.920 --> 00:03:58.860
+Pronto.
+
+61
+00:03:59.540 --> 00:04:08.380
+Então se eu tiver alguma coisa em categorias que não existem, a gente pode fazer aquele
+
+62
+00:04:08.380 --> 00:04:26.680
+Troll New Entity Validation Error, aí aqui eu passo um array, e aí vou falar aqui o field, aqui vai ser o categories ID,
+
+63
+00:04:26.680 --> 00:04:32.520
+e aí eu falo aqui para cada uma que não existe, eu faço um mapa,
+
+64
+00:04:34.700 --> 00:04:39.840
+para que a gente possa colocar o erro de not found para cada uma que não exista.
+
+65
+00:04:40.140 --> 00:04:50.020
+A gente já criou esse formato aqui, então, aqui eu posso fazer um new not found error, que tem que ser o nosso.
+
+66
+00:04:50.120 --> 00:04:51.780
+Acho que ele já está importado lá em cima.
+
+67
+00:04:52.720 --> 00:04:53.060
+Está aqui.
+
+68
+00:04:53.420 --> 00:04:54.240
+Então, ótimo.
+
+69
+00:04:55.760 --> 00:04:59.000
+Então, aqui eu passo o c ponto...
+
+70
+00:05:00.540 --> 00:05:11.400
+Na verdade, isso aqui é o objeto de valor, né? Vou colocar aqui vo.id e a entidade que é a categoria.
+
+71
+00:05:12.100 --> 00:05:17.680
+A gente pega aqui a mensagem e passa pra cá. Pronto.
+
+72
+00:05:17.680 --> 00:05:24.120
+É porque eu aceito aqui o id, né? Que eu tenho o objeto de valor aqui.
+
+73
+00:05:28.220 --> 00:05:32.600
+Ou ele não tá... É porque eu não coloquei a weight pronto, então aqui agora eu tenho
+
+74
+00:05:32.600 --> 00:05:35.380
+o category id, né, beleza
+
+75
+00:05:35.380 --> 00:05:40.600
+e aí, no final das contas aqui eu tenho que retornar
+
+76
+00:05:41.600 --> 00:05:48.540
+pra cada, na verdade, que existe, não é objeto?
+
+77
+00:05:49.540 --> 00:05:50.920
+Para cada um que existe.
+
+78
+00:05:57.980 --> 00:06:00.040
+Eu tenho que retornar o categoryId.
+
+79
+00:06:00.040 --> 00:06:04.640
+Eu tenho que retornar o name.
+
+80
+00:06:09.600 --> 00:06:14.320
+Pois active. tem que retornar o name o isActive e o createdAt.
+
+81
+00:06:17.740 --> 00:06:19.780
+E aí como não deu nenhum erro
+
+82
+00:06:19.780 --> 00:06:25.240
+da tipagem aqui, poderia inclusive falar que eu vou
+
+83
+00:06:25.240 --> 00:06:28.180
+retornar aqui uma promessa
+
+84
+00:06:28.180 --> 00:06:33.020
+de um nested category constructor props array
+
+85
+00:06:33.020 --> 00:06:35.320
+que eu garanto aqui que
+
+86
+00:06:35.320 --> 00:06:41.120
+se eu tiver retornando alguma coisa errada, ele chearia aqui, então sumiu todo o erro aqui na barra
+
+87
+00:06:41.120 --> 00:06:43.600
+onde eu estou passando o scroll, não tem mais nenhum errinho
+
+88
+00:06:43.600 --> 00:06:48.160
+conforme o que eu estou passando. E aí eu já criei
+
+89
+00:06:48.160 --> 00:06:51.820
+aqui um teste de unidade e outro de integração.
+
+90
+00:06:52.020 --> 00:06:56.020
+Então tem aqui o repositório em memória de gênero e em memória de
+
+91
+00:06:56.020 --> 00:06:57.960
+categoria também. Então
+
+92
+00:06:57.960 --> 00:07:03.980
+caso se eu chamar aqui o
+
+93
+00:07:03.980 --> 00:07:09.540
+createGenre quando a categoria, quando na verdade o gênero não existe
+
+94
+00:07:09.540 --> 00:07:12.920
+também é o mesmo comportamento só que por update
+
+95
+00:07:12.920 --> 00:07:17.520
+aí tem o get categories que eu estou olhando se ele vai lançar
+
+96
+00:07:17.520 --> 00:07:21.620
+ali um erro de not found quando não existe, se eu passar um fake id
+
+97
+00:07:21.620 --> 00:07:24.780
+ali para, estou acessando a função privada
+
+98
+00:07:24.780 --> 00:07:27.340
+e se ele retorna exatamente
+
+99
+00:07:27.340 --> 00:07:29.400
+os dados certinhos
+
+100
+00:07:29.400 --> 00:07:32.340
+e aí um método aqui para poder testar
+
+101
+00:07:32.340 --> 00:07:33.760
+o createGenre
+
+102
+00:07:33.760 --> 00:07:35.960
+aí quando a entidade não
+
+103
+00:07:35.960 --> 00:07:39.800
+é encontrada que ele vai acabar
+
+104
+00:07:39.800 --> 00:07:41.380
+lançando um erro
+
+105
+00:07:41.380 --> 00:07:43.980
+aí a criação dela e depois para o update
+
+106
+00:07:43.980 --> 00:07:46.500
+enfim, esses são os mesmos testes que a gente já estava fazendo antes.
+
+107
+00:07:47.700 --> 00:07:49.380
+Vamos só validar se está tudo ok.
+
+108
+00:07:50.040 --> 00:07:53.820
+E agora no caso da integração,
+
+109
+00:07:53.820 --> 00:07:56.620
+que eu vou testar já um outro nível,
+
+110
+00:07:56.700 --> 00:07:58.740
+eu estou fazendo aqui a criação bonitinha,
+
+111
+00:07:58.840 --> 00:08:03.180
+e depois avaliando se ele vai ter lá o mapa com o ID da categoria em questão,
+
+112
+00:08:03.540 --> 00:08:08.200
+com o nested category, tudo bonitinho, com o object pra... que ele não tem problema
+
+113
+00:08:08.200 --> 00:08:11.920
+pra poder fazer igualdade entre os objetos. E o update também, tá?
+
+114
+00:08:12.560 --> 00:08:16.320
+Então, o que a gente já fez... aqui, ó, pronto.
+
+115
+00:08:17.180 --> 00:08:20.120
+Tá, então, nós temos aqui a nossa
+
+116
+00:08:20.120 --> 00:08:23.920
+lógica que acabou não mudando o que a gente já tinha feito, né,
+
+117
+00:08:23.920 --> 00:08:25.340
+que é pra poder fazer a sincronia,
+
+118
+00:08:25.340 --> 00:08:28.440
+mas o que mudou agora é justamente esse método.
+
+119
+00:08:29.460 --> 00:08:34.380
+E eu posso até acrescentar um detalhe aqui, pessoal, que isso aqui é importante.
+
+120
+00:08:37.520 --> 00:08:44.220
+É essencial, na verdade, que eu veja que os soft deleteds não estão incluídos, né?
+
+121
+00:08:44.200 --> 00:08:45.460
+Veja que os soft deletes não estão incluídos, né?
+
+122
+00:08:52.820 --> 00:08:52.980
+Porque se eu estiver tentando atualizar o gênero ali com uma categoria que já está excluída,
+
+123
+00:08:54.060 --> 00:08:54.660
+eu já não deixo.
+
+124
+00:08:57.820 --> 00:08:58.420
+A questão vai ser justamente essa, para poder ser revisto,
+
+125
+00:09:05.340 --> 00:09:05.780
+por que eu estou tentando passar uma criação de um gênero de uma categoria que não existe,
+
+126
+00:09:11.160 --> 00:09:14.240
+ou estou atualizando esse gênero, estou passando uma categoria que já foi excluída. É porque eu estou sincronizando as duas bases de dados.
+
+127
+00:09:14.780 --> 00:09:16.120
+LASC, SEARCH, MICE e QL.
+
+128
+00:09:16.660 --> 00:09:20.440
+Então, a gente faz esse ignore aqui.
+
+129
+00:09:20.540 --> 00:09:24.260
+Vamos até rodar o testezinho de novo, para poder garantir que está ok.
+
+130
+00:09:25.460 --> 00:09:26.380
+Show de bola.
+
+131
+00:09:27.240 --> 00:09:29.200
+Então estamos com os testes passando.
+
+132
+00:09:29.280 --> 00:09:35.940
+Deixa eu só rodar o teste em cima do próprio core do gênero aqui.
+
+133
+00:09:37.240 --> 00:09:38.000
+Para poder...
+
+134
+00:09:40.860 --> 00:09:42.540
+Ele não deixa eu pegar de novo.
+
+135
+00:09:42.900 --> 00:09:43.600
+Vamos pegar aqui.
+
+136
+00:09:47.000 --> 00:09:49.400
+ele não deixa eu pegar de novo, vamos pegar aqui
+
+137
+00:09:50.360 --> 00:09:57.360
+prontinho todos os testes estão passando, agregado
+
+138
+00:09:57.760 --> 00:10:02.620
+agora porque que ele não testou
+
+139
+00:10:02.620 --> 00:10:06.100
+testou, ah não, tá certo certo ele testou aqui os testes
+
+140
+00:10:06.100 --> 00:10:07.380
+mas tem o teste da
+
+141
+00:10:07.380 --> 00:10:11.280
+do mapper
+
+142
+00:10:11.280 --> 00:10:15.780
+que deveria ter feito, né
+
+143
+00:10:15.780 --> 00:10:18.220
+por que ele não pegou esse teste aqui
+
+144
+00:10:24.220 --> 00:10:24.780
+pronto
+
+145
+00:10:24.780 --> 00:10:25.560
+acho que ele passou, ah ele pegou todos sim, é porque eu acho que
+
+146
+00:10:25.560 --> 00:10:27.500
+ele passou, ah, ele pegou todos
+
+147
+00:10:27.500 --> 00:10:29.860
+sim, é porque eu acho que não tinha
+
+148
+00:10:29.860 --> 00:10:33.900
+aconteceu alguma questão aqui, peraí, deixa eu avaliar
+
+149
+00:10:33.900 --> 00:10:34.840
+isso aqui, porque
+
+150
+00:10:34.840 --> 00:10:38.140
+eu tenho que garantir que os testes estão passando
+
+151
+00:10:38.140 --> 00:10:38.860
+todos, né
+
+152
+00:10:38.860 --> 00:10:41.440
+ele deixou de pegar coisa aqui
+
+153
+00:10:41.440 --> 00:10:42.940
+então
+
+154
+00:10:42.940 --> 00:10:46.160
+aqui na verdade eu nem preciso passar isso.
+
+155
+00:10:48.800 --> 00:10:50.120
+Agora sim, ele pegou todos.
+
+156
+00:10:51.600 --> 00:10:53.420
+Pronto, eu tenho oito testes aqui.
+
+157
+00:10:53.680 --> 00:10:56.840
+É porque eu tenho os de cima, por causa desses warnings aqui, eu não tinha visto.
+
+158
+00:10:56.920 --> 00:10:57.540
+Então, show de bola.
+
+159
+00:10:58.180 --> 00:10:59.440
+Passamos essa parte aqui.
+
+160
+00:10:59.440 --> 00:11:03.840
+E vai ter também a parte da exclusão do gênero, mas é a mesma coisa.
+
+161
+00:11:02.580 --> 00:11:03.840
+vai ter também a parte da exclusão do gênero mas é a mesma coisa
+
+162
+00:11:03.840 --> 00:11:06.540
+mas depois a gente vai lidar com essa questão da exclusão
+
+163
+00:11:06.540 --> 00:11:08.780
+fazendo um recurso
+
+164
+00:11:08.780 --> 00:11:10.760
+mais avançado ali na busca
+
+165
+00:11:10.760 --> 00:11:12.500
+pra gente poder garantir consistência
+
+166
+00:11:12.500 --> 00:11:14.480
+eu vou ter esses subdocumentos
+
+167
+00:11:14.480 --> 00:11:16.760
+que estão excluídos, mas o agregado
+
+168
+00:11:16.760 --> 00:11:18.700
+em si não está, isso vai trazer
+
+169
+00:11:18.700 --> 00:11:20.500
+umas outras decisões que a gente tem que tomar
+
+170
+00:11:20.500 --> 00:11:22.800
+na nossa aplicação pessoal, mas vamos seguindo a nossa saga
+
+171
+00:11:22.800 --> 00:11:25.000
+é isso aí, e até
+

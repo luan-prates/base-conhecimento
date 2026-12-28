@@ -1,0 +1,526 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.640
+Olá, seja muito bem-vindo a mais um módulo aqui do nosso curso, e neste módulo nós
+
+2
+00:00:03.640 --> 00:00:07.560
+criaremos os message handlers para os eventos relacionados ao agregado de
+
+3
+00:00:07.560 --> 00:00:09.600
+gêneros. Lembrando que nós temos ali o
+
+4
+00:00:09.600 --> 00:00:14.880
+admin do catálogo de vídeos, responsável por gerenciar esses agregados, né, então
+
+5
+00:00:14.880 --> 00:00:18.480
+sempre que nós temos uma alteração em uma das entidades, em um dos agregados,
+
+6
+00:00:18.480 --> 00:00:22.920
+melhor dizendo, nós temos essa alteração refletida no banco de dados, e nós temos
+
+7
+00:00:22.920 --> 00:00:28.040
+o Kafka Connect, onde nós configuramos o Debian Connector, que captura todas as
+
+8
+00:00:28.040 --> 00:00:32.960
+alterações que aconteceram no banco de dados, e nos entrega em um tópico
+
+9
+00:00:32.960 --> 00:00:36.640
+específico aqui no Kafka. Nós fizemos então os message handlers para
+
+10
+00:00:36.640 --> 00:00:42.600
+categorias, e agora nós faremos para gêneros. O problema de gêneros é que nós
+
+11
+00:00:42.600 --> 00:00:47.440
+temos um relacionamento com categorias, tá, e nós queremos salvar cada gênero com
+
+12
+00:00:47.440 --> 00:00:52.560
+suas categorias relacionadas em uma única linha, em um único registro, em um único
+
+13
+00:00:52.560 --> 00:00:58.880
+índice, lá no Elasticsearch, tá. E o problema disso é que nós temos um tópico
+
+14
+00:00:58.880 --> 00:01:03.080
+simplesmente para as informações de gênero, e um tópico para as informações
+
+15
+00:01:03.080 --> 00:01:07.560
+de relacionamentos entre gênero e categoria. Eu dei aqui, por exemplo, eu fiz
+
+16
+00:01:07.560 --> 00:01:13.040
+um teste onde eu alterei um dos nossos gêneros, e eu recebi um evento de
+
+17
+00:01:13.040 --> 00:01:18.120
+alteração no gênero com as informações de id, name, isActive e createdAt,
+
+18
+00:01:18.280 --> 00:01:22.760
+inclusive aqui eu tenho o before e o after. E aqui eu não tenho as informações de
+
+19
+00:01:22.760 --> 00:01:26.720
+relacionamento com categorias, tá, porque essas daqui são as informações de gênero
+
+20
+00:01:26.720 --> 00:01:33.080
+que estão salvas na tabela de gênero. Porém, em outro momento, eu excluí uma
+
+21
+00:01:33.080 --> 00:01:37.800
+categoria relacionada àquele gênero, tá. Então, utilizando o próprio endpoint de
+
+22
+00:01:37.800 --> 00:01:42.560
+atualização de gênero, eu fui lá e removi uma das categorias relacionadas
+
+23
+00:01:42.560 --> 00:01:47.080
+àquele gênero. E aí eu recebi um outro evento, no outro tópico, tá, no tópico
+
+24
+00:01:47.080 --> 00:01:53.120
+de categories, onde eu recebi aqui o before, como sendo categoria id, e gênero id.
+
+25
+00:01:53.120 --> 00:01:58.240
+O after veio nulo, porque é um evento de exclusão. Então, nós temos essa
+
+26
+00:01:58.240 --> 00:02:03.040
+complexidade maior, porque nós vamos ter que ouvir esses dois eventos, e vamos ter
+
+27
+00:02:03.040 --> 00:02:08.840
+que decidir qual a Message Renderer que nós iremos chamar. Então, pensando aqui no
+
+28
+00:02:08.840 --> 00:02:12.120
+tópico principal, no tópico que contém as informações de gênero,
+
+29
+00:02:12.120 --> 00:02:16.680
+nós teremos algo bem similar ao que nós tivemos com categorias, tá.
+
+30
+00:02:16.680 --> 00:02:21.320
+Nós teremos um Message Renderer para salvar o gênero quando nós recebermos um evento de
+
+31
+00:02:21.320 --> 00:02:26.280
+criação de registro, de alteração de registro, ou de leitura. Lembrando que esse
+
+32
+00:02:26.280 --> 00:02:31.440
+evento de leitura é quando o Kafka Connector, ou o Debian Connector, né, tira um
+
+33
+00:02:31.440 --> 00:02:35.840
+snapshot do banco de dados no momento em que nós estamos inicializando o
+
+34
+00:02:35.840 --> 00:02:41.680
+conector. Beleza? Nesse caso, nós vamos chamar também o Save Genry. Nós iremos
+
+35
+00:02:41.680 --> 00:02:45.920
+ter também um evento de exclusão, um delete, e nesse caso nós vamos excluir a
+
+36
+00:02:45.920 --> 00:02:50.000
+categoria, o gênero, melhor dizendo, né. Então, isso é simples, da mesma forma
+
+37
+00:02:50.000 --> 00:02:54.240
+como nós fizemos para categorias. O problema acontece aqui no relacionamento.
+
+38
+00:02:54.240 --> 00:02:59.400
+Nós recebemos aqui, por exemplo, um evento de exclusão, porém, não significa que o
+
+39
+00:02:59.400 --> 00:03:03.240
+gênero tenha sido excluído, tá. Eu exclui simplesmente o relacionamento dessa
+
+40
+00:03:03.240 --> 00:03:07.920
+categoria específica com esse gênero, mas eu não exclui o gênero. Então, para
+
+41
+00:03:07.920 --> 00:03:12.080
+todos os eventos que acontecerem, que nós recebermos aqui nesse tópico, nós
+
+42
+00:03:12.080 --> 00:03:18.080
+iremos sempre chamar o Save Genry, tá. Mas, como que eu vou saber quais as
+
+43
+00:03:18.080 --> 00:03:22.920
+informações do gênero que eu tenho que salvar? Como que vai ser isso? Bom, como
+
+44
+00:03:22.920 --> 00:03:27.880
+nós não vamos ter todas as informações do agregado em um único evento, nós vamos
+
+45
+00:03:27.880 --> 00:03:32.320
+precisar obter esse Genry ID aqui, e também o próprio ID do gênero aqui no
+
+46
+00:03:32.320 --> 00:03:37.080
+tópico principal, e fazer uma chamada para a nossa API do Admin do
+
+47
+00:03:37.080 --> 00:03:41.200
+Catálogo de Vídeos, para obter toda aquela informação atualizada. Com essa
+
+48
+00:03:41.200 --> 00:03:45.360
+informação atualizada, nós podemos persistir. Então, para esse caso aqui, onde
+
+49
+00:03:45.360 --> 00:03:52.720
+foi excluído um relacionamento entre categoria e gênero, eu obteria o Genry ID,
+
+50
+00:03:52.720 --> 00:03:58.240
+faria uma chamada lá para o Admin do Catálogo de Vídeos, e receberia todo o
+
+51
+00:03:58.240 --> 00:04:02.360
+agregado, agora sem esse relacionamento específico aqui. E beleza, com esse
+
+52
+00:04:02.360 --> 00:04:07.240
+agregado em mãos, eu vou lá e persisto o registro, é um registro único, e no
+
+53
+00:04:07.240 --> 00:04:11.200
+momento em que eu persistir, esse relacionamento aqui já não existirá
+
+54
+00:04:11.200 --> 00:04:17.720
+mais, tá? Bom, lembrando que esse evento de exclusão vai acontecer também no
+
+55
+00:04:17.720 --> 00:04:22.040
+momento que nós excluirmos um gênero, tá? Mas também não é nenhum problema, porque
+
+56
+00:04:22.040 --> 00:04:26.000
+no momento em que nós, por exemplo, vamos supor que a gente receba um evento de
+
+57
+00:04:26.000 --> 00:04:30.320
+exclusão aqui primeiro nesse tópico principal, no tópico de Genrys, a gente vai
+
+58
+00:04:30.320 --> 00:04:34.720
+lá e exclui o gênero, perfeito. Logo em seguida, nós vamos receber também um
+
+59
+00:04:34.720 --> 00:04:38.960
+evento de exclusão aqui nessa tabela, porque os registros de relacionamento
+
+60
+00:04:38.960 --> 00:04:43.360
+também serão excluídos. Nós iremos obter o Genry ID, iremos fazer uma
+
+61
+00:04:43.360 --> 00:04:46.680
+chamada lá para a API do Admin do Catálogo de Vídeos, porém nós iremos receber um
+
+62
+00:04:46.680 --> 00:04:51.440
+404, um Not Found. Nesse caso, nós já sabemos o motivo de isso estar
+
+63
+00:04:51.440 --> 00:04:54.680
+acontecendo, então nós vamos simplesmente ignorar o erro. Nós podemos
+
+64
+00:04:54.680 --> 00:05:00.120
+fazer ali um Log Warning, dizendo que não foi encontrado aquele gênero, mas beleza,
+
+65
+00:05:00.120 --> 00:05:05.520
+deixa registrado lá para que a gente depois possa pesquisar, para
+
+66
+00:05:05.520 --> 00:05:09.440
+identificar algum problema que possa acontecer, mas isso não será um problema.
+
+67
+00:05:09.440 --> 00:05:13.320
+Beleza? Então nós temos essa complexidade um pouco maior, nós vamos ter que trabalhar
+
+68
+00:05:13.320 --> 00:05:19.200
+com chamadas HTTP, nós vamos entender como funciona o HTTP Client para .NET, porém
+
+69
+00:05:19.200 --> 00:05:23.920
+vai ser bastante interessante. Agora, um último ponto, quando eu estava
+
+70
+00:05:23.920 --> 00:05:28.440
+preparando as aulas para este módulo, eu observei o seguinte, eu precisei iniciar
+
+71
+00:05:28.440 --> 00:05:32.400
+todos os meus containers, para que eu conseguisse fazer um teste, verificar
+
+72
+00:05:32.400 --> 00:05:36.880
+a estrutura dos eventos, garantir que tudo estivesse funcionando. Para isso, eu
+
+73
+00:05:36.880 --> 00:05:41.640
+inicializei todos os containers, deixa eu pegar aqui e mostrar para você, eu
+
+74
+00:05:41.640 --> 00:05:46.160
+inicializei todos os containers aqui do Kafka, o Kafka Connect, o Control Center,
+
+75
+00:05:46.160 --> 00:05:51.280
+o Kafka em si, e o Zookeeper. Eu inicializei também todos os containers
+
+76
+00:05:51.280 --> 00:05:55.920
+aqui relacionados ao Admin do Catálogo de Vídeos. E bom, quando eu fiz isso, eu
+
+77
+00:05:55.920 --> 00:06:00.000
+observei que o Kafka Connect, ele não estava funcionando.
+
+78
+00:06:00.000 --> 00:06:04.240
+Eu verifiquei aqui no Control Center, que ele ficava com status de
+
+79
+00:06:04.240 --> 00:06:09.640
+degradado, não estava funcionando. E quando eu observei os logs,
+
+80
+00:06:09.640 --> 00:06:13.080
+eu me deparei com esse erro aqui, tá? Eu estou mostrando isso porque talvez
+
+81
+00:06:13.080 --> 00:06:17.080
+aconteça com você também. Eu observei que o erro diz o seguinte, o
+
+82
+00:06:17.080 --> 00:06:24.760
+conector requer que o arquivo de log binário, binlog000015, exista.
+
+83
+00:06:24.760 --> 00:06:31.240
+Porém, foi encontrado simplesmente esse arquivo de log aqui, o 000017.
+
+84
+00:06:31.240 --> 00:06:37.440
+Bom, o que que acontece? O Debisium, ele funciona lendo esses arquivos binários,
+
+85
+00:06:37.440 --> 00:06:40.760
+tá? Para que ele tenha acesso a todos os eventos que aconteceram no banco de dados,
+
+86
+00:06:40.760 --> 00:06:46.200
+ele lê esse arquivo binário de log e vai nos enviando os eventos. Quando nós
+
+87
+00:06:46.200 --> 00:06:51.760
+interrompemos esse conector, ele salva qual que foi o último registro que ele
+
+88
+00:06:51.760 --> 00:06:57.280
+leu, qual foi a posição que ele leu por último aqui no arquivo binário de logs,
+
+89
+00:06:57.280 --> 00:07:02.080
+ele deixa lá registrado, e no momento em que nós reinicializarmos esse conector,
+
+90
+00:07:02.080 --> 00:07:07.040
+ele começa a leitura a partir daquele ponto específico, tá? Qual que é o
+
+91
+00:07:07.040 --> 00:07:13.200
+problema? O MySQL, de tempos em tempos, ele exclui arquivos binários de
+
+92
+00:07:13.200 --> 00:07:19.000
+log antigos. Então, se nós estamos ali trabalhando no MySQL, criando registros,
+
+93
+00:07:19.600 --> 00:07:26.800
+e o conector não está de pé, pode ser que o MySQL, ele exclua o arquivo de logs
+
+94
+00:07:26.800 --> 00:07:30.880
+que o conector estava lendo, e na hora que nós subirmos o conector de novo, esse
+
+95
+00:07:30.880 --> 00:07:34.800
+arquivo não existirá mais, e nós teremos um erro, nós teremos um problema, porque o
+
+96
+00:07:34.800 --> 00:07:40.040
+arquivo não existe mais. E bom, nós temos aqui embaixo uma sugestão, que apareceu
+
+97
+00:07:40.040 --> 00:07:47.000
+até no próprio log, que é o seguinte, reconfigure o conector para utilizar um
+
+98
+00:07:47.000 --> 00:07:52.680
+snapshot sempre que necessário. O que que significa? Quando nós subimos ali o
+
+99
+00:07:52.680 --> 00:07:57.280
+conector pela primeira vez, configuramos ela pela primeira vez, ele tira um snapshot.
+
+100
+00:07:57.280 --> 00:08:01.080
+Esse daí é o comportamento padrão, depois ele nunca mais vai tirar um snapshot, tá?
+
+101
+00:08:01.080 --> 00:08:05.120
+Acontece simplesmente no momento em que nós estamos subindo o conector pela
+
+102
+00:08:05.120 --> 00:08:09.840
+primeira vez. Mas nesse caso, nós podemos configurar para que ele tire um
+
+103
+00:08:09.840 --> 00:08:14.720
+snapshot sempre que necessário, e nesse caso, em que o arquivo de log não existe,
+
+104
+00:08:14.720 --> 00:08:18.400
+um snapshot pode ser necessário. Então, ele vai começar todo o processo de novo, ele vai ler
+
+105
+00:08:18.400 --> 00:08:23.120
+todas as informações do banco de dados, vai tirar esse snapshot do banco de dados,
+
+106
+00:08:23.120 --> 00:08:29.800
+e vai começar a ler a partir dos próximos eventos que acontecerem ali no
+
+107
+00:08:29.800 --> 00:08:33.640
+arquivo de logs, tá? E bom, como é que a gente faz isso? Como que a gente reconfigura o
+
+108
+00:08:33.640 --> 00:08:38.680
+conector para utilizar esse tipo de snapshot sempre que necessário?
+
+109
+00:08:38.680 --> 00:08:45.320
+Eu tenho aqui o meu Postman, e eu tenho uma pasta com as requisições relacionadas ao
+
+110
+00:08:45.320 --> 00:08:49.040
+Kafka Connect. Eu tenho aqui o CreateConnector, que foi aquele que eu já
+
+111
+00:08:49.040 --> 00:08:55.360
+mostrei pra você. Porém, eu criei aqui uma nova requisição, que é uma requisição
+
+112
+00:08:55.360 --> 00:08:59.280
+para atualizar, tá? É bem semelhante aqui, nós podemos ver que a estrutura do
+
+113
+00:08:59.280 --> 00:09:03.480
+config é exatamente a mesma. A diferença é que nós vamos colocar aqui toda a
+
+114
+00:09:03.480 --> 00:09:08.400
+estrutura do config na própria raiz aqui da nossa requisição, na raiz do JSON,
+
+115
+00:09:09.000 --> 00:09:13.600
+e agora nós iremos utilizar um put, iremos aqui passar após conectors, nós
+
+116
+00:09:13.600 --> 00:09:18.520
+iremos passar o nome do conector, barra, config, e passar aqui as configurações
+
+117
+00:09:18.520 --> 00:09:23.240
+atualizadas. E o que eu atualizei foi o seguinte, o snapshotMode, tá? Então, esse
+
+118
+00:09:23.240 --> 00:09:28.200
+snapshotMode aqui, agora eu coloquei como whenNeeded. E nesse caso, após a
+
+119
+00:09:28.200 --> 00:09:34.560
+atualização, eu pude verificar que o conector, ele tirou o snapshot do banco e
+
+120
+00:09:34.560 --> 00:09:38.360
+continuou aí a ler os eventos a partir daquele momento, não tive mais nenhum
+
+121
+00:09:38.360 --> 00:09:40.880
+problema, tá? Uma outra opção também é excluir o
+
+122
+00:09:40.880 --> 00:09:44.960
+conector e logo em seguida criar novamente. Então, tem essas duas opções.
+
+123
+00:09:44.960 --> 00:09:49.200
+Pra que você não tenha muito trabalho, não precise ficar copiando na mão, eu já
+
+124
+00:09:49.200 --> 00:09:55.120
+exportei essas requisições aqui e já coloquei no projeto, tá? Então, deixa eu
+
+125
+00:09:55.120 --> 00:09:59.760
+ajustar aqui. Eu já coloquei aqui na pasta Kafka, dentro da nossa pasta
+
+126
+00:09:59.760 --> 00:10:04.640
+sandbox, nós temos esse arquivo KafkaConnect.PostmanCollection.json
+
+127
+00:10:04.640 --> 00:10:10.000
+que você pode importar aí. E agora sim, agora eu não tive mais nenhum
+
+128
+00:10:10.000 --> 00:10:14.720
+problema após essa atualização e com essa atualização eu pude
+
+129
+00:10:14.720 --> 00:10:19.880
+obter aqui esses eventos como exemplo. Beleza? Então, eu espero que você tenha entendido a
+
+130
+00:10:19.880 --> 00:10:23.720
+nossa proposta. A partir da próxima aula, nós vamos trabalhar nela. Eu espero que
+
+131
+00:10:23.720 --> 00:10:28.280
+você tenha gostado e nós nos vemos na nossa próxima aula.
+

@@ -1,0 +1,1394 @@
+WEBVTT
+
+1
+00:00:00.560 --> 00:00:04.020
+Saudades, beleza? Conte o nosso, sabe que é a nossa API do catálogo?
+
+2
+00:00:04.460 --> 00:00:08.740
+Agora, antes da gente começar a meter a mão na massa, integrar o Elasticsearch com o nosso projeto,
+
+3
+00:00:09.060 --> 00:00:13.180
+permitir a criação de categorias, manipulação das categorias com ele,
+
+4
+00:00:13.760 --> 00:00:20.280
+nós vamos entender como que é a dinâmica de comunicação com o Elasticsearch.
+
+5
+00:00:20.460 --> 00:00:26.180
+Porque, como eu falei na última aula, a gente lida sempre com o protocolo HTTP.
+
+6
+00:00:26.820 --> 00:00:32.140
+Nós temos uma API RESTful que a gente faz a comunicação da forma que a gente já está acostumado.
+
+7
+00:00:32.820 --> 00:00:38.260
+Então, não tem dificuldade, na verdade, para você poder fazer a integração com o seu projeto, seja ele qual for.
+
+8
+00:00:38.320 --> 00:00:46.020
+Você pode fazer qualquer linguagem, porque a maioria das linguagens de programação vai permitir que se façam chamadas HTTP.
+
+9
+00:00:46.520 --> 00:00:50.920
+Então, no final das contas, a gente conseguiria fazer a integração na mão mesmo,
+
+10
+00:00:51.440 --> 00:00:56.120
+mas vão ter libs algumas oficiais da própria Elastic,
+
+11
+00:00:56.380 --> 00:00:58.500
+que elas disponibilizam para as linguagens de programação,
+
+12
+00:00:58.940 --> 00:01:01.200
+e outras que são de terceiro.
+
+13
+00:01:01.260 --> 00:01:04.060
+Mas, normalmente, vai ter uma lib ali para poder facilitar a sua vida.
+
+14
+00:01:04.160 --> 00:01:06.640
+Então, vamos brincar um pouquinho com ele?
+
+15
+00:01:08.420 --> 00:01:10.660
+Eu criei aqui um REST Client.
+
+16
+00:01:12.100 --> 00:01:15.960
+Se você também quiser consultar sobre as chamadas
+
+17
+00:01:15.960 --> 00:01:18.640
+possíveis, eu coloquei esse endereço aqui.
+
+18
+00:01:20.080 --> 00:01:23.900
+Aqui é onde está toda a documentação da PayRest
+
+19
+00:01:23.900 --> 00:01:27.280
+e aí você tem aqui tudo que é possível fazer.
+
+20
+00:01:27.440 --> 00:01:30.780
+Sempre eu fico fazendo essas consultas aqui porque eu não decoro.
+
+21
+00:01:31.720 --> 00:01:33.820
+Algumas coisas acabam ficando na cabeça, outras não.
+
+22
+00:01:34.340 --> 00:01:36.720
+Vamos brincar aqui de fazer as chamadas.
+
+23
+00:01:37.300 --> 00:01:39.220
+Aqui tem um detalhe em relação...
+
+24
+00:01:39.220 --> 00:01:44.040
+Na verdade tem alguns detalhes que tem que tomar cuidado na hora de fazer com o REST Client.
+
+25
+00:01:44.040 --> 00:01:48.200
+detalhes que tem que tomar cuidado na hora de fazer com o REST Client e às vezes a extensão vai mudando, você tem que ver também
+
+26
+00:01:48.200 --> 00:01:52.060
+como ela está lidando com as informações. Na hora de armazenar
+
+27
+00:01:52.060 --> 00:01:54.120
+aqui na variável não tem a apóstrofe
+
+28
+00:01:54.120 --> 00:01:59.740
+e como a gente está usando o DevContainer, na hora de fazer a requisição
+
+29
+00:01:59.740 --> 00:02:04.240
+ele vai tentar fazer para o local host na porta
+
+30
+00:02:04.240 --> 00:02:05.100
+9200,
+
+31
+00:02:08.320 --> 00:02:08.440
+mas a gente está dentro do container do Node.
+
+32
+00:02:10.600 --> 00:02:11.240
+Então, o localhost não sai desse container.
+
+33
+00:02:12.520 --> 00:02:14.680
+Então, a gente tem duas opções.
+
+34
+00:02:17.040 --> 00:02:19.440
+Ou se coloca Elasticsearch aqui,
+
+35
+00:02:22.060 --> 00:02:27.720
+porque aí eu vou fazer a chamada lá para o container. Aqui deu certo, mas é porque o REST Client acaba tentando enviar um BORRING no GET,
+
+36
+00:02:28.280 --> 00:02:33.600
+que semanticamente não é para enviar um BORRING, apesar do protocolo aceitar.
+
+37
+00:02:34.140 --> 00:02:35.900
+E aqui ele está dando um erro.
+
+38
+00:02:36.360 --> 00:02:39.420
+Ou eu poderia usar aquele endereço do host docker interno,
+
+39
+00:02:39.420 --> 00:02:45.380
+que a gente já conversou sobre isso lá no microserviço anterior,
+
+40
+00:02:46.440 --> 00:02:47.880
+ele está configurado aqui.
+
+41
+00:02:49.100 --> 00:02:52.760
+Então, ele vai para o gateway do dock e vai para a sua máquina
+
+42
+00:02:52.760 --> 00:02:56.340
+desde que você tenha a configuração lá do etc barra hosts
+
+43
+00:02:56.340 --> 00:02:59.120
+apontado para o local host na sua máquina.
+
+44
+00:03:00.840 --> 00:03:03.820
+Então, aqui também é a mesma coisa.
+
+45
+00:03:05.420 --> 00:03:09.480
+Mas eu vou deixar dessa forma e você pode mudar conforme você quiser.
+
+46
+00:03:09.560 --> 00:03:10.960
+Vou deixar como Elasticsearch mesmo.
+
+47
+00:03:11.740 --> 00:03:12.440
+A gente consegue fazer.
+
+48
+00:03:12.520 --> 00:03:15.000
+Depois só mudar para local host se eu não estiver nesse ambiente aqui.
+
+49
+00:03:16.660 --> 00:03:20.740
+Aí, para que nós possamos trabalhar no Elasticsearch, é necessário um banco de dados.
+
+50
+00:03:21.280 --> 00:03:24.080
+Como é um banco de dados tradicional, eu preciso criar um banco de dados.
+
+51
+00:03:24.080 --> 00:03:24.800
+banco de dados. Como é um banco de dados tradicional, eu preciso criar um banco de dados.
+
+52
+00:03:28.460 --> 00:03:32.080
+Então, eu tenho que criar um índice, que é o conceito nesse tipo de banco de dados. E aqui
+
+53
+00:03:32.080 --> 00:03:35.940
+está um código de criação de um índice. Nós estamos fazendo um put.
+
+54
+00:03:36.320 --> 00:03:40.180
+Por isso que muitas vezes você pode estranhar o uso de alguns
+
+55
+00:03:40.180 --> 00:03:41.840
+verbos. Você faz um put.
+
+56
+00:03:44.200 --> 00:03:49.120
+Passando o endereço do logicsearch barra, o nome do índice, eu estou colocando aula,
+
+57
+00:03:50.200 --> 00:03:58.160
+e aqui embaixo vai o JSON de configuração desse índice. Eu posso passar o número de shards e outras configurações que eu necessito,
+
+58
+00:03:58.160 --> 00:04:05.540
+vou colocar apenas um shard, que é onde ele vai estar armazenado lá dentro do Apache Lucene. E o mapeamento para os campos.
+
+59
+00:04:07.160 --> 00:04:11.340
+Em mappings, eu coloco em properties o nome, a idade,
+
+60
+00:04:11.640 --> 00:04:14.040
+e aí vem várias informações.
+
+61
+00:04:14.220 --> 00:04:16.160
+O type é a informação primordial.
+
+62
+00:04:16.160 --> 00:04:19.880
+O nome nós vamos lidar com o tipo text,
+
+63
+00:04:20.080 --> 00:04:23.860
+que nós vamos conseguir fazer uma indexação mais complexa.
+
+64
+00:04:23.940 --> 00:04:27.940
+Ele vai quebrar ali o nome,
+
+65
+00:04:27.940 --> 00:04:35.660
+a gente pode criar diagramas pequenos para ele poder fazer essa indexação, tem como fazer várias configurações interessantes,
+
+66
+00:04:36.120 --> 00:04:37.340
+e a idade que é inteiro.
+
+67
+00:04:38.840 --> 00:04:44.620
+Então, na hora que eu vou fazer aqui essa chamada, inclusive eu tenho que colocar essas três hashtags aqui,
+
+68
+00:04:44.700 --> 00:04:48.020
+não precisa de colocar essa aqui de cima, então eu vou fazer aqui essa chamada, inclusive eu tenho que colocar essas três hashtags aqui, não precisa de colocar essa aqui de cima, então eu vou fazer aqui
+
+69
+00:04:48.020 --> 00:04:51.980
+a chamada e eu tenho que dar um espaço
+
+70
+00:04:51.980 --> 00:04:56.500
+eu tinha feito isso aqui em uma versão, ele quebrou por algum motivo
+
+71
+00:04:56.500 --> 00:04:59.840
+ele vai mostrar aqui esse warning porque
+
+72
+00:04:59.840 --> 00:05:04.340
+a gente não tem autenticação, obviamente quando você coloca o seu cluster em produção
+
+73
+00:05:04.340 --> 00:05:08.640
+tem aí autenticação por usuário e senha, que ele vai ficar
+
+74
+00:05:08.640 --> 00:05:11.980
+chiando, mas nós temos aqui o
+
+75
+00:05:11.980 --> 00:05:16.840
+acknowledgement, que ele deu certinho
+
+76
+00:05:16.840 --> 00:05:20.960
+que o índice aula, eu consigo até fazer aqui uma autochamada
+
+77
+00:05:20.960 --> 00:05:23.680
+pegar aqui esse carinha
+
+78
+00:05:23.680 --> 00:05:30.000
+consigo fazer uma enqu catch, é que é o mesmo
+
+79
+00:05:30.000 --> 00:05:33.760
+conceito de você fazer um catch ali para poder ver alguma coisa, é que eu consigo
+
+80
+00:05:33.760 --> 00:05:38.720
+ver os índices que estão disponíveis, olha só que interessante, aqui a resposta vai
+
+81
+00:05:38.720 --> 00:05:42.840
+ser um pouquinho diferente, na verdade eu acho que no browser vai ficar melhor, vamos
+
+82
+00:05:42.840 --> 00:05:47.820
+colocar aqui um catch index, eu consigo ver os índices, que tem outros.
+
+83
+00:05:48.040 --> 00:05:51.420
+O Kibana criou lá dele, tem a PM
+
+84
+00:05:51.420 --> 00:05:56.040
+e tem aqui o nosso. E aqui eu tenho o status dos índices.
+
+85
+00:05:56.240 --> 00:05:59.540
+Eles só não podem estar aqui red, porque eles estão indisponíveis. No caso
+
+86
+00:05:59.540 --> 00:06:03.820
+tem alguma questão aqui que ele não curtiu.
+
+87
+00:06:03.820 --> 00:06:07.140
+Está aí ela, mas ele está operando normalmente.
+
+88
+00:06:07.280 --> 00:06:14.400
+Aqui a gente tem ali tanto de dados armazenados nesse índice.
+
+89
+00:06:14.580 --> 00:06:20.320
+Então, uma vez que eu tenho o índice ali criado, agora eu posso gerar um novo documento.
+
+90
+00:06:20.320 --> 00:06:22.580
+Então, como se fosse um registro no meu banco de dados.
+
+91
+00:06:22.660 --> 00:06:26.920
+Então, tem tabela. Você armazena o documento da forma que você quiser
+
+92
+00:06:26.920 --> 00:06:28.760
+ah, mas eu coloquei aqui um mapeamento
+
+93
+00:06:28.760 --> 00:06:29.800
+de nome e idade
+
+94
+00:06:29.800 --> 00:06:32.780
+eu posso criar um documento que não tenha
+
+95
+00:06:32.780 --> 00:06:33.980
+nome e idade? sim
+
+96
+00:06:33.980 --> 00:06:35.720
+e aí o Elasticsearch vai
+
+97
+00:06:35.720 --> 00:06:39.000
+criar um mapeamento interno, ele vai fazer uma dedução
+
+98
+00:06:39.000 --> 00:06:40.920
+das informações que você está colocando
+
+99
+00:06:40.920 --> 00:06:42.620
+os documentos são armazenados
+
+100
+00:06:42.620 --> 00:06:48.260
+na estrutura que você está colocando. Os documentos são armazenados na estrutura que você quiser. Mas aí tem um outro detalhe.
+
+101
+00:06:48.460 --> 00:06:51.800
+Uma vez que você coloca determinados tipos para os campos,
+
+102
+00:06:52.380 --> 00:06:55.540
+você já mapeou, e aí se você passar uma informação
+
+103
+00:06:55.540 --> 00:07:00.080
+que ele não consegue fazer um casting, por exemplo, aí ele vai dar um erro
+
+104
+00:07:00.080 --> 00:07:03.360
+também. Então nós temos uma certa validação em cima dessas informações.
+
+105
+00:07:03.360 --> 00:07:08.500
+Então aqui eu consigo inserir um registro.
+
+106
+00:07:08.500 --> 00:07:13.560
+Sempre vou ter que adicionar um espaço aqui. Eu consegui adicionar um registro.
+
+107
+00:07:13.560 --> 00:07:21.300
+Vamos ver o que ele está chiando aqui. Eu passei esse aqui pra cá.
+
+108
+00:07:21.500 --> 00:07:28.920
+Ele está dando algum erro em relação ao meu JSON aqui.
+
+109
+00:07:29.100 --> 00:07:31.040
+Deixa eu ver se eu fiz alguma coisa de errado.
+
+110
+00:07:31.500 --> 00:07:33.780
+Aqui eu coloquei três hashtags.
+
+111
+00:07:35.780 --> 00:07:37.580
+Aqui deixa eu colocar três também.
+
+112
+00:07:52.500 --> 00:08:08.560
+Ele está dando alguma... Deixa eu colocar aqui pelo menos... vou até colocar em tudo. E aqui a gente coloca o espaço. Tá bom se você às vezes está cometendo esse mesmo erro aí você não perde tempo aqui vendo o que eu estou fazendo na aula
+
+113
+00:08:08.560 --> 00:08:10.360
+então aqui eu faço a minha chamada
+
+114
+00:08:10.360 --> 00:08:12.920
+e aí ele devolve aqui um 201
+
+115
+00:08:12.920 --> 00:08:15.200
+então ele vai trabalhar ali com os conceitos do REST
+
+116
+00:08:15.200 --> 00:08:17.140
+com o HTTP de forma semântica
+
+117
+00:08:17.140 --> 00:08:21.020
+e aí eu tenho esse aula e o ID do documento
+
+118
+00:08:21.020 --> 00:08:22.320
+ele gera uma identificação
+
+119
+00:08:22.320 --> 00:08:24.180
+posso trabalhar com a minha identificação
+
+120
+00:08:24.180 --> 00:08:28.460
+mas ele gera uma identificação aqui para esse documento, ele gera uma identificação. Posso trabalhar com a minha identificação, mas ele gera uma identificação aqui para esse documento.
+
+121
+00:08:29.080 --> 00:08:31.520
+Então, na hora de fazer a consulta
+
+122
+00:08:31.520 --> 00:08:35.680
+desse documento, eu faço um
+
+123
+00:08:35.680 --> 00:08:39.160
+barra aula, que é o índice, barra doc1,
+
+124
+00:08:39.600 --> 00:08:44.000
+que é a consulta direta ali. Então, eu passo esse valorzinho para cá.
+
+125
+00:08:46.100 --> 00:08:47.180
+Então, olha só.
+
+126
+00:08:48.040 --> 00:08:51.940
+Está aqui a consulta do meu documento, 200, então eu tenho o IDDN,
+
+127
+00:08:52.040 --> 00:08:56.000
+é um tipo de documento, porque nós temos outros tipos de armazenamento
+
+128
+00:08:56.000 --> 00:08:59.300
+também. Tem o versionamento dele,
+
+129
+00:08:59.880 --> 00:09:04.280
+isso aqui é bem legal, pode ter várias versões do documento.
+
+130
+00:09:04.540 --> 00:09:07.560
+E aqui o source, que são os dados que foram buscados
+
+131
+00:09:07.560 --> 00:09:11.240
+lá no banco de dados. Então, se eu quiser
+
+132
+00:09:11.240 --> 00:09:16.000
+fazer aqui um update, se eu ter operação de update, está vendo que eu faço
+
+133
+00:09:16.000 --> 00:09:19.960
+update com post e não com put e com pass, tem como também
+
+134
+00:09:19.960 --> 00:09:23.920
+fazer, mas aqui eu tenho operação de update no meu índice.
+
+135
+00:09:24.100 --> 00:09:28.040
+Então, eu passo o id do documento e aqui eu posso fazer
+
+136
+00:09:28.040 --> 00:09:31.960
+a alteração que eu quiser. Não preciso passar todos os dados, eu só quero alterar ali o idade.
+
+137
+00:09:32.080 --> 00:09:35.500
+Então, faço a chamada. Então, agora,
+
+138
+00:09:35.880 --> 00:09:39.720
+se eu fizer a consulta aqui novamente, agora a idade é 26.
+
+139
+00:09:40.600 --> 00:09:42.900
+Se eu quiser fazer a busca, existem
+
+140
+00:09:42.900 --> 00:09:45.460
+dois modos de fazer a busca
+
+141
+00:09:45.460 --> 00:09:47.520
+você pode fazer a busca com o verbo get
+
+142
+00:09:47.520 --> 00:09:49.520
+mas essa busca acaba sendo
+
+143
+00:09:49.520 --> 00:09:51.040
+mais limitada, mas com
+
+144
+00:09:51.040 --> 00:09:53.300
+o verbo post, fazendo
+
+145
+00:09:53.300 --> 00:09:55.520
+esse search, quando você vê sempre alguma coisa
+
+146
+00:09:55.520 --> 00:09:57.140
+assim, underscore
+
+147
+00:09:57.140 --> 00:09:59.480
+mais xpto, é alguma
+
+148
+00:09:59.480 --> 00:10:01.600
+operação que você está fazendo, tem a operação
+
+149
+00:10:01.600 --> 00:10:02.880
+de update, vão ter
+
+150
+00:10:02.880 --> 00:10:05.940
+as operações de pegar o dock, então essa aqui é de
+
+151
+00:10:05.940 --> 00:10:07.780
+buscar. Aí eu passo
+
+152
+00:10:07.780 --> 00:10:09.600
+aqui no corpo
+
+153
+00:10:09.600 --> 00:10:12.000
+um JSON que vai
+
+154
+00:10:12.000 --> 00:10:13.860
+especificar a busca para mim. Não tem
+
+155
+00:10:13.860 --> 00:10:16.000
+um SQL, mas a gente consegue fazer
+
+156
+00:10:16.680 --> 00:10:19.980
+cláusulas, fazer um
+
+157
+00:10:19.980 --> 00:10:20.760
+where like,
+
+158
+00:10:21.380 --> 00:10:24.140
+end, or, essas coisas todas a gente consegue
+
+159
+00:10:24.140 --> 00:10:26.320
+fazer só aqui no modo do JSON.
+
+160
+00:10:26.900 --> 00:10:32.620
+Então, se eu fizer aqui o filtro por João, nós vamos obter esse resultado aqui,
+
+161
+00:10:32.620 --> 00:10:35.120
+que é um resultado bem mais complexo.
+
+162
+00:10:35.220 --> 00:10:43.080
+Ele vai mostrar aqui na parte de hints, que é o mais importante, quais os registros que foram encontrados.
+
+163
+00:10:43.220 --> 00:10:47.080
+Então, eu estou fazendo aqui uma relação de equal,
+
+164
+00:10:47.260 --> 00:10:48.960
+que eu estou verificando igual.
+
+165
+00:10:49.760 --> 00:10:51.240
+Tem outras formas de fazer a busca.
+
+166
+00:10:51.420 --> 00:10:52.520
+O match, eu estou falando assim,
+
+167
+00:10:52.880 --> 00:10:56.980
+estou querendo pesquisar o nome que seja igual a João.
+
+168
+00:10:57.120 --> 00:10:58.880
+Ele encontrou aqui esse documento.
+
+169
+00:10:58.880 --> 00:11:02.660
+Ele poderia ter encontrado outros nesse hits aqui,
+
+170
+00:11:02.840 --> 00:11:04.420
+que é o mais interno.
+
+171
+00:11:04.760 --> 00:11:08.040
+E também nós temos o max score, que é
+
+172
+00:11:08.040 --> 00:11:12.300
+a relevância daquele documento em relação ao tempo que você está pesquisando.
+
+173
+00:11:12.920 --> 00:11:15.880
+Quando a gente olha para esse 18 aqui, que representa
+
+174
+00:11:15.880 --> 00:11:18.900
+18% de relevância, a gente imagina assim, poxa, mas
+
+175
+00:11:18.900 --> 00:11:23.620
+pesquisei o João, é exatamente idêntico, mas existem
+
+176
+00:11:23.620 --> 00:11:28.260
+várias formas dele fazer esse cálculo aqui de relevância,
+
+177
+00:11:28.360 --> 00:11:32.280
+depois a gente pode até falar mais um pouquinho disso ou criar algum documento sobre,
+
+178
+00:11:32.340 --> 00:11:36.920
+mas isso aqui não é a preocupação no momento, mas não é tão linear assim,
+
+179
+00:11:36.980 --> 00:11:43.020
+isso aqui deveria vir como 100%, isso depende da forma que está configurada a sua busca,
+
+180
+00:11:43.120 --> 00:11:46.340
+mas a questão é que a gente conseguiu buscar aqui o nosso próprio documento.
+
+181
+00:11:48.140 --> 00:11:50.540
+Eu consigo filtrar documentos.
+
+182
+00:11:50.600 --> 00:11:52.560
+Aqui eu quero pegar todos ali do índice.
+
+183
+00:11:52.740 --> 00:11:58.460
+Então, esse é uma operação que é quando você quer...
+
+184
+00:11:58.460 --> 00:12:01.080
+Ah, eu quero vir em tudo, não quero fazer nenhuma pesquisa.
+
+185
+00:12:01.620 --> 00:12:03.000
+Então, você coloca dessa forma.
+
+186
+00:12:03.340 --> 00:12:05.040
+Veja aqui a diferença agora pro
+
+187
+00:12:05.040 --> 00:12:13.320
+MaxScore vai ser 1 porque ele vai pegar todos os documentos ali então ele
+
+188
+00:12:13.320 --> 00:12:18.660
+não tem que fazer nenhum cálculo vai ser 100% além disso eu tenho que a parte de
+
+189
+00:12:18.660 --> 00:12:28.160
+exclusão então mando aqui faço a exclusão ele retorna ali um 200, fala qual é o ID que foi excluído,
+
+190
+00:12:28.360 --> 00:12:32.860
+mostra a questão dos shards e o resultado é deleted.
+
+191
+00:12:33.220 --> 00:12:38.460
+Então, tem que tomar cuidado às vezes para você poder saber se ele foi excluído ou não,
+
+192
+00:12:38.580 --> 00:12:40.780
+está deleted aqui, mas pode vir outras coisas.
+
+193
+00:12:42.120 --> 00:12:42.500
+Beleza.
+
+194
+00:12:43.520 --> 00:12:46.180
+Então, aqui como que a gente faz a manipulação? Você pode usar qualquer
+
+195
+00:12:46.180 --> 00:12:51.520
+software para poder brincar. Agora vamos falar sobre Node.js, que vai ser o
+
+196
+00:12:51.520 --> 00:12:56.860
+nosso foco daqui pra frente. Poderia usar o FAT API, poderia usar o
+
+197
+00:12:56.860 --> 00:13:01.480
+Axios, poderia fazer qualquer coisa para poder comunicar com o Elasticsearch, mas a
+
+198
+00:13:01.480 --> 00:13:06.080
+Elastic disponibiliza uma lib já para você poder trabalhar com o Node
+
+199
+00:13:06.080 --> 00:13:09.600
+e aí vai ser bem mais fácil.
+
+200
+00:13:10.800 --> 00:13:14.940
+Aqui tem os exemplos de como trabalhar com a criação e tal.
+
+201
+00:13:14.940 --> 00:13:18.140
+Eles sempre redirecionam para a documentação deles.
+
+202
+00:13:18.300 --> 00:13:21.760
+Aqui é a documentação utilizando o JavaScript,
+
+203
+00:13:22.060 --> 00:13:25.200
+porque tem libs também para Java e outras linguagens de
+
+204
+00:13:25.200 --> 00:13:31.240
+programação também. Então não preciso fazer as chamadas HTTP, nós vamos ter uma
+
+205
+00:13:31.240 --> 00:13:34.660
+abstração que vai facilitar nossa vida. Eu criei aqui um exemplo que também vai na
+
+206
+00:13:34.660 --> 00:13:40.460
+aula, está aqui em aulas, o roleplay do Elasticsearch.
+
+207
+00:13:40.460 --> 00:13:49.560
+Então eu chamo aqui a lib, que eu já fiz o npm install dela, depois até a gente olha a questão de versão, mas eu fiz o npm install dela.
+
+208
+00:13:50.620 --> 00:13:54.420
+Vamos só dar uma olhada aqui na versão exatamente que foi instalada.
+
+209
+00:13:54.900 --> 00:14:01.840
+A versão 8 poderia até instalar uma versão compatível com a versão 7 do Elasticsearch que eu estou utilizando.
+
+210
+00:14:02.340 --> 00:14:07.740
+Então para a gente poder comunicar com o Elasticsearch utilizando a Sleeve, é necessário criar a instância do client
+
+211
+00:14:07.740 --> 00:14:11.040
+que vai fazer as camadas HTTP. Então, a gente
+
+212
+00:14:11.040 --> 00:14:15.620
+passa aqui as informações de comunicação e, claro, como
+
+213
+00:14:15.620 --> 00:14:19.840
+nós estamos utilizando o Docker, vai ser Elasticsearch relativo ao
+
+214
+00:14:19.840 --> 00:14:23.680
+nome do container que já está aqui previamente
+
+215
+00:14:23.680 --> 00:14:25.820
+configurado. Numa configuração de produção,
+
+216
+00:14:25.980 --> 00:14:31.260
+obviamente, teria que se configurar um ALF aqui, aí você coloca o usuário e senha,
+
+217
+00:14:31.300 --> 00:14:36.340
+e tem outras opções também. Então, eu coloquei algumas operações básicas, inclusive,
+
+218
+00:14:36.340 --> 00:14:42.880
+eu tinha até esquecido de acrescentar aqui um excluir um índice. Então, aqui nós podemos
+
+219
+00:14:42.880 --> 00:14:47.300
+brincar com excluir um índice, criar um índice, inserir um documento,
+
+220
+00:14:47.380 --> 00:14:58.080
+atualizar um documento pelo ID, excluir o documento pelo ID, buscar, depois a gente vai mexer nesse carinha aqui também,
+
+221
+00:14:58.800 --> 00:15:07.980
+e aqui embaixo um bootstrap para poder chamar tudo isso em sequência. Então, sempre vai poder brincar. Eu excluo o índice, depois crio ele, insiro um documento, recebo
+
+222
+00:15:07.980 --> 00:15:12.020
+o ID, é assim que a gente recebe com esse underscore ID, passo lá para poder fazer
+
+223
+00:15:12.020 --> 00:15:15.880
+a atualização do documento, tento fazer uma busca e depois faço
+
+224
+00:15:15.880 --> 00:15:20.020
+a exclusão para poder fechar. Então,
+
+225
+00:15:20.140 --> 00:15:26.180
+vamos lá. Para eu poder fazer a execução disso aqui, eu posso usar o testnode que está local já,
+
+226
+00:15:26.180 --> 00:15:32.500
+por causa do projeto do nest, ou eu posso puxar do próprio npx. Então, executando ele direto aqui,
+
+227
+00:15:32.500 --> 00:15:39.560
+ele vai mostrar que o índice foi excluído. Inclusive, essa mensagem aqui de cima,
+
+228
+00:15:39.560 --> 00:15:48.060
+esse acknowledgement, é por causa desse result aqui, só para saber se o índice de fato Foi excluído Então aqui ele foi excluído, depois foi
+
+229
+00:15:48.060 --> 00:15:50.080
+Criado, esse aqui é o resultado
+
+230
+00:15:50.080 --> 00:15:52.320
+Quando eu crio um novo documento
+
+231
+00:15:52.320 --> 00:15:53.960
+Então ele retorna qual o índice
+
+232
+00:15:53.960 --> 00:15:55.900
+Que ele foi criado, o tipo
+
+233
+00:15:55.900 --> 00:15:58.200
+Doc, o ID dele é o ID gerado
+
+234
+00:15:58.200 --> 00:15:59.660
+Mas eu poderia criar um ID
+
+235
+00:15:59.660 --> 00:16:02.320
+Meu também, a versão
+
+236
+00:16:02.320 --> 00:16:06.800
+A primeira versão, ele foi criado. Esse próximo aqui é sobre o update.
+
+237
+00:16:07.000 --> 00:16:10.120
+Então, eu estou atualizando com o mesmo ID.
+
+238
+00:16:10.740 --> 00:16:14.340
+Aí ele fala aqui que ele conseguiu atualizar com sucesso.
+
+239
+00:16:14.860 --> 00:16:17.000
+Esse terceiro é sobre a busca.
+
+240
+00:16:17.600 --> 00:16:19.400
+Ele não conseguiu buscar nada.
+
+241
+00:16:20.080 --> 00:16:23.220
+E esse erro aqui é um erro clássico, que pode tirar o sono de muita gente.
+
+242
+00:16:23.300 --> 00:16:25.000
+A gente vai ver ele daqui a pouquinho.
+
+243
+00:16:25.660 --> 00:16:27.500
+E aqui é a exclusão que ele conseguiu fazer.
+
+244
+00:16:28.980 --> 00:16:30.600
+A exclusão aqui.
+
+245
+00:16:32.040 --> 00:16:39.060
+Então, eu consigo brincar com todas essas operações através desse client, para poder excluir o índice.
+
+246
+00:16:39.060 --> 00:16:41.580
+Eu tenho o index aqui, bom que tem o TypeScript.
+
+247
+00:16:42.220 --> 00:16:47.880
+Eu posso criar um índice, eu posso excluir, posso fazer update também no mapeamento
+
+248
+00:16:47.880 --> 00:16:52.020
+desse index, é só usar a operação e passar o índice.
+
+249
+00:16:52.180 --> 00:16:55.780
+Então, é muito mais fácil do que você ficar montando a sua chamada
+
+250
+00:16:55.780 --> 00:16:59.760
+HTTP. Para poder criar, só muda que o create
+
+251
+00:16:59.760 --> 00:17:03.880
+se usa o index. Aí daqui para baixo, ao invés
+
+252
+00:17:03.880 --> 00:17:05.700
+de usar esse index ali, a gente vai
+
+253
+00:17:05.700 --> 00:17:12.360
+os índices, né, vamos colocar para ficar mais fácil, ao invés de usar o índice, eu uso o index.
+
+254
+00:17:12.760 --> 00:17:17.280
+Então, para poder criar, eu passo qual é o índice que eu vou criar e qual vai ser o corpo do meu documento
+
+255
+00:17:17.280 --> 00:17:22.420
+aqui nesse Boring, né, o Boring vai ser, vai estar contido dentro do documento.
+
+256
+00:17:27.140 --> 00:17:33.740
+Na hora de fazer o update, eu estou recebendo o ID do que eu quero atualizar, passo o índice. E aqui em Doc, eu posso passar tanto o documento inteiro, quanto somente um pedaço.
+
+257
+00:17:33.820 --> 00:17:35.420
+Ele vai lá e atualiza somente a informação.
+
+258
+00:17:35.600 --> 00:17:38.820
+Então, aqui em cima, eu tenho o Luiz com idade de 25.
+
+259
+00:17:38.940 --> 00:17:42.060
+Eu não tenho 25 anos, mas foi apenas aleatório, eu juro.
+
+260
+00:17:45.840 --> 00:17:46.500
+Então, eu estaria mudando esse documento para 26.
+
+261
+00:17:53.260 --> 00:17:53.940
+E aqui a exclusão. Tenho o delete, passo o index e passo qual é o id.
+
+262
+00:18:00.300 --> 00:18:01.860
+No caso do search, eu já mostrei ele aqui. Eu estou querendo buscar, não preciso desse size,
+
+263
+00:18:06.760 --> 00:18:11.160
+mas eu estou querendo fazer uma carry para poder buscar todos, eu poderia fazer aqui um match buscando pelo nome Luís, por exemplo
+
+264
+00:18:11.160 --> 00:18:15.260
+então é assim que, esse aqui é o Bore
+
+265
+00:18:15.260 --> 00:18:19.280
+que está aceitando qual vai ser o corpo da chamada HTTP
+
+266
+00:18:19.280 --> 00:18:23.100
+então isso aqui é passado dessa forma ali na chamada HTTP
+
+267
+00:18:23.100 --> 00:18:27.040
+e aqui eu até coloquei um console.dir para poder ver todo o resultado.
+
+268
+00:18:27.720 --> 00:18:30.940
+Enfim, então na hora que eu executo tudo isso aqui,
+
+269
+00:18:32.420 --> 00:18:35.260
+a gente vê que a busca não conseguiu retornar nada,
+
+270
+00:18:35.400 --> 00:18:37.200
+e aqui está a primeira cilada do Elasticsearch,
+
+271
+00:18:37.200 --> 00:18:43.380
+porque quando a gente faz um update, ou faz um delete, ou faz um insert,
+
+272
+00:18:43.620 --> 00:18:46.600
+quando você faz transformações ali no índice,
+
+273
+00:18:47.620 --> 00:18:51.280
+essas informações não necessariamente já estão refletidas,
+
+274
+00:18:51.340 --> 00:18:53.980
+como a gente está acostumado com bancos de dados tradicionais.
+
+275
+00:18:54.860 --> 00:18:58.260
+Então, na hora que eu fiz esse insert aqui,
+
+276
+00:19:00.660 --> 00:19:04.620
+não significa que esse documento já está disponível para poder ser buscado,
+
+277
+00:19:04.740 --> 00:19:08.000
+porque o Elasticsearch acaba indexando.
+
+278
+00:19:08.080 --> 00:19:10.780
+Isso pode demorar algum tempo para poder fazer.
+
+279
+00:19:11.040 --> 00:19:14.520
+Então, aqui eu posso passar a opção Refresh Through.
+
+280
+00:19:15.100 --> 00:19:15.900
+O que vai acontecer?
+
+281
+00:19:16.580 --> 00:19:21.260
+Eu estou falando para o Elasticsearch que eu quero inserir esse documento
+
+282
+00:19:21.260 --> 00:19:25.300
+e somente quando ele já estiver indexado
+
+283
+00:19:25.300 --> 00:19:28.240
+e ele retorne a resposta para mim
+
+284
+00:19:28.240 --> 00:19:30.240
+então nesse caso, quando eu tiver esse result
+
+285
+00:19:30.240 --> 00:19:31.620
+aqui na mão, quando eu tiver a resposta
+
+286
+00:19:31.620 --> 00:19:34.160
+eu sei que ele está disponível para busca
+
+287
+00:19:34.160 --> 00:19:36.040
+então essa operação aqui
+
+288
+00:19:36.040 --> 00:19:37.640
+ela vai demorar mais tempo
+
+289
+00:19:37.640 --> 00:19:39.580
+e aí depende da forma que você vai trabalhar
+
+290
+00:19:39.580 --> 00:19:41.940
+às vezes você já precisa do documento indexado
+
+291
+00:19:41.940 --> 00:19:43.880
+você quer pegar alguma informação dele
+
+292
+00:19:43.880 --> 00:19:46.440
+quer pegar o ID, então você usa esse refresh.
+
+293
+00:19:46.560 --> 00:19:50.700
+Às vezes não, a gente vai falar disso ali no repositório,
+
+294
+00:19:51.060 --> 00:19:52.940
+mas aqui já é uma informação importante.
+
+295
+00:19:53.120 --> 00:19:57.360
+Aqui também no date eu posso colocar refresh.
+
+296
+00:19:57.920 --> 00:20:01.820
+Também eu posso colocar o refresh aqui na exclusão,
+
+297
+00:20:01.820 --> 00:20:06.140
+se eu quiser garantir que sempre o meu índice esteja indexado.
+
+298
+00:20:06.320 --> 00:20:14.160
+Pode ser que muitas vezes você esperar a indexação pode demorar e não valer a pena o tempo que você vai esperar.
+
+299
+00:20:14.760 --> 00:20:17.240
+Agora, vamos dar uma olhada aqui. Olha a diferença.
+
+300
+00:20:17.780 --> 00:20:28.280
+Na hora de fazer a busca, eu tive aqui em hits o meu documento e ele está atualizado com a idade 26 conforme foi feito aqui.
+
+301
+00:20:28.600 --> 00:20:30.940
+E está vendo que agora tem o force refresh?
+
+302
+00:20:31.780 --> 00:20:38.760
+Então significa que sempre eu estou fazendo as operações aqui esperando que ele termine de fazer essa indexação.
+
+303
+00:20:38.880 --> 00:20:46.560
+Eu poderia passar essa informação aqui também no meu http. Então na hora de fazer aqui a criação
+
+304
+00:20:46.560 --> 00:20:53.440
+do meu índice eu posso passar aqui o meu refresh. Tem formas, dependendo de como
+
+305
+00:20:53.440 --> 00:21:01.960
+você faz a chamada http, tem que mudar a forma como as informações
+
+306
+00:21:01.960 --> 00:21:07.760
+são passadas. Outra parte importante que eu já quero passar aqui, é se eu quiser fazer um debug
+
+307
+00:21:07.760 --> 00:21:11.820
+das operações que são passadas, eu posso
+
+308
+00:21:11.820 --> 00:21:15.880
+fazer essa variávelzinha aqui, na verdade eu vou fazer assim. Posso passar uma
+
+309
+00:21:15.880 --> 00:21:18.820
+variável de ambiente, debug igual
+
+310
+00:21:18.820 --> 00:21:21.960
+a Elasticsearch.
+
+311
+00:21:23.960 --> 00:21:25.660
+E aí na hora de fazer a execução, a lib do Elasticsearch. E aí na hora de fazer a execução,
+
+312
+00:21:26.420 --> 00:21:29.280
+a lib do Elasticsearch.js vai logar
+
+313
+00:21:29.280 --> 00:21:31.240
+as operações que são feitas.
+
+314
+00:21:31.480 --> 00:21:32.340
+Então isso aqui é excelente.
+
+315
+00:21:32.440 --> 00:21:35.020
+Inclusive, a lib debug,
+
+316
+00:21:35.500 --> 00:21:37.920
+que é uma das libs mais famosas da comunidade Node
+
+317
+00:21:37.920 --> 00:21:39.000
+para poder fazer debug.
+
+318
+00:21:39.080 --> 00:21:41.240
+Ela está presente aqui para baixo.
+
+319
+00:21:42.180 --> 00:21:42.660
+Aqui, ó.
+
+320
+00:21:43.740 --> 00:21:44.860
+Ela é muito boa.
+
+321
+00:21:44.860 --> 00:21:48.760
+Ela funciona também no browser.
+
+322
+00:21:48.760 --> 00:21:55.600
+Então aqui eu consigo ver como que o insert foi feito, porque tem várias formas de
+
+323
+00:21:55.600 --> 00:22:01.000
+fazer o insert, só não sei se os meus logs aqui... Como foi pequeno achei que poderia
+
+324
+00:22:01.000 --> 00:22:05.080
+quebrar, dele não mostrar tudo, a exclusão, como que foi feito.
+
+325
+00:22:12.120 --> 00:22:12.200
+Aqui ele vai usar o método delete, que são os headers que foram passados.
+
+326
+00:22:14.900 --> 00:22:15.020
+Ele faz um barra aula com o verbo delete.
+
+327
+00:22:17.120 --> 00:22:17.660
+Vamos dar uma olhada na criação.
+
+328
+00:22:22.820 --> 00:22:26.000
+Então ele fez um post barra aula doc, igual a gente fez lá no HTTP. E na hora de passar os dados
+
+329
+00:22:26.000 --> 00:22:30.000
+onde estão os dados aqui?
+
+330
+00:22:30.000 --> 00:22:34.000
+é o Boring aqui
+
+331
+00:22:34.000 --> 00:22:38.000
+e aqui ele passa o refresh como carry string
+
+332
+00:22:38.000 --> 00:22:42.000
+então no caso, passaria sim
+
+333
+00:22:42.000 --> 00:22:46.100
+para poder
+
+334
+00:22:46.100 --> 00:22:50.560
+forçar o refresh. Isso aqui a gente vai usar também durante as aulas, é muito
+
+335
+00:22:50.560 --> 00:22:55.940
+importante já dar uma olhadinha nisso, mas excelente, já conseguimos aqui fazer a
+
+336
+00:22:55.940 --> 00:22:59.760
+brincadeira, imagino que vocês já tenham noção de como é trabalhar com elástico,
+
+337
+00:22:59.760 --> 00:23:03.900
+não tem muito segredo para poder fazer as operações, o que importa mesmo é você
+
+338
+00:23:03.900 --> 00:23:06.020
+entender o que está acontecendo ali por trás
+
+339
+00:23:06.020 --> 00:23:08.160
+e manusear a ferramenta, fazer chamadas
+
+340
+00:23:08.160 --> 00:23:10.040
+HTTP, eu acho que todo mundo aqui está
+
+341
+00:23:10.040 --> 00:23:11.820
+careca de fazer, você já fez
+
+342
+00:23:11.820 --> 00:23:14.040
+500 mil chamadas HTTP
+
+343
+00:23:14.040 --> 00:23:15.780
+ao longo da sua carreira
+
+344
+00:23:15.780 --> 00:23:17.120
+show de bola pessoal, então
+
+345
+00:23:17.120 --> 00:23:19.780
+terminado isso, vamos continuar
+
+346
+00:23:19.780 --> 00:23:21.760
+metendo a mão na massa aqui para a gente poder fazer
+
+347
+00:23:21.760 --> 00:23:23.740
+integração na nossa aplicação, então é isso aí
+
+348
+00:23:23.740 --> 00:23:24.820
+e até a próxima
+

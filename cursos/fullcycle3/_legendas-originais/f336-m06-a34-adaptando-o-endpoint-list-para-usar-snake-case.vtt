@@ -1,0 +1,462 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.000
+Opa! Fala pessoal, tudo bom? Sejam muito bem-vindos, muito bem-vindos a mais uma aula.
+
+2
+00:00:04.000 --> 00:00:09.500
+Nessa aula aqui a gente vai dar prosseguimento aí com a nossa adaptação aí do contrato,
+
+3
+00:00:09.500 --> 00:00:11.500
+dos nossos endpoints para o Snake Case, né?
+
+4
+00:00:11.500 --> 00:00:15.500
+E ali, na última aula, a gente viu que falta um carinha aqui, né?
+
+5
+00:00:15.500 --> 00:00:21.500
+A gente fez ali os nossos naming policies, colocamos a nossa API, né?
+
+6
+00:00:21.500 --> 00:00:25.000
+Se a gente vier aqui no Create, no Post, tá ok.
+
+7
+00:00:25.000 --> 00:00:28.000
+IsActive com IsUnderlineActive, Snake Case, belezinha.
+
+8
+00:00:28.000 --> 00:00:33.500
+Por exemplo, se a gente vier na listagem aqui, no Get, a gente vai ver que o nosso PerPage ainda tá errado, né?
+
+9
+00:00:33.500 --> 00:00:37.500
+Ele tá PerPage CamelCase, a gente não quer que ele seja dessa maneira.
+
+10
+00:00:37.500 --> 00:00:40.000
+E por que que ele tá errado e não deu problema nos nossos testes, né?
+
+11
+00:00:40.000 --> 00:00:41.500
+Nossos testes estão passando.
+
+12
+00:00:41.500 --> 00:00:46.000
+Se a gente for ver aqui o nosso teste do List, quando a gente dá um List,
+
+13
+00:00:46.000 --> 00:00:51.000
+a gente tá usando o nosso Get que recebe um input, né?
+
+14
+00:00:51.000 --> 00:00:53.500
+Pra transformar ali na CarryString.
+
+15
+00:00:53.500 --> 00:00:58.000
+Então, se eu for nesse Get, aqui, eu uso o PrepareGetRoute.
+
+16
+00:00:58.000 --> 00:01:03.000
+Esse PrepareGetRoute, a gente tá dando um DefaultSerialize, mas não se está usando aquele DefaultObject.
+
+17
+00:01:03.000 --> 00:01:06.000
+Então, ele tá mandando, por isso que não tá dando erro.
+
+18
+00:01:06.000 --> 00:01:10.000
+Porque lá na API ele tá esperando que seja CamelCase e ele tá mandando, de fato, CamelCase.
+
+19
+00:01:10.000 --> 00:01:14.000
+Então, eu vou alterar esse carinha aqui para o DefaultSerializeOptions.
+
+20
+00:01:14.000 --> 00:01:16.500
+Que aí vai fazer com que ele converta, né?
+
+21
+00:01:16.500 --> 00:01:22.000
+Pra CarryString, porém, as propriedades que ele vai passar na CarryString sejam Snake Case.
+
+22
+00:01:22.500 --> 00:01:26.500
+Então, muito provavelmente, se eu rodar agora o nosso List,
+
+23
+00:01:26.500 --> 00:01:30.500
+que é o carinha que tá em divergência ali ainda,
+
+24
+00:01:30.500 --> 00:01:32.500
+muito provavelmente agora que ele vai mandar Snake Case,
+
+25
+00:01:32.500 --> 00:01:35.000
+vamos ter bastante probleminhas aqui.
+
+26
+00:01:35.000 --> 00:01:36.000
+Vamos ver.
+
+27
+00:01:38.000 --> 00:01:40.500
+Esperar ele rodar pra ver se realmente a gente vai ter esses problemas
+
+28
+00:01:40.500 --> 00:01:43.500
+e aí a gente parte pra implementação pra corrigir.
+
+29
+00:01:43.500 --> 00:01:45.500
+Aqui já dá pra ver que deu 20 testes que falharam, né?
+
+30
+00:01:45.500 --> 00:01:47.500
+Ou seja, falhou um monte aqui.
+
+31
+00:01:47.500 --> 00:01:50.500
+Se a gente for ver, ó, o PerPage, eu esperava que fosse 5 e veio 15.
+
+32
+00:01:50.500 --> 00:01:53.500
+Por que veio 15? Porque 15 é o valor default, né?
+
+33
+00:01:53.500 --> 00:01:58.000
+Ou seja, a gente mandou o PerUnderlinePage, ele nem conseguiu achar.
+
+34
+00:01:58.000 --> 00:02:00.000
+Aí ele pegou o valor default que é 15.
+
+35
+00:02:00.000 --> 00:02:01.500
+Ih, não era pra ser o valor default.
+
+36
+00:02:01.500 --> 00:02:02.500
+Beleza?
+
+37
+00:02:02.500 --> 00:02:06.500
+Então, vamos corrigir isso agora aqui na nossa API, né?
+
+38
+00:02:06.500 --> 00:02:10.000
+Ainda aqui, a gente pode ver nos Controllers,
+
+39
+00:02:10.000 --> 00:02:12.000
+aqui no nosso Input.
+
+40
+00:02:12.000 --> 00:02:14.500
+A gente já fez o Input do List aqui até.
+
+41
+00:02:14.500 --> 00:02:16.500
+A gente já fez ele quebrado, né?
+
+42
+00:02:16.500 --> 00:02:18.500
+A gente poderia ter feito ele junto, né?
+
+43
+00:02:18.500 --> 00:02:21.500
+Mas a gente fez quebrado pra gente conseguir fazer
+
+44
+00:02:21.500 --> 00:02:23.500
+essa questão da validação aqui, né?
+
+45
+00:02:23.500 --> 00:02:24.500
+Essa questão aqui.
+
+46
+00:02:24.500 --> 00:02:26.500
+Beleza? Porque ele tinha dado aquele programinha.
+
+47
+00:02:26.500 --> 00:02:28.500
+Então, tratado aqui é relativamente fácil, né?
+
+48
+00:02:28.500 --> 00:02:30.500
+Como é esse cara aqui, o meu...
+
+49
+00:02:30.500 --> 00:02:32.500
+o cara que estava no problema,
+
+50
+00:02:32.500 --> 00:02:34.500
+eu posso fazer isso aqui, fromCarrie.
+
+51
+00:02:34.500 --> 00:02:36.500
+E aqui no fromCarrie, eu posso passar um name.
+
+52
+00:02:36.500 --> 00:02:39.500
+E esse name vai ser o nome do nosso objeto,
+
+53
+00:02:39.500 --> 00:02:41.500
+que vai ser PerUnderlinePage.
+
+54
+00:02:41.500 --> 00:02:42.500
+Ok?
+
+55
+00:02:42.500 --> 00:02:44.500
+Então, agora, se eu rodar esse cara aqui,
+
+56
+00:02:44.500 --> 00:02:46.500
+olha só como que vai meu contrato
+
+57
+00:02:46.500 --> 00:02:49.500
+ali no nosso Swagger.
+
+58
+00:02:49.500 --> 00:02:51.500
+Vamos só esperar ele trazer.
+
+59
+00:02:51.500 --> 00:02:53.500
+Já vai abrir.
+
+60
+00:02:54.500 --> 00:02:57.500
+E aí, agora, a gente vai receber ele em page mesmo, né?
+
+61
+00:02:57.500 --> 00:02:59.500
+Separadinho ali pelo underline.
+
+62
+00:02:59.500 --> 00:03:01.500
+Se eu vier aqui no get,
+
+63
+00:03:01.500 --> 00:03:03.500
+agora a gente tem o page, perPage,
+
+64
+00:03:03.500 --> 00:03:05.500
+search, sort, dir.
+
+65
+00:03:05.500 --> 00:03:07.500
+Ou seja, aqui tem outras maneiras de fazer.
+
+66
+00:03:07.500 --> 00:03:09.500
+A gente poderia fazer algumas outras maneiras.
+
+67
+00:03:09.500 --> 00:03:11.500
+Criar um naming policy aí,
+
+68
+00:03:11.500 --> 00:03:14.500
+para CarrieString, criar um parâmetro de CarrieString
+
+69
+00:03:14.500 --> 00:03:16.500
+adaptado, né?
+
+70
+00:03:16.500 --> 00:03:19.500
+Ou até criar um modelo próprio aqui para esse cara.
+
+71
+00:03:19.500 --> 00:03:21.500
+Mas, cara, é muito simples.
+
+72
+00:03:21.500 --> 00:03:23.500
+A gente vem aqui, dá o name e matou o problema.
+
+73
+00:03:23.500 --> 00:03:24.500
+Beleza?
+
+74
+00:03:24.500 --> 00:03:27.500
+Então, é assim que a gente vai prosseguir por enquanto.
+
+75
+00:03:27.500 --> 00:03:28.500
+E, por enquanto, não.
+
+76
+00:03:28.500 --> 00:03:30.500
+Na verdade, essa aqui vai ser a solução final já.
+
+77
+00:03:30.500 --> 00:03:33.500
+Assim, a maneira mais prática e que resolve o problema tranquilamente.
+
+78
+00:03:33.500 --> 00:03:35.500
+Então, é assim que a gente procede.
+
+79
+00:03:35.500 --> 00:03:37.500
+Vamos ver se realmente vai resolver o problema.
+
+80
+00:03:37.500 --> 00:03:39.500
+Vamos rodar esse cara.
+
+81
+00:03:41.500 --> 00:03:43.500
+Vamos lá.
+
+82
+00:03:50.500 --> 00:03:52.500
+Vamos lá.
+
+83
+00:03:58.500 --> 00:04:00.500
+E, perfeito. Rodou.
+
+84
+00:04:00.500 --> 00:04:02.500
+Passou todos os testes, né?
+
+85
+00:04:02.500 --> 00:04:03.500
+Nosso Snake Case aí.
+
+86
+00:04:03.500 --> 00:04:05.500
+A gente está mandando Snake Case, está recebendo Snake Case.
+
+87
+00:04:05.500 --> 00:04:07.500
+Está procedendo certinho, como deve proceder.
+
+88
+00:04:07.500 --> 00:04:09.500
+Então, tudo certo.
+
+89
+00:04:09.500 --> 00:04:11.500
+Resolvemos esse problema também.
+
+90
+00:04:11.500 --> 00:04:15.500
+E o nosso primeiro problema, que era ali dos nossos contratos,
+
+91
+00:04:15.500 --> 00:04:19.500
+como a gente deveria fazer para ter a retrocompatibilidade com a plataforma atual,
+
+92
+00:04:19.500 --> 00:04:20.500
+seria o Snake Case.
+
+93
+00:04:20.500 --> 00:04:21.500
+Matamos, né?
+
+94
+00:04:21.500 --> 00:04:24.500
+A gente já está trabalhando com Snake Case, recebendo Snake Case,
+
+95
+00:04:24.500 --> 00:04:25.500
+devolvendo Snake Case.
+
+96
+00:04:25.500 --> 00:04:27.500
+E isso não está mudando nada internamente no nosso software.
+
+97
+00:04:27.500 --> 00:04:30.500
+A gente continua trabalhando com o Snake Case conforme a gente já trabalhava.
+
+98
+00:04:30.500 --> 00:04:32.500
+A gente só mudou o name policy no controller,
+
+99
+00:04:32.500 --> 00:04:34.500
+usando o nosso NetMVC Core aí,
+
+100
+00:04:34.500 --> 00:04:38.500
+para fazer esse jogadinho aí para a gente de
+
+101
+00:04:38.500 --> 00:04:40.500
+recebe Snake Case, transforma no título normal,
+
+102
+00:04:40.500 --> 00:04:42.500
+trabalha com o título normal, volta o título normal,
+
+103
+00:04:42.500 --> 00:04:45.500
+transforma o título normal no JSON com Snake Case
+
+104
+00:04:45.500 --> 00:04:47.500
+e retorna para o client que está chamando.
+
+105
+00:04:47.500 --> 00:04:48.500
+Beleza?
+
+106
+00:04:48.500 --> 00:04:51.500
+Então, bom, fechamos essa parte de adaptar para Snake Case.
+
+107
+00:04:51.500 --> 00:04:56.500
+Na próxima etapa, a gente vai entrar naquele segundo problema que a gente tem ali,
+
+108
+00:04:56.500 --> 00:04:58.500
+aquela segunda adaptação que a gente vai precisar fazer,
+
+109
+00:04:58.500 --> 00:05:00.500
+que é a gente tem que usar mera IDEIRA, né?
+
+110
+00:05:00.500 --> 00:05:05.500
+E não trazer direto o resource no JSON ali como resposta, né?
+
+111
+00:05:05.500 --> 00:05:07.500
+Então, a gente vai fazer isso aí na próxima aula.
+
+112
+00:05:07.500 --> 00:05:08.500
+Beleza?
+
+113
+00:05:08.500 --> 00:05:10.500
+Bom, espero que tenha ajudado aí e até a próxima aula.
+
+114
+00:05:10.500 --> 00:05:11.500
+Abração, hein?
+
+115
+00:05:11.500 --> 00:05:12.500
+Valeu!
+

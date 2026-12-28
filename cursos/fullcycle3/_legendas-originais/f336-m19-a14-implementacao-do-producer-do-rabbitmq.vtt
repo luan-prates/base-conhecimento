@@ -1,0 +1,2062 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.480
+Olá pessoal, sejam muito bem-vindos a mais uma aula aqui do nosso curso.
+
+2
+00:00:03.480 --> 00:00:07.480
+Já estou aqui com o RaptMQ Management aberto no meu navegador
+
+3
+00:00:07.480 --> 00:00:14.680
+e esse Management aqui, ele está rodando em um container, conforme nós definimos lá no nosso Docker Compose, na aula anterior.
+
+4
+00:00:14.680 --> 00:00:18.880
+Nós temos aqui as duas filas criadas, Video Created e Video Encoded.
+
+5
+00:00:18.880 --> 00:00:24.680
+Ambas as filas não possuem nenhuma mensagem, então nós vamos criar agora um Message Producer
+
+6
+00:00:24.680 --> 00:00:30.560
+e nós veremos as mensagens sendo enviadas para uma dessas filas aqui.
+
+7
+00:00:30.560 --> 00:00:36.360
+Beleza pessoal? Então eu vou abrir aqui o Visual Studio, estou com o Visual Studio aberto.
+
+8
+00:00:36.360 --> 00:00:42.160
+A primeira coisa que eu vou fazer é criar um novo projeto na nossa Solution, debaixo da pasta Source.
+
+9
+00:00:42.160 --> 00:00:50.160
+New Project, vou criar um Class Library, vou colocar na pasta Source, beleza.
+
+10
+00:00:50.160 --> 00:01:02.160
+O nome desse projeto será fccodeflix.catalog.infra.message.
+
+11
+00:01:02.160 --> 00:01:08.640
+Next, esse projeto será em .NET 6, tá certo? Vamos dar um Create.
+
+12
+00:01:08.640 --> 00:01:13.160
+Projeto criado, vamos remover essa classe que nós não precisamos utilizar, a classe 1.
+
+13
+00:01:13.160 --> 00:01:18.160
+E agora nós vamos criar duas pastas aqui que vão nos ajudar.
+
+14
+00:01:18.160 --> 00:01:25.160
+A pasta Configuration e uma pasta chamada Producer.
+
+15
+00:01:25.160 --> 00:01:29.160
+Essas pastas nos ajudam a manter o nosso código mais organizado.
+
+16
+00:01:29.160 --> 00:01:38.160
+E aqui em Configuration, pessoal, nós vamos criar uma classe chamada ReptMQ, Configuration.
+
+17
+00:01:38.160 --> 00:01:47.160
+Essa classe aqui vai armazenar os dados que nós precisamos para nos conectar e nos comunicar com o ReptMQ.
+
+18
+00:01:47.160 --> 00:01:49.160
+Então, essa classe deve ser pública.
+
+19
+00:01:49.160 --> 00:01:57.160
+E o que nós vamos definir aqui é, primeiro, uma propriedade String com o nome HostName,
+
+20
+00:01:57.160 --> 00:02:00.160
+o HostName do nosso ReptMQ.
+
+21
+00:02:00.160 --> 00:02:10.160
+Nós precisamos também das credenciais, por isso nós teremos um Username e teremos também um Password.
+
+22
+00:02:10.160 --> 00:02:13.160
+Outra coisa que nós precisamos é do nome da nossa Exchange.
+
+23
+00:02:13.160 --> 00:02:19.160
+Lembram que nós criamos na aula anterior a nossa Exchange e criamos também as filas?
+
+24
+00:02:19.160 --> 00:02:23.160
+Nós estamos utilizando somente uma Exchange para essa aplicação, para esse serviço.
+
+25
+00:02:23.160 --> 00:02:28.160
+Geralmente é esse o padrão mesmo, nós temos uma Exchange para uma aplicação
+
+26
+00:02:28.160 --> 00:02:35.160
+e dentro dessa Exchange nós temos as configurações de Bindings para enviar as mensagens para filas específicas
+
+27
+00:02:35.160 --> 00:02:38.160
+de acordo com a Routing Key.
+
+28
+00:02:38.160 --> 00:02:41.160
+Então, vocês podem se deparar com projetos desse jeito.
+
+29
+00:02:41.160 --> 00:02:46.160
+E é por isso que nós vamos criar aqui somente uma configuração com uma Exchange,
+
+30
+00:02:46.160 --> 00:02:50.160
+porque nós vamos utilizar essa Exchange para todos os eventos da nossa aplicação,
+
+31
+00:02:50.160 --> 00:02:52.160
+que no caso é somente um.
+
+32
+00:02:52.160 --> 00:02:57.160
+Estamos trabalhando somente com um evento, que é o VideoUploadedEvent, beleza?
+
+33
+00:02:57.160 --> 00:03:00.160
+Nós teremos aqui então a propriedade Exchange,
+
+34
+00:03:00.160 --> 00:03:03.160
+também terá um Get e um Set.
+
+35
+00:03:03.160 --> 00:03:09.160
+Vamos só adicionar aqui, pessoal, um ponto de interrogação na String
+
+36
+00:03:09.160 --> 00:03:16.160
+para deixar que o nosso compilador saiba que esses valores podem ser NULL, beleza?
+
+37
+00:03:16.160 --> 00:03:19.160
+Nós vamos também, pessoal, definir uma constante aqui.
+
+38
+00:03:19.160 --> 00:03:22.160
+Vamos chamar aqui Public Const String
+
+39
+00:03:22.160 --> 00:03:29.160
+e nós vamos dar um nome para essa constante de ConfigurationSection.
+
+40
+00:03:29.160 --> 00:03:34.160
+O valor dessa constante será RebtMQ.
+
+41
+00:03:34.160 --> 00:03:36.160
+Por que nós estamos fazendo isso, pessoal?
+
+42
+00:03:36.160 --> 00:03:39.160
+Porque esses valores de HostName, Username, PasswordExchange,
+
+43
+00:03:39.160 --> 00:03:44.160
+eles irão no nosso AppSettings e a seção onde esses valores estarão
+
+44
+00:03:44.160 --> 00:03:47.160
+será a seção RebtMQ.
+
+45
+00:03:47.160 --> 00:03:49.160
+Quando nós atualizarmos o nosso AppSettings,
+
+46
+00:03:49.160 --> 00:03:52.160
+vocês vão entender perfeitamente o que nós estamos fazendo aqui, beleza?
+
+47
+00:03:52.160 --> 00:03:56.160
+Nós vamos remover todos os Usings que nós não estamos utilizando nessa classe
+
+48
+00:03:56.160 --> 00:03:59.160
+e agora nós vamos criar o nosso Producer.
+
+49
+00:03:59.160 --> 00:04:06.160
+Nós chamaremos esse Producer de RebtMQProducer, bem sugestivo.
+
+50
+00:04:06.160 --> 00:04:13.160
+Essa classe será pública e essa classe precisa implementar o MessageProducer.
+
+51
+00:04:13.160 --> 00:04:19.160
+E esse MessageProducer está definido lá no nosso projeto de aplicação.
+
+52
+00:04:19.160 --> 00:04:24.160
+Então, eu vou adicionar uma referência ao nosso FC CodeFlix Catalog Application, beleza?
+
+53
+00:04:25.160 --> 00:04:28.160
+Referência adicionada, vamos adicionar o Using,
+
+54
+00:04:28.160 --> 00:04:33.160
+vamos remover os Usings que nós não estamos utilizando e vamos implementar a interface.
+
+55
+00:04:33.160 --> 00:04:37.160
+Beleza, temos que implementar aqui o SendMessageAssync.
+
+56
+00:04:37.160 --> 00:04:40.160
+Porém, primeiro nós precisamos definir as dependências, pessoal.
+
+57
+00:04:40.160 --> 00:04:43.160
+Então, nós temos duas dependências aqui.
+
+58
+00:04:43.160 --> 00:04:49.160
+Temos primeiro o nosso Model, vamos chamar aqui um iModel.
+
+59
+00:04:50.160 --> 00:04:55.160
+Vamos dar um nome para esse Model de Genio e vocês vão entender porquê.
+
+60
+00:04:55.160 --> 00:04:59.160
+Se nós darmos uma olhada aqui, nós não temos nenhum Using para esse Model,
+
+61
+00:04:59.160 --> 00:05:05.160
+por que nós não adicionamos o RebtMQClient ao nosso projeto?
+
+62
+00:05:05.160 --> 00:05:12.160
+E é esse RebtMQClient, pessoal, que vai nos permitir nos comunicar e fazer a integração com o RebtMQ.
+
+63
+00:05:12.160 --> 00:05:21.160
+Então, eu vou aqui buscar por RebtMQClient, vou selecionar e vou instalar.
+
+64
+00:05:22.160 --> 00:05:24.160
+Beleza, já temos o nosso Client instalado.
+
+65
+00:05:24.160 --> 00:05:28.160
+Então, agora se eu vir aqui no nosso Visual Studio, no nosso Model,
+
+66
+00:05:28.160 --> 00:05:32.160
+nós teremos o Using RebtMQClient pronto.
+
+67
+00:05:32.160 --> 00:05:35.160
+Já temos aqui perfeitamente funcionando sem nenhum erro de compilação.
+
+68
+00:05:35.160 --> 00:05:39.160
+E por que nós precisamos desse Model, pessoal, que eu chamei de Genio?
+
+69
+00:05:39.160 --> 00:05:43.160
+Bom, em todas as demais linguagens de programação,
+
+70
+00:05:43.160 --> 00:05:49.160
+essa conexão com o RebtMQ, ela é chamada de Genio de canal.
+
+71
+00:05:49.160 --> 00:05:52.160
+É um canal que nós abrimos entre a nossa aplicação RebtMQ.
+
+72
+00:05:52.160 --> 00:05:59.160
+Porém, por algum motivo, para o RebtMQClient do .NET, eles colocaram o nome de Model.
+
+73
+00:05:59.160 --> 00:06:02.160
+E para mim faz muito mais sentido Genio, pessoal,
+
+74
+00:06:02.160 --> 00:06:06.160
+porque quando nós pensamos no Genio, no canal, nós já conseguimos inferir que isso
+
+75
+00:06:06.160 --> 00:06:09.160
+é um canal de comunicação entre dois serviços,
+
+76
+00:06:09.160 --> 00:06:13.160
+entre a nossa aplicação e entre o RebtMQ.
+
+77
+00:06:13.160 --> 00:06:16.160
+Então é isso, por isso que nós vamos precisar dessa dependência de I-Model,
+
+78
+00:06:16.160 --> 00:06:18.160
+que eu estou chamando de Genio.
+
+79
+00:06:18.160 --> 00:06:23.160
+Não vou entrar em detalhes nesse momento sobre como nós criamos um Genio
+
+80
+00:06:23.160 --> 00:06:25.160
+e qual que é o Lifecycle dele.
+
+81
+00:06:25.160 --> 00:06:28.160
+Não vou entrar em detalhes sobre conexões nesse momento.
+
+82
+00:06:28.160 --> 00:06:31.160
+Porém, quando nós estivermos configurando todas as dependências,
+
+83
+00:06:31.160 --> 00:06:34.160
+as injeções de dependências dos nossos projetos,
+
+84
+00:06:34.160 --> 00:06:37.160
+aí sim nós falaremos sobre o Lifecycle.
+
+85
+00:06:37.160 --> 00:06:40.160
+Porém, o que nós vamos considerar para o nosso Producer
+
+86
+00:06:40.160 --> 00:06:44.160
+é que nós receberemos sempre um Channel aberto e válido.
+
+87
+00:06:44.160 --> 00:06:46.160
+Beleza, pessoal?
+
+88
+00:06:46.160 --> 00:06:50.160
+Além do Channel, nós precisamos também de uma String,
+
+89
+00:06:50.160 --> 00:06:52.160
+que será o nome da nossa Exchange.
+
+90
+00:06:52.160 --> 00:06:56.160
+Então, o nosso Message Producer precisa saber para qual Exchange
+
+91
+00:06:56.160 --> 00:06:58.160
+ele vai enviar um determinado evento.
+
+92
+00:06:59.160 --> 00:07:00.160
+Beleza?
+
+93
+00:07:00.160 --> 00:07:01.160
+Beleza?
+
+94
+00:07:01.160 --> 00:07:04.160
+Nós vamos agora definir um Constructor
+
+95
+00:07:05.160 --> 00:07:07.160
+para essas duas propriedades.
+
+96
+00:07:07.160 --> 00:07:13.160
+Porém, nós não vamos receber a nossa Exchange diretamente como uma String.
+
+97
+00:07:13.160 --> 00:07:15.160
+Nós vamos recebê-la como uma Options.
+
+98
+00:07:15.160 --> 00:07:16.160
+Beleza?
+
+99
+00:07:16.160 --> 00:07:19.160
+Para isso, nós precisamos adicionar um novo Package,
+
+100
+00:07:19.160 --> 00:07:23.160
+que é o Microsoft Extension Options.
+
+101
+00:07:23.160 --> 00:07:25.160
+Então, vamos adicionar,
+
+102
+00:07:25.160 --> 00:07:27.160
+instalar, OK.
+
+103
+00:07:28.160 --> 00:07:32.160
+Bom, agora nós já conseguimos vir aqui e utilizar uma Options.
+
+104
+00:07:32.160 --> 00:07:34.160
+Porém, não será de String também, pessoal.
+
+105
+00:07:34.160 --> 00:07:37.160
+Será de Wrapped MQ Configuration.
+
+106
+00:07:37.160 --> 00:07:42.160
+Foi exatamente para isso que nós criamos esse Wrapped MQ Configuration.
+
+107
+00:07:42.160 --> 00:07:45.160
+E aqui nós chamaremos de Options.
+
+108
+00:07:46.160 --> 00:07:48.160
+Bom, agora para nós acessarmos a Exchange,
+
+109
+00:07:48.160 --> 00:07:54.160
+basta nós chamarmos Options.Value.Exchange.
+
+110
+00:07:54.160 --> 00:07:57.160
+Vou dar aqui um ponto de exclamação
+
+111
+00:07:57.160 --> 00:07:59.160
+para dizer para o comprador que nós temos certeza
+
+112
+00:07:59.160 --> 00:08:02.160
+que nós receberemos aqui um valor diferente de NULL.
+
+113
+00:08:03.160 --> 00:08:05.160
+Se nós configurarmos isso na nossa ingestão de dependência,
+
+114
+00:08:05.160 --> 00:08:07.160
+então se esse valor não vier,
+
+115
+00:08:07.160 --> 00:08:12.160
+nós teremos um erro no momento em que nós estivermos subindo a nossa aplicação.
+
+116
+00:08:12.160 --> 00:08:15.160
+Perfeito, pessoal. As dependências já estão aqui.
+
+117
+00:08:15.160 --> 00:08:20.160
+E agora nós conseguimos utilizar o nosso Channel para publicar mensagens.
+
+118
+00:08:20.160 --> 00:08:25.160
+E o método que nós utilizamos para isso é o Basic Publish.
+
+119
+00:08:27.160 --> 00:08:30.160
+Nesse Basic Publish, nós precisamos informar.
+
+120
+00:08:32.160 --> 00:08:34.160
+Vamos olhar aqui os parâmetros.
+
+121
+00:08:35.160 --> 00:08:38.160
+Nós precisamos de uma Exchange.
+
+122
+00:08:39.160 --> 00:08:43.160
+Beleza. A Exchange é justamente essa que nós recebemos aqui no construtor.
+
+123
+00:08:43.160 --> 00:08:46.160
+Nós precisamos de uma Routing Key.
+
+124
+00:08:46.160 --> 00:08:51.160
+Eu chamarei aqui uma variável local Routing Key.
+
+125
+00:08:51.160 --> 00:08:53.160
+Atribuirei o valor vazio por enquanto.
+
+126
+00:08:53.160 --> 00:08:57.160
+Já vou explicar para vocês como nós vamos obter o valor da Routing Key.
+
+127
+00:08:59.160 --> 00:09:02.160
+E nós precisamos também, claro, enviar a nossa mensagem.
+
+128
+00:09:05.160 --> 00:09:07.160
+Vamos verificar aqui. Body.
+
+129
+00:09:07.160 --> 00:09:11.160
+O nome do parâmetro, o nome do argumento é Body.
+
+130
+00:09:11.160 --> 00:09:13.160
+E nós precisamos enviar a mensagem.
+
+131
+00:09:13.160 --> 00:09:15.160
+E nós precisamos enviar a mensagem.
+
+132
+00:09:15.160 --> 00:09:18.160
+Porém, nós vamos ter um erro aqui,
+
+133
+00:09:18.160 --> 00:09:23.160
+porque o Message, na verdade, ele precisa ser Byte.
+
+134
+00:09:23.160 --> 00:09:28.160
+Nós não vamos enviar ele com um tipo aqui customizado,
+
+135
+00:09:28.160 --> 00:09:29.160
+um tipo que nós criamos, não.
+
+136
+00:09:29.160 --> 00:09:31.160
+Nós precisamos serializar para Bytes.
+
+137
+00:09:31.160 --> 00:09:36.160
+Então, o que nós vamos fazer aqui, primeiro, é criar um var event.
+
+138
+00:09:37.160 --> 00:09:40.160
+Nós vamos chamar JSON Serializer.
+
+139
+00:09:40.160 --> 00:09:43.160
+Do System.Text.JSON.
+
+140
+00:09:43.160 --> 00:09:50.160
+E nós vamos dar um Serialize to UTF-8 Bytes.
+
+141
+00:09:50.160 --> 00:09:54.160
+Ele já serializa no formato de JSON,
+
+142
+00:09:54.160 --> 00:09:57.160
+porém já converte também automaticamente para Bytes.
+
+143
+00:09:57.160 --> 00:10:00.160
+E a gente não precisa se preocupar com essas duas etapas.
+
+144
+00:10:00.160 --> 00:10:03.160
+Nós já temos isso aqui automaticamente,
+
+145
+00:10:03.160 --> 00:10:06.160
+através do Serialize to UTF-8 Bytes.
+
+146
+00:10:07.160 --> 00:10:10.160
+Beleza, nós vamos passar aqui o nosso Message.
+
+147
+00:10:10.160 --> 00:10:12.160
+Vamos só definir aqui.
+
+148
+00:10:12.160 --> 00:10:14.160
+Vamos deixar aqui sem ser assíncrono mesmo,
+
+149
+00:10:14.160 --> 00:10:17.160
+porque nós não estamos utilizando métodos assíncronos.
+
+150
+00:10:17.160 --> 00:10:21.160
+Vamos dar só um Return Tasks Completed Task.
+
+151
+00:10:21.160 --> 00:10:22.160
+Beleza.
+
+152
+00:10:22.160 --> 00:10:24.160
+Agora que nós temos o evento,
+
+153
+00:10:24.160 --> 00:10:28.160
+nós vamos passar aqui como Body do nosso Basic Publish.
+
+154
+00:10:28.160 --> 00:10:31.160
+Bom, aparentemente é isso, pessoal.
+
+155
+00:10:31.160 --> 00:10:36.160
+Porém, faltou aqui nós definirmos a nossa Routing Key.
+
+156
+00:10:36.160 --> 00:10:38.160
+Então, vamos pensar.
+
+157
+00:10:38.160 --> 00:10:41.160
+Sempre que nós temos um determinado tipo de evento,
+
+158
+00:10:41.160 --> 00:10:47.160
+é bem provável que esse evento vai ser direcionado para uma fila específica.
+
+159
+00:10:47.160 --> 00:10:49.160
+Então, para todo evento de um determinado tipo,
+
+160
+00:10:49.160 --> 00:10:52.160
+nós teremos uma Routing Key específica.
+
+161
+00:10:52.160 --> 00:10:55.160
+Então, acho que seria uma boa ideia se nós criarmos um Mapping.
+
+162
+00:10:55.160 --> 00:10:57.160
+Um Mapping dizendo o seguinte,
+
+163
+00:10:57.160 --> 00:11:00.160
+quando você receber um evento com tipo tal,
+
+164
+00:11:00.160 --> 00:11:03.160
+a Routing Key a ser utilizada será tal.
+
+165
+00:11:03.160 --> 00:11:06.160
+É por isso que nós vamos aqui na nossa pasta Configuration
+
+166
+00:11:06.160 --> 00:11:11.160
+criar uma nova classe chamada Events Mapping.
+
+167
+00:11:11.160 --> 00:11:13.160
+Nessa classe Event Mappings,
+
+168
+00:11:13.160 --> 00:11:19.160
+nós teremos um dicionário aqui de String para String.
+
+169
+00:11:19.160 --> 00:11:24.160
+Teremos esse dicionário como uma propriedade estática.
+
+170
+00:11:24.160 --> 00:11:26.160
+Uma propriedade estática.
+
+171
+00:11:26.160 --> 00:11:29.160
+E essa classe também pode ser estática, viu pessoal?
+
+172
+00:11:29.160 --> 00:11:34.160
+Teremos aqui o nome dessa propriedade chamada Routing Keys.
+
+173
+00:11:36.160 --> 00:11:38.160
+Routing Keys.
+
+174
+00:11:38.160 --> 00:11:40.160
+Beleza.
+
+175
+00:11:40.160 --> 00:11:43.160
+Nós daremos um new aqui.
+
+176
+00:11:43.160 --> 00:11:46.160
+Nós não precisamos de repetir aqui o tipo,
+
+177
+00:11:46.160 --> 00:11:48.160
+que é dicionário de String para String.
+
+178
+00:11:48.160 --> 00:11:50.160
+Nós já temos o tipo definido aqui.
+
+179
+00:11:51.160 --> 00:11:52.160
+E beleza.
+
+180
+00:11:52.160 --> 00:11:56.160
+Vamos verificar aqui qual é o erro que nós estamos tendo.
+
+181
+00:12:04.160 --> 00:12:06.160
+Vamos verificar aqui se nós inicializarmos
+
+182
+00:12:06.160 --> 00:12:08.160
+que nós vamos continuar tendo esse erro.
+
+183
+00:12:08.160 --> 00:12:12.160
+Bom, nós teremos que para o tipo de evento,
+
+184
+00:12:12.160 --> 00:12:14.160
+vídeo,
+
+185
+00:12:14.160 --> 00:12:17.160
+vídeo.reloadedEvent,
+
+186
+00:12:17.160 --> 00:12:20.160
+que é o nome deste evento,
+
+187
+00:12:20.160 --> 00:12:23.160
+nós teremos que a Exchange,
+
+188
+00:12:23.160 --> 00:12:25.160
+na verdade a Routing Key,
+
+189
+00:12:25.160 --> 00:12:28.160
+será vídeo.created.
+
+190
+00:12:28.160 --> 00:12:30.160
+Lembram quando nós criamos os bindings?
+
+191
+00:12:30.160 --> 00:12:32.160
+Nós definimos que toda vez que chegasse
+
+192
+00:12:32.160 --> 00:12:36.160
+uma mensagem com a Routing Key vídeo.created,
+
+193
+00:12:36.160 --> 00:12:38.160
+essa mensagem deveria ser roteada
+
+194
+00:12:38.160 --> 00:12:41.160
+para a fila vídeo.createdQueue.
+
+195
+00:12:41.160 --> 00:12:43.160
+É isso que nós estamos definindo aqui no dicionário,
+
+196
+00:12:43.160 --> 00:12:46.160
+mapeando o nome do tipo de evento
+
+197
+00:12:46.160 --> 00:12:48.160
+para o vídeo.created,
+
+198
+00:12:48.160 --> 00:12:51.160
+que será a nossa Routing Key.
+
+199
+00:12:51.160 --> 00:12:53.160
+Perfeito.
+
+200
+00:12:53.160 --> 00:12:55.160
+Está falando aqui que não é válido.
+
+201
+00:12:55.160 --> 00:12:56.160
+Então, beleza.
+
+202
+00:12:56.160 --> 00:12:59.160
+Vamos tirar esse widget daqui.
+
+203
+00:13:01.160 --> 00:13:05.160
+E agora nós vamos definir um método estático
+
+204
+00:13:05.160 --> 00:13:07.160
+que retorna uma String
+
+205
+00:13:07.160 --> 00:13:11.160
+e o nome desse método será getRoutingKey.
+
+206
+00:13:11.160 --> 00:13:13.160
+E a única coisa que nós precisamos saber
+
+207
+00:13:13.160 --> 00:13:14.160
+é o tipo de evento.
+
+208
+00:13:14.160 --> 00:13:15.160
+Beleza?
+
+209
+00:13:15.160 --> 00:13:18.160
+Que será aqui o tipo genérico do nosso método.
+
+210
+00:13:18.160 --> 00:13:21.160
+E como nós obtemos a Routing Key
+
+211
+00:13:21.160 --> 00:13:23.160
+para determinar o tipo de evento?
+
+212
+00:13:23.160 --> 00:13:26.160
+Basta nós acessarmos esse dicionário
+
+213
+00:13:26.160 --> 00:13:31.160
+e passar como chave o nome
+
+214
+00:13:33.160 --> 00:13:37.160
+desse tipo de evento T.
+
+215
+00:13:37.160 --> 00:13:39.160
+TypeOfName.
+
+216
+00:13:39.160 --> 00:13:40.160
+E beleza, pessoal.
+
+217
+00:13:40.160 --> 00:13:42.160
+Então, dado o evento que nós definirmos
+
+218
+00:13:42.160 --> 00:13:44.160
+na nossa aplicação, no nosso domínio,
+
+219
+00:13:44.160 --> 00:13:47.160
+nós conseguimos acessar a Routing Key
+
+220
+00:13:47.160 --> 00:13:50.160
+chamando esse método getRoutingKey.
+
+221
+00:13:50.160 --> 00:13:52.160
+Pode ser que não faça tanto sentido para vocês agora
+
+222
+00:13:52.160 --> 00:13:55.160
+já que nós estamos trabalhando somente com o tipo de evento,
+
+223
+00:13:55.160 --> 00:13:58.160
+porém, imagina que no futuro nós tenhamos um novo evento.
+
+224
+00:13:58.160 --> 00:14:00.160
+Basta nós adicionarmos nesse dicionário,
+
+225
+00:14:00.160 --> 00:14:02.160
+adicionarmos a nova Routing Key
+
+226
+00:14:02.160 --> 00:14:04.160
+e pronto, a nossa aplicação continua funcionando.
+
+227
+00:14:04.160 --> 00:14:05.160
+Beleza?
+
+228
+00:14:05.160 --> 00:14:07.160
+Vamos simplesmente remover
+
+229
+00:14:07.160 --> 00:14:10.160
+todos os users aqui que não fazem sentido para nós.
+
+230
+00:14:13.160 --> 00:14:14.160
+Beleza?
+
+231
+00:14:14.160 --> 00:14:17.160
+E agora nós conseguimos obter a Routing Key
+
+232
+00:14:17.160 --> 00:14:19.160
+chamando o nosso eventMapping.
+
+233
+00:14:19.160 --> 00:14:23.160
+eventMapping.getRoutingKey
+
+234
+00:14:23.160 --> 00:14:26.160
+passando o nosso T.
+
+235
+00:14:29.160 --> 00:14:30.160
+Perfeito, pessoal.
+
+236
+00:14:30.160 --> 00:14:33.160
+Porém, nós temos um pequeno problema aqui.
+
+237
+00:14:33.160 --> 00:14:35.160
+Nós estamos utilizando como padrão
+
+238
+00:14:35.160 --> 00:14:36.160
+para o nosso RabbitMQ,
+
+239
+00:14:36.160 --> 00:14:39.160
+para a comunicação com o nosso serviço de encoder,
+
+240
+00:14:40.160 --> 00:14:43.160
+mensagens em JSON,
+
+241
+00:14:43.160 --> 00:14:45.160
+porém, com o nome das propriedades
+
+242
+00:14:45.160 --> 00:14:47.160
+seguindo o Snake Case.
+
+243
+00:14:47.160 --> 00:14:50.160
+E se nós darmos uma olhada no nosso vídeo
+
+244
+00:14:50.160 --> 00:14:53.160
+uploadedEvent aqui no nosso domínio,
+
+245
+00:14:53.160 --> 00:14:56.160
+nós temos que as propriedades, elas estão
+
+246
+00:14:56.160 --> 00:14:58.160
+como Pascal Case.
+
+247
+00:14:58.160 --> 00:15:02.160
+Nós precisamos converter isso daqui em Snake Case.
+
+248
+00:15:02.160 --> 00:15:04.160
+Nós não vamos enxergar aqui no evento,
+
+249
+00:15:04.160 --> 00:15:07.160
+porque isso é simplesmente uma preocupação de infra,
+
+250
+00:15:07.160 --> 00:15:08.160
+essa questão.
+
+251
+00:15:08.160 --> 00:15:11.160
+É simplesmente a forma como o nosso serviço de encoder
+
+252
+00:15:11.160 --> 00:15:13.160
+está esperando essas informações.
+
+253
+00:15:13.160 --> 00:15:16.160
+Então, nós não vamos alterar o nosso domínio
+
+254
+00:15:16.160 --> 00:15:19.160
+para atender uma necessidade específica de infraestrutura.
+
+255
+00:15:19.160 --> 00:15:21.160
+Então, o que nós vamos fazer aqui?
+
+256
+00:15:21.160 --> 00:15:23.160
+Nós já fizemos, na verdade, aqui no projeto API,
+
+257
+00:15:23.160 --> 00:15:25.160
+não sei se vocês se recordam,
+
+258
+00:15:25.160 --> 00:15:28.160
+mas nós criamos aqui em Configurations,
+
+259
+00:15:28.160 --> 00:15:30.160
+nós criamos uma policy,
+
+260
+00:15:30.160 --> 00:15:33.160
+que é o JSON Snake Case Policy.
+
+261
+00:15:33.160 --> 00:15:36.160
+E através desse cara aqui, nós conseguimos configurar
+
+262
+00:15:36.160 --> 00:15:38.160
+o nosso JSON Serializer
+
+263
+00:15:38.160 --> 00:15:42.160
+para automaticamente configurar as propriedades
+
+264
+00:15:42.160 --> 00:15:45.160
+e converter as propriedades para Snake Case
+
+265
+00:15:45.160 --> 00:15:47.160
+no momento da serialização.
+
+266
+00:15:47.160 --> 00:15:49.160
+Então, nós vamos fazer o seguinte.
+
+267
+00:15:49.160 --> 00:15:52.160
+Nós sabemos que os projetos de infra,
+
+268
+00:15:52.160 --> 00:15:56.160
+eles serão adicionados como dependência na nossa API,
+
+269
+00:15:56.160 --> 00:15:57.160
+e não o contrário.
+
+270
+00:15:57.160 --> 00:16:00.160
+Então, nós não adicionaremos aqui o projeto de API
+
+271
+00:16:00.160 --> 00:16:03.160
+como uma referência dentro do projeto de infra.
+
+272
+00:16:03.160 --> 00:16:06.160
+Então, nós não conseguimos referenciar
+
+273
+00:16:06.160 --> 00:16:08.160
+esse JSON Snake Case Policy
+
+274
+00:16:08.160 --> 00:16:10.160
+lá no nosso projeto de infra.
+
+275
+00:16:10.160 --> 00:16:12.160
+Então, nós vamos mover
+
+276
+00:16:12.160 --> 00:16:15.160
+esse JSON Snake Case Policy
+
+277
+00:16:15.160 --> 00:16:18.160
+para dentro do nosso infra message.
+
+278
+00:16:18.160 --> 00:16:20.160
+Para isso, eu vou criar uma nova pasta.
+
+279
+00:16:20.160 --> 00:16:24.160
+Chamarei essa pasta de JSON Policies.
+
+280
+00:16:26.160 --> 00:16:29.160
+E eu vou mover aqui o arquivo JSON Snake Case Policy.
+
+281
+00:16:31.160 --> 00:16:33.160
+Beleza, movi o arquivo.
+
+282
+00:16:33.160 --> 00:16:35.160
+Vamos remover essa pasta Policies daqui,
+
+283
+00:16:35.160 --> 00:16:38.160
+porque agora nós não precisamos mais dela.
+
+284
+00:16:38.160 --> 00:16:42.160
+Vamos sincronizar as namespaces.
+
+285
+00:16:42.160 --> 00:16:44.160
+Então, vamos aqui clicar com o botão direito
+
+286
+00:16:44.160 --> 00:16:46.160
+no projeto infra message,
+
+287
+00:16:46.160 --> 00:16:48.160
+e vamos até Sync Namespace,
+
+288
+00:16:48.160 --> 00:16:51.160
+e aqui nós já temos o nosso namespace corrigido.
+
+289
+00:16:51.160 --> 00:16:53.160
+E aqui, pessoal, vocês podem ver
+
+290
+00:16:53.160 --> 00:16:55.160
+que nós não temos essa referência,
+
+291
+00:16:55.160 --> 00:16:57.160
+esse True Snake Case.
+
+292
+00:16:57.160 --> 00:16:58.160
+Por que, pessoal?
+
+293
+00:16:58.160 --> 00:17:01.160
+Porque isso foi definido lá no nosso projeto de API,
+
+294
+00:17:01.160 --> 00:17:03.160
+na pasta Extension.
+
+295
+00:17:03.160 --> 00:17:06.160
+Então, nós vamos criar também aqui
+
+296
+00:17:06.160 --> 00:17:09.160
+no nosso infra message uma outra pasta
+
+297
+00:17:09.160 --> 00:17:12.160
+chamada Extensions.
+
+298
+00:17:16.160 --> 00:17:18.160
+E nós vamos mover
+
+299
+00:17:18.160 --> 00:17:22.160
+o arquivo String Snake Case Extension
+
+300
+00:17:22.160 --> 00:17:24.160
+para dentro do nosso projeto.
+
+301
+00:17:25.160 --> 00:17:27.160
+Snake Case Extension
+
+302
+00:17:27.160 --> 00:17:29.160
+para dentro dessa pasta recém criada.
+
+303
+00:17:31.160 --> 00:17:32.160
+Perfeito, pessoal.
+
+304
+00:17:32.160 --> 00:17:35.160
+Vamos dar novamente uns Sync Namespaces aqui.
+
+305
+00:17:37.160 --> 00:17:39.160
+Temos esse Naming Strategy,
+
+306
+00:17:39.160 --> 00:17:43.160
+e esse Naming Strategy, ele vem do Newtonsoft.
+
+307
+00:17:43.160 --> 00:17:45.160
+Então, nós precisamos adicionar o Newtonsoft
+
+308
+00:17:45.160 --> 00:17:47.160
+aqui no nosso infra message.
+
+309
+00:17:47.160 --> 00:17:51.160
+Então, nós viremos aqui no nosso projeto de API
+
+310
+00:17:51.160 --> 00:17:55.160
+e vamos copiar o Package Reference do Newtonsoft.
+
+311
+00:17:55.160 --> 00:17:57.160
+Na verdade, nós vamos recortar,
+
+312
+00:17:57.160 --> 00:17:59.160
+porque nós já não vamos precisar dele aqui.
+
+313
+00:18:01.160 --> 00:18:05.160
+E nós vamos colocar ele no nosso infra message.
+
+314
+00:18:06.160 --> 00:18:07.160
+Perfeito.
+
+315
+00:18:07.160 --> 00:18:10.160
+Newtonsoft.json adicionado no nosso message.
+
+316
+00:18:11.160 --> 00:18:13.160
+E agora nós já temos aqui
+
+317
+00:18:13.160 --> 00:18:16.160
+que foi identificado,
+
+318
+00:18:16.160 --> 00:18:17.160
+esse package foi instalado,
+
+319
+00:18:17.160 --> 00:18:19.160
+portanto, nós não temos mais erro
+
+320
+00:18:19.160 --> 00:18:21.160
+relacionado ao Newtonsoft.
+
+321
+00:18:22.160 --> 00:18:23.160
+Perfeito, pessoal.
+
+322
+00:18:23.160 --> 00:18:25.160
+Porém, nós provavelmente quebramos
+
+323
+00:18:25.160 --> 00:18:27.160
+algumas coisas aqui
+
+324
+00:18:27.160 --> 00:18:30.160
+no nosso projeto de API.
+
+325
+00:18:30.160 --> 00:18:31.160
+Nós vamos fazer o seguinte,
+
+326
+00:18:31.160 --> 00:18:33.160
+nós vamos dar um Rebuild
+
+327
+00:18:33.160 --> 00:18:35.160
+e vamos ver,
+
+328
+00:18:35.160 --> 00:18:37.160
+e vamos verificar onde temos falhas.
+
+329
+00:18:40.160 --> 00:18:42.160
+Temos aqui...
+
+330
+00:18:43.160 --> 00:18:46.160
+Ah, nós esquecemos de remover as Extensions, certo?
+
+331
+00:18:46.160 --> 00:18:47.160
+Agora nós não precisamos mais
+
+332
+00:18:47.160 --> 00:18:48.160
+desse diretório Extensions aqui
+
+333
+00:18:48.160 --> 00:18:50.160
+no nosso projeto de API.
+
+334
+00:18:51.160 --> 00:18:53.160
+Nós vamos deletar.
+
+335
+00:18:53.160 --> 00:18:54.160
+Nós precisamos também adicionar
+
+336
+00:18:54.160 --> 00:18:57.160
+um Project Reference aqui no nosso API.
+
+337
+00:18:58.160 --> 00:19:00.160
+Apontando para o nosso projeto de messaging.
+
+338
+00:19:01.160 --> 00:19:02.160
+Perfeito.
+
+339
+00:19:03.160 --> 00:19:05.160
+Vamos dar um Rebuild na Solution.
+
+340
+00:19:06.160 --> 00:19:09.160
+Vamos verificar onde nós temos problemas aqui.
+
+341
+00:19:10.160 --> 00:19:13.160
+Temos aqui um Policies que não foi encontrado,
+
+342
+00:19:13.160 --> 00:19:16.160
+justamente porque ele está lá no nosso projeto
+
+343
+00:19:16.160 --> 00:19:18.160
+de InfraMessage.
+
+344
+00:19:19.160 --> 00:19:20.160
+Agora vamos remover
+
+345
+00:19:20.160 --> 00:19:23.160
+e ordenar os Usings da nossa classe.
+
+346
+00:19:24.160 --> 00:19:25.160
+Perfeito.
+
+347
+00:19:26.160 --> 00:19:27.160
+Vamos para o ErrorList,
+
+348
+00:19:27.160 --> 00:19:28.160
+vamos dar um Rebuild
+
+349
+00:19:28.160 --> 00:19:30.160
+e ver se temos algum outro erro.
+
+350
+00:19:33.160 --> 00:19:34.160
+Temos outro erro aqui,
+
+351
+00:19:34.160 --> 00:19:36.160
+agora nos nossos projetos individualmente,
+
+352
+00:19:36.160 --> 00:19:39.160
+também referenciando o JSON Snack Case Policy.
+
+353
+00:19:40.160 --> 00:19:41.160
+Somente mudar o Using.
+
+354
+00:19:41.160 --> 00:19:43.160
+Vamos remover o Using
+
+355
+00:19:43.160 --> 00:19:45.160
+que nós não estamos utilizando mais.
+
+356
+00:19:46.160 --> 00:19:49.160
+Novamente, vamos dar um Rebuild na nossa Solution.
+
+357
+00:19:51.160 --> 00:19:52.160
+E pessoal, pronto.
+
+358
+00:19:52.160 --> 00:19:54.160
+Nós não temos mais nenhum erro.
+
+359
+00:19:54.160 --> 00:19:55.160
+Perfeito.
+
+360
+00:19:55.160 --> 00:19:57.160
+Então agora o nosso projeto InfraMessage
+
+361
+00:19:58.160 --> 00:20:00.160
+já possui uma Policy
+
+362
+00:20:00.160 --> 00:20:02.160
+que transforma todas as propriedades
+
+363
+00:20:02.160 --> 00:20:04.160
+em Snack Case.
+
+364
+00:20:04.160 --> 00:20:06.160
+O que nós fazemos com isso agora, pessoal?
+
+365
+00:20:07.160 --> 00:20:10.160
+Basta nós criarmos o seguinte.
+
+366
+00:20:12.160 --> 00:20:13.160
+Basta nós criarmos
+
+367
+00:20:13.160 --> 00:20:15.160
+algumas configurações
+
+368
+00:20:15.160 --> 00:20:16.160
+para transformar
+
+369
+00:20:17.160 --> 00:20:19.160
+esse JSON
+
+370
+00:20:21.160 --> 00:20:23.160
+em Snack Case.
+
+371
+00:20:23.160 --> 00:20:25.160
+Então, se nós olharmos aqui no Serialize,
+
+372
+00:20:25.160 --> 00:20:29.160
+no Método Serialize to UTF-8,
+
+373
+00:20:29.160 --> 00:20:31.160
+nós veremos que nós podemos passar
+
+374
+00:20:32.160 --> 00:20:35.160
+um JSON Serializer Options.
+
+375
+00:20:35.160 --> 00:20:36.160
+Então, vamos chamar aqui Options,
+
+376
+00:20:36.160 --> 00:20:39.160
+na verdade, JSON Options,
+
+377
+00:20:39.160 --> 00:20:40.160
+para ficar mais claro.
+
+378
+00:20:40.160 --> 00:20:45.160
+Vamos dar um new JSON Serializer Options.
+
+379
+00:20:46.160 --> 00:20:48.160
+Vamos verificar aqui
+
+380
+00:20:50.160 --> 00:20:53.160
+se nós temos a propriedade Policy.
+
+381
+00:20:53.160 --> 00:20:55.160
+Temos aqui Property Name Policy.
+
+382
+00:20:55.160 --> 00:21:00.160
+Nós vamos chamar o nosso new JSON.
+
+383
+00:21:00.160 --> 00:21:02.160
+Qual que é o nome da nossa Policy?
+
+384
+00:21:02.160 --> 00:21:04.160
+JSON Snack Case Policy.
+
+385
+00:21:04.160 --> 00:21:07.160
+New JSON Snack Case Policy.
+
+386
+00:21:08.160 --> 00:21:09.160
+Perfeito.
+
+387
+00:21:09.160 --> 00:21:11.160
+E agora basta nós passarmos esses Options
+
+388
+00:21:11.160 --> 00:21:14.160
+para o nosso Serialize to UTF-8.
+
+389
+00:21:15.160 --> 00:21:18.160
+Pessoal, é isso que nós precisamos.
+
+390
+00:21:18.160 --> 00:21:20.160
+Porém, lembrei aqui de um detalhe
+
+391
+00:21:20.160 --> 00:21:22.160
+que nós já estávamos esquecendo
+
+392
+00:21:22.160 --> 00:21:23.160
+que pode acontecer,
+
+393
+00:21:23.160 --> 00:21:24.160
+porém, que é muito importante
+
+394
+00:21:24.160 --> 00:21:25.160
+que não seja esquecido.
+
+395
+00:21:26.160 --> 00:21:28.160
+Sempre que nós publicamos uma mensagem
+
+396
+00:21:28.160 --> 00:21:29.160
+através de um canal,
+
+397
+00:21:31.160 --> 00:21:32.160
+o RabbitMQ,
+
+398
+00:21:32.160 --> 00:21:34.160
+a Library, na verdade, do RabbitMQ
+
+399
+00:21:34.160 --> 00:21:35.160
+vai enviar a mensagem,
+
+400
+00:21:35.160 --> 00:21:36.160
+porém, por default,
+
+401
+00:21:36.160 --> 00:21:38.160
+ela não vai esperar por uma confirmação.
+
+402
+00:21:38.160 --> 00:21:40.160
+Ela vai sair do método,
+
+403
+00:21:40.160 --> 00:21:42.160
+mas pode ser que por algum motivo,
+
+404
+00:21:42.160 --> 00:21:44.160
+algum problema na rede,
+
+405
+00:21:44.160 --> 00:21:46.160
+essa mensagem não chegue
+
+406
+00:21:46.160 --> 00:21:47.160
+até o RabbitMQ
+
+407
+00:21:47.160 --> 00:21:49.160
+e nós perderemos a mensagem
+
+408
+00:21:49.160 --> 00:21:51.160
+e nós nem saberemos o porquê.
+
+409
+00:21:51.160 --> 00:21:54.160
+Então, é imprescindível
+
+410
+00:21:54.160 --> 00:21:58.160
+que nós chamemos aqui no nosso Channel
+
+411
+00:21:58.160 --> 00:22:04.160
+o método WaitForConfirmsRty.
+
+412
+00:22:04.160 --> 00:22:06.160
+A não ser que nós queiramos, de fato,
+
+413
+00:22:06.160 --> 00:22:08.160
+para ganharem performance
+
+414
+00:22:08.160 --> 00:22:09.160
+e ganhar muito
+
+415
+00:22:09.160 --> 00:22:11.160
+e o cliente não espere
+
+416
+00:22:11.160 --> 00:22:12.160
+por uma confirmação.
+
+417
+00:22:12.160 --> 00:22:16.160
+Pode ter circunstâncias, ocasiões
+
+418
+00:22:16.160 --> 00:22:19.160
+em que isso seja desejado, pessoal.
+
+419
+00:22:19.160 --> 00:22:21.160
+Então, às vezes, são eventos
+
+420
+00:22:21.160 --> 00:22:25.160
+que se nós perdermos um ou dois
+
+421
+00:22:25.160 --> 00:22:26.160
+ou dezenas de eventos
+
+422
+00:22:26.160 --> 00:22:28.160
+não vai fazer muita diferença.
+
+423
+00:22:28.160 --> 00:22:30.160
+Às vezes, nós estamos trabalhando aí
+
+424
+00:22:30.160 --> 00:22:32.160
+com IoT,
+
+425
+00:22:32.160 --> 00:22:34.160
+nós temos ali eventos sendo recebidos
+
+426
+00:22:34.160 --> 00:22:36.160
+em real time,
+
+427
+00:22:36.160 --> 00:22:37.160
+então, muitas vezes,
+
+428
+00:22:37.160 --> 00:22:39.160
+perder um ou dois eventos
+
+429
+00:22:39.160 --> 00:22:40.160
+não vai fazer muita diferença.
+
+430
+00:22:40.160 --> 00:22:41.160
+Porém, nesse caso aqui,
+
+431
+00:22:41.160 --> 00:22:42.160
+nós queremos garantir
+
+432
+00:22:42.160 --> 00:22:43.160
+que todos os eventos
+
+433
+00:22:43.160 --> 00:22:45.160
+cheguem ao RabbitMQ.
+
+434
+00:22:45.160 --> 00:22:46.160
+E para isso funcionar,
+
+435
+00:22:46.160 --> 00:22:48.160
+o nosso Channel,
+
+436
+00:22:48.160 --> 00:22:50.160
+ele tem que ser configurado
+
+437
+00:22:50.160 --> 00:22:54.160
+para esperar por uma confirmação.
+
+438
+00:22:54.160 --> 00:22:55.160
+Então, antes de nós darmos
+
+439
+00:22:55.160 --> 00:22:56.160
+um Basic Publish,
+
+440
+00:22:56.160 --> 00:22:59.160
+nós precisamos dizer para o Channel
+
+441
+00:22:59.160 --> 00:23:00.160
+que nós vamos precisar
+
+442
+00:23:00.160 --> 00:23:02.160
+de uma confirmação.
+
+443
+00:23:02.160 --> 00:23:03.160
+Beleza?
+
+444
+00:23:03.160 --> 00:23:05.160
+Porém, essa configuração aqui,
+
+445
+00:23:05.160 --> 00:23:06.160
+ela não deve ser feita
+
+446
+00:23:06.160 --> 00:23:08.160
+para todas as vezes
+
+447
+00:23:08.160 --> 00:23:10.160
+que nós publicarmos uma mensagem.
+
+448
+00:23:10.160 --> 00:23:11.160
+Então, o que nós vamos fazer
+
+449
+00:23:11.160 --> 00:23:16.160
+é remover esse Confirm Select daqui
+
+450
+00:23:16.160 --> 00:23:18.160
+e quando nós estivermos configurando
+
+451
+00:23:18.160 --> 00:23:19.160
+o nosso Model,
+
+452
+00:23:19.160 --> 00:23:21.160
+o nosso Channel aqui,
+
+453
+00:23:21.160 --> 00:23:22.160
+para ser recebido
+
+454
+00:23:22.160 --> 00:23:25.160
+através do nosso Service Provider,
+
+455
+00:23:25.160 --> 00:23:26.160
+nós vamos configurar
+
+456
+00:23:26.160 --> 00:23:29.160
+para que ele já automaticamente
+
+457
+00:23:29.160 --> 00:23:31.160
+chame esse Confirm Select.
+
+458
+00:23:31.160 --> 00:23:32.160
+Beleza?
+
+459
+00:23:32.160 --> 00:23:33.160
+Então, sempre que nós recebermos
+
+460
+00:23:33.160 --> 00:23:34.160
+o Model aqui,
+
+461
+00:23:34.160 --> 00:23:35.160
+nós já sabemos
+
+462
+00:23:35.160 --> 00:23:36.160
+que ele já vai estar
+
+463
+00:23:36.160 --> 00:23:37.160
+com essa configuração
+
+464
+00:23:37.160 --> 00:23:38.160
+de Confirm Select.
+
+465
+00:23:38.160 --> 00:23:39.160
+Então é isso, pessoal.
+
+466
+00:23:39.160 --> 00:23:42.160
+O nosso método Send Message Async
+
+467
+00:23:42.160 --> 00:23:43.160
+já foi criado.
+
+468
+00:23:43.160 --> 00:23:44.160
+São vários detalhes,
+
+469
+00:23:44.160 --> 00:23:46.160
+porém, deem uma revisada
+
+470
+00:23:46.160 --> 00:23:47.160
+aqui nesse código
+
+471
+00:23:47.160 --> 00:23:48.160
+que vocês vão ver
+
+472
+00:23:48.160 --> 00:23:50.160
+que não é nada tão complexo.
+
+473
+00:23:50.160 --> 00:23:52.160
+Nós trataremos das questões
+
+474
+00:23:52.160 --> 00:23:55.160
+de Channels e de Connections
+
+475
+00:23:55.160 --> 00:23:56.160
+quando nós estivermos
+
+476
+00:23:56.160 --> 00:23:58.160
+configurando as injeções de dependência.
+
+477
+00:23:58.160 --> 00:23:59.160
+Tá bom?
+
+478
+00:23:59.160 --> 00:24:00.160
+Nós vamos, pessoal,
+
+479
+00:24:00.160 --> 00:24:01.160
+na próxima aula,
+
+480
+00:24:01.160 --> 00:24:02.160
+criar um teste unitário
+
+481
+00:24:02.160 --> 00:24:03.160
+assim como nós fizemos
+
+482
+00:24:03.160 --> 00:24:05.160
+para o nosso Storage Service,
+
+483
+00:24:05.160 --> 00:24:07.160
+um teste unitário temporário
+
+484
+00:24:07.160 --> 00:24:08.160
+só para nós verificarmos
+
+485
+00:24:08.160 --> 00:24:09.160
+se esse método
+
+486
+00:24:09.160 --> 00:24:10.160
+Send Message Async
+
+487
+00:24:10.160 --> 00:24:13.160
+está, de fato, enviando mensagens
+
+488
+00:24:13.160 --> 00:24:15.160
+lá para o nosso Wrapped MQ.
+
+489
+00:24:15.160 --> 00:24:16.160
+Beleza? Nós faremos isso
+
+490
+00:24:16.160 --> 00:24:17.160
+na próxima aula.
+
+491
+00:24:17.160 --> 00:24:19.160
+Depois nós removeremos esses testes.
+
+492
+00:24:19.160 --> 00:24:21.160
+Nós não faremos testes de integração
+
+493
+00:24:21.160 --> 00:24:22.160
+pelo mesmo motivo
+
+494
+00:24:22.160 --> 00:24:23.160
+que nós não fizemos
+
+495
+00:24:23.160 --> 00:24:24.160
+para o Storage Service,
+
+496
+00:24:24.160 --> 00:24:26.160
+porque nós não temos
+
+497
+00:24:26.160 --> 00:24:29.160
+nenhum Package
+
+498
+00:24:29.160 --> 00:24:33.160
+que pode o Wrapped MQ em memória.
+
+499
+00:24:33.160 --> 00:24:34.160
+Então, não faz sentido
+
+500
+00:24:34.160 --> 00:24:35.160
+nós criarmos os testes de integração
+
+501
+00:24:35.160 --> 00:24:38.160
+mocando o Channel do Wrapped MQ.
+
+502
+00:24:38.160 --> 00:24:39.160
+Né, pessoal?
+
+503
+00:24:39.160 --> 00:24:40.160
+Não faz o menor sentido.
+
+504
+00:24:40.160 --> 00:24:42.160
+E nós vamos fazer esse teste,
+
+505
+00:24:42.160 --> 00:24:44.160
+na verdade, lá no End-to-End.
+
+506
+00:24:44.160 --> 00:24:45.160
+Então, no End-to-End
+
+507
+00:24:45.160 --> 00:24:46.160
+onde nós estamos subindo
+
+508
+00:24:46.160 --> 00:24:48.160
+um monte de dados no Docker,
+
+509
+00:24:48.160 --> 00:24:49.160
+nós vamos subir também
+
+510
+00:24:49.160 --> 00:24:51.160
+o Wrapped MQ no Docker
+
+511
+00:24:51.160 --> 00:24:53.160
+para os testes End-to-End.
+
+512
+00:24:53.160 --> 00:24:54.160
+E, assim, nós conseguimos
+
+513
+00:24:54.160 --> 00:24:56.160
+fazer o teste de ponta a ponta.
+
+514
+00:24:56.160 --> 00:24:58.160
+Então, espero que vocês tenham gostado.
+
+515
+00:24:58.160 --> 00:25:00.160
+Vejo vocês na próxima aula.
+

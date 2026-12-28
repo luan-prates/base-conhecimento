@@ -1,0 +1,2974 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:02.700
+Olá, sejam muito bem-vindos a mais uma aula aqui do nosso curso.
+
+2
+00:00:02.700 --> 00:00:06.700
+Nós já criamos os nossos consumidores relacionados aos eventos de gênero,
+
+3
+00:00:06.700 --> 00:00:09.000
+nós já testamos, tudo está funcionando,
+
+4
+00:00:09.000 --> 00:00:11.700
+porém, se nós subirmos a nossa aplicação
+
+5
+00:00:11.700 --> 00:00:15.700
+e apontarmos de fato para a nossa API do Admin do Catálogo de Vídeos,
+
+6
+00:00:15.700 --> 00:00:19.700
+nós veremos que não vai funcionar, porque tem uma peça fundamental
+
+7
+00:00:19.700 --> 00:00:23.200
+que nós ainda não desenvolvemos, que é a parte de autenticação.
+
+8
+00:00:23.200 --> 00:00:27.200
+A API do Admin do Catálogo de Vídeos espera que cada requisição
+
+9
+00:00:27.400 --> 00:00:30.400
+esteja autenticada com um access token válido.
+
+10
+00:00:30.400 --> 00:00:33.400
+Portanto, nós vamos precisar modificar aqui o nosso client
+
+11
+00:00:33.400 --> 00:00:36.900
+para que antes de cada requisição ser enviada,
+
+12
+00:00:36.900 --> 00:00:38.900
+seja obtido um access token
+
+13
+00:00:38.900 --> 00:00:43.900
+e esse access token seja enviado no header dessa requisição.
+
+14
+00:00:43.900 --> 00:00:46.400
+Relembrando, para obter um access token,
+
+15
+00:00:46.400 --> 00:00:50.400
+nós precisamos utilizar aqui esse endpoint lá do Keycloak,
+
+16
+00:00:50.400 --> 00:00:52.400
+nós referenciamos o nome do Realm
+
+17
+00:00:52.600 --> 00:00:58.600
+e utilizamos a rota protocol openid.connect-token.
+
+18
+00:00:58.600 --> 00:01:00.600
+Nós obtemos a resposta dessa forma,
+
+19
+00:01:00.600 --> 00:01:06.100
+um access token expires in refresh token e assim por diante.
+
+20
+00:01:06.100 --> 00:01:08.600
+Nós precisamos também passar as credenciais, claro,
+
+21
+00:01:08.600 --> 00:01:12.100
+nós precisamos passar o range type, client ID, client secret,
+
+22
+00:01:12.100 --> 00:01:14.100
+username e password.
+
+23
+00:01:14.100 --> 00:01:16.100
+Então, nós vamos criar aqui passo a passo,
+
+24
+00:01:16.100 --> 00:01:18.100
+já adianto que essa será uma aula longa,
+
+25
+00:01:18.100 --> 00:01:23.100
+nós temos aqui muito a ser criado, a ser executado,
+
+26
+00:01:23.100 --> 00:01:26.100
+então, conto aí com a sua atenção
+
+27
+00:01:26.100 --> 00:01:28.100
+e nós iremos criar passo a passo
+
+28
+00:01:28.100 --> 00:01:31.100
+para que você entenda tudo direitinho, beleza?
+
+29
+00:01:31.100 --> 00:01:32.100
+Vamos lá.
+
+30
+00:01:32.100 --> 00:01:34.100
+O primeiro passo que nós faremos aqui
+
+31
+00:01:34.100 --> 00:01:36.100
+é modificarmos os nossos testes.
+
+32
+00:01:36.100 --> 00:01:39.100
+Nós precisamos entender como o nosso client,
+
+33
+00:01:39.100 --> 00:01:42.100
+como os nossos consumidores agora devem se comportar.
+
+34
+00:01:42.100 --> 00:01:45.100
+Então, eu vou abrir aqui a pasta de testes,
+
+35
+00:01:45.100 --> 00:01:47.100
+vou abrir os nossos testes end-to-end.
+
+36
+00:01:47.100 --> 00:01:49.100
+Aqui em consumer, genre,
+
+37
+00:01:49.100 --> 00:01:51.100
+nós temos os testes que nós criamos
+
+38
+00:01:51.100 --> 00:01:54.100
+para os consumidores de gênero, certo?
+
+39
+00:01:54.100 --> 00:01:57.100
+E bom, a primeira coisa que nós iremos alterar aqui
+
+40
+00:01:57.100 --> 00:01:59.100
+é para o primeiro método de teste,
+
+41
+00:01:59.100 --> 00:02:03.100
+onde nós testamos uma operação de criação ou leitura.
+
+42
+00:02:03.100 --> 00:02:05.100
+E aqui no nosso mock server,
+
+43
+00:02:05.100 --> 00:02:09.100
+quando nós configuramos ele para responder uma resposta,
+
+44
+00:02:09.100 --> 00:02:11.100
+um response mockado,
+
+45
+00:02:11.100 --> 00:02:13.100
+nós utilizamos aqui algumas condições,
+
+46
+00:02:13.100 --> 00:02:15.100
+que é o path e o método get.
+
+47
+00:02:15.100 --> 00:02:17.100
+Porém, nós iremos adicionar uma outra condição,
+
+48
+00:02:17.100 --> 00:02:19.100
+que vai ser o seguinte, com header.
+
+49
+00:02:19.100 --> 00:02:21.100
+O que significa?
+
+50
+00:02:21.100 --> 00:02:23.100
+Significa que nós obteremos uma resposta
+
+51
+00:02:23.100 --> 00:02:26.100
+simplesmente quando nós tivermos um header específico.
+
+52
+00:02:26.100 --> 00:02:28.100
+E o header que nós estamos buscando
+
+53
+00:02:28.100 --> 00:02:32.100
+é o header authorization com um bare token.
+
+54
+00:02:32.100 --> 00:02:34.100
+E aqui no caso eu coloquei um asterisco
+
+55
+00:02:34.100 --> 00:02:36.100
+para indicar que pode ser qualquer coisa.
+
+56
+00:02:36.100 --> 00:02:39.100
+O que importa é que o header seja authorization
+
+57
+00:02:39.100 --> 00:02:42.100
+e que o valor comece com bare, espaço,
+
+58
+00:02:42.100 --> 00:02:44.100
+e aí nós teremos o nosso access token, tá?
+
+59
+00:02:44.100 --> 00:02:46.100
+Então, é isso que nós vamos verificar.
+
+60
+00:02:46.100 --> 00:02:49.100
+Para melhorar um pouco a visualização aqui,
+
+61
+00:02:49.100 --> 00:02:51.100
+e para nós termos,
+
+62
+00:02:51.100 --> 00:02:54.100
+para nós conseguirmos referenciar esse request aqui
+
+63
+00:02:54.100 --> 00:02:55.100
+de uma forma mais fácil,
+
+64
+00:02:55.100 --> 00:02:57.100
+você já vai entender o porquê,
+
+65
+00:02:57.100 --> 00:03:02.100
+eu vou criar uma variável admin.catalog.request,
+
+66
+00:03:02.100 --> 00:03:04.100
+que vai obter esse valor,
+
+67
+00:03:04.100 --> 00:03:06.100
+vai receber, né, esse valor,
+
+68
+00:03:06.100 --> 00:03:09.100
+e que nós vamos referenciá-lo aqui, beleza?
+
+69
+00:03:09.100 --> 00:03:13.100
+E nós vamos extrair também o response para uma variável.
+
+70
+00:03:13.100 --> 00:03:18.100
+admin.catalog.response, perfeito.
+
+71
+00:03:18.100 --> 00:03:20.100
+E vamos referenciá-la aqui.
+
+72
+00:03:21.100 --> 00:03:22.100
+Ótimo.
+
+73
+00:03:22.100 --> 00:03:25.100
+Nós já temos aqui já o nosso ajuste no request,
+
+74
+00:03:25.100 --> 00:03:27.100
+e uma coisa interessante que eu não mostrei
+
+75
+00:03:27.100 --> 00:03:29.100
+é que nós conseguimos fazer algumas verificações
+
+76
+00:03:29.100 --> 00:03:31.100
+utilizando esse mock server.
+
+77
+00:03:31.100 --> 00:03:33.100
+Nós conseguimos verificar, por exemplo,
+
+78
+00:03:33.100 --> 00:03:36.100
+se esse request, ele de fato foi invocado
+
+79
+00:03:36.100 --> 00:03:37.100
+durante a execução desse teste.
+
+80
+00:03:37.100 --> 00:03:39.100
+Para que a gente consiga fazer isso,
+
+81
+00:03:39.100 --> 00:03:41.100
+nós vamos ter que utilizar os logs
+
+82
+00:03:41.100 --> 00:03:43.100
+que são fornecidos pelo mock server.
+
+83
+00:03:43.100 --> 00:03:45.100
+Quando nós utilizamos o mock server,
+
+84
+00:03:45.100 --> 00:03:48.100
+cada requisição que acontece,
+
+85
+00:03:48.100 --> 00:03:50.100
+que o mock server entrega uma resposta,
+
+86
+00:03:50.100 --> 00:03:53.100
+ele deixa registrado um conjunto de logs, tá?
+
+87
+00:03:53.100 --> 00:03:55.100
+Então, nós conseguimos utilizar esses logs
+
+88
+00:03:55.100 --> 00:03:58.100
+para verificar se uma requisição foi chamada,
+
+89
+00:03:58.100 --> 00:04:00.100
+quais foram os parâmetros e assim por diante.
+
+90
+00:04:00.100 --> 00:04:02.100
+E aqui nós vamos verificar simplesmente
+
+91
+00:04:02.100 --> 00:04:05.100
+se esse request aqui foi realizado.
+
+92
+00:04:05.100 --> 00:04:07.100
+Então, nós fazemos da seguinte forma.
+
+93
+00:04:07.100 --> 00:04:09.100
+Nós vamos colocar aqui no final mock server,
+
+94
+00:04:09.100 --> 00:04:11.100
+ponto find log entries,
+
+95
+00:04:11.100 --> 00:04:14.100
+ou seja, encontre os registros de log,
+
+96
+00:04:14.100 --> 00:04:16.100
+e que nós podemos passar um request matcher,
+
+97
+00:04:16.100 --> 00:04:19.100
+que no nosso caso é esse admin catalog request.
+
+98
+00:04:19.100 --> 00:04:22.100
+Beleza, então ele vai encontrar todas as entradas
+
+99
+00:04:22.100 --> 00:04:25.100
+de logs para esse request específico,
+
+100
+00:04:25.100 --> 00:04:29.100
+e nós esperamos que haja exatamente um.
+
+101
+00:04:29.100 --> 00:04:33.100
+Então, para cada request tem uma entrada de log, beleza?
+
+102
+00:04:33.100 --> 00:04:37.100
+Então, se for encontrada uma entrada de log
+
+103
+00:04:38.100 --> 00:04:40.100
+para esse request específico,
+
+104
+00:04:40.100 --> 00:04:43.100
+significa que houve uma requisição para o Wiremock
+
+105
+00:04:43.100 --> 00:04:46.100
+com esse request e foi entregue uma resposta.
+
+106
+00:04:46.100 --> 00:04:48.100
+Beleza, é isso que nós precisamos.
+
+107
+00:04:48.100 --> 00:04:51.100
+Porém, nós queremos também garantir
+
+108
+00:04:51.100 --> 00:04:55.100
+que o nosso Wiremock, ele entrega uma resposta
+
+109
+00:04:55.100 --> 00:04:59.100
+quando foi realizada uma chamada
+
+110
+00:04:59.100 --> 00:05:02.100
+para obteção de waxes token, tá?
+
+111
+00:05:02.100 --> 00:05:03.100
+Como nós vamos fazer isso?
+
+112
+00:05:03.100 --> 00:05:07.100
+Bom, primeiro nós teremos aqui um request,
+
+113
+00:05:07.100 --> 00:05:09.100
+que eu vou copiar e vou já deixar aqui
+
+114
+00:05:09.100 --> 00:05:11.100
+para ficar um pouco mais fácil, tá?
+
+115
+00:05:11.100 --> 00:05:14.100
+E vai ser o nosso alpha request, beleza?
+
+116
+00:05:14.100 --> 00:05:17.100
+Esse request, ele vai ser no path protocol
+
+117
+00:05:17.100 --> 00:05:19.100
+openidconnect token.
+
+118
+00:05:19.100 --> 00:05:21.100
+Eu coloquei novamente esse asterisco aqui
+
+119
+00:05:21.100 --> 00:05:24.100
+para indicar que pode ter mais coisas aqui antes, tá?
+
+120
+00:05:24.100 --> 00:05:27.100
+Mas o que importa é que o path termine com protocol
+
+121
+00:05:27.100 --> 00:05:30.100
+openidconnect token, que é exatamente
+
+122
+00:05:30.100 --> 00:05:34.100
+esse path que nós estamos utilizando aqui no Kiklowk.
+
+123
+00:05:34.100 --> 00:05:37.100
+E bom, nós vamos verificar como nós conseguimos
+
+124
+00:05:37.100 --> 00:05:39.100
+retornar uma resposta para esse alpha request,
+
+125
+00:05:39.100 --> 00:05:41.100
+mas o que importa é que no final
+
+126
+00:05:41.100 --> 00:05:44.100
+nós queremos garantir que tenha sido realizada
+
+127
+00:05:44.100 --> 00:05:49.100
+uma chamada com esse request, melhor dizendo,
+
+128
+00:05:49.100 --> 00:05:52.100
+e deve ser exatamente igual a 1, tá?
+
+129
+00:05:52.100 --> 00:05:56.100
+Então, exatamente uma chamada de autenticação.
+
+130
+00:05:56.100 --> 00:05:59.100
+Beleza, agora nós precisamos configurar a resposta
+
+131
+00:05:59.100 --> 00:06:02.100
+para o nosso processo de autenticação.
+
+132
+00:06:02.100 --> 00:06:05.100
+Porém, nós sabemos que esse processo de autenticação,
+
+133
+00:06:05.100 --> 00:06:08.100
+ele vai acontecer para todas as nossas chamadas.
+
+134
+00:06:08.100 --> 00:06:10.100
+Todas as chamadas que nós fizermos
+
+135
+00:06:10.100 --> 00:06:11.100
+para o Admin Catalogo de Vídeos
+
+136
+00:06:11.100 --> 00:06:13.100
+precisam desse processo de autenticação.
+
+137
+00:06:13.100 --> 00:06:16.100
+Então, nós vamos remover esse alpha request
+
+138
+00:06:16.100 --> 00:06:19.100
+para um lugar mais próprio e compartilhado,
+
+139
+00:06:19.100 --> 00:06:22.100
+porque para os nossos próximos consumidores
+
+140
+00:06:22.100 --> 00:06:25.100
+nós iremos utilizar esse mesmo alpha request.
+
+141
+00:06:25.100 --> 00:06:26.100
+Então, vamos lá.
+
+142
+00:06:26.100 --> 00:06:29.100
+Eu vou copiar aqui, vou até remover essa parte.
+
+143
+00:06:29.100 --> 00:06:31.100
+Eu vou navegar até
+
+144
+00:06:31.100 --> 00:06:35.100
+Django Consumer Test Feature, Django Test Feature Base
+
+145
+00:06:35.100 --> 00:06:39.100
+e até Feature Base, que é a nossa feature aí
+
+146
+00:06:39.100 --> 00:06:41.100
+no mais alto nível, né,
+
+147
+00:06:41.100 --> 00:06:44.100
+que ela é compartilhada com todas as demais features.
+
+148
+00:06:44.100 --> 00:06:47.100
+Todas as demais features dos nossos testes
+
+149
+00:06:47.100 --> 00:06:48.100
+utilizam essa Feature Base.
+
+150
+00:06:48.100 --> 00:06:50.100
+Então, vamos lá.
+
+151
+00:06:50.100 --> 00:06:54.100
+Nós teremos aqui agora um private region-only
+
+152
+00:06:54.100 --> 00:06:56.100
+IRequestBuilder,
+
+153
+00:06:56.100 --> 00:06:58.100
+que nós iremos chamar aqui de
+
+154
+00:06:58.100 --> 00:07:01.100
+AlphRequestBuilder.
+
+155
+00:07:01.100 --> 00:07:04.100
+Opa, eu acabei executando a aplicação aqui sem querer,
+
+156
+00:07:04.100 --> 00:07:07.100
+fazendo build, né. Então, deixa eu fechar.
+
+157
+00:07:07.100 --> 00:07:11.100
+AlphRequestBuilder, mock.
+
+158
+00:07:11.100 --> 00:07:13.100
+Vamos deixar dessa forma aqui.
+
+159
+00:07:13.100 --> 00:07:16.100
+E nós iremos atribuir o request create
+
+160
+00:07:16.100 --> 00:07:19.100
+com o path da forma como nós definimos para a autenticação.
+
+161
+00:07:19.100 --> 00:07:22.100
+Bom, nós precisamos referenciar esse request aqui
+
+162
+00:07:22.100 --> 00:07:24.100
+fora da nossa feature, né, nos nossos testes.
+
+163
+00:07:24.100 --> 00:07:27.100
+Então, nós vamos criar uma propriedade pública
+
+164
+00:07:27.100 --> 00:07:30.100
+que vai expor esse BuilderMock
+
+165
+00:07:30.100 --> 00:07:32.100
+que nós acabamos de criar.
+
+166
+00:07:32.100 --> 00:07:35.100
+Então, vamos criar dessa forma aqui, AlphRequestBuilderMock.
+
+167
+00:07:35.100 --> 00:07:37.100
+Dessa forma, aqui nos nossos testes,
+
+168
+00:07:37.100 --> 00:07:39.100
+nós já conseguimos fazer da seguinte forma.
+
+169
+00:07:39.100 --> 00:07:41.100
+Nós conseguimos aqui referenciar
+
+170
+00:07:41.100 --> 00:07:45.100
+Feature.AlphRequestBuilderMock.
+
+171
+00:07:45.100 --> 00:07:48.100
+Perfeito, vamos voltar aqui no nosso Feature Base.
+
+172
+00:07:48.100 --> 00:07:50.100
+Agora, nós precisamos criar um método
+
+173
+00:07:50.100 --> 00:07:53.100
+que eu vou chamar aqui de ConfigureGetTokenMock.
+
+174
+00:07:53.100 --> 00:07:56.100
+Então, deixa eu criar já esse método. Beleza.
+
+175
+00:07:56.100 --> 00:07:59.100
+E a ideia é que a gente receba uma instância
+
+176
+00:07:59.100 --> 00:08:03.100
+do nosso servidor, do nosso WireMockServer,
+
+177
+00:08:03.100 --> 00:08:05.100
+e a gente faça a configuração
+
+178
+00:08:05.100 --> 00:08:07.100
+da resposta do GetAccessToken
+
+179
+00:08:07.100 --> 00:08:10.100
+sempre que nós recebermos esse request específico.
+
+180
+00:08:10.100 --> 00:08:12.100
+Nós teremos o seguinte.
+
+181
+00:08:12.100 --> 00:08:13.100
+Primeiro, nós vamos configurar a resposta
+
+182
+00:08:13.100 --> 00:08:15.100
+que nós esperamos entregar.
+
+183
+00:08:15.100 --> 00:08:18.100
+Então, o nosso AlphResponse, ele vai ser o seguinte.
+
+184
+00:08:18.100 --> 00:08:21.100
+Nós vamos utilizar, por enquanto, um tipo anônimo.
+
+185
+00:08:21.100 --> 00:08:24.100
+E nós teremos aqui primeiro um AccessToken.
+
+186
+00:08:24.100 --> 00:08:26.100
+Nós temos esse AccessToken aqui,
+
+187
+00:08:26.100 --> 00:08:27.100
+então vamos colocá-lo.
+
+188
+00:08:27.100 --> 00:08:29.100
+AccessToken, beleza.
+
+189
+00:08:29.100 --> 00:08:31.100
+E aqui nós podemos colocar qualquer coisa,
+
+190
+00:08:31.100 --> 00:08:34.100
+porque é só para teste mesmo, só para o nosso mock.
+
+191
+00:08:34.100 --> 00:08:38.100
+Então, eu vou colocar aqui AccessToken.JWT.
+
+192
+00:08:38.100 --> 00:08:40.100
+E uma outra propriedade importante
+
+193
+00:08:40.100 --> 00:08:43.100
+que nós iremos utilizar vai ser o ExpiresIn.
+
+194
+00:08:43.100 --> 00:08:44.100
+Então, vamos utilizá-la também.
+
+195
+00:08:44.100 --> 00:08:47.100
+Daqui a pouco você vai entender o porquê.
+
+196
+00:08:47.100 --> 00:08:49.100
+Talvez nas próximas aulas,
+
+197
+00:08:49.100 --> 00:08:51.100
+nós vamos utilizar aqui o ExpiresIn.
+
+198
+00:08:51.100 --> 00:08:53.100
+E nós vamos colocar um valor aqui de 300,
+
+199
+00:08:53.100 --> 00:08:55.100
+que seriam 5 minutos.
+
+200
+00:08:55.100 --> 00:08:59.100
+Beleza, temos aqui o nosso response.
+
+201
+00:08:59.100 --> 00:09:01.100
+Agora, nós vamos fazer o seguinte.
+
+202
+00:09:01.100 --> 00:09:04.100
+Nós vamos primeiro criar,
+
+203
+00:09:04.100 --> 00:09:06.100
+serializar, melhor dizendo,
+
+204
+00:09:06.100 --> 00:09:09.100
+esse AlphResponse, porque a nossa API, é claro,
+
+205
+00:09:09.100 --> 00:09:11.100
+entrega um JSON.
+
+206
+00:09:11.100 --> 00:09:14.100
+Então, nós teremos aqui essa serialização.
+
+207
+00:09:14.100 --> 00:09:16.100
+E a serialização que nós iremos utilizar
+
+208
+00:09:16.100 --> 00:09:19.100
+é utilizando todas as propriedades default
+
+209
+00:09:19.100 --> 00:09:23.100
+das aplicações web.
+
+210
+00:09:23.100 --> 00:09:25.100
+Então, sempre que nós criamos uma aplicação web,
+
+211
+00:09:25.100 --> 00:09:29.100
+ela utiliza esse JSON serialized default web
+
+212
+00:09:29.100 --> 00:09:33.100
+como configuração da serialização dos responses
+
+213
+00:09:33.100 --> 00:09:34.100
+e dos requests.
+
+214
+00:09:34.100 --> 00:09:36.100
+Então, nós vamos deixar dessa forma aqui.
+
+215
+00:09:36.100 --> 00:09:39.100
+Você pode observar que AccessToken e ExpiresIn
+
+216
+00:09:39.100 --> 00:09:42.100
+estão em camelCase, se eu não me engano.
+
+217
+00:09:42.100 --> 00:09:45.100
+E aqui nós esperamos o SnakeCase,
+
+218
+00:09:45.100 --> 00:09:47.100
+porém nós vamos ajustar isso um pouco mais pra frente.
+
+219
+00:09:47.100 --> 00:09:49.100
+Nós iremos criar uma classe, de fato,
+
+220
+00:09:49.100 --> 00:09:51.100
+nós iremos utilizá-la aqui,
+
+221
+00:09:51.100 --> 00:09:53.100
+e essa classe vai ter as annotations
+
+222
+00:09:53.100 --> 00:09:56.100
+de acordo com o que nós esperamos.
+
+223
+00:09:56.100 --> 00:09:58.100
+Então, inclusive, eu vou colocar aqui seconds, tá?
+
+224
+00:09:58.100 --> 00:10:00.100
+Vai ser o nome da propriedade,
+
+225
+00:10:00.100 --> 00:10:02.100
+porque eu acho que ExpiresIn,
+
+226
+00:10:02.100 --> 00:10:05.100
+se nós não colocarmos 100 segundos ou 1000 segundos,
+
+227
+00:10:05.100 --> 00:10:07.100
+pode ficar um pouco ambíguo e difícil de nós entendermos.
+
+228
+00:10:07.100 --> 00:10:09.100
+Então, eu vou colocar dessa forma.
+
+229
+00:10:09.100 --> 00:10:12.100
+E nós vamos fazer o match de cada uma dessas propriedades
+
+230
+00:10:12.100 --> 00:10:14.100
+através de anotações.
+
+231
+00:10:14.100 --> 00:10:15.100
+Perfeito.
+
+232
+00:10:15.100 --> 00:10:16.100
+Vamos lá.
+
+233
+00:10:16.100 --> 00:10:18.100
+Agora nós teremos aqui o nosso mock server,
+
+234
+00:10:18.100 --> 00:10:21.100
+que dado um request específico,
+
+235
+00:10:21.100 --> 00:10:22.100
+que no nosso caso é esse
+
+236
+00:10:22.100 --> 00:10:24.100
+AuthRequestBuilderMock,
+
+237
+00:10:24.100 --> 00:10:27.100
+ele precisa responder com...
+
+238
+00:10:27.100 --> 00:10:29.100
+E nós vamos criar uma resposta aqui.
+
+239
+00:10:29.100 --> 00:10:33.100
+response.create
+
+240
+00:10:33.100 --> 00:10:35.100
+Eu acho que eu importei o response errado.
+
+241
+00:10:35.100 --> 00:10:37.100
+Deixa eu verificar aqui.
+
+242
+00:10:39.100 --> 00:10:40.100
+Importei o response errado.
+
+243
+00:10:40.100 --> 00:10:42.100
+Então, deixa eu importar novamente.
+
+244
+00:10:42.100 --> 00:10:44.100
+Agora importar o correto.
+
+245
+00:10:44.100 --> 00:10:45.100
+Perfeito.
+
+246
+00:10:45.100 --> 00:10:46.100
+create
+
+247
+00:10:46.100 --> 00:10:48.100
+Nós vamos criar uma nova resposta
+
+248
+00:10:48.100 --> 00:10:51.100
+com status code 200
+
+249
+00:10:51.100 --> 00:10:54.100
+e com body
+
+250
+00:10:54.100 --> 00:10:56.100
+com status code 200
+
+251
+00:10:56.100 --> 00:10:58.100
+e com body
+
+252
+00:10:58.100 --> 00:11:00.100
+AuthResponsiveBody
+
+253
+00:11:00.100 --> 00:11:02.100
+E agora nós precisamos que esse
+
+254
+00:11:02.100 --> 00:11:04.100
+configureGetTokenMock
+
+255
+00:11:04.100 --> 00:11:06.100
+seja chamado aqui no momento
+
+256
+00:11:06.100 --> 00:11:08.100
+de nós instanciarmos a nossa classe de testes.
+
+257
+00:11:08.100 --> 00:11:10.100
+Então, nós teremos
+
+258
+00:11:10.100 --> 00:11:15.100
+feature.configureGetTokenMock
+
+259
+00:11:15.100 --> 00:11:19.100
+passando a instância do nosso mock server.
+
+260
+00:11:19.100 --> 00:11:21.100
+Dessa forma, nós sabemos que antes de executar
+
+261
+00:11:21.100 --> 00:11:22.100
+qualquer cenário de teste,
+
+262
+00:11:22.100 --> 00:11:25.100
+nós iremos configurar o mock para GetToken.
+
+263
+00:11:25.100 --> 00:11:27.100
+E assim nós temos já
+
+264
+00:11:27.100 --> 00:11:29.100
+tudo configurado para os nossos testes.
+
+265
+00:11:29.100 --> 00:11:31.100
+Nós só precisamos aqui, por fim,
+
+266
+00:11:31.100 --> 00:11:34.100
+de replicar essa lógica também para o update.
+
+267
+00:11:34.100 --> 00:11:36.100
+Então, deixa eu copiar.
+
+268
+00:11:36.100 --> 00:11:38.100
+Eu vou copiar aqui tudo que nós fizemos.
+
+269
+00:11:38.100 --> 00:11:40.100
+Beleza. Eu vou substituir aqui
+
+270
+00:11:40.100 --> 00:11:42.100
+no método de update também.
+
+271
+00:11:42.100 --> 00:11:45.100
+E aqui no final eu vou colocar essas verificações.
+
+272
+00:11:45.100 --> 00:11:46.100
+mockServer
+
+273
+00:11:46.100 --> 00:11:48.100
+Beleza.
+
+274
+00:11:48.100 --> 00:11:50.100
+Nós não precisamos fazer isso para o delete,
+
+275
+00:11:50.100 --> 00:11:52.100
+porque o delete não faz nenhuma chamada
+
+276
+00:11:52.100 --> 00:11:53.100
+HTTP.
+
+277
+00:11:53.100 --> 00:11:55.100
+E assim nós finalizamos os ajustes
+
+278
+00:11:55.100 --> 00:11:56.100
+nos nossos testes.
+
+279
+00:11:56.100 --> 00:11:58.100
+Então, nós vamos implementar agora
+
+280
+00:11:58.100 --> 00:12:00.100
+o client de autenticação
+
+281
+00:12:00.100 --> 00:12:02.100
+e o message handler
+
+282
+00:12:02.100 --> 00:12:04.100
+para verificar se os nossos testes vão passar.
+
+283
+00:12:04.100 --> 00:12:05.100
+Vamos lá.
+
+284
+00:12:05.100 --> 00:12:07.100
+Nós iremos aqui agora trabalhar
+
+285
+00:12:07.100 --> 00:12:09.100
+na nossa pasta source
+
+286
+00:12:09.100 --> 00:12:11.100
+dentro de HTTP clients.
+
+287
+00:12:11.100 --> 00:12:13.100
+Aqui eu tenho um diretório
+
+288
+00:12:13.100 --> 00:12:14.100
+que eu havia criado antes,
+
+289
+00:12:14.100 --> 00:12:16.100
+mas ele não deveria estar aqui.
+
+290
+00:12:16.100 --> 00:12:18.100
+E nós faremos o seguinte.
+
+291
+00:12:18.100 --> 00:12:20.100
+Nós temos aqui o AdminCatalogClient.
+
+292
+00:12:20.100 --> 00:12:22.100
+Eu mencionei que esse seria o nosso único client,
+
+293
+00:12:22.100 --> 00:12:24.100
+mas eu havia esquecido que nós precisamos também
+
+294
+00:12:24.100 --> 00:12:26.100
+criar esse client de autenticação.
+
+295
+00:12:26.100 --> 00:12:28.100
+Precisam ser clients diferentes,
+
+296
+00:12:28.100 --> 00:12:29.100
+porque, por exemplo,
+
+297
+00:12:29.100 --> 00:12:31.100
+quando nós formos rodar em produção,
+
+298
+00:12:31.100 --> 00:12:34.100
+nós teremos o Kiklok rodando em um server
+
+299
+00:12:34.100 --> 00:12:36.100
+atrás de um DNS específico,
+
+300
+00:12:36.100 --> 00:12:38.100
+enquanto a nossa aplicação pode estar rodando
+
+301
+00:12:38.100 --> 00:12:39.100
+em outro servidor separado,
+
+302
+00:12:39.100 --> 00:12:41.100
+com outro DNS,
+
+303
+00:12:41.100 --> 00:12:42.100
+como é o caso, inclusive,
+
+304
+00:12:42.100 --> 00:12:44.100
+aqui do nosso ambiente local,
+
+305
+00:12:44.100 --> 00:12:45.100
+do nosso sandbox.
+
+306
+00:12:45.100 --> 00:12:47.100
+Então, precisam ser clients separados.
+
+307
+00:12:47.100 --> 00:12:49.100
+Eles possuem configurações diferentes,
+
+308
+00:12:49.100 --> 00:12:52.100
+eles possuem o base address diferentes.
+
+309
+00:12:52.100 --> 00:12:53.100
+Então, vamos lá.
+
+310
+00:12:53.100 --> 00:12:55.100
+Nós iremos aqui adicionar uma nova classe,
+
+311
+00:12:55.100 --> 00:12:56.100
+um novo HTTP Client,
+
+312
+00:12:56.100 --> 00:12:58.100
+e esse cara aqui será o nosso
+
+313
+00:12:58.100 --> 00:13:00.100
+AutenticationClient.
+
+314
+00:13:00.100 --> 00:13:01.100
+Beleza.
+
+315
+00:13:01.100 --> 00:13:03.100
+Aqui, claro, nós teremos
+
+316
+00:13:03.100 --> 00:13:05.100
+o nosso HTTP Client,
+
+317
+00:13:05.100 --> 00:13:07.100
+uma instância desse client.
+
+318
+00:13:07.100 --> 00:13:09.100
+Nós iremos chamar somente de client,
+
+319
+00:13:09.100 --> 00:13:11.100
+e nós iremos receber esse cara aqui
+
+320
+00:13:11.100 --> 00:13:13.100
+no construtor.
+
+321
+00:13:13.100 --> 00:13:14.100
+Perfeito.
+
+322
+00:13:14.100 --> 00:13:15.100
+Nós teremos aqui agora
+
+323
+00:13:15.100 --> 00:13:16.100
+um método,
+
+324
+00:13:16.100 --> 00:13:17.100
+público,
+
+325
+00:13:17.100 --> 00:13:18.100
+task,
+
+326
+00:13:18.100 --> 00:13:19.100
+e ele vai retornar um
+
+327
+00:13:19.100 --> 00:13:21.100
+string, por enquanto.
+
+328
+00:13:21.100 --> 00:13:22.100
+Vamos verificar.
+
+329
+00:13:22.100 --> 00:13:24.100
+Por enquanto, pode ser string.
+
+330
+00:13:24.100 --> 00:13:25.100
+Nós vamos chamar ele de
+
+331
+00:13:25.100 --> 00:13:28.100
+getAccessToken.
+
+332
+00:13:28.100 --> 00:13:29.100
+Beleza.
+
+333
+00:13:29.100 --> 00:13:32.100
+Nós vamos passar aqui como parâmetro
+
+334
+00:13:32.100 --> 00:13:34.100
+um username.
+
+335
+00:13:34.100 --> 00:13:38.100
+Nós vamos também passar um password.
+
+336
+00:13:38.100 --> 00:13:39.100
+Beleza.
+
+337
+00:13:39.100 --> 00:13:40.100
+Nós iremos passar um
+
+338
+00:13:40.100 --> 00:13:41.100
+cancelationToken, porque esse é um
+
+339
+00:13:41.100 --> 00:13:43.100
+método assíncrono,
+
+340
+00:13:43.100 --> 00:13:44.100
+e o valor dele aqui,
+
+341
+00:13:44.100 --> 00:13:46.100
+default, será default, né?
+
+342
+00:13:46.100 --> 00:13:49.100
+Será o cancelationToken default.
+
+343
+00:13:49.100 --> 00:13:50.100
+E, bom, como nós fazemos
+
+344
+00:13:50.100 --> 00:13:52.100
+uma chamada HTTP
+
+345
+00:13:52.100 --> 00:13:54.100
+para o QCloak, passando os parâmetros
+
+346
+00:13:54.100 --> 00:13:56.100
+da forma correta?
+
+347
+00:13:56.100 --> 00:13:58.100
+Basta nós olharmos aqui no Postman.
+
+348
+00:13:58.100 --> 00:13:59.100
+Nós temos aqui essa aba de
+
+349
+00:13:59.100 --> 00:14:01.100
+CodeSnippet.
+
+350
+00:14:01.100 --> 00:14:02.100
+Nós podemos selecionar qual que é o
+
+351
+00:14:02.100 --> 00:14:04.100
+client que nós estamos utilizando, e no
+
+352
+00:14:04.100 --> 00:14:06.100
+nosso caso é C Sharp HTTP Client.
+
+353
+00:14:06.100 --> 00:14:09.100
+Nós vamos copiar essa implementação,
+
+354
+00:14:09.100 --> 00:14:11.100
+e eu vou colar aqui, tá?
+
+355
+00:14:11.100 --> 00:14:13.100
+Exatamente da forma como nós pegamos
+
+356
+00:14:13.100 --> 00:14:14.100
+lá do Postman.
+
+357
+00:14:14.100 --> 00:14:17.100
+Aqui eu vou alterar o nosso request.
+
+358
+00:14:17.100 --> 00:14:18.100
+Primeiro, nós não precisamos de uma
+
+359
+00:14:18.100 --> 00:14:20.100
+nova instância de HTTP Client, né?
+
+360
+00:14:20.100 --> 00:14:21.100
+Então, eu vou remover.
+
+361
+00:14:21.100 --> 00:14:23.100
+Aqui no nosso request, nós não
+
+362
+00:14:23.100 --> 00:14:25.100
+precisamos da URL, tá?
+
+363
+00:14:25.100 --> 00:14:27.100
+Porque essa URL aqui,
+
+364
+00:14:27.100 --> 00:14:30.100
+ela virá do nosso arquivo de
+
+365
+00:14:30.100 --> 00:14:31.100
+configurações.
+
+366
+00:14:31.100 --> 00:14:32.100
+Nós vamos manter aqui somente essa
+
+367
+00:14:32.100 --> 00:14:34.100
+parte, o realms, pra frente.
+
+368
+00:14:34.100 --> 00:14:35.100
+Beleza?
+
+369
+00:14:35.100 --> 00:14:37.100
+Nós temos uma collection aqui que
+
+370
+00:14:37.100 --> 00:14:39.100
+servirá pra nós adicionarmos o nosso
+
+371
+00:14:39.100 --> 00:14:40.100
+form data.
+
+372
+00:14:40.100 --> 00:14:42.100
+Então, nós temos o password, nós temos
+
+373
+00:14:42.100 --> 00:14:44.100
+o client ID, o client secret,
+
+374
+00:14:44.100 --> 00:14:46.100
+o username e o password que vão vir
+
+375
+00:14:46.100 --> 00:14:48.100
+como parâmetro, tá?
+
+376
+00:14:48.100 --> 00:14:51.100
+Username, password.
+
+377
+00:14:51.100 --> 00:14:52.100
+Beleza?
+
+378
+00:14:52.100 --> 00:14:54.100
+Esse client aqui,
+
+379
+00:14:54.100 --> 00:14:57.100
+o client ID e o client secret,
+
+380
+00:14:57.100 --> 00:14:59.100
+claro, eles não devem ficar
+
+381
+00:14:59.100 --> 00:15:01.100
+hardcoded aqui, nós precisamos obter
+
+382
+00:15:01.100 --> 00:15:03.100
+isso a partir de um gerenciador de
+
+383
+00:15:03.100 --> 00:15:05.100
+segredos, por exemplo, mas pra facilitar
+
+384
+00:15:05.100 --> 00:15:07.100
+e por enquanto nós vamos manter aqui,
+
+385
+00:15:07.100 --> 00:15:08.100
+beleza?
+
+386
+00:15:08.100 --> 00:15:10.100
+Só pra nós conseguirmos aqui evoluir
+
+387
+00:15:10.100 --> 00:15:11.100
+passo a passo.
+
+388
+00:15:11.100 --> 00:15:13.100
+Nós criamos o nosso form URL
+
+389
+00:15:13.100 --> 00:15:15.100
+encoded content, beleza?
+
+390
+00:15:15.100 --> 00:15:18.100
+E nós em seguida fazemos uma chamada
+
+391
+00:15:18.100 --> 00:15:20.100
+utilizando o nosso client, tá?
+
+392
+00:15:20.100 --> 00:15:22.100
+O nosso client aqui, ele é a nossa
+
+393
+00:15:22.100 --> 00:15:24.100
+propriedade privada.
+
+394
+00:15:24.100 --> 00:15:26.100
+Nós vamos passar agora no nosso
+
+395
+00:15:26.100 --> 00:15:28.100
+cancelation request, cancelation token,
+
+396
+00:15:28.100 --> 00:15:29.100
+melhor dizendo.
+
+397
+00:15:29.100 --> 00:15:31.100
+Aqui nós temos um erro porque o nosso
+
+398
+00:15:31.100 --> 00:15:33.100
+método não está com a keyword
+
+399
+00:15:33.100 --> 00:15:35.100
+async.
+
+400
+00:15:35.100 --> 00:15:37.100
+Aqui nós não precisamos desse
+
+401
+00:15:37.100 --> 00:15:39.100
+inferred success status code, tá?
+
+402
+00:15:39.100 --> 00:15:41.100
+E nós faremos o seguinte, nós precisamos
+
+403
+00:15:41.100 --> 00:15:44.100
+desserializar o conteúdo dessa
+
+404
+00:15:44.100 --> 00:15:47.100
+resposta pra uma classe específica
+
+405
+00:15:47.100 --> 00:15:49.100
+que contém as propriedades que nós
+
+406
+00:15:49.100 --> 00:15:51.100
+esperamos e nós precisamos obter o
+
+407
+00:15:51.100 --> 00:15:52.100
+token.
+
+408
+00:15:52.100 --> 00:15:53.100
+Pra isso nós vamos criar um novo
+
+409
+00:15:53.100 --> 00:15:54.100
+model, tá?
+
+410
+00:15:54.100 --> 00:15:55.100
+Então nós teremos aqui um
+
+411
+00:15:55.100 --> 00:15:57.100
+authentication model,
+
+412
+00:15:57.100 --> 00:15:59.100
+authentication
+
+413
+00:15:59.100 --> 00:16:01.100
+response model, que nós iremos
+
+414
+00:16:01.100 --> 00:16:02.100
+chamar.
+
+415
+00:16:02.100 --> 00:16:04.100
+Nós teremos as duas propriedades que
+
+416
+00:16:04.100 --> 00:16:05.100
+nós mencionamos, né?
+
+417
+00:16:05.100 --> 00:16:07.100
+Axis token, e agora deixa eu voltar aqui
+
+418
+00:16:07.100 --> 00:16:09.100
+nos testes pra obter o nome da outra
+
+419
+00:16:09.100 --> 00:16:10.100
+propriedade.
+
+420
+00:16:10.100 --> 00:16:11.100
+Base,
+
+421
+00:16:11.100 --> 00:16:13.100
+fixture, fixture base e aqui o expires
+
+422
+00:16:13.100 --> 00:16:14.100
+in seconds.
+
+423
+00:16:14.100 --> 00:16:18.100
+Então nós teremos aqui um int,
+
+424
+00:16:18.100 --> 00:16:20.100
+int expires in seconds com o nosso
+
+425
+00:16:20.100 --> 00:16:22.100
+cat e o nosso set.
+
+426
+00:16:22.100 --> 00:16:24.100
+E nós utilizamos o JSON property
+
+427
+00:16:24.100 --> 00:16:25.100
+name adequadamente.
+
+428
+00:16:25.100 --> 00:16:27.100
+Então pra expires in nós vamos
+
+429
+00:16:27.100 --> 00:16:30.100
+utilizar aqui o expires in da forma
+
+430
+00:16:30.100 --> 00:16:32.100
+como nós recebemos aqui no nosso
+
+431
+00:16:32.100 --> 00:16:34.100
+response, tá?
+
+432
+00:16:34.100 --> 00:16:36.100
+Claro que o refresh token é importante
+
+433
+00:16:36.100 --> 00:16:38.100
+também, eu recomendo inclusive que você
+
+434
+00:16:38.100 --> 00:16:40.100
+utilize pra obter novos tokens assim
+
+435
+00:16:40.100 --> 00:16:41.100
+que eles forem, assim que eles
+
+436
+00:16:41.100 --> 00:16:42.100
+expirarem.
+
+437
+00:16:42.100 --> 00:16:43.100
+Mas pra o nosso exemplo nós vamos
+
+438
+00:16:43.100 --> 00:16:45.100
+utilizar simplesmente o axis token,
+
+439
+00:16:45.100 --> 00:16:48.100
+nós vamos monitorar esse expires in
+
+440
+00:16:48.100 --> 00:16:51.100
+e quando esse expires in, e quando ele
+
+441
+00:16:51.100 --> 00:16:53.100
+for expirado, melhor dizendo, o token
+
+442
+00:16:53.100 --> 00:16:55.100
+nós iremos solicitar um novo token, tá?
+
+443
+00:16:55.100 --> 00:16:56.100
+Então por isso nós estamos obtendo
+
+444
+00:16:56.100 --> 00:16:58.100
+somente essas duas propriedades.
+
+445
+00:16:58.100 --> 00:17:00.100
+Pra nós não termos esse warning, vamos
+
+446
+00:17:00.100 --> 00:17:02.100
+atribuir um NULL aqui, de forma
+
+447
+00:17:02.100 --> 00:17:05.100
+explícita, beleza.
+
+448
+00:17:05.100 --> 00:17:07.100
+Deixa eu ajustar aqui a indentação, ele
+
+449
+00:17:07.100 --> 00:17:09.100
+acabou formatando pra mim de uma forma
+
+450
+00:17:09.100 --> 00:17:10.100
+que eu não gosto, inclusive eu preciso
+
+451
+00:17:10.100 --> 00:17:12.100
+ajustar essas configurações.
+
+452
+00:17:12.100 --> 00:17:14.100
+Mas beleza, temos o nosso authentication
+
+453
+00:17:14.100 --> 00:17:15.100
+response model.
+
+454
+00:17:15.100 --> 00:17:17.100
+Vamos voltar aqui dentro e aqui nós
+
+455
+00:17:17.100 --> 00:17:19.100
+teremos um response body, que eu vou
+
+456
+00:17:19.100 --> 00:17:22.100
+chamar response body, que vai ser igual
+
+457
+00:17:22.100 --> 00:17:25.100
+a await, vou pegar o response que eu
+
+458
+00:17:25.100 --> 00:17:27.100
+acabei de obter, vou considerar que essa
+
+459
+00:17:27.100 --> 00:17:29.100
+resposta é uma resposta de sucesso, tá?
+
+460
+00:17:29.100 --> 00:17:31.100
+Não vou fazer essa tratativa, novamente
+
+461
+00:17:31.100 --> 00:17:33.100
+pra simplificar, e nós vamos utilizar o
+
+462
+00:17:33.100 --> 00:17:36.100
+read from JSON, passando aqui o nosso
+
+463
+00:17:36.100 --> 00:17:38.100
+cancellation token, beleza.
+
+464
+00:17:38.100 --> 00:17:40.100
+E aqui nós precisamos passar o tipo que
+
+465
+00:17:40.100 --> 00:17:43.100
+nós estamos, que nós queremos
+
+466
+00:17:43.100 --> 00:17:45.100
+desterilizar esse response, que no nosso
+
+467
+00:17:45.100 --> 00:17:48.100
+caso é o nosso authentication,
+
+468
+00:17:48.100 --> 00:17:50.100
+Authentication
+
+469
+00:17:50.100 --> 00:17:53.100
+Response Model, beleza.
+
+470
+00:17:53.100 --> 00:17:55.100
+Vamos só ajustar aqui, nós precisamos
+
+471
+00:17:55.100 --> 00:17:57.100
+passar o nome do parâmetro, tá?
+
+472
+00:17:57.100 --> 00:17:59.100
+Deixa eu
+
+473
+00:17:59.100 --> 00:18:02.100
+ajustar a indentação, nós já temos aqui o
+
+474
+00:18:02.100 --> 00:18:04.100
+nosso response body, porém nós devemos
+
+475
+00:18:04.100 --> 00:18:06.100
+retornar um string, no nosso caso nós
+
+476
+00:18:06.100 --> 00:18:08.100
+vamos retornar, por enquanto, tá?
+
+477
+00:18:08.100 --> 00:18:10.100
+Depois nós vamos alterar isso, nós vamos
+
+478
+00:18:10.100 --> 00:18:13.100
+retornar o nosso response body
+
+479
+00:18:13.100 --> 00:18:15.100
+.access to.
+
+480
+00:18:15.100 --> 00:18:17.100
+Vou considerar também que esse response
+
+481
+00:18:17.100 --> 00:18:19.100
+body, ele vai ser sempre diferente de
+
+482
+00:18:19.100 --> 00:18:22.100
+nulo. Beleza, nós temos o nosso client,
+
+483
+00:18:22.100 --> 00:18:25.100
+vamos configurar esse client, vamos aqui
+
+484
+00:18:25.100 --> 00:18:28.100
+no service registration extension,
+
+485
+00:18:28.100 --> 00:18:30.100
+extensions, melhor dizendo, adicionar a
+
+486
+00:18:30.100 --> 00:18:32.100
+configuração para esse authentication
+
+487
+00:18:32.100 --> 00:18:33.100
+client, então vou copiar aqui um trecho de
+
+488
+00:18:33.100 --> 00:18:36.100
+código e vou adicionar. Nós estamos
+
+489
+00:18:36.100 --> 00:18:38.100
+obtendo o base address a partir de
+
+490
+00:18:38.100 --> 00:18:41.100
+http clients authentication server, mas
+
+491
+00:18:41.100 --> 00:18:43.100
+nós não temos esse cara aqui no nosso
+
+492
+00:18:43.100 --> 00:18:45.100
+app settings, então vamos adicionar
+
+493
+00:18:45.100 --> 00:18:48.100
+dentro do app settings dos testes
+
+494
+00:18:48.100 --> 00:18:51.100
+end-to-end. Beleza, para os testes nós
+
+495
+00:18:51.100 --> 00:18:54.100
+vamos utilizar o mesmo server, né? Nós
+
+496
+00:18:54.100 --> 00:18:55.100
+estamos trabalhando aqui com uma única
+
+497
+00:18:55.100 --> 00:18:58.100
+instância do nosso winemock, portanto a
+
+498
+00:18:58.100 --> 00:19:00.100
+porta deve ser exatamente a mesma, para os
+
+499
+00:19:00.100 --> 00:19:02.100
+demais ambientes nós vamos configurar
+
+500
+00:19:02.100 --> 00:19:05.100
+de forma adequada. Ótimo, agora nós já
+
+501
+00:19:05.100 --> 00:19:06.100
+temos o client para nós obtermos um
+
+502
+00:19:06.100 --> 00:19:09.100
+token, porém nós precisamos de alguma
+
+503
+00:19:09.100 --> 00:19:11.100
+forma de fazer essa chamada, pegar esse
+
+504
+00:19:11.100 --> 00:19:14.100
+token e colocar dentro de cada request
+
+505
+00:19:14.100 --> 00:19:16.100
+enviado quando nós utilizarmos o
+
+506
+00:19:16.100 --> 00:19:18.100
+admin catalogue client. Bom, nós
+
+507
+00:19:18.100 --> 00:19:19.100
+poderíamos criar uma injeção de
+
+508
+00:19:19.100 --> 00:19:22.100
+dependência aqui, nós poderíamos injetar
+
+509
+00:19:22.100 --> 00:19:24.100
+o nosso admin catalogue, ou melhor
+
+510
+00:19:24.100 --> 00:19:26.100
+dizendo, o nosso authentication client
+
+511
+00:19:26.100 --> 00:19:28.100
+dentro do admin catalogue client e
+
+512
+00:19:28.100 --> 00:19:30.100
+fazer toda a manipulação aqui dentro.
+
+513
+00:19:30.100 --> 00:19:32.100
+Porém, eu já mostrei para você que nós
+
+514
+00:19:32.100 --> 00:19:36.100
+conseguimos utilizar os message handlers
+
+515
+00:19:36.100 --> 00:19:40.100
+para criar uma cadeia aqui para cada
+
+516
+00:19:40.100 --> 00:19:42.100
+request que for realizado utilizando
+
+517
+00:19:42.100 --> 00:19:44.100
+http client. Dessa forma, por
+
+518
+00:19:44.100 --> 00:19:46.100
+exemplo, nós podemos em um message
+
+519
+00:19:46.100 --> 00:19:48.100
+handler específico fazer toda essa
+
+520
+00:19:48.100 --> 00:19:51.100
+gestão da nossa request.
+
+521
+00:19:51.100 --> 00:19:53.100
+Então nós vamos obter a request, nós
+
+522
+00:19:53.100 --> 00:19:55.100
+vamos verificar se esse request já
+
+523
+00:19:55.100 --> 00:19:58.100
+possui um access token, se não possui
+
+524
+00:19:58.100 --> 00:20:01.100
+nós vamos fazer a chamada para obter o
+
+525
+00:20:01.100 --> 00:20:03.100
+access token, vamos obter o access token
+
+526
+00:20:03.100 --> 00:20:06.100
+colocar dentro do header authentication
+
+527
+00:20:06.100 --> 00:20:08.100
+ou melhor dizendo, autorization, em
+
+528
+00:20:08.100 --> 00:20:10.100
+seguida nós enviamos para os demais
+
+529
+00:20:11.100 --> 00:20:13.100
+handlers. Então a lógica é exatamente
+
+530
+00:20:13.100 --> 00:20:15.100
+o que nós vamos, a lógica que nós vamos
+
+531
+00:20:15.100 --> 00:20:18.100
+realizar, melhor dizendo, está aqui
+
+532
+00:20:18.100 --> 00:20:21.100
+representado nessa imagem. Vamos lá,
+
+533
+00:20:21.100 --> 00:20:23.100
+vamos voltar aqui e bom, para nós
+
+534
+00:20:23.100 --> 00:20:25.100
+fazermos isso, nós vamos criar aqui um
+
+535
+00:20:25.100 --> 00:20:27.100
+novo diretório, que é aquele diretório
+
+536
+00:20:27.100 --> 00:20:29.100
+que já estava criado aqui anteriormente
+
+537
+00:20:29.100 --> 00:20:33.100
+delegating handlers, nós vamos chamar
+
+538
+00:20:33.100 --> 00:20:36.100
+assim e nós iremos criar aqui um
+
+539
+00:20:36.100 --> 00:20:38.100
+delegation, ou melhor dizendo, um delegating
+
+540
+00:20:38.100 --> 00:20:42.100
+handler, que será chamado de, deixa eu
+
+541
+00:20:42.100 --> 00:20:44.100
+colocar aqui, nova classe
+
+542
+00:20:44.100 --> 00:20:46.100
+authentication handler, tá, e todos os
+
+543
+00:20:46.100 --> 00:20:48.100
+nossos handlers, eles precisam herdar de
+
+544
+00:20:48.100 --> 00:20:51.100
+delegating handler, é por isso que eu dei o
+
+545
+00:20:51.100 --> 00:20:53.100
+nome da pasta de delegating handler.
+
+546
+00:20:53.100 --> 00:20:55.100
+Nós iremos agora fazer o override de um
+
+547
+00:20:55.100 --> 00:20:57.100
+dos métodos e o override vai ser do
+
+548
+00:20:57.100 --> 00:21:01.100
+método sendAsync, certo, nós podemos
+
+549
+00:21:01.100 --> 00:21:03.100
+observar aqui que nós obtemos um
+
+550
+00:21:03.100 --> 00:21:06.100
+request message e um cancellation token
+
+551
+00:21:06.100 --> 00:21:09.100
+e aqui nós estamos enviando para o
+
+552
+00:21:09.100 --> 00:21:11.100
+próximo handler, tá, por isso nós
+
+553
+00:21:11.100 --> 00:21:14.100
+utilizamos esse base.sendAsync,
+
+554
+00:21:14.100 --> 00:21:16.100
+mas a lógica que nós queremos realizar
+
+555
+00:21:16.100 --> 00:21:19.100
+aqui é a seguinte, nós teremos primeiro
+
+556
+00:21:19.100 --> 00:21:22.100
+uma propriedade read-only do
+
+557
+00:21:22.100 --> 00:21:25.100
+tipo I, ou melhor dizendo,
+
+558
+00:21:25.100 --> 00:21:29.100
+authentication client, beleza,
+
+559
+00:21:29.100 --> 00:21:31.100
+nós não criamos nenhuma interface para
+
+560
+00:21:31.100 --> 00:21:32.100
+esse authentication client, porque esse
+
+561
+00:21:32.100 --> 00:21:34.100
+cara aqui, ele vai ser utilizado somente
+
+562
+00:21:34.100 --> 00:21:37.100
+dentro mesmo do projeto de HTTP
+
+563
+00:21:37.100 --> 00:21:39.100
+client, nós não precisamos expô-lo, tá,
+
+564
+00:21:39.100 --> 00:21:41.100
+então é por isso que eu vou inclusive
+
+565
+00:21:41.100 --> 00:21:44.100
+alterar aqui a visibilidade dessa
+
+566
+00:21:44.100 --> 00:21:46.100
+classe para a interna, beleza, voltando
+
+567
+00:21:46.100 --> 00:21:48.100
+aqui nós teremos esse client que nós
+
+568
+00:21:48.100 --> 00:21:50.100
+vamos receber por injeção de dependência
+
+569
+00:21:50.100 --> 00:21:52.100
+e agora nós faremos o seguinte, nós
+
+570
+00:21:52.100 --> 00:21:56.100
+vamos obter um token, nós vamos
+
+571
+00:21:56.100 --> 00:21:58.100
+colocar esse método aqui como sendo um
+
+572
+00:21:58.100 --> 00:22:00.100
+método assíncrono e agora nós vamos
+
+573
+00:22:00.100 --> 00:22:03.100
+chamar aqui client, vai ficar um
+
+574
+00:22:03.100 --> 00:22:05.100
+pouquinho melhor, deixa eu ver o nomear
+
+575
+00:22:05.100 --> 00:22:08.100
+para AuthClient, vai ficar um pouco
+
+576
+00:22:08.100 --> 00:22:11.100
+mais explícito, tá, AuthClient, beleza,
+
+577
+00:22:11.100 --> 00:22:14.100
+nós precisamos colocar essa classe aqui
+
+578
+00:22:14.100 --> 00:22:16.100
+também como internal, pode ser internal
+
+579
+00:22:16.100 --> 00:22:18.100
+sem nenhum problema e nós vamos obter
+
+580
+00:22:18.100 --> 00:22:20.100
+o nosso access token passando aqui
+
+581
+00:22:20.100 --> 00:22:24.100
+admin e eu vou passar 1, 2, 3, 4, 5, 6,
+
+582
+00:22:24.100 --> 00:22:27.100
+tá, vamos considerar aqui esse usuário
+
+583
+00:22:27.100 --> 00:22:29.100
+por enquanto, nós vamos alterar isso, mas
+
+584
+00:22:29.100 --> 00:22:30.100
+por enquanto vamos considerar esse
+
+585
+00:22:30.100 --> 00:22:33.100
+usuário hard code, usuário admin,
+
+586
+00:22:33.100 --> 00:22:35.100
+inclusive, geralmente quando nós
+
+587
+00:22:35.100 --> 00:22:37.100
+trabalhamos com comunicação entre
+
+588
+00:22:37.100 --> 00:22:39.100
+sistemas, a forma como nós fazemos
+
+589
+00:22:39.100 --> 00:22:41.100
+autenticação, o fluxo de autorização
+
+590
+00:22:41.100 --> 00:22:43.100
+ela é um pouquinho diferente, tá, às
+
+591
+00:22:43.100 --> 00:22:46.100
+vezes nós utilizamos mais o client
+
+592
+00:22:46.100 --> 00:22:48.100
+credentials, o client secrets, se eu não
+
+593
+00:22:48.100 --> 00:22:50.100
+me engano, para que a gente consiga
+
+594
+00:22:50.100 --> 00:22:53.100
+fazer essa comunicação entre sistemas
+
+595
+00:22:53.100 --> 00:22:56.100
+e não um usuário e um password, mas
+
+596
+00:22:56.100 --> 00:22:58.100
+como isso não é o foco do curso, nós
+
+597
+00:22:58.100 --> 00:23:00.100
+não estamos aqui tratando de todos os
+
+598
+00:23:00.100 --> 00:23:02.100
+fluxos possíveis de autenticação, nós
+
+599
+00:23:02.100 --> 00:23:03.100
+vamos considerar que a nossa aplicação
+
+600
+00:23:03.100 --> 00:23:08.100
+ela somente aceita, ela espera um
+
+601
+00:23:08.100 --> 00:23:11.100
+usuário e uma senha, tá, que essa seja a
+
+602
+00:23:11.100 --> 00:23:14.100
+única forma de autenticação e nós vamos
+
+603
+00:23:14.100 --> 00:23:16.100
+seguir dessa forma, mas a lógica para
+
+604
+00:23:16.100 --> 00:23:19.100
+utilizar outros fluxos de autorização
+
+605
+00:23:19.100 --> 00:23:21.100
+vai ser a mesma, tal que vai mudar aqui
+
+606
+00:23:21.100 --> 00:23:23.100
+vai ser esse get access token, a
+
+607
+00:23:23.100 --> 00:23:26.100
+implementação dentro dele, mas beleza,
+
+608
+00:23:26.100 --> 00:23:28.100
+nós vamos passar aqui o cancellation token
+
+609
+00:23:28.100 --> 00:23:32.100
+perfeito, e agora nós, você pode
+
+610
+00:23:32.100 --> 00:23:33.100
+observar que nós ainda não estamos
+
+611
+00:23:33.100 --> 00:23:35.100
+verificando se o request já possui ou não
+
+612
+00:23:35.100 --> 00:23:37.100
+um token, isso é importante porque às
+
+613
+00:23:37.100 --> 00:23:40.100
+vezes nós queremos que o método
+
+614
+00:23:40.100 --> 00:23:43.100
+específico, ele, ele seja autenticado com
+
+615
+00:23:43.100 --> 00:23:45.100
+o usuário específico e não com esse
+
+616
+00:23:45.100 --> 00:23:47.100
+usuário padrão que nós estamos utilizando
+
+617
+00:23:47.100 --> 00:23:49.100
+aqui, então às vezes nós podemos obter
+
+618
+00:23:49.100 --> 00:23:52.100
+o token externamente, colocar um token
+
+619
+00:23:52.100 --> 00:23:54.100
+dentro do nosso request e aqui dentro
+
+620
+00:23:54.100 --> 00:23:56.100
+se nós verificamos se esse request já
+
+621
+00:23:56.100 --> 00:23:58.100
+possui um token, se já possui, beleza,
+
+622
+00:23:58.100 --> 00:24:00.100
+nós simplesmente chamamos o base async,
+
+623
+00:24:00.100 --> 00:24:03.100
+tá, para fins didáticos nós vamos deixar
+
+624
+00:24:03.100 --> 00:24:05.100
+aqui sempre a atribuição de um novo
+
+625
+00:24:05.100 --> 00:24:08.100
+token independente se já existe ou não
+
+626
+00:24:08.100 --> 00:24:10.100
+um token, beleza, bom, para nós
+
+627
+00:24:10.100 --> 00:24:12.100
+adicionarmos esse token no nosso request
+
+628
+00:24:12.100 --> 00:24:17.100
+nós vamos chamar aqui request.headers.authorization
+
+629
+00:24:17.100 --> 00:24:20.100
+e nós vamos utilizar um authentication
+
+630
+00:24:20.100 --> 00:24:22.100
+header value aqui, passando o esquema
+
+631
+00:24:22.100 --> 00:24:25.100
+que no nosso caso é o bear e nós vamos
+
+632
+00:24:25.100 --> 00:24:27.100
+colocar aqui o token que nós acabamos
+
+633
+00:24:27.100 --> 00:24:30.100
+de obter e agora nós podemos chamar aqui
+
+634
+00:24:30.100 --> 00:24:33.100
+o base send async porque esse request
+
+635
+00:24:33.100 --> 00:24:35.100
+aqui agora já tem um token de
+
+636
+00:24:35.100 --> 00:24:37.100
+autorização, então perfeito, nós já temos
+
+637
+00:24:37.100 --> 00:24:40.100
+aqui o nosso authentication header, então
+
+638
+00:24:40.100 --> 00:24:42.100
+sempre que uma chamada for realizada
+
+639
+00:24:42.100 --> 00:24:46.100
+utilizando o http client do admin do
+
+640
+00:24:46.100 --> 00:24:48.100
+catálogo de vídeos ou qualquer http
+
+641
+00:24:48.100 --> 00:24:50.100
+client que possui esse header nós
+
+642
+00:24:50.100 --> 00:24:52.100
+teremos o seguinte, será montado um
+
+643
+00:24:52.100 --> 00:24:54.100
+request do lado de fora, será enviado
+
+644
+00:24:54.100 --> 00:24:56.100
+esse request para o nosso
+
+645
+00:24:56.100 --> 00:24:58.100
+authentication header, tá, esse
+
+646
+00:24:58.100 --> 00:25:00.100
+authentication header ele vai obter um
+
+647
+00:25:00.100 --> 00:25:02.100
+novo access token, vai colocar dentro
+
+648
+00:25:02.100 --> 00:25:04.100
+da requisição, lá no header de
+
+649
+00:25:04.100 --> 00:25:06.100
+authorization, então vai passar para o
+
+650
+00:25:06.100 --> 00:25:08.100
+próximo header, que no nosso caso se nós
+
+651
+00:25:08.100 --> 00:25:10.100
+não tivermos nenhum outro custom
+
+652
+00:25:10.100 --> 00:25:12.100
+header, será o header default que de
+
+653
+00:25:12.100 --> 00:25:16.100
+fato entrega esse request para a rede,
+
+654
+00:25:16.100 --> 00:25:19.100
+tá, então é isso aqui, a ideia é essa
+
+655
+00:25:20.100 --> 00:25:22.100
+claro que nós vamos alterar aqui esse
+
+656
+00:25:22.100 --> 00:25:24.100
+authentication header para armazenar
+
+657
+00:25:24.100 --> 00:25:27.100
+esse token no cache e monitorar o
+
+658
+00:25:27.100 --> 00:25:30.100
+tempo de expiração e sempre que nós
+
+659
+00:25:30.100 --> 00:25:31.100
+formos mandar um request nós vamos
+
+660
+00:25:31.100 --> 00:25:33.100
+verificar, opa já tem um token no cache
+
+661
+00:25:33.100 --> 00:25:35.100
+se sim e esse token ainda não estiver
+
+662
+00:25:35.100 --> 00:25:38.100
+expirado nós vamos utilizá-lo, caso
+
+663
+00:25:38.100 --> 00:25:40.100
+contrário nós fazemos a nossa chamada
+
+664
+00:25:40.100 --> 00:25:42.100
+tá, novamente para fins didáticos, por
+
+665
+00:25:42.100 --> 00:25:44.100
+enquanto nós vamos deixar dessa forma
+
+666
+00:25:44.100 --> 00:25:46.100
+agora nós precisamos registrar, nós
+
+667
+00:25:46.100 --> 00:25:48.100
+vamos registrar esse authentication
+
+668
+00:25:48.100 --> 00:25:50.100
+header, tá, e para isso nós fazemos da
+
+669
+00:25:50.100 --> 00:25:54.100
+seguinte forma, nós adicionamos o
+
+670
+00:25:54.100 --> 00:25:58.100
+serviço como sendo um scoped service
+
+671
+00:25:58.100 --> 00:26:00.100
+por exemplo, ou poderia ser singleton ou
+
+672
+00:26:00.100 --> 00:26:04.100
+qualquer lifetime aí que você, que você
+
+673
+00:26:04.100 --> 00:26:07.100
+deseje, tá, a ideia não é essa, qualquer
+
+674
+00:26:07.100 --> 00:26:12.100
+lifetime funciona e em seguida nós vamos
+
+675
+00:26:12.100 --> 00:26:15.100
+fazer o seguinte, add http message
+
+676
+00:26:16.100 --> 00:26:18.100
+handler passando authentication
+
+677
+00:26:18.100 --> 00:26:20.100
+handler, tá, então primeiro nós
+
+678
+00:26:20.100 --> 00:26:22.100
+registramos o serviço e depois nós
+
+679
+00:26:22.100 --> 00:26:24.100
+dizemos que ele vai ser um message
+
+680
+00:26:24.100 --> 00:26:26.100
+handler para esse http client
+
+681
+00:26:26.100 --> 00:26:28.100
+específico, então nós estamos
+
+682
+00:26:28.100 --> 00:26:30.100
+configurando esse message handler só
+
+683
+00:26:30.100 --> 00:26:32.100
+para esse client, se nós criarmos
+
+684
+00:26:32.100 --> 00:26:34.100
+depois um novo client e esse client
+
+685
+00:26:34.100 --> 00:26:36.100
+precisar do mesmo esquema de
+
+686
+00:26:36.100 --> 00:26:38.100
+autenticação que nós definimos aqui
+
+687
+00:26:38.100 --> 00:26:40.100
+nesse handler, nós podemos inclusive
+
+688
+00:26:40.100 --> 00:26:42.100
+reutilizar esse mesmo handler, beleza?
+
+689
+00:26:42.100 --> 00:26:44.100
+Bom, então eu acho que nós já temos
+
+690
+00:26:44.100 --> 00:26:46.100
+tudo aqui para que a nossa aplicação
+
+691
+00:26:46.100 --> 00:26:49.100
+funcione, tá, eu acho que eu já já
+
+692
+00:26:49.100 --> 00:26:50.100
+modifiquei tudo o que precisava
+
+693
+00:26:50.100 --> 00:26:52.100
+modificar, já criei as classes que
+
+694
+00:26:52.100 --> 00:26:54.100
+precisava criar, nós vamos verificar se
+
+695
+00:26:54.100 --> 00:26:56.100
+tudo está funcionando, né, então vamos
+
+696
+00:26:56.100 --> 00:26:59.100
+aqui navegar até os nossos testes e
+
+697
+00:26:59.100 --> 00:27:02.100
+vamos executar todos esses testes, eu
+
+698
+00:27:02.100 --> 00:27:04.100
+vou esperar que eles finalizem e logo
+
+699
+00:27:04.100 --> 00:27:06.100
+em seguida eu volto com você para nós
+
+700
+00:27:06.100 --> 00:27:08.100
+verificar se deu tudo certo. Bom, a
+
+701
+00:27:08.100 --> 00:27:09.100
+execução dos testes foi finalizada,
+
+702
+00:27:09.100 --> 00:27:12.100
+porém nós temos alguns erros aqui, tá,
+
+703
+00:27:12.100 --> 00:27:14.100
+nós precisamos aumentar o delete, que é
+
+704
+00:27:14.100 --> 00:27:15.100
+justamente aquele que não faz nenhuma
+
+705
+00:27:15.100 --> 00:27:18.100
+chamada HTTP. Revisando aqui o código
+
+706
+00:27:18.100 --> 00:27:20.100
+eu encontrei na nossa fixture base que o
+
+707
+00:27:20.100 --> 00:27:23.100
+nosso auth response ainda é um objeto
+
+708
+00:27:23.100 --> 00:27:26.100
+anônimo, tá, e nós temos um
+
+709
+00:27:26.100 --> 00:27:29.100
+authentication response model, deixa eu
+
+710
+00:27:29.100 --> 00:27:30.100
+pegar ele aqui, authentication response
+
+711
+00:27:30.100 --> 00:27:33.100
+model que nós criamos justamente para
+
+712
+00:27:33.100 --> 00:27:36.100
+nós termos aqui a resposta da nossa
+
+713
+00:27:36.100 --> 00:27:39.100
+da nossa chamada ao getToken, tá, nós
+
+714
+00:27:39.100 --> 00:27:40.100
+precisamos utilizar essa classe aqui
+
+715
+00:27:40.100 --> 00:27:42.100
+porque essa classe contém as
+
+716
+00:27:42.100 --> 00:27:46.100
+annotations que corrigem o nome, né,
+
+717
+00:27:46.100 --> 00:27:48.100
+da propriedade e no momento de
+
+718
+00:27:48.100 --> 00:27:50.100
+serializar a resposta nós vamos ter
+
+719
+00:27:50.100 --> 00:27:52.100
+aqui a resposta da forma como nós
+
+720
+00:27:52.100 --> 00:27:55.100
+esperamos. Então, já ajustei, nós vamos
+
+721
+00:27:55.100 --> 00:27:57.100
+verificar se de fato é esse o único
+
+722
+00:27:57.100 --> 00:27:59.100
+problema. Eu vou voltar aqui nos nossos
+
+723
+00:27:59.100 --> 00:28:02.100
+testes, eu já reiniciei aqui, já rodei
+
+724
+00:28:02.100 --> 00:28:04.100
+melhor dizendo, o nosso script init
+
+725
+00:28:04.100 --> 00:28:06.100
+Kafka para excluir todos os tópicos,
+
+726
+00:28:06.100 --> 00:28:09.100
+então eu vou executar novamente e
+
+727
+00:28:09.100 --> 00:28:11.100
+novamente eu vou esperar que os testes
+
+728
+00:28:11.100 --> 00:28:13.100
+finalizem para que a gente volte e
+
+729
+00:28:13.100 --> 00:28:15.100
+verifique se tudo deu certo. E agora sim,
+
+730
+00:28:15.100 --> 00:28:17.100
+todos os testes foram executados com
+
+731
+00:28:17.100 --> 00:28:19.100
+sucesso, porém, claro que nós precisamos
+
+732
+00:28:19.100 --> 00:28:22.100
+de realizar uma série de ajustes, nós
+
+733
+00:28:22.100 --> 00:28:24.100
+estamos colocando credenciais de acesso
+
+734
+00:28:24.100 --> 00:28:26.100
+dentro da nossa própria implementação,
+
+735
+00:28:26.100 --> 00:28:29.100
+o hardcode, nós vamos precisar ajustar
+
+736
+00:28:29.100 --> 00:28:31.100
+isso, além do mais nós estamos enviando
+
+737
+00:28:31.100 --> 00:28:34.100
+uma requisição para obter um token a
+
+738
+00:28:34.100 --> 00:28:37.100
+cada request e isso está longe de ser o
+
+739
+00:28:37.100 --> 00:28:39.100
+ideal, nós precisamos armazenar o nosso
+
+740
+00:28:39.100 --> 00:28:42.100
+token para reutilizá-lo até que ele
+
+741
+00:28:42.100 --> 00:28:44.100
+expire. Nós faremos isso nas nossas
+
+742
+00:28:44.100 --> 00:28:46.100
+próximas aulas. Eu espero que você tenha
+
+743
+00:28:46.100 --> 00:28:48.100
+gostado e nós nos vemos na nossa próxima aula.
+

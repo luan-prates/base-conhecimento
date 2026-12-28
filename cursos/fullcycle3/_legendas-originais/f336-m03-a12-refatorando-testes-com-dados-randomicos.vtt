@@ -1,0 +1,2206 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.000
+Opa! Fala pessoal, tudo bom? Seja muito bem-vindo e muito bem-vinda a mais uma aula.
+
+2
+00:00:04.000 --> 00:00:07.600
+Bom, nesta aula a gente vai continuar com a repaturação dos testes, né?
+
+3
+00:00:07.600 --> 00:00:10.600
+A gente repaturou bastante coisinhas aqui.
+
+4
+00:00:10.600 --> 00:00:14.800
+Então, agora o que nós faremos é que
+
+5
+00:00:14.800 --> 00:00:19.600
+em alguns momentos aqui a gente estava usando categoria, a gente centralizou,
+
+6
+00:00:19.600 --> 00:00:23.000
+porém a gente ainda está hard-coded aqui com o nome, com a description.
+
+7
+00:00:23.000 --> 00:00:27.200
+O ideal seria que isso fosse algo gerado randômico, né?
+
+8
+00:00:27.200 --> 00:00:29.600
+Cada teste rodasse com uma string diferente.
+
+9
+00:00:29.600 --> 00:00:34.000
+Isso é bem legal, na verdade tem alguns casos que a gente quer que esteja uma string fixa,
+
+10
+00:00:34.000 --> 00:00:37.800
+mas para teste em geral é bem legal você ter dados randômicos,
+
+11
+00:00:37.800 --> 00:00:39.200
+porque aí você consegue...
+
+12
+00:00:39.200 --> 00:00:41.600
+Poxa, cada teste roda com uma string diferente e tal.
+
+13
+00:00:41.600 --> 00:00:44.200
+Você não fica viciado naquele dado daquele jeito, né?
+
+14
+00:00:44.200 --> 00:00:47.200
+Porque talvez você fique nesse vício daquele dado daquele jeito
+
+15
+00:00:47.200 --> 00:00:50.200
+e em algum momento o dado for um pouquinho diferente, quebra.
+
+16
+00:00:50.200 --> 00:00:56.400
+Então é legal a gente ter essa questão de fazer os dados randômicos para a gente conseguir, né?
+
+17
+00:00:56.400 --> 00:00:59.800
+E aqui a gente vai usar um carinha muito massa, uma lib chamada bogos para fazer isso.
+
+18
+00:00:59.800 --> 00:01:03.800
+Isso tem várias outras, autofix, sur, enfim, várias e várias, né?
+
+19
+00:01:03.800 --> 00:01:09.800
+Porém a bogos é uma que é bem legal, a gente consegue configurar ela para ficar em português,
+
+20
+00:01:09.800 --> 00:01:15.800
+português brasileiro, então acaba que ela traz dados, e-mails e etc. num padrão português.
+
+21
+00:01:15.800 --> 00:01:19.800
+Isso é bem bom porque, por exemplo, outras libs que não trazem esses dados,
+
+22
+00:01:19.800 --> 00:01:23.400
+às vezes outras libs não trazem os acentos, os tratos,
+
+23
+00:01:23.400 --> 00:01:27.400
+alguns nomes brasileiros que podem dar problemas, enfim, né?
+
+24
+00:01:27.400 --> 00:01:30.400
+Então é por isso que eu gosto dela, então a gente vai estar utilizando ela.
+
+25
+00:01:30.400 --> 00:01:36.400
+E vamos lá, então. O que a gente vai estar fazendo aqui vai ser mudando isso aqui para dados randômicos, né?
+
+26
+00:01:36.400 --> 00:01:42.400
+E depois indo lá no nosso teste para ver o que a gente colocou hardcoded que a gente consegue alterar também.
+
+27
+00:01:42.400 --> 00:01:47.400
+Beleza? E bom, para a gente fazer isso, então, a gente primeiramente instala a lib, né?
+
+28
+00:01:47.400 --> 00:01:51.400
+Vem aqui, Maria Nuggets, procuro ela.
+
+29
+00:01:56.400 --> 00:01:57.400
+Generator.
+
+30
+00:01:58.400 --> 00:02:02.400
+Bom, essa daqui, branco com preto, ok, instalo.
+
+31
+00:02:05.400 --> 00:02:06.400
+Beleza.
+
+32
+00:02:08.400 --> 00:02:09.400
+Instalada.
+
+33
+00:02:11.400 --> 00:02:12.400
+Bom, está instalada, né?
+
+34
+00:02:13.400 --> 00:02:19.400
+Ok. Estava aparecendo install aqui, mas enfim, instalou, só demorou mudar o botão.
+
+35
+00:02:19.400 --> 00:02:25.400
+Ok. Bom, uma vez que ela está instalada, a gente usa ela, a classe dela chama fader, né?
+
+36
+00:02:25.400 --> 00:02:31.400
+Porém, a gente não vai usar direto aqui, eu vou criar uma fixture a parte para a gente fazer a configuração desse fader
+
+37
+00:02:31.400 --> 00:02:33.400
+de uma maneira centralizada, ok?
+
+38
+00:02:33.400 --> 00:02:41.400
+Então, aqui, na verdade, vai ser a parte, todas as fixtures, mesmo outras camadas também vai usar.
+
+39
+00:02:41.400 --> 00:02:43.400
+Então, eu crio um common aqui.
+
+40
+00:02:43.400 --> 00:02:49.400
+Neste common, eu crio uma fixture base, ou seja, um base fixture, né? Melhor.
+
+41
+00:02:49.400 --> 00:02:52.400
+Eu crio um base fixture.
+
+42
+00:02:53.400 --> 00:02:59.400
+Neste base fixture, vai ser uma classe pública, também vai ser abstrata, né?
+
+43
+00:02:59.400 --> 00:03:05.400
+Ninguém vai implementar, de fato, ninguém vai substituir ela, vai ser só para alguém herdar.
+
+44
+00:03:05.400 --> 00:03:10.400
+E ela vai ter um caminho público mesmo, que é o nosso fader.
+
+45
+00:03:10.400 --> 00:03:12.400
+Opa, não é personal.
+
+46
+00:03:12.400 --> 00:03:17.400
+Ok, que é o nosso fader, e vai se chamar fader mesmo.
+
+47
+00:03:17.400 --> 00:03:19.400
+Fader.
+
+48
+00:03:19.400 --> 00:03:23.400
+Vai ser público mesmo, porque se em algum momento eu precisar usar direto ela, eu posso usar,
+
+49
+00:03:23.400 --> 00:03:25.400
+não preciso necessariamente passar o tempo pela fixture.
+
+50
+00:03:25.400 --> 00:03:30.400
+Ele está reclamando, né, que eu não coloquei no label e não coloquei no construtor,
+
+51
+00:03:30.400 --> 00:03:33.400
+então eu vou colocar no construtor, porém, eu não vou receber, não.
+
+52
+00:03:33.400 --> 00:03:37.400
+Eu vou tirar aqui e vou colocar aqui como new fader.
+
+53
+00:03:37.400 --> 00:03:39.400
+New fader.
+
+54
+00:03:40.400 --> 00:03:41.400
+New fader.
+
+55
+00:03:41.400 --> 00:03:47.400
+E aqui eu passo pt underline pr, para ela trazer os dados portugueses do Brasil.
+
+56
+00:03:47.400 --> 00:03:52.400
+Ok, então daria para colocar n, depende da linguagem do seu projeto.
+
+57
+00:03:52.400 --> 00:03:56.400
+E é legal que você coloque, porque aí ele vai trazer dados realmente daquela localidade, por exemplo,
+
+58
+00:03:56.400 --> 00:04:00.400
+nome de categorias daquela localidade, nomes de pessoas daquela localidade,
+
+59
+00:04:00.400 --> 00:04:05.400
+usando ponto, não usando ponto, usando caracteres especiais que aquele local utiliza,
+
+60
+00:04:05.400 --> 00:04:07.400
+que aquele país utiliza, então é bem legal.
+
+61
+00:04:07.400 --> 00:04:10.400
+Bom, perfeito, criamos aqui.
+
+62
+00:04:10.400 --> 00:04:13.400
+Deixa eu só passar esse carinha para frente, para cima na verdade.
+
+63
+00:04:13.400 --> 00:04:14.400
+Perfeito.
+
+64
+00:04:14.400 --> 00:04:17.400
+E já temos a nossa Bid fixture.
+
+65
+00:04:17.400 --> 00:04:20.400
+Então aqui na nossa fixture, a gente vai herdar dela.
+
+66
+00:04:21.400 --> 00:04:24.400
+Uma vez herdado dela, a gente vai ter que colocar o construtor aqui.
+
+67
+00:04:24.400 --> 00:04:26.400
+Também é para ele criar.
+
+68
+00:04:26.400 --> 00:04:32.400
+Então eu vou colocar aqui só o setor, o construtor, não vai ter nada por enquanto.
+
+69
+00:04:32.400 --> 00:04:34.400
+Na verdade é, não vai ter nada mesmo.
+
+70
+00:04:34.400 --> 00:04:36.400
+E chamando base aqui.
+
+71
+00:04:36.400 --> 00:04:40.400
+Só isso, só para ele criar, o que a gente colocou lá.
+
+72
+00:04:40.400 --> 00:04:41.400
+Ok.
+
+73
+00:04:41.400 --> 00:04:43.400
+Então continuamos aqui criando.
+
+74
+00:04:43.400 --> 00:04:47.400
+Porém, agora a gente vai criar com dado random,
+
+75
+00:04:47.400 --> 00:04:50.400
+porque a gente já tem o nosso fader aqui dentro da fixture.
+
+76
+00:04:50.400 --> 00:04:56.400
+Então eu poderia vir aqui e colocar o fader direto, fader ponto.
+
+77
+00:04:57.400 --> 00:04:59.400
+Eu quero nome de categoria.
+
+78
+00:04:59.400 --> 00:05:02.400
+Bom, aqui não necessariamente vai ser nome de categoria de filme,
+
+79
+00:05:02.400 --> 00:05:05.400
+mas eu tenho commerce e categories,
+
+80
+00:05:05.400 --> 00:05:09.400
+que vai me trazer nome de categorias de comércio em geral.
+
+81
+00:05:09.400 --> 00:05:13.400
+E aí eu preciso passar quantas categorias eu quero, uma só.
+
+82
+00:05:13.400 --> 00:05:16.400
+E vou pegar o índice zero para pegar essa uma.
+
+83
+00:05:16.400 --> 00:05:18.400
+Então aqui ele já vai colocar o nome da categoria.
+
+84
+00:05:18.400 --> 00:05:24.400
+E aqui, a descrição, eu posso pegar fader ponto, também commerce.
+
+85
+00:05:24.400 --> 00:05:26.400
+Vai ter um product description.
+
+86
+00:05:26.400 --> 00:05:28.400
+E a descrição de um produto aqui.
+
+87
+00:05:28.400 --> 00:05:29.400
+Ok.
+
+88
+00:05:29.400 --> 00:05:31.400
+Aí eu abro e fecho para ele executar.
+
+89
+00:05:31.400 --> 00:05:32.400
+E boa.
+
+90
+00:05:32.400 --> 00:05:34.400
+Eu poderia fazer assim.
+
+91
+00:05:34.400 --> 00:05:38.400
+Porém, temos regras, algumas regras que tem que ser respeitadas.
+
+92
+00:05:38.400 --> 00:05:41.400
+E esses carinhas aqui vão trazer dados random.
+
+93
+00:05:41.400 --> 00:05:44.400
+Então pode ser que o nome não pode ser menor que três caracteres.
+
+94
+00:05:44.400 --> 00:05:47.400
+E talvez venha uma categoria que tenha um nome menor.
+
+95
+00:05:47.400 --> 00:05:51.400
+Pode ser também que a description não pode ser maior que 10 mil.
+
+96
+00:05:51.400 --> 00:05:54.400
+Pode ser que venha um product description maior.
+
+97
+00:05:54.400 --> 00:05:58.400
+Mas só para mostrar para vocês o que vai vir,
+
+98
+00:05:58.400 --> 00:06:00.400
+eu vou aqui no nosso teste.
+
+99
+00:06:00.400 --> 00:06:02.400
+Vamos pegar o nosso teste aqui.
+
+100
+00:06:02.400 --> 00:06:04.400
+Vou pegar um carinha que eu criei uma categoria válida.
+
+101
+00:06:04.400 --> 00:06:06.400
+GetValidCategory.
+
+102
+00:06:06.400 --> 00:06:08.400
+Colocar um breakpoint aqui.
+
+103
+00:06:08.400 --> 00:06:09.400
+E vou debugar esse teste.
+
+104
+00:06:09.400 --> 00:06:10.400
+Esse teste é o Instant Shade.
+
+105
+00:06:10.400 --> 00:06:12.400
+Então vem aqui, teste explorer.
+
+106
+00:06:12.400 --> 00:06:14.400
+Instant Shade.
+
+107
+00:06:14.400 --> 00:06:16.400
+Cadê o Instant Shade?
+
+108
+00:06:16.400 --> 00:06:18.400
+E dou um debug nele.
+
+109
+00:06:21.400 --> 00:06:23.400
+Ok, o debug bateu aqui.
+
+110
+00:06:23.400 --> 00:06:25.400
+Na verdade, bateu correto.
+
+111
+00:06:25.400 --> 00:06:27.400
+Eu vou para o lado dele aqui.
+
+112
+00:06:27.400 --> 00:06:29.400
+Pegou a GetValidCategory.
+
+113
+00:06:29.400 --> 00:06:32.400
+E essa GetValidCategory, a gente vê que aquela description,
+
+114
+00:06:32.400 --> 00:06:34.400
+ele até virou a description em inglês,
+
+115
+00:06:34.400 --> 00:06:37.400
+porque os textos muito grandes ele não faz a distinção.
+
+116
+00:06:37.400 --> 00:06:39.400
+Mas a gente vê a categoria aqui, viram crianças.
+
+117
+00:06:39.400 --> 00:06:42.400
+Então foi legal que ele já colocou um cedilho aqui.
+
+118
+00:06:42.400 --> 00:06:45.400
+A gente já consegue ver se pode dar algum problema com o cedilho, etc.
+
+119
+00:06:45.400 --> 00:06:48.400
+E aqui um ergonômico, executive, HR.
+
+120
+00:06:48.400 --> 00:06:51.400
+Foi uma descrição do produto, uma cadeira, pelo jeito.
+
+121
+00:06:51.400 --> 00:06:53.400
+Então isso é bem legal.
+
+122
+00:06:53.400 --> 00:06:55.400
+Vou dar um stop aqui para rodar novamente,
+
+123
+00:06:55.400 --> 00:06:58.400
+para você ver que ele vai trazer outros dados.
+
+124
+00:06:58.400 --> 00:07:01.400
+Vou vir aqui e debug novamente.
+
+125
+00:07:04.400 --> 00:07:07.400
+Se a gente vir aqui novamente,
+
+126
+00:07:07.400 --> 00:07:10.400
+ele trouxe a description,
+
+127
+00:07:10.400 --> 00:07:16.400
+o mais avançado, roupa mais avançada,
+
+128
+00:07:16.400 --> 00:07:17.400
+compression wear.
+
+129
+00:07:17.400 --> 00:07:19.400
+Na verdade, não sei bem o que é um compression wear,
+
+130
+00:07:19.400 --> 00:07:21.400
+mas é o mais avançado.
+
+131
+00:07:21.400 --> 00:07:24.400
+E, novamente, ele trouxe crianças.
+
+132
+00:07:24.400 --> 00:07:27.400
+Acabo repetindo, às vezes ele vai repetir,
+
+133
+00:07:27.400 --> 00:07:29.400
+mas vamos trazer novamente aqui,
+
+134
+00:07:29.400 --> 00:07:31.400
+para ver se ele vai trazer diferente.
+
+135
+00:07:31.400 --> 00:07:33.400
+Vou passar de novo.
+
+136
+00:07:33.400 --> 00:07:35.400
+Aqui, em verificar crianças agora,
+
+137
+00:07:35.400 --> 00:07:36.400
+ele trouxe eletrônicos.
+
+138
+00:07:36.400 --> 00:07:39.400
+Já está com ascender circumflex no O.
+
+139
+00:07:39.400 --> 00:07:42.400
+Enfim, cada vez que rodar, vai trazer dados diferentes.
+
+140
+00:07:42.400 --> 00:07:44.400
+E se a gente continuar o nosso teste,
+
+141
+00:07:44.400 --> 00:07:46.400
+a gente vai ver que ele está passando aqui, está tranquilo.
+
+142
+00:07:46.400 --> 00:07:48.400
+Eu posso rodar todos os testes.
+
+143
+00:07:48.400 --> 00:07:50.400
+Na verdade, talvez, todos os testes partam,
+
+144
+00:07:50.400 --> 00:07:53.400
+porque, como eu falei, a gente não vai usar as regras.
+
+145
+00:07:53.400 --> 00:07:56.400
+Continua passando, todos continuam passando.
+
+146
+00:07:56.400 --> 00:07:58.400
+Mas vamos fazer certinho,
+
+147
+00:07:58.400 --> 00:08:00.400
+vamos colocar as regras aqui,
+
+148
+00:08:00.400 --> 00:08:02.400
+para a gente não ter problemas nos nossos testes.
+
+149
+00:08:02.400 --> 00:08:04.400
+Porque pode ser que, por estado de random,
+
+150
+00:08:04.400 --> 00:08:06.400
+às vezes ele sai daquelas regras,
+
+151
+00:08:06.400 --> 00:08:08.400
+ele escapa de alguma daquelas regras.
+
+152
+00:08:08.400 --> 00:08:10.400
+Aqui, vou fazer um public,
+
+153
+00:08:10.400 --> 00:08:14.400
+porque pode ser que o nosso teste
+
+154
+00:08:14.400 --> 00:08:17.400
+queira utilizar diretamente esse método, e pode.
+
+155
+00:08:17.400 --> 00:08:20.400
+Vou dar um public, vai ser uma string,
+
+156
+00:08:20.400 --> 00:08:25.400
+getValidCategoryName.
+
+157
+00:08:26.400 --> 00:08:28.400
+Vamos lá.
+
+158
+00:08:28.400 --> 00:08:30.400
+Vou dar um return aqui,
+
+159
+00:08:30.400 --> 00:08:33.400
+returnCategoryName.
+
+160
+00:08:33.400 --> 00:08:35.400
+Na verdade,
+
+161
+00:08:37.400 --> 00:08:39.400
+e aqui eu vou criar.
+
+162
+00:08:39.400 --> 00:08:43.400
+CategoryName.
+
+163
+00:08:43.400 --> 00:08:45.400
+String vazia.
+
+164
+00:08:45.400 --> 00:08:47.400
+CategoryName. String vazia.
+
+165
+00:08:47.400 --> 00:08:48.400
+Por que string vazia?
+
+166
+00:08:48.400 --> 00:08:50.400
+Porque agora que eu vou trabalhar aqui,
+
+167
+00:08:50.400 --> 00:08:53.400
+enquanto for menor que dois caracteres,
+
+168
+00:08:53.400 --> 00:08:55.400
+eu vou gerar dados randoms
+
+169
+00:08:55.400 --> 00:08:57.400
+para tentar chegar no ponto certo.
+
+170
+00:08:57.400 --> 00:08:59.400
+Então, while
+
+171
+00:09:00.400 --> 00:09:03.400
+CategoryName.
+
+172
+00:09:04.400 --> 00:09:06.400
+Menor que três, né?
+
+173
+00:09:06.400 --> 00:09:07.400
+Porque três ainda é aceito,
+
+174
+00:09:07.400 --> 00:09:09.400
+porém menor que três que é o problema.
+
+175
+00:09:09.400 --> 00:09:11.400
+Então, enquanto não for,
+
+176
+00:09:11.400 --> 00:09:12.400
+eu vou...
+
+177
+00:09:12.400 --> 00:09:14.400
+Opa, aqui está errado.
+
+178
+00:09:14.400 --> 00:09:16.400
+Eu vou gerar igual,
+
+179
+00:09:16.400 --> 00:09:18.400
+exatamente igual aqui.
+
+180
+00:09:18.400 --> 00:09:20.400
+Vou tirar o category e pegar.
+
+181
+00:09:20.400 --> 00:09:22.400
+Zero, ok.
+
+182
+00:09:22.400 --> 00:09:25.400
+E bom, se ele passar daqui,
+
+183
+00:09:25.400 --> 00:09:27.400
+é porque ele vai gerando,
+
+184
+00:09:27.400 --> 00:09:29.400
+e muito provavelmente a primeira vez
+
+185
+00:09:29.400 --> 00:09:31.400
+já vai gerar um que é maior que
+
+186
+00:09:31.400 --> 00:09:33.400
+dois caracteres, que é três ou mais.
+
+187
+00:09:33.400 --> 00:09:35.400
+Mas se não gerar, ele vai rodar de novo
+
+188
+00:09:35.400 --> 00:09:37.400
+até ele gerar um que é maior do que
+
+189
+00:09:37.400 --> 00:09:38.400
+três caracteres.
+
+190
+00:09:38.400 --> 00:09:39.400
+Ele sempre vai ter, né?
+
+191
+00:09:39.400 --> 00:09:40.400
+Mais cem.
+
+192
+00:09:40.400 --> 00:09:41.400
+Então, beleza.
+
+193
+00:09:41.400 --> 00:09:43.400
+Só precisamos verificar a segunda regra,
+
+194
+00:09:43.400 --> 00:09:45.400
+que é no máximo 155.
+
+195
+00:09:45.400 --> 00:09:47.400
+Não é muito raro acontecer,
+
+196
+00:09:47.400 --> 00:09:49.400
+eu nunca vi, nunca gerenou
+
+197
+00:09:49.400 --> 00:09:51.400
+de categoria que bate,
+
+198
+00:09:51.400 --> 00:09:53.400
+mas para garantir a integridade dos testes
+
+199
+00:09:53.400 --> 00:09:55.400
+e tudo mais, a gente precisa validar
+
+200
+00:09:55.400 --> 00:09:57.400
+que a gente está criando uma categoria vazia de fato.
+
+201
+00:09:57.400 --> 00:09:59.400
+Então, eu vou colocar aqui
+
+202
+00:09:59.400 --> 00:10:01.400
+if
+
+203
+00:10:01.400 --> 00:10:03.400
+CategoryName.length
+
+204
+00:10:03.400 --> 00:10:05.400
+maior do que
+
+205
+00:10:05.400 --> 00:10:07.400
+255 caracteres,
+
+206
+00:10:07.400 --> 00:10:09.400
+eu vou fazer
+
+207
+00:10:09.400 --> 00:10:11.400
+CategoryName
+
+208
+00:10:11.400 --> 00:10:13.400
+vai ser igual a
+
+209
+00:10:13.400 --> 00:10:15.400
+CategoryName.substring 0
+
+210
+00:10:15.400 --> 00:10:17.400
+255, vai pegar
+
+211
+00:10:17.400 --> 00:10:19.400
+os 255 caracteres.
+
+212
+00:10:19.400 --> 00:10:21.400
+Ok.
+
+213
+00:10:21.400 --> 00:10:23.400
+Deixa eu só ver aqui.
+
+214
+00:10:23.400 --> 00:10:25.400
+Ah, verdade, eu posso utilizar,
+
+215
+00:10:25.400 --> 00:10:27.400
+ao invés de utilizar assim,
+
+216
+00:10:27.400 --> 00:10:29.400
+utilizar esse carinha aqui.
+
+217
+00:10:30.400 --> 00:10:32.400
+Ele já vai fazer
+
+218
+00:10:32.400 --> 00:10:34.400
+essa questão, pegar os 255 caracteres.
+
+219
+00:10:34.400 --> 00:10:36.400
+Primeiros caracteres.
+
+220
+00:10:36.400 --> 00:10:38.400
+Beleza. E bom, é isso então.
+
+221
+00:10:38.400 --> 00:10:40.400
+CategoryName, CategoryName
+
+222
+00:10:40.400 --> 00:10:42.400
+255. Se for maior do que 255,
+
+223
+00:10:42.400 --> 00:10:44.400
+eu vou pegar até 255.
+
+224
+00:10:44.400 --> 00:10:46.400
+Enfim, se não for,
+
+225
+00:10:46.400 --> 00:10:48.400
+ele não vai passar e já vai retornar
+
+226
+00:10:48.400 --> 00:10:50.400
+o CategoryName. E é o que a gente precisa.
+
+227
+00:10:50.400 --> 00:10:52.400
+Então, vamos aqui, getValidCategoryName.
+
+228
+00:10:52.400 --> 00:10:54.400
+Coloco aqui.
+
+229
+00:10:54.400 --> 00:10:56.400
+getValidCategoryName.
+
+230
+00:10:56.400 --> 00:10:58.400
+E na nossa
+
+231
+00:10:58.400 --> 00:11:00.400
+descrição vai ser a mesma coisa.
+
+232
+00:11:00.400 --> 00:11:02.400
+Vou criar aqui um
+
+233
+00:11:02.400 --> 00:11:04.400
+public string
+
+234
+00:11:04.400 --> 00:11:06.400
+public string
+
+235
+00:11:06.400 --> 00:11:08.400
+getValid
+
+236
+00:11:08.400 --> 00:11:10.400
+CategoryDescription.
+
+237
+00:11:16.400 --> 00:11:18.400
+E aí, eu vou
+
+238
+00:11:18.400 --> 00:11:20.400
+criar uma variável.
+
+239
+00:11:20.400 --> 00:11:22.400
+CategoryDescriptions
+
+240
+00:11:22.400 --> 00:11:24.400
+igual a
+
+241
+00:11:24.400 --> 00:11:26.400
+aspas vazias
+
+242
+00:11:26.400 --> 00:11:28.400
+e return CategoryDescription.
+
+243
+00:11:28.400 --> 00:11:30.400
+Porém aqui, a mesma coisa.
+
+244
+00:11:30.400 --> 00:11:32.400
+Eu vou colocar
+
+245
+00:11:32.400 --> 00:11:34.400
+while
+
+246
+00:11:34.400 --> 00:11:36.400
+Ah, porém aqui eu posso gerar um while em y
+
+247
+00:11:36.400 --> 00:11:38.400
+também.
+
+248
+00:11:38.400 --> 00:11:40.400
+Eu acho que eu não preciso usar, de fato,
+
+249
+00:11:40.400 --> 00:11:42.400
+o nosso...
+
+250
+00:11:42.400 --> 00:11:44.400
+Ah, mas eu vou usar o ProductDescription
+
+251
+00:11:44.400 --> 00:11:46.400
+assim. Vamos lá então.
+
+252
+00:11:46.400 --> 00:11:48.400
+Na verdade, ele vai ser até mais fácil, porque ele não tem
+
+253
+00:11:48.400 --> 00:11:50.400
+regra de mínimo. Ele só tem regra
+
+254
+00:11:50.400 --> 00:11:52.400
+de máximo. Então, eu posso já mandar
+
+255
+00:11:52.400 --> 00:11:54.400
+direto aqui um ProductDescription
+
+256
+00:11:54.400 --> 00:11:56.400
+e como é
+
+257
+00:11:56.400 --> 00:11:58.400
+regra de máximo, eu posso só fazer igual a gente fez
+
+258
+00:11:58.400 --> 00:12:00.400
+na CategoryName, que é só cortar.
+
+259
+00:12:00.400 --> 00:12:02.400
+Então, eu vou só quebrar
+
+260
+00:12:02.400 --> 00:12:04.400
+aqui pra ficar mais fácil de ver.
+
+261
+00:12:04.400 --> 00:12:06.400
+Bom,
+
+262
+00:12:06.400 --> 00:12:08.400
+então, if
+
+263
+00:12:08.400 --> 00:12:10.400
+CategoryDescription.length
+
+264
+00:12:10.400 --> 00:12:12.400
+maior do que 10.000
+
+265
+00:12:14.400 --> 00:12:16.400
+O nosso limite aqui é 10.000 caracteres.
+
+266
+00:12:16.400 --> 00:12:18.400
+Então, eu vou pegar os 10.000.
+
+267
+00:12:18.400 --> 00:12:20.400
+CategoryName
+
+268
+00:12:20.400 --> 00:12:22.400
+CategoryName
+
+269
+00:12:22.400 --> 00:12:24.400
+igual a
+
+270
+00:12:24.400 --> 00:12:26.400
+mesma coisa que eu fiz em cima, pode ir pegando os
+
+271
+00:12:26.400 --> 00:12:28.400
+10.000 primeiros caracteres.
+
+272
+00:12:28.400 --> 00:12:30.400
+E é isso.
+
+273
+00:12:30.400 --> 00:12:32.400
+Se for, ele vai cortar, pegar os 10.000
+
+274
+00:12:32.400 --> 00:12:34.400
+e eu retorno. Então, eu poderia
+
+275
+00:12:34.400 --> 00:12:36.400
+usar um ternário aqui, mas eu acredito que
+
+276
+00:12:36.400 --> 00:12:38.400
+a leitura aqui vai ficar um pouco mais
+
+277
+00:12:38.400 --> 00:12:40.400
+simplificada.
+
+278
+00:12:40.400 --> 00:12:42.400
+Né?
+
+279
+00:12:42.400 --> 00:12:44.400
+Vou só colocar aqui a regra nessa parada. Ah, nem vou colocar, não.
+
+280
+00:12:44.400 --> 00:12:46.400
+Então,
+
+281
+00:12:46.400 --> 00:12:48.400
+CategoryDescription. Se for maior que 10.000
+
+282
+00:12:48.400 --> 00:12:50.400
+o número de caracteres,
+
+283
+00:12:50.400 --> 00:12:52.400
+eu vou colocar o CategoryDescription como
+
+284
+00:12:52.400 --> 00:12:54.400
+pegar os 10.000 primeiros
+
+285
+00:12:54.400 --> 00:12:56.400
+caracteres e retorno ele.
+
+286
+00:12:56.400 --> 00:12:58.400
+Então, aqui também, GetValue
+
+287
+00:12:58.400 --> 00:13:00.400
+de CategoryDescription.
+
+288
+00:13:00.400 --> 00:13:02.400
+GetValue de CategoryDescription.
+
+289
+00:13:02.400 --> 00:13:04.400
+Isso.
+
+290
+00:13:04.400 --> 00:13:06.400
+E bom,
+
+291
+00:13:06.400 --> 00:13:08.400
+acredito que aqui na fixture,
+
+292
+00:13:08.400 --> 00:13:10.400
+resolvido então, agora está vindo dados randômicos
+
+293
+00:13:10.400 --> 00:13:12.400
+sempre. Eu venho aqui na nossa CategoryTest
+
+294
+00:13:12.400 --> 00:13:14.400
+Vamos lá.
+
+295
+00:13:14.400 --> 00:13:16.400
+E aí a gente vai precisar
+
+296
+00:13:16.400 --> 00:13:18.400
+alterar algumas coisinhas. Enfim, conforme eu falei,
+
+297
+00:13:18.400 --> 00:13:20.400
+a gente vai utilizar dados randômicos.
+
+298
+00:13:20.400 --> 00:13:22.400
+Então, tudo que a gente vê que é hardcore, ele aqui, a gente vai estar
+
+299
+00:13:22.400 --> 00:13:24.400
+alterando, exceto alguns pontos que
+
+300
+00:13:24.400 --> 00:13:26.400
+precisam ser. Às vezes, eu preciso realmente.
+
+301
+00:13:26.400 --> 00:13:28.400
+A gente vai vendo caso a caso.
+
+302
+00:13:28.400 --> 00:13:30.400
+Aqui, o valueCategory
+
+303
+00:13:30.400 --> 00:13:32.400
+já vai pegar uma categoria válida com os
+
+304
+00:13:32.400 --> 00:13:34.400
+dados randômicos. Então, isso está ok.
+
+305
+00:13:34.400 --> 00:13:36.400
+Este aqui também.
+
+306
+00:13:36.400 --> 00:13:38.400
+Este aqui também.
+
+307
+00:13:40.400 --> 00:13:42.400
+Este aqui também.
+
+308
+00:13:42.400 --> 00:13:44.400
+Este carinha aqui
+
+309
+00:13:44.400 --> 00:13:46.400
+também.
+
+310
+00:13:46.400 --> 00:13:48.400
+Acho que vai ser
+
+311
+00:13:48.400 --> 00:13:50.400
+na edição que a gente colocou alguns dados.
+
+312
+00:13:50.400 --> 00:13:52.400
+Activate.
+
+313
+00:13:52.400 --> 00:13:54.400
+Deactivate. Está ok.
+
+314
+00:13:54.400 --> 00:13:56.400
+E no Update, porque o Update eu coloquei aqui
+
+315
+00:13:56.400 --> 00:13:58.400
+NewName, NewDescription.
+
+316
+00:13:58.400 --> 00:14:00.400
+Na verdade, estes carinhas que seriam
+
+317
+00:14:00.400 --> 00:14:02.400
+o ideal seria que eles viessem dados
+
+318
+00:14:02.400 --> 00:14:04.400
+novos. E a gente pode fazer, em vez de
+
+319
+00:14:04.400 --> 00:14:06.400
+criar um NewName aqui, eu posso criar uma outra Category.
+
+320
+00:14:06.400 --> 00:14:08.400
+Porque aí eu uso os dados dela.
+
+321
+00:14:08.400 --> 00:14:10.400
+Porque eu já sei que ela vai criar os dados válidos.
+
+322
+00:14:10.400 --> 00:14:12.400
+Então, eu vou pôr aqui, na verdade,
+
+323
+00:14:12.400 --> 00:14:14.400
+Category
+
+324
+00:14:14.400 --> 00:14:16.400
+WithNewValues.
+
+325
+00:14:16.400 --> 00:14:18.400
+Que vai ser
+
+326
+00:14:18.400 --> 00:14:20.400
+o mesmo de cima. Ele vai criar
+
+327
+00:14:20.400 --> 00:14:22.400
+uma categoria diferente. Antes não dava
+
+328
+00:14:22.400 --> 00:14:24.400
+para fazer isso, porque ele sempre ia trazer a mesma
+
+329
+00:14:24.400 --> 00:14:26.400
+categoria. Aí não ia dar para testar se atualizou.
+
+330
+00:14:26.400 --> 00:14:28.400
+Mas agora, como ele
+
+331
+00:14:28.400 --> 00:14:30.400
+traz dados randômicos, dá
+
+332
+00:14:30.400 --> 00:14:32.400
+para a gente fazer isso. Então, eu posso vir aqui,
+
+333
+00:14:32.400 --> 00:14:34.400
+trocar este cara, trocar este cara,
+
+334
+00:14:34.400 --> 00:14:36.400
+trocar este carinha, trocar este carinha.
+
+335
+00:14:36.400 --> 00:14:38.400
+Então, o CategoryWithNewValues
+
+336
+00:14:38.400 --> 00:14:40.400
+são os valores novos que eu vou usar
+
+337
+00:14:40.400 --> 00:14:42.400
+para dar Update nesse primeiro que eu estou
+
+338
+00:14:42.400 --> 00:14:44.400
+testando e ver se ele, de fato,
+
+339
+00:14:44.400 --> 00:14:46.400
+mudou. Se, de fato,
+
+340
+00:14:46.400 --> 00:14:48.400
+o CategoryName virou
+
+341
+00:14:48.400 --> 00:14:50.400
+o NewValuesName. O CategoryDescription
+
+342
+00:14:50.400 --> 00:14:52.400
+virou o NewValuesDescription.
+
+343
+00:14:52.400 --> 00:14:54.400
+Então, é isso que a gente fez aqui.
+
+344
+00:14:54.400 --> 00:14:56.400
+Aqui também, no nosso teste
+
+345
+00:14:56.400 --> 00:14:58.400
+de atualizar oficialmente o nome,
+
+346
+00:14:58.400 --> 00:15:00.400
+exatamente a mesma coisa. Eu posso aqui gerar um novo.
+
+347
+00:15:00.400 --> 00:15:02.400
+Eu poderia gerar um novo nome também.
+
+348
+00:15:02.400 --> 00:15:04.400
+Eu tenho as duas opções.
+
+349
+00:15:04.400 --> 00:15:06.400
+Na verdade, aqui eu não precisaria ter gerado NewValues.
+
+350
+00:15:06.400 --> 00:15:08.400
+Mas, só para a gente fazer diferente,
+
+351
+00:15:08.400 --> 00:15:10.400
+eu poderia criar uma nova igualzinha ao que fiz em cima,
+
+352
+00:15:10.400 --> 00:15:12.400
+criar aqui e dar o UpdateName.
+
+353
+00:15:12.400 --> 00:15:14.400
+Ou eu posso criar um novo nome,
+
+354
+00:15:14.400 --> 00:15:16.400
+um novo nome, NewName.
+
+355
+00:15:16.400 --> 00:15:18.400
+Então, NewName
+
+356
+00:15:18.400 --> 00:15:20.400
+igual, eu nem vou usar este carinha,
+
+357
+00:15:20.400 --> 00:15:22.400
+eu vou fazer
+
+358
+00:15:22.400 --> 00:15:24.400
+a nossa fixture,
+
+359
+00:15:24.400 --> 00:15:26.400
+CategoryFixure.
+
+360
+00:15:26.400 --> 00:15:28.400
+GetValid
+
+361
+00:15:28.400 --> 00:15:30.400
+CategoryName. Então, este nome
+
+362
+00:15:30.400 --> 00:15:32.400
+já é um nome válido. Eu venho aqui
+
+363
+00:15:32.400 --> 00:15:34.400
+e coloco este nome.
+
+364
+00:15:34.400 --> 00:15:36.400
+E é o válido se atualizou para, de fato,
+
+365
+00:15:36.400 --> 00:15:38.400
+este novo nome que eu coloquei.
+
+366
+00:15:38.400 --> 00:15:40.400
+E a Description, eu valido se
+
+367
+00:15:40.400 --> 00:15:42.400
+se manteve a Description que estava
+
+368
+00:15:42.400 --> 00:15:44.400
+antes.
+
+369
+00:15:44.400 --> 00:15:46.400
+Bom, aqui
+
+370
+00:15:46.400 --> 00:15:48.400
+eu não dei Update. Eu fiz um Update
+
+371
+00:15:48.400 --> 00:15:50.400
+a este aqui, validando
+
+372
+00:15:50.400 --> 00:15:52.400
+nulos e vazios. Então,
+
+373
+00:15:52.400 --> 00:15:54.400
+aqui não tem muito o que fazer. Nulos e vazios
+
+374
+00:15:54.400 --> 00:15:56.400
+são estes carinhas mesmo.
+
+375
+00:15:56.400 --> 00:15:58.400
+Está ok. Este é um dos casos
+
+376
+00:15:58.400 --> 00:16:00.400
+que a gente realmente hardcoded
+
+377
+00:16:00.400 --> 00:16:02.400
+para não dar para ser randômico.
+
+378
+00:16:02.400 --> 00:16:04.400
+É este mesmo. Estes carinhas aqui
+
+379
+00:16:04.400 --> 00:16:06.400
+a gente vai ver mais na frente
+
+380
+00:16:06.400 --> 00:16:08.400
+como a gente faz para gerar eles randômicos.
+
+381
+00:16:08.400 --> 00:16:10.400
+Ok?
+
+382
+00:16:10.400 --> 00:16:12.400
+Tem algumas pessoas,
+
+383
+00:16:12.400 --> 00:16:14.400
+algumas minhas, que fazem um For
+
+384
+00:16:14.400 --> 00:16:16.400
+aqui e vai fazendo, gerando dados
+
+385
+00:16:16.400 --> 00:16:18.400
+randômicos. Mas o For aqui
+
+386
+00:16:18.400 --> 00:16:20.400
+não é muito legal, porque as vezes este teste
+
+387
+00:16:20.400 --> 00:16:22.400
+quebra e você não sabe qual
+
+388
+00:16:22.400 --> 00:16:24.400
+string que, de fato, quebrou. A gente já vai voltar
+
+389
+00:16:24.400 --> 00:16:26.400
+neste cara para ver ele.
+
+390
+00:16:26.400 --> 00:16:28.400
+Ok? E bom,
+
+391
+00:16:28.400 --> 00:16:30.400
+vamos ver aqui. Este aqui também eu peguei
+
+392
+00:16:30.400 --> 00:16:32.400
+um InvertedName para
+
+393
+00:16:32.400 --> 00:16:34.400
+fazer quebrar.
+
+394
+00:16:34.400 --> 00:16:36.400
+E o que eu fiz aqui? Eu peguei um InvertedName e
+
+395
+00:16:36.400 --> 00:16:38.400
+girei um nome com 256
+
+396
+00:16:38.400 --> 00:16:40.400
+caracteres. E aí ele
+
+397
+00:16:40.400 --> 00:16:42.400
+fez gerar um exception.
+
+398
+00:16:42.400 --> 00:16:44.400
+Só que eu girei 256
+
+399
+00:16:44.400 --> 00:16:46.400
+As.
+
+400
+00:16:46.400 --> 00:16:48.400
+E bom, para eu gerar algo
+
+401
+00:16:48.400 --> 00:16:50.400
+mais randômico,
+
+402
+00:16:50.400 --> 00:16:52.400
+cada vez que faço algo,
+
+403
+00:16:52.400 --> 00:16:54.400
+não seleciono um monte de As,
+
+404
+00:16:54.400 --> 00:16:56.400
+eu venho aqui,
+
+405
+00:16:56.400 --> 00:16:58.400
+utilizo a nossa fixture,
+
+406
+00:16:58.400 --> 00:17:00.400
+para pegar o nosso faker.
+
+407
+00:17:00.400 --> 00:17:02.400
+E aí no faker,
+
+408
+00:17:02.400 --> 00:17:04.400
+eu consigo utilizar um gerador
+
+409
+00:17:04.400 --> 00:17:06.400
+de lore, daquele lore-y,
+
+410
+00:17:06.400 --> 00:17:08.400
+mas eu consigo vir em letter
+
+411
+00:17:08.400 --> 00:17:10.400
+e ele vai me gerar um número de letras.
+
+412
+00:17:10.400 --> 00:17:12.400
+E eu consigo falar para ele gerar 256
+
+413
+00:17:12.400 --> 00:17:14.400
+caracteres,
+
+414
+00:17:14.400 --> 00:17:16.400
+porque o máximo é 255, então
+
+415
+00:17:16.400 --> 00:17:18.400
+eu vou tentar colocar e ele vai quebrar.
+
+416
+00:17:18.400 --> 00:17:20.400
+Então InvertedName aqui, eu peguei
+
+417
+00:17:20.400 --> 00:17:22.400
+256 caracteres. E este carinha
+
+418
+00:17:22.400 --> 00:17:24.400
+aqui, ele gera todos os caracteres juntos.
+
+419
+00:17:24.400 --> 00:17:26.400
+Eu poderia fazer um...
+
+420
+00:17:26.400 --> 00:17:28.400
+pegar um nome, só que eu teria
+
+421
+00:17:28.400 --> 00:17:30.400
+que juntar um monte de nome.
+
+422
+00:17:30.400 --> 00:17:32.400
+E bom, este é um teste que
+
+423
+00:17:32.400 --> 00:17:34.400
+é mais para ver se passando 256
+
+424
+00:17:34.400 --> 00:17:36.400
+vai dar erro, então eu posso mandar
+
+425
+00:17:36.400 --> 00:17:38.400
+estes caracteres juntos.
+
+426
+00:17:38.400 --> 00:17:40.400
+E este é o faker-lore, eu posso
+
+427
+00:17:40.400 --> 00:17:42.400
+gerar o lore de linhas, inclusive
+
+428
+00:17:42.400 --> 00:17:44.400
+acho que a gente vai precisar utilizar na descrição
+
+429
+00:17:44.400 --> 00:17:46.400
+já já.
+
+430
+00:17:46.400 --> 00:17:48.400
+Este update aqui, é, exatamente isto.
+
+431
+00:17:48.400 --> 00:17:50.400
+Este update aqui, é o update com
+
+432
+00:17:50.400 --> 00:17:52.400
+uma descrição maior
+
+433
+00:17:52.400 --> 00:17:54.400
+do que 10 mil caracteres. Este daqui vai ser
+
+434
+00:17:54.400 --> 00:17:56.400
+um pouquinho diferente.
+
+435
+00:17:56.400 --> 00:17:58.400
+Eu vou fazer a mesma coisa, eu gerei 10 mil
+
+436
+00:17:58.400 --> 00:18:00.400
+letras A em String,
+
+437
+00:18:00.400 --> 00:18:02.400
+então eu vou fazer diferente aqui. Em vez de fazer
+
+438
+00:18:02.400 --> 00:18:04.400
+isso, eu poderia usar o lore
+
+439
+00:18:04.400 --> 00:18:06.400
+para gerar 10 mil? Poderia, mas para ser uma
+
+440
+00:18:06.400 --> 00:18:08.400
+descrição um pouquinho mais
+
+441
+00:18:08.400 --> 00:18:10.400
+íntegra e mais parecida com a descrição do mundo real,
+
+442
+00:18:10.400 --> 00:18:12.400
+eu vou fazer assim.
+
+443
+00:18:12.400 --> 00:18:14.400
+Este carinha,
+
+444
+00:18:14.400 --> 00:18:16.400
+ele não vai gerar nada aqui.
+
+445
+00:18:16.400 --> 00:18:18.400
+E eu vou fazer aquele lance do
+
+446
+00:18:18.400 --> 00:18:20.400
+while novamente, que vai ser o while
+
+447
+00:18:20.400 --> 00:18:22.400
+e eu vou
+
+448
+00:18:22.400 --> 00:18:24.400
+incrementar enquanto for menor do que 10 mil,
+
+449
+00:18:24.400 --> 00:18:26.400
+menor ou igual. Enquanto em vez
+
+450
+00:18:26.400 --> 00:18:28.400
+de a descrição for menor,
+
+451
+00:18:28.400 --> 00:18:30.400
+em vez de descriçãomente,
+
+452
+00:18:30.400 --> 00:18:32.400
+tamanho for menor ou igual a 10 mil
+
+453
+00:18:32.400 --> 00:18:34.400
+caracteres,
+
+454
+00:18:34.400 --> 00:18:36.400
+eu vou gerar uma nova
+
+455
+00:18:36.400 --> 00:18:38.400
+description ali, uma nova descrição
+
+456
+00:18:38.400 --> 00:18:40.400
+mesmo de produto e vou concatenar.
+
+457
+00:18:40.400 --> 00:18:42.400
+Então vai ficar, enquanto for menor
+
+458
+00:18:42.400 --> 00:18:44.400
+que 10 mil, eu vou
+
+459
+00:18:44.400 --> 00:18:46.400
+gerar aqui então,
+
+460
+00:18:46.400 --> 00:18:48.400
+em vez de description
+
+461
+00:18:48.400 --> 00:18:50.400
+igual, eu vou colocar
+
+462
+00:18:50.400 --> 00:18:52.400
+aqui, vou fazer aquela interpolação
+
+463
+00:18:52.400 --> 00:18:54.400
+e vou colocar o que eu já
+
+464
+00:18:54.400 --> 00:18:56.400
+tenho aqui, que é o
+
+465
+00:18:56.400 --> 00:18:58.400
+em vez de description atual
+
+466
+00:18:58.400 --> 00:19:00.400
+e vou adicionar
+
+467
+00:19:00.400 --> 00:19:02.400
+aqui
+
+468
+00:19:02.400 --> 00:19:04.400
+a em vez de description
+
+469
+00:19:04.400 --> 00:19:06.400
+nova.
+
+470
+00:19:06.400 --> 00:19:08.400
+Na verdade,
+
+471
+00:19:08.400 --> 00:19:10.400
+este carinha aqui,
+
+472
+00:19:10.400 --> 00:19:12.400
+vou colocar concatenando
+
+473
+00:19:12.400 --> 00:19:14.400
+mesmo, não tem
+
+474
+00:19:14.400 --> 00:19:16.400
+problema e vou gerar aqui
+
+475
+00:19:16.400 --> 00:19:18.400
+a nossa em vez de description
+
+476
+00:19:18.400 --> 00:19:20.400
+utilizando
+
+477
+00:19:20.400 --> 00:19:22.400
+o category fixture, ponto.
+
+478
+00:19:22.400 --> 00:19:24.400
+Na verdade, eu poderia
+
+479
+00:19:24.400 --> 00:19:26.400
+fazer diferente, eu posso gerar aqui já a
+
+480
+00:19:26.400 --> 00:19:28.400
+primeira, mas vamos lá. Posso gerar
+
+481
+00:19:28.400 --> 00:19:30.400
+a primeira ali, porque aí não vai ficar um espaço em branco
+
+482
+00:19:30.400 --> 00:19:32.400
+e dá um espaço aqui só para separar essas palavras.
+
+483
+00:19:32.400 --> 00:19:34.400
+Mas aí vai ser category fixture,
+
+484
+00:19:34.400 --> 00:19:36.400
+commerce,
+
+485
+00:19:36.400 --> 00:19:38.400
+na verdade
+
+486
+00:19:38.400 --> 00:19:40.400
+faker, vou pegar o faker,
+
+487
+00:19:40.400 --> 00:19:42.400
+ponto commerce,
+
+488
+00:19:42.400 --> 00:19:44.400
+ponto category,
+
+489
+00:19:44.400 --> 00:19:46.400
+category não, na verdade este é
+
+490
+00:19:46.400 --> 00:19:48.400
+o product description, perdão,
+
+491
+00:19:48.400 --> 00:19:50.400
+product description e
+
+492
+00:19:50.400 --> 00:19:52.400
+aqui eu vou gerar,
+
+493
+00:19:52.400 --> 00:19:54.400
+então o que ele vai fazer? Eu vou colocar
+
+494
+00:19:54.400 --> 00:19:56.400
+aqui em cima também para ele já começar
+
+495
+00:19:56.400 --> 00:19:58.400
+gerando. O product description
+
+496
+00:19:58.400 --> 00:20:00.400
+ele tem cerca de uns 500 caracteres,
+
+497
+00:20:00.400 --> 00:20:02.400
+então acho que ele vai acabar
+
+498
+00:20:02.400 --> 00:20:04.400
+passando esse for algumas vezes para gerar
+
+499
+00:20:04.400 --> 00:20:06.400
+um product description maior.
+
+500
+00:20:06.400 --> 00:20:08.400
+Então o que eu fiz aqui?
+
+501
+00:20:08.400 --> 00:20:10.400
+Em vez de description,
+
+502
+00:20:10.400 --> 00:20:12.400
+eu já coloquei nele
+
+503
+00:20:12.400 --> 00:20:14.400
+um product description aqui, random
+
+504
+00:20:14.400 --> 00:20:16.400
+e nesse próximo em vez de
+
+505
+00:20:16.400 --> 00:20:18.400
+description aqui, a gente
+
+506
+00:20:18.400 --> 00:20:20.400
+vai estar inserindo
+
+507
+00:20:20.400 --> 00:20:22.400
+o em vez de description que a gente
+
+508
+00:20:22.400 --> 00:20:24.400
+já tem, mais
+
+509
+00:20:24.400 --> 00:20:26.400
+category test fixture, faker,
+
+510
+00:20:26.400 --> 00:20:28.400
+commerce e product description, então vai concatenando
+
+511
+00:20:28.400 --> 00:20:30.400
+o product description até
+
+512
+00:20:30.400 --> 00:20:32.400
+passar de 10 mil caracteres, na hora que passar de 10 mil caracteres
+
+513
+00:20:32.400 --> 00:20:34.400
+aí a gente tem o dado inválido
+
+514
+00:20:34.400 --> 00:20:36.400
+e vai quebrar, vai dar
+
+515
+00:20:36.400 --> 00:20:38.400
+o exception que a gente precisa que dê
+
+516
+00:20:38.400 --> 00:20:40.400
+que vai ser essa description
+
+517
+00:20:40.400 --> 00:20:42.400
+should be less than
+
+518
+00:20:42.400 --> 00:20:44.400
+10 mil caracteres, então
+
+519
+00:20:44.400 --> 00:20:46.400
+bom, ok, entenda isso, vamos
+
+520
+00:20:46.400 --> 00:20:48.400
+ver se deu tudo certinho
+
+521
+00:20:48.400 --> 00:20:50.400
+vou vir aqui, deixa eu dar um build primeiro
+
+522
+00:20:50.400 --> 00:20:52.400
+esse está buildando normalzinho
+
+523
+00:20:54.400 --> 00:20:56.400
+buildou
+
+524
+00:20:56.400 --> 00:20:58.400
+eu venho aqui no test explorer e roda
+
+525
+00:21:00.400 --> 00:21:02.400
+ok, passou em tudo, vamos rodar mais uma vez
+
+526
+00:21:02.400 --> 00:21:04.400
+como está gerando dados random, só para garantir
+
+527
+00:21:04.400 --> 00:21:06.400
+então está tudo certinho
+
+528
+00:21:06.400 --> 00:21:08.400
+está passando, todos os testes passando
+
+529
+00:21:08.400 --> 00:21:10.400
+aqui também
+
+530
+00:21:10.400 --> 00:21:12.400
+não tem nada quebrando
+
+531
+00:21:14.400 --> 00:21:16.400
+belezinha, mais uma vez
+
+532
+00:21:16.400 --> 00:21:18.400
+só para garantir, então ok
+
+533
+00:21:18.400 --> 00:21:20.400
+está tudo passando, está tudo certinho
+
+534
+00:21:20.400 --> 00:21:22.400
+como vocês viram, agora
+
+535
+00:21:22.400 --> 00:21:24.400
+a gente está usando dados randômicos
+
+536
+00:21:24.400 --> 00:21:26.400
+somente aquela lista que eu havia comentado
+
+537
+00:21:26.400 --> 00:21:28.400
+que ainda não está randômica, mas na próxima
+
+538
+00:21:28.400 --> 00:21:30.400
+aula a gente vai voltar aqui
+
+539
+00:21:30.400 --> 00:21:32.400
+para gerar esses dados randômicos, vai ser bem
+
+540
+00:21:32.400 --> 00:21:34.400
+legal, a gente vai abordar um outro
+
+541
+00:21:34.400 --> 00:21:36.400
+conceito que é o data provider
+
+542
+00:21:36.400 --> 00:21:38.400
+dos testes, que dá para a gente usar
+
+543
+00:21:38.400 --> 00:21:40.400
+para gerar essas várias
+
+544
+00:21:40.400 --> 00:21:42.400
+sequências de dados para um theory
+
+545
+00:21:42.400 --> 00:21:44.400
+a gente gera uma sequência de dados
+
+546
+00:21:44.400 --> 00:21:46.400
+randômica para ele que
+
+547
+00:21:46.400 --> 00:21:48.400
+se encaixa nos parâmetros e a gente consegue testar
+
+548
+00:21:48.400 --> 00:21:50.400
+de maneira randômica também
+
+549
+00:21:50.400 --> 00:21:52.400
+beleza, e bom
+
+550
+00:21:52.400 --> 00:21:54.400
+é isso, essa aula, espero que vocês tenham
+
+551
+00:21:54.400 --> 00:21:56.400
+gostado e até a próxima aula, abração
+

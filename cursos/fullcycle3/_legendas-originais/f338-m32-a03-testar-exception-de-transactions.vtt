@@ -1,0 +1,878 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.840
+então agora a gente vai efetivamente fazer um teste de exception
+
+2
+00:00:03.840 --> 00:00:08.240
+e sem a gente olhar aqui o nosso fluxo dos nossos SDKs, vamos abrir aqui, por exemplo, o nosso de
+
+3
+00:00:08.240 --> 00:00:11.640
+Crate, que é o que eu vou fazer o teste agora nele
+
+4
+00:00:11.640 --> 00:00:16.400
+já que esse teste também eu poderia deixar ele específico no Update, no Crate, no Base
+
+5
+00:00:16.400 --> 00:00:19.000
+por ora eu vou deixar aqui e depois a gente pode pensar em refatorar a ação isso
+
+6
+00:00:19.000 --> 00:00:20.880
+eu vou simplesmente fazer funcionar
+
+7
+00:00:20.880 --> 00:00:23.880
+depois a gente pensa melhor como que fica isso
+
+8
+00:00:23.880 --> 00:00:26.000
+então aqui o nosso Crate, por exemplo
+
+9
+00:00:26.000 --> 00:00:29.400
+como são ações separadas, as vezes fica até mais interessante dizer em testes separados
+
+10
+00:00:29.400 --> 00:00:32.800
+ou seja, um para Crate e outro para Update
+
+11
+00:00:32.800 --> 00:00:35.360
+o que a gente vai fazer então?
+
+12
+00:00:35.360 --> 00:00:39.520
+deixa eu abrir aqui o nosso SDK só pra gente analisar os passos
+
+13
+00:00:39.520 --> 00:00:43.280
+ou exatamente o que que eu posso testar de exception, perceba aqui
+
+14
+00:00:43.280 --> 00:00:47.200
+ele tem alguns passos que acontecem aqui e coisas que podem acontecer exception
+
+15
+00:00:47.200 --> 00:00:50.400
+pode acontecer um exception do nosso repositório
+
+16
+00:00:50.400 --> 00:00:54.120
+se acontecer um exception R500 mesmo, não tem perdão, aqui a gente não tem que tratar
+
+17
+00:00:54.120 --> 00:00:56.320
+tem que estourar esse exception mesmo
+
+18
+00:00:56.320 --> 00:00:59.600
+mas algo aqui que a gente tem que testar, por exemplo, imagina o processo
+
+19
+00:00:59.600 --> 00:01:02.640
+o nosso fluxo aqui, o que acontece? O nosso transaction que acontece
+
+20
+00:01:02.640 --> 00:01:04.800
+nesse procedimento aqui
+
+21
+00:01:04.800 --> 00:01:10.120
+a gente insere as informações do vídeo, as informações básicas do vídeo
+
+22
+00:01:10.120 --> 00:01:12.600
+a gente armazena os arquivos
+
+23
+00:01:12.600 --> 00:01:15.960
+então aqui tem um primeiro ponto que pode acontecer exception
+
+24
+00:01:15.960 --> 00:01:19.400
+nós temos, depois da atualização da mídia, que já poderia ser um outro erro de
+
+25
+00:01:19.400 --> 00:01:20.800
+por exemplo de Update
+
+26
+00:01:20.800 --> 00:01:24.640
+de atualização lá do repositório, se der um erro aqui em R500 mesmo, a única coisa que a gente vai fazer
+
+27
+00:01:24.640 --> 00:01:27.760
+é tratar exception para dar um rollback
+
+28
+00:01:27.760 --> 00:01:29.680
+e deu tudo certo e a gente fez o commit
+
+29
+00:01:29.680 --> 00:01:32.600
+então perceba que a gente tem alguns processos, temos armazenamento de arquivo
+
+30
+00:01:32.600 --> 00:01:37.200
+e nesse armazenamento de arquivo, quando a gente faz o upload da mídia do vídeo
+
+31
+00:01:37.200 --> 00:01:38.200
+ele
+
+32
+00:01:38.200 --> 00:01:41.840
+manda um evento também, que é uma outra coisa que a gente pode tratar
+
+33
+00:01:41.840 --> 00:01:45.240
+então o que eu vou tratar nesse exemplo aqui agora, que é um dos mais interessantes
+
+34
+00:01:45.240 --> 00:01:47.280
+só para a gente entender a dinâmica
+
+35
+00:01:47.280 --> 00:01:50.240
+eu vou tratar justamente o nosso transaction
+
+36
+00:01:50.240 --> 00:01:54.640
+então por exemplo, se o nosso próprio transaction, por algum motivo, teve algum erro
+
+37
+00:01:54.640 --> 00:01:58.640
+o que vai acontecer? eu inseri os dados aqui, beleza? eu inseri aqui as informações
+
+38
+00:01:58.640 --> 00:02:01.040
+pelo MySeptum, em qualquer momento
+
+39
+00:02:01.040 --> 00:02:02.360
+o que que acontece?
+
+40
+00:02:02.360 --> 00:02:05.840
+então a gente vai tratar justamente isso, eu tenho que ter a garantia que não tem nenhum registro no banco
+
+41
+00:02:05.840 --> 00:02:09.340
+ou seja, esse transaction rollback foi chamado
+
+42
+00:02:09.340 --> 00:02:10.840
+então
+
+43
+00:02:10.840 --> 00:02:12.640
+eu vou abrir aqui o nosso create mesmo
+
+44
+00:02:12.640 --> 00:02:15.040
+vou criar aqui ó
+
+45
+00:02:15.040 --> 00:02:17.240
+public function
+
+46
+00:02:17.240 --> 00:02:23.040
+eu vou deixar a dinâmica de teste aqui de frente, eu acho interessante a gente ir trazendo várias opções
+
+47
+00:02:23.040 --> 00:02:27.440
+deixar assim ó
+
+48
+00:02:27.440 --> 00:02:31.240
+vou chamar esse método de teste, aí eu posso deixar o nome assim agora sem o prefixo teste
+
+49
+00:02:31.240 --> 00:02:32.740
+simplesmente como eu quiser
+
+50
+00:02:32.740 --> 00:02:34.140
+e o que eu vou testar?
+
+51
+00:02:34.140 --> 00:02:35.840
+eu vou testar aqui de
+
+52
+00:02:35.840 --> 00:02:39.240
+procreate, não, embora o nome esteja legal, não é isso
+
+53
+00:02:39.240 --> 00:02:40.640
+eu vou testar agora
+
+54
+00:02:40.640 --> 00:02:42.240
+este cara aqui com
+
+55
+00:02:42.240 --> 00:02:43.940
+um nome de, por exemplo
+
+56
+00:02:43.940 --> 00:02:50.940
+transaction
+
+57
+00:02:55.440 --> 00:02:57.040
+reception
+
+58
+00:02:57.040 --> 00:03:00.240
+vou usar para javascript
+
+59
+00:03:00.240 --> 00:03:02.040
+transaction reception
+
+60
+00:03:02.040 --> 00:03:05.140
+então como que eu vou simular o processo de erro?
+
+61
+00:03:05.140 --> 00:03:06.840
+aqui no nosso use case
+
+62
+00:03:06.840 --> 00:03:10.840
+quando a gente injeta aqui no próprio construtor, se você olha lá no nosso base
+
+63
+00:03:10.840 --> 00:03:14.440
+observe que a gente tem injetado aqui um transaction interface
+
+64
+00:03:14.440 --> 00:03:16.140
+esse transaction interface
+
+65
+00:03:16.140 --> 00:03:19.440
+a própria classe que implementa ele, a classe concreta
+
+66
+00:03:19.440 --> 00:03:22.840
+ela tem um construtor onde ela inicia o processo de transação, então faz aquele
+
+67
+00:03:22.840 --> 00:03:25.640
+begin transaction, dá o início de transação
+
+68
+00:03:25.640 --> 00:03:29.240
+deu tudo certo, faz o commit, deu errado, faz o rollback
+
+69
+00:03:29.240 --> 00:03:33.940
+ele é um unit of work, entre aspas, o unit of work funciona mais para
+
+70
+00:03:33.940 --> 00:03:37.640
+quando a gente tem um ORM diferente, por exemplo, trabalha com um datamapper
+
+71
+00:03:37.640 --> 00:03:39.940
+que não é o caso aqui, a gente trabalha com o
+
+72
+00:03:39.940 --> 00:03:42.940
+eloquent, ele é um active record
+
+73
+00:03:42.940 --> 00:03:44.440
+beleza
+
+74
+00:03:44.440 --> 00:03:45.740
+então
+
+75
+00:03:45.740 --> 00:03:48.240
+quando a gente trabalha com esse padrão
+
+76
+00:03:48.240 --> 00:03:50.940
+lá no, quando a gente faz o begin commit
+
+77
+00:03:50.940 --> 00:03:53.940
+deixa eu abrir aqui para ficar mais fácil de explicar
+
+78
+00:03:53.940 --> 00:03:57.640
+vamos olhar aqui onde está a nossa implementação, está dentro de app
+
+79
+00:03:57.640 --> 00:03:59.740
+e dentro de
+
+80
+00:03:59.740 --> 00:04:03.240
+dentro de provider, transactions, repositor, transaction, db transaction
+
+81
+00:04:03.240 --> 00:04:06.840
+veja que ele implementa aquela interface que está sendo injetada lá
+
+82
+00:04:06.840 --> 00:04:11.540
+e aqui ele faz um begin transaction, então vou falar assim, quando a gente vê esse evento de
+
+83
+00:04:11.540 --> 00:04:14.240
+transaction aqui, ou seja, iniciou a transaction
+
+84
+00:04:14.240 --> 00:04:17.240
+eu posso estar no exception só para a gente testar o comportamento
+
+85
+00:04:17.240 --> 00:04:19.740
+então essa é a ideia, testar o comportamento, eu pude testar o exception aqui
+
+86
+00:04:19.740 --> 00:04:23.540
+quando faz o commit, só que já comitou, então não vai fazer o rollback
+
+87
+00:04:23.540 --> 00:04:24.940
+então a minha ideia
+
+88
+00:04:24.940 --> 00:04:27.140
+é quando começar essa transaction
+
+89
+00:04:27.140 --> 00:04:32.040
+eu já estou no exception simplesmente para ver se persistiu ou não no banco
+
+90
+00:04:32.040 --> 00:04:35.240
+então primeiramente vou usar o teste falhar e depois eu vou refatorar ele
+
+91
+00:04:35.240 --> 00:04:36.540
+para passar
+
+92
+00:04:36.540 --> 00:04:37.840
+então
+
+93
+00:04:37.840 --> 00:04:40.740
+vou criar aqui o nosso SUT
+
+94
+00:04:40.740 --> 00:04:42.640
+a gente já tem aqui no método SUT
+
+95
+00:04:42.640 --> 00:04:44.840
+make SUT que a gente criou na aula passada
+
+96
+00:04:44.840 --> 00:04:47.840
+que cria o nosso use case, a instância dele
+
+97
+00:04:47.840 --> 00:04:50.740
+e a partir de agora eu pego aqui o nosso SUT
+
+98
+00:04:50.740 --> 00:04:51.940
+SUT
+
+99
+00:04:51.940 --> 00:04:53.040
+chame
+
+100
+00:04:53.040 --> 00:04:54.840
+S
+
+101
+00:04:54.840 --> 00:04:56.340
+vou mudar esse nome aqui né
+
+102
+00:04:56.340 --> 00:05:02.140
+sempre erro, SUT
+
+103
+00:05:02.140 --> 00:05:04.240
+aqui eu chamo no metaseq
+
+104
+00:05:04.240 --> 00:05:10.140
+aqui no metaseq eu passo o nosso DTO, esse nosso input DTO aqui
+
+105
+00:05:10.140 --> 00:05:14.540
+não vou passar nenhuma dessas informações, já que são todas informações opcionais
+
+106
+00:05:14.540 --> 00:05:18.240
+quero só testar mesmo, o básico
+
+107
+00:05:18.240 --> 00:05:23.240
+vou tentar passar aqui o nosso DIT
+
+108
+00:05:23.240 --> 00:05:25.340
+input DTO
+
+109
+00:05:25.340 --> 00:05:28.740
+beleza, então isso aqui já vai inserir algo no banco
+
+110
+00:05:28.740 --> 00:05:30.740
+minha inserção, o que eu vou testar aqui ó
+
+111
+00:05:30.740 --> 00:05:34.240
+vou verificar se existe algo no banco, então faço um assert
+
+112
+00:05:34.240 --> 00:05:36.640
+database
+
+113
+00:05:36.640 --> 00:05:39.840
+então qual tabela que eu vou verificar, na tabela de vídeos
+
+114
+00:05:39.840 --> 00:05:44.640
+na verdade um database count
+
+115
+00:05:44.640 --> 00:05:47.740
+então vou verificar se na tabela de vídeos tem zero registros
+
+116
+00:05:47.740 --> 00:05:50.440
+porque eu quero testar exception, quando eu testo exception
+
+117
+00:05:50.440 --> 00:05:52.640
+ele não vai ter nenhum registro no banco
+
+118
+00:05:52.640 --> 00:05:54.640
+ele vai falhar por que? porque
+
+119
+00:05:54.640 --> 00:05:57.440
+a gente não fez nenhum tipo de exception aqui e neste momento então
+
+120
+00:05:57.540 --> 00:06:00.540
+quando a gente rodou o exec, inseriu um registro no banco
+
+121
+00:06:00.540 --> 00:06:03.540
+então isso aqui já vai falhar, vou dar um CTRL ALT R
+
+122
+00:06:03.540 --> 00:06:05.540
+vamos ver, veja que falhou
+
+123
+00:06:05.540 --> 00:06:07.540
+veja, na tabela de vídeos
+
+124
+00:06:07.540 --> 00:06:10.740
+a gente está esperando zero registros, mas foi encontrado um
+
+125
+00:06:10.740 --> 00:06:12.740
+então falhou, exatamente o que eu preciso, por que?
+
+126
+00:06:12.740 --> 00:06:14.740
+porque não teve nenhum processo de exception
+
+127
+00:06:14.740 --> 00:06:17.740
+e como que a gente vai fazer então pra testar exception?
+
+128
+00:06:17.740 --> 00:06:20.740
+agora a gente vai forçar esse exception, eu vou pegar aqui o evento
+
+129
+00:06:20.740 --> 00:06:22.740
+então vou pegar essa facade do Larvam
+
+130
+00:06:22.740 --> 00:06:25.740
+não importa se é facade, atenção, importa facade
+
+131
+00:06:26.040 --> 00:06:28.040
+eu vou escutar algum evento do Larvam
+
+132
+00:06:28.040 --> 00:06:30.040
+então eu utilizo aqui o listing
+
+133
+00:06:30.040 --> 00:06:32.040
+qual evento que eu vou escutar?
+
+134
+00:06:32.040 --> 00:06:35.040
+no caso, eu posso pegar esse que eu falei aqui
+
+135
+00:06:35.040 --> 00:06:37.040
+o nosso de transaction
+
+136
+00:06:37.040 --> 00:06:39.040
+vou lembrar o nome aqui, é database
+
+137
+00:06:41.040 --> 00:06:43.040
+transaction
+
+138
+00:06:43.040 --> 00:06:45.040
+o nome
+
+139
+00:06:49.040 --> 00:06:51.040
+e
+
+140
+00:06:51.040 --> 00:06:53.040
+transaction
+
+141
+00:06:53.040 --> 00:06:55.040
+init
+
+142
+00:06:56.040 --> 00:06:58.040
+transaction
+
+143
+00:06:58.040 --> 00:07:00.040
+begin
+
+144
+00:07:00.040 --> 00:07:02.040
+é o que a gente está começando aqui
+
+145
+00:07:02.040 --> 00:07:04.040
+então estou pegando esse evento
+
+146
+00:07:04.040 --> 00:07:06.040
+begin transaction, não inverte o nome
+
+147
+00:07:06.040 --> 00:07:08.040
+transaction begin, que é o nome da classe que
+
+148
+00:07:08.040 --> 00:07:10.040
+inicia lá, ou seja, o evento que iniciou
+
+149
+00:07:10.040 --> 00:07:12.040
+então a partir de agora, eu estou escutando
+
+150
+00:07:12.040 --> 00:07:14.040
+esse evento, quando esse evento for chamado
+
+151
+00:07:14.040 --> 00:07:16.040
+aí que eu faço uma função de callback
+
+152
+00:07:17.040 --> 00:07:19.040
+e aqui eu faço um exception
+
+153
+00:07:19.040 --> 00:07:21.040
+então só pra demonstrar que realmente está chegando aqui
+
+154
+00:07:21.040 --> 00:07:23.040
+vou dar um DD
+
+155
+00:07:23.040 --> 00:07:25.040
+em qualquer coisa
+
+156
+00:07:25.340 --> 00:07:27.340
+vou rodar esse teste de novo
+
+157
+00:07:27.340 --> 00:07:29.340
+vai ver que vai chegar nele, então veja
+
+158
+00:07:29.340 --> 00:07:31.340
+chegou nele, então agora eu consigo
+
+159
+00:07:31.340 --> 00:07:33.340
+testar um exception, como a gente faz um exception?
+
+160
+00:07:33.340 --> 00:07:35.340
+então eu faço um crow
+
+161
+00:07:35.340 --> 00:07:37.340
+nil
+
+162
+00:07:37.340 --> 00:07:39.340
+e vou testar qualquer exception, exception mesmo
+
+163
+00:07:39.340 --> 00:07:41.340
+exception
+
+164
+00:07:49.340 --> 00:07:51.340
+dar um nome bem descritivo, begin
+
+165
+00:07:51.340 --> 00:07:53.340
+transaction
+
+166
+00:07:53.640 --> 00:07:55.640
+beleza, então agora
+
+167
+00:07:55.640 --> 00:07:57.640
+a gente vai tesourar um exception
+
+168
+00:07:57.640 --> 00:07:59.640
+então logo, a quantidade no banco agora
+
+169
+00:07:59.640 --> 00:08:01.640
+é zero, porque vai ser o callback, aliás
+
+170
+00:08:01.640 --> 00:08:03.640
+nem pesquisei isso aí, mas é só pra gente ver
+
+171
+00:08:03.640 --> 00:08:05.640
+que realmente está falhando, ou seja, não
+
+172
+00:08:05.640 --> 00:08:07.640
+está persistindo no banco, como estou testando
+
+173
+00:08:07.640 --> 00:08:09.640
+um exception, não vai ter registro dos órgãos do banco
+
+174
+00:08:09.640 --> 00:08:11.640
+então vou dar um CTRL ALT R
+
+175
+00:08:11.640 --> 00:08:13.640
+vou dar esse teste de novo, falhou, vamos ver
+
+176
+00:08:13.640 --> 00:08:15.640
+por que
+
+177
+00:08:15.640 --> 00:08:17.640
+ah, obviamente porque falhou
+
+178
+00:08:17.640 --> 00:08:19.640
+porque eu estou testando um exception
+
+179
+00:08:19.640 --> 00:08:21.640
+e isso daqui, estou testando um exception
+
+180
+00:08:21.940 --> 00:08:23.940
+ele deixou aqui no nosso próprio use case
+
+181
+00:08:23.940 --> 00:08:25.940
+veja que ele sobe exception, você mostrou um exception aqui
+
+182
+00:08:25.940 --> 00:08:27.940
+ele faz o que tem que fazer e sobe ela
+
+183
+00:08:27.940 --> 00:08:29.940
+eu não posso fazer aqui em cima
+
+184
+00:08:29.940 --> 00:08:31.940
+aquele nosso
+
+185
+00:08:31.940 --> 00:08:33.940
+como a gente já fez nos outros
+
+186
+00:08:33.940 --> 00:08:35.940
+expect exception
+
+187
+00:08:35.940 --> 00:08:37.940
+expect exception
+
+188
+00:08:37.940 --> 00:08:39.940
+eu não posso fazer isso
+
+189
+00:08:41.940 --> 00:08:43.940
+porque a gente não conseguiria
+
+190
+00:08:43.940 --> 00:08:45.940
+tratar exception, porque já vai passar
+
+191
+00:08:47.940 --> 00:08:49.940
+aí, já passou
+
+192
+00:08:50.240 --> 00:08:52.240
+mas isso aqui não é válido pra mim, o que a gente precisa fazer?
+
+193
+00:08:52.240 --> 00:08:54.240
+eu preciso verificar que realmente
+
+194
+00:08:54.240 --> 00:08:56.240
+zerou o banco, então eu vou jogar isso aqui
+
+195
+00:08:56.240 --> 00:08:58.240
+no bloco parquet
+
+196
+00:08:58.240 --> 00:09:00.240
+vou fazer aqui um try
+
+197
+00:09:02.240 --> 00:09:04.240
+vou fazer um try
+
+198
+00:09:08.240 --> 00:09:10.240
+e não instalar exception aqui
+
+199
+00:09:10.240 --> 00:09:12.240
+eu vou fazer um disassert
+
+200
+00:09:14.240 --> 00:09:16.240
+e passa um false
+
+201
+00:09:16.240 --> 00:09:18.240
+pra ela falhar mesmo
+
+202
+00:09:18.540 --> 00:09:20.540
+porque se chegar aqui nesse parte debaixo aqui, é porque falhou
+
+203
+00:09:22.540 --> 00:09:24.540
+e aqui no nosso exception
+
+204
+00:09:28.540 --> 00:09:30.540
+eu tenho que verificar
+
+205
+00:09:30.540 --> 00:09:32.540
+se a quantidade de registro no banco
+
+206
+00:09:32.540 --> 00:09:34.540
+é igual a zero
+
+207
+00:09:34.540 --> 00:09:36.540
+então teve um exception, vou verificar se a quantidade no banco é igual a zero
+
+208
+00:09:36.540 --> 00:09:38.540
+bota aqui de novo
+
+209
+00:09:38.540 --> 00:09:40.540
+e passou perfeito
+
+210
+00:09:40.540 --> 00:09:42.540
+por que? porque no banco a gente tem zero registro
+
+211
+00:09:42.540 --> 00:09:44.540
+ou seja, não tem registro dos órfãos
+
+212
+00:09:44.540 --> 00:09:46.540
+no banco, isso que é algo extremamente
+
+213
+00:09:46.840 --> 00:09:48.840
+importante e vai garantir pra gente
+
+214
+00:09:48.840 --> 00:09:50.840
+uma coerência no banco, ou seja, no banco
+
+215
+00:09:50.840 --> 00:09:52.840
+nos dados e nas operações de transaction
+
+216
+00:09:52.840 --> 00:09:54.840
+também, isso significa que
+
+217
+00:09:54.840 --> 00:09:56.840
+o nosso try catch aqui pra tratamento
+
+218
+00:09:56.840 --> 00:09:58.840
+de exceções, de eventuais exceções
+
+219
+00:09:58.840 --> 00:10:00.840
+está funcionando perfeito
+

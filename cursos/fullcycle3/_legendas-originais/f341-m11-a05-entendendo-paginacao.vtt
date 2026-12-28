@@ -1,0 +1,518 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.360
+Pessoal, para a gente entender sobre paginação, eu vim até aqui no Excalidraw para desenhar
+
+2
+00:00:05.360 --> 00:00:09.480
+um pouquinho, porque pelo menos é o jeito que eu acho mais fácil de entender, tá bom?
+
+3
+00:00:09.480 --> 00:00:13.320
+Então vamos pensar no seguinte, vamos pensar que o nosso servidor, lá no nosso banco de
+
+4
+00:00:13.320 --> 00:00:18.880
+dados, que seja, ele tem 5 elementos ao todo, sejam 5 categorias, 5 Cast Members, tem 5
+
+5
+00:00:18.880 --> 00:00:21.560
+unidades de alguma coisa, lá salvas.
+
+6
+00:00:21.560 --> 00:00:26.280
+E eu quero que o meu servidor, eu quero que ele defina um tamanho máximo do que ele pode
+
+7
+00:00:26.280 --> 00:00:29.480
+retornar, que é justamente o que a gente chama de cada página.
+
+8
+00:00:29.600 --> 00:00:33.920
+Por exemplo, eu vou falar para ele que, olha, você vai retornar sempre, no máximo, 2 elementos
+
+9
+00:00:33.920 --> 00:00:38.520
+para o cliente, isso significa que eu tenho que, de alguma maneira, separar todas essas
+
+10
+00:00:38.520 --> 00:00:45.200
+nossas entidades, todos os nossos elementos em páginas, onde cada página vai ter um certo
+
+11
+00:00:45.200 --> 00:00:50.240
+conjunto de elementos, e esse tamanho foi definido pelo meu servidor como 2.
+
+12
+00:00:50.240 --> 00:00:56.160
+Isso significa que, por padrão, aqui nos meus elementos eu vou ter 3 páginas, olha
+
+13
+00:00:56.160 --> 00:01:03.120
+só, página 1, página 2, página 3, onde cada página vai conter, no máximo, 2 elementos.
+
+14
+00:01:03.120 --> 00:01:07.960
+Então a página 1 tem o elemento 1 e 2, e a página 2 tem o elemento 3 e 4, e a página
+
+15
+00:01:07.960 --> 00:01:11.720
+3, por enquanto, só tem o elemento 5.
+
+16
+00:01:11.720 --> 00:01:15.760
+Mas tudo bem, se eu só fizesse isso e sempre retornasse a página 1, o meu cliente não
+
+17
+00:01:15.760 --> 00:01:20.560
+ia curtir, porque ele não quer saber exatamente nem qual o total de elementos que existem,
+
+18
+00:01:20.560 --> 00:01:24.280
+e também ele não tem um jeito de, por exemplo, ah não, eu não queria só os dois primeiros
+
+19
+00:01:24.400 --> 00:01:30.400
+Eu quero ver mais elementos, então a gente tem que dar alguma maneira para o nosso cliente
+
+20
+00:01:30.400 --> 00:01:33.280
+poder escolher qual página ele quer ver.
+
+21
+00:01:33.280 --> 00:01:38.600
+E é justamente aí que entra um outro Query Param, que é o Current Page, que por padrão
+
+22
+00:01:38.600 --> 00:01:44.400
+a gente vai sempre considerar como 1, mas o nosso cliente poderia falar, por exemplo,
+
+23
+00:01:44.400 --> 00:01:48.080
+botar o número 2, ou o número 3, ou o número 10, que seja.
+
+24
+00:01:48.080 --> 00:01:53.320
+Então como que funciona mais ou menos a nossa requisição e a nossa resposta agora?
+
+25
+00:01:53.320 --> 00:01:54.960
+Ela vai estar um pouquinho diferente, por quê?
+
+26
+00:01:54.960 --> 00:01:59.280
+Porque a nossa requisição, o cliente vai poder passar qual página ele quer ver, qual
+
+27
+00:01:59.280 --> 00:02:04.000
+página ele quer acessar, tá bom, no nosso servidor, e o nosso servidor, dependendo de
+
+28
+00:02:04.000 --> 00:02:07.640
+qual página ele passar, vai retornar, por exemplo, olha só, finge que o cliente pediu
+
+29
+00:02:07.640 --> 00:02:12.200
+a página 1, o servidor vai falar, beleza, tá aqui os elementos da página 1, no nosso
+
+30
+00:02:12.200 --> 00:02:17.480
+campo Data, tá bom, e em outros valores, que a gente chama de Metadados, ele vai dizer,
+
+31
+00:02:17.480 --> 00:02:23.000
+eu estou exibindo a página 1, eu exibo no máximo 2 elementos por página, e eu tenho
+
+32
+00:02:23.000 --> 00:02:27.920
+um total de 5 elementos no meu banco de dados, que assim o cliente consegue, de certa forma,
+
+33
+00:02:27.920 --> 00:02:31.720
+saber, opa, tá bom, se eu estou na página 1 e eu estou vendo 2 elementos, e no máximo
+
+34
+00:02:31.720 --> 00:02:36.880
+tem 5, eu sei que eu preciso fazer mais 2 requisições para acessar todos os elementos.
+
+35
+00:02:36.880 --> 00:02:40.520
+E uma coisa que eu queria deixar muito clara é que isso aqui não é um padrão que é
+
+36
+00:02:40.520 --> 00:02:45.000
+usado exatamente assim em qualquer API, tá bom, tem gente que gosta de adicionar o Next
+
+37
+00:02:45.000 --> 00:02:49.120
+Page, que é, por exemplo, um link para a próxima página, para facilitar o cliente
+
+38
+00:02:49.120 --> 00:02:53.120
+conseguir fazer a requisição para essa próxima página, tem gente que gosta de adicionar
+
+39
+00:02:53.120 --> 00:02:57.320
+Previous Page também, para o nosso cliente conseguir ir navegando nessa nossa paginação
+
+40
+00:02:57.320 --> 00:03:00.880
+da API, tá bom, e por que que é interessante fazer essa paginação?
+
+41
+00:03:00.880 --> 00:03:05.920
+Ela, na verdade, é interessante por dois motivos, um deles é que isso salva recursos
+
+42
+00:03:05.920 --> 00:03:10.040
+de rede, na verdade, porque agora, quando eu fizer uma requisição para o meu servidor,
+
+43
+00:03:10.040 --> 00:03:14.880
+o meu servidor não precisa retornar, por exemplo, suponho que cada data aqui tem 1 mega de tamanho,
+
+44
+00:03:14.880 --> 00:03:19.080
+ele vai retornar só 2 megas, ao invés de sempre retornar tudo para o nosso cliente,
+
+45
+00:03:19.080 --> 00:03:24.080
+ou seja, isso faz com que a nossa requisição resposta, esse nosso ciclo, seja mais eficiente,
+
+46
+00:03:24.080 --> 00:03:27.800
+seja até mais rápido, porque tem menos dados sendo transferidos.
+
+47
+00:03:27.800 --> 00:03:32.040
+E um outro motivo também, é que dependendo de como essa implementação é feita, isso
+
+48
+00:03:32.040 --> 00:03:35.520
+facilita também o nosso banco de dados, porque a gente não está fazendo isso ainda, mas
+
+49
+00:03:35.520 --> 00:03:39.880
+a gente poderia fazer essa paginação a nível de banco de dados, e de certa forma a gente
+
+50
+00:03:39.880 --> 00:03:43.960
+não precisaria nem fazer uma consulta completa no banco, a gente pegaria só uma certa fatia
+
+51
+00:03:43.960 --> 00:03:44.960
+do banco.
+
+52
+00:03:44.960 --> 00:03:49.120
+Então, a paginação é interessante por esse motivo, ela funciona tanto para salvar
+
+53
+00:03:49.120 --> 00:03:53.560
+recursos de rede, quanto para salvar recursos do nosso servidor, no caso do nosso banco
+
+54
+00:03:53.560 --> 00:03:54.560
+de dados.
+
+55
+00:03:54.560 --> 00:03:58.160
+Então gente, entendendo agora essa teoria de paginação, a gente consegue tentar pensar
+
+56
+00:03:58.160 --> 00:04:03.320
+em como a gente formula, ou melhor, como a gente cria uma fórmula para pegar essa nossa
+
+57
+00:04:03.320 --> 00:04:07.360
+lista, para pegar o elemento que eu quero, por exemplo, a página 1, eu queria retornar
+
+58
+00:04:07.360 --> 00:04:12.400
+1 e o 2, página 2, o 3 e 4, página 3, o 5, e no caso não tem mais nada depois, então
+
+59
+00:04:12.400 --> 00:04:14.400
+eu retornaria apenas o 5.
+
+60
+00:04:14.400 --> 00:04:18.080
+Então vamos pensar nos cenários, vamos pensar que o nosso cliente falou, por exemplo, que
+
+61
+00:04:18.080 --> 00:04:21.120
+ele quer a current page 1, tá bom?
+
+62
+00:04:21.120 --> 00:04:22.800
+Então o que eu quero retornar?
+
+63
+00:04:22.800 --> 00:04:31.000
+Eu quero começar aqui, na posição 0, e eu quero ir para frente até o tamanho da nossa
+
+64
+00:04:31.000 --> 00:04:32.000
+página.
+
+65
+00:04:32.000 --> 00:04:37.160
+Então basicamente, eu vou ter o que a gente chama de page offset, que é onde eu vou começar,
+
+66
+00:04:37.160 --> 00:04:41.920
+que no nosso caso vai ser o 0, e eu vou ter, por exemplo, até onde o nosso offset vai,
+
+67
+00:04:41.920 --> 00:04:46.960
+se não sei, page offset end, não sei exatamente como chamar essa variável, que vai ser o
+
+68
+00:04:46.960 --> 00:04:47.960
+que?
+
+69
+00:04:47.960 --> 00:04:52.520
+Vai ser 0 mais o tamanho da nossa página, que é o page size, tá bom?
+
+70
+00:04:52.520 --> 00:04:57.960
+Então assim eu vou conseguir pegar justamente do 1 até o 2, porque a nossa página é 2,
+
+71
+00:04:57.960 --> 00:04:58.960
+então o que a gente vai fazer?
+
+72
+00:04:58.960 --> 00:05:05.320
+Na verdade vai ser algo como lista, ou elementos, vamos chamar de elementos, vai do 0 até o
+
+73
+00:05:05.320 --> 00:05:06.320
+2.
+
+74
+00:05:06.320 --> 00:05:10.040
+Lembrando que no Python, quando a gente faz assim, o segundo elemento aqui é excludente,
+
+75
+00:05:10.040 --> 00:05:13.760
+na verdade eu vou pegar o 0 e vou pegar o elemento na casa 1, não vou pegar o elemento
+
+76
+00:05:13.760 --> 00:05:17.240
+na casa 2, que é justamente o que eu quero, eu quero o elemento na casa 0 e o elemento
+
+77
+00:05:17.240 --> 00:05:20.440
+na casa 1, que aqui no caso os elementos são 1 e 2.
+
+78
+00:05:20.440 --> 00:05:22.760
+Então pensa nas posições, tá bom?
+
+79
+00:05:22.760 --> 00:05:30.360
+Agora, se eu quero, por exemplo, current page 2, qual que vai ser o meu offset?
+
+80
+00:05:30.360 --> 00:05:36.160
+Eu quero começar agora, não é mais aqui, eu quero começar aqui, no início da página
+
+81
+00:05:36.160 --> 00:05:39.640
+2, e eu quero ir até o final da página 2.
+
+82
+00:05:39.640 --> 00:05:42.800
+Então aqui no caso o meu offset, na verdade, ele andou o que?
+
+83
+00:05:42.800 --> 00:05:49.520
+Eu adicionei uma página, então na verdade o meu offset andou uma página pra frente,
+
+84
+00:05:49.520 --> 00:05:53.440
+e agora eu pego dali até o final daquela página, tá bom?
+
+85
+00:05:53.440 --> 00:05:58.680
+Então na verdade agora, se o current page é 2, o meu offset aqui vai ser 2 também,
+
+86
+00:05:58.680 --> 00:06:03.840
+porque ele vai começar justamente nessa posição aqui, posição 0, posição 1, posição
+
+87
+00:06:03.840 --> 00:06:04.840
+2.
+
+88
+00:06:04.840 --> 00:06:05.840
+E ele vai aonde?
+
+89
+00:06:06.480 --> 00:06:10.800
+Até o page size, que é 2, que no fim das contas isso aqui vai dar 4, tá bom?
+
+90
+00:06:10.800 --> 00:06:13.120
+Então aqui eu vou do 2 ao 4.
+
+91
+00:06:13.120 --> 00:06:17.480
+Eu recomendo que você desenhe e pense em como fazer essa fórmula também, porque às
+
+92
+00:06:17.480 --> 00:06:21.040
+vezes vendo alguém fazendo, é mais difícil de entender do que você mesmo fazendo essa
+
+93
+00:06:21.040 --> 00:06:22.040
+fórmula.
+
+94
+00:06:22.040 --> 00:06:28.040
+Mas basicamente, o meu page offset inicial vai ter que ser a página que o meu usuário
+
+95
+00:06:28.040 --> 00:06:33.880
+passou multiplicada pelo tamanho da página, e eu vou até, a partir dali, eu começo o
+
+96
+00:06:33.880 --> 00:06:37.560
+meu offset e vou até o tamanho da minha página.
+
+97
+00:06:37.560 --> 00:06:48.320
+Então basicamente, eu faria algo como, page offset é igual a current page vs page size,
+
+98
+00:06:48.320 --> 00:06:49.480
+tá bom?
+
+99
+00:06:49.480 --> 00:06:53.320
+Então basicamente, ele vezes meu page size, deixa eu apagar esses caras aqui pra ficar
+
+100
+00:06:53.320 --> 00:07:00.720
+mais fácil da gente ver, jogar ele pra cá, então esse seria o meu início, e o meu fim
+
+101
+00:07:01.040 --> 00:07:06.200
+seria algo como, então o offset end, eu não sei realmente como chamar isso aqui gente,
+
+102
+00:07:06.200 --> 00:07:12.640
+o offset end seria o page offset mais o page size, tá bom?
+
+103
+00:07:12.640 --> 00:07:16.600
+Só tem um problema aqui, por que eu não posso colocar current page?
+
+104
+00:07:16.600 --> 00:07:21.280
+Porque na verdade, aqui a gente não começa contando no 1 né, não é 1, digo, a posição
+
+105
+00:07:21.280 --> 00:07:25.640
+não é a posição 1, é a posição 0, então na verdade, esse cara aqui eu tenho que diminuir
+
+106
+00:07:25.640 --> 00:07:27.320
+1 dele, tá bom?
+
+107
+00:07:27.320 --> 00:07:30.320
+Ou seja, vamos ver se essa fórmula funciona?
+
+108
+00:07:30.320 --> 00:07:35.480
+Então, se o meu current page é 1, significa que eu vou ter, qual vai ser esse cara aqui
+
+109
+00:07:35.480 --> 00:07:36.880
+e esse cara aqui?
+
+110
+00:07:36.880 --> 00:07:42.920
+Vai ser 0, ou seja, 1 menos 1, 0, perfeito, vezes o page size que é 2, 0 vezes 2 vai
+
+111
+00:07:42.920 --> 00:07:45.680
+dar 0, até onde?
+
+112
+00:07:45.680 --> 00:07:51.280
+Até o meu offset end, o page offset é 0, mais page size, 2, então isso aqui vai dar
+
+113
+00:07:51.280 --> 00:07:57.360
+de 0 até 2, né, então current page 1, significa que eu tô pegando de 0 até 2, current page
+
+114
+00:07:57.360 --> 00:08:01.800
+2, eu vou fazer o que?
+
+115
+00:08:01.800 --> 00:08:07.880
+Aqui vai ser current page 2 menos 1, que vai dar 1, certo, vezes page size que é 2, então
+
+116
+00:08:07.880 --> 00:08:13.800
+isso aqui tudo vai dar 2, até o meu page offset é 2, mais page size, 2, também vai
+
+117
+00:08:13.800 --> 00:08:15.840
+dar 4, beleza?
+
+118
+00:08:15.840 --> 00:08:19.040
+E current page 3, o que que eu vou ter aqui?
+
+119
+00:08:19.040 --> 00:08:24.640
+Vamos lá, current page menos 1, ou seja, 3 menos 1, vai dar 2, beleza, vezes o page
+
+120
+00:08:24.640 --> 00:08:30.680
+size que é 2, vai dar 4, então eu vou começar no 4, e o meu offset end vai ser o quê?
+
+121
+00:08:30.680 --> 00:08:36.040
+O meu page offset, 4 mais 2, então eu vou terminar no 6, então assim você vai ver
+
+122
+00:08:36.040 --> 00:08:39.800
+que a nossa paginação funciona exatamente como esperado.
+
+123
+00:08:39.800 --> 00:08:42.760
+Então gente, eu tentei desenhar aqui, tentei explicar a paginação porque às vezes é
+
+124
+00:08:42.760 --> 00:08:46.840
+algo tão intuitivo que não fica tão fácil da gente entender a fórmula, mas recomendo
+
+125
+00:08:46.840 --> 00:08:51.040
+que você teste, desenhe também pra você mesmo entender, e tendo entendido essa teoria,
+
+126
+00:08:51.080 --> 00:08:55.040
+tendo entendido que a nossa paginação, ou melhor, a nossa página, a página que o cliente
+
+127
+00:08:55.040 --> 00:09:00.440
+quer ver, vai vir do query param, a gente retorna ele dessa maneira, agora a gente tá
+
+128
+00:09:00.440 --> 00:09:04.280
+pronto pra finalmente implementar isso, e isso a gente vai ver como fazer na próxima
+
+129
+00:09:04.280 --> 00:09:05.800
+aula pra essa aula aqui não ficar tão grande.
+

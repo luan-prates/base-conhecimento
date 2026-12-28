@@ -1,0 +1,69 @@
+---
+tipo: aula
+curso: "Full Cycle 3.0"
+disciplina: "Admin catalogo de vídeo - Codeflix - .NET (Back-end)"
+modulo: "Infra - Interface Adapters"
+aula: 20
+titulo: "Teste integrado do use case Deletecategory"
+duracao: "16:40"
+status: transcrita
+conteudo_id: 7923
+video_id: "966191c3-806a-400f-b920-8757c4d94bb5"
+temas: []
+---
+
+# Teste integrado do use case Deletecategory
+
+[Full Cycle 3.0](../../00-full-cycle-3.md) › [Admin catalogo de vídeo - Codeflix - .NET (Back-end)](../f336-admin-catalogo-de-video-codeflix-net-back-end.md) › [Infra - Interface Adapters](f336-m05-infra-interface-adapters.md)
+
+← [Teste integrado do use case UpdateCategory](../m05-infra-interface-adapters/f336-m05-a19-teste-integrado-do-use-case-updatecategory.md) · [Teste integrado do use case ListCategories](../m05-infra-interface-adapters/f336-m05-a21-teste-integrado-do-use-case-listcategories.md) →
+
+## Transcrição
+
+**[00:00]** Opa! Fala pessoal, tudo bom? Seja muito bem-vindo, muito bem-vindo a mais uma aula. Bom, na última aula a gente fez ali o nosso Update Category, nosso teste integrado do Use Case do Update Category, na verdade. E nessa aula a gente vai partir para o teste integrado do nosso Use Case do Delete Category, beleza? Então, vamos lá. Bom, seguindo o que a gente estava fazendo, a gente vai se basear bastante no nosso teste unitário, mas primeiro vamos criar a estrutura aqui, né? Eu vou vir aqui no nosso Application, Use Cases, Category, e aqui a gente cria a nossa pastinha Delete Category. Delete Category, ok? E aqui então eu vou criar os nossos dois arquivos principais, né? O nosso Delete Category Test e o nosso Delete Category Test Fixture.
+
+**[01:00]** Delete Category Test Fixture. Ok. Então, vamos começar aqui no Delete Category Test Fixture. Esse carinha vai ser Public. Normalmente a gente tira esse carinha daqui. Bom, a gente se lembra aí, né? Esse carinha aqui a gente vai implementar o nosso Category Use Cases Base Fixture. Ok. E aqui também a gente vai precisar de um Collection. Vamos lá. Public esse carinha Collection. E aqui a gente pode... pode não, né? Ele vai ser uma implementação do iCollectionFixture como genérico da nossa fixture.
+
+**[01:50]** Perfeito. Acho que há algo aqui que eu não fiz lá. Classes. Ok. Então aqui eu importo o nosso XUnit. Belezinha. Aqui eu aviso que isso aqui é uma Collection Definition. Collection Definition. Aqui uma ideia legal também. Na verdade nas próximas aulas aí talvez o Saga crie pra gente. Vai ser um Snippet, né? Algo que eu só digito ali o início e ele já consegue criar pra mim toda essa base aqui. É bom a gente ficar reescrevendo, falando novamente, repetindo pra gente ir memorizando, né? Enfim, pra não tirar o Snippet. Eu quando já sabia ali certo tinha o que estava rolando. Agora... mas depois que a gente fez bastante a gente pode acabar tirando proveito aí dos Snippets da vida pra facilitar um pouco.
+
+**[02:40]** Beleza? Mas bom, esse carinha aqui por enquanto a gente segue como a gente está seguindo. Colocamos aqui o NameOut dele. Perfeito. Tá lá. E vamos agora pro nosso teste de fato, né? Esse carinha aqui também vai ser Public. Public. Vamos tirar esses carinhas daqui. Ok. E aqui a gente marca qual que é a Collection que vai vir aqui. Collection. Opa. Collection. NameOf. Ok. Aqui a gente vai colocar Private. ValueOnly. Nossa Fixture. Fixture. Belezinha. E a gente vai fazer o nosso construtor aí pra injetar essa Fixture.
+
+**[03:27]** Perfeito. Ok. Até aqui então. Vamos ver lá no nosso teste unitário como que a gente conseguiu com os testes. Aqui no nosso Application. Category. DeleteCategory. E vamos ver aqui os nossos testes do Delete. Como que a gente prosseguiu. O DeleteCategory. Realmente o carinha aqui deleta, né? Eu verifico depois se ele chamou tudo que ele tem que chamar. E o carinha aqui não encontra. Então, perfeito. São esses dois testes que a gente vai fazer mesmo. Vou pegar aqui. Pegar a base desse carinha. Beleza. Trazer ele pra cá. E colocar aqui. Ele é um Fact, né? Porém aqui o nosso Trait vai ser Integration. Barra Application. Beleza. DeleteCategory. UseCase.
+
+**[04:12]** É onde ele está mesmo. Esse carinha aqui a gente faz o import dele. DeleteCategory. Beleza. A gente vai precisar de um contexto, né? DbContext. Esse DbContext aqui a gente vai criar da nossa fixture. fixture.createDbContext. Beleza. Repositório já não é mais um note. Vamos lá. Aqui vai ser um NewRepository. New. Na verdade Category. NewCategoryRepository. Dentro aqui do nosso CategoryRepository a gente passa o nosso DbContext que a gente está criando. Perfeito. Opa! Na verdade eu fiz besteira aqui, né? Eu fiz ele gerar um CategoryRepository. Apaga esse carinha porque eu criei errado aqui. É um CategoryRepository com letra meio maiúscula, perdão.
+
+**[05:01]** Isso aí. Esse carinha aqui. Close então. A gente também vai ter um UnitOfWork que não é um lock. Então vamos tirar esse lock daqui. Agora vamos lá. NewUnitOfWork. E passar esse carinha aqui pra dentro. UnitOfWork. Beleza. Beleza, tá aqui então. A categoria de exemplo. A gente vai precisar de uma categoria de exemplo. Vamos pensar. Vamos precisar sim. Porque a gente vai ter um Get ali também. Então na verdade eu vou ter que inserir esse carinha. Eu vou fazer igual a gente fez as outras vezes aqui. Vou ter uma categoria de exemplo. Eu vou inserir uma galera aqui pra ter muito dado, né? AddRangeAsync. Ok. E aqui os nossos fixers pra gerar uma galerinha. Fixer.
+
+**[05:47]** GetExampleCategoryList. Vai gerar bastante listagem ali. Vou dar o await aqui. Beleza. E também a gente adiciona um cara só que é o nosso exemplo ali, né? AddAsync. Que vai ser o nosso categoria de exemplo. Categoria de exemplo. Perfeito. A gente dá então o nosso SaveChanges. Ok. E... E bom. É isso então. Perfeito até aqui. Salvamos, né? Colocamos todos ali. A gente vai acabar chegando no mesmo caso que a gente vai precisar fazer aquele desligamento do tracking. Então já vamos fazer aqui, né? O nosso AddAsync aqui.
+
+**[06:32]** Var. Tracking. E logo após salvar eu vou dar um tracking.state. Igual a... Esse cara aqui. .detached. Detached. Ok. Perfeito. Então a gente tem um repositório, tem um nchoffer. Esses mockers aqui a gente não precisa mais disso. Ok. O useCase aqui a gente não tem ainda, né? Vamos lá. Vamos fazer o useCase. Var. UseCase. Igual a new. Delete. Opa. Delete. Category.
+
+**[07:17]** E aqui a gente passa o nosso repositório. Repositório. E a gente passa também o nosso nchoffer aqui. Beleza? E bom, aqui a gente vai fazer application.useCase.deleteCategory. E a gente vai ter que fazer esse alias aqui, né? Porque senão ele não vai achar. Vamos lá. Using. Cfc.portflix.catalogue.nossaCamadaDeApplication.useCase.deleteCategory. Na verdade, category, né? .deleteCategory. Nossa, tá começando a ficar um pouquinho extenso, né? Mais. Application.useCase. Perfeito. Agora que encontrou, então.
+
+**[08:02]** Já vou quebrar aqui pra ficar mais fácil. A gente lê. Aqui também eu acho que é um bom cara pra quebrar. Ok. Bom, uma vez que a gente tem o useCase já, a gente chama o nosso useCase. Handle. Com input. Porém, a gente não tem o input ainda, né? O input ele vai ter somente o id. Do qual a gente quer deletar. var. input. var new. deleteCategory. input. E aqui ele recebe o id do carinha que a gente quer deletar. Que vai ser a categoria de exemplo que a gente inseriu, né? Que vai ser a categoryExample.id.
+
+**[08:49]** É esse o carinha que eu quero deletar. Ok? Então useCase. Aqui o handle, né? Ele vai acabar indo lá e deletando se ele encontrar, de fato. Vou tirar esse carinha daqui. Ok. O que eu quero agora é que... Na verdade aqui eu inseri exemplo categoria na listagem. Eu queria uma listagem com 10. Ok? Então 10, né? Eu adicionei esses 10. Depois eu adicionei mais um. Então 11. Só pra eu depois fazer a contagem que tem que ter 10 ali. Ok? E duas coisas que a gente vai acabar fazendo aqui no nosso assert. Primeiro vamos lá. var. Vai ser o db. Category. Deleted. Que é pra não existir, né?
+
+**[09:34]** Vai ser igual ao nosso carinha. Ao db. Context. Na verdade a gente vai pegar um novo db. Context também. var. assert. db. Context. Vai ser igual a nossa fixture. . Create db. Context. Porém permanecendo. Deixando um true aqui. Pra ele permanecer com os dados que já estavam, né? Então o nosso assert db. Context. . Categories. A gente pode dar um find aqui. . Find. E a gente passa o id que a gente está buscando aí, né? Vai ser um find. Find. Async. E a gente passa o id que a gente está buscando.
+
+**[10:19]** O id que a gente está buscando. É o do próprio exemplo categórico. Exemplo. Category. . Id. É esse cara que a gente está buscando. Ok. E aqui uma vez feito isso eu espero que esse carinha seja nulo. Então vamos fazer esse carinha. . Should. Opa. Should. Be Null. Ok. Vamos importar o find assertions. Ok. Deve ser nulo, né? Então, ok. A gente criou o contexto. Bom, nós buscamos por aquele id que a gente acabou de mandar deletar. Então tem que ser nulo. Não pode estar aqui. E outra coisa também que eu vou fazer vai ser verificar se esse carinha...
+
+**[11:05]** Se ele tem 10. . To list. List é isso mesmo. Ok. Var. Opa, aqui a gente precisa só de um await, né? Verdade. Aqui também. Var. Categories. Na verdade, dbCategories, né? dbCategories. Igual ao await. Eu espero esse carinha retornar tudo aqui categorized to list. Então vamos retornar todos. E eu faço um... dbCategories. Should. Have count. E aí ele tem que ter o have count do tamanho da nossa primeira lista aqui, ó. Desse carinha que é 10.
+
+**[11:51]** Mas só pra encher. Pra ficar mais flexível aqui, a gente vai... Var. ExampleList. Igual a esse cara. E aqui a gente adiciona o ExampleList. ExampleList. Beleza? Então o ExampleList aqui. Esse carinha tem que ter o ExampleList. Count. Ok? Porque tem que ficar somente a lista, né? Esse segundo carinha que eu adicionei aqui, o Example... Na verdade, perdão, né? O segundo carinha que eu adicionei, o CategoryExample. Ele tem que ser excluído. AssertDbContext. Categories. Que que ele tá dando de erro? AssertDbContext. Acabei colocando um S ali, né? Bom, perfeito até aqui.
+
+**[12:36]** Então a gente tem os dois Asserts, né? Eu estou fazendo um Assert que esse carinha tem que ser nulo. Não tem que existir mais. E o segundo carinha, né? O segundo Assert, na verdade, é que eu tenho que ter 10 itens no meu banco de dados. Vamos ver se isso aqui está rolando. Perfeito. Aconteceu, né? Inseriu, aí foi lá e deletou. Tudo belezinha. Bom, o segundo teste que a gente precisa fazer nesse cara é aquela ExceptionJotFound. É bem simples. Vamos lá? Ok, esse é o cara aqui. IntegrationApplication, né? DeleteCategory. Belezinha. DeleteCategory aqui. DeleteCategory. Ok. Vamos lá. DeleteCategory aqui. DeleteCategory. Closed when not found.
+
+**[13:22]** Quando não é encontrado. Ok. Então, aqui eu vou acabar. Eu não preciso dar exemplo. Eu não preciso do tracking, nem de alterar o tracking. Mas eu vou deixar umas categorias aqui de exemplo, né? Repositório. Belezinha. Meu input aqui vai ser um GuideNewGuide, na verdade. Guide.NewGuide. É um randômico mesmo, para não encontrar mesmo. Ok. Então, eu executo ele. Muito provavelmente ele vai me retornar uma exception aqui, né? Muito provavelmente ele tem que me retornar uma exception. Então, o que eu vou fazer aqui vai ser var task, né? Novamente, igual a uma task assíncrona. E vai ser esse cara task. Ok. Var task.
+
+**[14:09]** Beleza. Então, agora eu preciso garantir que a task should true. Async. Ok. E eu falo qual exception ela deve usar, que é a not found exception. Not found exception. E também, com a mensagem, na verdade. E withMessage. E a mensagem que ela deve me retornar aqui é. Category. O ID da categoria. Vamos lá. O ID da categoria eu posso pegar pelo input. Então, input.id. Ok.
+
+**[14:56]** Not found. Perfeito. Ele está verdinho aqui, porque eu tenho que dar um await, né? Que eu não dei ainda. Await. Perfeito, então. Category aqui é maiúsculo. Então, ok. Esse aqui é o teste, né? Eu até inseri vários itens aqui na textagem. Mas é o teste que não vai encontrar nada. Então, vamos lá. Vamos rodar esse carinha. Mas vamos rodar todos, né? E já ficar de olho nele. Ah, acaba aquele delete category aqui. Eu tenho que mudar o nome. Mas perfeito. Vamos ver. Bom, tudo passando. Teve esse carinha aqui. Ah, boa. Tudo passou aqui. Belezinha. Vamos só mudar o nomezinho aqui dele. Mas a gente já viu aí que está passando, né? O nosso delete category também, né? O nosso teste de integração do use case delete category. Está belezinha. Opa, perfeito.
+
+**[15:41]** Passou. O teste unitário aqui também foi. Beleza. Os 138 testes nossos aí já passando, já bonitinho. Então, é isso aí no delete category. Beleza. Bom, na próxima aula a gente ataca as questões da listagem. E aqui se a gente for ver, a gente já fez o create, já fez o delete, já fez o get, já fez o update. E só falta aí a nossa listagem de fato, né? Se a gente for ver aqui os use cases, né? A gente fez o create, fez o delete, fez o get, fez o update. E agora, na próxima aula, a gente ataca o nosso teste integrado aí do list categories, do use case list categories e encerra aí os testes integrados referentes aos use cases. A gente já encerrou os testes integrados referentes aos repositórios também, referentes ao Length of Work. E aí a gente fecha esses testes integrados e depois a gente parte para a API.
+
+**[16:29]** Beleza? Bom, espero que vocês tenham gostado. Espero que vocês estejam curtindo até aqui. Eu estou curtindo bastante. Muito obrigado por estar comigo nessa aula e abração. Até a próxima. Valeu.
+
+---
+
+← [Teste integrado do use case UpdateCategory](../m05-infra-interface-adapters/f336-m05-a19-teste-integrado-do-use-case-updatecategory.md) · [Teste integrado do use case ListCategories](../m05-infra-interface-adapters/f336-m05-a21-teste-integrado-do-use-case-listcategories.md) →

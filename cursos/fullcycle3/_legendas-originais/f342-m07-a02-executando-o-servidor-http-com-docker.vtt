@@ -1,0 +1,374 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.300
+Agora pessoal, eu gostaria de executar esse nosso FastAPI através do Docker também.
+
+2
+00:00:05.740 --> 00:00:08.820
+Então para isso, mais uma vez, vamos abrir o nosso Docker Compose.
+
+3
+00:00:09.440 --> 00:00:13.260
+E eu já tenho até aqui copiado, deixa eu colar aqui, um outro serviço.
+
+4
+00:00:14.140 --> 00:00:16.440
+Tá bom? Então lembrando, esse serviço é só para rodar os testes.
+
+5
+00:00:16.440 --> 00:00:22.100
+E a gente vai ter um outro serviço aqui para rodar a nossa aplicação, o nosso servidor HTTP do FastAPI.
+
+6
+00:00:25.300 --> 00:00:25.640
+Então você vai ver que ele vai ter bastante coisa parecida com os nossos testes.
+
+7
+00:00:28.860 --> 00:00:29.440
+Aqui ele tem, por exemplo, a build, que vai utilizar o nosso mesmo Dockerfile,
+
+8
+00:00:31.700 --> 00:00:32.140
+container name, host name, os mesmos environments.
+
+9
+00:00:35.340 --> 00:00:35.460
+A diferença é que agora eu passo o Elasticsearch host e não o teste,
+
+10
+00:00:36.540 --> 00:00:37.120
+a nossa variável de ambiente,
+
+11
+00:00:39.460 --> 00:00:47.560
+e vai apontar para o nosso Elasticsearch de verdade, e mais uma vez perceba o nosso hostname, tá bom? Aí a porta que a gente está expondo, tanto para o nosso host quanto a porta do nosso container,
+
+12
+00:00:48.100 --> 00:00:51.620
+e o comando que eu quero executar quando eu subir esse container, tá bom?
+
+13
+00:00:52.180 --> 00:00:56.040
+Se você entende um pouco mais de Docker, é claro que você pode criar comandos aqui que variam,
+
+14
+00:00:56.140 --> 00:00:59.760
+se for um ambiente de desenvolvimento, um ambiente de produção, coisa do tipo.
+
+15
+00:01:00.020 --> 00:01:08.020
+Aqui para facilitar a nossa vida, eu vou só deixar esse comando de desenvolvimento mesmo, beleza? Então mais para frente, quando tiver alguma coisa específica de Docker para produção,
+
+16
+00:01:08.180 --> 00:01:11.180
+fazer o deploy na nuvem e tudo mais, a gente pode ajustar isso.
+
+17
+00:01:11.820 --> 00:01:14.680
+E aqui eu coloco que a única dependência dele é o Elasticsearch.
+
+18
+00:01:15.120 --> 00:01:19.120
+E olha que interessante, apesar da gente ter toda aquela infraestrutura do nosso diagrama C4,
+
+19
+00:01:19.120 --> 00:01:22.180
+com Kafka, Connect, Debian, tudo mais, o MySQL,
+
+20
+00:01:25.140 --> 00:01:25.620
+cada componente tem a sua dependência bem definida.
+
+21
+00:01:27.640 --> 00:01:28.000
+O nosso FastAPI, a nossa API,
+
+22
+00:01:29.820 --> 00:01:30.360
+ela só se importa com o Elasticsearch.
+
+23
+00:01:32.500 --> 00:01:32.680
+Como esse Elasticsearch está sendo populado,
+
+24
+00:01:34.040 --> 00:01:34.440
+não é problema da nossa API.
+
+25
+00:01:36.080 --> 00:01:36.320
+Isso acontece através lá do SYNC,
+
+26
+00:01:38.000 --> 00:01:38.260
+ou poderia acontecer, digamos, manualmente,
+
+27
+00:01:40.220 --> 00:01:42.120
+ou de várias outras maneiras que você pode definir na sua solução de arquitetura.
+
+28
+00:01:42.380 --> 00:01:42.640
+Tudo bem?
+
+29
+00:01:45.340 --> 00:01:49.120
+definir na sua solução de arquitetura. Então perceba que a gente tem aqui uma dependência só da Elasticsearch, que é só o banco que tem que estar rodando, não todos aqueles outros serviços.
+
+30
+00:01:49.120 --> 00:01:55.240
+E eu criei aqui um health check, e o meu health check vai ser basicamente um CURL nessa rota aqui,
+
+31
+00:01:55.240 --> 00:02:05.620
+ó, barra health check. Então é claro que a gente pode simplesmente fazer essa rota também aqui. Vamos criar uma rota aqui de health check app.get barra health check
+
+32
+00:02:05.620 --> 00:02:09.440
+Ok? E ela pode simplesmente
+
+33
+00:02:09.440 --> 00:02:11.260
+retornar status ok, retornar
+
+34
+00:02:11.260 --> 00:02:13.280
+o que importa é que seja uma resposta
+
+35
+00:02:13.280 --> 00:02:15.420
+válida, digamos assim. Então pra gente
+
+36
+00:02:15.420 --> 00:02:17.360
+a gente só tem um health check pra dizer que a nossa
+
+37
+00:02:17.360 --> 00:02:19.440
+aplicação está funcionando como esperado
+
+38
+00:02:19.440 --> 00:02:21.660
+ou seja, o nosso app aqui, FastAPI, começou a rodar
+
+39
+00:02:21.660 --> 00:02:23.060
+É claro que numa
+
+40
+00:02:23.060 --> 00:02:26.200
+aplicação mais elaborada, esse Health Check pode fazer outras coisas.
+
+41
+00:02:26.360 --> 00:02:28.240
+Pode verificar o status do banco de dados,
+
+42
+00:02:28.360 --> 00:02:30.380
+pode verificar se consegue se conectar no banco de dados,
+
+43
+00:02:30.820 --> 00:02:33.360
+pode verificar se consegue fazer uma requisição externa.
+
+44
+00:02:33.660 --> 00:02:35.920
+Enfim, aqui a gente está optando por simplicidade,
+
+45
+00:02:36.320 --> 00:02:38.860
+mas eu acho legal você sempre entender esses conceitos,
+
+46
+00:02:39.000 --> 00:02:42.540
+principalmente quando a gente tem essa orquestração de vários serviços,
+
+47
+00:02:45.960 --> 00:02:46.360
+entender a gente tem essa orquestração de vários serviços, entender como a gente sabe quando o serviço está realmente rodando.
+
+48
+00:02:48.920 --> 00:02:51.640
+Então, no nosso caso, o nosso FastAPI está rodando quando esse health check está funcionando.
+
+49
+00:02:52.080 --> 00:02:52.420
+Beleza?
+
+50
+00:02:52.840 --> 00:02:55.180
+Então, agora que a gente tem o nosso Docker definido,
+
+51
+00:02:55.760 --> 00:02:57.240
+deixa eu abrir um outro terminal aqui.
+
+52
+00:02:58.940 --> 00:03:01.480
+A gente adicionou, só para confirmar, adicionamos o nosso Dockerfile.
+
+53
+00:03:02.060 --> 00:03:06.320
+Ah, faltou uma coisa. Faltou adicionar o FastAPI nos nossos requirements.
+
+54
+00:03:07.000 --> 00:03:08.860
+Lembra que a gente copia os requirements para dentro?
+
+55
+00:03:09.400 --> 00:03:11.060
+Então, na verdade, ele já está até aqui.
+
+56
+00:03:11.840 --> 00:03:12.920
+FastAPI. Estava até errado.
+
+57
+00:03:13.020 --> 00:03:14.020
+Vou deixar aqui o standard.
+
+58
+00:03:14.020 --> 00:03:14.440
+Ok?
+
+59
+00:03:15.460 --> 00:03:18.980
+E agora a gente pode rodar um Docker Compose Build.
+
+60
+00:03:19.660 --> 00:03:22.380
+Ele vai literalmente buildar a imagem que ele encontrou aqui.
+
+61
+00:03:26.080 --> 00:03:27.920
+Nossa, olha só, você vai ver que ele está realmente fazendo aqueles comandos que estão definidos no nosso Dockerfile, mas agora
+
+62
+00:03:27.920 --> 00:03:30.080
+para o FastAPI, ele até encontrou
+
+63
+00:03:30.080 --> 00:03:31.680
+olha, ele está usando o cacheado
+
+64
+00:03:31.680 --> 00:03:33.980
+tanto dos requirements, isso aqui, vai rodar
+
+65
+00:03:33.980 --> 00:03:35.900
+agora o pip install
+
+66
+00:03:35.900 --> 00:03:37.940
+e por fim das contas, copiar
+
+67
+00:03:37.940 --> 00:03:40.340
+os nossos arquivos e exportar
+
+68
+00:03:40.340 --> 00:03:46.240
+a imagem, agora que a gente tem a imagem, tá tudo certinho, a gente pode efetivamente rodar
+
+69
+00:03:46.240 --> 00:03:52.300
+também o nosso docker-compose-up-fast-api. Se eu não me engano, o up por padrão já ia fazer o
+
+70
+00:03:52.300 --> 00:03:56.760
+build também, tá? Não tem problema nenhum, acabei fazendo o build manual aqui, mas o que importa é
+
+71
+00:03:56.760 --> 00:04:05.640
+quando você faça o up agora fast-api, você vai ver que ele tá verificando o container Elasticsearch e recriando ele. E agora o container FastAPI.
+
+72
+00:04:08.160 --> 00:04:08.600
+E vamos ver se ele realmente está rodando.
+
+73
+00:04:09.160 --> 00:04:09.880
+DockerCompose.
+
+74
+00:04:11.740 --> 00:04:12.900
+FastAPI ainda não está rodando aqui.
+
+75
+00:04:13.600 --> 00:04:14.420
+Vamos ver.
+
+76
+00:04:14.900 --> 00:04:15.040
+Ah, já sei.
+
+77
+00:04:18.600 --> 00:04:23.220
+Eu acho que é porque como eu tenho essa porta sendo utilizada, ele vai dar um erro. Deixa eu parar o meu terminal aqui que estava rodando FastAPI na minha máquina host.
+
+78
+00:04:25.100 --> 00:04:32.180
+E vamos rodar novamente aqui utilizando o docker compose Ok peraí vamos parar aqui tá demorando um pouquinho
+
+79
+00:04:32.180 --> 00:04:39.440
+assim que parar a gente volta Ok voltamos aqui agora eu vou dar um docker compose up fast api
+
+80
+00:04:39.440 --> 00:04:44.180
+e agora eu espero ah perfeito agora sim ó ele conseguiu fazer o atete naquele container do
+
+81
+00:04:44.180 --> 00:04:45.000
+fast api e você vai ver que executou exatamente a mesma coisa que a gente tinha quando rodou é Agora eu espero... Ah, perfeito. Agora sim, ele conseguiu fazer o attach naquele container do FastAPI.
+
+82
+00:04:50.660 --> 00:04:50.800
+E você vai ver que executou exatamente a mesma coisa que a gente tinha quando rodou através da nossa máquina host,
+
+83
+00:04:52.600 --> 00:04:52.700
+que a gente chama Bare Metal.
+
+84
+00:04:56.340 --> 00:04:57.040
+Eu sempre esqueço como que se fala quando você está rodando uma aplicação na sua própria máquina.
+
+85
+00:05:01.200 --> 00:05:01.560
+Mas a diferença é, claro, que o log está vindo do nosso container FastAPI.
+
+86
+00:05:06.080 --> 00:05:07.520
+Mas continua funcionando da mesma maneira. Se a gente abrir aqui o navegador e der um reload em localhost 8000,
+
+87
+00:05:08.220 --> 00:05:10.040
+você vai ver que a gente consegue listar as nossas
+
+88
+00:05:10.040 --> 00:05:11.680
+categorias, perfeito?
+
+89
+00:05:11.980 --> 00:05:14.060
+Então, com isso, a gente consegue agora rodar
+
+90
+00:05:14.060 --> 00:05:16.040
+a nossa aplicação toda
+
+91
+00:05:16.040 --> 00:05:18.040
+através do Docker, seja os nossos
+
+92
+00:05:18.040 --> 00:05:19.940
+testes ou seja o nosso próprio
+
+93
+00:05:19.940 --> 00:05:21.080
+servidor HTTP.
+

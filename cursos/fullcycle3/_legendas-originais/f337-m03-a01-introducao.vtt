@@ -1,0 +1,202 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.360
+Olá, seja muito bem-vindo a mais um módulo aqui do nosso curso, e neste módulo nós
+
+2
+00:00:04.360 --> 00:00:07.480
+iremos falar sobre o agregado de categoria.
+
+3
+00:00:07.480 --> 00:00:12.120
+Nós iremos trabalhar tanto na camada de domínio quanto na camada de aplicação.
+
+4
+00:00:12.120 --> 00:00:16.720
+E bom, quando eu falo em agregado de categoria, eu me refiro exatamente ao mesmo agregado
+
+5
+00:00:16.720 --> 00:00:21.160
+que nós já construímos lá no administrador do catálogo de vídeos, tá bom?
+
+6
+00:00:21.160 --> 00:00:25.600
+E aqui eu acho que cabe alguns esclarecimentos para que vocês tenham ideia do que nós iremos
+
+7
+00:00:25.600 --> 00:00:28.720
+construir e dos requisitos desse microserviço.
+
+8
+00:00:28.720 --> 00:00:34.040
+Geralmente quando nós trabalhamos com DDD e com microserviços, é bastante comum,
+
+9
+00:00:34.040 --> 00:00:38.600
+então nas experiências que eu já tive, as empresas por onde eu passei, é extremamente
+
+10
+00:00:38.600 --> 00:00:44.920
+comum nós termos uma relação de um para um entre um bounded context e um microserviço.
+
+11
+00:00:44.920 --> 00:00:49.000
+Então nós trabalhamos primeiro ali na modelagem dos nossos subdomínios, e geralmente quando
+
+12
+00:00:49.000 --> 00:00:54.240
+nós partimos para a implementação, nós mapeamos um subdomínio para dentro de um
+
+13
+00:00:54.240 --> 00:00:55.240
+microserviço.
+
+14
+00:00:55.240 --> 00:00:56.760
+Então isso aqui é uma regra, tá?
+
+15
+00:00:56.760 --> 00:01:01.840
+Existem muitas exceções, vai depender de cada caso, então vocês podem trabalhar
+
+16
+00:01:01.840 --> 00:01:07.640
+em aplicações onde vocês terão um único microserviço trabalhando com mais de um bounded
+
+17
+00:01:07.640 --> 00:01:12.040
+context, isso não é um problema, vai depender do cenário novamente, e vocês também podem
+
+18
+00:01:12.040 --> 00:01:17.600
+ter cenários onde mais de um microserviço, mais de um serviço, estará trabalhando em
+
+19
+00:01:17.600 --> 00:01:21.480
+cima de um mesmo bounded context, isso também pode não ser um problema.
+
+20
+00:01:22.000 --> 00:01:26.120
+No nosso caso, pessoal, nós estamos trabalhando com o mesmo bounded context, então todos
+
+21
+00:01:26.120 --> 00:01:30.800
+os agregados que nós construímos lá no administrador do catálogo de vídeos, nós
+
+22
+00:01:30.800 --> 00:01:35.560
+teremos aqui dentro também da API de listagem do catálogo de vídeos.
+
+23
+00:01:35.560 --> 00:01:40.520
+Bom, para que a gente não confunda, vocês vão ver muitas vezes eu falando em API de
+
+24
+00:01:40.520 --> 00:01:41.520
+listagem.
+
+25
+00:01:41.520 --> 00:01:45.640
+API de listagem refere-se a esse microserviço que nós vamos construir, tá bom?
+
+26
+00:01:45.640 --> 00:01:51.920
+Porque o principal objetivo dele mesmo é oferecer aí mecanismos de busca e de listagem
+
+27
+00:01:51.920 --> 00:01:57.200
+dos vídeos para os assinantes da plataforma da CodeFlix, porém, voltando ao assunto,
+
+28
+00:01:57.200 --> 00:02:01.120
+nós vamos estar trabalhando com os mesmos agregados.
+
+29
+00:02:01.120 --> 00:02:05.440
+Aquilo que nós construímos lá no administrador do catálogo de vídeos, nós iremos replicar
+
+30
+00:02:05.440 --> 00:02:11.240
+para dentro da API de listagem, porém nós não iremos replicar todas as regras de negócio,
+
+31
+00:02:11.240 --> 00:02:14.920
+todas as validações, até porque não faz sentido, nós devemos receber essas informações
+
+32
+00:02:14.920 --> 00:02:19.760
+validadas através do Kafka Connect e vamos salvá-las diretamente no nosso banco de
+
+33
+00:02:19.760 --> 00:02:20.760
+dados.
+
+34
+00:02:20.760 --> 00:02:26.400
+Então, não há motivo para essas validações adicionais e todas essas validações complexas
+
+35
+00:02:26.400 --> 00:02:30.200
+que nós construímos no modelo do administrador do catálogo de vídeos, tá bom?
+
+36
+00:02:30.200 --> 00:02:35.320
+Então, fiquem cientes dessa diferença, vocês irão copiando muitas classes, muitos componentes
+
+37
+00:02:35.320 --> 00:02:41.520
+inteiros, simplesmente removendo algumas coisas aqui e ali e aplicando para o nosso
+
+38
+00:02:41.520 --> 00:02:43.280
+novo microserviço.
+
+39
+00:02:43.360 --> 00:02:47.320
+As diferenças que nós teremos aqui são mais relacionadas a requisitos não funcionais.
+
+40
+00:02:47.320 --> 00:02:52.480
+Então, nós temos um banco de dados mais performático, um banco de dados que nos oferece
+
+41
+00:02:52.480 --> 00:02:59.160
+um full-text search, que é um requisito muito importante para este microserviço.
+
+42
+00:02:59.160 --> 00:03:04.600
+Nós também precisamos que esse microserviço esteja desacoplado ao administrador do catálogo
+
+43
+00:03:04.600 --> 00:03:08.680
+de vídeos, uma vez que nós, com certeza, vamos precisar escalar esse serviço muito
+
+44
+00:03:08.680 --> 00:03:09.680
+mais.
+
+45
+00:03:09.680 --> 00:03:13.800
+É um serviço que vai ser acessado por todos os assinantes da plataforma.
+
+46
+00:03:13.800 --> 00:03:19.480
+Então, nós temos todos esses requisitos que fazem muito mais sentido se eles forem
+
+47
+00:03:19.480 --> 00:03:25.680
+implementados em soluções diferentes e serviços diferentes, ainda que estejam compartilhando
+
+48
+00:03:25.680 --> 00:03:27.440
+o mesmo balde de context.
+
+49
+00:03:27.440 --> 00:03:32.600
+Agora, com todas essas considerações feitas, nós já podemos partir direto para a implementação.
+
+50
+00:03:32.600 --> 00:03:33.800
+Vejo vocês na próxima aula.
+

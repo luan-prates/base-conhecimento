@@ -1,0 +1,662 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.880
+Se você observou a nossa resposta aqui do Elasticsearch,
+
+2
+00:00:04.140 --> 00:00:07.400
+como os dados, ou melhor, como aqueles documentos estão sendo indexados,
+
+3
+00:00:07.880 --> 00:00:11.800
+você vai ver que ele basicamente pegou exatamente o que está no nosso Kafka topic,
+
+4
+00:00:11.800 --> 00:00:15.460
+aquele dicionário que tem payload, before, after, todas essas informações,
+
+5
+00:00:15.980 --> 00:00:16.560
+e jogou aqui.
+
+6
+00:00:17.320 --> 00:00:19.220
+Não é que não dá para trabalhar com isso, tá bom?
+
+7
+00:00:19.280 --> 00:00:21.780
+A gente poderia muito bem deixar sempre assim nossa API,
+
+8
+00:00:22.040 --> 00:00:23.780
+vendo que os dados estão aqui, before, after,
+
+9
+00:00:26.220 --> 00:00:28.100
+e ter na nossa aplicação a lógica de ficar vendo, ah não, só quero ver o after
+
+10
+00:00:28.100 --> 00:00:29.260
+porque eu não quero ficar mostrando
+
+11
+00:00:29.260 --> 00:00:32.060
+essa informação para a nossa API no fim das contas
+
+12
+00:00:32.060 --> 00:00:33.960
+mas para a gente aprender um pouquinho mais
+
+13
+00:00:33.960 --> 00:00:35.960
+sobre as configurações que a gente pode fazer também
+
+14
+00:00:35.960 --> 00:00:37.260
+no nosso conector do Kafka
+
+15
+00:00:37.260 --> 00:00:39.980
+a gente vai mudar, porque a gente quer que
+
+16
+00:00:39.980 --> 00:00:45.100
+no fim das contas o source não tenha nada disso de before. Que ele tenha só... Nem after, na verdade.
+
+17
+00:00:50.880 --> 00:00:51.160
+A gente quer que o nosso source seja já as informações da nossa entidade diretamente.
+
+18
+00:00:52.760 --> 00:00:53.400
+Então vai ficar algo bem mais simples aqui.
+
+19
+00:00:57.580 --> 00:00:58.100
+Então para fazer isso, a gente vai precisar fazer algumas configurações a mais no nosso Kafka Connect.
+
+20
+00:00:59.120 --> 00:00:59.220
+Elas não são tão simples.
+
+21
+00:01:00.000 --> 00:01:02.380
+Tem muita coisa. Mais uma vez, não vamos ficar passando uma por uma.
+
+22
+00:01:08.460 --> 00:01:08.920
+Inclusive, é impossível praticamente eu decorar tudo isso, mas eu quero sim passar por alto aqui.
+
+23
+00:01:10.240 --> 00:01:10.320
+E mais uma vez, estamos nelas.
+
+24
+00:01:15.180 --> 00:01:16.460
+Vou até mostrar aqui nas nossas notas direto, acho que vai ser um pouco melhor, o que a gente vai fazer.
+
+25
+00:01:21.240 --> 00:01:26.420
+A gente vai deletar o conector que a gente criou, tá bom? Do Elasticsearch e recriá-lo. Daria para dar um update também, um put, mas eu vou só deletar e criar novamente
+
+26
+00:01:26.420 --> 00:01:27.140
+que eu acho mais simples.
+
+27
+00:01:28.160 --> 00:01:30.200
+E o que a gente vai fazer? A gente vai deixar algumas coisas
+
+28
+00:01:30.200 --> 00:01:31.920
+como estão, né? A nossa classe,
+
+29
+00:01:32.040 --> 00:01:34.300
+nossas tasks, o tópico, a connection URL
+
+30
+00:01:34.300 --> 00:01:36.280
+e aí aqui começam algumas coisas diferentes.
+
+31
+00:01:36.960 --> 00:01:38.360
+Behavior on new values.
+
+32
+00:01:38.500 --> 00:01:46.440
+Eu acho que inclusive deixei o link, deixa eu confirmar se eu deixei o link, deixei o link aqui, perfeito, ó, Elasticsearch Sync Connector e o próprio Apache Kafka Connect
+
+33
+00:01:46.440 --> 00:01:48.380
+porque algumas informações, algumas
+
+34
+00:01:48.380 --> 00:01:50.520
+configurações são gerais do Kafka Connect
+
+35
+00:01:50.520 --> 00:01:52.280
+e algumas são do próprio connector
+
+36
+00:01:52.280 --> 00:01:54.340
+do Elasticsearch que você pode ver aqui na documentação
+
+37
+00:01:54.340 --> 00:01:56.420
+tá bom? Então deixei esses dois links aqui
+
+38
+00:01:56.420 --> 00:01:58.500
+nas notas, mas a gente tem
+
+39
+00:01:58.500 --> 00:02:00.100
+algumas coisas importantes aqui, que é
+
+40
+00:02:00.100 --> 00:02:06.320
+o que fazer quando receber um valor nulo? Ou seja, quando no nosso payload a mensagem for nula. E quando isso acontece
+
+41
+00:02:06.320 --> 00:02:08.120
+no nosso caso? No nosso caso isso acontece
+
+42
+00:02:08.120 --> 00:02:10.540
+quando um dado é deletado lá no Debusium.
+
+43
+00:02:10.820 --> 00:02:12.240
+Então eu quero fazer o que? Eu quero
+
+44
+00:02:12.240 --> 00:02:14.180
+deletar esse dado aqui também
+
+45
+00:02:14.180 --> 00:02:16.360
+no meu Elasticsearch. Então eu quero que se alguma
+
+46
+00:02:16.360 --> 00:02:18.600
+coisa é purged, é removida
+
+47
+00:02:18.600 --> 00:02:27.320
+daquele banco de dados, eu quero que ela seja removida, desculpa, daquele banco de dados, eu me refiro ao MySQL. Eu quero que ela também seja removida aqui no Elasticsearch.
+
+48
+00:02:28.040 --> 00:02:30.160
+Ignore, agora eu vou mudar para falso. Por quê?
+
+49
+00:02:30.160 --> 00:02:35.740
+Porque eu não quero que ele ignore a chave, o ID que vem do meu dado lá no Kafka Topic
+
+50
+00:02:35.740 --> 00:02:37.840
+e crie um próprio, como ele fez aqui.
+
+51
+00:02:38.080 --> 00:02:40.620
+Acho que dá até para a gente ver. Deixa eu voltar aqui no localhost.
+
+52
+00:02:46.060 --> 00:02:48.020
+Você vai perceber que a gente tem um id aqui, por exemplo, ele cria um id por padrão com o prefixo 00, e aqui depois ele tem
+
+53
+00:02:48.020 --> 00:02:49.900
+um id prefixo 01,
+
+54
+00:02:50.100 --> 00:02:51.440
+tá bom? Porque eu mandei ele ignorar.
+
+55
+00:02:51.820 --> 00:02:53.860
+Eu não quero que ele ignore, eu quero que o id utilize
+
+56
+00:02:53.860 --> 00:02:55.960
+esse próprio id aqui, tá bom? Então eu quero que ele
+
+57
+00:02:55.960 --> 00:02:58.040
+seja indexado por esse id
+
+58
+00:02:58.040 --> 00:02:59.740
+que está salvo no meu objeto.
+
+59
+00:03:00.620 --> 00:03:02.140
+Então, é isso que eu vou mudar aqui.
+
+60
+00:03:06.620 --> 00:03:07.580
+Então Então é isso que eu vou mudar aqui Então eu não ignoro a chave E aqui eu declaro uma lista de transformações Que eu quero fazer
+
+61
+00:03:07.580 --> 00:03:10.400
+É aí que vai começar o jogo a ficar interessante
+
+62
+00:03:10.400 --> 00:03:12.520
+Eu tenho três transformações específicas
+
+63
+00:03:12.520 --> 00:03:14.920
+Eu vou ter o one wrap, o key e o cast
+
+64
+00:03:14.920 --> 00:03:16.640
+One wrap eu vou utilizar
+
+65
+00:03:16.640 --> 00:03:18.840
+Esse aqui, extract new record states
+
+66
+00:03:18.840 --> 00:03:20.060
+Que é do próprio Debezium
+
+67
+00:03:20.060 --> 00:03:22.640
+Ou seja, eu estou extraindo os dados
+
+68
+00:03:22.640 --> 00:03:24.680
+Que vem no new states
+
+69
+00:03:24.680 --> 00:03:25.860
+Que é justamente o que está
+
+70
+00:03:25.860 --> 00:03:27.960
+no after geralmente, então meio que o que está no before
+
+71
+00:03:27.960 --> 00:03:28.660
+não me interessa
+
+72
+00:03:28.660 --> 00:03:32.280
+em caso de Thumbstone, não preciso entrar em muito detalhe
+
+73
+00:03:32.280 --> 00:03:34.100
+mas é basicamente coisas que o Kafka utiliza
+
+74
+00:03:34.100 --> 00:03:35.860
+em compactação e tudo mais
+
+75
+00:03:35.860 --> 00:03:38.200
+você quer que drop deletes
+
+76
+00:03:38.200 --> 00:03:39.860
+não, não quero que drop deletes, tá bom?
+
+77
+00:03:39.920 --> 00:03:49.540
+quero levar em consideração deletes mas o que importa para gente basicamente que eu tô falando aqui é eu estou desenvolvendo aquela informação então tudo aquilo que estava no after before
+
+78
+00:03:49.540 --> 00:03:57.400
+tudo mais eu quero trazer só o que está ali dentro do meu after então aqui eu tô extraindo isso aqui
+
+79
+00:03:57.400 --> 00:04:03.340
+ok então aí basicamente isso que eu tô falando ali eu quero definir coisas como por exemplo é
+
+80
+00:04:03.340 --> 00:04:06.060
+minha chave eu quero defin definir aqui o tipo dela.
+
+81
+00:04:06.140 --> 00:04:07.520
+Eu quero extrair a chave id.
+
+82
+00:04:08.060 --> 00:04:11.980
+Então ele vai olhar para esse campo id para extrair a nossa chave.
+
+83
+00:04:12.900 --> 00:04:14.480
+E eu tenho um cast.
+
+84
+00:04:14.600 --> 00:04:16.920
+Isso aqui é importante porque se você observar no MySQL,
+
+85
+00:04:17.380 --> 00:04:20.640
+ele salva o campo isActive, que é um booleano,
+
+86
+00:04:21.040 --> 00:04:23.520
+ele salva como um tiny int, como 0 ou 1.
+
+87
+00:04:26.360 --> 00:04:28.200
+E aí como no meu Elasticsearch eu vou definir aquilo como booleano, vai dar problema
+
+88
+00:04:28.200 --> 00:04:30.140
+ele vai falar, olha, eu não consigo converter isso aqui
+
+89
+00:04:30.140 --> 00:04:31.880
+pra booleano, ele não converte automaticamente
+
+90
+00:04:31.880 --> 00:04:34.100
+então a gente basicamente fala pra ele fazer uma conversão
+
+91
+00:04:34.100 --> 00:04:35.940
+muito simples aqui, um cast, tá bom?
+
+92
+00:04:36.580 --> 00:04:38.280
+e de novo, isso aqui já existe implementado
+
+93
+00:04:38.280 --> 00:04:40.280
+no próprio Kafka Connect
+
+94
+00:04:40.280 --> 00:04:48.740
+e eu quero converter esse cara aqui, o isActive, como booleano. Então ele vai pegar o 0, vai converter para falso, vai pegar o 1 e vai converter para true.
+
+95
+00:04:49.540 --> 00:04:53.360
+Inclusive você pode perceber que aqui atualmente está isActive 1, não é o que eu quero.
+
+96
+00:04:53.440 --> 00:04:55.800
+Eu quero que isso aqui seja true ou falso.
+
+97
+00:04:56.440 --> 00:04:59.000
+Então basicamente a gente está fazendo todas essas modificações aqui,
+
+98
+00:04:59.380 --> 00:05:02.220
+a gente está sendo tolerante a erros, então não vou só falhar num erro,
+
+99
+00:05:06.560 --> 00:05:08.200
+vou utilizar essa dead letter queue, que é basicamente uma fila específica ou um tópico específico para mensagens
+
+100
+00:05:08.200 --> 00:05:10.140
+que tiveram algum problema, e
+
+101
+00:05:10.140 --> 00:05:11.880
+eu quero garantir que o log está
+
+102
+00:05:11.880 --> 00:05:14.040
+habilitado. De novo, não precisa se preocupar
+
+103
+00:05:14.040 --> 00:05:15.800
+com os detalhes de tudo isso, basicamente
+
+104
+00:05:15.800 --> 00:05:17.940
+o que importa é que a gente está transformando
+
+105
+00:05:17.940 --> 00:05:25.000
+toda essa mensagem, tá bom? Toda essa mensagem que está assim, eu quero em algo muito mais simples. Eu quero que o meu source seja só os campos que estão aqui dentro.
+
+106
+00:05:25.000 --> 00:05:29.000
+E quero garantir também que quando for deletado lá, seja deletado aqui também.
+
+107
+00:05:29.000 --> 00:05:34.000
+Aqui embaixo inclusive até coloquei uma breve descrição.
+
+108
+00:05:34.000 --> 00:05:39.000
+Então vamos deletar o nosso conector. Vamos fazer aqui um curl.
+
+109
+00:05:39.000 --> 00:05:45.380
+Deixa eu ver se eu já tenho aqui um delete. Acho que não. Ah, não tenho sim. Ah não, mas eu não quero o delete desse cara.
+
+110
+00:05:45.940 --> 00:05:47.940
+Deixa eu ver se o meu makefile está esperto
+
+111
+00:05:47.940 --> 00:05:48.420
+o suficiente.
+
+112
+00:05:50.020 --> 00:05:52.000
+DeleteConnector. Perfeito. Então eu crio aqui um makefile.
+
+113
+00:05:52.240 --> 00:05:53.980
+Eu tenho makeDeleteConnector e eu passo
+
+114
+00:05:53.980 --> 00:05:55.020
+o nome do conector, tá bom?
+
+115
+00:05:55.540 --> 00:05:57.320
+Então makeDeleteConnector
+
+116
+00:05:57.320 --> 00:05:59.760
+conector igual ElasticSearch.
+
+117
+00:06:06.020 --> 00:06:06.480
+Não mexo no Debusion, estou mexendo só no Elasticsearch. Make list connectors. Só estou com o Debusion registrado.
+
+118
+00:06:09.880 --> 00:06:11.220
+E agora eu vou vir aqui e copiar toda essa requisição.
+
+119
+00:06:12.300 --> 00:06:13.280
+Voltar para o meu terminal.
+
+120
+00:06:13.760 --> 00:06:14.320
+E vamos ver.
+
+121
+00:06:15.220 --> 00:06:15.340
+Criada. Perfeito.
+
+122
+00:06:17.420 --> 00:06:18.160
+Então agora, espero que tenha funcionado.
+
+123
+00:06:21.120 --> 00:06:21.260
+A princípio ele vai manter as coisas aqui como estão,
+
+124
+00:06:26.060 --> 00:06:26.900
+porque elas já estavam registradas. Então before, after, tudo isso já tinha sido indexado.
+
+125
+00:06:27.340 --> 00:06:27.960
+Mas,
+
+126
+00:06:29.760 --> 00:06:30.560
+se eu criar um novo elemento aqui,
+
+127
+00:06:31.280 --> 00:06:34.060
+cadê o meu MySQL? Não tá aqui, vamos rodar MySQL.
+
+128
+00:06:34.960 --> 00:06:35.940
+Research into
+
+129
+00:06:35.940 --> 00:06:38.420
+categories,
+
+130
+00:06:39.080 --> 00:06:39.700
+aqui name,
+
+131
+00:06:39.700 --> 00:06:41.180
+eu vou colocar values,
+
+132
+00:06:41.540 --> 00:06:43.500
+documentário,
+
+133
+00:06:44.740 --> 00:06:45.120
+beleza? Inserir aqui. Eu espero que agora ela seja Eu vou colocar values documentário. Beleza?
+
+134
+00:06:45.900 --> 00:06:46.620
+Inserir aqui.
+
+135
+00:06:47.380 --> 00:06:54.060
+Eu espero que agora ela seja indexada aqui no meu Elasticsearch de uma maneira mais simples.
+
+136
+00:06:54.200 --> 00:06:54.560
+Olha só.
+
+137
+00:06:54.940 --> 00:06:56.280
+Você vai perceber que já tem hits.
+
+138
+00:06:56.440 --> 00:06:58.240
+Está falando que tem três, então não só mais dois.
+
+139
+00:06:58.780 --> 00:07:02.940
+Então a gente tem esse primeiro hit aqui, que era a categoria para longa-metragem, com source aqui.
+
+140
+00:07:03.160 --> 00:07:05.660
+Tudo isso aqui era como estava salvo no
+
+141
+00:07:05.660 --> 00:07:07.300
+tópico do Kafka, tá bom?
+
+142
+00:07:07.840 --> 00:07:09.960
+Olha, after. O meu outro elemento, a mesma
+
+143
+00:07:09.960 --> 00:07:11.820
+coisa, after. E agora,
+
+144
+00:07:11.960 --> 00:07:13.820
+olha o meu último elemento aqui que foi inserido, como que está
+
+145
+00:07:13.820 --> 00:07:15.780
+mais interessante. Eu tenho um
+
+146
+00:07:15.780 --> 00:07:17.900
+source, e o meu source
+
+147
+00:07:17.900 --> 00:07:19.760
+aqui é exatamente o que eu espero.
+
+148
+00:07:20.060 --> 00:07:25.580
+É exatamente o objeto que estava salvo lá no banco. O isActive agora está como true, não como 1, tá bom?
+
+149
+00:07:26.000 --> 00:07:28.080
+E é isso que eu consegui fazer com toda
+
+150
+00:07:28.080 --> 00:07:29.460
+aquela configuração, beleza?
+
+151
+00:07:29.940 --> 00:07:31.900
+Então, olha só, tem o id aqui, dele também,
+
+152
+00:07:32.020 --> 00:07:33.540
+é o id que foi utilizado para indexar
+
+153
+00:07:33.540 --> 00:07:36.600
+o próprio id do meu documento,
+
+154
+00:07:36.600 --> 00:07:37.640
+ou no caso da minha entidade,
+
+155
+00:07:38.320 --> 00:07:39.720
+e com isso a gente consegue verificar que está
+
+156
+00:07:39.720 --> 00:07:46.560
+funcionando no fim das contas, que agora eu consigo sim inserir coisas no meu banco de dados deletar, editar, inclusive
+
+157
+00:07:46.560 --> 00:07:48.040
+pode fazer os seus testes se você quiser
+
+158
+00:07:48.040 --> 00:07:50.400
+então agora a gente tem a nossa
+
+159
+00:07:50.400 --> 00:07:52.400
+sincronização funcionando e salvando
+
+160
+00:07:52.400 --> 00:07:54.500
+os objetos, as entidades do nosso
+
+161
+00:07:54.500 --> 00:07:56.500
+Elasticsearch com a interface
+
+162
+00:07:56.500 --> 00:07:58.760
+ou com o contrato que a gente gostaria
+
+163
+00:07:58.760 --> 00:08:00.520
+que é esse contrato aqui mais simples
+
+164
+00:08:00.520 --> 00:08:02.420
+sem tantos detalhes do Debusion
+
+165
+00:08:02.420 --> 00:08:03.220
+sendo expostos
+

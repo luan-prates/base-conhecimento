@@ -1,0 +1,366 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.000
+Olá, seja muito bem-vindo a mais uma aula aqui do nosso curso. E nessa aula nós iremos criar a implementação da nossa query.
+
+2
+00:00:06.000 --> 00:00:12.000
+Conforme nós já temos falado até aqui, a ideia é nós utilizarmos um data loader, um batch data loader,
+
+3
+00:00:12.000 --> 00:00:19.000
+para que a gente consiga agrupar todos os IDs de um único request, caso haja mais de uma chamada para essa mesma query.
+
+4
+00:00:19.000 --> 00:00:22.000
+Então a gente chama o nosso use case com todos esses IDs.
+
+5
+00:00:22.000 --> 00:00:28.000
+E eu também já expliquei para você, já mostrei, quando nós começamos a falar sobre data loaders,
+
+6
+00:00:28.000 --> 00:00:35.000
+que nós conseguimos fazer de duas formas. Nós podemos criar uma outra classe que estende de batch data loader,
+
+7
+00:00:35.000 --> 00:00:42.000
+onde nós passamos aqui uma chave, que por exemplo seria o tipo do nosso ID, no nosso caso seria Guide,
+
+8
+00:00:42.000 --> 00:00:47.000
+e qual que é o objeto que nós esperamos retornar, qual que é o tipo do objeto que nós queremos retornar, certo?
+
+9
+00:00:47.000 --> 00:00:55.000
+E aí quando nós implementamos batch data loader, nós precisamos dar um override aqui nesse método loadBatchAsync,
+
+10
+00:00:55.000 --> 00:00:59.000
+onde nós iremos receber todas as keys e receber um cancellation token,
+
+11
+00:00:59.000 --> 00:01:05.000
+e aqui nós temos a lógica para nós chamarmos o nosso use case, o nosso repositório, seja lá o que for.
+
+12
+00:01:05.000 --> 00:01:10.000
+Porém, eu também mostrei que existe uma forma mais simples, que é utilizando simplesmente um delegate.
+
+13
+00:01:10.000 --> 00:01:17.000
+Então nós temos aqui esse modelo, onde nós recebemos um resolver context e chamamos o método batch data loader,
+
+14
+00:01:17.000 --> 00:01:23.000
+passando aqui os tipos genéricos e colocando a nossa lógica dentro de um delegate.
+
+15
+00:01:23.000 --> 00:01:30.000
+Então eu acho que para nós faz mais sentido nós criarmos um delegate, já que nós temos uma estrutura bastante simples,
+
+16
+00:01:30.000 --> 00:01:38.000
+mas eu acho que criar uma classe estendendo de batch data loader seja interessante quando nós temos uma lógica um pouco mais complexa, tá?
+
+17
+00:01:38.000 --> 00:01:41.000
+Então nós vamos utilizar aqui essa abordagem.
+
+18
+00:01:41.000 --> 00:01:48.000
+Aqui nós iremos, portanto, receber um iresolver mediator, um iresolver context, melhor dizendo,
+
+19
+00:01:48.000 --> 00:01:52.000
+então vamos chamar aqui de context, e vamos receber agora sim o mediator.
+
+20
+00:01:52.000 --> 00:02:01.000
+Porém, o mediator nós precisamos colocar annotation service para nós mostrarmos para o hotchocolate
+
+21
+00:02:01.000 --> 00:02:04.000
+que nós queremos receber isso a partir da injeção de dependência.
+
+22
+00:02:04.000 --> 00:02:11.000
+O resolver context nós não precisamos, porque o hotchocolate sabe que esse cara aqui é um contexto,
+
+23
+00:02:11.000 --> 00:02:20.000
+ele é um serviço do próprio hotchocolate, então ele que manipula, ele que toma conta dessa instância resolver context.
+
+24
+00:02:20.000 --> 00:02:27.000
+Beleza? Nós iremos, portanto, aqui dar um return await, nós sabemos que esse método é assíncrono,
+
+25
+00:02:27.000 --> 00:02:32.000
+vamos chamar o nosso context e vamos chamar aqui batch data loader.
+
+26
+00:02:32.000 --> 00:02:38.000
+Aqui dentro nós precisamos passar o nosso delegate, e esse delegate ele é um delegate assync,
+
+27
+00:02:38.000 --> 00:02:45.000
+portanto nós vamos colocar aqui assync, nós vamos receber as keys, e vamos receber também um cancellation token,
+
+28
+00:02:45.000 --> 00:02:51.000
+que eu vou chamar só de ct, para nós não confundirmos com o nosso cancellation token aqui na linha 29.
+
+29
+00:02:51.000 --> 00:02:59.000
+Vamos colocar aqui a implementação do nosso método, que será a seguinte, nós teremos um result,
+
+30
+00:02:59.000 --> 00:03:04.000
+e esse result ele vem de uma chamada do mediator, uma chamada assíncrona mediator send,
+
+31
+00:03:04.000 --> 00:03:10.000
+e aqui nós precisamos passar o input do nosso use case, que é get genuines by ids input,
+
+32
+00:03:10.000 --> 00:03:16.000
+passando aqui as nossas keys, e nós podemos passar também o cancellation token ct.
+
+33
+00:03:16.000 --> 00:03:22.000
+Perfeito, nós precisamos retornar agora um dictionary, para que o hotchocolate saiba qual que é o resultado,
+
+34
+00:03:22.000 --> 00:03:26.000
+ou qual que é o gênero pertencente a cada id que foi recebido.
+
+35
+00:03:26.000 --> 00:03:34.000
+Então nós fazemos o seguinte, nós vamos dar aqui um return result to dictionary,
+
+36
+00:03:34.000 --> 00:03:40.000
+onde a chave vai ser o próprio id, porém nós precisamos transformar também esse genuine model output,
+
+37
+00:03:40.000 --> 00:03:46.000
+que nós recebemos lá do use case, num genuine payload, para isso nós podemos fazer o seguinte,
+
+38
+00:03:46.000 --> 00:03:55.000
+x vai ser igual a genuine payload, from genuine model output, passando x,
+
+39
+00:03:55.000 --> 00:04:01.000
+mas nós sabemos que nós podemos simplificar isso, passando simplesmente aqui o próprio método,
+
+40
+00:04:01.000 --> 00:04:04.000
+genuine payload from genuine model output.
+
+41
+00:04:04.000 --> 00:04:11.000
+Beleza, certinho, agora basta nós chamarmos aqui o load async, passando o nosso id,
+
+42
+00:04:11.000 --> 00:04:15.000
+e passando um cancellation token, que é o cancellation token que nós recebemos.
+
+43
+00:04:15.000 --> 00:04:19.000
+Aqui em batch data loader nós não podemos nos esquecer também dos tipos,
+
+44
+00:04:19.000 --> 00:04:24.000
+de especificar os tipos, o tipo da chave e o tipo de retorno, então nós vamos colocar aqui um guide,
+
+45
+00:04:24.000 --> 00:04:29.000
+e vamos colocar também o nosso genuine payload.
+
+46
+00:04:29.000 --> 00:04:32.000
+E beleza, já não temos mais nenhum erro aqui.
+
+47
+00:04:32.000 --> 00:04:39.000
+Agora nós já podemos executar os nossos testes, então eu vou navegar aqui até o nosso teste end-to-end,
+
+48
+00:04:39.000 --> 00:04:44.000
+os containers já estão rodando aqui na minha máquina, até genuines, get genuines by ids,
+
+49
+00:04:44.000 --> 00:04:50.000
+e nós vamos aqui agora executar todos os testes dessa classe.
+
+50
+00:04:50.000 --> 00:04:58.000
+Vamos aguardar a execução, a compilação, está rodando, beleza, o teste passou com sucesso.
+
+51
+00:04:58.000 --> 00:05:06.000
+Porém, após finalizar a aula anterior eu estava pensando em um outro cenário que acabou que eu não havia pensado nisso antes,
+
+52
+00:05:06.000 --> 00:05:12.000
+que é o cenário em que nós recebemos um id que não existe no banco de dados,
+
+53
+00:05:12.000 --> 00:05:19.000
+que não existe lá no Elasticsearch. O que que acontece? Será que o Hot Chocolate vai nos retornar esse cara nulo?
+
+54
+00:05:19.000 --> 00:05:22.000
+Então vamos criar um teste, vamos criar um cenário aqui bem simples,
+
+55
+00:05:22.000 --> 00:05:27.000
+para nós verificarmos o comportamento do Hot Chocolate nesse cenário.
+
+56
+00:05:27.000 --> 00:05:32.000
+Então nós teremos aqui, eu vou duplicar esse mesmo cenário, aqui eu vou mudar o nome para
+
+57
+00:05:32.000 --> 00:05:41.000
+when not find id returns, a ideia é que seja retornado nulo, né, esse aqui é o comportamento esperado.
+
+58
+00:05:41.000 --> 00:05:46.000
+Então se eu tenho um id que existe, eu quero que sejam retornados os dados daquele id,
+
+59
+00:05:46.000 --> 00:05:49.000
+porém se eu tenho um id que não existe, eu quero que não seja retornado nenhuma informação,
+
+60
+00:05:49.000 --> 00:05:55.000
+eu quero que seja retornado nulo, eu não quero nenhum erro, eu não quero nenhum not found exception e nada do tipo.
+
+61
+00:05:55.000 --> 00:06:01.000
+Beleza, when not find, então perfeito, já temos aqui o nome do nosso método ajustado,
+
+62
+00:06:01.000 --> 00:06:09.000
+nós vamos aqui ao invés de genry2, nós teremos um genry id 2, onde nós vamos colocar aqui simplesmente um guide,
+
+63
+00:06:09.000 --> 00:06:13.000
+new guide, e aqui nós vamos colocar esse cara como segundo argumento.
+
+64
+00:06:13.000 --> 00:06:23.000
+Beleza, isso significa que o nosso genry2 aqui, ele deve ser nulo, então eu vou colocar aqui should be nulo.
+
+65
+00:06:23.000 --> 00:06:29.000
+Beleza, vamos só colocar aqui um ponto de exclamação no genry1 porque ele não deve ser nulo.
+
+66
+00:06:29.000 --> 00:06:35.000
+Bom, nós já temos o nosso cenário, agora nós vamos executar novamente e verificar se é isso que acontece de fato.
+
+67
+00:06:35.000 --> 00:06:43.000
+Vamos esperar aqui a compilação e a execução, pendente, está rodando, e nós já vemos aqui que não foi o que aconteceu,
+
+68
+00:06:43.000 --> 00:06:51.000
+nós temos um erro. E por que que acontece esse erro? Porque nós colocamos aqui na nossa query que o genry payload
+
+69
+00:06:51.000 --> 00:06:56.000
+ele sempre vai ser retornado, ele nunca vai ser retornado um nulo, para que seja retornado um nulo,
+
+70
+00:06:56.000 --> 00:07:03.000
+nós precisamos de colocar aqui o operador de nullable, tá, e nós podemos verificar isso no nosso schema,
+
+71
+00:07:03.000 --> 00:07:09.000
+se nós olharmos aqui em schema, nós temos que a query genry, ela retorna obrigatoriamente um genry payload,
+
+72
+00:07:09.000 --> 00:07:15.000
+nós sabemos isso por causa desse ponto de exclamação aqui, que diz que esse cara aqui é obrigatório, certo?
+
+73
+00:07:15.000 --> 00:07:20.000
+Então nós precisamos atualizar, nós vamos colocar esse ponto de interrogação aqui, a única coisa,
+
+74
+00:07:20.000 --> 00:07:28.000
+dizendo que o retorno dessa query pode ser nula, pode ser nul, e nós precisamos então atualizar o nosso schema.
+
+75
+00:07:28.000 --> 00:07:36.000
+Então eu vou ajustar aqui os meus containers, eu vou parar os containers de teste, e vou colocar para rodar os meus containers
+
+76
+00:07:36.000 --> 00:07:45.000
+de teste manual, né, do meu sandbox, vou colocar para rodar aqui o Kafka e o Elasticsearch, beleza,
+
+77
+00:07:45.000 --> 00:07:52.000
+eu acho que eles já estão rodando, então nós podemos iniciar a nossa aplicação, vou colocar aqui para rodar,
+
+78
+00:07:53.000 --> 00:07:58.000
+vamos esperar que seja buildada a imagem, e que a aplicação seja iniciada.
+
+79
+00:08:00.000 --> 00:08:05.000
+Perfeito, já foi iniciado, então nós podemos navegar até o nosso terminal, e nós podemos digitar aqui esse comando
+
+80
+00:08:05.000 --> 00:08:14.000
+que nós já havíamos digitado antes, .NET GraphQL Update, nós damos um enter, nós vemos que o schema foi baixado,
+
+81
+00:08:14.000 --> 00:08:19.000
+vamos verificar se ele foi atualizado, se nós observarmos aqui em schema, nós temos que sim, ele foi atualizado,
+
+82
+00:08:19.000 --> 00:08:26.000
+e a única coisa que atualizou foi de fato o retorno, que agora é um genry payload opcional, pode ser que essa query
+
+83
+00:08:26.000 --> 00:08:33.000
+retorne o valor nulo, beleza, vamos verificar se somente esse ajuste será suficiente para fazer funcionar,
+
+84
+00:08:33.000 --> 00:08:40.000
+então eu vou parar de novo os containers aqui que eu iniciei, que são os containers do sandbox, vou rodar os containers
+
+85
+00:08:40.000 --> 00:08:47.000
+dos meus testes, tá, todos eles já estão rodando, vamos aguardar um pouquinho para que esse NIT Kafka aqui,
+
+86
+00:08:47.000 --> 00:08:55.000
+ele termine de rodar, vamos verificar os logs, beleza, excluindo todos os tópicos, criando os tópicos,
+
+87
+00:08:57.000 --> 00:09:02.000
+foram criados os tópicos de categoria, o tópico de categoria, melhor dizendo, e agora já finalizou a execução,
+
+88
+00:09:02.000 --> 00:09:08.000
+então, nosso ambiente para teste já está pronto, nós podemos voltar aqui na nossa classe de testes,
+
+89
+00:09:08.000 --> 00:09:13.000
+e executar novamente para verificar se agora sim, nós temos um cenário de sucesso,
+
+90
+00:09:13.000 --> 00:09:20.000
+beleza, os testes já estão aqui rodando, e agora sim, todos os nossos dois cenários passaram,
+
+91
+00:09:20.000 --> 00:09:25.000
+então eu espero que você tenha gostado, eu espero que você tenha aprendido muito, e nós nos vemos na nossa próxima aula.
+

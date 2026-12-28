@@ -1,0 +1,35 @@
+---
+tipo: aula
+curso: "Full Cycle 3.0"
+disciplina: "Admin catalogo de vídeo - Codeflix - PHP"
+modulo: "Refactor Tests"
+aula: 13
+titulo: "Criando basevideounittest"
+duracao: "07:09"
+status: transcrita
+conteudo_id: 8728
+video_id: "0cf340cb-8bff-4ff9-bed6-943a1a1a747f"
+temas: []
+---
+
+# Criando basevideounittest
+
+[Full Cycle 3.0](../../00-full-cycle-3.md) › [Admin catalogo de vídeo - Codeflix - PHP](../f338-admin-catalogo-de-video-codeflix-php.md) › [Refactor Tests](f338-m25-refactor-tests.md)
+
+← [Testes spies event manager](../m25-refactor-tests/f338-m25-a12-testes-spies-event-manager.md) · [Usar o base unit test de video](../m25-refactor-tests/f338-m25-a14-usar-o-base-unit-test-de-video.md) →
+
+## Transcrição
+
+**[00:00]** Agora, finalizando aqui o nosso processo de refatoração, o que que a gente pode fazer pra ficar bem interessante? Embora a Ação sempre defenda essa ideia de a gente não pensar em apenas o projeto sendo um CRUD, que não é, a gente pode pensar nesse caso aqui, porque temos duas operações que são praticamente a mesma coisa, em reaproveitar, mas com muito cuidado no reaproveitar. Então, seguindo essa mesma linha de reaproveitamento e trabalhando no nosso factor dos testes, o que que nós podemos fazer agora? No link de testes, nós temos os nossos testes unitários, centro de use case, vídeo, e nós temos aqui o nosso CreateVideoUnitTest, beleza, nós temos esse cara aqui, tá testando bonitinho, tá funcionando, tá tudo ok, mas o que que eu posso fazer?
+
+**[00:49]** Como alerta novamente pra isso, com cuidado de você pensar em reaproveitamento de código, que muitas vezes não faz sentido, porque tem aquilo que é o reaproveitamento quando você tem a duplicidade acidental e quando você tem a duplicidade que realmente é necessária, que muitas vezes em um sistema com arquitetura limpa faz sentido. Então pensando nisso, o que que a gente pode fazer? Pra não ter que duplicar todo esse cara daqui e simplesmente fazer uma coisinha ou outra, eu vou reaproveitar esse nosso teste aqui, de forma que eu posso utilizar ele tanto no nosso use case de criar um novo vídeo, quanto no use case de editar um vídeo. Então a primeira coisa que eu vou fazer, eu vou dar um CTRL SHIFT S, salvo esse carinha aqui com o nome de Base, vídeo use case, UnitTest, beleza, salvo aí ele, vou renomear aqui o nome do arquivo, então Base, vou falar que é uma classe abstrata, justamente pra não criar uma instância dela, simplesmente estender, e também eu vou definir alguns métodos abstratos aqui, pra quem estender essa classe, obrigatoriamente tem que implementar esses métodos.
+
+**[01:59]** Então beleza, aqui nós temos a nossa base, nossos mocks, esse input aqui ó, ele, perceba que ele vai ser muito específico do Creator do Edit, pois que cada um vai ter um input e um update diferente, então pensando nisso, eu vou dar um CTRL X nesse arquivo, vou deletar, porque eu vou deixar esse teste específico pra quem for de Creator ou Update, no caso do teste Exceptions Categorias, ele é interessante deixar aqui, porque ele vai ser útil tanto pra cadastro, quanto pra edição, tanto no cadastro quanto na edição, eu vou receber o ID das categorias, ID dos gêneros, e assim por diante, então centralizar aqui, faz sentido, os provides obviamente também, upload de arquivos, sigo a mesma linha, posso deixar aqui também, os provides óbvios também, os mocks, vou deixar aqui, e aqui embaixo nós temos esse aqui ó, createMockInputDTO, esse cara aqui ele é muito específico, porque o input de entrada, ou seja, o mock de input de entrada, ele é muito específico, então eu vou remover isso daqui, vou dar um CTRL X nessa parte, se ele não tá na altura do método, deleta esse conteúdo dele aqui, beleza, e aqui então, aqui em cima, eu crio um abstract, e joga esse cara pra cá, ele tem que ser protegido, e pronto, então eu tô obrigando quem estender essa classe, nossa BaseVideosEqualsUnitTest, automaticamente precisa ter esse cara daqui, implementar esse método, beleza, deixa eu ver o que mais aqui
+
+**[03:42]** tá, vamos dar uma conferida, obviamente tem muita coisa que a gente tem que corrigir aqui, que a gente só vai pegar ao longo dos nossos testes, beleza, ok, o que mais que a gente pode fazer, é interessante fazer aqui, não só interessante, perceba o seguinte, aqui nós temos o nosso mock do repositório, deixa eu abrir aqui, a gente ainda vai trabalhar ele, veja que a action de full dele, tá com o nome de insert, não é interessante, o que que a gente pode fazer, como eu vou utilizar tanto para cadastro, edição e eventualmente outras actions, então eu posso criar aqui, um novo método abstrato, faço com um novo abstract, aqui em cima, então eu vou criar esse método que vai precisar retornar pra mim, justamente, qual é o nome da action, getNameAction, ou simplesmente, nameActionRepository, que vai retornar um string com o nome da action, que vai ser, por exemplo, insert ou update, beleza, então fiz isso, então agora, aqui, no nosso mock do repositório, eu faço simplesmente this.nameActionRepository, pronto, já deixei a nossa dinâmica bem encaminhada, beleza, que mais que a gente tem que fazer aqui, outro ponto importante, deixa eu remover o que eu estou utilizando, esse nosso DTL aqui, entrada e saída, perceba que o que eu estou utilizando, esse useCase, é justamente o useCase de vídeo, de criação de vídeo, e como a dinâmica
+
+**[05:27]** que a gente pode trabalhar tanto em criação de vídeo quanto em edição, o que que eu posso fazer também, vou criar um novo método abstrato, ou seja, assinatura de método abstrato, que vai retornar pra mim o string, que vai retornar justamente a class, ou seja, qual que é o useCase, então, vou chamar esse cara aqui de, por exemplo, getUseCase, retorna a string com a class, apenas isso, e esse useCase aqui, ele não pode ser mais esse useCase dessa forma, dessa forma que a gente fez aqui, agora a gente pode utilizar aqui, como tanto o nosso create quanto o nosso update, vai sendo daquele base, o nosso base, vídeo useCase, veja que ele estende desse base vídeo useCase, então aqui, eu passo, aqui, como estou deixando meio genérico esse cara, como é de useCase, vou definir o tipo useCase, mas nem preciso, afinal depois vai dar esse assinatura e tudo mais, aqui já está ok, mas esse cara aqui não precisa disso, deixa eu deletar, é mais enxuto, só vou manter minha propriedade aqui, do mesmo jeito, certinho, e aqui onde eu crio o nosso new useCase, agora eu simplesmente pego a nossa class, eu faço disso, getUseCase, vou falar para get class useCase, vou deixar uma notation aqui, para falar que está retornando uma useCase, uma class useCase, enfim, vou conferir se está tudo ok, se está faltando alguma coisinha, beleza, então o nosso base vídeo useCase em um hit test está pronto, obviamente tem alguns bugs que a gente vai pegar agora.
+
+---
+
+← [Testes spies event manager](../m25-refactor-tests/f338-m25-a12-testes-spies-event-manager.md) · [Usar o base unit test de video](../m25-refactor-tests/f338-m25-a14-usar-o-base-unit-test-de-video.md) →

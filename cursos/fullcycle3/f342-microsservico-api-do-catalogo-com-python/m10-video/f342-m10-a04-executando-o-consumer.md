@@ -1,0 +1,39 @@
+---
+tipo: aula
+curso: "Full Cycle 3.0"
+disciplina: "Microsserviço: API do Catálogo com Python ( Back-end )"
+modulo: "Video"
+aula: 4
+titulo: "Executando o consumer"
+duracao: "07:02"
+status: transcrita
+conteudo_id: 15040
+video_id: "d3bfe80c-56be-4707-afe9-af0a1b0fb97f"
+temas: []
+---
+
+# Executando o consumer
+
+[Full Cycle 3.0](../../00-full-cycle-3.md) › [Microsserviço: API do Catálogo com Python ( Back-end )](../f342-microsservico-api-do-catalogo-com-python.md) › [Video](f342-m10-video.md)
+
+← [Consumer](../m10-video/f342-m10-a03-consumer.md) · [Definindo nosso GraphQL schema](../m11-trabalhando-com-graphql/f342-m11-a01-definindo-nosso-graphql-schema.md) →
+
+## Transcrição
+
+**[00:00]** Pessoal, vamos ver o nosso consumer finalmente funcionando, tá bom? Então, mais uma vez, vamos brevemente recapitular aqui o nosso diagrama. Cadê? A gente tem que ter uma mudança na nossa tabela, né? Então, para isso, vamos criar a nossa tabela. E eu vou copiar aqui. Eu tinha nas minhas anotações aqui, ó, create table videos, tá bom? Vamos copiar aqui. E vamos rodar no nosso make my SQL. Eu vou criar uma tabela então, show tables, está aqui a tabela vídeos criada perfeito, e vamos inserir alguma coisa nela também também vou buscar aqui das minhas notas vou inserir só título, launch year e rating, tá bom? então vamos inserir, vamos selecionar from videos olha só, já está com duas coisas, acho que eu já até tinha inser alguma coisa antes nela, mas tudo bem, não tem problema, está duplicado.
+
+**[00:47]** O que importa é a gente ter aqui o nosso tópico criado, tá bom? Vídeos, e ele tem que ter mensagem também, tá bom? Vamos ver se tem uma operação de criação. Aqui, OPC, aqui embaixo, está vendo? A última, a mais recente. Então, perfeito. Então, a princípio, o nosso Kafka Connect tá funcionando Como esperado, o Debezion Está buscando as mensagens Como posso dizer? Está buscando as mensagens Lá do nosso MySQL, né? E jogando Pro nosso Kafka Topic E agora falta a gente efetivamente Rodar o nosso consumer Então, pra isso, a gente vai Precisar de um comando do Docker, que está aqui. É muito parecido com a nossa API, inclusive, ele vai fazer um build da nossa própria aplicação aqui, só que eu mudo o nome do container, mudo o hostname, passo o meu Python path e passar o nosso Elasticsearch host, que vai ser utilizado como variável de ambiente, lá no nosso, todo no nosso use case, quando ele for chamado. E o importante importante aqui é esse eu coloco um command que é basicamente o comando que vai ser executado quando esse container ir ser iniciado chamando python src infra kafka consumer .py e se você for em consumer .py você vai ver lá embaixo que ele tem justamente, olha, if name igual a main ou seja, quando esse arquivo estiver sendo executado ele cria um kafka consumer esse aqui é o do Confluent, tá bom?
+
+**[02:06]** Ele faz o subscribe no tópico e, por fim, ele cria o meu Consumer, que é um wrapper desse Consumer do Kafka, do Confluent, perfeito? E dá um Consumer.start, que faz tudo aquilo que a gente viu de ficar escutando novas mensagens. Então, com isso, opa, tem aqui no docker compose, eu coloco que ele depende do Kafka, claro, porque ele tem que ter o broker rodando, tá bom e service health, e eu tenho que ter um volume também pra garantir que caso eu mude alguma coisa aqui no meu consumer, ele seja atualizado conforme, né, mapeando o meu volume do host para o volume do meu container então com isso eu acredito que eu posso fazer agora um docker compose up consumer e ver o que vai acontecer. Olha só, parece que o consumer recebeu uma mensagem.
+
+**[02:55]** Vamos ver se faz sentido com a nossa mensagem. Aqui, o title, the godfather. Não faz sentido, tá bom? A gente já viu que ele chamou aquele log que tinha lá nele e por fim, olha, um info, vídeo event handler, creating video with payload, todo o payload daquele vídeo, olha que legal. Então, vamos lá no nosso consumer, vamos ver aqui mais ou menos o que aconteceu, ele chamou handler, vamos no nosso vídeo event handler, a gente tem um log aqui. Tem Handle Updated, Updated Video, Creating Video with Payload. Foi justamente isso que a gente chamou. Tá bom? E aí, teoricamente, isso chamou o nosso Use Case. Tá bom? Então, o nosso Use Case foi chamado. Lembrando que, ó, aqui não tem nada de catégoras, gêneros, nem nada assim. Aí ele tá mostrando as informações do LASIK Search, finalmente deu um put no catálogo DB CodeFlick Vídeos, significa que ele deve ter criado aquilo no meu LASIK Search então eu posso abrir aqui localhost categorias não, vai ser em vídeos você vai ver que já tem, olha tem os dois vídeos na verdade porque a gente criou duplicado lá perfeito, catálogo DB, tá aqui o The Godfather tá bom? E inclusive você porque a gente criou duplicado lá. Perfeito, o catálogo DB está aqui, o The Godfather.
+
+**[04:05]** Está bom? E, inclusive, você vai perceber que ele já está aqui com Categories, Generals, Cast Member e Banner. É o que está vindo lá da nossa chamada HTTP fake. Está bom? Então, o que aconteceu? A gente chamou o UseCase, passando os dados do input. O nosso UseCase chamou a API HTTP e por fim chamou o nosso repositório. Então, a gente já persiste os vídeos agora aqui com os valores dele, com catégoras, gêneros, castMembers e banner também. Então, com isso a gente consegue ver exatamente o nosso vídeo aqui funcionando. O chato é que a nossa API, né, lá, o nosso, desculpa, a nossa API não, nossa API HTTP, nosso cliente Deixa eu abrir aqui Ele tá fake, ele tá retornando sempre alguma coisa Mas se quiser, vamos mudar aqui pra Pulp Fiction Tá bom?
+
+**[04:52]** Eu não sei se eu vou ter que reiniciar O nosso consumer Mas deixa eu Se eu rodar agora, não é pra ter mudado nada Então não é pra ter Pulp Fiction aqui Tá bom? Mas se eu inserir um novo vídeo. Vamos abrir aqui o Make My SQL. Deixa eu pegar aqui o nosso comando de Insert. Mais uma vez. Vamos lá. Insert. Aqui ó. Pulp Fiction. Tá bom? Inserir Pulp Fiction. Teoricamente agora é para ele ter criado um novo vídeo, ó, tem três PupFiction, olha só, aqui embaixo PupFiction, tá bom? Conforme esperado por quê? Porque ele buscou isso lá do nosso use case e veio a partir da mensagem do debisium que veio a partir do que a gente inseriu na nossa tabela inclusive é esperado que a nossa API também esteja funcionando. Lembrando que isso aqui a gente só está verificando que o Elasticsearch está funcionando, mas a nossa API é em localhost 2.8000 em vídeos.
+
+**[05:52]** Olha que legal. Está aqui, Pulp Fiction e os dois The Godfather. E inclusive, vamos ver se o nosso, por exemplo, Search está funcionando. The Godfather, perfeito, retornou os dois filmes The Godfather. E vamos buscar por Pulp, retornou só o Pulp Fiction Então é assim que a gente consegue, inclusive você já pode verificar aqui Todas as categorias, todos os atributos relacionados também já estão aqui Então assim a gente consegue fechar aqui o nosso módulo de vídeo E daqui para frente vai ficar um pouco mais leve, tá bom? A gente vai mexer um pouquinho só. Só falta fazer a parte de autenticação da nossa, de uma chave JWT que vai vir a partir do nosso cliente, né? Front-end. E falta também a gente adicionar um endpoint pra GraphQL, pra fazer consultas GraphQL. E o legal é que como a gente entende que essa parte de fora do círculo do CleanArc é um detalhe você vai ver como é muito mais fácil, uma vez que você tem os seus casos de uso digamos assim, bem tipados, encapsulados e bem definidos você vai só adicionar agora uma nova API ali, GraphQL, para fazer consultas então a gente vai ter só que seguir a documentação de alguma biblioteca de GraphQL para fazer isso então acho que vai ficar bem mais simples daqui pra frente e eu espero ver vocês lá
+
+---
+
+← [Consumer](../m10-video/f342-m10-a03-consumer.md) · [Definindo nosso GraphQL schema](../m11-trabalhando-com-graphql/f342-m11-a01-definindo-nosso-graphql-schema.md) →

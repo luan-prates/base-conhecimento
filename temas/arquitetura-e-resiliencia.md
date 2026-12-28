@@ -157,7 +157,7 @@ Mais 159 aulas: use a busca.
 
 Mais 92 aulas: use a busca.
 
-## Full Cycle 3.0 — 140 aulas
+## Full Cycle 3.0 — 151 aulas
 
 **Comece por estas:**
 
@@ -181,6 +181,7 @@ Mais 92 aulas: use a busca.
 - [Introdução a Resiliência](../cursos/fullcycle3/f324-arquitetura-baseada-em-microsservicos/m04-resiliencia/f324-m04-a01-introducao-a-resiliencia.md) — Arquitetura baseada em microsserviços, 01:45, 4 menções
 - [Resiliência e self healing](../cursos/fullcycle3/f329-arquitetura-do-projeto-pratico-codeflix/m01-visao-geral/f329-m01-a08-resiliencia-e-self-healing.md) — Arquitetura do projeto prático - Codeflix, 04:59, 9 menções
 - [Apresentando arquitetura Hexagonal](../cursos/fullcycle3/f321-arquitetura-hexagonal/m01-introducao-a-arquitetura-hexagonal/f321-m01-a05-apresentando-arquitetura-hexagonal.md) — Arquitetura hexagonal, 08:20, 26 menções
+- [Diferença entre arquitetura de software para design de software](../cursos/fullcycle3/f339-microsservico-api-do-catalogo-com-php-back/m06-category-application/f339-m06-a02-diferenca-entre-arquitetura-de-software-para.md) — Microsserviço: API do Catálogo com PHP ( Back-end ), 01:59, 4 menções
 - [Últimas palavras](../cursos/fullcycle3/f324-arquitetura-baseada-em-microsservicos/m04-resiliencia/f324-m04-a17-ultimas-palavras.md) — Arquitetura baseada em microsserviços, 02:05, 3 menções
 - [Service mesh](../cursos/fullcycle3/f315-fundamentos-da-arquitetura-de-software/m05-resiliencia/f315-m05-a07-service-mesh.md) — Fundamentos da arquitetura de software, 09:21, 22 menções
 - [Escalabilidade](../cursos/fullcycle3/f315-fundamentos-da-arquitetura-de-software/m04-escalabilidade/f315-m04-a01-escalabilidade.md) — Fundamentos da arquitetura de software, 06:14, 14 menções
@@ -195,6 +196,7 @@ Mais 92 aulas: use a busca.
 - [Circuit breaker](../cursos/fullcycle3/f306-service-mesh-com-istio/m04-gerenciamento-de-trafego/f306-m04-a13-circuit-breaker.md) — Service Mesh com Istio, 10:26, 9 menções
 - [API Gateway](../cursos/fullcycle3/f324-arquitetura-baseada-em-microsservicos/m04-resiliencia/f324-m04-a07-api-gateway.md) — Arquitetura baseada em microsserviços, 08:34, 6 menções
 - [API Gateway](../cursos/fullcycle3/f315-fundamentos-da-arquitetura-de-software/m05-resiliencia/f315-m05-a06-api-gateway.md) — Fundamentos da arquitetura de software, 06:15, 8 menções
+- [Arquitetura do projeto prático](../cursos/fullcycle3/f344-admin-catalogo-de-video-codeflix-typescript/m01-pontape-inicial/f344-m01-a02-arquitetura-do-projeto-pratico.md) — Admin catalogo de vídeo - Codeflix - Typescript (Back-end), 06:03, 4 menções
 - [Introdução](../cursos/fullcycle3/f315-fundamentos-da-arquitetura-de-software/m01-fundamentos/f315-m01-a01-introducao.md) — Fundamentos da arquitetura de software, 01:43, 8 menções
 - [Comunicação assíncrona](../cursos/fullcycle3/f315-fundamentos-da-arquitetura-de-software/m05-resiliencia/f315-m05-a08-comunicacao-assincrona.md) — Fundamentos da arquitetura de software, 08:21, 8 menções
 - [Escalabilidade](../cursos/fullcycle3/f329-arquitetura-do-projeto-pratico-codeflix/m01-visao-geral/f329-m01-a04-escalabilidade.md) — Arquitetura do projeto prático - Codeflix, 05:20, 3 menções
@@ -202,7 +204,5 @@ Mais 92 aulas: use a busca.
 - [Ciclo de um projeto](../cursos/fullcycle3/f321-arquitetura-hexagonal/m01-introducao-a-arquitetura-hexagonal/f321-m01-a02-ciclo-de-um-projeto.md) — Arquitetura hexagonal, 22:53, 26 menções
 - [Trabalhe de forma assíncrona](../cursos/fullcycle3/f324-arquitetura-baseada-em-microsservicos/m04-resiliencia/f324-m04-a09-trabalhe-de-forma-assincrona.md) — Arquitetura baseada em microsserviços, 04:51, 2 menções
 - [Proteger e ser protegido](../cursos/fullcycle3/f315-fundamentos-da-arquitetura-de-software/m05-resiliencia/f315-m05-a02-proteger-e-ser-protegido.md) — Fundamentos da arquitetura de software, 08:31, 8 menções
-- [Dinâmica da arquitetura](../cursos/fullcycle3/f321-arquitetura-hexagonal/m01-introducao-a-arquitetura-hexagonal/f321-m01-a06-dinamica-da-arquitetura.md) — Arquitetura hexagonal, 15:02, 14 menções
-- [O que vamos fazer](../cursos/fullcycle3/f325-eda-event-driven-architecture/m04-ajustando-arquitetura/f325-m04-a01-o-que-vamos-fazer.md) — EDA - Event Driven Architecture, 01:43, 1 menções
 
-Mais 100 aulas: use a busca.
+Mais 111 aulas: use a busca.

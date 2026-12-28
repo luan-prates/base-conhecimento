@@ -1,0 +1,798 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:02.200
+Salve, nerds. Beleza?
+
+2
+00:00:02.340 --> 00:00:05.500
+Continua na nossa saga aqui no CodeSix, assistindo o catálogo.
+
+3
+00:00:05.640 --> 00:00:08.900
+Na última aula, nós criamos o caso de uso de criação de gênero.
+
+4
+00:00:09.040 --> 00:00:10.500
+Acertamos tudo.
+
+5
+00:00:10.640 --> 00:00:14.200
+Tinha ali, a gente já viu o Ionchaflure com o Duo,
+
+6
+00:00:14.340 --> 00:00:17.640
+envolvendo a questão ali do repositório.
+
+7
+00:00:18.600 --> 00:00:21.200
+Então, eu posso ter várias linhas ali,
+
+8
+00:00:21.340 --> 00:00:24.300
+elas estão protegidas sobre o modo transacional,
+
+9
+00:00:24.440 --> 00:00:26.800
+mas falta a questão de como a gente está lidando
+
+10
+00:00:26.860 --> 00:00:31.960
+com a coleção de categorias ID que nós estamos recebendo.
+
+11
+00:00:32.100 --> 00:00:35.300
+Então, vamos aqui para o VSCode para conversar sobre isso.
+
+12
+00:00:36.260 --> 00:00:41.540
+Nós temos o input que recebe a coleção de IDs de categoria.
+
+13
+00:00:42.740 --> 00:00:45.340
+A gente estava falando lá na aula desses inputs
+
+14
+00:00:45.460 --> 00:00:48.760
+que é a mão da gente coça para poder criar um decorator aqui,
+
+15
+00:00:48.900 --> 00:00:51.040
+fazer a validação já e já fazer a quebra.
+
+16
+00:00:51.540 --> 00:00:55.440
+Mas eu não gosto de fazer isso porque, primeiro,
+
+17
+00:00:55.540 --> 00:00:59.780
+isso aqui é um DTO e o DTO deve ter o mínimo de responsabilidade possível.
+
+18
+00:00:59.900 --> 00:01:02.500
+A gente está colocando aqui uma validação
+
+19
+00:01:03.740 --> 00:01:08.000
+como a responsabilidade dele para ele saber validar esses dados.
+
+20
+00:01:08.140 --> 00:01:12.380
+Mas aí, banco de dados já vai envolver outras coisas aqui.
+
+21
+00:01:13.200 --> 00:01:16.040
+DTO deve ser o objeto mais simples possível.
+
+22
+00:01:16.180 --> 00:01:20.840
+Então, eu acho mais interessante colocar essa validação
+
+23
+00:01:20.980 --> 00:01:23.440
+dentro do Execute.
+
+24
+00:01:23.540 --> 00:01:26.440
+O que a gente tem que entender é que cada camada da nossa aplicação
+
+25
+00:01:26.580 --> 00:01:29.240
+vai fazendo determinadas validações.
+
+26
+00:01:29.380 --> 00:01:33.940
+Então, eu preciso pegar a coleção de IDs de categoria
+
+27
+00:01:34.080 --> 00:01:36.080
+e verificar se algum deles não existe.
+
+28
+00:01:36.200 --> 00:01:38.340
+Se algum deles não existe, a gente vai quebrar
+
+29
+00:01:38.880 --> 00:01:41.700
+aqui o nosso comportamento.
+
+30
+00:01:42.840 --> 00:01:48.500
+Então, a validação que vai envolver o repositório de categoria
+
+31
+00:01:48.640 --> 00:01:53.300
+vai acabar sendo um serviço aqui
+
+32
+00:01:54.240 --> 00:01:56.380
+porque, se a gente criar ele como serviço,
+
+33
+00:01:56.500 --> 00:01:59.480
+depois lá para o vídeo também que se relaciona com categoria,
+
+34
+00:01:59.600 --> 00:02:01.080
+a gente vai reusar.
+
+35
+00:02:01.200 --> 00:02:07.800
+Então, eu posso ter validações também em nível de application.
+
+36
+00:02:08.680 --> 00:02:10.940
+Então, nós vamos criar essa validação.
+
+37
+00:02:11.080 --> 00:02:15.200
+Como ela vai ser usada em nível de aplicação,
+
+38
+00:02:15.340 --> 00:02:17.340
+eu vou colocar aqui o Validations.
+
+39
+00:02:17.900 --> 00:02:26.740
+E aí, eu vou chamar isso de CategoriesIDs.Validator.ts.
+
+40
+00:02:27.500 --> 00:02:28.940
+Vai ser uma classe.
+
+41
+00:02:34.580 --> 00:02:36.600
+Depois a gente pode até determinar um padrão,
+
+42
+00:02:36.740 --> 00:02:38.080
+uma interface ou algo do tipo.
+
+43
+00:02:38.200 --> 00:02:42.300
+Ela vai receber o repositório de categoria
+
+44
+00:02:43.440 --> 00:02:46.140
+e nós vamos executar aqui um async, obviamente,
+
+45
+00:02:46.200 --> 00:02:48.200
+porque vai envolver ali promessa.
+
+46
+00:02:49.540 --> 00:02:57.140
+Receba aqui os IDs das categorias
+
+47
+00:02:57.480 --> 00:02:59.580
+e nós vamos executar aqui a nossa lógica.
+
+48
+00:03:01.000 --> 00:03:02.880
+Então, vamos fazendo aqui pouco a pouco.
+
+49
+00:03:03.000 --> 00:03:04.040
+Primeira coisa,
+
+50
+00:03:07.640 --> 00:03:14.380
+eu já vou pegar aqui CategoriesIDs.
+
+51
+00:03:15.380 --> 00:03:16.840
+O nome da variável está igual,
+
+52
+00:03:16.980 --> 00:03:21.180
+mas a ideia é justamente fazer aqui uma conversão.
+
+53
+00:03:23.440 --> 00:03:25.520
+Para cada valor que eu tiver,
+
+54
+00:03:27.080 --> 00:03:32.040
+nós vamos fazer um new CategoriesID, passando o V.
+
+55
+00:03:34.180 --> 00:03:37.440
+Veja que isso aqui pode acabar acontecendo
+
+56
+00:03:37.580 --> 00:03:39.980
+um erro de invalid UUID,
+
+57
+00:03:40.320 --> 00:03:42.620
+mas lembra que a validação de sintaxe,
+
+58
+00:03:42.680 --> 00:03:44.380
+a gente não está se preocupando aqui.
+
+59
+00:03:45.760 --> 00:03:50.360
+Esse carinha vai ser para poder fazer a validação em database,
+
+60
+00:03:51.860 --> 00:03:54.180
+para poder fazer essa consolidação.
+
+61
+00:03:55.220 --> 00:04:01.080
+Inclusive, até a gente poderia mudar o nome dele, talvez.
+
+62
+00:04:04.820 --> 00:04:06.520
+Eu vou colocar aqui um TUDO.
+
+63
+00:04:13.620 --> 00:04:17.660
+Rever o nome do validador.
+
+64
+00:04:18.880 --> 00:04:28.160
+Eu estou colocando TUDO, mas também exercitando o meu pensamento.
+
+65
+00:04:28.280 --> 00:04:29.560
+Na verdade, dá para a gente poder.
+
+66
+00:04:29.680 --> 00:04:31.660
+Vamos tentar criar um nome aqui agora.
+
+67
+00:04:42.620 --> 00:04:44.460
+Eu estou da opinião do Uncle Bob.
+
+68
+00:04:47.420 --> 00:04:49.420
+Exists em database.
+
+69
+00:04:50.180 --> 00:04:51.560
+Eu prefiro um nome grande,
+
+70
+00:04:51.680 --> 00:04:54.380
+depois a gente faz a transformação de um nome pequeno,
+
+71
+00:04:54.520 --> 00:04:56.580
+do que um nome pequeno que não diz nada,
+
+72
+00:04:56.720 --> 00:04:58.260
+está lá no clean code.
+
+73
+00:04:58.880 --> 00:05:01.160
+Então, aqui a gente faz a transformação.
+
+74
+00:05:02.580 --> 00:05:05.960
+Aí, eu posso usar aquele, lembra daquele Exists?
+
+75
+00:05:06.420 --> 00:05:12.560
+Então, eu passo aqui, o Exists aceita o objeto de valor,
+
+76
+00:05:12.700 --> 00:05:14.760
+então, o objeto de valor já construí ali.
+
+77
+00:05:16.200 --> 00:05:19.460
+Aí, aqui nós vamos ter o ExistsResult.
+
+78
+00:05:21.320 --> 00:05:25.160
+Lembrando que isso aqui vai ter um await.
+
+79
+00:05:28.160 --> 00:05:31.120
+Aqui nós temos dois valores, porque ele é um array.
+
+80
+00:05:33.460 --> 00:05:35.860
+Na verdade, não é um array, é um objeto.
+
+81
+00:05:36.620 --> 00:05:40.560
+Eu tenho as categorias que existem e as que não existem.
+
+82
+00:05:40.700 --> 00:05:43.660
+Então, agora está na hora de a gente fazer o nosso retorno.
+
+83
+00:05:43.800 --> 00:05:46.120
+E aí, que é a questão, vou estourar um erro aqui?
+
+84
+00:05:46.600 --> 00:05:49.000
+Não, não seria bom estourar um erro aqui,
+
+85
+00:05:49.120 --> 00:05:54.260
+porque seria interessante deixar que o caso de uso decida.
+
+86
+00:05:54.400 --> 00:05:56.120
+Então, aí que vai entrar o either.
+
+87
+00:05:56.260 --> 00:05:57.460
+Então, eu vou fazer assim.
+
+88
+00:05:58.600 --> 00:06:04.600
+Eu vou consultar o número de categorias que não existem.
+
+89
+00:06:04.700 --> 00:06:08.200
+Ah, o .length lá, que aí vai ser um array,
+
+90
+00:06:08.340 --> 00:06:10.160
+ele é maior que zero?
+
+91
+00:06:11.440 --> 00:06:13.040
+Se ele for maior que zero,
+
+92
+00:06:13.540 --> 00:06:16.860
+então, eu posso criar um either de falha,
+
+93
+00:06:18.600 --> 00:06:20.460
+em que eu vou pegar as minhas falhas,
+
+94
+00:06:20.600 --> 00:06:25.140
+que eu até ia postar para ver se o Copilot ia ajudar,
+
+95
+00:06:25.260 --> 00:06:26.340
+ele não ia matar a ideia.
+
+96
+00:06:26.460 --> 00:06:28.200
+Agora, ele matou, depois que eu coloquei.
+
+97
+00:06:28.840 --> 00:06:34.360
+Eu vou mapear cada um deles aqui, cada um que não existe.
+
+98
+00:06:34.700 --> 00:06:37.340
+Cada id de categoria.
+
+99
+00:06:38.360 --> 00:06:43.060
+E nós vamos fazer um not found error,
+
+100
+00:06:43.440 --> 00:06:47.300
+em que a gente tem que passar o CID
+
+101
+00:06:47.900 --> 00:06:53.940
+e a nossa entidade de categoria.
+
+102
+00:06:55.460 --> 00:06:56.900
+Aí que está faltando dois pontos.
+
+103
+00:06:57.040 --> 00:07:01.740
+Então, deixa eu terminar isso aqui que nós vamos avaliar.
+
+104
+00:07:02.700 --> 00:07:07.300
+Caso contrário, a gente passa um either com ok.
+
+105
+00:07:09.280 --> 00:07:10.280
+Então, olha só.
+
+106
+00:07:10.640 --> 00:07:15.800
+Se eu tiver objetos de valores de id de categoria que não existem,
+
+107
+00:07:15.940 --> 00:07:20.400
+nós vamos mapear, transformando todos em uma coleção de erros.
+
+108
+00:07:24.480 --> 00:07:28.600
+E se deu tudo certo, nós retornamos os id de categoria.
+
+109
+00:07:29.000 --> 00:07:33.000
+Então, aqui eu posso colocar que o tipo do retorno,
+
+110
+00:07:33.140 --> 00:07:38.200
+o que esclarece muito o que vai ser retornado,
+
+111
+00:07:38.340 --> 00:07:39.540
+vou ter um either,
+
+112
+00:07:40.040 --> 00:07:44.300
+em que o sucesso vai ser uma coleção de id de categoria
+
+113
+00:07:47.600 --> 00:07:50.540
+ou uma coleção de erros.
+
+114
+00:07:52.160 --> 00:07:56.000
+Quando a gente olha para cá, fica fácil perceber.
+
+115
+00:07:59.600 --> 00:08:04.100
+E que eu espero de erro, posso tratá-los, posso fazer o que eu quiser.
+
+116
+00:08:04.240 --> 00:08:08.700
+Então, a gente vai agora fazer o seguinte.
+
+117
+00:08:10.340 --> 00:08:14.700
+Aqui, no caso de uso, nós vamos receber esse carinha.
+
+118
+00:08:17.340 --> 00:08:21.200
+Então, vou colocar aqui, categories, id,
+
+119
+00:08:22.100 --> 00:08:26.200
+existe em db, que eu vou abrir aqui.
+
+120
+00:08:26.340 --> 00:08:29.140
+Em db, que eu vou abreviar,
+
+121
+00:08:31.500 --> 00:08:33.340
+é do tipo do nosso validator.
+
+122
+00:08:35.000 --> 00:08:40.340
+Então, logo de cara, no caso de uso, agora fica muito fácil.
+
+123
+00:08:40.840 --> 00:08:43.100
+A primeira coisa que eu vou fazer aqui é,
+
+124
+00:08:43.400 --> 00:08:44.700
+lembra lá do either?
+
+125
+00:08:46.300 --> 00:08:49.600
+Eu colocar o h mais o meu validador,
+
+126
+00:08:50.140 --> 00:08:53.500
+passando o input, categories, id.
+
+127
+00:08:56.660 --> 00:09:00.460
+E aqui eu coloco um as array para ele poder consertar
+
+128
+00:09:00.600 --> 00:09:03.900
+aquela tipagem que a gente já conversou sobre isso.
+
+129
+00:09:04.260 --> 00:09:10.000
+Então, aqui eu recebo a minha coleção de id ou os erros.
+
+130
+00:09:10.940 --> 00:09:15.400
+Erros, categories, id. Pronto.
+
+131
+00:09:17.060 --> 00:09:19.000
+O que ele está achando? É que eu não usei.
+
+132
+00:09:19.140 --> 00:09:20.900
+Mas quando a gente coloca o mouse,
+
+133
+00:09:21.040 --> 00:09:25.400
+eu tenho uma coleção de not found ou eu tenho os meus id.
+
+134
+00:09:25.960 --> 00:09:29.260
+Então, agora, na hora que eu for criar o meu gênero,
+
+135
+00:09:29.860 --> 00:09:31.140
+eu posso fazer assim.
+
+136
+00:09:31.260 --> 00:09:37.200
+Se eu tiver erros, eu passo um array vazio.
+
+137
+00:09:37.840 --> 00:09:41.740
+Caso contrário, eu passo as minhas entidades.
+
+138
+00:09:42.060 --> 00:09:44.000
+Porque aqui eu quero usar aquela mesma ideia,
+
+139
+00:09:44.140 --> 00:09:46.300
+inclusive o que está faltando aqui, o executivo.
+
+140
+00:09:47.960 --> 00:09:50.700
+Eu quero consolidar todos os erros e estourar.
+
+141
+00:09:50.840 --> 00:09:52.800
+Então, o que eu posso fazer aqui?
+
+142
+00:09:52.940 --> 00:09:55.200
+Porque eu tenho esses erros separados,
+
+143
+00:09:56.400 --> 00:10:01.340
+depois de fazer a criação da entidade,
+
+144
+00:10:01.460 --> 00:10:03.300
+eu tenho o notification.
+
+145
+00:10:04.660 --> 00:10:06.140
+Eu posso fazer um if.
+
+146
+00:10:07.140 --> 00:10:12.260
+Se eu tiver erros em errors, categorias, id,
+
+147
+00:10:12.940 --> 00:10:18.340
+então, eu chamo notification.addError.
+
+148
+00:10:20.200 --> 00:10:24.640
+Na verdade, eu tenho aqui dentro do notification.
+
+149
+00:10:24.640 --> 00:10:26.640
+Deixa eu só olhar se eu tenho um método aqui.
+
+150
+00:10:27.900 --> 00:10:30.080
+Eu tenho setError, que às vezes pode ter,
+
+151
+00:10:30.640 --> 00:10:35.180
+depois o campo categorias, id, lá dentro de gênero,
+
+152
+00:10:35.300 --> 00:10:39.880
+pode ter alguma validação, alguma coisa assim.
+
+153
+00:10:40.000 --> 00:10:44.540
+Mas a gente já validou aqui e já viu que tem...
+
+154
+00:10:44.680 --> 00:10:47.340
+Então, a ideia é sobrescrever o erro.
+
+155
+00:10:48.140 --> 00:10:49.280
+Então, aqui eu pego...
+
+156
+00:10:49.620 --> 00:10:50.620
+É...
+
+157
+00:10:53.420 --> 00:10:54.720
+Pegar todos os notifounds,
+
+158
+00:10:54.840 --> 00:10:57.620
+que a gente sabe que vai vir notifound aqui,
+
+159
+00:10:58.220 --> 00:11:00.220
+converto apenas para string
+
+160
+00:11:00.940 --> 00:11:04.540
+e coloco no campo categorias, id,
+
+161
+00:11:04.980 --> 00:11:06.780
+concatenado aqui no notification.
+
+162
+00:11:07.880 --> 00:11:12.720
+Pronto. Então, está formado aqui o nosso caso de uso.
+
+163
+00:11:13.580 --> 00:11:16.520
+Eu dou aqui, que executa somente uma linha,
+
+164
+00:11:19.340 --> 00:11:22.340
+se eu tivesse mais coisas, estaria protegido com modo transação.
+
+165
+00:11:22.480 --> 00:11:23.480
+Maravilha, pessoal.
+
+166
+00:11:23.820 --> 00:11:29.340
+Eu tenho aqui a validação para esse camaradinha aqui,
+
+167
+00:11:29.480 --> 00:11:32.120
+vamos criar o arquivo.
+
+168
+00:11:35.840 --> 00:11:43.020
+Categories, id, existem em database.validator.spec.es.
+
+169
+00:11:43.020 --> 00:11:48.280
+Aí, aqui, eu tenho que importar...
+
+170
+00:11:51.120 --> 00:11:54.760
+E aqui eu acabei fazendo um teste de unidade,
+
+171
+00:11:54.880 --> 00:11:56.960
+vou aproveitar para poder colocar isso aqui,
+
+172
+00:11:57.080 --> 00:12:03.020
+a gente acrescenta aqui um novo conceito.
+
+173
+00:12:06.480 --> 00:12:09.420
+Às vezes eu quero trabalhar com...
+
+174
+00:12:09.560 --> 00:12:11.420
+Às vezes eu não quero trabalhar com notifork,
+
+175
+00:12:11.520 --> 00:12:13.080
+então, posso ter uma versão dele em memória,
+
+176
+00:12:13.220 --> 00:12:16.680
+também, como eu tenho dos meus repositórios.
+
+177
+00:12:17.660 --> 00:12:19.880
+Então, vamos pegar aqui a classe.
+
+178
+00:12:20.720 --> 00:12:22.720
+Agora, toda vez que eu tiver isso aqui,
+
+179
+00:12:24.280 --> 00:12:25.460
+vai ser isso aqui.
+
+180
+00:12:26.160 --> 00:12:30.680
+Aí, eu faço o import dela, o categoryRepo.
+
+181
+00:12:31.680 --> 00:12:33.220
+Eu estou passando...
+
+182
+00:12:37.280 --> 00:12:39.620
+Nesse caso aqui, o meu teste já estava testando
+
+183
+00:12:39.740 --> 00:12:41.820
+com o notifork em memória.
+
+184
+00:12:43.580 --> 00:12:46.620
+Eu estava passando esse padrão para a categoria.
+
+185
+00:12:46.740 --> 00:12:48.220
+Vou fazer o seguinte, pessoal.
+
+186
+00:12:49.340 --> 00:12:53.020
+Na próxima aula, a gente termina esse teste aqui,
+
+187
+00:12:53.140 --> 00:12:55.220
+e a gente vai fazer o seguinte,
+
+188
+00:12:56.220 --> 00:13:00.360
+Na próxima aula, a gente termina esse teste aqui,
+
+189
+00:13:01.880 --> 00:13:05.160
+vê também o teste da criação do caso de uso,
+
+190
+00:13:05.280 --> 00:13:07.960
+e consolida, mata essa criação como um todo.
+
+191
+00:13:08.080 --> 00:13:09.480
+Aí, vai ficar mais fácil também,
+
+192
+00:13:09.620 --> 00:13:12.520
+e a gente tem que acrescentar o InitialFlowwork
+
+193
+00:13:12.660 --> 00:13:14.220
+lá na categoria.
+
+194
+00:13:14.360 --> 00:13:17.820
+Inclusive, que vai ser um detalhe
+
+195
+00:13:19.220 --> 00:13:22.320
+que eu vou trabalhar também nos repositórios em memória,
+
+196
+00:13:22.880 --> 00:13:26.580
+que é o acrescentar esse InitialFlowwork em memória
+
+197
+00:13:26.720 --> 00:13:27.720
+nos repositórios.
+
+198
+00:13:27.860 --> 00:13:29.420
+Então, vamos seguir a nossa saga. É isso aí.
+
+199
+00:13:29.560 --> 00:13:30.560
+Até a próxima.
+

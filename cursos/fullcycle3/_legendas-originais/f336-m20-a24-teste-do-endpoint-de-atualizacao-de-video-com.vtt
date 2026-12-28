@@ -1,0 +1,58 @@
+WEBVTT
+
+1
+00:00:00.570 --> 00:00:30.520
+Olá pessoal, sejam muito bem-vindos a mais uma aula aqui do nosso curso e na aula de hoje nós iremos continuar com os testes end-to-end para o endpoint de atualização de vídeo. Nesse caso nós iremos trabalhar no último cenário de teste, o cenário em que o usuário envia alguma informação inválida. Mais especificamente, nós testaremos o caso em que o usuário envia uma categoria inválida, o ID de uma categoria que não está cadastrada no nosso banco de dados. Beleza, pessoal? Nós iremos utilizar como referência o caso de teste que nós criamos na aula anterior,
+
+2
+00:00:31.050 --> 00:00:57.420
+É o caso em que o ID do vídeo não é encontrado, então a nossa API deve retornar um erro 404. O nosso cenário que nós iremos criar hoje é bem semelhante, porém o status de retorno será 422, que é um processable entity. Porém a estrutura do teste aqui é muito parecida, vocês vão ver. É por isso que nós iremos copiar todo o teste que nós criamos na aula passada, todo o método que nós criamos na aula passada,
+
+3
+00:00:57.930 --> 00:01:21.670
+Nós iremos renomear esse método de teste para Error422 quando CategoryId não encontrado. E aqui nós iremos alterar também o DisplayName para referenciar o novo nome. Beleza. Nós precisamos gerar uma lista de exemplos de vídeos. Perfeito. Isso aqui continua sendo igual. Essa lista precisa ser inserida no nosso banco de dados.
+
+4
+00:01:22.300 --> 00:01:51.390
+Porém, nós não iremos utilizar um ID que não pertence a essa lista, um ID aleatório. Nós iremos utilizar um dos IDs dessa lista de exemplos de vídeos que nós criamos, beleza? Então, nós iremos aqui referenciar a variável example list, example videos, desculpa. Nós iremos obter um elemento qualquer. Vou pegar aqui o elemento na posição 4. Seria o quinto elemento da lista. Eis que as nossas collections em .NET, os índices dessas collections iniciam com o valor 0, beleza?
+
+5
+00:01:51.950 --> 00:02:20.800
+Nós temos aqui vídeo id igual ao id do elemento na quarta posição da nossa collection. Posição 4, que na verdade é o quinto elemento, como eu acabei de explicar. Nós vamos gerar agora um id aleatório. Nós chamaremos de categoria id. Um guide qualquer. Portanto, esse guide não estará cadastrado no nosso banco de dados, uma vez que o nosso banco de dados não possui nenhuma categoria. Nós estamos inserindo somente vídeos. E aqui nós iremos referenciar
+
+6
+00:02:21.680 --> 00:02:50.840
+esse Category ID que nós acabamos de criar, no nosso input, em Categories IDs. Nós iremos criar uma nova lista, New, Guide, onde nós teremos o único elemento, que é o Category ID. Perfeito. Temos o input, temos o ID do vídeo. Aqui nós estamos chamando o nosso API Client, passando o vídeo ID,
+
+7
+00:02:51.480 --> 00:03:17.600
+que nós obtivemos na nossa lista, por exemplo. E que nós precisamos verificar se nosso response não é nulo. Então, essa verificação permanece. Nós precisamos verificar o status code, porém, aqui para esse caso específico, o status code que nós queremos é o unprocessable entity, 422, beleza? O nosso output também não pode ser nulo. Nós esperamos aqui o problem de tails.
+
+8
+00:03:18.530 --> 00:03:46.750
+E aqui o type dessa exceção, pessoal, nós podemos conferir no nosso filtro global, aqui no projeto de API. Nós temos que quando a exceção é do tipo RelatedAggregateException, o type é RelatedAggregate. E esse é justamente o tipo de exceção com qual nós estamos trabalhando. É uma exceção entre agregados relacionados entre si. Então, como nós estamos tentando relacionar
+
+9
+00:03:47.120 --> 00:04:13.700
+um vídeo com uma categoria, duas raízes de agregação, e quando a categoria não existe no nosso banco de dados, nós lançamos uma exceção do tipo RelatedAggregateException. Nós vamos copiar aqui o type, o nosso ProblemDetails, e vamos conferir se o type do nosso output é exatamente igual a RelatedAggregate. E agora nós precisamos verificar o detail. Se nós olharmos aqui novamente no nosso filtro global,
+
+10
+00:04:14.270 --> 00:04:43.950
+nós teremos que o detail, ele vem da mensagem da exceção. Então, nós precisamos identificar onde está sendo lançada essa exceção. Essa exceção, pessoal, ela é lançada no nosso use case, no próprio Update Vídeo. Nós temos um método aqui. Na verdade, nós temos três métodos para validar os relacionamentos, que é o ValidateGeneralsId, que valida os gêneros, ValidateCategoriesId, que valida as categorias, e o ValidateCastMembersId,
+
+11
+00:04:44.530 --> 00:05:12.030
+e valida os membros de elenco. Beleza, nós estamos testando categoria, então nós vamos copiar essa mensagem de erro. Mensagem de erro que é passada para a nossa exceção. Mensagem de erro copiada, vamos voltar ao nosso método de teste. E aqui, nós vamos copiar toda a mensagem, porém ao invés de nós termos esse string join aqui, como nós sabemos que nós só temos uma única categoria, um único ID, nós iremos referenciar
+
+12
+00:05:12.710 --> 00:05:39.980
+diretamente o category ID aqui na mensagem de erro. Bom, pessoal, é isso. Nós não vamos testar os outros relacionamentos, porque a ideia não é testar cada condicional e todas as verificações que acontecem no nosso use case, não. A ideia é nós seguirmos a pirâmide de teste, onde a maioria dos nossos testes são testes unitários, e aí sim nós verificamos cada condição do nosso código,
+
+13
+00:05:40.320 --> 00:06:08.550
+Depois nós temos alguns testes mais específicos para integração, para verificar a integração entre componentes externos, a nossa aplicação, entre algum package específico e a nossa aplicação. Então, nós temos também os testes end-to-end, que é para testar todo o fluxo, verificar se tudo está funcionando. Em cada uma dessas condicionais já foram testadas nos testes anteriores, nos testes unitários, ou talvez nos testes de integração. Então aqui a ideia é nós pegarmos
+
+14
+00:06:08.730 --> 00:06:29.570
+alguns casos mais específicos para testarmos os casos end-to-end, para fazermos testes end-to-end. Então é isso, pessoal. Esse foi o último cenário de teste para atualização de vídeo. Na próxima aula, nós iremos, de fato, adicionar esse novo endpoint lá no nosso controller. Eu espero que vocês tenham gostado. Vejo vocês na próxima aula.
+

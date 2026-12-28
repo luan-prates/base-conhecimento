@@ -1,0 +1,522 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.240
+Olá pessoal, sejam muito bem-vindos a mais uma aula aqui do nosso curso. Na aula de hoje
+
+2
+00:00:05.240 --> 00:00:11.480
+nós implementaremos os testes unitários para o nosso Storage Service. Beleza? Apesar
+
+3
+00:00:11.480 --> 00:00:16.720
+desse serviço estar na camada de infraestrutura, nós não faremos os testes de integração
+
+4
+00:00:16.720 --> 00:00:21.040
+como nós fizemos para os nossos repositórios, pessoal. Porque para os repositórios nós
+
+5
+00:00:21.040 --> 00:00:27.520
+temos o Entity Framework em Memory, que nos permite emular o comportamento do Entity Framework
+
+6
+00:00:27.520 --> 00:00:32.360
+e nós conseguimos rodar esse Entity Framework em Memory na nossa própria máquina. Não
+
+7
+00:00:32.360 --> 00:00:37.600
+precisamos de nenhuma integração, de nenhuma interação com o componente externo, o que
+
+8
+00:00:37.600 --> 00:00:43.080
+facilita bastante os nossos testes. E nós não temos nada parecido com isso para o GCP
+
+9
+00:00:43.080 --> 00:00:48.480
+Storage. Por isso que nós não vamos perder muito tempo tentando implementar algo do zero,
+
+10
+00:00:48.480 --> 00:00:53.200
+reinventar a roda aqui. Não faz sentido para nós, nós temos somente dois métodos, o
+
+11
+00:00:53.200 --> 00:00:57.760
+método delete e o método upload. Então nós vamos criar testes unitários somente
+
+12
+00:00:57.760 --> 00:01:03.280
+para esse serviço. Depois para os testes end-to-end nós criaremos uma implementação
+
+13
+00:01:03.280 --> 00:01:09.040
+fake, uma implementação em Memory, para substituir a própria implementação que
+
+14
+00:01:09.040 --> 00:01:14.880
+envia os dados, que envia os objetos para o GCP. Beleza? A primeira coisa que nós vamos
+
+15
+00:01:14.880 --> 00:01:21.440
+fazer aqui, pessoal, é criarmos um novo projeto dentro do nosso Source. O projeto vai ser
+
+16
+00:01:21.440 --> 00:01:42.240
+do tipo ClassLibrary. Nós vamos chamar esse projeto de fccodeflixcatalog.infra.storage.
+
+17
+00:01:42.240 --> 00:01:50.280
+Beleza? Vamos selecionar aqui a pasta Source, que é a pasta correta para esse projeto.
+
+18
+00:01:50.280 --> 00:01:57.360
+A pasta selecionada, vamos clicar em Next, o framework é o .NET 6.0, e vamos criar aqui
+
+19
+00:01:57.360 --> 00:02:03.920
+o nosso projeto. Vamos remover essa classe 1, que não faz sentido para nós nesse momento.
+
+20
+00:02:03.920 --> 00:02:09.280
+Nós vamos adicionar agora as dependências necessárias para esse projeto. Primeiro nós
+
+21
+00:02:09.280 --> 00:02:16.880
+vamos instalar o próprio client do GCP, que é o google.cloud.storage.v1. Nós vamos utilizar
+
+22
+00:02:16.880 --> 00:02:24.560
+aqui a última versão, a versão 4.4.0. Beleza? Outra dependência que nós precisamos
+
+23
+00:02:24.560 --> 00:02:30.240
+instalar é o Microsoft Extension Options, e daqui a pouco, enquanto nós estivermos
+
+24
+00:02:30.240 --> 00:02:35.600
+desenvolvendo os nossos testes, vocês vão entender por que essa dependência é importante
+
+25
+00:02:35.600 --> 00:02:44.000
+e necessária para o nosso projeto. Install. Ok. Beleza, dependências todas já instaladas,
+
+26
+00:02:44.000 --> 00:02:50.160
+e agora vamos para os testes em si. Primeiro, vamos adicionar aqui no nosso projeto Unity
+
+27
+00:02:50.160 --> 00:02:55.640
+Tests a referência para esse projeto que nós acabamos de criar, para o .infra.storage.
+
+28
+00:02:55.640 --> 00:03:03.520
+Beleza, referência adicionada. Vamos criar aqui uma pasta .infra, e dentro dessa pasta
+
+29
+00:03:03.520 --> 00:03:11.640
+.infra, uma outra pasta chamada .storage. E aqui nós já vamos criar as duas classes
+
+30
+00:03:11.640 --> 00:03:20.640
+para os testes. Primeiro nós criaremos StorageServiceTest, e nós vamos criar também a fixture a essa
+
+31
+00:03:20.640 --> 00:03:27.640
+classe, seguindo o padrão que nós temos seguido durante todo o curso. StorageServiceTestFixture.
+
+32
+00:03:27.640 --> 00:03:36.120
+Beleza, tudo certo, e agora nós vamos partir para os testes propriamente ditos. Vamos colocar
+
+33
+00:03:36.120 --> 00:03:42.680
+aqui essa classe pública, vamos criar um fact, e vamos criar um método assíncrono,
+
+34
+00:03:42.680 --> 00:03:48.800
+uma vez que nós estamos testando métodos assíncronos do nosso StorageService. Para
+
+35
+00:03:48.800 --> 00:03:55.440
+a gente ter aqui uma visão mais organizada no nosso teste Explorer, vamos chamar o display
+
+36
+00:03:55.440 --> 00:04:08.320
+name, name of upload, nós vamos também criar um trait, com a nossa camada, o nome
+
+37
+00:04:08.320 --> 00:04:18.400
+da nossa camada, .infraStorage, e o nome do serviço que nós estamos testando. Beleza
+
+38
+00:04:18.400 --> 00:04:23.240
+pessoal? E aqui agora o que nós precisamos fazer é pensar um pouco na implementação
+
+39
+00:04:23.240 --> 00:04:28.760
+do nosso serviço. O que esse serviço precisa receber como dependência? Bom, a primeira
+
+40
+00:04:28.760 --> 00:04:34.760
+e mais óbvia é o próprio GCP Client, certo? Então nós precisamos de uma instância válida
+
+41
+00:04:34.760 --> 00:04:39.800
+e autenticada do GCP Client. E uma segunda coisa que nós precisamos também, pessoal,
+
+42
+00:04:39.800 --> 00:04:45.800
+é o nome do bucket. Imaginem que nós estamos testando a nossa aplicação aqui localmente,
+
+43
+00:04:45.800 --> 00:04:51.440
+apontando para um bucket no nosso ambiente de desenvolvimento. Esse bucket terá um nome
+
+44
+00:04:51.440 --> 00:04:55.840
+diferente do nosso ambiente de produção. Então nós não podemos colocar hard code
+
+45
+00:04:55.840 --> 00:05:01.920
+no nosso StorageService. A gente precisa enviar o nome desse bucket de acordo com o ambiente
+
+46
+00:05:01.920 --> 00:05:06.640
+através de um arquivo de configuração. Então nós vamos criar esses dois mocs, para que
+
+47
+00:05:06.640 --> 00:05:13.440
+nós possamos injetar na implementação do nosso StorageService. O primeiro deles é
+
+48
+00:05:13.440 --> 00:05:22.320
+o StorageClientMoc. Então nós vamos criar aqui uma nova instância de moc, vamos chamar
+
+49
+00:05:22.320 --> 00:05:34.000
+o StorageClient do Google Cloud Storage v1, beleza? E nós vamos criar aqui um StorageOptions.
+
+50
+00:05:34.000 --> 00:05:38.400
+Nós teremos aqui uma classe específica para isso, nós vamos implementar nas próximas
+
+51
+00:05:38.480 --> 00:05:48.480
+aulas, chamada StorageServiceOptions. E essa classe terá uma propriedade chamada BucketName.
+
+52
+00:05:48.480 --> 00:05:53.040
+Então é através dela que nós saberemos em qual bucket devemos salvar. Vou dar o nome
+
+53
+00:05:53.040 --> 00:06:00.000
+aqui de teste, depois a gente refatora isso daqui para pegar esses nomes da nossa fixture,
+
+54
+00:06:00.000 --> 00:06:06.160
+beleza? Só que nós não conseguimos injetar direto a nossa instância de configurações
+
+55
+00:06:06.160 --> 00:06:11.920
+para dentro do nosso Service. A gente precisa utilizar o Options do Microsoft Extension
+
+56
+00:06:11.920 --> 00:06:18.320
+Options. E é por isso que nós instalamos essa lib lá no nosso projeto InfraStorage.
+
+57
+00:06:18.320 --> 00:06:25.600
+Então vamos criar um Options aqui, a gente já chama aqui a classe Options, o Microsoft
+
+58
+00:06:25.600 --> 00:06:34.640
+Extension Options, chamamos o método create, nós passamos aqui a instância do StorageOptions.
+
+59
+00:06:34.640 --> 00:06:39.360
+E pessoal, independência para o nosso StorageService é isso que a gente precisa. Nós já vamos
+
+60
+00:06:39.360 --> 00:06:48.400
+declarar aqui o nosso Service, ser um new StorageService, o nome da nossa classe, a
+
+61
+00:06:48.400 --> 00:06:57.920
+gente vai passar aqui o StorageClientMockObject, e em seguida o nosso próprio Options. Vou
+
+62
+00:06:57.920 --> 00:07:04.480
+quebrar aqui a linha para ficar mais fácil de nós visualizarmos. E é isso. Porém,
+
+63
+00:07:04.480 --> 00:07:09.640
+o que nós precisamos testar aqui é se o serviço está fazendo a chamada correta no
+
+64
+00:07:09.640 --> 00:07:15.600
+nosso StorageClient. Para a gente verificar isso, primeiro a gente precisa configurar
+
+65
+00:07:15.600 --> 00:07:21.680
+o retorno do nosso método uploadObjectAsync do client. É esse o método que nós vamos
+
+66
+00:07:21.680 --> 00:07:29.320
+utilizar lá no nosso serviço. Então nós vamos aqui, digitar StorageClientMock, Setup,
+
+67
+00:07:29.320 --> 00:07:35.840
+e vamos dar uma olhada aqui nos métodos que nós temos disponíveis para upload. UploadObject,
+
+68
+00:07:35.840 --> 00:07:42.720
+UploadObjectAsync e CreateObjectUploader. Nós estamos interessados nesse UploadObjectAsync.
+
+69
+00:07:42.720 --> 00:07:46.960
+E aí, nós precisamos dar uma olhada aqui na assinatura desse método para entender
+
+70
+00:07:46.960 --> 00:07:55.440
+o que nós precisamos passar. A gente tem aqui o Bucket, o Bucket é o primeiro parâmetro
+
+71
+00:07:55.440 --> 00:08:02.200
+que nós precisamos passar, o nome do Bucket. O segundo parâmetro é o ObjectName. Vê se
+
+72
+00:08:02.200 --> 00:08:07.880
+eu consigo quebrar a linha aqui para ficar mais fácil. Não, vamos começar a digitar
+
+73
+00:08:07.880 --> 00:08:13.200
+aqui e aí nós verificamos a medida que nós configuramos o nosso mock. Então o primeiro
+
+74
+00:08:13.200 --> 00:08:16.240
+parâmetro, como nós vimos, é o nome do Bucket. Então, para qualquer String que nós
+
+75
+00:08:16.240 --> 00:08:25.800
+passarmos como nome do Bucket, o segundo método, o segundo parâmetro que nós temos aqui é
+
+76
+00:08:25.800 --> 00:08:36.440
+o ObjectName. Então, para qualquer String que nós passarmos como ObjectName, o terceiro
+
+77
+00:08:36.440 --> 00:08:45.520
+parâmetro, pessoal, é o ContentType. Novamente, para qualquer String que nós passarmos como
+
+78
+00:08:45.520 --> 00:08:54.920
+ContentType. O quarto parâmetro é o String, pessoal. Então, para qualquer String que
+
+79
+00:08:54.920 --> 00:09:03.840
+nós passarmos como conteúdo do nosso arquivo, e nós precisamos importar aqui o System.IO.
+
+80
+00:09:03.840 --> 00:09:10.480
+O próximo parâmetro é o UploadObjectOptions. Novamente, vamos declarar aqui, para qualquer
+
+81
+00:09:10.480 --> 00:09:19.640
+UploadObjectOptions. O próximo parâmetro é o CancellationToken. Então, novamente,
+
+82
+00:09:19.640 --> 00:09:33.680
+para qualquer CancellationToken que nós passarmos para o nosso Client. E o último parâmetro,
+
+83
+00:09:33.680 --> 00:09:39.360
+lembrando que, quando nós estamos configurando o mock, nós precisamos especificar todos os
+
+84
+00:09:39.360 --> 00:09:44.120
+parâmetros, mesmo que eles sejam opcionais, e é por isso que nós estamos tendo que declarar
+
+85
+00:09:44.120 --> 00:09:50.400
+todos esses parâmetros. Então, para qualquer IProgress, agora vamos verificar aqui qual
+
+86
+00:09:50.400 --> 00:10:02.640
+que é o tipo genérico, IUploadProgress. Beleza, IUploadProgress. Então, para qualquer parâmetro,
+
+87
+00:10:02.640 --> 00:10:08.920
+nós precisamos retornar uma instância. Uma instância de quê? Então, vamos olhar de
+
+88
+00:10:09.080 --> 00:10:16.160
+novo aqui para a assinatura do método, e ele retorna um Data.Object. Pessoal, eu já olhei
+
+89
+00:10:16.160 --> 00:10:20.440
+aqui antes, nós não conseguimos criar uma instância de Object diretamente. Então,
+
+90
+00:10:20.440 --> 00:10:26.320
+nós vamos utilizar um mock de Object também para ser o retorno da chamada desse método. O que nós
+
+91
+00:10:26.320 --> 00:10:36.680
+vamos fazer aqui é um var ObjectMock, vou chamar mock, e objeto, Object. E aí, a gente tem um
+
+92
+00:10:36.680 --> 00:10:43.640
+conflito aqui, porque nós temos um conflito aqui entre o Object do System e o Object do GCP. E
+
+93
+00:10:43.640 --> 00:10:50.360
+para resolver esse problema, nós podemos criar um alias, um alias para a namespace do GCP. É isso
+
+94
+00:10:50.360 --> 00:10:59.240
+que eu vou fazer aqui. Então, use GCP igual a google.apis.storage.v1.data. E aí, com esse GCP
+
+95
+00:10:59.240 --> 00:11:09.520
+data, nosso alias, nós conseguimos acessar o nosso Object. Com esse ObjectMock, nós já conseguimos
+
+96
+00:11:09.520 --> 00:11:18.000
+setar o retorno assíncrono do método UploadObjectAsync, e o nosso StorageClientMock
+
+97
+00:11:18.000 --> 00:11:26.120
+está perfeitamente configurado. Bom, agora a gente já está pronto para chamar aqui o nosso
+
+98
+00:11:26.120 --> 00:11:33.760
+método Upload, certo? Temos aqui já a inteligência já adivinhando qual é o método que nós precisamos
+
+99
+00:11:33.760 --> 00:11:42.720
+chamar. E vamos só dar uma olhada aqui na nossa interface, interface iStorageService, e ela está
+
+100
+00:11:42.720 --> 00:11:49.200
+esperando retornar aqui uma String. E essa String, a intenção é que seja o caminho do arquivo. Apesar
+
+101
+00:11:49.200 --> 00:11:54.080
+de nós passarmos aqui o filename, pode ser que dentro da nossa implementação do StorageService,
+
+102
+00:11:54.080 --> 00:12:00.520
+a gente escolha um outro caminho para salvar esse arquivo. E é por isso que nós retornamos esse
+
+103
+00:12:00.520 --> 00:12:06.640
+caminho. No nosso caso, nós vamos retornar o próprio filename. Nós não vamos alterar o nome desse
+
+104
+00:12:06.640 --> 00:12:17.160
+arquivo. Bom, então, vou criar aqui uma variável, filename, ou o nome de um arquivo qualquer. Vou chamar
+
+105
+00:12:17.160 --> 00:12:33.320
+vídeo-test.mp4. Bom, outra coisa que nós precisamos enviar é um Stream, certo? Mas primeiro vamos declarar
+
+106
+00:12:33.320 --> 00:12:41.720
+aqui um ContentStream, que vai ser o conteúdo dentro do nosso Stream. Nós vamos aqui chamar o
+
+107
+00:12:41.720 --> 00:12:55.000
+node.tf8.getBytes, e vamos passar aqui um ContentExample. Por que nós estamos fazendo isso aqui, pessoal?
+
+108
+00:12:55.000 --> 00:13:02.920
+Para nós criarmos o MemoryStream que nós vamos utilizar aqui, a gente precisa de um conteúdo
+
+109
+00:13:02.920 --> 00:13:09.520
+em bytes. Então, estou transformando essa String ContentExample em bytes, para que então a gente
+
+110
+00:13:09.520 --> 00:13:22.240
+possa declarar aqui o nosso Stream como MemoryStream, e aqui nós passamos o ContentStream. Bom, um outro parâmetro que nós vamos
+
+111
+00:13:22.240 --> 00:13:31.240
+precisar aqui é do ContentType. Não sei se vocês observaram aqui no UploadObjectAssign, o terceiro parâmetro que nós temos é o
+
+112
+00:13:31.240 --> 00:13:41.480
+ContentType, e esse parâmetro não é opcional. Porém, aqui no nosso método Upload, nós não estamos recebendo como parâmetro o
+
+113
+00:13:41.480 --> 00:13:49.000
+ContentType. Por isso, nas próximas aulas nós vamos precisar refatorar esse método. Porém, aqui no nosso teste, nós já vamos
+
+114
+00:13:49.000 --> 00:14:03.400
+considerar que isso será feito. Então, a gente vai criar aqui uma variável ContentType. O ContentType, de exemplo, vai ser vídeo mp4, e aqui a gente já
+
+115
+00:14:03.400 --> 00:14:13.160
+consegue chamar o nosso método Upload. Como nós já vimos, esse método vai retornar um FilePath, que é o path onde o arquivo foi
+
+116
+00:14:13.160 --> 00:14:26.760
+armazenado no nosso storage. Vamos dar um await, e o primeiro parâmetro é o filename. Então, vamos lá. O filename já está aqui. O segundo parâmetro é o
+
+117
+00:14:26.760 --> 00:14:35.960
+stream. O terceiro parâmetro vai ser o ContentType, que nós adicionaremos nas próximas aulas. Então, já vou colocar aqui. E o próximo parâmetro é um
+
+118
+00:14:35.960 --> 00:14:47.160
+CancellationToken, chamaremos um CancellationToken. Beleza, já temos a chamada do nosso método Upload. Porém, o que nós precisamos verificar
+
+119
+00:14:47.160 --> 00:14:55.960
+agora? Primeiro, a gente precisa verificar se o FilePath está correto. E aqui é muito simples. O nosso FilePath deve ser igual ao filename para essa
+
+120
+00:14:55.960 --> 00:15:09.960
+implementação. A gente vai colocar aqui um assertEqual. O primeiro parâmetro é o expected. O expected é o filename, e o actual é o FilePath que foi retornado.
+
+121
+00:15:09.960 --> 00:15:17.960
+Uma outra coisa que a gente precisa verificar, que é bastante importante, na verdade, é o mais importante aqui desse método de teste, é se o nosso
+
+122
+00:15:17.960 --> 00:15:31.960
+método UploadObjectAsync do client está sendo chamado corretamente, com os parâmetros corretos. Então, eu vou copiar aqui esse trecho de código, colocar aqui
+
+123
+00:15:31.960 --> 00:15:41.960
+embaixo, ao invés de Setup, vou chamar o Verify. E aí nós precisamos verificar se foi chamado com o nome do bucket correto. E qual que é o bucket
+
+124
+00:15:41.960 --> 00:15:55.960
+correto? Esse que vem no meu Options, StorageOptions.BucketName. O segundo parâmetro é o FileName. Qual que é o FileName que eu espero que seja passado aqui
+
+125
+00:15:55.960 --> 00:16:06.960
+para o meu cliente? Esse FileName que nós passamos para o nosso StorageService. QuantityType, a mesma coisa, pessoal. Qual que é o Stream? O Stream que nós criamos
+
+126
+00:16:06.960 --> 00:16:17.960
+aqui, o MemoryStream. Já os demais parâmetros são opcionais, e nós não precisamos enviá-los nem mesmo na nossa implementação do StorageService, por isso eu vou
+
+127
+00:16:17.960 --> 00:16:29.960
+deixar aqui como está, com o if is any. Porém, nós precisamos aqui só validar se esse método foi chamado exatamente uma vez. E é por isso que nós passamos
+
+128
+00:16:29.960 --> 00:16:41.960
+aqui com o parâmetro isTimesOnce. Beleza, pessoal? Então, é muita coisa, precisamos aqui mocar muita coisa, porém, isso nos dá a garantia de que nós estamos
+
+129
+00:16:41.960 --> 00:16:52.960
+utilizando o client do GCP de forma correta. Pessoal, para não termos uma aula muito grande, o que nós vamos implementar por hoje é só isso. Na próxima aula, nós começamos
+
+130
+00:16:52.960 --> 00:17:03.960
+a trabalhar na implementação do método delete, do método de teste do delete, tá bom? Vejo vocês na próxima aula.
+

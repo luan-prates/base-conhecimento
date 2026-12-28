@@ -1,0 +1,582 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.680
+Então pessoal, olhando aqui o nosso diagrama, parece que para o fluxo de enviar uma mídia,
+
+2
+00:00:05.680 --> 00:00:08.040
+fazer o upload dela, a gente já fez tudo, né?
+
+3
+00:00:08.040 --> 00:00:12.320
+Então a gente já chama o use case, ele faz as atualizações que precisa, a gente persiste
+
+4
+00:00:12.320 --> 00:00:16.560
+no repositório, a gente dispara um evento, e esse evento vem para o message bus, que
+
+5
+00:00:16.560 --> 00:00:20.920
+por fim vai para o handler e que finalmente chega lá no nosso WebGMQ, que foi o que a
+
+6
+00:00:20.920 --> 00:00:22.840
+gente viu na nossa última aula.
+
+7
+00:00:22.840 --> 00:00:27.360
+Agora a gente precisa começar a pensar no fluxo inverso, que é, deixa eu vir aqui para
+
+8
+00:00:27.360 --> 00:00:33.000
+nosso outro cara, o nosso encoder, que estaria lá escutando a nossa fila, ele vai, inclusive
+
+9
+00:00:33.000 --> 00:00:39.560
+deixa eu buscar aqui o nosso C4, vamos achar ele aqui, que eu acho que vai ficar mais interessante
+
+10
+00:00:39.560 --> 00:00:47.720
+agora que a gente já viu, tá aqui ó, tá o nosso C4, olha que legal, a gente fez justamente
+
+11
+00:00:47.720 --> 00:00:52.720
+essa parte que o nosso encoder, teoricamente, ele vai existir, ele vai estar consumindo
+
+12
+00:00:52.720 --> 00:00:58.960
+aqui ó, dados dessa fila, WebGMQ videos.new, e agora falta a gente fazer o nosso consumo
+
+13
+00:00:58.960 --> 00:01:03.360
+da fila videos.converted, que o nosso back-end vai fazer, tá bem?
+
+14
+00:01:03.360 --> 00:01:07.320
+Então é isso que a gente vai fazer agora, que é justamente o que esse fluxo aqui representa,
+
+15
+00:01:07.320 --> 00:01:10.640
+então o nosso C4, ele tem aquela visão bem mais abrangente, tá bem?
+
+16
+00:01:10.640 --> 00:01:14.800
+E aqui a gente está com um diagrama de sequência para mostrar um pouco mais em detalhes como
+
+17
+00:01:14.800 --> 00:01:16.960
+os nossos componentes vão estar se falando.
+
+18
+00:01:16.960 --> 00:01:21.520
+Então, assumindo que o encoder publicou um evento em videos.converted, a gente vai ter
+
+19
+00:01:21.520 --> 00:01:22.520
+um consumer, tá bom?
+
+20
+00:01:22.520 --> 00:01:26.240
+Que vai ser um pouquinho diferente do nosso dispatcher, que vai estar rodando, observando
+
+21
+00:01:26.240 --> 00:01:31.920
+essa fila, videos.converted, e ele, enfim, vai chamar o nosso process audio-vídeo-mídia
+
+22
+00:01:31.920 --> 00:01:36.280
+com os inputs corretos, que por fim vai fazer a lógica dele que a gente já viu.
+
+23
+00:01:36.280 --> 00:01:42.480
+Então na verdade, vamos começar aqui ó, vamos começar pelo nosso use case, tá bom?
+
+24
+00:01:42.480 --> 00:01:47.680
+Então vamos voltar aqui para o nosso VS Code, e eu quero vir aqui, vamos fechar essa janela
+
+25
+00:01:47.680 --> 00:01:59.160
+só para a gente não se confundir, e eu quero começar pelo nosso use case process vídeo,
+
+26
+00:01:59.160 --> 00:02:04.720
+ou melhor, process audio-vídeo-mídia, algo assim, mídia.py, tá bom?
+
+27
+00:02:04.720 --> 00:02:11.120
+Então a gente vai ter um process audio-vídeo-mídia, um use case normal, como a gente já conhece,
+
+28
+00:02:11.120 --> 00:02:13.360
+vai ter um execute, beleza?
+
+29
+00:02:13.360 --> 00:02:17.920
+E que esse execute recebe um request, que vai ser um input, que a gente já já vai
+
+30
+00:02:17.920 --> 00:02:18.920
+definir, tá bom?
+
+31
+00:02:18.920 --> 00:02:20.960
+E o que ele vai precisar receber?
+
+32
+00:02:20.960 --> 00:02:24.200
+Pensa para mim, o que eu preciso para chamar esse process?
+
+33
+00:02:24.200 --> 00:02:28.920
+Eu com certeza preciso saber do meu encoded path, né, porque eu estou assumindo que agora
+
+34
+00:02:28.920 --> 00:02:36.520
+eu tenho um caminho que já está com o vídeo codificado, então vamos vir aqui, data class,
+
+35
+00:02:36.520 --> 00:02:42.960
+class input, importar aqui o data class.
+
+36
+00:02:42.960 --> 00:02:47.200
+Então eu sei que eu vou precisar do encoded path, né, que vai ser a nossa string, além
+
+37
+00:02:47.200 --> 00:02:51.080
+do encoded path, eu preciso saber quem que é o meu id, né, então eu preciso saber
+
+38
+00:02:51.080 --> 00:02:55.960
+do meu vídeo id, em qual vídeo que eu estou adicionando isso, eu sei que isso é um uuid,
+
+39
+00:02:55.960 --> 00:02:58.720
+vou adicionar isso aqui também.
+
+40
+00:02:58.720 --> 00:03:03.640
+Além disso, a gente sabe que o nosso encoder também diz se falhou ou se deu tudo certo
+
+41
+00:03:03.640 --> 00:03:07.600
+com o nosso processo, então a gente vai ter que ter um status aqui, que vai ser um mídia
+
+42
+00:03:07.600 --> 00:03:12.920
+status, que a gente inclusive já até tinha criado lá nos nossos value objects, e agora
+
+43
+00:03:12.920 --> 00:03:18.080
+só ficou faltando o nosso mídia type, porque a gente lida com mais de um tipo, né, então
+
+44
+00:03:18.080 --> 00:03:22.000
+a gente tem aqui o mídia type para dizer se ele está processando um vídeo, ou melhor
+
+45
+00:03:22.000 --> 00:03:26.320
+que foi processado um vídeo, ou foi processado um trailer, por exemplo, os nossos dois tipos
+
+46
+00:03:26.320 --> 00:03:29.200
+de mídia que a gente tem aqui, tá bom?
+
+47
+00:03:29.200 --> 00:03:33.200
+E agora a gente tem, como sempre, a nossa injeção de dependência, como todo use case,
+
+48
+00:03:33.200 --> 00:03:37.200
+então agora você pode esquecer de eventos, tá, você pode pensar só que a gente está
+
+49
+00:03:37.200 --> 00:03:41.800
+fazendo use case, que tem que receber esse input e fazer a lógica específica.
+
+50
+00:03:41.800 --> 00:03:48.600
+Então eu vou ter aqui o nosso vídeo repository, vídeo repository, e event dispatcher, não,
+
+51
+00:03:48.600 --> 00:03:56.280
+o copilot aqui está atrapalhando, self.videoRepository igual a vídeoRepository, vamos importar,
+
+52
+00:03:56.280 --> 00:03:58.920
+e o que esse execute vai ter que fazer então?
+
+53
+00:03:58.920 --> 00:04:02.800
+Ele vai ter que, primeiro, verificar se o vídeo existe no repositório, se não, retorna
+
+54
+00:04:02.800 --> 00:04:08.160
+um erro dizendo vídeo não encontrado, segundo, se a nossa mídia for do tipo vídeo, eu vou
+
+55
+00:04:08.160 --> 00:04:10.960
+então processar esse vídeo, tá bem?
+
+56
+00:04:10.960 --> 00:04:19.720
+Então basicamente eu vou fazer self.videoRepository.getById, acredito que seja isso que eu criei, aqui
+
+57
+00:04:19.720 --> 00:04:32.280
+eu passo id igual a request.videoId, tá bom?
+
+58
+00:04:32.280 --> 00:04:35.880
+If video is none, o que a gente faz?
+
+59
+00:04:35.880 --> 00:04:42.000
+A gente faz um raise, video not found, e aí a gente pode botar aqui uma mensagem, vídeo
+
+60
+00:04:42.000 --> 00:04:44.320
+with id não foi encontrado.
+
+61
+00:04:44.320 --> 00:04:49.280
+Vamos importar ele, aí esse erro, mais uma vez, um use case como outro qualquer, e aqui
+
+62
+00:04:49.280 --> 00:04:57.640
+que entra o seguinte, se a mídia que veio for do tipo vídeo, mídia type ponto vídeo,
+
+63
+00:04:57.640 --> 00:05:02.160
+eu vou verificar primeiro se o meu vídeo já tem um vídeo adicionado a ele, por quê?
+
+64
+00:05:02.160 --> 00:05:06.560
+Porque eu só posso ter processado se o meu vídeo já tiver uma mídia de vídeo associada,
+
+65
+00:05:06.560 --> 00:05:11.360
+ou seja, if not video ponto vídeo, eu sei que esses nomes aqui não estão facilitando
+
+66
+00:05:11.360 --> 00:05:16.240
+tanto, mas basicamente aqui é a entidade, e aqui é o nosso value object vídeo, se
+
+67
+00:05:16.240 --> 00:05:20.720
+ele não tem um associado a ele, eu vou dar um erro falando o seguinte, olha só, mídia
+
+68
+00:05:20.720 --> 00:05:31.160
+not found, e aí ó, video if, não, peraí, vamos fazer o seguinte, video must have mídia
+
+69
+00:05:31.160 --> 00:05:36.320
+to be processed, então basicamente eu estou dando um erro novo aqui, tá bom, nas camadas
+
+70
+00:05:36.320 --> 00:05:42.160
+de aplicação, vamos lá para as nossas exceptions, e eu vou criar aqui o nosso class
+
+71
+00:05:42.160 --> 00:05:48.920
+mídia not found, que ele basicamente vai informar, olha, eu não encontrei uma mídia
+
+72
+00:05:48.920 --> 00:05:53.560
+associada a esse vídeo, ou melhor, não encontrei um vídeo associado a ele, tá bem, então
+
+73
+00:05:53.560 --> 00:06:00.320
+já dou um erro aqui, beleza, se der tudo certo, se ele for do tipo vídeo e ele tinha
+
+74
+00:06:00.320 --> 00:06:06.360
+uma mídia de vídeo associada, significa que eu posso finalmente processar esse vídeo
+
+75
+00:06:06.360 --> 00:06:10.360
+e eu vou passar para ele algumas coisas, eu vou passar o status da minha requisição,
+
+76
+00:06:10.360 --> 00:06:15.800
+ou seja, o status que está vindo lá do nosso encoder, tá bom, então, peraí, então
+
+77
+00:06:15.800 --> 00:06:20.880
+eu passei esse status, e eu vou passar também qual que é a nova localização dele, então
+
+78
+00:06:20.880 --> 00:06:27.760
+é encoded location, que vai ser igual a request.encodedPath, né, que eu chamei aqui, mas eu vou chamar
+
+79
+00:06:27.760 --> 00:06:32.800
+aqui encoded location, tá, não sei porque eu chamei de encoded path não, encoded location,
+
+80
+00:06:32.800 --> 00:06:40.080
+porque o outro é do raw location, então vamos encoded location, beleza, então a gente
+
+81
+00:06:40.080 --> 00:06:44.240
+vai chamar esse método vídeo.process, ele vai fazer um processamento, que a gente já
+
+82
+00:06:44.240 --> 00:06:48.960
+já vai entrar nele para ver, e por fim, o que a gente tem que fazer, como sempre, opa
+
+83
+00:06:48.960 --> 00:06:54.200
+peraí, inclusive esse vídeo.process é aqui, tá bom, caso essa media type seja isso, eu
+
+84
+00:06:54.200 --> 00:07:00.480
+vou, por fim das contas, eu vou só fazer um videoRepository.update com o meu vídeo,
+
+85
+00:07:00.480 --> 00:07:05.520
+tá bom, o que quer que esse process faça no nosso vídeo, eu vou ter que persistir,
+
+86
+00:07:05.520 --> 00:07:10.840
+e caso não faça nada também, eu só vou salvar um vídeo no mesmo status que ele estava.
+
+87
+00:07:10.840 --> 00:07:15.480
+Agora vamos ver o que esse process faz, a gente inclusive tinha ele aqui, lembra, ele
+
+88
+00:07:15.480 --> 00:07:20.000
+basicamente vai verificar se o status é completo, então vai publicar o vídeo, e se não, vai
+
+89
+00:07:20.000 --> 00:07:21.000
+falhar.
+
+90
+00:07:21.000 --> 00:07:25.240
+E pra isso, a gente vai vir aqui, no nosso vídeo, a entidade agora, porque agora a gente
+
+91
+00:07:25.240 --> 00:07:31.160
+está partindo da nossa camada de aplicação, para uma lógica do nosso domínio, que é,
+
+92
+00:07:31.160 --> 00:07:36.040
+eu consigo processar uma mídia, então, como que eu processo uma mídia, a gente viu que
+
+93
+00:07:36.040 --> 00:07:44.080
+ele recebe o status e recebe encoders location, beleza, vamos lá, encoders location, e eu
+
+94
+00:07:44.080 --> 00:07:50.280
+vou verificar o seguinte, status é completo, a minha mídia funcionou, então a minha conversão
+
+95
+00:07:50.280 --> 00:07:58.000
+funcionou, e funcionou, eu vou fazer o seguinte, self.video vai ser igual a um novo audio vídeo
+
+96
+00:07:58.000 --> 00:08:06.040
+mídia, porque eu não posso simplesmente alterar o meu self.video.encoders location,
+
+97
+00:08:06.040 --> 00:08:10.960
+porque é um value object, e ele é imutável, então, se eu quero alterar o value object
+
+98
+00:08:10.960 --> 00:08:15.760
+de um objeto, eu tenho que gerar um novo value object, então aqui eu vou gerar um novo value
+
+99
+00:08:15.760 --> 00:08:20.640
+object, passando a mesma raw location, passando a mesma mídia type, então ele está igualzinho,
+
+100
+00:08:20.640 --> 00:08:25.560
+vamos deixar isso aqui, só que agora eu estou com uma nova encoders location e com um novo
+
+101
+00:08:25.560 --> 00:08:30.520
+status, tá bom, que é claramente o status completed, vamos ver se faltou algum atributo,
+
+102
+00:08:30.520 --> 00:08:37.640
+name raw location, faltou um name né, o name também permanece igual, self.video.name,
+
+103
+00:08:37.640 --> 00:08:43.920
+tá bom, então, agora eu processei o meu vídeo, no fim das contas eu adicionei um
+
+104
+00:08:44.040 --> 00:08:48.240
+vídeo a ele, uma mídia a ele já com a encoders location, indicando que ela foi processada
+
+105
+00:08:48.240 --> 00:08:53.360
+e com status completo, e por fim, eu vou fazer um publish, lembra aquele método que a gente
+
+106
+00:08:53.360 --> 00:08:57.680
+escreveu lá no outro módulo, o publish, olha só o que ele faz, ele verifica se tem
+
+107
+00:08:57.680 --> 00:09:02.120
+um vídeo, se não tiver ele vai dar um erro e tudo mais, se der tudo certo, ele vai botar
+
+108
+00:09:02.120 --> 00:09:06.600
+published como true, então o método process, que é chamado lá no use case, vai fazer
+
+109
+00:09:06.600 --> 00:09:11.640
+a lógica de process, vai publicar o vídeo, e depois de tudo isso, ele vai ser persistido
+
+110
+00:09:11.640 --> 00:09:17.760
+no nosso repositório, tá bom, e caso não seja, ou seja, caso não seja completo, eu
+
+111
+00:09:17.760 --> 00:09:24.440
+posso botar um else aqui, eu vou fazer self.video, igual a audio, vídeo, mídia, tudo igualzinho
+
+112
+00:09:24.440 --> 00:09:29.920
+ó, isso aqui, isso aqui, mídia type vídeo, só que a encoder de location vai ser vazia,
+
+113
+00:09:29.920 --> 00:09:37.680
+porque eu não tenho uma encoder de location, e o status vai ser um mídia status.error,
+
+114
+00:09:37.680 --> 00:09:41.760
+tá bom, então você trata aqui o mídia status, beleza, por quê?
+
+115
+00:09:41.760 --> 00:09:44.840
+Porque o nosso mídia status, ele poderia vir com várias outras coisas, poderia, por
+
+116
+00:09:44.840 --> 00:09:48.760
+algum motivo veio pending, por algum motivo veio algum outro valor, eu tô basicamente
+
+117
+00:09:48.760 --> 00:09:53.960
+só interessado em dizer, o status que veio, ou ele é completo, ou eu vou considerar que
+
+118
+00:09:53.960 --> 00:09:59.600
+essa minha mídia teve um erro ao ser processada, porque eu tentei processá-la, e eu vou atualizar
+
+119
+00:09:59.600 --> 00:10:03.120
+o status dela para erro, então se eu tentar processar uma mídia que por algum motivo
+
+120
+00:10:03.120 --> 00:10:09.240
+ela tá pending, no fim das contas o status dela vai ser alterado para erro, beleza, então
+
+121
+00:10:09.240 --> 00:10:13.920
+inclusive isso aqui, se você quiser, você pode transformar isso em um método do seu
+
+122
+00:10:13.920 --> 00:10:21.560
+value object, tá bom, você poderia fazer algo como self.video, igual a self.video.fail,
+
+123
+00:10:21.560 --> 00:10:27.200
+e aí ele aqui, criaria um objeto pra você, um value object pra você, de erro, tá bem,
+
+124
+00:10:27.200 --> 00:10:35.120
+com essa falha, e a mesma coisa aqui, você poderia fazer self.video igual a self.video.complete,
+
+125
+00:10:35.120 --> 00:10:40.040
+por exemplo, ou success, e ele criaria esse value object pra você internamente e retornaria
+
+126
+00:10:40.040 --> 00:10:44.760
+pra você, então inclusive aqui a gente pode botar também completed, pra ficar mais específico,
+
+127
+00:10:44.760 --> 00:10:49.440
+a diferença sendo que aqui, você vai precisar passar a encoded location, então basicamente
+
+128
+00:10:49.440 --> 00:10:54.240
+é como se você criasse um construtor específico, tá bom, só pra esse tipo de value object,
+
+129
+00:10:54.240 --> 00:10:59.960
+e aí com isso, a gente processou o nosso vídeo, aqui dentro, a gente mutou, né, fez
+
+130
+00:10:59.960 --> 00:11:06.040
+mudanças na nossa entidade, então a gente tem que chamar o self.validate, e por fim,
+
+131
+00:11:06.040 --> 00:11:11.000
+a gente então vai voltar aqui pro nosso process audio-vídeo-mídia, e caso tenha dado tudo
+
+132
+00:11:11.000 --> 00:11:17.600
+certo, a gente vai dar um update no nosso repositório, finalmente persistindo aquele
+
+133
+00:11:17.600 --> 00:11:22.880
+nosso vídeo, tá bem, então agora, eu deixo pra vocês, como exercício, escrever um teste
+
+134
+00:11:22.880 --> 00:11:27.520
+pra esse use case, escrever o teste pra nossa entidade de domínio, tá bom, porque assim,
+
+135
+00:11:27.520 --> 00:11:31.040
+não vai ter nada muito complicado, é basicamente mais um pouquinho de lógica de negócio,
+
+136
+00:11:31.040 --> 00:11:35.280
+assim como a gente escreveu o teste lá pro test publish, por exemplo, pro método publish,
+
+137
+00:11:35.280 --> 00:11:40.480
+e um desafio também que fica pra você, é você alterar esse cara aqui, toda essa lógica
+
+138
+00:11:40.480 --> 00:11:48.280
+para, e se a nossa requisição viesse com um media type trailer, como você faria isso?
+
+139
+00:11:48.280 --> 00:11:51.640
+E aí fica livre pra você decidir se você quer ter um método de process trailer, um
+
+140
+00:11:51.640 --> 00:11:56.200
+método de process video, ou se você quer ter um if-else, fica totalmente a seu critério,
+
+141
+00:11:56.200 --> 00:11:59.920
+a sua decisão de design, então fica aí, eu acho que esses exercícios vão ser muito
+
+142
+00:11:59.920 --> 00:12:03.920
+legais pra você reforçar o que a gente viu aqui, e no fim das contas, a gente terminou
+
+143
+00:12:03.920 --> 00:12:08.600
+aqui o nosso use case, e agora a gente precisa, o nosso process audio-vídeo-mídia, e agora
+
+144
+00:12:08.600 --> 00:12:13.920
+a gente precisa fazer com que um consumer chame esse nosso use case, e isso vai ficar
+
+145
+00:12:13.920 --> 00:12:15.160
+para a nossa próxima aula.
+

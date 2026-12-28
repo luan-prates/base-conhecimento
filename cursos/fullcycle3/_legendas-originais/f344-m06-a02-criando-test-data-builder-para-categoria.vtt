@@ -1,0 +1,734 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.000
+Salve, Desde Beleza! Continuamos essa saga aqui do nosso CodeFlix,
+
+2
+00:00:04.000 --> 00:00:08.000
+você está de vir do catálogo. Então, agora que nós já sabemos do
+
+3
+00:00:08.000 --> 00:00:12.000
+Test Data Builder, nós vamos fazer uma implementação aqui nessa aula.
+
+4
+00:00:12.000 --> 00:00:16.000
+O que vocês vão ver ali dentro do
+
+5
+00:00:16.000 --> 00:00:20.000
+livro que eu recomendei para vocês e também de outras literaturas,
+
+6
+00:00:20.000 --> 00:00:24.000
+são implementações que são mais simplórias.
+
+7
+00:00:24.000 --> 00:00:28.000
+Justamente o Design Pattern Builder, para poder fazer a criação
+
+8
+00:00:28.000 --> 00:00:32.000
+do objeto. Mas uma implementação que eu gosto de fazer é deixar
+
+9
+00:00:32.000 --> 00:00:36.000
+que ela seja, de certa forma, tão flexível que a gente
+
+10
+00:00:36.000 --> 00:00:40.000
+consiga gerar de forma tudo aleatória. Tudo bem que nem tudo
+
+11
+00:00:40.000 --> 00:00:44.000
+precisa ser aleatório, mas até mesmo os campos ali, a gente consegue
+
+12
+00:00:44.000 --> 00:00:48.000
+pegar uma informação específica de forma aleatória.
+
+13
+00:00:48.000 --> 00:00:52.000
+Então, esse é o nosso objetivo aqui. Vamos lá, então.
+
+14
+00:00:52.000 --> 00:00:56.000
+Eu já trouxe essa implementação pronta, ela vai ficar disponível no código
+
+15
+00:00:56.000 --> 00:01:00.000
+fonte. Eu não quero focar desenvolvendo isso do zero,
+
+16
+00:01:00.000 --> 00:01:04.000
+porque nós temos muitas outras coisas para poder focar aqui no curso.
+
+17
+00:01:04.000 --> 00:01:08.000
+De certa forma, é aquela mesma ideia ali do Builder, porém mais sofisticada.
+
+18
+00:01:08.000 --> 00:01:12.000
+Nós vamos usar uma biblioteca chamada de Chains.js
+
+19
+00:01:12.000 --> 00:01:16.000
+para poder fazer ali a geração de várias coisas aleatórias.
+
+20
+00:01:16.000 --> 00:01:20.000
+Então, ela consegue gerar palavras, parágrafos, números
+
+21
+00:01:20.000 --> 00:01:24.000
+e etc. Enfim, a gente tem várias opções também
+
+22
+00:01:24.000 --> 00:01:28.000
+na comunidade, mas o Chains.js é bem antigo e tem
+
+23
+00:01:28.000 --> 00:01:32.000
+muitas coisas. Então, nós vamos ter a nossa
+
+24
+00:01:32.000 --> 00:01:36.000
+classe, que vai se chamar CategoryFakeBuilder.
+
+25
+00:01:36.000 --> 00:01:40.000
+Ela está aqui dentro da pasta de domínio também
+
+26
+00:01:40.000 --> 00:01:44.000
+para ficar de fácil acesso. Eu poderia colocar na pasta de testes,
+
+27
+00:01:44.000 --> 00:01:48.000
+porque o objetivo é só para testes mesmo.
+
+28
+00:01:48.000 --> 00:01:52.000
+A ideia é que a gente sempre coloque
+
+29
+00:01:52.000 --> 00:01:56.000
+todos os campos que a gente quer trabalhar, para poder
+
+30
+00:01:56.000 --> 00:02:00.000
+ou eles serem gerados de forma aleatória, ou para
+
+31
+00:02:00.000 --> 00:02:04.000
+poder determinar um valor padrão. Então, se eu tenho lá
+
+32
+00:02:04.000 --> 00:02:08.000
+CategoryId, Name, Description, Executive e CreatedAt,
+
+33
+00:02:08.000 --> 00:02:12.000
+a gente vai criar todos aqui. Para o
+
+34
+00:02:12.000 --> 00:02:16.000
+caso do Id da entidade e do CreatedAt,
+
+35
+00:02:16.000 --> 00:02:20.000
+que são informações que são geradas de forma aleatória,
+
+36
+00:02:20.000 --> 00:02:24.000
+então a gente não vai ter um valor padrão. Para os
+
+37
+00:02:24.000 --> 00:02:28.000
+outros campos que a gente quer gerar um valor, exceto
+
+38
+00:02:28.000 --> 00:02:32.000
+o Executive, que eu quero que ele seja sempre True, e a maioria das vezes a gente
+
+39
+00:02:32.000 --> 00:02:36.000
+quer sempre que seja criada uma categoria ativa, mas o
+
+40
+00:02:36.000 --> 00:02:40.000
+Nome e a Descrição, olha só, que tem uma função
+
+41
+00:02:40.000 --> 00:02:44.000
+que vai receber um índice e vai
+
+42
+00:02:44.000 --> 00:02:48.000
+retornar o Chains.alguma coisa que vai gerar de forma
+
+43
+00:02:48.000 --> 00:02:52.000
+aleatória. Isso aqui é justamente para que depois a gente tenha uma
+
+44
+00:02:52.000 --> 00:02:56.000
+lógica que eu quero gerar 100 categorias de uma vez só.
+
+45
+00:02:56.000 --> 00:03:00.000
+Então, eu posso receber esse índice para poder fazer algum cálculo
+
+46
+00:03:00.000 --> 00:03:04.000
+da informação que vai gerar para poder ficar naquele campo. Todos os
+
+47
+00:03:04.000 --> 00:03:08.000
+campos vão ser privados, a gente não quer acessar isso aqui
+
+48
+00:03:08.000 --> 00:03:12.000
+fora, e eu vou ter uma variável para poder
+
+49
+00:03:12.000 --> 00:03:16.000
+contar o número de objetos que eu vou criar. Então, na hora que
+
+50
+00:03:16.000 --> 00:03:20.000
+eu for fazer sempre a criação aqui de
+
+51
+00:03:20.000 --> 00:03:24.000
+um terceiro Builder, o construtor
+
+52
+00:03:24.000 --> 00:03:28.000
+não vai me permitir fazer isso porque ele é privado também. Sempre a gente vai começar
+
+53
+00:03:28.000 --> 00:03:32.000
+assim, category
+
+54
+00:03:32.000 --> 00:03:36.000
+FakeBuilder,
+
+55
+00:03:36.000 --> 00:03:40.000
+ou melhor, assim não pode, a gente vai sempre começar de forma estática.
+
+56
+00:03:40.000 --> 00:03:44.000
+Eu quero criar uma categoria ou
+
+57
+00:03:44.000 --> 00:03:48.000
+várias. Essas são as opções mais primordiais.
+
+58
+00:03:48.000 --> 00:03:52.000
+Eu poderia colocar aqui um outro método estático
+
+59
+00:03:52.000 --> 00:03:56.000
+que vai iniciar já o formato dos dados que
+
+60
+00:03:56.000 --> 00:04:00.000
+eu quero. Então, esses métodos estáticos
+
+61
+00:04:00.000 --> 00:04:04.000
+vão rodar o construtor
+
+62
+00:04:04.000 --> 00:04:08.000
+que é privado, eu posso rodar aqui dentro da própria classe, mas o
+
+63
+00:04:08.000 --> 00:04:12.000
+DataCategories vai receber o número de objetos que eu quero criar. Então, ele vai passar pra cá
+
+64
+00:04:12.000 --> 00:04:16.000
+e a gente vai guardar essa variável e inicia lá o change pra poder fazer
+
+65
+00:04:20.000 --> 00:04:24.000
+a geração dos dados aleatórios que a gente precisa.
+
+66
+00:04:24.000 --> 00:04:28.000
+Então, no momento que eu quiser criar uma categoria
+
+67
+00:04:28.000 --> 00:04:32.000
+só, eu faço um A Category
+
+68
+00:04:32.000 --> 00:04:36.000
+e eu posso fazer o build que ele vai gerar pra minha categoria.
+
+69
+00:04:36.000 --> 00:04:40.000
+Ah, eu quero criar várias? Então,
+
+70
+00:04:40.000 --> 00:04:44.000
+eu chamo a classe, passo
+
+71
+00:04:44.000 --> 00:04:48.000
+posso passar aqui 1000 e build
+
+72
+00:04:48.000 --> 00:04:52.000
+que ele vai gerar pra mim. Pra poder ficar fácil de acessar
+
+73
+00:04:52.000 --> 00:04:56.000
+isso, eu vou fazer uma ligação, na verdade eu não fiz, vou fazer ainda
+
+74
+00:04:56.000 --> 00:05:00.000
+aqui ó, vou criar um outro método estático
+
+75
+00:05:00.000 --> 00:05:04.000
+que a gente vai chamar de fake
+
+76
+00:05:04.000 --> 00:05:08.000
+e aí eu retorno a instância da própria classe.
+
+77
+00:05:08.000 --> 00:05:12.000
+Agora, a gente pode fazer
+
+78
+00:05:12.000 --> 00:05:16.000
+um Category Fake, é muito melhor
+
+79
+00:05:16.000 --> 00:05:20.000
+ficar fazendo assim
+
+80
+00:05:20.000 --> 00:05:24.000
+do que
+
+81
+00:05:24.000 --> 00:05:28.000
+ficar chamando a classe. Muitas vezes a gente pode não lembrar o nome e tal
+
+82
+00:05:28.000 --> 00:05:32.000
+Então, pronto.
+
+83
+00:05:32.000 --> 00:05:36.000
+Aí daqui pra baixo, nós vamos ter os métodos que vão permitir que a gente
+
+84
+00:05:36.000 --> 00:05:40.000
+transforme as informações se a gente quiser.
+
+85
+00:05:40.000 --> 00:05:44.000
+Todo campo aqui de categoria no nosso Test Data Builder, ele vai ser um
+
+86
+00:05:44.000 --> 00:05:48.000
+Prop ou uma Factory. Porque na hora que eu quiser
+
+87
+00:05:48.000 --> 00:05:52.000
+passar uma informação, se for que eu queira fazer aqui um Category.Fake
+
+88
+00:05:52.000 --> 00:05:56.000
+aí eu quero gerar uma categoria
+
+89
+00:05:56.000 --> 00:06:00.000
+mas eu quero mudar o nome, eu passo o if name
+
+90
+00:06:00.000 --> 00:06:04.000
+e aí ele aceita o Prop ou o Factory. Então, eu posso passar
+
+91
+00:06:04.000 --> 00:06:08.000
+um valor fixo ou
+
+92
+00:06:08.000 --> 00:06:12.000
+uma Factory que eu recebo ali o índice que eu não
+
+93
+00:06:12.000 --> 00:06:16.000
+preciso usar necessariamente e aqui eu gero um valor
+
+94
+00:06:16.000 --> 00:06:20.000
+vamos supor que pra cada categoria que eu vou gerar
+
+95
+00:06:20.000 --> 00:06:24.000
+mais de uma, se eu quiser
+
+96
+00:06:24.000 --> 00:06:28.000
+vai ser o nome da categoria
+
+97
+00:06:28.000 --> 00:06:32.000
+mais o índice que vai representar aquele objeto ali.
+
+98
+00:06:32.000 --> 00:06:36.000
+Então, eu vou criando esses métodos, não tem necessariamente uma regra
+
+99
+00:06:36.000 --> 00:06:40.000
+esse nome if que é uma convenção que normalmente é feita pra poder
+
+100
+00:06:40.000 --> 00:06:44.000
+ficar fácil, eu estou criando a categoria com o name, com a descrição
+
+101
+00:06:44.000 --> 00:06:48.000
+mas no caso do active
+
+102
+00:06:48.000 --> 00:06:52.000
+não tem muito sentido, é melhor a gente colocar, estou criando uma categoria ativa
+
+103
+00:06:52.000 --> 00:06:56.000
+ou desativada, deactivate
+
+104
+00:06:56.000 --> 00:07:00.000
+Então, todos os campos vão recebendo esse Prop ou Factory
+
+105
+00:07:00.000 --> 00:07:04.000
+que tem ali o generic, que a gente sabe qual é o dado que a gente
+
+106
+00:07:04.000 --> 00:07:08.000
+ou eu passo esse dado fixo ou vai ter que ser uma função que
+
+107
+00:07:08.000 --> 00:07:12.000
+retorna aquele tipo de dado. Então, colocando isso evita que a gente
+
+108
+00:07:12.000 --> 00:07:16.000
+coloque informações que não são
+
+109
+00:07:16.000 --> 00:07:20.000
+caso lá do Creator.js tenha a data. Também eu posso ter
+
+110
+00:07:20.000 --> 00:07:24.000
+métodos que vão representar
+
+111
+00:07:24.000 --> 00:07:28.000
+a invalidação pra gente poder criar, às vezes a entidade
+
+112
+00:07:28.000 --> 00:07:32.000
+vai chegar num estado inválido pra poder lançar uma exceção ou algo do tipo
+
+113
+00:07:32.000 --> 00:07:36.000
+e isso também serve como documentação dos estados
+
+114
+00:07:36.000 --> 00:07:40.000
+inválidos daquela entidade ali. Então, vamos supor
+
+115
+00:07:40.000 --> 00:07:44.000
+que eu queira fazer um category.fake
+
+116
+00:07:44.000 --> 00:07:48.000
+.eCategory
+
+117
+00:07:48.000 --> 00:07:52.000
+e aí eu quero criar com o nome
+
+118
+00:07:52.000 --> 00:07:56.000
+too long, ou seja, que vai ultrapassar ali o limite que
+
+119
+00:07:56.000 --> 00:08:00.000
+está permitido. Então, aqui por padrão
+
+120
+00:08:00.000 --> 00:08:04.000
+esse método vai gerar já ali um 256 caracteres
+
+121
+00:08:04.000 --> 00:08:08.000
+com chance de forma aleatória ou eu posso passar
+
+122
+00:08:08.000 --> 00:08:12.000
+o número de caracteres que eu quiser. Então, está permitido
+
+123
+00:08:12.000 --> 00:08:16.000
+também a gente fazer a nossa própria forma de invalidar, mas
+
+124
+00:08:16.000 --> 00:08:20.000
+eu sei que quando eu olho, olha que expressividade tem isso
+
+125
+00:08:20.000 --> 00:08:24.000
+estou criando uma categoria com o nome inválido
+
+126
+00:08:24.000 --> 00:08:28.000
+e nesse caso aqui, isso iria estourar um erro
+
+127
+00:08:28.000 --> 00:08:32.000
+tem um erro
+
+128
+00:08:32.000 --> 00:08:36.000
+acontecendo ali e aí eu poderia usar pra algum teste
+
+129
+00:08:36.000 --> 00:08:40.000
+específico. Aí no método build, nós vamos ter
+
+130
+00:08:40.000 --> 00:08:44.000
+a consolidação. Então, eu vou gerar
+
+131
+00:08:44.000 --> 00:08:48.000
+as minhas categorias, gero aqui um array com o número
+
+132
+00:08:48.000 --> 00:08:52.000
+de posições, vai ficar vazio
+
+133
+00:08:52.000 --> 00:08:56.000
+usando aqui o fio. Então, vamos supor que seja 100 ou que seja uma
+
+134
+00:08:56.000 --> 00:09:00.000
+ele vai gerar ali o número de posições com a undefined. Então, eu quero
+
+135
+00:09:00.000 --> 00:09:04.000
+mapear pra que cada posição
+
+136
+00:09:04.000 --> 00:09:08.000
+eu gere a minha categoria passando as informações. E aí
+
+137
+00:09:08.000 --> 00:09:12.000
+como a gente está armazenando aqui o valor ou a factory
+
+138
+00:09:12.000 --> 00:09:16.000
+então eu tenho um método aqui embaixo justamente pra que a gente possa
+
+139
+00:09:16.000 --> 00:09:20.000
+passar
+
+140
+00:09:20.000 --> 00:09:24.000
+qual é o campo com o índice e ele ou vai
+
+141
+00:09:24.000 --> 00:09:28.000
+chamar a função ou vai retornar apenas o valor
+
+142
+00:09:28.000 --> 00:09:32.000
+e a gente passa pra cá.
+
+143
+00:09:32.000 --> 00:09:36.000
+No final das contas, a gente vai retornar a categoria. Eu estou deixando
+
+144
+00:09:36.000 --> 00:09:40.000
+essa categoria validate porque depois a gente vai fazer uma mudança na validação
+
+145
+00:09:40.000 --> 00:09:44.000
+isso aqui é apenas pra poder lembrar. Então, ele vai gerar aqui se for uma ou se
+
+146
+00:09:44.000 --> 00:09:48.000
+for várias, eu vou ter um array pelo menos com uma posição. Então, se a quantidade for um só
+
+147
+00:09:48.000 --> 00:09:52.000
+então ele retorna ali a posição zero
+
+148
+00:09:52.000 --> 00:09:56.000
+caso contrário, a gente está querendo gerar vários
+
+149
+00:09:56.000 --> 00:10:00.000
+então ele retorna o array. E esse tBuild aqui acaba sendo
+
+150
+00:10:00.000 --> 00:10:04.000
+um generic que quando a gente faz
+
+151
+00:10:04.000 --> 00:10:08.000
+a gente quer criar vários ou um só
+
+152
+00:10:08.000 --> 00:10:12.000
+ele está recebendo aqui o generic. Então, fica fácil
+
+153
+00:10:12.000 --> 00:10:16.000
+também de organizar a tipagem que quando
+
+154
+00:10:16.000 --> 00:10:20.000
+eu tenho só uma categoria
+
+155
+00:10:20.000 --> 00:10:24.000
+a gente vai ver aqui qual é o tipo de categoria
+
+156
+00:10:24.000 --> 00:10:28.000
+está vendo ali o generic? Se eu fizer aqui
+
+157
+00:10:32.000 --> 00:10:36.000
+a inferência de tipo, categoria. Se eu mudo
+
+158
+00:10:36.000 --> 00:10:40.000
+para theCategories3
+
+159
+00:10:40.000 --> 00:10:44.000
+a gente vai ver que agora tem um array com, na verdade não tem a posição
+
+160
+00:10:44.000 --> 00:10:48.000
+mas é um array que a gente trabalha. Então, é esse formato que a gente vai
+
+161
+00:10:48.000 --> 00:10:52.000
+trabalhar para todo mundo. Esses cantos que estão aqui são justamente
+
+162
+00:10:52.000 --> 00:10:56.000
+para que a gente possa sempre gerar valores aleatórios. Às vezes eu não quero gerar necessariamente
+
+163
+00:10:56.000 --> 00:11:00.000
+a entidade, eu posso fazer assim
+
+164
+00:11:00.000 --> 00:11:04.000
+eu quero pegar apenas
+
+165
+00:11:04.000 --> 00:11:08.000
+eles são métodos
+
+166
+00:11:08.000 --> 00:11:12.000
+que eu vou chamar assim
+
+167
+00:11:12.000 --> 00:11:16.000
+que são getters, né? E esse getValue
+
+168
+00:11:16.000 --> 00:11:20.000
+aqui ele vai pegar o valor correspondente
+
+169
+00:11:20.000 --> 00:11:24.000
+a factory. Eu só vou olhar se é categoria id ou se é created yet
+
+170
+00:11:24.000 --> 00:11:28.000
+como eu não tenho um valor definido para ele, aí ele vai dar um erro e falar
+
+171
+00:11:28.000 --> 00:11:32.000
+essa propriedade não tem uma factory. Use com o if
+
+172
+00:11:32.000 --> 00:11:36.000
+para você poder colocar uma informação ali.
+
+173
+00:11:38.000 --> 00:11:42.000
+Mas quando eu fizer isso aqui, sempre que eu fizer a chamada
+
+174
+00:11:42.000 --> 00:11:46.000
+três vezes, ele vai gerar três valores aleatórios
+
+175
+00:11:46.000 --> 00:11:50.000
+claro, se eu não tiver chamado ali o if colocando um valor
+
+176
+00:11:50.000 --> 00:11:54.000
+fixo. Enquanto ele estiver com essa factory
+
+177
+00:11:54.000 --> 00:11:58.000
+com change, ele vai gerar de forma aleatória
+
+178
+00:11:58.000 --> 00:12:02.000
+então está aqui a nossa factory
+
+179
+00:12:02.000 --> 00:12:06.000
+isso vai nos ajudar bastante. Na próxima aula eu
+
+180
+00:12:06.000 --> 00:12:10.000
+quero testar para a gente poder ir entendendo mais o uso dela
+
+181
+00:12:10.000 --> 00:12:14.000
+e depois a gente vai usar aqui no nosso repositório memória para ver
+
+182
+00:12:14.000 --> 00:12:18.000
+ela funcionando ali na prática. Então pessoal, vamos seguir na nossa saga, é isso aí
+
+183
+00:12:18.000 --> 00:12:20.000
+e até a próxima.
+

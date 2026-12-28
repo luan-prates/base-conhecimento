@@ -1,0 +1,37 @@
+---
+tipo: aula
+curso: "Full Cycle 3.0"
+disciplina: "Admin catalogo de vídeo - Codeflix - PHP"
+modulo: "API com TDD e testes e2e api de videos"
+aula: 13
+titulo: "Teste 2e2 api show"
+duracao: "09:53"
+status: transcrita
+conteudo_id: 9156
+video_id: "db79f61e-f00a-4614-b82c-3134c4aafe5c"
+temas: []
+---
+
+# Teste 2e2 api show
+
+[Full Cycle 3.0](../../00-full-cycle-3.md) › [Admin catalogo de vídeo - Codeflix - PHP](../f338-admin-catalogo-de-video-codeflix-php.md) › [API com TDD e testes e2e api de videos](f338-m33-api-com-tdd-e-testes-e2e-api-de-videos.md)
+
+← [Teste 2e2 filtros api](../m33-api-com-tdd-e-testes-e2e-api-de-videos/f338-m33-a12-teste-2e2-filtros-api.md) · [Teste 2e2 api show not found](../m33-api-com-tdd-e-testes-e2e-api-de-videos/f338-m33-a14-teste-2e2-api-show-not-found.md) →
+
+## Transcrição
+
+**[00:00]** Agora o nosso próximo teste, que ainda não tem implementação, é justamente um teste onde a gente vai tentar encontrar um registro pelo seu ID, justamente o show. Vamos criar aqui a nossa notation, vamos criar um teste, public show, beleza, eu vou criar um registro no banco, deixa eu ver aqui o que ele completou pra mim, fica até sem graça com o compile, vou dar um sg pra mim criar do zero, vou criar aqui um vídeo, recebe um vídeo vector, great, beleza, então eu criei um vídeo no banco, agora eu vou usar uma request, eu pego um request, passo um giz, get JSON, pego o nosso endpoint, passo um videoid, endpoint, giz, o compile já está atrapalhando pra explicar, legal que ele é, o nosso endpoint, parra, pego o videoid, deixa eu ver se capar o videoid, beleza, isso daqui tem que dar um response ok, um assert ok, porque vai encontrar esse registro, eu posso validar essa estrutura, interessante, eu vou validar essa estrutura aqui dele, mas por hora, se eu rodar, isso aqui já vai falhar, é o que eu quero, eu quero que falhe mesmo porque a gente não implementa o nosso metashow ainda aqui no nosso controller, deixa eu rodar aqui esse teste, cr, falhou, porque o metashow não existe, vamos criar nosso metashow, no
+
+**[01:52]** metashow que eu vou receber, eu vou injetar primeiramente o nosso use case que vai listar um único vídeo, deixa eu só melhorar esses imports aqui, melhorei aqui os imports, então o que eu vou injetar agora é o nosso use case, que é list, vídeo, faça list video use case, mais use case, e eu vou receber também o id, de trabalhar aqui com o bind e já receber aqui o próprio módulo, não faz sentido para o que a gente está trabalhando, para o nosso propósito aqui, que é trabalhar com a estrutura limpa, beleza, então eu vou pegar aqui o nosso use case, no metasheck, e no metasheck desse use case aqui, deixa eu abrir, ele espera esse dto de entrada, que é o nosso list input video dto, faço aqui um new, vai ter dto aqui, cortou?
+
+**[03:44]** Beleza, então aqui nesse nosso input de entrada, quais são os parâmetros dele? Apenas o id, então eu posso ficar com o id, passando este id, ou posso passar tudo, enxuto, já que é algo bem simples, aqui nós temos o response, e agora basta simplesmente refanar o nosso video resource com o nosso response, o próprio vídeo, vou usar o desteste aqui para ver se ele vai passar agora, vou tirar, falhou, erro 500 ainda, pois que agora a gente entrou em um ponto bem interessante, veja que ele está dando um erro aqui para o nosso dto de saída, e está retornando para mim aquele error louded, neste formato aqui, então veja, na verdade, vou mostrar aqui o problema, abri aqui o nosso video resource, e veja que eu estou pegando aqui o nosso error louded, estou esperando que ele venha neste formato, porém, esse dto de saída, o dto de saída deste nosso use case, ele me retorna esse erro louded, neste formato, então veja, eu até poderia mudar esse nosso dto para atender o nosso api, mas, pensa o seguinte, a camada que a gente está trabalhando agora, a nossa infra, ela é irrelevante, então eu não tenho que mudar algo do meu core, do meu próprio use case, ou que sato domínio, que é mais importante ainda, para atender minha infra, isso não deve acontecer, então assim, eu não estou nem aí, como que eu vou melhorar
+
+**[05:27]** esta infra, se eu vou criar um presenter, se eu vou pegar um adapter para converter esses valores, não me interessa, eu vou justamente manter isso dessa forma, poderia, eu poderia obviamente, como eu disse, simplesmente que o nosso dto de saída, mas não, vamos retornar esse cara aqui, neste formato, vamos resolver isso, mas não, eu não vou fazer isso para atender a minha camada de infra, minha camada de infra é que se vira com esse dado, então ou seja, isso daqui, no nosso resource, ele pode receber deste jeito, ou, ele pode vir assim, here, launched, pronto, resolvi isso na minha própria infra, sem mexer no meu use case, é assim que tem que ser, volte aqui de novo, veja se tem algum outro erro, tem um outro erro, agora vejo que é o nosso create-at, ele espera neste formato, mas não recebeu neste formato, novamente, eu não vou mexer na minha camada de use case, enfim, lá ele está me retornando, create-at neste formato aqui, beleza, eu vou atender o que ele quer, volte R, agora está dando outro erro, que não encontrou o create-at, deixa eu ver por que, deixa eu ver se o nosso use case, ele realmente está retornando o create-at, se não estiver retornando, está faltando, este já é um erro da implementação, case, deixa eu ver aqui no nosso editor de saída, olha, não tem o create-at, não faltou, agora sim é uma correção, vou ver aqui, incluir o nosso create-at antes mesmo das
+
+**[07:09]** categorias, vou incluir o create-at aqui no final, public string create-at, vou deixar este valor obrigatório, vou colocar ele aqui em cima, public string create-at, perfeito, vou deixar ele como valor obrigatório, beleza, agora vem aqui no nosso use case, beleza, aqui está dando erro, porque agora eu tenho que passar o nosso create-at, create-at, eu pego o nosso int, create-at, perfeito, isto já resolve, aqui está dando erro simplesmente quanto da int, que eu expliquei isso antes, mas não é erro, é só inteligência que não consegue interpretar, bota aqui, bota este teste novo, e passou, passou com sucesso, o que eu vou fazer também, eu vou testar a estrutura, qual que é a estrutura, para finalizar aqui, a estrutura é esta mesma aqui, ele vai me devolver o id, o título, estas informações, para eu não repetir isto daqui, este mesmo array, tanto aqui quanto lá, poderei repetir sem problema, eu vou dar um ctrl x, vou criar uma propriedade chamada serializeFields, beleza, eu vou criar esta propriedade, ela está aqui em cima, eu passo estas informações, pronto, e agora eu vou falar que tem que retornar esta estrutura,
+
+**[09:02]** porque mesmo no show, no response, fiz um assert, fiz a estrutura, tem que ter esta estrutura aqui, vou para o tf, opa, falhou, ficou errado aqui o meu nome, tf, e passou com sucesso, então veja, eu estou validando o statusCode, a estrutura, e tudo que tem que ser validado aqui também, então estou passando um id que existe, o statusCode ok, a estrutura exatamente como eu quero, então o nosso método show está muito bem validado, então é isso aí, e bora para a nossa próxima aula.
+
+---
+
+← [Teste 2e2 filtros api](../m33-api-com-tdd-e-testes-e2e-api-de-videos/f338-m33-a12-teste-2e2-filtros-api.md) · [Teste 2e2 api show not found](../m33-api-com-tdd-e-testes-e2e-api-de-videos/f338-m33-a14-teste-2e2-api-show-not-found.md) →

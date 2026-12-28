@@ -1,0 +1,274 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.000
+Olá! Seja muito bem-vindo a mais uma aula
+
+2
+00:00:04.000 --> 00:00:06.360
+aqui do nosso curso. E agora que nós já revisamos os conceitos básicos do Kafka
+
+3
+00:00:06.360 --> 00:00:10.280
+Connect, nós vamos configurá-lo aqui no nosso Docker Compose, tá? Então vamos
+
+4
+00:00:10.280 --> 00:00:15.160
+adicionar a definição dele aqui. Eu vou colar toda a definição, tá? Lembrando que
+
+5
+00:00:15.160 --> 00:00:18.800
+este Docker Compose está lá no nosso repositório, lá no repositório do
+
+6
+00:00:18.800 --> 00:00:23.680
+projeto, então você pode ir lá, baixar este arquivo e utilizá-lo, tá? Tem várias
+
+7
+00:00:23.680 --> 00:00:26.920
+variáveis de ambiente aqui, que a maioria nós podemos deixar com os valores
+
+8
+00:00:26.920 --> 00:00:31.720
+padrões, os valores default, então a gente não precisa se preocupar em explicar
+
+9
+00:00:31.720 --> 00:00:36.400
+cada um deles e definir cada um deles, tá? Mas basicamente nós temos aqui o nome
+
+10
+00:00:36.400 --> 00:00:41.200
+do nosso serviço, a imagem que vem lá da Confluent, CP Kafka Connect Base, a
+
+11
+00:00:41.200 --> 00:00:48.360
+versão 6.0.0, o nome do nosso container é Kafka Connect, nós estamos
+
+12
+00:00:48.360 --> 00:00:53.520
+expondo a porta 80, 83, tá? Essa porta aqui, ela está exposta para que a gente
+
+13
+00:00:53.520 --> 00:00:58.080
+possa acessar a API do Kafka Connect, a API REST. Dessa forma nós conseguimos
+
+14
+00:00:58.080 --> 00:01:02.760
+configurar o nosso conector de uma forma muito mais simples, tá? Nós conseguimos
+
+15
+00:01:02.760 --> 00:01:06.840
+fazer isso através de um JSON, que nós vamos enviar no corpo de uma determinada
+
+16
+00:01:06.840 --> 00:01:10.880
+requisição, para a gente configurar o nosso conector, tá bom? Vocês verão isso daqui a
+
+17
+00:01:10.880 --> 00:01:16.080
+pouco. Nós temos também a definição das nossas networks, né? Nós precisamos ter
+
+18
+00:01:16.080 --> 00:01:22.160
+acesso à Network Service Catalog, que é a network onde roda o nosso banco de
+
+19
+00:01:22.160 --> 00:01:27.280
+dados da Confluent Catálogo de Vídeos, tá? Para que o Kafka Connect consiga ler todos
+
+20
+00:01:27.280 --> 00:01:32.920
+os logs, né, do banco de dados, ele precisa ter acesso a essa rede, tá? E claro
+
+21
+00:01:32.920 --> 00:01:37.720
+também a rede Catalog API, que é onde está rodando o Kafka mesmo. Nós temos as
+
+22
+00:01:37.720 --> 00:01:41.960
+variáveis de ambiente, onde nós estamos aqui definindo qual que é o host em que
+
+23
+00:01:41.960 --> 00:01:48.880
+o Kafka está rodando, novamente a porta onde a API REST será exposta, tá? Nós
+
+24
+00:01:48.880 --> 00:01:52.960
+temos o Group ID aqui, Kafka Connect, algumas configurações aqui relacionadas a
+
+25
+00:01:52.960 --> 00:01:59.240
+offsets, dados e config de forma geral, são tópicos de configuração, tá? Nós temos
+
+26
+00:01:59.240 --> 00:02:05.840
+os Key e Value Converters, esses caras aqui eles servem justamente para transformar ou
+
+27
+00:02:05.840 --> 00:02:09.880
+para converter os valores que são recebidos, tanto no payload de uma
+
+28
+00:02:09.880 --> 00:02:14.360
+mensagem, como na chave, né, na key de uma determinada mensagem. Então, no nosso caso
+
+29
+00:02:14.360 --> 00:02:19.640
+a gente vai ter aí as chaves como String e o payload como JSON, tá? Nós poderíamos ter um
+
+30
+00:02:19.640 --> 00:02:24.000
+Avro, por exemplo, e nesse caso nós teríamos que especificar aqui o Avro
+
+31
+00:02:24.000 --> 00:02:29.760
+Converter para que a gente consiga ler esses valores dessas mensagens, tá? E nós
+
+32
+00:02:29.760 --> 00:02:33.600
+temos aqui várias outras variáveis de ambiente relacionadas ao Log4J e assim
+
+33
+00:02:33.600 --> 00:02:37.880
+por diante, Replication Factor que nós vamos manter comum, porque nós estamos
+
+34
+00:02:37.880 --> 00:02:42.280
+simplesmente trabalhando aqui no nosso ambiente de desenvolvimento, temos aqui
+
+35
+00:02:42.280 --> 00:02:48.560
+a configuração de Volume, estamos mapeando o Volume tConnect01 para a pasta
+
+36
+00:02:48.560 --> 00:02:53.880
+Data e nós, claro, adicionamos ele aqui, na verdade ainda não adicionamos, né, precisamos
+
+37
+00:02:53.880 --> 00:02:57.200
+adicionar, então deixa eu colocar ele aqui.
+
+38
+00:02:57.200 --> 00:03:03.920
+Beleza, temos também alguns comandos, tá? E esses comandos aqui eles são essenciais
+
+39
+00:03:03.920 --> 00:03:08.000
+para que a gente consiga instalar o conector que nós iremos utilizar de fato, tá?
+
+40
+00:03:08.120 --> 00:03:14.360
+Nós vamos utilizar o Debian e o Debian Connector MySQL, tá? Esse aqui é o
+
+41
+00:03:14.360 --> 00:03:19.000
+conector que nós iremos utilizar para ler todos os logs, todos os
+
+42
+00:03:19.000 --> 00:03:23.160
+eventos, né, que aconteceram naquele banco de dados e publicar todos eles no
+
+43
+00:03:23.160 --> 00:03:29.120
+Kafka, que a versão que nós estamos utilizando é a versão 1.2.2, tá bom?
+
+44
+00:03:29.120 --> 00:03:36.040
+Então, é isso aqui, nós já temos já o nosso Docker Compose configurado da
+
+45
+00:03:36.040 --> 00:03:40.080
+forma como nós desejamos, vamos simplesmente rodar todos esses serviços
+
+46
+00:03:40.080 --> 00:03:47.280
+aqui, verificar se todos os containers, né, serão criados da forma como
+
+47
+00:03:47.280 --> 00:03:52.840
+nós esperamos. Eu já estou rodando aqui o banco de dados CatalogDB, tá? O MySQL
+
+48
+00:03:52.840 --> 00:03:57.680
+para que a gente, na próxima aula, faça a configuração e veja funcionando, veja aí
+
+49
+00:03:57.680 --> 00:04:02.440
+os eventos chegando lá no Kafka a partir das alterações que nós realizamos no banco
+
+50
+00:04:02.440 --> 00:04:07.960
+de dados, tá? Mas o que nos interessa nessa aula é essa parte aqui, onde nós
+
+51
+00:04:07.960 --> 00:04:12.960
+temos o Kafka Connect, de fato, o Zookeeper Kafka Control Center rodando. Se nós
+
+52
+00:04:12.960 --> 00:04:17.720
+olharmos aqui no Connect, nós vamos ter uma série de logs, deixa eu só subir aqui
+
+53
+00:04:17.720 --> 00:04:22.360
+para iniciar, e nós temos aqui a parte de instalação do conector, tá? Que
+
+54
+00:04:22.360 --> 00:04:25.400
+aparentemente aconteceu tudo com sucesso, nós não tivemos nenhum problema.
+
+55
+00:04:25.400 --> 00:04:29.080
+Então, aparentemente está tudo certo. Vamos só dar uma olhada lá no nosso
+
+56
+00:04:29.080 --> 00:04:35.280
+Kafka Center. Então, deixa eu abrir meu navegador aqui, deixa eu redimensionar aqui
+
+57
+00:04:35.280 --> 00:04:40.680
+a janela para que fique um pouco mais fácil nós visualizarmos, tá?
+
+58
+00:04:40.680 --> 00:04:49.960
+Beleza, vamos navegar até localhost 9021, se eu não me engano, isso. Beleza, temos
+
+59
+00:04:49.960 --> 00:04:55.400
+acesso ao Control Center aqui, nós já temos os nossos tópicos, né, 53 tópicos, e se
+
+60
+00:04:55.400 --> 00:04:59.720
+nós darmos uma olhada aqui, nós já temos o Connect, tá? Connect Tfue, porém, nós não
+
+61
+00:04:59.720 --> 00:05:05.520
+temos nenhum conector. Nós temos o Kafka Connect rodando, pronto para receber
+
+62
+00:05:05.520 --> 00:05:09.400
+seus conectores, para adicionar os conectores aqui, porém, nós não adicionamos nenhum
+
+63
+00:05:09.400 --> 00:05:16.360
+ainda. Nós podemos adicionar através do próprio Control Center, tá? Através da
+
+64
+00:05:16.360 --> 00:05:19.400
+interface gráfica, porém, é muito mais fácil nós já pegarmos todas essas
+
+65
+00:05:19.400 --> 00:05:24.000
+configurações em um arquivo JSON e simplesmente submeter através da nossa
+
+66
+00:05:24.120 --> 00:05:28.320
+API REST, dessa forma a gente até garante que nós não teremos aí nenhum
+
+67
+00:05:28.320 --> 00:05:31.920
+problema, tá? Porém, toda essa configuração será feita na próxima aula. Espero que
+
+68
+00:05:31.920 --> 00:05:35.040
+você esteja gostando até aqui, nós nos vemos na nossa próxima aula.
+

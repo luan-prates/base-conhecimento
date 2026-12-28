@@ -1,0 +1,326 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.440
+Nosso próximo processo de refactor aqui da nossa use case de criação de vídeo
+
+2
+00:00:04.440 --> 00:00:08.640
+é justamente aquela validação dos IDs. Perceba que na nossa implementação
+
+3
+00:00:08.640 --> 00:00:12.240
+inicial, onde a gente cria aqui a nossa entidade,
+
+4
+00:00:12.240 --> 00:00:18.000
+aqui ó, a gente já criou a nossa entidade, já acerta a entidade, os IDs das categorias, os genres,
+
+5
+00:00:18.000 --> 00:00:22.200
+os guest members, aqui tudo ok. O grande ponto está nessa validação.
+
+6
+00:00:22.200 --> 00:00:25.960
+Então veja, a gente criou aqui ó, duplicou esse método para várias coisas diferentes.
+
+7
+00:00:25.960 --> 00:00:29.840
+Então a gente deu o validateCategoriesIds e na realidade não muda pouca coisa, um pro outro.
+
+8
+00:00:30.560 --> 00:00:35.480
+Então no processo de refactor que a gente vai fazer agora, eu vou deletar todos, deixar
+
+9
+00:00:35.480 --> 00:00:39.960
+apenas esse validate, que eu vou mudar o nome dele também, deixa eu deletar esses outros.
+
+10
+00:00:39.960 --> 00:00:48.520
+2. O código duplicado aqui é a morte. Deixei esse cara como protegido, protected.
+
+11
+00:00:48.520 --> 00:00:54.320
+Vou dar um nome genérico para ele, chamar por exemplo, validateIds.
+
+12
+00:00:54.320 --> 00:00:59.160
+Aqui eu vou receber um array de IDs, que pode ser de categorias, de genres, de sessions.
+
+13
+00:00:59.160 --> 00:01:02.120
+E agora a gente vai mudar o que é diferente de um para o outro.
+
+14
+00:01:02.120 --> 00:01:10.640
+Então eu não vou chamar mais de categories, que está no DB, vou chamar de IdsDB.
+
+15
+00:01:10.640 --> 00:01:15.560
+Eu preciso receber o repositório, porque em algum momento eu vou estar validando o de categoria,
+
+16
+00:01:15.560 --> 00:01:22.240
+outro de genre, outro de guest member, então eu vou precisar receber esse repositório aqui.
+
+17
+00:01:22.240 --> 00:01:28.320
+Aí eu não posso pescar o tipo do repositório, a não ser que os meus repositórios todos
+
+18
+00:01:28.320 --> 00:01:31.400
+estivessem implementando a mesma interface, que não foi o caso.
+
+19
+00:01:31.400 --> 00:01:34.920
+Com o propósito de factor que eu fiz, que foi interessante e a gente aplicou no vídeo,
+
+20
+00:01:34.920 --> 00:01:38.840
+se eu tivesse todos os repositórios tendo a mesma interface, estendendo a mesma, aí
+
+21
+00:01:38.840 --> 00:01:41.440
+sim eu podia passar o que é uma interface genérica.
+
+22
+00:01:41.440 --> 00:01:42.760
+No caso, não é possível.
+
+23
+00:01:42.760 --> 00:01:53.720
+Então beleza, eu passo o nosso repositório, getId, sliceId, isso aqui já está ok.
+
+24
+00:01:53.720 --> 00:01:59.400
+E o categoriesId é justamente esse Ids que a gente tem aqui, eu vou verificar no banco
+
+25
+00:01:59.400 --> 00:02:04.200
+se confere, ou seja, se os Ids que eu recebi realmente existem no banco, aqui eu faço
+
+26
+00:02:04.200 --> 00:02:10.000
+uma rediff pra pegar a diferença, pra pegar os Ids do banco, com os Ids que eu recebi.
+
+27
+00:02:10.000 --> 00:02:15.040
+Se tiver diferença, ele faz um count aqui pra verificar se tem diferença, se tiver
+
+28
+00:02:15.040 --> 00:02:19.720
+diferença eu estou usando um sprintf, passando esse categories, então veja que a gente tem
+
+29
+00:02:19.720 --> 00:02:22.800
+uma mensagem, e aqui a gente tem um caso bem legal.
+
+30
+00:02:22.880 --> 00:02:26.680
+Onde tem a mensagem no plural e a mensagem no singular.
+
+31
+00:02:26.680 --> 00:02:33.080
+Eu poderia trabalhar uma dinâmica onde passaria um valor genérico, velhos e velhos, mas como
+
+32
+00:02:33.080 --> 00:02:37.320
+eu quero trabalhar com o nome, deixando bem claro exatamente o que é o tipo de erro que
+
+33
+00:02:37.320 --> 00:02:43.360
+tem aqui, eu vou receber como parâmetro o mesmo valor, justamente, no sprintf, chamado,
+
+34
+00:02:43.840 --> 00:02:55.520
+que vai ser o nome no singular, vou chamar aqui, singularLabel, e eu vou receber também
+
+35
+00:02:55.520 --> 00:03:05.200
+o nome no plural, string pluralLabel, perfeito.
+
+36
+00:03:05.200 --> 00:03:10.720
+Então aqui eu passo o nosso singularLabel quando tem apenas uma categoria diferente,
+
+37
+00:03:10.720 --> 00:03:20.000
+e se tiver mais de uma, aí eu passo o nosso pluralLabel, mas pense o seguinte, categoria
+
+38
+00:03:20.000 --> 00:03:24.440
+no singular é de uma forma, e no plural é outra, myGenerals, CastMembers, e outros nomes,
+
+39
+00:03:24.440 --> 00:03:29.560
+variações de nomes, singular pro plural muda apenas um s, então o que a gente pode fazer?
+
+40
+00:03:29.560 --> 00:03:35.880
+Passa esses caras aqui como nu, ou seja, fala que é opcional passar isso, deixa o valor
+
+41
+00:03:35.880 --> 00:03:39.480
+de food nu, o plural, de forma que eu não vou ter que passar o plural, caso não passe
+
+42
+00:03:39.480 --> 00:03:45.360
+esse plural, ou seja, não tem isso daqui, se tiver o plural, retorna o plural, caso
+
+43
+00:03:45.360 --> 00:03:48.880
+o contrário, retorna o singular, concatenado com s.
+
+44
+00:03:48.880 --> 00:03:58.760
+Então resumo, se eu passo o plural, passei categorias, vai mostrar categorias, se eu
+
+45
+00:03:58.760 --> 00:04:04.280
+não passei categorias, ou seja, passei gênero, e não passei o nome no plural, vai pegar o
+
+46
+00:04:04.280 --> 00:04:09.760
+próprio gênero que tiver, e vai concatenar com s, e no final das contas, dá na mesma,
+
+47
+00:04:09.760 --> 00:04:14.280
+porém agora a gente pegou um dinâmico aqui que ficou bem interessante, beleza, a gente
+
+48
+00:04:14.280 --> 00:04:19.680
+já tem o nosso validateIds, que vai validar os ids de forma individual, e aqui agora a
+
+49
+00:04:19.680 --> 00:04:24.480
+gente faz chamada desses caras, esse método aqui nem existe mais, esse é o printAdoMirror,
+
+50
+00:04:24.480 --> 00:04:34.480
+e eu chamo o nosso validateIds, passando as categorias e as demais informações, mas
+
+51
+00:04:34.480 --> 00:04:37.000
+pra mim não fazer essa chamada aqui dessa forma, a gente pode ter um método que chama
+
+52
+00:04:37.000 --> 00:04:43.640
+tudo de uma vez, então vou remover tudo isso, removo isso, vou tirar esse comentário aqui
+
+53
+00:04:43.640 --> 00:04:51.480
+de validate, e aqui no processo, quando for adicionar as categorias, os castMembers e
+
+54
+00:04:51.480 --> 00:04:55.480
+as informações da entidade, eu vou mostrar que tá tudo validado, tá tudo ok, são informações
+
+55
+00:04:55.480 --> 00:05:07.480
+reais, então vou criar aqui um método, aqui ó, acima do nosso validateIds, vai ser protegido
+
+56
+00:05:07.480 --> 00:05:12.680
+porque eu vou utilizar ele depois, então validateAllIds, por exemplo, vai validar todos
+
+57
+00:05:12.680 --> 00:05:17.080
+os ids, aqui eu vou receber o nosso digital de entrada, podia ser apenas os valores que
+
+58
+00:05:17.080 --> 00:05:21.040
+eu quero realmente validar, mas eu vou receber o nosso digital de entrada, eu vou deixar
+
+59
+00:05:21.040 --> 00:05:28.040
+de forma genérica, já conheceu o nosso projeto de refactor, chama de input, e aqui
+
+60
+00:05:28.040 --> 00:05:36.040
+eu vou fazer esse processo, então eu vou fazer assim ó, disValidateIds, então aqui
+
+61
+00:05:36.040 --> 00:05:44.040
+eu vou passar os ids das categorias primeiro, então aqui eu pego o nosso input, categorizeIds,
+
+62
+00:05:44.040 --> 00:05:51.040
+vou pegar o nosso digital de entrada, aqui o nosso digital de entrada, este, só pra
+
+63
+00:05:51.040 --> 00:05:57.040
+não errar o nome, categorizeIds, a gente deixou bem tranquilo, então o primeiro parâmetro
+
+64
+00:05:57.040 --> 00:06:03.040
+pra se passar é os categores, ou seja, vou colocar nomeado aqui pra ficar melhor, aí
+
+65
+00:06:03.040 --> 00:06:12.040
+ids, então passo categorias, o segundo parâmetro é o repositório, repositor, aí eu passo
+
+66
+00:06:12.040 --> 00:06:18.040
+repositório pra validar as categorias, então faço um diss, categor, repositor, categor,
+
+67
+00:06:18.040 --> 00:06:27.040
+e por último eu tenho aqui o label, que no caso eu preciso passar, singular, label, nesse
+
+68
+00:06:27.040 --> 00:06:34.040
+caso vai ser categor, e aqui eu preciso passar, no caso de categor, como o plural é diferente,
+
+69
+00:06:35.040 --> 00:06:59.040
+eu passo categorizeIds, perfeito, repositor, vou duplicar isso daqui, validar as categorias,
+
+70
+00:06:59.040 --> 00:07:09.040
+agora eu vou validar os genres, aí eu passo repositor de genre, repositor de genre, e
+
+71
+00:07:09.040 --> 00:07:14.040
+eu passo apenas o nome no singular, que é o que eu preciso, porque no plural é simplesmente
+
+72
+00:07:14.040 --> 00:07:29.040
+genre mais s, aí eu mando isso aqui também, para validar os castmembers, eu passo repositor
+
+73
+00:07:29.040 --> 00:07:39.040
+de castmembers, e aqui eu passo castmember, beleza, a gente tem agora um método aqui
+
+74
+00:07:39.040 --> 00:07:43.040
+que vai validar todos os Ids, e o que é que eu posso fazer, antes mesmo de criar a entidade,
+
+75
+00:07:43.040 --> 00:07:47.040
+ou seja, no momento que eu criar a entidade ali, eu já posso, antes mesmo de criar ela,
+
+76
+00:07:47.040 --> 00:07:52.040
+já chamar o nosso método e validar esses Ids, eu passo um diss, validateAllIds, e aqui
+
+77
+00:07:52.040 --> 00:07:57.040
+eu passo o nosso dictor de entrada, que é o input, só isso, vou rodar o teste aqui
+
+78
+00:07:57.040 --> 00:08:11.040
+para ver se está tudo ok, opa, tem uma falha ali, vamos ver porque, repositor, fiz um erro
+
+79
+00:08:11.040 --> 00:08:29.040
+aqui nessa linha, IdsDb, fiz IdsRepositor, a variável que é repositor, vamos aqui no nosso,
+
+80
+00:08:29.040 --> 00:08:40.040
+agora tem uma variável local, que é repositor, vou dar o teste de novo, e passou, isso aí,
+
+81
+00:08:40.040 --> 00:08:42.040
+e bora para a próxima aula.
+

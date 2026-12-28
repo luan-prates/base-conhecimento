@@ -1,0 +1,798 @@
+WEBVTT
+
+1
+00:00:00.680 --> 00:00:01.560
+Salve, Deus, beleza?
+
+2
+00:00:02.040 --> 00:00:04.580
+Continuamos com a saga que é a nossa API do catálogo.
+
+3
+00:00:04.740 --> 00:00:08.540
+Agora nós vamos trabalhar em cima das operações de update e delete.
+
+4
+00:00:08.680 --> 00:00:12.540
+Apesar da gente pensar que essas operações são simples,
+
+5
+00:00:12.600 --> 00:00:19.780
+e na verdade são, dependendo do desenho, do design que você está montando em cima delas,
+
+6
+00:00:19.840 --> 00:00:28.140
+por exemplo, se não encontrar o registro lá, lança um not found, error,
+
+7
+00:00:28.700 --> 00:00:34.580
+porque aí a gente sabe nas camadas mais exteriores que aquele registro não foi encontrado,
+
+8
+00:00:34.720 --> 00:00:36.920
+nós podemos fazer um tratamento de erro diferenciado.
+
+9
+00:00:37.300 --> 00:00:41.240
+Então, dependendo da forma que você quer trabalhar e a forma que você está usando
+
+10
+00:00:41.240 --> 00:00:45.340
+as chamadas com o Elasticsearch, talvez com o seu banco de dados,
+
+11
+00:00:45.780 --> 00:00:47.600
+isso pode acarretar que você tem que fazer
+
+12
+00:00:47.600 --> 00:00:49.820
+uma implementação totalmente diferente.
+
+13
+00:00:49.980 --> 00:00:51.640
+Então, vamos ver aqui no código
+
+14
+00:00:51.640 --> 00:00:55.180
+a implementação básica desses dois métodos.
+
+15
+00:00:55.320 --> 00:00:57.240
+Então, quando eu quero fazer um update,
+
+16
+00:00:58.560 --> 00:00:59.980
+recebo a categoria,
+
+17
+00:01:01.560 --> 00:01:06.220
+aí chamo o serviço S-Cl client, passo um índice
+
+18
+00:01:06.220 --> 00:01:08.400
+qual é o id que eu quero atualizar
+
+19
+00:01:08.400 --> 00:01:11.080
+e aqui o bory com o doc
+
+20
+00:01:11.080 --> 00:01:14.140
+é assim que a gente faz a atualização
+
+21
+00:01:14.140 --> 00:01:16.260
+de um registro
+
+22
+00:01:16.260 --> 00:01:18.340
+e aqui embaixo nós temos
+
+23
+00:01:18.340 --> 00:01:21.860
+uma verificação se de fato foi atualizado
+
+24
+00:01:21.860 --> 00:01:23.500
+eu já criei um teste aqui para isso
+
+25
+00:01:23.500 --> 00:01:24.560
+um teste muito simples
+
+26
+00:01:24.560 --> 00:01:45.360
+vai criar uma categoria com o teste dataivo, nós vamos ver
+
+27
+00:01:45.360 --> 00:01:48.440
+como que
+
+28
+00:01:48.440 --> 00:01:51.200
+isso foi feito. Então, está ali o search
+
+29
+00:01:51.200 --> 00:01:53.240
+que foi usado lá na hora
+
+30
+00:01:53.240 --> 00:01:54.800
+que a gente foi atualizar, está aqui o update.
+
+31
+00:01:54.980 --> 00:01:57.340
+Então, tem o underscore, o update, passa-se
+
+32
+00:01:57.340 --> 00:01:59.320
+o id, e aí tem no
+
+33
+00:01:59.320 --> 00:02:01.660
+bory o doc com todas as informações.
+
+34
+00:02:03.840 --> 00:02:07.540
+E eu não sou obrigado a atualizar todas as informações,
+
+35
+00:02:07.760 --> 00:02:09.440
+apesar da gente estar passando todas.
+
+36
+00:02:09.540 --> 00:02:12.400
+Eu posso só atualizar apenas as informações necessárias.
+
+37
+00:02:13.600 --> 00:02:15.220
+E tem o refresh igual a true.
+
+38
+00:02:17.100 --> 00:02:20.060
+Então, na verdade, antes de eu voltar para lá,
+
+39
+00:02:20.300 --> 00:02:21.580
+vamos ver aqui o resultado.
+
+40
+00:02:21.920 --> 00:02:25.140
+Então, ele falou, fiz a atualização lá no índice tal,
+
+41
+00:02:25.280 --> 00:02:27.180
+tipo documento, está aqui o ID,
+
+42
+00:02:27.980 --> 00:02:30.020
+aí o forced refresh igual a true,
+
+43
+00:02:31.220 --> 00:02:33.080
+e aqui o result updated.
+
+44
+00:02:33.400 --> 00:02:34.620
+Então, essa operação,
+
+45
+00:02:35.280 --> 00:02:37.740
+ela só tem a garantia que atualizou
+
+46
+00:02:37.740 --> 00:02:40.360
+se esse result retornou updated.
+
+47
+00:02:40.740 --> 00:02:45.060
+O Elasticsearch pode retornar outras informações aqui.
+
+48
+00:02:45.720 --> 00:02:51.080
+Esse result pode ter outros valores indicando que aconteceu algum problema.
+
+49
+00:02:51.960 --> 00:02:58.520
+Então, essa lógica aqui seria necessária se a gente fosse trabalhar, mas ela tem uma questão.
+
+50
+00:02:59.160 --> 00:03:07.440
+Porque quando eu tento fazer um update de uma entidade que não está lá
+
+51
+00:03:07.440 --> 00:03:10.860
+num documento, se eu fizer dessa forma aqui, aquele velho teste
+
+52
+00:03:10.860 --> 00:03:13.860
+para ver se ele faz um not found error, o que vai acontecer?
+
+53
+00:03:15.400 --> 00:03:19.460
+Ele vai lançar aqui um erro, na verdade, de document missing exception
+
+54
+00:03:19.460 --> 00:03:23.440
+porque no momento que ele foi fazer o update, ele já lançou um erro.
+
+55
+00:03:27.020 --> 00:03:33.100
+Então, no caso de um documento não existir, ele nem vai chegar e permitir que a gente tenha outro result aqui.
+
+56
+00:03:33.100 --> 00:03:39.220
+Mas pode ter outros valores, tem muitas coisas que podem acontecer por trás do Elasticsearch.
+
+57
+00:03:39.320 --> 00:03:43.340
+A mesma coisa nós temos no delete.
+
+58
+00:03:50.760 --> 00:03:58.560
+outra coisa nós temos no delete e eu não consegui encontrar o registro o caso documento ele vai lançar um erro não consigo fazer essa a lançada de exceção aqui então também tem esse result
+
+59
+00:03:58.560 --> 00:04:07.540
+se for diferente de delírio na que ele acaba retornando isso também. A gente pode até dar uma olhadinha aqui na exclusão.
+
+60
+00:04:09.740 --> 00:04:11.580
+Então, vamos
+
+61
+00:04:11.580 --> 00:04:13.500
+executar aqui com o debug.
+
+62
+00:04:14.560 --> 00:04:25.640
+Aqui a consulta, aqui a exclusão.
+
+63
+00:04:25.780 --> 00:04:29.080
+Então tem um doc mais o ID do documento,
+
+64
+00:04:29.360 --> 00:04:31.260
+fazendo refresh true,
+
+65
+00:04:32.040 --> 00:04:34.620
+e aí ele retornou essa informação aqui.
+
+66
+00:04:37.100 --> 00:04:38.620
+Essas informações só são retornadas
+
+67
+00:04:39.160 --> 00:04:41.540
+porque a gente está fazendo refresh true nas duas.
+
+68
+00:04:42.340 --> 00:04:43.900
+Se eu tiro refresh,
+
+69
+00:04:48.240 --> 00:04:54.440
+a gente não tem essas informações aqui. Inclusive vamos fazer aqui um teste com o Update agora.
+
+70
+00:04:57.640 --> 00:05:04.540
+O teste vai falhar obviamente, porque não foi feito o Refresh, mas eu quero
+
+71
+00:05:04.540 --> 00:05:06.620
+mostrar justamente o retorno
+
+72
+00:05:06.620 --> 00:05:28.600
+disso aqui. Então está aqui o search e está aqui o update. O update aconteceu, aqui deu uma olhada, ele não retorna aquele force refreshed e outras informações também,
+
+73
+00:05:28.980 --> 00:05:34.840
+mas ele acaba retornando aqui o result updated, mas tem menos informações que são adicionadas aqui.
+
+74
+00:05:34.960 --> 00:05:40.500
+Inclusive, eu acho que em versões mais novas da biblioteca Elasticsearch.js,
+
+75
+00:05:41.360 --> 00:05:45.960
+se você acrescentar refresh to, ele muda totalmente a tipagem aqui, eu não sei se
+
+76
+00:05:45.960 --> 00:05:47.800
+isso já está acontecendo aqui nessa versão
+
+77
+00:05:47.800 --> 00:05:50.160
+mas, então
+
+78
+00:05:50.160 --> 00:05:52.000
+como que a gente vai fazer? Uma opção
+
+79
+00:05:52.000 --> 00:05:54.020
+seria circular com o try cat
+
+80
+00:05:54.020 --> 00:05:56.040
+isso aqui, mas aí a gente teria
+
+81
+00:05:56.040 --> 00:05:57.940
+que pegar qual é a razão
+
+82
+00:05:57.940 --> 00:06:00.100
+do erro para ver se foi um erro de not found
+
+83
+00:06:00.100 --> 00:06:01.020
+se não foi um erro
+
+84
+00:06:01.020 --> 00:06:04.060
+de HTTP que não conseguiu ser
+
+85
+00:06:04.060 --> 00:06:07.180
+feito, de erro de autenticação com o Elasticsearch, etc.
+
+86
+00:06:07.280 --> 00:06:08.720
+A gente tem que fazer um tratamento de erro.
+
+87
+00:06:09.420 --> 00:06:12.640
+Mas tem uma outra opção que vai ser melhor para a gente poder trabalhar
+
+88
+00:06:12.640 --> 00:06:17.840
+e também que vai nos dar mais conhecimento para poder trabalhar com o Elasticsearch.
+
+89
+00:06:18.800 --> 00:06:30.380
+Então, a gente vai trabalhar, na verdade, com uma outra operação, que é o Update by Carry.
+
+90
+00:06:31.320 --> 00:06:37.960
+Essa operação aqui é diferente do Update, porque o Update padrão, você atualiza somente um documento.
+
+91
+00:06:38.580 --> 00:06:54.400
+O Update by Carry vai permitir que você atualize vários documentos ao mesmo tempo. É como se a gente estivesse fazendo um update tableSetVariávelIgualValor sob uma restrição
+
+92
+00:06:54.400 --> 00:06:59.740
+específica. Claro que aqui a gente vai atualizar apenas de um, mas quando eu
+
+93
+00:06:59.740 --> 00:07:08.100
+utilizo o updateByCarry, se ele não conseguiu fazer a atualização, então não tem problema nenhum. Ele não vai
+
+94
+00:07:08.100 --> 00:07:12.280
+dar nenhum erro, mas no resultado eu vou conseguir enxergar
+
+95
+00:07:12.280 --> 00:07:15.900
+quantos registros ele atualizou. Então eu consigo
+
+96
+00:07:15.900 --> 00:07:19.200
+tomar a decisão de lançar esse not found error.
+
+97
+00:07:19.980 --> 00:07:23.980
+Então aqui no updateByCarry nós vamos passar o índice que vai ser atualizado
+
+98
+00:07:23.980 --> 00:07:25.160
+o boring, mas aqui Então aqui no updateByCarry nós vamos passar o índice que vai ser atualizado, o BORING,
+
+99
+00:07:26.280 --> 00:07:35.360
+mas aqui vai ser a CARRY com a busca pelo ID.
+
+100
+00:07:37.720 --> 00:07:42.440
+Porque aqui no BORING com CARRY, é como se eu estivesse fazendo o WHERE.
+
+101
+00:07:43.260 --> 00:07:46.420
+Eu estou falando para ele, olha, encontre esses registros
+
+102
+00:07:46.420 --> 00:07:48.960
+que no caso ele vai encontrar apenas um que eu estou buscando pelo id
+
+103
+00:07:48.960 --> 00:07:52.520
+eu não passo aqui os dados que eu quero que sejam
+
+104
+00:07:52.520 --> 00:07:55.300
+atualizados, aí nós vamos ter
+
+105
+00:07:55.300 --> 00:07:58.800
+um objeto
+
+106
+00:07:58.800 --> 00:08:00.640
+script
+
+107
+00:08:00.640 --> 00:08:03.400
+em que nós vamos realizar
+
+108
+00:08:03.400 --> 00:08:07.960
+a disposição dos dados que serão atualizados.
+
+109
+00:08:08.020 --> 00:08:12.420
+Eu vou até aproveitar aqui porque ele já pegou bonitinho exatamente isso que eu quero.
+
+110
+00:08:13.260 --> 00:08:15.900
+O que é mais importante é que a gente entenda o que está aqui.
+
+111
+00:08:15.900 --> 00:08:19.300
+Então quando eu estou fazendo, tem também o delete by carry.
+
+112
+00:08:23.280 --> 00:08:31.560
+Eu vou especificar o que eu quero atualizar e a gente consegue como se fosse fazendo uma programação dentro do Elasticsearch.
+
+113
+00:08:32.440 --> 00:08:36.560
+Então, o que está aqui dentro desse source é chamado de painless.
+
+114
+00:08:36.560 --> 00:08:46.960
+E é uma linguagem de programação feita para que você possa fazer coisas dentro do próprio Elasticsearch
+
+115
+00:08:46.960 --> 00:08:51.280
+em algumas carries. Então, aqui eu estou programando para ele, falando assim,
+
+116
+00:08:51.280 --> 00:08:55.660
+no contexto.source, isso aqui vai retornar o documento
+
+117
+00:08:55.660 --> 00:08:59.220
+consultado aqui pela carry, e aí eu posso
+
+118
+00:08:59.220 --> 00:09:03.240
+colocar as informações conforme eu quiser. Então, a gente quer atualizar
+
+119
+00:09:03.240 --> 00:09:05.260
+o category name, o category description, as informações conforme eu quiser. Então, a gente quer atualizar o Category Name,
+
+120
+00:09:06.540 --> 00:09:07.800
+o Category Description,
+
+121
+00:09:08.620 --> 00:09:09.360
+o Is Active,
+
+122
+00:09:10.440 --> 00:09:10.980
+o Created At.
+
+123
+00:09:13.120 --> 00:09:13.700
+São essas informações que eu quero que sejam atualizadas.
+
+124
+00:09:16.280 --> 00:09:18.820
+Esse params vai carregar as informações que nós queremos posicionar.
+
+125
+00:09:19.400 --> 00:09:21.460
+Então, eu passo todas as informações aqui
+
+126
+00:09:21.460 --> 00:09:22.920
+e esse params vem daqui.
+
+127
+00:09:23.720 --> 00:09:28.840
+Então, esses valores que já estão sendo convertidos para o nosso formato de documento
+
+128
+00:09:28.840 --> 00:09:30.200
+estão sendo capturados aqui.
+
+129
+00:09:30.560 --> 00:09:30.960
+Beleza.
+
+130
+00:09:31.600 --> 00:09:35.200
+Ele está declarando aqui um erro de tipagem em relação ao que a gente está passando.
+
+131
+00:09:35.200 --> 00:09:37.760
+Eu vou fazer aqui um SN.
+
+132
+00:09:38.220 --> 00:09:44.700
+A gente pode olhar uma opção mais tarde para poder consertar isso aqui.
+
+133
+00:09:44.700 --> 00:09:44.820
+uma opção mais tarde para poder consertar isso aqui.
+
+134
+00:09:49.740 --> 00:09:49.900
+Às vezes essa lib do Logix.js vai sendo melhorada,
+
+135
+00:09:53.940 --> 00:09:54.000
+sempre tem alguns probleminhas, às vezes você tem que corrigir,
+
+136
+00:09:56.460 --> 00:09:57.520
+a gente já fez aqui alguns durante as aulas.
+
+137
+00:10:02.480 --> 00:10:03.660
+Então, está feito aqui, eu vou ter o meu result com esse API response.
+
+138
+00:10:06.140 --> 00:10:06.300
+A gente vai mexer mais com esse painless ainda,
+
+139
+00:10:09.460 --> 00:10:10.460
+mas aqui a gente tem uma linguagem bem próxima de um JavaScript.
+
+140
+00:10:14.700 --> 00:10:15.300
+Tem como até fazer ifs aqui, tem como fazer estruturas de repetição.
+
+141
+00:10:17.020 --> 00:10:17.120
+Então, a gente tem uma linguagem de programação,
+
+142
+00:10:19.940 --> 00:10:20.900
+mesmo para ter mais recursos avançados,
+
+143
+00:10:25.100 --> 00:10:29.200
+para poder até verificar, porque pode ter encontrado alguns registros, eu posso descartar aqui na minha atualização, é algo bem interessante
+
+144
+00:10:29.200 --> 00:10:33.100
+agora aqui para a gente poder ver se deu certo
+
+145
+00:10:33.100 --> 00:10:35.280
+a gente vai ter
+
+146
+00:10:35.280 --> 00:10:40.320
+aqui as informações, vai estar em BORI
+
+147
+00:10:40.320 --> 00:10:43.280
+ele não está
+
+148
+00:10:52.480 --> 00:11:09.000
+ele não está retornando, mas elas estão dentro em BORRY. Às vezes é complicado você não ter o autocomplete e lembrar de cabeça. Vamos fazer aqui o seguinte, vou rodar aqui. E aí, ele está chiando aqui comigo porque...
+
+149
+00:11:10.220 --> 00:11:17.920
+Se eu passar esse script, na verdade, para dentro do BORI, ele vai ser enviado também.
+
+150
+00:11:19.420 --> 00:11:31.300
+Então, se você era isso que tinha cometido de errado. Pior que era. Porque na versão mais nova, isso aqui e isso aqui ficam no primeiro nível.
+
+151
+00:11:33.440 --> 00:11:36.660
+Então agora vamos rodar o update aqui.
+
+152
+00:11:39.040 --> 00:11:39.840
+Beleza.
+
+153
+00:11:40.520 --> 00:11:53.080
+Então, agora eu consigo pegar aqui, updated, está vendo? Eu tenho bory updated igual a 1, que ele conseguiu atualizar um registro.
+
+154
+00:11:53.220 --> 00:12:00.980
+O total é o número de registros que ele encontrou na consulta. Então, ele encontrou 1 e conseguiu atualizar 1.
+
+155
+00:12:01.940 --> 00:12:08.240
+Então, aqui vai ser exatamente o if de
+
+156
+00:12:08.240 --> 00:12:13.760
+if boring updated for
+
+157
+00:12:13.760 --> 00:12:18.960
+diferente de 1. Então,
+
+158
+00:12:18.960 --> 00:12:24.840
+ou a gente pode até colocar nessa igual a zero, a gente está mexendo ali com id,
+
+159
+00:12:24.840 --> 00:12:28.240
+ele vai lançar o erro. Então agora esse nosso teste aqui tem que passar.
+
+160
+00:12:31.620 --> 00:12:38.580
+E aí, show de bola, passou. Então você vê que a forma como você trabalha com o rm, a forma como você
+
+161
+00:12:38.580 --> 00:12:45.080
+programa, muda o design, a gente quer de fato manter esse comportamento aqui do Not Found.
+
+162
+00:12:45.220 --> 00:12:53.540
+Então, a gente pode copiar esse mesmo método aqui, inclusive aqui para baixo também,
+
+163
+00:12:54.640 --> 00:13:03.180
+vou sobrescrever aqui, então nós temos o DeleteByCarry, vai ter o mesmo efeito,
+
+164
+00:13:09.500 --> 00:13:28.600
+vai ter o mesmo efeito, aqui vai ser mais simples, porque eu coloco id.id, eu não tenho que passar script nesse caso, tem o refresh e aqui vai ser deleted, se deleted é igual então ele não conseguiu encontrar o registro
+
+165
+00:13:28.600 --> 00:13:29.720
+mais simples né
+
+166
+00:13:29.720 --> 00:13:32.440
+maravilha, então agora vamos
+
+167
+00:13:32.440 --> 00:13:34.440
+ver aqui
+
+168
+00:13:34.440 --> 00:13:36.460
+quando ele tem que lançar um erro ao excluir
+
+169
+00:13:36.460 --> 00:13:38.400
+a gente passa aqui um id
+
+170
+00:13:38.400 --> 00:13:40.720
+inexistente e que na hora de excluir
+
+171
+00:13:40.720 --> 00:13:42.480
+depois a gente consulta ali pra ver
+
+172
+00:13:42.480 --> 00:13:43.480
+se aquele registro
+
+173
+00:13:43.480 --> 00:13:47.860
+foi retornado nu pelo repositório. Maravilha!
+
+174
+00:13:47.980 --> 00:13:50.780
+Então conseguimos fazer os nossos dois últimos métodos.
+
+175
+00:13:51.960 --> 00:13:55.700
+E eu vou até alinhar novamente aqui o repositório e ver se não tem nada
+
+176
+00:13:55.700 --> 00:13:57.700
+aqui que...
+
+177
+00:14:01.700 --> 00:14:03.800
+está sobrando. Então conseguimos fazer
+
+178
+00:14:03.800 --> 00:14:06.460
+todos os métodos aqui.
+
+179
+00:14:07.520 --> 00:14:09.180
+Se tem algum problema ainda.
+
+180
+00:14:11.540 --> 00:14:14.240
+Tem esse result aqui que não tá sendo utilizado.
+
+181
+00:14:14.840 --> 00:14:17.920
+Ah, sim. Isso aqui é apenas uma melhoria.
+
+182
+00:14:17.920 --> 00:14:19.920
+Eu posso até rodar aqui por precaução.
+
+183
+00:14:21.300 --> 00:14:22.920
+O npx.tsc.
+
+184
+00:14:24.360 --> 00:14:28.460
+Menos menos no emit, talvez tenha algum erro ainda de
+
+185
+00:14:28.460 --> 00:14:36.620
+typescript que está sobrando aqui, aí são os dois arquivos de teste end to end
+
+186
+00:14:36.620 --> 00:14:42.240
+então maravilha, vamos rodar aqui todos os nossos testes
+
+187
+00:14:44.880 --> 00:14:47.780
+aqui o de repositório, ele demorou um pouquinho mais
+
+188
+00:14:47.780 --> 00:14:52.000
+obviamente porque tem que conectar com o banco de dados, então todos os nossos testes estão passando
+
+189
+00:14:52.000 --> 00:14:56.040
+conseguimos fazer o repositório, agora que a gente já tem todo esse conhecimento
+
+190
+00:14:56.040 --> 00:14:58.960
+formado no último curso que nós fizemos
+
+191
+00:14:58.960 --> 00:15:03.540
+a questão dos testes também, a gente já sabe trabalhar com o domínio
+
+192
+00:15:03.540 --> 00:15:06.100
+de design, fica mais fácil.
+
+193
+00:15:09.260 --> 00:15:09.380
+Mas a gente vai tratar agora no próximo capítulo.
+
+194
+00:15:12.640 --> 00:15:13.140
+Tenho certeza que muitas pessoas vão gostar muito.
+
+195
+00:15:16.220 --> 00:15:16.340
+Outras já conhecem e queriam esse assunto.
+
+196
+00:15:19.620 --> 00:15:20.120
+Estou trazendo ele como uma novidade, que é o teste containers.
+
+197
+00:15:23.680 --> 00:15:25.180
+A gente vai mudar muito a dinâmica dos nossos testes em relação ao Elasticsearch. Então pessoal, vamos seguir nossa saga.
+
+198
+00:15:25.300 --> 00:15:25.700
+É isso aí.
+
+199
+00:15:26.340 --> 00:15:27.000
+E
+

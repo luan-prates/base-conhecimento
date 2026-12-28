@@ -1,0 +1,790 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:01.500
+Salve, Daz, beleza?
+
+2
+00:00:01.640 --> 00:00:03.500
+Continuamos a nossa saga aqui no nosso CodeFlix,
+
+3
+00:00:03.640 --> 00:00:04.900
+nosso time do catálogo.
+
+4
+00:00:05.040 --> 00:00:08.500
+Depois de a gente configurar o KeyCloak na aula anterior,
+
+5
+00:00:09.000 --> 00:00:13.000
+criar ali um usuário e conseguir gerar um token JWT a partir dele,
+
+6
+00:00:13.140 --> 00:00:15.000
+o nosso KeyCloak já está funcionando,
+
+7
+00:00:15.400 --> 00:00:19.400
+eu quero que você entenda como que a gente vai usar esse token,
+
+8
+00:00:19.540 --> 00:00:23.300
+como que nós vamos validar a autenticação
+
+9
+00:00:24.200 --> 00:00:26.000
+para que a gente possa seguir com o processo.
+
+10
+00:00:26.140 --> 00:00:27.300
+Então, bora lá.
+
+11
+00:00:27.440 --> 00:00:29.800
+Só para relembrar o que a gente fez na última aula,
+
+12
+00:00:30.240 --> 00:00:34.460
+nós geramos aqui um Docker Compose do KeyCloak,
+
+13
+00:00:35.260 --> 00:00:38.460
+bem simples, não tem preocupação nenhuma com banco de dados.
+
+14
+00:00:39.600 --> 00:00:41.260
+E aqui com o REST Client,
+
+15
+00:00:42.500 --> 00:00:46.460
+criamos uma requisição para poder gerar novos tokens,
+
+16
+00:00:46.600 --> 00:00:50.360
+e a gente acabou utilizando o HostDocker interno,
+
+17
+00:00:50.860 --> 00:00:55.560
+que é o endereço único para que os containers possam se comunicar.
+
+18
+00:00:55.800 --> 00:00:58.860
+Uma vez que eu estou usando o DevContainer do VS Code,
+
+19
+00:00:59.120 --> 00:01:00.920
+ele está fazendo a requisição,
+
+20
+00:01:01.160 --> 00:01:06.120
+antes de ele fazer a requisição fora do ambiente do container,
+
+21
+00:01:06.420 --> 00:01:09.220
+ele está fazendo a requisição para dentro do ambiente do container
+
+22
+00:01:09.360 --> 00:01:10.520
+e colocar o host, ele não sai,
+
+23
+00:01:10.660 --> 00:01:13.720
+ele não consegue se comunicar com o KeyCloak,
+
+24
+00:01:13.860 --> 00:01:18.120
+por isso que eu fiz essa habilitação de colocar o HostDocker interno,
+
+25
+00:01:18.260 --> 00:01:21.460
+eu fiz aqui tanto no Dev quanto no Compostal Commit
+
+26
+00:01:21.600 --> 00:01:25.220
+para vocês poderem pegar as modificações que foram simples.
+
+27
+00:01:25.780 --> 00:01:29.280
+Então, uma vez que a gente tem posse desse token JWT,
+
+28
+00:01:29.420 --> 00:01:30.880
+vamos dar uma olhadinha
+
+29
+00:01:33.180 --> 00:01:35.580
+no que a gente tem exatamente nesse token.
+
+30
+00:01:35.720 --> 00:01:39.780
+Eu vou inspecioná-lo com a famosa ferramenta JWT.io.
+
+31
+00:01:40.820 --> 00:01:45.180
+Então, ao jogar aqui, nós temos a primeira parte, que é o header,
+
+32
+00:01:45.980 --> 00:01:48.880
+que nós temos informações sobre qual tipo de token,
+
+33
+00:01:49.020 --> 00:01:52.480
+que nós temos outras variações do JWT,
+
+34
+00:01:52.880 --> 00:01:55.740
+e qual é o algoritmo de criptografia.
+
+35
+00:01:55.880 --> 00:02:01.080
+Isso aqui muda muito a forma como a gente vai trabalhar com esse token,
+
+36
+00:02:01.220 --> 00:02:02.820
+mas daqui a pouco a gente volta aqui.
+
+37
+00:02:03.140 --> 00:02:05.480
+Aí tem o payload, que é bem grande,
+
+38
+00:02:05.620 --> 00:02:08.620
+porque é um token, vou colocar assim, de respeito,
+
+39
+00:02:08.740 --> 00:02:10.220
+ele tem informações,
+
+40
+00:02:12.580 --> 00:02:15.520
+no mínimo, vamos colocar assim, não são completas,
+
+41
+00:02:15.640 --> 00:02:18.380
+porque isso depende de como você vai configurar
+
+42
+00:02:20.540 --> 00:02:22.320
+as informações de autenticação,
+
+43
+00:02:22.320 --> 00:02:25.280
+você pode aumentar o nível de segurança e outras coisas mais,
+
+44
+00:02:25.420 --> 00:02:28.580
+mas aqui ele tem informações mínimas, básicas,
+
+45
+00:02:28.720 --> 00:02:30.580
+para poder garantir segurança.
+
+46
+00:02:30.860 --> 00:02:35.980
+Tem o tempo de expiração do token, tem quem fez a emissão dele,
+
+47
+00:02:36.980 --> 00:02:40.780
+aqui está o nome do client que nós criamos na aula anterior,
+
+48
+00:02:40.920 --> 00:02:42.880
+para poder fazer a autenticação.
+
+49
+00:02:43.780 --> 00:02:47.420
+Aqui nessa parte, nós temos as permissões do usuário
+
+50
+00:02:47.560 --> 00:02:49.780
+em relação ao painel administrativo,
+
+51
+00:02:49.780 --> 00:02:53.520
+o que ele pode fazer no Kiklow, e outras permissões também.
+
+52
+00:02:53.640 --> 00:02:55.720
+E aqui a gente vai acabar adicionando
+
+53
+00:02:56.920 --> 00:03:00.080
+a permissão administrativa do nosso Codefix,
+
+54
+00:03:00.220 --> 00:03:02.780
+somente se ele tiver essa permissão que ele vai poder acessar,
+
+55
+00:03:02.920 --> 00:03:06.840
+e daqui para baixo nós temos informações específicas do usuário,
+
+56
+00:03:06.980 --> 00:03:09.740
+como o ID dele lá dentro do Kiklow,
+
+57
+00:03:09.880 --> 00:03:13.180
+o nome de usuário, e-mail e tudo mais.
+
+58
+00:03:13.580 --> 00:03:17.780
+E aqui abaixo, como funciona esse algoritmo criptográfico.
+
+59
+00:03:18.580 --> 00:03:21.440
+Então, eu consigo lidar com esse token aqui
+
+60
+00:03:21.580 --> 00:03:23.580
+se eu quisesse extrair as informações?
+
+61
+00:03:23.720 --> 00:03:29.920
+Sim, o token JWT são três pedaços que estão codificados com o Base64.
+
+62
+00:03:31.720 --> 00:03:34.780
+Então, qualquer pessoa consegue extrair essas informações,
+
+63
+00:03:34.920 --> 00:03:36.780
+ela só não consegue verificar
+
+64
+00:03:37.720 --> 00:03:41.280
+e esse token realmente foi emitido pelo Kiklow,
+
+65
+00:03:42.080 --> 00:03:47.180
+porque a princípio nós não temos a chave criptográfica aqui,
+
+66
+00:03:47.580 --> 00:03:50.440
+mas pelo tipo de algoritmo de criptografia
+
+67
+00:03:50.580 --> 00:03:53.320
+que o Kiklow utiliza por padrão, isso aqui vai ser muito benéfico
+
+68
+00:03:53.440 --> 00:03:55.280
+para que a gente não precise dele
+
+69
+00:03:55.420 --> 00:03:58.980
+para poder validar se esse token é válido ou não.
+
+70
+00:03:59.640 --> 00:04:02.920
+Se a gente estivesse utilizando, porque existem vários aqui,
+
+71
+00:04:03.040 --> 00:04:06.640
+se eu estivesse utilizando, por exemplo, o HS256,
+
+72
+00:04:07.040 --> 00:04:08.580
+que é apenas uma chave,
+
+73
+00:04:08.940 --> 00:04:13.020
+aí complica, porque quem tem posse dessa chave
+
+74
+00:04:13.080 --> 00:04:17.580
+consegue tanto verificar se o token foi emitido por essa própria chave
+
+75
+00:04:17.960 --> 00:04:19.460
+e emitir novos tokens.
+
+76
+00:04:19.980 --> 00:04:22.920
+Então, se a gente usasse esse que é muito utilizado
+
+77
+00:04:23.060 --> 00:04:26.520
+para mostrar exemplos ou para aplicações menores,
+
+78
+00:04:27.560 --> 00:04:33.260
+a gente estaria abrindo brechas de vulnerabilidade,
+
+79
+00:04:33.380 --> 00:04:39.560
+porque eu estaria compartilhando essa chave
+
+80
+00:04:40.020 --> 00:04:42.380
+com os meus microserviços,
+
+81
+00:04:42.380 --> 00:04:45.520
+mas ao utilizar o RS256,
+
+82
+00:04:45.940 --> 00:04:48.020
+nós vamos ter aqui uma chave assimétrica,
+
+83
+00:04:48.140 --> 00:04:49.740
+o que vai gerar um certificado
+
+84
+00:04:50.420 --> 00:04:53.140
+que vai ter a parte pública e a privada.
+
+85
+00:04:53.820 --> 00:04:58.240
+A parte privada desse certificado vai ficar em posse somente do Kiklow,
+
+86
+00:04:58.380 --> 00:05:00.840
+porque ele que emite esses novos tokens,
+
+87
+00:05:01.380 --> 00:05:04.640
+então ninguém vai conseguir emitir novos a não ser ele,
+
+88
+00:05:05.180 --> 00:05:07.840
+e o público pode ficar qualquer um, pode vazar,
+
+89
+00:05:08.180 --> 00:05:10.940
+a única coisa que vão conseguir fazer
+
+90
+00:05:10.940 --> 00:05:15.380
+é ver se um token foi gerado pela chave privada,
+
+91
+00:05:15.900 --> 00:05:17.900
+se tem como ter essa garantia.
+
+92
+00:05:18.340 --> 00:05:20.880
+Então, em posse dessa chave pública,
+
+93
+00:05:21.180 --> 00:05:25.380
+eu consigo validar a autenticidade desse token.
+
+94
+00:05:25.600 --> 00:05:27.280
+Claro que para poder validar a autenticação,
+
+95
+00:05:27.400 --> 00:05:30.180
+posso verificar outras informações aqui também,
+
+96
+00:05:30.300 --> 00:05:32.480
+mas a primeira informação é essa,
+
+97
+00:05:32.600 --> 00:05:36.300
+a verificação mais primordial.
+
+98
+00:05:36.580 --> 00:05:38.180
+Então, o que a gente vai acabar fazendo
+
+99
+00:05:38.420 --> 00:05:41.420
+é pegando essa chave pública
+
+100
+00:05:42.120 --> 00:05:44.720
+e colocando no Nest,
+
+101
+00:05:45.120 --> 00:05:46.980
+e ele vai conseguir receber o token
+
+102
+00:05:47.120 --> 00:05:49.840
+e não tem que fazer nenhuma comunicação com o Kiklow,
+
+103
+00:05:49.980 --> 00:05:51.040
+que seria muito ruim.
+
+104
+00:05:51.480 --> 00:05:55.380
+A cada nova request, ele tem que fazer uma requisição HTTP
+
+105
+00:05:55.520 --> 00:05:57.540
+para poder fazer uma validação.
+
+106
+00:05:57.680 --> 00:05:58.920
+Eu tenho isso no...
+
+107
+00:05:59.480 --> 00:06:01.180
+Eu tenho um endpoint que eu posso utilizar?
+
+108
+00:06:01.320 --> 00:06:04.780
+Sim, tem um endpoint de user info,
+
+109
+00:06:04.920 --> 00:06:07.220
+eu posso passar o token e fazer essa verificação,
+
+110
+00:06:07.680 --> 00:06:11.080
+mas aí iria gerar problemas como dupla latência
+
+111
+00:06:12.260 --> 00:06:14.880
+e diminuir a carga de requisições que eu estou recebendo,
+
+112
+00:06:15.020 --> 00:06:17.980
+porque vai demorar muito mais as minhas respostas.
+
+113
+00:06:18.920 --> 00:06:21.380
+Nós temos um cenário mais complexo,
+
+114
+00:06:21.980 --> 00:06:23.080
+que seria...
+
+115
+00:06:23.860 --> 00:06:25.220
+Espera aí, eu pego cada...
+
+116
+00:06:25.480 --> 00:06:27.280
+Então, eu pego esse certificado público
+
+117
+00:06:27.420 --> 00:06:29.220
+e passo para os meus microserviços,
+
+118
+00:06:29.360 --> 00:06:31.760
+mas e se acontecer desse precisar mudar,
+
+119
+00:06:31.880 --> 00:06:34.180
+por acontecer alguma outra questão,
+
+120
+00:06:34.520 --> 00:06:37.180
+e isso é legítimo?
+
+121
+00:06:38.220 --> 00:06:41.780
+Então, se eu tiver uma malha muito grande de microserviços ali,
+
+122
+00:06:42.080 --> 00:06:45.980
+fica complicado também replicar isso para todo mundo,
+
+123
+00:06:46.120 --> 00:06:47.760
+ter que reiniciar todo mundo.
+
+124
+00:06:48.080 --> 00:06:50.260
+Aí nós podemos utilizar aquele pattern
+
+125
+00:06:50.380 --> 00:06:51.880
+muito conhecido com microserviços,
+
+126
+00:06:52.020 --> 00:06:53.060
+que é o API gate.
+
+127
+00:06:53.180 --> 00:06:56.120
+Nós temos muito material aqui no Full Cycle.
+
+128
+00:06:56.260 --> 00:06:58.060
+Eu poderia colocar ali um API gate
+
+129
+00:06:58.180 --> 00:07:01.020
+que se conecta com o Kiklow.
+
+130
+00:07:01.520 --> 00:07:03.920
+Então, toda requisição que está chegando,
+
+131
+00:07:03.980 --> 00:07:05.480
+toda requisição que é feita,
+
+132
+00:07:06.660 --> 00:07:09.080
+passa pelo API gate,
+
+133
+00:07:09.220 --> 00:07:11.660
+e ele trata de fazer essa validação.
+
+134
+00:07:12.020 --> 00:07:15.560
+Então, o nosso microserviço não precisa
+
+135
+00:07:16.080 --> 00:07:19.120
+se preocupar com a verificação da autenticidade do token.
+
+136
+00:07:19.260 --> 00:07:20.260
+Ele recebe esse token,
+
+137
+00:07:20.380 --> 00:07:22.660
+pode verificar aqui outras informações,
+
+138
+00:07:22.860 --> 00:07:26.180
+mas ele sabe que se ele está recebendo aqui o token,
+
+139
+00:07:26.460 --> 00:07:28.060
+está tudo ok, está tudo certo.
+
+140
+00:07:28.360 --> 00:07:33.380
+E aí, como nós temos aqui um servidor de Open End Connect,
+
+141
+00:07:33.920 --> 00:07:37.680
+o Kiklow expõe um endpoint
+
+142
+00:07:37.820 --> 00:07:39.780
+em que esse certificado público,
+
+143
+00:07:39.920 --> 00:07:42.380
+isso é público,
+
+144
+00:07:43.220 --> 00:07:46.060
+ele expõe esse endpoint lá que tem o certificado público,
+
+145
+00:07:46.180 --> 00:07:47.620
+o API gate se conecta,
+
+146
+00:07:48.060 --> 00:07:51.460
+e ela fica sempre vendo ali se tem novas informações e tal.
+
+147
+00:07:51.580 --> 00:07:54.220
+Ela sabe como o Kiklow está se comportando
+
+148
+00:07:54.360 --> 00:07:59.820
+para que ela faça esse papel de verificação do token,
+
+149
+00:07:59.960 --> 00:08:01.880
+pode fazer outras verificações também.
+
+150
+00:08:01.980 --> 00:08:04.620
+Então, dê uma olhada nos dois módulos
+
+151
+00:08:04.740 --> 00:08:06.440
+que a gente tem no curso de API Gateway
+
+152
+00:08:06.580 --> 00:08:09.340
+e de API Gateway com Kong e Kubernetes,
+
+153
+00:08:09.640 --> 00:08:11.820
+que mostra também como utilizar o Kiklow
+
+154
+00:08:11.940 --> 00:08:13.740
+para poder fazer essa autenticação.
+
+155
+00:08:15.640 --> 00:08:17.820
+Então, nós temos várias formas de trabalhar com isso,
+
+156
+00:08:17.940 --> 00:08:20.480
+nós vamos trabalhar justamente colocando
+
+157
+00:08:21.240 --> 00:08:24.140
+o certificado público ali no nest.
+
+158
+00:08:24.780 --> 00:08:27.380
+Onde que esses certificados do Kiklow ficam?
+
+159
+00:08:27.520 --> 00:08:29.980
+Você vai aqui em Settings, aí tem uma aba bem grande,
+
+160
+00:08:30.040 --> 00:08:31.780
+eu acho que vou reduzir um pouquinho,
+
+161
+00:08:31.920 --> 00:08:33.140
+só para poder ficar um pouco melhor,
+
+162
+00:08:33.280 --> 00:08:36.540
+senão o layout vai ficar muito quebrado aqui.
+
+163
+00:08:37.640 --> 00:08:40.440
+Então, aqui nós temos essas configurações
+
+164
+00:08:42.320 --> 00:08:43.980
+das chaves criptográficas.
+
+165
+00:08:44.120 --> 00:08:48.880
+Então, olha só, está vendo esse RS-256 aqui?
+
+166
+00:08:49.020 --> 00:08:53.880
+É justamente o nosso certificado.
+
+167
+00:08:54.480 --> 00:08:57.820
+Então, eu tenho a parte pública,
+
+168
+00:08:58.460 --> 00:08:59.960
+que é esse certificado aqui,
+
+169
+00:09:00.080 --> 00:09:03.880
+então, eu poderia jogar ele para cá.
+
+170
+00:09:05.480 --> 00:09:07.280
+E tenho a parte privada,
+
+171
+00:09:07.420 --> 00:09:09.480
+que é onde está esse certificate aqui.
+
+172
+00:09:11.680 --> 00:09:13.560
+E aí, o certificado é um pouquinho maior.
+
+173
+00:09:15.080 --> 00:09:16.360
+Então, eu joguei para cá.
+
+174
+00:09:19.320 --> 00:09:21.020
+Vamos tentar pegar um novo token.
+
+175
+00:09:21.720 --> 00:09:23.720
+Eu acredito que tenha que jogar
+
+176
+00:09:24.780 --> 00:09:26.560
+um header ali nesse certificado,
+
+177
+00:09:26.620 --> 00:09:31.700
+mas vamos brincar de jogar esse novo token aqui.
+
+178
+00:09:34.820 --> 00:09:36.500
+Para ver se ele vai validar.
+
+179
+00:09:37.160 --> 00:09:39.860
+A gente tem que passar aqui um header
+
+180
+00:09:40.460 --> 00:09:43.700
+com aquele certificado, como é multilinha,
+
+181
+00:09:43.820 --> 00:09:49.060
+você tem que passar aqui um begin certificate.
+
+182
+00:09:52.160 --> 00:09:55.500
+E aqui no final vem o end.
+
+183
+00:09:57.560 --> 00:10:04.620
+Eu não lembro de cabeça exatamente
+
+184
+00:10:04.760 --> 00:10:06.300
+como que a gente passa essas informações,
+
+185
+00:10:06.420 --> 00:10:08.120
+mas a gente vai acabar mexendo com isso.
+
+186
+00:10:08.260 --> 00:10:10.600
+Mas para verificar se esse token aqui é válido,
+
+187
+00:10:10.720 --> 00:10:11.900
+eu passo esses dois.
+
+188
+00:10:13.660 --> 00:10:15.960
+Tem que ter a posse dos dois certificados.
+
+189
+00:10:16.100 --> 00:10:19.400
+A questão é que nós, como Néstima,
+
+190
+00:10:19.520 --> 00:10:22.200
+vamos ter acesso apenas ao certificado público.
+
+191
+00:10:22.460 --> 00:10:24.120
+Então, eu vou conseguir apenas ver
+
+192
+00:10:24.260 --> 00:10:26.460
+se ele foi emitido pelo QCloak.
+
+193
+00:10:26.600 --> 00:10:27.960
+Porque a gente pegou isso de lá.
+
+194
+00:10:28.100 --> 00:10:30.060
+Principalmente o QCloak vai conseguir gerar
+
+195
+00:10:30.400 --> 00:10:32.000
+novos tokens, pessoal.
+
+196
+00:10:32.800 --> 00:10:35.560
+Então, vamos seguindo a nossa saga.
+
+197
+00:10:35.700 --> 00:10:37.800
+É isso aí. Até a próxima.
+

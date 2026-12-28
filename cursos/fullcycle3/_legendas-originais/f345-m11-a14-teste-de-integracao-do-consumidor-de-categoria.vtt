@@ -1,0 +1,1122 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.640
+Salve, Daz, beleza? Continuamos a saga aqui na nossa API do catálogo.
+
+2
+00:00:04.200 --> 00:00:09.220
+Agora nós vamos ver o mesmo teste envolvendo o consumidor de categoria,
+
+3
+00:00:09.560 --> 00:00:14.480
+mas subindo tudo o que é necessário para poder testar, na verdade, tudo o que é necessário.
+
+4
+00:00:14.680 --> 00:00:18.500
+Se a gente fosse colocar no último teste, a gente subiu tudo o que é necessário.
+
+5
+00:00:18.580 --> 00:00:22.700
+Nós vamos subir todos os serviços envolvidos com o consumidor.
+
+6
+00:00:23.180 --> 00:00:28.040
+Esse vai ser um teste end-to-end completo, porque ele vai subir
+
+7
+00:00:28.040 --> 00:00:32.040
+além do Elasticsearch, o Kafka, o Kafka Connect, o Schema
+
+8
+00:00:32.040 --> 00:00:35.880
+Registries, o Keeper, ele vai subir tudo e a gente vai ter a
+
+9
+00:00:35.880 --> 00:00:39.880
+possibilidade ali de testar com o evento vindo de fato
+
+10
+00:00:39.880 --> 00:00:43.340
+depois de uma inserção ali no MySQL. Então,
+
+11
+00:00:44.040 --> 00:00:45.260
+bora aqui para o código.
+
+12
+00:00:45.520 --> 00:00:48.240
+Eu já tinha incluído, você tinha visto isso aqui na última aula, né?
+
+13
+00:00:48.260 --> 00:00:51.040
+Então, esse teste All Services,
+
+14
+00:00:51.180 --> 00:00:53.580
+depois eu vou até colocar ele como Skip,
+
+15
+00:00:53.580 --> 00:00:58.080
+porque a gente não vai rodar esse teste ali no CI, né?
+
+16
+00:01:01.380 --> 00:01:03.640
+Teste que vai ter uma carga muito grande.
+
+17
+00:01:04.360 --> 00:01:06.960
+Então, ele vai fazer a mesma coisa que eu falei,
+
+18
+00:01:07.160 --> 00:01:10.500
+mas o setup do Kafka vai ter duas configurações.
+
+19
+00:01:11.360 --> 00:01:16.360
+Então, aqui nós podemos passar se é para subir o schema registry
+
+20
+00:01:16.360 --> 00:01:18.520
+e se também é para subir o Kafka Connect.
+
+21
+00:01:19.200 --> 00:01:20.640
+Então, depois daquela lógica do before,
+
+22
+00:01:20.640 --> 00:01:22.680
+na hora que ele criar aqui o Kafka,
+
+23
+00:01:23.580 --> 00:01:28.220
+se tiver o schema registry, então ele vai fazer um try start container
+
+24
+00:01:28.220 --> 00:01:32.220
+para poder fazer um generic container,
+
+25
+00:01:32.420 --> 00:01:36.500
+não tem nada específico ali do test containers
+
+26
+00:01:36.500 --> 00:01:38.100
+para poder subir um schema registry,
+
+27
+00:01:38.220 --> 00:01:40.720
+então quando você não tem, você usa o generic container.
+
+28
+00:01:41.760 --> 00:01:48.020
+Eu estou utilizando a mesma imagem que está ali no docker-compose, quero reusar, aí tem que adicionar essas
+
+29
+00:01:48.020 --> 00:01:52.180
+três variáveis aqui, o nome do host do schema registry
+
+30
+00:01:52.180 --> 00:01:55.840
+e qual é o endereço do Kafka. Como eu já subi o Kafka aqui,
+
+31
+00:01:56.380 --> 00:02:00.020
+eu consigo pegar o host dele e qual é a
+
+32
+00:02:00.020 --> 00:02:04.100
+porta que está mapeada para poder montar o meu endereço.
+
+33
+00:02:04.240 --> 00:02:06.700
+Então, no caso aqui, ele pega o host que seja
+
+34
+00:02:06.700 --> 00:02:12.020
+Kafka na porta 9093 ou qualquer coisa que for.
+
+35
+00:02:13.160 --> 00:02:15.860
+Mas no caso aqui, como ele está rodando dentro dos
+
+36
+00:02:15.860 --> 00:02:19.480
+próprios containers, a gente não está rodando na
+
+37
+00:02:19.480 --> 00:02:23.920
+993 dentro do container. A gente só está
+
+38
+00:02:23.920 --> 00:02:31.400
+mapeando ela para fora. Aqui é só para ele poder pegar a porta, e pode ser qualquer porta que ele está rodando lá para dentro.
+
+39
+00:02:31.400 --> 00:02:44.060
+A gente já falou disso lá na configuração com o Elasticsearch. Aí eu exponho aqui a porta na minha máquina, 8082, para que a gente não suba mais de um container.
+
+40
+00:02:44.100 --> 00:02:47.920
+para que a gente não suba mais de um container e dentro do container é padrão 8081, então ele faz aqui o start
+
+41
+00:02:47.920 --> 00:02:52.180
+e armazena essa variável, aí eu vejo se eu quero
+
+42
+00:02:52.180 --> 00:02:56.580
+colocar o connect, o connect vai depender do schema registry, então lança o erro
+
+43
+00:02:56.580 --> 00:03:00.300
+se eu passar só um true no connect e não passar o schema registry
+
+44
+00:03:00.300 --> 00:03:04.100
+ele tem que lançar uma exceção, e aí vem o
+
+45
+00:03:04.100 --> 00:03:10.880
+Kafka connect, que na verdade não é complexo, mas tem muitas configurações.
+
+46
+00:03:11.060 --> 00:03:20.820
+Então eu passo ali a imagem a mesma que está lá no Docker Compose, eu quero reusar, aí a porta interna dele que é 883, expondo para 884.
+
+47
+00:03:21.980 --> 00:03:28.040
+E aí vem as variáveis, eu tenho que expor aqui o Kafka, a mesma linha que está ali com o schema registry eu passo aqui.
+
+48
+00:03:29.260 --> 00:03:36.360
+Nós temos que passar também o schema registry, então a montagem como foi feita do Kafka.
+
+49
+00:03:36.360 --> 00:03:44.280
+E aqui vai ter uma diferença, vamos pegar aqui o docker-compose do Kafka.
+
+50
+00:03:44.280 --> 00:03:46.780
+compose do Kafka.
+
+51
+00:03:52.040 --> 00:03:52.620
+Nós mudamos o comando inicial para poder fazer a instalação daquele plugin do Debezian,
+
+52
+00:03:57.240 --> 00:04:02.380
+usando aqui o Confluent Hub que está dentro da imagem do Kafka Connect. Então, a gente está fazendo ela exatamente aqui.
+
+53
+00:04:03.020 --> 00:04:10.100
+Então, essa linha, bash-c, e depois, como eu mudei o command,
+
+54
+00:04:10.200 --> 00:04:13.760
+eu tenho que continuar rodando ali, o Kafka Connect é rodado a partir dessa linha,
+
+55
+00:04:14.360 --> 00:04:19.860
+e aí ele faz o sleep infinity ali para que a gente mantenha o container de pé.
+
+56
+00:04:19.860 --> 00:04:27.200
+E aqui nós temos uma linha, que isso aqui é um conceito do próprio teste containers,
+
+57
+00:04:27.320 --> 00:04:33.120
+porque vamos imaginar o seguinte, eu estou rodando o Kafka Connect,
+
+58
+00:04:33.300 --> 00:04:41.180
+o Schema Registry veio antes, mas como que eu vou saber que o Schema Registry está ok?
+
+59
+00:04:41.720 --> 00:04:47.860
+A gente só consegue saber isso lá com o Docker Compose trabalhando com health check.
+
+60
+00:04:50.600 --> 00:05:05.100
+Então, tenho aqui o health check, que vai ser na verdade o health check do schema registry, até não tem, mas a gente poderia ter um schema registry do, um health check do
+
+61
+00:05:05.100 --> 00:05:06.660
+no schema registry
+
+62
+00:05:06.660 --> 00:05:12.720
+pra colocar aqui no depends on, né, posso poder colocar
+
+63
+00:05:12.720 --> 00:05:15.980
+que aqui nós estamos só pegando
+
+64
+00:05:15.980 --> 00:05:19.240
+o gancho do serviço ter iniciado
+
+65
+00:05:19.240 --> 00:05:20.580
+mas eu poderia
+
+66
+00:05:20.580 --> 00:05:23.680
+esperar que o schema registry tivesse
+
+67
+00:05:23.680 --> 00:05:26.300
+subido completamente, então aqui seria
+
+68
+00:05:26.300 --> 00:05:27.740
+service health, né?
+
+69
+00:05:28.460 --> 00:05:30.760
+Então, eu posso ter aqui um container
+
+70
+00:05:30.760 --> 00:05:32.160
+que iniciou, que é o
+
+71
+00:05:32.160 --> 00:05:36.420
+cadê o meu container do
+
+72
+00:05:36.420 --> 00:05:39.200
+aqui? Que é o schema registry
+
+73
+00:05:39.200 --> 00:05:40.640
+mas ele ainda não tá pronto
+
+74
+00:05:40.640 --> 00:05:42.600
+então essa estratégia aqui
+
+75
+00:05:42.600 --> 00:05:43.880
+está fazendo o seguinte
+
+76
+00:05:43.880 --> 00:05:46.200
+eu quero
+
+77
+00:05:46.200 --> 00:05:47.920
+que você olhe
+
+78
+00:05:47.920 --> 00:05:51.560
+um barra
+
+79
+00:05:51.560 --> 00:05:54.100
+connectors na porta 8083
+
+80
+00:05:54.100 --> 00:05:56.040
+e espere esse
+
+81
+00:05:56.040 --> 00:05:57.760
+tempo aqui para
+
+82
+00:05:57.760 --> 00:06:00.320
+dizer que ele não conseguiu
+
+83
+00:06:00.320 --> 00:06:03.660
+se comunicar.
+
+84
+00:06:03.900 --> 00:06:06.120
+Essa estratégia aqui é uma estratégia que eu estou
+
+85
+00:06:06.120 --> 00:06:10.040
+esperando para que esse container do Kafka Connect inicie somente quando
+
+86
+00:06:10.040 --> 00:06:14.020
+ele fazer a chamada para a barra connectors, que é justamente
+
+87
+00:06:14.020 --> 00:06:18.380
+o esquema registry. Então, esse await
+
+88
+00:06:18.380 --> 00:06:21.920
+strategy aqui, eu posso passar várias estratégias
+
+89
+00:06:21.920 --> 00:06:26.420
+para poder esperar que outros containers, outras coisas estejam preparadas.
+
+90
+00:06:26.520 --> 00:06:28.140
+Eu posso não só esperar que outros containers,
+
+91
+00:06:28.300 --> 00:06:30.720
+mas outras coisas também da aplicação.
+
+92
+00:06:31.100 --> 00:06:33.660
+Beleza, então depois de ter subido tudo isso aqui,
+
+93
+00:06:34.320 --> 00:06:37.560
+aí eu tenho a instância do Kafka Connect,
+
+94
+00:06:37.560 --> 00:06:40.300
+e aí a gente retorna aquelas variáveis ali.
+
+95
+00:06:40.540 --> 00:06:43.720
+Então, aqui nós vamos ter então,
+
+96
+00:06:43.860 --> 00:06:48.600
+o helper vai subir tudo que é necessário, mas mas além disso nós estamos trabalhando com o MySQL.
+
+97
+00:06:49.280 --> 00:06:53.620
+E também já tem um pacote do test containers para poder brincar com o MySQL.
+
+98
+00:06:54.260 --> 00:06:59.440
+Você recebe o MySQL container e a instância iniciada, o startMySQL container.
+
+99
+00:07:00.160 --> 00:07:06.480
+Então nós estamos subindo aqui uma instância de MySQL, aqui eu não coloquei aquele try start container, né?
+
+100
+00:07:07.240 --> 00:07:11.360
+Poderia colocar para ele não iniciar vários,
+
+101
+00:07:11.460 --> 00:07:12.580
+aqui é só um exemplo, né?
+
+102
+00:07:12.820 --> 00:07:15.360
+Você pode melhorar conforme você quiser.
+
+103
+00:07:15.360 --> 00:07:20.940
+Eu subo uma imagem com a mesma versão que a gente estava utilizando lá na outra aplicação,
+
+104
+00:07:21.460 --> 00:07:26.320
+coloco lá aquela opção do password nativo, server ID e os logs binários,
+
+105
+00:07:26.400 --> 00:07:27.480
+senão a gente não consegue trabalhar.
+
+106
+00:07:28.460 --> 00:07:33.120
+Eu estou utilizando aqui o TempoFS para poder acelerar, a gente já falou sobre isso,
+
+107
+00:07:33.280 --> 00:07:36.520
+então ele vai colocar todo o storage ali em memória e fica bem mais rápido.
+
+108
+00:07:36.520 --> 00:07:40.840
+Aí tem a senha aqui que é root e a exposição da porta.
+
+109
+00:07:40.980 --> 00:07:53.860
+Então eu tenho aqui os containers que já foram preparados. Aí o que eu vou fazer agora? Eu pego a instância aqui do meu MySQL, tem até um
+
+110
+00:07:53.860 --> 00:08:00.580
+pacote que eu instalei aqui também que é o MySQL 2. Então uma vez que o MySQL subiu,
+
+111
+00:08:00.580 --> 00:08:07.680
+vamos pegar aqui a parte, essa aqui. Vou criar um nome aleatório para o banco de dados, se eu quisesse trabalhar
+
+112
+00:08:07.680 --> 00:08:11.520
+com vários testes aleatórios para eles não se colidirem.
+
+113
+00:08:11.520 --> 00:08:14.900
+Então, com o MySQL 2, que é a lib do Node,
+
+114
+00:08:17.020 --> 00:08:19.080
+eu estou criando uma conexão
+
+115
+00:08:19.080 --> 00:08:23.380
+para depois fazer a carry de criação do banco de dados
+
+116
+00:08:23.380 --> 00:08:25.400
+aleatório, faço um use e a criação do banco de dados aleatório,
+
+117
+00:08:27.920 --> 00:08:28.480
+faço um use e a criação da tabela de categorias,
+
+118
+00:08:29.620 --> 00:08:29.660
+com os dados pertinentes, né?
+
+119
+00:08:30.820 --> 00:08:31.420
+Categoria ID, name, etc.
+
+120
+00:08:34.020 --> 00:08:35.540
+Tá? Então, executei lá o meu banco de dados.
+
+121
+00:08:37.000 --> 00:08:40.620
+E agora vem a parte...
+
+122
+00:08:48.520 --> 00:08:52.560
+do Kafka Connect, que eu tenho que subir ali o novo connector para ele poder ficar vigiando esse MySQL. Então eu vou fazer um fat passando o host dele baseado aqui
+
+123
+00:08:52.560 --> 00:08:56.840
+na variável que a gente tem que vir lá do test container, mais a porta.
+
+124
+00:08:57.180 --> 00:08:59.820
+Então eu faço um post com aquelas configurações que estão
+
+125
+00:08:59.820 --> 00:09:04.140
+qual o arquivo que está aqui?
+
+126
+00:09:04.400 --> 00:09:07.420
+Kafka HTTP, aquelas mesmas configurações que estão aqui
+
+127
+00:09:07.420 --> 00:09:12.360
+aí passo aqui qual é o banco de dados, etc, aquelas mesmas configurações
+
+128
+00:09:12.360 --> 00:09:16.060
+vejo se o status for diferente de 201
+
+129
+00:09:16.060 --> 00:09:19.720
+então tem um erro, não posso continuar o teste, isso aqui é importante de avaliar
+
+130
+00:09:19.720 --> 00:09:23.500
+que ele mostra no 201, beleza, se caso
+
+131
+00:09:23.500 --> 00:09:28.000
+isso aqui der certo, a gente vai esperar
+
+132
+00:09:28.000 --> 00:09:31.340
+dois segundos, eu poderia até usar aqui o sleep, aquele sleep
+
+133
+00:09:31.340 --> 00:09:35.540
+await sleep, que a gente já tem.
+
+134
+00:09:36.420 --> 00:09:40.180
+Espero aqui dois segundos, pro connector
+
+135
+00:09:40.180 --> 00:09:44.160
+começar a ser executado normalmente ali, porque ele pode
+
+136
+00:09:44.160 --> 00:09:48.080
+ser criado, mas depois ele demora ali um tempinho
+
+137
+00:09:48.080 --> 00:09:57.100
+para poder começar a execução. Beleza. Aí eu vou checar esse status. Então, eu tenho o nome do meu connector
+
+138
+00:09:57.100 --> 00:10:11.800
+que é passado aqui, né? Então, eu faço uma chamada de novo para o Kafka Connect, olha, me dá o status aí desse Connector, aí se ele retornar algo diferente de 200, então a gente lança o erro do que aconteceu, beleza.
+
+139
+00:10:12.320 --> 00:10:25.520
+Então, pegando aqui, se ainda assim ele for diferente de Running, porque pode ter um outro status, ele pode devolver 200, mas eu tenho que verificar se na minha chamada que ele tem o running lá, aí sim que eu vou fazer as outras coisas.
+
+140
+00:10:25.720 --> 00:10:28.660
+Então, esse caso aqui é só a preparação de tudo
+
+141
+00:10:28.660 --> 00:10:31.920
+que a gente tem até o momento para poder rodar os nossos testes.
+
+142
+00:10:32.020 --> 00:10:36.460
+Aí vem a criação do módulo do nest,
+
+143
+00:10:37.020 --> 00:10:40.180
+passando aqui as mesmas informações do outro teste,
+
+144
+00:10:40.180 --> 00:10:43.320
+a chamada lá daquele nosso serviço que vai registrar os event patterns
+
+145
+00:10:43.320 --> 00:10:45.060
+de forma manual
+
+146
+00:10:45.060 --> 00:10:49.200
+e caso, ou melhor, depois que o teste for executado,
+
+147
+00:10:49.860 --> 00:10:52.360
+a gente vai ver se tem o Kafka Connect disponível,
+
+148
+00:10:52.460 --> 00:10:55.220
+porque às vezes pode ter um erro, ele vai executar o after it, né?
+
+149
+00:10:55.780 --> 00:11:01.220
+Então, eu faço a destruição lá no Kafka Connect,
+
+150
+00:11:03.380 --> 00:11:07.820
+verifico se ela está ok e depois eu mato o meu banco de dados.
+
+151
+00:11:07.960 --> 00:11:11.080
+Então, eu fiz isso aqui justamente para poder fazer a limpeza,
+
+152
+00:11:11.140 --> 00:11:13.200
+porque senão fica a coisa rodando lá no Kafka Connect,
+
+153
+00:11:13.320 --> 00:11:16.700
+eu estaria rodando outros testes e fica um monte de conectores lá,
+
+154
+00:11:16.800 --> 00:11:18.060
+a gente pode ter um monte de problemas.
+
+155
+00:11:18.820 --> 00:11:20.300
+Aí agora o teste é um pouquinho diferente,
+
+156
+00:11:20.440 --> 00:11:28.920
+porque na hora que eu for testar a sincronização da categoria, eu não preciso chamar o meu consumer ali com o handle,
+
+157
+00:11:29.040 --> 00:11:30.260
+a gente vai pelo banco de dados.
+
+158
+00:11:30.380 --> 00:11:34.140
+Então, eu vou lá no MySQL e faço um insert com as informações.
+
+159
+00:11:35.040 --> 00:11:40.420
+Espero um segundo para que o Kafka Connect pegue a informação do MySQL,
+
+160
+00:11:41.300 --> 00:11:47.960
+joguem no tópico, aí eu vou iniciar aqui a instância do meu nest.
+
+161
+00:11:50.420 --> 00:11:55.680
+Então, a gente coloca ali o serializador do schema registry,
+
+162
+00:11:56.380 --> 00:12:00.320
+porque senão a gente vai receber a mensagem lá de forma incorreta,
+
+163
+00:12:00.400 --> 00:12:06.040
+faz as configurações ali, é a mesma que a gente fez no outro teste, faz o listen.
+
+164
+00:12:07.160 --> 00:12:12.460
+Eu fiz esse listen aqui, agora eu pego a instância do repositório,
+
+165
+00:12:12.660 --> 00:12:17.440
+espero dois segundos para dar tempo do consumidor pegar e ser executado ali,
+
+166
+00:12:17.520 --> 00:12:29.000
+cadastrar a categoria no banco de dados, e aí eu confiro de fato se aconteceu. Então, só para fazer essa parte aqui, a gente gastou 180 para...
+
+167
+00:12:30.060 --> 00:12:32.600
+Gastou 60 linhas para poder fazer essa execução.
+
+168
+00:12:32.920 --> 00:12:38.580
+Claro que daria para poder organizar isso aqui melhor, mas foram 178 linhas
+
+169
+00:12:38.580 --> 00:12:43.760
+só para poder realizar essas configurações e mesmo assim a gente poderia criar um outro helper aqui
+
+170
+00:12:43.760 --> 00:12:45.240
+que facilitasse toda a nossa vida.
+
+171
+00:12:45.720 --> 00:12:47.480
+Mas o ponto, vamos executar esse teste
+
+172
+00:12:47.480 --> 00:12:49.060
+para ver quanto tempo ele vai demorar
+
+173
+00:12:49.060 --> 00:12:53.680
+para poder mostrar que a nossa categoria
+
+174
+00:12:53.680 --> 00:12:58.180
+foi sincronizada com sucesso.
+
+175
+00:12:58.300 --> 00:13:00.960
+Ele demorou 5 segundos, então demorou quase,
+
+176
+00:13:00.960 --> 00:13:05.140
+vamos colocar assim, quase o dobro do teste convencional.
+
+177
+00:13:05.820 --> 00:13:12.660
+E aqui a gente consegue, vamos discutir agora sobre melhorias nesse cenário.
+
+178
+00:13:13.280 --> 00:13:18.560
+Você pode dar uma olhadinha no teste container cloud.
+
+179
+00:13:20.020 --> 00:13:24.000
+Esse aqui é um serviço que inclusive, depois que a Docker assumiu,
+
+180
+00:13:24.000 --> 00:13:25.520
+ela está investindo bastante.
+
+181
+00:13:26.240 --> 00:13:37.480
+Você tem um ambiente mais otimizado para poder rodar esses containers e você consegue usar tanto isso na sua máquina local de desenvolvimento quanto no ambiente de CI.
+
+182
+00:13:38.120 --> 00:13:46.200
+Então a gente conseguiria uma performance melhor usando essa parte do teste de contêiner, você pode colocar lá uma, acho que tem que
+
+183
+00:13:46.200 --> 00:13:47.860
+colocar o cartão de crédito ou algo assim
+
+184
+00:13:47.860 --> 00:13:50.140
+para poder testar, porque não é gratuito logo de cara
+
+185
+00:13:50.140 --> 00:13:52.160
+mas eles deixam você brincar
+
+186
+00:13:52.160 --> 00:13:54.060
+um pouquinho, mas a gente
+
+187
+00:13:54.060 --> 00:13:56.140
+conseguiria fazer algumas
+
+188
+00:13:56.140 --> 00:13:58.560
+otimizações nessa questão de iniciar
+
+189
+00:13:58.560 --> 00:13:59.980
+os containers
+
+190
+00:13:59.980 --> 00:14:01.340
+veja só, a gente tem aqui
+
+191
+00:14:01.340 --> 00:14:03.900
+vamos pegar pelo
+
+192
+00:14:03.900 --> 00:14:05.280
+docker desktop, nós temos 1, 2, 3, 4 Veja só, a gente tem aqui, vamos pegar pelo Docker Desktop.
+
+193
+00:14:10.040 --> 00:14:10.180
+Nós temos um, dois, três, quatro, cinco containers,
+
+194
+00:14:17.120 --> 00:14:17.540
+cinco containers para que a gente consiga fazer o nosso teste.
+
+195
+00:14:22.500 --> 00:14:23.660
+Quando eles já estão iniciados, é muito mais rápido.
+
+196
+00:14:25.180 --> 00:14:25.300
+A gente só vai ter que fazer as configurações,
+
+197
+00:14:28.880 --> 00:14:29.660
+vou criar um novo banco, criar as tabelas e etc.
+
+198
+00:14:33.180 --> 00:14:33.300
+Mas da forma que a gente está usando aqui no momento,
+
+199
+00:14:35.780 --> 00:14:36.300
+quando a gente tem muitos containers a serem iniciados,
+
+200
+00:14:38.400 --> 00:14:48.780
+pegando aqui o caso do Global Helpers, aqui a gente não conseguiria
+
+201
+00:14:48.780 --> 00:14:51.080
+iniciar de forma paralela
+
+202
+00:14:51.080 --> 00:14:52.720
+esse ponto que eu estou querendo chegar
+
+203
+00:14:52.720 --> 00:14:54.700
+porque eu vou ter que iniciar o Kafka primeiro
+
+204
+00:14:54.700 --> 00:14:56.920
+aí o schema registry vai ter que vir
+
+205
+00:14:56.920 --> 00:14:58.720
+depois, para depois vir o Kafka connect
+
+206
+00:14:58.720 --> 00:14:59.860
+vai ter que ser exatamente
+
+207
+00:14:59.860 --> 00:15:02.820
+nessa ordem aqui, mas
+
+208
+00:15:02.820 --> 00:15:07.760
+quando eu tenho esse MySQL
+
+209
+00:15:07.760 --> 00:15:10.780
+esse MySQL não depende
+
+210
+00:15:10.780 --> 00:15:16.300
+dos containers do Kafka, ele pode iniciar de forma
+
+211
+00:15:16.300 --> 00:15:20.580
+paralela, então uma atualização legal que a gente poderia fazer
+
+212
+00:15:20.580 --> 00:15:24.720
+aqui, por exemplo eu tenho esse helper na mão
+
+213
+00:15:24.720 --> 00:15:27.000
+ao invés dele já executar
+
+214
+00:15:27.560 --> 00:15:34.020
+logo de cara, na verdade ele me dá um kafka helper e aí eu poderia eu mesmo vir aqui
+
+215
+00:15:34.020 --> 00:15:41.020
+em before watch, e aí tem aqui o async obviamente, faço um kafka helper ponto start, e a partir
+
+216
+00:15:45.380 --> 00:15:52.540
+Faço um kafka helper.start E a partir daqui ele me devolveria os containers, enfim
+
+217
+00:15:52.540 --> 00:15:57.060
+Porque aí nesse cenário
+
+218
+00:15:57.060 --> 00:16:00.040
+Eu poderia reservar um before all
+
+219
+00:16:00.040 --> 00:16:02.120
+No meu teste
+
+220
+00:16:02.120 --> 00:16:09.980
+Passando aqui um promise.all
+
+221
+00:16:09.980 --> 00:16:12.260
+aí aqui eu inicio
+
+222
+00:16:12.260 --> 00:16:18.540
+o Kafka, coloco mais SQL, coloco outras coisas
+
+223
+00:16:18.540 --> 00:16:22.980
+então isso torna o nosso teste mais rápido, eu poderia fazer a iniciação
+
+224
+00:16:22.980 --> 00:16:27.180
+desses containers que não são diretamente dependentes de forma paralela
+
+225
+00:16:27.180 --> 00:16:31.240
+para ganhar mais tempo, mas enfim
+
+226
+00:16:31.240 --> 00:16:36.040
+a gente vê aqui a carga que esse teste carrega, é esse ponto que
+
+227
+00:16:36.040 --> 00:16:39.400
+eu até penso que a gente poderia
+
+228
+00:16:39.400 --> 00:16:43.420
+criar alguns poucos testes
+
+229
+00:16:43.420 --> 00:16:48.320
+para poder ver se as configurações estão ok,
+
+230
+00:16:48.900 --> 00:16:54.340
+porque veja só, se a gente não cria pelo menos algum teste desse aqui,
+
+231
+00:16:54.440 --> 00:17:00.500
+a gente deixaria de ver como que o nosso consumidor está recebendo as informações,
+
+232
+00:17:00.900 --> 00:17:05.160
+até alguma outra coisa envolvendo ali o Kafka.js e etc.
+
+233
+00:17:10.420 --> 00:17:11.020
+Mas se a gente se basear nesse cenário, a gente está testando aqui tudo.
+
+234
+00:17:19.060 --> 00:17:20.000
+Desde lá do banco de dados, Kafka Connect, o Kafka, o consumidor, Elasticsearch e tudo mais.
+
+235
+00:17:26.860 --> 00:17:28.040
+Sendo que a gente já testou o Elasticsearch, essa parte aqui do Kafka Connect.
+
+236
+00:17:35.600 --> 00:17:35.680
+A gente poderia talvez trabalhar com alguns mocs, né, para poder facilitar melhor o uso.
+
+237
+00:17:36.920 --> 00:17:42.100
+Tem como fazer muitas coisas. A questão é, você tem que decidir o quanto vale rodar os seus testes.
+
+238
+00:17:42.200 --> 00:17:45.920
+Quanto de carga, de memória, de tempo, vale a pena você fazer isso.
+
+239
+00:17:46.200 --> 00:17:49.500
+Pode ser que a sua aplicação seja crítica,
+
+240
+00:17:49.500 --> 00:17:53.960
+você queira rodar alguns testes dessa forma,
+
+241
+00:17:54.220 --> 00:17:56.100
+colocando ali com banco de dados, etc.
+
+242
+00:17:56.420 --> 00:17:59.580
+Porque daqui a pouco o banco vai lá e muda,
+
+243
+00:17:59.740 --> 00:18:01.960
+e aí você tem uma garantia aqui muito grande,
+
+244
+00:18:02.080 --> 00:18:04.840
+porque você está replicando o ambiente
+
+245
+00:18:04.840 --> 00:18:07.260
+muito mais próximo do de produção.
+
+246
+00:18:07.460 --> 00:18:09.980
+Então, no ambiente de testes,
+
+247
+00:18:10.060 --> 00:18:12.220
+que sempre a gente tem as suas devidas limitações,
+
+248
+00:18:12.320 --> 00:18:15.560
+a gente vai contornando isso com os seus devidos mocs.
+
+249
+00:18:15.560 --> 00:18:19.360
+Até mesmo, por exemplo, o Schema Registry,
+
+250
+00:18:19.440 --> 00:18:23.800
+ele poderia ser totalmente moqueado, né?
+
+251
+00:18:24.860 --> 00:18:27.000
+Poderia ter um dublê de teste. Você pode usar ferramentas
+
+252
+00:18:27.440 --> 00:18:34.440
+como SW... Como que é a ferramenta? MSW? MSW, né? Colocar aqui MSW, enfim, com Node
+
+253
+00:18:38.340 --> 00:18:49.300
+existem... Não só com Node, existem com outras linguagens, mas você consegue fazer, tem o NOC também, acho que é NOC, é NOC NPM, vai.
+
+254
+00:18:51.980 --> 00:18:58.080
+Tem muitas opções, a gente conseguiria fazer um schema registry totalmente moqueado.
+
+255
+00:18:58.080 --> 00:19:07.980
+A questão é que para você poder ter um mock bacana nesse cenário,ia um pouco de trabalho você gastaria tempo pra poder montar
+
+256
+00:19:07.980 --> 00:19:09.460
+algo que fosse
+
+257
+00:19:09.460 --> 00:19:11.600
+realmente
+
+258
+00:19:11.600 --> 00:19:13.800
+espelhando um pouco do que
+
+259
+00:19:13.800 --> 00:19:15.800
+tá em produção, que tivesse
+
+260
+00:19:15.800 --> 00:19:17.860
+uma variação ali do que
+
+261
+00:19:17.860 --> 00:19:20.180
+acontece com as funcionalidades
+
+262
+00:19:20.180 --> 00:19:21.240
+até
+
+263
+00:19:21.240 --> 00:19:22.620
+tem a
+
+264
+00:19:22.620 --> 00:19:25.460
+Pact Contract você pode dar uma olhadinha também pra isso, é bom que a gente chegou até tem a PACT contract.
+
+265
+00:19:26.620 --> 00:19:28.340
+Você pode dar uma olhadinha também para isso.
+
+266
+00:19:28.440 --> 00:19:37.560
+É bom que a gente chegou nesse ponto aqui de falar sobre essas partes.
+
+267
+00:19:37.560 --> 00:19:42.440
+Essa aqui é uma outra parte interessante,
+
+268
+00:19:42.620 --> 00:19:47.940
+que é uma coleção de Libs que trabalham com testes de contrato.
+
+269
+00:19:48.380 --> 00:19:52.660
+A gente conseguiria fazer mocks aí do esquema registry ali de outras coisas
+
+270
+00:19:52.660 --> 00:19:55.880
+para não ficar subindo isso, né?
+
+271
+00:19:55.920 --> 00:20:01.060
+Então, a gente vive esse cenário agora que containers facilitam demais todo o nosso ambiente.
+
+272
+00:20:01.060 --> 00:20:06.400
+Veja, a gente está subindo MySQL, subindo Kafka, etc, sem um Docker Compose
+
+273
+00:20:06.400 --> 00:20:09.360
+sequer, apenas pelo nosso próprio código, nós temos muito controle
+
+274
+00:20:09.360 --> 00:20:12.340
+mas mesmo assim, isso não resolve
+
+275
+00:20:12.340 --> 00:20:15.100
+o problema dessa carga que os nossos testes
+
+276
+00:20:15.100 --> 00:20:18.380
+cargam de recursos que os testes
+
+277
+00:20:18.380 --> 00:20:21.120
+vão precisar, enfim, aí você que vai tomar
+
+278
+00:20:21.120 --> 00:20:24.520
+essa decisão, eu estou passando aqui o conceito
+
+279
+00:20:24.520 --> 00:20:27.660
+que vocês precisam para poder tomar as decisões de vocês.
+
+280
+00:20:27.780 --> 00:20:31.800
+Então, show de bola, pessoal. Então, vamos seguir a nossa saga. É isso aí. E até a próxima.
+

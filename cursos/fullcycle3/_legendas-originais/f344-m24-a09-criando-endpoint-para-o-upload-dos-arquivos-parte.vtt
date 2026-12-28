@@ -1,0 +1,1030 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.000
+Salve, Deus, beleza? Continuamos aqui no nosso Codeflex, nosso time do catálogo.
+
+2
+00:00:05.000 --> 00:00:09.000
+Agora, vamos fazer o upload dos arquivos.
+
+3
+00:00:09.000 --> 00:00:16.000
+A nossa ideia é usar aquele mesmo patch que está sendo utilizado para poder atualizar o vídeo,
+
+4
+00:00:16.000 --> 00:00:19.000
+mas também que a gente possa enviar os arquivos.
+
+5
+00:00:19.000 --> 00:00:22.000
+E lembrando a regra que a gente estipulou na última aula,
+
+6
+00:00:22.000 --> 00:00:28.000
+nós podemos ou enviar os dados comuns ou upload, os dois ao mesmo tempo,
+
+7
+00:00:28.000 --> 00:00:30.000
+a aplicação tem que negar.
+
+8
+00:00:30.000 --> 00:00:34.000
+Então, bora aqui para o nosso projeto.
+
+9
+00:00:34.000 --> 00:00:40.000
+Na verdade, o Nest já tem todo o suporte para poder lidar com esses uploads,
+
+10
+00:00:40.000 --> 00:00:45.000
+inclusive, por trás, ele acaba utilizando o Express.
+
+11
+00:00:45.000 --> 00:00:51.000
+Mas só falta um detalhezinho que a gente tem que fazer,
+
+12
+00:00:51.000 --> 00:00:57.000
+fazer aqui a instalação de um tipo, que é o TypesMuter,
+
+13
+00:00:57.000 --> 00:00:59.000
+ou Muter,
+
+14
+00:01:03.000 --> 00:01:06.000
+que é apenas a tipagem que a gente está instalando aqui.
+
+15
+00:01:06.000 --> 00:01:10.000
+Então, funciona assim, o Express tem esse Muter,
+
+16
+00:01:10.000 --> 00:01:13.000
+aí vamos chamar esse cara assim,
+
+17
+00:01:13.000 --> 00:01:15.000
+que vai ser, na verdade, um meter,
+
+18
+00:01:15.000 --> 00:01:21.000
+que vai lidar, ele vai verificar quando o ContentType que está sendo enviado
+
+19
+00:01:21.000 --> 00:01:23.000
+é um MultipartData,
+
+20
+00:01:23.000 --> 00:01:28.000
+que é algo que o front-end vai acabar enviando lá.
+
+21
+00:01:28.000 --> 00:01:32.000
+Se o front-end estiver utilizando o formulário convencional,
+
+22
+00:01:32.000 --> 00:01:38.000
+ele vai colocar esse tipo de EncodeType na tag,
+
+23
+00:01:38.000 --> 00:01:42.000
+ou se não, lá no JavaScript, ele teria que usar um FormData.
+
+24
+00:01:42.000 --> 00:01:45.000
+Apenas para a gente poder entender essa questão.
+
+25
+00:01:45.000 --> 00:01:49.000
+Aí, o que a gente vai fazer para trabalhar com esses arquivos?
+
+26
+00:01:49.000 --> 00:01:55.000
+Em cima aqui do decorator do verbo,
+
+27
+00:01:55.000 --> 00:01:57.000
+ou pode ser embaixo, tanto faz,
+
+28
+00:01:57.000 --> 00:02:02.000
+a gente vai colocar um useInterceptors,
+
+29
+00:02:02.000 --> 00:02:05.000
+interceptors é um outro conceito aí do Nest,
+
+30
+00:02:05.000 --> 00:02:08.000
+que eles podem agir aqui,
+
+31
+00:02:08.000 --> 00:02:13.000
+ele funciona como se fosse um meter, só que mais poderoso.
+
+32
+00:02:13.000 --> 00:02:16.000
+Ele captura a requisição, pode fazer modificações nela,
+
+33
+00:02:16.000 --> 00:02:19.000
+ele captura também a resposta que está sendo feita,
+
+34
+00:02:19.000 --> 00:02:23.000
+pode ter vários interceptors, um passando as chamadas para os outros,
+
+35
+00:02:23.000 --> 00:02:28.000
+no final das contas, vai ter a ação do controller no meio.
+
+36
+00:02:28.000 --> 00:02:36.000
+Então, aqui nós vamos passar para ele um FileFieldsInterceptors,
+
+37
+00:02:36.000 --> 00:02:38.000
+melhor, interceptor no singular,
+
+38
+00:02:38.000 --> 00:02:45.000
+e aqui nós passamos quais são os arquivos que serão recebidos.
+
+39
+00:02:45.000 --> 00:02:49.000
+Eu tenho outras maneiras de declarar isso aqui também,
+
+40
+00:02:49.000 --> 00:02:50.000
+se eu tiver apenas um arquivo,
+
+41
+00:02:50.000 --> 00:02:52.000
+mas como a gente quer receber vários aqui,
+
+42
+00:02:52.000 --> 00:02:55.000
+então nós vamos passar assim,
+
+43
+00:02:55.000 --> 00:02:59.000
+eu posso receber um arquivo que é o banner,
+
+44
+00:02:59.000 --> 00:03:03.000
+e o máximo de banners que eu vou receber é um,
+
+45
+00:03:03.000 --> 00:03:09.000
+porque eu posso receber múltiplos arquivos com o mesmo name.
+
+46
+00:03:09.000 --> 00:03:15.000
+Então, como nós temos múltiplos arquivos,
+
+47
+00:03:15.000 --> 00:03:17.000
+nós vamos passando aqui esses caras,
+
+48
+00:03:17.000 --> 00:03:23.000
+então, eu vou ter aqui um ThumbNail,
+
+49
+00:03:23.000 --> 00:03:28.000
+depois um ThumbNailRef,
+
+50
+00:03:28.000 --> 00:03:36.000
+aí, por último, o Trailer e o Vídeo.
+
+51
+00:03:36.000 --> 00:03:39.000
+E aqui o Vídeo.
+
+52
+00:03:39.000 --> 00:03:42.000
+Então, ele vai colocar esse mutter por trás aqui,
+
+53
+00:03:42.000 --> 00:03:46.000
+ele vai ver se é o MultipartData,
+
+54
+00:03:46.000 --> 00:03:49.000
+e aí ele joga para uma variável que nós vamos colocar aqui,
+
+55
+00:03:49.000 --> 00:03:53.000
+que vai ser o Files, pode ser qualquer nome de variável,
+
+56
+00:03:53.000 --> 00:03:59.000
+mas aí a gente vai colocar em cima o PilotedFiles,
+
+57
+00:03:59.000 --> 00:04:03.000
+para ele jogar exatamente para cá.
+
+58
+00:04:03.000 --> 00:04:05.000
+Então, esse intercepto é da parte lá,
+
+59
+00:04:05.000 --> 00:04:08.000
+inclusive do Express,
+
+60
+00:04:08.000 --> 00:04:10.000
+e o PilotedFiles, o Decorator,
+
+61
+00:04:10.000 --> 00:04:12.000
+que faz parte do próprio Nest,
+
+62
+00:04:12.000 --> 00:04:16.000
+porque às vezes a gente pode trocar o Express pelo Fastify, por exemplo,
+
+63
+00:04:16.000 --> 00:04:20.000
+aí o cenário muda um pouquinho.
+
+64
+00:04:21.000 --> 00:04:24.000
+Então, aqui nós vamos receber assim,
+
+65
+00:04:24.000 --> 00:04:27.000
+esse Files vai ser um objeto,
+
+66
+00:04:27.000 --> 00:04:30.000
+em que nós podemos ter o Banner ali de cima,
+
+67
+00:04:30.000 --> 00:04:33.000
+ele não é obrigatório, porque a pessoa pode não passar o arquivo.
+
+68
+00:04:33.000 --> 00:04:41.000
+Então, aqui eu tenho o Express.mutter.file,
+
+69
+00:04:41.000 --> 00:04:44.000
+e é no máximo 1 que eu vou receber aqui,
+
+70
+00:04:44.000 --> 00:04:46.000
+então, eu vou colocar esse Array,
+
+71
+00:04:46.000 --> 00:04:49.000
+mas a gente sabe que pode ter a posição 0.
+
+72
+00:04:49.000 --> 00:04:52.000
+Então, eu vou fazendo isso para os outros.
+
+73
+00:04:52.000 --> 00:04:57.000
+Então, aqui eu tenho o Thumbnail,
+
+74
+00:04:57.000 --> 00:05:01.000
+ThumbnailRef,
+
+75
+00:05:01.000 --> 00:05:03.000
+Trailer,
+
+76
+00:05:03.000 --> 00:05:06.000
+e o vídeo.
+
+77
+00:05:06.000 --> 00:05:10.000
+Foi de bola.
+
+78
+00:05:10.000 --> 00:05:12.000
+O que ele está cheando aqui comigo?
+
+79
+00:05:12.000 --> 00:05:14.000
+Aqui eu nunca usei aqui,
+
+80
+00:05:14.000 --> 00:05:19.000
+e o Express.
+
+81
+00:05:19.000 --> 00:05:21.000
+O Express eu preciso importar,
+
+82
+00:05:21.000 --> 00:05:23.000
+acho que eu não preciso importar,
+
+83
+00:05:23.000 --> 00:05:27.000
+porque ele está como Namespace aqui, global.
+
+84
+00:05:27.000 --> 00:05:29.000
+Então, a primeira coisa que eu vou fazer aqui,
+
+85
+00:05:29.000 --> 00:05:32.000
+como eu fiz, se eu tenho Data,
+
+86
+00:05:32.000 --> 00:05:34.000
+eu quero ver se eu tenho Files.
+
+87
+00:05:34.000 --> 00:05:40.000
+Então, se eu tenho Files, vai ser a mesma história.
+
+88
+00:05:40.000 --> 00:05:43.000
+Agora, o que eu tenho que tomar cuidado no caso do Files,
+
+89
+00:05:43.000 --> 00:05:46.000
+se eu não enviar nenhum arquivo aqui,
+
+90
+00:05:46.000 --> 00:05:48.000
+isso aqui é Undefined.
+
+91
+00:05:48.000 --> 00:05:53.000
+Então, porque às vezes, isso aqui tem que ficar muito claro.
+
+92
+00:05:53.000 --> 00:05:57.000
+Vou até explicar isso de uma forma melhor.
+
+93
+00:05:57.000 --> 00:06:01.000
+Eu posso não enviar nenhum desses arquivos,
+
+94
+00:06:01.000 --> 00:06:05.000
+ainda há a possibilidade desse objeto aqui
+
+95
+00:06:05.000 --> 00:06:10.000
+ser um objeto que ele vem e não tem nada dentro dele.
+
+96
+00:06:10.000 --> 00:06:13.000
+Então, a verificação é um pouco mais específica.
+
+97
+00:06:13.000 --> 00:06:18.000
+Se eu tiver Files,
+
+98
+00:06:18.000 --> 00:06:25.000
+eu quero ver quantos Files eu tenho lá dentro.
+
+99
+00:06:25.000 --> 00:06:29.000
+Caso contrário, já vai ser falso.
+
+100
+00:06:29.000 --> 00:06:32.000
+Então, beleza.
+
+101
+00:06:32.000 --> 00:06:34.000
+Se ele entrou no HasData,
+
+102
+00:06:34.000 --> 00:06:36.000
+a festa do processamento ali,
+
+103
+00:06:36.000 --> 00:06:38.000
+vai acabar retornando tudo bem.
+
+104
+00:06:38.000 --> 00:06:44.000
+Agora, a gente pode fazer aqui antes, inclusive, um if,
+
+105
+00:06:44.000 --> 00:06:51.000
+que se eu tiver Files e Dados,
+
+106
+00:06:51.000 --> 00:06:54.000
+que a gente falou que não é possível enviar os dois ao mesmo tempo,
+
+107
+00:06:54.000 --> 00:06:58.000
+eu posso fazer um throwNewBedRequestException,
+
+108
+00:06:58.000 --> 00:07:02.000
+que vai acabar lançando um erro 400,
+
+109
+00:07:02.000 --> 00:07:04.000
+é o usuário que está mandando errado.
+
+110
+00:07:04.000 --> 00:07:11.000
+Posso falar assim, Files and Data cannot be sent together.
+
+111
+00:07:15.000 --> 00:07:19.000
+De bom tamanho para a gente poder brincar.
+
+112
+00:07:19.000 --> 00:07:21.000
+Inclusive, vamos fazer o seguinte aqui.
+
+113
+00:07:21.000 --> 00:07:23.000
+Eu já quero testar aquele erro ali,
+
+114
+00:07:23.000 --> 00:07:25.000
+porque a gente está brincando bastante
+
+115
+00:07:25.000 --> 00:07:27.000
+com enviar requisição para valer,
+
+116
+00:07:27.000 --> 00:07:29.000
+para poder ver se está tudo certo.
+
+117
+00:07:29.000 --> 00:07:33.000
+Então, nós vamos gerar mais um pet,
+
+118
+00:07:33.000 --> 00:07:36.000
+mas agora vai ser de upload de vídeo.
+
+119
+00:07:36.000 --> 00:07:40.000
+E aí, o ContentType, ele vai ser o MultipartiformData.
+
+120
+00:07:40.000 --> 00:07:44.000
+Vai ser exatamente isso aqui que o Copilot já me sugeriu.
+
+121
+00:07:44.000 --> 00:07:47.000
+Mas aí tem que ser colocado aqui um delimitador,
+
+122
+00:07:47.000 --> 00:07:49.000
+porque não é igual um JSON,
+
+123
+00:07:49.000 --> 00:07:56.000
+que nós temos toda uma linguagem bem definida ali
+
+124
+00:07:56.000 --> 00:07:59.000
+para poder saber onde está começando o campo,
+
+125
+00:07:59.000 --> 00:08:00.000
+onde termina e tudo mais.
+
+126
+00:08:00.000 --> 00:08:03.000
+Então, isso aqui, ele abre um delimitador
+
+127
+00:08:03.000 --> 00:08:06.000
+e para cada campo que eu quiser enviar,
+
+128
+00:08:06.000 --> 00:08:10.000
+a gente vai colocar um outro delimitador
+
+129
+00:08:10.000 --> 00:08:12.000
+com o mesmo nome que eu coloquei aqui.
+
+130
+00:08:12.000 --> 00:08:13.000
+E aí, tanto faz aqui.
+
+131
+00:08:13.000 --> 00:08:18.000
+Posso colocar esse WebKitFormBoundary1234.
+
+132
+00:08:18.000 --> 00:08:22.000
+Inclusive, vou até colocar aqui, 1234.
+
+133
+00:08:22.000 --> 00:08:24.000
+Sem problema nenhum.
+
+134
+00:08:24.000 --> 00:08:27.000
+Aí, quando eu defino isso aqui,
+
+135
+00:08:27.000 --> 00:08:31.000
+eu vou colocar o ContentDisposition,
+
+136
+00:08:34.000 --> 00:08:39.000
+que vai ser o formato de dado formData.
+
+137
+00:08:39.000 --> 00:08:41.000
+E aqui, por exemplo, eu posso colocar o banner,
+
+138
+00:08:41.000 --> 00:08:45.000
+que é o nome do campo que vai ser capturado aqui.
+
+139
+00:08:48.000 --> 00:08:50.000
+Isso é como a requerição é enviada.
+
+140
+00:08:50.000 --> 00:08:52.000
+E aqui seria o filename, como ele vai chegar lá.
+
+141
+00:08:52.000 --> 00:08:57.000
+Então, vamos supor que fosse um vídeo mp4
+
+142
+00:08:57.000 --> 00:08:59.000
+e eu coloco aqui qual é o conteúdo desse arquivo.
+
+143
+00:08:59.000 --> 00:09:02.000
+Ah, seria um vídeo mp4, por exemplo.
+
+144
+00:09:02.000 --> 00:09:03.000
+Aí, se eu quiser brincar,
+
+145
+00:09:03.000 --> 00:09:05.000
+que eu não tenho um vídeo aqui no momento,
+
+146
+00:09:05.000 --> 00:09:10.000
+o REST Client consegue capturar qualquer conteúdo de um arquivo.
+
+147
+00:09:10.000 --> 00:09:12.000
+Aqui, se eu colocar, assim,
+
+148
+00:09:12.000 --> 00:09:15.000
+sinal de menor, ponto, barra,
+
+149
+00:09:15.000 --> 00:09:18.000
+message.json, dockerfile,
+
+150
+00:09:18.000 --> 00:09:19.000
+qualquer coisa que eu quiser enviar.
+
+151
+00:09:19.000 --> 00:09:21.000
+Se a gente está enviando aqui um JSON,
+
+152
+00:09:21.000 --> 00:09:22.000
+é possível fazer isso.
+
+153
+00:09:23.000 --> 00:09:26.000
+Estou enviando um JSON aqui,
+
+154
+00:09:26.000 --> 00:09:28.000
+mas falando que ele é uma imagem.
+
+155
+00:09:29.000 --> 00:09:31.000
+Aí, eu tenho que fechar isso aqui.
+
+156
+00:09:33.000 --> 00:09:35.000
+Aí, eu preciso...
+
+157
+00:09:36.000 --> 00:09:39.000
+Se eu quero só enviar esse dado aqui,
+
+158
+00:09:39.000 --> 00:09:43.000
+eu tenho que colocar o fechamento.
+
+159
+00:09:44.000 --> 00:09:46.000
+Então, isso aqui seria um dado correto
+
+160
+00:09:46.000 --> 00:09:48.000
+que eu estaria enviando.
+
+161
+00:09:48.000 --> 00:09:50.000
+Estou com a minha API rodando, não,
+
+162
+00:09:50.000 --> 00:09:52.000
+porque eu tinha parado lá no início da aula.
+
+163
+00:09:53.000 --> 00:09:55.000
+Vamos rodar ela aqui novamente
+
+164
+00:09:55.000 --> 00:09:57.000
+e eu vou enviar isso aqui.
+
+165
+00:10:00.000 --> 00:10:03.000
+Aí, a gente errou em alguma coisa.
+
+166
+00:10:06.000 --> 00:10:10.000
+expect end of form.
+
+167
+00:10:11.000 --> 00:10:13.000
+Então, eu coloquei aqui o boundary,
+
+168
+00:10:13.000 --> 00:10:15.000
+1, 2, 3, 4.
+
+169
+00:10:16.000 --> 00:10:18.000
+Aqui, eu acho que está faltando...
+
+170
+00:10:22.000 --> 00:10:24.000
+Aqui, na verdade, são...
+
+171
+00:10:25.000 --> 00:10:27.000
+Esse número de ifins aqui,
+
+172
+00:10:27.000 --> 00:10:30.000
+que são 1, 2, 3, 4, 5, 6.
+
+173
+00:10:32.000 --> 00:10:34.000
+Aqui em cima são 4.
+
+174
+00:10:34.000 --> 00:10:37.000
+Beleza, vamos enviar de novo.
+
+175
+00:10:38.000 --> 00:10:39.000
+Agora sim, o que aconteceu?
+
+176
+00:10:39.000 --> 00:10:40.000
+Olha só.
+
+177
+00:10:41.000 --> 00:10:42.000
+Ele não deu nenhum erro, né,
+
+178
+00:10:42.000 --> 00:10:45.000
+porque eu só estou enviando files.
+
+179
+00:10:46.000 --> 00:10:49.000
+Inclusive, vamos até fazer um console.log
+
+180
+00:10:52.000 --> 00:10:53.000
+de files,
+
+181
+00:10:53.000 --> 00:10:55.000
+para ver o que está chegando ali.
+
+182
+00:10:59.000 --> 00:11:00.000
+Fazendo aqui o envio.
+
+183
+00:11:02.000 --> 00:11:03.000
+Veja só.
+
+184
+00:11:04.000 --> 00:11:06.000
+Então, eu tenho o objeto com o banner,
+
+185
+00:11:06.000 --> 00:11:08.000
+eu tenho apenas um banner só
+
+186
+00:11:09.000 --> 00:11:11.000
+e aquele maxCount,
+
+187
+00:11:11.000 --> 00:11:13.000
+a gente está delimitando para
+
+188
+00:11:13.000 --> 00:11:14.000
+vir somente um.
+
+189
+00:11:14.000 --> 00:11:16.000
+Eu tenho o nome do field,
+
+190
+00:11:17.000 --> 00:11:18.000
+que é esse mesmo nome aqui,
+
+191
+00:11:18.000 --> 00:11:20.000
+o arquivo, o nome original,
+
+192
+00:11:21.000 --> 00:11:23.000
+o encode, o mimetype
+
+193
+00:11:23.000 --> 00:11:24.000
+e aqui está o conteúdo dele,
+
+194
+00:11:24.000 --> 00:11:25.000
+que é o buffer.
+
+195
+00:11:25.000 --> 00:11:27.000
+Lembra que eu falei do buffer do node?
+
+196
+00:11:27.000 --> 00:11:28.000
+E aqui o size.
+
+197
+00:11:29.000 --> 00:11:31.000
+Então, a gente já tem as informações bonitinhas
+
+198
+00:11:31.000 --> 00:11:34.000
+conforme a gente precisa lá no caso de uso.
+
+199
+00:11:35.000 --> 00:11:37.000
+Mas, beleza.
+
+200
+00:11:37.000 --> 00:11:38.000
+Aqui,
+
+201
+00:11:39.000 --> 00:11:42.000
+vamos pegar um novo
+
+202
+00:11:44.000 --> 00:11:45.000
+arquivo.
+
+203
+00:11:46.000 --> 00:11:49.000
+Aí, para poder enviar uma informação comum como texto,
+
+204
+00:11:49.000 --> 00:11:50.000
+eu vou colocar, por exemplo,
+
+205
+00:11:50.000 --> 00:11:52.000
+um title da vida.
+
+206
+00:11:52.000 --> 00:11:56.000
+Não preciso desse ponto e vírgula.
+
+207
+00:11:57.000 --> 00:11:58.000
+Estaria enviando, por exemplo,
+
+208
+00:11:58.000 --> 00:12:00.000
+um textplain.
+
+209
+00:12:00.000 --> 00:12:01.000
+E aqui embaixo,
+
+210
+00:12:01.000 --> 00:12:02.000
+vamos colocar assim,
+
+211
+00:12:02.000 --> 00:12:04.000
+vídeo, teste.
+
+212
+00:12:04.000 --> 00:12:06.000
+Aí, esse cara que vai fechar,
+
+213
+00:12:06.000 --> 00:12:07.000
+esse aqui,
+
+214
+00:12:07.000 --> 00:12:10.000
+tira os dois tracinhos.
+
+215
+00:12:10.000 --> 00:12:11.000
+Então, eu tenho dois blocos.
+
+216
+00:12:12.000 --> 00:12:13.000
+Então, é assim que funciona.
+
+217
+00:12:13.000 --> 00:12:14.000
+É sempre essas
+
+218
+00:12:15.000 --> 00:12:17.000
+tags delimitadoras.
+
+219
+00:12:17.000 --> 00:12:19.000
+Aqui que ele sabe que fez o encerramento.
+
+220
+00:12:19.000 --> 00:12:22.000
+Então, vamos fazer aqui o envio.
+
+221
+00:12:25.000 --> 00:12:26.000
+Malformed.
+
+222
+00:12:26.000 --> 00:12:29.000
+O que eu fiz de errado aqui?
+
+223
+00:12:32.000 --> 00:12:35.000
+Deixa eu cortar uma formideira que eu tenho.
+
+224
+00:12:36.000 --> 00:12:39.000
+Só para eu não ficar batendo a cabeça.
+
+225
+00:12:39.000 --> 00:12:40.000
+Eu iniciei.
+
+226
+00:12:42.000 --> 00:12:44.000
+Ele vai ter um outro que vai fechar,
+
+227
+00:12:44.000 --> 00:12:45.000
+na verdade, aqui.
+
+228
+00:12:49.000 --> 00:12:50.000
+Eu dupliquei
+
+229
+00:12:51.000 --> 00:12:52.000
+esse carinha aqui.
+
+230
+00:12:53.000 --> 00:12:54.000
+Então,
+
+231
+00:12:55.000 --> 00:12:56.000
+agora sim.
+
+232
+00:12:58.000 --> 00:13:00.000
+Olha que interessante.
+
+233
+00:13:01.000 --> 00:13:05.000
+Essa questão de a gente ter o update.dto ali.
+
+234
+00:13:07.000 --> 00:13:09.000
+A gente vai ver que tem os dois dados.
+
+235
+00:13:11.000 --> 00:13:13.000
+Tem hora que ele zica.
+
+236
+00:13:13.000 --> 00:13:15.000
+Nas últimas versões do REST Client,
+
+237
+00:13:15.000 --> 00:13:17.000
+tem hora que ele zica o botão de enviar request.
+
+238
+00:13:18.000 --> 00:13:19.000
+Olha só.
+
+239
+00:13:19.000 --> 00:13:20.000
+Então, eu tenho
+
+240
+00:13:21.000 --> 00:13:22.000
+o banner
+
+241
+00:13:24.000 --> 00:13:25.000
+e
+
+242
+00:13:29.000 --> 00:13:30.000
+o title.
+
+243
+00:13:30.000 --> 00:13:32.000
+Então, a gente já conseguiu fazer essa validação aqui,
+
+244
+00:13:32.000 --> 00:13:33.000
+testando ela.
+
+245
+00:13:35.000 --> 00:13:38.000
+Impedindo que ou a gente vai fazer aqui o update
+
+246
+00:13:38.000 --> 00:13:39.000
+ou fazer o file.
+
+247
+00:13:39.000 --> 00:13:41.000
+Vou fazer o seguinte, pessoal.
+
+248
+00:13:41.000 --> 00:13:44.000
+Eu vou terminar isso na próxima aula
+
+249
+00:13:44.000 --> 00:13:46.000
+para a gente poder ter mais tempo.
+
+250
+00:13:46.000 --> 00:13:48.000
+Mas a primeira parte aqui,
+
+251
+00:13:48.000 --> 00:13:49.000
+que é, na verdade,
+
+252
+00:13:51.000 --> 00:13:54.000
+a explicação, a delimitação aqui do intercepto,
+
+253
+00:13:54.000 --> 00:13:55.000
+já está pronta.
+
+254
+00:13:55.000 --> 00:13:57.000
+Agora fica mais fácil poder lidar com os arquivos.
+
+255
+00:13:57.000 --> 00:13:58.000
+Então, vamos seguir a nossa saga.
+
+256
+00:13:58.000 --> 00:13:59.000
+É isso aí.
+
+257
+00:13:59.000 --> 00:14:00.000
+E até a próxima.
+

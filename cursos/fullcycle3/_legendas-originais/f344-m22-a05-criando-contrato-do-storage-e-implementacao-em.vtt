@@ -1,0 +1,1062 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:02.000
+Salve, Deus! Beleza?
+
+2
+00:00:02.000 --> 00:00:04.000
+Continuando a nossa saga aqui no nosso Code Free,
+
+3
+00:00:04.000 --> 00:00:05.000
+que nós tivemos no catálogo.
+
+4
+00:00:05.000 --> 00:00:08.000
+Na última aula, nós terminamos de implementar
+
+5
+00:00:08.000 --> 00:00:11.000
+o caso de uso de upload das imagens do vídeo.
+
+6
+00:00:11.000 --> 00:00:13.000
+E nós vimos ali várias coisas interessantes,
+
+7
+00:00:13.000 --> 00:00:15.000
+como esse caso de uso foi formado
+
+8
+00:00:15.000 --> 00:00:17.000
+para poder satisfazer todas as imagens
+
+9
+00:00:17.000 --> 00:00:19.000
+que nós temos no vídeo.
+
+10
+00:00:19.000 --> 00:00:23.000
+E nós tivemos a criação ali do serviço de storage.
+
+11
+00:00:23.000 --> 00:00:27.000
+A gente sabe que vai ser feito o upload no Google Cloud Storage,
+
+12
+00:00:27.000 --> 00:00:29.000
+que foi o storage que nós escolhemos.
+
+13
+00:00:29.000 --> 00:00:34.000
+Mas, no momento, nós não sabemos como isso vai ser implementado
+
+14
+00:00:34.000 --> 00:00:38.000
+e nem interessa, porque nós podemos testar esse caso de uso
+
+15
+00:00:38.000 --> 00:00:42.000
+utilizando uma implementação de armazenamento em memória.
+
+16
+00:00:42.000 --> 00:00:44.000
+Como a gente fez para o repositório,
+
+17
+00:00:44.000 --> 00:00:47.000
+eu consigo também fazer esse armazenamento totalmente em memória.
+
+18
+00:00:47.000 --> 00:00:50.000
+Eu não tenho buffer, eu consigo armazenar tudo isso em memória.
+
+19
+00:00:50.000 --> 00:00:52.000
+Então, o nosso objetivo é fazer essa construção em memória,
+
+20
+00:00:52.000 --> 00:00:54.000
+vai ser bem legal.
+
+21
+00:00:55.000 --> 00:00:57.000
+Então, eu vou chegar aqui na parte shared,
+
+22
+00:00:57.000 --> 00:01:01.000
+porque isso pode servir para outros fazerem armazenamento também.
+
+23
+00:01:02.000 --> 00:01:05.000
+E eu posso criar aqui a parte de storage.
+
+24
+00:01:07.000 --> 00:01:10.000
+E vamos criar aqui uma classe.
+
+25
+00:01:12.000 --> 00:01:15.000
+Primeiro, na verdade, seria interessante, na verdade,
+
+26
+00:01:17.000 --> 00:01:19.000
+que a gente criasse
+
+27
+00:01:19.000 --> 00:01:22.000
+o contrato.
+
+28
+00:01:28.000 --> 00:01:32.000
+E a ideia é colocar o contrato na camada de aplicação,
+
+29
+00:01:32.000 --> 00:01:35.000
+porque a aplicação vai ser o único lugar
+
+30
+00:01:35.000 --> 00:01:37.000
+que esse storage vai ser armazenado.
+
+31
+00:01:37.000 --> 00:01:40.000
+O repositório, eu não sei se eu já falei isso aqui no curso,
+
+32
+00:01:40.000 --> 00:01:43.000
+o repositório tem muito a ver com o agregado.
+
+33
+00:01:43.000 --> 00:01:46.000
+Ele, às vezes, pode ter um certo...
+
+34
+00:01:46.000 --> 00:01:48.000
+Ele pode ser usado dentro do agregado.
+
+35
+00:01:48.000 --> 00:01:50.000
+Inclusive, o Walgvern utiliza.
+
+36
+00:01:50.000 --> 00:01:52.000
+Você pode dar uma olhadinha no livro do Walgvern.
+
+37
+00:01:52.000 --> 00:01:55.000
+Ele utiliza o repositório dentro do agregado
+
+38
+00:01:55.000 --> 00:01:58.000
+para poder fazer a geração lá dos IDs.
+
+39
+00:02:00.000 --> 00:02:02.000
+Vai ter um método next,
+
+40
+00:02:02.000 --> 00:02:04.000
+alguma coisa dentro do repositório,
+
+41
+00:02:04.000 --> 00:02:06.000
+eles chamam isso dentro do agregado.
+
+42
+00:02:06.000 --> 00:02:08.000
+Então, de certa forma,
+
+43
+00:02:08.000 --> 00:02:10.000
+isso tem pessoas que veem diferente,
+
+44
+00:02:10.000 --> 00:02:12.000
+não tem problema nenhum.
+
+45
+00:02:12.000 --> 00:02:14.000
+Isso é apenas uma visão.
+
+46
+00:02:15.000 --> 00:02:18.000
+Eu prefiro colocar os contratos de repositório no domínio,
+
+47
+00:02:18.000 --> 00:02:20.000
+mas esses outros serviços,
+
+48
+00:02:20.000 --> 00:02:21.000
+eles vão ser usados.
+
+49
+00:02:21.000 --> 00:02:23.000
+Faz parte somente da camada de aplicação.
+
+50
+00:02:23.000 --> 00:02:25.000
+Então, vamos colocar aqui em Application.
+
+51
+00:02:25.000 --> 00:02:28.000
+Então, eu vou criar aqui...
+
+52
+00:02:34.000 --> 00:02:36.000
+Como que a gente está criando as interfaces?
+
+53
+00:02:36.000 --> 00:02:38.000
+Está criando .interface, né?
+
+54
+00:02:38.000 --> 00:02:44.000
+Então, storage.interface.ts
+
+55
+00:02:46.000 --> 00:02:49.000
+Eu vou exportar um istorage.
+
+56
+00:02:50.000 --> 00:02:52.000
+Então, nós vamos ter o método store,
+
+57
+00:02:52.000 --> 00:02:55.000
+que é o método que a gente está usando aqui
+
+58
+00:02:55.000 --> 00:02:57.000
+para poder fazer o armazenamento.
+
+59
+00:02:59.000 --> 00:03:01.000
+E eu vou colocar um método get também.
+
+60
+00:03:01.000 --> 00:03:03.000
+O get, a gente passa ali o ID,
+
+61
+00:03:03.000 --> 00:03:05.000
+que é onde ele está armazenado,
+
+62
+00:03:05.000 --> 00:03:06.000
+e eu consigo fazer a recuperação.
+
+63
+00:03:06.000 --> 00:03:07.000
+Então, é isso.
+
+64
+00:03:07.000 --> 00:03:09.000
+O que eu preciso receber aqui no store?
+
+65
+00:03:09.000 --> 00:03:11.000
+O objeto que eu quero armazenar,
+
+66
+00:03:13.000 --> 00:03:15.000
+eu preciso do data,
+
+67
+00:03:15.000 --> 00:03:17.000
+que é os dados que é um buffer,
+
+68
+00:03:19.000 --> 00:03:21.000
+do MIME type e do ID.
+
+69
+00:03:21.000 --> 00:03:22.000
+É justamente isso aqui.
+
+70
+00:03:22.000 --> 00:03:24.000
+Como eu falei na última aula,
+
+71
+00:03:24.000 --> 00:03:26.000
+o MIME type, ele é bom
+
+72
+00:03:27.000 --> 00:03:29.000
+para quando a gente vai armazenar
+
+73
+00:03:29.000 --> 00:03:31.000
+nesses serviços aí de cloud,
+
+74
+00:03:31.000 --> 00:03:35.000
+porque ele muda ali como ele vai ser manuseado lá,
+
+75
+00:03:35.000 --> 00:03:37.000
+tem preview e outras coisas
+
+76
+00:03:39.000 --> 00:03:40.000
+interessantes.
+
+77
+00:03:40.000 --> 00:03:42.000
+Então, aqui nós temos
+
+78
+00:03:43.000 --> 00:03:45.000
+as informações básicas.
+
+79
+00:03:45.000 --> 00:03:47.000
+Então, quando eu estou armazenando,
+
+80
+00:03:47.000 --> 00:03:48.000
+eu não preciso
+
+81
+00:03:51.000 --> 00:03:52.000
+retornar nada.
+
+82
+00:03:52.000 --> 00:03:54.000
+Claro que isso aqui vai acabar sendo uma promise.
+
+83
+00:03:54.000 --> 00:03:57.000
+Então, eu já vou colocar isso aqui como um promise void.
+
+84
+00:03:58.000 --> 00:04:01.000
+E aqui, quando eu estou capturando,
+
+85
+00:04:02.000 --> 00:04:04.000
+nós vamos receber basicamente os mesmos dados
+
+86
+00:04:04.000 --> 00:04:05.000
+que estão sendo passados ali.
+
+87
+00:04:05.000 --> 00:04:06.000
+Eu recebo
+
+88
+00:04:08.000 --> 00:04:10.000
+aqui o dado como um buffer,
+
+89
+00:04:10.000 --> 00:04:11.000
+depois a gente consegue
+
+90
+00:04:12.000 --> 00:04:16.000
+escrever ali no tipo do arquivo que é necessário,
+
+91
+00:04:16.000 --> 00:04:18.000
+jogar para uma requisição HTTP,
+
+92
+00:04:19.000 --> 00:04:21.000
+dar acesso ao arquivo se a gente precisar.
+
+93
+00:04:21.000 --> 00:04:24.000
+Ou só dar o link do próprio
+
+94
+00:04:26.000 --> 00:04:27.000
+cloud, né?
+
+95
+00:04:27.000 --> 00:04:30.000
+Posso gerar ali um link protegido durante um tempo,
+
+96
+00:04:30.000 --> 00:04:32.000
+aí já entraria em outras coisas
+
+97
+00:04:32.000 --> 00:04:34.000
+que a gente não tem que discutir nessa aula.
+
+98
+00:04:34.000 --> 00:04:35.000
+Mas são essas duas operações.
+
+99
+00:04:35.000 --> 00:04:37.000
+Então, eu estou pegando...
+
+100
+00:04:38.000 --> 00:04:40.000
+Tem acesso aos dados MIME type, qual é o nome dele.
+
+101
+00:04:41.000 --> 00:04:44.000
+O nome é apenas para poder ficar fácil de lidar, né?
+
+102
+00:04:45.000 --> 00:04:47.000
+Então, isso aqui já está bom.
+
+103
+00:04:48.000 --> 00:04:50.000
+Agora, aqui no storage,
+
+104
+00:04:50.000 --> 00:04:51.000
+vamos pegar...
+
+105
+00:04:53.000 --> 00:04:54.000
+Eu vou chamar ele...
+
+106
+00:04:57.000 --> 00:04:59.000
+A gente vai criar um InMemory.
+
+107
+00:05:00.000 --> 00:05:03.000
+InMemoryStorage.ts
+
+108
+00:05:04.000 --> 00:05:05.000
+Então, vai ser uma classe...
+
+109
+00:05:08.000 --> 00:05:11.000
+InMemoryStorage
+
+110
+00:05:12.000 --> 00:05:14.000
+Implements IStorage
+
+111
+00:05:16.000 --> 00:05:20.000
+Ele vai ser exigido aqui que a gente trabalhe com
+
+112
+00:05:21.000 --> 00:05:22.000
+os dois métodos.
+
+113
+00:05:25.000 --> 00:05:27.000
+Como a gente fez lá no repositório,
+
+114
+00:05:28.000 --> 00:05:30.000
+nós criamos uma variável ali
+
+115
+00:05:30.000 --> 00:05:32.000
+para poder fazer o armazenamento em memória
+
+116
+00:05:32.000 --> 00:05:34.000
+e aqui a gente vai fazer a mesma coisa.
+
+117
+00:05:34.000 --> 00:05:37.000
+E o Coparty já sacou a minha ideia aqui.
+
+118
+00:05:38.000 --> 00:05:42.000
+Eu quero armazenar como um map,
+
+119
+00:05:42.000 --> 00:05:46.000
+porque o próprio ID da posição do elemento no mapa
+
+120
+00:05:46.000 --> 00:05:49.000
+pode ser o ID que fica fácil de recuperar ele depois.
+
+121
+00:05:49.000 --> 00:05:52.000
+Então, é uma forma da gente armazenar.
+
+122
+00:05:52.000 --> 00:05:54.000
+Mas aqui, como dado,
+
+123
+00:05:54.000 --> 00:06:00.000
+eu quero armazenar o data e o MIME type.
+
+124
+00:06:04.000 --> 00:06:06.000
+O data que vai ser um buffer
+
+125
+00:06:07.000 --> 00:06:12.000
+e o MIME type que vai ser uma string.
+
+126
+00:06:13.000 --> 00:06:15.000
+Iniciei o meu mapa.
+
+127
+00:06:15.000 --> 00:06:17.000
+Então, na hora de fazer aqui o armazenamento,
+
+128
+00:06:17.000 --> 00:06:18.000
+é bem simples.
+
+129
+00:06:18.000 --> 00:06:21.000
+Eu faço um ThisStorageSet
+
+130
+00:06:21.000 --> 00:06:24.000
+passando o objeto.id
+
+131
+00:06:25.000 --> 00:06:27.000
+e eu passo o restante das informações.
+
+132
+00:06:31.000 --> 00:06:33.000
+Estou aproveitando que o Copilot fez aqui,
+
+133
+00:06:33.000 --> 00:06:35.000
+mas deixa eu ver.
+
+134
+00:06:37.000 --> 00:06:39.000
+A informação não é obrigatória,
+
+135
+00:06:39.000 --> 00:06:42.000
+então vou colocar aqui a interrogação.
+
+136
+00:06:43.000 --> 00:06:46.000
+Então, eu não preciso de uma...
+
+137
+00:06:46.000 --> 00:06:47.000
+de nada obrigatório.
+
+138
+00:06:47.000 --> 00:06:49.000
+E aqui vai ter que ter um async,
+
+139
+00:06:49.000 --> 00:06:51.000
+para ele tirar um erro.
+
+140
+00:06:51.000 --> 00:06:54.000
+Então, faz apenas o armazenamento dos dois dados
+
+141
+00:06:54.000 --> 00:06:56.000
+sob o id
+
+142
+00:06:56.000 --> 00:06:58.000
+e aí fica fácil para poder recuperar.
+
+143
+00:06:59.000 --> 00:07:02.000
+Então, eu vou tentar pegar aqui o meu...
+
+144
+00:07:05.000 --> 00:07:08.000
+o dado da minha variável storage com o id.
+
+145
+00:07:09.000 --> 00:07:11.000
+Se ele não existir,
+
+146
+00:07:11.000 --> 00:07:13.000
+ele retorna um erro.
+
+147
+00:07:13.000 --> 00:07:15.000
+Se ele não existir,
+
+148
+00:07:15.000 --> 00:07:17.000
+ele retorna undefined, né?
+
+149
+00:07:17.000 --> 00:07:21.000
+Então, se o meu arquivo não existir,
+
+150
+00:07:22.000 --> 00:07:24.000
+nós podemos fazer aqui um erro.
+
+151
+00:07:26.000 --> 00:07:27.000
+Um erro até personalizado.
+
+152
+00:07:27.000 --> 00:07:29.000
+Não vou colocar um erro genérico.
+
+153
+00:07:29.000 --> 00:07:31.000
+Posso colocar...
+
+154
+00:07:33.000 --> 00:07:35.000
+File...
+
+155
+00:07:35.000 --> 00:07:37.000
+Na verdade, vou colocar assim,
+
+156
+00:07:37.000 --> 00:07:41.000
+File.id com a id tal, not found.
+
+157
+00:07:44.000 --> 00:07:46.000
+E aí eu faço o retorno.
+
+158
+00:07:47.000 --> 00:07:49.000
+Então, eu preciso retornar aqui.
+
+159
+00:07:49.000 --> 00:07:52.000
+O data é File.data,
+
+160
+00:07:53.000 --> 00:07:56.000
+o mimeType é igual a File.mimeType
+
+161
+00:07:56.000 --> 00:07:59.000
+e o name vai ser igual ao id.
+
+162
+00:08:01.000 --> 00:08:03.000
+Na verdade, eu até poderia
+
+163
+00:08:03.000 --> 00:08:05.000
+chamar isso aqui de id, né?
+
+164
+00:08:07.000 --> 00:08:08.000
+O id, se bem que eu já tenho.
+
+165
+00:08:08.000 --> 00:08:10.000
+Então, eu não precisava retornar.
+
+166
+00:08:11.000 --> 00:08:13.000
+Então, eu não vou nem retornar isso aqui.
+
+167
+00:08:14.000 --> 00:08:16.000
+No princípio, eu acho que não tem necessidade.
+
+168
+00:08:17.000 --> 00:08:20.000
+Então, vamos mudar, fazer uma mudança aqui.
+
+169
+00:08:25.000 --> 00:08:26.000
+O id eu já tenho.
+
+170
+00:08:27.000 --> 00:08:30.000
+Então, o que ele está criando aqui?
+
+171
+00:08:33.000 --> 00:08:34.000
+O mimeType eu posso não ter.
+
+172
+00:08:34.000 --> 00:08:35.000
+Então, vamos colocar aqui
+
+173
+00:08:35.000 --> 00:08:37.000
+que o mimeType não é obrigatório.
+
+174
+00:08:41.000 --> 00:08:44.000
+Ele está cheando com mais alguma coisa ainda.
+
+175
+00:08:51.000 --> 00:08:53.000
+Aqui ele não é obrigatório.
+
+176
+00:08:55.000 --> 00:08:57.000
+Tem mais alguma coisa que está incomodando ele.
+
+177
+00:09:02.000 --> 00:09:04.000
+Aqui seria obrigatório, mas vamos colocar
+
+178
+00:09:04.000 --> 00:09:06.000
+que ele pode estar como undefined.
+
+179
+00:09:07.000 --> 00:09:08.000
+Aí, aqui.
+
+180
+00:09:10.000 --> 00:09:12.000
+E, de certa forma, ele sempre vai ter,
+
+181
+00:09:12.000 --> 00:09:14.000
+mas ele pode estar com valor indefinido.
+
+182
+00:09:15.000 --> 00:09:16.000
+Agora, aqui.
+
+183
+00:09:17.000 --> 00:09:19.000
+Tem o mesmo tipo do de baixo
+
+184
+00:09:19.000 --> 00:09:21.000
+e o name que está sobrando.
+
+185
+00:09:24.000 --> 00:09:26.000
+Tem mais alguma coisa que ele não gostou ainda.
+
+186
+00:09:27.000 --> 00:09:29.000
+E é porque o nosso método aqui
+
+187
+00:09:29.000 --> 00:09:30.000
+tem que ter um async
+
+188
+00:09:30.000 --> 00:09:31.000
+que ele tem que retornar a promessa.
+
+189
+00:09:31.000 --> 00:09:33.000
+Pronto. Então, fechou aqui.
+
+190
+00:09:34.000 --> 00:09:35.000
+Um objeto...
+
+191
+00:09:36.000 --> 00:09:37.000
+Ou melhor, um storage em memória
+
+192
+00:09:37.000 --> 00:09:38.000
+mais simples ainda
+
+193
+00:09:38.000 --> 00:09:40.000
+que o nosso repositório em memória.
+
+194
+00:09:41.000 --> 00:09:42.000
+Eu vou pegar um teste
+
+195
+00:09:42.000 --> 00:09:43.000
+que eu já tenho aqui
+
+196
+00:09:43.000 --> 00:09:45.000
+para a gente poder brincar com esse cara.
+
+197
+00:09:45.000 --> 00:09:46.000
+Repositório em memória.
+
+198
+00:09:46.000 --> 00:09:48.000
+Vou colocar aqui uma pastinha
+
+199
+00:09:50.000 --> 00:09:51.000
+testes.
+
+200
+00:09:53.000 --> 00:09:54.000
+Então, vamos colocar aqui
+
+201
+00:09:54.000 --> 00:09:59.000
+um inMemory.storage
+
+202
+00:09:59.000 --> 00:10:04.000
+storage.spec.ts
+
+203
+00:10:08.000 --> 00:10:09.000
+Um teste bem simples.
+
+204
+00:10:09.000 --> 00:10:10.000
+Vou fazer o store.
+
+205
+00:10:10.000 --> 00:10:12.000
+Então, posso gerar um buffer
+
+206
+00:10:12.000 --> 00:10:14.000
+de qualquer dado que eu queira.
+
+207
+00:10:14.000 --> 00:10:15.000
+Posso pegar um texto.
+
+208
+00:10:15.000 --> 00:10:17.000
+Posso pegar qualquer tipo de informação.
+
+209
+00:10:18.000 --> 00:10:19.000
+Gerei esse dado.
+
+210
+00:10:19.000 --> 00:10:21.000
+Aqui a gente não tem que ficar preocupado.
+
+211
+00:10:21.000 --> 00:10:24.000
+Ah, mas isso vai dar certo com arquivo.
+
+212
+00:10:24.000 --> 00:10:26.000
+O arquivo vai ser um buffer.
+
+213
+00:10:26.000 --> 00:10:28.000
+Não interessa como os dados estão lá.
+
+214
+00:10:28.000 --> 00:10:30.000
+Então, a gente só gera o buffer.
+
+215
+00:10:30.000 --> 00:10:31.000
+Gera um id qualquer.
+
+216
+00:10:31.000 --> 00:10:32.000
+Um mimetype.
+
+217
+00:10:32.000 --> 00:10:34.000
+Pode ser um textplane aqui nesse caso.
+
+218
+00:10:34.000 --> 00:10:35.000
+Eu faço o storage.
+
+219
+00:10:35.000 --> 00:10:36.000
+Aí depois eu quero ver
+
+220
+00:10:36.000 --> 00:10:38.000
+se eu consigo fazer ali a captura.
+
+221
+00:10:38.000 --> 00:10:40.000
+Vejo se os dados recuperados
+
+222
+00:10:40.000 --> 00:10:42.000
+é igual ao que eu estou esperando.
+
+223
+00:10:42.000 --> 00:10:43.000
+Porque se eu faço aqui o get
+
+224
+00:10:43.000 --> 00:10:45.000
+ele vai pegar ali com...
+
+225
+00:10:48.000 --> 00:10:49.000
+Vou ter aqui o data
+
+226
+00:10:50.000 --> 00:10:51.000
+e o mimetype.
+
+227
+00:10:51.000 --> 00:10:52.000
+Na hora que eu faço um get
+
+228
+00:10:52.000 --> 00:10:54.000
+aqui eu tenho que tomar cuidado.
+
+229
+00:10:54.000 --> 00:10:56.000
+Porque aqui eu estou fazendo o get
+
+230
+00:10:56.000 --> 00:10:57.000
+da variável privada.
+
+231
+00:10:57.000 --> 00:10:58.000
+Cuidado.
+
+232
+00:10:58.000 --> 00:11:00.000
+Aqui o get vai considerar o name.
+
+233
+00:11:00.000 --> 00:11:01.000
+Eu estava considerando o name
+
+234
+00:11:01.000 --> 00:11:02.000
+na minha implementação.
+
+235
+00:11:02.000 --> 00:11:03.000
+Não precisa.
+
+236
+00:11:03.000 --> 00:11:04.000
+Vamos rodar aqui os textos.
+
+237
+00:11:07.000 --> 00:11:09.000
+Aí passou os dois métodos.
+
+238
+00:11:09.000 --> 00:11:11.000
+Então, eu fiz aqui o armazenamento.
+
+239
+00:11:13.000 --> 00:11:14.000
+Fiz a captura.
+
+240
+00:11:14.000 --> 00:11:16.000
+Comparei o buffer e o mimetype.
+
+241
+00:11:16.000 --> 00:11:17.000
+É isso.
+
+242
+00:11:17.000 --> 00:11:19.000
+Tenho aqui a implementação em memória.
+
+243
+00:11:19.000 --> 00:11:21.000
+Se eu tenho implementação em memória
+
+244
+00:11:21.000 --> 00:11:23.000
+fica muito mais fácil para eu poder trabalhar
+
+245
+00:11:23.000 --> 00:11:25.000
+porque agora eu posso testar
+
+246
+00:11:26.000 --> 00:11:27.000
+o meu
+
+247
+00:11:28.000 --> 00:11:29.000
+use case aqui.
+
+248
+00:11:35.000 --> 00:11:37.000
+Passando a implementação em memória.
+
+249
+00:11:39.000 --> 00:11:40.000
+E veja.
+
+250
+00:11:40.000 --> 00:11:41.000
+Isso aqui seria muito importante
+
+251
+00:11:41.000 --> 00:11:43.000
+de fazer um teste de unidade.
+
+252
+00:11:45.000 --> 00:11:47.000
+Eu tenho algumas lógicas aqui.
+
+253
+00:11:47.000 --> 00:11:49.000
+Eu preciso ir para o teste de integração
+
+254
+00:11:49.000 --> 00:11:50.000
+logo de cara.
+
+255
+00:11:50.000 --> 00:11:51.000
+O teste de unidade aqui já vai garantir
+
+256
+00:11:51.000 --> 00:11:53.000
+um comportamento básico.
+
+257
+00:11:53.000 --> 00:11:55.000
+E aí na integração
+
+258
+00:11:55.000 --> 00:11:57.000
+a gente pode até usar o
+
+259
+00:11:57.000 --> 00:11:58.000
+o Cloud Storage.
+
+260
+00:11:58.000 --> 00:11:59.000
+Mas show de bola pessoal.
+
+261
+00:11:59.000 --> 00:12:01.000
+Então, nós temos aqui a implementação em memória.
+
+262
+00:12:01.000 --> 00:12:03.000
+Vamos seguindo aqui para poder
+
+263
+00:12:03.000 --> 00:12:05.000
+satisfazer essas necessidades aí de upload.
+
+264
+00:12:05.000 --> 00:12:06.000
+É isso aí.
+
+265
+00:12:06.000 --> 00:12:08.000
+E até a próxima.
+

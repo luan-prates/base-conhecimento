@@ -1,0 +1,778 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.400
+Olá pessoal, sejam muito bem-vindos a mais uma aula aqui do nosso curso.
+
+2
+00:00:03.400 --> 00:00:07.200
+Na aula anterior, nós trabalhamos na classe Unity of Work,
+
+3
+00:00:07.200 --> 00:00:09.400
+onde nós refatoramos o nosso construtor
+
+4
+00:00:09.400 --> 00:00:12.600
+para que agora a gente consiga receber as dependências
+
+5
+00:00:12.600 --> 00:00:14.800
+necessárias para a publicação de eventos.
+
+6
+00:00:14.800 --> 00:00:16.400
+Então, só para nós relembrarmos,
+
+7
+00:00:16.400 --> 00:00:19.200
+o nosso domínio, ele vai emitir eventos
+
+8
+00:00:19.200 --> 00:00:23.800
+e quando nós realizarmos o commit da transação em que nós estamos trabalhando,
+
+9
+00:00:23.800 --> 00:00:27.400
+nós vamos verificar todos os eventos emitidos
+
+10
+00:00:27.600 --> 00:00:31.600
+e nós vamos chamar os event handlers para cada um dos eventos.
+
+11
+00:00:31.600 --> 00:00:36.000
+Após emitirmos os eventos, após os event handlers manipularem esses eventos
+
+12
+00:00:36.000 --> 00:00:38.400
+e fizerem o que eles devem fazer,
+
+13
+00:00:38.400 --> 00:00:42.200
+nós vamos limpar esses eventos do nosso domínio, beleza?
+
+14
+00:00:42.200 --> 00:00:46.200
+Pessoal, quando nós rodamos os testes após essa refatoração,
+
+15
+00:00:46.200 --> 00:00:49.400
+nós verificamos que os nossos testes de integração falharam,
+
+16
+00:00:49.400 --> 00:00:51.400
+praticamente todos aqui falharam,
+
+17
+00:00:51.400 --> 00:00:53.200
+creio que todos os testes falharam.
+
+18
+00:00:53.400 --> 00:00:56.000
+Então, olhando o log,
+
+19
+00:00:56.000 --> 00:00:59.800
+se nós pegarmos aqui o primeiro caso de teste, o createCastMember,
+
+20
+00:00:59.800 --> 00:01:02.400
+nós vamos visualizar a seguinte mensagem,
+
+21
+00:01:02.400 --> 00:01:08.800
+a entidade do tipo domain event requer uma chave primária ser definida.
+
+22
+00:01:09.800 --> 00:01:11.600
+E isso não faz muito sentido, pessoal,
+
+23
+00:01:11.600 --> 00:01:16.400
+porque nós não queremos persistir os eventos no nosso banco de dados.
+
+24
+00:01:16.400 --> 00:01:19.600
+Então, o que está acontecendo aqui é que o Entity Framework,
+
+25
+00:01:19.600 --> 00:01:24.400
+ele mapeia todas as classes relacionadas
+
+26
+00:01:24.400 --> 00:01:26.200
+com as entidades que já foram configuradas.
+
+27
+00:01:26.200 --> 00:01:29.800
+Então, como nós mapeamos, por exemplo, o vídeo,
+
+28
+00:01:29.800 --> 00:01:31.600
+agora o Entity Framework,
+
+29
+00:01:31.600 --> 00:01:35.600
+ele percebeu que nós adicionamos uma nova propriedade,
+
+30
+00:01:35.600 --> 00:01:37.200
+que é a propriedade events,
+
+31
+00:01:37.200 --> 00:01:40.600
+e agora ele está tentando mapear o domain events,
+
+32
+00:01:40.600 --> 00:01:44.000
+ele está tentando mapear essa entidade events,
+
+33
+00:01:44.000 --> 00:01:47.000
+essa propriedade events, na verdade, do tipo domain events.
+
+34
+00:01:47.000 --> 00:01:48.400
+Porém, nós não queremos isso,
+
+35
+00:01:48.400 --> 00:01:52.000
+nós precisamos ignorar de forma explícita
+
+36
+00:01:52.800 --> 00:01:57.200
+essa propriedade events de todos os nossos aggregate routes.
+
+37
+00:01:57.200 --> 00:01:58.200
+Beleza?
+
+38
+00:01:58.200 --> 00:02:02.000
+Isso, pessoal, não é nada difícil, é bastante simples, na verdade.
+
+39
+00:02:02.000 --> 00:02:04.800
+Eu vou só fechar aqui o nosso Test Explorer,
+
+40
+00:02:04.800 --> 00:02:07.200
+vou abrir a nossa Solution Explorer,
+
+41
+00:02:07.800 --> 00:02:13.600
+e vou vir aqui até o nosso FC CodeFlix Catalog InfraData EF,
+
+42
+00:02:13.600 --> 00:02:18.000
+que é o projeto com todas as configurações do nosso Entity Framework.
+
+43
+00:02:18.600 --> 00:02:21.000
+E agora nós precisamos trabalhar
+
+44
+00:02:21.000 --> 00:02:25.000
+em todas as configurações das entidades que são raízes de agregação.
+
+45
+00:02:25.000 --> 00:02:26.600
+Quais são, pessoal?
+
+46
+00:02:26.600 --> 00:02:29.000
+Cast Member é um Aggregate Route,
+
+47
+00:02:30.200 --> 00:02:33.600
+outro Aggregate Route é o nosso Category,
+
+48
+00:02:33.600 --> 00:02:35.800
+outro é o January,
+
+49
+00:02:35.800 --> 00:02:37.800
+e outro é o Vídeo.
+
+50
+00:02:37.800 --> 00:02:40.800
+Mídia não é um raiz de agregação, tá bom?
+
+51
+00:02:40.800 --> 00:02:43.600
+Então, vamos fechar aqui todas essas entidades
+
+52
+00:02:43.600 --> 00:02:45.800
+e vamos começar com a Category.
+
+53
+00:02:45.800 --> 00:02:49.200
+E como nós definimos que o Entity Framework
+
+54
+00:02:49.200 --> 00:02:52.000
+ignore uma determinada propriedade?
+
+55
+00:02:52.000 --> 00:02:55.200
+Bom, não poderia ser mais simples, pessoal,
+
+56
+00:02:55.200 --> 00:02:57.000
+através do método ignore.
+
+57
+00:02:57.000 --> 00:03:00.400
+Então, bem simples, bem sugestivo,
+
+58
+00:03:00.400 --> 00:03:04.200
+nós chamaremos aqui Category.events,
+
+59
+00:03:04.200 --> 00:03:08.200
+e dessa forma o Entity já ignorou a propriedade events
+
+60
+00:03:08.200 --> 00:03:10.000
+do nosso Category.
+
+61
+00:03:10.000 --> 00:03:12.600
+Eu vou copiar esse trecho de código aqui, pessoal,
+
+62
+00:03:12.600 --> 00:03:16.000
+e vou colar aqui nos nossos outros Configurations.
+
+63
+00:03:16.000 --> 00:03:18.200
+Agora é o January,
+
+64
+00:03:18.200 --> 00:03:22.200
+eu vou só renomear para January, beleza?
+
+65
+00:03:22.200 --> 00:03:25.200
+Eu vou copiar aqui novamente, porque agora eu perdi.
+
+66
+00:03:26.800 --> 00:03:30.400
+Isso, o próximo é o Vídeo.
+
+67
+00:03:30.400 --> 00:03:32.000
+Então, vamos lá, aqui no final.
+
+68
+00:03:32.000 --> 00:03:34.800
+Viewed Ignore, eu vou colocar X,
+
+69
+00:03:34.800 --> 00:03:37.000
+porque para os outros estava sendo definido...
+
+70
+00:03:37.000 --> 00:03:39.000
+Na verdade, eu vou colocar Vídeo aqui.
+
+71
+00:03:39.000 --> 00:03:41.600
+Vou até refatorar esses outros aqui,
+
+72
+00:03:41.600 --> 00:03:45.600
+onde nós temos o X, para ficar um pouco mais explícito
+
+73
+00:03:45.600 --> 00:03:48.000
+do que nós estamos tratando aqui.
+
+74
+00:03:48.000 --> 00:03:52.000
+Beleza, perfeito, já está funcionando aqui para o Vídeo.
+
+75
+00:03:52.000 --> 00:03:55.000
+E agora nós precisaríamos também, pessoal,
+
+76
+00:03:55.000 --> 00:03:58.000
+para o nosso Cast Member.
+
+77
+00:03:58.000 --> 00:04:00.000
+Porém, nós não temos aqui um arquivo de configuração
+
+78
+00:04:00.000 --> 00:04:01.200
+para o Cast Member.
+
+79
+00:04:01.200 --> 00:04:03.000
+Nós deixamos que o Entity Framework
+
+80
+00:04:03.000 --> 00:04:05.400
+mapeasse as propriedades de forma default.
+
+81
+00:04:05.400 --> 00:04:08.800
+Então, nós vamos criar aqui uma classe para isso.
+
+82
+00:04:08.800 --> 00:04:13.000
+Agora, nós vamos precisar, de forma explícita,
+
+83
+00:04:13.000 --> 00:04:15.800
+definir as configurações do nosso Cast Member.
+
+84
+00:04:15.800 --> 00:04:17.800
+Então, Cast Member Configuration.
+
+85
+00:04:20.000 --> 00:04:21.000
+Beleza?
+
+86
+00:04:22.600 --> 00:04:25.600
+Vamos só copiar aqui esse trecho.
+
+87
+00:04:29.000 --> 00:04:30.800
+Entity Type Configuration.
+
+88
+00:04:30.800 --> 00:04:33.800
+Agora, para o nosso Cast Member.
+
+89
+00:04:33.800 --> 00:04:35.800
+Beleza? Vamos aqui remover todos os uses
+
+90
+00:04:35.800 --> 00:04:38.000
+que nós não estamos utilizando.
+
+91
+00:04:38.000 --> 00:04:41.600
+E vamos implementar a interface, o método configure.
+
+92
+00:04:41.600 --> 00:04:43.600
+E a única coisa que nós precisamos fazer aqui
+
+93
+00:04:43.600 --> 00:04:48.600
+é Builder.ignore.
+
+94
+00:04:48.600 --> 00:04:52.600
+Nós vamos passar aqui um Cast Member.
+
+95
+00:04:54.200 --> 00:04:56.600
+E nós vamos dizer para o Entity Framework
+
+96
+00:04:56.600 --> 00:05:01.000
+ignorar a propriedade Events.
+
+97
+00:05:01.000 --> 00:05:02.200
+Perfeito, pessoal.
+
+98
+00:05:02.200 --> 00:05:03.600
+Agora, o que nós precisamos fazer
+
+99
+00:05:03.600 --> 00:05:06.200
+é aqui no nosso DB Context,
+
+100
+00:05:06.400 --> 00:05:08.400
+adicionar essa nova configuração que nós criamos.
+
+101
+00:05:08.400 --> 00:05:12.400
+Então, Cast Member Configuration.
+
+102
+00:05:12.400 --> 00:05:14.400
+Beleza, vamos compilar o projeto aqui
+
+103
+00:05:14.400 --> 00:05:16.400
+para verificar se está funcionando agora.
+
+104
+00:05:19.400 --> 00:05:22.400
+Bom, acho que não tem nenhum erro de compilação.
+
+105
+00:05:22.400 --> 00:05:25.400
+Todos foram bem-sucedidos, todos os projetos.
+
+106
+00:05:25.400 --> 00:05:27.400
+E agora é a hora de nós verificarmos
+
+107
+00:05:27.400 --> 00:05:30.400
+se os testes vão passar ou não.
+
+108
+00:05:30.400 --> 00:05:34.400
+Então, rodando os testes, vamos esperar que executem.
+
+109
+00:05:36.400 --> 00:05:37.400
+Beleza, pessoal.
+
+110
+00:05:37.400 --> 00:05:39.400
+A gente já vê que a maioria dos testes passaram.
+
+111
+00:05:39.400 --> 00:05:42.400
+Temos somente sete testes falhando.
+
+112
+00:05:42.400 --> 00:05:45.400
+Vamos dar uma olhada aqui quais são esses testes.
+
+113
+00:05:47.400 --> 00:05:50.400
+Nós temos aqui na mensagem de erro
+
+114
+00:05:50.400 --> 00:05:55.400
+que era esperado que o nosso Output
+
+115
+00:05:55.400 --> 00:05:59.400
+tivesse um Event, o que não aconteceu.
+
+116
+00:05:59.400 --> 00:06:03.400
+Então, se nós olharmos aqui no nosso método Ordering,
+
+117
+00:06:03.600 --> 00:06:07.600
+nós vamos ver que é feito um clone aqui
+
+118
+00:06:07.600 --> 00:06:11.600
+da nossa lista de Cast Members.
+
+119
+00:06:11.600 --> 00:06:12.600
+Beleza?
+
+120
+00:06:12.600 --> 00:06:14.600
+E aqui nós verificamos se o nosso Output
+
+121
+00:06:14.600 --> 00:06:18.600
+é equivalente a essa lista que foi clonada aqui.
+
+122
+00:06:18.600 --> 00:06:20.600
+Qual é o problema disso, pessoal?
+
+123
+00:06:20.600 --> 00:06:23.600
+O Output, ele, na verdade,
+
+124
+00:06:23.600 --> 00:06:28.600
+refere-se à classe ListCastMembersOutput.
+
+125
+00:06:28.600 --> 00:06:30.600
+E nós não queremos, de fato,
+
+126
+00:06:30.800 --> 00:06:35.800
+que o nosso UseCase retorne os eventos nesse Output.
+
+127
+00:06:35.800 --> 00:06:37.800
+Então, não faz sentido nós termos o evento
+
+128
+00:06:37.800 --> 00:06:39.800
+no Output de um UseCase.
+
+129
+00:06:39.800 --> 00:06:41.800
+Não faz nenhum sentido isso.
+
+130
+00:06:41.800 --> 00:06:44.800
+E agora que nós mudamos a nossa classe de domínio,
+
+131
+00:06:44.800 --> 00:06:48.800
+o Output já é diferente da nossa classe de domínio.
+
+132
+00:06:48.800 --> 00:06:50.800
+Então, nós não temos essa equivalência.
+
+133
+00:06:50.800 --> 00:06:51.800
+E por causa disso, pessoal,
+
+134
+00:06:51.800 --> 00:06:55.800
+nós vamos ter que comparar a propriedade e a propriedade.
+
+135
+00:06:55.800 --> 00:06:57.800
+Eu sei que isso aqui nos ajuda bastante,
+
+136
+00:06:58.000 --> 00:07:00.000
+porém, neste caso,
+
+137
+00:07:00.000 --> 00:07:02.000
+a gente não vai conseguir utilizar
+
+138
+00:07:02.000 --> 00:07:04.000
+esse BeEquivalentTo.
+
+139
+00:07:04.000 --> 00:07:06.000
+Então, nós vamos ter que colocar
+
+140
+00:07:06.000 --> 00:07:08.000
+para cada uma das propriedades
+
+141
+00:07:08.000 --> 00:07:10.000
+a comparação.
+
+142
+00:07:10.000 --> 00:07:12.000
+Vou comentar aqui.
+
+143
+00:07:12.000 --> 00:07:14.000
+Na verdade, eu já posso remover aqui.
+
+144
+00:07:14.000 --> 00:07:16.000
+Então, eu vou chamar o Output
+
+145
+00:07:16.000 --> 00:07:18.000
+Items
+
+146
+00:07:18.000 --> 00:07:20.000
+e
+
+147
+00:07:20.000 --> 00:07:22.000
+Should
+
+148
+00:07:22.000 --> 00:07:24.000
+Na verdade, eu já posso chamar
+
+149
+00:07:24.000 --> 00:07:26.000
+cada uma das propriedades.
+
+150
+00:07:26.200 --> 00:07:28.200
+Vou colocar aqui
+
+151
+00:07:28.200 --> 00:07:30.200
+Id
+
+152
+00:07:30.200 --> 00:07:32.200
+Should
+
+153
+00:07:32.200 --> 00:07:34.200
+E
+
+154
+00:07:34.200 --> 00:07:36.200
+E agora sim, nós podemos chamar o nosso
+
+155
+00:07:36.200 --> 00:07:38.200
+OrderedList
+
+156
+00:07:38.200 --> 00:07:40.200
+índice
+
+157
+00:07:40.200 --> 00:07:42.200
+e
+
+158
+00:07:42.200 --> 00:07:44.200
+Id
+
+159
+00:07:44.200 --> 00:07:46.200
+Agora nós precisamos fazer isso
+
+160
+00:07:46.200 --> 00:07:48.200
+para as outras 3 propriedades.
+
+161
+00:07:48.200 --> 00:07:50.200
+Se nós darmos uma olhada aqui,
+
+162
+00:07:50.200 --> 00:07:52.200
+as propriedades que nós temos são
+
+163
+00:07:52.200 --> 00:07:54.200
+deixa eu só duplicar aqui
+
+164
+00:07:54.400 --> 00:07:56.400
+nome
+
+165
+00:07:56.400 --> 00:07:58.400
+id, name, type
+
+166
+00:07:58.400 --> 00:08:00.400
+e createdAt
+
+167
+00:08:00.400 --> 00:08:02.400
+Então são essas 4
+
+168
+00:08:02.400 --> 00:08:04.400
+propriedades aqui que nós precisamos validar.
+
+169
+00:08:04.400 --> 00:08:06.400
+Beleza?
+
+170
+00:08:06.400 --> 00:08:08.400
+Agora, name
+
+171
+00:08:10.400 --> 00:08:12.400
+a outra é type
+
+172
+00:08:14.400 --> 00:08:16.400
+Beleza?
+
+173
+00:08:16.400 --> 00:08:18.400
+E por fim, a gente tem createdAt
+
+174
+00:08:18.400 --> 00:08:20.400
+createdAt
+
+175
+00:08:20.400 --> 00:08:22.400
+Beleza pessoal? Agora nós já estamos
+
+176
+00:08:22.600 --> 00:08:24.600
+validando todas as propriedades
+
+177
+00:08:24.600 --> 00:08:26.600
+conforme eu disse, não faz sentido
+
+178
+00:08:26.600 --> 00:08:28.600
+nós compararmos os eventos
+
+179
+00:08:28.600 --> 00:08:30.600
+até porque nós não temos no Output
+
+180
+00:08:30.600 --> 00:08:32.600
+do nosso UseCase
+
+181
+00:08:32.600 --> 00:08:34.600
+os eventos, não faz sentido termos isso
+
+182
+00:08:34.600 --> 00:08:36.600
+e agora nós podemos executar
+
+183
+00:08:36.600 --> 00:08:38.600
+os testes para verificar se está
+
+184
+00:08:38.600 --> 00:08:40.600
+funcionando.
+
+185
+00:08:42.600 --> 00:08:44.600
+E é isso pessoal, perfeitamente
+
+186
+00:08:44.600 --> 00:08:46.600
+então todos os nossos testes de integração
+
+187
+00:08:46.600 --> 00:08:48.600
+agora estão
+
+188
+00:08:48.600 --> 00:08:50.600
+passando. Vamos só rodar aqui os testes
+
+189
+00:08:50.800 --> 00:08:52.800
+umitários para nós garantirmos
+
+190
+00:08:52.800 --> 00:08:54.800
+que também continuam funcionando. E é isso
+
+191
+00:08:54.800 --> 00:08:56.800
+não temos mais nenhum erro
+
+192
+00:08:56.800 --> 00:08:58.800
+Beleza pessoal? Espero que vocês tenham gostado
+
+193
+00:08:58.800 --> 00:09:00.800
+e nós nos encontramos novamente
+
+194
+00:09:00.800 --> 00:09:02.800
+na próxima aula.
+

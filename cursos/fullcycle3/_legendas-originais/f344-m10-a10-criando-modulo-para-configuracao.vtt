@@ -1,0 +1,1274 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.000
+Continuamos essa saga que nós, CodeFlakes, nós tivemos no catálogo.
+
+2
+00:00:04.000 --> 00:00:08.000
+Na última aula, nós criamos um módulo separado para o banco de dados.
+
+3
+00:00:08.000 --> 00:00:11.000
+A gente viu a importância de ter um módulo separado
+
+4
+00:00:11.000 --> 00:00:13.000
+para poder organizar um código e reusar na aplicação,
+
+5
+00:00:13.000 --> 00:00:16.000
+apesar que na aplicação ali vai ser um módulo
+
+6
+00:00:16.000 --> 00:00:19.000
+que é lá no AppMod apenas,
+
+7
+00:00:19.000 --> 00:00:21.000
+mas às vezes está criando um módulo que vai ser reusado
+
+8
+00:00:21.000 --> 00:00:24.000
+e outros módulos, então ele ajuda muito no reuso.
+
+9
+00:00:24.000 --> 00:00:28.000
+E agora nós vamos trabalhar com configuração
+
+10
+00:00:28.000 --> 00:00:32.000
+da nossa aplicação de uma forma geral.
+
+11
+00:00:32.000 --> 00:00:36.000
+A gente vai ter aqui momentos que a gente vai querer rodar
+
+12
+00:00:36.000 --> 00:00:39.000
+a nossa aplicação com o SQLite,
+
+13
+00:00:39.000 --> 00:00:41.000
+outros momentos com o MySQL.
+
+14
+00:00:41.000 --> 00:00:44.000
+Outras questões também que tiver ali na aplicação,
+
+15
+00:00:44.000 --> 00:00:47.000
+a gente vai querer fazer determinadas configurações em testes,
+
+16
+00:00:47.000 --> 00:00:49.000
+determinadas configurações em desenvolvimento,
+
+17
+00:00:49.000 --> 00:00:51.000
+determinadas configurações em produção,
+
+18
+00:00:51.000 --> 00:00:54.000
+determinadas configurações em outros ambientes.
+
+19
+00:00:54.000 --> 00:00:58.000
+Então, é muito importante que a nossa aplicação consiga
+
+20
+00:00:58.000 --> 00:01:01.000
+rodar facilmente em ambientes diferentes,
+
+21
+00:01:01.000 --> 00:01:05.000
+sem que a gente tenha que ficar mudando qualquer coisa
+
+22
+00:01:05.000 --> 00:01:07.000
+dentro do próprio código.
+
+23
+00:01:07.000 --> 00:01:10.000
+Tem que ter algo configurável ali,
+
+24
+00:01:10.000 --> 00:01:13.000
+que eu passo algumas variáveis, enfim,
+
+25
+00:01:13.000 --> 00:01:16.000
+e a nossa aplicação muda a forma dela trabalhar.
+
+26
+00:01:16.000 --> 00:01:20.000
+Então, isso vai dentro do 12-factor
+
+27
+00:01:20.000 --> 00:01:22.000
+que foi criado lá pelo pessoal do Heroku,
+
+28
+00:01:22.000 --> 00:01:26.000
+que são 12 fatores, 12 recomendações
+
+29
+00:01:26.000 --> 00:01:29.000
+para você poder construir uma aplicação
+
+30
+00:01:29.000 --> 00:01:32.000
+que vai se comportar como serviço,
+
+31
+00:01:32.000 --> 00:01:34.000
+que vai rodar muito bem em cloud.
+
+32
+00:01:34.000 --> 00:01:36.000
+A ideia é justamente essa.
+
+33
+00:01:36.000 --> 00:01:39.000
+Esse texto aqui é o texto que já está traduzido,
+
+34
+00:01:39.000 --> 00:01:41.000
+mas tem também a parte em inglês.
+
+35
+00:01:41.000 --> 00:01:44.000
+Então, nós temos todos esses 12 fatores aqui.
+
+36
+00:01:44.000 --> 00:01:47.000
+A gente vai trabalhar justamente com configurações.
+
+37
+00:01:47.000 --> 00:01:51.000
+Então, a gente tem que ter aqui...
+
+38
+00:01:51.000 --> 00:01:54.000
+Tem uma parte que ele fala que a gente tem que rodar
+
+39
+00:01:54.000 --> 00:01:56.000
+em qualquer tipo de ambiente.
+
+40
+00:01:56.000 --> 00:01:59.000
+Isso não significa necessariamente
+
+41
+00:01:59.000 --> 00:02:02.000
+que configurar variáveis de ambiente...
+
+42
+00:02:02.000 --> 00:02:08.000
+A gente está tendo uma boa etapa 3 aqui
+
+43
+00:02:08.000 --> 00:02:10.000
+do 12-factor.
+
+44
+00:02:10.000 --> 00:02:11.000
+Não necessariamente.
+
+45
+00:02:11.000 --> 00:02:13.000
+Variável de ambiente vai ser muito bom
+
+46
+00:02:13.000 --> 00:02:16.000
+para rodar a aplicação ali para valer
+
+47
+00:02:17.000 --> 00:02:21.000
+em produção ou para poder rodar em outro ambiente.
+
+48
+00:02:21.000 --> 00:02:23.000
+Mas e quando estiver em testes?
+
+49
+00:02:23.000 --> 00:02:26.000
+Se eu quiser não trabalhar com variáveis de ambiente,
+
+50
+00:02:26.000 --> 00:02:28.000
+se eu quiser trabalhar com valores fixos,
+
+51
+00:02:28.000 --> 00:02:30.000
+se a minha aplicação depende de variável de ambiente,
+
+52
+00:02:30.000 --> 00:02:31.000
+ela está presa.
+
+53
+00:02:31.000 --> 00:02:34.000
+Então, o que a gente tem que fazer ali no Nest
+
+54
+00:02:34.000 --> 00:02:38.000
+é criar um ambiente que eu use variáveis de ambiente,
+
+55
+00:02:38.000 --> 00:02:40.000
+mas também outros tipos de configuração.
+
+56
+00:02:40.000 --> 00:02:43.000
+E aí que vai entrar o módulo que o próprio Nest provê,
+
+57
+00:02:43.000 --> 00:02:45.000
+que é o módulo de configuração dele.
+
+58
+00:02:45.000 --> 00:02:48.000
+Então, a gente vai fazer aqui um install
+
+59
+00:02:48.000 --> 00:02:51.000
+do arroba nestjs barra config.
+
+60
+00:02:54.000 --> 00:02:56.000
+Então, ele já provê essa situação para a gente.
+
+61
+00:02:56.000 --> 00:03:00.000
+Se eu chegar aqui antes do config e fazer...
+
+62
+00:03:00.000 --> 00:03:02.000
+Ou melhor, antes do database módulo
+
+63
+00:03:02.000 --> 00:03:06.000
+e fazer um config módulo for root,
+
+64
+00:03:06.000 --> 00:03:08.000
+a gente agora já sabe a diferença
+
+65
+00:03:08.000 --> 00:03:11.000
+do for root e for feature.
+
+66
+00:03:11.000 --> 00:03:14.000
+Aqui ele vai ler um arquivo .env,
+
+67
+00:03:14.000 --> 00:03:16.000
+que vai estar na raiz.
+
+68
+00:03:17.000 --> 00:03:18.000
+Já pegando essas configurações,
+
+69
+00:03:18.000 --> 00:03:22.000
+mas ele entrega um serviço de configuração
+
+70
+00:03:22.000 --> 00:03:26.000
+que eu posso acoplar os meus serviços
+
+71
+00:03:26.000 --> 00:03:28.000
+a esse serviço de configuração.
+
+72
+00:03:29.000 --> 00:03:32.000
+Mas aqui ele está inicialmente
+
+73
+00:03:32.000 --> 00:03:34.000
+trabalhando com variável de ambiente,
+
+74
+00:03:34.000 --> 00:03:35.000
+mas não é obrigatório.
+
+75
+00:03:35.000 --> 00:03:37.000
+Se eu pegar esse serviço de configuração
+
+76
+00:03:37.000 --> 00:03:39.000
+e jogar valores fixos lá,
+
+77
+00:03:39.000 --> 00:03:42.000
+eles vão ser aplicados em toda a minha aplicação.
+
+78
+00:03:43.000 --> 00:03:45.000
+Então, eu consigo fazer esse cara aqui
+
+79
+00:03:45.000 --> 00:03:47.000
+ser um serviço global,
+
+80
+00:03:47.000 --> 00:03:50.000
+que todos os outros serviços conseguem acessar,
+
+81
+00:03:50.000 --> 00:03:52.000
+como eu posso fazer configurações locais
+
+82
+00:03:52.000 --> 00:03:53.000
+em um determinado módulo.
+
+83
+00:03:53.000 --> 00:03:57.000
+Eu vou querer ler de outro .env, por exemplo.
+
+84
+00:03:57.000 --> 00:03:59.000
+Isso aqui é muito legal.
+
+85
+00:04:00.000 --> 00:04:02.000
+Pensando também num lado aqui
+
+86
+00:04:02.000 --> 00:04:05.000
+de organização do nosso projeto,
+
+87
+00:04:05.000 --> 00:04:08.000
+se a gente fizer dessa forma aqui,
+
+88
+00:04:08.000 --> 00:04:09.000
+vai estar ótimo.
+
+89
+00:04:09.000 --> 00:04:12.000
+Aí eu chegaria aqui no meu controller,
+
+90
+00:04:12.000 --> 00:04:14.000
+no meu teste de controller, por exemplo,
+
+91
+00:04:14.000 --> 00:04:17.000
+e colocaria esse cara antes aqui.
+
+92
+00:04:17.000 --> 00:04:21.000
+Mas pensando num nível que eu quero ler
+
+93
+00:04:21.000 --> 00:04:23.000
+diferentes tipos de .env.
+
+94
+00:04:23.000 --> 00:04:24.000
+A gente tem aqui um .env
+
+95
+00:04:24.000 --> 00:04:26.000
+que é um processo de integração.
+
+96
+00:04:26.000 --> 00:04:28.000
+Daqui a pouco eu vou ter um .env
+
+97
+00:04:28.000 --> 00:04:31.000
+que vai trabalhar com testes end-to-end.
+
+98
+00:04:31.000 --> 00:04:33.000
+E também nós conseguimos trabalhar
+
+99
+00:04:33.000 --> 00:04:35.000
+com a validação dessas informações
+
+100
+00:04:35.000 --> 00:04:36.000
+que estão entrando
+
+101
+00:04:36.000 --> 00:04:38.000
+para poder configurar a nossa aplicação.
+
+102
+00:04:38.000 --> 00:04:41.000
+Obviamente, isso aqui ficaria
+
+103
+00:04:41.000 --> 00:04:43.000
+acoplado ao appmod,
+
+104
+00:04:43.000 --> 00:04:46.000
+e a gente teria que ficar duplicando o código,
+
+105
+00:04:46.000 --> 00:04:47.000
+que é o que a gente não quer.
+
+106
+00:04:47.000 --> 00:04:48.000
+Então, na verdade, pessoal,
+
+107
+00:04:48.000 --> 00:04:50.000
+o que a gente vai fazer é o seguinte.
+
+108
+00:04:50.000 --> 00:04:54.000
+Nós vamos mais uma vez usar o .d
+
+109
+00:04:54.000 --> 00:04:57.000
+para poder gerar um serviço nosso de config.
+
+110
+00:04:57.000 --> 00:05:00.000
+Então, eu vou chamar ele de config.
+
+111
+00:05:00.000 --> 00:05:02.000
+Beleza.
+
+112
+00:05:03.000 --> 00:05:06.000
+Agora, ele vai colocar esse config aqui,
+
+113
+00:05:06.000 --> 00:05:09.000
+que eu vou colocar ele para cima.
+
+114
+00:05:09.000 --> 00:05:12.000
+Então, vamos tirar esse daqui.
+
+115
+00:05:12.000 --> 00:05:15.000
+E não tem esse for-root.
+
+116
+00:05:15.000 --> 00:05:18.000
+Esse serviço de config vai estender
+
+117
+00:05:18.000 --> 00:05:21.000
+do configmod padrão do Nest.
+
+118
+00:05:21.000 --> 00:05:23.000
+Então, aqui em cima,
+
+119
+00:05:23.000 --> 00:05:24.000
+como eles têm o mesmo nome,
+
+120
+00:05:24.000 --> 00:05:26.000
+eu tenho que fazer um import com eles.
+
+121
+00:05:26.000 --> 00:05:29.000
+A gente vai importar do config.
+
+122
+00:05:29.000 --> 00:05:32.000
+Aí eu coloco aqui configmod
+
+123
+00:05:32.000 --> 00:05:37.000
+nest-configmod.
+
+124
+00:05:37.000 --> 00:05:40.000
+Então, aqui a gente está estendendo
+
+125
+00:05:40.000 --> 00:05:44.000
+no mod padrão.
+
+126
+00:05:44.000 --> 00:05:46.000
+E aqui dentro eu quero trabalhar também,
+
+127
+00:05:46.000 --> 00:05:49.000
+eu quero continuar trabalhando com essa nomenclatura.
+
+128
+00:05:49.000 --> 00:05:50.000
+Eu vou utilizar o for-root,
+
+129
+00:05:50.000 --> 00:05:52.000
+que é um método estático,
+
+130
+00:05:52.000 --> 00:05:54.000
+que eu vou receber aqui configurações
+
+131
+00:05:54.000 --> 00:05:56.000
+para manter a compatibilidade.
+
+132
+00:05:56.000 --> 00:05:59.000
+Eu recebo um configmod options,
+
+133
+00:05:59.000 --> 00:06:03.000
+que não é obrigatório eu passar nada.
+
+134
+00:06:03.000 --> 00:06:07.000
+E aqui eu vou retornar o super.for-root
+
+135
+00:06:07.000 --> 00:06:11.000
+para poder manter o que o próprio módulo já faz.
+
+136
+00:06:11.000 --> 00:06:13.000
+E aqui nós vamos passar algumas opções.
+
+137
+00:06:13.000 --> 00:06:17.000
+Primeiro, eu quero que esse cara seja global.
+
+138
+00:06:17.000 --> 00:06:19.000
+A gente não vai precisar de configurações locais.
+
+139
+00:06:19.000 --> 00:06:20.000
+Então, eu já vou ter um serviço global
+
+140
+00:06:20.000 --> 00:06:22.000
+com todas essas configurações.
+
+141
+00:06:22.000 --> 00:06:24.000
+Em questão de env,
+
+142
+00:06:24.000 --> 00:06:31.000
+a gente vai passar aqui esse env.filepath,
+
+143
+00:06:31.000 --> 00:06:35.000
+que vai ser um array.
+
+144
+00:06:35.000 --> 00:06:39.000
+E aqui eu vou passar uma configuração,
+
+145
+00:06:39.000 --> 00:06:42.000
+ele consegue ler vários envs,
+
+146
+00:06:42.000 --> 00:06:45.000
+vários arquivos.envs.
+
+147
+00:06:45.000 --> 00:06:49.000
+E o arquivo que vier mais em cima,
+
+148
+00:06:49.000 --> 00:06:51.000
+ele tem precedência do que vier mais embaixo.
+
+149
+00:06:51.000 --> 00:06:56.000
+Então, vamos supor que eu tenha aqui o env1
+
+150
+00:06:56.000 --> 00:07:00.000
+e o env2.
+
+151
+00:07:00.000 --> 00:07:05.000
+Então, se eu tiver variáveis com o mesmo nome,
+
+152
+00:07:05.000 --> 00:07:07.000
+vai prevalecer o que tiver mais em cima.
+
+153
+00:07:07.000 --> 00:07:08.000
+Então, isso é legal.
+
+154
+00:07:08.000 --> 00:07:10.000
+Por que isso aqui vai ser interessante?
+
+155
+00:07:10.000 --> 00:07:13.000
+A gente pode chegar aqui e passar um caminho.
+
+156
+00:07:13.000 --> 00:07:16.000
+Eu vou usar o join do próprio Node.
+
+157
+00:07:16.000 --> 00:07:21.000
+Aí eu quero pegar o diretório que eu estou.
+
+158
+00:07:21.000 --> 00:07:26.000
+Daria até para a gente poder colocar um process.cwd
+
+159
+00:07:26.000 --> 00:07:28.000
+para poder pegar onde a gente está rodando.
+
+160
+00:07:28.000 --> 00:07:30.000
+Aí eu posso pegar assim.
+
+161
+00:07:30.000 --> 00:07:34.000
+Eu quero pegar a pastinha envs
+
+162
+00:07:34.000 --> 00:07:39.000
+e justamente isso aqui que ele está me apontando.
+
+163
+00:07:39.000 --> 00:07:45.000
+Só que o contrário vai ser .env.alguma coisa.
+
+164
+00:07:46.000 --> 00:07:49.000
+Isso aqui vai permitir que a gente tenha um env,
+
+165
+00:07:49.000 --> 00:07:53.000
+como o env.test, para ele poder fazer a leitura.
+
+166
+00:07:53.000 --> 00:07:55.000
+E quando eu estou rodando com o Jest,
+
+167
+00:07:55.000 --> 00:08:02.000
+o Node.env é uma variável que vai ter o valor teste.
+
+168
+00:08:02.000 --> 00:08:04.000
+Então, ele teria aqui como teste.
+
+169
+00:08:04.000 --> 00:08:06.000
+Quando a gente está em produção,
+
+170
+00:08:06.000 --> 00:08:08.000
+esse Node.env vai para a prod.
+
+171
+00:08:08.000 --> 00:08:10.000
+Então, poder ter um env de prod
+
+172
+00:08:10.000 --> 00:08:12.000
+ou não ter nada, usar ali o próprio ambiente
+
+173
+00:08:12.000 --> 00:08:14.000
+para poder colocar as variáveis de ambiente.
+
+174
+00:08:14.000 --> 00:08:17.000
+O ponto é que também ele vai ter a precedência
+
+175
+00:08:17.000 --> 00:08:19.000
+que ele vai usar aquele pacote de .env,
+
+176
+00:08:19.000 --> 00:08:21.000
+tão famoso aí do Node.
+
+177
+00:08:21.000 --> 00:08:24.000
+Se tiver a variável de ambiente já do próprio sistema,
+
+178
+00:08:24.000 --> 00:08:27.000
+ela precede sobre a leitura do arquivo.
+
+179
+00:08:27.000 --> 00:08:30.000
+Então, não interessa que lá em produção
+
+180
+00:08:30.000 --> 00:08:32.000
+eu não vou ter esse env.prod,
+
+181
+00:08:32.000 --> 00:08:34.000
+ele vai tentar e não vai conseguir,
+
+182
+00:08:34.000 --> 00:08:35.000
+não vai acontecer nada.
+
+183
+00:08:35.000 --> 00:08:37.000
+Mas eu posso duplicar essa linha e falar assim,
+
+184
+00:08:37.000 --> 00:08:40.000
+olha, eu posso ter aqui .env.prod
+
+185
+00:08:40.000 --> 00:08:43.000
+ou, olha, eu posso ter aqui também a leitura
+
+186
+00:08:43.000 --> 00:08:47.000
+de um env comum para poder fazer essa mescla.
+
+187
+00:08:47.000 --> 00:08:50.000
+Porque quando eu estiver rodando em dev,
+
+188
+00:08:50.000 --> 00:08:53.000
+eu poderia criar só um .env
+
+189
+00:08:53.000 --> 00:08:55.000
+ou poderia criar um env dev também
+
+190
+00:08:55.000 --> 00:08:56.000
+que iria incidir aqui,
+
+191
+00:08:56.000 --> 00:08:58.000
+mas aí ele vai tentar ler esses dois
+
+192
+00:08:58.000 --> 00:09:00.000
+e mesclar essas configurações.
+
+193
+00:09:00.000 --> 00:09:01.000
+Beleza.
+
+194
+00:09:03.000 --> 00:09:05.000
+O que está faltando aqui?
+
+195
+00:09:05.000 --> 00:09:07.000
+Ah, que a gente não colocou as configurações.
+
+196
+00:09:07.000 --> 00:09:11.000
+Eu vou colocar o options aqui embaixo,
+
+197
+00:09:11.000 --> 00:09:16.000
+esse options ali de cima.
+
+198
+00:09:19.000 --> 00:09:22.000
+Na verdade, eu vou fazer uma coisa aqui em cima antes.
+
+199
+00:09:22.000 --> 00:09:26.000
+Eu vou fazer uma desconstrução desse options
+
+200
+00:09:27.000 --> 00:09:32.000
+e eu quero pegar aqui o env.filepath
+
+201
+00:09:32.000 --> 00:09:34.000
+e o other options.
+
+202
+00:09:35.000 --> 00:09:38.000
+Aí, a gente pode concatenar aqui embaixo
+
+203
+00:09:38.000 --> 00:09:43.000
+com as outras opções que a gente não manipulou.
+
+204
+00:09:46.000 --> 00:09:49.000
+E aqui no env.filepath,
+
+205
+00:09:49.000 --> 00:09:52.000
+a gente poderia fazer aqui o seguinte código.
+
+206
+00:09:52.000 --> 00:09:54.000
+Eu vou copiar,
+
+207
+00:09:54.000 --> 00:09:56.000
+porque ele tem bastante símbolos aqui
+
+208
+00:09:56.000 --> 00:09:57.000
+para a gente poder ganhar tempo.
+
+209
+00:09:57.000 --> 00:09:59.000
+Isso é justamente isso aqui.
+
+210
+00:10:00.000 --> 00:10:04.000
+Eu vou avaliar se o que eu tenho em env.filepath
+
+211
+00:10:04.000 --> 00:10:05.000
+eu tenho alguma coisa nele.
+
+212
+00:10:05.000 --> 00:10:06.000
+Então, se ele é um array.
+
+213
+00:10:06.000 --> 00:10:07.000
+Se ele é um array,
+
+214
+00:10:07.000 --> 00:10:09.000
+eu vou jogá-lo para cá.
+
+215
+00:10:09.000 --> 00:10:11.000
+Então, ele vai ficar em cima
+
+216
+00:10:11.000 --> 00:10:14.000
+das minhas próprias configurações.
+
+217
+00:10:15.000 --> 00:10:17.000
+Ele é um array.
+
+218
+00:10:19.000 --> 00:10:22.000
+Caso contrário, eu pego esse valor
+
+219
+00:10:22.000 --> 00:10:24.000
+e jogo para cá,
+
+220
+00:10:24.000 --> 00:10:26.000
+que ele seria undefined.
+
+221
+00:10:26.000 --> 00:10:29.000
+Então, de uma forma ou de outra,
+
+222
+00:10:29.000 --> 00:10:31.000
+a gente vai ter aqui undefined
+
+223
+00:10:31.000 --> 00:10:33.000
+ou vai ter um valor que eu vou poder passar,
+
+224
+00:10:33.000 --> 00:10:36.000
+que ele vai ficar antes dos outros dois
+
+225
+00:10:36.000 --> 00:10:38.000
+e aí eu vou poder passar configurações
+
+226
+00:10:38.000 --> 00:10:40.000
+de algum env que eu queira
+
+227
+00:10:40.000 --> 00:10:42.000
+para poder sobrescrever os outros dois.
+
+228
+00:10:42.000 --> 00:10:45.000
+Porque como eu defini o env.filepath,
+
+229
+00:10:45.000 --> 00:10:47.000
+então a gente consegue definir e redefinir
+
+230
+00:10:47.000 --> 00:10:49.000
+qualquer configuração
+
+231
+00:10:49.000 --> 00:10:51.000
+e também acrescentar novas configurações aqui.
+
+232
+00:10:51.000 --> 00:10:53.000
+Isso aqui vai ser muito legal
+
+233
+00:10:53.000 --> 00:10:55.000
+exatamente porque
+
+234
+00:10:55.000 --> 00:10:57.000
+agora eu vou chegar aqui,
+
+235
+00:10:57.000 --> 00:11:02.000
+vou tirar esse config daqui.
+
+236
+00:11:03.000 --> 00:11:05.000
+Então, eu tenho o meu config
+
+237
+00:11:05.000 --> 00:11:07.000
+for root da mesma forma,
+
+238
+00:11:07.000 --> 00:11:09.000
+mas agora ele já está preparado
+
+239
+00:11:09.000 --> 00:11:13.000
+para a gente poder lidar com
+
+240
+00:11:13.000 --> 00:11:16.000
+ambientes a partir de envs,
+
+241
+00:11:16.000 --> 00:11:17.000
+mas também ele vai permitir
+
+242
+00:11:17.000 --> 00:11:19.000
+que a gente defina as configurações
+
+243
+00:11:19.000 --> 00:11:20.000
+de outras formas.
+
+244
+00:11:20.000 --> 00:11:21.000
+Daqui a pouco, também,
+
+245
+00:11:21.000 --> 00:11:23.000
+a gente vai entrar com validação aqui
+
+246
+00:11:23.000 --> 00:11:26.000
+que vai ser bem legal
+
+247
+00:11:26.000 --> 00:11:28.000
+e a nossa aplicação não vai carregar
+
+248
+00:11:28.000 --> 00:11:31.000
+se as configurações estiverem inválidas.
+
+249
+00:11:31.000 --> 00:11:34.000
+E aí, aqui no nosso controller,
+
+250
+00:11:34.000 --> 00:11:36.000
+no teste do controller, na verdade,
+
+251
+00:11:36.000 --> 00:11:38.000
+nós podemos chegar aqui
+
+252
+00:11:38.000 --> 00:11:45.000
+e fazer um configmod for root.
+
+253
+00:11:49.000 --> 00:11:50.000
+Cuidado a partir de agora
+
+254
+00:11:50.000 --> 00:11:52.000
+que vão ter os dois nomes iguais,
+
+255
+00:11:52.000 --> 00:11:54.000
+a gente poderia ter um nome diferente.
+
+256
+00:11:54.000 --> 00:11:55.000
+Cuidado para importar somente o nosso.
+
+257
+00:11:55.000 --> 00:11:58.000
+Às vezes, eu importo nas minhas aplicações
+
+258
+00:11:58.000 --> 00:12:00.000
+o do Nest e aí dá alguma zica ali,
+
+259
+00:12:00.000 --> 00:12:03.000
+ah, esqueci de importar o meu, beleza.
+
+260
+00:12:03.000 --> 00:12:06.000
+Então, vamos dar uma olhada aqui nos testes.
+
+261
+00:12:06.000 --> 00:12:08.000
+Ele já mostrou ali que deu ok,
+
+262
+00:12:08.000 --> 00:12:11.000
+mas vamos olhar aqui.
+
+263
+00:12:11.000 --> 00:12:12.000
+Também a gente não está usando
+
+264
+00:12:12.000 --> 00:12:13.000
+nada das configurações,
+
+265
+00:12:13.000 --> 00:12:16.000
+então continua muito simples.
+
+266
+00:12:16.000 --> 00:12:18.000
+O configmod for root,
+
+267
+00:12:18.000 --> 00:12:21.000
+ele incorporou todas as nossas necessidades
+
+268
+00:12:21.000 --> 00:12:22.000
+ainda com os envs aqui.
+
+269
+00:12:22.000 --> 00:12:25.000
+Ele já está fazendo a leitura do env.
+
+270
+00:12:25.000 --> 00:12:30.000
+A gente consegue chegar aqui,
+
+271
+00:12:30.000 --> 00:12:35.000
+vamos pegar, fazer um console.log
+
+272
+00:12:35.000 --> 00:12:41.000
+de module.get.config.service,
+
+273
+00:12:41.000 --> 00:12:43.000
+que é lá do pacote do Nest.
+
+274
+00:12:43.000 --> 00:12:46.000
+Então, aqui ele vai mostrar
+
+275
+00:12:46.000 --> 00:12:50.000
+as configurações,
+
+276
+00:12:50.000 --> 00:12:52.000
+inclusive era para ele ler aqui,
+
+277
+00:12:52.000 --> 00:12:54.000
+ele não leu, né?
+
+278
+00:12:54.000 --> 00:12:55.000
+Será que eu coloquei o caminho errado?
+
+279
+00:12:55.000 --> 00:13:00.000
+Até bom que a gente vê isso aqui.
+
+280
+00:13:00.000 --> 00:13:06.000
+Passei aqui envs.
+
+281
+00:13:06.000 --> 00:13:07.000
+Vamos pegar esse caminho aqui,
+
+282
+00:13:07.000 --> 00:13:11.000
+dar uma olhadinha,
+
+283
+00:13:11.000 --> 00:13:15.000
+só para ver se eu não errei nada.
+
+284
+00:13:15.000 --> 00:13:18.000
+Ele está pegando o node
+
+285
+00:13:18.000 --> 00:13:21.000
+app.envs.env.teste.
+
+286
+00:13:21.000 --> 00:13:28.000
+Sim, ele está...
+
+287
+00:13:28.000 --> 00:13:29.000
+Está certinho aqui,
+
+288
+00:13:29.000 --> 00:13:33.000
+porque se a gente fizer um cat
+
+289
+00:13:33.000 --> 00:13:34.000
+nesse arquivo,
+
+290
+00:13:34.000 --> 00:13:37.000
+ele está mostrando ali as configurações.
+
+291
+00:13:37.000 --> 00:13:40.000
+Vamos tentar pegar o dbVendor,
+
+292
+00:13:40.000 --> 00:13:44.000
+que é uma das variáveis aqui
+
+293
+00:13:44.000 --> 00:13:47.000
+no nosso teste.
+
+294
+00:13:47.000 --> 00:13:50.000
+A gente pode fazer um get de novo
+
+295
+00:13:50.000 --> 00:13:54.000
+para poder pegar uma variável específica dele.
+
+296
+00:13:54.000 --> 00:14:00.000
+Vamos rodar de novo aqui.
+
+297
+00:14:00.000 --> 00:14:02.000
+Eu tenho que fazer, na verdade,
+
+298
+00:14:02.000 --> 00:14:03.000
+um console.dir,
+
+299
+00:14:03.000 --> 00:14:04.000
+a gente conseguiu pegar o valor,
+
+300
+00:14:04.000 --> 00:14:08.000
+então ele está lendo.
+
+301
+00:14:08.000 --> 00:14:10.000
+Também, se eu quiser pegar outro valor ainda
+
+302
+00:14:10.000 --> 00:14:14.000
+para fazer mais São Tomé ainda,
+
+303
+00:14:14.000 --> 00:14:16.000
+dbHost,
+
+304
+00:14:16.000 --> 00:14:17.000
+está vendo ali?
+
+305
+00:14:17.000 --> 00:14:19.000
+A gente já conseguiu ler.
+
+306
+00:14:19.000 --> 00:14:21.000
+Eu poderia ter um .change também
+
+307
+00:14:21.000 --> 00:14:22.000
+de desenvolvimento,
+
+308
+00:14:22.000 --> 00:14:24.000
+mas aí eu não posso deixar
+
+309
+00:14:24.000 --> 00:14:26.000
+que o ambiente de desenvolvimento
+
+310
+00:14:26.000 --> 00:14:28.000
+preceda sobre o de teste.
+
+311
+00:14:28.000 --> 00:14:29.000
+Por isso que é bom a gente colocar
+
+312
+00:14:29.000 --> 00:14:31.000
+justamente essa configuração aqui,
+
+313
+00:14:31.000 --> 00:14:32.000
+que o que está mais em cima
+
+314
+00:14:32.000 --> 00:14:34.000
+sempre precede do que está mais embaixo.
+
+315
+00:14:34.000 --> 00:14:37.000
+A gente vai ainda fazer outras mudanças aqui
+
+316
+00:14:37.000 --> 00:14:40.000
+para poder melhorar esse configmod.
+
+317
+00:14:40.000 --> 00:14:42.000
+Então, vamos evoluir nossa saga.
+
+318
+00:14:42.000 --> 00:14:44.000
+É isso aí e até a próxima.
+

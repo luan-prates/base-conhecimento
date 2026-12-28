@@ -1,0 +1,426 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:01.500
+Salve, Zé. Beleza?
+
+2
+00:00:01.640 --> 00:00:03.500
+Continuando a nossa saga aqui no nosso CodeFlix,
+
+3
+00:00:03.640 --> 00:00:07.300
+assistindo o catálogo, agora vamos para os testes do DatabaseMod.
+
+4
+00:00:07.440 --> 00:00:12.200
+Muito importante a gente ver ali se a conexão com o SQLite
+
+5
+00:00:12.340 --> 00:00:14.200
+e com o MySQL está funcionando.
+
+6
+00:00:14.340 --> 00:00:18.800
+Agora a gente tem o MySQL aí para poder usar e lambuzar.
+
+7
+00:00:18.940 --> 00:00:21.500
+Então, vamos aqui para o nosso teste.
+
+8
+00:00:21.640 --> 00:00:23.400
+Eu já criei também os testes aqui.
+
+9
+00:00:23.540 --> 00:00:26.000
+Nós vamos fazer algumas coisas juntos.
+
+10
+00:00:26.900 --> 00:00:28.900
+Tem uma pastinha de teste aqui para o nosso teste.
+
+11
+00:00:28.940 --> 00:00:33.500
+Esse teste aqui já envolve um teste de integração.
+
+12
+00:00:33.640 --> 00:00:37.860
+Apesar de eu ter colocado aqui UNIT exatamente para só simbolizar
+
+13
+00:00:38.000 --> 00:00:44.000
+que a gente está trabalhando ali diretamente com o módulo.
+
+14
+00:00:44.140 --> 00:00:47.540
+Tem momentos que isso aqui acaba colidindo esses conceitos.
+
+15
+00:00:47.660 --> 00:00:53.060
+Mas primeiro teste para o SQLite em memória.
+
+16
+00:00:53.940 --> 00:00:57.560
+Então, estou determinando aqui uma conexão justamente para poder avaliar
+
+17
+00:00:57.700 --> 00:01:02.700
+que se eu criar um módulo passando o DatabaseMod
+
+18
+00:01:02.820 --> 00:01:07.800
+em que no for root eu vou incidir diretamente nele,
+
+19
+00:01:07.920 --> 00:01:09.600
+eu não vou deixar ele ler os envs.
+
+20
+00:01:09.720 --> 00:01:11.460
+Então, vou falar que ele é global
+
+21
+00:01:11.600 --> 00:01:15.360
+para poder ser o config service acessível aqui no DatabaseMod.
+
+22
+00:01:15.500 --> 00:01:21.060
+Aí eu quero que ele ignore envfiles, envvars.
+
+23
+00:01:21.200 --> 00:01:23.360
+Não quero que ele valide nada.
+
+24
+00:01:23.500 --> 00:01:27.300
+Por isso que é bom aquela configuração que a gente fez no ConfigMod
+
+25
+00:01:27.360 --> 00:01:29.360
+porque eu posso sobrescrever tudo.
+
+26
+00:01:30.500 --> 00:01:31.700
+E aqui no load,
+
+27
+00:01:31.840 --> 00:01:37.300
+eu estou passando as configurações que ele vai carregar exatamente daqui.
+
+28
+00:01:38.000 --> 00:01:40.840
+Então, no final das contas, se aqui não deu erro,
+
+29
+00:01:40.960 --> 00:01:45.000
+a gente vai avaliar a conexão com o SQLite
+
+30
+00:01:45.140 --> 00:01:47.860
+para poder pegar a instância dessa conexão como serviço.
+
+31
+00:01:48.000 --> 00:01:50.340
+A gente usa esse token aqui.
+
+32
+00:01:50.460 --> 00:01:52.560
+A gente já conversou disso aqui no curso.
+
+33
+00:01:52.700 --> 00:01:55.000
+Ele vai acabar criando um nomezinho
+
+34
+00:01:55.100 --> 00:01:58.340
+que está registrado como serviço da nossa conexão.
+
+35
+00:01:58.460 --> 00:02:00.500
+Então, avalia se a conexão está definida
+
+36
+00:02:00.640 --> 00:02:03.460
+porque às vezes a gente pode pegar aqui um undefined por qualquer motivo,
+
+37
+00:02:03.600 --> 00:02:07.940
+vê ali o dialeto se é MySQL, o host é memory, já está ótimo.
+
+38
+00:02:08.060 --> 00:02:09.860
+Depois fecha a conexão.
+
+39
+00:02:10.000 --> 00:02:14.600
+Cuidado quando você começar agora a trabalhar com isso aqui no NERSC
+
+40
+00:02:14.740 --> 00:02:17.640
+porque à medida que você esquece de fechar conexões,
+
+41
+00:02:17.760 --> 00:02:23.240
+vai ter conexões abertas, promessas não fechadas e tudo mais.
+
+42
+00:02:23.480 --> 00:02:28.280
+E aí acaba tendo riscos de coisas sendo executadas
+
+43
+00:02:28.400 --> 00:02:34.180
+após o close do teste e aí vai ter vazamento de memória,
+
+44
+00:02:34.300 --> 00:02:36.240
+os testes vão ficar travados.
+
+45
+00:02:36.380 --> 00:02:37.900
+Tem que tomar muito cuidado com isso.
+
+46
+00:02:38.040 --> 00:02:40.700
+Então, a gente vai fazer o mesmo teste para o MySQL.
+
+47
+00:02:40.840 --> 00:02:42.700
+Determina ali a conexão.
+
+48
+00:02:44.100 --> 00:02:47.440
+E aqui nós vamos passar, obviamente, mais informações.
+
+49
+00:02:47.580 --> 00:02:52.180
+Inclusive, vamos fazer aqui uma mudança no env de teste do MySQL.
+
+50
+00:02:52.240 --> 00:02:56.340
+Ali eu estava utilizando aqui teste, eu vou utilizar esse mesmo nome.
+
+51
+00:02:56.480 --> 00:03:02.380
+Poderia ter dois bancos, um para dev e outro para testes.
+
+52
+00:03:02.520 --> 00:03:04.180
+Não tem problema nenhum.
+
+53
+00:03:04.780 --> 00:03:09.280
+Poderia ter uma opção que aqui, no momento que o container subisse,
+
+54
+00:03:09.420 --> 00:03:12.680
+eu gerasse múltiplos bancos, mas eu não consigo fazer isso aqui.
+
+55
+00:03:12.820 --> 00:03:17.120
+Eu tenho que trabalhar, nesse caso, com um volume.
+
+56
+00:03:17.120 --> 00:03:23.020
+Vou deixar essa informação aqui, volumes.
+
+57
+00:03:24.160 --> 00:03:26.260
+A gente vai colocar, por exemplo, um...
+
+58
+00:03:26.380 --> 00:03:29.420
+O Copilot é sensacional.
+
+59
+00:03:29.560 --> 00:03:34.060
+Aponta uma pasta qualquer aonde eu vou ter scripts.sql
+
+60
+00:03:34.920 --> 00:03:38.720
+e aponta para um entry point em it.d.
+
+61
+00:03:38.860 --> 00:03:41.920
+Ele vai executar somente quando o banco de dados ainda não existe.
+
+62
+00:03:42.060 --> 00:03:45.260
+Então, pode ter scripts ali, create database, etc.,
+
+63
+00:03:46.120 --> 00:03:48.120
+para poder criar vários bancos de dados.
+
+64
+00:03:48.260 --> 00:03:52.520
+Mas aqui também, no meu teste, eu poderia fazer a criação de vários.
+
+65
+00:03:52.660 --> 00:03:56.320
+Mas aqui a gente vai usar sempre o microvideos como padrão,
+
+66
+00:03:56.460 --> 00:03:59.320
+o root e o host, com cuidado sempre,
+
+67
+00:03:59.460 --> 00:04:03.100
+porque a gente já explicou isso aqui no Full Cycle em vários lugares.
+
+68
+00:04:03.220 --> 00:04:04.620
+Não é localhost.
+
+69
+00:04:04.760 --> 00:04:08.120
+Localhost não sai do container, tem que ser db,
+
+70
+00:04:08.260 --> 00:04:10.700
+que é o mesmo nomezinho do serviço.
+
+71
+00:04:11.600 --> 00:04:15.300
+E aí ele vai carregar aqui com esse autoload models,
+
+72
+00:04:15.440 --> 00:04:18.960
+ele vai fazer lá o sync, ele vai criar todas as tabelas.
+
+73
+00:04:19.100 --> 00:04:21.440
+E aqui já deu erro. Por que deu erro?
+
+74
+00:04:22.240 --> 00:04:23.800
+Porque na hora que a gente vai rodar o teste,
+
+75
+00:04:23.940 --> 00:04:27.840
+eu não tenho nenhum pacote que faz ali...
+
+76
+00:04:27.960 --> 00:04:32.740
+Tem o driver para fazer a comunicação com o MySQL.
+
+77
+00:04:32.860 --> 00:04:35.640
+Então, a gente tem que fazer a instalação desse carinha aqui.
+
+78
+00:04:35.640 --> 00:04:37.640
+Vamos fazer um npm install.
+
+79
+00:04:39.000 --> 00:04:41.140
+MySQL 2.
+
+80
+00:04:42.300 --> 00:04:43.500
+Ele já vai ficar ali.
+
+81
+00:04:43.640 --> 00:04:46.700
+Então, agora vamos rodar o nosso teste novamente.
+
+82
+00:04:49.800 --> 00:04:50.800
+Pronto.
+
+83
+00:04:51.500 --> 00:04:54.740
+Passou. Então, aqui eu já sei que a minha conexão com o MySQL está ok.
+
+84
+00:04:54.880 --> 00:04:58.040
+Ele já criou as tabelas lá no nosso banco de dados.
+
+85
+00:04:58.180 --> 00:05:01.580
+Inclusive, a gente consegue... Lembra lá do ateste que eu falei?
+
+86
+00:05:01.700 --> 00:05:04.480
+Vamos só fazer uma verificação aqui.
+
+87
+00:05:04.720 --> 00:05:06.120
+Fazer um ateste em new window.
+
+88
+00:05:06.240 --> 00:05:08.420
+Ele vai abrir aqui para a gente.
+
+89
+00:05:11.680 --> 00:05:15.380
+Aí eu vou fazer o MySQL, menos o root, menos proot,
+
+90
+00:05:15.520 --> 00:05:20.840
+use microvideos, show tables.
+
+91
+00:05:22.020 --> 00:05:24.220
+Opa, show tables.
+
+92
+00:05:25.820 --> 00:05:26.820
+Está ali, né?
+
+93
+00:05:26.940 --> 00:05:33.120
+Até agora, se eu quiser fazer um describe na tabela,
+
+94
+00:05:33.760 --> 00:05:36.280
+tenho aqui todos os campos presentes.
+
+95
+00:05:36.420 --> 00:05:38.220
+Então, está lá o categoria ID,
+
+96
+00:05:38.360 --> 00:05:44.180
+que é um char 36, por causa do UID que ele criou, nome, etc.
+
+97
+00:05:44.320 --> 00:05:47.720
+Então, está tudo ok, tudo testado, pessoal.
+
+98
+00:05:47.860 --> 00:05:52.320
+Nós temos, então, a nossa integração pronta.
+
+99
+00:05:52.460 --> 00:05:57.880
+Estamos prontos para poder fazer agora a nossa API de categoria.
+
+100
+00:05:58.020 --> 00:05:59.260
+Na última aula aqui do módulo,
+
+101
+00:05:59.380 --> 00:06:02.860
+eu só quero fazer uma organização aqui dessas pastas,
+
+102
+00:06:02.920 --> 00:06:07.720
+porque vai começar a ficar confuso esses conceitos aqui de...
+
+103
+00:06:07.860 --> 00:06:11.400
+Ah, tem categories, mas categories é o do core ou não é o do core?
+
+104
+00:06:11.520 --> 00:06:14.000
+É o módulo do nest, tem config, enfim.
+
+105
+00:06:14.120 --> 00:06:15.500
+Na próxima aula, a gente termina isso.
+
+106
+00:06:15.620 --> 00:06:18.120
+Então, é isso aí e até a próxima.
+

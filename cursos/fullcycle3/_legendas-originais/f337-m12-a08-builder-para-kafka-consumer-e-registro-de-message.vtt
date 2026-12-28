@@ -1,0 +1,370 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.000
+Olá, seja muito bem-vindo a mais uma aula aqui do nosso curso, e na aula de hoje nós
+
+2
+00:00:04.000 --> 00:00:08.000
+finalizaremos a implementação do nosso Kafka Consumer Builder. Nós iremos
+
+3
+00:00:08.000 --> 00:00:13.000
+implementar o método build. Então vamos só mover aqui esse método para o final
+
+4
+00:00:13.000 --> 00:00:18.000
+desse arquivo, eu acho que faz mais sentido tá, mas é uma preferência minha, tanto faz.
+
+5
+00:00:18.000 --> 00:00:23.000
+Beleza, build aqui dentro, e aqui nós precisamos retornar uma instância de
+
+6
+00:00:23.000 --> 00:00:29.000
+Kafka Consumer. Então vamos aqui criar um consumer, que vai ser um new Kafka Consumer
+
+7
+00:00:29.000 --> 00:00:35.000
+message, the message, beleza, e nós já vamos retornar esse consumer aqui dentro.
+
+8
+00:00:35.000 --> 00:00:39.000
+Porém nós precisamos aqui passar as dependências desse Kafka Consumer.
+
+9
+00:00:39.000 --> 00:00:44.000
+A primeira delas é a própria configuração, então vamos dar uma olhada aqui.
+
+10
+00:00:44.000 --> 00:00:49.000
+Configuration né, é uma instância de Kafka Consumer. Configuration, que nós
+
+11
+00:00:49.000 --> 00:00:53.000
+podemos passar a partir de Configuration, que nós já criamos e já instanciamos
+
+12
+00:00:53.000 --> 00:00:58.000
+aqui no método configure. Claro, se o client, se aquele que estiver utilizando
+
+13
+00:00:58.000 --> 00:01:03.000
+o Kafka Consumer não tiver definido o configure, nós teremos aqui uma instância sem as
+
+14
+00:01:03.000 --> 00:01:08.000
+configurações preenchidas. Porém, é uma validação que você pode adicionar depois,
+
+15
+00:01:08.000 --> 00:01:13.000
+é recomendado que essa validação seja feita, mas eu vou deixar dessa forma aqui, até como aí
+
+16
+00:01:13.000 --> 00:01:18.000
+um dever de casa tá. Então Configuration, em seguida nós vamos precisar de um ilogger,
+
+17
+00:01:18.000 --> 00:01:22.000
+então é por isso que nós temos uma instância de provider aqui dentro, de
+
+18
+00:01:22.000 --> 00:01:30.000
+provider. Nós iremos então obter aqui logger, a partir de provider.getRequiredService
+
+19
+00:01:30.000 --> 00:01:40.000
+e a instância que nós precisamos é ilogger de Kafka Consumer de tmessage.
+
+20
+00:01:40.000 --> 00:01:45.000
+Agora nós podemos passar o logger aqui dentro e em seguida nós precisamos também
+
+21
+00:01:45.000 --> 00:01:50.000
+de um service provider que nós já temos aqui também. Provider. Beleza, aparentemente
+
+22
+00:01:50.000 --> 00:01:56.000
+tudo certo, né? Porém, nós não podemos nos esquecer de registrar os nossos message
+
+23
+00:01:56.000 --> 00:02:01.000
+handlers. Nós temos aqui o método addMessageHandler. E de onde vem esses caras? De onde
+
+24
+00:02:01.000 --> 00:02:06.000
+vem esses message handlers? Bom, eles vêm de todos os message handlers, mapping, builder
+
+25
+00:02:06.000 --> 00:02:12.000
+que nós criamos. Para isso, nós vamos precisar de utilizá-los de alguma forma aqui dentro.
+
+26
+00:02:12.000 --> 00:02:17.000
+Nós não estamos salvando essas instâncias, nós estamos simplesmente criando e retornando
+
+27
+00:02:17.000 --> 00:02:23.000
+essas instâncias. Vamos então criar uma lista de message handler, mapping, builder.
+
+28
+00:02:23.000 --> 00:02:31.000
+Vamos criar aqui private read-only list. Vamos passar aqui esse tipo e nós vamos criar aqui
+
+29
+00:02:31.000 --> 00:02:38.000
+os handler mapping. Vamos deixar dessa forma mesmo, vamos dar aqui um new. Beleza. Handler
+
+30
+00:02:38.000 --> 00:02:46.000
+mapping, agora nós podemos adicionar o nosso mapping builder. Beleza. E aqui dentro, o
+
+31
+00:02:46.000 --> 00:02:52.000
+que nós podemos fazer? Bom, nós precisamos fazer uma interação em todos os elementos
+
+32
+00:02:52.000 --> 00:02:59.000
+dessa lista e obter o predicate, que é a condição para que um determinado message handler seja
+
+33
+00:02:59.000 --> 00:03:04.000
+chamado. Então, nós precisamos da condição e do próprio tipo do message handler. O problema
+
+34
+00:03:04.000 --> 00:03:09.000
+é que o nosso message handler, mapping, builder, não possui o método build. E todo builder
+
+35
+00:03:09.000 --> 00:03:14.000
+deve possuir o método build. Não faz sentido nós sermos um builder sem a possibilidade
+
+36
+00:03:14.000 --> 00:03:19.000
+de fazer a criação, de chamar o build. Então, vamos lá. Vamos aqui criar um método
+
+37
+00:03:19.000 --> 00:03:26.000
+público, public, chamado build. E o que esse método precisa retornar? O que nos interessa
+
+38
+00:03:26.000 --> 00:03:34.000
+dentro desse builder? Nos interessa o tipo e o predicate. Então, vamos aqui criar uma
+
+39
+00:03:34.000 --> 00:03:40.000
+tupla. Primeiro, deixa eu dar uma olhada em Kafka Consumer para nós verificarmos como
+
+40
+00:03:40.000 --> 00:03:46.000
+essa tupla é criada. Nós temos aqui a nossa predicate, a nossa função, e em seguida
+
+41
+00:03:46.000 --> 00:03:51.000
+nós temos o tipo. Então, nós vamos seguir essa mesma ideia. Nós teremos uma tupla aqui
+
+42
+00:03:51.000 --> 00:03:59.000
+com o nosso predicado. Vamos aqui defini-lo. Predicado. Beleza. Predicate. E o segundo item
+
+43
+00:03:59.000 --> 00:04:11.000
+vai ser um type. Ótimo. E agora, muito simples, né? Vamos retornar predicate e type. Deixa
+
+44
+00:04:11.000 --> 00:04:17.000
+eu colocar aqui, render type. Beleza. Claro, novamente, nós deveríamos fazer a verificação
+
+45
+00:04:17.000 --> 00:04:23.000
+se esse predicate é diferente de nulo, esse render type, para nós verificarmos se foi
+
+46
+00:04:23.000 --> 00:04:28.000
+chamado aqui o with e o when. Porém, novamente, eu vou deixar isso como debug de casa. Beleza?
+
+47
+00:04:28.000 --> 00:04:33.000
+Nós já temos o nosso build. Se nós voltarmos para o nosso Kafka Consumer Builder agora,
+
+48
+00:04:33.000 --> 00:04:38.000
+nós podemos fazer o seguinte. Nós podemos fazer uma interação nesse render mapping.
+
+49
+00:04:38.000 --> 00:04:45.000
+Então, nós vamos colocar aqui for each. Já que essa daqui é uma lista, onde nós
+
+50
+00:04:45.000 --> 00:04:53.000
+teremos aqui a nossa tupla. Beleza. E nós precisamos agora chamar o nosso add message
+
+51
+00:04:53.000 --> 00:04:58.000
+handler, tá? Porém, desse jeito aqui fica um pouco complicado de nós passarmos esse
+
+52
+00:04:58.000 --> 00:05:03.000
+T. Então, para facilitar um pouco a nossa vida, nós teremos um outro método aqui,
+
+53
+00:05:03.000 --> 00:05:08.000
+add message handler. Porém, agora ele não terá esse tipo genérico, tá? Ele vai ter
+
+54
+00:05:08.000 --> 00:05:18.000
+aqui um type. Ou nós podemos passar diretamente a tupla também, né? Vamos passar
+
+55
+00:05:18.000 --> 00:05:21.000
+dois argumentos separados, que eu acho que faz mais sentido aqui para dentro desse
+
+56
+00:05:21.000 --> 00:05:32.000
+consumidor. Vamos passar aqui type e depois o predicate. Beleza. E aqui dentro da
+
+57
+00:05:32.000 --> 00:05:37.000
+implementação, nós vamos adicionar message handler. Vamos aqui copiar, inclusive,
+
+58
+00:05:37.000 --> 00:05:43.000
+dessa forma. E agora nós vamos passar aqui, ao invés de type of T, nós vamos passar
+
+59
+00:05:43.000 --> 00:05:49.000
+diretamente o próprio type. Perfeito. Dessa forma aqui no nosso Kafka Consumer Builder,
+
+60
+00:05:49.000 --> 00:05:57.000
+nós podemos fazer o seguinte. Nós precisamos de criar a nossa tupla. Então, nós vamos
+
+61
+00:05:57.000 --> 00:06:04.000
+chamar aqui de tupla. E nós teremos aqui, na verdade, eu coloquei tupla aqui, mas o
+
+62
+00:06:04.000 --> 00:06:10.000
+certo seria builder. Vamos colocar aqui como se fosse builder. Aqui, builder, nós vamos
+
+63
+00:06:10.000 --> 00:06:15.000
+chamar o método build. E dessa forma, nós conseguimos chamar agora o nosso consumer,
+
+64
+00:06:15.000 --> 00:06:23.000
+dar um add message handler, passando primeiramente o tipo. Então, tupla type e depois o predicate.
+
+65
+00:06:23.000 --> 00:06:31.000
+Tupla predicate. Eu acho que nós não temos nenhum erro e eu acho que não precisa, nós
+
+66
+00:06:31.000 --> 00:06:35.000
+não precisamos implementar mais nada por enquanto. Vamos fechar essas classes, vamos
+
+67
+00:06:35.000 --> 00:06:41.000
+dar aqui um build na nossa solution. Build solution. Vamos aguardar que o projeto seja
+
+68
+00:06:41.000 --> 00:06:49.000
+compilado. Eu acho que foi compilado com sucesso. Beleza. Vamos navegar até a nossa
+
+69
+00:06:49.000 --> 00:06:56.000
+aba de testes e vamos executar os testes de categoria. Novamente, eu vou pausar a gravação
+
+70
+00:06:56.000 --> 00:07:02.000
+da aula e logo em seguida eu volto com você após a finalização dos testes. Bom, todos
+
+71
+00:07:02.000 --> 00:07:07.000
+os testes passaram com sucesso, porém eu me esqueci de um detalhe muito importante,
+
+72
+00:07:07.000 --> 00:07:11.000
+que provavelmente você se lembrou, você não esqueceu, que é o seguinte, nós mantemos
+
+73
+00:07:11.000 --> 00:07:18.000
+ainda esse hosted service adicionado aqui. Então, acaba que nós estamos adicionando
+
+74
+00:07:18.000 --> 00:07:24.000
+duas vezes esse hosted service. Então, a ideia é que a gente remova esse cara aqui.
+
+75
+00:07:24.000 --> 00:07:29.000
+A ideia é que a gente não precise mais dele. Então, a gente vai ter aqui um service registration
+
+76
+00:07:29.000 --> 00:07:33.000
+muito mais simples, muito mais clean. Então, bem melhor do que estava antes. Nós podemos
+
+77
+00:07:33.000 --> 00:07:39.000
+ler aqui a forma de adicionar o Kafka Consumer de uma forma mais fluente. E agora sim, nós
+
+78
+00:07:39.000 --> 00:07:44.000
+de fato vamos colocar os testes para rodarem novamente e novamente eu vou pausar a gravação
+
+79
+00:07:44.000 --> 00:07:49.000
+da aula. Perfeito. Novamente os testes foram executados com sucesso. Agora nós mantemos
+
+80
+00:07:49.000 --> 00:07:54.000
+aqui a adição dos hosted services de forma duplicada, o que significa que toda essa configuração
+
+81
+00:07:54.000 --> 00:08:00.000
+que nós criamos agora está funcionando perfeitamente. Bom, eu particularmente achei que ficou muito
+
+82
+00:08:00.000 --> 00:08:05.000
+melhor o nosso código depois da nossa refatoração. Tudo está dividido corretamente com cada
+
+83
+00:08:05.000 --> 00:08:11.000
+uma de suas responsabilidades. Temos os builders, temos um componente responsável pela complexidade
+
+84
+00:08:11.000 --> 00:08:16.000
+relacionada à tecnologia, relacionada a componentes tecnológicos, como por exemplo o Kafka.
+
+85
+00:08:16.000 --> 00:08:21.000
+Então, nós temos aqui o nosso consumidor Kafka Consumer, que contém simplesmente complexidade
+
+86
+00:08:21.000 --> 00:08:26.000
+relacionada à complexidade técnica. Nós chamamos de complexidade técnica e não complexidade
+
+87
+00:08:26.000 --> 00:08:31.000
+de negócio. Enquanto isso, aquilo que tem um pouco mais de lógica, um pouco mais de lógica relacionada
+
+88
+00:08:31.000 --> 00:08:37.000
+ao negócio mesmo, um pouco de lógica de aplicação aqui, de interface adapter, assim por diante,
+
+89
+00:08:37.000 --> 00:08:45.000
+está separado em um message handler, que pode ser conectado a qualquer outro broker de mensageria,
+
+90
+00:08:45.000 --> 00:08:53.000
+por exemplo. Nós não temos esse acoplamento entre o broker, entre o driver e entre a própria
+
+91
+00:08:53.000 --> 00:08:58.000
+lógica de negócio. Eu espero que você tenha gostado. Eu gostei bastante. Se quiser toda essa
+
+92
+00:08:58.000 --> 00:09:02.000
+refatoração, foi um desafio muito interessante. E nós nos vemos na nossa próxima aula.
+

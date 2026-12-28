@@ -1,0 +1,53 @@
+---
+tipo: aula
+curso: "Full Cycle 3.0"
+disciplina: "Admin catalogo de vídeo - Codeflix - .NET (Back-end)"
+modulo: "Use Cases - Categoria"
+aula: 24
+titulo: "Campos opcionais Updatecategory"
+duracao: "10:15"
+status: transcrita
+conteudo_id: 7771
+video_id: "098b5e1b-2b9d-4492-908b-53adf3ee4015"
+temas: []
+---
+
+# Campos opcionais Updatecategory
+
+[Full Cycle 3.0](../../00-full-cycle-3.md) › [Admin catalogo de vídeo - Codeflix - .NET (Back-end)](../f336-admin-catalogo-de-video-codeflix-net-back-end.md) › [Use Cases - Categoria](f336-m04-use-cases-categoria.md)
+
+← [Teste do exception de not found do UpdateCategory](../m04-use-cases-categoria/f336-m04-a23-teste-do-exception-de-not-found-do-updatecategory.md) · [Teste de exceptions de domínio do UpdateCategory](../m04-use-cases-categoria/f336-m04-a25-teste-de-exceptions-de-dominio-do-updatecategory.md) →
+
+## Transcrição
+
+**[00:00]** Opa! Fala pessoal, tudo bom? Sejam muito bem-vindos, muito bem-vindas a mais uma aula. E bom, na última aula a gente fez ali a questão do teste, né, quando dá o exception, que é esse carinha aqui de baixo. Through when category is not found. Quando não encontrar a categoria, dá o exception, a gente validou que ele realmente está recebendo o exception. E bom, agora nessa aula aqui, a gente vai fazer aquela parte que eu havia falado dos campos opcionais. Por exemplo, se eu não quiser, eu posso passar somente o nome, aí eu não vou alterar nem a categoria e nem o isActive. Ou eu posso passar só o nome e categoria, e o isActive vai ficar como estava antes. Então, eu vou acabar criando aqui um outro teste exatamente igual esse que a gente já tem aqui. A gente vai até aproveitar essa série também, né, que vocês estão utilizando.
+
+**[00:46]** Ok. Esse novo teste, ele vai ser o seguinte, né, ele vai ser um updateCategory without providing o isActive. Mesmo quando eu não prover um novo isActive, ele tem que alterar e manter aquele isActive como era antes, né. Então aqui, eu vou vir aqui no nosso carinha e vou tirar o isActive. Na verdade, o nosso input aqui do useCase que está entrando, ele está vendo cheio, né. E a gente vai aproveitar esse cara, não vai criar outro não. Mas em vez de input aqui, eu vou chamar ele de exampleInput, porque a partir desse exemplo eu vou criar um novo input, só que sem utilizar o nosso isActive.
+
+**[01:34]** Então, eu vou colocar var input igual a exampleInput, quase, né. Na verdade, new updateCategory, né, updateCategory, input, ok. E aí eu vou utilizar, né, aproveitar um pouco aí do nosso exampleInput. Bom, eu vou manter o id aqui, né, o id vai ser igual. Aí também vai ter o exampleInput name, vai ser igual. E o exampleInput.description. Eu só não vou passar o isActive. Ele vai reclamar aqui, realmente, porque não passou o isActive. Beleza, também está tranquilo. E como não passou o isActive, é para ele não alterar, então o isActive aqui tem que ser exatamente o isActive que já estava na nossa categoria de exemplo, né, que é a categoria que a gente está alterando.
+
+**[02:23]** Então, o que veio é para se manter. A gente não altera. E, enfim, né, vamos rodar aqui o teste. Na verdade, não vai rodar, porque quebrou, né, a gente não tem um construtor que receba somente os três parâmetros. Então, perfeito, é o que a gente precisa, o nosso teste está quebrando. E agora vamos, de fato, para a implementação. Gente, chegando nesse carinha, como que eu faço para não precisar passar o isActive, né, para poder não passar? Então, eu coloco esse cara como nullable. E também coloco o parâmetro aqui como nullable. Opa! Mas o parâmetro também vai ser nullable. Então, agora eu posso passar um null aqui, né. Inclusive, eu vou colocar um defull null. Porque aí, se eu não passar, ele fica null.
+
+**[03:09]** E acaba colocando null aqui no isActive. E o isActive vai como null mesmo. Beleza? Então, vamos voltar aqui no nosso teste. UpdateCategoryTest, né, esse carinha aqui. Beleza! E agora está certinho, né. Ele realmente conseguiu aqui criar um novo input. Mas vamos ver o comportamento que ele vai ter se eu rodar. Ok, quebrou. O que que ele quebrou, né. Ele não pode converter o não booleando para booleando. Aqui nesse chute aqui. Porque agora, esse carinha, ele pode ser booleando.
+
+**[03:56]** Inclusive, esse aqui é o teste anterior que a gente havia feito, né, o UpdateCategory. Como nesse cara aqui eu tenho certeza que eu estou passando, eu vou só pôr um exclamação aqui para indicar que eu estou passando, né. Eu estou certo disso. Ah, na verdade, esse cara não vai ser com exclamação. Esse cara vai ser com bool. Eu coloco aqui um bool só para converter ele. E aí aqui eu coloco exclamação. Pronto, agora então eu estou falando que realmente tem um cara aqui. E coloco um bool aqui para... Porque se eu não colocar, ele vai... Ele vai dar erro, né. Então, realmente, nesse cara eu vou ter que fazer os dois passos. Colocar o bool aqui para conversão, para fazer o caching. E colocar o exclamação para falar que não vai ser nulo. Nesse caso, de fato, não vai ser nulo.
+
+**[04:42]** Beleza? Então, vamos lá novamente para o teste e ver se ele vai rodar. Bom, novamente, a gente tem esse erro que é lá no UseCase, se eu não me engano. Isso, lá no UseCase a mesma coisa, né. Ele não consegue aqui fazer o if, sendo que esse cara é um nullable, né. Porque esse cara agora pode ter três valores, né. True, False ou Null. Então, esse if ele mesmo que se perde. Então, eu vou forçar esse carinha aqui a ser booleano. E falar que sempre vai vir algo, né. Estou forçando. Só que aqui não é sempre que vai vir algo, né. Eu preciso, de fato, verificar antes aqui se não veio um null. Se veio um null, eu não entro nesse cara.
+
+**[05:27]** Então, o que eu vou fazer aqui vai ser Request isActive diferente de null. A primeira validação que eu vou fazer vai ser Request isActive diferente de null. Porque se eu passei null é porque eu não quero mudar nada. Então, se for null eu já não quero nem que ele entre aqui. E aí eu faço esse carinha de baixo também. Então, ele só vai realmente entrar aqui para mudar o isActive. Quando não for null, o isActive que eu tiver passado não for null. E o isActive for diferente do isActive atual, né. E aí ele entra aqui e muda, beleza. Então, se eu passar null ele não vai nem tentar mudar e vai manter o que estava antes. Que é o que a gente espera de comportamento de fato.
+
+**[06:12]** Vamos ver se o teste vai passar agora. Beleza, passou. De fato, eu passando aquela série de dados, criando o meu input sem o valor do isActive, ele manteve o isActive como o isActive já era antes. Então, é o que a gente esperava de fato. Belezinha, está passando. Quando eu não passo o isActive, está rolando tranquilo. Então, eu vou criar mais um teste. Eu queria escrever o teste. Esse aqui é quando eu não passo o isActive. Porém, eu posso não passar o isActive e não passar a description. Passar somente o name. Ele tem que atualizar também. Então, eu venho aqui. A gente já tem esse cara, né. Update without providing isActive, né.
+
+**[06:58]** Se eu fornecer o isActive ele vai atualizar a categoria. E também eu vou criar mais um cara agora que vai ser passando somente o nome. Então, vamos lá. Update category. Only name, que é quando eu passo somente o nome. E o que eu vou fazer nesse only name aqui vai ser esse example input id. De fato, eu vou manter ele. E aqui eu vou passar somente o name. Eu vou aproveitar, né, da nossa série. Mas aqui eu passo somente o name. Ele já deu um erro porque ele não está aceitando que eu não passe o description, porque o description é esperado. Bom, e se eu não passo o description também, esse cara não vai ser igual ao input description. Esse cara vai ser o mesmo. Eu tenho que manter o que era antes. Tenho que garantir que ele manteve o que era antes.
+
+**[07:43]** Exemplo categoria, description, né. Eu tenho que garantir que se eu não passei uma description, ele vai atualizar o nome e manter a description que eu já tinha antes. Essa é a intenção aqui desse teste. Vai dar se ele está executando esse comportamento de fato. Eu vou só atualizar aqui pra gente. O nome aqui, né. E perfeito. E vamos lá no nosso input então. Bom, o que eu vou fazer aqui? Perfeito. E vamos lá no nosso input então. Bom, então agora eu estou falando que o description também pode ser nu. Então eu venho aqui e coloco pro default nu. Então se eu não passar, ele vai ficar nu. Esse carinha aqui, ele está reclamando porque não é nullable. Então eu venho aqui e ponho nullable também na description. E se vocês lembram, a description pode ser realmente nu.
+
+**[08:28]** Porque aqui no nosso case de case, a gente vai passar a description pro nosso método update, né. E, na verdade, lá no nosso case de case. Aqui no category. Update category. E update category. Opa. Na verdade, update category aqui. Beleza? Se eu passar aqui no update um nu na description, se eu for lá no meu agregado, a gente já tinha feito. Se for nu, eu mantenho a description que já estava. Então esse comportamento já está implementado. Em tese, meu teste vai passar. Ok? Vamos tentar. Belezinha. Passou. Ou seja, a gente já validou então a questão dos campos opcionais também. Os campos opcionais que são. Eu posso passar tudo, né.
+
+**[09:14]** Name, description e executive. Ou eu posso passar só o name e só a description. Ou eu posso passar somente o name, né. E isso é pra ele atualizar esses campos opcionais. Se eu não passar, ele deixa como estava antes. E atualiza somente o que eu passar. E deu certinho. É o que a gente testou nesses testes que a gente fez. E realmente é o que está acontecendo. Então, perfeito. A gente ainda não fecha esse carinha. Falta somente um teste pra gente fazer, que a gente vai fazer na próxima aula. Que é verificar também quando dá aqueles exceptions do domínio. Os exceptions do agregado, né. Da nossa agregação category. Porque, por exemplo, aquelas restrições em variantes de limite de caracteres, de names e etc. Assim como no createCategory a gente fez um teste pra ver se aquela exception estava chegando pra quem chamou useCase. Aqui no update é a mesma coisa.
+
+**[10:00]** A gente vai passar alguns dados inválidos no input e verificar se realmente está dando um exception aí. Beleza? Então, é isso aí que a gente vai fazer na próxima aula. Espero que você tenha gostado dessa aula aqui. E até lá, hein. Abração.
+
+---
+
+← [Teste do exception de not found do UpdateCategory](../m04-use-cases-categoria/f336-m04-a23-teste-do-exception-de-not-found-do-updatecategory.md) · [Teste de exceptions de domínio do UpdateCategory](../m04-use-cases-categoria/f336-m04-a25-teste-de-exceptions-de-dominio-do-updatecategory.md) →

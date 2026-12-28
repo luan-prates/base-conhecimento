@@ -1,0 +1,510 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:01.180
+Salve, 10, beleza?
+
+2
+00:00:01.760 --> 00:00:03.860
+Continua a nossa saga aqui no nosso API do catálogo.
+
+3
+00:00:04.400 --> 00:00:06.600
+Esse capítulo que vai começar agora vai ser muito legal.
+
+4
+00:00:06.720 --> 00:00:10.600
+Ele vai mudar completamente a sua forma de lidar com os testes de integração.
+
+5
+00:00:10.720 --> 00:00:14.500
+Esses testes que a gente já viu, principalmente no último curso,
+
+6
+00:00:14.860 --> 00:00:16.880
+e a gente está fazendo aqui agora com o Elasticsearch.
+
+7
+00:00:16.960 --> 00:00:20.200
+São esses testes que a gente sempre tem que testar uma integração externa,
+
+8
+00:00:20.260 --> 00:00:26.640
+com banco de dados, qualquer outra ferramenta, e a gente vai tender a configurar essas ferramentas com o Docker,
+
+9
+00:00:26.800 --> 00:00:29.260
+que a gente já tem esse conhecimento aqui no curso.
+
+10
+00:00:29.800 --> 00:00:32.480
+E aí tem que subir Elasticsearch, tem que subir ferramenta de log,
+
+11
+00:00:32.580 --> 00:00:35.480
+tem que subir outro banco de dados, tem que subir N ferramentas.
+
+12
+00:00:35.980 --> 00:00:39.780
+Então, imagine organizar tudo isso para que você possa executar
+
+13
+00:00:39.780 --> 00:00:41.780
+esses testes de uma forma mais eficiente,
+
+14
+00:00:42.300 --> 00:00:44.360
+utilizando o mínimo de recursos.
+
+15
+00:00:45.160 --> 00:00:49.480
+Eu já quero apontar aqui uma coisa que talvez vocês não tenham percebido.
+
+16
+00:00:49.660 --> 00:00:55.280
+Se eu preciso de muitas coisas para poder rodar a minha aplicação,
+
+17
+00:00:55.400 --> 00:00:58.220
+preciso de uma ferramenta de cache, banco de dados e outras ferramentas,
+
+18
+00:00:58.720 --> 00:01:03.300
+se a gente estiver em Dev, você vai ter que configurar elas com Docker Compose
+
+19
+00:01:03.300 --> 00:01:05.600
+e deixar elas totalmente configuradas
+
+20
+00:01:05.600 --> 00:01:08.860
+você já parou para pensar o quanto de recursos
+
+21
+00:01:08.860 --> 00:01:12.020
+necessários que estão sendo usados ali na máquina
+
+22
+00:01:12.020 --> 00:01:14.020
+o quanto você vai desenvolvendo
+
+23
+00:01:14.020 --> 00:01:16.300
+que esses containers vão ficar rodando ali
+
+24
+00:01:16.300 --> 00:01:19.020
+a não ser que você rode somente quando você está rodando os testes
+
+25
+00:01:19.740 --> 00:01:22.280
+mas muitas vezes a gente tem um trabalho diverso
+
+26
+00:01:22.280 --> 00:01:23.540
+eu estou testando agora
+
+27
+00:01:23.540 --> 00:01:28.720
+durante muito tempo eu estou desenvolvendo alguma coisa e depois eu vou testar.
+
+28
+00:01:29.060 --> 00:01:32.400
+E alguns testes dependem de umas ferramentas, outros de outras.
+
+29
+00:01:32.840 --> 00:01:37.400
+Mas a gente acaba tendo que ter que rodar tudo de uma vez só.
+
+30
+00:01:37.920 --> 00:01:42.060
+Então, essa ferramenta teste containers vai organizar tudo isso para a gente.
+
+31
+00:01:42.060 --> 00:01:45.180
+Vai ser uma outra dinâmica para poder lidar com esses testes de integração.
+
+32
+00:01:45.400 --> 00:01:49.460
+Então, nessa aula eu quero apresentar ela para vocês.
+
+33
+00:01:50.120 --> 00:01:53.460
+Ela é mantida por uma empresa chamada de Atomic Jar,
+
+34
+00:01:53.580 --> 00:01:55.600
+e até legal ter esse banheirinho aqui em cima,
+
+35
+00:01:55.600 --> 00:01:57.080
+porque no momento que eu estou gravando,
+
+36
+00:01:57.780 --> 00:02:00.580
+Atomic Jar foi comprada pela Docker.
+
+37
+00:02:01.260 --> 00:02:04.280
+Então, significa que o Test Containers hoje
+
+38
+00:02:04.280 --> 00:02:05.140
+é uma ferramenta também do ecossistema do Docker. Então, significa que o Test Containers, hoje,
+
+39
+00:02:07.420 --> 00:02:08.640
+é uma ferramenta também do ecossistema do Docker.
+
+40
+00:02:13.280 --> 00:02:15.000
+E a ideia da empresa é que eles tunem ainda mais essa ferramenta que já é fantástica,
+
+41
+00:02:15.200 --> 00:02:16.980
+façam integrações com o Docker Desktop
+
+42
+00:02:16.980 --> 00:02:18.260
+e várias outras coisas.
+
+43
+00:02:18.980 --> 00:02:19.660
+Então, aguardem.
+
+44
+00:02:19.780 --> 00:02:22.120
+Então, é uma ferramenta que a gente tem que ficar de olho,
+
+45
+00:02:22.780 --> 00:02:24.080
+ferramenta que vai crescer
+
+46
+00:02:24.080 --> 00:02:25.920
+e vai dar cada vez mais
+
+47
+00:02:25.920 --> 00:02:28.280
+funcionalidades para a gente poder usá-la
+
+48
+00:02:28.280 --> 00:02:29.980
+em desenvolvimento e em outros ambientes também,
+
+49
+00:02:30.080 --> 00:02:32.400
+porque a gente pode usar esses test containers
+
+50
+00:02:32.400 --> 00:02:34.060
+ali no processo de
+
+51
+00:02:34.060 --> 00:02:35.460
+CI, em outros lugares,
+
+52
+00:02:35.980 --> 00:02:36.940
+uma ferramenta que
+
+53
+00:02:36.940 --> 00:02:40.140
+é multiuso. Mas o que
+
+54
+00:02:40.140 --> 00:02:42.240
+é esse test containers no final das contas?
+
+55
+00:02:42.680 --> 00:02:45.720
+Estão imaginando essa ideia que a gente tem essas várias ferramentas
+
+56
+00:02:45.720 --> 00:02:48.400
+que a nossa aplicação depende, que nós temos que rodar
+
+57
+00:02:48.400 --> 00:02:53.380
+ferramentas para poder rodar os testes da nossa aplicação?
+
+58
+00:02:53.380 --> 00:02:58.880
+Então, o teste containers vai disponibilizar uma forma via código
+
+59
+00:02:58.880 --> 00:03:03.340
+que a gente consiga levantar esses containers sob demanda
+
+60
+00:03:03.340 --> 00:03:06.460
+da forma que a gente quiser e quando a gente quiser.
+
+61
+00:03:06.620 --> 00:03:14.920
+É isso. Se a gente fosse fazer uma definição de forma vulgar, você vai pegar o seu JavaScript, o Java, o .NET,
+
+62
+00:03:15.000 --> 00:03:19.860
+vai ter lá uma biblioteca que você controla esses containers a partir do seu próprio código.
+
+63
+00:03:19.860 --> 00:03:24.920
+Mas além disso, a Atomic já disponibiliza uma parte de Cloud.
+
+64
+00:03:24.920 --> 00:03:26.020
+Mas além disso, a Atomic já disponibiliza uma parte de cloud.
+
+65
+00:03:27.880 --> 00:03:29.140
+Ela está aqui para baixo.
+
+66
+00:03:31.080 --> 00:03:31.820
+Está aqui em cima.
+
+67
+00:03:35.000 --> 00:03:35.960
+Então, às vezes tem situações que a gente tem a nossa...
+
+68
+00:03:41.580 --> 00:03:41.680
+Eu tenho que rodar vários containers para poder rodar os meus testes.
+
+69
+00:03:47.940 --> 00:03:49.400
+Então, eles disponibilizam uma cloud em que você cria esse ambiente para poder rodar esses containers de uma forma mais otimizada.
+
+70
+00:03:49.540 --> 00:03:52.580
+Então, é focado que você tenha mais performance
+
+71
+00:03:52.580 --> 00:03:56.340
+e um ambiente mais eficiente para poder rodar esses containers.
+
+72
+00:03:57.520 --> 00:04:02.640
+Aqui nós conseguimos ver algumas coisas sobre arquitetura,
+
+73
+00:04:02.740 --> 00:04:06.380
+que não é tão complexo assim, a gente vai aprender durante a aula,
+
+74
+00:04:06.460 --> 00:04:08.080
+mas eu queria mostrar justamente isso aqui.
+
+75
+00:04:09.240 --> 00:04:14.000
+Hoje, as linguagens que são suportadas, que a gente possa usar o Tastic Containers,
+
+76
+00:04:14.820 --> 00:04:20.740
+são essas daqui, Java, Golang, .NET, Node.js, Cloud, Elixir, Haskell, Python, Ruby e Rust.
+
+77
+00:04:21.880 --> 00:04:24.000
+Obviamente tem algumas linguagens que não estão aqui.
+
+78
+00:04:27.020 --> 00:04:33.260
+e Rust. Obviamente tem algumas linguagens que não estão aqui. Linguagens que não estão aqui tem suporte de terceiros que acabam permitindo que a gente use alguma coisa de teste de containers,
+
+79
+00:04:33.260 --> 00:04:38.960
+mas oficialmente são essas linguagens. E aí no momento que você escolhe uma linguagem, vamos
+
+80
+00:04:38.960 --> 00:04:46.020
+pegar aqui obviamente o caso do Node, né? A gente está trabalhando o Node nesse capítulo. Então, ele vai abrir uma documentação para a parte do Node,
+
+81
+00:04:46.700 --> 00:04:50.760
+e aqui, em Modules, nós conseguimos ver
+
+82
+00:04:50.760 --> 00:04:54.000
+tudo que o Test Containers vai nos dar já de ferramentas
+
+83
+00:04:54.580 --> 00:04:55.360
+para poder rodar.
+
+84
+00:04:55.440 --> 00:04:56.780
+Então, imagine que você usa o Docker
+
+85
+00:04:56.780 --> 00:05:01.340
+para poder pegar imagens de banco de dados, qualquer coisa,
+
+86
+00:05:01.400 --> 00:05:02.760
+a gente encontra tudo no Docker Hub.
+
+87
+00:05:02.860 --> 00:05:04.440
+Então, o que o Test Containers está fazendo
+
+88
+00:05:04.440 --> 00:05:06.520
+é disponibilizando containers,
+
+89
+00:05:07.580 --> 00:05:10.820
+ferramentas para que a gente possa rodar ali com os nossos testes.
+
+90
+00:05:10.900 --> 00:05:13.860
+Então, a gente vai encontrar vários bancos de dados aqui.
+
+91
+00:05:13.860 --> 00:05:15.860
+Inclusive, tem uma parte que ele...
+
+92
+00:05:16.460 --> 00:05:23.040
+Como que ele faz categorização em modules?
+
+93
+00:05:23.820 --> 00:05:26.100
+Então, vou colocar Node.js,
+
+94
+00:05:28.280 --> 00:05:30.720
+então aqui eu consigo ver os containers que ele disponibiliza.
+
+95
+00:05:30.820 --> 00:05:32.620
+Ele disponibiliza um Elasticsearch,
+
+96
+00:05:33.380 --> 00:05:35.880
+a parte cáfrica que a gente vai usar aqui no curso,
+
+97
+00:05:35.980 --> 00:05:36.580
+o MongoDB,
+
+98
+00:05:37.400 --> 00:05:38.620
+SQL Server, MySQL,
+
+99
+00:05:39.480 --> 00:05:42.140
+essas principais ferramentas já têm suporte.
+
+100
+00:05:42.280 --> 00:05:44.380
+Então, quando a gente está usando,
+
+101
+00:05:44.740 --> 00:05:48.820
+quando a gente encontra isso aqui, exemplo caso eu acho que certe
+
+102
+00:05:48.820 --> 00:05:54.940
+o que significa que eu vou ter já uma biblioteca oficial mantida pela tome que
+
+103
+00:05:54.940 --> 00:05:59.820
+já vai disponibilizar com que eu rodo esse elástico certe ali e a código a
+
+104
+00:05:59.820 --> 00:06:04.360
+gente vai justamente fazer esse código aqui faz um livro e faz o estático
+
+105
+00:06:04.360 --> 00:06:07.380
+container vai iniciar mas Mas caso às vezes a sua
+
+106
+00:06:07.380 --> 00:06:13.380
+ferramenta não esteja disponível aqui, vamos supor que a gente está usando, acho que o keycloak,
+
+107
+00:06:13.380 --> 00:06:22.760
+o keycloak eles têm aqui. Keycloak por caso do Node não tem, mas por
+
+108
+00:06:22.760 --> 00:06:25.580
+caso do Java tem, porque keycloak é uma ferramenta em Java também.
+
+109
+00:06:25.920 --> 00:06:27.940
+Mas vamos supor que não tem o Keycloak
+
+110
+00:06:27.940 --> 00:06:32.080
+e você consegue usar o fundamento da lib,
+
+111
+00:06:32.400 --> 00:06:35.120
+a parte genérica de rodar containers,
+
+112
+00:06:35.200 --> 00:06:37.400
+você passa qualquer imagem e você consegue fazer
+
+113
+00:06:37.400 --> 00:06:40.000
+a execução dela livre e acódica também.
+
+114
+00:06:40.120 --> 00:06:42.120
+Então, mesmo que não tenha aquele container
+
+115
+00:06:42.120 --> 00:06:44.160
+já previamente pronto,
+
+116
+00:06:44.160 --> 00:06:46.920
+você pode criar o seu tranquilamente.
+
+117
+00:06:47.120 --> 00:06:50.800
+Então, não é muito complicado de entender essa ferramenta,
+
+118
+00:06:50.900 --> 00:06:54.600
+mas a gente vai ver que na prática existem alguns desafios e algumas ciladas
+
+119
+00:06:54.600 --> 00:06:58.740
+para que a gente faça o bom uso dela no nosso projeto.
+
+120
+00:06:59.180 --> 00:07:03.640
+Então, a principal questão aqui dessa aula é
+
+121
+00:07:03.640 --> 00:07:26.340
+fique de olho nessa ferramenta, já comece a usar nos seus projetos se você você começar a usar essa ferramenta aqui,
+
+122
+00:07:26.400 --> 00:07:28.280
+você vai ver que você não vai querer mais
+
+123
+00:07:28.280 --> 00:07:33.060
+rodar testes de integração sem teste de contenhos.
+
+124
+00:07:33.180 --> 00:07:35.240
+Então, preparados para a nossa nova jornada?
+
+125
+00:07:35.340 --> 00:07:36.280
+Vamos seguir a nossa saga.
+
+126
+00:07:36.280 --> 00:07:36.900
+É isso aí.
+
+127
+00:07:37.460 --> 00:07:38.000
+E até a próxima.
+

@@ -1,0 +1,530 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:01.300
+Salve, Daz, beleza?
+
+2
+00:00:01.440 --> 00:00:04.900
+Continuamos com o nosso CodeFlip, nosso admin do catálogo.
+
+3
+00:00:05.040 --> 00:00:08.300
+Agora, nós vamos adicionar um sistema de migração
+
+4
+00:00:08.440 --> 00:00:12.300
+ali na nossa aplicação, porque apesar do SQLite
+
+5
+00:00:12.440 --> 00:00:17.900
+conseguir identificar os models e fazer os Create Stables inicialmente,
+
+6
+00:00:18.040 --> 00:00:21.500
+vamos pensar lá na nossa quantidade de produção,
+
+7
+00:00:21.640 --> 00:00:24.400
+à medida que a gente for fazendo manutenção do software,
+
+8
+00:00:24.540 --> 00:00:27.100
+nós vamos excluir tabela, adicionar tabela,
+
+9
+00:00:27.240 --> 00:00:29.500
+adicionar campo, remover campo, enfim,
+
+10
+00:00:30.440 --> 00:00:34.300
+então, ele não vai conseguir atualizar,
+
+11
+00:00:34.440 --> 00:00:37.760
+sincronizar os models com o banco de dados ali.
+
+12
+00:00:37.900 --> 00:00:40.660
+Então, a gente vai ter que criar as migrações,
+
+13
+00:00:40.800 --> 00:00:46.240
+que são arquivos que vão descrever as mudanças nos bancos de dados
+
+14
+00:00:46.360 --> 00:00:49.360
+e a gente vai versionando isso como se fosse um Git.
+
+15
+00:00:50.160 --> 00:00:56.060
+E se eu quiser retroceder, retornar ao estado anterior, eu consigo.
+
+16
+00:00:56.460 --> 00:01:01.960
+Então, vamos dar uma olhada aqui nessa lib.
+
+17
+00:01:02.100 --> 00:01:05.420
+O SQLite até tem um sistema de migração,
+
+18
+00:01:05.560 --> 00:01:09.320
+mas ele não tem uma boa compatibilidade
+
+19
+00:01:09.460 --> 00:01:10.960
+com o command-line nem nada.
+
+20
+00:01:11.100 --> 00:01:13.200
+O pessoal acabou criando o OneZug,
+
+21
+00:01:13.860 --> 00:01:17.220
+que permite que a gente pegue as migrações
+
+22
+00:01:17.360 --> 00:01:20.800
+e faça uma execução e tudo mais.
+
+23
+00:01:22.160 --> 00:01:25.820
+Então, vamos instalar esse carinha aqui.
+
+24
+00:01:27.060 --> 00:01:29.460
+A gente vai instalar o OneZug.
+
+25
+00:01:31.600 --> 00:01:36.200
+E dentro do core, nós não temos lá a parte de infra já com...
+
+26
+00:01:39.000 --> 00:01:42.400
+o DB, eu vou acrescentar aqui um SQLite.
+
+27
+00:01:46.060 --> 00:01:49.720
+E um arquivo que eu vou chamar de migrator.
+
+28
+00:01:50.360 --> 00:01:55.200
+Então, o nosso intuito aqui vai ser criar uma função
+
+29
+00:01:56.200 --> 00:01:58.200
+que vai chamar migrator.
+
+30
+00:01:58.340 --> 00:02:00.700
+E nós vamos receber aqui dois parâmetros.
+
+31
+00:02:00.840 --> 00:02:03.040
+A instância do SQLite.
+
+32
+00:02:06.800 --> 00:02:08.800
+Que é do tipo SQLite.
+
+33
+00:02:10.900 --> 00:02:13.800
+E algumas opções.
+
+34
+00:02:14.600 --> 00:02:18.500
+Essas opções vão ser do tipo OneZug options.
+
+35
+00:02:20.200 --> 00:02:23.200
+E esse options que está aqui do OneZug,
+
+36
+00:02:23.440 --> 00:02:29.940
+ele acaba colocando essas opções algumas como obrigatórias,
+
+37
+00:02:30.400 --> 00:02:34.000
+mas a gente vai acabar tendo as nossas opções default aqui dentro.
+
+38
+00:02:34.400 --> 00:02:37.100
+Então, eu vou aplicar um partial do TypeScript
+
+39
+00:02:37.840 --> 00:02:41.100
+para forçar que todas sejam facultativas.
+
+40
+00:02:41.600 --> 00:02:43.600
+Então, eu estou criando essa função justamente
+
+41
+00:02:43.740 --> 00:02:46.100
+para que quando eu execute ela,
+
+42
+00:02:47.100 --> 00:02:49.340
+eu chame a instância do OneZug.
+
+43
+00:02:50.200 --> 00:02:51.900
+Então, aqui nós vamos passar
+
+44
+00:02:52.540 --> 00:02:54.840
+qual o caminho das migrações.
+
+45
+00:02:57.740 --> 00:03:01.500
+E aqui, ele vai usar uma lib por trás,
+
+46
+00:03:01.640 --> 00:03:03.200
+que eu não lembro o nome de cabeça,
+
+47
+00:03:03.340 --> 00:03:07.000
+mas esse glob aqui é uma lib que ele vai usar
+
+48
+00:03:07.140 --> 00:03:08.600
+para poder identificar os arquivos.
+
+49
+00:03:08.740 --> 00:03:11.340
+Aqui, eu quero fazer o seguinte,
+
+50
+00:03:11.460 --> 00:03:13.540
+as migrações que vão ser os arquivos,
+
+51
+00:03:13.660 --> 00:03:19.500
+elas vão ficar sempre em todas as pastas.
+
+52
+00:03:19.740 --> 00:03:22.400
+Daqui a pouco, a gente vai ter Cast Member, Gênero, Vídeo.
+
+53
+00:03:22.840 --> 00:03:25.700
+Então, vai ser qualquer pastinha.
+
+54
+00:03:27.440 --> 00:03:30.640
+Vou colocar uma expressão regular, asterisco,
+
+55
+00:03:30.760 --> 00:03:34.600
+vai para a barra infra, barra db,
+
+56
+00:03:35.300 --> 00:03:39.400
+SQLise, barra migrations.
+
+57
+00:03:39.700 --> 00:03:42.500
+Então, a gente vai estabelecer isso como o padrão.
+
+58
+00:03:42.640 --> 00:03:45.000
+Vai ter uma barra migrations aqui.
+
+59
+00:03:45.460 --> 00:03:47.900
+E aí, eu quero pegar qualquer arquivo
+
+60
+00:03:47.960 --> 00:03:50.840
+que seja, tem o final,
+
+61
+00:03:52.160 --> 00:03:55.360
+JS ou TS. Por quê?
+
+62
+00:03:56.500 --> 00:03:58.060
+Quando a gente estiver em desenvolvimento,
+
+63
+00:03:58.200 --> 00:04:01.240
+eu posso rodar isso aqui, ele vai pegar o arquivo TS.
+
+64
+00:04:01.360 --> 00:04:03.700
+Quando ele estiver em produção,
+
+65
+00:04:04.060 --> 00:04:07.300
+ele vai pegar apenas o arquivo JavaScript.
+
+66
+00:04:07.440 --> 00:04:11.600
+Então, a gente já deixa essa configuração que vale para os dois.
+
+67
+00:04:12.760 --> 00:04:15.140
+Aí, eu vou colocar aqui o cwd,
+
+68
+00:04:15.140 --> 00:04:20.500
+que é a pasta onde ele vai começar a fazer a busca.
+
+69
+00:04:20.640 --> 00:04:22.800
+Então, eu posso usar o join do Node
+
+70
+00:04:23.240 --> 00:04:27.700
+para poder pegar o meu diretório atual.
+
+71
+00:04:28.340 --> 00:04:34.500
+E se a gente considerar que o número de diretórios
+
+72
+00:04:34.640 --> 00:04:37.940
+seriam quatro diretórios, então, vamos colocar assim.
+
+73
+00:04:42.980 --> 00:04:43.980
+Um.
+
+74
+00:04:45.640 --> 00:04:50.400
+Um, dois, três, quatro.
+
+75
+00:04:52.300 --> 00:04:55.600
+Se eu botar quatro diretórios, estando aqui onde eu estou,
+
+76
+00:04:56.240 --> 00:04:58.000
+então, vou retornar.
+
+77
+00:05:00.500 --> 00:05:03.940
+Um, dois, três.
+
+78
+00:05:07.440 --> 00:05:11.600
+Em shared, ele vai retornar para core, então, está certo.
+
+79
+00:05:11.700 --> 00:05:12.600
+O princípio aqui está ok.
+
+80
+00:05:12.720 --> 00:05:15.500
+Também, depois, quando a gente executar isso na Zika,
+
+81
+00:05:16.500 --> 00:05:17.560
+a gente conserta.
+
+82
+00:05:17.700 --> 00:05:20.100
+Aí, eu quero que ele ignore algumas coisas,
+
+83
+00:05:20.220 --> 00:05:21.420
+eu tenho que tomar cuidado.
+
+84
+00:05:22.320 --> 00:05:25.100
+Eu quero que ele ignore qualquer arquivo
+
+85
+00:05:25.720 --> 00:05:29.360
+que termine com um .d, .ts,
+
+86
+00:05:29.500 --> 00:05:32.960
+eu tenho que tomar cuidado, porque principalmente em produção,
+
+87
+00:05:34.400 --> 00:05:37.060
+como ele vai acabar gerando aqui os arquivos,
+
+88
+00:05:37.200 --> 00:05:39.160
+ele pode gerar os arquivos de mapa,
+
+89
+00:05:40.160 --> 00:05:44.120
+de definição, apenas de tipagem do JavaScript.
+
+90
+00:05:44.560 --> 00:05:47.120
+Então, esses arquivos podem estar presentes.
+
+91
+00:05:49.360 --> 00:05:52.020
+Aqui, eu tenho que ignorar esses caras.
+
+92
+00:05:57.320 --> 00:05:59.960
+Às vezes, eu posso ter dentro de algum diretório
+
+93
+00:06:00.080 --> 00:06:02.560
+também um index.ts,
+
+94
+00:06:02.680 --> 00:06:04.880
+que aqui ele pegaria um index.ts,
+
+95
+00:06:05.020 --> 00:06:07.880
+não sei que eu colocaria um nome específico,
+
+96
+00:06:07.980 --> 00:06:11.480
+um prefixo para as migrações, mas eu não quero fazer isso.
+
+97
+00:06:12.740 --> 00:06:16.180
+Já que eu estou ignorando um .ts, eu vou ignorar um .js também.
+
+98
+00:06:19.400 --> 00:06:20.400
+Foi de bola.
+
+99
+00:06:20.540 --> 00:06:22.980
+Então, essa aqui é a parte das migrações.
+
+100
+00:06:23.740 --> 00:06:28.240
+Agora, o contexto vai ter o próprio SQLite.
+
+101
+00:06:28.700 --> 00:06:31.380
+Essa instância aqui vai ser passada para as migrações,
+
+102
+00:06:31.500 --> 00:06:35.280
+para a gente poder usar e criar as tabelas e tudo mais.
+
+103
+00:06:36.280 --> 00:06:41.880
+O storage disso vai ser um new SQLite storage,
+
+104
+00:06:42.340 --> 00:06:44.640
+passando o próprio SQLite.
+
+105
+00:06:45.740 --> 00:06:47.840
+E aqui é justamente onde eu vou armazenar
+
+106
+00:06:48.340 --> 00:06:50.040
+a execução dessas migrações.
+
+107
+00:06:50.180 --> 00:06:52.140
+Ele vai criar uma tabela,
+
+108
+00:06:52.280 --> 00:06:53.440
+eu não lembro exatamente o nome,
+
+109
+00:06:53.580 --> 00:06:55.840
+mas ele vai criar uma tabela de migração.
+
+110
+00:06:55.980 --> 00:06:58.740
+Ele vai colocando lá toda a migração executada,
+
+111
+00:06:58.880 --> 00:07:00.040
+ele registra em um banco de dados,
+
+112
+00:07:00.180 --> 00:07:02.600
+então ele sabe qual que ele executou, qual que ele não executou.
+
+113
+00:07:03.420 --> 00:07:06.260
+O logger disso, para a gente poder ver,
+
+114
+00:07:06.400 --> 00:07:08.860
+eu vou usar o próprio console do JavaScript.
+
+115
+00:07:09.820 --> 00:07:11.300
+E com as opções ali em cima,
+
+116
+00:07:11.420 --> 00:07:14.720
+eu posso pegar as opções que vieram,
+
+117
+00:07:14.860 --> 00:07:18.420
+que eu não tenho certeza se ela vai ser passada ou não,
+
+118
+00:07:18.560 --> 00:07:19.920
+que ela não vai ser obrigatória.
+
+119
+00:07:20.400 --> 00:07:22.820
+Então, eu posso colocar aqui um REST Operator
+
+120
+00:07:22.960 --> 00:07:27.720
+com um options ou com um objeto vazio.
+
+121
+00:07:30.620 --> 00:07:31.620
+Pronto.
+
+122
+00:07:32.800 --> 00:07:34.300
+Então, isso aqui define
+
+123
+00:07:36.000 --> 00:07:40.900
+essa função que vai sempre retornar à instância do Unzug.
+
+124
+00:07:41.020 --> 00:07:46.600
+Aí eu vou definir como que a gente vai fazer essa execução.
+
+125
+00:07:46.720 --> 00:07:48.100
+Esse aqui é o primeiro ponto.
+
+126
+00:07:48.920 --> 00:07:50.200
+Já está bom aqui nessa aula
+
+127
+00:07:50.320 --> 00:07:52.120
+para a gente poder ter essa primeira ideia.
+
+128
+00:07:52.420 --> 00:07:55.100
+Aí depois nós vamos criar um comando personalizado
+
+129
+00:07:55.220 --> 00:07:57.400
+para poder ficar rodando essas migrações
+
+130
+00:07:58.520 --> 00:07:59.900
+e tudo mais.
+
+131
+00:08:00.000 --> 00:08:02.000
+Então, vamos evoluir nossa saga, pessoal.
+
+132
+00:08:02.120 --> 00:08:04.000
+É isso aí e até a próxima.
+

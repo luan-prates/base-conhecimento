@@ -1,0 +1,814 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:02.900
+Salve, data, beleza? Continuamos com o nosso CodeFlix,
+
+2
+00:00:02.940 --> 00:00:04.940
+o nosso domínio do catálogo.
+
+3
+00:00:05.000 --> 00:00:10.140
+Vamos agora entender como a gente consegue pegar logs dos containers
+
+4
+00:00:10.200 --> 00:00:14.140
+sem que a gente acesse o container ou tenha que fazer nenhuma modificação nele,
+
+5
+00:00:14.200 --> 00:00:16.940
+porque vai ser assim que o Filebit vai fazer essa captura.
+
+6
+00:00:17.000 --> 00:00:20.140
+A gente não vai instalar nada, não vai fazer nenhuma mudança no container,
+
+7
+00:00:20.200 --> 00:00:22.940
+não vai ter nem ideia que a gente está fazendo essa captura.
+
+8
+00:00:23.000 --> 00:00:26.140
+Toda vez que um container Docker é executado,
+
+9
+00:00:26.200 --> 00:00:29.140
+o Docker tem total domínio sobre ele.
+
+10
+00:00:30.140 --> 00:00:33.080
+Dentro do seu sistema operacional vai ter uma pastinha do Docker
+
+11
+00:00:33.140 --> 00:00:36.080
+que você encontra todos os containers que estão ativos,
+
+12
+00:00:36.140 --> 00:00:39.080
+não significa que estão rodando, mas que estão vivos.
+
+13
+00:00:39.140 --> 00:00:43.080
+Você consegue ver toda a estrutura de pastas dele
+
+14
+00:00:43.140 --> 00:00:48.080
+e também vai ter um arquivinho do log que é a saída que tem,
+
+15
+00:00:48.140 --> 00:00:52.080
+que pode ser o stdout ou o stder,
+
+16
+00:00:52.140 --> 00:00:55.080
+do processo do endpoint ou do command.
+
+17
+00:00:55.080 --> 00:00:59.020
+Então, tudo que esse processo estiver mandando para a saída,
+
+18
+00:00:59.080 --> 00:01:02.020
+o Docker captura e joga para esse arquivinho.
+
+19
+00:01:02.080 --> 00:01:05.020
+Então, nós vamos ler esse arquivo, vai ser somente isso.
+
+20
+00:01:05.080 --> 00:01:08.020
+Então, quero deixar isso bem claro que é até um conhecimento interessante,
+
+21
+00:01:08.080 --> 00:01:12.020
+é um conhecimento a mais do Docker
+
+22
+00:01:12.080 --> 00:01:14.020
+e que vai envolver um pouquinho também do Linux.
+
+23
+00:01:14.080 --> 00:01:16.020
+Então, vamos lá.
+
+24
+00:01:16.080 --> 00:01:18.020
+Eu vou chegar aqui no meu terminal
+
+25
+00:01:18.080 --> 00:01:22.020
+e eu estou rodando lá o container do Node,
+
+26
+00:01:23.020 --> 00:01:24.960
+tenho outras coisas aqui também, depois a gente vai ver.
+
+27
+00:01:25.020 --> 00:01:27.960
+Eu já estou rodando o Filebit, o Elasticsearch,
+
+28
+00:01:28.020 --> 00:01:29.960
+mas a gente vai ver isso em outra aula.
+
+29
+00:01:30.020 --> 00:01:31.960
+Então, nós temos aqui o container do Node
+
+30
+00:01:32.020 --> 00:01:36.960
+que é exatamente esse aí, de 2, 3, B9,
+
+31
+00:01:37.020 --> 00:01:41.960
+2, 3, 7, B9 e etc.
+
+32
+00:01:42.020 --> 00:01:44.960
+Então, se a gente for aqui em...
+
+33
+00:01:45.020 --> 00:01:46.960
+eu vou fazer um ls, tem que ser com sudo,
+
+34
+00:01:47.020 --> 00:01:49.960
+porque eu não tenho permissão, em barra do ls,
+
+35
+00:01:49.960 --> 00:01:55.900
+eu não tenho permissão, em barra var lib docker
+
+36
+00:01:55.960 --> 00:01:59.900
+barra containers, vai me pedir a senha,
+
+37
+00:01:59.960 --> 00:02:03.900
+e aqui eu tenho todos os containers que estão vivos na minha máquina.
+
+38
+00:02:03.960 --> 00:02:06.900
+Então, está vendo que aquele ID, na verdade,
+
+39
+00:02:06.960 --> 00:02:09.900
+é esse ID enorme, tem outras formas também da gente
+
+40
+00:02:09.960 --> 00:02:12.900
+até conseguir pegar esse ID enorme direto,
+
+41
+00:02:12.960 --> 00:02:14.900
+mas eu já consegui encontrar ele aqui.
+
+42
+00:02:14.960 --> 00:02:17.900
+Então, pegando esse ID,
+
+43
+00:02:17.900 --> 00:02:23.840
+vamos voltar e fazer aqui o acesso a essa pasta,
+
+44
+00:02:23.900 --> 00:02:26.840
+vamos fazer um ls, e olha só,
+
+45
+00:02:26.900 --> 00:02:28.840
+aqui nós temos informações do container,
+
+46
+00:02:28.900 --> 00:02:32.840
+até o resolve.conf, como que vai se comportar ali,
+
+47
+00:02:32.900 --> 00:02:35.840
+questões de DNS, de rede, etc.
+
+48
+00:02:35.900 --> 00:02:38.840
+E aqui nós temos o arquivo do login.
+
+49
+00:02:38.900 --> 00:02:41.840
+Então, se eu acrescentar isso aqui, é um arquivo,
+
+50
+00:02:41.900 --> 00:02:44.840
+e fazer um cache,
+
+51
+00:02:45.840 --> 00:02:48.780
+eu tenho logs.
+
+52
+00:02:51.840 --> 00:02:53.780
+Está vendo que esses logs aqui são do net,
+
+53
+00:02:53.840 --> 00:02:55.780
+mas, na verdade, isso aqui é porque eu forcei a barra.
+
+54
+00:02:55.840 --> 00:02:59.780
+Eu vou fazer o seguinte, eu vou chegar aqui,
+
+55
+00:02:59.840 --> 00:03:02.780
+eu não quero fazer o rebuild exatamente,
+
+56
+00:03:02.840 --> 00:03:05.780
+senão ele vai demorar um pouquinho.
+
+57
+00:03:07.840 --> 00:03:11.780
+Estou voltando aqui para minha máquina,
+
+58
+00:03:11.780 --> 00:03:15.720
+então, eu faço um docker compose-stop.
+
+59
+00:03:15.780 --> 00:03:17.720
+Como é que ele vai parar os containers ali?
+
+60
+00:03:17.780 --> 00:03:19.720
+Parou.
+
+61
+00:03:19.780 --> 00:03:23.720
+O app db1, o app teamq,
+
+62
+00:03:23.780 --> 00:03:25.720
+então, eu vou abrir lá o devcontainer
+
+63
+00:03:25.780 --> 00:03:28.720
+para ele poder rodar os containers normalmente.
+
+64
+00:03:33.780 --> 00:03:36.720
+Vai ser mais rápido do que fazer o rebuild,
+
+65
+00:03:36.780 --> 00:03:40.720
+senão ele vai baixar a extensão, o scode, server,
+
+66
+00:03:40.720 --> 00:03:42.660
+mas um monte de outras coisas, beleza.
+
+67
+00:03:42.720 --> 00:03:44.660
+Então, ele está levantando ali.
+
+68
+00:03:44.720 --> 00:03:47.660
+Vamos rodar de novo um docker ps.
+
+69
+00:03:47.720 --> 00:03:52.660
+O container continua aqui com o mesmo id,
+
+70
+00:03:52.720 --> 00:03:55.660
+como eu não excluí ele.
+
+71
+00:03:55.720 --> 00:03:57.660
+Então, eu vou fazer aqui um...
+
+72
+00:04:02.720 --> 00:04:03.660
+um log de novo.
+
+73
+00:04:03.720 --> 00:04:06.660
+Esse arquivo aqui é progressivo, tá?
+
+74
+00:04:06.720 --> 00:04:08.660
+Observe daqui para baixo.
+
+75
+00:04:08.660 --> 00:04:11.600
+Esquece esses logs aqui, que são logs antigos.
+
+76
+00:04:11.660 --> 00:04:16.600
+Nós temos os logs da execução atual,
+
+77
+00:04:16.660 --> 00:04:19.600
+que é basicamente a execução do npm install.
+
+78
+00:04:19.660 --> 00:04:21.600
+Certo?
+
+79
+00:04:22.660 --> 00:04:24.600
+Vamos entrar agora no container.
+
+80
+00:04:24.660 --> 00:04:28.600
+Se eu fizer o ps-outs, que vai mostrar todos os processos,
+
+81
+00:04:30.660 --> 00:04:32.600
+a gente até vai ter coisas aqui do vscode
+
+82
+00:04:32.660 --> 00:04:35.600
+para poder ter toda essa questão aí do devcontainer.
+
+83
+00:04:36.600 --> 00:04:41.540
+Nós vamos ver aqui que o pd1,
+
+84
+00:04:41.600 --> 00:04:43.540
+que é o processo 1 aqui,
+
+85
+00:04:43.600 --> 00:04:47.540
+está rodando exatamente aquele docker start.
+
+86
+00:04:49.600 --> 00:04:53.540
+O usuário que executou isso foi o node.
+
+87
+00:04:54.600 --> 00:04:56.540
+Então, esse aqui é o primeiro processo,
+
+88
+00:04:56.600 --> 00:05:00.540
+é o que está mantendo o meu container de pé.
+
+89
+00:05:00.540 --> 00:05:07.480
+O que esse processo fizer jogando para o sdout, sdair,
+
+90
+00:05:07.540 --> 00:05:09.480
+ele vai lá para aquele arquivinho.
+
+91
+00:05:09.540 --> 00:05:11.480
+Então, no final das contas,
+
+92
+00:05:11.540 --> 00:05:14.480
+quando você está fazendo um docker logs
+
+93
+00:05:14.540 --> 00:05:16.480
+ou um docker compose logs,
+
+94
+00:05:16.540 --> 00:05:19.480
+mais aqui o nome do service,
+
+95
+00:05:20.540 --> 00:05:23.480
+que não deu porque eu tenho que entrar lá na pasta em questão,
+
+96
+00:05:23.540 --> 00:05:27.480
+ele está, na verdade, lendo aquele arquivo ali.
+
+97
+00:05:28.480 --> 00:05:32.420
+Está aqui, corresponde a esse primeiro resultado.
+
+98
+00:05:32.480 --> 00:05:38.420
+Então, assim que o filebit vai apontar para aquele arquivo,
+
+99
+00:05:38.480 --> 00:05:40.420
+ele já consegue ler.
+
+100
+00:05:41.480 --> 00:05:43.420
+Aí nós temos um desafio aqui
+
+101
+00:05:43.480 --> 00:05:49.420
+em relação à praticidade dessa leitura desses logs aí.
+
+102
+00:05:49.480 --> 00:05:54.420
+Porque se eu tiver o tail-f-dev-nu,
+
+103
+00:05:55.420 --> 00:06:00.360
+que mantém o meu container de pé, ele não está fazendo nenhuma saída.
+
+104
+00:06:00.420 --> 00:06:07.360
+Não vai adiantar nada eu fazer aqui o npm start-dev.
+
+105
+00:06:09.420 --> 00:06:13.360
+Essa saída que está indo para o sdout, ela não vem aqui para o log.
+
+106
+00:06:13.420 --> 00:06:18.360
+Se eu rodar novamente aqui o cat, não veio para cá,
+
+107
+00:06:18.420 --> 00:06:21.360
+porque eu estou em um outro processo.
+
+108
+00:06:22.360 --> 00:06:27.300
+A gente acabou entrando no container com o exec do docker.
+
+109
+00:06:28.360 --> 00:06:32.300
+Esse processo do bash, ele vai estar aqui.
+
+110
+00:06:32.360 --> 00:06:38.300
+Se a gente consegue encontrar esse processo,
+
+111
+00:06:38.360 --> 00:06:41.300
+é algum desses que está ativo aqui.
+
+112
+00:06:45.360 --> 00:06:47.300
+É esse aqui, que a gente logou.
+
+113
+00:06:47.360 --> 00:06:50.300
+Na verdade, não foi com o bash, foi com os sh.
+
+114
+00:06:51.300 --> 00:06:57.240
+Esse outro processo que a gente acabou abrindo lá dentro do container,
+
+115
+00:06:58.300 --> 00:07:00.240
+ele não está sendo capturado ali,
+
+116
+00:07:00.300 --> 00:07:02.240
+porque é somente esse primeiro cara,
+
+117
+00:07:06.300 --> 00:07:08.240
+a saída dele que está sendo capturada.
+
+118
+00:07:08.300 --> 00:07:11.240
+Então, para poder ver os logs,
+
+119
+00:07:11.300 --> 00:07:15.240
+a gente teria que fazer aqui o npm run start-dev.
+
+120
+00:07:16.240 --> 00:07:20.180
+E aí ficaria muito ruim para poder levantar isso,
+
+121
+00:07:20.240 --> 00:07:25.180
+porque a gente vai ficar tendo que rodar uns logs aqui
+
+122
+00:07:25.240 --> 00:07:27.180
+para ver o que está acontecendo,
+
+123
+00:07:27.240 --> 00:07:30.180
+e aí vai usando ali a ferramenta, não seria muito produtivo,
+
+124
+00:07:30.240 --> 00:07:34.180
+porque a qualquer momento poderia editar qualquer coisa na aplicação,
+
+125
+00:07:34.240 --> 00:07:36.180
+ela cair, o container cai,
+
+126
+00:07:36.240 --> 00:07:39.180
+além de que eu estou fazendo uma mudança aqui
+
+127
+00:07:39.240 --> 00:07:42.180
+que geraria uma questão do controle de versão.
+
+128
+00:07:43.180 --> 00:07:46.120
+Então, de modo geral, o que a gente captura,
+
+129
+00:07:46.180 --> 00:07:49.120
+logs convencionais do container,
+
+130
+00:07:49.180 --> 00:07:52.120
+desse primeiro processo, da saída desse primeiro processo,
+
+131
+00:07:52.180 --> 00:07:54.120
+acaba aqui em produção,
+
+132
+00:07:54.180 --> 00:07:58.120
+a gente vai acabar tendo lá um npm run start prod,
+
+133
+00:08:00.180 --> 00:08:02.120
+que vai ser o pd1 ali,
+
+134
+00:08:02.180 --> 00:08:05.120
+e vai mandando para aquele arquivo de log.
+
+135
+00:08:05.180 --> 00:08:07.120
+Mas em desenvolvimento, para ficar prático,
+
+136
+00:08:07.180 --> 00:08:09.120
+o que a gente pode fazer?
+
+137
+00:08:10.120 --> 00:08:13.060
+A gente vai rodar aqui o npm run start dev
+
+138
+00:08:13.120 --> 00:08:17.060
+com essa instrução no final,
+
+139
+00:08:17.120 --> 00:08:23.060
+que é um operador do bash do Linux,
+
+140
+00:08:23.120 --> 00:08:26.060
+que eu estou pegando a saída desse comando
+
+141
+00:08:26.120 --> 00:08:31.060
+e jogando para a barra proc1fd1.
+
+142
+00:08:31.120 --> 00:08:33.060
+O que é exatamente isso aqui?
+
+143
+00:08:33.120 --> 00:08:38.060
+Vocês já ouviram falar que tudo no Linux é um arquivo?
+
+144
+00:08:38.060 --> 00:08:39.000
+Pois é.
+
+145
+00:08:39.060 --> 00:08:42.000
+Ao invés de a gente ficar fazendo chamada de sistema
+
+146
+00:08:42.060 --> 00:08:45.000
+para poder ficar vendo quais os processos
+
+147
+00:08:45.060 --> 00:08:47.000
+que estão rodando na máquina,
+
+148
+00:08:47.060 --> 00:08:49.000
+nós temos o barra proc,
+
+149
+00:08:49.060 --> 00:08:52.000
+que é a montagem que o Linux faz.
+
+150
+00:08:52.060 --> 00:08:56.000
+Essa montagem não significa que isso está sendo armazenado
+
+151
+00:08:56.060 --> 00:08:59.000
+necessariamente fisicamente no disco.
+
+152
+00:08:59.060 --> 00:09:02.000
+A montagem pode ser totalmente virtual.
+
+153
+00:09:02.060 --> 00:09:05.000
+A gente já falou aqui de Temporary File System.
+
+154
+00:09:05.000 --> 00:09:09.940
+Então, aqui no barra proc, eu tenho todas as pastas
+
+155
+00:09:10.000 --> 00:09:12.940
+relativas aos processos que estão rodando.
+
+156
+00:09:13.000 --> 00:09:16.940
+Eu tenho 1, 143, em relação ao PID.
+
+157
+00:09:17.000 --> 00:09:20.940
+Então, se eu faço aqui um ls1,
+
+158
+00:09:21.000 --> 00:09:23.940
+eu tenho informações sobre esse processo
+
+159
+00:09:24.000 --> 00:09:25.940
+que está rodando no momento.
+
+160
+00:09:26.000 --> 00:09:28.940
+E aí, o fd vai ser justamente o local
+
+161
+00:09:29.000 --> 00:09:30.940
+que nós vamos ter as saídas.
+
+162
+00:09:30.940 --> 00:09:35.880
+Então, no barra 1, que vai ser essa saída padrão.
+
+163
+00:09:35.940 --> 00:09:37.880
+E ela está sendo escrita por um arquivo.
+
+164
+00:09:37.940 --> 00:09:40.880
+Por isso que é melhor eu ter acesso a esse arquivo
+
+165
+00:09:40.940 --> 00:09:43.880
+do que ficar fazendo chamadas de sistema
+
+166
+00:09:43.940 --> 00:09:47.880
+que são bem mais impactantes.
+
+167
+00:09:47.940 --> 00:09:51.880
+Tem muitas camadas envolvidas, utilizo mais recursos.
+
+168
+00:09:51.940 --> 00:09:53.880
+Então, tudo que os processos vão fazendo
+
+169
+00:09:53.940 --> 00:09:55.880
+vão ficando aqui nesses arquivos
+
+170
+00:09:55.940 --> 00:09:58.880
+e você acessa eles de forma fácil.
+
+171
+00:09:58.880 --> 00:10:00.820
+Então, o que a gente está fazendo aqui
+
+172
+00:10:00.880 --> 00:10:03.820
+é pegando o resultado e jogando
+
+173
+00:10:06.880 --> 00:10:09.820
+para a saída do processo número 1,
+
+174
+00:10:09.880 --> 00:10:11.820
+que não tem nada, né?
+
+175
+00:10:11.880 --> 00:10:13.820
+No final das contas, aqui está rodando só o teio
+
+176
+00:10:13.880 --> 00:10:14.820
+menos f barra dar barra nu.
+
+177
+00:10:14.880 --> 00:10:17.820
+Aí, aqui a gente não vai ver a saída do nest mais.
+
+178
+00:10:19.880 --> 00:10:23.820
+Ao rodar novamente o nosso comando, olha só.
+
+179
+00:10:23.880 --> 00:10:25.820
+Aí já vai ter ali as saídas do nest.
+
+180
+00:10:25.880 --> 00:10:28.820
+Tem os caracteres aqui que não foram reconhecidos.
+
+181
+00:10:28.880 --> 00:10:32.820
+Eles acabam tendo ali o escape e etc.
+
+182
+00:10:32.880 --> 00:10:34.820
+Mas a questão é essa.
+
+183
+00:10:34.880 --> 00:10:37.820
+Então, vai ser para a gente poder brincar
+
+184
+00:10:37.880 --> 00:10:40.820
+de enviar logs lá para o Logstash.
+
+185
+00:10:40.880 --> 00:10:42.820
+Nós vamos fazer esse comando aqui
+
+186
+00:10:42.880 --> 00:10:44.820
+para o propósito de desenvolvimento.
+
+187
+00:10:44.880 --> 00:10:46.820
+Mas se você estiver em produção,
+
+188
+00:10:46.880 --> 00:10:48.820
+seja com Docker ou com Kubernetes,
+
+189
+00:10:48.880 --> 00:10:50.820
+você não tem nem que fazer nada no container.
+
+190
+00:10:50.880 --> 00:10:52.820
+Mas só para poder deixar claro
+
+191
+00:10:52.880 --> 00:10:54.820
+para onde vão os logs do Docker,
+
+192
+00:10:54.880 --> 00:10:55.820
+como funcionam as coisas.
+
+193
+00:10:55.880 --> 00:10:57.820
+E é muito interessante esse...
+
+194
+00:10:57.820 --> 00:11:00.760
+O Linux, no final das contas, que a gente está fazendo.
+
+195
+00:11:00.820 --> 00:11:03.760
+O artifício do Linux para que a gente não fique
+
+196
+00:11:03.820 --> 00:11:06.760
+tendo que rodar o startdev modificado ali,
+
+197
+00:11:06.820 --> 00:11:10.760
+rodando diretamente no command do container.
+
+198
+00:11:10.820 --> 00:11:11.760
+Maravilha, pessoal.
+
+199
+00:11:11.820 --> 00:11:13.760
+Então, na próxima aula, a gente vai fazer
+
+200
+00:11:13.820 --> 00:11:15.760
+essa configuração com o Filebit.
+
+201
+00:11:15.820 --> 00:11:16.760
+Vamos seguir nossa saga.
+
+202
+00:11:16.820 --> 00:11:17.760
+É isso aí.
+
+203
+00:11:17.820 --> 00:11:18.760
+E até a próxima.
+

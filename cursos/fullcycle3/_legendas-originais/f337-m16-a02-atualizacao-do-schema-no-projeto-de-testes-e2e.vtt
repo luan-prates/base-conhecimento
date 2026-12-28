@@ -1,0 +1,342 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.500
+Olá, seja muito bem-vindo a mais uma aula aqui do nosso curso e na aula de hoje nós
+
+2
+00:00:03.500 --> 00:00:07.560
+iremos trabalhar no nosso projeto de testes de end-to-end para atualizar
+
+3
+00:00:07.560 --> 00:00:11.840
+aqui este arquivo esquema.graphql. Este arquivo ele contém toda a definição
+
+4
+00:00:11.840 --> 00:00:17.680
+das nossas queries e mutations da nossa API GraphQL e nós temos aqui somente as
+
+5
+00:00:17.680 --> 00:00:22.480
+queries de categorias, de gêneros e de busca de gênero por ID e claro todos os
+
+6
+00:00:22.480 --> 00:00:26.960
+tipos relacionados a essas queries, tá? Mas nós não temos a nossa query de
+
+7
+00:00:27.960 --> 00:00:31.240
+que nós acabamos de definir, claro. Bom, nós não vamos fazer isso manualmente,
+
+8
+00:00:31.240 --> 00:00:36.600
+claro, assim como nós não fizemos para as demais operações, nós iremos utilizar
+
+9
+00:00:36.600 --> 00:00:41.000
+uma própria ferramenta, uma ferramenta que o próprio package que nós estamos
+
+10
+00:00:41.000 --> 00:00:45.920
+utilizando aqui nos oferece, né? O package é o Strawberry Shake. Lembrando que o Strawberry Shake
+
+11
+00:00:45.920 --> 00:00:50.720
+ele serve para nós consumirmos APIs GraphQL, então nós temos um esquema
+
+12
+00:00:50.720 --> 00:00:56.400
+aqui dessa API e o Strawberry Shake nos fornece métodos que facilitam a
+
+13
+00:00:56.400 --> 00:01:02.600
+nossa interação com a API definida nesse esquema.graphql. Já o Hot Chocolate
+
+14
+00:01:02.600 --> 00:01:05.920
+ele nos permite trabalhar do lado do servidor, então é ele que nós
+
+15
+00:01:05.920 --> 00:01:11.120
+utilizamos para criar a nossa API GraphQL, mas esses dois packages eles fazem
+
+16
+00:01:11.120 --> 00:01:15.360
+parte do mesmo time, a mesma equipe de desenvolvimento que criou
+
+17
+00:01:15.360 --> 00:01:20.600
+esses dois packages, tá? Então vamos lá, a primeira coisa que nós precisamos fazer é
+
+18
+00:01:20.600 --> 00:01:24.200
+garantir que a nossa aplicação rode. Nós precisamos de um ambiente sandbox para
+
+19
+00:01:24.200 --> 00:01:29.200
+que a gente se conecte nessa aplicação e para que seja feito o download do novo
+
+20
+00:01:29.200 --> 00:01:35.200
+esquema, tá? Bom, para que a gente não tenha que subir esses containers na mão,
+
+21
+00:01:35.200 --> 00:01:39.200
+eu acho melhor nós criarmos um novo arquivo aqui na nossa pasta sandbox, que
+
+22
+00:01:39.200 --> 00:01:44.200
+será o arquivo start.sh. Na verdade eu já tenho esse arquivo definido
+
+23
+00:01:44.200 --> 00:01:47.920
+aqui em algum lugar, então vou simplesmente importá-lo, tá? Vou adicionar um
+
+24
+00:01:47.920 --> 00:01:52.360
+existing item e vou adicionar esse arquivo que inclusive já contém até o
+
+25
+00:01:52.360 --> 00:01:56.920
+script, tá? Então eu já tenho o script aqui que eu gostaria de executar neste
+
+26
+00:01:56.920 --> 00:02:03.760
+arquivo start.sh. E o que nós temos aqui é o seguinte, nós primeiro criamos as
+
+27
+00:02:03.760 --> 00:02:08.520
+duas networks que nós utilizamos na nossa aplicação, que é o Network Catalog API e
+
+28
+00:02:08.520 --> 00:02:14.360
+Service Catalog. Nós utilizamos esse pipe pipe true aqui para garantir que nós
+
+29
+00:02:14.360 --> 00:02:19.360
+não teremos uma exceção, tá? Porque caso uma dessas redes aqui existam, ou as duas redes
+
+30
+00:02:19.360 --> 00:02:24.360
+existam, nós teremos uma exceção, mas essa operação aqui nos garante que essa
+
+31
+00:02:24.360 --> 00:02:30.360
+exceção não será lançada e que o nosso script ele continuará rodando, tá? Apesar
+
+32
+00:02:30.360 --> 00:02:34.860
+dessa exceção que foi lançada aqui dentro, beleza? Logo em seguida, após
+
+33
+00:02:34.860 --> 00:02:40.360
+garantirmos que as duas redes existem, nós iremos subir os nossos Docker Compose
+
+34
+00:02:40.360 --> 00:02:47.360
+Files, tá? Tanto para o Elasticsearch como para o Kafka. Então vamos lá, nós iremos
+
+35
+00:02:47.360 --> 00:02:52.360
+aqui abrir o nosso terminal, eu vou abrir um novo terminal, deixa eu verificar
+
+36
+00:02:52.360 --> 00:02:56.360
+aqui, eu preciso abrir agora um terminal shell, né? Um terminal bash, quer dizer. Então
+
+37
+00:02:56.360 --> 00:03:03.360
+vou abrir aqui o git bash, beleza? E eu vou navegar até sandbox, então cd sandbox
+
+38
+00:03:03.360 --> 00:03:12.360
+e aqui nós vamos executar start.sh, beleza? Aqui nós podemos ver aqui o
+
+39
+00:03:12.360 --> 00:03:17.360
+erro, o log de erro dizendo que a rede com o nome catalog API já existe, mas a
+
+40
+00:03:17.360 --> 00:03:22.360
+execução do script continuou porque nós temos esse pipe pipe true aqui no nosso
+
+41
+00:03:22.360 --> 00:03:28.360
+script. Agora sim, nós já temos o nosso ambiente sandbox preparado, portanto nós
+
+42
+00:03:28.360 --> 00:03:33.360
+podemos inicializar a nossa aplicação. Eu vou inicializar ela aqui dentro mesmo
+
+43
+00:03:33.360 --> 00:03:37.360
+pelo Rider, tá? Então vou colocar a aplicação para rodar, nós vamos acompanhar
+
+44
+00:03:37.360 --> 00:03:44.360
+os logs e verificar se a aplicação ficou de pé sem nenhum problema, tá? Deixa eu
+
+45
+00:03:44.360 --> 00:03:50.360
+verificar aqui, já está conectado, beleza? Nós podemos ver que a parte do Elasticsearch
+
+46
+00:03:50.360 --> 00:03:55.360
+já está ok, a parte do Kafka também está ok, inclusive nós temos alguns
+
+47
+00:03:55.360 --> 00:04:00.360
+containers que nós nem precisaremos aqui, mas nós vamos deixar, tá? E agora nós
+
+48
+00:04:00.360 --> 00:04:05.360
+vamos aguardar que a nossa aplicação de fato se inicie. Vamos aguardar os logs, nós
+
+49
+00:04:05.360 --> 00:04:09.360
+temos os nossos consumidores que já foram inicializados, beleza? Aqui nós temos
+
+50
+00:04:09.360 --> 00:04:13.360
+mensagens de warning dizendo que os tópicos já existem, mas isso não é um
+
+51
+00:04:13.360 --> 00:04:18.360
+problema e aqui a nossa aplicação de fato foi inicializada.
+
+52
+00:04:18.360 --> 00:04:22.360
+Agora nós faremos o seguinte, nós vamos navegar até o nosso projeto de testes, eu
+
+53
+00:04:22.360 --> 00:04:28.360
+vou clicar aqui com o módulo direito e vou abrir no terminal. Então vou dar um
+
+54
+00:04:28.360 --> 00:04:33.360
+open terminal, beleza? Já estamos aqui na nossa pasta do projeto de testes e nós
+
+55
+00:04:33.360 --> 00:04:39.360
+iremos rodar o comando .NET GraphQL Update. Vamos dar um enter aqui, nós
+
+56
+00:04:39.360 --> 00:04:43.360
+temos que o download do esquema foi inicializado, porém logo em seguida nós
+
+57
+00:04:43.360 --> 00:04:50.360
+temos um erro, tá? Dizendo que a conexão SSL não pode ser estabelecida. Bom, eu tive
+
+58
+00:04:50.360 --> 00:04:54.360
+esse erro enquanto eu estava testando e esse erro, como o próprio nome já diz aqui, está
+
+59
+00:04:54.360 --> 00:04:58.360
+relacionado com certificados, tá? Eu não pesquisei muito o que poderia ser esse
+
+60
+00:04:58.360 --> 00:05:03.360
+erro, o que poderia ser esse problema, melhor dizendo, mas provavelmente algum
+
+61
+00:05:03.360 --> 00:05:08.360
+certificado que foi expirado, nós precisamos atualizar ou criar novos
+
+62
+00:05:08.360 --> 00:05:13.360
+certificados aqui, mas para que a gente não fique travado nisso, tem uma solução,
+
+63
+00:05:13.360 --> 00:05:18.360
+porque se nós observarmos aqui, nós vamos navegar até o esquema GraphQL, esquema
+
+64
+00:05:18.360 --> 00:05:24.360
+Extensions, beleza? E nós temos esse arquivo JSON aqui, tá? Esse arquivo JSON, ele
+
+65
+00:05:24.360 --> 00:05:29.360
+está dizendo o seguinte, olha, o Strawberry Shake, ele deve criar um catálogo client,
+
+66
+00:05:29.360 --> 00:05:36.360
+tá? Utilizando o esquema que está definido aqui nesse endpoint, HTTPS, localhost
+
+67
+00:05:36.360 --> 00:05:42.360
+5050, GraphQL. Como o nosso problema, ele é relacionado com certificados, basta nós
+
+68
+00:05:42.360 --> 00:05:49.360
+não utilizarmos o nosso endpoint HTTPS, tá? Basta nós utilizarmos aqui a porta
+
+69
+00:05:49.360 --> 00:05:54.360
+4040. Se nós dermos uma olhada nas configurações, as configurações que
+
+70
+00:05:54.360 --> 00:05:59.360
+foram criadas aqui para rodar a nossa aplicação, nós estamos dando um
+
+71
+00:05:59.360 --> 00:06:06.360
+bind na porta 4040 com a porta 80 e 5050 com a porta 443. Então, se nós não
+
+72
+00:06:06.360 --> 00:06:11.360
+queremos utilizar certificados, se nós queremos uma comunicação via HTTP,
+
+73
+00:06:11.360 --> 00:06:16.360
+basta nós utilizarmos a porta 4040 e nós já não teremos esse problema, tá?
+
+74
+00:06:16.360 --> 00:06:23.360
+Então, vou salvar o arquivo GraphQL aqui, beleza? E eu vou agora rodar novamente
+
+75
+00:06:23.360 --> 00:06:29.360
+esse mesmo comando, tá? E agora sim, agora o esquema foi baixado com sucesso.
+
+76
+00:06:29.360 --> 00:06:33.360
+Nós podemos observar que esse arquivo foi alterado. Aqui nós temos agora uma nova
+
+77
+00:06:33.360 --> 00:06:37.360
+query, que é a query CastMembers, com todos os parâmetros da forma como nós
+
+78
+00:06:37.360 --> 00:06:43.360
+definimos, inclusive foi adicionado aqui também os novos tipos, né? O tipo
+
+79
+00:06:43.360 --> 00:06:47.360
+CastMemberPayload, GenryCategoryPayload, na verdade esse tipo aqui já estava
+
+80
+00:06:47.360 --> 00:06:51.360
+definido, tá? Então, foi definido esse CastMemberPayload e também foi
+
+81
+00:06:51.360 --> 00:06:56.360
+adicionado aqui um novo enum, que é o enum CastMemberPipe, certo?
+
+82
+00:06:56.360 --> 00:07:00.360
+Agora nós já temos o nosso esquema definido, tanto no client quanto no
+
+83
+00:07:00.360 --> 00:07:04.360
+server. Lembrando que esse client é simplesmente para testes end-to-end.
+
+84
+00:07:04.360 --> 00:07:06.360
+Espero que você esteja gostando, que você esteja aprendendo.
+
+85
+00:07:06.360 --> 00:07:08.360
+Nós nos vemos na nossa próxima aula.
+

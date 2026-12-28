@@ -1,0 +1,1542 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:07.000
+Olá, seja muito bem-vindo a mais uma aula aqui do nosso curso, e nessa aula nós iremos fazer os testes da nossa feature Search Category.
+
+2
+00:00:07.000 --> 00:00:14.000
+Caso você não se recorde, lá no use case do Search Category nós recebemos o input, que possui informações de paginação,
+
+3
+00:00:14.000 --> 00:00:18.000
+como a página que nós desejamos receber e a quantidade de registros por página.
+
+4
+00:00:18.000 --> 00:00:26.000
+Nós recebemos também um termo para busca, um campo de busca, uma string qualquer, e nós recebemos também as informações de ordenação.
+
+5
+00:00:26.000 --> 00:00:33.000
+O campo que nós queremos utilizar como base para a ordenação, e se a ordenação é ascendente ou descendente.
+
+6
+00:00:33.000 --> 00:00:40.000
+Eu acho que para ficar um pouco mais fácil de nós testarmos, seria interessante nós dividirmos esses cenários em dois casos de teste.
+
+7
+00:00:40.000 --> 00:00:48.000
+Um caso de teste onde nós vamos testar a busca e a paginação, e um outro cenário onde nós vamos testar especificamente a ordenação,
+
+8
+00:00:48.000 --> 00:00:58.000
+que não é algo tão simples, tão trivial, uma vez que nós precisamos dar a possibilidade para o usuário ordenar pelo campo nome, ID ou pela data de criação.
+
+9
+00:00:58.000 --> 00:01:04.000
+Então vamos lá, vamos abrir a Solution Explorer, nós vamos primeiramente criar um diretório aqui dentro de Category,
+
+10
+00:01:04.000 --> 00:01:09.000
+no nosso projeto de testes, e esse será o diretório Search Category.
+
+11
+00:01:09.000 --> 00:01:18.000
+E aqui dentro nós teremos a nossa classe de teste, vamos criar aqui uma classe chamada SearchCategoryTest,
+
+12
+00:01:18.000 --> 00:01:23.000
+e nós teremos também uma fixture exclusiva para esse cara aqui, para esse SearchCategory.
+
+13
+00:01:23.000 --> 00:01:28.000
+Nós teremos o SearchCategoryTestFixture.
+
+14
+00:01:30.000 --> 00:01:38.000
+Beleza, vamos aqui transformar esse SearchCategoryTest numa classe pública, nós faremos a mesma coisa para a nossa fixture.
+
+15
+00:01:38.000 --> 00:01:43.000
+Ótimo, vamos só dar uma olhada aqui no SaveCategoryTestFixture para a gente pegar a mesma base.
+
+16
+00:01:43.000 --> 00:01:53.000
+Nós vamos estender o CategoryTestFixture também, porque nós vamos precisar de métodos do CategoryTestFixture, que é a nossa fixture base.
+
+17
+00:01:53.000 --> 00:01:56.000
+Vamos aqui fazer o import desse cara.
+
+18
+00:01:56.000 --> 00:02:03.000
+Nós precisamos criar uma CollectionDefinition também, então nós vamos copiar essa parte aqui,
+
+19
+00:02:03.000 --> 00:02:10.000
+vamos colar aqui dentro, agora vamos alterar o nome da fixture para SearchCategoryTestFixtureCollection,
+
+20
+00:02:10.000 --> 00:02:15.000
+e nós vamos aqui dar o nome dessa CollectionDefinition como sendo o nome da nossa própria fixture,
+
+21
+00:02:15.000 --> 00:02:20.000
+e esse cara aqui precisa implementar a ICollectionFixture de SearchCategoryFixture.
+
+22
+00:02:20.000 --> 00:02:26.000
+Bom, nós não vamos trabalhar aqui nesse cara agora, porque nós vamos utilizar essa feature para ordenação.
+
+23
+00:02:26.000 --> 00:02:32.000
+Vai ser muito importante, nós teremos um método aqui auxiliar para os testes de ordenação, e nós faremos isso na nossa próxima aula.
+
+24
+00:02:32.000 --> 00:02:38.000
+Nessa aula nós vamos focar simplesmente na filtragem, simplesmente na busca dos itens e na paginação.
+
+25
+00:02:38.000 --> 00:02:40.000
+Então vamos lá.
+
+26
+00:02:40.000 --> 00:02:45.000
+Esse cara aqui, claro, ele precisa ter a definição da Collection aqui,
+
+27
+00:02:45.000 --> 00:02:51.000
+nós vamos colocar NameOfSearchCategoryTestFixture, perfeito.
+
+28
+00:02:51.000 --> 00:02:59.000
+Dessa forma nós já podemos receber aqui o SearchCategoryTestFixture desse jeito, através do nosso construtor.
+
+29
+00:03:00.000 --> 00:03:08.000
+Nada de novo até aqui, nós precisamos também de implementar o Exposable, como nós fizemos para os outros casos de teste, tá.
+
+30
+00:03:08.000 --> 00:03:10.000
+Beleza.
+
+31
+00:03:10.000 --> 00:03:15.000
+Uma vez que nós precisamos excluir todos os documentos com os quais nós estamos trabalhando nessa classe,
+
+32
+00:03:15.000 --> 00:03:18.000
+após a finalização da execução de um dos cenários, tá.
+
+33
+00:03:18.000 --> 00:03:20.000
+Beleza.
+
+34
+00:03:20.000 --> 00:03:24.000
+Esse Dispose aqui, ele tem a mesma implementação dos demais.
+
+35
+00:03:24.000 --> 00:03:26.000
+Então vamos lá.
+
+36
+00:03:30.000 --> 00:03:31.000
+Ótimo.
+
+37
+00:03:31.000 --> 00:03:36.000
+E agora, de fato, nós vamos trabalhar com a implementação do nosso cenário, tá.
+
+38
+00:03:36.000 --> 00:03:37.000
+Então vamos lá.
+
+39
+00:03:37.000 --> 00:03:45.000
+Deixa eu só pegar aqui as anotações que eu fiz, para que fique um pouco mais simples de nós seguirmos e nós não perdermos tanto tempo.
+
+40
+00:03:45.000 --> 00:03:46.000
+Beleza.
+
+41
+00:03:46.000 --> 00:03:49.000
+Nós teremos uma Theory,
+
+42
+00:03:51.000 --> 00:03:54.000
+que nós queremos testar diversos cenários, né.
+
+43
+00:03:54.000 --> 00:03:59.000
+Nós queremos testar diferentes termos de busca e diferentes informações de paginação aqui dentro.
+
+44
+00:03:59.000 --> 00:04:04.000
+Então nós vamos ter aqui diversos cenários e nós vamos passar esses cenários através do InlineData.
+
+45
+00:04:04.000 --> 00:04:08.000
+Nós teremos um único método, porém com diferentes cenários.
+
+46
+00:04:08.000 --> 00:04:15.000
+Então vamos colocar aqui primeiro, né, o próprio método, que será um método assíncrono, task,
+
+47
+00:04:15.000 --> 00:04:32.000
+e o nome será SearchCategoryWhenReceivesValidSearchInputReturnsFilteredList.
+
+48
+00:04:32.000 --> 00:04:35.000
+É um nome bem grande aqui, mas eu acho que é bem descritivo.
+
+49
+00:04:35.000 --> 00:04:39.000
+E claro, os testes deles também servem como documentação do nosso projeto.
+
+50
+00:04:39.000 --> 00:04:45.000
+Então eu acho interessante nós termos uma boa estrutura aqui de nome para os nossos testes,
+
+51
+00:04:45.000 --> 00:04:51.000
+para que só de bater o olho a gente consiga entender o que nós estamos fazendo aqui, o que nós estamos testando, tá.
+
+52
+00:04:54.000 --> 00:04:57.000
+Nós vamos colocar o nosso trait, como nós sempre fazemos.
+
+53
+00:04:57.000 --> 00:05:03.000
+Vamos copiar aqui de um outro projeto de testes, para que a gente não corra o risco de fazer um padrão diferente.
+
+54
+00:05:04.000 --> 00:05:05.000
+Beleza.
+
+55
+00:05:05.000 --> 00:05:10.000
+Aqui nós teremos ao invés de SaveCategory, SearchCategory.
+
+56
+00:05:11.000 --> 00:05:14.000
+E agora nós vamos precisar dos nossos InlineData, tá.
+
+57
+00:05:14.000 --> 00:05:20.000
+Mas eu vou partir para a implementação primeiro, para que a gente consiga entender mais ou menos o que a gente vai precisar nesse InlineData.
+
+58
+00:05:20.000 --> 00:05:23.000
+Nós vamos ter o nosso ServiceProvider aqui.
+
+59
+00:05:23.000 --> 00:05:28.000
+Vamos ver se nós precisamos ali da instância do Mediator e do Elastic Client.
+
+60
+00:05:28.000 --> 00:05:35.000
+Então nós vamos acessar Fisher e ServiceProvider.
+
+61
+00:05:35.000 --> 00:05:36.000
+Perfeito.
+
+62
+00:05:36.000 --> 00:05:38.000
+Nós precisamos também do Mediator.
+
+63
+00:05:38.000 --> 00:05:46.000
+Nós vamos acessar o ServiceProvider e vamos obter aqui o IMediator.
+
+64
+00:05:47.000 --> 00:05:48.000
+Ótimo.
+
+65
+00:05:49.000 --> 00:05:52.000
+Por fim nós precisamos do nosso Elastic Client.
+
+66
+00:05:53.000 --> 00:05:54.000
+Vamos lá.
+
+67
+00:05:54.000 --> 00:05:55.000
+Vamos lá.
+
+68
+00:05:55.000 --> 00:06:00.000
+ServiceProvider, GetRequiredService, IElasticClient.
+
+69
+00:06:03.000 --> 00:06:04.000
+Maravilha.
+
+70
+00:06:04.000 --> 00:06:10.000
+Agora nós teremos aqui ao invés de uma lista de categorias aleatórias como nós temos feito até aqui,
+
+71
+00:06:10.000 --> 00:06:13.000
+eu gostaria de ter uma lista com categorias específicas.
+
+72
+00:06:13.000 --> 00:06:19.000
+Eu gostaria de colocar de forma explícita as categorias, para que a gente consiga pegar alguns termos de exemplo
+
+73
+00:06:19.000 --> 00:06:26.000
+e consiga fazer as buscas e consiga saber quantos registros devem ser retornados para um determinado termo de pesquisa.
+
+74
+00:06:26.000 --> 00:06:29.000
+Vai ficar um pouco mais claro à medida que nós formos desenvolvendo.
+
+75
+00:06:29.000 --> 00:06:33.000
+Então eu vou ter aqui uma lista de categorias e eu vou copiar.
+
+76
+00:06:33.000 --> 00:06:35.000
+Eu já preparei essa lista.
+
+77
+00:06:36.000 --> 00:06:44.000
+Então nós temos uma lista chamada CategoryNamesList com essas categorias Action, Horror, três tipos de horror.
+
+78
+00:06:44.000 --> 00:06:49.000
+Seria o Horror Normal, Horror Robots e Horror Baseado em Fatos Reais.
+
+79
+00:06:49.000 --> 00:06:53.000
+Inclusive esses exemplos aqui são os mesmos exemplos que nós utilizamos na NodeMIME.
+
+80
+00:06:53.000 --> 00:06:58.000
+Nós temos Drama e nós temos aqui diversos subgêneros de Sci-Fi.
+
+81
+00:06:58.000 --> 00:07:04.000
+Dessa forma nós conseguimos fazer algumas buscas interessantes,
+
+82
+00:07:04.000 --> 00:07:09.000
+porque nós podemos passar, por exemplo, Horror e nós temos que receber três registros de volta.
+
+83
+00:07:09.000 --> 00:07:15.000
+Nós podemos passar Sci-Fi e nós precisamos receber quatro registros de volta no nosso endpoint.
+
+84
+00:07:15.000 --> 00:07:16.000
+Legal.
+
+85
+00:07:16.000 --> 00:07:23.000
+Mas agora a gente precisa de um método lá na nossa Feature, onde nós vamos passar essa lista de categorias
+
+86
+00:07:23.000 --> 00:07:28.000
+e ele vai nos retornar um objeto de categoria com esses nomes aqui.
+
+87
+00:07:28.000 --> 00:07:29.000
+Então vamos lá.
+
+88
+00:07:30.000 --> 00:07:34.000
+Eu vou colocar aqui Exemplos, vai ser essa lista de categorias.
+
+89
+00:07:34.000 --> 00:07:38.000
+Nós vamos chamar a nossa Feature e vamos chamar aqui GetCategoryModelList.
+
+90
+00:07:38.000 --> 00:07:45.000
+Agora nós teremos uma sobrecarga deste método, onde nós receberemos o CategoryNamesList.
+
+91
+00:07:45.000 --> 00:07:50.000
+Bom, eu falei que nós não iríamos trabalhar na nossa Feature nessa aula,
+
+92
+00:07:50.000 --> 00:07:53.000
+mas eu acho que nós podemos implementar esse cara aqui nessa aula mesmo.
+
+93
+00:07:53.000 --> 00:07:54.000
+Então vamos lá.
+
+94
+00:07:54.000 --> 00:07:55.000
+Vamos fazer o seguinte.
+
+95
+00:07:55.000 --> 00:08:00.000
+Deixa eu pegar aqui a implementação, para que a gente também não perca tempo.
+
+96
+00:08:02.000 --> 00:08:04.000
+Beleza, eu tenho a implementação aqui.
+
+97
+00:08:04.000 --> 00:08:05.000
+Eu vou até a Feature.
+
+98
+00:08:06.000 --> 00:08:07.000
+Aqui é a CategoryTestFeature.
+
+99
+00:08:07.000 --> 00:08:09.000
+Vamos para SearchCategoryTestFeature.
+
+100
+00:08:10.000 --> 00:08:11.000
+Vou colar a implementação aqui.
+
+101
+00:08:12.000 --> 00:08:14.000
+Vou deixar como público mesmo.
+
+102
+00:08:14.000 --> 00:08:16.000
+E a implementação é bem simples.
+
+103
+00:08:16.000 --> 00:08:21.000
+A gente vai receber essa lista de nomes e para cada um desses nomes,
+
+104
+00:08:21.000 --> 00:08:25.000
+nós vamos criar uma categoria a partir de uma entidade válida.
+
+105
+00:08:25.000 --> 00:08:28.000
+Nós criamos um CategoryModel a partir de uma entidade válida.
+
+106
+00:08:28.000 --> 00:08:32.000
+Em seguida, basta nós alterarmos esse nome, que é um nome aleatório,
+
+107
+00:08:32.000 --> 00:08:35.000
+para o nome corrente aqui dessa interação.
+
+108
+00:08:35.000 --> 00:08:39.000
+O nome que nós estamos referenciando aqui nessa variável name.
+
+109
+00:08:39.000 --> 00:08:41.000
+Em seguida, nós retornamos essa categoria.
+
+110
+00:08:41.000 --> 00:08:46.000
+Dessa forma, nós teremos uma lista do mesmo tamanho do CategoryNames
+
+111
+00:08:46.000 --> 00:08:52.000
+e cada uma dessas categorias terá seu respectivo name aqui, de acordo com essa lista.
+
+112
+00:08:52.000 --> 00:08:56.000
+Então, uma implementação bem simples, bem fácil de nós entendermos.
+
+113
+00:08:56.000 --> 00:09:00.000
+Por isso que eu, inclusive, não entrei muito em detalhes da implementação.
+
+114
+00:09:00.000 --> 00:09:03.000
+Beleza, nós vamos voltar aqui a nossa implementação.
+
+115
+00:09:03.000 --> 00:09:07.000
+E nós teremos agora o seguinte.
+
+116
+00:09:07.000 --> 00:09:11.000
+Nós precisamos inserir essa lista de exemplos aqui dentro do Elasticsearch.
+
+117
+00:09:11.000 --> 00:09:16.000
+Então, nós vamos ter aqui Elastic Client.
+
+118
+00:09:16.000 --> 00:09:21.000
+Nós vamos indexar todos esses documentos de forma assíncrona,
+
+119
+00:09:21.000 --> 00:09:24.000
+passando aqui exemplos.
+
+120
+00:09:24.000 --> 00:09:27.000
+E nós, claro, precisamos de um await aqui.
+
+121
+00:09:27.000 --> 00:09:32.000
+Uma vez que esse cara é um cara assíncrono.
+
+122
+00:09:32.000 --> 00:09:36.000
+E aqui pode ser que a gente tenha um determinado problema mais adiante.
+
+123
+00:09:36.000 --> 00:09:40.000
+E é por isso que eu vou colocar um outro método aqui, muito importante,
+
+124
+00:09:40.000 --> 00:09:42.000
+que vocês, às vezes, podem utilizar também.
+
+125
+00:09:42.000 --> 00:09:49.000
+Que é o seguinte, Elastic Client.índices.refreshAsync.
+
+126
+00:09:49.000 --> 00:09:53.000
+E aqui nós precisamos passar o nome do índice.
+
+127
+00:09:53.000 --> 00:09:56.000
+Então, nós vamos passar aqui Elasticsearch índices.
+
+128
+00:09:56.000 --> 00:09:59.000
+Nós vamos passar categoria.
+
+129
+00:09:59.000 --> 00:10:00.000
+E por que disso daqui?
+
+130
+00:10:00.000 --> 00:10:03.000
+Bom, como eu já expliquei em uma das aulas anteriores,
+
+131
+00:10:03.000 --> 00:10:07.000
+o Elasticsearch não é fortemente consistente.
+
+132
+00:10:07.000 --> 00:10:09.000
+Ele tem uma consistência fraca.
+
+133
+00:10:09.000 --> 00:10:13.000
+Então, pode acontecer de nós indexarmos uma série de documentos,
+
+134
+00:10:13.000 --> 00:10:15.000
+uma lista de documentos.
+
+135
+00:10:15.000 --> 00:10:17.000
+E se nós fizermos uma chamada logo em seguida,
+
+136
+00:10:17.000 --> 00:10:19.000
+uma busca logo em seguida,
+
+137
+00:10:19.000 --> 00:10:23.000
+pode acontecer de nós não recebermos todos os documentos conforme nós esperávamos.
+
+138
+00:10:23.000 --> 00:10:26.000
+Quando nós damos um refreshAsync,
+
+139
+00:10:26.000 --> 00:10:29.000
+nós esperamos que todos os documentos que estão em processamento,
+
+140
+00:10:29.000 --> 00:10:31.000
+que estão em processo de indexação,
+
+141
+00:10:31.000 --> 00:10:34.000
+em todos os shards, sejam atualizados.
+
+142
+00:10:34.000 --> 00:10:37.000
+Todos os shards, eles sejam atualizados com todos esses documentos.
+
+143
+00:10:37.000 --> 00:10:40.000
+Esse refresh é para que a gente tenha essa consistência
+
+144
+00:10:40.000 --> 00:10:45.000
+numa busca seguida de uma indexação.
+
+145
+00:10:46.000 --> 00:10:48.000
+Esse método aqui demora um pouquinho.
+
+146
+00:10:48.000 --> 00:10:51.000
+Então, o Elasticsearch não é fortemente consistente
+
+147
+00:10:51.000 --> 00:10:53.000
+justamente por motivos de performance,
+
+148
+00:10:53.000 --> 00:10:55.000
+para garantir uma alta performance.
+
+149
+00:10:55.000 --> 00:10:58.000
+Quando a gente obriga ele a ser fortemente consistente,
+
+150
+00:10:58.000 --> 00:11:00.000
+lógico que a gente vai perder um pouco de performance.
+
+151
+00:11:00.000 --> 00:11:02.000
+Mas, para o caso dos nossos testes,
+
+152
+00:11:02.000 --> 00:11:04.000
+nós queremos testar a funcionalidade.
+
+153
+00:11:04.000 --> 00:11:09.000
+Nós não queremos testar essa parte de consistência ou de performance.
+
+154
+00:11:09.000 --> 00:11:10.000
+Beleza?
+
+155
+00:11:10.000 --> 00:11:12.000
+Então, nós colocamos esse refreshAsync aqui,
+
+156
+00:11:12.000 --> 00:11:14.000
+nós não teremos nenhum problema.
+
+157
+00:11:14.000 --> 00:11:16.000
+E agora, para que a gente consiga chamar o nosso use case
+
+158
+00:11:16.000 --> 00:11:19.000
+através do Mediator, nós precisamos de um input.
+
+159
+00:11:19.000 --> 00:11:25.000
+E o input aqui é do tipo Search, Category, Input,
+
+160
+00:11:25.000 --> 00:11:29.000
+onde nós precisamos de um Page, de um PerPage, de um Search,
+
+161
+00:11:29.000 --> 00:11:31.000
+OrderBy e Order.
+
+162
+00:11:31.000 --> 00:11:34.000
+Nós não estamos interessados no OrderBy nem no Order.
+
+163
+00:11:34.000 --> 00:11:38.000
+Então, nós vamos aqui pegar o Page, o PerPage e o Search.
+
+164
+00:11:38.000 --> 00:11:40.000
+E nós vamos obter todas essas informações
+
+165
+00:11:40.000 --> 00:11:43.000
+através do nosso InlineData.
+
+166
+00:11:43.000 --> 00:11:46.000
+Então, nós vamos aqui definir esses parâmetros,
+
+167
+00:11:46.000 --> 00:11:49.000
+que será primeiro o termo de busca,
+
+168
+00:11:49.000 --> 00:11:51.000
+vamos colocar o termo de busca aqui,
+
+169
+00:11:51.000 --> 00:11:52.000
+vamos colocar o Page,
+
+170
+00:11:52.000 --> 00:11:55.000
+em seguida nós vamos colocar o PerPage.
+
+171
+00:11:55.000 --> 00:11:58.000
+E nós precisamos de algumas outras informações.
+
+172
+00:11:58.000 --> 00:12:01.000
+Nós precisamos, por exemplo, da quantidade de itens
+
+173
+00:12:01.000 --> 00:12:03.000
+que nós esperamos que seja retornado
+
+174
+00:12:03.000 --> 00:12:07.000
+dado esse parâmetro aqui, esses parâmetros.
+
+175
+00:12:07.000 --> 00:12:11.000
+E nós precisamos também da quantidade total de itens.
+
+176
+00:12:11.000 --> 00:12:14.000
+Lembrando que se nós formos aqui de novo no...
+
+177
+00:12:14.000 --> 00:12:16.000
+Se nós formos até o nosso UseCase,
+
+178
+00:12:16.000 --> 00:12:20.000
+deixa eu pegar ele aqui para que a gente possa entender bem.
+
+179
+00:12:20.000 --> 00:12:24.000
+Nós retornamos no SearchListOutput de CategoryModelOutput.
+
+180
+00:12:24.000 --> 00:12:30.000
+E esse cara aqui, ele tem o CurrentPage, o PerPage e o Total.
+
+181
+00:12:30.000 --> 00:12:33.000
+Esse total é a quantidade total de registros
+
+182
+00:12:33.000 --> 00:12:36.000
+que deram match com a busca, tá?
+
+183
+00:12:36.000 --> 00:12:38.000
+Porém, como nós estamos paginando,
+
+184
+00:12:38.000 --> 00:12:40.000
+nem sempre esse total vai ser exatamente
+
+185
+00:12:40.000 --> 00:12:42.000
+a quantidade de itens aqui dentro.
+
+186
+00:12:42.000 --> 00:12:44.000
+Então, pode ser que a gente colocou
+
+187
+00:12:44.000 --> 00:12:46.000
+5 registros por página,
+
+188
+00:12:46.000 --> 00:12:49.000
+porém, aquela busca nos retornaria 100 registros.
+
+189
+00:12:49.000 --> 00:12:54.000
+Nós teremos o Itens simplesmente com 5 registros, né?
+
+190
+00:12:54.000 --> 00:12:56.000
+Não sei se foi 5 ou se foi 10, o exemplo que eu dei.
+
+191
+00:12:56.000 --> 00:12:58.000
+Mas, enfim, nós teremos aqui uma lista
+
+192
+00:12:58.000 --> 00:13:00.000
+com a mesma quantidade de itens
+
+193
+00:13:00.000 --> 00:13:02.000
+como foi definido aqui no PerPage,
+
+194
+00:13:02.000 --> 00:13:04.000
+porém, o Total será muito mais,
+
+195
+00:13:04.000 --> 00:13:07.000
+porque nós temos ali 100 registros que deram match
+
+196
+00:13:07.000 --> 00:13:10.000
+e aí nós precisamos ir passando para as próximas páginas
+
+197
+00:13:10.000 --> 00:13:12.000
+até nós chegarmos na última página, tá?
+
+198
+00:13:12.000 --> 00:13:15.000
+Então, a diferença dessas duas informações é isso.
+
+199
+00:13:15.000 --> 00:13:17.000
+Então, eu vou voltar aqui no nosso teste.
+
+200
+00:13:17.000 --> 00:13:24.000
+Nós teremos um int expectedItemsCount
+
+201
+00:13:24.000 --> 00:13:27.000
+que será a quantidade de itens dentro da lista Items
+
+202
+00:13:27.000 --> 00:13:33.000
+e nós teremos também o expectedTotalCount
+
+203
+00:13:33.000 --> 00:13:36.000
+que será ali a quantidade de itens total.
+
+204
+00:13:36.000 --> 00:13:39.000
+Então, nós faremos o assert na propriedade total.
+
+205
+00:13:39.000 --> 00:13:41.000
+Beleza, nós já temos tudo o que nós precisamos
+
+206
+00:13:41.000 --> 00:13:45.000
+e agora é simplesmente nós fazermos aqui o Page,
+
+207
+00:13:45.000 --> 00:13:47.000
+vai ser igual ao Page,
+
+208
+00:13:47.000 --> 00:13:50.000
+o PerPage vai ser igual a PerPage
+
+209
+00:13:50.000 --> 00:13:54.000
+e o Search será igual ao Search.
+
+210
+00:13:54.000 --> 00:13:55.000
+Perfeito.
+
+211
+00:13:55.000 --> 00:13:58.000
+Nós não estamos interessados nos outros parâmetros,
+
+212
+00:13:58.000 --> 00:14:01.000
+então nós vamos manter exatamente dessa forma.
+
+213
+00:14:01.000 --> 00:14:04.000
+Nós estamos prontos agora para receber o nosso output
+
+214
+00:14:04.000 --> 00:14:07.000
+fazendo uma chamada Asynchronous Mediator,
+
+215
+00:14:07.000 --> 00:14:08.000
+chamando o método Send,
+
+216
+00:14:08.000 --> 00:14:12.000
+passando o input que nós acabamos de gerar.
+
+217
+00:14:12.000 --> 00:14:13.000
+Ótimo.
+
+218
+00:14:13.000 --> 00:14:16.000
+E agora nós queremos verificar que
+
+219
+00:14:16.000 --> 00:14:19.000
+o output, ele não é nulo,
+
+220
+00:14:19.000 --> 00:14:22.000
+não pode ser nulo, not be null.
+
+221
+00:14:22.000 --> 00:14:23.000
+Ótimo.
+
+222
+00:14:24.000 --> 00:14:28.000
+Os nossos itens, os itens retornados,
+
+223
+00:14:28.000 --> 00:14:30.000
+também não podem ser nulos.
+
+224
+00:14:30.000 --> 00:14:32.000
+Nós podemos fazer aqui uma,
+
+225
+00:14:32.000 --> 00:14:36.000
+como o próprio Fluent está nos sugerindo,
+
+226
+00:14:36.000 --> 00:14:38.000
+nós podemos encadear dessa forma aqui.
+
+227
+00:14:38.000 --> 00:14:40.000
+Mas vamos manter o mesmo padrão,
+
+228
+00:14:40.000 --> 00:14:41.000
+colocando linha a linha aqui,
+
+229
+00:14:41.000 --> 00:14:44.000
+que eu acho que às vezes pode até ficar um pouco mais organizado,
+
+230
+00:14:44.000 --> 00:14:46.000
+mas é questão de gosto.
+
+231
+00:14:46.000 --> 00:14:50.000
+O output, agora nós vamos fazer um assert no CurrentPage.
+
+232
+00:14:50.000 --> 00:14:54.000
+CurrentPage, e aqui ele deve ser igual ao
+
+233
+00:14:54.000 --> 00:14:57.000
+Page que nós estamos passando.
+
+234
+00:14:57.000 --> 00:14:58.000
+Porque?
+
+235
+00:14:58.000 --> 00:15:00.000
+Bom, se nós estamos pedindo pela página 2,
+
+236
+00:15:00.000 --> 00:15:02.000
+então o CurrentPage deve ser exatamente 2.
+
+237
+00:15:02.000 --> 00:15:04.000
+Não faz sentido retornar a página 3
+
+238
+00:15:04.000 --> 00:15:07.000
+se nós estamos pedindo a página 2.
+
+239
+00:15:07.000 --> 00:15:09.000
+Nós vamos ter aqui uma outra verificação,
+
+240
+00:15:09.000 --> 00:15:11.000
+que será agora no PerPage.
+
+241
+00:15:11.000 --> 00:15:14.000
+Esse cara aqui deve ser igual ao PerPage,
+
+242
+00:15:14.000 --> 00:15:16.000
+também que nós estamos passando como parâmetro.
+
+243
+00:15:16.000 --> 00:15:20.000
+Não faz sentido nós termos um valor diferente.
+
+244
+00:15:20.000 --> 00:15:23.000
+Nós vamos verificar agora o total.
+
+245
+00:15:23.000 --> 00:15:25.000
+Como eu já expliquei,
+
+246
+00:15:25.000 --> 00:15:29.000
+como eu já expliquei para você um pouco mais cedo,
+
+247
+00:15:29.000 --> 00:15:30.000
+um pouco antes,
+
+248
+00:15:30.000 --> 00:15:35.000
+que deve ser igual ao ExpectedTotalCount.
+
+249
+00:15:35.000 --> 00:15:37.000
+Isso.
+
+250
+00:15:37.000 --> 00:15:43.000
+E agora nós vamos verificar se o nosso ItemsCount
+
+251
+00:15:43.000 --> 00:15:48.000
+ele é exatamente igual ao ExpectedItemsCount.
+
+252
+00:15:48.000 --> 00:15:51.000
+Ou nós podemos fazer o seguinte também, né?
+
+253
+00:15:51.000 --> 00:15:53.000
+Nós temos uma outra abordagem aqui que é
+
+254
+00:15:53.000 --> 00:15:56.000
+ShouldHaveCount.
+
+255
+00:15:56.000 --> 00:15:58.000
+Acho que fica um pouco melhor dessa forma aqui,
+
+256
+00:15:58.000 --> 00:16:00.000
+então nós vamos manter dessa forma.
+
+257
+00:16:00.000 --> 00:16:02.000
+Ótimo, nós já temos todas essas verificações,
+
+258
+00:16:02.000 --> 00:16:05.000
+porém nós precisamos também verificar
+
+259
+00:16:05.000 --> 00:16:08.000
+se os itens retornados possuem as propriedades corretas, né?
+
+260
+00:16:08.000 --> 00:16:11.000
+Nós precisamos verificar se, de fato,
+
+261
+00:16:11.000 --> 00:16:13.000
+o que está sendo retornado são as informações
+
+262
+00:16:13.000 --> 00:16:16.000
+que foram salvas lá no nosso ElasticSearch.
+
+263
+00:16:16.000 --> 00:16:17.000
+Então vamos lá.
+
+264
+00:16:17.000 --> 00:16:19.000
+Para isso nós precisamos fazer um forEach
+
+265
+00:16:19.000 --> 00:16:20.000
+aqui em todos os nossos itens.
+
+266
+00:16:20.000 --> 00:16:25.000
+Portanto, forEach var outputItem
+
+267
+00:16:25.000 --> 00:16:27.000
+em outputItems.
+
+268
+00:16:27.000 --> 00:16:29.000
+E aqui nós vamos verificar
+
+269
+00:16:29.000 --> 00:16:32.000
+qual que é o item esperado.
+
+270
+00:16:32.000 --> 00:16:34.000
+Para isso nós vamos ter uma variável expected
+
+271
+00:16:34.000 --> 00:16:41.000
+e nós teremos aqui examples first.
+
+272
+00:16:41.000 --> 00:16:43.000
+Vou colocar x aqui.
+
+273
+00:16:43.000 --> 00:16:48.000
+x id igual a outputItem id.
+
+274
+00:16:48.000 --> 00:16:50.000
+Então, o que nós estamos fazendo aqui é o seguinte,
+
+275
+00:16:50.000 --> 00:16:52.000
+nós estamos pegando esse item que foi retornado
+
+276
+00:16:52.000 --> 00:16:55.000
+pela nossa API, pelo nosso endpoint,
+
+277
+00:16:55.000 --> 00:16:58.000
+e nós estamos verificando se esse item existe
+
+278
+00:16:58.000 --> 00:17:00.000
+dentro da lista de exemplos.
+
+279
+00:17:00.000 --> 00:17:03.000
+Caso ele exista, retorne ele.
+
+280
+00:17:03.000 --> 00:17:06.000
+Para que dessa forma a gente consiga fazer a verificação
+
+281
+00:17:06.000 --> 00:17:08.000
+se, de fato, o outputItem corresponde
+
+282
+00:17:08.000 --> 00:17:10.000
+ao que nós estamos esperando,
+
+283
+00:17:10.000 --> 00:17:12.000
+ao que foi salvo lá no ElasticSearch.
+
+284
+00:17:12.000 --> 00:17:15.000
+E aqui basta nós fazermos o assert
+
+285
+00:17:15.000 --> 00:17:16.000
+de cada uma das propriedades.
+
+286
+00:17:16.000 --> 00:17:18.000
+Para nós não perdermos tempo, eu vou colar aqui.
+
+287
+00:17:18.000 --> 00:17:20.000
+Nós estamos verificando o name, description,
+
+288
+00:17:20.000 --> 00:17:23.000
+isActive e createdAt.
+
+289
+00:17:23.000 --> 00:17:26.000
+E é isso, nós já temos aqui a nossa implementação.
+
+290
+00:17:26.000 --> 00:17:28.000
+Porém, agora nós precisamos pensar nos exemplos
+
+291
+00:17:28.000 --> 00:17:30.000
+que nós gostaríamos de ter aqui.
+
+292
+00:17:30.000 --> 00:17:32.000
+Então, eu vou colocar alguns inline data aqui
+
+293
+00:17:32.000 --> 00:17:34.000
+para que a gente saiba
+
+294
+00:17:34.000 --> 00:17:36.000
+o que nós vamos testar de fato,
+
+295
+00:17:36.000 --> 00:17:39.000
+os cenários interessantes para nós testarmos.
+
+296
+00:17:39.000 --> 00:17:40.000
+O primeiro deles será o seguinte,
+
+297
+00:17:40.000 --> 00:17:43.000
+nós teremos uma busca pelo item action.
+
+298
+00:17:44.000 --> 00:17:45.000
+Nós vamos ter essa busca
+
+299
+00:17:45.000 --> 00:17:47.000
+e nós queremos a página 1,
+
+300
+00:17:47.000 --> 00:17:50.000
+nós queremos 5 itens por página.
+
+301
+00:17:50.000 --> 00:17:52.000
+E, nesse caso, nós esperamos
+
+302
+00:17:52.000 --> 00:17:54.000
+que a quantidade de itens retornadas
+
+303
+00:17:54.000 --> 00:17:58.000
+seja exatamente 1,
+
+304
+00:17:58.000 --> 00:18:00.000
+porque nós temos somente um action
+
+305
+00:18:00.000 --> 00:18:02.000
+aqui nas nossas categorias.
+
+306
+00:18:02.000 --> 00:18:04.000
+E o total também vai ser 1.
+
+307
+00:18:04.000 --> 00:18:06.000
+Então, tanto o tamanho da listaItems
+
+308
+00:18:06.000 --> 00:18:09.000
+quanto a propriedade total serão iguais a 1.
+
+309
+00:18:09.000 --> 00:18:11.000
+Vamos para um outro cenário.
+
+310
+00:18:11.000 --> 00:18:13.000
+Vamos ter aqui um inline data.
+
+311
+00:18:13.000 --> 00:18:15.000
+Nós vamos passar agora horror.
+
+312
+00:18:17.000 --> 00:18:19.000
+E nós teremos...
+
+313
+00:18:20.000 --> 00:18:22.000
+Nós queremos receber a página 1.
+
+314
+00:18:22.000 --> 00:18:25.000
+Nós teremos também 5 itens por página.
+
+315
+00:18:25.000 --> 00:18:28.000
+E aqui nós vamos ter 5...
+
+316
+00:18:28.000 --> 00:18:31.000
+Na verdade, 3 itens sendo retornados na nossa lista
+
+317
+00:18:31.000 --> 00:18:36.000
+e um total de 3 itens em todo o nosso índice
+
+318
+00:18:36.000 --> 00:18:38.000
+lá no Elasticsearch, beleza?
+
+319
+00:18:38.000 --> 00:18:40.000
+Por enquanto, esses cenários aqui são bem simples.
+
+320
+00:18:40.000 --> 00:18:42.000
+Agora nós teremos um outro caso
+
+321
+00:18:42.000 --> 00:18:44.000
+para o horror também.
+
+322
+00:18:44.000 --> 00:18:46.000
+Porém, agora nós queremos a página 2.
+
+323
+00:18:46.000 --> 00:18:48.000
+E nós queremos 5 itens por página.
+
+324
+00:18:48.000 --> 00:18:52.000
+Porém, como nós só temos 3 itens lá no Elasticsearch,
+
+325
+00:18:52.000 --> 00:18:54.000
+nós não receberemos nada de volta, tá?
+
+326
+00:18:54.000 --> 00:18:56.000
+O total vai vir como 3,
+
+327
+00:18:56.000 --> 00:18:59.000
+ou seja, existem 3 documentos salvos no Elasticsearch.
+
+328
+00:18:59.000 --> 00:19:01.000
+Porém, a página 2 não possui nenhum documento
+
+329
+00:19:01.000 --> 00:19:04.000
+porque nós esperamos 5 itens por página, beleza?
+
+330
+00:19:04.000 --> 00:19:06.000
+Agora nós teremos um sci-fi.
+
+331
+00:19:06.000 --> 00:19:08.000
+Vamos colocar o sci-fi aqui.
+
+332
+00:19:10.000 --> 00:19:12.000
+Nós vamos agora...
+
+333
+00:19:12.000 --> 00:19:14.000
+Página 1, 5 itens por página.
+
+334
+00:19:14.000 --> 00:19:17.000
+Nós teremos 4 itens sendo retornados.
+
+335
+00:19:17.000 --> 00:19:20.000
+São essas 4 linhas aqui, essas 4 categorias.
+
+336
+00:19:20.000 --> 00:19:22.000
+Um total de 4 itens.
+
+337
+00:19:22.000 --> 00:19:24.000
+Vamos duplicar essa linha.
+
+338
+00:19:24.000 --> 00:19:27.000
+Nós teremos agora a página 1 também.
+
+339
+00:19:27.000 --> 00:19:29.000
+Nós queremos a página 1, porém, agora nós queremos
+
+340
+00:19:29.000 --> 00:19:31.000
+simplesmente 2 itens por página.
+
+341
+00:19:31.000 --> 00:19:33.000
+Dessa forma, nós teremos 2 itens sendo retornados
+
+342
+00:19:33.000 --> 00:19:35.000
+aqui na lista de items.
+
+343
+00:19:35.000 --> 00:19:38.000
+Porém, 4 itens totais.
+
+344
+00:19:38.000 --> 00:19:40.000
+Nós vamos duplicar esse cenário aqui.
+
+345
+00:19:40.000 --> 00:19:42.000
+E agora, ao invés da página 1,
+
+346
+00:19:42.000 --> 00:19:44.000
+nós queremos a página 2.
+
+347
+00:19:44.000 --> 00:19:46.000
+E ao invés de termos 2 itens por página,
+
+348
+00:19:46.000 --> 00:19:48.000
+nós teremos 3 itens.
+
+349
+00:19:48.000 --> 00:19:50.000
+Dessa forma, nós vamos receber exatamente
+
+350
+00:19:50.000 --> 00:19:52.000
+1 item na página 1.
+
+351
+00:19:52.000 --> 00:19:53.000
+Na página 2, melhor dizendo.
+
+352
+00:19:53.000 --> 00:19:55.000
+Na página 1, nós teríamos 3 itens.
+
+353
+00:19:55.000 --> 00:19:57.000
+E como nós temos 4 itens aqui no total,
+
+354
+00:19:57.000 --> 00:20:00.000
+a página 2 vem com 1 item somente.
+
+355
+00:20:00.000 --> 00:20:02.000
+Beleza, vamos duplicar.
+
+356
+00:20:03.000 --> 00:20:05.000
+E vamos colocar agora um cenário
+
+357
+00:20:05.000 --> 00:20:07.000
+em que nós não teremos nenhum registro, né?
+
+358
+00:20:07.000 --> 00:20:09.000
+Vamos colocar um OTHERS.
+
+359
+00:20:09.000 --> 00:20:11.000
+Nós não temos aqui nenhuma categoria
+
+360
+00:20:11.000 --> 00:20:13.000
+que possui OTHERS no name.
+
+361
+00:20:13.000 --> 00:20:15.000
+Que possui...
+
+362
+00:20:15.000 --> 00:20:19.000
+Isso, que possui OTHERS.
+
+363
+00:20:19.000 --> 00:20:20.000
+Às vezes a gente confunde, né?
+
+364
+00:20:20.000 --> 00:20:22.000
+Falando inglês, falando português.
+
+365
+00:20:22.000 --> 00:20:25.000
+Mas beleza, acho que deu para entender.
+
+366
+00:20:25.000 --> 00:20:27.000
+Nós vamos colocar aqui a página 1.
+
+367
+00:20:27.000 --> 00:20:29.000
+Nós vamos ter 5 itens por página.
+
+368
+00:20:29.000 --> 00:20:31.000
+Nós não teremos nenhum item retornado.
+
+369
+00:20:31.000 --> 00:20:34.000
+E o total será 0 também.
+
+370
+00:20:34.000 --> 00:20:38.000
+Por fim, nós teremos aqui o teste com robots.
+
+371
+00:20:40.000 --> 00:20:42.000
+E aqui nós queremos a página 1.
+
+372
+00:20:42.000 --> 00:20:43.000
+5 itens por página.
+
+373
+00:20:43.000 --> 00:20:45.000
+Nós teremos 1 item retornado.
+
+374
+00:20:45.000 --> 00:20:48.000
+E a propriedade total também será 1.
+
+375
+00:20:48.000 --> 00:20:50.000
+E beleza, eu acho que nós já temos aqui vários cenários.
+
+376
+00:20:50.000 --> 00:20:52.000
+Caso você ache que faz sentido
+
+377
+00:20:52.000 --> 00:20:54.000
+colocar outros cenários aqui.
+
+378
+00:20:54.000 --> 00:20:56.000
+Nós temos várias possibilidades de teste
+
+379
+00:20:56.000 --> 00:20:57.000
+para esse search category.
+
+380
+00:20:57.000 --> 00:20:58.000
+Fique à vontade.
+
+381
+00:20:58.000 --> 00:20:59.000
+Coloque os cenários.
+
+382
+00:20:59.000 --> 00:21:02.000
+E na próxima aula nós testaremos a ordenação.
+
+383
+00:21:02.000 --> 00:21:04.000
+A ordenação é um pouquinho mais complicada.
+
+384
+00:21:04.000 --> 00:21:08.000
+Porém, é bastante interessante e bastante útil.
+
+385
+00:21:08.000 --> 00:21:10.000
+Espero você na nossa próxima aula.
+

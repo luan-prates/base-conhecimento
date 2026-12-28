@@ -1,0 +1,82 @@
+WEBVTT
+
+1
+00:00:00.610 --> 00:00:29.190
+Olá pessoal, sejam muito bem-vindos a mais uma aula aqui do nosso curso. E hoje nós iremos de fato implementar o endpoint de criação de vídeo, uma vez que todos os testes end-to-end para a criação de vídeo já foram definidos. Então o primeiro passo aqui que nós temos que executar é adicionar um novo controller no nosso projeto de API. E esse controller nós chamaremos de VideosController. Esse VideosController, pessoal, ele precisa herdar de Controller.base.
+
+2
+00:00:29.930 --> 00:00:57.690
+E nós precisamos definir aqui algumas annotations, dizendo que essa classe é uma APIController e dizendo também que a rota para todos os endpoints aqui desse controller é o próprio nome do controller. Vou colocar aqui o controller. E dessa forma, quando nós precisarmos chamar algum dos endpoints do videosController, nós chamaremos através da rota videos. Beleza? Nós precisamos também definir aqui uma variável
+
+3
+00:00:58.120 --> 00:01:27.160
+Na verdade é uma propriedade privada do tipo IMediator chamada Mediator. Essa propriedade pode ser ReadOnly porque nós iremos recebê-la através do construtor. Nós não precisamos atribuir nenhum outro valor a ela a partir do momento da criação do controller. Nós podemos transformar esse construtor aqui no ExpressionBody, certo? Beleza, já temos aqui as configurações iniciais do nosso controller.
+
+4
+00:01:27.730 --> 00:01:54.210
+Em seguida nós iremos criar aqui um método assíncrono que retorna um IActionResult chamado createVideo. E que nós iremos receber como parâmetro do body da requisição, por isso nós vamos informar fromBody, um createVideoAPIInput, que nós chamaremos de request. Nós também receberemos um cancellationToken,
+
+5
+00:01:56.170 --> 00:02:24.140
+E aqui nós precisamos informar que esse método é um endpoint. Um endpoint que, por sua vez, é do método POST. Então, para nós chamarmos esse endpoint, nós precisamos utilizar o método POST do HTTP. E nós também precisamos definir aqui quais são os tipos de retorno desse endpoint. Nós vamos dizer que esse endpoint produz um response type do tipo API response, certo?
+
+6
+00:02:24.620 --> 00:02:52.730
+API Response Video Model Output e o status code de resposta para esse caso seria 201, que é o de criação. Sempre que nós estamos criando um recurso, nós retornamos o status code 201, que informa que o recurso foi criado. Nós vamos dizer também que esse endpoint, caso o usuário
+
+7
+00:02:53.950 --> 00:03:21.150
+Passe algum dado inválido no formato incorreto, ele pode retornar um status code. status codes 400, pede o request. Esse endpoint também pode produzir um response type 422. Quando for 422, nós estaremos retornando um problem details que, inclusive,
+
+8
+00:03:21.970 --> 00:03:50.210
+Temos aí cenário de teste para esse caso. Problem Details. E Status Codes 422 Unprocessable Entity. Perfeito, né pessoal? Bom, e agora para nós chamarmos o nosso use case, nós precisamos transformar esse request, que é um Create Video API Input, que nós definimos aí em uma das últimas aulas. Aqui mesmo no projeto de API, na pasta API Models, Create Video API Input.
+
+9
+00:03:50.760 --> 00:04:20.500
+Porém, o nosso useCase não espera esse CreateVideoApiInput. Ele espera um CreateVideoInput. Então, nós precisamos fazer essa transformação, esse mapeamento. Certo? Então, aqui, para facilitar, eu vou criar, na própria classe CreateVideoApiInput, um novo método. Na verdade, vou adicionar aqui o primeiro método, porque nós ainda não temos nenhum método dentro dessa classe. Esse método vai retornar um CreateVideoInput.
+
+10
+00:04:21.630 --> 00:04:50.330
+Nós chamaremos ele de toCreateView. Nós não iremos aqui receber nenhum argumento. O que nós iremos retornar é um novo createVideoInput, certo? Eu vou deixar assim por enquanto, só pra nós darmos uma olhada aqui no controller como nós utilizaremos esse método, e é bem simples. Nós vamos transformar então o nosso request em createVideoInput. Beleza.
+
+11
+00:04:50.860 --> 00:05:20.560
+E agora, tendo esse input, nós podemos chamar o nosso Mediator. Nós vamos aqui chamar o Mediator e vamos enviar esse input passando o nosso Cancellation Token também. E é isso, pessoal. O nosso Use Case já foi chamado, nós já temos o Output. Agora nós vamos retornar no CreatedAtAction. Aqui nós iremos passar o nome do nosso método. Name of CreateVideo.
+
+12
+00:05:22.650 --> 00:05:51.640
+Agora nós iremos passar o ID, o ID do nosso output. Também define a rota, né, para o nosso GET. Se eu quiser obter os detalhes desse vídeo que nós acabamos de criar, basta eu chamar aqui a mesma rota, porém adicionando o ID do vídeo. Output.id. E agora nós precisamos de fato retornar o nosso API Response.
+
+13
+00:05:53.010 --> 00:06:22.670
+é o response de videoModelOutput passando o nosso output porém nós não podemos esquecer aqui dar um await no nosso send uma vez que esse send ele é assíncrono ele retorna uma task perfeito pessoal então o nosso método para criação de vídeo nosso endpoint já foi criado agora nós vamos aqui definir o método toCreateVideoInput e que basta nós instanciarmos essa classe nós vamos passar o título
+
+14
+00:06:23.310 --> 00:06:50.630
+Nós vamos passar a descrição, o ano de lançamento, se está aberto, se foi publicado, a duração. Vamos passar também o Rating, porém o Rating aqui é uma String, por isso nós precisamos converter para o enum. Beleza? Nós iremos passar as categorias, então, CategoriesId, AsReadOnly, uma vez que o nosso input espera uma lista read-only.
+
+15
+00:06:51.930 --> 00:07:19.980
+Agora nós temos os gêneros. Vamos passar também como read-only. E a mesma coisa para cast-members. id as read-only. Poderíamos passar aqui as demais propriedades, porém, como nós estamos criando somente o vídeo com as propriedades básicas e sem as mídias, de fato, nós não iremos informá-las aqui. Até porque elas têm valores de full atribuído, que é o null.
+
+16
+00:07:20.650 --> 00:07:48.790
+Bom, temos aqui algumas reclamações do computador, né? Dizendo que esse title aqui, ele pode ser nulo. E o nosso createVideoInput está esperando nulo. Porém, na verdade ele pode esperar nulo, já que nós temos essa validação lá no nosso domínio, né? Nós temos a validação aqui de todas as classes do nosso domínio. Portanto, se o usuário não informar o título, nós teremos uma exceção no momento de validar o nosso domínio. Bom, title e description é nulo.
+
+17
+00:07:49.170 --> 00:08:17.140
+Eu acho que é isso. Vamos verificar aqui o que mais... Temos aqui... Ratings, né? CardRating, então nós vamos aqui no método toRating e dizer que esse RatingString aqui, ele também pode ser nulo. E se for nulo, ele vai cair aqui dentro do caso default e vai lançar uma exceção, o que é de fato o que nós esperamos. Beleza, e agora nós temos aqui os catégores
+
+18
+00:08:17.680 --> 00:08:46.670
+genris e castmembers que de fato podem ser nulos, então nós vamos colocar aqui o nullable. Beleza, pessoal, agora nós vamos dar um build na solution. Vamos verificar se tudo está compilando. Todos os projetos compilam. Perfeito. Compilação executada com sucesso e agora é a hora da verdade. Nós precisamos verificar se os nossos testes estão passando. Estou aqui com o Docker Compose rodando.
+
+19
+00:08:47.310 --> 00:09:17.260
+todos os nossos containers. Já havia feito um teste aqui anteriormente. É por isso que nós temos aqui no nosso teste Explorer. Os testes passaram, mas é porque eu fiz esse teste anteriormente. E nós vamos executar novamente agora. Então vamos lá. Vamos dar um run. Vamos esperar que o projeto seja compilado. Vamos esperar que todos os testes rodem. Beleza.
+
+20
+00:09:18.490 --> 00:09:32.840
+Bom pessoal, todos os nossos cinco testes passaram. Então tudo está funcionando perfeitamente como nós esperávamos. A partir da próxima aula nós começaremos a trabalhar com a listagem de vídeos. Espero que vocês tenham gostado. Vejo vocês na próxima aula.
+

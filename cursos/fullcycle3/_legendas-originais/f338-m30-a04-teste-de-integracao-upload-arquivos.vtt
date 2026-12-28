@@ -1,0 +1,754 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.000
+Embora que nesse caso eu acabei seguindo um ciclo diferente, o que é que nós vamos fazer agora?
+
+2
+00:00:04.000 --> 00:00:07.000
+A gente vai fazer o nosso teste. Então é importante fazer um teste, um teste de migração,
+
+3
+00:00:07.000 --> 00:00:11.000
+para validar que essa nossa class, nossa FileStore, que é o nosso serviço aqui,
+
+4
+00:00:11.000 --> 00:00:13.000
+ele realmente está funcionando como a gente espera.
+
+5
+00:00:14.000 --> 00:00:18.000
+Então, vamos escrever com a class de teste para a gente testar as funcionalidades dele,
+
+6
+00:00:18.000 --> 00:00:21.000
+no caso o metastore e o metodelete.
+
+7
+00:00:21.000 --> 00:00:23.000
+Então o que a gente precisa testar aqui?
+
+8
+00:00:23.000 --> 00:00:27.000
+Vou dar um Ctrl J para abrir o nosso terminal, vou dar aqui um comando
+
+9
+00:00:27.000 --> 00:00:31.000
+php, artisan, make, dois pontos, teste.
+
+10
+00:00:31.000 --> 00:00:38.000
+Onde esse teste nosso vai ficar? Vai ficar dentro de app, services,
+
+11
+00:00:38.000 --> 00:00:41.000
+aí eu poderia, se eu tivesse vários serviços aqui, aí eu poderia subdividir,
+
+12
+00:00:41.000 --> 00:00:44.000
+service storage, no caso aqui está bem fácil, então eu vou chamar de simplesmente
+
+13
+00:00:44.000 --> 00:00:48.000
+file, storage, teste.
+
+14
+00:00:48.000 --> 00:00:50.000
+Tirou um teste de integração mesmo.
+
+15
+00:00:51.000 --> 00:00:54.000
+Vamos conferir aqui, ele foi criado,
+
+16
+00:00:54.000 --> 00:01:00.000
+testes, feature, app, services, perfeito.
+
+17
+00:01:00.000 --> 00:01:04.000
+O mspace está correto, então nele a gente vai trabalhar o nosso teste.
+
+18
+00:01:04.000 --> 00:01:11.000
+E nesse teste aqui, eu vou testar primeiramente o store, vou chamar de teste store.
+
+19
+00:01:13.000 --> 00:01:18.000
+E como que a gente testa esse cara? Primeiramente, eu preciso ter um arquivo.
+
+20
+00:01:18.000 --> 00:01:21.000
+Então como que a gente trabalha com arquivos aqui no larval?
+
+21
+00:01:21.000 --> 00:01:24.000
+O larval já tem algo que gera arquivos para a gente de forma fake,
+
+22
+00:01:24.000 --> 00:01:30.000
+a gente utiliza justamente aquela upload file, cuidado onde você importa ele aqui,
+
+23
+00:01:30.000 --> 00:01:34.000
+aí você passa um fake, para criar um arquivo fake,
+
+24
+00:01:34.000 --> 00:01:36.000
+e nesse fake a gente pode passar várias informações.
+
+25
+00:01:36.000 --> 00:01:39.000
+Então temos aqui o create, eu posso passar o nome do arquivo,
+
+26
+00:01:39.000 --> 00:01:44.000
+por exemplo, vou criar um arquivo chamado video.mp4,
+
+27
+00:01:45.000 --> 00:01:49.000
+posso passar um tamanho, o default é 0, vou passar um tamanho de 1,
+
+28
+00:01:49.000 --> 00:01:54.000
+para ter um arquivo bem enxuto, para deixar o nosso tipo aqui bem tranquilo,
+
+29
+00:01:54.000 --> 00:01:58.000
+e por último o mimetype, no caso vou deixar video.mp4.
+
+30
+00:01:58.000 --> 00:02:02.000
+Perfeito, então nós temos aqui um arquivo fake, um arquivo temporário,
+
+31
+00:02:02.000 --> 00:02:06.000
+smackd fakefile, perfeito.
+
+32
+00:02:06.000 --> 00:02:08.000
+Então agora o que a gente vai fazer?
+
+33
+00:02:08.000 --> 00:02:11.000
+Eu vou criar uma instância do nosso Firestore, ele já criou isso para mim,
+
+34
+00:02:12.000 --> 00:02:14.000
+meio que magicamente,
+
+35
+00:02:20.000 --> 00:02:23.000
+e aqui agora eu vou chamar o nosso método store,
+
+36
+00:02:28.000 --> 00:02:31.000
+estou passando o path e o fakefile,
+
+37
+00:02:31.000 --> 00:02:33.000
+mas aqui eu percebo que estou passando o próprio fakefile,
+
+38
+00:02:33.000 --> 00:02:36.000
+mas esse fakefile é o tipo do larval,
+
+39
+00:02:36.000 --> 00:02:38.000
+então eu nunca vou trabalhar com o tipo do larval,
+
+40
+00:02:38.000 --> 00:02:40.000
+então o que a gente vai ter aqui?
+
+41
+00:02:40.000 --> 00:02:42.000
+A gente vai ter no final das contas um files,
+
+42
+00:02:42.000 --> 00:02:45.000
+e aqui eu vou estar pegando, por exemplo, um arquivo chamado video,
+
+43
+00:02:45.000 --> 00:02:47.000
+que é um arquivo que a gente recebeu do usuário,
+
+44
+00:02:47.000 --> 00:02:49.000
+que veio do frontend e etc.
+
+45
+00:02:49.000 --> 00:02:52.000
+Então eu no final das contas vou ter algo desse tipo,
+
+46
+00:02:52.000 --> 00:02:55.000
+isso daqui a gente tem aquele formato de array que eu mostrei lá no início,
+
+47
+00:02:55.000 --> 00:03:00.000
+então no final eu vou ter aqui um file,
+
+48
+00:03:02.000 --> 00:03:06.000
+e agora eu vou preencher isso aqui com os valores desse nosso fakefile,
+
+49
+00:03:06.000 --> 00:03:09.000
+ele completou aqui para mim, vamos ver se está certo,
+
+50
+00:03:09.000 --> 00:03:11.000
+se estiver certo já facilitou bastante.
+
+51
+00:03:11.000 --> 00:03:14.000
+Então tempName já pegou aqui nosso próprio fakefile,
+
+52
+00:03:14.000 --> 00:03:17.000
+ele completa o getPath, ele tem esse método getPath,
+
+53
+00:03:17.000 --> 00:03:23.000
+importante caso você nunca tenha trabalhado com esse tipo de fazer teste de arquivos no larval,
+
+54
+00:03:23.000 --> 00:03:25.000
+você faça um dump,
+
+55
+00:03:25.000 --> 00:03:27.000
+eu convido você a fazer um dump desse cara daqui,
+
+56
+00:03:27.000 --> 00:03:29.000
+para saber o que tem nele,
+
+57
+00:03:29.000 --> 00:03:31.000
+então estou passando o tempName,
+
+58
+00:03:31.000 --> 00:03:33.000
+o getPath, estou passando o name,
+
+59
+00:03:33.000 --> 00:03:36.000
+getClient original name, tem outro método que faz a mesma coisa,
+
+60
+00:03:36.000 --> 00:03:39.000
+que é o getName,
+
+61
+00:03:39.000 --> 00:03:41.000
+getFileName,
+
+62
+00:03:41.000 --> 00:03:43.000
+getBaseName, ainda vai dar na mesma,
+
+63
+00:03:43.000 --> 00:03:45.000
+o tipo, estou pegando o tipo original,
+
+64
+00:03:45.000 --> 00:03:47.000
+que no caso vai ser um vídeo mp4,
+
+65
+00:03:47.000 --> 00:03:49.000
+embora no teste aqui, no final das contas,
+
+66
+00:03:49.000 --> 00:03:51.000
+o tipo pouco importa para mim,
+
+67
+00:03:51.000 --> 00:03:53.000
+até mesmo porque a nossa classe de FireStorage,
+
+68
+00:03:53.000 --> 00:03:56.000
+ela vai fazer upload de arquivos independente do tipo,
+
+69
+00:03:56.000 --> 00:03:58.000
+então se eu mando imagem ela vai fazer,
+
+70
+00:03:58.000 --> 00:04:00.000
+então se a responsabilidade dele é fazer upload de arquivos,
+
+71
+00:04:00.000 --> 00:04:02.000
+independente do que chega para ele.
+
+72
+00:04:02.000 --> 00:04:04.000
+Estou mandando o erro,
+
+73
+00:04:04.000 --> 00:04:06.000
+são basicamente as 4 informações que eu preciso,
+
+74
+00:04:06.000 --> 00:04:08.000
+as 4 informações que eu utilizo aqui,
+
+75
+00:04:08.000 --> 00:04:10.000
+para converter de volta,
+
+76
+00:04:10.000 --> 00:04:12.000
+o arquivo puro do PHP,
+
+77
+00:04:12.000 --> 00:04:14.000
+para o tipo uploadFile.
+
+78
+00:04:14.000 --> 00:04:16.000
+Beleza?
+
+79
+00:04:16.000 --> 00:04:18.000
+E agora aqui no final a gente passa o nosso,
+
+80
+00:04:18.000 --> 00:04:20.000
+olha aí, é um array,
+
+81
+00:04:20.000 --> 00:04:22.000
+isso que me retorna um path,
+
+82
+00:04:22.000 --> 00:04:24.000
+aí tem várias formas,
+
+83
+00:04:24.000 --> 00:04:26.000
+de a gente testar isso daqui,
+
+84
+00:04:26.000 --> 00:04:28.000
+tem o próprio teste aqui do larval,
+
+85
+00:04:28.000 --> 00:04:30.000
+esse aqui,
+
+86
+00:04:30.000 --> 00:04:32.000
+do próprio storage, posso importar aqui o meu storage,
+
+87
+00:04:32.000 --> 00:04:34.000
+e tem aqui um assert,
+
+88
+00:04:34.000 --> 00:04:36.000
+existe o FireStorage, ele vai verificar se existe,
+
+89
+00:04:36.000 --> 00:04:38.000
+no caso que eu pego o path,
+
+90
+00:04:40.000 --> 00:04:42.000
+vou chamar de FilePath,
+
+91
+00:04:42.000 --> 00:04:44.000
+porque onde que o path vai armazenar esse arquivo?
+
+92
+00:04:44.000 --> 00:04:46.000
+FilePath.
+
+93
+00:04:46.000 --> 00:04:48.000
+Então se existir esse arquivo aqui,
+
+94
+00:04:48.000 --> 00:04:50.000
+vai passar pelo teste,
+
+95
+00:04:50.000 --> 00:04:52.000
+ou seja, fez o upload certinho e está tudo certo.
+
+96
+00:04:52.000 --> 00:04:54.000
+Antes de
+
+97
+00:04:54.000 --> 00:04:56.000
+rodar esse teste aqui,
+
+98
+00:04:56.000 --> 00:04:58.000
+quero mostrar aqui também a dinâmica de configurações
+
+99
+00:04:58.000 --> 00:05:00.000
+já arquivos do larval, por enquanto a gente vai deixar as configurações
+
+100
+00:05:00.000 --> 00:05:02.000
+de full.
+
+101
+00:05:02.000 --> 00:05:04.000
+Vamos olhar aqui dentro de configs, nós temos o nosso
+
+102
+00:05:04.000 --> 00:05:06.000
+filesystems.p2p
+
+103
+00:05:06.000 --> 00:05:08.000
+e nele,
+
+104
+00:05:08.000 --> 00:05:10.000
+temos todas as configurações, então veja que de full,
+
+105
+00:05:10.000 --> 00:05:12.000
+ele já pega uma variável de ambiente chamada filesystems.disk,
+
+106
+00:05:12.000 --> 00:05:14.000
+o valor de full é local,
+
+107
+00:05:14.000 --> 00:05:16.000
+essa variável existe aqui no nosso .inv,
+
+108
+00:05:18.000 --> 00:05:20.000
+.eu e .inv, aqui,
+
+109
+00:05:20.000 --> 00:05:22.000
+filedisks,
+
+110
+00:05:22.000 --> 00:05:24.000
+aqui em teste que eu fiz estava
+
+111
+00:05:24.000 --> 00:05:26.000
+Google Cloud Service, então local,
+
+112
+00:05:26.000 --> 00:05:28.000
+o valor de full,
+
+113
+00:05:28.000 --> 00:05:30.000
+então como está local,
+
+114
+00:05:30.000 --> 00:05:32.000
+ele vai pegar essa configuração aqui,
+
+115
+00:05:32.000 --> 00:05:34.000
+o driver local e o path
+
+116
+00:05:34.000 --> 00:05:36.000
+vai ser dentro do storage.path.app.
+
+117
+00:05:36.000 --> 00:05:38.000
+Por enquanto, como é um arquivo
+
+118
+00:05:38.000 --> 00:05:40.000
+que a gente simplesmente está fazendo upload,
+
+119
+00:05:40.000 --> 00:05:42.000
+eu quero simplesmente testar a dinâmica, isso aqui está mais do que ótimo.
+
+120
+00:05:42.000 --> 00:05:44.000
+Obviamente se eu quisesse achar aqui
+
+121
+00:05:44.000 --> 00:05:46.000
+barra vídeos, poderia, mas
+
+122
+00:05:46.000 --> 00:05:48.000
+não vai mudar muita coisa pra gente não.
+
+123
+00:05:48.000 --> 00:05:50.000
+Por enquanto vou deixar assim,
+
+124
+00:05:50.000 --> 00:05:52.000
+de full mesmo, só é importante saber que tem essas configurações
+
+125
+00:05:52.000 --> 00:05:54.000
+que a gente pode mudar e nós vamos mudar depois.
+
+126
+00:05:56.000 --> 00:05:58.000
+Então aqui está certo, percebe?
+
+127
+00:05:58.000 --> 00:06:00.000
+A gente criou um arquivo do tipo do Largo,
+
+128
+00:06:00.000 --> 00:06:02.000
+convertei-lo para o tipo puro do PHP,
+
+129
+00:06:02.000 --> 00:06:04.000
+mandou para o nosso file storage,
+
+130
+00:06:04.000 --> 00:06:06.000
+ele converte de novo para o tipo do Largo,
+
+131
+00:06:06.000 --> 00:06:08.000
+para fazer o upload de forma mais simples. Por que a gente fez
+
+132
+00:06:08.000 --> 00:06:10.000
+todo esse processo? Porque depois quando a gente
+
+133
+00:06:10.000 --> 00:06:12.000
+mudar simplesmente o driver, que hoje está
+
+134
+00:06:12.000 --> 00:06:14.000
+local para o Google Cloud Service,
+
+135
+00:06:14.000 --> 00:06:16.000
+já vai continuar funcionando
+
+136
+00:06:16.000 --> 00:06:18.000
+tudo normal, sem ter que mudar nada aqui.
+
+137
+00:06:18.000 --> 00:06:20.000
+Então a gente simplesmente muda o driver.
+
+138
+00:06:20.000 --> 00:06:22.000
+Esse é um ponto bem importante.
+
+139
+00:06:22.000 --> 00:06:24.000
+Para conferir se é realmente o upload,
+
+140
+00:06:24.000 --> 00:06:26.000
+a gente abre aqui o nosso storage,
+
+141
+00:06:26.000 --> 00:06:28.000
+vamos ver se ele vai fazer o upload,
+
+142
+00:06:28.000 --> 00:06:30.000
+vou deletar esse cloud,
+
+143
+00:06:30.000 --> 00:06:32.000
+vou fazer outro teste,
+
+144
+00:06:32.000 --> 00:06:34.000
+ele vai fazer o upload para dentro do storage,
+
+145
+00:06:34.000 --> 00:06:36.000
+app, vou deletar aqui.
+
+146
+00:06:38.000 --> 00:06:40.000
+Beleza, vamos rodar esse teste aqui,
+
+147
+00:06:40.000 --> 00:06:42.000
+ctrl-alt-e para rodar todos os testes do arquivo
+
+148
+00:06:42.000 --> 00:06:44.000
+e, olha, falhou.
+
+149
+00:06:44.000 --> 00:06:46.000
+É importante entender porque falhou.
+
+150
+00:06:46.000 --> 00:06:48.000
+Vou dar um ctrl-b aqui,
+
+151
+00:06:48.000 --> 00:06:50.000
+vamos ver,
+
+152
+00:06:50.000 --> 00:06:52.000
+é file not found.
+
+153
+00:06:54.000 --> 00:06:56.000
+Não encontrou o nosso arquivo.
+
+154
+00:06:56.000 --> 00:06:58.000
+Agora vamos ver porque, onde foi o erro,
+
+155
+00:06:58.000 --> 00:07:00.000
+o que de errado aqui está.
+
+156
+00:07:00.000 --> 00:07:02.000
+Para a gente conseguir
+
+157
+00:07:02.000 --> 00:07:04.000
+debugar aqui, eu vou começar
+
+158
+00:07:04.000 --> 00:07:06.000
+debugando aqui, vou dar um dump
+
+159
+00:07:06.000 --> 00:07:08.000
+nesse cara.
+
+160
+00:07:10.000 --> 00:07:12.000
+Rodo de novo, ctrl-alt-f.
+
+161
+00:07:12.000 --> 00:07:14.000
+Veja que não chegou o nosso dump,
+
+162
+00:07:14.000 --> 00:07:16.000
+então o erro está antes do dump.
+
+163
+00:07:16.000 --> 00:07:18.000
+Vou fazer um dump
+
+164
+00:07:18.000 --> 00:07:20.000
+nesse file aqui para ver como ficou.
+
+165
+00:07:20.000 --> 00:07:22.000
+Vamos encher de dump aqui.
+
+166
+00:07:22.000 --> 00:07:24.000
+Rodo de novo.
+
+167
+00:07:24.000 --> 00:07:26.000
+Opa!
+
+168
+00:07:26.000 --> 00:07:28.000
+TempName está errado.
+
+169
+00:07:28.000 --> 00:07:30.000
+Veja que pegou apenas o temp,
+
+170
+00:07:30.000 --> 00:07:32.000
+então a gente já sabe onde está o erro.
+
+171
+00:07:32.000 --> 00:07:34.000
+Porque o arquivo nunca está armazenado
+
+172
+00:07:34.000 --> 00:07:36.000
+neste path aqui.
+
+173
+00:07:36.000 --> 00:07:38.000
+Ele só pegou o path do arquivo,
+
+174
+00:07:38.000 --> 00:07:40.000
+mas o arquivo está dentro de
+
+175
+00:07:40.000 --> 00:07:42.000
+tempName.
+
+176
+00:07:46.000 --> 00:07:48.000
+Get,
+
+177
+00:07:48.000 --> 00:07:50.000
+então,
+
+178
+00:07:50.000 --> 00:07:52.000
+get,
+
+179
+00:07:56.000 --> 00:07:58.000
+getPath,
+
+180
+00:08:02.000 --> 00:08:04.000
+getPathName.
+
+181
+00:08:04.000 --> 00:08:06.000
+Vamos debugar de novo,
+
+182
+00:08:06.000 --> 00:08:08.000
+ctrl-alt-f.
+
+183
+00:08:08.000 --> 00:08:10.000
+Veja que agora já passou, então era um erro simples.
+
+184
+00:08:10.000 --> 00:08:12.000
+Posso remover nossos dumps.
+
+185
+00:08:12.000 --> 00:08:14.000
+E está passando,
+
+186
+00:08:14.000 --> 00:08:16.000
+veja que o nosso processo de upload
+
+187
+00:08:16.000 --> 00:08:18.000
+em si funcionou perfeitamente.
+
+188
+00:08:18.000 --> 00:08:20.000
+É isso que a gente precisa, e bora para a nossa próxima aula.
+

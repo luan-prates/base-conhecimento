@@ -1,0 +1,246 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.480
+mais uma vez de volta ao futuro para corrigir algo que passou batido aqui
+
+2
+00:00:04.480 --> 00:00:08.320
+é o seguinte, a gente fez uma melhoria neste módulo, uma correção
+
+3
+00:00:08.320 --> 00:00:12.240
+mas essa correção ela trouxe outros problemas que na hora acabei não pensando
+
+4
+00:00:12.240 --> 00:00:15.160
+depois só quando eu fui testar de novo que eu acabei pegando este erro que é o
+
+5
+00:00:15.160 --> 00:00:20.800
+seguinte, se a gente olhar aqui nossos eventos
+
+6
+00:00:20.800 --> 00:00:27.000
+então vemos aqui dentro de comandos, soli, comand, temos nosso comando aqui
+
+7
+00:00:27.080 --> 00:00:32.560
+tudo aqui está funcionando certinho, porém o que acontece, a gente está trabalhando com o nosso
+
+8
+00:00:32.560 --> 00:00:35.160
+bind, então a gente trabalhou com a versão de dependência, algo muito bom
+
+9
+00:00:35.160 --> 00:00:39.320
+algo que ajuda bastante, porque como a gente trabalhou em versão de dependência
+
+10
+00:00:39.320 --> 00:00:44.480
+eu simplesmente joguei a nossa interface, então se um dia eu precisar mudar o
+
+11
+00:00:44.480 --> 00:00:49.000
+package que está utilizando o nosso serviço mqp no caso ali, eu pego a mqp
+
+12
+00:00:49.000 --> 00:00:54.280
+basta simplesmente, eu simplesmente trocar o serviço e continua tudo ok aqui
+
+13
+00:00:54.280 --> 00:00:59.320
+porém, a gente está fazendo um bind disso daqui, se não me engano com singleton
+
+14
+00:00:59.320 --> 00:01:04.360
+enfim, não importa, como a gente está fazendo um bind disso, então o que acontece
+
+15
+00:01:04.360 --> 00:01:08.320
+como o gti, essa interface aqui nesse nosso comando
+
+16
+00:01:08.320 --> 00:01:12.600
+e por debaixo dos panos, ele está criando uma instância do nosso mqp interface
+
+17
+00:01:12.600 --> 00:01:18.200
+service, ele está chamando nosso método construtor, que é este daqui, nosso
+
+18
+00:01:18.200 --> 00:01:22.200
+construct, beleza, e aqui a gente aplicou aquela correção que quando estiver
+
+19
+00:01:22.200 --> 00:01:26.200
+rodando em console, ele faz um return, beleza, você já resolveu vários
+
+20
+00:01:26.200 --> 00:01:30.160
+problemas que a gente tinha, só que isso trouxe outros problemas, se a gente parar para pensar
+
+21
+00:01:30.160 --> 00:01:35.920
+este comando, que é o que a gente roda aqui, a gente roda ele com o reptmq
+
+22
+00:01:35.920 --> 00:01:40.960
+consumer, logo ele está rodando via callie, então ele está rodando via console
+
+23
+00:01:40.960 --> 00:01:46.240
+então ele vai dar um return aqui e não vai conectar no banco, então ele nunca vai
+
+24
+00:01:46.240 --> 00:01:49.160
+conectar aqui no banco, não no banco desculpa, não vai conectar no serviço
+
+25
+00:01:49.160 --> 00:01:54.880
+do reptmq, desse nosso serviço, então isso aqui traz um problema gigantesco para a gente
+
+26
+00:01:54.880 --> 00:01:59.600
+o que eu posso fazer? eu posso mudar totalmente minha estratégia, poderia não
+
+27
+00:01:59.600 --> 00:02:03.080
+utilizar o construtor, enfim, tem várias estratégias que poderia utilizar, eu vou
+
+28
+00:02:03.080 --> 00:02:06.320
+trabalhar da forma que eu acho mais simples aqui para a gente, para evitar dor de
+
+29
+00:02:06.320 --> 00:02:11.760
+cabeça, o que eu poderia fazer? eu poderia vir em cada método aqui, verificar se ele fez
+
+30
+00:02:11.760 --> 00:02:15.000
+aqui dentro da nossa instância, se não cria uma instância, você pode fazer um troll ou fazer
+
+31
+00:02:15.000 --> 00:02:21.240
+tentar conexão utilizando o singleton, o que a gente fez aqui, seria uma alternativa
+
+32
+00:02:21.240 --> 00:02:25.040
+uma alternativa interessante, de qualquer forma não posso utilizar mais esse
+
+33
+00:02:25.040 --> 00:02:30.200
+construtor, então o que eu vou mudar para, por exemplo, connexion
+
+34
+00:02:30.200 --> 00:02:33.360
+vou usar esse método de connexion, deixei ele como private, para ser chamado apenas
+
+35
+00:02:33.360 --> 00:02:37.000
+internamente, poderia ser também
+
+36
+00:02:38.000 --> 00:02:41.880
+não vou recomeçar a tornar em console, vou continuar utilizando o conceito de singleton
+
+37
+00:02:41.880 --> 00:02:49.160
+é importante para a gente, beleza, maravilha, então eu resolvo isso
+
+38
+00:02:49.160 --> 00:02:53.960
+porém agora, igual a gente está chamando aqui, vamos ver aqui, o que eu faço?
+
+39
+00:02:53.960 --> 00:03:00.120
+eu estou pegando aqui o nosso MQP e chamo o nosso consumer, porém quando eu chamo o
+
+40
+00:03:00.120 --> 00:03:06.160
+consumer, que é o que a gente tem aqui, eu não estou conectado
+
+41
+00:03:06.160 --> 00:03:11.280
+ainda, porque não passou no construtor, eu podia vir aqui e mudar a dinâmica
+
+42
+00:03:11.280 --> 00:03:18.800
+deste método, ou eu posso simplesmente fazer o seguinte, existem estratégias que a gente
+
+43
+00:03:18.800 --> 00:03:23.840
+podia adotar aqui, eu posso forçar a chamar aqui o connect antes, vem aqui e chamo o
+
+44
+00:03:23.840 --> 00:03:28.440
+connect, mas para fazer isso é importante mudar a nossa interface
+
+45
+00:03:28.440 --> 00:03:31.880
+mandar conectar, então por exemplo, quando eu for utilizar esse serviço de MQP, então
+
+46
+00:03:31.880 --> 00:03:36.920
+primeiramente eu chamo o nosso connect, que vai conectar
+
+47
+00:03:37.800 --> 00:03:42.360
+vai conectar, não precisa passar parâmetro nenhum
+
+48
+00:03:43.320 --> 00:03:47.160
+deixando aqui com void, para ficar bem explícito o retorno, então vai conectar no
+
+49
+00:03:47.160 --> 00:03:52.160
+nosso MQP, ou seja, no nosso serviço, no streaming, uma vez que conectou, aí você pode
+
+50
+00:03:52.160 --> 00:03:56.040
+chamar o producer, o produtor fanout ou o consumer, que é o que a gente está fazendo
+
+51
+00:03:56.040 --> 00:04:02.800
+então estou utilizando isso aqui, agora antes de chamar o nosso consumer, eu chamo o método
+
+52
+00:04:02.800 --> 00:04:05.560
+connect
+
+53
+00:04:06.920 --> 00:04:13.720
+só isso e nada mais, deixa eu ver o que estou dando erro aqui, agora estou dando erro porque
+
+54
+00:04:13.720 --> 00:04:19.160
+eu não implementei o nosso método connect, que retorna um void, vamos ver se retorna um void mesmo
+
+55
+00:04:19.160 --> 00:04:26.480
+retorna um channel, então eu não vou especificar um retorno, vou deixar assim sem retornar nada
+
+56
+00:04:26.480 --> 00:04:34.320
+e aqui eu deixo livre, beleza, já vai parar o erro acredita eu, aqui é connect
+
+57
+00:04:37.920 --> 00:04:42.320
+pronto, agora sim, vamos andar com os nossos testes
+
+58
+00:04:47.320 --> 00:04:51.320
+continua funcionando da mesma forma, os nossos testes aqui continuam passando, porém agora
+
+59
+00:04:51.320 --> 00:04:55.720
+se eu realmente tentar fazer a conexão com os dois microserviços, vai continuar funcionando da mesma forma
+
+60
+00:04:55.720 --> 00:05:01.120
+porque agora a gente criou essa nova dinâmica, onde a gente conecta antes de efetivamente utilizar
+
+61
+00:05:01.120 --> 00:05:03.720
+então é isso aí, e bora para as nossas próximas aulas
+

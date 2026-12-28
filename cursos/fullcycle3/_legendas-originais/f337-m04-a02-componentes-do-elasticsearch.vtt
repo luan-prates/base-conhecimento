@@ -1,0 +1,230 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.920
+Olá, seja muito bem-vindo a mais uma aula aqui do nosso curso e na aula de hoje nós
+
+2
+00:00:03.920 --> 00:00:08.080
+iremos falar um pouco sobre os componentes básicos de um cluster do
+
+3
+00:00:08.080 --> 00:00:12.320
+Elasticsearch. Nós temos aqui uma imagem que ilustra muito bem isso. Eu escolhi
+
+4
+00:00:12.320 --> 00:00:16.960
+essa imagem porque eu acho que ela é uma imagem simples e que traduz muito bem os
+
+5
+00:00:16.960 --> 00:00:22.040
+componentes principais de um cluster. Nós temos aqui dentro do cluster três
+
+6
+00:00:22.040 --> 00:00:26.960
+nós e um nó nada mais é do que um servidor rodando o Elasticsearch. Pode ser
+
+7
+00:00:26.960 --> 00:00:30.680
+um servidor físico ou pode ser também um container caso nós estejamos trabalhando
+
+8
+00:00:30.680 --> 00:00:36.520
+com docker. Eu imagino o nó como se fosse uma instância ali da instalação do
+
+9
+00:00:36.520 --> 00:00:43.760
+Elasticsearch. E o componente principal, nós iremos falar muito sobre ele, é o índice e
+
+10
+00:00:43.760 --> 00:00:47.800
+o índice nada mais é do que o agrupamento lógico de documentos relacionados que
+
+11
+00:00:47.800 --> 00:00:51.760
+nós estamos querendo persistir. Bom, parece um pouco abstrato né mas eu vou
+
+12
+00:00:51.760 --> 00:00:57.000
+tentar traduzir pra você. Em uma analogia o índice é como se fosse uma
+
+13
+00:00:57.000 --> 00:01:01.280
+tabela do banco de dados relacional ou não relacional.
+
+14
+00:01:01.280 --> 00:01:05.440
+Então imagina que nós estamos persistindo as informações do CodeFlix
+
+15
+00:01:05.440 --> 00:01:10.200
+dentro do Elasticsearch, nós podemos ter ali dentro uma tabela para armazenar as
+
+16
+00:01:10.200 --> 00:01:15.500
+informações relacionadas ao catálogo, aos filmes propriamente ditos e nós
+
+17
+00:01:15.500 --> 00:01:19.840
+podemos ter um outro índice para armazenar simplesmente as categorias
+
+18
+00:01:19.840 --> 00:01:24.760
+e que nós podemos ter ali um use case que nós queremos listar simplesmente as
+
+19
+00:01:24.760 --> 00:01:29.240
+categorias. Então nós podemos pesquisar diretamente no índice de categorias.
+
+20
+00:01:29.240 --> 00:01:34.560
+Quando nós quisermos montar o catálogo dos vídeos ou dos filmes
+
+21
+00:01:34.560 --> 00:01:39.800
+nós vamos pesquisar dentro do índice de filmes. Então essa divisão lógica
+
+22
+00:01:39.800 --> 00:01:45.640
+parece muito com a ideia de uma tabela e aqui no Elasticsearch nós chamamos isso
+
+23
+00:01:46.240 --> 00:01:51.160
+de índice. E aqui nós podemos visualizar também que dentro de um índice nós temos
+
+24
+00:01:51.160 --> 00:01:56.320
+vários shards. O índice ele é dividido em shards. E o shard nada mais é do que uma
+
+25
+00:01:56.320 --> 00:02:02.400
+partição física mesmo onde os dados são de fato armazenados dentro de um nó.
+
+26
+00:02:02.400 --> 00:02:06.800
+Nós temos dois diferentes tipos de shards como nós podemos visualizar aqui na
+
+27
+00:02:06.800 --> 00:02:13.160
+imagem. Nós temos um shard principal ou um shard primário e nós temos um shard
+
+28
+00:02:13.160 --> 00:02:18.360
+réplica. Então como o próprio nome já diz nós podemos ter partições de dados
+
+29
+00:02:18.360 --> 00:02:24.320
+nos nossos nós e são partições réplicas. E um ponto bastante interessante é que
+
+30
+00:02:24.320 --> 00:02:29.160
+nós não temos a réplica de uma partição dentro do mesmo nó.
+
+31
+00:02:29.160 --> 00:02:35.360
+Nós podemos visualizar aqui que no nó 1 nós temos a partição primária 0, porém
+
+32
+00:02:35.360 --> 00:02:40.240
+a réplica dessa partição está no nó 2. Ou seja, quando nós salvarmos alguma
+
+33
+00:02:40.240 --> 00:02:46.320
+informação dentro desse shard P0, o Elasticsearch automaticamente irá salvar
+
+34
+00:02:46.320 --> 00:02:53.920
+também essa informação dentro da réplica shard R0 no nó 2. Dessa forma caso a
+
+35
+00:02:53.920 --> 00:02:58.480
+gente perca o nó 1, aconteça algum problema com esse nó aqui, nós temos as
+
+36
+00:02:58.480 --> 00:03:04.240
+mesmas informações salvos na réplica desse shard. Então nós podemos ver
+
+37
+00:03:04.240 --> 00:03:09.120
+aqui que o Elasticsearch é uma ferramenta bastante exiliante. Como ele
+
+38
+00:03:09.120 --> 00:03:14.400
+tem essa divisão, essa partição das informações, ele também é bastante
+
+39
+00:03:14.400 --> 00:03:21.040
+performático. E claro, pode gerar dúvida, mas como ele sabe em qual nó está
+
+40
+00:03:21.040 --> 00:03:26.760
+armazenada uma determinada informação? Caso nós precisemos fazer uma busca de um
+
+41
+00:03:26.760 --> 00:03:32.040
+item específico pelo ID, caso nós estejamos buscando pelo ID, que seria a
+
+42
+00:03:32.040 --> 00:03:36.840
+chave do documento, que é uma chave única, através de hash. Através de hash o
+
+43
+00:03:36.840 --> 00:03:42.160
+Elasticsearch sabe onde está armazenado aquele documento. É um
+
+44
+00:03:42.160 --> 00:03:47.480
+mecanismo de hashing normal. Caso nós estejamos fazendo uma busca mais ampla,
+
+45
+00:03:47.480 --> 00:03:51.720
+onde nós estamos buscando por um campo que não é o ID, ele simplesmente roda a
+
+46
+00:03:51.720 --> 00:03:56.920
+mesma query em todas as partições, em todos os nós, e depois ele faz um join ou
+
+47
+00:03:56.920 --> 00:04:02.400
+um union. Na verdade ele vai unir, vai concatenar todos esses documentos e vai
+
+48
+00:04:02.400 --> 00:04:07.720
+nos devolver esses documentos concatenados. Bastante simples essa parte
+
+49
+00:04:07.720 --> 00:04:12.440
+de hashing e de como ele organiza os dados. Ele vai balancear de uma forma
+
+50
+00:04:12.440 --> 00:04:17.280
+correta, nós não precisamos se preocupar com isso, de forma que sempre os
+
+51
+00:04:17.280 --> 00:04:22.840
+documentos estarão balanceados entre todos os nós. Nunca você vai ter uma
+
+52
+00:04:22.840 --> 00:04:27.480
+quantidade muito grande de documentos no nó 1 e uma quantidade bem pequena de
+
+53
+00:04:27.480 --> 00:04:32.120
+documentos no nó 2. Ele vai procurar balancear esses documentos para você.
+
+54
+00:04:32.640 --> 00:04:38.640
+Beleza? Então a ideia de um cluster, a ideia básica dos componentes dentro do
+
+55
+00:04:38.640 --> 00:04:43.640
+cluster do Elasticsearch é essa. Espero que você tenha entendido e na próxima aula
+
+56
+00:04:43.640 --> 00:04:48.840
+nós iremos falar um pouco sobre como o Elasticsearch indexa os documentos.
+
+57
+00:04:48.840 --> 00:04:51.480
+Vejo você lá!
+

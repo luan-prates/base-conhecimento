@@ -1,0 +1,554 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.700
+Então agora chegou a hora da verdade, nós vamos pegar logs do larvel e jogar lá no
+
+2
+00:00:04.700 --> 00:00:09.440
+nosso Kibana, não exatamente no Kibana, a gente vai ver os logs, os dados, a quantidade
+
+3
+00:00:09.440 --> 00:00:15.400
+etc, no Kibana, mas a gente vai efetivamente mandar agora os dados do log e logs do larvel
+
+4
+00:00:15.400 --> 00:00:20.120
+para o Logstash, ele por sua vez vai mandar para o stdout, que foi só para demonstrar
+
+5
+00:00:20.120 --> 00:00:24.360
+ali, e vai mandar para o elasticsearch, ou seja, ele vai filtrar, usar o que tiver que
+
+6
+00:00:24.360 --> 00:00:30.240
+precisar, manda para o elasticsearch e o elasticsearch depois faz uma infinidade de
+
+7
+00:00:30.240 --> 00:00:34.240
+coisas, como por exemplo, a gente exibe os dados do elasticsearch no Kibana, enfim, então
+
+8
+00:00:34.240 --> 00:00:38.240
+a parte de lá já está tudo pronto, agora vamos trabalhar aqui no larvel, então a primeira
+
+9
+00:00:38.240 --> 00:00:42.800
+coisa que eu vou fazer, vou vir aqui nas variáveis de ambiente, primeiramente o nosso envxample
+
+10
+00:00:42.800 --> 00:00:47.880
+só para isso como referência, isso para ser comitado, eu vou criar aqui uma variável
+
+11
+00:00:47.880 --> 00:00:51.880
+chamada logstashhost, para a gente saber qual é o host que vai estar rodando o Logstash,
+
+12
+00:00:51.880 --> 00:01:04.880
+log, log, host, qual vai ser o host, eu passo aqui, e a gente vai ter também o logstashport,
+
+13
+00:01:04.880 --> 00:01:09.880
+qual é a porta que o Logstash vai estar rodando, se eu não me engano é 4718, acho que é isso
+
+14
+00:01:09.880 --> 00:01:28.880
+mesmo, e o host, eu vou pegar aqui para não ter erro, eu vou pegar esse host, e é aquele
+
+15
+00:01:28.880 --> 00:01:33.880
+mesmo conceito que eu mostrei lá no nosso módulo, onde a gente fez a interagação
+
+16
+00:01:33.880 --> 00:01:39.880
+com o ReptMQ, porque o ReptMQ está rodando em um outro container, ou seja, em um outro
+
+17
+00:01:39.880 --> 00:01:45.880
+processo, em outra rede, então para me fazer essa comunicação, eu pego e mando a request
+
+18
+00:01:45.880 --> 00:01:50.880
+para host.docker.internal, que joga para a minha máquina, a minha máquina tem um host,
+
+19
+00:01:50.880 --> 00:01:55.880
+se você viu o módulo de ReptMQ eu expliquei isso em mais detalhes lá, ele recebe a selecção
+
+20
+00:01:55.880 --> 00:02:00.880
+por esse host, host.docker.internal, joga para dentro da minha própria máquina, que
+
+21
+00:02:00.880 --> 00:02:06.880
+procura a porta 4718, então basicamente é isso, nem precisaria colocar essa informação
+
+22
+00:02:06.880 --> 00:02:11.880
+aqui, ou deixar limpo igual está lá em cima, vou deixar assim, não tem problema, então
+
+23
+00:02:11.880 --> 00:02:16.880
+uma vez que eu defini essas variáveis de ambiente aqui, vou vir para o nosso .inf, aqui sim
+
+24
+00:02:16.880 --> 00:02:25.880
+eu coloco essas informações, eu coloco o nosso host.docker.internal, coloco essa informação
+
+25
+00:02:25.880 --> 00:02:32.880
+aqui, já está aqui no nosso .inf para ser realmente mapeado, seja combitada essa informação,
+
+26
+00:02:32.880 --> 00:02:36.880
+e vamos agora criar a nossa configuração de custom log, é bem simples, vamos abrir
+
+27
+00:02:36.880 --> 00:02:44.880
+aqui dentro de configs, config, o nosso arquivo de log, veja que por default, log, ele vai
+
+28
+00:02:44.880 --> 00:02:51.880
+pegar o nosso log channel, deixa eu ver se tem no nosso .inv, .inv, estamos andando para
+
+29
+00:02:51.880 --> 00:02:55.880
+.inv.stack, perfeito, esse .inv.stack me permite para andar para mais de um channel, por exemplo,
+
+30
+00:02:55.880 --> 00:03:00.880
+vou estalar aqui o .inv.stack, e estamos andando para .daily, ou seja, vai armazenar o arquivo
+
+31
+00:03:00.880 --> 00:03:08.880
+de log dentro de storage, logs, logs, então todo o erro que gera a armazena aqui, normalmente
+
+32
+00:03:08.880 --> 00:03:12.880
+é mais interessante, se você tem uma aplicação aí stateful, que armazena estado, embora
+
+33
+00:03:12.880 --> 00:03:17.880
+não é interessante para pensar na escala, é utilizar esse .daily, então realmente está
+
+34
+00:03:17.880 --> 00:03:20.880
+.daily, achei que estava o símbolo, está .daily, na verdade, então .daily, ele cria
+
+35
+00:03:20.880 --> 00:03:25.880
+um arquivo ali, o arquivo de log, separado por data, então ele coloca a data que esse
+
+36
+00:03:25.880 --> 00:03:32.880
+log foi gerado, então se gerou um log hoje, ele coloca a data de hoje, enfim, eu vou permanecer
+
+37
+00:03:32.880 --> 00:03:37.880
+esse .inv.stack, mas aqui eu vou criar um custom log, então esse custom, esse é o nosso
+
+38
+00:03:37.880 --> 00:03:47.880
+.logstash, e eu já passo as configurações dele aqui, então aqui, eu poderia deixar
+
+39
+00:03:47.880 --> 00:03:52.880
+.daily e incluir também o .logstash, o que é o seu critério?
+
+40
+00:03:52.880 --> 00:03:56.880
+Embranquecer .daily vai ser desnecessário, porque vai criar um arquivo de log local,
+
+41
+00:03:56.880 --> 00:04:00.880
+e pensando em escala da aplicação, onde a aplicação pode estar, não pode, então
+
+42
+00:04:00.880 --> 00:04:05.880
+esse log vai ser perdido, mas só para ter os dois logs aqui, eu podia mandar também
+
+43
+00:04:05.880 --> 00:04:10.880
+para o .slack, que é interessante, enfim, então vamos utilizar aqui o .logstash, o
+
+44
+00:04:10.880 --> 00:04:12.880
+que é que eu preciso passar aqui?
+
+45
+00:04:12.880 --> 00:04:16.880
+Vou passar o drive, qual que é o drive?
+
+46
+00:04:16.880 --> 00:04:21.880
+É custom, já que a gente está criando um custom log, o que é mais que eu preciso passar?
+
+47
+00:04:21.880 --> 00:04:25.880
+Fio, aqui a gente vai criar uma class, essa class ainda não criei ela, ainda vai estar
+
+48
+00:04:25.880 --> 00:04:34.880
+dentro de app, vou chamar de services.logging, vou chamar ela de, por exemplo, .logstash,
+
+49
+00:04:34.880 --> 00:04:45.880
+.log, vai dar erro, obviamente, porque essa class não existe, vou chamar aqui de .logstashlogger,
+
+50
+00:04:45.880 --> 00:04:50.880
+perfeito, essa ainda não existe, o que é mais que eu preciso passar?
+
+51
+00:04:50.880 --> 00:04:54.880
+Vou mandar o host, informações são importantes, e onde a gente vai pegar esse host?
+
+52
+00:04:54.880 --> 00:05:06.880
+O nosso arquivo .inv que a gente acabou de criar, vamos pegar aqui o .inv, aqui eu pego
+
+53
+00:05:06.880 --> 00:05:28.880
+.logstashhost, e eu preciso passar a porta também, porta, vou pegar o nosso .logstashport,
+
+54
+00:05:28.880 --> 00:05:39.880
+agora vamos criar essa class, vai ficar dentro de app, services, logging, .logstashlogger,
+
+55
+00:05:39.880 --> 00:05:51.880
+aqui dentro de app, services, num diretório chamado new folder, .logging, vou chamar de
+
+56
+00:05:51.880 --> 00:06:05.880
+.logger também, anyway, e aqui nós criamos o nosso .logger, vamos definir essa class,
+
+57
+00:06:05.880 --> 00:06:17.880
+base, vai ficar dentro de app, services, logging, nome da class é .logstashlogger, beleza,
+
+58
+00:06:17.880 --> 00:06:22.880
+essa class precisa seguir o padrão do monolog, vamos trabalhar nela aqui, primeira coisa,
+
+59
+00:06:22.880 --> 00:06:27.880
+como eu estou chamando ela dessa forma aqui, ele vai chamar um método invoke, você pode
+
+60
+00:06:27.880 --> 00:06:35.880
+olhar a documentação do Laravel, como ele cria um Clashlog, public function invoke,
+
+61
+00:06:35.880 --> 00:06:42.880
+nesse invoque eu vou receber um array com as configs, o que vai ser essas configs?
+
+62
+00:06:42.880 --> 00:06:48.880
+com essas configs aqui, ele injeta pra mim essa variável array, e aqui eu posso olhar
+
+63
+00:06:48.880 --> 00:06:55.880
+que vai retornar esse método, ele retorna um logger interface, o blankslogger interface
+
+64
+00:06:55.880 --> 00:07:02.880
+vem lá do monolog, na realidade vem aqui do pcrlogger, ou seja, as pcrs de logger, perfeito,
+
+65
+00:07:02.880 --> 00:07:12.880
+isso mesmo, com essa definição vai criar um function logger, vou criar uma variável
+
+66
+00:07:12.880 --> 00:07:19.880
+chamada handler, aí como a nossa comunicação aqui, ela é através do protocolo dp, e não
+
+67
+00:07:19.880 --> 00:07:24.880
+simplesmente http, porque http é uma regressão bloqueante, e a gente não pode trabalhar
+
+68
+00:07:24.880 --> 00:07:28.880
+com uma bloqueante, imagina talvez se eu gerar um log, bloquear o processo ali, seria algo
+
+69
+00:07:28.880 --> 00:07:34.880
+que eu não imaginava, seria um erro impensável, então, já fazendo isso, o que a gente faz?
+
+70
+00:07:34.880 --> 00:07:39.880
+vamos trabalhar aqui com o socket handler, aí no socket handler a gente pode passar qual
+
+71
+00:07:39.880 --> 00:07:42.880
+protocolo eu vou utilizar, qual protocolo eu vou utilizar?
+
+72
+00:07:42.880 --> 00:07:49.880
+no caso vai ser o dp, dp, dois pontos barra a barra, aqui a gente passa o host, onde está
+
+73
+00:07:50.880 --> 00:07:59.880
+o host? o host a gente pega aqui de config, aqui, config, eu pego o host, lembrar que quando
+
+74
+00:07:59.880 --> 00:08:04.880
+eu estou usando assim, estou pegando o host, aqui, e tem já escrito essa rei lá para
+
+75
+00:08:04.880 --> 00:08:11.880
+mim, aquelas configs, então host e dois pontos a porta, dois pontos, eu pego aqui o nosso
+
+76
+00:08:11.880 --> 00:08:24.880
+config, e pego a porta, pode debulgar isso aqui, fazer um log local, beleza, agora eu
+
+77
+00:08:24.880 --> 00:08:31.880
+faço um handler, pego essa variável handler, insert, format, formatter, lembrando que esse
+
+78
+00:08:31.880 --> 00:08:37.880
+socket handler, ele vem aqui do monologue, tem esses padrões, e nos formatos eu passo
+
+79
+00:08:37.880 --> 00:08:44.880
+nil, só para transformar no monologue, padrão correto, nil, logs, veja que ele já tem os
+
+80
+00:08:44.880 --> 00:08:48.880
+padrões certinhos, então tem o log fetch formatter, que vem lá do monologue também,
+
+81
+00:08:48.880 --> 00:08:52.880
+veja que está tudo prontinho para a gente, e é que eu vou simplesmente passar aqui,
+
+82
+00:08:52.880 --> 00:08:59.880
+dentro de config, web.nail, pegando o nome da aplicação só para saber de onde mandou
+
+83
+00:08:59.880 --> 00:09:06.880
+esses logs, maravilha, e agora basta simplesmente retornar uma classe concreta e implementar
+
+84
+00:09:06.880 --> 00:09:14.880
+essa classe, basicamente eu retorno um nil, logger, logger também vem lá do monologue,
+
+85
+00:09:14.880 --> 00:09:20.880
+cuidado para importar certinho, e aqui eu passo uma config, ou seja, um nome só para
+
+86
+00:09:20.880 --> 00:09:29.880
+indicar, logs.fetch.name, pode ser qualquer nome, e eu mando um array com o nosso handler,
+
+87
+00:09:29.880 --> 00:09:36.880
+poderei mandar vários handlers aqui, perfeito, implementação relativamente simples, vou
+
+88
+00:09:36.880 --> 00:09:39.880
+diminuir um pouco o zoom aqui para ver mais fácil, basicamente a gente vai fazer uma
+
+89
+00:09:39.880 --> 00:09:43.880
+reacção do tipo com o protocolo dp, isso que é bem importante, porque o dp, como eu
+
+90
+00:09:43.880 --> 00:09:47.880
+disse, faça uma reacção não bloqueante, isso é bem importante, bem importante mesmo,
+
+91
+00:09:47.880 --> 00:09:53.880
+e não ficar verificando se está dando certo ou não, beleza, como que eu posso testar?
+
+92
+00:09:53.880 --> 00:09:57.880
+Vou testar da maneira mais simples possível, eu vou vir aqui ó, nas nossas rotas, depois
+
+93
+00:09:57.880 --> 00:10:02.880
+eu vou até deletar as rotas só para a gente testar mesmo, andando em new routes, em
+
+94
+00:10:02.880 --> 00:10:16.880
+KPI, vou criar uma rota aqui em cima, do tipo teste, aqui eu vou criar um log, pego a nossa
+
+95
+00:10:16.880 --> 00:10:24.880
+façade log, vou botar ela aqui bonitinha para mim, vou gerar aqui um log do tipo warning,
+
+96
+00:10:24.880 --> 00:10:32.880
+com uma mensagem chamada, por exemplo, teste. Pronto, poderia fazer um erro? Poderia, mas
+
+97
+00:10:32.880 --> 00:10:36.880
+aqui já está ok, é o que eu preciso, só fazer um log aqui do tipo warning mesmo, de
+
+98
+00:10:36.880 --> 00:10:42.880
+esse erro e tanto faz, agora eu acesso aqui a nossa aplicação, através do browser
+
+99
+00:10:42.880 --> 00:10:59.880
+mesmo, vou colocar o host, 2.8 mil, e se eu acesso o .api.test já foi com sucesso, vou
+
+100
+00:10:59.880 --> 00:11:08.880
+dar um return aqui ó, vou contratar um feedback, beleza, já foi, agora aqui basta simplesmente
+
+101
+00:11:08.880 --> 00:11:14.880
+guardar, para ver se vai chegar os logs, e para a gente monitorar também, o que eu
+
+102
+00:11:14.880 --> 00:11:25.880
+posso fazer? Posso vir aqui nos meus containers, que eu mostrei, como eu estou com um remote
+
+103
+00:11:25.880 --> 00:11:31.880
+container, eu não consigo ver, vou abrir uma nova instancia do VSCode, para facilitar,
+
+104
+00:11:31.880 --> 00:11:49.880
+agora vem aqui nos nossos containers, vou vir aqui e ver os logs dele, veja que tem
+
+105
+00:11:49.880 --> 00:12:09.880
+aqui embaixo, os logs, a aplicação larva, virar aqui de novo, não está chegando aqui,
+
+106
+00:12:09.880 --> 00:12:12.880
+deixa eu ver porque, então provavelmente uma implementação minha ficou errada, lá
+
+107
+00:12:12.880 --> 00:12:17.880
+no próprio Larva, legal, vou deixar esses logs rodando aqui mesmo, o próprio VSCode,
+
+108
+00:12:17.880 --> 00:12:25.880
+eu podia pegar esse log aqui e abrir no terminal, ficaria mais fácil também, aqui ó, no comando,
+
+109
+00:12:25.880 --> 00:12:43.880
+fica o terminal, no Larva, e vamos revisar aqui o que pode ter ficado errado, revisei
+
+110
+00:12:43.880 --> 00:12:48.880
+aqui, acho que o código em si aqui está tudo ok, os imports aqui estão ok, realmente
+
+111
+00:12:48.880 --> 00:12:52.880
+estão ok, eu me certifiquei disso, o protocolo está certinho, está tudo bonitinho, aqui
+
+112
+00:12:52.880 --> 00:12:57.880
+em si está ok, pode ser que tenha cache também, porque o Larva é danado para guardar cache
+
+113
+00:12:58.880 --> 00:13:15.880
+para otimizar ele, em cargo de consciência, vou fazer aqui um PHP, item, clear, aqui é
+
+114
+00:13:15.880 --> 00:13:25.880
+investida, config, clear, não posso cache configuração, config, clear, impor, legal,
+
+115
+00:13:25.880 --> 00:13:33.880
+agora já está garantia aqui, aqui está ok, está zerado, não tem erro mais, loggestest,
+
+116
+00:13:33.880 --> 00:13:42.880
+aqui está ok, host, porta, beleza, vamos voltar aqui, no terminal aberto, comando aqui
+
+117
+00:13:42.880 --> 00:13:57.880
+de novo, e nada de chegar, deixa eu ver se gerou aqui no nosso daily, vamos para conferir
+
+118
+00:13:57.880 --> 00:14:08.880
+também, a gente vem aqui em storage, dentro de logs, a data de hoje, ok, está chegando,
+
+119
+00:14:08.880 --> 00:14:20.880
+aqui está chegando, vamos ver aqui de novo, e deixa eu fazer uma coisa aqui para ficar
+
+120
+00:14:20.880 --> 00:14:35.880
+interessante, quer ver, vou deixar o loggestest primeiro e o daily depois, está abrindo a
+
+121
+00:14:35.880 --> 00:14:44.880
+classe certinho, tem um sinal de namespace que está correto, achei um erro aqui, driver,
+
+122
+00:14:44.880 --> 00:14:53.880
+não drive, lembra essas configurações de configurações, só para ver, legal, vou
+
+123
+00:14:53.880 --> 00:15:03.880
+zerar esse log daqui, tem aqui, gerou bonitinho, aqui já chegou, maravilha, veja que agora
+
+124
+00:15:03.880 --> 00:15:09.880
+sim, está tudo uma palavrinha errada, se a gente atualiza aqui então, daqui a pouco
+
+125
+00:15:09.880 --> 00:15:12.880
+chega aqui, então daqui a pouco já chegou, inclusive vou mandando aqui, ele vai chegando
+
+126
+00:15:12.880 --> 00:15:22.880
+em tempo real, eu posso mandar uma quantidade infinita de logs aqui agora, aí bonitinho
+
+127
+00:15:22.880 --> 00:15:28.880
+nossos logs, aqui, tudo certinho, e chegando de forma realmente correta, e agora aqui no
+
+128
+00:15:28.880 --> 00:15:31.880
+kibana, como eu disse, o céu é o limite para você, a única coisa a mais que eu fiz
+
+129
+00:15:31.880 --> 00:15:35.880
+aqui, eu criei esse novo gráfico, basicamente foi o primeiro gráfico que a gente tinha
+
+130
+00:15:35.880 --> 00:15:40.880
+feito, onde eu peguei o timestamp, rastei para cá, escolhi, não sei nem escolher,
+
+131
+00:15:40.880 --> 00:15:44.880
+se eu pudesse escolher esses outros aqui, vou mudar de opção, vou criar esse aqui,
+
+132
+00:15:44.880 --> 00:15:49.880
+vou mostrar o total, e salvei, e pronto, não vou nem criar de novo, só vou ter dois
+
+133
+00:15:49.880 --> 00:15:55.880
+no mesmo, vou soltar aqui, então veja que a gente está gerando log com sucesso, basicamente
+
+134
+00:15:55.880 --> 00:16:00.880
+o nosso fluxo com Largo gera log, manda para o Logstash, o Logstash processa isso, manda
+
+135
+00:16:00.880 --> 00:16:05.880
+para o Elasticsearch, o Elasticsearch tem que ser armazenado, e a gente exibe de forma
+
+136
+00:16:05.880 --> 00:16:11.880
+extremamente legal no kibana, obviamente no kibana você pode mostrar isso de forma
+
+137
+00:16:11.880 --> 00:16:15.880
+como você quiser, analisar o log com detalhes, enfim, o céu é o limite para você a partir
+
+138
+00:16:15.880 --> 00:16:16.880
+de agora.
+

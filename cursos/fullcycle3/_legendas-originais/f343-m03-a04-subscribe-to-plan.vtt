@@ -1,0 +1,914 @@
+WEBVTT
+
+1
+00:00:00.400 --> 00:00:04.780
+Beleza, pessoal. Vamos agora para o nosso caso de uso, que é o Subscribe to Plan.
+
+2
+00:00:05.300 --> 00:00:10.620
+E talvez algumas pessoas tenham a vontade de criar ele como Create Subscription ou algo assim,
+
+3
+00:00:10.960 --> 00:00:17.320
+mas eu acho mais legal quando a gente coloca um nome mais próximo do que está acontecendo realmente a nível de negócio no nosso caso de uso.
+
+4
+00:00:17.720 --> 00:00:23.680
+No fim das contas, é fazer a assinatura, ou assinar um plano, e não apenas criar uma assinatura.
+
+5
+00:00:23.980 --> 00:00:29.420
+Eu acho que faz muito mais sentido nesse aspecto, inclusive ficar mais claro também quem que é o ator, né? Nesse caso seria
+
+6
+00:00:29.420 --> 00:00:36.500
+um usuário que está assinando um plano. Então, pra começar, eu só fiz aqui uma breve descrição,
+
+7
+00:00:36.500 --> 00:00:46.840
+só pra até eu mesmo não esquecer de todas as etapas. Basicamente, a gente vai precisar do nosso input de dois dados principais, que é o usuário e o plano, né? Então,
+
+8
+00:00:46.840 --> 00:00:49.060
+a gente tem, vai ter o nosso usuário aqui, no caso, vai ser
+
+9
+00:00:49.060 --> 00:00:53.680
+uma na verdade e do outro lado a gente tem o plano ao qual ele
+
+10
+00:00:53.680 --> 00:00:55.900
+está assinando e nesse caso, como a gente também tem
+
+11
+00:00:55.900 --> 00:00:58.300
+pagamentos, né? A gente vai processar um pagamento ou
+
+12
+00:00:58.300 --> 00:01:05.760
+tentar pelo menos, a gente vai ter que ter uma eh formação de pagamento, digamos assim, e no caso eu vou utilizar esse formato de token, tá bom?
+
+13
+00:01:05.840 --> 00:01:07.700
+Payments token. Eu recentemente também
+
+14
+00:01:07.700 --> 00:01:09.620
+ouvi falar sobre isso, achei bem interessante.
+
+15
+00:01:10.160 --> 00:01:11.980
+Nada mais é do que como se fosse uma espécie de
+
+16
+00:01:11.980 --> 00:01:13.440
+criptografia também, né?
+
+17
+00:01:13.880 --> 00:01:16.080
+Ele vai pegar as informações do seu pagamento,
+
+18
+00:01:16.700 --> 00:01:18.340
+o dado do cartão, por exemplo,
+
+19
+00:01:19.140 --> 00:01:20.020
+o CVC,
+
+20
+00:01:20.400 --> 00:01:22.040
+a data de validade, o nome da pessoa,
+
+21
+00:01:25.480 --> 00:01:28.480
+etc. E ele transforma tudo isso em um token. Utilizando, por exemplo, o próprio serviço, seja o Stripe ou algo do tipo.
+
+22
+00:01:28.920 --> 00:01:31.640
+E aí a nossa API só precisa se preocupar com esse token
+
+23
+00:01:31.640 --> 00:01:34.480
+e processar esse token com o nosso Payments Gateway.
+
+24
+00:01:34.660 --> 00:01:37.200
+Seja Stripe, Pagar.me ou algum outro.
+
+25
+00:01:37.820 --> 00:01:38.380
+E por que?
+
+26
+00:01:38.680 --> 00:01:40.000
+Porque hoje em dia as pessoas...
+
+27
+00:01:40.000 --> 00:01:42.060
+Hoje em dia não, porque alguns serviços vão decidir usar isso.
+
+28
+00:01:46.140 --> 00:01:46.200
+Principal Hoje em dia não, porque alguns serviços vão decidir usar isso. Principalmente serviços de assinatura. Não é o caso que a gente vai implementar aqui,
+
+29
+00:01:47.760 --> 00:01:48.220
+mas se a gente quisesse implementar, por exemplo,
+
+30
+00:01:50.060 --> 00:01:50.200
+quando eu processo esse pagamento,
+
+31
+00:01:53.780 --> 00:01:55.720
+eu quero salvar os dados de pagamento na conta desse usuário para depois eu poder cobrá-lo novamente.
+
+32
+00:01:56.540 --> 00:01:59.220
+Então é muito mais interessante a gente gravar como token
+
+33
+00:01:59.220 --> 00:02:07.040
+para não correr o risco de a gente acabar expondo os dados do usuário caso ocorra um vazamento. Então, essas são as três informações do nosso input principal.
+
+34
+00:02:07.480 --> 00:02:09.800
+E aqui no output eu estou colocando só a subscription,
+
+35
+00:02:10.160 --> 00:02:13.240
+porque no fim das contas, essa interação de assinatura,
+
+36
+00:02:13.480 --> 00:02:15.800
+assinar um plano, ela gera uma subscription.
+
+37
+00:02:15.800 --> 00:02:19.540
+Então, o próprio output desse meu caso vai ser a minha subscription.
+
+38
+00:02:19.880 --> 00:02:22.400
+Mais uma vez, caso o meu cliente, o meu front-end,
+
+39
+00:02:22.540 --> 00:02:24.700
+estivesse querendo mostrar os dados dessa subscription,
+
+40
+00:02:28.860 --> 00:02:29.400
+ele Mais uma vez, caso meu cliente, meu front-end, estivesse querendo mostrar os dados dessa subscription, ele poderia ter uma referência ali para, pelo menos, fazer essa consulta.
+
+41
+00:02:32.440 --> 00:02:32.560
+Eu coloquei aqui alguns side effects, eu acho que eu coloquei todos,
+
+42
+00:02:36.040 --> 00:02:36.500
+que são justamente o que eu falei, né, de charge customer, ou cobrar o nosso cliente,
+
+43
+00:02:41.060 --> 00:02:50.020
+notificar caso tenha alguma falha, caso não tenha funcionado o nosso processamento de pagamento, e, no fim das das contas é claro que eu crio a minha subscription. Vamos então começar definindo aqui o nosso subscribe to plan use case.
+
+44
+00:02:51.360 --> 00:02:57.740
+Vou dar um pass aqui por enquanto, e também eu vou definir o meu subscribe to plan input,
+
+45
+00:02:57.740 --> 00:03:06.500
+que vai ser um base model, como sempre, importar de Pydentic, e a gente vai ter user id ou user account id
+
+46
+00:03:06.500 --> 00:03:09.560
+a gente vai ter, opa, uid é maiúsculo
+
+47
+00:03:09.560 --> 00:03:11.300
+uid, vai ter o
+
+48
+00:03:11.300 --> 00:03:11.920
+plan id
+
+49
+00:03:11.920 --> 00:03:15.360
+e o meu eu vou chamar de
+
+50
+00:03:15.360 --> 00:03:15.880
+payments
+
+51
+00:03:15.880 --> 00:03:18.460
+token
+
+52
+00:03:18.460 --> 00:03:20.500
+e vai ser uma string
+
+53
+00:03:20.500 --> 00:03:23.020
+então importei, perfeito
+
+54
+00:03:23.020 --> 00:03:26.000
+e aqui a gente já pode definir também o nosso subscribe
+
+55
+00:03:26.000 --> 00:03:27.720
+e o planoutput.
+
+56
+00:03:28.180 --> 00:03:29.960
+E vai ser simplesmente o subscription
+
+57
+00:03:29.960 --> 00:03:31.580
+id. Muito bom.
+
+58
+00:03:32.220 --> 00:03:33.360
+Então, seguindo aqui,
+
+59
+00:03:34.120 --> 00:03:36.220
+a gente não vai definir o init agora, tá bom?
+
+60
+00:03:36.260 --> 00:03:38.420
+Com os serviços e coisas do tipo
+
+61
+00:03:38.420 --> 00:03:39.940
+que a gente vai precisar. Eu vou...
+
+62
+00:03:39.940 --> 00:03:42.140
+Peraí, deixa eu voltar aqui. Eu dei um tab sem querer.
+
+63
+00:03:42.980 --> 00:03:46.580
+Deixa eu colocar um init vazio por enquanto, init, self
+
+64
+00:03:46.580 --> 00:03:47.880
+que não faz nada
+
+65
+00:03:47.880 --> 00:03:50.380
+e pass, daqui a pouco a gente vai mexer
+
+66
+00:03:50.380 --> 00:03:52.360
+nesse init, tá bom? Mas vamos começar aqui
+
+67
+00:03:52.360 --> 00:03:54.440
+com o nosso execute, justamente recebendo
+
+68
+00:03:54.440 --> 00:03:56.320
+input e retornando um
+
+69
+00:03:56.320 --> 00:03:58.360
+output, então agora a gente tem
+
+70
+00:03:58.360 --> 00:04:00.260
+nosso input e vamos dar uma olhadinha
+
+71
+00:04:00.260 --> 00:04:02.180
+no nosso algoritmo
+
+72
+00:04:02.180 --> 00:04:07.020
+no nosso, cadê? Aqui. O que a gente faria aqui? A gente ia
+
+73
+00:04:07.020 --> 00:04:12.060
+fazer a subscribe to plan, tentar fazer a cobrança, caso ela seja bem sucedida eu crio um regular
+
+74
+00:04:12.060 --> 00:04:17.880
+subscription e caso não seja eu notifico do erro e crio uma trial subscription e no fim das contas
+
+75
+00:04:17.880 --> 00:04:25.500
+é claro que eu salvo de qualquer forma. Então, uma das primeiras coisas que a gente pode colocar aqui por enquanto é justamente esse Process Payments.
+
+76
+00:04:25.960 --> 00:04:30.980
+E aí você já deve imaginar que mais uma vez a gente vai estar utilizando aqui um serviço externo,
+
+77
+00:04:31.040 --> 00:04:31.960
+um gateway, por exemplo.
+
+78
+00:04:32.140 --> 00:04:33.840
+Geralmente a gente utiliza um Payment Gateway.
+
+79
+00:04:35.840 --> 00:04:40.500
+Eu não vou definir o tipo dele agora, mas mais pra frente a gente se preocupa com essa questão das interfaces.
+
+80
+00:04:41.480 --> 00:04:44.480
+Self.PaymentGateway é igual ao Payment Gateway.
+
+81
+00:04:46.780 --> 00:04:47.160
+Então, já a gente vai tem a minha primeira dependência.
+
+82
+00:04:47.460 --> 00:04:47.740
+Por quê?
+
+83
+00:04:50.080 --> 00:04:50.340
+Porque eu preciso fazer o processamento do pagamento, né?
+
+84
+00:04:55.660 --> 00:04:56.340
+Então, eu vou fazer algo como self.paymentGateway.processPayments,
+
+85
+00:04:58.460 --> 00:04:59.120
+passando o meu payment token.
+
+86
+00:05:03.340 --> 00:05:03.920
+Primeira coisa, já é fazer essa tentativa de fazer um pagamento.
+
+87
+00:05:05.980 --> 00:05:08.280
+Aí, a gente pode colocar algo como if payments.
+
+88
+00:05:11.480 --> 00:05:13.240
+Ponto, ou melhor, if not payments.success.
+
+89
+00:05:14.540 --> 00:05:14.720
+O que a gente quer fazer?
+
+90
+00:05:17.080 --> 00:05:17.520
+A gente quer notificar o nosso usuário.
+
+91
+00:05:22.280 --> 00:05:22.820
+E aí a gente vai ter alguma coisa como o notificationService.notify.
+
+92
+00:05:26.300 --> 00:05:30.080
+E aí eu coloco aqui, né? Alguma coisa assim e mais uma vez o nosso notification service vai vir
+
+93
+00:05:30.080 --> 00:05:32.060
+aqui. Então, eu estou adicionando as dependências
+
+94
+00:05:32.060 --> 00:05:35.180
+conforme a gente percebe a necessidade delas no nosso caso
+
+95
+00:05:35.180 --> 00:05:39.140
+de uso, tá bom? Notification service igual notification
+
+96
+00:05:39.140 --> 00:05:42.140
+service. Ah, mas por que eu não tô colocando direto um e-mail
+
+97
+00:05:42.140 --> 00:05:46.320
+service aqui? Porque a gente poderia estar querendo, por exemplo,
+
+98
+00:05:46.420 --> 00:05:47.880
+finge que a gente tem um telefone do usuário,
+
+99
+00:05:47.960 --> 00:05:49.800
+a gente pode querer mandar um SMS para ele,
+
+100
+00:05:49.880 --> 00:05:52.200
+ou ter uma integração com o WhatsApp que vai mandar um WhatsApp para ele.
+
+101
+00:05:52.600 --> 00:05:54.860
+Pode também querer mandar um e-mail para ele, sem problema nenhum.
+
+102
+00:05:55.320 --> 00:05:58.720
+Pode querer, não sei, fazer uma ligação ou qualquer outra coisa do tipo.
+
+103
+00:06:06.080 --> 00:06:06.520
+Então a gente abstrai um pouco esse conceito de enviar o e-mail para notificá-lo. Como essa notificação vai ocorrer?
+
+104
+00:06:07.660 --> 00:06:07.760
+Não é uma preocupação nossa.
+
+105
+00:06:10.500 --> 00:06:10.620
+A gente pode ter aqui, inclusive o próprio Notification Service,
+
+106
+00:06:13.620 --> 00:06:13.720
+tendo um método como SendEmail, ou o Notify dele.
+
+107
+00:06:15.400 --> 00:06:16.120
+A gente pode ter um atributo aqui.
+
+108
+00:06:17.080 --> 00:06:17.440
+Deixa eu pensar aqui.
+
+109
+00:06:19.580 --> 00:06:20.040
+Type igual e-mail, alguma coisa assim.
+
+110
+00:06:20.260 --> 00:06:20.400
+Tá bom?
+
+111
+00:06:25.280 --> 00:06:29.600
+Então a gente não vai se preocupar com isso agora. O que importa para a gente é que essa notificação esteja sendo chamada. E por baixo dos panos vai ser um e-mail, vai ser um SMS, vai ser uma ligação, vai ser uma mensagem no Slack.
+
+112
+00:06:30.060 --> 00:06:32.940
+Não é importante para isso, no meu caso de uso.
+
+113
+00:06:33.280 --> 00:06:37.940
+Porque assim eu consigo ir separando mais uma vez os nossos conceitos, os nossos concerns.
+
+114
+00:06:38.600 --> 00:06:43.640
+Então, se o pagamento não for bem sucedido, eu vou notificar o usuário.
+
+115
+00:06:50.560 --> 00:06:56.240
+E se o navegamento não for bem sucedido eu vou notificar o usuário e o que que eu fazer depois? Eu crio uma trial subscription. Então, subscription subscription igual a subscription.createTrial e eu acredito que eu
+
+116
+00:06:56.240 --> 00:07:00.620
+tenha tudo que eu preciso aqui para ele. Deixa eu fazer assim.
+
+117
+00:07:00.620 --> 00:07:08.940
+Eu prefiro colocar o argumento nomeado userId, tá? inputs.userId e planId igual inputs.planId.
+
+118
+00:07:09.580 --> 00:07:11.240
+Então, praticamente, deixa eu importar aqui,
+
+119
+00:07:11.740 --> 00:07:15.820
+já fechei a primeira etapa do meu, uma das branches, né, do meu caso de uso,
+
+120
+00:07:15.820 --> 00:07:18.600
+e eu vou seguir agora, então tem aqui minha subscription,
+
+121
+00:07:19.220 --> 00:07:21.940
+e o que mais eu fazia? Ah, salvar a subscription, ok.
+
+122
+00:07:22.200 --> 00:07:24.980
+Então, eu preciso persistir essa subscription.
+
+123
+00:07:25.900 --> 00:07:26.220
+Como que a gente faz? A gente vai salvar a subscription. Ok. Então, eu preciso persistir essa subscription. Como que a gente faz?
+
+124
+00:07:27.340 --> 00:07:30.080
+A gente vai ter um subscription repository. Então,
+
+125
+00:07:30.140 --> 00:07:32.420
+vamos lá, mais uma vez, self.subscription
+
+126
+00:07:32.420 --> 00:07:33.120
+repository
+
+127
+00:07:33.120 --> 00:07:36.380
+igual a subscription repository.
+
+128
+00:07:36.600 --> 00:07:38.040
+Então, perceba que o nosso caso de uso
+
+129
+00:07:38.040 --> 00:07:40.160
+aqui, ele realmente está orquestrando diversas
+
+130
+00:07:40.160 --> 00:07:42.060
+dependências, né? Está basicamente fazendo,
+
+131
+00:07:42.180 --> 00:07:44.220
+pegando elas e utilizando elas na ordem
+
+132
+00:07:44.220 --> 00:07:45.000
+específica.
+
+133
+00:07:45.840 --> 00:07:47.700
+Então agora eu faço self.
+
+134
+00:07:47.700 --> 00:07:49.860
+.subscriptionRepository
+
+135
+00:07:49.860 --> 00:07:51.760
+.save, passando
+
+136
+00:07:51.760 --> 00:07:53.500
+a minha subscription.
+
+137
+00:07:53.860 --> 00:07:55.920
+Mais uma vez. Depois a gente pode implementar
+
+138
+00:07:55.920 --> 00:07:57.940
+a subscriptionRepository,
+
+139
+00:07:57.980 --> 00:07:59.680
+tá bom? Quando a gente for escrever um teste,
+
+140
+00:07:59.780 --> 00:08:01.840
+por exemplo, acho que vai fazer mais sentido. Por enquanto
+
+141
+00:08:01.840 --> 00:08:03.920
+vamos seguir assumindo que essas dependências
+
+142
+00:08:03.920 --> 00:08:07.840
+existem, estão sendo passadas para a gente, ok?
+
+143
+00:08:08.780 --> 00:08:11.520
+Então fiz o meu pagamento, se o pagamento não sucedeu
+
+144
+00:08:11.520 --> 00:08:16.460
+eu salvo a minha subscription e por fim eu retorno subscription.id
+
+145
+00:08:16.460 --> 00:08:20.060
+Perfeito, já fechei aquele meu, porque ele está dando
+
+146
+00:08:20.060 --> 00:08:21.580
+errado aqui, não tem id
+
+147
+00:08:21.580 --> 00:08:27.440
+deixa eu verificar uma coisa, ah não, claro, desculpa, não é subscription.id, é
+
+148
+00:08:27.440 --> 00:08:35.320
+subscription.output, subscription.id igual a subscription.id, eu tenho que retornar o meu objeto de output aqui,
+
+149
+00:08:35.320 --> 00:08:40.860
+que foi a decisão que eu fiz, se você estivesse utilizando métodos como casos de uso, sensors, inputs e outputs,
+
+150
+00:08:40.980 --> 00:08:52.300
+também sem problema, mas aqui a seguimos dessa maneira agora se o pagamento for bem sucedido
+
+151
+00:08:52.300 --> 00:08:54.280
+o que que eu vou fazer?
+
+152
+00:08:54.500 --> 00:08:56.040
+eu vou seguir o meu jogo aqui e vou
+
+153
+00:08:56.040 --> 00:08:56.980
+criar uma subscription
+
+154
+00:08:56.980 --> 00:09:00.040
+create regular
+
+155
+00:09:00.040 --> 00:09:01.680
+correto? então user id
+
+156
+00:09:01.680 --> 00:09:04.080
+input user id, plan id igual a input
+
+157
+00:09:04.080 --> 00:09:07.780
+ponto plan id, cria essa minha subscription, tenho que salvá-la
+
+158
+00:09:07.780 --> 00:09:09.920
+também, é claro, e retornar
+
+159
+00:09:09.920 --> 00:09:12.140
+ela para o meu usuário
+
+160
+00:09:12.140 --> 00:09:13.760
+então a gente já praticamente fechou
+
+161
+00:09:13.760 --> 00:09:15.820
+os dois casos aqui do nosso caso de uso, tá bom?
+
+162
+00:09:16.200 --> 00:09:17.920
+a gente poderia ter colocado um else
+
+163
+00:09:17.920 --> 00:09:19.820
+aqui se quiser, ou a gente pode até
+
+164
+00:09:19.820 --> 00:09:21.860
+melhorar um pouco isso, a gente pode fazer o seguinte
+
+165
+00:09:21.860 --> 00:09:25.760
+if, vamos inverter aqui... deixa eu pensar...
+
+166
+00:09:26.400 --> 00:09:33.440
+Então tá bom. If . Vamos botar assim. Acho que faz um pouco mais sentido. Um else.
+
+167
+00:09:34.320 --> 00:09:39.560
+Olha só que a gente... já acho que vai ficar mais claro o que que tá acontecendo. Se for um sucesso,
+
+168
+00:09:39.560 --> 00:09:48.180
+eu crio a minha regular e depois eu salvo. Só que você concorda que sempre a gente vai estar salvando de qualquer forma? Então, eu vou mudar a persistência aqui pra fora do if else
+
+169
+00:09:48.180 --> 00:09:52.000
+e eu vou deixar só a lógica específica
+
+170
+00:09:52.540 --> 00:09:56.160
+desse tratamento aqui. Então, se o pagamento for bem sucedido,
+
+171
+00:09:56.520 --> 00:10:00.040
+eu crio uma regular. Se o pagamento falhar, eu notifico e
+
+172
+00:10:00.040 --> 00:10:03.420
+crio um trial. E é claro que aqui você poderia, não sei,
+
+173
+00:10:06.780 --> 00:10:08.900
+botar alguma coisa como handle, payments failure e colocar dentro do método o que vai acontecer
+
+174
+00:10:08.900 --> 00:10:10.780
+mas nesse caso como é muito
+
+175
+00:10:10.780 --> 00:10:12.700
+simples, só uma notificação e a
+
+176
+00:10:12.700 --> 00:10:14.840
+criação do nosso trial, eu acho
+
+177
+00:10:14.840 --> 00:10:16.740
+que é um exagero ficar criando
+
+178
+00:10:16.740 --> 00:10:19.080
+método para tudo aqui. E basicamente
+
+179
+00:10:19.080 --> 00:10:20.860
+temos o nosso caso de uso
+
+180
+00:10:20.860 --> 00:10:23.080
+pronto, com alguns detalhes.
+
+181
+00:10:24.340 --> 00:10:24.740
+É aquela
+
+182
+00:10:24.740 --> 00:10:25.640
+questão de que acho que todo caso de uso pronto com alguns detalhes. É aquela questão de que
+
+183
+00:10:25.640 --> 00:10:27.080
+acho que todo caso de uso nosso,
+
+184
+00:10:27.380 --> 00:10:29.680
+todo caso de uso que a gente implementar, vai ter isso,
+
+185
+00:10:29.800 --> 00:10:31.680
+que é, se eu passei aqui
+
+186
+00:10:31.680 --> 00:10:34.040
+no input um user ID e um plan ID,
+
+187
+00:10:34.660 --> 00:10:35.580
+eu preciso verificar
+
+188
+00:10:35.580 --> 00:10:37.460
+tanto que esse meu user ID
+
+189
+00:10:37.460 --> 00:10:39.620
+existe através daquele nosso
+
+190
+00:10:39.620 --> 00:10:40.760
+user account repository,
+
+191
+00:10:41.380 --> 00:10:43.360
+quanto que o nosso plan ID
+
+192
+00:10:43.360 --> 00:10:45.660
+também existe através de um plan repository
+
+193
+00:10:45.660 --> 00:10:48.040
+e, além disso, a gente pode ter
+
+194
+00:10:48.040 --> 00:10:49.220
+então deixa eu colocar aqui, ó, to do
+
+195
+00:10:49.220 --> 00:10:51.520
+verify
+
+196
+00:10:51.520 --> 00:10:53.900
+user exists, user account exists
+
+197
+00:10:53.900 --> 00:10:55.240
+verify
+
+198
+00:10:55.240 --> 00:10:58.300
+plan exists
+
+199
+00:10:58.300 --> 00:11:00.340
+e
+
+200
+00:11:00.340 --> 00:11:01.440
+verify
+
+201
+00:11:01.440 --> 00:11:04.360
+user does not have active
+
+202
+00:11:04.360 --> 00:11:05.040
+subscription tá bom? Então, a gente vai ter três validações E verify user does not have active subscription.
+
+203
+00:11:06.200 --> 00:11:06.460
+Tá bom?
+
+204
+00:11:06.600 --> 00:11:08.380
+Então, a gente vai ter três validações,
+
+205
+00:11:08.540 --> 00:11:11.880
+duas muito clássicas de praticamente qualquer use case vai ter,
+
+206
+00:11:12.320 --> 00:11:14.680
+que é basicamente validando que as entidades passadas
+
+207
+00:11:14.680 --> 00:11:16.520
+realmente existem no nosso repositório.
+
+208
+00:11:17.100 --> 00:11:19.900
+E essa terceira é um pouco mais de negócio,
+
+209
+00:11:19.900 --> 00:11:22.360
+que é no nosso negócio aqui, como a gente está planejando,
+
+210
+00:11:22.540 --> 00:11:25.280
+quando o usuário tenta assinar um plano,
+
+211
+00:11:25.720 --> 00:11:28.260
+caso ele já tenha um plano ativo, eu vou dar um erro, tá bom?
+
+212
+00:11:28.340 --> 00:11:31.280
+Falar, olha, não pode ter, se o usuário já tem uma assinatura ativa.
+
+213
+00:11:31.860 --> 00:11:34.300
+E aí, de novo, conforme o tempo passa,
+
+214
+00:11:34.380 --> 00:11:37.400
+você pode querer elaborar um pouco mais, deixar um pouco mais complexo,
+
+215
+00:11:37.780 --> 00:11:40.940
+você pode falar, quer ou não, se ele estiver escrevendo,
+
+216
+00:11:46.960 --> 00:11:47.500
+assinando um plano talvez de categoria maior, aí a gente faz essa cobrança, faz a cobrança da diferença do valor,
+
+217
+00:11:48.940 --> 00:11:49.220
+troca o plano dele para esse plano maior,
+
+218
+00:11:51.780 --> 00:11:52.140
+e também caso seja um plano menor, digamos assim, mais barato,
+
+219
+00:11:54.780 --> 00:11:55.180
+também ele faz um refund da diferença do valor.
+
+220
+00:11:58.760 --> 00:11:58.900
+Enfim, o interessante é que essa lógica continua,
+
+221
+00:12:05.780 --> 00:12:07.580
+essa regra de negócio continua fazendo parte aqui do seu caso de uso, tá bom? É uma regra dele que vai dizer como que essas questões, essas dependências devem ser orquestradas. E
+
+222
+00:12:07.580 --> 00:12:09.960
+fica bem contida aqui a lógica
+
+223
+00:12:09.960 --> 00:12:11.780
+da sua aplicação, tá bom? Então,
+
+224
+00:12:11.940 --> 00:12:13.900
+como essa aula já está um pouco grande, eu vou parar por aqui,
+
+225
+00:12:14.360 --> 00:12:15.920
+beleza? Eu vou deixar para vocês de exercício
+
+226
+00:12:15.920 --> 00:12:17.760
+adicionar essas validações aqui
+
+227
+00:12:17.760 --> 00:12:20.080
+e na próxima aula a gente vai escrever alguns testes
+
+228
+00:12:20.080 --> 00:12:22.000
+para esse nosso caso de uso e eu
+

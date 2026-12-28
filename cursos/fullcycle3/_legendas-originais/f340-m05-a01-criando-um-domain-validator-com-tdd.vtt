@@ -1,0 +1,266 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.900
+Um ponto importante em que a gente tem que validar nosso projeto aqui é nunca permitir
+
+2
+00:00:03.900 --> 00:00:09.780
+que crie uma entidade em um estado errado, quer dizer que toda vez que eu dou um nil
+
+3
+00:00:09.780 --> 00:00:14.900
+na nossa entidade de plano que a gente tem aqui, se eu não valido ela, tem a chance
+
+4
+00:00:14.900 --> 00:00:20.440
+de criar um plano com valores errados, seja com a quantidade de caractere, seja com informações
+
+5
+00:00:20.440 --> 00:00:26.060
+que não são válidas, então para isso a gente tem que criar um validator, para esse
+
+6
+00:00:26.060 --> 00:00:31.180
+caso a gente pode criar um validator personalizado, o mais simples possível, e eventualmente
+
+7
+00:00:31.180 --> 00:00:35.420
+depois a gente pode até trabalhar com os padrões para utilizar validators externos,
+
+8
+00:00:35.420 --> 00:00:40.360
+bastante cuidado em relação a isso, beleza, feito esse disclaimer, vamos aqui na prática
+
+9
+00:00:40.360 --> 00:00:44.220
+ver como isso vai funcionar, eu vou começar aqui com um teste para a gente forçar bem
+
+10
+00:00:44.220 --> 00:00:49.580
+o TDD, como esse é um validator eu vou utilizar ele em várias entidades, então eu vou deixar
+
+11
+00:00:49.580 --> 00:00:53.620
+dentro de unit, dentro de core e de work, então tudo que a gente está reutilizando
+
+12
+00:00:53.620 --> 00:00:58.780
+eu vou deixar dentro de work, vou criar um novo diretório chamado por exemplo validators,
+
+13
+00:00:58.780 --> 00:01:04.980
+validator, tanto faz o nome que você vai colocar, validators, para ter todos os validators,
+
+14
+00:01:04.980 --> 00:01:14.620
+eu vou chamar esse cara aqui de Domain Validator, beleza, e no nosso Domain Validator, a primeira
+
+15
+00:01:14.620 --> 00:01:17.660
+coisa que eu vou fazer aqui, eu vou dar um use em uma classe que ainda não existe, então
+
+16
+00:01:17.660 --> 00:01:21.420
+essa vai ser a ideia mesmo, realmente dar erro, onde vai estar essa classe? Ela vai
+
+17
+00:01:21.420 --> 00:01:29.780
+estar dentro de core, dentro de core, ela vai estar dentro de domain, nem é dentro
+
+18
+00:01:29.780 --> 00:01:36.820
+de domain, porque isso não faz parte do domain, faz parte do nosso seed work, aí dentro do
+
+19
+00:01:36.820 --> 00:01:40.620
+seed work, aí eu posso falar que esse seed work específico, ele está dentro de domain,
+
+20
+00:01:40.620 --> 00:01:54.740
+seed work que eu vou reutilizar em domain, em domain, em domain ele vai estar dentro
+
+21
+00:01:54.740 --> 00:02:01.580
+de novelo objects, então a gente já tem um, vai estar dentro de validators, e dentro
+
+22
+00:02:01.580 --> 00:02:13.980
+de validators, a gente vai ter a nossa classe chamada Domain Validator. Aqui, esse cara
+
+23
+00:02:13.980 --> 00:02:19.660
+tem que colocar o sufixo test, nunca esqueça isso, eu me exercei esquecendo agora, vai
+
+24
+00:02:19.660 --> 00:02:24.140
+dar um erro obviamente porque essa classe não existe, não tem problema, e o nosso
+
+25
+00:02:24.140 --> 00:02:29.060
+primeiro teste, vamos criar aqui o nosso teste, vou criar aqui com teste mesmo, posso criar
+
+26
+00:02:29.060 --> 00:02:35.780
+com it, com teste, tanto faz, e eu vou falar assim, show, show, ou seja, precisa lançar
+
+27
+00:02:35.780 --> 00:02:48.940
+um exception, quando, novelo, quando a gente formar um valor, no. Beleza, então aqui a
+
+28
+00:02:48.940 --> 00:02:51.300
+gente vai fazer a nossa avaliação, então vai ter que lançar um exception quando eu
+
+29
+00:02:51.300 --> 00:02:56.060
+passar um valor para o nosso Domain Validator dentro de algum método cujo o valor é no.
+
+30
+00:02:57.060 --> 00:03:00.980
+A gente vai fazer esse teste aqui, vamos criar essa classe, neste namespace, deixa eu ver
+
+31
+00:03:00.980 --> 00:03:08.980
+se o namespace está certinho, está certinho, vamos lá, acabei colocando dentro de core,
+
+32
+00:03:08.980 --> 00:03:17.580
+main, veja que aqui a estrutura está diferente, o nosso value object, o ideal é que o teste
+
+33
+00:03:17.580 --> 00:03:23.420
+esteja na mesma estrutura da implementação, enfim, então feito esse disclaimer, bora
+
+34
+00:03:23.420 --> 00:03:31.900
+continuar aqui, agora dentro de source, feedwork, temos o Domain, temos o nosso value object,
+
+35
+00:03:31.900 --> 00:03:37.460
+agora a gente quer também os nossos validators, pode ter vários, pode ter validators bem
+
+36
+00:03:37.460 --> 00:03:50.740
+específicos, validators, dentro de validators nós vamos ter o nosso Domain Validator, beleza,
+
+37
+00:03:50.740 --> 00:04:11.580
+então já defini aqui o namespace dele, que é justamente este, maravilha, definido aqui,
+
+38
+00:04:11.580 --> 00:04:17.620
+agora se eu vier aqui, já tem que dar certo acessar ele, já deu certo, maravilha, perfeito,
+
+39
+00:04:17.620 --> 00:04:24.340
+já estou conseguindo acessar corretamente o nosso Domain Validator, então agora eu
+
+40
+00:04:24.340 --> 00:04:33.380
+vou fazer um teste para falhar, vamos pegar o nosso Domain Validator, eu vou ter um método
+
+41
+00:04:33.380 --> 00:04:41.540
+chamado not null, onde eu vou passar um valor, vou ter um parâmetro chamado value, vou até
+
+42
+00:04:41.540 --> 00:04:46.220
+definir o nome do parâmetro pelo nosso teste, e eu vou passar null, quando eu passar isso
+
+43
+00:04:46.220 --> 00:04:51.420
+eu quero que ele dê um exception, por hora, estou testando aqui porque esse método nem
+
+44
+00:04:51.420 --> 00:04:55.300
+existe, não é isso mesmo, se eu rodar o nosso teste que vai falhar e tem que falhar
+
+45
+00:04:55.300 --> 00:05:04.460
+mesmo, vamos ver aqui, vai funcionar, tem que ser o nosso método estático, public static
+
+46
+00:05:04.460 --> 00:05:17.660
+function, o nome que a gente definiu aqui é not null, not null, ele faz um return
+
+47
+00:05:17.660 --> 00:05:25.420
+void, não precisa retornar nada, e aqui então, só de definir esse cara, já não tem o nosso
+
+48
+00:05:25.420 --> 00:05:34.140
+valor, já está dando erro o nosso value, não precisa definir aqui, eu posso deixar
+
+49
+00:05:34.140 --> 00:05:40.820
+um valor de full, de null, eu posso deixar assim, esse valor ser opcionalmente, pode passar
+
+50
+00:05:40.820 --> 00:05:45.940
+ou não, quando eu passar null, o que tem que fazer, tem que estourar um exception,
+
+51
+00:05:45.940 --> 00:05:52.420
+que por enquanto, só para você passar, eu posso estourar um exception, e aqui eu só
+
+52
+00:05:52.420 --> 00:05:58.740
+vou falar que a gente espera um exception, eu espero que ele estoure, uma truce, por
+
+53
+00:05:58.740 --> 00:06:13.460
+enquanto uma exception, depois a gente vai ter excepções especificas do domínio, exception,
+
+54
+00:06:13.460 --> 00:06:22.980
+maravilha, e vai falhar, vamos ver esse teste aqui, composer test, eu sempre falo isso,
+
+55
+00:06:22.980 --> 00:06:26.900
+as grandes literaturas sempre recomendam que você faça o teste primeiramente falhar,
+
+56
+00:06:26.900 --> 00:06:32.060
+para depois ver se ele vai funcionar, então veja que falhou, então nossa setup é ready,
+
+57
+00:06:32.060 --> 00:06:35.540
+agora a gente faz ele simplesmente passar, e depois a gente vai refatorando e melhorando
+
+58
+00:06:35.540 --> 00:06:40.700
+esse teste aqui, então agora o que eu vou fazer, aqui eu posso verificar se esse valor
+
+59
+00:06:40.700 --> 00:06:48.420
+é igual a null, por exemplo, então faz um if, empty, value, que é o nome do nosso
+
+60
+00:06:48.420 --> 00:06:51.460
+parâmetro, se esse valor for igual a null, aí por enquanto eu vou estourar um exception
+
+61
+00:06:51.460 --> 00:07:03.540
+aqui, então true, new, e eu vou estourar uma exception mesmo, exception, por enquanto
+
+62
+00:07:03.540 --> 00:07:22.060
+o próximo é a gente falar aqui, not be empty, ou null, beleza, vamos rodar agora, tem que
+
+63
+00:07:22.060 --> 00:07:30.620
+passar, olha só que passou, então agora a gente já tem o nosso teste passando, atendendo
+
+64
+00:07:30.620 --> 00:07:34.160
+a expectativa aqui, a nossa implementação atendendo a expectativa do teste, e na próxima
+
+65
+00:07:34.160 --> 00:07:40.380
+etapa a gente vai refatorar esse nosso teste, e consequentemente também a nossa validação,
+
+66
+00:07:40.380 --> 00:07:41.980
+é isso aí, e bora continuar.
+

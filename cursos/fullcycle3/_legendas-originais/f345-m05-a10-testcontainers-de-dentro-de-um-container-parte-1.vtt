@@ -1,0 +1,1030 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.220
+Salve, Deus, beleza? Continuamos com a nossa API do catálogo, para a gente poder fechar o nosso capítulo com chave de ouro.
+
+2
+00:00:06.740 --> 00:00:13.660
+Nós vamos habilitar o suporte a esse teste containers dentro do container Node que nós temos na nossa aplicação.
+
+3
+00:00:14.380 --> 00:00:21.660
+É porque da forma que a gente foi configurando tudo aqui através do capítulo, eu desativei o Docker para o Node.
+
+4
+00:00:28.380 --> 00:00:32.960
+o Docker para o Node, porque a gente vai precisar habilitar o uso do Docker dentro do container do Node e isso não é tão simples assim, nós vamos ter que fazer algumas configurações.
+
+5
+00:00:33.100 --> 00:00:39.520
+É importante que você entenda todo esse processo e a gente vai até ganhar alguns conhecimentos
+
+6
+00:00:39.520 --> 00:00:46.620
+além de teste container, saber mais coisas na base, nos fundamentos do Docker.
+
+7
+00:00:46.840 --> 00:00:47.980
+Então, bora lá.
+
+8
+00:00:50.300 --> 00:00:51.840
+Então, nós temos aqui a nossa aplicação.
+
+9
+00:00:52.700 --> 00:00:57.640
+Se eu rodar aqui o dev container, não vai ser executado, exatamente por quê?
+
+10
+00:00:57.640 --> 00:01:02.040
+Vamos até abrir aqui, fazer um open folder em container.
+
+11
+00:01:03.620 --> 00:01:06.840
+Ele não vai demorar muito.
+
+12
+00:01:06.980 --> 00:01:08.880
+Vou iniciar aqui o ambiente de teste.
+
+13
+00:01:09.920 --> 00:01:11.920
+O que a gente configurou lá atrás.
+
+14
+00:01:12.900 --> 00:01:15.780
+A partir de agora, a gente vai começar sempre pelo teste,
+
+15
+00:01:15.860 --> 00:01:18.780
+a não ser que a gente queira habilitar o desenvolvimento ali
+
+16
+00:01:18.780 --> 00:01:21.160
+para poder fazer alguma questão.
+
+17
+00:01:21.160 --> 00:01:26.400
+Então fica fácil mudar esses dois ambientes aí.
+
+18
+00:01:26.400 --> 00:01:33.200
+Também ele só vai subir um container com o Node e vai instalar
+
+19
+00:01:33.200 --> 00:01:40.080
+aqueles plugins no container e tudo mais. Tá pedindo pra fazer o rebuild aqui.
+
+20
+00:01:40.080 --> 00:01:47.520
+Não tem problema. Acho que a gente já tem aqui as nossas pastas. Então, deixa eu matar tudo isso aqui.
+
+21
+00:01:47.520 --> 00:01:57.880
+Se eu chegar aqui agora no teste lá do Elasticsearch com a categoria repositório aqui
+
+22
+00:01:59.500 --> 00:02:01.960
+Vou chegar aqui e rodar esse teste
+
+23
+00:02:04.180 --> 00:02:06.020
+Vou rodar de novo aqui porque é a primeira vez
+
+24
+00:02:06.020 --> 00:02:08.000
+ele zica quando ele está
+
+25
+00:02:08.000 --> 00:02:10.100
+abrindo um novo terminal, então ele vai
+
+26
+00:02:10.100 --> 00:02:10.680
+acabar
+
+27
+00:02:10.680 --> 00:02:14.000
+mostrando um erro, isso aqui é um erro
+
+28
+00:02:14.000 --> 00:02:16.000
+do teste containers, ele não conseguiu achar
+
+29
+00:02:17.640 --> 00:02:18.920
+a estratégia
+
+30
+00:02:18.920 --> 00:02:19.840
+para poder
+
+31
+00:02:19.840 --> 00:02:22.440
+trabalhar com container runtime
+
+32
+00:02:22.440 --> 00:02:24.000
+o container runtime
+
+33
+00:02:24.000 --> 00:02:26.760
+envolve qual é
+
+34
+00:02:26.760 --> 00:02:28.800
+o gerenciador de containers
+
+35
+00:02:28.800 --> 00:02:30.720
+que nós vamos querer utilizar.
+
+36
+00:02:30.880 --> 00:02:32.500
+Porque hoje a gente não tem somente o Docker,
+
+37
+00:02:32.700 --> 00:02:35.080
+tem Rancher,
+
+38
+00:02:36.380 --> 00:02:36.680
+tem
+
+39
+00:02:36.680 --> 00:02:38.760
+Podman e tem outras
+
+40
+00:02:38.760 --> 00:02:40.820
+ferramentas
+
+41
+00:02:40.820 --> 00:02:42.440
+também que não são conhecidas.
+
+42
+00:02:43.300 --> 00:02:44.940
+Isso está tudo configurado via código.
+
+43
+00:02:45.720 --> 00:02:48.260
+Qual a estratégia que eu quero utilizar para poder rodar os containers?
+
+44
+00:02:48.400 --> 00:02:51.940
+Então, eu vou ter que habilitar isso no meu container do Node.
+
+45
+00:02:52.720 --> 00:02:56.960
+A primeira coisa que a gente vai ter que pensar aqui
+
+46
+00:02:56.960 --> 00:03:01.220
+é como a gente vai permitir que o nosso container
+
+47
+00:03:01.220 --> 00:03:04.940
+rode o client do Docker.
+
+48
+00:03:05.300 --> 00:03:08.820
+Porque, na verdade, até instalar o client do Docker
+
+49
+00:03:08.820 --> 00:03:10.360
+dentro do container é simples.
+
+50
+00:03:10.840 --> 00:03:15.360
+Mas como que esse container vai usar esse client do Docker
+
+51
+00:03:15.360 --> 00:03:18.240
+para se comunicar com o servidor do Docker?
+
+52
+00:03:18.920 --> 00:03:20.680
+Porque, no caso, o servidor do Docker
+
+53
+00:03:20.680 --> 00:03:23.120
+está rodando na máquina host, a nossa máquina.
+
+54
+00:03:23.700 --> 00:03:28.200
+Então, o container vai ter que sair dele ali e comunicar com a nossa
+
+55
+00:03:28.200 --> 00:03:31.000
+máquina. Então, tem algumas formas de fazer isso.
+
+56
+00:03:32.340 --> 00:03:35.920
+Tem um tipo de imagem
+
+57
+00:03:35.920 --> 00:03:39.040
+aqui no Docker Hub, que é mantida pela própria Docker, inclusive,
+
+58
+00:03:39.900 --> 00:03:43.440
+chamado de Docker Dind, que é o Docker in Docker.
+
+59
+00:03:44.580 --> 00:03:47.920
+Então, essa imagem já vai ter o client do docker,
+
+60
+00:03:49.360 --> 00:03:53.020
+aí você só tem que apontar como ele vai apontar para o servidor,
+
+61
+00:03:53.100 --> 00:03:55.840
+o servidor pode estar na sua máquina, como pode estar em outra máquina.
+
+62
+00:03:56.860 --> 00:04:01.940
+E aí a gente já conseguiria usar tranquilamente o client do docker
+
+63
+00:04:01.940 --> 00:04:03.740
+dentro de um container docker.
+
+64
+00:04:04.780 --> 00:04:08.880
+Mas se a gente usar esse docker-dind, vai acontecer que a gente vai ter que instalar o Node,
+
+65
+00:04:09.040 --> 00:04:13.360
+configurar um usuário com as permissões necessárias, Node também,
+
+66
+00:04:13.560 --> 00:04:16.520
+como a gente já tem ali na imagem padrão.
+
+67
+00:04:16.980 --> 00:04:21.280
+Então, eu não quero ir por esse caminho, mas já saiba que a gente pode rodar
+
+68
+00:04:21.280 --> 00:04:26.540
+o client do Docker num container Docker com essa imagem aqui já de forma facilitada.
+
+69
+00:04:26.620 --> 00:04:29.500
+Já usei isso aqui para algumas coisas que eu já fiz.
+
+70
+00:04:31.080 --> 00:04:33.340
+Então, na verdade, o que a gente vai fazer é a segunda opção,
+
+71
+00:04:33.900 --> 00:04:38.080
+que é pegar essa imagem node e colocar o client docker dentro dela.
+
+72
+00:04:39.420 --> 00:04:41.260
+Então, eu vou fazer o seguinte aqui.
+
+73
+00:04:41.260 --> 00:04:47.680
+Eu vou rodar exatamente um comandinho esse aqui ó
+
+74
+00:04:47.680 --> 00:04:52.360
+poderia até colocar no mesmo run aqui de cima mas eu quero colocar separado
+
+75
+00:04:52.360 --> 00:05:00.400
+então nós vamos instalar o curr e instalar o client do docker com essas duas linhas que
+
+76
+00:05:00.400 --> 00:05:07.500
+esse curr que ele vai acabar esse script sh lá do site do Docker, getDocker, a gente consegue pegar o Docker.
+
+77
+00:05:07.700 --> 00:05:08.060
+Beleza.
+
+78
+00:05:08.200 --> 00:05:12.240
+Então, aqui eu já vou ter o client do Docker instalado.
+
+79
+00:05:13.200 --> 00:05:15.560
+Aí eu vou definir uma variável de ambiente.
+
+80
+00:05:16.180 --> 00:05:20.980
+Isso aqui vai servir para a gente poder delimitar qual é o grupo
+
+81
+00:05:20.980 --> 00:05:29.100
+que o nosso usuário vai ter que estar inserido para que a gente possa
+
+82
+00:05:29.100 --> 00:05:33.680
+ter permissões dentro desse container de rodar os comandos do que sem ter que
+
+83
+00:05:33.680 --> 00:05:40.040
+ficar fazendo tudo nem nada tá é o id quando você instala e o doc
+
+84
+00:05:40.040 --> 00:05:46.020
+tudo bonitinho você vai ver que nos grupos existe existe um ID 999, que é o ID do grupo
+
+85
+00:05:46.020 --> 00:05:47.960
+do Docker. Quem está inserido nesse grupo tem
+
+86
+00:05:47.960 --> 00:05:50.080
+permissão de fazer os comandos
+
+87
+00:05:50.080 --> 00:05:50.880
+com o Docker ali.
+
+88
+00:05:51.700 --> 00:05:53.660
+Posso até abrir uma instância do terminal.
+
+89
+00:05:55.740 --> 00:05:56.040
+A gente pode
+
+90
+00:05:56.040 --> 00:05:57.060
+fazer aqui um catch,
+
+91
+00:05:57.660 --> 00:05:59.180
+inclusive até aqui na memória.
+
+92
+00:06:00.240 --> 00:06:02.160
+Se eu fizer um catch no etc barra group,
+
+93
+00:06:02.380 --> 00:06:03.280
+eu vou ver que
+
+94
+00:06:03.280 --> 00:06:05.460
+o grupo Docker já foi criado
+
+95
+00:06:05.460 --> 00:06:08.200
+quando eu instalei esse docker aqui em algum momento da minha vida.
+
+96
+00:06:09.700 --> 00:06:13.120
+E o meu usuário agem, que é o meu padrão, está inserido nesse grupo.
+
+97
+00:06:13.460 --> 00:06:16.280
+Então ele vai ter as permissões sem que a gente tenha que fazer o sudo.
+
+98
+00:06:16.920 --> 00:06:20.660
+Isso aqui vai ser importante também, porque quando eu estiver em um ambiente de CI,
+
+99
+00:06:20.660 --> 00:06:24.100
+esse 999 aqui pode ser totalmente diferente.
+
+100
+00:06:27.080 --> 00:06:28.120
+Então, via variável de ambiente vai nos ajudar demais.
+
+101
+00:06:31.920 --> 00:06:35.960
+E antes aqui da gente estabelecer esse user node, nós vamos rodar esses dois comandinhos aqui. O primeiro, para poder
+
+102
+00:06:35.960 --> 00:06:40.080
+criar um grupo, se ele não
+
+103
+00:06:40.080 --> 00:06:43.860
+existe, com esse ID 999, porque ele é necessário.
+
+104
+00:06:44.360 --> 00:06:48.240
+Então, se não existir, ele vai acabar criando um docker host group apenas um nome que eu
+
+105
+00:06:48.240 --> 00:06:54.040
+criei caso ele não exista, caso ele exista esse comando aqui vai dar um erro
+
+106
+00:06:54.040 --> 00:06:58.780
+a gente faz um exit 0 para ele não matar o process build da imagem
+
+107
+00:06:58.780 --> 00:07:10.640
+aí eu vou usar o user mod para poder fazer essa opção aqui, "-a", "-g", para ele poder adicionar o usuário Node nesse grupo 999.
+
+108
+00:07:11.060 --> 00:07:12.780
+Porque o meu usuário da minha máquina está lá,
+
+109
+00:07:12.960 --> 00:07:14.660
+mas o usuário do container não está.
+
+110
+00:07:15.300 --> 00:07:17.280
+Então, ele vai conseguir ter essas permissões.
+
+111
+00:07:17.420 --> 00:07:17.800
+Beleza.
+
+112
+00:07:18.880 --> 00:07:22.920
+Agora, a gente vai fazer uma transformação aqui no nosso Docker Compose de teste.
+
+113
+00:07:23.640 --> 00:07:25.300
+Primeira coisa,
+
+114
+00:07:26.340 --> 00:07:28.460
+vou colocar essas informações, talvez elas
+
+115
+00:07:28.460 --> 00:07:29.700
+fiquem melhor aqui embaixo.
+
+116
+00:07:30.760 --> 00:07:32.280
+O stop signal
+
+117
+00:07:32.280 --> 00:07:37.400
+vai ser o sigq.
+
+118
+00:07:38.040 --> 00:07:38.800
+Existem
+
+119
+00:07:38.800 --> 00:07:41.640
+sinais que eu posso mandar
+
+120
+00:07:41.640 --> 00:07:43.300
+para um processo
+
+121
+00:07:43.300 --> 00:07:45.680
+para que ele morra.
+
+122
+00:07:46.200 --> 00:07:48.060
+A gente tem a forma graciosa,
+
+123
+00:07:48.340 --> 00:07:53.240
+que é esperar ali que ele termine de fazer alguma coisa,
+
+124
+00:07:53.240 --> 00:07:56.060
+mas ele já está com esse sinal, depois ele acaba fechando.
+
+125
+00:07:56.620 --> 00:07:58.120
+Ou o SIGQ, que é
+
+126
+00:07:58.120 --> 00:08:01.820
+mandei o sinal, você vai morrer agora e pronto.
+
+127
+00:08:02.300 --> 00:08:05.620
+Então, a gente vai precisar disso para o controle do teste de containers,
+
+128
+00:08:05.620 --> 00:08:13.460
+porque se a gente precisar de parar containers ou fazer coisas abruptas,
+
+129
+00:08:13.520 --> 00:08:17.180
+a gente tem que estar configurado aqui com esse SIGQ.
+
+130
+00:08:17.700 --> 00:08:25.280
+Nós vamos precisar habilitar também o STD in Open Go True e o TTY, O stdin. O pingo a true. E o tty.
+
+131
+00:08:25.900 --> 00:08:27.480
+Que é justamente aquelas duas opções.
+
+132
+00:08:27.940 --> 00:08:30.180
+Que vocês aprenderam lá no início do curso full cycle.
+
+133
+00:08:30.280 --> 00:08:31.780
+A gente faz um docker exec.
+
+134
+00:08:31.900 --> 00:08:32.480
+Menos it.
+
+135
+00:08:33.280 --> 00:08:35.800
+Então o stdin aqui.
+
+136
+00:08:35.880 --> 00:08:38.100
+Habilita a entrada.
+
+137
+00:08:38.100 --> 00:08:38.880
+A entrada padrão.
+
+138
+00:08:40.480 --> 00:08:41.340
+Para o container.
+
+139
+00:08:41.860 --> 00:08:43.960
+Para a gente poder manipular.
+
+140
+00:08:44.300 --> 00:08:47.980
+Ali com comandos. E outras coisas, e o tty
+
+141
+00:08:47.980 --> 00:08:51.920
+permite que a gente tenha um terminal para poder jogar esses comandos lá.
+
+142
+00:08:52.120 --> 00:08:55.920
+Então é a mesma coisa a gente está fazendo isso. E eu tenho que habilitar aqui o
+
+143
+00:08:55.920 --> 00:09:00.140
+privilege.gwathru para dar permissão elevada a esse container
+
+144
+00:09:00.140 --> 00:09:03.920
+porque ele vai rodar esses comandos com docker se eu não fizer isso aqui
+
+145
+00:09:03.920 --> 00:09:08.780
+ele não vai ter as permissões necessárias para poder, dentro do container,
+
+146
+00:09:09.300 --> 00:09:16.220
+criar imagens, criar containers, criar volumes, networks, ou o que for necessário.
+
+147
+00:09:17.500 --> 00:09:22.460
+Além disso, nós vamos precisar de mais duas configurações aqui nos volumes.
+
+148
+00:09:24.160 --> 00:09:26.360
+Essas duas configurações aqui são muito importantes.
+
+149
+00:09:27.940 --> 00:09:31.880
+Primeiro, o SOC do processo do Docker,
+
+150
+00:09:32.040 --> 00:09:35.880
+porque existem formas de a gente identificar o servidor do Docker.
+
+151
+00:09:35.880 --> 00:09:37.620
+Eu estou aqui dentro do container.
+
+152
+00:09:39.580 --> 00:09:43.380
+Então, se eu tenho o docker.soc, que é um
+
+153
+00:09:43.380 --> 00:09:45.560
+Unix socket,
+
+154
+00:09:46.320 --> 00:09:48.920
+na verdade aqui está errado, Unix socket,
+
+155
+00:09:50.120 --> 00:09:56.500
+eu tenho, ao invés de a gente ficar identificando qual é o ID do processo do servidor do docker,
+
+156
+00:09:57.600 --> 00:10:00.120
+eu consigo ter esse soc,
+
+157
+00:10:00.680 --> 00:10:05.960
+que já serve para eu poder identificar qual é o processo do meu servidor.
+
+158
+00:10:06.040 --> 00:10:09.580
+Isso aqui é uma das formas de a gente identificar o daemon do dock, que é o servidor.
+
+159
+00:10:10.060 --> 00:10:12.860
+Então, esse volume está pegando exatamente o SOC da minha máquina
+
+160
+00:10:12.860 --> 00:10:19.000
+e compartilhando para dentro do container com uma permissão apenas de leitura, read only.
+
+161
+00:10:19.580 --> 00:10:24.740
+Porque, por segurança, é para a gente não deixar que o container afete isso aqui e faça nenhuma mudança.
+
+162
+00:10:24.820 --> 00:10:27.480
+Isso aqui também representaria um risco de segurança.
+
+163
+00:10:27.960 --> 00:10:31.740
+E aí nós temos que pegar a configuração do nosso
+
+164
+00:10:31.740 --> 00:10:35.340
+docker ali que tem as nossas credenciais.
+
+165
+00:10:36.340 --> 00:10:40.100
+Então estou pegando aqui da minha pasta de usuário e compartilhando para dentro
+
+166
+00:10:40.100 --> 00:10:43.560
+da pasta do usuário node, que é onde a gente vai rodar
+
+167
+00:10:43.560 --> 00:10:47.420
+os nossos comandos ali.
+
+168
+00:10:47.500 --> 00:10:50.500
+Na verdade, a gente nem vai ficar rodando os comandos, vai ser o test container que
+
+169
+00:10:50.500 --> 00:10:51.360
+vai acabar utilizando.
+
+170
+00:10:51.440 --> 00:10:57.900
+Então, também ele é read-only para que não se faça nenhuma modificação.
+
+171
+00:10:59.340 --> 00:11:03.880
+Nós temos outras opções também para poder identificar o servidor do Docker.
+
+172
+00:11:03.880 --> 00:11:08.680
+Ao invés de a gente trabalhar com o Unix Socket, eu poderia trabalhar com uma API.
+
+173
+00:11:10.040 --> 00:11:18.340
+Então, o Docker Daemon pode habilitar uma API HTTP.
+
+174
+00:11:19.520 --> 00:11:23.160
+A gente poderia ir lá no servidor do Docker, no arquivo, se eu não me engano.
+
+175
+00:11:23.300 --> 00:11:30.520
+Às vezes eu faço isso aqui para algumas coisas que eu preciso, acho que eu tenho isso aqui na memória, barra etc, barra docker
+
+176
+00:11:30.520 --> 00:11:38.780
+esse arquivinho aqui, inclusive vou até fazer um catch nele, ou eu já devo ter feito um load aqui
+
+177
+00:11:38.780 --> 00:11:46.240
+alguma coisa assim, às vezes eu guardo um load aqui, eu não lembro se eu guardei dessa vez. Eu sempre guardo.
+
+178
+00:11:48.140 --> 00:11:50.120
+Então, vou fazer aqui um catch.
+
+179
+00:11:52.640 --> 00:11:57.780
+Aqui a gente habilita como que...
+
+180
+00:11:57.780 --> 00:11:59.740
+A gente faz configurações, na verdade, para o servidor,
+
+181
+00:12:00.180 --> 00:12:06.280
+mas no caso do roasts, eu habilito que formas que eu estou disponibilizando esse servidor do Docker.
+
+182
+00:12:06.720 --> 00:12:09.800
+Então, o Unix Socket, que é o padrão que já é habilitado.
+
+183
+00:12:10.480 --> 00:12:15.600
+Se eu quiser fazer uma configuração e quiser continuar utilizando ele, eu tenho que habilitar isso aqui.
+
+184
+00:12:15.600 --> 00:12:21.020
+Mas aí eu habilito aqui a API que roda na porta 2375.
+
+185
+00:12:21.920 --> 00:12:27.760
+Então, seria uma outra forma de fazer essa configuração via essa API, mas a API
+
+186
+00:12:27.760 --> 00:12:31.920
+acaba sendo mais lenta que o Unix Socket, porque a gente está trabalhando
+
+187
+00:12:31.920 --> 00:12:35.900
+comunicando diretamente com o processo do servidor.
+
+188
+00:12:37.980 --> 00:12:39.640
+Então, eu prefiro habilitar isso aqui
+
+189
+00:12:39.640 --> 00:12:43.880
+porque vai ser muito mais performático, vai ser a
+
+190
+00:12:43.880 --> 00:12:45.620
+comunicação direta.
+
+191
+00:12:46.020 --> 00:12:46.860
+Beleza, pessoal.
+
+192
+00:12:47.220 --> 00:12:49.620
+Eu não quero terminar tudo aqui nessa aula.
+
+193
+00:12:50.060 --> 00:12:53.680
+Mas essa aula foi mais para a gente poder entender todos esses conceitos
+
+194
+00:12:53.680 --> 00:13:00.280
+que foram usados ali para poder fazer isso.
+
+195
+00:13:00.380 --> 00:13:02.540
+Eu só quero terminar aqui a instalação.
+
+196
+00:13:02.540 --> 00:13:06.860
+E aí um detalhe importante sobre aquela mudança no Dockerfile aqui de dev,
+
+197
+00:13:08.380 --> 00:13:12.060
+isso aqui vai demorar um pouquinho quando você está refazendo o build,
+
+198
+00:13:12.220 --> 00:13:16.160
+porque aquele processo ali do get docker para ele poder instalar o client do docker
+
+199
+00:13:16.160 --> 00:13:18.120
+demora um pouquinho, tá?
+
+200
+00:13:19.700 --> 00:13:24.020
+Ele está fazendo o apt update, agora sim ele começou, ele detectou
+
+201
+00:13:24.020 --> 00:13:25.820
+até que eu estou usando o WSL
+
+202
+00:13:25.820 --> 00:13:34.440
+e aqui ele vai esperar, está vendo que ele está esperando 20 segundos, ele dá esse
+
+203
+00:13:34.440 --> 00:13:39.980
+tempinho aqui, caso não queira continuar, eu posso fazer um control c para poder
+
+204
+00:13:39.980 --> 00:13:45.500
+quebrar, agora que passou, ele faz a configuração.
+
+205
+00:13:48.100 --> 00:13:51.920
+Esse get docker é bom porque ele é multi em sistemas operacionais. Então, se você tiver uma distribuição Debian,
+
+206
+00:13:52.620 --> 00:13:56.180
+Fedora, OpenSUSE ou algo assim,
+
+207
+00:13:56.180 --> 00:13:59.500
+você não precisa ficar se preocupando ali, porque normalmente a instalação do docker padrão,
+
+208
+00:13:59.960 --> 00:14:03.460
+você pega os comandos da documentação com base na sua distribuição.
+
+209
+00:14:03.940 --> 00:14:08.140
+Então, esse shell script vai identificar qual é a sua distribuição
+
+210
+00:14:08.140 --> 00:14:09.920
+e já vai fazer a instalação.
+
+211
+00:14:10.720 --> 00:14:13.020
+No caso, é somente para Linux mesmo.
+
+212
+00:14:13.020 --> 00:14:17.460
+A gente não vai rodar isso diretamente no Windows ou no Mac,
+
+213
+00:14:17.620 --> 00:14:18.880
+aí já são outras histórias.
+
+214
+00:14:18.960 --> 00:14:20.900
+No caso do Windows, tem o próprio WCL aí.
+
+215
+00:14:21.060 --> 00:14:23.080
+Só para poder deixar claro.
+
+216
+00:14:23.180 --> 00:14:27.720
+Aí ele vai terminar, fazer aqui todo o processo
+
+217
+00:14:27.720 --> 00:14:32.080
+vai ser muito legal que a gente vai executar um comando doc, eu posso parar
+
+218
+00:14:32.080 --> 00:14:36.280
+um container de dentro do meu container, iniciar um novo container a partir do meu
+
+219
+00:14:36.280 --> 00:14:40.220
+container. E enquanto ele está fazendo aqui a instalação, isso pode parecer
+
+220
+00:14:40.220 --> 00:14:44.240
+surpreendente, porque eu estou rodando o docker dentro do docker, na verdade
+
+221
+00:14:44.240 --> 00:14:45.720
+o docker está rodando na sua máquina.
+
+222
+00:14:46.280 --> 00:14:47.960
+É só o client que está rodando no seu
+
+223
+00:14:47.960 --> 00:14:50.240
+container, ele tem que ter as devidas permissões.
+
+224
+00:14:50.900 --> 00:14:51.920
+A gente tem que sempre
+
+225
+00:14:51.920 --> 00:14:53.940
+lembrar, como o Wesley falou lá
+
+226
+00:14:53.940 --> 00:14:55.820
+no módulo inicial, Docker
+
+227
+00:14:55.820 --> 00:14:57.040
+é apenas
+
+228
+00:14:57.040 --> 00:14:59.420
+um container
+
+229
+00:14:59.420 --> 00:15:01.320
+runtime que vai
+
+230
+00:15:01.320 --> 00:15:03.840
+rodar tudo
+
+231
+00:15:03.840 --> 00:15:06.220
+em processo. Container é processo no final das contas.
+
+232
+00:15:06.740 --> 00:15:07.100
+Então,
+
+233
+00:15:07.840 --> 00:15:10.340
+se eu quisesse criar um servidor
+
+234
+00:15:10.340 --> 00:15:12.060
+de Docker dentro aqui do meu
+
+235
+00:15:12.060 --> 00:15:13.680
+container, eu conseguiria também.
+
+236
+00:15:15.200 --> 00:15:16.240
+Mas o ponto é que
+
+237
+00:15:16.240 --> 00:15:17.560
+eu vou continuar utilizando
+
+238
+00:15:17.560 --> 00:15:19.920
+o servidor da minha máquina.
+
+239
+00:15:20.040 --> 00:15:22.240
+Mas não teria nenhuma surpresa. Isso não é
+
+240
+00:15:22.240 --> 00:15:24.280
+nenhuma tecnologia, a última
+
+241
+00:15:24.280 --> 00:15:30.960
+techpix da humanidade em rodar um servidor de Docker dentro de um container.
+
+242
+00:15:32.160 --> 00:15:35.340
+Beleza, então nós temos aqui tudo isso pronto.
+
+243
+00:15:35.520 --> 00:15:37.440
+Vamos ver se a gente abre o terminal bonitinho.
+
+244
+00:15:38.680 --> 00:15:40.920
+Então se eu rodar aqui o comando docker ps, olha só.
+
+245
+00:15:40.920 --> 00:15:47.920
+Eu tenho o mesmo resultado que eu tenho rodando aqui no terminal da minha máquina.
+
+246
+00:15:49.920 --> 00:15:54.280
+Então, o servidor do Docker está rodando aqui.
+
+247
+00:15:55.080 --> 00:15:58.700
+Então, a gente só tem o controle de dentro desse container.
+
+248
+00:16:00.880 --> 00:16:10.680
+Agora o teste container vai poder iniciar, vai poder fazer o que quiser, sem que a gente tenha que
+
+249
+00:16:10.680 --> 00:16:18.720
+se preocupar com qualquer coisa. Vamos só dar uma testadinha aqui, na próxima aula eu quero brincar
+
+250
+00:16:18.720 --> 00:16:25.800
+mais um pouquinho com isso. Vamos rodar aqui, tem que rodar mais uma vez que está abrindo o terminal
+
+251
+00:16:25.800 --> 00:16:32.640
+ele está
+
+252
+00:16:32.640 --> 00:16:36.460
+eu acho que eu estou com alguma coisa aqui de debug ativo
+
+253
+00:16:36.460 --> 00:16:40.900
+workspace, isso na próxima aula que a gente dá
+
+254
+00:16:40.900 --> 00:16:47.640
+a gente termina essa parte, mas enfim, a gente já consegue rodar aqui esses
+
+255
+00:16:47.640 --> 00:16:52.260
+containers. O erro ali já foi diferente.
+
+256
+00:16:52.380 --> 00:16:56.180
+Na próxima aula a gente termina isso então, pessoal. Então vamos continuar nossa saga.
+
+257
+00:16:56.320 --> 00:16:57.860
+É isso aí e até a próxima.
+

@@ -1,0 +1,43 @@
+---
+tipo: aula
+curso: "Full Cycle 3.0"
+disciplina: "Admin catalogo de vídeo - Codeflix - .NET (Back-end)"
+modulo: "Introdução"
+aula: 3
+titulo: "Recapitulando o Microsserviço"
+duracao: "07:14"
+status: transcrita
+conteudo_id: 7567
+video_id: "17673ce1-a926-4f9c-a83d-b919a058f6cd"
+temas: []
+---
+
+# Recapitulando o Microsserviço
+
+[Full Cycle 3.0](../../00-full-cycle-3.md) › [Admin catalogo de vídeo - Codeflix - .NET (Back-end)](../f336-admin-catalogo-de-video-codeflix-net-back-end.md) › [Introdução](f336-m01-introducao.md)
+
+← [Recapitulando a Solução](../m01-introducao/f336-m01-a02-recapitulando-a-solucao.md) · [Apresentando as features](../m01-introducao/f336-m01-a04-apresentando-as-features.md) →
+
+## Transcrição
+
+**[00:00]** Fala, pessoal, tudo bom? Sejam bem-vindos a mais esta aula. Na aula passada, a gente fez um overview sobre a arquitetura da solução de maneira geral. A gente viu todos os microserviços. Nesta aula, a gente vai falar mais especificamente sobre o microserviço de assistimódulo, que é o back-end admin do catálogo de vídeos, que é o cara que vai ser responsável por administrar toda a questão do catálogo de vídeos. Ok? E, bom, a gente tem aqui o C4 dele, bem mais específico dele aqui. Então, vamos lá. Bom, a gente vai atuar majoritariamente aqui, que é o container, que, na verdade, é a nossa aplicação. A nossa aplicação, na verdade, é este microserviço, que aqui a gente está tratando como container, para a gente ter uma visão legal. E é o sistema que vai gerenciar o vídeo.
+
+**[00:45]** Na verdade, o vídeo vai ser a parte principal, com certeza. Se a gente pensar na Netflix, o vídeo é uma das partes principais, o catálogo, de maneira geral, a navegação. Mas tudo isso gera em torno do vídeo. Então, a gente vai ter o vídeo, com certeza. A gente vai ter a questão de incluir e editar, gerenciar a categoria de maneira geral, incluir, editar e gerenciar também os gêneros de maneira geral e também os membros de elenco. E vai envolver bastante coisa legal, vai envolver o upload de vídeos e etc. Mas isso aqui é um apanhado mais da solução. A gente vai falar mais o que esse cara faz, o que é esperado dele, quem vai atuar em cima dele. Então, bom, vamos lá. Este é, digamos, este é o sistema que a gente vai trabalhar, o software que a gente vai mais estar em cima, o que a gente vai mais codar ali, o principal que a gente vai codar.
+
+**[01:32]** E este carinha aqui, ele tem bastante itens de auxílio para ele funcionar, para a solução como um todo funcionar. Ela tem bastante itens. A gente vai ter o banco de dados, o banco de dados vai ser um MySQL. Então, vai ser bem legal, a gente vai trabalhar com o MySQL. E, puxa, é um banco de dados sensacional. E é nele que a gente vai guardar as nossas questões de catálogo, vídeo, categoria, gênero, mesmo de elenco, tudo isso vai ficar ali nele. Ela vai ser uma modelagem muito bacana de fazer e de trabalhar. Também a gente vai ter um bucket, um bucket lá no TCP, no Google Cloud, que é um bucket onde a gente vai colocar nossos arquivos estáticos. Quais arquivos estáticos? A thumb, a capinha do vídeo, a thumb também vai ter o banner do vídeo, também vai ter o trailer, também vai ter o vídeo propriamente dito, o bruto do vídeo.
+
+**[02:26]** Vai ser bem legal, a gente vai trabalhar bastante com o GCP, também vai ser bem agregador para você. E também com o MySQL, vai ser muito, muito massa. E a gente também vai atuar com o Kafka Connect, não vai ser neste módulo, mas logo, logo, subsequentemente a este módulo a gente vai entrar com o Kafka Connect. O que o Kafka Connect vai fazer? A gente vai estar salvando ali categoria, gênero, vídeo, membro de elenco, vai estar salvando tudo ali no nosso banco de dados e o Kafka Connect, através do Debezium, vai estar colhendo o banco de dados e pegando todas as alterações, inserções e etc., e replicando isso para a nossa API do front-end, API do catálogo de vídeo propriamente dito, que tem que ser o admin, a API que fornece para o front-end. Quando você entra ali na Codefix e você vê os vídeos, o usuário comum vai entrar para assistir os vídeos, isso aí vai ser fornecido por essa API do catálogo, que é uma outra API que a gente vai atuar nela daqui a pouco.
+
+**[03:21]** Daqui a pouco não, nos próximos módulos, mas daqui a pouco de maneira geral. Beleza? Bom, e quanto ao Kafka Connect é isso, ele vai ser o responsável por fazer isso, vai ser muito interessante trabalhar com ele, porque no dia a dia, em grandes aplicações, isso acontece bastante. Você precisa replicar e muitas vezes você, talvez, precisa replicar diretamente no banco, que é o que a gente vai fazer aqui, e isso é muito legal. Às vezes você replica somente através de eventos também, é muito legal, mas essa abordagem aqui é excepcional e vai agregar bastante para você. Bom, nos próximos módulos aí, vocês vão fazer o front-end, a gente vai entrar no front-end, que vai ser feito em React, vai ser muito, muito massa. E esse front-end React vai consumir a API que a gente está fazendo agora, vai ser usando o padrão REST. Então, a gente vai fazer uma API que vai fornecer esses dados, vai fornecer de uma maneira bem legal e já está desenhado bem ali, a gente vai falar bastante nos módulos, vai estar desenhado muito bem como o front-end espera receber isso.
+
+**[04:12]** Beleza? E, por último, a gente tem o encoder de vídeo. O encoder de vídeo é muito interessante, porque é algo que antes também eu não tinha essa visão. Na verdade, eu passei por uma empresa que trabalha com o desenvolvimento de plataforma de stream, então eu acabei entendendo que o MP4 que eu estou subindo aqui na nossa API de administração dos vídeos não é o MP4 que vai de fato para o usuário quando ele está tocando um stream. Esse MP4 ou esse arquivo único precisa ser fatiado porque o encoding é, na verdade, fatiar esse arquivo em diversos arquivinhos e vários arquivos, um com a resolução em 720, outro com a resolução em 1080, outro com a resolução em 2K. Então, essas fatias são para isso, porque, eventualmente, o usuário está assistindo, de repente, alguma coisa acontece na internet dele, ela cai um pouco e o próprio browser ali, o próprio player do browser já vai saber, opa, caiu a qualidade, eu tenho que pegar as próximas fatias, na verdade, os próximos chunks, que a gente chama, tem que pegar os próximos chunks com a qualidade menor.
+
+**[05:13]** Então, é para isso que serve o encoding, para a gente conseguir streamar de maneira que o stream é isso, o stream não é um MP4 indireto, o stream é um streaming constante de chunks aonde ele se adapta à qualidade da internet do usuário ou à qualidade que o usuário selecionou nas opções. Então, é por isso que o vídeo tem que ser encodado. Esse MP4 que a gente sobe é um MP4 que está na qualidade mais alta e o encoding vai fatiar e vai transformar ele no padrão dash, que é o padrão mais utilizado atualmente, o padrão que os browsers vão conseguir tocar. Então, é isso. Bom, a gente não vai tocar muito, porque tem toda uma ciência aí na questão de encoding e etc., mas é por isso que a gente precisa encodar, não somente para justificar o porquê que a gente tem um encoding, porque aqui a gente está trazendo um projeto real mesmo, é um projeto exatamente como seria um projeto se você fosse, se você vai, de fato, fazer uma plataforma de streaming.
+
+**[06:07]** Então, um dos pontos mais fortes do streaming é essa questão de encodar e de transformar em chunks. Vai ter um manifesto, vai ter bastante coisinha legal ali que nesse microserviço vai ser falado bastante disso. Mas bom, então é isso que acontece, é por isso que a gente vai ter um encoding, ele vai encodar e vai avisar o nosso app novamente. Esse eu avisar que é para encodar e esse encoding voltar para mim, isso tudo vai ser feito através de mensageiria, através do RabbitMQ, através de eventos. Então, vai ser bem mágico que a gente vai usar um pouco de arquitetura orientada a eventos, não é um pouco, mas vai usar bastante, porque ali tem o Casper Connect, aqui tem o nosso Rabbit fazer a comunicação com o encoding, então vai ter bastante e isso aqui é o real mesmo.
+
+**[06:53]** Em mim, hoje, trabalhando em grandes projetos, é o que eu vejo no dia a dia, é o que realmente você precisa para lidar com os problemas de plataformas de grande porte, lidar com os problemas de software de alta demanda de grande porte. Então, é isso aí, uma visão geral. Na próxima aula, a gente vai falar um pouco mais detalhado sobre as features e as funções, beleza? Até a próxima aula, abração, até mais.
+
+---
+
+← [Recapitulando a Solução](../m01-introducao/f336-m01-a02-recapitulando-a-solucao.md) · [Apresentando as features](../m01-introducao/f336-m01-a04-apresentando-as-features.md) →

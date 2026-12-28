@@ -1,0 +1,294 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.360
+Olá, seja muito bem-vindo a mais uma aula aqui do nosso curso. E nessa aula nós trabalharemos na
+
+2
+00:00:04.360 --> 00:00:09.120
+classe Admin Catalog Client, onde nós implementaremos o método GetVideoAsync.
+
+3
+00:00:09.120 --> 00:00:13.320
+Esse é o método que faz uma chamada HTTP à API do Admin do Catálogo de
+
+4
+00:00:13.320 --> 00:00:16.880
+Vídeos. Nós precisamos dessas informações para persistir todo o
+
+5
+00:00:16.880 --> 00:00:22.480
+agregado de vídeos lá no Elasticsearch. Beleza? Então vamos lá. Eu vou fechar aqui
+
+6
+00:00:22.480 --> 00:00:26.280
+essa aba para melhorar um pouco a visualização. E aqui em primeiro lugar nós
+
+7
+00:00:26.280 --> 00:00:30.880
+já teremos a nossa chamada. Nós vamos ter aqui a response, que vai ser igual a
+
+8
+00:00:30.880 --> 00:00:35.920
+await. Client, assim como nós fizemos para o GetVideosAsync, iremos utilizar o
+
+9
+00:00:35.920 --> 00:00:41.280
+GetFromJsonAsync, que é um método onde nós passamos o path da
+
+10
+00:00:41.280 --> 00:00:45.240
+requisição e nós também formamos o tipo genérico para já haver a
+
+11
+00:00:45.240 --> 00:00:50.440
+desearrealização dessa resposta. Nós teremos aqui também um DataWrapper e
+
+12
+00:00:50.440 --> 00:00:54.040
+nós iremos utilizar a classe VideoOutputModel que nós criamos na aula
+
+13
+00:00:54.040 --> 00:01:00.760
+anterior. Beleza? Teremos aqui agora o nosso path, que vai ser o seguinte,
+
+14
+00:01:00.760 --> 00:01:05.840
+videos-id. E nós já temos aqui até uma ajuda do
+
+15
+00:01:05.840 --> 00:01:10.960
+Copilot, né? Temos o path aqui e SerializationConfiguration, SnackCase
+
+16
+00:01:10.960 --> 00:01:15.960
+SerializerOptions, que são as configurações de serialização que nós
+
+17
+00:01:15.960 --> 00:01:20.200
+criamos, porque nós precisamos que o PropertyNamingPolicy seja o JSON e o
+
+18
+00:01:20.200 --> 00:01:23.480
+SnackCasePolicy. Beleza? Então, passamos aqui também o
+
+19
+00:01:23.480 --> 00:01:28.320
+CancellationToken. Temos um erro, porque nós precisamos de colocar aqui a
+
+20
+00:01:28.320 --> 00:01:33.920
+keyword async. E, bom, nós poderíamos já retornar aqui o responseDataToVideo,
+
+21
+00:01:33.920 --> 00:01:39.160
+mas, se nós lembrarmos da aula anterior, nós precisamos também obter os CastMembers
+
+22
+00:01:39.160 --> 00:01:43.720
+lá do nosso Elasticsearch. Nós precisamos pegar aqui os IDs que nós recebemos
+
+23
+00:01:43.720 --> 00:01:48.800
+dos CastMembers, para então consultar esses IDs no Elasticsearch, para que a
+
+24
+00:01:48.800 --> 00:01:52.960
+gente tenha todas as informações dos CastMembers. Nós precisamos também da
+
+25
+00:01:52.960 --> 00:01:57.720
+propriedade type, que indica se é diretor ou ator, e essa propriedade, ela não vem
+
+26
+00:01:57.720 --> 00:02:02.200
+aqui no nosso response. Novamente, claro que nós poderíamos alterar a API do
+
+27
+00:02:02.200 --> 00:02:05.520
+Admin do catálogo de vídeos, mas eu quero mostrar uma abordagem diferente aqui,
+
+28
+00:02:05.520 --> 00:02:10.120
+porque muitas vezes nós não conseguimos alterar a fonte emissora de
+
+29
+00:02:10.120 --> 00:02:16.640
+eventos, né? Então, vamos aqui fazer o seguinte, nós vamos precisar de declarar
+
+30
+00:02:16.640 --> 00:02:22.360
+uma propriedade privada read-only, e nós precisamos aqui do nosso repository.
+
+31
+00:02:22.360 --> 00:02:26.360
+Então, vamos chamar aqui CastMemberRepository, vamos dar o nome de
+
+32
+00:02:26.360 --> 00:02:31.040
+CastMemberRepository, e vamos inicializar no próprio construtor.
+
+33
+00:02:31.040 --> 00:02:39.200
+Beleza? Vamos aqui, agora, fazer uma chamada. Repository, nós precisamos aqui do
+
+34
+00:02:39.200 --> 00:02:44.400
+getCastMembersByIDsAsync. E esse método não existe, nós não
+
+35
+00:02:44.400 --> 00:02:49.240
+implementamos, né? Então, vamos aqui, já, simplesmente colocar a definição, que será
+
+36
+00:02:49.240 --> 00:02:54.120
+getCastMembersByIDsAsync. Deixa eu pegar aqui o nome do método. Perfeito.
+
+37
+00:02:54.120 --> 00:02:57.560
+Aqui nós vamos precisar passar os IDs, então, vamos fazer uma projeção do
+
+38
+00:02:57.560 --> 00:03:03.480
+nosso response.data.CastMembers. Nós precisamos só do ID, então, nós
+
+39
+00:03:03.480 --> 00:03:09.080
+utilizamos o select, vou chamar aqui de x mesmo, ID, e aqui nós podemos passar o
+
+40
+00:03:09.080 --> 00:03:13.280
+nosso cancellation token. Perfeito, vamos colocar uma quebra de
+
+41
+00:03:13.280 --> 00:03:18.040
+linha aqui dentro, e nós esperamos receber como retorno um IEnumerable de
+
+42
+00:03:18.040 --> 00:03:23.800
+CastMembers. E aqui nós vamos passar esses CastMembers, transformados em array,
+
+43
+00:03:23.800 --> 00:03:29.840
+pra dentro do nosso método toVideo. Beleza? Vamos, já, fazer a implementação,
+
+44
+00:03:29.840 --> 00:03:35.440
+então, do getCastMembersByIDs. Não vou criar teste de integração, aqui, pra
+
+45
+00:03:35.440 --> 00:03:41.160
+este método específico, tá? Mas, fique à vontade, aí, pra criar. Vou deixar, aqui, esse,
+
+46
+00:03:41.920 --> 00:03:46.920
+a criação desse método, aí, por conta, por sua conta, né? Caso você queira
+
+47
+00:03:46.920 --> 00:03:51.440
+exercitar, aí, os testes de integração. Então, vamos lá. Aqui, em Domain, nós
+
+48
+00:03:51.440 --> 00:03:57.000
+precisamos alterar essa interface. Deixa eu só pegar, aqui, uma outra interface de
+
+49
+00:03:57.000 --> 00:04:03.320
+exemplo. Vou pegar de gênero, que é onde nós temos getGenesByIDs. Então, beleza.
+
+50
+00:04:03.320 --> 00:04:09.480
+Eu vou utilizar, aqui, a mesma base. Deixa eu só alterar o nome do método. Perfeito.
+
+51
+00:04:09.720 --> 00:04:14.960
+Só que, aqui, ao invés de nós retornarmos gênero, nós vamos retornar CastMember.
+
+52
+00:04:14.960 --> 00:04:21.280
+Beleza. Vamos, agora, navegar até o projeto data.es. Relaxe, search, porque, agora, nós
+
+53
+00:04:21.280 --> 00:04:24.800
+precisamos de implementar este método. Então, vamos implementar, aqui,
+
+54
+00:04:24.800 --> 00:04:31.640
+getCastMembersByIDs async. Só que, nós vamos utilizar, como base,
+
+55
+00:04:31.640 --> 00:04:36.640
+esse mesmo método, porém, aqui, da parte de gêneros, né? Nós temos esse getGenesByIDs,
+
+56
+00:04:36.640 --> 00:04:43.200
+que vai ser utilizado como base para o nosso getCastMembersByIDs.
+
+57
+00:04:43.200 --> 00:04:48.280
+Beleza. Vamos colocar, aqui, o async. Ao invés de geneModel, nós utilizaremos
+
+58
+00:04:48.280 --> 00:04:54.080
+CastMemberModel. Ótimo. Nós podemos remover, aqui, esses comentários, já que eu
+
+59
+00:04:54.080 --> 00:04:58.000
+deixei os comentários só como atitude de documentação e curiosidade de uma outra
+
+60
+00:04:58.000 --> 00:05:03.360
+forma que nós podemos utilizar para buscar por ID. Beleza. Agora, aqui, nós
+
+61
+00:05:03.360 --> 00:05:07.400
+temos, já, o TrueEntity implementado, a partir do CastMemberModel. Então, acho que
+
+62
+00:05:07.400 --> 00:05:11.480
+nós não precisamos alterar mais nada, aqui. Beleza. Deixa eu fechar essas outras
+
+63
+00:05:11.480 --> 00:05:15.120
+classes. Voltando, aqui, para AdminCatalogClients,
+
+64
+00:05:15.120 --> 00:05:20.480
+nós já temos, aqui, nenhum erro nessa linha 32 e 33, porém, aqui, tem um typo, né?
+
+65
+00:05:20.480 --> 00:05:25.920
+Eu acabei colocando errado. Vamos importar o using. Deixa eu verificar, aqui, qual que é o
+
+66
+00:05:25.920 --> 00:05:31.800
+erro que nós estamos tendo. Ah, sim, eu preciso do await, aqui, né? Esse método é um
+
+67
+00:05:31.800 --> 00:05:37.040
+método assíncrono. Agora, sim. Agora, nós podemos chamar o TrueArray e, agora, nós já
+
+68
+00:05:37.040 --> 00:05:40.800
+não temos mais nenhum erro, tá? Então, nós temos, aqui, o nosso getVideoAssync,
+
+69
+00:05:40.800 --> 00:05:44.480
+onde nós obtemos o vídeo a partir da API do Admin Catalog de Vídeos,
+
+70
+00:05:44.480 --> 00:05:49.080
+buscamos todas as informações de CastMembers, utilizando seus IDs lá no
+
+71
+00:05:49.080 --> 00:05:54.960
+Elasticsearch e, então, transformamos o nosso ResponseData em um objeto do
+
+72
+00:05:54.960 --> 00:05:59.200
+nosso domínio, um objeto do tipo vídeo. E, dessa forma, nós finalizamos mais uma aula.
+
+73
+00:05:59.200 --> 00:06:04.600
+Espero que você tenha gostado. Vejo você na nossa próxima aula.
+

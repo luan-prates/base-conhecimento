@@ -1,0 +1,1406 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.060
+Salve Deus, beleza? Continuamos aqui na nossa API do catálogo para a gente poder finalizar esse capítulo.
+
+2
+00:00:05.140 --> 00:00:11.240
+Nós vamos fazer aquela implementação, aquela integração com a nova lib da Confluent, o Confluent JavaScript Client.
+
+3
+00:00:11.980 --> 00:00:18.040
+Então essa lib vai ser baseada no lib rdcafka que é da própria Confluent.
+
+4
+00:00:18.560 --> 00:00:29.820
+Então o JavaScript basicamente é uma capa para a implementação em C, que está feita, como outras Libs também fazem dessa forma.
+
+5
+00:00:30.920 --> 00:00:36.980
+Então vamos aqui para começar a ver como que fica essa implementação.
+
+6
+00:00:37.420 --> 00:00:46.300
+Eu já tinha mostrado a Lib para vocês, mas o ponto é que ela já está querendo que as pessoas que estão no Kafka.js
+
+7
+00:00:46.300 --> 00:00:48.020
+e fica nessa situação pra onde
+
+8
+00:00:48.020 --> 00:00:49.980
+vai, o projeto não está sendo
+
+9
+00:00:49.980 --> 00:00:51.900
+mais mantido,
+
+10
+00:00:52.320 --> 00:00:53.920
+venha pra cá, porque nós temos
+
+11
+00:00:53.920 --> 00:00:55.760
+uma lib oficial, nós somos uma empresa
+
+12
+00:00:55.760 --> 00:00:58.400
+que estamos interessadas em manter
+
+13
+00:00:58.400 --> 00:00:59.580
+o suporte
+
+14
+00:00:59.580 --> 00:01:01.760
+pra Node. Então nós vamos ter
+
+15
+00:01:01.760 --> 00:01:04.020
+um contrato
+
+16
+00:01:04.640 --> 00:01:08.000
+aqui muito próximo. Os métodos na hora de chamar um...
+
+17
+00:01:08.000 --> 00:01:11.000
+fazer um envio de uma mensagem, consumir e etc,
+
+18
+00:01:11.000 --> 00:01:12.240
+são idênticos.
+
+19
+00:01:12.240 --> 00:01:14.880
+Na verdade ela trabalha de duas formas,
+
+20
+00:01:14.880 --> 00:01:16.500
+você pode não usar
+
+21
+00:01:16.500 --> 00:01:21.240
+esse Kafka.js aqui e aí a criação dos
+
+22
+00:01:21.240 --> 00:01:23.320
+produtores e consumers
+
+23
+00:01:23.320 --> 00:01:27.860
+vão ser com essas opções no formato mais de string,
+
+24
+00:01:28.220 --> 00:01:33.060
+ou você usa o Kafka.js e aí na hora de você criar um consumidor vai ter um Kafka.js
+
+25
+00:01:33.060 --> 00:01:37.260
+e você coloca as informações bem parecidas como é o próprio Kafka.js.
+
+26
+00:01:37.980 --> 00:01:42.540
+Então, para a gente poder fazer essa implementação, eu já trouxe ela aqui,
+
+27
+00:01:42.540 --> 00:01:46.300
+na verdade, mais ou menos umas 300 linhas
+
+28
+00:01:46.300 --> 00:01:51.960
+eu criei uma nova classe que implementa
+
+29
+00:01:51.960 --> 00:01:55.340
+um custom transport strategy
+
+30
+00:01:55.340 --> 00:01:59.640
+toda vez que você quer criar a integração com alguma ferramenta, vai gerar
+
+31
+00:01:59.640 --> 00:02:03.420
+um consumidor, vai ficar rodando alguma coisa, você faz um xpto
+
+32
+00:02:03.420 --> 00:02:07.560
+implementes custom transform
+
+33
+00:02:07.560 --> 00:02:11.840
+strategy. Você vai ter que implementar dois métodos.
+
+34
+00:02:12.320 --> 00:02:16.000
+O listen, que é para poder iniciar a ferramenta, pode passar um callback
+
+35
+00:02:16.000 --> 00:02:19.260
+para quando ela estiver rodando, você pode mostrar uma mensagem,
+
+36
+00:02:19.440 --> 00:02:23.580
+não tem nada mais específico para fazer com esse callback.
+
+37
+00:02:23.600 --> 00:02:28.080
+E o close para poder fechar isso em algum momento, usando ali os testes ou em algum
+
+38
+00:02:28.080 --> 00:02:32.380
+lugar da aplicação. Aqui nessa classe
+
+39
+00:02:32.380 --> 00:02:36.240
+eu acabei estendendo também do server, esse server é uma
+
+40
+00:02:36.240 --> 00:02:40.220
+classe do próprio pacote de microservices do Nest, porque ela
+
+41
+00:02:40.220 --> 00:02:44.300
+já vai trazer algumas implementações que são
+
+42
+00:02:44.300 --> 00:02:45.000
+necessárias.
+
+43
+00:02:49.660 --> 00:02:53.400
+Por exemplo, nós não temos lá, ou melhor, tínhamos o event pattern para poder ligar esse método ao tópico.
+
+44
+00:02:53.480 --> 00:02:58.260
+Obviamente, o decorator é capturado, ele vai montar lá o consumidor e tudo mais.
+
+45
+00:02:58.480 --> 00:03:02.620
+Então, se eu estendo desse server, eu já tenho essa implementação pronta
+
+46
+00:03:02.620 --> 00:03:04.460
+como outras coisas também.
+
+47
+00:03:07.920 --> 00:03:11.100
+Então, eu crio aqui um logger para poder fazer um logger em determinados momentos. Nós vamos, então, ter
+
+48
+00:03:11.100 --> 00:03:16.180
+algumas variáveis que sempre que vai pegar do libcafica,
+
+49
+00:03:16.680 --> 00:03:20.080
+sempre que eu estou fazendo o import dela, é exatamente
+
+50
+00:03:20.080 --> 00:03:24.020
+aqui com o utcard pra poder pegar tudo, tá? Então, a gente
+
+51
+00:03:24.020 --> 00:03:26.580
+tem que instalar esse carinha aqui, vamos fazer
+
+52
+00:03:26.580 --> 00:03:37.540
+o npm install com confluentink barra Kafka JavaScript. Se eu não me engano aqui ele vai instalar o 0.5.2.
+
+53
+00:03:39.540 --> 00:03:42.540
+Vamos dar uma olhada aqui no package.json.
+
+54
+00:03:47.000 --> 00:03:47.720
+Vamos dar uma olhada aqui no package.json
+
+55
+00:03:49.120 --> 00:03:51.000
+Na verdade eu confundi a versão da
+
+56
+00:03:51.000 --> 00:03:58.000
+lib, ela já tá na... ah, na verdade ela já tá na 1, é outra lib que eu tô na minha cabeça
+
+57
+00:03:58.000 --> 00:04:02.320
+Deixa eu até ver a versão aqui... ah, na verdade, é, eu tava correto
+
+58
+00:04:02.320 --> 00:04:04.200
+tava certo
+
+59
+00:04:04.200 --> 00:04:09.860
+a gente tava na 0.5.2, agora teve uma atualização, vamos até usar ela aqui,
+
+60
+00:04:10.100 --> 00:04:14.420
+que eu acredito que não deva ter problemas.
+
+61
+00:04:16.720 --> 00:04:20.060
+Se tiver, a gente faz alguma atualização também. Então, vamos lá.
+
+62
+00:04:26.460 --> 00:04:30.440
+então eu preciso da instância do Kafka, que é só para poder gerar o consumidor e o producer
+
+63
+00:04:30.440 --> 00:04:34.340
+aí vou guardar também as instâncias de producer e consumer
+
+64
+00:04:34.340 --> 00:04:36.900
+aqui a ideia desse servidor
+
+65
+00:04:36.900 --> 00:04:41.580
+é ele ser igualzinho ao server Kafka
+
+66
+00:04:41.580 --> 00:04:49.400
+a gente pode olhar aqui dentro da NodeModules, arroba nest.js.microservice,
+
+67
+00:04:49.400 --> 00:05:06.060
+cadê o nest? Está aqui na minha cara, aqui. E tem a parte aqui de servers, tem implementação em javascript somente o tipo do
+
+68
+00:05:06.060 --> 00:05:09.380
+do server
+
+69
+00:05:09.380 --> 00:05:11.500
+mas esse aqui que é o tipo
+
+70
+00:05:11.500 --> 00:05:16.060
+que a galera do nest implementou
+
+71
+00:05:16.060 --> 00:05:17.640
+então a questão é espelhar
+
+72
+00:05:17.640 --> 00:05:18.580
+para que ele fique
+
+73
+00:05:18.580 --> 00:05:20.200
+ele tem o mesmo comportamento
+
+74
+00:05:20.200 --> 00:05:22.140
+que a gente não sinta diferença
+
+75
+00:05:22.140 --> 00:05:23.880
+então eu crio
+
+76
+00:05:23.880 --> 00:05:25.240
+essas variáveis aqui.
+
+77
+00:05:25.240 --> 00:05:29.760
+Tem a parte administrativa, se eu quiser me conectar no Kafka
+
+78
+00:05:29.760 --> 00:05:35.240
+para poder criar tópico, excluir tópico, enfim,
+
+79
+00:05:35.240 --> 00:05:36.760
+fazer qualquer coisa administrativa,
+
+80
+00:05:36.760 --> 00:05:40.000
+a gente vai precisar fazer isso.
+
+81
+00:05:40.000 --> 00:05:43.240
+E aí tem o construtor, que vai montar todas as opções.
+
+82
+00:05:43.240 --> 00:05:47.600
+Eu deixei a ideia que o funcionamento dele vai ser igual ao Nest.
+
+83
+00:05:48.420 --> 00:05:52.820
+Ele gera ali uma instância, o valor do client ID e do group ID
+
+84
+00:05:52.820 --> 00:05:55.240
+baseado nas configurações que são passadas.
+
+85
+00:05:55.420 --> 00:05:56.640
+Aí tem o método listen.
+
+86
+00:05:57.340 --> 00:06:01.360
+Aqui é criado a instância do Kafka que vai gerar o consumidor e o produtor.
+
+87
+00:06:02.060 --> 00:06:06.520
+O produtor é gerado porque eu posso trabalhar naquele pattern de request-reply.
+
+88
+00:06:07.900 --> 00:06:15.860
+Então, alguém enviou uma chamada, eu consumi, eu devolvo a resposta, então tem que publicar de volta.
+
+89
+00:06:16.200 --> 00:06:18.240
+Então, ele acaba gerando aqui um consumer.
+
+90
+00:06:18.760 --> 00:06:24.500
+No método start, que a gente vai fazer toda a... vai começar aqui toda a lógica, porque ele é chamado no listen.
+
+91
+00:06:24.500 --> 00:06:25.720
+Está vendo aqui
+
+92
+00:06:25.720 --> 00:06:27.140
+é criado o client
+
+93
+00:06:27.140 --> 00:06:29.960
+e aí no start eu gero o consumidor
+
+94
+00:06:29.960 --> 00:06:31.860
+tá vendo o Kafka.js que é passado
+
+95
+00:06:31.860 --> 00:06:33.880
+aqui, então a gente sempre tá se
+
+96
+00:06:33.880 --> 00:06:36.000
+baseando as opções
+
+97
+00:06:36.000 --> 00:06:36.940
+do Kafka.js
+
+98
+00:06:36.940 --> 00:06:40.120
+o producer que é usado aí no request reply
+
+99
+00:06:40.120 --> 00:06:41.940
+e o admin
+
+100
+00:06:41.940 --> 00:06:44.280
+então eu conecto o consumidor
+
+101
+00:06:44.280 --> 00:06:48.000
+conecto o producer, conecto o admin, e aí vem o bind com
+
+102
+00:06:48.000 --> 00:06:51.920
+todos os métodos que a gente está usando ali, o event pattern. Então aqui
+
+103
+00:06:51.920 --> 00:06:56.280
+aquele server já me dá todos os métodos registrados,
+
+104
+00:06:57.000 --> 00:06:59.940
+aí nós vamos fazer um subscribe para poder
+
+105
+00:06:59.940 --> 00:07:00.920
+fazer o
+
+106
+00:07:00.920 --> 00:07:08.240
+consumer começar a receber as mensagens.
+
+107
+00:07:08.240 --> 00:07:13.880
+E aqui no run, que a gente de fato vai ter a lógica da mensagem sendo recebida
+
+108
+00:07:13.880 --> 00:07:18.620
+e a mensagem sendo passada lá para o método em específico.
+
+109
+00:07:18.720 --> 00:07:22.240
+Aí daqui para baixo é como que a mensagem vai ser processada.
+
+110
+00:07:22.900 --> 00:07:24.900
+Então aqui eu já estou recebendo ela.
+
+111
+00:07:25.520 --> 00:07:28.220
+Pego o tópico dela e tenho o parse que acontece.
+
+112
+00:07:28.400 --> 00:07:34.760
+Aqui é o deserializer, que tem o padrão que a gente acabou substituindo lá depois pelo schema registry.
+
+113
+00:07:36.200 --> 00:07:40.240
+Mas, enfim, aqui está genérico.
+
+114
+00:07:40.640 --> 00:07:44.200
+Tem o deserializer padrão, eu posso passar outro se eu quiser.
+
+115
+00:07:44.900 --> 00:07:45.180
+Aí, daqui para baixo, tem a passar outro se eu quiser, enfim.
+
+116
+00:07:49.720 --> 00:07:50.300
+Aí, daqui para baixo tem a questão da publicação desse request reply,
+
+117
+00:07:57.540 --> 00:07:58.340
+eu apenas copiei, pode ir lá no código fonte do Nest, lá no repositório do GitHub,
+
+118
+00:08:02.340 --> 00:08:02.560
+e se copia. Daqui para baixo é igualzinho, não tem nenhuma diferença,
+
+119
+00:08:07.360 --> 00:08:08.860
+mas eu mantive o comportamento pra ser a mesma coisa. Agora,
+
+120
+00:08:12.060 --> 00:08:15.980
+aqui ele vai ficar chiando que eu não posso fazer igual a null, né? Porque no close eu quero fechar, então eu vou até
+
+121
+00:08:15.980 --> 00:08:19.740
+colocar um n aqui pra que ele
+
+122
+00:08:19.740 --> 00:08:23.860
+não desica.
+
+123
+00:08:23.980 --> 00:08:31.000
+Show de bola. Agora, como que a gente faz para usar esse cara? A gente vai chegar aqui no Kafka
+
+124
+00:08:31.000 --> 00:08:48.140
+command, eu vou deixar comentado a forma que já estava aqui, vou copiar ela, vou duplicar, então ao invés de passar todas essas opções nós vamos passar strategy
+
+125
+00:08:48.140 --> 00:08:52.260
+fazendo um new do
+
+126
+00:08:52.260 --> 00:08:53.280
+confluent
+
+127
+00:08:53.280 --> 00:08:58.720
+confluent kafka server
+
+128
+00:08:58.720 --> 00:09:04.480
+uma outra coisa também, vou mostrar a pasta que eu tenho aqui
+
+129
+00:09:04.480 --> 00:09:28.340
+eu tenho o contexto que são aquelas variáveis que eu posso acessar como, eu já mostrei isso lá no consumidor, no contexto aqui do Kafka, eu repliquei também, chamei ele diferente para não confundir, então eu consigo pegar a mensagem, a partição e etc. Então se eu fizer lá agora no meu consumo eu recebo uma instância um pouquinho, na verdade é só o nome de diferente.
+
+130
+00:09:28.740 --> 00:09:34.280
+Então aqui eu chamei esse cara e agora nós vamos passar as opções.
+
+131
+00:09:35.280 --> 00:09:47.200
+Vamos começar pelo server do Kafka. Então a gente coloca assim, server, bootstrap servers, tudo que tem ant tipagem com TypeScript, então se torna mais fácil. A gente está usando aqui o Kafka na porta
+
+132
+00:09:47.200 --> 00:09:51.920
+29092, então vem esse valor para cá.
+
+133
+00:09:53.560 --> 00:09:56.260
+E aqui vem o consumer. No consumer
+
+134
+00:09:56.260 --> 00:09:59.740
+nós temos essas informações aqui, elas são idênticas.
+
+135
+00:09:59.940 --> 00:10:04.120
+Algumas não tem o comportamento igual ao Kafka.js
+
+136
+00:10:04.120 --> 00:10:06.940
+e aqui eu ressalto o retry, tá?
+
+137
+00:10:07.400 --> 00:10:14.120
+A gente vai falar sobre retentativa, sobre tratamento de erro depois, não agora.
+
+138
+00:10:15.460 --> 00:10:25.880
+Então, a gente pode passar aqui, por exemplo, um allow tópico creation igual a true, esse comportamento ele precisa ser
+
+139
+00:10:25.880 --> 00:10:27.060
+até corrigido aqui,
+
+140
+00:10:28.560 --> 00:10:29.400
+porque
+
+141
+00:10:29.400 --> 00:10:32.020
+quando a gente está
+
+142
+00:10:32.020 --> 00:10:32.620
+passando
+
+143
+00:10:32.620 --> 00:10:35.960
+acaba indo lá para o librd
+
+144
+00:10:35.960 --> 00:10:37.740
+Kafka, ele não está fazendo o
+
+145
+00:10:37.740 --> 00:10:40.100
+create quando você se inscreve.
+
+146
+00:10:41.160 --> 00:10:41.800
+Então,
+
+147
+00:10:42.280 --> 00:10:43.880
+eu acabei fazendo
+
+148
+00:10:43.880 --> 00:11:10.020
+aqui, o admin está sendo usado exatamente para quando eu pego todos os tópicos que estão sendo usados consumidor, eu poderia pegar Coptions, Consumer.Auto,
+
+149
+00:11:14.520 --> 00:11:20.740
+Allow AutoCreate igual a True, aí eu coloco um end aqui,
+
+150
+00:11:22.620 --> 00:11:26.780
+que só vai executar essa linha se eu coloquei ali um true, porque senão
+
+151
+00:11:26.780 --> 00:11:28.000
+ele não cria de forma padrão.
+
+152
+00:11:28.880 --> 00:11:34.540
+Aqui duas informações que vão nos ajudar a brincar com ele mais fácil, o session timeout,
+
+153
+00:11:35.160 --> 00:11:40.480
+vou colocar 10 segundos ali com milissegundos, e o rebalance timeout.
+
+154
+00:11:41.020 --> 00:11:51.760
+Aqui é justamente o tempo para ele poder fazer a conexão Rebalance, porque se eu não me engano acho que é 30 segundos e aí ele demora um pouquinho para poder iniciar.
+
+155
+00:11:51.760 --> 00:12:03.860
+Em desenvolvimento dá para poder deixar isso mais baixo. Então a configuração é bem simples, mas claro que eu preciso pegar aqui esse Deserializer.
+
+156
+00:12:13.440 --> 00:12:23.200
+pegar aqui esse deserializer, aí é só descomentar aqui porque a gente tem o mesmo comportamento, né? Tem alguma coisa aqui, essa chave daqui, pronto. Então ele vai sobrescrever lá o
+
+157
+00:12:23.200 --> 00:12:25.260
+deserializer dele,
+
+158
+00:12:27.800 --> 00:12:27.920
+colocando o esquema registry, tá?
+
+159
+00:12:28.660 --> 00:12:28.900
+Então show de bola.
+
+160
+00:12:37.400 --> 00:12:38.200
+Agora vamos fazer o npm start dev com o entry file command kafka cmd.
+
+161
+00:12:39.900 --> 00:12:41.580
+Só que aqui tem um problema, né? Que eu estou em modo desenvolvimento.
+
+162
+00:12:42.320 --> 00:12:44.120
+A gente vai ter que migrar aqui.
+
+163
+00:12:48.020 --> 00:12:50.760
+Vamos fazer o seguinte. Eu vou parar todos esses containers, estou usando aqui o docker desktop
+
+164
+00:12:50.760 --> 00:12:56.240
+para poder, na verdade até parei o do admin lá, não devia ter parado ele
+
+165
+00:12:56.240 --> 00:12:59.340
+para tudo, não tem problema
+
+166
+00:12:59.340 --> 00:13:05.960
+aqui o schema registry também pra gente não ter
+
+167
+00:13:05.960 --> 00:13:08.580
+rodar containers duplicados
+
+168
+00:13:08.580 --> 00:13:10.280
+e ter qualquer problema, enfim
+
+169
+00:13:10.280 --> 00:13:13.080
+então, vamos cancelar
+
+170
+00:13:13.080 --> 00:13:13.540
+aqui
+
+171
+00:13:13.540 --> 00:13:15.840
+aí eu vou fazer um switch
+
+172
+00:13:15.840 --> 00:13:18.260
+pra
+
+173
+00:13:18.260 --> 00:13:19.680
+o dev
+
+174
+00:13:19.680 --> 00:13:22.880
+o problema é que eu acho que ele
+
+175
+00:13:22.880 --> 00:13:24.820
+que ele morreu de vez
+
+176
+00:13:24.820 --> 00:13:25.020
+ou não, ele vai sim, ele vai conseguir fazer porque ele vai demorar um pouquinho, aqui agora é a parte de dev O problema é que eu acho que ele morreu de vez, né?
+
+177
+00:13:27.700 --> 00:13:32.700
+Oh não, ele vai sim, ele vai conseguir fazer porque ele vai demorar um pouquinho Aqui agora a parte de dev ali que eu tinha falado que eu fiz a configuração pra não fazer o...
+
+178
+00:13:32.700 --> 00:13:38.520
+Precisar fazer o DAO do container, ele vai demorar em torno de um minuto aqui pra poder subir
+
+179
+00:13:38.520 --> 00:13:41.260
+Então agora a gente vai conseguir fazer o nosso teste
+
+180
+00:13:41.260 --> 00:13:45.840
+Vamos só aguardar ele iniciar aqui
+
+181
+00:13:45.840 --> 00:13:48.600
+já tinha iniciado pra ver se estava
+
+182
+00:13:48.600 --> 00:13:50.700
+ok, olha só que legal os logs
+
+183
+00:13:50.700 --> 00:13:52.300
+porque ele saiu consumindo
+
+184
+00:13:52.300 --> 00:13:54.320
+as mensagens antigas
+
+185
+00:13:54.320 --> 00:13:56.800
+mostrando aqui o Tombstone, ele saiu consumindo
+
+186
+00:13:56.800 --> 00:13:58.480
+um monte de coisas e não
+
+187
+00:13:58.480 --> 00:14:00.440
+demonstrou nenhum erro, logo aqui
+
+188
+00:14:00.440 --> 00:14:02.460
+em cima, o retorno
+
+189
+00:14:02.460 --> 00:14:04.560
+em relação ao Kafka.js vai ser bem
+
+190
+00:14:04.560 --> 00:14:05.060
+diferente ele vai mostrar um log Logo aqui em cima, o retorno em relação ao Kafka.js vai ser bem diferente.
+
+191
+00:14:06.160 --> 00:14:10.180
+Ele vai mostrar um log ali quando você tem o consumidor,
+
+192
+00:14:10.580 --> 00:14:13.740
+o producer, se você criar mais consumidores, mais producers,
+
+193
+00:14:14.100 --> 00:14:15.400
+ele acaba mostrando outros logs,
+
+194
+00:14:15.400 --> 00:14:20.920
+e quando o admin também fez a conexão lá.
+
+195
+00:14:21.060 --> 00:14:24.360
+Então, com tudo conectado, se você tem a mensagem ali do
+
+196
+00:14:24.360 --> 00:14:27.760
+NestJS Microsoft iniciou com sucesso, ok.
+
+197
+00:14:29.080 --> 00:14:32.080
+O rebalance do KafkaJS
+
+198
+00:14:32.080 --> 00:14:34.920
+é exatamente esse aqui do confluente
+
+199
+00:14:34.920 --> 00:14:38.740
+JavaScript. Ele mostra que ele
+
+200
+00:14:38.740 --> 00:14:44.240
+ligou uma partição com o nosso consumidor que nós tínhamos subido.
+
+201
+00:14:44.360 --> 00:14:50.180
+Como eu não coloquei um nome aleatório, como a gente estava fazendo antes,
+
+202
+00:14:51.040 --> 00:14:55.440
+o Kafka já estava com um grupo lá antigo no offset mais baixo,
+
+203
+00:14:55.520 --> 00:14:59.440
+por isso que ele saiu lendo de onde ele tinha parado.
+
+204
+00:14:59.780 --> 00:15:02.920
+Então, ele saiu fazendo a festinha aqui.
+
+205
+00:15:04.560 --> 00:15:08.880
+Vamos fazer aqui um teste agora, só que eu tenho que pegar a minha aplicação.
+
+206
+00:15:10.080 --> 00:15:12.520
+Qual delas aqui que é o admin?
+
+207
+00:15:12.860 --> 00:15:16.400
+Eu acho que é essa aqui que está parada, né?
+
+208
+00:15:16.400 --> 00:15:18.080
+Vou ter que iniciar ela de novo.
+
+209
+00:15:19.920 --> 00:15:30.980
+Ah, um detalhe que eu vou lembrar aqui em relação a essa troca de contexto, porque em uma troca de contexto mais simples, é só você selecionar o outro.
+
+210
+00:15:30.980 --> 00:15:38.080
+Mas aqui no caso, a gente vai ter um container de desenvolvimento
+
+211
+00:15:38.080 --> 00:15:43.500
+que vai estar com algumas configurações e o de teste vai ser outro.
+
+212
+00:15:43.880 --> 00:15:47.740
+Talvez seria até melhor por conta dessa troca.
+
+213
+00:15:48.660 --> 00:15:51.820
+Aqui no de dev, a gente chamar aqui dev,
+
+214
+00:15:52.080 --> 00:15:54.800
+no de teste, chamar teste, porque senão o que eu faço?
+
+215
+00:15:54.860 --> 00:16:00.600
+Quando você troca de contexto, ele vai manter o mesmo container.
+
+216
+00:16:00.600 --> 00:16:04.020
+Então, os dois são diferentes, o de teste e o de desenvolvimento.
+
+217
+00:16:04.080 --> 00:16:05.260
+O que eu tive que fazer foi um rebuild
+
+218
+00:16:05.260 --> 00:16:07.780
+eu parei tudo aqui e tive que fazer um rebuild
+
+219
+00:16:07.780 --> 00:16:09.180
+pra ele poder forçar, então
+
+220
+00:16:09.180 --> 00:16:11.560
+colocar dev e
+
+221
+00:16:11.560 --> 00:16:14.060
+teste vai fazer com que
+
+222
+00:16:14.060 --> 00:16:15.940
+ele suba
+
+223
+00:16:15.940 --> 00:16:17.880
+um novo container pra não ter
+
+224
+00:16:17.880 --> 00:16:18.760
+colisão
+
+225
+00:16:18.760 --> 00:16:22.200
+tá, isso seria uma boa dica, mas enfim
+
+226
+00:16:22.200 --> 00:16:24.320
+vamos pra cá
+
+227
+00:16:24.320 --> 00:16:29.480
+então eu vou rodar de novo o meu comando aqui para poder subir o meu container.
+
+228
+00:16:29.800 --> 00:16:41.180
+Então a gente vai lá e faz um exec appbash npm startdev.
+
+229
+00:16:43.880 --> 00:16:44.780
+Pô de bola.
+
+230
+00:16:45.800 --> 00:16:51.080
+Agora eu tenho que só verificar uma coisa, se o meu kafka tá rodando aqui
+
+231
+00:16:51.080 --> 00:16:55.540
+com as minhas, as mensagens estão aqui né, isso a gente já viu
+
+232
+00:16:55.540 --> 00:17:01.040
+se o meu conector, é o meu conector, deixa eu fazer um restart nele
+
+233
+00:17:01.040 --> 00:17:06.920
+ver se ele vai deixar de ter erro aqui, pronto
+
+234
+00:17:06.920 --> 00:17:08.980
+quando ele está totalmente verdinho
+
+235
+00:17:08.980 --> 00:17:10.820
+sem nenhum aviso, então é bom que eu não tenho que
+
+236
+00:17:10.820 --> 00:17:12.540
+ir lá no HTTP
+
+237
+00:17:12.540 --> 00:17:15.000
+de novo e fazer
+
+238
+00:17:15.000 --> 00:17:17.220
+aqui a chamada, né, então show de bola
+
+239
+00:17:17.220 --> 00:17:18.120
+eu tenho
+
+240
+00:17:18.120 --> 00:17:21.040
+aqui então meu tópico
+
+241
+00:17:21.040 --> 00:17:22.580
+de categorias
+
+242
+00:17:22.580 --> 00:17:24.920
+com 99 que é o que a gente
+
+243
+00:17:24.920 --> 00:17:26.000
+tinha antes né
+
+244
+00:17:26.000 --> 00:17:32.120
+então tá preservado o nosso container show de bola então vamos lá vem pra cá
+
+245
+00:17:32.120 --> 00:17:40.200
+e faço... ah tem que gerar um novo token node generate
+
+246
+00:17:45.260 --> 00:17:47.420
+Vou deixar rodando aqui Venho aqui embaixo
+
+247
+00:17:47.420 --> 00:17:50.000
+E jogo o token
+
+248
+00:17:50.000 --> 00:17:51.860
+Então
+
+249
+00:17:51.860 --> 00:17:53.840
+Criei
+
+250
+00:17:53.840 --> 00:17:56.360
+Beleza, vamos ver aqui logo de cara
+
+251
+00:17:56.360 --> 00:17:57.180
+Se a gente tem
+
+252
+00:17:57.180 --> 00:17:59.200
+A mensagem
+
+253
+00:17:59.200 --> 00:18:01.300
+Número 100, né, coincidência
+
+254
+00:18:01.300 --> 00:18:06.060
+Ainda não veio pra cá Deixa eu atualizar ele full aqui sem coincidência
+
+255
+00:18:06.060 --> 00:18:10.680
+ainda não veio pra cá, deixa eu atualizar ele full aqui
+
+256
+00:18:10.680 --> 00:18:12.280
+agora veio
+
+257
+00:18:12.280 --> 00:18:17.500
+então nós temos a nossa nova mensagem, tudo bonitinha lá
+
+258
+00:18:17.500 --> 00:18:19.940
+com o... qual que é o...
+
+259
+00:18:19.940 --> 00:18:22.700
+cadê o after dela?
+
+260
+00:18:22.700 --> 00:18:25.240
+F927, então é Então é fácil conferir.
+
+261
+00:18:25.300 --> 00:18:27.900
+Vamos ver se a gente recebeu essa mensagem aqui, ó.
+
+262
+00:18:28.180 --> 00:18:32.220
+F927, recebemos a operação, né?
+
+263
+00:18:34.440 --> 00:18:35.040
+Maravilha.
+
+264
+00:18:36.300 --> 00:18:40.720
+Então vamos dar uma consultada aqui no Elasticsearch.
+
+265
+00:18:47.000 --> 00:18:53.500
+F927
+
+266
+00:18:53.500 --> 00:18:54.500
+Como é que é?
+
+267
+00:18:54.500 --> 00:18:56.440
+Já esqueci a...
+
+268
+00:18:56.440 --> 00:19:01.700
+F927 tá certo
+
+269
+00:19:01.700 --> 00:19:08.680
+A questão é que ele não retorna todos os registros Eu tenho 43, né?
+
+270
+00:19:08.720 --> 00:19:10.380
+Tem muita coisa aqui
+
+271
+00:19:10.380 --> 00:19:16.860
+A gente pode pegar o doc
+
+272
+00:19:16.860 --> 00:19:17.620
+Exatamente
+
+273
+00:19:17.620 --> 00:19:21.780
+E com id
+
+274
+00:19:21.780 --> 00:19:25.920
+E eu consulto aqui.
+
+275
+00:19:30.840 --> 00:19:33.220
+Deixa eu duplicar.
+
+276
+00:19:35.800 --> 00:19:36.780
+Eu passo o get.
+
+277
+00:19:39.100 --> 00:19:43.900
+A gente pega o id aqui novamente.
+
+278
+00:19:43.900 --> 00:19:47.280
+E passa para cá.
+
+279
+00:19:48.880 --> 00:19:49.320
+Pronto.
+
+280
+00:19:51.560 --> 00:19:51.900
+Aí, ó.
+
+281
+00:19:52.860 --> 00:19:57.360
+Estamos com o nosso registro criado, né?
+
+282
+00:19:57.360 --> 00:20:04.300
+Então, nós não mudamos nada, mudamos nenhum comportamento interno.
+
+283
+00:20:04.560 --> 00:20:07.800
+Nosso Categories consumer continua da mesma forma.
+
+284
+00:20:12.580 --> 00:20:17.020
+A forma como a gente está recebendo a mensagem não vai mudar exatamente nada.
+
+285
+00:20:17.120 --> 00:20:21.980
+A única questão que muda é como a lib está se comportando por debaixo dos panos.
+
+286
+00:20:23.220 --> 00:20:31.660
+Um detalhe que ela vai ter de diferente, a principal diferença é o retry que eu tinha falado para vocês, a opção de retry.
+
+287
+00:20:31.660 --> 00:20:46.740
+Deixa eu fechar tudo aqui. Vamos vir para cá, cá fica confluente. Aqui nas opções de server, na verdade lá no Kafka Command é melhor
+
+288
+00:20:46.740 --> 00:20:49.140
+aqui nas opções do consumer
+
+289
+00:20:49.140 --> 00:20:51.040
+na verdade nós passamos um retry
+
+290
+00:20:51.040 --> 00:20:53.060
+o KafkaJS
+
+291
+00:20:53.060 --> 00:20:55.000
+faz uma retentativa, a gente vai falar disso
+
+292
+00:20:55.000 --> 00:20:57.320
+na questão de tratamento de erros e retentativas
+
+293
+00:20:57.320 --> 00:20:59.100
+você consegue
+
+294
+00:20:59.100 --> 00:21:00.620
+passar aqui por exemplo um retry
+
+295
+00:21:00.620 --> 00:21:02.920
+falando que
+
+296
+00:21:02.920 --> 00:21:06.580
+ele pode retentar em 5 vezes.
+
+297
+00:21:08.120 --> 00:21:15.340
+O que o Kafka.js vai acabar fazendo é toda vez que der erro ele coloca lá um setTimeout,
+
+298
+00:21:15.420 --> 00:21:20.460
+ele vai acrescentar isso de forma exponencial, então ele vai demorar agora 2 segundos para poder retentar,
+
+299
+00:21:20.700 --> 00:21:25.860
+depois 8, depois 32, enfim, você tem como fazer um cálculo e colocar pra ele poder fazer
+
+300
+00:21:25.860 --> 00:21:27.900
+essa retentativa
+
+301
+00:21:27.900 --> 00:21:29.760
+exponencial, mas aqui com
+
+302
+00:21:29.760 --> 00:21:31.900
+o Confluent JavaScript
+
+303
+00:21:31.900 --> 00:21:33.420
+Client, nós,
+
+304
+00:21:33.960 --> 00:21:35.700
+essa opção aqui, ela não tem efeito nenhum.
+
+305
+00:21:35.880 --> 00:21:36.820
+O retry aqui,
+
+306
+00:21:37.820 --> 00:21:39.900
+ele vai ser só
+
+307
+00:21:39.900 --> 00:21:41.840
+pra, quando você tá
+
+308
+00:21:41.840 --> 00:21:43.640
+tentando se comunicar lá com
+
+309
+00:21:43.640 --> 00:21:47.140
+Kafka, o retry pra ele capturar novas mensagens,
+
+310
+00:21:47.260 --> 00:21:50.700
+porque nós temos aqui o conceito diferente lá do ReptMQ,
+
+311
+00:21:50.840 --> 00:21:51.820
+de back pressure.
+
+312
+00:21:53.400 --> 00:21:58.060
+O ReptMQ manda as mensagens de forma espontânea lá para o consumidor.
+
+313
+00:21:59.180 --> 00:22:02.340
+Um consumidor do Kafka é o contrário,
+
+314
+00:22:02.400 --> 00:22:04.460
+ele puxa as mensagens quando ele quiser,
+
+315
+00:22:04.460 --> 00:22:09.640
+então ele tem mais controle sobre quantas mensagens, sobre o que ele está fazendo.
+
+316
+00:22:10.120 --> 00:22:28.600
+Então esse retry serve para justamente, ah, eu estou tentando fazer lá a chamada, ou até mesmo tem a parte do producer que eu não passei aqui, e aí esse retries, na verdade, foi criado para isso. Apesar dele estar presente aqui no consumer, eles devem ajustar esse ponto.
+
+317
+00:22:28.720 --> 00:22:32.460
+Mas a Libby, ela se comporta com retry infinito.
+
+318
+00:22:33.300 --> 00:22:38.080
+Então, se acontecer um erro aqui em categories consumer,
+
+319
+00:22:38.080 --> 00:22:42.000
+qualquer erro que acontecer, a não ser que seja um erro específico lá do Kafka,
+
+320
+00:22:42.120 --> 00:22:44.480
+ah, você não conseguiu comunicar com o Elasticsearch,
+
+321
+00:22:45.080 --> 00:22:48.560
+deu erro de validação, ele vai fazendo retentativa, retentativa, retentativa,
+
+322
+00:22:48.740 --> 00:22:51.500
+aí fica o seu cargo, como que você vai lidar com isso,
+
+323
+00:22:51.600 --> 00:22:56.620
+quantas vezes, é o seu controle, né, ele deixa como você quiser.
+
+324
+00:22:56.620 --> 00:23:01.780
+Então, o Kafka.js tem ali uma trava, porque ele acaba reiniciando o consumer,
+
+325
+00:23:06.600 --> 00:23:06.680
+e o consumer volta a consumir de novo, enfim, fica ali no loop infinito.
+
+326
+00:23:15.620 --> 00:23:23.520
+A gente vai tratar isso depois, mas o ponto é que a gente tem aqui um server que expõe a mesma funcionalidade. Em questão dos testes, se a gente quisesse fazer a modificação, vamos pegar aqui o teste do consumidor,
+
+327
+00:23:23.540 --> 00:23:28.060
+pegar aqui o teste do consumidor aqui é a parte do core que eu estou aberto. Se a gente quisesse
+
+328
+00:23:28.060 --> 00:23:32.140
+pegar aqui, por exemplo, o teste mais simples, eu não
+
+329
+00:23:32.140 --> 00:23:36.260
+vou trabalhar com o transporte Kafka e etc.
+
+330
+00:23:36.400 --> 00:23:40.260
+A gente vai usar aqui da mesma forma o strategy
+
+331
+00:23:40.260 --> 00:23:50.800
+passando o new confluent kafka server com as opções pertinentes.
+
+332
+00:23:50.800 --> 00:23:58.700
+Aí no caso do client id, eu deixo essas opções ali depois comentado para vocês,
+
+333
+00:23:58.880 --> 00:24:03.260
+mas só para a gente poder mostrar aqui, o client id eu passo aqui.
+
+334
+00:24:04.120 --> 00:24:06.760
+Já o group id eu passo aqui já o Group ID eu passo aqui
+
+335
+00:24:06.760 --> 00:24:12.020
+tem essa diferença, em questão
+
+336
+00:24:12.020 --> 00:24:15.020
+do Logger aqui dá pra
+
+337
+00:24:15.020 --> 00:24:18.240
+desativar mais de uma outra forma
+
+338
+00:24:18.240 --> 00:24:23.840
+o Connection Timeout
+
+339
+00:24:23.840 --> 00:24:29.120
+são as duas opções, seriam aqui,
+
+340
+00:24:29.120 --> 00:24:33.640
+eu tenho que passar no consumer, né?
+
+341
+00:24:35.600 --> 00:24:44.520
+Seriam essas duas opções aqui, mas aí, colocar, eu acho que o valor padrão teria que ser 10 mil,
+
+342
+00:24:44.620 --> 00:24:46.920
+eu acrescento essas informações lá também
+
+343
+00:24:46.920 --> 00:24:51.960
+o que mais que tem aqui, o retry, não tem que fazer nada
+
+344
+00:24:51.960 --> 00:24:53.620
+diferente
+
+345
+00:24:53.620 --> 00:25:01.820
+e dá pra colocar o beginning e
+
+346
+00:25:01.820 --> 00:25:06.680
+o outro, eu vou colocar as mesmas opções pra gente poder brincar, mas aqui está o nosso
+
+347
+00:25:06.680 --> 00:25:12.320
+server personalizado, né? No próximo capítulo a gente vai
+
+348
+00:25:12.320 --> 00:25:16.420
+brincar exatamente com a questão de retentativas, de
+
+349
+00:25:16.420 --> 00:25:20.260
+tratamentos de erros, aí vai ficar mais claro
+
+350
+00:25:20.260 --> 00:25:24.400
+o uso aí dessas opções, eu falo mais sobre isso. Então show de bola, pessoal, vamos seguir
+
+351
+00:25:24.400 --> 00:25:26.440
+a nossa saga, é isso aí, e até a próxima.
+

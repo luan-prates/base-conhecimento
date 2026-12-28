@@ -1,0 +1,1454 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:28.160
+Vamos lá pessoal, vou andar um pouquinho mais rápido agora, a gente vai implementar aqui o nosso caso de uso, deixa eu abrir aqui, de fazer o sign up caso de uso tem que mediar ou orquestrar essa chamada pro nosso Key Cloak
+
+2
+00:00:28.160 --> 00:00:31.980
+que a gente vai chamar de off-service, tá bom? Então basicamente ele vai tentar
+
+3
+00:00:31.980 --> 00:00:36.060
+vai tentar não, vai criar o usuário do Key Cloak e sendo ele bem sucedido
+
+4
+00:00:36.060 --> 00:00:39.600
+aí sim ele cria o nosso usuário aqui na nossa aplicação
+
+5
+00:00:39.600 --> 00:00:43.160
+com o ID que veio do Key Cloak, que a gente tá chamando desse
+
+6
+00:00:43.160 --> 00:00:47.020
+IAM, Identity Access Manager.
+
+7
+00:00:47.560 --> 00:00:50.740
+Então, o Gerenciador de Acesso à Identidade.
+
+8
+00:00:51.320 --> 00:00:56.280
+Essa é a tradução para o português de IAM, é uma sigla muito comum para serviço de autenticação.
+
+9
+00:00:57.100 --> 00:01:00.060
+Então, é basicamente esse caso de uso que a gente tem que implementar.
+
+10
+00:01:00.480 --> 00:01:03.840
+Vamos fazer um pouquinho diferente? Eu estou com os casos de testes aqui.
+
+11
+00:01:01.500 --> 00:01:01.680
+Vamos fazer um pouquinho diferente?
+
+12
+00:01:03.860 --> 00:01:06.280
+Eu estou com os casos de testes aqui Eles até são bem parecidos
+
+13
+00:01:06.280 --> 00:01:09.180
+Que é basicamente se o e-mail já estiver registrado
+
+14
+00:01:09.180 --> 00:01:11.040
+No nosso serviço de autenticação
+
+15
+00:01:11.040 --> 00:01:12.220
+Que no nosso caso é o Keycloak
+
+16
+00:01:12.220 --> 00:01:13.920
+Mas lembrando, o nosso caso de uso
+
+17
+00:01:13.920 --> 00:01:17.220
+É agnóstico a qual serviço de autenticação
+
+18
+00:01:17.220 --> 00:01:18.180
+A gente está utilizando
+
+19
+00:01:18.180 --> 00:01:20.480
+Desde que ele tenha uma interface para se comunicar
+
+20
+00:01:20.480 --> 00:01:28.620
+Então caso esse e-mail já esteja registrado, eu vou lançar um erro, por exemplo, dizendo usuário já registrado, novo service, ou duplicate user, ou alguma coisa do tipo,
+
+21
+00:01:29.180 --> 00:01:32.380
+e caso o usuário não exista, então eu crio essa conta de usuário.
+
+22
+00:01:32.640 --> 00:01:35.940
+Então, vou até fechar, a gente mais uma vez pode só fazer
+
+23
+00:01:35.940 --> 00:01:40.200
+test, create user account, se você quiser a versão mais simples desse
+
+24
+00:01:40.200 --> 00:01:48.040
+teste, sem problema algum. Aqui eu já deixei definido o nosso input e output, tá bom? Só pra evitar a gente ficar digitando,
+
+25
+00:01:48.040 --> 00:01:50.800
+mas basicamente o que a gente precisa para criar essa conta
+
+26
+00:01:50.800 --> 00:01:54.520
+de usuário? A gente precisa do nome dele e aí você poderia
+
+27
+00:01:54.520 --> 00:01:58.120
+separar em geralmente as aplicações fazem isso, tá bom?
+
+28
+00:01:58.120 --> 00:02:00.520
+Mas aqui a gente tá indo pelo caminho um pouco mais simples
+
+29
+00:02:00.520 --> 00:02:05.160
+porque é uma aplicação simples. É serviço simples né o seu e-mail
+
+30
+00:02:05.160 --> 00:02:11.160
+e aí é legal que a gente tem esse e-mail str tá bom do próprio pai dente mas se você for na
+
+31
+00:02:11.160 --> 00:02:16.740
+documentação do pai dente e-mail str eu não sei se eu já comentei isso em outra aula mas por via
+
+32
+00:02:16.740 --> 00:02:25.040
+das dúvidas ele vai lembrar que você tem que instalar esse e-mail valideiro tá bom então deixa eu dar um zun. Então ele avisa ó precisa instalar e é legal
+
+33
+00:02:25.040 --> 00:02:30.200
+que ele realmente valida o e-mail pra você mas precisa de uma biblioteca extra pra isso. E aí
+
+34
+00:02:30.200 --> 00:02:36.920
+eu preciso passar um que aí é uma o que é bem legal também do que olha só ela basicamente ela
+
+35
+00:02:36.920 --> 00:02:43.160
+vai converter os métodos ou melhor os métodos de representação desse valor vão sempre retornar
+
+36
+00:02:43.160 --> 00:02:45.960
+estrelinha pra garantir que sem querer, caso você log
+
+37
+00:02:45.960 --> 00:02:48.020
+esse valor, caso você dê um print dele no
+
+38
+00:02:48.020 --> 00:02:50.160
+terminal, ele não apareça, tá bom?
+
+39
+00:02:50.360 --> 00:02:52.040
+Então é bem interessante, é só
+
+40
+00:02:52.040 --> 00:02:53.840
+isso, acho que é um detalhe legal do Pydent,
+
+41
+00:02:53.880 --> 00:02:56.240
+que tem essa opção também, e por fim das contas
+
+42
+00:02:56.240 --> 00:02:57.620
+o billing address,
+
+43
+00:02:58.000 --> 00:03:06.060
+que vai ser um value object endereço, vou ler aqui. E no fim das contas tem Street, City, State, Zip Code e Country, tudo como string
+
+44
+00:03:06.060 --> 00:03:09.060
+também. Lembrando que no fim das contas, nosso objetivo é
+
+45
+00:03:09.060 --> 00:03:13.320
+criar essa entidade, User Account, na nossa aplicação com
+
+46
+00:03:13.320 --> 00:03:18.420
+o IAM User ID, OK? Então, se você quiser, inclusive, se você
+
+47
+00:03:18.420 --> 00:03:20.580
+quiser, não, desculpa. Lembrando que nesse caso, a
+
+48
+00:03:20.580 --> 00:03:25.620
+gente vai ter tanto o ID da nossa entidade, que é como se fosse um ID interno,
+
+49
+00:03:26.040 --> 00:03:30.380
+quanto esse ID do IAM, que é como se fosse o nosso ID externo.
+
+50
+00:03:30.380 --> 00:03:37.040
+Ou seja, dentro daquela nossa, do nosso grande projeto, o Key Cloak é utilizado por diversos sistemas diferentes,
+
+51
+00:03:37.440 --> 00:03:38.420
+diversos serviços diferentes.
+
+52
+00:03:38.820 --> 00:03:41.080
+E esse IAM tem que ser global, tá bom?
+
+53
+00:03:41.220 --> 00:03:43.060
+Entre os microserviços.
+
+54
+00:03:43.460 --> 00:03:45.940
+Já o ID interno, tanto faz. Você poderia ter um
+
+55
+00:03:45.940 --> 00:03:47.900
+serviço utilizando o UID, ou aqui
+
+56
+00:03:47.900 --> 00:03:49.760
+eu poderia estar utilizando o ID sequencial,
+
+57
+00:03:49.920 --> 00:03:52.000
+não teria problema, desde que eu mantivesse
+
+58
+00:03:52.000 --> 00:03:54.260
+esse mapeamento entre o ID interno
+
+59
+00:03:54.260 --> 00:03:55.840
+e o ID externo, para me
+
+60
+00:03:55.840 --> 00:03:57.540
+comunicar com fora e me comunicar
+
+61
+00:03:57.540 --> 00:04:00.240
+ali dentro do meu próprio
+
+62
+00:04:00.240 --> 00:04:00.960
+microserviço.
+
+63
+00:04:08.160 --> 00:04:09.520
+Então, com tudo isso dito, deixa eu só beber uma água rapidinho. Beleza, pausa para respirar.
+
+64
+00:04:09.780 --> 00:04:11.980
+Vamos efetivamente implementar aqui o nosso
+
+65
+00:04:11.980 --> 00:04:13.860
+use case. E como eu disse, ele vai ter
+
+66
+00:04:13.860 --> 00:04:15.760
+um repositório e um off
+
+67
+00:04:15.760 --> 00:04:18.100
+service, tá bom? Esse off service
+
+68
+00:04:18.100 --> 00:04:19.660
+você pode fazer de duas maneiras.
+
+69
+00:04:19.980 --> 00:04:21.980
+Você pode, se quiser, inclusive
+
+70
+00:04:21.980 --> 00:04:23.900
+foi como eu fiz a primeira vez, e
+
+71
+00:04:23.900 --> 00:04:25.700
+acho que eu vou até deixar fake
+
+72
+00:04:25.700 --> 00:04:31.460
+o in-memory of service, você pode implementar ele como um in-memory, tá bom? Ou você pode
+
+73
+00:04:31.460 --> 00:04:37.460
+utilizar o createAutoSpec em cima de uma interface, que é inclusive o que eu vou fazer. Eu vou pegar
+
+74
+00:04:37.460 --> 00:04:46.040
+isso agora, né? Vou pegar isso aqui, vou criar aqui infra, por enquanto vou criar só aqui mesmo a ofService e eu vou chamar ele de
+
+75
+00:04:46.040 --> 00:04:47.220
+class ofService
+
+76
+00:04:47.220 --> 00:04:49.940
+vou falar que ele é um abc
+
+77
+00:04:49.940 --> 00:04:52.240
+que é um método
+
+78
+00:04:52.240 --> 00:04:54.060
+abstrato e vamos ver aqui
+
+79
+00:04:54.060 --> 00:04:56.100
+o que ele tem que ter, ele tem que ter o
+
+80
+00:04:56.100 --> 00:04:57.840
+abstract method
+
+81
+00:04:57.840 --> 00:04:59.800
+def find
+
+82
+00:04:59.800 --> 00:05:01.460
+by email
+
+83
+00:05:01.460 --> 00:05:04.100
+só copiando aquilo ali
+
+84
+00:05:04.100 --> 00:05:06.040
+tá bom, definindo aqui a interface dele
+
+85
+00:05:06.040 --> 00:05:09.340
+None
+
+86
+00:05:09.340 --> 00:05:12.620
+Beleza
+
+87
+00:05:12.620 --> 00:05:16.020
+E eu vou precisar de um método também
+
+88
+00:05:16.020 --> 00:05:17.840
+Eu acho que eu não preciso
+
+89
+00:05:17.840 --> 00:05:20.180
+Ah, já preciso nesse use case, sim
+
+90
+00:05:20.180 --> 00:05:21.820
+Que é o createUser
+
+91
+00:05:21.820 --> 00:05:24.340
+E talvez mais pra frente a gente pode acabar
+
+92
+00:05:24.340 --> 00:05:30.440
+Tendo que mudar esse string na verdade posso
+
+93
+00:05:30.440 --> 00:05:33.680
+até colocar aqui o talvez dê certo essa dependência do
+
+94
+00:05:33.680 --> 00:05:37.760
+direto. Vamos deixar só como melhor não, melhor nosso
+
+95
+00:05:37.760 --> 00:05:39.800
+serviço é essa chamada aqui não ficar dependendo do
+
+96
+00:05:39.800 --> 00:05:42.080
+. Talvez a gente tenha que mudar isso mais pra frente
+
+97
+00:05:42.080 --> 00:05:44.060
+quando a gente ver realmente como que o Key Cloak vai
+
+98
+00:05:44.060 --> 00:05:45.460
+funcionar por baixo dos panos
+
+99
+00:05:45.460 --> 00:05:48.600
+mas por enquanto, acho bem razoável um CreateUser
+
+100
+00:05:48.600 --> 00:05:50.220
+que tem um e-mail
+
+101
+00:05:50.220 --> 00:05:52.540
+ou password e retorna um str
+
+102
+00:05:52.540 --> 00:05:54.000
+na verdade vai ser o
+
+103
+00:05:54.000 --> 00:05:55.060
+IINID
+
+104
+00:05:55.060 --> 00:05:58.240
+então mais pra frente, talvez se a gente descobrir
+
+105
+00:05:58.240 --> 00:05:59.960
+que esse str pode ser um UID
+
+106
+00:05:59.960 --> 00:06:02.100
+ou alguma coisa assim, a gente pode mudar de página
+
+107
+00:06:02.100 --> 00:06:06.180
+mas por enquanto, isso aqui é o suficiente para a gente escrever o nosso teste
+
+108
+00:06:06.180 --> 00:06:06.660
+ok?
+
+109
+00:06:07.680 --> 00:06:10.100
+então a gente tem aqui, deixa eu fechar esse cara
+
+110
+00:06:10.100 --> 00:06:12.400
+vamos para create user account, fechar o subscription
+
+111
+00:06:12.400 --> 00:06:14.040
+a gente quer criar
+
+112
+00:06:14.040 --> 00:06:15.520
+o user account no fim das contas
+
+113
+00:06:15.520 --> 00:06:17.760
+então a primeira coisa que a gente quer ver é
+
+114
+00:06:17.760 --> 00:06:19.920
+se o e-mail já está registrado
+
+115
+00:06:19.920 --> 00:06:22.340
+no nosso serviço, então lança uma exceção
+
+116
+00:06:22.340 --> 00:06:24.120
+então eu vou fazer o seguinte
+
+117
+00:06:24.120 --> 00:06:26.080
+vamos ver,
+
+118
+00:06:26.080 --> 00:06:34.320
+I am user, igual a self.ofservice.findByEmail, acredito que seja assim que eu chamei, olha só,
+
+119
+00:06:34.960 --> 00:06:39.680
+of service, findByEmail, perfeito, inclusive, lembra que eu comentei que a gente pode adicionar
+
+120
+00:06:39.680 --> 00:06:45.860
+de página aqui para facilitar a nossa vida? Vamos ver se ele vai ser esperto. Ó, perfeito. Finds by email.
+
+121
+00:06:46.280 --> 00:06:48.340
+Recebe o input.email.
+
+122
+00:06:49.820 --> 00:06:50.300
+If
+
+123
+00:06:50.300 --> 00:06:51.260
+I am user.
+
+124
+00:06:52.720 --> 00:06:53.680
+Eu vou lançar uma exceção.
+
+125
+00:06:54.000 --> 00:06:55.780
+Por exemplo, duplicate o user
+
+126
+00:06:55.780 --> 00:06:57.920
+already exists error.
+
+127
+00:06:59.000 --> 00:07:00.100
+E aí você pode dizer
+
+128
+00:07:00.100 --> 00:07:01.260
+uma mensagem aqui, olha.
+
+129
+00:07:03.700 --> 00:07:04.180
+User
+
+130
+00:07:04.180 --> 00:07:06.280
+already registered in
+
+131
+00:07:06.280 --> 00:07:08.500
+IAM, alguma coisa assim
+
+132
+00:07:08.500 --> 00:07:09.260
+ok?
+
+133
+00:07:10.060 --> 00:07:12.240
+então é uma opção, e essa exceção
+
+134
+00:07:12.240 --> 00:07:14.080
+também eu já tinha criado lá
+
+135
+00:07:14.080 --> 00:07:15.940
+na mesma outra pasta lá em
+
+136
+00:07:15.940 --> 00:07:17.840
+application exceptions, ok?
+
+137
+00:07:18.380 --> 00:07:19.840
+caso eu não esteja com a nossa
+
+138
+00:07:19.840 --> 00:07:21.600
+árvore de arquivos abertos aqui na direita
+
+139
+00:07:21.600 --> 00:07:24.060
+é que eu acho que o VS Code em cima, não sei, mas o
+
+140
+00:07:24.060 --> 00:07:25.200
+PyCharm fica aqui embaixo.
+
+141
+00:07:25.580 --> 00:07:27.060
+Então, se você precisar alguma vez olhar,
+
+142
+00:07:27.060 --> 00:07:28.400
+ah, não, pera aí, onde que ele está exatamente?
+
+143
+00:07:28.500 --> 00:07:30.980
+Source, Application, Exceptions, tá bom?
+
+144
+00:07:31.540 --> 00:07:33.400
+Então, caso você precise, você pode pausar,
+
+145
+00:07:33.560 --> 00:07:35.720
+de vez em quando, se eu estiver mudando de arquivo para outro,
+
+146
+00:07:36.060 --> 00:07:37.520
+e aí você verifica ali embaixo.
+
+147
+00:07:46.400 --> 00:07:47.960
+If I Error. Tudo que eu preciso Até agora é isso Então eu vou fazer o seguinte Eu vou escrever aqui o meu teste
+
+148
+00:07:47.960 --> 00:07:49.320
+E eu vou
+
+149
+00:07:49.320 --> 00:07:51.240
+Deixa eu fazer o seguinte
+
+150
+00:07:51.240 --> 00:07:53.240
+Mock of service
+
+151
+00:07:53.240 --> 00:07:56.140
+Vou fazer um create
+
+152
+00:07:56.140 --> 00:07:57.700
+Auto spec de
+
+153
+00:07:57.700 --> 00:07:59.780
+Of service
+
+154
+00:07:59.780 --> 00:08:01.860
+Esse create auto spec
+
+155
+00:08:01.860 --> 00:08:03.540
+É da própria biblioteca do Python
+
+156
+00:08:03.540 --> 00:08:07.620
+Vou importar aqui Of OffService. E ele vai
+
+157
+00:08:07.620 --> 00:08:12.360
+literalmente criar uma implementação, não é implementação, né? Mas um mock dessa classe
+
+158
+00:08:12.360 --> 00:08:16.500
+aqui que eu consigo verificar que ele foi chamado, por exemplo, ou que eu consigo fazer o seguinte,
+
+159
+00:08:16.500 --> 00:08:27.080
+ponto, qual que é o método? FindByEmail.returnValue igual, aí eu vou colocar aqui o que que ele retorna, findByEmail, uma string, né? Então,
+
+160
+00:08:27.080 --> 00:08:34.060
+eu vou colocar aqui, ó, por exemplo, abcdf, como se fosse o ID do usuário lá no nosso KeyClock. E aí,
+
+161
+00:08:34.060 --> 00:08:46.900
+eu fiz o meu setup, ou a range do meu teste, e aí eu posso fazer o meu useCase, useCase igual createUserAccount useCase, beleza? Ele recebe aqui um of service igual a mock of
+
+162
+00:08:46.900 --> 00:08:50.500
+service e essa é a parte legal de de gestão de dependência
+
+163
+00:08:50.500 --> 00:08:52.720
+que a gente não precisa ficar dando pet na nossa classe.
+
+164
+00:08:52.720 --> 00:08:58.600
+A gente poderia passar o nosso que eu também já implementei.
+
+165
+00:08:58.600 --> 00:09:03.040
+Perfeito. Então, por enquanto, ele tá muito simples, tá? Ele
+
+166
+00:09:03.040 --> 00:09:05.280
+só tem um beleza? Porque a gente vai
+
+167
+00:09:05.280 --> 00:09:08.520
+chamar ele no final, mas aqui você pode passar nome porque
+
+168
+00:09:08.520 --> 00:09:13.260
+ele nem chega a ser chamado, tá bom? Ele então ele para aqui
+
+169
+00:09:13.260 --> 00:09:16.320
+ou se você quiser pra ser consistente, passa aqui o user
+
+170
+00:09:16.320 --> 00:09:20.280
+repository, não faz diferença, tá bom? Eu vou dar um ponto
+
+171
+00:09:20.280 --> 00:09:38.700
+execute e a parte chata é que eu preciso, opa, peraí, useCase.execute, passando o meu input como um createUserAccountsInput,
+
+172
+00:09:38.700 --> 00:09:47.140
+eu deveria ter importado primeiro, beleza, digitei certo, e eu passo name igual a John Doe john at codeflix.com
+
+173
+00:09:47.140 --> 00:09:49.180
+vou passar password
+
+174
+00:09:49.180 --> 00:09:50.200
+qualquer coisa
+
+175
+00:09:50.200 --> 00:09:51.380
+e billing address
+
+176
+00:09:51.380 --> 00:09:53.960
+eu vou passar billing
+
+177
+00:09:53.960 --> 00:09:56.320
+address
+
+178
+00:09:56.320 --> 00:09:58.220
+a essa parte chata
+
+179
+00:09:58.220 --> 00:10:00.500
+depois a gente pode criar um factory pra isso também
+
+180
+00:10:00.500 --> 00:10:02.920
+qualquer coisa que está repetitiva
+
+181
+00:10:02.920 --> 00:10:04.440
+você sempre pode criar um factory
+
+182
+00:10:04.440 --> 00:10:06.420
+pra facilitar ou utilizar o próprio
+
+183
+00:10:06.420 --> 00:10:10.260
+do Python que também facilita pra gente. Mas é que o que
+
+184
+00:10:10.260 --> 00:10:15.480
+importa aqui, ó, e eu vou depender do auto complete,
+
+185
+00:10:15.480 --> 00:10:21.420
+street, city, zip code e country. Ah, a ordem tá meio
+
+186
+00:10:21.420 --> 00:10:23.700
+esquisita, né? Não tá certo, tá seguindo a ordem que tá ali,
+
+187
+00:10:23.700 --> 00:10:30.360
+beleza. Então, street qualquer coisa, city Springfield, state Illinois, um zip code qualquer e country Estados Unidos.
+
+188
+00:10:30.500 --> 00:10:33.880
+Então, aqui temos um gringo criando a conta dele, né?
+
+189
+00:10:35.080 --> 00:10:37.200
+Então, a gente consegue executar o nosso use case.
+
+190
+00:10:37.540 --> 00:10:39.280
+E, na verdade, a gente tem que verificar aqui.
+
+191
+00:10:39.640 --> 00:10:49.940
+With by test.raise user already existsror. É isso que eu chamei? É isso que eu chamei? Beleza.
+
+192
+00:10:50.900 --> 00:10:58.320
+Vamos importar ele aqui. E vamos fazer o seguinte. E vamos rodar esse teste. E eu realmente, olha só,
+
+193
+00:10:58.400 --> 00:11:03.520
+passou de primeira. Vamos verificar uma coisa? Eu vou mudar esse return value e não vou falar nada.
+
+194
+00:11:04.040 --> 00:11:07.360
+Vamos ver o que acontece? O teste passou também. Por quê?
+
+195
+00:11:07.760 --> 00:11:12.960
+Porque por default o findByEmail vai, ou melhor, o mock vai retornar um mock.
+
+196
+00:11:13.240 --> 00:11:16.560
+Quando você chama qualquer método dele, ele retorna um mock por padrão.
+
+197
+00:11:16.840 --> 00:11:19.000
+Então é um mock e não é none, é um objeto.
+
+198
+00:11:19.520 --> 00:11:25.900
+Então para verificar que o nosso teste realmente está falhando também, vamos fazer o seguinte, retorna nono, como se não tivesse encontrado
+
+199
+00:11:25.900 --> 00:11:27.920
+ninguém, e aí sim eu espero
+
+200
+00:11:27.920 --> 00:11:30.220
+que o meu teste falhe, com did not
+
+201
+00:11:30.220 --> 00:11:31.740
+raise, perfeito
+
+202
+00:11:31.740 --> 00:11:33.740
+maravilha, é sempre bom você
+
+203
+00:11:33.740 --> 00:11:36.060
+quando o seu teste passa de primeira, você verificar que ele realmente
+
+204
+00:11:36.060 --> 00:11:38.220
+está quebrando, realmente está passando
+
+205
+00:11:38.220 --> 00:11:40.100
+quer dizer, realmente está quebrando
+
+206
+00:11:40.100 --> 00:11:42.260
+aquela casa que você está testando
+
+207
+00:11:42.260 --> 00:11:44.240
+e podemos seguir agora
+
+208
+00:11:44.240 --> 00:11:47.080
+e vamos ver Create User Accounts.
+
+209
+00:11:47.560 --> 00:11:51.940
+Então, no fim das contas, eu preciso de, inclusive, pode até colocar mais coisas, tá?
+
+210
+00:11:52.040 --> 00:11:57.480
+With IAM ID, por exemplo, para deixar mais claro que ele pega ali o valor do nosso IAM
+
+211
+00:11:57.480 --> 00:12:01.280
+e tem que passar para a nossa entidade usuário, porque a gente pode, inclusive,
+
+212
+00:12:01.340 --> 00:12:03.760
+querer fazer um assertion nessa entidade usuário.
+
+213
+00:12:04.000 --> 00:12:10.320
+usuário, porque a gente pode inclusive querer fazer um assertion nessa entidade usuário. Então eu vou criar aqui mais uma vez o mock ofService, igual createAutoSpec, em cima de
+
+214
+00:12:10.320 --> 00:12:20.000
+ofService, e agora eu vou fazer o seguinte, a gente vai simplesmente chamar armUserId.createUser
+
+215
+00:12:20.000 --> 00:12:26.480
+ou .save, tá bom? Você pode escolher, na verdade vou botar botar acho que faz mais sentido do que um save que é
+
+216
+00:12:26.480 --> 00:12:29.420
+muito muito abstrato ainda mais quando você pode tá falando de
+
+217
+00:12:29.420 --> 00:12:32.300
+outras coisas nesse serviço de autenticação como permissões
+
+218
+00:12:32.300 --> 00:12:36.440
+ou coisas assim então é um serviço que tem um e ele
+
+219
+00:12:36.440 --> 00:12:40.040
+precisa vamos lá de e-mail e password. Eu já tinha até
+
+220
+00:12:40.040 --> 00:12:44.300
+definido o método aqui. Então eu passo ponto e-mail ponto
+
+221
+00:12:44.300 --> 00:12:45.340
+password e aí olha que
+
+222
+00:12:45.340 --> 00:12:51.820
+legal, eu preciso chamar get secret value aqui do tá bom? Que ele vai retornar a string de verdade
+
+223
+00:12:51.820 --> 00:12:57.640
+e senão ele retornaria a o que a gente falou, né? De estrelinha, estrelinha, estrelinha. Não, né
+
+224
+00:12:57.640 --> 00:13:06.740
+gente? Asterístico. Assim, ó. Ok? Então, podemos seguir. Eu, teoricamenteamente eu assumo que esse cara deu certo, peguei o meu IAM
+
+225
+00:13:06.740 --> 00:13:08.760
+user ID e agora simplesmente eu preciso
+
+226
+00:13:08.760 --> 00:13:10.120
+criar a minha user account
+
+227
+00:13:10.120 --> 00:13:11.840
+vai ser um user account
+
+228
+00:13:11.840 --> 00:13:13.800
+vou importar aqui
+
+229
+00:13:13.800 --> 00:13:17.140
+e agora eu passo tudo o que eu preciso
+
+230
+00:13:17.140 --> 00:13:18.720
+para ele, o IAM
+
+231
+00:13:18.720 --> 00:13:20.400
+user ID e olha que legal
+
+232
+00:13:20.400 --> 00:13:22.880
+o nosso input nem sempre
+
+233
+00:13:22.880 --> 00:13:24.940
+vai mapear diretamente para o que a gente
+
+234
+00:13:24.940 --> 00:13:27.020
+está passando para a nossa entidadeando pra nossa entidade. Aqui a nossa
+
+235
+00:13:27.020 --> 00:13:29.480
+entidade na verdade teve digamos assim teve uma
+
+236
+00:13:29.480 --> 00:13:33.560
+orquestração, né? Esse é um tá agredido como mediator entre a
+
+237
+00:13:33.560 --> 00:13:38.180
+chamada pro nosso a chamada pro nosso melhor a instanciação
+
+238
+00:13:38.180 --> 00:13:42.140
+do nosso do nosso usuário passando o aqui e aqui não é
+
+239
+00:13:42.140 --> 00:13:46.120
+aqui ele passa o próprio que foi UserID que foi obtido lá
+
+240
+00:13:46.120 --> 00:13:51.640
+do nosso serviço de autenticação então passei ele aqui passei o name e-mail e address é tudo isso
+
+241
+00:13:51.640 --> 00:13:57.580
+que eu preciso só vamos lá IAM name e-mail e address perfeito então acho que isso é tudo e
+
+242
+00:13:57.580 --> 00:14:05.880
+agora eu faço self.usrrepo.save e passando a user account se quiser chamar de
+
+243
+00:14:05.880 --> 00:14:08.000
+user account repo, sem problema
+
+244
+00:14:08.000 --> 00:14:09.860
+nenhum, e por fim
+
+245
+00:14:09.860 --> 00:14:11.240
+eu retorno
+
+246
+00:14:11.240 --> 00:14:14.000
+create user account output, o que a gente disse
+
+247
+00:14:14.000 --> 00:14:15.700
+que vai ter, eu disse, ah só
+
+248
+00:14:15.700 --> 00:14:17.960
+user id e im user id
+
+249
+00:14:17.960 --> 00:14:19.620
+se quiser chamar aqui por exemplo de
+
+250
+00:14:19.620 --> 00:14:21.940
+internal user id, para ficar
+
+251
+00:14:21.940 --> 00:14:23.900
+um pouco mais claro também, sem problema
+
+252
+00:14:23.900 --> 00:14:25.320
+nenhum, o que importa é você
+
+253
+00:14:25.320 --> 00:14:29.960
+diferenciar esses dois, tá bom? E mais uma vez, o nosso cliente pode estar querendo fazer alguma
+
+254
+00:14:29.960 --> 00:14:35.140
+coisa com esses dados, ele não sabe nem o ID interno, nem o ID externo que está sendo criado
+
+255
+00:14:35.140 --> 00:14:45.620
+aqui. Então, retorno isso aqui com userId, userAccount.id, perfeito? Essa entidade que a gente está criando aqui. E o imuserid, imuserid.
+
+256
+00:14:46.180 --> 00:14:47.720
+E agora sim a gente vai precisar desse
+
+257
+00:14:47.720 --> 00:14:49.960
+user repo. Então vamos fazer
+
+258
+00:14:49.960 --> 00:14:51.560
+o seguinte. In memory
+
+259
+00:14:51.560 --> 00:14:53.800
+memory user account
+
+260
+00:14:53.800 --> 00:14:55.780
+repository. Ó,
+
+261
+00:14:55.960 --> 00:14:58.040
+muito simples, tá bom? Só tem um save por enquanto.
+
+262
+00:14:58.180 --> 00:14:59.760
+Então só dou um append do nosso usuário lá.
+
+263
+00:15:00.500 --> 00:15:02.020
+E é esse repositório que a gente vai
+
+264
+00:15:02.020 --> 00:15:03.920
+utilizar aqui, ó. User account
+
+265
+00:15:03.920 --> 00:15:10.000
+repo igual a In-Memory User Accounts Repository.
+
+266
+00:15:12.580 --> 00:15:13.900
+É isso. Vamos ver.
+
+267
+00:15:14.620 --> 00:15:15.680
+Beleza, digitei certo.
+
+268
+00:15:16.060 --> 00:15:23.420
+E agora, quando eu criar o meu Use Case, eu na verdade vou precisar de fazer um Create User Account Use Case.
+
+269
+00:15:23.820 --> 00:15:29.260
+Passando aqui para ele, off-ervice e o nosso userRepository.
+
+270
+00:15:29.440 --> 00:15:30.680
+Então, essas duas coisas.
+
+271
+00:15:31.060 --> 00:15:32.920
+Tem gente que vai preferir, ao invés de offService,
+
+272
+00:15:33.040 --> 00:15:33.780
+chamar de gateway.
+
+273
+00:15:34.320 --> 00:15:38.620
+Talvez dê a impressão maior de estar falando com uma integração externa,
+
+274
+00:15:38.680 --> 00:15:41.240
+algo assim, mas o que importa são os conceitos, gente.
+
+275
+00:15:41.240 --> 00:15:43.000
+Entender que tem essa dependência, sim.
+
+276
+00:15:53.020 --> 00:16:01.540
+É por isso que a gente utiliza uma interface aqui para ela. Então, temos o useCase passando esse mock e esse fake, né? E agora eu posso finalmente chamar o useCase.execute com input aqui e para não ter que
+
+277
+00:16:01.540 --> 00:16:13.380
+ficar digitando várias vezes, eu vou fazer o seguinte, eu vou pegar esse cara aqui, garante que eu estou pegando ele, variable, introduce variable, isso, introduce
+
+278
+00:16:13.380 --> 00:16:21.080
+variable, maravilha, account input, mas eu vou pegar esse cara, account input e vou jogar aqui,
+
+279
+00:16:21.920 --> 00:16:25.400
+nossa, ficou muito mal formatado, não sei porque ele resolveu formatar assim.
+
+280
+00:16:26.680 --> 00:16:27.920
+É muito ruim. Mas
+
+281
+00:16:27.920 --> 00:16:29.140
+vamos lá. Vou pegar ele aqui.
+
+282
+00:16:29.800 --> 00:16:30.940
+E jogar ele aqui pra fora.
+
+283
+00:16:33.260 --> 00:16:34.000
+Nossa, vamos lá.
+
+284
+00:16:34.040 --> 00:16:35.560
+Vamos formatar esse cara. Name.
+
+285
+00:16:35.560 --> 00:16:37.340
+E-mail.
+
+286
+00:16:37.440 --> 00:16:39.740
+Não sei porque o meu black formatter
+
+287
+00:16:39.740 --> 00:16:41.080
+aqui não tá rodando como eu queria.
+
+288
+00:16:42.260 --> 00:16:43.140
+Billing address.
+
+289
+00:16:44.160 --> 00:16:44.500
+Street.
+
+290
+00:16:52.760 --> 00:16:54.340
+City. State, ZIP Code.
+
+291
+00:17:05.120 --> 00:17:05.560
+Realmente preciso corrigir esse formato, porque que coisa horrorosa. Ainda quebrou aqui, eu que peguei errado? Accounts input? Não. Enfim. Accounts
+
+292
+00:17:05.560 --> 00:17:07.760
+igual USA.
+
+293
+00:17:10.180 --> 00:17:12.380
+E aí agora eu posso utilizar esse account input
+
+294
+00:17:12.380 --> 00:17:14.740
+aqui e posso utilizar esse account input
+
+295
+00:17:14.740 --> 00:17:16.640
+aqui.
+
+296
+00:17:17.540 --> 00:17:18.440
+Ok? Só para não ter que ficar
+
+297
+00:17:18.440 --> 00:17:20.300
+editando. Lembrando, é claro, se quiser
+
+298
+00:17:20.300 --> 00:17:22.100
+você pode utilizar o
+
+299
+00:17:22.100 --> 00:17:23.300
+PyTS.Fixer também.
+
+300
+00:17:24.300 --> 00:17:26.420
+Fica a seu critério sem problema
+
+301
+00:17:26.420 --> 00:17:33.480
+algum essa opção, tá bom? Se quiser utilizar e vamos lá, agora eu tenho um com esse mesmo
+
+302
+00:17:33.480 --> 00:17:45.160
+e eu preciso agora verificar que algumas coisas aconteceram. Vamos começar pelo nosso Eu tenho que garantir que o meu assert output, né? Tem que
+
+303
+00:17:45.160 --> 00:17:50.980
+salvar, é claro. Output ponto ID is not known. Eu tenho que dar
+
+304
+00:17:50.980 --> 00:17:54.940
+um assert ponto output ponto IAM e na verdade não é ID não, tá?
+
+305
+00:17:54.940 --> 00:18:00.280
+É user ID. User ID. Is not known também. Então, verifiquei
+
+306
+00:18:00.280 --> 00:18:02.740
+que, olha, ele realmente tá retornando dois valores e por
+
+307
+00:18:02.740 --> 00:18:04.360
+que que eu boto is not known? Porque eu não sei exatamente
+
+308
+00:18:04.360 --> 00:18:10.620
+que valores serão esses, tá bom mais que eu posso fazer? Eu posso verificar o seguinte,
+
+309
+00:18:10.620 --> 00:18:20.280
+assert len userAccounts.repo, não é .itens, acho que eu chamei de users, userAccounts. Bom,
+
+310
+00:18:20.280 --> 00:18:30.440
+essa lista aqui do meu repositório, eu posso verificar que o tamanho dela por exemplo é igual a 1 garantindo que ele foi inserido ou eu posso fazer se eu implementar o findByName ou findById
+
+311
+00:18:30.440 --> 00:18:39.080
+eu poderia estar chamando o nosso findById aqui para verificar tá bom sem problema algum e agora
+
+312
+00:18:39.080 --> 00:18:46.080
+a gente vai fazer o seguinte eu vou garantir que o nosso mock of service assert called
+
+313
+00:18:46.080 --> 00:18:47.900
+opa, na verdade mock, desculpa
+
+314
+00:18:47.900 --> 00:18:49.920
+mock of service ponto
+
+315
+00:18:49.920 --> 00:18:51.460
+create user
+
+316
+00:18:51.460 --> 00:18:53.540
+então esse método aqui foi chamado
+
+317
+00:18:53.540 --> 00:18:57.480
+tem um como dizer errado aqui
+
+318
+00:18:57.480 --> 00:19:00.060
+create user ponto
+
+319
+00:19:00.060 --> 00:19:02.140
+assert called
+
+320
+00:19:02.140 --> 00:19:03.140
+onSuite
+
+321
+00:19:03.140 --> 00:19:05.040
+e aí com o que ele foi chamado?
+
+322
+00:19:05.200 --> 00:19:07.220
+Com accountInput.email
+
+323
+00:19:07.220 --> 00:19:10.780
+E accountInput.password.getSecretValue
+
+324
+00:19:10.780 --> 00:19:12.440
+Que é exatamente esse atributo aqui
+
+325
+00:19:12.440 --> 00:19:13.120
+Tá bom?
+
+326
+00:19:13.480 --> 00:19:15.320
+Inclusive, eu particularmente prefiro
+
+327
+00:19:15.320 --> 00:19:19.960
+A maioria das vezes, colocar argumentos com chave
+
+328
+00:19:19.960 --> 00:19:21.520
+Tá bom? Então, password
+
+329
+00:19:21.520 --> 00:19:24.600
+E até o teste fica mais legal
+
+330
+00:19:24.600 --> 00:19:30.260
+Porque eu posso colocar aqui e-mail e passwords. Então, estou
+
+331
+00:19:30.260 --> 00:19:32.660
+verificando que ele foi chamado com esses valores aqui, tá
+
+332
+00:19:32.660 --> 00:19:35.060
+bom? Que é o que faz sentido. Então, como eu não tô criando
+
+333
+00:19:35.060 --> 00:19:37.340
+um fake pra ele, eu preciso garantir que ele foi chamado
+
+334
+00:19:37.340 --> 00:19:40.100
+como esperado e aí eu assumo que olha, não, beleza, tô
+
+335
+00:19:40.100 --> 00:19:45.760
+assumindo que o funcionou. Posso inclusive fazer o seguinte,
+
+336
+00:19:45.760 --> 00:19:51.280
+mockAuxService.CreateUser.ReturnValue
+
+337
+00:19:51.280 --> 00:19:57.040
+igual a IAMID123. E se você quiser aqui ser mais
+
+338
+00:19:57.040 --> 00:20:03.160
+específico, igual a IAMID123, garantindo que o usuário que foi
+
+339
+00:20:03.160 --> 00:20:09.660
+retornado, ou melhor, a ideia de usuário que foi retornado do nosso serviço de autenticação é o que está sendo retornado aqui no nosso output.
+
+340
+00:20:09.660 --> 00:20:14.280
+Escrevi um montão, né? Normalmente a gente vai escrevendo rodando o teste, dessa vez vamos ver
+
+341
+00:20:14.280 --> 00:20:25.420
+que provavelmente vai quebrar, eu devo ter esquecido alguma coisa. Ah, perfeito, esqueci sim. Eu esqueci de setar e o findByEmail não vai retornar ninguém, né?
+
+342
+00:20:26.080 --> 00:20:28.340
+Então, mockOfService.findByEmail
+
+343
+00:20:29.080 --> 00:20:30.240
+igual a none.
+
+344
+00:20:31.140 --> 00:20:32.380
+Opa, desculpa, não é igual a none não.
+
+345
+00:20:32.500 --> 00:20:34.840
+É .returnValue igual a none.
+
+346
+00:20:36.040 --> 00:20:36.400
+Então,
+
+347
+00:20:36.640 --> 00:20:37.960
+de novo, vantagens e desvantagens.
+
+348
+00:20:38.060 --> 00:20:40.440
+A vantagem do CreateOutSpec é que você só precisa
+
+349
+00:20:40.440 --> 00:20:46.480
+definir a interface e ele cria ali a partir dessa interface, dessa classe, ele olha os métodos que existem nela e cria um mock para você.
+
+350
+00:20:47.120 --> 00:20:50.720
+A desvantagem é que você precisa, claro, definir os métodos que serão chamados,
+
+351
+00:20:50.820 --> 00:20:52.140
+o que é para eles retornarem.
+
+352
+00:20:52.240 --> 00:20:56.340
+Nesse caso aqui, o findByEmail e o createUser, eu estou dizendo o que é para eles retornarem.
+
+353
+00:20:57.020 --> 00:21:06.000
+Mas conforme você vai utilizando mais e mais esses objetos, você pode se quiser criar ali uma fixture para ele ou algo do tipo, no nosso caso não vou criar ainda não
+
+354
+00:21:06.000 --> 00:21:07.920
+porque eu acho que está muito simples, e vamos rodar
+
+355
+00:21:07.920 --> 00:21:10.040
+mais uma vez o teste, e olha só que bacana
+
+356
+00:21:10.040 --> 00:21:11.820
+passou, eu vou quebrar aqui
+
+357
+00:21:11.820 --> 00:21:13.940
+propositalmente só para garantir que realmente
+
+358
+00:21:13.940 --> 00:21:15.580
+passou, vamos lá
+
+359
+00:21:15.580 --> 00:21:18.120
+beleza, ó, perfeito
+
+360
+00:21:18.120 --> 00:21:20.000
+AM123 referente a AMID12
+
+361
+00:21:20.620 --> 00:21:22.200
+então com isso
+
+362
+00:21:22.200 --> 00:21:24.060
+a gente finaliza o nosso
+
+363
+00:21:24.060 --> 00:21:26.000
+caso de uso de criar a conta
+

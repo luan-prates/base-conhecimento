@@ -1,0 +1,722 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.740
+Muito bem pessoal, agora a gente está no nosso módulo de autenticação e vai ser bem, bem simples,
+
+2
+00:00:05.900 --> 00:00:10.280
+principalmente porque a gente já mexeu um pouquinho com o Keycloak lá no nosso projeto prático 1.
+
+3
+00:00:10.940 --> 00:00:15.600
+Então eu só queria mostrar rapidinho para vocês aqui no diagrama onde que esse Keycloak entra.
+
+4
+00:00:16.180 --> 00:00:22.240
+Então perceba que na verdade é esse usuário aqui, o assinante da plataforma por exemplo,
+
+5
+00:00:22.240 --> 00:00:25.440
+que interage com o nosso KeyCloak.
+
+6
+00:00:26.220 --> 00:00:27.820
+Que tá aqui, tá bom? Então a nossa API
+
+7
+00:00:27.820 --> 00:00:30.180
+de catálogo de vídeos, na verdade, não interage diretamente
+
+8
+00:00:30.180 --> 00:00:31.580
+com o KeyCloak. Como assim?
+
+9
+00:00:32.240 --> 00:00:34.000
+Utilizando o famoso JSON Web
+
+10
+00:00:34.000 --> 00:00:36.100
+Token, tá bom? Que é um token que pode ser
+
+11
+00:00:36.100 --> 00:00:37.940
+encoded, né? O criptografado
+
+12
+00:00:37.940 --> 00:00:40.120
+de certa forma e decriptografado,
+
+13
+00:00:47.540 --> 00:00:47.960
+nunca sei como que falar, decoded, aqui também, e vai ser validado sem necessariamente entrar em contato com o Keycloak.
+
+14
+00:00:52.240 --> 00:00:52.380
+Essa integração pode sim ser feita interagindo também com o Keycloak diretamente,
+
+15
+00:00:58.640 --> 00:00:59.040
+mas a gente vai optar por essa opção do JWT, e ele basicamente, o nosso cliente aqui estaria falando com o Keycloak,
+
+16
+00:01:03.800 --> 00:01:05.980
+se autenticando, ao realizar a autenticação ele obtém esse token, tá bom? Criptografado. E aí, o front-end, por sua vez,
+
+17
+00:01:06.380 --> 00:01:09.400
+quando fizer uma requisição para a nossa API do catálogo de vídeos,
+
+18
+00:01:09.800 --> 00:01:12.140
+ele vai passar esse token na requisição também.
+
+19
+00:01:12.540 --> 00:01:15.900
+E aqui na nossa API, a gente só faz a validação desse JWT
+
+20
+00:01:15.900 --> 00:01:19.280
+utilizando a chave pública do Key Cloak, tá bom?
+
+21
+00:01:19.900 --> 00:01:24.140
+Então, enfim, talvez você já entenda um pouco de criptografia,
+
+22
+00:01:25.480 --> 00:01:26.040
+de Então, enfim, talvez você já entenda um pouco de criptografia, de utilizar esses tokens ou não,
+
+23
+00:01:27.780 --> 00:01:28.140
+mas eu quis só dar um breve resuminho.
+
+24
+00:01:31.480 --> 00:01:31.600
+E para começar, vamos subir uma outra instância do Key Cloak aqui nesse projeto,
+
+25
+00:01:33.100 --> 00:01:33.400
+por mais que no outro a gente já tenha subido,
+
+26
+00:01:35.680 --> 00:01:36.100
+eu acho que às vezes nem sempre você assistiu essa parte lá,
+
+27
+00:01:38.320 --> 00:01:38.680
+então vamos subir aqui rapidinho, tá bom?
+
+28
+00:01:41.240 --> 00:01:47.400
+Então, para isso, vamos aqui no nosso Docker Compose, vamos aqui criar um novo serviço, logo embaixo aqui de fastapi, pode ser?
+
+29
+00:01:48.300 --> 00:01:52.500
+Vou criar aqui um keyclock, e deixa eu copiar na verdade, para eu garantir que eu não estou esquecendo
+
+30
+00:01:52.500 --> 00:01:59.680
+de uma configuração importante, e mais uma vez, tudo isso vai estar nas notas da nossa aula do módulo 12, ok?
+
+31
+00:02:00.320 --> 00:02:05.380
+Então vamos lá, vamos passo a passo aqui ver o que está acontecendo nesse serviço.
+
+32
+00:02:05.840 --> 00:02:10.220
+Então, a imagem, mais uma vez, eu estou utilizando aqui o QCloak 26.0,
+
+33
+00:02:10.580 --> 00:02:13.420
+não acho que faça tanta diferença assim para o que a gente vai usar, tá bom?
+
+34
+00:02:13.460 --> 00:02:16.380
+Se você tiver outra versão, outra imagem já aí baixada ou rodando,
+
+35
+00:02:16.720 --> 00:02:21.240
+muito provavelmente não vai ter problema nenhum, no máximo uma mudança de interface ali.
+
+36
+00:02:21.800 --> 00:02:26.240
+O nome do container, em qual porta ele vai rodar no 8080 e a gente
+
+37
+00:02:26.240 --> 00:02:31.280
+precisa passar para essa imagem um admin e o password dele que você literalmente usuário
+
+38
+00:02:31.280 --> 00:02:37.640
+que é criado com essa imagem então tô colocando aqui ele vai tentar ler um que cloro admin tá bom
+
+39
+00:02:37.640 --> 00:02:44.300
+uma variável de ambiente e um clique cloro admin password e caso não encontre ele vai utilizar admin
+
+40
+00:02:44.300 --> 00:02:45.060
+e admin como padrão.
+
+41
+00:02:45.340 --> 00:02:49.000
+Estou deixando isso aqui só por via das dúvidas, caso a gente esqueça de passar e tudo mais.
+
+42
+00:02:49.660 --> 00:02:54.740
+Mas o legal é que a gente pode simplesmente criar um .env, que eu não sei se eu já tinha criado antes,
+
+43
+00:02:55.140 --> 00:03:05.880
+mas basicamente eu tenho ele aqui, .env, e adicionar, ignora que é public key, já já a gente vai ver porquê, e adicionar aqui keycloak admin e keycloak admin password, ok? Então
+
+44
+00:03:05.880 --> 00:03:07.900
+com essas variáveis aqui você consegue
+
+45
+00:03:07.900 --> 00:03:09.860
+passar os valores dele para a sua
+
+46
+00:03:09.860 --> 00:03:11.900
+imagem, utilizando essa sintaxe do
+
+47
+00:03:11.900 --> 00:03:13.820
+docker, ou se você não passar nada, você
+
+48
+00:03:13.820 --> 00:03:15.400
+utiliza admin admin.
+
+49
+00:03:16.360 --> 00:03:17.760
+Aqui em comando eu coloquei o
+
+50
+00:03:17.760 --> 00:03:19.980
+startdev porque é uma opção do keycloak de você
+
+51
+00:03:19.980 --> 00:03:26.080
+subir ele sem ter que configurar um próprio banco de dados. Eu esqueci qual o nome do banco de dados que já vem embutido no Kiklouk, tá bom?
+
+52
+00:03:26.200 --> 00:03:27.560
+Porque eles estão de desenvolvimento.
+
+53
+00:03:28.080 --> 00:03:29.940
+Mas em produção, geralmente, as pessoas sobem
+
+54
+00:03:29.940 --> 00:03:32.140
+um banco separado, seja um Postgres ou algo assim,
+
+55
+00:03:32.540 --> 00:03:34.140
+e a gente estaria apontando para esse Postgres
+
+56
+00:03:34.140 --> 00:03:36.040
+aqui. Mas para facilitar, para a gente não ter
+
+57
+00:03:36.040 --> 00:03:37.660
+que ficar configurando um outro banco de dados,
+
+58
+00:03:46.320 --> 00:03:47.480
+eu estou utilizando esse o start dev. E mais uma vez, volumes, porque eu preciso persistir as mudanças que vão acontecer nesse meu container de alguma maneira.
+
+59
+00:03:47.980 --> 00:03:49.900
+E é claro que eu também tenho que adicionar esse volume
+
+60
+00:03:49.900 --> 00:03:52.020
+aqui embaixo. Então, key cloak
+
+61
+00:03:52.020 --> 00:03:54.040
+data, dois pontos, vazio.
+
+62
+00:03:54.720 --> 00:03:56.060
+Com isso, deixa eu só
+
+63
+00:03:56.060 --> 00:03:57.880
+garantir que eu vou dar um down key cloak,
+
+64
+00:03:57.980 --> 00:03:59.080
+porque eu já estava rodando o meu aqui.
+
+65
+00:04:00.340 --> 00:04:01.860
+E vou subir agora, docker
+
+66
+00:04:01.860 --> 00:04:05.940
+compose up key cloak. E vamos ver se eu consigo subir.
+
+67
+00:04:07.120 --> 00:04:10.540
+Talvez o seu demore um pouquinho mais que o meu, porque o meu já tinha a imagem baixada.
+
+68
+00:04:11.500 --> 00:04:11.920
+E vamos lá.
+
+69
+00:04:13.360 --> 00:04:15.640
+Perfeito, você vai perceber essa mensagem aqui, ó.
+
+70
+00:04:15.700 --> 00:04:18.060
+Running the server in development mode, ou seja, tá?
+
+71
+00:04:18.240 --> 00:04:19.500
+Em modo de desenvolvimento.
+
+72
+00:04:20.200 --> 00:04:23.380
+E então vamos lá agora para o nosso localhost 8080.
+
+73
+00:04:24.420 --> 00:04:26.380
+Localhost 8080.
+
+74
+00:04:26.540 --> 00:04:27.640
+E vamos ver se tem.
+
+75
+00:04:27.780 --> 00:04:28.800
+Olha só o que coloquei aqui.
+
+76
+00:04:29.480 --> 00:04:33.060
+Se você cadastrou certinho, você vai poder utilizar a senha admin.admin.
+
+77
+00:04:33.680 --> 00:04:33.880
+Tá bom?
+
+78
+00:04:34.080 --> 00:04:36.200
+Deixa eu dar um zoom aqui na página.
+
+79
+00:04:37.000 --> 00:04:38.000
+Vai ficar mais fácil para vocês.
+
+80
+00:04:38.800 --> 00:04:43.460
+E agora a gente tem basicamente que configurar mais uma vez o nosso Realm e um usuário para a gente utilizar.
+
+81
+00:04:44.040 --> 00:04:44.660
+Então eu vou vir aqui.
+
+82
+00:04:45.800 --> 00:04:46.300
+Vou criar um novo Realm,
+
+83
+00:04:47.980 --> 00:04:49.980
+tá bom? E aí eu vou botar aqui só CodeFlix. Eu vou colocar CodeFlix
+
+84
+00:04:49.980 --> 00:04:51.760
+2 só porque eu já tinha criado um CodeFlix.
+
+85
+00:04:52.200 --> 00:04:53.720
+Deixar ele habilitado, criar.
+
+86
+00:04:54.560 --> 00:04:56.080
+Geralmente esse Realm é criado uma vez
+
+87
+00:04:56.080 --> 00:04:57.900
+pro seu projeto, né? A gente importaria
+
+88
+00:04:57.900 --> 00:05:05.540
+as configurações dele, mas como é facinho de criar também, acho que é mais fácil a gente vir aqui vou criar um cliente também deixa eu vir, vamos lá
+
+89
+00:05:05.540 --> 00:05:07.760
+cliente, o cliente vai ser CodeFlix
+
+90
+00:05:07.760 --> 00:05:09.100
+vamos chamar de CodeFlix API
+
+91
+00:05:09.100 --> 00:05:12.280
+eu acho que é só isso que eu preciso
+
+92
+00:05:12.280 --> 00:05:13.980
+vou colocar para ele sempre aparecer
+
+93
+00:05:13.980 --> 00:05:14.500
+na UI
+
+94
+00:05:14.500 --> 00:05:17.820
+autenticação, não lembro se tem que colocar on off
+
+95
+00:05:17.820 --> 00:05:18.760
+acho que pode deixar assim
+
+96
+00:05:18.760 --> 00:05:20.660
+vamos lá, e tudo padrão
+
+97
+00:05:20.660 --> 00:05:23.680
+então o nosso cliente agora está
+
+98
+00:05:23.680 --> 00:05:25.840
+criado, e agora que criamos
+
+99
+00:05:25.840 --> 00:05:27.740
+o cliente, a gente tem que criar o nosso
+
+100
+00:05:27.740 --> 00:05:29.900
+usuário. Então, vamos criar
+
+101
+00:05:29.900 --> 00:05:30.800
+agora um usuário
+
+102
+00:05:30.800 --> 00:05:34.300
+em Users, Create New User
+
+103
+00:05:34.300 --> 00:05:35.900
+e aí eu vou colocar aqui,
+
+104
+00:05:35.980 --> 00:05:37.480
+por exemplo, algo como john
+
+105
+00:05:37.480 --> 00:05:39.460
+john.dou.com
+
+106
+00:05:39.460 --> 00:05:41.200
+john.dou
+
+107
+00:05:41.200 --> 00:05:43.600
+É importante você criar o e-mail, tá bom?
+
+108
+00:05:46.580 --> 00:05:46.600
+E eu vou colocar que ele já está com o e-mail verificado, tá bom?
+
+109
+00:05:50.340 --> 00:05:50.500
+Para a gente não precisar fazer aquele passo de enviar um token para o seu e-mail.
+
+110
+00:05:52.540 --> 00:05:52.620
+Então, ativa aquele e-mail, tá bem?
+
+111
+00:05:55.020 --> 00:05:55.380
+Então, lembra de selecionar que o e-mail já está verificado.
+
+112
+00:05:58.260 --> 00:05:58.740
+O usuário aqui, lembra de colocar o e-mail, colocar o nome e o sobrenome.
+
+113
+00:05:59.540 --> 00:06:06.880
+E, great. Perfeito, nosso usuário foi criado e agora a gente só precisa gerar uma senha para ele. E a gente vem aqui em Credentials, tá bom?
+
+114
+00:06:06.960 --> 00:06:08.980
+Ainda em User, Set Password.
+
+115
+00:06:09.460 --> 00:06:13.700
+E eu vou colocar um password aqui como, vamos lá, vou botar só Admin.
+
+116
+00:06:14.240 --> 00:06:15.820
+Ó, vou botar Admin também de novo, tá bom?
+
+117
+00:06:16.300 --> 00:06:18.040
+Ok, a gente não esquece de Admin em tudo.
+
+118
+00:06:18.480 --> 00:06:20.760
+E vou dizer que não é um password temporário, tá bom?
+
+119
+00:06:26.080 --> 00:06:28.160
+Porque senão ele teria que fazer aquele lance de criar uma nova senha, igual os sites geralmente fazem. Mais uma vez, isso aqui é uma configuração pro nosso projeto aqui,
+
+120
+00:06:28.260 --> 00:06:29.300
+tá bom? Pra ser mais simples.
+
+121
+00:06:30.000 --> 00:06:31.940
+Então, salvei, salvei,
+
+122
+00:06:32.420 --> 00:06:32.780
+perfeito.
+
+123
+00:06:34.120 --> 00:06:35.800
+Aí agora o que a gente tem que fazer é
+
+124
+00:06:35.800 --> 00:06:37.920
+gerar um token para esse usuário fazendo
+
+125
+00:06:37.920 --> 00:06:39.860
+uma autenticação. Então pra isso
+
+126
+00:06:39.860 --> 00:06:41.880
+eu já tô até configurado aqui no meu Postman,
+
+127
+00:06:41.900 --> 00:06:42.200
+Eu já estou até configurado aqui no meu Postman,
+
+128
+00:06:45.480 --> 00:06:45.540
+mas nas notas da aula eu deixei um exemplo de seu URL também, tá bom?
+
+129
+00:06:48.200 --> 00:06:48.640
+Então você pode olhar lá o seu URL, como que é feito.
+
+130
+00:06:53.460 --> 00:06:53.900
+Mas basicamente você vai fazer um post para esse URL aqui, ó.
+
+131
+00:06:56.300 --> 00:06:58.340
+Realms, Codeflix, Protocol, OpenID, Connect. É claro que isso pode mudar, mas lembrando,
+
+132
+00:06:58.480 --> 00:07:01.620
+essa parte não é a nossa API que seria responsável por fazer.
+
+133
+00:07:05.720 --> 00:07:07.960
+Seria o cliente que quer interagir com a nossa API, tá bom? Então essa configuração ficaria na parte, por exemplo, do front-end.
+
+134
+00:07:08.340 --> 00:07:10.060
+Mas aqui, só para teste, a gente está gerando
+
+135
+00:07:10.060 --> 00:07:12.100
+um token e o Realm
+
+136
+00:07:12.100 --> 00:07:14.040
+aqui é CodeFlix 2, se eu não me
+
+137
+00:07:14.040 --> 00:07:16.000
+engano, tá bom? Acho que eu botei só
+
+138
+00:07:16.000 --> 00:07:18.200
+CodeFlix API como client
+
+139
+00:07:18.200 --> 00:07:19.940
+ID, grants type
+
+140
+00:07:19.940 --> 00:07:25.820
+password, porque eu estou utilizando um username e um password. Aqui eu vou colocar John, e o password era
+
+141
+00:07:25.820 --> 00:07:27.840
+admin. E vamos tentar ver se
+
+142
+00:07:27.840 --> 00:07:29.900
+isso autentica. Perfeito, foi de
+
+143
+00:07:29.900 --> 00:07:31.900
+primeira. Olha só, lembrei das chaves
+
+144
+00:07:31.900 --> 00:07:33.920
+aqui, tá bom? Então, olha lá o seu
+
+145
+00:07:33.920 --> 00:07:35.940
+URL como está, e só ajeita os valores do client
+
+146
+00:07:35.940 --> 00:07:37.820
+ID que a gente criou, que é o client que
+
+147
+00:07:37.820 --> 00:07:39.940
+identifica quem está falando
+
+148
+00:07:39.940 --> 00:07:45.760
+com o nosso Key Cloak naquela situação. Aqui no nosso caso é o nosso CodeFlix API. Grand Type Password.
+
+149
+00:07:45.880 --> 00:07:47.460
+E aí, usuário e Password aqui.
+
+150
+00:07:47.940 --> 00:07:50.680
+E olha só, ele já retorna para você um Access Token.
+
+151
+00:07:51.280 --> 00:07:54.380
+E a gente agora vai só verificar se ele realmente é válido
+
+152
+00:07:54.380 --> 00:07:57.220
+vindo aqui no nosso site.
+
+153
+00:07:57.500 --> 00:07:58.180
+Nosso não, né?
+
+154
+00:07:58.200 --> 00:08:00.700
+No site jwt.io, tá bom?
+
+155
+00:08:00.860 --> 00:08:01.580
+Nesse site aqui, ó.
+
+156
+00:08:05.980 --> 00:08:07.740
+Tem, inclusive, mais informações sobre JWT, se você quiser entender melhor como funciona. E eu vou em debugger.
+
+157
+00:08:08.320 --> 00:08:09.020
+E aqui eu posso
+
+158
+00:08:09.020 --> 00:08:11.500
+colar o meu token
+
+159
+00:08:11.500 --> 00:08:14.200
+e ele já faz a versão decodificada do token
+
+160
+00:08:14.200 --> 00:08:16.160
+pra mim. Inclusive o algoritmo é realmente
+
+161
+00:08:16.160 --> 00:08:18.260
+o RS256, é o que tá configurado
+
+162
+00:08:18.260 --> 00:08:19.180
+lá no Keycloak, tá bom?
+
+163
+00:08:19.800 --> 00:08:22.300
+Então olha só, algoritmo RS256, que é importante.
+
+164
+00:08:25.800 --> 00:08:25.900
+Em payload data, você vai ver que tem várias informações aqui, olha só,
+
+165
+00:08:27.900 --> 00:08:29.900
+Codeflix API, o tipo dele é better, esse Aude é
+
+166
+00:08:29.900 --> 00:08:31.980
+para audiência, tá bom? A gente vai precisar disso
+
+167
+00:08:31.980 --> 00:08:33.960
+quando a gente for fazer a decodificação do nosso
+
+168
+00:08:33.960 --> 00:08:35.600
+token lá na nossa aplicação,
+
+169
+00:08:36.440 --> 00:08:38.100
+e aí tem algumas outras informações que o próprio
+
+170
+00:08:38.100 --> 00:08:40.040
+Key Cloak insere
+
+171
+00:08:40.040 --> 00:08:45.460
+nesse nosso token, tá bom? Então o token é um payload que foi codificado utilizando alguma chave criptográfica.
+
+172
+00:08:45.920 --> 00:08:47.720
+Mas o importante, você vai ver, tem o name
+
+173
+00:08:47.720 --> 00:08:50.140
+John Doe, é Preferred Username,
+
+174
+00:08:50.260 --> 00:08:51.340
+o John, que é o nosso username.
+
+175
+00:08:51.660 --> 00:08:54.060
+Tem um e-mail aqui também, john.doe.com
+
+176
+00:08:54.060 --> 00:08:56.280
+Então com isso a gente vê que a gente conseguiu
+
+177
+00:08:56.280 --> 00:08:57.880
+rodar o nosso QCLOCK
+
+178
+00:08:57.880 --> 00:08:59.760
+e gerar um token para ele. Lembrando,
+
+179
+00:09:06.140 --> 00:09:06.700
+tudo isso, apesar de não ser a nossa API que estaria responsável por fazer, a gente fez aqui só para você entender como isso funciona mais ou menos.
+
+180
+00:09:12.080 --> 00:09:15.020
+E na próxima aula, a gente vai efetivamente ver como a API consegue autenticar as nossas rotas utilizando, melhor, decodificando esse token.
+

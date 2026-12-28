@@ -1,0 +1,666 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.760
+Vamos agora para o nosso próximo use case, tá bom? Então agora o use case de deletar
+
+2
+00:00:05.760 --> 00:00:10.760
+uma categoria, e só para acelerar um pouquinho e facilitar para a gente, eu já criei aqui
+
+3
+00:00:10.760 --> 00:00:15.480
+o esqueleto do test-delete-category, tá bom? Então, a gente tem, esse aqui está sendo
+
+4
+00:00:15.480 --> 00:00:21.040
+um unit test, tá bom? Teste de unidade, e eu tenho aqui o test-delete-category-from-repository
+
+5
+00:00:21.040 --> 00:00:25.560
+e test-when-category-not-found, then raise exception, ou seja, quando o meu usuário
+
+6
+00:00:25.560 --> 00:00:30.360
+for deletar uma categoria, ou ela realmente vai ser removida do nosso repositório, ou
+
+7
+00:00:30.360 --> 00:00:34.200
+caso ele passe um ID de uma categoria, por exemplo, que não existe, eu vou falar para
+
+8
+00:00:34.200 --> 00:00:37.480
+ele, olha, essa categoria não existe, porque no fim das contas, para deletar, você também
+
+9
+00:00:37.480 --> 00:00:42.360
+precisa primeiro encontrar aquela entidade. Então vamos testar o que a gente chama de
+
+10
+00:00:42.360 --> 00:00:47.160
+happy path primeiro, que é o caminho feliz, digamos assim, o caminho de sucesso, que é
+
+11
+00:00:47.160 --> 00:00:51.240
+quando dá tudo certo, o nosso usuário passou um valor que existe, e é claro, se eu quero
+
+12
+00:00:51.240 --> 00:00:56.920
+deletar uma categoria do repositório, pensa já no nosso teste com 3 passos, onde a gente
+
+13
+00:00:56.920 --> 00:01:02.440
+faz o arrange primeiro, depois uma execução e depois uma acessão, então o nosso arrange,
+
+14
+00:01:02.440 --> 00:01:07.920
+o nosso setup inicial, eu tenho que criar um repositório que contenha uma categoria,
+
+15
+00:01:07.920 --> 00:01:13.560
+então como sempre, eu tenho a minha categoria, eu vou criar aqui uma categoria, com um ID
+
+16
+00:01:14.520 --> 00:01:20.120
+Eu não preciso passar um ID, na verdade, é name igual a filme, description igual a
+
+17
+00:01:20.120 --> 00:01:24.920
+categoria de filmes, lembrando, name e descrição, aqui a gente utiliza algo mais real, só para
+
+18
+00:01:24.920 --> 00:01:29.160
+os nossos testes ficarem mais legíveis, ao invés de só colocar name, categoria 1 ou
+
+19
+00:01:29.160 --> 00:01:35.960
+coisa do tipo. Então, source domain category, importei, perfeito, e agora eu vou fazer o
+
+20
+00:01:35.960 --> 00:01:42.280
+que? Eu tenho que criar o meu mock repository, então eu vou fazer o mock repository igual,
+
+21
+00:01:42.280 --> 00:01:48.280
+eu vou utilizar o create auto-spec do Python, da nossa biblioteca de testes padrão, é
+
+22
+00:01:48.280 --> 00:01:53.000
+melhor dizendo, não só do Python, no Unistest, mas especificamente, e vou importar aqui o
+
+23
+00:01:53.000 --> 00:01:57.960
+meu catégorio repository, lembrando que ele é uma interface, e não uma implementação.
+
+24
+00:01:57.960 --> 00:02:02.200
+E esse teste vai ser um pouco interessante, por quê? Porque no nosso caso, eu primeiro
+
+25
+00:02:02.200 --> 00:02:07.000
+vou tentar buscar a entidade do meu repositório, então eu preciso dizer que o meu repositório
+
+26
+00:02:07.000 --> 00:02:13.400
+.getById, .returnValue, vai retornar essa minha categoria, perfeito, e depois que eu
+
+27
+00:02:13.400 --> 00:02:18.440
+buscar essa entidade, dando tudo certo, eu vou então deletá-la. Então, no fim das
+
+28
+00:02:18.440 --> 00:02:29.080
+contas, eu vou ter algo como mockRepository.delete.assertCallsOnceWith, e a gente vai fazer que esse método
+
+29
+00:02:29.080 --> 00:02:33.400
+delete do nosso repositório seja uma deleção por id, tá bom? Então, eu vou colocar aqui
+
+30
+00:02:33.400 --> 00:02:37.560
+useCase.deleteCategory.id, vou dar três pontinhos só pra deixar mais claro que a
+
+31
+00:02:37.560 --> 00:02:42.120
+gente vai ainda implementar mais parte desse teste. Então, o que eu tô fazendo? Eu tô
+
+32
+00:02:42.120 --> 00:02:46.680
+aqui falando que o meu teste, no fim das contas, ele quer garantir que o método delete do
+
+33
+00:02:46.680 --> 00:02:51.640
+meu repositório foi chamado com o argumento que foi passado, que no fim das contas, a
+
+34
+00:02:51.640 --> 00:02:57.880
+gente tá fazendo uma deleção por id. Então, aqui, vamos fazer o seguinte, quero o nosso
+
+35
+00:02:57.880 --> 00:03:05.240
+useCase, beleza? Então, useCase.deleteCategory, passando o nosso mockRepository, e a gente
+
+36
+00:03:05.240 --> 00:03:12.440
+vai chamar useCase.executeCategoryId. E nesse caso, opa, categoria de nome, desculpa,
+
+37
+00:03:12.440 --> 00:03:19.960
+useCase.executeDeleteCategoryRequest, e esse objeto, sim, que tem o id igual a
+
+38
+00:03:19.960 --> 00:03:27.000
+categoria.id, ou seja, o id da categoria que está sendo deletada. E esse nosso useCase
+
+39
+00:03:27.000 --> 00:03:32.360
+tem um ponto específico dele no qual ele não retorna nada. A gente tá fazendo useCase.delete,
+
+40
+00:03:32.360 --> 00:03:35.720
+que ou ele vai lançar uma exceção, que é justamente o caso que a gente vai implementar
+
+41
+00:03:35.720 --> 00:03:41.240
+aqui, ou ele não retorna nada, significa que deu tudo certo. Então, a gente mantém,
+
+42
+00:03:41.240 --> 00:03:46.360
+vamos lá, criei useCase, executei useCase com um certo request, no fim das contas, eu
+
+43
+00:03:46.360 --> 00:03:51.960
+dou o nosso assertion, é garantindo que o nosso repositório, o método delete dele,
+
+44
+00:03:51.960 --> 00:03:56.280
+foi chamado com isso aqui. Então, é claro que o VS Code já tá aqui mostrando pra gente
+
+45
+00:03:56.280 --> 00:04:01.560
+que o deleteCategory e o deleteCategoryRequest não existem, então a gente vai importá-los
+
+46
+00:04:01.560 --> 00:04:11.160
+aqui, vamos lá, fromSourceCoreCategoryApplication, a gente tem useCase.deleteCategory, import,
+
+47
+00:04:11.160 --> 00:04:16.120
+esses dois caras, deleteCategory e deleteCategoryRequest, mas esse módulo não existe, então a gente
+
+48
+00:04:16.120 --> 00:04:23.400
+vai criá-lo, vamos lá, application, useCase. E você vai perceber que assim, pra cada useCase,
+
+49
+00:04:23.400 --> 00:04:26.840
+quando a gente faz essa estrutura, geralmente os primeiros são mais demorados, porque a
+
+50
+00:04:26.840 --> 00:04:31.000
+gente tá ainda pensando bem na nossa estrutura, mas conforme a gente vai tendo novos useCases,
+
+51
+00:04:31.000 --> 00:04:35.160
+fica cada vez mais simples, porque, no fim das contas, é quase um copia e cola dessa
+
+52
+00:04:35.160 --> 00:04:40.600
+parte de fora, e a gente foca mesmo na lógica do nosso useCase, que aqui acabam sendo lógicas
+
+53
+00:04:40.600 --> 00:04:48.280
+bem simples ainda. Então a gente tem o deleteCategory.py, perfeito, e aí, mais uma vez, eu vou copiar
+
+54
+00:04:48.280 --> 00:04:54.600
+o nosso get, vou passar pra cá, e vamos atualizar o nosso deleteCategoryRequest,
+
+55
+00:04:54.600 --> 00:04:58.680
+é muito parecido com o getCategoryRequest, tá bom? Então aqui no caso, que ele só
+
+56
+00:04:58.680 --> 00:05:05.080
+recebe um id, e a gente não vai ter um response, tá bom? Então esse cara não tem um output,
+
+57
+00:05:05.080 --> 00:05:09.080
+então significa, agora aqui que a gente tem o nosso getCategory, tem que ser atualizado
+
+58
+00:05:09.080 --> 00:05:18.680
+para deleteCategory, o nosso execute recebe um deleteCategoryRequest, e retorna nono.
+
+59
+00:05:18.680 --> 00:05:24.040
+Lembrando, esse useCase não retorna nada. E olha que interessante, o início do nosso
+
+60
+00:05:24.040 --> 00:05:29.560
+useCase é muito parecido com o de getCategory, não o de create, o de get, onde a gente vai
+
+61
+00:05:29.560 --> 00:05:34.680
+tentar buscar uma categoria, pelo id que foi passado, se essa categoria anula, e aí
+
+62
+00:05:34.680 --> 00:05:39.720
+a gente pode colocar categoria nas fonts, categoria se esse id não foi encontrado,
+
+63
+00:05:39.720 --> 00:05:43.800
+lembrando que não tem que ser exatamente a mesma mensagem, eu vou deixar a mesma pra
+
+64
+00:05:43.800 --> 00:05:48.760
+deixar mais simples, mas você poderia aqui colocar algo como, não foi possível deletar
+
+65
+00:05:48.760 --> 00:05:53.480
+a categoria com id tal, porque ela não existe, você pode colocar mensagens específicas
+
+66
+00:05:53.480 --> 00:06:00.280
+para esse seu useCase aqui, beleza? E caso ela exista, ou seja, chegamos aqui, o que
+
+67
+00:06:00.360 --> 00:06:05.880
+eu faço? Eu não vou só retornar nome, não posso só colocar isso aqui, vai faltar eu
+
+68
+00:06:05.880 --> 00:06:15.880
+chamar o nosso repositório.delete, passando aqui, category.id, beleza? Então agora aqui
+
+69
+00:06:15.880 --> 00:06:19.640
+a gente vai ver que os nossos imports estão funcionando, e teoricamente eu posso rodar
+
+70
+00:06:19.640 --> 00:06:24.840
+esse teste, mas, como talvez você já esperava, ele deu aquele erro que a gente viu lá nas
+
+71
+00:06:24.840 --> 00:06:29.720
+aulas anteriores, que o nosso mock não tem o atributo delete, por quê? Porque a gente
+
+72
+00:06:29.720 --> 00:06:36.120
+não atualizou a nossa interface, então a gente vai vir aqui, e vai atualizar o nosso
+
+73
+00:06:36.120 --> 00:06:44.680
+repositório com um método delete, que recebe um id, retorna nada, beleza? E aqui eu vou
+
+74
+00:06:44.680 --> 00:06:49.640
+colocar esse race not implemented, deixa eu colocar aqui, esse cara já tá numa categoria,
+
+75
+00:06:49.640 --> 00:06:57.000
+antes que eu esqueça, ou melhor, o getById é categoria ou nome, beleza? Então implementamos
+
+76
+00:06:57.000 --> 00:07:01.240
+agora o nosso repositório, e olha que interessante, a gente foi no caminho agora do limitTest,
+
+77
+00:07:01.240 --> 00:07:06.360
+significa que a gente consegue escrever nosso limitTest, consegue, ou seja, testar a lógica
+
+78
+00:07:06.360 --> 00:07:11.000
+pura, digamos assim, do nosso useCase, do nosso caso de uso, e agora se eu rodar, você
+
+79
+00:07:11.000 --> 00:07:16.680
+vai ver que o nosso teste passou como esperado, e o mais legal é que nesse caso aqui, o when
+
+80
+00:07:16.680 --> 00:07:21.880
+category not found and raceException, a gente pode também, vamos lá, fazer o seguinte,
+
+81
+00:07:21.880 --> 00:07:28.360
+vamos implementar aqui, vamos copiar o de cima, a gente vai falar que o getById, ao
+
+82
+00:07:28.360 --> 00:07:33.640
+invés de retornar uma categoria, olha só que interessante, eu vou deletar isso aqui,
+
+83
+00:07:33.640 --> 00:07:38.280
+eu vou falar que ele retorna o quê? O nome, lembra? Eu tô agora representando o caso
+
+84
+00:07:38.280 --> 00:07:43.000
+de que uma categoria com aquele id não foi encontrada, então eu coloco um return none
+
+85
+00:07:43.000 --> 00:07:49.240
+aqui, useCase igualzinho, o execute aqui, aí aqui não tem mais categoria id, eu posso
+
+86
+00:07:49.240 --> 00:07:56.840
+colocar um id de 4, algo assim, tanto faz de que eu colocar aqui, e agora o interessante
+
+87
+00:07:56.840 --> 00:08:02.440
+é que eu posso fazer o seguinte, eu posso colocar noqrepositório.delete a search, acho
+
+88
+00:08:02.440 --> 00:08:07.800
+que ele tem o not found, mas eu não tenho 100% de certeza, tá bom? Aí eu sei que a
+
+89
+00:08:07.960 --> 00:08:15.400
+gente pode fazer algo como a search noqrepositório.delete.causes false, vou colocar ele aqui também, entendeu?
+
+90
+00:08:15.400 --> 00:08:19.160
+Mas eu tenho quase certeza que eu tenho uma search not caused, e por que isso é importante?
+
+91
+00:08:19.160 --> 00:08:22.760
+Porque eu vou garantir que o meu repositório não está sendo chamado, ou seja, eu não
+
+92
+00:08:22.760 --> 00:08:28.440
+tô chamando delete nele quando ocorreu um erro porque não encontrei a nossa categoria,
+
+93
+00:08:28.440 --> 00:08:34.200
+mas falta uma coisa aqui, falta justamente verificar a exceção, inclusive, vamos copiar
+
+94
+00:08:34.200 --> 00:08:47.960
+do nosso getCategory, eu vou copiar esse cara aqui, a nossa exceção sendo lançada,
+
+95
+00:08:47.960 --> 00:08:53.240
+vamos colocar, no caso do nosso getCategory, a gente só verificou que a exceção era
+
+96
+00:08:53.240 --> 00:08:59.960
+lançada, tô só importando aqui o que faltava, import, o request aqui, até eu tenho que
+
+97
+00:08:59.960 --> 00:09:05.240
+jogar esse cara aqui pra dentro, porque é ele que vai lançar uma exceção. Então
+
+98
+00:09:05.240 --> 00:09:09.000
+o que é interessante aqui? Porque eu posso colocar dentro desse bloco, que é um context
+
+99
+00:09:09.000 --> 00:09:13.880
+manager do Python, o nome disso, e aqui ele vai lançar uma exceção, não vai ser tratada,
+
+100
+00:09:13.880 --> 00:09:17.960
+mas vai ser verificada que aconteceu, e o nosso teste continua, na verdade, aqui no
+
+101
+00:09:17.960 --> 00:09:21.080
+outro caso a gente só queria verificar que a exceção foi lançada, mas agora eu quero
+
+102
+00:09:21.080 --> 00:09:26.440
+ser mais explícito, quero verificar que o nosso repositório também não foi chamado.
+
+103
+00:09:26.440 --> 00:09:31.160
+Então vamos executar esse teste aqui, e perfeito, ele tá passando, vamos garantir
+
+104
+00:09:31.160 --> 00:09:35.080
+só que não é um falso positivo, eu vou comentar esse cara e vou colocar aqui uma
+
+105
+00:09:35.080 --> 00:09:43.160
+repository.calls.isTrue, então vamos colocar essa search aqui, e você vai ver que, ó,
+
+106
+00:09:43.160 --> 00:09:48.840
+falhou, perfeito, porque falso, não é igual esse cara que a gente colocou. Então eu vou
+
+107
+00:09:48.840 --> 00:09:54.520
+deixar a nossa tela, nosso terminal, vou voltar pra como tava antes, e vou deixar esse
+
+108
+00:09:54.600 --> 00:09:59.960
+cara aqui, ó, a searchNotCalled, que é um dos métodos que a gente tem no nosso mock
+
+109
+00:09:59.960 --> 00:10:06.040
+do initTest. E com isso a gente tem o nosso teste unitário aqui, do nosso useCase, perfeito,
+
+110
+00:10:06.040 --> 00:10:11.640
+utilizando o nosso mock de um repositório, e vamos implementar então o nosso teste de
+
+111
+00:10:11.640 --> 00:10:16.040
+integração agora, e pra esse caso o teste de integração, como a gente já tá verificando
+
+112
+00:10:16.040 --> 00:10:22.120
+a questão de lançar uma exceção, no caso o id não exista, eu vou só fazer o teste
+
+113
+00:10:22.120 --> 00:10:27.560
+para caso essa categoria exista, tá bom? Então, inclusive, eu vou copiar parte aqui
+
+114
+00:10:27.560 --> 00:10:34.680
+do nosso get, deixa eu pegar aqui, teste getCategory, vou copiar a parte inicial do
+
+115
+00:10:34.680 --> 00:10:42.840
+nosso repositório aqui, não, do nosso teste de integração, deixa eu fechar esse unitTest,
+
+116
+00:10:42.840 --> 00:10:47.800
+e vamos voltar para o nosso integrationTest, teste deleteCategory, tá bom? Já tinha deixado
+
+117
+00:10:47.800 --> 00:10:54.040
+também ele criado aqui, com esse caso, e vamos copiar aqui dentro, ou melhor, colar
+
+118
+00:10:54.040 --> 00:10:59.640
+aqui o que a gente copiou. Então eu tenho mais uma vez o category sendo importado, eu
+
+119
+00:10:59.640 --> 00:11:06.680
+vou criá-lo com certo uid, e vamos importar o nosso inMemoryCategory, beleza? E mais
+
+120
+00:11:06.680 --> 00:11:18.520
+uma vez aqui, não é get, é deleteCategory, importei, deleteCategoryRequest, importei,
+
+121
+00:11:18.520 --> 00:11:22.200
+tenho a minha resposta, na verdade, só que aqui a gente sabe que a resposta vai ser
+
+122
+00:11:22.200 --> 00:11:27.640
+none, né, response is none, que é o que é esperado. Então, você pode fazer essa
+
+123
+00:11:27.640 --> 00:11:31.640
+funcion aqui, fica mais claro o que você tá esperando do seu useCase, né, a saída
+
+124
+00:11:31.800 --> 00:11:37.560
+dele, e deixa eu ver se falta alguma coisa, criei o repositório, adicionei as categorias,
+
+125
+00:11:37.560 --> 00:11:43.080
+e é claro, falta a gente ver mais uma coisa, olha que interessante. Como eu posso verificar
+
+126
+00:11:43.080 --> 00:11:48.680
+que o meu repositório, por exemplo, deletou uma certa categoria? E é uma coisa que a
+
+127
+00:11:48.680 --> 00:11:51.960
+gente não tem uma regra específica, mas quando é um teste de integração, a gente
+
+128
+00:11:51.960 --> 00:11:56.360
+pode fazer desse jeito, a gente pode, por exemplo, pra deixar bem claro, fazer o seguinte,
+
+129
+00:11:56.360 --> 00:12:04.520
+olha só, assertRepository.getById, com o meu CategoryFilm.id, não é nulo, olha que
+
+130
+00:12:04.520 --> 00:12:09.000
+interessante, eu tô fazendo uma assertion antes de executar o meu useCase, pra deixar
+
+131
+00:12:09.000 --> 00:12:12.840
+bem claro pra quem tá lendo o meu teste, olha, eu sei que essa categoria aqui existe,
+
+132
+00:12:12.840 --> 00:12:20.280
+tá bom? E depois de executar o meu teste, eu vou fazer um assertRepository.getById,
+
+133
+00:12:20.520 --> 00:12:26.120
+essa mesma categoria, que é nula, olha que interessante, eu verifico que, na verdade,
+
+134
+00:12:26.120 --> 00:12:32.040
+a minha funcionalidade, daquele meu repositório, tá funcionando como eu espero. Então, eu
+
+135
+00:12:32.040 --> 00:12:38.040
+tinha aquela categoria, eu chamei o meu useCase de deletar, eu atualizei, atualizei, e agora
+
+136
+00:12:38.040 --> 00:12:43.320
+eu verifico que ela não existe. Enfim, não tem uma regra aqui de utilizar ou não outro
+
+137
+00:12:43.320 --> 00:12:47.560
+método pra verificar que esse seu método está funcionando, mas como a gente tá fazendo
+
+138
+00:12:47.560 --> 00:12:51.560
+um teste de integração, eu acho que isso faz sentido, eu gosto mais dessa abordagem
+
+139
+00:12:51.560 --> 00:12:56.520
+do que, por exemplo, mocar o outro método do meu repositório. Então, eu tô só mostrando
+
+140
+00:12:56.520 --> 00:13:00.520
+filosofias diferentes de teste aqui pra vocês também, tá bom? O que importa é que, mais
+
+141
+00:13:00.520 --> 00:13:05.480
+uma vez, a gente teste a nossa funcionalidade, e aqui no caso, a integração também entre
+
+142
+00:13:05.480 --> 00:13:10.040
+o nosso useCase, ou melhor, nosso useCase aqui, né, e o nosso repositório que foi
+
+143
+00:13:10.040 --> 00:13:15.640
+criado. E eu espero que quando eu rode esse teste, ele vai, na verdade, falhar. Por quê?
+
+144
+00:13:15.640 --> 00:13:19.880
+Porque eu não implementei esse meu método delete. Inclusive, olha que interessante o
+
+145
+00:13:19.880 --> 00:13:26.200
+erro que deu. Ele deu um typeError justamente dizendo que eu não posso criar uma classe
+
+146
+00:13:26.200 --> 00:13:30.360
+a partir do meu memoryCategory, porque eu não implementei o método abstrato delete,
+
+147
+00:13:30.360 --> 00:13:34.680
+tá bom? Então, eu tenho que fazer o quê? Eu tenho que voltar aqui no meu, deixa eu
+
+148
+00:13:34.680 --> 00:13:38.680
+verificar direitinho se eu tô usando o meu memoryCategory do repositório, eu vou nele
+
+149
+00:13:38.680 --> 00:13:44.600
+e eu tenho que implementar o meu delete, certo? def delete, e a mesma coisa, olha só, ele
+
+150
+00:13:44.600 --> 00:13:50.600
+recebe um id, e deixa eu ver a opção que ele deu, ele vai pegar a categoria pelo id
+
+151
+00:13:50.600 --> 00:13:56.840
+e vai remover. Eu não sei se isso aqui vai funcionar exatamente, porque o meu category
+
+152
+00:13:56.840 --> 00:14:03.000
+tá como um Madeira Class. Eu tive que dar uma pequena pausa pra verificar se isso aqui
+
+153
+00:14:03.000 --> 00:14:07.080
+realmente ia funcionar, só dar um remove na category direto, né, porque lembrando
+
+154
+00:14:07.080 --> 00:14:12.120
+que categories é uma lista do Python, e vai funcionar porque, na verdade, a gente implementou
+
+155
+00:14:12.120 --> 00:14:17.560
+na nossa category o método equals, lembra? A gente implementou lá atrás, acho que no
+
+156
+00:14:17.560 --> 00:14:23.480
+primeiro módulo, verificando que o nosso é uma categoria igual a outra, se o id delas
+
+157
+00:14:23.480 --> 00:14:28.200
+for igual. Então, significa que esse remove nosso já vai funcionar, por quê? Porque eu
+
+158
+00:14:28.200 --> 00:14:33.320
+tô pegando a categoria justamente pelo id, então eu tô indo na minha lista e removendo
+
+159
+00:14:33.320 --> 00:14:38.280
+essa categoria. Então, com isso, a gente acabou de implementar o nosso delete de maneira
+
+160
+00:14:38.280 --> 00:14:44.040
+muito fácil, e podemos voltar aqui pro nosso teste de integração e executá-lo mais uma
+
+161
+00:14:44.040 --> 00:14:49.880
+vez. E olha só, passou como esperado. Então, olha que bacana, temos o nosso teste de unidade,
+
+162
+00:14:49.880 --> 00:14:54.280
+temos o nosso teste de integração, e vimos aí, inclusive, uma maneira um pouco diferente
+
+163
+00:14:54.280 --> 00:14:59.000
+de como escrever um teste de integração. E, mais uma vez, eu vou deixar pra você o
+
+164
+00:14:59.000 --> 00:15:04.200
+exercício de escrever os testes unitários para esse delete, tá bom? Lembra lá, faz
+
+165
+00:15:04.200 --> 00:15:08.680
+o teste parecido com como você fez os testes para o getById, eu recomendo criar uma classe
+
+166
+00:15:08.680 --> 00:15:12.840
+para esse teste, e métodos dentro dessa classe para cada edge case.
+

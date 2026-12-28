@@ -1,0 +1,318 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.000
+Agora, a gente vai fazer uma das coisas mais legais que vai ter aqui no nosso projeto.
+
+2
+00:00:04.000 --> 00:00:10.000
+É o seguinte, a gente acabou de fazer o upload de um vídeo, aí tem alguns processos que
+
+3
+00:00:10.000 --> 00:00:14.000
+acontecem, quando a gente faz o upload de um vídeo, ou seja, cadastrei ali um novo
+
+4
+00:00:14.000 --> 00:00:18.000
+vídeo, e a gente fez o upload da mídia do vídeo, que é o próprio conteúdo em si,
+
+5
+00:00:18.000 --> 00:00:19.000
+o próprio file.
+
+6
+00:00:19.000 --> 00:00:24.000
+Nesse momento, a gente tem que acontecer um evento que vai pegar esse vídeo, vai mandar
+
+7
+00:00:24.000 --> 00:00:28.000
+para um outro microserviço, através do Reptium Key, mas podia ser o Kafka, podia ser qualquer
+
+8
+00:00:28.000 --> 00:00:32.000
+microserviço, as próprias quest da Amazon, e tem esses eventos.
+
+9
+00:00:32.000 --> 00:00:34.000
+Então, perceba que a gente tem que trabalhar agora com eventos de domínio.
+
+10
+00:00:34.000 --> 00:00:39.000
+Então, toda vez que eu cadastrar, por exemplo, um novo vídeo, e ele tiver mídia, então
+
+11
+00:00:39.000 --> 00:00:45.000
+eu tenho que disparar um evento, e esse evento, por sua vez então, tem que fazer todos esses
+
+12
+00:00:45.000 --> 00:00:46.000
+processos.
+
+13
+00:00:46.000 --> 00:00:47.000
+Então, agora, como que vai funcionar?
+
+14
+00:00:47.000 --> 00:00:53.000
+Eu vou criar aqui a nossa interface, que vai definir o padrão de comportamento de todos
+
+15
+00:00:53.000 --> 00:00:57.000
+os eventos de nosso domínio, ou seja, pelo menos a implementação, como vai ficar.
+
+16
+00:00:57.000 --> 00:01:00.000
+E é isso que a gente vai fazer agora, e eu vou mostrar essa dinâmica, como que vai
+
+17
+00:01:00.000 --> 00:01:01.000
+ser interessante isso.
+
+18
+00:01:01.000 --> 00:01:08.000
+Então, aqui dentro de source, dentro de core, a gente vai criar aqui um novo diretório,
+
+19
+00:01:08.000 --> 00:01:14.000
+chamado event, ou event, para todos os eventos de domínio, e aqui dentro eu vou criar um
+
+20
+00:01:14.000 --> 00:01:24.000
+chamado, por exemplo, uma class chamada event interface.
+
+21
+00:01:24.000 --> 00:01:28.000
+Com isso, eu quero definir o comportamento de todos os nossos classes que vão ter o
+
+22
+00:01:28.000 --> 00:01:29.000
+evento de domínio.
+
+23
+00:01:29.000 --> 00:01:32.000
+Eu vou mostrar como vai funcionar na prática, vai ser bem legal.
+
+24
+00:01:32.000 --> 00:01:38.000
+E aqui já é um caso real, não é simplesmente um exemplo jogado às práticas, ou seja,
+
+25
+00:01:38.000 --> 00:01:40.000
+aqui a gente vai usar um exemplo prático.
+
+26
+00:01:40.000 --> 00:01:44.000
+É que nesse momento aqui, esse domínio, ou seja, nosso domínio, quando o cara cadastrar
+
+27
+00:01:44.000 --> 00:01:48.000
+a mídia para o nosso vídeo, vai disparar um evento, e o nosso evento a gente vai estar
+
+28
+00:01:48.000 --> 00:01:52.000
+fixando ele no próprio domínio, ou seja, o domínio vai estar bem modeladinho para falar
+
+29
+00:01:52.000 --> 00:01:56.000
+que ele está em um evento de domínio relacionado à parte do vídeo, e depois a gente tem os
+
+30
+00:01:56.000 --> 00:01:58.000
+nossos processos a acontecer ali.
+
+31
+00:01:58.000 --> 00:02:05.000
+Então aqui eu vou criar a nossa interface, o namespace dela está dentro de core, domínio,
+
+32
+00:02:05.000 --> 00:02:14.000
+event, interface, chamada event interface.
+
+33
+00:02:14.000 --> 00:02:18.000
+Ela vai ter a base de como tem que ficar os nossos eventos de domínio.
+
+34
+00:02:18.000 --> 00:02:32.000
+Então basicamente a gente vai precisar de um método público, chamado getEventName,
+
+35
+00:02:32.000 --> 00:02:35.000
+que basicamente vai ter o nome do evento, porque tem o seguinte, no caso aqui a gente
+
+36
+00:02:35.000 --> 00:02:40.000
+está aplicando apenas para vídeo, mas eu posso ter depois outras entidades, outros
+
+37
+00:02:40.000 --> 00:02:42.000
+recursos que vão também trabalhar com eventos de domínio.
+
+38
+00:02:42.000 --> 00:02:46.000
+Então logo eu preciso saber esse evento, qual é o nome dele.
+
+39
+00:02:46.000 --> 00:02:49.000
+Então por exemplo, se for um vídeo, eu vou falar vídeoGraded, então tem que ter isso
+
+40
+00:02:49.000 --> 00:02:50.000
+bem claro.
+
+41
+00:02:50.000 --> 00:02:55.000
+Então aqui eu vou botar o seguinte, vai dizer qual é esse cara, ou seja, qual é o nome
+
+42
+00:02:55.000 --> 00:02:57.000
+do evento.
+
+43
+00:02:57.000 --> 00:03:03.000
+Eu vou botar um outro também, chamado payload, que vai retornar aqui, o payload, ou seja,
+
+44
+00:03:03.000 --> 00:03:05.000
+os dados deste evento.
+
+45
+00:03:05.000 --> 00:03:11.000
+E como é payload, eu vou falar que é um array.
+
+46
+00:03:11.000 --> 00:03:15.000
+Eu não vou falar exatamente qual é a estrutura desse array, porque pode ser algo muito particular,
+
+47
+00:03:15.000 --> 00:03:17.000
+às vezes eu vou botar um evento e vai retornar algo.
+
+48
+00:03:17.000 --> 00:03:19.000
+Outro evento eu vou precisar de outras informações.
+
+49
+00:03:19.000 --> 00:03:23.000
+Neste caso aqui, pensando já em termos mais técnicos, mais práticos, o que é que a
+
+50
+00:03:23.000 --> 00:03:25.000
+gente vai precisar no vídeo?
+
+51
+00:03:25.000 --> 00:03:28.000
+Então quando eu disparar um evento de domínio para o vídeo, para medir o vídeo, então
+
+52
+00:03:28.000 --> 00:03:31.000
+eu vou precisar do path aonde foi armazenado aquele vídeo.
+
+53
+00:03:31.000 --> 00:03:34.000
+Então por exemplo, eu armazenei esse vídeo lá na Google Cloud Storage, então eu vou
+
+54
+00:03:34.000 --> 00:03:41.000
+precisar ter esse cara, ou seja, ter esse path que está armazenado lá na Storage e mandar
+
+55
+00:03:41.000 --> 00:03:42.000
+isso.
+
+56
+00:03:42.000 --> 00:03:45.000
+Então o payload deste evento vai ter exatamente essa informação, vou ter o ID do vídeo,
+
+57
+00:03:45.000 --> 00:03:50.000
+vou precisar identificar ele, ou seja, o ID da nossa entidade, e eu vou precisar ter também
+
+58
+00:03:50.000 --> 00:03:52.000
+justamente o path.
+
+59
+00:03:52.000 --> 00:03:54.000
+Então essa é a dinâmica.
+
+60
+00:03:54.000 --> 00:03:58.000
+Pronto, a gente tem a interface, e agora mostrando aqui um pouco mais a fundo como vai funcionar
+
+61
+00:03:58.000 --> 00:04:00.000
+depois na prática.
+
+62
+00:04:00.000 --> 00:04:04.000
+Então aqui no nosso domínio, eu vou simplesmente definir os eventos, os eventos que vão acontecer
+
+63
+00:04:04.000 --> 00:04:08.000
+do nosso domínio, no caso do domínio que é relacionado à parte de vídeo.
+
+64
+00:04:08.000 --> 00:04:10.000
+Depois, em termos práticos, o que vai acontecer?
+
+65
+00:04:10.000 --> 00:04:13.000
+A gente vai colocar o chat pensando lá na parte mais técnica mesmo.
+
+66
+00:04:13.000 --> 00:04:16.000
+E nem precisaria pensar agora, mas a gente acaba pensando.
+
+67
+00:04:16.000 --> 00:04:22.000
+Eu já vim dentro de App, Providers, aqui temos o nosso Event Search Provider, e aqui eu vou
+
+68
+00:04:22.000 --> 00:04:26.000
+registrar em Listing os nossos eventos.
+
+69
+00:04:26.000 --> 00:04:30.000
+Então eu vou registrar o evento, por exemplo, vou ter o Video Event Created, ou seja, o
+
+70
+00:04:30.000 --> 00:04:33.000
+vídeo acabou de ser criado, o Video Media Uploaded, como você quiser.
+
+71
+00:04:33.000 --> 00:04:37.000
+Então eu vou registrar o meu evento, exatamente como está aqui, e eu registro os likers.
+
+72
+00:04:37.000 --> 00:04:39.000
+E aqui acontece a grande mágica.
+
+73
+00:04:39.000 --> 00:04:43.000
+É nesse momento que eu posso ter um License, que pega essa mesma mídia e utiliza o Web Team
+
+74
+00:04:43.000 --> 00:04:48.000
+Queue, eu posso ter um outro para manter duas mensagerias, por exemplo, um com Kafka, pode
+
+75
+00:04:48.000 --> 00:04:52.000
+ter um outro com SQS, aí eu podia mandar um e-mail, aí o céu é o mídia.
+
+76
+00:04:52.000 --> 00:04:56.000
+Então veja, eu tenho um evento, e eu posso encadear aqui quantos Licenses eu quiser para
+
+77
+00:04:56.000 --> 00:04:58.000
+manipular esse evento como eu precisar.
+
+78
+00:04:58.000 --> 00:05:01.000
+Então isso aqui vai ficar muito legal, muito legal mesmo.
+
+79
+00:05:01.000 --> 00:05:06.000
+Um por hora que a gente precisa é ter justamente essa interface dos eventos do nosso domínio.
+

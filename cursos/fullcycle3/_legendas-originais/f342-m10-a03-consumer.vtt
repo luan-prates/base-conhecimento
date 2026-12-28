@@ -1,0 +1,710 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.780
+Pessoal, eu queria agora apresentar para vocês essa implementação de Consumer que eu fiz aqui.
+
+2
+00:00:05.300 --> 00:00:09.900
+Existem várias maneiras de fazer, nem todas precisam ser elaboradas ou algo assim.
+
+3
+00:00:10.500 --> 00:00:15.860
+Porque no fim das contas o que importa é que você tem que configurar o seu Consumer para ficar rodando
+
+4
+00:00:15.860 --> 00:00:22.340
+e obtendo mensagens de um tópico do Kafka e parceando essa mensagem, processando essa mensagem e tudo mais.
+
+5
+00:00:22.840 --> 00:00:26.220
+Aqui eu separei essas partes um pouco em diferentes dependências
+
+6
+00:00:26.220 --> 00:00:31.940
+para evitar acoplamento e até para facilitar escrever testes também. Então você vai ver que eu tenho um teste para um parser,
+
+7
+00:00:32.060 --> 00:00:36.460
+eu tenho um teste para o meu próprio consumer, eu tenho um teste para um dos handlers aqui, tá bom?
+
+8
+00:00:36.960 --> 00:00:45.620
+Então fica bem interessante quando a gente consegue separar tudo o que a gente está fazendo em entrada, processamento, parsing e tudo mais.
+
+9
+00:00:46.240 --> 00:00:49.040
+Então aqui a gente começa realmente no consumer.py.
+
+10
+00:00:49.540 --> 00:00:52.620
+O que tem de início aqui é só uma configuração de login, não tem muito o que fazer,
+
+11
+00:00:53.220 --> 00:00:59.920
+e aqui entra um pouco da configuração que a gente vai passar para o Kafka Consumer do Confluent que a gente está utilizando.
+
+12
+00:01:00.320 --> 00:01:03.580
+Se você olhar, a gente está utilizando essa biblioteca aqui, Confluent Kafka,
+
+13
+00:01:08.900 --> 00:01:08.960
+inclusive eu acho que eu já tenho até a versão dela aqui, 2.6.1, tá bom?
+
+14
+00:01:14.020 --> 00:01:14.160
+Eu não sei se muda muito de uma para a outra, mas basicamente eu estou importando aqui o Confluence Kafka,
+
+15
+00:01:18.520 --> 00:01:19.360
+estou importando o próprio consumer, claro, estou com a Kafka Exception para caso tenha algum problema.
+
+16
+00:01:26.580 --> 00:01:28.620
+E aqui na configuração, coisas simples como qual que é o meu broker, qual que é o ID do meu consumer, caso eu quisesse ter vários consumers, eu poderia ter, porque é isso
+
+17
+00:01:28.620 --> 00:01:30.440
+que ele se identifica no broker, pra
+
+18
+00:01:30.440 --> 00:01:32.600
+a gente diferenciar um do outro, dizendo
+
+19
+00:01:32.600 --> 00:01:34.540
+que eu começo a ler sempre da
+
+20
+00:01:34.540 --> 00:01:36.140
+mensagem mais cedo que eu tenho
+
+21
+00:01:36.140 --> 00:01:38.620
+e eu estou desabilitando o auto-commit
+
+22
+00:01:38.620 --> 00:01:40.460
+ou seja, depois que eu consumo uma mensagem
+
+23
+00:01:40.460 --> 00:01:45.040
+eu manualmente tenho que fazer um commit daquela mensagem, dizendo, olha, essa mensagem aqui foi processada.
+
+24
+00:01:45.840 --> 00:01:47.860
+E eu criei uma lista de tópicos, atualmente eu só
+
+25
+00:01:47.860 --> 00:01:49.660
+estou escutando, digamos assim,
+
+26
+00:01:49.800 --> 00:01:51.920
+ou me inscrevendo
+
+27
+00:01:51.920 --> 00:01:53.020
+no tópico de vídeos.
+
+28
+00:01:53.920 --> 00:01:55.820
+E aqui eu até coloquei que isso aqui é similar com
+
+29
+00:01:55.820 --> 00:01:57.900
+o router do Django, porque aqui foi como
+
+30
+00:01:57.900 --> 00:01:59.840
+eu escolhi fazer, tá bom? Porque caso
+
+31
+00:01:59.840 --> 00:02:07.980
+a gente tivesse consumer para várias outras entidades, aqui no caso a gente tem só para vídeo, mas estou querendo mostrar que a gente poderia ter isso para outras entidades.
+
+32
+00:02:08.520 --> 00:02:12.560
+A gente registrou aqui um dicionário que mapeia uma entidade para um handler,
+
+33
+00:02:12.860 --> 00:02:16.940
+e já já a gente vai ver como esse entity handler está sendo chamado, tá bom?
+
+34
+00:02:18.000 --> 00:02:19.740
+Então aqui eu tenho a minha classe de consumer,
+
+35
+00:02:19.740 --> 00:02:24.000
+que é basicamente um wrapper em volta do Kafka consumer em si,
+
+36
+00:02:29.800 --> 00:02:30.260
+então é meio que aquela ideia de que eu poderia trocar o cliente do Kafka que eu estou utilizando, tá bom?
+
+37
+00:02:34.500 --> 00:02:34.960
+E o meu Consumer, se ele mantivesse a interface dele, ele continuaria funcionando normalmente.
+
+38
+00:02:38.460 --> 00:02:44.040
+Inclusive isso facilita muito quando a gente escreve testes unitários para ele, porque a gente pode implementar um fake client desde que esse client tenha a interface esperada, beleza?
+
+39
+00:02:47.800 --> 00:02:48.220
+E aí eu vou passar um parser, que na verdade aqui eu fiz só como uma função,
+
+40
+00:02:50.360 --> 00:02:50.840
+que você já já devia apresentar também,
+
+41
+00:02:54.340 --> 00:02:54.720
+e o roteador, que basicamente é ou você passa um roteador que você quer,
+
+42
+00:02:58.880 --> 00:03:00.260
+ou ele vai utilizar esse por padrão aqui, que mapeia entidades para um handler.
+
+43
+00:03:06.960 --> 00:03:07.340
+E aí o start desse consumer é muito simples, ele basicamente vai ficar while true, tentando consumir mensagens,
+
+44
+00:03:11.580 --> 00:03:16.660
+até ser interrompido pelo teclado, ou até ter um erro, ou o final, né? Tipo assim, olha, acabou de qualquer forma, você vai dar um stop e vai parar esse consumer, beleza?
+
+45
+00:03:17.300 --> 00:03:19.400
+E aí ele chama o self.consume.
+
+46
+00:03:19.980 --> 00:03:25.300
+E, assim, vocês podem dar uma olhadinha depois com calma, mas basicamente ele vai a cada um segundo
+
+47
+00:03:25.300 --> 00:03:29.620
+tentar fazer um poll no nosso client, vendo se tem alguma mensagem nova, tá bom?
+
+48
+00:03:29.640 --> 00:03:30.480
+Então esse aqui é o timeout.
+
+49
+00:03:31.000 --> 00:03:33.160
+Então ele vai ver se tem alguma mensagem nova, vai esperar por um segundo.
+
+50
+00:03:33.680 --> 00:03:36.460
+Se tiver, beleza, vai continuar processando.
+
+51
+00:03:36.580 --> 00:03:39.380
+Se não, ele vai falar, olha, nenhuma mensagem foi recebida nesse último segundo,
+
+52
+00:03:39.780 --> 00:03:41.120
+então para de consumir.
+
+53
+00:03:46.320 --> 00:03:48.320
+E aí vai continuar nesse while true aqui tentando consumir se tiver um erro, vai logar um erro se tentar pegar, vai tentar
+
+54
+00:03:48.320 --> 00:03:50.660
+se tiver uma mensagem, tem mensagens
+
+55
+00:03:50.660 --> 00:03:52.520
+que não tem valor, por exemplo, as tais das
+
+56
+00:03:52.520 --> 00:03:54.480
+tombstone, por exemplo, quando o debis
+
+57
+00:03:54.480 --> 00:03:56.340
+não deleta alguma coisa, ele manda uma mensagem
+
+58
+00:03:56.340 --> 00:03:58.100
+nula, então pode ser que seja ela
+
+59
+00:03:58.100 --> 00:04:06.440
+ele fala, olha, uma mensagem vazia foi recebida aqui eu não estou fazendo nada e aí por fim, recebi uma mensagem com alguns valores eu vou fazer isso aqui
+
+60
+00:04:06.440 --> 00:04:07.540
+olha só, parsed events
+
+61
+00:04:07.540 --> 00:04:10.480
+e aí começa a ficar interessante, eu estou chamando esse parser
+
+62
+00:04:10.480 --> 00:04:12.480
+que eu criei
+
+63
+00:04:12.480 --> 00:04:13.980
+e se você olhar, vamos ver aqui
+
+64
+00:04:13.980 --> 00:04:14.880
+self.parser
+
+65
+00:04:14.880 --> 00:04:18.040
+ele, aqui não é ninguém
+
+66
+00:04:18.040 --> 00:04:20.280
+mas lá embaixo, quando eu crio o meu consumer
+
+67
+00:04:20.280 --> 00:04:21.720
+eu estou passando o
+
+68
+00:04:21.720 --> 00:04:25.780
+parseTheBezoMessage, e olha que interessante eu criei uma função
+
+69
+00:04:25.780 --> 00:04:28.720
+que ela recebe um conjunto de bytes
+
+70
+00:04:28.720 --> 00:04:30.420
+e esse parser
+
+71
+00:04:30.420 --> 00:04:32.300
+ele sabe, ele assume que isso aqui
+
+72
+00:04:32.300 --> 00:04:34.420
+é no formato do Debizion, tá bom?
+
+73
+00:04:34.760 --> 00:04:36.380
+mas essa função
+
+74
+00:04:36.380 --> 00:04:38.440
+poderia ser uma implementação
+
+75
+00:04:38.440 --> 00:04:40.260
+totalmente diferente desde que ela
+
+76
+00:04:40.260 --> 00:04:42.680
+seguisse a interface de um parsedEvents
+
+77
+00:04:42.680 --> 00:04:44.580
+e olha só, o que é um parsedEvents?
+
+78
+00:04:44.820 --> 00:04:45.340
+vamos abrir aqui.
+
+79
+00:04:46.020 --> 00:04:48.480
+Ele tem que ser relacionado a uma entidade nossa, tá bom?
+
+80
+00:04:48.940 --> 00:04:50.820
+Ele tem que ter uma operação.
+
+81
+00:04:51.120 --> 00:04:52.460
+Então, aqui a gente tem operation, olha só.
+
+82
+00:04:53.100 --> 00:04:54.840
+Criação, update, delete e read.
+
+83
+00:04:55.520 --> 00:04:56.940
+O nosso crude aqui certinho.
+
+84
+00:04:57.120 --> 00:04:58.380
+Tá com o DR, mas crude.
+
+85
+00:04:59.200 --> 00:05:01.800
+E um payload, um dicionário qualquer.
+
+86
+00:05:02.320 --> 00:05:03.360
+Então, a gente consegue,
+
+87
+00:05:06.480 --> 00:05:08.300
+você talvez consiga começar a entender que a gente agora pode injetar um outro parser, por exemplo, é que no nosso
+
+88
+00:05:08.300 --> 00:05:09.960
+caso a gente só está lidando com o debison
+
+89
+00:05:09.960 --> 00:05:12.440
+mas vai que vem o debison versão 2
+
+90
+00:05:12.440 --> 00:05:14.140
+que aí muda um pouquinho onde está o
+
+91
+00:05:14.140 --> 00:05:16.080
+operation, onde está o creation e tudo mais
+
+92
+00:05:16.080 --> 00:05:18.400
+mas esse parser debison no fim das contas
+
+93
+00:05:18.400 --> 00:05:20.340
+tem uma lógica
+
+94
+00:05:20.340 --> 00:05:27.820
+muito simples, primeiro ele só tenta fazer um decode do JSON, tá bom? então ele tenta fazer um decode, se não conseguir já dá um erro, e depois ele vai
+
+95
+00:05:27.820 --> 00:05:31.160
+tentar criar uma entidade, e olha só, a partir do payload
+
+96
+00:05:31.160 --> 00:05:35.780
+source table, então ele vai assumir que essa table aqui é realmente o nome da nossa
+
+97
+00:05:35.780 --> 00:05:40.040
+entidade, olha só, table to entity, ele, desculpa, ele vai assumir
+
+98
+00:05:40.040 --> 00:05:45.020
+que o nome da tabela está mapeado aqui no table.toEntity, olha só, a gente mapeia a
+
+99
+00:05:45.020 --> 00:05:48.860
+categoria, esquece o membro de gênero e vídeo para cada uma dessas entidades, então aqui
+
+100
+00:05:48.860 --> 00:05:53.420
+ele consegue pegar, por exemplo, vídeo e ele vai retornar a entidade, o tipo vídeo,
+
+101
+00:05:53.580 --> 00:05:53.820
+tá bom?
+
+102
+00:05:54.540 --> 00:05:59.820
+Operação, ele sabe que no Debezion vem lá em JSON, payload, op, lembra que tinha aquele
+
+103
+00:05:59.820 --> 00:06:01.180
+op com c, r, u, d?
+
+104
+00:06:06.040 --> 00:06:08.020
+Então, é justamente assim que ele vai transformar essa operação, que nada mais é do que um string num e por fim
+
+105
+00:06:08.020 --> 00:06:09.780
+o payload que vem em JSON data
+
+106
+00:06:09.780 --> 00:06:11.820
+payload after, se for
+
+107
+00:06:11.820 --> 00:06:13.900
+diferente de delete, se não
+
+108
+00:06:13.900 --> 00:06:15.800
+pega o before, porque lembra que no
+
+109
+00:06:15.800 --> 00:06:17.360
+debeson, lá no início, quando a gente estava
+
+110
+00:06:17.360 --> 00:06:19.820
+abrindo a mensagem dele toda, ele tinha sempre o
+
+111
+00:06:19.820 --> 00:06:21.380
+before e o after, por quê?
+
+112
+00:06:26.320 --> 00:06:26.480
+se for uma criação, o before é vazio e o after está preenchido. Com o update,
+
+113
+00:06:27.960 --> 00:06:28.300
+o before e o after estão preenchidos.
+
+114
+00:06:30.300 --> 00:06:32.340
+Se for uma deleção, o before está preenchido e o after está sem nada, tá bom?
+
+115
+00:06:32.340 --> 00:06:34.500
+Para você saber o que foi deletado. Então, basicamente,
+
+116
+00:06:34.560 --> 00:06:36.280
+ele só está pegando o payload,
+
+117
+00:06:36.660 --> 00:06:38.420
+tá bom? E fazendo essa lógica
+
+118
+00:06:38.420 --> 00:06:45.640
+só para verificar se foi deletado ou não. E e no fim das contas retornando esses parsed events. Então é legal assim porque você não precisa se preocupar muito
+
+119
+00:06:45.640 --> 00:06:47.840
+como está a implementação desse parseDebisOmessage.
+
+120
+00:06:48.340 --> 00:06:51.300
+Não importa muito. O que importa é que quando você faz o parsing aqui,
+
+121
+00:06:51.980 --> 00:06:54.180
+esse parsed events, você sabe o que ele é.
+
+122
+00:06:54.440 --> 00:06:58.520
+Você sabe que ele tem, por exemplo, parsedEvents.entity, .pload e .operation.
+
+123
+00:06:58.520 --> 00:06:59.100
+Tá bom?
+
+124
+00:07:06.280 --> 00:07:06.740
+E aí, se for nonia porque a gente não conseguiu fazer um parsing, e aí por fim eu chamo o meu handler,
+
+125
+00:07:08.640 --> 00:07:09.100
+e aí vai fazer naquele router nosso,
+
+126
+00:07:10.880 --> 00:07:11.400
+lembra que a gente tinha aquele router entity handler,
+
+127
+00:07:14.680 --> 00:07:15.120
+ele vai mapear uma entidade para o nosso handler,
+
+128
+00:07:17.520 --> 00:07:17.920
+que é onde efetivamente a lógica vai acontecer,
+
+129
+00:07:20.420 --> 00:07:20.960
+tá bom? Então ele vai fazer, olha, handler aqui, vai chamar,
+
+130
+00:07:22.940 --> 00:07:25.860
+vai chamar esse, o handler, desculpa, vai obter uma instância do nosso handler, aqui
+
+131
+00:07:25.860 --> 00:07:27.940
+e por fim, vai chamar esse
+
+132
+00:07:27.940 --> 00:07:29.940
+handler, tá bom? Ele é um executar, ele pode ser
+
+133
+00:07:29.940 --> 00:07:32.040
+executado, passando o meu evento
+
+134
+00:07:32.040 --> 00:07:33.920
+parciado, que vai ter o payload, vai ter
+
+135
+00:07:33.920 --> 00:07:35.520
+a operação e vai ter a entidade
+
+136
+00:07:35.520 --> 00:07:38.080
+e por fim, eu dou commit, se tudo
+
+137
+00:07:38.080 --> 00:07:39.920
+der certo, e aí você
+
+138
+00:07:39.920 --> 00:07:46.160
+talvez já tenha começado a perceber que no fim das contas, o meu handler é justamente, o meu handling, né, o handler,
+
+139
+00:07:46.440 --> 00:07:49.420
+é onde vai acontecer a chamada do que eu quero processar.
+
+140
+00:07:49.980 --> 00:07:52.620
+E se você ver aqui, por exemplo, o nosso vídeo event handler,
+
+141
+00:07:53.160 --> 00:07:57.040
+ele é a de abstract event handler, tá, que é basicamente uma classe
+
+142
+00:07:57.040 --> 00:07:59.080
+que tem o created, updated e deleted aqui pra gente,
+
+143
+00:07:59.580 --> 00:08:05.360
+e é uma classe que a gente chama de callable, tá bom? Por isso que eu posso fazer aquele abre e fecha parênteses nela, na instância dela.
+
+144
+00:08:06.040 --> 00:08:08.100
+Ele basicamente vai delegar pra uma das
+
+145
+00:08:08.100 --> 00:08:10.280
+operações, né? De acordo, ele já sabe
+
+146
+00:08:10.280 --> 00:08:12.000
+pra qual operação delegar.
+
+147
+00:08:12.440 --> 00:08:13.900
+Desculpa, pra qual handler delegar
+
+148
+00:08:13.900 --> 00:08:16.220
+de acordo com a operação. E aí a gente abre
+
+149
+00:08:16.220 --> 00:08:18.180
+o nosso VideoEventHandler, que é quem
+
+150
+00:08:18.180 --> 00:08:19.440
+vai ser chamado no fim das contas.
+
+151
+00:08:27.000 --> 00:08:28.120
+E ele tem aqui um use case que pode ser injetado nele para escrever, por exemplo, unit test ou algo assim.
+
+152
+00:08:30.780 --> 00:08:30.860
+E o handler aqui é muito parecido com uma view do Django, que no fim das contas,
+
+153
+00:08:36.200 --> 00:08:36.660
+ela recebeu alguns dados que no nosso caso vem desse parsed events lá e quer chamar um use case.
+
+154
+00:08:41.940 --> 00:08:43.000
+Então aqui a gente vai ter esse save use case, que é justamente o save video que a gente tinha criado lá atrás.
+
+155
+00:08:45.400 --> 00:08:46.340
+Passando qual repositório e qual client eu quero utilizar.
+
+156
+00:08:48.080 --> 00:08:48.200
+E aí aqui eu tenho, olha só, o handle,
+
+157
+00:08:50.180 --> 00:08:50.700
+tanto o handleCreated quanto o handleUpdated,
+
+158
+00:08:52.360 --> 00:08:54.040
+vamos chamar esse handleUpdate or create, e
+
+159
+00:08:54.040 --> 00:08:55.740
+nada mais do que
+
+160
+00:08:55.740 --> 00:08:58.060
+o input, olha só, muito parecido
+
+161
+00:08:58.060 --> 00:09:00.100
+com uma view, né? A serialização acontecendo
+
+162
+00:09:00.100 --> 00:09:02.180
+aqui. Então eu estou criando o meu saveVideo
+
+163
+00:09:02.180 --> 00:09:03.740
+input a partir do meu payload,
+
+164
+00:09:05.000 --> 00:09:09.000
+tá certo? E por fim eu executo o meu EasyCase a partir desse payload.
+
+165
+00:09:09.000 --> 00:09:13.000
+Então, toda essa aula foi para a gente ver mais ou menos essa implementação do Consumer,
+
+166
+00:09:13.000 --> 00:09:17.000
+eu não quis escrever ela passo a passo porque ela tem bastante coisa abstrata e tudo mais,
+
+167
+00:09:17.000 --> 00:09:26.020
+eu acho que vai ser mais proveitoso se vocês tirarem um tempo para dar uma olhada no código, dar uma olhada nos testes, entender porque eu estou injetando tantas coisas por dependência, e claro, se vocês verem alguma
+
+168
+00:09:26.020 --> 00:09:28.020
+coisa que está um pouco esquisita, que pode ser feita de uma maneira
+
+169
+00:09:28.020 --> 00:09:29.900
+melhor, pode comentar também, porque
+
+170
+00:09:29.900 --> 00:09:31.920
+isso aqui tem várias e várias maneiras de implementar
+
+171
+00:09:31.920 --> 00:09:34.060
+inclusive sem nada disso abstrato, poderia
+
+172
+00:09:34.060 --> 00:09:35.800
+ser só um consumer muito simples
+
+173
+00:09:35.800 --> 00:09:46.400
+mas como eu tinha feito já esse consumer há um tempo atrás, dessa maneira mais abstrata, que vale a pena apresentar até para a gente ver essa outra abordagem e agora com tudo isso aqui no lugar
+
+174
+00:09:46.400 --> 00:09:48.520
+na próxima aula a gente vai efetivamente
+
+175
+00:09:48.520 --> 00:09:50.400
+rodar o nosso consumer
+
+176
+00:09:50.400 --> 00:09:52.220
+e ver ele funcionando e criando o vídeo
+
+177
+00:09:52.220 --> 00:09:54.220
+da maneira que a gente espera, e eu vejo vocês lá
+

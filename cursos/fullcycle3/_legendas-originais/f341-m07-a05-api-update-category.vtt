@@ -1,0 +1,250 @@
+WEBVTT
+
+1
+00:00:00.030 --> 00:00:27.820
+É isso pessoal, agora a gente vai fazer a nossa API para atualizar uma categoria, ou seja, fazer o update. E aqui o update é equivalente ao put do HTTP, que quando a gente está em uma arquitetura utilizando os conceitos REST ou RESTful, a gente entende que esse put significa um payload que vem com todos os dados que vão substituir aquela nossa entidade, tá bom? Então não é um update parcial, é realmente um update de toda aquela entidade.
+
+2
+00:00:27.820 --> 00:00:49.050
+Então, a gente vai ter aqui a nossa Tess Update API. Na verdade, antes, eu queria só levantar um pequeno detalhe que eu não falei na última aula, que a gente, aqui fazendo essa criação, por exemplo, a gente faz essa validação da requisição, como você pode ver com o nosso Serializer. E uma coisa que é importante a gente entender é que isso aqui, em um projeto real, não é toda a validação que a gente precisa fazer.
+
+3
+00:00:49.050 --> 00:01:14.840
+Por quê? Porque pode, por exemplo, o nosso usuário poder estar passando aquilo que eu falei, um description com um milhão de caracteres e por algum motivo eu posso não ter feito essa validação aqui no input. Então, beleza, eu posso adicionar ela aqui no input, tranquilo. Mas a gente vai ter erros também, como por exemplo, caso o meu negócio fale que eu não posso ter duas categorias com o mesmo nome. Não é o nosso caso, a gente não colocou essa regra aqui, mas ela poderia existir.
+
+4
+00:01:14.840 --> 00:01:31.900
+E aí, o que acontece? Nesse caso, esse tipo de validação vai acontecer na nossa camada de aplicação, porque ela aqui tem essas questões que não são específicas a uma entidade apenas, mas sim a como a nossa aplicação funciona. É uma regra dizendo que eu não posso ter duas entidades com o mesmo nome.
+
+5
+00:01:31.900 --> 00:01:48.200
+Então a gente teria sim que fazer um cat dessa exceção, ou melhor, um cat desse problema, digamos assim, e lançar uma exceção e tratar essa exceção aqui. E aí a gente poderia retornar, eu já vi muita gente utilizando, por exemplo, o 412 para indicar que, olha, ocorreu um erro ali de processamento.
+
+6
+00:01:48.200 --> 00:02:07.610
+porque o 400 ele indica muito que é uma requisição como se fosse uma requisição mal formada só que naquele caso a requisição estaria correta você estava passando o nome válido você estava passando uma descrição válida com tamanho certo e tudo mais porém durante processamento da sua requisição ocorreu algum erro então normalmente esse pode ser como 412 tá bom
+
+7
+00:02:07.610 --> 00:02:35.990
+Ou até, no fim das contas, daria só um 500 para o usuário, só que o 500 não é muito agradável porque é realmente um erro meio que não tratado para o nosso cliente. Eu só queria abrir esse parênteses aqui para a gente sempre lembrar dessa diferença entre as camadas e onde cada tipo de validação de erro deve existir, tá bom? Então, com isso, vamos finalmente voltar aqui para a nossa API de Update, beleza? Então eu vou aqui criar simplesmente test, o clássico é o mpload isInvalid,
+
+8
+00:02:37.210 --> 00:03:02.370
+Then return. Eu vou até dar um tab aqui só pra ver o que ele vai me sugerir, mas eu não sei se ele tá correto, vamos ver. Tá bom, então payload tá inválido, então retorna 400, tá bom. Como que vai ser esse meu input aqui? Eu posso colocar, por exemplo, que meu uuid é inválido, tá vendo aqui? E eu posso colocar algo como name vazio. Perfeito, ele já sugeriu coisas que eu gostei. Então ó, uuid inválido.
+
+9
+00:03:03.510 --> 00:03:21.820
+E name não pode ser vazio. Não pode ser vazio. Esses são os dois erros que estão acontecendo aqui. E eu quero mostrar uma coisa pra vocês. Inclusive ele já criou até o outro teste aqui, que eu nem queria. Mas vamos olhar nesse aqui primeiro, tá bom? SPMP load invalid name return 400. Assert response.status code 400.
+
+10
+00:03:22.010 --> 00:03:49.530
+Até agora a gente só tem feito esse assertion no 400. Mas lembra que eu falei que o Serializer ele retorna também os erros pra gente? Olha só, por exemplo, quando eu dou um... Cadê? Vamos abrir o Postman aqui. E vamos tentar criar uma categoria com nome vazio. Eu vou dar um Send. Olha, a gente fez o assertion no 400 Bad Request. Tá perfeito, show de bola, não tem problema nenhum. Mas olha que legal, ele também diz aqui, ele retorna no campo da nossa resposta,
+
+11
+00:03:49.530 --> 00:04:17.900
+qual o campo que teve um problema aqui no caso foi o name e a lista dos erros que ele tem nesse caso aqui ó this field may not be blank então na verdade a gente pode fazer assertions mais específicas aqui no nosso create por exemplo eu posso colocar aqui assert response ponto data igual igual e aí name dois pontos this field may not be blank que eu acho que foi o que ele fez aqui para o nosso beleza
+
+12
+00:04:17.900 --> 00:04:34.570
+Então, quando eu dei o create ali. Então, eu estou aqui no create, porque acho que vai ser mais importante para o nosso update, mas eu quis mostrar esse caso. Olha só, o nosso teste continua passando. E agora eu estou fazendo uma search mais específica ainda, porque eu estou querendo mostrar que o meu contrato diz para o cliente onde que o erro aconteceu.
+
+13
+00:04:34.570 --> 00:05:04.560
+E isso é uma boa prática também na nossa API, né? Só pra não dizer, ah, tá errado a sua requisição, mas aí como? Que assim o cliente pode, por exemplo, se fosse um formuláriozinho lá no front-end, pintar direitinho qual o campo que tá com erro. E aí tem diferentes tipos de erro quando é no formulário inteiro, quando é entre dois campos. Enfim, várias coisas a gente deixa o nosso front-end poder fazer decisões sobre a melhor experiência pro usuário. Então aqui a gente tá no Update. E eu quero fazer o quê? Quando eu invalido no return 400, eu vou fazer um asserto mais específico.
+
+14
+00:05:04.560 --> 00:05:32.100
+Eu vou colocar que aqui ele vai dizer name, desfile de meu inótimo e blank, e id, e eu não sei exatamente... Olha, o compiler te sugeriu isso. Não sei se é exatamente isso que vai acontecer, tá bom? A gente pode testar. Deixa eu ver o que acontece quando eu faço, por exemplo, o get. Cadê aquele get que eu tinha feito aqui? Ah, não vou achar agora, claro. Aqui no final? Beleza, eu vou tentar dar um get com um id que não é válido.
+
+15
+00:05:33.460 --> 00:05:56.160
+Must be a valid UUID. Então é bem mais simples do que o Copilot sugeriu. A testa é estranha que eu não lembrava disso aqui mesmo. Então é só um Must be a valid UUID. E por que eu estou usando esse aqui? Porque basicamente ele vai ter um erro aqui na UUID e no name. Então com isso, eu vou comentar esse teste aqui só para garantir que ele não está rodando à toa.
+
+16
+00:05:56.550 --> 00:06:19.040
+E vamos tentar rodar, e é claro, mais uma vez, vai falhar, e você pode ter percebido que ele deu um 405. Por quê? Porque agora aquela nossa rota, ela na verdade existe, só que o 405 é um método não permitido, porque eu não implementei o método que é mapeado, ou melhor, que o put, o HTTP put é mapeado pra ele, tá bom? Esse aqui.
+
+17
+00:06:19.040 --> 00:06:34.150
+Então eu preciso implementar e, no caso, quando a gente está utilizando o Viewset, é o próprio Update, beleza? Então a gente tem aqui o nosso Update implementado e eu tenho quase certeza que a partir de agora, com certeza mesmo só depois que eu rodar meu teste,
+
+18
+00:06:34.150 --> 00:06:50.410
+ele não vai dar um 405, ele vai dar um erro diferente. Olha só, realmente deu um erro diferente aqui, falando que esperava uma resposta. Então ele encontrou a nossa view, agora, só que a nossa view é uma view inválida, que não está retornando uma resposta. E a gente vem aqui, né, e vamos lá, vamos botar return response.
+
+19
+00:06:52.460 --> 00:07:07.960
+fazendo bem, bem TDD aqui, estou resolvendo conforme o erro acontece. Vamos rodar de novo. Beleza, agora olha, recebeu uma resposta, mas a resposta que voltou foi um 200 e eu queria um 400. Por quê? Porque realmente não estou fazendo nenhuma validação aqui. Então agora a gente começa a fazer
+
+20
+00:07:07.960 --> 00:07:29.350
+a nossa validação. Então, como a nossa view aqui vai ficar? A gente vai ter o nosso serializer, como sempre, principalmente no update, que o serializer está recebendo dados ali para editar alguma coisa. Update, Category, Request, Serializer, passando o data, tá bom? Mais uma vez o que veio da requisição. Só que aqui eu vou ter que fazer algo um pouquinho diferente, porque eu tenho
+
+21
+00:07:29.350 --> 00:07:55.380
+parte do valor vindo no meu body, no corpo da minha requisição, e parte do valor vindo pela URL. Lembra que agora eu dou um update, um put em um recurso específico? Então eu tenho que passar o meu ID. Então vou simplesmente aqui fazer o seguinte... Deira igual... Posso tirar esse Deira também? Não, deixa eu deixar o Deira aqui.
+
+22
+00:07:57.800 --> 00:08:13.020
+Vamos colocar assim, pronto. Data igual. Eu vou expandir, digamos assim, esse request.data como keyword arguments, então ele vai pegar name igual a alguma coisa, description igual a alguma coisa, executive igual a alguma coisa.
+
+23
+00:08:13.020 --> 00:08:32.830
+E aqui embaixo eu vou colocar id 2.pk. Eu acho que a gente já tinha feito isso em algum lugar aqui em cima. Não lembro agora. Talvez no retrieve. Só que o retrieve era diretamente o id igual a pk. Agora a diferença é só que eu estou colocando mais coisas nesse dicionário que eu estou passando como data para o meu serializer.
+
+24
+00:08:32.830 --> 00:08:58.090
+E aí, mais uma vez, serializer.isValid, raiseException igual a true. E aí eu vou ter coisas como o nosso input, mais uma vez, que vai ser o updateCategoryRequest. Já vou adicionar aqui, tá bom? Vou assumir que deu tudo certo. O nosso useCase, que vai ser só updateCategory recebendo o nosso repositório. Deixa eu importar aqui também. E o output do useCase, que vai ser só a execução desse cara.
+
+25
+00:08:58.090 --> 00:09:14.590
+E por fim, no meu caso, eu vou querer que o meu update retorne 201, tá bom? Eu quero que ele não retorne 201, não, desculpa, 204. Que ele vai ser uma resposta só tipo assim, atualizado, sem problema nenhum. Então aqui eu vou colocar o HTTP 204.
+
+26
+00:09:14.590 --> 00:09:34.390
+que eu não lembro como que fala no final acho que é no content no content beleza então 204 no content então só isso que eu vou retornar aqui você pode colocar status aqui se quiser ser mais explícito então eu tenho meu output acontecendo só que no caso meu use case sendo executado e eu não vou precisar nem do output aqui
+
+27
+00:09:34.390 --> 00:09:50.660
+Então a gente tem só que criar agora o nosso serializer, né? Vamos lá criar o nosso serializer, vamos em testviews, vamos ver o que... testviews não, desculpa, em serializers. Aqui, vamos lá, class, update, category,
+
+28
+00:09:50.660 --> 00:10:09.890
+Request serializer, eu não copiei o nome, eu espero que tenha sido esse o nome, se não for eu vou corrigir depois. E eu dei um tab aqui, e vamos lá, ele vai ter o UUID, beleza, ele vai ter o name, Sharfield com Max Length, show de bola, Description, a gente está deixando em branco aqui, se quisesse colocar 1000, 1024, também poderia.
+
+29
+00:10:09.890 --> 00:10:29.060
+E aqui eu não vou colocar o default, tá bom? Porque esse campo tem que ser passado. Beleza? Então, quando eu tô falando do update, nesse nosso caso, o update total, digamos assim, todos os campos do meu recurso ou da minha entidade têm que ser providenciados. Então, aqui a gente tem esse nosso serializer. Eu só tenho que importar ele.
+
+30
+00:10:29.540 --> 00:10:50.460
+E vamos ver o que o nosso teste agora tá dizendo, né? Vamos lá. Vamos rodar o nosso teste. Olha, deu um erro aqui. O que que aconteceu? Descriptions, active... Esse campo, olha só. Perfeito. Ele viu que não tem só um campo inválido, né? Deixa eu tentar ver aqui. Eu sempre acho mais fácil com o PyTest, mas acho que dá pra ler aqui também. Olha só.
+
+31
+00:10:50.460 --> 00:11:09.800
+Ele viu que do lado esquerdo, que é o que a gente tem como resposta mesmo, tá vendo? Ele tava falando, ah, beleza, tem o name e tem o id. Só que aqui ele deu mais um erro, olha só, isActive. This field is required. Então faltou a gente dizer que o nosso campo aqui é required, né? Então vamos lá.
+
+32
+00:11:09.800 --> 00:11:38.960
+isActive e aí thisField isRequired. Perfeito. Eu acredito que tenha sido só isso. Vamos ver. Não tem mais alguma coisa errada? Eu tinha esquecido de um detalhe, pessoal. Eu fiquei aqui tentando entender por que ele não estava dando o erro que eu esperava, que é esse campo não pode ser vazio. É porque aqui tem duas coisas. Uma coisa é o campo serRequired. Ele tem que estar presente na nossa requisição. E é o que está acontecendo aqui, por exemplo, olha só, o campo name está presente.
+
+33
+00:11:38.960 --> 00:12:06.400
+mas outra coisa é, deixa eu voltar aqui no serializer, eu não permitir que ele, eu permitir ou não que ele seja branco ou seja, é vazio né, blank no caso, que ele esteja em branco e aí aqui eu tenho o name, eu tenho o maxlength, eu tenho que colocar allow blank equals false, beleza? que aí assim é o jeito que eu falo pra ele que não basta só o name estar na minha requisição porque o name igual a vazio, isso significa que o campo está presente
+
+34
+00:12:06.400 --> 00:12:17.620
+é que ele tem que estar na minha requisição e que ele não pode ser vazio. Então faltou eu adicionar esse allowBlank="false", tá bom? Inclusive a mesma coisa para o nosso...
+
+35
+00:12:18.250 --> 00:12:48.230
+createCategoryRequestRealizer, tá bom? Senão o usuário poderia criar uma categoria com o nome vazio, o nome branco, a gente não quer isso. Então, corrigi isso aqui, allowBlank="false", e agora a gente pode voltar para o nosso teste, e eu acho que vai passar, eu não rodei ainda, vamos ver. Tá bom, ainda falhou, vamos tentar ver o que está acontecendo aqui. Já sei, pessoal, vamos fazer o seguinte. A gente está com um problema aqui, que a gente está fazendo uma requisição, a gente está passando esses dados aqui, esse UID inválido, e vou até colocar aqui que isActive isMissing,
+
+36
+00:12:48.230 --> 00:13:10.000
+Esses são os erros que a gente esperava que surgissem na nossa resposta. E não é o que está acontecendo, a gente está tendo um erro meio estranho aqui falando que não é uma string válida. Então vamos fazer o seguinte, vamos debugar para ver o que está acontecendo. Então vou vir aqui na minha view, vou colocar um breakpoint aqui e vamos ver o que acontece quando a gente debuga esse teste.
+
+37
+00:13:10.000 --> 00:13:22.830
+Vamos lá. Eu não sou super acostumado a debugar aqui pelo VS Code, mas vamos lá, tenha paciência comigo. Vocês provavelmente vão saber mais que eu. Eu vou clicar aqui em debug console, tá bom? E a gente aqui tá fazendo o que? Tá passando serializer.
+
+38
+00:13:23.910 --> 00:13:45.370
+passando o REQUEST.DATA. E o que é esse REQUEST.DATA? Vamos dar uma olhada aqui o que acontece? Vamos chamar aqui REQUEST.DATA e SQL DICT. E aí quando eu faço REQUEST algo como... vou fazer aqui... DC de dicionário igual a REQUEST.DATA e ID 2.pk
+
+39
+00:13:45.370 --> 00:14:02.940
+O que é esse dc? Olha só, ele está vindo com um name, dois pontos e uma lista. Olha que interessante. E description também como uma lista. Então, o nosso problema, na verdade, não estava no nosso teste em si. O nosso teste estava mostrando que a gente estava fazendo algo realmente errado. O que está acontecendo?
+
+40
+00:14:02.940 --> 00:14:28.440
+A gente está passando para o nosso data aqui no serializer, ou melhor, para o nosso name, uma lista, tá vendo? E para o description também. E é por isso que ele estava falando que aquela string não era válida. Que não era porque ela estava faltando, não é porque ela estava em branco, é porque ele estava recebendo uma lista. Então, o que a gente precisa fazer aqui, na verdade, é chamar o ponto dict. Porque aí sim, eu acho que eu consigo até copiar esse cara aqui e rodar no debug console para vocês verem.
+
+41
+00:14:28.440 --> 00:14:57.530
+Aí sim, ele primeiro converte aquele QueryDict, que é um tipo específico do nosso objeto Request, para um dicionário. E aí, depois de converter ele para um dicionário, eu consigo expandir ele aqui, através dos KeywordArguments, e aí você vai ver que o Madeira agora faz sentido. Beleza? Então, foi chatinho já achar esse problema, tá bom? Por isso que é importante ir debugando, ir passando aqui talvez, olhar o que o Serializer estava, por exemplo, se eu fizer assim, ó... Passou, passou, beleza. Agora aqui. Ah, o Serializer.
+
+42
+00:14:58.780 --> 00:15:13.310
+O que é que tem o serializer.data, por exemplo? O serializer.data. Olha, ele vai falar, não, você precisa acessar o svalid primeiro. Eu vou fazer o svalid. É falso. E aí, eu posso acessar o data. Aí você ia ver que, olha só, ele converteu o id. Olha que legal.
+
+43
+00:15:13.900 --> 00:15:38.010
+E o name, você vai ver que aqui era uma lista, e aqui também. E aí você vai ver que tem alguma coisa errada em como você está montando o seu serializer. Beleza? Então eu só quis mostrar esse problema pra vocês. Vamos corrigir aqui o nosso teste para o nosso debugger. Corrigir o nosso teste, não, o nosso código, então eu vou chamar .dict, tá bem? Quando estiver lidando com o request.data diretamente. E vamos rodar o nosso teste agora, como a gente espera, e...
+
+44
+00:15:38.750 --> 00:15:55.000
+Beleza, nosso teste finalmente passou, então isso foi um pouco mais difícil, né? E vamos continuar aqui para os próximos casos, que é quando o nosso dado aqui ó, dev test, vou até copiar, vamos descomentar esse cara e ver o que ele tá sugerindo, tá bom?
+
+45
+00:15:55.000 --> 00:16:20.230
+Quando o dado do payload é válido, então atualiza a categoria e retorna 204. Perfeito, é exatamente isso que eu quero fazer. Na verdade, é isso que eu já estou fazendo aqui. Show de bola. Vamos lá. Eu salvo uma categoria, porque eu estou usando aqui o category repository. Beleza. Crio uma categoria no meu repositório. E agora, olha que interessante. A minha URL vai ser parciada. É engraçado que ele fez exatamente o que eu já tinha feito quando eu fiz o meu código de teste também.
+
+46
+00:16:20.230 --> 00:16:35.860
+ele vai ser parciada api-categories-category-movie-id porque eu preciso passar um id que existe ali show de bola e eu faço um put e aqui por exemplo eu tinha criado uma categoria movie eu vou fazer um put trocando ela para categoria documentary
+
+47
+00:16:36.800 --> 00:17:05.730
+e Documentary Description, tá bom? Então, eu estou trocando o nome e a descrição da minha categoria. Ele vai garantir que o status code é 204 no Contents. Inclusive, ele tá até fazendo as duas coisas, né? Que ele viu que em outro teste eu fiz essas duas coisas, pelo Get e pelo List. Mas não precisa não, gente. Pode só fazer aqui pelo Get. Inclusive, eu vou fazer algo diferente. Eu não vou só fazer diretamente igual, igual. Eu vou fazer o seguinte. Eu vou fazer Expected Category
+
+48
+00:17:07.470 --> 00:17:11.430
+O melhor save de categoria. Desculpa, update de categoria.
+
+49
+00:17:13.690 --> 00:17:38.030
+igual a categoria. Por quê? Porque eu não quero só verificar a igualdade entre duas entidades categorias. Porque se eu fizer isso, se apenas o id for igual, ele já vai dar true. E isso eu sei que vai ser porque eu tô pegando justamente a mesma categoria do banco. Eu quero ver que os atributos dela realmente são iguais. Então, isso só pra lembrar, deixa eu abrir aqui o meu category. Lembra que a gente fez o equals assim?
+
+50
+00:17:38.030 --> 00:18:02.090
+A gente só verifica pelo id, então a gente diz que duas entidades são iguais pelo id, mas eu não tô querendo comparar suas duas entidades, eu tô querendo ver que a minha entidade teve seus atributos alterados. Então, pra fazer isso, o que eu faço é updateCategory, então aqui eu crio uma entidade categoria com id, nome, description, isActive igual a true, que é o que eu espero, por exemplo, tá bom?
+
+51
+00:18:02.090 --> 00:18:19.300
+E agora eu faço o quê? Desculpa, eu fiz besteira duas vezes. expectedCategory aqui e aqui é updatedCategory, que vai ser justamente a minha categoria que eu tô buscando do repositório, tá bom? E aí agora sim eu faço o quê?
+
+52
+00:18:20.840 --> 00:18:41.970
+Eu faço que assertUpdatedCategory.id é igual ao expectedCategory.id. E aí os outros atributos, updatedCategory.name é igual ao expectedCategory.name. Pessoal, vamos fazer o seguinte, não vou nem usar esse expectedCategory não. Eu vou só fazer o seguinte, eu vou buscar a minha categoria, tá bom? No banco.
+
+53
+00:18:42.790 --> 00:19:01.460
+Eu busquei ela pelo ID lá da categoria inicial, que é a que eu tinha salvo. Só que agora eu vou fazer o seguinte, eu pego ela pelo ID, para buscar realmente do banco de dados, e verifico que aqui é igual a Documentary. E verifico que o nosso updatedCategory.description
+
+54
+00:19:01.460 --> 00:19:28.270
+igual, igual a Documentary Description e eu só quero garantir também que ela continua sendo ativa, tá bom? Como ativa. Então, eu tinha dado uma volta de comparar uma categoria com a outra, mas acho que fica muito mais claro, na verdade, fazendo assim. Beleza? Principalmente pela questão da igualdade entre duas entidades que é pelo ID e não pelos atributos. Então vamos rodar o nosso teste e você vai ver que ele falhou. Por quê? Olha que interessante. Aqui ele vai mostrar? Não tá mostrando.
+
+55
+00:19:28.270 --> 00:19:53.230
+Mas basicamente porque a gente não está passando o isActive aqui, tá bom? Eu sei disso porque a gente colocou o isActive lá como... como required, né? No nosso serializer. E você pode, se quiser, mais uma vez, pode debugar, por exemplo. Que é uma coisa muito boa de fazer quando você não entende porque um teste está passando. Vamos debugar. Ele vai parar nesse breakpoint aqui. Opa, parou no outro porque eu já tinha colocado, deixa... depois tem que tirar esse cara.
+
+56
+00:19:53.230 --> 00:20:13.360
+Beleza, o response.statusCode é igual a 204, você vê que ela é 400. E aí você pensa, pô, deixa eu ver aqui então qual que é o meu data, response.data, olha só, isActive, this field is required. Então a gente vai parar o nosso debugger e vai vir aqui e vai colocar isActive
+
+57
+00:20:13.360 --> 00:20:30.460
+igual a true, tá bom? E vamos rodar o nosso update. Perfeito, nosso teste está passando como esperado, tá bom? Então eu dei o put aqui, no fim das contas a minha view com o put chamou o nosso execute, mas tem mais um caso que a gente não está tratando aqui, né? Que é
+
+58
+00:20:30.460 --> 00:20:58.050
+e caso a minha categoria não exista. Então, when category does not exist, then return 404, que é o nosso not found. Então, aqui eu não preciso nem do repositório, tá bom? Porque eu vou simplesmente fazer um url, e aqui, acho que a gente já fez isso algumas vezes, né? A gente tem uma url que a gente quer passar um id que não existe, e pra fazer isso é só passar um id genérico, né? Então, a gente vai chamar o uuid4 pra gerar um id aleatório pra gente,
+
+59
+00:20:58.050 --> 00:21:15.900
+Isso já garante pra gente que nunca bateria com nenhum outro identificador. Ainda mais que o nosso repositório aqui estaria vazio, porque não estamos adicionando nada nele. Então eu dou um put. É importante que os nossos dados estejam válidos, senão eu estaria recebendo 400. Então eu passo o documento, descriptions, active, beleza.
+
+60
+00:21:15.900 --> 00:21:37.720
+Só que você vai ver que vai ser um 404. E ele aqui vai dar erro. Por quê? Porque a gente não está tratando essa exceção. Lembra quando eu falei dos erros que acontecem em camadas diferentes e como eles devem ser tratados? Então aqui você vai perceber que a gente tem, se você olhar com atenção, ele aqui está na View, tá bom? Chamou o useCase.execute
+
+61
+00:21:37.720 --> 00:21:58.730
+E dentro desse useCase.execute, no updateCategory.py, que é o nosso useCase, na linha 28, ele deu um RaiseCategoryNotFound. E no fim das contas, a nossa API quebrou, porque a gente não está tratando o CategoryNotFound. Então, a gente precisa tratar essa exceção na nossa View. Então, vamos voltar para a nossa View agora.
+
+62
+00:21:58.730 --> 00:22:25.910
+E quando que isso acontece? É justamente no nosso execute. Então, simplesmente faço um category not found aqui e retorno um 404. Olha que legal! Então, mais uma vez, essa separação de responsabilidade de erros, onde um erro acontece e onde ele é tratado, por exemplo. Então, agora eu acredito que com isso a gente vai finalizar o nosso teste. Está passando. E conseguimos terminar agora a nossa API de atualizar uma categoria.
+

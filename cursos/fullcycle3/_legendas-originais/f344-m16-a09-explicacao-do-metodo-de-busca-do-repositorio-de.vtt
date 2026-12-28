@@ -1,0 +1,1882 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:02.000
+Salve, Deus! Beleza?
+
+2
+00:00:02.000 --> 00:00:04.000
+Continuando essa saga aqui no nosso CodeFlip,
+
+3
+00:00:04.000 --> 00:00:06.000
+faça de mim do catálogo.
+
+4
+00:00:06.000 --> 00:00:08.000
+Agora, vamos ver nessa aula,
+
+5
+00:00:08.000 --> 00:00:10.000
+eu reservei essa aula apenas
+
+6
+00:00:10.000 --> 00:00:12.000
+para a gente poder falar sobre o método
+
+7
+00:00:12.000 --> 00:00:14.000
+de busca do repositório,
+
+8
+00:00:14.000 --> 00:00:16.000
+porque esse método de busca
+
+9
+00:00:16.000 --> 00:00:18.000
+vai envolver relacionamento,
+
+10
+00:00:18.000 --> 00:00:20.000
+e nós vamos conseguir
+
+11
+00:00:20.000 --> 00:00:22.000
+buscar gêneros por nome
+
+12
+00:00:22.000 --> 00:00:24.000
+e por uma coleção
+
+13
+00:00:24.000 --> 00:00:26.000
+de ideas de
+
+14
+00:00:26.000 --> 00:00:28.000
+categorias. Vai ser tudo
+
+15
+00:00:28.000 --> 00:00:30.000
+passado via API.
+
+16
+00:00:30.000 --> 00:00:32.000
+Então,
+
+17
+00:00:32.000 --> 00:00:34.000
+o SQLizing,
+
+18
+00:00:34.000 --> 00:00:36.000
+ele tem
+
+19
+00:00:36.000 --> 00:00:38.000
+aquele método que nós utilizamos
+
+20
+00:00:38.000 --> 00:00:40.000
+lá no repositório
+
+21
+00:00:40.000 --> 00:00:42.000
+de categoria, que ele faz a contagem
+
+22
+00:00:42.000 --> 00:00:44.000
+dos registros, já faz a busca
+
+23
+00:00:44.000 --> 00:00:46.000
+para a gente, mas no
+
+24
+00:00:46.000 --> 00:00:48.000
+momento ele não funciona
+
+25
+00:00:48.000 --> 00:00:50.000
+quando a gente tem relacionados,
+
+26
+00:00:50.000 --> 00:00:52.000
+porque
+
+27
+00:00:52.000 --> 00:00:54.000
+na hora que ele vai fazer a consulta,
+
+28
+00:00:54.000 --> 00:00:56.000
+ele recupera vários registros
+
+29
+00:00:56.000 --> 00:00:58.000
+ali, e registros
+
+30
+00:00:58.000 --> 00:01:00.000
+duplicados, que acaba acontecendo
+
+31
+00:01:00.000 --> 00:01:02.000
+por conta do join,
+
+32
+00:01:02.000 --> 00:01:04.000
+ele não consegue
+
+33
+00:01:04.000 --> 00:01:06.000
+separar essas
+
+34
+00:01:06.000 --> 00:01:08.000
+duplicações. E aí, a gente acaba
+
+35
+00:01:08.000 --> 00:01:10.000
+tendo um resultado ali com
+
+36
+00:01:10.000 --> 00:01:12.000
+os registros duplicados,
+
+37
+00:01:12.000 --> 00:01:14.000
+a contagem também com isso duplicado,
+
+38
+00:01:14.000 --> 00:01:16.000
+e acaba tendo
+
+39
+00:01:16.000 --> 00:01:18.000
+resultado errado. Então,
+
+40
+00:01:18.000 --> 00:01:20.000
+eu fiz uma implementação específica.
+
+41
+00:01:20.000 --> 00:01:22.000
+Então, lembrando aqui,
+
+42
+00:01:22.000 --> 00:01:24.000
+deixa eu pegar o repositório
+
+43
+00:01:24.000 --> 00:01:26.000
+categoria
+
+44
+00:01:26.000 --> 00:01:28.000
+SQLizing,
+
+45
+00:01:30.000 --> 00:01:32.000
+só pra gente
+
+46
+00:01:32.000 --> 00:01:34.000
+poder refrescar a memória,
+
+47
+00:01:34.000 --> 00:01:36.000
+o findAndCountAll,
+
+48
+00:01:36.000 --> 00:01:38.000
+ele é o método
+
+49
+00:01:38.000 --> 00:01:40.000
+que já nos ajuda a fazer tudo isso.
+
+50
+00:01:40.000 --> 00:01:42.000
+Mas,
+
+51
+00:01:42.000 --> 00:01:44.000
+pra gente ter
+
+52
+00:01:44.000 --> 00:01:46.000
+o join,
+
+53
+00:01:46.000 --> 00:01:48.000
+ele deveria funcionar com
+
+54
+00:01:48.000 --> 00:01:50.000
+o DistinctIgualTrue,
+
+55
+00:01:50.000 --> 00:01:52.000
+pode ser que em versões
+
+56
+00:01:52.000 --> 00:01:54.000
+futuras
+
+57
+00:01:54.000 --> 00:01:56.000
+isso aqui já esteja corrigido,
+
+58
+00:01:56.000 --> 00:01:58.000
+mas no momento, a versão que eu usei
+
+59
+00:01:58.000 --> 00:02:00.000
+não estava. Então, a gente tem
+
+60
+00:02:00.000 --> 00:02:02.000
+que agora, não tem como,
+
+61
+00:02:02.000 --> 00:02:04.000
+aquela preguiça da gente usar
+
+62
+00:02:04.000 --> 00:02:06.000
+o R.M. acabou. A gente
+
+63
+00:02:06.000 --> 00:02:08.000
+tem que mostrar o conhecimento de SQL
+
+64
+00:02:08.000 --> 00:02:10.000
+na prática.
+
+65
+00:02:10.000 --> 00:02:12.000
+Então, eu vou acabar
+
+66
+00:02:12.000 --> 00:02:14.000
+fazendo aqui o seguinte nessa aula,
+
+67
+00:02:14.000 --> 00:02:16.000
+vamos pegar
+
+68
+00:02:16.000 --> 00:02:18.000
+o método de busca,
+
+69
+00:02:18.000 --> 00:02:20.000
+então a gente só vai,
+
+70
+00:02:20.000 --> 00:02:22.000
+se eu colocar aqui um only,
+
+71
+00:02:22.000 --> 00:02:24.000
+ele tem que lembrar de tirar,
+
+72
+00:02:24.000 --> 00:02:26.000
+aí ele só vai executar esses
+
+73
+00:02:26.000 --> 00:02:28.000
+carinhas aqui, e
+
+74
+00:02:28.000 --> 00:02:30.000
+nós podemos
+
+75
+00:02:30.000 --> 00:02:32.000
+colocar um login
+
+76
+00:02:32.000 --> 00:02:34.000
+GuaTrue, que é importante ver,
+
+77
+00:02:34.000 --> 00:02:36.000
+entender ali o que ele está
+
+78
+00:02:36.000 --> 00:02:38.000
+fazendo por debaixo dos panos.
+
+79
+00:02:38.000 --> 00:02:40.000
+Na verdade, em vez de colocar o
+
+80
+00:02:40.000 --> 00:02:42.000
+only aqui, vou colocar
+
+81
+00:02:42.000 --> 00:02:44.000
+o only aqui.
+
+82
+00:02:44.000 --> 00:02:46.000
+Show de bola.
+
+83
+00:02:46.000 --> 00:02:48.000
+Então, vamos
+
+84
+00:02:48.000 --> 00:02:50.000
+dar uma olhadinha, quando eu estou fazendo
+
+85
+00:02:50.000 --> 00:02:52.000
+esse teste, aquele velho teste
+
+86
+00:02:52.000 --> 00:02:54.000
+que, se eu não passar nada
+
+87
+00:02:54.000 --> 00:02:56.000
+para o
+
+88
+00:02:56.000 --> 00:02:58.000
+meu search params, está usando o
+
+89
+00:02:58.000 --> 00:03:00.000
+método estático create,
+
+90
+00:03:00.000 --> 00:03:02.000
+ele vai ter que ordenar pelo create
+
+91
+00:03:02.000 --> 00:03:04.000
+the app. Então, não estou filtrando por nada,
+
+92
+00:03:04.000 --> 00:03:06.000
+ele vai ter que pegar a página 1,
+
+93
+00:03:06.000 --> 00:03:08.000
+o per page, o número de vezes
+
+94
+00:03:08.000 --> 00:03:10.000
+por página é 15, se eu não estou enganado,
+
+95
+00:03:10.000 --> 00:03:12.000
+é o padrão, está aqui, 15.
+
+96
+00:03:12.000 --> 00:03:14.000
+E a ordenação
+
+97
+00:03:14.000 --> 00:03:16.000
+create the app.
+
+98
+00:03:16.000 --> 00:03:18.000
+Então, vamos lá.
+
+99
+00:03:18.000 --> 00:03:20.000
+Na hora que ele vai fazer a
+
+100
+00:03:20.000 --> 00:03:22.000
+busca,
+
+101
+00:03:24.000 --> 00:03:26.000
+vamos começar de onde ele está criando aqui.
+
+102
+00:03:26.000 --> 00:03:28.000
+Ele criou a tabela de categoria,
+
+103
+00:03:28.000 --> 00:03:30.000
+criou a tabela
+
+104
+00:03:30.000 --> 00:03:32.000
+intermediária, ele apivou,
+
+105
+00:03:32.000 --> 00:03:34.000
+fez o insert
+
+106
+00:03:34.000 --> 00:03:36.000
+das categorias,
+
+107
+00:03:36.000 --> 00:03:38.000
+e fez o insert dos gêneros.
+
+108
+00:03:38.000 --> 00:03:40.000
+E aqui a gente está pedindo
+
+109
+00:03:40.000 --> 00:03:42.000
+para poder fazer a criação de 3
+
+110
+00:03:42.000 --> 00:03:44.000
+categorias e 16 gêneros.
+
+111
+00:03:44.000 --> 00:03:46.000
+Então, nós temos muitas coisas.
+
+112
+00:03:46.000 --> 00:03:48.000
+No caso dos gêneros, é um
+
+113
+00:03:48.000 --> 00:03:50.000
+insert só que está acontecendo.
+
+114
+00:03:50.000 --> 00:03:52.000
+Aí depois ele faz o insert
+
+115
+00:03:52.000 --> 00:03:54.000
+na tabela apivou, com os
+
+116
+00:03:54.000 --> 00:03:56.000
+relacionados.
+
+117
+00:03:56.000 --> 00:03:58.000
+Aqui que figura o primeiro
+
+118
+00:03:58.000 --> 00:04:00.000
+problema daquele método padrão
+
+119
+00:04:00.000 --> 00:04:02.000
+do SQLite.
+
+120
+00:04:02.000 --> 00:04:04.000
+Para a gente poder fazer paginação,
+
+121
+00:04:04.000 --> 00:04:06.000
+eu tenho que conseguir
+
+122
+00:04:06.000 --> 00:04:08.000
+contar
+
+123
+00:04:08.000 --> 00:04:10.000
+o número de registros
+
+124
+00:04:10.000 --> 00:04:12.000
+totais.
+
+125
+00:04:14.000 --> 00:04:16.000
+Eu vou pegar apenas 15,
+
+126
+00:04:16.000 --> 00:04:18.000
+mas eu posso ter muito mais que 15.
+
+127
+00:04:18.000 --> 00:04:20.000
+Então,
+
+128
+00:04:20.000 --> 00:04:22.000
+aqui seria o cenário,
+
+129
+00:04:22.000 --> 00:04:24.000
+aqui na verdade aquele método
+
+130
+00:04:24.000 --> 00:04:26.000
+do SQLite daria certo,
+
+131
+00:04:26.000 --> 00:04:28.000
+porque a gente não está passando nenhum ID
+
+132
+00:04:28.000 --> 00:04:30.000
+de categoria para poder filtrar.
+
+133
+00:04:30.000 --> 00:04:32.000
+Mas é aqui que ele não consegue
+
+134
+00:04:32.000 --> 00:04:34.000
+trabalhar com o distinct,
+
+135
+00:04:34.000 --> 00:04:36.000
+porque eu já estou aplicando ele
+
+136
+00:04:36.000 --> 00:04:38.000
+por padrão.
+
+137
+00:04:38.000 --> 00:04:40.000
+Eu estou contando o ID
+
+138
+00:04:40.000 --> 00:04:42.000
+de gênero
+
+139
+00:04:42.000 --> 00:04:44.000
+da tabela de gêneros.
+
+140
+00:04:44.000 --> 00:04:46.000
+Na verdade, como eu não estou filtrando nada,
+
+141
+00:04:46.000 --> 00:04:48.000
+estou consultando todo mundo.
+
+142
+00:04:48.000 --> 00:04:50.000
+Então, é a contagem de todos.
+
+143
+00:04:50.000 --> 00:04:52.000
+Aí depois, quando eu contei todos,
+
+144
+00:04:52.000 --> 00:04:54.000
+aí eu estou
+
+145
+00:04:54.000 --> 00:04:56.000
+selecionando,
+
+146
+00:04:56.000 --> 00:04:58.000
+também com o distinct aqui,
+
+147
+00:04:58.000 --> 00:05:00.000
+que depois vai ter um caso
+
+148
+00:05:00.000 --> 00:05:02.000
+relacionamento lá.
+
+149
+00:05:02.000 --> 00:05:04.000
+Estou selecionando
+
+150
+00:05:04.000 --> 00:05:06.000
+o ID e o
+
+151
+00:05:06.000 --> 00:05:08.000
+createdAt apenas aqui por conta da questão
+
+152
+00:05:08.000 --> 00:05:10.000
+da ordenação.
+
+153
+00:05:10.000 --> 00:05:12.000
+Ele está ordenado por desking.
+
+154
+00:05:12.000 --> 00:05:14.000
+E nós vamos pegar 15 registros,
+
+155
+00:05:14.000 --> 00:05:16.000
+começando do 0,
+
+156
+00:05:16.000 --> 00:05:18.000
+que o offset é 0.
+
+157
+00:05:18.000 --> 00:05:20.000
+Aí uma vez que eu tenho a contagem
+
+158
+00:05:20.000 --> 00:05:22.000
+e que eu sei aqui somente
+
+159
+00:05:22.000 --> 00:05:24.000
+o ID e o createdAt,
+
+160
+00:05:24.000 --> 00:05:26.000
+eu faço uma consulta
+
+161
+00:05:26.000 --> 00:05:28.000
+com o SQLite
+
+162
+00:05:28.000 --> 00:05:30.000
+para ele poder me dar os dados
+
+163
+00:05:30.000 --> 00:05:32.000
+consolidados. Então, essa consulta aqui
+
+164
+00:05:32.000 --> 00:05:34.000
+é apenas para a gente poder gerar uma espécie de um índice.
+
+165
+00:05:34.000 --> 00:05:36.000
+Aí depois,
+
+166
+00:05:36.000 --> 00:05:38.000
+eu vou fazer ali
+
+167
+00:05:38.000 --> 00:05:40.000
+a consulta, e aí
+
+168
+00:05:40.000 --> 00:05:42.000
+ele vai
+
+169
+00:05:42.000 --> 00:05:44.000
+pegar
+
+170
+00:05:44.000 --> 00:05:46.000
+todos os dados. Para mim, são esses dados
+
+171
+00:05:46.000 --> 00:05:48.000
+que vão ser consolidados e vão ser
+
+172
+00:05:48.000 --> 00:05:50.000
+posicionados com o model.
+
+173
+00:05:50.000 --> 00:05:52.000
+Eu queria mostrar as
+
+174
+00:05:52.000 --> 00:05:54.000
+carries antes, porque tem
+
+175
+00:05:54.000 --> 00:05:56.000
+muito mais código do que carry.
+
+176
+00:05:56.000 --> 00:05:58.000
+Então, como a gente não
+
+177
+00:05:58.000 --> 00:06:00.000
+vai trabalhar com aquele método ali,
+
+178
+00:06:00.000 --> 00:06:02.000
+a consulta fica um pouco maior.
+
+179
+00:06:02.000 --> 00:06:04.000
+Vamos ver
+
+180
+00:06:04.000 --> 00:06:06.000
+aqui como ficou a consulta. Vamos entender
+
+181
+00:06:06.000 --> 00:06:08.000
+a ideia e o código. Você pode estudar
+
+182
+00:06:08.000 --> 00:06:10.000
+bastante. É muito interessante estudar
+
+183
+00:06:10.000 --> 00:06:12.000
+essa lógica aqui, se você ainda
+
+184
+00:06:12.000 --> 00:06:14.000
+fica um pouco capengando
+
+185
+00:06:14.000 --> 00:06:16.000
+com fazer na mão
+
+186
+00:06:16.000 --> 00:06:18.000
+essa questão de paginação. Então, a gente define
+
+187
+00:06:18.000 --> 00:06:20.000
+ali o offset e o limite.
+
+188
+00:06:20.000 --> 00:06:22.000
+E aqui em cima, são variáveis
+
+189
+00:06:22.000 --> 00:06:24.000
+que a gente vai trabalhar com.
+
+190
+00:06:24.000 --> 00:06:26.000
+Já que eu não consigo trabalhar
+
+191
+00:06:26.000 --> 00:06:28.000
+diretamente
+
+192
+00:06:28.000 --> 00:06:30.000
+com o carryBuilder orientado
+
+193
+00:06:30.000 --> 00:06:32.000
+ao objeto do Cicolase, nós vamos precisar de fazer
+
+194
+00:06:32.000 --> 00:06:34.000
+carries manuais. Então,
+
+195
+00:06:34.000 --> 00:06:36.000
+eu vou pegar
+
+196
+00:06:38.000 --> 00:06:40.000
+a instância, a classe
+
+197
+00:06:40.000 --> 00:06:42.000
+ali da tabela Pivot, para poder
+
+198
+00:06:42.000 --> 00:06:44.000
+pegar o nome da tabela.
+
+199
+00:06:44.000 --> 00:06:46.000
+E é bom a gente generalizar
+
+200
+00:06:46.000 --> 00:06:48.000
+aqui que, o quanto menos
+
+201
+00:06:48.000 --> 00:06:50.000
+a gente ficar utilizando
+
+202
+00:06:50.000 --> 00:06:52.000
+os nomes diretos, se esses nomes mudarem
+
+203
+00:06:52.000 --> 00:06:54.000
+depois, evita que o nosso método
+
+204
+00:06:54.000 --> 00:06:56.000
+tenha refatoração. Então, eu pego o nome da
+
+205
+00:06:56.000 --> 00:06:58.000
+tabela de gênero, do model
+
+206
+00:06:58.000 --> 00:07:00.000
+e o alias
+
+207
+00:07:00.000 --> 00:07:02.000
+aqui, porque a gente vai usar o alias
+
+208
+00:07:02.000 --> 00:07:04.000
+lá no SQL. Beleza. Aí, o próximo passo
+
+209
+00:07:04.000 --> 00:07:06.000
+é definir o WHERE.
+
+210
+00:07:06.000 --> 00:07:08.000
+O nosso objetivo aqui é definir
+
+211
+00:07:08.000 --> 00:07:10.000
+um WHERE no estilo do carryBuilder
+
+212
+00:07:10.000 --> 00:07:12.000
+e também
+
+213
+00:07:12.000 --> 00:07:14.000
+no estilo
+
+214
+00:07:14.000 --> 00:07:16.000
+RAW.
+
+215
+00:07:16.000 --> 00:07:18.000
+Porque tem momentos que a gente vai
+
+216
+00:07:18.000 --> 00:07:20.000
+trabalhar com o carryBuilder
+
+217
+00:07:20.000 --> 00:07:22.000
+e outros com o RAW.
+
+218
+00:07:22.000 --> 00:07:24.000
+Então, eu verifico se tem o nome
+
+219
+00:07:24.000 --> 00:07:26.000
+no meu categories.id
+
+220
+00:07:26.000 --> 00:07:28.000
+Então, se tiver nome, nós vamos fazer
+
+221
+00:07:28.000 --> 00:07:30.000
+aqui o WHERE, vai ficar
+
+222
+00:07:32.000 --> 00:07:34.000
+Eu coloquei um N, porque eu vou usar
+
+223
+00:07:34.000 --> 00:07:36.000
+esse script para ficar cheiando, porque
+
+224
+00:07:36.000 --> 00:07:38.000
+eles vão ter valores diferentes, eu não quero
+
+225
+00:07:38.000 --> 00:07:40.000
+tipar esse cara, então eu coloco
+
+226
+00:07:40.000 --> 00:07:42.000
+vai ser qualquer coisa ali dentro
+
+227
+00:07:42.000 --> 00:07:44.000
+do N. Se eu tiver o nome
+
+228
+00:07:44.000 --> 00:07:46.000
+então, essa partezinha
+
+229
+00:07:46.000 --> 00:07:48.000
+aqui, vai ser a parte
+
+230
+00:07:50.000 --> 00:07:52.000
+a condição
+
+231
+00:07:52.000 --> 00:07:54.000
+que é para poder usar
+
+232
+00:07:54.000 --> 00:07:56.000
+ali na parte que é o carryBuilder
+
+233
+00:07:56.000 --> 00:07:58.000
+orientado ao objeto, que eu tenho o field
+
+234
+00:07:58.000 --> 00:08:00.000
+que é o nome com o WHERE LIKE
+
+235
+00:08:00.000 --> 00:08:02.000
+que está definido aqui.
+
+236
+00:08:02.000 --> 00:08:04.000
+Mas aí, eu tenho
+
+237
+00:08:04.000 --> 00:08:06.000
+a RAW condition
+
+238
+00:08:06.000 --> 00:08:08.000
+que é o LIKE com
+
+239
+00:08:08.000 --> 00:08:10.000
+um tokenzinho
+
+240
+00:08:10.000 --> 00:08:12.000
+que depois vai ser preenchido, aqueles velhos parâmetros
+
+241
+00:08:12.000 --> 00:08:14.000
+quando a gente está prendendo SQL lá
+
+242
+00:08:14.000 --> 00:08:16.000
+para não fazer a SQL injection.
+
+243
+00:08:16.000 --> 00:08:18.000
+Então, depois a gente vai pegar
+
+244
+00:08:18.000 --> 00:08:20.000
+o valor e jogar
+
+245
+00:08:20.000 --> 00:08:22.000
+para cá, passar para o SQLite
+
+246
+00:08:22.000 --> 00:08:24.000
+para ele poder fazer
+
+247
+00:08:24.000 --> 00:08:26.000
+o posicionamento. A mesma coisa
+
+248
+00:08:26.000 --> 00:08:28.000
+para o CategoryId, mas aqui como a gente está
+
+249
+00:08:28.000 --> 00:08:30.000
+trabalhando com relacionamento, vai ficar nesse
+
+250
+00:08:30.000 --> 00:08:32.000
+formato aqui
+
+251
+00:08:34.000 --> 00:08:36.000
+e vai ser um
+
+252
+00:08:36.000 --> 00:08:38.000
+WHERE IN, que aqui vai ser uma
+
+253
+00:08:38.000 --> 00:08:40.000
+coleção de strings
+
+254
+00:08:40.000 --> 00:08:42.000
+dos IDs. E a
+
+255
+00:08:42.000 --> 00:08:44.000
+RAW condition ali com WHERE IN.
+
+256
+00:08:44.000 --> 00:08:46.000
+Beleza.
+
+257
+00:08:46.000 --> 00:08:48.000
+Aí eu defino já o OTHER BY
+
+258
+00:08:48.000 --> 00:08:50.000
+Se eu tiver o SORT, se o SORT estiver
+
+259
+00:08:50.000 --> 00:08:52.000
+incluso lá naquela listinha lá que vai ter
+
+260
+00:08:52.000 --> 00:08:54.000
+o NAME e o CREATED AT, então
+
+261
+00:08:54.000 --> 00:08:56.000
+aplicamos aquele formato SORT
+
+262
+00:08:58.000 --> 00:09:00.000
+Caso contrário, a gente vai
+
+263
+00:09:00.000 --> 00:09:02.000
+fazer a ordenação
+
+264
+00:09:02.000 --> 00:09:04.000
+por
+
+265
+00:09:04.000 --> 00:09:06.000
+de forma decrescente com CREATED AT
+
+266
+00:09:06.000 --> 00:09:08.000
+Então, aqui eu estou passando, inclusive, de forma
+
+267
+00:09:08.000 --> 00:09:10.000
+RAW. A primeira coisa é contar.
+
+268
+00:09:10.000 --> 00:09:12.000
+Então, tem que aplicar o
+
+269
+00:09:12.000 --> 00:09:14.000
+DISTINCT na minha CARRY, como a gente viu lá
+
+270
+00:09:14.000 --> 00:09:16.000
+e como
+
+271
+00:09:16.000 --> 00:09:18.000
+se a gente estiver filtrando
+
+272
+00:09:18.000 --> 00:09:20.000
+com CategoryId
+
+273
+00:09:20.000 --> 00:09:22.000
+eu vou ter que contar
+
+274
+00:09:22.000 --> 00:09:24.000
+baseado no filtro
+
+275
+00:09:24.000 --> 00:09:26.000
+para poder filtrar
+
+276
+00:09:26.000 --> 00:09:28.000
+com a tabela Pivot ali, eu tenho que passar o CategoryId
+
+277
+00:09:28.000 --> 00:09:30.000
+Então, aqui apenas para não fazer um IF
+
+278
+00:09:30.000 --> 00:09:32.000
+a gente seleciona
+
+279
+00:09:32.000 --> 00:09:34.000
+aqui, se tem alguma coisa no filtro
+
+280
+00:09:34.000 --> 00:09:36.000
+ele vai incluir o INCLUDE
+
+281
+00:09:36.000 --> 00:09:38.000
+CategoryId. Esses patterns do
+
+282
+00:09:38.000 --> 00:09:40.000
+JavaScript, eles ajudam demais. Então, no final
+
+283
+00:09:40.000 --> 00:09:42.000
+das contas, se tiver
+
+284
+00:09:42.000 --> 00:09:44.000
+a gente vai ter aqui
+
+285
+00:09:44.000 --> 00:09:46.000
+o CategoryId
+
+286
+00:09:46.000 --> 00:09:48.000
+Caso contrário, vai ter um INCLUDE
+
+287
+00:09:48.000 --> 00:09:50.000
+vazio, vai ter nada
+
+288
+00:09:50.000 --> 00:09:52.000
+que não vai fazer a questão
+
+289
+00:09:52.000 --> 00:09:54.000
+do relacionamento. Aí, aqui
+
+290
+00:09:54.000 --> 00:09:56.000
+nós encabeçamos o USUERS
+
+291
+00:09:56.000 --> 00:09:58.000
+São duas clauses
+
+292
+00:09:58.000 --> 00:10:00.000
+tem que colocar um AND no meio, por isso que
+
+293
+00:10:00.000 --> 00:10:02.000
+tem um OPAND aqui. Então, a gente está
+
+294
+00:10:02.000 --> 00:10:04.000
+trabalhando com o CarryBuilder
+
+295
+00:10:04.000 --> 00:10:06.000
+orientado ao objeto. O modo de transação está
+
+296
+00:10:06.000 --> 00:10:08.000
+aqui. Então, a gente já contou
+
+297
+00:10:08.000 --> 00:10:10.000
+e guardou aqui. Agora
+
+298
+00:10:10.000 --> 00:10:12.000
+eu quero fazer aqui a CARRY
+
+299
+00:10:12.000 --> 00:10:14.000
+que vai gerar aquele índice lá
+
+300
+00:10:14.000 --> 00:10:16.000
+que vai ter o ID dos gêneros, que eu vou selecionar
+
+301
+00:10:16.000 --> 00:10:18.000
+depois
+
+302
+00:10:18.000 --> 00:10:20.000
+e eu CREATE a DIET
+
+303
+00:10:20.000 --> 00:10:22.000
+ou a tabela, ou a coluna que eu quero
+
+304
+00:10:22.000 --> 00:10:24.000
+ordenar, porque se eu faço assim
+
+305
+00:10:24.000 --> 00:10:26.000
+SELECT
+
+306
+00:10:26.000 --> 00:10:28.000
+etc, etc
+
+307
+00:10:30.000 --> 00:10:32.000
+e eu coloco ORDER BY
+
+308
+00:10:32.000 --> 00:10:34.000
+NAME
+
+309
+00:10:34.000 --> 00:10:36.000
+a maioria dos bancos de dados tradicionais
+
+310
+00:10:36.000 --> 00:10:38.000
+são assim, mas se você
+
+311
+00:10:38.000 --> 00:10:40.000
+está selecionando, se você quer
+
+312
+00:10:40.000 --> 00:10:42.000
+fazer a ordenação por nome e você não
+
+313
+00:10:42.000 --> 00:10:44.000
+coloca o NAME aqui no SELECT
+
+314
+00:10:44.000 --> 00:10:46.000
+ele vai dar o erro. Tem até como
+
+315
+00:10:46.000 --> 00:10:48.000
+desabilitar isso, mas aí já
+
+316
+00:10:48.000 --> 00:10:50.000
+envolve outras questões de performance
+
+317
+00:10:50.000 --> 00:10:52.000
+de segurança e tal
+
+318
+00:10:52.000 --> 00:10:54.000
+então, se eu estiver selecionando por nome
+
+319
+00:10:54.000 --> 00:10:56.000
+tem que colocar o nome ali
+
+320
+00:10:56.000 --> 00:10:58.000
+se eu estiver ordenando
+
+321
+00:10:58.000 --> 00:11:00.000
+pelo CREATE a DIET, tem que estar
+
+322
+00:11:00.000 --> 00:11:02.000
+no SELECT. Então, por isso que eu estou
+
+323
+00:11:02.000 --> 00:11:04.000
+até pegando aqui
+
+324
+00:11:04.000 --> 00:11:06.000
+extraindo qual é a coluna que eu quero ordenar
+
+325
+00:11:06.000 --> 00:11:08.000
+para poder acrescentar. Qual é a coluna?
+
+326
+00:11:08.000 --> 00:11:10.000
+acrescenta ela aqui no SELECT
+
+327
+00:11:10.000 --> 00:11:12.000
+então, está vendo o ALIAS
+
+328
+00:11:12.000 --> 00:11:14.000
+que é o nome
+
+329
+00:11:14.000 --> 00:11:16.000
+da tabela, ALIAS
+
+330
+00:11:16.000 --> 00:11:18.000
+então SELECT DISTINCT, isso aqui é um array
+
+331
+00:11:18.000 --> 00:11:20.000
+para poder depois juntar
+
+332
+00:11:20.000 --> 00:11:22.000
+ficar mais fácil de trabalhar
+
+333
+00:11:22.000 --> 00:11:24.000
+se eu tiver o filtro
+
+334
+00:11:26.000 --> 00:11:28.000
+por categorizar ID, tem que fazer o INNERJOIN
+
+335
+00:11:28.000 --> 00:11:30.000
+então faço o INNERJOIN
+
+336
+00:11:30.000 --> 00:11:32.000
+com a tabela PIVOT
+
+337
+00:11:34.000 --> 00:11:36.000
+aí o WHERE, verifica se tem alguma coisa
+
+338
+00:11:36.000 --> 00:11:38.000
+aí aqui como é um HAUL
+
+339
+00:11:38.000 --> 00:11:40.000
+eu estou adicionando um END para poder fazer
+
+340
+00:11:40.000 --> 00:11:42.000
+a concatenação, então isso aqui
+
+341
+00:11:42.000 --> 00:11:44.000
+é apenas lógica de programação
+
+342
+00:11:44.000 --> 00:11:46.000
+aí tem o OTHER BY, o LIMIT
+
+343
+00:11:46.000 --> 00:11:48.000
+e o OFFSET. Aí aqui nós
+
+344
+00:11:48.000 --> 00:11:50.000
+selecionamos então os
+
+345
+00:11:50.000 --> 00:11:52.000
+o nosso índice
+
+346
+00:11:52.000 --> 00:11:54.000
+para saber o que eu vou selecionar de fato
+
+347
+00:11:54.000 --> 00:11:56.000
+então utilizo ali o
+
+348
+00:11:56.000 --> 00:11:58.000
+CARRY HAUL do SQLite
+
+349
+00:11:58.000 --> 00:12:00.000
+com os REPLACEMENTS
+
+350
+00:12:00.000 --> 00:12:02.000
+a gente acaba adicionando aqui
+
+351
+00:12:02.000 --> 00:12:06.000
+os valores nos
+
+352
+00:12:06.000 --> 00:12:08.000
+parâmetros, aqui a gente
+
+353
+00:12:08.000 --> 00:12:10.000
+está usando o ROW CONDITION
+
+354
+00:12:12.000 --> 00:12:14.000
+aqui tem o TRANSACTION
+
+355
+00:12:14.000 --> 00:12:16.000
+também, selecionei quais
+
+356
+00:12:16.000 --> 00:12:18.000
+gêneros eu quero. Então agora
+
+357
+00:12:18.000 --> 00:12:20.000
+chegou a hora de selecionar com tudo que a gente
+
+358
+00:12:20.000 --> 00:12:22.000
+precisa, então vou fazer um FIND ALL
+
+359
+00:12:22.000 --> 00:12:24.000
+onde os IDs que foram
+
+360
+00:12:24.000 --> 00:12:26.000
+selecionados aqui
+
+361
+00:12:26.000 --> 00:12:28.000
+incluindo
+
+362
+00:12:28.000 --> 00:12:30.000
+a tabela PIVOT
+
+363
+00:12:30.000 --> 00:12:32.000
+fazendo o OTHER BY
+
+364
+00:12:32.000 --> 00:12:34.000
+com literal A
+
+365
+00:12:34.000 --> 00:12:36.000
+por conta da questão do BINARY
+
+366
+00:12:36.000 --> 00:12:38.000
+e aí o TRANSACTION no final
+
+367
+00:12:38.000 --> 00:12:40.000
+das contas passa-se a
+
+368
+00:12:40.000 --> 00:12:42.000
+o resultado
+
+369
+00:12:42.000 --> 00:12:44.000
+vamos dar
+
+370
+00:12:44.000 --> 00:12:46.000
+uma olhadinha agora no
+
+371
+00:12:46.000 --> 00:12:48.000
+outro teste
+
+372
+00:12:48.000 --> 00:12:50.000
+que vai ser o teste que vai usar
+
+373
+00:12:50.000 --> 00:12:52.000
+quero filtrar
+
+374
+00:12:52.000 --> 00:12:54.000
+vamos ver primeiro por nome aqui
+
+375
+00:12:56.000 --> 00:12:58.000
+as CARRIES
+
+376
+00:12:58.000 --> 00:13:00.000
+que são executadas
+
+377
+00:13:00.000 --> 00:13:02.000
+chegou aqui no final
+
+378
+00:13:04.000 --> 00:13:06.000
+ele vai fazer o COUNT
+
+379
+00:13:06.000 --> 00:13:08.000
+mas agora ele aplica ali o LIKE
+
+380
+00:13:08.000 --> 00:13:10.000
+com o parâmetro
+
+381
+00:13:10.000 --> 00:13:12.000
+TEST
+
+382
+00:13:12.000 --> 00:13:14.000
+aí depois eu seleciono
+
+383
+00:13:14.000 --> 00:13:16.000
+o meu índice
+
+384
+00:13:18.000 --> 00:13:20.000
+aqui não vai ter
+
+385
+00:13:20.000 --> 00:13:22.000
+nenhuma seleção de duplicados
+
+386
+00:13:22.000 --> 00:13:24.000
+mas sempre eu estou
+
+387
+00:13:24.000 --> 00:13:26.000
+aplicando ele
+
+388
+00:13:26.000 --> 00:13:28.000
+aqui eu seleciono o meu índice
+
+389
+00:13:28.000 --> 00:13:30.000
+e depois seleciono
+
+390
+00:13:30.000 --> 00:13:32.000
+os registros que tem que ser consultados
+
+391
+00:13:32.000 --> 00:13:34.000
+aí a questão
+
+392
+00:13:34.000 --> 00:13:36.000
+vai ser justamente quando tem relacionamento
+
+393
+00:13:36.000 --> 00:13:38.000
+só para vocês poderem olhar aqui
+
+394
+00:13:38.000 --> 00:13:40.000
+a questão da filtragem
+
+395
+00:13:40.000 --> 00:13:42.000
+por nome, estou criando
+
+396
+00:13:42.000 --> 00:13:44.000
+3 categorias adicionando aqui nos meus
+
+397
+00:13:44.000 --> 00:13:46.000
+gêneros, a lógica
+
+398
+00:13:46.000 --> 00:13:48.000
+de filtragem por nome é a mesma, estou passando
+
+399
+00:13:48.000 --> 00:13:50.000
+aquele teste, aí tem o teste com maiúsculo
+
+400
+00:13:50.000 --> 00:13:52.000
+e tal
+
+401
+00:13:52.000 --> 00:13:54.000
+depois a gente faz ali
+
+402
+00:13:54.000 --> 00:13:56.000
+a averiguação
+
+403
+00:13:56.000 --> 00:13:58.000
+eu estou usando sempre o ArrayContainer
+
+404
+00:13:58.000 --> 00:14:00.000
+porque eu não sei a ordem que pode vir
+
+405
+00:14:00.000 --> 00:14:02.000
+essas categorias, as vezes o SQLite
+
+406
+00:14:02.000 --> 00:14:04.000
+pode consultar
+
+407
+00:14:04.000 --> 00:14:06.000
+de uma forma
+
+408
+00:14:06.000 --> 00:14:08.000
+mas quer consultar de outra
+
+409
+00:14:08.000 --> 00:14:10.000
+mas o que é o legal é aqui
+
+410
+00:14:10.000 --> 00:14:12.000
+vou colocar só
+
+411
+00:14:12.000 --> 00:14:14.000
+tirei o ONLY daqui de cima
+
+412
+00:14:16.000 --> 00:14:18.000
+acho que eu tirei
+
+413
+00:14:20.000 --> 00:14:22.000
+vamos ver aqui
+
+414
+00:14:22.000 --> 00:14:24.000
+tem o SELECT COUNT
+
+415
+00:14:24.000 --> 00:14:26.000
+aqui
+
+416
+00:14:26.000 --> 00:14:28.000
+então quando eu faço esse SELECT
+
+417
+00:14:28.000 --> 00:14:30.000
+aqui
+
+418
+00:14:30.000 --> 00:14:32.000
+deixa eu salvar de novo
+
+419
+00:14:32.000 --> 00:14:34.000
+eu perdi
+
+420
+00:14:34.000 --> 00:14:36.000
+o fio da miada aqui
+
+421
+00:14:42.000 --> 00:14:44.000
+está aqui o COUNT
+
+422
+00:14:46.000 --> 00:14:48.000
+na hora que eu faço
+
+423
+00:14:48.000 --> 00:14:50.000
+o COUNT
+
+424
+00:14:50.000 --> 00:14:52.000
+que eu estou pesquisando somente por um
+
+425
+00:14:52.000 --> 00:14:54.000
+categoria ID
+
+426
+00:14:54.000 --> 00:14:56.000
+quando a gente está fazendo um JOIN
+
+427
+00:14:58.000 --> 00:15:00.000
+ele vai ter registros duplicados
+
+428
+00:15:00.000 --> 00:15:02.000
+não tem o que fazer
+
+429
+00:15:02.000 --> 00:15:04.000
+porque
+
+430
+00:15:04.000 --> 00:15:06.000
+na hora que eu estiver
+
+431
+00:15:06.000 --> 00:15:08.000
+consultando aquele gênero
+
+432
+00:15:08.000 --> 00:15:10.000
+se ele estiver relacionado com mais de um
+
+433
+00:15:10.000 --> 00:15:12.000
+ele vai acabar vindo
+
+434
+00:15:12.000 --> 00:15:14.000
+e
+
+435
+00:15:14.000 --> 00:15:16.000
+a gente só quer
+
+436
+00:15:16.000 --> 00:15:18.000
+por isso que eu estou selecionando aqui apenas o ID
+
+437
+00:15:18.000 --> 00:15:20.000
+do gênero
+
+438
+00:15:20.000 --> 00:15:22.000
+com o DISTINCT
+
+439
+00:15:22.000 --> 00:15:24.000
+porque ele vai vir duplicado, a gente só vai contar
+
+440
+00:15:24.000 --> 00:15:26.000
+os únicos
+
+441
+00:15:26.000 --> 00:15:28.000
+aqui também na hora
+
+442
+00:15:28.000 --> 00:15:30.000
+de fazer o índice, por isso que eu estou selecionando
+
+443
+00:15:30.000 --> 00:15:32.000
+somente o ID do gênero
+
+444
+00:15:32.000 --> 00:15:34.000
+com o seu CREATED AT
+
+445
+00:15:34.000 --> 00:15:36.000
+mas obviamente lá com ERR
+
+446
+00:15:36.000 --> 00:15:38.000
+e aqui aplicando o DISTINCT vai tirar os
+
+447
+00:15:38.000 --> 00:15:40.000
+duplicados fora e depois faz a seleção
+
+448
+00:15:40.000 --> 00:15:42.000
+tá
+
+449
+00:15:42.000 --> 00:15:44.000
+então deixa eu ver
+
+450
+00:15:44.000 --> 00:15:46.000
+possíveis ONLY que eu tenha colocado aqui
+
+451
+00:15:46.000 --> 00:15:48.000
+só tem esse
+
+452
+00:15:48.000 --> 00:15:50.000
+beleza, vamos garantir
+
+453
+00:15:50.000 --> 00:15:52.000
+que estão todos os nossos testes
+
+454
+00:15:52.000 --> 00:15:54.000
+passando
+
+455
+00:15:54.000 --> 00:15:56.000
+show de bola
+
+456
+00:15:56.000 --> 00:15:58.000
+então está tudo passando aqui pessoal
+
+457
+00:15:58.000 --> 00:16:00.000
+a gente fechou essa parte de repositório
+
+458
+00:16:00.000 --> 00:16:02.000
+de gênero
+
+459
+00:16:02.000 --> 00:16:04.000
+houveram
+
+460
+00:16:04.000 --> 00:16:06.000
+várias coisas interessantes
+
+461
+00:16:06.000 --> 00:16:08.000
+aqui, inclusive deixa eu tirar
+
+462
+00:16:08.000 --> 00:16:10.000
+esse
+
+463
+00:16:10.000 --> 00:16:12.000
+login
+
+464
+00:16:12.000 --> 00:16:14.000
+para evitar qualquer surpresa
+
+465
+00:16:14.000 --> 00:16:16.000
+e eu não tenho
+
+466
+00:16:16.000 --> 00:16:18.000
+que ter nenhuma modificação, show de bola
+
+467
+00:16:18.000 --> 00:16:20.000
+agora nós vamos para os
+
+468
+00:16:20.000 --> 00:16:22.000
+use cases de gênero também que nós vamos
+
+469
+00:16:22.000 --> 00:16:24.000
+ter coisas novas lá, então vamos continuar
+
+470
+00:16:24.000 --> 00:16:26.000
+essa saga, é isso aí e até a próxima
+

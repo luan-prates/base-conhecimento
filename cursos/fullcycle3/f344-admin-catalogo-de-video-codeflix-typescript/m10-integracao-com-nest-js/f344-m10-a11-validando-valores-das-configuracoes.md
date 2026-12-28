@@ -1,0 +1,45 @@
+---
+tipo: aula
+curso: "Full Cycle 3.0"
+disciplina: "Admin catalogo de vídeo - Codeflix - Typescript (Back-end)"
+modulo: "Integração com Nest.js"
+aula: 11
+titulo: "Validando valores das configurações"
+duracao: "10:50"
+status: transcrita
+conteudo_id: 11622
+video_id: "8e80cce4-077c-4cac-a54e-17984d632fbf"
+temas: []
+---
+
+# Validando valores das configurações
+
+[Full Cycle 3.0](../../00-full-cycle-3.md) › [Admin catalogo de vídeo - Codeflix - Typescript (Back-end)](../f344-admin-catalogo-de-video-codeflix-typescript.md) › [Integração com Nest.js](f344-m10-integracao-com-nest-js.md)
+
+← [Criando módulo para configuração](../m10-integracao-com-nest-js/f344-m10-a10-criando-modulo-para-configuracao.md) · [Usando ConfigService no módulo Database](../m10-integracao-com-nest-js/f344-m10-a12-usando-configservice-no-modulo-database.md) →
+
+## Transcrição
+
+**[00:00]** Salve, Daz, beleza? Continuando essa saga aqui do nosso CodeSweep, vocês vêm do catálogo. Agora que nós já temos o modo de configuração, ou mesmo que a gente fosse usar ali o config padrão do Nest, algo que acontece muito nas nossas aplicações, tanto em teste quanto em produção, a gente vai configurar ali variáveis de ambiente e você configura alguma coisa que não devia, e aí a sua aplicação subiu, ela está rodando, mas vai acontecer um erro porque você fez essa configuração errada. E validar essas configurações é muito importante, e o Nest permite isso. Então, dentro daquele config module, nós podemos passar um esquema para poder validar as informações que estão chegando ali, então, pegando o caso da conexão com o banco de dados.
+
+**[00:50]** A nossa aplicação vai permitir dois tipos de conexões, SQLite para desenvolvimento e MySQL para produção. Então, eu posso colocar aquele dialeto do SQLite, ele só tem essas duas faixas de valores. Aí, vamos supor que lá em produção a gente coloca um valor errado, faltando alguma letrinha, então o Nest nem sobe. Então, nem subir vai ajudar a já identificar o problema logo de cara. Ao invés da gente ficar arrumando uma série de teorias da conspiração, ficar fazendo uma série de debugs para poder achar, às vezes, uma coisinha que são essas informações que a gente não colocou de modo correto. Então, bora fazer essa configuração no Nest. O Nest vai usar essa lib aqui, que é o Joy.js que, entre as infinitas libs de validação que tem na comunidade JavaScript, é um tipo de validação que me agrada bastante, porque ela é fluente.
+
+**[01:48]** A gente delimita, por exemplo, eu quero validar um objeto que vai ter username e password, vai ter o repeat password, vamos dizer que o usuário vai redigitar a password dele, vai ter outras coisas. Então, para cada informação, dentro desse, aqui eu já crio o meu esquema para o objeto, isso aqui vai ter que ser uma string com alfa numérico, com mínimo de 3 caracteres, com máximo de 30 e ele é requerido. No final das contas, com esse esquema na mão, a gente passa ali um objeto e ele vai falar se está certo, se não está e vai dar os erros de validação. Ele vai fazer semelhante ali o classValidator, mas ele não trabalha com os decorators, então o Nesh trabalha já com esse cara. Vamos lá. A gente vai fazer aqui a instalação do Joy, a lib também é boa, se você quiser agregar, a gente tem quantas, né?
+
+**[02:46]** IAP, Zod, Joy, classValidator, tem uma que é usada no framework que eu usava bastante antes, que era o loopback, não lembro também, enfim, tem tantas. Aí aqui, dentro do nosso configmod, a gente pode passar um validation esquema com esquema do Joy. E aí, na hora que ele for carregar ali as configurações, ele vai fazer essa validação. Então, eu poderia usar aqui um Joy.object e fazer as configurações, mas a gente vai colocar essas configurações aqui mais pra cima pra não ficar muita coisa aqui pra baixo. Então, vamos imaginar, primeiro, quais tipos de informações que a gente quer lidar aqui.
+
+**[03:40]** Nós queremos agrupar configurações de banco de dados. Então, antes de fazer qualquer coisa do Joy, a gente pode criar aqui um typing, tipo um db esquema typing. Então, isso aqui vai agrupar a gente quer aqui um dbVendor que vai ser uma SQL ou SQLite. Eu tenho um dbHost que eu não sei que vai ser string.
+
+**[04:30]** A gente vai ter o porta, é, o porta também tem que ser um número, dbPort. Vamos ter username, o password, o database, qual parte tá afiadinho aqui. Pro caso do SQLite, nós vamos ter o dbLogin pra habilitar ali o log das carries e vai ter uma outra informação que vai ser se a gente quiser trabalhar com autoload autoloadModels que vai ter uma informação que a gente pode passar, agora a gente tem o nosso módulo aqui, ele vai acabar incidindo naquele sink, que ele vai acabar criando banco de dados a gente vai passar um true ou um false conforme a gente quiser.
+
+**[05:24]** Então, a princípio seriam essas informações. Aí a gente pode criar aqui agora criar uma constante que eu posso exportar isso aqui se eu quiser vou criar um config dbSchema que vai ser o joy ponto object na verdade aqui até dá pra gente poder fazer só o object eu vou colocar ele lá embaixo, que a gente pode concatenar com vários você vai entender. Então vamos começar aqui o meu dbVendor vai ter que ser uma string requerida em que o valor válido é mais que L ou se colide então a gente vai fazendo para os outros eu vou pegar o que eu já tenho aqui pra gente poder ganhar um pouco de tempo, então pro host só tem que ser string não tem outra coisa pra poder validar, mas ele é requerido já pro caso do database se eu tiver mais que L, ele vai ser requerido, então isso aqui seria uma lógica de validação condicional, olha que interessante então esse then eu posso colocar uma regra pra poder validar isso aqui o username também se for mais que L, o password também se for mais que L, o port também se for mais que L, o login tem que ser um boolean required e o uploadModules também
+
+**[07:04]** tá, show de bola agora ali embaixo a gente vai fazer o validation esquema passando aqui o joy ponto object eu espero que ele tenha importado aqui que sempre tem questão com import aqui do joy por causa do tipo de módulo que ele trabalha, mas a gente vai avaliar isso daqui a pouco e aqui eu passo o joy object passando o config.db.schema então eu tô passando dessa forma aqui porque daqui a pouco eu posso ter configurações do wrappedMq então eu crio um schema aqui pra ele e com cateno aqui pra ele poder formar todo o cerco, a gente vai colocar tudo num objeto só se esse aqui ficar muito grande também, eu posso acabar ...
+
+**[07:58]** colocando isso num arquivo separado onde que entra esse carinha que a gente colocou aqui esse db.schema.type pra ser interessante aqui de tipar esse nosso objeto eu posso falar que isso aqui é um joy. strict schema.map passando o meu db. schema.type então se eu tirar uma informação daqui, se eu concatenar ele vai dar erro porque ele vai falar pera aí, tá faltando o db.vendor isso aqui também vai ajudar na hora que a gente quiser tipar o que a gente pode pegar lá do config.service que aí ele já vai dar um autocomplete aqui com a IDE ah, eu tenho o db.vendor, porque isso também é importante às vezes a gente faz lá um config service.get e aí é uma string mas eu não sei que eu tenho que pegar eu posso pegar alguma coisa errada na minha aplicação tá então com isso aqui feito a gente já pode usar aqui o nosso CategoriesController pra ver o que vai acontecer aqui nos testes porque ele já vai dar um erro se acontecer alguma coisa tá vendo, o db.autoloadModules isRequired então a gente vai ter que acrescentar essa informação aqui e eu quero que ele seja true, que a gente está trabalhando aqui sempre com o sink pra agora no sentido do nest e eu tenho que deixar essa informação também aqui no nosso example como true também
+
+**[09:38]** beleza, agora ao recarregar e ele não vai recarregar porque eu mudei o env a gente já viu ali o erro que aconteceu mas olha só agora ficou com sucesso então se eu chegar aqui e colocar é um Postgres que não está presente né então quando eu rodar aqui o meu teste ele vai falar lá que o db.vendor precisa ser um dos dois valores, então isso aqui é fantástico imagina num ambiente que você está com medo de subir uma peraí se isso aqui está certo, então isso aqui valida totalmente você pode criar validações e mais validações pra garantir mais segurança ainda nas configurações da sua aplicação e ele não valida necessariamente a variável de ambiente a variável de ambiente é um modo que a gente está usando pra poder jogar essas configurações, então se você usar esse config dentro ali de um teste e jogar as informações diretamente também que é possível, ele já vai fazer a validação logo de cara então olha que legal isso pessoal então deixa eu tirar esse config service daqui, já está tudo validado ali bonitinho vamos seguir na nossa saga, é isso aí e até a próxima
+
+---
+
+← [Criando módulo para configuração](../m10-integracao-com-nest-js/f344-m10-a10-criando-modulo-para-configuracao.md) · [Usando ConfigService no módulo Database](../m10-integracao-com-nest-js/f344-m10-a12-usando-configservice-no-modulo-database.md) →

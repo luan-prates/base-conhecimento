@@ -1,0 +1,270 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.600
+Bom, beleza? Continua a nossa saga aqui na nossa API do catálogo.
+
+2
+00:00:03.720 --> 00:00:08.440
+Agora vamos usar os dois métodos que nós fizemos ali na aula passada
+
+3
+00:00:08.440 --> 00:00:14.360
+nas operações de negócio que nós temos que fazer ali para sincronizar as categorias, né?
+
+4
+00:00:14.360 --> 00:00:18.860
+Porque eles vão, nesse caso ali, eles vão incidir somente nos casos de uso de categoria.
+
+5
+00:00:19.680 --> 00:00:27.880
+Antes disso, eu só queria ressaltar, inclusive eu deixei isso como anotação no vídeo passado,
+
+6
+00:00:27.880 --> 00:00:35.060
+nós temos que fazer duas correções no category Elasticsearch, porque na hora que eu estou
+
+7
+00:00:35.060 --> 00:00:41.140
+analisando se ele tem apenas um ativo, eu estou analisando vários documentos relacionados,
+
+8
+00:00:41.140 --> 00:00:45.860
+então esse count aqui, vamos supor que ele vai conseguir pegar ali
+
+9
+00:00:45.860 --> 00:00:48.000
+três gêneros que estão relacionados com essa categoria
+
+10
+00:00:48.000 --> 00:00:50.100
+então esse count
+
+11
+00:00:50.100 --> 00:00:51.620
+aqui ele pode ser
+
+12
+00:00:51.620 --> 00:00:53.240
+muito maior que um, então
+
+13
+00:00:53.240 --> 00:00:57.820
+eu posso deixar igual
+
+14
+00:00:57.820 --> 00:01:00.060
+a um, que eu já vou ver que tem
+
+15
+00:01:00.060 --> 00:01:03.620
+alguém que só tem
+
+16
+00:01:03.620 --> 00:01:07.540
+um ativo ou um excluído, mas eu posso colocar ele maior que 1.
+
+17
+00:01:09.880 --> 00:01:16.280
+Isso aqui já denota que eu sei que tem maior que 1, então já informa um pensamento diferente.
+
+18
+00:01:16.280 --> 00:01:22.340
+E lembrar que aqui eu estou vendo, no caso da exclusão, se o item não está excluído igual a falso.
+
+19
+00:01:23.060 --> 00:01:29.280
+Mas vamos fazer aqui a implementação no saveCategory, no caso só no update,
+
+20
+00:01:29.280 --> 00:01:38.980
+antes de fazer as mudanças aqui, inclusive eu posso passar essa partezinha aqui para cima.
+
+21
+00:01:40.900 --> 00:01:57.320
+Se eu ver que eu estou tentando passar um isActive igual a false, então eu chamo o método e se for true, ou seja, encontrei em alguém que tem apenas uma categoria ativa lá que não está excluída, pronto, então é erro.
+
+22
+00:01:58.140 --> 00:02:05.640
+Então, apenas uma, pelo menos uma categoria precisa estar ativa no relacionado.
+
+23
+00:02:06.760 --> 00:02:08.000
+E no caso da exclusão,
+
+24
+00:02:10.040 --> 00:02:13.500
+nós vamos fazer a chamada com outro método.
+
+25
+00:02:13.500 --> 00:02:16.700
+Se eu tenho apenas uma categoria ali que está ativa,
+
+26
+00:02:16.760 --> 00:02:20.940
+e aquela que eu estou excluindo vai acabar fazendo a exclusão no relacionado,
+
+27
+00:02:22.360 --> 00:02:27.160
+então também eu denoto aqui um erro que está acontecendo, né?
+
+28
+00:02:28.180 --> 00:02:33.000
+Lancei um erro ali, poderia até... a gente tem...
+
+29
+00:02:37.040 --> 00:02:38.780
+o Entity Validation Error.
+
+30
+00:02:42.200 --> 00:02:55.260
+Na verdade aqui seria até um erro mais específico, seria até bom, vou colocar um comentário aqui, eu não vou me concentrar nessa parte, mas criar um erro personalizado.
+
+31
+00:02:57.400 --> 00:03:05.440
+Vou criar um erro personalizado que pode ser tratado ali nas camadas superiores do nest.
+
+32
+00:03:06.140 --> 00:03:10.560
+E aí eu criei aqui um método para poder analisar essa questão da exclusão.
+
+33
+00:03:11.200 --> 00:03:15.080
+Então eu gero aqui uma categoria com o meu repositório
+
+34
+00:03:15.080 --> 00:03:19.900
+e depois gero um documento que vai ter ali um sub-documento com a categoria.
+
+35
+00:03:20.100 --> 00:03:20.960
+Ele não está excluído.
+
+36
+00:03:21.520 --> 00:03:26.960
+Na hora que eu for excluir, ele vai ter que lançar esse erro em específico.
+
+37
+00:03:29.440 --> 00:03:29.900
+Pronto.
+
+38
+00:03:30.420 --> 00:03:32.980
+E para o caso do save, a mesma coisa.
+
+39
+00:03:32.980 --> 00:03:43.420
+É o caso ali de avaliar se só tem uma categoria relacionada em algum sub-documento,
+
+40
+00:03:43.460 --> 00:03:48.300
+que o isActive está igual a true, então
+
+41
+00:03:48.300 --> 00:03:51.880
+vou ficar sem nada ali.
+
+42
+00:03:51.880 --> 00:03:57.820
+Então eu marco aqui um sub-documento que só tem ali uma categoria que ela está ativa,
+
+43
+00:03:57.820 --> 00:04:08.860
+então ele vai acabar validando também, né, a gente tá olhando aqui pro anti-validation error, que é o caso
+
+44
+00:04:08.860 --> 00:04:13.060
+do isActive aqui, é um campo exatamente que eu passei de forma incorreta
+
+45
+00:04:13.060 --> 00:04:16.380
+então nós fizemos aqui a primeira parte, né, da
+
+46
+00:04:16.380 --> 00:04:21.100
+nossa regra de negócio
+
+47
+00:04:21.100 --> 00:04:24.960
+porque, deixa eu até tirar esses errinhos
+
+48
+00:04:24.960 --> 00:04:26.340
+que estavam ali de comentário
+
+49
+00:04:26.340 --> 00:04:30.040
+porque eu estou fazendo
+
+50
+00:04:30.040 --> 00:04:31.040
+essa
+
+51
+00:04:31.040 --> 00:04:37.640
+verificação, é uma validação
+
+52
+00:04:37.640 --> 00:04:38.600
+pra poder evitar
+
+53
+00:04:38.600 --> 00:04:42.180
+que eu tenha dados inconsistentes
+
+54
+00:04:42.180 --> 00:04:43.180
+mas
+
+55
+00:04:43.180 --> 00:04:45.980
+e agora que eu tenho os subdocumentos, né?
+
+56
+00:04:47.820 --> 00:04:51.700
+Por exemplo, na hora de fazer o update.
+
+57
+00:04:53.760 --> 00:04:59.220
+A gente não fez aqui a atualização dos subdocumentos,
+
+58
+00:04:59.680 --> 00:05:03.000
+e também na hora de fazer a exclusão eu não fiz.
+
+59
+00:05:03.940 --> 00:05:05.780
+E é agora que a gente vai terminar
+
+60
+00:05:05.780 --> 00:05:07.880
+essa parte. Pra gente ter
+
+61
+00:05:07.880 --> 00:05:10.240
+feito aqui o painless, já vai...
+
+62
+00:05:10.240 --> 00:05:11.900
+Claro que o que vai acontecer
+
+63
+00:05:11.900 --> 00:05:13.960
+aqui. Mas a gente vai terminar isso
+
+64
+00:05:13.960 --> 00:05:16.040
+na próxima aula. E aí já fica pronto
+
+65
+00:05:16.040 --> 00:05:17.940
+e isso aí já vai servir pros outros também. Vai ser a mesma
+
+66
+00:05:17.940 --> 00:05:19.460
+coisa. Show de bola, pessoal? Então,
+
+67
+00:05:19.880 --> 00:05:22.220
+vamos continuar nossa saga. É isso aí. E até a próxima.
+

@@ -1,0 +1,914 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.600
+Olá, seja muito bem-vindo a mais uma aula aqui do nosso curso e na aula de hoje, como
+
+2
+00:00:04.600 --> 00:00:09.440
+eu já adiantei na aula anterior, nós iremos criar um projeto compartilhado para os nossos
+
+3
+00:00:09.440 --> 00:00:10.440
+testes, beleza?
+
+4
+00:00:10.440 --> 00:00:15.800
+Dessa forma nós podemos colocar ali, por exemplo, as classes responsáveis por gerar
+
+5
+00:00:15.800 --> 00:00:19.440
+os dados aleatórios para nós usarmos no decorrer dos nossos testes.
+
+6
+00:00:19.440 --> 00:00:24.960
+Nós podemos utilizar ali também, ou na verdade nós podemos criar nesse projeto também,
+
+7
+00:00:24.960 --> 00:00:29.980
+uma classe para nos auxiliar com as operações no Elasticsearch, por exemplo, criação dos
+
+8
+00:00:29.980 --> 00:00:33.700
+índices, exclusão de documentos e exclusão de índices, beleza?
+
+9
+00:00:33.700 --> 00:00:37.940
+Então, tudo o que for compartilhado entre todos os projetos de teste, ou entre pelo
+
+10
+00:00:37.940 --> 00:00:43.100
+menos dois projetos de teste, nós iremos colocar ali dentro quando fizer sentido, tá
+
+11
+00:00:43.100 --> 00:00:44.100
+bom?
+
+12
+00:00:44.100 --> 00:00:46.940
+Devemos usar isso com moderação para nós não termos um acoplamento muito grande, senão
+
+13
+00:00:46.940 --> 00:00:51.420
+nós vamos ter aí uma dependência entre os testes, o que não vai ficar muito legal.
+
+14
+00:00:51.420 --> 00:00:52.420
+Então, vamos lá.
+
+15
+00:00:52.420 --> 00:00:58.980
+Vamos criar aqui um novo projeto dentro da pasta testes, esse projeto será um class library,
+
+16
+00:00:58.980 --> 00:01:09.420
+nós iremos dar o nome de fccodeflixcatalog.testes.shared e nós vamos colocar esse projeto dentro
+
+17
+00:01:09.420 --> 00:01:11.100
+da pasta testes.
+
+18
+00:01:11.100 --> 00:01:17.060
+Vamos selecionar o diretório, vamos dar um next, .NET 7 é a versão certa, vamos remover
+
+19
+00:01:17.060 --> 00:01:24.580
+essa classe que nós não precisamos, vamos agora adicionar algumas dependências que
+
+20
+00:01:24.580 --> 00:01:29.260
+eu sei que nós vamos precisar, como por exemplo o projeto de application e o projeto
+
+21
+00:01:29.260 --> 00:01:31.340
+de infraestrutura.
+
+22
+00:01:31.340 --> 00:01:36.820
+Vamos adicionar essas dependências e agora nós podemos ir até o projeto de testes unitários
+
+23
+00:01:36.820 --> 00:01:42.500
+e remover a dependência para o projeto de aplicação e adicionar agora para esse projeto
+
+24
+00:01:42.500 --> 00:01:46.040
+de testes compartilhado, beleza?
+
+25
+00:01:46.040 --> 00:01:51.940
+Vamos agora até o projeto de testes de integração, nós podemos remover todas essas duas dependências
+
+26
+00:01:51.940 --> 00:01:58.740
+aqui e nós vamos agora adicionar a dependência ao projeto de testes compartilhado.
+
+27
+00:01:58.740 --> 00:02:04.500
+Para o teste end-to-end nós iremos manter dessa forma aqui, já que nós estamos referenciando
+
+28
+00:02:04.500 --> 00:02:11.300
+o projeto API, que possui uma dependência para todos os demais projetos, de todos os
+
+29
+00:02:11.300 --> 00:02:13.220
+demais projetos na verdade.
+
+30
+00:02:13.220 --> 00:02:18.820
+Vamos dar um save all aqui, ótimo, e agora a primeira classe que nós iremos criar dentro
+
+31
+00:02:18.820 --> 00:02:24.180
+desse teste shared seria uma classe para geração de dados, uma classe base, tá?
+
+32
+00:02:24.180 --> 00:02:29.540
+Nós vamos criar de fato as classes que vão gerar os dados para cada uma das nossas entidades
+
+33
+00:02:29.540 --> 00:02:33.780
+em classes específicas, mas nós vamos ter uma classe base, então nós iremos chamar
+
+34
+00:02:33.780 --> 00:02:46.900
+essa classe de DataGeneratorBase, que será uma classe abstrata, beleza, e esse cara aqui
+
+35
+00:02:46.900 --> 00:02:53.300
+vai ser muito semelhante a nossa fixture base, deixa eu verificar se eu encontro ela
+
+36
+00:02:53.300 --> 00:02:57.620
+aqui, eu acho que ela está aqui nos nossos testes unitários, é a base fixture, tá?
+
+37
+00:02:57.620 --> 00:03:03.940
+Onde nós vamos ter simplesmente uma instanciação do faker com a configuração para PTBR e
+
+38
+00:03:03.940 --> 00:03:08.940
+o método getRandomBoolean, então nós vamos copiar essa definição, vamos colocar aqui
+
+39
+00:03:08.940 --> 00:03:16.660
+dentro do nosso DataGeneratorBase, perfeito, vamos remover aqui os uses que nós não precisamos,
+
+40
+00:03:16.660 --> 00:03:21.740
+vamos fazer a adição desse pacote aqui, desse pack de bogos, então eu vou remover
+
+41
+00:03:21.740 --> 00:03:29.180
+ele do projeto de testes unitários e vou adicioná-lo aqui no projeto de testes, perfeito,
+
+42
+00:03:29.180 --> 00:03:37.980
+vamos remover o bogos também dos outros projetos, ótimo, já removido, agora vamos voltar para
+
+43
+00:03:37.980 --> 00:03:44.240
+a classe DataGeneratorBase, vamos importar o using, vamos aqui só colocar o nome do
+
+44
+00:03:44.240 --> 00:03:50.400
+construtor correto, e é isso, nós já temos agora o nosso DataGeneratorBase, e agora nós
+
+45
+00:03:50.400 --> 00:03:55.320
+iremos criar um CategoryDataGenerator, que será a classe responsável por criar todas
+
+46
+00:03:55.320 --> 00:04:00.400
+as informações relativas à categoria, e aqui dentro nós vamos colocar novamente somente
+
+47
+00:04:00.400 --> 00:04:12.600
+métodos que vão ser utilizados por pelo menos mais de um projeto, vamos lá, CategoryDataGenerator,
+
+48
+00:04:12.600 --> 00:04:19.760
+nós vamos colocar essa classe pública, e nós vamos estender aqui DataGeneratorBase,
+
+49
+00:04:19.760 --> 00:04:29.040
+beleza, vamos criar um construtor, GenerateConstructor, vamos chamar aqui o Base, ótimo, nós iremos
+
+50
+00:04:29.040 --> 00:04:34.520
+agora também adicionar os métodos, adicionar os métodos que nós precisamos aqui, nós
+
+51
+00:04:34.520 --> 00:04:41.280
+vamos pegar esses métodos aqui do nosso projeto de testes unitários, entidade, categoria,
+
+52
+00:04:41.280 --> 00:04:47.720
+e vamos até CategoryTestFixture, e serão esses os métodos, na verdade, que nós iremos
+
+53
+00:04:47.720 --> 00:04:54.160
+utilizar dentro dessa classe, tá, então vamos lá, vamos copiar, vamos só colocar
+
+54
+00:04:54.160 --> 00:04:59.600
+esse alias DomainEntity aqui, pra nós não termos esse problema, e referenciar FC, CodeFlix,
+
+55
+00:04:59.600 --> 00:05:08.000
+Catalog, DomainEntity, beleza, nós já temos uma instância do Faker aqui, né, que ela
+
+56
+00:05:08.000 --> 00:05:12.600
+vem lá do DataGeneratorBase, então nós não precisamos corrigir mais nada, essa classe
+
+57
+00:05:12.600 --> 00:05:15.960
+aqui já está pronta, então vamos partir pra refatoração, né, vamos começar com
+
+58
+00:05:15.960 --> 00:05:23.680
+os projetos de testes, com o projeto de testes unitários, melhor dizendo, vamos até CategoryTestFixture,
+
+59
+00:05:23.680 --> 00:05:29.080
+e nós já vamos remover todos esses caras aqui, tá, e eu vou deixar simplesmente o
+
+60
+00:05:29.080 --> 00:05:35.480
+GetValidCategory, vou remover esses dois, primeiramente, aqui eu já não preciso mais
+
+61
+00:05:35.480 --> 00:05:40.320
+desse BaseFixture, tá, eu vou removê-lo, porque o BaseFixture faz exatamente aquilo
+
+62
+00:05:40.320 --> 00:05:45.880
+que nós definimos lá no nosso DataGeneratorBase, então eu vou excluir essa pasta Conda aqui
+
+63
+00:05:45.880 --> 00:05:51.240
+de dentro, nós não precisamos dela, e aqui eu vou definir uma propriedade pública, que
+
+64
+00:05:51.240 --> 00:05:58.560
+será do tipo CategoryDataGenerator, nós vamos chamar esse cara aqui só de DataGenerator,
+
+65
+00:05:58.560 --> 00:06:04.280
+tá, então deixa eu renomear ele, nós podemos deixar essa propriedade como sendo Region,
+
+66
+00:06:04.280 --> 00:06:10.520
+e por isso nós precisamos instanciá-la, ou setá-la, aqui dentro do construtor, né,
+
+67
+00:06:10.520 --> 00:06:15.840
+na verdade nós estamos instanciando de fato, então eu tô dando o NewCategoryDataGenerator,
+
+68
+00:06:15.840 --> 00:06:21.760
+beleza, agora vamos refatorar esse cara aqui, DataGenerator, na verdade eu não preciso
+
+69
+00:06:21.760 --> 00:06:29.920
+refatorar ele dessa forma, né, nós podemos chamar diretamente o DataGenerator.GetValidCategory,
+
+70
+00:06:29.920 --> 00:06:35.520
+beleza, vamos remover aqui esses Usings que não estamos utilizando, e agora se nós
+
+71
+00:06:35.520 --> 00:06:41.600
+navegarmos até CategoryTest, nós não temos nenhum problema, né, então tudo certinho,
+
+72
+00:06:41.600 --> 00:06:46.640
+nenhum erro, ótimo, vamos agora até Validation, Validation eu acho que nós não vamos precisar
+
+73
+00:06:46.640 --> 00:06:51.000
+refatorar nada, nós estamos instanciando o Faker aqui dentro mesmo, vamos manter dessa
+
+74
+00:06:51.000 --> 00:06:58.880
+forma, tá, e agora nós vamos até Application, vamos até aqui a camada de UseCase, e nós
+
+75
+00:06:58.880 --> 00:07:04.160
+temos um CategoryUseCaseFixture que estende de BaseFixture, agora nós não temos esse
+
+76
+00:07:04.160 --> 00:07:09.320
+cara mais, então vamos removê-lo, vamos remover seu Using também, nós temos aqui
+
+77
+00:07:09.320 --> 00:07:14.280
+um GetValidName, um GetValidDescription e um GetValidCategory, tá, nós iremos fazer
+
+78
+00:07:14.280 --> 00:07:20.080
+exatamente como nós fizemos para a fixture dos testes do nosso domínio, tá, nós vamos
+
+79
+00:07:20.080 --> 00:07:25.800
+então deixar só esse GetValidCategory, e nós iremos criar uma propriedade pública
+
+80
+00:07:25.800 --> 00:07:34.280
+do tipo CategoryDataGenerator, exatamente da mesma forma, vamos ir ajustando aqui, vamos
+
+81
+00:07:34.280 --> 00:07:48.160
+criar um constructor para esse cara, opa, deixou aqui, e novamente, GenerateConstructor, perfeito,
+
+82
+00:07:48.160 --> 00:07:53.040
+só que aqui nós não vamos receber esse generator aqui por parâmetro, né, nós vamos
+
+83
+00:07:53.040 --> 00:08:01.480
+criar uma instância nova desse cara, ótimo, vamos colocar aqui como ExpressionBody, e
+
+84
+00:08:01.480 --> 00:08:08.120
+agora nós basta chamarmos o nosso DataGenerator aqui para o método GetValidCategory, então
+
+85
+00:08:08.120 --> 00:08:14.560
+vamos lá, DataGenerator, GetValidCategory, e ótimo, nós já temos esse UseCase também
+
+86
+00:08:14.560 --> 00:08:19.920
+refatorado, vamos dar uma olhada aqui nos testes para verificar se está tudo certo,
+
+87
+00:08:19.920 --> 00:08:26.520
+para o DeleteCategory sim, para o SaveCategory, beleza, o SaveCategory está certo, porém
+
+88
+00:08:26.520 --> 00:08:31.360
+vamos olhar na fixture dele, aí aqui nós vamos ter um probleminha, né, caso estamos
+
+89
+00:08:31.360 --> 00:08:36.320
+obtendo esses métodos aqui que estavam definidos anteriormente, lá na fixture de agora não
+
+90
+00:08:36.320 --> 00:08:43.000
+estão mais, para isso basta nós colocarmos aqui DataGenerator.GetValidCategoryName, todos
+
+91
+00:08:43.000 --> 00:08:48.800
+esses métodos agora eles pertencem ao nosso DataGenerator, a mesma coisa aqui para o ValueDescription,
+
+92
+00:08:48.800 --> 00:08:58.360
+porque nenhum nome é diferente, GetValidCategoryDescription, e aqui para o GetRandomBoolean, ótimo, então
+
+93
+00:08:58.360 --> 00:09:07.000
+vamos aqui ajustar também o outro método, que cria um input inválido, né, e é isso,
+
+94
+00:09:07.000 --> 00:09:13.800
+agora o nosso SaveCategoryTestFeature também está funcionando, vamos até o nosso SearchCategory,
+
+95
+00:09:13.800 --> 00:09:19.080
+vamos aqui até o SearchCategoryTest primeiramente, nós não temos nenhum problema aqui dentro,
+
+96
+00:09:19.080 --> 00:09:24.600
+porém nós vamos ter um problema dentro do SearchCategoryTestFeature, né, vamos lá,
+
+97
+00:09:24.600 --> 00:09:31.520
+nós vamos precisar simplesmente referenciar DataGenerator, de novo, e ali dentro nós
+
+98
+00:09:31.520 --> 00:09:39.480
+já temos um faker, tá, então é isso, eu acho que para o projeto de testes unitários
+
+99
+00:09:39.480 --> 00:09:44.400
+já está tudo refatorado, nós não precisamos mexer em mais nada, agora nós vamos dar uma
+
+100
+00:09:44.400 --> 00:09:51.280
+olhada também no projeto de testes de integração, tá, vamos navegar aqui primeiro até Common,
+
+101
+00:09:51.280 --> 00:09:58.360
+nós temos um BaseFeature aqui, que ele já é um pouquinho mais complexo, tá, vamos
+
+102
+00:09:58.360 --> 00:10:04.760
+remover esse faker, porque nós sabemos que nós não precisamos dele, nós vamos agora
+
+103
+00:10:04.760 --> 00:10:12.320
+referenciar uma instância de DataGenerator aqui dentro, vamos lá, na verdade nós não vamos ter
+
+104
+00:10:12.320 --> 00:10:17.320
+esse DataGenerator aqui dentro, tá, essa daqui é a BaseFeature, então nós podemos colocar diretamente
+
+105
+00:10:17.320 --> 00:10:22.160
+nas features relacionadas a cada uma das nossas entidades, a cada uma das nossas raízes de
+
+106
+00:10:22.160 --> 00:10:28.280
+agregação, então vamos manter dessa forma, nós não precisamos desse GetRandomBoolean, tá,
+
+107
+00:10:28.280 --> 00:10:34.400
+o demais aqui permanece o mesmo, vamos colocar só um ponto de exclamação aqui, para nós não
+
+108
+00:10:34.400 --> 00:10:40.920
+ser mais esse warning, vamos remover esse using que nós não precisamos, e tá bom, vamos deixar o
+
+109
+00:10:40.920 --> 00:10:46.160
+nosso BaseFeature desse jeito aqui para os nossos projetos de testes de integração, na verdade
+
+110
+00:10:46.160 --> 00:10:50.840
+para o nosso projeto, né, nós só temos um único projeto de testes de integração. Vamos agora até
+
+111
+00:10:50.840 --> 00:10:58.200
+a pasta Category, vamos até a categoria TestFeature, nós estamos aqui referenciando o BaseFeature, né,
+
+112
+00:10:58.880 --> 00:11:05.520
+e nós vamos remover esse GetValue de CategoryName, GetValue de Description, e vamos deixar só esse
+
+113
+00:11:05.520 --> 00:11:12.120
+GetValue de Category, e agora sim nós vamos ter uma instância de DataGenerator aqui dentro, então
+
+114
+00:11:12.120 --> 00:11:22.040
+vamos lá, Category, DataGenerator, vamos renomear aqui para seguir o mesmo padrão, ReadOnly, beleza,
+
+115
+00:11:22.160 --> 00:11:27.640
+vamos agora instanciar esse cara aqui dentro, e agora basta nós utilizarmos aqui,
+
+116
+00:11:29.200 --> 00:11:33.800
+e na verdade, novamente, nós não precisamos fazer isso, né, nós podemos chamar direto DataGenerator
+
+117
+00:11:33.800 --> 00:11:39.200
+e o GetValue de Category, tá, nós já temos esse método aqui, então não precisa nem refatorar.
+
+118
+00:11:39.200 --> 00:11:46.920
+Esse GetCategoryModelList aqui, nós vamos deixar aqui mesmo, tá, vamos deixar ele aqui mesmo,
+
+119
+00:11:46.960 --> 00:11:52.520
+eu acho que nós não precisamos movê-lo, depois nós vamos remover esses métodos aqui, esse método
+
+120
+00:11:52.520 --> 00:11:58.920
+DeleteAll, essa lógica aqui para exclusão de índice, e também essa lógica para criação de
+
+121
+00:11:58.920 --> 00:12:03.920
+categoria, tá, mas isso vai ser em uma outra classe. Então, beleza, nós já refatoramos a CategoryTestFeature,
+
+122
+00:12:03.920 --> 00:12:10.000
+vamos até os testes, vamos até o DeleteCategoryTest, bom, nós não temos nenhum erro aqui, né,
+
+123
+00:12:10.000 --> 00:12:14.600
+tudo certinho, GetCategoryModelList aqui está sendo chamado da nossa Feature, que nós não
+
+124
+00:12:14.600 --> 00:12:23.600
+temos, então, beleza. Vamos até SaveCategory, na classe de teste nós não temos nenhum erro, porém
+
+125
+00:12:23.600 --> 00:12:28.360
+aqui na Feature, provavelmente, nós vamos precisar corrigir, tá, e aí nós vamos colocar o DataGenerator
+
+126
+00:12:28.360 --> 00:12:35.960
+aqui dentro, que o próprio Visual Studio já entendeu, DataGenerator, beleza, e a mesma coisa aqui, tá,
+
+127
+00:12:35.960 --> 00:12:42.160
+no método de baixo, do mesmo jeito, então vamos lá, tem hora que o Visual Studio entende, tem hora que ele
+
+128
+00:12:42.160 --> 00:12:48.160
+aprende um pouquinho para entender, mas beleza. Ótimo, nós já temos agora a nossa Feature de SaveCategory
+
+129
+00:12:48.160 --> 00:12:54.160
+refatorada, por fim, nós precisamos ajustar o nosso SearchCategory, né, o teste em si não tem necessidade
+
+130
+00:12:54.160 --> 00:13:01.160
+de nós ajustarmos, porque nós estamos fazendo chamadas ao SearchCategoryTestFeature, e aqui dentro
+
+131
+00:13:01.160 --> 00:13:08.160
+também nós não precisamos fazer nada, né, tá tudo certinho aqui, bom, e é isso, né, nós já temos aí
+
+132
+00:13:08.160 --> 00:13:15.160
+uma boa refatoração, dessa forma nós conseguimos utilizar o mesmo código para nós gerarmos data
+
+133
+00:13:15.160 --> 00:13:22.160
+ou dados, né, para nós utilizarmos nos nossos testes, e nós vamos precisar desse cara aqui dentro dos nossos
+
+134
+00:13:22.160 --> 00:13:30.160
+testes End-to-End, né, deixa eu inclusive adicionar a dependência para esse projeto, aqui dentro, então vamos
+
+135
+00:13:30.160 --> 00:13:38.160
+colocar aqui TestsShared, beleza, vamos remover essa pasta aqui, esse bin, que está sendo colocado aqui no próprio
+
+136
+00:13:38.160 --> 00:13:43.160
+diretório dos testes End-to-End, eu imagino que seja relacionado ao GraphQL, tá, por isso que nós temos esse cara
+
+137
+00:13:43.160 --> 00:13:50.160
+ali, nós vamos ter uma outra refatoração agora, que é para as operações do Elasticsearch, para nós não precisarmos
+
+138
+00:13:50.160 --> 00:13:55.160
+ficar copiando sempre aquele método que gera o índice, aquele método que faz a exclusão de todos os documentos
+
+139
+00:13:55.160 --> 00:14:01.160
+e que faz a exclusão do índice de fato, então nós teremos uma classe aqui dentro do projeto compartilhado,
+
+140
+00:14:01.160 --> 00:14:12.160
+que se chamará ElasticSearchOperations, beleza, essa classe aqui nós não vamos instanciá-la, tá, ela vai ser uma
+
+141
+00:14:12.160 --> 00:14:20.160
+classe estática, e por isso todos os seus métodos também serão estáticos, então vamos até o nosso projeto de
+
+142
+00:14:20.160 --> 00:14:29.160
+teste de integração e vamos procurar aqui pelo CategoryTestFeature, isso, esse cara mesmo, vamos copiar todos
+
+143
+00:14:29.160 --> 00:14:36.160
+esses métodos aqui e vamos colocar para dentro do ElasticSearchOperations, então vamos lá, vamos começar a
+
+144
+00:14:36.160 --> 00:14:45.160
+refatorar, primeiro nós vamos ter aqui um método público, opa, meu Visual Studio aqui zoou, vamos ter um método
+
+145
+00:14:45.160 --> 00:14:53.160
+público, estático, beleza, assinatura permanece a mesma, porém aqui nós não vamos ter acesso ao ServiceProvider,
+
+146
+00:14:53.160 --> 00:14:59.160
+nós já vamos receber diretamente o client do Elasticsearch como parâmetro, tá, então vamos colocar aqui
+
+147
+00:14:59.160 --> 00:15:07.160
+ElasticClient, ESClient, vamos remover esse cara aqui, e beleza, tudo certinho agora, tá, deixa eu só renomear
+
+148
+00:15:07.160 --> 00:15:16.160
+esse ESClient para ElasticClient, para ficar um pouco mais explícito, esse response nós não precisamos, vamos colocar
+
+149
+00:15:16.160 --> 00:15:23.160
+aqui esse, esse underline, nós não precisamos desse GetValidCategory aqui dentro, a mesma coisa para
+
+150
+00:15:23.160 --> 00:15:31.160
+esse GetCategoryModelList, que nós copiamos, mas não há necessidade, vamos refatorar aqui para DeleteAll, ou
+
+151
+00:15:31.160 --> 00:15:45.160
+DeleteCategoryDocuments, beleza, vamos aqui da mesma forma também remover esse, esse ServiceProvider
+
+152
+00:15:45.160 --> 00:15:54.160
+GetRequiredService, porque nós vamos receber como parâmetro, tá, vamos lá, aqui no Dispose, opa, deixa eu ajustar aqui
+
+153
+00:15:54.160 --> 00:16:02.160
+porque foi copiado duas vezes, né, deixa eu remover esses caras aqui que não precisa mais, vamos colocar como estático, né,
+
+154
+00:16:02.160 --> 00:16:09.160
+esse método DeleteCategoryDocuments, a mesma coisa aqui, vamos colocar como estático void, porém ao invés de Dispose,
+
+155
+00:16:09.160 --> 00:16:18.160
+nós vamos colocar DeleteCategoryIndex, e do mesmo jeito nós vamos receber o ElasticClient aqui como parâmetro,
+
+156
+00:16:18.160 --> 00:16:25.160
+vamos adicionar esse using aqui lá do elasticsearch.net, e ótimo, agora nós já temos uma classe que nós conseguimos
+
+157
+00:16:25.160 --> 00:16:31.160
+reutilizá-la nos demais projetos, vamos remover aqui todos os usings que nós não precisamos, vamos voltar para
+
+158
+00:16:31.160 --> 00:16:42.160
+o nosso CategoryTestFixture, e aqui dentro nós vamos remover esse método, tá, vamos removê-lo daqui, aqui no CategoryTestFixture,
+
+159
+00:16:42.160 --> 00:16:52.160
+e agora nós vamos ter uma propriedade aqui, que será o nosso ElasticClient, tá, ElasticClient, beleza,
+
+160
+00:16:52.160 --> 00:17:04.160
+agora nós vamos criar o nosso índice a partir do ElasticSearchOperations, porém agora nós precisamos de uma instância
+
+161
+00:17:04.160 --> 00:17:13.160
+do nosso Client, né, nós vamos obter essa instância, deixa eu dar uma olhada aqui no BaseFixture, nós temos aqui o nosso
+
+162
+00:17:13.160 --> 00:17:22.160
+ServiceProvider, então nós podemos fazer o seguinte, nós podemos setar o ElasticClient a partir do nosso ServiceProvider,
+
+163
+00:17:22.160 --> 00:17:33.160
+ServiceProvider, beleza, GetRequiredService, iElasticClient, ótimo, agora nós conseguimos passar o ElasticClient aqui para dentro,
+
+164
+00:17:33.160 --> 00:17:43.160
+perfeito, esse DeleteAll aqui, nós vamos fazer o seguinte, nós vamos simplesmente chamar o ElasticSearchOperations,
+
+165
+00:17:43.160 --> 00:17:54.160
+ElasticSearchOperations.DeleteCategoryDocuments, passando o ElasticSearch, o ElasticClient, na verdade, que nós setamos,
+
+166
+00:17:54.160 --> 00:18:03.160
+para o Dispose nós vamos ter algo bem semelhante, nós vamos novamente chamar a nossa classe estática ElasticSearchOperations e agora
+
+167
+00:18:03.160 --> 00:18:16.160
+DeleteCategoryIndex, passando o ElasticClient, ótimo, nós já temos agora uma boa refatoração aqui, vamos dar uma olhada no DeleteCategory,
+
+168
+00:18:16.160 --> 00:18:27.160
+beleza, agora aqui nós até conseguimos simplificar, olha, ao invés de nós obtermos o ElasticClient, chamando o GetRequiredService,
+
+169
+00:18:27.160 --> 00:18:37.160
+nós podemos chamar aqui a fixture e já chamar a própria propriedade que já foi setada, ElasticClient, beleza, vamos fazer a mesma coisa aqui,
+
+170
+00:18:37.160 --> 00:18:49.160
+vamos colocar fixture.ElasticClient, ótimo, DeleteCategory já está tudo certo, para o SaveCategory, vamos dar uma olhada aqui,
+
+171
+00:18:50.160 --> 00:19:05.160
+nós vamos ter a mesma questão aqui do ElasticClient, tá, vamos ter ElasticClient, beleza, vamos colocar aqui também, no outro método, ElasticClient,
+
+172
+00:19:05.160 --> 00:19:14.160
+opa, ElasticClient, e é isso, aqui nós podemos ver que o Dispose continua chamando o fixture DeleteAll, né, e esse DeleteAll,
+
+173
+00:19:14.160 --> 00:19:24.160
+ele é simplesmente um proxy para o nosso DeleteCategoryDocuments, então todas as operações de fato no ElasticSearch serão executados lá no nosso projeto de teste,
+
+174
+00:19:24.160 --> 00:19:30.160
+serão codificados lá dentro, tá, e nós, nas nossas fixtures, vamos só chamando essa classe estática.
+
+175
+00:19:30.160 --> 00:19:40.160
+Vamos até o SaveCategoryTestFixture, que já está correto, não tem nada para refatorar, opa, na verdade nós estávamos, nós estávamos aqui nos testes de integração, né,
+
+176
+00:19:41.160 --> 00:19:50.160
+DeleteCategory está tudo certo, SaveCategory tudo certo, vamos até a fixture, que está certo também, vamos até o SearchCategory aqui,
+
+177
+00:19:50.160 --> 00:20:02.160
+e nós vamos refatorar da mesma forma, né, nós não precisamos mais desse GetRequiredService, ElasticClient, vamos dar uma olhada aqui nesse outro método,
+
+178
+00:20:02.160 --> 00:20:12.160
+é o mesmo método, na verdade, vamos ver esse daqui, fixture.elasticClient, beleza, o SearchCategory também está refatorado, tá,
+
+179
+00:20:12.160 --> 00:20:23.160
+a fixture nós não precisamos refatorar, ótimo, vamos até o nosso projeto de testes end-to-end agora, vamos até GraphQL, vamos até a nossa categoria TestFixture,
+
+180
+00:20:24.160 --> 00:20:35.160
+beleza, nós temos aqui a criação da nossa fixture, do nosso WebAppFactory, e agora nós podemos remover esse CreateCategoryIndex que nós havíamos copiado,
+
+181
+00:20:35.160 --> 00:20:50.160
+lá do nosso projeto de testes de integração, porque agora aqui no Dispose nós vamos colocar somente um ElasticSearchOperations.DeleteCategoryIndex,
+
+182
+00:20:50.160 --> 00:21:01.160
+e nós precisamos também do ElasticClient aqui dentro, né, então vamos defini-lo aqui dentro, public, e ElasticClient, ElasticClient,
+
+183
+00:21:01.160 --> 00:21:10.160
+vamos colocar esses caras aqui como sendo read-only, tá, uma vez que nós estamos setando eles no construtor e nós não precisamos nunca
+
+184
+00:21:10.160 --> 00:21:22.160
+sobrescrever essas instâncias, então vamos lá, vamos ajustar aqui, perfeito, e agora o ElasticClient nós vamos conseguir obtê-lo a partir do nosso WebAppFactory,
+
+185
+00:21:22.160 --> 00:21:40.160
+então vamos setá-lo aqui, ElasticClient, vai ser igual a WebAppFactory, Services, GetRequiredService, opa, não é ApplicationServices, é GetRequiredService,
+
+186
+00:21:41.160 --> 00:21:57.160
+e aí ElasticClient, beleza, dessa forma basta nós passarmos o ElasticClient aqui pra dentro dessa chamada aqui, porém esse cara aqui ele está dentro do ElasticSearchOperations,
+
+187
+00:21:57.160 --> 00:22:07.160
+deixa eu copiar aqui, ElasticSearchOperations, agora nós não temos mais nenhum erro, nós precisamos passar o ElasticClient aqui pra dentro do DeleteCategoryIndex,
+
+188
+00:22:07.160 --> 00:22:18.160
+e nós precisamos ter aquele método Delete, então deixa eu inclusive copiar ele daqui, o DeleteAll, eu vou copiar do CategoryTestFixture lá do nosso projeto de teste de integração,
+
+189
+00:22:18.160 --> 00:22:31.160
+e colocá-lo aqui no projeto de testes end-to-end, tá, vamos remover os Usings que nós não precisamos utilizar mais, beleza, vamos agora ter o nosso SaveCategory que nós acabamos de criar na aula anterior,
+
+190
+00:22:31.160 --> 00:22:45.160
+e nós vamos aqui remover esse SaveCategoryInput que nós estamos instanciando na mão, e nós, na verdade, vamos fazer o seguinte, nós vamos implementar esse método aqui,
+
+191
+00:22:45.160 --> 00:22:52.160
+nós vamos implementar uma nova fixture que eu acho que faz mais sentido, porque esse SaveCategoryInput aqui nós não temos implementado ele no DataGenerator,
+
+192
+00:22:52.160 --> 00:23:03.160
+até porque ele é um cara muito específico dos testes end-to-end, tá, ele é a instância que o nosso client do GraphQL gerou, que o StrawberrySheet gerou,
+
+193
+00:23:03.160 --> 00:23:25.160
+então nós vamos aqui criar uma nova fixture, SaveCategoryTestFixture, esse cara será um cara público, como sempre, nós vamos aqui estender CategoryTestFixture, beleza,
+
+194
+00:23:25.160 --> 00:23:38.160
+e nós vamos ter um método público, opa, deixa eu ajustar aqui, public, que vai retornar nosso SaveCategoryInput, chamado GetValidInput, tá,
+
+195
+00:23:38.160 --> 00:23:52.160
+e nós vamos retornar na verdade aquele mesmo objeto, um objeto semelhante a esse, tá, porém aqui nós podemos utilizar o seguinte, o nosso DataGenerator,
+
+196
+00:23:52.160 --> 00:24:04.160
+opa, nós não temos o DataGenerator aqui dentro do CategoryTestFixture não, né, nós não colocamos ele aqui dentro, então vamos colocar o CategoryDataGenerator,
+
+197
+00:24:04.160 --> 00:24:17.160
+CategoryDataGenerator, beleza, vamos só renomeá-lo para DataGenerator, e vamos instanciá-lo aqui dentro,
+
+198
+00:24:17.160 --> 00:24:27.160
+ótimo, dessa forma aqui no nosso SaveCategoryTestFixture, nós conseguimos referenciar DataGenerator.GetValidCategoryName, e a mesma coisa para Description, né,
+
+199
+00:24:27.160 --> 00:24:38.160
+então nós vamos aqui utilizar um método semelhante, que é o GetValidCategoryDescription, e aqui um Exactive nós conseguimos utilizar o GetRandomValue,
+
+200
+00:24:39.160 --> 00:24:51.160
+GetRandomBoolean na verdade, né, não GetRandomValue, GetRandomBoolean, beleza, vamos aqui remover todos os Usings que nós não precisamos, e nós vamos duplicar agora
+
+201
+00:24:51.160 --> 00:25:01.160
+esse mesmo método, porque nós precisamos de um Input Invalid também, né, vamos lá, InvalidInput, e aqui a única coisa que nós vamos fazer é ao invés de nós termos um Name aqui,
+
+202
+00:25:01.160 --> 00:25:12.160
+nós vamos ter um String.Empty, então agora o nosso nome não vai ser informado, portanto nós vamos ter uma categoria inválida, ótimo, vamos aqui então
+
+203
+00:25:13.160 --> 00:25:31.160
+referenciar agora não mais CategoryTestFixture, porém SaveCategoryTestFixture, beleza, e aqui nós vamos poder chamar Fixture.GetValidInput,
+
+204
+00:25:31.160 --> 00:25:47.160
+e para o outro cenário de teste nós vamos poder chamar Fixture.GetInvalidInput, beleza, vamos agora, não podemos esquecer também de definir a nossa Collection, né,
+
+205
+00:25:47.160 --> 00:25:56.160
+então vamos dar uma olhada aqui no CategoryTestFixture, nós temos a nossa CollectionDefinition, vamos fazer a mesma coisa agora para o SaveCategory,
+
+206
+00:25:56.160 --> 00:26:07.160
+SaveCategoryTestFixture, beleza, vamos reajustar aqui o nome, ótimo, agora sim nós temos a nossa Collection, portanto muito provavelmente nós não teremos erro.
+
+207
+00:26:07.160 --> 00:26:19.160
+Vamos dar um Rebuild em toda a Solution, tá, vamos verificar agora se nós não teremos nenhum problema de compilação, beleza, todos os projetos foram compilados com sucesso,
+
+208
+00:26:19.160 --> 00:26:28.160
+porém agora nós precisamos verificar se eles estão rodando, né, porém antes de nós rodarmos os testes, uma outra coisa que nós podemos fazer é criar um novo Docker Compose,
+
+209
+00:26:28.160 --> 00:26:37.160
+agora específico para os nossos testes, tá, nós tínhamos um Docker Compose que nós utilizamos aqui no nosso ambiente Sandbox para fazer os testes manuais,
+
+210
+00:26:37.160 --> 00:26:47.160
+porém não é legal nós testarmos, utilizarmos as mesmas instâncias, os mesmos containers, tanto para testes manuais quanto para testes automatizados, né,
+
+211
+00:26:47.160 --> 00:26:57.160
+porque os nossos testes automatizados eles estão sempre criando os índices, excluindo os índices e assim por diante, então nós precisamos aí de um outro Docker Compose
+
+212
+00:26:57.160 --> 00:27:07.160
+e nós vamos rodar o Elastic Client em uma outra porta para a gente evitar qualquer tipo de confusão, então vamos lá, aqui na nossa pasta Envy que deveria ter o Docker Compose,
+
+213
+00:27:07.160 --> 00:27:22.160
+deixa eu navegar aqui na verdade até o File Explorer para nós pegarmos o Docker Compose, nós temos o Docker Compose aqui dentro, eu vou copiar ele, vou até testes e vou colocar aqui dentro de testes shared, tá,
+
+214
+00:27:22.160 --> 00:27:33.160
+porque esse Docker Compose ele será utilizado tanto para os testes end-to-end quanto para os testes de integração, então acho que faz muito mais sentido colocar ele aqui dentro dos testes compartilhados,
+
+215
+00:27:33.160 --> 00:27:47.160
+né, nós já temos o arquivo aqui dentro, beleza, nós vamos mudar a porta, vamos deixar os volumes mapeados da mesma forma, porém a porta nós vamos colocar aqui 9291,
+
+216
+00:27:47.160 --> 00:28:07.160
+nós vamos colocar 9201, não é 9291, 9291 e 93, desculpa, na verdade eu falei errado novamente, né, nós vamos colocar a porta 9201 e 9301, beleza, e agora para o Kibana nós vamos remover,
+
+217
+00:28:07.160 --> 00:28:24.160
+que nós não precisamos, nós estamos trabalhando aqui com testes, a rede, a rede nós vamos manter a mesma, tá, eu acho que não tem necessidade de nós alterarmos aqui a rede, beleza, vamos fechar este arquivo, vamos aqui em propriedades e vamos,
+
+218
+00:28:24.160 --> 00:28:43.160
+nós não precisamos, na verdade, copiar para o Output Directory, então nós vamos manter dessa forma, tá, o que mais que nós precisamos fazer, eu acho que é só isso, vamos agora executar esse Docker Compose, deixa eu esperar aqui o meu PowerShell se abrir, vou até a pasta teste,
+
+219
+00:28:43.160 --> 00:29:12.160
+test-shared, beleza, docker-compose-up-d, nós temos aqui, falando que não foi criado, não foi criado para o projeto, essa rede não tem problema, vamos utilizar outra rede, tá, nós não precisamos da mesma rede,
+
+220
+00:29:12.160 --> 00:29:32.160
+então vamos até o projeto de testes compartilhado de novo, docker-compose, e vamos, vamos colocar aqui catalogue-api-testes, vamos verificar se ele já cria a rede automaticamente, eu não lembro se quando nós vamos no docker-compose ele cria,
+
+221
+00:29:33.160 --> 00:29:57.160
+ah sim, nós temos agora um conflito de nomes, né, então vamos aqui também ajustar para e2e, na verdade testes, né, vamos colocar testes, porque não é só para os testes end-to-end, vamos novamente rodar, vamos verificar se agora nós vamos executar com sucesso, beleza, já foi iniciado aqui o meu container, se nós olharmos no docker-compose, nós vamos ver que esse caso está rodando, tá,
+
+222
+00:29:57.160 --> 00:30:26.160
+ELK-ES01-testes, está rodando, vamos agora para o nosso teste explorer e vamos executar todos os testes para verificar se nós vamos continuar tendo um cenário de sucesso aqui para todos eles, vamos aguardar que o projeto compile, que o projeto se inicie, ele ainda está encontrando os projetos de teste, né, todos os testes, 41 testes encontrados, beleza,
+
+223
+00:30:27.160 --> 00:30:54.160
+os testes end-to-end falharam, tá, mas eu imagino que eu saiba o motivo deles terem falhado, os testes de integração provavelmente vão falhar também, eu já imagino o porquê, tá, então beleza, nós agora estamos rodando o Elasticsearch em uma outra porta, porém nós não alteramos a nossa aplicação para apontar para essa nova porta, né, então vamos lá, vamos primeiro para o projeto de testes de integração,
+
+224
+00:30:54.160 --> 00:31:23.160
+vamos até Common, Base Fixture, nós temos aqui a configuração do nosso Service Provider e aqui basta nós alterarmos para a porta 9201, perfeito, e para o projeto de testes end-to-end nós precisamos de um novo AppSettings, né, então nós vamos, nós já temos um AppSettings aqui, na verdade, nós já havíamos criado, ah sim, nós já havíamos criado, né, nas aulas anteriores, porém agora a porta é outra, a porta é 9201, beleza, vamos salvar esse AppSettings aqui,
+
+225
+00:31:23.160 --> 00:31:46.160
+vamos dar um Rebuild na Solution, perfeito, todos os projetos compilaram e agora nós vamos executar novamente e torcer para os testes funcionarem, vamos aguardar aqui, sempre demora um pouquinho, beleza, todos os testes já foram encontrados, os 41 testes,
+
+226
+00:31:47.160 --> 00:32:10.160
+perfeito, testes end-to-end já estão passando, os testes de integração também estão passando, vamos esperar que todos eles sejam executados, EliteCategory ok, o SearchCategory agora, SearchCategory, está demorando um pouquinho, mas eu acho que faz parte,
+
+227
+00:32:11.160 --> 00:32:30.160
+né, nós estamos sempre ali criando novos documentos, excluindo os documentos, criando índices, excluindo índices, então demora mesmo essa comunicação, beleza, todos os testes agora estão passando, tá, essa foi uma aula bastante longa, tivemos muita coisa para fazer, muita revatoração, mas eu acho que fez sentido nós fazermos tudo isso em uma única aula, tá,
+
+228
+00:32:30.160 --> 00:32:48.160
+se nós fôssemos dividir talvez o raciocínio ia ficar muito quebrado, muito complicado, mas claro, o projeto continua disponível lá no nosso repositório, você pode dar uma olhada, você pode conferir cada uma das classes e replicar aí também para o seu projeto, eu espero que você esteja gostando, nós nos vemos na nossa próxima aula.
+

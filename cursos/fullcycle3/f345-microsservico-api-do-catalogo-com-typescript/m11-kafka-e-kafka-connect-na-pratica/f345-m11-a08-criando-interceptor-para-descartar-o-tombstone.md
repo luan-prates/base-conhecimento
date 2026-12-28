@@ -1,0 +1,49 @@
+---
+tipo: aula
+curso: "Full Cycle 3.0"
+disciplina: "Microsserviço: API do Catálogo com TypeScript ( Back-end )"
+modulo: "Kafka e Kafka Connect na prática"
+aula: 8
+titulo: "Criando interceptor para descartar o tombstone event"
+duracao: "12:28"
+status: transcrita
+conteudo_id: 15061
+video_id: "4f6ee753-be0d-418b-8e47-529bab4e3fa1"
+temas: []
+---
+
+# Criando interceptor para descartar o tombstone event
+
+[Full Cycle 3.0](../../00-full-cycle-3.md) › [Microsserviço: API do Catálogo com TypeScript ( Back-end )](../f345-microsservico-api-do-catalogo-com-typescript.md) › [Kafka e Kafka Connect na prática](f345-m11-kafka-e-kafka-connect-na-pratica.md)
+
+← [Primeiro teste manual do consumidor de categoria](../m11-kafka-e-kafka-connect-na-pratica/f345-m11-a07-primeiro-teste-manual-do-consumidor-de-categoria.md) · [Dinamizando registro de eventos no Nest.js](../m11-kafka-e-kafka-connect-na-pratica/f345-m11-a09-dinamizando-registro-de-eventos-no-nest-js.md) →
+
+## Transcrição
+
+**[00:00]** Salve, Deus, beleza? Continuando essa saga aqui, a nossa API do catálogo. Então, no nosso primeiro teste, na última aula que nós pegamos ali o consumidor de categoria e começamos a receber os eventos do Kafka Connect, todas as operações aconteceram, exceto o finalmente ali da exclusão, porque aconteceu aquilo que eu já falei que era o Tombstone Event, que é a lápide ali do registro que nós estamos rastreando, né? Porque vamos imaginar que no momento que o Kafka Connect começa a identificar aquele registro ali, ele vai rastrear toda a vida dele, todas as modificações que vão acontecer, não somente as modificações de novas informações, mas também na infraestrutura, enfim, ele rastreia todo o ciclo de vida.
+
+**[00:48]** E aconteceu a exclusão, então ele vai capturar esse evento ali com Kafka Connect, ou aquele operation com o D, e vai gerar mais um evento com o valor da mensagem no Kafka Connect como NULL. Então vamos recapitular isso aqui novamente, que nós vimos na última aula, quando eu fizer uma exclusão lá no primeiro microserviço, o que acontece aqui na nossa aplicação? Como nós estamos sendo mais restritos e eu já valido o evento sendo recebido aqui, que ele tem que vir no formato desse CDC payload, ou seja, ele tem que ter o after, o before, o operation.
+
+**[01:44]** Então, aquele tombstone event nem vai chegar a ser processado pelo consumidor. E pelo comportamento do Kafka.js, que quando é lançada uma exceção, ele considera que esse erro é recuperável. Então, ele coloca essa mensagem ali num set timeout, ou melhor, num set timeout que ele faz isso, depois a gente vai falar mais sobre isso. E aí ele, por exemplo, começa com dois segundos de intervalo, aí ele manda o evento pra cá de volta. Aí depois vai de dois segundos pra quatro, pra oito, trinta e dois, enfim, ele cresce de forma exponencial até que ele tem ali um número de retentativas, ele quebra o consumidor e reinicia ele novamente. Mas enfim, a gente ficaria num loop infinito nisso aqui, como que a gente vai tratar essa informação.
+
+**[02:30]** Aqui que não vai ser, porque ela não vai conseguir chegar aqui. Eu não quero mexer lá no Kafka Server, que monta aqui o consumidor, porque não é da alçada dele também. Qualquer coisa que a gente for colocar para desconsiderar um null, às vezes eu posso querer estar trabalhando com um null. Então, o ideal seria capturar essa mensagem antes que ela chegasse aqui para a gente poder identificar esse Tombstone Event. E qual que seriam os dois candidatos? Primeiro seria o Midor, que é o conceito que acaba sendo embutido por conta do Express, mas nós temos algo mais poderoso que é o Interceptor, que a gente já falou no microserviço número 1, que ele fica nesse limiar da requisição e resposta, mas o Interceptor é mais poderoso porque ele pode trabalhar em outros contextos, como esse aqui do consumidor, no command line, enfim.
+
+**[03:28]** Então, eu já criei aqui quase o que a gente precisa. Eu chamei de tombstone-event.interceptor.ts. Então, tem um logger aqui só para poder falar que descartou, recebeu a mensagem, é bom fazer esse registro. A partir aqui do contexto, mudando para RPC, eu consigo pegar os dados que seriam passados lá para o meu consumidor. Então, aqui está a nossa mensagem, eu faço o console.log dela, e esse next handle aqui no momento, esse interceptor não está fazendo nada, a não ser criar um log. Mas a gente vai brincar exatamente com a mensagem que está chegando aqui para ver como a gente consegue identificar isso, então esse interceptor que vai ser legal, que ele não vai ser um interceptor que é global, eu posso chegar exatamente quando eu preciso, coloco o user interceptor aqui em cima do meu método e vou chamar o tombstone event interceptor, método e vou chamar o TombstoneEventInterceptor.
+
+**[04:26]** Beleza. E vou rodar aqui o meu consumidor. Show de bola. Então, vamos lá para o microserviço número 1 aqui e nós vamos gerar uma nova categoria e depois fazer a exclusão dela. Então, fiz aqui a geração da categoria. Vamos dar uma olhadinha já logo de cara o que ele vai mostrar aqui. Olha só, aqui no Kafka Event a gente tem uma promessa como retorno, certo? Agora, quando eu fazer aqui o delete, o que vai acontecer? Aqui a operação de create, agora aqui vai ser o delete.
+
+**[05:19]** Então, nós temos mais uma vez a promise, que ela vai acabar chegando lá como a nossa mensagem. E aqui depois do d, aí sim, daqui dessa chave para baixo, é o console.log que está sendo mostrado lá. Está vendo que aqui a gente já consegue pegar a mensagem como nu? Por que a gente tem aquela promessa e aqui chegou como NULL? Porque a mensagem veio simples, então ela não teve que ser transformada, então ela é passada da forma básica como ela é. Então, se eu ver que tem um VALUE e esse VALUE for exatamente igual a a null, na verdade até daria para poder fazer assim, não preciso nem ver se tem um value, a gente poderia colocar sim. .value, eu vou colocar um optional chain, porque isso aqui às vezes pode ser undefined, se for igual a null, porque aí com o modo strict aqui, eu tenho certeza se for exatamente igual a null, a gente pode fazer o logger, e eu quero que não chegue lá no meu consumidor, então aqui nós vamos retornar um tipo do RxJS ou RxJS, que ele tem que retornar aqui, observa, vou retornar esse empty aqui.
+
+**[06:59]** Pronto. Caso contrário, ele continua o processamento de forma convencional. Então, eu vou tirar esse carinha daqui e agora a gente sabe, né? Ele vai descartar ali o Tombstone Event. Então, vamos lá. Deixa eu voltar aqui para a minha aplicação. Vamos fazer aqui o primeiro teste para o post ele processou, então significa que ele chegou lá bonitinho e tem aqui os dados a gente tem essa certeza ainda, então vamos fazer aqui o delete e ele está batendo aqui no Validation Pipe, eu até olhei exatamente o que está acontecendo, que aqui, na verdade, não é esse message, é Kafka Message, eu descarto esse cara aqui.
+
+**[07:56]** Então, eu tenho que pegar exatamente o dado que vem aqui do contexto para poder fazer essa análise. Show de bola. Então, vamos lá. Eu vou fazer aqui o post, aí vamos ir pra cá, tá lá ó, criação, beleza, e agora vem o delete. Aí aqui ele fez o descarte. Eu acho que a lib não gostou exatamente de fazer isso aqui. Poderia colocar um off, empty, que eu acho que vai ser melhor.
+
+**[08:56]** Aí eu passo o valor. Empty aqui, vamos ver. Ele vai criar o observable com aquele valor ali. Então, beleza. E aqui agora ele descartou. O que é importante que a gente tenha certeza agora desse descarte é exatamente olhar qual é o último offset que está presente aqui no tóp consumidor aqui, o grupo que eu criei, que ele vai criando aqui trocentos, né?
+
+**[09:49]** Na verdade é importante a gente pegar aqui o ID do grupo de consumidor, vamos pegar exatamente o correto, porque aí dá para selecionar aqui, porque ele não mostra todos, ele vai mostrar uma paginação ali. ele vai mostrar uma paginação ali então aqui está correto porque ele já está no offset 99 e nós estamos aqui no momento não tenho paginação estou na página 1 ainda estou aqui no 98 que é justamente se eu pegar o id do último que veio ele descartou aqui o evento que veio aqui de exclusão a gente pega exatamente aqui o id para poder confirmar aqui no red panda se é o mesmo preciso pegar todos aqui, ele aqui está mostrando todos já vi que é então é esse último que teve aqui e ele não é a gente vê que ele não aconteceu mais nada depois né e dá até pra gente poder fazer aqui ainda ele tá fazendo a validação ele já tá validando aqui se é read, create, update ou delete, então ele não cairia ali de forma nenhuma, é a validação, isso aqui já aprova né, porque se caso tivesse acontecendo qualquer questão ele iria lançar um erro aqui, não lançou um erro aqui se lançar um erro ele fica retentando a mensagem, processar a mensagem.
+
+**[11:29]** E ele mostrou o tombstone event interceptor aqui, fez o descarte, então ótimo. Inclusive, a gente pode até fazer uma coisa aqui, vou aproveitar, essas tagzinhas elas servem depois lá para você fazer o rastreamento. É interessante que a gente use aqui como tags, né? Então aqui eu coloco como tags e aqui também. Os interceptos, como eu já tinha explicado no microserviço anterior, são muito poderosos, né? Você pode fazer de tudo aqui, então a gente não teve que mudar nada, a gente só vai ter que chegar em cada consumidor e acrescentar esse use interceptor para que ele descarte esse evento e eu posso fazer outros descartes também a partir desse interceptor, tirando a lógica do meu consumidor, show de bola pessoal, então vamos seguir a nossa saga, é isso aí e até a próxima
+
+---
+
+← [Primeiro teste manual do consumidor de categoria](../m11-kafka-e-kafka-connect-na-pratica/f345-m11-a07-primeiro-teste-manual-do-consumidor-de-categoria.md) · [Dinamizando registro de eventos no Nest.js](../m11-kafka-e-kafka-connect-na-pratica/f345-m11-a09-dinamizando-registro-de-eventos-no-nest-js.md) →

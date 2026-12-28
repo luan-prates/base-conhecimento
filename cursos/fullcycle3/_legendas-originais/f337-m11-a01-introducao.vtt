@@ -1,0 +1,210 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.600
+Olá, seja muito bem-vindo a mais um módulo aqui do nosso curso, e neste módulo nós
+
+2
+00:00:04.600 --> 00:00:08.400
+iremos trabalhar na nossa API GraphQL. Nós vamos adicionar as queries
+
+3
+00:00:08.400 --> 00:00:12.280
+relacionadas a gênero, e nós teremos ali duas queries. Nós teremos a query
+
+4
+00:00:12.280 --> 00:00:16.160
+searchGeneric e teremos uma outra query, sobre a qual nós vamos falar ainda mais
+
+5
+00:00:16.160 --> 00:00:20.000
+adiante, que servirá simplesmente de exemplo para mostrar para você como
+
+6
+00:00:20.000 --> 00:00:24.240
+funciona um beta loader utilizando o hotchocolate, que é o package que nós estamos
+
+7
+00:00:24.240 --> 00:00:28.320
+utilizando aqui para criar a nossa API GraphQL. Então vamos lá, nós não teremos
+
+8
+00:00:28.320 --> 00:00:32.880
+as mutações, porque eu já expliquei que nós teremos as operações de escrita
+
+9
+00:00:32.880 --> 00:00:36.720
+acontecendo simplesmente quando nós recebermos os eventos de atualização do
+
+10
+00:00:36.720 --> 00:00:39.800
+banco de dados para o admin do catálogo de vídeos.
+
+11
+00:00:39.800 --> 00:00:43.840
+Nós criamos as mutações para a categoria simplesmente para
+
+12
+00:00:43.840 --> 00:00:48.200
+exemplificar, para mostrar para você como funciona as mutações utilizando o
+
+13
+00:00:48.200 --> 00:00:51.960
+hotchocolate, e como nós podemos construir isso em .NET.
+
+14
+00:00:51.960 --> 00:00:55.640
+Bom, vamos lembrar aqui primeiramente como funcionam os testes end-to-end.
+
+15
+00:00:55.680 --> 00:00:58.440
+Nós estamos trabalhando com TDD, então a nossa preocupação primeira é ter os
+
+16
+00:00:58.440 --> 00:01:02.760
+nossos testes. Vamos aqui abrir o projeto de testes end-to-end,
+
+17
+00:01:02.760 --> 00:01:06.840
+nós temos aqui a nossa pasta GraphQL com a pasta de categorias, temos aqui
+
+18
+00:01:06.840 --> 00:01:11.000
+em common, uma categoria de test fixture, e já vemos algo aqui interessante, que é o
+
+19
+00:01:11.000 --> 00:01:15.960
+nosso catálogo client. E esse cara aqui, ele é o client gerado pelo
+
+20
+00:01:15.960 --> 00:01:20.280
+strawberry shake automaticamente. Esse strawberry shake, ele é o package que nós
+
+21
+00:01:20.280 --> 00:01:24.480
+utilizamos em conjunto com o hotchocolate, que serve para nós consumirmos os
+
+22
+00:01:24.520 --> 00:01:28.320
+recursos expostos pela nossa API GraphQL. Esse cara aqui, ele é gerado
+
+23
+00:01:28.320 --> 00:01:34.640
+automaticamente. Nós simplesmente passamos para ele a URL, a URI da nossa
+
+24
+00:01:34.640 --> 00:01:39.320
+API GraphQL, ele automaticamente baixa o schema para nós, e nós conseguimos
+
+25
+00:01:39.320 --> 00:01:44.360
+criar arquivos GraphQL, especificando as nossas queries e mutations de acordo com
+
+26
+00:01:44.360 --> 00:01:48.840
+esse schema. Então, vamos dar uma olhada aqui, nós temos primeiro o arquivo de
+
+27
+00:01:48.840 --> 00:01:54.360
+configurações, onde nós colocamos aqui a URL, onde a nossa API está exposta,
+
+28
+00:01:54.360 --> 00:01:59.000
+então nós colocamos ela para rodar aqui localmente, nós rodamos um determinado
+
+29
+00:01:59.000 --> 00:02:05.480
+comando que gera para nós todo o schema, que na verdade baixa o schema a partir
+
+30
+00:02:05.480 --> 00:02:11.240
+dessa URL. E o schema, ele está aqui, em schema GraphQL, nós temos a nossa query,
+
+31
+00:02:11.240 --> 00:02:17.400
+temos aqui as nossas duas mutations, os nossos tipos, e assim por diante.
+
+32
+00:02:17.400 --> 00:02:21.560
+E aí, nós conseguimos utilizar esse cara da seguinte forma, nós podemos fazer aqui,
+
+33
+00:02:21.560 --> 00:02:26.080
+por exemplo, GraphQL Client, e nós temos acesso a todas as operações, temos, por
+
+34
+00:02:26.080 --> 00:02:31.040
+exemplo, deleteCategoryOperation, e nós podemos utilizá-lo ou executá-lo a
+
+35
+00:02:31.040 --> 00:02:37.920
+partir do comando executeAsync, e ele espera aqui um ID. E essa definição
+
+36
+00:02:37.920 --> 00:02:42.720
+dessa operação, dessa mutação, ela foi definida nesse arquivo deleteCategory
+
+37
+00:02:42.720 --> 00:02:46.680
+GraphQL. Então, o Strawberry Shake, ele automaticamente identifica esses
+
+38
+00:02:46.760 --> 00:02:53.320
+arquivos GraphQL, e ele lê as mutações e as queries que nós realizamos, e dispõe
+
+39
+00:02:53.320 --> 00:02:57.960
+essas operações a partir do seu client, certo? Então, para que a gente consiga
+
+40
+00:02:57.960 --> 00:03:04.040
+expor o Search Genre e utilizá-lo a partir desse client, nós precisamos
+
+41
+00:03:04.040 --> 00:03:08.720
+primeiro definir o nosso schema, nós precisamos atualizar o nosso schema no
+
+42
+00:03:08.720 --> 00:03:14.120
+nosso projeto API. Nós poderíamos fazer isso diretamente nos testes, nós poderíamos
+
+43
+00:03:14.120 --> 00:03:19.440
+ir digitando e ir considerando os resultados de acordo com o que nós já
+
+44
+00:03:19.440 --> 00:03:23.440
+sabemos como funciona, porém nós teríamos vários erros de compilação, nós não
+
+45
+00:03:23.440 --> 00:03:27.200
+teríamos inteligência para nos ajudar. Então, eu acho mais produtivo nós
+
+46
+00:03:27.200 --> 00:03:31.680
+atualizarmos primeiro no projeto API, mesmo que isso vire um pouco as regras do
+
+47
+00:03:31.680 --> 00:03:36.680
+TDD, mas eu acho que vale a pena nós primeiro, então, atualizarmos a API,
+
+48
+00:03:36.680 --> 00:03:41.120
+atualizarmos o nosso schema, criarmos o nosso arquivo GraphQL aqui nos nossos
+
+49
+00:03:41.120 --> 00:03:46.240
+testes, então, criarmos de fato os nossos testes end-to-end. Depois disso, nós de
+
+50
+00:03:46.240 --> 00:03:50.800
+fato implementamos as operações que nós definimos lá na nossa API, beleza?
+
+51
+00:03:50.800 --> 00:03:53.240
+Porém, nós faremos isso na nossa próxima aula.
+
+52
+00:03:53.240 --> 00:03:57.360
+Espero que você esteja gostando e nós nos vemos lá!
+

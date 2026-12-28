@@ -1,0 +1,258 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:01.580
+Salve, Deus! Beleza?
+
+2
+00:00:01.700 --> 00:00:03.580
+Continuando a nossa saga aqui no nosso CodeFlix,
+
+3
+00:00:03.700 --> 00:00:05.180
+assistindo o catálogo.
+
+4
+00:00:05.300 --> 00:00:08.980
+Eu quero corrigir, nessa aula, aquele bug de gerar filas
+
+5
+00:00:09.100 --> 00:00:10.980
+com um nome aleatório,
+
+6
+00:00:11.100 --> 00:00:15.180
+que a biblioteca que integra com o NestJS está fazendo
+
+7
+00:00:15.300 --> 00:00:17.980
+por causa da configuração da dead letter.
+
+8
+00:00:18.100 --> 00:00:22.480
+Parece que ele não encontra o nome da fila
+
+9
+00:00:22.600 --> 00:00:23.980
+e aí cria uma aleatória,
+
+10
+00:00:24.100 --> 00:00:26.380
+mas cria também a que a gente determinou.
+
+11
+00:00:26.500 --> 00:00:28.480
+Então, bora aqui para o VS Code.
+
+12
+00:00:29.460 --> 00:00:31.560
+Eu fiz duas coisas aqui, pessoal.
+
+13
+00:00:31.680 --> 00:00:34.760
+Eu fiz um teste com essa opção
+
+14
+00:00:34.880 --> 00:00:38.360
+create queue if not exists, igual a falso,
+
+15
+00:00:38.480 --> 00:00:41.760
+ou seja, para ele não criar a fila...
+
+16
+00:00:42.860 --> 00:00:46.960
+Ele cria a fila se não existe, coloquei como falso.
+
+17
+00:00:48.960 --> 00:00:52.060
+Esse comportamento aqui continua criando a minha fila normalmente,
+
+18
+00:00:52.180 --> 00:00:53.860
+mas não cria aquelas outras lá.
+
+19
+00:00:53.980 --> 00:00:57.760
+Mas também eu fiz aqui a criação de um serviço que, nesse caso,
+
+20
+00:00:58.140 --> 00:01:01.540
+essa opção não funcionar,
+
+21
+00:01:01.660 --> 00:01:03.740
+que normalmente eu faço nas minhas aplicações,
+
+22
+00:01:03.860 --> 00:01:06.840
+na verdade, eu fazia antes, que é essa opção aqui de criar fila,
+
+23
+00:01:06.960 --> 00:01:09.040
+ela até não existia antes na lib.
+
+24
+00:01:09.840 --> 00:01:13.540
+Eu crio um serviço que é executado ali no momento
+
+25
+00:01:13.660 --> 00:01:17.340
+que os módulos do Nest estão iniciando.
+
+26
+00:01:18.040 --> 00:01:20.040
+Então, esse create deletes queue
+
+27
+00:01:20.160 --> 00:01:24.340
+vai acabar pegando ali a conexão com a MQP Connection
+
+28
+00:01:24.460 --> 00:01:27.040
+e eu faço a mesma estratégia que eu fiz
+
+29
+00:01:27.420 --> 00:01:28.620
+lá nos testes.
+
+30
+00:01:28.740 --> 00:01:31.320
+Eu crio um canal separado para poder forçar
+
+31
+00:01:31.440 --> 00:01:33.320
+a conexão com esse canal
+
+32
+00:01:33.740 --> 00:01:35.820
+e aí eu faço o que eu tenho que fazer.
+
+33
+00:01:35.940 --> 00:01:42.420
+Então, eu pego aqui o canal, faço a sessão lá com a minha Exchange,
+
+34
+00:01:42.540 --> 00:01:48.120
+apesar que a Exchange já vai existir aqui, não tem problema,
+
+35
+00:01:48.240 --> 00:01:49.620
+ele não vai criar.
+
+36
+00:01:49.940 --> 00:01:53.320
+Inclusive, a gente nem precisa passar essas duas opções aqui,
+
+37
+00:01:53.440 --> 00:01:54.820
+pode ficar até mais simples,
+
+38
+00:01:55.000 --> 00:01:57.100
+porque ele vai criar a durable para o padrão.
+
+39
+00:01:59.400 --> 00:02:01.800
+Então, a gente cria a Exchange, cria a fila
+
+40
+00:02:01.920 --> 00:02:04.800
+e faz a sessão dela de forma manual.
+
+41
+00:02:05.100 --> 00:02:08.500
+E aí, se a gente quiser usar esse serviço,
+
+42
+00:02:08.620 --> 00:02:12.500
+é só colocar ele junto aqui com o filter agora que está global também.
+
+43
+00:02:13.700 --> 00:02:17.400
+Aí ele vai ser executado aqui uma vez.
+
+44
+00:02:17.520 --> 00:02:21.600
+Então, até coloquei o comentário aqui sobre essa questão,
+
+45
+00:02:21.680 --> 00:02:30.180
+porque às vezes a gente não sabe se a lib vai atrasar a conexão ou não.
+
+46
+00:02:30.300 --> 00:02:34.180
+Então, é interessante forçar aqui uma conexão com o canal.
+
+47
+00:02:34.300 --> 00:02:35.980
+Mas vamos fazer aqui um teste.
+
+48
+00:02:36.100 --> 00:02:39.180
+Eu estou com a aplicação rodando, vou parar a aplicação.
+
+49
+00:02:40.780 --> 00:02:43.480
+Aí eu tenho aqui só a minha fila morta.
+
+50
+00:02:43.600 --> 00:02:46.580
+Agora eu reiniciei o Raptime Queue para ele excluir todas as filas.
+
+51
+00:02:46.980 --> 00:02:48.580
+Tinha muita fila já criada.
+
+52
+00:02:49.060 --> 00:02:50.360
+Exclui a minha...
+
+53
+00:02:51.160 --> 00:02:55.260
+Inclusive, vou até excluir também a Exchange morta.
+
+54
+00:02:58.960 --> 00:03:01.060
+E até a minha fila também.
+
+55
+00:03:01.660 --> 00:03:02.760
+Vou excluir tudo.
+
+56
+00:03:03.860 --> 00:03:07.060
+Então, ao rodar aqui...
+
+57
+00:03:13.860 --> 00:03:16.360
+Ele criou a DLX, criou a nossa fila
+
+58
+00:03:16.740 --> 00:03:18.740
+e também criou a Exchange topic aqui.
+
+59
+00:03:18.860 --> 00:03:19.940
+Então, show de bola.
+
+60
+00:03:20.540 --> 00:03:23.240
+Então, já temos esse comportamento corrigido
+
+61
+00:03:23.360 --> 00:03:26.740
+e registrado aí na aula para que vocês possam corrigir também.
+
+62
+00:03:26.860 --> 00:03:28.540
+E fica aqui uma outra alternativa.
+
+63
+00:03:28.660 --> 00:03:31.040
+Vamos evoluir nossa saga. É isso aí.
+
+64
+00:03:31.160 --> 00:03:32.240
+E até a próxima.
+

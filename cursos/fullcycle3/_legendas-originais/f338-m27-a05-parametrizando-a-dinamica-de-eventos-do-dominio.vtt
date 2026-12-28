@@ -1,0 +1,502 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.680
+Agora então a gente vai introduzir um dos conceitos mais legais que tem aqui na nossa
+
+2
+00:00:03.680 --> 00:00:04.680
+camada de infra.
+
+3
+00:00:04.680 --> 00:00:06.480
+Sinceramente eu estava bem susto pra fazer isso.
+
+4
+00:00:06.480 --> 00:00:10.240
+Que é justamente trabalhar já com a dinâmica de eventos.
+
+5
+00:00:10.240 --> 00:00:13.440
+Não vou implementar em si as ações, mas eu quero mostrar a dinâmica como que vai
+
+6
+00:00:13.440 --> 00:00:17.840
+ser fácil e quando você ver talvez até dar aquele estalo na mente.
+
+7
+00:00:17.840 --> 00:00:18.840
+Isso é bem legal.
+
+8
+00:00:18.840 --> 00:00:23.400
+É o seguinte, perceba, nós temos aqui os nossos eventos, que no caso a gente tem o
+
+9
+00:00:23.400 --> 00:00:28.320
+nosso video created event, com o sufixo event, beleza.
+
+10
+00:00:28.920 --> 00:00:32.960
+De certa forma esse cara aqui já está injetado lá no nosso use case, através da inversão
+
+11
+00:00:32.960 --> 00:00:36.840
+de dependência, onde a gente injetou a interface e aqui eu implemento a interface, beleza.
+
+12
+00:00:36.840 --> 00:00:37.840
+E tudo ok.
+
+13
+00:00:37.840 --> 00:00:43.240
+Então, em algum momento, esse método despath vai ser chamado, ou seja, quando subir a mídia
+
+14
+00:00:43.240 --> 00:00:44.240
+do vídeo.
+
+15
+00:00:44.240 --> 00:00:48.560
+Então esse despath vai ser chamado e aqui então a gente vai ter, através desse event
+
+16
+00:00:48.560 --> 00:00:54.320
+aqui, os próprios dados do evento, porque aqui a gente está injetando, se eu abrir
+
+17
+00:00:54.320 --> 00:01:00.400
+aqui o nosso base, vídeo e use case, deixar aqui o nosso despath, então veja que no despath
+
+18
+00:01:00.400 --> 00:01:04.760
+a gente está passando aqui um new video created event, ou seja, a gente está passando aqui
+
+19
+00:01:04.760 --> 00:01:12.200
+um evento que por sua vez, deixa eu só abrir aqui para mostrar, a gente tem o nome do evento,
+
+20
+00:01:12.200 --> 00:01:17.360
+então eu tenho que ir através do método público chamado getEventName, então consigo
+
+21
+00:01:17.360 --> 00:01:22.280
+pegar o nome do evento, que no caso é video created, e nós temos o método payload, então
+
+22
+00:01:22.280 --> 00:01:27.400
+veja que aqui eu tenho todos os dados que eu preciso para fazer, ou seja, para trabalhar
+
+23
+00:01:27.400 --> 00:01:28.400
+com esse evento.
+
+24
+00:01:28.400 --> 00:01:33.840
+Aqui no caso eu tenho o resourceId, que é o path, ou seja, o id da mídia que a gente
+
+25
+00:01:33.840 --> 00:01:38.680
+trabalhou ali, do vídeo, da entidade, então no final das contas eu tenho esse id aqui,
+
+26
+00:01:38.680 --> 00:01:44.120
+e nós temos também, aqui tem inclusive, eu não utilizei no save, poderia dar algum
+
+27
+00:01:44.120 --> 00:01:48.560
+bug, não vai dar, na realidade pensando bem não dá algum bug, porque quando dispara
+
+28
+00:01:48.560 --> 00:01:54.440
+o evento, a gente tem o nosso videofile, então ok, deixa eu só ver se esse método
+
+29
+00:01:54.440 --> 00:02:00.080
+é videofile mesmo, deixa eu abrir aqui a nossa entidade de vídeo, é bom que a gente
+
+30
+00:02:00.080 --> 00:02:05.120
+já, que tem um método aqui que retorna a própria mídia do vídeo, do que a gente
+
+31
+00:02:05.120 --> 00:02:14.160
+está trabalhando ali, vídeofile, está perfeito, então está perfeito isso aqui, é isso mesmo,
+
+32
+00:02:14.160 --> 00:02:22.120
+e aqui no caso a gente pega o path, deixa eu só ver se é path mesmo, é o file path,
+
+33
+00:02:22.120 --> 00:02:29.080
+a gente já pegou aqui um bug, e esse bug aqui vai estourar a nossa cara em algum momento,
+
+34
+00:02:29.080 --> 00:02:33.040
+no teste de degraçao em algum momento vai pegar esse bug aqui, mas enfim, então a gente
+
+35
+00:02:33.040 --> 00:02:36.960
+já antecipou um problema, então o grande ponto é que através desse cat payload eu
+
+36
+00:02:36.960 --> 00:02:42.520
+consigo outras informações do resourceId, o id da mídia, ou seja, o id do vídeo, e
+
+37
+00:02:42.520 --> 00:02:46.000
+eu tenho exatamente qual o path, onde foi armazenado esse vídeo, que é o que eu preciso
+
+38
+00:02:46.000 --> 00:02:49.960
+para mandar para o nosso outro microserviço, o microserviço engoleng, que vai fazer o
+
+39
+00:02:49.960 --> 00:02:54.000
+encoder desse vídeo, legal, então nós já temos todas essas informações aqui, então
+
+40
+00:02:54.000 --> 00:03:00.720
+esse é o payload, está perfeito, então agora, o que a gente tem que fazer, em algum
+
+41
+00:03:00.720 --> 00:03:04.960
+momento, ou seja, quando fizer o upload da mídia do vídeo, esse método de path vai
+
+42
+00:03:04.960 --> 00:03:10.120
+ser chamado, ok, e agora o que é que eu vou fazer, eu vou disparar um evento, então como
+
+43
+00:03:10.120 --> 00:03:15.520
+que a gente dispara um evento no Larv? Event, posso utilizar o helper event, e aqui eu passo
+
+44
+00:03:15.520 --> 00:03:19.960
+o evento, qual evento que eu vou disparar? Eu poderia ter um outro evento, ou eu posso
+
+45
+00:03:19.960 --> 00:03:23.400
+disparar o próprio evento, por que que eu vou disparar o próprio evento? Então passo
+
+46
+00:03:23.400 --> 00:03:29.560
+aqui um event, e eu passo este cara, na realidade aqui não é o próprio evento em si, mas
+
+47
+00:03:29.560 --> 00:03:32.880
+no caso o que que eu vou passar? O próprio evento que eu recebi aqui, este evento, porque
+
+48
+00:03:32.880 --> 00:03:36.920
+o evento que a gente dispara é o evento do nosso construtor, ou seja, o evento que vem
+
+49
+00:03:36.920 --> 00:03:44.680
+aqui, que a gente dispara o Larv, e no caso, cadê aqui? Inclusive, eu poderia deixar até
+
+50
+00:03:44.680 --> 00:03:47.640
+um nome mais genérico, se eu quisesse também, porque eu estou disparando um evento que vem
+
+51
+00:03:47.640 --> 00:03:52.640
+no meu objeto, podia chamar só de video event, por exemplo, ele aqui poderia despachar vários
+
+52
+00:03:52.640 --> 00:03:58.000
+eventos que eu recebi no nosso path, cadê até mais genérico? A gente pode até pensar
+
+53
+00:03:58.000 --> 00:04:01.320
+nessa estratégia, mas aqui como eu quero deixar bem claro, está ok também, não está
+
+54
+00:04:01.320 --> 00:04:05.120
+errado, no final das contas eu estou disparando o evento que eu recebi aqui, e onde vem esse
+
+55
+00:04:05.120 --> 00:04:08.800
+evento, deixa eu abrir com o nosso Bezier de novo para mostrar, no caso, no final das
+
+56
+00:04:08.800 --> 00:04:13.280
+contas, a gente está disparando este evento aqui, que é o video created event, que vem
+
+57
+00:04:13.280 --> 00:04:17.960
+lá do nosso domínio, está perfeito, e tem todas as informações, então no final das
+
+58
+00:04:17.960 --> 00:04:21.960
+contas eu estou disparando este evento aqui, ou seja, eu peguei um evento que está no
+
+59
+00:04:21.960 --> 00:04:27.000
+meu domínio e disparei ele agora, lindo, está tudo perfeito, só essa questão do
+
+60
+00:04:27.000 --> 00:04:31.120
+nome aqui agora, que pensando, refletindo bem, talvez faça mais sentido eu deixando
+
+61
+00:04:31.120 --> 00:04:33.840
+um nome mais genérico, porque aqui eu posso disparar um evento, no caso que a gente já
+
+62
+00:04:33.840 --> 00:04:38.880
+está disparando um evento de criação, que vem desse nosso objeto de evento, mas
+
+63
+00:04:38.880 --> 00:04:43.120
+eu poderia, ou seja, neste lugar aqui, eu posso disparar vários eventos, se você já
+
+64
+00:04:43.120 --> 00:04:50.520
+quiser corrigir isso, chama aqui de video event, video domain event, aí eu posso corrigir
+
+65
+00:04:50.520 --> 00:04:59.240
+aqui, mudo o nome do arquivo, aí o evento aqui vai ficar dinâmico, e o que eu posso
+
+66
+00:04:59.240 --> 00:05:07.520
+fazer agora, aí eu posso vir aqui, no nosso provider, nosso clean access provider, aqui
+
+67
+00:05:07.520 --> 00:05:17.000
+onde está o nosso event, o renomeio, para não dar erro, perfeito, resolvido esse caso,
+
+68
+00:05:17.000 --> 00:05:24.560
+para desencargo de consciência, roda o teste aqui, nenhum bug, perfeito, então o nosso
+
+69
+00:05:24.560 --> 00:05:28.160
+video event, ele vai disparar o nosso evento de domínio, qual que é o evento de domínio
+
+70
+00:05:28.160 --> 00:05:35.080
+que a gente está recebendo aqui, vamos abrir aqui o nosso base de novo, é justamente
+
+71
+00:05:35.080 --> 00:05:40.880
+esse cara aqui, esse video created event, deixa eu abrir ele, e este evento aqui que
+
+72
+00:05:40.880 --> 00:05:45.160
+não faz as coisas, está sendo disparado, então agora é que entra a mágica do larval,
+
+73
+00:05:45.160 --> 00:05:49.240
+então eu vou criar um Lysner, e vou ligar o Lysner a este nosso cara daqui, ou seja,
+
+74
+00:05:49.240 --> 00:05:54.160
+a este evento, que está no nosso domínio, está no core da nossa aplicação, e fala
+
+75
+00:05:54.160 --> 00:05:57.600
+assim, toda vez que esse evento for disparado, que é o que a gente fez aqui, vamos estar
+
+76
+00:05:57.600 --> 00:06:00.880
+disparando no final das contas este evento aqui, então toda vez que disparar ele, o
+
+77
+00:06:00.880 --> 00:06:03.720
+que é que eu vou fazer, eu vou ligar ele a um Lysner, ou vários Lysners, ou seja,
+
+78
+00:06:03.720 --> 00:06:07.160
+para tomar uma série de ações, e qual que é uma dessas ações que a gente vai tomar,
+
+79
+00:06:07.160 --> 00:06:10.720
+deixa eu criar esse Lysner aqui então, uma das ações que a gente vai tomar, quando
+
+80
+00:06:10.720 --> 00:06:18.440
+fizer você disparar este evento, vamos pegar a peça artisan, e aqui dois pontos, Lysner,
+
+81
+00:06:18.440 --> 00:06:26.200
+é justamente enviar o video, então send media, ou send video, pode ser o nome que
+
+82
+00:06:26.200 --> 00:06:34.040
+você quiser, para o micro encoder, deixar o nome bem claro, do que essa action está
+
+83
+00:06:34.040 --> 00:06:39.320
+fazendo, ou seja, o que a Lysner está fazendo, aí já poderia ligar o evento, mas aqui eu
+
+84
+00:06:39.320 --> 00:06:47.280
+vou fazer manualmente, maravilha, criou aqui o nosso Lysner, aqui, e aqui eu posso utilizar
+
+85
+00:06:47.280 --> 00:06:50.120
+todos os recursos do Laravel, como por exemplo, trabalhar com queers e tudo mais, a gente
+
+86
+00:06:50.120 --> 00:06:56.000
+vai trabalhar, de certa forma já trabalha, aqui eu recebo o evento em si, mas eu tenho
+
+87
+00:06:56.000 --> 00:07:00.960
+relação a eles agora, beleza, eu já criei o evento, ou seja, eu já criei quem vai disparar
+
+88
+00:07:00.960 --> 00:07:05.400
+os nossos eventos, esse cara aqui, que vai simplesmente fazer uma espécie de evento,
+
+89
+00:07:05.400 --> 00:07:09.000
+aí ele disparou este evento daqui, e agora eu tenho que ligar esse evento a esse Lysner,
+
+90
+00:07:09.000 --> 00:07:10.000
+como que a gente faz isso?
+
+91
+00:07:10.000 --> 00:07:15.720
+A gente vai no nosso provider, estamos dentro de app, provider, aqui no nosso event source
+
+92
+00:07:15.720 --> 00:07:22.720
+provider, e agora aqui no listing, a gente declara todos os nossos eventos ouventes,
+
+93
+00:07:22.720 --> 00:07:25.480
+então qual é o evento que é disparado no final das contas?
+
+94
+00:07:25.480 --> 00:07:30.640
+Isso aqui, video event, por isso que eu tenho o nome ali para não confundir, são eventos
+
+95
+00:07:30.640 --> 00:07:39.440
+diferentes, são video event created, que está lá no nosso domínio, então quando
+
+96
+00:07:39.440 --> 00:07:43.680
+disparar esse evento, eu vou ligar ele, ou seja, quais Lysners, ou seja, quais ações
+
+97
+00:07:43.680 --> 00:07:44.680
+que eu vou tomar?
+
+98
+00:07:44.680 --> 00:07:55.240
+Vai ser justamente esse daqui, o sent video to micro encoder, ou seja, eu estou enviando,
+
+99
+00:07:55.240 --> 00:08:01.160
+ou seja, disparou esse evento, automaticamente vai disparar, vai chegar neste Lysner aqui,
+
+100
+00:08:01.160 --> 00:08:04.640
+e neste cara daqui, ou seja, que eu poderia enviar um e-mail, poderia fazer várias coisas,
+
+101
+00:08:04.640 --> 00:08:08.520
+poderia ter um outro Lysner aqui, simplesmente para enviar e-mail, send e-mail falando que
+
+102
+00:08:08.520 --> 00:08:13.160
+o vídeo foi feito upload, então agora aqui é o limite para você trabalhar, questão
+
+103
+00:08:13.160 --> 00:08:17.920
+de eventos no Largo é bem tranquilo, e bem gostoso de trabalhar também, e aqui neste
+
+104
+00:08:17.920 --> 00:08:23.360
+cara, e aqui em evento, eu tenho todas as informações do evento, como por exemplo,
+
+105
+00:08:23.360 --> 00:08:32.160
+por enquanto vou dar um dd aqui, chamado, por exemplo, get payload, aquele método que
+
+106
+00:08:32.160 --> 00:08:37.240
+a gente tem lá e retorna as informações do evento, então com esse aqui eu já tenho
+
+107
+00:08:37.240 --> 00:08:41.960
+o ID da media, ou seja, o ID da identidade do vídeo, e onde o vídeo foi armazenado,
+
+108
+00:08:41.960 --> 00:08:46.360
+então eu tenho todas as informações aqui, e a partir de agora, eu posso fazer o que
+
+109
+00:08:46.360 --> 00:08:51.000
+eu quiser, que no caso, neste ouvinte aqui, ou seja, neste Lysner, a gente vai pegar e
+
+110
+00:08:51.000 --> 00:08:54.320
+mandar essa informação lá para o nosso microencoder, então eu queria só mostrar
+
+111
+00:08:54.320 --> 00:09:03.720
+a dinâmica, que é exatamente essa aqui, e que eu vou simplesmente restar um log, e
+
+112
+00:09:03.720 --> 00:09:14.720
+só isso, não importa esse log, e beleza, então basicamente essa vai ser a dinâmica,
+
+113
+00:09:14.720 --> 00:09:18.440
+de eventos que a gente vai trabalhar aqui, mas perceba, que a gente tem o nosso evento
+
+114
+00:09:18.440 --> 00:09:22.800
+de criação de vídeo, que poderia ter vários eventos, a gente tem o nosso disparador de
+
+115
+00:09:22.800 --> 00:09:26.480
+eventos, que pode ser para criação, que é essa dinâmica que a gente fez aqui, esse
+
+116
+00:09:26.480 --> 00:09:29.680
+mesmo cara, a gente pode disparar um evento para criação, se você quiser depois um
+
+117
+00:09:29.680 --> 00:09:34.600
+evento para update de vídeo, e o mais legal de tudo, é que por exemplo, disparou um evento,
+
+118
+00:09:34.600 --> 00:09:39.440
+que no caso aqui, a gente definiu que vai ser o nosso video created event, que tem todas
+
+119
+00:09:39.440 --> 00:09:43.720
+essas informações, então uma vez disparou este evento aqui, eu posso por exemplo, ter
+
+120
+00:09:43.720 --> 00:09:47.800
+vários Lysners associados a ele, e fazer várias ações, como neste caso, a gente
+
+121
+00:09:47.800 --> 00:09:50.680
+vai enviar para o nosso microencoder de vídeo, aí eu posso ter um outro que vai me mandar
+
+122
+00:09:50.680 --> 00:09:54.480
+um e-mail, posso ter outro que vai fazer outra ação, posso ter outro que vai fazer
+
+123
+00:09:54.480 --> 00:09:59.240
+outro, e assim eu saio ao limite, aí vai de cada sistema, vai de cada caso, mas perceba
+
+124
+00:09:59.240 --> 00:10:03.040
+que essa é a dinâmica, e ficou uma dinâmica bem interessante, então é isso aí, e bora
+
+125
+00:10:03.040 --> 00:10:04.040
+para as nossas próximas aulas.
+

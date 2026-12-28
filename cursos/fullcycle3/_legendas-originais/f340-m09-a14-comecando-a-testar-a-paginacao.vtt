@@ -1,0 +1,210 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.600
+Então agora a gente vai fazer a nossa implementação mais difícil no repositório
+
+2
+00:00:03.600 --> 00:00:07.000
+que é justamente este cara daqui ó, e a gente tem que fazer de uma forma que eu
+
+3
+00:00:07.000 --> 00:00:11.200
+possa reaproveitar, é justamente essa ideia, por quê? Porque aqui a gente
+
+4
+00:00:11.200 --> 00:00:16.320
+definiu que vai retornar uma interface chamada Pagination Interface, então ele precisa de uma
+
+5
+00:00:16.320 --> 00:00:20.000
+classe concreta que implementa essa interface e que retorne justamente isso
+
+6
+00:00:20.000 --> 00:00:25.320
+Existem algumas estratégias, eu posso criar um presenter, outra
+
+7
+00:00:25.320 --> 00:00:28.600
+alternativa também que eu utilizei no último projeto e deu muito certo
+
+8
+00:00:28.600 --> 00:00:32.880
+normalmente se você olhar os outros dois microserviços, eu acabei utilizando a
+
+9
+00:00:32.880 --> 00:00:38.240
+estratégia de utilizar um presenter, aqui eu posso utilizar um adapter, por quê?
+
+10
+00:00:38.240 --> 00:00:45.480
+Como a gente utiliza o Eloquent URM, eu posso criar um adapter que adapta o
+
+11
+00:00:45.480 --> 00:00:51.640
+retorno do Paginator Eloquent URM justamente para implementar, ou seja,
+
+12
+00:00:51.640 --> 00:00:55.760
+adaptar uma interface a outra, esse é o padrão do adapter, eu vou pegar uma interface e
+
+13
+00:00:55.760 --> 00:01:01.280
+adaptar o padrão dela a outra, então eu vou seguir nessa linha, certo?
+
+14
+00:01:01.280 --> 00:01:05.960
+Então vamos começar aqui pelo teste, quero fazer um teste para falhar, uma vez que eu explanei
+
+15
+00:01:05.960 --> 00:01:10.640
+como que é a estratégia, agora a gente faz o teste para falhar
+
+16
+00:01:10.640 --> 00:01:17.760
+vamos criar aqui o teste, vamos começar por ele, teste
+
+17
+00:01:18.760 --> 00:01:25.280
+primeiramente vamos fazer um caso que retorna vazio, fazer o show
+
+18
+00:01:25.760 --> 00:01:28.760
+return
+
+19
+00:01:33.760 --> 00:01:40.000
+array, acho que já fizemos esse teste com esse nome, então Paginator, não tem erro aqui
+
+20
+00:01:40.000 --> 00:01:45.200
+porque se tiver dois testes com o mesmo nome, dá um erro insistente por causa disso
+
+21
+00:01:45.200 --> 00:01:52.640
+entities, que no caso ele retorna o nosso objeto de Paginator
+
+22
+00:01:52.640 --> 00:02:00.280
+Paginator, certo? O Paginator que a gente tem alguns parâmetros, vou abri-lo aqui
+
+23
+00:02:00.640 --> 00:02:04.920
+eu tenho um filtro, eu tenho a ordem, eu tenho qual página que eu quero, então a gente pode criar
+
+24
+00:02:04.920 --> 00:02:09.160
+N testes para cada um, para verificar se estão sendo as páginas certas
+
+25
+00:02:09.160 --> 00:02:13.240
+veja que ainda não vou persistir nada no banco, é interessante, a gente até mesmo
+
+26
+00:02:13.240 --> 00:02:15.840
+para validar aqui
+
+27
+00:02:16.080 --> 00:02:21.440
+e aqui nesse cara, o que a gente pode fazer? Expect
+
+28
+00:02:22.160 --> 00:02:26.600
+eu passo esse cara, esse Paginator, o que ele vai retornar? Ele vai ter um método
+
+29
+00:02:26.600 --> 00:02:30.840
+aqui, vamos abrir nossa interface de Paginator, ela que vai determinar tudo
+
+30
+00:02:30.840 --> 00:02:36.200
+vai ter um método chamado itens, que retorna um array de itens, no caso a gente retorna um array de stdclass
+
+31
+00:02:36.200 --> 00:02:39.880
+mas eu poderia até converter esse cara para ser um array, no caso para ser um array de stdclass
+
+32
+00:02:39.880 --> 00:02:44.960
+porque eu vou reutilizar esse cara em outros lugares
+
+33
+00:02:44.960 --> 00:02:50.400
+se eu for reutilizá-lo apenas aqui, plano, então eu posso usar um array de plano, sem erro
+
+34
+00:02:50.400 --> 00:02:56.000
+aqui está válido, posso falar que eu vou retornar um array de plano, porque está dentro do core de plano
+
+35
+00:02:56.000 --> 00:03:02.560
+ok, tranquilo, mas se eu fosse utilizar de forma genérica, eu falaria que ele retornaria um stdclass
+
+36
+00:03:02.560 --> 00:03:08.640
+beleza, a desvantagem de retornar dessa forma, é porque aí eu não consigo reutilizar
+
+37
+00:03:08.640 --> 00:03:13.560
+meu presenter, aí eu teria que criar ali um vector method, teria que associar outros
+
+38
+00:03:13.560 --> 00:03:17.280
+partners que talvez adicionariam um nível de complexidade maior
+
+39
+00:03:17.280 --> 00:03:23.280
+então eu vou deixar apenas retornando um objeto genérico, stdclass, que já vai atender muito bem
+
+40
+00:03:23.280 --> 00:03:30.760
+aí lá no meu use case, se eu quiser eventualmente pegar esse stdclass e converter ele para o tipo da entidade
+
+41
+00:03:30.760 --> 00:03:35.280
+posso, inclusive eu acho que eu vou fazer isso, beleza
+
+42
+00:03:35.280 --> 00:03:39.280
+então aqui a gente tem esse cara, deixa eu abrir ele aqui de novo
+
+43
+00:03:39.280 --> 00:03:43.280
+então eu vou ter um método itens, que retorna um array
+
+44
+00:03:43.280 --> 00:03:50.280
+então aqui no nosso teste, eu vou chamar o método itens que ele tem, prefix itens
+
+45
+00:03:50.280 --> 00:03:58.280
+e ele fala que tem que ser um array vazio, subi, subi array, normalmente o array já, a interface obriga isso
+
+46
+00:03:58.280 --> 00:04:03.280
+subi, vazio, beleza
+
+47
+00:04:03.280 --> 00:04:09.280
+então por hora apenas isso, se eu rodar isso aqui, ele vai falhar
+
+48
+00:04:09.280 --> 00:04:15.280
+porque a gente retornou um exception, aí falhou, beleza
+
+49
+00:04:15.280 --> 00:04:20.280
+porque ele simplesmente retornou um exception, e é isso
+
+50
+00:04:20.280 --> 00:04:24.280
+então o que a gente vai fazer na próxima aula, eu vou deixar isso para essa próxima aula que é algo mais complexo
+
+51
+00:04:24.280 --> 00:04:29.280
+talvez eu traga até pronto e explico aqui, a gente vai trabalhar justamente com esse padrão adapter
+
+52
+00:04:29.280 --> 00:04:34.280
+para adaptar esse carinha, então é isso aí e bora continuar
+

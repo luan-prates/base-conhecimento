@@ -1,0 +1,790 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.000
+Opa! Fala pessoal, tudo bom? Seja muito bem-vindo, muito bem-vindo a mais uma aula.
+
+2
+00:00:04.000 --> 00:00:07.000
+Nessa aula aqui, a gente vai dar para o segmento ali, na última aula a gente acabou
+
+3
+00:00:07.000 --> 00:00:10.000
+parando ali que a gente estava recebendo esse erro, né?
+
+4
+00:00:11.000 --> 00:00:19.000
+A gente tentava rodar o nosso set, ele ia lá, ia startar, tchá tchá tchá, e de repente, né?
+
+5
+00:00:19.000 --> 00:00:26.000
+Chega o nosso erro aí. Poxa, como assim, né? Ele tentou, tentou atualizar, né?
+
+6
+00:00:26.000 --> 00:00:29.000
+Ou deletar um item que não está no store.
+
+7
+00:00:30.000 --> 00:00:35.000
+Esse aí é um probleminha que a gente enfrenta com agregados mais complexos, como esse nosso, né?
+
+8
+00:00:35.000 --> 00:00:41.000
+Porque, por exemplo, a gente vai ter sub-entidades ali, como a mídia, também é o trailer,
+
+9
+00:00:41.000 --> 00:00:47.000
+e essas sub-entidades, entidades dentro do nosso agregado, aí a gente precisa lidar com elas também.
+
+10
+00:00:47.000 --> 00:00:53.000
+E, neste caso em específico, vai ser uma boa ideia a gente manter o tracking do Agency Framework
+
+11
+00:00:53.000 --> 00:00:58.000
+porque, por exemplo, se a gente não tinha uma mídia daquele agregado que a gente criou,
+
+12
+00:00:58.000 --> 00:01:01.000
+o Agency Framework não vai saber, e foi o que aconteceu aqui, né?
+
+13
+00:01:01.000 --> 00:01:04.000
+A gente acabou atualizando, colocando uma mídia, e a gente não tinha.
+
+14
+00:01:04.000 --> 00:01:06.000
+Como o Agency Framework não está trackeando, ele não sabia.
+
+15
+00:01:06.000 --> 00:01:09.000
+Na hora que eu dei update, ele achou que era para atualizar todas, né?
+
+16
+00:01:09.000 --> 00:01:14.000
+Todas as entidades que tinham alterações naquele pool ali, e pegou tudo e deu update, né?
+
+17
+00:01:14.000 --> 00:01:16.000
+Então ele acabou aí, por isso que deu esse erro.
+
+18
+00:01:16.000 --> 00:01:18.000
+Está tentando atualizar algo que não existe.
+
+19
+00:01:18.000 --> 00:01:21.000
+Então, bom, só vou fazer aqui para a gente ver.
+
+20
+00:01:21.000 --> 00:01:26.000
+Então, primeiro, eu vou ter que recuperar do banco de dados esse cara antes de atualizar ele.
+
+21
+00:01:26.000 --> 00:01:27.000
+Por que a gente vai fazer isso?
+
+22
+00:01:27.000 --> 00:01:33.000
+No código, no código de produção lá no nosso use case, sempre que a gente vai alterar algum agregado,
+
+23
+00:01:33.000 --> 00:01:37.000
+a gente vai receber um ID, vai buscar no banco, vai trazer do banco, vai fazer as alterações necessárias
+
+24
+00:01:37.000 --> 00:01:39.000
+e vai salvar no banco de volta, né?
+
+25
+00:01:39.000 --> 00:01:45.000
+Então, é exatamente por isso que não tem importância a gente fazer isso fazendo aqui do banco de dados.
+
+26
+00:01:45.000 --> 00:01:50.000
+A gente vai trazer um novo agregado do banco de dados para que a gente consiga manter o tracking do Agency Framework.
+
+27
+00:01:50.000 --> 00:01:53.000
+Senão ele perde o tracking e aí ele realmente não vai conseguir salvar.
+
+28
+00:01:53.000 --> 00:01:59.000
+Mas na nossa aplicação, eu sempre vou estar editando algo que veio do banco através do...
+
+29
+00:01:59.000 --> 00:02:03.000
+Se eu for salvar com o Entity, provavelmente eu trouxe com o Entity também, né?
+
+30
+00:02:03.000 --> 00:02:09.000
+Se a gente fosse usar, tipo, trazer com outro ORM e usar o Entity, a gente usaria outras maneiras.
+
+31
+00:02:09.000 --> 00:02:13.000
+Mas é que a gente não precisa lidar com essa complexidade, porque a gente vai trazer com o Entity e salvar com o Entity, ok?
+
+32
+00:02:13.000 --> 00:02:15.000
+E na maioria dos casos vai ser isso também.
+
+33
+00:02:15.000 --> 00:02:20.000
+Pelo menos o GetById ali do repositório, que está no domínio, vai usar a Entity.
+
+34
+00:02:20.000 --> 00:02:25.000
+Mesmo que a gente esteja usando alguma abordagem de leitura separada, a gente ainda vai usar o Entity ali, beleza?
+
+35
+00:02:25.000 --> 00:02:27.000
+Então vamos lá.
+
+36
+00:02:27.000 --> 00:02:33.000
+Na verdade aqui, para a gente parar de obter esse erro, eu vou acabar tendo que pegar novamente aqui a entidade.
+
+37
+00:02:33.000 --> 00:02:38.000
+Então eu vou usar o nosso DBContext novo aqui, o do Action.
+
+38
+00:02:38.000 --> 00:02:41.000
+Não sei por que ele está tão longe, né? Vamos trazer ele mais para perto.
+
+39
+00:02:42.000 --> 00:02:44.000
+E aí, aqui, eu vou fazer o seguinte.
+
+40
+00:02:44.000 --> 00:02:53.000
+Var SaveVideo vai ser igual, e aí a gente pega o nosso DBContext e aqui a gente faz o seguinte.
+
+41
+00:02:53.000 --> 00:02:55.000
+Vem aqui no vídeos.
+
+42
+00:02:57.000 --> 00:02:59.000
+Vídeos.
+
+43
+00:02:59.000 --> 00:03:01.000
+Single, pode ser só single, né?
+
+44
+00:03:01.000 --> 00:03:04.000
+Que a gente já pensa que ele vai estar aqui.
+
+45
+00:03:04.000 --> 00:03:07.000
+Ah, deixa eu só. Acho que está ok, né? O zoom está ok.
+
+46
+00:03:08.000 --> 00:03:11.000
+E aí, eu vou trazer o vídeo, né?
+
+47
+00:03:11.000 --> 00:03:13.000
+Vídeos.
+
+48
+00:03:13.000 --> 00:03:18.000
+Onde o vídeo.id é igual ao nosso ExampleVideo.
+
+49
+00:03:18.000 --> 00:03:20.000
+Então eu já vou trazer o SaveVideo.
+
+50
+00:03:20.000 --> 00:03:23.000
+Vai ser no SaveVideo que eu vou fazer as alterações.
+
+51
+00:03:23.000 --> 00:03:25.000
+Não vai ser no ExampleVideo mais.
+
+52
+00:03:25.000 --> 00:03:27.000
+Então vamos colocar esse cara aqui.
+
+53
+00:03:30.000 --> 00:03:32.000
+Vídeo Update.
+
+54
+00:03:32.000 --> 00:03:34.000
+ExampleVideo.
+
+55
+00:03:34.000 --> 00:03:36.000
+Belezinha.
+
+56
+00:03:36.000 --> 00:03:39.000
+Opa, é, isso aqui não daria certo, né?
+
+57
+00:03:39.000 --> 00:03:41.000
+Então, beleza.
+
+58
+00:03:41.000 --> 00:03:44.000
+Então agora eu vou acabar atuando em cima do nosso SaveVideo.
+
+59
+00:03:44.000 --> 00:03:46.000
+Então vamos lá, vamos rolar esse cara.
+
+60
+00:03:56.000 --> 00:03:58.000
+E bom, o erro que ele deu, né?
+
+61
+00:03:58.000 --> 00:04:03.000
+Poxa, tentar atualizar ou deletar uma entidade que não existe.
+
+62
+00:04:03.000 --> 00:04:06.000
+Ele manteve o mesmo erro ali.
+
+63
+00:04:06.000 --> 00:04:08.000
+E aí, como que a gente vai resolver?
+
+64
+00:04:08.000 --> 00:04:11.000
+Porque, na verdade, a gente ainda não solucionou 100%, né?
+
+65
+00:04:11.000 --> 00:04:14.000
+Por mais que a gente está usando o SaveVideo aqui,
+
+66
+00:04:14.000 --> 00:04:17.000
+a gente ainda precisa fazer algumas configurações, né?
+
+67
+00:04:17.000 --> 00:04:20.000
+A primeira delas vai ser aqui no vídeo, né?
+
+68
+00:04:20.000 --> 00:04:24.000
+Vai ser falar que o nosso id não é gerado automático.
+
+69
+00:04:24.000 --> 00:04:28.000
+Isso aqui, ele acaba precisando que a gente avise para ele,
+
+70
+00:04:28.000 --> 00:04:31.000
+para ele não tentar fazer os relacionamentos com o id automático.
+
+71
+00:04:31.000 --> 00:04:34.000
+Então aqui eu tenho o valueGeneratedNever.
+
+72
+00:04:34.000 --> 00:04:38.000
+Então esse valor de id nunca vai ser gerado automaticamente.
+
+73
+00:04:38.000 --> 00:04:41.000
+Eu já deixo isso aqui avisado.
+
+74
+00:04:41.000 --> 00:04:47.000
+Outra coisa também, eu vou ter que colocar aqui o relacionamento com as minhas entidades.
+
+75
+00:04:47.000 --> 00:04:53.000
+Que vai ser o nosso builder.hasOne.
+
+76
+00:04:53.000 --> 00:04:56.000
+E aí a gente pode colocar aqui a mídia, né?
+
+77
+00:04:56.000 --> 00:04:57.000
+x.mídia.
+
+78
+00:04:57.000 --> 00:04:59.000
+Eu tenho uma mídia, né?
+
+79
+00:04:59.000 --> 00:05:05.000
+Eu posso usar o withOne, porque a mídia também vai pertencer a esse cara.
+
+80
+00:05:05.000 --> 00:05:08.000
+E aqui eu posso usar o foreignKey.
+
+81
+00:05:08.000 --> 00:05:11.000
+hasForeignKey.
+
+82
+00:05:11.000 --> 00:05:15.000
+E quem vai ter a foreignKey, na verdade é a nossa foreignKey para a mídia, né?
+
+83
+00:05:15.000 --> 00:05:17.000
+Quem vai ter vai ser o vídeo apontando para a mídia.
+
+84
+00:05:17.000 --> 00:05:20.000
+Por isso que a gente coloca assim.
+
+85
+00:05:20.000 --> 00:05:24.000
+Além do mídia, a gente vai ter o trailer.
+
+86
+00:05:24.000 --> 00:05:26.000
+E aí a mesma coisa.
+
+87
+00:05:26.000 --> 00:05:28.000
+hasForeignKey.
+
+88
+00:05:28.000 --> 00:05:32.000
+Outro ponto também é que a gente não precisa ficar adicionando esses caras, né?
+
+89
+00:05:32.000 --> 00:05:34.000
+É para a gente deixar o include automático.
+
+90
+00:05:34.000 --> 00:05:42.000
+Então eu vou vir aqui, eu vou fazer o builder.relation.
+
+91
+00:05:42.000 --> 00:05:45.000
+Deixa eu só vir aqui.
+
+92
+00:05:51.000 --> 00:05:54.000
+É, acho que não vai ser relation não.
+
+93
+00:05:54.000 --> 00:05:55.000
+Deixa eu só...
+
+94
+00:05:56.000 --> 00:05:58.000
+Ah, é navigation, na verdade.
+
+95
+00:05:58.000 --> 00:06:01.000
+builder.navigation.
+
+96
+00:06:01.000 --> 00:06:08.000
+E aí, navigation para mídia, eu coloco autoinclude.
+
+97
+00:06:08.000 --> 00:06:16.000
+Também builder.navigation para trailer.
+
+98
+00:06:18.000 --> 00:06:20.000
+Também autoinclude.
+
+99
+00:06:22.000 --> 00:06:23.000
+E bora.
+
+100
+00:06:23.000 --> 00:06:27.000
+E bora lá então, fazer o nosso teste novamente e ver o que está rolando.
+
+101
+00:06:30.000 --> 00:06:31.000
+Só vir aqui, né?
+
+102
+00:06:31.000 --> 00:06:34.000
+Estou atualizando o save de vídeo, save de vídeo.
+
+103
+00:06:34.000 --> 00:06:39.000
+Trouxe aqui do vídeo, aí eu dei o single, agora já está com autoinclude.
+
+104
+00:06:39.000 --> 00:06:42.000
+E ele aqui, agora ele mudou o erro, né?
+
+105
+00:06:42.000 --> 00:06:45.000
+A gente vê que ele deu certo, agora ele conseguiu se achar.
+
+106
+00:06:45.000 --> 00:06:49.000
+Então, a gente vê que foram essas propriedades, né?
+
+107
+00:06:49.000 --> 00:06:53.000
+Eu acho até que se eu tirar, por exemplo, essa daqui, eu acho que ele voltaria a dar o erro.
+
+108
+00:06:53.000 --> 00:06:55.000
+Deixa eu só fazer um teste.
+
+109
+00:06:58.000 --> 00:07:00.000
+Ah, na verdade não precisava rodar tudo, né?
+
+110
+00:07:00.000 --> 00:07:02.000
+Acabei clicando para rodar tudo.
+
+111
+00:07:02.000 --> 00:07:05.000
+Deixa eu pausar e rodar só os nossos testes aqui.
+
+112
+00:07:15.000 --> 00:07:18.000
+Pausar, rodar somente esses caras.
+
+113
+00:07:20.000 --> 00:07:22.000
+E aí, a gente vê...
+
+114
+00:07:22.000 --> 00:07:23.000
+Ah, tá.
+
+115
+00:07:23.000 --> 00:07:25.000
+É que ele passou, né?
+
+116
+00:07:25.000 --> 00:07:28.000
+Agora ele está dando outro erro, mas é um erro um pouco mais na frente ali.
+
+117
+00:07:28.000 --> 00:07:30.000
+Mas aqui, acho que...
+
+118
+00:07:30.000 --> 00:07:32.000
+Vamos tirar esses carinhas aqui.
+
+119
+00:07:32.000 --> 00:07:35.000
+Acho que esses carinhas de relacionamento aqui estavam fazendo a diferença.
+
+120
+00:07:35.000 --> 00:07:39.000
+Mas aqui a gente vê que esse erro já foi lá na parte da assertion, né?
+
+121
+00:07:39.000 --> 00:07:44.000
+Ele conseguiu atualizar tranquilinho e lá na parte da assertion que ele acabou dando o erro.
+
+122
+00:07:44.000 --> 00:07:46.000
+Aqui, isso.
+
+123
+00:07:46.000 --> 00:07:50.000
+Então, essa configuração de relacionamento que a gente fez aqui agora,
+
+124
+00:07:50.000 --> 00:07:52.000
+ela foi, né?
+
+125
+00:07:52.000 --> 00:07:56.000
+A falta dela era a principal razão ali dos problemas, né?
+
+126
+00:07:56.000 --> 00:07:58.000
+Agora ele já está tranquilo.
+
+127
+00:07:58.000 --> 00:08:01.000
+Mas aí é bem importante também, por isso que é velho o Generated Never,
+
+128
+00:08:01.000 --> 00:08:05.000
+para informar o ente que esse valor nunca vai ser gerado automático.
+
+129
+00:08:05.000 --> 00:08:06.000
+Às vezes ele...
+
+130
+00:08:06.000 --> 00:08:09.000
+Para a gente colocar a gripe, às vezes ele pode entender que sim, né?
+
+131
+00:08:09.000 --> 00:08:11.000
+Em alguns momentos ele entende que sim.
+
+132
+00:08:11.000 --> 00:08:14.000
+Inclusive para os relacionamentos com outras tabelas,
+
+133
+00:08:14.000 --> 00:08:18.000
+ele acaba tentando colocar um número temporário ali que não dá certo.
+
+134
+00:08:18.000 --> 00:08:20.000
+Enfim, vamos voltar aqui no nosso teste.
+
+135
+00:08:20.000 --> 00:08:21.000
+Aqui ele está reclamando, né?
+
+136
+00:08:21.000 --> 00:08:23.000
+Opa, na verdade...
+
+137
+00:08:23.000 --> 00:08:24.000
+Vamos fazer passar.
+
+138
+00:08:24.000 --> 00:08:25.000
+Cadê?
+
+139
+00:08:25.000 --> 00:08:28.000
+Fazer pelo menos passar essa parte do upgrade.
+
+140
+00:08:28.000 --> 00:08:29.000
+Tchan, tchan, tchan.
+
+141
+00:08:29.000 --> 00:08:30.000
+Então aqui, né?
+
+142
+00:08:30.000 --> 00:08:31.000
+Aqui ele está reclamando que o thumb, né?
+
+143
+00:08:31.000 --> 00:08:34.000
+Esperava que fosse um string, mas está abrindo algo com tex.
+
+144
+00:08:34.000 --> 00:08:36.000
+É porque, na verdade, eu acho que eu escrevi errado aqui os assertions.
+
+145
+00:08:36.000 --> 00:08:37.000
+E perdão, né?
+
+146
+00:08:37.000 --> 00:08:40.000
+Acabou que o thumb aqui ficou chudo e bital, né?
+
+147
+00:08:40.000 --> 00:08:44.000
+Mas, na verdade, o thumb é thumb.peth, né?
+
+148
+00:08:44.000 --> 00:08:46.000
+Thumbhouse também é thumbhouse.peth.
+
+149
+00:08:47.000 --> 00:08:49.000
+O banner também é banner.peth.
+
+150
+00:08:50.000 --> 00:08:51.000
+Aqui o media...
+
+151
+00:08:53.000 --> 00:08:55.000
+O media está certo, sai o peth.
+
+152
+00:08:56.000 --> 00:08:58.000
+Encoded, status, aqui está certo, né?
+
+153
+00:08:58.000 --> 00:09:00.000
+Aqui a gente pode ver, bom...
+
+154
+00:09:01.000 --> 00:09:03.000
+Vou dar uma certeza que vem, né?
+
+155
+00:09:04.000 --> 00:09:05.000
+Vamos lá.
+
+156
+00:09:06.000 --> 00:09:07.000
+Vamos lá.
+
+157
+00:09:15.000 --> 00:09:16.000
+Ele vinha passando, né?
+
+158
+00:09:16.000 --> 00:09:18.000
+Então agora está tudo ok com os nossos testes.
+
+159
+00:09:18.000 --> 00:09:19.000
+O problema era esse, né?
+
+160
+00:09:19.000 --> 00:09:24.000
+Era que a gente tem que manter o entity traqueando esse cara para ele conseguir trabalhar certinho.
+
+161
+00:09:24.000 --> 00:09:28.000
+Mas na nossa aplicação, nos nossos use cases, o entity vai estar traqueando ali.
+
+162
+00:09:28.000 --> 00:09:29.000
+Com certeza, né?
+
+163
+00:09:29.000 --> 00:09:30.000
+Porque a gente vai ter que puxar do banco.
+
+164
+00:09:30.000 --> 00:09:33.000
+Aí o entity que pega do banco já se mantém traqueando.
+
+165
+00:09:33.000 --> 00:09:34.000
+Aqui...
+
+166
+00:09:35.000 --> 00:09:39.000
+A gente fez o vídeo, mas só para garantir que o restante ali de baixo...
+
+167
+00:09:41.000 --> 00:09:43.000
+Porque a gente já tem o de thumb, né?
+
+168
+00:09:43.000 --> 00:09:45.000
+Thumbhouse should not be new.
+
+169
+00:09:45.000 --> 00:09:48.000
+Thumb should not be new também.
+
+170
+00:09:49.000 --> 00:09:50.000
+Ok.
+
+171
+00:09:50.000 --> 00:09:51.000
+Media should not be new.
+
+172
+00:09:51.000 --> 00:09:52.000
+Cadê o trailer?
+
+173
+00:09:54.000 --> 00:09:55.000
+Trailer should not be new.
+
+174
+00:09:55.000 --> 00:09:56.000
+Então, beleza.
+
+175
+00:09:56.000 --> 00:09:57.000
+Está tudo ali com should not be new.
+
+176
+00:09:57.000 --> 00:09:58.000
+Beleza.
+
+177
+00:09:58.000 --> 00:09:59.000
+Perfeito.
+
+178
+00:09:59.000 --> 00:10:00.000
+Saiu o time.
+
+179
+00:10:01.000 --> 00:10:02.000
+Bom, e perfeito.
+
+180
+00:10:02.000 --> 00:10:03.000
+Então, esse aqui é o nosso teste.
+
+181
+00:10:03.000 --> 00:10:06.000
+Nesse teste aqui a gente já testou thumb, banner, etc.
+
+182
+00:10:06.000 --> 00:10:08.000
+Já com media e etc.
+
+183
+00:10:08.000 --> 00:10:09.000
+Deu certinho, né?
+
+184
+00:10:09.000 --> 00:10:11.000
+A gente corrigiu também o probleminha que a gente estava.
+
+185
+00:10:11.000 --> 00:10:17.000
+E era referente a essas configurações aqui do relacionamento que não estavam 100% ok.
+
+186
+00:10:17.000 --> 00:10:18.000
+Agora estão.
+
+187
+00:10:19.000 --> 00:10:20.000
+E bom, é isso.
+
+188
+00:10:20.000 --> 00:10:25.000
+E na próxima aula a gente parte então para testar esse cara aqui com os relacionamentos.
+
+189
+00:10:25.000 --> 00:10:28.000
+O update dos relacionamentos igual a gente fez no insert ali.
+
+190
+00:10:28.000 --> 00:10:32.000
+O último insert que a gente testou foi o insert com os relacionamentos.
+
+191
+00:10:32.000 --> 00:10:34.000
+Que a gente testou o update com os relacionamentos também.
+
+192
+00:10:34.000 --> 00:10:35.000
+E aí fechou o update.
+
+193
+00:10:35.000 --> 00:10:36.000
+Beleza?
+
+194
+00:10:36.000 --> 00:10:37.000
+Obrigadão por estar comigo mais uma aula.
+
+195
+00:10:37.000 --> 00:10:38.000
+E até a próxima.
+
+196
+00:10:38.000 --> 00:10:39.000
+Valeu.
+
+197
+00:10:39.000 --> 00:10:40.000
+Abraço.
+

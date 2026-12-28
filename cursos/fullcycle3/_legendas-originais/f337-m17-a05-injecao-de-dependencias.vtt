@@ -1,0 +1,422 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.720
+Olá, seja muito bem-vindo a mais uma aula aqui do nosso curso e na aula de hoje nós
+
+2
+00:00:03.720 --> 00:00:07.520
+vamos adicionar os nossos message handlers relacionados a Cast Member na
+
+3
+00:00:07.520 --> 00:00:12.200
+nossa classe Service Registration Extensions, para que dessa forma nós
+
+4
+00:00:12.200 --> 00:00:16.080
+tenhamos aqui os nossos consumidores sendo executados a partir do momento que
+
+5
+00:00:16.080 --> 00:00:20.640
+nós iniciarmos a nossa aplicação. Então nós vamos navegar até o Service
+
+6
+00:00:20.640 --> 00:00:25.440
+Registration Extensions e aqui nós podemos relembrar o nosso método
+
+7
+00:00:26.240 --> 00:00:31.160
+que possui todo o registro das classes relacionadas à parte de categorias e
+
+8
+00:00:31.160 --> 00:00:34.840
+gêneros e agora precisamos adicionar também para Cast Members.
+
+9
+00:00:34.840 --> 00:00:39.120
+Nós podemos observar que esse método, ele já é um método bem complexo, bem grande.
+
+10
+00:00:39.120 --> 00:00:42.480
+Nós temos várias linhas de código adicionadas, então temos muita coisa
+
+11
+00:00:42.480 --> 00:00:46.640
+misturada, já está um pouco difícil de nós lermos, de nós
+
+12
+00:00:46.640 --> 00:00:50.200
+entendermos esse código, então nada melhor do que refatorar. Nós temos um
+
+13
+00:00:50.200 --> 00:00:54.600
+cold smell, então nós vamos melhorar o nosso código, agora simplesmente
+
+14
+00:00:54.600 --> 00:01:00.120
+segregando este método em outros métodos. Então nós vamos extrair esse
+
+15
+00:01:00.120 --> 00:01:05.280
+tricho de código aqui, onde nós adicionamos o Kafka Consumer relacionado
+
+16
+00:01:05.280 --> 00:01:10.120
+à categoria, para um novo método. Nós teremos o seguinte, nós teremos aqui um
+
+17
+00:01:10.120 --> 00:01:15.600
+private static e nós vamos criar um novo método de extensão que agora será o
+
+18
+00:01:15.600 --> 00:01:21.480
+AddCategoryConsumers. Este método, claro, ele precisa receber um this, a
+
+19
+00:01:21.480 --> 00:01:25.960
+iServiceCollection, nós iremos chamar de service, simplesmente, e nós precisamos
+
+20
+00:01:25.960 --> 00:01:29.800
+também de uma sessão de configuração. É a sessão de configuração que contém
+
+21
+00:01:29.800 --> 00:01:35.120
+todos os parâmetros para o nosso consumidor de categoria, é esse cara
+
+22
+00:01:35.120 --> 00:01:40.600
+aqui, esse KafkaConfiguration.getSection para a
+
+23
+00:01:40.600 --> 00:01:44.480
+categoria Consumer. Então nós vamos receber esses parâmetros neste método,
+
+24
+00:01:44.560 --> 00:01:49.600
+nós teremos aqui um ConfigurationSection, que nós vamos chamar mesmo,
+
+25
+00:01:49.600 --> 00:01:55.040
+vamos dar um return services e vamos colar esse trecho de código, porém
+
+26
+00:01:55.040 --> 00:02:00.920
+agora substituindo toda essa parte aqui, então nós teremos aqui esse KafkaConfiguration
+
+27
+00:02:00.920 --> 00:02:05.920
+sendo substituído por esse ConfigurationSection. Beleza, nós podemos
+
+28
+00:02:05.920 --> 00:02:11.760
+agora já remover esse trecho de código aqui, ao invés de termos esse AddKafkaConsumer,
+
+29
+00:02:12.280 --> 00:02:18.040
+nós teremos AddKafkaCategoryConsumers com as nossas configurações.
+
+30
+00:02:18.040 --> 00:02:24.200
+Nós podemos observar aqui que nós temos também a adição de outros serviços dos
+
+31
+00:02:24.200 --> 00:02:27.280
+nossos MessageRenders, nós estamos adicionando eles diretamente aqui no
+
+32
+00:02:27.280 --> 00:02:31.480
+nosso ServiceCollection e temos esses dois aqui que são relacionados à
+
+33
+00:02:31.480 --> 00:02:38.000
+categoria, então vamos extrair esses dois também para este novo método, tá, se
+
+34
+00:02:38.080 --> 00:02:42.640
+nós deixamos aquilo que é relacionado em um único método. Beleza, agora o que
+
+35
+00:02:42.640 --> 00:02:46.760
+nos resta aqui é simplesmente a parte de gênero, então nós vamos fazer a mesma
+
+36
+00:02:46.760 --> 00:02:52.760
+coisa, vamos remover todo esse trecho de código aqui, agora nós teremos um outro
+
+37
+00:02:52.760 --> 00:02:58.720
+método estático, iServiceCollection, porém agora nós teremos a AddGenerateConsumers,
+
+38
+00:02:58.720 --> 00:03:04.320
+onde iremos receber aqui como primeiro parâmetro o nosso
+
+39
+00:03:04.320 --> 00:03:09.200
+iServiceCollection, que nós chamaremos de Services, e o nosso ConfigurationSection,
+
+40
+00:03:09.200 --> 00:03:14.320
+agora podemos dar um return e simplesmente colar esse trecho de código, então nós
+
+41
+00:03:14.320 --> 00:03:18.920
+teremos aqui Services.AddScope e assim por diante.
+
+42
+00:03:18.920 --> 00:03:24.000
+Vamos substituir aqui aquilo que nós precisamos de substituir, nós copiamos
+
+43
+00:03:24.000 --> 00:03:28.280
+uma parte aqui do CategoryConsumers que nós não precisamos, então vamos remover
+
+44
+00:03:28.280 --> 00:03:35.080
+essa parte, beleza, e agora nós vamos aqui remover também essa parte de
+
+45
+00:03:35.080 --> 00:03:41.680
+configuração, acabou que eu removi aqui o nosso, deixa eu voltar aqui,
+
+46
+00:03:41.680 --> 00:03:45.800
+precisamos manter esse AddCategoryConsumers, tá, então vou dar um
+
+47
+00:03:45.800 --> 00:03:51.400
+Ctrl X, voltar esse cara pra cá, beleza, e agora nós teremos o nosso
+
+48
+00:03:51.400 --> 00:03:57.800
+ConfigurationSection aqui dentro, agora para o nosso gênero, então nós vamos
+
+49
+00:03:57.800 --> 00:04:03.400
+por fim aqui adicionar GêneroConsumers, beleza, podemos adicionar aqui um ponto e
+
+50
+00:04:03.400 --> 00:04:11.640
+vírgula, e agora nós vamos fazer a substituição aqui também na linha 52.
+
+51
+00:04:11.640 --> 00:04:16.760
+Deixa eu verificar aqui, beleza, não temos mais nenhum erro aqui, aparentemente
+
+52
+00:04:16.760 --> 00:04:23.840
+tudo certo, só falta um ponto e vírgula nesse AddCategoryConsumers, beleza, eu acho que nós
+
+53
+00:04:23.840 --> 00:04:28.800
+não esquecemos de nada, agora eu vou duplicar esse método AddCategoryConsumers
+
+54
+00:04:28.800 --> 00:04:33.040
+porque a parte de CastMembers segue exatamente a mesma lógica, então vamos
+
+55
+00:04:33.040 --> 00:04:38.720
+substituir aqui a Category por CastMember, aqui agora nós precisamos adicionar o
+
+56
+00:04:38.720 --> 00:04:46.000
+nosso, vamos colocar aqui o SaveCastMember, né, CastMemberMessageHandler,
+
+57
+00:04:46.000 --> 00:04:51.840
+beleza, precisamos fazer a mesma coisa para o DeleteCastMemberMessageHandler,
+
+58
+00:04:51.840 --> 00:04:58.680
+o nosso Payload agora, ele é o CastMemberPayloadModel, e aqui nós vamos
+
+59
+00:04:58.680 --> 00:05:05.280
+ajustar também os MessageHandlers nas configurações do nosso consumidor, beleza,
+
+60
+00:05:05.280 --> 00:05:11.040
+eu acho que nós já temos aqui tudo que nós precisamos, tá, vamos agora adicionar
+
+61
+00:05:11.040 --> 00:05:15.480
+esse novo método que nós criamos aqui no nosso método principal, bem, agora o
+
+62
+00:05:15.480 --> 00:05:21.200
+nosso método é o método AddCastMembersConsumers, e o método, ou a
+
+63
+00:05:21.200 --> 00:05:25.680
+propriedade que nós precisamos obter aqui é a propriedade CastMemberConsumer,
+
+64
+00:05:25.680 --> 00:05:33.720
+tá, beleza, já temos aqui o nosso, a nossa classe, né, de registro de
+
+65
+00:05:33.720 --> 00:05:40.840
+dependências já configurada, tá, beleza, e agora nós faremos o seguinte, nós
+
+66
+00:05:40.840 --> 00:05:44.040
+vamos verificar se tudo isso está funcionando, então eu tenho aqui o
+
+67
+00:05:44.040 --> 00:05:48.760
+Explorer, né, vamos executar os testes, eu vou executar todos os testes dessa vez,
+
+68
+00:05:48.760 --> 00:05:52.520
+vou colocar todos eles para rodar, e assim que finalizar a execução desses
+
+69
+00:05:52.520 --> 00:05:55.480
+testes, eu mostro para você o resultado, beleza,
+
+70
+00:05:55.480 --> 00:06:00.000
+bom, os testes foram executados, mas nós podemos verificar aqui que dois deles
+
+71
+00:06:00.000 --> 00:06:04.960
+falharam, e são testes relacionados ao consumidor de gênero, tá,
+
+72
+00:06:04.960 --> 00:06:08.040
+bom, provavelmente você já deve ter percebido isso, mas no momento da nossa
+
+73
+00:06:08.040 --> 00:06:11.760
+refatoração, eu cometi um erro aqui, que foi o
+
+74
+00:06:11.760 --> 00:06:16.960
+seguinte, eu estou recebendo uma ConfigurationSection, aqui no
+
+75
+00:06:16.960 --> 00:06:21.760
+nosso AddGemsConsumers, e eu passo esse ConfigurationSection duas vezes, né,
+
+76
+00:06:21.760 --> 00:06:25.960
+aqui para o nosso consumidor principal, porém eu passo o mesmo ConfigurationSection
+
+77
+00:06:25.960 --> 00:06:32.480
+para aquele outro consumidor que ele recebe os eventos do relacionamento
+
+78
+00:06:32.480 --> 00:06:36.200
+entre gênero e categoria, né, relembrando que nós temos duas tabelas, a tabela de
+
+79
+00:06:36.200 --> 00:06:41.960
+gênero principal, lá no MySQL, e também a tabela de relacionamento entre gênero e
+
+80
+00:06:42.000 --> 00:06:47.120
+categoria, então nós temos que ouvir esses dois tópicos, né, essas
+
+81
+00:06:47.120 --> 00:06:52.680
+notificações, esses eventos, eles são recebidos em dois tópicos diferentes,
+
+82
+00:06:52.680 --> 00:06:56.280
+a questão é que os nossos dois consumidores aqui estão lendo do mesmo
+
+83
+00:06:56.280 --> 00:07:01.120
+tópico, e nós não estamos lendo desse tópico de relacionamentos, portanto nós
+
+84
+00:07:01.120 --> 00:07:05.960
+faremos o seguinte, esse ConfigurationSection aqui, eu vou renomear para
+
+85
+00:07:05.960 --> 00:07:12.320
+CategoryConfigurationSection, beleza, e eu vou receber aqui também um outro
+
+86
+00:07:12.320 --> 00:07:20.680
+ConfigurationSection que será CategoryGenuineConfigurationSection, na
+
+87
+00:07:20.680 --> 00:07:24.560
+verdade eu coloquei o nome errado aqui, né, nós estamos trabalhando com gênero, então
+
+88
+00:07:24.560 --> 00:07:31.440
+seria melhor GenuineConfigurationSection, e aqui eu vou só inverter a
+
+89
+00:07:31.440 --> 00:07:39.440
+ordem, então nós teremos GenuineCategoryConfigurationSection, e esse cara aqui, eu vou
+
+90
+00:07:39.440 --> 00:07:44.480
+passar para esse segundo Configure, e agora nós teremos o seguinte, eu vou
+
+91
+00:07:44.480 --> 00:07:49.640
+duplicar aqui esse Kafka Configuration, vou colocar uma vírgula, e vou passar esse
+
+92
+00:07:49.640 --> 00:07:56.400
+segundo parâmetro, porém agora recebendo GenuineCategoryConsumer, vou
+
+93
+00:07:56.440 --> 00:08:02.480
+formatar aqui o arquivo, perfeito, e agora eu vou executar novamente os testes, então
+
+94
+00:08:02.480 --> 00:08:07.640
+deixa eu fechar aqui, eu vou colocar para rodar simplesmente os testes aqui que
+
+95
+00:08:07.640 --> 00:08:10.480
+falharam, para nós verificarmos se agora estão funcionando, na verdade eu vou
+
+96
+00:08:10.480 --> 00:08:15.400
+colocar todo o GenuineConsumerTest, novamente eu vou pausar a gravação da aula e
+
+97
+00:08:15.400 --> 00:08:19.960
+volto assim que terminar a execução dos testes. Os testes já foram executados, e
+
+98
+00:08:19.960 --> 00:08:23.920
+agora sim nós podemos observar aqui na janela de testes unitários, que nós
+
+99
+00:08:23.920 --> 00:08:29.560
+temos a execução de todos os nossos 158 cenários de testes executados com
+
+100
+00:08:29.560 --> 00:08:34.440
+sucesso, nós temos aqui um indicador de que tudo está funcionando corretamente, e
+
+101
+00:08:34.440 --> 00:08:38.720
+bom, dessa forma nós finalizamos essa parte do nosso curso, na próxima aula
+
+102
+00:08:38.720 --> 00:08:42.600
+provavelmente nós faremos somente alguns testes manuais, nós iremos abrir ali o
+
+103
+00:08:42.600 --> 00:08:47.600
+nosso MySQL, e alterar alguns registros para verificar se tudo continua
+
+104
+00:08:47.600 --> 00:08:51.960
+funcionando da forma como nós esperamos. Eu espero que você tenha gostado dessa
+
+105
+00:08:51.960 --> 00:08:57.800
+aula, espero que você esteja gostando do nosso curso, e nós nos vemos na nossa próxima aula.
+

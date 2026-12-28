@@ -1,0 +1,622 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.000
+Olá pessoal, sejam muito bem-vindos a mais uma aula aqui do nosso curso.
+
+2
+00:00:03.000 --> 00:00:08.000
+Na última aula nós verificamos que todo o nosso processo de observabilidade, de envio de logs
+
+3
+00:00:08.000 --> 00:00:13.000
+através da Elastic Stack até chegar ao Kibana está funcionando perfeitamente.
+
+4
+00:00:13.000 --> 00:00:16.000
+Porém, nós não temos uma visualização muito interessante desses logs.
+
+5
+00:00:16.000 --> 00:00:19.000
+Fica bem complicado de nós procurarmos algo aqui.
+
+6
+00:00:19.000 --> 00:00:23.000
+Por exemplo, nós podemos ver aqui todos os comandos executados pelo Entity Framework
+
+7
+00:00:23.000 --> 00:00:24.000
+ao executar a migration.
+
+8
+00:00:24.000 --> 00:00:27.000
+O problema é que nós temos cada uma das linhas das queries
+
+9
+00:00:27.000 --> 00:00:30.000
+como um registro diferente aqui no Kibana.
+
+10
+00:00:30.000 --> 00:00:32.000
+Então, realmente não ficou muito legal.
+
+11
+00:00:32.000 --> 00:00:35.000
+Nós vamos fazer algo aqui para melhorar um pouco essa visualização.
+
+12
+00:00:35.000 --> 00:00:38.000
+Nós iremos enviar cada um dos logs como JSON.
+
+13
+00:00:38.000 --> 00:00:41.000
+Para isso, nós precisamos alterar a nossa aplicação.
+
+14
+00:00:41.000 --> 00:00:46.000
+Bom, para ser mais rápido aqui, para mostrar para vocês a diferença, como funciona,
+
+15
+00:00:46.000 --> 00:00:51.000
+eu vou simplesmente acessar o container da aplicação, vou até a aba Files.
+
+16
+00:00:51.000 --> 00:00:54.000
+E aqui na aba Files, pessoal, nós temos a pasta App.
+
+17
+00:00:54.000 --> 00:00:58.000
+E é dentro da pasta App que estão todos os arquivos relacionados à nossa aplicação,
+
+18
+00:00:58.000 --> 00:01:03.000
+como, por exemplo, o appsettings.development.json,
+
+19
+00:01:03.000 --> 00:01:05.000
+que é o appsettings que está sendo considerado,
+
+20
+00:01:05.000 --> 00:01:08.000
+uma vez que nós estamos rodando com a variável de ambiente
+
+21
+00:01:08.000 --> 00:01:10.000
+apontando para o ambiente development.
+
+22
+00:01:10.000 --> 00:01:11.000
+Beleza?
+
+23
+00:01:11.000 --> 00:01:15.000
+Bom, vamos abrir esse arquivo e nós vamos modificá-lo diretamente aqui.
+
+24
+00:01:15.000 --> 00:01:20.000
+Depois eu vou passar essas alterações para dentro do repositório da nossa aplicação,
+
+25
+00:01:20.000 --> 00:01:23.000
+vou fazer o commit, vocês terão todas essas informações no repositório.
+
+26
+00:01:23.000 --> 00:01:26.000
+É só para vocês verificarem aqui como funciona,
+
+27
+00:01:26.000 --> 00:01:28.000
+e nós temos um processo um pouco mais interativo.
+
+28
+00:01:28.000 --> 00:01:35.000
+Então, eu vou copiar aqui um trecho de um arquivo JSON que eu deixei preparado,
+
+29
+00:01:35.000 --> 00:01:40.000
+para que a gente cole aqui nesse arquivo appsettings
+
+30
+00:01:40.000 --> 00:01:44.000
+e tenha todo esse suporte para log em formato JSON.
+
+31
+00:01:44.000 --> 00:01:50.000
+Deixa eu só garantir aqui que eu vou copiar corretamente tudo.
+
+32
+00:01:50.000 --> 00:01:52.000
+Beleza, eu acho que agora sim.
+
+33
+00:01:52.000 --> 00:01:58.000
+Eu vou substituir aqui, pessoal, todo esse trecho aqui de log em.
+
+34
+00:01:58.000 --> 00:02:00.000
+Vamos verificar.
+
+35
+00:02:00.000 --> 00:02:03.000
+Eu acho que falta ainda... Ah, sim.
+
+36
+00:02:03.000 --> 00:02:07.000
+Faltou uma das chaves aqui.
+
+37
+00:02:07.000 --> 00:02:11.000
+De novo, vou substituir toda essa parte aqui de log em.
+
+38
+00:02:11.000 --> 00:02:12.000
+Perfeito.
+
+39
+00:02:12.000 --> 00:02:16.000
+E aqui nós temos o seguinte, nós estamos definindo aqui o log level,
+
+40
+00:02:16.000 --> 00:02:19.000
+nós estamos definindo que o default é information.
+
+41
+00:02:19.000 --> 00:02:22.000
+E todas as namespaces da Microsoft, de forma geral,
+
+42
+00:02:22.000 --> 00:02:25.000
+nós queremos simplesmente exibir quando for um warning.
+
+43
+00:02:25.000 --> 00:02:28.000
+Agora, para o hosting, microsoft.hosting.lifetime,
+
+44
+00:02:28.000 --> 00:02:31.000
+são informações relacionadas ao lifetime da nossa aplicação,
+
+45
+00:02:31.000 --> 00:02:33.000
+nós queremos a partir de information.
+
+46
+00:02:33.000 --> 00:02:37.000
+E a mesma coisa para o http.login.
+
+47
+00:02:37.000 --> 00:02:39.000
+Porém, essa parte aqui nós teremos que adicionar um pouco mais adiante,
+
+48
+00:02:39.000 --> 00:02:44.000
+porque nós ainda não estamos logando os requests e os responses automaticamente.
+
+49
+00:02:44.000 --> 00:02:48.000
+Nós faremos isso ao final dessa aula, tá bom?
+
+50
+00:02:48.000 --> 00:02:52.000
+Então, nós vamos deixar aqui também essa parte http.login como information.
+
+51
+00:02:52.000 --> 00:02:56.000
+E aí nós vamos adicionar informações relacionadas aos logs
+
+52
+00:02:56.000 --> 00:02:58.000
+quando nós temos o console provider.
+
+53
+00:02:58.000 --> 00:03:00.000
+Então, o console é um provider de log,
+
+54
+00:03:00.000 --> 00:03:04.000
+nós podemos utilizar o console como output dos nossos logs,
+
+55
+00:03:04.000 --> 00:03:07.000
+que é aqui o nosso caso, né?
+
+56
+00:03:07.000 --> 00:03:10.000
+Então, nós vamos definir as informações relacionadas a esse provider.
+
+57
+00:03:10.000 --> 00:03:12.000
+Nós estamos repetindo o log level,
+
+58
+00:03:12.000 --> 00:03:15.000
+então nós poderíamos colocar algum override aqui para o console,
+
+59
+00:03:15.000 --> 00:03:20.000
+porém estou simplesmente repetindo o que nós já definimos aqui no log level padrão, tá?
+
+60
+00:03:21.000 --> 00:03:23.000
+Coloquei aqui o formatter name,
+
+61
+00:03:23.000 --> 00:03:26.000
+nós conseguimos utilizar vários formatadores,
+
+62
+00:03:26.000 --> 00:03:30.000
+e um dos formatadores que nós temos acesso é o formatador JSON,
+
+63
+00:03:30.000 --> 00:03:33.000
+que como o próprio nome diz, ele exibe os logs,
+
+64
+00:03:33.000 --> 00:03:36.000
+ele envia os logs para o output no formato JSON.
+
+65
+00:03:36.000 --> 00:03:38.000
+E aqui nós temos algumas opções, né?
+
+66
+00:03:38.000 --> 00:03:42.000
+Como, por exemplo, todos os logs eles são exibidos em uma única linha,
+
+67
+00:03:42.000 --> 00:03:45.000
+então cada saída, cada log, ele vai ser uma única linha,
+
+68
+00:03:45.000 --> 00:03:47.000
+e é o que nós desejamos, de fato.
+
+69
+00:03:47.000 --> 00:03:50.000
+Nós vamos incluir aqui o escopo do log,
+
+70
+00:03:50.000 --> 00:03:52.000
+qual que é o timestamp format,
+
+71
+00:03:52.000 --> 00:03:57.000
+o formato aí da data, da data e hora que aconteceu o evento,
+
+72
+00:03:57.000 --> 00:04:01.000
+que nós estamos utilizando aqui o tctimestamp, beleza, true,
+
+73
+00:04:01.000 --> 00:04:06.000
+e algumas informações opcionais aqui em relação ao JSON writer,
+
+74
+00:04:06.000 --> 00:04:11.000
+que é indented false, nós não queremos indentar o JSON, beleza?
+
+75
+00:04:11.000 --> 00:04:13.000
+Bom, nós vamos salvar, vou dar um save aqui,
+
+76
+00:04:13.000 --> 00:04:17.000
+vocês podem verificar que o arquivo agora está com status de modified,
+
+77
+00:04:17.000 --> 00:04:21.000
+eu vou fechar e vou dar aqui um restart.
+
+78
+00:04:21.000 --> 00:04:26.000
+E se nós voltarmos para log, vocês podem observar que antes nós estávamos exibindo aqui
+
+79
+00:04:26.000 --> 00:04:30.000
+como se fosse uma única linha, e agora nós estamos exibindo JSON,
+
+80
+00:04:30.000 --> 00:04:35.000
+vocês observem aqui que nós temos todos os logs em formato JSON,
+
+81
+00:04:35.000 --> 00:04:40.000
+cada um dos JSON, né, cada log em uma única linha, perfeito.
+
+82
+00:04:40.000 --> 00:04:44.000
+Vamos voltar até o nosso Kibana, vamos dar um refresh aqui,
+
+83
+00:04:44.000 --> 00:04:50.000
+e agora vocês podem observar que o campo message agora é em formato JSON.
+
+84
+00:04:50.000 --> 00:04:54.000
+Se nós abrirmos aqui, pessoal, vocês vão verificar as informações padrões aqui,
+
+85
+00:04:54.000 --> 00:04:58.000
+relacionadas ao Docker, ao Filebit, enfim, informações gerais,
+
+86
+00:04:58.000 --> 00:05:01.000
+e o campo message aqui, como nós já visualizamos.
+
+87
+00:05:01.000 --> 00:05:07.000
+Porém, vocês podem observar que nós não estamos quebrando cada um desses campos.
+
+88
+00:05:07.000 --> 00:05:12.000
+Seria bom, por exemplo, que nós tivéssemos acesso ao Event ID como um campo separado aqui,
+
+89
+00:05:12.000 --> 00:05:17.000
+um campo que nós pudéssemos, por exemplo, exibir como uma coluna aqui nessa tabela,
+
+90
+00:05:17.000 --> 00:05:22.000
+ou o próprio message, né, o message é o que contém de fato a mensagem do log,
+
+91
+00:05:22.000 --> 00:05:27.000
+ele não é metadata, ele é a mensagem de fato que nós especificamos ali no log.
+
+92
+00:05:27.000 --> 00:05:32.000
+Então, nós temos aqui várias informações que nós poderíamos estruturar de uma forma melhor.
+
+93
+00:05:32.000 --> 00:05:37.000
+E aí vocês podem estar se lembrando do que nós definimos no arquivo de configurações do Filebits.
+
+94
+00:05:37.000 --> 00:05:43.000
+Então, se nós voltarmos aqui ao Visual Studio Code, nós vamos abrir o diretório .docker,
+
+95
+00:05:43.000 --> 00:05:47.000
+o diretório Filebit, e aqui nós temos o filebit.docker.yml,
+
+96
+00:05:47.000 --> 00:05:51.000
+onde nós definimos o processador decodeJSONField.
+
+97
+00:05:51.000 --> 00:05:55.000
+E por que ele não está funcionando? Justamente porque nós temos essa condição aqui,
+
+98
+00:05:55.000 --> 00:06:02.000
+ele só vai funcionar quando o nosso container possuir essa label decodeLogEventToJSONObject.
+
+99
+00:06:02.000 --> 00:06:09.000
+Então, nós vamos copiar essa label, pessoal, nós vamos voltar até o Docker Compose,
+
+100
+00:06:09.000 --> 00:06:17.000
+nós vamos colocar essa label aqui, vamos colocar o valor dela como true, tá bom?
+
+101
+00:06:17.000 --> 00:06:23.000
+Nós vamos aqui agora ir até o nosso terminal.
+
+102
+00:06:23.000 --> 00:06:29.000
+Eu vou fazer o seguinte, eu vou parar, interromper a execução de cada um dos containers, tá?
+
+103
+00:06:29.000 --> 00:06:37.000
+E nós vamos subir todos eles novamente, para garantir que nós teremos aqui o resultado esperado.
+
+104
+00:06:37.000 --> 00:06:46.000
+Beleza? Vou primeiro acessar a pasta elastic, e ali eu vou executar o docker-compose-up-d.
+
+105
+00:06:46.000 --> 00:06:50.000
+Opa, é "-d", né? Faltou o "-d", aqui.
+
+106
+00:06:51.000 --> 00:06:58.000
+E farei a mesma coisa para a raiz do nosso projeto. Vamos lá, docker-compose-up-d.
+
+107
+00:06:58.000 --> 00:07:05.000
+Todos os containers estão sendo criados, vamos acessar aqui o container da nossa aplicação.
+
+108
+00:07:05.000 --> 00:07:11.000
+Nós ainda temos alguns erros, mas é esperado. Ah, sim, e agora nós vamos ter um problema,
+
+109
+00:07:11.000 --> 00:07:17.000
+porque agora nós vamos ter que modificar o arquivo appsettings novamente, o que não é nenhum problema.
+
+110
+00:07:17.000 --> 00:07:21.000
+Vamos lá, vamos até app, vamos abrir aqui development novamente.
+
+111
+00:07:21.000 --> 00:07:28.000
+Eu vou copiar todo o bloco de login, vou substituir da mesma forma como nós fizemos da primeira vez,
+
+112
+00:07:28.000 --> 00:07:33.000
+vou salvar, vou fechar, e vou dar um restart por aqui mesmo.
+
+113
+00:07:37.000 --> 00:07:39.000
+E beleza, temos aqui todos os eventos novamente.
+
+114
+00:07:39.000 --> 00:07:44.000
+Vamos voltar até o Kibana e vamos verificar se houve alguma alteração.
+
+115
+00:07:44.000 --> 00:07:46.000
+Eu vou dar um refresh aqui.
+
+116
+00:07:46.000 --> 00:07:48.000
+Refresh, beleza.
+
+117
+00:07:49.000 --> 00:07:53.000
+E agora eu vou pegar o evento mais recente, vou aumentar aqui para vocês visualizarem.
+
+118
+00:07:53.000 --> 00:07:56.000
+Deixa eu ver se eu... isso, beleza, eu aumentei aqui.
+
+119
+00:07:58.000 --> 00:08:00.000
+Parece que nós temos algumas exceções.
+
+120
+00:08:01.000 --> 00:08:03.000
+Beleza, dei um refresh aqui para nós pegarmos.
+
+121
+00:08:03.000 --> 00:08:07.000
+Vamos fazer o seguinte, temos aqui uma funcionalidade interessante, que é um refresh a cada,
+
+122
+00:08:07.000 --> 00:08:13.000
+vou colocar 5 segundos, dessa forma nós vamos ter acesso sempre aos logs mais recentes.
+
+123
+00:08:14.000 --> 00:08:19.000
+Vamos abrir aqui, nós temos aqui o log, o message da mesma forma como nós tínhamos antes,
+
+124
+00:08:20.000 --> 00:08:27.000
+porém, se nós formos descendo um pouquinho, nós vamos verificar algo bem interessante.
+
+125
+00:08:27.000 --> 00:08:31.000
+Nós temos agora alguns campos adicionais, nós temos por exemplo o campo message,
+
+126
+00:08:31.000 --> 00:08:34.000
+que é justamente o campo extraído do JSON.
+
+127
+00:08:34.000 --> 00:08:42.000
+Agora nós temos o filebits quebrando esse campo message em formato JSON em campos a parte.
+
+128
+00:08:42.000 --> 00:08:49.000
+Dessa forma nós conseguimos, por exemplo, colocar essa coluna simplesmente com o message aqui na tabela,
+
+129
+00:08:49.000 --> 00:08:54.000
+e nós vamos ter aqui o message em formato JSON e o message extraído.
+
+130
+00:08:55.000 --> 00:09:01.000
+Beleza pessoal, dessa forma nós conseguimos visualizar de uma forma muito mais simples.
+
+131
+00:09:01.000 --> 00:09:06.000
+Ótimo, porém, se nós acessarmos a aplicação, eu vou chamar aqui a aplicação,
+
+132
+00:09:06.000 --> 00:09:12.000
+eu creio que a porta é a porta 5000, porém nós temos que acessar o Swagger.
+
+133
+00:09:13.000 --> 00:09:18.000
+Eu não vou colocar um autorize, eu vou simplesmente fazer a chamada da aplicação.
+
+134
+00:09:18.000 --> 00:09:25.000
+Vou dar um execute aqui, nós vamos receber um 401, porém, se nós dermos um refresh aqui,
+
+135
+00:09:25.000 --> 00:09:30.000
+nós não veremos nenhum log, inclusive nós podemos ir até o log aqui da aplicação
+
+136
+00:09:30.000 --> 00:09:34.000
+e nós não teremos nenhuma informação sobre essa chamada que nós fizemos.
+
+137
+00:09:34.000 --> 00:09:39.000
+E seria interessante que nós tivéssemos o log de cada um dos requests e dos responses
+
+138
+00:09:39.000 --> 00:09:45.000
+e dessa forma nós poderíamos, por exemplo, criar um dashboard onde nós visualizaríamos
+
+139
+00:09:45.000 --> 00:09:53.000
+quantos requests foram respondidos com status code 200, quantos foram respondidos com 401,
+
+140
+00:09:53.000 --> 00:09:56.000
+quantos foram respondidos com 403 e assim por diante.
+
+141
+00:09:56.000 --> 00:09:59.000
+Então seria interessante que nós tivéssemos essas informações.
+
+142
+00:09:59.000 --> 00:10:03.000
+E o .NET, pessoal, ele nos fornece algo bastante interessante.
+
+143
+00:10:03.000 --> 00:10:08.000
+Então eu estou aqui com o código fonte da aplicação aberto e dentro de Program,
+
+144
+00:10:08.000 --> 00:10:10.000
+eu vou adicionar uma nova linha de código.
+
+145
+00:10:10.000 --> 00:10:18.000
+Logo antes aqui do Migrate Database, eu vou adicionar um UseHtpLogin.
+
+146
+00:10:18.000 --> 00:10:25.000
+E pessoal, só com essa linha de código aqui, nós teremos todas as informações que nós precisamos
+
+147
+00:10:25.000 --> 00:10:30.000
+relacionadas a request e response, informações de status code, informações do payload,
+
+148
+00:10:30.000 --> 00:10:35.000
+por exemplo, que o usuário nos enviou, informações do response e assim por diante.
+
+149
+00:10:35.000 --> 00:10:38.000
+Bom, o que eu vou fazer aqui agora é fazer um commit dessa alteração.
+
+150
+00:10:38.000 --> 00:10:43.000
+Vou commitar também as alterações dentro do appset de development.
+
+151
+00:10:43.000 --> 00:10:49.000
+Vou esperar que a pipeline seja executada lá no GitHub Actions e depois nós vamos verificar
+
+152
+00:10:49.000 --> 00:10:53.000
+essas informações disponíveis aqui no Kibana, beleza?
+
+153
+00:10:53.000 --> 00:10:55.000
+Façam isso aí do lado de vocês.
+
+154
+00:10:55.000 --> 00:11:01.000
+E na próxima aula, nós continuamos aqui com o estudo de observabilidade no nosso projeto.
+
+155
+00:11:01.000 --> 00:11:02.000
+Vejo vocês lá.
+

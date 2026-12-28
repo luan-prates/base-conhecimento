@@ -1,0 +1,210 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.000
+Se a gente rodar nossos testes agora, o que vai acontecer?
+
+2
+00:00:03.000 --> 00:00:08.000
+Então, eu vou vir aqui e simplesmente rodar aqui um PHP, aqui um teste.
+
+3
+00:00:09.000 --> 00:00:12.000
+Veja que todos os nossos testes estão passando com sucesso.
+
+4
+00:00:12.000 --> 00:00:16.000
+Demora um pouquinho, porque tem testes de end-to-end, que faz demorar do mesmo.
+
+5
+00:00:16.000 --> 00:00:18.000
+Mas, todos passaram.
+
+6
+00:00:18.000 --> 00:00:22.000
+E agora, se eu vou lá e desligo o nosso micro-serviço de encoder, o que acontece?
+
+7
+00:00:22.000 --> 00:00:26.000
+Ou seja, se eu deleto os companheiros dele, eu paro de funcionar ele por qualquer motivo.
+
+8
+00:00:26.000 --> 00:00:29.000
+Alguns testes aqui vão parar de funcionar. Por quê?
+
+9
+00:00:29.000 --> 00:00:32.000
+Se a gente olhar aqui no nosso bind, onde a gente fez o nosso bind dentro de providers,
+
+10
+00:00:32.000 --> 00:00:34.000
+então dentro de app, providers.
+
+11
+00:00:34.000 --> 00:00:37.000
+E temos aqui o nosso app-service-provider.
+
+12
+00:00:38.000 --> 00:00:41.000
+Na realidade, o que a gente colocou dentro de event-service-provider.
+
+13
+00:00:41.000 --> 00:00:44.000
+E esse clean-access-provider aqui, nós temos o nosso bind.
+
+14
+00:00:45.000 --> 00:00:47.000
+E como a gente colocou esse bind dentro de um provider,
+
+15
+00:00:47.000 --> 00:00:50.000
+então, no momento aqui que dá o start ao nosso projeto,
+
+16
+00:00:50.000 --> 00:00:53.000
+automaticamente ele já cria a instância dessa nossa classe.
+
+17
+00:00:53.000 --> 00:00:56.000
+Essa aqui é a nossa classe concreta.
+
+18
+00:00:56.000 --> 00:00:59.000
+Essa é justamente a PHP, a mqp-service.
+
+19
+00:00:59.000 --> 00:01:01.000
+Então, se eu abro ela aqui,
+
+20
+00:01:01.000 --> 00:01:03.000
+no consultor, o que a gente já está fazendo?
+
+21
+00:01:03.000 --> 00:01:07.000
+Eu já estou conectando com o nosso mqp-service.
+
+22
+00:01:07.000 --> 00:01:11.000
+Então, logo, eu já estou tentando, de alguma forma, conectar com aquele outro micro-serviço,
+
+23
+00:01:11.000 --> 00:01:13.000
+já que esses dados de conexão estão lá.
+
+24
+00:01:14.000 --> 00:01:16.000
+E até mesmo nos nossos testes, a gente não mocou isso aqui,
+
+25
+00:01:16.000 --> 00:01:19.000
+porque isso aqui não é algo que você precisa mocar, nem nada do tipo.
+
+26
+00:01:19.000 --> 00:01:25.000
+A gente tem o stub para garantir esse funcionamento lá, os testes estão tudo ok.
+
+27
+00:01:25.000 --> 00:01:27.000
+Mas o grande problema está justamente aqui,
+
+28
+00:01:27.000 --> 00:01:29.000
+porque assim que a nossa aplicação iniciar,
+
+29
+00:01:29.000 --> 00:01:32.000
+ela já tenta fazer conexão com aquele outro micro-serviço lá.
+
+30
+00:01:32.000 --> 00:01:35.000
+E num teste, ele tem que ser independente.
+
+31
+00:01:35.000 --> 00:01:37.000
+Então, independente desse outro micro-serviço estar funcionando ou não,
+
+32
+00:01:37.000 --> 00:01:39.000
+isso daqui tem que ser dependente.
+
+33
+00:01:39.000 --> 00:01:41.000
+Inclusive, nossos testes estão com stub.
+
+34
+00:01:41.000 --> 00:01:43.000
+Então, o que a gente pode fazer?
+
+35
+00:01:43.000 --> 00:01:46.000
+Eu posso verificar se existe conexão,
+
+36
+00:01:46.000 --> 00:01:48.000
+se a gente fez um single token,
+
+37
+00:01:48.000 --> 00:01:51.000
+ou, seja para retornar,
+
+38
+00:01:51.000 --> 00:01:54.000
+se estiver rodando dentro de um console,
+
+39
+00:01:54.000 --> 00:01:56.000
+eu faço com o app, pego o helper app,
+
+40
+00:01:56.000 --> 00:01:58.000
+e utilizo o método.
+
+41
+00:02:00.000 --> 00:02:01.000
+Run,
+
+42
+00:02:01.000 --> 00:02:03.000
+agora está apagando, run,
+
+43
+00:02:05.000 --> 00:02:06.000
+em console.
+
+44
+00:02:06.000 --> 00:02:08.000
+Ou seja, se eu estiver rodando via console,
+
+45
+00:02:08.000 --> 00:02:10.000
+eu vou derrubar um php art ou qualquer coisa,
+
+46
+00:02:10.000 --> 00:02:12.000
+eu vou derrubar a nossa aplicação via console.
+
+47
+00:02:12.000 --> 00:02:13.000
+Isso aqui retorna true.
+
+48
+00:02:13.000 --> 00:02:14.000
+Então, se retorna true,
+
+49
+00:02:14.000 --> 00:02:16.000
+ou se não tiver conexão ou tiver conexão,
+
+50
+00:02:16.000 --> 00:02:17.000
+tanto faz,
+
+51
+00:02:17.000 --> 00:02:18.000
+dá um return aqui.
+
+52
+00:02:18.000 --> 00:02:19.000
+Pronto.
+

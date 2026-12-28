@@ -1,0 +1,518 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.620
+Pessoal, vamos agora implementar mais um caso de uso e agora eu vou começar pelos
+
+2
+00:00:04.620 --> 00:00:08.200
+testes de integração, tá bom? Só pra gente fazer uma abordagem um pouquinho
+
+3
+00:00:08.200 --> 00:00:12.320
+diferente, mas você vai ver que não é nada complicado. Então aqui eu vou ter o
+
+4
+00:00:12.320 --> 00:00:17.220
+testListGenerator, tá bom? E a gente sabe que a nossa listagem é algo bem, bem
+
+5
+00:00:17.220 --> 00:00:22.320
+simples por enquanto. Então a gente vai ter aqui, ó, testListGenerator e eu vou só dizer
+
+6
+00:00:22.320 --> 00:00:31.520
+testListGeneratorsWithAssociatedCategories, tá bom? Então esse é o nosso caso aqui e eu não
+
+7
+00:00:31.520 --> 00:00:35.640
+vou nem utilizar o copilot ainda, só porque eu não sei exatamente o que ele propôs
+
+8
+00:00:35.640 --> 00:00:41.040
+ali, mas eu sei o seguinte, que a gente vai primeiro ter que criar o nosso repositório.
+
+9
+00:00:41.040 --> 00:00:46.320
+Então eu tenho aqui o meu GenreRepository, tá bom? E vai ser um repositório em memória,
+
+10
+00:00:46.320 --> 00:00:52.920
+então a gente importa ele aqui, ó, tá bom? Eu vou ter o meu CategoryRepository, tá bom?
+
+11
+00:00:52.920 --> 00:00:57.840
+Vou criar ele aqui também e vamos importar mais uma vez. E aí aqui eu posso fazer o
+
+12
+00:00:57.840 --> 00:01:02.960
+seguinte, eu posso fazer algumas categorias, vamos lá, MoveCategory, igual a
+
+13
+00:01:02.960 --> 00:01:09.320
+CategoryRepository.create, não .save, e aí aqui eu passo uma categoria com
+
+14
+00:01:09.320 --> 00:01:15.160
+nome igual a Move. Então vamos importar aqui, categoria, e lembrando de importar de
+
+15
+00:01:15.160 --> 00:01:19.920
+Core, tá? Não importar de Django. E aqui também eu vou ter DocumentaryCategory,
+
+16
+00:01:19.920 --> 00:01:26.040
+DocumentaryCategory, igual, a mesma coisa, CategoryRepository.saveCategory.
+
+17
+00:01:26.040 --> 00:01:29.960
+Lembrando, tudo isso se você quiser, você pode colocar em Fixtures, você pode
+
+18
+00:01:29.960 --> 00:01:33.400
+colocar em Fixtures na sua pasta de integration e reutilizar em outros testes.
+
+19
+00:01:33.400 --> 00:01:36.880
+Aqui eu tô fazendo da maneira mais simples até pra aula ficar mais fácil, pra eu não ter que
+
+20
+00:01:36.880 --> 00:01:40.960
+ficar pulando de um arquivo pro outro, mas não é regra, tá bom? É importante você
+
+21
+00:01:40.960 --> 00:01:44.960
+entender o fundamento que a gente está trabalhando aqui. Então, eu criei as minhas
+
+22
+00:01:44.960 --> 00:01:50.480
+categorias, agora eu tenho meu repositório e eu vou salvar nesse repositório um gênero, né?
+
+23
+00:01:50.480 --> 00:01:54.920
+Porque eu tô testando agora a listagem, então a listagem eu tô assumindo que
+
+24
+00:01:54.920 --> 00:01:57.880
+gêneros existem. Então eu vou criar aqui um gênero muito
+
+25
+00:01:57.880 --> 00:02:03.120
+simples, name igual, vamos quebrar a linha, name igual a Drama, por exemplo, tá bom? Um outro
+
+26
+00:02:03.120 --> 00:02:10.920
+gênero, e Categories igual a, vamos lá, MoveCategory.id, lembrando que não é o
+
+27
+00:02:10.920 --> 00:02:16.880
+MoveCategory, é o .id dele, beleza? E DocumentaryCategory.id. E vamos mais uma
+
+28
+00:02:16.880 --> 00:02:21.320
+vez importar o nosso gênero, e agora a gente, teoricamente, tem que salvar isso
+
+29
+00:02:21.320 --> 00:02:26.960
+no repositório, né? Então eu copio esse cara aqui, o gênero do repositório, e chamo .safe
+
+30
+00:02:26.960 --> 00:02:33.480
+passando o meu gênero. Então, tudo isso aqui é o setup, ou o arrange, do nosso
+
+31
+00:02:33.480 --> 00:02:38.080
+teste, tá bom? E agora sim a gente vai finalmente fazer o seguinte, o nosso useCase
+
+32
+00:02:38.400 --> 00:02:45.480
+vai ser o ListGênero, beleza? Então eu vou importar, não posso importar ainda, e eu
+
+33
+00:02:45.480 --> 00:02:49.840
+sei que ele vai receber um repositório que vai ser igual ao meu GêneroRepository.
+
+34
+00:02:49.840 --> 00:02:54.000
+E aí você me pergunta, é, por que que você não vai passar dois repositórios? Porque pra
+
+35
+00:02:54.000 --> 00:02:59.120
+listagem, ela não precisa verificar que as categorias existem no banco, ela vai
+
+36
+00:02:59.120 --> 00:03:03.640
+simplesmente olhar para o nosso gênero, pegar dessa coleção que o repositório
+
+37
+00:03:03.640 --> 00:03:09.040
+tem de gêneros, e fazer o mapeamento dessa coleção para o nosso output, e só.
+
+38
+00:03:09.040 --> 00:03:12.880
+Então ela não se preocupa em validar nada do tipo, validar os ids das
+
+39
+00:03:12.880 --> 00:03:17.880
+categorias que já estão salvas no banco. Ela assume que o que está salvo já é
+
+40
+00:03:17.880 --> 00:03:23.000
+válido. Então agora a gente tem useCase, ListGênero, e é claro que, se a gente rodar esse
+
+41
+00:03:23.000 --> 00:03:27.600
+teste, por exemplo, ele vai falar aqui, não conseguiu encontrar, vamos lá, ou na verdade
+
+42
+00:03:27.600 --> 00:03:32.360
+deu até outro erro. Nonetype has no tribute id. Por quê? Vamos ver o que
+
+43
+00:03:32.400 --> 00:03:38.640
+aconteceu aqui. Eu devo ter feito alguma coisa errada. MoveCategory.id. Ah tá, porque
+
+44
+00:03:38.640 --> 00:03:43.040
+na verdade... Ah tá, fiz besteira, tá bom? O .save não retorna nada, então na
+
+45
+00:03:43.040 --> 00:03:49.880
+verdade eu tenho que fazer moveCategory igual a category.name, vamos copiar esse
+
+46
+00:03:49.880 --> 00:03:56.120
+cara pra cá, e aqui embaixo eu faço o save, tá bom? A mesma coisa aqui, vamos lá.
+
+47
+00:03:56.120 --> 00:04:01.600
+DocumentaryCategory, e aqui embaixo eu passo o DocumentaryCategory pro save do
+
+48
+00:04:01.600 --> 00:04:06.560
+meu repositório, tá bom? Então, crio o move, salvo no repositório. Crio o
+
+49
+00:04:06.560 --> 00:04:12.160
+Documentary, salvo no repositório. Crio meu repositório, crio meu gênero, e salvo
+
+50
+00:04:12.160 --> 00:04:17.560
+no meu repositório, beleza? Então agora sim a gente consegue ver... Vamos lá, agora sim
+
+51
+00:04:17.560 --> 00:04:20.760
+eu espero que dê o erro que eu queria, que é dizer que esse cara não está
+
+52
+00:04:20.760 --> 00:04:25.920
+definido. Perfeito, ListGênero is not defined. Então, o teste falhou, hora da
+
+53
+00:04:25.920 --> 00:04:29.960
+gente corrigir o nosso teste. Então vamos lá pro nosso Gênero, Application,
+
+54
+00:04:29.960 --> 00:04:36.760
+Use Cases, criar um novo arquivo, ListGênero.py, class ListGênero, e vou dar um
+
+55
+00:04:36.760 --> 00:04:39.720
+pass aqui, tá bom? Vamos ver o que vai acontecer.
+
+56
+00:04:39.720 --> 00:04:43.160
+Ele vai dar um erro diferente agora, olha só.
+
+57
+00:04:43.160 --> 00:04:47.040
+Opa, na verdade deu o mesmo erro, por quê? Porque obviamente eu não importei o cara, né?
+
+58
+00:04:47.040 --> 00:04:52.800
+Então falta eu vir aqui e importar esse cara. Então vamos rodar o nosso teste, e é
+
+59
+00:04:52.800 --> 00:04:57.520
+claro que ele vai falhar dizendo que esse nosso ListGênero takes no arguments.
+
+60
+00:04:57.840 --> 00:05:02.440
+Então, mais uma vez, o teste falhou, a gente corrige. Claro que não precisa fazer 100%
+
+61
+00:05:02.440 --> 00:05:06.560
+das vezes assim, eu só às vezes gosto de fazer esse jeito um pouco mais TDD, onde a
+
+62
+00:05:06.560 --> 00:05:10.320
+gente vai corrigindo cada coisinha que vai acontecendo de acordo com o que o
+
+63
+00:05:10.320 --> 00:05:13.480
+nosso teste apita, né? O que ele avisa que está dando errado.
+
+64
+00:05:13.480 --> 00:05:16.320
+Então a gente tem aqui o nosso ListGênero, a gente sabe que ele vai ter um
+
+65
+00:05:16.320 --> 00:05:22.920
+construtor que recebe um repositório, que nesse caso vai ser um Gênero Repository,
+
+66
+00:05:22.920 --> 00:05:28.080
+tá bom? Então vou adicionar aqui a tipagem dele, e self.repository igual
+
+67
+00:05:28.080 --> 00:05:33.280
+repository, e a gente sabe que a gente tem um execute aqui, que recebe um input,
+
+68
+00:05:33.280 --> 00:05:39.240
+tá bom? Que vai ser o nosso input, que a gente vai definir aqui como um dataclass,
+
+69
+00:05:39.240 --> 00:05:45.720
+vamos lá? Input, por enquanto, um vazio, tá bom? E aqui um dataclass que vai ser o
+
+70
+00:05:45.720 --> 00:05:50.560
+nosso output, que eu não sei se você lembra, mas o nosso output do categoria,
+
+71
+00:05:50.560 --> 00:05:55.960
+vamos lá no ListCategory, era algo assim ó, opa, desculpa aqui ó, era uma lista, era
+
+72
+00:05:55.960 --> 00:06:00.280
+data com uma lista de categoria output, tá bom? Então a gente vai fazer algo bem
+
+73
+00:06:00.280 --> 00:06:03.720
+parecido com isso aqui, só que a gente vai dessa vez declarar o
+
+74
+00:06:03.720 --> 00:06:07.640
+nosso input e output dentro da nossa classe, tá bom? Então isso aqui é uma
+
+75
+00:06:07.640 --> 00:06:13.440
+lista de GenerateOutput, e o GenerateOutput a gente vai declarar aqui fora,
+
+76
+00:06:13.440 --> 00:06:19.720
+então dataclass, class, GenerateOutput, e o que ele tem? Ele tem um id, ele tem um
+
+77
+00:06:19.720 --> 00:06:29.280
+nome, isActive, i, bool, e por último, categories, que é um set de uuid, então
+
+78
+00:06:29.280 --> 00:06:35.360
+vamos corrigir todos os nossos imports aqui, fromDataclass, fromUuid, e eu
+
+79
+00:06:35.360 --> 00:06:38.560
+acho que agora a gente já tem, ah, lembrando que o nosso input por enquanto não tem
+
+80
+00:06:38.560 --> 00:06:41.880
+nada, mas futuramente vai ter alguma coisa sim, quando a gente colocar
+
+81
+00:06:41.880 --> 00:06:45.640
+listagem, ordenação, filtro e coisas do tipo,
+
+82
+00:06:45.640 --> 00:06:48.480
+então por enquanto é por isso que eu tô deixando esse input aqui, mesmo que ele
+
+83
+00:06:48.560 --> 00:06:54.520
+não faça nada a princípio. Então eu tenho o meu list aqui, voltando para o nosso teste de
+
+84
+00:06:54.520 --> 00:06:58.640
+listagem, o que eu espero? Eu espero que o meu output seja igual
+
+85
+00:06:58.640 --> 00:07:05.760
+useCase.execute, passando o input, tá bom? E aqui eu tô declarando o input
+
+86
+00:07:05.760 --> 00:07:11.040
+aqui dentro mesmo, tá? Porque já que não recebe nada, então deixa eu colocar esse cara aqui, o
+
+87
+00:07:11.040 --> 00:07:15.760
+output é o execute, e por fim eu volto fazer uma verificação, então posso
+
+88
+00:07:15.760 --> 00:07:21.440
+verificar coisas como, por exemplo, output.data igual ou igual a 1, né? Algo assim, ou posso
+
+89
+00:07:21.440 --> 00:07:26.160
+ser mais específico, posso falar que output igual ou igual a listGenerate.output,
+
+90
+00:07:26.160 --> 00:07:33.440
+que tem um data com uma lista, que tem generate.output, olha só, e vamos copiar
+
+91
+00:07:33.440 --> 00:07:39.200
+esse cara, ou melhor, copiar não, vamos importar, e esse generate.output vai ter o
+
+92
+00:07:39.200 --> 00:07:44.120
+quê? Vai ter um id igual a generate.id, né? Que é justamente aquele gênero que eu
+
+93
+00:07:44.120 --> 00:07:51.320
+tinha criado, vai ter o nome igual a gênerate.name, vai ter executive igual a true, e vai
+
+94
+00:07:51.320 --> 00:07:58.280
+ter categories igual a movieCategory.id e documentaryCategory.id, ou
+
+95
+00:07:58.280 --> 00:08:02.720
+seja, eu tô verificando que o mapeamento está ocorrendo da maneira esperada, né?
+
+96
+00:08:02.720 --> 00:08:08.720
+Com o gênerate.output aqui no meu listGenerate, tá bom? E é claro que com isso o
+
+97
+00:08:08.720 --> 00:08:13.400
+nosso teste vai falhar, vamos ver onde que ele falhou, justamente no
+
+98
+00:08:13.400 --> 00:08:18.200
+outputs.data, dizendo que o none não tem data, por quê? Porque o nosso list não
+
+99
+00:08:18.200 --> 00:08:23.640
+está retornando nada, então vamos agora finalmente implementar esse nosso list.
+
+100
+00:08:23.640 --> 00:08:27.040
+A primeira coisa que a gente vai ter que fazer, são pegar os gêneros do nosso
+
+101
+00:08:27.040 --> 00:08:31.320
+banco de dados, né? Então a gente vai ter o nosso repository, tem o método list, e
+
+102
+00:08:31.320 --> 00:08:34.440
+com isso eu retorno a lista de todos os gêneros.
+
+103
+00:08:34.440 --> 00:08:38.560
+Ah, então significa que eu já retorno eles diretamente? Não, você retorna um
+
+104
+00:08:38.560 --> 00:08:43.360
+output, né? Então se quiser fazer por parte, por exemplo, mapedGenerals, vai ser uma
+
+105
+00:08:43.360 --> 00:08:50.920
+lista de category, categoria não, gênerate.output, beleza? Onde id igual, ah, ele já até
+
+106
+00:08:50.920 --> 00:08:56.200
+facilitou aqui pra mim, olha só, id igual gênero.id, tá bom?
+
+107
+00:08:56.200 --> 00:09:00.800
+nome igual gênero.name, executive igual gênero.executive, categories igual
+
+108
+00:09:00.800 --> 00:09:09.560
+gênero.categories, tá bom? for gênero in gêneros. Então olha só, aqui eu faço a busca, né,
+
+109
+00:09:09.560 --> 00:09:13.440
+minha listagem do repositório, e aqui eu tô iterando nela e mapeando pra esse
+
+110
+00:09:13.440 --> 00:09:17.920
+gênero output. Acho que é algo muito parecido com o que a gente fez com o list
+
+111
+00:09:17.920 --> 00:09:22.360
+category, vamos ver? A diferença é só que a gente fez aqui na resposta
+
+112
+00:09:22.360 --> 00:09:26.720
+direta, ao invés de criar o mapeamento do data primeiro, mas olha só, a mesma
+
+113
+00:09:26.720 --> 00:09:30.480
+coisa. Então você vai ver que é um padrão muito parecido, porque ambos estão
+
+114
+00:09:30.480 --> 00:09:36.040
+lidando com listagens, tá bom? Então aqui eu tenho gênero output, passando os meus
+
+115
+00:09:36.040 --> 00:09:43.440
+atributos, e por fim eu tenho que dar um return self.output, onde data igual
+
+116
+00:09:43.440 --> 00:09:49.080
+maped.generals. Então basicamente é isso que eu preciso, e verificar se a minha
+
+117
+00:09:49.080 --> 00:09:53.320
+listagem está funcionando. Olha que bacana, agora já fica bem claro eu olhar
+
+118
+00:09:53.320 --> 00:09:57.240
+para o meu teste funcional aqui, ou melhor, o meu teste de integração, e verificar que o
+
+119
+00:09:57.240 --> 00:10:01.960
+output dele é o que eu espero para futuramente isso, por exemplo, ser mapeado
+
+120
+00:10:01.960 --> 00:10:06.480
+em uma API HTTP. E agora eu quero deixar um exercício pra vocês em duas partes.
+
+121
+00:10:06.480 --> 00:10:10.160
+A primeira é criar um novo método aqui, ou melhor, um novo teste, pra quando não
+
+122
+00:10:10.160 --> 00:10:14.680
+tenha nenhum gênero registrado, né? Então um repositório vazio, e eu quero que você
+
+123
+00:10:14.680 --> 00:10:19.520
+também escreva os unit tests para esse use case, o list general, tá bom?
+
+124
+00:10:19.520 --> 00:10:23.320
+São unit tests bem simples, mas é bom pra você ir pegando o jeito e entendendo
+
+125
+00:10:23.320 --> 00:10:26.600
+cada vez mais essa diferença entre os testes de integração que estão
+
+126
+00:10:26.600 --> 00:10:31.560
+utilizando um repositório, ainda que seja um repositório em memória, e os nossos unit tests
+
+127
+00:10:31.560 --> 00:10:35.400
+que estão baseados apenas na interface do nosso repositório.
+
+128
+00:10:35.400 --> 00:10:39.440
+Então você vai fazer algo parecido com o que fizemos nos unit tests do
+
+129
+00:10:39.440 --> 00:10:45.800
+create-general. Então fica o exercício pra vocês, e vejo vocês na próxima aula.
+

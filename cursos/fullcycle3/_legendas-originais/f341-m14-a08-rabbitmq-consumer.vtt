@@ -1,0 +1,834 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.720
+E aí pessoal, a gente agora tem que implementar o nosso consumer, inclusive já tô com o
+
+2
+00:00:04.720 --> 00:00:08.360
+código dele aqui, tá bom, a gente vai passar passo a passo para entender um pouquinho como
+
+3
+00:00:08.360 --> 00:00:09.480
+que ele funciona.
+
+4
+00:00:09.480 --> 00:00:15.880
+Então lembrando, olhando o nosso diagrama, o consumer tá aqui ó, o nosso encoder chama
+
+5
+00:00:15.880 --> 00:00:18.000
+o nosso consumer diretamente.
+
+6
+00:00:18.000 --> 00:00:21.760
+Então aí já entra uma diferença em relação a como o nosso projeto estava funcionando,
+
+7
+00:00:21.760 --> 00:00:25.720
+que era, a gente tinha o nosso servidor rodando, chegava uma requisição e o nosso servidor
+
+8
+00:00:25.720 --> 00:00:28.440
+fazia alguma coisa até chamar o RabbitMQ.
+
+9
+00:00:28.440 --> 00:00:33.440
+Agora a gente precisa ter um RabbitMQ consumer rodando, tá bom, que vai ficar escutando
+
+10
+00:00:33.440 --> 00:00:39.240
+aquela fila e ele por sua vez, quando receber uma requisição, um evento chegou, aí sim
+
+11
+00:00:39.240 --> 00:00:43.400
+ele vai chamar o nosso Process Audio Vídeo Mídia, tá bom.
+
+12
+00:00:43.400 --> 00:00:46.920
+Então olhando aqui, onde que esse consumer tem que estar?
+
+13
+00:00:46.920 --> 00:00:51.480
+No caso, o consumer vai existir dentro do domínio de vídeo, porque é o meu domínio
+
+14
+00:00:51.480 --> 00:00:56.320
+de vídeo que está interessado em fazer alguma coisa, ou seja, em reagir a um evento que
+
+15
+00:00:56.320 --> 00:00:57.320
+acontece.
+
+16
+00:00:57.320 --> 00:00:58.320
+E o que é essa reação?
+
+17
+00:00:58.320 --> 00:01:04.680
+É a reação de chamar o nosso Use Case Process Audio Vídeo Mídia, tá bom, para processar
+
+18
+00:01:04.680 --> 00:01:05.680
+aquele vídeo.
+
+19
+00:01:05.680 --> 00:01:09.120
+Você poderia ter o consumer em mais de um lugar, você poderia ter um consumer em outro
+
+20
+00:01:09.120 --> 00:01:13.080
+domínio também, disputando uma fila específica, você poderia ter vários consumers rodando,
+
+21
+00:01:13.080 --> 00:01:14.760
+tá bom, um para cada fila.
+
+22
+00:01:14.760 --> 00:01:18.720
+Então aqui no nosso caso a gente tem esse consumer aqui, e o que é importante é que
+
+23
+00:01:18.720 --> 00:01:21.600
+ele implemente uma certa interface.
+
+24
+00:01:21.600 --> 00:01:25.840
+Então a nossa interface do consumer precisa de basicamente três métodos, você vai ver
+
+25
+00:01:25.840 --> 00:01:27.800
+que tem quatro, mas eu já já vou explicar porquê.
+
+26
+00:01:27.800 --> 00:01:33.600
+Um deles é o Start, que é basicamente como eu vou inicializar esse consumer, e a gente
+
+27
+00:01:33.600 --> 00:01:37.840
+vai ver como fazer isso também utilizando aqui o nosso projeto Django, como eu vou parar
+
+28
+00:01:37.840 --> 00:01:43.000
+esse consumer, caso eu queira, e no fim das contas, o que esse consumer faz, um onMessage
+
+29
+00:01:43.000 --> 00:01:47.120
+com alguma mensagem, uma mensagem que vem aqui, no caso, por exemplo, uma mensagem que
+
+30
+00:01:47.120 --> 00:01:51.040
+vem em bytes, de alguma maneira, né, porque eu não sei, não é um evento do meu domínio
+
+31
+00:01:51.040 --> 00:01:54.360
+necessariamente, eu não sei exatamente como que é, se é uma string e tudo mais.
+
+32
+00:01:54.360 --> 00:01:57.960
+Então cada consumer vai ter que saber como as mensagens pra eles chegam.
+
+33
+00:01:57.960 --> 00:02:02.240
+E é por isso que eu tô falando que isso aqui é um WrappedMqConsumer, porque se fosse
+
+34
+00:02:02.240 --> 00:02:06.680
+um Kafka Consumer, ele também teria que ter um Start, um Stop, e o que fazer quando uma
+
+35
+00:02:06.680 --> 00:02:10.840
+mensagem chegasse, um evento chegasse, mas ele teria a própria maneira dele de tratar
+
+36
+00:02:10.840 --> 00:02:15.560
+essa mensagem para transformá-la no input para o nosso User Case.
+
+37
+00:02:15.560 --> 00:02:19.560
+Então basicamente a gente precisa definir esse AbstractConsumer, e aí aqui eu já até
+
+38
+00:02:19.560 --> 00:02:23.240
+deixei importado lá em SharedEvents AbstractConsumer.
+
+39
+00:02:23.240 --> 00:02:28.040
+Então vamos aqui para SharedEvents e vamos criar mais uma interface que vai ser o nosso
+
+40
+00:02:28.040 --> 00:02:35.760
+AbstractConsumer, o AbstractConsumer que importa de ABC, e quais foram os métodos que eu falei
+
+41
+00:02:35.760 --> 00:02:36.760
+que ele tinha que ter?
+
+42
+00:02:36.760 --> 00:02:49.680
+Ele tinha que ter o OnMessage, SelfMessage, vamos importar aqui, AbstractMethod, ABC,
+
+43
+00:02:49.680 --> 00:03:01.000
+ele tem que ter um método AbstractMethod, Start, e por fim um método Stop, e aqui tá
+
+44
+00:03:01.000 --> 00:03:09.400
+na frente, não é init que eu queria, eu queria um método Stop, beleza?
+
+45
+00:03:09.400 --> 00:03:15.120
+Então com isso a gente tem a definição aqui da nossa interface, Start, Stop e OnMessage,
+
+46
+00:03:15.120 --> 00:03:17.840
+e por que que eu tenho esse OnMessageCallback?
+
+47
+00:03:17.840 --> 00:03:22.560
+Eu tenho esse OnMessageCallback porque isso é um detalhe da implementação do próprio
+
+48
+00:03:22.560 --> 00:03:24.040
+RabbitMQ, tá bom?
+
+49
+00:03:24.040 --> 00:03:29.080
+Se você olhar aqui, a gente tem um init muito igual a como a gente fez o outro, muito igualzinha
+
+50
+00:03:29.080 --> 00:03:33.040
+como a gente fez o nosso Dispatcher, e aqui no Start, o que que ele vai fazer?
+
+51
+00:03:33.040 --> 00:03:39.720
+Ele vai tentar pegar uma conexão, vai criar um canal, vai criar a fila caso ela não exista,
+
+52
+00:03:39.720 --> 00:03:40.720
+tá bom?
+
+53
+00:03:40.720 --> 00:03:45.520
+E por fim, ao invés de BasicPuddles, ele vai fazer um BasicConsume, e olha só, eu
+
+54
+00:03:45.520 --> 00:03:51.280
+faço Self.Channel.BasicConsume, eu passo pra ele em qual fila você vai estar consumindo,
+
+55
+00:03:51.280 --> 00:03:56.560
+e eu tenho que passar uma função pra ele com uma interface específica, é esse OnMessageCallback,
+
+56
+00:03:56.560 --> 00:03:57.560
+tá bom?
+
+57
+00:03:57.560 --> 00:04:01.680
+Com uma interface específica, que ele vai injetar nesse callback, tá bom?
+
+58
+00:04:01.680 --> 00:04:06.000
+O canal, o método do canal, algumas propriedades, e o que importa pra gente que é o body.
+
+59
+00:04:06.000 --> 00:04:10.040
+Então a gente não precisa se ater a esses detalhes aqui, a gente só precisa escrevê-los
+
+60
+00:04:10.040 --> 00:04:14.680
+porque ele vai esperar uma função exatamente com esses 4 parâmetros, mas pra gente o que
+
+61
+00:04:14.680 --> 00:04:18.960
+mais importa é o body, então no fim das contas, esse callback é chamado pelo nosso
+
+62
+00:04:18.960 --> 00:04:23.760
+próprio RabbitMQ, e ele deixa a gente aqui definir o que fazer com esse callback.
+
+63
+00:04:23.760 --> 00:04:27.040
+E eu quero fazer, é só chamar o OnMessage com body, tá bom?
+
+64
+00:04:27.040 --> 00:04:30.880
+Então basicamente eu só estou me importando com esse body.
+
+65
+00:04:30.880 --> 00:04:34.080
+Então esse cara aqui não está exposto na minha interface, porque ele é um detalhe
+
+66
+00:04:34.080 --> 00:04:37.400
+de implementação do RabbitMQ, beleza?
+
+67
+00:04:37.400 --> 00:04:41.680
+Então quando essa mensagem chega aqui, você vai ver que na verdade esse método OnMessage
+
+68
+00:04:41.680 --> 00:04:42.680
+é muito, muito simples.
+
+69
+00:04:42.680 --> 00:04:44.200
+Ele é grande, tá bom?
+
+70
+00:04:44.200 --> 00:04:45.880
+Mas é bem, bem simples.
+
+71
+00:04:45.880 --> 00:04:49.120
+Primeiro, deixa eu pegar um exemplo de como a nossa mensagem vai estar.
+
+72
+00:04:49.120 --> 00:04:56.640
+Exemplo, Message, deixa eu pegar aqui, ó, vou até colocar aqui em cima como uma documentação
+
+73
+00:04:56.640 --> 00:04:59.800
+como que essa nossa mensagem vem do nosso encoder, tá?
+
+74
+00:04:59.800 --> 00:05:04.080
+Claro, quem define esse contrato vai ser quem está publicando uma mensagem.
+
+75
+00:05:04.080 --> 00:05:07.720
+Então nosso encoder, uma mensagem de sucesso, vai publicar algo assim, tá bom?
+
+76
+00:05:07.720 --> 00:05:12.160
+E caso tenha erro, vai ter mais algumas coisas aqui, como isso aqui vai ser um objeto, por
+
+77
+00:05:12.160 --> 00:05:14.200
+exemplo, com mensagem de erro, tá bem?
+
+78
+00:05:14.200 --> 00:05:17.120
+Mas basicamente vamos pensar aqui no caso de sucesso e quando a gente receber o código
+
+79
+00:05:17.120 --> 00:05:19.600
+só entender como que a gente está tratando o erro também.
+
+80
+00:05:19.600 --> 00:05:20.600
+Olha só.
+
+81
+00:05:20.600 --> 00:05:23.120
+Ele é bem grande, mas não se assusta, tá?
+
+82
+00:05:23.120 --> 00:05:26.560
+Primeira coisa, lembra que eu falei que era muito parecido com uma View do Django?
+
+83
+00:05:26.560 --> 00:05:28.160
+Qual que é a primeira coisa que uma View faz?
+
+84
+00:05:28.160 --> 00:05:31.640
+É buscar os dados daquela requisição, da maneira dela.
+
+85
+00:05:31.640 --> 00:05:33.120
+Então aqui eu tenho essa mensagem, tá bom?
+
+86
+00:05:33.120 --> 00:05:36.760
+Eu sei que ela vem num formato compatível com o JSON.
+
+87
+00:05:36.760 --> 00:05:42.360
+Então eu posso utilizar o JSON.loads, que é o contrário do dump, que a gente usa no
+
+88
+00:05:42.360 --> 00:05:43.360
+Dispatcher.
+
+89
+00:05:43.360 --> 00:05:47.600
+Então o Dispatcher faz uma serialização de um objeto Python, um dicionário Python
+
+90
+00:05:47.600 --> 00:05:53.920
+para um JSON em texto, e o Consumer faz o caminho contrário, a deserialização de
+
+91
+00:05:53.920 --> 00:05:58.920
+uma mensagem em binário para um dicionário aqui, um JSON.loads, beleza?
+
+92
+00:05:58.920 --> 00:06:01.800
+Então a partir de agora eu posso tratar esse message como um dicionário.
+
+93
+00:06:01.800 --> 00:06:05.640
+E aí agora eu faço primeiro um tratamento de erro, muito simples aqui.
+
+94
+00:06:05.640 --> 00:06:10.000
+Porque olha só, tem uma mensagem de erro, message.error, aqui ó.
+
+95
+00:06:10.000 --> 00:06:13.880
+Na verdade, acho melhor antes de fazer tratamento de erro, eu busquei aqui o exemplo da mensagem
+
+96
+00:06:13.880 --> 00:06:17.920
+de erro, tá bom, do nosso encoder, e ela é mais ou menos assim.
+
+97
+00:06:17.920 --> 00:06:23.120
+Ela vai ter um message, tá bom, que vai ser um objeto, e vai ter o erro com a mensagem
+
+98
+00:06:23.120 --> 00:06:24.600
+do erro, tá bom?
+
+99
+00:06:24.600 --> 00:06:29.080
+Então o que vai importar pra gente aqui no tratamento de erro é o seguinte, se tiver
+
+100
+00:06:29.080 --> 00:06:34.880
+erro message, ou seja, se a minha chave erro tem algum valor aqui, significa que eu posso
+
+101
+00:06:34.880 --> 00:06:40.560
+buscar o aggregate ID e o file path a partir da minha mensagem, por quê?
+
+102
+00:06:40.560 --> 00:06:45.200
+Porque ele na verdade vai vir assim ó, ponto vídeo, beleza?
+
+103
+00:06:45.200 --> 00:06:46.200
+Então eu vou fazer o quê?
+
+104
+00:06:46.200 --> 00:06:49.880
+Eu vou olhar esse resource ID da mensagem, tá bom, e ela só vem preenchida quando é
+
+105
+00:06:49.880 --> 00:06:54.720
+um erro, eu vou pegá-lo, basicamente tá me importando, eu quero pegar o ID só para
+
+106
+00:06:54.720 --> 00:07:00.120
+falar o seguinte, eu vou dar um log.erro dizendo error process video, o ID desse vídeo e a
+
+107
+00:07:00.120 --> 00:07:01.120
+mensagem de erro.
+
+108
+00:07:01.120 --> 00:07:04.320
+Então assim, você não precisaria fazer esse split se não quisesse, poderia só dar o erro
+
+109
+00:07:04.320 --> 00:07:08.800
+direto da mensagem de erro, mas eu basicamente fiz só porque o nosso contrato tem aqui,
+
+110
+00:07:08.800 --> 00:07:14.040
+tô mostrando pra você como aqui você tá assim acoplado a sua integração com o serviço
+
+111
+00:07:14.040 --> 00:07:16.160
+que publica essa mensagem, tá bem?
+
+112
+00:07:16.160 --> 00:07:20.320
+Então basicamente a gente faz esse tratamento de erro, mais uma vez, muito parecido com
+
+113
+00:07:20.320 --> 00:07:24.960
+uma view, a gente poderia inclusive aqui utilizar um serializer, ou utilizar um serializer do
+
+114
+00:07:24.960 --> 00:07:29.680
+Pydent, que por exemplo, que não é acoplado ao Django em si, aqui a gente não está falando
+
+115
+00:07:29.680 --> 00:07:33.360
+de Django, a gente está falando de, é uma view, digamos assim, entre aspas, porque
+
+116
+00:07:33.360 --> 00:07:38.520
+tá na mesma camada lá de, do nosso Clean Architecture, lembra, da camada lá de infraestrutura
+
+117
+00:07:38.520 --> 00:07:40.920
+mais externa, mas é só uma analogia, tá bom?
+
+118
+00:07:40.920 --> 00:07:43.920
+Não é necessariamente, a gente não tem nenhuma dependência do Django aqui e é bom
+
+119
+00:07:43.920 --> 00:07:44.920
+nem que tenha.
+
+120
+00:07:44.920 --> 00:07:50.480
+E aí por fim, caso esteja tudo certo, a gente vai fazer a serialização desse evento, então
+
+121
+00:07:50.480 --> 00:07:54.440
+assim como quando a gente recebe uma requisição, a gente tem que transformar os dados daquela
+
+122
+00:07:54.440 --> 00:07:59.360
+requisição em um input, é isso que a gente faz aqui, olha só, a gente começa a buscar
+
+123
+00:07:59.360 --> 00:08:03.840
+qual que é o id e o media type, eu sei que ó, é vídeo e resource id, eu estou fazendo
+
+124
+00:08:03.840 --> 00:08:10.400
+um split pelo ponto, daqui ó, desse cara aqui ó, vídeo, resource id, ele vem o id
+
+125
+00:08:10.400 --> 00:08:15.600
+ponto vídeo, então beleza, e a mesma coisa só, então eu pego o meu aggregate id, pego
+
+126
+00:08:15.600 --> 00:08:20.080
+o meu media type, lembrando ó, estou transformando em um uuid, porque é como o meu input vai
+
+127
+00:08:20.080 --> 00:08:24.080
+precisar, e estou transformando no meu enum media type, porque é como o meu input do
+
+128
+00:08:24.080 --> 00:08:29.240
+use case vai precisar, encoder de location, ele é encoder de video folder, aqui no nosso
+
+129
+00:08:29.240 --> 00:08:34.160
+vídeo, e por fim eu pego o status também e transformo no meu enum.
+
+130
+00:08:34.160 --> 00:08:38.200
+Então aqui, fiz a serialização desse evento que eu recebi, dessa mensagem, e agora eu
+
+131
+00:08:38.200 --> 00:08:43.560
+posso efetivamente criar o meu input, olha só, process audio, video, media, input, passando
+
+132
+00:08:43.560 --> 00:08:51.040
+esses valores, perfeito, e por fim, eu chamo esse meu use case com o input, aqui ó, criei
+
+133
+00:08:51.040 --> 00:08:56.840
+o meu use case, tenho que passar um repositório pra ele, e dou use case ponto execute, e eu
+
+134
+00:08:56.840 --> 00:08:59.440
+acho que eu tenho que passar mais alguma coisa, não, realmente, só o repositório
+
+135
+00:08:59.440 --> 00:09:00.440
+pra ele.
+
+136
+00:09:00.440 --> 00:09:02.880
+E eu finalmente executo esse meu use case.
+
+137
+00:09:02.880 --> 00:09:06.600
+Então perceba aqui, isso aqui eu fiz da maneira mais crua possível, mas se você quiser,
+
+138
+00:09:06.600 --> 00:09:11.000
+você pode extrair isso para um método específico, você pode ter um validate aqui dentro mesmo,
+
+139
+00:09:11.000 --> 00:09:15.680
+tá bom, você pode botar um def validate, que vai, validate não, desculpa, um serialize,
+
+140
+00:09:15.680 --> 00:09:19.200
+você aqui teria um def ponto validate pra tratar o erro, e aí sua view ficaria muito
+
+141
+00:09:19.200 --> 00:09:23.960
+mais simplesinha, tá bom, então eu fiz aqui da maneira mais, digamos, de baixo nível,
+
+142
+00:09:23.960 --> 00:09:27.120
+pra você tomar as decisões, o que você achar melhor como fazer aqui, eu achei que
+
+143
+00:09:27.120 --> 00:09:31.560
+assim ficava mais interessante pra explicar, e você aplica todos os conceitos que você
+
+144
+00:09:31.560 --> 00:09:36.560
+já tem de clean code, clean architecture, pra separar os constraints aqui, tá bom,
+
+145
+00:09:36.560 --> 00:09:40.640
+e no fim das contas eu só tenho que ser except genérico, só pra caso a minha mensagem venha
+
+146
+00:09:40.640 --> 00:09:43.600
+com alguma chave errada, alguma coisa assim, eu não quero que a minha aplicação quebre,
+
+147
+00:09:43.600 --> 00:09:48.680
+eu não quero que o meu consumer pare de rodar, por exemplo, pra isso, beleza, então com
+
+148
+00:09:48.680 --> 00:09:53.520
+isso a gente tem um consumer implementado, e agora só falta eu efetivamente inicializar
+
+149
+00:09:53.520 --> 00:09:57.440
+esse meu consumer, e eu posso fazer isso através do Python mesmo, poderia chamar
+
+150
+00:09:57.440 --> 00:10:03.120
+e instanciar essa classe aqui, né, então importar ela, e dar um start aqui no meu terminal,
+
+151
+00:10:03.120 --> 00:10:06.400
+mas tem uma coisa muito legal no Django, que são os comandos do Django, que ele facilita
+
+152
+00:10:06.400 --> 00:10:11.800
+você a rodar algumas coisas, como a gente faz o start app, como a gente faz o run server
+
+153
+00:10:11.800 --> 00:10:15.880
+utilizando o manage.py do Django, eu quero também mostrar pra vocês uma maneira que
+
+154
+00:10:15.880 --> 00:10:22.360
+você pode rodar, por exemplo, o seu consumer também a partir do manage.py do Django, e
+
+155
+00:10:22.360 --> 00:10:27.480
+para isso você vai vir aqui no seu Django project, no video app, você cria uma pasta
+
+156
+00:10:27.480 --> 00:10:32.240
+chamada management, tá bom, dentro dela uma pasta commands, eu sei que é muita coisa,
+
+157
+00:10:32.240 --> 00:10:36.160
+mas é só pra separar bem direitinha qual é o padrão do Django, e aqui dentro você
+
+158
+00:10:36.160 --> 00:10:42.480
+vai ter um start consumer.py, esse cara vai ser muito simples, ele vai ser uma classe
+
+159
+00:10:42.480 --> 00:10:47.400
+command, que herda de base command do Django, tá bom, então vamos importar aqui do Django,
+
+160
+00:10:47.400 --> 00:10:53.080
+porque não tá importando, vamos lá, from, e agora, será que eu vou lembrar, o Copilot
+
+161
+00:10:53.080 --> 00:10:58.400
+me ajudou, vamos ver, core, management, base, base command, beleza, e aqui dentro você
+
+162
+00:10:58.400 --> 00:11:03.480
+basicamente pode colocar um help pra dizer o que esse cara faz, start the consumer, process
+
+163
+00:11:03.480 --> 00:11:07.360
+the converted videos, perfeito, o Copilot te ajudou pra caramba já, e aí você tem
+
+164
+00:11:07.360 --> 00:11:14.560
+um dev handle, self, e aí ele tem o args e o qargs, só pra caso ele receba outros parâmetros,
+
+165
+00:11:14.560 --> 00:11:17.760
+mas no nosso caso, esse handler, ou seja, esse comando, ele vai fazer uma coisa muito
+
+166
+00:11:17.760 --> 00:11:22.880
+simples, ele vai pegar uma instância do nosso vídeo, converted, wrapped, mq, consumer,
+
+167
+00:11:22.880 --> 00:11:29.040
+vamos importar ele aqui, e ele vai fazer consumer.start, então basicamente, isso aqui você poderia
+
+168
+00:11:29.040 --> 00:11:33.800
+sim executar no seu próprio Python, você poderia fazer um script pra isso, mas eu acho
+
+169
+00:11:33.800 --> 00:11:38.360
+legal quando a gente começa a utilizar essas ferramentas do Django, por exemplo, manage.py,
+
+170
+00:11:38.360 --> 00:11:43.160
+ele é utilizado tanto pra startar o meu servidor Django, quanto pra startar o meu consumer,
+
+171
+00:11:43.160 --> 00:11:46.400
+então, só algo diferente que eu quis mostrar, e agora você vai perceber que a gente tem
+
+172
+00:11:46.400 --> 00:11:51.480
+aqui o nosso servidor rodando, e a gente agora precisa dar um manage.py, e vamos dar um enter
+
+173
+00:11:51.480 --> 00:11:53.040
+pra ver o que acontece?
+
+174
+00:11:53.040 --> 00:11:57.360
+Olha só, ele mostrou várias coisas que você pode fazer com o manage.py, inclusive no nosso
+
+175
+00:11:57.360 --> 00:12:03.320
+vídeo app, tem um start consumer, então vamos tentar, manage.py, start consumer, olha,
+
+176
+00:12:03.320 --> 00:12:05.600
+deu um erro, por quê?
+
+177
+00:12:05.600 --> 00:12:09.720
+Olha, subclass of basic command must provide a handle method, ah, eu botei handler, não
+
+178
+00:12:10.720 --> 00:12:11.720
+tá bom?
+
+179
+00:12:11.720 --> 00:12:16.160
+Então vamos rodar de novo aqui, consumer started, waiting for messages, isso foi do
+
+180
+00:12:16.160 --> 00:12:18.480
+nosso RabbitMQ, tá bom?
+
+181
+00:12:18.480 --> 00:12:20.320
+Então o nosso RabbitMQ tá com isso.
+
+182
+00:12:20.320 --> 00:12:24.680
+Vamos fazer o seguinte agora, olha, consumer started, waiting for messages, então ele agora
+
+183
+00:12:24.680 --> 00:12:28.400
+tá esperando por mensagens, então perceba que a gente tem dois servidores rodando, ou
+
+184
+00:12:28.400 --> 00:12:32.080
+melhor, dois, é, o servidor do Django, e o servidor do RabbitMQ, não apenas o servidor
+
+185
+00:12:32.080 --> 00:12:36.840
+que tava lá, mas agora um consumer dele rodando, esperando por mensagens.
+
+186
+00:12:36.840 --> 00:12:39.040
+Então como que a gente pode enviar uma mensagem pra ele?
+
+187
+00:12:39.360 --> 00:12:43.440
+Se a gente voltar aqui no management, você vai ver que a gente tem, ó, que use and streams,
+
+188
+00:12:43.440 --> 00:12:44.440
+tá bom?
+
+189
+00:12:44.440 --> 00:12:49.520
+Ele já tá aqui com a nova fila, a converted, que foi a fila que a gente criou agora, e você
+
+190
+00:12:49.520 --> 00:12:51.800
+vai ver que tem aqui um published messages.
+
+191
+00:12:51.800 --> 00:12:55.720
+Então eu vou fazer aqui um payload qualquer, por exemplo, abc, e vou enviar pra ver o que
+
+192
+00:12:55.720 --> 00:12:56.720
+acontece.
+
+193
+00:12:56.720 --> 00:13:00.440
+Ele falou que a mensagem foi publicada, vamos ver se tem alguma coisa no nosso terminal.
+
+194
+00:13:00.440 --> 00:13:05.840
+Olha só, aqui no consumer, você vai perceber que ele deu um erro, recebeu a mensagem abc,
+
+195
+00:13:05.840 --> 00:13:07.800
+mas teve um erro processando esse payload.
+
+196
+00:13:07.840 --> 00:13:10.200
+Olha só, que erro no message.
+
+197
+00:13:10.200 --> 00:13:13.960
+Então perceba que a gente logou o erro, mas nosso consumer continua rodando.
+
+198
+00:13:13.960 --> 00:13:14.960
+Por quê?
+
+199
+00:13:14.960 --> 00:13:20.320
+Porque foi como implementei ele aqui, ó, que ele vai pegar a exceção try, e caso
+
+200
+00:13:20.320 --> 00:13:22.920
+dê algum erro, ele loga essa exceção pra gente.
+
+201
+00:13:22.920 --> 00:13:26.720
+Então nosso consumer continua rodando, mas está com um erro.
+
+202
+00:13:26.720 --> 00:13:29.840
+Mas a gente já viu que a gente efetivamente está conseguindo receber uma mensagem do
+
+203
+00:13:29.840 --> 00:13:34.600
+nosso RabbitMQ, então seja quem estiver publicando essa mensagem lá na fila, a que eu publiquei
+
+204
+00:13:34.600 --> 00:13:39.760
+através da interface web, e a gente consegue consumi-la e tentar fazer alguma coisa com
+
+205
+00:13:39.760 --> 00:13:40.760
+ela.
+
+206
+00:13:40.760 --> 00:13:43.200
+Então eu acho que agora a gente já fez bastante coisa pra essa aula, e vamos deixar pra fazer
+
+207
+00:13:43.200 --> 00:13:46.880
+esse teste, meio que um teste total da nossa aplicação, verificar se essa publicação
+
+208
+00:13:46.880 --> 00:13:50.160
+e consumo de mensagem está funcionando, na nossa próxima aula.
+

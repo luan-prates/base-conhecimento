@@ -1,0 +1,414 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:02.000
+Salve, Deus. Beleza?
+
+2
+00:00:02.040 --> 00:00:03.740
+Continuando a sessão aqui no nosso Code Free,
+
+3
+00:00:03.780 --> 00:00:05.740
+só assistindo do catálogo.
+
+4
+00:00:05.780 --> 00:00:09.080
+Agora que nós estamos trabalhando com o end-to-end,
+
+5
+00:00:09.100 --> 00:00:12.480
+nós temos que tomar cuidado com uma cilada nesse end-to-end
+
+6
+00:00:12.500 --> 00:00:15.000
+da forma que nós estamos trabalhando.
+
+7
+00:00:15.040 --> 00:00:20.380
+Porque algo que faz parte do DNA do Jest
+
+8
+00:00:20.400 --> 00:00:23.580
+é rodar os testes de modo paralelo.
+
+9
+00:00:23.600 --> 00:00:25.740
+E com essa configuração do end-to-end,
+
+10
+00:00:25.740 --> 00:00:30.720
+nós estamos apontando para apenas um banco de dados.
+
+11
+00:00:30.740 --> 00:00:32.720
+Então, se eu tiver vários testes,
+
+12
+00:00:32.740 --> 00:00:35.220
+não precisa necessariamente ter arquivos diferentes,
+
+13
+00:00:35.240 --> 00:00:40.220
+mas a gente pode ter um teste each,
+
+14
+00:00:40.240 --> 00:00:43.020
+e vários testes seriam executados de forma paralela,
+
+15
+00:00:43.040 --> 00:00:47.720
+e a cada teste a gente destrói as tabelas e recria de volta.
+
+16
+00:00:47.740 --> 00:00:54.020
+Então, quando um teste recriou as tabelas,
+
+17
+00:00:54.020 --> 00:00:57.700
+outro começa a executar, ele também vai lá e recria,
+
+18
+00:00:57.720 --> 00:01:00.700
+enquanto o outro está tentando fazer uma criação,
+
+19
+00:01:00.720 --> 00:01:05.400
+esse primeiro dá um erro ali que a tabela não existe,
+
+20
+00:01:05.420 --> 00:01:07.600
+dá algum outro tipo de erro, a gente acha estranho
+
+21
+00:01:07.620 --> 00:01:08.900
+o que está acontecendo aqui.
+
+22
+00:01:08.920 --> 00:01:11.400
+Então, vamos aqui para o VS Code,
+
+23
+00:01:11.420 --> 00:01:15.000
+porque a gente não tem esse comportamento ainda de recriar,
+
+24
+00:01:15.020 --> 00:01:21.400
+a gente não fez ainda a cada teste dele recriar as tabelas.
+
+25
+00:01:21.420 --> 00:01:23.100
+E como que a gente vai fazer isso?
+
+26
+00:01:23.200 --> 00:01:26.480
+No StartApp, a cada BeforeEach,
+
+27
+00:01:26.500 --> 00:01:30.680
+nós vamos pegar aqui a instância, pode ser até depois...
+
+28
+00:01:32.200 --> 00:01:37.280
+Por enquanto, não tem nenhum motivo para ser depois aqui do init.
+
+29
+00:01:38.600 --> 00:01:45.480
+A gente consegue até, inclusive, pegar do módulo fixture aqui,
+
+30
+00:01:45.500 --> 00:01:49.280
+a instância do SQLite.
+
+31
+00:01:49.300 --> 00:01:52.480
+Então, eu faço assim, getConnectionToken,
+
+32
+00:01:54.100 --> 00:01:57.380
+ele vai importar ali do pacote, essa aí é a SQLite,
+
+33
+00:01:57.400 --> 00:02:01.280
+aqui nós vamos ter a instância do SQLite,
+
+34
+00:02:01.300 --> 00:02:06.580
+se eu colocar SQLite, pode ser o TypeScript aqui,
+
+35
+00:02:06.600 --> 00:02:11.180
+é a instância dele, a gente vai ter nessa variávelzinha.
+
+36
+00:02:11.200 --> 00:02:17.380
+Então, a gente simplesmente faz um SQLite, assim que for,
+
+37
+00:02:17.400 --> 00:02:20.680
+ele vai matar as duas tabelas.
+
+38
+00:02:21.680 --> 00:02:26.060
+E vai recriar de volta, tem que colocar um await aqui,
+
+39
+00:02:26.080 --> 00:02:28.960
+senão não funcionaria.
+
+40
+00:02:28.980 --> 00:02:29.960
+Beleza.
+
+41
+00:02:29.980 --> 00:02:31.860
+Então, agora vamos fazer aqui o seguinte,
+
+42
+00:02:31.880 --> 00:02:35.060
+eu vou rodar todos os testes ao mesmo tempo,
+
+43
+00:02:37.080 --> 00:02:40.160
+eu tenho já os outros testes colocados aqui,
+
+44
+00:02:40.180 --> 00:02:42.860
+a gente vai ter uma aula para cada um,
+
+45
+00:02:42.880 --> 00:02:46.260
+para ver certinho toda a execução desses testes,
+
+46
+00:02:46.280 --> 00:02:49.060
+mas eu só quero fazer uma experimentação
+
+47
+00:02:49.260 --> 00:02:53.840
+rolando tudo aqui da forma direta do jesting.
+
+48
+00:02:53.860 --> 00:02:56.640
+A gente vai ver uma concorrência entre esses testes,
+
+49
+00:02:56.660 --> 00:02:59.640
+vai começar a dar um monte de zica ali.
+
+50
+00:03:01.560 --> 00:03:03.540
+Pode ser que às vezes não dê erro,
+
+51
+00:03:03.560 --> 00:03:05.740
+depende do volume de testes,
+
+52
+00:03:05.760 --> 00:03:11.040
+mas a gente vai ter testes criando, destruindo tabela
+
+53
+00:03:11.060 --> 00:03:13.340
+e fazendo um monte de coisas.
+
+54
+00:03:13.340 --> 00:03:21.920
+Então, se a gente estiver usando um SQLite em memória,
+
+55
+00:03:21.940 --> 00:03:23.720
+posso rodar dessa forma em paralelo,
+
+56
+00:03:23.740 --> 00:03:27.020
+mas a gente vai ter que rodar de forma síncrona,
+
+57
+00:03:27.040 --> 00:03:28.620
+mesmo com o watch,
+
+58
+00:03:28.640 --> 00:03:30.620
+a gente passa exatamente essa opção aqui,
+
+59
+00:03:30.640 --> 00:03:31.720
+que é o run in band,
+
+60
+00:03:31.740 --> 00:03:35.020
+é a opção do jesting que ele vai rodar sequencialmente.
+
+61
+00:03:35.040 --> 00:03:36.720
+Então, ele vai esperar um teste acabar
+
+62
+00:03:36.740 --> 00:03:40.120
+para poder rodar o outro e tudo mais.
+
+63
+00:03:40.220 --> 00:03:43.900
+Mas precisa, necessariamente, dessa opção?
+
+64
+00:03:43.920 --> 00:03:45.420
+Não.
+
+65
+00:03:46.700 --> 00:03:48.900
+E a gente quiser algo mais sofisticado,
+
+66
+00:03:48.920 --> 00:03:50.400
+mais performático ainda,
+
+67
+00:03:50.420 --> 00:03:53.200
+aí a gente ficaria aqui só pensando
+
+68
+00:03:53.220 --> 00:03:55.900
+em como tornar isso mais performático.
+
+69
+00:03:55.920 --> 00:03:58.400
+Eu poderia criar uma lógica aqui na minha aplicação
+
+70
+00:03:58.420 --> 00:04:01.000
+para que cada teste que eu tivesse
+
+71
+00:04:01.020 --> 00:04:05.520
+criasse um banco de dados no MySQL novo.
+
+72
+00:04:05.560 --> 00:04:07.320
+Aí cada teste está com seu banco de dados,
+
+73
+00:04:07.320 --> 00:04:08.900
+não tem concorrência,
+
+74
+00:04:08.920 --> 00:04:13.100
+ele não tem uma race condition entre os testes.
+
+75
+00:04:13.120 --> 00:04:14.100
+Ok.
+
+76
+00:04:14.120 --> 00:04:16.500
+Aí tudo pode executar de forma paralela
+
+77
+00:04:16.520 --> 00:04:17.600
+e vai ser mais rápido,
+
+78
+00:04:17.620 --> 00:04:21.500
+mas aqui a gente vai executar run in band.
+
+79
+00:04:21.520 --> 00:04:28.300
+Inclusive, eu dei um erro aqui no teste,
+
+80
+00:04:28.320 --> 00:04:33.300
+que deve ser alguma coisa
+
+81
+00:04:33.320 --> 00:04:35.600
+que eu devo ter feito aqui de errado.
+
+82
+00:04:35.680 --> 00:04:37.680
+O problema era sempre um await.
+
+83
+00:04:37.700 --> 00:04:40.780
+Tinha um await faltando aqui na hora de criar.
+
+84
+00:04:40.800 --> 00:04:42.280
+Ele não tinha o await,
+
+85
+00:04:42.300 --> 00:04:45.380
+e os testes estavam executando antes de ele criar essa categoria.
+
+86
+00:04:45.400 --> 00:04:48.580
+Mas depois a gente fala sobre esses testes.
+
+87
+00:04:48.600 --> 00:04:52.480
+Toda vez que eu salvar aqui um teste end-to-end,
+
+88
+00:04:52.500 --> 00:04:55.480
+olha que ele vai executar com um pouco mais de lentidão.
+
+89
+00:04:55.500 --> 00:04:57.480
+Ele executa cada um...
+
+90
+00:04:57.500 --> 00:04:59.880
+Dentro do arquivo de teste, ele executa também...
+
+91
+00:04:59.900 --> 00:05:04.580
+Dentro do test sheet, ele executa cada um de forma sequencial.
+
+92
+00:05:04.580 --> 00:05:06.560
+Aí fica como dever de casa.
+
+93
+00:05:06.580 --> 00:05:09.560
+A gente depois, se quiser, pode colocar no módulo extra,
+
+94
+00:05:09.580 --> 00:05:11.560
+não é foco aqui do curso.
+
+95
+00:05:11.580 --> 00:05:15.560
+São otimizações para a gente ter o nosso end-to-end
+
+96
+00:05:15.580 --> 00:05:17.560
+executado de forma mais rápida.
+
+97
+00:05:17.580 --> 00:05:21.760
+Isso aqui são apenas os testes mais comuns,
+
+98
+00:05:21.780 --> 00:05:23.760
+a forma mais comum que a gente faria
+
+99
+00:05:23.780 --> 00:05:25.760
+para poder lidar aqui com o Jest.
+
+100
+00:05:25.780 --> 00:05:28.760
+Então, nós estamos sempre quebrando o nosso banco
+
+101
+00:05:28.780 --> 00:05:31.760
+e recriando novamente, pessoal.
+
+102
+00:05:31.960 --> 00:05:34.940
+Então, com isso feito agora, vamos olhar os outros testes.
+
+103
+00:05:34.960 --> 00:05:36.940
+É isso aí e até a próxima.
+

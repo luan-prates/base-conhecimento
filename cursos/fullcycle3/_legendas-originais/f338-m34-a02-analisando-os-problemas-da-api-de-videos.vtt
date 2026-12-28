@@ -1,0 +1,318 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.120
+Então agora a gente vai analisar primeiramente os problemas que a gente tem, que precisam
+
+2
+00:00:04.120 --> 00:00:08.480
+ser refatorados, para depois ainda aplicar algumas alternativas.
+
+3
+00:00:08.480 --> 00:00:13.240
+Existem N estratégias que a gente pode abordar aqui para refatorar todo o nosso projeto,
+
+4
+00:00:13.240 --> 00:00:17.320
+mas eu quero fazer esse processo de refatoração bem BAPESTEPS mesmo, ou seja, bem passo a
+
+5
+00:00:17.320 --> 00:00:18.320
+passo.
+
+6
+00:00:18.320 --> 00:00:20.840
+Então primeiramente refatorar uma coisa, depois melhorar outra, depois a gente pode
+
+7
+00:00:20.840 --> 00:00:23.040
+refatorar a refatoração, enfim.
+
+8
+00:00:23.040 --> 00:00:24.040
+Então vamos lá.
+
+9
+00:00:24.040 --> 00:00:26.680
+O que é importante para a gente entender nas técnicas de refatoração.
+
+10
+00:00:26.680 --> 00:00:34.640
+Vamos abrir aqui o nosso controller, o nosso controller Visual API Controller, beleza.
+
+11
+00:00:34.640 --> 00:00:43.360
+Se a gente analisar esse controller aqui, veja que ele está ok, mas a questão funcional
+
+12
+00:00:43.360 --> 00:00:48.000
+dele teoricamente está ok, embora a gente não testou a API diretamente através do
+
+13
+00:00:48.000 --> 00:00:50.320
+post, mas a gente vai fazer isso também.
+
+14
+00:00:50.320 --> 00:00:53.440
+Acho que eu posso encaixar nesse módulo aqui, que é importante isso, inclusive a gente
+
+15
+00:00:53.440 --> 00:00:56.520
+pode conseguir achar alguns bugs, não só pode, acredito que a gente vai achar alguns
+
+16
+00:00:56.520 --> 00:01:02.120
+bugs, porque até então a gente roda em um banco de dados no Ciclo, não no Ciclo, a
+
+17
+00:01:02.120 --> 00:01:09.200
+gente roda no Ciclo Lite, e agora o nosso teste real mesmo vai ser no banco de produção,
+
+18
+00:01:09.200 --> 00:01:14.240
+vai ser um banco de dados MySQL, já vai pegar alguns possíveis bugs em relação a tipos,
+
+19
+00:01:14.240 --> 00:01:16.800
+eu vou mostrar isso depois, relaxa.
+
+20
+00:01:16.800 --> 00:01:22.960
+Então voltando aqui para o assunto do controller, veja que o nosso controller está precisando
+
+21
+00:01:22.960 --> 00:01:27.560
+de uma refatoração, então veja, métodos grandes, código repetido, não está legal,
+
+22
+00:01:27.560 --> 00:01:28.560
+não está interessante.
+
+23
+00:01:28.560 --> 00:01:34.520
+E eu vou começar trabalhando nesse cara aqui, nesse response, por que que eu vou trabalhar
+
+24
+00:01:34.520 --> 00:01:35.760
+nele?
+
+25
+00:01:35.760 --> 00:01:38.800
+Porque nesse response aqui, veja que a gente fez isso em todos os nossos controllers, e
+
+26
+00:01:38.800 --> 00:01:42.320
+o que eu vou aplicar aqui agora, você vai poder estender isso para todos os outros controllers,
+
+27
+00:01:42.320 --> 00:01:47.080
+então isso vai te dar um nível de refatoração muito grande.
+
+28
+00:01:47.080 --> 00:01:52.480
+Eu vou colocar a refatoração neste controller, mas você pode aplicar isso em outros, e para
+
+29
+00:01:52.480 --> 00:01:58.120
+esse caso daqui, eu vou utilizar o PartnerAdapter, eu vou simplesmente criar uma classe, chamar
+
+30
+00:01:58.120 --> 00:02:03.000
+ela de, por exemplo, APIAdapter, no construtor dela eu vou receber um tipo, aí é importante
+
+31
+00:02:03.000 --> 00:02:06.840
+trabalhar com um tipo muito bem definido, ou seja, eu vou receber aqui um tipo específico
+
+32
+00:02:06.840 --> 00:02:10.680
+para eu saber exatamente que tipo de dado eu vou estar lidando dentro desse adapter,
+
+33
+00:02:10.680 --> 00:02:15.080
+e ali eu vou ter um método, por exemplo, toJson, onde eu retorno esse toJson.
+
+34
+00:02:15.080 --> 00:02:18.000
+Então, basicamente, o que a gente vai fazer?
+
+35
+00:02:18.000 --> 00:02:24.360
+Uma ideia é aplicar esse mesmo recurso em vários controllers, para reduzir esse código
+
+36
+00:02:24.360 --> 00:02:28.200
+que ficou repetido em todos, que ficou bem nada a ver esse código aqui, não que nada
+
+37
+00:02:28.200 --> 00:02:32.280
+a ver, ficou funcional, ok, mas veja, esse processo ficou muito verboso, ter que passar
+
+38
+00:02:32.280 --> 00:02:37.440
+um meta, um meta aqui, converter os dados para collection, então a gente pode jogar
+
+39
+00:02:37.440 --> 00:02:40.480
+isso para dentro de um controller, não dentro de um controller, dentro de um adapter, e
+
+40
+00:02:40.480 --> 00:02:45.080
+ele se vira e faz isso para a gente, por exemplo, eu vou ter um método lá chamado toJson,
+
+41
+00:02:45.080 --> 00:02:48.840
+ele vai pegar esses dados e converter para toJson, aí se depois falar, não, essa nossa
+
+42
+00:02:48.840 --> 00:02:53.040
+IPA agora precisa trabalhar com o xml, pronto, tá fácil, eu simplesmente vou lá, crio
+
+43
+00:02:53.040 --> 00:02:59.040
+um novo método xml, e aqui eu mando um xml, o xml e pronto, então veja, a gente vai ter
+
+44
+00:02:59.040 --> 00:03:05.200
+esse nível de personalização, simplesmente de utilizar um adapter, certo?
+
+45
+00:03:05.200 --> 00:03:09.160
+Então antes de efetivamente fazer qualquer alteração, o que é importante entender?
+
+46
+00:03:09.160 --> 00:03:13.920
+Hoje, todos os nossos IPs, a gente tem um DTO de entrada e um DTO de saída, beleza,
+
+47
+00:03:13.920 --> 00:03:16.800
+não tem nenhum problema, mas qual que é o problema do DTO?
+
+48
+00:03:16.800 --> 00:03:20.520
+Ele simplesmente, se a gente pegar o nosso próprio DTO aqui desse nosso use case, a
+
+49
+00:03:20.520 --> 00:03:26.400
+gente abre aqui, veja, a gente tem aqui um paginate output video DTO, simplesmente um
+
+50
+00:03:26.400 --> 00:03:30.840
+DTO, ele tem os atributos dele como público, então no construtor a gente aclarou tudo
+
+51
+00:03:30.840 --> 00:03:31.840
+isso como público, ok?
+
+52
+00:03:31.840 --> 00:03:36.640
+Assim que o DTO funciona, e eu fico em paz com isso, é perfeito, não tem problema
+
+53
+00:03:36.640 --> 00:03:37.640
+quanto a isso.
+
+54
+00:03:37.640 --> 00:03:41.840
+Qual que é o problema desse formato aqui?
+
+55
+00:03:41.840 --> 00:03:47.000
+Desse jeito aqui, eu não sei exatamente o que é um DTO, porque o nosso de vídeo,
+
+56
+00:03:47.000 --> 00:03:53.640
+ele vai ter algumas propriedades, ou seja, ele vai ter esses atributos aqui, itens, total,
+
+57
+00:03:53.640 --> 00:03:59.280
+range page, outros DTOs de saída, de outros módulos que a gente vai ter, eles podem ter
+
+58
+00:03:59.280 --> 00:04:04.240
+outros dados, então logo, veja, a gente não vai ter um controle exatamente do que retorna,
+
+59
+00:04:04.240 --> 00:04:09.400
+e no caso desse exemplo aqui de listagem, a gente trabalha sempre com paginação, então
+
+60
+00:04:09.400 --> 00:04:14.040
+o primeiro ponto que eu quero deixar claro aqui, é que eu retornando um DTO eu não
+
+61
+00:04:14.040 --> 00:04:17.280
+tenho um controle, ou seja, eu não tenho um tipo específico que o nosso DTO não implementa
+
+62
+00:04:17.280 --> 00:04:22.400
+na interface, então logo, eu não sei exatamente o que vai ter no nosso DTO, se eu estivesse
+
+63
+00:04:22.400 --> 00:04:25.760
+trabalhando com, por exemplo, TypeScript, o nosso DTO poderia implementar na interface,
+
+64
+00:04:25.760 --> 00:04:29.000
+a gente teria os atributos obrigatórios e tudo em paz, aqui no PHP a pegada é um pouco
+
+65
+00:04:29.000 --> 00:04:34.400
+diferente, então a gente tem que trabalhar com as limitações da linguagem, então o
+
+66
+00:04:34.400 --> 00:04:40.240
+que a gente pode fazer? Nesse user case aqui, por exemplo, esse nosso user case de saída
+
+67
+00:04:40.240 --> 00:04:47.640
+aqui, ao invés de retornar um DTO, eu posso inclusive até deletar esse DTO, e aqui eu
+
+68
+00:04:47.640 --> 00:04:53.840
+retorno um paginate, por que? Esse cara aqui do nosso paginate, do próprio repositório,
+
+69
+00:04:53.840 --> 00:04:57.000
+ele me retorna esse paginate, ou seja, retorna algo do tipo paginate, que é esse paginate
+
+70
+00:04:57.000 --> 00:05:00.840
+de interface, e aqui esse DTO também pode retornar um paginate de interface, então
+
+71
+00:05:00.840 --> 00:05:06.040
+logo eu vou saber exatamente o que esse nosso user case retornou, se ele retorna algo do
+
+72
+00:05:06.040 --> 00:05:11.000
+tipo paginate de interface, então logo eu sei que esse cara, ele vai ter lá aquele
+
+73
+00:05:11.000 --> 00:05:17.440
+método itens, vai ter o total, front page, last page, first page, enfim, então veja,
+
+74
+00:05:17.440 --> 00:05:21.640
+a gente tem um padrão, e eu posso trabalhar com esse padrão, e o nosso adapter vai depender
+
+75
+00:05:21.640 --> 00:05:27.160
+exatamente desse padrão, agora talvez isso pode ficar um pouco teórico, mas na prática
+
+76
+00:05:27.160 --> 00:05:31.600
+é isso que vai fazer muito mais sentido, inclusive vai reduzir isso daqui pra gente,
+
+77
+00:05:31.600 --> 00:05:36.560
+ou seja, eu não vou precisar mais disso daqui, então feita essas considerações, na próxima
+
+78
+00:05:36.560 --> 00:05:40.600
+aula então a gente vai meter a mão na massa e realmente fazer esse nosso processo de refatoração,
+
+79
+00:05:40.600 --> 00:05:43.280
+então é isso aí, e bora pra prática!
+

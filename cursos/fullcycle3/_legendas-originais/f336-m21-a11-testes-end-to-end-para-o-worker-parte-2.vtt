@@ -1,0 +1,930 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.000
+Olá pessoal, sejam muito bem-vindos a mais uma aula do nosso curso.
+
+2
+00:00:03.000 --> 00:00:09.000
+E na aula de hoje nós continuaremos com os testes end-to-end para o consumidor de eventos do RAPT MQ.
+
+3
+00:00:09.000 --> 00:00:12.000
+Eventos estes que são gerados pelo serviço de encoder.
+
+4
+00:00:12.000 --> 00:00:15.000
+Bom, na aula anterior nós já trabalhamos em um dos cenários.
+
+5
+00:00:15.000 --> 00:00:21.000
+Nós trabalhamos no cenário em que o serviço de encoder nos informa que o processamento foi realizado com sucesso.
+
+6
+00:00:21.000 --> 00:00:29.000
+E antes de nós partirmos para o próximo cenário, eu gostaria somente de fazer um ajuste aqui no método ReadMessageFromRAPTMQ.
+
+7
+00:00:29.000 --> 00:00:33.000
+Se nós dermos uma olhada aqui, nós temos o basic get.
+
+8
+00:00:33.000 --> 00:00:39.000
+E após nós obtermos o ConsumingResult, nós já transformamos o body da nossa mensagem em um array.
+
+9
+00:00:39.000 --> 00:00:42.000
+Quando eu estava testando o comportamento deste basic get, pessoal,
+
+10
+00:00:42.000 --> 00:00:49.000
+e para o caso em que nós não temos nenhuma mensagem em uma fila, nós iremos receber nulo aqui no ConsumingResult.
+
+11
+00:00:49.000 --> 00:00:56.000
+Então nós iremos ter que fazer o seguinte, nós vamos adicionar um if aqui, se ConsumingResult for igual a nulo,
+
+12
+00:00:56.000 --> 00:00:58.000
+nós iremos retornar nulo.
+
+13
+00:00:58.000 --> 00:01:01.000
+Nós vamos retornar nulo e zero.
+
+14
+00:01:01.000 --> 00:01:08.000
+Lembrando que este segundo parâmetro aqui da nossa tupla, ele indica quantas mensagens ainda estão na fila.
+
+15
+00:01:08.000 --> 00:01:11.000
+Então para este caso aqui em que nós não temos nenhuma mensagem na fila,
+
+16
+00:01:11.000 --> 00:01:16.000
+o RAPT não nos retornou nada, significa que zero mensagens estão na fila neste momento, certo?
+
+17
+00:01:16.000 --> 00:01:23.000
+Se nós temos um erro, nós precisamos simplesmente colocar uma restrição aqui dizendo que T é uma classe,
+
+18
+00:01:23.000 --> 00:01:26.000
+ou seja, é uma instância que pode ter um valor de nulo.
+
+19
+00:01:26.000 --> 00:01:28.000
+Desta forma nós já não temos mais erro.
+
+20
+00:01:28.000 --> 00:01:31.000
+Beleza, o nosso readMessage from RAPT que já está pronto.
+
+21
+00:01:31.000 --> 00:01:37.000
+Agora nós vamos fazer o seguinte, pessoal, nós iremos duplicar o cenário que nós criamos,
+
+22
+00:01:37.000 --> 00:01:43.000
+porque agora nós iremos trabalhar para o caso de EncodingFailed, certo?
+
+23
+00:01:43.000 --> 00:01:46.000
+Vamos atualizar o nome do método.
+
+24
+00:01:46.000 --> 00:01:54.000
+E neste caso específico, pessoal, vamos relembrar aqui o nosso contrato, o contrato do serviço de encoder.
+
+25
+00:01:54.000 --> 00:02:00.000
+Para o caso de erro, para o caso de falha no processamento, nós receberemos o campo Message.
+
+26
+00:02:00.000 --> 00:02:05.000
+E o campo Message, pessoal, ele possui a mesma estrutura do campo Vídeo em caso de sucesso.
+
+27
+00:02:05.000 --> 00:02:09.000
+Então nós podemos inclusive utilizar a mesma classe para essas duas propriedades.
+
+28
+00:02:09.000 --> 00:02:12.000
+E além disso nós teremos também o campo Error.
+
+29
+00:02:12.000 --> 00:02:15.000
+Então nós vamos voltar aqui para a nossa implementação.
+
+30
+00:02:15.000 --> 00:02:18.000
+E ao invés de Vídeo nós teremos aqui Message.
+
+31
+00:02:18.000 --> 00:02:22.000
+Porém, agora não faz sentido mais nós recebermos o EncodedVideoFolder,
+
+32
+00:02:22.000 --> 00:02:26.000
+porque nós não temos esse diretório, uma vez que o arquivo não foi processado com sucesso.
+
+33
+00:02:26.000 --> 00:02:31.000
+E aqui nós teremos uma outra propriedade chamada Error.
+
+34
+00:02:31.000 --> 00:02:34.000
+E nós iremos dar aqui um valor qualquer.
+
+35
+00:02:34.000 --> 00:02:35.000
+Error.
+
+36
+00:02:36.000 --> 00:02:42.000
+There was an error on processing the video.
+
+37
+00:02:43.000 --> 00:02:45.000
+Beleza, esse erro.
+
+38
+00:02:45.000 --> 00:02:49.000
+O Message continua com o mesmo tipo, será dessa forma mesmo.
+
+39
+00:02:49.000 --> 00:02:52.000
+Nós vamos publicar este evento.
+
+40
+00:02:52.000 --> 00:02:57.000
+E aí nós esperamos que o vídeo no banco de dados ao qual se refere essa mensagem, pessoal,
+
+41
+00:02:57.000 --> 00:03:01.000
+agora esteja com o status de Error.
+
+42
+00:03:01.000 --> 00:03:04.000
+E o nosso EncodedFilePath agora deve ser nulo.
+
+43
+00:03:04.000 --> 00:03:05.000
+Certo?
+
+44
+00:03:05.000 --> 00:03:10.000
+Nós lemos também a mensagem que porventura haja lá no ReptMQ,
+
+45
+00:03:10.000 --> 00:03:12.000
+ou as mensagens, se houverem mais.
+
+46
+00:03:12.000 --> 00:03:14.000
+Porém nós esperamos que não haja nenhuma mensagem.
+
+47
+00:03:14.000 --> 00:03:18.000
+Então Events deve ser nulo e o Count deve ser zero.
+
+48
+00:03:18.000 --> 00:03:19.000
+Beleza?
+
+49
+00:03:19.000 --> 00:03:23.000
+Então nós já temos aqui esse caso de teste já definido,
+
+50
+00:03:23.000 --> 00:03:26.000
+porém eu gostaria de trabalhar em um outro cenário com vocês.
+
+51
+00:03:27.000 --> 00:03:30.000
+Então eu vou duplicar esse cenário que nós criamos.
+
+52
+00:03:30.000 --> 00:03:33.000
+E agora, ao invés de EncodedFailedEventReceived,
+
+53
+00:03:33.000 --> 00:03:37.000
+nós iremos chamar aqui de InvalidMessageEventReceived.
+
+54
+00:03:38.000 --> 00:03:40.000
+Vamos alterar o DisplayName.
+
+55
+00:03:40.000 --> 00:03:41.000
+Perfeito.
+
+56
+00:03:41.000 --> 00:03:46.000
+E agora nós não vamos escolher mais um vídeo aqui dentro dessa lista de exemplos de vídeos.
+
+57
+00:03:46.000 --> 00:03:48.000
+Nós faremos da seguinte forma.
+
+58
+00:03:48.000 --> 00:03:51.000
+O FilePath aqui da mensagem será um FilePath qualquer.
+
+59
+00:03:51.000 --> 00:03:54.000
+Então GetValidMediaPath.
+
+60
+00:03:55.000 --> 00:03:57.000
+E aqui o ID também será um ID qualquer.
+
+61
+00:03:57.000 --> 00:04:02.000
+Isso significa que quando nós estivermos lá no nosso UseCase,
+
+62
+00:04:02.000 --> 00:04:05.000
+quando essa mensagem estiver sendo processada pelo UseCase,
+
+63
+00:04:05.000 --> 00:04:07.000
+nós teremos uma exceção.
+
+64
+00:04:07.000 --> 00:04:11.000
+Uma exceção de que a mensagem não está no formato válido,
+
+65
+00:04:11.000 --> 00:04:15.000
+ela possui um problema, o Resource ID não foi encontrado no banco de dados.
+
+66
+00:04:15.000 --> 00:04:18.000
+Para esse caso, pessoal, nenhuma ação deve ser executada.
+
+67
+00:04:18.000 --> 00:04:21.000
+Nós simplesmente devemos rejeitar a mensagem.
+
+68
+00:04:21.000 --> 00:04:26.000
+A mensagem deve ser removida lá do ReptMQ e nada deve acontecer.
+
+69
+00:04:26.000 --> 00:04:28.000
+Na nossa aplicação.
+
+70
+00:04:28.000 --> 00:04:31.000
+Então nós iremos remover essa parte aqui de consulta no banco de dados.
+
+71
+00:04:31.000 --> 00:04:35.000
+Uma vez que não tem nenhum ID que nós possamos consultar.
+
+72
+00:04:35.000 --> 00:04:38.000
+O ID que nós estamos passando aqui é um ID aleatório.
+
+73
+00:04:38.000 --> 00:04:41.000
+Então nem faz sentido nós olharmos para o banco de dados.
+
+74
+00:04:41.000 --> 00:04:43.000
+Então nós vamos remover essas linhas de código.
+
+75
+00:04:43.000 --> 00:04:47.000
+Nós vamos ler as mensagens que hajam lá no ReptMQ.
+
+76
+00:04:47.000 --> 00:04:51.000
+Nós vamos ler a primeira mensagem e aí vamos receber aqui a quantidade de mensagens restantes.
+
+77
+00:04:51.000 --> 00:04:53.000
+E nós esperamos que não haja nenhuma mensagem.
+
+78
+00:04:53.000 --> 00:04:56.000
+Portanto, event deve ser nulo e o count deve ser zero.
+
+79
+00:04:57.000 --> 00:04:58.000
+E é isso, pessoal.
+
+80
+00:04:58.000 --> 00:05:03.000
+Todos os três cenários que eu havia preparado para esses testes são esses.
+
+81
+00:05:03.000 --> 00:05:05.000
+Se nós pensarmos em algum outro cenário,
+
+82
+00:05:05.000 --> 00:05:08.000
+quando nós estivermos trabalhando, por exemplo, no nosso worker,
+
+83
+00:05:08.000 --> 00:05:10.000
+nós podemos vir aqui e implementá-los.
+
+84
+00:05:10.000 --> 00:05:14.000
+Nós vamos simplesmente agora definir esses DTOs aqui.
+
+85
+00:05:14.000 --> 00:05:18.000
+Então eu vou copiar aqui o nome dessa classe, Video Encoded Message DTO.
+
+86
+00:05:18.000 --> 00:05:22.000
+E eu irei criar dentro do projeto InfraMessaging.
+
+87
+00:05:22.000 --> 00:05:25.000
+Já que aqui esse projeto, na nossa camada de infraestrutura,
+
+88
+00:05:25.000 --> 00:05:30.000
+é o responsável pela implementação do nosso produtor de mensagens e também do consumidor.
+
+89
+00:05:30.000 --> 00:05:34.000
+Então nós vamos trabalhar aqui dentro desse projeto para o consumidor.
+
+90
+00:05:34.000 --> 00:05:39.000
+Nós iremos criar uma nova pasta chamada DTOs.
+
+91
+00:05:39.000 --> 00:05:42.000
+Deixa eu só fixar aqui esse painel.
+
+92
+00:05:42.000 --> 00:05:46.000
+E nós iremos adicionar uma nova classe agora com o nome Video Encoded Message DTO.
+
+93
+00:05:46.000 --> 00:05:48.000
+Essa classe precisa ser pública.
+
+94
+00:05:48.000 --> 00:05:50.000
+Nós estamos utilizando ela em outro package.
+
+95
+00:05:50.000 --> 00:06:00.000
+E nós teremos aqui uma propriedade do tipo Video Encoded Metadata.
+
+96
+00:06:00.000 --> 00:06:06.000
+Metadata DTO com nome Video.
+
+97
+00:06:06.000 --> 00:06:09.000
+Então nós precisamos também definir esse outro DTO.
+
+98
+00:06:09.000 --> 00:06:11.000
+E nós vamos definir na mesma classe, pessoal.
+
+99
+00:06:11.000 --> 00:06:13.000
+No mesmo arquivo, melhor dizendo.
+
+100
+00:06:13.000 --> 00:06:17.000
+Vamos definir no mesmo arquivo porque essas duas classes estão relacionadas entre si.
+
+101
+00:06:17.000 --> 00:06:23.000
+Esse Video Encoded Metadata DTO não faz sentido fora do contexto do Video Encoded Message DTO.
+
+102
+00:06:23.000 --> 00:06:26.000
+Beleza? Nós teremos também o Message.
+
+103
+00:06:26.000 --> 00:06:32.000
+Lembrando, o Message virá preenchido quando nós tivermos um cenário de erro.
+
+104
+00:06:32.000 --> 00:06:35.000
+O Video virá preenchido quando nós tivermos um cenário de sucesso.
+
+105
+00:06:35.000 --> 00:06:40.000
+Para o cenário de erro, nós teremos um outro campo, porém agora do tipo String, chamado Error.
+
+106
+00:06:41.000 --> 00:06:46.000
+E nós iremos agora colocar um ponto de interrogação.
+
+107
+00:06:46.000 --> 00:06:47.000
+Eu sempre confundo, pessoal.
+
+108
+00:06:47.000 --> 00:06:53.000
+Então eu já vi algumas aulas aí onde eu disse a interrogação quando eu deveria ter dito exclamação.
+
+109
+00:06:53.000 --> 00:06:55.000
+Mas vocês estão entendendo, né?
+
+110
+00:06:56.000 --> 00:07:00.000
+Então nós vamos notificar que esses campos aqui todos podem ser nulos.
+
+111
+00:07:00.000 --> 00:07:04.000
+E aqui em Video Encoded Metadata DTO nós precisamos de três propriedades.
+
+112
+00:07:04.000 --> 00:07:06.000
+Vamos olhar aqui de novo nos nossos testes.
+
+113
+00:07:06.000 --> 00:07:08.000
+Nós teremos o Encoded Video Folder.
+
+114
+00:07:08.000 --> 00:07:09.000
+Então vamos definir aqui.
+
+115
+00:07:09.000 --> 00:07:12.000
+Todas essas propriedades são do tipo String, são Nullables.
+
+116
+00:07:13.000 --> 00:07:15.000
+Então Get e Set.
+
+117
+00:07:15.000 --> 00:07:16.000
+Perfeito.
+
+118
+00:07:16.000 --> 00:07:17.000
+Vamos duplicar aqui.
+
+119
+00:07:17.000 --> 00:07:20.000
+Vamos pegar a outra propriedade, que é o File Path.
+
+120
+00:07:20.000 --> 00:07:21.000
+File Path.
+
+121
+00:07:21.000 --> 00:07:24.000
+E agora a última delas é o Resource ID.
+
+122
+00:07:25.000 --> 00:07:26.000
+Perfeito.
+
+123
+00:07:26.000 --> 00:07:28.000
+Então nós já temos aqui os nossos DTOs definidos.
+
+124
+00:07:28.000 --> 00:07:32.000
+Vamos remover os Usings que nós não precisamos mais.
+
+125
+00:07:32.000 --> 00:07:34.000
+Agora nós vamos importar essas classes aqui.
+
+126
+00:07:34.000 --> 00:07:36.000
+Importar, na verdade, o Using.
+
+127
+00:07:36.000 --> 00:07:37.000
+Beleza.
+
+128
+00:07:37.000 --> 00:07:41.000
+Nós já não temos mais problemas aqui relacionado ao nome das classes.
+
+129
+00:07:41.000 --> 00:07:45.000
+Aqui nós vamos informar que o Media, ele com certeza não é nulo.
+
+130
+00:07:45.000 --> 00:07:51.000
+Aqui o Resource ID, que é esperado no nosso Video Encoded Metadata DTO, é do tipo String.
+
+131
+00:07:51.000 --> 00:07:53.000
+Então nós vamos só chamar o True String.
+
+132
+00:07:54.000 --> 00:07:57.000
+Nós iremos também definir o Using.
+
+133
+00:07:57.000 --> 00:07:59.000
+Nós iremos também definir o True String aqui.
+
+134
+00:07:59.000 --> 00:08:01.000
+Iremos dizer que o Media não é nulo aqui.
+
+135
+00:08:01.000 --> 00:08:03.000
+Temos um outro lugar com erro.
+
+136
+00:08:03.000 --> 00:08:06.000
+Então nós vamos aqui colocar um True String no ID.
+
+137
+00:08:06.000 --> 00:08:08.000
+E beleza, pessoal.
+
+138
+00:08:08.000 --> 00:08:10.000
+Então a parte de DTO é isso.
+
+139
+00:08:10.000 --> 00:08:12.000
+Agora nós temos um erro.
+
+140
+00:08:12.000 --> 00:08:15.000
+Nós precisamos implementar o Publish Message Direct MQ.
+
+141
+00:08:15.000 --> 00:08:19.000
+Porém nós temos um erro aqui dizendo que não existe essa variável Fixture.
+
+142
+00:08:19.000 --> 00:08:21.000
+Porque nós esquecemos de colocar um T.
+
+143
+00:08:21.000 --> 00:08:23.000
+Então vamos colocar um T aqui.
+
+144
+00:08:23.000 --> 00:08:26.000
+Todas as ocorrências, Fixture, Fixture.
+
+145
+00:08:27.000 --> 00:08:31.000
+E nós vamos implementar esse método Publish Message Direct MQ.
+
+146
+00:08:31.000 --> 00:08:34.000
+E este example event, pessoal, ele pode ser de qualquer tipo.
+
+147
+00:08:34.000 --> 00:08:37.000
+Então nós vamos colocar como parâmetro um object.
+
+148
+00:08:37.000 --> 00:08:40.000
+Vamos até utilizar o Visual Studio para isso.
+
+149
+00:08:40.000 --> 00:08:43.000
+Vamos gerar um método lá dentro.
+
+150
+00:08:45.000 --> 00:08:47.000
+Aqui nós temos um objeto.
+
+151
+00:08:47.000 --> 00:08:49.000
+Então vamos colocar um objeto.
+
+152
+00:08:49.000 --> 00:08:52.000
+Vamos colocar um método lá dentro.
+
+153
+00:08:52.000 --> 00:08:55.000
+Aqui nós temos um tipo específico, porém...
+
+154
+00:08:57.000 --> 00:09:00.000
+Vamos colocar objeto para ser mais genérico.
+
+155
+00:09:00.000 --> 00:09:02.000
+A gente poderia utilizar a classe mesmo.
+
+156
+00:09:02.000 --> 00:09:08.000
+Por enquanto nós estamos utilizando simplesmente eventos do tipo Video Encoded Message DTO.
+
+157
+00:09:08.000 --> 00:09:12.000
+Porém nós podemos deixar como objeto aqui que não vai fazer nenhuma diferença para nós.
+
+158
+00:09:12.000 --> 00:09:19.000
+E ainda nós teremos um método mais genérico que nós podemos utilizar em outras ocasiões.
+
+159
+00:09:19.000 --> 00:09:23.000
+E bom, para publicar uma mensagem no Web GMQ nós precisamos do nome da nossa Exchange.
+
+160
+00:09:23.000 --> 00:09:26.000
+Nós sempre publicamos mensagens em uma Exchange.
+
+161
+00:09:26.000 --> 00:09:30.000
+E aí de acordo com os Bindings ou de acordo com o tipo da Exchange,
+
+162
+00:09:30.000 --> 00:09:33.000
+essa mensagem será enviada para uma ou mais filas.
+
+163
+00:09:33.000 --> 00:09:35.000
+Então nós vamos lá.
+
+164
+00:09:35.000 --> 00:09:37.000
+Vamos obter a nossa Exchange.
+
+165
+00:09:37.000 --> 00:09:41.000
+E nós podemos obter a nossa Exchange acessando o nosso Web App Factory.
+
+166
+00:09:42.000 --> 00:09:45.000
+Web GMQ Configuration e Exchange.
+
+167
+00:09:45.000 --> 00:09:50.000
+Lembrando que essa Exchange vem do nosso App Settings.
+
+168
+00:09:50.000 --> 00:09:56.000
+E nós estamos considerando aqui também que o serviço de encoder irá publicar a mensagem na mesma Exchange
+
+169
+00:09:56.000 --> 00:09:59.000
+que nós publicamos a mensagem de Video Uploaded Event.
+
+170
+00:09:59.000 --> 00:10:00.000
+Perfeito.
+
+171
+00:10:00.000 --> 00:10:06.000
+Dado essa Exchange, pessoal, nós precisamos serializar o nosso Example Event.
+
+172
+00:10:06.000 --> 00:10:08.000
+Então nós vamos chamar aqui JSON.
+
+173
+00:10:08.000 --> 00:10:10.000
+JSON Serializer.
+
+174
+00:10:10.000 --> 00:10:12.000
+Serializer.
+
+175
+00:10:12.000 --> 00:10:14.000
+Serialize.
+
+176
+00:10:14.000 --> 00:10:16.000
+Serialize.
+
+177
+00:10:16.000 --> 00:10:20.000
+E nós temos aqui um Serialize específico que é o Serialize to UTF-8 Bytes.
+
+178
+00:10:20.000 --> 00:10:24.000
+Porque nós enviamos um Array de Bytes para o Web GMQ e não um String.
+
+179
+00:10:24.000 --> 00:10:26.000
+Nós vamos passar aqui o Example Event.
+
+180
+00:10:26.000 --> 00:10:31.000
+Porém nós devemos lembrar que o serviço de encoder ele trabalha com Snake Case.
+
+181
+00:10:31.000 --> 00:10:35.000
+Então eu vou até, pessoal, mover esse método aqui
+
+182
+00:10:35.000 --> 00:10:38.000
+que o próprio Visual Studio criou para nós aqui para cima
+
+183
+00:10:38.000 --> 00:10:41.000
+para perto do método ReadMessageFromWebGMQ.
+
+184
+00:10:41.000 --> 00:10:42.000
+Beleza?
+
+185
+00:10:42.000 --> 00:10:47.000
+E assim como nós desserializamos no ReadMessageFromWebGMQ
+
+186
+00:10:47.000 --> 00:10:51.000
+utilizando algumas opções customizadas,
+
+187
+00:10:51.000 --> 00:10:56.000
+nós vamos utilizar as mesmas opções aqui no PublishMessageToWebGMQ.
+
+188
+00:10:56.000 --> 00:10:59.000
+Então nós precisamos dizer que nós estamos trabalhando com Snake Case.
+
+189
+00:10:59.000 --> 00:11:04.000
+E nós vamos adicionar aqui no Serialize to UTF-8 Bytes.
+
+190
+00:11:04.000 --> 00:11:08.000
+E bom, dessa forma nós teremos o nosso Message.
+
+191
+00:11:08.000 --> 00:11:13.000
+Essa daqui será a mensagem que de fato nós enviaremos para o Web GMQ.
+
+192
+00:11:13.000 --> 00:11:17.000
+Então nós vamos agora chamar o nosso Web Factory de novo,
+
+193
+00:11:17.000 --> 00:11:19.000
+chamar o nosso Channel.
+
+194
+00:11:19.000 --> 00:11:22.000
+E aqui nós temos o Basic Publish.
+
+195
+00:11:23.000 --> 00:11:26.000
+Onde nós precisamos informar a Exchange.
+
+196
+00:11:28.000 --> 00:11:31.000
+Nós precisamos informar também a Routing Key.
+
+197
+00:11:31.000 --> 00:11:37.000
+E a Routing Key, pessoal, nós temos ela no nosso Custom Web Application Factory,
+
+198
+00:11:37.000 --> 00:11:39.000
+porém aqui ela está como privada.
+
+199
+00:11:39.000 --> 00:11:42.000
+Nós vamos criar uma propriedade pública,
+
+200
+00:11:42.000 --> 00:11:45.000
+assim como nós fizemos para o Video Created Queue.
+
+201
+00:11:45.000 --> 00:11:48.000
+Então nós teremos aqui Public,
+
+202
+00:11:48.000 --> 00:11:52.000
+e nós teremos uma propriedade Read-Only, Video Encoded,
+
+203
+00:11:52.000 --> 00:11:55.000
+que é a Routing Key que nós precisamos da nossa Feature.
+
+204
+00:11:55.000 --> 00:12:01.000
+Nós vamos aqui utilizar Web App Factory e Video Encoded Routing Key.
+
+205
+00:12:01.000 --> 00:12:05.000
+E agora nós precisamos passar o corpo da mensagem,
+
+206
+00:12:05.000 --> 00:12:07.000
+então Body igual a Message.
+
+207
+00:12:10.000 --> 00:12:11.000
+Bom, e é isso, pessoal.
+
+208
+00:12:11.000 --> 00:12:16.000
+A publicação de mensagens para os nossos testes acontecerá dessa forma.
+
+209
+00:12:16.000 --> 00:12:19.000
+Acho que nós não temos mais nada para definir aqui nesse método.
+
+210
+00:12:19.000 --> 00:12:22.000
+Nós vamos voltar para a nossa classe de teste.
+
+211
+00:12:22.000 --> 00:12:27.000
+E aqui nós já podemos ver que nós já não temos mais nenhum erro de compilação nessa classe.
+
+212
+00:12:27.000 --> 00:12:31.000
+Porém, nós precisamos dar um rebuild aqui no projeto,
+
+213
+00:12:31.000 --> 00:12:34.000
+porque eu acho que nós teremos algum problema em alguma outra classe.
+
+214
+00:12:34.000 --> 00:12:38.000
+Vamos olhar, vamos esperar que o projeto compile.
+
+215
+00:12:38.000 --> 00:12:40.000
+E nós temos aqui, um projeto falhou.
+
+216
+00:12:41.000 --> 00:12:45.000
+E nós temos uma falha justamente no upload de mídias,
+
+217
+00:12:45.000 --> 00:12:47.000
+aqui no ReadMessageFromApp.Mq.
+
+218
+00:12:47.000 --> 00:12:50.000
+Agora, esse método aqui, ele espera um tipo genérico.
+
+219
+00:12:50.000 --> 00:12:54.000
+Então, nós vamos passar o tipo genérico aqui que é VideoUploadedEvent.
+
+220
+00:12:54.000 --> 00:12:57.000
+Vamos dar uma quebra de linha para facilitar a leitura.
+
+221
+00:12:57.000 --> 00:13:00.000
+E beleza, nessa classe nós já não temos mais nenhum problema.
+
+222
+00:13:00.000 --> 00:13:02.000
+Vamos dar um build de novo no projeto.
+
+223
+00:13:06.000 --> 00:13:07.000
+E agora sim, pessoal.
+
+224
+00:13:07.000 --> 00:13:09.000
+Agora todos os projetos compilaram com sucesso.
+
+225
+00:13:09.000 --> 00:13:14.000
+Então, na próxima aula nós iremos trabalhar na implementação desse consumidor de eventos.
+
+226
+00:13:14.000 --> 00:13:18.000
+E se nós verificarmos que poderíamos criar algum outro cenário de teste,
+
+227
+00:13:18.000 --> 00:13:20.000
+nós podemos criar algum outro cenário de teste.
+
+228
+00:13:20.000 --> 00:13:24.000
+Porém, eu creio que esses três cenários aqui ilustram muito bem
+
+229
+00:13:24.000 --> 00:13:28.000
+e nos garantem que o nosso consumidor estará trabalhando,
+
+230
+00:13:28.000 --> 00:13:30.000
+estará funcionando da forma correta.
+
+231
+00:13:30.000 --> 00:13:31.000
+Eu espero que vocês tenham gostado.
+
+232
+00:13:31.000 --> 00:13:33.000
+Vejo vocês na próxima aula.
+

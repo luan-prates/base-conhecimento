@@ -1,0 +1,326 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.880
+agora a gente vai debugar a nossa integração para verificar se realmente está
+
+2
+00:00:03.880 --> 00:00:08.600
+mandando os eventos ou não. Então para começar aqui vamos por
+
+3
+00:00:08.600 --> 00:00:16.880
+enquanto rodar apenas aquele teste PHP, Artisan, teste, vamos mandar rodar apenas o
+
+4
+00:00:16.880 --> 00:00:23.960
+testes que está dentro de feature, encher o nosso teste do nosso feature
+
+5
+00:00:23.960 --> 00:00:32.440
+core. De core a gente tem o nosso user. De user a gente tem application, use case e temos
+
+6
+00:00:32.440 --> 00:00:36.200
+aqui esse cara. Rodar apenas esse por enquanto.
+
+7
+00:00:36.200 --> 00:00:40.760
+Apenas um que é justamente o disparar o evento. Então a gente já conseguiu debugar. Podia
+
+8
+00:00:40.760 --> 00:00:44.400
+colocar um wallet ali também? Poderia. Podia utilizar e abrir o nosso VSCode em
+
+9
+00:00:44.400 --> 00:00:49.680
+Remote Container? Poderia. Enfim. Agora a gente começa a debugar para
+
+10
+00:00:49.680 --> 00:00:52.160
+entender onde está chegando, para verificar se está disparando logo ou não. Porque se
+
+11
+00:00:52.160 --> 00:00:57.200
+olhar aqui dentro de app logs, não criou o nosso log.
+
+12
+00:00:57.200 --> 00:01:04.480
+Então vamos começar a brincadeira. Vou começar aqui a debugar dentro de user,
+
+13
+00:01:04.480 --> 00:01:11.240
+application, use case e estamos nesse carinha aqui. Que é justamente onde dispara o
+
+14
+00:01:11.240 --> 00:01:15.200
+nosso evento. Vou dar um DD aqui. Antes de disparar o
+
+15
+00:01:15.200 --> 00:01:20.680
+evento. Vamos aqui de teste.
+
+16
+00:01:20.680 --> 00:01:26.240
+Roda esse cara. Ele tem que parar o nosso teste. Perfeito, parou.
+
+17
+00:01:26.240 --> 00:01:29.160
+Vou vir aqui depois.
+
+18
+00:01:32.840 --> 00:01:37.960
+Então vem aqui. Roda um teste 2, só para não confundir.
+
+19
+00:01:37.960 --> 00:01:45.480
+Teste 1, tanto faz. Ele tem que chegar. Pegou. Beleza, então disparou o nosso evento.
+
+20
+00:01:45.480 --> 00:01:49.400
+Agora eu vou validar se o nosso bind ali funcionou certinho. Então como que eu
+
+21
+00:01:49.400 --> 00:01:55.120
+valido isso? Eu deixo o original. Então quando a gente está disparando esse
+
+22
+00:01:55.120 --> 00:01:59.720
+evento aqui, ou seja, eu estou injetando nessa interface, teoricamente ele está fazendo o
+
+23
+00:01:59.720 --> 00:02:05.000
+bind e mandando este evento que a gente tem aqui.
+
+24
+00:02:05.000 --> 00:02:09.360
+Então logo tem que chegar aqui. Vou dar um DD.
+
+25
+00:02:09.360 --> 00:02:18.760
+Vou colocar um aqui. E vamos ver. Está chegando. Maravilha.
+
+26
+00:02:18.760 --> 00:02:24.880
+Até aqui está ok. E se eu pego o meu evento aqui.
+
+27
+00:02:27.280 --> 00:02:31.240
+Eu tenho todas as informações daquele nosso domínio. Os dados que eu retornei lá.
+
+28
+00:02:31.240 --> 00:02:37.680
+Então veja aqui, a gente retornou este evento. E no payload dele, ele me retorna esses dados.
+
+29
+00:02:37.680 --> 00:02:47.480
+Então se eu faço aqui, event.getPayload, eu tenho aqui o array com todas as informações que eu preciso.
+
+30
+00:02:47.480 --> 00:02:52.680
+Então até aqui está perfeito. Está aqui o ID do usuário, o nome. Está melhor do que eu imaginava.
+
+31
+00:02:52.680 --> 00:02:56.680
+Muito bom. Até aqui está ok.
+
+32
+00:02:56.680 --> 00:03:01.280
+Ele está disparando o próprio evento. Beleza.
+
+33
+00:03:01.280 --> 00:03:06.960
+Ah, já sei o que faltou agora. Como está disparando este evento daqui,
+
+34
+00:03:06.960 --> 00:03:12.760
+o evento de domínio, faltou a gente vir lá no nosso, aqui ó, no menu de app,
+
+35
+00:03:12.760 --> 00:03:16.960
+providers, a gente tem o nosso EventSourceProvider.
+
+36
+00:03:16.960 --> 00:03:23.960
+É porque no Laravel 11 não tem esse EventSourceProvider. Então a gente tem que pegar esse EventSourceProvider e falar assim,
+
+37
+00:03:23.960 --> 00:03:29.960
+quando tiver este evento, este evento que a gente está disparando aqui, aí eu ligo ele a este listing aqui.
+
+38
+00:03:29.960 --> 00:03:32.960
+Porque ele não tem nenhuma relação até então. Porque até aqui está chegando perfeito.
+
+39
+00:03:32.960 --> 00:03:38.960
+Então tudo o que a gente fez está funcionando perfeitamente. Só faltou este pequeno detalhe que a gente vai trabalhar nele agora.
+
+40
+00:03:38.960 --> 00:03:45.960
+Então para a gente debulgar aqui, como está disparando o evento do nosso vídeo createEvent lá do nosso domínio,
+
+41
+00:03:45.960 --> 00:03:53.960
+o Laravel na versão 11 na realidade ele consegue fazer um listing automático e ele fica verificando, ou seja, vem neste listing aqui e vê qual foi o evento disparado.
+
+42
+00:03:53.960 --> 00:03:57.960
+No caso a gente está tentando entender que foi este evento daqui, userCreateEvent.
+
+43
+00:03:57.960 --> 00:04:02.960
+Não foi este aqui na realidade. O que foi disparado aqui foi aquele evento do domínio lá.
+
+44
+00:04:02.960 --> 00:04:07.960
+Então o nosso userCreateEvent, que está lá no nosso domínio.
+
+45
+00:04:07.960 --> 00:04:11.960
+Ist. Vamos remover aqui este nome.
+
+46
+00:04:11.960 --> 00:04:13.960
+Não ctrl-z aqui.
+
+47
+00:04:13.960 --> 00:04:15.960
+Remover este cara.
+
+48
+00:04:15.960 --> 00:04:20.960
+Foi exatamente este que foi disparado, mas é o que está no nosso domínio.
+
+49
+00:04:20.960 --> 00:04:22.960
+A gente deixou o mesmo nome.
+
+50
+00:04:22.960 --> 00:04:24.960
+Ist daqui.
+
+51
+00:04:25.960 --> 00:04:30.960
+Beleza? Então aqui agora eu posso colocar um DD e falar aqui o Listing.
+
+52
+00:04:35.960 --> 00:04:37.960
+Vamos disparar aqui para ver.
+
+53
+00:04:39.960 --> 00:04:41.960
+Veja que agora sim chegou aqui.
+
+54
+00:04:41.960 --> 00:04:48.960
+Então o Laravel consegue de forma mágica ver que este listing está relacionado com aquele evento que foi disparado e aqui eu tenho as informações.
+
+55
+00:04:48.960 --> 00:04:52.960
+Então uma vez que eu tenho um evento aqui, eu já tenho todas as informações que eu preciso.
+
+56
+00:04:52.960 --> 00:04:54.960
+Então eu vou dar aqui um event.
+
+57
+00:04:54.960 --> 00:04:56.960
+GetPayload.
+
+58
+00:04:56.960 --> 00:04:58.960
+Perfeito.
+
+59
+00:04:59.960 --> 00:05:01.960
+Aí, eu já tenho todos os dados.
+
+60
+00:05:01.960 --> 00:05:03.960
+Então agora o que é que eu vou fazer?
+
+61
+00:05:03.960 --> 00:05:07.960
+Por enquanto, depois a gente pode pensar na integração, mas aqui já está ótimo.
+
+62
+00:05:07.960 --> 00:05:10.960
+Eu passo aqui o nosso payload, que é a rede de dados.
+
+63
+00:05:10.960 --> 00:05:12.960
+Vai registrar o nosso log.
+
+64
+00:05:12.960 --> 00:05:14.960
+Aqui não vai acontecer nada, obviamente.
+
+65
+00:05:14.960 --> 00:05:16.960
+Não vou ver nada, só passou.
+
+66
+00:05:16.960 --> 00:05:19.960
+Mas, se a gente olhar agora os nossos logs.
+
+67
+00:05:19.960 --> 00:05:21.960
+Logs.
+
+68
+00:05:21.960 --> 00:05:23.960
+Logs.
+
+69
+00:05:23.960 --> 00:05:28.960
+Temos aqui o nosso Laravel log com todas as informações do nosso evento.
+
+70
+00:05:28.960 --> 00:05:31.960
+Ou seja, tudo aquilo que eu preciso para fazer a integração.
+
+71
+00:05:31.960 --> 00:05:37.960
+E aqui, a gente criou uma interface do Keycloak, igual a gente fez lá no nosso primeiro microservice.
+
+72
+00:05:37.960 --> 00:05:39.960
+Então aqui eu posso definir uma interface do Keycloak.
+
+73
+00:05:39.960 --> 00:05:44.960
+Utilizar um pacote, integrar com essa interface, fazer uma versão de dependência.
+
+74
+00:05:44.960 --> 00:05:50.960
+A gente fez isso com o ReptMQ para fazer com integração com o microservice em Go.
+
+75
+00:05:50.960 --> 00:05:54.960
+Então agora eu posso criar uma interface, injeto essa interface aqui, pego esses dados que eu tenho no meu payload,
+
+76
+00:05:54.960 --> 00:05:58.960
+mando o Keycloak, faço a integração e perfeito.
+
+77
+00:05:58.960 --> 00:06:03.960
+Então, veja que a gente criou toda a nossa dinâmica de eventos do nosso domínio.
+
+78
+00:06:03.960 --> 00:06:07.960
+E a gente intercepta essa dinâmica de eventos do domínio aqui.
+
+79
+00:06:07.960 --> 00:06:11.960
+Justamente aqui, no nosso camada de infra.
+
+80
+00:06:11.960 --> 00:06:13.960
+Então é isso aí e bora continuar.
+
+81
+00:06:14.960 --> 00:06:17.960
+Legendas pela comunidade Amara.org
+

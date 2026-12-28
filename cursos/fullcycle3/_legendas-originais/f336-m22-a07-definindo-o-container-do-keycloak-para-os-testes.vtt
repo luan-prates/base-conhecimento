@@ -1,0 +1,758 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.760
+Olá pessoal, sejam muito bem-vindos a mais uma aula aqui do nosso curso e agora nós
+
+2
+00:00:03.760 --> 00:00:08.120
+finalizamos a configuração da nossa aplicação para habilitação de
+
+3
+00:00:08.120 --> 00:00:12.240
+autorização. Todos os nossos endpoints agora, eles estão protegidos para que o
+
+4
+00:00:12.240 --> 00:00:16.320
+usuário consiga acessá-lo. Ele precisa ter um token válido emitido pelo keycloak e
+
+5
+00:00:16.320 --> 00:00:19.200
+também precisa ter as permissões corretas para cada um dos nossos
+
+6
+00:00:19.200 --> 00:00:23.640
+controllers, beleza? E bom, qual que é o problema disso tudo?
+
+7
+00:00:23.640 --> 00:00:28.240
+Agora os nossos testes end-to-end estão falhando, porque nós não estamos passando um
+
+8
+00:00:28.240 --> 00:00:31.000
+token válido em cada uma das nossas chamadas.
+
+9
+00:00:31.000 --> 00:00:34.600
+Então se nós vermos aqui, inclusive eu já havia executado alguns testes para
+
+10
+00:00:34.600 --> 00:00:37.640
+verificar, os testes estão falhando, vocês podem fazer aí do lado de vocês, não
+
+11
+00:00:37.640 --> 00:00:40.840
+precisam acreditar em mim, podem executar aí, vocês vão ver que os testes estão
+
+12
+00:00:40.840 --> 00:00:44.040
+falhando. Se os testes não estiverem falhando é porque tem alguma coisa de
+
+13
+00:00:44.040 --> 00:00:48.440
+muito errado e a nossa autorização não está funcionando corretamente.
+
+14
+00:00:48.440 --> 00:00:53.000
+E bom, agora nós precisamos corrigir isso, certo? Então nós precisamos de adicionar
+
+15
+00:00:53.000 --> 00:00:59.560
+lá no nosso docker compose de testes end-to-end, o container, a definição do
+
+16
+00:00:59.560 --> 00:01:03.440
+container do keycloak. E é importante, pessoal, nós definirmos ali também
+
+17
+00:01:03.440 --> 00:01:09.640
+algum mecanismo de criação de um novo realm automaticamente com todos os
+
+18
+00:01:09.640 --> 00:01:14.600
+clients que nós precisamos, com as roles, com os grupos e os usuários que nós
+
+19
+00:01:14.600 --> 00:01:18.320
+precisamos, porque nós não podemos criar isso manualmente antes de executarmos
+
+20
+00:01:18.320 --> 00:01:21.880
+os nossos testes. Nós precisamos que quando a nossa instância subir, quando o
+
+21
+00:01:21.880 --> 00:01:26.280
+keycloak subir para a execução dos testes, ele já esteja todo configurado, ele já
+
+22
+00:01:26.280 --> 00:01:31.080
+tem o realm criado, ele já esteja com seu client criado, tudo esteja pronto para a
+
+23
+00:01:31.080 --> 00:01:35.080
+execução dos testes, beleza? Então vamos lá, vou mostrar pra vocês um mecanismo, uma
+
+24
+00:01:35.080 --> 00:01:40.960
+forma que nós conseguimos fazer isso. Primeiro, pessoal, nós vamos aqui no
+
+25
+00:01:40.960 --> 00:01:45.800
+nosso docker compose, nós alteramos no início deste módulo, onde nós adicionamos o
+
+26
+00:01:45.800 --> 00:01:50.000
+keycloak. Esse é o docker compose que nós utilizamos para os testes manuais,
+
+27
+00:01:50.000 --> 00:01:54.560
+então eu vou copiar a definição do keycloak aqui, vou até o docker
+
+28
+00:01:54.560 --> 00:02:00.920
+compose dos nossos testes end-to-end e colar essa definição nesse docker
+
+29
+00:02:00.920 --> 00:02:05.080
+compose, beleza? E aqui nós vamos precisar de realizar alguns ajustes.
+
+30
+00:02:05.080 --> 00:02:08.000
+Nós vamos simplesmente alterar o nome do container daqui para e2e, para
+
+31
+00:02:08.000 --> 00:02:12.520
+identificar como um container de teste, o nosso hostname continuará o mesmo,
+
+32
+00:02:12.520 --> 00:02:18.840
+senha continuará a mesma, mysql, nós continuaremos utilizando o mysql, porém
+
+33
+00:02:18.840 --> 00:02:24.360
+agora o host é diferente, nós temos que utilizar esse hostname aqui, beleza? A porta
+
+34
+00:02:24.360 --> 00:02:28.120
+continua a mesma, lembrando que essa porta aqui, pessoal, é a porta de dentro do
+
+35
+00:02:28.120 --> 00:02:31.880
+container, não é a porta que nós utilizamos aqui na nossa máquina para
+
+36
+00:02:31.880 --> 00:02:36.640
+acessar, é a porta que está dentro do container que nós conseguimos acessar aqui
+
+37
+00:02:36.640 --> 00:02:39.880
+porque nós estamos trabalhando na mesma rede, então todos esses containers têm
+
+38
+00:02:39.880 --> 00:02:45.160
+acesso uns aos outros através das suas portas mesmo internas, beleza?
+
+39
+00:02:45.160 --> 00:02:51.400
+Então nós vamos manter aqui 3306, o esquema vai ser o mesmo, o username e a senha
+
+40
+00:02:51.400 --> 00:02:56.200
+será a mesma, porém aqui nós precisamos dizer para o
+
+41
+00:02:56.200 --> 00:02:59.400
+kikloke que nós queremos importar um realm, que nós queremos que quando esse
+
+42
+00:02:59.400 --> 00:03:04.280
+container for criado, ele já tenha um realm criado ali dentro, nós conseguimos
+
+43
+00:03:04.280 --> 00:03:09.120
+fazer isso da seguinte forma, pessoal, aqui no comando startdev que inicializa o
+
+44
+00:03:09.120 --> 00:03:15.000
+kikloke, nós podemos especificar o seguinte parâmetro, nós podemos colocar
+
+45
+00:03:15.000 --> 00:03:24.120
+aqui, import realm, só isso. Bom, mas que realm? Quais realms serão importados?
+
+46
+00:03:24.120 --> 00:03:29.520
+Quais informações serão importadas? Simples, o kikloke quando ele vê esse
+
+47
+00:03:29.520 --> 00:03:34.840
+import realm aqui, ele espera que existam os realms exportados, existam arquivos
+
+48
+00:03:34.840 --> 00:03:38.880
+JSON com a definição dos realms e um determinado diretório aqui do nosso
+
+49
+00:03:38.880 --> 00:03:43.400
+container e é por isso que nós vamos fazer um mapeamento de volumes aqui para
+
+50
+00:03:43.400 --> 00:03:48.080
+garantirmos que nesse diretório esteja ali o nosso arquivo JSON com o realm que
+
+51
+00:03:48.080 --> 00:03:52.320
+nós precisamos criar. Então eu vou copiar aqui esse trecho de código com a definição dos
+
+52
+00:03:52.320 --> 00:03:56.880
+volumes e vou mostrar pra vocês. Bom, o que eu estou fazendo aqui é o seguinte, eu
+
+53
+00:03:56.880 --> 00:04:00.840
+estou mapeando o nosso diretório .docker barra kikloke que nós ainda iremos
+
+54
+00:04:00.840 --> 00:04:06.800
+criar para o diretório de dentro do container opt kikloke data import e é
+
+55
+00:04:06.800 --> 00:04:11.920
+esse diretório que o comando startdev import realm lê. Então todos os arquivos
+
+56
+00:04:12.080 --> 00:04:16.360
+JSON que nós colocarmos aqui com definições de realm serão importados,
+
+57
+00:04:16.360 --> 00:04:21.880
+beleza? Bom, nós já temos aqui configurado o nosso kikloke, porém agora nós
+
+58
+00:04:21.880 --> 00:04:25.480
+precisamos do nosso arquivo JSON e como nós extraímos esse arquivo JSON?
+
+59
+00:04:25.480 --> 00:04:32.560
+Bom, primeiro pessoal, eu gostaria de abrir aqui o console do kikloke, eu já
+
+60
+00:04:32.560 --> 00:04:37.200
+estava trabalhando nele e uma das coisas que eu fiz aqui foi criar um novo
+
+61
+00:04:37.200 --> 00:04:40.880
+usuário, então criem esse usuário também, nós vamos precisar desse usuário
+
+62
+00:04:40.880 --> 00:04:45.200
+nos testes, que nós criaremos algum cenário de teste onde nós vamos chamar
+
+63
+00:04:45.200 --> 00:04:49.600
+os nossos endpoints, porém para um usuário que não tem
+
+64
+00:04:49.600 --> 00:04:53.680
+permissões de acesso, inclusive eu vou excluir o usuário, vou dar um delete aqui
+
+65
+00:04:53.680 --> 00:04:58.520
+e vou criar novamente junto com vocês, então vamos lá, unauthorized, o email será
+
+66
+00:04:58.520 --> 00:05:04.960
+unauthorized arroba email.com, nós vamos deixar como verificado, o nome será
+
+67
+00:05:04.960 --> 00:05:09.760
+unauthorized user, nós não vamos colocar nenhuma ação e nós não vamos colocar
+
+68
+00:05:09.760 --> 00:05:13.080
+esse usuário em nenhum grupo, dessa forma ele não terá nenhuma role, por isso ele não
+
+69
+00:05:13.080 --> 00:05:16.640
+conseguirá acessar nenhum dos nossos endpoints, ele vai conseguir se
+
+70
+00:05:16.640 --> 00:05:21.280
+autenticar, porém ele não terá permissão de acesso, vamos criar e aqui nós
+
+71
+00:05:21.280 --> 00:05:25.840
+precisamos de configurar as credenciais, de outra forma nós não conseguiremos
+
+72
+00:05:25.840 --> 00:05:30.320
+emitir um token para esse usuário, beleza, vamos salvar as alterações e
+
+73
+00:05:30.320 --> 00:05:34.160
+agora nós temos aqui o nosso realm todo configurado, nós teríamos a opção
+
+74
+00:05:34.160 --> 00:05:39.320
+pessoal de vir aqui em realm settings, aqui no nosso menu do kikloke, em action
+
+75
+00:05:39.400 --> 00:05:44.840
+nós poderemos fazer um partial export, nós podemos exportar os grupos e as roles
+
+76
+00:05:44.840 --> 00:05:49.160
+e os clients, o problema disso é que os usuários não são exportados e nós
+
+77
+00:05:49.160 --> 00:05:55.080
+precisamos dos usuários, é por isso que nós vamos precisar executar uma linha de
+
+78
+00:05:55.080 --> 00:05:59.120
+comando, nós vamos precisar executar um comando no terminal do kikloke para que
+
+79
+00:05:59.120 --> 00:06:03.880
+a gente consiga fazer essa exportação completa, beleza, então nós vamos acessar
+
+80
+00:06:03.880 --> 00:06:07.840
+aqui o nosso kikloke a partir do docker desktop, vou acessar aqui o container
+
+81
+00:06:08.160 --> 00:06:13.280
+adminbits kikloke, vou até o terminal, vou abrir aqui no external terminal para ficar um
+
+82
+00:06:13.280 --> 00:06:17.680
+pouco mais fácil nós visualizarmos, dessa forma eu consigo redimensionar a fonte
+
+83
+00:06:17.680 --> 00:06:23.480
+para vocês, beleza, vou fazer o seguinte, deixa eu copiar este comando aqui e abrir
+
+84
+00:06:23.480 --> 00:06:29.120
+no powershell que tem a letra maior, beleza, e é isso pessoal, já estou aqui no
+
+85
+00:06:29.120 --> 00:06:36.560
+terminal do nosso kikloke e nós temos uma tool chamada kc de kikloke
+
+86
+00:06:36.560 --> 00:06:46.520
+dentro da pasta opt kikloke bin, nós listarmos aqui, nós temos
+
+87
+00:06:46.520 --> 00:06:54.320
+kc.ch ou kc.bat, beleza, e é esse comando que nós vamos utilizar, nós vamos
+
+88
+00:06:54.320 --> 00:07:00.240
+utilizar aqui kc.bat, nós vamos utilizar o comando, na verdade não bate, né, vamos
+
+89
+00:07:00.240 --> 00:07:04.600
+colocar aqui ch, vamos colocar export e vamos colocar um help para nós vermos
+
+90
+00:07:04.600 --> 00:07:09.520
+o que nós temos, e bom, aqui nós podemos especificar um diretório para onde o
+
+91
+00:07:09.520 --> 00:07:13.880
+realm será exportado, o arquivo, caso nós queremos exportar tudo para um único
+
+92
+00:07:13.880 --> 00:07:18.000
+arquivo, que é exatamente o nosso caso, nós temos também aqui a opção realm, onde
+
+93
+00:07:18.000 --> 00:07:22.400
+nós especificamos o nome do nosso realm, o nome do realm que será exportado, temos
+
+94
+00:07:22.400 --> 00:07:26.720
+os usuários, usuários por arquivo, porém aqui nós não nos interessamos nessas
+
+95
+00:07:26.720 --> 00:07:32.120
+opções, então vamos lá, vamos fazer a nossa exportação, inclusive eu já havia
+
+96
+00:07:32.120 --> 00:07:36.200
+exportado anteriormente, eu vou remover o arquivo, vocês visualizarem que nós
+
+97
+00:07:36.200 --> 00:07:41.360
+temos um fc3codeflix.json, eu vou remover este arquivo, beleza, e nós vamos
+
+98
+00:07:41.360 --> 00:07:47.160
+proceder com a exportação novamente, vamos lá, kc.ch
+
+99
+00:07:47.160 --> 00:07:56.280
+export file, nós definiremos como sendo fc3codeflix.json, e nós vamos
+
+100
+00:07:56.360 --> 00:08:05.240
+definir aqui o nosso realm, e o realm é fc3codeflix, vamos executar, vamos aguardar
+
+101
+00:08:05.240 --> 00:08:13.720
+que seja exportado, nós temos aqui a exportação do realm realizada com
+
+102
+00:08:13.720 --> 00:08:18.400
+sucesso, então olha, exportação, exportação finished successfully, nós temos alguns
+
+103
+00:08:18.400 --> 00:08:21.720
+erros aqui, é porque ele tentou simplesmente reiniciar o kiclow, que não
+
+104
+00:08:21.720 --> 00:08:25.200
+conseguiu, porque nós já estamos com ele rodando, já estamos com ele aqui aberto
+
+105
+00:08:25.200 --> 00:08:29.320
+no nosso navegador, mas não tem problema, se nós dermos um ls aqui pessoal, nós
+
+106
+00:08:29.320 --> 00:08:34.800
+vamos ver o arquivo json exatamente no mesmo diretório, então eu vou fechar o
+
+107
+00:08:34.800 --> 00:08:40.000
+command line aqui, vou fechar tudo, e aqui em files pessoal, dentro do nosso docker
+
+108
+00:08:40.000 --> 00:08:44.080
+desktop, nós vamos conseguir acessar esse arquivo, então nós vamos lá em
+
+109
+00:08:44.080 --> 00:08:50.560
+opt, kiclow, bin, e aqui nós temos o arquivo json, então eu vou clicar aqui com o
+
+110
+00:08:50.560 --> 00:08:55.280
+botão direito do mouse, e vou dar um save, dessa forma nós conseguimos
+
+111
+00:08:55.280 --> 00:08:58.720
+especificar qual o diretório que esse arquivo vai ser salvo, então nós vamos
+
+112
+00:08:58.720 --> 00:09:03.960
+navegar até o diretório da nossa aplicação, vamos até testes,
+
+113
+00:09:03.960 --> 00:09:10.560
+end-to-end testes, vamos até .docker, que eu já havia definido já, vamos
+
+114
+00:09:10.560 --> 00:09:16.680
+colocar aqui um novo diretório, chamarei de kiclow, beleza, nós vamos salvar o
+
+115
+00:09:16.680 --> 00:09:24.720
+nosso arquivo aqui dentro, vamos colocar aqui s3 codeflix, json, e beleza, o nosso
+
+116
+00:09:24.720 --> 00:09:29.960
+arquivo já está salvo lá, dessa forma, quando nós subirmos o nosso container,
+
+117
+00:09:29.960 --> 00:09:37.960
+nós teremos dentro da pasta kiclow o nosso realm exportado, esse arquivo ele
+
+118
+00:09:37.960 --> 00:09:41.440
+será mapeado para dentro da pasta import do container,
+
+119
+00:09:41.440 --> 00:09:46.120
+então a importação acontecerá com sucesso. Nós temos somente um problema
+
+120
+00:09:46.120 --> 00:09:51.280
+aqui pessoal, que é o seguinte, para que o kiclow funcione, é preciso que no
+
+121
+00:09:51.280 --> 00:09:56.840
+banco de dados nós já tenhamos um esquema chamado kiclow, é
+
+122
+00:09:56.840 --> 00:10:00.200
+preciso que o banco de dados já esteja criado lá dentro, dentro do nosso host já
+
+123
+00:10:00.200 --> 00:10:04.640
+tem esse banco de dados kiclow, e nós vamos precisar também customizar a
+
+124
+00:10:04.640 --> 00:10:09.360
+criação do nosso banco de dados, para criar esse banco de dados lá dentro, e nós
+
+125
+00:10:09.360 --> 00:10:15.360
+conseguimos fazer da seguinte forma pessoal, eu vou simplesmente colar aqui um
+
+126
+00:10:15.360 --> 00:10:18.880
+comando, na verdade uma definição aqui de volumes, nós vamos definir volumes
+
+127
+00:10:18.880 --> 00:10:23.240
+também, e nós faremos o seguinte, nós vamos
+
+128
+00:10:23.240 --> 00:10:29.680
+mapear o arquivo init.sql, que está na pasta .docker barra mysql, para
+
+129
+00:10:29.680 --> 00:10:37.720
+dentro de docker endpoint init db .d init sql, e o que significa isso
+
+130
+00:10:37.720 --> 00:10:41.560
+pessoal, bom, toda vez que nós criamos um docker, quando nós criamos na verdade um
+
+131
+00:10:41.640 --> 00:10:48.160
+container do mysql, se houver algum script dentro desse arquivo init.sql,
+
+132
+00:10:48.160 --> 00:10:52.800
+esse script será executado, então basta nós colocarmos ali a definição da
+
+133
+00:10:52.800 --> 00:10:58.040
+criação do banco de dados dentro desse arquivo, e beleza, o nosso banco de dados
+
+134
+00:10:58.040 --> 00:11:03.480
+será criado, então agora nós vamos criar o arquivo init.sql, que é um arquivo
+
+135
+00:11:03.480 --> 00:11:07.640
+bastante simples, eu vou copiar aqui o comando sql para criação do banco de
+
+136
+00:11:07.640 --> 00:11:12.800
+dados, só um momento, deixa eu verificar onde eu tenho esse comando, beleza, é um
+
+137
+00:11:12.800 --> 00:11:18.080
+comando bem simples, eu vou abrir aqui o visual studio code, vou criar um novo
+
+138
+00:11:18.080 --> 00:11:21.600
+arquivo, e o comando é esse, create database if not exist, que cloak
+
+139
+00:11:21.600 --> 00:11:26.680
+simplesmente isso pessoal, e nós vamos salvar aqui no diretório correto, vamos
+
+140
+00:11:26.680 --> 00:11:30.640
+até source, aqui é o diretório que eu escolhi para o meu projeto, vocês vão até
+
+141
+00:11:30.640 --> 00:11:36.480
+o diretório do projeto de vocês, vão até o projeto end-to-end-tasks, pasta .docker
+
+142
+00:11:36.480 --> 00:11:44.200
+pasta .mysql, e aqui vocês vão colocar o nome do arquivo como sendo init.sql
+
+143
+00:11:44.200 --> 00:11:51.680
+e beleza pessoal, nós podemos fechar o arquivo, perfeito, e agora basta nós
+
+144
+00:11:51.680 --> 00:11:56.440
+executarmos aqui o docker compose up, para nós verificarmos se vai funcionar, porém
+
+145
+00:11:56.440 --> 00:12:00.560
+muito importante, vamos voltar aqui no docker desktop, nós vamos precisar
+
+146
+00:12:00.560 --> 00:12:04.280
+excluir os containers já existentes, beleza, nós precisamos aí que esses
+
+147
+00:12:04.280 --> 00:12:08.400
+comandos sejam executados no momento da criação dos containers, se nós executarmos
+
+148
+00:12:08.400 --> 00:12:15.800
+aqui agora, esses recursos eles não serão criados, certo, então eu vou excluir
+
+149
+00:12:15.800 --> 00:12:20.600
+excluir a definição, esses containers aqui relacionados aos tasks end-to-end
+
+150
+00:12:20.600 --> 00:12:27.440
+beleza, passam isso aí do lado de vocês também, e agora eu vou até o powershell
+
+151
+00:12:27.440 --> 00:12:31.800
+e farei o seguinte, vou dar um docker
+
+152
+00:12:32.520 --> 00:12:38.560
+docker compose up, menos D, e vamos esperar a criação
+
+153
+00:12:38.560 --> 00:12:44.240
+Bom, nós tivemos um erro aqui pessoal, a criação do container do Kiklow, que ela
+
+154
+00:12:44.240 --> 00:12:47.320
+não foi bem sucedida, porque nós esquecemos um detalhe, nós estamos
+
+155
+00:12:47.320 --> 00:12:52.880
+mapeando aqui a porta 8443, que é a mesma porta que está sendo utilizada lá no
+
+156
+00:12:52.880 --> 00:12:57.240
+nosso container, que nós utilizamos para os testes manuais, e no caso aqui eu
+
+157
+00:12:57.240 --> 00:13:01.520
+estava executando esse container, portanto deu um conflito de portas, o que eu vou
+
+158
+00:13:01.520 --> 00:13:07.600
+fazer é simplesmente alterar essa porta viu, vou deixar 8444, vou voltar até o
+
+159
+00:13:07.600 --> 00:13:13.680
+docker pessoal, vou excluir novamente todos os containers criados, beleza, vamos
+
+160
+00:13:13.680 --> 00:13:18.960
+esperar que a exclusão aconteça com sucesso, e assim que excluir nós vamos
+
+161
+00:13:18.960 --> 00:13:22.640
+voltar ao powershell, beleza, excluiu tudo certo, e nós vamos executar o comando
+
+162
+00:13:22.640 --> 00:13:27.320
+novamente, perfeito, já foram iniciados os
+
+163
+00:13:27.320 --> 00:13:33.480
+containers, vamos aguardar que todos eles se iniciem com sucesso, vamos dar uma
+
+164
+00:13:33.480 --> 00:13:38.280
+olhada aqui nos logs pessoal, nos logs do Kiklow, para nós verificarmos se tudo está
+
+165
+00:13:38.280 --> 00:13:44.040
+certo, e nós já vemos aqui uma exceção né pessoal, nós temos aqui a exceção, vamos
+
+166
+00:13:44.040 --> 00:13:49.720
+tentar entender aqui, eu imagino que seja porque o banco de dados ainda não tenha
+
+167
+00:13:49.720 --> 00:13:55.960
+sido criado lá no MySQL, vamos dar uma olhada aqui no nosso, no container do
+
+168
+00:13:55.960 --> 00:14:03.640
+Kiklow, nós temos aqui o log, nós temos aqui rodando né, o nosso docker
+
+169
+00:14:03.640 --> 00:14:09.400
+entry point init DB, beleza, eu imagino que quando o nosso container do Kiklow
+
+170
+00:14:09.400 --> 00:14:14.200
+estava subindo, o banco de dados não havia sido criado ainda, mas não tem problema, nós
+
+171
+00:14:14.200 --> 00:14:19.400
+vamos tentar criá-lo novamente aqui, vamos dar um start de novo,
+
+172
+00:14:19.400 --> 00:14:24.760
+e vamos verificar se agora sim nós teremos o nosso arquivo importado
+
+173
+00:14:24.760 --> 00:14:27.000
+corretamente.
+
+174
+00:14:31.720 --> 00:14:37.240
+Bom, parece que não tem nenhum erro aqui ainda.
+
+175
+00:14:43.080 --> 00:14:47.320
+Bom pessoal, vamos verificar se nós salvamos o arquivo né, o arquivo no
+
+176
+00:14:47.320 --> 00:14:53.400
+Kiklow deu certo, vamos até, ah, agora eu acho que deu certo pessoal, ah beleza, deu
+
+177
+00:14:53.400 --> 00:14:57.640
+certo aqui, demora um tempinho né, nós precisamos esperar, estava um pouco
+
+178
+00:14:57.640 --> 00:15:01.320
+ansioso aqui, mas realmente demora um pouquinho, vocês podem ver aqui no log
+
+179
+00:15:01.320 --> 00:15:06.760
+inicializando o master Realm, que é o master padrão, e temos aqui que o Realm
+
+180
+00:15:06.760 --> 00:15:13.800
+S3 CodeFlix foi importado do arquivo, portanto, quando nós acessarmos o
+
+181
+00:15:13.800 --> 00:15:19.080
+container dos nossos testes, vamos lá localhost, nós definimos a porta 8444,
+
+182
+00:15:19.080 --> 00:15:23.880
+beleza, o nosso container está de pé, nós definimos as mesmas
+
+183
+00:15:23.880 --> 00:15:29.000
+credenciais, admin, admin, e agora nós vamos verificar se o nosso Realm está aqui, e
+
+184
+00:15:29.000 --> 00:15:33.400
+aqui está o nosso Realm pessoal, inclusive com os users que nós criamos,
+
+185
+00:15:33.400 --> 00:15:37.800
+inclusive o user unauthorized que nós criamos no início dessa aula. Então, perfeito,
+
+186
+00:15:37.800 --> 00:15:43.240
+agora nós já temos aqui o Kiklow rodando e pronto para nós ajustarmos os
+
+187
+00:15:43.240 --> 00:15:47.880
+nossos testes end-to-end. Espero que vocês tenham gostado, e na próxima aula
+
+188
+00:15:47.880 --> 00:15:52.280
+nós continuaremos com essas configurações e com os ajustes nos
+
+189
+00:15:52.280 --> 00:15:56.280
+nossos testes end-to-end. Vejo vocês lá!
+

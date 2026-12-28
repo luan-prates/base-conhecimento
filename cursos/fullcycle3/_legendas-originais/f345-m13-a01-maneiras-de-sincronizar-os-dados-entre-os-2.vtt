@@ -1,0 +1,690 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.460
+Salve, beleza? Continuamos essa saga aqui, a nossa API do catálogo.
+
+2
+00:00:03.580 --> 00:00:07.520
+Agora nós viramos a chave, é um capítulo que interessa muita gente,
+
+3
+00:00:07.640 --> 00:00:12.180
+eu tenho certeza que vocês querem ver aqui o Java no meio do curso com esse Kafka Streams.
+
+4
+00:00:12.260 --> 00:00:21.780
+Mas eu reservei essa aula justamente para que nós façamos a reflexão sobre a sincronia dos eventos que acontecem lá do admin
+
+5
+00:00:21.780 --> 00:00:26.140
+para a nossa aplicação aqui do catálogo. Então, bora aqui para a minha tela.
+
+6
+00:00:26.860 --> 00:00:30.520
+Nós estamos utilizando a estratégia no momento do Kafka Connect.
+
+7
+00:00:30.980 --> 00:00:34.240
+Ele se pluga lá no MySQL e vai mandando os eventos para a catáloga.
+
+8
+00:00:34.240 --> 00:00:39.900
+Então, isso serve para a categoria e para a cast member que não tem relacionados.
+
+9
+00:00:40.580 --> 00:00:45.520
+Mas, e agora que eu tenho gênero e vídeo que tem relacionamento?
+
+10
+00:00:45.960 --> 00:00:54.440
+Uma vez que eu faça o cadastro de um gênero, nós vamos ter todas essas carries executadas aqui.
+
+11
+00:00:54.560 --> 00:00:59.740
+Então, eu vou iniciar uma transação, porque eu vou ter mais de um insert acontecendo.
+
+12
+00:01:00.800 --> 00:01:25.840
+Vou ter um insert do gênero e depois um insert para cada relacionado da categoria e aí vem o commit para que eu não tenho mais um gênero aqui. Deixa eu criar mais um.
+
+13
+00:01:27.840 --> 00:01:31.120
+Se eu faço um update,
+
+14
+00:01:31.720 --> 00:01:35.980
+aí vai ser mais complexo ainda.
+
+15
+00:01:37.400 --> 00:01:41.660
+Porque ele vai iniciar a transação, aí faz consulta.
+
+16
+00:01:41.760 --> 00:01:48.020
+Ele vai excluir todos os relacionados, aí depois ele faz o update, aí depois ele faz o insert, então tem
+
+17
+00:01:48.020 --> 00:01:52.060
+update, tem insert, tem delete
+
+18
+00:01:52.060 --> 00:01:55.140
+acontecendo, então
+
+19
+00:01:55.140 --> 00:01:59.920
+não é tão linear assim na hora de fazer com Kafka Connect, porque
+
+20
+00:01:59.920 --> 00:02:04.200
+na hora que ele criar os tópicos, ele vai criar um tópico
+
+21
+00:02:04.200 --> 00:02:08.220
+para a tabela de gêneros, então eu vou ter lá microvideos.genres
+
+22
+00:02:08.220 --> 00:02:12.320
+eu vou ter microvideos.category
+
+23
+00:02:12.320 --> 00:02:15.920
+genres, então se eu tenho
+
+24
+00:02:15.920 --> 00:02:18.700
+um genres consumer com método handle
+
+25
+00:02:18.700 --> 00:02:23.300
+e recebo aqui o meu message que é
+
+26
+00:02:23.300 --> 00:02:26.280
+um cdc payload dto,
+
+27
+00:02:28.000 --> 00:02:33.980
+aqui no after eu só recebo os dados do gênero.
+
+28
+00:02:33.980 --> 00:02:38.800
+O que ele fizer aqui em category eu não consigo pegar,
+
+29
+00:02:38.940 --> 00:02:41.380
+porque eu estou plugado neste tópico aqui.
+
+30
+00:02:43.720 --> 00:02:47.680
+E aí o que eu vou acabar fazendo? Nessa modelagem que nós estamos trabalhando de
+
+31
+00:02:47.680 --> 00:02:49.240
+forma desnormalizada
+
+32
+00:02:49.240 --> 00:02:51.520
+para usar todo o potencial que
+
+33
+00:02:51.520 --> 00:02:53.160
+está
+
+34
+00:02:53.160 --> 00:02:55.740
+no SQL do Elasticsearch
+
+35
+00:02:55.740 --> 00:02:59.040
+eu vou criar um gênero no estado
+
+36
+00:02:59.040 --> 00:03:00.960
+inválido
+
+37
+00:03:00.960 --> 00:03:04.380
+porque eu teria que ter pelo menos depois um
+
+38
+00:03:04.380 --> 00:03:05.320
+category genre consumer que eu teria que ter pelo menos depois um category
+
+39
+00:03:05.320 --> 00:03:07.560
+genre consumer
+
+40
+00:03:07.560 --> 00:03:09.480
+agora veja que
+
+41
+00:03:09.480 --> 00:03:11.460
+em uma operação de update tem delete
+
+42
+00:03:11.460 --> 00:03:13.480
+tem insert
+
+43
+00:03:13.480 --> 00:03:15.740
+como que eu vou gerenciar
+
+44
+00:03:15.740 --> 00:03:16.300
+tudo isso?
+
+45
+00:03:18.440 --> 00:03:19.220
+fica complicado
+
+46
+00:03:19.220 --> 00:03:21.620
+usando somente o Kafka Connect
+
+47
+00:03:21.620 --> 00:03:24.180
+Kafka Connect
+
+48
+00:03:24.180 --> 00:03:25.420
+só migra de um lado para o outro
+
+49
+00:03:25.420 --> 00:03:33.160
+e eu consigo fazer algumas transformações, mas tem essa limitação de aplicar operações no meio desse processo.
+
+50
+00:03:33.160 --> 00:03:39.160
+Então, o Kafka Connect por si só não vai satisfazer a nossa necessidade.
+
+51
+00:03:40.460 --> 00:03:46.820
+Por isso que eu estou trazendo aqui a reflexão que a gente poderia trabalhar com essa sincronização de várias formas.
+
+52
+00:03:47.640 --> 00:03:53.020
+Tá, eu não posso usar diretamente o Kafka Connect, mas uma vez que ele está pegando aqui e me dando o dado do gênero,
+
+53
+00:03:53.340 --> 00:04:06.580
+eu poderia fazer um HTTP POST para a minha API lá, passando o ID
+
+54
+00:04:06.580 --> 00:04:09.060
+do gênero.
+
+55
+00:04:09.180 --> 00:04:11.060
+Então, consulto aqui o gênero,
+
+56
+00:04:11.200 --> 00:04:13.140
+faço HTTP, e aí faço
+
+57
+00:04:13.140 --> 00:04:14.400
+o que eu tenho que fazer. Faço isso
+
+58
+00:04:14.400 --> 00:04:16.400
+para a operação de
+
+59
+00:04:16.400 --> 00:04:19.180
+inserir um gênero e também de atualizar
+
+60
+00:04:19.180 --> 00:04:21.040
+um gênero. Ou seja, pego o gênero
+
+61
+00:04:21.040 --> 00:04:22.600
+completo, então eu já
+
+62
+00:04:22.600 --> 00:04:29.980
+crio ele no estado que tem que ficar, no estado completo, válido no meu banco de dados.
+
+63
+00:04:30.100 --> 00:04:40.980
+Ok, isso aqui não estaria errado, mas a questão é que aí eu já estou criando um acoplamento com o meu microserviço anterior, isso aqui acontece, mas a gente tem que ver as consequências.
+
+64
+00:04:44.200 --> 00:04:47.680
+que ver as consequências. Se acontecer mudanças no meu microserviço aqui, eu estou dependendo dele, então
+
+65
+00:04:47.680 --> 00:04:52.160
+eu posso também sofrer com erros, bugs
+
+66
+00:04:52.160 --> 00:04:56.040
+e etc. Qualquer mudança que acontecer lá pode se refletir em alguma
+
+67
+00:04:56.040 --> 00:05:00.320
+coisa aqui. Ele pode estar indisponível, apesar que a gente tenha parte de reprocessamento.
+
+68
+00:05:00.700 --> 00:05:04.100
+Enfim, mas aqui seria aceitável se eu quisesse usar
+
+69
+00:05:04.100 --> 00:05:05.160
+o Kafka Connect.
+
+70
+00:05:05.680 --> 00:05:08.360
+Mas eu quero levantar aqui uma outra solução,
+
+71
+00:05:08.560 --> 00:05:12.180
+que a gente está usando aqui o Kafka Connect para poder mostrar como ele funciona,
+
+72
+00:05:13.540 --> 00:05:15.900
+para poder ver todo o ecossistema dele.
+
+73
+00:05:16.300 --> 00:05:19.080
+Mas toda essa sincronização que a gente está fazendo aqui,
+
+74
+00:05:19.460 --> 00:05:21.980
+ela poderia ser feita diretamente com o ReptMQ.
+
+75
+00:05:22.120 --> 00:05:25.960
+Nós não aprendemos a fazer os eventos de integração e os eventos de
+
+76
+00:05:25.960 --> 00:05:27.780
+domínio, então tudo que
+
+77
+00:05:27.780 --> 00:05:29.860
+a minha aplicação administrativa vai fazendo, eu poderia
+
+78
+00:05:29.860 --> 00:05:31.440
+já publicar esse evento
+
+79
+00:05:31.440 --> 00:05:32.740
+completo
+
+80
+00:05:32.740 --> 00:05:36.040
+para que a minha aplicação do catálogo consumisse.
+
+81
+00:05:36.220 --> 00:05:37.800
+Seria uma outra forma também, inclusive
+
+82
+00:05:37.800 --> 00:05:39.700
+seria a forma até mais
+
+83
+00:05:39.700 --> 00:05:41.660
+barata de fazer essa
+
+84
+00:05:41.660 --> 00:05:43.940
+implementação. Nós temos dois modos
+
+85
+00:05:43.940 --> 00:05:47.040
+de trabalhar com os eventos que são produzidos
+
+86
+00:05:47.040 --> 00:05:49.000
+através do EDA, o
+
+87
+00:05:49.000 --> 00:05:51.560
+event-carried-state-transfer
+
+88
+00:05:51.560 --> 00:05:54.800
+que eu coloco todos os dados, que seria esse caso
+
+89
+00:05:54.800 --> 00:05:56.340
+e o event-notification
+
+90
+00:05:56.340 --> 00:06:02.660
+que eu só passo ali um id, alguma coisa assim, que vai permitir que
+
+91
+00:06:02.660 --> 00:06:05.080
+eu consulte depois como esse caso aqui.
+
+92
+00:06:06.080 --> 00:06:09.580
+A gente não passaria todos os dados, porque todos os dados não vieram,
+
+93
+00:06:09.580 --> 00:06:11.380
+não vieram os dados dos relacionados.
+
+94
+00:06:11.860 --> 00:06:13.800
+Então, eu só quero levantar toda essa bola,
+
+95
+00:06:14.020 --> 00:06:22.280
+porque para deixar bem claro que outras estratégias também existem.
+
+96
+00:06:22.780 --> 00:06:27.000
+Agora, tome cuidado com uma que as vezes a gente tenta reinventar
+
+97
+00:06:27.000 --> 00:06:29.060
+a roda e por conta de certas limitações
+
+98
+00:06:29.060 --> 00:06:29.980
+a gente acaba
+
+99
+00:06:29.980 --> 00:06:33.200
+justamente essa inventação de roda
+
+100
+00:06:33.200 --> 00:06:34.840
+criando algo
+
+101
+00:06:34.840 --> 00:06:37.060
+mirabolante que você acaba
+
+102
+00:06:37.060 --> 00:06:39.380
+perdendo todo o benefício de tecnologia
+
+103
+00:06:39.380 --> 00:06:41.120
+imagina que eu continuasse
+
+104
+00:06:41.120 --> 00:06:43.400
+não, eu tenho que continuar trabalhando com Kafka Connect
+
+105
+00:06:43.400 --> 00:06:45.260
+não vou usar nada a parte e tudo mais.
+
+106
+00:06:46.420 --> 00:06:50.380
+Você teria aqui esse gênero e esse consumer,
+
+107
+00:06:50.380 --> 00:06:55.240
+mas aí você criaria dois índices lá no Elasticsearch,
+
+108
+00:06:55.360 --> 00:07:00.280
+um de gênero, outro para o relacionado,
+
+109
+00:07:00.860 --> 00:07:05.840
+e assim você acabaria fazendo para cada tipo de documento.
+
+110
+00:07:06.280 --> 00:07:08.980
+Então, imaginando que você tem que montar um gênero,
+
+111
+00:07:09.060 --> 00:07:10.760
+você vai ter que consultar dois índices,
+
+112
+00:07:11.040 --> 00:07:14.840
+você no mínimo vai ter que fazer duas chamadas HTTP para o Elasticsearch,
+
+113
+00:07:15.260 --> 00:07:18.700
+e aí você está reinventando a roda, tornando a coisa muito mais ineficiente,
+
+114
+00:07:18.700 --> 00:07:24.520
+porque você está trabalhando normalizado,
+
+115
+00:07:28.560 --> 00:07:28.740
+fazendo várias queries, aumentando latência,
+
+116
+00:07:32.800 --> 00:07:32.900
+perdendo todos os benefícios de uma consulta já rápida com o Elasticsearch.
+
+117
+00:07:35.740 --> 00:07:36.060
+Então cuidado às vezes para poder tomar essas decisões.
+
+118
+00:07:37.160 --> 00:07:41.140
+Veja se você não... Isso às vezes é comum de você querer inventar uma...
+
+119
+00:07:41.140 --> 00:07:42.820
+Porque tecnologia pode tudo.
+
+120
+00:07:42.820 --> 00:07:48.080
+E aí você inventa algo que, na verdade, se você faz algo disso aqui depois pra
+
+121
+00:07:48.080 --> 00:07:52.640
+poder colocar tudo num índice só e etc, vai ser complicado.
+
+122
+00:07:52.800 --> 00:07:56.420
+Então tome muito cuidado. Então eu poderia ter essa parte
+
+123
+00:07:56.420 --> 00:07:57.260
+aqui do HTTP.
+
+124
+00:07:59.740 --> 00:08:04.360
+Poderia fazer tudo com o RabbitMQ, utilizando o EventCarrotStateTransfer.
+
+125
+00:08:05.660 --> 00:08:09.840
+Ou no caso que eu não quero mostrar aqui, eu não quero fazer esse acoplamento,
+
+126
+00:08:09.840 --> 00:08:13.820
+não é questão de ser errado nem nada, só porque isso aqui seria simples,
+
+127
+00:08:13.920 --> 00:08:18.520
+diante de tudo que a gente já viu aqui, não seria complicado de fazer isso para o Update e para o Delete.
+
+128
+00:08:18.640 --> 00:08:28.300
+Eu tenho aqui o Kafka Streams, vai ser a outra opção que nós vamos ter. Ele vai trabalhar juntamente com
+
+129
+00:08:28.300 --> 00:08:32.460
+Kafka Connect, permitindo que no meio desse processo, antes de eu
+
+130
+00:08:32.460 --> 00:08:34.980
+receber a informação aqui, eu possa trabalhar
+
+131
+00:08:34.980 --> 00:08:40.740
+com o fluxo do stream, processando,
+
+132
+00:08:40.880 --> 00:08:44.280
+reprocessando, calculando coisas para poder me dar
+
+133
+00:08:44.280 --> 00:08:47.280
+o evento com todos os dados que eu preciso.
+
+134
+00:08:47.880 --> 00:08:50.240
+Então, a partir que eu tenho aqui os dois tópicos,
+
+135
+00:08:50.780 --> 00:08:53.600
+a questão de você entender o Kafka Streams é essa.
+
+136
+00:08:54.800 --> 00:08:59.800
+Tem o microvídeo gêneros, tem o microvídeo category genre.
+
+137
+00:09:01.140 --> 00:09:11.360
+Então, nós vamos pegar esses dois tópicos aqui e, no final das contasas produzir o evento com todos os dados do gênero, todos os relacionados.
+
+138
+00:09:12.000 --> 00:09:18.480
+Eu já tenho aqui o meu caso de uso, não tem? Na verdade aqui em cima eu tenho meu caso de uso.
+
+139
+00:09:19.920 --> 00:09:24.440
+Cadê o salvar gênero? Eu tenho que receber todos esses dados.
+
+140
+00:09:25.320 --> 00:09:26.820
+Então nós vamos receber todos esses dados. Então, nós vamos receber todos esses dados.
+
+141
+00:09:27.960 --> 00:09:31.300
+É aí que vai entrar toda a questão de anatomia dele,
+
+142
+00:09:31.300 --> 00:09:35.960
+é uma libjava e tudo mais que a gente vai aprender aqui nesse capítulo.
+
+143
+00:09:36.120 --> 00:09:39.420
+Então, espero que essa reflexão tenha ficado clara,
+
+144
+00:09:39.600 --> 00:09:42.740
+que o objetivo é mostrar que existem várias formas,
+
+145
+00:09:42.860 --> 00:09:45.680
+tecnologia, quase sempre a gente pode tudo.
+
+146
+00:09:46.500 --> 00:09:49.920
+E você tem que estar ciente da sua escolha.
+
+147
+00:09:49.920 --> 00:09:53.720
+Ah, você está fazendo acoplamento? Então esteja ciente das consequências disso.
+
+148
+00:09:54.300 --> 00:09:57.120
+Ah, você vai trabalhar com aquela fórmula de múltiplos índices?
+
+149
+00:09:58.380 --> 00:10:00.340
+Entenda que isso vai ter consequências depois.
+
+150
+00:10:00.460 --> 00:10:04.760
+Você está querendo resolver algo urgente? Enfim, não tem nada errado.
+
+151
+00:10:06.040 --> 00:10:08.220
+Errado é quando você não consegue fazer a sua regra de negócio. A questão é que
+
+152
+00:10:08.220 --> 00:10:09.840
+ao longo do tempo isso pode ser
+
+153
+00:10:09.840 --> 00:10:11.780
+ineficiente, caro,
+
+154
+00:10:12.060 --> 00:10:13.760
+essa questão de dividir múltiplos
+
+155
+00:10:13.760 --> 00:10:15.580
+índices aí vai tornar a comunicação
+
+156
+00:10:15.580 --> 00:10:17.600
+muito mais cara, vai usar
+
+157
+00:10:17.600 --> 00:10:19.460
+muito mais rede.
+
+158
+00:10:19.920 --> 00:10:21.280
+Então, pense bem
+
+159
+00:10:21.280 --> 00:10:23.760
+nas vantagens e desvantagens
+
+160
+00:10:23.760 --> 00:10:26.420
+da decisão que você está tomando.
+
+161
+00:10:26.700 --> 00:10:29.700
+Eu não estou falando aqui, por exemplo, a questão não é
+
+162
+00:10:29.700 --> 00:10:32.940
+use o Kafka Streams para poder resolver esses problemas.
+
+163
+00:10:33.080 --> 00:10:38.320
+Eu estou trazendo como uma opção que ele pode ajudar quando você está trabalhando com Kafka.
+
+164
+00:10:38.860 --> 00:10:43.980
+Porque num cenário aqui de comunicação entre essas duas aplicações,
+
+165
+00:10:44.080 --> 00:10:46.020
+a gente nem precisaria usar Kafka no final das
+
+166
+00:10:46.020 --> 00:10:47.760
+contas, né, um
+
+167
+00:10:47.760 --> 00:10:49.580
+Reptime Kill da vida seria
+
+168
+00:10:49.580 --> 00:10:51.880
+mais que suficiente, eu acredito que eu já tenha
+
+169
+00:10:51.880 --> 00:10:53.940
+comentado isso aqui durante
+
+170
+00:10:53.940 --> 00:10:56.000
+as outras aulas, maravilha
+
+171
+00:10:56.000 --> 00:10:58.020
+pessoal, então vamos seguir a nossa saga, é isso aí
+
+172
+00:10:58.020 --> 00:10:59.040
+e até a próxima
+

@@ -1,0 +1,994 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.360
+Olá! Seja muito bem-vindo a mais uma aula aqui do nosso curso. E na aula de hoje nós
+
+2
+00:00:04.360 --> 00:00:08.360
+iremos criar a classe para os testes da Mutation Save Category. Então vamos lá!
+
+3
+00:00:08.360 --> 00:00:12.440
+Na pasta Save Category do nosso projeto de testes da End-to-End, nós vamos
+
+4
+00:00:12.440 --> 00:00:18.560
+adicionar uma nova classe e essa será a classe Save Category Test. Nós teremos uma
+
+5
+00:00:18.560 --> 00:00:23.080
+classe pública, tá? E antes de nós mesmo começarmos a desenvolver, vamos pensar no
+
+6
+00:00:23.080 --> 00:00:27.920
+cenário de teste, né? Para os testes de End-to-End, eu imagino que o cenário de
+
+7
+00:00:27.920 --> 00:00:31.240
+teste que nós podemos utilizar sejam exatamente iguais ao cenário de teste
+
+8
+00:00:31.240 --> 00:00:35.000
+dos testes de integração, tá? Uma vez que os nossos testes de End-to-End,
+
+9
+00:00:35.000 --> 00:00:38.600
+primeiramente, que eles são também testes de integração, só que num nível mais
+
+10
+00:00:38.600 --> 00:00:42.640
+amplo, né? Nós estamos testando todas as camadas, desde o momento em que nós
+
+11
+00:00:42.640 --> 00:00:46.280
+recebemos a requisição do cliente, até o momento em que nós devolvemos a
+
+12
+00:00:46.280 --> 00:00:50.240
+resposta ao cliente, ao consumidor. Enquanto nos testes de integração, nós
+
+13
+00:00:50.240 --> 00:00:53.200
+estamos testando simplesmente da camada de aplicação até a camada de
+
+14
+00:00:53.200 --> 00:00:57.360
+infraestrutura. Porém, o que nós temos aí de diferença é simplesmente a camada de
+
+15
+00:00:57.360 --> 00:01:01.800
+API. É o nosso GraphQL, que aqui, para o caso dos nossos testes, nós vamos
+
+16
+00:01:01.800 --> 00:01:06.200
+utilizar o Strawberry Shake para fazer essas chamadas, tá? Então, nós vamos ter
+
+17
+00:01:06.200 --> 00:01:10.200
+ali dois cenários de teste, né? Que foram dois cenários que nós criamos para os
+
+18
+00:01:10.200 --> 00:01:13.840
+testes de integração, para os testes de End-to-End também serão dois cenários
+
+19
+00:01:13.840 --> 00:01:17.560
+muito semelhantes, tá? Então, eu acho que como ponto de partida, nós podemos
+
+20
+00:01:17.560 --> 00:01:21.760
+utilizar os próprios testes que nós criamos para os testes de integração.
+
+21
+00:01:21.760 --> 00:01:26.160
+Então, nós vamos navegar até o projeto Integration Tests, nós vamos abrir aqui a
+
+22
+00:01:26.160 --> 00:01:29.960
+classe Save Category Test, e nós vamos copiar tudo, tá? Inclusive, o nome da
+
+23
+00:01:29.960 --> 00:01:36.720
+classe é a mesma, é o mesmo nome, na verdade. Eu vou copiar tudo, vou colar aqui
+
+24
+00:01:36.720 --> 00:01:42.320
+dentro, e nós vamos começar a alterar. Eu acho que como ponto de partida, já é
+
+25
+00:01:42.320 --> 00:01:45.840
+um bom ponto de partida, né? Já vai nos ajudar bastante, tá?
+
+26
+00:01:45.840 --> 00:01:51.840
+Deixa eu só alterar aqui primeiro o Trait. Agora, nós vamos utilizar o Trait
+
+27
+00:01:51.840 --> 00:01:58.120
+E2E, de End-to-End, barra GraphQL, e aqui Category Save, tá? Nós vamos utilizar
+
+28
+00:01:58.120 --> 00:02:03.960
+esse mesmo Trait para o outro cenário de teste, perfeito?
+
+29
+00:02:03.960 --> 00:02:08.000
+E vamos lá, aqui em Save Category Test Fixture, nós vamos referenciar a Category
+
+30
+00:02:08.000 --> 00:02:11.520
+Test Fixture, que foi a fixture que nós criamos, tá? Depois nós vamos ter uma
+
+31
+00:02:11.520 --> 00:02:16.680
+fixture somente para Save Category, mas nós vamos refatorar mais adiante. Eu vou
+
+32
+00:02:16.680 --> 00:02:21.160
+referenciar aqui agora a Category Test Fixture, e aqui no construtor também.
+
+33
+00:02:21.160 --> 00:02:26.320
+Nós temos aqui o nosso Service Provider, vindo de Fixture, Service Provider, porém
+
+34
+00:02:26.320 --> 00:02:31.200
+no nosso caso, nós precisamos referenciar aqui, por enquanto, o AdaptFactory, então
+
+35
+00:02:31.200 --> 00:02:37.440
+nós vamos referenciar Services. Beleza, nós precisamos importar um using aqui, nós
+
+36
+00:02:37.440 --> 00:02:42.000
+não precisamos do Mediator, porém nós vamos precisar desse Elastic Client aqui,
+
+37
+00:02:42.000 --> 00:02:46.400
+para que a gente consulte o documento que nós criamos, através da Mutation Save
+
+38
+00:02:46.720 --> 00:02:50.320
+e que a gente verifique se o documento de fato foi criado com as propriedades
+
+39
+00:02:50.320 --> 00:02:55.360
+especificadas, tá? Aqui nós não vamos utilizar esse GetValidInput, até porque
+
+40
+00:02:55.360 --> 00:02:58.720
+nós não implementamos ele, nós vamos implementar depois. Por enquanto, nós
+
+41
+00:02:58.720 --> 00:03:04.880
+vamos criar aqui, manualmente, uma instância de Save Category Input, e esse
+
+42
+00:03:04.880 --> 00:03:09.680
+Save Category Input, se você observar aqui, ele está na namespace fsecodeflexcatalog
+
+43
+00:03:09.680 --> 00:03:15.520
+hre-tests, e esse cara aqui, ele foi criado pelo StrawberryShake automaticamente, tá?
+
+44
+00:03:15.520 --> 00:03:20.680
+Então, quando nós criamos aquele arquivo .graphql com a Mutation Save
+
+45
+00:03:20.680 --> 00:03:25.040
+Category, ele verificou que existe o Input, que existe um argumento do tipo
+
+46
+00:03:25.040 --> 00:03:29.640
+Save Category Input, que essa Mutation espera receber. Então, ele já foi lá e criou
+
+47
+00:03:29.640 --> 00:03:34.760
+essa classe para nós, para nós não precisarmos criá-la manualmente, tá? Então, nós não
+
+48
+00:03:34.760 --> 00:03:38.800
+vamos confundir esse Save Category Input com o Save Category Input lá do nosso
+
+49
+00:03:38.800 --> 00:03:42.960
+use case, são coisas diferentes, tá? Essa classe foi criada automaticamente pelo
+
+50
+00:03:42.960 --> 00:03:47.760
+StrawberryShake. Vamos lá, vamos passar os argumentos aqui. O primeiro argumento que nós
+
+51
+00:03:47.760 --> 00:03:51.680
+vamos passar vai ser o id, que vai ser o newGuide, nós vamos passar o name, que será
+
+52
+00:03:51.680 --> 00:03:58.040
+um action, nós vamos passar um description, que será actionPatch, por
+
+53
+00:03:58.040 --> 00:04:04.680
+exemplo, ratedAt, nós vamos passar dateTime, mas nós vamos passar o tcNow, e
+
+54
+00:04:04.680 --> 00:04:10.080
+vamos referenciar só o date, para que ele ignore a hora, os minutos e segundos, e
+
+55
+00:04:10.080 --> 00:04:15.240
+milissegundos também, e isActive, nós vamos passar como true, tá? Não se preocupe,
+
+56
+00:04:15.240 --> 00:04:19.240
+porque nós vamos refatorar isso mais pra frente, tá? Eu tô criando aqui essa
+
+57
+00:04:19.240 --> 00:04:23.920
+casca, para que a gente entenda como esses testes de end-to-end vão funcionar, e
+
+58
+00:04:23.920 --> 00:04:26.560
+depois a gente vem refatorando, vai ficar bem legal.
+
+59
+00:04:26.560 --> 00:04:32.920
+Agora, nós já temos o nosso Input, porém, nós precisamos também de, na verdade, nós
+
+60
+00:04:32.920 --> 00:04:36.040
+não precisamos também, nós já temos aqui a nossa fixture, então, nós vamos fazer o
+
+61
+00:04:36.040 --> 00:04:40.040
+seguinte, nós não vamos chamar através do Mediator, claro, nós não estamos
+
+62
+00:04:40.040 --> 00:04:44.320
+testando a camada de useCase, mas nós estamos testando a partir da camada de
+
+63
+00:04:44.320 --> 00:04:50.440
+API, então, nós vamos acessar aqui fixture, e acessar GraphQLClient, que foi o client
+
+64
+00:04:50.440 --> 00:04:54.760
+que nós criamos lá na nossa fixture, tá? Na aula anterior, e nós iremos chamar
+
+65
+00:04:54.760 --> 00:04:59.200
+SaveCategory, que é justamente o nome da mutation que nós temos, que nós
+
+66
+00:04:59.200 --> 00:05:03.800
+definimos lá naquele arquivo GraphQL, e aqui nós vamos chamar o
+
+67
+00:05:03.800 --> 00:05:08.560
+ExecuteAsync, e o ExecuteAsync, ele vai esperar um argumento, que é o
+
+68
+00:05:08.560 --> 00:05:12.000
+argumento de Input, o SaveCategoryInput, nós vamos passar o Input que nós já
+
+69
+00:05:12.000 --> 00:05:17.720
+criamos, e nós vamos passar um CancelationTokenNone aqui, beleza, e é
+
+70
+00:05:17.720 --> 00:05:20.760
+isso, então, a única diferença que nós tivemos para os testes de integração foi
+
+71
+00:05:20.760 --> 00:05:23.720
+que, ao invés de nós chamarmos o Mediator, nós estamos chamando o nosso
+
+72
+00:05:23.720 --> 00:05:28.280
+client do GraphQL, é essa a diferença para os nossos testes, tá? E aqui nós
+
+73
+00:05:28.280 --> 00:05:33.760
+verificamos o seguinte, olha, dado que eu tenha um Input que eu enviei para o nosso
+
+74
+00:05:33.760 --> 00:05:37.960
+SaveCategory, agora eu quero verificar se esse Input foi persistido, então nós
+
+75
+00:05:37.960 --> 00:05:43.200
+chamamos o método GetAsync do Elastic Client, e nós esperamos receber um
+
+76
+00:05:43.200 --> 00:05:48.120
+CategoryModel, e o ID desse categoria, dessa categoria, é justamente o
+
+77
+00:05:48.120 --> 00:05:52.600
+Input.id, tá? E aí nós verificamos se esse arquivêro foi persistido, lembrando
+
+78
+00:05:52.600 --> 00:05:58.400
+que o GetAsync, ele retorna um GetResponse de CategoryModel, então esse
+
+79
+00:05:58.400 --> 00:06:02.360
+GetResponse, ele tem um found, e no nosso caso, o found, ele tem que ser true,
+
+80
+00:06:02.840 --> 00:06:06.200
+precisa ter sido encontrado esse documento. Se for encontrado, nós
+
+81
+00:06:06.200 --> 00:06:10.920
+referenciamos a propriedade Source, que de fato é o nosso documento, e nós
+
+82
+00:06:10.920 --> 00:06:15.080
+validamos todas as propriedades, tá? Além disso, nós estamos validando também o
+
+83
+00:06:15.080 --> 00:06:18.440
+nosso Output, porém aqui nós vamos validar de uma forma um pouquinho
+
+84
+00:06:18.440 --> 00:06:24.960
+diferente, o nosso GraphQL Client, ele retorna um MySaveCategoryResult, tá?
+
+85
+00:06:24.960 --> 00:06:27.880
+Então, se nós olharmos a estrutura desse Output, nós vamos ver que ele possui
+
+86
+00:06:27.880 --> 00:06:34.360
+várias propriedades, ContextData, DataInfo, DataFactory, DataType, Errors, e assim
+
+87
+00:06:34.360 --> 00:06:39.560
+por diante, tá? O que nos interessa, de fato, é a propriedade Data, porém aqui
+
+88
+00:06:39.560 --> 00:06:44.080
+dentro, nós vamos ter um SaveCategory, que é o nome da nossa mutation. E por que
+
+89
+00:06:44.080 --> 00:06:47.040
+que nós temos esse SaveCategory aqui dentro? Vamos voltar aqui na nossa
+
+90
+00:06:47.040 --> 00:06:50.600
+Solution Explorer, e abrir o arquivo GraphQL. Bom, não sei se você se
+
+91
+00:06:50.600 --> 00:06:54.080
+recorda, mas eu disse que nós podemos ter aqui, em uma única mutation, diversas
+
+92
+00:06:54.080 --> 00:06:58.280
+operações, tá? É uma mutation que faz chamada a vários métodos. Nós temos um
+
+93
+00:06:58.280 --> 00:07:02.600
+SaveCategory, porém nós poderíamos ter também um DeleteCategory, e uma única
+
+94
+00:07:02.600 --> 00:07:07.360
+operação. Então, nesse caso, ele precisa identificar o retorno de cada uma dessas
+
+95
+00:07:07.360 --> 00:07:11.560
+operações. É por isso que nós temos que referenciar SaveCategory, para nós
+
+96
+00:07:11.560 --> 00:07:16.720
+vermos o resultado desse SaveCategory. Se nós tivéssemos uma outra mutação, nós
+
+97
+00:07:16.720 --> 00:07:19.840
+íamos se referenciar pelo nome dessa outra mutação, que na verdade seria uma
+
+98
+00:07:19.840 --> 00:07:23.480
+outra operação, tá? Considerando que todo esse contexto é de uma única mutação,
+
+99
+00:07:23.480 --> 00:07:27.640
+nós referenciaríamos o nome dessa operação específica, para que a gente
+
+100
+00:07:27.640 --> 00:07:32.160
+consiga acessar os fields, as propriedades retornadas por essa
+
+101
+00:07:32.160 --> 00:07:37.640
+operação, tá? Então, vamos lá. Data.SaveCategory, aí aqui sim, nós vamos ter
+
+102
+00:07:37.640 --> 00:07:41.280
+cada uma das nossas propriedades. CreatedAt, Description, e assim por
+
+103
+00:07:41.280 --> 00:07:46.600
+diante, tá? Então, vamos aqui, colocar simplesmente um... Antes disso, né? Antes
+
+104
+00:07:46.600 --> 00:07:50.880
+disso, vamos, vamos instalar o Fluent Assertions aqui, para nós não termos
+
+105
+00:07:51.000 --> 00:07:55.400
+mais esse erro. Vamos pegar os nossos projetos de teste de integração. Deixa eu
+
+106
+00:07:55.400 --> 00:08:00.640
+remover essa linha em branco. Fluent Assertions, beleza. Vamos voltar aqui no
+
+107
+00:08:00.640 --> 00:08:07.280
+nosso projeto de testes em Swing. Adicionar esse cara aqui dentro. Opa, eu não
+
+108
+00:08:07.280 --> 00:08:14.800
+copiei? Não copiei. Então, vamos lá de novo. IntegrationTests, Fluent Assertions,
+
+109
+00:08:14.800 --> 00:08:20.000
+beleza. Agora foi. Agora vamos aos nossos projetos de testes em Swing.
+
+110
+00:08:20.120 --> 00:08:26.840
+Perfeito. E agora, nós vamos conseguir importar o Fluent Assertions. Beleza.
+
+111
+00:08:26.840 --> 00:08:31.760
+Using Fluent Assertions. Nós temos aqui já todas as verificações. Esse CreatedAt
+
+112
+00:08:31.760 --> 00:08:39.040
+aqui, nós estamos com um problema, porque o nosso input, ele é um DataTimeOffset,
+
+113
+00:08:39.040 --> 00:08:44.960
+que é o tipo de dados que o Strawberry Shake utiliza quando ele cria os
+
+114
+00:08:44.960 --> 00:08:49.560
+nossos inputs. Ele vê um tipo DataType, aqui para dentro do input, ele vai
+
+115
+00:08:49.560 --> 00:08:54.960
+usar o tipo DataTimeOffset. Aqui nós vamos precisar transformar ele em
+
+116
+00:08:54.960 --> 00:08:59.400
+DateTime. Nós simplesmente fazemos isso, DateTime. Agora vamos alterar o nosso
+
+117
+00:08:59.400 --> 00:09:04.160
+output. Conforme eu expliquei, nós temos o Data e depois nós temos o SaveCategory.
+
+118
+00:09:04.160 --> 00:09:10.040
+Vamos colocar um ponto de interrogação aqui para garantir, não para garantir, mas
+
+119
+00:09:10.040 --> 00:09:13.960
+para dizer que nós sabemos que esse cara não vai ser nulo. Vamos remover aqui,
+
+120
+00:09:13.960 --> 00:09:18.840
+porque nós não precisamos adicionar novamente. Beleza. Alterado para todos e
+
+121
+00:09:18.880 --> 00:09:22.680
+era isso que nós precisávamos fazer. Então, o nosso primeiro cenário de teste
+
+122
+00:09:22.680 --> 00:09:27.880
+já está concluído. Nós já temos ele funcionando ok. Não funcionando, mas não
+
+123
+00:09:27.880 --> 00:09:31.160
+tem nenhum erro de compilação. Nós não sabemos se ele vai executar com
+
+124
+00:09:31.160 --> 00:09:35.120
+sucesso. Nós esperamos que sim. Agora nós vamos para o cenário em que o input é
+
+125
+00:09:35.120 --> 00:09:39.360
+inválido. Vamos obter de novo um ServiceProvider, porém agora chamando
+
+126
+00:09:39.360 --> 00:09:45.080
+WebAppFactory. Services, nós não precisamos do Mediator. Nós precisamos criar um
+
+127
+00:09:45.080 --> 00:09:49.800
+Mediator. Então, eu vou copiar todo esse input aqui. Vou defini-lo aqui nesse outro
+
+128
+00:09:49.800 --> 00:09:54.560
+caso de teste. Porém, como ele é um cenário de erro, eu vou colocar o nome como uma
+
+129
+00:09:54.560 --> 00:09:59.720
+String vazia. Beleza. A mensagem que nós esperamos receber é exatamente a mesma
+
+130
+00:09:59.720 --> 00:10:03.960
+mensagem. E aqui, ao invés de nós chamarmos o Mediator, nós vamos chamar de novo o
+
+131
+00:10:03.960 --> 00:10:09.040
+Client do GraphQL. Então, eu vou copiar toda essa chamada aqui. Nós não precisamos ter
+
+132
+00:10:09.040 --> 00:10:12.760
+uma Action, porque ele não vai retornar uma exceção. Nós precisamos verificar se
+
+133
+00:10:12.760 --> 00:10:17.560
+temos um erro acessando o nosso Output. E como nós vamos fazer isso? Simples, né?
+
+134
+00:10:17.560 --> 00:10:24.640
+Deixa eu remover aqui essa parte aqui. Beleza. Nós vamos até Output.Data que
+
+135
+00:10:24.640 --> 00:10:29.880
+agora ele deve ser nulo. Então, quando nós temos um erro, nós não vamos ter nada no
+
+136
+00:10:29.880 --> 00:10:35.880
+Data. Nós vamos ter ali um Data como sendo nulo. Porém, nós vamos ter informações na
+
+137
+00:10:35.880 --> 00:10:41.920
+propriedade de Errors, tá? Então, nós vamos colocar aqui que o Errors should,
+
+138
+00:10:41.920 --> 00:10:48.320
+já tinha o should, be, not, not be null or empty, tá?
+
+139
+00:10:48.320 --> 00:10:54.960
+Acho que nós não precisamos colocar isso, not be null, not be empty somente. Beleza. E nós
+
+140
+00:10:54.960 --> 00:10:59.680
+vamos agora verificar se essa propriedade de Erros aqui possui um erro com
+
+141
+00:10:59.680 --> 00:11:05.240
+essa mensagem que nós esperamos, tá? Então, vamos lá. Output, Errors, Single, nós esperamos um
+
+142
+00:11:05.240 --> 00:11:10.640
+erro. Message deve ser exatamente expected message. E agora nós estamos
+
+143
+00:11:10.640 --> 00:11:16.440
+consultando esse documento aqui lá no Elasticsearch, a partir do ID que nós
+
+144
+00:11:16.440 --> 00:11:20.560
+criamos. E nós não devemos encontrar esse cara, tá? Ele não deve ser persistido lá no
+
+145
+00:11:20.560 --> 00:11:24.840
+Elasticsearch. Beleza. Vamos salvar. Nós já temos aqui o nosso cenário, os dois
+
+146
+00:11:24.840 --> 00:11:28.440
+cenários de teste, né? Desenvolvidos, concluídos com sucesso. Vamos remover
+
+147
+00:11:28.440 --> 00:11:32.720
+esses usens. Porém, nós precisamos de alguns ajustes. Não aqui dentro, porém na
+
+148
+00:11:33.320 --> 00:11:37.280
+Sempre que nós vamos salvar, ou sempre que nós vamos executar os nossos testes, é
+
+149
+00:11:37.280 --> 00:11:41.040
+preciso que nós já tenhamos o índice de categoria criado, assim como nós fizemos
+
+150
+00:11:41.040 --> 00:11:45.200
+para os casos de testes de integração. Ao finalizar o cenário, nós precisamos que
+
+151
+00:11:45.200 --> 00:11:49.760
+todos os registros que possam ter sido salvos ali no Elasticsearch sejam
+
+152
+00:11:49.760 --> 00:11:53.560
+excluídos, tá? Para que quando o próximo cenário for executado, não haja nenhum
+
+153
+00:11:53.560 --> 00:11:58.680
+registro lá dentro e nós tenhamos o nosso Elasticsearch no seu estado original.
+
+154
+00:11:58.680 --> 00:12:02.360
+Além disso, quando todos os testes terminarem de ser executados, nós
+
+155
+00:12:02.360 --> 00:12:06.920
+precisamos que o índice de categoria seja excluído, tá? E tudo isso nós vamos
+
+156
+00:12:06.920 --> 00:12:11.360
+fazer da mesma forma como nós fizemos para os nossos testes de integração.
+
+157
+00:12:11.360 --> 00:12:15.440
+Então, vamos lá. Vamos navegar até o projeto de testes de integração.
+
+158
+00:12:15.440 --> 00:12:19.920
+Vamos até a pasta common e nós temos aqui o category test fixture, que possui o
+
+159
+00:12:19.920 --> 00:12:24.520
+método createCategoryIndex, assim que nós vamos copiar. Nós não vamos copiar
+
+160
+00:12:24.520 --> 00:12:29.280
+esses caras aqui que geram essa massa de teste pra nós, tá? Nós vamos fazer isso
+
+161
+00:12:29.280 --> 00:12:33.360
+nas próximas aulas, a partir de uma refatoração interessante que nós faremos.
+
+162
+00:12:33.360 --> 00:12:37.800
+Beleza? Nós vamos até a nossa fixture, vamos colocar aqui dentro esse método que
+
+163
+00:12:37.800 --> 00:12:43.080
+nós acabamos de copiar. Vamos acessar aqui o nosso services a partir do
+
+164
+00:12:43.080 --> 00:12:48.160
+webappfactory.services. Beleza? Nós vamos importar também o
+
+165
+00:12:48.160 --> 00:12:52.440
+using do category model que está lá no nosso projeto de infraestrutura e nós já
+
+166
+00:12:52.440 --> 00:12:57.000
+não temos mais nenhum problema com esse método. Vamos chamá-lo aqui o construtor
+
+167
+00:12:57.000 --> 00:13:02.760
+do category test fixture, tá? Beleza? GetResult. Lembrando que o lifecycle desse
+
+168
+00:13:02.760 --> 00:13:08.800
+cara aqui, ele vai ser instanciado no momento em que o primeiro
+
+169
+00:13:08.800 --> 00:13:13.320
+teste começar a ser executado e ele terá o seu dispose no momento em que
+
+170
+00:13:13.320 --> 00:13:17.400
+todos os testes forem executados, porque nós estamos falando de uma collection
+
+171
+00:13:17.400 --> 00:13:21.120
+fixture, tá? Inclusive, nós precisamos até criar aqui a nossa collection
+
+172
+00:13:21.120 --> 00:13:24.960
+definition. Então, vamos lá. Deixa eu pegar aqui a definição da nossa collection
+
+173
+00:13:24.960 --> 00:13:29.480
+para a gente colocar aqui dentro. Deixa eu pegar de algum outro caso de
+
+174
+00:13:29.480 --> 00:13:34.440
+teste, deixa eu pegar desse cara aqui. Beleza? Vamos só copiar aqui o nome
+
+175
+00:13:34.440 --> 00:13:37.000
+certinho.
+
+176
+00:13:38.000 --> 00:13:43.720
+Perfeito. Agora só o nome da classe, né?
+
+177
+00:13:43.720 --> 00:13:47.920
+Beleza? Nós já temos agora aqui a nossa collection fixture com a nossa collection
+
+178
+00:13:47.920 --> 00:13:52.080
+definition. Agora vai funcionar direitinho os nossos testes de acordo com o
+
+179
+00:13:52.080 --> 00:13:55.840
+lifecycle que eu já comentei para você. Então, sempre que forem iniciados os
+
+180
+00:13:55.840 --> 00:13:59.320
+testes, vai ser criado um índice de categoria e somente uma vez. Não será para cada
+
+181
+00:13:59.320 --> 00:14:03.160
+cenário, mas será para todos os cenários das classes que estão
+
+182
+00:14:03.160 --> 00:14:08.160
+referenciando ou que pertencem à mesma collection fixture. Beleza? É preciso que
+
+183
+00:14:08.160 --> 00:14:12.800
+fique bem claro. Uma outra coisa que nós precisamos fazer também, vamos voltar
+
+184
+00:14:12.800 --> 00:14:16.200
+aqui nessa categoria test fixture dos testes de integração, é ter esses
+
+185
+00:14:16.200 --> 00:14:19.920
+métodos, deixa eu só formatar aqui que está desformatado, né? É ter esses
+
+186
+00:14:19.920 --> 00:14:24.680
+métodos aqui deleteAll, que vai excluir todos os documentos do nosso índice de
+
+187
+00:14:24.680 --> 00:14:27.960
+categoria, tá? Nós referenciamos essa parte do
+
+188
+00:14:27.960 --> 00:14:32.760
+categoryModel, dessa forma o nosso cliente sabe qual é o índice que ele
+
+189
+00:14:32.760 --> 00:14:37.560
+utilizará para performar essa query. Nós retornamos todos os documentos
+
+190
+00:14:37.560 --> 00:14:41.920
+desse índice e depois nós excluímos eles, tá? E nós vamos ter também um
+
+191
+00:14:41.920 --> 00:14:46.440
+dispose aqui, que faz o delete do índice. Então, para cada cenário nós vamos
+
+192
+00:14:46.440 --> 00:14:50.560
+excluir todos os documentos, porém ao final de todos os cenários, quando der
+
+193
+00:14:50.560 --> 00:14:55.840
+dispose na nossa fixture, nós vamos excluir o índice de fato. Então, eu vou copiar
+
+194
+00:14:55.840 --> 00:15:00.200
+esses dois métodos, vamos voltar aqui, vamos adicionar os
+
+195
+00:15:00.200 --> 00:15:05.680
+métodos nessa mesma fixture, vamos só referenciar certinho aqui o nosso
+
+196
+00:15:05.680 --> 00:15:11.440
+serviceProvider, beleza? ServiceProvider, vamos importar os usings que nós
+
+197
+00:15:11.440 --> 00:15:17.960
+precisamos importar, e beleza, né? Nós já temos esses dois métodos aqui que
+
+198
+00:15:17.960 --> 00:15:22.440
+vamos ajudar aí com esse cenário que nós desejamos de exclusão de índice de
+
+199
+00:15:22.440 --> 00:15:26.920
+documentos. Agora nós precisamos colocar o disposable aqui, né? Então, o nosso método
+
+200
+00:15:26.920 --> 00:15:31.080
+dispose não será chamado. Nós vamos voltar na nossa classe de
+
+201
+00:15:31.080 --> 00:15:36.400
+testes e nós, bom, agora nós já não temos mais um problema, né? Nós copiamos esse
+
+202
+00:15:36.400 --> 00:15:40.800
+método dispose lá do saveCategory dos testes de
+
+203
+00:15:40.800 --> 00:15:45.480
+integração e esse cara, ele chama o deleteAll que está lá na nossa fixture que
+
+204
+00:15:45.480 --> 00:15:50.000
+exclui todos os documentos do índice. Então, é isso, eu acho que é isso, não tem
+
+205
+00:15:50.000 --> 00:15:53.840
+mais nada que eu precisava fazer. Na verdade, tem um único ponto, tá?
+
+206
+00:15:53.840 --> 00:15:59.880
+Nós vamos precisar criar um AppSettings aqui para esse environment de
+
+207
+00:15:59.880 --> 00:16:05.960
+integration tests. Para isso, eu vou até a nossa fixture, não, eu acho que até, deixa eu
+
+208
+00:16:05.960 --> 00:16:09.280
+fechar aqui o projeto de teste de integração para não confundir,
+
+209
+00:16:09.280 --> 00:16:14.160
+eu vou até a pasta Base, vou até a pasta Custom Web Application Factory e eu vou
+
+210
+00:16:14.160 --> 00:16:18.320
+pegar aqui o nome do environment que nós definimos. Nós precisamos utilizá-lo
+
+211
+00:16:18.320 --> 00:16:27.040
+para referenciar aqui no nome do arquivo AppSettings, beleza? Vamos ajustar, perfeito.
+
+212
+00:16:27.040 --> 00:16:32.500
+Vamos só remover esse login aqui que nós não precisamos. Aqui nós vamos trocar
+
+213
+00:16:32.500 --> 00:16:36.240
+Elasticsearch por localhost, porque nós não estamos rodando dentro de um
+
+214
+00:16:36.240 --> 00:16:43.960
+container, nós vamos colocar a porta 9200, tá? E essa daqui é o URL do container
+
+215
+00:16:43.960 --> 00:16:47.760
+que nós estamos rodando o Elasticsearch para os testes manuais. Nós vamos
+
+216
+00:16:47.760 --> 00:16:51.520
+continuar utilizando ele por enquanto, nesse momento, nessa aula, porém nós
+
+217
+00:16:51.520 --> 00:16:55.640
+vamos alterar, nós vamos ter um outro docker-compose somente para os testes
+
+218
+00:16:55.640 --> 00:17:00.120
+end-to-end que vai rodar em uma outra porta para que não haja confusão, beleza?
+
+219
+00:17:00.120 --> 00:17:07.720
+Então, eu já tenho aqui corretamente definido o nosso arquivo de AppSettings, beleza?
+
+220
+00:17:07.720 --> 00:17:11.520
+E eu acho que agora nós já podemos executar, tá? Caso você tenha criado o
+
+221
+00:17:11.520 --> 00:17:16.440
+índice de categorias no seu Elasticsearch, você vai precisar excluir ele, é só dar um
+
+222
+00:17:16.440 --> 00:17:21.040
+Delete Categories e pronto, porque aqui nos nossos testes esse índice será
+
+223
+00:17:21.040 --> 00:17:25.640
+criado pelos próprios testes, tá? Então vamos lá, vamos até o teste Explorer, nós já
+
+224
+00:17:25.640 --> 00:17:29.800
+temos aqui os nossos testes aparecendo, vamos executá-los para ver se nós vamos
+
+225
+00:17:29.800 --> 00:17:34.400
+ter algum problema ou se eles vão ser executados com sucesso.
+
+226
+00:17:34.600 --> 00:17:40.080
+Vamos aguardar, geralmente costuma demorar um pouquinho mesmo.
+
+227
+00:17:44.920 --> 00:17:49.560
+Perfeito, os nossos testes já executaram e eles executaram com sucesso.
+
+228
+00:17:49.560 --> 00:17:52.760
+Então, o nosso SafeCategory está funcionando, porém eu acredito que você tenha
+
+229
+00:17:52.760 --> 00:17:56.760
+percebido que tem muito espaço para refutoração, muito espaço para melhora, tá?
+
+230
+00:17:57.160 --> 00:18:01.480
+Em algumas aulas anteriores, eu acho que de capítulos anteriores, sessões
+
+231
+00:18:01.480 --> 00:18:05.800
+anteriores, eu mencionei que não seria muito legal nós termos ali algum
+
+232
+00:18:05.800 --> 00:18:09.480
+fixture compartilhado ou um projeto compartilhado de teste, porque nós
+
+233
+00:18:09.480 --> 00:18:15.440
+teríamos um certo acoplamento, né? Porém, eu acho que esse trade-off, ele já passa a
+
+234
+00:18:15.440 --> 00:18:20.160
+não fazer tanto sentido para o estágio que nós estamos chegando. Os nossos testes
+
+235
+00:18:20.160 --> 00:18:25.280
+de integração, eles são muito semelhantes aos testes end-to-end, tá? Então eu acho
+
+236
+00:18:25.280 --> 00:18:28.240
+que nós estamos num ponto em que faz sentido nós termos um projeto
+
+237
+00:18:28.240 --> 00:18:34.000
+compartilhado sim, para nós termos os métodos para criar os índices lá no
+
+238
+00:18:34.000 --> 00:18:39.480
+Elasticsearch, ou os métodos para gerar os dados de teste, né? Nós termos ali
+
+239
+00:18:39.480 --> 00:18:44.000
+algumas classes de DataGenerator, para nós não precisarmos ficar sempre
+
+240
+00:18:44.000 --> 00:18:48.680
+copiando de um lado para outro, tá? Nós vamos ter aí esse certo acoplamento
+
+241
+00:18:48.680 --> 00:18:52.960
+entre os testes de integração e os testes end-to-end, porém eu acho que
+
+242
+00:18:52.960 --> 00:18:57.840
+esse sentido já faz sentido, já compensa nós termos esse trade-off, tá? Porque
+
+243
+00:18:57.840 --> 00:19:01.560
+imagina que nós vamos alterar um dos nossos índices, por exemplo, índice de
+
+244
+00:19:01.560 --> 00:19:05.840
+categoria, nós vamos ter que alterar em dois lugares, e isso não vai ficar muito
+
+245
+00:19:05.840 --> 00:19:10.400
+legal. Então eu acho que ter um projeto compartilhado vai nos ajudar, nós vamos
+
+246
+00:19:10.400 --> 00:19:14.880
+tentar fazer isso de uma forma que seja mais natural e que não traga tantos
+
+247
+00:19:14.880 --> 00:19:18.480
+problemas, ou que não traga nenhum problema, né? Mais adiante, à medida que o
+
+248
+00:19:18.480 --> 00:19:22.120
+nosso projeto cresça. Então eu espero que você esteja animado, vejo você na nossa
+

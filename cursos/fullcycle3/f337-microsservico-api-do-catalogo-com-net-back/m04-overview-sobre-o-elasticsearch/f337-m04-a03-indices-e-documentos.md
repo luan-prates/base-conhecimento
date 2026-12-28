@@ -1,0 +1,37 @@
+---
+tipo: aula
+curso: "Full Cycle 3.0"
+disciplina: "Microsserviço: API do Catálogo com .Net ( Back-end )"
+modulo: "Overview sobre o ElasticSearch"
+aula: 3
+titulo: "Índices e documentos"
+duracao: "06:58"
+status: transcrita
+conteudo_id: 11450
+video_id: "247c0743-eb2a-4f62-86a8-8e0e9568ef7d"
+temas: []
+---
+
+# Índices e documentos
+
+[Full Cycle 3.0](../../00-full-cycle-3.md) › [Microsserviço: API do Catálogo com .Net ( Back-end )](../f337-microsservico-api-do-catalogo-com-net-back.md) › [Overview sobre o ElasticSearch](f337-m04-overview-sobre-o-elasticsearch.md)
+
+← [Componentes do ElasticSearch](../m04-overview-sobre-o-elasticsearch/f337-m04-a02-componentes-do-elasticsearch.md) · [Subindo o ElasticSearch no docker](../m04-overview-sobre-o-elasticsearch/f337-m04-a04-subindo-o-elasticsearch-no-docker.md) →
+
+## Transcrição
+
+**[00:00]** Olá, seja muito bem-vindo a mais uma aula aqui do nosso curso, e na aula de hoje nós iremos falar sobre os índices invertidos, que são na verdade a razão pela qual o Elasticsearch é uma ferramenta tão poderosa para trabalhar com busca de texto. Mas para que a gente consiga entender, eu imagino que você já tem um conhecimento bastante avançado de bancos de dados relacionais, então com certeza você já sabe como funciona um índice de um banco de dados relacional, então nós vamos tentar modelar aqui um cenário hipotético em um banco de dados relacional para que depois a gente consiga entender como esse cenário pode ser muito mais performático utilizando o Elasticsearch, beleza? Imagino que nós temos um banco de dados relacional com uma tabela que possui o campo document, e esse campo ele será utilizado em várias pesquisas, em várias buscas, e as informações que nós vamos salvar neste campo são ilustradas aqui nesses documentos que nós temos aqui do lado esquerdo dessa imagem, nós vamos ter informações como essas aqui, informações como o do documento 1, documento 2 e documento 3, então é um texto, um texto simples.
+
+**[01:07]** E bom, a primeira ideia que nós temos para termos uma busca performática neste campo é criar um índice, seria aí eu acho que a primeira iniciativa que nós teríamos, e bom, nós criamos um índice, e um índice num banco de dados relacional nada mais é do que pegar cada uma das entradas, cada um dos registros, pegar a informação daquele campo indexado, criar uma entrada lá no índice e apontar para o registro ou os registros que possuem aquele valor, então nós teremos aqui todo esse texto como sendo uma única entrada dentro do nosso índice apontando para o documento 1, nós teremos também o texto do documento 2 como sendo uma única entrada no nosso índice apontando para onde está salvo o registro 2 ou o documento 2, e a mesma coisa para o documento 3, beleza.
+
+**[01:57]** Caso a gente queira fazer uma busca pelo texto completo, da forma como está aqui, vai funcionar perfeitamente, nós teremos aí uma busca bastante rápida, bastante performática, sem nenhum problema. O problema acontece quando a gente deseja fazer uma busca aproximada, uma busca por palavras chaves, então imagina que eu queira simplesmente pesquisar os registros em que no campo document nós tenhamos bright, as palavras bright, e breezy, essas são as duas palavras que eu quero buscar, nesse caso o banco de dados relacional teria que percorrer o índice inteiro e verificar em cada uma das entradas do índice se aquele texto possui aqueles dois termos pesquisados, então a gente já consegue ver que vai ser uma busca extremamente ineficiente, e não é isso que a gente quer, e aqui nós conseguimos resolver esse problema com os índices invertidos dentro do Elasticsearch, certo, no índice invertido nós temos uma indexação para cada termo de cada um dos documentos, e cada um dos termos aponta para os documentos que possuem aquele termo específico, então nós podemos ver aqui que a primeira entrada dentro do nosso índice invertido é o termo best, observe também que os termos estão ordenados, dessa forma nós temos uma busca bem rápida, o primeiro termo é o termo best, que aponta para o documento 2, isso significa que simplesmente o documento 2 possui a palavra best, já a palavra blue, ela está presente tanto no documento 1, quanto no documento 3, então no exemplo que eu dei, caso nós precisemos
+
+**[03:42]** buscar pelos documentos que possuem bright e breezy, basta nós verificarmos aqui o termo bright, que é o termo de ID 3, que aponta para os documentos 1 e 3, e também o termo breezy que aponta para 1, e aí basta nós fazermos a interseção entre esses dois conjuntos, que irão se tornar simplesmente o documento 1, e nós podemos ver aqui que nós teremos uma busca extremamente mais eficiente, certo? Um outro conceito bastante importante é o conceito de stop word list, que são as palavras que não fazem muito sentido, que não dão tanto significado para a nossa busca, que são por exemplo, artigos, preposições, alguns adverbios, e algumas coisas que estão ali simplesmente para conectar os termos, algumas particularidades de cada linguagem e assim por diante, nós temos aqui, por exemplo, o artigo A, que em inglês é 1, o E, não sei se é preposição, adverbio, enfim, mas a palavra E, que seria winds em inglês, around, e assim por diante, são palavras que não dizem muita coisa sobre o que nós queremos buscar, já palavras como por exemplo, butterfly, bright, blue, breeze, são palavras interessantes, que fazem sentido de fato na busca que nós estamos fazendo, beleza?
+
+**[05:01]** As palavras da stop word list, elas são ignoradas, elas não são indexadas, elas simplesmente não tem nenhum sentido, nenhum significado para dentro da nossa busca, dentro do Elasticsearch, lembrando, quando nós estamos falando sobre campos para full text search, porque nós temos diferentes tipos de campos, que são um pouco mais simples, mas a ideia mesmo do Elasticsearch, que de fato traz benefício, é esse tipo de indexação aqui, vocês podem verificar isso também, fazer busca, fazer pesquisas, utilizando o Lucene Inverted Index, esse tipo de índice invertido é chamado de Lucene, a ideia geral da indexação é essa, na verdade o Elasticsearch não indexa exatamente os termos como eles estão nos documentos, ele é algo mais próximo a esse cenário aqui, esse cenário onde nós temos aqui nesse exemplo a palavra consignment, que seria um substantivo, nós temos o consignment, e aqui ele salva no índice invertido como consign, que seria a base, que seria ali o termo mais básico, a variação mais básica desse termo, dessa forma ele consegue fazer um match, quando nós buscarmos por consignment, ou simplesmente por consign, ou por consigns no plural, ou quando o verbo estiver sendo conjugado, em uma diferente forma conjugal, então nós temos aqui essas variações, que nos permitem fazer buscas ainda mais aprimoradas, mas eu acho que a ideia básica é isso, ele pega um termo, ele tokeniza, esse processo é chamado de tokenização, salva no índice invertido, apontando para o documento que possui aquele
+
+**[06:45]** termo. E é isso, é assim que o Elasticsearch funciona, de uma forma mais geral, de uma forma mais ampla, mas eu acho que já é o suficiente para nós passarmos para a implementação. Portanto, vejo você na próxima aula.
+
+---
+
+← [Componentes do ElasticSearch](../m04-overview-sobre-o-elasticsearch/f337-m04-a02-componentes-do-elasticsearch.md) · [Subindo o ElasticSearch no docker](../m04-overview-sobre-o-elasticsearch/f337-m04-a04-subindo-o-elasticsearch-no-docker.md) →

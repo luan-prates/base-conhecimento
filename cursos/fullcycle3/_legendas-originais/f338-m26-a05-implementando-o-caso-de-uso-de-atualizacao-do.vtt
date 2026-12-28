@@ -1,0 +1,402 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.680
+Então, agora a gente vai implementar o nosso use case de update de vídeo e, obviamente,
+
+2
+00:00:05.680 --> 00:00:09.880
+fazer ele passar pelos testes, pegar os eventuais bugs que ainda tem, e eu sei que tem.
+
+3
+00:00:09.880 --> 00:00:15.000
+Então, a primeira coisa que tem aqui, olha, a própria definição de como a gente está
+
+4
+00:00:15.000 --> 00:00:21.680
+trabalhando em tudo, os nossos testes, é criar um metaseq, e no metaseq a gente já
+
+5
+00:00:21.680 --> 00:00:24.480
+definiu qual que é o DTO de entrada e qual que é o DTO de saída.
+
+6
+00:00:24.480 --> 00:00:29.440
+Então, o primeiro ponto é fazer passar por este teste, então, pra isso, temos que definir
+
+7
+00:00:29.440 --> 00:00:33.720
+através daquilo que a gente fez no nosso teste, seguindo o ciclo de TDD, o metaseq.
+
+8
+00:00:33.720 --> 00:00:36.320
+Então, vamos criar aqui o nosso metaseq.
+
+9
+00:00:36.320 --> 00:00:45.600
+Então, o metaseq, a entrada vai ser o nosso DTO de entrada, que é este DTO que a gente
+
+10
+00:00:45.600 --> 00:00:51.640
+mockou aqui, olha, este cara, inclusive, este mock aqui a gente tem que atualizar as propriedades
+
+11
+00:00:51.640 --> 00:00:56.600
+dele, não vai dar um erro em algum momento, o nome do parâmetro, inclusive, a gente definiu
+
+12
+00:00:56.600 --> 00:01:09.880
+no próprio teste, que vai ser input, então, tem que deixar aqui, input, com typescript,
+
+13
+00:01:09.880 --> 00:01:22.320
+vai estar no nosso DTO, perfeito, então, a gente definiu o nome do parâmetro input,
+
+14
+00:01:22.320 --> 00:01:30.560
+e a saída vai ser um update, output, videoDTO, beleza, a assinatura do método agora tá ok.
+
+15
+00:01:30.560 --> 00:01:44.800
+Vou apertando assim pra ficar mais organizadinho, a entrada tá ok e a saída tá ok.
+
+16
+00:01:45.800 --> 00:01:54.440
+Deixa eu abrir com o nosso de criação, porque muita coisinha vai ser igual, aqui tá dando
+
+17
+00:01:54.440 --> 00:01:58.800
+erro porque, no caso, a entidade tá retornando a própria ente, mas estes métodos existem,
+
+18
+00:01:58.800 --> 00:02:04.680
+não se preocupa não, está ok, é um alert do próprio DHPMyAdmin, deixa eu recoperar
+
+19
+00:02:04.680 --> 00:02:23.160
+esse output, beleza, nosso output aqui, a diferença é que o output retorna um createOutputVideoDTO,
+
+20
+00:02:23.160 --> 00:02:29.160
+no caso, updateOutputVideoDTO, retornando todas as informações, lembrando que, nesse
+
+21
+00:02:29.160 --> 00:02:33.160
+caso, a gente está trabalhando com upload de arquivos, por isso, a gente está retornando
+
+22
+00:02:33.160 --> 00:02:37.680
+essas informações, caso contrário, a gente não retornaria isso, é importante entender
+
+23
+00:02:37.680 --> 00:02:38.680
+isso.
+
+24
+00:02:38.680 --> 00:02:46.440
+Beleza, então agora aqui, eu retorno o nosso output, mas antes de continuar, vou copiar
+
+25
+00:02:46.440 --> 00:02:50.440
+aqui o exec, exatamente como ele está, mas tem alguns pontos que a gente tem que se atentar.
+
+26
+00:02:50.440 --> 00:02:57.720
+Primeiro, isso aqui a gente é valida pelo próprio teste, tem que validar os inputs,
+
+27
+00:02:57.720 --> 00:03:02.080
+ou seja, validar as categorias, gêneros, etc, para verificar se esses valores que entrou
+
+28
+00:03:02.080 --> 00:03:08.600
+realmente existem no banco, por exemplo, recebi 4 IDs de categorias, é nesse momento,
+
+29
+00:03:08.600 --> 00:03:12.400
+já tem essa lógica implementada aqui, nosso ValidateAllIDs, ele vai lá no repositório
+
+30
+00:03:12.400 --> 00:03:17.800
+de categorias, por exemplo, e verifica se existem realmente esses 4 registros, se retornou
+
+31
+00:03:17.800 --> 00:03:23.000
+os 4, beleza, está tudo certo, se não retornou os 4, ele já instaura um exception e um not
+
+32
+00:03:23.000 --> 00:03:28.960
+found aqui, porque realmente alguma coisa errada não está certa, é que esse processo
+
+33
+00:03:28.960 --> 00:03:33.520
+da criação de entidade muda um pouco, porque a gente não vai criar uma entidade nova que
+
+34
+00:03:33.520 --> 00:03:39.360
+desse jeito aqui, no nosso CreateEntity, utiliza o nosso Builder, está errado, por que está
+
+35
+00:03:39.360 --> 00:03:40.360
+errado?
+
+36
+00:03:40.360 --> 00:03:47.800
+Porque está criando uma nova entidade, no caso, eu vou, a gente até tem esse nosso
+
+37
+00:03:47.800 --> 00:03:52.800
+Builder aqui, o nosso CreateEntity, no nosso Builder de edição, onde ele já cria passando
+
+38
+00:03:52.800 --> 00:04:01.120
+o ID e o CreateAt, beleza, ok, ele vai atender a gente em muitos casos, mas, mas, mas, uma
+
+39
+00:04:01.120 --> 00:04:04.880
+coisinha importante que muda aqui, inclusive se você olhar nos próprios outros use cases
+
+40
+00:04:04.880 --> 00:04:10.720
+de edição, eu não vou simplesmente pegar os dados que vêm do input e criar uma entidade
+
+41
+00:04:10.720 --> 00:04:15.720
+com esses dados que vêm do input, porque eu preciso pegar o que está no meu banco,
+
+42
+00:04:15.720 --> 00:04:20.960
+então logo, esses dados não vêm do input, esses dados eu já tenho pronto, então qual
+
+43
+00:04:20.960 --> 00:04:21.960
+que é a dinâmica?
+
+44
+00:04:21.960 --> 00:04:27.440
+Aqui no nosso próprio Builder, eu posso testar esse nosso Create, para criar uma entidade
+
+45
+00:04:27.440 --> 00:04:33.080
+que já existe, está lindo, está ok, é exatamente isso que eu preciso, e eu posso criar um novo
+
+46
+00:04:33.080 --> 00:04:44.200
+método aqui, chamado SetEntity, como o próprio nome já diz, ela vai basicamente setar uma
+
+47
+00:04:44.200 --> 00:04:47.640
+entidade, ou seja, eu peguei uma entidade, a gente vai lá no banco, recupera a entidade,
+
+48
+00:04:47.640 --> 00:04:51.600
+ou seja, através da camada de repositório, peguei essa entidade, aí eu tenho ela, aí
+
+49
+00:04:51.600 --> 00:04:55.120
+eu jogo ela para o meu Builder, porque aí com o Builder eu consigo continuar o mesmo
+
+50
+00:04:55.120 --> 00:05:00.440
+processo que a gente já tem, ou seja, eu consigo aproveitar aquilo que a gente já tem do Builder,
+
+51
+00:05:00.440 --> 00:05:04.520
+por isso que é legal você ter vários Builders, porque aqui a gente tem um Builder para edição,
+
+52
+00:05:04.520 --> 00:05:09.200
+que tem um papel muito específico, inclusive com mais ações, e você tem um Builder para
+
+53
+00:05:09.200 --> 00:05:19.640
+criação, então aqui eu vou receber uma Entity, e aqui ao invés de criar uma NewEntity,
+
+54
+00:05:19.640 --> 00:05:26.880
+eu já tenho entidade, então eu faço simplesmente DisEntity, DisEntity, recebe a Entity, recebi
+
+55
+00:05:26.880 --> 00:05:32.680
+como parâmetro, e com isso eu consigo utilizar tudo o que a gente tem nesse nosso Builder,
+
+56
+00:05:32.680 --> 00:05:37.920
+que no caso é esse Builder aqui que eu simplesmente fiz com a extensão, então eu consigo adicionar
+
+57
+00:05:37.960 --> 00:05:43.160
+a mídia, eu consigo adicionar o trailer, sempre repetir esse código, adicionar Thumb, adicionar
+
+58
+00:05:43.160 --> 00:05:49.240
+Banner, ou seja, todas as operações para a construção da nossa entidade de vídeo continuam
+
+59
+00:05:49.240 --> 00:05:55.120
+da mesma forma, porém a gente tem uma dinâmica diferente. Então beleza, agora a gente já sabe
+
+60
+00:05:55.120 --> 00:05:59.200
+que não vai utilizar mais esse Create, então onde eu recupero a entidade? No repositório,
+
+61
+00:05:59.920 --> 00:06:08.200
+eu pego esse repositório, que a gente injetou no construtor do nosso Base, lá vai ter um método
+
+62
+00:06:08.200 --> 00:06:16.600
+FindById, onde eu vou passar o ID, onde esse ID está aqui no nosso InputId, isso que me retorna a
+
+63
+00:06:16.600 --> 00:06:24.800
+entidade. E agora para o meu Builder, eu não preciso criar uma entidade do zero, no caso não estou
+
+64
+00:06:24.800 --> 00:06:28.880
+passando a entidade do zero, eu estou passando a entidade que existe, mas eu não preciso passar no
+
+65
+00:06:28.880 --> 00:06:36.040
+Input, agora eu passo as que realmente existem. Então para isso, eu passo aqui o nosso SetEntity,
+
+66
+00:06:37.440 --> 00:06:43.840
+o Builder é SetEntity, passa na minha entidade, aqui está dando, deixa eu ver se o nome está certinho,
+
+67
+00:06:44.840 --> 00:06:54.440
+está certinho, ela é só um alias mesmo do SetEntity, aqui está ok. Beleza, então passei para o meu Builder,
+
+68
+00:06:54.440 --> 00:07:02.440
+porque no caso aqui ele pega a interface, olha aqui, ele pega a própria interface, e a interface ela não
+
+69
+00:07:02.440 --> 00:07:07.040
+tem esse método SetEntity, então por isso ele não entende que esse SetEntity existe, porque eu não defini
+
+70
+00:07:07.040 --> 00:07:12.760
+isso na minha interface, então por isso ele está dando esse alias aqui, falando que esse método não
+
+71
+00:07:12.760 --> 00:07:17.160
+entende que ele existe. Então aqui eu encerrei a entidade, a partir desse momento eu tenho entidade no meu Builder,
+
+72
+00:07:17.160 --> 00:07:22.560
+de forma que se eu passo para um DisBuilder, GetEntity, eu tenho entidade, que é justamente a entidade que eu
+
+73
+00:07:22.560 --> 00:07:30.320
+inseri nele. Aqui no repositório eu não vou chamar mais o método Insert, mais o método Update, mas, mas aí está
+
+74
+00:07:30.320 --> 00:07:35.320
+faltando algo aqui importante, eu tenho minha entidade, eu preciso atualizar a entidade com os valores que eu
+
+75
+00:07:35.320 --> 00:07:43.920
+inseri nela, ou seja, os valores do meu Input. Então eu pego o Entity, Update, ainda a gente não implementou o Update
+
+76
+00:07:43.920 --> 00:07:50.320
+na nossa entidade, então nós temos que implementar, e o que eu vou alterar na entidade? O Title, aí eu pego o Input
+
+77
+00:07:50.320 --> 00:08:06.920
+Title, e nós vamos ter que alterar a Description. Tem bastante atenção naqueles pontos que eu já falei, que por exemplo,
+
+78
+00:08:06.920 --> 00:08:12.520
+se eu for alterar aquele Opened, aí eu não estou alterando uma propriedade em si, eu estou alterando o estado da minha
+
+79
+00:08:12.520 --> 00:08:17.320
+entidade, então tem que ter um método para alterar, ou seja, para passar o Opened para True, outro para passar o Opened
+
+80
+00:08:17.320 --> 00:08:25.320
+para False, é importante entender isso. Eu tenho que ir lá na minha entidade e criar esse método Update, deixa eu ver aqui
+
+81
+00:08:25.320 --> 00:08:34.920
+no nosso vídeo, nossa entidade vídeo, beleza, vamos criar aqui o método Update, deixa eu criar ele aqui, depois do construtor.
+
+82
+00:08:34.920 --> 00:08:51.720
+Não esqueço de validar, muito cuidado para não esquecer de validar, depois a gente pode fazer testes unitários, inclusive nesse nosso
+
+83
+00:08:51.720 --> 00:08:58.720
+Entity aqui, melhorar esse teste nele também, para garantir o nosso Update, está funcionando certinho, então aqui no nosso Update,
+
+84
+00:08:59.520 --> 00:09:11.520
+deixa eu já trabalhar aqui, eu vou receber uma String com o Title, e eu vou receber uma String com a Description.
+
+85
+00:09:14.520 --> 00:09:19.520
+Ficou bem simples isso aqui, eu posso deixar na mesma linha, não preciso jogar na linha de baixo não, só se fosse muitos parâmetros.
+
+86
+00:09:20.320 --> 00:09:33.320
+E aqui eu atualizo a nossa entidade, então passo o Title, recebo o novo Title que vem do Input, lembrando que ele já vai validar,
+
+87
+00:09:33.320 --> 00:09:42.320
+e atualizo a Description, perfeito, e aqui eu valido, se tiver algum erro, ele já vai cuspir para mim esse erro.
+
+88
+00:09:43.120 --> 00:09:50.120
+Pronto, a nossa entidade agora já tem o método Update, então passei com o Update, aqui também não estou entendendo porque essa entidade
+
+89
+00:09:50.120 --> 00:09:58.120
+está pegando a própria entidade, porque esse vídeo aqui estende, e a gente não tem Update, por isso está dando um erro,
+
+90
+00:09:58.120 --> 00:10:02.120
+pois ele não conseguiu achar esse método Update, mas esse método Update existe.
+
+91
+00:10:02.920 --> 00:10:10.920
+Beleza, então agora eu tenho a minha entidade atualizada, aí eu pego a minha entidade atualizada, então perceba, eu peguei a entidade que está no banco,
+
+92
+00:10:10.920 --> 00:10:17.920
+pelo ID dela, beleza, exatamente como ela está, atualizei ela a partir da nossa entrada, joguei ela para o meu Builder,
+
+93
+00:10:17.920 --> 00:10:26.920
+aqui no meu Builder, agora no repositório eu já tenho a minha entidade atualizada no Builder, chamo o método Update para atualizar ela no banco também,
+
+94
+00:10:27.720 --> 00:10:37.720
+arrematando os arquivos, ou seja, faço o upload de arquivos, e atualizo a mídia dela, que está lá no Builder, faço o commit,
+
+95
+00:10:37.720 --> 00:10:47.720
+se der errado, eu faço um crawlable, e mando um rollback, e deixo estourar a exceção, perfeito, dando tudo certo também,
+
+96
+00:10:47.720 --> 00:10:54.720
+temos aqui o nosso output, que está pegando o nosso Builder, perfeito, e retorna os dados exatamente como são,
+
+97
+00:10:55.520 --> 00:11:04.520
+então, o nosso vídeo está pronto, tem sim esses alertazinhos aqui, mas estão ok, é simplesmente que a gente está utilizando a ClassPy,
+
+98
+00:11:04.520 --> 00:11:14.520
+a referência da ClassPy, mas no geral está ok, e o que a gente vai fazer na próxima aula é testar e verificar se passou alguma coisa batida,
+
+99
+00:11:14.520 --> 00:11:18.520
+obviamente se eu rodar aqui, vai pegar algum erro, mas o foco de corrigir esses erros é na próxima aula,
+
+100
+00:11:18.520 --> 00:11:26.320
+se eu dar um ctrl alt F, tem uma série de erros, e a gente vai construir na próxima aula, ou seja, resolver esses erros na próxima aula.
+

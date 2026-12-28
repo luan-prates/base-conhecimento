@@ -1,0 +1,53 @@
+---
+tipo: aula
+curso: "Full Cycle 3.0"
+disciplina: "Microsserviço: API do Catálogo com TypeScript ( Back-end )"
+modulo: "Testcontainers"
+aula: 6
+titulo: "Reuso de containers - parte 1"
+duracao: "12:09"
+status: transcrita
+conteudo_id: 13791
+video_id: "a640bbd8-0b65-4125-995b-9b6e69f7ac5f"
+temas: []
+---
+
+# Reuso de containers - parte 1
+
+[Full Cycle 3.0](../../00-full-cycle-3.md) › [Microsserviço: API do Catálogo com TypeScript ( Back-end )](../f345-microsservico-api-do-catalogo-com-typescript.md) › [Testcontainers](f345-m05-testcontainers.md)
+
+← [Criando helper para rodar o Elasticsearch com testcontainers](../m05-testcontainers/f345-m05-a05-criando-helper-para-rodar-o-elasticsearch-com.md) · [Reuso de containers - parte 2](../m05-testcontainers/f345-m05-a07-reuso-de-containers-parte-2.md) →
+
+## Transcrição
+
+**[00:00]** Salve Deus, beleza? Continuando a nossa saga aqui, a nossa API do catálogo. Agora nós vamos trabalhar com uma otimização que é extremamente necessária para que a gente possa rodar o teste de containers com o Elasticsearch de forma mais eficiente. Antes que eu explique, na verdade, faça uma introdução disso, eu já quero ir para a prática. Então, já vamos aqui diretamente para o código fonte, segundo aquele helper que nós já fizemos, que faz ali o setup do Elasticsearch, diminui aqui o tamanho do nosso teste, já inicia o container. Vamos fazer aqui o seguinte, eu vou colocar aqui um copy para poder ter essa diferença no momento eu não tenho nenhum container rodando inclusive vou até deixar um terminal aberto aqui e aí nós vamos fazer aqui o seguinte.
+
+**[01:12]** Eu vou rodar o npm run test e vou apontar exatamente para esse caminho aqui. Vou copiar o caminho relativo. E eu quero retirar o nome do arquivo, porque eu fazendo o npm run test apontando para a pasta, a intenção é que ele rode os dois arquivos do teste. Então, rode esse primeiro aqui que é o original, e essa cópia, e nós vamos dar uma olhada em como o teste container está sendo utilizado para poder levantar o Elasticsearch. para poder levantar o Elasticsearch. Então, bora rodar aqui e logo em seguida já vamos ficar fazendo um Docker Compose PS. E aqui tem-se o comportamento esperado. Nós temos dois Elasticsearchs que estão sendo levantados.
+
+**[02:04]** Vamos aguardar o final aqui. Se a gente olhar, todos os testes passaram. Agora rodando um docker ps. Ficou somente o reuk sendo executado. Então, o que acabou acontecendo? Não tem aqui um before all. A gente tem que lembrar uma coisa Que essas libs de testes JavaScript Elas trabalham com a execução Paralela dos testes Existem várias formas de a gente forçar O paralelismo no Jest Uma delas é criando dois arquivos Quando ele tem dois arquivos Ele vai rodar os testes em paralelo. A gente consegue fazer também os testes, usar aqueles testes it lá, colocando uma opção concorrente, aí ele roda os testes ao mesmo tempo, mas enfim. Então, aqui está provado que esse before all, ele vai servir para poder levantar o Elasticsearch para aquela leva de testes ali.
+
+**[03:08]** Então se eu tiver uma outra leva sendo executada, eu vou ter uma outra instância de Elasticsearch. Isso vai ser totalmente inviável. Se a gente quer rodar aqui os nossos testes de forma paralela, deveria ter apenas um container do Elasticsearch para poder satisfazer isso. Então, o que a gente vai ter que fazer aqui? Nós vamos ter que rodar apenas um container para poder satisfazer essa necessidade. O próprio teste containers já dá para a gente aqui alguns métodos Wi-Fi, que serve para você poder fazer configurações de como que a imagem e o container deve ser montado, nós temos uma opção que existe para todas as linguagens que você olhar lá que é o if reuse, que é para poder reusar o container. Então, vamos fazer aqui a chamada desse cara.
+
+**[04:04]** Vamos ver se o Ryuk está aqui ainda, se o Ryuk também se matou. desse cara, vamos ver se o Ryuk está aqui ainda, se o Ryuk também se matou. Então, eu vou executar novamente dois carinhas aqui, e vamos fazer um Docker Compose PS. Olha só, aqui ele está criando aqui novamente os dois containers, mas agora o Ryuk não está ativo. Quando eu trabalho com esse reuse aqui, ele vai tentar reusar um container já existente, eu vou dar mais detalhes sobre isso aqui, mas aí o Ryuk não é rodado mais, porque a tendência é que a gente mantenha ali um container que já estava previamente executando. Então, o re-use não pode executar, porque senão ele vai limar, ele vai matar ali o container, e a gente não vai conseguir esse re-use.
+
+**[04:54]** O re-use significa que a gente vai manter o container sendo executado. Então, aqui a gente viu que mesmo com reuse não foi possível, eu vou mostrar o porquê depois. Mas vamos executar somente... vou pegar aqui o arquivo de teste original, vamos... antes vir aqui um docker-compose-ps, né, que a gente parou os dois containers. parou os dois containers. Vamos executar somente esse carinha aqui. Somente ele. Rapidamente aqui eu vou fazer um docker compose ps. Então nós temos aqui um container, ele não está criando vários ali por conta dos testes, no final das contas, como a gente está fazendo o stop, ele foi parado.
+
+**[05:51]** Mas se a gente for pensar em termos de como a gente quer que isso seja organizado, uma, que o Ryuk vai parar esses containers de tempos em tempos, então a gente poderia deixar, tem até como configurar como que o Reel que vai matar esses containers, mas a nossa ideia, uma vez que eu estou rodando aqui vários testes em seguida não quero que pare o container do Elasticsearch porque eu posso aproveitar um já existente ainda mais porque a gente criou essa lógica de criar índices dinâmicos toda hora a gente está criando aqui os índices dinâmicos. Então, o lance aqui do reuse é interessante pelo seguinte, eu posso deixar esse after all aqui aumentado. Então, agora se eu executar de novo, vou fazer aqui um docker ps, não tenho nada.
+
+**[06:43]** Se eu executar os testes novamente, ele vai criar o container do Elasticsearch. Nossos testes vão passar, vamos aguardar. E a gente vai fazer uma segunda execução. E com o if reuse, ele vai aproveitar o container já existente. Então agora o container continua de pé. O use não está sendo rodado, por conta que a gente está fazendo com o if use. Então agora se eu rodar novamente, vai ser muito mais rápido. O primeiro teste demorava mil segundos, agora está demorando 193. Pode ver aqui que o container está de pé. pode ver aqui que o container está de pé. Então, ele acaba reaproveitando esse container, mas a gente viu que, executando o teste de forma paralela, não aconteceu.
+
+**[07:38]** Como que ele faz para identificar se um container vai ser reusado? A gente tem esse código aqui, por isso que eu estou incentivando vocês de darem uma olhadinha no código, porque não é muito difícil de entender. Todo container que nós vamos ter ou que a gente vai fazer ali a execução, ele estende desse generic container. Pela implementação genérica que vai ter tudo que a gente precisa ali. Então aqui também, nós temos a tipagem com o TypeScript, aí tem o JavaScript dele, e vamos procurar aqui reuse. Ele tem aqui reuse ou start container. E aqui está o código de ouro, para a gente poder entender essa lógica. O que ele vai fazer é o seguinte, aqui ele vai acabar gerando um container hash, que vai ser uma sequência de números e strings correspondente às informações do meu container.
+
+**[08:36]** Então, vamos pensar aqui o seguinte, que esse container que eu estou subindo, Esse container que eu estou subindo, ele vai ser um container que usa a imagem LASC, que é o LASC Search 7.17.7. Ele vai ser habilitado na porta 9200. Eu posso colocar outras informações, se eu quiser nomear esse cara também. Várias outras informações, redes, volumes, outras coisas também. Então ele pega essas informações, os metadados ali do container, ele acaba gerando um hash, vamos supor que seja um, dois, três, quatro, mais um monte de letrinhas. Então esse container vai ficar de pé. Aí quando eu rodo com esse with use, ele vai pegar as informações desse container que vai gerar esse hash e comparar com os metadados do container que já está rodando.
+
+**[09:35]** Então se esse hash é igual, ele vê que é um container com as mesmas configurações, então ele vai reusar aquele container. Se caso você fizer uma configuração nova que vai refletir a mudança ali no hash, então, aquele container que você não matou, ele continua sendo executado, ele cria um outro container. Então, você tem que matar aquele container. Enfim, isso não é nada complicado, mas é assim que funciona. Mas esse conhecimento aqui é importante. A gente já viu aqui um benefício legal desse Wi-Fi reuse, a gente não tem que ficar iniciando sempre do zero um container, ainda mais o Elasticsearch, demora um pouquinho mais, porque senão a nossa sequência de execução de testes não seria produtiva.
+
+**[10:24]** A gente quer isso aqui de uma forma mais simples possível, mais rápida possível também. A gente ainda tem que corrigir essa parte de testes paralelos, dele iniciar apenas um container. Não dá para a gente poder implementar nessa aula, porque ficaria muitas coisas, mas esse conceito aqui de with reuse é um conceito multilinguagem importante demais da gente entender porque você vai tender a trabalhar com ele. Mas para a gente poder finalizar aqui a aula, se você está utilizando, pode ser no próprio JavaScript, mas se você está utilizando a sua linguagem de programação que tem suporte com o teste containers, e você não tem a execução desses testes paralelos, o ifreuse já seria suficiente para que você tivesse esse reuso.
+
+**[11:16]** Porque o primeiro teste que fosse levantar o Elasticsearch, provavelmente vai criar o container, tudo bonitinho. Aí os sequenciais, porque não é paralelo, os sequenciais iriam reaproveitar aquele container. Então, esse if reuse para a execução sequencial já atenderia completamente. Então, se a gente fizesse, por exemplo, um npm run test, menos menos run in band, já seria suficiente se a gente tivesse esse reaproveitamento. Mas rodar aqui em sequência não vai ser o nosso caso. A gente quer rodar mesmo de forma paralela, poder acelerar a execução desses testes. Então, espero que essa aula aqui tenha sido esclarecedora. Ela vai ser frutífera para a gente poder fazer a configuração na próxima aula.
+
+**[12:05]** Então, vamos continuar nossa saga. É isso aí. E até a próxima
+
+---
+
+← [Criando helper para rodar o Elasticsearch com testcontainers](../m05-testcontainers/f345-m05-a05-criando-helper-para-rodar-o-elasticsearch-com.md) · [Reuso de containers - parte 2](../m05-testcontainers/f345-m05-a07-reuso-de-containers-parte-2.md) →

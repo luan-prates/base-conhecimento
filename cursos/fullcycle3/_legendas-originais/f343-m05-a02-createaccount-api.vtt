@@ -1,0 +1,726 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.180
+A gente agora está pronto para criar a nossa API de criar planos.
+
+2
+00:00:04.620 --> 00:00:08.980
+E para isso, mais uma vez, criar planos não, desculpa, criar User Accounts, o conto de usuário.
+
+3
+00:00:09.580 --> 00:00:13.820
+E para isso, mais uma vez, vou me basear aqui em planos e vou trocar para Accounts.
+
+4
+00:00:14.340 --> 00:00:18.080
+Então, criando minha API aqui, deixa eu só ver porque ele está reclamando.
+
+5
+00:00:18.320 --> 00:00:19.580
+Duplicated, ok, sem problema.
+
+6
+00:00:20.220 --> 00:00:27.440
+Eu vou ter que alterar algumas coisas, começando aqui da minha rota que vai ser accounts e tags também eu vou colocar accounts
+
+7
+00:00:27.440 --> 00:00:30.240
+e aqui eu já posso começar ajustando aqui
+
+8
+00:00:30.240 --> 00:00:35.080
+os use cases, os import e tudo mais, create user account input
+
+9
+00:00:35.080 --> 00:00:38.560
+create user account output, create user account use case talvez
+
+10
+00:00:38.560 --> 00:00:40.960
+mas acho que eu não vou precisar dele, vamos deixar esses dois aqui
+
+11
+00:00:40.960 --> 00:00:44.240
+exceptions eu vou importar depois, isso aqui eu vou importar depois
+
+12
+00:00:44.240 --> 00:00:49.580
+vamos lá, response model, create user account output e o status code também 201.
+
+13
+00:00:49.580 --> 00:00:55.120
+Ok? O path, mais uma vez, tem nada porque o prefixo já é barra accounts e é nesse path
+
+14
+00:00:55.120 --> 00:00:59.440
+barra accounts que eu quero fazer a minha requisição. Aqui, plan data, é claro que eu
+
+15
+00:00:59.440 --> 00:01:07.080
+vou chamar de account data e vai ser um create user account input. E agora, olha que legal, use case, create plan use case, vai ser um CreateUserAccountInput. E agora, olha que legal. UseCase, CreatePlanUseCase vai ser o quê?
+
+16
+00:01:07.760 --> 00:01:13.220
+Create UserAccountUseCaseDep.
+
+17
+00:01:13.860 --> 00:01:15.860
+E aqui, CreateUserAccountOutput.
+
+18
+00:01:16.740 --> 00:01:19.820
+E por enquanto, vamos não colocar nenhuma dessas exceções.
+
+19
+00:01:20.400 --> 00:01:20.580
+Tá bom?
+
+20
+00:01:20.620 --> 00:01:23.020
+A gente vê depois quais são as exceções que a gente tem que tratar.
+
+21
+00:01:23.020 --> 00:01:29.400
+E aqui eu coloco o meu Account data e onde a gente define essas coisas, lá nas nossas dependências, né?
+
+22
+00:01:29.820 --> 00:01:31.480
+Então vamos vir aqui para as nossas dependências.
+
+23
+00:01:31.600 --> 00:01:35.840
+A gente tem session dep, tem um repository, tem um plan repository.
+
+24
+00:01:36.080 --> 00:01:38.160
+Vamos fazer de trás para frente, né?
+
+25
+00:01:38.660 --> 00:01:40.200
+Como se fosse recursivo. Vamos lá.
+
+26
+00:01:40.860 --> 00:01:41.860
+Eu estou aqui com o meu accounts.
+
+27
+00:01:42.360 --> 00:01:44.320
+Eu preciso do createUserAccount dep.
+
+28
+00:01:53.240 --> 00:02:01.500
+Então, vamos fazer assim, useCases, eu vou ter um createUserAccountDepth igual a notated createUserAccount useCase depends de get createUserAccount useCase.
+
+29
+00:02:01.500 --> 00:02:03.980
+Ok?
+
+30
+00:02:03.980 --> 00:02:08.520
+Então eu preciso importar o meu use case eu preciso deixa eu até colocar isso aqui
+
+31
+00:02:08.520 --> 00:02:15.840
+assim use case get create plan agora eu tenho o meu def get e acho que o copilot vai me ajudar
+
+32
+00:02:15.840 --> 00:02:23.040
+vamos ver não ajudou muito create user account use case perfeito ele precisa de alguns repositórios
+
+33
+00:02:23.040 --> 00:02:26.480
+né vamos olhar aqui olha só vamos jogar aqui pra esquerda o nosso Create
+
+34
+00:02:26.480 --> 00:02:29.540
+User Account, não só de repositórios como do ALF
+
+35
+00:02:29.540 --> 00:02:33.800
+Service também. Então, a gente vai precisar fazer o seguinte,
+
+36
+00:02:33.800 --> 00:02:36.560
+vamos primeiro fazer o nosso repositório? A gente tem os
+
+37
+00:02:36.560 --> 00:02:41.600
+repositórios aqui, né? Então, vou fazer assim, repositórios,
+
+38
+00:02:42.320 --> 00:02:48.240
+OK? E vou colocar aqui um def get user account repository.
+
+39
+00:02:48.240 --> 00:02:55.100
+E ele recebe um session, session dep, igualzinho o outro, e retorna um user account repository.
+
+40
+00:02:55.100 --> 00:03:09.120
+Lembrando que esse retorno é a classe abstrata, tá bom? E aqui eu coloco, model não, opa, SQL model user account repository recebendo a session. E o legal
+
+41
+00:03:09.120 --> 00:03:12.060
+disso é que você já deve ter percebido que se algum dia a gente quiser trocar o nosso
+
+42
+00:03:12.060 --> 00:03:16.320
+repositório ou alguma outra coisa, a gente tem um lugar que a gente precisa mexer, porque as
+
+43
+00:03:16.320 --> 00:03:20.880
+dependências estão sendo, acho que chamam de é uma coisa assim, estão sendo configuradas nesse
+
+44
+00:03:20.880 --> 00:03:26.420
+lugar aqui, tá bom? Tem um padrão muito legal também, que o pessoal chama de e basicamente seria um
+
+45
+00:03:26.420 --> 00:03:29.480
+encapsulamento disso aqui e você poderia passar essa
+
+46
+00:03:29.480 --> 00:03:33.320
+aplicação inteira e nela teria todos esses enfim, tem vários
+
+47
+00:03:33.320 --> 00:03:36.260
+níveis de abstração que a gente consegue seguir. Mas,
+
+48
+00:03:36.260 --> 00:03:38.120
+agora que eu tenho aqui definido, eu consigo fazer,
+
+49
+00:03:38.120 --> 00:03:41.420
+claramente, vamos ver se o é esperto, o meu user, deixa eu
+
+50
+00:03:41.420 --> 00:03:45.800
+puxar um pouquinho aqui, account repository dep de dependency, annotated
+
+51
+00:03:45.800 --> 00:03:47.540
+um user account repository, perfeito
+
+52
+00:03:47.540 --> 00:03:49.960
+e a dependência é esse método que vai ser
+
+53
+00:03:49.960 --> 00:03:51.880
+executado, então tem o meu
+
+54
+00:03:51.880 --> 00:03:53.300
+repositório sendo configurado
+
+55
+00:03:53.300 --> 00:03:55.920
+beleza, vamos vir aqui no nosso
+
+56
+00:03:55.920 --> 00:03:58.020
+use case, agora eu coloco
+
+57
+00:03:58.020 --> 00:03:59.360
+aqui user account
+
+58
+00:03:59.360 --> 00:04:01.960
+repository, user account repository
+
+59
+00:04:01.960 --> 00:04:04.040
+dep, mas ele tem mais uma
+
+60
+00:04:04.040 --> 00:04:06.900
+coisa né, que não é só isso o nosso use case também vai precisar, per account repository, dep. Mas ele tem mais uma coisa, né? Que não é só isso. O nosso também vai
+
+61
+00:04:06.900 --> 00:04:09.840
+precisar, peraí, deixa eu já colocar aqui, a gente chamou de
+
+62
+00:04:09.840 --> 00:04:12.480
+user repository, né? User repository igual user account
+
+63
+00:04:12.480 --> 00:04:15.540
+repository, tô olhando aqui, tá bom? Na esquerda, ó, user
+
+64
+00:04:15.540 --> 00:04:17.760
+repository, o nome do atributo que a gente chamou aqui do
+
+65
+00:04:17.760 --> 00:04:29.060
+argumento. Não sei porque a gente não colocou, já tinha colocado sem querer apaguei, mas isso aqui é um user account repository, ok? Pronto. E a gente tem o nosso off service, tá
+
+66
+00:04:29.060 --> 00:04:32.780
+bom? E como a gente vai fazer esse off service? Vai ser bem
+
+67
+00:04:32.780 --> 00:04:35.600
+simples também. A gente vai criar uma outra seção aqui,
+
+68
+00:04:36.640 --> 00:04:39.400
+external service, porque futuramente também vai ter o
+
+69
+00:04:39.400 --> 00:04:45.860
+payment gateway, get off service, por enquanto não recebe nada
+
+70
+00:04:45.860 --> 00:04:47.920
+e retorna aqui um
+
+71
+00:04:47.920 --> 00:04:49.560
+of service
+
+72
+00:04:49.560 --> 00:04:52.080
+ok, vamos
+
+73
+00:04:52.080 --> 00:04:53.500
+importar ele aqui de infra
+
+74
+00:04:53.500 --> 00:04:56.020
+e aqui a gente pode simplesmente retornar
+
+75
+00:04:56.020 --> 00:04:57.780
+o nosso in memory
+
+76
+00:04:57.780 --> 00:04:59.880
+of service, por enquanto
+
+77
+00:04:59.880 --> 00:05:02.060
+tá bom, só porque eu não quero ter que
+
+78
+00:05:02.060 --> 00:05:03.940
+lidar com a implementação do key cloak agora
+
+79
+00:05:03.940 --> 00:05:05.040
+então aqui ó replace with implementação do key cloak agora. Então aqui,
+
+80
+00:05:05.040 --> 00:05:10.740
+ó, replace with actual implementation, key cloak. Mais pra frente a gente vai substituir esse cara,
+
+81
+00:05:10.740 --> 00:05:17.580
+tá bom? O in-memory of service, ó, ele tá aqui. Então, beleza, tá retornando aqui esse nosso
+
+82
+00:05:17.580 --> 00:05:37.240
+in-memory que é o suficiente pros nossos use cases. E agora eu venho aqui, peraí, externalService, eu preciso definir, né, claro, offServiceDep igual annotated, meu offService, depends, e eu coloco ele como dependência agora aqui do meu caso de uso.
+
+83
+00:05:37.240 --> 00:05:40.920
+Então a gente tem basicamente um factory, né, factory para os nossos casos de uso.
+
+84
+00:05:41.340 --> 00:05:46.020
+E aí, o que acontece? Como sempre o pessoal fala, né? Que todo problema na ciência da computação
+
+85
+00:05:46.020 --> 00:05:47.980
+pode ser resolvido com a inserção de uma
+
+86
+00:05:47.980 --> 00:05:49.880
+nova camada de abstração. Ou,
+
+87
+00:05:50.000 --> 00:05:51.980
+desculpa, camada de indireção, acho que eles
+
+88
+00:05:51.980 --> 00:05:53.860
+chamam. Basicamente, o que seria ser
+
+89
+00:05:53.860 --> 00:05:56.080
+direto? Seria no nosso use case, a gente
+
+90
+00:05:56.080 --> 00:05:57.680
+tá ali e começa a criar as dependências.
+
+91
+00:06:06.980 --> 00:06:10.440
+E a gente mudou isso para injetar o useCase em outro arquivo A gente tem um Factory de useCase onde as dependências estão sendo inseridas Então tudo são níveis que você pode ir assumindo de acordo com a sua aplicação
+
+92
+00:06:10.440 --> 00:06:13.460
+Na nossa aplicação isso caiu muito bem porque a nossa view
+
+93
+00:06:13.460 --> 00:06:16.220
+A view não né, seria no Django a nossa rota
+
+94
+00:06:16.220 --> 00:06:17.820
+Fica muito, muito simples
+
+95
+00:06:17.820 --> 00:06:21.060
+Então agora eu tenho aqui, o que ele está reclamando?
+
+96
+00:06:21.920 --> 00:06:27.940
+Ah, não tem return alguma coisa errada eu botei uma vírgula aqui, não sei porquê
+
+97
+00:06:27.940 --> 00:06:29.760
+ah tá, eu botei no lugar errado
+
+98
+00:06:29.760 --> 00:06:32.080
+pronto, offService, offService dep
+
+99
+00:06:32.080 --> 00:06:34.100
+e aqui eu venho e injeto
+
+100
+00:06:34.100 --> 00:06:35.680
+o meu offService
+
+101
+00:06:35.680 --> 00:06:36.960
+igual offService
+
+102
+00:06:36.960 --> 00:06:39.940
+e eu acredito que com isso, agora a gente pode
+
+103
+00:06:39.940 --> 00:06:41.660
+efetivamente pegar
+
+104
+00:06:41.660 --> 00:06:42.600
+essa dependência
+
+105
+00:06:42.600 --> 00:06:47.800
+e colocá-la aqui na nossa rota de
+
+106
+00:06:47.800 --> 00:06:56.080
+e importá-la e pronto. Temos aqui o nosso use case definido, tá bom? E
+
+107
+00:06:56.080 --> 00:07:00.280
+agora é claro que falta um pouquinho uma coisinha que é importar essa rota lá
+
+108
+00:07:00.280 --> 00:07:04.480
+no nossa aplicação principal, né? Então a gente tá aqui, eu não lembro como
+
+109
+00:07:04.480 --> 00:07:05.640
+que eu configurei, eu acho que eu coloquei no init. Então a gente está aqui, eu não lembro como que eu configurei,
+
+110
+00:07:05.640 --> 00:07:10.560
+eu acho que eu coloquei no init. Ok, estou aqui importando, from source, infra, API,
+
+111
+00:07:10.560 --> 00:07:19.680
+routes, accounts, import, router, as, accounts, router. E aí aqui na minha aplicação principal,
+
+112
+00:07:19.680 --> 00:07:27.220
+eu basicamente venho, app, isso é muito fácil, eu gosto muito do SDPI para fazer essa parte.
+
+113
+00:07:27.980 --> 00:07:30.440
+Accounts router, a Thalia não está reconhecendo porque eu não importei.
+
+114
+00:07:32.020 --> 00:07:33.360
+Ah, eu estava importando direto, né?
+
+115
+00:07:34.020 --> 00:07:39.120
+Infra, API, routes, accounts, import routers, accounts router.
+
+116
+00:07:39.220 --> 00:07:42.940
+Então, na verdade, esse nit aqui está desnecessário, nem precisaria.
+
+117
+00:07:43.240 --> 00:07:44.640
+Então, posso até comentar ele aqui.
+
+118
+00:07:45.820 --> 00:07:46.800
+Comentar os dois, na verdade.
+
+119
+00:07:47.040 --> 00:07:48.760
+Mas não faz mal deixar aqui também, não tem problema.
+
+120
+00:07:48.860 --> 00:07:50.680
+Se quiser alguém referenciar diretamente das rotas,
+
+121
+00:07:51.120 --> 00:07:53.600
+ou referenciar direto do próprio arquivo, tá bom?
+
+122
+00:07:54.240 --> 00:07:55.260
+Então não tem problema nenhum.
+
+123
+00:07:55.580 --> 00:07:57.500
+Espera que não é esse arquivo que eu quero.
+
+124
+00:07:57.620 --> 00:07:58.500
+É o app.py.
+
+125
+00:07:59.720 --> 00:08:00.640
+Deixa eu ver se eu estou importando.
+
+126
+00:08:07.620 --> 00:08:11.220
+Vou fe ver se eu vou fechar aqui as dependências. OK, tô importando o e incluí-lo aqui e teoricamente eu posso rodar tanto com aquele ou uma outra maneira também é chamando
+
+127
+00:08:11.220 --> 00:08:14.820
+diretamente e passando o caminho aqui da nossa
+
+128
+00:08:14.820 --> 00:08:19.740
+aplicação ó e o nome da instância. Aqui a gente tá
+
+129
+00:08:19.740 --> 00:08:23.880
+chamando de app, tá? Também, o nosso app do e aí eu passo só
+
+130
+00:08:23.880 --> 00:08:25.640
+pra dizer que é pra ele fazer reload.
+
+131
+00:08:26.540 --> 00:08:27.840
+Então, parece que ele tá com
+
+132
+00:08:27.840 --> 00:08:30.000
+circular import em algum lugar aqui.
+
+133
+00:08:30.460 --> 00:08:31.540
+Eu vou resolver isso rapidinho.
+
+134
+00:08:31.860 --> 00:08:34.260
+Pessoal, achei aqui o problema. Eu tava com um import
+
+135
+00:08:34.260 --> 00:08:36.360
+aqui, das minhas fixtures.init.
+
+136
+00:08:36.840 --> 00:08:38.020
+E como eu tô chamando agora
+
+137
+00:08:38.020 --> 00:08:39.980
+aquele in-memory of service,
+
+138
+00:08:40.260 --> 00:08:41.880
+que ele tá aqui como uma fixture, na verdade,
+
+139
+00:08:46.160 --> 00:08:48.000
+inclusive ele está errado aqui né se eu estou usando ele na minha aplicação mesmo que seja um in-memory, ele não deveria estar como fixture
+
+140
+00:08:48.000 --> 00:08:50.100
+então esse é um dos erros e aí quando
+
+141
+00:08:50.100 --> 00:08:52.040
+eu estou importando ele, como no próprio init tem esse
+
+142
+00:08:52.040 --> 00:08:54.280
+import aqui do client e o client importa
+
+143
+00:08:54.280 --> 00:08:56.260
+o app e o app importa as dependências
+
+144
+00:08:56.260 --> 00:08:58.420
+e aí cria essa dependência circular
+
+145
+00:08:58.420 --> 00:09:00.360
+que é bem chato de resolver
+
+146
+00:09:00.360 --> 00:09:06.140
+então primeiro eu posso apagar só isso aqui e historicamente já resolvo o problema. Você vai ver que agora ele foi, conseguiu
+
+147
+00:09:06.140 --> 00:09:08.140
+fazer o startup e eu acredito que eu consigo rodar
+
+148
+00:09:08.140 --> 00:09:10.140
+meus testes. Perfeito. E além
+
+149
+00:09:10.140 --> 00:09:11.800
+disso eu vou pegar esse inMemoryOfService
+
+150
+00:09:11.800 --> 00:09:13.380
+e eu vou mover ele lá pra
+
+151
+00:09:13.380 --> 00:09:15.620
+vamos voltar aqui, ao invés de
+
+152
+00:09:15.620 --> 00:09:18.060
+sourceTest, eu vou tirar de teste
+
+153
+00:09:18.060 --> 00:09:26.440
+vou colocar em infra e não é em repositório. ele não é um repositório, né? Vai ser em alfservice, acho que é assim que eu chamei, vamos ver,
+
+154
+00:09:27.080 --> 00:09:30.340
+refatorei, opa, não era alfservice, era só alf, então
+
+155
+00:09:30.340 --> 00:09:33.920
+vamos jogar aqui pra alf, refatorar, apagar alfservice,
+
+156
+00:09:34.300 --> 00:09:36.440
+talvez tenha algum import que a gente tenha que ajustar, vamos
+
+157
+00:09:36.440 --> 00:09:39.600
+ver, até que não, ele refatorou direitinho. Então, com isso,
+
+158
+00:09:50.020 --> 00:09:52.420
+eu resolvo esse problema da dependência circular, a minha API, voltando lá pra nossa API de accounts, né? Aqui tá na verdade agora é né? E vamos ver se tem mais alguma referência aqui e agora
+
+159
+00:09:52.420 --> 00:09:56.320
+teoricamente quando a gente rodar a nossa aplicação aqui
+
+160
+00:09:56.320 --> 00:10:01.300
+vai ver que tem um e o e eu não sei se ainda tá funcionando,
+
+161
+00:10:01.300 --> 00:10:03.940
+tá bom? Posso fazer um teste aqui agora, deixa eu ver quão
+
+162
+00:10:03.940 --> 00:10:05.060
+difícil é fazer esse teste.
+
+163
+00:10:05.900 --> 00:10:06.740
+Cadê o try it out?
+
+164
+00:10:06.880 --> 00:10:07.340
+Estou procurando.
+
+165
+00:10:07.420 --> 00:10:07.700
+Achei.
+
+166
+00:10:07.920 --> 00:10:08.460
+Aqui em cima.
+
+167
+00:10:09.260 --> 00:10:10.920
+Ah, o bom é que ele já coloca várias coisas para a gente.
+
+168
+00:10:11.040 --> 00:10:12.340
+Vou deixar tudo como string mesmo.
+
+169
+00:10:12.440 --> 00:10:13.980
+Vou mudar o password aqui para 12345.
+
+170
+00:10:14.660 --> 00:10:15.820
+Eu vou deixar o name como string.
+
+171
+00:10:16.600 --> 00:10:16.960
+Executei.
+
+172
+00:10:25.260 --> 00:10:29.720
+E retornou o IM e o user ID. Por que está ABCDF? Porque é justamente o que o nosso in-memory retorna.
+
+173
+00:10:30.220 --> 00:10:33.080
+Então perceba que o legal é que a gente está com uma aplicação in-memory,
+
+174
+00:10:33.080 --> 00:10:36.660
+mas já está conseguindo testar a nossa rota, mesmo que manualmente de accounts,
+
+175
+00:10:37.200 --> 00:10:40.620
+e depende de um easy case que depende desse serviço externo.
+
+176
+00:10:47.980 --> 00:10:57.280
+Então é dessa maneira que a gente consegue definir a interface e ter pessoas, por exemplo, alguém trabalhando na implementação desse serviço externo, enquanto você trabalha no seu código de API. E para tirar a prova final, vamos rodar aqui o SQLite e tables, user accounts,
+
+177
+00:10:57.280 --> 00:11:03.220
+e vamos verificar se realmente ela foi criada. Perfeito, está aqui, string, string, string,
+
+178
+00:11:03.220 --> 00:11:06.000
+string, string. Maravilha, pessoal. Isso chega nessa aula.
+
+179
+00:11:06.120 --> 00:11:07.620
+Está bem grande. Acho que a gente está pronto agora
+
+180
+00:11:07.620 --> 00:11:09.980
+para escrever os nossos end-to-end test
+
+181
+00:11:09.980 --> 00:11:10.700
+na próxima aula.
+

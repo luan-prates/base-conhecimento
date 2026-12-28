@@ -1,0 +1,410 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:01.500
+Salve, nerds. Beleza?
+
+2
+00:00:01.640 --> 00:00:03.500
+Continuando a acessar aqui o nosso CodeFlix,
+
+3
+00:00:03.640 --> 00:00:05.000
+assistindo o catálogo.
+
+4
+00:00:05.140 --> 00:00:09.400
+Agora, pessoal, nós vamos criar aqui uma implementação abstrata
+
+5
+00:00:09.540 --> 00:00:12.200
+para poder descrever essa necessidade
+
+6
+00:00:12.340 --> 00:00:16.600
+de registrar e disparar eventos.
+
+7
+00:00:16.740 --> 00:00:18.400
+Porque isso vai facilitar
+
+8
+00:00:18.540 --> 00:00:21.600
+com que a gente utilize esse artifício
+
+9
+00:00:21.740 --> 00:00:23.700
+em qualquer dos agregados.
+
+10
+00:00:23.840 --> 00:00:26.100
+Então, bora lá para o VS Code.
+
+11
+00:00:26.240 --> 00:00:28.000
+A gente vai poder começar.
+
+12
+00:00:28.800 --> 00:00:29.960
+Eu já falei na última aula,
+
+13
+00:00:30.100 --> 00:00:33.300
+e é muito importante que você saiba isso de cabeça.
+
+14
+00:00:33.440 --> 00:00:35.760
+Eventos só são disparados de agregados.
+
+15
+00:00:35.900 --> 00:00:37.700
+Apesar de a gente não ter subentidade,
+
+16
+00:00:37.840 --> 00:00:42.400
+se eu tivesse subentidade, a entidade não dispara eventos.
+
+17
+00:00:42.540 --> 00:00:47.400
+Se eu tivesse aqui uma operação XPTO,
+
+18
+00:00:50.460 --> 00:00:54.060
+manipulasse aqui uma subentidade, algum campo que eu tivesse,
+
+19
+00:00:54.200 --> 00:00:57.800
+porque a subentidade também pode ter uma operação,
+
+20
+00:00:58.040 --> 00:01:01.740
+o evento é lidado sempre no agregado.
+
+21
+00:01:03.360 --> 00:01:04.440
+Sempre.
+
+22
+00:01:04.560 --> 00:01:06.960
+Eu posso fazer o que eu quiser lá na minha entidade,
+
+23
+00:01:08.060 --> 00:01:10.340
+mas sempre eu vou manipular no agregado.
+
+24
+00:01:10.460 --> 00:01:14.040
+Então, a gente vai chegar aqui no agregate root.
+
+25
+00:01:14.160 --> 00:01:16.160
+Agora vai fazer muito sentido ter esse cara,
+
+26
+00:01:16.300 --> 00:01:20.540
+porque é a partir dele que nós vamos expor
+
+27
+00:01:21.740 --> 00:01:24.340
+as operações que a gente precisa.
+
+28
+00:01:24.480 --> 00:01:28.940
+Então, eu vou criar aqui um método que eu vou chamar de
+
+29
+00:01:29.640 --> 00:01:31.800
+applyEvent
+
+30
+00:01:34.040 --> 00:01:38.800
+e outro que vai ser um registerHandler.
+
+31
+00:01:42.980 --> 00:01:47.280
+Aqui no applyEvent, eu vou receber o evento que eu quero registrar.
+
+32
+00:01:47.940 --> 00:01:50.340
+E no registerHandler,
+
+33
+00:01:50.480 --> 00:01:53.640
+vou colocar qual é o nome do evento que eu quero me inscrever
+
+34
+00:01:53.780 --> 00:01:59.020
+e o handler que vai ser um callback, vai ser uma função
+
+35
+00:02:00.180 --> 00:02:03.540
+em que eu vou receber o evento que aconteceu
+
+36
+00:02:04.420 --> 00:02:07.440
+e eu não tenho nada a retornar, é void.
+
+37
+00:02:07.580 --> 00:02:10.140
+A gente ainda vai tipar isso aqui.
+
+38
+00:02:10.820 --> 00:02:15.080
+Então, agora, se eu tiver lá o video da vida,
+
+39
+00:02:15.080 --> 00:02:17.680
+se eu tiver lá o video da vida,
+
+40
+00:02:18.940 --> 00:02:20.440
+dentro do video aqui,
+
+41
+00:02:21.980 --> 00:02:24.440
+eu não sei se com os erros ele vai esquiar,
+
+42
+00:02:25.080 --> 00:02:29.240
+mas eu posso chegar aqui, se eu quiser propagar um evento,
+
+43
+00:02:31.520 --> 00:02:34.820
+na hora que eu mudo o título, eu posso usar um applyEvent
+
+44
+00:02:34.940 --> 00:02:36.640
+e aqui eu vou colocar o meu evento.
+
+45
+00:02:37.080 --> 00:02:40.180
+O evento são os dados do que aconteceu.
+
+46
+00:02:42.220 --> 00:02:44.380
+O applyEvent, para ficar bem claro,
+
+47
+00:02:44.480 --> 00:02:47.640
+ele não vai disparar o evento.
+
+48
+00:02:47.780 --> 00:02:53.380
+Na verdade, ele vai disparar, mas somente o local.
+
+49
+00:02:54.320 --> 00:03:00.380
+Ele vai disparar somente o evento
+
+50
+00:03:00.520 --> 00:03:04.480
+dentro do próprio agregado.
+
+51
+00:03:05.620 --> 00:03:09.620
+Mas outras partes da minha aplicação que estiverem interessadas
+
+52
+00:03:10.040 --> 00:03:12.880
+vão pegar esse evento depois e eu vou explicar o porquê.
+
+53
+00:03:12.980 --> 00:03:15.420
+Mas a questão que a gente tem que fazer aqui agora
+
+54
+00:03:17.020 --> 00:03:22.820
+é criar uma interface para poder delimitar esse evento aqui.
+
+55
+00:03:23.520 --> 00:03:29.080
+Apesar de cada evento, eles vão ter dados distintos,
+
+56
+00:03:29.780 --> 00:03:34.980
+mas tem algumas coisas que todo evento de domínio vai ter que ter.
+
+57
+00:03:35.520 --> 00:03:41.220
+Então, vamos acabar gerando aqui dentro do shared,
+
+58
+00:03:41.460 --> 00:03:43.360
+o que a gente está fazendo dentro do shared aqui.
+
+59
+00:03:46.420 --> 00:03:49.760
+Poderia colocar uma pastinha de event aqui, talvez,
+
+60
+00:03:51.520 --> 00:04:03.320
+e aí eu vou criar um domainEvent.interface.tasks.
+
+61
+00:04:04.320 --> 00:04:14.060
+Então, nós vamos expor um iDomainEvent que vai ser uma interface.
+
+62
+00:04:20.160 --> 00:04:26.160
+E todo evento precisa ter qual é o ID do agregado em questão.
+
+63
+00:04:27.720 --> 00:04:30.960
+E o ID do agregado, a gente sempre sabe que vai ser um value object,
+
+64
+00:04:31.060 --> 00:04:34.300
+então, olha que é bom a gente ter essas marcações.
+
+65
+00:04:35.100 --> 00:04:38.160
+O evento é um fato que ocorreu, então, eu preciso saber da data
+
+66
+00:04:38.300 --> 00:04:41.000
+que ele ocorreu, então, eu vou colocar esse ocorrerOn.
+
+67
+00:04:42.300 --> 00:04:47.300
+E o eventVersion, apesar de a gente não trabalhar com ele aqui no curso,
+
+68
+00:04:48.200 --> 00:04:51.700
+mas eu vou declarar ele aqui para você já ficar ciente,
+
+69
+00:04:52.200 --> 00:04:55.400
+que à medida que o nosso domínio vai evoluindo,
+
+70
+00:04:56.560 --> 00:04:59.800
+os eventos de domínio também vão sendo modificados.
+
+71
+00:05:01.600 --> 00:05:07.900
+E esses eventos vão sendo lidos por outros agentes da nossa aplicação,
+
+72
+00:05:08.300 --> 00:05:13.200
+por outras aplicações, e às vezes houve uma modificação,
+
+73
+00:05:13.500 --> 00:05:16.300
+agora eu tenho uma nova, eu posso versionar esses eventos,
+
+74
+00:05:16.960 --> 00:05:19.000
+e aí isso é bom para ter um controle,
+
+75
+00:05:19.860 --> 00:05:24.700
+porque outros interessados podem não conseguir trabalhar,
+
+76
+00:05:24.820 --> 00:05:29.760
+podem não estar interessados na nova versão do evento,
+
+77
+00:05:29.760 --> 00:05:31.600
+só para a gente poder rastrear bugs.
+
+78
+00:05:32.200 --> 00:05:37.200
+Fiz modificação ali, o outro cara lá estava lendo só a versão 1 do meu evento,
+
+79
+00:05:37.320 --> 00:05:40.320
+agora eu tenho a versão 2, então, eu tenho que fazer alterações.
+
+80
+00:05:40.460 --> 00:05:43.100
+Então, a gente vai versionando esses eventos ao longo do tempo.
+
+81
+00:05:43.500 --> 00:05:44.500
+Então, aqui...
+
+82
+00:05:46.820 --> 00:05:50.000
+Eu sei que eu tenho que receber um idomene event, não interessa.
+
+83
+00:05:53.820 --> 00:05:56.760
+O evento que eu vou registrar esse handler,
+
+84
+00:05:56.900 --> 00:05:59.360
+ele vai ser uma string,
+
+85
+00:05:59.500 --> 00:06:02.800
+a gente vai entender como que vai ser esse registro aqui,
+
+86
+00:06:02.920 --> 00:06:07.300
+mas o evento que vai ser executado por esse handler,
+
+87
+00:06:07.420 --> 00:06:10.220
+ele foi notificado e a gente vai executar alguma coisa,
+
+88
+00:06:12.120 --> 00:06:13.820
+ele vai receber um idomene event.
+
+89
+00:06:13.960 --> 00:06:16.820
+Pronto, essa aqui é a primeira implementação que a gente precisa.
+
+90
+00:06:21.120 --> 00:06:24.220
+Então, agora todo o agregado vai poder aplicar um evento
+
+91
+00:06:24.320 --> 00:06:27.460
+e vai poder registrar um handler também,
+
+92
+00:06:29.780 --> 00:06:31.380
+para poder fazer alguma coisa.
+
+93
+00:06:32.160 --> 00:06:34.080
+Bom, pessoal, acho que já está bom aqui nessa aula
+
+94
+00:06:34.220 --> 00:06:35.220
+para não ficar muito grande,
+
+95
+00:06:35.360 --> 00:06:37.320
+eu quero que as aulas fiquem menores
+
+96
+00:06:37.460 --> 00:06:41.660
+para que você entenda esse processo,
+
+97
+00:06:42.580 --> 00:06:45.020
+absorva o máximo possível.
+
+98
+00:06:45.160 --> 00:06:49.020
+Na próxima aula, a gente vai fazer aqui a implementação
+
+99
+00:06:50.020 --> 00:06:53.020
+para que a gente possa adicionar a lógica
+
+100
+00:06:53.160 --> 00:06:58.080
+nesses dois métodos que são necessários
+
+101
+00:06:58.220 --> 00:06:59.280
+para a gente poder lidar com os eventos.
+
+102
+00:06:59.420 --> 00:07:02.960
+Então, vamos evoluindo a nossa saga, é isso aí e até a próxima.
+

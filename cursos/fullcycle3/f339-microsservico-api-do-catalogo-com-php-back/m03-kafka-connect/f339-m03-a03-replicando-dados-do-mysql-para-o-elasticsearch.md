@@ -1,0 +1,35 @@
+---
+tipo: aula
+curso: "Full Cycle 3.0"
+disciplina: "Microsserviço: API do Catálogo com PHP ( Back-end )"
+modulo: "Kafka connect"
+aula: 3
+titulo: "Replicando dados do mysql para o elasticsearch com kafka connect"
+duracao: "05:56"
+status: transcrita
+conteudo_id: 10804
+video_id: "c92761aa-a07e-4aa1-a379-088d66e96480"
+temas: []
+---
+
+# Replicando dados do mysql para o elasticsearch com kafka connect
+
+[Full Cycle 3.0](../../00-full-cycle-3.md) › [Microsserviço: API do Catálogo com PHP ( Back-end )](../f339-microsservico-api-do-catalogo-com-php-back.md) › [Kafka connect](f339-m03-kafka-connect.md)
+
+← [Replicando dados com o kafka connect](../m03-kafka-connect/f339-m03-a02-replicando-dados-com-o-kafka-connect.md) · [Setup docker](../m04-ambiente/f339-m04-a01-setup-docker.md) →
+
+## Transcrição
+
+**[00:00]** Pronto, veja que, como eu disse, replicou os dados do nosso banco de dados fullcycle pra cá, pro MongoDB, então veja que o nosso source conectou certinho no banco de dados MySQL, consigo pegar esses dados, e obviamente replicou isso aqui no nosso Mongo. Então você olha aqui ó, tem aqui a nossa tabela de testes, que foi a que ele replicou, bonitinho, e tem aqui todos os registros, se eventualmente eu vou lá e insiro mais registros, ele vai replicar pra cá também, concluindo isso agora de forma automática. Agora a gente vai fazer o pré-requisito real deste projeto, que é justamente replicar isso pro Elasticsearch. Pra fazer isso é bem simples também, vamos lá, upload de um novo conector, vai escolher essa versãozinha aqui, que já tá tudo prontinho, tudo configuradinho, já com alguns transformers aqui pra pegar o mínimo de dado possível, vamos lá, um container, download aqui, e tá indo.
+
+**[00:48]** Vamos ver se vai dar o container warning, isso que é bem importante. Se tiver alguma configuração errada, ele pode até derrubar os nossos containers aqui, especialmente do Kafka Connect, que é o que tá rodando aqui pra manter tudo sincronizado. Beleza? Veja que tá tudo ok aqui, teoricamente, então agora a gente pode começar a brincadeira. Antes disso, só explicar o que a gente tem de configuração, deixa eu pegar aqui o nosso Elasticsearch só pra explicar, como ele é bem simples de entender, aqui tem aquelas questões do extract, basicamente, simplesmente dar um nome, fazer aqui mesmo o regex, ou seja, pra pegar não só de uma tabela específica, podia simplesmente pegar apenas o tópico vídeos, e aí você ia pegar só da tabela de vídeos, não que a gente precisa.
+
+**[01:33]** Dessa forma aqui, eu tô falando pra fazer um regex, do banco de dados fullcycle, pegando tudo lá de dentro, ou seja, então pega a tabela vídeos, eventualmente todas as tabelas deste banco de dados, ele vai replicar pra dentro do nosso Elasticsearch, exatamente o que a gente precisa. Então o que a gente passa é o conector, aqui eu passo o nome do container do Elasticsearch, então o nosso Elasticsearch, ele tá rodando aqui ó, esse que é o nome do container, eu passo o nome do container e a porta, passa a notificação do container, então você passaria o IP onde tá rodando esse seu Elasticsearch. Aqui simplesmente pra converter algumas coisinhas, bem padrão, que a gente também fez aquele extract lá que a gente fez, e aqui por último, onde a gente passa as informações de usuário e do password, que é bem importante, porque o nosso Elasticsearch, nesse caso aqui em específico, ele já tá tudo preparado pra trabalhar com usuários sem ação, dessa forma não é qualquer pessoa que consegue conectar com ele pra pegar as informações, pra conectar nele, precisa passar o usuário e o password, que a gente customizou tudo isso aqui.
+
+**[02:35]** Então, bem simples também este conector. Vou vir aqui no Docker de novo, vou vir aqui no meu MySQL, vou só inserir aqui novamente os 4 registros, vou repetir os 4 registros de novo, só pra gente ver se vai funcionar. Vou abrir aqui novamente o meu Mongo, daqui a pouco ele já replicou os dados aqui, veja que tá replicando certinho, e agora eu vou conferir se replicou isso no Elasticsearch, e a forma mais purista de a gente ver isso, é simplesmente fazer um GET naquela URL do Elasticsearch que a gente já até autenticou, então deixa eu ver aqui nos nossos containers, a porta 9200 só pra começar a abrir, aqui a gente pode dar um barra GET, ele vai relistar todos os recursos que tem, lembrando que isso aqui é algo mais específico do Elasticsearch, eu quero ver todos os índices que tem, então barra GET índices, vamos ver, olha só, já tem alguns índices aqui, então tem aqui nossa tabela de migrations, uma tabela de vídeos e uma tabela de categorias, lembrando que esses dados aqui são dados que ele já trouxe automático pra gente, obviamente quando a gente vai utilizando aquele banco de dados de FUD ou CURS, que é o que eu sugiro que você já conecte com aquelas tabelas lá, ele já vai trazer aqui a tabela de categorias, vídeos, migrations e etc, tem aqui a nossa tabela de categorias, e aqui pra mim ver os dados, então aqui a gente tem os nossos índices, aqui é meu índice, então vou ver esse índice daqui, se não me engano é esse mesmo, barra índices, aqui, aí tá mostrando os detalhes desse índice, e se eu quiser ver só as informações
+
+**[04:16]** do índice, basta simplesmente passar o barra ou nome do índice, aí já mostra aqui, faz um mapping de todos os dados, então tá pegando aqui o mapping de todos os dados, então se você olhar aqui ao longo desses dados do Elasticsearch, nós já temos todas as informações da tabela, isso aqui é um barra mapping, aí, então aqui a gente já tem todos os dados, então isso aqui é o mapping da tabela, ou seja, o mapping dos dados, então o tipo de campo, então mostra aqui o tipo de campo antes, o campo age, que lá a gente tem a coluna age, tem o name, tem o id, então basicamente na tabela de teste que a gente tá trabalhando a gente tem aqui, tem o age, o id e o name, bem legal, então tá mostrando aqui o mapeamento desse índice, se eu quiser ver os dados, acho que assim já vai dar certo, mando um search, ele já traz aqui os dados pra mim, se eu olhar aqui ó, já tem os dados em si, então a gente já tem os dados replicados dentro do Mongo, não dentro do Mongo, mas dentro do Elasticsearch, obviamente você pode agora ir lá no teu Kibana e montar grafos com esses dados que já estão replicados aqui, então veja aqui a nossa conexão funcionou com sucesso, embora aqui foi algo relativamente, não relativamente, foi algo extremamente simples, é algo complexo e por conta dessas configurações que eu já trouxe prontas, isso aqui facilitou muito o nosso processo, mas vai por mim, se você for montar isso aqui na mão, esses conectores, até chegar em tudo aqui, mapear tudo certinho, tá tudo bonitinho, pra chegar nesse resultado aqui, isso aqui é algo que dá muito trabalho, então simplesmente aproveita e desfruta do melhor que a gente tem aqui, é isso aí e bora pra nossa próxima aula.
+
+---
+
+← [Replicando dados com o kafka connect](../m03-kafka-connect/f339-m03-a02-replicando-dados-com-o-kafka-connect.md) · [Setup docker](../m04-ambiente/f339-m04-a01-setup-docker.md) →

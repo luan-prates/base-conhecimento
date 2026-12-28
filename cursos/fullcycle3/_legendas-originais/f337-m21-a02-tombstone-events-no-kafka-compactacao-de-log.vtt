@@ -1,0 +1,422 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.760
+Olá, sejam muito bem-vindos a mais uma aula aqui do nosso curso e na aula de hoje nós
+
+2
+00:00:03.760 --> 00:00:08.240
+iremos solucionar o problema relacionado àqueles eventos com o payload vazio que
+
+3
+00:00:08.240 --> 00:00:13.000
+nós recebemos sempre que há uma exclusão de registro lá no banco de dados.
+
+4
+00:00:13.000 --> 00:00:16.800
+Bom, esses eventos vazios eles estão relacionados à compactação de logs que o
+
+5
+00:00:16.800 --> 00:00:21.380
+próprio Kafka oferece. Como você já sabe, sempre que nós enviamos um evento para o
+
+6
+00:00:21.380 --> 00:00:26.520
+Kafka, este evento é persistido em disco e ele permanece ali enquanto durar o
+
+7
+00:00:26.520 --> 00:00:30.880
+período de retenção ou expiração. Então, se nós configuramos um tópico para
+
+8
+00:00:30.880 --> 00:00:36.000
+reter todos os eventos por sete dias, depois de sete dias que nós enviamos
+
+9
+00:00:36.000 --> 00:00:40.840
+aquele evento, este evento será, então, excluído. A questão é que nós podemos
+
+10
+00:00:40.840 --> 00:00:45.720
+ter ali partições que estão recebendo muitas informações, muitos eventos e o
+
+11
+00:00:45.720 --> 00:00:51.160
+Kafka, então, nos fornece a funcionalidade de compactação para que a gente ali não
+
+12
+00:00:51.160 --> 00:00:56.440
+tenha tanta informação nessas partições. Mas nós precisamos entender
+
+13
+00:00:56.440 --> 00:01:01.520
+como funciona essa compactação de logs. Nós temos aqui um exemplo da própria
+
+14
+00:01:01.520 --> 00:01:05.920
+documentação do Kafka, então, eu estou aqui com o site kafka.apache.org
+
+15
+00:01:05.920 --> 00:01:12.040
+aberto e nós temos aqui log compactation e nós temos um exemplo justamente
+
+16
+00:01:12.040 --> 00:01:16.200
+semelhante àquilo que nós utilizamos aqui na nossa aplicação, que é log de
+
+17
+00:01:16.200 --> 00:01:19.480
+alterações no banco de dados. Então, nós temos aqui, vamos supor que seja uma
+
+18
+00:01:19.480 --> 00:01:27.160
+tabela de contatos e nós temos aqui o registro com o ID 123 que foi registrado
+
+19
+00:01:27.160 --> 00:01:33.280
+com esse e-mail bill.microsoft.com. Depois de um tempo, esse registro foi
+
+20
+00:01:33.280 --> 00:01:39.400
+alterado e agora o e-mail é bill.gatesfoundation.org. E depois de um tempo
+
+21
+00:01:39.400 --> 00:01:45.960
+foi alterado novamente, então, nós temos aqui a mesma chave 123 e agora bill.gmail.com.
+
+22
+00:01:46.080 --> 00:01:50.520
+Depois disso, nós recebemos um evento de exclusão. Esse registro foi excluído do
+
+23
+00:01:50.520 --> 00:01:56.360
+banco de dados. A questão é que, neste momento, seria interessante que o Kafka
+
+24
+00:01:56.360 --> 00:02:04.560
+excluísse todos esses logs com a chave 123, com o ID 123, porém, mantesse somente o
+
+25
+00:02:04.560 --> 00:02:08.880
+último registro, para que a gente tivesse um snapshot daquele registro no momento em
+
+26
+00:02:08.880 --> 00:02:14.200
+que ele foi excluído. Dessa forma, nós temos ali, se nós
+
+27
+00:02:14.200 --> 00:02:18.280
+precisarmos recuperar esse registro, nós vamos ter a informação da forma como ela
+
+28
+00:02:18.280 --> 00:02:22.280
+estava no momento em que ela foi excluída e nós não estamos ocupando todo o
+
+29
+00:02:22.280 --> 00:02:27.080
+espaço de disco aqui com informações desnecessárias, com todo o histórico desse
+
+30
+00:02:27.080 --> 00:02:32.120
+registro. Isso, às vezes, para um cenário específico, é muito importante. Pode
+
+31
+00:02:32.120 --> 00:02:36.320
+economizar muito espaço e pode melhorar muito a performance caso a gente precise,
+
+32
+00:02:36.320 --> 00:02:41.560
+por exemplo, fazer uma restauração ou ler novamente uma determinada partição ou
+
+33
+00:02:41.560 --> 00:02:47.240
+algo do tipo. Bom, para que a gente informe ao Kafka que um registro foi
+
+34
+00:02:47.240 --> 00:02:52.960
+excluído e que ele pode excluir todas as mensagens com uma determinada chave,
+
+35
+00:02:52.960 --> 00:02:59.760
+nós, então, enviamos uma mensagem com aqui, por exemplo, 123 e com payload vazio.
+
+36
+00:02:59.760 --> 00:03:05.560
+E essa mensagem, ela tem um nome especial, ela é chamada de Tombstone. Se nós
+
+37
+00:03:05.560 --> 00:03:09.200
+dermos aqui uma olhada, deixa eu verificar aqui se nós conseguimos encontrar aqui
+
+38
+00:03:09.200 --> 00:03:18.640
+essa palavra Tombstone. Vou pesquisar aqui. Tombstone message. Beleza, temos aqui, né?
+
+39
+00:03:18.640 --> 00:03:24.760
+Então, a mensagem com uma key e um payload null será tratada como uma exclusão do
+
+40
+00:03:24.760 --> 00:03:30.880
+log. Então, esse recorde, esse registro, ele é, às vezes, referido como Tombstone e é
+
+41
+00:03:30.880 --> 00:03:34.400
+justamente aquele evento que nós recebemos com o payload vazio.
+
+42
+00:03:34.400 --> 00:03:38.120
+Então, o registro foi excluído do banco de dados e agora nós estamos informados ao
+
+43
+00:03:38.120 --> 00:03:43.160
+Kafka. Olha, qualquer mensagem que você tiver persistido aí com essa chave
+
+44
+00:03:43.160 --> 00:03:47.040
+específica, pode excluir, permaneça simplesmente com a última versão, porque
+
+45
+00:03:47.040 --> 00:03:51.880
+dessa forma, se eu precisar de recuperar alguma informação, eu posso recuperar a
+
+46
+00:03:51.880 --> 00:03:57.040
+partir do último estado desse registro. E é assim que funciona a compactação de
+
+47
+00:03:57.040 --> 00:04:01.640
+logs e é por isso que nós sempre recebemos aquela mensagem com o payload
+
+48
+00:04:01.640 --> 00:04:05.720
+vazio, para que essa compactação aconteça.
+
+49
+00:04:05.720 --> 00:04:11.360
+Então, caso seja isso que você queira no seu cenário, caso você deseja habilitar a
+
+50
+00:04:11.360 --> 00:04:15.320
+compactação de logs aí no Kafka e deseja que isso aconteça da forma
+
+51
+00:04:15.320 --> 00:04:19.240
+correta, você deve manter as configurações do DBzinho da forma como
+
+52
+00:04:19.240 --> 00:04:24.760
+nós criamos, sem alterar nada, né? Nós podemos utilizar aquele mesmo payload que
+
+53
+00:04:24.760 --> 00:04:29.040
+nós utilizamos aqui no Postman para criar o nosso conector e essa
+
+54
+00:04:29.040 --> 00:04:33.400
+compactação vai acontecer, mas aí você precisa tratar esses eventos lá na sua
+
+55
+00:04:33.400 --> 00:04:37.440
+aplicação. Então, no caso, se nós quiséssemos manter essa compactação
+
+56
+00:04:37.440 --> 00:04:41.320
+acontecendo, nós teríamos que ter ali uma verificação do payload e simplesmente
+
+57
+00:04:41.320 --> 00:04:44.920
+ignorar a mensagem quando o payload fosse nulo, porque nós sabemos que essa é uma
+
+58
+00:04:44.920 --> 00:04:49.920
+mensagem do tipo Thumbstone, certo? Mas nós temos um outro cenário que é o
+
+59
+00:04:49.920 --> 00:04:54.680
+seguinte, às vezes pra você não faz sentido essa compactação de logs, você
+
+60
+00:04:54.680 --> 00:04:58.440
+não precisa disso. Em muitos casos, às vezes é necessário manter todo o
+
+61
+00:04:58.440 --> 00:05:02.040
+histórico, porque às vezes é necessário entender ali todo o histórico de
+
+62
+00:05:02.040 --> 00:05:07.120
+alterações de determinado registro, mesmo após excluído, tá? Se esse for o
+
+63
+00:05:07.120 --> 00:05:12.280
+caso, você pode fazer o seguinte, no momento de criar o seu conector, ou
+
+64
+00:05:12.280 --> 00:05:17.280
+mesmo com o conector criado, nós podemos atualizar aqui com esse campo
+
+65
+00:05:17.280 --> 00:05:21.560
+Thumbstones on Delete. Se nós observarmos a documentação do DBzinho, que eu
+
+66
+00:05:21.560 --> 00:05:26.120
+inclusive estou com ela aberta aqui, nós temos este campo Thumbstones on Delete,
+
+67
+00:05:26.120 --> 00:05:30.280
+que por default é True e aqui nós temos que a operação de Delete é
+
+68
+00:05:30.280 --> 00:05:35.440
+representada por um evento de exclusão, então um subsequente evento de Thumbstone.
+
+69
+00:05:35.440 --> 00:05:40.960
+Se nós colocarmos Falso, somente o evento de exclusão é emitido e o
+
+70
+00:05:40.960 --> 00:05:45.040
+evento de Thumbstone é ignorado. E para o nosso caso, que nós não queremos
+
+71
+00:05:45.040 --> 00:05:51.160
+compactação, ou para o caso que você tem aí mesmo em produção e que você não
+
+72
+00:05:51.160 --> 00:05:55.120
+queria essa compactação, você pode simplesmente setar essa
+
+73
+00:05:55.120 --> 00:05:59.720
+propriedade como sendo Falso. Então eu vou atualizar, não se preocupe,
+
+74
+00:05:59.720 --> 00:06:03.600
+porque eu vou atualizar também a nossa Collection, a Collection do Postman. Lá no
+
+75
+00:06:03.600 --> 00:06:09.000
+repositório você pode baixar essa Collection e utilizá-la aí no seu Postman.
+
+76
+00:06:09.000 --> 00:06:13.480
+Nós estamos setando aqui Thumbstones on Delete igual a Falso, então eu vou enviar
+
+77
+00:06:13.480 --> 00:06:19.000
+essa requisição. Beleza, foi processado, recebi um 200 e agora nós vamos testar.
+
+78
+00:06:19.000 --> 00:06:24.920
+Então, se nós observarmos aqui o nosso Banana Cake Pop, nós temos já um gênero
+
+79
+00:06:24.920 --> 00:06:28.560
+cadastrado com duas categorias, que eu havia cadastrado anteriormente, e nós
+
+80
+00:06:28.560 --> 00:06:31.800
+temos aqui as informações no banco de dados. Além disso, nós temos também a
+
+81
+00:06:31.800 --> 00:06:36.080
+nossa aplicação rodando, então a nossa API aqui está rodando, e nós não temos nenhum
+
+82
+00:06:36.080 --> 00:06:40.520
+log, porque eu limpei para facilitar a nossa visualização. O que eu farei agora é
+
+83
+00:06:40.520 --> 00:06:46.280
+justamente excluir um registro, eu vou excluir o relacionamento de
+
+84
+00:06:46.280 --> 00:06:52.560
+uma categoria com aquele gênero específico. Eu vou excluir aqui, vou dar
+
+85
+00:06:52.560 --> 00:06:57.760
+um Submit, vou voltar no Banana Cake Pop, vou rodar a Query aqui, e agora nós
+
+86
+00:06:57.760 --> 00:07:03.040
+veremos que esse gênero está associado com uma única categoria, ou seja, o evento
+
+87
+00:07:03.040 --> 00:07:06.240
+foi emitido corretamente, nós processamos tudo certo.
+
+88
+00:07:06.240 --> 00:07:09.720
+Agora, se nós voltarmos para a aplicação, nós temos simplesmente os logs de
+
+89
+00:07:09.720 --> 00:07:15.800
+sucesso, que é o log aqui para a chamada, a nossa API do catálogo de vídeos, para
+
+90
+00:07:15.800 --> 00:07:19.920
+obter o gênero totalmente atualizado. Então, o primeiro problema que
+
+91
+00:07:19.920 --> 00:07:23.440
+nós tínhamos agora já foi resolvido, você sabe que você pode contornar esse
+
+92
+00:07:23.560 --> 00:07:29.800
+problema diretamente na aplicação, caso você queira utilizar a
+
+93
+00:07:29.800 --> 00:07:35.000
+compactação de logs do Kafka, ou então, atualizar o conector. Você também pode, na
+
+94
+00:07:35.000 --> 00:07:39.760
+verdade, utilizando aqui configurações mais avançadas, utilizar a transformação.
+
+95
+00:07:39.760 --> 00:07:45.960
+Então, se você der uma olhada aqui na documentação do Kafka, você verá aqui
+
+96
+00:07:45.960 --> 00:07:52.640
+algumas informações relacionadas à transformação desses eventos.
+
+97
+00:07:52.640 --> 00:07:59.240
+Então, recomendo que você dê uma olhada, eu acho que está exatamente aqui, mas eu
+
+98
+00:07:59.240 --> 00:08:04.480
+acho que, observando aqui, ou lendo a documentação, tanto do Debismo como do Kafka,
+
+99
+00:08:04.480 --> 00:08:08.720
+você encontrará informações relacionadas a isso, onde você transforma
+
+100
+00:08:08.720 --> 00:08:14.400
+este evento, ou então, onde você exclui o evento de
+
+101
+00:08:14.400 --> 00:08:20.360
+exclusão, de fato, e você recebe só o tombstone. Então, existem formas diversas de
+
+102
+00:08:20.400 --> 00:08:24.760
+trabalhar, mas o padrão é isso, ou você recebe os dois eventos, ou você recebe
+
+103
+00:08:24.760 --> 00:08:28.560
+simplesmente o de exclusão, mas aí você não terá compactação.
+
+104
+00:08:28.560 --> 00:08:32.320
+Beleza? O primeiro problema é resolvido, espero que você tenha gostado, que você tenha
+
+105
+00:08:32.320 --> 00:08:36.160
+aprendido, vejo você na nossa próxima aula!
+

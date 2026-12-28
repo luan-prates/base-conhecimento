@@ -1,0 +1,1762 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.060
+Salve, Deus, beleza? Conte na nossa saga aqui a nossa API do catálogo.
+
+2
+00:00:04.220 --> 00:00:09.020
+Agora nós vamos ver a lógica por trás do que nós testamos na última aula,
+
+3
+00:00:09.100 --> 00:00:12.600
+nós vamos entender a ideia da implementação com Kafka Streams.
+
+4
+00:00:12.600 --> 00:00:14.740
+Eu não quero tornar isso aqui um curso de Java, né?
+
+5
+00:00:14.780 --> 00:00:17.080
+Então, eu não quero programar e ficar ensinando coisas.
+
+6
+00:00:18.080 --> 00:00:28.940
+Apesar que tem parte de Java no Full Cycle 3, você pode usar, estudar com a Scoff.net, enfim, olhar outras coisas para poder aprender Java.
+
+7
+00:00:29.020 --> 00:00:36.140
+Nosso objetivo aqui é mostrar essa ferramenta, você entender os conceitos dela, entender um pouquinho como que ela funciona,
+
+8
+00:00:36.240 --> 00:00:41.640
+que já vai te dar um caminho para que você saiba utilizá-la e evolua com ela.
+
+9
+00:00:42.060 --> 00:00:49.040
+Então, essa aplicação, eu tomei o devido cuidado para poder trabalhar com testes,
+
+10
+00:00:49.040 --> 00:00:57.180
+então eu criei aqui várias pastas para poder ver se tudo estava funcionando corretamente.
+
+11
+00:00:57.380 --> 00:01:01.060
+E o legal no caso de testes com essa questão do Kafka Streams
+
+12
+00:01:01.060 --> 00:01:07.300
+é que a gente consegue fazer testes, inclusive eles já rodam quando eu faço o build, né?
+
+13
+00:01:08.000 --> 00:01:10.200
+Eu não preciso do Kafka estar rodando,
+
+14
+00:01:10.200 --> 00:01:15.120
+então tem um mock do Kafka que você consegue usar no meio dos seus testes
+
+15
+00:01:15.120 --> 00:01:19.500
+para poder simular um tópico, dar entrada nele,
+
+16
+00:01:19.660 --> 00:01:25.000
+fazer o teste da topologia e a saída, ver como que ela está acontecendo.
+
+17
+00:01:25.700 --> 00:01:27.180
+Então, essa parte é bem legal.
+
+18
+00:01:27.500 --> 00:01:29.240
+Você pode dar uma olhada na parte de testes aqui.
+
+19
+00:01:29.960 --> 00:01:34.240
+A aplicação é essa Streaming Aggregates Application.
+
+20
+00:01:36.240 --> 00:01:38.800
+Streaming Aggregates Application.
+
+21
+00:01:39.900 --> 00:01:43.160
+Primeira coisa, nós usamos como exemplo,
+
+22
+00:01:44.160 --> 00:01:53.780
+que a gente viu lá com a Keytable, esse Basic Configurator para que a gente tenha a amostragem dos logs e configure a base para a gente poder executar o Kafka Streams.
+
+23
+00:02:04.260 --> 00:02:10.760
+inclusive aqui é do Google, para nos ajudar a trabalhar com essa questão de mandar o JSON lá para o tópico do agregado, né?
+
+24
+00:02:10.760 --> 00:02:13.100
+Porque o que a gente está fazendo aqui no final das contas,
+
+25
+00:02:14.680 --> 00:02:15.380
+isso aqui é um JSON.
+
+26
+00:02:16.560 --> 00:02:23.420
+Nesse caso, está vendo aqui, JSON, eu não tenho um Kafka Streams para ele.
+
+27
+00:02:23.420 --> 00:02:25.960
+Kafka Streams, ou melhor, o Schema
+
+28
+00:02:25.960 --> 00:02:28.000
+Registry só tá para
+
+29
+00:02:28.000 --> 00:02:30.020
+o Kafka Connect, que eu não preciso,
+
+30
+00:02:30.160 --> 00:02:31.900
+né? Eu gerei um JSON, já é mais que
+
+31
+00:02:31.900 --> 00:02:34.020
+suficiente, mas eu preciso falar
+
+32
+00:02:34.020 --> 00:02:36.240
+que o dado é JSON, porque senão, no caso, o RedPanda
+
+33
+00:02:36.240 --> 00:02:37.980
+aqui, por exemplo, não conseguiria nem
+
+34
+00:02:37.980 --> 00:02:40.000
+renderizar isso aqui,
+
+35
+00:02:40.260 --> 00:02:42.180
+tá? Então, eu tenho o endereço
+
+36
+00:02:42.180 --> 00:02:43.960
+do Kafka
+
+37
+00:02:43.960 --> 00:02:45.940
+Streams, ou melhor, do Kafka
+
+38
+00:02:45.940 --> 00:02:48.220
+eu estou com o Streams na cabeça, Kafka Stream
+
+39
+00:02:48.220 --> 00:02:50.560
+Rastree Roast, que está definido
+
+40
+00:02:50.560 --> 00:02:52.320
+nas variáveis de ambiente, a gente já conversou
+
+41
+00:02:52.320 --> 00:02:54.000
+tem aqui o exemplo com as variáveis
+
+42
+00:02:54.000 --> 00:02:56.640
+gere depois que você levanta
+
+43
+00:02:56.640 --> 00:02:59.520
+o container, porque aí vai estar
+
+44
+00:02:59.520 --> 00:03:00.140
+as variáveis
+
+45
+00:03:00.140 --> 00:03:02.520
+de forma definitiva, então a gente está
+
+46
+00:03:02.520 --> 00:03:04.380
+rodando lá na porta 883
+
+47
+00:03:04.380 --> 00:03:07.340
+através da host docker
+
+48
+00:03:07.340 --> 00:03:08.500
+interno.
+
+49
+00:03:12.700 --> 00:03:16.080
+Aí, lembra aquele conceito de SERD
+
+50
+00:03:16.080 --> 00:03:19.720
+que é serialization,
+
+51
+00:03:19.840 --> 00:03:24.260
+deserialization, que eu tenho que pegar de um tópico e eu vou deserializar
+
+52
+00:03:24.260 --> 00:03:26.220
+para minha linguagem de programação, no caso para o Java.
+
+53
+00:03:26.560 --> 00:03:32.620
+Vou pegar, está lá com esquema registry, eu vou pegar e converter para um JSON no Java,
+
+54
+00:03:32.980 --> 00:03:34.540
+ou converter para um outro formato.
+
+55
+00:03:35.080 --> 00:03:41.000
+Então, isso aqui define como ele vai lidar, tanto, eu já expliquei no nosso primeiro exemplo,
+
+56
+00:03:41.600 --> 00:03:46.380
+tanto para aqui quanto para o valor. Aqui também pode ser um valor, como a gente
+
+57
+00:03:46.380 --> 00:03:48.300
+vê, pegando aqui
+
+58
+00:03:48.300 --> 00:03:50.260
+de um tópico qualquer que vem lá
+
+59
+00:03:50.260 --> 00:03:52.480
+do banco de dados, a gente vê que aqui
+
+60
+00:03:52.480 --> 00:03:54.240
+é uma
+
+61
+00:03:54.240 --> 00:03:55.260
+struct, né?
+
+62
+00:03:56.400 --> 00:03:58.280
+Ela não é só o valor, ela está vindo dessa
+
+63
+00:03:58.280 --> 00:04:00.260
+forma. Terei como formatar lá com Kafka
+
+64
+00:04:00.260 --> 00:04:02.180
+Connect, para ela vir somente
+
+65
+00:04:02.180 --> 00:04:04.100
+o UUID, mas ela está vindo dessa forma.
+
+66
+00:04:04.200 --> 00:04:06.020
+Então, a gente tá
+
+67
+00:04:06.020 --> 00:04:08.040
+conversando com o programa, eu preciso entender
+
+68
+00:04:08.040 --> 00:04:09.920
+a gente precisa falar as mesmas
+
+69
+00:04:09.920 --> 00:04:11.700
+linguagens, né, então, beleza
+
+70
+00:04:11.700 --> 00:04:13.780
+então isso aqui tá definido
+
+71
+00:04:13.780 --> 00:04:15.980
+através do Avro, que é um
+
+72
+00:04:15.980 --> 00:04:18.120
+formato pra poder lidar
+
+73
+00:04:18.120 --> 00:04:18.540
+com
+
+74
+00:04:18.540 --> 00:04:21.860
+essas serializações
+
+75
+00:04:21.860 --> 00:04:24.180
+que é criada lá pela própria
+
+76
+00:04:24.180 --> 00:04:27.420
+Apache Foundation,
+
+77
+00:04:27.940 --> 00:04:32.180
+estou passando o schema registro que ele vai saber sempre quando ele lê alguma coisa
+
+78
+00:04:32.180 --> 00:04:36.540
+desses tópicos de banco de dados, ele vai saber me dar os dados certinhos.
+
+79
+00:04:37.920 --> 00:04:42.540
+Aí eu inicio o builder para poder criar a minha topologia.
+
+80
+00:04:42.540 --> 00:04:44.940
+E a minha topologia é isso aqui.
+
+81
+00:04:42.560 --> 00:04:42.920
+para poder criar a minha topologia.
+
+82
+00:04:44.920 --> 00:04:47.980
+E a minha topologia é isso aqui.
+
+83
+00:04:49.920 --> 00:04:52.640
+Nós vamos criar um tipo... A partir daqui são classes que eu criei
+
+84
+00:04:52.640 --> 00:04:55.160
+para que esse main não fique grande.
+
+85
+00:04:55.800 --> 00:04:59.880
+Então, eu tenho um streams.
+
+86
+00:05:01.200 --> 00:05:03.380
+Lembrar sempre de streams versus table.
+
+87
+00:05:03.380 --> 00:05:07.860
+Eu tenho uma streams para lidar com as transactions
+
+88
+00:05:07.860 --> 00:05:09.700
+que aconteceram
+
+89
+00:05:09.700 --> 00:05:15.160
+aí vou ter uma strings para poder lidar com os gêneros, que é só
+
+90
+00:05:15.160 --> 00:05:19.280
+os dados da tabela de gênero, outro para poder lidar
+
+91
+00:05:19.280 --> 00:05:20.940
+com a tabela dos relacionados
+
+92
+00:05:20.940 --> 00:05:37.000
+e aqui, aqui eu gero a minha topologia mesmo passando os três streams que eu capturei.
+
+93
+00:05:37.000 --> 00:06:06.800
+Então eu chamei aqui de genre aggregate topology config. E aí depois, a partir daqui, ela já está configurada para, eu coloquei saved, tanto para create or update, e daqui para baixo é simplesmente pegar as configurações que a gente colocou ali para do Kafka, se é from beginning e etc, aí eu passo o builder
+
+94
+00:06:06.800 --> 00:06:12.300
+que tem toda a topologia, as propriedades, tem a instância do streams
+
+95
+00:06:12.300 --> 00:06:16.100
+e aqui tem o start, e aí como eu já falei a gente pode rodar
+
+96
+00:06:16.100 --> 00:06:19.640
+isso aqui multi thread, fazer várias coisas em cima disso
+
+97
+00:06:19.640 --> 00:06:24.200
+então vamos entender o que está acontecendo aqui
+
+98
+00:06:24.200 --> 00:06:26.860
+primeiramente, nessa classe.
+
+99
+00:06:28.160 --> 00:06:32.860
+Então, ela está recebendo a instância do builder, porque ela vai fazer parte dele.
+
+100
+00:06:33.960 --> 00:06:47.000
+O Avro cede que ele precisa, sabe capturar as informações do tópico de transactions
+
+101
+00:06:47.180 --> 00:06:53.000
+é justamente esse tópico ali
+
+102
+00:06:53.000 --> 00:06:55.660
+e a parte para poder lidar com o JSON
+
+103
+00:06:55.660 --> 00:06:57.700
+então aqui
+
+104
+00:06:57.700 --> 00:07:03.620
+nesse create stream
+
+105
+00:07:03.620 --> 00:07:12.700
+nesse create stream eu vou criar a minha stream. Lembra que no vídeo anterior da minha Key Table, nós usamos o Builder para poder gerar uma table?
+
+106
+00:07:12.700 --> 00:07:18.200
+Aqui eu estou criando uma stream, a gente não precisa trabalhar com table, não precisa fazer consolidação como eu tinha explicado.
+
+107
+00:07:18.200 --> 00:07:25.000
+Então aqui eu tenho o tópico de entrada, que é a minha transaction
+
+108
+00:07:25.000 --> 00:07:29.300
+aí eu estou falando pra ele que dessa transaction nós vamos consumir
+
+109
+00:07:29.300 --> 00:07:31.060
+os dados
+
+110
+00:07:31.060 --> 00:07:32.720
+aqui
+
+111
+00:07:32.720 --> 00:07:34.940
+vai ser uma string que eu vou ler ela
+
+112
+00:07:34.940 --> 00:07:39.260
+aqui que ele acaba gerando aqui uma struct também que ele tem ali
+
+113
+00:07:39.260 --> 00:07:41.720
+tem o id da transação
+
+114
+00:07:41.720 --> 00:07:42.860
+aqui do
+
+115
+00:07:42.860 --> 00:07:43.760
+login
+
+116
+00:07:43.760 --> 00:07:54.180
+do MySQL, e o dado do valor é o AvroSerd com o Schema Registry,
+
+117
+00:07:54.180 --> 00:08:01.900
+porque eu tenho aqui um Schema Registry para esse tópico de Transaction também, como
+
+118
+00:08:01.900 --> 00:08:04.400
+eu vou lidar com as informações e tudo mais, tá?
+
+119
+00:08:05.180 --> 00:08:05.740
+Beleza.
+
+120
+00:08:06.240 --> 00:08:08.160
+Então, eu fiz essa configuração.
+
+121
+00:08:09.060 --> 00:08:13.200
+À medida que ele for capturando as informações,
+
+122
+00:08:14.380 --> 00:08:17.720
+eu quero filtrar as que forem diferentes de NULL,
+
+123
+00:08:17.860 --> 00:08:21.440
+porque às vezes eu posso ter, dependendo do que aconteceu no banco de dados,
+
+124
+00:08:23.060 --> 00:08:30.360
+transaction com null. Isso é apenas uma sanitização feita para poder organizar.
+
+125
+00:08:30.860 --> 00:08:37.820
+Aí, quando eu recupero esse dado do tópico,
+
+126
+00:08:38.820 --> 00:08:40.180
+então, ele vai criar esse stream.
+
+127
+00:08:40.180 --> 00:08:44.560
+Então, lembrando, eu tenho o mysql.transaction.
+
+128
+00:08:47.640 --> 00:08:50.840
+Aí, ele vai gerar um outro tópico Que...
+
+129
+00:08:50.840 --> 00:08:53.300
+Às vezes é difícil identificar o nome desses tópicos
+
+130
+00:08:53.300 --> 00:08:59.020
+É algum desses tópicos que estão aqui
+
+131
+00:08:59.020 --> 00:09:01.740
+Provavelmente algum desses changelogs aqui
+
+132
+00:09:01.740 --> 00:09:07.920
+Mas ele vai criar um novo tópico pra armazenar
+
+133
+00:09:07.920 --> 00:09:11.980
+esse stream e depois a gente vai fazer o processamento a partir desse novo
+
+134
+00:09:11.980 --> 00:09:16.120
+tópico e o transaction é apenas o tópico
+
+135
+00:09:16.120 --> 00:09:20.040
+de entrada, tá? Aí eu vou mapear
+
+136
+00:09:20.040 --> 00:09:23.920
+aqui o valor que eu tô recebendo, ele vai
+
+137
+00:09:23.920 --> 00:09:26.200
+ser deserializado, tem um
+
+138
+00:09:26.200 --> 00:09:27.680
+formato record,
+
+139
+00:09:27.960 --> 00:09:30.540
+alguma coisa que eu não lembro exatamente agora de cabeça,
+
+140
+00:09:31.920 --> 00:09:32.140
+e esse
+
+141
+00:09:32.140 --> 00:09:34.080
+formato record para poder acessar as
+
+142
+00:09:34.080 --> 00:09:36.180
+informações é complicado.
+
+143
+00:09:36.640 --> 00:09:38.080
+Então eu estou usando aquele
+
+144
+00:09:38.080 --> 00:09:40.160
+JSON,
+
+145
+00:09:40.160 --> 00:09:42.160
+o JSON
+
+146
+00:09:43.380 --> 00:09:44.620
+da Google
+
+147
+00:09:44.620 --> 00:09:50.120
+para poder pegar esse valor e jogar em uma classe que eu fiz.
+
+148
+00:09:51.020 --> 00:09:53.160
+Então, cada informação que está ali no tópico,
+
+149
+00:09:53.260 --> 00:09:57.820
+o status, o ID, o TMS, o event count e o data collection,
+
+150
+00:09:58.040 --> 00:10:00.960
+que são todas as informações que estão em transaction,
+
+151
+00:10:02.360 --> 00:10:05.800
+eu mapeei para uma classe melhor manipulada.
+
+152
+00:10:07.560 --> 00:10:11.460
+Não que a gente vá usar todas essas informações, mas
+
+153
+00:10:11.460 --> 00:10:15.860
+elas estão mapeadas aqui, que aí fica fácil de acessar.
+
+154
+00:10:16.600 --> 00:10:18.300
+As informações são públicas, né?
+
+155
+00:10:19.540 --> 00:10:23.640
+Inclusive tem até aqueles event collections, é desse tipo que eu posso
+
+156
+00:10:23.640 --> 00:10:26.260
+trabalhar com subclasses também no Java.
+
+157
+00:10:26.380 --> 00:10:28.320
+Orientação objeto é bem legal.
+
+158
+00:10:29.260 --> 00:10:29.780
+Beleza.
+
+159
+00:10:31.580 --> 00:10:34.940
+Aí está vendo que na verdade esse método é privado e esse aqui é público?
+
+160
+00:10:35.560 --> 00:10:42.540
+Na verdade aqui eu vou encabeçar ainda essa string fazendo o seguinte.
+
+161
+00:10:42.540 --> 00:10:45.720
+Eu estou pegando o valor diferente de null
+
+162
+00:10:45.720 --> 00:10:48.720
+converti ele para esse tipo
+
+163
+00:10:48.720 --> 00:10:49.980
+aí agora
+
+164
+00:10:49.980 --> 00:10:52.320
+fica fácil de eu acessar a informação
+
+165
+00:10:52.320 --> 00:10:53.520
+eu só quero pegar
+
+166
+00:10:53.520 --> 00:10:56.780
+mensagens
+
+167
+00:10:56.780 --> 00:10:58.300
+que estão lá que
+
+168
+00:10:58.300 --> 00:11:00.060
+tenham end
+
+169
+00:11:00.060 --> 00:11:02.340
+porque toda transaction
+
+170
+00:11:02.340 --> 00:11:04.420
+ela tem um begin e tem um end
+
+171
+00:11:04.420 --> 00:11:10.140
+então por exemplo essa aqui é o begin, eu não quero essa, eu quero essa aqui.
+
+172
+00:11:14.000 --> 00:11:25.680
+Então toda que tem end eu vou acabar pegando o id que está no valor. Eu tenho aqui essa identificação.
+
+173
+00:11:27.980 --> 00:11:31.880
+Que inclusive, a identificação, se eu quisesse capturar, também ela está no id, na key da
+
+174
+00:11:31.880 --> 00:11:36.040
+mensagem. Então, o que eu vou fazer aqui
+
+175
+00:11:36.040 --> 00:11:38.640
+no final das contas, é gerar uma nova stream
+
+176
+00:11:38.640 --> 00:11:44.080
+que vai ter esse dbTransaction
+
+177
+00:11:44.080 --> 00:11:46.760
+aqui, message
+
+178
+00:11:46.760 --> 00:11:49.180
+com os dados da forma que eles estão
+
+179
+00:11:49.180 --> 00:11:50.720
+somente que tem
+
+180
+00:11:50.720 --> 00:11:51.620
+end
+
+181
+00:11:51.620 --> 00:11:54.540
+no final
+
+182
+00:11:54.540 --> 00:11:55.520
+e aí
+
+183
+00:11:55.520 --> 00:11:57.640
+é
+
+184
+00:11:57.640 --> 00:12:01.120
+eu vou ter esse valor lá
+
+185
+00:12:01.120 --> 00:12:03.620
+e o id
+
+186
+00:12:03.620 --> 00:12:08.040
+ou melhor a key da mensagem que eu tenho, key e value, né?
+
+187
+00:12:08.040 --> 00:12:12.800
+Isso aqui eu tenho que explicar com bastante calma, a gente ainda está na transaction, né?
+
+188
+00:12:12.840 --> 00:12:16.720
+Então, a key vai ser igual a esse id aqui de cima,
+
+189
+00:12:16.720 --> 00:12:29.200
+e o valor vai ser igual a esse db transaction message, que é a mensagem que eu estou rastreando, tá? Beleza, desse meu novo stream.
+
+190
+00:12:30.540 --> 00:12:46.980
+Então, essa aqui é a nossa primeira parte. Agora fica mais fácil para os outros. Então, agora vamos para o gênero. o builder, o árvore o sed e o nosso json.
+
+191
+00:12:51.340 --> 00:12:51.460
+Aí aqui eu vou criar, olha só, eu tenho três métodos.
+
+192
+00:12:59.680 --> 00:13:01.200
+Primeiro aqui embaixo, a minha string pegando o tópico que rastreia as coisas de gênero.
+
+193
+00:13:06.080 --> 00:13:10.500
+Aí tem aquela configuração do sed, então aqui eu vou lidar com ela como um string E eu tenho o schema registry envolvido nesse árvore do set, beleza
+
+194
+00:13:10.500 --> 00:13:15.140
+Então se tiver algum nu, lembrar que a gente tem aquele tombstone event também
+
+195
+00:13:15.140 --> 00:13:18.600
+Eu quero fazer o descarte dele, né
+
+196
+00:13:18.600 --> 00:13:22.880
+Então se tiver alguma coisa com nu, já descarto
+
+197
+00:13:22.880 --> 00:13:27.840
+Aí também eu vou fazer o mapeamento para uma outra estrutura que eu criei,
+
+198
+00:13:28.380 --> 00:13:32.140
+que é o genreCDCMessage, isso aqui serve para o vídeo também.
+
+199
+00:13:32.140 --> 00:13:40.240
+Então, eu sei que todo CDC vai ter o before, o after, o operation,
+
+200
+00:13:40.440 --> 00:13:42.240
+e tem o transaction lá dentro também.
+
+201
+00:13:43.300 --> 00:13:45.920
+Se eu olhar dentro aqui de um gênero,
+
+202
+00:13:46.600 --> 00:13:48.060
+cadê o gênero?
+
+203
+00:13:50.060 --> 00:13:52.020
+Vou pegar as últimas mensagens aqui.
+
+204
+00:13:53.500 --> 00:13:57.640
+Está vendo que eu tenho aqui o transaction?
+
+205
+00:14:01.100 --> 00:14:04.040
+Vou colocar 100 por página,
+
+206
+00:14:04.160 --> 00:14:06.100
+que é que eu consigo pegar os últimos publicados,
+
+207
+00:14:06.180 --> 00:14:08.340
+que a gente vai ver que o transaction tem alguma coisa.
+
+208
+00:14:08.480 --> 00:14:10.120
+Está vendo que o transaction tem um id?
+
+209
+00:14:10.580 --> 00:14:13.600
+Vai ser a parte daqui que a gente vai fazer join, porque quando eu não faço join,
+
+210
+00:14:13.960 --> 00:14:19.300
+eu não estou olhando algo que é igual entre duas tabelas, no caso aqui entre dois tópicos.
+
+211
+00:14:19.300 --> 00:14:50.460
+Então eu vou rastrear, eu tenho aqui uma classe base que serve para o vídeo, e que com os dados, como eu estou usando o generic, tanto o before quanto o after, eles vão ser do tipo genre? Com os dados. Beleza. Então aqui na hora da gente trabalhar com streams, nós vamos ter dois streams.
+
+212
+00:14:51.520 --> 00:14:54.800
+Um que eu vou pegar todos os gêneros.
+
+213
+00:14:58.280 --> 00:15:09.260
+E outro para a gente poder pegar somente os que foram criados ou atualizados.
+
+214
+00:15:11.900 --> 00:15:17.200
+Esse carinha aqui está devolvendo tudo, então ele pega todos os gêneros que a gente tem.
+
+215
+00:15:17.920 --> 00:15:24.520
+Já esse aqui, ele vai ver, eu quero filtrar todos que o transaction é diferente de null
+
+216
+00:15:24.520 --> 00:15:27.980
+e que a operação seja create ou update.
+
+217
+00:15:28.560 --> 00:15:44.680
+Então, o id desse novo stream que está sendo criado, desse novo tópico, vai ser o id da transação e o valor vai ser o nosso genre cdc, como é que a gente colocou o nome dele aqui?
+
+218
+00:15:48.200 --> 00:15:52.100
+cdc message. Esse aqui vai ser o valor quando eu falo id, toda hora, é o id no final das contas
+
+219
+00:15:52.100 --> 00:15:55.160
+que é aqui, e aqui é o value
+
+220
+00:15:55.160 --> 00:15:59.620
+tá, então são esses, aqui eu estou gerando
+
+221
+00:15:59.620 --> 00:16:01.560
+mais dois streams
+
+222
+00:16:01.560 --> 00:16:07.440
+e aí nós temos o último, que é para os relacionados.
+
+223
+00:16:09.660 --> 00:16:10.600
+Então, o mesmo sistema.
+
+224
+00:16:10.860 --> 00:16:14.460
+Aqui já é um pouquinho mais de código.
+
+225
+00:16:15.000 --> 00:16:20.920
+Então, eu estou pegando o tópico que rastreia a tabela pivô,
+
+226
+00:16:20.920 --> 00:16:25.920
+e tem a configuração lá de set, filtro todos que não são null,
+
+227
+00:16:26.380 --> 00:16:30.120
+aí eu pego os valores, eu tenho um tipo também,
+
+228
+00:16:31.000 --> 00:16:35.860
+que vai ter ali o genre ID e o category ID, para eu poder lidar com eles.
+
+229
+00:16:36.840 --> 00:16:42.280
+Então, eu vou filtrar onde a transaction também é diferente de null,
+
+230
+00:16:42.280 --> 00:16:49.540
+porque ele vai ter lá a transaction, E a operação é de create, porque a gente tem que lembrar uma coisa.
+
+231
+00:16:50.880 --> 00:16:54.640
+Quando acontecer um update no gênero,
+
+232
+00:16:54.640 --> 00:16:57.680
+quando a gente fizer aqui esse patch,
+
+233
+00:16:58.460 --> 00:17:03.300
+no final das contas, ele vai fazer um start transaction,
+
+234
+00:17:04.760 --> 00:17:06.560
+aí depois ele faz lá o update,
+
+235
+00:17:09.120 --> 00:17:10.600
+faz um delete,
+
+236
+00:17:10.600 --> 00:17:10.700
+faz um delete,
+
+237
+00:17:10.900 --> 00:17:18.060
+category, genre, em todos os relacionados, né?
+
+238
+00:17:19.300 --> 00:17:21.500
+Aí depois ele vai fazendo os inserts
+
+239
+00:17:21.500 --> 00:17:26.540
+para poder fazer essa sincronização com os dados que a gente está passando ali.
+
+240
+00:17:27.020 --> 00:17:31.240
+Então é exatamente por isso que eu não estou interessado, eu tenho que tomar cuidado,
+
+241
+00:17:31.620 --> 00:17:35.080
+porque ali vai vir coisa de exclusão.
+
+242
+00:17:36.080 --> 00:17:39.900
+Eu tenho que só pegar os que são Creatives, que estão sendo inseridos.
+
+243
+00:17:39.900 --> 00:17:53.320
+Aí a mesma história, eu vou ter aqui igual ao id da transação e o value igual ao nosso message.
+
+244
+00:17:54.060 --> 00:17:59.080
+Nessas duas linhas aqui, nós aplicamos algo que está diferente em relação aos outros.
+
+245
+00:18:00.060 --> 00:18:09.520
+Imaginando que eu tenha vários inserts, insert into category genre, vamos supor que eu esteja inserindo três relacionados.
+
+246
+00:18:10.080 --> 00:18:15.280
+Eu vou rastreá-los e obviamente no streams todos vão ter o mesmo id.
+
+247
+00:18:15.280 --> 00:18:23.800
+Então aqui eu estou pedindo para que ele faça um agrupamento pelo id.
+
+248
+00:18:24.700 --> 00:18:28.600
+pelo ID. Eu não tenho um group by quando eu faço um SQL.
+
+249
+00:18:29.620 --> 00:18:33.580
+Eu não faço um group by em alguma coisa que eu quero agrupar
+
+250
+00:18:33.580 --> 00:18:37.040
+para um ID para poder fazer alguma contagem.
+
+251
+00:18:37.600 --> 00:18:39.940
+Então eu quero fazer esse group by aqui justamente
+
+252
+00:18:39.940 --> 00:18:51.440
+para poder rastrear essas transações que foram criadas ali naquela transaction.
+
+253
+00:18:51.720 --> 00:18:57.380
+É difícil às vezes falar a transação em si com o modo transação, pode ficar confuso.
+
+254
+00:18:57.380 --> 00:19:14.000
+Então eu quero fazer esse agrupamento em uma janela de tempo de 30 segundos para que eu não tenha colisão com outras transações que possam estar sendo feitas em cima daquele mesmo gênero.
+
+255
+00:19:14.920 --> 00:19:27.720
+Esse window aqui, buy, ele vai criar uma janela de transação de 30 segundos, ou seja, ele vai agrupar aquilo ali nessa janela e nós vamos usar nesse intervalo de tempo
+
+256
+00:19:27.720 --> 00:19:30.940
+para poder fazer a captura das informações necessárias.
+
+257
+00:19:30.940 --> 00:19:34.160
+O objetivo é justamente capturar esses caras que foram
+
+258
+00:19:34.160 --> 00:19:37.600
+criados. Então, eu criei o meu stream.
+
+259
+00:19:39.160 --> 00:19:42.600
+Aí aqui, nós vamos fazer
+
+260
+00:19:42.600 --> 00:19:47.120
+porque lembra quando eu estou fazendo um select
+
+261
+00:19:47.120 --> 00:19:48.240
+count
+
+262
+00:19:48.240 --> 00:19:50.080
+um select sum
+
+263
+00:19:50.080 --> 00:19:53.040
+um select average
+
+264
+00:19:53.040 --> 00:19:54.580
+no SQL
+
+265
+00:19:54.580 --> 00:19:57.080
+a gente vai acabar fazendo um groupby né
+
+266
+00:19:57.080 --> 00:20:01.000
+sempre
+
+267
+00:20:01.000 --> 00:20:05.460
+se eu tiver um groupby eu estou usando alguma função agregada.
+
+268
+00:20:08.480 --> 00:20:09.100
+Então, olha como que parece com um banco de dados.
+
+269
+00:20:11.940 --> 00:20:18.140
+Eu criei a minha stream aqui e nós vamos materializar uma nova stream.
+
+270
+00:20:19.080 --> 00:20:20.460
+Isso aqui é o materialized.
+
+271
+00:20:21.460 --> 00:20:23.440
+Serve para que a gente...
+
+272
+00:20:23.440 --> 00:20:26.560
+A gente vai capturar essas informações aqui agrupadas
+
+273
+00:20:26.560 --> 00:20:28.040
+o meu objetivo é converter
+
+274
+00:20:28.040 --> 00:20:29.940
+desse
+
+275
+00:20:29.940 --> 00:20:33.000
+cdc message
+
+276
+00:20:33.000 --> 00:20:34.740
+eu quero simplesmente
+
+277
+00:20:34.740 --> 00:20:38.780
+ids das categorias
+
+278
+00:20:38.780 --> 00:20:40.340
+num array simples
+
+279
+00:20:40.340 --> 00:20:42.220
+então aqui
+
+280
+00:20:42.220 --> 00:20:44.360
+eu crio
+
+281
+00:20:44.360 --> 00:20:47.000
+um array list considero como se fosse um Array convencional
+
+282
+00:20:49.200 --> 00:20:56.200
+do JavaScript, aí para cada grupo que eu encontrei de relacionados, eu vou pegar o
+
+283
+00:20:59.720 --> 00:21:05.660
+cdc que é o value, after, categoryId e adicionar e retorno ele. Então, isso aqui é como se fosse um reduce.
+
+284
+00:21:08.720 --> 00:21:12.460
+E aí, isso aqui é o meu materialized,
+
+285
+00:21:12.460 --> 00:21:14.760
+que eu vou gerar uma string
+
+286
+00:21:14.760 --> 00:21:20.000
+com aqui, que permanece a mesma coisa.
+
+287
+00:21:20.120 --> 00:21:24.480
+Então, olha só. Eu vou ter aqui, que é igual
+
+288
+00:21:24.480 --> 00:21:28.480
+a transaction, que eu já identifiquei aqui embaixo,
+
+289
+00:21:28.960 --> 00:21:36.580
+e o valor agora vai ser um monte de UUIDs somente com os IDs das categorias.
+
+290
+00:21:37.800 --> 00:21:44.800
+Então, nesse caso dos relacionados, que eu tenho várias mensagens envolvidas ali,
+
+291
+00:21:44.800 --> 00:21:45.240
+para uma inserção de gênero eu posso estar inserindo três ou quatro categorias. várias mensagens envolvidas ali.
+
+292
+00:21:46.880 --> 00:21:47.000
+Para uma inserção de gênero,
+
+293
+00:21:49.120 --> 00:21:49.940
+eu posso estar inserindo três ou quatro categorias.
+
+294
+00:21:52.040 --> 00:21:53.040
+Então, a gente faz
+
+295
+00:21:53.040 --> 00:21:54.960
+esse rastreamento para poder obter
+
+296
+00:21:54.960 --> 00:21:55.500
+isso aqui.
+
+297
+00:21:57.440 --> 00:21:58.220
+Tá. Então,
+
+298
+00:21:59.220 --> 00:22:00.700
+com isso aqui tudo feito,
+
+299
+00:22:01.140 --> 00:22:02.940
+nós vamos gerar, então, a nossa
+
+300
+00:22:02.940 --> 00:22:03.880
+topologia.
+
+301
+00:22:09.000 --> 00:22:14.000
+Tá. Essa separação ficou bacana para poder entender tudo o que está acontecendo. Então, aqui nesse ConfigureForSaved
+
+302
+00:22:14.000 --> 00:22:25.360
+a gente vai gerar todas as... aqui de fato que a gente está gerando as as streams, né? E aí eu tenho a classe
+
+303
+00:22:25.360 --> 00:22:27.520
+aqui que vai gerar a minha stream
+
+304
+00:22:27.520 --> 00:22:28.800
+para
+
+305
+00:22:28.800 --> 00:22:31.680
+fazer a saída do meu agregado.
+
+306
+00:22:31.760 --> 00:22:32.520
+Então eu recebo
+
+307
+00:22:32.520 --> 00:22:34.980
+a stream da transaction,
+
+308
+00:22:35.480 --> 00:22:36.920
+a stream do gênero e
+
+309
+00:22:36.920 --> 00:22:39.940
+aquela que vai gerar aquele arrayzinho
+
+310
+00:22:39.940 --> 00:22:41.740
+lá, que usou
+
+311
+00:22:41.740 --> 00:22:42.880
+o groupby e tudo mais.
+
+312
+00:22:43.680 --> 00:22:44.620
+Aí na hora de criar
+
+313
+00:22:44.620 --> 00:23:07.980
+a minha nova stream para poder ter o meu resultado, aí o que vai vir? O join. Então olha só, eu pegoar a key de um ser igual a key do outro.
+
+314
+00:23:09.160 --> 00:23:13.220
+Como a gente está colocando tudo id da transaction,
+
+315
+00:23:17.780 --> 00:23:27.860
+então é como se eu tivesse a junção dos valores, mas aqui eu recebo o valor da transaction à esquerda e do gênero à direita.
+
+316
+00:23:27.860 --> 00:23:37.640
+Mas eu quero a do gênero. Então, aqui eu já consigo pegar a minha mensagem, que é ela que vai gerar o meu agregado com todas as informações.
+
+317
+00:23:37.860 --> 00:23:44.300
+Eu tenho o ID do gênero, o nome, o executivo e a lista aqui de IDs.
+
+318
+00:23:42.260 --> 00:23:46.260
+e a lista aqui de IDs, tá? A diferença entre a ArrayList
+
+319
+00:23:46.260 --> 00:23:48.040
+e o List
+
+320
+00:23:48.040 --> 00:23:50.680
+é que o ArrayList
+
+321
+00:23:50.680 --> 00:23:52.300
+usa o List. A gente vê
+
+322
+00:23:52.300 --> 00:23:54.140
+que o List é uma interface.
+
+323
+00:23:54.960 --> 00:23:56.160
+Normalmente é assim que a gente faz
+
+324
+00:23:56.160 --> 00:23:58.300
+nas aplicações Java. Então aqui
+
+325
+00:23:58.300 --> 00:24:00.400
+eu já inicio a gerar o meu agregado. Então eu adiciono
+
+326
+00:24:00.400 --> 00:24:01.940
+todas as informações, beleza.
+
+327
+00:24:03.140 --> 00:24:04.440
+Agora, numa janela de
+
+328
+00:24:04.440 --> 00:24:04.840
+tempo
+
+329
+00:24:04.840 --> 00:24:07.940
+que eu coloco aqui de
+
+330
+00:24:07.940 --> 00:24:11.820
+5 segundos, justamente porque podem vir outras
+
+331
+00:24:11.820 --> 00:24:14.200
+mensagens com
+
+332
+00:24:14.200 --> 00:24:19.560
+o mesmo ID ali, então a janela de tempo é para poder evitar
+
+333
+00:24:19.560 --> 00:24:24.080
+bagunçar toda a mensagem que eu vou acabar gerando
+
+334
+00:24:24.080 --> 00:24:25.340
+aí nós vamos fazer o join toda a mensagem que eu vou acabar gerando,
+
+335
+00:24:28.620 --> 00:24:29.780
+aí nós vamos fazer o join com o outro.
+
+336
+00:24:31.580 --> 00:24:31.800
+Então, está vendo?
+
+337
+00:24:35.240 --> 00:24:35.760
+Tanto esse duration of seconds aqui,
+
+338
+00:24:37.280 --> 00:24:37.380
+quanto aqui são de 5 segundos,
+
+339
+00:24:38.960 --> 00:24:40.540
+para que a gente tenha aquele tempo ali para poder fazer a consolidação
+
+340
+00:24:40.540 --> 00:24:45.120
+e não confundir com outras mensagens
+
+341
+00:24:45.120 --> 00:24:47.680
+esse uso que não é obrigatório
+
+342
+00:24:47.680 --> 00:24:49.600
+depende do que você está fazendo, a gente tem ali
+
+343
+00:24:49.600 --> 00:24:52.000
+mensagens chegando o tempo
+
+344
+00:24:52.000 --> 00:24:53.080
+inteiro, né?
+
+345
+00:24:53.640 --> 00:24:55.920
+então, às vezes eu posso ter
+
+346
+00:24:55.920 --> 00:24:57.860
+mensagens que foram duplicadas
+
+347
+00:24:57.860 --> 00:24:59.900
+ou algo do tipo, então
+
+348
+00:24:59.900 --> 00:25:01.760
+isso aqui evita
+
+349
+00:25:01.760 --> 00:25:03.220
+que eu gere, por exemplo
+
+350
+00:25:03.220 --> 00:25:06.040
+dois gêneros, né?
+
+351
+00:25:07.040 --> 00:25:12.980
+Poderia estar gerando aqui duas mensagens duplicadas,
+
+352
+00:25:13.200 --> 00:25:16.040
+isso pode acontecer, perfeitamente pode acontecer com o Kafka Stream
+
+353
+00:25:16.040 --> 00:25:17.820
+se você não souber o que você está fazendo aqui.
+
+354
+00:25:18.380 --> 00:25:23.420
+Então essa janela de tempo é justamente para poder dar um prazo mais curto
+
+355
+00:25:23.420 --> 00:25:27.060
+e você faz isso conforme a sua estrutura do Kafka.
+
+356
+00:25:27.180 --> 00:25:34.180
+Então eu faço o join com a listagem de categorias, a gente vai ter o key também.
+
+357
+00:25:36.020 --> 00:25:38.000
+Key igual ao id da transação.
+
+358
+00:25:41.260 --> 00:25:44.060
+E também o outro, o key igual ao id da transação.
+
+359
+00:25:44.080 --> 00:25:46.240
+e também o outro, o key-goind da transação.
+
+360
+00:25:50.580 --> 00:25:50.760
+Então, pego aqui o write-value, que justamente são os IDs,
+
+361
+00:25:54.480 --> 00:25:55.520
+e adiciono todos aqui no meu agregado, que é esse left.
+
+362
+00:25:57.520 --> 00:25:58.460
+Porque aqui, quando eu faço o join de novo,
+
+363
+00:26:00.620 --> 00:26:12.260
+aqui ele já produziu uma primeira versão, ele já produziu uma primeira versão do agregado, aí ele guarda essa informação,
+
+364
+00:26:12.260 --> 00:26:19.160
+por isso que eu estou colocando esse tempo. Aí depois ele adiciona essa nova informação
+
+365
+00:26:19.160 --> 00:26:28.500
+e ele vai guardar num string, para que daí a gente coloque o nosso agregado de gênero.
+
+366
+00:26:28.580 --> 00:26:33.920
+Está vendo aqui embaixo? Aqui no final das contas a gente acaba fazendo aqui o createString, né?
+
+367
+00:26:33.920 --> 00:26:39.640
+E esse string, que é essa variável que está sendo controlada pela classe,
+
+368
+00:26:39.920 --> 00:26:43.280
+que depois vai ter o output que está ali em cima.
+
+369
+00:26:42.400 --> 00:26:45.760
+que depois vai ter o output que está ali em cima.
+
+370
+00:26:45.760 --> 00:26:47.280
+Então voltando
+
+371
+00:26:47.280 --> 00:26:54.140
+aqui para
+
+372
+00:26:54.140 --> 00:26:57.040
+nossa topologia
+
+373
+00:26:57.040 --> 00:26:59.600
+olha só, aqui eu criei
+
+374
+00:26:59.600 --> 00:27:03.000
+a instância da minha classe, aí aqui eu criei o string
+
+375
+00:27:03.000 --> 00:27:05.680
+e eu chamei o toOutput aqui, então primeiro eu
+
+376
+00:27:05.680 --> 00:27:07.880
+gero a stream, aqui ele não
+
+377
+00:27:07.880 --> 00:27:09.980
+está executando as coisas ainda com Kafka, somente
+
+378
+00:27:09.980 --> 00:27:11.560
+quando eu fizer o
+
+379
+00:27:11.560 --> 00:27:14.160
+eu posso ter várias topologias
+
+380
+00:27:14.160 --> 00:27:15.520
+inclusive dentro do mesmo
+
+381
+00:27:15.520 --> 00:27:17.700
+builder, eu poderia colocar o do
+
+382
+00:27:17.700 --> 00:27:19.900
+gênero se eu quisesse
+
+383
+00:27:19.900 --> 00:27:21.020
+aqui também
+
+384
+00:27:21.020 --> 00:27:24.280
+dentro desse mesmo builder e executo
+
+385
+00:27:24.280 --> 00:27:27.920
+e aí ele consegue receber as mensagens
+
+386
+00:27:27.920 --> 00:27:30.440
+e fazer tanto para gênero quanto para vídeo.
+
+387
+00:27:30.560 --> 00:27:32.500
+É só quando eu faço esse start que ele começa.
+
+388
+00:27:33.120 --> 00:27:38.220
+Então, ou seja, daqui eu tenho um builder pattern, que eu vou montando todo o meu Lego,
+
+389
+00:27:39.220 --> 00:27:46.480
+faço o build, e aí sim depois faço o start, e depois do do start se eu quiser fazer um shutdown, close
+
+390
+00:27:46.480 --> 00:27:48.460
+ou qualquer coisa assim, eu consigo
+
+391
+00:27:48.460 --> 00:27:50.600
+fazer, tá? Então pessoal
+
+392
+00:27:50.600 --> 00:27:52.660
+não é uma aula
+
+393
+00:27:52.660 --> 00:27:54.240
+aqui exatamente pra gente poder saber
+
+394
+00:27:54.240 --> 00:27:56.560
+cada detalhe, mas o que a gente tá entendendo
+
+395
+00:27:56.560 --> 00:27:58.500
+aqui justamente são os joins
+
+396
+00:27:58.500 --> 00:27:59.300
+a partir
+
+397
+00:27:59.300 --> 00:28:02.640
+dos IDs da transação
+
+398
+00:28:02.640 --> 00:28:03.500
+porque
+
+399
+00:28:03.500 --> 00:28:06.780
+entre os tópicos envolvidos,
+
+400
+00:28:07.180 --> 00:28:11.000
+o que eles vão ter de coincidência é o ID da transação.
+
+401
+00:28:11.900 --> 00:28:13.760
+Então a primeira coisa que ele pegou aqui,
+
+402
+00:28:13.760 --> 00:28:15.720
+ah, peraí, eu tenho um transaction com o end,
+
+403
+00:28:16.940 --> 00:28:22.020
+tenho um transaction com o status end, beleza, então eu vou pegar o ID dele,
+
+404
+00:28:24.000 --> 00:28:34.340
+gerar uma nova mensagem com isso, e agora eu vou analisar tanto o category genre quanto o genres,
+
+405
+00:28:35.760 --> 00:28:50.380
+para ver se no transaction deles eu tenho esse mesmo ID. Ah, eu tenho? Então a ideia é juntar toda aquela transação ali baseada no ID da transaction, gerando o novo tópico.
+
+406
+00:28:50.880 --> 00:28:51.760
+É isso que a gente está fazendo.
+
+407
+00:28:52.760 --> 00:29:06.400
+E obviamente fazendo ali aquelas operações para poder evitar inconsistência nas informações, tem informação duplicada também. a gente poderia ter um caso de na hora que ele vai colocar aqui o ID da categoria
+
+408
+00:29:06.400 --> 00:29:08.360
+poderia ter
+
+409
+00:29:08.360 --> 00:29:10.540
+IDs duplicados
+
+410
+00:29:10.540 --> 00:29:12.800
+a gente tem que tomar todos esses cuidados ali
+
+411
+00:29:12.800 --> 00:29:15.020
+para poder entender como que o fluxo
+
+412
+00:29:15.020 --> 00:29:17.160
+da string está chegando que a gente tem que processar
+
+413
+00:29:17.160 --> 00:29:19.180
+para poder processar de forma
+
+414
+00:29:19.180 --> 00:29:20.100
+correta
+
+415
+00:29:20.100 --> 00:29:22.680
+obviamente são muitos detalhes
+
+416
+00:29:22.680 --> 00:29:23.860
+você viu isso aqui
+
+417
+00:29:23.860 --> 00:29:26.440
+eu acredito que você tenha entendido a ideia
+
+418
+00:29:26.440 --> 00:29:28.340
+mas na hora que você olha pro código
+
+419
+00:29:28.340 --> 00:29:30.540
+não é tão fácil de entender
+
+420
+00:29:30.540 --> 00:29:33.000
+mas é o primeiro contato, é assim mesmo
+
+421
+00:29:33.000 --> 00:29:34.920
+também se você
+
+422
+00:29:34.920 --> 00:29:36.260
+nunca viu o Java é outro
+
+423
+00:29:36.260 --> 00:29:38.760
+dificultador, mas assim, é uma ferramenta
+
+424
+00:29:38.760 --> 00:29:40.580
+que se você
+
+425
+00:29:40.580 --> 00:29:42.180
+trabalha com Kafka
+
+426
+00:29:42.180 --> 00:29:44.260
+e tem essas necessidades de
+
+427
+00:29:44.260 --> 00:29:46.320
+transformar informações,
+
+428
+00:29:47.540 --> 00:29:52.140
+você não vai conseguir fazer isso com o KCQDB dessa forma,
+
+429
+00:29:52.560 --> 00:29:55.620
+porque seria meio concorrente dentro do próprio ecossistema.
+
+430
+00:29:55.620 --> 00:30:00.060
+Você não consegue fazer a transformação dessa forma e com Kafka Connect muito menos.
+
+431
+00:30:00.500 --> 00:30:04.180
+Então você tem uma ferramenta aqui de ETL, você pode fazer o que você quiser.
+
+432
+00:30:04.620 --> 00:30:09.800
+E claro, são ambientes grandes para aplicações gigantes.
+
+433
+00:30:10.800 --> 00:30:19.020
+Mas uma vez que você tem isso na mão, poxa, você consegue fazer contabilização, transformações, agregações,
+
+434
+00:30:19.180 --> 00:30:23.720
+fazer o que você quiser e gerar um valor enorme para o negócio.
+
+435
+00:30:24.220 --> 00:30:25.960
+Agora que a gente já fez essa parte,
+
+436
+00:30:26.080 --> 00:30:29.260
+teve essa aula aqui só explicando linha por linha,
+
+437
+00:30:29.740 --> 00:30:31.880
+nós vamos terminar o processo ali
+
+438
+00:30:31.880 --> 00:30:36.000
+criando um consumidor do gênero na nossa aplicação.
+
+439
+00:30:36.140 --> 00:30:37.120
+Então vamos seguir a nossa saga.
+
+440
+00:30:37.280 --> 00:30:38.700
+É isso aí e até a próxima.
+

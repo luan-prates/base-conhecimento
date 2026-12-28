@@ -1,0 +1,1094 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.160
+Pessoal, dez belezas. Continuando essa saga aqui do nosso CodeFlix,
+
+2
+00:00:03.300 --> 00:00:04.860
+sejam bem-vindos ao catálogo.
+
+3
+00:00:05.000 --> 00:00:08.360
+Nesta aula, eu quero encerrar essa parte aí de publicação,
+
+4
+00:00:08.500 --> 00:00:13.360
+esse assunto de publicação do evento de integração
+
+5
+00:00:13.500 --> 00:00:15.560
+ali no ReptiumEQ, que vai ser consumido lá
+
+6
+00:00:15.700 --> 00:00:18.860
+pelo outro microserviço, com os testes.
+
+7
+00:00:19.000 --> 00:00:23.160
+Eu vou mostrar aqui alguns testes que poderiam ser feitos,
+
+8
+00:00:23.300 --> 00:00:25.560
+a gente vai conversar sobre isso nesta aula,
+
+9
+00:00:25.700 --> 00:00:29.160
+e depois nós vamos para a parte ali do consumidor,
+
+10
+00:00:29.160 --> 00:00:33.920
+que vai receber o processamento do vídeo.
+
+11
+00:00:34.060 --> 00:00:36.720
+O vídeo vai ser quebrado lá no MP4 com o MPEG-10.
+
+12
+00:00:36.860 --> 00:00:38.720
+Então, bora aqui para o VS Code.
+
+13
+00:00:40.860 --> 00:00:43.820
+Eu acabei criando dois testes dentro do vídeo módulo,
+
+14
+00:00:43.960 --> 00:00:48.920
+eu vou explicar o porquê, porque fica mais fácil,
+
+15
+00:00:49.060 --> 00:00:51.820
+uma vez que eu já tenho tudo montado,
+
+16
+00:00:51.960 --> 00:00:57.720
+porque eu passo aqui os módulos, nós já vamos ter os repositórios,
+
+17
+00:00:58.320 --> 00:01:01.480
+tanto ali de categoria, de gênero, de Cast Member,
+
+18
+00:01:01.620 --> 00:01:05.880
+então, fica mais interessante para a gente poder brincar com o teste.
+
+19
+00:01:06.020 --> 00:01:12.280
+E para poder testar todo esse arco ali do lançamento de eventos,
+
+20
+00:01:12.420 --> 00:01:16.180
+é interessante testar com o Nest, porque ele está juntando tudo.
+
+21
+00:01:16.320 --> 00:01:20.980
+Quando eu olho para o caso de uso de Upload aqui,
+
+22
+00:01:22.580 --> 00:01:25.380
+é por isso que é legal trabalhar com eventos.
+
+23
+00:01:26.280 --> 00:01:30.180
+No princípio, aqui não tem nenhuma publicação no ReptMQ,
+
+24
+00:01:30.780 --> 00:01:34.480
+não faz parte do conhecimento desse caso de uso.
+
+25
+00:01:34.620 --> 00:01:36.580
+Eu vou ter uma fragmentação,
+
+26
+00:01:36.720 --> 00:01:41.580
+vou ter esse posicionamento dessa regra de negócio em outro lugar.
+
+27
+00:01:42.220 --> 00:01:46.140
+Então, até poderia simular aqui esse comportamento e tal,
+
+28
+00:01:46.280 --> 00:01:48.680
+colocando ali com o domênio evento imediato,
+
+29
+00:01:48.820 --> 00:01:50.940
+registrando o list, beleza.
+
+30
+00:01:51.540 --> 00:01:52.580
+Posso...
+
+31
+00:01:55.500 --> 00:01:57.400
+Uma situação que eu gosto nesse caso,
+
+32
+00:01:57.540 --> 00:01:59.400
+que como eu não tenho tudo isso junto,
+
+33
+00:01:59.540 --> 00:02:02.280
+a gente fez o teste de imagem,
+
+34
+00:02:02.400 --> 00:02:08.600
+que seria basicamente a mesma coisa dos áudios visuais.
+
+35
+00:02:09.740 --> 00:02:11.680
+A gente poderia, aqui no começo,
+
+36
+00:02:12.200 --> 00:02:15.040
+acabar acrescentando
+
+37
+00:02:15.540 --> 00:02:18.500
+aquele In-Memory,
+
+38
+00:02:18.640 --> 00:02:21.640
+nós não criamos um In-Memory Message Broker,
+
+39
+00:02:21.780 --> 00:02:24.300
+poderia colocar esse cara, registrar
+
+40
+00:02:27.380 --> 00:02:30.700
+um ouvinte nele, para ver se está chegando lá bonitinho,
+
+41
+00:02:30.840 --> 00:02:33.640
+está tudo em memória, vai ficar muito simples,
+
+42
+00:02:33.780 --> 00:02:39.680
+inclusive também a gente consegue fazer a publicação e até o consumo.
+
+43
+00:02:39.800 --> 00:02:41.900
+Enfim, tá?
+
+44
+00:02:42.700 --> 00:02:47.400
+Mas não é muito bom a gente fazer um teste,
+
+45
+00:02:47.540 --> 00:02:51.460
+eu posso até fazer um teste, mas aí sai um pouco da alçada
+
+46
+00:02:51.600 --> 00:02:53.640
+do que o próprio caso de uso está fazendo.
+
+47
+00:02:53.760 --> 00:02:55.260
+Então, o que eu acabei fazendo?
+
+48
+00:02:55.400 --> 00:02:58.740
+Primeira coisa, criei aqui um teste
+
+49
+00:02:58.860 --> 00:03:06.740
+para verificar os handlers, os ouvintes do vídeo.
+
+50
+00:03:07.400 --> 00:03:10.300
+Então, a ideia desse teste
+
+51
+00:03:11.080 --> 00:03:19.600
+é verificar se esse ouvinte aqui
+
+52
+00:03:21.780 --> 00:03:24.880
+está registrado bonitinho ali no Nest,
+
+53
+00:03:25.000 --> 00:03:29.600
+se ele está recebendo as dependências,
+
+54
+00:03:29.740 --> 00:03:33.680
+a gente acaba testando um monte de coisas de forma implícita.
+
+55
+00:03:33.920 --> 00:03:38.420
+Esse cara, ele está lá no Video Providers.
+
+56
+00:03:41.620 --> 00:03:44.420
+Ele está aqui para baixo, ele está na parte de handlers,
+
+57
+00:03:44.540 --> 00:03:46.180
+que acaba sendo um serviço.
+
+58
+00:03:46.320 --> 00:03:49.280
+Mas é muito importante que a gente veja se, de fato,
+
+59
+00:03:49.420 --> 00:03:54.180
+ele está registrado, se ele está ok.
+
+60
+00:03:54.320 --> 00:03:59.620
+Então, uma vez que eu dependo ali do Nest para ver tudo montado,
+
+61
+00:03:59.720 --> 00:04:05.720
+eu criei um teste em que nós vamos montar o módulo de vídeo
+
+62
+00:04:05.860 --> 00:04:07.260
+com as suas dependências.
+
+63
+00:04:07.380 --> 00:04:09.680
+Então, a gente tem que pegar o Config Module,
+
+64
+00:04:09.820 --> 00:04:13.520
+o Shared Module, o Event Module, o Use Case Module,
+
+65
+00:04:13.660 --> 00:04:18.360
+porque tem a parte ali do Application Service,
+
+66
+00:04:18.480 --> 00:04:22.620
+o Database Module, e a parte do ReptMQ.
+
+67
+00:04:22.760 --> 00:04:26.780
+Como o nosso objetivo é só ver se esse handler está registrado,
+
+68
+00:04:26.880 --> 00:04:31.040
+apesar da conexão com o ReptMQ ser rápida e tudo mais,
+
+69
+00:04:31.180 --> 00:04:35.040
+a gente pode trabalhar com o conceito de módulos fakes,
+
+70
+00:04:35.180 --> 00:04:37.920
+igual esse que eu acabei fazendo aqui.
+
+71
+00:04:39.180 --> 00:04:42.420
+Porque veja só, o nosso Videos Module
+
+72
+00:04:42.540 --> 00:04:45.640
+vai importar o ReptMQ Firefeature,
+
+73
+00:04:45.780 --> 00:04:49.240
+e ele depende do AMQP Connection,
+
+74
+00:04:50.480 --> 00:04:51.980
+passando para o Message Broker.
+
+75
+00:04:52.120 --> 00:04:55.220
+Mas como tem que ser esse AMQP Connection?
+
+76
+00:04:55.720 --> 00:04:58.880
+Ele não se importa se a gente passar um fake para ele.
+
+77
+00:04:59.020 --> 00:05:01.980
+Então, eu acabei gerando um módulo fake que inclusive pode ficar
+
+78
+00:05:02.120 --> 00:05:05.760
+em um outro arquivo, ele pode ser reusado em outros testes.
+
+79
+00:05:06.420 --> 00:05:09.780
+A gente faz aquela mesma situação ali de exportar um...
+
+80
+00:05:10.380 --> 00:05:12.780
+retornar um Dynamic Module.
+
+81
+00:05:13.060 --> 00:05:16.160
+Então, eu falo que eu estou colocando o nome do módulo,
+
+82
+00:05:16.280 --> 00:05:19.980
+ele vai ser global para o AMQP Connection ser global,
+
+83
+00:05:20.120 --> 00:05:24.680
+e no final das contas ali eu tenho um publish com um GST-FM,
+
+84
+00:05:24.780 --> 00:05:26.420
+isso aqui não vai ser utilizado,
+
+85
+00:05:26.540 --> 00:05:29.780
+mas é apenas para poder ter uma instância mock básica.
+
+86
+00:05:29.920 --> 00:05:31.720
+E aí, ele é acessível.
+
+87
+00:05:31.840 --> 00:05:33.640
+Então, no momento que eu fizer isso aqui,
+
+88
+00:05:34.280 --> 00:05:37.740
+vai ser essa instância que vai ser injetada lá no Message Broker,
+
+89
+00:05:37.880 --> 00:05:39.040
+o nosso serviço,
+
+90
+00:05:39.180 --> 00:05:41.520
+não vai ser feito conexão com o ReptMQ,
+
+91
+00:05:41.640 --> 00:05:45.240
+eu reduzo o tempo desse teste, então fique ligado nisso também.
+
+92
+00:05:45.540 --> 00:05:50.540
+Mas como nós temos dois serviços aqui,
+
+93
+00:05:50.780 --> 00:05:53.040
+que inclusive eu acho que no caso agora...
+
+94
+00:05:54.040 --> 00:05:55.640
+Vamos rodar.
+
+95
+00:05:57.840 --> 00:06:00.040
+Acho que dá para fazer uma redução.
+
+96
+00:06:10.280 --> 00:06:12.140
+Eu acho que esse Application Service aqui,
+
+97
+00:06:12.280 --> 00:06:13.780
+por enquanto, vou deixar ele comentado,
+
+98
+00:06:13.900 --> 00:06:15.140
+porque como a gente tirou o ScopeQuest,
+
+99
+00:06:15.280 --> 00:06:16.840
+não precisa fazer isso aqui mais.
+
+100
+00:06:19.580 --> 00:06:21.340
+Mas o nosso objetivo aqui...
+
+101
+00:06:23.040 --> 00:06:28.300
+É ver se eu tenho, na verdade, os eventos registrados.
+
+102
+00:06:32.340 --> 00:06:33.580
+Então, o que eu estou fazendo?
+
+103
+00:06:33.700 --> 00:06:37.780
+Estou pegando o Event Emirator 2, que é um serviço global,
+
+104
+00:06:38.300 --> 00:06:42.340
+e eu quero ver se tem um listener registrado
+
+105
+00:06:42.480 --> 00:06:45.780
+para um evento específico.
+
+106
+00:06:50.440 --> 00:06:52.040
+Inclusive, ele deu um erro aqui,
+
+107
+00:06:52.140 --> 00:06:54.040
+mas o nosso objetivo é justamente esse.
+
+108
+00:06:54.380 --> 00:06:55.940
+Verificar se o listener...
+
+109
+00:06:57.100 --> 00:06:59.780
+Verificar se eu tenho um evento...
+
+110
+00:07:01.980 --> 00:07:04.380
+Ou melhor, um listener registrado para esse evento,
+
+111
+00:07:04.700 --> 00:07:06.040
+é muito importante
+
+112
+00:07:06.580 --> 00:07:09.180
+para que, quando a gente tem a aplicação rodando,
+
+113
+00:07:09.700 --> 00:07:11.880
+de fato, esse evento aqui vai ser lançado
+
+114
+00:07:12.000 --> 00:07:13.640
+e vai resultar em alguma coisa.
+
+115
+00:07:15.540 --> 00:07:16.540
+Agora...
+
+116
+00:07:19.000 --> 00:07:21.100
+Está acontecendo aqui alguma questão?
+
+117
+00:07:22.540 --> 00:07:24.580
+Eu tenho aqui o meu evento.
+
+118
+00:07:26.140 --> 00:07:28.280
+O meu evento está com o nome correto.
+
+119
+00:07:29.380 --> 00:07:31.180
+Ele está importado aqui bonitinho.
+
+120
+00:07:32.240 --> 00:07:33.240
+Show de bola.
+
+121
+00:07:41.440 --> 00:07:45.080
+Vamos ver se a gente consegue pegar exatamente esse serviço aqui,
+
+122
+00:07:45.200 --> 00:07:47.900
+do Publish Module.
+
+123
+00:07:50.100 --> 00:07:51.580
+Eu passo esse cara.
+
+124
+00:07:52.900 --> 00:07:54.440
+O serviço está lá registrado.
+
+125
+00:07:56.580 --> 00:07:58.180
+Então, está correto.
+
+126
+00:07:58.300 --> 00:08:00.780
+Eu só queria ver se ele estava vindo ali.
+
+127
+00:08:01.600 --> 00:08:04.600
+E ele não conseguiu identificar
+
+128
+00:08:05.300 --> 00:08:07.380
+dado o que a gente colocou aqui.
+
+129
+00:08:08.000 --> 00:08:10.080
+Era o Module Init que eu tinha esquecido,
+
+130
+00:08:10.200 --> 00:08:13.580
+porque ele vai fazer o registro de todos os eventos,
+
+131
+00:08:13.700 --> 00:08:16.680
+mas eu não sei se ele vai fazer o registro de todos os eventos.
+
+132
+00:08:16.800 --> 00:08:19.080
+Então, eu vou fazer o registro de todos os eventos.
+
+133
+00:08:19.740 --> 00:08:22.920
+Porque ele vai fazer o registro dos eventos
+
+134
+00:08:23.040 --> 00:08:26.080
+depois que o módulo iniciou.
+
+135
+00:08:26.220 --> 00:08:28.420
+Só compilar o módulo não é suficiente
+
+136
+00:08:28.820 --> 00:08:30.720
+e essa parte aqui não é necessária.
+
+137
+00:08:31.080 --> 00:08:33.420
+Então, fica um teste bem simples,
+
+138
+00:08:33.540 --> 00:08:38.480
+mas muito útil para ver se eu tenho ali o registro.
+
+139
+00:08:39.340 --> 00:08:42.180
+Um outro tipo de teste que daria para poder fazer,
+
+140
+00:08:42.680 --> 00:08:45.320
+esse eu posso até mostrar aí no módulo extra,
+
+141
+00:08:45.740 --> 00:08:47.320
+mas também não é um teste complicado.
+
+142
+00:08:47.780 --> 00:08:50.180
+A gente pode pegar a classe
+
+143
+00:08:51.060 --> 00:08:55.960
+do PublishVideoMediaReplacedInKiwiHandler
+
+144
+00:08:56.520 --> 00:08:59.580
+e eu posso fazer com o ReflectionMetadata.
+
+145
+00:08:59.720 --> 00:09:01.720
+Tem até um serviço do Nest
+
+146
+00:09:01.860 --> 00:09:05.520
+que eu consigo extrair as informações de um decorator, por exemplo,
+
+147
+00:09:06.880 --> 00:09:10.180
+para ver se de fato esse cara aqui está ligado com um determinado evento.
+
+148
+00:09:10.320 --> 00:09:15.920
+Porque esse listeners aqui, ele me retorna uma função.
+
+149
+00:09:16.920 --> 00:09:21.760
+Vamos até pegar aqui e fazer um console log desse cara.
+
+150
+00:09:23.480 --> 00:09:26.120
+A gente vai ver que ele retorna ali uma função anônima.
+
+151
+00:09:27.060 --> 00:09:32.160
+Então, a gente não consegue saber de fato qual é a instância que tem ali,
+
+152
+00:09:32.280 --> 00:09:38.820
+mas sabendo que nós temos um listener registrado
+
+153
+00:09:39.960 --> 00:09:41.880
+para o product já é suficiente.
+
+154
+00:09:42.160 --> 00:09:45.660
+Aqui a intenção de mostrar para vocês a importância
+
+155
+00:09:45.980 --> 00:09:47.380
+de fazer certas verificações.
+
+156
+00:09:47.520 --> 00:09:52.080
+Agora, um outro teste que eu fiz aqui, que esse é mais complexo,
+
+157
+00:09:55.380 --> 00:10:00.180
+eu quero ver se o meu evento está publicando no ReptMQ
+
+158
+00:10:00.320 --> 00:10:02.020
+e se eu estou consumindo corretamente.
+
+159
+00:10:02.160 --> 00:10:05.380
+É um teste de integração, mas um nível aqui bem mais alto,
+
+160
+00:10:05.520 --> 00:10:09.920
+porque ele vai levantar banco, ele vai usar o ReptMQ
+
+161
+00:10:10.420 --> 00:10:12.660
+e vai acessar ali o UseCase.
+
+162
+00:10:13.060 --> 00:10:16.200
+Então, eu monto o meu módulo de vídeos,
+
+163
+00:10:18.600 --> 00:10:22.100
+coloco ali o Unit of Work Coverage Provided by Scope Request
+
+164
+00:10:24.300 --> 00:10:28.200
+e a gente tem que ter uma fila para poder fazer a publicação,
+
+165
+00:10:28.320 --> 00:10:30.720
+senão eu não vou conseguir fazer a verificação depois.
+
+166
+00:10:33.160 --> 00:10:36.060
+E é bom ter uma fila para teste e para esse teste específico
+
+167
+00:10:36.200 --> 00:10:37.460
+que a gente está trabalhando aqui.
+
+168
+00:10:37.600 --> 00:10:41.600
+Não tem a cerimônia em criar fila, o ReptMQ é preparado para criar
+
+169
+00:10:43.320 --> 00:10:46.600
+um monte de filas, ele é feito justamente para isso.
+
+170
+00:10:48.220 --> 00:10:50.700
+Então, o que eu acabo fazendo aqui?
+
+171
+00:10:50.820 --> 00:10:55.600
+Para não esperar o canal do ReptMQ ser criado aqui pela Lib,
+
+172
+00:10:56.520 --> 00:10:59.920
+a Lib do AMQP Connection Manager,
+
+173
+00:11:01.300 --> 00:11:04.660
+pode estar definido lá no módulo do ReptMQ
+
+174
+00:11:06.200 --> 00:11:07.200
+como...
+
+175
+00:11:08.200 --> 00:11:12.460
+A gente nem colocou aqui como await falso,
+
+176
+00:11:12.600 --> 00:11:16.060
+então, eu não tenho que esperar as coisas acontecerem para...
+
+177
+00:11:16.740 --> 00:11:20.140
+Ele não espera a conexão com o ReptMQ acontecer
+
+178
+00:11:20.260 --> 00:11:21.600
+para iniciar a aplicação.
+
+179
+00:11:22.540 --> 00:11:26.200
+É bom criar um canal, nós mesmos, nós já fizemos isso,
+
+180
+00:11:26.340 --> 00:11:29.960
+então, pego ali a conexão, faço a criação de um canal
+
+181
+00:11:30.940 --> 00:11:35.860
+e no momento que ele estiver disponível a uso,
+
+182
+00:11:36.100 --> 00:11:39.520
+nós vamos criar uma fila com esse nome,
+
+183
+00:11:39.660 --> 00:11:44.100
+a gente vai colocar aqui tudo durable igual a falso,
+
+184
+00:11:44.420 --> 00:11:48.900
+para não ter nenhuma surpresa.
+
+185
+00:11:50.800 --> 00:11:53.660
+A Exchange e a Routing Key,
+
+186
+00:11:53.800 --> 00:11:56.800
+nós estamos pegando exatamente do evento em questão.
+
+187
+00:11:59.920 --> 00:12:03.260
+Eu poderia até verificar se a Exchange existe,
+
+188
+00:12:03.360 --> 00:12:06.220
+mas como a gente vai usar a AMQ Directing,
+
+189
+00:12:06.360 --> 00:12:09.120
+eu não estou nem fazendo a acessão dela, da Exchange.
+
+190
+00:12:09.260 --> 00:12:12.420
+Então, eu crio a fila, faço o bind da fila
+
+191
+00:12:12.560 --> 00:12:15.760
+com a Exchange em questão do evento de integração
+
+192
+00:12:15.900 --> 00:12:20.900
+com a Routing Key em questão do evento de integração
+
+193
+00:12:21.260 --> 00:12:23.800
+e aqui faço um purge.
+
+194
+00:12:23.920 --> 00:12:26.160
+Eu estou colocando tudo isso encadeado
+
+195
+00:12:26.820 --> 00:12:30.800
+para que não aconteça nenhum problema.
+
+196
+00:12:30.920 --> 00:12:32.800
+Por que eu estou colocando esse DEM aqui?
+
+197
+00:12:32.960 --> 00:12:35.440
+Eu não poderia colocar esse purge junto com esse Promise All
+
+198
+00:12:35.560 --> 00:12:37.140
+porque ele executa tudo em paralelo.
+
+199
+00:12:37.500 --> 00:12:40.440
+Então, não tem problema
+
+200
+00:12:42.660 --> 00:12:45.900
+fazer aqui a acessão com o bind,
+
+201
+00:12:46.860 --> 00:12:47.900
+dessa forma.
+
+202
+00:12:48.860 --> 00:12:51.700
+O bind pode ser feito se a fila existir,
+
+203
+00:12:51.840 --> 00:12:53.340
+depois que ela existir,
+
+204
+00:12:53.460 --> 00:12:56.640
+vai acabar recebendo as mensagens ali roteadas pela Exchange.
+
+205
+00:12:57.000 --> 00:12:59.840
+Mas o purge precisa ser feito depois que a fila existe.
+
+206
+00:12:59.960 --> 00:13:02.240
+Então, eu sei que depois desse DEM aqui,
+
+207
+00:13:02.800 --> 00:13:04.300
+esses dois já foram executados,
+
+208
+00:13:04.440 --> 00:13:07.940
+no mínimo, o Assert Queue.
+
+209
+00:13:08.360 --> 00:13:10.800
+Então, a gente limpa a fila e depois,
+
+210
+00:13:10.940 --> 00:13:14.840
+aí eu vou criar uma categoria, um gênero, um vídeo,
+
+211
+00:13:15.140 --> 00:13:17.840
+usa-se sempre ali o repositório.
+
+212
+00:13:18.500 --> 00:13:20.300
+Está vendo aqui? Tudo isso aqui para cima
+
+213
+00:13:20.440 --> 00:13:22.300
+é tudo o que nós já fizemos aqui no curso.
+
+214
+00:13:22.900 --> 00:13:25.900
+Aí eu chamo o Use Case de Upload
+
+215
+00:13:26.700 --> 00:13:28.600
+e nós vamos passar o novo upload para ele.
+
+216
+00:13:28.600 --> 00:13:31.400
+Aqui, tanto faz o tamanho do arquivo,
+
+217
+00:13:31.540 --> 00:13:32.900
+ou como o arquivo está,
+
+218
+00:13:33.300 --> 00:13:35.400
+a gente só delimita as informações
+
+219
+00:13:36.340 --> 00:13:38.500
+e depois faz aquela lógica ali de consumo,
+
+220
+00:13:38.640 --> 00:13:42.000
+porque aqui, esperando, fazendo o await,
+
+221
+00:13:42.600 --> 00:13:43.600
+depois que ele executar,
+
+222
+00:13:43.740 --> 00:13:45.600
+ele já vai ter publicado lá na fila.
+
+223
+00:13:45.940 --> 00:13:47.600
+Então, quando eu criar o meu consumo
+
+224
+00:13:47.740 --> 00:13:49.300
+e fazer o resolve aqui com a promessa,
+
+225
+00:13:49.440 --> 00:13:51.600
+esperando isso acontecer, vou ter que ter a mensagem
+
+226
+00:13:52.040 --> 00:13:53.700
+e nós fazemos a acessão da mensagem.
+
+227
+00:13:53.840 --> 00:13:55.600
+Então, aquele princípio que a gente fez lá atrás
+
+228
+00:13:56.040 --> 00:13:58.140
+com o serviço de publicação
+
+229
+00:13:58.440 --> 00:14:02.080
+a gente publica e vê se está na fila
+
+230
+00:14:02.840 --> 00:14:04.040
+e aqui fecha o arco,
+
+231
+00:14:04.180 --> 00:14:07.540
+porque aí nós vemos aqui que o Source ID e o File Path
+
+232
+00:14:08.580 --> 00:14:10.140
+está conforme a gente espera,
+
+233
+00:14:10.280 --> 00:14:15.540
+porque o Source ID vai ter que ser o ID do vídeo.video
+
+234
+00:14:16.840 --> 00:14:19.640
+e o File Path é o próprio URL.
+
+235
+00:14:20.280 --> 00:14:24.840
+E no caso aqui, como eu não sei como esse objeto de valor está,
+
+236
+00:14:24.980 --> 00:14:27.340
+eu recupero o vídeo do banco de dados,
+
+237
+00:14:27.780 --> 00:14:30.780
+uma vez que ele sofreu o update aqui com o caso de uso.
+
+238
+00:14:30.900 --> 00:14:33.700
+Então, veja que o teste até ficou bem simples.
+
+239
+00:14:34.140 --> 00:14:38.780
+O que ficou ocupando mais linhas
+
+240
+00:14:38.900 --> 00:14:40.200
+são as configurações
+
+241
+00:14:40.340 --> 00:14:43.140
+para que a gente possa rodar esse teste no final das contas.
+
+242
+00:14:43.600 --> 00:14:45.400
+Então, esse aqui é um tipo de teste
+
+243
+00:14:45.780 --> 00:14:49.200
+que nós podemos fazer, ele é importante.
+
+244
+00:14:49.480 --> 00:14:53.280
+A gente tem o ReptMQ rodando localmente,
+
+245
+00:14:53.380 --> 00:14:57.640
+então, acaba sendo um teste de integração com o NEST,
+
+246
+00:14:57.780 --> 00:15:01.140
+o caso de uso, ReptMQ e banco de dados.
+
+247
+00:15:04.620 --> 00:15:07.480
+E aí, com esse teste aqui específico,
+
+248
+00:15:07.620 --> 00:15:09.540
+não precisaria, depois,
+
+249
+00:15:09.680 --> 00:15:15.320
+num caso de um teste de integração com um controller da vida,
+
+250
+00:15:16.040 --> 00:15:17.520
+fazer todo esse teste de novo.
+
+251
+00:15:17.640 --> 00:15:18.840
+Tome cuidado com isso,
+
+252
+00:15:18.980 --> 00:15:20.520
+porque aí eu estaria...
+
+253
+00:15:21.340 --> 00:15:22.920
+Não fique fazendo retestes.
+
+254
+00:15:23.180 --> 00:15:24.680
+Ainda mais nesses níveis aqui,
+
+255
+00:15:24.980 --> 00:15:26.520
+porque, senão, vai ter um custo bem alto.
+
+256
+00:15:26.660 --> 00:15:28.980
+Se você já tem esse teste muito bem feito
+
+257
+00:15:29.960 --> 00:15:33.520
+com o render, ele já está ok,
+
+258
+00:15:33.660 --> 00:15:35.220
+então, quando você está lá no controller,
+
+259
+00:15:35.360 --> 00:15:37.660
+você vai só se preocupar com as questões da requisição
+
+260
+00:15:38.020 --> 00:15:39.620
+e se ele está acessando o caso de uso
+
+261
+00:15:39.760 --> 00:15:40.760
+e está passando os dados lá.
+
+262
+00:15:40.880 --> 00:15:43.720
+Você já testou o restante, então, deveria funcionar,
+
+263
+00:15:43.860 --> 00:15:45.620
+a não ser que você tenha um motivo muito específico para isso.
+
+264
+00:15:45.760 --> 00:15:46.760
+Show de bola, pessoal.
+
+265
+00:15:47.520 --> 00:15:49.820
+Então, fechamos essa parte aqui de publicação,
+
+266
+00:15:49.960 --> 00:15:52.280
+agora vem o processo contrário,
+
+267
+00:15:52.280 --> 00:15:54.180
+que o microserviço,
+
+268
+00:15:54.320 --> 00:15:57.840
+quando ele terminar de fazer o processamento do MP4,
+
+269
+00:15:57.980 --> 00:16:00.280
+ele vai republicar de novo
+
+270
+00:16:01.840 --> 00:16:03.840
+a informação e nós vamos consumir
+
+271
+00:16:03.980 --> 00:16:05.440
+e nós já temos um caso de uso ali
+
+272
+00:16:05.580 --> 00:16:10.140
+para poder processar esse processamento do vídeo.
+
+273
+00:16:10.280 --> 00:16:13.080
+Então, vamos seguir a nossa saga, é isso aí e até a próxima.
+

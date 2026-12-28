@@ -1,0 +1,306 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.240
+Olá, seja muito bem-vindo a mais uma aula aqui do nosso curso, e na aula de hoje nós
+
+2
+00:00:04.240 --> 00:00:09.760
+iremos falar sobre os índices invertidos, que são na verdade a razão pela qual o Elasticsearch
+
+3
+00:00:09.760 --> 00:00:13.680
+é uma ferramenta tão poderosa para trabalhar com busca de texto.
+
+4
+00:00:13.680 --> 00:00:18.240
+Mas para que a gente consiga entender, eu imagino que você já tem um conhecimento
+
+5
+00:00:18.240 --> 00:00:23.160
+bastante avançado de bancos de dados relacionais, então com certeza você já sabe como funciona
+
+6
+00:00:23.160 --> 00:00:27.880
+um índice de um banco de dados relacional, então nós vamos tentar modelar aqui um cenário
+
+7
+00:00:27.880 --> 00:00:33.160
+hipotético em um banco de dados relacional para que depois a gente consiga entender como
+
+8
+00:00:33.160 --> 00:00:37.840
+esse cenário pode ser muito mais performático utilizando o Elasticsearch, beleza?
+
+9
+00:00:37.840 --> 00:00:43.160
+Imagino que nós temos um banco de dados relacional com uma tabela que possui o campo document,
+
+10
+00:00:43.160 --> 00:00:49.080
+e esse campo ele será utilizado em várias pesquisas, em várias buscas, e as informações
+
+11
+00:00:49.080 --> 00:00:53.720
+que nós vamos salvar neste campo são ilustradas aqui nesses documentos que nós temos aqui
+
+12
+00:00:53.720 --> 00:01:00.800
+do lado esquerdo dessa imagem, nós vamos ter informações como essas aqui, informações
+
+13
+00:01:00.800 --> 00:01:07.280
+como o do documento 1, documento 2 e documento 3, então é um texto, um texto simples.
+
+14
+00:01:07.280 --> 00:01:13.040
+E bom, a primeira ideia que nós temos para termos uma busca performática neste campo
+
+15
+00:01:13.040 --> 00:01:17.640
+é criar um índice, seria aí eu acho que a primeira iniciativa que nós teríamos,
+
+16
+00:01:17.640 --> 00:01:21.160
+e bom, nós criamos um índice, e um índice num banco de dados relacional nada mais é
+
+17
+00:01:21.160 --> 00:01:26.000
+do que pegar cada uma das entradas, cada um dos registros, pegar a informação daquele
+
+18
+00:01:26.000 --> 00:01:33.320
+campo indexado, criar uma entrada lá no índice e apontar para o registro ou os registros
+
+19
+00:01:33.320 --> 00:01:39.200
+que possuem aquele valor, então nós teremos aqui todo esse texto como sendo uma única
+
+20
+00:01:39.200 --> 00:01:44.880
+entrada dentro do nosso índice apontando para o documento 1, nós teremos também o
+
+21
+00:01:44.880 --> 00:01:50.680
+texto do documento 2 como sendo uma única entrada no nosso índice apontando para onde
+
+22
+00:01:50.680 --> 00:01:57.520
+está salvo o registro 2 ou o documento 2, e a mesma coisa para o documento 3, beleza.
+
+23
+00:01:57.520 --> 00:02:03.560
+Caso a gente queira fazer uma busca pelo texto completo, da forma como está aqui, vai funcionar
+
+24
+00:02:03.560 --> 00:02:08.640
+perfeitamente, nós teremos aí uma busca bastante rápida, bastante performática,
+
+25
+00:02:08.640 --> 00:02:09.640
+sem nenhum problema.
+
+26
+00:02:09.640 --> 00:02:15.200
+O problema acontece quando a gente deseja fazer uma busca aproximada, uma busca por
+
+27
+00:02:15.200 --> 00:02:22.440
+palavras chaves, então imagina que eu queira simplesmente pesquisar os registros em que
+
+28
+00:02:22.440 --> 00:02:29.920
+no campo document nós tenhamos bright, as palavras bright, e breezy, essas são as duas
+
+29
+00:02:29.920 --> 00:02:35.960
+palavras que eu quero buscar, nesse caso o banco de dados relacional teria que percorrer
+
+30
+00:02:35.960 --> 00:02:44.200
+o índice inteiro e verificar em cada uma das entradas do índice se aquele texto possui
+
+31
+00:02:44.200 --> 00:02:49.000
+aqueles dois termos pesquisados, então a gente já consegue ver que vai ser uma busca
+
+32
+00:02:49.000 --> 00:02:54.680
+extremamente ineficiente, e não é isso que a gente quer, e aqui nós conseguimos resolver
+
+33
+00:02:54.680 --> 00:03:01.240
+esse problema com os índices invertidos dentro do Elasticsearch, certo, no índice invertido
+
+34
+00:03:01.240 --> 00:03:07.800
+nós temos uma indexação para cada termo de cada um dos documentos, e cada um dos termos
+
+35
+00:03:07.800 --> 00:03:12.640
+aponta para os documentos que possuem aquele termo específico, então nós podemos ver
+
+36
+00:03:12.640 --> 00:03:18.360
+aqui que a primeira entrada dentro do nosso índice invertido é o termo best, observe
+
+37
+00:03:18.360 --> 00:03:23.480
+também que os termos estão ordenados, dessa forma nós temos uma busca bem rápida, o
+
+38
+00:03:23.480 --> 00:03:29.000
+primeiro termo é o termo best, que aponta para o documento 2, isso significa que simplesmente
+
+39
+00:03:29.000 --> 00:03:34.400
+o documento 2 possui a palavra best, já a palavra blue, ela está presente tanto no
+
+40
+00:03:34.400 --> 00:03:42.560
+documento 1, quanto no documento 3, então no exemplo que eu dei, caso nós precisemos
+
+41
+00:03:42.560 --> 00:03:48.720
+buscar pelos documentos que possuem bright e breezy, basta nós verificarmos aqui o termo
+
+42
+00:03:48.720 --> 00:03:54.880
+bright, que é o termo de ID 3, que aponta para os documentos 1 e 3, e também o termo
+
+43
+00:03:54.880 --> 00:04:01.000
+breezy que aponta para 1, e aí basta nós fazermos a interseção entre esses dois conjuntos,
+
+44
+00:04:01.000 --> 00:04:05.600
+que irão se tornar simplesmente o documento 1, e nós podemos ver aqui que nós teremos
+
+45
+00:04:05.600 --> 00:04:09.440
+uma busca extremamente mais eficiente, certo?
+
+46
+00:04:09.440 --> 00:04:16.520
+Um outro conceito bastante importante é o conceito de stop word list, que são as palavras
+
+47
+00:04:16.520 --> 00:04:21.240
+que não fazem muito sentido, que não dão tanto significado para a nossa busca, que
+
+48
+00:04:21.240 --> 00:04:26.080
+são por exemplo, artigos, preposições, alguns adverbios, e algumas coisas que estão
+
+49
+00:04:26.080 --> 00:04:30.280
+ali simplesmente para conectar os termos, algumas particularidades de cada linguagem
+
+50
+00:04:30.280 --> 00:04:35.920
+e assim por diante, nós temos aqui, por exemplo, o artigo A, que em inglês é 1,
+
+51
+00:04:35.920 --> 00:04:43.280
+o E, não sei se é preposição, adverbio, enfim, mas a palavra E, que seria winds em
+
+52
+00:04:43.280 --> 00:04:47.400
+inglês, around, e assim por diante, são palavras que não dizem muita coisa sobre
+
+53
+00:04:47.400 --> 00:04:54.400
+o que nós queremos buscar, já palavras como por exemplo, butterfly, bright, blue, breeze,
+
+54
+00:04:54.400 --> 00:05:00.600
+são palavras interessantes, que fazem sentido de fato na busca que nós estamos fazendo,
+
+55
+00:05:00.600 --> 00:05:01.600
+beleza?
+
+56
+00:05:01.600 --> 00:05:06.800
+As palavras da stop word list, elas são ignoradas, elas não são indexadas, elas simplesmente
+
+57
+00:05:06.800 --> 00:05:12.320
+não tem nenhum sentido, nenhum significado para dentro da nossa busca, dentro do Elasticsearch,
+
+58
+00:05:12.320 --> 00:05:17.920
+lembrando, quando nós estamos falando sobre campos para full text search, porque nós temos
+
+59
+00:05:17.920 --> 00:05:24.960
+diferentes tipos de campos, que são um pouco mais simples, mas a ideia mesmo do Elasticsearch,
+
+60
+00:05:24.960 --> 00:05:30.160
+que de fato traz benefício, é esse tipo de indexação aqui, vocês podem verificar
+
+61
+00:05:30.160 --> 00:05:39.440
+isso também, fazer busca, fazer pesquisas, utilizando o Lucene Inverted Index, esse tipo
+
+62
+00:05:39.440 --> 00:05:45.400
+de índice invertido é chamado de Lucene, a ideia geral da indexação é essa, na verdade
+
+63
+00:05:45.400 --> 00:05:51.480
+o Elasticsearch não indexa exatamente os termos como eles estão nos documentos, ele
+
+64
+00:05:51.480 --> 00:05:57.040
+é algo mais próximo a esse cenário aqui, esse cenário onde nós temos aqui nesse exemplo
+
+65
+00:05:57.040 --> 00:06:03.800
+a palavra consignment, que seria um substantivo, nós temos o consignment, e aqui ele salva
+
+66
+00:06:03.800 --> 00:06:11.240
+no índice invertido como consign, que seria a base, que seria ali o termo mais básico,
+
+67
+00:06:11.240 --> 00:06:16.720
+a variação mais básica desse termo, dessa forma ele consegue fazer um match, quando
+
+68
+00:06:16.720 --> 00:06:23.600
+nós buscarmos por consignment, ou simplesmente por consign, ou por consigns no plural, ou
+
+69
+00:06:23.600 --> 00:06:29.680
+quando o verbo estiver sendo conjugado, em uma diferente forma conjugal, então nós
+
+70
+00:06:29.680 --> 00:06:34.960
+temos aqui essas variações, que nos permitem fazer buscas ainda mais aprimoradas, mas eu
+
+71
+00:06:34.960 --> 00:06:39.680
+acho que a ideia básica é isso, ele pega um termo, ele tokeniza, esse processo é chamado
+
+72
+00:06:39.680 --> 00:06:45.480
+de tokenização, salva no índice invertido, apontando para o documento que possui aquele
+
+73
+00:06:45.480 --> 00:06:46.480
+termo.
+
+74
+00:06:46.480 --> 00:06:51.680
+E é isso, é assim que o Elasticsearch funciona, de uma forma mais geral, de uma forma mais
+
+75
+00:06:51.680 --> 00:06:56.240
+ampla, mas eu acho que já é o suficiente para nós passarmos para a implementação.
+
+76
+00:06:56.240 --> 00:06:58.000
+Portanto, vejo você na próxima aula.
+

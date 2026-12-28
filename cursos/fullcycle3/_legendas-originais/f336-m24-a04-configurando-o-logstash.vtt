@@ -1,0 +1,194 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.680
+Olá pessoal, sejam muito bem-vindos a mais uma aula aqui do nosso curso. E agora nós
+
+2
+00:00:03.680 --> 00:00:07.560
+iremos definir o último container dentro desse Docker Compose. Nós ainda também
+
+3
+00:00:07.560 --> 00:00:12.520
+precisamos adicionar a definição do container do Filebits dentro do
+
+4
+00:00:12.520 --> 00:00:16.200
+outro Docker Compose, que é o Docker Compose da aplicação. Porém aqui, para esse
+
+5
+00:00:16.200 --> 00:00:21.160
+Docker Compose específico, será o último. Vamos lá, assim como eu fiz para os
+
+6
+00:00:21.160 --> 00:00:27.240
+outros dois containers, eu vou copiar toda a definição do container e vou colar aqui
+
+7
+00:00:27.240 --> 00:00:34.360
+dentro. Vamos lá, logstash, beleza. A imagem ela vem de docker.elastic.co
+
+8
+00:00:34.360 --> 00:00:41.120
+barra logstash e nós temos a versão sendo 7.17.10, a mesma das demais.
+
+9
+00:00:41.120 --> 00:00:45.120
+Temos a definição de um container name aqui, sem segredo. Temos a mesma política
+
+10
+00:00:45.120 --> 00:00:48.680
+de reinicialização, então em caso de falha o container ele reinicia
+
+11
+00:00:48.680 --> 00:00:52.520
+automaticamente. E temos o mapeamento de volume, nós estamos mapeando para
+
+12
+00:00:52.520 --> 00:00:58.200
+dentro de .docker, barra logstash, barra pipeline. Aqui é o diretório dentro do
+
+13
+00:00:58.200 --> 00:01:01.560
+container para o qual nós estamos mapeando esse volume e estamos dizendo
+
+14
+00:01:01.560 --> 00:01:05.360
+que é um mapeamento read-only. Nós temos também um mapeamento de portas,
+
+15
+00:01:05.360 --> 00:01:10.000
+um mapeamento padrão para a porta 25826 e a mesma porta para dentro do
+
+16
+00:01:10.000 --> 00:01:15.880
+container. E a porta 5044 também sendo mapeada para a porta 5044 de dentro do
+
+17
+00:01:15.880 --> 00:01:20.840
+container. E por fim, uma variável de ambiente aqui, que é uma configuração
+
+18
+00:01:20.840 --> 00:01:25.080
+aqui de full, dessa variável de ambiente, nós não precisamos entrar em detalhes
+
+19
+00:01:25.080 --> 00:01:29.000
+do significado aqui dessa variável de ambiente, beleza?
+
+20
+00:01:29.000 --> 00:01:32.360
+Vamos salvar esse arquivo e para o logstash nós precisamos de algumas
+
+21
+00:01:32.360 --> 00:01:35.960
+configurações adicionais, uma vez que ele precisa saber de onde estão vindo os
+
+22
+00:01:35.960 --> 00:01:41.800
+dados, que no nosso caso os dados virão do filebits, né, virão do bits.
+
+23
+00:01:41.800 --> 00:01:45.200
+Nós precisamos também saber se há algum filtro que nós precisamos
+
+24
+00:01:45.200 --> 00:01:49.680
+aplicar sobre esses logs, se há alguma transformação, como adição de alguma tag,
+
+25
+00:01:49.680 --> 00:01:53.200
+remoção de alguma tag, alguma transformação qualquer nesses elementos
+
+26
+00:01:53.200 --> 00:01:57.160
+que nós precisamos efetuar e também qualquer output para onde nós vamos
+
+27
+00:01:57.160 --> 00:02:02.400
+enviar todos esses logs. Bom, nós vamos precisar aqui, pessoal, criar esse
+
+28
+00:02:02.400 --> 00:02:05.400
+diretório, esse diretório que nós estamos mapeando. Então, nós vamos aqui para dentro
+
+29
+00:02:05.400 --> 00:02:11.560
+de elastic.docker, vamos definir uma nova pasta e nós, dentro aqui da pasta
+
+30
+00:02:11.560 --> 00:02:17.960
+pipeline, nós vamos criar o arquivo logstash.conf. Pessoal, esse arquivo de
+
+31
+00:02:17.960 --> 00:02:23.120
+configuração, ele possui três componentes principais, um input, um
+
+32
+00:02:23.120 --> 00:02:29.480
+filter e, por fim, um output. Bom, os nomes são bem explicativos, né?
+
+33
+00:02:29.480 --> 00:02:33.960
+Aqui em input, nós vamos colocar de onde estão vindo os dados que o logstash
+
+34
+00:02:33.960 --> 00:02:39.680
+precisa fazer a ingestão e esses dados, eles vêm do bits e aqui nós precisamos
+
+35
+00:02:39.680 --> 00:02:44.880
+informar a porta pela qual esses dados serão enviados, que é a porta 5044, que
+
+36
+00:02:44.880 --> 00:02:51.560
+inclusive está mapeada aqui, 5044. E, por fim, nós vamos definir aqui o output.
+
+37
+00:02:51.560 --> 00:02:57.000
+O output, ele será o elasticsearch, nós vamos definir aqui elasticsearch e nós
+
+38
+00:02:57.000 --> 00:03:00.240
+precisamos passar os hosts, que no nosso caso é somente um, nós estamos
+
+39
+00:03:00.240 --> 00:03:06.520
+trabalhando aqui com single node e esse elasticsearch, ele está definido no
+
+40
+00:03:06.520 --> 00:03:11.880
+host elasticsearch, porta 9200. Pessoal, nós não vamos definir nenhum
+
+41
+00:03:11.880 --> 00:03:15.920
+filtro aqui, nós não temos essa necessidade, porém, qualquer transformação,
+
+42
+00:03:15.920 --> 00:03:19.960
+qualquer condição que nós quiséssemos adicionar aqui para a ingestão desses
+
+43
+00:03:19.960 --> 00:03:25.040
+dados, nós poderíamos aplicar aqui em filter e também colocar diversas
+
+44
+00:03:25.040 --> 00:03:30.920
+transformações nesses logs, tá bom? Porém, por enquanto, nós podemos deixar
+
+45
+00:03:30.920 --> 00:03:34.480
+isso em branco, porque nós não temos a necessidade de fazer essa transformação.
+
+46
+00:03:34.480 --> 00:03:39.160
+Vamos salvar o arquivo e, beleza, pessoal, dentro desse docker-compose aqui, do nosso
+
+47
+00:03:39.160 --> 00:03:44.160
+arquivo elastic, nós já temos todos os containers definidos. Na próxima aula, nós
+
+48
+00:03:44.160 --> 00:03:48.760
+trabalharemos com o Filebits. Espero vocês lá!
+

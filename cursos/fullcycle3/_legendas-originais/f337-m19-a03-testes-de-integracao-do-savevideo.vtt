@@ -1,0 +1,342 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.760
+Olá, seja muito bem-vindo a mais uma aula aqui do nosso curso e nessa aula nós iremos criar os casos de
+
+2
+00:00:04.760 --> 00:00:08.280
+teste para o Save Video. Na verdade nós teremos um único cenário, porque esse
+
+3
+00:00:08.280 --> 00:00:12.360
+use case ele é muito simples, nós não precisamos explorar mais do que esse
+
+4
+00:00:12.360 --> 00:00:17.640
+único cenário. A ideia é a seguinte, nós iremos criar ali um input, passando o
+
+5
+00:00:17.640 --> 00:00:22.080
+ID aleatório nesse input, iremos verificar se foi persistido lá no
+
+6
+00:00:22.080 --> 00:00:27.040
+Elasticsearch um documento com esse ID e se o output do nosso use case ele é
+
+7
+00:00:27.080 --> 00:00:31.480
+equivalente ao documento persistido. Lembrando que quando nós enviamos uma
+
+8
+00:00:31.480 --> 00:00:35.440
+requisição, quando nós enviamos o input para o nosso use case, ele pega
+
+9
+00:00:35.440 --> 00:00:39.600
+aquele ID, ele utiliza o admin catalog gateway que nós criamos, que nós
+
+10
+00:00:39.600 --> 00:00:44.720
+definimos a interface lá no nosso domínio, para fazer uma requisição lá
+
+11
+00:00:44.720 --> 00:00:48.960
+para o admin catalog de vídeos, para obter todas as informações daquele vídeo,
+
+12
+00:00:48.960 --> 00:00:52.240
+todo agregado com as informações de relacionamento, como gêneros, categorias
+
+13
+00:00:52.600 --> 00:00:57.760
+e cast members. Então ele pega essas informações todas e envia para o
+
+14
+00:00:57.760 --> 00:01:03.560
+Elasticsearch. E bom, aqui nos nossos testes, como nós vamos mocar esse
+
+15
+00:01:03.560 --> 00:01:07.680
+resultado do nosso admin catalog gateway? Bom, relembrando, na verdade nós
+
+16
+00:01:07.680 --> 00:01:12.000
+temos aqui um fake, inclusive que está com um erro aqui, porque nós criamos uma
+
+17
+00:01:12.000 --> 00:01:17.040
+namespace vídeo na aula anterior, e aí esse método getVideoAsync, que nós
+
+18
+00:01:17.040 --> 00:01:22.200
+temos definido aqui, ele agora está com esse problema, uma vez que vídeo agora
+
+19
+00:01:22.200 --> 00:01:26.320
+é uma namespace válida dentro desse projeto. Então nós temos um conflito de
+
+20
+00:01:26.320 --> 00:01:31.040
+namespaces aqui, nós podemos simplesmente utilizar toda a referência
+
+21
+00:01:31.040 --> 00:01:36.840
+dessa forma, domain.entity.vídeo, para nós não termos mais essa ambiguidade.
+
+22
+00:01:36.840 --> 00:01:40.800
+Bom, então esse daqui é o fake, é o que vai simular a nossa chamada lá para o
+
+23
+00:01:40.800 --> 00:01:45.960
+admin do catálogo de vídeos, e aqui nós estamos simplesmente retornando um vídeo
+
+24
+00:01:45.960 --> 00:01:50.920
+válido, inclusive nós precisamos de passar o ID. É importante que esse vídeo
+
+25
+00:01:50.920 --> 00:01:55.160
+que seja retornado, ele tenha exatamente o mesmo ID, senão nós chamamos o nosso
+
+26
+00:01:55.160 --> 00:01:59.960
+using case com ID específico, só que na hora que nós recebemos o vídeo lá do
+
+27
+00:01:59.960 --> 00:02:04.000
+nosso gateway, nós vamos receber um vídeo com ID diferente, portanto o documento
+
+28
+00:02:04.000 --> 00:02:07.960
+salvo lá no Elasticsearch vai ter um ID diferente, e na hora de nós consultarmos
+
+29
+00:02:07.960 --> 00:02:12.200
+nós não vamos encontrar este vídeo, beleza? Por isso que nós passamos esse
+
+30
+00:02:12.200 --> 00:02:16.480
+ID aqui dentro. Bom, se nós observarmos esse getValidVideo
+
+31
+00:02:16.480 --> 00:02:22.000
+aqui, ele está nos enviando um vídeo simplesmente com as informações
+
+32
+00:02:22.000 --> 00:02:26.880
+principais, porém sim os relacionamentos. Para nós termos um teste um pouco melhor, eu
+
+33
+00:02:26.880 --> 00:02:31.680
+farei o seguinte, eu vou colocar aqui também os data generators de categoria
+
+34
+00:02:31.680 --> 00:02:37.000
+e de cast member, então deixa eu copiar aqui a referência deles, nós teremos mais
+
+35
+00:02:37.000 --> 00:02:44.440
+estes dois data generators aqui dentro, e nós vamos ter aqui um guard vídeo, beleza?
+
+36
+00:02:44.920 --> 00:02:49.800
+Nós teremos agora vídeo ponto, deixa eu verificar aqui, eu não preciso desse
+
+37
+00:02:49.800 --> 00:02:58.120
+task from result, claro, então vamos aqui obter o vídeo, nós vamos adicionar
+
+38
+00:02:58.120 --> 00:03:02.160
+categorias, eu vou adicionar somente uma categoria, então nós teremos aqui
+
+39
+00:03:02.160 --> 00:03:06.920
+categoria data generator, getValidCategory, beleza? Faremos a mesma coisa
+
+40
+00:03:06.920 --> 00:03:12.120
+agora para jerrys, inclusive o GitHub Copilot está me ajudando aqui com algumas
+
+41
+00:03:12.120 --> 00:03:17.440
+sugestões legais, são sugestões que fazem sentido, e agora nós retornamos um
+
+42
+00:03:17.440 --> 00:03:24.000
+task from result de vídeo. Dessa forma nós temos aqui o nosso agregado com todas
+
+43
+00:03:24.000 --> 00:03:28.360
+as informações para nós termos um teste mais consistente, beleza? Então nós já
+
+44
+00:03:28.360 --> 00:03:33.040
+ajustamos aqui o nosso fake, nós temos um erro aqui no data generator, que nós
+
+45
+00:03:33.040 --> 00:03:37.360
+corrigiremos na aula seguinte, na próxima aula, e agora nós vamos criar um
+
+46
+00:03:37.360 --> 00:03:41.640
+novo diretório aqui em vídeo, que será o diretório c do vídeo, e aqui dentro nós
+
+47
+00:03:41.640 --> 00:03:48.480
+teremos o nosso saveVideoTest. Como eu já disse, teremos um único cenário, tá?
+
+48
+00:03:48.480 --> 00:03:53.760
+Então será bem simples, esse cara aqui ele precisa ser idisposable, nós precisamos
+
+49
+00:03:53.760 --> 00:03:58.760
+desse idisposable porque nós teremos um dispose que vai excluir todos os
+
+50
+00:03:58.760 --> 00:04:02.280
+documentos lá do elasticsearch, para isso nós precisamos da nossa feature,
+
+51
+00:04:02.280 --> 00:04:07.080
+então vamos definir a feature aqui, vamos ter uma propriedade privada, readOnly, do
+
+52
+00:04:07.080 --> 00:04:10.960
+tipo vídeoTestFeature, para nós obtermos ela, nós vamos utilizar a
+
+53
+00:04:10.960 --> 00:04:15.480
+collection definition que nós criamos, então nós teremos aqui essa collection
+
+54
+00:04:15.480 --> 00:04:20.760
+com o nome vídeoTestFeature, nós vamos receber essa instância através do
+
+55
+00:04:20.760 --> 00:04:24.200
+construtor, por isso definimos aqui o construtor, e agora nós teremos o nosso
+
+56
+00:04:24.200 --> 00:04:29.200
+cenário de teste, que eu vou copiar aqui, e nós vamos analisar cada linha de código
+
+57
+00:04:29.200 --> 00:04:33.840
+desse teste, vamos importar primeiro todas as referências que nós
+
+58
+00:04:33.840 --> 00:04:38.320
+ainda não temos aqui, e o cenário é o seguinte, saveVideo, quando o input é válido,
+
+59
+00:04:38.480 --> 00:04:43.600
+nós persistimos o vídeo, para isso, nós primeiro aqui obtemos algumas instâncias
+
+60
+00:04:43.600 --> 00:04:49.320
+importantes como o ServiceProvider, o Mediator e o ElasticClient, nós então
+
+61
+00:04:49.320 --> 00:04:54.880
+criamos o input com um id aleatório, o input do tipo saveVideoInput,
+
+62
+00:04:54.880 --> 00:05:00.200
+nós enviamos esse input para o Mediator, e o Mediator é encarregado de
+
+63
+00:05:00.200 --> 00:05:04.760
+identificar qual que é o useCase que espera esse input, então chamamos o nosso
+
+64
+00:05:04.760 --> 00:05:10.840
+useCase, então nós verificamos aqui se há um documento persistido no
+
+65
+00:05:10.840 --> 00:05:15.960
+ElasticSearch do tipo vídeoModel, ou seja, ele vai buscar no índice de
+
+66
+00:05:15.960 --> 00:05:22.280
+vídeo, e isso porque nós fizemos um mapeamento, na verdade, deixa eu verificar
+
+67
+00:05:22.280 --> 00:05:26.440
+aqui se nós fizemos, acho que nós ainda não fizemos, nós vamos fazer ainda, mas
+
+68
+00:05:26.440 --> 00:05:30.840
+o mapeamento é o seguinte, só para nós não perdermos aqui esse raciocínio,
+
+69
+00:05:30.880 --> 00:05:35.440
+nós temos os mapeamentos aqui, onde nós dizemos que para um tipo específico, para
+
+70
+00:05:35.440 --> 00:05:40.800
+um módulo específico, nós vamos ter um índice específico, então sempre que eu
+
+71
+00:05:40.800 --> 00:05:45.840
+faço uma busca e eu passo como tipo genérico categoria model, o ElasticClient
+
+72
+00:05:45.840 --> 00:05:50.240
+sabe que eu quero fazer uma busca lá no índice de categorias, ele sabe, por
+
+73
+00:05:50.240 --> 00:05:55.720
+exemplo, que a propriedade que representa o id desse índice é a propriedade id,
+
+74
+00:05:55.720 --> 00:05:59.760
+então nós temos esse mapeamento aqui que nós ainda definiremos para vídeo nas
+
+75
+00:05:59.760 --> 00:06:05.120
+aulas seguintes, então nós fazemos uma busca por esse vídeoModel, passando
+
+76
+00:06:05.120 --> 00:06:10.000
+input id, então esse persisted que foi retornado, ele deve ter uma propriedade
+
+77
+00:06:10.000 --> 00:06:14.840
+found, que deve ser igual a true, ou seja, o documento foi encontrado, nós obtemos o
+
+78
+00:06:14.840 --> 00:06:19.040
+documento encontrado a partir da propriedade source, então nós verificamos
+
+79
+00:06:19.040 --> 00:06:23.720
+que o documento não é nulo, que o id do documento é exatamente igual ao id do
+
+80
+00:06:23.720 --> 00:06:28.640
+input, então nós comparamos o output com o documento, eles devem ser
+
+81
+00:06:28.640 --> 00:06:33.720
+equivalentes, beleza? Então é um teste simples, mas que valida o funcionamento do
+
+82
+00:06:33.720 --> 00:06:37.840
+nosso use case e valida que todas as partes, todos os componentes ali estão
+
+83
+00:06:37.840 --> 00:06:42.160
+conversando entre si e estão se integrando corretamente, que é o objetivo
+
+84
+00:06:42.160 --> 00:06:46.640
+dos testes de integração. Eu espero que você tenha gostado dessa aula, nós nos
+
+85
+00:06:46.640 --> 00:06:49.920
+vemos na nossa próxima aula.
+

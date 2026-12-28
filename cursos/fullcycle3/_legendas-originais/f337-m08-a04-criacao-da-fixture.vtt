@@ -1,0 +1,1210 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:08.000
+Olá, seja muito bem-vindo a mais uma aula aqui do nosso curso e na aula de hoje nós vamos começar a falar sobre os testes Edge Range que nós iremos executar.
+
+2
+00:00:08.000 --> 00:00:12.000
+E a primeira dúvida que surge é, como testar um consumidor de eventos do Kafka?
+
+3
+00:00:12.000 --> 00:00:20.000
+E bom, a forma como eu pensei foi a seguinte, nós vamos configurar o Kafka para rodar no mesmo Docker Compose que nós utilizamos para os nossos testes, beleza?
+
+4
+00:00:20.000 --> 00:00:27.000
+Nós iremos criar ali todos os tópicos necessários para que os nossos consumidores se inscrevam nesses tópicos
+
+5
+00:00:27.000 --> 00:00:32.000
+e nós vamos publicar uma mensagem para cada um dos nossos cenários, tá?
+
+6
+00:00:32.000 --> 00:00:40.000
+Após a publicação dessa mensagem, nós aguardamos alguns segundos e então nós verificamos se o nosso consumidor fez o que ele deveria ter feito com essa mensagem, tá?
+
+7
+00:00:40.000 --> 00:00:44.000
+Então vamos dar um exemplo aqui, imagina que nós queremos testar o...
+
+8
+00:00:44.000 --> 00:00:53.000
+Imagina que a gente queira testar o cenário em que o registro é adicionado, em que uma categoria criada é adicionada lá no banco de dados do Admin do catálogo de vídeos, tá?
+
+9
+00:00:53.000 --> 00:01:02.000
+Então nós vamos publicar uma mensagem nesse mesmo formato esperado, no formato em que o Debian envia a mensagem para o Kafka,
+
+10
+00:01:02.000 --> 00:01:07.000
+nós vamos enviar para o tópico configurado de acordo com o que nós colocamos lá no App Settings, beleza?
+
+11
+00:01:07.000 --> 00:01:11.000
+Lembrando que nós não vamos adicionar todas as informações de schema e assim por diante, tá?
+
+12
+00:01:11.000 --> 00:01:16.000
+Nós vamos adicionar somente as informações que de fato são utilizadas pelo consumidor.
+
+13
+00:01:16.000 --> 00:01:27.000
+Nós publicamos essa mensagem, nós aguardamos ali, por exemplo, 2 segundos e então nós verificamos se existe um registro com aquele mesmo ID lá no Elasticsearch, tá?
+
+14
+00:01:27.000 --> 00:01:32.000
+Dessa forma nós vamos saber se de fato o nosso use case foi chamado, beleza?
+
+15
+00:01:32.000 --> 00:01:35.000
+Então, à medida que nós desenvolvermos aqui, vai ficar um pouco mais claro.
+
+16
+00:01:35.000 --> 00:01:45.000
+Nós vamos aqui trabalhar no nosso projeto de testes em Swing, claro, nós vamos adicionar um novo diretório e esse diretório será o diretório Consumers.
+
+17
+00:01:45.000 --> 00:01:47.000
+Deixa eu adicionar um S aqui no final.
+
+18
+00:01:47.000 --> 00:01:53.000
+Ótimo, e nós vamos criar primeiramente a nossa fixture, né?
+
+19
+00:01:53.000 --> 00:02:00.000
+Então, deixa eu adicionar aqui um outro diretório, que será o diretório Category, porque nós vamos testar primeiro o consumidor de categoria
+
+20
+00:02:00.000 --> 00:02:06.000
+e vamos dar uma olhada aqui em GraphQL, Categories, vamos dar uma olhada aqui em Category Test Fixture,
+
+21
+00:02:06.000 --> 00:02:10.000
+porque pode ser que nós vamos aqui reaproveitar algumas coisas que já foram desenvolvidas, tá?
+
+22
+00:02:10.000 --> 00:02:17.000
+Primeiramente, nós temos o WebAppFactory, nós vamos precisar desse cara aqui, porque nós precisamos subir a nossa API
+
+23
+00:02:17.000 --> 00:02:23.000
+e na nossa API que nós vamos configurar o nosso HostedService, que vai rodar aí o consumidor do Kafka.
+
+24
+00:02:23.000 --> 00:02:31.000
+Então, beleza, essa parte aqui nós vamos utilizar, toda a parte de criação de um Custom Web Application Factory e de criação do Client será necessária.
+
+25
+00:02:31.000 --> 00:02:34.000
+O GraphQL Client nós não vamos precisar.
+
+26
+00:02:34.000 --> 00:02:43.000
+Nós vamos utilizar o Elastic Client para que a gente verifique se o evento, por exemplo, de criação de um registro foi salvo lá no Elastic Client
+
+27
+00:02:43.000 --> 00:02:51.000
+e o evento de exclusão do registro também foi processado corretamente, ou seja, o registro que estava lá no Elastic Client não está mais.
+
+28
+00:02:51.000 --> 00:02:54.000
+Então, nós precisamos desse Elastic Client aqui.
+
+29
+00:02:54.000 --> 00:02:57.000
+Nós vamos precisar, claro, de um Data Generator.
+
+30
+00:02:57.000 --> 00:03:01.000
+Nós vamos precisar desse método aqui para obter uma lista de categorias, tá?
+
+31
+00:03:01.000 --> 00:03:08.000
+Então, quando nós estivermos testando, por exemplo, o Update, nós precisamos que já hajam categorias salvas lá no banco de dados, no Elasticsearch.
+
+32
+00:03:08.000 --> 00:03:16.000
+Quando nós estivermos testando, por exemplo, a exclusão, também é preciso que já haja categorias salvas no banco de dados.
+
+33
+00:03:16.000 --> 00:03:18.000
+Nós vamos utilizar esse método aqui.
+
+34
+00:03:18.000 --> 00:03:25.000
+E aí, claro, como nós estamos utilizando o Elastic Client, nós precisamos excluir todos os documentos salvos após a execução de cada cenário
+
+35
+00:03:25.000 --> 00:03:30.000
+e no Dispose nós queremos que o índice de categoria seja excluído.
+
+36
+00:03:30.000 --> 00:03:35.000
+Então, assim, grande parte dessa fixture aqui nós vamos utilizar.
+
+37
+00:03:35.000 --> 00:03:37.000
+Então, nós podemos fazer o seguinte.
+
+38
+00:03:37.000 --> 00:03:42.000
+Nós podemos vir aqui em Base, adicionar um novo diretório, que será um diretório Fixture.
+
+39
+00:03:42.000 --> 00:03:47.000
+E nós iremos criar uma classe chamada CategoryTestFixtureBase.
+
+40
+00:03:48.000 --> 00:03:49.000
+Beleza?
+
+41
+00:03:49.000 --> 00:03:57.000
+E eu vou copiar todo o conteúdo dessa classe, da classe que nós já criamos aqui, da CategoryTestFixture, para os testes do GraphQL.
+
+42
+00:03:57.000 --> 00:03:58.000
+Vou colar aqui.
+
+43
+00:03:58.000 --> 00:04:01.000
+Só vou alterar para CategoryTestFixtureBase.
+
+44
+00:04:01.000 --> 00:04:02.000
+Beleza?
+
+45
+00:04:02.000 --> 00:04:06.000
+Aqui nós não teremos o GraphQL Client, porque essa daqui será a classe base.
+
+46
+00:04:06.000 --> 00:04:09.000
+Então, o GraphQL não é utilizado para o consumer.
+
+47
+00:04:11.000 --> 00:04:14.000
+Nós não teremos também essa instanciação desse cara, claro.
+
+48
+00:04:14.000 --> 00:04:19.000
+Vamos adicionar aqui agora todas as referências que não foram importadas.
+
+49
+00:04:19.000 --> 00:04:21.000
+Vamos ajustar o construtor.
+
+50
+00:04:21.000 --> 00:04:29.000
+E beleza, nós já temos aqui uma FixtureBase que pode ser herdada por todas as nossas outras fixtures relacionadas à categoria.
+
+51
+00:04:29.000 --> 00:04:37.000
+Então, deixa eu ajustar aqui o CategoryTestFixture, para agora ao invés de implementar simplesmente a Disposable,
+
+52
+00:04:37.000 --> 00:04:41.000
+herdar a CategoryTestFixtureBase.
+
+53
+00:04:41.000 --> 00:04:44.000
+E agora nós podemos remover aquilo que nós não precisamos.
+
+54
+00:04:44.000 --> 00:04:46.000
+Então, eu vou remover tudo isso daqui.
+
+55
+00:04:47.000 --> 00:04:48.000
+Beleza?
+
+56
+00:04:49.000 --> 00:04:54.000
+Não preciso mais criar o índice, porque ele é criado no construtor do CategoryTestFixtureBase.
+
+57
+00:04:54.000 --> 00:04:58.000
+Esses três métodos aqui já são definidos lá na classe base.
+
+58
+00:04:58.000 --> 00:04:59.000
+E beleza.
+
+59
+00:04:59.000 --> 00:05:02.000
+Vamos verificar aqui por que ele está reclamando.
+
+60
+00:05:02.000 --> 00:05:04.000
+Can be made protected.
+
+61
+00:05:04.000 --> 00:05:07.000
+Não, aqui nós não vamos colocar esse construtor como protegido, tá?
+
+62
+00:05:07.000 --> 00:05:10.000
+Porque nós precisamos criar essa instancia no momento em que os testes começarem a rodar.
+
+63
+00:05:10.000 --> 00:05:14.000
+Pôr ele aqui no base e nós podemos ter esse cara aqui como protected.
+
+64
+00:05:15.000 --> 00:05:16.000
+Beleza.
+
+65
+00:05:16.000 --> 00:05:23.000
+Nós já temos aqui a nossa base e agora nós vamos criar dentro de Category a fixture para o consumidor.
+
+66
+00:05:23.000 --> 00:05:32.000
+Então, nós teremos aqui CategoryConsumerTestFixture.
+
+67
+00:05:33.000 --> 00:05:38.000
+E aqui nós vamos herdar de CategoryTestFixtureBase, tá?
+
+68
+00:05:38.000 --> 00:05:45.000
+Nós vamos aqui ter uma propriedade que agora será a propriedade de configurações do Kafka, tá?
+
+69
+00:05:45.000 --> 00:05:47.000
+Será uma propriedade privada.
+
+70
+00:05:47.000 --> 00:05:50.000
+Nós vamos precisar desse cara aqui pelo seguinte.
+
+71
+00:05:50.000 --> 00:05:53.000
+Como eu já expliquei, para que a gente consiga testar o nosso consumidor,
+
+72
+00:05:53.000 --> 00:05:56.000
+é preciso que a gente publique uma mensagem no Kafka, tá?
+
+73
+00:05:56.000 --> 00:06:00.000
+E a gente precisa ter aqui toda a ferramenta ou todas as classes necessárias
+
+74
+00:06:00.000 --> 00:06:02.000
+para que a gente faça essa publicação.
+
+75
+00:06:02.000 --> 00:06:06.000
+E uma das coisas que a gente precisa são as informações de conexão com o Kafka
+
+76
+00:06:06.000 --> 00:06:09.000
+que nós vamos obter a partir do Kafka Configurations, tá?
+
+77
+00:06:09.000 --> 00:06:13.000
+Para a gente criar um produtor de mensagens, nós precisamos nos conectar primeiro ao Kafka.
+
+78
+00:06:13.000 --> 00:06:17.000
+Então, beleza, nós teremos aqui uma propriedade Kafka Configuration.
+
+79
+00:06:17.000 --> 00:06:22.000
+Nós precisamos aqui adicionar a referência ao projeto InfraMessage.
+
+80
+00:06:22.000 --> 00:06:25.000
+Então, vamos adicionar. Perfeito.
+
+81
+00:06:25.000 --> 00:06:27.000
+E aqui nós vamos ter um construtor, né?
+
+82
+00:06:27.000 --> 00:06:29.000
+Vamos adicionar um construtor.
+
+83
+00:06:29.000 --> 00:06:33.000
+E dentro desse construtor nós vamos obter a instância de Kafka Configuration.
+
+84
+00:06:33.000 --> 00:06:35.000
+E nós faremos isso da seguinte forma.
+
+85
+00:06:36.000 --> 00:06:39.000
+Vamos aqui Kafka Configuration é igual a WebAppFactory,
+
+86
+00:06:39.000 --> 00:06:42.000
+que está definido dentro da nossa classe Base.
+
+87
+00:06:42.000 --> 00:06:44.000
+Nós vamos acessar o nosso Services.
+
+88
+00:06:46.000 --> 00:06:49.000
+E nós vamos obter aqui um Required Service.
+
+89
+00:06:49.000 --> 00:06:51.000
+Get Required Service.
+
+90
+00:06:51.000 --> 00:06:54.000
+E o serviço que nós precisamos é um IOptions.
+
+91
+00:06:54.000 --> 00:06:59.000
+Lembrando que as configurações aí que nós criamos, nós adicionamos elas como Options
+
+92
+00:06:59.000 --> 00:07:03.000
+de KafkaConfiguration.value.
+
+93
+00:07:03.000 --> 00:07:06.000
+Perfeito. Agora nós já temos todas as informações necessárias
+
+94
+00:07:06.000 --> 00:07:09.000
+para a conexão com o Kafka, tá?
+
+95
+00:07:09.000 --> 00:07:14.000
+E aqui vem um detalhezinho que pode ser que a gente mude no futuro, tá?
+
+96
+00:07:14.000 --> 00:07:17.000
+Mas é o seguinte, nós vamos precisar colocar um ThreadsLibre.
+
+97
+00:07:17.000 --> 00:07:21.000
+Nós vamos precisar aguardar alguns minutos aqui neste momento
+
+98
+00:07:21.000 --> 00:07:25.000
+pelo seguinte, eu vou até colocar aqui o comentário que eu adicionei
+
+99
+00:07:25.000 --> 00:07:27.000
+enquanto eu estava testando.
+
+100
+00:07:27.000 --> 00:07:30.000
+Que é o seguinte, a gente precisa esperar um pouquinho
+
+101
+00:07:30.000 --> 00:07:33.000
+para que a gente consiga consumir as mensagens
+
+102
+00:07:33.000 --> 00:07:37.000
+para dar tempo suficiente para que o Kafka atribua
+
+103
+00:07:37.000 --> 00:07:41.000
+uma partição ou as partições necessárias para aquele consumidor, tá?
+
+104
+00:07:41.000 --> 00:07:43.000
+Ainda mais em caso de rebalance.
+
+105
+00:07:43.000 --> 00:07:48.000
+Então pode ser que a gente tenha acabado de executar os testes
+
+106
+00:07:48.000 --> 00:07:51.000
+e por algum motivo a gente não fechou o consumidor,
+
+107
+00:07:51.000 --> 00:07:54.000
+não deu um close no consumidor da forma correta
+
+108
+00:07:54.000 --> 00:07:57.000
+por algum erro na execução aqui dos nossos testes
+
+109
+00:07:57.000 --> 00:08:01.000
+e o Kafka pode ainda estar pensando que aquele consumidor está de pé.
+
+110
+00:08:01.000 --> 00:08:05.000
+Então ele demora um tempo para identificar que aquele consumidor não está mais de pé
+
+111
+00:08:05.000 --> 00:08:08.000
+e aí ele vai desatribuir as partições
+
+112
+00:08:08.000 --> 00:08:12.000
+para então conseguir atribuir aquelas partições a um outro consumidor.
+
+113
+00:08:12.000 --> 00:08:15.000
+Durante esse período, se nós executarmos os nossos testes,
+
+114
+00:08:15.000 --> 00:08:18.000
+o nosso consumidor ficará ocioso
+
+115
+00:08:18.000 --> 00:08:21.000
+porque nós teremos aqui uma única partição para cada tópico
+
+116
+00:08:21.000 --> 00:08:23.000
+no nosso ambiente de testes
+
+117
+00:08:23.000 --> 00:08:25.000
+e na hora que nós tentarmos rodar os testes
+
+118
+00:08:25.000 --> 00:08:28.000
+o Kafka vai estar talvez em período de rebalance
+
+119
+00:08:28.000 --> 00:08:32.000
+e ele ainda não terá atribuído a partição ao nosso consumidor.
+
+120
+00:08:33.000 --> 00:08:35.000
+Ao consumidor que nós estamos utilizando aqui,
+
+121
+00:08:35.000 --> 00:08:37.000
+que nós estamos testando nesse momento.
+
+122
+00:08:37.000 --> 00:08:40.000
+Então é importante nós esperarmos um tempo
+
+123
+00:08:40.000 --> 00:08:42.000
+para que todo esse período de rebalance
+
+124
+00:08:42.000 --> 00:08:47.000
+e do Kafka identificar que aquele consumidor anterior caiu aconteça
+
+125
+00:08:47.000 --> 00:08:50.000
+e então a gente de fato esteja consumindo as mensagens
+
+126
+00:08:50.000 --> 00:08:52.000
+da forma como nós deveríamos.
+
+127
+00:08:52.000 --> 00:08:57.000
+De fato, aquele consumidor tenha feito o subscribe naquele tópico.
+
+128
+00:08:57.000 --> 00:08:59.000
+Pode ser que a gente atere isso daqui,
+
+129
+00:08:59.000 --> 00:09:03.000
+mas eu acho que é pouco provável
+
+130
+00:09:03.000 --> 00:09:06.000
+que a gente não precise desse período aqui.
+
+131
+00:09:06.000 --> 00:09:07.000
+É um período de garantia.
+
+132
+00:09:07.000 --> 00:09:10.000
+Lembrando que esses 10 segundos aqui que eu configurei,
+
+133
+00:09:10.000 --> 00:09:13.000
+eles não vão acontecer antes de cada cenário.
+
+134
+00:09:13.000 --> 00:09:18.000
+Eles acontecem simplesmente no momento da criação da fixture
+
+135
+00:09:18.000 --> 00:09:21.000
+e nós estamos utilizando sempre collection fixtures.
+
+136
+00:09:21.000 --> 00:09:24.000
+Então nós colocamos aí uma série de testes,
+
+137
+00:09:24.000 --> 00:09:26.000
+muitos testes debaixo de uma única collection.
+
+138
+00:09:26.000 --> 00:09:28.000
+No momento que ele cria essa fixture,
+
+139
+00:09:28.000 --> 00:09:30.000
+ele espera esses 10 segundos,
+
+140
+00:09:30.000 --> 00:09:32.000
+porém ele vai executar todos os demais testes
+
+141
+00:09:32.000 --> 00:09:34.000
+sem esperar esses 10 segundos,
+
+142
+00:09:34.000 --> 00:09:38.000
+porque todos esses testes estão debaixo da mesma collection.
+
+143
+00:09:38.000 --> 00:09:39.000
+Então é isso.
+
+144
+00:09:39.000 --> 00:09:42.000
+Nós vamos colocar aqui por enquanto.
+
+145
+00:09:42.000 --> 00:09:46.000
+Pode ser que durante os testes aconteça algum probleminha
+
+146
+00:09:46.000 --> 00:09:47.000
+e os testes eles não executem
+
+147
+00:09:47.000 --> 00:09:49.000
+justamente porque está nesse período de rebalance.
+
+148
+00:09:49.000 --> 00:09:51.000
+Mas depois a gente vai falar sobre isso,
+
+149
+00:09:51.000 --> 00:09:55.000
+como a gente consegue contornar esses problemas.
+
+150
+00:09:55.000 --> 00:09:58.000
+E nós vamos adicionar alguns outros métodos aqui também
+
+151
+00:09:58.000 --> 00:10:00.000
+que vão ser muito importantes.
+
+152
+00:10:00.000 --> 00:10:01.000
+Como eu já expliquei,
+
+153
+00:10:01.000 --> 00:10:02.000
+nós vamos precisar publicar uma mensagem.
+
+154
+00:10:02.000 --> 00:10:06.000
+Então vamos criar um método aqui que publique uma mensagem.
+
+155
+00:10:06.000 --> 00:10:07.000
+Vamos criar um método assíncrono,
+
+156
+00:10:07.000 --> 00:10:09.000
+que retorna uma task, claro.
+
+157
+00:10:09.000 --> 00:10:14.000
+E esse método será o método publishMessageAssync.
+
+158
+00:10:14.000 --> 00:10:16.000
+E aqui nós vamos colocar um object.
+
+159
+00:10:16.000 --> 00:10:18.000
+Nós sabemos aqui que o tipo da mensagem
+
+160
+00:10:18.000 --> 00:10:20.000
+que nós vamos utilizar para a categoria,
+
+161
+00:10:20.000 --> 00:10:21.000
+mas eu vou deixar como object
+
+162
+00:10:21.000 --> 00:10:24.000
+porque provavelmente a gente vai extrair esse método
+
+163
+00:10:24.000 --> 00:10:27.000
+para uma classe mais genérica no futuro.
+
+164
+00:10:27.000 --> 00:10:31.000
+Nós vamos colocar aqui um object com nome message
+
+165
+00:10:31.000 --> 00:10:35.000
+e nós teremos aqui a configuração do nosso producer,
+
+166
+00:10:35.000 --> 00:10:36.000
+que é bem simples.
+
+167
+00:10:36.000 --> 00:10:39.000
+Então nós vamos criar uma instância de ProducerConfig.
+
+168
+00:10:39.000 --> 00:10:41.000
+Deixa eu adicionar aqui todas as referências.
+
+169
+00:10:41.000 --> 00:10:43.000
+E a única coisa que nós precisamos informar
+
+170
+00:10:43.000 --> 00:10:45.000
+é o BootstrapServers,
+
+171
+00:10:45.000 --> 00:10:47.000
+que vem do nosso Kafka Configuration.
+
+172
+00:10:47.000 --> 00:10:49.000
+Com esse config em mãos,
+
+173
+00:10:49.000 --> 00:10:53.000
+nós conseguimos dar um use em var producer.
+
+174
+00:10:54.000 --> 00:10:56.000
+E nós vamos utilizar o ProducerBuilder.
+
+175
+00:10:56.000 --> 00:10:59.000
+Então vamos lá, ProducerBuilder.
+
+176
+00:10:59.000 --> 00:11:02.000
+E a nossa aqui vai ser do tipo string
+
+177
+00:11:02.000 --> 00:11:05.000
+e a nossa mensagem também vai ser do tipo string.
+
+178
+00:11:05.000 --> 00:11:07.000
+Nós vamos passar o nosso config
+
+179
+00:11:07.000 --> 00:11:09.000
+e nós vamos dar um build aqui
+
+180
+00:11:09.000 --> 00:11:12.000
+para que a gente obtenha o nosso producer.
+
+181
+00:11:12.000 --> 00:11:13.000
+Com o producer em mãos,
+
+182
+00:11:13.000 --> 00:11:15.000
+basta nós produzirmos a mensagem.
+
+183
+00:11:15.000 --> 00:11:16.000
+Porém, antes de nós fazermos isso,
+
+184
+00:11:16.000 --> 00:11:21.000
+nós precisamos de serializar essa mensagem.
+
+185
+00:11:21.000 --> 00:11:24.000
+Então nós vamos ter aqui um raw message.
+
+186
+00:11:28.000 --> 00:11:31.000
+E nós vamos utilizar o JSON Serializer
+
+187
+00:11:31.000 --> 00:11:34.000
+do system.txt.json.
+
+188
+00:11:35.000 --> 00:11:37.000
+Nós vamos aqui utilizar o serialize
+
+189
+00:11:37.000 --> 00:11:39.000
+passando o message.
+
+190
+00:11:39.000 --> 00:11:40.000
+E nós vamos precisar adicionar
+
+191
+00:11:40.000 --> 00:11:44.000
+algumas opções customizadas aqui de serialização.
+
+192
+00:11:44.000 --> 00:11:46.000
+Porém, nós vamos falar sobre isso mais pra frente.
+
+193
+00:11:46.000 --> 00:11:48.000
+Por enquanto, eu vou só desserializar a mensagem
+
+194
+00:11:48.000 --> 00:11:50.000
+da forma padrão.
+
+195
+00:11:50.000 --> 00:11:51.000
+Porém, dessa forma aqui,
+
+196
+00:11:51.000 --> 00:11:53.000
+nós vamos ter um problema depois.
+
+197
+00:11:53.000 --> 00:11:55.000
+Mas depois a gente corrige isso.
+
+198
+00:11:55.000 --> 00:11:57.000
+E agora nós vamos, de fato,
+
+199
+00:11:57.000 --> 00:11:59.000
+publicar essa mensagem serializada.
+
+200
+00:11:59.000 --> 00:12:04.000
+Vamos lá, producer.produce.
+
+201
+00:12:04.000 --> 00:12:07.000
+Assim que nós vamos produzir de forma assíncrona,
+
+202
+00:12:07.000 --> 00:12:09.000
+nós precisamos informar o nome do tópico
+
+203
+00:12:09.000 --> 00:12:11.000
+e o nome do tópico vem também
+
+204
+00:12:11.000 --> 00:12:13.000
+do nosso Kafka Configuration.
+
+205
+00:12:13.000 --> 00:12:15.000
+E agora nós vamos dar um new message,
+
+206
+00:12:15.000 --> 00:12:18.000
+passando os tipos aqui, string e string,
+
+207
+00:12:18.000 --> 00:12:22.000
+que são os tipos da key e da mensagem em si.
+
+208
+00:12:22.000 --> 00:12:24.000
+Nós vamos passar aqui,
+
+209
+00:12:24.000 --> 00:12:27.000
+key como sendo um guide.
+
+210
+00:12:27.000 --> 00:12:29.000
+Como nós estamos só em teste aqui,
+
+211
+00:12:29.000 --> 00:12:30.000
+não interessa muito.
+
+212
+00:12:30.000 --> 00:12:33.000
+Nós vamos utilizar somente uma única partição.
+
+213
+00:12:33.000 --> 00:12:35.000
+Nós não precisamos de garantir ordem de entrega.
+
+214
+00:12:35.000 --> 00:12:38.000
+Enfim, nós vamos colocar aqui uma key aleatória.
+
+215
+00:12:38.000 --> 00:12:42.000
+Value será, de fato, a nossa raw message,
+
+216
+00:12:42.000 --> 00:12:44.000
+já convertida para string.
+
+217
+00:12:44.000 --> 00:12:45.000
+Então é isso.
+
+218
+00:12:45.000 --> 00:12:47.000
+Nós temos aqui já o nosso producer.
+
+219
+00:12:47.000 --> 00:12:49.000
+Eu vou só colocar esse carinha aqui
+
+220
+00:12:49.000 --> 00:12:52.000
+para dizer que não nos interessa o retorno desse producer.
+
+221
+00:12:52.000 --> 00:12:54.000
+E perfeito, nós já temos um método já
+
+222
+00:12:54.000 --> 00:12:57.000
+para nos auxiliar bastante com os nossos testes.
+
+223
+00:12:57.000 --> 00:12:59.000
+Além disso, nós teremos um outro método
+
+224
+00:12:59.000 --> 00:13:01.000
+que vai buildar uma mensagem,
+
+225
+00:13:01.000 --> 00:13:04.000
+que vai construir uma mensagem válida.
+
+226
+00:13:04.000 --> 00:13:06.000
+Então nós teremos aqui public,
+
+227
+00:13:06.000 --> 00:13:09.000
+deixa eu copiar a definição dela.
+
+228
+00:13:09.000 --> 00:13:12.000
+Ela vai nos retornar um message model,
+
+229
+00:13:12.000 --> 00:13:15.000
+que foi o model que nós criamos na aula anterior,
+
+230
+00:13:15.000 --> 00:13:18.000
+de categoria payload model, também criado na aula anterior.
+
+231
+00:13:18.000 --> 00:13:20.000
+E nós vamos passar aqui um operation,
+
+232
+00:13:20.000 --> 00:13:23.000
+porque nós vamos testar cada uma das operações.
+
+233
+00:13:23.000 --> 00:13:25.000
+E nós vamos passar um category model.
+
+234
+00:13:25.000 --> 00:13:27.000
+E por que nós vamos passar um category model?
+
+235
+00:13:27.000 --> 00:13:29.000
+Então imagine que nós estamos testando ali
+
+236
+00:13:29.000 --> 00:13:34.000
+um cenário de exclusão de um registro.
+
+237
+00:13:34.000 --> 00:13:36.000
+Aí nós vamos precisar primeiro
+
+238
+00:13:36.000 --> 00:13:39.000
+gerar um category model para nós salvarmos
+
+239
+00:13:39.000 --> 00:13:42.000
+lá no Elasticsearch.
+
+240
+00:13:42.000 --> 00:13:45.000
+E depois nós queremos construir uma mensagem
+
+241
+00:13:45.000 --> 00:13:48.000
+com as informações desse mesmo category model
+
+242
+00:13:48.000 --> 00:13:50.000
+para enviar para o Kafka, para dizer que nós estamos
+
+243
+00:13:50.000 --> 00:13:53.000
+querendo excluir esse category model.
+
+244
+00:13:53.000 --> 00:13:55.000
+Para que a gente não precise ficar criando aí
+
+245
+00:13:55.000 --> 00:13:58.000
+métodos auxiliares e assim por diante,
+
+246
+00:13:58.000 --> 00:14:00.000
+nós já passamos esse category model aqui
+
+247
+00:14:00.000 --> 00:14:02.000
+para dentro do build value de message,
+
+248
+00:14:02.000 --> 00:14:04.000
+e ele constrói a nossa mensagem
+
+249
+00:14:04.000 --> 00:14:06.000
+com os dados desse category model.
+
+250
+00:14:06.000 --> 00:14:08.000
+Também quando nós estivermos criando os nossos testes,
+
+251
+00:14:08.000 --> 00:14:10.000
+vai ficar mais claro isso.
+
+252
+00:14:10.000 --> 00:14:13.000
+Então eu vou criar uma instância de message model,
+
+253
+00:14:13.000 --> 00:14:18.000
+aqui passando payload igual a um new message model payload
+
+254
+00:14:18.000 --> 00:14:20.000
+de category payload model,
+
+255
+00:14:20.000 --> 00:14:22.000
+passando a operação enviada aqui dentro.
+
+256
+00:14:22.000 --> 00:14:25.000
+E agora nós vamos fazer a atribuição das propriedades.
+
+257
+00:14:25.000 --> 00:14:28.000
+Primeiro nós vamos criar um category payload.
+
+258
+00:14:28.000 --> 00:14:31.000
+Olha aqui, nós estamos criando um category payload model.
+
+259
+00:14:31.000 --> 00:14:34.000
+E aí nós vamos precisar atribuir ou o after,
+
+260
+00:14:34.000 --> 00:14:36.000
+lembrando que nós temos o after aqui,
+
+261
+00:14:36.000 --> 00:14:39.000
+ou então nós vamos precisar atribuir o before.
+
+262
+00:14:39.000 --> 00:14:42.000
+Vai depender do tipo de operação que nós temos.
+
+263
+00:14:42.000 --> 00:14:44.000
+Então caso a operação seja de exclusão,
+
+264
+00:14:44.000 --> 00:14:46.000
+nós vamos atribuir simplesmente o before.
+
+265
+00:14:46.000 --> 00:14:49.000
+Caso a operação seja de criação ou de atualização,
+
+266
+00:14:49.000 --> 00:14:51.000
+nós vamos atribuir o after.
+
+267
+00:14:51.000 --> 00:14:53.000
+Então, beleza.
+
+268
+00:14:53.000 --> 00:14:55.000
+Até porque na operação de atualização,
+
+269
+00:14:55.000 --> 00:14:58.000
+nós simplesmente ignoramos o registro anterior.
+
+270
+00:14:58.000 --> 00:15:01.000
+Nós queremos saber simplesmente como o registro está
+
+271
+00:15:01.000 --> 00:15:03.000
+depois da alteração, tá?
+
+272
+00:15:03.000 --> 00:15:06.000
+Então nós verificamos se operation é igual a D de delete,
+
+273
+00:15:06.000 --> 00:15:08.000
+nós atribuímos o before.
+
+274
+00:15:08.000 --> 00:15:11.000
+E se for o contrário, nós atribuímos o after.
+
+275
+00:15:11.000 --> 00:15:14.000
+E no final nós damos um return message.
+
+276
+00:15:14.000 --> 00:15:17.000
+E além disso, nós teremos um outro método,
+
+277
+00:15:17.000 --> 00:15:19.000
+que será um método para quando nós quisermos
+
+278
+00:15:19.000 --> 00:15:21.000
+uma mensagem válida, porém nós não tivermos
+
+279
+00:15:21.000 --> 00:15:23.000
+uma instância de categoria model, tá?
+
+280
+00:15:23.000 --> 00:15:25.000
+Nós queremos que ele gere uma categoria aleatória.
+
+281
+00:15:25.000 --> 00:15:27.000
+Nós faremos o seguinte.
+
+282
+00:15:27.000 --> 00:15:29.000
+O método será esse, ó.
+
+283
+00:15:29.000 --> 00:15:31.000
+Deixa eu aumentar aqui um pouquinho.
+
+284
+00:15:31.000 --> 00:15:34.000
+Public message model build valid message,
+
+285
+00:15:34.000 --> 00:15:36.000
+onde nós vamos passar simplesmente operation.
+
+286
+00:15:36.000 --> 00:15:38.000
+Vamos chamar esse método que nós acabamos de criar
+
+287
+00:15:38.000 --> 00:15:40.000
+passando a operação.
+
+288
+00:15:40.000 --> 00:15:42.000
+Porém aqui nós vamos chamar o data generator.
+
+289
+00:15:42.000 --> 00:15:45.000
+Nós vamos criar aí uma lista de categoria,
+
+290
+00:15:45.000 --> 00:15:47.000
+de categoria models, válida.
+
+291
+00:15:47.000 --> 00:15:49.000
+Porém o count aqui será igual a 1.
+
+292
+00:15:49.000 --> 00:15:51.000
+Então ele vai criar uma única categoria
+
+293
+00:15:51.000 --> 00:15:53.000
+e nós vamos passar esse único cara
+
+294
+00:15:53.000 --> 00:15:55.000
+pra dentro deste método, tá?
+
+295
+00:15:55.000 --> 00:15:57.000
+Bom, e essa daqui é a nossa feature.
+
+296
+00:15:57.000 --> 00:15:59.000
+É muita coisa, pode ser que fique um pouco abstrato
+
+297
+00:15:59.000 --> 00:16:01.000
+neste momento, porém à medida que nós formos
+
+298
+00:16:01.000 --> 00:16:03.000
+criando os nossos cenários,
+
+299
+00:16:03.000 --> 00:16:05.000
+todos esses métodos aqui criados
+
+300
+00:16:05.000 --> 00:16:07.000
+vão fazer total sentido pra você, tá bom?
+
+301
+00:16:07.000 --> 00:16:09.000
+Eu espero que você esteja gostando
+
+302
+00:16:09.000 --> 00:16:11.000
+e nós nos vemos na nossa próxima aula.
+

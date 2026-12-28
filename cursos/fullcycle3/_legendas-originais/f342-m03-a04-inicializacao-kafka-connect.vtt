@@ -1,0 +1,538 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:02.820
+Você provavelmente percebeu, e a gente chegou a comentar sobre isso,
+
+2
+00:00:02.900 --> 00:00:06.060
+que quando a gente parou o nosso Docker Compose todo, os nossos serviços,
+
+3
+00:00:06.500 --> 00:00:10.960
+e reiniciou, o Kafka Connect perdeu os conectores que estavam registrados nele.
+
+4
+00:00:11.400 --> 00:00:14.100
+Então o que a gente quer fazer? A gente quer fazer um serviço aqui,
+
+5
+00:00:14.600 --> 00:00:16.120
+e quando a gente der um Docker Compose Up,
+
+6
+00:00:16.380 --> 00:00:19.860
+esse serviço seja executado uma única vez para registrar os conectores.
+
+7
+00:00:26.160 --> 00:00:26.500
+Então isso aqui, de novo, não é necessário, não é essencial, porque não é normal que a gente esteja derrubando o nosso servidor toda vez,
+
+8
+00:00:29.260 --> 00:00:29.340
+mas eu acho que é um detalhe legal, principalmente para a gente aqui desenvolvendo,
+
+9
+00:00:35.760 --> 00:00:36.440
+não ter que toda hora ficar lembrando de rodar manualmente aqueles CURLs para registrar os meus conectores.
+
+10
+00:00:41.820 --> 00:00:48.760
+Então para isso, eu vou criar um novo serviço aqui no meu Docker Compose e vou chamar ele de ConnectSetup. Tá bom? Então, muito simples. Nome, ConnectSetup. Não preciso de hostname, porque ele não vai ser acessado por nenhum outro container na rede.
+
+11
+00:00:49.060 --> 00:00:49.340
+Tá bom?
+
+12
+00:00:49.940 --> 00:00:53.800
+E a imagem que eu estou utilizando, eu estou utilizando essa imagem oficial aqui do CURL.
+
+13
+00:00:53.960 --> 00:00:57.160
+Só que é literalmente uma imagem do Docker que possui um CURL.
+
+14
+00:00:57.560 --> 00:00:58.760
+Então, é tudo que ela precisa.
+
+15
+00:00:59.360 --> 00:01:05.820
+E eu estou declarando aqui um volume para ele, tá bom? Olha, Kafka Connect Bin no Kafka Connect Bin. O que que
+
+16
+00:01:05.820 --> 00:01:07.880
+significa isso? Significa que eu vou ter aqui,
+
+17
+00:01:07.940 --> 00:01:09.780
+ó, uma pasta que vai ser
+
+18
+00:01:09.780 --> 00:01:11.560
+criada aqui dentro desse Kafka Connect
+
+19
+00:01:11.560 --> 00:01:13.920
+1 barra bin, onde eu vou deixar
+
+20
+00:01:13.920 --> 00:01:15.980
+alguns binários que a gente já já vai ver,
+
+21
+00:01:16.100 --> 00:01:17.900
+tá bom? Então, basicamente, esse
+
+22
+00:01:17.900 --> 00:01:19.720
+Connect Setup, ele depende do Connect,
+
+23
+00:01:20.120 --> 00:01:21.840
+depende que o Connect esteja healthy
+
+24
+00:01:21.840 --> 00:01:28.620
+e o que ele vai fazer? Basicamente, ele vai primeiro garantir que a gente vai ter um script shell ConnectSetup.
+
+25
+00:01:29.300 --> 00:01:30.800
+Garantir que ele seja executável.
+
+26
+00:01:31.040 --> 00:01:35.740
+Então, vai dar esse cmod mais x para adicionar a permissão de executar em cima dele.
+
+27
+00:01:36.920 --> 00:01:39.120
+E logo depois, ele vai executar.
+
+28
+00:01:39.320 --> 00:01:44.000
+Então, basicamente, muda a permissão e executa o ConnectSetup.sh.
+
+29
+00:01:45.960 --> 00:01:48.140
+Aí, restart no para garantir que Esse container não vai ser reiniciado
+
+30
+00:01:48.140 --> 00:01:49.920
+Então a gente quer que ele rode apenas
+
+31
+00:01:49.920 --> 00:01:51.340
+Uma vez
+
+32
+00:01:51.340 --> 00:01:53.840
+Então para isso significa que se eu der agora
+
+33
+00:01:53.840 --> 00:01:55.320
+Um docker-compose
+
+34
+00:01:55.320 --> 00:01:57.360
+Docker-compose up
+
+35
+00:01:57.360 --> 00:01:59.300
+ConnectSetup
+
+36
+00:01:59.300 --> 00:02:01.320
+Provavelmente a gente vai ter um erro
+
+37
+00:02:01.320 --> 00:02:02.180
+Olha só, vamos ver
+
+38
+00:02:02.180 --> 00:02:05.160
+Perfeito, não conseguiu. Não conseguiu encontrar...
+
+39
+00:02:05.160 --> 00:02:07.700
+Não conseguiu encontrar a rede. Na verdade, não era isso que eu esperava.
+
+40
+00:02:08.340 --> 00:02:09.260
+Deixa eu ver uma coisa aqui.
+
+41
+00:02:10.740 --> 00:02:12.500
+Oi, pessoal. Consegui descobrir aqui o problema.
+
+42
+00:02:12.720 --> 00:02:17.400
+Eu tinha os outros containers que estavam órfãos e estavam dando alguns conflitos com a minha rede, tá bom?
+
+43
+00:02:17.480 --> 00:02:19.140
+Então eu tive que fazer um docker-compose...
+
+44
+00:02:26.020 --> 00:02:28.160
+docker-compose-down, menos, menos, remove-orphans. E aí, resolveu o meu problema. Agora eu rodei docker-compose-up connect-setup, tá bom? Aqui em cima eu tô rodando
+
+45
+00:02:28.160 --> 00:02:30.260
+o connect, o que acabou rodando também o kafka,
+
+46
+00:02:30.280 --> 00:02:32.340
+as outras coisas. E aí você vai perceber
+
+47
+00:02:32.340 --> 00:02:33.620
+que ele vai dar um erro falando, olha só,
+
+48
+00:02:34.060 --> 00:02:48.820
+no such file or directory, porque ele não encontrou desse cara aqui, ele vai também criar essa pasta bin.
+
+49
+00:02:49.280 --> 00:02:50.560
+Que é o que a gente esperava, né?
+
+50
+00:02:50.560 --> 00:02:55.280
+Que nem aconteceu para o nosso connect-plugins, quando a gente fez antes, para o nosso Elasticsearch-connector.
+
+51
+00:02:55.560 --> 00:02:57.000
+Ele criou essa pasta bin.
+
+52
+00:02:57.480 --> 00:03:02.920
+E dentro dela, a gente vai colocar esse nosso connect-setup.sh.
+
+53
+00:03:06.160 --> 00:03:06.200
+E é claro que eu vou copiar o conteúdo dele também, né?
+
+54
+00:03:08.100 --> 00:03:08.520
+Porque eu não vou ficar aqui digitando um monte de coisa.
+
+55
+00:03:08.880 --> 00:03:09.260
+Olha só.
+
+56
+00:03:12.720 --> 00:03:12.940
+E, mais uma vez, está também aqui nas nossas anotações, tá bom?
+
+57
+00:03:14.900 --> 00:03:15.500
+Olha só, se você vier aqui nas nossas notas,
+
+58
+00:03:16.260 --> 00:03:16.720
+no módulo 3,
+
+59
+00:03:18.520 --> 00:03:18.940
+vou rolar aqui para o nosso módulo 3.4,
+
+60
+00:03:19.960 --> 00:03:25.740
+está aqui, ó, super simples, o link para cada um dos arquivos que a gente vai estar colocando aqui então o que esse cara vai fazer?
+
+61
+00:03:25.900 --> 00:03:28.520
+o que esse Connect Server vai fazer? Ele simplesmente vai inicializar
+
+62
+00:03:28.520 --> 00:03:30.500
+vai fazer um echo, vai mostrar alguma coisa
+
+63
+00:03:30.500 --> 00:03:32.340
+e vai registrar o Debuson Connector
+
+64
+00:03:32.340 --> 00:03:34.000
+e o Elasticsearch Connector
+
+65
+00:03:34.000 --> 00:03:36.780
+ah, mas como ele faz isso? Cadê todas aquelas configurações?
+
+66
+00:03:37.340 --> 00:03:38.340
+então, ao invés de a gente
+
+67
+00:03:38.340 --> 00:03:39.900
+ficar passando tudo por
+
+68
+00:03:39.900 --> 00:03:46.620
+texto aqui no nosso próprio seu URL a gente vai passar agora um arquivo .json beleza? então esse arquivo
+
+69
+00:03:46.620 --> 00:03:48.500
+vai estar salvo também dentro desse bin
+
+70
+00:03:48.500 --> 00:03:50.260
+tanto do Debezion
+
+71
+00:03:50.260 --> 00:03:51.680
+quanto do Elasticsearch
+
+72
+00:03:51.680 --> 00:03:54.180
+então a gente vai buscar esses dois caras aqui
+
+73
+00:03:54.180 --> 00:03:55.800
+olha só, source.json
+
+74
+00:03:55.800 --> 00:03:58.000
+eu vou copiar o conteúdo dele
+
+75
+00:03:58.000 --> 00:04:00.280
+e vou jogar aqui dentro como
+
+76
+00:04:00.280 --> 00:04:01.580
+Debezion
+
+77
+00:04:01.580 --> 00:04:03.620
+source.json
+
+78
+00:04:03.620 --> 00:04:05.440
+pronto, salvei.
+
+79
+00:04:06.000 --> 00:04:08.440
+E eu faço a mesma coisa para o nosso Elasticsearch.
+
+80
+00:04:08.900 --> 00:04:10.820
+Então, basicamente, eu só estou fazendo um...
+
+81
+00:04:10.820 --> 00:04:12.680
+Talvez você já até tenha feito isso.
+
+82
+00:04:13.100 --> 00:04:17.060
+Eu só estou, ao invés de passar o meu JSON ali com menos D para o meu seu URL,
+
+83
+00:04:17.420 --> 00:04:19.940
+eu estou criando um JSON e, então, passando ele.
+
+84
+00:04:20.500 --> 00:04:23.920
+E aqui, Elasticsearch sync.json.
+
+85
+00:04:24.000 --> 00:04:25.480
+Acho que foi assim que eu chamei, né?
+
+86
+00:04:27.260 --> 00:04:28.000
+Então, salvei aqui. Olha que legal.
+
+87
+00:04:31.440 --> 00:04:31.880
+Então agora, teoricamente, eu consigo fazer o seguinte.
+
+88
+00:04:35.320 --> 00:04:35.500
+Eu vou, list connectors, vamos verificar quais são os conectores que estão.
+
+89
+00:04:36.900 --> 00:04:37.320
+Não tem nenhum conector, tá bom?
+
+90
+00:04:40.840 --> 00:04:41.480
+Agora sim, eu consigo fazer docker-compose-up-connect-setup.
+
+91
+00:04:42.640 --> 00:04:43.300
+E ele vai tentar rodar.
+
+92
+00:04:44.900 --> 00:04:45.560
+E se tudo der certo, vamos ver.
+
+93
+00:04:46.320 --> 00:04:46.560
+Acho que foi, hein?
+
+94
+00:04:48.980 --> 00:04:49.780
+Deixa eu fechar esse terminal aqui de cima.
+
+95
+00:04:50.860 --> 00:04:51.080
+Kfk Connect Started.
+
+96
+00:04:52.560 --> 00:04:52.780
+Registering this Bison Connector.
+
+97
+00:04:53.220 --> 00:04:53.360
+Registrando.
+
+98
+00:04:53.700 --> 00:04:53.900
+Olha só.
+
+99
+00:04:54.920 --> 00:04:55.240
+Registrado com sucesso.
+
+100
+00:04:57.160 --> 00:04:57.600
+E agora o Elasticsearch deu até um erro. Olha só.
+
+101
+00:04:57.740 --> 00:04:59.360
+Falando que a conexão não é válida.
+
+102
+00:05:08.200 --> 00:05:08.700
+Ah, não conseguiu verificar esse cara aqui. Eu devo ter alguma coisa, não incompatível, desculpa, eu devo ter colocado algum nome.
+
+103
+00:05:10.040 --> 00:05:10.580
+Could not connect Elasticsearch.
+
+104
+00:05:11.320 --> 00:05:12.220
+Ah, sim, claro.
+
+105
+00:05:14.180 --> 00:05:14.540
+É, eu não estou rodando o Elasticsearch, olha só.
+
+106
+00:05:16.660 --> 00:05:17.420
+Condor, ComposeUp, Elasticsearch.
+
+107
+00:05:19.700 --> 00:05:21.000
+Tá bom? Tinha esquecido de rodar o nosso Elasticsearch.
+
+108
+00:05:28.540 --> 00:05:28.980
+Inclusive, importante, né? Porque a gente colocou aqui que ele depende do connect, mas ele também depende do Elasticsearch estar rodando com Service Health.
+
+109
+00:05:34.800 --> 00:05:35.000
+Então, vamos garantir que se eu rodar o connect setup e o Elasticsearch não estiver rodando,
+
+110
+00:05:37.480 --> 00:05:38.480
+ele vai ser executado automaticamente.
+
+111
+00:05:44.280 --> 00:05:44.960
+Então, eu rodei aqui o nosso Elasticsearch, acredito que agora eu consiga dar connect setup.
+
+112
+00:05:45.800 --> 00:05:47.960
+Ele provavelmente vai dar um pequeno erro pra registrar o Debezium
+
+113
+00:05:47.960 --> 00:05:49.080
+porque já tá registrado.
+
+114
+00:05:50.020 --> 00:05:50.360
+Vamos ver.
+
+115
+00:05:51.940 --> 00:05:53.920
+Olha só, erro code. Connector Debezium
+
+116
+00:05:53.920 --> 00:05:55.560
+already exists. Sem problema.
+
+117
+00:05:56.300 --> 00:05:57.680
+E agora sim ele registrou também
+
+118
+00:05:57.680 --> 00:05:59.860
+o nosso Elasticsearch. E aí eu consigo dar um
+
+119
+00:05:59.860 --> 00:06:01.940
+List Connectors e verificar que os
+
+120
+00:06:01.940 --> 00:06:05.400
+dois estão registrados. Então, essa aula foi só pra gente criar esse
+
+121
+00:06:05.400 --> 00:06:08.080
+pequeno truque, né? Da gente ter um jeito mais fácil
+
+122
+00:06:08.080 --> 00:06:09.740
+da gente ficar registrando e desregistrando
+
+123
+00:06:09.740 --> 00:06:11.720
+nossos componentes, nossos connectors
+
+124
+00:06:11.720 --> 00:06:14.100
+quando a gente precisar, tá bom? Então, mais uma vez,
+
+125
+00:06:14.220 --> 00:06:16.160
+olha lá as anotações pra você copiar
+
+126
+00:06:16.160 --> 00:06:18.140
+esses caras, pra não ter que ficar pausando aqui o vídeo
+
+127
+00:06:18.140 --> 00:06:19.240
+nem nada assim.
+
+128
+00:06:28.560 --> 00:06:28.880
+E com isso a gente encerra esse módulo, onde a gente conseguiu criar o nosso Elasticsearch e também cadastrar dados do nosso Elasticsearch automaticamente.
+
+129
+00:06:33.460 --> 00:06:37.960
+Então, praticamente, a gente matou toda essa parte aqui da nossa aplicação. O nosso banco de dados está criado, o nosso Kafka Connect está criado
+
+130
+00:06:37.960 --> 00:06:41.680
+e devidamente registrado com o Debusium e com o Elasticsearch Sync
+
+131
+00:06:41.680 --> 00:06:46.060
+e esses dados estão devidamente sendo salvos no nosso banco de dados.
+
+132
+00:06:46.440 --> 00:06:49.340
+Então, os próximos passos, a gente vai começar a realmente desenvolver
+
+133
+00:06:49.340 --> 00:06:53.080
+mais a nossa aplicação e ver como a gente vai expor essa aplicação
+
+134
+00:06:53.080 --> 00:06:54.520
+para o nosso usuário.
+

@@ -1,0 +1,702 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.000
+Salve, beleza? Continua essa saga aqui no nosso CodeFlix, nosso diminuindo catálogo.
+
+2
+00:00:05.000 --> 00:00:09.920
+Agora nós vamos fazer a primeira implementação aqui nessa parte de
+
+3
+00:00:09.920 --> 00:00:13.800
+mudança de validações. Nós vamos trabalhar nessa aula com a
+
+4
+00:00:13.800 --> 00:00:21.600
+implementação de um Notification Pattern e também permitindo que a gente valide
+
+5
+00:00:21.600 --> 00:00:27.360
+somente determinados campos. Então agora nós vamos ter uma melhoria ali na que a
+
+6
+00:00:27.360 --> 00:00:31.160
+gente vai continuar trabalhando com o Class Validator, mas eu vou poder falar pra ele
+
+7
+00:00:31.160 --> 00:00:36.320
+assim, olha, valida somente o nome, ou valida somente a descrição, que às vezes a gente
+
+8
+00:00:36.320 --> 00:00:39.520
+está fazendo uma operação de negócio que não faz sentido validar a entidade
+
+9
+00:00:39.520 --> 00:00:44.000
+inteira, a gente quer validar ali apenas o campo, então também vai ficar mais
+
+10
+00:00:44.000 --> 00:00:50.320
+flexível. Então, bora lá ver como que vai ficar a sua implementação.
+
+11
+00:00:50.320 --> 00:00:56.240
+Eu não vou fazer do zero, pessoal, porque não é difícil, mas a gente gastaria
+
+12
+00:00:56.240 --> 00:01:00.880
+aqui algumas aulas para poder aprofundar. Isso vai ficar o código-fonte, mas vocês
+
+13
+00:01:00.880 --> 00:01:05.760
+vão entender a ideia e também o commit ali, vai ficar bem claro, né? Vocês estão
+
+14
+00:01:05.760 --> 00:01:11.320
+vendo já ali o código-fonte e todo o commit. Vamos começar pela primeira mudança, as
+
+15
+00:01:11.320 --> 00:01:16.440
+primeiras mudanças estão aqui na parte de validação do nosso módulo shared.
+
+16
+00:01:16.440 --> 00:01:22.480
+Nós temos o primeiro carinha aqui, importante, que é o nosso Notification Pattern, tá?
+
+17
+00:01:23.080 --> 00:01:28.680
+Então, ele vai ser uma classe e ele vai guardar um conjunto de erros que depois
+
+18
+00:01:28.680 --> 00:01:32.960
+alguém vai decidir fazer alguma coisa com isso. Então, nós vamos guardar esses erros
+
+19
+00:01:32.960 --> 00:01:38.240
+com um map em vez de usar um array, porque nós conseguimos gerenciar melhor
+
+20
+00:01:38.240 --> 00:01:46.800
+duplicação de erros, né? Porque às vezes eu posso tentar adicionar um novo erro ali,
+
+21
+00:01:46.800 --> 00:01:50.440
+mas é um erro que já está lá e fica duplicado, depois a gente teria problema
+
+22
+00:01:50.440 --> 00:01:54.280
+para poder lidar com isso. Então, nós vamos lidar com dois formatos de erro.
+
+23
+00:01:54.280 --> 00:02:00.280
+Imagina que eu estou lá dentro do map, o map seria mais um objeto, né? Eu posso adicionar
+
+24
+00:02:00.280 --> 00:02:05.520
+uma mensagem padrão. Então, quando eu dou uma mensagem, na verdade não é padrão,
+
+25
+00:02:05.520 --> 00:02:12.440
+seria uma mensagem comum, a key da mensagem vai ser igual ao valor dela, ok?
+
+26
+00:02:12.440 --> 00:02:18.600
+Se tentarem adicionar um método de erro de novo, ele não vai adicionar um novo, não
+
+27
+00:02:18.600 --> 00:02:24.280
+vai mudar, vai permanecer apenas uma mensagem. Mas também eu posso querer
+
+28
+00:02:24.280 --> 00:02:32.360
+adicionar naquele formato lá dos campos. Ah, os erros de nome. Então, eu tenho o nome,
+
+29
+00:02:32.360 --> 00:02:38.040
+isRequired, erro 1, erro 2, erro 3, eu posso ir adicionando ao longo do tempo.
+
+30
+00:02:38.040 --> 00:02:46.240
+Isso vai também permitir que a gente não tenha esse tipo de situação aqui, ó.
+
+31
+00:02:46.880 --> 00:02:51.560
+Ah, vou ter ali um outro name com os outros erros. Não, se eu já tenho um name, ele
+
+32
+00:02:51.560 --> 00:02:55.800
+só vai adicionando os novos erros. Então, eu tenho um formato que vai ser uma string
+
+33
+00:02:55.800 --> 00:03:02.600
+simples como valor de erro, ou uma coleção desses erros. Então, tem um método de erro
+
+34
+00:03:02.600 --> 00:03:07.480
+que vai adicionar um novo erro, que eu posso só passar o erro, ou posso passar o erro
+
+35
+00:03:07.480 --> 00:03:14.120
+com a string, então ele adiciona ali como um array, ou eu posso até sobrescrever um
+
+36
+00:03:14.240 --> 00:03:22.600
+erro inteiro. Posso também ver se eu tenho erros, pego aqui o size do próprio map, posso
+
+37
+00:03:22.600 --> 00:03:29.120
+copiar erros de um outro notification, às vezes eu estou lidando ali com várias entidades,
+
+38
+00:03:29.120 --> 00:03:34.680
+e aí eu quero concentrar tudo num notification só, a gente consegue fazer essa cópia também.
+
+39
+00:03:34.680 --> 00:03:41.680
+E se eu quiser converter tudo para um JSON, a gente vai ter aqui o seguinte formato, tá.
+
+40
+00:03:42.200 --> 00:03:51.200
+Deixa eu até fazer um alinhamento aqui, a gente vai ter um, aqui eu tenho um array,
+
+41
+00:03:51.200 --> 00:03:57.000
+tá. Então, tem esse seguinte formato aqui, ó. Cada posição, vamos supor que eu tenha
+
+42
+00:03:57.000 --> 00:04:02.600
+uma mensagem de erro, tá vendo aqui, ó, que eu posso ter uma string ou um objeto dentro,
+
+43
+00:04:02.600 --> 00:04:08.480
+então eu posso ter messageError, se eu quiser converter para JSON, e aí cada erro vai
+
+44
+00:04:08.480 --> 00:04:12.600
+ser uma posição, então tem o name com o array de erros, aí eu posso ter um outro
+
+45
+00:04:12.600 --> 00:04:17.760
+objeto com description e uma coleção de erros. Aí na hora que a gente vai usar o
+
+46
+00:04:17.760 --> 00:04:22.840
+notification, vamos pegar aqui um exemplo de como que ficaria a dinâmica dele, eu guardo
+
+47
+00:04:22.840 --> 00:04:28.440
+aqui numa variável notification, ah, eu quero adicionar um erro comum, então eu faço um
+
+48
+00:04:28.440 --> 00:04:35.120
+addError, um erro1, eu quero adicionar um erro que vai ficar marcado ali com um campo
+
+49
+00:04:35.120 --> 00:04:44.120
+específico, então eu faço um addError xpto, e aí o segundo parâmetro, ele é opcional,
+
+50
+00:04:44.120 --> 00:04:50.240
+eu passo aqui um name, aí se eu fizer aqui um xpto2, lá dentro ele vai estar armazenando
+
+51
+00:04:50.240 --> 00:05:03.480
+com aquele formato, eu tenho um name, aí eu vou ter o erro xpto1 e o 2, e aqui o erro
+
+52
+00:05:03.480 --> 00:05:12.440
+1 ficaria assim, tá, gerenciado ali pelo map, beleza. Então, o que vai acontecer agora
+
+53
+00:05:12.440 --> 00:05:22.520
+é que toda a entidade, ela vai ter um notification, esse é o nosso objetivo, então a nossa abstração
+
+54
+00:05:22.520 --> 00:05:29.900
+aqui de entity, ela já vai iniciar com notification, permitindo que a entidade use o quanto ela
+
+55
+00:05:29.900 --> 00:05:35.100
+quiser, então, isso vai ser bem legal, porque imagina só que eu tenho uma regra de negócio
+
+56
+00:05:35.100 --> 00:05:44.820
+que eu estou, uma operação xpto, recebo aqui dados, se eu quiser não usar aquela
+
+57
+00:05:44.820 --> 00:05:52.180
+validação lá, ah, eu faço uma verificação aqui, e aí tá inválido, então eu faço
+
+58
+00:05:52.180 --> 00:05:58.740
+um desnotification, addError, com campo ou sem campo, beleza, aí aqui eu poderia quebrar
+
+59
+00:05:58.740 --> 00:06:05.660
+o meu processamento, não, quero fazer outras verificações, então, notification pattern
+
+60
+00:06:05.660 --> 00:06:12.380
+dá flexibilidade para você poder já concentrar mais erros ali e entregar uma resposta mais
+
+61
+00:06:12.380 --> 00:06:22.020
+completa, beleza. Outra mudança que a gente tem em relação à validação, como eu falei
+
+62
+00:06:22.020 --> 00:06:29.740
+para vocês que a gente ia ter a validação apenas do que fazia sentido para o negócio,
+
+63
+00:06:29.740 --> 00:06:37.740
+então eu cliquei todos os outros campos aqui, eu só vou validar o nome, se ele tem 255
+
+64
+00:06:37.740 --> 00:06:45.020
+caracteres ou menos, tá, eu fiz uma pequena mudança aqui também para ser mais fácil
+
+65
+00:06:45.020 --> 00:06:52.500
+de passar aqui, por enquanto eu vou lidar com isso aqui como entidade, então eu passo
+
+66
+00:06:52.500 --> 00:06:57.340
+a entidade, faço o assign para poder colocar todas as propriedades aqui, vai colocar o
+
+67
+00:06:57.340 --> 00:07:03.780
+name que a gente precisa, mas agora o nosso validator, ele vai receber uma instância
+
+68
+00:07:03.780 --> 00:07:11.540
+do notification pattern, os dados que eu quero validar, que nesse caso vai ser a própria
+
+69
+00:07:11.540 --> 00:07:17.980
+entidade aqui, mas eu coloquei como N para poder ter uma assinatura genérica e os campos
+
+70
+00:07:17.980 --> 00:07:26.620
+que eu quero que sejam validados, que se eu não passar nada, ele vai validar tudo também
+
+71
+00:07:26.620 --> 00:07:30.940
+que é uma opção interessante, mas se eu passar aqui um array A, passo somente aqui
+
+72
+00:07:30.940 --> 00:07:37.060
+nome, então ele vai validar somente o nome, então aqui eu vejo, quais campos que eu quero
+
+73
+00:07:37.060 --> 00:07:50.900
+validar, ah, se o tamanho existir aqui do nosso possível array, então eu pego ele,
+
+74
+00:07:50.900 --> 00:07:58.260
+caso contrário, a gente pega somente o nome, que eu passaria todos os campos existentes
+
+75
+00:07:58.260 --> 00:08:06.180
+aqui, se eu quereria validar todos, então passaria aqui, beleza, aí a gente vai agora
+
+76
+00:08:06.180 --> 00:08:12.420
+chamar o validate passando notification, as nossas regras e os campos que eu quero
+
+77
+00:08:12.420 --> 00:08:20.340
+que sejam validados, aqui no nosso max-length, agora a gente tem um groups com o próprio
+
+78
+00:08:20.340 --> 00:08:29.340
+campo em si, isso aqui é um artifício do class validator, que eu posso fazer uma validação
+
+79
+00:08:29.340 --> 00:08:35.300
+apenas de grupos, então fazendo dessa forma, eu posso apenas fazer a validação ali do
+
+80
+00:08:35.380 --> 00:08:42.540
+campo que eu quero, então agora a nossa abstração, inclusive ela não tem mais um generic, antes
+
+81
+00:08:42.540 --> 00:08:47.660
+ela tinha ali o generic, ela não vai precisar mais desse generic, ela vai inclusive ficar
+
+82
+00:08:47.660 --> 00:08:53.140
+um pouquinho mais simples, ela vai receber lá o notification, os dados, a gente vai
+
+83
+00:08:53.140 --> 00:08:59.900
+chamar o validate sink passando os dados e o grupo de campos que eu quero validar ou
+
+84
+00:08:59.900 --> 00:09:07.380
+todos, aí se eu tiver erros, a gente não vai mais ter aquele formatação, eu vou apenas
+
+85
+00:09:07.380 --> 00:09:14.540
+percorrer todos os erros e adicionar no meu notification, então esse notification aqui
+
+86
+00:09:14.540 --> 00:09:21.500
+é o notification da entidade, já vai ficar com os erros correspondentes, então agora
+
+87
+00:09:21.500 --> 00:09:28.740
+na nossa entidade de categoria, como eu só tenho a validação de nome, aqui na criação
+
+88
+00:09:28.740 --> 00:09:34.420
+eu só pego a valida o nome, ou poderia colocar também que se eu quiser colocar que é para
+
+89
+00:09:34.420 --> 00:09:39.100
+validar tudo, poderia colocar assim também que não teria nenhum problema, no change name
+
+90
+00:09:39.100 --> 00:09:43.780
+também é preciso validar o nome e faço aqui um validate, então agora o nosso método
+
+91
+00:09:43.780 --> 00:09:50.900
+validate, ele não é mais estático, ele é um método da própria classe, então ele
+
+92
+00:09:50.900 --> 00:09:58.060
+vai receber aqui os campos ou nada, que aí ele valida tudo, vai criar lá a instância
+
+93
+00:09:58.060 --> 00:10:06.820
+da validação, passando o seu próprio notification, a sua própria referência e os fields.
+
+94
+00:10:06.820 --> 00:10:10.820
+Então logo de cara, a mudança que a gente já tem aqui é justamente, eu só valido
+
+95
+00:10:10.820 --> 00:10:16.500
+o que eu preciso, ou em um determinado momento eu valido tudo se eu não quiser passar nada
+
+96
+00:10:16.500 --> 00:10:22.900
+para o validate, e ainda eu posso usar o notification para poder fazer a validação conforme eu
+
+97
+00:10:22.900 --> 00:10:30.820
+quero, isso vai ter claro uma mudança direta na validação, aqui na nossa parte de validation,
+
+98
+00:10:30.820 --> 00:10:39.300
+porque a gente só vai ter a validação aqui agora de 256 para cima, que vai ser o inválido,
+
+99
+00:10:39.300 --> 00:10:46.220
+então eu até criei um novo expect para poder fazer essa avaliação, eu tenho notification
+
+100
+00:10:46.220 --> 00:10:56.260
+containsErrorMessages, que agora como a gente sempre tem um array lá dentro, o map, fazendo
+
+101
+00:10:56.260 --> 00:11:01.900
+a conversão para o 2json, ele vai ser um array com toda a descrição dos erros, então
+
+102
+00:11:01.900 --> 00:11:07.700
+fica mais fácil, mas olha só que legal, eu sei se a categoria é inválida, vendo se
+
+103
+00:11:07.700 --> 00:11:12.260
+o meu notification tem erros, então está tudo concentrado no erro, não preciso mais
+
+104
+00:11:12.260 --> 00:11:21.900
+estourar essa exceção, no changeName a mesma coisa, então lá no jest.d aqui, eu
+
+105
+00:11:21.900 --> 00:11:28.260
+acrescentei esse cara, desativei o containsErrorMessages, que a gente não vai ter mais dele, então
+
+106
+00:11:28.260 --> 00:11:35.900
+eu passo aqui um array que vai conter a string, ou um objeto com o campo mais a coleção
+
+107
+00:11:35.900 --> 00:11:46.020
+de erros, tem a implementação também aqui, que é inclusive simples, eu pego o notification,
+
+108
+00:11:46.020 --> 00:11:56.900
+eu quero com every, eu tô passando aqui o que eu quero verificar, eu quero ver se tudo
+
+109
+00:11:56.900 --> 00:12:02.180
+que eu tenho nesse array vai estar contido dentro do notification, então eu pego o erro,
+
+110
+00:12:02.180 --> 00:12:10.260
+ah, o erro é uma string comum, então eu tô vendo com o res, que isso aqui é o nosso
+
+111
+00:12:10.260 --> 00:12:16.060
+map lá do notification, com o res eu consigo ver facilmente, ah, não é uma string, então
+
+112
+00:12:16.060 --> 00:12:24.260
+a gente vai ter o campo com a coleção de erros, então eu vou pegar aqui todos os erros
+
+113
+00:12:24.260 --> 00:12:32.220
+daquele campo específico, e vou ver se a mensagem está presente, aí no final das
+
+114
+00:12:32.220 --> 00:12:38.260
+contas aqui, se eu conseguir pegar, se eu avaliei, tudo está presente, porque o every
+
+115
+00:12:38.260 --> 00:12:45.340
+aqui vai retornar true se todos forem satisfeitos, então ok, passou, caso contrário, a gente
+
+116
+00:12:45.340 --> 00:12:53.740
+mostra ali a divergência entre os dois, inclusive esse aqui pode ficar, comentar também que
+
+117
+00:12:53.740 --> 00:12:58.220
+a gente não está utilizando, eu vou deixar o código para vocês brinquem também com
+
+118
+00:12:58.220 --> 00:13:04.860
+outras coisas, eu fiz uma mudança em relação aqui a, deixa eu até ver se o import dele
+
+119
+00:13:04.860 --> 00:13:11.580
+não estava, isso aqui era o problema do VS Code, agora o meu field errors, ele vai ser
+
+120
+00:13:11.580 --> 00:13:18.060
+ou um campo que contém os erros com o objeto, ou uma string comum, tá, eu fiz essa mudança
+
+121
+00:13:18.060 --> 00:13:28.940
+aqui, também está a mudança em relação ao nosso iValidatorFields, porque agora ele
+
+122
+00:13:28.940 --> 00:13:36.060
+não tem ValidatedData, não tem erros, tudo está concentrado dentro do próprio Notification
+
+123
+00:13:36.060 --> 00:13:41.540
+Pattern, beleza, então a gente já viu essa parte aqui, viu que tem que mudar os erros,
+
+124
+00:13:41.540 --> 00:13:51.380
+isso vai causar uma mudança também no nosso TestDataBuilder, porque a gente vai, agora
+
+125
+00:13:51.380 --> 00:13:55.940
+no build, fazer um validate, aqui é legal porque eu posso validar tudo, então quando
+
+126
+00:13:55.940 --> 00:14:00.820
+eu estou criando a entidade, estou validando tudo para ver se está ok, se não tem nenhum
+
+127
+00:14:00.820 --> 00:14:07.740
+problema envolvido, então tem que fazer essa mudança aqui também, no teste do TestDataBuilder
+
+128
+00:14:07.740 --> 00:14:19.100
+não teve nenhuma mudança, no mapper também eu tenho que fazer uma mudança, porque eu
+
+129
+00:14:19.100 --> 00:14:26.860
+crio a minha entidade, aí eu valido ela, vejo se tem erro, para assim lançar o Ant Validation
+
+130
+00:14:26.860 --> 00:14:31.540
+Error, então olha só isso aqui, isso aqui permite que a gente lance o erro quando a
+
+131
+00:14:31.540 --> 00:14:36.740
+gente quiser, a gente vai ter esse mesmo código lá dentro do caso de uso de criação e de
+
+132
+00:14:36.740 --> 00:14:42.180
+atualização da categoria, então isso aqui também vai fazer com que a gente mude o
+
+133
+00:14:42.180 --> 00:14:47.540
+nosso teste do mapper, obviamente mudou o mapper, tem que mudar o teste também, então
+
+134
+00:14:47.540 --> 00:14:59.340
+a gente faz aqui uma brincadeira, criando um model, passando aqui o model para o nosso
+
+135
+00:14:59.340 --> 00:15:12.540
+entity, e aí ele vai ter que lançar o erro aqui, inclusive a gente pode até colocar
+
+136
+00:15:12.540 --> 00:15:17.260
+aqui um Expect Assertions, isso aqui a gente não usou ainda no curso, tem que ter duas
+
+137
+00:15:17.260 --> 00:15:29.580
+assertiões, vamos ver se ele caiu aqui, a comprovação é que ele caiu no catch, a
+
+138
+00:15:29.580 --> 00:15:35.020
+conversão em si eu só tive que mudar aqui porque eu colei um código, mas a conversão
+
+139
+00:15:35.020 --> 00:15:42.780
+em si não se muda, aqui na verdade tem uma coisa que está errada aqui, eu terei que
+
+140
+00:15:42.780 --> 00:15:54.700
+colocar, ele lançou aqui o erro, vamos fazer um console.log nesse E, aqui o nosso Entity
+
+141
+00:15:54.700 --> 00:16:08.700
+Validation Error, vamos pegar, vamos fazer um JSON String Wi-Fi que a gente consegue
+
+142
+00:16:08.700 --> 00:16:22.780
+ver tudo que está lá dentro, está lá o nosso erro, agora aqui eu coloquei, não coloquei
+
+143
+00:16:22.780 --> 00:16:28.140
+255 caracteres porque ele na verdade está estranho aqui, porque ele não deveria bater
+
+144
+00:16:28.140 --> 00:16:34.380
+nesse lugar, eu verifiquei motivo é porque quando a gente não tem o IsOptional, cadê
+
+145
+00:16:34.540 --> 00:16:40.300
+o nosso, deixa eu abrir ele aqui, não tem lá o IsOptional, então ele acaba lançando
+
+146
+00:16:40.300 --> 00:16:47.340
+o erro porque o name é undefined, mas isso aqui serve como uma forma da gente testar
+
+147
+00:16:47.340 --> 00:16:59.820
+passando assim, que é o que tem que ser feito para a gente poder fazer o nosso teste, deixa
+
+148
+00:16:59.980 --> 00:17:13.100
+eu só fazer uma outra mudança aqui, pronto, então a gente teve que mudar essa parte do
+
+149
+00:17:13.100 --> 00:17:20.620
+mapeador também, agora ele vai lançar o erro, a gente já viu essa parte aqui de domínio,
+
+150
+00:17:20.620 --> 00:17:24.780
+aqui na validação de interface já vimos, também no Entity Validation Error, porque
+
+151
+00:17:24.780 --> 00:17:30.860
+antes a gente estava recebendo um fio de erro normal, agora a gente recebe um fio de
+
+152
+00:17:30.860 --> 00:17:38.140
+erro que ele mudou em formato de array, aí ele vai ter uma string em cada posição ou
+
+153
+00:17:38.140 --> 00:17:44.700
+um objeto com chave que representa um campo e uma coleção de erros, eu até mudei também
+
+154
+00:17:44.700 --> 00:17:53.540
+a mensagem aqui de erro para Entity Validation Error, aí o expect já vimos aqui também
+
+155
+00:17:53.540 --> 00:17:58.860
+e agora chega no caso de uso, porque no caso de uso de criação, então antes de fazer
+
+156
+00:17:58.860 --> 00:18:04.300
+aqui a nossa persistência, eu vou avaliar se deu problema e aí eu escolho o que fazer,
+
+157
+00:18:04.300 --> 00:18:08.900
+então tá vendo que a camada de aplicação agora tem liberdade para escolher quando ela
+
+158
+00:18:08.900 --> 00:18:15.620
+vai lançar o erro, vai acontecer que lá no update a gente vai processar tudo, aconteceu
+
+159
+00:18:15.620 --> 00:18:22.500
+aqui, deixa eu ver, lá embaixo já retorna o 2JSON que consolida lá a string ou a coleção
+
+160
+00:18:22.500 --> 00:18:28.900
+de erros ligada ao campo, então isso também vai fazer a mudança, na verdade o caso de
+
+161
+00:18:28.900 --> 00:18:34.860
+uso em si vai continuar funcionando com os testes, mas a gente tem que avaliar a questão
+
+162
+00:18:34.860 --> 00:18:41.460
+do lançamento da exceção, então se eu colocar um nome que tem 256 caracteres ou
+
+163
+00:18:41.460 --> 00:18:47.700
+mais, ele vai ter que lançar o Entity Validation Error, então nesse caso aqui, não estou preocupado
+
+164
+00:18:47.820 --> 00:18:54.260
+com o Entity Validation Error, em si eu só quero ver se ele lançou a exceção, mas poderia
+
+165
+00:18:54.260 --> 00:18:59.100
+também fazer uma apuração de erro, a gente já conversou sobre isso aqui no curso, a
+
+166
+00:18:59.100 --> 00:19:05.020
+mesma coisa para o Updation, então eu passo ali em inválido e aí eu quero ver se ele
+
+167
+00:19:05.020 --> 00:19:11.300
+lança o Entity Validation Error, pronto pessoal, então agora a gente tem essa flexibilidade
+
+168
+00:19:11.300 --> 00:19:17.700
+e o que a gente vai fazer agora é pegar os inputs aqui dos dois e colocar a validação
+
+169
+00:19:17.700 --> 00:19:24.460
+de sintaxe nele, porque aí em todo caso de uso, não somente esses dois, mas os outros
+
+170
+00:19:24.460 --> 00:19:28.460
+também, eles vão ter ali uma validação para o próprio input, já garantindo que
+
+171
+00:19:28.460 --> 00:19:34.580
+quando chegou dentro do nosso caso de uso em si, a gente já está com o input válido,
+
+172
+00:19:34.580 --> 00:19:39.700
+ah, estou com o input válido, não necessariamente às vezes o meu processamento aqui vai ser
+
+173
+00:19:39.700 --> 00:19:45.540
+ok se eu tiver com o UID válido aqui no meu input, mas a categoria não existir com
+
+174
+00:19:45.540 --> 00:19:49.740
+esse cara vai acabar lançando um Not Found Error, então vamos seguir nossa saga, é
+
+175
+00:19:49.740 --> 00:19:51.060
+isso aí e até a próxima.
+

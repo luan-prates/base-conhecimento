@@ -1,0 +1,834 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:07.100
+Pessoal, vamos então agora para o nosso último use case, que vai ser a subscription renew ou renew subscription,
+
+2
+00:00:07.280 --> 00:00:10.560
+se a gente quiser utilizar o nome aqui do ator que está executando aquilo.
+
+3
+00:00:11.160 --> 00:00:13.580
+Então, o nosso fluxo aqui é bem simples, na verdade.
+
+4
+00:00:13.580 --> 00:00:16.580
+Assim, não é bem simples, é parecido até com o de pagamento que a gente já fez.
+
+5
+00:00:17.160 --> 00:00:23.260
+Basicamente, ele vai tentar fazer um charge payment, então vai tentar cobrar do usuário associado àquela subscription.
+
+6
+00:00:27.240 --> 00:00:28.000
+Se a cobrança for bem-sucedida, vai renovar ou estender.
+
+7
+00:00:29.860 --> 00:00:30.380
+E, por fim, claro, salva a subscription.
+
+8
+00:00:33.060 --> 00:00:33.520
+E aí, a diferença é que caso ela não seja bem-sucedida,
+
+9
+00:00:35.900 --> 00:00:36.720
+a gente vai, mais uma vez, notificar que o pagamento falhou.
+
+10
+00:00:39.100 --> 00:00:39.440
+Se for um trial, a gente vai cancelar.
+
+11
+00:00:43.600 --> 00:00:47.940
+E se não for um trial, a gente vai converter para trial, tá bom? Então a gente dá esse período ali, esse grace period para o nosso usuário na renovação.
+
+12
+00:00:48.600 --> 00:00:52.400
+O que é de certa forma parecido aqui com o nosso subscription normal também, né?
+
+13
+00:00:52.420 --> 00:00:57.020
+Lembra que a gente, caso o pagamento falhe, a gente avisa e coloca ele num trial?
+
+14
+00:00:57.320 --> 00:01:00.080
+Então pensando no fluxo completo, é como se assim, você se inscreveu,
+
+15
+00:01:00.640 --> 00:01:05.000
+não deu certo o seu pagamento, a gente 7 dias E aí vai chegar a data da renovação
+
+16
+00:01:05.000 --> 00:01:07.400
+Seja um cronjob, alguma coisa assim que está rodando ali
+
+17
+00:01:07.400 --> 00:01:09.660
+E aí se você continuar como trial
+
+18
+00:01:09.660 --> 00:01:11.560
+Não tiver colocado um pagamento
+
+19
+00:01:11.560 --> 00:01:13.260
+Digamos, válido ainda
+
+20
+00:01:13.260 --> 00:01:15.580
+Aí sim a gente cancela a sua subscription
+
+21
+00:01:15.580 --> 00:01:16.040
+Tá bom?
+
+22
+00:01:16.440 --> 00:01:18.160
+Então a gente vai basicamente implementar isso aqui
+
+23
+00:01:18.160 --> 00:01:21.180
+E vamos começar aqui pensando no nosso input e output
+
+24
+00:01:21.180 --> 00:01:23.120
+Então eu vou chamar aqui de
+
+25
+00:01:23.120 --> 00:01:29.920
+Renew subscription input, como sempre importando do e aí a gente vai precisar só
+
+26
+00:01:29.920 --> 00:01:32.520
+de duas coisas, aqui ele tá colocando o mas na verdade eu
+
+27
+00:01:32.520 --> 00:01:37.800
+não quero o eu quero a OK? Por quê? Porque através da minha
+
+28
+00:01:37.800 --> 00:01:42.040
+eu já consigo obter o meu usuário, a minha conta de
+
+29
+00:01:42.040 --> 00:01:45.860
+usuário, na verdade, né? Então, deixa eu importar aqui o base model e a gente precisa
+
+30
+00:01:45.860 --> 00:01:47.580
+mais uma vez de payment token
+
+31
+00:01:47.580 --> 00:01:49.760
+porque tudo que envolver pagamento a gente
+
+32
+00:01:49.760 --> 00:01:51.720
+a princípio está utilizando essa abstração de
+
+33
+00:01:51.720 --> 00:01:53.940
+payment token, tá? Que nem a gente fez lá
+
+34
+00:01:53.940 --> 00:01:55.520
+na subscription também
+
+35
+00:01:55.520 --> 00:01:58.160
+e de output, aí a gente pode pensar
+
+36
+00:01:58.160 --> 00:02:00.320
+em talvez colocar a subscription ID
+
+37
+00:02:00.320 --> 00:02:07.060
+não sei se a gente precisa muito bem de um output agora não A gente pode deixar como none por enquanto Depois a gente vê o que faz sentido
+
+38
+00:02:07.060 --> 00:02:08.100
+A gente colocar como output
+
+39
+00:02:08.100 --> 00:02:10.220
+E vamos lá, renew subscription
+
+40
+00:02:10.220 --> 00:02:13.280
+Use case
+
+41
+00:02:13.280 --> 00:02:17.140
+E por enquanto eu não vou colocar as dependências
+
+42
+00:02:17.140 --> 00:02:19.040
+Vamos colocar conforme a gente percebe
+
+43
+00:02:19.040 --> 00:02:20.080
+A necessidade delas
+
+44
+00:02:20.080 --> 00:02:22.340
+E aqui na execução do nosso código
+
+45
+00:02:22.340 --> 00:02:24.280
+A gente vai ter um death execute
+
+46
+00:02:24.280 --> 00:02:26.300
+Perfeito, por enquanto retornando none E aí a primeira. Então a gente vai ter um death execute. Perfeito? Por enquanto retornando none.
+
+47
+00:02:27.080 --> 00:02:29.500
+E aí, a primeira coisa que a gente vai fazer, como sempre,
+
+48
+00:02:29.980 --> 00:02:31.740
+se eu tenho um id de uma entidade,
+
+49
+00:02:32.080 --> 00:02:34.300
+eu tenho que ver se essa entidade existe.
+
+50
+00:02:34.640 --> 00:02:37.080
+Então eu posso fazer algo como self.subscriptionRepo
+
+51
+00:02:37.080 --> 00:02:38.920
+igual a...
+
+52
+00:02:38.920 --> 00:02:39.960
+Opa, na verdade, desculpa.
+
+53
+00:02:40.800 --> 00:02:46.480
+Eu vou fazer subscription igual a self.subscriptionRepo ele já está até
+
+54
+00:02:46.480 --> 00:02:47.360
+completando aqui para mim
+
+55
+00:02:47.360 --> 00:02:50.180
+repo.findById
+
+56
+00:02:50.180 --> 00:02:52.600
+perfeito, eu acho que eu utilizei findById para os outros também
+
+57
+00:02:52.600 --> 00:02:53.980
+utilizei, ótimo, então vou
+
+58
+00:02:53.980 --> 00:02:56.580
+manter isso aqui, é claro que ele vai reclamar
+
+59
+00:02:56.580 --> 00:02:58.420
+falando que isso não existe e a gente vai fazer aqui
+
+60
+00:02:58.420 --> 00:02:59.840
+subscriptionRepoStory
+
+61
+00:02:59.840 --> 00:03:01.680
+igual a
+
+62
+00:03:01.680 --> 00:03:03.280
+subscription
+
+63
+00:03:03.280 --> 00:03:04.700
+opa, pera aí
+
+64
+00:03:04.700 --> 00:03:06.660
+isso, subscription
+
+65
+00:03:06.660 --> 00:03:09.080
+repository, que vai ser passado
+
+66
+00:03:09.080 --> 00:03:11.100
+aqui, perfeito?
+
+67
+00:03:11.920 --> 00:03:13.420
+então, primeiro passo
+
+68
+00:03:13.420 --> 00:03:15.480
+já vai parar esse erro, já apontar
+
+69
+00:03:15.480 --> 00:03:17.540
+esse erro aqui pra gente, if not subscription
+
+70
+00:03:17.540 --> 00:03:19.820
+e aí, na renovação
+
+71
+00:03:19.820 --> 00:03:21.760
+a gente poderia lançar um erro
+
+72
+00:03:21.760 --> 00:03:23.800
+ou poderia logar um erro
+
+73
+00:03:23.800 --> 00:03:25.700
+eu não acho que faz sentido a gente lançar uma exceção,
+
+74
+00:03:25.820 --> 00:03:31.300
+porque pensa que essa renovação, às vezes, vai estar acontecendo através de uma task
+
+75
+00:03:31.300 --> 00:03:33.900
+que está rodando no background, o que a gente chama de cronjob, né?
+
+76
+00:03:34.120 --> 00:03:36.960
+Então, eu não gostaria de parar todas as tasks quando acontecer um erro.
+
+77
+00:03:37.320 --> 00:03:39.020
+Eu posso simplesmente logar um erro.
+
+78
+00:03:39.400 --> 00:03:41.660
+Então, aqui a gente poderia fazer algo como login.error.
+
+79
+00:03:46.000 --> 00:03:48.000
+Renovação, é, subscription not found alguma coisa assim, só porque eu saberia
+
+80
+00:03:48.000 --> 00:03:50.000
+ou melhor, subscription
+
+81
+00:03:50.000 --> 00:03:52.000
+with id
+
+82
+00:03:52.000 --> 00:03:54.000
+e eu passo aqui o
+
+83
+00:03:54.000 --> 00:03:56.000
+subscription.input
+
+84
+00:03:56.000 --> 00:03:58.000
+.subscriptionid
+
+85
+00:03:58.000 --> 00:04:00.000
+not found
+
+86
+00:04:00.000 --> 00:04:02.000
+formatar esse
+
+87
+00:04:02.000 --> 00:04:04.000
+template variable, beleza
+
+88
+00:04:04.000 --> 00:04:05.300
+e aí eu só vou importar aqui login, né?
+
+89
+00:04:05.700 --> 00:04:06.280
+Import login.
+
+90
+00:04:07.060 --> 00:04:11.840
+E na verdade vamos fazer aqui logger igual a login.getlogger.
+
+91
+00:04:11.980 --> 00:04:14.860
+Só para que o nosso logger venha com o nome também do nosso módulo, tá bom?
+
+92
+00:04:15.400 --> 00:04:18.240
+Então isso aqui é só um padrão muito comum que a gente utiliza.
+
+93
+00:04:18.640 --> 00:04:21.440
+Ou a gente cria um logger para todo mundo, ou a gente cria um logger aqui para o arquivo.
+
+94
+00:04:28.880 --> 00:04:29.020
+Então basicamente, isso é o suficiente pra gente já tá verificando se a nossa subscription existe ou não. E depois de verificar a subscription,
+
+95
+00:04:32.480 --> 00:04:45.900
+então, eu posso fazer o meu pagamento. Não é o Renew, não sei porque ele já tá colocando Renew aqui. Deixa eu apagar isso aqui. Dei um tab, ele autocompletou pra mim. E aí, pra processar o meu pagamento, a gente sabe que a gente utiliza aquele Payment Gateway, né? Então vai ser Payment Gateway ponto Process Payments e ele recebia o
+
+96
+00:04:45.900 --> 00:04:47.960
+Payment Token e o Billing Address
+
+97
+00:04:47.960 --> 00:04:49.780
+então aqui na verdade está um problema, né?
+
+98
+00:04:49.800 --> 00:04:51.880
+que a minha Subscription, deixa eu verificar
+
+99
+00:04:51.880 --> 00:04:52.920
+a minha entidade Subscription
+
+100
+00:04:52.920 --> 00:04:55.300
+ela só referencia
+
+101
+00:04:55.300 --> 00:04:58.120
+deixa eu ver aqui
+
+102
+00:04:58.120 --> 00:04:59.520
+o User ID
+
+103
+00:04:59.520 --> 00:05:01.720
+então na verdade eu vou ter sim que buscar
+
+104
+00:05:01.720 --> 00:05:04.260
+a User Account a partir do meu User ID
+
+105
+00:05:04.260 --> 00:05:08.300
+então para isso eu vou precisar tanto do Payment Gateway.
+
+106
+00:05:09.140 --> 00:05:10.100
+Payment Gateway.
+
+107
+00:05:11.240 --> 00:05:12.400
+Igual a Payment Gateway.
+
+108
+00:05:13.840 --> 00:05:14.940
+Vamos passar ele aqui.
+
+109
+00:05:16.340 --> 00:05:17.860
+Lembrando, tudo isso vai ser injetado.
+
+110
+00:05:18.360 --> 00:05:21.020
+E do User Account Repository.
+
+111
+00:05:21.020 --> 00:05:23.020
+Que vai ser um User Account Repository.
+
+112
+00:05:24.280 --> 00:05:27.420
+Vocês vão perceber gente que é tudo muito padronizado, né?
+
+113
+00:05:27.840 --> 00:05:30.920
+User account repository. Como todos os outros projetos que a gente já fez.
+
+114
+00:05:32.680 --> 00:05:35.800
+Digitei certo, digitei certo. Então, se eu não encontrar
+
+115
+00:05:35.800 --> 00:05:39.120
+a subscription, logo erro e retorno none, né?
+
+116
+00:05:39.120 --> 00:05:42.980
+Já retorno nada, não vai acontecer mais nada. E caso eu tenha encontrado a subscription,
+
+117
+00:05:43.400 --> 00:05:46.960
+eu posso simplesmente fazer o seguinte. Eu posso buscar o meu usuário. UserAccount
+
+118
+00:05:46.960 --> 00:05:52.300
+igual a self.userAccountRepository.findById
+
+119
+00:05:52.300 --> 00:05:56.020
+subscription.userId, porque ela tem sim esse userId.
+
+120
+00:05:56.820 --> 00:05:59.880
+E aí no fim das contas aqui, eu passo userAccount.
+
+121
+00:06:01.500 --> 00:06:04.240
+billingAddress. Vamos verificar se é isso mesmo
+
+122
+00:06:04.240 --> 00:06:05.560
+lá no userAccount. Perfeito, ele tem um billingAddress Vamos verificar se é isso mesmo Lá no user account
+
+123
+00:06:05.560 --> 00:06:07.800
+Perfeito, ele tem um billing address
+
+124
+00:06:07.800 --> 00:06:09.960
+Então faço o processamento de pagamento
+
+125
+00:06:09.960 --> 00:06:12.140
+E a gente lembra que esse pagamento retorna um payment
+
+126
+00:06:12.140 --> 00:06:14.480
+É meio que um payment result basicamente
+
+127
+00:06:14.480 --> 00:06:16.020
+Então eu vou botar aqui um
+
+128
+00:06:16.020 --> 00:06:17.760
+PaymentResult
+
+129
+00:06:17.760 --> 00:06:20.100
+Igual a esse process payment
+
+130
+00:06:20.100 --> 00:06:21.360
+E aí
+
+131
+00:06:21.360 --> 00:06:24.320
+Processamos o pagamento, qual é o próximo passo
+
+132
+00:06:24.320 --> 00:06:26.900
+Vamos assumir que deu tudo certo
+
+133
+00:06:26.900 --> 00:06:29.640
+Então eu vou renovar ou estender a subscription
+
+134
+00:06:29.640 --> 00:06:33.300
+Então if paymentResult.success
+
+135
+00:06:33.300 --> 00:06:36.840
+Eu vou fazer subscription.renew
+
+136
+00:06:36.840 --> 00:06:38.840
+Que é o método que existia lá nela
+
+137
+00:06:38.840 --> 00:06:39.180
+Lembra?
+
+138
+00:06:39.420 --> 00:06:42.420
+E aí lembra que a própria regra de verificar se está cancelado
+
+139
+00:06:42.420 --> 00:06:43.820
+SetTrials, não é?
+
+140
+00:06:44.020 --> 00:06:45.600
+Ela vai fazer aqui dentro, ok?
+
+141
+00:06:46.080 --> 00:06:50.000
+Então, no nosso caso, a gente vai simplesmente ou fazer o upgrade dela
+
+142
+00:06:50.000 --> 00:06:54.160
+ou estender essa subscription, mas essa lógica já está encapsulada no nosso domínio.
+
+143
+00:06:54.260 --> 00:06:55.380
+Então, a gente não se preocupa com ela.
+
+144
+00:06:55.380 --> 00:06:59.120
+A gente está fazendo aqui o que ele quer, que é renovar uma subscription.
+
+145
+00:07:05.960 --> 00:07:06.020
+E a renovação, como ela lida com isso, é parte dessa, é lógica de negócio dessa nossa entidade. Então,
+
+146
+00:07:08.020 --> 00:07:09.760
+se o payment for success, eu só faço a renovação e salvo a subscription.
+
+147
+00:07:10.060 --> 00:07:12.240
+Então, self.subscription
+
+148
+00:07:12.240 --> 00:07:13.760
+repository.save
+
+149
+00:07:13.760 --> 00:07:16.180
+subscription, né? Porque isso vai fazer uma mutação
+
+150
+00:07:16.180 --> 00:07:17.960
+na minha subscription, então eu tenho que salvá-la.
+
+151
+00:07:18.240 --> 00:07:19.920
+E se não for bem sucedido, o que a gente
+
+152
+00:07:19.920 --> 00:07:25.860
+faz? A gente notifica payment failure, tá bom? Inclusive a gente pode agora, por enquanto, tá? Utilizar
+
+153
+00:07:25.860 --> 00:07:27.600
+um logger.erro sem problema nenhum, ó
+
+154
+00:07:27.600 --> 00:07:29.960
+payment failure for subscription, tarará
+
+155
+00:07:29.960 --> 00:07:32.280
+e aí o payment token
+
+156
+00:07:32.280 --> 00:07:33.820
+eu acho que não tem problema a gente logar
+
+157
+00:07:33.820 --> 00:07:35.900
+porque ele tá em criptografado, mas eu vou deixar só
+
+158
+00:07:35.900 --> 00:07:38.180
+a subscription id e retorno
+
+159
+00:07:38.180 --> 00:07:40.060
+none, mas na verdade eu não só retorno
+
+160
+00:07:40.060 --> 00:07:46.060
+none, né? Eu verifico se ela é trial, se ela for trial eu cancelo se ela não for trial eu converto
+
+161
+00:07:46.060 --> 00:07:48.100
+para trial, então aqui eu vou verificar
+
+162
+00:07:48.100 --> 00:07:49.140
+if
+
+163
+00:07:49.140 --> 00:07:51.540
+subscription.isTrial
+
+164
+00:07:51.540 --> 00:07:54.280
+aí eu faço subscription.cancel
+
+165
+00:07:54.280 --> 00:07:55.700
+else
+
+166
+00:07:55.700 --> 00:07:59.980
+eu faço subscription.convertToTrial
+
+167
+00:07:59.980 --> 00:08:01.720
+que é o método que a gente também já tinha criado
+
+168
+00:08:01.720 --> 00:08:03.380
+e por fim eu
+
+169
+00:08:03.380 --> 00:08:08.320
+self.subscriptionRepository.saveSubscription
+
+170
+00:08:08.320 --> 00:08:10.620
+Eu acho que eu não esqueci de nada
+
+171
+00:08:10.620 --> 00:08:12.180
+Mas esse logger erro
+
+172
+00:08:12.180 --> 00:08:14.240
+Na verdade a gente já tinha criado um
+
+173
+00:08:14.240 --> 00:08:15.100
+Deixa eu verificar aqui
+
+174
+00:08:15.100 --> 00:08:16.260
+Notification
+
+175
+00:08:16.260 --> 00:08:19.540
+Então não vou usar logger erro ali não
+
+176
+00:08:19.540 --> 00:08:21.360
+Vou ser consistente com esse cara aqui
+
+177
+00:08:21.360 --> 00:08:24.260
+Inclusive, deixa eu copiar esse init logo
+
+178
+00:08:24.260 --> 00:08:26.140
+Na verdade não, não tem tanta coisa assim Deixa eu só adicionar consistente com esse cara aqui. Inclusive, deixa eu copiar esse niche logo.
+
+179
+00:08:27.800 --> 00:08:28.100
+Na verdade, não. Não tem tanta coisa assim.
+
+180
+00:08:29.660 --> 00:08:30.480
+Deixa eu só adicionar aqui o que a gente precisa.
+
+181
+00:08:31.880 --> 00:08:33.880
+Ao invés de logar erro, eu vou fazer self.notification
+
+182
+00:08:34.460 --> 00:08:37.600
+service.notify
+
+183
+00:08:37.600 --> 00:08:39.120
+e eu passo a mensagem.
+
+184
+00:08:39.600 --> 00:08:41.820
+E aí, é claro, ele vai reclamar de notification service.
+
+185
+00:08:42.820 --> 00:08:43.560
+E a gente precisa
+
+186
+00:08:43.560 --> 00:08:45.960
+adicionar o notification
+
+187
+00:08:45.960 --> 00:08:47.740
+service aqui
+
+188
+00:08:47.740 --> 00:08:50.040
+então, notification service
+
+189
+00:08:50.040 --> 00:08:52.920
+mais um carinha aqui
+
+190
+00:08:52.920 --> 00:08:54.780
+maravilha
+
+191
+00:08:54.780 --> 00:08:57.980
+beleza, então já tem
+
+192
+00:08:57.980 --> 00:08:59.980
+o notification service.notify e tem
+
+193
+00:08:59.980 --> 00:09:01.220
+o save aqui embaixo
+
+194
+00:09:01.220 --> 00:09:03.120
+vamos ver se falta alguma coisa
+
+195
+00:09:03.120 --> 00:09:06.020
+cancel subscription, convert, save subscription, perfeito.
+
+196
+00:09:06.460 --> 00:09:08.120
+E aí o nosso próprio diagrama já mostrava
+
+197
+00:09:08.120 --> 00:09:09.860
+que o save acabava sendo algo que a gente
+
+198
+00:09:09.860 --> 00:09:11.820
+sempre fazia, né? Então a gente não precisa
+
+199
+00:09:11.820 --> 00:09:13.720
+colocar o save dentro do if else,
+
+200
+00:09:14.560 --> 00:09:14.940
+correto?
+
+201
+00:09:15.740 --> 00:09:17.760
+E aí a gente só deixa esse if payment
+
+202
+00:09:17.760 --> 00:09:19.920
+success renew, senão vai fazer
+
+203
+00:09:19.920 --> 00:09:21.980
+essas mutações específicas, né? De verificar
+
+204
+00:09:21.980 --> 00:09:26.000
+se é try ou cancelar, e caso não seja trial, só convert para um trial.
+
+205
+00:09:26.600 --> 00:09:29.960
+E por fim, aqui a gente pode colocar um return, nem precisa colocar um return none, porque a gente está falando
+
+206
+00:09:29.960 --> 00:09:34.100
+que a gente não está retornando nada para o nosso usuário, nada para quem está chamando esse renew.
+
+207
+00:09:35.180 --> 00:09:39.740
+Então com isso a gente finaliza o nosso use case de renew subscription, e para verificar que ele está funcionando,
+
+208
+00:09:39.840 --> 00:09:42.240
+a gente vai escrever os testes na nossa próxima aula.
+

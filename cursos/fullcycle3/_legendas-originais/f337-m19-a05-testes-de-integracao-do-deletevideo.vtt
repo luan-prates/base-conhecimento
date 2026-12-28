@@ -1,0 +1,210 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.000
+Olá, seja muito bem-vindo a mais uma aula aqui do nosso curso, e como eu já adiantei na aula anterior,
+
+2
+00:00:04.000 --> 00:00:09.000
+na aula de hoje nós iremos começar a trabalhar com o Delete Async lá no repositório de vídeo.
+
+3
+00:00:09.000 --> 00:00:13.000
+Portanto, como primeiro passo, nós iremos primeiro criar os testes de integração.
+
+4
+00:00:13.000 --> 00:00:16.000
+Nós vamos aqui na pasta vídeo do projeto de testes de integração,
+
+5
+00:00:16.000 --> 00:00:20.000
+criar aqui um novo diretório que será o diretório DeleteVideo.
+
+6
+00:00:20.000 --> 00:00:25.000
+E aqui dentro nós teremos uma classe que será a classe DeleteVideoTeste.
+
+7
+00:00:25.000 --> 00:00:27.000
+E nós teremos dois cenários.
+
+8
+00:00:27.000 --> 00:00:32.000
+O primeiro cenário é um cenário de sucesso, onde nós criamos ali uma lista de vídeo-models,
+
+9
+00:00:32.000 --> 00:00:36.000
+nós enviamos essa lista lá para o Elasticsearch, nós salvamos,
+
+10
+00:00:36.000 --> 00:00:41.000
+nós iremos criar uma lista de 10 entidades, de 10 vídeo-models, na verdade.
+
+11
+00:00:41.000 --> 00:00:46.000
+Nós iremos escolher um desses itens de forma aleatória, um desses IDs,
+
+12
+00:00:46.000 --> 00:00:52.000
+e iremos pedir para que o nosso Use Case exclua esse vídeo com esse ID específico.
+
+13
+00:00:52.000 --> 00:00:56.000
+E bom, o resultado esperado é que nós recebamos um output de sucesso,
+
+14
+00:00:56.000 --> 00:00:59.000
+que a gente não tenha nenhuma exceção sendo lançada,
+
+15
+00:00:59.000 --> 00:01:04.000
+e também que o vídeo, que o documento, de fato tenha sido excluído lá do Elasticsearch.
+
+16
+00:01:04.000 --> 00:01:08.000
+Outro cenário é o cenário onde nós temos também uma lista de vídeos lá,
+
+17
+00:01:08.000 --> 00:01:10.000
+uma lista de documentos lá no Elasticsearch,
+
+18
+00:01:10.000 --> 00:01:14.000
+porém nós enviamos um ID que não existe para o nosso Use Case.
+
+19
+00:01:14.000 --> 00:01:18.000
+Nesse caso, nós esperamos que uma exceção seja lançada.
+
+20
+00:01:18.000 --> 00:01:22.000
+Vamos lá. Eu já vou copiar aqui toda a implementação desses dois cenários específicos.
+
+21
+00:01:22.000 --> 00:01:28.000
+É uma implementação simples, algo que nós já fizemos também para as outras entidades,
+
+22
+00:01:28.000 --> 00:01:31.000
+e nós teremos aqui o seguinte.
+
+23
+00:01:31.000 --> 00:01:35.000
+Nós temos a nossa Vídeo Test Feature, claro, eu vou importar o Using dela,
+
+24
+00:01:35.000 --> 00:01:38.000
+e também vou referenciar a nossa Collection aqui.
+
+25
+00:01:38.000 --> 00:01:43.000
+Então, eu vou colocar Collection, e o nome da nossa Collection é o nome da parte da Feature.
+
+26
+00:01:43.000 --> 00:01:46.000
+Beleza? Deixa eu fechar para melhorar a visualização.
+
+27
+00:01:46.000 --> 00:01:49.000
+Como eu já adiantei, primeiro nós temos aqui uma lista de vídeos,
+
+28
+00:01:49.000 --> 00:01:51.000
+que nós chamamos de Vídeos Example.
+
+29
+00:01:51.000 --> 00:01:54.000
+Nós indexamos todos esses vídeos no Elasticsearch,
+
+30
+00:01:54.000 --> 00:01:59.000
+então nós criamos um Delete Video Input com um desses vídeos.
+
+31
+00:01:59.000 --> 00:02:02.000
+Nós pegamos aqui o vídeo no índice número 3,
+
+32
+00:02:02.000 --> 00:02:06.000
+obtemos o ID desse vídeo, então enviamos para o Mediator.
+
+33
+00:02:06.000 --> 00:02:10.000
+Nós então fazemos o seguinte, verificamos se o vídeo foi de fato excluído.
+
+34
+00:02:10.000 --> 00:02:17.000
+Para isso, nós executamos novamente, ou na verdade nós utilizamos novamente o Elastic Client,
+
+35
+00:02:17.000 --> 00:02:22.000
+utilizamos o GetAsync para obter o vídeo com o ID input.id.
+
+36
+00:02:22.000 --> 00:02:26.000
+Nesse caso, nós esperamos que o found seja igual a false, ou seja,
+
+37
+00:02:26.000 --> 00:02:28.000
+que não haja nenhum documento com esse ID.
+
+38
+00:02:28.000 --> 00:02:31.000
+E é esse o resultado que nós esperamos aqui.
+
+39
+00:02:31.000 --> 00:02:34.000
+Para o cenário de erro, nós temos aqui um setup bem semelhante,
+
+40
+00:02:34.000 --> 00:02:37.000
+com a única diferença de que no Delete Video Input,
+
+41
+00:02:37.000 --> 00:02:42.000
+nós enviamos um New Guide, ou seja, é um ID que não está lá no Elasticsearch.
+
+42
+00:02:42.000 --> 00:02:47.000
+Nesse caso, nós esperamos que ao enviar o nosso input para o Use Case,
+
+43
+00:02:47.000 --> 00:02:51.000
+através do Mediator, a gente receba uma exceção.
+
+44
+00:02:51.000 --> 00:02:56.000
+É por isso que nós verificamos aqui que a nossa Action deve lançar uma Not Found Exception
+
+45
+00:02:56.000 --> 00:03:01.000
+com a mensagem Vídeo, o ID correspondente, Not Found, ou seja, vídeo não encontrado.
+
+46
+00:03:02.000 --> 00:03:07.000
+Beleza? Aqui nós temos um método dispose, que exclui todos os documentos do Elasticsearch.
+
+47
+00:03:07.000 --> 00:03:10.000
+Mas, para garantirmos que esse método será chamado,
+
+48
+00:03:10.000 --> 00:03:15.000
+nós precisamos que esta classe implemente o Idisposable.
+
+49
+00:03:15.000 --> 00:03:23.000
+Certo? Então nós temos aqui a nossa classe de testes de integração para o Delete Video,
+
+50
+00:03:23.000 --> 00:03:27.000
+e na próxima aula nós faremos a implementação desse método lá no repositório,
+
+51
+00:03:27.000 --> 00:03:32.000
+para que a gente veja todos esses dois testes funcionando, sendo executados com sucesso.
+
+52
+00:03:32.000 --> 00:03:36.000
+Espero que vocês tenham gostado. Vejo vocês na nossa próxima aula.
+

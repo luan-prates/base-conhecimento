@@ -1,0 +1,65 @@
+---
+tipo: aula
+curso: "Full Cycle 3.0"
+disciplina: "Admin catalogo de vídeo - Codeflix - .NET (Back-end)"
+modulo: "Vídeos - Repository"
+aula: 6
+titulo: "Teste dos relacionamentos do vídeo no insert do repositório de vídeo - Parte 1"
+duracao: "15:10"
+status: transcrita
+conteudo_id: 10291
+video_id: "de354ff6-672f-454b-9750-25d25b2f6b54"
+temas: []
+---
+
+# Teste dos relacionamentos do vídeo no insert do repositório de vídeo - Parte 1
+
+[Full Cycle 3.0](../../00-full-cycle-3.md) › [Admin catalogo de vídeo - Codeflix - .NET (Back-end)](../f336-admin-catalogo-de-video-codeflix-net-back-end.md) › [Vídeos - Repository](f336-m17-videos-repository.md)
+
+← [Configurando os Value Objects no Entity Framework](../m17-videos-repository/f336-m17-a05-configurando-os-value-objects-no-entity-framework.md) · [Teste dos relacionamentos do vídeo no insert do repositório de vídeo - Parte 2](../m17-videos-repository/f336-m17-a07-teste-dos-relacionamentos-do-video-no-insert-do.md) →
+
+## Transcrição
+
+**[00:00]** Opa! Fala pessoal, tudo bom? Seja muito bem-vindo, muito bem-vindo a mais uma aula. E essa aula que a gente vai dar para o segmento, então, com o nosso teste aí, né, do repositório de vídeo. Aqui, a gente tinha colocado o vídeo, só que a gente não tinha ainda, podemos mudar para a barra aqui, né. Aqui, a gente vai receber um vídeo, pode vir nu, né, só que a gente faz um show not be nu. Então, a gente já sabe que o passando daqui não vai ser nu. Então, eu posso vir aqui e já dar uma exclamaçãozinha para dizer que ele não vai ser nu. Nosso teste aí, nosso primeiro teste do Insert, a primeira parte dele está ok. A gente vai criar um novo teste aqui e dessa vez vai ser um cara para verificar a questão dos relacionamentos. E esse cara vai ser específico dos relacionamentos, então a gente não vai testar mais as propriedades dessa maneira aqui.
+
+**[00:45]** A gente vai testar apenas os relacionamentos. Então, aqui, apesar de que aqui também a gente tem que testar depois esses carinhas aqui, né, mas vamos lá pegar só os relacionamentos. Vou tirar esse cara daqui até aqui, né, deixo só os relacionamentos aqui. Aqui show not be nu, então aqui eu já garanto que tem. Ok. Belezinha. Insert with relations. E a gente coloca todos os relacionamentos aqui, né, e se a gente lembrar, o nosso vídeo, se a gente vem aqui no exemplo do vídeo, vamos só ir lá no vídeo, a gente tem alguns relacionamentos que são, né, as categorias, os genres e os cached members, né, categorias, genres e os membros de elenco.
+
+**[01:33]** Então, a gente vai ter esses três que a gente vai precisar, né, a gente já está aqui, inserir. Mas, como aqui a gente já vai estar trabalhando aí com chave estrangeira, a gente, então, precisa primeiro cadastrar os itens do relacionamento, né, a gente vai configurar, de fato, aqui na infra a chave estrangeira e etc. Então, não adianta só mandar IDs, igual a gente fazia lá no nosso teste unitário. A gente precisa mandar IDs de itens que realmente já existem aqui, né. Para fazer isso, então, a gente vai ter que criar algumas categorias, vai ter que criar alguns cached members, vai ter que criar alguns categories, genres, né, alguns gêneros e cached members. Então, vamos lá. A gente pega aqui, então, vamos só ver se a nossa fixture tem, né, mas é quase certo que ela não vai ter o restante, a gente vai precisar criar aí, então.
+
+**[02:25]** Então, bora pegar lá nos nossos testes específicos, né. Vou no unit test mesmo, que lá já vai ter. Aí eu pego aqui do próprio domínio mesmo, ente, e aí eu tenho o primeiro cached member, então vem aqui, cached member test. E o cached member, né, eu quero só pegar um cached member válido. Get valid cached member, cadê? Ah, aqui ele vai instanciar, né, seria get random cached member type. Ah, ele não vai ter, um get example cached member, isso aí. Só que aí eu vou precisar levar esses carinhas aqui também. Então, aqui do cached member, né, vamos lá no nosso vídeo teste aqui, a gente vai na nossa fixture.
+
+**[03:14]** E aqui embaixo, né, eu vou colocar as coisinhas do cached member. Então, aqui a gente tem, né, aqui não precisa mais, eu acho, doente. Na verdade, como que a gente estava chamando esse cara? Acho que precisa assim, né. Não, aqui já pode colocar aqui. Ah, é, aqui é o cached member, né, então eu posso colocar aqui, ele vai retornar o cached member direto, que eu acho que ele já vai conseguir encontrar bonitinho. Conseguiu, né, get example cached member. Ok, ele vai pegar ali um exemplo de cached member. Ah, get valid, e aí a gente renomeia esse cara pra get valid cached member name. Cached member name. Ok, aqui vai ser o nosso get random cached member type, perfeito. Aqui a gente pode dar uma melhoradinha, remover os parênteses ali, né.
+
+**[04:02]** E ok, aqui a gente pode ter um get random cached member list, né. Get random cached member list. E aí o que a gente vai fazer? A gente vai retornar aqui, na verdade, um enumerable. Enumerable. Colocar esse carinha pra cá. Esse carinha que a gente deixou aqui por enquanto. E aí a gente vai fazer, na verdade, o enumerable, né. Enumerable dot range. Range. E aí a gente vai pegar do zero até, aí eu pego aqui o random.
+
+**[04:52]** Shared. Ok. Ponto next. E aí vai gerar de um a cinco. De um a cinco aí, qualquer tanto que ele gerar, tá legal. E aí eu vou dar um select aqui, a gente vai pegar cached members, né. Na verdade a gente pode pegar get valid cached member name e get random cached member type. Então aqui eu posso só chamar o get valid cached member name. Beleza. Aqui é só pra ele criar uma lista pra gente. Facilitar um pouquinho aí a nossa vida, né. Ele já vai criar uma lista ali, randômica, pra gente e boa, né. Então vamos voltar aqui no nosso teste. Aqui no nosso teste. É aqui, né. O vídeo teste. E aí aqui é o teste dos relacionamentos.
+
+**[05:38]** Então, beleza. Example video, get example video. Aí eu vou pegar também var cached members. Igual. Aí eu chamo minha fixture ali. Ponto get random cached member list. Beleza. E vou inserir esses caras, né. A gente vai ter o catálogo dos bichos daqui a pouco também. Mas, bom, vamos já inserir esse carinha aqui então. Aqui esse db context já tá aqui. A gente vai vir aqui, fazer db context. Ok. Ponto cached members, add range cached members. Então pronto, adicionei os cached members ali. Belezinha. E uma vez que eu adicionei eles ali também, outra coisinha que eu vou fazer aqui é o nosso...
+
+**[06:27]** Na verdade aqui eu vou ter que salvar esse cara também, né. Esse cara aqui eu sei. Db context.savechanges. Beleza. Savechanges. Aí tem o red async, né. A gente pode usar o red async aí. E o async também. Esse contexto aqui não faz quase que nenhuma diferença. Mas ok. Beleza, salvei. Mas aqui a gente vai adicionar os outros também. Mas aí depois que eu salvei ali, eu vou lá e vou inserir no meu carinha também. Eu poderia inserir antes também. Eu poderia vir aqui antes, né. E fazer o example video. Example video. Cached members, né. Não vai ser assim. A gente sabe, né. Então vamos fazer o seguinte.
+
+**[07:13]** Vai ser aqui. Cached members. For each. Vou dar um to list aqui. To list. For each. E aí pra cada um a gente vai vir aqui no add cached member. Ah, é que na verdade vai adicionar também o ID, né. Então vem aqui. Cached member. E aí eu adiciono o ID. Cached member.ID. Beleza. E bom, agora a mesma coisa pra categoria, né. Vamos correr lá na categoria. A gente pode vir aqui nos textos elementares mesmos.
+
+**[08:06]** É a fixture que eu quero. Isso aí que a gente precisa. Vamos voltar lá na nossa fixture, né. E agora a gente vai ter mais um carinha aqui. A mesma coisa. Colocamos aqui. GetValidCategory. Name. Ok. GetValidCategoryDescription. Ok. E aqui a gente GetValidCategory. Belezinha. E aí por fim a gente vai ter o nosso public. IsEnumerable. Enumerable. Category. E aí vai ter o GetValidCategories.
+
+**[08:53]** Na verdade GetRandomCategories. GetRandomCategoriesDist. E vamos ver aí se o Copilot já vai entender. Beleza. Ele já gerou aqui um código, né. Vai pegar de 1 a 5 mesmo. NewCategory. GetValid. E é isso aí. Tá criando categoria. Name. Description. Injective. Ah, tem o Injective também. É do padrão azul. Então tá belezinha. E pronto. Aí a gente volta lá no nosso teste. Cadê o teste? Aparece a fixture. A gente repositor o teste. Beleza. A gente vem aqui no nosso teste. E aí a gente faz a mesma coisa. A gente agora vai vir aqui var. Categories. Vai ser igual. E aí fixture.
+
+**[09:39]** GetRandomCategoriesDist. Beleza. Vamos ver se ele vai ser espertinho. E aí ele já gerou aqui pra gente, né. Então o próximo passo. Categories. ToList. Pra cada categoria. A gente vem aqui. Category. E adiciona. AddCategory. Category. ID. A gente vai adicionar aqui também. Vamos ver se ele já vai ser espertinho. Pra gente já adicionar aqui também. Categories. AddAsync. Beleza. Já vai adicionar as categorias aqui também. E ok. A gente já adicionou ali no nosso agregado. Que é o nosso example vídeo. E agora é o CacheMembers. Vamos lá no CacheMembers. Ah, perdão. É o Gemma, né. CacheMembers já foi. Opa. Na verdade é a fixture. Opa.
+
+**[10:26]** Deixa eu pegar de novo aqui. Acabou. GemmaTestFixer. Belezinha. Aí tem o GetVariableName. GetExampleGemma. Que ele só pega. Recebe aqui uma categoria de fixe. Mas não precisa. A gente vai poder trabalhar um pouco com esse cara. Beleza. Vamos voltar lá no nosso... VídeoDepositorTestFixer. Beleza. E agora é a vez do Gemma. Vamos lá. GetVariableName aqui. Já vai virar GetVariableGemmaName. Vamos só ver aqui pra ver se não se mudou nada. Não.
+
+**[11:12]** Belezinha. Então GetVariableGemmaName. Aqui já não precisa desse cara. Aqui também já não precisa desse cara. Gemma, né. Isso aqui é só as categorias também lá no nosso teste que a gente fez de Gemma. Mas aqui não precisa. Aqui eu poderia até já retornar ele. Vamos até já retornar. Return, né. E aqui a gente pode até simplificar também. Return new. Na verdade aqui também podemos simplificar. Bom. Exactive. Bom, vamos deixar como true aqui. E aqui não precisa. Então aqui a gente pode apagar aqui. A gente só manda o true aqui. True. GetVariableGemmaName. É. Só isso.
+
+**[11:57]** GetVariableGemmaName. E aí vamos ver aqui se o nosso Copilot vai entender que a gente quer criar a lista, né. E GetVariableGemma. GetVariableGemmaList. Ok. GetVariableRange. Pegou de 0 a... Aqui. Entre 1 e 5. 1 randômico, né. E deu um select. New Gemma. E trouxe aqui... Ah, na verdade ele acabou criando New Gemma, né. A gente poderia fazer o Get, por exemplo, Gemma. Na verdade aqui no último ali eu também fiz isso. Acabei vacilando, né. Aqui, na verdade, não preciso fazer isso, né. Eu fiz isso tudo para criar ele, de fato, né. Então eu já posso vir aqui e chamar. Aqui esse carinha de cima aqui. GetVariableGemmaName. Beleza. Esse carinha, né. GetRandomCategoryList.
+
+**[12:43]** Poxa, vacilei mesmo, né. Aqui é o GetVariableCategory. Já resolvi o problema. E provavelmente o nosso... GetRandomCastMember. Não. GetRandomCastMemberList. E aqui também, né. Precisa ver as duas coisas. Na verdade... Poxa, eu fiz o carinha aqui embaixo justamente para simplificar. Mas boa. Agora está tudo certinho, né. E a gente já usa aqui para simplificar. Então, já fica belezinha. Bom, todos aqui gerando. Vamos voltar aqui no nosso teste, né. Cadê ele? É o nosso Video Repository Test. Então agora aqui a gente já coloca o...
+
+**[13:33]** Também aqui a gente já vai pegar o Gemma, né. Que é o que falta. Então vamos lá. Gemmas. GetRandomGemmasList. E aí a gente já insere aqui. Dá o Edge Gemma no exemplo vídeo. Belezinha. E aqui por fim a gente adiciona esse cara também, né. Poderia até quebrar aqui, ó. Porque ele já... Cadê o Cast Members? Fazia assim, né. Aí Categories. E aí Gemmas. A gente coloca junto aqui. Isso. Na verdade aqui a gente nem vai quebrar essas linhas, né. Era mais só para aquele teste de explicação mesmo. Mas ele aqui a gente já deixou tudo junto. Categories. Cast Members.
+
+**[14:18]** E aí ao final a gente taca o Save. E gera o nosso Story, Video Repository. E esses carinhas já estão todos lá no nosso... No nosso agregado, né. Então na hora que eu salvar é para ele já salvar com relacionamento, né. Então na hora que eu vou testar aqui no Assert. É para ele já fazer o Assert se está batendo, né. Com o que está aqui em cima, né. Então vamos fazer isso. Só que bom, já deu, né. Está dando aí 15 minutos de aula. Eu vou quebrar aqui, né. A gente fez aí toda essa parte de pegar e criar aqui as fábricas aqui na Fixture, né. Para gerar os nossos dados de exemplo. Aí eu vou cortar a aula aqui. Na próxima aula a gente parte só para a gente fazer a assertão aqui.
+
+**[15:04]** Para não ficar uma aula muito grande. Belezinha? Obrigado por estar comigo mais uma aula. E até a próxima. Valeu. Abraço, hein.
+
+---
+
+← [Configurando os Value Objects no Entity Framework](../m17-videos-repository/f336-m17-a05-configurando-os-value-objects-no-entity-framework.md) · [Teste dos relacionamentos do vídeo no insert do repositório de vídeo - Parte 2](../m17-videos-repository/f336-m17-a07-teste-dos-relacionamentos-do-video-no-insert-do.md) →

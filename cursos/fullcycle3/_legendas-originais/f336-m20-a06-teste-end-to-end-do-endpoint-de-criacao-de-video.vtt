@@ -1,0 +1,174 @@
+WEBVTT
+
+1
+00:00:00.620 --> 00:00:30.070
+Olá pessoal, sejam muito bem-vindos a mais uma aula aqui do nosso curso. E na aula de hoje, nós iniciaremos a criação dos nossos cenários de teste para o nosso endpoint de vídeos. Nós iniciaremos hoje com o cenário de sucesso para a criação de um vídeo sem os relacionamentos. Então, é o cenário mais simples aí de criação de vídeo. Porém, antes que a gente comece de fato a implementação do teste, nós esquecemos um pequeno detalhe aqui na nossa fixture. Então, vou abrir aqui nossa vídeo Base Fixture. E nós precisamos, pessoal,
+
+2
+00:00:30.590 --> 00:00:57.240
+Criar também uma classe que seria a nossa FixtureCollection, certo? Vamos criar aqui public class VideoBaseFixtureCollection Que por sua vez precisa implementar ICollection... Collection... CollectionFixture, certo? E... Precisamos passar aqui o nosso tipo VideoBaseFixture E perfeito, é isso que nós precisamos. Porém nós precisamos adicionar também aqui...
+
+3
+00:00:58.170 --> 00:01:25.440
+uma notation, né, collection definition. Vou pegar aqui de outra fixture que nós já criamos, collection definition, e aqui nós precisamos passar a nossa video base fixture. Perfeito, agora dessa forma nós já conseguimos referenciar essa collection, essa fixture collection, lá no nosso projeto, lá no nosso arquivo de teste, né, melhor dizendo. Bom, na pasta video nós iremos criar uma nova pasta chamada create video, com o nome do
+
+4
+00:01:26.210 --> 00:01:50.040
+do endpoint que nós estamos testando eu tenho uma pasta aqui porque eu já havia criado antes aqui como teste vou excluir essa pasta e aqui vamos fazer o seguinte eu vou abrir aqui o meu file explorer vou excluir create video beleza agora eu vou criar aqui novamente
+
+5
+00:01:51.830 --> 00:02:21.410
+createVideo, perfeito. E aqui dentro eu criarei o nosso arquivo de teste que será createVideoApiTest, seguindo a nomenclatura padrão que nós já utilizamos até aqui. Bom, essa classe ela será pública, certo? E nós iremos adicionar aqui a referência à nossa collection. Que é collection e o nome da nossa fixture.
+
+6
+00:02:21.650 --> 00:02:50.220
+Name of feature que nós acabamos de criar, certo? FeedBaseFeature. Perfeito. Pessoal, uma coisa bastante importante que nós já vimos aí que pode dar problema, é que essas classes de teste, elas precisam implementar, na verdade, um idisposable, porque quando nós terminamos a execução de um teste, nós queremos que a nossa base de dados volte ao estado inicial dela, que seria um banco de dados vazio.
+
+7
+00:02:50.470 --> 00:03:19.810
+um banco de dados sem dados, de fato, uma vez que para o próximo teste nós iremos inserir aí os dados que nós precisamos de inserir para a execução desse outro caso de teste. Então, antes que a gente se esqueça, como aconteceu aí para a parte de Cast Member, nós iremos herdar aqui, desculpa, não herdar, nós iremos implementar, às vezes a gente confunde esses nomes, nós iremos implementar idisposable e nós precisamos implementar o método dispose.
+
+8
+00:03:20.290 --> 00:03:48.380
+Porém, para que a gente consiga limpar a nossa persistência, nós precisamos acessar a nossa videobase fixture. E é por isso que nós iremos criar uma propriedade privada read-only. Do tipo videobase fixture com a nossa fixture. E nós iremos receber essa fixture do nosso construtor. Nós podemos transformar isso aqui em um expression body. Perfeito. E aqui, no nosso dispose,
+
+9
+00:03:49.380 --> 00:04:19.370
+Basta nós chamarmos a nossa feature .CleanPersistence Beleza, nós já temos aqui uma classe de testes safe Nós sabemos que esse problema aí de banco de dados com dados indesejados nós não teremos Nós iremos criar então agora para o nosso teste uma classe, um método, desculpa, assíncrono que retorna uma task, claro, como todos os métodos assíncronos chamada CreateBasicVideo Basic porque nós iremos passar somente
+
+10
+00:04:19.670 --> 00:04:46.230
+As propriedades básicas sem relacionamentos. Certo? Nós iremos adicionar aqui um fact. Cujo displayName será o nome desse próprio método createBasicFilial. Perfeito. Nós iremos adicionar também um trait para manter o nosso testExplorer organizado. E aqui o trait que nós estamos utilizando para os testes end-to-end pessoal.
+
+11
+00:04:46.960 --> 00:05:15.390
+é end-to-end API. Eu vou copiar aqui esse trait aqui, só pra nós seguimos o mesmo padrão, não termos diferença. Então ao invés de January, é Video, ao invés de Update January, é Create Video. 20 points pra manter também aí a mesma lógica dos demais testes. Perfeito. Pessoal, apesar de nós termos ali o nosso Use Case e Create Video,
+
+12
+00:05:15.750 --> 00:05:45.510
+recebendo todas as propriedades de vídeo, inclusive as mídias. O endpoint especificamente para criação de vídeo, ele não receberá as mídias de vídeo. O nosso front-end não vai mandar as mídias de vídeo no momento da criação de vídeo. Então, o front-end está esperando um endpoint que receba JSON. E com o endpoint que recebe JSON, para nós enviarmos mídias, arquivos binários, nós teríamos que fazer uma conversão para a base 64, enfim.
+
+13
+00:05:46.090 --> 00:06:14.860
+Não é isso que a gente quer. A gente quer simplesmente criar um vídeo básico com as informações básicas, sem as mídias, e depois o front-end vai chamar o nosso endpoint para atualização de mídia. E aí esse endpoint, sim, ele terá suporte para multi-form part data, ou multi-part form data. Então, nós vamos criar aqui simplesmente o vídeo básico, sem essas mídias,
+
+14
+00:06:15.430 --> 00:06:43.950
+com uma requisição do tipo JSON. Beleza? A primeira coisa que eu vou fazer aqui primeiro, então, é criar o nosso model para o nosso request. E aí, nós não iremos utilizar o input do nosso createVideo, porque esse input aqui, pessoal, ele está considerando que nós vamos enviar os arquivos. Então, o que nós iremos fazer é o seguinte. Nós iremos aqui no nosso API models, criaremos um novo diretório,
+
+15
+00:06:44.860 --> 00:07:14.560
+o nome vídeo e aqui nós iremos criar a nossa classe createVideoApiInput somente com os dados que nós precisamos informar no momento da criação de um vídeo beleza eu vou copiar aqui pessoal só pra a gente ganhar um pouco de tempo vou copiar todas as propriedades aqui até o CastMembersId
+
+16
+00:07:16.450 --> 00:07:45.440
+Vamos lá. Vou adicionar aqui no nosso createVideoInput. Vou colocar aqui todas essas propriedades públicas, certo? Então, vou utilizar aqui a multiseleção do Visual Studio. No lugar desses... Vou remover, na verdade, primeiro esse igual a NULL aqui. E aí a gente consegue, por exemplo, utilizar a funcionalidade replace aqui do Visual Studio para substituir vírgula por get.
+
+17
+00:07:47.670 --> 00:08:16.900
+2 pontos e 7. Perfeito, vamos substituir. E aqui nós já temos, pessoal, o nosso model, o nosso endpoint. Aqui nós não precisamos de uma region-only collection, porque nós estamos trabalhando somente na camada de apresentação, então o usuário pode enviar a lista que quiser, modificar da forma como quiser, porém lá na nossa camada de aplicação nós temos aqui que essa classe está protegida.
+
+18
+00:08:17.880 --> 00:08:46.850
+E ao invés de nós recebermos aqui um rating, dessa forma nós receberemos um string, vocês verão porquê. Certo? Vamos só aqui adicionar um ponto de interrogação, pra nós não termos mais esse warning. Dizendo que essas propriedades elas podem ser nulas, são nullables. Por enquanto é isso, por enquanto nós vamos manter essa classe dessa forma aqui. Nós vamos voltar aqui no nosso create, vir o API test.
+
+19
+00:08:47.730 --> 00:09:13.600
+E nós vamos criar uma variável do tipo input. Na verdade, eu vou especificar aqui que essa variável, ela seria do tipo createVideoApiInput, que nós acabamos de criar. E vamos chamá-la de input. E nós chamaremos a nossa feature. E criaremos lá dentro da nossa feature um método chamado getBasic
+
+20
+00:09:14.880 --> 00:09:43.430
+basic.createVideoInput. Agora lá na nossa fixture nós precisamos ter esse método implementado. Então nós vamos fazer o seguinte, nós vamos copiar aqui o nome que nós acabamos de definir, vamos até a nossa fixture e nós vamos criar um método public que nos retorna um createVideoApiInput e que nos retorna
+
+21
+00:09:43.920 --> 00:10:09.190
+um createVideoApiInput. Então, eu vou dar um return new aqui. E agora nós precisamos de dados válidos para esse input, pessoal. Então, ao invés de nós criarmos aqui todos os métodos na mão para cada uma das propriedades, basta nós darmos uma olhada aqui no nosso projeto UnitTest. Nós veremos aqui que nós temos uma fixture, pessoal, na pasta domain em entity.
+
+22
+00:10:10.210 --> 00:10:39.510
+Nós temos aqui os nossos testes de vídeo. Nós temos um vídeoTestFixture que implementa vídeoTestFixtureBase. E esse cara sim, ele possui aqui vários métodos que geram dados válidos para uma entidade de vídeo. Então o que eu vou fazer é partir aqui do nosso método getRandomRating, certo? Eu vou copiar aqui toda essa parte. E vou colar aqui na nossa vídeo
+
+23
+00:10:40.470 --> 00:11:08.100
+Base Feature. Copiado aqui, já não temos nenhum problema de sintaxe, tudo certinho. E agora a gente consegue especificar cada uma das propriedades aqui com um valor válido. Vamos lá. Vamos começar primeiro com... Temos aqui os nossos relacionamentos, né? Cast Members, Categories, IDs. Nós não vamos trabalhar com isso agora. Nós vamos em Description. Vamos pegar aqui uma descrição válida.
+
+24
+00:11:09.530 --> 00:11:34.050
+Vou dar uma olhada aqui. Description. Vamos pegar aqui um GetValidDescription. Perfeito. Nós vamos chamar aqui o nosso title e vamos pegar um GetValidTitle. EarLaunched. GetValidEarLaunched. Perfeito. Opened. Nós precisamos aí de um GetRandomBoolean. Perfeito.
+
+25
+00:11:35.330 --> 00:12:03.990
+Vamos para publish, que também é um boolean, então vamos pegar aqui o boolean aleatório, vamos para uma duration válida, aleatória, e vamos para um rating. Vamos lá, getRandomRating, porém aqui nós precisamos de uma string, e aí nós temos aqui um método de extensão, showStringSignal, que converte aí o nosso enum para uma string válida.
+
+26
+00:12:04.660 --> 00:12:30.670
+Perfeito, pessoal. A nossa feature aqui com o getBasicCreateVideoInput já está pronto. Agora vamos voltar aqui para a nossa classe, para o nosso método de testes. E nós vamos chamar agora a nossa API. Nós conseguimos fazer isso, pessoal, através da nossa feature. Vamos dar uma olhada aqui na feature. Temos o APIClient definido lá na nossa classe base.
+
+27
+00:12:31.220 --> 00:12:58.900
+E temos aqui o método post, afinal de contas nós estamos criando recursos, quando nós criamos recursos nós utilizamos o post, certo? E o tipo aqui de retorno que nós estamos esperando é um API response com o tipo genérico aqui video model output, beleza? Por que isso pessoal? Bom, todas as nossas
+
+28
+00:12:59.130 --> 00:13:28.580
+os nossos endpoints, eles estão retornando aí os dados dentro dessa propriedade data aqui. Então nós criamos aí um wrapper, um encapsulador para as nossas respostas. E o videoModelOutput é o output do nosso useCase, do nosso createVideo useCase, beleza? Então é isso que nós esperamos que o nosso endpoint retorne. Aqui nós precisamos definir a rota, a rota é videos e aqui nós precisamos passar o nosso
+
+29
+00:13:31.720 --> 00:14:00.810
+Bom, aqui nós temos uma notificação da nossa IDE dizendo que esse método aqui é assíncrono e portanto nós temos que dar um await aqui dentro. E o que esse post retorna, pessoal? Ele vai nos retornar uma dupla com o nosso response message e o nosso API response. Nós iremos definir aqui response e output. Perfeito. E agora nós precisamos de fato
+
+30
+00:14:01.280 --> 00:14:30.260
+fazer as nossas verificações. Primeiro nós esperamos que a nossa resposta não seja nula, certo? Be not null. Not be null, actually. Misturando inglês aqui, né pessoal? Inglês com português. Bom, então vamos lá. Response, o status code, ele precisa ser... Vamos lá, be precisa ser status codes. Vamos chamar aqui esse...
+
+31
+00:14:32.200 --> 00:15:02.100
+esse enum statusCode aqui do nosso HTTP e vamos chamar o valor statusCode 201 created. Bom, nós precisamos converter aqui porque statusCode aqui nesse caso é um HTTP statusCode, a gente consegue converter para HTTP statusCode, certo? Conseguimos fazer um cache aqui sem nenhum problema.
+
+32
+00:15:03.860 --> 00:15:32.490
+Beleza, então até aqui nós testamos, pessoal, que nós temos um response e que esse response ele tem um status code que é o 201. Então, é o padrão, é o status code correto para quando nós estamos criando recursos, que é exatamente o que nós estamos fazendo. E agora nós precisamos testar o output, que é de fato o response body da nossa requisição. Nós vamos lá. Output true, também not be null. Nós queremos que a nossa resposta não seja nula.
+
+33
+00:15:33.320 --> 00:16:03.050
+Nós também queremos que o data, ou seja, os dados do nosso output também não sejam NULLs. NULL, NOT BE NULL, NOT BE NULL. Beleza? Aqui nós temos um warning, vamos só colocar um ponto de interrogação aqui dizendo que nós sabemos que o output não será NULL. E se ele for NULL, pessoal, aí o nosso método interromperá a execução
+
+34
+00:16:03.270 --> 00:16:31.120
+na linha 35. Bom, o que mais que nós queremos? Nós queremos que o nosso ID também não seja vazio, certo? Porque quando nós criamos um vídeo, nós queremos que um novo ID seja criado para esse vídeo. E agora nós vamos comparar se o título que nós estamos recebendo de volta,
+
+35
+00:16:32.210 --> 00:17:00.820
+É exatamente igual ao título que nós enviamos o nosso input. E nós vamos fazer isso para as demais propriedades. Então vamos lá. A description. Description. Beleza. Vamos fazer a mesma coisa para title. Nós vamos fazer a mesma coisa agora para year launched.
+
+36
+00:17:02.120 --> 00:17:29.340
+Opa, não podemos esquecer aqui ó, de alterar também o nosso input aqui na linha 40. Depois de year launched, opened. Perfeito. E agora, published. Bom, temos também duration e rating. Vamos lá. Duration. Temos muitas propriedades aqui pra nós conferirmos, né pessoal. É importante que a gente teste cada uma delas pra garantir que
+
+37
+00:17:30.100 --> 00:17:58.990
+Nós não deixamos aí nenhuma propriedade sem setar, sem retornar. Perfeito? Então agora nós já temos aqui que o que a nossa API retornou é igual ao que nós mandamos. Porém, será que os dados foram salvos de fato no banco de dados? É por isso que nós vamos fazer uma consulta no nosso banco de dados. Então nós vamos criar aqui uma variável chamada videoFromDB. Nós vamos dar um await e nós vamos chamar a nossa fixture. Chamaremos aqui a nossa videoPersistence.
+
+38
+00:17:59.410 --> 00:18:28.200
+chamaremos o método getById, porque agora nós queremos consultar se o nosso banco de dados de fato tem um vídeo com o ID input, na verdade input não, né, output, que é o que foi retornado aí do nosso endpoint, data.id. Perfeito. E agora nós conseguimos comparar se os dados do banco de dados são iguais aos dados que nós enviamos na nossa requisição, certo?
+
+39
+00:18:28.620 --> 00:18:58.170
+Nós vamos começar aqui com video from db should not be null. Já temos aqui uma sugestão da IDE. Video from db id should not be empty, certo? Temos um warning. Vamos dizer aqui que esse vídeo from db com certeza não é nulo, porque já passou aqui pela linha 47, onde nós temos essa verificação. Agora, pessoal, pra nós não perdermos muito tempo,
+
+40
+00:18:58.320 --> 00:19:28.030
+Eu vou copiar aqui as demais propriedades que nós precisamos verificar. Vamos lá. Title, estamos verificando o título, a descrição, o ano de lançamento, se está aberto, se foi publicado, a duração e agora nós precisamos, por fim, do rating. Vamos verificar se o rating que nós temos lá no nosso banco de dados, ele é exatamente o mesmo rating que nós enviamos aqui como
+
+41
+00:19:29.060 --> 00:19:58.710
+Porém esse rating aqui ele é do tipo string e nós temos também um método de extensão aqui pra transformar num e num. Vamos dizer aqui que esse rating ele com certeza também não é nulo. E pessoal, temos aqui o nosso teste. Então nós criaremos um endpoint que espera receber um input do tipo createVideoApiInput. Esse input, pessoal, o content type dele será um JSON.
+
+42
+00:19:59.370 --> 00:20:28.450
+Então, por isso que nós não estamos enviando, nesse momento, as mídias de fato. Nós trabalharemos aí com arquivos binários nas aulas seguintes. E que nós estamos verificando se o nosso status code retornado é 201. Nós estamos verificando se os dados retornados são iguais aos dados que nós enviamos. Se nós temos um ID assinalado, agora para esse vídeo que nós acabamos de criar. E se os dados foram, de fato, persistidos lá no nosso banco de dados. Beleza? Então, nós criamos aqui o nosso primeiro cenário.
+
+43
+00:20:29.290 --> 00:20:54.970
+Foi uma aula um pouco maior, porém para as nossas próximas aulas, como nós já pegamos a ideia, nós já conseguimos aí reutilizar um pouco desse código que nós criamos, nós podemos ir um pouco mais rápido. Beleza? Eu quis ir aqui passo a passo com vocês para que esse conceito e para que vocês entendessem aí como nós fazemos os testes para que a nossa aplicação seja bastante confiável. Espero que vocês tenham gostado. Nós continuamos na próxima aula.
+

@@ -1,0 +1,282 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.900
+Pessoal, chegamos finalmente no nosso último domain model aqui, digamos assim, de vídeo.
+
+2
+00:00:05.360 --> 00:00:09.080
+E para isso eu queria fazer uma breve revisão sobre o nosso diagrama C4
+
+3
+00:00:09.080 --> 00:00:12.640
+para vocês lembrarem que esse vídeo vem aqui da direita.
+
+4
+00:00:13.000 --> 00:00:15.940
+Lembra que a gente tinha aqui o nosso admin do catálogo de vídeos?
+
+5
+00:00:16.520 --> 00:00:19.700
+Então é aqui que esse vídeo vai ser registrado no fim das contas.
+
+6
+00:00:20.080 --> 00:00:28.480
+E aí hoje em dia a gente tem toda essa arquitetura do Kafka Connect, interagindo com esse nosso MySQL e fazendo o sync dos dados para o nosso Elasticsearch
+
+7
+00:00:28.480 --> 00:00:30.860
+e por fim sendo exposto para uma API.
+
+8
+00:00:31.680 --> 00:00:35.460
+E além disso, eu queria mostrar para vocês que a gente vai fazer algo um pouquinho diferente
+
+9
+00:00:35.460 --> 00:00:38.920
+e aqui eu fiz um diagrama de sequência muito simples, tá bom?
+
+10
+00:00:39.340 --> 00:00:42.760
+Porque lembra que o vídeo tem aquelas várias relações,
+
+11
+00:00:47.100 --> 00:00:47.900
+eu estou até com ele aqui aberto lá no nosso outro repositório, o CodeFlix Catalog Admin.
+
+12
+00:00:50.600 --> 00:00:51.080
+Lembra que ele tinha aquelas relações com, por exemplo, catégoras, genres,
+
+13
+00:00:54.400 --> 00:00:54.980
+e até algumas relações com outros objetos, como banner, thumbnail e tudo mais.
+
+14
+00:00:59.460 --> 00:01:05.180
+E eu queria fazer algo diferente para evitar eu ter que fazer vários syncs de várias tabelas, ou seja, eu teria que fazer o sync da tabela vídeo-categorias, vídeo-genres, vídeo-cast-members,
+
+15
+00:01:08.200 --> 00:01:08.700
+enfim, seriam muitas relações da tabela banner, por exemplo,
+
+16
+00:01:14.580 --> 00:01:18.560
+eu vou mudar um pouco como a gente faz para buscar os dados relacionados a um domínio de vídeo. E para isso a gente vai fazer justamente aquela solução, digamos assim,
+
+17
+00:01:19.080 --> 00:01:21.200
+utilizando uma requisição HTTP.
+
+18
+00:01:21.800 --> 00:01:25.820
+Então o que vai acontecer é como se tivesse uma outra setinha aqui,
+
+19
+00:01:26.600 --> 00:01:32.040
+deixa eu mostrar na verdade aqui na nossa API, vai ter uma outra setinha que leva aqui
+
+20
+00:01:32.040 --> 00:01:36.640
+para a nossa API admin do catálogo de vídeos, tá bom? Então lembrando que aqui a gente
+
+21
+00:01:36.640 --> 00:01:42.020
+está pensando em microserviços e é normal que microserviços se comuniquem entre si.
+
+22
+00:01:42.020 --> 00:01:46.120
+Então está tudo bem, a gente tem uma requisição sendo feita dessa
+
+23
+00:01:46.120 --> 00:01:53.200
+API para o nosso back-end aqui de administração. Então aqui está o diagrama de sequência mostrando
+
+24
+00:01:53.200 --> 00:01:58.780
+mais ou menos o que vai acontecer. Toda vez que o nosso MySQL Derabase tiver uma mudança, seja uma
+
+25
+00:01:58.780 --> 00:02:06.080
+inserção ou update por exemplo, que são os eventos principais que a gente está se preocupando agora, esse Debus Business Connector vai fazer o que ele já faz, que é publicar
+
+26
+00:02:06.080 --> 00:02:07.980
+um novo evento aqui para o vídeo
+
+27
+00:02:07.980 --> 00:02:09.820
+topic, ou seja, para o tópico de vídeo
+
+28
+00:02:09.820 --> 00:02:11.440
+isso aqui no nosso Kafka Broker
+
+29
+00:02:11.440 --> 00:02:13.920
+e do nosso lado a gente vai implementar
+
+30
+00:02:13.920 --> 00:02:16.000
+ou na verdade a gente até já tem um código implementado
+
+31
+00:02:16.000 --> 00:02:17.900
+eu só vou passar pelo código
+
+32
+00:02:17.900 --> 00:02:19.720
+com vocês explicando como ele foi implementado
+
+33
+00:02:19.720 --> 00:02:22.020
+um consumer que vai ficar
+
+34
+00:02:22.020 --> 00:02:26.400
+literalmente consumindo eventos que cheguem nessa fila aqui, tá bom?
+
+35
+00:02:26.420 --> 00:02:27.300
+De criação e update.
+
+36
+00:02:27.940 --> 00:02:31.800
+E esse consumer é quem vai fazer um trigger do save vídeo use case.
+
+37
+00:02:32.260 --> 00:02:36.680
+E esse use case, por sua vez, então perceba que o vídeo é o único que vai ter um use case de save,
+
+38
+00:02:36.800 --> 00:02:42.460
+além do use case de list, é claro, ele vai fazer um get na nossa API, lá no catalog admin, tá bom?
+
+39
+00:02:46.540 --> 00:02:46.820
+Buscando outros dados, por exemplo, de categorias, castmembers,
+
+40
+00:02:48.680 --> 00:02:49.340
+gêneros e banner do nosso vídeo.
+
+41
+00:02:52.860 --> 00:02:53.300
+Um detalhe importante é que apesar do nosso vídeo ter vários outros atributos aqui também,
+
+42
+00:02:56.620 --> 00:03:00.700
+eu estou simplificando um pouco, não estou colocando openers, não estou colocando publish, estou deixando uma versão um pouquinho diminuída só para a nossa API não ficar gigante e
+
+43
+00:03:00.700 --> 00:03:06.280
+vocês vão entender que no fim das contas o conceito é só aplicar o mesmo conceito em todas essas outras entidades, tá bom?
+
+44
+00:03:06.540 --> 00:03:13.800
+Então a princípio a gente vai estar se preocupando só com o banner, mas claro que você poderia também pegar o URL de qualquer um desses outros objetos aqui associados ao vídeo.
+
+45
+00:03:14.340 --> 00:03:22.820
+Vamos estar pegando todas essas categorias, gêneros e cast members, mas a gente vai estar só se preocupando com título, descrição e launch year e rating do vídeo, tá bom?
+
+46
+00:03:26.000 --> 00:03:32.000
+Enfim, uma versão reduzida, mas que não muda muita coisa se você quisesse adicionar mais coisas ao nosso vídeo, beleza? Então até eu coloquei aqui, opa, nas nossas notas, deixa eu
+
+47
+00:03:32.000 --> 00:03:46.420
+voltar, coloquei mais ou menos aqui o que a gente vai ter de resposta, e aqui tem até um exemplo de como a gente espera que fique essa resposta, tá bom? Então você vai ver que, olha, tem o ID, tem o título, tudo mais, as categorias, os gêneros e esquece members, tá bom? Então basicamente essa é a resposta que a gente
+
+48
+00:03:46.420 --> 00:03:48.620
+vai ter da nossa API do cliente
+
+49
+00:03:48.620 --> 00:03:50.560
+e um detalhe importante é que você vai perceber
+
+50
+00:03:50.560 --> 00:03:51.840
+que aqui eu tenho o banner
+
+51
+00:03:51.840 --> 00:03:54.340
+URL, a URL do banner
+
+52
+00:03:54.340 --> 00:03:56.480
+ou seja, para o nosso cliente
+
+53
+00:03:56.480 --> 00:03:58.240
+que está interagindo com a nossa API
+
+54
+00:03:58.240 --> 00:04:00.080
+aqui, ele
+
+55
+00:04:00.080 --> 00:04:05.840
+interagindo com a nossa API de catálogo de vídeos ele não tem acesso a todos aqueles outros dados que a gente tinha lá no
+
+56
+00:04:05.840 --> 00:04:07.900
+admin do catálogo de vídeos, tá bom?
+
+57
+00:04:07.960 --> 00:04:10.240
+Então admin via raw location, encoded location
+
+58
+00:04:10.240 --> 00:04:11.700
+tudo isso. Aqui
+
+59
+00:04:11.700 --> 00:04:13.720
+para o nosso usuário, a gente só vai
+
+60
+00:04:13.720 --> 00:04:16.420
+para o nosso cliente front-end, a gente só vai exportar
+
+61
+00:04:16.420 --> 00:04:17.900
+o banner URL
+
+62
+00:04:17.900 --> 00:04:19.020
+tá bom? Não vai
+
+63
+00:04:19.020 --> 00:04:22.300
+ter que mostrar todos aqueles outros dados dele, tá bom?
+
+64
+00:04:25.080 --> 00:04:27.660
+Então com isso aqui já é o suficiente para a gente entender um pouquinho a introdução aqui do que a gente vai fazer com o nosso domínio de vídeo.
+
+65
+00:04:28.020 --> 00:04:30.160
+Não vão ser aulas muito longas, muito complicadas, tá bom?
+
+66
+00:04:30.560 --> 00:04:33.140
+O código do consumer eu vou deixar até aqui implementado.
+
+67
+00:04:33.220 --> 00:04:34.200
+Ele tem testes e tudo mais.
+
+68
+00:04:34.280 --> 00:04:35.220
+A gente vai passar por ele.
+
+69
+00:04:35.620 --> 00:04:37.960
+Eu só optei por não implementar ele todo aqui como live code
+
+70
+00:04:37.960 --> 00:04:49.000
+porque senão as a
+

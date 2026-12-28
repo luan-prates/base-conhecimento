@@ -1,0 +1,1002 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.720
+Opa, fala pessoal, tudo bom? Seja muito bem-vindo ou muito bem-vinda a mais uma aula.
+
+2
+00:00:03.720 --> 00:00:08.760
+E bom, na última aula a gente iniciou os nossos testes de end-to-end. Nessa aula a gente vai dar para o segmento aí.
+
+3
+00:00:08.760 --> 00:00:16.520
+Antes da gente partir para criar a API, a gente tem alguns aparatos técnicos aqui que a gente precisa ir para os nossos testes ainda.
+
+4
+00:00:16.520 --> 00:00:23.280
+Por exemplo, a API. É o carinha que vai bater na nossa API. Porém, para a gente bater na nossa API, a gente vai precisar criar a API rodando.
+
+5
+00:00:23.480 --> 00:00:33.320
+E a gente tem algumas maneiras. Alguns testes de end-to-end são feitos rodando em cima de uma aplicação que está rodando em um container ou que está rodando em outro lugar.
+
+6
+00:00:33.320 --> 00:00:39.920
+Muitas vezes, por exemplo, o teste de end-to-end feito com o Cypress, que também é um teste de end-to-end, bate na UI, bate na API e faz todo o processo.
+
+7
+00:00:39.920 --> 00:00:44.880
+O Cypress roda batendo em uma aplicação que está fora do processo dele.
+
+8
+00:00:45.600 --> 00:00:53.960
+Porém, o .NET nos dá o fundamental necessário para que a gente rode a nossa API no próprio processo do teste.
+
+9
+00:00:53.960 --> 00:00:57.560
+Então, a gente consegue fazer isso com o nosso Web Application Factor.
+
+10
+00:00:57.560 --> 00:01:04.160
+E o Web Application Factor é um pacote, na verdade, é um componente do pacote de teste do próprio .NET.
+
+11
+00:01:04.160 --> 00:01:07.080
+É bem legal. A gente vai estar usando ele.
+
+12
+00:01:07.160 --> 00:01:16.320
+E aí, a gente vai rodar ele para subir a nossa API em memória para a gente conseguir fazer post, fazer get, bater nela, mandar payload e tudo mais.
+
+13
+00:01:16.320 --> 00:01:18.720
+Então, vamos lá. Sem mais resbongas.
+
+14
+00:01:18.720 --> 00:01:24.520
+Aqui, a gente vai estar criando no base, porque esse cara é um cara básico dos nossos testes end-to-end.
+
+15
+00:01:24.520 --> 00:01:28.680
+A gente sempre vai usar esse cara. Então, ele é parte da base dos nossos testes.
+
+16
+00:01:28.680 --> 00:01:30.680
+Eu vou dar um add aqui.
+
+17
+00:01:30.680 --> 00:01:33.680
+Vamos lá, então. Add new class.
+
+18
+00:01:34.680 --> 00:01:45.080
+E vamos criar esse carinha. Na verdade, na própria documentação da Microsoft, ela diz que é melhor que você usar direto o Web Application Factor.
+
+19
+00:01:45.080 --> 00:01:48.280
+Você cria um custom, porque aí você consegue editar bastante coisa.
+
+20
+00:01:48.280 --> 00:01:58.480
+Então, eu vou criar um custom Web Application Factor e aí você vai ter muito mais controle sobre como você vai rodar a aplicação.
+
+21
+00:01:58.480 --> 00:02:01.480
+Inclusive, dá para você alterar os serviços, que é algo que a gente vai fazer.
+
+22
+00:02:01.680 --> 00:02:03.280
+Dá para você alterar a configuração.
+
+23
+00:02:03.280 --> 00:02:10.280
+Mas, claro, o ideal é que o seu teste seja o mais fidedigno do ambiente de produção.
+
+24
+00:02:10.280 --> 00:02:12.280
+Seja o mais perto possível do ambiente de produção.
+
+25
+00:02:12.280 --> 00:02:18.080
+Então, também não dá para ir lá no container de injeção de dependência e sair colocando um monte de mock lá.
+
+26
+00:02:18.080 --> 00:02:27.880
+Às vezes, faz sentido. Às vezes, poxa, não tem mesmo como eu fazer um teste end-to-end batendo ali naquele broker, naquele Kafka.
+
+27
+00:02:27.880 --> 00:02:32.480
+Enfim, então eu vou acabar inserindo ali dentro um mock por algum motivo.
+
+28
+00:02:32.480 --> 00:02:35.480
+Beleza, até que, ok, em alguns cenários é necessário.
+
+29
+00:02:35.480 --> 00:02:38.880
+Mas o ideal é que esteja o mais próximo possível do ambiente de produção.
+
+30
+00:02:38.880 --> 00:02:46.280
+Beleza? Alguns também, alguns casos é, por exemplo, o meu código eu uso um banco de dados de desenvolvimento
+
+31
+00:02:46.280 --> 00:02:50.280
+e na hora de fazer o teste end-to-end eu quero fazer com um banco em memória.
+
+32
+00:02:50.280 --> 00:02:55.280
+Eu poderia fazer. Eu precisaria alterar o serviço aqui, manualmente aqui, que é algo que a gente vai fazer até,
+
+33
+00:02:55.680 --> 00:02:58.680
+e jogar o banco de memória aqui dentro. Daria para fazer também.
+
+34
+00:02:58.680 --> 00:03:04.680
+Aqui, por enquanto, a gente vai colocar um banco de memória aqui, mas a aplicação também vai rodar no banco de memória, por enquanto.
+
+35
+00:03:04.680 --> 00:03:11.080
+A gente vai indietar esse serviço somente para usar um outro banco de memória, para não ficar usando o banco de memória de desenvolvimento, sei lá.
+
+36
+00:03:11.080 --> 00:03:18.280
+Se a gente fizer analogia com um banco SQL aí, eu não posso só dar meu teste no banco de desenvolvimento,
+
+37
+00:03:18.280 --> 00:03:24.280
+porque senão toda vez eu vou, porque o ideal do teste end-to-end, o ideal dos testes é que você gere tudo depois para fazer o próximo teste.
+
+38
+00:03:24.280 --> 00:03:32.280
+Então, vai gerar o banco, e se fosse o banco de desenvolvimento, talvez os devs utilizaram aquele banco para ter dados para ficar testando, etc.
+
+39
+00:03:32.280 --> 00:03:35.280
+Beleza. Bom, dito isso, vamos seguir então.
+
+40
+00:03:35.280 --> 00:03:38.280
+A gente criou o nosso Custom Lab Application Factory.
+
+41
+00:03:38.280 --> 00:03:41.280
+Esse cara vai receber um T-Application.
+
+42
+00:03:41.280 --> 00:03:43.280
+Ou, perdão, um T-Startup.
+
+43
+00:03:43.280 --> 00:03:50.280
+Claro, o arquivo, não temos mais o arquivo Startup no .NET 6, mas o T-Startup, na verdade, é porque,
+
+44
+00:03:50.280 --> 00:03:54.280
+por mais que a gente não tenha o arquivo Startup, a gente tem ali a classe de Startup.
+
+45
+00:03:54.280 --> 00:03:56.280
+Startup é a classe onde tudo começa.
+
+46
+00:03:56.280 --> 00:03:57.280
+Então, a gente vai ter esse cara.
+
+47
+00:03:57.280 --> 00:03:59.280
+Esse Startup significa isso.
+
+48
+00:03:59.280 --> 00:04:04.280
+O tipo da classe onde a API starta, onde o Startup é feito.
+
+49
+00:04:04.280 --> 00:04:05.280
+Ok?
+
+50
+00:04:05.280 --> 00:04:07.280
+Bom, vou até aproveitar esse wire aqui.
+
+51
+00:04:07.280 --> 00:04:10.280
+Wire T-Startup, na verdade, é onde tem Startup.class.
+
+52
+00:04:10.280 --> 00:04:11.280
+Ok?
+
+53
+00:04:11.280 --> 00:04:14.280
+E aqui, eu trago, na verdade, um outro carinha aqui também.
+
+54
+00:04:14.280 --> 00:04:19.280
+Na verdade, essa minha classe, ela vai estender, né?
+
+55
+00:04:19.280 --> 00:04:25.280
+Ela vai herdar aqui do nosso Web Application Factory, que é o componente do pacote da Microsoft.
+
+56
+00:04:25.280 --> 00:04:27.280
+Se eu vier aqui, ele vai até falar para eu instalar isso.
+
+57
+00:04:27.280 --> 00:04:28.280
+Sabe, né?
+
+58
+00:04:28.280 --> 00:04:30.280
+Microsoft, AssetNetCore, MDCTest.
+
+59
+00:04:30.280 --> 00:04:32.280
+É isso mesmo que eu vou instalar.
+
+60
+00:04:32.280 --> 00:04:33.280
+Vamos lá, já, já ele...
+
+61
+00:04:33.280 --> 00:04:35.280
+Dá isso aqui.
+
+62
+00:04:35.280 --> 00:04:36.280
+Belezinha.
+
+63
+00:04:36.280 --> 00:04:37.280
+Conseguiu, então.
+
+64
+00:04:37.280 --> 00:04:38.280
+Ok.
+
+65
+00:04:38.280 --> 00:04:41.280
+Agora, eu já tenho aí o meu Custom Application Factory.
+
+66
+00:04:41.280 --> 00:04:45.280
+E eu vou realmente utilizar aí para alterar o banco, pelo menos por enquanto, né?
+
+67
+00:04:45.280 --> 00:04:47.280
+Que a gente vai fazer essa alteração.
+
+68
+00:04:47.280 --> 00:04:48.280
+Então, vamos lá.
+
+69
+00:04:48.280 --> 00:04:50.280
+Eu vou fazer um override, né?
+
+70
+00:04:50.280 --> 00:04:52.280
+Vou sobreescrever um método que essa classe já tem.
+
+71
+00:04:52.280 --> 00:04:54.280
+Então, public.
+
+72
+00:04:54.280 --> 00:04:56.280
+Opa, na verdade, é protected.
+
+73
+00:04:56.280 --> 00:04:58.280
+Protected.
+
+74
+00:04:58.280 --> 00:05:00.280
+Override.
+
+75
+00:05:00.280 --> 00:05:03.280
+É o configureWebhost.
+
+76
+00:05:03.280 --> 00:05:05.280
+Esse carinha mesmo.
+
+77
+00:05:05.280 --> 00:05:08.280
+Esse carinha aqui, eu vou escrever um builder, né?
+
+78
+00:05:08.280 --> 00:05:10.280
+E aqui, eu dou um base configureWebhost.
+
+79
+00:05:10.280 --> 00:05:11.280
+Até aí, tudo certo?
+
+80
+00:05:11.280 --> 00:05:14.280
+Mas aqui, nesse builder, o que eu vou fazer?
+
+81
+00:05:14.280 --> 00:05:18.280
+Vou fazer builder.configureServices.
+
+82
+00:05:18.280 --> 00:05:19.280
+Dá para eu configurar bastante coisa.
+
+83
+00:05:19.280 --> 00:05:23.280
+ConfigureCastle, configureLogin, configureServices.
+
+84
+00:05:23.280 --> 00:05:24.280
+Dá para eu dar use aqui.
+
+85
+00:05:24.280 --> 00:05:27.280
+Enfim, dá para você ter a liberdade de prejudicar muita coisa.
+
+86
+00:05:27.280 --> 00:05:28.280
+Ok?
+
+87
+00:05:28.280 --> 00:05:30.280
+Eu vou usar, igual eu fiz aqui, configureServices.
+
+88
+00:05:30.280 --> 00:05:35.280
+Eu vou só fazer aqui o corpo do nosso método.
+
+89
+00:05:35.280 --> 00:05:36.280
+E, ok.
+
+90
+00:05:36.280 --> 00:05:37.280
+O que eu vou fazer?
+
+91
+00:05:37.280 --> 00:05:41.280
+Eu vou primeiro encontrar o nosso DBContext aqui e excluir ele.
+
+92
+00:05:41.280 --> 00:05:43.280
+Para a gente inserir um novo, alterado ali.
+
+93
+00:05:43.280 --> 00:05:46.280
+Para alterar somente o nome do banco de memória.
+
+94
+00:05:46.280 --> 00:05:48.280
+O nome do banco de memória, a gente até já tem.
+
+95
+00:05:48.280 --> 00:05:51.280
+Mas, que a gente criou ali no base.
+
+96
+00:05:51.280 --> 00:05:52.280
+Beleza?
+
+97
+00:05:52.280 --> 00:05:53.280
+Então, vamos lá.
+
+98
+00:05:53.280 --> 00:05:59.280
+O que eu vou fazer aqui, então, vai ser o nosso service aqui.
+
+99
+00:05:59.280 --> 00:06:01.280
+Então, aqui no services.
+
+100
+00:06:01.280 --> 00:06:04.280
+Eu vou receber o services nesse carinha.
+
+101
+00:06:04.280 --> 00:06:06.280
+Então, o service que é uma lista de serviços.
+
+102
+00:06:06.280 --> 00:06:07.280
+Eu vou fazer um first.
+
+103
+00:06:07.280 --> 00:06:08.280
+First.
+
+104
+00:06:08.280 --> 00:06:09.280
+Opa.
+
+105
+00:06:09.280 --> 00:06:10.280
+First.
+
+106
+00:06:10.280 --> 00:06:11.280
+R.
+
+107
+00:06:11.280 --> 00:06:12.280
+Default.
+
+108
+00:06:12.280 --> 00:06:13.280
+Esse first.
+
+109
+00:06:13.280 --> 00:06:14.280
+R. Default aqui.
+
+110
+00:06:14.280 --> 00:06:15.280
+Eu vou passar.
+
+111
+00:06:15.280 --> 00:06:16.280
+Eu vou chamar de x mesmo.
+
+112
+00:06:16.280 --> 00:06:17.280
+X.
+
+113
+00:06:17.280 --> 00:06:18.280
+Opa.
+
+114
+00:06:18.280 --> 00:06:19.280
+X.
+
+115
+00:06:19.280 --> 00:06:20.280
+Ok.
+
+116
+00:06:20.280 --> 00:06:24.280
+A verdade é que ele não está encontrando.
+
+117
+00:06:24.280 --> 00:06:26.280
+Está tendo dificuldade aqui para aprender.
+
+118
+00:06:26.280 --> 00:06:27.280
+Ok, agora sim.
+
+119
+00:06:27.280 --> 00:06:28.280
+Eu avisei que é um int.
+
+120
+00:06:28.280 --> 00:06:30.280
+Então, agora ele já vai conseguir encontrar melhor.
+
+121
+00:06:30.280 --> 00:06:34.280
+Então, x.ServiceType.
+
+122
+00:06:34.280 --> 00:06:39.280
+Inclusive, ele já até quase falou certinho aqui o que eu queria fazer.
+
+123
+00:06:39.280 --> 00:06:40.280
+Mas, bom.
+
+124
+00:06:40.280 --> 00:06:42.280
+ServiceType tem que ser do tipo.
+
+125
+00:06:42.280 --> 00:06:44.280
+O tipo que eu quero encontrar.
+
+126
+00:06:44.280 --> 00:06:45.280
+O tipo que eu quero excluir.
+
+127
+00:06:45.280 --> 00:06:53.280
+O tipo que eu quero excluir é um dbContextOptions com o generic do...
+
+128
+00:06:53.280 --> 00:06:56.280
+Na verdade, de CodeFlix.
+
+129
+00:06:56.280 --> 00:06:58.280
+CodeFlix.
+
+130
+00:06:59.280 --> 00:07:01.280
+A tela aqui.
+
+131
+00:07:01.280 --> 00:07:03.280
+dbContext.
+
+132
+00:07:03.280 --> 00:07:05.280
+Esse carinha aqui eu trago lá da infra.
+
+133
+00:07:05.280 --> 00:07:06.280
+Ok.
+
+134
+00:07:06.280 --> 00:07:09.280
+Esse carinha aqui eu trago lá do Entity Framework.
+
+135
+00:07:09.280 --> 00:07:11.280
+Ok.
+
+136
+00:07:11.280 --> 00:07:12.280
+Então, beleza.
+
+137
+00:07:12.280 --> 00:07:16.280
+Eu quero encontrar um serviço que seja esse tipo aqui.
+
+138
+00:07:16.280 --> 00:07:18.280
+E ele vai encontrar.
+
+139
+00:07:18.280 --> 00:07:19.280
+Vai me retornar aqui.
+
+140
+00:07:19.280 --> 00:07:21.280
+Vou até chamar aqui o var.
+
+141
+00:07:21.280 --> 00:07:23.280
+dbOptions.
+
+142
+00:07:23.280 --> 00:07:26.280
+Vou pegar esse cara.
+
+143
+00:07:26.280 --> 00:07:27.280
+Ok.
+
+144
+00:07:27.280 --> 00:07:29.280
+Uma vez que ele trouxe aqui o dbOptions.
+
+145
+00:07:29.280 --> 00:07:30.280
+dbContextOptions.
+
+146
+00:07:30.280 --> 00:07:31.280
+É mais ou menos uma dbOptions.
+
+147
+00:07:31.280 --> 00:07:33.280
+Só para a gente chamar daqui fácil.
+
+148
+00:07:33.280 --> 00:07:34.280
+Eu vou fazer um if aqui.
+
+149
+00:07:34.280 --> 00:07:37.280
+Só para também se encontrar não dar ruim.
+
+150
+00:07:37.280 --> 00:07:42.280
+If dbOptions is NULL.
+
+151
+00:07:42.280 --> 00:07:43.280
+Na verdade, is not NULL.
+
+152
+00:07:43.280 --> 00:07:47.280
+Se não for NULL, o que eu vou remover desse cara?
+
+153
+00:07:47.280 --> 00:07:48.280
+Vou vir aqui.
+
+154
+00:07:48.280 --> 00:07:51.280
+Services.Remove.
+
+155
+00:07:51.280 --> 00:07:53.280
+E vou remover o nosso dbOptions.
+
+156
+00:07:53.280 --> 00:07:54.280
+Beleza?
+
+157
+00:07:54.280 --> 00:07:55.280
+Bom, uma vez que eu removi.
+
+158
+00:07:55.280 --> 00:07:59.280
+Eu vou agora inserir de volta um outro dbOptions alterado.
+
+159
+00:07:59.280 --> 00:08:01.280
+Vou dar um Services.
+
+160
+00:08:01.280 --> 00:08:06.280
+Add dbContext.
+
+161
+00:08:06.280 --> 00:08:07.280
+Certo.
+
+162
+00:08:07.280 --> 00:08:08.280
+Deixa eu trazer aqui.
+
+163
+00:08:08.280 --> 00:08:10.280
+Using Microsoft Dependency Injection.
+
+164
+00:08:10.280 --> 00:08:11.280
+Belezinha.
+
+165
+00:08:11.280 --> 00:08:13.280
+Até aqui.
+
+166
+00:08:13.280 --> 00:08:14.280
+Add dbContext.
+
+167
+00:08:14.280 --> 00:08:17.280
+Beleza.
+
+168
+00:08:17.280 --> 00:08:19.280
+E aqui no nosso Add dbContext.
+
+169
+00:08:19.280 --> 00:08:22.280
+A gente vai passar um Options.
+
+170
+00:08:22.280 --> 00:08:25.280
+Options.
+
+171
+00:08:25.280 --> 00:08:27.280
+E vamos colocar aqui.
+
+172
+00:08:27.280 --> 00:08:31.280
+Na verdade, aqui eu preciso passar o nosso...
+
+173
+00:08:31.280 --> 00:08:34.280
+Esse carinha aqui.
+
+174
+00:08:34.280 --> 00:08:35.280
+Ok.
+
+175
+00:08:35.280 --> 00:08:36.280
+É o nosso Context.
+
+176
+00:08:36.280 --> 00:08:37.280
+E perfeito.
+
+177
+00:08:37.280 --> 00:08:42.280
+E aqui a gente já viu o Options.
+
+178
+00:08:42.280 --> 00:08:44.280
+E aqui no Options.
+
+179
+00:08:44.280 --> 00:08:45.280
+O que a gente vai fazer?
+
+180
+00:08:45.280 --> 00:08:52.280
+Vai ser o Options.UseInMemoryDatabase.
+
+181
+00:08:52.280 --> 00:08:56.280
+E aqui a gente pode pegar o mesmo nome que a gente usou aqui.
+
+182
+00:08:56.280 --> 00:09:00.280
+End-to-End Test Database.
+
+183
+00:09:00.280 --> 00:09:02.280
+Aqui eu...
+
+184
+00:09:02.280 --> 00:09:04.280
+Bom, eu vou usar esse carinha.
+
+185
+00:09:04.280 --> 00:09:06.280
+Mas eu poderia refatorar também para uma constante.
+
+186
+00:09:06.280 --> 00:09:08.280
+Para não ficar repetindo esse carinha aqui.
+
+187
+00:09:08.280 --> 00:09:11.280
+Mas como vai ser algo aí temporário.
+
+188
+00:09:11.280 --> 00:09:15.280
+Eu vou demonstrar como a gente faria com o InMemoryDatabase.
+
+189
+00:09:15.280 --> 00:09:18.280
+E depois eu vou demonstrar como faria direto no banco.
+
+190
+00:09:18.280 --> 00:09:22.280
+Aqui, talvez para não repetir esse cara aqui e aqui.
+
+191
+00:09:22.280 --> 00:09:23.280
+Por que eu repetir?
+
+192
+00:09:23.280 --> 00:09:26.280
+Porque aqui eu estou criando ali a minha API.
+
+193
+00:09:26.280 --> 00:09:27.280
+O setup da API.
+
+194
+00:09:27.280 --> 00:09:29.280
+Então eu passo que ele vai usar esse banco de memória.
+
+195
+00:09:29.280 --> 00:09:33.280
+Esse cara aqui é o dbContext que eu vou pegar para fazer alguma validação.
+
+196
+00:09:33.280 --> 00:09:35.280
+Ir lá no banco, inserir dados.
+
+197
+00:09:35.280 --> 00:09:37.280
+Fazer um seeding de dados para algum teste.
+
+198
+00:09:37.280 --> 00:09:40.280
+Ou verificar algum dado inserido após algum teste.
+
+199
+00:09:40.280 --> 00:09:42.280
+Inclusive o que a gente vai fazer ali.
+
+200
+00:09:42.280 --> 00:09:46.280
+Então, é por isso que eu também botei esse dbContext aqui.
+
+201
+00:09:46.280 --> 00:09:50.280
+Eu declaro separado aqui que é mais fácil do que pegar o dbContext dentro da aplicação.
+
+202
+00:09:50.280 --> 00:09:51.280
+Beleza?
+
+203
+00:09:51.280 --> 00:09:52.280
+Mas bom.
+
+204
+00:09:52.280 --> 00:09:56.280
+Poderia criar aqui uma classe de constantes para colocar essas constantes.
+
+205
+00:09:56.280 --> 00:09:59.280
+Poderia talvez criar uma constante nesse cara para usar no outro.
+
+206
+00:09:59.280 --> 00:10:02.280
+Enfim, fica a seu critério se você quiser fazer.
+
+207
+00:10:02.280 --> 00:10:05.280
+Para melhorar um pouco aí no dia a dia.
+
+208
+00:10:05.280 --> 00:10:07.280
+Mas aqui não se faz necessário.
+
+209
+00:10:07.280 --> 00:10:09.280
+Pelo menos não nesse momento.
+
+210
+00:10:09.280 --> 00:10:10.280
+Beleza?
+
+211
+00:10:10.280 --> 00:10:11.280
+Então, aqui, ok.
+
+212
+00:10:11.280 --> 00:10:15.280
+Eu inseri aqui o nosso end-to-end test db que é para ele usar.
+
+213
+00:10:15.280 --> 00:10:16.280
+O que eu fiz?
+
+214
+00:10:16.280 --> 00:10:17.280
+Recapitulando aqui.
+
+215
+00:10:17.280 --> 00:10:19.280
+Eu achei o dbOptions.
+
+216
+00:10:19.280 --> 00:10:20.280
+Removi ele daqui.
+
+217
+00:10:20.280 --> 00:10:24.280
+Adicionei um dbContext que na verdade vai acabar criando outro dbOptions nos meus serviços.
+
+218
+00:10:24.280 --> 00:10:26.280
+No meu container de inversão e dependência.
+
+219
+00:10:26.280 --> 00:10:29.280
+E aí eu adicionei de novo ele aqui.
+
+220
+00:10:29.280 --> 00:10:31.280
+Ah, eu cliquei nesse carinha.
+
+221
+00:10:31.280 --> 00:10:32.280
+Vamos acabar aqui.
+
+222
+00:10:32.280 --> 00:10:33.280
+Voltar lá.
+
+223
+00:10:35.280 --> 00:10:36.280
+E bom.
+
+224
+00:10:36.280 --> 00:10:37.280
+Adicionei novamente.
+
+225
+00:10:37.280 --> 00:10:38.280
+Recapitulando.
+
+226
+00:10:38.280 --> 00:10:41.280
+Para ele usar em memória no end-to-end test db.
+
+227
+00:10:41.280 --> 00:10:42.280
+Beleza.
+
+228
+00:10:42.280 --> 00:10:43.280
+Então é isso.
+
+229
+00:10:43.280 --> 00:10:46.280
+O nosso Custom Web Application Factory está feito.
+
+230
+00:10:46.280 --> 00:10:50.280
+O próximo passo, uma vez que a gente tem esse carinha, vai ser inserir aqui no nosso
+
+231
+00:10:50.280 --> 00:10:55.280
+Base Fixture a nossa Web Application Factory e também o nosso Client.
+
+232
+00:10:55.280 --> 00:10:58.280
+Na verdade, eu acho que o próximo passo antes a gente vai precisar do Client.
+
+233
+00:10:58.280 --> 00:11:01.280
+Então, o próximo passo vai ser a gente criar o Client primeiro.
+
+234
+00:11:01.280 --> 00:11:04.280
+Nosso API Client que é o carinha que a gente está usando aqui até.
+
+235
+00:11:04.280 --> 00:11:07.280
+O carinha que a gente está usando no nosso teste.
+
+236
+00:11:07.280 --> 00:11:08.280
+Que é esse cara.
+
+237
+00:11:08.280 --> 00:11:10.280
+Ele é um API Client, na verdade.
+
+238
+00:11:10.280 --> 00:11:13.280
+Na verdade, eu vou até mudar aqui.
+
+239
+00:11:13.280 --> 00:11:17.280
+API Client fica mais descritivo do que ele de fato é.
+
+240
+00:11:17.280 --> 00:11:20.280
+É o Client da nossa API.
+
+241
+00:11:20.280 --> 00:11:21.280
+Beleza?
+
+242
+00:11:21.280 --> 00:11:24.280
+Então na próxima aula a gente vai estar criando de fato esse API Client.
+
+243
+00:11:24.280 --> 00:11:27.280
+Por enquanto a gente só fez a base para rodar a aplicação de memória.
+
+244
+00:11:27.280 --> 00:11:30.280
+Na próxima aula a gente cria o API Client para de fato conseguir bater na aplicação
+
+245
+00:11:30.280 --> 00:11:32.280
+de memória e trazer os dados.
+
+246
+00:11:32.280 --> 00:11:33.280
+Beleza?
+
+247
+00:11:33.280 --> 00:11:35.280
+Obrigadão por estar comigo mais uma aula.
+
+248
+00:11:35.280 --> 00:11:36.280
+Até a próxima aula.
+
+249
+00:11:36.280 --> 00:11:37.280
+Abração.
+
+250
+00:11:37.280 --> 00:11:38.280
+Valeu.
+

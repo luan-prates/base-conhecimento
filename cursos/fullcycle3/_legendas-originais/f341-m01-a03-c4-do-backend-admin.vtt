@@ -1,0 +1,294 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.880
+Então, pessoal, agora a gente vai entender um pouco, com mais detalhes, sobre esse nosso
+
+2
+00:00:05.880 --> 00:00:07.120
+back-end admin.
+
+3
+00:00:07.120 --> 00:00:13.080
+Então, a gente pode olhar aqui, esse é o nosso C4, o diagrama C4 de todo o nosso sistema,
+
+4
+00:00:13.080 --> 00:00:18.640
+e o C4 tem essa característica, que você pode dar um zoom em componentes específicos
+
+5
+00:00:18.640 --> 00:00:19.640
+e ver mais detalhes.
+
+6
+00:00:19.640 --> 00:00:24.120
+Então, é como se a gente estivesse agora, vindo aqui, e dando um zoom no nosso back-end
+
+7
+00:00:24.120 --> 00:00:26.600
+admin do catálogo de vídeos, tá bom?
+
+8
+00:00:26.600 --> 00:00:31.000
+E eu tenho um outro diagrama aqui dele, com mais detalhes, então você percebe aqui, que
+
+9
+00:00:31.000 --> 00:00:36.440
+a gente tem o CodeFlix, o nosso sistema, o grande sistema, digamos assim, e dentro dele
+
+10
+00:00:36.440 --> 00:00:41.440
+a gente tem aqui, olha só, o back-end, o admin catálogo de vídeos, que a gente vai
+
+11
+00:00:41.440 --> 00:00:45.840
+implementar, e todos os detalhes também, todos os componentes que interagem com ele
+
+12
+00:00:45.840 --> 00:00:46.840
+de certa forma.
+
+13
+00:00:46.840 --> 00:00:50.200
+Então, aqui a gente tem o nosso front-end, que é a aplicação que o nosso administrador,
+
+14
+00:00:50.200 --> 00:00:55.120
+por exemplo, estaria utilizando, a gente vai ter também o nosso encoder de vídeos, que
+
+15
+00:00:55.120 --> 00:01:00.400
+vai ser responsável justamente por receber um novo vídeo, um arquivo cru de vídeo,
+
+16
+00:01:00.400 --> 00:01:06.040
+por exemplo, mp4, e codificar esse arquivo para mpeg-, que é um formato específico
+
+17
+00:01:06.040 --> 00:01:07.040
+para streaming.
+
+18
+00:01:07.040 --> 00:01:10.680
+Esse formato quebra o seu vídeo em vários segmentos, então esse seu vídeo, ao invés
+
+19
+00:01:10.680 --> 00:01:15.320
+de ser um grande arquivo, ele vira vários e vários pequenos arquivos, o que facilita
+
+20
+00:01:15.320 --> 00:01:19.520
+com que você possa fazer um streaming daquele, por exemplo, para o seu cliente, através
+
+21
+00:01:19.520 --> 00:01:21.160
+do navegador, tá bom?
+
+22
+00:01:21.160 --> 00:01:26.080
+Então, a ideia é que esse nosso front-end vai fazer uma requisição HTTP, por exemplo,
+
+23
+00:01:26.080 --> 00:01:29.000
+aqui para a nossa aplicação, beleza?
+
+24
+00:01:29.000 --> 00:01:34.640
+E a grande maioria das operações são operações crudes mesmo, pensa em criar uma nova categoria,
+
+25
+00:01:34.640 --> 00:01:40.600
+ou criar um novo cast member, um novo ator, atriz, o elenco de um certo vídeo, criar
+
+26
+00:01:40.600 --> 00:01:45.840
+o próprio novo vídeo, e aí coisas como editar, buscar, ler, filtrar, tudo isso também
+
+27
+00:01:45.840 --> 00:01:49.240
+são operações que a gente vai poder fazer através dessa API.
+
+28
+00:01:49.480 --> 00:01:52.000
+Então, ela vai ser uma API REST, tá bom?
+
+29
+00:01:52.000 --> 00:01:56.200
+Utilizando esses padrões, e uma funcionalidade específica dela é justamente que quando
+
+30
+00:01:56.200 --> 00:02:00.360
+um novo vídeo é cadastrado, a gente vai gerar um novo evento, que vai ser enviado
+
+31
+00:02:00.360 --> 00:02:05.520
+para essa fila que tá aqui, o Videos Converted, desculpa, o Videos New, perfeito?
+
+32
+00:02:05.520 --> 00:02:08.920
+Então eu vou dizer, olha, o novo vídeo foi criado, esse evento é enviado para essa
+
+33
+00:02:08.920 --> 00:02:13.040
+fila e é consumida pelo nosso encoder de vídeos.
+
+34
+00:02:13.040 --> 00:02:17.080
+Então ele recebendo esse novo evento, sabendo que, olha, o novo vídeo foi criado, ele
+
+35
+00:02:17.080 --> 00:02:21.760
+vai começar a fazer a codificação desse vídeo de maneira assíncrona, e quando essa
+
+36
+00:02:21.760 --> 00:02:26.280
+codificação é terminada, esse mesmo sistema, o encoder de vídeos, que a gente não tá
+
+37
+00:02:26.280 --> 00:02:27.560
+implementando aqui, beleza?
+
+38
+00:02:27.560 --> 00:02:31.400
+Esse sistema é como se já existisse, é um serviço que já existe, ele vai mais uma
+
+39
+00:02:31.400 --> 00:02:36.520
+vez enviar para a nossa fila, só que agora o evento de Video Converted, ou seja, eu terminei
+
+40
+00:02:36.520 --> 00:02:38.280
+de converter esse vídeo.
+
+41
+00:02:38.280 --> 00:02:41.520
+E aí sim a nossa aplicação pode então, por exemplo, dizer que aquele vídeo está
+
+42
+00:02:41.520 --> 00:02:45.240
+disponível para ser assistido através de um streaming.
+
+43
+00:02:45.240 --> 00:02:48.560
+E aí a gente tem outros componentes aqui, a gente vê, por exemplo, que o nosso sistema
+
+44
+00:02:48.560 --> 00:02:54.480
+principal, ele vai interagir via SQL, claro, com o banco de dados MySQL, que vai ser justamente
+
+45
+00:02:54.480 --> 00:02:57.480
+o banco que vai armazenar os dados do nosso catálogo.
+
+46
+00:02:57.480 --> 00:03:02.200
+Ou seja, os títulos do vídeo, quem é o elenco do vídeo, quais são as categorias
+
+47
+00:03:02.200 --> 00:03:06.200
+que a gente tem, quais são os gêneros que a gente tem, ou seja, todos esses dados que
+
+48
+00:03:06.200 --> 00:03:10.080
+fazem parte da nossa aplicação, do nosso domínio, vão estar sendo armazenados nesse
+
+49
+00:03:10.080 --> 00:03:12.280
+banco de dados MySQL.
+
+50
+00:03:12.280 --> 00:03:16.360
+E a gente também tem aqui um outro componente, que é o nosso bucket de vídeos, que nesse
+
+51
+00:03:16.360 --> 00:03:20.960
+caso a gente vai utilizar o Google Cloud Storage, mas eu quero ressaltar um ponto que eu falei
+
+52
+00:03:20.960 --> 00:03:25.480
+lá na introdução, que o Google Cloud Storage, ele é um detalhe, a gente poderia estar utilizando
+
+53
+00:03:25.480 --> 00:03:30.720
+qualquer outro serviço de bucket de armazenamento online, nesse caso, no curso aqui, a gente
+
+54
+00:03:30.720 --> 00:03:34.600
+vai utilizar o Google Cloud, mas você vai ver que quando a gente chegar nessa etapa,
+
+55
+00:03:34.600 --> 00:03:38.920
+a gente vai construir o nosso sistema de uma maneira que não faça tanta diferença se
+
+56
+00:03:38.920 --> 00:03:42.880
+eu estou utilizando o Google Cloud, ou se eu quero só colocar um novo componente aqui
+
+57
+00:03:42.880 --> 00:03:47.480
+e utilizar, na verdade, a AWS, porque a gente vai criar interfaces bem definidas para interagir
+
+58
+00:03:47.480 --> 00:03:53.560
+com esse provedor, e isso faz com que a nossa aplicação seja, não escalável, mas que
+
+59
+00:03:53.560 --> 00:03:59.120
+ela possa ser facilmente alterada, que ela fique desacoplada a esses detalhes, como,
+
+60
+00:03:59.120 --> 00:04:01.120
+por exemplo, apenas um provider.
+
+61
+00:04:01.120 --> 00:04:04.040
+Então esse bucket que está aqui, ele vai servir para armazenar os nossos vídeos no
+
+62
+00:04:04.040 --> 00:04:09.000
+formato bruto, então quando o nosso cliente enviar um vídeo para fazer o upload de um
+
+63
+00:04:09.000 --> 00:04:12.840
+vídeo para o nosso sistema, ao invés de armazenar esse vídeo bruto no nosso banco
+
+64
+00:04:12.840 --> 00:04:16.480
+de dados, a gente vai armazenar no nosso Cloud Storage.
+
+65
+00:04:16.480 --> 00:04:21.120
+E futuramente, um outro componente que vai ser adicionado aqui, vai ser o Kafka Connect,
+
+66
+00:04:21.120 --> 00:04:25.960
+ele vai basicamente replicar esse nosso banco de dados, vai fazer uma busca nele, basicamente
+
+67
+00:04:25.960 --> 00:04:30.440
+vai copiar todos os dados dele e enviar para um outro sistema, que é o Elasticsearch,
+
+68
+00:04:30.440 --> 00:04:34.080
+que a gente viu lá no início, lá no nosso outro diagrama, tá bom?
+
+69
+00:04:34.080 --> 00:04:37.400
+Então esse aqui é um diagrama um pouco mais detalhado do nosso sistema, e agora que a
+
+70
+00:04:37.400 --> 00:04:41.400
+gente já entendeu um pouco melhor as peças e os componentes que fazem parte dele, não
+
+71
+00:04:41.400 --> 00:04:45.320
+só do CodeFlix, mas como do nosso back-end de admin do catálogo de vídeos, a gente
+
+72
+00:04:45.320 --> 00:04:49.000
+está pronto para começar a dar uma olhada nas nossas APIs, ou seja, vamos ver quais
+
+73
+00:04:49.000 --> 00:04:53.440
+são as operações que a gente vai realmente poder fazer com o nosso back-end aqui.
+

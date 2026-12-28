@@ -1,0 +1,314 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:01.500
+Saudades, beleza?
+
+2
+00:00:01.640 --> 00:00:04.900
+Continuamos a sair aqui nosso CodeFlip, nosso time do catálogo.
+
+3
+00:00:05.040 --> 00:00:08.100
+Antes da gente começar a montar o Dockerfile de produção,
+
+4
+00:00:08.240 --> 00:00:11.400
+eu quero que vocês entendam o desafio de fazer esse CI,
+
+5
+00:00:11.540 --> 00:00:13.100
+porque se fosse apenas,
+
+6
+00:00:13.240 --> 00:00:16.100
+ah, eu vou fazer ali a imagem de produção otimizada,
+
+7
+00:00:16.240 --> 00:00:20.800
+estava até muito simples o nosso desafio.
+
+8
+00:00:20.940 --> 00:00:24.200
+Mas, essa imagem de produção
+
+9
+00:00:25.600 --> 00:00:29.000
+vai envolver também a necessidade
+
+10
+00:00:29.060 --> 00:00:33.000
+de a gente criar uma pré-versão dela
+
+11
+00:00:34.300 --> 00:00:36.200
+focada em desenvolvimento,
+
+12
+00:00:36.340 --> 00:00:39.560
+ou seja, que vai instalar aquelas coisas
+
+13
+00:00:39.700 --> 00:00:41.640
+que estão ali em DevDependence,
+
+14
+00:00:41.760 --> 00:00:45.260
+porque a gente só vai conseguir rodar testes e tudo mais
+
+15
+00:00:45.400 --> 00:00:47.360
+se a gente instalar Jest
+
+16
+00:00:49.200 --> 00:00:51.460
+e as outras ferramentas que estão sendo usadas ali
+
+17
+00:00:51.600 --> 00:00:53.360
+para desenvolvimento.
+
+18
+00:00:53.500 --> 00:00:58.960
+Então, como que a gente criaria esse Dockerfile de produção?
+
+19
+00:00:59.100 --> 00:01:00.940
+Para poder atender essas necessidades?
+
+20
+00:01:01.060 --> 00:01:04.360
+A resposta está no MultistageBuild,
+
+21
+00:01:04.500 --> 00:01:07.260
+que vocês viram lá no módulo,
+
+22
+00:01:07.400 --> 00:01:09.300
+lembra lá do módulo inicial de Docker,
+
+23
+00:01:09.440 --> 00:01:12.260
+que inclusive acho que tem um desafio de projeto
+
+24
+00:01:12.400 --> 00:01:13.740
+que você tem que entregar?
+
+25
+00:01:13.860 --> 00:01:16.400
+Pois é. Então, vamos dar uma olhada
+
+26
+00:01:16.540 --> 00:01:20.060
+como que a gente vai fazer essa questão
+
+27
+00:01:20.200 --> 00:01:24.260
+que o MultistageBuild vai nos ajudar.
+
+28
+00:01:24.400 --> 00:01:27.260
+Então, vamos simular que a gente tem
+
+29
+00:01:27.820 --> 00:01:32.420
+o MultistageBuild e a gente vai trabalhar com três camadas.
+
+30
+00:01:39.400 --> 00:01:41.300
+Vamos trabalhar com três camadas.
+
+31
+00:01:41.920 --> 00:01:45.420
+A primeira camada nós vamos chamar de Development.
+
+32
+00:01:46.460 --> 00:01:49.600
+A segunda camada nós vamos chamar de Builder.
+
+33
+00:01:50.520 --> 00:01:53.260
+E a última camada vai ser a Production,
+
+34
+00:01:53.400 --> 00:01:55.500
+que vai ser a versão final
+
+35
+00:01:55.600 --> 00:02:02.560
+que vai rodar em produção definitivamente.
+
+36
+00:02:02.700 --> 00:02:07.840
+Então, nós temos esse MultistageBuild aqui.
+
+37
+00:02:07.960 --> 00:02:11.560
+Deixa eu até colocar isso aqui depois
+
+38
+00:02:14.240 --> 00:02:17.440
+para eu saber exatamente o que eu estou falando de MultistageBuild.
+
+39
+00:02:17.440 --> 00:02:21.780
+Então, a princípio, o legal de MultistageBuild
+
+40
+00:02:21.900 --> 00:02:26.840
+é que eu posso compilar a imagem até um determinado step.
+
+41
+00:02:26.980 --> 00:02:32.300
+Então, eu posso inicialmente compilar ela apenas aqui nessa etapa.
+
+42
+00:02:34.700 --> 00:02:39.980
+Ela já está gerada, roda os testes e depois eu continuo.
+
+43
+00:02:40.100 --> 00:02:41.740
+Então, isso aqui vai ser bem legal,
+
+44
+00:02:41.880 --> 00:02:46.180
+porque eu vou ter a opção de compilar a imagem
+
+45
+00:02:46.440 --> 00:02:50.320
+porque eu já vou aliar toda essa necessidade
+
+46
+00:02:50.440 --> 00:02:53.040
+de ter uma versão para desenvolvimento,
+
+47
+00:02:53.680 --> 00:02:57.240
+já poder rodar os testes e depois, de forma otimizada,
+
+48
+00:02:57.380 --> 00:02:58.920
+porque isso aqui já vai estar gerado,
+
+49
+00:02:59.840 --> 00:03:02.340
+eu vou para o Builder. E por que eu tenho esse Builder?
+
+50
+00:03:02.480 --> 00:03:06.440
+Porque aqui nós vamos produzir a pasta de Ist
+
+51
+00:03:07.880 --> 00:03:11.280
+e a NodeModules para a produção.
+
+52
+00:03:13.620 --> 00:03:15.680
+E às vezes, no meio aqui da instalação,
+
+53
+00:03:15.780 --> 00:03:17.280
+outros pacotes são baixados,
+
+54
+00:03:17.420 --> 00:03:21.180
+um monte de outras coisas são baixadas ali que não são necessárias,
+
+55
+00:03:21.820 --> 00:03:26.180
+aí eu apenas pego a pasta de Ist e a NodeModules
+
+56
+00:03:26.320 --> 00:03:28.180
+e copio aqui para a produção.
+
+57
+00:03:28.680 --> 00:03:31.740
+Então, eu descarto todo o lixo que tinha em Builder
+
+58
+00:03:32.180 --> 00:03:35.020
+e tudo que não é necessário em development.
+
+59
+00:03:35.140 --> 00:03:37.620
+Então, a gente alia todo esse processo aí.
+
+60
+00:03:37.840 --> 00:03:39.820
+Então, nós vamos trabalhar com três etapas.
+
+61
+00:03:39.940 --> 00:03:42.020
+O entendimento disso aqui é muito importante.
+
+62
+00:03:43.020 --> 00:03:47.020
+Se a gente gerasse apenas somente
+
+63
+00:03:48.960 --> 00:03:54.160
+a produção direto ou Builder e Production,
+
+64
+00:03:55.760 --> 00:03:58.860
+aí eu teria que ter uma execução,
+
+65
+00:03:59.680 --> 00:04:02.180
+dar de desenvolvimento para poder rodar os testes,
+
+66
+00:04:02.320 --> 00:04:04.880
+aí eu teria que rodar de produção.
+
+67
+00:04:05.020 --> 00:04:08.760
+Ele não iria otimizar ali o cache
+
+68
+00:04:09.760 --> 00:04:12.660
+e é justamente o que a gente está fazendo aqui.
+
+69
+00:04:12.800 --> 00:04:14.900
+Colocando dentro desse Dockerfile,
+
+70
+00:04:15.020 --> 00:04:18.360
+a gente está aproveitando muito as camadas do Docker
+
+71
+00:04:18.500 --> 00:04:21.700
+para poder entregar o nosso artefato mais rápido.
+
+72
+00:04:21.820 --> 00:04:24.600
+Quanto mais rápido a gente produzir, vai ser melhor.
+
+73
+00:04:25.220 --> 00:04:27.220
+Então, eu queria esclarecer isso aqui,
+
+74
+00:04:27.620 --> 00:04:30.760
+porque agora vocês já têm ideia do que vai ser feito na próxima aula,
+
+75
+00:04:30.900 --> 00:04:32.660
+quando eu começar a montar o Dockerfile,
+
+76
+00:04:33.360 --> 00:04:34.660
+é ficar muito mais claro.
+
+77
+00:04:35.020 --> 00:04:36.660
+Então, vamos evoluir nossa saga.
+
+78
+00:04:36.800 --> 00:04:38.460
+É isso aí e até a próxima.
+

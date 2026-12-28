@@ -1,0 +1,558 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.600
+Olá, seja muito bem-vindo a mais uma aula aqui do nosso curso e nessa aula nós continuaremos
+
+2
+00:00:04.600 --> 00:00:09.820
+com o nosso Search Category Test, porém agora testando a ordenação da lista de
+
+3
+00:00:09.820 --> 00:00:15.500
+categorias retornada pela nossa API, pelo nosso endpoint. Vamos lá, vamos criar um
+
+4
+00:00:15.500 --> 00:00:22.380
+novo método, novamente o método assíncrono, perfeito, o nome do método será bem
+
+5
+00:00:22.380 --> 00:00:25.800
+similar ao método que nós criamos lá no anterior, porém aqui nós queremos uma
+
+6
+00:00:25.800 --> 00:00:34.440
+lista ordenada, então return orderedList, beleza, vamos utilizar aqui o theory e o
+
+7
+00:00:34.440 --> 00:00:41.120
+trait, só que agora o displayName, ele deve referenciar o nome desse método que
+
+8
+00:00:41.120 --> 00:00:44.920
+nós estamos criando, opa, apertei no botão errado aqui, apertei na tecla
+
+9
+00:00:44.920 --> 00:00:52.200
+errada, vamos voltar, beleza, deixa eu ajustar, perfeito, o trait permanece igual, nós
+
+10
+00:00:52.200 --> 00:00:55.560
+podemos aqui também copiar essas três primeiras linhas de código, onde nós
+
+11
+00:00:55.560 --> 00:01:00.560
+estamos obtendo o ServiceProvider, o Mediator e o ElasticClient, e agora nós
+
+12
+00:01:00.560 --> 00:01:04.640
+não precisamos dessa lista de categorias aqui, dessa lista de nomes, porque não
+
+13
+00:01:04.640 --> 00:01:08.920
+nos interessa os nomes, né, nos interessa simplesmente a ordenação dos itens,
+
+14
+00:01:08.920 --> 00:01:13.120
+então nós faremos o seguinte, nós já vamos criar direto a nossa lista de
+
+15
+00:01:13.120 --> 00:01:17.680
+exemplos, chamando a nossa feature GetCategoryModelList e chamando a
+
+16
+00:01:17.680 --> 00:01:23.040
+sobrecarga do método que espera um inteiro, né, a quantidade de itens nessa
+
+17
+00:01:23.040 --> 00:01:27.080
+lista, nós vamos deixar aqui em branco, porque dessa forma ele considerará 10
+
+18
+00:01:27.080 --> 00:01:33.440
+itens nessa lista, tá, perfeito, nós vamos agora fazer a inserção desses
+
+19
+00:01:33.440 --> 00:01:38.320
+itens, né, no ElasticSearch, novamente nós vamos copiar essas duas linhas de
+
+20
+00:01:38.320 --> 00:01:43.520
+código aqui, que faz a indexação e depois que faz o refresh de todos os índices,
+
+21
+00:01:43.520 --> 00:01:50.440
+perfeito, agora nós vamos instanciar o nosso input, que é o newSearchCategoryInput,
+
+22
+00:01:50.440 --> 00:01:55.560
+o page nós vamos colocar página 1, para todos os itens nós vamos retornar
+
+23
+00:01:55.560 --> 00:01:59.560
+simplesmente a página 1, nós vamos ter um perPage aqui igual a
+
+24
+00:01:59.560 --> 00:02:05.080
+examplesCount, o que nós estamos fazendo aqui é garantindo que sempre todos os
+
+25
+00:02:05.080 --> 00:02:08.080
+itens retornados estarão na primeira página, tá, nós colocamos a quantidade
+
+26
+00:02:08.080 --> 00:02:15.640
+total de itens aqui no perPage, ótimo, o search, ele não nos interessa, então nós
+
+27
+00:02:15.640 --> 00:02:19.240
+vamos deixar em branco, dessa forma nós precisamos receber todos os itens que
+
+28
+00:02:19.240 --> 00:02:23.160
+foram passados no ElasticSearch, porém o orderBy aqui ele é importante, nós vamos
+
+29
+00:02:23.160 --> 00:02:28.120
+receber ele como parâmetro, ele vai vir do nosso inlineData,
+
+30
+00:02:28.120 --> 00:02:35.040
+então nós teremos aqui o orderBy, nós teremos aqui também o direction, a direção da
+
+31
+00:02:35.040 --> 00:02:44.880
+ordenação, tá, direction, beleza, orderBy é orderBy e o order seria a nossa
+
+32
+00:02:44.880 --> 00:02:52.120
+direção, deixa eu ver, order, isso, nós teremos aqui uma condição, né, como nós estamos
+
+33
+00:02:52.120 --> 00:02:55.560
+trabalhando como uma string, nós esperamos uma string do nosso inlineData,
+
+34
+00:02:55.560 --> 00:03:02.120
+nós precisamos verificar se essa string é igual a ASCII, se for igual a ASCII, nós
+
+35
+00:03:02.120 --> 00:03:10.040
+teremos aqui um searchOrder, vamos importar o using, ascendente, caso contrário
+
+36
+00:03:10.040 --> 00:03:16.440
+descendente, perfeito, dessa forma nós já podemos aqui chamar o nosso output, na
+
+37
+00:03:16.440 --> 00:03:21.520
+verdade, chamar o nosso mediator e receber essa informação, receber o
+
+38
+00:03:21.520 --> 00:03:26.400
+retorno da chamada do useCase nessa variável output, tá, então vamos colocar
+
+39
+00:03:26.400 --> 00:03:34.360
+aqui await, mediator, send, input, beleza, e nós vamos verificar o seguinte, nós
+
+40
+00:03:34.360 --> 00:03:37.920
+vamos verificar que o nosso output ele não pode ser nulo, nós vamos verificar
+
+41
+00:03:37.920 --> 00:03:44.640
+também que os nossos itens, eles não podem ser nulos, então should not be nul,
+
+42
+00:03:44.640 --> 00:03:51.000
+not be nul, beleza, vamos até copiar, né, nós podemos copiar
+
+43
+00:03:51.000 --> 00:03:57.040
+esses caras aqui, vamos verificar aqui, o currentPage, ele deve ser igual ao
+
+44
+00:03:57.040 --> 00:04:03.600
+inputPage, que no caso vai ser sempre 1, o perPage vai ser sempre igual ao input
+
+45
+00:04:04.000 --> 00:04:10.520
+perPage, a quantidade total de itens vai ser sempre igual a examplesCount,
+
+46
+00:04:10.520 --> 00:04:16.320
+beleza, e a quantidade total, na verdade, a quantidade de itens dentro da lista
+
+47
+00:04:16.320 --> 00:04:20.680
+items deve ser igual também a examplesCount, uma vez que nós não estamos
+
+48
+00:04:20.680 --> 00:04:28.280
+filtrando, tá, e nós precisamos também verificar se as propriedades, né, as
+
+49
+00:04:28.280 --> 00:04:32.200
+propriedades de cada um dos itens dessa lista estão corretas, então por isso que
+
+50
+00:04:32.200 --> 00:04:37.840
+nós precisamos aqui, do método anterior, e é isso, porém, nós precisamos aqui de uma
+
+51
+00:04:37.840 --> 00:04:41.960
+verificação um pouco diferente, né, é que nós estamos percorrendo o output
+
+52
+00:04:41.960 --> 00:04:47.160
+items, e nós estamos verificando se existe um cara aqui dentro do examples
+
+53
+00:04:47.160 --> 00:04:51.560
+com o mesmo ID, para que depois a gente faça a verificação, porém aqui nós
+
+54
+00:04:51.560 --> 00:04:57.520
+precisamos de verificar se essa lista de items, ela está na ordem correta, na ordem
+
+55
+00:04:57.520 --> 00:05:03.920
+que nós esperamos, então para isso, nós faremos o seguinte, nós vamos ter aqui um
+
+56
+00:05:03.920 --> 00:05:10.240
+expected list, vamos fazer um expected list aqui, e nós teremos um método na
+
+57
+00:05:10.240 --> 00:05:17.800
+nossa fixture chamada cloneCategoriesListOrdered, e nós vamos passar
+
+58
+00:05:17.800 --> 00:05:24.200
+aqui dentro o orderBy e o direction, e por que nós faremos isso? Na verdade, nós
+
+59
+00:05:24.200 --> 00:05:28.320
+precisamos de um outro item aqui, que seria a lista de exemplos, tá, esse método
+
+60
+00:05:28.320 --> 00:05:33.080
+é responsável por, como o próprio nome diz, por clonar a lista de exemplos que
+
+61
+00:05:33.080 --> 00:05:37.880
+nós vamos passar aqui como parâmetro, e colocar ela ordenada pelo campo
+
+62
+00:05:37.880 --> 00:05:42.800
+orderBy, na direção especificada, tá, nós vamos fazer essa ordenação aqui nos
+
+63
+00:05:42.800 --> 00:05:49.320
+nossos testes, porque nós esperamos que os itens retornados pela nossa API sejam
+
+64
+00:05:49.320 --> 00:05:53.840
+exatamente na mesma ordem que nós clonamos essa lista aqui, é uma forma de
+
+65
+00:05:53.840 --> 00:05:58.280
+nós garantirmos que de fato os itens estão ordenados, beleza, e aqui, então ao
+
+66
+00:05:58.280 --> 00:06:02.760
+invés de nós termos esse expected, dessa forma, nós faremos o seguinte, nós vamos
+
+67
+00:06:02.760 --> 00:06:08.040
+alterar esse forIt por um for tradicional, onde nós teremos aqui um inteiro que
+
+68
+00:06:08.040 --> 00:06:13.360
+será o nosso índice, ou vou colocar aqui como i, só para ficar um pouco mais
+
+69
+00:06:13.360 --> 00:06:17.560
+simples, esse i deve ser menor do que
+
+70
+00:06:17.560 --> 00:06:23.560
+outputItemsCount, e nós vamos incrementar ele aqui agora, né, e agora nós
+
+71
+00:06:23.560 --> 00:06:28.360
+vamos definir aqui a variável outputItem, e esse outputItem, ele é igual a
+
+72
+00:06:28.360 --> 00:06:33.800
+outputItems no índice i, e o expected agora, ele também vai ser o
+
+73
+00:06:33.800 --> 00:06:39.080
+examples no índice i, nós não precisamos fazer mais essa busca, o item no nosso
+
+74
+00:06:39.080 --> 00:06:43.680
+outputItems no índice i, deve ser exatamente o mesmo item no nosso
+
+75
+00:06:43.680 --> 00:06:48.600
+examples também no índice i, dessa forma nós garantimos que tudo está ordenado, e
+
+76
+00:06:48.600 --> 00:06:53.080
+aqui nós podemos adicionar uma outra verificação, que é o próprio id, o id
+
+77
+00:06:53.080 --> 00:07:01.040
+deve ser igual ao expectedId, vamos colocar esse carinha aqui, nós não
+
+78
+00:07:01.040 --> 00:07:04.600
+precisamos, na verdade, nós já estamos garantindo aqui que esse cara não é
+
+79
+00:07:04.600 --> 00:07:09.880
+nulo, através do acesso via índice, se nós não tivermos esse índice dentro da
+
+80
+00:07:09.880 --> 00:07:14.080
+nossa lista, dentro do nosso array, nós teremos uma exceção do tipo indexOutOfRange
+
+81
+00:07:14.080 --> 00:07:19.000
+eu acho, beleza, vamos implementar esse método aqui, vamos verificar se o
+
+82
+00:07:19.000 --> 00:07:24.360
+Visual Studio nos ajuda com esse cara, beleza, vamos navegar até ele, e ele
+
+83
+00:07:24.360 --> 00:07:28.320
+implementou dentro do nosso searchCategoryTestPicture, beleza, e aqui está, nós
+
+84
+00:07:28.320 --> 00:07:33.000
+recebemos a nossa lista de exemplo, nós temos o nosso orderBy e o nosso
+
+85
+00:07:33.000 --> 00:07:36.880
+direction, nós vamos colocar como público, e
+
+86
+00:07:36.880 --> 00:07:40.960
+aqui nós vamos retornar uma lista, vamos colocar um ilist aqui, um ilist de
+
+87
+00:07:40.960 --> 00:07:45.200
+categoria model, e aqui nós temos um método um pouquinho mais complicado de
+
+88
+00:07:45.200 --> 00:07:48.680
+implementar, porém que nós implementamos lá no curso da admin, tá, então, para
+
+89
+00:07:48.680 --> 00:07:52.800
+facilitar um pouco aqui, é um método, na verdade, com algumas linhas de
+
+90
+00:07:52.800 --> 00:07:56.920
+código, porém que não é tão difícil de entender, porque, no fundo, o que ele
+
+91
+00:07:56.920 --> 00:08:01.480
+faz é ordenar de acordo com os parâmetros que nós estamos recebendo,
+
+92
+00:08:01.480 --> 00:08:05.960
+aqui nós vamos colocar categoria list como sendo o nome do parâmetro, tá, vamos
+
+93
+00:08:05.960 --> 00:08:10.760
+mudar aqui, nós temos aqui, na verdade, esse direction
+
+94
+00:08:10.760 --> 00:08:14.920
+aqui, ele pode ser do tipo searchOrder, tá, para facilitar um pouco, e aqui nós
+
+95
+00:08:14.920 --> 00:08:18.360
+vamos voltar no categoria test, e ao invés de nós passarmos direction dessa
+
+96
+00:08:18.360 --> 00:08:23.280
+forma, nós vamos passar input.order, que já é exatamente do tipo
+
+97
+00:08:23.280 --> 00:08:26.840
+searchOrder, o que nós estamos fazendo aqui é o seguinte, nós estamos criando a
+
+98
+00:08:26.840 --> 00:08:31.720
+nossa lista clone, a partir do categoria list, tá, e aí nós estamos criando uma
+
+99
+00:08:31.720 --> 00:08:36.720
+switch expression baseado no orderByToLower, para que a gente consiga
+
+100
+00:08:36.720 --> 00:08:41.520
+fazer a verificação aqui, tudo em letras minúsculas, e a direção da ordenação,
+
+101
+00:08:41.520 --> 00:08:45.520
+então, quando for name, quando o usuário quiser ordenar por nome, e quiser em
+
+102
+00:08:45.520 --> 00:08:49.880
+ordem ascendente, nós esperamos que a lista esteja ordenada, primeiramente, por
+
+103
+00:08:49.880 --> 00:08:54.360
+nome, então por ID, a mesma implementação que nós fizemos também lá no admin,
+
+104
+00:08:54.360 --> 00:08:59.520
+nós temos aqui o name em ordem descendente, e aqui, tanto o nome, quanto o ID, eles
+
+105
+00:08:59.520 --> 00:09:03.920
+devem estar em ordem descendente, tá, primeiro por nome, depois pelo ID, para o
+
+106
+00:09:03.920 --> 00:09:08.200
+caso do ID, nós vamos ordenar simplesmente pelo ID, em ordem ascendente, e
+
+107
+00:09:08.200 --> 00:09:11.680
+também em ordem descendente, e nós temos também a ordenação por data de criação,
+
+108
+00:09:12.160 --> 00:09:17.040
+também por ordem ascendente e descendente, caso o usuário não especifique nada, ou
+
+109
+00:09:17.040 --> 00:09:21.440
+caso esses parâmetros aqui não sejam válidos, não estejam nessa lista de itens,
+
+110
+00:09:21.440 --> 00:09:26.400
+não seja nem na name, nem ID, nem createdAt, nós vamos passar aqui uma ordenação
+
+111
+00:09:26.400 --> 00:09:30.960
+padrão, que será por nome, e depois por ID, tá, foi uma decisão de projeto, ao
+
+112
+00:09:30.960 --> 00:09:34.520
+invés de lançar uma exceção, nós simplesmente enviamos a lista ordenada
+
+113
+00:09:34.520 --> 00:09:39.040
+por nome e por ID, beleza, já temos esse método implementado, então, nós já
+
+114
+00:09:39.040 --> 00:09:44.320
+temos tudo que nós precisamos, tá, em seguida, nós verificamos se a nossa
+
+115
+00:09:44.320 --> 00:09:47.760
+lista aqui, retornada no nosso OutputItems, ela está exatamente igual à
+
+116
+00:09:47.760 --> 00:09:50.760
+ExpectedList, porém, provavelmente, você percebeu que nós referenciamos
+
+117
+00:09:50.760 --> 00:09:54.400
+errado aqui, né, nós pegamos o nosso Expected a partir da lista de exemplos,
+
+118
+00:09:54.400 --> 00:09:58.880
+mas não, nós temos que pegar a partir da lista ExpectedLists, que é de fato a
+
+119
+00:09:58.880 --> 00:10:03.560
+lista que está ordenada de acordo com os parâmetros passados aqui no
+
+120
+00:10:03.560 --> 00:10:07.640
+nosso InlineData, e nós não definimos o nosso InlineData, né, então, agora chegou a
+
+121
+00:10:07.640 --> 00:10:12.520
+hora de nós criarmos ele, o InlineData, e nós teremos aqui alguns exemplos, na
+
+122
+00:10:12.520 --> 00:10:16.440
+verdade, nós teremos cada uma das condições, né, nós teremos aqui name, em
+
+123
+00:10:16.440 --> 00:10:21.080
+ordem ascendente, nós teremos o mesmo cara em ordem descendente,
+
+124
+00:10:21.080 --> 00:10:27.760
+agora deixa eu duplicar essas duas linhas de código aqui, e trocar name por ID, e
+
+125
+00:10:27.760 --> 00:10:36.600
+agora trocar name por createdAt, perfeito, e por fim, nós teremos um
+
+126
+00:10:36.600 --> 00:10:41.320
+caso aqui, onde nós não vamos informar o nome do campo, por exemplo, mas nós
+
+127
+00:10:41.320 --> 00:10:45.480
+vamos deixar aqui como descendente, tá, então, esse aqui vai ser o caso defull,
+
+128
+00:10:45.480 --> 00:10:49.000
+que apesar de nós colocarmos descendente aqui, não vai dar um match naquela
+
+129
+00:10:49.000 --> 00:10:53.520
+switch expression, e ele vai mandar ordenado por nome e por ID em ordem
+
+130
+00:10:53.520 --> 00:10:57.080
+ascendente, e é isso, esses daqui são os dois cenários de teste que eu acho
+
+131
+00:10:57.080 --> 00:11:01.680
+importantes para nós utilizarmos, como o searchCategoryInput é muito simples,
+
+132
+00:11:01.680 --> 00:11:06.520
+ele não tem validação, nós não precisamos testar um cenário de erro, tá, o único
+
+133
+00:11:06.520 --> 00:11:10.120
+erro que vai acontecer é se o usuário tentar enviar algum campo, que deveria ser
+
+134
+00:11:10.120 --> 00:11:14.520
+um inteiro, por exemplo, e ele enviar uma string, mas esse tipo de validação
+
+135
+00:11:14.520 --> 00:11:18.680
+acontece pelo próprio AspNet, então nós não precisamos nos preocupar com isso,
+
+136
+00:11:18.680 --> 00:11:22.360
+ele próprio valida no momento da desserialização, e já envia uma mensagem
+
+137
+00:11:22.360 --> 00:11:26.720
+de erro, e é isso, agora nós estamos de fato prontos para implementarmos um
+
+138
+00:11:26.720 --> 00:11:30.360
+método searchCategory lá no nosso repositório, espero que você esteja
+
+139
+00:11:30.360 --> 00:11:34.520
+animado, vejo você na nossa próxima aula.
+

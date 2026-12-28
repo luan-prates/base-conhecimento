@@ -1,0 +1,45 @@
+---
+tipo: aula
+curso: "Full Cycle 3.0"
+disciplina: "Microsserviço: API do Catálogo com TypeScript ( Back-end )"
+modulo: "Castmembers"
+aula: 2
+titulo: "Camada infraestrutura - Cast Member"
+duracao: "10:06"
+status: transcrita
+conteudo_id: 14811
+video_id: "8cabb24d-2292-4b02-9334-d2a65abd817d"
+temas: []
+---
+
+# Camada infraestrutura - Cast Member
+
+[Full Cycle 3.0](../../00-full-cycle-3.md) › [Microsserviço: API do Catálogo com TypeScript ( Back-end )](../f345-microsservico-api-do-catalogo-com-typescript.md) › [Castmembers](f345-m07-castmembers.md)
+
+← [Camada domínio - Cast Member](../m07-castmembers/f345-m07-a01-camada-dominio-cast-member.md) · [Camada aplicação - Cast Member](../m07-castmembers/f345-m07-a03-camada-aplicacao-cast-member.md) →
+
+## Transcrição
+
+**[00:00]** Salve, belezas! Continuamos a passar aqui a nossa API do catálogo. Agora vamos para a camada de infraestrutura de Cast Member. Vai ser muito parecido com o que a gente fez em relação à categoria, mas a gente tem que sempre lembrar a partir de agora, toda vez que acrescentam-se campos novos, de criar o mapeamento desses campos com Elasticsearch, porque depois a gente pode ter surpresas na hora de fazer essa busca, mas em essência vai ser a mesma coisa que a gente já viu. Então bora ver essa parte implementada aqui. Então eu tenho aqui a implementação da parte em memória. diferente lado de categoria, vou pegar aqui category em memory repository, a gente não tem que implementar nada porque ele não tem busca, agora no caso do cast member sim, né, então quando eu estou aplicando o filtro em memória, primeiro eu vou aplicar o scope, se eu não tiver filtro retorno os dados aplicado o scope e às vezes eu não tenho no scope para ser aplicado, depois eu acrescento o filtro. Então eu criei essa variávelzinha com esses itens modificados, então pronto. Não tenho nenhuma outra coisa que ia ser feita e tem os testes também em relação a isso, que já estão aqui fazendo filtro por tipo, filtro por name e tudo mais.
+
+**[01:32]** Já na parte aqui do repositório com o Elasticsearch, então nós vamos ter um novo campo que é o Cast Member Name e o Cast Member Type. Então esses dois campos tem que estar mapeados aqui no nosso mapeamento. Eu acrescentei esses dois carinhas aqui. O restante vão ser iguais. Ele vai usar o que mais aqui? DeletedAt está sendo reusado. Inclusive o DeletedAt eu vou até aproveitar para passar ele aqui. É uma boa oportunidade que eu não olhei isso. Porque o deleted at é uma data. Não tinha passado isso, mas da forma que é armazenado ali, ele já subentende. Tá? Então, fica acrescentado aqui embaixo também. O type não confundir o cast member type com type.
+
+**[02:22]** Apesar dos nomes serem parecidos, é importante ter essa diferenciação. O Cast Member Type vai ser uma informação que não precisa ser indexada de forma complexa, tem nada demais nela, então vai como um inteiro ali e já está de bom tamanho. Então, se o meu documento é dessa forma, aí na hora que eu vou converter para a entidade, a gente pega lá o ID, aí o Cast Member Type, aí vem o Type que já está sendo construído aqui com o objeto de valor passado para cá. Aí tem a validação também se acontecer qualquer coisa errada, na hora de converter é só passar as informações. Aqui para baixo não tem nenhuma grande mudança, e até fica aqui uma forma da gente até organizar isso de uma forma melhor, poderia criar um repositório base, a gente poderia ter um base Elasticsearch repository, porque principalmente nesse microserviço aqui os repositórios vão ser bem parecidos.
+
+**[03:27]** E aí eu poderia reduzir mais código ainda, isso aí seriam outras melhorias, quantas a gente não poderia fazer no final das contas. No caso do type, sempre lembrar que a gente tem um type aqui em cima, iCastMember, todos os documentos, acho que agora fica bem claro, né, que todos os documentos ficam presentes no mesmo índice. Então, o exemplo do search, na verdade, o search, pensando como a gente fez lá com o SQLizing, com o Elasticsearch aqui seria bem mais simples. Então, eu recebo o search params, eu tenho o offset de onde que eu vou começar e o limite que é o per page, que eu já fiz essa conversão aqui. Então eu tenho a minha query inicial que vai pesquisar somente os registros que forem do tipo cast member.
+
+**[04:18]** Aí eu vou ver se tem o filtro, ah, eu tenho o nome, então eu acrescento lá no must must eu já tenho um must ali, acrescento no caso para poder fazer a busca igual como se fosse um Rlike name like se eu quisesse fazer por exemplo lá no MySQL eu faria aqui por exemplo Stallone faria dessa forma mas no caso é Stallone, né? Dessa forma. Mas no caso, como a gente tá, e aqui é um dado importante, porque a gente tá fazendo essa pesquisa dessa forma, o campo é keyword, tá? Se for text, ele não vai aceitar esse wildcard aqui. Depois a gente vai conversar disso lá no vídeo.
+
+**[05:06]** Mas olha só como que é esse wirelike. Eu estou colocando asterisco no começo e no final. O termo que eu vou pesquisar. Eu posso falar se é case sensitive ou insensitive. Então como eu estou colocando case insensitive. Se eu tiver lá armazenado estalone. E eu pesquisei minúsculo não tem problema consegui pesquisar no caso do tipo vai ser o mat mesmo que vai ser usado, aí aplica aqui o escopo, o escopo mais uma vez devido a um pouco que eu quero fazer filtros, mas considerando justamente os registros que foram excluídos. E aí na hora de montar o search, eu vou passar o from, o size, que é assim que a gente faz.
+
+**[05:53]** Aí tem o sort, caso contrário, que se eu não tiver nada, ele vai acabar aplicando aqui os registros criados. E talvez aqui, no caso, seria interessante mudar, aí isso aqui é um detalhe, eu poderia mudar para eles serem ordenados por nome, né? Acho que até seria interessante, mas isso aqui a gente deixa para uma próxima atualização, porque vamos supor que eu queira listar esses caras nesse contexto de assinantes, é bom listar por ordem alfabética, né? Mas, então eu tenho aqui o resultado, pego os hits para poder fazer a conversão e depois se aplica o Cast Member Search Result. Então, o total, que é o total de registros que eu encontrei, a gente vai paginar, tem que ser capturado dessa forma.
+
+**[06:46]** Dentro do primeiro hits tem o total. Eu até coloquei aqui a tipagem do TypeScript respondente. Vai ter o value, que é aquele long que está ali. Então tem que ter ponto value para poder pegar o valor. E aí tem a página corrente, que é baseado nas propriedades que já vieram, né? Ali. E o webpage e passa que as entidades já foram convertidas. Aí que eu tinha falado na aula anterior, quando eu fui fazer um search by criteria, eu achei interessante acrescentar o search by um genérico, porque ele já, esse cara aqui está muito bacana, ele já não valida, ele normaliza as informações, exceto pelo filtro aqui não vai ser utilizado, não tem problema utilizar, a gente está usando 90% do objeto, então eu passo os critérios e passo aqui o search params para sempre buscar com uma ordenação de uma certa forma eu poderia fazer uma outra variação aqui de permitir que esse cara não fosse obrigatório também, seria uma outra forma interessante porque talvez eu estou buscando pelo critério eu sei ali que não vão vir muitos registros, tá? Poderia ter essa variação também, mas aqui eu vou aplicar todos os critérios, agora fica fácil eu gero o carry, baseado no carry que já está aqui em cima, e aqui a gente aplica propriedades para poder fazer a busca e monta aqui embaixo, a única diferença é que estou recebendo do Sort Params ali a questão de paginação e do Sort, inclusive até do Sort a gente não
+
+**[08:32]** especificou nada aqui, poderia passar algo do tipo aqui também. E aqui todos os lugares que tem props viram search patterns. Ele faz a ordenação aqui por padrão. Um created at task, ou poderia ser pelo nome também, enfim. Apesar da gente poder trabalhar com esses critérios Colocando ordenação É mais interessante colocar no critério A combinação Ali dos filtros, né Deixar a ordenação para esse segundo parâmetro Que vai acabar sendo melhor Mas é o design Eu estou mostrando como que funciona aqui essa parte E tem aqui os scopes Enfim pessoal, então Essa parte aqui da infraestrutura é isso.
+
+**[09:28]** Os testes também já estão feitos. Os testes não têm diferenças, a não ser que tenha um campo type para poder fazer a busca. Eu vou até mostrar um pouquinho do que eu fiz aqui. Quero buscar usando o filtro name type, aquela mesma história. Faz lá o arrange com os dados. A gente poderia usar aqui o test sheet se quisesse, eu já falei bastante disso no curso anterior, aí tem outra busca que é apenas pelo type, sort, paginate, enfim, tá, então show de bola agora vamos para a última parte ali que é a parte de aplicação e a gente encerra essa parte aqui de cast members, então pessoal é isso aí e até a próxima
+
+---
+
+← [Camada domínio - Cast Member](../m07-castmembers/f345-m07-a01-camada-dominio-cast-member.md) · [Camada aplicação - Cast Member](../m07-castmembers/f345-m07-a03-camada-aplicacao-cast-member.md) →

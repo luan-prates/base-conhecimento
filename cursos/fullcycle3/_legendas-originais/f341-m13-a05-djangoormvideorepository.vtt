@@ -1,0 +1,614 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.720
+Pessoal, antes da gente efetivamente utilizar o nosso use case, na verdade, criar uma API
+
+2
+00:00:04.720 --> 00:00:08.120
+pra ele, a gente precisa completar alguns pedaços que estão faltando.
+
+3
+00:00:08.120 --> 00:00:11.040
+Um deles é o nosso Django Repository do vídeo.
+
+4
+00:00:11.040 --> 00:00:14.440
+Eu acho que esse vai ser o repositório mais difícil que a gente escreveu até agora,
+
+5
+00:00:14.440 --> 00:00:19.040
+principalmente porque, lembrando que a gente tem um repositório do nosso agregado vídeo,
+
+6
+00:00:19.040 --> 00:00:23.960
+que é responsável pela persistência dos nossos Value Objects, dos Value Objects associados
+
+7
+00:00:23.960 --> 00:00:24.960
+a ele.
+
+8
+00:00:24.960 --> 00:00:28.960
+Pra simplificar, a gente vai estar assumindo que até o momento a gente só salva a nossa
+
+9
+00:00:28.960 --> 00:00:34.640
+entidade vídeo e o Value Object que representa aquele vídeo mídia associado a ele.
+
+10
+00:00:34.640 --> 00:00:40.480
+Mas pra salvar a imagem, o banner, o trailer, é tudo igualzinho, só vai ter mais linhas
+
+11
+00:00:40.480 --> 00:00:41.480
+de código.
+
+12
+00:00:41.480 --> 00:00:44.400
+Então não acho que faça sentido a gente ficar usando o nosso tempo aqui, eu digitando
+
+13
+00:00:44.400 --> 00:00:49.640
+tudo aquilo, mas o nosso projeto completo teria sim que implementar todas essas entidades
+
+14
+00:00:49.640 --> 00:00:52.040
+associadas, a persistência delas também.
+
+15
+00:00:52.040 --> 00:00:55.480
+Então vamos primeiro começar aqui com o nosso save, tá bom?
+
+16
+00:00:55.480 --> 00:00:59.720
+O nosso save é muito parecido com os outros repositórios que a gente já fez, com os
+
+17
+00:00:59.720 --> 00:01:04.920
+detalhes só de salvar as entidades relacionadas também, no nosso caso as entidades relacionadas
+
+18
+00:01:04.920 --> 00:01:08.880
+aqui, só de gênero, categoria e Cast Member.
+
+19
+00:01:08.880 --> 00:01:13.520
+Lembrando que o nosso vídeo mídia vai ser um Value Object, e quando a gente cria um
+
+20
+00:01:13.520 --> 00:01:19.160
+novo vídeo, a gente não tem a função de já criar com um vídeo mídia associado.
+
+21
+00:01:19.160 --> 00:01:22.880
+E isso você deve estar refletindo, ou seja, isso é a nossa regra de negócio, tá bom?
+
+22
+00:01:22.880 --> 00:01:26.280
+Então a gente tem a regra de negócio de criar um vídeo, uma entidade vídeo, ela
+
+23
+00:01:26.280 --> 00:01:32.400
+nunca vai ser criada com as imagens associadas, as mídias associadas, e o nosso ORM tá só
+
+24
+00:01:32.400 --> 00:01:35.520
+seguindo essa regra de negócio, ele tá simplesmente seguindo aquilo.
+
+25
+00:01:35.520 --> 00:01:39.640
+Se a gente viesse no futuro mudar essa regra de negócio, é claro que o nosso ORM teria
+
+26
+00:01:39.640 --> 00:01:41.240
+que mudar também.
+
+27
+00:01:41.240 --> 00:01:44.880
+Então o método save, ele tá um pouco mais simples, a gente vai ter que utilizar aquele
+
+28
+00:01:44.880 --> 00:01:49.360
+transaction.atomic, pra garantir que caso algum erro aconteça em qualquer uma das operações
+
+29
+00:01:49.360 --> 00:01:54.640
+que a gente fizer dentro dessa transação, ela toda vai ser rolled back, porque a gente
+
+30
+00:01:54.640 --> 00:02:02.640
+vai criar, deixa eu importar aqui primeiro, tem que importar manualmente, fromdjango.db.transaction.importatomic,
+
+31
+00:02:02.640 --> 00:02:05.000
+acho que é isso, beleza.
+
+32
+00:02:05.000 --> 00:02:10.320
+Então a gente importou aqui o nosso transaction, minto, não é transaction.atomic não, é
+
+33
+00:02:10.320 --> 00:02:16.800
+fromdb.importtransaction, e aqui eu estou utilizando transaction.atomic.
+
+34
+00:02:16.800 --> 00:02:21.640
+Então agora eu posso seguir e efetivamente criar um vídeo-model, que como vai ser criado
+
+35
+00:02:21.640 --> 00:02:29.800
+vai ser video-model, ou video-orm, como a gente preferir chamar, .objects.create, e
+
+36
+00:02:29.800 --> 00:02:34.480
+aí eu vou passar os atributos pra ele, que são título, igual a video.title, os atributos
+
+37
+00:02:34.480 --> 00:02:39.280
+que vão estar na minha entidade, né, eu vou ter description, que vai ser, opa, description
+
+38
+00:02:39.280 --> 00:02:43.440
+igual a video.description, nessas vezes eu queria tanto que o copilot soubesse de tudo,
+
+39
+00:02:43.440 --> 00:02:44.440
+mas acho que ele não sabe.
+
+40
+00:02:44.880 --> 00:02:47.600
+Então eu vou copiar aqui da minha colinha, só pra garantir que eu não cometa nenhum
+
+41
+00:02:47.600 --> 00:02:52.760
+erro de digitação, tá bom, então são esses atributos que eu tenho aqui, olha só,
+
+42
+00:02:52.760 --> 00:02:57.840
+launch here, e um dos atributos que não está aqui é aquele published, né, porque o nosso
+
+43
+00:02:57.840 --> 00:03:06.440
+ORM, opa, peraí, video-orm não, tem que importar direitinho, fromdjango.project.videoapp.models.import
+
+44
+00:03:06.440 --> 00:03:15.120
+video-as-video-orm, e aqui só ficou faltando o published, na verdade, né, então video.published,
+
+45
+00:03:15.120 --> 00:03:16.520
+beleza.
+
+46
+00:03:16.520 --> 00:03:20.880
+Então assim eu estou fazendo, salvando a minha entidade com aqueles atributos simples
+
+47
+00:03:20.880 --> 00:03:25.000
+dela, digamos assim, né, quando você olha aqui essa entidade video, a gente até separou
+
+48
+00:03:25.000 --> 00:03:30.760
+visivelmente e visualmente aqui, tá bom, e agora eu quero salvar as nossas entidades
+
+49
+00:03:30.760 --> 00:03:36.400
+relacionadas, gênero, categoria, e tudo mais, e é por isso que é importante ter esse transaction.atomic,
+
+50
+00:03:36.400 --> 00:03:40.880
+porque eu quero que esse vídeo seja criado só se toda a criação dele realmente der
+
+51
+00:03:40.880 --> 00:03:45.680
+certo, tudo precisa estar numa única unidade de trabalho, apenas uma transação, então
+
+52
+00:03:45.680 --> 00:03:54.320
+eu tenho aqui video-model.categories.set video.categories, e a gente utilizou esse set já também quando
+
+53
+00:03:54.320 --> 00:03:59.280
+a gente estava trabalhando com gênero, categoria e tudo mais, ele basicamente vai salvar direitinho
+
+54
+00:03:59.280 --> 00:04:04.440
+já os ideias recebidos, de acordo com o que veio passado aqui na nossa entidade, tá bom,
+
+55
+00:04:04.440 --> 00:04:12.480
+e eu vou fazer a mesma coisa para as outras entidades, .generous, .set, igual a video.generous,
+
+56
+00:04:12.480 --> 00:04:19.920
+e por último era video.categories, .categories, .set, video.categories, então com isso a
+
+57
+00:04:19.920 --> 00:04:24.680
+gente termina a nossa parte de save, e agora tem a parte de get, que vai ser bem simples
+
+58
+00:04:24.680 --> 00:04:28.960
+também né, a gente vai simplesmente, vou até copiar aqui o que eu tenho já, pra gente
+
+59
+00:04:28.960 --> 00:04:33.440
+não perder muito tempo, e a gente passa por ele com mais tranquilidade, vamos lá, vou
+
+60
+00:04:33.440 --> 00:04:38.920
+copiar aqui, então mais uma vez, muito parecido com as outras vezes, com as outras repositórios
+
+61
+00:04:38.920 --> 00:04:44.680
+que a gente implementou, a gente vai tentar buscar um video-model do nosso ORM aqui no
+
+62
+00:04:44.680 --> 00:04:50.120
+caso, utilizando o id que foi passado, e caso ele não exista, caso dê um erro de não existe,
+
+63
+00:04:50.120 --> 00:04:54.840
+eu vou retornar nulo, porque é assim que eu implementei o nosso repositório, e caso
+
+64
+00:04:54.840 --> 00:04:59.760
+exista, por fim, eu vou retornar um vídeo com todos os valores que estavam no nosso
+
+65
+00:04:59.760 --> 00:05:06.400
+video-model, e aqui mais uma vez tinha faltado published, video-model.published, beleza?
+
+66
+00:05:06.400 --> 00:05:10.600
+Então aqui a gente tem nossos atributos, e a mesma coisa com as nossas categorias,
+
+67
+00:05:10.600 --> 00:05:16.240
+a diferença só é que a gente está fazendo esse valuesListIdFlat igual a true, pra pegar
+
+68
+00:05:16.240 --> 00:05:23.200
+o set, então set do Python, e estou pegando aqui todos os ids deles, e simplesmente convertendo
+
+69
+00:05:23.200 --> 00:05:30.400
+para um set, por que? Porque se eu olhar nossa entidade, vídeo, ela é um set de uuids,
+
+70
+00:05:30.400 --> 00:05:35.080
+beleza? Então é assim que a gente define essa nossa entidade, tranquilo, e assim a
+
+71
+00:05:35.080 --> 00:05:40.800
+gente consegue buscar o nosso modelo. Inclusive, se você olhar, por exemplo, o general repository,
+
+72
+00:05:40.800 --> 00:05:46.600
+deixa eu ver a implementação dele aqui, vamos ver onde ele está implementado, em
+
+73
+00:05:46.600 --> 00:05:51.040
+memory, general repository, eu quero do Django aqui, perfeito, Django RM, general repository.
+
+74
+00:05:51.360 --> 00:05:55.000
+Você vai ver que a gente fez algo muito parecido, olha só, mesma coisa, tá vendo? A diferença
+
+75
+00:05:55.000 --> 00:06:00.840
+é só que agora, para o vídeo, a gente tem categoria, castMembers e general, tá bom?
+
+76
+00:06:00.840 --> 00:06:07.480
+Então só essa foi a nossa principal diferença, nada novo aqui. O delete também, muito parecido,
+
+77
+00:06:07.480 --> 00:06:14.040
+vamos lá no Django RM general, vamos botar aqui direto mesmo, a gente vai fazer o que?
+
+78
+00:06:14.040 --> 00:06:21.560
+Django RM.objects.filter.delete, muito simples, tenta encontrar, se encontrar, ou melhor todos
+
+79
+00:06:21.560 --> 00:06:26.160
+os modelos que foram encontrados com esse piquei, que vai ser ou um ou nenhum, ele vai
+
+80
+00:06:26.160 --> 00:06:30.280
+dar um delete, se não encontrar nenhum, isso não dá erro, então tudo bem. E agora a
+
+81
+00:06:30.280 --> 00:06:35.560
+gente vai ter o list, eu vou deixar isso como exercício para vocês, implementar o list,
+
+82
+00:06:35.560 --> 00:06:40.440
+tá bom? Inclusive, usar o model mapper se você quiser, lembra aquele padrão, aquele,
+
+83
+00:06:40.440 --> 00:06:45.200
+a gente extrair a parte de converter de entidade para modelo e vice-versa para uma função
+
+84
+00:06:45.200 --> 00:06:49.000
+separada, se quiser você pode utilizar, mas a dica é que vai ser basicamente o que a
+
+85
+00:06:49.000 --> 00:06:54.640
+gente fez aqui com o get, tá bom? Só com uma lista. E o update, que vai ser o cara
+
+86
+00:06:54.640 --> 00:07:00.040
+mais chatinho, vamos lá. Como que esse update tem que funcionar? Quando eu tô salvando
+
+87
+00:07:00.040 --> 00:07:05.120
+o meu vídeo, agora a gente tem que entender que essa parte de salvar, ele pode ter um
+
+88
+00:07:05.120 --> 00:07:10.360
+vídeo mídia associado a ele. Então, uma das maneiras de a gente resolver esse problema
+
+89
+00:07:10.360 --> 00:07:16.840
+é a gente vai sempre que pegar um vídeo, a gente vai deletar qualquer vídeo mídia
+
+90
+00:07:16.840 --> 00:07:25.320
+associado, o vídeo.vídeo associado, e criar um novo a partir do que veio da nossa entidade.
+
+91
+00:07:25.320 --> 00:07:30.120
+Isso então facilita para a gente não ficar com objetos perdidos no nosso banco, por exemplo,
+
+92
+00:07:30.120 --> 00:07:35.960
+o vídeo que eu tinha aqui, deixa eu ver se eu consigo pegar o nosso scale draw, deixa
+
+93
+00:07:35.960 --> 00:07:42.600
+eu achar aqui, vou escrever aqui mesmo. Então, o vídeo que a gente tinha aqui, o seguinte,
+
+94
+00:07:42.600 --> 00:07:48.040
+a gente tem a nossa entidade vídeo, tá bom? O objeto vídeo aqui, que tem um ponto vídeo,
+
+95
+00:07:48.040 --> 00:07:55.440
+que é a mídia dele, certo? E tá tudo persistindo no banco, na tabela vídeo e na tabela áudio
+
+96
+00:07:55.440 --> 00:07:59.720
+vídeo mídia, acho que foi assim que eu chamei a outra tabela, tá bom? O problema
+
+97
+00:07:59.720 --> 00:08:04.120
+da gente simplesmente fazer vídeo.vídeo igual ao novo vídeo, é que a gente agora
+
+98
+00:08:04.120 --> 00:08:09.200
+tem esse áudio vídeo mídia lá perdido, solto no nosso banco, e esse novo cara agora
+
+99
+00:08:09.200 --> 00:08:14.360
+apontando pra cá. E tá, entre aspas, estaria tudo bem, depende do que você quer fazer.
+
+100
+00:08:14.360 --> 00:08:20.540
+Aqui no nosso caso, o que eu acho mais fácil é, eu vou primeiro deletar as mídias associadas
+
+101
+00:08:20.540 --> 00:08:24.520
+e depois colocar uma nova. Então, eu acho que essa é a maneira mais fácil da gente
+
+102
+00:08:24.520 --> 00:08:28.640
+lidar com essa questão, pra garantir que o nosso banco não fica com mídias lá sobrando,
+
+103
+00:08:28.640 --> 00:08:33.280
+beleza? Então, a gente vai fazer o que? A gente primeiro vai fazer um áudio vídeo
+
+104
+00:08:33.280 --> 00:08:42.840
+mídia.objects.filter, onde d igual a vídeo.model.id. Então, eu tô, vamos importar esse cara e
+
+105
+00:08:42.840 --> 00:08:49.440
+agora sim eu importo do Django, tá bom? Django project models. Então, vamos fazer esse filter,
+
+106
+00:08:49.440 --> 00:08:57.800
+eu vou pegar aqui onde tem o vídeo.model.id. Então, aqui é buscar e deletar vídeo mídias
+
+107
+00:08:57.800 --> 00:09:04.960
+associadas. Então, eu faço isso e faço um ponto delete. Então, já começa no estado limpo. Por
+
+108
+00:09:04.960 --> 00:09:09.800
+que? Porque caso o meu vídeo também, a entidade que foi passada aqui, para ser atualizada, não
+
+109
+00:09:09.800 --> 00:09:15.040
+tenha um áudio vídeo mídia, eu realmente vou deletar o que tinha e agora ele aponta para ninguém,
+
+110
+00:09:15.040 --> 00:09:20.160
+assim. E o legal é que essa parte de consistência, de que aquele ponteiro vai ser setado como NULL
+
+111
+00:09:20.160 --> 00:09:25.720
+ou não, isso o banco que se preocupa. Lembra que a gente tinha colocado aqui ó, vídeo aponta para
+
+112
+00:09:25.720 --> 00:09:32.000
+áudio vídeo mídia e onDelete set NULL. Então, caso a nossa vídeo mídia seja deletada, o vídeo
+
+113
+00:09:32.000 --> 00:09:35.800
+que apontava para ela vai simplesmente ser setado para NULL e tá tudo bem, significa que aquele
+
+114
+00:09:35.800 --> 00:09:40.400
+vídeo não tem uma vídeo mídia. E agora a gente simplesmente atualiza as questões de gênero,
+
+115
+00:09:41.240 --> 00:09:48.120
+qual que era o outro? Cast Member. Então, a gente vai fazer o que? Vai fazer vídeomodel.categories.set
+
+116
+00:09:48.120 --> 00:09:54.800
+videocategories. Muito, ou melhor, muito igual ou não? Exatamente igual ao que a gente fez aqui
+
+117
+00:09:54.800 --> 00:10:01.040
+em cima. Então, vamos copiar, colar aqui embaixo. Então, esse set do Python, um modelo, ajuda muito
+
+118
+00:10:01.040 --> 00:10:05.120
+quando você tem esses modelos relacionados. Agora, a diferença é só que eu tenho que achar o meu
+
+119
+00:10:05.440 --> 00:10:10.080
+modelo, né? Eu, inclusive, tinha que começar o meu update. A primeira coisa que eu quero fazer, se eu
+
+120
+00:10:10.080 --> 00:10:15.360
+quero atualizar uma instância na minha tabela, um valor na minha tabela do banco de dados, a primeira
+
+121
+00:10:15.360 --> 00:10:22.000
+coisa que eu tenho que fazer é tentar encontrar esse videomodel, que vai ser video.objects.getId
+
+122
+00:10:22.000 --> 00:10:30.760
+igual a video.id, ou pk igual a video.id. E eu posso botar um except aqui, video.orm.doesNotExist,
+
+123
+00:10:31.080 --> 00:10:37.320
+e aí eu vou só return None. Caso não exista, eu só não faço nada, eu não quero retornar um erro. Else,
+
+124
+00:10:37.320 --> 00:10:43.120
+ou seja, caso exista, aí sim eu entro nessa parte aqui. Então, atualizamos as relationships, ou seja,
+
+125
+00:10:43.120 --> 00:10:48.360
+não interessa o que ela tinha, eu vou sempre sobreescrever as nossas relações entre vídeo
+
+126
+00:10:48.360 --> 00:10:57.040
+e essas outras entidades aqui. E, por fim, eu preciso agora persistir o value object. Lembrando
+
+127
+00:10:57.040 --> 00:11:02.520
+que a gente tem um repositório pro agregado e esse repositório que é responsável por persistir as
+
+128
+00:11:02.520 --> 00:11:07.760
+entidades, ou melhor, os value objects que fazem parte daquele agregado. Então, aqui eu vou vir e
+
+129
+00:11:07.760 --> 00:11:17.720
+vou fazer video.model.video igual a audio.video.media.objects e vou criar um novo com os atributos
+
+130
+00:11:17.720 --> 00:11:24.800
+que estiverem no meu vídeo. Então, vamos lá, eu tenho aqui name igual a video.video.name, lembrando
+
+131
+00:11:24.800 --> 00:11:32.400
+que o ponto vídeo aponta para o audio.video.media, não esse cara aqui, que é o ORM. Inclusive, é bom a
+
+132
+00:11:32.400 --> 00:11:41.240
+gente corrigir isso. Vamos lá. Pronto, Django Project Models import audio.video.media as audio.video.media.ORM
+
+133
+00:11:42.240 --> 00:11:47.240
+Então, sempre que estiver com ORM, eu tô falando do data model, tá bom? E agora, se ele vai dar um erro,
+
+134
+00:11:47.240 --> 00:11:56.000
+ele vai voltar do lugar certo, que é do nosso domain, value objects, perfeito. Então, aqui é ORM, aqui também é ORM.
+
+135
+00:11:56.000 --> 00:12:01.040
+Então, agora que a gente corrigiu aqui os nossos importes, a gente vai continuar criando o nosso
+
+136
+00:12:01.040 --> 00:12:06.440
+audio.video.media.ORM, que é esse cara daqui, tá bom? Que tá no nosso banco de dados. Então, ele tem name,
+
+137
+00:12:06.440 --> 00:12:12.240
+raw location, encoder de location e status. Então, a gente vai voltar para lá, vai voltar para o nosso repositório,
+
+138
+00:12:12.240 --> 00:12:23.240
+name, raw location, qual que é a raw location dele? Vai ser o que tiver no vídeo, .raw location, encoder de location, a mesma coisa,
+
+139
+00:12:23.240 --> 00:12:34.240
+vídeo.video.encoder de location e, por fim, a gente tem o nosso status. Então, assim, eu acabei de criar uma nova instância,
+
+140
+00:12:35.240 --> 00:12:44.240
+linha na nossa tabela lá, audio.video.media no banco de dados e eu tô associando ela, a chave estrangeira, ao meu vídeo no banco de dados também.
+
+141
+00:12:44.240 --> 00:12:52.240
+Agora, sim, a gente pode fazer simplesmente atualizar os atributos do vídeo. E a gente pode fazer isso de várias maneiras, pode chamar o update de novo
+
+142
+00:12:52.240 --> 00:12:58.240
+ou pode simplesmente atualizar também um por um, se quiser, que é o que eu fiz aqui. Vou só copiar e colar.
+
+143
+00:12:59.240 --> 00:13:08.240
+Vamos lá, pronto. Então, vou atualizar o título do meu vídeo, vou atualizar o rate, atualizar o duration, atualizar o nosso published,
+
+144
+00:13:08.240 --> 00:13:16.240
+published não é? Vídeo.published e, por fim, uma coisa que é importante aqui só, é que a gente está alterando, quando a gente altera com
+
+145
+00:13:16.240 --> 00:13:23.240
+o django model.umatributo, isso aqui alterou essa instância, mas ainda não persistiu a mudança no nosso banco de dados.
+
+146
+00:13:23.240 --> 00:13:30.240
+E é por isso que, no fim de tudo, a gente vai ter que chamar um vídeomodel.save, tá bom? Então, de novo, isso aqui é uma das maneiras
+
+147
+00:13:30.240 --> 00:13:38.240
+de fazer isso, é importante a gente entender esse conceito de que eu tenho um repositório pro agregado, esse repositório precisa atualizar
+
+148
+00:13:38.240 --> 00:13:46.240
+os value objects associados àquele agregado e essa atualização, nesse caso, inclui uma persistência. Então, eu tenho que criar aquele value object
+
+149
+00:13:46.240 --> 00:13:53.240
+que foi associado ao meu agregado no meu banco de dados. E a gente entra no problema, tá? E se já existiram antes, eu quero tirá-lo,
+
+150
+00:13:53.240 --> 00:14:00.240
+eu quero deletá-lo ou não, eu quero deixá-lo no meu banco de dados. Aqui a gente optou por sempre fazer essa limpeza, então eu sempre limpo
+
+151
+00:14:00.240 --> 00:14:07.240
+o value object que existe no meu banco de dados e persisto um novo. E com isso a gente finalmente terminou aqui os nossos testes,
+
+152
+00:14:07.240 --> 00:14:16.240
+ou melhor, o nosso repositório para o Django VideoRM. Por isso que eu falei que foi um dos mais difíceis e estamos prontos para continuar
+
+153
+00:14:16.240 --> 00:14:17.240
+na próxima aula.
+

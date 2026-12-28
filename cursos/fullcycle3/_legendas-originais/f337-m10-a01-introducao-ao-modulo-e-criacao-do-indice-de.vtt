@@ -1,0 +1,110 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:08.000
+Olá, seja muito bem-vindo a mais um módulo aqui do nosso curso e neste módulo nós iremos trabalhar na criação do repositório de gêneros.
+
+2
+00:00:08.000 --> 00:00:15.000
+Nós já temos uma interface para esse repositório que contém as operações de criação ou atualização de um gênero, tá?
+
+3
+00:00:15.000 --> 00:00:27.000
+Isso tudo em um único método que é o Save Genry. Nós temos também a exclusão de gênero e a pesquisa de gêneros que contém também ali opções para ordenação e para paginação, certo?
+
+4
+00:00:27.000 --> 00:00:37.000
+E o primeiro passo é nós criarmos o índice no Elasticsearch para nós já entendermos como será a estrutura desse índice e para que a gente também consiga criar os nossos testes de integração.
+
+5
+00:00:37.000 --> 00:00:48.000
+Porque para isso, para nós criarmos os testes de integração, nós vamos precisar utilizar o client do Elasticsearch para fazer o gerenciamento desse índice, assim como nós fizemos para a categoria.
+
+6
+00:00:48.000 --> 00:00:57.000
+Eu já estou aqui com o Kibana aberto, estou também com o Elasticsearch rodando na minha máquina, no Docker, e o que nós iremos fazer é navegar até DevTools.
+
+7
+00:00:57.000 --> 00:01:11.000
+Então deixa eu acessar aqui, DevTools, eu vou excluir essa query que ele nos entrega aqui como exemplo e nós teremos uma chamada do tipo put para a criação de um índice e esse índice será o índice Genrys.
+
+8
+00:01:11.000 --> 00:01:23.000
+Eu já expliquei que é uma boa prática nós colocarmos os índices com uma versão e depois nós criarmos um alias apontando para esse índice, porque se nós precisarmos de modificar esse índice,
+
+9
+00:01:23.000 --> 00:01:38.000
+às vezes nós não conseguimos fazer isso no próprio índice, nós vamos precisar criar um outro índice e fazer todo o re-indexamento, vamos dizer assim, o re-index do índice antigo para o índice novo e depois basta nós alterarmos o alias.
+
+10
+00:01:38.000 --> 00:01:50.000
+Mas para simplificar aqui a nossa vida, nós vamos criar um índice já com o nome que nós desejamos, que será de Genrys e nós precisamos especificar as propriedades desse índice.
+
+11
+00:01:50.000 --> 00:01:57.000
+E a propriedade que nós vamos especificar aqui é a propriedade mappings para nós definirmos os campos que esse índice terá por default.
+
+12
+00:01:58.000 --> 00:02:17.000
+Nós teremos aqui properties e agora sim nós vamos especificar os campos, nós teremos o campo id e esse campo será do tipo keyword, nós teremos em seguida o campo name, que é um campo especial, ele é primeiramente do tipo text,
+
+13
+00:02:17.000 --> 00:02:36.000
+então nós teremos a possibilidade de fazer buscas por aproximação, por termos específicos, porém nós teremos o seguinte, nós vamos ter aqui fields, como eu já expliquei, nós podemos mapear ou indexar um campo em vários campos diferentes,
+
+14
+00:02:36.000 --> 00:02:52.000
+então nós enviamos um gênero para ser salvo, ele vai pegar essa propriedade name desse documento que nós estamos enviando e ele vai mapear primeiramente para o campo name de fato, mas ele vai mapear também para um outro campo chamado name.keyword, que é o que nós estamos especificando aqui.
+
+15
+00:02:52.000 --> 00:03:14.000
+E este campo específico ou especial, ele será do tipo keyword, então vou definir aqui type keyword, então são dois campos na verdade, cada um com um tipo diferente, porém ele vai pegar um campo ali no momento em que nós criarmos o índice, o campo name, e ele vai indexar esse mesmo campo nesses dois campos diferentes, com tipos diferentes.
+
+16
+00:03:14.000 --> 00:03:34.000
+Nós teremos aqui também, logo em seguida, deixa eu só confirmar aqui, para a gente não colocar nada errado, vamos ter a propriedade created at, que é a data de criação, perfeito, vamos definir aqui o type, que será o tipo de data, então vamos colocar date.
+
+17
+00:03:35.000 --> 00:03:56.000
+Opa, o que aconteceu aqui? Beleza, deixa eu colocar agora também o campo isactive, que é o último campo que nós teremos simples, o campo na raiz mesmo do índice, que é o campo isactive, e nós teremos aqui esse campo sendo do tipo boolean.
+
+18
+00:03:57.000 --> 00:04:23.000
+Então, nenhum segredo até aqui, a diferença que nós teremos agora é na parte de categorias, então nós temos aqui um campo aninhado, um campo mais complexo que possui outros campos dentro dele, então nós vamos definir aqui categores, que é o nome do campo, e nós teremos aqui type, agora o tipo vai ser nested, este aqui é um campo aninhado.
+
+19
+00:04:24.000 --> 00:04:51.000
+Quando nós temos um campo aninhado, nós especificamos as propriedades desse objeto, vamos dizer assim, vamos chamar de objeto, nós vamos ter aqui a propriedade id, que também é do tipo keyword, vamos definir aqui type keyword, nós teremos uma outra propriedade que será a propriedade name, nós poderíamos indexar todos os campos aqui, porém a ideia não é essa, nós teremos simplesmente o id e o name, os demais campos nós não precisamos dentro desse índice.
+
+20
+00:04:52.000 --> 00:05:17.000
+E para o caso do name, nós vamos especificar aqui como sendo keyword também, eu não vejo aí um caso em que nós vamos pesquisar gêneros de acordo com o nome da categoria, e essa pesquisa pelo nome da categoria deve ser feita por aproximação, por termos específicos e assim por diante, não, caso a gente queira pesquisar por categoria, nós precisamos passar ali exatamente a categoria com o nome, como ela está cadastrada.
+
+21
+00:05:17.000 --> 00:05:46.000
+Então beleza, temos aqui já todas as propriedades, vamos criar esse índice, demora alguns segundos, beleza, já foi criado, agora para nós testarmos, vamos primeiro criar um documento aqui dentro, então vou utilizar de novo o put, e eu vou criar um documento com um id aqui qualquer, opa, acabei abrindo o cmd sem querer, então beleza, genris, passamos aqui doc, underline doc, e passamos um id.
+
+22
+00:05:47.000 --> 00:05:58.000
+Em seguida eu passo todos os campos conforme nós já definimos, e aqui eu estou passando duas categorias, categoria 3, 2, 1, example, e categoria 1, 2, 3, example 2.
+
+23
+00:05:58.000 --> 00:06:27.000
+Vamos enviar esse índice, o índice foi, na verdade, enviar esse documento, o documento foi indexado com sucesso, e para nós pesquisarmos, nós podemos utilizar aqui o get, genris, underline, search, e nós podemos fazer uma busca, por exemplo, pelo campo de categorias, apesar dele ser um array aqui, nós criamos como se fosse um objeto, vamos dizer assim, flat, um objeto que ele não é um array, que não é uma lista,
+
+24
+00:06:28.000 --> 00:06:52.000
+mas também, nós podemos indexar listas sem nenhum problema, o elasticsearch ele impende isso sem nenhum problema, nós podemos fazer o seguinte, para nós fazermos essa busca, nós vamos utilizar aqui query, beleza, nós vamos utilizar aqui method, nós queremos fazer uma busca em um campo method, e nós vamos ter aqui o path que nós queremos pesquisar, que é o path categories,
+
+25
+00:06:52.000 --> 00:07:17.000
+nós teremos aqui agora na nossa query, uma busca booleana, porque eu quero fazer uma busca pelo ID da categoria, e nós vamos ter agora filter, e em seguida nós passamos aqui o termo da busca, nós podemos ter vários termos aqui, eu vou trabalhar simplesmente com o campo ID, para isso eu passo categorias ID, e eu passo o valor que é 1, 2, 3,
+
+26
+00:07:17.000 --> 00:07:44.000
+então deixa eu verificar aqui, nós temos a categoria 1, 2, 3, então se eu executar o documento deve ser retornado, beleza, temos aqui o documento retornado, da forma como nós criamos, se eu colocar aqui 3, 2, 1, também tem que retornar o documento, mas se eu colocar, por exemplo, 4, 5, 6, ele não pode retornar nada, e foi exatamente o que aconteceu, ele não retornou nada, então o índice já está criado, nós já testamos, na próxima aula nós vamos criar esse mesmo índice,
+
+27
+00:07:44.000 --> 00:08:00.000
+porém nós vamos utilizar o Elastic Client, e nós iremos criar esse método lá no nosso projeto de testes, para que a gente consiga fazer esse gerenciamento de índice para os nossos testes, beleza, eu espero que você esteja gostando, que você esteja aprendendo bastante, e nós nos vemos na nossa próxima aula.
+

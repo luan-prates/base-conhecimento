@@ -1,0 +1,298 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.000
+então agora a gente vai efetivamente disparar o evento quando o usuário é criado
+
+2
+00:00:04.000 --> 00:00:08.000
+então vamos lá no nosso use case
+
+3
+00:00:08.000 --> 00:00:12.000
+vou mudar algo aqui que eu acho que vai ficar melhor
+
+4
+00:00:12.000 --> 00:00:16.000
+porque eu simplesmente deixei com o nome de UserEvent essa implementação
+
+5
+00:00:16.000 --> 00:00:20.000
+eu vou deixar com o nome bem coerente, então UserCreated
+
+6
+00:00:20.000 --> 00:00:24.000
+novamente eu volto para o nome antigo
+
+7
+00:00:24.000 --> 00:00:28.000
+para ser bem específico, porque eventualmente a gente pode ter vários UserEvents
+
+8
+00:00:28.000 --> 00:00:32.000
+então vai ficar bem confuso com nomes distintos
+
+9
+00:00:32.000 --> 00:00:36.000
+deixa eu só mudar isso aqui
+
+10
+00:00:42.000 --> 00:00:46.000
+beleza, então UserCreatedEvent
+
+11
+00:00:46.000 --> 00:00:50.000
+ficou mais conciso, mais coerente e agora a gente vai disparar
+
+12
+00:00:50.000 --> 00:00:54.000
+esse evento do domínio a partir do nosso application
+
+13
+00:00:54.000 --> 00:00:58.000
+dentro de UserApplication
+
+14
+00:00:58.000 --> 00:01:02.000
+a gente já tem aqui o nosso use case de criação de um novo usuário
+
+15
+00:01:02.000 --> 00:01:06.000
+então temos aqui o nosso CreateUseCase
+
+16
+00:01:06.000 --> 00:01:10.000
+e vamos ver como que ele está aqui
+
+17
+00:01:10.000 --> 00:01:14.000
+o insert basicamente acontece nesse momento
+
+18
+00:01:14.000 --> 00:01:18.000
+eu posso colocar isso aqui dentro de um trycatch
+
+19
+00:01:18.000 --> 00:01:22.000
+aí o trycatch pode capturar essa sessão e disparar uma sessão específica
+
+20
+00:01:22.000 --> 00:01:26.000
+faço um rollback também, porque aí a gente poderia também
+
+21
+00:01:26.000 --> 00:01:30.000
+algo que eu mostrei lá no primeiro microserviço que vale a pena você ver
+
+22
+00:01:30.000 --> 00:01:34.000
+sobre transactions, então se eventualmente tem um erro no momento de disparar a nossa transação
+
+23
+00:01:34.000 --> 00:01:38.000
+eu consigo fazer um rollback desse insert e deixar subir a nossa sessão
+
+24
+00:01:38.000 --> 00:01:42.000
+é algo extremamente possível
+
+25
+00:01:42.000 --> 00:01:46.000
+que eu mostrei lá
+
+26
+00:01:46.000 --> 00:01:50.000
+você pode ver que o grande ponto é esse aqui
+
+27
+00:01:50.000 --> 00:01:54.000
+rollback insert
+
+28
+00:01:58.000 --> 00:02:02.000
+eu poderia fazer isso
+
+29
+00:02:02.000 --> 00:02:06.000
+beleza, então uma vez que eu inserir o nosso ente de usuário
+
+30
+00:02:06.000 --> 00:02:10.000
+eu posso vir aqui e disparar o nosso evento
+
+31
+00:02:10.000 --> 00:02:14.000
+para disparar o evento eu preciso colocar no consultor desse cara aqui
+
+32
+00:02:14.000 --> 00:02:18.000
+eu vou ter o nosso
+
+33
+00:02:18.000 --> 00:02:22.000
+interface daqui
+
+34
+00:02:22.000 --> 00:02:26.000
+qual que é a interface que a gente define aqui?
+
+35
+00:02:26.000 --> 00:02:30.000
+UserManagerInterface
+
+36
+00:02:30.000 --> 00:02:34.000
+então eu pego o nosso UserManagerInterface
+
+37
+00:02:34.000 --> 00:02:38.000
+pode usar event
+
+38
+00:02:38.000 --> 00:02:42.000
+ou event user
+
+39
+00:02:42.000 --> 00:02:46.000
+certo
+
+40
+00:02:46.000 --> 00:02:50.000
+a gente tem o nosso evento e agora que a gente tem o nosso evento
+
+41
+00:02:50.000 --> 00:02:54.000
+eu posso fazer isso aqui
+
+42
+00:02:54.000 --> 00:02:58.000
+user, a gente tem agora o dispatch
+
+43
+00:02:58.000 --> 00:03:02.000
+que é o método que a gente criou lá, e aqui a gente passa um objeto
+
+44
+00:03:02.000 --> 00:03:06.000
+nesse objeto aqui, eu podia até ter definido
+
+45
+00:03:06.000 --> 00:03:10.000
+uma interface bonitinha, eu faço um new, agora a gente vai aqui no nosso create
+
+46
+00:03:10.000 --> 00:03:14.000
+nosso evento do domínio
+
+47
+00:03:14.000 --> 00:03:18.000
+user
+
+48
+00:03:18.000 --> 00:03:22.000
+createdEvent, e aqui a gente passa a entidade
+
+49
+00:03:22.000 --> 00:03:26.000
+no consultor desse cara
+
+50
+00:03:26.000 --> 00:03:30.000
+basicamente é isso, e aqui no dispatch como eu disse
+
+51
+00:03:30.000 --> 00:03:34.000
+a gente define um objeto genérico, mas
+
+52
+00:03:34.000 --> 00:03:38.000
+eu poderia sim ter definido aqui, desse cara
+
+53
+00:03:38.000 --> 00:03:42.000
+uma interface, seria super válido, porque por exemplo
+
+54
+00:03:42.000 --> 00:03:46.000
+só pra gente recapitular aqui
+
+55
+00:03:46.000 --> 00:03:50.000
+deixa eu pegar aqui, temos esse cara
+
+56
+00:03:50.000 --> 00:03:54.000
+estendido aqui, beleza, e aqui a gente define um objeto
+
+57
+00:03:54.000 --> 00:03:58.000
+mas se eu quisesse ter definido aqui a interface do domínio, poderia ser também
+
+58
+00:03:58.000 --> 00:04:02.000
+a gente molde
+
+59
+00:04:02.000 --> 00:04:06.000
+são muitos nomes
+
+60
+00:04:06.000 --> 00:04:10.000
+mainEvent
+
+61
+00:04:10.000 --> 00:04:14.000
+mainInterface
+
+62
+00:04:14.000 --> 00:04:18.000
+que eu posso chamar até de event, funciona tudo normal
+
+63
+00:04:18.000 --> 00:04:22.000
+como aqui é algo genérico, tá tudo certo
+
+64
+00:04:22.000 --> 00:04:26.000
+e funciona tudo normal, e a gente deixou um tipo mais rico
+
+65
+00:04:26.000 --> 00:04:30.000
+nada quebrou, então com isso, ou seja, quando
+
+66
+00:04:30.000 --> 00:04:34.000
+dispara aqui o nosso evento, quando eu crio um usuário, a gente dispara um evento
+
+67
+00:04:34.000 --> 00:04:38.000
+pra falar que esse usuário foi criado, utilizando o evento de domínio
+
+68
+00:04:38.000 --> 00:04:42.000
+e na parte do domínio da nossa aplicação, tá tudo feito
+
+69
+00:04:42.000 --> 00:04:46.000
+talvez faltaria aqui só a gente trabalhar com a questão de transaction também
+
+70
+00:04:46.000 --> 00:04:50.000
+que eu mostrei lá no primeiro microserviço, acho que vale a pena caso você queira ver essas questões
+
+71
+00:04:50.000 --> 00:04:54.000
+eu mostrei como faz isso lá, e basicamente é isso
+
+72
+00:04:54.000 --> 00:04:58.000
+veja que é algo complexo no sentido de ter muitos relacionamentos entre as classes
+
+73
+00:04:58.000 --> 00:05:02.000
+mas uma vez que está feito, agora é simplesmente reaproveitar esses eventos e
+
+74
+00:05:02.000 --> 00:05:06.000
+disparar sempre que for necessário, isso aí e bora continuar
+

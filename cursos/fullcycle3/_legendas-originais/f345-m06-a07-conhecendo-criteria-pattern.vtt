@@ -1,0 +1,922 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:01.480
+Salve, belezas, beleza?
+
+2
+00:00:01.700 --> 00:00:04.600
+Continuamos com essa aqui, a nossa API do catálogo.
+
+3
+00:00:05.700 --> 00:00:09.720
+Então, nós vamos falar agora sobre um design pattern
+
+4
+00:00:09.720 --> 00:00:13.640
+que vai nos ajudar a organizar as nossas consultas.
+
+5
+00:00:14.240 --> 00:00:20.240
+A gente vai falando mais sobre ciladas e boas práticas
+
+6
+00:00:20.240 --> 00:00:24.220
+de como que a gente vai usar esse design pattern.
+
+7
+00:00:24.300 --> 00:00:28.720
+Mas esse design pattern vai permitir que, no caso do repositório,
+
+8
+00:00:29.240 --> 00:00:36.140
+a gente consiga criar consultas complexas, vários tipos de consultas,
+
+9
+00:00:36.620 --> 00:00:42.760
+sem que isso tenha que gerar mais métodos e mudanças nos repositórios.
+
+10
+00:00:43.160 --> 00:00:46.180
+Porque um problema que a gente acaba tendo ali com os repositórios,
+
+11
+00:00:46.280 --> 00:00:49.420
+quando eu preciso de ter mais variações,
+
+12
+00:00:49.580 --> 00:00:53.580
+começa a se criar find com trocentas combinações.
+
+13
+00:00:53.740 --> 00:00:55.960
+Aí você começa a criar aqueles nomes enormes,
+
+14
+00:00:56.740 --> 00:00:59.000
+e aí outra pessoa vai criando, você vai criando,
+
+15
+00:00:59.140 --> 00:01:02.000
+quando você vê, às vezes, tem alguma consulta
+
+16
+00:01:02.000 --> 00:01:04.000
+que já estava fazendo a mesma coisa que outra,
+
+17
+00:01:04.520 --> 00:01:07.280
+e esse repositório fica grande e vai se perdendo o controle.
+
+18
+00:01:07.820 --> 00:01:12.020
+Então, nós vamos falar sobre o criteria pattern ou filter pattern
+
+19
+00:01:12.020 --> 00:01:16.340
+que permite que a gente faça essas consultas complexas
+
+20
+00:01:16.340 --> 00:01:19.740
+que tem que se aumentar esse repositório.
+
+21
+00:01:19.860 --> 00:01:23.620
+Então, vamos aqui para o browser.
+
+22
+00:01:24.640 --> 00:01:29.120
+Esse pattern que nós vamos falar hoje tem muita relação com o Specification Pattern
+
+23
+00:01:29.120 --> 00:01:35.400
+que está no livro de Domain Design do Eric Evans e também do Valgvernon.
+
+24
+00:01:36.400 --> 00:01:45.800
+Porque esse padrão aqui é muito usado em regras de negócio em mais alto nível
+
+25
+00:01:45.800 --> 00:01:47.600
+para que você consiga
+
+26
+00:01:47.600 --> 00:01:49.620
+criar uma regra que você
+
+27
+00:01:49.620 --> 00:01:50.800
+vai validar se
+
+28
+00:01:50.800 --> 00:01:52.440
+aquilo
+
+29
+00:01:52.440 --> 00:01:55.660
+é válido ou não. A gente não está falando
+
+30
+00:01:55.660 --> 00:01:57.640
+de validação de dados ali
+
+31
+00:01:57.640 --> 00:01:59.760
+dos... verificar se é string
+
+32
+00:01:59.760 --> 00:02:01.600
+ou coisa do tipo. A gente está falando
+
+33
+00:02:01.600 --> 00:02:03.200
+em validações de alto nível. Vou
+
+34
+00:02:03.200 --> 00:02:07.560
+ver se a pessoa pode aposentar com a regra antiga
+
+35
+00:02:07.560 --> 00:02:12.400
+que está no país ou com a nova regra. Então, posso criar uma especificação
+
+36
+00:02:12.400 --> 00:02:16.120
+e tirar aquele comportamento ali da minha
+
+37
+00:02:16.120 --> 00:02:20.160
+entidade e do meu agregado. Então, as especificações vão ser
+
+38
+00:02:20.160 --> 00:02:24.020
+interfaces e vão ter esse
+
+39
+00:02:24.020 --> 00:02:32.160
+método aqui, se é satisfeito por, eu passo um objeto que é para poder fazer a verificação com base nesse objeto.
+
+40
+00:02:32.160 --> 00:02:43.520
+E aí essa especificação pode ser combinada com outras especificações. E aí o objetivo booleano é retornar no final das contas se é um true ou um false.
+
+41
+00:02:42.060 --> 00:02:43.520
+ano, é retornar no final das contas se é um true ou um false,
+
+42
+00:02:44.160 --> 00:02:45.740
+aí eu posso ter a combinação
+
+43
+00:02:45.740 --> 00:02:47.760
+AND, AND not, OR
+
+44
+00:02:47.760 --> 00:02:49.540
+NOT, OR NOT. Então,
+
+45
+00:02:49.920 --> 00:02:52.340
+eu faço uma combinação, eu posso, essas combinações
+
+46
+00:02:52.340 --> 00:02:53.980
+vão sendo
+
+47
+00:02:53.980 --> 00:02:56.460
+utilizadas conforme
+
+48
+00:02:56.460 --> 00:02:57.380
+for necessário.
+
+49
+00:02:58.780 --> 00:03:00.400
+Pegar aqui até um caso de um AND,
+
+50
+00:03:00.620 --> 00:03:01.380
+eu posso ter
+
+51
+00:03:01.380 --> 00:03:04.280
+uma condição, duas condições, uma
+
+52
+00:03:04.280 --> 00:03:05.080
+esquerda ou direita, eu posso ter m condições, uma esquerda e uma direita,
+
+53
+00:03:05.160 --> 00:03:09.100
+eu posso ter múltiplas, e aí eu faria aqui a lógica,
+
+54
+00:03:09.520 --> 00:03:13.500
+porque isso aqui só vai ser satisfeito se as duas condições forem satisfeitas
+
+55
+00:03:13.500 --> 00:03:15.480
+com base nesse objeto aqui.
+
+56
+00:03:16.400 --> 00:03:20.940
+Então nós vamos ter o filter pattern, ou você pode ver isso também como criteria pattern,
+
+57
+00:03:20.940 --> 00:03:22.860
+eu já venho falando isso aqui durante as aulas.
+
+58
+00:03:22.840 --> 00:03:23.720
+o Criteria Path, eu já venho falando isso aqui durante as aulas.
+
+59
+00:03:27.800 --> 00:03:31.980
+Ele é um Pathware que não é necessariamente usado somente para repositório, para banco de dados, a gente pode usar esse padrão
+
+60
+00:03:31.980 --> 00:03:35.940
+aqui quando eu tenho uma coleção de objetos que eu quero
+
+61
+00:03:35.940 --> 00:03:39.640
+aplicar ali os filtros e eu quero
+
+62
+00:03:39.640 --> 00:03:43.800
+reusar, combinar esses filtros, que vai ser mais interessante
+
+63
+00:03:43.800 --> 00:03:47.960
+porque a gente ficar criando ali uma lógica só que vai mudando
+
+64
+00:03:47.960 --> 00:03:51.840
+ao longo do tempo vai ficando difícil de testar. Então você pode dar uma olhadinha
+
+65
+00:03:51.840 --> 00:03:55.900
+nesse tutorial point aqui sobre isso, apesar que eu vou explicar
+
+66
+00:03:55.900 --> 00:04:00.000
+isso aqui durante a aula, mas tem outros tutoriais também legais na internet.
+
+67
+00:04:00.180 --> 00:04:04.020
+Então, aqui é um diagrama de
+
+68
+00:04:04.020 --> 00:04:05.360
+classes desse pattern.
+
+69
+00:04:05.540 --> 00:04:13.000
+Nós vamos ter uma interface que vai expor algum método que eu vou aplicar esse critério, esse filtro.
+
+70
+00:04:14.460 --> 00:04:20.740
+Aqui está escrito Meet Criteria, mas pode ser Apply Criteria, enfim, tanto faz o nome.
+
+71
+00:04:21.980 --> 00:04:26.160
+E aí eu vou ter uma lista de objetos, pode ser qualquer coisa, que é uma lista de pessoas.
+
+72
+00:04:26.840 --> 00:04:34.000
+Então, eu vou criando os meus critérios. Ah, eu quero fazer uma busca por nome, por descrição, no caso de categoria,
+
+73
+00:04:35.000 --> 00:04:47.480
+eu quero combinar dois critérios, então eu posso ter um end criteria, que vai receber dois outros critérios, e vai ser válido ali, se os dois forem verdadeiros,
+
+74
+00:04:47.520 --> 00:04:52.380
+na hora que eu aplico aquela listagem de objetos, ele vai recuperar os objetos
+
+75
+00:04:52.380 --> 00:04:57.000
+que satisfaçam as duas condições, por isso que tem relação lá com o specification.
+
+76
+00:04:57.300 --> 00:05:00.400
+Mas a ideia aqui nesse caso, quando eu estou lidando com uma coleção,
+
+77
+00:05:00.820 --> 00:05:04.640
+é retornar uma coleção e não um valor booleano.
+
+78
+00:05:05.040 --> 00:05:08.460
+Enfim, então, pode ter quantos critérios a gente quiser
+
+79
+00:05:08.460 --> 00:05:10.920
+e esses critérios devem ser combináveis.
+
+80
+00:05:11.700 --> 00:05:17.200
+Eu fiz uma implementação que vai estar aqui na pasta de aulas,
+
+81
+00:05:17.480 --> 00:05:18.620
+criteria pattern aqui,
+
+82
+00:05:19.540 --> 00:05:24.000
+e eu coloquei ela num branch separado.
+
+83
+00:05:26.000 --> 00:05:32.100
+e eu coloquei ela num branch separado mais detalhes dela vão estar nesse branch aqui e depois eu vou voltar para o
+
+84
+00:05:32.100 --> 00:05:38.240
+branch principal porque eu ativei ela no repositório de categoria
+
+85
+00:05:38.240 --> 00:05:43.300
+a gente pode até talvez usar algumas coisas lá no vídeo mas o repositório de
+
+86
+00:05:43.300 --> 00:05:46.980
+categoria não tem grandes consultas ou algo depois eu most, mas o repositório de categoria não tem grandes consultas.
+
+87
+00:05:48.000 --> 00:05:54.580
+Depois eu mostro aqui o repositório de categoria, mas fica aqui como referência esse branch,
+
+88
+00:05:54.680 --> 00:06:00.980
+se você quiser brincar bem aqui com essa pasta, mas na árvore principal ela vai estar ativa,
+
+89
+00:06:01.240 --> 00:06:08.260
+mas eu não vou colocar ela no repositório de categoria. Então, aqui, nós temos
+
+90
+00:06:08.260 --> 00:06:10.780
+a implementação com o TypeScript,
+
+91
+00:06:12.340 --> 00:06:14.640
+a nossa interface, o nosso contrato,
+
+92
+00:06:15.460 --> 00:06:20.620
+e o Apply Criteria, que nós vamos receber os dados, e eu vou devolver
+
+93
+00:06:20.620 --> 00:06:24.060
+novos dados a partir disso aqui. Então, se eu quiser
+
+94
+00:06:24.060 --> 00:06:26.500
+filtrar uma coleção de dados por nome,
+
+95
+00:06:27.880 --> 00:06:31.800
+eu crio uma classe que implementa esse contrato, no consultor vou receber
+
+96
+00:06:31.800 --> 00:06:35.840
+o nome que é o parâmetro que eu estou buscando. Então, aqui no
+
+97
+00:06:35.840 --> 00:06:40.040
+Apply Criteria, já que eu recebo o meu Array, eu vou filtrar
+
+98
+00:06:40.040 --> 00:06:43.960
+cada item que seja igual ao nome que eu
+
+99
+00:06:43.960 --> 00:06:45.640
+passei. Esse aqui é um critério.
+
+100
+00:06:45.980 --> 00:06:47.500
+Eu posso ter um critério também por descrição.
+
+101
+00:06:48.240 --> 00:06:50.780
+Se eu quiser criar, em vez de um find by,
+
+102
+00:06:50.920 --> 00:06:54.120
+poderia ser um contains name criteria,
+
+103
+00:06:54.280 --> 00:06:58.060
+não tem limites para o que você pode fazer.
+
+104
+00:06:58.660 --> 00:07:00.840
+Então, aqui nós temos um exemplo de uso
+
+105
+00:07:00.840 --> 00:07:02.760
+desses critérios.
+
+106
+00:07:03.660 --> 00:07:06.120
+Daqui para baixo, eu vou comentar e a gente vai
+
+107
+00:07:06.120 --> 00:07:13.740
+descomentando conforme for necessário. Então, eu tenho aqui as minhas categorias,
+
+108
+00:07:13.940 --> 00:07:20.560
+eu quero buscar a minha categoria com o nome 2, ou melhor, com o nome categoria 2.
+
+109
+00:07:21.360 --> 00:07:29.060
+Então, eu posso usar esse critério direto, eu uso o critério, eu apl ApplyCriture passa na coleção, ele vai me devolver aqui alguma coisa.
+
+110
+00:07:29.600 --> 00:07:33.620
+Estou rodando na minha própria máquina mesmo, a gente pode usar o TestNode.
+
+111
+00:07:38.680 --> 00:07:52.100
+Ao rodar aqui, ele vai retornar exatamente o critério que a gente tem. Mas no caso, se eu quiser pesquisar por descrição, simples também.
+
+112
+00:07:52.600 --> 00:07:55.960
+Então eu tenho o critério de descrição, eu quero pesquisar pela descrição 4,
+
+113
+00:07:56.440 --> 00:08:03.580
+apliquei o critério, está aqui o segundo resultado, description 4.
+
+114
+00:08:09.420 --> 00:08:13.860
+resultado description 4 mas se eu quiser pesquisar onde tem o nome 2 ea descrição 4 então poderia criar um ente criteria e
+
+115
+00:08:13.860 --> 00:08:20.700
+esse é em de critério ele é mais avançado porque ele permite receber
+
+116
+00:08:20.700 --> 00:08:28.420
+vários critérios que vão ser armazenados inclusive é da até para a gente colocar um private aqui, não precisa dessa variável,
+
+117
+00:08:28.420 --> 00:08:35.340
+então recebo aqui os dados, então eu já inicio uma variável com um array vazio.
+
+118
+00:08:35.900 --> 00:08:45.280
+Aí para cada critério que eu tiver, eu vou colocar aqui nos meus dados filtrados.
+
+119
+00:08:46.460 --> 00:08:49.660
+Estou aplicando o critério, ele vai devolver os dados, eu jogo aqui.
+
+120
+00:08:50.420 --> 00:08:54.380
+Mas eu preciso retirar os duplicados, né?
+
+121
+00:08:55.200 --> 00:08:58.580
+Porque a gente pode ter usado aqui múltiplos critérios,
+
+122
+00:08:58.660 --> 00:09:02.020
+ele vai adicionar dados repetidos.
+
+123
+00:09:02.020 --> 00:09:04.560
+Então, com o Reduce, a gente consegue fazer tal situação.
+
+124
+00:09:05.380 --> 00:09:08.200
+Aí, olha que legal essa questão aqui do critério.
+
+125
+00:09:09.220 --> 00:09:12.940
+Então, eu coloco o End Criteria passando os dois, então significa que
+
+126
+00:09:12.940 --> 00:09:17.460
+só vai ser verdadeiro se tiver categoria com o nome Category 2
+
+127
+00:09:17.460 --> 00:09:21.460
+e Description 4. Obviamente, quando a gente for aplicar
+
+128
+00:09:21.460 --> 00:09:32.160
+esse filtro aqui, ele vai mostrar vazio, porque eu não tenho uma categoria com o nome Category 2 e com a descrição 4.
+
+129
+00:09:32.820 --> 00:09:41.340
+Mas, obviamente, se eu fizer aqui um End Criteria, que eu busque uma categoria que tem o nome Category 2 e Description 2,
+
+130
+00:09:41.600 --> 00:09:48.100
+que aí sim eu fiz aqui para poder dar o sucesso, a gente vai ver que no quarto resultado aqui
+
+131
+00:09:48.100 --> 00:09:52.160
+ele vai conseguir fazer o retorno. Então agora com end eu posso combinar
+
+132
+00:09:52.160 --> 00:09:56.160
+da maneira que eu quiser aqui. Também posso fazer
+
+133
+00:09:56.160 --> 00:10:00.100
+um or criteria. No caso do
+
+134
+00:10:00.100 --> 00:10:04.040
+or, eu não tenho esse includes aqui
+
+135
+00:10:04.040 --> 00:10:10.300
+para que eu veja se o item está incluído. Na
+
+136
+00:10:10.300 --> 00:10:15.720
+verdade eu fiz aqui com o set. A gente só vai agregando os elementos aqui em tanto
+
+137
+00:10:15.720 --> 00:10:21.400
+faça como um como o outro. Então aqui no caso do OR, eu posso pesquisar uma categoria
+
+138
+00:10:21.400 --> 00:10:28.140
+que ou tenha o nome igual a categoria 2 ou description 4. Então, ao fazer aqui
+
+139
+00:10:28.140 --> 00:10:31.900
+o resultado, está aqui os dois registros.
+
+140
+00:10:32.300 --> 00:10:35.960
+Ele vai... não vai usar aquele include, ele só vai agregar
+
+141
+00:10:35.960 --> 00:10:40.000
+lembrando que o set que eu estou usando aqui, a gente já falou
+
+142
+00:10:40.000 --> 00:10:44.100
+dele aqui no curso. É uma boa estrutura de
+
+143
+00:10:44.100 --> 00:10:47.920
+organização dos dados. Enfim, então aqui eu tenho critério.
+
+144
+00:10:48.240 --> 00:10:51.960
+Mas essa aqui é uma definição clássica desse
+
+145
+00:10:51.960 --> 00:10:55.160
+pattern. Eu posso ter uma definição
+
+146
+00:10:55.160 --> 00:10:58.740
+mais
+
+147
+00:10:58.740 --> 00:11:03.940
+avançada no sentido de legibilidade. Se eu quiser
+
+148
+00:11:03.940 --> 00:11:07.240
+criar algo do tipo aqui, por exemplo, um Criteria Builder,
+
+149
+00:11:07.620 --> 00:11:11.960
+a gente já trabalhou bastante aqui com Builder Pattern também no curso,
+
+150
+00:11:12.580 --> 00:11:14.620
+o Criteria não é somente para poder filtrar,
+
+151
+00:11:14.620 --> 00:11:20.420
+eu posso ter ali questões de fazer sort, limit, offset, ou seja, paginação,
+
+152
+00:11:21.040 --> 00:11:22.620
+e aqui eu teria um filter, por exemplo,
+
+153
+00:11:24.320 --> 00:11:34.880
+que eu posso colocar, eu posso filtrar por qualquer dado, posso usar o end, o or também, então eu poderia ter algo do tipo,
+
+154
+00:11:44.200 --> 00:11:47.300
+criar aqui o meu builder e eu faço o filter ali, o end seria exatamente aqui dessa forma, e aqui por debaixo dos panos
+
+155
+00:11:47.300 --> 00:11:52.160
+eu poderia usar os critérios, eles ficam
+
+156
+00:11:52.160 --> 00:11:54.420
+todos separadinhos lá, porque é fácil para poder testar
+
+157
+00:11:54.420 --> 00:12:00.180
+esse tipo de pattern aqui seria bom
+
+158
+00:12:00.180 --> 00:12:04.060
+para poder errar, porque você vai criando coisas ali, se você não tem testes
+
+159
+00:12:04.060 --> 00:12:07.940
+você não tem basicamente nenhuma garantia que está funcionando, então aqui está
+
+160
+00:12:07.940 --> 00:12:11.000
+um end, eu poderia filtrar somente pelo
+
+161
+00:12:11.000 --> 00:12:15.900
+pelo name e category, mas posso colocar um end, posso
+
+162
+00:12:15.900 --> 00:12:19.480
+colocar um or, posso colocar um subend, enfim, daria para a gente poder fazer
+
+163
+00:12:19.480 --> 00:12:23.480
+uma organização desse tipo também, aí vai
+
+164
+00:12:23.480 --> 00:12:26.380
+de como você quer organizar tudo.
+
+165
+00:12:27.640 --> 00:12:29.380
+Eu tenho aqui também
+
+166
+00:12:29.380 --> 00:12:35.160
+se eu pegar aqui uma referência
+
+167
+00:12:35.160 --> 00:12:37.680
+de um framework que eu gosto
+
+168
+00:12:37.680 --> 00:12:40.520
+ele tem
+
+169
+00:12:40.520 --> 00:12:47.500
+esse padrão implementado, tipo aquele builder ali, que é o loopback, inclusive
+
+170
+00:12:47.500 --> 00:12:54.240
+é um framework mantido pela fundação, a mesma fundação que mantém o Node.js, a
+
+171
+00:12:54.240 --> 00:13:07.000
+gente vê aqui em packages, aí tem a parte de repository, tem aqui a parte dos filtros é filtro na verdade
+
+172
+00:13:07.000 --> 00:13:09.920
+tem aqui a parte do filtro
+
+173
+00:13:09.920 --> 00:13:11.440
+aí tem aqui carry
+
+174
+00:13:11.440 --> 00:13:16.840
+o que esse loopback faz?
+
+175
+00:13:16.900 --> 00:13:18.880
+ele é um framework tipo como o Nest
+
+176
+00:13:18.880 --> 00:13:20.520
+que trabalha também com API
+
+177
+00:13:20.520 --> 00:13:24.240
+já foi até vencedor de um prêmio em 2019
+
+178
+00:13:24.240 --> 00:13:25.760
+um framework bem legal,
+
+179
+00:13:26.240 --> 00:13:27.980
+mas ele implementa um builder para você
+
+180
+00:13:27.980 --> 00:13:30.060
+poder fazer esse
+
+181
+00:13:30.060 --> 00:13:32.160
+criteria pattern de uma forma
+
+182
+00:13:32.160 --> 00:13:34.020
+totalmente agnóstica. Ele não está
+
+183
+00:13:34.020 --> 00:13:35.160
+ligado aqui a nenhum
+
+184
+00:13:35.160 --> 00:13:37.600
+banco de dados ou nada do tipo.
+
+185
+00:13:37.720 --> 00:13:39.820
+Então, ele permite ali que você trabalhe
+
+186
+00:13:39.820 --> 00:13:42.000
+quais campos que você quer pegar, ordenação,
+
+187
+00:13:42.140 --> 00:13:43.060
+limite e tudo mais.
+
+188
+00:13:43.760 --> 00:13:45.420
+Então, é uma opção também que você pode instalar.
+
+189
+00:13:45.760 --> 00:13:47.400
+O pacote está separado, né?
+
+190
+00:13:47.460 --> 00:13:51.120
+Então, eventualmente, às vezes, eu utilizo algo do tipo quando eu necessito.
+
+191
+00:13:52.420 --> 00:13:54.380
+E aqui ele vai ter um Filter Builder.
+
+192
+00:13:55.340 --> 00:14:00.500
+Então, ele armazena aqui, ele separa em Where, em Fields, Order e tudo mais.
+
+193
+00:14:00.500 --> 00:14:04.340
+E aí nós temos aqui para baixo os métodos.
+
+194
+00:14:07.460 --> 00:14:08.320
+Você pode ir fazendo os ands, o or,
+
+195
+00:14:12.060 --> 00:14:13.240
+enfim, aí tem a negação aqui de equal, enfim.
+
+196
+00:14:15.340 --> 00:14:19.200
+Isso aqui é só uma opção para vocês poderem conhecer às vezes implementar tudo isso na mão aqui. Pode ser
+
+197
+00:14:19.200 --> 00:14:23.980
+algo muito complexo, é melhor pegar uma biblioteca do que implementar na mão.
+
+198
+00:14:28.420 --> 00:14:30.600
+Esse é o primeiro conhecimento que eu queria demonstrar para vocês sobre o Design Pattern.
+
+199
+00:14:31.600 --> 00:14:36.160
+Ele pode ser aplicado para você poder fazer as suas pesquisas nesses objetos.
+
+200
+00:14:36.160 --> 00:14:43.700
+Porque quando você tem uma coleção aqui com muitos dados,
+
+201
+00:14:43.900 --> 00:14:45.980
+muita complexidade para poder pesquisar,
+
+202
+00:14:46.860 --> 00:14:54.100
+aí a gente começa a fazer tipo um categories, collection, aí começa aquele filter.
+
+203
+00:14:54.580 --> 00:15:02.800
+Aí você vai filtrando aqui, depois coloca mais um end, e esse filter vai ficando complexo,
+
+204
+00:15:02.800 --> 00:15:07.360
+ele não é reutilizado, porque daqui a pouco você precisa de outros critérios para poder fazer a busca
+
+205
+00:15:07.360 --> 00:15:11.700
+e esses critérios vão se modificando, você vai perdendo controle
+
+206
+00:15:11.700 --> 00:15:16.200
+ele não vai sendo maturado
+
+207
+00:15:16.200 --> 00:15:19.980
+ao longo do tempo. Então, a gente tem que
+
+208
+00:15:19.980 --> 00:15:24.400
+ter, de fato, bom senso para quando a gente vai usar esse design pattern
+
+209
+00:15:24.400 --> 00:15:25.900
+eu não estou querendo dizer aqui a gente vai usar esse design pattern. Eu não estou querendo dizer aqui que
+
+210
+00:15:25.900 --> 00:15:27.800
+você vai usar esse design pattern
+
+211
+00:15:27.800 --> 00:15:29.680
+sempre, mas a gente
+
+212
+00:15:29.680 --> 00:15:31.820
+precisa saber que ele
+
+213
+00:15:31.820 --> 00:15:33.860
+existe e que ele resolve esses
+
+214
+00:15:33.860 --> 00:15:35.860
+problemas para filtros complexos. E eu estou
+
+215
+00:15:35.860 --> 00:15:37.040
+trazendo ele aqui justamente
+
+216
+00:15:37.040 --> 00:15:40.160
+no curso para uma opção
+
+217
+00:15:40.160 --> 00:15:42.120
+de a gente lidar
+
+218
+00:15:42.120 --> 00:15:43.980
+com ele em consultas, porque
+
+219
+00:15:43.980 --> 00:15:45.980
+em algum momento aí da sua carreira você vai acabar lidando com ele em consultas, porque em algum momento da sua carreira
+
+220
+00:15:45.980 --> 00:15:47.240
+você vai acabar lidando com ele.
+
+221
+00:15:47.300 --> 00:15:48.000
+Show de bola, pessoal.
+
+222
+00:15:48.160 --> 00:15:49.720
+Então, na próxima aula,
+
+223
+00:15:50.200 --> 00:15:52.040
+a gente vai ver ele aplicado,
+
+224
+00:15:52.100 --> 00:15:53.440
+eu fiz ali a implementação,
+
+225
+00:15:54.020 --> 00:15:55.260
+com repositório de categoria.
+
+226
+00:15:55.820 --> 00:15:57.520
+E aí depois a gente vai ter a nossa implementação.
+
+227
+00:15:57.660 --> 00:15:58.400
+Então, na próxima aula,
+
+228
+00:15:58.680 --> 00:16:00.300
+a gente vai ver ele sendo aplicado ali
+
+229
+00:16:00.300 --> 00:16:02.820
+no repositório do DDD.
+
+230
+00:16:03.020 --> 00:16:06.000
+Então, vamos seguir a nossa saga.
+

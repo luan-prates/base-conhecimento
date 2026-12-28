@@ -1,0 +1,510 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.000
+Olá pessoal, sejam muito bem-vindos a mais uma aula aqui do nosso curso.
+
+2
+00:00:04.000 --> 00:00:08.160
+Na aula anterior nós trabalhamos nos testes unitários do nosso Domain Event Publisher
+
+3
+00:00:08.160 --> 00:00:13.880
+e agora chegou o momento de nós de fato implementarmos o Domain Event Publisher lá na nossa camada
+
+4
+00:00:13.880 --> 00:00:14.880
+de aplicação.
+
+5
+00:00:14.880 --> 00:00:15.880
+Beleza?
+
+6
+00:00:15.880 --> 00:00:21.680
+Eu já estou aqui com o projeto aberto, estou com a classe Domain Event Publisher teste
+
+7
+00:00:21.680 --> 00:00:28.000
+aberta e eu vou copiar aqui o nome da nossa classe que nós definimos enquanto nós estávamos
+
+8
+00:00:28.000 --> 00:00:29.960
+testando o método Publish Async.
+
+9
+00:00:29.960 --> 00:00:33.800
+O nome que nós escolhemos foi Domain Event Publisher, então nós vamos copiar esse nome
+
+10
+00:00:33.800 --> 00:00:40.760
+aqui, vamos até o nosso projeto de aplicação, até o nosso FC CodeFlix Catalog Application
+
+11
+00:00:40.760 --> 00:00:46.000
+e nós vamos adicionar uma nova classe na própria raiz do projeto, tá bom?
+
+12
+00:00:46.000 --> 00:00:50.440
+Classe adicionada, agora nós precisamos tornar essa classe pública, essa classe também
+
+13
+00:00:50.440 --> 00:00:55.880
+precisa implementar o Domain Event Publisher, vou utilizar o Visual Studio aqui para implementar
+
+14
+00:00:56.560 --> 00:01:02.600
+a interface de forma automática, vou remover todos os usens desnecessários e também vou
+
+15
+00:01:02.600 --> 00:01:07.240
+definir um construtor aqui para o nosso Domain Event Publisher.
+
+16
+00:01:07.240 --> 00:01:11.680
+Se nós dermos uma olhada nos nossos testes, nós vamos verificar que nós precisamos que
+
+17
+00:01:11.680 --> 00:01:16.440
+o nosso Domain Event Publisher receba uma instância do Service Provider e é isso que
+
+18
+00:01:16.440 --> 00:01:17.440
+nós vamos fazer.
+
+19
+00:01:17.440 --> 00:01:22.720
+Então nós vamos criar aqui, primeiramente, uma propriedade privada read-only do tipo
+
+20
+00:01:22.720 --> 00:01:28.000
+eServiceProvider, chamado ServiceProvider, e nós vamos também passar uma instância
+
+21
+00:01:28.000 --> 00:01:30.080
+do ServiceProvider no nosso construtor.
+
+22
+00:01:30.080 --> 00:01:40.960
+Vamos fazer a atribuição aqui, ServiceProvider, ServiceProvider, agora nós podemos somente
+
+23
+00:01:40.960 --> 00:01:48.440
+refatorar aqui esse construtor para transformar em um ExpressionBody, beleza, já que nós
+
+24
+00:01:48.440 --> 00:01:53.720
+temos somente uma dependência, e aqui no nosso método publishAsync, vamos colocar
+
+25
+00:01:53.720 --> 00:02:00.000
+um async na assinatura do método, e nós vamos começar primeiro obtendo os handlers
+
+26
+00:02:00.000 --> 00:02:02.960
+para o nosso Domain Event.
+
+27
+00:02:02.960 --> 00:02:07.000
+Então como nós fazemos isso, nós chamamos o nosso ServiceProvider e nós vamos chamar
+
+28
+00:02:07.000 --> 00:02:14.360
+aqui GetServices, nós não temos um GetServices, pessoal, e por que nós precisamos de um GetServices?
+
+29
+00:02:14.360 --> 00:02:20.600
+Porque um Domain Event pode ser manipulado por mais de um handler, então o nosso ServiceProvider
+
+30
+00:02:20.600 --> 00:02:26.760
+tem que nos retornar uma lista de Domain Event Handlers, e não somente um, isso é muito
+
+31
+00:02:26.760 --> 00:02:27.760
+importante.
+
+32
+00:02:27.760 --> 00:02:33.080
+Nós não temos aqui o GetServices para o nosso ServiceProvider padrão, porém se nós
+
+33
+00:02:33.080 --> 00:02:44.080
+instalarmos aqui no nosso projeto o Microsoft Extensions Dependency Injection, nós vamos
+
+34
+00:02:44.080 --> 00:02:50.840
+ter acesso ao método GetServices, beleza, já foi instalado, e agora nós podemos vir
+
+35
+00:02:50.840 --> 00:02:57.520
+aqui e chamarmos GetServices, vamos edificar se nós conseguimos, conseguimos, então vamos
+
+36
+00:02:57.520 --> 00:03:04.600
+importar o Using, beleza, e aqui nós precisamos passar o tipo do Service que nós estamos
+
+37
+00:03:04.600 --> 00:03:11.680
+precisando aqui, que é Domain Event Handler, com um tipo genérico, e aqui nós já vemos
+
+38
+00:03:11.680 --> 00:03:18.520
+um problema, porque nós teríamos que passar, pessoal, explicitamente o evento derivado,
+
+39
+00:03:18.520 --> 00:03:23.120
+o evento específico, não o Domain Event, porque se nós colocarmos Domain Event aqui,
+
+40
+00:03:23.120 --> 00:03:28.680
+nós não vamos ter nenhum Handler para um Domain Event genérico, abstrato, nós precisamos
+
+41
+00:03:28.680 --> 00:03:33.360
+de fato do tipo derivado, por exemplo, se nós soubéssemos que nós iríamos tratar
+
+42
+00:03:33.360 --> 00:03:41.040
+somente um Video Uploaded Event, nós iríamos chamar aqui Video Uploaded Event, beleza,
+
+43
+00:03:41.040 --> 00:03:46.000
+mas a gente não sabe, porque nós estamos criando um Publisher genérico, então nós
+
+44
+00:03:46.000 --> 00:03:50.720
+precisamos aqui de um tipo genérico para isso, como nós fazemos isso, nós vamos definir
+
+45
+00:03:50.720 --> 00:04:00.320
+aqui no nosso método um T-Domain Event, beleza, esse T-Domain Event, possui uma restrição,
+
+46
+00:04:00.320 --> 00:04:05.480
+ele precisa ser do tipo Domain Event, então qualquer classe derivada, qualquer instância
+
+47
+00:04:05.480 --> 00:04:13.000
+derivada, filha de um Domain Event, pode ser passado aqui nesse Publish Async, beleza,
+
+48
+00:04:13.000 --> 00:04:18.520
+e aqui no lugar de nós recebermos explicitamente um Domain Event, nós vamos receber um T-Domain
+
+49
+00:04:18.520 --> 00:04:26.480
+Event, e agora nós podemos aqui passar esse T-Domain Event para o nosso Service Provider,
+
+50
+00:04:26.480 --> 00:04:31.160
+beleza, então aqui nós já temos a lista de nossos Handlers, e antes de nós iterarmos
+
+51
+00:04:31.160 --> 00:04:40.560
+aqui sobre esses Handlers, nós vamos verificar se esses Handlers são nulos, ou se eles não
+
+52
+00:04:40.560 --> 00:04:47.640
+possuem nenhum elemento, se eles são uma lista vazia, em ambos os casos nós vamos só retornar,
+
+53
+00:04:47.640 --> 00:04:51.320
+beleza, então nós não precisamos fazer nada, se não tem nenhum Event Handler, se
+
+54
+00:04:51.320 --> 00:04:56.000
+não tem ninguém interessado nesse evento, nós simplesmente retornamos sem realizar
+
+55
+00:04:56.000 --> 00:04:59.880
+ação nenhuma, na prática isso não vai acontecer, se acontecer provavelmente é porque
+
+56
+00:04:59.880 --> 00:05:06.280
+nós esquecemos de registrar o Event Handler, mas nós vamos adicionar aqui esse check para
+
+57
+00:05:06.280 --> 00:05:12.400
+nós sabermos que tudo vai funcionar, beleza, e agora nós vamos iterar, vamos iterar sobre
+
+58
+00:05:12.400 --> 00:05:21.480
+cada um dos Handlers em Handlers, beleza, e aqui nós vamos invocar o nosso Handler.handle,
+
+59
+00:05:21.480 --> 00:05:31.200
+passando pessoal, o nosso Domain Event, e um Cancellation Token, e aqui nós vamos também
+
+60
+00:05:31.200 --> 00:05:35.120
+alterar a assinatura desse método para receber um Cancellation Token, tá bom, nós já
+
+61
+00:05:35.120 --> 00:05:41.000
+tínhamos esquecido de definir um Cancellation Token aqui, mas ainda está em tempo, então
+
+62
+00:05:41.000 --> 00:05:45.000
+Cancellation Token, e aqui nós precisamos colocar um Await, porque esse método aqui
+
+63
+00:05:45.000 --> 00:05:51.280
+também é assíncrono, nós temos um problema, nós acabamos de quebrar o contrato, mas nós
+
+64
+00:05:51.280 --> 00:05:55.960
+podemos alterar esse contrato, já que nós estamos começando a trabalhar com ele agora,
+
+65
+00:05:55.960 --> 00:06:02.600
+ainda está em tempo de nós alterarmos o contrato, vou até essa interface e vou alterar
+
+66
+00:06:02.600 --> 00:06:10.640
+o método PublishAsync, e aqui está pessoal, PublishAsync já alterado aqui na interface,
+
+67
+00:06:10.640 --> 00:06:16.720
+não temos mais nenhum erro aqui no nosso Domain Event Publisher, vou remover aqui o
+
+68
+00:06:16.720 --> 00:06:21.160
+que não está sendo utilizado em termos de Usings, e agora nós precisamos dar uma olhada
+
+69
+00:06:21.160 --> 00:06:26.280
+aqui nos nossos testes, primeiro nós vamos importar o nosso Domain Event Publisher, porque
+
+70
+00:06:26.280 --> 00:06:36.680
+agora nós temos acesso a ele, temos um erro aqui de Build Service Provider, bom, não
+
+71
+00:06:36.680 --> 00:06:44.440
+era para nós termos esse erro, bom, provavelmente deve ser algum bug aqui do Visual Studio,
+
+72
+00:06:44.440 --> 00:06:50.640
+depois nós vamos dar um Clean Assolution, e vamos verificar se o projeto compila.
+
+73
+00:06:50.640 --> 00:06:53.840
+Agora eu vou passar um Cancellation Token None aqui, já que nós alteramos o nosso
+
+74
+00:06:53.840 --> 00:07:00.720
+PublishAsync, e a mesma coisa aqui no nosso outro caso de teste, beleza, precisamos passar
+
+75
+00:07:00.720 --> 00:07:07.560
+um Cancellation Token aqui, e é isso pessoal, vamos dar um Clean no projeto, vou dar um
+
+76
+00:07:07.560 --> 00:07:15.240
+Clean Solution aqui, beleza, limpou tudo, agora nós vamos Buildar, deixa eu Buildar
+
+77
+00:07:15.240 --> 00:07:21.800
+só o projeto de Unit Test, para nós verificarmos se vai dar algum problema, não, não deu nenhum
+
+78
+00:07:21.800 --> 00:07:27.640
+problema, então 4 projetos Buildados com sucesso, provavelmente era um bug aqui no
+
+79
+00:07:27.640 --> 00:07:34.400
+Visual Studio, beleza, já apareceu aqui o Build Service Provider, e agora a parte mais
+
+80
+00:07:34.400 --> 00:07:39.480
+importante que é nós testarmos e verificar se está tudo funcionando, então nós podemos
+
+81
+00:07:39.480 --> 00:07:44.720
+ver aqui que nós temos um teste para o nosso Domain Event Publisher, e nós vamos executar
+
+82
+00:07:44.720 --> 00:07:53.040
+esses testes aqui, dois testes, vamos lá, e pessoal, beleza, funcionou tudo, tudo conforme
+
+83
+00:07:53.040 --> 00:08:01.760
+esperado, porém, nós podemos ter aqui um caso em que o nosso Domain Event Publisher
+
+84
+00:08:01.760 --> 00:08:07.920
+não comportará da maneira que nós esperamos pessoal, que é o seguinte, imagine que aqui
+
+85
+00:08:07.920 --> 00:08:14.680
+esse Event, ele tenha sido declarado como um Domain Event, apesar de nós estarmos atribuindo
+
+86
+00:08:14.680 --> 00:08:21.200
+ao Event, um Domain Event To Be Handled Fake, nós poderíamos fazer o seguinte, poderíamos
+
+87
+00:08:21.200 --> 00:08:28.000
+declarar o tipo explicitamente como um Domain Event, isso não é um problema, porque o nosso
+
+88
+00:08:28.000 --> 00:08:34.800
+Domain Event To Be Handled Fake é uma classe derivada do nosso Domain Event, então isso
+
+89
+00:08:34.800 --> 00:08:39.560
+não é um problema, vamos verificar se os nossos testes continuam passando, mas antes
+
+90
+00:08:39.560 --> 00:08:45.240
+nós precisamos só, aqui no nosso Handle, nós precisamos dar um Cache aqui para informar
+
+91
+00:08:45.240 --> 00:08:54.080
+que o tipo é um Domain Event To Be Handled Fake, tá bom, e nós vamos testar e verificar
+
+92
+00:08:54.080 --> 00:09:03.800
+se esse teste aqui continua passando, vamos lá, executando, vamos esperar, e não, nós
+
+93
+00:09:03.800 --> 00:09:08.960
+temos um erro aqui, vamos dar uma olhada pessoal, vou debugar aqui com vocês, e por que eu estou
+
+94
+00:09:08.960 --> 00:09:15.480
+fazendo isso, porque na maioria das vezes, nós não vamos saber exatamente o tipo do
+
+95
+00:09:15.480 --> 00:09:20.720
+evento que nós estamos enviando para o nosso Publisher, nós não vamos declarar uma variável
+
+96
+00:09:20.720 --> 00:09:25.040
+com o tipo de evento certo, a instância vai ser uma instância correta, uma instância
+
+97
+00:09:25.040 --> 00:09:30.880
+de um tipo derivado, porém muitas vezes a variável foi declarada como um tipo genérico
+
+98
+00:09:30.880 --> 00:09:38.280
+que é o nosso Domain Event, e não vai funcionar, porque, vamos ir aqui em Debug, vamos esperar
+
+99
+00:09:38.280 --> 00:09:45.680
+que o projeto ISO já compilou, já está parado aqui, vou apertar F11, beleza, criamos
+
+100
+00:09:45.680 --> 00:09:50.640
+um Domain Event aqui, agora nós vamos lá no nosso Publisher assim que nós acabamos
+
+101
+00:09:50.640 --> 00:09:55.800
+de criar, deixa eu só diminuir aqui para ficar um pouco mais fácil de nós visualizarmos,
+
+102
+00:09:55.800 --> 00:10:03.280
+beleza, e agora, aqui na nossa janela imediata, eu vou fazer o seguinte pessoal, eu vou chamar
+
+103
+00:10:03.280 --> 00:10:10.240
+o meu type of, de tDomainEvent, e vou printar o nome desse Domain Event, e aqui está o
+
+104
+00:10:10.240 --> 00:10:17.080
+problema, então esse tDomainEvent, ele não é o tipo da instância que nós estamos recebendo,
+
+105
+00:10:17.080 --> 00:10:24.800
+ele é o tipo da variável que recebeu a atribuição de uma instância específica de Domain Event,
+
+106
+00:10:24.800 --> 00:10:29.400
+ou claro, para vocês pessoal, então, lá no nosso teste, quem está chamando, está
+
+107
+00:10:29.440 --> 00:10:35.160
+enviando uma variável do tipo Domain Event com uma instância específica, que é a instância
+
+108
+00:10:35.160 --> 00:10:41.960
+Domain Event to be Handled fake, porém, quando nós recebemos aqui, o tipo é tDomainEvent,
+
+109
+00:10:41.960 --> 00:10:48.040
+na verdade é Domain Event, e aí nós temos esse problema, e como nós conseguimos resolver
+
+110
+00:10:48.040 --> 00:10:49.040
+isso?
+
+111
+00:10:49.040 --> 00:10:55.000
+Como nós conseguimos, em runtime, fazer com que o nosso Publisher assim que entenda que
+
+112
+00:10:55.000 --> 00:10:59.520
+o que nós precisamos aqui é do tipo derivado, não do tipo genérico, não do tipo Domain
+
+113
+00:10:59.520 --> 00:11:07.640
+Event, então eu vou parar aqui o compilador, tem uma setezinha aqui pessoal, que é simples,
+
+114
+00:11:07.640 --> 00:11:13.160
+porém não é fácil de supor e de chegar a essa conclusão, mas a gente pode dar um
+
+115
+00:11:13.160 --> 00:11:20.720
+cache aqui no nosso event, para Dynamic, e quando nós colocamos um Dynamic aqui, em
+
+116
+00:11:20.720 --> 00:11:26.720
+runtime, enquanto a nossa aplicação está rodando, ela vai fazer a inferência de qual
+
+117
+00:11:26.720 --> 00:11:32.960
+que é o tipo do evento, e vai passar o tipo correto, vai passar o tipo derivado, beleza?
+
+118
+00:11:32.960 --> 00:11:37.520
+Não vai passar o Domain Event, vai passar o tipo derivado, então vamos testar aqui
+
+119
+00:11:37.520 --> 00:11:45.080
+para ver se funciona, vamos dar um run, e funcionou agora, eu vou até adicionar um
+
+120
+00:11:45.080 --> 00:11:50.800
+breakpoint aqui novamente, nós vamos fazer o debug, vamos esperar chegar no nosso Publisher
+
+121
+00:11:50.800 --> 00:11:56.880
+assim que nós vamos dar um F11 aqui, e agora nós vamos executar aqui na nossa janela imediata,
+
+122
+00:11:56.880 --> 00:12:02.760
+provavelmente está um pouco pequena a fonte aqui para vocês, mas eu acho que dá para
+
+123
+00:12:02.760 --> 00:12:12.360
+ver ainda, eu vou copiar, vou colar, vou executar aqui, e pronto, agora nós temos aqui exatamente
+
+124
+00:12:12.360 --> 00:12:17.560
+o tipo que nós esperamos receber, Domain Event To Be Handled Fake, se nós dermos um
+
+125
+00:12:17.560 --> 00:12:24.000
+continue, pronto, o nosso Publisher assim que agora está funcionando perfeitamente.
+
+126
+00:12:24.000 --> 00:12:28.240
+Beleza pessoal, espero que vocês tenham gostado, espero que vocês tenham aprendido, vejo vocês
+
+127
+00:12:28.240 --> 00:12:29.080
+na próxima aula.
+

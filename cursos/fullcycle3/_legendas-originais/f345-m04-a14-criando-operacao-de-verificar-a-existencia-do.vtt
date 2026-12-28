@@ -1,0 +1,338 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:01.120
+Salve, beleza?
+
+2
+00:00:01.620 --> 00:00:03.760
+Continuamos com a nossa API do catálogo.
+
+3
+00:00:03.860 --> 00:00:07.660
+Agora vamos implementar o método ExistsByIDs.
+
+4
+00:00:08.340 --> 00:00:11.220
+Esse método foi feito no microserviço anterior
+
+5
+00:00:11.220 --> 00:00:13.180
+e agora no contexto do Elasticsearch
+
+6
+00:00:13.180 --> 00:00:17.080
+vai ter algumas configurações da consulta
+
+7
+00:00:17.080 --> 00:00:19.180
+que vão ser interessantes para a gente continuar
+
+8
+00:00:19.180 --> 00:00:22.180
+aprendendo mais coisas do Elasticsearch.
+
+9
+00:00:22.340 --> 00:00:23.060
+Então, bora lá.
+
+10
+00:00:23.140 --> 00:00:27.360
+O objetivo desse método, como foi feito lá no microserviço,
+
+11
+00:00:27.440 --> 00:00:31.280
+no outro microserviço, é passar uma coleção de IDs como objetos de valores
+
+12
+00:00:31.280 --> 00:00:35.940
+e ele retornar os IDs que existem e os que não existem.
+
+13
+00:00:35.940 --> 00:00:39.980
+A gente sabe, quem consultar sabe muito bem
+
+14
+00:00:39.980 --> 00:00:43.940
+o que existe e o que não existe. Então, nós temos aqui uma consulta
+
+15
+00:00:44.640 --> 00:00:48.720
+que é idêntico
+
+16
+00:00:48.720 --> 00:00:52.620
+ao que a gente já fez na aula anterior, então eu estou
+
+17
+00:00:52.620 --> 00:00:56.480
+passando essa lista de IDs aqui para IDs com values
+
+18
+00:00:56.480 --> 00:01:00.680
+é como se fosse um R-Indy, um banco tradicional, e também colocando aqui
+
+19
+00:01:00.680 --> 00:01:04.640
+de praxe apenas que os documentos tem que ser do tipo category
+
+20
+00:01:04.640 --> 00:01:08.500
+usando must, então isso aqui é um end, só vai retornar os documentos
+
+21
+00:01:08.500 --> 00:01:10.280
+se isso aqui for, as duas
+
+22
+00:01:10.280 --> 00:01:16.080
+critérios forem verdadeiros, e aqui embaixo
+
+23
+00:01:16.080 --> 00:01:19.680
+vou pegar os documentos, e aí
+
+24
+00:01:19.680 --> 00:01:23.840
+inclusive, isso aqui eu até peguei de outra coisa que eu tenho, vou até mudar
+
+25
+00:01:23.840 --> 00:01:25.780
+aqui pra, agora que eu tinha visto,
+
+26
+00:01:27.660 --> 00:01:36.080
+de gênero para categoria e aqui também para categoria.
+
+27
+00:01:38.000 --> 00:01:42.940
+Então, aqui eu faço um mapa de todos que existem, pegando os documentos consultados.
+
+28
+00:01:42.940 --> 00:01:48.160
+Então, converto aqui para o objeto de valor, passando aqui
+
+29
+00:01:48.160 --> 00:01:52.340
+a gente vai resolver esses errinhos aqui na aula, e depois eu filtro, a mesma lógica
+
+30
+00:01:52.340 --> 00:01:56.000
+do findById que a gente fez na aula passada, a gente usa ali o
+
+31
+00:01:56.000 --> 00:02:00.000
+sum negado, para que eu filtre
+
+32
+00:02:00.000 --> 00:02:03.760
+os que não são existentes, ou seja, que ele não encontrou nada aqui, então
+
+33
+00:02:03.760 --> 00:02:08.180
+ele vai ser incluído aqui nessa variável
+
+34
+00:02:08.180 --> 00:02:10.160
+e a gente retorna as duas. Primeira coisa,
+
+35
+00:02:12.900 --> 00:02:16.400
+se eu deixar a consulta
+
+36
+00:02:16.400 --> 00:02:20.160
+sem esse source igual a falso, ele vai acabar
+
+37
+00:02:20.160 --> 00:02:24.300
+retornando os dados do documento. A gente só quer ver se existe ou não.
+
+38
+00:02:24.860 --> 00:02:29.000
+Então a gente está falando aqui sobre performance. Então estou carregando esses
+
+39
+00:02:29.000 --> 00:02:33.500
+documentos, isso tem um custo de memória, tem custo de processamento, então se eu não
+
+40
+00:02:33.500 --> 00:02:38.060
+carrego o source que são os dados, acaba ficando mais leve. E aqui quando eu
+
+41
+00:02:38.060 --> 00:02:44.780
+coloco esse source igual a false, ele dá um erro de TypeScript aqui, inclusive são
+
+42
+00:02:44.780 --> 00:02:53.060
+aqueles erros que são difíceis de identificar, mas o que de fato está acontecendo aqui?
+
+43
+00:02:53.140 --> 00:03:03.340
+Ele está falando que o source, se eu olhar o tipo dele, ele é uma string ou uma coleção de strings.
+
+44
+00:03:03.520 --> 00:03:07.040
+Aqui no source eu consigo falar assim, eu quero que você retorne apenas
+
+45
+00:03:07.040 --> 00:03:11.900
+tais campos ali do documento. Então ele pega somente aqueles campos, como se você estivesse fazendo um select
+
+46
+00:03:11.900 --> 00:03:19.000
+lá com os campos que você quer. Mas ele aceita também o false. E tem um erro de tipagem ali.
+
+47
+00:03:19.000 --> 00:03:25.400
+Então a gente se recorre mais uma vez ao n, ou eu posso simplesmente também colocar aqui um
+
+48
+00:03:25.400 --> 00:03:39.600
+expectError source nb.AbulionType
+
+49
+00:03:39.600 --> 00:03:42.320
+aqui
+
+50
+00:03:43.380 --> 00:03:45.260
+caso teria que ser aqui em cima
+
+51
+00:03:45.260 --> 00:03:47.840
+isso aqui não seria legal porque se tivesse
+
+52
+00:03:47.840 --> 00:03:50.140
+algum outro erro aqui ele acabaria
+
+53
+00:03:50.140 --> 00:03:52.100
+o caso seria
+
+54
+00:03:52.100 --> 00:03:54.060
+colocar um
+
+55
+00:03:54.060 --> 00:03:54.900
+N aqui mesmo
+
+56
+00:03:54.900 --> 00:03:57.860
+a gente testa pra ver qual
+
+57
+00:03:57.860 --> 00:03:58.900
+seria a melhor solução
+
+58
+00:03:58.900 --> 00:04:01.740
+agora aqui ele está falando que o ID
+
+59
+00:04:01.740 --> 00:04:03.960
+pode ser string como pode ser
+
+60
+00:04:03.960 --> 00:04:05.940
+undefined, que a gente vai receber ele?
+
+61
+00:04:06.720 --> 00:04:11.500
+Então, na verdade aqui eu tenho que converter ele para string.
+
+62
+00:04:11.760 --> 00:04:17.080
+Eu não posso fazer o assertion no ali porque a gente tem que forçar aqui para string.
+
+63
+00:04:17.180 --> 00:04:17.580
+Beleza.
+
+64
+00:04:18.160 --> 00:04:23.180
+Então nós temos aqui o nosso método e aqui já tem o teste também,
+
+65
+00:04:23.380 --> 00:04:25.760
+que é algo que a gente já fez lá no microserviço anterior.
+
+66
+00:04:26.540 --> 00:04:29.000
+Cria-se aqui uma categoria com...
+
+67
+00:04:31.300 --> 00:04:32.580
+Test Data Builder.
+
+68
+00:04:32.640 --> 00:04:36.440
+Aí eu estou fazendo a inserção dela aqui duas vezes.
+
+69
+00:04:37.440 --> 00:04:39.000
+Aí eu faço a consulta aqui...
+
+70
+00:04:42.000 --> 00:04:51.580
+Do Categor ID. do categor id, ele vai falar, na verdade esse aqui não tem, porque eu inseri duas vezes, né?
+
+71
+00:04:53.060 --> 00:04:54.220
+Eu vou inserir uma vez só.
+
+72
+00:04:56.580 --> 00:04:59.860
+Aí eu faço aqui a consulta, ele vai ter que ter aqui o exist 0,
+
+73
+00:04:59.860 --> 00:05:10.500
+aí depois a gente vai acabar criando aqui dois IDs, ele vai falar que existe Z0,
+
+74
+00:05:10.560 --> 00:05:13.760
+se eu estou fazendo aqui a consulta desses dois que não correspondem a categorias.
+
+75
+00:05:15.740 --> 00:05:22.820
+E aí já tem aquele toBeValueObject, para ver se os dois valores aqui correspondem aos dois valores,
+
+76
+00:05:22.820 --> 00:05:25.460
+os objetos de valores.
+
+77
+00:05:25.460 --> 00:05:31.700
+E agora se eu fizer a consulta aqui de um existente e de um não existente, então vou
+
+78
+00:05:31.700 --> 00:05:39.100
+ter que ter uma posição no Exists e uma posição no Not Exists. Então vamos rodar
+
+79
+00:05:39.100 --> 00:05:48.800
+aqui. Beleza. Inclusive eu acho que eu esqueci um console.log aqui. Algum console.log perdido? Não. E tem esse carry
+
+80
+00:05:48.800 --> 00:05:54.320
+que estava aqui em cima. Show de bola. Então nós já temos essa parte aqui pronta. O que está faltando
+
+81
+00:05:54.320 --> 00:06:05.940
+para a gente poder fechar? Nossa opositor foi criado aí bem rápido. Está faltando aqui o Update, Delete e o Get Entity. Vou até aproveitar e já colocar aqui o próprio Category.
+
+82
+00:06:06.780 --> 00:06:12.260
+Faltam esses dois aqui também que, com o que a gente já sabe, já fica mais fácil de fazer.
+
+83
+00:06:12.400 --> 00:06:13.820
+Então, pessoal, vamos seguir na nossa saga.
+
+84
+00:06:13.960 --> 00:06:15.440
+É isso aí e até a próxima.
+

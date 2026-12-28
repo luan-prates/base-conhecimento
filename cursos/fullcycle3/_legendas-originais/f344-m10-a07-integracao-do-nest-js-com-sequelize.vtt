@@ -1,0 +1,742 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:02.000
+Continuamos a nossa saga aqui no nosso CodeFlex,
+
+2
+00:00:02.140 --> 00:00:03.500
+nosso time do catálogo.
+
+3
+00:00:03.640 --> 00:00:07.000
+Agora, vamos fazer a integração do Nest com o SQLite
+
+4
+00:00:07.140 --> 00:00:11.200
+para que a gente possa, de fato, começar a postar ali os serviços
+
+5
+00:00:11.340 --> 00:00:13.600
+dentro do nosso módulo, o CategoriesModule,
+
+6
+00:00:13.740 --> 00:00:15.000
+que é o que a gente criou.
+
+7
+00:00:16.000 --> 00:00:21.200
+Como eu já falei, o NestJS é um framework muito versátil,
+
+8
+00:00:21.340 --> 00:00:23.400
+permite que a gente faça ali integração
+
+9
+00:00:24.440 --> 00:00:26.400
+com vários bancos de dados.
+
+10
+00:00:26.400 --> 00:00:29.800
+Ele não tem URM próprio, foi uma boa decisão de eu não ter tomado
+
+11
+00:00:29.940 --> 00:00:31.700
+de criar um novo URM,
+
+12
+00:00:31.840 --> 00:00:34.800
+porque a gente já tem vários URMs muito bem estabelecidos
+
+13
+00:00:34.940 --> 00:00:36.000
+na comunidade.
+
+14
+00:00:36.140 --> 00:00:39.000
+SQLite, Prisma, TypeURM, por aí vai, enfim.
+
+15
+00:00:39.140 --> 00:00:41.200
+Então, ele se integra com a maioria desses,
+
+16
+00:00:41.340 --> 00:00:45.000
+então, ele usa esses integrados ali com a aplicação Nest
+
+17
+00:00:45.140 --> 00:00:47.800
+e permite que a gente vá usando nos serviços e etc.
+
+18
+00:00:47.940 --> 00:00:51.600
+Então, o que a gente tem que fazer é usar o módulo do Nest com SQLite
+
+19
+00:00:51.740 --> 00:00:54.400
+para poder fazer a integração com o nosso modelo.
+
+20
+00:00:54.400 --> 00:00:56.700
+Com o SQLite para poder fazer a integração.
+
+21
+00:00:56.840 --> 00:00:59.540
+Então, bora fazer essa integração aqui.
+
+22
+00:01:00.400 --> 00:01:01.800
+A primeira coisa que a gente vai fazer,
+
+23
+00:01:01.940 --> 00:01:04.300
+inclusive, eu tinha feito aqui uma instalação
+
+24
+00:01:04.440 --> 00:01:07.640
+só para ver se o meu NPM estava funcionando.
+
+25
+00:01:09.040 --> 00:01:13.200
+A gente vai fazer o npm install arroba nestjs barra SQLite.
+
+26
+00:01:13.340 --> 00:01:15.900
+Então, sempre, qualquer coisa que você quiser,
+
+27
+00:01:16.040 --> 00:01:20.800
+tiver o módulo lá do TypeURM, do MicroURM,
+
+28
+00:01:20.940 --> 00:01:24.140
+sempre vai ter uma lib para você poder fazer a instalação.
+
+29
+00:01:24.200 --> 00:01:25.240
+Beleza.
+
+30
+00:01:25.380 --> 00:01:28.780
+Então, aqui, antes do categories módulo,
+
+31
+00:01:29.940 --> 00:01:33.440
+a ordem dos módulos, nesse caso, é importante.
+
+32
+00:01:34.580 --> 00:01:37.840
+A gente vai importar o SQLite módulo for root.
+
+33
+00:01:37.980 --> 00:01:40.040
+Nós temos esses três métodos aqui.
+
+34
+00:01:41.080 --> 00:01:43.080
+for root async,
+
+35
+00:01:43.680 --> 00:01:45.540
+para a gente poder criar de forma assíncrona,
+
+36
+00:01:45.680 --> 00:01:49.940
+permitindo usar outros serviços para poder montar a nossa instância.
+
+37
+00:01:50.280 --> 00:01:53.080
+O for root e o for feature,
+
+38
+00:01:53.140 --> 00:01:54.820
+por que o for feature não está aparecendo aqui?
+
+39
+00:01:54.940 --> 00:01:55.980
+Ah, está aqui em cima.
+
+40
+00:01:56.820 --> 00:01:59.420
+O for root e o for feature
+
+41
+00:01:59.540 --> 00:02:05.020
+acabam sendo uma convenção que a comunidade do Nest faz.
+
+42
+00:02:05.140 --> 00:02:08.540
+E, na verdade, essa questão toda modular vem lá do Angular,
+
+43
+00:02:09.220 --> 00:02:12.580
+que serve, às vezes, porque tem um módulo que eu queira colocar,
+
+44
+00:02:13.380 --> 00:02:15.780
+ele tem que ficar no módulo raiz
+
+45
+00:02:16.880 --> 00:02:19.340
+para eu poder criar ali alguma coisa global,
+
+46
+00:02:19.480 --> 00:02:21.180
+fazer alguma configuração global,
+
+47
+00:02:22.180 --> 00:02:26.680
+e o for feature vai entrar nos módulos filhos.
+
+48
+00:02:27.120 --> 00:02:30.180
+Nesse caso, a diferença é que vai ser o for root
+
+49
+00:02:30.320 --> 00:02:32.480
+para poder criar a instância do SQLite,
+
+50
+00:02:32.880 --> 00:02:35.080
+e o for feature para que a gente possa habilitar
+
+51
+00:02:35.220 --> 00:02:38.820
+os módulos específicos nos módulos filhos.
+
+52
+00:02:38.940 --> 00:02:41.520
+Então, às vezes, eu tenho aqui, nesse for root,
+
+53
+00:02:41.640 --> 00:02:45.080
+eu tenho dez módulos registrados aqui na minha instância,
+
+54
+00:02:45.640 --> 00:02:48.320
+mas aí eu só vou usar três no meu módulo filho.
+
+55
+00:02:48.420 --> 00:02:52.120
+Então, a gente coloca o for feature
+
+56
+00:02:52.680 --> 00:02:55.520
+ali para aquele módulo, somente esses três carinhas,
+
+57
+00:02:55.660 --> 00:02:57.620
+para eu poder dimensionar melhor.
+
+58
+00:02:58.380 --> 00:03:00.720
+Então, isso aqui é muito comum.
+
+59
+00:03:00.860 --> 00:03:03.020
+Se você não está utilizando nenhum tipo de módulo,
+
+60
+00:03:03.160 --> 00:03:06.120
+a gente poderia colocar um embaixo do outro também,
+
+61
+00:03:06.260 --> 00:03:09.720
+mas sempre são dois registros nesse caso.
+
+62
+00:03:11.020 --> 00:03:12.520
+Vamos tirar aqui o for feature.
+
+63
+00:03:12.660 --> 00:03:14.420
+Então, isso aqui vai ser um objeto.
+
+64
+00:03:15.420 --> 00:03:19.220
+A gente pode pegar lá do config, do shared,
+
+65
+00:03:19.360 --> 00:03:21.080
+essas opções aqui.
+
+66
+00:03:21.760 --> 00:03:22.760
+Vai ser exatamente isso.
+
+67
+00:03:22.880 --> 00:03:24.880
+Por enquanto, eu não vou trabalhar com variável de ambiente.
+
+68
+00:03:25.020 --> 00:03:30.280
+Então, aqui em host, a gente vai colocar aquele memory,
+
+69
+00:03:30.720 --> 00:03:34.580
+e o login eu quero como false, por enquanto.
+
+70
+00:03:37.960 --> 00:03:40.560
+Aí nós temos que passar aqui os módulos.
+
+71
+00:03:40.680 --> 00:03:42.480
+Então, o que eu tenho de módulo aqui?
+
+72
+00:03:42.880 --> 00:03:46.340
+Eu tenho o CategoryModule lá do nosso Core.
+
+73
+00:03:46.480 --> 00:03:47.720
+Então, pela primeira vez,
+
+74
+00:03:48.540 --> 00:03:53.920
+aqui nós temos o NestJS utilizando algo do Core.
+
+75
+00:03:54.920 --> 00:04:00.620
+Agora, a gente vai chegar no nosso módulo de categorias.
+
+76
+00:04:01.820 --> 00:04:03.680
+Vou passar um import.
+
+77
+00:04:05.320 --> 00:04:12.120
+E aí eu tenho aqui um SQLizingModule.
+
+78
+00:04:13.480 --> 00:04:14.740
+ForFeature.
+
+79
+00:04:17.220 --> 00:04:18.620
+CategoryModule também.
+
+80
+00:04:18.740 --> 00:04:20.220
+Aqui a gente só passa...
+
+81
+00:04:21.820 --> 00:04:24.840
+Só tenho isso e a conexão para poder trabalhar,
+
+82
+00:04:24.980 --> 00:04:27.620
+se quiser trabalhar com múltiplas conexões e etc.
+
+83
+00:04:28.620 --> 00:04:29.620
+Show de bola.
+
+84
+00:04:29.740 --> 00:04:32.480
+Então, feito isso, para ver se está ok,
+
+85
+00:04:32.620 --> 00:04:35.340
+a gente pode fazer aqui um startDev.
+
+86
+00:04:36.220 --> 00:04:41.220
+O startDev já vai nos dar um pano de visualização,
+
+87
+00:04:41.960 --> 00:04:43.580
+um panorama geral ali,
+
+88
+00:04:43.720 --> 00:04:47.760
+porque ele vai mostrar que o SQLizingModule foi iniciado.
+
+89
+00:04:50.360 --> 00:04:52.680
+Então, já está ok.
+
+90
+00:04:52.820 --> 00:04:55.280
+Vamos registrar o primeiro serviço,
+
+91
+00:04:55.760 --> 00:04:59.220
+que é justamente o repositório SQLizing.
+
+92
+00:04:59.360 --> 00:05:02.480
+Então, como a gente sempre vai puxar lá do Core,
+
+93
+00:05:02.620 --> 00:05:03.820
+vai ser um registro manual,
+
+94
+00:05:04.120 --> 00:05:09.620
+eu quero prover aqui o CategorySQLizingRepository.
+
+95
+00:05:10.620 --> 00:05:13.160
+E a gente vai ter que passar um módulo para ele,
+
+96
+00:05:14.160 --> 00:05:15.160
+na instância dele.
+
+97
+00:05:15.280 --> 00:05:16.880
+Então, vou fazer uma Factory.
+
+98
+00:05:18.280 --> 00:05:21.960
+E nessa Factory vai ser um nil da própria classe.
+
+99
+00:05:22.080 --> 00:05:23.960
+E aqui a gente passa o CategoryModule,
+
+100
+00:05:24.080 --> 00:05:25.360
+mas cuidado aqui, tá?
+
+101
+00:05:27.680 --> 00:05:32.960
+A gente não vai passar o CategoryModule diretamente aqui.
+
+102
+00:05:33.520 --> 00:05:35.760
+Na verdade, até a instância que a gente vai receber aqui
+
+103
+00:05:35.880 --> 00:05:37.620
+vai ser o CategoryModule,
+
+104
+00:05:37.860 --> 00:05:39.880
+que é aquele mesmo typeof,
+
+105
+00:05:40.320 --> 00:05:42.380
+que a gente está passando a referência da classe.
+
+106
+00:05:43.020 --> 00:05:45.020
+Aqui eu passo o CategoryModule.
+
+107
+00:05:48.080 --> 00:05:49.320
+Esqueci do L aqui,
+
+108
+00:05:49.460 --> 00:05:53.280
+provavelmente ele vai jogar para a próxima linha.
+
+109
+00:05:56.660 --> 00:05:59.680
+Aí eu vou passar um inject, que é justamente
+
+110
+00:06:01.680 --> 00:06:04.820
+as dependências que vão ser passadas aqui
+
+111
+00:06:05.520 --> 00:06:06.680
+para a função da Factory.
+
+112
+00:06:06.680 --> 00:06:10.080
+Então, se eu tiver 10 dependências aqui,
+
+113
+00:06:10.680 --> 00:06:13.680
+eu vou ter 10 parâmetros sendo recebidos.
+
+114
+00:06:14.320 --> 00:06:17.880
+Aqui nós vamos passar GetModelToken,
+
+115
+00:06:19.620 --> 00:06:20.620
+CategoryModel.
+
+116
+00:06:22.840 --> 00:06:24.480
+Qual a diferença da gente passar aqui
+
+117
+00:06:24.620 --> 00:06:26.420
+um CategoryModel diretamente?
+
+118
+00:06:26.840 --> 00:06:30.180
+É que esse CategoryModel aqui com GetToken,
+
+119
+00:06:30.820 --> 00:06:33.580
+ele vai acrescentar,
+
+120
+00:06:33.720 --> 00:06:35.780
+a gente até consegue ver aqui,
+
+121
+00:06:36.180 --> 00:06:39.180
+acho que é o código fonte, ExploringView.
+
+122
+00:06:43.180 --> 00:06:45.940
+Esse GetModelToken, na verdade, ele vai adicionar aqui
+
+123
+00:06:46.080 --> 00:06:48.420
+o prefixo da conexão,
+
+124
+00:06:48.720 --> 00:06:51.720
+mas o nome do módulo mais repository,
+
+125
+00:06:51.840 --> 00:06:53.940
+não confundir com o repositório de DDB.
+
+126
+00:06:54.080 --> 00:06:57.120
+Os ORMs também utilizam esse conceito.
+
+127
+00:06:58.440 --> 00:07:01.040
+Então, eu teria aqui, se eu não me engano,
+
+128
+00:07:01.180 --> 00:07:04.520
+acho que é DefaultCategoryModel.
+
+129
+00:07:06.780 --> 00:07:08.140
+Ou melhor, só Category,
+
+130
+00:07:08.280 --> 00:07:11.180
+porque teria CategoryModel,
+
+131
+00:07:11.320 --> 00:07:12.840
+que é o que a gente está acrescentando,
+
+132
+00:07:12.980 --> 00:07:15.440
+mais repositório, seria esse nome.
+
+133
+00:07:16.480 --> 00:07:18.680
+Esse nome aqui, que é registrado
+
+134
+00:07:19.320 --> 00:07:21.980
+pelo SQLizingModule,
+
+135
+00:07:22.280 --> 00:07:24.240
+é porque às vezes eu posso ter várias conexões,
+
+136
+00:07:24.380 --> 00:07:26.880
+aí aqui eu posso ter a conexão com dois.
+
+137
+00:07:28.320 --> 00:07:30.740
+Então, passar aquilo ali é muito bom,
+
+138
+00:07:31.080 --> 00:07:33.480
+porque a gente está pegando realmente
+
+139
+00:07:33.820 --> 00:07:36.580
+a referência do módulo que está ligada
+
+140
+00:07:36.720 --> 00:07:38.040
+com a conexão específica.
+
+141
+00:07:38.180 --> 00:07:40.080
+Tudo bem que aqui é só a default,
+
+142
+00:07:40.220 --> 00:07:43.220
+mas isso aqui já é uma consolidação,
+
+143
+00:07:43.340 --> 00:07:46.080
+já é uma maneira correta
+
+144
+00:07:46.220 --> 00:07:48.640
+de a gente pegar e depois, se tiver qualquer mudança,
+
+145
+00:07:48.780 --> 00:07:50.980
+não tem que ficar rateando mais,
+
+146
+00:07:51.120 --> 00:07:55.340
+sempre a gente está lidando aqui com essa funçõezinha.
+
+147
+00:07:55.480 --> 00:07:57.120
+Sempre que você vai encontrar essas funçõezinhas
+
+148
+00:07:57.240 --> 00:07:58.420
+para poder pegar alguma coisa,
+
+149
+00:07:58.540 --> 00:07:59.920
+como que está registrado
+
+150
+00:08:00.220 --> 00:08:02.480
+lá dentro do container de serviços do Nest.
+
+151
+00:08:02.720 --> 00:08:05.580
+Então, aqui se eu tivesse uma conexão 2,
+
+152
+00:08:05.720 --> 00:08:08.840
+eu passaria aqui para poder extrair
+
+153
+00:08:08.980 --> 00:08:10.820
+a instância do módulo ligada à conexão,
+
+154
+00:08:10.940 --> 00:08:12.740
+porque está tudo gerenciado ali internamente
+
+155
+00:08:12.880 --> 00:08:13.920
+pelo meu módulo.
+
+156
+00:08:14.340 --> 00:08:15.340
+Beleza.
+
+157
+00:08:15.980 --> 00:08:18.620
+A gente consegue, no momento aqui,
+
+158
+00:08:18.740 --> 00:08:20.620
+só para a gente ver
+
+159
+00:08:21.880 --> 00:08:24.280
+se ele está fazendo a hidratação
+
+160
+00:08:24.980 --> 00:08:27.020
+correta via container de serviços,
+
+161
+00:08:28.220 --> 00:08:31.420
+vamos fazer aqui um private category repo,
+
+162
+00:08:31.480 --> 00:08:33.060
+é do tipo category
+
+163
+00:08:33.820 --> 00:08:35.480
+SQLite Repository.
+
+164
+00:08:36.260 --> 00:08:39.560
+Como a gente já registrou com esse nome aqui,
+
+165
+00:08:39.680 --> 00:08:40.680
+com a referência da classe,
+
+166
+00:08:40.820 --> 00:08:43.120
+então, posso passar a referência da classe para poder pegar.
+
+167
+00:08:44.280 --> 00:08:45.760
+Aí eu passo o category repo,
+
+168
+00:08:45.880 --> 00:08:48.460
+porque na hora que ele for iniciar aqui o controller,
+
+169
+00:08:48.580 --> 00:08:50.920
+ele vai injetar a instância aqui
+
+170
+00:08:51.060 --> 00:08:52.560
+e a gente consegue ver esse valor.
+
+171
+00:08:52.680 --> 00:08:56.160
+Só quero ver se ele vai me dar o valor certinho.
+
+172
+00:08:57.960 --> 00:08:59.920
+Vamos dar uma olhada aqui. Olha só.
+
+173
+00:09:01.420 --> 00:09:03.820
+Então, veio certinho, porque ele criou a classe,
+
+174
+00:09:03.960 --> 00:09:07.680
+ele mostrou o nome dela corretamente,
+
+175
+00:09:07.820 --> 00:09:10.320
+o category model é um tipo category model
+
+176
+00:09:10.460 --> 00:09:11.620
+e tem o sortable fields lá,
+
+177
+00:09:11.760 --> 00:09:14.580
+que é a única outra variável que a gente tem.
+
+178
+00:09:14.720 --> 00:09:17.620
+Então, já funcionou aqui o nosso container de serviços.
+
+179
+00:09:18.160 --> 00:09:19.320
+Então, maravilha.
+
+180
+00:09:20.960 --> 00:09:23.220
+Estamos integrados aqui com o SQLite,
+
+181
+00:09:23.360 --> 00:09:24.920
+a gente vai evoluindo essa configuração,
+
+182
+00:09:25.060 --> 00:09:26.720
+nós vamos melhorar bastante
+
+183
+00:09:27.160 --> 00:09:29.420
+essa integração ainda com o NASH, pessoal.
+
+184
+00:09:29.560 --> 00:09:31.020
+Então, vamos evoluir nossa saga.
+
+185
+00:09:31.020 --> 00:09:32.960
+É isso aí e até a próxima.
+

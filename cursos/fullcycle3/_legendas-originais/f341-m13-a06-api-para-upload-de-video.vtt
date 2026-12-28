@@ -1,0 +1,358 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.300
+Criamos o nosso use case, criamos o nosso repositório e agora estamos prontos para criar a nossa API.
+
+2
+00:00:06.300 --> 00:00:11.100
+E pra isso você já deve estar cansado de fazer, já deve estar sabendo fazer de core.
+
+3
+00:00:11.100 --> 00:00:18.800
+A gente vai vir aqui em URLs primeiro, no nosso projeto, URLS, e vai registrar uma nova rota,
+
+4
+00:00:18.800 --> 00:00:24.800
+router.register, videos, opa, api, barra videos, certo?
+
+5
+00:00:24.800 --> 00:00:30.100
+E é a mesma coisa, video, viewset, basename igual a video, ele vai falar que não existe,
+
+6
+00:00:30.100 --> 00:00:35.600
+claro que não existe porque a gente não criou, mas já vamos aqui fazer source.django.projectviewapps.
+
+7
+00:00:35.600 --> 00:00:39.600
+Estou utilizando muito do autocomplete, tá bom, porque mais uma vez, isso aqui é muito
+
+8
+00:00:39.600 --> 00:00:43.600
+passo a passo, muito repetitivo. Ele vai falar, olha, não existe essa definição,
+
+9
+00:00:43.600 --> 00:00:49.600
+claro que não existe porque eu não criei ainda. Eu vou vir aqui no viewset e eu vou copiar, deixa eu ver,
+
+10
+00:00:50.400 --> 00:00:55.400
+não queria copiar tudo, vou pegar de outro lugar, peraí, deixa eu pegar aqui,
+
+11
+00:00:55.400 --> 00:01:04.400
+videoapp, views, não tem nada, eu vou copiar uma, como posso dizer, uma API semi-pronta,
+
+12
+00:01:04.400 --> 00:01:11.400
+tá bom, só com a interface definida dela, copiei, colei, de novo, nada novo aqui, tá bom gente?
+
+13
+00:01:11.400 --> 00:01:17.400
+Você vai ver só que a gente tem list, create, destroy, update, partial update,
+
+14
+00:01:18.200 --> 00:01:22.200
+também com raise not implemented, tá bom, not implemented, erro.
+
+15
+00:01:22.200 --> 00:01:26.200
+Lembra que eu comentei que a gente ia fazer um patch na nossa API quando a gente estiver subindo um novo vídeo?
+
+16
+00:01:26.200 --> 00:01:30.200
+Então, eu quero me preocupar só com esse partial update por enquanto, tá bem?
+
+17
+00:01:30.200 --> 00:01:36.200
+Se você já criou, inclusive, o create API ou list API e tudo mais, não tem problema nenhum,
+
+18
+00:01:36.200 --> 00:01:40.200
+o importante é você entender o que a gente está fazendo agora é um patch nessa API.
+
+19
+00:01:40.200 --> 00:01:43.200
+Então não precisa se preocupar muito com esses métodos aqui, tá bom, vou deixar eles aqui,
+
+20
+00:01:44.000 --> 00:01:48.000
+só por referência, recomendo que você implemente eles também, acho que é um exercício legal,
+
+21
+00:01:48.000 --> 00:01:50.000
+acho que eles vão ser relativamente simples também de fazer.
+
+22
+00:01:50.000 --> 00:01:56.000
+E agora a gente vai fazer esse partial update aqui, que é um pouco diferente do que a gente fez até agora,
+
+23
+00:01:56.000 --> 00:02:00.000
+porque a gente vai estar lidando com arquivos do Django.
+
+24
+00:02:00.000 --> 00:02:02.000
+Então, como que o Django lida com arquivos?
+
+25
+00:02:02.000 --> 00:02:07.000
+Então a primeira coisa que a gente vai fazer é buscar um arquivo do nosso request.
+
+26
+00:02:07.800 --> 00:02:14.800
+Pra fazer isso a gente vai fazer request e utilizar um files, que é um atributo especial do nosso request, tá bom?
+
+27
+00:02:14.800 --> 00:02:19.800
+E ele vai olhar pra uma chave, que vai ser justamente o nome que você vai passar
+
+28
+00:02:19.800 --> 00:02:23.800
+quando você estiver submetendo o seu formulário HTTP.
+
+29
+00:02:23.800 --> 00:02:27.800
+Então aqui eu posso chamar, por exemplo, de videofile, se eu quiser, tá bem?
+
+30
+00:02:27.800 --> 00:02:32.800
+E você já vai entender como que a gente preenche isso, como que a gente submete um arquivo binário
+
+31
+00:02:32.800 --> 00:02:36.600
+para a nossa API, que vai ser um pouquinho diferente de como a gente utilizou o Postman até agora,
+
+32
+00:02:36.600 --> 00:02:42.600
+porque a gente estava utilizando até agora com o JSON, e agora a gente vai ter que utilizar um formulário.
+
+33
+00:02:42.600 --> 00:02:49.600
+E aí a gente tem o que? O file, a gente vai ter um conteúdo, e esse conteúdo vai ser file.read, olha que legal.
+
+34
+00:02:49.600 --> 00:02:55.600
+Simplesmente com esse método aqui, ele pega todo o conteúdo binário que está naquele arquivo que está sendo feito upload
+
+35
+00:02:55.600 --> 00:03:02.600
+e armazena nessa minha variável contents, e eu tenho também o contents.type, que eu vou fazer file.contents.type.
+
+36
+00:03:02.600 --> 00:03:06.400
+Olha como já facilita a nossa vida aqui, a nossa framework, file.contents.type.
+
+37
+00:03:06.400 --> 00:03:12.400
+Então até agora eu fiz esse upload, eu estou assumindo que eu fiz o upload do arquivo, consegui ler o binário dele,
+
+38
+00:03:12.400 --> 00:03:14.400
+consegui ler o tipo dele também.
+
+39
+00:03:14.400 --> 00:03:19.400
+E por fim, eu já tenho um use case pronto, né? Então eu posso simplesmente instanciar meu use case,
+
+40
+00:03:19.400 --> 00:03:24.400
+igual upload video, e aí eu vou passar para ele, apertei alguma coisa errada aqui,
+
+41
+00:03:24.400 --> 00:03:27.400
+acho que eu apertei para dar esse arquivo no terminal, não era o que eu queria.
+
+42
+00:03:28.200 --> 00:03:32.200
+Eu tenho esse upload video, e eu vou passar para ele o que? O meu repositório.
+
+43
+00:03:32.200 --> 00:03:34.200
+Eu chamei de video repository? Então tá bom.
+
+44
+00:03:34.200 --> 00:03:38.200
+Que vai ser o repositório que a gente acabou de criar, django-rm-video-repositório.
+
+45
+00:03:38.200 --> 00:03:43.200
+E uma storage, e aí que entra aquela parte fácil para a gente, que facilitou para a gente um pouco,
+
+46
+00:03:43.200 --> 00:03:46.200
+é, cadê? Nossa storage service, né?
+
+47
+00:03:46.200 --> 00:03:52.200
+Facilitou a gente ter criado um local storage, porque agora eu posso testar esse meu endpoint
+
+48
+00:03:52.200 --> 00:03:56.000
+até de maneira end-to-end, fazendo uma requisição, e depois verificando se esse arquivo
+
+49
+00:03:56.000 --> 00:03:59.000
+realmente está salvo lá no meu file system, no meu sistema.
+
+50
+00:03:59.000 --> 00:04:04.000
+Então eu criei meu use case, e eu só tenho que executar meu use case agora,
+
+51
+00:04:04.000 --> 00:04:10.000
+upload-video.execute, e aqui eu vou passar um input, input igual a upload-video.input.
+
+52
+00:04:10.000 --> 00:04:15.000
+Isso aqui é até relativamente parecido com o que a gente fez nos testes, né?
+
+53
+00:04:15.000 --> 00:04:19.000
+A gente tem o video id, que vai ser igual ao pk vindo, tá bom?
+
+54
+00:04:19.800 --> 00:04:24.800
+Então a gente tem aqui, opa, um pk, que vai ser o video id,
+
+55
+00:04:24.800 --> 00:04:30.800
+a gente tem um filename, que vai ser justamente o file.name, tá bom?
+
+56
+00:04:30.800 --> 00:04:34.800
+Então olha só, tudo isso você tem que ver na documentação do django, tá?
+
+57
+00:04:34.800 --> 00:04:36.800
+É porque eu já olhei lá para ver como a gente lidava com isso,
+
+58
+00:04:36.800 --> 00:04:40.800
+então o request.file retorna esse objeto file do django,
+
+59
+00:04:40.800 --> 00:04:45.800
+e esse objeto vai ter essas funções, read, content type, vai ter a função name, tudo mais,
+
+60
+00:04:45.800 --> 00:04:50.600
+content igual a content, e por fim, content type igual a content type que eu extraí.
+
+61
+00:04:50.600 --> 00:04:54.600
+Então só adicionar em variável aqui, se quisesse poderia ter colocado aqui direto,
+
+62
+00:04:54.600 --> 00:05:00.600
+file.read e file.content type, fica a critério de quem está implementando,
+
+63
+00:05:00.600 --> 00:05:05.600
+e uma coisa que eu preciso me preocupar aqui é só que eu tenho que dar um try nesse cara, né?
+
+64
+00:05:05.600 --> 00:05:12.600
+Porque pode dar um erro, então eu venho aqui, accept video not found.
+
+65
+00:05:13.400 --> 00:05:16.400
+E o que acontece se for um video not found, aquele exception que eu tinha criado,
+
+66
+00:05:16.400 --> 00:05:21.400
+eu vou retornar um response status 404 para o meu cliente,
+
+67
+00:05:21.400 --> 00:05:24.400
+dizendo olha, o id que você passou aqui na nossa url,
+
+68
+00:05:24.400 --> 00:05:27.400
+lembrando que ele faz aquele patch lá atrás, passando uma url,
+
+69
+00:05:27.400 --> 00:05:31.400
+e passando um arquivo binário de vídeo, não foi encontrado.
+
+70
+00:05:31.400 --> 00:05:37.400
+E se esse caso tem sido encontrado, eu posso retornar aqui um return response status 200.
+
+71
+00:05:37.400 --> 00:05:41.400
+Então você vai perceber que a gente tem uma view bem simples aqui,
+
+72
+00:05:41.400 --> 00:05:44.400
+apesar de ter essas diferenças de como lidar com arquivo,
+
+73
+00:05:44.400 --> 00:05:48.400
+inclusive, se eu não me engano, eu não utilizei aqui, mas tem até um file build serializer,
+
+74
+00:05:48.400 --> 00:05:51.400
+ou algo assim, do Django REST framework, que no fim das contas,
+
+75
+00:05:51.400 --> 00:05:56.400
+você percebeu que o que a gente está fazendo aqui, mais uma vez, é uma serialização do meu request.
+
+76
+00:05:56.400 --> 00:05:59.400
+A diferença é que esse meu request agora vem com um arquivo um pouco diferente,
+
+77
+00:05:59.400 --> 00:06:04.400
+que é o meu files, mas mais uma vez, perceba como as camadas estão bem separadas.
+
+78
+00:06:04.400 --> 00:06:08.400
+A gente poderia chamar o nosso use case, por exemplo, da linha de comando,
+
+79
+00:06:08.400 --> 00:06:12.400
+o que importa pra ele é que eu estaria passando bytes, o nome do arquivo e o tipo do meu arquivo,
+
+80
+00:06:12.400 --> 00:06:17.400
+e aqui agora eu estou chamando esse use case a partir de uma view, que lida com uma requisição HTTP.
+
+81
+00:06:17.400 --> 00:06:22.400
+E esse é o formato de lidar com arquivos em uma requisição HTTP, que a nossa framework faz.
+
+82
+00:06:22.400 --> 00:06:26.400
+Então o importante é isso. Tudo isso aqui, na verdade, é uma serialização.
+
+83
+00:06:26.400 --> 00:06:31.400
+Eu poderia adicionar validações aqui, você poderia verificar se o content type é sim vídeo-mp4,
+
+84
+00:06:31.400 --> 00:06:36.400
+tem várias coisas que você pode fazer, mas todas elas dizem respeito à sua view,
+
+85
+00:06:36.400 --> 00:06:40.400
+porque ela está fazendo a serialização e, enfim, chamando o nosso use case.
+
+86
+00:06:40.400 --> 00:06:45.400
+Então eu acho que é interessante, mais uma vez, entender que, apesar de ser um pouco diferente,
+
+87
+00:06:45.400 --> 00:06:50.400
+ainda assim é o mesmo conceito, no fim das contas, pois a gente está na mesma camada.
+
+88
+00:06:50.400 --> 00:06:54.400
+Então com isso, a gente está pronto agora para seguir, na nossa próxima aula, na verdade,
+
+89
+00:06:54.400 --> 00:06:59.400
+vamos fazer uns testes manuais dessa view, utilizando o Postman, e eu vejo vocês lá.
+

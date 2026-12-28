@@ -1,0 +1,726 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.560
+Salve Deus, beleza? Continuando a nossa saga aqui, a nossa API do catálogo.
+
+2
+00:00:04.800 --> 00:00:09.760
+Agora nós vamos trabalhar com uma otimização que é extremamente necessária
+
+3
+00:00:09.760 --> 00:00:15.220
+para que a gente possa rodar o teste de containers com o Elasticsearch de forma mais eficiente.
+
+4
+00:00:16.700 --> 00:00:21.900
+Antes que eu explique, na verdade, faça uma introdução disso, eu já quero ir para a prática.
+
+5
+00:00:22.120 --> 00:00:25.060
+Então, já vamos aqui diretamente para o código fonte,
+
+6
+00:00:25.720 --> 00:00:31.780
+segundo aquele helper que nós já fizemos, que faz ali o setup do Elasticsearch, diminui aqui o
+
+7
+00:00:31.780 --> 00:00:50.000
+tamanho do nosso teste, já inicia o container. Vamos fazer aqui o seguinte, eu vou colocar aqui um copy para poder ter essa diferença
+
+8
+00:00:50.000 --> 00:00:55.880
+no momento eu não tenho nenhum container rodando
+
+9
+00:00:57.500 --> 00:01:01.180
+inclusive vou até deixar um terminal aberto aqui
+
+10
+00:01:01.180 --> 00:01:07.180
+e aí nós vamos fazer aqui o seguinte.
+
+11
+00:01:12.100 --> 00:01:12.640
+Eu vou rodar o npm run test e vou apontar exatamente para esse caminho aqui.
+
+12
+00:01:16.100 --> 00:01:19.720
+Vou copiar o caminho relativo.
+
+13
+00:01:28.260 --> 00:01:28.920
+E eu quero retirar o nome do arquivo, porque eu fazendo o npm run test apontando para a pasta,
+
+14
+00:01:31.840 --> 00:01:31.980
+a intenção é que ele rode os dois arquivos do teste.
+
+15
+00:01:35.240 --> 00:01:44.180
+Então, rode esse primeiro aqui que é o original, e essa cópia, e nós vamos dar uma olhada em como o teste container está sendo utilizado para poder levantar o Elasticsearch.
+
+16
+00:01:44.180 --> 00:01:44.300
+para poder levantar o Elasticsearch.
+
+17
+00:01:50.160 --> 00:01:52.160
+Então, bora rodar aqui e logo em seguida já vamos ficar fazendo um Docker Compose PS.
+
+18
+00:01:55.860 --> 00:01:56.680
+E aqui tem-se o comportamento esperado.
+
+19
+00:02:01.100 --> 00:02:02.860
+Nós temos dois Elasticsearchs que estão sendo levantados.
+
+20
+00:02:04.980 --> 00:02:05.000
+Vamos aguardar o final aqui.
+
+21
+00:02:05.000 --> 00:02:14.000
+Se a gente olhar, todos os testes passaram. Agora rodando um docker ps. Ficou somente o
+
+22
+00:02:14.000 --> 00:02:21.000
+reuk sendo executado. Então, o que acabou acontecendo? Não tem aqui um before all. A
+
+23
+00:02:21.000 --> 00:02:25.600
+gente tem que lembrar uma coisa Que essas libs de testes JavaScript
+
+24
+00:02:25.600 --> 00:02:27.420
+Elas trabalham com a execução
+
+25
+00:02:27.420 --> 00:02:30.000
+Paralela dos testes
+
+26
+00:02:30.840 --> 00:02:35.540
+Existem várias formas de a gente forçar
+
+27
+00:02:35.540 --> 00:02:38.480
+O paralelismo no Jest
+
+28
+00:02:38.480 --> 00:02:41.960
+Uma delas é criando dois arquivos
+
+29
+00:02:41.960 --> 00:02:43.200
+Quando ele tem dois arquivos
+
+30
+00:02:43.200 --> 00:02:46.320
+Ele vai rodar os testes em paralelo.
+
+31
+00:02:46.940 --> 00:02:48.180
+A gente consegue fazer também
+
+32
+00:02:48.180 --> 00:02:50.400
+os testes, usar aqueles testes
+
+33
+00:02:50.400 --> 00:02:51.580
+it lá, colocando
+
+34
+00:02:51.580 --> 00:02:53.920
+uma opção
+
+35
+00:02:53.920 --> 00:02:56.340
+concorrente,
+
+36
+00:02:56.520 --> 00:02:58.100
+aí ele roda os testes ao mesmo tempo, mas
+
+37
+00:02:58.100 --> 00:03:00.340
+enfim. Então, aqui está provado
+
+38
+00:03:00.340 --> 00:03:01.940
+que esse before all, ele vai
+
+39
+00:03:01.940 --> 00:03:03.800
+servir para poder levantar
+
+40
+00:03:03.800 --> 00:03:08.040
+o Elasticsearch para aquela leva de testes ali.
+
+41
+00:03:08.040 --> 00:03:13.260
+Então se eu tiver uma outra leva sendo executada, eu vou ter uma outra instância de Elasticsearch.
+
+42
+00:03:13.260 --> 00:03:18.100
+Isso vai ser totalmente inviável. Se a gente quer rodar aqui os nossos testes de forma paralela,
+
+43
+00:03:18.100 --> 00:03:31.680
+deveria ter apenas um container do Elasticsearch para poder satisfazer isso. Então, o que a gente vai ter que fazer aqui? Nós vamos ter que rodar apenas um container para poder satisfazer essa necessidade.
+
+44
+00:03:33.600 --> 00:03:49.660
+O próprio teste containers já dá para a gente aqui alguns métodos Wi-Fi, que serve para você poder fazer configurações de como que a imagem e o container deve ser montado, nós temos uma opção que existe para todas as linguagens que você
+
+45
+00:03:49.660 --> 00:03:59.340
+olhar lá que é o if reuse, que é para poder reusar o container. Então, vamos fazer aqui a chamada
+
+46
+00:03:59.340 --> 00:04:01.980
+desse cara.
+
+47
+00:04:04.920 --> 00:04:05.240
+Vamos ver se o Ryuk está aqui ainda, se o Ryuk também se matou. desse cara,
+
+48
+00:04:06.880 --> 00:04:06.960
+vamos ver se o Ryuk está aqui ainda,
+
+49
+00:04:09.120 --> 00:04:10.260
+se o Ryuk também se matou.
+
+50
+00:04:11.620 --> 00:04:13.420
+Então, eu vou executar novamente dois carinhas aqui,
+
+51
+00:04:14.420 --> 00:04:16.140
+e vamos fazer um Docker Compose PS.
+
+52
+00:04:17.280 --> 00:04:19.240
+Olha só, aqui ele está criando aqui novamente
+
+53
+00:04:19.240 --> 00:04:21.680
+os dois containers, mas agora o Ryuk
+
+54
+00:04:21.680 --> 00:04:23.140
+não está ativo.
+
+55
+00:04:23.140 --> 00:04:25.720
+Quando eu trabalho com esse reuse aqui,
+
+56
+00:04:26.960 --> 00:04:33.420
+ele vai tentar reusar um container já existente,
+
+57
+00:04:33.500 --> 00:04:35.480
+eu vou dar mais detalhes sobre isso aqui,
+
+58
+00:04:36.300 --> 00:04:39.760
+mas aí o Ryuk não é rodado mais,
+
+59
+00:04:39.900 --> 00:04:43.920
+porque a tendência é que a gente mantenha ali um container
+
+60
+00:04:43.920 --> 00:04:46.420
+que já estava previamente executando.
+
+61
+00:04:46.940 --> 00:04:52.260
+Então, o re-use não pode executar, porque senão ele vai limar, ele vai matar ali o container,
+
+62
+00:04:52.260 --> 00:04:54.660
+e a gente não vai conseguir esse re-use.
+
+63
+00:04:54.740 --> 00:05:00.680
+O re-use significa que a gente vai manter o container sendo executado.
+
+64
+00:05:01.840 --> 00:05:05.760
+Então, aqui a gente viu que mesmo com reuse não foi possível, eu vou
+
+65
+00:05:05.760 --> 00:05:13.920
+mostrar o porquê depois. Mas vamos executar somente... vou pegar aqui o
+
+66
+00:05:13.920 --> 00:05:21.300
+arquivo de teste original, vamos... antes vir aqui um docker-compose-ps, né, que a gente parou os
+
+67
+00:05:21.300 --> 00:05:24.060
+dois containers.
+
+68
+00:05:21.700 --> 00:05:25.640
+parou os dois containers.
+
+69
+00:05:28.160 --> 00:05:28.620
+Vamos executar somente esse carinha aqui.
+
+70
+00:05:30.220 --> 00:05:30.940
+Somente ele.
+
+71
+00:05:31.840 --> 00:05:34.180
+Rapidamente aqui eu vou fazer um docker compose ps.
+
+72
+00:05:40.560 --> 00:05:42.460
+Então nós temos aqui um container,
+
+73
+00:05:42.640 --> 00:05:44.080
+ele não está criando
+
+74
+00:05:44.080 --> 00:05:45.600
+vários ali por conta dos testes,
+
+75
+00:05:45.660 --> 00:05:50.260
+no final das contas, como a gente está fazendo o stop, ele foi parado.
+
+76
+00:05:51.260 --> 00:05:54.840
+Mas se a gente for pensar em termos de como a gente quer que isso seja organizado,
+
+77
+00:05:55.420 --> 00:05:59.260
+uma, que o Ryuk vai parar esses containers de tempos em tempos,
+
+78
+00:05:59.260 --> 00:06:06.040
+então a gente poderia deixar, tem até como configurar como que o Reel que vai matar
+
+79
+00:06:06.040 --> 00:06:07.360
+esses containers, mas
+
+80
+00:06:07.360 --> 00:06:10.120
+a nossa ideia, uma vez
+
+81
+00:06:10.120 --> 00:06:12.520
+que eu estou rodando aqui vários testes em seguida
+
+82
+00:06:12.520 --> 00:06:14.220
+não quero que
+
+83
+00:06:14.220 --> 00:06:15.860
+pare o container do Elasticsearch
+
+84
+00:06:15.860 --> 00:06:17.920
+porque eu posso aproveitar um já existente
+
+85
+00:06:17.920 --> 00:06:19.860
+ainda mais porque a gente criou essa lógica de
+
+86
+00:06:19.860 --> 00:06:22.140
+criar índices dinâmicos
+
+87
+00:06:22.140 --> 00:06:26.600
+toda hora a gente está criando aqui os índices dinâmicos.
+
+88
+00:06:27.940 --> 00:06:31.180
+Então, o lance aqui do reuse é interessante pelo seguinte,
+
+89
+00:06:31.340 --> 00:06:35.740
+eu posso deixar esse after all aqui aumentado.
+
+90
+00:06:36.580 --> 00:06:38.980
+Então, agora se eu executar de novo,
+
+91
+00:06:38.980 --> 00:06:43.000
+vou fazer aqui um docker ps, não tenho nada.
+
+92
+00:06:43.260 --> 00:06:45.900
+Se eu executar os testes novamente,
+
+93
+00:06:48.520 --> 00:06:52.140
+ele vai criar o container do Elasticsearch.
+
+94
+00:06:54.360 --> 00:06:54.480
+Nossos testes vão passar, vamos aguardar.
+
+95
+00:06:56.020 --> 00:06:56.820
+E a gente vai fazer uma segunda execução.
+
+96
+00:07:00.680 --> 00:07:00.780
+E com o if reuse, ele vai aproveitar o container já existente.
+
+97
+00:07:02.720 --> 00:07:02.820
+Então agora o container continua de pé.
+
+98
+00:07:05.040 --> 00:07:11.880
+O use não está sendo rodado, por conta que a gente está fazendo com o if use. Então agora se eu rodar novamente, vai ser muito mais rápido.
+
+99
+00:07:11.880 --> 00:07:23.300
+O primeiro teste demorava mil segundos, agora está demorando 193. Pode ver aqui que o container está de pé.
+
+100
+00:07:23.320 --> 00:07:23.860
+pode ver aqui que o container está de pé.
+
+101
+00:07:26.980 --> 00:07:27.080
+Então, ele acaba reaproveitando esse container,
+
+102
+00:07:30.140 --> 00:07:30.920
+mas a gente viu que, executando o teste de forma paralela,
+
+103
+00:07:31.700 --> 00:07:32.880
+não aconteceu.
+
+104
+00:07:38.040 --> 00:07:39.080
+Como que ele faz para identificar se um container vai ser reusado?
+
+105
+00:07:40.840 --> 00:07:41.000
+A gente tem esse código aqui,
+
+106
+00:07:44.120 --> 00:07:44.280
+por isso que eu estou incentivando vocês de darem uma olhadinha no código,
+
+107
+00:07:46.140 --> 00:07:47.520
+porque não é muito difícil de entender.
+
+108
+00:07:48.160 --> 00:07:49.920
+Todo container que nós vamos ter
+
+109
+00:07:49.920 --> 00:07:51.580
+ou que a gente vai fazer
+
+110
+00:07:51.580 --> 00:07:53.820
+ali a execução, ele estende desse
+
+111
+00:07:53.820 --> 00:07:55.020
+generic container.
+
+112
+00:07:56.860 --> 00:07:58.000
+Pela implementação
+
+113
+00:07:58.000 --> 00:08:00.060
+genérica que vai ter tudo que a gente precisa ali.
+
+114
+00:08:00.580 --> 00:08:01.900
+Então aqui também, nós temos a
+
+115
+00:08:01.900 --> 00:08:03.640
+tipagem com o TypeScript,
+
+116
+00:08:03.960 --> 00:08:07.960
+aí tem o JavaScript dele, e vamos procurar aqui reuse.
+
+117
+00:08:10.080 --> 00:08:12.960
+Ele tem aqui reuse ou start container.
+
+118
+00:08:15.400 --> 00:08:26.900
+E aqui está o código de ouro, para a gente poder entender essa lógica. O que ele vai fazer é o seguinte, aqui ele vai acabar gerando um container hash,
+
+119
+00:08:26.900 --> 00:08:36.540
+que vai ser uma sequência de números e strings correspondente às informações do meu container.
+
+120
+00:08:36.760 --> 00:08:41.840
+Então, vamos pensar aqui o seguinte, que esse container que eu estou subindo,
+
+121
+00:08:46.260 --> 00:08:52.160
+Esse container que eu estou subindo, ele vai ser um container que usa a imagem LASC, que é o LASC Search 7.17.7.
+
+122
+00:08:53.200 --> 00:08:56.480
+Ele vai ser habilitado na porta 9200.
+
+123
+00:08:57.900 --> 00:09:02.600
+Eu posso colocar outras informações, se eu quiser nomear esse cara também.
+
+124
+00:09:04.120 --> 00:09:06.180
+Várias outras informações, redes,
+
+125
+00:09:06.180 --> 00:09:10.800
+volumes, outras coisas também. Então ele pega essas informações, os metadados ali
+
+126
+00:09:10.800 --> 00:09:15.780
+do container, ele acaba gerando um hash, vamos supor que seja um, dois, três, quatro, mais um
+
+127
+00:09:15.780 --> 00:09:26.300
+monte de letrinhas. Então esse container vai ficar de pé. Aí quando eu rodo com esse
+
+128
+00:09:26.300 --> 00:09:28.460
+with use, ele vai pegar
+
+129
+00:09:28.460 --> 00:09:30.200
+as informações desse container
+
+130
+00:09:30.200 --> 00:09:31.540
+que vai gerar esse hash
+
+131
+00:09:31.540 --> 00:09:34.120
+e comparar com os metadados
+
+132
+00:09:34.120 --> 00:09:35.980
+do container que já está rodando.
+
+133
+00:09:35.980 --> 00:09:37.980
+Então se esse hash
+
+134
+00:09:37.980 --> 00:09:39.900
+é igual, ele vê
+
+135
+00:09:39.900 --> 00:09:41.980
+que é um container com as
+
+136
+00:09:41.980 --> 00:09:44.000
+mesmas configurações, então
+
+137
+00:09:44.000 --> 00:09:46.640
+ele vai reusar aquele container.
+
+138
+00:09:46.800 --> 00:09:50.440
+Se caso você fizer uma configuração nova
+
+139
+00:09:50.440 --> 00:09:52.700
+que vai refletir a mudança ali no hash,
+
+140
+00:09:53.240 --> 00:09:55.700
+então, aquele container que você não matou,
+
+141
+00:09:55.800 --> 00:09:56.980
+ele continua sendo executado,
+
+142
+00:09:57.320 --> 00:09:58.620
+ele cria um outro container.
+
+143
+00:09:58.800 --> 00:10:00.860
+Então, você tem que matar aquele container.
+
+144
+00:10:00.860 --> 00:10:03.060
+Enfim, isso não é nada complicado,
+
+145
+00:10:03.200 --> 00:10:04.500
+mas é assim que funciona.
+
+146
+00:10:06.380 --> 00:10:08.960
+Mas esse conhecimento aqui é importante.
+
+147
+00:10:09.120 --> 00:10:13.620
+A gente já viu aqui um benefício legal desse Wi-Fi reuse,
+
+148
+00:10:14.180 --> 00:10:18.900
+a gente não tem que ficar iniciando sempre do zero um container, ainda mais o Elasticsearch,
+
+149
+00:10:19.500 --> 00:10:24.300
+demora um pouquinho mais, porque senão a nossa sequência de execução de testes não seria produtiva.
+
+150
+00:10:24.300 --> 00:10:27.940
+A gente quer isso aqui de uma forma mais simples
+
+151
+00:10:27.940 --> 00:10:29.940
+possível, mais rápida possível também.
+
+152
+00:10:31.900 --> 00:10:35.640
+A gente ainda tem que corrigir essa parte de testes paralelos,
+
+153
+00:10:35.640 --> 00:10:39.380
+dele iniciar apenas um container. Não dá para a gente poder implementar nessa aula,
+
+154
+00:10:39.500 --> 00:10:43.540
+porque ficaria muitas coisas, mas esse conceito aqui de with reuse
+
+155
+00:10:43.540 --> 00:10:47.720
+é um conceito multilinguagem importante demais da gente entender
+
+156
+00:10:47.720 --> 00:10:49.980
+porque você vai tender a trabalhar com ele.
+
+157
+00:10:49.980 --> 00:10:53.440
+Mas para a gente poder finalizar aqui a aula,
+
+158
+00:10:55.140 --> 00:10:59.000
+se você está utilizando, pode ser no próprio JavaScript,
+
+159
+00:11:00.020 --> 00:11:04.040
+mas se você está utilizando a sua linguagem de programação
+
+160
+00:11:04.040 --> 00:11:05.980
+que tem suporte com o teste containers,
+
+161
+00:11:06.860 --> 00:11:09.600
+e você não tem a execução desses testes paralelos,
+
+162
+00:11:09.840 --> 00:11:16.640
+o ifreuse já seria suficiente para que você tivesse esse reuso.
+
+163
+00:11:16.640 --> 00:11:22.180
+Porque o primeiro teste que fosse levantar o Elasticsearch,
+
+164
+00:11:22.600 --> 00:11:25.980
+provavelmente vai criar o container, tudo bonitinho.
+
+165
+00:11:26.100 --> 00:11:27.920
+Aí os sequenciais, porque não é
+
+166
+00:11:27.920 --> 00:11:29.800
+paralelo, os sequenciais iriam
+
+167
+00:11:29.800 --> 00:11:31.840
+reaproveitar aquele container. Então,
+
+168
+00:11:31.900 --> 00:11:33.820
+esse if reuse para a execução
+
+169
+00:11:33.820 --> 00:11:35.720
+sequencial já atenderia
+
+170
+00:11:35.720 --> 00:11:38.020
+completamente. Então, se a gente fizesse, por exemplo,
+
+171
+00:11:39.500 --> 00:11:39.860
+um
+
+172
+00:11:39.860 --> 00:11:41.740
+npm run test, menos
+
+173
+00:11:41.740 --> 00:11:43.380
+menos run in band,
+
+174
+00:11:44.380 --> 00:11:48.480
+já seria suficiente se a gente tivesse esse reaproveitamento.
+
+175
+00:11:48.640 --> 00:11:51.480
+Mas rodar aqui em sequência não vai ser o nosso caso.
+
+176
+00:11:51.540 --> 00:11:53.420
+A gente quer rodar mesmo de forma paralela,
+
+177
+00:11:53.960 --> 00:11:55.780
+poder acelerar a execução desses testes.
+
+178
+00:11:56.280 --> 00:11:59.480
+Então, espero que essa aula aqui tenha sido esclarecedora.
+
+179
+00:12:00.000 --> 00:12:04.920
+Ela vai ser frutífera para a gente poder fazer a configuração na próxima aula.
+
+180
+00:12:05.020 --> 00:12:06.580
+Então, vamos continuar nossa saga.
+
+181
+00:12:06.580 --> 00:12:09.000
+É isso aí. E até a próxima
+

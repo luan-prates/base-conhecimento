@@ -1,0 +1,470 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.880
+Olá pessoal, sejam muito bem-vindos a mais uma aula aqui do nosso curso e na aula de
+
+2
+00:00:04.880 --> 00:00:09.120
+hoje nós continuaremos com a implementação dos testes unitários para
+
+3
+00:00:09.120 --> 00:00:13.960
+o storage service da nossa aplicação. Beleza? Na última aula nós criamos aqui
+
+4
+00:00:13.960 --> 00:00:18.920
+um caso de teste para o método upload e na aula de hoje nós criaremos para o
+
+5
+00:00:18.920 --> 00:00:24.400
+método delete que é bastante similar até mesmo um pouco mais simples e nós
+
+6
+00:00:24.400 --> 00:00:28.400
+temos aqui parâmetros a menos, temos somente o file path,
+
+7
+00:00:28.400 --> 00:00:34.360
+cancelation token e esse método retorna uma task sem nenhum valor específico aqui.
+
+8
+00:00:34.360 --> 00:00:38.560
+Beleza? Então é até mais simples. Porém, antes de nós implementarmos aqui o caso de
+
+9
+00:00:38.560 --> 00:00:42.840
+teste para o delete, temos algumas oportunidades aqui de melhoria nesse
+
+10
+00:00:42.840 --> 00:00:48.320
+caso de teste do upload. São esses valores hardcode. Não sei se vocês lembram, mas na aula
+
+11
+00:00:48.320 --> 00:00:52.720
+anterior nós criamos o storage service test fixture e nós ainda não estamos
+
+12
+00:00:52.720 --> 00:00:59.360
+utilizando ele. Então, para gerar os nossos dados aqui é a classe ideal para
+
+13
+00:00:59.360 --> 00:01:04.440
+fazer isso, a nossa fixture, como nós temos visto aí nos testes anteriores.
+
+14
+00:01:04.440 --> 00:01:07.200
+Tá bom? Então, vamos começar aqui deixando
+
+15
+00:01:07.200 --> 00:01:11.840
+primeiro a nossa fixture preparada para ser utilizada pela nossa classe de
+
+16
+00:01:11.840 --> 00:01:16.240
+teste. Primeiro nós vamos criar uma collection, como nós já vimos, até copiar
+
+17
+00:01:16.240 --> 00:01:20.480
+aqui esse trecho de código, um trecho de código muito simples, como nós fizemos
+
+18
+00:01:20.640 --> 00:01:26.840
+para todas as demais fixtures. Bom, aqui na nossa fixture nós vamos herdar
+
+19
+00:01:26.840 --> 00:01:32.920
+base fixture, é esse helper aqui que nós temos utilizado também em todas as
+
+20
+00:01:32.920 --> 00:01:38.080
+nossas fixtures e a gente vai substituir internal por public.
+
+21
+00:01:38.080 --> 00:01:44.280
+Tá bom? Beleza, já temos aqui a nossa classe preparada para criarmos os
+
+22
+00:01:44.280 --> 00:01:50.280
+métodos aqui de retorno e dados para teste. O primeiro deles é o bucket name,
+
+23
+00:01:50.280 --> 00:01:56.000
+então nós vamos aqui na nossa fixture e criar um método que retorna uma string
+
+24
+00:01:56.000 --> 00:02:03.760
+chamada getBucketName, ok? O que é que esse método vai retornar?
+
+25
+00:02:03.760 --> 00:02:09.240
+Bom, vamos criar aqui um valor mesmo aleatório, vou chamar aqui de fc3
+
+26
+00:02:09.240 --> 00:02:15.880
+catalog-medias, a gente não vai utilizar aqui o faker para isso porque é uma
+
+27
+00:02:15.880 --> 00:02:20.040
+necessidade bastante específica que nós temos aqui, tirar um nome de
+
+28
+00:02:20.040 --> 00:02:25.560
+bucket válido, nós vamos criar aqui na mão mesmo. O próximo método aqui que nós
+
+29
+00:02:25.560 --> 00:02:32.640
+precisamos criar é para gerar um filename, e o filename também, como nós queremos
+
+30
+00:02:32.640 --> 00:02:38.400
+num formato específico, nós vamos utilizar esse mesmo filename que nós
+
+31
+00:02:38.400 --> 00:02:44.040
+estávamos utilizando nos nossos testes, tá bom? Vamos ver qual que seria o próximo,
+
+32
+00:02:44.040 --> 00:02:48.920
+o contentStream, e aqui nesse caso nós conseguimos utilizar o faker, a gente
+
+33
+00:02:48.920 --> 00:02:55.000
+precisa de um conteúdo aleatório, seja lá no formato que for, e pra esse caso
+
+34
+00:02:55.000 --> 00:03:01.040
+nós conseguimos utilizar o loren, o loren y é bastante utilizado aí para gerar
+
+35
+00:03:01.040 --> 00:03:08.680
+dados de exemplo, e é isso que nós vamos utilizar, getContentFile,
+
+36
+00:03:08.680 --> 00:03:15.800
+e aí nós chamaremos o faker, que está definido lá na nossa base fixture, loren e
+
+37
+00:03:15.800 --> 00:03:22.600
+paragraph, vamos pegar simplesmente um parágrafo do loren y, tá bom?
+
+38
+00:03:22.600 --> 00:03:27.760
+E a última coisa que nós precisamos gerar aqui é o contentType, o contentType
+
+39
+00:03:27.760 --> 00:03:34.440
+nós vamos também manter o mesmo contentType que nós definimos no nosso
+
+40
+00:03:34.440 --> 00:03:41.600
+teste, ou melhor, vamos verificar se a gente tem aqui algum contentType dentro do
+
+41
+00:03:41.600 --> 00:03:49.920
+System.ContentMemeType, nós temos aqui, então vamos utilizar, e a gente tem
+
+42
+00:03:49.920 --> 00:03:54.040
+também o filename, vamos utilizar mesmo o do faker, tá bom?
+
+43
+00:03:54.040 --> 00:04:01.040
+Acho que fica melhor, fica mais aleatório, vamos utilizar um common filename,
+
+44
+00:04:01.040 --> 00:04:07.080
+e agora nós já temos aqui os nossos dados para os testes sendo gerados
+
+45
+00:04:07.080 --> 00:04:11.600
+automaticamente, porém nós precisamos chamar nossa fixture aqui, certo?
+
+46
+00:04:11.600 --> 00:04:17.720
+Eu vou declarar aqui uma propriedade read-only, do tipo
+
+47
+00:04:17.720 --> 00:04:27.480
+StorageServiceTestFixture, chamada fixture, e agora a gente precisa receber aqui
+
+48
+00:04:27.480 --> 00:04:31.360
+uma instância dessa fixture através do nosso construtor,
+
+49
+00:04:31.360 --> 00:04:36.320
+utilizaremos o Visual Studio para nos ajudar com esse trecho de código,
+
+50
+00:04:36.320 --> 00:04:42.680
+vamos transformar isso aqui num bloco, ao invés de um bloco, na verdade,
+
+51
+00:04:42.680 --> 00:04:48.640
+nós vamos transformar num expression body, bom, já que nós temos somente um
+
+52
+00:04:48.640 --> 00:04:53.200
+parâmetro aqui, e agora a gente vai substituir o que nós
+
+53
+00:04:53.200 --> 00:05:00.120
+chamamos hardcode pelos valores gerados na nossa fixture, getBucketName,
+
+54
+00:05:00.120 --> 00:05:08.160
+o outro que nós temos é o filename, portanto, fixture.getFilename,
+
+55
+00:05:08.160 --> 00:05:14.760
+agora nós temos aqui o conteúdo do arquivo, fixture.getContentFile,
+
+56
+00:05:14.760 --> 00:05:24.320
+e por fim, o nosso contentType, fixture.getContentType.
+
+57
+00:05:24.320 --> 00:05:28.760
+Pronto, nós já temos aqui o nosso método upload revatorado, e agora é hora de nós
+
+58
+00:05:28.760 --> 00:05:38.320
+criarmos o nosso método de teste para o delete, public async taskDelete,
+
+59
+00:05:38.320 --> 00:05:44.200
+vai ser o nome aqui do nosso método, vou copiar aqui o fact e o trait,
+
+60
+00:05:44.200 --> 00:05:49.160
+só para facilitar um pouco, substituir upload por delete, o trait vai continuar
+
+61
+00:05:49.160 --> 00:05:52.880
+sendo o mesmo, é o infraStorage, e o service que nós estamos testando é o
+
+62
+00:05:52.880 --> 00:05:56.000
+StorageService. Bom, pessoal, agora vamos pensar na
+
+63
+00:05:56.000 --> 00:05:59.520
+implementação do delete, o que nós precisamos fazer nesse método?
+
+64
+00:05:59.520 --> 00:06:04.240
+A única coisa que a gente precisa fazer é chamar o delete do GCP Client, não tem
+
+65
+00:06:04.240 --> 00:06:08.520
+muito segredo, não tem nada além disso, nós não temos nenhum valor de retorno,
+
+66
+00:06:08.520 --> 00:06:13.800
+então, o que nós podemos fazer aqui é criar um mock do GCP Storage Client,
+
+67
+00:06:13.800 --> 00:06:19.000
+como nós criamos para o método anterior, nós também precisamos passar o
+
+68
+00:06:19.000 --> 00:06:24.320
+StorageOptions, isso aqui é obrigatório para criarmos uma instância do nosso
+
+69
+00:06:24.320 --> 00:06:30.440
+serviço, então, eu vou copiar também esse trecho de código aqui,
+
+70
+00:06:30.440 --> 00:06:34.760
+bom, com o StorageClient e o StorageOptions, nós já conseguimos criar uma
+
+71
+00:06:34.760 --> 00:06:39.840
+instância do nosso serviço, por isso eu vou copiar esse trecho de código aqui, e
+
+72
+00:06:39.840 --> 00:06:43.640
+agora a gente precisa configurar o nosso mock, então, vamos chamar aqui o StorageClientMock,
+
+73
+00:06:43.640 --> 00:06:49.800
+setup, e vamos verificar quais são os métodos relacionados a
+
+74
+00:06:49.800 --> 00:06:54.840
+DeleteObject que nós temos aqui, e temos dois métodos, DeleteObject e
+
+75
+00:06:54.840 --> 00:06:58.280
+DeleteObjectAsync, nós estamos sempre trabalhando com métodos
+
+76
+00:06:58.280 --> 00:07:03.320
+assíncronos, por isso, é esse o método que nós vamos utilizar, e qual que é a
+
+77
+00:07:03.320 --> 00:07:07.480
+assinatura desse método, pessoal? Vamos dar uma olhada aqui, para nós entendermos,
+
+78
+00:07:07.480 --> 00:07:12.840
+precisamos enviar o bucket, o nome do bucket, e opcionalmente, um
+
+79
+00:07:12.840 --> 00:07:18.520
+DeleteObjectOptions e um CancellationToken, então, está muito fácil isso daqui, vamos
+
+80
+00:07:18.520 --> 00:07:24.120
+configurar, como primeiro parâmetro, para qualquer
+
+81
+00:07:24.120 --> 00:07:31.520
+string que nós enviarmos como bucketName, para qualquer string que nós
+
+82
+00:07:31.520 --> 00:07:37.600
+enviarmos como objectName, em seguida, opcionalmente, nós temos para
+
+83
+00:07:37.600 --> 00:07:44.880
+qualquer DeleteObjectOptions, que nós enviarmos como options, e para
+
+84
+00:07:44.880 --> 00:07:48.840
+qualquer CancellationToken, nós enviarmos para o nosso método
+
+85
+00:07:48.840 --> 00:07:53.960
+DeleteObjectAsync, e o que ele precisa fazer?
+
+86
+00:07:53.960 --> 00:07:57.200
+Vamos verificar aqui, se esse método retorna alguma coisa, retorna uma task
+
+87
+00:07:57.200 --> 00:08:08.480
+somente, então, vamos chamar aqui o ReturnsTask, task.completedTask, a
+
+88
+00:08:08.480 --> 00:08:12.480
+única coisa que nós vamos retornar é uma task finalizada,
+
+89
+00:08:12.480 --> 00:08:19.200
+o nosso mock, agora, já está pronto, agora, nós vamos chamar aqui, o nosso
+
+90
+00:08:19.200 --> 00:08:28.240
+service, vamos chamar, awaitService.delete,
+
+91
+00:08:28.920 --> 00:08:33.640
+não implementamos ainda, mas nós sabemos aqui, pela interface, que o nome do método
+
+92
+00:08:33.640 --> 00:08:40.080
+é delete, e nós precisamos passar um filename, então, vamos declarar aqui, um
+
+93
+00:08:40.080 --> 00:08:45.720
+var, filename, e nós vamos chamar aqui a nossa fixture, como o próprio Visual Studio
+
+94
+00:08:45.720 --> 00:08:51.920
+está sugerindo, filename, e nós precisamos também passar um
+
+95
+00:08:51.920 --> 00:08:57.560
+CancellationToken, vamos passar um CancellationToken None, pronto, já
+
+96
+00:08:57.560 --> 00:09:01.760
+chamamos o método, se ele não der nenhuma exception, o que nós esperamos que tenha
+
+97
+00:09:01.760 --> 00:09:05.360
+acontecido dentro desse método? Bom, nós esperamos que o método
+
+98
+00:09:05.680 --> 00:09:11.480
+deleteObjectAsync, do nosso mock, tenha sido chamado exatamente uma vez, então, nós
+
+99
+00:09:11.480 --> 00:09:17.000
+vamos verificar se isso aconteceu, então, vou copiar este eixo de código aqui, onde
+
+100
+00:09:17.000 --> 00:09:22.400
+nós fazemos o setup do mock, tá bom? Vou substituir aqui o setup por verify,
+
+101
+00:09:22.400 --> 00:09:26.200
+porque agora, nós não estamos configurando, nós estamos verificando se
+
+102
+00:09:26.200 --> 00:09:31.720
+esse método foi chamado, e o que nós esperamos que seja chamado, seja enviado
+
+103
+00:09:31.720 --> 00:09:35.520
+como parâmetro para dentro desse método aqui, como primeiro parâmetro, bom, o
+
+104
+00:09:35.520 --> 00:09:40.040
+BucketName, qual que é o BucketName? É o que nós definimos aqui no nosso
+
+105
+00:09:40.040 --> 00:09:47.360
+StorageOptions, StorageOptions.BucketName, e como segundo parâmetro, nós
+
+106
+00:09:47.360 --> 00:09:52.840
+queremos que seja enviado para o método deleteObjectAsync, o filename, nós
+
+107
+00:09:52.840 --> 00:09:57.080
+enviamos para o nosso StorageService, nós não estamos enviando nenhum
+
+108
+00:09:57.080 --> 00:10:02.080
+deleteObjectOptions, não nos interessa que agora especificar um valor para esse
+
+109
+00:10:02.080 --> 00:10:06.560
+parâmetro, e o CancellationToken também não nos interessa, que nós estamos
+
+110
+00:10:06.560 --> 00:10:12.760
+enviando o nome, beleza? E aqui a gente precisa só verificar, pessoal, se esse
+
+111
+00:10:12.760 --> 00:10:22.080
+método, vou corrigir aqui, se esse método foi chamado exatamente uma vez.
+
+112
+00:10:22.080 --> 00:10:30.280
+E é isso, então o teste do nosso método delete, consiste em exatamente isso,
+
+113
+00:10:30.280 --> 00:10:35.520
+então hoje nós verificamos o que precisava ser melhorado aqui no método
+
+114
+00:10:35.520 --> 00:10:40.800
+upload, e nós vimos que nós podemos substituir o que estava hardcoded por
+
+115
+00:10:40.800 --> 00:10:45.160
+métodos da nossa fixture, aproveitamos e utilizamos a fixture também aqui no
+
+116
+00:10:45.160 --> 00:10:51.000
+nosso caso de teste do delete. Pessoal, por hoje é isso, espero que vocês tenham
+
+117
+00:10:51.000 --> 00:10:56.000
+gostado e vejo vocês na nossa próxima aula.
+

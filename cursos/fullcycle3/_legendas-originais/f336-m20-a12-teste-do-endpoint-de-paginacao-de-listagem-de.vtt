@@ -1,0 +1,74 @@
+WEBVTT
+
+1
+00:00:00.620 --> 00:00:24.990
+Olá pessoal, sejam muito bem-vindos a mais uma aula aqui do nosso curso. E na aula de hoje nós continuaremos com os testes do nosso endpoint listagem de vídeos. Na aula anterior nós criamos um cenário de teste onde nós salvamos uma determinada quantidade de vídeos lá no nosso banco de dados, nós chamamos o nosso endpoint, nós chamamos a API e verificamos se os dados retornados são os dados que nós salvamos lá no banco de dados. Nós também criamos um cenário de teste
+
+2
+00:00:25.480 --> 00:00:52.230
+onde nós não temos nenhum dado salvo no banco de dados, não temos nenhum vídeo cadastrado lá no banco de dados, e nós verificamos se os dados retornados pela API estão corretos, os dados relacionados à paginação. Nós verificamos que aqui não foi retornado nenhuma informação de vídeo, essa lista aqui de data, que seria os dados dos vídeos, ela vem vazia, e nós temos aqui que a quantidade total de registros é zero, a página corrente é a página que nós informamos,
+
+3
+00:00:52.450 --> 00:01:18.380
+e a quantidade de registros por página também, a quantidade de registros por página que nós informamos na nossa requisição. E agora, pessoal, nós vamos verificar se, com alguns vídeos cadastrados no banco de dados, se os dados retornados correspondem às páginas que nós estamos solicitando, às informações de paginação que nós estamos solicitando. Então, se nós passarmos a página 1 e 10 itens por página, nós esperamos receber a página 1,
+
+4
+00:01:18.580 --> 00:01:47.530
+e 10 itens por página, caso existam 10 itens no nosso banco de dados. Beleza? Para nós termos aqui uma base em como nós vamos construir esse caso de teste, eu gostaria que vocês verificassem o arquivo list.generals.api.tests, que é aqui os testes para o nosso endpoint de listagem de gêneros. E aqui nessa classe, nós temos um caso de teste bastante similar com o que nós queremos.
+
+5
+00:01:47.910 --> 00:02:16.260
+que é o listPaginated. Na verdade, é exatamente o caso de teste que nós queremos, pessoal. Então, o que nós fizemos aqui para o gênero, nós iremos fazer para a parte de vídeos. A parte de paginação funciona exatamente igual. E aqui nós temos um theory. Num theory, nós conseguimos executar o nosso teste várias vezes com um input diferente. Então, nós estamos verificando aqui o seguinte. Bom, se eu tenho 10 itens, 10 registros no meu banco de dados,
+
+6
+00:02:16.700 --> 00:02:44.770
+e eu peço pela página 1 e eu quero 5 registros por página, então a minha API deve me retornar 5 registros. Se eu tenho 10 itens no meu banco de dados e eu peço pela página 2 também com 5 registros, a nossa API deve retornar 5 registros também. Aqui a gente já tem um cenário um pouco mais interessante. Imagino que nós temos 7 registros no nosso banco de dados e nós pedimos a página 2 com 5 registros.
+
+7
+00:02:45.240 --> 00:03:13.030
+Porém, pessoal, se nós temos somente 7 registros no banco de dados e eu quero 5 registros por página e eu peço a página 2, eu não terei 5 registros sendo retornados, eu terei somente 2, certo? Para que eu tivesse 5 registros, eu teria que ter pelo menos 10 itens salvos no meu banco de dados. E aqui eu tenho um cenário um pouco similar e também com 7 registros no banco de dados, porém aqui eu peço a página 3 e aí já não faz sentido, né? Porque para 7 registros
+
+8
+00:03:13.420 --> 00:03:40.060
+com cinco registros por página, eu teria no máximo duas páginas. Então, é por isso que a quantidade esperada é zero. Eu acho que esses casos de teste aqui, eles são bem interessantes, eles são válidos, eles pegam aí os edge cases, né, que a gente chama, que é os casos de borda. Então, eu vou copiar esse trecho aqui de código e vou trazer aqui para o meu ListVideos API Test.
+
+9
+00:03:40.740 --> 00:04:06.070
+Eu vou criar aqui um método de teste assíncrono task listPaginated. Beleza? Vamos só ajustar aqui, pessoal, o displayName. O displayName já está certo, na verdade, listPaginated. Porém, aqui, nós vamos copiar o trait de outro teste. Vamos colar.
+
+10
+00:04:10.880 --> 00:04:38.440
+Beleza. E agora nós precisamos adicionar os parâmetros aqui no nosso método. O primeiro parâmetro é a quantidade de itens a serem gerados. Vamos até copiar aqui, porque é a mesma coisa. Quantidade de itens a serem gerados, a página que nós queremos consultar, a quantidade de itens por página e a quantidade de itens que nós esperamos que seja retornado pela nossa API. Então vamos lá. A primeira coisa que nós precisamos fazer é
+
+11
+00:04:38.870 --> 00:05:08.250
+criar o nosso input. Vamos criar aqui um input. Eu vou copiar esse trecho de código aqui onde nós instanciamos o input. E agora o nosso page, ele será... Apertei um F12 aqui, vamos voltar. O page, ele será o page que nós estamos recebendo aqui no nosso parâmetro. E aqui nós teremos que o per page também será o per page que nós estamos recebendo aqui. Porém, nós precisamos criar a lista de vídeos para inserir no nosso banco de dados.
+
+12
+00:05:08.560 --> 00:05:35.890
+Então nós vamos criar aqui uma variável exampleVideos. Nós chamaremos a nossa fixture. Nós chamaremos aqui o método getVideoCollection com essa quantidade de itens aqui. QuantityToGenerate. Então quantidade de vídeos a serem gerados. E agora nós conseguimos chamar a nossa fixture, o nosso persistence, videoPersistence, e chamar o insertList.
+
+13
+00:05:38.050 --> 00:06:07.270
+E aí nós podemos passar o example videos aqui para o Insert List. Como nós não estamos testando aí os relacionamentos e nada do tipo, até porque nós já fizemos isso na aula anterior, nós não vamos criar os relacionamentos aqui. Nós queremos ver somente a parte de paginação. E agora nós podemos chamar a nossa API. Então nós vamos copiar esse trecho de código aqui também, onde nós chamamos o nosso API Client. E agora nós vamos começar com os Asserts.
+
+14
+00:06:08.530 --> 00:06:35.900
+Como nós temos todos os acertos aqui nesse caso de teste da parte de gênero, eu acho que nós podemos copiar, certo? Aqui nós estamos verificando se a resposta não é nula, se o status code é 200, se o output não é nul, se o meta também não é nul, se o data também não é nul, e nós estamos verificando se o total de registros retornados pela nossa API no campo de metadata é exatamente igual à quantidade que nós geramos lá no nosso banco de dados.
+
+15
+00:06:36.490 --> 00:07:05.840
+nós estamos verificando se a página corrente foi a página que nós enviamos o nosso input, se a quantidade de itens por página é exatamente igual à quantidade de itens por página que nós pedimos e se a quantidade de registros lá no data é exatamente igual à quantidade que nós esperamos. Então, eu acho que essas verificações aqui são muito boas, são válidas e nós vamos utilizar também no nosso caso de teste. E aqui logo em seguida nós temos uma verificação de item por item que nós recebemos aqui no data.
+
+16
+00:07:06.820 --> 00:07:36.600
+Não é tão necessário, uma vez que nós fizemos isso nos testes anteriores, porém nós podemos fazer algo similar sim, não tem nenhum problema, é uma verificação a mais. Vamos lá. Bom, copiei aqui esse trecho de código, nós podemos mudar aqui o seguinte, não precisamos desse cache aqui, nós podemos chamar o http status code, e chamar aqui o ok, que é o que nós queremos de fato. Então beleza pessoal, o nosso caso de teste é esse,
+
+17
+00:07:37.340 --> 00:08:05.580
+Como eu disse pra vocês, nós podemos aqui fazer a verificação dos dados. Então, vamos copiar esse trecho de código aqui pra verificar o que está vindo no nosso data. Vamos colar aqui. Como nós não estamos trabalhando com relacionamentos, nós vamos remover toda essa parte que trata dos relacionamentos e vamos verificar as propriedades básicas aqui. Beleza, pessoal? Então, quanto à parte de paginação dos itens, era isso que eu tinha planejado pra essa aula.
+
+18
+00:08:05.880 --> 00:08:10.100
+Eu espero que vocês tenham gostado. Vejo vocês na próxima aula. Até!
+

@@ -1,0 +1,450 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.440
+Olá! Seja muito bem-vindo a mais uma aula
+
+2
+00:00:04.440 --> 00:00:07.040
+aqui do nosso curso e nós já estamos finalmente terminando o nosso consumidor.
+
+3
+00:00:07.040 --> 00:00:10.400
+Temos somente alguns ajustes aqui que nós precisamos realizar, beleza?
+
+4
+00:00:10.400 --> 00:00:14.960
+Bom, eu estou com o Control Center aqui aberto, onde eu tenho duas mensagens que foram
+
+5
+00:00:14.960 --> 00:00:19.280
+publicadas no meu tópico de categorias, tá? No meu ambiente de testes.
+
+6
+00:00:19.280 --> 00:00:23.320
+Porém, eu gostaria que você se atentasse simplesmente a dois campos que nós temos aqui
+
+7
+00:00:23.320 --> 00:00:27.280
+nessas mensagens, tá? E os campos são justamente esses que nós estamos
+
+8
+00:00:27.280 --> 00:00:32.280
+mostrando aqui, que são os campos IsActive e o campo CreatedEdge, beleza?
+
+9
+00:00:32.280 --> 00:00:37.600
+O IsActive, ele é um valor booleano, true ou false, porém a mensagem que nós recebemos
+
+10
+00:00:37.600 --> 00:00:43.560
+aqui possui um valor numérico, 1 ou 0. 1 sendo o true e 0 sendo o false, tá?
+
+11
+00:00:43.560 --> 00:00:48.480
+Opa, recebemos duas mensagens aqui, na verdade ele deu um replay nas mensagens,
+
+12
+00:00:48.480 --> 00:00:54.680
+tá? Mas elas são as mesmas, na verdade. Para o campo CreatedEdge, nós temos uma
+
+13
+00:00:54.680 --> 00:00:58.480
+representação numérica, tá? Nós não temos aquele valor conforme nós conhecemos,
+
+14
+00:00:58.480 --> 00:01:04.800
+conforme nós vemos geralmente, que é uma string representando o ano, o mês, o dia,
+
+15
+00:01:04.800 --> 00:01:10.880
+a data, o ano, o mês, o dia, né? A hora, os minutos, os segundos, os milissegundos e
+
+16
+00:01:10.880 --> 00:01:14.560
+assim por diante, não. Na verdade, nós temos uma representação numérica que
+
+17
+00:01:14.560 --> 00:01:21.080
+significa o quê? Isso aqui é a quantidade de microsegundos desde a constante UnixTime, tá?
+
+18
+00:01:21.080 --> 00:01:26.320
+Então, geralmente, quando nós trabalhamos com timestamp para sistemas Unix, nós temos
+
+19
+00:01:26.320 --> 00:01:31.480
+as representações de data e hora nesse formato numérico, que geralmente, tá? É a quantidade
+
+20
+00:01:31.480 --> 00:01:40.200
+de milissegundos desde a constante UnixTime, que é a hora 0 do dia 1º de janeiro de 1970, tá?
+
+21
+00:01:40.200 --> 00:01:45.960
+Porém aqui, como o MySQL nos oferece uma precisão maior em termos de data e hora,
+
+22
+00:01:45.960 --> 00:01:53.280
+nós temos a quantidade de microsegundos desde essa constante, tá? E o nosso deserializer,
+
+23
+00:01:53.280 --> 00:01:59.760
+que nós utilizamos por default, serializer e deserializer, ele trabalha simplesmente com
+
+24
+00:01:59.760 --> 00:02:06.080
+esses, com a representação em string, como nós geralmente trabalhamos aí para sistemas web, tá?
+
+25
+00:02:06.080 --> 00:02:11.800
+Então, se ele vê um campo dateTime, ele vai transformar numa string com a representação de
+
+26
+00:02:12.720 --> 00:02:18.600
+data e hora normais, como nós estamos habituados. Nós podemos customizar isso, claro, porém nós
+
+27
+00:02:18.600 --> 00:02:24.240
+não temos, pelo menos eu não encontrei uma forma tão simples, de nós fazermos para representar
+
+28
+00:02:24.240 --> 00:02:31.920
+como timestamp nesse formato aqui, tá? Aí nós vamos precisar criar um deserializer, um converter
+
+29
+00:02:31.920 --> 00:02:36.960
+customizado para esse campo, tá? E a mesma coisa para o exactive, porém é muito mais simples,
+
+30
+00:02:36.960 --> 00:02:41.600
+né? Tipo, nós estamos trabalhando somente com valores booleanos, né? 1 ou 0. Então, vamos lá,
+
+31
+00:02:41.600 --> 00:02:48.360
+vamos trabalhar nesses converters, tá? Inclusive, foi por isso que nós já havíamos adicionado aqui
+
+32
+00:02:48.360 --> 00:02:53.880
+o diretório JSON Converters nas aulas anteriores. O primeiro converter que nós iremos criar será o
+
+33
+00:02:53.880 --> 00:02:59.520
+converter para booleano, tá? Esse aqui é um cara bem simples, eu vou colocar aqui bool converter,
+
+34
+00:02:59.520 --> 00:03:06.920
+e nós precisamos estender a classe JSONConverter para bool, tá? Nós dizemos que esse converter
+
+35
+00:03:06.920 --> 00:03:12.800
+vai ser simplesmente para valores booleanos, e nós temos aqui que implementar dois métodos,
+
+36
+00:03:12.800 --> 00:03:19.880
+o read e o write, tá? Read é para nós, claro, lermos aí de um string e serializarmos para o nosso campo,
+
+37
+00:03:19.880 --> 00:03:27.480
+e o write é para nós escrevermos como um string, né? Quando nós estivermos serializando, beleza?
+
+38
+00:03:27.480 --> 00:03:34.520
+Então, vamos lá, para o write, vamos começar com o write, tá? Que é o mais simples aqui. Nós faremos o
+
+39
+00:03:34.520 --> 00:03:40.920
+seguinte, nós teremos simplesmente uma única linha de código, tá? Que será o writer, o writer nós
+
+40
+00:03:40.920 --> 00:03:47.160
+recebemos aqui como parâmetro, e nós vamos escrever, no caso, nós queremos escrever um
+
+41
+00:03:47.160 --> 00:03:52.120
+valor numérico, tá? E qual o valor numérico que nós queremos escrever? Bom, vai depender do velho
+
+42
+00:03:52.120 --> 00:03:58.200
+que nós estamos recebendo aqui, né? Esse velho, ele vem do valor atribuído ao campo booleano que
+
+43
+00:03:58.200 --> 00:04:04.360
+nós estamos tentando serializar. Então, nós vamos colocar, caso o velho seja true, nós queremos
+
+44
+00:04:04.360 --> 00:04:10.960
+que ele escreva um. Caso seja false, nós queremos que ele escreva zero. Simples assim. Então, o writer, ele
+
+45
+00:04:10.960 --> 00:04:15.560
+é realmente muito simples, tá? Para o read, nós temos aqui algumas condições, mas também que não
+
+46
+00:04:15.560 --> 00:04:21.920
+deixa de ser simples, tá? Eu vou copiar aqui, vou colar, para que a gente visualize. E a ideia é a seguinte,
+
+47
+00:04:21.920 --> 00:04:28.680
+nós estamos obtendo o nosso reader, tá? Que nós recebemos como parâmetro, e caso o token type, ou
+
+48
+00:04:28.840 --> 00:04:35.880
+o tipo do valor que nós estamos recebendo no nosso JSON, ele seja true, nós vamos retornar true.
+
+49
+00:04:35.880 --> 00:04:41.720
+Caso seja false, nós vamos retornar false, tá? Caso seja um string que nós estamos recebendo naquele
+
+50
+00:04:41.720 --> 00:04:47.440
+campo, nós vamos tentar fazer um parse desse cara, tá? Nós vamos dar um try parse, obtendo a string a
+
+51
+00:04:47.440 --> 00:04:55.000
+partir do nosso reader, e nós vamos extrair para uma variável b aqui, e caso esse try parse aconteça
+
+52
+00:04:55.000 --> 00:05:01.600
+o processo, nós vamos simplesmente retornar o b, né? Que é o nosso parâmetro aqui de saída. Caso
+
+53
+00:05:01.600 --> 00:05:06.160
+contrário, nós não temos uma exceção, tá? Nós não conseguimos fazer a conversão. E para o caso de ser um
+
+54
+00:05:06.160 --> 00:05:11.000
+número, que na verdade é o que vai acontecer aqui, tá? Essas outras condições aqui, elas não, nem
+
+55
+00:05:11.000 --> 00:05:16.400
+seriam muito necessárias, mas nós deixamos ela aqui, para caso a gente receba esses valores aqui
+
+56
+00:05:16.400 --> 00:05:22.960
+nos formatos booleano ou string, a gente consiga também fazer o parse desses caras, tá? Caso a
+
+57
+00:05:22.960 --> 00:05:29.080
+gente receba um number, nós vamos tentar obter esse valor, tá? Extraindo aqui para uma variável L, e
+
+58
+00:05:29.080 --> 00:05:38.440
+nós vamos utilizar o converter para converter para booleano, e caso seja um double, né? Nós vamos
+
+59
+00:05:38.440 --> 00:05:43.520
+tentar extrair esse valor double, e nós vamos também utilizar o mesmo converter para extrair
+
+60
+00:05:43.520 --> 00:05:48.040
+para booleano. Caso não seja nenhum desses tipos aqui, ele vai retornar um JSON exception, beleza?
+
+61
+00:05:48.040 --> 00:05:54.040
+Então, extremamente simples, tá? Não tem muito segredo não. Eu vou fechar aqui esse pool converter, que foi essa classe
+
+62
+00:05:54.040 --> 00:06:01.560
+que nós criamos, e agora nós vamos criar o converter para DateTime, beleza? DateTimeConverter, nós
+
+63
+00:06:01.560 --> 00:06:08.160
+teremos também essa classe extendendo de JSONConverter, porém agora para o tipo DateTime, tá?
+
+64
+00:06:08.160 --> 00:06:15.160
+Vamos importar as referências, vamos implementar aqui esses dois métodos novamente. Para o read, nós
+
+65
+00:06:15.160 --> 00:06:19.640
+vamos ter um método bem simples, né? Na verdade, esses dois aqui são bem simples, tá? Apesar de
+
+66
+00:06:19.640 --> 00:06:25.680
+parecer um pouco mais complexo, é bem simples de nós trabalharmos com esses caras aqui. Bom, nós
+
+67
+00:06:25.680 --> 00:06:35.520
+precisamos obter o valor que nós estamos lendo do nosso JSON, da nossa string, que o próprio JSON
+
+68
+00:06:35.520 --> 00:06:41.120
+serializer, ele extrai esse valor para nós, o valor do campo, e nos entrega ele a partir desse
+
+69
+00:06:41.120 --> 00:06:46.920
+valor aqui, tá? E o que nós precisamos fazer? Bom, nós sabemos que nós vamos receber um valor numérico
+
+70
+00:06:46.920 --> 00:06:53.960
+que representa a quantidade de microsegundos desde UnixTime, que aqui em .NET, nós conseguimos
+
+71
+00:06:53.960 --> 00:07:01.240
+acessar essa constante através de DateTime.unixApple, tá? Se nós observarmos aqui a documentação
+
+72
+00:07:01.240 --> 00:07:08.160
+dessa constante, nós temos que é o valor da constante, que é equivalente a hora zero de 1º de janeiro de
+
+73
+00:07:08.160 --> 00:07:13.880
+1970. Então, nós temos esse cara aqui, essa constante, basta nós adicionarmos a quantidade de microsegundos
+
+74
+00:07:13.880 --> 00:07:19.560
+que nós estamos recebendo a partir do nosso reader, tá? Neste campo que nós estamos recebendo aqui.
+
+75
+00:07:19.560 --> 00:07:26.040
+E beleza, nós já temos aqui o nosso read, e para o write, nós precisamos fazer simplesmente o contrário, tá?
+
+76
+00:07:26.040 --> 00:07:33.440
+Então, deixa eu substituir aqui pela implementação, opa, deixa eu adicionar uma quebra de linha aqui
+
+77
+00:07:33.440 --> 00:07:39.880
+para facilitar um pouco, né? Então, nós estamos querendo escrever um valor que é um DateTime, porém
+
+78
+00:07:39.880 --> 00:07:45.760
+como sendo a quantidade de microsegundos desde UnixTime. E nós faremos o seguinte, nós vamos utilizar
+
+79
+00:07:45.760 --> 00:07:52.720
+aqui o nosso writer, writeNumberValue, nós vamos converter o nosso valor, que é um DateTime, em DateTimeOffset
+
+80
+00:07:52.720 --> 00:08:00.200
+e aí nós conseguimos converter esse cara para UnixTime milisseconds, tá? Se nós olharmos aqui
+
+81
+00:08:00.200 --> 00:08:06.840
+os valores que nós temos, nós temos UnixTime milisseconds e UnixTime seconds, porém nós não temos
+
+82
+00:08:06.840 --> 00:08:12.440
+microseconds, tá? Então, nós vamos aqui utilizar em milissegundos e depois nós precisamos multiplicar
+
+83
+00:08:12.440 --> 00:08:19.760
+esse valor por mil, para que a gente tenha a mesma precisão aqui que nós desejamos, que é em microsegundos, beleza?
+
+84
+00:08:19.760 --> 00:08:25.880
+Então, dessa forma, nós temos os nossos dois converters customizados aqui. E bom, como é que faz para
+
+85
+00:08:25.920 --> 00:08:32.080
+serializarmos esses caras? Nós vamos fazer o seguinte, aqui na classe Configuration, nós vamos criar
+
+86
+00:08:32.080 --> 00:08:39.320
+uma classe estática, tá? Que será a classe SerializerConfiguration. Então, vamos adicionar aqui o Static, beleza?
+
+87
+00:08:39.320 --> 00:08:48.560
+E nós teremos aqui dentro uma propriedade pública estática do tipo JSONSerializerOptions, tá?
+
+88
+00:08:48.560 --> 00:08:53.680
+Que é justamente o cara que nós conseguimos passar como argumento quando nós estamos serializando ou
+
+89
+00:08:53.680 --> 00:08:59.440
+desserializando algo. E nós vamos chamar esse cara de JSONSerializerOptions, que é o mesmo nome aqui do nosso tipo.
+
+90
+00:08:59.440 --> 00:09:06.600
+Nós vamos dar um new e aqui o interessante que nós temos é que nós podemos passar uma
+
+91
+00:09:06.600 --> 00:09:14.760
+configuração pré-existente como argumento, tá? Nós vamos utilizar aqui como argumento o JSONSerializerDefaultWeb,
+
+92
+00:09:14.760 --> 00:09:22.200
+ou seja, ele vai carregar todas as opções default para serialização que nós utilizamos
+
+93
+00:09:22.200 --> 00:09:27.880
+quando nós estamos trabalhando com APIs, tá? Então, a mesma forma que nós serializamos e
+
+94
+00:09:27.880 --> 00:09:34.520
+desserializamos valores para APIs, nós estamos utilizando aqui e referenciando essa nova instância
+
+95
+00:09:34.520 --> 00:09:40.360
+de JSONSerializerOptions. E aí basta nós customizarmos aquilo que nós queremos customizar, beleza?
+
+96
+00:09:40.360 --> 00:09:47.120
+E por isso, nós vamos colocar aqui Converters, nós vamos iniciar uma nova lista de converters aqui.
+
+97
+00:09:47.120 --> 00:09:56.560
+E nós teremos o nosso newBoolConverter e o nosso newDateTimeConverter, tá? Se nós olharmos o
+
+98
+00:09:56.560 --> 00:10:02.200
+tipo desse cara aqui, ele é um ilist de JSONConverter. Então, nós podemos passar quantos converters
+
+99
+00:10:02.200 --> 00:10:06.520
+customizados nós quisermos. Então, nós já temos esse cara aqui que nós podemos acessar de qualquer
+
+100
+00:10:06.520 --> 00:10:12.520
+lugar agora do nosso código e é isso que nós iremos fazer no nosso consumidor, tá? Nós iremos
+
+101
+00:10:12.520 --> 00:10:18.200
+referenciar esse cara aqui como o segundo argumento do nosso método desserialize do
+
+102
+00:10:18.200 --> 00:10:27.600
+categoria Consumer. Então, vamos lá. Vamos referenciar serializer, serializerConfiguration.JSONSerializerOptions.
+
+103
+00:10:27.600 --> 00:10:33.280
+E nós também não podemos nos esquecer que nós temos os nossos testes end-to-end onde nós
+
+104
+00:10:33.280 --> 00:10:39.040
+produzimos as mensagens e nós queremos que essas mensagens elas sejam produzidas também no
+
+105
+00:10:39.040 --> 00:10:44.520
+mesmo formato que o Debian produz as mensagens para nós, tá? Então, nós vamos aqui no nosso
+
+106
+00:10:44.520 --> 00:10:51.760
+projeto de testes, até o nosso Consumers, até a nossa fixture e nós vamos aqui no nosso
+
+107
+00:10:51.760 --> 00:10:59.240
+serialize passar esse mesmo cara. SerializerConfiguration.JSONSerializerOptions, tá?
+
+108
+00:10:59.240 --> 00:11:05.720
+E beleza, nós já não temos nenhum erro aqui. Vamos dar um build na nossa solution, né? Para verificar
+
+109
+00:11:05.720 --> 00:11:11.720
+se não temos nenhum erro. Vamos aguardar alguns segundos e beleza, né? Nós temos aqui o nosso
+
+110
+00:11:11.720 --> 00:11:17.760
+build que aconteceu com sucesso com alguns warnings aqui, mas nós não precisamos nos preocupar com
+
+111
+00:11:17.760 --> 00:11:23.480
+esses warnings. E é isso. A ideia da aula era justamente essa. Era nós resolvermos esse problema
+
+112
+00:11:23.480 --> 00:11:28.680
+de desserialização e na próxima aula nós vamos falar sobre injeção de dependências. Nos vemos lá!
+

@@ -1,0 +1,262 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.820
+E aí, pessoal, sejam bem-vindos ao nosso último, ou melhor, a nossa última parte do Projeto Prático.
+
+2
+00:00:05.960 --> 00:00:08.740
+Essa aqui é a parte 3, caso você não tenha assistido os outros.
+
+3
+00:00:08.940 --> 00:00:13.360
+Eu recomendo que você assista, porque vai ficar muito mais fácil de você entender o contexto aqui todo,
+
+4
+00:00:13.680 --> 00:00:15.260
+e claro, de você ir acompanhando com a gente.
+
+5
+00:00:15.720 --> 00:00:20.280
+Mas não é essencial, você consegue também acompanhar os tópicos que a gente vai discutir aqui.
+
+6
+00:00:25.620 --> 00:00:26.120
+Claro que, mais uma vez, no projeto prático 1, a gente acabou discutindo muito mais teoria de DDD,
+
+7
+00:00:28.240 --> 00:00:30.240
+Clean Architecture e tudo mais. E a partir do projeto prático 2, a gente já começou
+
+8
+00:00:30.240 --> 00:00:32.160
+a andar um pouquinho mais rápido e a gente vai fazer
+
+9
+00:00:32.160 --> 00:00:34.100
+a mesma coisa aqui no projeto prático 3,
+
+10
+00:00:34.180 --> 00:00:36.160
+tá bom? Principalmente porque esse
+
+11
+00:00:36.160 --> 00:00:38.360
+é provavelmente o subsistema
+
+12
+00:00:38.360 --> 00:00:40.020
+ou microserviço mais
+
+13
+00:00:40.020 --> 00:00:42.000
+simples que a gente vai implementar até agora.
+
+14
+00:00:46.260 --> 00:00:48.320
+Então, uma breve revisão de onde a gente está. Esse aqui todo é o nosso diagrama C4, do nosso
+
+15
+00:00:48.320 --> 00:00:50.160
+sistema aqui da CodeFlix, tá bom?
+
+16
+00:00:50.200 --> 00:00:52.220
+Que é uma plataforma de streaming. E a gente
+
+17
+00:00:52.220 --> 00:00:53.980
+implementou já esse back-end
+
+18
+00:00:53.980 --> 00:00:56.200
+aqui na direita inferior, deixa eu dar um zoom
+
+19
+00:00:56.200 --> 00:00:57.920
+aqui pra gente. Beleza?
+
+20
+00:00:58.040 --> 00:01:00.060
+A administração do catálogo
+
+21
+00:01:00.060 --> 00:01:05.380
+de vídeos, certo? Então, é onde o administrador conseguia publicar o vídeo, conseguia cadastrar
+
+22
+00:01:05.380 --> 00:01:07.920
+o elenco que fazia parte daquele
+
+23
+00:01:07.920 --> 00:01:09.900
+vídeo, daquele filme, daquele documentário, o que seja.
+
+24
+00:01:10.300 --> 00:01:11.740
+Tinha toda aquela questão de se
+
+25
+00:01:11.740 --> 00:01:13.680
+comunicar com o microserviço encoder
+
+26
+00:01:13.680 --> 00:01:15.920
+Go, escrito em Go, que no caso a gente não
+
+27
+00:01:15.920 --> 00:01:17.840
+se comunicou de verdade, mas
+
+28
+00:01:17.840 --> 00:01:29.180
+poderia. A gente fez toda a questão integração com o RabbitMQ e tudo mais, enfim, não vou entrar em muitos detalhes. E depois a gente implementou, cadê, deixa eu achar aqui, a nossa API do catálogo de vídeos,
+
+29
+00:01:29.260 --> 00:01:32.320
+que foi bem diferente, foi um projeto bem voltado para infraestrutura,
+
+30
+00:01:32.880 --> 00:01:39.200
+e consumia lá do nosso Kafka Connect todos os vídeos que eram registrados no nosso banco de dados MySQL,
+
+31
+00:01:39.200 --> 00:01:44.700
+e ele copiava utilizando o Elasticsearch Sync, que está aqui na verdade, no canto esquerdo,
+
+32
+00:01:44.660 --> 00:01:44.760
+copiava utilizando o Elasticsearch Sync, que está aqui na verdade, no canto esquerdo,
+
+33
+00:01:49.040 --> 00:01:49.520
+para essa nossa API aqui, utilizando o Elasticsearch,
+
+34
+00:01:52.660 --> 00:01:53.280
+e que era exposta aqui em uma API do catálogo de vídeos.
+
+35
+00:01:58.260 --> 00:01:58.960
+Então, o legal foi que nesse primeiro projeto a gente usou bastante o Django e o Django ORM,
+
+36
+00:02:01.480 --> 00:02:09.120
+nesse segundo projeto a gente usou bastante o FastAPI, mas não utilizou integração direta do FastAPI com o banco de dados relacional. A gente acabou utilizando o Elasticsearch, então escrevemos ali os nossos
+
+37
+00:02:09.120 --> 00:02:13.980
+repositórios e tudo mais, mas a gente sabe que hoje em dia na web a maioria das aplicações ainda vai
+
+38
+00:02:13.980 --> 00:02:19.500
+utilizar um banco de dados comum, digamos assim, um banco de dados relacional. E nesse nosso novo
+
+39
+00:02:19.500 --> 00:02:26.300
+projeto aqui, aqui, linguagem livre, assinatura ou subscription, eu estou chamando de subscription
+
+40
+00:02:26.300 --> 00:02:28.180
+service ou serviço de assinatura,
+
+41
+00:02:28.640 --> 00:02:30.160
+a gente vai utilizar o FastAPI
+
+42
+00:02:30.160 --> 00:02:32.060
+como API e o Postgres como
+
+43
+00:02:32.060 --> 00:02:33.860
+nosso banco de dados para gerenciar
+
+44
+00:02:33.860 --> 00:02:36.180
+as assinaturas, tá bom? Então, a gente vai
+
+45
+00:02:36.180 --> 00:02:38.220
+ver já já como que é esse projeto, só queria primeiro
+
+46
+00:02:38.220 --> 00:02:40.160
+mostrar aqui o diagrama C4 e onde
+
+47
+00:02:40.160 --> 00:02:50.000
+ele se encaixa, que basicamente é um projeto, ou melhor, um serviço que o nosso usuário, que está representado aqui na esquerda como assinante da plataforma, ele pode se
+
+48
+00:02:50.000 --> 00:02:54.940
+comunicar para criar o seu usuário, por exemplo, e também para se inscrever em um dos nossos
+
+49
+00:02:54.940 --> 00:02:58.460
+planos, seja um plano padrão, um plano premium ou algo do tipo.
+
+50
+00:02:58.820 --> 00:03:04.640
+E ao mesmo tempo, o nosso administrador pode, por exemplo, gerenciar, criar planos diferentes.
+
+51
+00:03:06.220 --> 00:03:08.160
+Então vai ser um sistema bem, ele pode, por exemplo, gerenciar, criar planos diferentes. Então vai ser um sistema bem simples, você vai ver que ele vai ter pouquíssimas
+
+52
+00:03:08.160 --> 00:03:10.280
+entidades ali, praticamente a gente
+
+53
+00:03:10.280 --> 00:03:11.880
+na próxima aula vai ver elas em mais detalhes,
+
+54
+00:03:12.160 --> 00:03:14.000
+mas basicamente é esse sistema que a gente vai criar,
+
+55
+00:03:14.140 --> 00:03:16.140
+um sistema que a gente consegue permitir
+
+56
+00:03:16.140 --> 00:03:18.120
+que um usuário assine e se
+
+57
+00:03:18.120 --> 00:03:20.240
+inscreva em algum plano e que um administrador
+
+58
+00:03:20.240 --> 00:03:22.120
+consiga gerenciar esses planos.
+
+59
+00:03:29.360 --> 00:03:34.220
+E de o administrador consiga gerenciar esses planos e de novo os nossos casos de uso vão crescendo conforme a nossa demanda conforme nosso negócio avança e por enquanto acho que a gente consegue já ficar por aqui para entender aí é claro também a gente vai se vai se comunicar com que clouke
+
+60
+00:03:34.220 --> 00:03:38.900
+também nesse projeto tá bom acho que dessa vez a gente vai se comunicar efetivamente criando
+
+61
+00:03:38.900 --> 00:03:45.480
+um usuário do clube porque até agora a gente só tem utilizado clique clouke como um consumidor dos tokens que são gerados por ele.
+
+62
+00:03:45.920 --> 00:03:50.780
+Mas dessa vez a gente vai ter uma integração um pouquinho mais, como posso dizer, mais séria.
+
+63
+00:03:50.880 --> 00:03:52.300
+Enfim, mais forte ali com o Key Cloak.
+
+64
+00:03:52.600 --> 00:03:52.880
+Beleza?
+
+65
+00:03:53.180 --> 00:03:56.060
+Então, chega de falação e espero vocês na próxima aula.
+

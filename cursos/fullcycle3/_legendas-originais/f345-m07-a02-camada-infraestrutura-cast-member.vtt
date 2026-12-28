@@ -1,0 +1,574 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.000
+Salve, belezas! Continuamos a passar aqui a nossa API do catálogo.
+
+2
+00:00:04.000 --> 00:00:08.000
+Agora vamos para a camada de infraestrutura de Cast Member.
+
+3
+00:00:08.000 --> 00:00:13.000
+Vai ser muito parecido com o que a gente fez em relação à categoria,
+
+4
+00:00:13.000 --> 00:00:18.000
+mas a gente tem que sempre lembrar a partir de agora, toda vez que acrescentam-se campos novos,
+
+5
+00:00:18.000 --> 00:00:21.000
+de criar o mapeamento desses campos com Elasticsearch,
+
+6
+00:00:21.000 --> 00:00:28.040
+porque depois a gente pode ter surpresas na hora de fazer essa busca, mas em essência vai ser a mesma coisa que a gente já viu.
+
+7
+00:00:28.040 --> 00:00:38.040
+Então bora ver essa parte implementada aqui. Então eu tenho aqui a implementação da parte em memória.
+
+8
+00:00:46.800 --> 00:00:52.680
+diferente lado de categoria, vou pegar aqui category em memory repository, a gente não tem que implementar nada porque ele não tem
+
+9
+00:00:52.680 --> 00:00:56.840
+busca, agora no caso do cast member sim, né, então
+
+10
+00:00:56.840 --> 00:01:00.680
+quando eu estou aplicando o filtro
+
+11
+00:01:00.680 --> 00:01:08.400
+em memória, primeiro eu vou aplicar o scope, se eu não tiver filtro retorno os dados aplicado o scope e às vezes eu não tenho
+
+12
+00:01:08.400 --> 00:01:13.240
+no scope para ser aplicado, depois eu acrescento o filtro. Então eu criei essa variávelzinha
+
+13
+00:01:13.240 --> 00:01:21.040
+com esses itens modificados, então pronto. Não tenho
+
+14
+00:01:21.040 --> 00:01:31.260
+nenhuma outra coisa que ia ser feita e tem os testes também em relação a isso, que já estão aqui fazendo filtro por tipo, filtro por name e tudo mais.
+
+15
+00:01:32.620 --> 00:01:42.820
+Já na parte aqui do repositório com o Elasticsearch, então nós vamos ter um novo campo que é o Cast Member Name e o Cast Member Type.
+
+16
+00:01:42.820 --> 00:01:46.140
+Então esses dois campos tem que estar mapeados
+
+17
+00:01:46.140 --> 00:01:51.760
+aqui no nosso mapeamento. Eu acrescentei esses dois carinhas aqui. O restante vão ser iguais.
+
+18
+00:01:51.760 --> 00:01:57.240
+Ele vai usar o que mais aqui? DeletedAt está sendo reusado. Inclusive o DeletedAt eu vou
+
+19
+00:01:57.240 --> 00:02:05.280
+até aproveitar para passar ele aqui. É uma boa oportunidade que eu não olhei isso.
+
+20
+00:02:06.880 --> 00:02:07.940
+Porque o deleted at é uma data.
+
+21
+00:02:09.120 --> 00:02:11.140
+Não tinha passado isso, mas da forma que é armazenado
+
+22
+00:02:11.140 --> 00:02:12.720
+ali, ele já subentende.
+
+23
+00:02:13.520 --> 00:02:15.300
+Tá? Então, fica acrescentado
+
+24
+00:02:15.300 --> 00:02:16.140
+aqui embaixo também.
+
+25
+00:02:17.140 --> 00:02:18.260
+O type
+
+26
+00:02:18.260 --> 00:02:21.140
+não confundir o cast member
+
+27
+00:02:21.140 --> 00:02:22.120
+type com type.
+
+28
+00:02:22.720 --> 00:02:24.900
+Apesar dos nomes serem parecidos, é importante
+
+29
+00:02:24.900 --> 00:02:26.120
+ter essa
+
+30
+00:02:26.120 --> 00:02:31.960
+diferenciação. O Cast Member Type vai ser uma informação que não precisa ser indexada de forma
+
+31
+00:02:31.960 --> 00:02:40.780
+complexa, tem nada demais nela, então vai como um inteiro ali e já está de bom tamanho.
+
+32
+00:02:41.400 --> 00:02:47.980
+Então, se o meu documento é dessa forma, aí na hora que eu vou converter para a entidade, a gente pega
+
+33
+00:02:47.980 --> 00:02:51.960
+lá o ID, aí o Cast Member Type, aí vem o Type
+
+34
+00:02:51.960 --> 00:02:56.000
+que já está sendo construído aqui com o objeto de valor
+
+35
+00:02:56.000 --> 00:03:00.000
+passado para cá. Aí tem a validação também se acontecer qualquer
+
+36
+00:03:00.000 --> 00:03:02.800
+coisa errada, na hora de converter é só passar as informações.
+
+37
+00:03:03.900 --> 00:03:07.820
+Aqui para baixo não tem nenhuma grande mudança, e até fica aqui
+
+38
+00:03:07.820 --> 00:03:11.200
+uma forma da gente até organizar isso de uma forma melhor,
+
+39
+00:03:11.980 --> 00:03:15.900
+poderia criar um repositório base,
+
+40
+00:03:15.900 --> 00:03:20.200
+a gente poderia ter um base Elasticsearch
+
+41
+00:03:20.200 --> 00:03:22.360
+repository, porque
+
+42
+00:03:22.360 --> 00:03:27.940
+principalmente nesse microserviço aqui os repositórios vão ser bem parecidos.
+
+43
+00:03:27.940 --> 00:03:31.660
+E aí eu poderia reduzir mais código ainda, isso aí seriam outras melhorias, quantas
+
+44
+00:03:31.660 --> 00:03:35.280
+a gente não poderia fazer no final das contas.
+
+45
+00:03:35.280 --> 00:03:43.300
+No caso do type, sempre lembrar que a gente tem um type aqui em cima, iCastMember, todos
+
+46
+00:03:43.300 --> 00:03:45.980
+os documentos, acho que agora fica bem claro, né, que todos os documentos
+
+47
+00:03:45.980 --> 00:03:48.100
+ficam presentes
+
+48
+00:03:48.100 --> 00:03:49.280
+no mesmo índice.
+
+49
+00:03:50.800 --> 00:03:51.740
+Então, o exemplo
+
+50
+00:03:51.740 --> 00:03:52.660
+do search,
+
+51
+00:03:53.800 --> 00:03:55.840
+na verdade, o search, pensando
+
+52
+00:03:55.840 --> 00:03:57.480
+como a gente fez lá com o
+
+53
+00:03:57.480 --> 00:03:59.780
+SQLizing, com o Elasticsearch aqui seria bem mais
+
+54
+00:03:59.780 --> 00:04:00.820
+simples. Então, eu recebo
+
+55
+00:04:00.820 --> 00:04:03.580
+o search params, eu tenho
+
+56
+00:04:03.580 --> 00:04:08.740
+o offset de onde que eu vou começar e o limite que é o per page, que eu já fiz essa conversão aqui.
+
+57
+00:04:09.440 --> 00:04:17.780
+Então eu tenho a minha query inicial que vai pesquisar somente os registros que forem do tipo cast member.
+
+58
+00:04:18.280 --> 00:04:25.760
+Aí eu vou ver se tem o filtro, ah, eu tenho o nome, então eu acrescento lá no must must eu já tenho um must ali, acrescento
+
+59
+00:04:25.760 --> 00:04:28.860
+no caso para poder fazer a busca
+
+60
+00:04:28.860 --> 00:04:32.940
+igual como se fosse um Rlike
+
+61
+00:04:32.940 --> 00:04:36.320
+name like se eu quisesse fazer
+
+62
+00:04:36.320 --> 00:04:38.960
+por exemplo lá no MySQL eu faria aqui
+
+63
+00:04:38.960 --> 00:04:40.820
+por exemplo
+
+64
+00:04:40.820 --> 00:04:44.540
+Stallone
+
+65
+00:04:44.540 --> 00:04:45.520
+faria dessa forma mas no caso é Stallone, né? Dessa forma.
+
+66
+00:04:46.140 --> 00:04:46.920
+Mas no caso,
+
+67
+00:04:50.220 --> 00:04:52.440
+como a gente tá, e aqui é um
+
+68
+00:04:52.440 --> 00:04:54.200
+dado importante, porque
+
+69
+00:04:54.200 --> 00:04:56.160
+a gente tá fazendo essa pesquisa dessa
+
+70
+00:04:56.160 --> 00:04:58.060
+forma, o campo é keyword,
+
+71
+00:04:58.280 --> 00:05:00.200
+tá? Se for text,
+
+72
+00:05:00.380 --> 00:05:02.100
+ele não vai aceitar esse
+
+73
+00:05:02.100 --> 00:05:03.820
+wildcard aqui. Depois a gente vai
+
+74
+00:05:03.820 --> 00:05:05.640
+conversar disso lá no vídeo.
+
+75
+00:05:06.260 --> 00:05:08.240
+Mas olha só como que é esse wirelike.
+
+76
+00:05:08.380 --> 00:05:11.160
+Eu estou colocando asterisco no começo e no final.
+
+77
+00:05:11.620 --> 00:05:13.100
+O termo que eu vou pesquisar.
+
+78
+00:05:13.100 --> 00:05:16.600
+Eu posso falar se é case sensitive ou insensitive.
+
+79
+00:05:16.860 --> 00:05:20.980
+Então como eu estou colocando case insensitive.
+
+80
+00:05:21.080 --> 00:05:24.640
+Se eu tiver lá armazenado estalone.
+
+81
+00:05:27.620 --> 00:05:31.940
+E eu pesquisei minúsculo não tem problema consegui pesquisar
+
+82
+00:05:31.940 --> 00:05:39.900
+no caso do tipo vai ser o mat mesmo que vai ser usado, aí aplica aqui o escopo, o escopo mais uma vez
+
+83
+00:05:39.900 --> 00:05:46.840
+devido a um pouco que eu quero fazer filtros, mas considerando justamente os registros que foram excluídos.
+
+84
+00:05:47.280 --> 00:05:52.760
+E aí na hora de montar o search, eu vou passar o from, o size, que é assim que a gente faz.
+
+85
+00:05:53.440 --> 00:06:01.040
+Aí tem o sort, caso contrário, que se eu não tiver nada, ele vai acabar aplicando aqui os registros criados.
+
+86
+00:06:02.100 --> 00:06:08.720
+E talvez aqui, no caso, seria interessante mudar, aí isso aqui é um detalhe,
+
+87
+00:06:08.800 --> 00:06:12.960
+eu poderia mudar para eles serem ordenados por nome,
+
+88
+00:06:12.960 --> 00:06:16.860
+né? Acho que até seria interessante, mas isso aqui
+
+89
+00:06:16.860 --> 00:06:20.860
+a gente deixa para uma próxima atualização, porque vamos supor que eu queira listar esses caras
+
+90
+00:06:20.860 --> 00:06:24.980
+nesse contexto de assinantes, é bom listar por ordem alfabética, né?
+
+91
+00:06:36.980 --> 00:06:37.420
+Mas, então eu tenho aqui o resultado, pego os hits para poder fazer a conversão e depois se aplica o Cast Member Search Result.
+
+92
+00:06:44.800 --> 00:06:44.900
+Então, o total, que é o total de registros que eu encontrei, a gente vai paginar, tem que ser capturado dessa forma.
+
+93
+00:06:46.640 --> 00:06:47.380
+Dentro do primeiro hits tem o total.
+
+94
+00:06:51.660 --> 00:06:53.540
+Eu até coloquei aqui a tipagem do TypeScript respondente.
+
+95
+00:06:57.400 --> 00:06:58.660
+Vai ter o value, que é aquele long que está ali.
+
+96
+00:07:01.240 --> 00:07:02.180
+Então tem que ter ponto value para poder pegar o valor.
+
+97
+00:07:06.980 --> 00:07:09.020
+E aí tem a página corrente, que é baseado nas propriedades que já vieram, né?
+
+98
+00:07:10.940 --> 00:07:15.140
+Ali. E o webpage e passa que as entidades já foram convertidas.
+
+99
+00:07:16.020 --> 00:07:19.480
+Aí que eu tinha falado na aula anterior, quando eu fui fazer um search by criteria,
+
+100
+00:07:20.460 --> 00:07:23.940
+eu achei interessante acrescentar o search by um genérico,
+
+101
+00:07:23.940 --> 00:07:32.660
+porque ele já, esse cara aqui está muito bacana, ele já não valida, ele normaliza as informações,
+
+102
+00:07:32.820 --> 00:07:45.360
+exceto pelo filtro aqui não vai ser utilizado, não tem problema utilizar, a gente está usando 90% do objeto, então eu passo os critérios e passo aqui o search params
+
+103
+00:07:45.360 --> 00:07:46.940
+para sempre buscar
+
+104
+00:07:46.940 --> 00:07:48.680
+com uma ordenação
+
+105
+00:07:48.680 --> 00:07:50.760
+de uma certa forma
+
+106
+00:07:50.760 --> 00:07:55.680
+eu poderia fazer uma outra variação aqui de permitir que esse
+
+107
+00:07:55.680 --> 00:07:57.460
+cara não
+
+108
+00:07:57.460 --> 00:08:02.040
+fosse obrigatório também, seria uma outra forma interessante porque talvez eu
+
+109
+00:08:02.040 --> 00:08:04.160
+estou buscando pelo critério
+
+110
+00:08:04.160 --> 00:08:07.740
+eu sei ali que não vão vir muitos registros, tá? Poderia
+
+111
+00:08:07.740 --> 00:08:12.160
+ter essa variação também, mas aqui eu vou aplicar todos os critérios, agora fica fácil
+
+112
+00:08:12.160 --> 00:08:15.900
+eu gero o carry, baseado no carry que já está aqui em cima, e aqui a gente
+
+113
+00:08:15.900 --> 00:08:16.500
+aplica
+
+114
+00:08:16.500 --> 00:08:23.920
+propriedades para poder fazer a busca e monta aqui embaixo, a única diferença
+
+115
+00:08:23.920 --> 00:08:25.060
+é que estou recebendo do
+
+116
+00:08:25.060 --> 00:08:32.340
+Sort Params ali a questão de paginação e do Sort, inclusive até do Sort a gente não
+
+117
+00:08:32.340 --> 00:08:37.000
+especificou nada aqui, poderia passar
+
+118
+00:08:37.000 --> 00:08:42.240
+algo do tipo aqui também.
+
+119
+00:08:42.240 --> 00:08:49.380
+E aqui todos os lugares que tem props viram search patterns.
+
+120
+00:08:51.460 --> 00:08:56.000
+Ele faz a ordenação aqui por padrão.
+
+121
+00:08:58.400 --> 00:09:02.920
+Um created at task, ou poderia ser pelo nome também, enfim.
+
+122
+00:09:03.100 --> 00:09:06.240
+Apesar da gente poder trabalhar com esses critérios
+
+123
+00:09:06.240 --> 00:09:07.780
+Colocando ordenação
+
+124
+00:09:07.780 --> 00:09:10.380
+É mais interessante colocar no critério
+
+125
+00:09:10.380 --> 00:09:12.580
+A combinação
+
+126
+00:09:12.580 --> 00:09:14.160
+Ali dos filtros, né
+
+127
+00:09:14.160 --> 00:09:16.620
+Deixar a ordenação para esse segundo parâmetro
+
+128
+00:09:16.620 --> 00:09:18.120
+Que vai acabar sendo melhor
+
+129
+00:09:18.120 --> 00:09:19.240
+Mas é o design
+
+130
+00:09:19.240 --> 00:09:22.600
+Eu estou mostrando como que funciona aqui essa parte
+
+131
+00:09:22.600 --> 00:09:24.380
+E tem aqui os scopes
+
+132
+00:09:24.380 --> 00:09:27.920
+Enfim pessoal, então Essa parte aqui da infraestrutura é isso.
+
+133
+00:09:28.180 --> 00:09:29.940
+Os testes também já estão feitos.
+
+134
+00:09:30.500 --> 00:09:34.120
+Os testes não têm diferenças, a não ser que tenha um campo type
+
+135
+00:09:34.120 --> 00:09:35.340
+para poder fazer a busca.
+
+136
+00:09:36.320 --> 00:09:38.460
+Eu vou até mostrar um pouquinho do que eu fiz aqui.
+
+137
+00:09:39.380 --> 00:09:42.600
+Quero buscar usando o filtro name type, aquela mesma história.
+
+138
+00:09:42.600 --> 00:09:44.240
+Faz lá o arrange com os dados.
+
+139
+00:09:47.380 --> 00:09:52.080
+A gente poderia usar aqui o test sheet se quisesse, eu já falei bastante disso no curso anterior, aí tem outra busca que é apenas
+
+140
+00:09:52.080 --> 00:09:55.640
+pelo type, sort, paginate, enfim, tá, então show de bola
+
+141
+00:09:55.640 --> 00:09:59.740
+agora vamos para a última parte ali que é a parte de aplicação
+
+142
+00:09:59.740 --> 00:10:03.860
+e a gente encerra essa parte aqui de cast members, então pessoal é isso aí
+
+143
+00:10:03.860 --> 00:10:04.920
+e até a próxima
+

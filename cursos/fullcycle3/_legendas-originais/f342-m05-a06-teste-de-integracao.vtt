@@ -1,0 +1,1030 @@
+WEBVTT
+
+1
+00:00:00.400 --> 00:00:03.240
+Pessoal, agora eu queria escrever alguns testes de integração.
+
+2
+00:00:03.760 --> 00:00:08.080
+Na verdade, a gente até pode considerar que esses testes que a gente escreveu para o nosso repositório
+
+3
+00:00:08.080 --> 00:00:11.720
+já são testes de integração, porque eles testam a integração entre o nosso repositório
+
+4
+00:00:11.720 --> 00:00:13.800
+e o componente, o próprio Elasticsearch.
+
+5
+00:00:14.300 --> 00:00:17.620
+Então, vai depender um pouco, no fim das contas, dependendo de onde você trabalha,
+
+6
+00:00:17.860 --> 00:00:20.340
+o que é considerado um teste de integração ou mais teste de unidade,
+
+7
+00:00:26.100 --> 00:00:28.040
+vai depender, na verdade, do seu ambiente de trabalho, tá bom? Do que as pessoas consideram. Muitas pessoas consideram testes que envolvem ter um banco rodando, um teste de integração.
+
+8
+00:00:28.480 --> 00:00:30.120
+No nosso caso, a gente precisa do Elasticsearch
+
+9
+00:00:30.120 --> 00:00:32.240
+rodando para esses testes terem mais valor
+
+10
+00:00:32.240 --> 00:00:34.300
+porque, no fim das contas, a lógica realmente
+
+11
+00:00:34.300 --> 00:00:36.120
+está no Elasticsearch. Existem
+
+12
+00:00:36.120 --> 00:00:45.480
+algumas ferramentas que o pessoal utiliza, meio que fazem um fake Elastic memória, então a gente poderia chamar eles de teste mais de unidade, mas no nosso caso aqui a gente vai chamar de teste de integração
+
+13
+00:00:45.480 --> 00:00:47.420
+esses testes que precisam de certa forma
+
+14
+00:00:47.420 --> 00:00:49.960
+de alguma infraestrutura rodando, no nosso
+
+15
+00:00:49.960 --> 00:00:51.780
+caso o Elasticsearch. Então
+
+16
+00:00:51.780 --> 00:00:53.700
+eu criei essa pasta aqui, integration tests
+
+17
+00:00:53.700 --> 00:00:56.180
+só porque eu vou jogar esse teste Elasticsearch
+
+18
+00:00:56.180 --> 00:00:57.740
+categoria repositória aqui pra dentro
+
+19
+00:00:57.740 --> 00:01:00.140
+tá bom? E a gente pode ter uma outra
+
+20
+00:01:00.140 --> 00:01:09.980
+pasta aqui, unit tests, por exemplo, unit tests, deixa eu renomear aqui, refactor,
+
+21
+00:01:10.080 --> 00:01:14.620
+rename, unit tests, onde eu vou colocar, por exemplo, esse test list category do nosso
+
+22
+00:01:14.620 --> 00:01:18.680
+use case, porque ele estava fazendo um mock do nosso repositório, então ele não precisava
+
+23
+00:01:18.680 --> 00:01:23.460
+de nenhuma infraestrutura rodando, ele é realmente um teste de unidade mais puro, tá
+
+24
+00:01:23.460 --> 00:01:30.080
+bom? E, no outro curso a gente fala bastante disso, mas acho que vale lembrar da Testing Pyramid.
+
+25
+00:01:30.940 --> 00:01:33.340
+The Practical Testing Pyramid, esse aqui, tá bom?
+
+26
+00:01:33.480 --> 00:01:36.960
+Porque muitas vezes as pessoas se perdem tentando ser puristas em relação ao que é unidade,
+
+27
+00:01:37.080 --> 00:01:38.560
+o que não é unidade, o que é end-to-end.
+
+28
+00:01:39.080 --> 00:01:45.020
+Enfim, no fim das contas, é sempre seguir por essa pirâmide aqui, onde você tem testes de unidade, que geralmente são mais rápidos
+
+29
+00:01:45.020 --> 00:01:48.080
+e são mais isolados, ou seja, vão utilizar mocks e stubs.
+
+30
+00:01:48.580 --> 00:01:49.780
+Você tem aqui service tests,
+
+31
+00:01:49.920 --> 00:01:52.380
+ou algumas pessoas chamam de testes de integração, já normalmente,
+
+32
+00:01:52.800 --> 00:01:55.960
+onde geralmente são testes que vão estar um componente dependendo do outro,
+
+33
+00:01:56.080 --> 00:01:57.820
+no nosso caso, o repositório do Elasticsearch,
+
+34
+00:01:58.140 --> 00:01:59.460
+dependendo do próprio Elasticsearch.
+
+35
+00:02:06.040 --> 00:02:07.960
+E o nosso próximo teste, que a gente vai escrever agora, que vai ser o nosso use case, dependendo do nosso repositório realmente rodando com
+
+36
+00:02:07.960 --> 00:02:10.120
+o Elasticsearch. Então, está quase ali um teste
+
+37
+00:02:10.120 --> 00:02:11.680
+end-to-end, tá bom? No nosso caso,
+
+38
+00:02:12.100 --> 00:02:13.960
+a gente vai considerar um teste mais end-to-end
+
+39
+00:02:13.960 --> 00:02:16.120
+quando a gente fizer teste para a nossa API
+
+40
+00:02:16.120 --> 00:02:17.680
+HTTP ou GraphQL.
+
+41
+00:02:18.260 --> 00:02:28.240
+Então, por enquanto, a gente vai considerar isso aqui um teste de integração, que eu estou verificando que, beleza, eu consigo rodar o meu repositório direitinho. E agora eu quero verificar que eu realmente consigo executar um caso de uso
+
+42
+00:02:28.240 --> 00:02:31.140
+com o repositório do Elasticsearch e o Elasticsearch rodando
+
+43
+00:02:31.140 --> 00:02:33.660
+e ter a resposta que eu espero desse caso de uso.
+
+44
+00:02:34.280 --> 00:02:36.260
+Então vamos voltar para o nosso código aqui
+
+45
+00:02:36.260 --> 00:02:42.920
+e vamos criar dentro de integration test um outro test list category.
+
+46
+00:02:43.040 --> 00:02:46.180
+Você pode chamar test list category integration se quiser diferenciar,
+
+47
+00:02:46.180 --> 00:02:52.060
+ou só test list category, não faz muita diferença, ok? E a gente vai copiar algumas das fixtures que
+
+48
+00:02:52.060 --> 00:02:56.920
+a gente já tem, que eu tô com elas aqui. Deixa, me dá só um segundinho para copiar, só para a gente
+
+49
+00:02:56.920 --> 00:03:05.760
+não ficar aqui digitando um montão. Copiei e colei, ok? Então, você vai ver que a gente tem aqui nosso movie. Agora eu estou chamando só de movie, tá?
+
+50
+00:03:05.780 --> 00:03:07.760
+Em vez de movie category. É series
+
+51
+00:03:07.760 --> 00:03:09.820
+e documentary. Então, agora a gente está com
+
+52
+00:03:09.820 --> 00:03:11.900
+três fixtures aqui representando categorias.
+
+53
+00:03:12.160 --> 00:03:12.420
+Tá bem?
+
+54
+00:03:13.680 --> 00:03:15.840
+E a gente vai ter... Deixa eu só
+
+55
+00:03:15.840 --> 00:03:17.740
+ajustar isso aqui, porque eu não estou mais...
+
+56
+00:03:17.740 --> 00:03:19.140
+Deixa eu ver se eu já tenho essa variável em algum lugar.
+
+57
+00:03:19.500 --> 00:03:25.260
+Não tenho essa variável aqui no meu outro código que eu estava usando ela. Então vamos ver qual que a gente utilizou aqui no nosso teste.
+
+58
+00:03:26.280 --> 00:03:28.000
+Perfeito. Só trocar o localhost
+
+59
+00:03:28.000 --> 00:03:30.180
+para 9201. Talvez você já tenha
+
+60
+00:03:30.180 --> 00:03:32.000
+trocado isso, tá bom? Na verdade
+
+61
+00:03:32.000 --> 00:03:34.100
+isso aqui vai ser localhost
+
+62
+00:03:34.100 --> 00:03:34.960
+9201.
+
+63
+00:03:36.340 --> 00:03:36.780
+Ok?
+
+64
+00:03:38.500 --> 00:03:39.420
+E index.
+
+65
+00:03:39.960 --> 00:03:41.800
+Mais fácil. Eu vou copiar todo o nosso
+
+66
+00:03:41.800 --> 00:03:43.560
+esse cara aqui, tá bom?
+
+67
+00:03:44.020 --> 00:03:45.980
+Isso é mais fácil do que eu ficar adequando ele agora.
+
+68
+00:03:46.900 --> 00:03:47.820
+Deixa eu copiar aqui.
+
+69
+00:03:49.160 --> 00:03:50.780
+Vai ser bem mais tranquilo.
+
+70
+00:03:50.980 --> 00:03:52.280
+A mesma coisa aqui embaixo.
+
+71
+00:03:52.820 --> 00:03:53.080
+Pera aí.
+
+72
+00:03:55.200 --> 00:03:56.660
+Beleza, eu copiei ele aqui.
+
+73
+00:03:58.720 --> 00:03:59.160
+Documentary.
+
+74
+00:03:59.300 --> 00:04:00.340
+Tá tudo certinho.
+
+75
+00:04:00.460 --> 00:04:01.720
+Deixa eu ver se eu ajustei aqui.
+
+76
+00:04:03.080 --> 00:04:03.520
+Beleza.
+
+77
+00:04:04.080 --> 00:04:05.620
+Esse cara aqui de baixo.
+
+78
+00:04:08.520 --> 00:04:08.920
+Ok.
+
+79
+00:04:09.980 --> 00:04:12.440
+Só porque o nome das variáveis estava diferente do que eu estava fazendo.
+
+80
+00:04:13.060 --> 00:04:13.420
+Perfeito.
+
+81
+00:04:13.540 --> 00:04:15.520
+Então, mesma coisa de sempre, tá, gente?
+
+82
+00:04:15.540 --> 00:04:16.980
+Estou criando aqui o nosso índice.
+
+83
+00:04:17.380 --> 00:04:19.420
+E aqui eu estou criando um nosso índice também.
+
+84
+00:04:19.660 --> 00:04:22.020
+Mas, na verdade, estou criando a instância do Elasticsearch.
+
+85
+00:04:22.440 --> 00:04:23.820
+Só que ela é populada, tá bom?
+
+86
+00:04:26.140 --> 00:04:26.540
+Então, eu só dou umas indexações aqui dos documentos,
+
+87
+00:04:27.200 --> 00:04:27.680
+que estão ali em cima.
+
+88
+00:04:31.020 --> 00:04:31.540
+E a diferença é que aqui eu tenho que colocar category index,
+
+89
+00:04:33.860 --> 00:04:35.600
+só porque eu tinha declarado a variável de diferente no código de exemplo que eu copiei.
+
+90
+00:04:36.380 --> 00:04:36.580
+Ok?
+
+91
+00:04:37.680 --> 00:04:40.180
+Então, eu estou com as nossas fixtures prontas,
+
+92
+00:04:40.180 --> 00:04:42.520
+e a gente pode escrever os nossos casos de teste.
+
+93
+00:04:45.100 --> 00:04:46.000
+O primeiro vai ser muito simples. Deixa eu criar aqui minha classe,
+
+94
+00:04:46.100 --> 00:04:47.720
+test list category, tá bom?
+
+95
+00:04:47.800 --> 00:04:51.480
+Vai ser test list categories with default values.
+
+96
+00:04:52.120 --> 00:04:53.960
+Então, basicamente, eu quero verificar
+
+97
+00:04:53.960 --> 00:04:55.120
+se quando eu não passo nada,
+
+98
+00:04:56.240 --> 00:04:57.720
+ou melhor, quando eu só faço um execute
+
+99
+00:04:57.720 --> 00:04:59.120
+do meu caso de uso com list,
+
+100
+00:04:59.340 --> 00:05:01.100
+lembra do nosso list category input,
+
+101
+00:05:01.500 --> 00:05:04.020
+com ele padrão, se isso funciona como esperado.
+
+102
+00:05:04.380 --> 00:05:06.140
+Então, eu tenho que passar aqui os nossos
+
+103
+00:05:06.140 --> 00:05:07.680
+é... opa, peraí.
+
+104
+00:05:08.180 --> 00:05:08.860
+Elasticsearch.
+
+105
+00:05:10.380 --> 00:05:11.880
+Os nossos... as nossas
+
+106
+00:05:11.880 --> 00:05:14.140
+fixtures. Eu tenho movie, que vai ser category.
+
+107
+00:05:14.580 --> 00:05:15.280
+Eu tenho series.
+
+108
+00:05:16.420 --> 00:05:18.100
+Series, que vai ser category.
+
+109
+00:05:19.940 --> 00:05:21.640
+Deixa eu até verificar se o nome tá certo.
+
+110
+00:05:22.940 --> 00:05:24.100
+Documentary, series e movie.
+
+111
+00:05:24.240 --> 00:05:25.420
+Ok, beleza.
+
+112
+00:05:26.500 --> 00:05:27.000
+Então, Series também é categoria.
+
+113
+00:05:29.920 --> 00:05:30.560
+E tem o Documentary, que também é uma categoria, claro.
+
+114
+00:05:30.900 --> 00:05:31.000
+Perfeito.
+
+115
+00:05:33.680 --> 00:05:34.220
+Então, estou aqui com nossos fixtures criadas.
+
+116
+00:05:34.860 --> 00:05:34.940
+Eu vou fazer o quê?
+
+117
+00:05:39.080 --> 00:05:39.560
+Eu vou criar o meu caso de uso, que era chamado ListCategories, se eu lembro bem.
+
+118
+00:05:39.940 --> 00:05:40.260
+Deixa eu ver.
+
+119
+00:05:40.660 --> 00:05:40.820
+Importar.
+
+120
+00:05:41.080 --> 00:05:46.100
+Ok. E o que ele recebe? Ele recebe uma instância de um repositório, esse repositório vai
+
+121
+00:05:46.100 --> 00:05:47.880
+ser um Elasticsearch
+
+122
+00:05:47.880 --> 00:05:49.900
+category repository, e
+
+123
+00:05:49.900 --> 00:05:52.000
+eu estou passando para ele o cliente do
+
+124
+00:05:52.000 --> 00:05:53.920
+Elasticsearch já populado, então
+
+125
+00:05:53.920 --> 00:05:56.020
+percebe a injeção de dependência em várias camadas,
+
+126
+00:05:56.120 --> 00:05:57.960
+tá bom? E de novo, é claro que essa injeção de
+
+127
+00:05:57.960 --> 00:06:00.100
+dependência você pode configurar, você pode utilizar,
+
+128
+00:06:07.500 --> 00:06:07.660
+eu sempre esqueço o nome, tem um padrão de projeto para isso, para você tratar toda essa orquestração,
+
+129
+00:06:11.620 --> 00:06:12.040
+esse wiring das injeções de dependência, mas aqui eu estou fazendo da maneira mais simples,
+
+130
+00:06:20.080 --> 00:06:28.640
+até para ficar mais visual, e o meu output vai ser o listCategory.execute, passando aqui um input, que vai ser igual ao listCategory.input, vamos importar ele também, e com valores vazios, ok?
+
+131
+00:06:28.760 --> 00:06:32.060
+Então, com os valores default dele, que são esses aqui, beleza?
+
+132
+00:06:33.280 --> 00:06:49.020
+E qual que é a minha resposta? Eu espero que o output.data seja igual a moveS series e documentary. E eu espero que o output.meta, se não me engano,
+
+133
+00:06:49.620 --> 00:06:52.980
+seja igual a listCategoryOutputMeta.
+
+134
+00:06:54.080 --> 00:06:56.300
+Acho que é isso. Vamos ver se é isso mesmo. Importar.
+
+135
+00:06:56.740 --> 00:06:57.040
+Beleza.
+
+136
+00:06:58.540 --> 00:07:02.000
+E aí, vamos ver os atributos dele, que são...
+
+137
+00:07:03.000 --> 00:07:04.520
+Vou abrir aqui para confirmar.
+
+138
+00:07:06.660 --> 00:07:08.320
+PagePerPageSortDirection direction ok, então page vai ser realmente 1
+
+139
+00:07:08.320 --> 00:07:10.060
+porque eu não passei nada, per page 5
+
+140
+00:07:10.060 --> 00:07:12.480
+que é aquele default, sort vai ser realmente name
+
+141
+00:07:12.480 --> 00:07:13.960
+e direction vai ser ask
+
+142
+00:07:13.960 --> 00:07:16.320
+e aqui é claro, a gente pode substituir isso por
+
+143
+00:07:16.320 --> 00:07:17.800
+variáveis também, ok?
+
+144
+00:07:18.080 --> 00:07:20.720
+se quiser substituir por variáveis, eu vou deixar como está
+
+145
+00:07:20.720 --> 00:07:22.620
+na verdade aqui o name
+
+146
+00:07:22.620 --> 00:07:24.580
+deixa eu verificar se está certo
+
+147
+00:07:24.580 --> 00:07:25.980
+está certo, está certo,
+
+148
+00:07:26.080 --> 00:07:31.280
+porque ele vai passar um sort aqui, deixa eu verificar mais uma vez o execute, então
+
+149
+00:07:31.280 --> 00:07:36.780
+a gente recebe o input, ele retorna o output meta, com page per page, sort, direction,
+
+150
+00:07:36.960 --> 00:07:40.920
+tudo que veio do input, ok, perfeito, é exatamente isso, então é o que foi passado aqui do
+
+151
+00:07:40.920 --> 00:07:45.440
+nosso input, eu vou rodar esse teste e vamos ver o que acontece.
+
+152
+00:07:46.860 --> 00:07:47.620
+Olha só, já começou falhando.
+
+153
+00:07:48.380 --> 00:07:49.160
+Vamos ver o que aconteceu.
+
+154
+00:07:51.860 --> 00:07:52.080
+Ele encontrou algo fora de ordem também, tá vendo?
+
+155
+00:07:54.840 --> 00:07:55.300
+O mais aqui com documentários e o menos aqui com documentários.
+
+156
+00:07:55.640 --> 00:07:56.200
+Por quê?
+
+157
+00:07:58.180 --> 00:07:58.580
+Quando a gente roda o nosso repositório,
+
+158
+00:08:01.580 --> 00:08:03.780
+o nosso repositório, por padrão, ele não tem nenhum sorting. Ele não tem um campo por padrão que ele vai ordenar.
+
+159
+00:08:06.840 --> 00:08:07.300
+E ele não tem nenhum sorting, ele não tem um campo por padrão que ele vai ordenar. E, de novo, isso é uma decisão de design da sua aplicação, tá bom?
+
+160
+00:08:10.960 --> 00:08:11.460
+Mas o nosso caso de uso, aquele que os nossos usuários realmente interagem,
+
+161
+00:08:15.080 --> 00:08:15.640
+se você perceber, o nosso ListCategoryInput, ele diz o seguinte,
+
+162
+00:08:18.620 --> 00:08:19.320
+que o sort, ele por padrão vai ser por nome.
+
+163
+00:08:23.020 --> 00:08:26.320
+Então, olha que legal, aqui a gente acabou de verificar que isso aqui está errado. Por quê? Porque Documentary vai vir antes de Move.
+
+164
+00:08:27.820 --> 00:08:30.840
+Ainda que, teoricamente, Documentary tenha sido inserido antes.
+
+165
+00:08:31.020 --> 00:08:31.520
+Depois, né?
+
+166
+00:08:31.680 --> 00:08:32.040
+Olha só.
+
+167
+00:08:32.180 --> 00:08:33.640
+O Documentary foi indexado depois.
+
+168
+00:08:34.160 --> 00:08:36.160
+Então, perceba a diferença das camadas que a gente está.
+
+169
+00:08:36.480 --> 00:08:39.760
+O nosso repositório tem uma lógica que ele não ordena por nada.
+
+170
+00:08:40.060 --> 00:08:40.320
+Ele vai trazer...
+
+171
+00:08:45.460 --> 00:08:46.200
+Ou melhor, ele vai depender da ordenação padrão do Elasticsearch, que no caso ali é por inserção,
+
+172
+00:08:50.100 --> 00:08:50.480
+e já no nosso caso de uso, o padrão dele é ordenar por nome.
+
+173
+00:08:53.320 --> 00:08:55.240
+Inclusive, você pode colocar aqui, se você quiser, você coloca aqui, test list catégorias e fotovoltaicas,
+
+174
+00:08:55.640 --> 00:08:58.080
+return ordered by name,
+
+175
+00:08:58.200 --> 00:09:01.220
+alguma coisa assim para deixar mais evidente, ok?
+
+176
+00:09:01.740 --> 00:09:02.680
+Então, vamos rodar esse teste.
+
+177
+00:09:06.080 --> 00:09:06.580
+Perfeito, nosso teste passou, então nosso caso de uso está funcionando.
+
+178
+00:09:11.600 --> 00:09:11.740
+E é claro que você tem a outra opção de fazer esse assertion como diretamente assim, output igual list,
+
+179
+00:09:18.480 --> 00:09:18.800
+category, output. Eu acho que é isso, deixa eu ver. Perfeito. E aqui dentro você criar aqueles valores, tá bom?
+
+180
+00:09:27.360 --> 00:09:27.720
+Isso aqui também funciona, vamos rodar. Perfeito, passou da mesma maneira. Então fica esses dois exemplos. Às vezes as pessoas gostam de botar duas assertions para deixar claro.
+
+181
+00:09:29.700 --> 00:09:30.200
+Esse aqui são os dados da minha resposta.
+
+182
+00:09:31.340 --> 00:09:31.560
+Mas não tem muita diferença.
+
+183
+00:09:33.860 --> 00:09:34.340
+Eu, particularmente, até gosto dessa opção.
+
+184
+00:09:36.660 --> 00:09:36.840
+Eu garanto que estou retornando esse tipo de objeto.
+
+185
+00:09:39.980 --> 00:09:40.840
+E não só um objeto qualquer que possui o campo data e meta.
+
+186
+00:09:42.700 --> 00:09:45.960
+Então, esse é um dos testes que a gente tem, e agora a gente quer um outro teste, só pra gente verificar
+
+187
+00:09:45.960 --> 00:09:47.640
+que a gente realmente consegue fazer
+
+188
+00:09:47.640 --> 00:09:50.240
+paginação, ordenação, sorting
+
+189
+00:09:50.240 --> 00:09:51.940
+sorting é a mesma coisa que ordenação
+
+190
+00:09:51.940 --> 00:09:53.520
+paginação, ordenação e busca
+
+191
+00:09:53.520 --> 00:09:55.780
+ok? então eu crio um outro teste aqui
+
+192
+00:09:55.780 --> 00:09:57.360
+que vai ser
+
+193
+00:09:57.360 --> 00:09:59.660
+test list categories com pagination
+
+194
+00:09:59.660 --> 00:10:01.680
+sorting and search, então
+
+195
+00:10:01.680 --> 00:10:03.600
+passando tudo que tem o direito
+
+196
+00:10:03.600 --> 00:10:06.020
+então eu vou vir aqui. Eu vou fazer
+
+197
+00:10:06.020 --> 00:10:07.940
+as mesmas importes das minhas
+
+198
+00:10:07.940 --> 00:10:10.040
+fixtures. Movie, Series,
+
+199
+00:10:10.200 --> 00:10:11.660
+Documentary. Ok?
+
+200
+00:10:12.920 --> 00:10:13.940
+A diferença é que agora,
+
+201
+00:10:14.060 --> 00:10:15.060
+deixa eu até copiar isso aqui.
+
+202
+00:10:16.060 --> 00:10:16.860
+Eu vou fazer o seguinte.
+
+203
+00:10:18.000 --> 00:10:19.840
+Essa linha é igual. É o mesmo
+
+204
+00:10:19.840 --> 00:10:21.520
+Elasticsearch aqui, populado.
+
+205
+00:10:22.220 --> 00:10:24.280
+Mais o meu Execute, eu vou passar alguns valores.
+
+206
+00:10:24.280 --> 00:10:25.840
+Como, por exemplo, posso passar search
+
+207
+00:10:25.840 --> 00:10:28.000
+igual a filme, né? Algo assim.
+
+208
+00:10:28.980 --> 00:10:30.100
+E aí eu espero que isso retorne
+
+209
+00:10:30.100 --> 00:10:31.240
+uma opção.
+
+210
+00:10:32.240 --> 00:10:33.880
+E eu vou passar coisas como, olha, página
+
+211
+00:10:33.880 --> 00:10:35.560
+1, per page 1 também,
+
+212
+00:10:35.980 --> 00:10:38.200
+sort name e direction ascendente. Então, isso aqui
+
+213
+00:10:38.200 --> 00:10:40.080
+mais uma vez, esses aqui são opcionais
+
+214
+00:10:40.080 --> 00:10:42.100
+para o nosso caso de uso, beleza?
+
+215
+00:10:46.240 --> 00:10:48.400
+Page per page é bom passar para deixar claro, mas eu vou passar eles aqui só para deixar claro que eu estou passando todos os atributos
+
+216
+00:10:48.400 --> 00:10:50.260
+aqui. E agora
+
+217
+00:10:50.260 --> 00:10:52.180
+eu faço o que? Assertion que
+
+218
+00:10:52.180 --> 00:10:54.200
+o meu output é igual a um list
+
+219
+00:10:54.200 --> 00:10:56.360
+de catégora output, onde o único dado
+
+220
+00:10:56.360 --> 00:10:58.340
+que foi retornado é o movie, porque apenas
+
+221
+00:10:58.340 --> 00:11:00.120
+ele tem a chave, a chave não,
+
+222
+00:11:00.300 --> 00:11:01.440
+o termo filme.
+
+223
+00:11:06.300 --> 00:11:07.240
+A página é 1, o termo filme, a página é 1, o page é 1, e o sort é esse, e o direction é esse. E vamos verificar se isso funciona.
+
+224
+00:11:08.320 --> 00:11:08.780
+Perfeito, continuou funcionando.
+
+225
+00:11:10.240 --> 00:11:11.720
+E o mais legal é que eu posso garantir agora, inclusive, o seguinte.
+
+226
+00:11:12.660 --> 00:11:14.260
+Eu posso garantir, vamos fazer o seguinte
+
+227
+00:11:14.260 --> 00:11:15.580
+aqui, page 1,
+
+228
+00:11:16.860 --> 00:11:18.100
+e agora eu quero fazer
+
+229
+00:11:18.100 --> 00:11:19.740
+uma mesma busca na página 2.
+
+230
+00:11:20.880 --> 00:11:21.760
+Ou seja,
+
+231
+00:11:22.760 --> 00:11:24.220
+eu vou copiar isso tudo,
+
+232
+00:11:27.740 --> 00:11:30.800
+eu vou garantir que na minha página 2 Nesse caso, quando eu faço essa busca aqui na página 2
+
+233
+00:11:30.800 --> 00:11:32.820
+Eu na verdade não tenho nada
+
+234
+00:11:32.820 --> 00:11:34.960
+Olha só, aqui o page vai ser 2
+
+235
+00:11:34.960 --> 00:11:36.140
+Per page continua sendo 1
+
+236
+00:11:36.140 --> 00:11:39.160
+Então, só mais um caso aqui
+
+237
+00:11:39.160 --> 00:11:39.900
+Vamos rodar
+
+238
+00:11:39.900 --> 00:11:42.520
+Perfeito, nosso teste continua passando
+
+239
+00:11:42.520 --> 00:11:44.140
+Por quê? Porque ele encontrou apenas 1
+
+240
+00:11:44.140 --> 00:11:47.300
+É claro, se a gente mudar agora aqui de filme para algo como categoria,
+
+241
+00:11:47.660 --> 00:11:48.880
+vão vir mais coisas, ok?
+
+242
+00:11:49.280 --> 00:11:52.500
+Então, aqui a ideia é só a gente entender que a gente consegue
+
+243
+00:11:52.500 --> 00:11:54.780
+criar um teste que está funcionando como esperado.
+
+244
+00:11:55.040 --> 00:11:56.540
+E mais uma vez, aqui eu coloquei as strings,
+
+245
+00:11:56.780 --> 00:11:59.920
+mas recomendo sempre que você troque pelas nossas constantes,
+
+246
+00:11:59.980 --> 00:12:02.060
+aquelas definidas lá em listEntity, ok?
+
+247
+00:12:06.020 --> 00:12:07.580
+Inclusive aquelas definidas lá em ListEntity, inclusive no código de implementação do meu repositório, eles estão usando, se eu não me engano, se eu lembro bem,
+
+248
+00:12:07.840 --> 00:12:09.940
+estão usando essas variáveis, não valores
+
+249
+00:12:09.940 --> 00:12:11.080
+aqui hardcoded.
+
+250
+00:12:11.840 --> 00:12:13.800
+Então, com isso, a gente conseguiu finalizar um teste
+
+251
+00:12:13.800 --> 00:12:16.120
+de integração, verificando que não só o nosso repositório
+
+252
+00:12:16.120 --> 00:12:17.860
+está funcionando com o Elasticsearch, mas
+
+253
+00:12:17.860 --> 00:12:25.560
+agora a gente adicionou mais integração. Agora a gente está vendo que o nosso caso de uso, que no fim das contas é o que realmente importa para os clientes da nossa aplicação,
+
+254
+00:12:31.120 --> 00:12:31.560
+o nosso caso de uso, ele realmente está funcionando com toda essa integração com esses componentes.
+
+255
+00:12:34.000 --> 00:12:34.080
+Então, daqui para frente, se o nosso caso de uso está funcionando,
+
+256
+00:12:37.120 --> 00:12:41.300
+é claro que só importa a gente criar o que a gente chama de detalhes, ou seja, uma camada de API HTTP, uma camada de API, por exemplo, GraphQL,
+
+257
+00:12:41.700 --> 00:12:43.360
+consumindo esse caso de uso, beleza?
+

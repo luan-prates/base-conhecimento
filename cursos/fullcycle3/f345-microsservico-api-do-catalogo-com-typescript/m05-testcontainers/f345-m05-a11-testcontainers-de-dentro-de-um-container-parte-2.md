@@ -1,0 +1,53 @@
+---
+tipo: aula
+curso: "Full Cycle 3.0"
+disciplina: "Microsserviço: API do Catálogo com TypeScript ( Back-end )"
+modulo: "Testcontainers"
+aula: 11
+titulo: "Testcontainers de dentro de um container - parte 2"
+duracao: "12:29"
+status: transcrita
+conteudo_id: 13796
+video_id: "c00b0032-4ecd-4ce3-83e4-115740709e71"
+temas: []
+---
+
+# Testcontainers de dentro de um container - parte 2
+
+[Full Cycle 3.0](../../00-full-cycle-3.md) › [Microsserviço: API do Catálogo com TypeScript ( Back-end )](../f345-microsservico-api-do-catalogo-com-typescript.md) › [Testcontainers](f345-m05-testcontainers.md)
+
+← [Testcontainers de dentro de um container - parte 1](../m05-testcontainers/f345-m05-a10-testcontainers-de-dentro-de-um-container-parte-1.md) · [Entendendo os use cases que serao criados](../m06-use-cases-categoria/f345-m06-a01-entendendo-os-use-cases-que-serao-criados.md) →
+
+## Transcrição
+
+**[00:00]** Salve, Deus, beleza? Continuamos, essa é a nossa API do catálogo. Vamos agora terminar a nossa integração aqui do teste containers rodando dentro de um container Docker. Então, eu estou fazendo mais essa aula porque eu sei que são muitos conceitos envolvidos e a gente não consegue ficar só focado nisso porque nós temos vários outros assuntos para poderem ser abordados aqui no curso, mas eu quero, mais uma vez, voltar a esses conceitos, terminar essa integração e deixar claro a dinâmica de como vai ser o meu trabalho com vocês daqui para frente aqui no curso. Então vamos voltar aqui para a nossa aplicação. Como eu tinha falado no final da última aula, eu tinha um modo aqui de debug acho que eu já mostrei isso aqui no curso, eu consigo fazer um debug com o Vest Code aqui no Toggle Auto Attach que eu posso só ele está sempre, por exemplo, quando eu rodar um Node.js no terminal, aí ele já vai, se eu tiver breakpoints e tudo mais, ele já vai ir aplicando ali o debug. Tinha um lixo aqui de sessão, que isso acontece, aí você não precisa nem matar o container, você só para ele ali com docker stop e inicia aqui o dev container de volta, que ele volta. Então, eu já consigo rodar aqui dentro do próprio dev container, muito rápido.
+
+**[01:24]** E obviamente está sendo muito rápido, e é muito legal esse negócio de rodar o client do Docker aqui dentro. Eu já tenho o container ali do Elasticsearch rodando, se eu não tiver o container rodando, é aquele mesmo processo, ele vai demorar um pouquinho para iniciar, mas enfim. E o ponto também é que rodando aqui todos os testes vai ser bem rápido também. Olha só, um segundo, e a gente está rodando com o teste de integração, mas obviamente porque nós temos aquele diretório temporário habilitado aqui para o Elasticsearch que faz com que ele fique bem mais rápido. Beleza, pessoal. Então, eu tinha falado sobre aquela questão do container runtime. Toda vez que o teste containers vai executar, ele precisa de um container runtime.
+
+**[02:19]** Pode ser Docker, pode ser Podman, pode ser docker pode ser podman pode ser rancher existem várias outras opções que vão gerenciar a execução desses containers dentro a gente já viu que dentro de um container docker ali a gente não tem executável do docker isso foi habilitado através do docker dev. Então, com essa linha aqui, nós instalamos o client do docker. E aí eu consigo executar os comandos. Mas só habilitar o client, eu poderia fazer isso sem aquelas mudanças no docker compose, não seria seria suficiente.
+
+**[03:07]** Se eu não habilitasse aqui o servidor do dock, não falasse para o client qual é o servidor, não precisa fazer mais nada, porque ele tenta ver o docker sock por padrão. Então, lembrando que eu falei que isso aqui é uma identificação, um id para o Docker Demon, é o stock, ele identifica o processo sem que você tenha que saber o ID dele, pode mudar o ID ali. Então, nós temos um compartilhamento read-only e das nossas configurações também, porque quando você vai rodar qualquer container, você não tem a imagem ali principalmente, ele vai ter que fazer um pool, vai fazer um pool do Docker Hub ou de um registry privado. Então, ele tem que ter acesso às suas configurações.
+
+**[03:54]** Ele tem acesso às configurações também porque ele precisa identificar quem está fazendo o pool ali. Se você está fazendo um excesso de chamadas, aquela história toda ali tem que ser identificada no final das contas. Então, compartilhado essa parte aqui. Pode ser que muitos de vocês tenham um ambiente mais restrito na máquina por questão da empresa e tudo mais. E aí, esse usuário aqui, você não consegue identificar o usuário dessa forma pode acontecer, então seria interessante você ter aquele conceito de docker override, porque você poderia ter um docker override que não está no controle de versão do seu projeto, e aí sempre quando mudar o usuário tiver qualquer configuração, você configura aí como está a sua máquina e não afeta o que está ali básico do projeto.
+
+**[04:51]** Imagina toda vez que acontece alguma coisa, você fica mudando aqui, tem que descartar esse arquivo do Git, enfim, vira uma bagunça completa. Então, identificamos o servidor, as credenciais do nosso Docker, Então, identificamos o servidor, as credenciais do nosso Docker. O stop signal, justamente como que ele vai parar aqui esse container, isso que é necessário também para o test container conseguir lidar com os outros containers. Você pode até fazer aqui uma... No Docker PS, eu tenho aqui o meu container do DevContainer que é esse aqui se eu fizer um stop 237 ele vai parar rapidamente você pode ver que o Docker stop quando você passa alguma coisa ele demora um pouquinho porque ele faz o graceful shutdown o fechamento gracioso.
+
+**[05:45]** Então, agora, como tem esse envio do sinal aí, tipo assim, morreu, então ele acaba morrendo mais facilmente também. Mas o teste container acaba precisando disso. Então, ele vai ter privilégios aqui, como se fosse de root, porque para poder rodar todas essas questões de docking é necessário. E o SDIN openUTTY para que a gente possa ter o modo iterativo, ter terminal, e habilitar a entrada padrão. Aí eu posso, desse container que está rodando aqui agora, eu posso controlar os outros containers, entrar no terminal deles e fazer os comandos que forem necessários. controlar os outros containers, entrar no terminal deles e fazer os comandos que forem necessários. Eu queria dar uma pincelada aqui numa outra coisa importante em relação a essa questão de como a gente identifica o servidor do Docker.
+
+**[06:35]** Tem aqui a lib do test containers. Eu acho que é aqui que é o runtime. Na verdade é strategy, não sei se exatamente aqui isso aqui é a libda tem a parte deixa eu puxar por aqui que é melhor consigo entrar aqui em qual pasta que eu estou aqui ah, teste de contenidos não tem um arroba verdade vou fazer uma pesquisa aqui por finding folder strategy é... tem a estratégia de por... ... ...
+
+**[07:26]** ... ... ... ... que ele pode utilizar para a gente poder rodar os containers. Tem uma questão aqui do docker-compose. Network. Depois tem uma coisa de SOC aqui. É isso aqui. Só que desse arquivo...
+
+**[08:27]** Vou fazer o review aqui. Só que é client. Tem um arquivo que a gente consegue, um TypeScript que a gente consegue ver isso mais facilmente. Mas esse aqui já... a gente já consegue ter uma visão. Não quero aprofundar nada com vocês aqui, é só uma visão de como o Docker vai muito mais além do que a gente imagina. Existe aqui no Test Containers uma estratégia de como que nós vamos configurar essa conexão com o container runtime. Então, o Unix socket, que é o que a gente está usando, que é o padrão, é uma delas. Posso usar esse npipe também, porque ele está na documentação do Docker.
+
+**[09:20]** Eu posso usar o servidor de cloud do testcontains, eu usaria essa parte aqui. Tem também apontamento para um Docker Compose, porque às vezes eu não quero somente iniciar um container só baseado em uma imagem. Eu quero iniciar um grupo de containers que está no Docker Compose. Então, existem várias formas de você fazer essas configurações de como é o Container Runtime que vai ser utilizado. Nesse arquivo aqui, o que ele vai acabar fazendo? Ele vai tentar olhar algumas coisas e identificar. Daqui para baixo, ele começa a fazer algumas verificações. Quando eu fiz essa configuração toda aqui, eu fui estudando e vendo como que isso se comporta.
+
+**[10:11]** E é interessante que a gente tenha esse conhecimento também, porque muitas vezes, dependendo do ambiente que você tiver, isso pode ser útil, porque você vai ter que entender, existe uma outra estratégia que eu posso tentar utilizar no final das contas. Então, pessoal, a partir de agora, a gente consegue rodar aqui os nossos testes tranquilamente. Eu consigo até fazer um docker run qualquer coisa. Se eu quiser fazer um docker run hello world, eu consigo fazer tranquilamente. Eu tenho que tomar um devido cuidado em relação agora como esse container tem o privilégio equivalente ao root, então cuidado com as ferramentas que você instala, que você instala dentro do seu container aqui, porque obviamente isso pode abrir brechas de segurança.
+
+**[11:04]** Então, só para a gente poder fazer a cerimônia aqui padrão, vamos rodar aqui um npm run test. Olha só, todos os testes passaram com 2 segundos. Então, eu consigo esses testes de integração aí também. Esse tempo vai aumentar um pouquinho, mas daqui a pouco a gente vai ter o Apache Kafka rodado também com o teste containers. Então, isso é fantástico. Olha a configuração que a gente fez, que a gente acabou aprendendo aqui no curso. Criamos um helperzinho que utiliza o teste containers, que não tem muitas linhas de código, mas a gente já está aqui num nível fantástico de abstração para construir o nosso microserviços, o que é muito importante quando você tem aplicações complexas. Na verdade, a recomendação é se você puder usar a Tash Container, já utilize, porque isso vai te dar uma produtividade incrível e principalmente nessa questão de você não ficar rodando as coisas sempre ali quando você não está utilizando, você mantém o ambiente flexível, você pode organizar não necessariamente da forma que eu fiz, mas na forma melhor para poder levantar os containers quando você precisa, parar quando você necessita também, enfim.
+
+**[12:18]** Então, feito isso aqui agora, nós vamos partir lá para os casos de uso e a gente vai ter um bom avanço aqui no curso para depois chegar lá na parte gráfica
+
+---
+
+← [Testcontainers de dentro de um container - parte 1](../m05-testcontainers/f345-m05-a10-testcontainers-de-dentro-de-um-container-parte-1.md) · [Entendendo os use cases que serao criados](../m06-use-cases-categoria/f345-m06-a01-entendendo-os-use-cases-que-serao-criados.md) →

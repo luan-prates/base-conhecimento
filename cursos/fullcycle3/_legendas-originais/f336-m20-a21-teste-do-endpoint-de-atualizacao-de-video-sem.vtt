@@ -1,0 +1,142 @@
+WEBVTT
+
+1
+00:00:00.610 --> 00:00:28.040
+Olá pessoal, sejam muito bem-vindos a mais uma aula aqui do nosso curso. E hoje nós iremos começar a trabalhar com endpoint de atualização de vídeo. Então, para um determinado vídeo que já está cadastrado no nosso banco de dados, caso tenha alguma informação que nós colocamos incorretamente, como, por exemplo, título, o ano de publicação, a descrição, qualquer informação relacionada ao vídeo, nós conseguiremos atualizar através desse endpoint. Esse endpoint receberá um JSON, receberá um string, receberá texto,
+
+2
+00:00:28.450 --> 00:00:55.470
+E, portanto, nós não utilizaremos para atualizar as mídias. Nós não utilizaremos para atualizar o trailer, para atualizar a mídia principal do vídeo, ou para atualizar as imagens, como, por exemplo, o banner, as thumbs, não. Nós teremos outros endpoints específicos para trabalhar com arquivos binários, para trabalhar com essas mídias, beleza? Por enquanto, nós estamos trabalhando somente com essas propriedades mais simples do vídeo. Nós vamos olhar aqui
+
+3
+00:00:55.900 --> 00:01:23.950
+Antes de nós começarmos de fato com a implementação dos testes end-to-end, que é por onde nós começamos, eu gostaria de conferir aqui com vocês o input do nosso update vídeo. Nós temos aqui o vídeo a dia, o título, a descrição, ano de lançamento, se está aberto ou não, publicado ou não, duração, rating, os relacionamentos, algo que eu não havia mencionado. Então, a atualização de vídeo permite nós atualizarmos os relacionamentos.
+
+4
+00:01:24.170 --> 00:01:52.050
+quais são os gêneros relacionados a esse vídeo, quais são as categorias às quais esse vídeo pertence, o elenco que está nesse filme, e aqui também temos o Butter, a Thumb e a ThumbHeav. Porém, como eu disse pra vocês, nós não trabalharemos com essas três propriedades aqui nesse momento. Nós teremos outros endpoints específicos para trabalhar com arquivos binários, certo? Então nós vamos ignorar essas três propriedades aqui, elas são nullables,
+
+5
+00:01:52.400 --> 00:02:21.870
+Então o nosso useCase já está tratando para os casos em que elas não estão preenchidas, então nós não teremos nenhum problema. Vamos trabalhar somente com essas propriedades aqui acima. Beleza. A primeira coisa que nós iremos fazer então, pessoal, é trabalharmos aqui nos testes end-to-end. Nós iremos criar um novo diretório na pasta vídeo. Esse diretório será o diretório UpdateVideo. E aqui nós iremos criar uma nova classe, uma classe para os nossos testes. UpdateVideoApiTeste.
+
+6
+00:02:22.710 --> 00:02:52.060
+Essa classe será pública, como todas as outras. Vamos aqui proceder com as configurações padrões e comuns entre todas as classes de teste, que é adicionar a nossa collection, que aponta para a nossa feature. Como todas as outras classes de teste, nós temos aqui a implementação do disposable, do idisposable. E esse idisposable, por sua vez, chama o clean persistence,
+
+7
+00:02:52.440 --> 00:03:22.180
+a nossa fixture. Então nós teremos aqui uma fixture que possui o método clean persistence. Para isso nós precisamos receber uma instância da fixture no nosso construtor. Então nós vamos definir aqui essa propriedade ativada read-only. E a instância dessa propriedade nós receberemos, a instância que nós iremos atribuir essa propriedade nós iremos receber através do nosso construtor.
+
+8
+00:03:22.620 --> 00:03:51.220
+Vamos transformar esse construtor no ExpressionBody para ele seguir o padrão de todos os demais testes que nós desenvolvemos até aqui. Beleza, já temos aqui a base para a nossa classe de teste. O que nós precisamos fazer, pessoal, para testar o cenário feliz da atualização de vídeo? Vamos começar com um cenário mais simples, um cenário onde nós estamos trabalhando somente com as propriedades mais básicas e nós não estamos ainda olhando para os relacionamentos. Como nós vimos aqui no nosso input, no input do UpdateVideo,
+
+9
+00:03:52.940 --> 00:04:22.050
+os relacionamentos podem ser nulos. Então, nós não precisamos enviar os relacionamentos. Então, nós vamos começar atualizando somente essas propriedades principais aqui, que são mais simples. Nós não precisamos cadastrar no nosso banco de dados antes de executar os testes os relacionamentos. Então, nós vamos aqui primeiro, antes de mais nada, trabalhar aqui no UpdateVideoAPITest para inserir uma lista de vídeos válidas no nosso repositório. Então, nós vamos obter um dos IDs desses vídeos criados,
+
+10
+00:04:22.340 --> 00:04:47.970
+e vamos atualizar esse vídeo. Certo? Nós vamos começar aqui, criando um método assíncrono, retorna uma test, como todo método assíncrono, chamado UpdateVideo. Nós vamos adicionar o fact e o trait. Vamos somente olhar aqui o exemplo de fact, trait e outra classe. Beleza? Vamos renomear o displayName e que ao invés de ListVideo será UpdateVideo. Beleza.
+
+11
+00:04:48.910 --> 00:05:17.180
+E nós vamos inserir agora uma lista de vídeos. Então, nós podemos, inclusive, utilizar aqui no nosso ListVideos API Test essa linha de código que cria uma collection de vídeos. Então, nós estamos chamando a nossa fixture, chamando GetVideoCollection. Estamos passando aqui 10 como a contagem de itens dentro dessa collection. E agora nós precisamos chamar a nossa fixture, chamar aqui o nosso vídeo persistence. Então, dar um Insert List.
+
+12
+00:05:18.450 --> 00:05:46.320
+Nessa lista de vídeos que nós criamos, como exemplo, que nós temos um warning dizendo que esse método é assíncrono, por isso nós vamos adicionar um await, pessoal. E agora, qual que é o nosso próximo passo aqui? Bom, nós vamos fazer o seguinte, nós vamos obter um ID dentre os IDs que nós geramos aqui para cada um desses vídeos. Nós vamos obter um ID aleatório, eu chamaria aqui, na verdade, de targetVideoID, certo?
+
+13
+00:05:48.450 --> 00:06:13.510
+Nós teremos example-videos, esse get-video-collection aqui é uma list, então nós vamos chamar o elemento at, 5, id, id. Beleza, então nós já temos aqui o id com o qual nós iremos trabalhar. E agora nós precisamos de montar o nosso input para enviar para o nosso endpoint. Bem pessoal, o input que nós utilizaremos aqui
+
+14
+00:06:14.290 --> 00:06:41.940
+ele não é exatamente igual ao input que nós estamos esperando no nosso use case. Por quê? Nós não iremos, pessoal, enviar no input do endpoint o video ID. Por quê? Porque esse video ID já estará na rota. Nós iremos chamar ali video barra e o ID do video. Então, nós não precisamos de enviar também no corpo da requisição esse video ID. Então, nós não podemos ter esse cara aqui no corpo da requisição. Outra coisa que nós não teremos também
+
+15
+00:06:42.280 --> 00:07:08.170
+são as mídias, são os arquivos. Então nós precisamos criar um novo input para corresponder ao input que nós estamos esperando no nosso endpoint. E é por isso que nós iremos, antes de mais nada, criar aqui na pasta API Models, dentro da pasta Video, um outro diretório, uma outra classe, desculpa, chamada UpdateVideoAPIInput.
+
+16
+00:07:12.150 --> 00:07:35.940
+Inclusive, pessoal, é bastante similar a esse Create Video API Input. Nós vamos até copiar. Copiar todas as propriedades aqui da criação de vídeo. Nós vamos adicionar aqui no nosso Update Video API Input, beleza? Vamos só conferir aqui se é isso mesmo. Nós temos o título, descrição, ano de lançamento, aberto, publicado, duração e rating.
+
+17
+00:07:36.720 --> 00:08:05.310
+título, descrição, ano de lançamento, aberto, publicado, duração e o rating. Então, todos os nossos relacionamentos. Categorias IDs, Genres IDs e Cast Members IDs. Categorias IDs, Genres IDs e Cast Members IDs. Então, já temos aqui um match perfeito. E era isso que nós precisávamos. Então, nós vamos aqui utilizar esse input que nós acabamos de criar. Nós chamaremos aqui Update Video API Input.
+
+18
+00:08:07.090 --> 00:08:33.150
+e iremos passar cada uma dessas propriedades. Nós vamos começar com o título, e aí nós podemos utilizar a nossa fixture, que já possui o método getValueDeTitle. Nós podemos utilizar a fixture também para setar o nosso description. E aqui o Visual Studio até já nos ajuda aqui, o IntelliSense, com o fixture getValueDeDescription. Nós iremos fazer a mesma coisa para duration, também para aberto.
+
+19
+00:08:34.310 --> 00:09:03.040
+O paninho aqui nós temos é um valor booleano, certo? Então nós iremos chamar o getRandomBoolean. Nós também temos o published, a mesma coisa, chamo getRandomBoolean. O rating. E aqui nós temos na fixture um método próprio para um getRandomRating. O paninho aqui nós estamos esperando no nosso input uma string. E esse método aqui ele gera um rating que nos retorna um enum. Por isso nós precisamos chamar o true.
+
+20
+00:09:04.170 --> 00:09:31.570
+string signal lá do... vamos olhar aqui do using da namespace FC CodeFelixCatalogDomainExtensions Beleza, já importamos o using e precisamos agora por fim do ano de lançamento e possui também um método aqui específico na nossa feature getValidYearLaunched Beleza pessoal, nós já temos aqui um input
+
+21
+00:09:32.090 --> 00:10:01.370
+E nós utilizaremos esse input para atualizar o vídeo correspondente a esse target video ID. Vamos fazer o seguinte, pessoal. Mais pra frente nós vamos precisar de utilizar essa instância. Acho que não, na verdade não. Na verdade nós precisamos só do ID, certo? Nós estamos aqui pegando um ID de um vídeo aleatório. Estamos gerando um input completamente novo, atualizando todas as propriedades. Então nós precisamos verificar se o nosso retorno
+
+22
+00:10:02.010 --> 00:10:25.720
+ele corresponde exatamente ao que nós enviamos no input e se o que está salvo no banco de dados também corresponde exatamente ao que nós enviamos no input. Então nós nem precisamos olhar para os valores antigos. Beleza, pessoal? Então vamos lá. Agora nós precisamos chamar o nosso API Client que nós criamos lá na nossa feature. Como nós sabemos, nós receberemos um response e um output.
+
+23
+00:10:28.540 --> 00:10:57.030
+A nossa chamada é assíncrona, então nós vamos utilizar o await, vamos chamar fixture, API client, agora nós temos um put, e aqui o que nós esperamos como retorno é um test, API response, e aqui com vídeo model output. Vídeo model output. E agora nós precisamos passar o path, nós vamos passar aqui vídeos, e o ID do vídeo, que nós queremos atualizar, que é o target video ID.
+
+24
+00:10:58.530 --> 00:11:28.140
+Só adicionar uma quebra de linha aqui. E aqui nós precisamos passar o payload, o payload é justamente o input que nós criamos. Perfeito, pessoal. Já temos aqui que os erros que nós tínhamos já não aparecem mais. E agora chegou o momento de nós fazermos os asserts, de nós fazermos as verificações das propriedades aqui que nós recebemos. Vamos, inclusive, dar uma olhada aqui nos outros casos de teste, né?
+
+25
+00:11:28.580 --> 00:11:55.110
+dos outros endpoints, porque nós conseguimos aqui facilitar um pouco a nossa vida. Assim como nós temos no getVideoAPITest, onde nós precisamos validar se o response não é nulo, se o status code é 200 OK, nós precisamos validar o output, precisamos validar o que veio aqui no output data, comparando cada uma das propriedades com as propriedades do vídeo que nós estamos utilizando como exemplo.
+
+26
+00:11:55.820 --> 00:12:24.590
+No caso, nós temos o exampleItem aqui, mas nós, no caso, vamos comparar com o input que nós geramos. Então, nós vamos utilizar aqui essas linhas de código aqui das propriedades mais simples e básicas do nosso vídeo, do getVideoAPITest, para comparar a mesma coisa no updateVideoAPITest. Porém, ao invés de utilizar o exampleItem, nós iremos utilizar o input. Talvez nós estamos atualizando
+
+27
+00:12:25.060 --> 00:12:49.380
+o nosso vídeo de exemplo. Ao invés de nós compararmos o que nós temos ali no banco de dados antes de nós chamarmos endpoint, nós queremos comparar com o que nós enviamos no input. Por isso que nós vamos copiar aqui o input, nós vamos substituir os example items, nós não precisamos aqui de um ponto de exclamação, melhor dizendo, e que nós temos que
+
+28
+00:12:49.850 --> 00:13:15.920
+O ID não foi encontrado no nosso input. Nós não temos o ID mesmo no input. Então, nós vamos comparar, na verdade, com o targetVideoID. Nós temos que garantir que o endpoint está retornando realmente o vídeo com o mesmo ID que nós pedimos, com o mesmo ID que nós passamos lá no PF da requisição, certo? Então, o dataID deve ser igual ao targetVideoID. O título deve ser igual ao inputTitle.
+
+29
+00:13:16.310 --> 00:13:42.400
+Aqui nós temos que a descrição deve ser igual ao Input Description, Year Launched, a mesma coisa para o Opened, a mesma coisa para o Published, e por fim, para o Duration, pessoal. Então, quanto ao que nós precisávamos verificar aqui do retorno da nossa requisição, é exatamente isso. Nós não temos nenhuma verificação adicional em relação ao Data.
+
+30
+00:13:42.770 --> 00:14:10.400
+Porém nós precisamos verificar se o vídeo lá no banco de dados foi atualizado. Porque vamos supor que acontece algum erro no momento de comitar a transação e por algum motivo a exceção não foi lançada, nós não tratamos isso. Então nós precisamos verificar se de fato no banco de dados foi persistido todas as informações que nós passamos no nosso input. Nós podemos, pessoal, utilizar como base aqui também um outro endpoint que nós testamos, que seria o endpoint de criação de vídeo,
+
+31
+00:14:10.770 --> 00:14:34.390
+que no endpoint de criação de vídeos nós enviamos um vídeo para ser criado para ser cadastrado no banco de dados e por isso nós fazemos a verificação nós fazemos uma query no banco de dados para obter o vídeo a partir do ID que foi nos retornado aqui então verificamos cada uma das propriedades de acordo com o nosso input e é exatamente isso que nós precisamos aqui nós iremos fazer a mesma coisa porém aqui ao invés de chamar
+
+32
+00:14:34.850 --> 00:15:01.800
+o output.data.id, mas podemos chamar também, né, nós temos aqui o id no output, mas eu gostaria de chamar aqui o target video id. Beleza, vai funcionar também da mesma forma. E aqui nós verificamos se o vídeo do banco de dados não é nulo, não pode ser nulo, né, se ele é nulo é porque nós excluímos o vídeo do banco de dados, não é isso que a gente quer. Nós verificamos se o id, aqui nós podemos comparar o seguinte,
+
+33
+00:15:01.980 --> 00:15:29.320
+O ID ao invés de nós verificarmos se ele não é empty, nós podemos comparar ele com o TargetVideoID. Beleza? Com certeza vai ser igual, porque se retornou um vídeo aqui buscando esse TargetVideoID, com certeza o ID do vídeo é exatamente o mesmo, é exatamente o TargetVideoID. Mas é bom nós deixarmos aqui de forma explícita, pra ficar bem explícito mesmo tudo que nós estamos testando. E vamos comparar todas as demais propriedades, pessoal. Comparamos o título, a descrição,
+
+34
+00:15:29.560 --> 00:15:58.990
+Ano de lançamento, aberto, publicado, duração e rating. E é isso, pessoal. Acho que para esse cenário de teste específico, onde nós estamos testando se o vídeo foi atualizado sem os relacionamentos, era isso que nós precisávamos fazer. Espero que vocês tenham gostado, que vocês tenham entendido. E na próxima aula nós iremos estender esse caixa de teste aqui para um cenário onde nós teremos os relacionamentos. Então nós precisamos salvar todos os relacionamentos, associar os vídeos com os relacionamentos, então verificar se a atualização foi feita
+
+35
+00:15:59.480 --> 00:16:03.140
+Bom sucesso. Nós faremos isso na próxima aula. Vejo vocês lá.
+
