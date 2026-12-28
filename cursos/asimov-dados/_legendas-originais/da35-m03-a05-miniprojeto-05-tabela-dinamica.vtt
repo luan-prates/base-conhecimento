@@ -1,0 +1,742 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.320
+Então pessoal, bem-vindo a mais uma aula aqui do nosso curso Python para usuários de Excel
+
+2
+00:00:05.320 --> 00:00:11.920
+E essa será a nossa quinta aula de projeto, a nossa quinta página que vamos construir o nosso webapp
+
+3
+00:00:11.920 --> 00:00:15.800
+E nela a gente vai adicionar uma tabela dinâmica construída completamente em Python
+
+4
+00:00:15.800 --> 00:00:19.920
+Vai simular uma tabela dinâmica igual a que vocês já conhecem em Excel
+
+5
+00:00:19.920 --> 00:00:26.480
+E a gente vai utilizar para construí-la os conceitos que a gente viu na última aula de Pivotable, de GroupBy e etc.
+
+6
+00:00:26.480 --> 00:00:28.880
+Vou mostrar para vocês como é que vai ficar essa página
+
+7
+00:00:28.880 --> 00:00:35.000
+Então a gente terá uma página como essa, onde a gente vai fazer algumas análises de forma bem rápida, bem intuitiva
+
+8
+00:00:35.000 --> 00:00:43.400
+Por exemplo, se queremos ver quanto cada vendedor vendeu por tipo de produto diferente, a gente pode ver de forma fácil
+
+9
+00:00:43.400 --> 00:00:47.000
+Aqui ele está fazendo a contagem de quantos produtos cada vendedor vendeu
+
+10
+00:00:47.000 --> 00:00:57.480
+Então o Adriano Soares, no caso eu, vendeu 37 tênis adidas, 45 tênis fila, 49 New Balance, 35 tênis Nike
+
+11
+00:00:57.600 --> 00:00:59.600
+E aqui o total geral que o Adriano Soares vendeu
+
+12
+00:00:59.600 --> 00:01:09.440
+Se a gente quiser ver o financeiro total que essas vendas realizadas pelo Adriano geraram, a gente pode trocar de soma para a contagem
+
+13
+00:01:09.440 --> 00:01:15.720
+Posso também ver a comissão do Adriano, então quanto é que o Adriano recebeu total de comissão?
+
+14
+00:01:15.720 --> 00:01:20.520
+Aqui, recebeu 5 mil reais de comissão vindo desses produtos diferentes
+
+15
+00:01:20.560 --> 00:01:25.200
+E assim a gente pode ir trocando, então a gente pode ir vendo, digamos, por gênero do cliente
+
+16
+00:01:25.200 --> 00:01:29.920
+Ah, o Adriano vendeu mais para clientes do set feminino
+
+17
+00:01:29.920 --> 00:01:38.680
+Podemos ver por forma de pagamento, o Adriano principalmente faz operações a crédito aqui
+
+18
+00:01:38.680 --> 00:01:41.680
+Depois boleto, depois pix, o total geral
+
+19
+00:01:41.680 --> 00:01:45.920
+A gente pode ver por filial também, digamos que esse for por filial
+
+20
+00:01:45.920 --> 00:01:49.720
+Quais produtos cada filial está vendendo mais
+
+21
+00:01:50.040 --> 00:02:00.560
+E assim por diante, então a gente pode ir mesclando e pivotando essas tabelas de forma a gerar informações rápidas daquela nossa tabela grande de dados de vendas
+
+22
+00:02:00.560 --> 00:02:02.560
+Então vamos para o nosso projeto em Streamlit
+
+23
+00:02:02.560 --> 00:02:06.960
+Então pessoal, eu já fiz aqui o import das bibliotecas que a gente vai utilizar
+
+24
+00:02:06.960 --> 00:02:12.160
+O pathlib para encontrar o caminho para a pasta dos nossos datasets
+
+25
+00:02:12.160 --> 00:02:18.280
+Lembrando que os nossos datasets são vendas.csv, filiais.csv, produtos.csv
+
+26
+00:02:18.320 --> 00:02:23.640
+Já importei o Streamlit ST e Pandas SPD, como a gente está fazendo
+
+27
+00:02:23.640 --> 00:02:27.720
+Mantendo o percentual de comissão de 0.08, 8%
+
+28
+00:02:27.720 --> 00:02:34.760
+E já fiz os importos como a gente já fez nas outras aulas, então não vou mais passar por isso, acho que a gente já fez isso várias vezes
+
+29
+00:02:34.760 --> 00:02:39.360
+Primeira coisa, eu vou fazer aquela mesclagem das tabelas
+
+30
+00:02:39.360 --> 00:02:45.800
+Então adicionar o valor das vendas, quer dizer, o valor dos produtos a tabela de vendas
+
+31
+00:02:45.800 --> 00:02:53.760
+Então primeira coisa, dfProducts, vou renomear a tabela de produtos
+
+32
+00:02:53.760 --> 00:03:00.000
+Vamos fazer assim, primeiro vamos ver as nossas tabelas, dataFrame sempre importante
+
+33
+00:03:02.000 --> 00:03:07.880
+Vou ver a dfVendas, na verdade são as duas que a gente vai utilizar, dfVendas e dfProducts
+
+34
+00:03:09.600 --> 00:03:13.920
+Então, como é que a gente roda o nosso webapp, vou abrir o terminal aqui embaixo
+
+35
+00:03:14.920 --> 00:03:23.120
+Streamlit, run, está na pasta projetos, estou usando o tab para fazer o autocomplete
+
+36
+00:03:23.120 --> 00:03:30.120
+E é o 05, tabela de dinâmica.py, só rodar e aqui já estamos vendo as nossas tabelas
+
+37
+00:03:30.120 --> 00:03:37.120
+Então primeira coisa, vou fazer o renomear dessa tabela aqui, porque ela tem que ter o nome produto
+
+38
+00:03:37.320 --> 00:03:46.320
+Da mesma forma que está na tabela de vendas, para conseguir mesclar as duas tabelas e colocar o preço das vendas dos produtos na tabela de vendas
+
+39
+00:03:47.320 --> 00:03:48.320
+Então vamos lá
+
+40
+00:03:48.520 --> 00:03:56.520
+Primeira coisa, dfProducts, isso aqui a gente já sabe né, vamos só fazer de novo
+
+41
+00:03:56.520 --> 00:04:08.520
+Para reforçar, rename columns igual nome produtos
+
+42
+00:04:08.520 --> 00:04:12.520
+E assim a gente já renomeou a nossa coluna de nome para produto
+
+43
+00:04:12.520 --> 00:04:15.520
+E agora vou fazer o merge dos dois dados
+
+44
+00:04:15.720 --> 00:04:27.720
+pd.merge, primeiro na esquerda, vou colocar o left, fica o dfVendas
+
+45
+00:04:29.720 --> 00:04:31.720
+Na direita, right
+
+46
+00:04:33.720 --> 00:04:39.720
+Importante nesse dfVendas, para não termos nenhum problema com o index, dá um setIndex nele
+
+47
+00:04:39.920 --> 00:04:41.920
+Depois a gente coloca o index de volta
+
+48
+00:04:41.920 --> 00:04:51.920
+Right, a gente vai colocar o dfProducts, vamos pegar só as colunas que são de interesse, no caso é produto e preço
+
+49
+00:04:56.920 --> 00:05:04.920
+Depois o on, que é como a gente vai fazer essa mesclagem, qual coluna a gente vai utilizar como referência é a produto
+
+50
+00:05:04.920 --> 00:05:06.920
+Por isso que a gente trocou o nome
+
+51
+00:05:07.120 --> 00:05:14.120
+Então, left para garantir que a gente vai manter todos os dados da dfVendas
+
+52
+00:05:14.120 --> 00:05:19.120
+Beleza, então vamos ver como é que a gente vai acabar com o nosso dfVendas a partir disso
+
+53
+00:05:23.120 --> 00:05:25.120
+Tá aqui, o preço já tá aqui
+
+54
+00:05:25.120 --> 00:05:29.120
+A única coisa é que eu quero colocar de novo esse index, porque eu dei um resetIndex
+
+55
+00:05:29.120 --> 00:05:34.120
+Então eu perdi meu index e meu index voltou a ser o index padrão de um dataframe
+
+56
+00:05:34.320 --> 00:05:37.320
+Então eu vou colocar esse index de volta como data
+
+57
+00:05:37.320 --> 00:05:45.320
+Então pra gente fazer isso a gente faz o dfVendas igual .setIndexData
+
+58
+00:05:47.320 --> 00:05:50.320
+Perfeito, agora o nome tá aqui
+
+59
+00:05:51.320 --> 00:05:54.320
+Beleza, primeiro passo já feito, não foi muito difícil
+
+60
+00:05:54.320 --> 00:05:56.320
+Agora eu vou colocar a comissão
+
+61
+00:05:56.520 --> 00:06:11.520
+Beleza, dfVendas comissão igual a dfVendas preço vezes percentual de comissão
+
+62
+00:06:13.520 --> 00:06:15.520
+Tá, comissão feita
+
+63
+00:06:15.520 --> 00:06:19.520
+Agora vamos ver o nosso objetivo aqui
+
+64
+00:06:19.520 --> 00:06:22.520
+Primeiro a gente vai ter esse multSelect
+
+65
+00:06:22.720 --> 00:06:27.720
+Vocês podem ver que ele tem algumas colunas, não todas as colunas do dataframe
+
+66
+00:06:27.720 --> 00:06:30.720
+Então idVenda por exemplo ele não tem
+
+67
+00:06:30.720 --> 00:06:33.720
+Ele não tem preço, ele não vai ter
+
+68
+00:06:38.720 --> 00:06:39.720
+Ele não tem comissão
+
+69
+00:06:39.720 --> 00:06:44.720
+Então a gente vai selecionar só as colunas que a gente acha que valem a pena ser feitas análises
+
+70
+00:06:44.720 --> 00:06:47.720
+Vou colocar até bem aqui em cima
+
+71
+00:06:47.920 --> 00:06:48.920
+Colunas
+
+72
+00:06:49.920 --> 00:06:50.920
+Colunas
+
+73
+00:06:51.920 --> 00:06:52.920
+Análise
+
+74
+00:06:55.920 --> 00:06:59.920
+Vamos ver, vai ser filial, vendedor, produto
+
+75
+00:07:00.920 --> 00:07:01.920
+Pra dar uma lista, tá
+
+76
+00:07:02.920 --> 00:07:03.920
+Filial
+
+77
+00:07:04.920 --> 00:07:05.920
+Vendedor
+
+78
+00:07:09.920 --> 00:07:10.920
+Produto
+
+79
+00:07:12.920 --> 00:07:14.920
+Colocar cliente gênero
+
+80
+00:07:17.920 --> 00:07:20.920
+Pra colocar a forma do pagamento
+
+81
+00:07:24.920 --> 00:07:26.920
+Acho que é isso por enquanto
+
+82
+00:07:27.920 --> 00:07:31.920
+E já as colunas que gerarão são colunas numéricas
+
+83
+00:07:31.920 --> 00:07:33.920
+Quais são as colunas numéricas que a gente tem?
+
+84
+00:07:33.920 --> 00:07:34.920
+Além do idVenda
+
+85
+00:07:34.920 --> 00:07:37.920
+O idVenda não nos diz grande coisa
+
+86
+00:07:37.920 --> 00:07:39.920
+As outras colunas numéricas
+
+87
+00:07:39.920 --> 00:07:44.920
+E tem que ser colunas numéricas pra fazer sentido esse groupBy, esse pivot table
+
+88
+00:07:44.920 --> 00:07:46.920
+Então nos velhos a gente tem que colocar valores numéricos
+
+89
+00:07:47.120 --> 00:07:50.120
+Então quais são as colunas numéricas que a gente tem?
+
+90
+00:07:50.120 --> 00:07:51.120
+É preço e comissão
+
+91
+00:07:52.120 --> 00:07:53.120
+Então
+
+92
+00:07:54.120 --> 00:07:55.120
+Colunas
+
+93
+00:07:56.120 --> 00:07:57.120
+Numéricas
+
+94
+00:07:57.120 --> 00:07:59.120
+Que fazem sentido né, pra nós
+
+95
+00:08:00.120 --> 00:08:01.120
+Numéricas
+
+96
+00:08:02.120 --> 00:08:03.120
+Igual
+
+97
+00:08:05.120 --> 00:08:06.120
+Preço
+
+98
+00:08:08.120 --> 00:08:09.120
+Comissão
+
+99
+00:08:13.120 --> 00:08:14.120
+Perfeito
+
+100
+00:08:14.320 --> 00:08:16.320
+E vamos adicionar agora isso
+
+101
+00:08:16.320 --> 00:08:17.320
+Na nossa sidebar
+
+102
+00:08:17.320 --> 00:08:20.320
+Multiselect com essas opções aqui na nossa sidebar
+
+103
+00:08:23.320 --> 00:08:27.320
+st.sidebar.multiselect
+
+104
+00:08:30.320 --> 00:08:32.320
+Agora a gente colocou o nome aqui
+
+105
+00:08:32.320 --> 00:08:34.320
+Selecione os índices e as colunas
+
+106
+00:08:39.320 --> 00:08:40.320
+E aqui a gente vai colocar
+
+107
+00:08:41.320 --> 00:08:42.320
+Colunas análise
+
+108
+00:08:44.320 --> 00:08:49.320
+Eu vou chamar isso aqui
+
+109
+00:08:49.320 --> 00:08:52.320
+De dinâmica
+
+110
+00:08:53.320 --> 00:08:54.320
+Multisim
+
+111
+00:08:56.320 --> 00:08:57.320
+Dinâmica
+
+112
+00:09:06.320 --> 00:09:07.320
+Aqui eu vou colocar
+
+113
+00:09:07.320 --> 00:09:09.320
+Coluna dinâmica
+
+114
+00:09:09.320 --> 00:09:11.320
+Selecione as colunas
+
+115
+00:09:11.520 --> 00:09:13.520
+Algo importante aqui pessoal
+
+116
+00:09:15.520 --> 00:09:18.520
+Vocês podem ver que toda vez que eu coloco filial aqui
+
+117
+00:09:18.520 --> 00:09:19.520
+Por exemplo
+
+118
+00:09:20.520 --> 00:09:21.520
+A filial não aparece mais aqui
+
+119
+00:09:21.520 --> 00:09:23.520
+Porque não faz sentido eu fazer uma análise
+
+120
+00:09:23.520 --> 00:09:26.520
+Onde nos índices tem a filial
+
+121
+00:09:26.520 --> 00:09:28.520
+E nas colunas também tem a filial
+
+122
+00:09:28.520 --> 00:09:30.520
+Então agora a gente vai sempre retirar
+
+123
+00:09:30.520 --> 00:09:33.520
+Todos os valores que tem no índice
+
+124
+00:09:33.520 --> 00:09:35.520
+Pra apresentar na coluna aqui no multiselect
+
+125
+00:09:36.520 --> 00:09:37.520
+Então
+
+126
+00:09:37.520 --> 00:09:38.520
+Como é que eu faço isso?
+
+127
+00:09:38.720 --> 00:09:40.720
+Ao invés de usar toda a coluna análise
+
+128
+00:09:40.720 --> 00:09:41.720
+Vou colocar
+
+129
+00:09:42.720 --> 00:09:43.720
+Colunas
+
+130
+00:09:44.720 --> 00:09:45.720
+Filtradas
+
+131
+00:09:46.720 --> 00:09:47.720
+Se for
+
+132
+00:09:48.720 --> 00:09:52.720
+Vou fazer aqui uma compreensão em listas
+
+133
+00:09:53.720 --> 00:09:54.720
+Se for
+
+134
+00:09:56.720 --> 00:09:57.720
+Se for
+
+135
+00:09:59.720 --> 00:10:00.720
+Se for
+
+136
+00:10:01.720 --> 00:10:02.720
+Se for
+
+137
+00:10:03.720 --> 00:10:04.720
+Se for
+
+138
+00:10:05.720 --> 00:10:06.720
+Se for
+
+139
+00:10:00.000 --> 00:10:11.000
+se in colunas-análise, if not se in índice dinâmico, tá?
+
+140
+00:10:11.000 --> 00:10:18.000
+Isso aqui, pessoal, caso vocês não saibam, é exatamente a mesma coisa que eu fazer assim.
+
+141
+00:10:18.000 --> 00:10:30.000
+Colunas filtradas é igual a uma lista vazia, e fazemos for se in colunas-análise,
+
+142
+00:10:30.000 --> 00:10:41.000
+esse mesmo if, se not se in índice dinâmico, se não está dentro das colunas que foram selecionadas para o índice,
+
+143
+00:10:41.000 --> 00:10:53.000
+daí a gente faz um append nessa, é a mesma coisa, só que isso aqui a gente considera mais paitônico,
+
+144
+00:10:53.000 --> 00:11:01.000
+é mais fácil de compreender, mais simples, são menos linhas utilizadas, por isso eu estou fazendo só numa linha.
+
+145
+00:11:01.000 --> 00:11:12.000
+Colunas filtradas aqui, vamos ver se funcionou, perfeito, selecionei filial, e agora filial não pode aparecer lá embaixo,
+
+146
+00:11:12.000 --> 00:11:19.000
+não pode aparecer, perfeito, todos os outros dados, exceto a filial, até aqui tudo bem, muito bom, muito bem.
+
+147
+00:11:19.000 --> 00:11:29.000
+Agora a gente vai adicionar as possíveis colunas de valor aqui, selecione valor da análise, vou até copiar,
+
+148
+00:11:30.000 --> 00:11:43.000
+então, valor análise igual st.sidebar, e agora ao invés de ser um multiselect vai ser um select box.
+
+149
+00:11:47.000 --> 00:11:54.000
+Nesse valor da análise a gente vai pegar ou o sum, ou na verdade soma, ou a contagem.
+
+150
+00:11:54.000 --> 00:12:01.000
+Vamos fazer assim para ficar mais bonitinho, você lembra que a gente chama isso de agg em pandas?
+
+151
+00:12:01.000 --> 00:12:09.000
+Quando a gente usa o sum, count, min, max, são agg functions, funções de agregação,
+
+152
+00:12:09.000 --> 00:12:17.000
+quando a gente faz uma agregação de valores em uma tabela, então vou colocar aqui funções agg possíveis,
+
+153
+00:12:17.000 --> 00:12:23.000
+a gente poderia receber diversas, e aqui eu vou colocar como uma lista, vou escrever em português soma,
+
+154
+00:12:23.000 --> 00:12:31.000
+e se o usuário selecionar soma, eu vou querer na verdade o sum, já que pandas é todo em inglês,
+
+155
+00:12:31.000 --> 00:12:38.000
+se o usuário quiser contagem, na verdade eu vou querer o count, e aqui eu poderia colocar vários outros,
+
+156
+00:12:38.000 --> 00:12:48.000
+eu vou usar min, max, e assim por diante, vou colocar só esses dois, e aqui eu vou passar as keys desse dicionário
+
+157
+00:12:48.000 --> 00:12:57.000
+para o usuário, vou colocar como lista, não tenho certeza se o select box aceita keys de dicionário,
+
+158
+00:12:57.000 --> 00:13:13.000
+não sei se é de uma lista, perfeito gente, vamos ver, soma e contagem, desculpa, aqui eu estava adicionando o valor,
+
+159
+00:13:13.000 --> 00:13:28.000
+eu adicionei a coluna final aqui, que é a métrica, vou só trocar aqui, selecione a métrica, e faltou aqui o select box anterior,
+
+160
+00:13:28.000 --> 00:13:43.000
+que são as variáveis possíveis numéricas, selecione o valor no caso dessa, então selecionei o valor, valor análise,
+
+161
+00:13:43.000 --> 00:14:00.000
+valor análise, e aqui a métrica análise, vamos ver, criação comissão, soma, contagem, perfeito, temos tudo que a gente precisa,
+
+162
+00:14:00.000 --> 00:14:09.000
+agora vamos para as nossas operações, que a gente já aprendeu a fazer na aula anterior, vamos utilizar o método pivot table aqui pessoal,
+
+163
+00:14:09.000 --> 00:14:17.000
+primeira coisa, eu preciso que tanto a coluna de índice dinâmica e coluna dinâmica estejam preenchidas,
+
+164
+00:14:17.000 --> 00:14:40.000
+então if len de índice dinâmica maior que 0, and len de coluna dinâmica maior que 0, primeiro, qual métrica foi selecionada?
+
+165
+00:14:40.000 --> 00:14:48.000
+Essa métrica análise, mas como é a conversão dela para o nome que a gente vai utilizar dentro da função pivot table?
+
+166
+00:14:48.000 --> 00:15:01.000
+Vai ser métrica igual, vou pegar o meu dicionário, e vou selecionar aqui que o usuário selecionou, que no caso é métrica análise,
+
+167
+00:15:01.000 --> 00:15:16.000
+perfeito pessoal, e agora vamos usar um pivot table, vendas pivotadas, igual pd.pivotable, que a gente aprendeu na ultima aula,
+
+168
+00:15:16.000 --> 00:15:28.000
+vou colocar def vendas, que é o data frame que eu quero pivotar, qual index que eu vou utilizar na minha análise, é igual índice dinâmica,
+
+169
+00:15:29.000 --> 00:15:40.000
+em vendas pivotadas vou colocar vendas dinâmicas, para fazer sentido os nomes né, vou colocar aqui em línguas diferentes,
+
+170
+00:15:40.000 --> 00:16:00.000
+columns vai ser coluna dinâmica, e valores bad vai ser igual a valor análise, eu não coloquei valor dinâmica, eu fico trocando esses nomes,
+
+171
+00:16:00.000 --> 00:16:19.000
+como padroniza, e qual vai ser a função de agregação, vai ser a métrica, perfeito, agora eu vou mostrar a nossa venda dinâmica,
+
+172
+00:16:19.000 --> 00:16:42.000
+com st.dataframe, vendas dinâmicas, e vamos ver se funcionou, filial, produto, show de bola, já temos aqui soma, contagem, comissão, preço,
+
+173
+00:16:42.000 --> 00:16:58.000
+perfeito, deixa eu retirar essas tabelas aqui debaixo, perfeito, a única coisa que falta para o projeto ficar igual ao que a gente gostaria lá no inicio,
+
+174
+00:16:58.000 --> 00:17:04.000
+é adicionar essas colunas de total geral e a linha final de total geral, como é que a gente faz?
+
+175
+00:17:04.000 --> 00:17:22.000
+para adicionar a coluna total geral, primeiro a gente faz vendas dinâmicas, adicionar uma coluna, é simplesmente selecionar ela, e a gente pode adicionar uma series no final
+
+176
+00:17:22.000 --> 00:17:28.000
+com valores, como é que a gente acha uma series com os valores somados das colunas?
+
+177
+00:17:28.000 --> 00:17:44.000
+colunas, vendas dinâmicas, .sum, axis1, axis1 porque axis1 significa colunas, e como é que a gente adiciona uma linha no final?
+
+178
+00:17:45.000 --> 00:18:08.000
+a gente pega vendas dinâmicas, .loc, já fizemos isso, total geral, igual, sum, agora do zero, como isso aqui a gente tem que adicionar uma lista,
+
+179
+00:18:08.000 --> 00:18:23.000
+é só dar um toList, perfeito, lembram disso pessoal? .loc para adicionar linhas novas, e a forma de adicionar colunas novas é muito fácil,
+
+180
+00:18:23.000 --> 00:18:31.000
+é só abrir os colchetes ali e adicionar o nome da nova coluna, e depois a gente pode adicionar tanto uma lista quanto uma series,
+
+181
+00:18:31.000 --> 00:18:41.000
+no caso aqui com sum, a gente adiciona uma series nesse valor, para adicionar uma linha nova a gente pode utilizar .loc, adicionar o nome que a gente quer
+
+182
+00:18:41.000 --> 00:18:51.000
+no índice dessa linha, no caso total geral, da mesma forma que a coluna, e aqui a gente pode adicionar listas, por exemplo, para encher essa linha nova
+
+183
+00:18:51.000 --> 00:18:59.000
+então é o que a gente está fazendo aqui, primeiro a gente está fazendo a soma de todas as linhas, e depois está passando isso para o formato de uma lista
+
+184
+00:18:59.000 --> 00:19:07.000
+vamos ver se funcionou, até aqui nosso total geral, bem bonitinho, funcionou perfeitamente
+
+185
+00:19:07.000 --> 00:19:15.000
+então é isso por esse projeto para essa nossa nova página de tabela dinâmica, espero que tenham gostado da nossa aula e nos vemos na próxima
+

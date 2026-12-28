@@ -1,0 +1,138 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:12.200
+E agora que vocês já entenderam o conceito de entropia, a gente está quase pronto para entender como que o nosso modelo de Machine Learning vai utilizar essa entropia no que a gente chama de entropia cruzada, Cross Entropy.
+
+2
+00:00:12.200 --> 00:00:21.080
+E para chegar lá, eu preciso explicar um último conceito, que vai ser bem útil, que é o chamado Divergência de Callback Labeler, ou DKL.
+
+3
+00:00:21.080 --> 00:00:33.960
+O DKL é uma métrica que, de certa forma, se baseia no conceito de entropia, e como eu disse anteriormente, eu gosto de ver a entropia baseada no conceito de surpresa, eu acho mais fácil compreender ela,
+
+4
+00:00:33.960 --> 00:00:40.320
+mas, em essência, toda a matemática por trás da definição do conceito de entropia vem da teoria da informação.
+
+5
+00:00:40.320 --> 00:00:48.560
+Ele fala um pouco sobre como que a gente faz, qual que é a quantidade média de informação que eu precisaria usar para mandar uma mensagem mínima.
+
+6
+00:00:48.560 --> 00:00:54.640
+Tem uma matemática toda por trás disso, eu não domino muito bem, para ser sincero, por isso que eu optei por esse conceito.
+
+7
+00:00:54.640 --> 00:01:02.960
+E a Divergência de Callback Labeler, ela deriva da teoria da informação, mas a gente também pode utilizar o conceito de surpresa para entender ela.
+
+8
+00:01:02.960 --> 00:01:11.040
+E ela fala o seguinte, de certa forma, é uma medida que vai me dar a diferença entre duas funções de probabilidade.
+
+9
+00:01:11.040 --> 00:01:19.040
+A definição correta dela é quanto de informação a mais eu estou tendo que gastar para poder mandar uma informação,
+
+10
+00:01:19.040 --> 00:01:24.920
+partindo do princípio que a distribuição dessa informação segue um modelo, mas, na verdade, ele segue outro.
+
+11
+00:01:24.920 --> 00:01:29.480
+Sei que pode parecer um pouco confuso, mas vamos imaginar o nosso modelo de antes aqui.
+
+12
+00:01:29.480 --> 00:01:37.560
+Lembra que a gente fez um modelinho para predizer triângulo, bolinhas e quadrados, e a gente passou um triângulo para ele, e ele deu essa distribuição de probabilidade.
+
+13
+00:01:37.560 --> 00:01:45.280
+Ele acha que é tal percentual de chance de ser bolinha, tal percentual de chance de ser triângulo e tal percentual de chance de ser quadrado.
+
+14
+00:01:45.280 --> 00:01:52.480
+Se a gente tivesse passado um triângulo, a gente espera que o resultado fosse 100% triângulo e zero com os outros dois.
+
+15
+00:01:52.480 --> 00:02:00.480
+Então, a gente pode utilizar essa equação aqui de cima para calcular a diferença entre essas duas distribuições.
+
+16
+00:02:00.480 --> 00:02:05.760
+Aqui, eu vou chamar a distribuição verde de P e a distribuição azul aqui de Q.
+
+17
+00:02:05.880 --> 00:02:13.200
+Então, eu poderia aplicar dentro dessa equação e, para cada uma das probabilidades, eu calcularia o que a gente chama da divergência entre as duas.
+
+18
+00:02:13.200 --> 00:02:23.680
+Do ponto de vista da surpresa, isso aqui significa o quão surpreso eu fico ao tentar modelar a distribuição Q usando a distribuição P.
+
+19
+00:02:23.680 --> 00:02:31.720
+Então, essa é a divergência que vai ser importante para aplicar o conceito de cross entropia, que é toda a base da nossa função de custo.
+
+20
+00:02:31.720 --> 00:02:34.520
+Então, agora a gente já está pronto para aprender ela.
+
+21
+00:02:34.560 --> 00:02:44.560
+Então, a função de custo que a gente vai utilizar, que é a chamada cross entropy, eu vou usar aqui a letra H e ela é P com Q,
+
+22
+00:02:44.560 --> 00:02:52.160
+onde P é a função de probabilidade que eu tenho no momento, ou seja, o que o meu modelo está outputando, o que ele está dizendo,
+
+23
+00:02:52.160 --> 00:02:53.920
+e Q é onde ele quer chegar.
+
+24
+00:02:53.920 --> 00:03:03.640
+E essa função de custo vai ser a entropia de P mais a divergência de callback labor entre P e Q.
+
+25
+00:03:03.680 --> 00:03:11.000
+Essa é a minha função de entropia cruzada, isso que eu vou utilizar para otimizar o meu modelo de softmax,
+
+26
+00:03:11.000 --> 00:03:17.240
+inclusive modelos mais complexos de classificação daqui para frente.
+
+27
+00:03:17.240 --> 00:03:26.000
+E reparem uma coisa, aqui dentro a gente tem o seguinte termo, probabilidade do evento I vezes o log de Q sobre P.
+
+28
+00:03:26.000 --> 00:03:32.480
+Se porventura o P e o Q forem iguais, a gente vai ter 1 sobre 1 e o log de 1 é 0.
+
+29
+00:03:32.480 --> 00:03:41.000
+Então, esse termo aqui se cancela quando as duas são iguais, e nesse caso, esse termo aqui se cancelaria quando as duas distribuições forem iguais
+
+30
+00:03:41.000 --> 00:03:46.680
+e a cross entropia entre as duas distribuições resultaria apenas na entropia da primeira distribuição.
+
+31
+00:03:46.680 --> 00:03:53.440
+Então, nosso todo objetivo é fazer com que a distribuição do nosso modelo se aproxime cada vez mais da distribuição real.
+
+32
+00:03:53.440 --> 00:03:59.800
+Aos poucos, a gente vai dando uns passos no gradient descent, e cada vez mais os chutes aleatórios que ele vai dando
+
+33
+00:03:59.840 --> 00:04:03.040
+vai se convergindo para a distribuição que a gente quer.
+
+34
+00:04:03.040 --> 00:04:06.040
+Vamos para o código agora ver como é que isso aqui funciona em ação.
+

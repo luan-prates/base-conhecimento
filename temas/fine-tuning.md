@@ -99,3 +99,12 @@ Nenhuma aula com foco neste tema.
 ## Asimov Academy — 0 aulas
 
 Nenhuma aula com foco neste tema.
+
+## Asimov Academy — 4 aulas
+
+**Comece por estas:**
+
+- [Explorando do dataset](../cursos/asimov-dados/da26-analise-de-vendas-do-marketplace-wish-projeto/m01-projeto-completo/da26-m01-a02-explorando-do-dataset.md) — Análise de vendas do marketplace Wish (projeto), 10:32, 0 menções
+- [Explorando o dataset](../cursos/asimov-dados/da22-modelos-de-classificacao-e-regressao/m01-modelos-de-classificacao/da22-m01-a03-explorando-o-dataset.md) — Modelos de Classificação e Regressão, 06:36, 0 menções
+- [Preparando o ambiente e conhecendo os dados](../cursos/asimov-dados/da12-montando-seu-primeiro-relatorio-profissional/m01-projeto-completo/da12-m01-a02-preparando-o-ambiente-e-conhecendo-os-dados.md) — Montando seu primeiro relatório profissional em dados (projeto), 07:13, 5 menções
+- [Distribuição normal padronizada](../cursos/asimov-dados/da11-estatistica-para-iniciantes-aprenda-a-pensar/m03-estatistica-inferencial/da11-m03-a02-distribuicao-normal-padronizada.md) — Estatística para iniciantes - aprenda a pensar como um analista, 14:37, 8 menções

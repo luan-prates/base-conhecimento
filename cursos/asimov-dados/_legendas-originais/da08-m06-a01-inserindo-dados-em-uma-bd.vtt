@@ -1,0 +1,946 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.080
+Fala, pessoal. Sejam bem-vindos ao módulo de SQL
+
+2
+00:00:03.160 --> 00:00:05.880
+do nosso curso de análise de dados com pandas e SQL.
+
+3
+00:00:05.960 --> 00:00:07.880
+Então, nesse módulo, como eu expliquei anteriormente,
+
+4
+00:00:07.960 --> 00:00:11.760
+a gente vai entender como usar o SQL, quais são os principais comandos,
+
+5
+00:00:11.840 --> 00:00:16.080
+vamos interagir com uma base de dados aqui que eu vou montar para vocês
+
+6
+00:00:16.160 --> 00:00:18.680
+e, ao mesmo tempo que eu for explicando o SQL,
+
+7
+00:00:18.760 --> 00:00:20.680
+eu vou fazendo um comparativo com pandas,
+
+8
+00:00:20.760 --> 00:00:24.440
+para que vocês entendam esse par entre essas duas tecnologias,
+
+9
+00:00:24.520 --> 00:00:27.240
+aonde que o SQL entra e qual que seria o relativo
+
+10
+00:00:27.320 --> 00:00:29.280
+ou como combinar as duas junto do pandas.
+
+11
+00:00:29.360 --> 00:00:32.680
+Vocês estão recebendo aí nas apostilas uma pasta
+
+12
+00:00:32.760 --> 00:00:36.040
+contendo uma série de arquivos e eu vou partir do zero aqui,
+
+13
+00:00:36.120 --> 00:00:39.480
+pura e simplesmente utilizando esse bddata.csv.
+
+14
+00:00:39.920 --> 00:00:43.320
+Se vocês abrirem ele, vão perceber que a gente tem aqui uma tabelinha
+
+15
+00:00:43.400 --> 00:00:45.800
+que tem uma série de informações aleatórias,
+
+16
+00:00:45.880 --> 00:00:49.120
+não tem outra coisa aqui dentro, eu tenho um conjunto de datas,
+
+17
+00:00:49.200 --> 00:00:52.560
+eu tenho quatro colunas aqui, A, B, C, D, com números arbitrários,
+
+18
+00:00:52.960 --> 00:00:56.040
+uma outra coluna aqui é arbitrária, uma outra Z aqui também é arbitrária.
+
+19
+00:00:56.120 --> 00:00:59.160
+Esse conjunto de dados aqui, os números em si não querem dizer nada,
+
+20
+00:00:59.200 --> 00:01:01.360
+mas a gente vai utilizar esse conjunto de dados aqui
+
+21
+00:01:01.440 --> 00:01:03.160
+para construir uma base de dados SQL,
+
+22
+00:01:03.240 --> 00:01:05.400
+interagir com ela e fazer tudo o que for necessário.
+
+23
+00:01:05.480 --> 00:01:09.440
+Então eu vou replicar todas as apostilas e os arquivos .py
+
+24
+00:01:09.520 --> 00:01:12.040
+que vocês já têm aí ao longo dessas aulas.
+
+25
+00:01:12.120 --> 00:01:15.360
+Para começar a fazer isso, eu vou criar um novo arquivo
+
+26
+00:01:15.440 --> 00:01:17.240
+que eu vou chamar de sql.py.
+
+27
+00:01:18.840 --> 00:01:21.480
+Como eu tinha falado para vocês anteriormente,
+
+28
+00:01:21.560 --> 00:01:24.680
+uma base de dados nada mais é do que um arquivo no nosso computador
+
+29
+00:01:24.760 --> 00:01:27.640
+e os bancos de dados mais populares são os relacionais.
+
+30
+00:01:27.720 --> 00:01:30.000
+Existem muitos tipos de bancos de dados,
+
+31
+00:01:30.080 --> 00:01:34.520
+talvez vocês conheçam aí MySQL, Postgres, Oracle,
+
+32
+00:01:34.600 --> 00:01:36.200
+alguns bancos de dados na nuvem.
+
+33
+00:01:36.720 --> 00:01:39.600
+A gente vai utilizar uma versão aqui muito simples
+
+34
+00:01:39.680 --> 00:01:41.520
+que não precisa de instalação,
+
+35
+00:01:41.600 --> 00:01:45.160
+porque esses outros bancos de dados às vezes precisam de instalação.
+
+36
+00:01:45.640 --> 00:01:47.680
+Esse aqui é o que a gente chama de SQLite.
+
+37
+00:01:47.960 --> 00:01:50.720
+Ele é bem simplesinho, ele vai gerar um arquivinho aqui para a gente
+
+38
+00:01:50.800 --> 00:01:54.040
+que vai manter todas essas regras que a gente comentou anteriormente
+
+39
+00:01:54.520 --> 00:01:57.600
+e ele vai ser mais útil para projetos simples,
+
+40
+00:01:57.680 --> 00:01:59.600
+vocês vão perceber que tem um projeto aí da plataforma
+
+41
+00:01:59.680 --> 00:02:02.200
+que é o Asimov Associates que usa esse banco de dados.
+
+42
+00:02:02.280 --> 00:02:04.080
+Mas uma vez que vocês entendam
+
+43
+00:02:04.160 --> 00:02:07.360
+como conversar com esse banco de dados mais simples,
+
+44
+00:02:07.440 --> 00:02:11.160
+para vocês entenderem como conversar com os outros mais complexos,
+
+45
+00:02:11.240 --> 00:02:13.160
+vão precisar de uma adaptação mínima.
+
+46
+00:02:13.400 --> 00:02:15.000
+Eu vou discutir isso mais para frente,
+
+47
+00:02:15.080 --> 00:02:17.360
+mas esse aqui vai ser feito dessa forma,
+
+48
+00:02:17.440 --> 00:02:19.160
+mas por fim didáticos,
+
+49
+00:02:19.240 --> 00:02:21.360
+para que vocês entendam o que eu estou fazendo aqui.
+
+50
+00:02:21.440 --> 00:02:22.160
+Então vamos lá.
+
+51
+00:02:22.240 --> 00:02:25.160
+Eu quero que vocês comecem importando SQLite.
+
+52
+00:02:26.160 --> 00:02:27.760
+SQLite 3.
+
+53
+00:02:27.840 --> 00:02:30.640
+Isso aqui, se eu não me engano, já vem instalado no Python,
+
+54
+00:02:30.720 --> 00:02:33.160
+eu não lembro de eu ter feito uma instalação disso.
+
+55
+00:02:33.480 --> 00:02:36.680
+Se for necessário vocês tentarem rodar e não der certo,
+
+56
+00:02:37.200 --> 00:02:39.920
+provavelmente abram o terminal de vocês aqui,
+
+57
+00:02:40.280 --> 00:02:42.080
+digitem pip3,
+
+58
+00:02:43.040 --> 00:02:44.240
+install SQLite,
+
+59
+00:02:44.320 --> 00:02:46.000
+mas eu acho que isso aqui não é necessário,
+
+60
+00:02:46.080 --> 00:02:48.080
+eu acho que isso aqui já vem em Python como padrão
+
+61
+00:02:48.480 --> 00:02:50.920
+e ele vai ser o módulo que a gente vai usar
+
+62
+00:02:51.000 --> 00:02:53.080
+para a gente poder conversar com essa base de dados,
+
+63
+00:02:53.160 --> 00:02:54.400
+criar e interagir com ela.
+
+64
+00:02:54.520 --> 00:02:56.920
+Eu também quero que vocês cliquem nesse botãozinho aqui,
+
+65
+00:02:57.000 --> 00:02:59.720
+extensões, e procurem SQLite
+
+66
+00:03:00.200 --> 00:03:02.480
+e instalem a primeira biblioteca aqui.
+
+67
+00:03:02.800 --> 00:03:05.680
+Ela é do AlexCVZZ.
+
+68
+00:03:05.960 --> 00:03:06.640
+Instalem ela.
+
+69
+00:03:06.720 --> 00:03:08.000
+Eu já tenho ela instalada,
+
+70
+00:03:08.080 --> 00:03:10.600
+ela também vai ser útil para a gente poder interagir
+
+71
+00:03:10.680 --> 00:03:13.080
+e visualizar esse banco de dados de uma outra forma.
+
+72
+00:03:13.160 --> 00:03:16.240
+Se vocês já têm experiência com alguma outra base de dados
+
+73
+00:03:16.320 --> 00:03:17.520
+ou já interagiram com elas,
+
+74
+00:03:17.600 --> 00:03:19.680
+devem saber que existem softwares usados
+
+75
+00:03:19.760 --> 00:03:21.440
+para poder visualizar esses dados.
+
+76
+00:03:21.560 --> 00:03:22.800
+Se vocês usam Postgres,
+
+77
+00:03:22.800 --> 00:03:24.360
+tem lá um arquivo, um software,
+
+78
+00:03:24.440 --> 00:03:26.840
+que é utilizado para ler esses bancos de dados Postgres
+
+79
+00:03:26.920 --> 00:03:28.840
+ou para mandar comandos SQL para ele.
+
+80
+00:03:29.120 --> 00:03:31.800
+Se vocês usam MySQL, tem um outro associado.
+
+81
+00:03:31.880 --> 00:03:35.240
+Esse aqui, que é o SQLite do próprio Visual Studio Code,
+
+82
+00:03:35.320 --> 00:03:36.800
+já vai ter embutido aqui dentro
+
+83
+00:03:36.880 --> 00:03:38.280
+e vai permitir que a gente faça isso.
+
+84
+00:03:38.880 --> 00:03:41.400
+Mas eu vou mostrar isso para vocês ao longo das aulas.
+
+85
+00:03:42.240 --> 00:03:45.160
+E aqui eu vou dar um import pandas.pd.
+
+86
+00:03:45.880 --> 00:03:48.920
+Feito essas duas, eu vou dar um Alt Enter,
+
+87
+00:03:49.000 --> 00:03:51.080
+aqui no Mac é o Command Enter,
+
+88
+00:03:51.080 --> 00:03:54.040
+no Windows, dependendo de como vocês configuraram o VSCode,
+
+89
+00:03:54.120 --> 00:03:55.600
+vamos rodar tudo isso aqui
+
+90
+00:03:55.680 --> 00:03:58.360
+e a gente vai usar agora essas três janelinhas aqui.
+
+91
+00:03:58.440 --> 00:03:59.560
+Vai ficar um pouquinho confuso,
+
+92
+00:03:59.640 --> 00:04:01.080
+mas eu vou tentar ir explicando
+
+93
+00:04:01.160 --> 00:04:03.040
+o que eu estou fazendo em cada uma delas.
+
+94
+00:04:03.120 --> 00:04:04.920
+Aqui eu executei comandos de Python,
+
+95
+00:04:05.000 --> 00:04:07.480
+aqui eu vou vendo o banco de dados e o que vai acontecer.
+
+96
+00:04:07.560 --> 00:04:09.720
+Esse nosso módulo de SQLite,
+
+97
+00:04:09.800 --> 00:04:11.800
+ele vai aparecer aqui embaixo também
+
+98
+00:04:11.880 --> 00:04:13.480
+e aqui a gente vai fazendo um código
+
+99
+00:04:13.560 --> 00:04:16.120
+para ir testando essas queries SQL.
+
+100
+00:04:17.000 --> 00:04:19.000
+A primeira coisa que a gente precisa fazer
+
+101
+00:04:19.080 --> 00:04:21.320
+para tratar o banco de dados
+
+102
+00:04:21.400 --> 00:04:23.520
+é criar uma conexão com ele.
+
+103
+00:04:23.920 --> 00:04:26.880
+No caso, a gente não tem nenhuma base de dados criada aqui ainda,
+
+104
+00:04:26.960 --> 00:04:30.160
+a gente só tem um arquivo .csv, um SQL.py.
+
+105
+00:04:30.520 --> 00:04:33.720
+E aí, para isso, eu vou fazer uso do SQLite aqui em cima,
+
+106
+00:04:34.000 --> 00:04:36.120
+eu vou criar um objeto chamado connection
+
+107
+00:04:36.520 --> 00:04:39.400
+e eu vou chamar SQLite3.connect.
+
+108
+00:04:39.680 --> 00:04:41.680
+E aqui eu vou passar o que a gente chama
+
+109
+00:04:41.760 --> 00:04:43.240
+de uma string de conexão.
+
+110
+00:04:43.560 --> 00:04:45.160
+No caso do SQLite,
+
+111
+00:04:45.240 --> 00:04:47.520
+essa string de conexão é bem simples,
+
+112
+00:04:47.560 --> 00:04:50.080
+ela é um caminho para onde o banco de dados
+
+113
+00:04:50.160 --> 00:04:51.680
+está localizado no computador.
+
+114
+00:04:51.920 --> 00:04:54.920
+Se vocês forem utilizar outro tipo de banco de dados,
+
+115
+00:04:55.000 --> 00:04:57.880
+essa string aqui pode ser um pouquinho mais complexa,
+
+116
+00:04:57.960 --> 00:05:00.880
+mas eu vou abordar isso aqui no fim desse curso.
+
+117
+00:05:01.360 --> 00:05:03.160
+E aqui eu vou criar um banco de dados
+
+118
+00:05:03.240 --> 00:05:05.080
+que eu vou chamar de web.db.
+
+119
+00:05:05.920 --> 00:05:07.880
+Ao executar esse banco de dados,
+
+120
+00:05:07.960 --> 00:05:11.280
+reparem que automaticamente a gente teve um certinho aqui,
+
+121
+00:05:11.360 --> 00:05:13.000
+que ele criou o banco de dados,
+
+122
+00:05:13.280 --> 00:05:14.720
+e aqui está o nosso banco de dados.
+
+123
+00:05:15.120 --> 00:05:18.320
+Eu posso clicar ele aqui, clicar agora em Open Database.
+
+124
+00:05:18.600 --> 00:05:21.600
+E aqui embaixo, reparem que apareceu o SQLite Explorer.
+
+125
+00:05:22.240 --> 00:05:25.320
+Ao clicar aqui, eu tenho o meu banco de dados carregado,
+
+126
+00:05:25.640 --> 00:05:27.880
+posso expandir e não tem nada dentro ali.
+
+127
+00:05:27.960 --> 00:05:30.880
+Então, ele simplesmente criou sem nenhuma tabela aqui dentro.
+
+128
+00:05:31.600 --> 00:05:33.520
+E aí, agora, eu vou carregar
+
+129
+00:05:33.600 --> 00:05:36.880
+esse nosso bd.data.csv aqui dentro,
+
+130
+00:05:36.960 --> 00:05:40.360
+usando pandas, os comandos que vocês já estudaram anteriormente.
+
+131
+00:05:40.680 --> 00:05:42.840
+Eu vou usar o pd.read.csv,
+
+132
+00:05:43.600 --> 00:05:47.280
+vou passar agora o bd.data.csv,
+
+133
+00:05:47.680 --> 00:05:49.280
+que é essa informação que está aqui,
+
+134
+00:05:49.640 --> 00:05:51.560
+e eu vou só dizer que a coluna,
+
+135
+00:05:52.280 --> 00:05:54.440
+que o index col está na coluna zero.
+
+136
+00:05:55.600 --> 00:05:57.440
+Ao executar isso daqui,
+
+137
+00:05:57.520 --> 00:05:59.920
+eu vou só comprimir um pouquinho aqui,
+
+138
+00:06:00.000 --> 00:06:01.560
+reduzir um pouco do espaço aqui,
+
+139
+00:06:01.800 --> 00:06:03.240
+selecionar o df.data,
+
+140
+00:06:03.600 --> 00:06:05.640
+e aqui a gente tem esse conjunto de dados carregado.
+
+141
+00:06:05.720 --> 00:06:07.600
+Vou só abrir um pouquinho para vocês verem a cara.
+
+142
+00:06:07.680 --> 00:06:09.720
+É aquele CSV que a gente carregou.
+
+143
+00:06:10.120 --> 00:06:11.160
+Tem 200 linhas,
+
+144
+00:06:11.240 --> 00:06:14.800
+tem 1, 2, 3, 4, 5, 6, 7, 8 colunas.
+
+145
+00:06:15.760 --> 00:06:17.280
+E é essa nossa tabelinha aqui
+
+146
+00:06:17.360 --> 00:06:19.320
+que a gente vai começar trabalhando
+
+147
+00:06:19.400 --> 00:06:21.640
+em popular esse nosso banco de dados.
+
+148
+00:06:22.000 --> 00:06:24.000
+Só para fazer uma alteração relevante,
+
+149
+00:06:24.080 --> 00:06:26.640
+eu também vou substituir o nome desse index aqui,
+
+150
+00:06:26.720 --> 00:06:27.960
+porque isso aqui vai ser importante
+
+151
+00:06:28.040 --> 00:06:29.640
+para tratar com essa nossa base de dados.
+
+152
+00:06:29.720 --> 00:06:31.480
+Então, eu vou acessar o ponto index,
+
+153
+00:06:31.560 --> 00:06:33.880
+eu vou acessar o ponto name do index,
+
+154
+00:06:34.240 --> 00:06:36.400
+e eu vou simplesmente chamar de index name.
+
+155
+00:06:37.080 --> 00:06:40.360
+Alterei ele, agora eu vou dar um dfdata
+
+156
+00:06:40.440 --> 00:06:42.680
+e ele está aqui com o nome certo, index name.
+
+157
+00:06:43.400 --> 00:06:44.560
+O que eu faço agora?
+
+158
+00:06:44.800 --> 00:06:46.520
+Eu vou pegar o meu dfdata,
+
+159
+00:06:46.840 --> 00:06:49.360
+como eu já expliquei no curso de pandas ali por cima,
+
+160
+00:06:49.440 --> 00:06:50.960
+na parte de manipulação de dados,
+
+161
+00:06:51.040 --> 00:06:52.360
+entrada e saída de dados,
+
+162
+00:06:52.760 --> 00:06:55.160
+eu vou utilizar um ponto toSql,
+
+163
+00:06:55.320 --> 00:06:58.800
+ou seja, eu vou exportar esse meu conjunto de dados
+
+164
+00:06:58.880 --> 00:07:01.120
+para uma base utilizando uma lógica SQL.
+
+165
+00:07:01.280 --> 00:07:03.680
+O to, ele sempre faz parte das funções
+
+166
+00:07:03.760 --> 00:07:05.640
+do pandas de exportação de dados.
+
+167
+00:07:06.680 --> 00:07:09.920
+E aqui eu vou colocar data, que é o meu dado.
+
+168
+00:07:10.640 --> 00:07:13.600
+Eu vou ter que passar uma variável de conexão,
+
+169
+00:07:13.680 --> 00:07:15.280
+ele até me pede aqui, connection.
+
+170
+00:07:15.840 --> 00:07:17.760
+Se a gente ler o que significa esse connection,
+
+171
+00:07:17.840 --> 00:07:20.520
+ele até fala, é uma engine de conexão.
+
+172
+00:07:21.280 --> 00:07:24.240
+Nesse caso, a nossa engine de conexão está aqui em cima,
+
+173
+00:07:24.640 --> 00:07:25.680
+eu passo essa,
+
+174
+00:07:25.840 --> 00:07:28.120
+e eu vou colocar uma outra variável que eu vou dizer,
+
+175
+00:07:28.200 --> 00:07:31.120
+o index label vai ser igual a index name,
+
+176
+00:07:31.280 --> 00:07:33.480
+só para ele saber qual que é o índice,
+
+177
+00:07:33.480 --> 00:07:36.480
+porque uma base de dados SQL, por ser relacional,
+
+178
+00:07:36.560 --> 00:07:38.880
+ele também precisa de um índice único,
+
+179
+00:07:38.960 --> 00:07:41.000
+eu preciso passar para ele qual que é esse cara.
+
+180
+00:07:41.720 --> 00:07:43.800
+Eu vou executar essa linha de código,
+
+181
+00:07:44.120 --> 00:07:46.160
+vou dar uma ocultada aqui,
+
+182
+00:07:46.240 --> 00:07:48.360
+isso aqui pode até parecer um pouco contraintuitivo,
+
+183
+00:07:48.440 --> 00:07:50.080
+mas aqui eu estou fazendo tudo isso aqui
+
+184
+00:07:50.160 --> 00:07:52.600
+de mexer nesse menu da direita e esse da esquerda,
+
+185
+00:07:52.680 --> 00:07:54.640
+só para que vocês entendam tudo o que está acontecendo.
+
+186
+00:07:54.800 --> 00:07:55.800
+O que a gente fez aqui?
+
+187
+00:07:55.880 --> 00:07:58.200
+A gente exportou esse nosso conjunto de dados
+
+188
+00:07:58.280 --> 00:07:59.800
+para essa base SQL aqui.
+
+189
+00:08:00.080 --> 00:08:01.080
+Como é que eu sei isso?
+
+190
+00:08:01.160 --> 00:08:02.280
+Eu vou atualizar aqui.
+
+191
+00:08:02.520 --> 00:08:04.280
+Agora, reparem que a gente tem uma tabela
+
+192
+00:08:04.360 --> 00:08:05.360
+dentro desse banco de dados,
+
+193
+00:08:05.440 --> 00:08:07.960
+e lembrem, o banco de dados é um conjunto de tabelas.
+
+194
+00:08:08.040 --> 00:08:10.680
+Quando a gente está falando de bancos de dados relacionais,
+
+195
+00:08:11.120 --> 00:08:12.360
+eu vou abrir isso aqui,
+
+196
+00:08:12.600 --> 00:08:14.880
+e aqui ele vai me dizer todos os tipos...
+
+197
+00:08:16.120 --> 00:08:17.600
+Ele está me dizendo todos os tipos
+
+198
+00:08:17.680 --> 00:08:19.200
+e todas as informações que ele está vendo.
+
+199
+00:08:19.280 --> 00:08:20.600
+Aqui são todas as colunas.
+
+200
+00:08:21.000 --> 00:08:23.760
+Ele tem o index name, timestamp, A, B, C...
+
+201
+00:08:23.960 --> 00:08:25.360
+Ele até entendeu o tipo,
+
+202
+00:08:25.480 --> 00:08:26.880
+timestamp ele entendeu como texto,
+
+203
+00:08:26.960 --> 00:08:28.440
+a gente teria que fazer alguma alteração
+
+204
+00:08:28.520 --> 00:08:30.280
+para ele entender como timestamp de fato,
+
+205
+00:08:30.640 --> 00:08:33.560
+mas A, B, C, D, ele entendeu tudo como inteiros,
+
+206
+00:08:33.640 --> 00:08:34.800
+e o Z como real.
+
+207
+00:08:35.080 --> 00:08:37.000
+Real seria porque a coluna Z,
+
+208
+00:08:37.080 --> 00:08:40.680
+ela é como se fosse o float do Pandas aqui dentro.
+
+209
+00:08:41.360 --> 00:08:44.040
+Se eu clicar aqui, eu posso dar um show table,
+
+210
+00:08:44.720 --> 00:08:48.720
+ele vai abrir uma tabelinha com o nosso viewer do SQLite,
+
+211
+00:08:49.160 --> 00:08:52.600
+e aqui dentro a gente tem já o nosso conjunto de dados guardado.
+
+212
+00:08:52.720 --> 00:08:54.360
+Para que serve isso de fato?
+
+213
+00:08:54.560 --> 00:08:56.640
+Porque se eu desligar o computador,
+
+214
+00:08:56.720 --> 00:08:59.280
+agora essa informação foi guardada dentro de um banco de dados,
+
+215
+00:08:59.280 --> 00:09:01.960
+ela está fixa no meu computador, é um dado persistente.
+
+216
+00:09:02.240 --> 00:09:03.720
+Só que é importante para aplicações,
+
+217
+00:09:03.800 --> 00:09:05.200
+quando eu estou montando um dashboard,
+
+218
+00:09:05.280 --> 00:09:08.400
+um aplicativo, alguma lógica, alguma análise de dados,
+
+219
+00:09:08.480 --> 00:09:10.280
+eu quero gravar essas informações do computador
+
+220
+00:09:10.360 --> 00:09:12.320
+sem perdê-las quando eu terminar o meu script.
+
+221
+00:09:12.400 --> 00:09:14.320
+Eu passei esse conjunto de dados,
+
+222
+00:09:14.400 --> 00:09:16.360
+que hoje, pela execução,
+
+223
+00:09:16.440 --> 00:09:18.720
+está vivendo na memória RAM do meu computador,
+
+224
+00:09:19.160 --> 00:09:20.480
+e eu salvei ela em disco.
+
+225
+00:09:21.240 --> 00:09:23.320
+Por mais que pareçam as duas mesmas coisas,
+
+226
+00:09:23.400 --> 00:09:26.000
+aqui é Pandas, Pandas guarda a memória temporária,
+
+227
+00:09:26.280 --> 00:09:28.200
+e aqui é disco rígido, que está guardado
+
+228
+00:09:28.440 --> 00:09:30.400
+nesse arquivinho aqui dentro.
+
+229
+00:09:30.600 --> 00:09:32.960
+Então é isso, essa é a primeira aula mais básica
+
+230
+00:09:33.040 --> 00:09:35.000
+de como guardar informações no banco de dados,
+
+231
+00:09:35.080 --> 00:09:37.240
+e aí na próxima a gente já vai começar a trabalhar
+
+232
+00:09:37.320 --> 00:09:40.680
+com alguns dos principais comandos do SQL,
+
+233
+00:09:40.760 --> 00:09:42.760
+para a gente poder manipular esses dados
+
+234
+00:09:42.840 --> 00:09:44.440
+e poder lê-los dentro do Pandas,
+
+235
+00:09:44.520 --> 00:09:45.960
+ou mesmo lê-los dentro do Python,
+
+236
+00:09:46.040 --> 00:09:47.920
+se vocês não quiserem utilizar o Pandas.
+

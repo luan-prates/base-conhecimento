@@ -219,3 +219,10 @@ Mais 4 aulas: use a busca.
 ## Asimov Academy — 0 aulas
 
 Nenhuma aula com foco neste tema.
+
+## Asimov Academy — 2 aulas
+
+**Comece por estas:**
+
+- [JSON Web Tokens (JWTs) e bibliotecas de APIs](../cursos/asimov-dados/da15-apis-para-iniciantes-http-requests-e-apis/m06-autenticacao-via-token-e-documentacao/da15-m06-a03-json-web-tokens-jwts-e-bibliotecas-de-apis.md) — APIs para iniciantes - HTTP, Requests e APIs com Python, 11:13, 3 menções
+- [Autenticação Bearer com tokens de acesso](../cursos/asimov-dados/da15-apis-para-iniciantes-http-requests-e-apis/m06-autenticacao-via-token-e-documentacao/da15-m06-a02-autenticacao-bearer-com-tokens-de-acesso.md) — APIs para iniciantes - HTTP, Requests e APIs com Python, 13:48, 1 menções

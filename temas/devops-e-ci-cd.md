@@ -199,3 +199,9 @@ Mais 31 aulas: use a busca.
 ## Asimov Academy — 0 aulas
 
 Nenhuma aula com foco neste tema.
+
+## Asimov Academy — 1 aulas
+
+**Comece por estas:**
+
+- [ETL e o pipeline de dados – como os dados chegam até os analistas](../cursos/asimov-dados/da14-conceitos-de-engenharia-de-dados/m02-conceitos-essenciais/da14-m02-a01-etl-e-o-pipeline-de-dados-como-os-dados-chegam.md) — Conceitos de engenharia de dados, 04:07, 3 menções

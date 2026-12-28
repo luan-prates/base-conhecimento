@@ -1,0 +1,1166 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.540
+Fala galera, beleza? Bem-vindos aqui à última aula.
+
+2
+00:00:03.560 --> 00:00:08.140
+Nessa aula a gente vai desenvolver o mini-projeto que conecta com o API do Spotify.
+
+3
+00:00:08.160 --> 00:00:09.500
+Então o que a gente vai fazer aqui?
+
+4
+00:00:09.520 --> 00:00:13.940
+Em primeiro lugar a gente vai ter que fazer aquele passo de autenticação, de pegar o token, né?
+
+5
+00:00:13.960 --> 00:00:17.980
+Em seguida, eu quero que a gente consiga fazer uma busca por artista
+
+6
+00:00:18.000 --> 00:00:20.920
+e depois de ter buscado um artista, procurando pelo nome,
+
+7
+00:00:20.940 --> 00:00:24.400
+a gente consiga ver as músicas mais populares desse artista.
+
+8
+00:00:24.420 --> 00:00:28.320
+E mais uma vez, a gente vai colocar isso tudo dentro de um webapp feito com o streamlit.
+
+9
+00:00:28.320 --> 00:00:29.639
+Então a gente vai usar aqueles componentes,
+
+10
+00:00:29.660 --> 00:00:32.560
+aquela lógica que a gente já apresentou nos outros mini-projetos.
+
+11
+00:00:32.580 --> 00:00:36.720
+Então vou usar como ponto de partida o código que a gente já tinha aqui da aula passada,
+
+12
+00:00:36.740 --> 00:00:40.759
+que conecta com o Spotify, pega o client ID, client secret,
+
+13
+00:00:40.779 --> 00:00:44.959
+faz aquele request primeiro que pega o token aqui embaixo
+
+14
+00:00:44.980 --> 00:00:47.360
+e depois aqui ele está fazendo um segundo request.
+
+15
+00:00:47.380 --> 00:00:49.160
+Então algumas coisas a gente vai ter que ajustar,
+
+16
+00:00:49.180 --> 00:00:51.279
+mas outras a gente já pode aproveitar do código aqui.
+
+17
+00:00:51.299 --> 00:00:55.040
+Essa linha aqui que carrega o .env eu vou deixar ali
+
+18
+00:00:55.060 --> 00:00:58.080
+e eu vou criar uma função aqui assim então de autenticar,
+
+19
+00:01:00.080 --> 00:01:04.440
+onde basicamente vai ser rodada essa mesma lógica que a gente já tinha feito aqui
+
+20
+00:01:04.459 --> 00:01:09.400
+até a parte onde eu pego a resposta do token aqui.
+
+21
+00:01:10.199 --> 00:01:13.540
+Então só para a gente confirmar, client secret, client ID,
+
+22
+00:01:13.559 --> 00:01:16.639
+estou gerando esse auth, autenticação aqui,
+
+23
+00:01:17.199 --> 00:01:19.660
+criou o URL, criou o body que precisa,
+
+24
+00:01:19.680 --> 00:01:24.080
+pego a resposta, checo para ver se deu um erro aqui então de HTTP
+
+25
+00:01:24.099 --> 00:01:28.739
+e aqui no lugar do resultado none eu vou já botar o token igual a none.
+
+26
+00:01:28.760 --> 00:01:31.559
+Caso contrário eu já sei que o token vai estar aqui dentro,
+
+27
+00:01:31.580 --> 00:01:35.180
+então a resposta é JSON nessa chave aqui.
+
+28
+00:01:35.199 --> 00:01:37.360
+Eu vou até aproveitar para botar aqui um print,
+
+29
+00:01:37.379 --> 00:01:41.639
+algo como token obtido com sucesso,
+
+30
+00:01:42.180 --> 00:01:45.080
+só para a gente ver isso também conforme a gente for desenvolvendo.
+
+31
+00:01:45.900 --> 00:01:49.459
+E aqui no final eu vou ainda retornar o token.
+
+32
+00:01:50.379 --> 00:01:53.580
+E aliás essa outra variável ali eu também vou ter que mudar para token,
+
+33
+00:01:54.419 --> 00:01:55.839
+então é isso que ele está fazendo.
+
+34
+00:01:56.220 --> 00:01:59.900
+Quando eu chamo a função autenticar ele vai fazer essa conexão com o Spotify
+
+35
+00:01:59.919 --> 00:02:02.480
+do jeito que a gente já viu nas outras aulas
+
+36
+00:02:02.500 --> 00:02:04.059
+e vai retornar aqui o token no final.
+
+37
+00:02:04.080 --> 00:02:07.699
+Beleza, na outra aula eu tinha botado esse ID do artista aqui
+
+38
+00:02:07.720 --> 00:02:11.080
+buscando lá no Google mesmo e pegando o finalzinho da URL,
+
+39
+00:02:11.100 --> 00:02:15.539
+mas a gente vai querer obter esse ID de artista a partir de uma busca no Spotify
+
+40
+00:02:15.559 --> 00:02:19.720
+e para isso tem um endpoint já no Spotify, na API deles, para a gente fazer isso.
+
+41
+00:02:19.720 --> 00:02:25.000
+Então aqui na API tem um tópico que é search, search for item, fazer uma busca.
+
+42
+00:02:25.020 --> 00:02:27.199
+Então pega a informação de catálogo do Spotify,
+
+43
+00:02:27.220 --> 00:02:29.940
+de álbuns, artistas, playlists, trilhas, etc.
+
+44
+00:02:30.339 --> 00:02:32.779
+E basicamente ela funciona com o método get,
+
+45
+00:02:32.800 --> 00:02:35.899
+onde você passa um que, que seria o que você está buscando,
+
+46
+00:02:35.919 --> 00:02:38.839
+e passa também um type, que seria o tipo da coisa que você está buscando,
+
+47
+00:02:38.860 --> 00:02:40.339
+álbum, artista, playlist.
+
+48
+00:02:40.360 --> 00:02:43.320
+Então é bem tranquilo, a gente só vai ter que fazer um request get
+
+49
+00:02:43.339 --> 00:02:44.820
+passando esses dois parâmetros.
+
+50
+00:02:44.839 --> 00:02:46.279
+Vamos voltar aqui para o código.
+
+51
+00:02:46.300 --> 00:02:48.139
+Já vou criar isso em outra função.
+
+52
+00:02:48.699 --> 00:02:50.759
+def busca artista.
+
+53
+00:02:50.779 --> 00:02:52.839
+E aqui eu vou querer passar o nome do artista,
+
+54
+00:02:52.860 --> 00:02:56.279
+que vai ser alguma coisa que o usuário vai inserir lá no nosso web app.
+
+55
+00:02:56.300 --> 00:03:00.039
+A URL eu vou pegar aqui da documentação, aqui de cima.
+
+56
+00:03:00.059 --> 00:03:03.720
+URL igual àquele valor que eu acabei de copiar aqui.
+
+57
+00:03:03.740 --> 00:03:07.000
+Quais são os parâmetros que vão ir ao final da URL?
+
+58
+00:03:07.020 --> 00:03:08.759
+São justamente o que?
+
+59
+00:03:08.779 --> 00:03:11.179
+Que vai ser o nome do artista.
+
+60
+00:03:11.199 --> 00:03:14.679
+E type vai ser então artist,
+
+61
+00:03:14.679 --> 00:03:18.399
+porque é isso que é o tipo de informação que a gente está querendo buscar.
+
+62
+00:03:18.419 --> 00:03:22.440
+Vamos pegar a resposta com request.get,
+
+63
+00:03:22.460 --> 00:03:25.740
+URL parâmetros igual a parâmetros.
+
+64
+00:03:25.759 --> 00:03:28.020
+E qual é o problema aqui? O que está faltando?
+
+65
+00:03:28.039 --> 00:03:30.020
+Talvez alguns de vocês já se deram conta,
+
+66
+00:03:30.039 --> 00:03:33.339
+mas eu estou tentando fazer um request lá para a API do Spotify,
+
+67
+00:03:33.360 --> 00:03:36.279
+sendo que a API do Spotify eu preciso de autenticação.
+
+68
+00:03:36.300 --> 00:03:38.679
+Então dessa forma aqui não vai funcionar.
+
+69
+00:03:38.699 --> 00:03:40.320
+A gente precisa ainda do headers,
+
+70
+00:03:40.339 --> 00:03:43.679
+onde vai ter a informação do token de acesso.
+
+71
+00:03:43.699 --> 00:03:47.139
+Então eu já vou criar um segundo argumento aqui para essa função headers.
+
+72
+00:03:47.160 --> 00:03:50.339
+Isso daqui assim vai ser os headers que eu vou passar aqui para dentro.
+
+73
+00:03:50.360 --> 00:03:52.639
+Ou seja, eu já estou esperando que nessa busca de artista
+
+74
+00:03:52.660 --> 00:03:57.259
+eu já vou ter que ter criado o token e chamar a função com os headers corretamente.
+
+75
+00:03:57.279 --> 00:03:59.259
+E depois tendo buscado esse artista aqui,
+
+76
+00:03:59.279 --> 00:04:02.399
+eu vou querer pegar o ID dele, o ID que está registrado no Spotify,
+
+77
+00:04:02.419 --> 00:04:05.559
+e usar esse ID para chamar um terceiro endpoint.
+
+78
+00:04:05.580 --> 00:04:06.759
+Qual é que vai ser o endpoint?
+
+79
+00:04:06.779 --> 00:04:09.460
+É esse daqui de getArtistTopTracks.
+
+80
+00:04:09.479 --> 00:04:12.039
+Então as melhores músicas de um artista.
+
+81
+00:04:12.039 --> 00:04:13.699
+E está aqui como ele funciona, né?
+
+82
+00:04:13.720 --> 00:04:16.619
+Barra artista, aí passa o ID e aí topTracks.
+
+83
+00:04:16.640 --> 00:04:20.119
+Então eu vou copiar daqui de cima e já vou criar aqui uma nova função,
+
+84
+00:04:20.140 --> 00:04:24.320
+que vai ser buscaTopMúsicas.
+
+85
+00:04:24.339 --> 00:04:27.040
+E isso daqui vai receber o ID do artista
+
+86
+00:04:27.059 --> 00:04:30.700
+e também vai ter que receber o headers porque vai precisar da mesma autenticação.
+
+87
+00:04:30.720 --> 00:04:34.019
+A URL agora é essa que eu acabei de copiar.
+
+88
+00:04:34.040 --> 00:04:36.500
+E aí vejam que tem o ID do artista aqui para preencher.
+
+89
+00:04:36.519 --> 00:04:40.640
+Então na verdade isso daqui vai ser um fString e eu vou passar isso como ID artista.
+
+90
+00:04:40.640 --> 00:04:43.119
+E aí já vai puxar aqui do argumento da função
+
+91
+00:04:43.140 --> 00:04:47.100
+e a resposta aqui vai ser igual a request.get
+
+92
+00:04:47.119 --> 00:04:50.880
+URL headers igual a headers.
+
+93
+00:04:50.899 --> 00:04:52.859
+Então esse daqui é o valor que a gente vai pegar.
+
+94
+00:04:52.880 --> 00:04:55.179
+Notem que a gente não fez, digamos, o meio campo
+
+95
+00:04:55.200 --> 00:04:57.920
+porque eu peguei essa resposta aqui do buscaArtista,
+
+96
+00:04:57.940 --> 00:04:59.100
+mas eu não fiz nada com ela.
+
+97
+00:04:59.119 --> 00:05:01.440
+E a mesma coisa aqui, a gente já vai inspecionar
+
+98
+00:05:01.459 --> 00:05:03.480
+para entender o que tem nesses valores.
+
+99
+00:05:03.500 --> 00:05:08.000
+Mas beleza, mesmo antes de pensar agora em desenvolver a interface,
+
+100
+00:05:08.000 --> 00:05:12.880
+vamos construir a lógica básica que vai incluir gerar o token,
+
+101
+00:05:12.899 --> 00:05:16.480
+depois buscar um artista e depois buscar as músicas desse artista.
+
+102
+00:05:16.500 --> 00:05:19.119
+Então eu vou apagar essas linhas aqui debaixo que a gente não precisa,
+
+103
+00:05:19.140 --> 00:05:21.920
+eu vou deixar só essa parte do headers aqui
+
+104
+00:05:21.940 --> 00:05:27.420
+porque a gente vai precisar aqui gerar o token que vai ser autenticar.
+
+105
+00:05:27.440 --> 00:05:30.859
+Então ao chamar a função autenticar que está aqui em cima,
+
+106
+00:05:30.880 --> 00:05:32.679
+ele está retornando um token.
+
+107
+00:05:32.700 --> 00:05:34.700
+Então é isso daqui que ele gera aqui.
+
+108
+00:05:34.720 --> 00:05:37.980
+Ele cria um headers e agora eu vou buscar o artista.
+
+109
+00:05:38.000 --> 00:05:41.940
+Vai ser algo como nome artista, igual a...
+
+110
+00:05:41.959 --> 00:05:44.579
+Vou botar aqui novamente post maluco.
+
+111
+00:05:44.600 --> 00:05:48.679
+E agora o resultado é igual a buscaArtista,
+
+112
+00:05:48.700 --> 00:05:53.859
+passando o nome e passando também os headers de autenticação.
+
+113
+00:05:53.880 --> 00:05:57.779
+E para o final eu quero printar o resultado aqui fora.
+
+114
+00:05:57.799 --> 00:06:00.459
+E eu preciso retornar, na verdade, essa resposta aqui,
+
+115
+00:06:00.480 --> 00:06:04.059
+que seria return resposta.json.
+
+116
+00:06:04.059 --> 00:06:06.679
+Vamos só ver o que acontece no momento que eu faço a busca,
+
+117
+00:06:06.700 --> 00:06:08.299
+qual é o tipo de resultado que aparece.
+
+118
+00:06:08.320 --> 00:06:11.839
+Então veja, o token foi obtido com sucesso e está aqui o resultado.
+
+119
+00:06:11.859 --> 00:06:14.380
+Eu vou só clicar aqui para quebrar essa linha.
+
+120
+00:06:14.519 --> 00:06:18.000
+Na verdade, vai ficar mais uma vez mais fácil se a gente usar o preprint.
+
+121
+00:06:18.019 --> 00:06:19.820
+Vamos ver o que apareceu aqui de resultado,
+
+122
+00:06:19.839 --> 00:06:21.720
+vou tirar um pouco o zoom para a gente ver melhor.
+
+123
+00:06:21.739 --> 00:06:25.820
+Então vocês conseguem ver que ele retorna um dicionário que tem a chave artist
+
+124
+00:06:25.839 --> 00:06:27.799
+e aqui tem todos os resultados para artista.
+
+125
+00:06:27.820 --> 00:06:29.760
+Por que está separado o artista aqui?
+
+126
+00:06:29.779 --> 00:06:32.660
+Porque eu poderia fazer uma busca no Spotify que inclui mais coisas,
+
+127
+00:06:32.679 --> 00:06:35.660
+que inclui mais tempo música, álbum, coisas de tipos diferentes.
+
+128
+00:06:35.679 --> 00:06:37.700
+Mas aqui eu estou só pegando por artistas,
+
+129
+00:06:37.720 --> 00:06:39.660
+por isso que é a única chave que aparece.
+
+130
+00:06:39.679 --> 00:06:43.559
+Aí aqui dentro tem um href que é um link direto para essa busca
+
+131
+00:06:43.579 --> 00:06:47.440
+e aqui assim tem itens que é onde aparecem os resultados que vêm dessa busca.
+
+132
+00:06:47.459 --> 00:06:49.839
+Então no final, o artista que eu vou querer pegar,
+
+133
+00:06:49.859 --> 00:06:52.000
+ele está dentro dessa lista de itens aqui.
+
+134
+00:06:52.019 --> 00:06:56.440
+Então seria, por exemplo, esse primeiro cara aqui.
+
+135
+00:06:57.579 --> 00:06:59.359
+Aqui nessa parte que eu sublinhei.
+
+136
+00:06:59.380 --> 00:07:02.500
+Esse daqui corresponde a um item, a uma lista de itens,
+
+137
+00:07:02.519 --> 00:07:04.880
+porque obviamente esse é o primeiro resultado da busca.
+
+138
+00:07:04.899 --> 00:07:08.660
+E eu espero que pela busca do Spotify, eu não sei a lógica de busca deles,
+
+139
+00:07:08.679 --> 00:07:10.380
+mas que quando eu procurar o nome,
+
+140
+00:07:10.399 --> 00:07:13.079
+o primeiro resultado dessa busca vai ser o melhor resultado.
+
+141
+00:07:13.100 --> 00:07:15.399
+Aqui no caso está retornando o nome Post Malone,
+
+142
+00:07:15.420 --> 00:07:18.140
+depois no segundo lugar já é Post Malone Zombie,
+
+143
+00:07:18.160 --> 00:07:20.100
+não sei que artista é para ser esse.
+
+144
+00:07:20.119 --> 00:07:22.660
+Depois já vem um artista que chama Morgan Wallen,
+
+145
+00:07:22.679 --> 00:07:25.579
+então já está bem diferente do resultado inicial.
+
+146
+00:07:25.600 --> 00:07:27.440
+De fato eu vou sempre partir do princípio
+
+147
+00:07:27.459 --> 00:07:30.920
+que o primeiro resultado dessa lista de itens é o resultado que eu de fato quero.
+
+148
+00:07:30.920 --> 00:07:33.559
+Ou seja, para encontrar o artista a partir dessa busca,
+
+149
+00:07:33.579 --> 00:07:36.839
+eu vou ter que extrair dentro desse JSON aqui de resposta.
+
+150
+00:07:36.859 --> 00:07:39.239
+Então eu posso fazer algo como try,
+
+151
+00:07:39.799 --> 00:07:44.200
+vou pedir para ele tentar setar o primeiro resultado
+
+152
+00:07:44.220 --> 00:07:53.339
+como a resposta JSON Artists e aí vai ser itens e aí vai ser zero.
+
+153
+00:07:53.359 --> 00:07:55.000
+Por que eu botei o try aqui?
+
+154
+00:07:55.019 --> 00:07:59.940
+Porque pode existir um momento onde esse items aqui vai ser vazio.
+
+155
+00:07:59.959 --> 00:08:02.040
+De repente uma busca não retornou nenhum resultado,
+
+156
+00:08:02.059 --> 00:08:04.859
+sei lá, se eu pesquisar um nome que não tem nada a ver.
+
+157
+00:08:04.880 --> 00:08:07.220
+E aí nesse caso, se eu tentar acessar o primeiro elemento,
+
+158
+00:08:07.239 --> 00:08:09.540
+a lista está vazia e aí vai dar um erro de índice,
+
+159
+00:08:09.559 --> 00:08:12.079
+por isso que eu quero lidar com ele logo aqui embaixo.
+
+160
+00:08:12.100 --> 00:08:17.899
+Então aqui vai ser um except index error
+
+161
+00:08:17.920 --> 00:08:20.959
+e o primeiro resultado vai ser o valor nulo
+
+162
+00:08:20.980 --> 00:08:23.959
+e depois eu vou retornar o primeiro resultado.
+
+163
+00:08:23.980 --> 00:08:27.380
+Então minha lógica de busca é essa, eu faço chamada para API,
+
+164
+00:08:27.380 --> 00:08:30.279
+tento pegar o primeiro resultado da parte de artistas,
+
+165
+00:08:30.299 --> 00:08:32.880
+eu sei que vai ter essa parte de artistas aqui
+
+166
+00:08:32.900 --> 00:08:35.520
+porque eu estou filtrando especificamente para o artista.
+
+167
+00:08:35.539 --> 00:08:37.739
+Então mesmo que o resultado venha vazio,
+
+168
+00:08:37.760 --> 00:08:40.020
+essas chaves aqui eu espero que sempre apareçam,
+
+169
+00:08:40.039 --> 00:08:43.859
+o que pode não aparecer é um item aqui dentro dessa lista de itens
+
+170
+00:08:43.880 --> 00:08:45.960
+e aí nesse caso eu vou retornar o valor nulo,
+
+171
+00:08:45.979 --> 00:08:49.479
+se não retorno aquele dicionário contendo a informação do primeiro resultado.
+
+172
+00:08:49.500 --> 00:08:52.280
+Vou printar agora novamente o resultado, vamos ver se vai dar certo.
+
+173
+00:08:52.299 --> 00:08:56.960
+Já retornei aqui assim, só o primeiro resultado da busca que é o Post Malone.
+
+174
+00:08:56.979 --> 00:09:00.739
+Então aqui tendo esses valores, o que eu vou querer extrair é o id do artista,
+
+175
+00:09:00.760 --> 00:09:02.380
+que é simplesmente a chave id,
+
+176
+00:09:02.400 --> 00:09:05.039
+e vou querer também extrair o nome dele que é na chave nome.
+
+177
+00:09:05.059 --> 00:09:08.020
+Então já posso até botar aqui essa variável como artista
+
+178
+00:09:08.039 --> 00:09:15.340
+e aí eu vou criar duas variáveis id artista igual a artista com chave id
+
+179
+00:09:15.359 --> 00:09:22.880
+e o nome do artista vai ser com a chave nome, nome artista.
+
+180
+00:09:22.880 --> 00:09:27.200
+E tendo agora o id do artista, eu já posso fazer essa busca pelas Top Músicas.
+
+181
+00:09:27.219 --> 00:09:29.580
+Então aqui essa função vai retornar esse valor
+
+182
+00:09:29.599 --> 00:09:34.020
+e eu tenho que agora fazer a busca então pelas Top Músicas.
+
+183
+00:09:34.039 --> 00:09:40.099
+Então aqui assim, melhores músicas igual a busca Top Músicas,
+
+184
+00:09:40.119 --> 00:09:45.919
+id artista igual a id artista e lembrando de passar o headers de autenticação.
+
+185
+00:09:46.559 --> 00:09:51.159
+E agora no final eu vou querer printar para ver as melhores músicas do artista.
+
+186
+00:09:52.159 --> 00:09:53.159
+Vamos rodar.
+
+187
+00:09:53.760 --> 00:09:56.760
+Tolkien obtido com sucesso, teve algum problema ali no que eu fiz.
+
+188
+00:09:56.780 --> 00:09:59.979
+Ah, eu botei a chave nome, né, é nem porque eu...
+
+189
+00:10:00.000 --> 00:10:06.500
+E o resultado vem em inglês. Retornou aqui uma lista, novamente, vamos botar o pprint, porque vai facilitar a nossa vida.
+
+190
+00:10:06.500 --> 00:10:14.000
+Então está aqui o resultado das melhores músicas. Então vem aqui uma chave tracks e aqui vem uma lista do que eu imagino que sejam cada uma das músicas.
+
+191
+00:10:14.000 --> 00:10:26.000
+Vamos ver, aqui tem, essa parte é um pouquinho comprida, zero. Aí tem imagens, nome, aqui tem nome da música, data que foi lançada, total tracks, type album.
+
+192
+00:10:26.000 --> 00:10:31.500
+Então ele aparece, acho que, nessa lista logo inicial, aqui assim, dentro do tracks.
+
+193
+00:10:31.500 --> 00:10:41.500
+Eu poderia até botar um loop aqui, for música, in melhores músicas, print música e aqui eu não vou saber exatamente quais são as chaves,
+
+194
+00:10:41.500 --> 00:10:47.500
+que estava lá um pouco confuso no print, mas de novo, a gente sempre pode voltar aqui na API e ver exatamente o que vem.
+
+195
+00:10:47.500 --> 00:10:53.500
+Então cadê a parte de músicas? Então aqui na resposta já aparece o tracks e tem todas as informações aqui dentro.
+
+196
+00:10:54.000 --> 00:11:05.000
+Album, artistas, vou descendo, descendo, aqui tem name, então essa eu vou querer pegar, popularity eu vou querer pegar também, o nome e a popularidade de cada uma das músicas.
+
+197
+00:11:05.000 --> 00:11:23.500
+Então eu vou botar aqui, nome, música, igual a música name, popularidade, música igual a música popularity, assim.
+
+198
+00:11:23.500 --> 00:11:29.500
+E eu vou printar agora, nome, música e popularidade da música. Vamos ver o que vai acontecer.
+
+199
+00:11:30.500 --> 00:11:37.000
+Aí o que eu fiz errado aqui, na verdade, é melhores músicas, eu preciso retornar aquela chave tracks que a gente tinha visto antes.
+
+200
+00:11:37.000 --> 00:11:41.000
+Eu vou já retornar daqui de dentro, na verdade, dessa forma aqui.
+
+201
+00:11:41.000 --> 00:11:49.000
+Token obtido com sucesso e agora veio então o nome da música e a popularidade, o quanto o Spotify julga ser popular ou não para cada uma das músicas.
+
+202
+00:11:49.000 --> 00:11:53.000
+Beleza, então, a lógica está aqui, vamos transformar isso agora num webapp.
+
+203
+00:11:53.000 --> 00:12:03.500
+Vou fazer aquela mesma função main, vou passar tudo isso daqui efetivamente para dentro da função main e botar aquele main aqui no final também para ela ser chamada.
+
+204
+00:12:03.500 --> 00:12:11.500
+Então vamos começar a criar a partir daqui de cima, st.title, vou criar o título de webapp Spotify.
+
+205
+00:12:12.000 --> 00:12:21.000
+Lembrando, eu tenho que lembrar de importar aqui o streamlet, então import streamlet st, assim.
+
+206
+00:12:21.000 --> 00:12:30.000
+Então o título está aqui, vou botar st.write e vou botar aqui dados da API do Spotify.
+
+207
+00:12:30.000 --> 00:12:37.000
+Mais uma vez, para ficar bonitinho e combinar com os outros projetos, eu vou botar aqui um link para a API de uma forma geral.
+
+208
+00:12:37.500 --> 00:12:42.500
+Aqui a documentação, vou botar aqui dentro.
+
+209
+00:12:42.500 --> 00:12:56.500
+E agora, novamente, eu quero a caixinha de busca, que vai ser nome artista, artista igual st.textinput, busque um artista, dessa forma aqui.
+
+210
+00:12:56.500 --> 00:13:01.500
+Mais uma vez, if not, nome artista, st.stop.
+
+211
+00:13:01.500 --> 00:13:03.000
+Então dá para parar o streamlet aqui.
+
+212
+00:13:03.000 --> 00:13:08.000
+Caso tenha passado, é hora de autenticar, eu estou chamando aqui a função, estou criando aqueles headers,
+
+213
+00:13:08.000 --> 00:13:11.500
+e aqui eu não preciso mais do nome do artista que eu tinha botado na mão.
+
+214
+00:13:11.500 --> 00:13:16.500
+Agora vai ser o momento de buscar o artista, que é o que eu estou fazendo aqui, puxo o id e puxo o nome dele.
+
+215
+00:13:16.500 --> 00:13:19.000
+E o que pode acontecer nessa função busca artista?
+
+216
+00:13:19.000 --> 00:13:23.500
+Se a gente voltar para o que a gente acabou de escrever, a gente tem que lembrar que o resultado pode ser nulo.
+
+217
+00:13:23.500 --> 00:13:28.000
+Então a gente tem que, mais uma vez, checar aqui para ver se voltou alguma informação do artista.
+
+218
+00:13:28.000 --> 00:13:38.500
+If not artista, aí vamos avisar o usuário, st.warning, artista não foi encontrado.
+
+219
+00:13:38.500 --> 00:13:47.500
+E botar entre parênteses busca, e botar o que a pessoa tentou buscar aqui, que seria então o nome do artista, na verdade, isto.
+
+220
+00:13:47.500 --> 00:13:53.000
+Dessa forma aqui, então a pessoa vai ser avisada, e st.stop para parar a execução.
+
+221
+00:13:53.000 --> 00:13:56.500
+Se funcionou, então eu vou ter aqui o id do artista e o nome do artista.
+
+222
+00:13:56.500 --> 00:14:06.000
+Poderia até também extrair, vou botar nessa linha aqui de baixo, a popularidade, popularidade do artista,
+
+223
+00:14:06.000 --> 00:14:09.500
+que vai estar também nesse dicionário, na chave popularity.
+
+224
+00:14:09.500 --> 00:14:14.500
+Em seguida estou pegando as melhores músicas desse artista, opa, aqui faltou na verdade o igual, pronto.
+
+225
+00:14:14.500 --> 00:14:19.500
+Agora estou pegando aqui as melhores músicas do artista, e antes de exibir aqui essa busca,
+
+226
+00:14:19.500 --> 00:14:25.000
+eu vou botar st.subheader, que fica mais ou menos um cabeçalho menorzinho,
+
+227
+00:14:25.000 --> 00:14:28.000
+vai ficar menor que o título, mas vai ficar com um pouco de destaque,
+
+228
+00:14:28.000 --> 00:14:31.500
+e aqui eu quero botar o nome do artista para a pessoa saber qual foi o resultado da busca.
+
+229
+00:14:31.500 --> 00:14:38.000
+Vou botar isso como fstring, artista, dois pontos, faço aqui a variável, nome artista,
+
+230
+00:14:38.000 --> 00:14:42.000
+e botar entre parênteses ainda pop, dois pontos, para ser a popularidade,
+
+231
+00:14:42.000 --> 00:14:48.500
+eu vou botar aqui a popularidade do artista, então vai ficar um texto mais ou menos descritivo do que foi que ela buscou.
+
+232
+00:14:48.500 --> 00:14:54.500
+E aqui no lugar do print final que eu estava fazendo, eu basicamente só tenho que substituir então para escrever de fato no dashboard.
+
+233
+00:14:54.500 --> 00:15:02.500
+Vou botar aqui também como fstring, dessa forma aqui, o nome da música,
+
+234
+00:15:02.500 --> 00:15:09.500
+e passar aqui dentro novamente pop, dois pontos, e aqui temos uma outra variável que vai ser a popularidade da música.
+
+235
+00:15:09.500 --> 00:15:14.500
+Então vai ficar sempre o artista, popularidade, e depois para cada música vai exibir a popularidade também.
+
+236
+00:15:14.500 --> 00:15:20.500
+Vamos ver se a gente acertou, vou voltar aqui para o terminal, lembrando que o streamlit a gente tem que rodar por aqui,
+
+237
+00:15:20.500 --> 00:15:27.500
+então vamos lá, streamlit, run, mini-projeto, e no caso esse é o webapp spotify,
+
+238
+00:15:27.500 --> 00:15:31.500
+esse aqui eu vou executar, abriu aqui no navegador, webapp spotify,
+
+239
+00:15:31.500 --> 00:15:38.500
+se eu clico aqui eu vou direto para a documentação, busco um artista, posto um alone, vou dar enter,
+
+240
+00:15:38.500 --> 00:15:44.500
+sucesso, artista, posto um alone, popularidade, e aqui as músicas principais dele com a popularidade também.
+
+241
+00:15:44.500 --> 00:15:50.500
+E só para ficar completo então, outra coisa que a gente pode fazer aqui, se a gente voltar para a parte da API,
+
+242
+00:15:50.500 --> 00:15:57.500
+a gente vê que esses objetos de trilha, eles tem uma chave que chama external urls, e tem a chave também spotify,
+
+243
+00:15:57.500 --> 00:16:02.500
+e aqui dentro fica uma url direta para, por exemplo, a música que eu estou trabalhando aqui.
+
+244
+00:16:02.500 --> 00:16:08.500
+Então eu vou fazer algo nesse estilo aqui, vamos fechar, eu vou botar aqui link, música,
+
+245
+00:16:08.500 --> 00:16:16.500
+isso vai ser igual a música, aquela chave que a gente acabou de ver, external urls, e a chave interna ainda spotify.
+
+246
+00:16:16.500 --> 00:16:21.500
+Então agora tendo o link aqui, eu quero fazer uma pequena formatação nele,
+
+247
+00:16:21.500 --> 00:16:28.500
+isso daqui é um pouquinho mais um conteúdo paralelo, mas a gente consegue escrever em markdown dentro do streamlit,
+
+248
+00:16:28.500 --> 00:16:34.500
+e markdown é uma formatação específica que a gente consegue botar cabeçalhos, coisas assim, incluindo links.
+
+249
+00:16:34.500 --> 00:16:39.500
+Então em markdown para fazer um link, a gente tem que fazer assim, eu preciso botar,
+
+250
+00:16:39.500 --> 00:16:48.500
+dar um pouquinho de zoom aqui para vocês enxergarem melhor, mas aqui iria o texto do link, e aqui iria a url.
+
+251
+00:16:48.500 --> 00:16:55.500
+Então escrevendo nessa formatação aqui, com colchetes para o texto e parênteses para a url,
+
+252
+00:16:55.500 --> 00:16:57.500
+depois vai ficar formatado como um link único.
+
+253
+00:16:57.500 --> 00:17:03.500
+Fica mais claro aqui quando eu mostrar para vocês, mas eu vou querer botar essa formatação aqui para o markdown.
+
+254
+00:17:03.500 --> 00:17:10.500
+Vou comentar essa linha para não estragar o meu script, e eu vou botar agora uma variável link em markdown,
+
+255
+00:17:10.500 --> 00:17:17.500
+assim, isso vai ser um ifstring, eu tenho que botar então as chaves e tenho que botar os parênteses,
+
+256
+00:17:17.500 --> 00:17:19.500
+e aqui dentro eu vou ter que botar as variáveis.
+
+257
+00:17:20.500 --> 00:17:28.500
+Isso vai ficar um pouquinho estranho em Python, porque tem a parte aqui que é do texto e essas chaves que são do ifstring,
+
+258
+00:17:28.500 --> 00:17:29.500
+mas no final vai dar certo.
+
+259
+00:17:29.500 --> 00:17:34.500
+Então aqui eu vou botar o nome da música, que eu quero que seja o texto que vai aparecer,
+
+260
+00:17:34.500 --> 00:17:40.500
+e aqui vai ser o link da música, que vai ser a página para onde o link vai direcionar quando a pessoa clicar.
+
+261
+00:17:40.500 --> 00:17:45.500
+Então essa é a informação que eu quero que vai aparecer no lugar dessa parte onde estava aparecendo só o nome.
+
+262
+00:17:45.500 --> 00:17:50.500
+Então eu vou botar agora link markdown, e se tudo der certo, eu vou voltar aqui no dashboard,
+
+263
+00:17:50.500 --> 00:17:54.500
+vou dar novamente, tá aqui ele, post.
+
+264
+00:17:54.500 --> 00:17:59.500
+Vejam que apareceu aqui os links, se vocês olharem tem links para cada uma das trilhas,
+
+265
+00:17:59.500 --> 00:18:06.500
+se eu clicar nessa daqui, abre direto no Spotify, na música específica, então a parte dos links está funcionando também.
+
+266
+00:18:06.500 --> 00:18:09.500
+Então assim a gente consegue fazer uma busca, sei lá, para qualquer artista,
+
+267
+00:18:09.500 --> 00:18:13.500
+que assim, vou botar Iron Maiden, por exemplo.
+
+268
+00:18:13.500 --> 00:18:19.500
+Apareceu aqui os resultados, vou botar, sei lá, Dua Lipa.
+
+269
+00:18:19.500 --> 00:18:24.500
+E aí vocês podem ficar brincando e procurando qualquer artista que vocês quiserem,
+
+270
+00:18:24.500 --> 00:18:28.500
+vamos ver no final se vai dar certo quando a gente botar sem nada.
+
+271
+00:18:28.500 --> 00:18:32.500
+Aí que assim ele encontrou um resultado para essa busca na verdade,
+
+272
+00:18:32.500 --> 00:18:36.500
+vamos ver se eu consigo fazer alguma busca que ele não vai encontrar nenhum resultado.
+
+273
+00:18:37.500 --> 00:18:42.500
+Aqui ele encontrou também, então acho que talvez no final ele sempre vai acabar encontrando resultado,
+
+274
+00:18:42.500 --> 00:18:46.500
+mas mesmo assim, se a gente conseguir fazer uma busca onde não vai ter nenhum resultado,
+
+275
+00:18:46.500 --> 00:18:53.500
+lembre-se que a gente criou aquela partezinha do código aqui em cima, não aqui embaixo na verdade,
+
+276
+00:18:53.500 --> 00:18:56.500
+essa aqui deveria mostrar para a gente que não veio nenhum resultado.
+
+277
+00:18:56.500 --> 00:19:02.500
+Se por acaso a busca falhar, a gente ainda vai exibir isso, então não vai dar nenhum bug maior no nosso dashboard.
+
+278
+00:19:02.500 --> 00:19:06.500
+Então com isso, galera, eu encerro por aqui o nosso curso de APIs.
+
+279
+00:19:06.500 --> 00:19:12.500
+Eu espero de verdade que vocês tenham gostado, eu pensei esse conteúdo aqui para realmente ser uma coisa
+
+280
+00:19:12.500 --> 00:19:16.500
+que consiga apresentar para vocês todo o potencial que existe de APIs,
+
+281
+00:19:16.500 --> 00:19:22.500
+e ao mesmo tempo conseguir desmistificar um pouco toda essa ideia de API e que a gente ouve falar
+
+282
+00:19:22.500 --> 00:19:24.500
+e às vezes os conceitos não estão muito claros.
+
+283
+00:19:24.500 --> 00:19:28.500
+É uma coisa bastante simples, quando a gente entende, obviamente,
+
+284
+00:19:28.500 --> 00:19:32.500
+é só uma forma de a gente conseguir acessar dados que estão em algum servidor,
+
+285
+00:19:32.500 --> 00:19:36.500
+usando alguns tipos de especificações, a gente tem que fazer requests,
+
+286
+00:19:36.500 --> 00:19:39.500
+a gente tem que ver certinho o método que a gente está usando,
+
+287
+00:19:39.500 --> 00:19:44.500
+tem que entender os parâmetros que a gente está usando, como é que a gente pode fazer autenticação também,
+
+288
+00:19:44.500 --> 00:19:49.500
+mas no final vocês vão pegar o jeito e vocês vão ver como é fácil a gente ficar trocando dados,
+
+289
+00:19:49.500 --> 00:19:54.500
+acessando dados, montando sistemas, todos que se baseiam por APIs.
+
+290
+00:19:54.500 --> 00:19:59.500
+Espero que tenham curtido, botem aí nos comentários o que vocês acharam do curso e até o próximo vídeo.
+
+291
+00:20:00.000 --> 00:20:02.000
+Até a próxima, valeu!
+

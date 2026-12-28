@@ -218,3 +218,9 @@ Mais 111 aulas: use a busca.
 ## Asimov Academy — 0 aulas
 
 Nenhuma aula com foco neste tema.
+
+## Asimov Academy — 1 aulas
+
+**Comece por estas:**
+
+- [Airflow e Arquitetura](../cursos/asimov-dados/da19-airflow-na-pratica-etl-profissional-com/m01-airflow-na-pratica/da19-m01-a02-airflow-e-arquitetura.md) — Airflow na prática: ETL profissional com containers no Docker Compose, 11:45, 2 menções

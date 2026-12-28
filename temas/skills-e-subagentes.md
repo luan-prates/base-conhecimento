@@ -129,3 +129,11 @@ Nenhuma aula com foco neste tema.
 **Também falam do tema:**
 
 - [O método para criar designs absurdos com IA](../cursos/asimov-designer/ad02-o-metodo-para-criar-designs-absurdos-com-ia/m01-onboarding/ad02-m01-a01-o-metodo-para-criar-designs-absurdos-com-ia.md) — O Método para Criar Designs Absurdos com IA, 11:23, 5 menções
+
+## Asimov Academy — 3 aulas
+
+**Comece por estas:**
+
+- [Skills e comandos: transformando o Claude em um analista](../cursos/asimov-dados/da04-analise-de-dados-em-10-minutos-com-claude/m02-entendendo-como-tudo-funciona/da04-m02-a03-skills-e-comandos-transformando-o-claude-em-um.md) — Análise de dados em 10 minutos com Claude Code, 08:27, 18 menções
+- [Masterclass Claude Code](../cursos/asimov-dados/da03-masterclass-claude-code/m01-assista-a-masterclass-claude-code/da03-m01-a01-masterclass-claude-code.md) — Masterclass Claude Code, 26:22, 26 menções
+- [Exploração com métricas descritivas](../cursos/asimov-dados/da12-montando-seu-primeiro-relatorio-profissional/m01-projeto-completo/da12-m01-a03-exploracao-com-metricas-descritivas.md) — Montando seu primeiro relatório profissional em dados (projeto), 26:47, 8 menções

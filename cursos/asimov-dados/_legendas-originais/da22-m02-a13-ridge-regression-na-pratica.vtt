@@ -1,0 +1,174 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:10.880
+Então, voltando aos nossos dados anteriores, eu quero mostrar o impacto que a gente colocando aquele terminho extra na função de custo, usando essa regressão nova, que é a regressão de ridge, faz com o nosso modelo.
+
+2
+00:00:10.880 --> 00:00:20.000
+Então, eu alterei aqui de antes, antes a gente tinha um modelo de ordem 30, eu só vou deixar um modelo de ordem 10, para vocês verem uma certa oscilação que o modelo de ordem 10 tem.
+
+3
+00:00:20.000 --> 00:00:24.200
+Aqui, na curva azul, a gente tem uma regressão linear, ou seja, a ordem 1.
+
+4
+00:00:24.200 --> 00:00:31.640
+Aqui, a gente tem uma regressão quadrática, ou seja, a ordem 2, na curva laranja, e a ordem 10, que é essa curva verde, ela oscila um pouquinho.
+
+5
+00:00:31.640 --> 00:00:40.600
+Ela tem essas oscilações, que aqui no conjunto de treinos parece não ser um problema tão grande, só que reparem, aqui a gente já tem uma curva para baixo.
+
+6
+00:00:40.600 --> 00:00:43.960
+O que vai acontecer para valores que forem menores que 3?
+
+7
+00:00:43.960 --> 00:00:55.200
+Muito provavelmente, a curva vai seguindo para baixo, e se eu pedisse para o modelo prever quanto ele acha que deveria ser o y, aqui da esquerda, quando o meu x for igual a menos 3.5, por exemplo.
+
+8
+00:00:55.200 --> 00:01:10.920
+Muito provavelmente, se ele seguisse a tendência da curva verde, vai ser um valor bem baixo, aqui, menos 5, menos 6, quando, na verdade, a projeção correta deveria ser 4, e assim por diante, valeria que a curva deveria estar aqui, para valores em 3, e a curva verde iria para cá.
+
+9
+00:01:10.920 --> 00:01:15.120
+Então, esse é o problema que modelos complexos demais e excesso de variância tem.
+
+10
+00:01:15.120 --> 00:01:20.240
+Ele se adequa bem aos dados de treino, mas para qualquer dado de teste que eu passe para ele, ele erra muito.
+
+11
+00:01:20.240 --> 00:01:25.760
+Então, a gente quer penalizar esses termos que começam a fazer com que o modelo fique complexo demais.
+
+12
+00:01:25.760 --> 00:01:36.320
+Nesse caso, em específico, a gente sabia que esse conjunto de dados tinha um comportamento quadrático, então a curva laranja, ela é, por definição, a melhor curva possível, mas na prática a gente não sabe.
+
+13
+00:01:36.320 --> 00:01:44.160
+Então, eu vou criar aqui um novo conjunto de dados, que ele simplesmente é uma relação aleatória entre variável X e a variável Y.
+
+14
+00:01:44.160 --> 00:01:47.760
+Eu vou mostrar para vocês esses valores agora, o X e Y.
+
+15
+00:01:47.760 --> 00:02:04.160
+Então, eu criei esses valores aqui, e eu vou mostrar o impacto que três regressões diferentes com parâmetro alfa, que penalizam o crescimento dos termos quadráticos do fim, tem ao longo do treinamento desses dados aqui, para tentar buscar a relação entre X e Y.
+
+16
+00:02:04.560 --> 00:02:17.920
+Então, vamos começar aqui, criando uma figure relativamente grande, onde eu vou plotar esses mesmos valores, e eu vou fazer um for em três valores de alfa diferentes, 0, 1, e na menos 5, e 1.
+
+17
+00:02:17.920 --> 00:02:24.400
+Então, aqui a gente não vai ter nenhuma penalização, aqui a gente vai ter uma pequena penalização, e aqui a gente vai ter uma grande penalização.
+
+18
+00:02:24.400 --> 00:02:30.160
+Vocês vão ver o que acontece na minha função custo, quando eu introduzo três valores diferentes, como as curvas se comportam.
+
+19
+00:02:30.240 --> 00:02:39.440
+Lembrem, para poder fazer essa alteração aqui, eu preciso alterar a minha variável X, para ela comportar todas as ordens que eu quero.
+
+20
+00:02:39.440 --> 00:02:53.680
+Então, para isso, eu insiro aqui o polinômio features com grau 10, e eu vou tirar o meu bias, e agora eu vou ter uma variável transformada, onde o X vai ter X, e ao lado eu vou ter inserido X², X³, X⁴, por quê?
+
+21
+00:02:53.680 --> 00:02:56.080
+Porque eu estou presumindo que o meu modelo tem ordem 10.
+
+22
+00:02:56.080 --> 00:03:12.480
+Eu vou aplicar aqui um fit transform nesse meu X, usando esse polinômio features, e vou salvar uma variável XPOLI, e aqui eu inseri uma outra linha, que eu vou criar uma sequência de X, ele vai do menor valor do X até o maior valor do X, eu vou criar 300 pontos.
+
+23
+00:03:12.480 --> 00:03:21.280
+Isso aqui vai ser útil só para a gente conseguir ver melhor a nossa curva, não é necessário essa linha, só para ficar um gráfico, para ficar melhor visualizável para vocês.
+
+24
+00:03:21.360 --> 00:03:23.360
+E agora eu vou começar a treinar o meu modelo.
+
+25
+00:03:23.360 --> 00:03:48.240
+Então, minha regressão de ridge, eu só vou ter que importar ele antes aqui, então, from scikit-learn.linearmodel import ridge, e eu vou instanciar o ridge aqui, vou passar o alfa como sendo esse valor de alfa aqui, e eu vou colocar que o método de resolução desse problema vai ser um método padrão aqui, não se estressem muito com isso, só para a gente poder ter uma resposta adequada.
+
+26
+00:03:48.240 --> 00:03:54.640
+E eu vou pedir para esse meu novo modelo agora fitar o meu conjunto de dados, então, XPOLI e Y.
+
+27
+00:03:54.640 --> 00:04:15.440
+E agora, depois de feita essa projeção, eu vou plotar o meu valor, Y, eu vou colocar isso aqui até fora, porque eu quero plotar apenas uma vez, eu vou transformar esse vetor aqui, então, XSECTRANSF vai ser igual a polyfeatures.fitTransform XSEC.
+
+28
+00:04:15.600 --> 00:04:27.760
+E eu vou pedir para ele plotar este valor aqui com o meu modelo, fazendo a sua previsão no valor transformado, que é só assim que essa função funciona.
+
+29
+00:04:27.760 --> 00:04:34.560
+E eu vou passar também um label, só para a gente ter uma marcaçãozinha de qual curva é qual, colocando o alfa aqui do lado.
+
+30
+00:04:34.560 --> 00:04:39.280
+E para finalizar, eu vou dar um ax.legend para ele mostrar para mim todas as labels.
+
+31
+00:04:39.280 --> 00:04:45.120
+Ao executar, a gente teve um errinho, aqui eu errei, é subplot, então, está lá.
+
+32
+00:04:45.120 --> 00:04:54.960
+Olha a nossa curva, aqui está o nosso conjunto de dados e o mesmo modelo foi treinado, de ordem 10, só que cada um deles estava sujeito a uma penalização diferente.
+
+33
+00:04:54.960 --> 00:05:00.160
+Então, quando a gente não tinha penalização aqui, valor 0, a minha curva oscilava bastante.
+
+34
+00:05:00.160 --> 00:05:10.960
+Quando eu comecei a introduzir um custo, uma penalização, a minha curva oscilou menos, é a curva laranja aqui, reparem que a curva laranja é menos errática do que a curva azul.
+
+35
+00:05:11.040 --> 00:05:17.760
+E a curva com maior penalização que a verde, ela é muito menos errática, ela é mais estável do que as outras curvas.
+
+36
+00:05:17.760 --> 00:05:22.640
+Então, essa é a ideia de uma técnica de regularização, que é isso que a gente aprendeu aqui.
+
+37
+00:05:22.640 --> 00:05:29.040
+Ela é útil não só para modelos de regressão polinomial, como para muitos outros modelos que a gente vai aprendendo daqui para frente.
+
+38
+00:05:29.040 --> 00:05:38.080
+Então, guardem esse conceito, não se atenham tanto à técnica em si, mas mais ao conceito, porque ele vai ser muito importante, vai estar sempre com vocês, usando o Machine Learning para problemas reais.
+
+39
+00:05:38.080 --> 00:05:40.560
+Espero que tenham entendido esse conceito até agora.
+
+40
+00:05:40.560 --> 00:05:45.600
+Se ficou alguma dúvida aqui, ele é bem importante, conceito de viés, variância do modelo.
+
+41
+00:05:45.600 --> 00:05:52.960
+Não aumentem a complexidade do modelo de forma desnecessária, mas também não deixem o modelo simples demais, para ele não conseguir pegar a essência dos dados.
+
+42
+00:05:52.960 --> 00:05:58.320
+Um bom modelo é quando a gente consegue encontrar um ponto central, um equilíbrio entre essas duas coisas.
+
+43
+00:05:58.320 --> 00:06:00.320
+Forte abraço e até a próxima aula.
+

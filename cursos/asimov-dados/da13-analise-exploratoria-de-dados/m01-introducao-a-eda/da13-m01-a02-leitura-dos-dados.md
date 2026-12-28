@@ -1,0 +1,47 @@
+---
+tipo: aula
+curso: "Analista de Dados"
+disciplina: "Análise Exploratória de Dados"
+modulo: "Introdução à EDA"
+aula: 2
+titulo: "Leitura dos dados"
+duracao: "08:23"
+status: transcrita
+conteudo_id: 1433
+video_id: "7a03f227-00fc-4969-bb83-c47df1686429"
+temas: []
+---
+
+# Leitura dos dados
+
+[Analista de Dados](../../00-analista-de-dados.md) › [Análise Exploratória de Dados](../da13-analise-exploratoria-de-dados.md) › [Introdução à EDA](da13-m01-introducao-a-eda.md)
+
+← [O que é EDA?](../m01-introducao-a-eda/da13-m01-a01-o-que-e-eda.md) · [Entendendo a tabela](../m01-introducao-a-eda/da13-m01-a03-entendendo-a-tabela.md) →
+
+Material: <https://drive.google.com/file/d/1Pq6xt_RCj5owErY0lZluiJ_GpFaeBR1w/view?usp=sharing>
+
+## Transcrição
+
+**[00:00]** Bom, para começar, vamos entender então os dados com que a gente vai trabalhar em todo esse curso. Os dados que a gente vai utilizar são dessa pesquisa de 2022 do Stack Overflow. É um site bastante conhecido. Imagino que muitos de vocês já conheçam, né? É um site de perguntas e respostas que é muito utilizado dentro da área de programação. E como tem muito esse público, esse perfil de gente que sabe programar, que está com alguma dúvida e tal, eles fazem essa pesquisa anual, onde a gente consegue ter alguns insights, algumas ideias de quem são as pessoas que estão programando, como é que elas estão progredindo na carreira. É mais ou menos esse tipo de dado que a gente vai analisar. Então, se a gente entrar aqui no site deles e descer um pouquinho, a gente vai ver que eles já trazem algumas análises, as análises que eles mesmos fazem. Então, entre as pessoas que responderam, qual o nível de educação delas, se a gente descer um pouco mais, a forma com que as pessoas costumam aprender a programar.
+
+**[00:53]** Então, tem recursos online, se aprenderam a programar no colégio, por exemplo, se aprenderam a programar com amigos, a partir de livros. Enfim, tem bastante dados aqui, mas eles também disponibilizam esses dados para download, já vai estar tudo no material de aula de vocês. E é esses dados, então, que a gente vai usar para trabalhar nesse curso. Então, aqui dentro, eu já abri um Jupyter, já tenho um notebook aqui, tem uma pastinha, então, com os materiais de aula. E aqui dentro, vocês vão encontrar alguns arquivos CSV, são esses arquivos, então, que a gente vai usar para analisar e para começar a explorar. Então, a gente vai começar, como sempre, importando pandas. Então, importo pandas.spd. E vamos ler o arquivo CSV que vai estar, então, dentro da pasta aqui, a pasta materiais de aula, barra survey, deixa eu ver se eu consigo pegar aqui, results public.csv, esse arquivo aqui.
+
+**[01:54]** Vamos dar uma olhada nele. Ou melhor, aqui a gente vai ter carregado, a gente precisa, então, usar o ADF de novo para olhar esses dados. Dá para ver que assim que os dados foram carregados e esse response ID aqui, a primeira coluna que vocês estão vendo, ele já, na verdade, ele serve como índice, o ID de cada uma das respostas das pessoas que participaram desse questionário. Dá para ver aqui embaixo também que ele já é listo, a gente tem 73 mil respostas, 73 mil linhas e 79 colunas. Vamos modificar aqui em cima só para utilizar esse response ID como sendo o próprio índice, só para não ficar esse índice aqui duplicado, fica assim, uma numeração aqui e uma aqui do lado. Na realidade, esse response ID já serve como índice. Então, vou utilizar aqui index call igual a response ID. Dessa forma, já deve ler os dados como sendo, o índice já cai aqui assim, como sendo essa coluna response ID.
+
+**[02:47]** Beleza, carregamos os dados. Bom, outra coisa que vocês estão vendo aqui assim, é que a gente tem várias dessas colunas aqui assim, a gente pode até no math.columns, para a gente olhar o nome dessas colunas. Como eu comentei antes, a gente tem 79 colunas diferentes e cada uma delas é uma pergunta diferente que foi feita no questionário. Então, a gente tem que, em primeiro lugar, entender o que que significam essas colunas, porque senão a gente tem aqui algumas coisas, algumas palavras, computotal. Algumas a gente pode até chutar mais ou menos o que significa, language want to work with, língua que quer trabalhar com. Bom, essa daqui assim eu imagino que seja línguas, linguagens que as pessoas queiram trabalhar dentro de programação. Mas nem todas estão muito claras. Então, o que que acontece? O próprio Stack Overflow disponibiliza um segundo arquivo chamado Survey Result Schemas, e nesse arquivo a gente consegue ter uma relação de qual foi a pergunta exata que foi feita, que corresponde a cada uma dessas colunas.
+
+**[03:43]** Vamos dar uma olhada nesse arquivo para a gente entender um pouco mais os dados com que a gente está trabalhando. Então, eu só fechei aqui o output para não ficar ocupando esse espaço aqui. Bom, então aqui a gente tem um segundo DataFrame que a gente pode carregar. O DataFrame tem perguntas. Eu vou só copiar o código que eu tinha colocado aqui em cima. A gente só vai precisar adaptar os nomes aqui. Não é mais public agora esse schema. E a coluna de índices, na verdade, existe uma coluna desses dados, já vou falar aqui para vocês, é esse QID, que é o ID de cada uma das perguntas, da mesma forma como tinha no outro DataFrame. Então, se a gente olhar esse DataFrame de perguntas, a gente vai ver aqui o ID que eles tinham internamente, o Stack Overflow definiu de cada uma das perguntas. O nome da pergunta, isso daqui é o que corresponde a cada uma das colunas do nosso DataFrame, então é uma parte importante.
+
+**[04:29]** E aqui na coluna Question é exatamente o texto da pergunta, e aqui a gente consegue descobrir o que cada uma delas significa. Então, vamos printar isso na tela só para a gente ver cada uma dessas questões. Vou fazer um loop bem simples para cada nome e descrição, num zip do DataFrame perguntas-que-name. Vou fechar aqui do lado. Perguntas-question. Eu vou pedir simplesmente... Mas eu quero, na verdade, printar aqui o nome, vou botar uma setinha aqui no meio, e a descrição de cada uma das perguntas.
+
+**[05:14]** Então, na hora que a gente executa esse código, a gente pode descer aqui para o meio, eu dei um pouco de zoom só para a gente conseguir enxergar um pouco melhor, e a gente vê aqui o nome de cada uma das perguntas, que são as colunas lá do nosso DataFrame, e tem do lado a descrição da pergunta. Então, a pergunta que foi feita para cada uma das pessoas que fez o questionário. Então, por exemplo, org-size é a pergunta que foi feita, que está em inglês, mas é aproximadamente quantas pessoas estão empregadas na sua empresa ou organização em que você trabalha. Então, é uma ideia de número de funcionários de cada uma das pessoas que foi entrevistada. E assim por diante, aparece para todas as perguntas aqui. Só um pequeno detalhe, vocês vão reparar que aqui no meio aparece às vezes alguns pedaços de HTML. Isso é porque as perguntas, algumas delas eram parte lá do próprio site do Stack Overflow, então ficou um HTML meio confuso.
+
+**[06:06]** A gente vai tentar limpar aqui assim só para a gente conseguir entender um pouco melhor, para visualizar um pouco melhor. Isso daqui não é necessariamente material do curso de EDA em si, mas só para a gente conseguir realmente entender os dados que a gente tem, eu vou fazer um pequeno código aqui assim para a gente conseguir limpar esse HTML. Então, eu vou importar o RE do regex e vou criar uma função chamada removeHTML, que essa função aqui vai fazer é procurar por um padrão, eu vou chamar isso como re.compile. Não precisa se preocupar com isso, se vocês não conhecerem o modo RE, é de regex, são umas regrinhas para procurar alguns padrões em texto, mas não é o foco do curso, então eu vou simplesmente colocar aqui para a gente ver o que acontece.
+
+**[06:52]** Então aqui é a funçãozinha que eu escrevi para extrair o HTML, ou só extrair o texto na realidade dentro de uma string com HTML, e eu vou mostrar para vocês aqui ela funcionando, eu vou só copiar esse string aqui com HTML, se a gente pedir para printar ele, vocês vão ver que aparece com todos esses divs, essas tagzinhas aqui, e na hora que a gente printa agora ele, após passar na função, a gente pega só o texto. Então agora é só a gente repetir aquele mesmo loop que a gente fez ali em cima, esse daqui, pode repetir aqui embaixo, e agora passando sim o removeHTML para dentro dessa...
+
+**[07:37]** melhor, passando a descrição das perguntas para dentro da função removeHTML. Então aqui assim fica um pouquinho, só para ter um pouquinho mais claro aqui as informações, mas aparece aqui assim agora cada uma das perguntas, e o enunciado de cada uma das perguntas do lado, vocês vão ver que existem algumas perguntas que tem nesse esquema, que na verdade é só o cabeçalho de cada uma das sessões, tinha aqui a sessão S3, aí tem uma descrição das próximas perguntas que vão vir, é isso que significa isso dentro dos nossos dados, então é interessante. O que a gente gostaria mais de saber, o que é importante, é ver quais são os nomes de colunas aqui, quais as perguntas correspondentes e saber com o que a gente está trabalhando nos próximos vídeos. Então é isso aí, começamos já a olhar e entender um pouco o conjunto de dados com que a gente está trabalhando.
+
+---
+
+← [O que é EDA?](../m01-introducao-a-eda/da13-m01-a01-o-que-e-eda.md) · [Entendendo a tabela](../m01-introducao-a-eda/da13-m01-a03-entendendo-a-tabela.md) →

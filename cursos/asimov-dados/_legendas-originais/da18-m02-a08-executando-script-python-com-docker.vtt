@@ -1,0 +1,946 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:10.760
+Olá, muito bem-vindos à nossa aula e agora vamos executar um script Python utilizando volumes e o docker.
+
+2
+00:00:10.760 --> 00:00:19.059
+O volume que a gente vai usar vai ser um volume Bindemount, que é aquele que você tem acesso ao container a partir do host,
+
+3
+00:00:19.059 --> 00:00:26.299
+ou seja, uma pasta compartilhada entre o host e o container. E essa pasta compartilhada vai ser a pasta dos scripts.
+
+4
+00:00:26.299 --> 00:00:33.000
+Então vamos começar fazendo um pull aqui no terminal da imagem do Python, mas antes eu queria fazer uma coisa diferente,
+
+5
+00:00:33.000 --> 00:00:36.799
+que em vez de só puxar a imagem eu queria mostrar pra vocês de onde ela vem.
+
+6
+00:00:36.799 --> 00:00:45.799
+Então no docker hub, se você fizer uma busca por Python, você vai ver que vai aparecer um monte de coisa.
+
+7
+00:00:45.799 --> 00:00:54.000
+O que você está interessado é esse docker official images. Tem esse verdinho aqui que significa uma imagem oficial.
+
+8
+00:00:54.000 --> 00:01:03.500
+Se você botar nas informações de uma imagem oficial diz que docker official images, uma imagem oficial do docker, são imagens, digamos assim, verificadas.
+
+9
+00:01:03.500 --> 00:01:10.500
+Então, para resumir, vamos clicar aqui, na ação de confiança, e aí você tem um monte de imagens.
+
+10
+00:01:10.500 --> 00:01:22.500
+Essas imagens são muito baseadas em distribuições Linux. Aí tem distribuições como Debian, que aí esse Busai, Bookworm é baseado no Debian.
+
+11
+00:01:23.500 --> 00:01:26.500
+Eu não lembro se tem Ubuntu, mas eu sei que tem Alpine.
+
+12
+00:01:26.500 --> 00:01:33.500
+Eu não gosto de usar o Alpine para desenvolvimento Python, propriamente dito, mas para outras linguagens, dependendo da linguagem sim.
+
+13
+00:01:33.500 --> 00:01:45.500
+Porque o Alpine é bem leve, mas quando você vai desenvolver uma aplicação Python mais séria, você acaba tendo que instalar um monte de dependências que não estão presentes no momento.
+
+14
+00:01:45.500 --> 00:01:50.500
+Principalmente essas aplicações de inteligência artificial, é um pouco mais complicado com o Alpine.
+
+15
+00:01:50.500 --> 00:01:57.000
+Dá para fazer tranquilamente, mas eu acho que distribuições como Ubuntu ou Debian é a coisa mais tranquila.
+
+16
+00:01:57.000 --> 00:02:03.500
+Então, o que a gente vai escolher vai ser a 3.13.5, que é a versão do Python.
+
+17
+00:02:03.500 --> 00:02:08.000
+No host aqui, eu nem sei se eu tenho um Python instalado, deixa eu olhar aqui.
+
+18
+00:02:09.000 --> 00:02:21.000
+Ah, no host eu tenho 3.12.3, então qualquer coisa que acontecer com 3.13.5 vai ser devido ao container.
+
+19
+00:02:21.000 --> 00:02:30.500
+Então, se eu clicar aqui, ele vai abrir para mim um Dockerfile que ele utilizou para criar essa imagem que eu vou baixar do registro do Docker Hub.
+
+20
+00:02:30.500 --> 00:02:35.500
+Essa imagem, eu não pretendo que você entenda tudo que está aqui, é bem complexo.
+
+21
+00:02:35.500 --> 00:02:39.500
+Só que no final é a parte interessante, que é o cmd.
+
+22
+00:02:39.500 --> 00:02:51.500
+Lembra que o cmd é, se eu chamar o container com essa imagem, o cmd vai ser o comando que vai ser executado se eu não passar um comando para o container executar.
+
+23
+00:02:51.500 --> 00:02:56.500
+Então, se eu não passar o comando para o container executar, ele vai executar o Python 3 por padrão.
+
+24
+00:02:56.500 --> 00:03:01.500
+Então, a gente sabe se passar nada para ele, ele vai executar o Python 3.
+
+25
+00:03:01.500 --> 00:03:04.500
+Então, vamos fazer o pull dessa imagem, vamos chamar essa imagem.
+
+26
+00:03:04.500 --> 00:03:06.500
+Então, como é que a gente faz isso?
+
+27
+00:03:06.500 --> 00:03:10.500
+O nome da imagem é Python, aí tem esses tags aqui.
+
+28
+00:03:10.500 --> 00:03:20.500
+Então, vai ser o nome da imagem e o tag que vai ser Python 3.13.5, que é a versão do Python.
+
+29
+00:03:20.500 --> 00:03:23.500
+E o bookworm, que é uma versão do Debian.
+
+30
+00:03:23.500 --> 00:03:25.500
+O Debian tem várias versões.
+
+31
+00:03:25.500 --> 00:03:29.500
+As ativas hoje são a bookworm e a bullseye.
+
+32
+00:03:29.500 --> 00:03:33.500
+A bookworm é a mais recente do Debian estável.
+
+33
+00:03:33.500 --> 00:03:36.500
+Estável, é o que você tem que usar para desenvolvimento.
+
+34
+00:03:36.500 --> 00:03:37.500
+Vamos lá.
+
+35
+00:03:37.500 --> 00:03:39.500
+Então, vamos fazer o docker pull.
+
+36
+00:03:39.500 --> 00:03:42.500
+O docker pull é o download da imagem.
+
+37
+00:03:42.500 --> 00:03:49.500
+Aí bota Python 2.13.5, não é isso?
+
+38
+00:03:49.500 --> 00:03:52.500
+Traço bookworm.
+
+39
+00:03:52.500 --> 00:03:55.500
+Se eu só conferir aqui no navegador.
+
+40
+00:03:55.500 --> 00:03:58.500
+Isso, isso aqui é a tag, a tag vem depois.
+
+41
+00:03:58.500 --> 00:03:59.500
+Vamos executar.
+
+42
+00:03:59.500 --> 00:04:07.500
+Ele vai levar um pouquinho de tempo para baixar, porque as imagens do docker para Debian
+
+43
+00:04:07.500 --> 00:04:12.500
+e derivados dele com o Ubuntu e por aí vai, elas são um pouquinho mais pesadas.
+
+44
+00:04:12.500 --> 00:04:16.500
+O Alpine, se eu não me engano, tinha ficado em torno de 15 MB.
+
+45
+00:04:16.500 --> 00:04:19.500
+Bom, ele terminou, demorou um bocadinho.
+
+46
+00:04:19.500 --> 00:04:22.500
+Então, vamos verificar se essa imagem baixou mesmo.
+
+47
+00:04:22.500 --> 00:04:25.500
+Vamos botar docker images.
+
+48
+00:04:25.500 --> 00:04:34.500
+E aqui está a imagem do Python com a versão dada por essa tag, que é 3.13.5,
+
+49
+00:04:34.500 --> 00:04:40.500
+utilizando a distribuição Debian bookworm, que é uma distribuição estável mais recente.
+
+50
+00:04:40.500 --> 00:04:41.500
+Olha a diferença da imagem.
+
+51
+00:04:41.500 --> 00:04:46.500
+1.02 GB para aquela do Alpine que é só de 15 MB.
+
+52
+00:04:46.500 --> 00:04:48.500
+Então, você vê a diferença.
+
+53
+00:04:48.500 --> 00:04:55.500
+E as distribuições baseadas no Debian, as imagens baseadas no Debian, elas são mais completas.
+
+54
+00:04:55.500 --> 00:04:58.500
+Então, tem muito mais coisas já instaladas.
+
+55
+00:04:58.500 --> 00:05:01.500
+Então, se você vai rodar alguma coisa mais complexa em Python,
+
+56
+00:05:01.500 --> 00:05:06.500
+você não precisa ter um apt-get, digamos assim, muito grande de instalação de um monte de dependências
+
+57
+00:05:06.500 --> 00:05:10.500
+que você tem que testar várias vezes até saber quais instalar.
+
+58
+00:05:10.500 --> 00:05:14.500
+Então, ele é mais completo, mas também é mais pesado.
+
+59
+00:05:14.500 --> 00:05:16.500
+É uma imagem um pouco mais pesada.
+
+60
+00:05:16.500 --> 00:05:17.500
+Tem mais coisas para baixar.
+
+61
+00:05:17.500 --> 00:05:21.500
+Ok. Então, agora a gente vai criar um container a partir dessa imagem rodando.
+
+62
+00:05:21.500 --> 00:05:23.500
+Então, vamos botar aqui o comando do docker run.
+
+63
+00:05:23.500 --> 00:05:26.500
+Então, vai ser docker run.
+
+64
+00:05:26.500 --> 00:05:30.500
+Docker. Não é dooker, não. É docker run.
+
+65
+00:05:30.500 --> 00:05:32.500
+Menos D e T.
+
+66
+00:05:32.500 --> 00:05:36.500
+O D é a taxa. Interativo, terminal.
+
+67
+00:05:36.500 --> 00:05:38.500
+D é a taxa porque ele vai ficar em background.
+
+68
+00:05:38.500 --> 00:05:42.500
+Não vou poder terminar com o Ctrl C. Vai ser com o docker stop.
+
+69
+00:05:42.500 --> 00:05:49.500
+O nome do container vai ser Python test.
+
+70
+00:05:49.500 --> 00:05:52.500
+A imagem, que é Python.
+
+71
+00:05:52.500 --> 00:05:56.500
+Se eu botar só Python, eu acho que apertando o Tab ele vai completar para mim.
+
+72
+00:05:56.500 --> 00:05:57.500
+Vai. Completou.
+
+73
+00:05:57.500 --> 00:05:59.500
+E depois o comando que eu quero que execute.
+
+74
+00:05:59.500 --> 00:06:02.500
+Se eu não fizer nada, ele vai rodar e vai rodar o Python para mim.
+
+75
+00:06:02.500 --> 00:06:06.500
+Mas eu estou afim de rodar o tail.
+
+76
+00:06:07.500 --> 00:06:13.500
+Da mesma maneira que a gente fez em outra aula.
+
+77
+00:06:13.500 --> 00:06:15.500
+Ok. Criou o container.
+
+78
+00:06:15.500 --> 00:06:18.500
+Então, vamos observar se o container está rodando.
+
+79
+00:06:18.500 --> 00:06:20.500
+Está rodando. Está aqui.
+
+80
+00:06:20.500 --> 00:06:22.500
+O nome docker test.
+
+81
+00:06:22.500 --> 00:06:24.500
+O comando é esse. Quer dizer, não está fazendo nada esse container.
+
+82
+00:06:24.500 --> 00:06:26.500
+Não espero que ele faça nada agora.
+
+83
+00:06:26.500 --> 00:06:29.500
+E a gente agora, tendo esse container rodando, vamos fazer o seguinte.
+
+84
+00:06:29.500 --> 00:06:33.500
+Vamos entrar no container com o docker exec.
+
+85
+00:06:33.500 --> 00:06:39.500
+E aí eu vou ver se a versão que está dentro do container é diferente da versão que está fora do container.
+
+86
+00:06:39.500 --> 00:06:41.500
+Fora do container a gente já sabe.
+
+87
+00:06:41.500 --> 00:06:46.500
+Python menos menos version para a gente saber a versão do Python dentro.
+
+88
+00:06:46.500 --> 00:06:48.500
+Não. Fora do container.
+
+89
+00:06:48.500 --> 00:06:50.500
+Python 3, aliás.
+
+90
+00:06:50.500 --> 00:06:52.500
+3.12.3
+
+91
+00:06:52.500 --> 00:06:54.500
+E agora dentro do container.
+
+92
+00:06:54.500 --> 00:06:58.500
+Docker exec menos it.
+
+93
+00:06:58.500 --> 00:07:01.500
+O nome do container.
+
+94
+00:07:01.500 --> 00:07:03.500
+Que é python test.
+
+95
+00:07:03.500 --> 00:07:05.500
+Apertei tab e ele completou para mim.
+
+96
+00:07:05.500 --> 00:07:07.500
+E o comando que eu quero que execute dentro do container.
+
+97
+00:07:07.500 --> 00:07:11.500
+Eu quero que execute o bash porque eu vou investigar o que está acontecendo lá dentro do container.
+
+98
+00:07:11.500 --> 00:07:14.500
+Ok. Então no container eu vou perguntar qual é a versão do Python.
+
+99
+00:07:14.500 --> 00:07:16.500
+Python menos menos version.
+
+100
+00:07:16.500 --> 00:07:19.500
+É a 3.3.15.
+
+101
+00:07:19.500 --> 00:07:21.500
+Se eu executar python.
+
+102
+00:07:21.500 --> 00:07:24.500
+E aparece 3.3.15.
+
+103
+00:07:24.500 --> 00:07:27.500
+Então realmente é a versão do Python.
+
+104
+00:07:27.500 --> 00:07:30.500
+Diferente da versão do sistema, do host.
+
+105
+00:07:30.500 --> 00:07:33.500
+Então a gente pode sair agora com o ctrl d.
+
+106
+00:07:33.500 --> 00:07:35.500
+Do caso do editor Python.
+
+107
+00:07:35.500 --> 00:07:37.500
+Desculpe. Do interpretador Python.
+
+108
+00:07:37.500 --> 00:07:40.500
+E do container também pode ser com o ctrl d.
+
+109
+00:07:40.500 --> 00:07:42.500
+Agora a gente está de volta ao host.
+
+110
+00:07:42.500 --> 00:07:44.500
+Bom, agora eu vou remover esse container.
+
+111
+00:07:44.500 --> 00:07:46.500
+Lembrando que ele está executando.
+
+112
+00:07:46.500 --> 00:07:48.500
+Docker ps.
+
+113
+00:07:48.500 --> 00:07:51.500
+Então para remover um container que está executando.
+
+114
+00:07:51.500 --> 00:07:55.500
+Eu não posso botar só docker rm e o nome do container não.
+
+115
+00:07:55.500 --> 00:07:57.500
+Python test.
+
+116
+00:07:57.500 --> 00:08:00.500
+Porque ele vai dizer que eu tenho que parar ele.
+
+117
+00:08:00.500 --> 00:08:03.500
+Então para isso, para forçar ele parar sozinho.
+
+118
+00:08:03.500 --> 00:08:05.500
+Eu boto o menos f.
+
+119
+00:08:05.500 --> 00:08:08.500
+E se eu tentar de novo com docker ps verificar se ele está executando.
+
+120
+00:08:08.500 --> 00:08:09.500
+Não está executando.
+
+121
+00:08:09.500 --> 00:08:12.500
+Se eu botar docker ps menos a para ver todos os containers.
+
+122
+00:08:12.500 --> 00:08:15.500
+A gente vai ver que esse container até foi removido.
+
+123
+00:08:15.500 --> 00:08:18.500
+Ainda tem um container aqui do opine zero.
+
+124
+00:08:18.500 --> 00:08:21.500
+Mas o do Python test realmente foi removido.
+
+125
+00:08:21.500 --> 00:08:23.500
+Parou antes disso.
+
+126
+00:08:23.500 --> 00:08:24.500
+O menos f garantiu.
+
+127
+00:08:24.500 --> 00:08:27.500
+Quando a gente fez docker rm menos f garantiu que ele parou.
+
+128
+00:08:27.500 --> 00:08:28.500
+E depois foi removido.
+
+129
+00:08:28.500 --> 00:08:29.500
+Beleza.
+
+130
+00:08:29.500 --> 00:08:31.500
+Agora vamos passar para a nova fase aqui da nossa aula.
+
+131
+00:08:31.500 --> 00:08:34.500
+Que a gente vai preparar tudo para escrever um script Python.
+
+132
+00:08:34.500 --> 00:08:38.500
+E pedir para o container acessar uma pasta do host.
+
+133
+00:08:38.500 --> 00:08:39.500
+Através de volumes.
+
+134
+00:08:39.500 --> 00:08:41.500
+Do bindemount.
+
+135
+00:08:41.500 --> 00:08:42.500
+Volumes do tipo bindemount.
+
+136
+00:08:42.500 --> 00:08:44.500
+E executar esse script para a gente.
+
+137
+00:08:44.500 --> 00:08:45.500
+Então vamos fazer isso.
+
+138
+00:08:45.500 --> 00:08:49.500
+Primeiro eu vou criar uma pasta chamada scripts.
+
+139
+00:08:49.500 --> 00:08:51.500
+Eu vou criar isso na minha pasta home.
+
+140
+00:08:51.500 --> 00:08:53.500
+Vou botar aqui roaming.
+
+141
+00:08:53.500 --> 00:08:57.500
+Para ser independente de quem é o usuário.
+
+142
+00:08:57.500 --> 00:08:59.500
+Porque se for daniel barrombo daniel.
+
+143
+00:08:59.500 --> 00:09:01.500
+Se for jose barrombo jose.
+
+144
+00:09:01.500 --> 00:09:04.500
+Ele criou a pasta scripts.
+
+145
+00:09:04.500 --> 00:09:05.500
+Ela está vazia.
+
+146
+00:09:07.500 --> 00:09:09.500
+Eu posso editar um script lá dentro.
+
+147
+00:09:09.500 --> 00:09:11.500
+Então eu vou botar aqui micro ou micro.
+
+148
+00:09:11.500 --> 00:09:12.500
+Scripts.
+
+149
+00:09:12.500 --> 00:09:16.500
+E eu vou chamar o arquivo python de script.py.
+
+150
+00:09:16.500 --> 00:09:17.500
+.py
+
+151
+00:09:17.500 --> 00:09:20.500
+Esse script a gente quer chamar ele diretamente.
+
+152
+00:09:20.500 --> 00:09:22.500
+Ele não vai chamar python em script.
+
+153
+00:09:22.500 --> 00:09:25.500
+Então para isso a gente tem que avisar ao bash.
+
+154
+00:09:25.500 --> 00:09:28.500
+Que vai estar lá dentro executando isso tudo.
+
+155
+00:09:28.500 --> 00:09:29.500
+Quem é o python.
+
+156
+00:09:29.500 --> 00:09:31.500
+Então para isso a gente vai fazer o seguinte.
+
+157
+00:09:31.500 --> 00:09:34.500
+A gente vai fazer um negócio chamado shibang.
+
+158
+00:09:34.500 --> 00:09:38.500
+Que é esse hashtag exclamação.
+
+159
+00:09:38.500 --> 00:09:42.500
+Aí o caminho para executar o chamado env.
+
+160
+00:09:42.500 --> 00:09:45.500
+Ele entende qual o ambiente do sistema.
+
+161
+00:09:45.500 --> 00:09:47.500
+Então ele sabe achar os executáveis.
+
+162
+00:09:47.500 --> 00:09:50.500
+Então eu vou chamar o executável do python 3.
+
+163
+00:09:50.500 --> 00:09:51.500
+Que vai estar instalado.
+
+164
+00:09:51.500 --> 00:09:53.500
+E o resto das linhas.
+
+165
+00:09:53.500 --> 00:09:55.500
+Ele vai passar para o interpretador do python 3.
+
+166
+00:09:55.500 --> 00:09:57.500
+Essa primeira linha do shibang é para marcar.
+
+167
+00:09:57.500 --> 00:09:59.500
+Eu quero que esse script seja executado.
+
+168
+00:10:00.000 --> 00:10:09.440
+Agora vou fazer a importação do módulo sys, porque eu quero imprimir na tela a versão atual do Python.
+
+169
+00:10:09.440 --> 00:10:17.760
+Vou ter um print, um script bem simples para testes. Vai ter a fstring, executando o script Python,
+
+170
+00:10:17.760 --> 00:10:26.879
+versão, vou colocar entre chaves sys.version que vai ter a versão do Python atual.
+
+171
+00:10:27.440 --> 00:10:33.919
+Vou usar o ctrl s para salvar, o ctrl q para sair. Você pode usar outro editor se você se sentir mais confortável.
+
+172
+00:10:33.919 --> 00:10:40.240
+Eu vou executar esse script fora, não, eu não preciso passar o Python. Eu posso fazer assim,
+
+173
+00:10:42.240 --> 00:10:50.880
+ele vai executar, é Python 3, ele vai executar o Python 3.12, mas eu quero que ele fique independente
+
+174
+00:10:50.880 --> 00:10:56.400
+de eu passar o interpretador Python. Eu quero que ele pegue a partir do shebang. Como é que eu faço
+
+175
+00:10:56.480 --> 00:11:02.720
+isso? Eu mudo o modo desse script para executável. Antes disso, vamos ver o que é que tem na parte
+
+176
+00:11:02.720 --> 00:11:11.599
+de scripts. ls-l. Você vai ver que não tem um x aqui, então ele não executa. Eu não posso
+
+177
+00:11:11.599 --> 00:11:24.639
+simplesmente passar scripts, e script py. Ele disse que permissão negada, então para isso eu vou
+
+178
+00:11:24.639 --> 00:11:32.959
+chamar o chmod mais x, aí ele muda para executável. Então quando eu fizer o ls-l, muda a cor,
+
+179
+00:11:32.959 --> 00:11:39.440
+mas não se prenda a cor, porque depende muito do terminal. Olha isso aqui, x, ele é executável.
+
+180
+00:11:39.440 --> 00:11:48.959
+Ok, então agora eu posso pegar o script e chamar ele diretamente. Quando você chama diretamente,
+
+181
+00:11:49.199 --> 00:11:56.720
+o bash vai olhar a primeira linha do script e vai perguntar onde é que está o local que eu preciso
+
+182
+00:11:56.720 --> 00:12:02.160
+executar esse script, o interpretador no caso. Aí aquela primeira linha está dizendo assim,
+
+183
+00:12:02.160 --> 00:12:09.039
+use o comando env para achar o Python 3. Aí ele vai achar o Python 3 e vai passar o restante
+
+184
+00:12:09.039 --> 00:12:14.720
+das linhas para o Python 3. Então vamos ver se funciona. Ok, executou. Executando o script no
+
+185
+00:12:14.800 --> 00:12:22.880
+Python 3.2.3, 3.12.3. Só que eu quero executar isso, na verdade, dentro do container. Então eu
+
+186
+00:12:22.880 --> 00:12:30.240
+vou ter que chamar o docker run, passar um volume para ele que monte uma pasta dentro do container
+
+187
+00:12:30.240 --> 00:12:38.399
+com a pasta fora do container no host. Esse tipo de volume é aquele volume bind mount, esse tipo de
+
+188
+00:12:38.399 --> 00:12:46.320
+volume. Então vamos fazer isso agora. Nós vamos fazer um docker run. Eu vou passar o menos menos
+
+189
+00:12:46.320 --> 00:12:52.800
+rm para que quando ele termine de executar, ele remova o container. Eu não vou precisar fazer o
+
+190
+00:12:52.800 --> 00:13:01.919
+docker rm como eu fiz antes. Eu vou criar um volume do tipo bind mount que vai ter o diretório que está
+
+191
+00:13:02.000 --> 00:13:08.399
+na minha máquina, no host, no caso, na pasta do Daniel. Então, home. Você pode botar assim também,
+
+192
+00:13:08.399 --> 00:13:17.839
+poderia ser barra home, barra, aí o nome do seu usuário, meu Daniel, scripts, tá certo? Mas aí
+
+193
+00:13:17.839 --> 00:13:24.000
+para ficar independente, se você criou o script dentro da sua pasta home, eu vou colocar assim,
+
+194
+00:13:24.000 --> 00:13:30.240
+que é para qualquer usuário. Vai funcionar para você do mesmo jeito que está funcionando para mim.
+
+195
+00:13:30.320 --> 00:13:36.960
+Então essa pasta, eu vou colocar ela dentro da pasta mnt do container, barra mnt dentro do container,
+
+196
+00:13:36.960 --> 00:13:43.199
+porque eu sei que dentro da distribuição Linux tem essa pasta lá. E aí, como eu estou rodando um
+
+197
+00:13:43.199 --> 00:13:47.919
+container, eu preciso da imagem, então vou botar aqui a imagem do Python. Eu só apertei a letra p
+
+198
+00:13:47.919 --> 00:13:54.559
+praticamente e o tab, ele completou para mim. E agora o que eu vou rodar? Eu tinha rodado antes
+
+199
+00:13:54.559 --> 00:14:00.720
+com tail menos f, né? Se eu não passar nada, vai rodar o Python. Só que agora eu vou passar o caminho
+
+200
+00:14:00.720 --> 00:14:06.960
+para o meu script dentro do container. Veja, fora do container, ele está em home scripts. Só que eu
+
+201
+00:14:06.960 --> 00:14:14.240
+estou dizendo que home scripts, agora dentro do container, ela é a pasta barra mnt. Então, em vez
+
+202
+00:14:14.240 --> 00:14:27.200
+de eu botar home scripts script.py, eu vou botar mnt script.py, que esse script é exatamente o script
+
+203
+00:14:27.200 --> 00:14:34.320
+que vai estar montado dentro do container, tá certo? Então vamos lá executar. E ele executou e apareceu aqui
+
+204
+00:14:34.320 --> 00:14:41.279
+que ele usou o Python 3.13.5. Essa é uma maneira de a gente fazer, executar o script Python.
+
+205
+00:14:41.279 --> 00:14:47.600
+Isso é interessante para você, por exemplo, você tem um script que você fez na versão 3.12 e você quer verificar
+
+206
+00:14:47.600 --> 00:14:56.320
+se esse script funciona na versão 3.13 ou na que vai sair já já, que é a 3.14. Se a gente olhar aqui, já está na
+
+207
+00:14:56.320 --> 00:15:04.559
+beta 3, né? Então já já vai estar na oficial, a versão oficial estável. E aí você quer testar, por exemplo,
+
+208
+00:15:04.559 --> 00:15:14.880
+se eu quisesse testar na 3.14.0 beta 3, bastaria para isso eu passar essa imagem aqui, tá? E ele vai baixar
+
+209
+00:15:14.880 --> 00:15:21.119
+da internet, né? Baixar da internet e rodar. Vamos ver se a gente consegue fazer isso agora. Então em vez de ser
+
+210
+00:15:21.119 --> 00:15:28.160
+essa daqui, vai ser a 3.0, eu acho que eu vou ter que fazer o pull antes, mas vamos tentar fazer o run.
+
+211
+00:15:28.160 --> 00:15:41.359
+3.14.0 beta 3, 0B3, né? 14.0B3. Eu acho que ele vai baixar da internet direto. É 0B3 bookworm. Vamos lá.
+
+212
+00:15:41.359 --> 00:15:47.279
+Ele vai demorar porque ele vai baixar, né? Uma parte já está aqui, algumas camadas, né? Ele já está aproveitando
+
+213
+00:15:47.279 --> 00:15:54.320
+algumas camadas. Então tem uma interseção de layers entre a 3.13 e a 3.14, provavelmente porque só muda
+
+214
+00:15:54.399 --> 00:16:00.079
+o interpretador Python em algumas coisas, muda tudo a distribuição. E ele já botou o resultado aqui, o seu script executor
+
+215
+00:16:00.079 --> 00:16:06.160
+da mesma maneira, só botou agora aqui a versão utilizada do Python a 3.14.0 beta 3, que é uma versão que ainda
+
+216
+00:16:06.160 --> 00:16:13.040
+nem está estável, né? Ok? Então a gente fica por aqui e na próxima aula, se eu não me engano, na próxima aula
+
+217
+00:16:13.040 --> 00:16:19.839
+a gente vai ver outro tipo de volume, que é um volume gerenciado pelo Docker. Até agora a gente tem visto
+
+218
+00:16:19.839 --> 00:16:25.440
+o volume que está sobre o nosso controle, porque é uma pasta nossa, do host, que a gente está exibindo
+
+219
+00:16:25.440 --> 00:16:33.119
+essa pasta com um nome diferente. No caso aqui, saiu de scripts para uma tal de MNT, né? Dentro do container.
+
+220
+00:16:33.119 --> 00:16:40.160
+Mas assim, a pasta scripts é nossa. Tudo que a gente fizer dentro dela vai ter um refleto direto dentro do container.
+
+221
+00:16:40.160 --> 00:16:47.040
+Esse tipo de volume é muito legal em desenvolvimento. Por exemplo, é o que acontece quando a gente desenvolve
+
+222
+00:16:47.040 --> 00:16:53.920
+com o Docker, junto com o VS Code, tá? Ele cria esse tipo de volume com o nosso código fonte.
+
+223
+00:16:53.920 --> 00:16:59.279
+Então a gente modifica o script e executa, modifica o script e executa, e ele usa esse tipo de volume.
+
+224
+00:16:59.279 --> 00:17:05.359
+Mas para quando você vai fazer um deploy, né? Em produção, esse tipo de volume não é legal. Por quê?
+
+225
+00:17:05.359 --> 00:17:13.359
+Esse volume, da maneira que eu estou montando a coisa toda, ele depende de uma pasta que está no host.
+
+226
+00:17:13.359 --> 00:17:18.160
+Então eu tenho que garantir que essa pasta no host execute, que ela exista, né?
+
+227
+00:17:18.160 --> 00:17:23.679
+A gente teve uma aula anterior, não sei se foi anterior, anterior ou da anterior, mas uma aula passada,
+
+228
+00:17:23.679 --> 00:17:30.640
+que tinha aquela história de fazer download de um arquivo simples, uma coisa simples, .txt, na pasta de downloads.
+
+229
+00:17:30.640 --> 00:17:37.679
+Aquela pasta de downloads teve que ser criada também. Por quê? Porque esse tipo de volume, ele depende ainda do host.
+
+230
+00:17:38.000 --> 00:17:44.000
+E o volume gerenciado, que a gente vai ver na próxima aula, é um volume que não depende do host.
+
+231
+00:17:44.000 --> 00:17:48.160
+Ele é totalmente independente. Então torna a coisa mais flexível.
+
+232
+00:17:48.160 --> 00:17:55.920
+E é o tipo de volume mais interessante quando você tem mais de um container que precisa acessar o volume.
+
+233
+00:17:55.920 --> 00:18:01.440
+Se tiver mais de um container que precisa acessar o volume, é melhor que seja um volume gerenciado, tá certo?
+
+234
+00:18:01.440 --> 00:18:02.959
+Fica bem melhor de se trabalhar.
+
+235
+00:18:02.959 --> 00:18:08.399
+Então a gente fica assim nessa aula e na próxima vamos ver esse tal de volume gerenciado pelo Docker.
+
+236
+00:18:08.399 --> 00:18:10.399
+Até mais.
+

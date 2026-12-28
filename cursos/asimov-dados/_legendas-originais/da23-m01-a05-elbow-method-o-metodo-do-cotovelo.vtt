@@ -1,0 +1,206 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.920
+E a última grande questão no mundo do K-Means é como é que a gente faz para encontrar um valor de K ideal?
+
+2
+00:00:05.920 --> 00:00:16.280
+Porque nos dados que a gente veio trabalhando até então, era muito fácil a gente simplesmente olhar para o conjunto e ver que aqui provavelmente devem ter 3 clusters, aqui devem ter 5, aqui devem ter 4.
+
+3
+00:00:16.280 --> 00:00:19.600
+Porque a gente tinha um conjunto de dados bem simples, com duas dimensões.
+
+4
+00:00:19.600 --> 00:00:26.480
+Só que na vida real isso não vai acontecer, a gente vai ter centenas, milhares às vezes, de dimensões e não vai ser possível fazer uma inspeção visual.
+
+5
+00:00:26.480 --> 00:00:36.520
+Então, para isso desenvolveu uma técnica matemática, onde a gente vai tentar encontrar o valor de K que me dê a melhor relação entre K e um termo que eu vou discutir com vocês chamado inércia.
+
+6
+00:00:36.520 --> 00:00:44.480
+O que é inércia? Vamos pegar o nosso conjunto de dados anterior aqui, vamos analisar os clusters que a gente formou. A gente tem aqui 4 clusters.
+
+7
+00:00:44.480 --> 00:00:51.880
+A inércia de cada um dos clusters vai ser o somatório quadrado de todas as distâncias dos pontos até o cluster.
+
+8
+00:00:51.880 --> 00:01:04.400
+Se a gente criasse um gráfico para isso, por exemplo, eu poderia plotar aqui a inércia, aqui no eixo Y, e eu poderia plotar o N, que seria o valor do K que eu estou testando.
+
+9
+00:01:04.400 --> 00:01:10.440
+Então, se eu coloco o N igual a 1, ou seja, um cluster para esses problemas, talvez não seja uma boa representação.
+
+10
+00:01:10.440 --> 00:01:15.560
+Poderia substituir aqui por esse cluster central, nesse ponto aqui, todos esses 4.
+
+11
+00:01:15.560 --> 00:01:21.440
+Teriam pontos muito distantes aqui dele, e o nosso valor de inércia ele seria aqui no alto.
+
+12
+00:01:21.440 --> 00:01:25.800
+Se eu crio, por exemplo, 2, talvez eu consiga uma redução da inércia.
+
+13
+00:01:25.800 --> 00:01:32.840
+Vai chegar um ponto de K ótimo, onde eu vou ter o que a gente chama de um cotovelo, entre aspas. É basicamente isso.
+
+14
+00:01:32.840 --> 00:01:40.560
+É um ponto ideal para o nosso conjunto de dados, onde a gente para de ter ganhos expressivos de queda de inércia.
+
+15
+00:01:40.560 --> 00:01:44.720
+Reparem que nesse ponto aqui a gente tem uma certa inflexão nos dados.
+
+16
+00:01:44.720 --> 00:01:51.720
+Esse é um ponto onde, se eu avançar muito além dali, eu não vou ter reduções expressivas no meu K,
+
+17
+00:01:51.720 --> 00:01:54.240
+e é um ponto que a gente vai considerar como um ponto ótimo.
+
+18
+00:01:54.240 --> 00:02:00.000
+Então, é este ponto de inflexão que a gente vai buscar no nosso método do cotovelo.
+
+19
+00:02:00.000 --> 00:02:06.640
+Então, essa técnica leva o nome de Elbow Method, e eu vou implementar com vocês ela agora para um outro conjunto de dados.
+
+20
+00:02:06.640 --> 00:02:13.960
+Então, eu copiei aqui uma outra função de MakeBlobs, que a gente já utilizou anteriormente, e criei alguns conjuntos de dados.
+
+21
+00:02:14.000 --> 00:02:20.560
+E agora, eu vou pegar esse meu conjunto de dados, vou fitar um modelo, da mesma forma como eu fiz anteriormente.
+
+22
+00:02:21.400 --> 00:02:26.920
+E esse nosso modelo, se eu pegar o meu K-means, eu posso acessar aqui o que a gente chama de inércia.
+
+23
+00:02:26.920 --> 00:02:32.560
+Ou seja, seria o somatório quadrado de todas as distâncias dos pontos até os seus centroides.
+
+24
+00:02:32.560 --> 00:02:36.600
+A gente tem um valor aqui de 993. Esse valor não representa muita coisa, tá?
+
+25
+00:02:36.600 --> 00:02:43.840
+Ele é um valor sem dimensão, mas que vai ser útil para a gente conseguir se orientar nele para encontrar o melhor valor de K.
+
+26
+00:02:43.840 --> 00:02:49.680
+Então, como é que eu poderia fazer isso? Eu poderia usar o mesmo conjunto de dados e treinar vários modelos com K diferente,
+
+27
+00:02:49.680 --> 00:02:56.000
+e visualizar como isso se comporta, e procurar aquele ponto de que eu não tenho mais redução na minha inércia expressiva.
+
+28
+00:02:56.000 --> 00:03:02.680
+Então, vamos lá. E eu vou criar uma figure com fig size igual a 25 por 6, só para a gente ter um tamanho relativamente grande.
+
+29
+00:03:02.680 --> 00:03:09.320
+E o que eu faço? Eu vou iterar no intervalo de alguns valores de K que eu vou testar.
+
+30
+00:03:09.320 --> 00:03:12.960
+Vamos supor aqui que eu teste 2, 3, 4, 5, 6.
+
+31
+00:03:13.280 --> 00:03:20.920
+Para cada um desses valores, eu vou treinar um modelo novo, da mesma forma como eu tinha aqui,
+
+32
+00:03:20.920 --> 00:03:25.480
+só que eu vou substituir o número de clusters por esse K que eu estou iterando.
+
+33
+00:03:25.480 --> 00:03:32.480
+E, nesse meu gráfico, eu vou plotar esses valores. Só que antes de plotar, eu vou salvar duas variáveis que vão ser úteis para mim.
+
+34
+00:03:32.480 --> 00:03:37.560
+Primeiro, eu vou chamar de listInertia, e o segundo eu vou chamar de listK.
+
+35
+00:03:37.600 --> 00:03:42.520
+O que eu faço? Uma vez treinado o modelo, eu venho aqui, vou dar um listInertia,
+
+36
+00:03:42.520 --> 00:03:48.920
+vou adicionar esse elemento que eu acabei de calcular aqui, ou seja, a inércia desse meu modelo recém-treinado,
+
+37
+00:03:48.920 --> 00:03:56.400
+colocar nesse elemento de lista, vou pegar o meu listK aqui, e fazer a mesma coisa com o valor de K que eu acabei de treinar.
+
+38
+00:03:56.400 --> 00:04:00.560
+Se eu executar esse modelo, aqui no caso eu criei uma figura, mas não o plotei ainda,
+
+39
+00:04:00.560 --> 00:04:06.920
+só vou mostrar para vocês os resultados, então eu tenho aqui algumas inércias, e eu tenho aqui alguns valores de K.
+
+40
+00:04:06.960 --> 00:04:12.320
+Se eu venho aqui no fim do meu gráfico, eu posso plotar isso, então vamos colocar aqui a x.plot,
+
+41
+00:04:12.320 --> 00:04:17.600
+e eu vou plotar. O x vai ser o meu K, e o y vai ser a minha inércia.
+
+42
+00:04:17.600 --> 00:04:23.960
+Ao visualizar isso para o conjunto de dados, reparem que eu tenho aqui um ponto, que seria, na minha opinião,
+
+43
+00:04:23.960 --> 00:04:31.000
+este 4, onde eu tenho a menor redução do ponto anterior até ele, onde seria o meu ponto ótimo.
+
+44
+00:04:31.000 --> 00:04:33.920
+Então, esse aqui seria um K ideal para esse meu problema.
+
+45
+00:04:33.920 --> 00:04:40.080
+Essa técnica aqui é uma técnica bem simples, muitas vezes a gente pode fazer matematicamente essa representação também,
+
+46
+00:04:40.080 --> 00:04:43.160
+mas visualmente a gente consegue ter uma boa ideia de um valor de K.
+
+47
+00:04:43.160 --> 00:04:47.040
+Então é isso, espero que tenha ficado claro a essência do modelo de Keynins,
+
+48
+00:04:47.040 --> 00:04:52.040
+ele é muito usado para fazer clasterizações em múltiplas dimensões, o conceito dele é bem simples,
+
+49
+00:04:52.040 --> 00:04:57.760
+ele é uma das técnicas mais interessantes e úteis, eu acho, no mundo do aprendizado supervisionado,
+
+50
+00:04:57.760 --> 00:04:59.920
+por conta disso, desses dois elementos.
+
+51
+00:04:59.920 --> 00:05:06.880
+Qualquer dúvida que tenha ficado em relação a ele, deixe nos comentários abaixo, ou pergunte nos fóruns, e até a próxima aula.
+

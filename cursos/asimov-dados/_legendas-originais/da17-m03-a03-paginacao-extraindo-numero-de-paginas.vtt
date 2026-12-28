@@ -1,0 +1,410 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:08.340
+Olá, tudo bem? Bem-vindos novamente a nossa aula sobre ETL e como prometido na aula passada, vamos hoje fazer a parte da paginação.
+
+2
+00:00:08.340 --> 00:00:21.200
+Então, primeiro corrigindo algo que ficou sobrando na aula passada, é que eu passei aqui parâmetros na linha 21 como nano, mas é desnecessário já que o valor de parâmetros é nano por padrão.
+
+3
+00:00:21.200 --> 00:00:36.799
+Nós precisamos escrever uma rotina para pegar o número de páginas e uma rotina para pegar a próxima página, porque eu preciso acompanhar em que página eu estou quando for pegando novas e novas páginas aqui no Python.
+
+4
+00:00:36.799 --> 00:00:52.400
+Se você lembra bem, vamos aqui no Postman, no exemplo aqui de GetFlights, esse aqui é o que é retornado, uma lista dos voos, mas o que a gente está interessado como esquema de paginação é aqui o cabeçalho.
+
+5
+00:00:52.400 --> 00:01:04.400
+O que interessa para a gente é esse tal de link. Então, vou selecionar isso daqui e eu acho que eu já coloquei no editor. Vou colar de novo aqui para saber que é a mesma coisa.
+
+6
+00:01:04.599 --> 00:01:21.599
+E se você observar, essa primeira parte é relacionada à próxima página e essa parte aqui é relacionada à próxima. Desculpa, à última. Essa aqui é a próxima página e essa daqui é a última página e são separadas por vírgula.
+
+7
+00:01:21.599 --> 00:01:34.800
+E cada parte dessas, o link mesmo, ele está na parte esquerda separada por ponto e vírgula com a descrição do link, que no caso aqui é próximo e no caso aqui é o último.
+
+8
+00:01:34.800 --> 00:01:53.800
+E no último é onde tem o número de páginas. Então, a gente vai ter que fazer split de strings para poder separar em primeira string e segunda string e também a gente vai ter que fazer expressões regulares.
+
+9
+00:01:53.800 --> 00:02:02.800
+Tem mais de uma maneira de fazer isso que eu vou fazer com vocês, mas eu vou fazer da maneira que eu fiz e deu certo e vai dar certo para você também.
+
+10
+00:02:02.800 --> 00:02:26.800
+Então, a primeira coisa que eu vou fazer é escrever a rotina que pega o número de páginas. Então, eu vou botar aqui numa variável chamada número páginas. Vou chamar a função processar headers número páginas.
+
+11
+00:02:27.800 --> 00:02:45.800
+E vou passar para ela o resultado get.headers. O que é isso resultado get.headers? É o cabeçalho, é como se fosse o cabeçalho que vem lá da API, do jeito que está aqui no Postman, só que é um dicionário. A gente vai verificar isso já já.
+
+12
+00:02:45.800 --> 00:03:11.800
+Você vai observar que eu não estou colocando acento nas variáveis. Eu normalmente codifico as coisas tudo em inglês, mas por questões didáticas eu vou colocar algumas coisas em português. E eu percebi que o IPDB não se dá bem com acentos e cedilhas, que são caracteres especiais. Eu não sabia disso. Então, vamos evitar usar acentos e cedilhas ao longo do curso.
+
+13
+00:03:11.800 --> 00:03:34.800
+Eu não escrevi ainda essa rotina, essa função. Então, eu vou escrevê-la logo aqui abaixo, def, copiar, e vou dizer que ela vai receber o cabeçalho headers. E como ela vai retornar o número da página, então ela sempre vai ter que retornar o número, nem que seja zero.
+
+14
+00:03:35.800 --> 00:03:59.800
+Então, vamos olhar aqui quem é esse headers primeiro. Vamos fazer o import IPDB aqui. Vou copiar que é mais fácil. Import IPDB, IPDB Set Trace, e eu vou executar. Então, eu estou na linha 29, está aqui a linha 29, e eu vou observar quem é headers, que é o resultado GetHeaders.
+
+15
+00:04:00.800 --> 00:04:13.800
+Olha, é um dicionário, está aqui. Chaves, o nome e o valor, vírgula, nome, valor. E tem bem por aqui link, que é o nome e o valor do link.
+
+16
+00:04:13.800 --> 00:04:35.799
+Então, se aqui dentro da minha função, antes eu vou sair do debugger, CTRL D. Então, aqui na minha função eu posso pegar o link do cabeçalho, então headers, underline, link. É um dicionário, então headers.get, e eu vou colocar aqui link.
+
+17
+00:04:35.799 --> 00:04:58.799
+Eu poderia colocar entre conchetes assim, link. Só que se não tiver o link, aqui vai quebrar. Então, eu não quero que quebre. Então, eu vou botar o get, que o get retorna none quando eu não consigo achar o nome, o nome link no dicionário.
+
+18
+00:04:58.799 --> 00:05:10.799
+Então, se eu não conseguir achar, só por questão de consistência, se eu não conseguir achar o headers link, eu vou ter que retornar zero, porque essa rotina sempre retorna um número. Ela sempre retorna um número.
+
+19
+00:05:10.799 --> 00:05:26.799
+Agora que eu tenho esse headers link, que é isso aqui tudo, eu vou partir ele em duas partes. No caso, a parte que tem um next e a parte que tem um last. Porque eu estou interessado, na verdade, na parte que tem um last, porque tem um número de páginas, que é o que eu quero extrair.
+
+20
+00:05:26.799 --> 00:05:49.799
+Então, para isso, eu vou fazer um split, que é um método de string, que headers link é um string. Então, eu vou botar link partes igual headers link ponto split, e como eles são separados por vírgula, o split vai ser em torno de uma vírgula.
+
+21
+00:05:49.799 --> 00:06:12.799
+Então, eu vou botar aqui entre aspas vírgula. Como o ipdb está logo depois, eu vou salvar e executar para você entender o que está acontecendo. Agora, se eu botar, ele está na linha 39, o debugger está aqui, 39. Então, se eu botar aqui link partes e apertar enter, você vai ver que ele fez uma lista.
+
+22
+00:06:12.799 --> 00:06:34.799
+Ele pegou um string e transformou em uma lista, com o primeiro link e o último. Eu poderia simplesmente dizer assim, para pegar o 1, que é o próximo link, só que eu fiquei em dúvida na documentação se ele sempre ia retornar o next e o last na hora que eu implementei isso daqui. Se ele não ia colocar alguma coisa no meio.
+
+23
+00:06:34.799 --> 00:06:47.799
+Na primeira implementação, eu tinha feito de uma maneira mais longa. Eu vou colocar aqui, porque é o que vai estar no código de referência, mas você já sabe que você poderia obter o mesmo resultado colocando aqui 1.
+
+24
+00:06:47.799 --> 00:07:03.799
+Então, vamos lá. Eu fiz o seguinte, eu fiz um loop para ele percorrer todas as partes. Eu não lembrava na hora que eu implementei se eram duas partes ou três. Então, eu mandei percorrer todas as partes, ou seja, todos os links.
+
+25
+00:07:03.799 --> 00:07:22.799
+Aí, se naquela parte tivesse o rail last, que é o que eu quero, se tivesse isso daqui, essa string dentro, na parte plural, aí eu processaria.
+
+26
+00:07:22.799 --> 00:07:47.799
+Então, se fosse dois ou três links, valeria a pena fazer esse for, mas como são os fixos dois, na verdade eu chequei depois da documentação, talvez esse for não seja necessário, mas por questões de data eu vou deixar aqui, porque aí você sabe que quando tiver um esquema mais complexo de links, por exemplo, se a gente quisesse processar o anterior que você vai olhar na documentação,
+
+27
+00:07:47.799 --> 00:08:01.799
+quando aparece o anterior, se você está na página 2, por exemplo, tem a próxima, tem o anterior e tem, eu não lembro agora se tem a última, mas eu acho que deve ter a última também. Então, deve ter três links.
+
+28
+00:08:01.799 --> 00:08:13.799
+Então, aí seria mais interessante o for e você verificar se aquele link é o last, que é o que você quer. Então, é uma maneira de fazer. Não é a maneira mais eficiente, mas é a maneira mais segura.
+
+29
+00:08:13.799 --> 00:08:28.799
+Só que você observar, cada parte dessa é separada por ponto e vírgula, a parte do link e a parte da descrição do link. E a gente quer um número que está na parte do link, então vou fazer outro split, só que com ponto e vírgula.
+
+30
+00:08:28.799 --> 00:08:47.799
+Então, eu vou dizer que o número deve estar em link parte, no singular, ponto split e agora eu vou fazer o split com ponto e vírgula. Novamente, vamos pegar o IPDB, eu gosto de sempre fazer parte a parte com o IPDB para a gente ver o que está executando.
+
+31
+00:08:47.799 --> 00:09:12.799
+Então, vou colocar ele na mesma coluna e linha aqui do número e vamos ver o que aconteceu. Vou sair do antigo, com CTRL D e executar. Então, estou aqui na linha 37, está certo? Ele está dizendo que a próxima linha executada é a 37, então ele já deve ter executado a linha 40, porque ele entrou no IPDB e vamos ver quanto é que é o número.
+
+32
+00:09:13.799 --> 00:09:29.799
+Então, o número ele conseguiu fazer o split. Lembre-se, isso aqui era uma coisa só e agora é uma lista. Ele conseguiu fazer o split, a primeira parte aqui tem um número e a segunda parte aqui tem a descrição do link.
+
+33
+00:09:29.799 --> 00:09:45.799
+Então, vamos sair de novo daqui. O que me interessa, então, é a primeira parte. Então, eu vou dizer que número é igual. Eu poderia colocar número 0, que é a primeira parte, mas eu vou fazer o seguinte, eu vou colocar 0 aqui para poupar espaço.
+
+34
+00:09:45.799 --> 00:09:59.799
+Então, vai ficar muito complexo. Número igual número 0 fica meio feio. Agora, eu tenho número como sendo a primeira parte dessa link e descrição. No caso, vai ser o próprio link.
+
+35
+00:10:00.000 --> 00:10:12.000
+Agora eu preciso extrair dessa string esse número 233. Existem maneiras de fazer isso, mas eu vou usar a expressão regular, que é a maneira mais segura.
+
+36
+00:10:12.000 --> 00:10:22.000
+Fazer a expressão regular diretamente no Python não é muito aconselhável. Você primeiro tem que usar uma ferramenta para entender o que é a expressão regular.
+
+37
+00:10:22.000 --> 00:10:28.000
+A não ser que você tenha proficiência com expressões regulares.
+
+38
+00:10:28.000 --> 00:10:36.000
+Então eu vou copiar aqui a parte que tem o link e eu vou no site regex101.com.
+
+39
+00:10:36.000 --> 00:10:42.000
+Nesse site eu posso selecionar a linguagem, no caso a linguagem Python.
+
+40
+00:10:42.000 --> 00:10:46.000
+E eu coloco aqui a string que eu quero executar a expressão regular.
+
+41
+00:10:46.000 --> 00:10:52.000
+E aqui ele vai executar a expressão regular, da mesma maneira como Python, começando com R.
+
+42
+00:10:52.000 --> 00:11:04.000
+Então o que é que eu quero? Eu quero o que vem depois de página igual e antes desse sinal de maior.
+
+43
+00:11:04.000 --> 00:11:08.000
+Então o que é que eu vou fazer? Eu vou dizer, olha, ponto asterisco.
+
+44
+00:11:08.000 --> 00:11:12.000
+Ponto asterisco significa que ponto é um caractere. Asterisco é zero ou mais caracteres.
+
+45
+00:11:12.000 --> 00:11:17.000
+Então isso aqui significa qualquer coisa. Então está selecionando toda a página.
+
+46
+00:11:17.000 --> 00:11:23.000
+Essa qualquer coisa tem que ter seguida a palavra page igual.
+
+47
+00:11:23.000 --> 00:11:30.000
+Então ele já selecionou uma parte só. Os caracteres de 0 a 53, se eu não me engano.
+
+48
+00:11:30.000 --> 00:11:36.000
+Só que eu quero um número. Então como eu quero um número, eu vou botar parênteses para dizer, olha,
+
+49
+00:11:36.000 --> 00:11:40.000
+eu quero o que está dentro do parênteses, que vem logo depois de page igual.
+
+50
+00:11:40.000 --> 00:11:44.000
+E o que é que está dentro do parênteses? Dentro do parênteses significa selecionar.
+
+51
+00:11:44.000 --> 00:11:47.000
+Não é que tem parênteses dentro da string de testes.
+
+52
+00:11:47.000 --> 00:11:51.000
+Eu quero que seja dígitos. Dígito 2, dígito 3, dígito 3.
+
+53
+00:11:51.000 --> 00:11:54.000
+Então eu vou colocar dígitos. Como é que é um dígito?
+
+54
+00:11:54.000 --> 00:11:58.000
+Um dígito é algo de 0 até 9. Vai de 0 até 9.
+
+55
+00:11:58.000 --> 00:12:02.000
+Então ele selecionou o primeiro dígito. Ele está selecionando o 2.
+
+56
+00:12:02.000 --> 00:12:06.000
+É legal que aqui do lado ele vai dando uma explicação aqui na direita.
+
+57
+00:12:06.000 --> 00:12:10.000
+Se você colocar o mais, que significa um ou mais.
+
+58
+00:12:10.000 --> 00:12:13.000
+Então você está dizendo, olha, eu quero um ou mais dígitos.
+
+59
+00:12:13.000 --> 00:12:15.000
+Então ele está pegando um ou mais dígitos.
+
+60
+00:12:15.000 --> 00:12:18.000
+Eu poderia parar aqui, porque ele está pegando o correto, 2, 3, 3.
+
+61
+00:12:18.000 --> 00:12:23.000
+Mas por completude eu vou dizer que tem mais caracteres depois.
+
+62
+00:12:23.000 --> 00:12:25.000
+Aí ele acabou selecionando toda a string.
+
+63
+00:12:25.000 --> 00:12:29.000
+Mas o que ele está pegando para mim é o grupo 2, 3, 3.
+
+64
+00:12:29.000 --> 00:12:33.000
+Então eu vou pegar agora essa expressão regular e vou lá no Python.
+
+65
+00:12:33.000 --> 00:12:42.000
+E aqui eu vou botar esp regular igual r, como estava lá.
+
+66
+00:12:43.000 --> 00:12:47.000
+Tem um gm aqui, mas ele não vai ser necessário.
+
+67
+00:12:47.000 --> 00:12:50.000
+É só r para dizer que é uma string raw,
+
+68
+00:12:50.000 --> 00:12:55.000
+que significa uma string pura sem interpretação de caracteres especiais.
+
+69
+00:12:55.000 --> 00:12:58.000
+Então no Python você faz expressões regulares botando esse r antes.
+
+70
+00:12:58.000 --> 00:13:02.000
+Bom, eu tenho a expressão regular, então eu vou aplicá-la da mesma maneira que o site faz.
+
+71
+00:13:02.000 --> 00:13:05.000
+Que é passando a expressão regular e a string.
+
+72
+00:13:05.000 --> 00:13:10.000
+Então para isso eu vou precisar de um pacote especial do Python chamado re.
+
+73
+00:13:10.000 --> 00:13:17.000
+Então import re, que é o pacote especial para expressões regulares, regular expressions.
+
+74
+00:13:17.000 --> 00:13:21.000
+É um pacote padrão do Python, não precisa instalar ele via pip.
+
+75
+00:13:21.000 --> 00:13:27.000
+Então eu vou dizer que número é igual re.search.
+
+76
+00:13:28.000 --> 00:13:36.000
+E aí eu vou colocar primeiro a pattern, o padrão de expressão regular, que é exp regular.
+
+77
+00:13:36.000 --> 00:13:42.000
+E logo depois a string test, que é o próprio número.
+
+78
+00:13:42.000 --> 00:13:50.000
+O resultado daquele grupo que eu coloquei, que pega os caracteres 2, 3, 3 no exemplo,
+
+79
+00:13:50.000 --> 00:13:54.000
+você vai conseguir com o número.groups.
+
+80
+00:13:54.000 --> 00:14:02.000
+Só que esse número.groups vai retornar, se não me engano, uma tupla com todos os números que ele achou.
+
+81
+00:14:02.000 --> 00:14:05.000
+No caso eu vou querer só o primeiro, então eu vou botar 0.
+
+82
+00:14:05.000 --> 00:14:12.000
+Então a partir daqui eu já posso fazer um return, número.groups 0.
+
+83
+00:14:12.000 --> 00:14:17.000
+Para não ficar assim parecendo que é mágico, vamos botar o ipdb antes e executar.
+
+84
+00:14:17.000 --> 00:14:20.000
+E vamos ver o que esse número.groups realmente retorna.
+
+85
+00:14:20.000 --> 00:14:24.000
+Vou botar aqui, número.groups.
+
+86
+00:14:26.000 --> 00:14:28.000
+Opa, número.groups no plural.
+
+87
+00:14:28.000 --> 00:14:35.000
+Ah, tá aqui. O groups retornou o número e mais nada, porque só tinha um número.
+
+88
+00:14:35.000 --> 00:14:42.000
+Então a gente vai pegar o índice 0, que no caso seria o primeiro número, que só tem um.
+
+89
+00:14:42.000 --> 00:14:49.000
+Então vamos executar de novo, tirar o ipdb daqui e vamos ver se realmente está retornando o número.
+
+90
+00:14:50.000 --> 00:14:59.000
+Veja, esse número, por questão de consistência, esse número que eu estou retornando, ele não necessariamente é um número inteiro.
+
+91
+00:14:59.000 --> 00:15:02.000
+Você viu como uma literal.
+
+92
+00:15:02.000 --> 00:15:13.000
+Eu posso por consistência colocar esse 0 aqui também como uma literal string, melhor dizendo, para garantir consistência.
+
+93
+00:15:13.000 --> 00:15:18.000
+Mas eu não vou usar ele para processamento numérico.
+
+94
+00:15:18.000 --> 00:15:20.000
+Ele é só para dizer que página eu estou.
+
+95
+00:15:20.000 --> 00:15:26.000
+Então tanto faz eu retornar 0 aqui, como retornar entre aspas 0.
+
+96
+00:15:26.000 --> 00:15:31.000
+Porque não importa se a string é um número, propriamente dito.
+
+97
+00:15:31.000 --> 00:15:36.000
+Vamos executar e vamos ver se na linha 29 eu obtenho o número de páginas.
+
+98
+00:15:39.000 --> 00:15:43.000
+Vou botar aqui, número, páginas e está aí o 227.
+
+99
+00:15:43.000 --> 00:15:46.000
+Então ele está conseguindo extrair corretamente.
+
+100
+00:15:46.000 --> 00:15:53.000
+Na próxima aula nós vamos fazer a outra parte, que é retirar esse link aqui, que é a parte que tem o next.
+
+101
+00:15:53.000 --> 00:15:56.000
+Que no caso vai ser o próximo link.
+
+102
+00:15:56.000 --> 00:16:00.000
+Então a gente fica por aqui e até a próxima aula.
+

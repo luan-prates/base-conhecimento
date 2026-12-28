@@ -1,0 +1,294 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.640
+Olá, tudo bem? Muito bem-vindos a nossa aula sobre docker. Nós vamos continuar de onde paramos.
+
+2
+00:00:05.640 --> 00:00:17.480
+A gente já tinha configurado, como vocês sabem, o entry point, o my crontab, que vai ser o crontab que vai ser acionado pelo cron, que é iniciado pelo entry point.
+
+3
+00:00:17.480 --> 00:00:25.680
+E ele vai ser acionado de minuto em minuto e vai iniciar o aplicativo, a app run, que é esse script aqui.
+
+4
+00:00:25.680 --> 00:00:31.520
+E esse script vai garantir que os diretórios de log e JSON estejam criados.
+
+5
+00:00:31.520 --> 00:00:35.360
+Se eles foram criados, não tem problema, isso aqui não vai dar erro, por causa do parâmetro "-p".
+
+6
+00:00:35.360 --> 00:00:40.160
+Vai exportar uma variável de ambiente, chamado production, para dizer que está em modo produção.
+
+7
+00:00:40.160 --> 00:00:48.680
+E vai executar no nosso ambiente venv na pasta do usuário Asimov, dentro do container, o aplicativo com os parâmetros necessários.
+
+8
+00:00:48.680 --> 00:00:50.840
+Então vai funcionar no modo produção.
+
+9
+00:00:50.840 --> 00:00:51.520
+Beleza.
+
+10
+00:00:51.560 --> 00:00:56.520
+Agora, o que a gente precisa para entrar em modo produção mesmo?
+
+11
+00:00:56.520 --> 00:00:58.599
+A gente precisa modificar o dockerfile.
+
+12
+00:00:58.599 --> 00:01:08.559
+Então o dockerfile tem o estágio build, o estágio development, que depende do build, e agora eu preciso de um estágio production, que dependa do build.
+
+13
+00:01:08.559 --> 00:01:15.959
+Então vamos dizer que aqui é a imagem, ou camadas, o estágio, estágio para...
+
+14
+00:01:15.959 --> 00:01:24.800
+Vou botar em inglês, estágio, não é estágio, eles são de estágio, então fica assim, estágio para produção.
+
+15
+00:01:24.800 --> 00:01:30.680
+Então esse estágio para produção a gente vai fazer da mesma forma que a gente fez aqui com o desenvolvimento.
+
+16
+00:01:30.680 --> 00:01:44.879
+Nós vamos herdar, com o comando from, todas as camadas utilizadas no estágio build, e vamos criar um novo estágio chamado production.
+
+17
+00:01:44.879 --> 00:01:52.239
+Esses nomes, eles não precisam ser em português ou em inglês, acho que vai de cada um.
+
+18
+00:01:52.239 --> 00:01:57.120
+Nesse estágio a gente tem que ajustar algumas coisas, coisas que a gente tem que ajustar.
+
+19
+00:01:57.120 --> 00:02:08.240
+Local onde vai ficar o aplicativo, local onde você salva os dados, que é no diretório barra data, a gente vai ter que copiar algumas coisas de lugar para a imagem final.
+
+20
+00:02:08.240 --> 00:02:09.320
+Então vamos começar.
+
+21
+00:02:09.320 --> 00:02:14.880
+A primeira coisa que eu vou garantir é que o usuário que eu vou estar utilizando nesse momento vai ser o usuário root,
+
+22
+00:02:14.880 --> 00:02:25.039
+porque eu vou fazer cópia e mudar permissões de algumas coisas, então esses diretórios não são diretórios homem, de nenhum usuário, então eu preciso de permissões do usuário root.
+
+23
+00:02:25.039 --> 00:02:33.639
+Agora eu vou utilizar o comando copy para copiar o conteúdo da pasta app para o diretório barra app.
+
+24
+00:02:33.639 --> 00:02:45.600
+Os scripts python que estão aqui, eles vão ficar exatamente nesse diretório barra app, então vai estar na raiz do sistema de arquivos, esse diretório app.
+
+25
+00:02:45.600 --> 00:02:57.479
+Logo em seguida vamos copiar o arquivo requirements.txt que tem as dependências para dentro desse diretório app.
+
+26
+00:02:57.479 --> 00:03:08.600
+Então a gente vai utilizar depois esse requirements para instalar as dependências, porque na camada build, se você observar, a gente não está instalando as dependências da aplicativa, está na development.
+
+27
+00:03:08.600 --> 00:03:19.240
+Então a gente meio que vai ter que repetir algo parecido com o que foi feito na camada de development para desenvolvimento, aqui na camada de production.
+
+28
+00:03:19.240 --> 00:03:37.600
+Eu também vou copiar todos os scripts para o diretório de aplicativos, o app, todos os scripts terminados com sh, porque é o entry point e o run, o microtab ele vai ter outro destino.
+
+29
+00:03:37.600 --> 00:03:58.240
+O microtab, o que está no diretório scripts barra microtab, ele vai ser copiado no diretório etcetra cron.d, eu vou aqui novamente na distribuição linux que eu estou e vou mostrar que esse diretório cron.d
+
+30
+00:03:58.960 --> 00:04:08.479
+Ele tem alguns scripts que são executados pelo cron quando ele inicia, alguns crontabs, cada um desses aqui é um crontab diferente, aí eu vou ter o meu.
+
+31
+00:04:08.479 --> 00:04:20.799
+Bom, depois de copiar esses arquivos, que são todos os arquivos necessários, eu vou criar a pasta para guardar os dados, que é o barra data.
+
+32
+00:04:20.880 --> 00:04:36.559
+Da mesma maneira que eu criei aqui nessa cópia a pasta app, na hora da cópia ele acabou criando a pasta app, eu também vou criar manualmente com o mkdir, com o comando do linux mesmo, de vez de ser o comando do docker, do docker file, a pasta barra data.
+
+33
+00:04:36.559 --> 00:04:52.000
+Para que ela vai ser necessária? Porque você sabe que tem aqui no run.sh, a gente precisa das pastas logs e json onde você salva os dados, os logs e os dados baixados pelo aplicativo e vai estar tudo dentro dessa pasta barra data.
+
+34
+00:04:52.000 --> 00:04:59.359
+Bom, agora eu vou mudar a permissão de diretórios e de arquivos que vão ser executados.
+
+35
+00:04:59.359 --> 00:05:08.559
+O comando run, você pode escrever o script assim direto, mas tem um outro formato, eu vou fazer com outro formato também, porque você vai ver em algum tutorial do docker e vai achar estranho.
+
+36
+00:05:08.559 --> 00:05:21.600
+Então a gente pode botar como uma lista também, então em vez de eu fazer chown para mudar o proprietário com a linha total do script, eu vou separar por lista de strings.
+
+37
+00:05:21.600 --> 00:05:34.000
+Primeiro é o comando chown para mudar o proprietário do arquivo ou diretório, aí eu coloco logo depois o nome do proprietário e o grupo do proprietário.
+
+38
+00:05:34.000 --> 00:05:41.839
+Sempre que você cria um usuário, acaba criando um grupo com o mesmo nome dele e em sequência o diretório que eu quero, que é o diretório barra app.
+
+39
+00:05:41.839 --> 00:06:00.480
+Então o que eu estou dizendo é que eu estou mudando recursivamente para o usuário azimove, grupo azimove, a propriedade sobre o diretório barra app, que é onde vai ficar tanto os scripts Python quanto o shell script entry point e o run.sh, então ele é o proprietário disso.
+
+40
+00:06:00.480 --> 00:06:07.600
+Vou fazer uma coisa similar com outro diretório que é o data, que é o diretório onde vão ficar os dados.
+
+41
+00:06:07.600 --> 00:06:19.760
+Como a gente está falando o diretório data, ele na verdade vai ser o nosso volume, então é bom a gente logo depois de criá-lo, colocá-lo como volume também, volume barra data.
+
+42
+00:06:19.760 --> 00:06:32.239
+Então quando eu criar o diretório já estou declarando ele como volume e aqui embaixo na linha 30 eu estou modificando as permissões, a propriedade na verdade do diretório para o usuário azimove, grupo azimove.
+
+43
+00:06:32.239 --> 00:06:40.880
+Por que eu preciso disso? Porque quando ele for escrever dentro de data logs e data json, eu preciso que ele tenha permissão de escrever nesse diretório.
+
+44
+00:06:40.880 --> 00:06:59.200
+Agora vamos mudar a permissão para ser executável tanto do entry point quanto do run, então vai ser chmod, ou changemod, alguns chamam chmod ou chmod, mais x para dar permissão de execução para o arquivo entrypoint.ch
+
+45
+00:06:59.200 --> 00:07:17.519
+Que foi copiado aqui na linha 21 para... não, linha 21 não, linha 23 para o diretório app, então ele está dentro de barra app entrypoint.ch
+
+46
+00:07:18.239 --> 00:07:27.279
+Ok, a mesma coisa vai ser feita para o run.sh, então é só mudar isso aqui para run.sh.
+
+47
+00:07:27.279 --> 00:07:40.559
+Bom, agora eu vou querer mudar o usuário porque eu vou fazer algumas configurações que são específicas para o usuário azimove, como criar o ambiente virtual venv e instalar as dependências com o arquivo requirements.
+
+48
+00:07:40.640 --> 00:08:01.200
+Então eu vou colocar aqui user azimove, eu não quero que o root faça isso porque eu não quero que o root fique com permissão de escrita, não é bem isso, é porque as bibliotecas lá dentro do venv vão ficar com permissões do root, de leitura, de escrita, execução ou coisas do tipo.
+
+49
+00:08:01.279 --> 00:08:22.000
+E eu não quero que seja assim porque quem vai executar no final das contas esse ambiente venv, o virtual, vai ser o usuário azimove, eu não quero que o root execute isso, por questões de acostumar a não deixar o administrador executar o aplicativo final, então por essas questões eu vou fazer a mudança para o usuário azimove.
+
+50
+00:08:22.000 --> 00:08:46.239
+Aí a gente pode copiar essa parte aqui, que é igual, que é a instalação do ambiente virtual, que vai ser instalada ainda na pasta home dele, não tem nenhum problema, e logo depois vamos executar a instalação das dependências com o arquivo requirements, o arquivo requirements está dentro da pasta app, então a gente vai fazer essa instalação.
+
+51
+00:08:46.239 --> 00:09:14.960
+Então a gente vai fazer ram, o caminho para pip, que está dentro do diretório bin, dentro do venv, que está dentro da pasta home, bem aqui, certo, install, aí "-r", para passar o arquivo, que está em barra app, barra requirements.txt, então aqui ele cria o ambiente virtual, o usuário azimove cria o ambiente virtual, utiliza o pip do ambiente virtual para instalar todas as dependências.
+
+52
+00:09:15.039 --> 00:09:43.039
+Bom, a gente já terminou de usar o usuário azimove, vou retornar para o usuário root, que é o padrão para as outras configurações, e vou finalmente colocar o entry point, o comando entry point, coloco entre conchetes aspas, o entry point, que é barra app, barra entry point.sh, porque a gente copiou esses shell scripts para o diretório barra app.
+
+53
+00:09:43.119 --> 00:09:52.000
+Bom, parece que está tudo ok, nós já temos a nossa camada de produção, e isso significa que nós podemos construir uma imagem em produção, então vamos fazer isso agora.
+
+54
+00:09:52.000 --> 00:10:00.080
+Estamos aqui novamente no terminal, e no terminal dentro da pasta loja, nós temos o nosso docker file, podemos construir agora a nossa imagem em produção.
+
+55
+00:10:00.000 --> 00:10:07.000
+Selecione o estágio de produção, não o build, não o development, mas o estágio de produção.
+
+56
+00:10:07.000 --> 00:10:14.000
+Então vamos lá, docker, build, o título, que é o tag na verdade, que é loja.
+
+57
+00:10:14.000 --> 00:10:24.000
+Vamos colocar aqui 1.0 e o target vai ser, não build, vai ser production.
+
+58
+00:10:24.000 --> 00:10:29.000
+Aí lembra-se que esse estágio, production, ele vai aproveitar o build também.
+
+59
+00:10:29.000 --> 00:10:36.000
+Aí você vai ver ele passar pelas camadas do build e vai passar pelas camadas do production, pulando as camadas do development.
+
+60
+00:10:36.000 --> 00:10:41.000
+Vamos lá. Ah, faltou uma coisa pessoal, faltou dizer onde está o dockerfile.
+
+61
+00:10:41.000 --> 00:10:44.000
+Faltou um ponto. Pronto.
+
+62
+00:10:44.000 --> 00:10:53.000
+Então essas primeiras aqui são do build. Eu vou copiar isso aqui para um editor de texto, porque esse terminal fica colocando as coisas meio escuras.
+
+63
+00:10:53.000 --> 00:10:57.000
+Vamos copiar e vocês vão ver as partes que foram feitas.
+
+64
+00:10:57.000 --> 00:11:07.000
+Copiar, eu fiz foi ampliar. Copiar, seleção, usa aqui no feeder pad, cola tudo e vamos ampliar isso aqui.
+
+65
+00:11:07.000 --> 00:11:17.000
+Então ele começou na camada build, no estágio build, 1.4, ele fez o from, que está lá no dockerfile, lá no começo, o from.
+
+66
+00:11:17.000 --> 00:11:25.000
+Depois, na 2.4 de build, já estava no cache, isso aqui já estava no cache.
+
+67
+00:11:25.000 --> 00:11:35.000
+Por quê? Porque quando eu fiz o development, eu construí a imagem de development dentro do VSCode, usando o esquema do DevContainer,
+
+68
+00:11:35.000 --> 00:11:40.000
+o build era executado por causa da development, porque a development depende da build.
+
+69
+00:11:40.000 --> 00:11:46.000
+Então estava em cache, aí o production não, teve que ser feito todas elas, porque nunca tinha construído isso daqui.
+
+70
+00:11:46.000 --> 00:11:52.000
+Agora, se eu der um rebuild, digamos assim, construir novamente, aí vai estar em cache.
+
+71
+00:11:52.000 --> 00:11:56.000
+Bom, nós conseguimos construir nossa imagem. Eu vou parar a aula por aqui, porque está ficando um tanto longa.
+
+72
+00:11:56.000 --> 00:12:04.000
+E na próxima aula nós vamos ver como executar a nossa imagem e vamos observar os logs do que está acontecendo.
+
+73
+00:12:04.000 --> 00:12:06.000
+Valeu? Então até a próxima aula.
+

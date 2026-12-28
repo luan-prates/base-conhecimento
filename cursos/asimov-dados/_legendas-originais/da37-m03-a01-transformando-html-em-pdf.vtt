@@ -1,0 +1,102 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:12.600
+Beleza, galera! Então agora a gente vai finalmente pegar o HTML que a gente passou todo esse tempo produzindo, desde a análise de dados até a gente conseguir fazer a formatação, fazer a estilização, e a gente vai converter ele para um arquivo PDF.
+
+2
+00:00:12.600 --> 00:00:25.400
+Para a gente fazer isso, a gente vai utilizar o pacote que se chama PDFKit. Mas tem um detalhe importante, esse pacote depende de um outro negócio que se chama WKHTML2PDF.
+
+3
+00:00:25.400 --> 00:00:40.400
+É um nome um pouco estranho, mas é isso que é o nome. E ele serve justamente como um pacote que vai converter HTML para PDF. Isso não é um pacote de Python, então é uma dependência externa que a gente precisa ter instalado no nosso computador para conseguir rodar o código de conversão com o PDFKit.
+
+4
+00:00:40.400 --> 00:01:02.400
+Mas na realidade, para a gente instalar isso daqui é muito simples. Tem um botão de download. Se vocês procurarem aí WKHTML2PDF, vocês vão encontrar esse site. Chega num link de download aqui assim. Aí tem para Windows, Mac, para Linux, vários tipos de Linux. Então é um instalador bastante simples, bastante comum de se utilizar. Eu acredito que ninguém vai ter muita dificuldade de instalar esse programa no computador.
+
+5
+00:01:02.400 --> 00:01:25.400
+Beleza, depois da instalação então do WKHTML2PDF, a gente pode seguir para a parte da conversão. A primeira coisa que eu vou fazer aqui é criar uma pasta de output, pasta output output, e vou chamar ela como um outro path e vou passar simplesmente o string output para dentro desse path. Então eu vou criar uma pasta que simplesmente chama output e é lá que vão ser jogados os relatórios.
+
+6
+00:01:26.400 --> 00:01:47.400
+Outra coisa que eu vou fazer aqui é eu vou chamar pasta output.mkdir. Isso é para criar essa pasta caso ela não exista e só para não dar nenhum erro caso ela já exista, a gente pode passar um argumento que chama exist ok igual a true. Significa tudo bem se ela já existir, eu só quero criar ela caso ela não exista.
+
+7
+00:01:47.400 --> 00:02:01.400
+E outra coisa que a gente pode passar é parents igual a true também, porque se essa pasta for uma sub sub sub pasta e nenhuma das pastas tiverem sido criadas, ele vai criar todo o caminho necessário até chegar na pasta. Beleza, vou executar, terminou de executar sem nenhum problema.
+
+8
+00:02:01.400 --> 00:02:19.400
+E vocês vejam que agora eu não estou mais escrevendo aqui, eu comentei essas duas linhas que a gente tinha no final da última aula, porque agora eu não quero mais escrever o texto HTML para um arquivo, mas eu vou utilizar, eu vou usar esse texto aqui, o string renderizado de HTML para entregar para o PDF Kit e ele vai renderizar isso como um PDF.
+
+9
+00:02:19.400 --> 00:02:40.400
+Eu posso até olhar para esse HTML para a gente lembrar do que ele é, mas ele é simplesmente aquele textão lá HTML com as coisas trocadas de lugar, então todas aquelas tags do Jinja foram substituídas por alguma coisa, seja simplesmente um valor pequeno ou seja uma tabela inteira que a gente inseriu naquelas variáveis.
+
+10
+00:02:40.400 --> 00:03:05.400
+Beleza, vou deletar essa célula para não ficar ocupando tanto espaço e agora a gente consegue então criar o PDF, importo o PDF Kit, vou passar aqui o mês de referência, por quê? Porque eu vou querer pegar essa variável por enquanto, porque eu vou utilizar ela no nome do arquivo para ficar um pouco mais claro, então config mês referência, ou seja, eu estou só acessando desse dicionário que eu criei aqui no começo o mês de referência que é esse valor aqui do lado.
+
+11
+00:03:05.400 --> 00:03:27.400
+Eu posso criar com isso o nome do relatório que vai ser, vamos botar algo como relatório mensal, no caso é mensal não é porque a gente está sempre usando o mês, mas se vocês estiverem fazendo outros tipos de relatório pensem no que faz sentido para vocês, botar um tracinho e aqui eu vou botar o string que é o mês de referência ponto PDF.
+
+12
+00:03:27.400 --> 00:03:46.400
+Então esse aqui é o nome do arquivo que vai ser gerado, já está com um fstring, então estou passando o mês de referência aqui no meio, aí depois na hora de renderizar vai ficar com um nomezinho bonitinho e o caminho para o relatório, não é muito surpreendente, mas é a pasta de output barra nome relatório.
+
+13
+00:03:46.400 --> 00:04:06.400
+E aqui normalmente o que a gente faria seria pdfkit.fromString, então ele vai gerar um pdf a partir de um string que é html, que é esse cara aqui de cima, então eu vou botar aqui html e passaria aqui outputPath igual ao caminho do relatório que eu tenho ali.
+
+14
+00:04:06.400 --> 00:04:21.400
+Ah, mas tem um detalhe, esse caminho do relatório aqui do pdfkit ele não aceita isso como esse objeto path, então para converter de volta eu só tenho que passar um string aqui ao redor, str abre parênteses caminho relatório.
+
+15
+00:04:21.400 --> 00:04:45.400
+Mas o que vai acontecer quando eu tentar executar? Vai dar um erro aqui assim, e se a gente for descendo no erro, a gente vai ver que o meu computador não conseguiu encontrar aquele pacote lá, o wkhtml2pdf, ou seja, por mais que eu tenha instalado ele no meu computador, ele não está instalado em nenhum local que meu computador consiga facilmente acessar, ou que ele saiba que esse programa existe.
+
+16
+00:04:45.400 --> 00:05:02.400
+Nesse caso o que eu posso fazer? Bom, uma alternativa seria encontrar onde o programa está instalado e botar essa instalação lá dentro daquela coisa chamada de variável de ambiente, que é o path, que nesse path fica uma referência de todos os programas que o nosso sistema operacional sabe, entre aspas, que existe.
+
+17
+00:05:02.400 --> 00:05:19.400
+Mas tem uma forma um pouco mais simples de resolver isso nesse caso, eu posso simplesmente escrever o caminho do executável, o caminho onde eu sei que ele está instalado, no momento que eu instalei lá o wkhtml2pdf, e eu posso passar essa informação como um outro valor na hora que eu for renderizar esse pdf.
+
+18
+00:05:19.400 --> 00:05:43.400
+Então eu vou fazer isso agora, eu vou criar uma variável aqui, caminho exec do executável, e eu sei que isso está lá em c://programfiles://wkhtml2pdf://bin://wkhtml2pdf.exe.
+
+19
+00:05:43.400 --> 00:06:09.400
+Então eu já sei que esse é o caminho certo até o executável, muito provavelmente se vocês instalaram na instalação padrão e vocês estiverem no Windows ele vai ter instalado nessa mesma posição, mas dependendo do computador de você, dependendo do sistema operacional, talvez vocês tenham instalado isso em outro lugar, ou talvez até vocês nem passem por esse problema, se eu não me engano, instalando por Linux da forma recomendada já fica num lugar onde ele consegue encontrar o caminho, então vocês nem tem esse problema.
+
+20
+00:06:09.400 --> 00:06:27.400
+E aqui pra quem não sabe porque eu estou passando duas contrabarras aqui, é que contrabarra em Python tem um significado especial dentro de um string, por exemplo se eu quiser uma nova linha eu dou contrabarra N, mas pra dizer pro Python que não, de fato o que eu quero é uma contrabarra, não é um caractere especial, eu tenho que passar elas duas vezes como essa forma aqui.
+
+21
+00:06:27.400 --> 00:06:51.400
+Beleza, eu sei qual é o caminho, o que eu faço agora? Eu crio uma outra variável pdfkit.config igual a pdfkit.configuration e aí eu vou passar o caminho pro executável, e aí eu tenho que passar com um argumento que é o nome do programa que é wk, html2pdf igual a caminhoexec dessa forma.
+
+22
+00:06:51.400 --> 00:07:17.400
+E agora dentro aqui dessa chamada do pdfkit.fromstring o que eu vou fazer aqui é passar ainda configuration igual a pdfkit.config. Executo, sucesso, deu certo? Ele até retornou true aqui assim, não deu nenhum erro e assim é a forma que vocês tem pra rodar isso pra executar caso vocês não encontrem, o computador de vocês não encontrem o executável, a gente precisa dizer explicitamente onde ele tá.
+
+23
+00:07:17.400 --> 00:07:37.400
+Então vamos agora olhar o resultado, a gente conseguiu então gerar a pastinha output, dentro da pastinha output já tem agora o relatório que eu acabei de gerar, 2023-03 porque esse foi o nome do mês de referência que eu botei aqui, e se eu abrir o relatório a gente vai ver que ele já tem basicamente a mesma cara daquele html, mas agora num formato pdf.
+
+24
+00:07:37.400 --> 00:07:53.400
+E aqui se eu voltar então pro nosso arquivo de configuração, botar aqui por exemplo janeiro e rodar tudo novamente, o que a gente vai ver é que agora a gente tem já um novo relatório sendo gerado ali pro mês de janeiro com os dados de janeiro, então sucesso, já tá funcionando muito bem.
+
+25
+00:07:53.400 --> 00:08:01.400
+Falta o último detalhe que é aquela estilização final que a gente gostaria de fazer que é o layout que a gente vai colocar por cima, e isso a gente vai ver na próxima aula.
+

@@ -1,0 +1,1062 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.520
+Então tá galera, nessa aula aqui, a gente vai montar um pequeno projetinho, onde a gente vai construir um webapp
+
+2
+00:00:05.520 --> 00:00:10.600
+pra disponibilizar ou pra exibir esses dados que a gente vai capturar pela API do IBGE.
+
+3
+00:00:10.600 --> 00:00:17.120
+Pra construir esse webapp, a gente vai precisar de duas bibliotecas, que é o streamlit, que é o que constrói de fato a interface,
+
+4
+00:00:17.120 --> 00:00:22.760
+e o pandas, que é utilizado pra análise de dados, mas aqui a gente vai só utilizar ele pra gente construir os dados
+
+5
+00:00:22.760 --> 00:00:28.559
+e botar eles numa tabelinha, que a gente consiga depois exibir no streamlit. A gente não vai fazer nenhum tipo de análise de dados com eles.
+
+6
+00:00:28.559 --> 00:00:33.240
+E como a gente vai usar mais bibliotecas, então a gente tem que voltar aqui no nosso ambiente, no terminal,
+
+7
+00:00:33.240 --> 00:00:41.360
+e a gente vai precisar dar o comando pip install streamlit pandas, os dois assim, posso botar até na mesma linha.
+
+8
+00:00:41.360 --> 00:00:48.160
+Lembrando que eu tô dentro do ambiente virtual, eu tô sendo exibido aqui no começo desse prompt, então eu sei que eu tô dentro desse ambiente.
+
+9
+00:00:48.160 --> 00:00:52.639
+Beleza galera, ele terminou de instalar, levou aqui um minutinho, mas finalizou agora.
+
+10
+00:00:52.639 --> 00:00:56.520
+E conforme eu for usando essas bibliotecas ao longo do código, eu vou explicando,
+
+11
+00:00:56.560 --> 00:01:02.560
+mas acredito que vocês não vão ter nenhuma dificuldade, a gente tem curso tanto sobre pandas quanto sobre streamlit na plataforma,
+
+12
+00:01:02.560 --> 00:01:05.959
+se vocês tiverem interesse, mas vocês vão conseguir acompanhar tudo aqui por essa aula.
+
+13
+00:01:05.959 --> 00:01:11.199
+Então a primeira coisa que eu quero fazer, eu vou só passar essa função aqui de fazer request lá pra cima,
+
+14
+00:01:11.199 --> 00:01:17.040
+que eu acho que fica melhor se ela ficar aqui, e aí esse dashboard vai ser um pouquinho diferente do resultado que a gente teve na última aula,
+
+15
+00:01:17.040 --> 00:01:21.839
+que eu acho que vai ser mais interessante da gente mostrar aqui os valores de nomes por década,
+
+16
+00:01:21.839 --> 00:01:25.800
+que foi o valor que a gente pegou lá na primeira aula, onde a gente acessou a API do IBGE.
+
+17
+00:01:25.800 --> 00:01:32.160
+E como nesse caso os valores não podem ser separados por estado, então eu não vou precisar mais dessa função aqui de pegar por estado.
+
+18
+00:01:32.160 --> 00:01:36.839
+Vou subir aqui um pouquinho mais essa outra função, e agora o nome dessa função aqui vai ficar diferente,
+
+19
+00:01:36.839 --> 00:01:45.199
+é a mais frequência do nome por estado, vou chamar ela de pegarNomePorDécada, dessa forma aqui.
+
+20
+00:01:45.199 --> 00:01:52.839
+E se vocês lembrarem o que a gente fez lá na outra aula, a diferença entre eu pegar agrupado por estado ou pegar agrupado por década,
+
+21
+00:01:52.839 --> 00:01:57.760
+é a questão de passar ou não passar esses parâmetros aqui, esse parâmetro do loopBy no caso.
+
+22
+00:01:57.760 --> 00:02:01.919
+Então aqui assim eu vou só deletar isso, e agora eu já vou puxar os nomes por década.
+
+23
+00:02:01.919 --> 00:02:06.639
+Tenho que só lembrar aqui de passar nenhum parâmetro, eu vou tirar esse argumento aqui,
+
+24
+00:02:06.639 --> 00:02:11.360
+e só pra gente ver uma coisa acontecendo, eu vou printar por enquanto aqui dadosDécadas.
+
+25
+00:02:11.360 --> 00:02:16.399
+Inclusive eu tenho que mudar o nome dessa variável aqui de cima, vou chamar também de dadosDécadas.
+
+26
+00:02:16.399 --> 00:02:21.759
+Essa parte aqui de baixo eu vou tirar por enquanto, e aqui na função main, na função inicial,
+
+27
+00:02:21.759 --> 00:02:30.279
+eu também vou tirar tudo que eu tinha aqui até então, e vou só chamar então a função pegarNomePorDécada e passar aqui o nome.
+
+28
+00:02:30.279 --> 00:02:32.639
+Eu vou tirar também essa linha que acabou sobrando aqui.
+
+29
+00:02:32.639 --> 00:02:38.320
+Então por enquanto eu tenho só a função de fazerRequest, pegarNomePorDécada que está usando esse fazerRequest,
+
+30
+00:02:38.320 --> 00:02:42.240
+e estou printando aqui o resultado que vem pra gente saber os próximos passos que a gente tem que fazer.
+
+31
+00:02:42.240 --> 00:02:47.960
+Vou executar, então ele está retornando aqui assim o nome, né, sexo não tinha passado nenhum separador,
+
+32
+00:02:47.960 --> 00:02:51.240
+localidade, então como eu não passei o grupo vai ser do Brasil inteiro,
+
+33
+00:02:51.240 --> 00:02:56.800
+e estão aqui os valores que eu quero pegar, então período e frequência, período, frequência, período, frequência,
+
+34
+00:02:56.800 --> 00:03:00.479
+dentro dessa lista aqui que vem associada essa chave res.
+
+35
+00:03:00.479 --> 00:03:05.080
+E o que eu posso fazer aqui assim, então, eu vou criar primeiro um dictDécadas,
+
+36
+00:03:05.080 --> 00:03:12.679
+vai ser um dicionário vazio, e agora pra cada dados, melhor, for dados em dadosDécadas, que são os dados que vieram lá da API,
+
+37
+00:03:12.679 --> 00:03:17.679
+vou primeiro printar os dados aqui pra ver exatamente o que está acontecendo.
+
+38
+00:03:17.679 --> 00:03:24.639
+É, mas na verdade ele retorna só um dicionário inteiro, né, porque ele retornaria vários nomes de busca pra várias pessoas,
+
+39
+00:03:24.639 --> 00:03:29.919
+poderia retornar um dicionário por pessoa, então na verdade aqui eu tenho que pegar já o primeiro elemento,
+
+40
+00:03:29.919 --> 00:03:33.919
+que vai ser esse dicionário aqui que eu estou buscando, porque eu vou buscar uma pessoa por vez.
+
+41
+00:03:33.919 --> 00:03:40.080
+E dentro aqui eu já posso, na verdade, acessar essa chave res, então quando eu for iterar por esses dados aqui,
+
+42
+00:03:40.080 --> 00:03:44.479
+eu já vou estar iterando por esses dicionários que estão dentro dessa lista, vai simplificar um pouco esse código.
+
+43
+00:03:44.479 --> 00:03:49.679
+Então agora eu vou criar uma variável que eu vou chamar aqui de década, e isso vai ser o dados,
+
+44
+00:03:49.679 --> 00:03:56.800
+com essa chave aqui período, pra pegar, por exemplo, até 930, depois 1940, 50 e assim por diante.
+
+45
+00:03:56.800 --> 00:04:04.320
+Então aqui assim vai ser período, e eu tenho também a quantidade, que vai ser dados frequência.
+
+46
+00:04:04.320 --> 00:04:12.720
+Então agora eu posso construir o dicionário de décadas, onde a chave vai ser a década, e o valor vai ser a quantidade associada.
+
+47
+00:04:12.720 --> 00:04:16.399
+E por fim agora eu posso então retornar o dicionário de décadas.
+
+48
+00:04:16.399 --> 00:04:20.880
+Então esse valor agora vai ser retornado aqui pra essa função main, que é quem está chamando aqui,
+
+49
+00:04:20.880 --> 00:04:27.600
+e eu posso agora pegar aqui dict décadas, igual pegar nome por década, e vou, por exemplo,
+
+50
+00:04:27.600 --> 00:04:30.959
+printar aqui assim só pra ver o que a gente tem até o momento.
+
+51
+00:04:30.959 --> 00:04:32.160
+Vamos executar novamente.
+
+52
+00:04:32.160 --> 00:04:36.160
+Então ó, retornou um dicionário aqui onde eu tenho a década, e depois o valor em seguida.
+
+53
+00:04:36.160 --> 00:04:37.679
+Década, valor em seguida.
+
+54
+00:04:37.679 --> 00:04:43.279
+Vou até usar novamente aqui o pprint, o print e print, pra gente conseguir ver isso mais claramente,
+
+55
+00:04:43.279 --> 00:04:48.000
+mas tem aqui ó, década e número, década e número, já está até ordenado em ordem crescente,
+
+56
+00:04:48.000 --> 00:04:49.440
+então facilita ainda mais pra gente.
+
+57
+00:04:49.440 --> 00:04:53.040
+Então esses aqui já são os dados que eu vou querer exibir, já coletei eles,
+
+58
+00:04:53.040 --> 00:04:56.959
+então agora é só a questão da gente exibir eles num dashboard bonitinho.
+
+59
+00:04:56.959 --> 00:05:00.320
+Pra fazer isso, então como eu comentei antes, a gente vai utilizar o Streamlit.
+
+60
+00:05:00.320 --> 00:05:01.679
+E como é que funciona o Streamlit?
+
+61
+00:05:01.679 --> 00:05:08.320
+Vou vir aqui em cima e importar ele, import Streamlit as st, essa é a importação padrão.
+
+62
+00:05:08.320 --> 00:05:12.079
+E o Streamlit segue uma lógica muito simples, onde eu vou definindo elementos
+
+63
+00:05:12.079 --> 00:05:16.399
+e ele vai botando os elementos de cima pra baixo na tela resultante quando eu for executar o código.
+
+64
+00:05:16.399 --> 00:05:20.720
+Então, por exemplo, eu posso ter aqui assim um elemento que vai ser st.title,
+
+65
+00:05:20.720 --> 00:05:23.679
+isso seria o título do nosso webapp bem em cima.
+
+66
+00:05:23.679 --> 00:05:28.079
+Eu vou chamar aqui assim de, por exemplo, webappnomes.
+
+67
+00:05:28.079 --> 00:05:31.440
+E se eu quiser colocar um pouquinho de texto que não fique formatado com título,
+
+68
+00:05:31.440 --> 00:05:37.760
+eu posso escrever aqui st.write dados do IBGE,
+
+69
+00:05:37.760 --> 00:05:42.559
+botar aqui até a fonte entre parênteses também, só pra ficar bonitinho no nosso webapp,
+
+70
+00:05:42.559 --> 00:05:48.880
+copiar aqui o link, botar aqui assim, posso botar até algo como fonte,
+
+71
+00:05:48.880 --> 00:05:52.880
+dois pontos e aí fica registrado o link no nosso webapp caso a pessoa queira acessar.
+
+72
+00:05:52.880 --> 00:05:54.399
+E aí o que que tá acontecendo aqui, né?
+
+73
+00:05:54.399 --> 00:05:58.239
+Eu tô chamando a API com o nome que tá sendo passado aqui, fornecido,
+
+74
+00:05:58.239 --> 00:06:01.760
+mas eu gostaria que esse nome agora passe a ser fornecido pela interface.
+
+75
+00:06:01.760 --> 00:06:08.640
+E pra fazer isso eu posso usar um outro elemento do stringent, nesse caso st.textinput.
+
+76
+00:06:08.640 --> 00:06:13.600
+Como o nome já sugere, é um bloquinho onde eu consigo passar texto como input.
+
+77
+00:06:13.600 --> 00:06:18.079
+Eu vou colocar aqui um descritor que vai ser consulte um nome,
+
+78
+00:06:18.079 --> 00:06:21.920
+então isso vai ficar sempre registrado junto com o textinput, com essa barrinha,
+
+79
+00:06:21.920 --> 00:06:24.000
+onde a pessoa vai entender o que ela tem que botar ali.
+
+80
+00:06:24.000 --> 00:06:27.679
+E o valor que a pessoa passar vai ser retornado por esse elemento como uma variável.
+
+81
+00:06:27.679 --> 00:06:32.720
+Então meu nome, na verdade, vai sair daqui, nome igual ao que saiu desse textinput.
+
+82
+00:06:32.720 --> 00:06:37.600
+E agora eu não preciso mais passar o nome aqui como uma variável, como um parâmetro pra main,
+
+83
+00:06:37.600 --> 00:06:40.079
+eu posso tirar também dessa chamada que eu tô fazendo aqui embaixo.
+
+84
+00:06:40.079 --> 00:06:44.239
+Então o nome agora vem pelo textinput que vai ter no nosso webapp
+
+85
+00:06:44.239 --> 00:06:47.760
+e a partir dele eu faço uma busca lá no IBGE.
+
+86
+00:06:47.760 --> 00:06:49.519
+Só que qual é que é o problema aqui?
+
+87
+00:06:49.519 --> 00:06:51.440
+Esse nome aqui, ele pode estar vazio.
+
+88
+00:06:51.440 --> 00:06:54.079
+Pode ser o momento que a pessoa não escreveu nada e clicou no botão
+
+89
+00:06:54.079 --> 00:06:57.040
+ou no momento que carregou alguma outra parte do nosso webapp.
+
+90
+00:06:57.040 --> 00:07:01.600
+Porque o StreamIt funciona de uma forma onde qualquer interação acaba recarregando todo o código.
+
+91
+00:07:01.600 --> 00:07:05.519
+Então eu vou ter que checar pra ver se esse nome aqui tem algum valor ou não.
+
+92
+00:07:05.519 --> 00:07:11.920
+E pra fazer isso eu posso fazer algo como if not name st.stop.
+
+93
+00:07:11.920 --> 00:07:13.760
+Então o que que tá acontecendo aqui?
+
+94
+00:07:13.760 --> 00:07:16.640
+Eu tô perguntando se esse nome aqui não tem valor nenhum,
+
+95
+00:07:16.640 --> 00:07:18.720
+que é o que eu faço aqui com if not name,
+
+96
+00:07:18.720 --> 00:07:20.720
+então eu tô pedindo pro StreamIt parar aqui.
+
+97
+00:07:20.720 --> 00:07:24.399
+Então ele não vai seguir qual é a execução do meu webapp a partir daqui
+
+98
+00:07:24.399 --> 00:07:27.760
+e o webapp vai exibir só essa parte inicial aqui em cima.
+
+99
+00:07:27.760 --> 00:07:30.000
+Posso então mostrar pra vocês como é que tá até aqui.
+
+100
+00:07:30.000 --> 00:07:32.799
+A única questão é que quando a gente tá rodando o StreamIt,
+
+101
+00:07:32.799 --> 00:07:34.959
+a gente não consegue rodar esse código aqui diretamente.
+
+102
+00:07:34.959 --> 00:07:36.720
+Se a gente tentar rodar ele até dá um aviso.
+
+103
+00:07:36.720 --> 00:07:39.440
+Vai dar algum erro em algum momento aqui e ele vai dizer
+
+104
+00:07:39.440 --> 00:07:44.000
+aviso, pra ver esse aplicativo do StreamIt, rode com o seguinte comando.
+
+105
+00:07:44.000 --> 00:07:45.600
+E aí é StreamIt run.
+
+106
+00:07:45.600 --> 00:07:47.279
+Esse daqui é o comando que a gente tem que passar.
+
+107
+00:07:47.279 --> 00:07:49.600
+Então eu não posso rodar diretamente com o Python,
+
+108
+00:07:49.600 --> 00:07:53.839
+eu preciso abrir o terminal e escrever aqui StreamIt run
+
+109
+00:07:53.839 --> 00:07:56.880
+e passar o nome do arquivo, no caso esse mini-projeto webapp.
+
+110
+00:07:57.519 --> 00:07:59.600
+Mini-projeto webapp IBGE.
+
+111
+00:07:59.600 --> 00:08:03.119
+Eu escrevi aqui só mini, dei um tab e o computador já completa pra mim.
+
+112
+00:08:03.119 --> 00:08:04.399
+Vou dar um enter aqui.
+
+113
+00:08:04.399 --> 00:08:06.640
+Geralmente isso faz já com que ele abra a janela,
+
+114
+00:08:06.640 --> 00:08:08.000
+já apareceu até aqui.
+
+115
+00:08:08.000 --> 00:08:12.079
+E tá o webapp aqui rodando então, webapp nomes, dados de IBGE,
+
+116
+00:08:12.079 --> 00:08:13.600
+tá até o link que eu botei aqui.
+
+117
+00:08:13.600 --> 00:08:16.079
+Consulte o nome, que é aquele prompt que eu passei.
+
+118
+00:08:16.079 --> 00:08:21.359
+Se eu passar aqui pro lado, vou reduzir essa parte aqui e aqui também.
+
+119
+00:08:22.079 --> 00:08:24.399
+E vejam que basicamente tudo que eu botei aqui assim
+
+120
+00:08:24.399 --> 00:08:27.119
+tava tendo com o webapp que tá aqui do lado.
+
+121
+00:08:27.119 --> 00:08:29.679
+Então o título webapp nomes tá aqui.
+
+122
+00:08:30.480 --> 00:08:33.119
+Essa parte que dados de IBGE é esse trecho aqui.
+
+123
+00:08:33.119 --> 00:08:37.200
+E aqui é o text input que tem esse promptzinho,
+
+124
+00:08:37.200 --> 00:08:39.840
+na verdade um escrito em cima, que é consulte o nome aqui.
+
+125
+00:08:39.840 --> 00:08:42.000
+Então ele tá esperando por uma interação aqui.
+
+126
+00:08:42.000 --> 00:08:44.000
+Então posso botar agora Juliano.
+
+127
+00:08:44.000 --> 00:08:46.239
+Se eu der um enter aqui, vejam que já rodou,
+
+128
+00:08:46.239 --> 00:08:48.880
+porque apareceu coisa aqui no terminal.
+
+129
+00:08:48.880 --> 00:08:49.200
+Por quê?
+
+130
+00:08:49.280 --> 00:08:51.039
+Porque o que tá acontecendo aqui assim,
+
+131
+00:08:51.039 --> 00:08:54.320
+é que ele tá pegando o valor aqui assim do nome por década,
+
+132
+00:08:54.320 --> 00:08:55.359
+e depois tá printando.
+
+133
+00:08:55.359 --> 00:08:57.919
+É a única coisa que o meu webapp tá fazendo até aqui.
+
+134
+00:08:57.919 --> 00:08:59.679
+Mas vejam então que ele já tá funcionando.
+
+135
+00:08:59.679 --> 00:09:01.919
+Se eu vier aqui e trocar então Maria,
+
+136
+00:09:01.919 --> 00:09:02.960
+der um enter,
+
+137
+00:09:02.960 --> 00:09:04.080
+aparece o resultado de novo.
+
+138
+00:09:04.080 --> 00:09:06.479
+Se eu vier aqui e botar, sei lá, João,
+
+139
+00:09:06.479 --> 00:09:08.400
+der um enter, vai aparecer o resultado de novo.
+
+140
+00:09:08.400 --> 00:09:12.080
+Ele já tá rodando dinamicamente no momento que eu digito e aperto enter,
+
+141
+00:09:12.080 --> 00:09:14.960
+ele vai lá e busca o IBGE e retorna pro meu webapp.
+
+142
+00:09:14.960 --> 00:09:16.479
+Vou pausar a execução aqui,
+
+143
+00:09:16.479 --> 00:09:19.440
+fechar essa janela e voltar aqui pro nosso editor de código.
+
+144
+00:09:19.440 --> 00:09:22.239
+O que eu vou fazer primeiro com esse resultado aqui desse dicionário,
+
+145
+00:09:22.239 --> 00:09:24.880
+é transformar no que se chama um data frame do pandas,
+
+146
+00:09:24.880 --> 00:09:27.200
+que é como se fosse uma tabela essencialmente.
+
+147
+00:09:27.200 --> 00:09:29.440
+E pra fazer isso a partir de um dicionário,
+
+148
+00:09:29.440 --> 00:09:32.080
+o que eu posso fazer é chamar essa variável de df,
+
+149
+00:09:32.080 --> 00:09:33.280
+que também é uma convenção,
+
+150
+00:09:33.280 --> 00:09:36.960
+pd.dataframe.fromdict.
+
+151
+00:09:36.960 --> 00:09:40.000
+Então eu vou criar um desses data frames a partir de um dicionário.
+
+152
+00:09:40.000 --> 00:09:42.159
+Eu vou passar esse dicionário aqui de década,
+
+153
+00:09:42.159 --> 00:09:43.359
+dict décadas,
+
+154
+00:09:43.359 --> 00:09:46.000
+e eu preciso passar ainda um argumento que chama orient,
+
+155
+00:09:46.000 --> 00:09:47.280
+igual a index,
+
+156
+00:09:47.280 --> 00:09:50.559
+pra ele entender que os dados estão aliados de forma onde cada uma das chaves
+
+157
+00:09:50.559 --> 00:09:53.599
+e cada um dos valores seriam as duas colunas da tabela que eu vou ter.
+
+158
+00:09:53.599 --> 00:09:56.479
+Então faltou na verdade aqui a importação do pandas,
+
+159
+00:09:56.479 --> 00:09:58.000
+que ele tá avisando aqui,
+
+160
+00:09:58.000 --> 00:09:59.919
+eu tenho que vir aqui em cima e importar também.
+
+161
+00:10:00.000 --> 00:10:03.000
+import pandas spd
+
+162
+00:10:03.000 --> 00:10:07.800
+E essa é de novo a importação padrão, vocês vão ver geralmente o pandas sendo importado dessa forma.
+
+163
+00:10:07.800 --> 00:10:13.000
+E agora o que eu posso colocar aqui embaixo para exibir essa tabela é um st.dataframe
+
+164
+00:10:13.000 --> 00:10:15.800
+e passando esse dataframe que eu acabei de criar.
+
+165
+00:10:15.800 --> 00:10:19.799
+Então o streamlit já tem um componente que funciona justamente para dataframes.
+
+166
+00:10:19.799 --> 00:10:22.799
+Então acaba sendo muito fácil de a gente exibir eles no streamlit.
+
+167
+00:10:22.799 --> 00:10:26.799
+Então agora é só eu voltar aqui para o terminal e rodar aquele mesmo código de antes.
+
+168
+00:10:26.799 --> 00:10:33.599
+Abriu aqui a minha página no streamlit, consulte o nome, Juliano, vou executar.
+
+169
+00:10:33.599 --> 00:10:36.599
+E aí vejam que apareceu aqui a tabela dos resultados.
+
+170
+00:10:36.599 --> 00:10:40.599
+Está aparecendo cada um dos anos, ou cada uma das décadas, e a frequência do nome.
+
+171
+00:10:40.599 --> 00:10:43.599
+Então vejam quantas coisas simples acabam acontecendo aqui.
+
+172
+00:10:43.599 --> 00:10:45.599
+E a gente está combinando essas pecinhas diferentes.
+
+173
+00:10:45.599 --> 00:10:50.599
+Eu estou criando uma tabela com pandas, eu estou usando o streamlit que é uma forma muito simples
+
+174
+00:10:50.599 --> 00:10:53.599
+da gente definir um webapp, vou fechar aqui novamente.
+
+175
+00:10:53.599 --> 00:10:58.599
+Vejam, eu fiz poucas linhas aqui e eu já tenho um webapp rodando efetivamente.
+
+176
+00:10:58.599 --> 00:11:02.599
+E eu estou combinando isso com a chamada para API para pegar os dados que estão remotos,
+
+177
+00:11:02.599 --> 00:11:04.599
+que estão lá no servidor do IBGE.
+
+178
+00:11:04.599 --> 00:11:07.599
+Então várias coisas que eu estou fazendo com muitas poucas linhas de código.
+
+179
+00:11:07.599 --> 00:11:13.599
+Eu estou aqui em 42 linhas e na verdade está um código que eu poderia até reduzir mais as linhas se eu quisesse.
+
+180
+00:11:13.599 --> 00:11:18.599
+Estou fazendo bastante coisa que é estrutura de função, coisa que eu poderia efetivamente cortar se eu quisesse.
+
+181
+00:11:18.599 --> 00:11:22.599
+E outra coisa que eu quero mostrar aqui para vocês é o st.linechart.
+
+182
+00:11:22.599 --> 00:11:27.599
+Como o nome diz, vai ser um gráfico de linha e talvez não surpreenda mais muito vocês agora,
+
+183
+00:11:27.599 --> 00:11:31.599
+mas ele já está pronto para trabalhar com dataframes onde tem essas duas colunas.
+
+184
+00:11:31.599 --> 00:11:36.599
+Então se eu só fizesse dessa forma e rodar o webapp, voltando aqui novamente,
+
+185
+00:11:36.599 --> 00:11:39.599
+digitando streamlit run e o nome do arquivo de Python.
+
+186
+00:11:39.599 --> 00:11:44.599
+Agora voltei aqui para o nosso webapp, vou fazer uma pesquisa novamente por Juliana, vou dar enter.
+
+187
+00:11:45.599 --> 00:11:50.599
+E vejam que apareceu aqui a tabela em cima e depois embaixo aqui um gráfico de linha.
+
+188
+00:11:50.599 --> 00:11:57.599
+Sem querer dei um pouquinho de zoom, mas vejam que eu já tenho a frequência dos nomes ao longo do tempo na forma de um gráfico.
+
+189
+00:11:57.599 --> 00:12:02.599
+Então se eu voltar aqui em cima agora e procurar por exemplo Pedro, vou dar enter,
+
+190
+00:12:02.599 --> 00:12:04.599
+aqui está a frequência e aqui tem um gráfico.
+
+191
+00:12:04.599 --> 00:12:09.600
+Então ali em 2000 a 2010, Pedro está um nome bastante famoso, ultimamente.
+
+192
+00:12:09.600 --> 00:12:11.600
+Vamos ver um outro nome aí, Rogério.
+
+193
+00:12:12.600 --> 00:12:18.600
+Rogério era um nome que teve um pico de popularidade nos anos 70 e 80,
+
+194
+00:12:18.600 --> 00:12:20.600
+hoje já não está mais tão frequente por exemplo.
+
+195
+00:12:20.600 --> 00:12:24.600
+Então olha só que interessante o tipo de coisa que a gente consegue fazer com esse webapp.
+
+196
+00:12:24.600 --> 00:12:27.600
+E para finalizar, para só botar a cereja do bolo aqui mesmo,
+
+197
+00:12:27.600 --> 00:12:31.600
+o que eu quero fazer é botar esse gráfico aqui à direita dessa tabela,
+
+198
+00:12:31.600 --> 00:12:33.600
+porque vocês vejam que tem um espaço sobrando.
+
+199
+00:12:33.600 --> 00:12:37.600
+Então eu vou voltar lá para o meu código, vou parar aqui a execução novamente.
+
+200
+00:12:37.600 --> 00:12:41.600
+E para fazer isso, o que eu posso fazer aqui é criar duas colunas dentro do string,
+
+201
+00:12:41.600 --> 00:12:44.600
+porque normalmente ele vai botando uma coisa abaixo da outra,
+
+202
+00:12:44.600 --> 00:12:46.600
+mas no momento que eu crio mais de uma coluna,
+
+203
+00:12:46.600 --> 00:12:49.600
+daí ele consegue botar as coisas numa coluna aqui e uma coluna logo ao lado.
+
+204
+00:12:49.600 --> 00:12:54.600
+Então eu vou criar duas colunas e para isso eu boto col1, col2 para saber que é cada uma das colunas,
+
+205
+00:12:54.600 --> 00:13:00.600
+st.columns e aqui eu vou passar uma lista de dois valores que vai ser 0.3 e 0.7.
+
+206
+00:13:00.600 --> 00:13:01.600
+O que isso significa?
+
+207
+00:13:01.600 --> 00:13:07.600
+Significa que a coluna da esquerda, esse col1, vai ocupar 30% da página, 0.3,
+
+208
+00:13:07.600 --> 00:13:10.600
+e a coluna da direita, col2, vai ocupar 0.7.
+
+209
+00:13:10.600 --> 00:13:14.600
+Isso porque a tabela já ocupa por padrão um espaço menor,
+
+210
+00:13:14.600 --> 00:13:16.600
+então eu não quero que fique metade do espaço para cada um deles,
+
+211
+00:13:16.600 --> 00:13:20.600
+eu quero que a tabela fique um pouquinho no canto e o gráfico fique um pouquinho maior.
+
+212
+00:13:20.600 --> 00:13:24.600
+Tendo isso feito, agora eu posso escrever uma coisa do tipo with col1,
+
+213
+00:13:24.600 --> 00:13:27.600
+e isso é uma sintaxe própria de Python,
+
+214
+00:13:27.600 --> 00:13:31.600
+onde dentro dessas linhas aqui que vieram logo embaixo,
+
+215
+00:13:31.600 --> 00:13:33.600
+e para isso eu tenho que também fazer uma indentação,
+
+216
+00:13:33.600 --> 00:13:39.600
+tudo o que eu estiver escrevendo aqui com essa indentação vai estar sendo colocado dentro dessa coluna 1.
+
+217
+00:13:39.600 --> 00:13:42.600
+Então eu vou botar esse data frame e além disso eu vou até criar um indicativo aqui,
+
+218
+00:13:42.600 --> 00:13:47.600
+st.write, e vou chamar isso daqui de frequência por década.
+
+219
+00:13:47.600 --> 00:13:51.600
+E a outra coluna, o que eu vou querer fazer aqui é with col2,
+
+220
+00:13:52.600 --> 00:13:57.600
+eu vou dar um tab aqui para passar para dentro e vou também escrever, digamos, um pequeno título ali em cima.
+
+221
+00:13:57.600 --> 00:14:02.600
+E essa daqui pode ser, digamos, evolução no tempo.
+
+222
+00:14:02.600 --> 00:14:07.600
+Então vejam só o que eu estou fazendo aqui, título, escrever aquele pequeno subtítulo,
+
+223
+00:14:07.600 --> 00:14:12.600
+aqui a parte onde tem o input, aqui eu estou pegando os dados e transformando naquele data frame,
+
+224
+00:14:12.600 --> 00:14:14.600
+e aqui eu estou criando duas colunas onde eu estou escrevendo dados.
+
+225
+00:14:14.600 --> 00:14:18.600
+Então a coluna 1, a informação está aqui, coluna 2, a informação está aqui.
+
+226
+00:14:18.600 --> 00:14:23.600
+Vamos rodar mais uma vez, abriu aqui, aquela mesma consulta, juliano, vou dar enter.
+
+227
+00:14:23.600 --> 00:14:28.600
+Já apareceu aqui, frequência por década, evolução no tempo, e vejam que apareceu bonitinho duas colunas.
+
+228
+00:14:28.600 --> 00:14:38.600
+Agora eu posso ficar trocando, Maria, Eduardo, Ana, Roberto, e assim por diante.
+
+229
+00:14:38.600 --> 00:14:42.600
+Vejam só, de novo um webapp bastante simples que a gente já criou com poucas linhas aqui em Python.
+
+230
+00:14:42.600 --> 00:14:46.600
+Último detalhe, galera, o que acontece se eu pesquisar aqui um nome qualquer que não existe?
+
+231
+00:14:46.600 --> 00:14:52.600
+Vai dar um problema lá no meio do meu código, na linha 24, e se eu voltar lá para a linha 24,
+
+232
+00:14:52.600 --> 00:14:56.600
+vamos ver o que está acontecendo, linha 24 está aqui, nessa linha aqui assim,
+
+233
+00:14:56.600 --> 00:15:02.600
+eu já estou tentando acessar as informações daqueles dados no primeiro elemento nessa chave rest.
+
+234
+00:15:02.600 --> 00:15:06.600
+Só que pode ser que essa chamada aqui da API retorne um dado vazio,
+
+235
+00:15:06.600 --> 00:15:11.600
+porque se o nome não existir lá dentro do BGE, ele vai retornar esse resultado aqui none,
+
+236
+00:15:11.600 --> 00:15:14.600
+então esse valor aqui vai ser none, e essa linha aqui vai dar erro.
+
+237
+00:15:14.600 --> 00:15:19.600
+Então o que eu tenho que fazer antes daqui assim, eu tenho que checar para ver se esse valor aqui assim existe ou se ele é nulo,
+
+238
+00:15:19.600 --> 00:15:25.600
+e novamente em Python a gente pode fazer isso com if not, e aí é variável, dados décadas,
+
+239
+00:15:25.600 --> 00:15:28.600
+aí eu quero retornar um dicionário vazio.
+
+240
+00:15:28.600 --> 00:15:33.600
+E além disso, no caso de ser um dicionário vazio, então essa função pegar nome por década vai retornar o dicionário vazio,
+
+241
+00:15:33.600 --> 00:15:40.600
+e se eu vier aqui embaixo eu posso ainda checar, e se eu vier aqui embaixo eu posso ainda checar para ver se esse dicionário é vazio,
+
+242
+00:15:41.600 --> 00:15:49.600
+if not dicto décadas, e aqui o que eu vou querer fazer é exibir para a pessoa uma mensagem informativa de não teve resultados para esse nome,
+
+243
+00:15:49.600 --> 00:15:56.600
+então vai ser algo como st.warning, então aqui assim esse warning já é uma caixinha formatada como um aviso para o usuário,
+
+244
+00:15:56.600 --> 00:16:07.600
+eu vou passar aqui um texto como nenhum dado encontrado para o nome, e aí o nome que foi pesquisado aqui, vai ser então como um fstring,
+
+245
+00:16:07.600 --> 00:16:13.600
+e mais uma vez, se isso acontecer eu não quero que o meu código siga adiante, então aqui eu vou botar novamente um st.stop,
+
+246
+00:16:13.600 --> 00:16:19.600
+então tem dois pontos de parada assim, quando a pessoa não digita nada na caixinha de texto, não aparece nada embaixo,
+
+247
+00:16:19.600 --> 00:16:26.600
+e se a pessoa digitar e der um enter mais for um nome que não existe, ele vai avisar e também não vai exibir a parte de baixo do nosso webapp,
+
+248
+00:16:26.600 --> 00:16:30.600
+vou até dar mais um enter aqui, e agora eu acho que ele está pronto com todas as coisas que a gente quer nele,
+
+249
+00:16:30.600 --> 00:16:39.600
+vamos testar uma última vez, a cara inicial do nosso webapp, vou digitar aqui juliano, dar enter, rodou aquele mesmo resultado,
+
+250
+00:16:39.600 --> 00:16:44.600
+e no momento que eu digito um nome que não existe, nenhum dado encontrado para o nome e tal e tal,
+
+251
+00:16:44.600 --> 00:16:51.600
+e agora não aparece mais aquela mensagem de erro, problema no nosso código, aparece uma mensagem informativa para o usuário que diz o que aconteceu,
+
+252
+00:16:51.600 --> 00:16:57.600
+e se vocês lerem essa caixinha que aparece aqui enquanto o instrument está rodando, tem até uma url assim da rede,
+
+253
+00:16:57.600 --> 00:17:02.600
+então qualquer coisa que esteja conectada na mesma rede aqui, a gente vai conseguir acessar,
+
+254
+00:17:02.600 --> 00:17:12.600
+por exemplo, se eu digitar esse endereço de IP aqui, 192.168.0.108.8501 no meu celular, está aqui rodando o mesmo webapp para vocês,
+
+255
+00:17:12.600 --> 00:17:22.600
+então eu posso fazer o mesmo tipo de consulta que eu acabei de fazer, vou botar aqui o nome juliano, dar um enter, e já está aparecendo aqui os dados,
+
+256
+00:17:22.600 --> 00:17:28.600
+vou escolar aqui para baixo, tem um gráfico ali também, a única diferença é que aqui como a tela é um pouco reduzida,
+
+257
+00:17:28.600 --> 00:17:33.600
+ele acabou passando a coluna da direita para baixo, mas vocês vejam que já tem os dados aí,
+
+258
+00:17:33.600 --> 00:17:39.600
+então essa é a outra vantagem do instrument, só de ter o código rodando aqui, todo mundo que está dentro dessa rede já tem acesso ao webapp.
+
+259
+00:17:39.600 --> 00:17:46.600
+Então é isso, espero que tenham gostado desse mini projeto que a gente fez aqui, espero que tenha realmente aberto a cabeça de vocês
+
+260
+00:17:46.600 --> 00:17:51.600
+para entender todas essas questões de API, de exibição de dados e como acaba sendo simples,
+
+261
+00:17:51.600 --> 00:17:59.600
+a gente fez um código aqui que deu talvez 50 linhas, 60 linhas, mas é um código relativamente simples do ponto de vista de programação,
+
+262
+00:17:59.600 --> 00:18:06.600
+então realmente mostra como ao mesmo tempo o Python é poderoso, como as bibliotecas são fáceis de usar e como a gente consegue fazer coisa legal,
+
+263
+00:18:06.600 --> 00:18:15.600
+tipo puxar dados da internet de algum servidor remoto qualquer, no caso aqui do IBGE, e exibir na tela para o nosso usuário de uma forma bastante simples,
+
+264
+00:18:15.600 --> 00:18:21.600
+a gente poderia rodar isso por exemplo dentro de uma empresa, de forma que todo mundo que esteja conectado à rede tenha acesso a esse dashboard.
+
+265
+00:18:21.600 --> 00:18:24.600
+Então beleza galera, vamos seguindo agora para a próxima aula.
+

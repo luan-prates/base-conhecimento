@@ -1,0 +1,1134 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:09.100
+Olá, tudo bem? Bem-vindo novamente a nossa aula e nessa aula nós vamos continuar lá no VS Code editando o arquivo do Docker.
+
+2
+00:00:09.100 --> 00:00:17.900
+Então vamos aqui na tela. Eu estou na pasta do aplicativo loja e eu preferiria que você começasse com o VS Code fechado, tá?
+
+3
+00:00:17.900 --> 00:00:24.600
+Por quê? Porque eu não quero que você corra o risco de estar com o dev container ou com o container, melhor dizendo, aberto.
+
+4
+00:00:24.700 --> 00:00:33.700
+Então vamos continuar aqui com o VS Code. Ele vai pedir, porque ele sabe que tem um Dockerfile, ele vai pedir para abrir, ó, reabrir no container.
+
+5
+00:00:33.700 --> 00:00:38.700
+Eu não quero fazer isso agora. Então algumas coisas que eu gostaria de fazer antes, né?
+
+6
+00:00:38.700 --> 00:00:43.700
+Por exemplo, vamos ver a questão das extensões que a gente já tem aqui, né?
+
+7
+00:00:43.700 --> 00:00:52.200
+A gente tem extensões do container tools, dev container e está faltando uma extensão do Docker.
+
+8
+00:00:52.299 --> 00:00:57.299
+Então vamos colocar aqui Docker. Toda extensão da Microsoft é uma da Docker. Vamos instalar.
+
+9
+00:00:57.299 --> 00:01:03.299
+Ah, não está instalada. Ah não, está aqui. Essa daqui, desculpa. Dev container é de cima e essa aqui é a Docker que não está instalada.
+
+10
+00:01:03.299 --> 00:01:06.300
+Tem que ser a da Microsoft, tá? Então vamos instalar.
+
+11
+00:01:06.300 --> 00:01:13.800
+E lá na lista das extensões, eu vou querer colocar essas três do container como recomendadas,
+
+12
+00:01:13.800 --> 00:01:21.800
+para que quando você abra o projeto novamente, em outra máquina, por exemplo, ele já recomende as extensões corretas.
+
+13
+00:01:21.900 --> 00:01:29.900
+Então eu vou apertar aqui nessa engrenagem cada extensão e colocar add to workspace recommendations, bem aqui.
+
+14
+00:01:29.900 --> 00:01:34.900
+E aí nessa outra de container também e a de Docker.
+
+15
+00:01:34.900 --> 00:01:41.900
+E aí se você for no código, aqui na pasta vscode, ele criou um arquivo extensions.json.
+
+16
+00:01:41.900 --> 00:01:49.900
+Você vai olhar aqui, ó, que tem recommendations e as três extensões que a gente colocou como recomendação.
+
+17
+00:01:50.000 --> 00:01:56.000
+Então se você abrir em outra máquina esse projeto, ele vai recomendar as extensões para instalar e a pessoa só vai apertando ok, ok.
+
+18
+00:01:56.000 --> 00:01:58.000
+Eu quero instalar, né? E aí vai ser instalado.
+
+19
+00:01:58.000 --> 00:02:04.000
+Aí tem outras extensões que eu gostaria que fossem instaladas sempre no container em si.
+
+20
+00:02:04.000 --> 00:02:11.000
+Então eu vou colocar aqui, ó, pylance para adicionar ao devcontainer.json, tá bem aqui, ó.
+
+21
+00:02:11.000 --> 00:02:19.000
+Add to devcontainer.json, pylance, o Python também e o Python Debugger.
+
+22
+00:02:19.100 --> 00:02:25.100
+Por quê? Porque essas extensões do Python eu quero que elas estejam presentes dentro do container
+
+23
+00:02:25.100 --> 00:02:33.100
+porque eu como vou estar executando o aplicativo dentro do container, eu quero que o vscode ache tudo o que ele precisa dentro do container
+
+24
+00:02:33.100 --> 00:02:41.100
+e aí eu consiga ver formatação, código colorido, marcações do editor dizendo se está faltando alguma coisa e tal.
+
+25
+00:02:41.100 --> 00:02:44.100
+Tudo isso esteja já bem configurado dentro do container.
+
+26
+00:02:44.199 --> 00:02:52.199
+E aí ele modificou aqui o arquivo devcontainer.json, ó, aqui customizações do vscode, extensões e botou as três extensões que eu falei.
+
+27
+00:02:52.199 --> 00:02:53.199
+Eu vou salvar esse arquivo.
+
+28
+00:02:53.199 --> 00:03:01.199
+Às vezes quando você salva o arquivo devcontainer.json ele já oferece para reconstruir o container, mas eu não vou querer fazer isso agora, tá?
+
+29
+00:03:01.199 --> 00:03:02.199
+Vamos lá.
+
+30
+00:03:02.199 --> 00:03:10.199
+Agora vamos para o doc file e lembrando que eu tenho uma camada chamada build e agora eu vou criar outra camada de desenvolvimento.
+
+31
+00:03:10.300 --> 00:03:17.300
+Uma camada que somente vai ser colocada no container final quando a gente está aqui no vscode.
+
+32
+00:03:17.300 --> 00:03:19.300
+Ela não vai ser colocada em produção, tá?
+
+33
+00:03:19.300 --> 00:03:22.300
+Então eu vou configurar algumas coisas que durante o desenvolvimento são interessantes.
+
+34
+00:03:22.300 --> 00:03:30.300
+Então nessa camada nós vamos fazer ela como from build, quer dizer, a gente vai aproveitar a camada anterior, né?
+
+35
+00:03:30.300 --> 00:03:32.300
+Desculpa, o estágio anterior, né?
+
+36
+00:03:32.300 --> 00:03:37.300
+E esse novo estágio a gente vai chamar de development.
+
+37
+00:03:37.399 --> 00:03:47.399
+Aí dentro desse estágio nós vamos dizer que o usuário que eu quero que execute os comandos em seguida seja o usuário chamado asimov,
+
+38
+00:03:47.399 --> 00:03:49.399
+que foi um usuário criado anteriormente.
+
+39
+00:03:49.399 --> 00:03:58.399
+Esse usuário asimov foi criado no estágio build, mas ele também vai estar presente no estágio development, que é desenvolvimento,
+
+40
+00:03:58.399 --> 00:04:02.399
+porque esse estágio ele depende do estágio build.
+
+41
+00:04:02.399 --> 00:04:04.399
+Na produção a gente vai ter algo parecido.
+
+42
+00:04:04.500 --> 00:04:07.500
+O estágio de produção ele vai depender do build.
+
+43
+00:04:07.500 --> 00:04:09.500
+Também ele vai ter esse usuário asimov.
+
+44
+00:04:09.500 --> 00:04:14.500
+Bom, como eu tenho esse usuário asimov e aqui quando eu criei ele, eu coloquei o parâmetro "-m",
+
+45
+00:04:14.500 --> 00:04:16.500
+significa que ele tem uma pasta home.
+
+46
+00:04:16.500 --> 00:04:23.500
+Então eu posso utilizar o Python, que está já instalado, já vem com a imagem base,
+
+47
+00:04:23.500 --> 00:04:26.500
+que é essa imagem aqui, já vem com o Python.
+
+48
+00:04:26.500 --> 00:04:33.500
+Eu posso pedir para o Python criar um ambiente virtual, um VM, na pasta home desse usuário.
+
+49
+00:04:33.600 --> 00:04:38.600
+Poderia botar a barra home asimov, mas eu estou usando a variável de ambiente mesmo,
+
+50
+00:04:38.600 --> 00:04:40.600
+a variável de ambiente home.
+
+51
+00:04:40.600 --> 00:04:46.600
+Vou pedir para criar dentro da pasta dele o ambiente na pasta VM.
+
+52
+00:04:46.600 --> 00:04:54.600
+Então é como se fosse barra home, eu poderia ter colocado aqui, barra home, barra asimov, barra VM.
+
+53
+00:04:54.600 --> 00:04:57.600
+Então ele vai criar nesse caminho o ambiente virtual.
+
+54
+00:04:57.600 --> 00:04:58.600
+Aí eu vou salvar.
+
+55
+00:04:58.700 --> 00:05:00.700
+Ok, só que a gente tem um problema.
+
+56
+00:05:00.700 --> 00:05:07.700
+Se eu começar a criar arquivos ou manipular arquivos ou o próprio editor como um usuário asimov,
+
+57
+00:05:07.700 --> 00:05:10.700
+o usuário que eu estou no host é o Daniel.
+
+58
+00:05:10.700 --> 00:05:16.700
+O Daniel tem uma identidade e tem uma identidade de grupo, um user ID e um grupo ID.
+
+59
+00:05:16.700 --> 00:05:19.700
+E o asimov pode ter outro, pode ter um número diferente.
+
+60
+00:05:19.700 --> 00:05:24.700
+E isso, como a gente vai compartilhar a pasta que tem o código fonte do projeto,
+
+61
+00:05:24.700 --> 00:05:26.700
+pode começar a dar problemas de permissão.
+
+62
+00:05:26.799 --> 00:05:32.799
+Então eu tenho que informar ao DevContainer que usuário que eu vou utilizar para editar o código dentro do container.
+
+63
+00:05:32.799 --> 00:05:35.799
+E com isso ele vai ajustar todas as permissões para mim.
+
+64
+00:05:35.799 --> 00:05:44.799
+Ele vai mudar o user ID e o grupo ID, que é a identidade de usuário e a identidade de grupo do asimov,
+
+65
+00:05:44.799 --> 00:05:48.799
+para bater junto com a do Daniel que está do lado de fora no host.
+
+66
+00:05:48.799 --> 00:05:51.799
+E também eu preciso informar para o DevContainer quais os estágios que eu quero.
+
+67
+00:05:51.799 --> 00:05:54.799
+Eu quero o estágio build ou eu quero o estágio development?
+
+68
+00:05:54.799 --> 00:05:55.799
+Eu tenho que informar isso daí.
+
+69
+00:05:55.899 --> 00:05:58.899
+Quando só tem um estágio eu não preciso, ele vai pegar o que tiver na frente.
+
+70
+00:05:58.899 --> 00:06:00.899
+Mas quando tem dois eu preciso informar.
+
+71
+00:06:00.899 --> 00:06:04.899
+Então eu vou informar isso aqui no arquivo devcontainer.json
+
+72
+00:06:04.899 --> 00:06:09.899
+Então a primeira coisa que eu vou fazer é botar uma vírgula aqui e informar o target,
+
+73
+00:06:09.899 --> 00:06:17.899
+que é o alvo dos estágios, o estágio que é alvo, que vai ser o development.
+
+74
+00:06:17.899 --> 00:06:21.899
+Eu não coloco vírgula no final, logo depois vem chaves.
+
+75
+00:06:22.000 --> 00:06:27.000
+E aqui embaixo eu vou colocar o remote user, que é o usuário remoto, que é o asimov.
+
+76
+00:06:27.000 --> 00:06:30.000
+Aí eu coloco vírgula porque vem outras configurações depois.
+
+77
+00:06:30.000 --> 00:06:35.000
+Então nesse ponto, com isso daqui eu garanto que ele vai pegar o Dockerfile da gente
+
+78
+00:06:35.000 --> 00:06:40.000
+e ele vai executar tanto o estágio build como o estágio development.
+
+79
+00:06:40.000 --> 00:06:41.000
+Ele vai executar os dois.
+
+80
+00:06:41.000 --> 00:06:42.000
+Então eu vou salvar.
+
+81
+00:06:42.000 --> 00:06:47.000
+E agora como eu não estou no container, eu estou ainda na minha máquina mesmo,
+
+82
+00:06:47.100 --> 00:06:52.100
+eu vou pedir para ele reabrir isso aqui no container.
+
+83
+00:06:52.100 --> 00:06:56.100
+Vamos ver o que ele faz, se ele faz algum erro ou alguma coisa desse tipo.
+
+84
+00:06:56.100 --> 00:06:59.100
+Bom, ele conseguiu entrar, botou o usuário asimov.
+
+85
+00:06:59.100 --> 00:07:01.100
+Até agora parece que está tudo certo.
+
+86
+00:07:01.100 --> 00:07:06.100
+Ele pediu que eu reconstruísse porque eu modifiquei o Dockerfile ou alguma coisa do tipo.
+
+87
+00:07:06.100 --> 00:07:08.100
+Ou o Dockerfile ou o devcontainer.
+
+88
+00:07:08.100 --> 00:07:09.100
+Então eu vou reconstruir.
+
+89
+00:07:09.100 --> 00:07:11.100
+Ele vai fazer o processo todo.
+
+90
+00:07:11.100 --> 00:07:14.100
+Aí vamos ver aqui o log, o que ele está fazendo.
+
+91
+00:07:14.200 --> 00:07:16.200
+Ele está no ponto que está adicionando o usuário.
+
+92
+00:07:16.200 --> 00:07:19.200
+Ele está no build, que está em cache.
+
+93
+00:07:19.200 --> 00:07:21.200
+Tem a palavra cache, se você ver bem rapidamente.
+
+94
+00:07:21.200 --> 00:07:22.200
+Se quiser dar uma pausa no vídeo.
+
+95
+00:07:22.200 --> 00:07:25.200
+Porque como o build, eu não modifiquei nada no estágio build,
+
+96
+00:07:25.200 --> 00:07:27.200
+ele não refaz o estágio build.
+
+97
+00:07:27.200 --> 00:07:29.200
+Ele vai fazer o estágio development.
+
+98
+00:07:29.200 --> 00:07:34.200
+Bom, ele está instalando um monte de coisas aqui que tem a ver com aquelas extensões.
+
+99
+00:07:34.200 --> 00:07:36.200
+Parecendo extensions em alguns lugares.
+
+100
+00:07:36.200 --> 00:07:39.200
+Aquelas extensões que a gente escolheu que ele instalasse logo.
+
+101
+00:07:39.200 --> 00:07:42.200
+Ele está pedindo para ele instalar alguma coisa de repositório, extensões.
+
+102
+00:07:42.200 --> 00:07:43.200
+Não, não vou fazer nada disso.
+
+103
+00:07:43.299 --> 00:07:44.299
+Ele recomenda muita coisa.
+
+104
+00:07:44.299 --> 00:07:47.299
+Quando você vê, você está com 20 extensões instaladas.
+
+105
+00:07:47.299 --> 00:07:48.299
+E às vezes nem todas são necessárias.
+
+106
+00:07:48.299 --> 00:07:51.299
+Vamos abrir aqui um shell.
+
+107
+00:07:51.299 --> 00:07:52.299
+Beleza.
+
+108
+00:07:52.299 --> 00:07:54.299
+Então eu vou ver se eu tenho esse usuário.
+
+109
+00:07:57.299 --> 00:07:58.299
+Esse usuário Azimov.
+
+110
+00:07:58.299 --> 00:08:00.299
+Você vai ver que o userid dele é 1000.
+
+111
+00:08:00.299 --> 00:08:01.299
+É o mesmo que o meu.
+
+112
+00:08:01.299 --> 00:08:04.299
+Se eu for aqui fora, colocar id.
+
+113
+00:08:04.299 --> 00:08:05.299
+O meu também é 1000.
+
+114
+00:08:05.299 --> 00:08:07.299
+1000 no usuário e 1000 no grupo.
+
+115
+00:08:07.299 --> 00:08:11.299
+Eu testei isso com outro usuário, que era 1002.
+
+116
+00:08:11.299 --> 00:08:12.299
+E ele fez a mesma coisa.
+
+117
+00:08:12.399 --> 00:08:14.399
+Ele passa aqui para 1002.
+
+118
+00:08:14.399 --> 00:08:18.399
+Então ele faz esse ajuste para não dar problemas com as permissões de usuário.
+
+119
+00:08:18.399 --> 00:08:20.399
+Outras coisas que a gente vai mudar agora.
+
+120
+00:08:20.399 --> 00:08:22.399
+Ainda no DevContainer.
+
+121
+00:08:22.399 --> 00:08:27.399
+Eu vou informar onde é que eu quero que seja o espaço de usuário.
+
+122
+00:08:27.399 --> 00:08:30.399
+Ele está botando workspace loja para o padrão.
+
+123
+00:08:30.399 --> 00:08:32.400
+Eu não lembro se era esse que eu estava usando.
+
+124
+00:08:32.400 --> 00:08:35.400
+Mas eu vou pegar aqui minha notação de referência e colocar.
+
+125
+00:08:36.400 --> 00:08:40.400
+Eu geralmente gosto que o diretório padrão seja somente workspace.
+
+126
+00:08:40.500 --> 00:08:42.500
+Não tem o nome do aplicativo depois.
+
+127
+00:08:42.500 --> 00:08:43.500
+É só workspace.
+
+128
+00:08:43.500 --> 00:08:45.500
+Mas isso aqui é uma customização minha.
+
+129
+00:08:45.500 --> 00:08:47.500
+Dá para a gente trabalhar assim.
+
+130
+00:08:47.500 --> 00:08:48.500
+O que eu estou fazendo com isso aqui?
+
+131
+00:08:48.500 --> 00:08:50.500
+Eu estou pedindo para ele montar um diretório.
+
+132
+00:08:50.500 --> 00:08:53.500
+Que é o meu local de trabalho.
+
+133
+00:08:53.500 --> 00:08:55.500
+O meu diretório de trabalho, loja.
+
+134
+00:08:55.500 --> 00:08:57.500
+Como sendo somente workspace.
+
+135
+00:08:57.500 --> 00:09:01.500
+Então a fonte de onde ele veio é o diretório loja.
+
+136
+00:09:01.500 --> 00:09:03.500
+Ele vai ser somente workspace.
+
+137
+00:09:03.500 --> 00:09:06.500
+E o tipo de volume é um volume do tipo Bind.
+
+138
+00:09:06.500 --> 00:09:07.500
+Bind Mount.
+
+139
+00:09:07.500 --> 00:09:08.500
+É isso que ele está fazendo.
+
+140
+00:09:08.599 --> 00:09:10.599
+Ele está montando do jeito que a gente faz lá no Docker.
+
+141
+00:09:10.599 --> 00:09:13.599
+Só que é uma configuração diferente porque é do VS Code.
+
+142
+00:09:13.599 --> 00:09:15.599
+E o nome do meu diretório de trabalho?
+
+143
+00:09:15.599 --> 00:09:18.599
+Eu estou dizendo que o nome do meu diretório de trabalho é esse que eu coloquei aqui.
+
+144
+00:09:18.599 --> 00:09:19.599
+Que é o workspace.
+
+145
+00:09:19.599 --> 00:09:20.599
+Pronto.
+
+146
+00:09:20.599 --> 00:09:21.599
+E aí eu posso pedir.
+
+147
+00:09:21.599 --> 00:09:23.599
+Apertei CTRL S para salvar.
+
+148
+00:09:23.599 --> 00:09:25.599
+E ele já pede para reconstruir.
+
+149
+00:09:25.599 --> 00:09:27.599
+Toda vez que você fizer essas modificações, ele vai reconstruir.
+
+150
+00:09:27.599 --> 00:09:29.599
+Esse problema do setup inicial é isso.
+
+151
+00:09:29.599 --> 00:09:31.599
+Que demora um pouco mais.
+
+152
+00:09:31.599 --> 00:09:35.599
+Vamos aparecer algum erro aqui dizendo que ele não tem o tal de workspace.
+
+153
+00:09:35.599 --> 00:09:36.599
+Sim, eu entendi.
+
+154
+00:09:36.700 --> 00:09:41.700
+Porque a gente estava com o terminal aberto dentro de um tal de workspace loja.
+
+155
+00:09:41.700 --> 00:09:42.700
+Lembra?
+
+156
+00:09:42.700 --> 00:09:45.700
+E agora eu disse que o diretório loja era somente workspace.
+
+157
+00:09:45.700 --> 00:09:49.700
+Então dentro desse workspace que é o diretório loja não tem outro diretório loja.
+
+158
+00:09:49.700 --> 00:09:50.700
+Então vou fechar isso aqui.
+
+159
+00:09:50.700 --> 00:09:51.700
+Vamos sair.
+
+160
+00:09:51.700 --> 00:09:53.700
+Remote.
+
+161
+00:09:53.700 --> 00:09:55.700
+Reopen.
+
+162
+00:09:55.700 --> 00:09:57.700
+Folder Locally.
+
+163
+00:09:57.700 --> 00:09:59.700
+Que é para abrir o diretório localmente.
+
+164
+00:10:00.000 --> 00:10:04.000
+Vamos pedir pra ele novamente reabrir o container, vamos ver se dá certo agora.
+
+165
+00:10:04.000 --> 00:10:09.000
+Ah, deu certo agora, porque ele não tentou abrir o terminal num diretório que não existia.
+
+166
+00:10:09.000 --> 00:10:15.500
+Beleza. É legal quando dá esses erros também, porque a gente começa a ver que as coisas não fluem sempre 100%.
+
+167
+00:10:15.500 --> 00:10:19.000
+Tem que tentar, às vezes, fazer um pequeno ajuste.
+
+168
+00:10:19.000 --> 00:10:20.500
+Então vamos ver aqui o terminal.
+
+169
+00:10:20.500 --> 00:10:26.000
+Ele criou o diretório workspace e esse diretório é exatamente onde está meu aplicativo.
+
+170
+00:10:26.000 --> 00:10:29.000
+Está aqui o dockerfile. Vou botar ls-a.
+
+171
+00:10:30.500 --> 00:10:32.000
+Ls-a, porque aí a gente vê tudo.
+
+172
+00:10:32.000 --> 00:10:37.500
+Está aqui a parte do devcontainer, a parte do VS Code, o dockerfile, o app e tudo.
+
+173
+00:10:37.500 --> 00:10:41.500
+E tudo pertence ao Asimov.
+
+174
+00:10:41.500 --> 00:10:47.000
+Menos o diretório acima, porque esse diretório acima não é o nosso espaço de trabalho.
+
+175
+00:10:48.000 --> 00:10:51.500
+No caso vai ser o diretório barra, dentro do container.
+
+176
+00:10:51.500 --> 00:10:53.000
+Fora do container é outra coisa.
+
+177
+00:10:53.500 --> 00:10:54.000
+Está certo?
+
+178
+00:10:54.000 --> 00:10:56.000
+Bom, fizemos várias modificações interessantes.
+
+179
+00:10:56.000 --> 00:11:02.500
+Agora, se a gente clica aqui no app, ele aparece aqui que tem um Python como nossa linguagem,
+
+180
+00:11:02.500 --> 00:11:06.000
+mas eu não estou entendendo o que ele está pegando por interpretador.
+
+181
+00:11:06.000 --> 00:11:13.500
+Ele está pegando 3.13.5, só que ele está pegando o srlocalbinpython.
+
+182
+00:11:13.500 --> 00:11:21.500
+Ele não está pegando o nosso interpretador que deve estar dentro do VM que a gente construiu.
+
+183
+00:11:21.500 --> 00:11:29.000
+Então a gente precisa, primeiro, informar o devcontainer, aqui, onde está o interpretador.
+
+184
+00:11:29.000 --> 00:11:33.000
+Então a gente vai fazer uma customização dizendo onde está o interpretador Python,
+
+185
+00:11:33.000 --> 00:11:37.000
+porque senão ele vai pegar o interpretador Python que está dentro do container,
+
+186
+00:11:37.000 --> 00:11:41.500
+mas o interpretador geral, e não aquele que está dentro do VM.
+
+187
+00:11:41.500 --> 00:11:45.000
+Para isso você vai colocar esse texto assim, em The Extensions.
+
+188
+00:11:46.000 --> 00:11:50.500
+2 pontos, chaves, vírgula, Python default interpreter path,
+
+189
+00:11:50.500 --> 00:11:54.000
+quer dizer, o caminho padrão para o interpretador Python.
+
+190
+00:11:54.000 --> 00:11:59.500
+Aí eu estou colocando o caminho direto, home, asimovvm, que a gente colocou aqui no Dockerfile.
+
+191
+00:11:59.500 --> 00:12:05.000
+Esse caminho aqui é home, asimovvm, porque o usuário é asimovvm,
+
+192
+00:12:05.000 --> 00:12:08.500
+e bin, que tem um diretório bin dentro, e Python.
+
+193
+00:12:08.500 --> 00:12:16.500
+A gente pode verificar isso aqui, se a gente fizer ls, barra, home, barra, asimovvm,
+
+194
+00:12:16.500 --> 00:12:24.000
+aí tem o vmv lá, barra, vmv, e barra, bin.
+
+195
+00:12:24.000 --> 00:12:30.000
+Aí você vai ver que tem um Python aqui instalado, que é o 3.13.5.
+
+196
+00:12:30.000 --> 00:12:33.500
+Então agora, se eu salvar isso aqui, ele vai pedir para reconstruir,
+
+197
+00:12:33.500 --> 00:12:36.500
+o VSCode deve achar o Python correto.
+
+198
+00:12:36.500 --> 00:12:40.500
+E aí isso significa que quando a gente instalar pacotes, como o Requests,
+
+199
+00:12:40.500 --> 00:12:42.500
+que a gente vai precisar para esse projeto,
+
+200
+00:12:42.500 --> 00:12:46.000
+o editor não vai ficar reclamando dizendo que o Requests não está instalado,
+
+201
+00:12:46.000 --> 00:12:47.500
+porque ele não está conseguindo achar.
+
+202
+00:12:47.500 --> 00:12:52.000
+Ele vai achar porque ele está com o interpretador correto, dentro do ambiente venv.
+
+203
+00:12:52.000 --> 00:12:57.000
+Vamos abrir aqui o terminal, e se a gente colocar aqui o Python,
+
+204
+00:12:57.000 --> 00:13:04.000
+ele já diz aqui, 3, está logo abaixo do cursor do mouse, 3.13.5 venv.
+
+205
+00:13:04.000 --> 00:13:08.000
+Então ele está dentro do ambiente virtual, então ele já está no local correto.
+
+206
+00:13:08.000 --> 00:13:11.500
+E a gente aqui, eu acho que a gente está dentro do venv, será que a gente está?
+
+207
+00:13:11.500 --> 00:13:14.000
+Vou botar aqui, with Python.
+
+208
+00:13:14.000 --> 00:13:20.000
+É, ele já está achando o Python, agora, no caminho correto,
+
+209
+00:13:20.000 --> 00:13:22.000
+e está aparecendo aqui venv.
+
+210
+00:13:22.000 --> 00:13:26.000
+Só que eu vou fazer uma coisa que é um pouco redundante, mas, digamos assim,
+
+211
+00:13:26.000 --> 00:13:31.000
+às vezes quando você está fazendo configurações no VSCode,
+
+212
+00:13:31.000 --> 00:13:36.000
+você sem querer vai tirar isso daqui, e vai colocar um outro interpretador Python,
+
+213
+00:13:36.000 --> 00:13:39.000
+as coisas vão começar a ficar meio esquisitas no editor,
+
+214
+00:13:39.000 --> 00:13:43.000
+mas eu não quero que afete o que a gente está executando, que é o que mais importa.
+
+215
+00:13:43.000 --> 00:13:46.000
+Então eu vou modificar o Dockerfile para fazer mais uma coisinha,
+
+216
+00:13:46.000 --> 00:13:48.500
+antes da gente continuar escrevendo código Python.
+
+217
+00:13:48.500 --> 00:13:53.000
+Eu vou pedir para ele colocar dentro do arquivo bestrc,
+
+218
+00:13:53.000 --> 00:13:57.500
+o comando que a gente faz para carregar o venv na mão.
+
+219
+00:13:57.500 --> 00:13:59.500
+Então como é que a gente carrega o venv na mão?
+
+220
+00:13:59.500 --> 00:14:09.500
+A gente faz src, src, caminho, do venv, é o barrome, azimove, bin,
+
+221
+00:14:09.500 --> 00:14:13.500
+não, azimove, venv, bin, activate.
+
+222
+00:14:13.500 --> 00:14:15.500
+Não é esse comando que a gente faz normalmente?
+
+223
+00:14:15.500 --> 00:14:20.500
+Só que aí eu quero que esse comando, ele seja executado já direto, tá?
+
+224
+00:14:20.500 --> 00:14:24.500
+Ou seja, quando eu entrar num terminal,
+
+225
+00:14:24.500 --> 00:14:27.500
+eu quero que o terminal já esteja com o ambiente venv carregado,
+
+226
+00:14:27.500 --> 00:14:30.500
+independente do VS Code, independente do que o VS Code ache.
+
+227
+00:14:30.500 --> 00:14:34.500
+Aí para isso eu tenho que adicionar esse texto a um arquivo especial,
+
+228
+00:14:34.500 --> 00:14:41.500
+que é o arquivo, aqui na pasta rom do usuário, .bashrc.
+
+229
+00:14:41.500 --> 00:14:47.500
+Esse arquivo é executado toda vez que você carrega o interpretador bash.
+
+230
+00:14:47.500 --> 00:14:52.500
+Você carregou o interpretador bash, esse arquivo de comandos é executado.
+
+231
+00:14:52.500 --> 00:14:56.500
+Vamos ver aqui o conteúdo dele, o comando less.
+
+232
+00:14:56.500 --> 00:14:59.500
+Ah, ele não tem o comando less, olha dentro.
+
+233
+00:14:59.500 --> 00:15:01.500
+Vamos botar o cat, vamos ver se com cat dá certo.
+
+234
+00:15:01.500 --> 00:15:03.500
+Não tem o comando less dentro do container.
+
+235
+00:15:03.500 --> 00:15:05.500
+O container é um pouco mais enxuto, né?
+
+236
+00:15:05.500 --> 00:15:10.500
+Tá, então esse monte de comandos são executados toda vez que você abre o bash.
+
+237
+00:15:10.500 --> 00:15:16.500
+Eu queria que no final do arquivo, aqui, tivesse mais o comando src.
+
+238
+00:15:16.500 --> 00:15:17.500
+Então o que é que eu vou fazer?
+
+239
+00:15:17.500 --> 00:15:20.500
+Eu vou rodar o comando eixo.
+
+240
+00:15:20.500 --> 00:15:22.500
+Lembra que o comando eixo é um print, né?
+
+241
+00:15:22.500 --> 00:15:28.500
+Eu posso colocar aqui dentro isso, que é o que eu quero que ele imprima.
+
+242
+00:15:28.500 --> 00:15:35.500
+Só que eu posso ser um pouquinho mais profissional e botar aqui home em vez de asimov.
+
+243
+00:15:35.500 --> 00:15:39.500
+Porque se eu decidir depois mudar isso daqui, pelo menos essa parte aqui não quebra.
+
+244
+00:15:39.500 --> 00:15:41.500
+Se eu mudar o usuário, pelo menos essa parte não quebra.
+
+245
+00:15:41.500 --> 00:15:46.500
+E eu vou colocar isso dentro do arquivo .bashrc, que está no diretório home.
+
+246
+00:15:46.500 --> 00:15:49.500
+Então eu vou colocar aqui home.
+
+247
+00:15:49.500 --> 00:15:54.500
+Aliás, eu vou colocar assim, contil.bashrc.
+
+248
+00:15:54.500 --> 00:15:59.500
+Só que se eu fizer isso, ele só vai imprimir essas duas coisas na tela.
+
+249
+00:15:59.500 --> 00:16:00.500
+Eu não quero isso.
+
+250
+00:16:00.500 --> 00:16:05.500
+Eu quero que esse conteúdo, essa string, vá aparecer no arquivo.
+
+251
+00:16:05.500 --> 00:16:11.500
+A gente já fez isso com o comando eixo em aulas passadas, assim, com o sinal de maior.
+
+252
+00:16:12.500 --> 00:16:17.500
+Só que quando você bota o sinal de maior, ele vai colocar isso aqui no arquivo .bashrc,
+
+253
+00:16:17.500 --> 00:16:19.500
+mas apagar todo o conteúdo que já existe.
+
+254
+00:16:19.500 --> 00:16:20.500
+Eu não quero isso.
+
+255
+00:16:20.500 --> 00:16:22.500
+Eu quero que ele anexe.
+
+256
+00:16:22.500 --> 00:16:27.500
+Então para anexar ao arquivo .bashrc esse código, que vai carregar nosso ambiente,
+
+257
+00:16:27.500 --> 00:16:31.500
+eu boto maior, maior, que ele vai colocar isso nesse arquivo.
+
+258
+00:16:31.500 --> 00:16:34.500
+E toda vez que eu abrir o .bash, já vai estar no nosso ambiente.
+
+259
+00:16:34.500 --> 00:16:38.500
+Então eu vou salvar e eu vou pedir para reconstruir o container.
+
+260
+00:16:38.500 --> 00:16:41.500
+Então eu vou bem aqui, rebuild container.
+
+261
+00:16:41.500 --> 00:16:46.500
+Quando você não souber o comando, você pode colocar aqui também, envio command palette.
+
+262
+00:16:46.500 --> 00:16:49.500
+Aí você bota alguma coisa como rebuild ou build.
+
+263
+00:16:49.500 --> 00:16:53.500
+Aí aparece, dev container rebuild.
+
+264
+00:16:53.500 --> 00:16:55.500
+Ele vai tentar reconstruir o container.
+
+265
+00:16:55.500 --> 00:16:57.500
+Vamos ver aqui no log.
+
+266
+00:16:57.500 --> 00:17:00.500
+Já está bem adiantado porque tem muita coisa no cache.
+
+267
+00:17:00.500 --> 00:17:01.500
+Ok.
+
+268
+00:17:01.500 --> 00:17:03.500
+Vamos abrir aqui o terminal.
+
+269
+00:17:03.500 --> 00:17:06.500
+Quando você faz dessa maneira, ou seja, carregando na mão,
+
+270
+00:17:06.500 --> 00:17:10.500
+ele aparece o envio da maneira correta que a gente costuma ver,
+
+271
+00:17:10.500 --> 00:17:12.500
+que é entre parênteses quando está no bash.
+
+272
+00:17:12.500 --> 00:17:17.500
+Então se você ver agora o conteúdo do arquivo .bashrc,
+
+273
+00:17:17.500 --> 00:17:20.500
+no finalzinho do arquivo está o comando search.
+
+274
+00:17:20.500 --> 00:17:25.500
+Então toda vez que você entrar no terminal, ele já vai estar com o envio carregado.
+
+275
+00:17:25.500 --> 00:17:27.500
+Bom, a gente já tem bastante coisa configurada.
+
+276
+00:17:27.500 --> 00:17:29.500
+Eu não quero esticar muito mais essa aula.
+
+277
+00:17:29.500 --> 00:17:30.500
+Ela já está bem longa.
+
+278
+00:17:30.500 --> 00:17:34.500
+E na próxima aula a gente vai começar realmente a programar em Python.
+
+279
+00:17:34.500 --> 00:17:37.500
+A gente, por enquanto, configurou nosso ambiente de desenvolvimento
+
+280
+00:17:37.500 --> 00:17:40.500
+dentro do VS Code usando o dev container.
+
+281
+00:17:40.500 --> 00:17:43.500
+Na próxima aula a gente começa a programar mesmo em Python.
+
+282
+00:17:43.500 --> 00:17:44.500
+Então até a próxima aula.
+
+283
+00:17:44.500 --> 00:17:45.500
+Tchau, tchau.
+

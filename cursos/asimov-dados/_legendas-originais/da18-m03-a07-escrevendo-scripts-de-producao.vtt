@@ -1,0 +1,274 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:11.340
+Olá, muito bem-vindos novamente a nossa aula. Vamos continuar de onde a gente parou, a gente vai ter que criar a parte agora toda de produção e vamos ter que nos preocupar agora também com o cron, que vai executar dentro do container em produção.
+
+2
+00:00:11.340 --> 00:00:22.340
+Tá, primeira coisa que a gente vai fazer, vamos escrever uns scripts. Essa parte de scripts até agora ela tem estado vazia. Então, o nosso primeiro script vai ser o arquivo run.sh
+
+3
+00:00:22.340 --> 00:00:28.340
+Ele vai ser um shell script que vai ser responsável por rodar o nosso programa Python em produção.
+
+4
+00:00:28.340 --> 00:00:39.139
+Se você lembra bem, o app.py, ele verifica uma variável de ambiente chamada production para determinar os caminhos, esses caminhos aqui. Vou copiar aqui para facilitar nossa vida.
+
+5
+00:00:39.139 --> 00:00:53.639
+Esses caminhos aqui vão estar presentes somente em produção. Então, vamos lá no run.sh, colocar aqui esses dois caminhos e como eu quero que eles estejam em produção, eu vou usar o comando mkdir-p
+
+6
+00:00:53.639 --> 00:01:13.839
+Porque se por algum acaso esse caminho já existir, ele vai criar a pasta logs dentro da pasta data e a pasta JSON dentro da pasta data.
+
+7
+00:01:13.839 --> 00:01:27.040
+Esse script vai ser executado pelo usuário azimuth. Lembra o usuário azimuth que a gente colocou aqui no Dockerfile? Ele vai estar presente em produção também, esse usuário. Ele que vai executar o nosso programa.
+
+8
+00:01:27.040 --> 00:01:37.839
+Por que eu não deixo o root executar como tem sido até agora? Não é costumeiro, não é coisa boa para segurança você deixar o seu programa final feito em Python executar como super usuário.
+
+9
+00:01:37.839 --> 00:01:52.839
+Porque facilita, principalmente se for um servidor, o hacker ter acesso a privilégios que ele não deveria ter em primeiro lugar. Então, por questão de segurança, a gente já costuma executar o script como um usuário que não seja o root.
+
+10
+00:01:52.839 --> 00:02:08.839
+Como esse é um shell script, eu vou colocar aqui para ele executar com o comando sh. Poderia ser o bash também, mas eu vou deixar o sh que é mais simples. E vamos colocar uma variável de produção, export production.
+
+11
+00:02:08.839 --> 00:02:21.839
+Então, esse shell script está criando uma variável chamada production com valor 1. Então, essa variável de ambiente vai existir quando o programa for rodar. E aí eu vou dar o caminho completo para o interpretador Python.
+
+12
+00:02:21.839 --> 00:02:37.839
+Eu espero que o interpretador Python seja instalado da mesma maneira que a gente fez em desenvolvimento, instalando o interpretador Python na pasta home do usuário, azimove, seja instalado na pasta home do usuário azimove também em produção.
+
+13
+00:02:37.839 --> 00:02:52.839
+Então, na produção eu vou fazer a mesma coisa. Eu posso colocar o caminho direto, barra home, barra azimove, é usuário. O Python está instalado dentro do venv, bin, python.
+
+14
+00:02:52.839 --> 00:03:08.839
+A gente pode observar isso aqui. Se eu fizer ls, barra home, barra azimove, aí tem o diretório venv, então eu faço ls, barra home, azimove, venv, bin e aparece o tal do Python.
+
+15
+00:03:08.839 --> 00:03:25.839
+E aí eu vou passar o caminho para o aplicativo. Eu espero colocar o aplicativo, no final das contas, dentro da pasta app, parecido com o que está aqui. Tem uma pasta app e dentro dessa pasta app vai ter o app.py.
+
+16
+00:03:25.839 --> 00:03:42.839
+Então eu espero fazer algo parecido. Vai ser barra app, só que na pasta raiz, barra app, app.py, aí eu vou passar os parâmetros. Eu não precisaria passar provavelmente o Python aqui para o script executar.
+
+17
+00:03:42.839 --> 00:03:59.839
+Só que o shibang no arquivo app.py é muito possível que ele execute e retorne o Python 3 que veio com o container e não o Python 3 do venv que eu estou utilizando, do ambiente virtualizado.
+
+18
+00:03:59.839 --> 00:04:07.839
+Então, por isso eu estou forçando, passando o Python. Ele vai ignorar o shibang, o Python entende o shibang, ele ignora e continua executando o script normalmente.
+
+19
+00:04:07.839 --> 00:04:20.839
+Vou passar o parâmetro cartes, que eu vou querer que baixe também o cartes e vou querer também que baixe produtos. Vai baixar tudo. Aí é produtos. Eu coloquei a opção, na verdade, em português de produtos.
+
+20
+00:04:20.839 --> 00:04:44.839
+Ok, esse aqui é um script completo que vai ocorrer em produção. Só que como os logs vão ser salvos dentro da pasta data e da pasta criada dentro dela logs que pertence ao usuário Asimov, porque se não pertencer, como o usuário Asimov vai executar o programa, ele não vai conseguir salvar, a pasta data tem que existir e tem que pertencer dentro dela, tudo que estiver dentro dela ao usuário Asimov.
+
+21
+00:04:44.839 --> 00:04:59.839
+Mesma coisa a pasta app, ela vai ter que existir e tudo que tem dentro dela vai ter que pertencer ao usuário Asimov. Isso a gente vai fazer esses ajustes no Dockerfile quando for criar aquela parte de produção, mas a gente já chega lá.
+
+22
+00:04:59.839 --> 00:05:23.839
+Outra coisa que vai estar disponível para a gente vai ser o Cron. E para garantir que o Cron execute esse script 1.sh de tempos e tempos, eu tenho que ter um CronTab. Quem fez o curso de Cron, nós temos um curso na plataforma que é exatamente só sobre o Cron, como você executar scripts automaticamente, você sabe que você tem que escrever um arquivo CronTab.
+
+23
+00:05:23.839 --> 00:05:40.839
+E a gente vai escrever esse arquivo, só que ele é um pouquinho diferente, para isso eu vou aqui no Host te mostrar a pasta do Cron. Lembre-se, eu estou no Lumbuto e o Lumbuto é baseado no Debian, então a gente está em boas mãos, a coisa é bem parecida.
+
+24
+00:05:40.839 --> 00:05:55.839
+Então, dentro do etc.cron.d, você tem esses arquivos aqui, que são arquivos CronTab do sistema e esses arquivos não seguem o padrão do CronTab, eles são um pouquinho diferentes.
+
+25
+00:05:55.839 --> 00:06:14.839
+Então, eu vou botar aqui o conteúdo do Anacron, por exemplo. Aí você vai observar, nesse arquivo aqui de CronTab, ele tem a parte de data, tem um comando, esse comando complicado, que não interessa para a gente e tem um usuário, dizendo que esse comando, nessa data aqui, nesse conjunto de datas, vai ser executado pelo root.
+
+26
+00:06:14.839 --> 00:06:32.839
+Então, o Debian, ou todas as distribuições baseadas no Debian, elas, dentro do diretório etc.cron.d, você pode colocar um arquivo CronTab e dizer qual usuário que vai executar esse comando aqui, o comando que você escolheu.
+
+27
+00:06:32.839 --> 00:06:43.839
+É diferente de você fazer aquele CronTab-e, isso é uma coisa que está salva para o sistema inteiro, que vai executar o root e o root muda de usuário e executa o comando que você quer.
+
+28
+00:06:43.839 --> 00:06:57.839
+Então, a gente vai fazer isso. A gente vai criar esse arquivo, que na hora que a gente criar a imagem, usando o arquivo dockerfile, ele vai salvar naquele caminho etc.cron.d, com o nome que a gente quiser.
+
+29
+00:06:57.839 --> 00:07:10.839
+Então, vamos criar o arquivo myCronTab, aí esse myCronTab, ele vai ter 1, 2, 3, 4, 5 asteriscos, significa que vai executar a cada minuto.
+
+30
+00:07:10.839 --> 00:07:22.839
+É claro que você pode escolher uma data diferente, que ele execute as 2 da tarde, todo dia, ou então 2 da tarde, só nas segundas, mas como a gente está simulando algo que a gente quer ver acontecer rápido, então vai ser a todo minuto.
+
+31
+00:07:22.839 --> 00:07:33.839
+Esse CronTab de sistema, ele não segue o padrão, então eu tenho que dizer qual usuário que vai executar o comando que vem depois, então o usuário é o azimove, e o comando que eu quero é esse comando run.
+
+32
+00:07:33.839 --> 00:07:47.839
+E o comando run, eu vou colocar ele depois dentro do container, dentro da imagem, melhor dizendo, na pasta app, e ele vai estar aqui, app run.sh, então eu vou colocar aí.
+
+33
+00:07:47.839 --> 00:08:00.839
+Tá certo? Eu vou colocar aqui uma string de alerta, cuidado, arquivos CronTab precisam de uma linha vazia no final, porque eu passei aqui uns, sei lá, uns 10, 20 minutos tentando entender porque o CronTab não estava sendo disparado em produção.
+
+34
+00:08:00.839 --> 00:08:11.839
+É porque normalmente esses arquivos de CronTab, eles precisam de uma linha vazia no final, então eu preciso dessa linha 3 aqui vazia, é uma coisa bem chata, então eu coloquei já aqui o alerta para vocês,
+
+35
+00:08:11.839 --> 00:08:23.839
+porque eu passei um tempão assim, tentando descobrir o que estava acontecendo, aí eu descobri que era o arquivo CronTab que estava com uma linha vazia, vazia, que não estava aí no arquivo, é coisa chata.
+
+36
+00:08:23.839 --> 00:08:31.839
+Beleza, então a gente já tem como colocar o arquivo CronTab, como rodar, mas a gente vai ter que ter o entry point, então vamos fazer o nosso entry point agora.
+
+37
+00:08:31.839 --> 00:08:48.840
+Então aqui dentro de scripts eu vou colocar aqui o arquivo entrypoint.sh, vou botar aqui um shibang para o shell mais simples que é o sh, esse arquivo ele vai ser executado pelo root, tá?
+
+38
+00:08:48.840 --> 00:09:11.840
+Por que ele tem que ser executado pelo root? Porque por padrão aquela imagem que a gente utilizou do Python, lá que a gente pegou no Docker Hub, que está aqui no nosso Dockerfile, essa imagem ela não tem o Cron instalado, eu instalei o Cron na linha 4, mas o Cron ele não inicia, ele não inicia somente instalando ele, tem que ter alguém que inicie.
+
+39
+00:09:11.840 --> 00:09:24.840
+Quando você tem uma distribuição Linux completa, você tem uma série de scripts que iniciam para você, só que a gente não tem isso, a gente tem uma distribuição Linux, digamos assim, mínima para executar o nosso programa.
+
+40
+00:09:24.840 --> 00:09:48.840
+Então o entrypoint.sh sendo executado pelo root, eu posso iniciar o Cron, então basta eu iniciar o Cron, comando Cron, e aí se esse comando for encontrado, seria interessante que eu visse o log ocorrendo do nosso aplicativo, porque veja bem, o Cron executando ele vai ler de tempos e tempos o nosso CronTab, né?
+
+41
+00:09:48.840 --> 00:10:00.000
+Na verdade ele vai ler o CronTab uma vez e de tempos e tempos ele vai executar o run.sh, então vai ser da seguinte forma, começa o container, o entrypoint entra,
+
+42
+00:10:00.000 --> 00:10:10.000
+Inicie o Chrome, que vai ser o nosso coordenador, o scheduler, aí o Chrome lê o Chrome Tab e sabe que de minuto em minuto o usuário Asimov precisa executar esse script.
+
+43
+00:10:10.000 --> 00:10:22.000
+Aí esse script faz o que? Ele cria os diretórios onde você salva os dados e os logs. Se os diretórios não existirem, ele cria. Se já existirem, ele não faz nada por causa do parâmetro "-p".
+
+44
+00:10:22.000 --> 00:10:32.000
+Garante que vai executar em produção e executa o programa usando o caminho correto. Beleza! E quem vai executar isso aqui vai ser o usuário Asimov.
+
+45
+00:10:32.000 --> 00:10:41.000
+Então vai ser esse o fluxo. Só que o usuário Asimov, executando esse script, ele salva dados num caminho muito específico.
+
+46
+00:10:41.000 --> 00:10:56.000
+Se a gente olhar aqui o app.py, quando estiver em produção, ele vai salvar os arquivos de log aqui no data logs. Então vai ter o arquivo lá dentro, loja.log.
+
+47
+00:10:56.000 --> 00:11:03.000
+Só que a gente não vai ver. A gente vai ter que fazer um docker exec pra entrar dentro do container e ver esse arquivo de logs, mas eu não quero fazer isso.
+
+48
+00:11:03.000 --> 00:11:09.000
+Eu quero que eu faça o comando docker logs e eu consiga ver o log logo sem precisar entrar no container.
+
+49
+00:11:09.000 --> 00:11:14.000
+Pra isso eu tenho que garantir que o entry point imprima na tela o log.
+
+50
+00:11:14.000 --> 00:11:21.000
+Então, se o cron executar com sucesso, se ele achar o comando cron, eu vou colocar o i. É como se fosse o end do shell.
+
+51
+00:11:21.000 --> 00:11:28.000
+Se o cron executar, então você executa o próximo comando, que é o comando tail. O famoso comando tail.
+
+52
+00:11:28.000 --> 00:11:36.000
+Que vai seguir o arquivo barra data, barra logs, barra loja.log.
+
+53
+00:11:36.000 --> 00:11:38.000
+Esse arquivo que vai ser o nosso arquivo de log.
+
+54
+00:11:38.000 --> 00:11:42.000
+Só que assim que eu executar o entry point, esse arquivo não vai existir.
+
+55
+00:11:42.000 --> 00:11:49.000
+Porque ele só vai existir quando o aplicativo rodar, que o cron, garante que vai ser no próximo minuto.
+
+56
+00:11:49.000 --> 00:11:55.000
+Então eu vou botar aqui uma opção para o tail, melhor dizendo, chamada retry.
+
+57
+00:11:55.000 --> 00:12:01.000
+Que ele tenta novamente, de tempos em tempos, verificar se o arquivo existe.
+
+58
+00:12:01.000 --> 00:12:05.000
+Então se não existir, ele bota uma mensagem, ainda não existe esse arquivo, alguma coisa assim.
+
+59
+00:12:05.000 --> 00:12:07.000
+E aí daqui a pouco ele tenta de novo.
+
+60
+00:12:07.000 --> 00:12:13.000
+E o programa, a gente já deve ter iniciado, o cron já deve ter iniciado o programa.
+
+61
+00:12:13.000 --> 00:12:15.000
+Ele já deve ter baixado alguma coisa, então tem alguma coisa no log.
+
+62
+00:12:15.000 --> 00:12:17.000
+E aí a gente vai ver a mensagem de log.
+
+63
+00:12:17.000 --> 00:12:19.000
+Então a parte de scripts está pronta.
+
+64
+00:12:19.000 --> 00:12:26.000
+Aí o que a gente precisa fazer, que vai ser na próxima aula, é modificar o docker file para criar os diretórios,
+
+65
+00:12:26.000 --> 00:12:35.000
+copiar os arquivos, garantir as permissões necessárias para que a imagem, quando se tornar o container,
+
+66
+00:12:35.000 --> 00:12:43.000
+execute o entry point, o cron execute o run.sh e tudo funcione maravilhosamente.
+
+67
+00:12:43.000 --> 00:12:45.000
+Então a gente vai fazer isso na próxima aula.
+
+68
+00:12:45.000 --> 00:12:47.000
+Então até lá, tchau tchau.
+

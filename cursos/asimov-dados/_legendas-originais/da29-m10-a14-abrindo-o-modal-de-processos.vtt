@@ -1,0 +1,970 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:01.420
+Sejam bem-vindos a mais uma aula.
+
+2
+00:00:01.460 --> 00:00:04.620
+Nesta aula, a gente vai fazer o callback mais extenso que esse nosso programa tem.
+
+3
+00:00:04.920 --> 00:00:09.620
+Na verdade, nesta aula, provavelmente a gente vai quase que concluir esse projeto.
+
+4
+00:00:10.120 --> 00:00:12.720
+Vai ser a parte mais pesada.
+
+5
+00:00:12.760 --> 00:00:16.500
+Talvez não nesta aula, mas a gente vai iniciar o processo de lógica
+
+6
+00:00:16.540 --> 00:00:20.800
+que vai resolver o nosso programa, digamos assim.
+
+7
+00:00:21.080 --> 00:00:22.880
+Só antes de eu explicar para vocês a lógica,
+
+8
+00:00:23.260 --> 00:00:26.420
+na aula passada eu esqueci de adicionar essa linha aqui,
+
+9
+00:00:26.720 --> 00:00:30.760
+quando a gente está filtrando os processos em nome dos advogados.
+
+10
+00:00:31.840 --> 00:00:34.840
+Porque eu achei que o DataFrame já estava filtrado,
+
+11
+00:00:34.880 --> 00:00:37.840
+mas ele só tinha sido filtrado em relação ao DataFrame dos advogados.
+
+12
+00:00:38.300 --> 00:00:39.460
+Aqui embaixo a gente tem que filtrar de novo
+
+13
+00:00:39.500 --> 00:00:41.340
+em relação ao DataFrame dos processos.
+
+14
+00:00:42.540 --> 00:00:43.540
+Beleza?
+
+15
+00:00:44.180 --> 00:00:45.180
+Então é só isso.
+
+16
+00:00:45.420 --> 00:00:47.140
+Mas voltando aqui para a lógica.
+
+17
+00:00:47.680 --> 00:00:49.300
+Hoje a gente vai fazer toda aquela função
+
+18
+00:00:49.340 --> 00:00:52.140
+que eu falei para vocês do modal de novo processo.
+
+19
+00:00:52.880 --> 00:00:55.960
+Porque nesta aula a gente vai linkar aqueles botões
+
+20
+00:00:55.960 --> 00:00:59.000
+que a gente fez com IDs dinâmicas
+
+21
+00:00:59.720 --> 00:01:02.380
+com o nosso modal de edição.
+
+22
+00:01:02.420 --> 00:01:03.760
+Porque dentro desse modal de edição
+
+23
+00:01:04.000 --> 00:01:06.220
+ele pode tanto editar quanto adicionar um novo processo.
+
+24
+00:01:06.260 --> 00:01:07.880
+Então a gente precisava daqueles botões
+
+25
+00:01:07.920 --> 00:01:10.800
+para que a gente pudesse realizar a nossa abertura de modal.
+
+26
+00:01:12.140 --> 00:01:14.500
+Então, como é que isso vai funcionar?
+
+27
+00:01:15.260 --> 00:01:17.880
+O Dash, da maneira que ele é construído,
+
+28
+00:01:17.920 --> 00:01:19.180
+da maneira que ele é estruturado,
+
+29
+00:01:19.420 --> 00:01:21.880
+ele não aceita que o mesmo componente
+
+30
+00:01:21.920 --> 00:01:24.680
+seja o output de duas funções, para não dar conflito.
+
+31
+00:01:25.100 --> 00:01:28.140
+Porque se duas funções forem ativadas ao mesmo tempo
+
+32
+00:01:28.300 --> 00:01:29.760
+e elas tiverem o mesmo output,
+
+33
+00:01:29.980 --> 00:01:32.300
+dependendo do tempo que cada uma é percorrida,
+
+34
+00:01:32.600 --> 00:01:34.980
+pode ter um output diferente de uma maneira
+
+35
+00:01:35.020 --> 00:01:36.680
+ou de outra dentro do teu programa,
+
+36
+00:01:36.720 --> 00:01:37.940
+o que não é muito favorável.
+
+37
+00:01:38.760 --> 00:01:40.520
+Então, como é que a gente vai fazer?
+
+38
+00:01:41.520 --> 00:01:43.860
+Primeiro estudo. Lembra no início aqui no index
+
+39
+00:01:44.560 --> 00:01:46.400
+que a gente criou um Store Intermédio
+
+40
+00:01:46.440 --> 00:01:48.720
+e eu disse para vocês que eu ia explicar mais tarde?
+
+41
+00:01:49.100 --> 00:01:50.520
+O que vai ser esse Store Intermédio?
+
+42
+00:01:50.560 --> 00:01:52.480
+Esse Store Intermédio vai ser um DataFrame
+
+43
+00:01:53.320 --> 00:01:54.740
+que a gente vai criar ele aqui em cima.
+
+44
+00:01:54.980 --> 00:01:57.520
+Criar estrutura para o Store Intermediário, eu tinha pulado.
+
+45
+00:01:58.360 --> 00:02:00.440
+E esse DataFrame vai ter basicamente
+
+46
+00:02:00.480 --> 00:02:03.020
+os mesmos campos do Store de processo.
+
+47
+00:02:04.020 --> 00:02:07.160
+Só que a única diferença é que ele tem esse campo aqui embaixo.
+
+48
+00:02:07.980 --> 00:02:09.660
+Esse campo aqui embaixo vai nos contar
+
+49
+00:02:09.700 --> 00:02:12.440
+se o campo de processo está desabilitado
+
+50
+00:02:12.600 --> 00:02:13.560
+ou se ele está habilitado.
+
+51
+00:02:13.600 --> 00:02:14.980
+Porque quando você está editando um processo,
+
+52
+00:02:15.020 --> 00:02:16.740
+você não quer que a pessoa edite o número do processo.
+
+53
+00:02:17.100 --> 00:02:18.480
+Afinal, se você editar o número do processo,
+
+54
+00:02:18.520 --> 00:02:19.560
+ele é um processo novo.
+
+55
+00:02:20.220 --> 00:02:22.900
+A gente só quer que a pessoa possa editar os dados acima.
+
+56
+00:02:23.360 --> 00:02:26.400
+Então, quando a gente usar esse Store Intermédio
+
+57
+00:02:27.180 --> 00:02:29.320
+para comunicar entre um Callback e outro.
+
+58
+00:02:29.560 --> 00:02:33.520
+Então, esse Store Intermédio vai ser o Output
+
+59
+00:02:34.100 --> 00:02:37.320
+do Callback que abre o nosso modal
+
+60
+00:02:37.640 --> 00:02:41.940
+e vai ser o Input do Callback de edição ou edição de processo.
+
+61
+00:02:41.980 --> 00:02:45.140
+Então, a gente vai saber que se essa coluna tiver como desabilitada,
+
+62
+00:02:45.520 --> 00:02:46.780
+significa que a gente está em uma edição.
+
+63
+00:02:47.240 --> 00:02:49.540
+Se essa coluna tiver como habilitada,
+
+64
+00:02:49.860 --> 00:02:55.700
+significa que a gente está em uma edição de processo.
+
+65
+00:02:55.740 --> 00:02:59.860
+Então, se o número de processo, a edição dele,
+
+66
+00:02:59.900 --> 00:03:01.580
+estiver desabilitada, a gente está em uma edição.
+
+67
+00:03:02.120 --> 00:03:03.320
+Eu posso ter me enrolado um pouco,
+
+68
+00:03:03.360 --> 00:03:06.740
+mas voltem um pouquinho o vídeo que vocês vão compreender.
+
+69
+00:03:07.280 --> 00:03:08.820
+Então, primeiro a gente instancia aqui,
+
+70
+00:03:08.860 --> 00:03:12.740
+a gente cria o Data dessa nossa estrutura intermediária.
+
+71
+00:03:13.040 --> 00:03:15.200
+A gente bota exatamente todas as colunas com o mesmo nome
+
+72
+00:03:15.240 --> 00:03:16.240
+e zera elas.
+
+73
+00:03:17.200 --> 00:03:20.360
+A intenção desse Data Intermediário
+
+74
+00:03:20.980 --> 00:03:22.700
+é um DataFrame com uma Row só.
+
+75
+00:03:22.740 --> 00:03:24.240
+Então, a gente vai sempre zerar essa Row
+
+76
+00:03:24.280 --> 00:03:26.160
+a partir do processo que a gente estiver trabalhando.
+
+77
+00:03:26.980 --> 00:03:28.320
+Então, a gente vai vir aqui embaixo do nosso Index
+
+78
+00:03:28.360 --> 00:03:32.280
+e a gente vai substituir esse Data pelo StoreInt
+
+79
+00:03:32.320 --> 00:03:35.120
+que a gente acabou de criar, .toDate.
+
+80
+00:03:36.160 --> 00:03:38.240
+Então, para adicionar aqui, é assim que ele organiza os Datas.
+
+81
+00:03:38.280 --> 00:03:39.280
+Então, vamos salvar aqui.
+
+82
+00:03:39.820 --> 00:03:41.360
+Esse nosso Callback que eu contei para vocês,
+
+83
+00:03:41.400 --> 00:03:42.660
+a gente vai criar aqui.
+
+84
+00:03:42.700 --> 00:03:45.700
+Primeiro o Callback para abrir o modal, beleza?
+
+85
+00:03:47.320 --> 00:03:49.780
+Nesse Callback para abrir o modal, como eu falei para vocês,
+
+86
+00:03:49.820 --> 00:03:51.860
+o que a gente vai precisar para esse Callback?
+
+87
+00:03:52.660 --> 00:03:54.820
+Eu vou criar aqui ele e vou explicando para vocês.
+
+88
+00:03:55.520 --> 00:03:57.900
+Nosso primeiro Output vai ser o modal de processo,
+
+89
+00:03:58.440 --> 00:03:59.820
+se ele está aberto ou não.
+
+90
+00:04:00.240 --> 00:04:02.280
+Nosso segundo Output vai ser o StoreIntermedio,
+
+91
+00:04:02.660 --> 00:04:04.660
+porque a gente vai enviar para esse StoreIntermedio
+
+92
+00:04:05.240 --> 00:04:07.360
+os dados do processo que a gente quer editar.
+
+93
+00:04:07.660 --> 00:04:09.820
+No caso de adição de processo, a gente não vai enviar nada,
+
+94
+00:04:09.860 --> 00:04:11.440
+a gente só vai mudar o desabilitado.
+
+95
+00:04:11.940 --> 00:04:15.320
+Mas no caso de edição de processo, a gente tem que enviar os dados
+
+96
+00:04:15.360 --> 00:04:18.700
+para que ele possa ser sugado ali dentro daquele modal
+
+97
+00:04:19.240 --> 00:04:23.240
+e que a pessoa possa editar sabendo já quais eram os dados anteriores.
+
+98
+00:04:23.440 --> 00:04:24.440
+Tipo aqui.
+
+99
+00:04:25.120 --> 00:04:27.480
+Se eu quero editar esse processo 57, eu clico no lápis
+
+100
+00:04:27.780 --> 00:04:29.440
+e ele me dá todos os dados
+
+101
+00:04:30.200 --> 00:04:31.740
+que estavam naquele cardzinho.
+
+102
+00:04:33.740 --> 00:04:36.480
+E a única coisa que a gente não pode alterar é aqui,
+
+103
+00:04:36.700 --> 00:04:37.700
+o valor de baixo.
+
+104
+00:04:37.740 --> 00:04:39.240
+A gente pode alterar todos os outros.
+
+105
+00:04:40.120 --> 00:04:41.740
+Inclusive, eu posso alterar aqui e dar salvar
+
+106
+00:04:41.780 --> 00:04:44.120
+e a gente vai ver que o processo 57 foi alterado.
+
+107
+00:04:44.740 --> 00:04:46.740
+Aqui, digamos que a ação está como consignação.
+
+108
+00:04:47.880 --> 00:04:50.780
+Já vim aqui botar, abre as corpos e salvar.
+
+109
+00:04:51.420 --> 00:04:52.660
+O processo salva com sucesso.
+
+110
+00:04:53.080 --> 00:04:54.780
+Agora ele está como abre as corpos aqui, beleza?
+
+111
+00:04:55.460 --> 00:04:56.780
+Essa é a magia do CRUD.
+
+112
+00:04:57.240 --> 00:05:00.160
+O nosso primeiro input vai ser aquelas IDs dinâmicas,
+
+113
+00:05:00.200 --> 00:05:01.920
+só que só o de editar processo.
+
+114
+00:05:02.500 --> 00:05:04.540
+Então, vai ser do tipo editar processo,
+
+115
+00:05:05.000 --> 00:05:06.000
+indexAll.
+
+116
+00:05:07.460 --> 00:05:10.960
+Então, vou só botar um pés aqui para ele tirar o nosso erro.
+
+117
+00:05:11.960 --> 00:05:14.620
+Mas vai ser o indexAll, ou seja, a gente quer todos os índexes.
+
+118
+00:05:15.260 --> 00:05:17.300
+A gente vai conseguir extrair qual índex foi,
+
+119
+00:05:17.340 --> 00:05:18.920
+mas ele vai extrair todos os índexes.
+
+120
+00:05:19.620 --> 00:05:21.840
+E o número de cliques, para a gente saber quando ele foi ativado.
+
+121
+00:05:22.880 --> 00:05:24.300
+O botão de salvar processo.
+
+122
+00:05:25.460 --> 00:05:27.920
+Quer dizer, esse daqui é o botão de adicionar processo.
+
+123
+00:05:27.960 --> 00:05:30.340
+Então, quando a gente quiser adicionar um novo processo,
+
+124
+00:05:30.380 --> 00:05:31.840
+ele vai ter que abrir ou fechar o modal.
+
+125
+00:05:32.380 --> 00:05:34.580
+E o botão de cancelar o processo também fecha esse modal.
+
+126
+00:05:35.960 --> 00:05:39.080
+State, a gente vai querer saber se o modal processo está aberto ou não,
+
+127
+00:05:39.120 --> 00:05:40.760
+para a gente poder só inverter essa condição.
+
+128
+00:05:41.200 --> 00:05:44.220
+A gente vai querer saber o histórico de processos
+
+129
+00:05:44.260 --> 00:05:46.460
+e como está o histórico intermédio.
+
+130
+00:05:47.960 --> 00:05:50.260
+E quais vão ser os argumentos dessa nossa função?
+
+131
+00:05:50.300 --> 00:05:52.960
+Vão ser os inputs e os states em ordem.
+
+132
+00:05:53.000 --> 00:05:55.120
+A gente tem o endEditar, endNew, endCancel,
+
+133
+00:05:55.160 --> 00:05:57.300
+se está aberto ou não, e os stores, beleza?
+
+134
+00:05:58.460 --> 00:05:59.960
+Primeiro, o que a gente vai fazer?
+
+135
+00:06:00.000 --> 00:06:01.420
+A gente vai pegar o nosso TrigId,
+
+136
+00:06:01.460 --> 00:06:04.300
+com a mesma lógica que eu expliquei para vocês em aulas anteriores.
+
+137
+00:06:04.340 --> 00:06:06.040
+A gente pega o contexto do callback,
+
+138
+00:06:06.800 --> 00:06:08.420
+qual callback foi trigado,
+
+139
+00:06:08.680 --> 00:06:11.680
+o index1, ou seja, o último callback a ser trigado,
+
+140
+00:06:11.720 --> 00:06:15.000
+a gente pega o propId dele, separa em relação aos pontos
+
+141
+00:06:15.760 --> 00:06:18.960
+e toma aqui o primeiro index.
+
+142
+00:06:19.000 --> 00:06:22.040
+Se vocês não entenderam esse TrigId, ele pode ser meio complexo.
+
+143
+00:06:22.080 --> 00:06:24.680
+O que eu recomendo vocês fazerem aí em casa?
+
+144
+00:06:24.720 --> 00:06:30.000
+Pegue esse callback context e dá um print nesse TrigId aqui.
+
+145
+00:06:30.040 --> 00:06:32.540
+Só para vocês terem uma ideia com o que vocês estão trabalhando.
+
+146
+00:06:32.580 --> 00:06:35.080
+Aí vocês vão poder separar a partir do index,
+
+147
+00:06:35.120 --> 00:06:36.620
+poder separar a partir do propId.
+
+148
+00:06:36.620 --> 00:06:39.460
+Inclusive, tem muitas informações ali bem importantes
+
+149
+00:06:39.500 --> 00:06:41.820
+que vocês podem sugar a partir do print,
+
+150
+00:06:41.860 --> 00:06:43.580
+a partir do pdbSetTrace,
+
+151
+00:06:43.620 --> 00:06:45.620
+tendo uma noção melhor do que está acontecendo.
+
+152
+00:06:46.360 --> 00:06:48.620
+E aqui, a gente vai identificar...
+
+153
+00:06:48.660 --> 00:06:50.120
+Deixa eu tirar esse pedaço aqui.
+
+154
+00:06:50.160 --> 00:06:53.240
+A gente vai identificar se foi a primeira chamada
+
+155
+00:06:53.280 --> 00:06:54.780
+dessa nossa geração,
+
+156
+00:06:54.820 --> 00:06:59.500
+porque toda vez que um componente é gerado dentro da nossa tela,
+
+157
+00:06:59.540 --> 00:07:01.580
+os callbacks deles são ativados.
+
+158
+00:07:01.620 --> 00:07:05.280
+Então, a gente tem que checar se foi a primeira chamada,
+
+159
+00:07:05.320 --> 00:07:07.020
+porque se foi a primeira chamada,
+
+160
+00:07:07.060 --> 00:07:09.520
+a gente não quer que o botão de editar o processo
+
+161
+00:07:09.560 --> 00:07:10.900
+seja ativado automaticamente,
+
+162
+00:07:10.940 --> 00:07:16.820
+que daí ele já vai abrir o nosso modal de edição.
+
+163
+00:07:16.860 --> 00:07:19.520
+Então, se foi a primeira chamada,
+
+164
+00:07:19.560 --> 00:07:22.900
+a primeira chamada vai ser true
+
+165
+00:07:22.940 --> 00:07:27.620
+se o callback context.TrigId,
+
+166
+00:07:27.660 --> 00:07:29.980
+ou seja, de index zero,
+
+167
+00:07:30.020 --> 00:07:32.860
+ao invés do propId, a gente quer o valor,
+
+168
+00:07:32.900 --> 00:07:34.700
+ou seja, a gente quer a segunda chave.
+
+169
+00:07:35.440 --> 00:07:38.400
+Se for igual a none, ou seja, se o nClicks for igual a none,
+
+170
+00:07:39.200 --> 00:07:41.480
+a gente quer que ele seja true, ou seja, a primeira chamada.
+
+171
+00:07:41.520 --> 00:07:42.900
+Se não, é falso.
+
+172
+00:07:42.940 --> 00:07:46.820
+Isso aqui é uma atribuição de uma variável dentro de uma condicional.
+
+173
+00:07:47.400 --> 00:07:49.860
+Se for a primeira chamada,
+
+174
+00:07:49.900 --> 00:07:51.120
+ou seja, se for true,
+
+175
+00:07:51.160 --> 00:07:53.940
+a gente retorna o isOpen como ele está
+
+176
+00:07:54.740 --> 00:07:56.120
+e o storeIntermediate como ele está.
+
+177
+00:07:56.160 --> 00:07:58.320
+Então, a gente vai basicamente pular essa função
+
+178
+00:07:58.360 --> 00:07:59.660
+e a gente não vai fazer nada.
+
+179
+00:08:00.320 --> 00:08:02.900
+Se o TrigId
+
+180
+00:08:04.740 --> 00:08:07.040
+for igual ao botão de adicionar processo,
+
+181
+00:08:08.780 --> 00:08:11.660
+ou se o TrigId for igual
+
+182
+00:08:12.320 --> 00:08:15.660
+ao botão de cancelar o processo,
+
+183
+00:08:15.700 --> 00:08:16.740
+o que a gente vai fazer?
+
+184
+00:08:16.780 --> 00:08:19.280
+A gente vai pegar o dfInt,
+
+185
+00:08:20.360 --> 00:08:21.660
+a gente vai transformar ele,
+
+186
+00:08:22.280 --> 00:08:24.900
+essa variável num dataFrame
+
+187
+00:08:25.540 --> 00:08:28.160
+que leva o data do nosso storeIntermediate.
+
+188
+00:08:29.700 --> 00:08:31.540
+E a gente vai zerar esse storeIntermediate.
+
+189
+00:08:31.580 --> 00:08:33.040
+Então, a gente vai pegar o dfInt
+
+190
+00:08:36.320 --> 00:08:40.580
+e vai tirar aqui o menos um, ou seja, o índex negativo dele.
+
+191
+00:08:40.620 --> 00:08:41.780
+E o storeIntermediate
+
+192
+00:08:44.400 --> 00:08:47.700
+vai ser igual ao dfInt.trueDate.
+
+193
+00:08:50.040 --> 00:08:53.540
+E aqui a gente vai retornar o próprio isOpen como ele está
+
+194
+00:08:53.580 --> 00:08:55.860
+e o storeIntermediate que a gente acabou de alterar.
+
+195
+00:08:55.900 --> 00:08:57.780
+A gente zerou ele e devolveu.
+
+196
+00:08:58.780 --> 00:09:02.820
+Se o que trigou o nosso callback não foi o firstCall
+
+197
+00:09:02.860 --> 00:09:05.660
+nem os botões de adicionar ou cancelar o processo,
+
+198
+00:09:05.700 --> 00:09:10.820
+se ele foi algum do nEditar,
+
+199
+00:09:10.860 --> 00:09:13.400
+ou seja, dos tipos de editar o processo,
+
+200
+00:09:14.020 --> 00:09:17.400
+aqui a gente vai ter que filtrar quem editou ele,
+
+201
+00:09:17.440 --> 00:09:19.160
+qual foi o índex que editou ele.
+
+202
+00:09:19.780 --> 00:09:23.860
+Então, aqui a gente vai criar um TrigDict diferente.
+
+203
+00:09:24.520 --> 00:09:26.520
+A gente vai usar aqui o JSONLoads,
+
+204
+00:09:26.680 --> 00:09:30.180
+que na verdade ele lê a string do callbackContext
+
+205
+00:09:30.220 --> 00:09:32.100
+e ele identifica que é um dicionário.
+
+206
+00:09:33.300 --> 00:09:37.720
+Então, a gente vai fazer callbackUnderlineContext.triggered
+
+207
+00:09:37.760 --> 00:09:39.560
+e a gente vai pegar o índex zero.
+
+208
+00:09:39.940 --> 00:09:41.600
+Se vocês abrirem esse callbackContext,
+
+209
+00:09:41.640 --> 00:09:44.060
+vocês vão ver que ele é formado de uma maneira diferente
+
+210
+00:09:44.100 --> 00:09:45.940
+quando a gente tem IDs dinâmicas.
+
+211
+00:09:46.400 --> 00:09:48.140
+A gente vai separar pelo ponto
+
+212
+00:09:48.940 --> 00:09:51.220
+e pegar o índex zero aqui dele.
+
+213
+00:09:52.060 --> 00:09:54.560
+Tudo isso dentro do JSONLoads,
+
+214
+00:09:54.600 --> 00:09:58.020
+ou seja, ele vai transformar em um dicionário esse TrigDict.
+
+215
+00:09:58.480 --> 00:09:59.980
+A gente sabe que o número do processo...
+
+216
+00:10:00.000 --> 00:10:06.560
+O arquivo está dentro do TrigDict, mas ele é o índex, como eu falei anteriormente para vocês.
+
+217
+00:10:06.560 --> 00:10:12.800
+Então, vamos transformar o df.int no DataFrame.
+
+218
+00:10:12.800 --> 00:10:23.280
+Vamos transformar os DataFrames a partir dos Stores que já inserimos, que são os argumentos da função.
+
+219
+00:10:23.280 --> 00:10:26.240
+Aqui embaixo, vamos começar a extrair alguns valores.
+
+220
+00:10:26.959 --> 00:10:35.840
+Vamos localizar dentro do df.proc a linha onde está o número de processos.
+
+221
+00:10:35.840 --> 00:10:37.840
+A partir da coluna Número de Processos.
+
+222
+00:10:37.840 --> 00:10:40.720
+Vamos pegar esses valores e transformar em uma lista.
+
+223
+00:10:40.720 --> 00:10:47.599
+Esse .values vai nos devolver uma Series do Pandas.
+
+224
+00:10:47.599 --> 00:10:54.880
+E esse toList vai nos devolver os valores em uma lista dentro de outra lista.
+
+225
+00:10:54.959 --> 00:10:59.520
+Então, vamos ter todos os valores do nosso DataFrame aqui dentro de uma lista dentro de uma lista.
+
+226
+00:10:59.520 --> 00:11:06.559
+É por isso que depois eu reatribuí os valores, ele vai ser igual a ele mesmo, o índex 0, ou seja, essa lista de dentro.
+
+227
+00:11:06.559 --> 00:11:13.120
+Então, vamos remover uma linha de colchetes, mais True no final, que é o nosso Disabled,
+
+228
+00:11:13.120 --> 00:11:15.120
+porque vamos estar no modo de adição.
+
+229
+00:11:15.120 --> 00:11:21.360
+Porque o nosso DataFrame do Store Intermédio tem uma coluna a mais, e vamos retornar isso para o Store Intermédio.
+
+230
+00:11:21.839 --> 00:11:26.320
+Então, vamos pegar esse nosso df.int, que era do Store Intermédio,
+
+231
+00:11:26.320 --> 00:11:32.000
+vamos zerar ele e vamos atribuir na última linha, que no caso aqui é 0,
+
+232
+00:11:32.000 --> 00:11:35.760
+mas eu estou fazendo o len do df.int só para uma questão de segurança, para não dar erro,
+
+233
+00:11:35.760 --> 00:11:38.959
+e vamos atribuir que ela é igual aos valores que criamos ali em cima.
+
+234
+00:11:38.959 --> 00:11:49.680
+Aí, vamos passar para a variável Store Intermédio, vamos passar esse df.int, que é o df.intermédio, para dict, para adicionar.
+
+235
+00:11:49.760 --> 00:11:54.480
+Então, vamos retornar o contrário do isOpen, porque queremos que o modal abra,
+
+236
+00:11:54.480 --> 00:11:59.760
+e vamos passar as nossas informações para o Store Intermédio.
+
+237
+00:11:59.760 --> 00:12:05.120
+E essa é a nossa função de abrir ou não o nosso modal.
+
+238
+00:12:05.120 --> 00:12:09.919
+Na próxima aula, vamos fazer aquele callback imenso que eu estou falando para vocês há tempos.
+
+239
+00:12:09.919 --> 00:12:16.559
+O que ela vai receber? Ela vai receber esse nosso Store Intermédio, o botão de salvar e o botão de deletar processos,
+
+240
+00:12:16.559 --> 00:12:18.559
+que vamos usar para as outras situações.
+
+241
+00:12:18.639 --> 00:12:23.679
+Então, na próxima aula, vejo vocês e a gente faz, finalmente, o callback de abrir ou fechar o modal de processo.
+
+242
+00:12:23.679 --> 00:12:25.679
+Beleza?
+

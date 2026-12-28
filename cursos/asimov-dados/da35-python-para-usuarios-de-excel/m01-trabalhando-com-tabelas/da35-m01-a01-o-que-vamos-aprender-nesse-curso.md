@@ -1,0 +1,41 @@
+---
+tipo: aula
+curso: "Analista de Dados"
+disciplina: "Python para Usuários de Excel"
+modulo: "Trabalhando com tabelas"
+aula: 1
+titulo: "O que vamos aprender nesse curso"
+duracao: "07:29"
+status: transcrita
+conteudo_id: 1209
+video_id: "1468c3e3-0d19-43c9-9d04-3443588f5dff"
+temas: []
+---
+
+# O que vamos aprender nesse curso
+
+[Analista de Dados](../../00-analista-de-dados.md) › [Python para Usuários de Excel](../da35-python-para-usuarios-de-excel.md) › [Trabalhando com tabelas](da35-m01-trabalhando-com-tabelas.md)
+
+[Criando uma tabela](../m01-trabalhando-com-tabelas/da35-m01-a02-criando-uma-tabela.md) →
+
+Material: <https://drive.google.com/file/d/1i3JCUGgg6AHPfKqqAEPEoT0aRP39kJ_x/view?usp=sharing>
+
+## Transcrição
+
+**[00:00]** Bem-vindos a mais um curso aqui da Asimov Academy. Esse é o curso de Python para usuários de Excel. Meu nome é Adriano Soares, não sei se vocês me conhecem, mas eu sou um dos cofundadores aqui da Asimov. Eu fico muito feliz hoje de poder estar fazendo esse curso, porque eu digo que esse é o curso que eu queria ter feito há 10 anos atrás, quando eu estava começando a aprender programar e digo isso porque naquela época eu utilizava muito planilha de Excel, muito mesmo, e eram planilhas grandes, com bastante dados, e as planilhas começaram a ficar cada vez mais lentas, às vezes demorava para abrir, meu computador não era muito bom também na época, às vezes demorava para abrir e ficava travado, eu colocava um monte de fórmulas para conseguir fazer o que eu queria e aquilo demorava para calcular, e eu via que meu trabalho estava sempre assim ó, demorado, sempre devagar, sempre parecia que eu tinha barreiras, isso até que um amigo meu sugeriu que eu começasse a aprender a programar, ele falou cara, tem uma linguagem de programação que é a tua cara, Python, resolvi aceitar a sugestão, não estava gostando da forma que meu trabalho estava sendo feito na época e comecei a aprender a programar, e foi interessante quando eu comecei, mas não tanto, eu digo isso porque eu queria fazer aquelas fórmulas, a mesma coisa que eu fazia na Excel, aquelas fórmulas, aqueles Ploc V, estabilidade de dinâmica, mas eu fazia curso de programação básica, 2 horas, 4 horas, 6 horas de curso, e eu ainda estava distante de conseguir fazer as mesmas operações simples que eu já fazia em Excel, e aquilo me desmotivava de uma forma muito grande, eu ficava lá só a lista, dicionário, for loop, while, e cara, como é que eu vejo
+
+**[01:47]** o valor de uma tabela, como é que eu somo todas as colunas de uma tabela, como é que eu faço o Ploc V, essas operações que eu precisava no meu dia a dia, eu não sabia, e esse curso veio exatamente para isso, ele exige que você tenha algum conhecimento inicial de Python, básico, claro, listas, dicionários, isso aí não tem como fazer, é o básico da linguagem de programação, mas a partir de agora você vai aprender exatamente aquilo que você utiliza no seu ambiente de trabalho, então se você utiliza planilhas, se você faz, pega a planilha, faz uma tabela dinâmica, se você faz lá fórmulas na planilha, tudo aquilo que você faz hoje em Excel, eu tenho certeza que saindo desse curso, você vai saber também fazer agora em Python, e você vai ver também, prometo para vocês, que não é difícil, que vai ser simples, porque a gente já tem muitas ferramentas construídas em Python, que já facilitam o nosso trabalho para fazer esse tipo de operação, eu vou mostrar aqui para vocês o projeto que a gente vai criar, a gente vai criando ele durante o curso, o projeto que vocês vão saber já fazer ao final desse curso, espero que vocês gostem dele.
+
+**[02:51]** Ao final desse curso, a gente vai ter construído este webapp, então é um webapp que ele abre aqui no seu browser, inclusive ele pode ser disponibilizado para todo mundo, digamos que é trabalho na sua empresa, então você roda ele uma vez e todo mundo da sua empresa pode acessá-lo, ele tem uma visão geral dos dados que a gente está trabalhando, esses dados são dados de vendas de produtos, são produtos fictícios que eu criei, e esses produtos são vendidos em algumas filhais da loja, por um vendedor tal, um vendedor específico, são alguns produtos diferentes, etc. Então vocês podem ver aqui que eu posso fazer uma análise pela filial, quais filhais mais venderam os produtos, quais foram os principais vendedores, quais produtos mais venderam, isso aqui é uma análise feita para os últimos dias, para os dias do mês, mas eu posso modificar aqui, quero ver desde o início de agosto, ele vai me mostrar quanto a gente vendeu dia a dia, aqui é o valor total vendido, quantidades de produtos, a principal filial em quantidades de vendas, isso é só uma página do webapp que a gente vai construir, a gente vai poder visualizar as tabelas que a gente utilizou, então essas são as tabelas, os momentos da venda, os dias que as vendas ocorreram, a filial que ocorreu, o vendedor que fez a venda, o produto, etc, aqui a gente vai poder filtrar essa tabela, então digamos que eu quero ver só as vendas de Porto Alegre, está filtrado só Porto Alegre, pode ver que isso aqui só está Porto Alegre.
+
+**[04:18]** Essas aqui são as outras tabelas que a gente utilizou, tabela de produtos, tabela de filiais, a gente também vai aprender a fazer uma visualização dinâmica desses dados, simular uma tabela dinâmica no Excel, então digamos que eu veja por vendedor e queira ver por produto, então cada vendedor e quanto em valor financeiro cada vendedor vendeu, então aqui é o Adriano Soares, no caso eu, quanto ele vendeu de tênis Adidas, quanto ele vendeu de tênis Fila, quanto ele vendeu de tênis New Balance, tênis Nike, e o total geral, aqui eu posso fazer essa análise rapidamente, digamos quanto o Adriano vendeu para o público feminino e quanto ele vendeu para o público masculino, pode ver que o Adriano consegue vender mais para o público masculino.
+
+**[05:04]** Então são visualizações rápidas que a gente constrói isso muito facilmente em Python e ainda tem essa apresentação legal através de um webapp. Além disso a gente vai conseguir também fazer adição e remoção de valores nessa tabela, então essa é uma tabela que está armazenada dentro do nosso computador, digamos que eu vou fazer uma venda nova, no nome do cliente é x, gênero feminino, poderia trocar, pixel e puro crédito, adicionar a venda, está aqui adicionada a venda mais recente, foi agora 14.14, o momento que eu estou gravando, foi realizada a venda x, posso retirar essa venda aqui, o id da venda é 2000, então vou retirar a venda, o id é 2000, remover venda, foi removido, então todas essas coisas que vocês viram que eu construí aqui nesse webapp, vocês vão saber fazer, tenho certeza e vão ver que não é difícil.
+
+**[06:01]** E para conseguir construir esse webapp a gente vai utilizar três principais ferramentas, a primeira é pandas, que é uma biblioteca muito utilizada para manipulação de dados que estão em formatos de tabelas, se você não conheceu o pandas ainda, eu tenho certeza que se continuar programando Python você vai conhecer, se não conheceu ainda, vai conhecer nesse curso, tá? Outra biblioteca que a gente vai utilizar é Plotly, para fazer a absorção de dados através de gráficos, o Plotly cria gráficos interativos e bem bonitos, é uma biblioteca bem nova e bastante utilizada, cada vez mais utilizada, tenho certeza que vocês vão gostar também. E por último vai ser Streamlit, essa terceira ferramenta que a gente vai utilizar, Streamlit é a ferramenta que vai permitir criar webapps que nem estes.
+
+**[06:48]** No final desse curso, o que eu espero? Eu espero isso do fundo do coração, é que vocês tenham uma expansão de consciência quanto ao que a programação é capaz de fazer, vocês vão ver que você pode conseguir construir, fazer qualquer coisa que você imaginar com a programação Python, e você vai ver que todas essas tarefas que você faz hoje, de análise de dados em planilhas, introdução de dados, etc, cara, faça para o Python que não é difícil, eu espero que você consiga ver onde a programação vai conseguir te levar, isso é o que eu espero por vocês, sinceramente. Então, vamos lá para a primeira aula do curso, te vejo lá, até!
+
+---
+
+[Criando uma tabela](../m01-trabalhando-com-tabelas/da35-m01-a02-criando-uma-tabela.md) →

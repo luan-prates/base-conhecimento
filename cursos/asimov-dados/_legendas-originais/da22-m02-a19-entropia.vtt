@@ -1,0 +1,526 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.280
+Agora eu quero explicar para vocês um conceito que é um dos mais importantes no mundo do Machine Learning, que é a entropia.
+
+2
+00:00:06.280 --> 00:00:14.920
+Talvez você já tenha ouvido falar em entropia na escola, na parte de física, ou mesmo quem estudou matemática, teoria da informação já ouviu falar desse conceito.
+
+3
+00:00:14.920 --> 00:00:19.080
+Ele é um conceito que é extremamente útil para treinar modelos de classificação,
+
+4
+00:00:19.080 --> 00:00:23.400
+vai ser muito útil para a gente conseguir construir a nossa função de custo aqui,
+
+5
+00:00:23.400 --> 00:00:28.799
+só que ele também vai nos acompanhar em outros modelos de Machine Learning que a gente for aprender daqui para frente.
+
+6
+00:00:28.799 --> 00:00:31.920
+Então essa é uma aula que eu sugiro que prestem bastante atenção,
+
+7
+00:00:31.920 --> 00:00:37.360
+e sempre que vocês ouvirem esse termo entropia, voltem a ela no futuro para fixar bem os conceitos.
+
+8
+00:00:37.360 --> 00:00:41.320
+E eu encontrei aqui uma forma de explicar entropia que é a que mais me agrada,
+
+9
+00:00:41.320 --> 00:00:44.959
+porque eu acho que existem muitas formas e elas são um pouco confusas às vezes.
+
+10
+00:00:44.959 --> 00:00:50.560
+E eu gosto de partir da explicação de entropia explicando o conceito de surpresa.
+
+11
+00:00:50.560 --> 00:00:53.639
+Então eu criei aqui um experimento fictício,
+
+12
+00:00:53.639 --> 00:00:59.880
+eu quero que vocês reflitam comigo mais do ponto de vista intuitivo do que entrando na matemática propriamente dita.
+
+13
+00:00:59.880 --> 00:01:07.199
+Vamos supor que eu crie aqui três caixas e eu coloque em cada uma delas uma quantidade diferente de bolas azuis e bolas vermelhas.
+
+14
+00:01:07.199 --> 00:01:12.599
+Vamos supor que essa caixa aqui, que é a caixa número 1, essa aqui é a número 2 e essa aqui é a número 3,
+
+15
+00:01:12.599 --> 00:01:16.440
+na caixa número 1 eu venho aqui e tiro uma bola aleatoriamente.
+
+16
+00:01:16.440 --> 00:01:22.440
+E eu quero refletir com vocês o quão surpreso vocês ficariam se a gente aleatoriamente pegasse uma bola azul.
+
+17
+00:01:22.440 --> 00:01:27.199
+A gente não ficaria muito surpreso, porque a gente já sabe a priori que tem muito mais bola azul do que bola vermelha.
+
+18
+00:01:27.199 --> 00:01:31.239
+Só que se a gente colocar a mão e tirar uma bola vermelha, a gente vai ficar muito mais surpreso.
+
+19
+00:01:31.239 --> 00:01:37.879
+Então vocês podem perceber que o conceito de surpresa é proporcional ao inverso da probabilidade do evento.
+
+20
+00:01:37.879 --> 00:01:44.239
+Ou seja, para eu ficar surpreso com o evento K, a probabilidade desse evento tem que ser baixa.
+
+21
+00:01:44.239 --> 00:01:51.800
+Nesse caso, eu vou ter uma probabilidade, uma surpresa alta se eu tirar, por exemplo, uma bola vermelha,
+
+22
+00:01:51.800 --> 00:01:55.360
+ou vou ter uma surpresa baixa se eu tirar uma bola azul.
+
+23
+00:01:55.360 --> 00:02:03.000
+O problema dessa definição do conceito de surpresa é que se a gente plotar uma função inversa, uma pela outra,
+
+24
+00:02:03.000 --> 00:02:04.720
+a gente tem o seguinte gráfico.
+
+25
+00:02:04.720 --> 00:02:07.480
+Vou colocar aqui surpresa e probabilidade.
+
+26
+00:02:07.480 --> 00:02:10.080
+Isso aqui tem uma indefinição.
+
+27
+00:02:10.080 --> 00:02:15.919
+Quando eu faço o meu P tender ao infinito, a surpresa tende a zero, mas ela nunca se encontra no zero.
+
+28
+00:02:15.919 --> 00:02:18.839
+A gente tem aqui uma assíntota, isso aqui vai até o infinito.
+
+29
+00:02:18.839 --> 00:02:19.960
+E o mesmo vale para cá.
+
+30
+00:02:19.960 --> 00:02:25.639
+Quanto mais eu aproximo do zero, nesse eixo X aqui, mais a minha surpresa vai para o infinito.
+
+31
+00:02:25.639 --> 00:02:31.440
+Então, nesse caso, convém a gente transformar essa equação de surpresa em algo um pouquinho mais palpável,
+
+32
+00:02:31.440 --> 00:02:36.960
+que tenha um gráfico aqui do lado que condiz um pouco mais com essa realidade da coisa.
+
+33
+00:02:36.960 --> 00:02:41.679
+Então, se eu colocasse, por exemplo, a surpresa, em vez de ser 1 sobre P,
+
+34
+00:02:41.679 --> 00:02:48.199
+eu colocar o log de 1 sobre P e plotar, ou seja, só aplicar o logaritmo disso,
+
+35
+00:02:48.240 --> 00:02:50.559
+eu vou ter uma mudança de comportamento,
+
+36
+00:02:50.559 --> 00:02:55.240
+que quando eu tiver probabilidade 1, a minha surpresa vai ser zero.
+
+37
+00:02:55.240 --> 00:03:00.199
+E lembrem, probabilidades não vão para o infinito, elas sempre param no 1,
+
+38
+00:03:00.199 --> 00:03:02.279
+tem 100% de alguma coisa.
+
+39
+00:03:02.279 --> 00:03:06.559
+Então, com essa equação aqui, quando a probabilidade for igual a 1,
+
+40
+00:03:06.559 --> 00:03:08.720
+a minha surpresa vai ser igual a zero.
+
+41
+00:03:08.720 --> 00:03:13.679
+E quando a minha probabilidade for igual a zero, a minha surpresa vai ser indefinida.
+
+42
+00:03:13.679 --> 00:03:16.759
+E isso aqui, principalmente por esse termo de cima aqui,
+
+43
+00:03:16.759 --> 00:03:22.440
+justifica mais eu utilizar essa equação para a surpresa do que essa equação para a surpresa.
+
+44
+00:03:22.440 --> 00:03:25.360
+Mas reparem que são muito parecidas umas com as outras.
+
+45
+00:03:25.360 --> 00:03:32.600
+Se eu pegasse agora, no caso da segunda caixa, da caixa número 2 aqui, e tirasse uma bola azul,
+
+46
+00:03:32.600 --> 00:03:36.800
+eu ficaria pouco surpreso, de certa forma, e se eu tirasse uma bola vermelha,
+
+47
+00:03:36.800 --> 00:03:41.720
+eu ficaria não tão surpreso quanto se eu tivesse tirado uma bola vermelha
+
+48
+00:03:41.720 --> 00:03:43.919
+na caixa número 1 aqui em cima.
+
+49
+00:03:43.919 --> 00:03:49.160
+E do contrário aqui, eu ficaria com surpresa mediana em cada um deles.
+
+50
+00:03:49.160 --> 00:03:52.000
+Justamente por isso, porque as probabilidades aqui são iguais.
+
+51
+00:03:52.000 --> 00:03:57.039
+Então agora vamos supor, como que eu faço para calcular a surpresa média
+
+52
+00:03:57.039 --> 00:04:00.080
+que eu teria a tirar uma bola de qualquer uma das caixas.
+
+53
+00:04:00.080 --> 00:04:02.759
+Vamos começar com a caixa número 1, por exemplo.
+
+54
+00:04:02.759 --> 00:04:06.320
+Eu teria que fazer a probabilidade de eu tirar uma bola daqui,
+
+55
+00:04:06.320 --> 00:04:13.240
+que seria 6 por 7, vezes o log de 1 sobre 6 por 7.
+
+56
+00:04:13.240 --> 00:04:18.640
+Por quê? É a probabilidade daquele evento vezes a surpresa daquele evento.
+
+57
+00:04:18.640 --> 00:04:24.920
+E eu somaria com a probabilidade desse segundo evento, que é tirar uma bola 1 sobre 7,
+
+58
+00:04:24.920 --> 00:04:28.359
+vezes o log de 1 dividido por 1 sobre 7.
+
+59
+00:04:28.359 --> 00:04:31.320
+Então o que a gente estaria calculando ao fazer isso aqui?
+
+60
+00:04:31.320 --> 00:04:34.920
+Eu estaria calculando qual a surpresa média que eu teria
+
+61
+00:04:35.000 --> 00:04:37.959
+toda vez que eu fosse interagir com aquela caixa.
+
+62
+00:04:37.959 --> 00:04:39.720
+Quanto de surpresa eu estaria tendo?
+
+63
+00:04:39.720 --> 00:04:41.880
+Aqui em média eu estaria tendo pouca surpresa,
+
+64
+00:04:41.880 --> 00:04:46.679
+e aqui eu estaria tendo bastante surpresa por conta desse termo aqui.
+
+65
+00:04:46.679 --> 00:04:51.279
+Só que esse percentual, essa chance que eu tenho de ter essa surpresa,
+
+66
+00:04:51.279 --> 00:04:52.799
+não compensa isso daqui.
+
+67
+00:04:52.799 --> 00:04:55.880
+Então se vocês pararem e seguirem essa mesma lógica aqui,
+
+68
+00:04:55.880 --> 00:05:00.600
+e calcularem a expectativa de surpresa para cada uma das caixas,
+
+69
+00:05:00.600 --> 00:05:03.359
+vocês vão ter os seguintes resultados.
+
+70
+00:05:03.399 --> 00:05:08.799
+Para a caixa número 1, usando essa equação de cima aqui, a gente chegaria a 0.41.
+
+71
+00:05:08.799 --> 00:05:14.720
+Para a caixa número 2, a gente chegaria a uma surpresa média de 0.63.
+
+72
+00:05:14.720 --> 00:05:18.119
+E para a última caixa, a gente chegaria a 0.69.
+
+73
+00:05:18.119 --> 00:05:20.440
+Então reparem, isso que eu estou fazendo aqui,
+
+74
+00:05:20.440 --> 00:05:24.160
+eu estou calculando a expectativa de surpresa que eu tenho
+
+75
+00:05:24.160 --> 00:05:26.760
+ao tirar uma bola de cada uma das caixas.
+
+76
+00:05:26.760 --> 00:05:30.000
+Eu ponderei a probabilidade de cada evento
+
+77
+00:05:30.000 --> 00:05:33.440
+vezes o quão surpresa eu ficaria com cada um desses eventos.
+
+78
+00:05:33.440 --> 00:05:35.799
+E exatamente isso é entropia.
+
+79
+00:05:35.799 --> 00:05:39.920
+A entropia é a expectativa de surpresa que eu tenho ao lidar com algum evento.
+
+80
+00:05:39.920 --> 00:05:42.959
+Então reparem que aqui a gente está calculando essa entropia
+
+81
+00:05:42.959 --> 00:05:46.000
+em cima de um evento de uma distribuição de probabilidade.
+
+82
+00:05:46.000 --> 00:05:50.839
+E notem, esse conceito se aproxima muito ao conceito da física,
+
+83
+00:05:50.839 --> 00:05:52.720
+que é o conceito de bagunça.
+
+84
+00:05:52.720 --> 00:05:54.200
+Onde eu tenho mais desordem?
+
+85
+00:05:54.200 --> 00:05:56.600
+Na caixa de cima ou na caixa de baixo?
+
+86
+00:05:56.600 --> 00:06:00.239
+Eu tenho na caixa de baixo, porque eu tenho maior confusão de elementos.
+
+87
+00:06:00.239 --> 00:06:04.320
+Eu tenho uma quantidade igual de elementos vermelhos com a de elementos azuis.
+
+88
+00:06:04.320 --> 00:06:06.559
+E na caixa de cima eu tenho pouca desordem.
+
+89
+00:06:06.559 --> 00:06:10.600
+Ou seja, eu teria menos surpresa, porque por mais que eu ficasse muito surpreso
+
+90
+00:06:10.600 --> 00:06:13.040
+ao tirar aquela pequeno valorzinho v ali,
+
+91
+00:06:13.040 --> 00:06:16.320
+na grande maioria das vezes eu não ficaria tão surpreso assim.
+
+92
+00:06:16.320 --> 00:06:20.000
+E no longo prazo, o elemento de cima tem menos desordem,
+
+93
+00:06:20.000 --> 00:06:23.000
+ou seja, tem menos surpresa do que o elemento de baixo.
+
+94
+00:06:23.000 --> 00:06:26.760
+Na teoria da informação existe uma outra definição de entropia,
+
+95
+00:06:26.760 --> 00:06:31.399
+e talvez vocês tenham ouvido falar em outros lugares de outras definições,
+
+96
+00:06:31.399 --> 00:06:35.959
+mas eu particularmente gosto muito mais dessa, porque eu acho mais simplista.
+
+97
+00:06:35.959 --> 00:06:37.720
+Então, partindo desse princípio,
+
+98
+00:06:37.720 --> 00:06:41.399
+eu posso definir a entropia como sendo o somatório
+
+99
+00:06:41.399 --> 00:06:46.839
+da probabilidade do meu evento x vezes o log de 1
+
+100
+00:06:46.839 --> 00:06:48.839
+sobre a probabilidade do evento.
+
+101
+00:06:48.839 --> 00:06:52.519
+Talvez vocês conheçam o conceito de entropia de uma outra forma,
+
+102
+00:06:52.600 --> 00:06:55.320
+uma forma mais como essa, por exemplo,
+
+103
+00:06:55.320 --> 00:07:00.839
+onde a entropia é menos o somatório de p vezes o log de p.
+
+104
+00:07:00.839 --> 00:07:04.839
+Mas essas duas equações, essa equação de cima e essa equação de baixo,
+
+105
+00:07:04.839 --> 00:07:06.200
+elas são iguais.
+
+106
+00:07:06.200 --> 00:07:07.239
+Por quê?
+
+107
+00:07:07.239 --> 00:07:09.720
+Porque eu poderia simplesmente fazer uma decomposição
+
+108
+00:07:09.720 --> 00:07:12.119
+e aplicar alguns princípios dos próprios logaritmos.
+
+109
+00:07:12.119 --> 00:07:13.640
+Então, o que eu teria aqui?
+
+110
+00:07:13.640 --> 00:07:15.239
+O somatório de p,
+
+111
+00:07:15.239 --> 00:07:19.160
+e aí a divisão de 1 sobre 1 sobre um outro logaritmo eu poderia separar,
+
+112
+00:07:19.160 --> 00:07:23.799
+então seria log de 1 menos o log de p.
+
+113
+00:07:23.799 --> 00:07:25.559
+Log de 1 é zero,
+
+114
+00:07:25.559 --> 00:07:31.160
+eu ficaria só com somatório de p vezes o log de p,
+
+115
+00:07:31.160 --> 00:07:33.640
+e esse sinal de menos aqui aplicaria aqui.
+
+116
+00:07:33.640 --> 00:07:37.399
+Eu teria chego na mesma equação, essa e essa.
+
+117
+00:07:37.399 --> 00:07:40.760
+Mas por que eu gosto de visualizar do ponto de vista de surpresa?
+
+118
+00:07:40.760 --> 00:07:45.239
+Porque aqui, pensando nesse conceito da surpresa,
+
+119
+00:07:45.239 --> 00:07:48.839
+a gente consegue ir de uma coisa que a gente tem que decorar,
+
+120
+00:07:48.839 --> 00:07:51.079
+isso aqui em geral a gente teria que decorar,
+
+121
+00:07:51.079 --> 00:07:53.480
+para algo que eu posso naturalmente derivar,
+
+122
+00:07:53.480 --> 00:07:56.440
+para algo que eu consigo refletir, criar por mim mesmo.
+
+123
+00:07:56.440 --> 00:07:58.440
+Então, guardem esse conceito,
+
+124
+00:07:58.440 --> 00:08:00.600
+porque esse é um conceito muito importante
+
+125
+00:08:00.600 --> 00:08:02.519
+para todo o caminho de vocês
+
+126
+00:08:02.519 --> 00:08:05.239
+na parte de tratamento de modelos de classificação.
+
+127
+00:08:05.239 --> 00:08:07.959
+Espero que tenha ficado claro esse conceito,
+
+128
+00:08:07.959 --> 00:08:09.720
+acho que é o mais importante de todos,
+
+129
+00:08:09.720 --> 00:08:12.359
+que eu gostaria que vocês saíssem desse curso com ele.
+
+130
+00:08:12.359 --> 00:08:14.839
+Qualquer dúvida que tenha ficado em relação a ele,
+
+131
+00:08:14.839 --> 00:08:16.839
+deixe nos comentários abaixo.
+

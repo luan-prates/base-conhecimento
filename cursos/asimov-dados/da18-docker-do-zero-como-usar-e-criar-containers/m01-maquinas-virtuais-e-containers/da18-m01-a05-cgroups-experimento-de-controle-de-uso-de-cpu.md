@@ -1,0 +1,49 @@
+---
+tipo: aula
+curso: "Analista de Dados"
+disciplina: "Docker do Zero: como usar e criar containers rodando Python"
+modulo: "Máquinas Virtuais e Containers"
+aula: 5
+titulo: "CGroups – Experimento de Controle de Uso de CPU"
+duracao: "09:33"
+status: transcrita
+conteudo_id: 66035
+video_id: "2499ea95-fe44-44be-89dd-9c4838f4bfb7"
+temas: []
+---
+
+# CGroups – Experimento de Controle de Uso de CPU
+
+[Analista de Dados](../../00-analista-de-dados.md) › [Docker do Zero: como usar e criar containers rodando Python](../da18-docker-do-zero-como-usar-e-criar-containers.md) › [Máquinas Virtuais e Containers](da18-m01-maquinas-virtuais-e-containers.md)
+
+← [Comandos Essenciais do Docker](../m01-maquinas-virtuais-e-containers/da18-m01-a04-comandos-essenciais-do-docker.md) · [Namespaces – Experimento com Hostname](../m01-maquinas-virtuais-e-containers/da18-m01-a06-namespaces-experimento-com-hostname.md) →
+
+Material: <https://drive.google.com/file/d/1nhYUu4uW5O0axmXXjOQ6Rg3A0m42Ikt5/view>
+
+## Transcrição
+
+**[00:00]** Olá, muito bem-vindos novamente a nossa aula. O objetivo da nossa aula é determinar como se grups limitam certos recursos para determinados processos, como por exemplo, limitar o uso da CPU para determinados processos. Então, para chegar nesse objetivo, a gente vai fazer um experimento. A primeira coisa que a gente precisa determinar é se o kernel do seu Linux foi configurado para dar suporte a cgroups versão 2. Cgroups é grupo de controle. Então, vamos aqui no terminal e colocar mount, um piper para desviar para o grep. Então, mount, o piper para desviar para o grep e vamos botar aqui cgroup 2. Aí apareceu, eu tenho um suporte aqui, cgroup 2 e o cgroup está nesse diretório específico aqui. Então, a gente tem suporte a cgroups. Então, como a gente tem suporte, a gente vai poder fazer esse experimento.
+
+**[00:58]** Então, como é que é o experimento? O que a gente deseja fazer? Nós desejamos dois bashes executando. Um vai estar limitado em 20% da CPU aproximadamente e outro vai estar limitado em 80% da CPU. Isso é aproximado. A gente tenta limitar, mas como depende de outros processos que estão rodando na máquina também, então essa limitação ela varia um pouco. Pode estar 19%, 18%, a limitação de 20%. Então, vamos fazer isso. Então, a primeira coisa que a gente precisa fazer é instalar o cgroup tools. Esse cgroup tools vai aparecer uma série de comandos para poder a gente conseguir gerenciar esses grupos de controle. Vamos colocar a senha de administrador. Confirma e vamos esperar a instalação que é bem rápida. Ok, feita a instalação, a gente vai primeiro criar dois grupos de controle. Então, para isso eu vou limpar a tela primeiro.
+
+**[01:58]** Vamos fazer sudo cgcreate-gcpu://grupo1. O que é que isso aqui está fazendo? Ele está criando um grupo do tipo CPU e está chamando de grupo 1. E vamos fazer a mesma coisa, só que agora mudando só o nome do grupo. Agora eu tenho um grupo 2. Bom, então eu tenho dois grupos. Agora, como eu tenho dois grupos, eu posso criar processos, dizer que esses processos vão pertencer a um grupo de controle específico. Como eu posso limitar o uso da CPU para cada grupo. Agora, como é que eu vou limitar cada grupo? Vou colocar o comando logo aqui, que é um pouco complexo. O cg7 vai mudar o uso máximo da CPU, que ela vai usar 20.000 milissegundos a cada 100.000 milissegundos. Então, ela está usando 20% do tempo a cada 100.000 milissegundos.
+
+**[03:02]** E eu vou fazer uma coisa parecida para o grupo 2, só que eu vou colocar 80. Usando 80 milissegundos a cada 100.000 milissegundos. Então, ela está usando 80%. Isso não é uma coisa 100% exata, porque eu tenho outros processos rodando na máquina. O CPU precisa dar atenção a outros processos. Então, é só um limite. Ela não é para usar mais do que isso. Bom, já temos dois grupos de controle. Agora, eu vou ter que iniciar dois processos que têm que consumir bastante CPU, para que eu consiga observar eles atingindo o limite. Então, para isso, eu vou fazer o seguinte. Primeiro, eu vou pegar aqui no bash, nesse primeiro aqui que está aberto, a primeira aba, eu vou renomear ela, eu vou chamar de grupo 1. Então, tudo que eu vou fazer aqui, eu vou limpar a tela e tudo que eu vou fazer aqui vai ser referente ao grupo 1.
+
+**[03:47]** Aí, eu vou criar uma nova aba. Eu vou chamar de grupo 2. Aí, vai estar executando o comando do grupo 2. E uma terceira aba, que eu vou chamar de host, que vai estar fora desses dois grupos de controle. Então, eu vou chamar de host. Então, no primeiro grupo, eu vou executar o seguinte comando. É um comando um tanto longo também. Eu acabei colando esse comando da nossa postila, que é um tanto longo o comando. Mas, basicamente, o cgexec, o que ele está fazendo? Ele está executando o bash. Por enquanto, só isso. Ele está executando o bash. Ele está colocando esse bash num grupo de CPU chamado grupo 1. Grupo de controle de CPU chamado grupo 1, que a gente criou. Aí, o bash está sendo executado, mas ele está sendo executado com o parâmetro "-c". Quando você executa o bash com o parâmetro "-c", ele, entre aspas, vai executar um comando que você quiser. Por exemplo, eu ablutava rapidamente aqui para a gente ver isso. Por exemplo, bash-c ls-l, entre aspas. Ele vai executar o ls-l. Eu inicio um bash, ele executa o ls-l. Quando ele termina de executar o ls-l, ele sai.
+
+**[04:56]** Só que, no caso aqui, a gente está executando um script bash. É um script muito simples, que é como se fosse um loop infinito do Python. Tem um while true do Python? Bom, é a mesma coisa. É um while true, faça comando nenhum e termine o while. Então, o que vai acontecer? Ele vai ficar num loop infinito e executando direto esse loop infinito e ele vai consumir muita CPU. Então, a gente espera que ele alcance o limite do grupo 1, que é de 20% de uso da CPU. Então, vou executar aqui. Ele não está fazendo nada, aparentemente, mas, na verdade, ele está executando um loop direto, só que não está imprimindo nada na tela. Vou fazer a mesma coisa, só que agora para o grupo 2. Vou mudar aqui para o grupo 2. Ele precisa da minha senha, porque é um sudo. Está aqui o grupo 1 e o grupo 2 estão executando o bash.
+
+**[05:48]** O que eu vou fazer aqui no host, fora desses dois comandos? Porque para parar esses comandos aqui, basta dar o CTRL C e ele vai parar. Então, o que eu vou fazer? Eu vou verificar usando o comando ps, o que cada comando está fazendo e quanta CPU ele está consumindo e em que grupo ele está. Para isso, vai ser o seguinte comando. É um comando bem complexo, mas eu vou colar. Estou colando o comando. Você tem aqui, ps-ax-o, aí tem uma pipe aqui, um pipe grep while. Por que eu fiz o comando dessa maneira? Primeiro, o ps-ax aqui vai dar aquela lista de processos, beleza? O pipe vai pegar a saída dessa lista de processos e fazer um filtro procurando processos que tenham esse comando while sendo executado. Por que eu preciso disso?
+
+**[06:34]** Porque os dois bashes provavelmente são os únicos processos rodando na minha máquina que tem esse while. Além do próprio grep, que o grep está usando a string while na sua linha de comando. Aí eu quero que na saída dessa lista tenha algumas informações, como o ID do processo, que é um número, a porcentagem de uso da CPU, o número da CPU, porque eu estou em uma máquina virtual, estou em um Linux que está dentro de uma máquina virtual, em que eu isolei somente dois cores, dois núcleos de CPU. Então eu quero saber que CPU está usando, o comando que eu utilizei, no caso aquele comando do bash, o while, e que grupo está sendo executado. Aí a gente vai conseguir verificar quem está consumindo 20% e quem está consumindo 80%. Aí você vai ver que o processo 3,3,2,5,5 e o processo 3,3,2,5,8 são os processos em que eu tenho o bash executando o while. O primeiro é do grupo 1 e o segundo é do grupo 2.
+
+**[07:33]** E o do grupo 1 está em 20%, executando exatamente 20%. E o grupo 2 está consumindo 80%. Então está dando o que a gente esperava. Agora, se eu executar de novo, algumas vezes, você vai ver que às vezes a porcentagem não dá exatamente 80% ou exatamente 20%. Por quê? Porque o processador está sendo usado por outros processos também. Então assim, eu não espero com essa aula que você entenda os pormenores do cgroup. Não precisa, não é esse o objetivo dessa aula. Esse experimento é para demonstrar para você que o kernel utiliza isso para limitar certos recursos que são utilizados pelos processos, como por exemplo a CPU. E isso é utilizado pelo docker.
+
+**[08:22]** Então, na verdade, o docker é uma plataforma que utiliza esses recursos do kernel para fazer esse isolamento dos processos. E o cgroup é responsável, na questão do isolamento, por essa questão de limitar os processos. Limitar em uso de alguma coisa. No caso aqui está sendo pelo uso da CPU em si. Mas você não vai precisar executar esses comandos no seu dia a dia. É somente uma demonstração didática. Aí na próxima aula a gente vai ver como é que o kernel utiliza namespaces para fazer um outro tipo de isolamento que a gente vai comentar lá na próxima aula. Então a gente vai fazer outro experimento rápido para a gente entender como é que o kernel utiliza esses namespaces e o docker utiliza namespaces. Que basicamente os dois principais pilares. Existem outros, mas eu vou comentar todos, porque senão eu vou ensinar você a reinventar o docker.
+
+**[09:17]** Então, os dois principais pilares são esses grupos de controle que fazem essa questão do limite de uso e o namespaces que faz um outro tipo de controle que eu vou comentar na próxima aula. Então até o próximo experimento na próxima aula. Tchau, tchau.
+
+---
+
+← [Comandos Essenciais do Docker](../m01-maquinas-virtuais-e-containers/da18-m01-a04-comandos-essenciais-do-docker.md) · [Namespaces – Experimento com Hostname](../m01-maquinas-virtuais-e-containers/da18-m01-a06-namespaces-experimento-com-hostname.md) →

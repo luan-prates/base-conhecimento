@@ -1,0 +1,222 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:15.000
+Olá, muito bem-vindos novamente a nossa aula. E nessa aula continuando, a gente já tinha a tabela Aircraft Types dentro do banco de dados Skipool DB e agora nós podemos preencher essa tabela com os dados vindos lá da API do aeroporto do Skipool.
+
+2
+00:00:15.000 --> 00:00:37.000
+Então vamos aqui no VS Code e no arquivo Aircraft Types, a gente pode criar mais um Python Operator para a parte de carga, de load, para salvar. Então Python Operator e nesse Python Operator eu vou ter uma task ID, que é uma task chamada load, que é o processo de load.
+
+3
+00:00:37.000 --> 00:00:56.000
+A gente já fez o extract, o transform e agora o load. E claro, o create table, que é necessário para poder salvar. Eu vou ter um Python Calibre, que nada mais é do que uma função. Essa função não foi feita ainda, chama-se Load Aircraft Types. Ela não existe ainda.
+
+4
+00:00:56.000 --> 00:01:16.000
+E eu vou passar um parâmetro para ela, usando opkeywordargs, que significaria os parâmetros por nome, que seria a conexão, o ID da conexão com o banco de dados, que a gente nomeou com o skipool__db, não foi isso?
+
+5
+00:01:16.000 --> 00:01:42.000
+E essa função vai receber esse parâmetro, além dos parâmetros convencionais que ela recebe em keywordargs, nos parâmetros com nome, ela vai receber esse daqui da conexão e a gente vai usar essa conexão para acessar diretamente o PostgreSQL usando o Python e a biblioteca PostgreSQL para o Python e salvar esses dados.
+
+6
+00:01:42.000 --> 00:01:53.000
+Esses dados vão vir de onde? Esses dados vão vir do transform. Então uma coisa que a gente vai fazer é anexar aqui o fluxo, o load. Então vamos implementar essa função aqui.
+
+7
+00:01:53.000 --> 00:02:11.000
+Essa função é a única, digamos assim, que é bem diferente das funções que vem lá da primeira implementação do ETL, o ETL básico para o PortSkipool, porque na versão anterior a gente salvou em arquivo CSV, agora a gente vai salvar em um banco de dados PostgreSQL.
+
+8
+00:02:11.000 --> 00:02:30.000
+Eu vou colocar essa função dentro aqui do help, então vamos definir essa função aqui, vou chamá-la de loadaircrafttypes, ela vai receber o comid, que é um string, que é a string que eu passo bem aqui, que é o skipool__db, que diz qual é a conexão com o banco de dados.
+
+9
+00:02:30.000 --> 00:02:45.000
+E aqui eu vou receber o resto do contexto, que eu poderia colocar assim com o contexto ou com o qwargs, mas nessas vezes eu vou chamar de contexto, contanto que eu tenho esses dois asterisks, que é o empacotamento de todos os outros parâmetros passados por nome para essa função.
+
+10
+00:02:45.000 --> 00:03:06.000
+Então agora eu vou ter que fazer um pool, um XCompool, que vem lá da task transform, que ela fez a transformação dos dados e agora eu vou salvar, mas para isso eu preciso achar aqui nesse contexto quem é esse parâmetro, que é um runtime task instance, e lá no contexto ele vem como TI.
+
+11
+00:03:06.000 --> 00:03:27.000
+Então todas as linhas que vem de transform são, se eu não me engano, olhando aqui na última vez que rodou, vamos olhar aqui transform, vamos ver o XCompool, a chave return vale mais uma lista, dentro dessa lista eu tenho dicionários, você está vendo aqui pelas chaves.
+
+12
+00:03:27.000 --> 00:03:49.000
+Então a lista de dicionários que eu vou receber do transform, então vou colocar aqui que todas as linhas são a lista de dict e essa lista de dict eu vou obter com o TI.XCompool, onde eu tenho que colocar a id da task, que é transform, a task de onde vem os dados.
+
+13
+00:03:49.000 --> 00:04:07.000
+No caso é opcional, mas eu gosto de deixar as coisas explícitas, o return vale, porque como essa chave é padrão, ela chega a ser opcional, e aí se não retornar nada, eu vou colocar para não ficar nano, eu vou colocar uma lista vazia, porque eu vou ter que percorrer essa lista depois, então é melhor que ela seja vazia do que um nano.
+
+14
+00:04:07.000 --> 00:04:21.000
+Então se não, se eu não tiver rows, aqui eu tenho um guarda, mas poderia não ter, print, na verdade esse cara acaba sendo um pouco desnecessário, mas tudo bem, vamos lá.
+
+15
+00:04:21.000 --> 00:04:35.000
+O que eu já tenho é esse if, print transform não retornou linhas, encerrado sem load, então isso vai aparecer lá nos logos, e aí eu vou retornar.
+
+16
+00:04:35.000 --> 00:04:49.000
+Os valores que eu vou colocar na base de dados, eu vou salvar nessa variável values, que tem que ser uma lista de tuplas, é como as bibliotecas SQL no Python trabalham, o SQLite também trabalha dessa forma, e o PostgreSQL também.
+
+17
+00:04:49.000 --> 00:05:13.000
+Então eu vou percorrer todas as linhas, nas linhas fornecidas pelo transform, e vou retirar as variáveis, iata.main com r.get iata.main, o iata.sub, que aí eu vou pegar com r.get iata.sub, é claro que é um string, estou pegando a chave.
+
+18
+00:05:13.000 --> 00:05:24.000
+As chaves como é que eu sei? Aqui no Airflow, na saída eu transformo, é iata.sub, iata.main e tem description, então iata.main, iata.sub e description.
+
+19
+00:05:24.000 --> 00:05:47.000
+Lembre-se que rows, que são as linhas, é lista de dicionários, mas eu preciso de uma lista de tuplas, é por isso que eu estou fazendo essa pequena transformação. Então vai ser r.get description, e eu vou anexar a values, a tupla, aí está aqui parênteses, que tem iata.main, iata.sub e description.
+
+20
+00:05:47.000 --> 00:06:01.000
+Ok, então depois do loop, se por um acaso, por alguma razão, eu acho complicado acontecer, eu não tiver valores, eu não tenho como colocar esses valores dentro do PostgreSQL, então era melhor que eu tivesse uma exceção aqui, tá.
+
+21
+00:06:01.000 --> 00:06:27.000
+Não sei se estou bem certo se vai acontecer isso, porque na linha 32, já estou retornando se não tiver as linhas, não tiver retornado linhas, então não vou salvar, não girei a exceção para aparecer no log, essa questão de exceção eu só vou colocar como exemplo, mas é uma opção, ou você coloca só a mensagem no log, ou coloca uma exceção para quebrar a DAG, aí vai do que você quer fazer com isso.
+
+22
+00:06:27.000 --> 00:06:51.000
+Ou você simplesmente não vai salvar e esperar para a próxima vez que a DAG rodar, ou quer que ela quebre mesmo, tá. Mas eu vou botar aqui como exemplo uma maneira que você gerar a exceção no Airflow, no caso você vai fazer um raise, AirflowException, e em AirflowException você vai colocar a mensagem após, validação, não há, linhas válidas para inserir.
+
+23
+00:06:51.000 --> 00:07:09.000
+Aí vai do como você acha importante esse fluxo, quer que ele quebre aí ou não. Se o load estivesse no meio do fluxo da DAG, seria mais interessante uma exceção, para ele não continuar de jeito nenhum, ele não retornar silenciosamente como está na linha 34, mas como ele é a última etapa, existem as duas opções.
+
+24
+00:07:09.000 --> 00:07:19.000
+Então vamos importar esse AirflowException, então from Airflow.exceptions import AirflowException.
+
+25
+00:07:19.000 --> 00:07:27.000
+Agora chegou num ponto que a gente realmente vai salvar na base de dados, então eu vou fazer alguns importes logo, já que eu estou na parte de cima do código.
+
+26
+00:07:27.000 --> 00:07:56.000
+Então eu vou importar da biblioteca, from LAPS, PSYCOPG2, extras, vou importar ExecuteValues, e também lá do Airflow, from Airflow.Providers.Postgres.Hooks.Postgres novamente eu vou importar Postgres Hook.
+
+27
+00:07:56.000 --> 00:08:16.000
+Então vamos lá embaixo agora, já que fez as exportações, fora aqui do IF, eu vou gerar um hook para PostgresQL, para poder fazer chamadas nele, com a conexão PostgresConId, sendo o nosso ConId que a gente recebeu no começo da função.
+
+28
+00:08:16.000 --> 00:08:29.000
+Bom, com o hook agora, então eu vou colocar aqui o SQL, que basicamente vai ser o INSERIR na tabela de AircraftTypes, o ITAMEN, TASUB e DESCRIPTION, que são os cabeçalhos, vamos saber os campos que eu vou utilizar.
+
+29
+00:08:29.000 --> 00:08:40.000
+Os seguintes valores, que vão ser substituídos depois, e não pode ter conflito com ITAMEN, TASUB e DESCRIPTION, porque isso aqui tem que ser único, a gente viu isso lá na definição.
+
+30
+00:08:40.000 --> 00:08:46.000
+No conflito não faça nada, ele simplesmente vai pular, para não quebrar, tá? Para não quebrar.
+
+31
+00:08:46.000 --> 00:08:59.000
+Então vamos aqui com o hook do Postgres, hook, pegar a conexão como CON, ajustar um cursor com essa conexão, parece muito com o que acontece com SQLite, como CURR.
+
+32
+00:08:59.000 --> 00:09:14.000
+Vamos executar os valores nesse cursor, com aquela string SQL, substituindo os valores, que é aquela lista de valores que a gente colocou, transformando ROWS, que era uma lista de dicionários, e agora em lista de tuplas.
+
+33
+00:09:14.000 --> 00:09:28.000
+E PAGESIZE 1000, porque a coisa pode ser paginada, acredito que tem aqui na documentação, PAGESIZE é para não ser executado tudo de uma vez, ser paginado.
+
+34
+00:09:28.000 --> 00:09:41.000
+E agora vamos retornar o comprimento, e agora vamos retornar lá no RETURN VALUES dessa nossa task, quantos valores a gente inseriu, então vai retornar o comprimento de VALUES.
+
+35
+00:09:41.000 --> 00:09:53.000
+Bom, se não tiver nenhuma eruditação, vai tudo funcionar, mas antes tem essa parte de importação aqui, LOAD AIRCRAFT TYPES, vamos fazer essa importação no aircrafttypes.py.
+
+36
+00:09:53.000 --> 00:10:00.000
+Então lá em cima, a gente coloca, são depois dessa linha 8, porque essas importações, elas são de arquivos.
+
+37
+00:10:00.000 --> 00:10:07.600
+Os arquivos do nosso projeto, então o Python precisa disso aqui, como a gente já viu, para achar esses arquivos, tá?
+
+38
+00:10:07.600 --> 00:10:18.600
+Então, aqui, from aircraft types help. Ah, eu já tinha feito essa importação aqui, né, em parte. Então, vamos fazer só uma vírgula aqui e colocar load aircraft types.
+
+39
+00:10:18.600 --> 00:10:29.600
+Pronto, eu já tinha feito aqui uma parte. Vamos fazer agora a parte de reserialização, o carregamento das DAGs com Airflow DAGs reserializados e vamos lá para o Airflow.
+
+40
+00:10:29.600 --> 00:10:41.599
+Tudo ok, vamos para o Airflow. Ele já está em outra versão, ótimo. Eu vou executar e ver o que acontece. Se der um erro, vai ser no load, né, porque os outros todos já passaram com sucesso.
+
+41
+00:10:41.599 --> 00:10:53.599
+Bom, ele criaria a tabela, tá? Aqui ele não chegou a criar, porque ela já existe. Lembra que tem um if not exist, né? Está fazendo extract, a gente pode acompanhar, acho que nos logs.
+
+42
+00:10:54.599 --> 00:11:09.599
+Está aqui, ó, a gente está vendo o extract, já terminou e parece que a DAG funcionou tudo, tá? Funcionou tudo. Vamos, nessa rodada aqui, olhar o que aconteceu em load no XCOM para determinar quantas linhas foram salvas.
+
+43
+00:11:09.599 --> 00:11:19.599
+Ele disse que foram 339, porque o return vale da nossa função load, era load aircraft types, se eu não me engano, cadê? É, load aircraft types.
+
+44
+00:11:19.599 --> 00:11:32.599
+Então eu vou aqui no SQL editor, open SQL script e vou colocar assim, select asterisco from aircraft types. Tá, está aqui aircraft types.
+
+45
+00:11:32.599 --> 00:11:42.599
+E vamos executar, tem um play em algum lugar, tá aqui. E apareceram aqui todos os dados que vêm lá da API, ó. O Itamain, Itasubi e Description, tá?
+
+46
+00:11:42.599 --> 00:11:51.599
+Alguns campos vão estar vazios, como a gente já esperava, lembra? Esses campos se vierem como none, eu vou transformar como vazios.
+
+47
+00:11:51.599 --> 00:11:57.599
+E se você observar, tanto o Itasubi como o Itamain, eles estão maiúsculos obrigatoriamente, tá?
+
+48
+00:11:57.599 --> 00:12:05.599
+Olha aqui, tem uns casos bem estranhos, ó, que não tem nem Itasubi nem Itamain, como eu disse, tá? Os dados não são muito consistentes.
+
+49
+00:12:05.599 --> 00:12:16.600
+Eu não entendo muito bem desses dados, tá? Por questão do aeroporto, eu tenho um entendimento muito raso, mas assim, é uma coisa que o engenheiro de dados, né, ele tem que conversar.
+
+50
+00:12:16.600 --> 00:12:24.600
+No caso de um projeto desses, indo pra produção, você tem que conversar com um especialista pra entender como lidar com os dados.
+
+51
+00:12:24.600 --> 00:12:28.600
+Eu lidei com os dados o melhor que eu pude, baseado na quantidade de informações que eu tenho.
+
+52
+00:12:28.600 --> 00:12:33.600
+Então a gente fica por aqui nessa aula, e na próxima aula a gente vai fazer os outros endpoints.
+
+53
+00:12:33.600 --> 00:12:38.600
+E você vai ver que o modelo vai se repetir como é esperado, já que são os endpoints da mesma API.
+
+54
+00:12:38.600 --> 00:12:50.600
+Para os outros endpoints, a gente vai fazer o extract, o transform, o create table, né, que vai ter que criar a tabela, e vamos fazer o load de uma maneira parecida nos outros também, tá bom?
+
+55
+00:12:50.600 --> 00:12:52.600
+Então até a próxima aula. Tchau, tchau.
+

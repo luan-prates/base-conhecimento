@@ -1,0 +1,434 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.920
+Olá, muito bem-vindos novamente a nossa aula e agora eu vou apresentar o que seria esse projeto. Ele
+
+2
+00:00:06.920 --> 00:00:12.520
+basicamente é um projeto de continuação daquele projeto de ETL básico que você provavelmente já
+
+3
+00:00:12.520 --> 00:00:18.799
+fez. Você lembra que você tinha aqui o dashboard do aeroporto de Skipool, então você precisa fazer
+
+4
+00:00:18.799 --> 00:00:25.719
+todo aquele procedimento, se você já não fez, de criação da conta para você ter acesso à chave da
+
+5
+00:00:25.719 --> 00:00:36.040
+API. Bom, no projeto passado aqui do aeroporto de Skipool, do ETL básico, a gente teve que fazer
+
+6
+00:00:36.040 --> 00:00:42.480
+tudo do zero. Tivemos que fazer toda a parte de extração, transformação e carregamento dos dados
+
+7
+00:00:42.480 --> 00:00:49.639
+num banco de dados que era somente um arquivo CSV. Isso tudo em Python, puro Python. Agora nós vamos
+
+8
+00:00:49.639 --> 00:00:56.279
+utilizar uma ferramenta mais profissional, no caso nós vamos utilizar o Airflow. Vou entrar aqui no
+
+9
+00:00:56.279 --> 00:01:02.360
+site do Airflow com vocês. Então esse aqui é o site principal do Airflow. E o que é esse Airflow?
+
+10
+00:01:02.360 --> 00:01:10.239
+O Airflow é uma plataforma open source para criar, agendar e monitorar pipelines de dados. Ou seja,
+
+11
+00:01:10.239 --> 00:01:18.519
+é uma maneira de você automatizar fluxos de dados complexos. E todo esse Airflow é baseado em um
+
+12
+00:01:18.559 --> 00:01:27.959
+arquivo chamado DAGs. E o que são essas DAGs? As DAGs são grafos diretos direcionados. Esses
+
+13
+00:01:27.959 --> 00:01:34.320
+grafos são compostos de uma série de tarefas ou tasks. Eu vou mostrar aqui um desenho do que não
+
+14
+00:01:34.320 --> 00:01:40.160
+é uma DAG primeiro. Por exemplo, esse fluxo aqui que começa com o início, passa pela primeira tarefa,
+
+15
+00:01:40.160 --> 00:01:47.120
+tarefa 1, chega a tarefa 2, vem a tarefa 3 e ele tem esse ciclo de voltar a tarefa 1 e depois ir para
+
+16
+00:01:47.120 --> 00:01:53.959
+a tarefa 2. Se fizer esse ciclo, voltando tarefas para tarefas que já foram feitas, não é uma DAG.
+
+17
+00:01:53.959 --> 00:01:59.760
+A DAG é direta. Então agora vou te mostrar um exemplo que seria uma DAG. Isso daqui é uma DAG.
+
+18
+00:01:59.760 --> 00:02:08.240
+Ela inicia, se extrai os dados, depois verifica o tipo de dado. Aqui você tem uma task que tem
+
+19
+00:02:08.240 --> 00:02:14.119
+uma branch, uma decisão. Se os dados forem de voo, ela segue o lado esquerdo. Se os dados forem de
+
+20
+00:02:14.119 --> 00:02:20.399
+voo, segue o lado direito. E aí é uma transformação dos dados de voo no lado esquerdo, que é outra
+
+21
+00:02:20.399 --> 00:02:25.839
+tarefa. Depois a próxima tarefa é carregar em tabelas de voo e atualizar um dashboard. E do
+
+22
+00:02:25.839 --> 00:02:32.600
+lado direito, transforma os dados de clima, carrega em uma tabela de clima e atualiza o dashboard até
+
+23
+00:02:32.600 --> 00:02:39.440
+que acaba a DAG. Então não tem nenhuma tarefa que é executada novamente dentro da DAG. A DAG como
+
+24
+00:02:39.440 --> 00:02:46.000
+eu disse, ela pode ser executada mais de uma vez. Mas tarefas individuais não são executadas mais de
+
+25
+00:02:46.000 --> 00:02:52.279
+uma vez. Então voltando aqui para a parte Airflow, você vai perceber que a documentação do Airflow é
+
+26
+00:02:52.279 --> 00:02:58.559
+vasta. Ele é uma plataforma bastante complexa, tem gerenciamento de usuários, tem gerenciamento de
+
+27
+00:02:58.559 --> 00:03:07.279
+processos, tem gerenciamento de logs e de recursos. Então é bastante complexo. Então eu limitei aqui
+
+28
+00:03:07.279 --> 00:03:12.440
+no projeto as partes mais interessantes e mais importantes do Apache Airflow. Então vamos ver
+
+29
+00:03:12.440 --> 00:03:18.639
+aqui uma visão geral do que seria a arquitetura do Apache Airflow. Na sua visão como usuário do Apache
+
+30
+00:03:18.639 --> 00:03:25.320
+Airflow, que vai desenvolver as DAGs, que são esses fluxos que você vai organizar alguma tarefa ou
+
+31
+00:03:25.320 --> 00:03:33.839
+sequência de tarefas, você vai acessar na porta 8080 o API server dele, que tem tanto a parte de API
+
+32
+00:03:33.839 --> 00:03:40.520
+como a parte de interface gráfica no navegador do Apache Airflow. Então você tem toda a parte de
+
+33
+00:03:40.520 --> 00:03:47.160
+gerenciamento das DAGs, gerenciamento de usuários, logs, recursos e por aí vai. Só que o Apache Airflow
+
+34
+00:03:47.160 --> 00:03:54.919
+ele não é somente a interface gráfica. Tem um núcleo Airflow que seria o processador das DAGs,
+
+35
+00:03:54.919 --> 00:04:03.679
+o scheduler, o API server que eu já falei, o trigger e o worker. E também tem o init que ele executa
+
+36
+00:04:03.679 --> 00:04:10.279
+um procedimento breve. E esses serviços todos que são do núcleo do Airflow, eles vão ser levantados
+
+37
+00:04:10.279 --> 00:04:17.200
+utilizando o Docker Compose. Então todos os serviços aqui vão estar presentes dentro de um arquivo de
+
+38
+00:04:17.200 --> 00:04:24.079
+Compose. Você fez o curso de Docker, você levantava os serviços por linha de comando, um de cada vez,
+
+39
+00:04:24.079 --> 00:04:29.679
+se você quisesse ter mais de um serviço levantado. O que o Docker Compose vai fazer é possibilitar
+
+40
+00:04:29.679 --> 00:04:36.480
+que você configure mais de um serviço e esses serviços todos sejam levantados com somente um
+
+41
+00:04:36.480 --> 00:04:43.000
+comando Docker Compose up. Então todos os serviços aqui eles vão levantar de uma vez e vão acessar
+
+42
+00:04:43.000 --> 00:04:49.040
+os volumes que também vão ser montados pelo Docker Compose. Lembra que no curso de Docker você teria
+
+43
+00:04:49.040 --> 00:04:55.359
+que montar os volumes você mesmo? Já aqui eu vou te fornecer um script de Docker Compose que tem tudo
+
+44
+00:04:55.679 --> 00:05:04.200
+e aí a gente vai executar esse script e fazer as nossas dadas dentro do VSCode. A gente não vai de
+
+45
+00:05:04.200 --> 00:05:11.239
+cara tentar entender esse script porque ele é um pouco complexo e eu não quero que você se assuste
+
+46
+00:05:11.239 --> 00:05:17.640
+logo de cara com o Airflow. Eu vou explicando os pedaços desse script ao longo do projeto que aí
+
+47
+00:05:17.640 --> 00:05:23.239
+fica mais suave. A gente não tem que aprender um monte de coisas ao mesmo tempo que aí fica chato
+
+48
+00:05:23.239 --> 00:05:29.959
+de analisar. Ficou chato de entender como os pedaços do Airflow se comunicam, tá certo? Então
+
+49
+00:05:29.959 --> 00:05:35.119
+basicamente você tem um núcleo que tem vários serviços do Airflow, tem volumes que ele utiliza
+
+50
+00:05:35.119 --> 00:05:41.320
+para acessar as DAGs, que as DAGs vão ser definidas em arquivos Python. Então você vai escrever código
+
+51
+00:05:41.320 --> 00:05:48.040
+Python. Tem plugins, que a gente não vai escrever plugins. Os logs, onde ele salva os logs das DAGs
+
+52
+00:05:48.040 --> 00:05:54.880
+e um arquivo de configuração opcional, porque você pode configurar tudo dentro do Docker Compose,
+
+53
+00:05:54.880 --> 00:06:01.559
+dentro do arquivo que levanta os serviços ou em variáveis de ambiente. Além do Airflow e dos
+
+54
+00:06:01.559 --> 00:06:07.959
+volumes você tem uma série de serviços que garante a infra, a infraestrutura. O primeiro é o Postgres,
+
+55
+00:06:07.959 --> 00:06:17.720
+que é o banco de dados, que salva os metadados das DAGs e salva configurações
+
+56
+00:06:17.880 --> 00:06:25.000
+para o usuário e por aí vai. E você tem o Redis, que é um broker que se comunica com o Celery, na verdade o
+
+57
+00:06:25.000 --> 00:06:34.160
+Celery se comunica com o Redis e ele enfileira as tarefas que vão ser feitas pelo DAG e consome
+
+58
+00:06:34.160 --> 00:06:40.920
+as tarefas, tá? Essa componente aqui, tá? E tem uma componente opcional que é o Flower, o Follower, tá?
+
+59
+00:06:40.920 --> 00:06:47.040
+Dependendo da pronúncia que você for colocar, tem no manual do Flower dizendo isso, é que você pode
+
+60
+00:06:47.040 --> 00:06:52.679
+utilizar para monitorar os workers de mais perto. Eu não vou utilizar o Follower nesse curso, tá?
+
+61
+00:06:52.679 --> 00:06:58.079
+Porque o próprio Airflow tem um esquema de monitoramento que é suficiente para o nosso
+
+62
+00:06:58.079 --> 00:07:05.040
+caso. Além disso, no nosso caso, do projeto ETL do aeroporto de Esquipul, a gente vai salvar os
+
+63
+00:07:05.040 --> 00:07:13.480
+dados do ETL, né? Feito pelas DAGs lá do aeroporto de Esquipul, no banco de dados Postgres e vamos
+
+64
+00:07:13.480 --> 00:07:20.200
+abrir uma porta de dentro do container para fora do ambiente do container, para que a gente consiga
+
+65
+00:07:20.200 --> 00:07:25.920
+acessar usando um gerenciadorzinho de banco de dados, né? Uma interface gráfica, melhor dizendo,
+
+66
+00:07:25.920 --> 00:07:31.720
+por banco de dados chamado Debiver. Então lá no Debiver eu vou poder acessar o banco de dados,
+
+67
+00:07:31.720 --> 00:07:38.920
+as tabelas do banco de dados gerados pelas DAGs que a gente escreveu. Qual a motivação por trás
+
+68
+00:07:38.920 --> 00:07:45.440
+disso? A motivação é o seguinte, o aeroporto de Esquipul providencia um API e você leva um certo
+
+69
+00:07:45.440 --> 00:07:52.760
+tempo para acessar cada item da API. E se você quisesse fazer algum tipo de Machine Learning ou
+
+70
+00:07:52.760 --> 00:07:58.320
+Data Science em cima dos dados dessa API, seria mais interessante que você tivesse os dados
+
+71
+00:07:58.320 --> 00:08:05.920
+localmente disponíveis em tabelas de um banco de dados, como o Postgres. Então o nosso objetivo é
+
+72
+00:08:05.920 --> 00:08:14.640
+fazer um ETL utilizando as DAGs do Airflow, que vai facilitar tanto a parte de escrita da ETL,
+
+73
+00:08:14.640 --> 00:08:20.559
+que vai escrever menos códigos, você vai observar isso. Além disso, você vai ter monitoramento de
+
+74
+00:08:20.559 --> 00:08:26.519
+execução, além de novas tentativas. Lembra que quando a gente fez lá no curso de ETL básico,
+
+75
+00:08:26.519 --> 00:08:32.159
+a gente usava algo como o Chrome, acredito que a gente usou o Chrome para fazer o scheduler,
+
+76
+00:08:32.320 --> 00:08:37.200
+fazer a execução de tempos em tempos. Aqui a gente vai usar o Airflow para fazer isso,
+
+77
+00:08:37.200 --> 00:08:41.400
+a gente pode escolher que horas a DAG vai ser executada, que dia ela vai ser executada,
+
+78
+00:08:41.400 --> 00:08:47.159
+um esquema muito parecido que acontece com o Chrome. Só que aqui a gente vai poder monitorar não só se
+
+79
+00:08:47.159 --> 00:08:53.880
+a DAG como um todo falhou, ou seja, se o processo de captura dos dados como um todo falhou, como em
+
+80
+00:08:53.880 --> 00:09:01.760
+que parte do processo, em que task, que é a parte menor da DAG, a DAG é composta de tasks, falhou.
+
+81
+00:09:02.039 --> 00:09:08.280
+Você vai saber que task exatamente falhou. E essas tasks podem você tentar de novo a DAG,
+
+82
+00:09:08.280 --> 00:09:13.799
+melhor dizendo, você pode tentar ela de novo. Você pode escolher quantas vezes você vai tentar e
+
+83
+00:09:13.799 --> 00:09:20.159
+quando vai tentar novamente. Então tem esse controle fino que você não tinha com o Chrome.
+
+84
+00:09:20.159 --> 00:09:27.039
+E é claro, vamos salvar os dados localmente no Postgres, que aí você pode acessar utilizando
+
+85
+00:09:27.039 --> 00:09:33.119
+tanto uma interface gráfica para o banco de dados como o Debiver, ou acessar utilizando Python
+
+86
+00:09:33.119 --> 00:09:39.039
+mesmo para fazer um Data Science ou Machine Learning, tá certo? E da forma que a coisa está
+
+87
+00:09:39.039 --> 00:09:46.320
+sendo feita, ela pode ser feita em paralelo, diferente do que estava acontecendo com o ETL
+
+88
+00:09:46.320 --> 00:09:54.320
+básico. Por quê? Porque no ETL básico era um processo só que disparava chamadas para API,
+
+89
+00:09:54.320 --> 00:10:00.039
+para cada endpoint da API, para parte de voos, aeronaves, destinos, etc.
+
+90
+00:10:00.000 --> 00:10:08.280
+Como a gente vai usar Celery e um broker para enfileirar e consumir essas tarefas, a gente
+
+91
+00:10:08.280 --> 00:10:15.280
+pode executar essas coisas em paralelo. Cada endpoint vai ter a sua própria DAG e cada
+
+92
+00:10:15.280 --> 00:10:20.320
+DAG é independente da outra. É claro que cada DAG tem as suas próprias tarefas, como
+
+93
+00:10:20.320 --> 00:10:26.320
+extrair, transformar e carregar tudo no banco de dados, que é o ETL, mas cada DAG pode
+
+94
+00:10:26.320 --> 00:10:30.760
+ser independente. Cada endpoint pode ser independente.
+
+95
+00:10:30.760 --> 00:10:36.520
+Voltando aqui para o núcleo do Airflow, para a gente finalizar, o que cada componente dessa
+
+96
+00:10:36.520 --> 00:10:42.919
+aqui faz? Bom, a componente primária que é executada é o init, o Airflow init. O
+
+97
+00:10:42.919 --> 00:10:48.040
+que ele faz basicamente é setar alguns diretórios, como a gente vai ver, e permissão de usuário.
+
+98
+00:10:48.040 --> 00:10:55.320
+O API server, tanto a interface gráfica no navegador, como o API REST. O processor é
+
+99
+00:10:55.320 --> 00:10:59.680
+responsável por pegar as DAGs que estão no sistema de arquivos e carregar dentro do
+
+100
+00:10:59.680 --> 00:11:04.239
+Airflow. Então, se tiver algum erro na DAG, o processor provavelmente vai indicar que tem
+
+101
+00:11:04.239 --> 00:11:10.480
+algum erro e não vai carregar. O trigger é responsável por disparar tarefas baseadas
+
+102
+00:11:10.480 --> 00:11:18.839
+em datas, por exemplo. E o worker é responsável por executar essas tarefas, enquanto o scheduler
+
+103
+00:11:18.839 --> 00:11:23.839
+é responsável por monitorar e agendar as tarefas. Então, ele é basicamente um agendador
+
+104
+00:11:23.839 --> 00:11:28.279
+de tarefas. Bom, então a gente fica por aqui. Você já tem uma noção básica do
+
+105
+00:11:28.279 --> 00:11:34.360
+que é o Airflow, qual o objetivo principal do projeto, por que a gente vai utilizar o
+
+106
+00:11:34.360 --> 00:11:40.720
+Airflow e uma visão geral, por cima, do que é essa arquitetura do Airflow. Então a gente
+
+107
+00:11:40.720 --> 00:11:45.599
+fica assim. Até a próxima aula, onde a gente vai executar o Airflow finalmente. Tchau,
+
+108
+00:11:45.599 --> 00:11:46.099
+tchau.
+

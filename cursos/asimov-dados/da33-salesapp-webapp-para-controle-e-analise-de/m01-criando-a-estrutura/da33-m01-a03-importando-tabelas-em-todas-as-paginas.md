@@ -1,0 +1,61 @@
+---
+tipo: aula
+curso: "Analista de Dados"
+disciplina: "SalesApp – WebApp para controle e análise de vendas (projeto)"
+modulo: "Criando a estrutura"
+aula: 3
+titulo: "Importando tabelas em todas as páginas"
+duracao: "13:40"
+status: transcrita
+conteudo_id: 1173
+video_id: "4f18e700-5071-45e2-87c3-01e6e500e2ae"
+temas: []
+---
+
+# Importando tabelas em todas as páginas
+
+[Analista de Dados](../../00-analista-de-dados.md) › [SalesApp – WebApp para controle e análise de vendas (projeto)](../da33-salesapp-webapp-para-controle-e-analise-de.md) › [Criando a estrutura](da33-m01-criando-a-estrutura.md)
+
+← [Criando a home e páginas em branco](../m01-criando-a-estrutura/da33-m01-a02-criando-a-home-e-paginas-em-branco.md) · [Criando a página de tabelas](../m02-desenvolvendo-as-paginas/da33-m02-a01-criando-a-pagina-de-tabelas.md) →
+
+Material: <https://drive.google.com/file/d/1LtHcj2RX-2zufvqalXU7GJ1fRzN_iUqA/view?usp=sharing>
+
+## Transcrição
+
+**[00:00]** Então, pessoal, bem-vindos a mais uma aula aqui do nosso projeto. E nessa aula a gente vai tratar de importação de dados. É muito importante que os mesmos dados sejam importados em todas as páginas do nosso projeto. E a gente vai mostrar agora como fazer isso de uma forma eficiente. Então, só relembrando quais dados que a gente tem aqui no nosso projeto. A gente tem, primeiro, uma tabela com vendas. Tem diversas vendas executadas pela nossa loja, com as datas, o ID da venda, filial, vendedor, produto, nome do cliente, sexo do cliente e a forma de pagamento. A gente também tem dados do produto. Então, seria cadastro de produtos aqui, que aqui a gente tem, principalmente, o nome do produto e o preço desse produto. Então, para a gente saber quanto a gente vendeu, a gente tem que agregar os dados dessa tabela com os dados da tabela de vendas.
+
+**[00:48]** E aqui também a gente tem dados sobre as nossas filiais. Então, os cadastros das filiais, dizendo qual estado elas ficam, qual o nome da cidade e uma lista com o nome dos vendedores de cada cidade, de cada filial. Perfeito, esses são os nossos dados. E agora a gente quer importar esses dados no nosso web app e mostrá-los para vocês. Vamos começar então aqui, quem sabe a gente comece na nossa página de tabelas. Apesar de todos precisarem da importação dos dados, vamos começar aqui pela página de tabelas, que essa página serve exatamente para a visualização desses dados. Primeira coisa que a gente vai fazer. pathlib import path. Beleza, a gente vai utilizar o pathlib, principalmente, para a formação do caminho.
+
+**[01:33]** Vocês podem ver aqui, a gente está nessa arquivo .py aqui, tabelas.py, que fica dentro de uma folder chamada pages, que está dentro do sales app. E eu vou querer pegar lá, dentro do datasets, pegar esses dados de filial, produto e vendas. E o pathlib me ajuda nisso, para construir um caminho que vai linkar o meu script agora a essa página datasets, de forma que eu consiga trazer esses dados. Então, como é que eu pego essa pasta datasets? pasta datasets igual path. E a gente pode ir visualizando com o Streamlit, o que ele está nos retornando, o que o pathlib está nos retornando. Então, quando eu pego o path, vou já mostrar para vocês. Não está criada ainda a pasta datasets, é só para mostrar para vocês onde estamos.
+
+**[02:22]** Vou dar um st.write. streamlit-as-datasets. Tem que importar o Streamlit, né? Import streamlit-as-ast. Beleza. Vamos ver o que tem em nosso app. Por que não está aprendendo nada? Agora pegou.
+
+**[03:09]** Prontos, então é isso que a gente tem por enquanto. Vocês podem ver, quando a gente utiliza o file, vou só colocar aqui do lado, um do outro, quem sabe? Quando eu estou mostrando o file, ele vai mostrar o caminho para o arquivo que eu estou manipulando agora, 03-tabelas. Então, eu tenho que voltar algumas páginas até o material aula, dentro deles eu vou ter a página datasets e dentro deles eu vou ter meus dados, né? Como é que eu faço isso? Primeiro eu posso pegar um .parent e olha o que acontece. Estou no pages, vou pegar outro .parent. O que acontece? Estou no sales app, tenho que pegar mais um .parent.
+
+**[03:55]** E aqui estou no material aula, é o material aula que eu quero. Outra forma de fazer isso que fica visualmente melhor é pegar o parents, pegar o 2, tá me ligando? Isso aí, parents 2. E agora a pasta datasets vai ser isso.datasets no final. Tá aqui, essa é a nossa pasta datasets. Vou maximizar aqui para facilitar a nossa visualização. Já tenho a minha pasta datasets, agora como é que eu pego o dfvendas, que é o dataframe de vendas, pd.readcsv, eu vou importar pandas. Import pandas.spd.readcsv para ler arquivos CSV, que é o que nós temos no caso.
+
+**[04:44]** Poderíamos ler em Excel, a gente também tem eles em Excel, mas vou escolher ver por CSV esses dados. Aqui é o nosso dado de vendas.csv. Isso aqui vocês devem ter visto no nosso curso para traduzir em Excel, eu sempre recomendo usar o décimo com uma vírgula, para ele saber que a gente está pegando os decimais no Brasil, são utilizados como vírgula, nos Estados Unidos é ponto, e os separadores do CSV no Brasil é ponto e vírgula, diferente dos Estados Unidos também. Como coluna de índice a gente vai usar a primeira coluna, que é a de datas, e aqui eu já vou pedir para ele dar um parseDates igual a true, para pegar essas datas, que elas estão em formato string, e transformar em formato dateTime, para que o Python consiga interpretar muito melhor essas datas.
+
+**[05:32]** Def filiais, vou trocar aqui por filiais, décimo pode continuar a sério, porque eu não preciso do index com o parseDates, o index com até dá para deixar, porque senão ele vai ficar com o index multiplicado. E aqui produtos, vou usar o ctrl-d aqui já para modificar os dois valores ao mesmo tempo. Perfeito, vamos ver esses dados, st.dataFrame, para ver um dataFrame. def vendas, def filiais, def produtos. Está aqui os nossos dataFrames, dados importados com sucesso.
+
+**[06:20]** Show gente, agora eu vou precisar desses mesmos dados em todos os nossos arquivos, correto? Então a primeira coisa que eu vou fazer é colocar esses dados em uma session do StreamList, não sei se vocês já conheceram a session, mas é uma forma de manter dados entre páginas diferentes, é bem simples o funcionamento, vocês vão conhecer agora. A session funciona como se fosse um dicionário, com keys e valores armazenados, então primeiro eu vou armazenar esses dados na key chamada dados. Então a primeira coisa, se esses dados não existirem eu quero fazer o load desses dados, senão a gente já pode utilizar os dados que a gente importou anteriormente. Então se não tem dados nesse dicionário que é a session, st.sessionState, então isso aqui vai basicamente funcionar como um dicionário, que vai ser compartilhado entre todas as páginas do StreamList.
+
+**[07:20]** Se não tiver dados, eu vou fazer o load dos dados, então vou fazer esse load, vou chamar isso aqui de dados igual a dfVendas, dfVendas, dfFilhaos, dfFilhaos, dfProducts, dfProducts, e vou salvar isso aqui dentro da session na key dados. E agora eu posso pegar esse dfVendas igual a st.session, e ele está armazenado dentro da key dados, eu tenho meus dados, e dentro desses dados eu posso pegar aqui dfVendas, dfVendas, e assim por diante, dfFilhaos, dfProducts.
+
+**[08:20]** Vamos ver se isso aqui vai funcionar, se eu vou conseguir armazenar na minha session, perfeito, está funcionando por enquanto. Vamos ver se isso aqui realmente está funcionando, digamos aqui, eu já passei, esse código aqui já está dentro, carregado na minha session, vamos ver se eu consigo ver esses mesmos dados, utilizando só a session na outra página, então eu vou colocar na adição e remoção de vendas, por esses imports, e vou pegar só os dados direto da session, não vou fazer o import, vamos ver se funciona. Vou ir para a adição e remoção de vendas, e olha aqui, já consigo ver meus dados, vocês podem ver aqui, essa página de adição e remoção de vendas, eu não estou fazendo o load dos dados, eles foram feitos na tabela, então ele está fazendo só pegando da session, ou seja, esses dados estão sendo compartilhados entre páginas, isso é muito legal, perfeito.
+
+**[09:14]** Só que qual o problema que eu tenho se eu utilizo simplesmente a session assim? Se eu der um F5 na minha página de adição e remoção de vendas, ele limpa toda a session, como se a session deixasse de existir, F5, eu estou atualizando minha página, e, o que é que ocorre? Dá um erro, ele não acha mais meus dados, porque eles não foram feitos no import. Então o que eu vou ter que fazer? Eu teria que fazer o load dos dados em todas as páginas para garantir que esse erro não ocorra, então eu teria que colocar esse dado aqui, isso aqui, aqui, teria que colocar isso aqui em todas as páginas, né? Isso, no geral também, teria que colocar para garantir que todos os meus dados não foram feitos. Essa é uma possibilidade, não é a mais bonita, então agora eu vou dar o F5 e vai funcionar.
+
+**[10:11]** Por que? Porque dentro da edição de remoção de vendas, eu consigo, caso não esteja carregado na session, ele faz o carregamento. Outra forma que a gente pode utilizar, que eu acredito que seja a melhor. A gente pode criar um arquivo, onde a gente vai criar algumas funções para nós, que vão ser utilizadas em todas as páginas. Vou chamar esse arquivo de utilidades.py. Eu vou criar junto com a home. Não vou criar nas pages, porque se eu criar junto com as pages, ele vai criar uma página no nosso webapp chamado utilidades. Isso não faz sentido. Aqui eu vou criar uma função, que vai ser basicamente isso aqui. Então eu vou copiar o nosso load dos dados, que a gente já fez antes. Anteriormente eu vou chamar de def leitura de dados.
+
+**[11:01]** E agora, ao invés de eu criar toda essa função dentro de todas as páginas, o que eu vou fazer? Eu vou chamar from utilidades. Import leitura de dados, que é a nossa função. E vou rodar o leitura de dados. Então quando eu fizer isso aqui, em teoria vai rodar o nosso leitura de dados e vai garantir que a nossa session esteja preenchida com os dados que a gente necessita. Vamos ver se isso aqui funciona, gente? Vai dar um errinho, mas já mostro para vocês o que é.
+
+**[11:46]** Deu um errinho, como eu falei que iria dar. Por que deu um erro? Por causa disso aqui. Isso aqui. Lembra que a gente voltou parents duas vezes, mas agora a nossa utilidade não está mais dentro do pages, ela está um nível superior. Então aqui ao invés de voltar 2, a gente precisa voltar 1. Porque aqui, esse file, como ele está dentro de utilidades agora, ele retorna um caminho para esse arquivo utilidades. Então a gente precisa dar no ponto parents apenas 1. E funcionou perfeitamente. Nossa, esse aqui ficou muito melhor do que a gente tinha anteriormente. Então a gente sempre pode substituir aqui. Leitura de dados. E no geral, leitura de dados.
+
+**[12:37]** Perfeito, pessoal? Então por enquanto é isso. Nossos dados estão lidos em todas as nossas páginas e agora a gente pode começar a realmente criar o recheio. Realmente começar a fazer as análises, criar os nossos dashboards e as nossas páginas do nosso webapp. Espero que vocês tenham gostado dessa dica de colocar todo o nosso código dentro de um único arquivo de utilidades para conseguir reaproveitar o código. Isso acho que é uma boa prática de um bom programador, é sempre reutilizar um código já feito. Nunca ficar fazendo ctrl-c, ctrl-v e o mesmo código aparecendo em diversas páginas locais diferentes. Porque caso a gente tenha que fazer uma modificação, caso a gente tenha que corrigir algum bug, a gente vai ter que corrigir em 10 arquivos diferentes. Dessa forma, esses módulos, esses códigos fechados que tem uma utilidade fixa e é utilizado em diversas páginas, eles ficam em um lugar específico.
+
+**[13:28]** E quando eu tenho que fazer modificações, eu só modifico ele diretamente e automaticamente todos os nossos arquivos são atualizados. Então isso é uma boa prática, espero que vocês tenham entendido, espero que vocês utilizem e nos vemos na próxima aula.
+
+---
+
+← [Criando a home e páginas em branco](../m01-criando-a-estrutura/da33-m01-a02-criando-a-home-e-paginas-em-branco.md) · [Criando a página de tabelas](../m02-desenvolvendo-as-paginas/da33-m02-a01-criando-a-pagina-de-tabelas.md) →

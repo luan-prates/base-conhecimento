@@ -1,0 +1,49 @@
+---
+tipo: aula
+curso: "Analista de Dados"
+disciplina: "Dashboards com Dash"
+modulo: "Como colocar projetos em produção?"
+aula: 5
+titulo: "Deploy no Heroku – Parte 1"
+duracao: "08:05"
+status: transcrita
+conteudo_id: 1773
+video_id: "be2b37ae-fb8a-4e97-a56b-f8c4aa565ea2"
+temas: []
+---
+
+# Deploy no Heroku – Parte 1
+
+[Analista de Dados](../../00-analista-de-dados.md) › [Dashboards com Dash](../da29-dashboards-com-dash.md) › [Como colocar projetos em produção?](da29-m06-como-colocar-projetos-em-producao.md)
+
+← [Alternativas de mercado para colocar projetos em produção](../m06-como-colocar-projetos-em-producao/da29-m06-a04-alternativas-de-mercado-para-colocar-projetos-em.md) · [Deploy no Heroku – Parte 2](../m06-como-colocar-projetos-em-producao/da29-m06-a06-deploy-no-heroku-parte-2.md) →
+
+Material: <https://drive.google.com/file/d/1H3sGGjNUM-ASXB7fCuibI9gUohxcEA54/view?usp=sharing>
+
+## Transcrição
+
+**[00:00]** Então, vamos começar a colocar nosso projeto na nuvem usando o Heroku. Então, eu vou abrir aqui o tutorial do Heroku, explicando como que a gente faz para lidar com projetos em Python dentro dessa plataforma. Então, ele espera que vocês já tenham uma conta do Heroku. É bem simples, é só clicar em cadastrar. Eu já fiz a minha, acho que vocês conseguem fazer sem problema. Tudo isso aqui é gratuito, tá? O mais legal do Heroku é que ele não precisa que a gente use para colocar projetos mais simples, não precisa pagar por nada. Só se a gente for criar uma aplicação mais profissional, tá? Então, aqui tudo que eu vou fazer vai rodar gratuitamente. Ele vai nos dar um IP, um site bem simples, com um nome bem bom. E vocês vão ver daqui a pouquinho. Então, crie uma conta, garanto que vocês têm uma instalação do Python, normalmente. Aqui ele está pedindo a instalação 3.10.
+
+**[00:48]** O meu Python é 3.9, mas rodou localmente, então acho que não vai ser um problema. E ele está pedindo aqui uma instalação do Postgres, que é um banco de dados. Ignorei isso aqui, consegui rodar o meu projeto sem problema, tá? Mas para que serve isso? Dependendo do que o projeto de vocês faz, é importante que a gente consiga lidar com bancos de dados dentro da plataforma também, tá? Vamos supor que vocês criaram um banco de dados que vai salvar os dados, e ao colocar em produção, na máquina do Heroku, a gente não vai ter esse banco de dados. Então, ele sugere que vocês usam o Postgres aqui para que essa conversão dos dois bancos de dados não seja um problema, que ele consiga replicar aqui dentro. Não é o caso do nosso projeto, então eu vou simplesmente dar um I'm ready to start. Aqui tem um pequeno detalhe.
+
+**[01:36]** A gente vai ter uma instalaçãozinha diferente para cada sistema operacional. Eu usei o macOS aqui, é simplesmente baixar no instalador. No Windows é só baixar um instalador super simples também. Eu tenho uma máquina virtual aqui do Windows, eu cheguei a instalar nela também, depois eu mostro o que acontece, mas assim, vocês vão ver que é simplesmente avançar e finalizar, e ele vai fazer uma alteração em alguns códigos do nosso terminal, e eu já ensino como usar. Então, cliquem em baixar, dependendo do sistema de vocês, no Ubuntu, aqui no Linux, para quem usa, rodem esse comando, que ele também vai garantir a instalação, e aqui ele vai ensinar como vocês fazerem login no projeto, uma vez que tenham instalado. Qual que é o porém? Vocês precisam ter uma instalação do Git também. E aí, para quem é muito iniciante, nunca ouviu falar do Git, vou tentar fazer um resumo simples.
+
+**[02:23]** O Git é um programa criado há muito tempo atrás, que é usado pela comunidade profissional para fazer versionamento de código. Talvez vocês já tenham ouvido falar do GitHub, mas antes do GitHub, na verdade, a base do GitHub é o Git. Então, com o Git, vocês vão conseguir trabalhar e ver progressos de projetos que vocês estão avançando, estão desenvolvendo. Eu pretendo colocar no futuro um curso na plataforma ensinando a usar o Git, e é uma forma, eu acho, ideal. Eu não conheço outra alternativa de mercado melhor para trabalhar com o desenvolvimento de projetos em software, porque ele mantém o histórico de tudo que já foi feito no software de vocês, permite que vocês trabalhem em equipe muito bem, e ainda tem o GitHub, que é uma plataforma paralela, mas que usa do Git para compartilhar os projetos em software com o mundo.
+
+**[03:10]** Então, é importante que vocês tenham o Git instalado, porque vocês vão ver que o Heroku captura as versões que a gente tem do nosso projeto através do Git. Então, eu vou mostrar alguns códigos de Git para vocês, tentar explicar um pouco do conceito que tem por cima, mas eu sugiro que procurem alguma alternativa, caso queiram se especializar e trabalhar profissionalmente, porque eu acho que praticamente todas as empresas de programação e tecnologia do mundo usam o Git. Então, vamos lá. Voltando para a instalação do Heroku. Instalem aqui, cliquem para baixar o instalador, no Windows a mesma coisa, vocês vão avançar. Como é que vocês sabem, depois de instalado e feito o processo, que a instalação deu bem sucedido? Vocês vão abrir um terminal, eu vou aumentar um pouquinho aqui o espaço do meu, para vocês conseguirem ver. Vocês vão digitar Heroku e vamos ver se aparece alguma coisa.
+
+**[03:59]** Se deu problema, ele vai dizer que ele não reconhece essa palavra. Se não deu, ele vai dizer esse monte de coisa aqui, versão e usa de comandos acessíveis e tal. Beleza, está ótimo. Então, a gente tem a instalação OK, eu vou digitar Heroku login. Quando eu dou um Heroku login, ele vai perguntar para mim, aperte alguma tecla para abrir o browser, para fazer login, ou aperte Q para sair. Eu vou digitar qualquer coisa aqui, vou dar Enter. Ele vai abrir o navegador de vocês, ele abriu aqui no meu outro navegador, eu vou puxar aqui para colocar na tela. Vou clicar em login, vou colocar meu usuário e senha, e aí pronto. Ele fez um login, ele disse que eu posso fechar essa tela, porque o meu app já fez o login e está aqui. Então, o login está feito. Agora, os comandos que eu vou usar de Heroku vão se referenciar à minha conta.
+
+**[04:47]** Então, beleza. O que eu vou fazer agora? Eu vou limpar a tela com Clear. No Windows, eu acho que o comando é CLS, caso vocês queiram usar da mesma forma que eu. E aqui é importante também vocês terem um pouquinho de noção de como se orientarem no terminal de comando. Eu vou entrar aqui na minha conta para mostrar para vocês como é por dentro e o que o nosso projeto vai fazendo. Então, eu não tenho nenhum app. Se não me engano, eu deletei todos. Ele até diz, você não tem apps. Perte aqui para criar um. Se quiser ajuda, siga a linguagem. Perfeito, a conta está feita. É isso que vocês têm que chegar, essa tela aqui. Então, essa instalação, a partir daqui, vocês já podem fechar. Instalem o Git. Aqui tem vários tutoriais de como instalar o Git para cada sistema operacional diferente, para Windows, para Linux também.
+
+**[05:35]** E vocês também precisam ter acesso ao comando Git. De novo, digitem Git. Ele vai dizer aqui um monte de coisa. Se ele disse um monte de coisa, quer dizer que ele reconheceu. Se apareceu a mensagem, não reconheço, é porque deu algum problema na instalação do Git de vocês. Então, feito isso, eu vou orientar vocês a colocar o projeto em produção seguindo o próprio tutorial aqui do Dash. Então, o primeiro passo que ele pede é, uma vez que o projeto está pronto, ele pede que vocês entrem no projeto. Esse tutorial, ele até coloca um projeto aleatório, padrão. Ele é parte do princípio que vocês não têm nenhum projeto, o que não é o caso, porque a gente tem um projeto criado aqui. Então, eu vou fechar esse terminal aqui. E eu tenho um atalhozinho aqui no Mac, que eu consigo acessar a pasta diretamente, o terminal diretamente da pasta.
+
+**[06:27]** Eu acho que no Windows e no Linux, posso estar falando bobagem, mas acho que tem um botão direito aqui para abrir o terminal daqui, se eu não me engano. Mas se vocês não conseguirem, é importante que o terminal de vocês esteja, esse diretório aqui, seja o mesmo de onde o projeto está. Se vocês não têm certeza em como navegar, eu vou passar alguns comandos aqui. Então, vamos supor que o meu projeto, eu tivesse aberto o terminal. Eu vou aumentar aqui de novo. Em geral, quando a gente abre o terminal, ele está no diretório raiz. Vou limpar a minha tela, a gente está daqui. No Linux e no Mac, a gente pode utilizar o ls para ver todas as pastas que eu tenho. Eu posso utilizar esse mesmo dir, no Windows, ele vai mostrar as pastas. Eu vou navegar nas pastas utilizando o cd.
+
+**[07:13]** Então, no meu caso aqui, eu preciso acessar a pasta estudos e projetos. Então, eu digitei es e dei um tab. Vou dar um clear aqui para limpar a minha tela de novo. E aqui dentro, eu tenho alguns projetos da Zmove. Esse nosso projeto aqui está em dummy projects. Então, eu vou entrar no dummy projects, vou entrar no Supermarket1, que é esse que a gente está. Vou limpar a tela de novo. E aí, o nosso projeto está aqui. Então, a gente tem o aplicativo, que já foi desenvolvido, Supermarket Sales. Essa pasta também está aberta no meu Visual Studio Code. A única coisa que eu vou fazer é colocar um debug igual a falso, porque eu quero que o projeto vá para a produção. Então, em tese, a gente já tem tudo preparado para conseguir colocar o projeto em produção, que é conseguir navegar dentro de um terminal até a pasta, conseguir abrir o Git, conseguir instalar o Git e conseguir abrir o Heroku.
+
+**[08:01]** Na próxima aula, eu mostro como finalizar esse processo.
+
+---
+
+← [Alternativas de mercado para colocar projetos em produção](../m06-como-colocar-projetos-em-producao/da29-m06-a04-alternativas-de-mercado-para-colocar-projetos-em.md) · [Deploy no Heroku – Parte 2](../m06-como-colocar-projetos-em-producao/da29-m06-a06-deploy-no-heroku-parte-2.md) →

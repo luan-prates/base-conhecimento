@@ -1,0 +1,322 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:09.320
+Fala, pessoal! Agora nós vamos entrar no terceiro projeto de Machine Learning e esse aqui vai ser orientado em florestas aleatórias e ele tem uma grande diferença em relação aos outros.
+
+2
+00:00:09.320 --> 00:00:20.000
+Nós vamos trabalhar aqui com dados reais. Então, vocês vão ver que os modelos na vida real vão precisar de muito mais trabalho em cima deles para que nós consigamos chegar em resultados aceitáveis.
+
+3
+00:00:20.000 --> 00:00:27.000
+Provavelmente, na prática, vocês vão precisar trabalhar um pouco mais com as features, mas eu acho que vai ser bem instrutivo.
+
+4
+00:00:27.000 --> 00:00:42.000
+O que nós temos aqui? É um Jupyter contendo dados de uma empresa chamado Lending Club. O Lending Club permite fazer, nos Estados Unidos, uma operação financeira que, até onde eu sei, no Brasil, até pouco tempo atrás, não estava regularizada.
+
+5
+00:00:42.000 --> 00:00:55.000
+Se eu não me engano, recentemente foi regularizada, que é a possibilidade de pessoas emprestarem para pessoas. Então, hoje nós temos no Brasil a possibilidade de instituições financeiras emprestarem dinheiro para pessoas,
+
+6
+00:00:55.000 --> 00:01:02.000
+mas pessoas entre si, até pouco tempo atrás, não tinha. Mas essa prática, nos Estados Unidos, era bem popular, acho que desde muito tempo.
+
+7
+00:01:02.000 --> 00:01:11.000
+E essa empresa aqui nada mais é do que um hub entre pessoas que precisam de dinheiro, empresas que têm dinheiro e querem conseguir taxas de juros melhores que a do mercado.
+
+8
+00:01:11.000 --> 00:01:20.000
+E o Lending Club serve como um hub entre isso e cobra uma pequena taxa para poder fechar essa transação e garantir que todo mundo saia mais feliz daqui.
+
+9
+00:01:20.000 --> 00:01:29.000
+O Lending Club ganha dinheiro, a pessoa que queira dinheiro consiga uma taxa mais baixa e a pessoa que quer emprestar consiga taxas de juros mais altas.
+
+10
+00:01:29.000 --> 00:01:36.000
+Nesse conjunto de dados aqui, nós vamos tentar prever o que chamam de default, ou seja, é alguma pessoa não pagar.
+
+11
+00:01:36.000 --> 00:01:46.000
+A gente quer tentar encontrar algum padrão que possa dar um indicativo de se um usuário da plataforma tem um risco alto de não pagar ou pagar, no caso.
+
+12
+00:01:46.000 --> 00:01:58.000
+E nós temos aqui uma série de dados, esse conjunto de dados ele é bem rico, ele é real, ele foi obtido com dados de empréstimos de bastante tempo atrás, 2007 a 2010, por isso que ele está público.
+
+13
+00:01:58.000 --> 00:02:05.000
+E vocês vão perceber que uma das grandes aplicações no universo de Machine Learning é justamente problemas como esse, análise de crédito.
+
+14
+00:02:05.000 --> 00:02:09.000
+Então, as colunas aqui, elas são ricas, eu vou explicar rapidamente para vocês.
+
+15
+00:02:09.000 --> 00:02:17.000
+Primeira coluna que nós temos no conjunto de dados é 1 ou 0, ou seja, se o cliente atende ou não as subscrições de crédito que o Lending Club impõe.
+
+16
+00:02:17.000 --> 00:02:26.000
+O propósito do empréstimo que cada pessoa tem, no caso aqui são pessoas, são indivíduos e taxas e parcelas do pagamento.
+
+17
+00:02:26.000 --> 00:02:36.000
+Aqui eu teria o tipo, então pode ser pagamento de cartão de crédito, consolidação de dívida, educação, compra grande, pequeno negócio e todos os outros.
+
+18
+00:02:36.000 --> 00:02:43.000
+A taxa de juros do empréstimo, ele é guardado em forma de taxa, então é como se fosse o valor da taxa dividido por 100.
+
+19
+00:02:43.000 --> 00:02:48.000
+As parcelas mensais devidas pelo mutuário e se o empréstimo for financiado.
+
+20
+00:02:48.000 --> 00:02:57.000
+O log natural da renda anual autorrelatada pelo mutuário, essa frase aqui é um pouco rica, a gente vai ter que dar uma dessecada nela.
+
+21
+00:02:57.000 --> 00:02:59.000
+Vamos começar de trás para frente.
+
+22
+00:02:59.000 --> 00:03:04.000
+Então aqui, renda anual autorrelatada é o que o usuário disse, que é a renda anual dele.
+
+23
+00:03:04.000 --> 00:03:12.000
+E o log natural, essa aqui é um pouco difícil de entender o porquê que está no formato log natural, porque a gente não poderia colocar direto a renda.
+
+24
+00:03:12.000 --> 00:03:19.000
+Então, esse tipo de técnica para deixar o dado, aplicar o log em alguns conjuntos de dados,
+
+25
+00:03:19.000 --> 00:03:28.000
+você vai perceber que dependendo da forma como o dado estiver disposto, ou seja, como é que for a característica dele, ele não fica uniforme.
+
+26
+00:03:28.000 --> 00:03:33.000
+Ele acaba ficando, tem uma distribuição exponencial, como é o caso da renda.
+
+27
+00:03:33.000 --> 00:03:38.000
+Se a gente olhar a distribuição de renda, já comentei muitas vezes em outros vídeos ou mesmo aqui na plataforma,
+
+28
+00:03:38.000 --> 00:03:46.000
+que se a gente olha para um perfil de renda, é muito natural que a gente encontre muitas pessoas com rendas relativamente próximas.
+
+29
+00:03:46.000 --> 00:03:52.000
+Então, um cara que tem, sei lá, um salário de R$3.000, R$3.500, um outro de R$4.000, um de R$2.000, R$1.500.
+
+30
+00:03:52.000 --> 00:03:56.000
+Então, uma série de pessoas no espectro aqui entre zero até R$4.000.
+
+31
+00:03:56.000 --> 00:04:03.000
+Só que daqui para lá, a gente tem pessoas que podem ganhar R$20.000, R$30.000, R$100.000, R$200.000.
+
+32
+00:04:03.000 --> 00:04:11.000
+Então, o log é uma operação matemática que tem como característica aproximar e reduzir valores muito grandes para cá,
+
+33
+00:04:11.000 --> 00:04:14.000
+e pegar valores muito pequenos e aproximar.
+
+34
+00:04:14.000 --> 00:04:16.000
+Eles ficam dentro de uma mesma base.
+
+35
+00:04:16.000 --> 00:04:22.000
+Então, por isso que se usa o log natural, para que essa base fique relativamente próxima,
+
+36
+00:04:22.000 --> 00:04:25.000
+e o modelo de machine learning consiga interpretar os valores de forma diferente,
+
+37
+00:04:25.000 --> 00:04:30.000
+sem ter que estar entendendo que existem muitas pessoas de R$2.000 a R$4.000,
+
+38
+00:04:30.000 --> 00:04:34.000
+mas que uma pessoa de R$40.000, de repente, vai se aproximar mais de uma pessoa de R$20.000,
+
+39
+00:04:34.000 --> 00:04:37.000
+do que se elas estivessem muito perto aqui do zero.
+
+40
+00:04:37.000 --> 00:04:39.000
+Outra coluna aqui é a rate of dividend.
+
+41
+00:04:39.000 --> 00:04:44.000
+Então, o rendimento do tomador de empréstimo é a diferença entre a dívida e o rendimento dele.
+
+42
+00:04:44.000 --> 00:04:49.000
+A pontuação FICO, que no Brasil, eu não lembro o nome, mas existe uma pontuação de crédito.
+
+43
+00:04:49.000 --> 00:04:52.000
+Nos Estados Unidos, ele leva esse nome, varia de zero a R$1.000.
+
+44
+00:04:52.000 --> 00:04:55.000
+Então, quanto mais próximo do R$1.000, melhor a tua pontuação de crédito,
+
+45
+00:04:55.000 --> 00:05:01.000
+menos provável que é de se tornar um mau devedor, e quanto mais baixo, mais provável.
+
+46
+00:05:01.000 --> 00:05:04.000
+Número de dias em que o mutuário teve uma linha de crédito.
+
+47
+00:05:04.000 --> 00:05:07.000
+Então, ele já está acostumado a ter essa linha de crédito em outros momentos.
+
+48
+00:05:07.000 --> 00:05:09.000
+Saldo rotativo do mutuário.
+
+49
+00:05:09.000 --> 00:05:12.000
+Montante não pago no final do ciclo de cobrança do cartão de crédito.
+
+50
+00:05:12.000 --> 00:05:16.000
+Ou seja, se a pessoa chegou no fim do cartão e ela não pagou aquela taxa,
+
+51
+00:05:16.000 --> 00:05:19.000
+essa informação aqui pode ser utilizada para indicar que, de repente,
+
+52
+00:05:19.000 --> 00:05:22.000
+a pessoa vai defaultar nos próximos meses.
+
+53
+00:05:22.000 --> 00:05:24.000
+Default é o termo para não pagar.
+
+54
+00:05:24.000 --> 00:05:27.000
+Taxa de utilização da linha rotativa do mutuário.
+
+55
+00:05:27.000 --> 00:05:31.000
+Então, o valor da linha de crédito usado em relação ao crédito total disponível.
+
+56
+00:05:31.000 --> 00:05:34.000
+Número de consultas ao mutuário por credores nos últimos seis meses.
+
+57
+00:05:34.000 --> 00:05:38.000
+Uma informação que indica se tem outros credores atrás do cara e estão com medo dele.
+
+58
+00:05:38.000 --> 00:05:43.000
+Número de vezes que o mutuário havia passado mais de 30 dias em um pagamento nos últimos dois anos.
+
+59
+00:05:43.000 --> 00:05:45.000
+Ou seja, quantas vezes ele deixou de pagar.
+
+60
+00:05:45.000 --> 00:05:48.000
+Essas informações aqui, reparem que as coisas estão vindo bem mastigadas para vocês.
+
+61
+00:05:48.000 --> 00:05:53.000
+São informações e valores que a gente consegue imaginar assim.
+
+62
+00:05:53.000 --> 00:05:59.000
+Pô, isso aqui é, de fato, um bom indicativo para que eu consiga prever se a pessoa vai ou não vai pagar.
+
+63
+00:05:59.000 --> 00:06:04.000
+Então, todas essas informações aqui, provavelmente, tiveram que ser buscadas pelo cientista de dados
+
+64
+00:06:04.000 --> 00:06:07.000
+que estava trabalhando nesse projeto para adicionar,
+
+65
+00:06:07.000 --> 00:06:12.000
+porque ele imagina que, bom, eu acho, eu não sei como que cada uma dessas variáveis impacta
+
+66
+00:06:12.000 --> 00:06:14.000
+a probabilidade do cara não me pagar.
+
+67
+00:06:14.000 --> 00:06:17.000
+Mas eu imagino que elas são importantes.
+
+68
+00:06:17.000 --> 00:06:20.000
+Então, essa acho que é a grande ideia de modelos de machine learning,
+
+69
+00:06:20.000 --> 00:06:25.000
+é a gente conseguir se cercar e dar a maior quantidade de features
+
+70
+00:06:25.000 --> 00:06:29.000
+que nós acreditamos que tem um poder preditivo sobre o dado final.
+
+71
+00:06:29.000 --> 00:06:34.000
+E a gente vai deixar o modelo usar tudo isso e decidir quais são relevantes ou quais não são.
+
+72
+00:06:36.000 --> 00:06:40.000
+E aqui o último delas é o número de registros públicos depreciativos do mutuário.
+
+73
+00:06:40.000 --> 00:06:44.000
+Então, se ele já teve arquivamento de falências, zonas fiscais, julgamentos.
+
+74
+00:06:44.000 --> 00:06:48.000
+É um conjunto de dados bem grande, é um conjunto de dados bem complexo.
+
+75
+00:06:48.000 --> 00:06:51.000
+Como é um dado real, não esperem uma precisão muito grande.
+
+76
+00:06:51.000 --> 00:06:55.000
+Espero que essa aula tenha sido relevante não só para vocês entenderem um conjunto de dados,
+
+77
+00:06:55.000 --> 00:07:01.000
+mas ter um feeling aí de, de repente, colocar features mais importantes na hora de construir o seu modelo.
+
+78
+00:07:01.000 --> 00:07:05.000
+Tentem resolver o problema sem antes visualizar a próxima aula,
+
+79
+00:07:05.000 --> 00:07:08.000
+que eu acredito, de novo, vai ser muito instrutivo para todos.
+
+80
+00:07:08.000 --> 00:07:10.000
+Então, espero vocês na resolução.
+

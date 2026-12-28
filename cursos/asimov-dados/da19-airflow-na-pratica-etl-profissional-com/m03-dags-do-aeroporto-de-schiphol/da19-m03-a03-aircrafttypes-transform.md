@@ -1,0 +1,51 @@
+---
+tipo: aula
+curso: "Analista de Dados"
+disciplina: "Airflow na prática: ETL profissional com containers no Docker Compose"
+modulo: "DAGS do Aeroporto de Schiphol"
+aula: 3
+titulo: "AircraftTypes: Transform"
+duracao: "10:54"
+status: transcrita
+conteudo_id: 69810
+video_id: "db03603c-1871-4e25-a6cd-1cd3241d1ec6"
+temas: []
+---
+
+# AircraftTypes: Transform
+
+[Analista de Dados](../../00-analista-de-dados.md) › [Airflow na prática: ETL profissional com containers no Docker Compose](../da19-airflow-na-pratica-etl-profissional-com.md) › [DAGS do Aeroporto de Schiphol](da19-m03-dags-do-aeroporto-de-schiphol.md)
+
+← [AircraftTypes: Extract e Paginação](../m03-dags-do-aeroporto-de-schiphol/da19-m03-a02-aircrafttypes-extract-e-paginacao.md) · [Instalação do DBeaver](../m03-dags-do-aeroporto-de-schiphol/da19-m03-a04-instalacao-do-dbeaver.md) →
+
+Material: <https://drive.google.com/drive/folders/1hOuKIIMroEWOcZDkQPx88vv60ptwtzTl?usp=sharing>
+
+## Transcrição
+
+**[00:00]** Olá, muito bem-vindos novamente a nossa aula. Continuando aqui na DAG do Aircraft Types, vamos fazer a parte de transformação. Para isso, eu vou precisar de um operador Python. Então, vou importá-lo. Então é from airflow.providers.standard.operators.python import Python operator. Então, eu vou fazer agora o transform, igual a Python operator. O ID dessa task vai ser transform. E a função que vai fazer essa transformação, que a gente chama de Python callable, vai ser transformAircraftTypes. E eu não tenho essa função escrita ainda, vou escrever. E para isso, eu vou criar um outro arquivo chamado AircraftTypesHelper.
+
+**[01:01]** E eu vou aqui no antigo projeto, na parte de transformar, tem a parte que transforma AircraftTypes. Então, eu vou copiar. Chamo ele de transformAircraftTypes. Eu vou copiar, que a gente já tinha. A gente vai pegar a saída do operador HTTP operator. E essa saída vai ser transformada em transformAircraftTypes. Então, eu vou colocar aqui a função. Vou chamar ela só de transformAircraftTypes. Eu fiz junto. No banco de dados, eu tenho que tomar um pouco mais de cuidado porque às vezes as coisas vêm como nulo. Então, eu posso optar em salvar como nulo e tal, mas eu vou seguir uma outra metodologia. E quando o dado não estiver disponível, eu vou deixar com uma string vazia. Isso é uma opção. Você pode deixar nulo ou com uma string vazia. Então, aqui eu vou fazer o seguinte. Quando vier none, eu vou colocar uma string vazia, por isso o OR. Eu vou obrigar isso aqui se transformar sempre em uma string. Então, vou colocar o str para forçar. E independente da string que eu conseguir, eu vou colocar ela para maiúsculo. E vou seguir esse padrão por resto do que eu tenho aqui. Eu quero que as coisas fiquem em maiúsculo no banco de dados. E quando não tiver, vai ficar vazio. Descrição sempre vem, mas eu poderia fazer isso também, mas a descrição eu vou deixar do jeito que ela vem mesmo. Mas você pode fazer essa mesma coisa aqui também, botar para upper se quiser. O que está faltando? Bom, o problema é que eu não recebo páginas como recebia lá no projete ETL base. Aqui a comunicação usamos xcom. Então, quando o extract termina, ele manda
+
+**[02:47]** esses dados todos. E aí você vai ter que extrair esses dados com um pool. Ele envia com um push internamente e a chave, como é um return, deve ser um return value. Então, aqui a chave é return value. Você vai ter que fazer um pool usando essa chave aqui. Então, vamos fazer isso. Você pode passar o kw args, como já fiz em outra vez, mas você pode passar diretamente o parâmetro ti, que é um parâmetro nomeado. E ele é um tipo runtime task instance. E você pode importar isso daí, esse tipo, fazendo from airflow.sdk.executiontime.taskrunner import runtime instance. A vantagem é que agora eu posso colocar ti ponto e vão aparecer os métodos dele. No caso, vai aparecer o pool, né? XcomPool. Aí eu vou fazer um XcomPool. Vou utilizar a task com a id extract, né? Que é a task anterior, lembra?
+
+**[03:56]** Era extract. E ele vai pegar para o padrão a chave lá, mas eu posso colocar, se eu quiser, também aqui direto que return value. Na primeira implementação eu não coloquei e funcionou, tá? Mas você pode colocar ou não. Eu gosto de colocar as coisas mais explícitas. Então, isso aqui vão ser as páginas, pages. Todas as páginas que eu tenho é retornada lá no extract, que é uma é uma lista de strings, né? Por que que é uma lista de strings? Vamos aqui no aeroporto de XcomPool. Você olhar, essas coisas estão entre aspas, tá vendo? Tem uma lista que tem conchetes aqui e aí abre aspas e começa. Aí o 0, depois o 1, né? O primeiro item, que é a primeira parte, página 0, página 1 e tá como string, tá? Não como dicionário. Então, é um string que representa um JSON. Então, você vai ter que carregar isso daí usando o método loads do JSON, do pacote JSON. Então, realmente é uma lista de strings. Por um momento eu pensei que era uma lista de dicionários, mas não é. Então, eu tenho meus resultados. Eu vou puxar isso aqui para baixo. Eu tenho os meus resultados, que é o que eu vou retornar.
+
+**[05:08]** Eu tenho o aircraft types, que é uma lista. Vou enfeitar aqui como uma lista de dicionários, né? E esse loop aqui eu vou mudar um pouco. Vai ser para cada página, em português e inglês, loop, das páginas do aircraft types, que eu chamei só de pages. E aqui eu vou chamar de página também, em inglês. Você pode deixar em português se quiser. Não tem problema. Então, ele tá fazendo aqui, nessa linha 10 e 11, ele tá pegando todas as páginas e colocando como uma única lista, né? Então, todas as páginas como uma única lista. E aqui, só que isso não vai acontecer, porque aqui o aircraft types tá dentro de uma string, né? Então, eu tenho que primeiro transformar em dicionário.
+
+**[05:53]** Ah, sim. Então, vamos lá. Vamos usar o JSON. Import. Isso. Import. JSON. Aí, sim, eu vou poder conseguir transformar em dicionário. Colocar a page como JSON.loads para carregar uma string e eu passo a página. Então, eu transformo a página de uma string, ela vira um dicionário, na linha 12. E aí, na linha 13, eu pego todos os tipos de aviões e tal e vou criar como uma única lista, né? Em vez de ser uma lista de listas, né? Porque a craft type, quando você transforma em JSON, ele vira uma lista. Ó, tá aqui um conchetes, né? Isso, a gente estudou tudo isso lá no ETL básico, certo?
+
+**[06:42]** Só que lá, a coisa não era em string, né? Aqui tá sendo transformada pelo HTTP Operator. Então, com essa adaptação, acredito que a gente já consegue fazer a transformação, tá? Então, pegando a lista de todos os aviões, né? Todas as aeronaves, eu vou fazer essa transformação aqui como sendo uma única lista e retorno o resultado, né? Porque eu vou anexando o resultado. Então, é uma pequena adaptação do que tinha antes. A diferença que eu tive que puxar o resultado eu mesmo e transformar cada página de string para dicionário e o resto praticamente ficou tudo igual. E só essa normalização que eu quis pra deixar, quando não vier, esses itens, que às vezes eles faltam, como uma string vazia.
+
+**[07:29]** E como tá com string mesmo, vou colocar todo mundo maiúsculo, porque pode ser que venha uns minúsculos e outros maiúsculos. E eu preciso usar isso aqui como uma espécie de índice pra buscar o tipo de aeronave. Então, era melhor que fosse todo mundo do mesmo jeito, todo mundo maiúsculo, tá certo? Então, vamos executar essa DAG, mas antes disso, tem que fazer a importação. Vamos ver se o... não, o VSCode não tá ajudando. Então, vai ser from aircraft types help import transform aircraft types. É, é porque lá tá transforma, por isso que tá dando erro. Vou copiar aqui, CTRL-C e botar o mesmo nome. Pronto. E aqui eu vou tirar isso também, né? Mesmo nome. Pronto. Acabou o problema de nomes.
+
+**[08:19]** Vamos importar, ver se aparece algum erro. É, 5 DAGs importadas, parece que não deu nenhum problema. E vamos lá no nosso ETL, no SQLAircraftTypes, vamos executar. Vamos ver se ele vai dar... Ah, esqueci de uma coisinha, pessoal. Falhou o transform aqui, porque ele tá esperando dados do extract. A gente esqueceu de colocar. Que, primeiro, a gente vai fazer o extract, e o resultado do extract é que vai para o transform. Na hora que eu tava executando, eu já imaginei que ia falhar. Falhou só ele, né? Porque ele não recebeu dados do extract. Agora vamos executar novamente. Eu acho que dá pra carregar a DAG daqui, ao invés de fazer o resserialize aqui, eu acho que tem como carregar aqui, sabia?
+
+**[09:06]** Vamos aqui na DAG e reparse DAG. Vamos ver qual versão tá, tá? V4. Reparse DAG. Deixa eu atualizar. V4 ainda? Bom, vou executar e ver se agora dá certo, senão a gente faz o resserialize. Eu tendo a fazer sempre as coisas em linha de comando. É uma mania minha. Uso menos interface gráfica possível. Tô fazendo o extract, quando ele terminar e faz o transform. Fez o transform. Então o extract correu as páginas, retornou essa lista, e aí no transform, nessa instância que deu certo, né? Que a gente sabe. Ele retornou todos esses itens, ó. Como um grande listão, né? Como um grande listão, tá? Aí tá tudo em letra maiúscula, o ItaSuba e o ItaMem.
+
+**[09:53]** Bom, parece que ele fez tudo como a gente queria, né? Ele mostra de um certo número de itens até um certo número de dados. Não é que não continua, porque ele não expande de uma vez todos os itens aqui na interface gráfica, mas ele tá fazendo tudo direitinho, tá todos os itens aqui, centenas de itens, tá bom? Então eu vou parar por aqui e na próxima aula a gente vai fazer a parte de banco de dados propriamente dito, porque agora que a gente fez o extract e o transform, a gente pode fazer o load. Só que o load tem que ser precedido de criar o banco de dados e criar a tabela, então na verdade a gente vai em algum momento executar uma DAG que cria o banco de dados e depois a gente vai colocar aqui antes do extract o create database, alguma coisa do tipo, antes de salvar.
+
+**[10:41]** Mas essa parte vai ficar para a próxima aula, então até a próxima aula, tchau, tchau.
+
+---
+
+← [AircraftTypes: Extract e Paginação](../m03-dags-do-aeroporto-de-schiphol/da19-m03-a02-aircrafttypes-extract-e-paginacao.md) · [Instalação do DBeaver](../m03-dags-do-aeroporto-de-schiphol/da19-m03-a04-instalacao-do-dbeaver.md) →

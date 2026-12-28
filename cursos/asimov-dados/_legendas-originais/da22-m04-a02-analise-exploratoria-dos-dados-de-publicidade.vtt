@@ -1,0 +1,670 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.600
+Então, vamos lá. Já apresentei o conjunto de dados para vocês na última aula, espero que vocês tenham conseguido abrir a post-it do Tentado Executar.
+
+2
+00:00:06.600 --> 00:00:15.600
+Aqui a gente tem informações de usuários que navegaram num site, umas informações sobre a interatividade que eles tiveram com o site, algumas informações das próprias pessoas,
+
+3
+00:00:15.600 --> 00:00:21.600
+cidade que elas moram, países, o momento que estavam navegando no site, se clicaram ou não clicaram em um anúncio.
+
+4
+00:00:21.600 --> 00:00:26.600
+A gente quer entender e conseguir criar um modelo que vai predizer se uma pessoa clica ou não clica.
+
+5
+00:00:27.200 --> 00:00:36.200
+E a partir desse modelo, a gente também conseguiria no futuro dissecar quais as informações são mais importantes para poder até aprimorar o site e decidir onde colocar ou não o dinheiro.
+
+6
+00:00:37.200 --> 00:00:43.200
+Primeira pergunta que é pedida, vou até copiar aqui o conjunto de dados. Vamos verificar aqui o cabeçalho, o head dele.
+
+7
+00:00:43.200 --> 00:00:47.200
+Então, a gente tem uma informação aqui semelhante ao que a gente tinha anteriormente.
+
+8
+00:00:47.200 --> 00:00:52.200
+Se vocês não tivessem feito isso aqui, o head seria uma boa forma de ver a cara dos dados.
+
+9
+00:00:52.800 --> 00:00:58.800
+E vamos de novo aqui usar o .info para ver se tem algum problema nesse conjunto de dados, que não deveria ter.
+
+10
+00:00:58.800 --> 00:01:02.800
+Então, aqui a gente vê, por exemplo, que as informações estão carregadas normalmente.
+
+11
+00:01:02.800 --> 00:01:07.800
+Object, eu tenho a deline city, que é importante, que realmente é texto, deveria ser.
+
+12
+00:01:07.800 --> 00:01:14.800
+Cidade e timestamp. Então, timestamp nós tivemos um pequeno probleminha, que já tem uma informação que a gente vai ter que corrigir.
+
+13
+00:01:14.800 --> 00:01:21.800
+Por quê? Porque o timestamp foi interpretado como sendo uma string, por isso que ele ficou no formato objeto.
+
+14
+00:01:22.400 --> 00:01:27.400
+Até foi útil ter visto o .info dessa forma, para nos guiar nesse sentido.
+
+15
+00:01:27.400 --> 00:01:33.400
+Eu nem sei se eu vou utilizar o timestamp no futuro, mas se eu fosse, esse tipo de coisa aqui é bem comum.
+
+16
+00:01:33.400 --> 00:01:38.400
+Vocês carregarem um dado CSV, na hora de tentar usar, vê que vai dar problema, porque ele está no formato string.
+
+17
+00:01:38.400 --> 00:01:45.400
+Aqui eu vou corrigir isso, simplesmente usando pd.toDatesTime, passo esse meu conjunto de dados aqui.
+
+18
+00:01:45.400 --> 00:01:51.400
+Eu vou executar o .info de novo e eu espero que o problema tenha sido corrigido, que no caso foi.
+
+19
+00:01:52.000 --> 00:02:00.000
+Por fim, eu posso utilizar agora um .describe, para poder visualizar numericamente, como é que estão distribuídos os valores.
+
+20
+00:02:00.000 --> 00:02:07.000
+Então, o tempo médio gasto no site, eu tenho que o menor valor gasto foi 30 minutos, o máximo foi 91.
+
+21
+00:02:07.000 --> 00:02:16.000
+Idade, a gente tem variação de 19 até 61, mas a média é 36 anos, todas as pessoas de todas as idades acessam esse site.
+
+22
+00:02:16.000 --> 00:02:21.600
+A renda, provavelmente deve ser em dólares, eu não sei se é em ano, não sei a unidade disso aqui, também não importa,
+
+23
+00:02:21.600 --> 00:02:25.600
+para o modelo de machine learning ele vai conseguir trabalhar normalmente aqui.
+
+24
+00:02:25.600 --> 00:02:34.600
+Então, em média, a gente tem que as pessoas da região recebem 55 mil, vamos colocar que seja dólares por ano, por exemplo.
+
+25
+00:02:34.600 --> 00:02:38.600
+Com o menor valor registrado, 14 mil dólares e o maior valor 80.
+
+26
+00:02:39.200 --> 00:02:48.200
+Média de internet usada, que a gente tem valores variando de 100 minutos por dia até 260, está bem distribuído, vamos ver.
+
+27
+00:02:48.200 --> 00:02:56.200
+A gente tem uma média de 0 a 1, essa variável aqui é categórica, então a gente vai ser 0 ou 1, 0 se for mulher, 1 se for homem.
+
+28
+00:02:56.200 --> 00:02:59.200
+E se clicou no anúncio, nós temos também dados, vamos ver.
+
+29
+00:02:59.200 --> 00:03:04.200
+A média está em 50, então a gente sabe que o click on net, ele varia de 0 a 1.
+
+30
+00:03:04.800 --> 00:03:10.800
+Essa média é 50 porque ele também está bem distribuído, vou ter a mesma quantidade de dados que clicaram e que não clicaram.
+
+31
+00:03:10.800 --> 00:03:14.800
+Isso é importante para o modelo, quando a gente for trabalhar com modelos de classificação,
+
+32
+00:03:14.800 --> 00:03:18.800
+que é saber como é que está o balanceamento desse caso, dos dados.
+
+33
+00:03:18.800 --> 00:03:26.800
+E dependendo da forma como os dados são balanceados, nós conseguiríamos lidar ou aprimorar o modelo para que ele responda melhor
+
+34
+00:03:26.800 --> 00:03:29.800
+a dados que não estão desbalanceados.
+
+35
+00:03:30.400 --> 00:03:35.400
+Imaginem que esse conjunto de dados poderia vir com 10% de pessoas que clicaram no anúncio
+
+36
+00:03:35.400 --> 00:03:39.400
+e, sei lá, o restante 90% de pessoas que não clicaram.
+
+37
+00:03:39.400 --> 00:03:43.400
+Se o modelo predizer que ninguém clicou, ele vai ter uma precisão de 90%,
+
+38
+00:03:43.400 --> 00:03:47.400
+só que na verdade foi um modelo burro que só chutou tudo na mesma coisa.
+
+39
+00:03:47.400 --> 00:03:52.400
+Então é importante vocês verem essa variável, como está distribuída a variável de teste de vocês,
+
+40
+00:03:52.400 --> 00:03:59.400
+principalmente em modelos de classificação, para que vocês tenham esse entendimento de quando vale a pena melhorar
+
+41
+00:04:00.000 --> 00:04:02.000
+ou tem que ir atrás de alguma outra solução.
+
+42
+00:04:02.000 --> 00:04:08.000
+E não vou simplesmente sair acreditando naquelas métricas de classificação que eu comentei nas aulas lá para trás.
+
+43
+00:04:08.000 --> 00:04:13.000
+Vamos começar agora trabalhando nossa parte de análise exploratória de dados.
+
+44
+00:04:13.000 --> 00:04:18.000
+O que é pedido? Crie um histograma da idade, vamos ver como é que estão distribuídas as pessoas.
+
+45
+00:04:18.000 --> 00:04:22.000
+Então eu vou pegar aqui o DataFrameAd, vou pegar a coluna Age e vou dar um ponto HIST.
+
+46
+00:04:22.000 --> 00:04:27.000
+Poderia fazer isso aqui utilizando o Seaborn, poderia fazendo o Matplotlib.
+
+47
+00:04:27.600 --> 00:04:30.600
+Reparem que a gente tem aqui uma concentração em torno dos 30 anos,
+
+48
+00:04:30.600 --> 00:04:36.600
+e ela vai caindo até que chegar aqui nos 60, mas a grande grossa das pessoas está concentrada aqui.
+
+49
+00:04:36.600 --> 00:04:40.600
+Vamos fazer a mesma coisa, só que agora ele pede que a gente faça um Joint Plot,
+
+50
+00:04:40.600 --> 00:04:42.600
+na verdade não é a mesma coisa, é bem diferente.
+
+51
+00:04:42.600 --> 00:04:46.600
+Vamos fazer uma relação entre a variável idade e Area Income,
+
+52
+00:04:46.600 --> 00:04:50.600
+será que as pessoas mais velhas tendem a morar em regiões que recebem mais?
+
+53
+00:04:50.600 --> 00:04:53.600
+Será que faz sentido isso? Então para isso eu vou utilizar o Seaborn,
+
+54
+00:04:53.600 --> 00:04:57.200
+vou colocar uma funçãozinha aqui, Seaborn.JointPlot.
+
+55
+00:04:57.200 --> 00:05:01.200
+X, eu vou passar o Age, passado aqui, e Y, Area Income,
+
+56
+00:05:01.200 --> 00:05:07.200
+e eu vou executar esse conjunto de dados, que é o nosso AddData, passando aqui o Data como parâmetro.
+
+57
+00:05:07.200 --> 00:05:11.200
+Ao executar, a gente tem até uma concentração aqui no canto,
+
+58
+00:05:11.200 --> 00:05:16.200
+de algumas pessoas que recebem, que têm essa renda, e pessoas que têm essa idade.
+
+59
+00:05:16.200 --> 00:05:20.200
+Por mais que exista essa concentração aqui, não tem nenhuma relação linear,
+
+60
+00:05:20.800 --> 00:05:24.800
+onde idade possa explicar a área.
+
+61
+00:05:24.800 --> 00:05:30.800
+Só que é interessante da gente ver esses plots, porque muitas vezes vocês vão querer entender
+
+62
+00:05:30.800 --> 00:05:34.800
+bem como os dados estão distribuídos antes, e esse tipo de gráfico,
+
+63
+00:05:34.800 --> 00:05:38.800
+entender se existe alguma relação linear muito clara entre dois valores, pode ser importante
+
+64
+00:05:38.800 --> 00:05:41.800
+na hora de parametrizar os nossos modelos.
+
+65
+00:05:41.800 --> 00:05:45.800
+Crie um Joint Plot que mostre as distribuições KDE
+
+66
+00:05:45.800 --> 00:05:48.800
+do Daily Time Spent no site versus Age.
+
+67
+00:05:49.400 --> 00:05:55.400
+A distribuição KDE, se vocês não lembram, ou não conseguiram encontrar essa resposta,
+
+68
+00:05:55.400 --> 00:06:00.400
+é um tipo de distribuição que vai mostrar curvas, é um modelinho que mostra
+
+69
+00:06:00.400 --> 00:06:04.400
+como eles estão distribuídos em forma 3D, com curvas superficiais,
+
+70
+00:06:04.400 --> 00:06:07.400
+que indicariam certa concentração de valores.
+
+71
+00:06:07.400 --> 00:06:11.400
+Eu não gosto muito de usar, mas eu coloquei esse aqui para vocês,
+
+72
+00:06:11.400 --> 00:06:14.400
+mais para que vocês conheçam esse tipo de distribuição também.
+
+73
+00:06:14.400 --> 00:06:17.400
+Mas na prática eu acabo não utilizando muito, raramente uso.
+
+74
+00:06:17.400 --> 00:06:19.400
+Então o que a gente faz? É a mesma coisa que eu fiz anteriormente,
+
+75
+00:06:19.400 --> 00:06:22.400
+a única diferença, eu vou colocar uma corzinha aqui,
+
+76
+00:06:22.400 --> 00:06:24.400
+e eu vou dizer que o Kind é KDE.
+
+77
+00:06:24.400 --> 00:06:27.400
+Se vocês lembrarem do projeto lá de regressão linear,
+
+78
+00:06:27.400 --> 00:06:30.400
+o nosso Kind, ele era, ele podia ser utilizado como Rex,
+
+79
+00:06:30.400 --> 00:06:32.400
+tem outros Kinds aqui dentro.
+
+80
+00:06:32.400 --> 00:06:35.400
+Eu só mostrei o KDE para fins de distribuição.
+
+81
+00:06:35.400 --> 00:06:38.400
+Então o que é a ideia? Eu queria ver se existe algum tipo de relação
+
+82
+00:06:38.400 --> 00:06:41.400
+entre a idade da pessoa e quanto tempo ela fica no site.
+
+83
+00:06:41.400 --> 00:06:46.400
+Então reparem que a princípio parece que existe alguma relação linear aqui,
+
+84
+00:06:46.400 --> 00:06:50.400
+tem mais concentração de pessoas tanto para uso aqui no site,
+
+85
+00:06:50.400 --> 00:06:55.400
+reparem que a curva de idade e a curva de tempo médio gasto,
+
+86
+00:06:55.400 --> 00:06:59.400
+ela cresce no começo e depois ela cresce no final.
+
+87
+00:06:59.400 --> 00:07:03.400
+Então existe aqui dois picos de pessoas que costumam usar
+
+88
+00:07:03.400 --> 00:07:06.400
+esse site por algum motivo, pessoas que usam de repente muito,
+
+89
+00:07:06.400 --> 00:07:10.400
+pessoas que usam menos, existe uma pouca concentração aqui.
+
+90
+00:07:10.400 --> 00:07:14.400
+E essa junção da curva de cima com a curva de baixo da idade
+
+91
+00:07:14.400 --> 00:07:16.400
+e da curva de tempo médio gasto dá esse retorno.
+
+92
+00:07:16.400 --> 00:07:21.400
+E aqui existe uma certa relação linear, ou seja, quanto mais anos,
+
+93
+00:07:21.400 --> 00:07:24.400
+mais velha a pessoa é, menos ela tende a usar.
+
+94
+00:07:24.400 --> 00:07:28.400
+Não é uma relação muito direta, mas dá para ver que existe
+
+95
+00:07:28.400 --> 00:07:33.400
+uma certa, um alongamento, um perfil de concentração de pessoas aqui.
+
+96
+00:07:33.400 --> 00:07:38.400
+Próxima informação, crie um joint plot do daily time spent no site
+
+97
+00:07:38.400 --> 00:07:40.400
+versus daily internet usage.
+
+98
+00:07:40.400 --> 00:07:42.400
+Então se existe uma relação entre esses dois.
+
+99
+00:07:42.400 --> 00:07:45.400
+Então aqui a mesma coisa, só troco as colunas,
+
+100
+00:07:45.400 --> 00:07:47.400
+nem vou perder tempo explicando.
+
+101
+00:07:47.400 --> 00:07:51.400
+Esse gráfico aqui é bem interessante, ele é bem legal.
+
+102
+00:07:51.400 --> 00:07:54.400
+Eu não sei dizer com clareza se existe alguma relação,
+
+103
+00:07:54.400 --> 00:07:56.400
+eu só vejo as duas concentrações.
+
+104
+00:07:56.400 --> 00:07:59.400
+Então pessoas que usam muito a internet, em geral,
+
+105
+00:07:59.400 --> 00:08:01.400
+tendem a usar bastante na verdade.
+
+106
+00:08:01.400 --> 00:08:05.400
+Relação linear não tem pessoal, mas existe uma certa relação
+
+107
+00:08:05.400 --> 00:08:09.400
+aqui entre essas duas, existe um bolo de pessoas que está aqui
+
+108
+00:08:09.400 --> 00:08:12.400
+que usa bastante a internet, usa bastante o site
+
+109
+00:08:12.400 --> 00:08:14.400
+e um outro bolo de pessoas que está aqui.
+
+110
+00:08:14.400 --> 00:08:16.400
+Na verdade, talvez até daria para dizer que existe
+
+111
+00:08:16.400 --> 00:08:18.400
+uma relação linear, eu não tenho certeza.
+
+112
+00:08:18.400 --> 00:08:21.400
+É um perfil bem diferente.
+
+113
+00:08:21.400 --> 00:08:23.400
+Pelo menos para mim isso aqui não disse nada.
+
+114
+00:08:23.400 --> 00:08:26.400
+E vocês vão perceber que na prática, a maioria das vezes
+
+115
+00:08:26.400 --> 00:08:29.400
+os gráficos que vocês forem fazer na prática com dados reais
+
+116
+00:08:29.400 --> 00:08:31.400
+não vão dizer nada mesmo.
+
+117
+00:08:31.400 --> 00:08:33.400
+Mas é importante vocês irem levantando hipóteses e tentando
+
+118
+00:08:33.400 --> 00:08:36.400
+entender o que esses dados têm de especial.
+
+119
+00:08:36.400 --> 00:08:41.400
+E por último, crie um perplot com matriz definido pelo recurso
+
+120
+00:08:41.400 --> 00:08:44.400
+de coluna CLICKED ON ADD.
+
+121
+00:08:44.400 --> 00:08:47.400
+Então o perplot, se vocês lembrarem, a gente usa aqui
+
+122
+00:08:47.400 --> 00:08:53.400
+o pns.perplot, eu vou passar o meu ADD data aqui
+
+123
+00:08:53.400 --> 00:08:58.400
+e eu vou dizer que o matiz de cor, que no caso seria o HIL,
+
+124
+00:08:58.400 --> 00:09:04.400
+ele vai ser definido pela coluna CLICKED ON ADD,
+
+125
+00:09:04.400 --> 00:09:07.400
+que é justamente quem a gente quer entender como estão,
+
+126
+00:09:07.400 --> 00:09:10.400
+como se quebram, como se distribuem as pessoas que
+
+127
+00:09:10.400 --> 00:09:13.400
+clicaram ou as que não clicaram no site em função de
+
+128
+00:09:13.400 --> 00:09:15.400
+todas as outras variáveis.
+
+129
+00:09:15.400 --> 00:09:19.400
+Então esse HIL aqui, que é o matiz, ele é útil para isso.
+
+130
+00:09:19.400 --> 00:09:21.400
+Então olha que interessante.
+
+131
+00:09:21.400 --> 00:09:24.400
+Claro pessoal, esse conjunto de dados aqui,
+
+132
+00:09:24.400 --> 00:09:26.400
+ele é forjado, ele não é um conjunto de dados real,
+
+133
+00:09:26.400 --> 00:09:29.400
+então por isso que vocês estão vendo segmentação de dados
+
+134
+00:09:29.400 --> 00:09:32.400
+muito evidentes em praticamente todas as variáveis.
+
+135
+00:09:32.400 --> 00:09:35.400
+Eu vou tirar um pouco do zoom e vou interpretar isso aqui
+
+136
+00:09:35.400 --> 00:09:36.400
+junto com vocês.
+
+137
+00:09:36.400 --> 00:09:37.400
+O que nós temos?
+
+138
+00:09:37.400 --> 00:09:40.400
+Esse gráfico de perplot, ele faz uma comparação,
+
+139
+00:09:40.400 --> 00:09:43.400
+é como se ele fizesse um joint plot de todos os valores
+
+140
+00:09:43.400 --> 00:09:44.400
+que a gente está vendo.
+
+141
+00:09:44.400 --> 00:09:47.400
+Todas as variáveis versus todas as variáveis.
+
+142
+00:09:47.400 --> 00:09:51.400
+E a graça aqui é que como nós temos um modelo de classificação
+
+143
+00:09:51.400 --> 00:09:54.400
+que nós queremos desenvolver, ou seja, pessoas que clicaram
+
+144
+00:09:54.400 --> 00:09:57.400
+no anúncio, essa foi a ideia de utilizar o matiz aqui,
+
+145
+00:09:57.400 --> 00:09:59.400
+o HIL, para poder fazer a separação.
+
+146
+00:10:00.000 --> 00:10:06.000
+Que é, eu poder ver se existe alguma forma de separar os dados meio que visualmente.
+
+147
+00:10:06.000 --> 00:10:12.400
+Reparem que está bem claro. Olha só, se eu olhar, por exemplo, aqui idade e olhar o daily time spent no site,
+
+148
+00:10:12.400 --> 00:10:16.200
+essas duas variáveis eu tenho uma forma de poder selecionar aqui.
+
+149
+00:10:16.200 --> 00:10:21.200
+Pessoas com até uma certa idade, que costumam gastar tanto tempo, em geral não tendem a clicar,
+
+150
+00:10:21.200 --> 00:10:27.200
+ou tendem a clicar. O laranjinho é quem clicou. Então, nesse caso, pessoas mais velhas aqui tendem a clicar,
+
+151
+00:10:27.400 --> 00:10:34.400
+mas pessoas que usam, porventura, menos site tendem a clicar, baseado nessa informação.
+
+152
+00:10:35.400 --> 00:10:40.400
+Uma outra informação aqui, que é a idade. A pessoa, quanto mais jovem, tende a clicar.
+
+153
+00:10:40.400 --> 00:10:43.400
+E se eu comparar ela aqui com o tempo gasto no site...
+
+154
+00:10:43.400 --> 00:10:49.400
+Na verdade, esse gráfico aqui é o mesmo desse. Esse perplote aqui é espelhado.
+
+155
+00:10:49.400 --> 00:10:53.400
+Esse é igual a esse, esse é igual a esse. Então, a gente faz uma análise aqui de cima.
+
+156
+00:10:53.600 --> 00:10:54.600
+Vamos voltar para esse.
+
+157
+00:10:54.600 --> 00:10:59.600
+Pessoas que gastam mais tempo no site e que têm uma renda maior tendem a clicar no anúncio.
+
+158
+00:10:59.600 --> 00:11:02.600
+Ou seja, talvez não se importem tanto com o dinheiro, porque tem mais.
+
+159
+00:11:03.600 --> 00:11:06.600
+Aqui eu tenho também a mesma coisa, a renda e a idade.
+
+160
+00:11:06.600 --> 00:11:11.600
+Eu tenho aqui uso de internet. Quanto mais uso de internet, mais velho também tende a clicar.
+
+161
+00:11:11.600 --> 00:11:16.600
+Então, a essência desse perplote é vocês conseguirem visualizar o que a gente tem,
+
+162
+00:11:16.600 --> 00:11:19.600
+que tipo de segmentações os dados poderiam fazer.
+
+163
+00:11:19.600 --> 00:11:22.600
+Claro que aqui a gente já tem bastante coisa, mas eu quero ver na prática.
+
+164
+00:11:22.800 --> 00:11:25.800
+Vamos colocar o modelo de regressão linear para operar em cima desses dados
+
+165
+00:11:25.800 --> 00:11:27.800
+e nos ajudar a predizer.
+
+166
+00:11:27.800 --> 00:11:31.800
+Então, em termos de análise exploratória de dados, é isso.
+
+167
+00:11:31.800 --> 00:11:34.800
+Na próxima aula eu vou seguir, vou montar o modelo e vou me interpretar a ele.
+

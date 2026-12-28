@@ -1,0 +1,47 @@
+---
+tipo: aula
+curso: "Analista de Dados"
+disciplina: "Python para dados: do zero à análise completa"
+modulo: "Análise de dados com Python e Pandas"
+aula: 6
+titulo: "Lidando com dados nulos"
+duracao: "07:45"
+status: transcrita
+conteudo_id: 59249
+video_id: "3b65b287-2fdc-49f4-9d5e-c489ad5db862"
+temas: []
+---
+
+# Lidando com dados nulos
+
+[Analista de Dados](../../00-analista-de-dados.md) › [Python para dados: do zero à análise completa](../da07-python-para-dados-do-zero-a-analise-completa.md) › [Análise de dados com Python e Pandas](da07-m04-analise-de-dados-com-python-e-pandas.md)
+
+← [Séries booleanas e filtros](../m04-analise-de-dados-com-python-e-pandas/da07-m04-a05-series-booleanas-e-filtros.md) · [Trabalhando com datas](../m04-analise-de-dados-com-python-e-pandas/da07-m04-a07-trabalhando-com-datas.md) →
+
+Material: <https://drive.google.com/file/d/1luIw2jYhDM8JYbgtliRk2HnwMIFDceUr/view?usp=sharing>
+
+## Transcrição
+
+**[00:00]** Então, para mostrar para vocês que isso é verdade, que tem dados nulos, olha só. Se a gente fizer aquela mesma contagem aqui de cargos, usando o value counts, a gente vai ter valores aqui decimais, a proporção de cada um dos cargos, o quanto eles contribuem para o total. E a gente pode imaginar que se a gente fizer um ponto sum aqui, se a gente somar, então esses números têm que dar 1, porque a proporção final tem que dar 1. Se a gente somar aqui, a gente vai ver que dá exatamente 1.0, então está tudo certo. Só que se eu não normalizar aqui, se eu tirar esse normalize got through e fizer essa mesma coisa, eu estou efetivamente somando as ocorrências de cada um daqueles cargos. É quase como se eu estivesse contando o número de linhas da tabela. Só que se a gente fizer isso, vocês vão ver que eu vou chegar no número de 505 mil.
+
+**[00:45]** Está um pouquinho pequeno aí, eu vou dar algum zoom. Foi um pouco de zoom demais, mas vocês conseguem ver aqui 505 mil. E na nossa tabela original, a gente tinha mais de 800 mil linhas. Então, o que foi que aconteceu aqui no meio? Baixar um pouco o zoom novamente. Então, o que está acontecendo aqui é que os nossos dados têm valores nulos dentro deles. Se eu voltar aqui para cima na nossa tabela, vocês vão ver que tem a coluna de cargo aqui, e aqui aparece esse nomezinho none. Esse nomezinho none é uma forma de representar valores nulos dentro da tabela. Ele significa not a number, mas ele pode aparecer em lugares onde mesmo a gente não trabalha com números. E vocês podem estar então se pensando... Bom, mas por que eu não vi esses valores na hora que eu dei o ValueCounts, se esses valores estão na tabela? Mas acontece que muitos métodos do Pandas, os métodos de soma, esses métodos de agregação, eles geralmente excluem os valores nulos por padrão.
+
+**[01:38]** Se a gente, por exemplo, só der aqui um ValueCounts, da forma como a gente já deu antes, vocês vão ver que vai aparecer aqui o cargo com maior contagem de informações protegidas por sigilo. Mas eu posso botar aqui um argumento que se chama dropNa, igual a false, dessa forma assim. E se eu rodar novamente, ele não vai excluir os valores nulos. Vejam aqui quem aparece agora em primeiro lugar é o none, o cargo de valor nulo. E só para explicar esse dropNa, drop é de derrubar ou descartar em inglês, e o na é uma outra forma de representar none, valor nulo, é algumas nomenclaturas comuns para esse tipo de dado. Ou seja, além das informações protegidas por sigilo de 118 mil, a gente tem ainda 322 mil entradas cujo cargo a gente não conhece, possivelmente porque o dado não foi entregue ou não foi enviado dentro da base de dados.
+
+**[02:27]** Uma ocorrência muito comum para esse dado faltante é que a pessoa na hora que cadastrou no banco de dados não informou o cargo, por exemplo, e aí vai um valor nulo para a tabela final. E aí vocês imaginem que em todas as análises que a gente estava fazendo aqui, a gente estava excluindo esses valores nulos. E beleza, eles são valores nulos, podem não ser tão importantes, mas acaba que a gente vai ter um valor muito diferente, por exemplo, quando eu for somar qual foi a despesa geral, eu não estou somando qual é a despesa desses cargos não informados, porque eles foram eliminados na hora que eu dei o value count ou outras agregações. Na hora que eu fiz aqueles filtros aqui de porcentagem, se eu incluir os valores nulos, as porcentagens dos outros cargos vão mudar, porque os valores nulos vão corresponder a uma porcentagem bastante alta dos dados. E aí, será que eu tenho que excluir ou não excluir? O que eu faço com esses dados? Bom, excluir ou não excluir dados nulos não tem uma resposta certa.
+
+**[03:15]** Cada caso vai ser um caso, mas vocês têm que entender o que funciona, o que faz sentido para o caso que vocês estão trabalhando. No caso dessa tabela, como é uma proporção bastante grande de dados nulos, no caso do cargo é mais de um terço, fazendo aqui de cabeça, acho que dá mais de um terço dos dados. Então, acredito que faça sentido manter aqueles dados e talvez marcar eles de outra forma. Mas eu vou apresentar para vocês agora as principais formas que a gente pode lidar com dados nulos usando Python e pandas. O primeiro método é usar o dropNa, que vai também remover os dados nulos dos nossos dados. Então, se eu acessar aqui df-viagens, a tabela inicial de novo, vocês vejam que ela tem aqui as suas 826 mil linhas. E tem os dados nulos ali no meio, como a gente já viu antes. Se a gente acessar aqui os cargos, vamos ver que tem os none aqui aparecendo.
+
+**[04:04]** Para eliminar esses valores nulos, eu posso então botar .dropNa, então remover os valores nulos, e eu posso ainda especificar também quais colunas eu quero remover, porque senão, por padrão, ele vai procurar qualquer linha que tenha valor nulo em qualquer coluna e remover. Mas se eu quiser, por exemplo, remover as linhas que têm valores nulos no cargo, aí eu vou botar aqui subset igual a cargo. Dessa forma aqui, eu vou executar. E agora vejam que sobrou as 505 mil linhas, está fazendo sentido com aquele velho count que a gente tinha dado antes. E se a gente voltar aqui para cima e olhar agora na coluna de cargos, aqueles valores nulos lá foram removidos, então simplesmente a linha é deletada dessa tabela. Mas se eu não quiser remover e eu quiser marcar com alguma outra informação, o que eu posso fazer é no lugar de .dropNa, botar o método .fillNa.
+
+**[04:59]** Fill em inglês é preencher, então eu estou preenchendo o valor nulo com alguma outra coisa. Por exemplo, nesse caso faria sentido preencher os valores nulos com um texto explicativo, por exemplo, não identificado. Dessa forma aqui, vou rodar. Vejam que agora não perdi nenhum valor nulo, porque eu estou com as mesmas 826 mil linhas, mas se eu for olhar aqui os cargos, agora eu tenho o cargo aqui que é não identificado. Então foram esses que eram nulos e que eu fiz agora uma marcação específica, alguma coisa que faz sentido dentro dos meus dados. E dessa forma que eu fiz aqui, ele vai na verdade preencher valores nulos em toda a tabela, mas eu poderia de novo selecionar só uma coluna para ser trocada. Nesse caso, eu poderia fazer algo como df-viagens, a coluna cargo...
+
+**[05:47]** Opa, aqui ficou ao contrário mais uma vez. Cargo igual a essa mesma coluna .fillNa não identificado. Ou seja, eu estou pegando a coluna, preenchendo os valores nulos e essa coluna resultante eu estou escrevendo de volta para os dados, estou sobre escrevendo aquela mesma coluna. E dessa forma aqui, se eu acessar depois df-viagens, a gente vai ver que isso vai ter sido sobrescrito corretamente. Então aqui estão os meus dados novos, finais, e aqui estão os cargos com esses valores não identificados. Ou seja, essa linha aqui já é mais uma linha que eu vou querer ter no meu script final, porque eu não vou querer jogar fora os dados nulos. Então eu vou pegar essa seleção aqui, copiar e ir para o meu script de análise final, e aqui no final abrir uma nova linha.
+
+**[06:35]** Vou botar aqui mais um comentário, ajustando valores nulos na coluna de cargo, e colar aquele mesmo código. Isso eu acho que eu não chamei atenção antes, mas esses hashtags que eu botei aqui, isso daqui em Python a gente chama de comentário. Então se eu começar uma linha com hashtag, eu posso escrever qualquer coisa aqui que o Python vai ignorar, e isso eu uso para conseguir botar blocos de textos e explicativos dentro do próprio código. Isso muitas vezes pode nos ajudar a guiar e a entender o que cada uma das linhas está fazendo, o que pode não ser muito óbvio olhando só para o código. Claro que quanto melhor o código, mais óbvio deveria ser para a pessoa que está observando, mas às vezes acaba acontecendo. Então o nosso script final começa com o caminho, depois a gente importa o pandas, ajusta algumas opções, lê os dados, cria a coluna de despesa, e ajusta os valores nulos na coluna de cargo.
+
+**[07:27]** Então eu estou lendo os dados e aos poucos eu vou manipulando, criando novas colunas, ajustando as colunas conforme necessário. Vocês vão ver que no final a gente vai chegar num script de análise bastante interessante. Então agora a gente vai ir para uma outra coisa que é muito importante quando a gente está falando de análise de dados, que é trabalhar com datas. A gente vai ver isso na próxima aula. Até lá!
+
+---
+
+← [Séries booleanas e filtros](../m04-analise-de-dados-com-python-e-pandas/da07-m04-a05-series-booleanas-e-filtros.md) · [Trabalhando com datas](../m04-analise-de-dados-com-python-e-pandas/da07-m04-a07-trabalhando-com-datas.md) →

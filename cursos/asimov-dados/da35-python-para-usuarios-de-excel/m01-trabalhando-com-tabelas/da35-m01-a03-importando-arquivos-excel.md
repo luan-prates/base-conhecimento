@@ -1,0 +1,47 @@
+---
+tipo: aula
+curso: "Analista de Dados"
+disciplina: "Python para Usuários de Excel"
+modulo: "Trabalhando com tabelas"
+aula: 3
+titulo: "Importando arquivos Excel"
+duracao: "09:18"
+status: transcrita
+conteudo_id: 1207
+video_id: "42273499-1b5c-413f-b931-fa3184e3484f"
+temas: []
+---
+
+# Importando arquivos Excel
+
+[Analista de Dados](../../00-analista-de-dados.md) › [Python para Usuários de Excel](../da35-python-para-usuarios-de-excel.md) › [Trabalhando com tabelas](da35-m01-trabalhando-com-tabelas.md)
+
+← [Criando uma tabela](../m01-trabalhando-com-tabelas/da35-m01-a02-criando-uma-tabela.md) · [Visualizando Tabelas](../m01-trabalhando-com-tabelas/da35-m01-a04-visualizando-tabelas.md) →
+
+Material: <https://drive.google.com/file/d/1i3JCUGgg6AHPfKqqAEPEoT0aRP39kJ_x/view?usp=sharing>
+
+## Transcrição
+
+**[00:00]** Bem-vindos, pessoal, a nossa segunda aula de código, terceira aula oficial do curso. E nessa aula a gente vai ver como importar dados que estão armazenados em planilhas de Excel, principalmente em dois formatos .xlsx, que é o formato padrão de uma planilha de Excel, e também em formato .csv. Talvez vocês me perguntem, Adriano, mas por que eu vou estar importando dados de uma planilha se eu estou aprendendo a programar? Eu não vou fazer tudo por Python? A resposta é não, não, vocês não vão fazer tudo por Python. E por quê? Porque nos seus ambientes de trabalho, nos seus dias a dias, vocês vão ter que lidar com outras pessoas que não sabem programar. Como é que elas vão gerar e como é que elas vão armazenar informação vai ser muito provavelmente em planilhas.
+
+**[00:45]** Então a gente tem que saber interagir com o nosso meio, a gente tem que saber interagir com o nosso meio de trabalho, onde é que a gente está inserido. A gente não pode se transformar naquele programador isolado, aquela figura que a gente conhece do programador ali que fica no seu cantinho lá, e totalmente isolado da vida real do mundo que está acontecendo. Então agora a gente vai começar a interagir. Python mais Excel, esse é mais poder para vocês. Quando vocês saibam programar, vocês vão estar a um passo à frente das pessoas que sabem apenas Excel. Então um passo assim, muito grande à frente. Mas vocês ainda vão ter que saber utilizar bem, manipular bem as ferramentas básicas de trabalho. Que nem planilha de Excel, que nem todo o pacote Office, isso é fundamental. Eu digo que eu hoje em dia utilizo muito pouco planilha de Excel.
+
+**[01:33]** Utilizo mais para salvamento de dadas, então eu trabalho todos os meus dados em programação, em Python, e depois só salvo lá meus dados no arquivo .csv, mas eu não vou trabalhar diretamente com o Excel. Então eu nem tenho Excel instalado aqui, tive que instalar para o curso, mas acredito que vocês utilizem ainda hoje. Então agora a gente vai aprender a interagir com o Excel. Então vocês podem ver aqui que eu criei nossos dados, nossos dados todos foram gerados por este arquivo aqui, gerador de vendas. Então são dados randômicos criados. E eu criei eles tanto em .csv quanto em .xlsx, que é o formato padrão de Excel. A gente vai aprender agora a ler tanto arquivos .xlsx quanto arquivos de Excel, de .csv, desculpe.
+
+**[02:20]** E para isso a gente vai importar plantas, obviamente, porque dados de tabelas é com plantas, sempre vai ser com plantas, tá gente? Tabela vendas igual a pd.read, read em inglês é ler, read Excel, porque nós estamos lendo um arquivo de Excel. Este arquivo você pode ver que está aqui nesta pasta datasets, datasets, quero falar em inglês mais correto. E aqui a gente vai ler o vendas.xlsx, tabelas, vendas. Para conseguir fazer essa leitura, gente, vocês vão ter que ter uma biblioteca instalada além do pandas, que é o OpenPyExcel, OpenPyExcel, OpenPixel.
+
+**[03:09]** Se você já instalou todos os requirements, já vai rodar tudo certinho, senão pip install OpenPyExcel. Vamos ler, e simples assim, muito fácil, já está lido, então estes dados agora já estão no formato DataFrame, então se a gente for ver o type deste dado, vocês vão ver que é um DataFrame, tá? Então no momento que ele roda a função readExcel, ele automaticamente já converte estes dados para um DataFrame. Existem outras formas de, alguns parâmetros que são interessantes a gente conhecer na hora da leitura dos dados, vou passar alguns rapidamente aqui, então o primeiro é o shinae, que uma planilha de Excel, na verdade, ela tem em geral várias abas, então vou abrir aqui, essa é a planilha que a gente está trabalhando, e aqui você pode ver que ela tem a aba sheet1, então a gente pode abrir e pegar exatamente o dado da sheet1, colocando o nome, e aí a gente pega da primeira aba, se a gente não passa nada, ele vai pegar da aba 0, da primeira aba que tiver no arquivo, que no caso é a sheet1, então vai ser o mesmo dado, mas caso a gente quisesse pegar de outras abas, é assim que a gente faria, tá?
+
+**[04:39]** Outra coisa que a gente pode fazer é utilizar o parâmetro indexCode, então eu coloco indexCode igual a 0, o que ele vai fazer? Na hora de importar esse meu arquivo, ele vai pegar a primeira coluna dos dados, no caso é a data, aqui em português até é data, e vai colocar ele como índice do nosso DataFrame, então se lembra .index? Então vocês podem ver que agora o .index dele são datas, vai ser o índice do nosso DataFrame, e aqui a gente colocou que a primeira coluna, a coluna 0, a gente poderia colocar a coluna 1, que no caso é o id venda, então o id venda virou o índice, e assim por diante, podemos colocar a coluna 2, qual coluna a gente quiser desses nossos dados, um parâmetro que eu mais uso é o decimal igual, aqui pra nós não vai fazer diferença nenhuma, porque a gente não tem nenhum valor float, ponto flutuante, aqueles valores com vírgula, então 10,32 digamos, e é importante colocar esse decimal com vírgula aqui, uma string com uma vírgula no meio, porque o padrão americano é com ponto, o decimal então é, isso aqui é o padrão americano, com ponto, então às vezes quando a gente quer ver os dados que foram salvos por nós brasileiros, e às vezes ele abre todo errado lá, porque ele não reconhece o caractere do decimal da forma correta, então é sempre importante colocar o decimal com a vírgula, mesmo que não tenha valores ponto flutuante na sua tabela, não tenha valores com vírgula, coloca ali pra garantir que a leitura vai dar certo.
+
+**[06:18]** E o último que eu quero mostrar aqui é o useCode, a partir dele eu posso dizer quais colunas eu quero fazer o load dos meus dados, então eu quero dizer, por exemplo, fazer só o load da coluna 1, no caso em Python a coluna não é o 0, 0, 1, 2, então vocês podem ver que ele faz só o load, só abre as três primeiras colunas, isso é importante, às vezes a gente está com uma tabela que tem muitos dados, então a gente pode abrir só exatamente aqueles dados que a gente vai precisar utilizar no momento, não precisa abrir a tabela como em todos. Esses são os principais atributos que eu vou mostrar, tem outros, mas acredito que vocês não vão utilizá-los tanto. Vamos lá para a leitura de dados CSV, vocês vão ver que não muda nada praticamente, ao invés de read, ler Excel, vocês vão ler CSV, então vamos mudar o arquivo para a extensão correta, que agora eu estou lendo o arquivo CSV.
+
+**[07:17]** E pronto, está lido. Vocês podem ver que está estranho esse dado, está estranho mesmo, mas isso é porque também, de novo, o padrão americano é diferente do padrão brasileiro, então a separação dos dados CSV no Brasil é feita por ponto e vírgula, então para o pandas entender que a separação desses dados está sendo por ponto e vírgula, a gente tem que colocar o CEP, ponto e vírgula, e está lido certinho da mesma forma. Outras coisas que são interessantes de mostrar, vocês vão ver que aqueles mesmos parâmetros que a gente usou no read Excel vão ter também no CSV. O sheet name aqui lá, que é para pegar uma aba, não tem porque o CSV não tem abas diferentes, ele é só uma única aba, digamos assim, mas ele vai ter um index col, quero um, dois, para pegar só as três primeiras colunas.
+
+**[08:09]** Ah, no caso aqui ele não vai funcionar, porque ele não reconhece. Deixa eu ver se eu colocar aqui para frente, vou fazer uma experiência, mas acho que não vai funcionar. Aqui ele não vai funcionar só por causa desse separador, primeiro ele faz o load de todos os dados, ele acha que é só uma coluna, e depois ele faz a separação dado que é o ponto e vírgula, então por isso o index col não vai funcionar nesse caso. Mas aqui ele vai ter o décimo, vamos poder usar o décimo, em geral quando eu abro um arquivo com o CSV eu sempre coloco isso aqui, CEP, ponto e vírgula, décimo, vírgula, e aí a gente vai evitar ter alguns problemas. Ah, o index col a gente também poderia usar também. Index col, deixa eu ver se funciona, funcionou, esse funcionou direitinho.
+
+**[08:55]** Então é isso pessoal, acho que por essa aula é isso, acredito que vocês tenham visto que é fácil trabalhar com dados, importar esses dados que estão em planilhas para o Python, utilizando pandas, vocês vão ver que na verdade a maior parte das tarefas que a gente vai fazer aqui vão ser fáceis, que é aquela promessa que eu fiz para vocês na primeira aula. Espero que vocês estejam gostando e nos vemos na próxima.
+
+---
+
+← [Criando uma tabela](../m01-trabalhando-com-tabelas/da35-m01-a02-criando-uma-tabela.md) · [Visualizando Tabelas](../m01-trabalhando-com-tabelas/da35-m01-a04-visualizando-tabelas.md) →

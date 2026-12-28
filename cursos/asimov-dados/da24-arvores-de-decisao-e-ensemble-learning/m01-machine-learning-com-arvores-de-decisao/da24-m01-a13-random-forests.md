@@ -1,0 +1,49 @@
+---
+tipo: aula
+curso: "Analista de Dados"
+disciplina: "Árvores de Decisão e Ensemble Learning"
+modulo: "Machine Learning com árvores de decisão"
+aula: 13
+titulo: "Random Forests"
+duracao: "09:03"
+status: transcrita
+conteudo_id: 1787
+video_id: "c9b2888f-c59d-442b-bf2e-f6b3f5545f35"
+temas: []
+---
+
+# Random Forests
+
+[Analista de Dados](../../00-analista-de-dados.md) › [Árvores de Decisão e Ensemble Learning](../da24-arvores-de-decisao-e-ensemble-learning.md) › [Machine Learning com árvores de decisão](da24-m01-machine-learning-com-arvores-de-decisao.md)
+
+← [Bagging](../m01-machine-learning-com-arvores-de-decisao/da24-m01-a12-bagging.md) · [Feature Importance](../m01-machine-learning-com-arvores-de-decisao/da24-m01-a14-feature-importance.md) →
+
+Material: <https://drive.google.com/file/d/15fT5_1-4NzhHWbjGRiL7sx2yyPvn0MYY/view?usp=sharing>
+
+## Transcrição
+
+**[00:00]** Então, agora que vocês entenderam a essência do Ensemble Learning e a técnica de bagging, vamos combinar elas duas para criar as nossas florestas aleatórias a partir de árvores de decisões. Então, eu vou começar fazendo isso aqui no conjunto de dados de câncer de pulmão, que foi o que a gente trabalhou anteriormente, e eu vou utilizar o método mais cru do Scikit-learn. Eu não vou utilizar o Random Forest dele, mas eu vou utilizar um bagging classifier com múltiplos decision tree. Mas vocês vão ver que no fim vai dar na mesma. Então, aqui voltando para o nosso conjunto de dados, eu tenho aqui o breast cancer, todos esses atributos, e eu vou começar trabalhando com minRadius e minTexture. Só essas duas aqui para criar um classificador com essas duas bem simples, para a gente conseguir visualizar o comportamento desses nossos dados melhor depois. Então, aqui eu defini que o meu x vai ser essas duas, meu y vai ser o target, e eu vou fazer o nosso habitual train-test-split.
+
+**[00:52]** Aqui eu vou começar importando do Scikit-learn, do método Ensemble. Eu vou importar bagging classifier. O bagging classifier precisa que a gente instancie ele, e aqui dentro a gente vai passar qual é a classe do modelo que a gente vai utilizar de forma repetida para que ele faça essa junção coletiva de modelos internamente. A diferença do bagging classifier para o voting classifier é que no voting, que foi o que a gente viu na última aula, ele permitia múltiplos modelos. Aqui a gente está criando múltiplas instâncias do mesmo modelo, apresentadas a dados diferentes, que é a técnica do bagging. Então, aqui eu vou instanciar o meu decision tree classifier.
+
+**[01:46]** Eu vou criar quantos estimadores, quantas decision trees individuais eu vou querer. Então, eu vou passar nestimator, nestimators, vamos começar com 500, vou querer muitas pequenas árvores. Max samples seria qual é o tamanho dos dados que eu quero passar no máximo para cada árvore. Ele vai pegar 100 valores aleatórios daqui dentro e vai ir construindo pequenas árvores com esse conjunto de dados aleatórios. E aqui a gente tem um atributo chamado bootstrap, que eu vou passar como true. O bootstrap faz com que esses valores vão sendo recolocados dentro dos dados. Então, eu posso ter o mesmo valor sendo apresentado várias vezes para múltiplas árvores, mas nunca da mesma forma, sempre combinados de outros parâmetros para que as árvores cresçam de forma diferente.
+
+**[02:33]** Inclusive, o nome bagging tem a ver com o fato do método de bootstrap ser true, porque tem só uma tecnicalidade que se a gente passasse bootstrap igual a false, o nome aqui não seria bagging, seria pasting. Não vem ao caso. Aqui eu vou executar a minha função e eu também vou instanciar o Decision Tree Classifier, que eu quero treinar com vocês, para vocês verem a diferença de uma super árvore comparada com múltiplas pequenas árvores. Então, aqui eu vou passar o maxDepth igual a 40. Ou seja, ela pode crescer bastante. E eu vou treinar o meu bagging com fit no xTrain e yTrain e eu vou repetir isso aqui para o meu tree. CLF, da mesma forma.
+
+**[03:21]** Então, eu treinei os dois modelos. Agora eu vou copiar aquele trecho de código que eu usava lá em cima para ver as fronteiras de decisões dos modelos. Lembrem, isso aqui, pessoal, eu só faço em cunho educativo, porque na prática a gente vai estar sempre trabalhando com mais do que duas classes e visualização das fronteiras de decisões só é possível com duas classes. Então, não se atenham muito a isso, porque aqui a gente só está mostrando mais para ver como o modelo se comporta. Eu só vou reduzir um pouquinho esse gráfico. Deixa eu só passar um Figsize de 8 aqui, para ver se diminui. E aqui um Figsize de 6. Então, está ali. A gente tem aqui as fronteiras de decisões desse modelo de árvore que a gente criou. Reparem que tem bastante variabilidade, bastante pontos estranhos aqui no meio.
+
+**[04:08]** E eu vou pegar esse mesmo modelo, vou colar aqui embaixo e eu vou substituir pelo bag.clf. E olhem a diferença. Olha o que a gente tinha aqui em cima, um modelo completamente com muita variabilidade, com muita oscilação, parecia bem estranho as fronteiras de tomada de decisão dele. Tem até alguns pontos aqui no meio que ele dizia que pertencia à classe verdadeira, quando na verdade provavelmente era falsa. E olha como é que se comportam 500 árvores juntos votando pela melhor decisão. Reparem como a coisa fica melhor aqui no meio. É uma tomada de decisão muito mais sutil, muito mais leve, eu diria, do que aqueles pontos aleatórios ali no meio. E a gente pode ver o desempenho global desses dois modelos comparando as suas acurácias.
+
+**[04:54]** A gente também poderia ver utilizando a matriz de confusão que eu apresentei no curso anterior sobre modelos de classificação. Mas aqui, só para vocês verem a diferença entre uma Random Forest e uma Decision Tree, já tem a diferença visual aqui, eu quero mostrar como é que se dá a acurácia dela. Então, aqui eu vou iterar dentre os dois modelos, eu vou passar para cada classificador no intervalo. Aí eu vou passar bag.clf e tree.clf. Eu vou pegar a predição desse modelo, do que ele acha que é o Y de teste, que são dados que ele nunca viu, e eu vou comparar a acurácia dos dois. Então, eu vou botar print, accuracy score, que foi o que a gente importou na última aula, vamos passar o Y de teste e o Y predito, ou seja, o valor real, aqui é só X, pessoal, são X que ele nunca viu, e eu vou passar com Y que ele nunca viu, com Y predito.
+
+**[05:53]** Aqui é Y predito, desculpa. Então, eu vou executar essa função, vamos ver a acurácia dos dois. Então, aqui a gente errou alguma coisinha, aqui não é from, aqui é for, agora sim. Então, eu vou executar aqui, e está lá. A gente teve no modelo de bagging uma precisão de 34%, e no modelo de árvore a precisão menor, de 81%, e isso porque a gente usou duas features. E esse é um comportamento muito normal, porque, em geral, os modelos de árvore, os modelos de Random Forge são superiores aos modelos de árvore, eles tendem a ter precisões melhores. Se eu passar aqui em cima, eu tirar essas nossas duas classes, eu pedir para eles treinarem no conjunto de dados inteiro. Vamos ver como é que se comportam os dois modelos agora. Então, aqui eles fizeram o treinamento nos dois conjuntos, eu não vou ter como visualizar isso aqui, vou até ocultar essas duas células, porque, como eu comentei antes, isso aqui só é bom para visualizar duas classes, mas agora os modelos foram construídos em cima de todas, e olha o desempenho das duas.
+
+**[06:54]** O modelo de bagging chegou a 95% de precisão, saber dizer se tinha ou não tinha tumor, enquanto o modelo de árvore chegou a 89%. Mesmo assim, o 89% também é um modelo muito bom, mas tem dados reais, esse tipo de modelo aqui fica muito prejudicado por conta do seu excesso de overfit, coisa que o modelo de floresta não tem. E agora que vocês viram como construir um modelo de árvore usando o bagging classifier, eu posso fazer a mesma coisa dentro do scikit-learn.ensemble. O scikit-learn já tem isso aqui implementado para a gente, através do random forest classifier. É a mesma coisa que eu fiz anteriormente. Eu poderia vir aqui treinar o mesmo modelo utilizando o random forest classifier.
+
+**[07:39]** Ao dar um shift e ter, a gente tem uma série de parâmetros que vocês vão ver que já vai ficando cada vez mais claro. O critério de seleção na criação das árvores, o mínimo de split de samples que ele vai fazer para cada criação de árvore, quantas features vão ser selecionadas, a gente tem o mínimo de impuridade que ele vai usar para selecionar, quantos estimadores a gente vai crer dentro desse modelo, quantidade de variações de valores, quantidade máxima de nós, quantidade máxima de profundidade da árvore. Tudo isso aqui faz sentido uma vez que a gente compreendeu bem o modelo de árvore de decisão. E o processo de treinamento é o mesmo. A gente instancia ele. Nesse caso, eu estou pegando os parâmetros padrões. Ele iria aqui, daria um fit, xtrain, ytrain, executaria o modelo.
+
+**[08:27]** Então, aqui, quando a gente teve esse resultado final, a gente teria chegado no mesmo lugar que a gente chegou utilizando aquele processo de construção com bagging anterior. Então, eu espero que tenha ficado claro o funcionamento desse modelo e como construir. Vocês vão perceber que é um modelo muito poderoso e, inclusive, no Kaggle, tem muitas competições de data science e projetos que a galera segue utilizando esses modelos e algumas variações dos modelos de árvores, mas a essência e a capacidade preditiva dele reside nesse fato da gente conseguir criar múltiplas pequenas árvores que cada uma aprende um pequeno detalhe do nosso conjunto de dados.
+
+---
+
+← [Bagging](../m01-machine-learning-com-arvores-de-decisao/da24-m01-a12-bagging.md) · [Feature Importance](../m01-machine-learning-com-arvores-de-decisao/da24-m01-a14-feature-importance.md) →

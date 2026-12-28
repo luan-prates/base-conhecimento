@@ -1,0 +1,238 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.440
+Para poder explicar para vocês como que a gente treina um modelo de regressão Softmax,
+
+2
+00:00:05.440 --> 00:00:10.000
+eu queria só analisar um pouco o problema, refletir um pouco com vocês,
+
+3
+00:00:10.000 --> 00:00:15.640
+porque o método criado para otimizar esse tipo de problema é muito importante.
+
+4
+00:00:15.640 --> 00:00:19.000
+Eu acho que é um dos mais importantes dentro de todo esse curso aqui,
+
+5
+00:00:19.000 --> 00:00:22.080
+que a gente conseguir entender o conceito de cross entropy.
+
+6
+00:00:22.080 --> 00:00:27.080
+E para entender o conceito de cross entropy, a gente tem que entender a entropia das coisas.
+
+7
+00:00:27.080 --> 00:00:30.760
+Então, guardem essas informações, vamos pensar um pouquinho no problema.
+
+8
+00:00:30.760 --> 00:00:34.759
+Vamos supor aqui que a gente está criando um modelo de Machine Learning,
+
+9
+00:00:34.759 --> 00:00:37.560
+onde eu quero conseguir passar uma imagem para ele,
+
+10
+00:00:37.560 --> 00:00:42.360
+e ele tem que classificar se essa imagem é um triângulo, é um círculo ou é um quadrado.
+
+11
+00:00:42.360 --> 00:00:47.080
+Esse é o problema final, ele tem que me dar a probabilidade de cada uma dessas três classes.
+
+12
+00:00:47.080 --> 00:00:51.360
+E a gente optou por fazer um modelo de regressão Softmax aqui,
+
+13
+00:00:51.360 --> 00:00:53.279
+que vai ter alguns parâmetros θ.
+
+14
+00:00:53.279 --> 00:00:56.200
+Lembrem, a gente vai ter um conjunto de parâmetros θ
+
+15
+00:00:56.200 --> 00:01:01.080
+que se encaixa na quantidade correta de features que a gente está passando aqui,
+
+16
+00:01:01.080 --> 00:01:03.759
+e na quantidade de classes que a gente está testando.
+
+17
+00:01:03.759 --> 00:01:11.080
+Então, se eu tiver m features e k classes, o nosso vetor aqui vai ser m por k.
+
+18
+00:01:11.080 --> 00:01:13.279
+Só guardem essa informação.
+
+19
+00:01:13.279 --> 00:01:17.360
+Vamos supor que a gente jogue esse triângulo aqui dentro do modelo,
+
+20
+00:01:17.360 --> 00:01:23.040
+a gente inicializou ele com θ qualquer, a gente não sabe com que valor inicialmente trabalhar,
+
+21
+00:01:23.080 --> 00:01:26.279
+e depois de fazer todas as operações que eu apresentei anteriormente,
+
+22
+00:01:26.279 --> 00:01:31.879
+que é calcular o k para cada uma dessas classes, dado essas features iniciais,
+
+23
+00:01:31.879 --> 00:01:33.800
+e depois normalizar tudo isso,
+
+24
+00:01:33.800 --> 00:01:38.320
+a gente chega a uma distribuição de probabilidade de 30% de ser triângulo,
+
+25
+00:01:38.320 --> 00:01:42.120
+30% de ser círculo e 40% de ser quadrado.
+
+26
+00:01:42.120 --> 00:01:45.320
+Essas são as probabilidades estimadas do nosso modelo.
+
+27
+00:01:45.320 --> 00:01:50.639
+Só que na vida real a gente sabe que é 100% triângulo, 0 círculo e 0 quadrado.
+
+28
+00:01:50.639 --> 00:01:54.080
+Então, a gente tem aqui uma certa diferença entre esses valores.
+
+29
+00:01:54.080 --> 00:01:57.320
+Nos modelos que a gente treinou anteriormente, como os de regressão,
+
+30
+00:01:57.320 --> 00:01:59.199
+tanto o linear quanto o polinomial,
+
+31
+00:01:59.199 --> 00:02:03.919
+a gente calculava a diferença numérica entre o ponto que ele previu e onde deveria ser,
+
+32
+00:02:03.919 --> 00:02:05.639
+existe uma medida bem fácil.
+
+33
+00:02:05.639 --> 00:02:09.039
+Só que nesse caso aqui a gente não tem uma medida exata,
+
+34
+00:02:09.039 --> 00:02:11.039
+porque a gente está falando de probabilidades.
+
+35
+00:02:11.039 --> 00:02:14.960
+Como é que eu faço para esse modelo sair de 0.3 e chegar até 1?
+
+36
+00:02:14.960 --> 00:02:17.039
+Então, a ideia do que a gente tem seria assim,
+
+37
+00:02:17.039 --> 00:02:23.000
+a probabilidade aqui de ser triângulo ou de ser quadrado ou de ser bolinha, por exemplo.
+
+38
+00:02:23.000 --> 00:02:27.000
+E o nosso modelo começou prevendo 30% de ser triângulo,
+
+39
+00:02:27.000 --> 00:02:31.440
+depois 40% de ser quadrado e 30% de ser círculo.
+
+40
+00:02:31.440 --> 00:02:37.520
+E a gente quer que ele se aproxime disso aqui, 100% aqui e 0,0.
+
+41
+00:02:37.520 --> 00:02:40.360
+Então, a gente precisa entender como que a gente faz
+
+42
+00:02:40.360 --> 00:02:43.399
+para calcular a diferença entre essas duas funções.
+
+43
+00:02:43.399 --> 00:02:47.160
+E uma coisa muito importante na matemática, na teoria de probabilidade,
+
+44
+00:02:47.160 --> 00:02:52.399
+que é a gente consegue calcular a diferença entre duas distribuições de probabilidades,
+
+45
+00:02:52.399 --> 00:02:57.399
+porque é o que isso aqui é, usando o conceito de cross entropy.
+
+46
+00:02:57.399 --> 00:03:03.240
+Existe esse método matemático, essa fórmula que a gente vai aplicar dentro dessa função
+
+47
+00:03:03.240 --> 00:03:06.679
+e ele vai nos dar um número que representa o quão diferente,
+
+48
+00:03:06.679 --> 00:03:10.199
+o quão distinta são essas duas funções de probabilidades.
+
+49
+00:03:10.279 --> 00:03:14.479
+E essa distinção vai ser utilizada pelo nosso modelo,
+
+50
+00:03:14.479 --> 00:03:19.960
+utilizando o gradient descent, para poder atualizar os parâmetros θ aqui em cima
+
+51
+00:03:19.960 --> 00:03:24.160
+e a gente conseguir convergir para esse modelo aqui no final.
+
+52
+00:03:24.160 --> 00:03:28.559
+Na próxima aula, eu vou começar explicando um pouco do conceito de entropia,
+
+53
+00:03:28.559 --> 00:03:29.880
+o que é uma entropia.
+
+54
+00:03:29.880 --> 00:03:34.960
+E reparem, ele não necessariamente vai se aplicar só ao conceito de SOP MAX.
+
+55
+00:03:34.960 --> 00:03:38.960
+Eu vou sair um pouquinho dessa discussão, a gente vai discutir entropia por fora.
+
+56
+00:03:38.960 --> 00:03:42.960
+Depois eu vou ensinar como que ela se adequa ao conceito de cross entropia
+
+57
+00:03:42.960 --> 00:03:45.800
+e como isso é utilizado para treinar o modelo de SOP MAX.
+
+58
+00:03:45.800 --> 00:03:48.399
+Então, a próxima aula de novo, prestem bastante atenção,
+
+59
+00:03:48.399 --> 00:03:51.960
+porque é uma das mais importantes que a gente tem ao longo desse curso aqui.
+

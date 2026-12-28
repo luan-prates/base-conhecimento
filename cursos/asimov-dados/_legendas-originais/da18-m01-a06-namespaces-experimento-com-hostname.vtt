@@ -1,0 +1,286 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.860
+Olá, muito bem-vindos novamente a nossa aula e agora vamos falar de namespace, mas
+
+2
+00:00:04.860 --> 00:00:10.480
+antes eu queria completar uma coisinha da aula passada de cgroups. Para parar os
+
+3
+00:00:10.480 --> 00:00:15.120
+processos, você pode fechar as abas normalmente, ou então dar o CTRL-C
+
+4
+00:00:15.120 --> 00:00:20.639
+Eu tinha esquecido de dizer como parar os processos. E para deletar os grupos você
+
+5
+00:00:20.639 --> 00:00:30.200
+vai fazer o comando sudo cg delete cpu 2.0 e o nome do grupo
+
+6
+00:00:30.200 --> 00:00:40.919
+grupo 1, aliás, bota a senha, foi o primeiro grupo e depois o grupo 2
+
+7
+00:00:40.919 --> 00:00:45.959
+foi o segundo grupo. Os grupos eles são deletados quando você reinicia, então se
+
+8
+00:00:45.959 --> 00:00:53.040
+você fechou a janela e reiniciou, eles não ficam permanentemente, então é só
+
+9
+00:00:53.040 --> 00:00:56.959
+para completar o que ocorreu na aula passada. Então nesse novo experimento eu
+
+10
+00:00:56.959 --> 00:01:02.520
+vou fazer o seguinte, fechar todas as abas aqui, fechar esse terminal, vou abrir
+
+11
+00:01:02.520 --> 00:01:08.360
+outro terminal e basicamente o que a gente vai fazer é o seguinte, a gente vai
+
+12
+00:01:08.360 --> 00:01:14.839
+criar dois namespaces e verificar a diferença entre eles de acordo com uma
+
+13
+00:01:14.839 --> 00:01:20.160
+coisa bem específica. Bom, primeiro, o que é que o namespace faz? Ele isola a
+
+14
+00:01:20.160 --> 00:01:24.000
+visão que um processo tem de algum recurso da máquina. O que a gente vai
+
+15
+00:01:24.000 --> 00:01:30.680
+tentar isolar vai ser o nome da máquina, o hostname. Por exemplo, o hostname da
+
+16
+00:01:30.680 --> 00:01:38.239
+máquina atualmente é daniel virtualbox e o objetivo aqui é a gente criar dois
+
+17
+00:01:38.239 --> 00:01:42.400
+namespaces e dar nomes de hosts diferentes e ver que tem esse isolamento
+
+18
+00:01:42.800 --> 00:01:49.160
+dessa visão desse nome de host. Então vamos lá, vamos pegar essa aba aqui e
+
+19
+00:01:49.160 --> 00:01:54.959
+chamar de host, que vai ser o que eu não vou modificar, não vou colocar nome
+
+20
+00:01:54.959 --> 00:02:02.800
+space nenhum aqui, uma nova aba que eu vou fazer os comandos referentes ao namespace 1
+
+21
+00:02:02.800 --> 00:02:11.279
+e uma nova aba que eu vou botar os comandos referentes ao namespace 2.
+
+22
+00:02:11.279 --> 00:02:16.679
+Então vamos para o comando que se refere ao primeiro namespace. Então o comando para a
+
+23
+00:02:16.679 --> 00:02:22.559
+gente criar um novo namespace é o unshare. Aí o tipo de namespace que vai ser
+
+24
+00:02:22.559 --> 00:02:27.800
+criado vai ser um UTS. O namespace UTS, a gente tem uma tabelinha, se não me engano, na
+
+25
+00:02:27.800 --> 00:02:33.240
+postila, ele tem a ver com o nome do host. É uma das coisas que ele limita a visão
+
+26
+00:02:33.240 --> 00:02:39.919
+nesse namespace. Aí ele cria um processo bash dentro desse namespace com o
+
+27
+00:02:39.919 --> 00:02:47.759
+comando, lembra da aula de cgroups, com os comandos hostname e execbash
+
+28
+00:02:47.759 --> 00:02:52.679
+de novo. Então o que ele vai fazer? O que o comando hostname faz? Ele muda o nome
+
+29
+00:02:52.679 --> 00:02:59.880
+de um host, então de uma máquina. Então no caso ele vai mudar o nome desse host
+
+30
+00:02:59.880 --> 00:03:05.960
+para namespace 1 e vai executar o bash de novo. Então esse bash vai enxergar o
+
+31
+00:03:05.960 --> 00:03:13.160
+nome desse host como sendo namespace 1. Então vou executar, ok, então eu estou
+
+32
+00:03:13.160 --> 00:03:18.279
+dentro desse namespace e ele já está dizendo aqui, porque o nome do host
+
+33
+00:03:18.279 --> 00:03:24.240
+ele é antes do arroba no prompt, é namespace 1. E se eu digitar só hostname
+
+34
+00:03:24.240 --> 00:03:29.960
+sem nenhuma letra depois, ele vai dar o nome desse host, namespace 1.
+
+35
+00:03:29.960 --> 00:03:36.279
+Eu vou fazer a mesma coisa para o segundo, só botar aqui para namespace 2.
+
+36
+00:03:36.600 --> 00:03:44.559
+Eu vou verificar agora o nome desse host. Então está na namespace 2, então lá no
+
+37
+00:03:44.559 --> 00:03:49.559
+namespace 1 continua sendo namespace 1 e lá em host continua sendo danielvirtualbox.
+
+38
+00:03:49.559 --> 00:03:55.240
+Então eu tenho três processos agora, três bashes que enxergam, porque
+
+39
+00:03:55.279 --> 00:04:02.440
+eles estão em namespaces diferentes, eles enxergam o nome da máquina, o hostname,
+
+40
+00:04:02.440 --> 00:04:07.279
+como sendo diferentes e isso não seria possível antes do namespace, antes de
+
+41
+00:04:07.279 --> 00:04:11.960
+existir essa funcionalidade do kernel, que foi introduzida e possibilitou a
+
+42
+00:04:11.960 --> 00:04:18.279
+criação então de containers. Então não só isso está isolado por namespace,
+
+43
+00:04:18.279 --> 00:04:23.200
+tem outros tipos de isolamento, mas se dá uma ideia que algo embutido só no kernel
+
+44
+00:04:23.200 --> 00:04:27.320
+do linux, não tem lá no windows ou outros sistemas operacionais, é só para
+
+45
+00:04:27.320 --> 00:04:33.160
+linux, que isola certos recursos a nível de processo. Não são vários processos
+
+46
+00:04:33.160 --> 00:04:37.679
+que estão enxergando isso, é só um processo. No caso que processo está enxergando isso?
+
+47
+00:04:37.679 --> 00:04:43.320
+O bash de cada namespace desses, tanto que o bash está enxergando o nome do host
+
+48
+00:04:43.320 --> 00:04:50.519
+aqui, namespace 2 e namespace 1 e nesse aqui ainda é danielvirtualbox.
+
+49
+00:04:50.519 --> 00:04:55.040
+Então tem esse isolamento. Então o docker erga esse isolamento, ele usa
+
+50
+00:04:55.040 --> 00:04:59.959
+namespaces e assim você pode ter, por exemplo, uma máquina de verdade, um pc de
+
+51
+00:04:59.959 --> 00:05:04.480
+verdade que se chama danielvirtualbox e dentro do docker ele tem um nome
+
+52
+00:05:04.480 --> 00:05:08.079
+completamente diferente, por exemplo, meu servidor, então meu servidor de banco de
+
+53
+00:05:08.079 --> 00:05:12.559
+dados e por aí vai. E tem outros recursos é claro que esse isolamento
+
+54
+00:05:12.559 --> 00:05:18.760
+proporciona, uma visão diferente para recursos no sistema, por processo,
+
+55
+00:05:19.399 --> 00:05:23.920
+o que é interessante, é diferente da máquina virtual, que o isolamento não é
+
+56
+00:05:23.920 --> 00:05:28.079
+por processo, é isolamento de uma máquina inteira, então tem que ter um outro kernel,
+
+57
+00:05:28.079 --> 00:05:31.200
+um monte de processos para ter esse isolamento e aqui o isolamento por
+
+58
+00:05:31.200 --> 00:05:34.399
+processo, é um isolamento muito mais leve, tá certo?
+
+59
+00:05:34.399 --> 00:05:40.600
+Então aí você tem uma revisão geral usando cgroups e usando namespaces como
+
+60
+00:05:40.600 --> 00:05:48.119
+o docker utiliza essas ferramentas do kernel, do núcleo do linux para isolar
+
+61
+00:05:48.119 --> 00:05:53.480
+processos e esses processos pensam que estão em outra máquina, eles não têm uma
+
+62
+00:05:53.480 --> 00:05:58.119
+consciência de que eles estão em uma máquina diferente e
+
+63
+00:05:58.119 --> 00:06:03.239
+esse isolamento pode ser replicado em outros lugares e é interessante porque
+
+64
+00:06:03.239 --> 00:06:07.399
+você pode no seu ambiente de desenvolvimento ter esse isolamento de
+
+65
+00:06:07.399 --> 00:06:13.320
+uma maneira, uma maneira x e no ambiente de produção esse mesmo isolamento da
+
+66
+00:06:13.320 --> 00:06:20.320
+mesma maneira, ou seja, você consegue um ambiente isolado e repetido, um
+
+67
+00:06:20.320 --> 00:06:26.119
+ambiente que pode ser imitado em outro lugar, isso garante um desenvolvimento
+
+68
+00:06:26.119 --> 00:06:32.799
+muito mais fluido, tá bom? Então a gente fica aí e nas próximas aulas a gente vai ver na
+
+69
+00:06:32.799 --> 00:06:40.359
+prática agora como o docker funciona com mais comandos e mais features que o
+
+70
+00:06:40.359 --> 00:06:45.320
+docker tem que a gente não viu aqui nessa parte de cgroups e de namespaces
+
+71
+00:06:45.320 --> 00:06:48.440
+até a próxima aula
+

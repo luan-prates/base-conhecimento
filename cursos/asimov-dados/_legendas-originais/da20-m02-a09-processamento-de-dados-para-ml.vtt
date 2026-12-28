@@ -1,0 +1,382 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:09.920
+Então, agora que eu revisei com vocês os conceitos de Machine Learning, como vai se dar a estratégia de treinamento dos nossos dados e aquele conceito de função custo,
+
+2
+00:00:09.920 --> 00:00:17.440
+que lembrem, a função custo vai ser usado para o modelo internamente se otimizar e para a gente também conseguir visualizar o desempenho dele.
+
+3
+00:00:17.440 --> 00:00:24.400
+Então, agora que a gente passou por tudo isso, a gente vai começar a preparar os dados para o modelo de Machine Learning e a treinar os modelos em si.
+
+4
+00:00:24.800 --> 00:00:37.520
+Para isso, a gente vai utilizar a biblioteca sklearn. Vocês podem instalar ela, caso queiram, abram o terminal e digitem pip3 ou pip install scikit-learn, se vocês não tiverem.
+
+5
+00:00:37.520 --> 00:00:48.400
+Mas para testar, se vocês têm, basta simplesmente importar ela aqui, que ela vai ter uma série de funções auxiliares, ela vai ter muitos modelos de Machine Learning já desenhados ali dentro,
+
+6
+00:00:48.400 --> 00:00:55.360
+com a matemática adequada para fazer o treinamento deles. Então, a gente não precisa se preocupar com isso no primeiro momento.
+
+7
+00:00:55.360 --> 00:01:05.040
+Essa biblioteca vai ser muito útil e é muito útil ainda hoje para muitos cientistas de dados, para mim também, no meu dia a dia quando eu trabalho com Machine Learning.
+
+8
+00:01:05.040 --> 00:01:11.520
+Então, o que eu vou começar agora? Essa aqui é a nossa base de dados que vai ser utilizado para fazer o nosso treinamento.
+
+9
+00:01:11.520 --> 00:01:22.640
+Lembrem, ela tem sete mil linhas, tem sete mil apartamentos aqui. A gente quer prever preço, então o preço aqui vai ser o nosso Y e tudo isso aqui vai ser o nosso X, as nossas features.
+
+10
+00:01:22.640 --> 00:01:31.520
+O que a gente precisa fazer para preparar esse dado? Na verdade, todos os dados aqui estão bem tranquilos, eles estão bem bons, eu acho que a gente já pode fazer boas predições com isso,
+
+11
+00:01:31.520 --> 00:01:39.520
+a não ser esses três aqui, distrito, negotiation type e property type, que eles vão requerir que a gente faça algum tipo de trabalho em cima.
+
+12
+00:01:39.520 --> 00:01:47.520
+Vamos começar com esses dois aqui, negotiation type e property type. Esses dois caras, eles, todos os valores, todos os apartamentos dessa base de dados,
+
+13
+00:01:47.520 --> 00:01:55.840
+eles são do tipo apartamento e estão para alugar. Ou seja, eles não vão ajudar o meu modelo a ficar mais inteligente se eu passar essa informação para ele,
+
+14
+00:01:55.840 --> 00:02:04.080
+porque ele já tem tudo ali, todos eles são apartamento, todos eles são aluguel. Para o modelo conseguir fazer alguma distinção entre os apartamentos,
+
+15
+00:02:04.080 --> 00:02:09.600
+ele precisa que essas variáveis difiram em algum momento para que ele consiga fazer algum tipo de seleção ou não.
+
+16
+00:02:09.600 --> 00:02:17.200
+Então, essas duas features, quando têm o mesmo valor, elas são inúteis e eu posso descartar antes de treinar o modelo.
+
+17
+00:02:17.200 --> 00:02:26.800
+Quanto menos feature inútil eu passar para o meu modelo, melhor. Então, eu vou criar aqui uma variável chamada dfCleaner e eu vou usar o método do dfRent.drop
+
+18
+00:02:26.800 --> 00:02:34.720
+e vou dropar essas duas colunas. Agora, se eu visualizar como é que ficou os meus dados, ele já não tem mais ela. Então, eu posso seguir trabalhando nela.
+
+19
+00:02:34.720 --> 00:02:43.200
+Próximo é a variável distrito. Essa aqui é um pouquinho mais complexa, porque ela é uma variável que a gente chama de variável categórica e ela está do tipo string,
+
+20
+00:02:43.200 --> 00:02:51.680
+ela tem texto aqui. Nem todos os modelos de machine learning conseguem lidar com variáveis de texto assim, a maioria delas preferem que a gente tenha uma variável numérica.
+
+21
+00:02:51.840 --> 00:02:59.920
+Então, tem duas formas da gente conseguir transformar essas variáveis categóricas em numéricas e eu vou discutir com vocês cada uma delas agora.
+
+22
+00:02:59.920 --> 00:03:09.760
+O primeiro método deles é chamado de original encoder. Então, a gente vai criar um número para cada bairro e substituir nas strings pelo número associado.
+
+23
+00:03:09.760 --> 00:03:17.520
+E o scikit-learn tem uma forma muito fácil de a gente criar isso. A gente vem aqui e digita fromsklearn.preprocessing.
+
+24
+00:03:17.600 --> 00:03:26.000
+A gente vai acessar o módulo interno do scikit-learn de pré-processamento. Existem várias bibliotecas e vários módulos internos do scikit-learn,
+
+25
+00:03:26.000 --> 00:03:33.280
+tanto com ferramentas quanto com modelos de machine learning. Essa aqui especificamente está dentro do pré-processamento,
+
+26
+00:03:33.280 --> 00:03:38.240
+porque ele faz parte de um processamento que a gente executar a priori antes de sair executando e treinando modelos.
+
+27
+00:03:38.240 --> 00:03:49.760
+E eu vou importar o que a gente chama de original encoder. O original encoder é justamente isso, ele vai criar um número para cada um dessas e a gente vai conseguir substituir ele lá.
+
+28
+00:03:49.760 --> 00:03:57.200
+Isso aqui é uma classe, então a gente precisa instanciar essa classe para conseguir utilizar. Então, para isso basta que a gente coloque aqui original encoder,
+
+29
+00:03:57.200 --> 00:04:03.440
+original encoder do lado, abre parênteses e instancia essa classe, cria isso aqui que é um objeto da classe original encoder.
+
+30
+00:04:03.440 --> 00:04:13.360
+Tendo esse cara em mãos, eu vou criar uma variável chamada de strict encoder, que vai ser o original encoder e aí eu vou utilizar a função fit transform.
+
+31
+00:04:13.360 --> 00:04:28.400
+O que essa função faz? Ela vai pegar a minha coluna que eu passar, nesse caso eu vou passar a coluna strict, ele vai analisar ela, criar números e vai guardar dentro dessa variável
+
+32
+00:04:28.400 --> 00:04:34.720
+todas essas informações correspondentes ao encodamento original que ele fez dessa coluna.
+
+33
+00:04:34.720 --> 00:04:47.200
+Então, eu vou executar isso aqui, ele vai fazer a operação dele, aqui eu errei, é encoder, aqui tem mais um errinho, ele esperava, aqui é importante que eu passe um data frame.
+
+34
+00:04:47.200 --> 00:04:54.400
+Então, tem uma forma bem fácil de criar um data frame quando a gente faz uma seleção dessas, que é abrir colchetes e passar uma lista com apenas um valor dentro.
+
+35
+00:04:55.360 --> 00:05:07.520
+E agora, vocês reparem que ele fez uma substituição e ele colocou um número para cada um deles, então o Arthur Alvin aqui é 3, o Brooklyn São Paulo é 9 e cada um deles foi substituído por um deles.
+
+36
+00:05:07.520 --> 00:05:14.080
+Eu poderia simplesmente vir aqui agora, se eu quisesse utilizar esse método e trocar esses números aqui dentro.
+
+37
+00:05:14.080 --> 00:05:21.040
+Por que eu acho que esse original encoder não é a melhor forma da gente lidar com esses dados de distrito nesse momento?
+
+38
+00:05:21.040 --> 00:05:25.200
+A gente pode até testar esse método, só que o que vai acontecer?
+
+39
+00:05:25.200 --> 00:05:35.520
+Como a gente tem aqui, acho que mais de 90 bairros em São Paulo, o nosso modelo ele pode, na hora do treinamento, ele pode se confundir e querer achar,
+
+40
+00:05:35.520 --> 00:05:45.200
+querer entender que essa quantidade de números tem alguma ordem de magnitude, quando na verdade não tem, os números por si só não indicam nada, eles são só referências para alguma coisa.
+
+41
+00:05:45.200 --> 00:05:49.280
+Isso pode confundir o modelo, ele pode não ver valor em entender aquela variável.
+
+42
+00:05:49.680 --> 00:06:00.160
+Então, esse tipo de forma aqui de fazer um original encoder, eu gosto de utilizar quando a gente tem poucas classes, eu vou ter uma, duas, três classes.
+
+43
+00:06:00.160 --> 00:06:11.440
+Dependendo do modelo que a gente for utilizar, ele até consegue compreender melhor que as três classes, na verdade, esses números, eles não têm a ideia de a gente passar alguma dimensão, dimensoração,
+
+44
+00:06:11.440 --> 00:06:18.320
+e sim que é alguma classe em específico, como é o caso, por exemplo, aqui, a gente tem elevador 0 e 1, por exemplo.
+
+45
+00:06:18.560 --> 00:06:20.880
+Se ele é ou não é mobiliado, 0 e 1.
+
+46
+00:06:20.880 --> 00:06:26.000
+Quando tem poucas classes, os modelos conseguem se virar bem, quando tem muitas, ele já se perde.
+
+47
+00:06:26.000 --> 00:06:33.520
+Então, é para isso que a outra forma que eu gosto de trabalhar, e eu acho melhor para esse problema, é o que a gente chama de One-Hot Encoding.
+
+48
+00:06:33.520 --> 00:06:36.000
+O que significa One-Hot Encoding?
+
+49
+00:06:36.160 --> 00:06:49.120
+A gente vai fazer um encodamento, onde a gente vai criar uma coluna para cada bairro, e a gente vai colocar 1 e 0 quando aquele apartamento pertencer àquela coluna.
+
+50
+00:06:49.120 --> 00:06:59.760
+Então, em vez de agora a gente ter um distrito, a gente vai criar outras 80, 90 colunas para o lado, e todos os valores que forem, todos os bairros que forem, por exemplo, Arthur Alvin,
+
+51
+00:06:59.760 --> 00:07:03.760
+na coluna Arthur Alvin vai ser marcado 1 e do restante 0.
+
+52
+00:07:03.920 --> 00:07:05.200
+Qual que é a diferença?
+
+53
+00:07:05.200 --> 00:07:11.360
+Para cada novo bairro que for criado, a gente vai ter apenas duas classes, ou é ou não é daquele bairro.
+
+54
+00:07:11.360 --> 00:07:15.440
+Isso é uma estratégia muito boa quando a gente lida justamente com esse tipo de problema.
+
+55
+00:07:15.440 --> 00:07:23.440
+Eu tenho classes, com muitas possibilidades de classes, mas ainda assim são classes, e a gente marca ali, é desse bairro, não é desse bairro.
+
+56
+00:07:23.440 --> 00:07:27.920
+E aí os modelos conseguem entender um pouquinho melhor o que fazer com cada situação.
+
+57
+00:07:27.920 --> 00:07:30.240
+Então, como é que a gente faz isso no Scikit Learn?
+
+58
+00:07:30.240 --> 00:07:36.480
+Eu vou acessar de novo aqui o Scikit Learn.preprocessing, só que dessa vez eu puxo a classe OneHotEncoder.
+
+59
+00:07:36.480 --> 00:07:44.400
+Eu criei aqui uma variável que eu chamei de HousingCategoryOneHot, vou usar o nosso CatEncoder,
+
+60
+00:07:44.400 --> 00:07:48.400
+dar um FitTransform e passar a mesma classe que eu passei aqui em cima.
+
+61
+00:07:48.400 --> 00:07:54.160
+Quando eu executar isso aqui, ele está dito que isso aqui é uma classe do tipo SparseMetrics.
+
+62
+00:07:54.240 --> 00:08:00.480
+SparseMetrics, como vocês devem imaginar agora, ele é uma matriz bem grande, cheia de zeros.
+
+63
+00:08:00.480 --> 00:08:06.000
+Tem muito zero no meio, tem alguns uns, eventualmente, quando aquele apartamento pertencer,
+
+64
+00:08:06.000 --> 00:08:11.200
+mas na grande maioria o apartamento só pertence a um imóvel e do restante todos os outros pertencem a alguns outros.
+
+65
+00:08:11.200 --> 00:08:13.920
+Então, é uma matriz muito grande com muitos zeros.
+
+66
+00:08:13.920 --> 00:08:19.840
+Então, existe uma forma computacional de representar essa matriz mais eficiente,
+
+67
+00:08:19.840 --> 00:08:23.840
+porque em vez de fazer uma matriz muito grande guardando informações de zero em um,
+
+68
+00:08:23.840 --> 00:08:29.600
+a representação computacional matriz esparsa, ele só guarda onde tem um e ele deleta o resto.
+
+69
+00:08:29.600 --> 00:08:31.840
+Então, economiza muito a memória RAM.
+
+70
+00:08:31.840 --> 00:08:37.280
+É só uma técnica para economizar a memória RAM, não é importante vocês entenderem nessa etapa aqui do processo,
+
+71
+00:08:37.280 --> 00:08:41.840
+mas a gente pode visualizar ele pegando essa nossa matriz esparsa e dando o seu array.
+
+72
+00:08:41.840 --> 00:08:45.520
+Como vocês podem ver, aqui a gente tem muito zero, porque nesses primeiros valores,
+
+73
+00:08:45.520 --> 00:08:51.360
+nenhum deles pertence ao bairro correspondente, mas cada coluna que corresponde a um bairro
+
+74
+00:08:51.360 --> 00:08:53.840
+e cada linha corresponde a um apartamento.
+
+75
+00:08:53.840 --> 00:08:57.360
+E quando o apartamento for daquele bairro, o valor vai ser um.
+
+76
+00:08:57.360 --> 00:08:59.040
+É isso que essa função faz.
+
+77
+00:08:59.040 --> 00:09:01.520
+Então, esse é o conceito do on-route encoder.
+
+78
+00:09:01.520 --> 00:09:04.240
+A gente precisaria pegar esses valores aqui,
+
+79
+00:09:04.240 --> 00:09:08.480
+fazer uma operaçãozinha em pandas e jogar ele no pandas, colocar as colunas adequadas,
+
+80
+00:09:08.480 --> 00:09:14.480
+mas eu particularmente acho que a forma mais fácil de se fazer isso é usando a função do próprio pandas,
+
+81
+00:09:14.480 --> 00:09:20.000
+que é o pandas.getDummies, que é exatamente a mesma coisa, exatamente a mesma lógica.
+
+82
+00:09:20.080 --> 00:09:23.680
+Eu vou passar aqui para ele, ele vai me retornar um data frame.
+
+83
+00:09:23.680 --> 00:09:26.480
+E aí, reparem aqui, o on-route é exatamente isso.
+
+84
+00:09:26.480 --> 00:09:29.360
+Ele colocou as colunas aqui, os bairros, e um quando...
+
+85
+00:09:29.360 --> 00:09:30.960
+Lembra que aqui tinha o Arthur Alvin?
+
+86
+00:09:30.960 --> 00:09:34.480
+Ele colocou um aqui, Arthur Alvin, nesses apartamentos.
+
+87
+00:09:34.480 --> 00:09:35.440
+E aí, o que eu faço?
+
+88
+00:09:35.440 --> 00:09:37.680
+Esse data frame novo aqui, que foi o on-route,
+
+89
+00:09:37.680 --> 00:09:42.800
+eu vou jogar fora o distrito no Cleaner e vou juntar com o meu on-route.
+
+90
+00:09:42.800 --> 00:09:47.200
+E agora eu tenho o meu novo data frame de dados contendo preço, condomínio,
+
+91
+00:09:47.280 --> 00:09:51.600
+e agora eu tenho outras centenas de colunas aqui contendo essas informações.
+
+92
+00:09:51.600 --> 00:09:53.360
+Então, é isso que a gente vai utilizar.
+
+93
+00:09:53.360 --> 00:09:57.280
+A partir daqui, nossos dados estão processados para que a gente possa rodar
+
+94
+00:09:57.280 --> 00:09:59.760
+e testar alguns modelos de Machine Learning.
+
+95
+00:10:00.000 --> 00:10:05.000
+Acesse o curso em www.asimovacademy.com
+

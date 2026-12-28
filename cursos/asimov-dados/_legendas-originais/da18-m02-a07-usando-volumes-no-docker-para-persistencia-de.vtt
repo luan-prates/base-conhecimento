@@ -1,0 +1,238 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:07.280
+Olá, muito bem-vindos novamente a nossa aula e agora vamos trabalhar com a questão de persistência de dados no docker.
+
+2
+00:00:07.280 --> 00:00:15.440
+Lembrando, quando você cria um container a partir de uma imagem, o container é efêmero, quer dizer, ele não dura.
+
+3
+00:00:15.440 --> 00:00:20.959
+Depois que você para de executar o container, os dados são normalmente apagados.
+
+4
+00:00:21.040 --> 00:00:35.599
+É claro que quando o container é criado, ou seja, a imagem com aqueles layers, aquelas camadas de somente leitura, se transformam em um container, o container cria uma camada de escrita.
+
+5
+00:00:35.599 --> 00:00:40.320
+Mas essa camada de escrita só dura enquanto o container está rodando.
+
+6
+00:00:40.320 --> 00:00:47.439
+Então você pode lá salvar arquivos dentro do container, fazer modificações, mas depois que o container para, esses dados vão ser perdidos.
+
+7
+00:00:47.520 --> 00:00:52.560
+Então você precisa de uma maneira de persistência. Essa maneira de persistência do docker é chamada volumes.
+
+8
+00:00:52.560 --> 00:01:03.599
+Aí a gente vai fazer uma maneira aqui de utilizar os volumes, que é você vai montar um diretório do seu sistema de arquivos para que esse diretório seja acessado dentro do container.
+
+9
+00:01:03.599 --> 00:01:13.360
+Não necessariamente precisa ser o mesmo diretório dentro do container, pode ser um diretório diferente como a gente vai ver, mas de forma que eles compartilham os arquivos que estão dentro daquele diretório.
+
+10
+00:01:13.360 --> 00:01:23.919
+E esse compartilhamento faz com que se o container for finalizado, como a sua máquina ainda está funcionando, aqueles arquivos que foram salvos no diretório compartilhado vão estar presentes.
+
+11
+00:01:23.919 --> 00:01:32.400
+É muito parecido com o que a gente fez no curso de Linux em máquinas virtuais, quando a gente fez compartilhamento de diretórios, usando o adicional de convidados no VirtualBox.
+
+12
+00:01:32.400 --> 00:01:37.839
+Só que aqui, no caso, vai ser o compartilhamento do container com a máquina host.
+
+13
+00:01:37.919 --> 00:01:46.160
+Tá, ok. Então a primeira coisa que a gente vai garantir é que o diretório que a gente quer exista. No caso, o diretório já existe para mim, que é o diretório downloads.
+
+14
+00:01:46.160 --> 00:01:55.120
+Mas vamos supor que eu não tivesse o diretório. Ah, é re-medir, tá? Re-medir para diretório vazio. Eu já sei que ele está vazio.
+
+15
+00:01:56.239 --> 00:02:06.239
+Então, ele não está aqui mais, então eu poderia fazer mkdir, né? Downloads. Downloads. Ok.
+
+16
+00:02:06.959 --> 00:02:15.440
+Pode ser mkdir-pdownloads também, a mesma coisa. O "-p", só força se ele já existir. Por exemplo, agora ele existe, né? Está aqui.
+
+17
+00:02:15.440 --> 00:02:26.479
+É... Acho que na pochila eu botei mkdir-pdownloads. Downloads. Porque se ele já existir, ele não vai reclamar, tá?
+
+18
+00:02:26.479 --> 00:02:35.119
+Agora, se você tentar escrever mkdir-pdownloads sem o "-p", ele reclama que o diretório já existe, tá?
+
+19
+00:02:35.199 --> 00:02:42.000
+Então, é por isso que dá uma pochila até o "-p". Ok. Então, onde a gente vai salvar? No host está ok.
+
+20
+00:02:42.000 --> 00:02:51.600
+Agora, a gente tem que fazer a ligação no container, né? Para a gente rodar o container de um diretório dentro do container e fora, que é no host, né?
+
+21
+00:02:51.600 --> 00:03:00.080
+A gente tem que saber se o diretório no container existe. O diretório que a gente garante que existe nas distribuições Linux é o diretório mnt.
+
+22
+00:03:00.160 --> 00:03:06.639
+E quando a gente viu o sistema de arquivos do container do alpine0, né? Que foi a imagem que a gente criou.
+
+23
+00:03:06.639 --> 00:03:14.479
+Aí, a gente depois exportou o container dela no sistema de arquivos e viu lá. A gente viu que tem esse diretório mnt. Então, vamos utilizar esse diretório.
+
+24
+00:03:14.479 --> 00:03:21.199
+Vou limpar aqui a tela. Já tem o diretório downloads no host. Primeiro, vamos ver as imagens que eu tenho.
+
+25
+00:03:21.199 --> 00:03:39.039
+Então, já está aí o alpine0. Ok. Então, vou fazer docker run "-rm", para que depois que o container terminar, ele não seja salvo, para não aparecer naquela lista de containers, para não ficar sujando um monte de containers aqui na minha máquina, tá?
+
+26
+00:03:39.039 --> 00:03:45.759
+Aí, agora eu vou montar o volume. Então, vai ser "-v", a pasta na minha máquina.
+
+27
+00:03:45.759 --> 00:03:55.360
+Onde eu vou salvar os dados, eu poderia colocar "-home", "-daniel", "-downloads", tá?
+
+28
+00:03:55.360 --> 00:04:06.720
+Mas, para funcionar na sua máquina e ser mais portável, eu vou botar "-home", desculpe, é dólar, né? São de dólar, de moeda, "-home", que significa a sua pasta.
+
+29
+00:04:06.720 --> 00:04:16.640
+"-home", se for, por exemplo, se eu não for José, vai ser "-home", "-José". Se for, no meu caso, Daniel, né? "-home", "-daniel". Ok.
+
+30
+00:04:16.640 --> 00:04:24.720
+Aí, depois, dentro da sua pasta home, tem a pasta downloads, que você criou. E aí, isso aqui é fora, né? É no host.
+
+31
+00:04:24.720 --> 00:04:35.359
+Agora, dentro do container, vai ter a pasta "-mnt", que vai ser a pasta que a gente sabe que existe dentro do container, quando ele é criado.
+
+32
+00:04:35.359 --> 00:04:42.160
+Aí, depois, a gente passa a imagem, alpine0, para dizer que, olha, esse container eu vou criar a partir dessa imagem.
+
+33
+00:04:42.160 --> 00:04:49.760
+E, agora, o comando que eu quero que execute nesse container. Eu vou colar o comando, porque ele tem uma URL, ele é muito longo, tá?
+
+34
+00:04:49.760 --> 00:04:57.119
+Mas, eu vou explicar passo a passo o que está acontecendo. Vou apertar aqui o meu Ctrl-Shift-V e colar. Vamos lá, vamos ver depois do alpine0 o que acontece.
+
+35
+00:04:57.119 --> 00:05:07.040
+A partir desse momento, se eu não fizesse nada, não botasse nenhum comando depois da palavra alpine0, o container ia utilizar o comando curl como padrão.
+
+36
+00:05:07.040 --> 00:05:13.600
+Então, eu vou passar um comando para ele. Vou passar o comando sh, que é o shell, é o equivalente ao bash, só que é mais simples.
+
+37
+00:05:13.600 --> 00:05:22.959
+Vou passar o parâmetro "-c", para esse shell, que diz que, entre aspas, eu posso botar um comando que eu quero que execute.
+
+38
+00:05:22.959 --> 00:05:31.679
+Então, o comando mais complexo, eu preferi fazer o comando na mão, o curl, que é o programa que eu sei que existe, que está no meu container.
+
+39
+00:05:31.679 --> 00:05:44.079
+Eu vou colocar o arquivo de saída do curl com parâmetro "-o", dentro do diretório mnt, que é o diretório compartilhado, que está montando o volume a partir dele.
+
+40
+00:05:44.079 --> 00:05:53.600
+Vou salvar como arquivo simple, .txt, e aqui é o url. Então, o curl precisa disso, um url e um arquivo para salvar.
+
+41
+00:05:53.600 --> 00:05:57.200
+Se não tiver um arquivo para salvar, ele vai botar na tela, mas eu não quero que faça isso.
+
+42
+00:05:57.200 --> 00:06:01.119
+Aí, termina depois do url com aspas duplas.
+
+43
+00:06:01.119 --> 00:06:04.720
+Ok, entenderam o comando, vamos executar.
+
+44
+00:06:04.720 --> 00:06:07.920
+O curl bota uma mensagem que ele terminou de fazer o download.
+
+45
+00:06:07.920 --> 00:06:24.160
+Se eu fizer docker ps, não tem nenhum container rodando, docker ps "-a", diz que nosso container não saiu faz nada, porque eu botei o "-rm", ele foi removido, lembra?
+
+46
+00:06:24.160 --> 00:06:31.600
+Eu gravei o vídeo anterior com esse container aqui, por isso que está 22 minutos atrás, mas não, esse aqui não é o nosso container, tá?
+
+47
+00:06:31.600 --> 00:06:34.959
+O nosso container foi removido, porque eu botei o "-rm".
+
+48
+00:06:34.959 --> 00:06:38.160
+Se eu não botar, ele apareceria nessa lista. Beleza, eu tinha esquecido disso.
+
+49
+00:06:38.160 --> 00:06:42.959
+Então, vamos olhar agora se o nosso arquivo está lá, a persistência está ocorrendo.
+
+50
+00:06:42.959 --> 00:06:55.920
+ls, downloads, apareceu o arquivo, vamos utilizar o comando cat para verificar o conteúdo do arquivo, que é aquela url que eu mostrei na aula passada, não lembro qual foi a aula exata, mas a aula anterior.
+
+51
+00:06:55.920 --> 00:06:59.359
+E está ok, está aqui o conteúdo do arquivo.
+
+52
+00:06:59.440 --> 00:07:08.640
+Então, com isso, por exemplo, a gente pode usar alguma imagem que tem um Python instalado, que vai ser em outra aula, a gente vai chegar lá, eu sei que você está com vontade de chegar lá, mas a gente vai chegar lá.
+
+53
+00:07:08.640 --> 00:07:18.399
+A gente pode ter uma imagem que tem um Python, e eu posso, com esse volume, acessar o script Python, e o script Python também pode ter uma saída em arquivo.
+
+54
+00:07:18.399 --> 00:07:26.720
+Isso é interessante, porque se eu tiver uma imagem docker, lá no docker hub, e essa imagem tem uma versão do Python que eu não tenho instalado na minha máquina,
+
+55
+00:07:26.720 --> 00:07:30.320
+eu posso testar outras versões do Python, que a gente vai fazer em outra aula, está certo?
+
+56
+00:07:30.320 --> 00:07:46.480
+Então, você entendeu aqui para que serve o volume, ele serve para você compartilhar arquivos, compartilhar dados, ou garantir persistência de dados, porque o container em si é volátil, ele desaparece, ele é efêmero, ele desaparece com o tempo.
+
+57
+00:07:46.480 --> 00:07:50.799
+E os dados não persistem, a não ser que você tenha um volume, está ok?
+
+58
+00:07:50.880 --> 00:07:57.920
+Então, na próxima aula, a gente vai ver, vai explorar uma imagem do Python, finalmente, está certo?
+
+59
+00:07:57.920 --> 00:07:59.359
+Então, até a próxima aula.
+

@@ -1,0 +1,690 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:02.920
+Pessoal, para fechar esse módulo básico aqui do Streamlit,
+
+2
+00:00:02.980 --> 00:00:05.160
+eu quero apresentar para vocês o último componente,
+
+3
+00:00:05.220 --> 00:00:07.220
+que são o caching, que é como a gente lida
+
+4
+00:00:07.280 --> 00:00:09.320
+com o cachamento de informações aqui dentro.
+
+5
+00:00:09.800 --> 00:00:12.320
+Só que para explicar o caching e utilizar, de repente,
+
+6
+00:00:12.380 --> 00:00:14.920
+o caching do browser também, do próprio Streamlit,
+
+7
+00:00:15.260 --> 00:00:17.000
+tem um outro componente que eu preciso explicar,
+
+8
+00:00:17.060 --> 00:00:18.620
+que ia aparecer só no nosso projeto,
+
+9
+00:00:18.680 --> 00:00:21.440
+mas eu decidi trazê-lo para cá, que é o multi-page apps.
+
+10
+00:00:21.500 --> 00:00:23.020
+Como é que a gente constrói um aplicativo
+
+11
+00:00:23.080 --> 00:00:24.400
+que tem múltiplas páginas?
+
+12
+00:00:24.740 --> 00:00:26.760
+Porque entendendo multi-page apps,
+
+13
+00:00:26.820 --> 00:00:29.800
+vocês vão entender como que o cache pode ser super útil
+
+14
+00:00:29.800 --> 00:00:32.140
+para a gente poder compartilhar informações entre abas.
+
+15
+00:00:32.320 --> 00:00:34.480
+Então, vamos lá, vamos voltar para o nosso código aqui.
+
+16
+00:00:34.540 --> 00:00:36.360
+Primeiramente, o que eu vou fazer?
+
+17
+00:00:36.580 --> 00:00:39.320
+Eu vou explicar para vocês como funciona o processo
+
+18
+00:00:39.380 --> 00:00:40.660
+de criar uma aba extra aqui,
+
+19
+00:00:40.720 --> 00:00:42.420
+para que vocês tenham múltiplas possibilidades
+
+20
+00:00:42.480 --> 00:00:44.020
+de navegar nos arquivos de vocês.
+
+21
+00:00:44.580 --> 00:00:46.780
+E aí, obviamente, como qualquer coisa do Streamlit,
+
+22
+00:00:46.840 --> 00:00:48.060
+essa aqui também é muito fácil,
+
+23
+00:00:48.280 --> 00:00:50.080
+basta a gente criar uma pasta pages
+
+24
+00:00:50.840 --> 00:00:52.720
+e a gente colocaria novos arquivos aqui,
+
+25
+00:00:52.780 --> 00:00:54.040
+por exemplo, test.py.
+
+26
+00:00:54.100 --> 00:00:55.980
+Aliás, vamos botar um page2.py.
+
+27
+00:00:57.040 --> 00:00:58.840
+Eu vou importar aqui o Streamlit.
+
+28
+00:00:59.800 --> 00:01:03.800
+SST, e, claro, que é só isso, está feito.
+
+29
+00:01:03.980 --> 00:01:05.640
+A gente já tem aqui duas páginas,
+
+30
+00:01:05.700 --> 00:01:08.880
+ele já diferenciou para a gente aqui Spotify page1.
+
+31
+00:01:09.160 --> 00:01:11.920
+O page2, reparem que ele não tem nada nem aqui
+
+32
+00:01:12.160 --> 00:01:13.360
+e nem no nosso sidebar,
+
+33
+00:01:13.540 --> 00:01:15.280
+só que como agora a gente tem páginas,
+
+34
+00:01:15.340 --> 00:01:16.980
+o sidebar vai ficar sempre aberto,
+
+35
+00:01:17.040 --> 00:01:18.680
+mesmo que a gente não tenha especificado.
+
+36
+00:01:18.980 --> 00:01:22.380
+Então, toda vez que uma página minha especificar sidebar,
+
+37
+00:01:22.440 --> 00:01:25.280
+ele vai começar a colocar abaixo da definição de páginas
+
+38
+00:01:25.580 --> 00:01:28.480
+e vai utilizar a parte central naturalmente.
+
+39
+00:01:29.440 --> 00:01:33.280
+Então, com essa outra página aqui, vocês podem perguntar,
+
+40
+00:01:33.560 --> 00:01:36.040
+mas como é que eu poderia acessar os dados
+
+41
+00:01:36.100 --> 00:01:39.120
+que eu preenchi aqui, eu trabalhei aqui, aqui dentro?
+
+42
+00:01:39.400 --> 00:01:43.400
+E aí que entra a primeira parte da técnica de cache,
+
+43
+00:01:43.680 --> 00:01:46.400
+que eu vou começar com o SessionState.
+
+44
+00:01:46.900 --> 00:01:48.200
+SessionState,
+
+45
+00:01:48.260 --> 00:01:51.320
+toda vez que a gente tem uma aplicação web Streamlit rodando,
+
+46
+00:01:51.720 --> 00:01:55.880
+para cada pessoa que entra nessa aplicação,
+
+47
+00:01:56.160 --> 00:01:58.400
+é gravado para ela um state dela.
+
+48
+00:01:58.480 --> 00:02:00.040
+Que vai guardar todas as informações
+
+49
+00:02:00.100 --> 00:02:02.240
+que são pertinentes ao uso de cada um.
+
+50
+00:02:02.600 --> 00:02:04.040
+Isso aqui é individualizado.
+
+51
+00:02:04.320 --> 00:02:06.760
+Se eu subir a minha aplicação aqui agora, por exemplo,
+
+52
+00:02:06.820 --> 00:02:08.400
+começar a fazer algumas alterações
+
+53
+00:02:08.460 --> 00:02:11.520
+e eu passar esse link aqui para algum colega meu, por exemplo,
+
+54
+00:02:11.580 --> 00:02:13.120
+e ele começar a utilizar lá,
+
+55
+00:02:13.560 --> 00:02:16.200
+o que ele fizer lá não vai interferir na minha aplicação aqui,
+
+56
+00:02:16.260 --> 00:02:18.160
+porque eu estou trabalhando dentro do meu state
+
+57
+00:02:18.240 --> 00:02:19.880
+e ele trabalha dentro do state dele.
+
+58
+00:02:20.320 --> 00:02:22.200
+Como é que a gente trabalha com esses valores?
+
+59
+00:02:22.260 --> 00:02:24.280
+Como é que a gente compartilha dados no state?
+
+60
+00:02:24.600 --> 00:02:27.000
+Eu venho aqui, vamos supor que eu queira compartilhar
+
+61
+00:02:27.000 --> 00:02:28.920
+o DataFrame como um todo, o completo,
+
+62
+00:02:29.440 --> 00:02:32.640
+eu poderia colocar st.SessionState,
+
+63
+00:02:33.600 --> 00:02:36.680
+e isso aqui vai ter uma espécie de dicionário aqui dentro,
+
+64
+00:02:36.740 --> 00:02:38.280
+que eu posso começar a colocar chaves
+
+65
+00:02:38.340 --> 00:02:40.720
+e guardar qualquer tipo de informação que eu queira.
+
+66
+00:02:41.160 --> 00:02:44.240
+Então, por exemplo, vou botar um df.spotify aqui dentro,
+
+67
+00:02:44.720 --> 00:02:46.920
+guardar a minha informação df,
+
+68
+00:02:47.200 --> 00:02:50.920
+e essa variável aqui agora pode ser acessível aqui dentro.
+
+69
+00:02:51.400 --> 00:02:53.840
+Então, eu viria aqui e poderia pegar ela
+
+70
+00:02:53.840 --> 00:03:00.480
+utilizando o st.SessionState e o nosso df.spotify.
+
+71
+00:03:01.360 --> 00:03:04.240
+Então, reparem que eu gravei, carreguei o CSV dela aqui,
+
+72
+00:03:04.440 --> 00:03:08.680
+joguei no meu state e simplesmente li ela aqui no page2.
+
+73
+00:03:09.040 --> 00:03:10.520
+Se eu atualizo a minha página,
+
+74
+00:03:10.600 --> 00:03:12.600
+eu já consigo ver o DataFrame aqui,
+
+75
+00:03:12.680 --> 00:03:14.320
+porque ele foi passado através do state.
+
+76
+00:03:14.680 --> 00:03:16.200
+Então, isso aqui é super útil para...
+
+77
+00:03:16.400 --> 00:03:18.520
+Estou desempenhando algum tipo de operação aqui
+
+78
+00:03:18.720 --> 00:03:21.240
+ou fiz de alguma forma algum processamento muito pesado
+
+79
+00:03:21.320 --> 00:03:22.720
+nos meus dados aqui,
+
+80
+00:03:23.000 --> 00:03:24.600
+sei lá, carreguei muitas linhas,
+
+81
+00:03:24.680 --> 00:03:26.640
+consumi de um banco de dados muito pesado,
+
+82
+00:03:26.720 --> 00:03:28.800
+fiz alguma operação de web scraping muito pesada
+
+83
+00:03:28.880 --> 00:03:30.680
+e estou agregando com muitas APIs.
+
+84
+00:03:31.080 --> 00:03:33.760
+Eu poderia guardar essa informação, jogar no state
+
+85
+00:03:33.840 --> 00:03:35.520
+e não ter mais problemas quanto a isso.
+
+86
+00:03:35.680 --> 00:03:37.080
+Então, states te guardem como isso,
+
+87
+00:03:37.160 --> 00:03:40.240
+uma forma de vocês poderem persistir informações no browser.
+
+88
+00:03:41.560 --> 00:03:44.480
+A outra possibilidade que a gente tem de trabalhar com states
+
+89
+00:03:44.560 --> 00:03:47.200
+seria a gente decorar algumas funções
+
+90
+00:03:47.280 --> 00:03:50.040
+utilizando os decoradores que a gente já viu lá no Dash
+
+91
+00:03:50.400 --> 00:03:52.720
+ou que a gente também estudou nos primeiros cursos de Python
+
+92
+00:03:52.800 --> 00:03:54.400
+aqui da plataforma, que é...
+
+93
+00:03:54.720 --> 00:03:56.880
+Vamos supor que essa operação de leitura aqui
+
+94
+00:03:56.960 --> 00:03:59.200
+seja muito pesada, como eu comentei anteriormente.
+
+95
+00:03:59.280 --> 00:04:01.040
+Aqui eu poderia ter uma série de processos,
+
+96
+00:04:01.120 --> 00:04:05.320
+uma extração, load, transformação desse dado aqui gigantesca,
+
+97
+00:04:05.560 --> 00:04:06.720
+combina com muitos dados,
+
+98
+00:04:06.800 --> 00:04:09.560
+faz alguma coisa que, de fato, demora muito tempo para ser rodada.
+
+99
+00:04:09.720 --> 00:04:12.120
+Tem alguns tipos de dados que eu já trabalhei
+
+100
+00:04:12.200 --> 00:04:13.480
+quando mexia no mercado financeiro,
+
+101
+00:04:13.560 --> 00:04:17.120
+que às vezes eu ia ler, sei lá, 10 giga de cotações de mercado,
+
+102
+00:04:17.200 --> 00:04:19.320
+só que demorava às vezes dois, três minutos para ler.
+
+103
+00:04:19.400 --> 00:04:20.400
+É bastante coisa.
+
+104
+00:04:20.640 --> 00:04:22.040
+Então, para não ficar o tempo inteiro
+
+105
+00:04:22.120 --> 00:04:23.920
+lendo essa informação constantemente,
+
+106
+00:04:24.000 --> 00:04:26.240
+às vezes a gente quer trabalhar com uma espécie de caching.
+
+107
+00:04:27.000 --> 00:04:27.800
+Então, o que eu faço?
+
+108
+00:04:27.880 --> 00:04:30.840
+Eu vou colocar a operação de leitura
+
+109
+00:04:31.120 --> 00:04:33.560
+dentro de uma função chamada load data, por exemplo.
+
+110
+00:04:33.640 --> 00:04:36.520
+Ela pode ter alguns parâmetros, no meu caso não vou ter nenhum.
+
+111
+00:04:37.600 --> 00:04:40.400
+Posso guardar depois dentro de um state.
+
+112
+00:04:41.600 --> 00:04:43.480
+Guardar essa informação dentro de um state.
+
+113
+00:04:43.800 --> 00:04:45.960
+E vamos supor que isso aqui seja muito lento,
+
+114
+00:04:46.040 --> 00:04:48.440
+eu poderia proteger essa operação aqui
+
+115
+00:04:48.480 --> 00:04:50.560
+através do cache data.
+
+116
+00:04:51.160 --> 00:04:53.760
+Ou seja, o string, ele vai associar
+
+117
+00:04:53.840 --> 00:04:56.360
+que toda vez que vocês lerem essa função,
+
+118
+00:04:56.720 --> 00:04:59.600
+ou até mesmo se vocês tiverem alguns parâmetros aqui
+
+119
+00:04:59.680 --> 00:05:01.640
+e passarem algum parâmetro para ele,
+
+120
+00:05:01.720 --> 00:05:03.120
+ele vai guardar essas informações
+
+121
+00:05:03.200 --> 00:05:05.640
+e não vai sair executando essa função o tempo inteiro.
+
+122
+00:05:05.880 --> 00:05:08.800
+Ele já vai retornar esse valor sempre que necessário.
+
+123
+00:05:08.880 --> 00:05:10.720
+Então, vamos botar aqui um return def.
+
+124
+00:05:10.960 --> 00:05:13.480
+Vamos colocar essa leitura do state para baixo, por exemplo.
+
+125
+00:05:13.560 --> 00:05:17.000
+Vamos supor que só aqui esteja a operação pesada, por exemplo.
+
+126
+00:05:17.360 --> 00:05:21.400
+A gente poderia aqui chamar o nosso load data aqui.
+
+127
+00:05:23.160 --> 00:05:25.320
+E o string, ele vai fazer essa leitura guardar,
+
+128
+00:05:25.400 --> 00:05:27.400
+só que não vai ficar reexecutando isso aqui toda vez,
+
+129
+00:05:27.480 --> 00:05:30.280
+porque uma vez que ele já executou, ele guarda isso aqui na cache.
+
+130
+00:05:31.360 --> 00:05:33.200
+Então, isso aqui funciona da mesma forma.
+
+131
+00:05:33.800 --> 00:05:35.080
+Reparem que aqui vai dar um erro,
+
+132
+00:05:35.160 --> 00:05:37.240
+porque eu preciso primeiro executar essa função.
+
+133
+00:05:37.920 --> 00:05:39.400
+Aqui deu um outro errinho também.
+
+134
+00:05:40.320 --> 00:05:42.600
+Ao longo do meu código, eu precisaria definir o df.
+
+135
+00:05:42.680 --> 00:05:45.080
+Então, se eu botar aqui um df, vai ser igual ao load data.
+
+136
+00:05:45.080 --> 00:05:46.440
+E aqui vai ser igual ao df,
+
+137
+00:05:46.840 --> 00:05:49.960
+porque ele começou a apitar erros aqui de que nunca tinha visto nenhum df.
+
+138
+00:05:50.880 --> 00:05:53.480
+Então, carregou o meu dado, conseguiu persistir aqui.
+
+139
+00:05:53.720 --> 00:05:55.120
+Só que reparem que interessante.
+
+140
+00:05:55.200 --> 00:05:58.280
+Eu vou simular uma operação pesada para vocês aqui,
+
+141
+00:05:58.360 --> 00:06:00.200
+vocês vão entender como o cache funciona.
+
+142
+00:06:00.680 --> 00:06:03.680
+Para isso, eu vou vir aqui, vou importar a biblioteca time do Python
+
+143
+00:06:03.760 --> 00:06:05.520
+e eu vou dar um time.sleep,
+
+144
+00:06:05.600 --> 00:06:08.440
+ou seja, eu vou fazer a minha função ficar parada,
+
+145
+00:06:08.520 --> 00:06:09.880
+congelada por cinco segundos.
+
+146
+00:06:09.960 --> 00:06:11.440
+E eu vou voltar no meu código,
+
+147
+00:06:11.440 --> 00:06:12.440
+atualizar ele.
+
+148
+00:06:12.520 --> 00:06:15.400
+Reparem que agora ele está carregando o nosso load data
+
+149
+00:06:15.480 --> 00:06:18.000
+por cinco segundos, que é o tempo que eu congelei a tela.
+
+150
+00:06:18.320 --> 00:06:19.440
+Carregou a minha informação,
+
+151
+00:06:19.520 --> 00:06:21.840
+em que eu posso navegar naturalmente pelo nosso aplicativo.
+
+152
+00:06:22.120 --> 00:06:24.080
+Só que se eu atualizo a tela de novo,
+
+153
+00:06:24.160 --> 00:06:25.440
+ele já renderiza a função.
+
+154
+00:06:25.520 --> 00:06:27.840
+Ele já entendeu que aqueles parâmetros que foram passados
+
+155
+00:06:27.920 --> 00:06:30.240
+devolvem aquele valor e não precisa rodar tudo de novo.
+
+156
+00:06:30.320 --> 00:06:32.160
+Então, a gente ganhou aqueles cinco segundos
+
+157
+00:06:32.240 --> 00:06:33.720
+por conta do uso do cache.
+
+158
+00:06:33.800 --> 00:06:36.120
+Então, espero que vocês tenham entendido nessa aula caching,
+
+159
+00:06:36.200 --> 00:06:38.320
+tenham entendido páginas, tem a gente que está aqui
+
+160
+00:06:38.320 --> 00:06:40.160
+espero que vocês tenham entendido nessa aula caching,
+
+161
+00:06:40.240 --> 00:06:41.360
+tenham entendido páginas,
+
+162
+00:06:41.440 --> 00:06:44.240
+tenham entendido a lógica total desse módulo aqui
+
+163
+00:06:44.320 --> 00:06:45.600
+sobre como construir os gráficos,
+
+164
+00:06:45.680 --> 00:06:47.400
+como que se dá a forma de disposição.
+
+165
+00:06:47.840 --> 00:06:48.840
+A última aula desse curso,
+
+166
+00:06:48.920 --> 00:06:50.880
+eu vou passar um pouquinho sobre alguns componentes,
+
+167
+00:06:50.960 --> 00:06:53.120
+mas eles vão ficar bem claros para vocês
+
+168
+00:06:53.200 --> 00:06:55.560
+quando a gente começar a montar os nossos projetos
+
+169
+00:06:56.000 --> 00:06:58.440
+ao longo das próximas aulas,
+
+170
+00:06:58.520 --> 00:07:00.920
+dos próximos projetos que vão entrar aqui na plataforma.
+
+171
+00:07:01.200 --> 00:07:03.440
+Bom, então, até a próxima aula.
+
+172
+00:07:03.520 --> 00:07:05.720
+Espero que estejam gostando tanto quanto eu estou gostando de gravar.
+

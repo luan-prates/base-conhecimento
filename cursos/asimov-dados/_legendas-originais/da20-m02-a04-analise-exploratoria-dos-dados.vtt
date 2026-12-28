@@ -1,0 +1,258 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:07.960
+Então, vamos começar aqui o nosso projeto. A primeira etapa do projeto, como eu comentei com vocês, é a gente obter uma visão geral do que a gente quer com o problema.
+
+2
+00:00:07.960 --> 00:00:14.440
+E como eu disse anteriormente, o que a gente quer fazer com esse conjunto de dados aqui do Kaggle é prever o preço dos imóveis de São Paulo,
+
+3
+00:00:14.440 --> 00:00:22.080
+baseado nos valores de informações físicas do imóvel, condomínio, se tem elevador ou não tem, que parque, se tem estacionamento ou não,
+
+4
+00:00:22.080 --> 00:00:28.160
+tamanho do apartamento, aonde ele fica, se tem piscina, todas as informações que esse conjunto de dados aqui tem.
+
+5
+00:00:28.160 --> 00:00:39.720
+Então, a gente quer prever o preço. Esse é o nosso objetivo, a gente não tem nenhum objetivo, neste momento específico, financeiro com ele, puramente um exemplo de teste.
+
+6
+00:00:39.720 --> 00:00:49.360
+Essa visão geral, ela seria diferente se a gente estivesse trabalhando dentro de uma empresa, com um projeto mais sério, talvez a gente tivesse que ficar mais tempo dentro da etapa número 1.
+
+7
+00:00:49.400 --> 00:00:53.960
+Então, na etapa número 2, a gente precisaria obter o conjunto de dados.
+
+8
+00:00:53.960 --> 00:01:04.040
+Neste caso em específico, eu também já consegui um conjunto de dados todo já preparado, todo já feito para a gente, que é essa pessoa que colocou no Kaggle,
+
+9
+00:01:04.040 --> 00:01:15.400
+eu simplesmente vou baixar o conjunto de dados, colocar ele dentro de uma pasta, vou executar o meu servidor Jupyter dentro dessa pasta e vou poder começar a codificar aqui dentro.
+
+10
+00:01:15.400 --> 00:01:22.000
+Então, essa etapa aqui, se a gente fosse em campo e quisesse pegar dados mais complexos sobre imóvel, talvez ela fosse muito mais difícil,
+
+11
+00:01:22.000 --> 00:01:35.240
+talvez a gente tivesse que entrar em contato com muitos lugares, ou mesmo fazer um script que navega na internet automaticamente para a gente ir agrupando informações referentes a imóveis, valores e fazendo um scrapping nos sites,
+
+12
+00:01:35.240 --> 00:01:40.640
+ou mesmo a gente poderia fazer uma pesquisa de mercado nós mesmos e colocar algumas informações lá.
+
+13
+00:01:40.640 --> 00:01:51.240
+Então, por isso que eu disse que essa etapa, na maioria das vezes, quando a gente está em casos reais, ela ocupa 60%, 70%, 80% do tempo, porque a gente demora muito tempo capturando essas informações.
+
+14
+00:01:51.240 --> 00:01:58.680
+Dados são caros, dados não são tão simples de serem obtidos e dados de qualidade, ainda mais, dificilmente a gente consegue encontrar.
+
+15
+00:01:58.680 --> 00:02:07.160
+Esses dados públicos aqui que estão disponíveis na internet, nesse caso em específico, eles são bons, por exemplo, para a gente trabalhar em um modelo de exemplo,
+
+16
+00:02:07.160 --> 00:02:20.840
+mas dificilmente a gente vai conseguir construir bons modelos com ele, porque na prática, quando a gente parar para refletir, bons modelos exigiriam excelentes dados que a gente não teria capacidade de ter aqui em um conjunto de dados tão simples quanto esse.
+
+17
+00:02:20.840 --> 00:02:30.680
+Então, vamos lá. O que eu vou fazer agora? Eu vou começar a importar algumas bibliotecas que vão nos ajudar na etapa número 3, que é a gente começar a manipular e visualizar esses dados.
+
+18
+00:02:30.680 --> 00:02:37.240
+Então, aqui, dentro do nosso projeto, a gente vai passar a maior parte do tempo explorando e refletindo sobre os dados.
+
+19
+00:02:37.240 --> 00:02:47.480
+Então, eu importei aqui o Pandas, eu importei o Plotly Express e o Plotly, parte de Graph Objects dele, para poder criar alguns gráficos para visualizar melhor os nossos dados.
+
+20
+00:02:47.480 --> 00:02:50.960
+Importei o Matplotlib, importei o Seaborn, importei o NumPy.
+
+21
+00:02:50.960 --> 00:03:06.840
+Eu também vou importar aqui, usando o Plotly Express, o que a gente chama de Mapbox Access Token, que é um aplicativo que nos ajuda, uma API que nos ajuda a visualizar gráficos de mapas, muito bonito, como vocês podem ver,
+
+22
+00:03:06.840 --> 00:03:11.480
+só para eu criar uma representação aqui para vocês terem uma ideia de onde estão os dados.
+
+23
+00:03:11.480 --> 00:03:21.920
+Caso vocês também queiram fazer, entrem no site mapbox.com, cadastrem-se, aqui é gratuito, peçam para criar uma API pública, gratuita, que vocês também vão conseguir essa APIzinha.
+
+24
+00:03:21.920 --> 00:03:33.240
+No meu caso aqui, eu coloquei a API aqui dentro, nesse Mapbox Token, criei um arquivo qualquer, e aí fiz o Python Lê, o Mapbox Token, e atribuí no Plotly Express.
+
+25
+00:03:33.240 --> 00:03:36.360
+Isso vai me permitir usar as funções que eu vou usar depois.
+
+26
+00:03:36.360 --> 00:03:44.360
+Aqui dentro, eu também coloquei o estado de São Paulo CSV, os arquivos que a gente baixou, e isso vai me permitir fazer uma leitura dos dados.
+
+27
+00:03:44.360 --> 00:03:53.600
+Então, eu vou chamar aqui de dfData, vou dar um pd.read.csv nesse arquivo, e se vocês forem ver aqui, eu tenho o nosso conjunto de dados.
+
+28
+00:03:53.600 --> 00:04:05.480
+Então, ele possui preço, ele possui valor de condomínio, tamanho, ele possui rooms, quantos quartos tem, quantos banheiros, suítes, se tem ou não tem estacionamento, essa variável vai ser entre 0 e 1,
+
+29
+00:04:05.480 --> 00:04:19.440
+se tem ou não tem elevador, vai ser entre 0 e 1, se ele é mobiliado, vai ser entre 0 e 1, piscina, se ele é novo ou não, o bairro de São Paulo que fica, o tipo de negociação, o tipo de propriedade e a posição geográfica dele.
+
+30
+00:04:19.440 --> 00:04:24.400
+Então, essas são as informações que esse conjunto de dados nos dá, e é isso que a gente vai poder trabalhar para predizer preço.
+
+31
+00:04:24.400 --> 00:04:32.720
+Vocês devem estar refletindo assim, claro que com essas informações na vida real, a gente não conseguiria ter uma medida boa sobre a qualidade e o valor exato,
+
+32
+00:04:32.720 --> 00:04:45.840
+porque a gente precisaria de informações sobre quantos anos tem, outras informações de infraestrutura, provavelmente do condomínio, informações sobre o bairro ao longo do tempo, informações sobre a orientação solar desse apartamento,
+
+33
+00:04:45.840 --> 00:04:58.840
+se ele tem bons ou maus móveis, se ele está com pintura boa, tem muitas outras coisas que faltam aqui, e que talvez seja um grande parte da justificativa de lá na frente a gente não ter um modelo tão preciso, como vocês vão ver.
+
+34
+00:04:58.920 --> 00:05:11.400
+Então, o que eu vou fazer aqui? Eu vou pegar o nosso DataFrame e vou selecionar ele apenas quando o tipo de negociação for rent, porque se vocês derem uma exploradinha nele, vocês vão ver que ele tem vendas e compras aqui dentro.
+
+35
+00:05:11.400 --> 00:05:21.120
+Então, agora eu vou mostrar para vocês como é que a gente faz para construir um mapa que possa mostrar geograficamente onde é que estão esses apartamentos ao longo do mapa de São Paulo, com os bairros aqui.
+
+36
+00:05:21.120 --> 00:05:25.520
+Eu não sou morador de São Paulo, mas talvez eu fale alguma bobagem, se vocês são.
+
+37
+00:05:25.520 --> 00:05:36.120
+Aqui eu posso colocar assim, posso mostrar, eu pintei o tamanho do imóvel, quanto maior for o tamanho do imóvel, maior a bolinha aqui, e as cores elas variam em função do preço.
+
+38
+00:05:36.120 --> 00:05:39.360
+Então, a gente tem algumas zonas aqui que a princípio são as mais caras.
+
+39
+00:05:39.360 --> 00:05:48.600
+Aqui ele chega a mostrar o bairro, a gente tem o Itaimibi aqui, Jardim Europa, Vila Olímpia, Vila Madalena, Alto Pinheiros, são as zonas que pelo visto são as mais caras de São Paulo.
+
+40
+00:05:48.600 --> 00:06:00.200
+A gente tem algumas aqui no canto, Jardim Marjoara, embaixo também tem alguns apartamentos bem caros, com valores aí 8 mil, 6 mil, e as zonas nas periferias dessas coisas são os valores mais baratos.
+
+41
+00:06:00.200 --> 00:06:03.600
+Então, vamos passar passo a passo como é que a gente constrói esse gráfico.
+
+42
+00:06:03.600 --> 00:06:15.840
+Primeiramente, eu vou utilizar o Plotly Express para isso, e eu vou usar uma figure, eu sempre retorno uma figure, como eu já mostrei nas aulas de Plotly Express, e aqui eu vou usar um método chamado Scatter Mapbox.
+
+43
+00:06:15.840 --> 00:06:26.880
+Esse método, eu peguei da documentação do Plotly Express, vocês virem como criar mapas com pontinhos lá, ele tem um passo a passo, eu simplesmente copiei isso aqui deles, coloquei o nosso DeathRand que ele pede,
+
+44
+00:06:26.880 --> 00:06:36.640
+e ele também pede cada pontinho, onde é que ele vai encontrar informações de latitude e de longitude, então no caso é simplesmente as colunas latitude e longitude aqui,
+
+45
+00:06:36.640 --> 00:06:44.760
+a cor, qual que é a coluna que vai delimitar que tipo de cor a gente tem, eu coloquei Price, e o tamanho eu botei Size.
+
+46
+00:06:44.840 --> 00:06:54.920
+E aqui eu posso especificar qual que é o tipo de cor que eu quero que ele, a escala que ele use, o tamanho máximo das bolinhas, porque isso aqui poderia variar muito, o zoom do mapa que ele vai dar,
+
+47
+00:06:54.920 --> 00:07:05.400
+e eu botei uma opacidade também de 0.4 para a gente ter uma ideia de densidade populacional, vocês podem ver que tem algumas regiões aqui bem densas, outras aqui bem densas, e essa opacidade nos ajuda para isso.
+
+48
+00:07:05.520 --> 00:07:18.200
+Próximo passo que eu fiz, que não é obrigatório, eu atualizei a ColorScale aqui do lado, porque preços, eles são informações que se distribuem de forma exponencial, é muito comum preços,
+
+49
+00:07:18.200 --> 00:07:30.720
+todas as coisas que envolvem dinheiro, a gente tem um comportamento muito curioso nos dados que é, existem muitos valores a preços bem baixos e poucos valores com preços absurdamente altos,
+
+50
+00:07:30.720 --> 00:07:40.880
+porque isso aqui se comporta da mesma forma como a renda se comporta na sociedade, a gente tem poucas, muitas pessoas com pouca renda e poucas pessoas com muita renda,
+
+51
+00:07:40.880 --> 00:07:47.880
+e o mesmo acontece na parte de distribuição do custo desses imóveis e também no tamanho deles e assim por diante.
+
+52
+00:07:47.880 --> 00:07:59.880
+Então o que eu fiz aqui para poder contornar o problema, porque se eu colocasse sem essa informação, vocês perceberiam que o nosso gráfico ele não fica tão claro em relação ao que está acontecendo,
+
+53
+00:08:00.040 --> 00:08:07.520
+porque eu tenho muitos apartamentos aqui embaixo, alguns poucos apartamentos com vermelho, mas eu não consigo ter uma noção muito clara desse degradê,
+
+54
+00:08:07.520 --> 00:08:13.520
+nessa faixa de cores aqui tem muito apartamento de 6 mil e muito apartamento de 3 mil que tem praticamente a mesma cor.
+
+55
+00:08:13.520 --> 00:08:26.000
+Então o que eu fiz, eu utilizei aqui o ColorScale e eu alterei dizendo que eu passo uma lista contendo que cor que eu quero em cada percentil da minha barra lateral aqui,
+
+56
+00:08:26.160 --> 00:08:37.160
+então são vários tons de azul no começo, depois ele fica vermelho, eu vou preenchendo ele de forma diferente, em 0, 0,2%, 0,5%, 0,10%, 0,15%, depois eu faço uma escala em 1.
+
+57
+00:08:37.160 --> 00:08:50.160
+Então ao executar isso aqui eu forcei que houvesse uma distribuição mais relativa aqui nesse primeiro ponto, para partir dos 10 mil todo mundo ficar em vermelho, porque eu já sei que são imóveis de alto padrão.
+
+58
+00:08:50.320 --> 00:08:57.320
+E aqui por último eu limitei a altura do meu gráfico e eu coloquei uma informação de dicionário para dizer onde eu quero centrar ele.
+
+59
+00:08:57.320 --> 00:09:08.320
+Então essa aqui é a base de dados que a gente utilizou para poder construir o nosso projeto, vocês podem ver no mapa que a gente tem basicamente valores de São Paulo com preços bem variados,
+
+60
+00:09:08.320 --> 00:09:15.320
+como qualquer distribuição de valores de aluguel, mas uma coisa importante da gente ver é que nossos dados fazem sentido,
+
+61
+00:09:15.480 --> 00:09:22.480
+pode ser uma coisa meio boba, mas eventualmente vai acontecer de vocês verem um problema que nessa análise exploratória de dados, verem que tem dado aqui que não está certo,
+
+62
+00:09:22.480 --> 00:09:28.480
+imagina imóvel sendo alugado por 1 milhão por mês, ou imóvel sendo alugado por 40 reais por mês, sabe?
+
+63
+00:09:28.480 --> 00:09:38.480
+Então a gente sabe que a gente está com uma unidade aqui aceitável, provavelmente essa unidade está em reais, e a partir daqui a gente pode dar um próximo passo para analisar as outras informações, por quê?
+
+64
+00:09:38.480 --> 00:09:50.640
+Porque preço é o que a gente vai querer prever, meu modelo de Machine Learning vai tentar dizer o valor do preço, agora eu vou analisar todas as variáveis que eu vou utilizar para poder prever esse preço.
+

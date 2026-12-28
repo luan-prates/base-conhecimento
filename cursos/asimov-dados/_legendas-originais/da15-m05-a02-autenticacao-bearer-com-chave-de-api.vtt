@@ -1,0 +1,974 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.680
+Beleza, galera. Nessa aula aqui, a gente vai falar de autenticação bearer
+
+2
+00:00:04.700 --> 00:00:07.240
+e eu vou mostrar um exemplo prático de como fazer ela.
+
+3
+00:00:07.260 --> 00:00:09.240
+Então, o que é autenticação bearer?
+
+4
+00:00:09.260 --> 00:00:12.460
+O nome bearer significa, em inglês, portador.
+
+5
+00:00:12.480 --> 00:00:14.480
+Então, alguém que tem alguma coisa.
+
+6
+00:00:14.660 --> 00:00:18.080
+E esse tipo de autenticação funciona, basicamente,
+
+7
+00:00:18.180 --> 00:00:21.920
+através de algum token, de algum pedacinho de texto
+
+8
+00:00:21.940 --> 00:00:25.139
+que representa uma pessoa, representa quem é que é o dono
+
+9
+00:00:25.180 --> 00:00:27.000
+daquele pedacinho de texto.
+
+10
+00:00:27.000 --> 00:00:31.059
+E isso vai ser batido, vai ser checado lá no servidor
+
+11
+00:00:31.080 --> 00:00:34.279
+e vai dizer, essa pessoa aqui que tem esse pedacinho de texto
+
+12
+00:00:34.400 --> 00:00:37.540
+é o Juliano, então ele tem acesso a esse conteúdo aqui.
+
+13
+00:00:37.560 --> 00:00:39.860
+Antes de mais nada, eu quero que vocês tenham uma ideia
+
+14
+00:00:39.880 --> 00:00:42.500
+de como é que isso funciona aqui dentro de um request.
+
+15
+00:00:42.520 --> 00:00:45.560
+Então, eu não preciso mais dessa porção aqui assim,
+
+16
+00:00:45.580 --> 00:00:48.919
+comparando agora com a aula anterior de autenticação básica.
+
+17
+00:00:49.060 --> 00:00:51.400
+Essa parte de usuário e senha, eu não preciso mais.
+
+18
+00:00:51.419 --> 00:00:55.060
+No lugar disso, eu vou ter algo que é chamado de token, normalmente.
+
+19
+00:00:55.060 --> 00:00:56.840
+Aqui eu botei como 3X,
+
+20
+00:00:56.860 --> 00:01:00.160
+mas poderia ser um texto mais ou menos aleatório também.
+
+21
+00:01:00.180 --> 00:01:03.700
+E a diferença é que o request aqui nos headers,
+
+22
+00:01:03.720 --> 00:01:05.779
+eu preciso passar autorization
+
+23
+00:01:05.800 --> 00:01:09.660
+e no lugar do basic, eu vou botar bearer, dessa forma aqui,
+
+24
+00:01:09.779 --> 00:01:12.820
+que aqui o que vai ser passado, então, é o token.
+
+25
+00:01:12.839 --> 00:01:13.699
+É só isso.
+
+26
+00:01:13.720 --> 00:01:16.260
+O resto do request vai funcionar da mesma forma.
+
+27
+00:01:16.279 --> 00:01:19.320
+Claro que aqui eu não farei mais um request para essa URL específica,
+
+28
+00:01:19.339 --> 00:01:20.800
+mas aí já é outra questão.
+
+29
+00:01:20.820 --> 00:01:22.199
+Estou explicando mais em alto nível
+
+30
+00:01:22.220 --> 00:01:24.739
+qual é que seria a diferença para a autenticação anterior.
+
+31
+00:01:24.739 --> 00:01:26.239
+E por que isso é mais interessante?
+
+32
+00:01:26.260 --> 00:01:27.379
+Por que é mais seguro?
+
+33
+00:01:27.400 --> 00:01:30.379
+Porque se eu tiver um token que me represente,
+
+34
+00:01:30.400 --> 00:01:33.000
+se em algum momento ele for vazado, for para algum lugar,
+
+35
+00:01:33.019 --> 00:01:37.400
+eu consigo revogar aquele token e criar um novo, criar vários novos.
+
+36
+00:01:37.419 --> 00:01:39.000
+Geralmente, as plataformas permitem
+
+37
+00:01:39.019 --> 00:01:41.019
+que a gente crie diversos tokens diferentes,
+
+38
+00:01:41.040 --> 00:01:42.199
+caso a gente tenha interesse.
+
+39
+00:01:42.220 --> 00:01:45.680
+E isso faz com que seja mais fácil a gente criar
+
+40
+00:01:45.699 --> 00:01:48.419
+e ficar gerenciando tokens do que necessariamente
+
+41
+00:01:48.440 --> 00:01:51.559
+ficar expondo sempre o nosso usuário e nossa senha
+
+42
+00:01:51.580 --> 00:01:52.879
+através dos requests.
+
+43
+00:01:52.900 --> 00:01:54.900
+E existem, basicamente, três métodos
+
+44
+00:01:54.919 --> 00:01:57.139
+para a gente fazer essa autenticação bearer.
+
+45
+00:01:57.360 --> 00:02:00.019
+Todas elas, do ponto de vista da programação,
+
+46
+00:02:00.040 --> 00:02:01.519
+funcionam sempre da mesma forma.
+
+47
+00:02:01.540 --> 00:02:03.339
+É esse header com autorization
+
+48
+00:02:03.639 --> 00:02:06.180
+e o bearer e algum valor sendo passado aqui junto.
+
+49
+00:02:06.199 --> 00:02:10.300
+A diferença das três é uma diferença mais ou menos conceitual
+
+50
+00:02:10.320 --> 00:02:13.520
+e diz respeito à forma como esses tokens,
+
+51
+00:02:13.539 --> 00:02:14.940
+essa informação é gerada.
+
+52
+00:02:14.960 --> 00:02:17.179
+Então, a gente tem o que a gente chama de chave de API,
+
+53
+00:02:17.199 --> 00:02:19.899
+que geralmente é uma coisa que a gente faz login em um site
+
+54
+00:02:19.940 --> 00:02:21.899
+e dentro de algum ambiente, de alguma sessão,
+
+55
+00:02:21.919 --> 00:02:23.479
+a gente vai conseguir gerar essa chave.
+
+56
+00:02:23.500 --> 00:02:25.699
+A gente tem o que é chamado token de acesso,
+
+57
+00:02:25.899 --> 00:02:27.380
+que é basicamente a mesma coisa,
+
+58
+00:02:27.399 --> 00:02:29.179
+mas a diferença é que, normalmente,
+
+59
+00:02:29.199 --> 00:02:32.220
+a gente gera esse token de acesso através de um código nosso mesmo.
+
+60
+00:02:32.240 --> 00:02:34.100
+Então, o código primeiro gera o token
+
+61
+00:02:34.119 --> 00:02:38.000
+e depois pega o token para fazer as requisições subsequentes.
+
+62
+00:02:38.020 --> 00:02:39.580
+E existe uma terceira forma,
+
+63
+00:02:39.600 --> 00:02:42.539
+que é o chamado JWT ou JSON Web Token,
+
+64
+00:02:42.619 --> 00:02:45.179
+que é um formato um pouquinho mais informativo.
+
+65
+00:02:45.199 --> 00:02:49.300
+Então, ao invés de ser um token de texto aparentemente aleatório,
+
+66
+00:02:49.339 --> 00:02:52.960
+ele, na verdade, é um JSON que pode conter um pouco de informação adicional
+
+67
+00:02:52.979 --> 00:02:54.960
+dentro do próprio token que está sendo enviado.
+
+68
+00:02:54.979 --> 00:02:58.039
+Nessa aula aqui, eu quero mostrar para vocês o primeiro deles,
+
+69
+00:02:58.059 --> 00:02:59.320
+que é a chave de API.
+
+70
+00:02:59.339 --> 00:03:03.080
+E para isso, a gente vai vir aqui em um site que é chamado OpenWeather.
+
+71
+00:03:03.100 --> 00:03:07.080
+Então, esse aqui é um site que fornece uma API bastante extensa
+
+72
+00:03:07.100 --> 00:03:11.699
+com informação de previsão do tempo, de clima,
+
+73
+00:03:11.720 --> 00:03:13.759
+para basicamente qualquer região do mundo.
+
+74
+00:03:13.779 --> 00:03:16.539
+E nesse site aqui, vocês precisam criar uma conta,
+
+75
+00:03:16.559 --> 00:03:17.800
+caso vocês queiram acompanhar,
+
+76
+00:03:17.860 --> 00:03:19.880
+que são os passos que foram fazendo na aula.
+
+77
+00:03:19.899 --> 00:03:23.139
+Eu, no caso, já criei essa conta, já validei a conta lá com e-mail,
+
+78
+00:03:23.160 --> 00:03:26.800
+então, por isso, eu consigo acessar a área que é chamada de área de membros.
+
+79
+00:03:26.820 --> 00:03:30.139
+E aqui dentro, vocês vão encontrar uma seção chamada API Keys.
+
+80
+00:03:30.160 --> 00:03:33.279
+Então, é esse o lugar onde vocês vão ter acesso às chaves de API.
+
+81
+00:03:33.300 --> 00:03:37.520
+Se eu clicar aqui, vocês vejam que já aparece uma chave de API aqui.
+
+82
+00:03:37.539 --> 00:03:39.279
+Isso daqui, vocês têm que tomar cuidado,
+
+83
+00:03:39.300 --> 00:03:42.020
+porque se vocês compartilharem essa chave aqui,
+
+84
+00:03:42.039 --> 00:03:43.759
+outras pessoas podem ter acesso.
+
+85
+00:03:43.779 --> 00:03:46.520
+Então, é como se outra pessoa tivesse pegado o cartão de crédito de vocês
+
+86
+00:03:46.520 --> 00:03:48.240
+e pode utilizar para fazer qualquer coisa.
+
+87
+00:03:48.259 --> 00:03:49.339
+No caso do OpenWeather,
+
+88
+00:03:49.360 --> 00:03:52.339
+a gente consegue ir criando diversas chaves e deletando elas.
+
+89
+00:03:52.360 --> 00:03:55.199
+Então, não se preocupem, depois da aula aqui eu vou deletar essa chave.
+
+90
+00:03:55.220 --> 00:03:57.460
+Mas o ideal é que essa informação fique só para vocês,
+
+91
+00:03:57.479 --> 00:03:59.080
+não fique exposta em nenhum lugar.
+
+92
+00:03:59.100 --> 00:04:00.720
+Ah, e uma outra informação importante,
+
+93
+00:04:00.740 --> 00:04:03.160
+se vocês forem tentar seguir os passos dessa aula,
+
+94
+00:04:03.179 --> 00:04:06.919
+é que a liberação da API da OpenWeather, às vezes, pode levar algumas horas.
+
+95
+00:04:06.940 --> 00:04:09.139
+Então, no meu caso, depois de criar a conta,
+
+96
+00:04:09.160 --> 00:04:11.000
+eu acho que levou ali umas duas horas,
+
+97
+00:04:11.020 --> 00:04:13.919
+talvez até a ativação de fato aparecer.
+
+98
+00:04:13.940 --> 00:04:15.779
+Antes disso, eu tentava fazer um request
+
+99
+00:04:15.779 --> 00:04:18.040
+e via que dava um erro lá de autenticação,
+
+100
+00:04:18.059 --> 00:04:19.779
+mas é só questão de esperar algumas horas
+
+101
+00:04:19.799 --> 00:04:21.619
+até isso ser liberado de fato para vocês.
+
+102
+00:04:21.640 --> 00:04:22.779
+Então, o que eu vou fazer aqui,
+
+103
+00:04:22.799 --> 00:04:27.239
+eu vou copiar essa chave de API e vou colocar aqui no código.
+
+104
+00:04:27.480 --> 00:04:29.980
+Então, está aqui esse string aparentemente aleatório,
+
+105
+00:04:30.000 --> 00:04:32.640
+eu não preciso mais importar o B64 por enquanto...
+
+106
+00:04:32.660 --> 00:04:34.459
+E a próxima modificação que eu preciso fazer,
+
+107
+00:04:34.480 --> 00:04:38.380
+eu preciso de uma nova URL para a gente conseguir acessar lá do OpenWeather.
+
+108
+00:04:38.399 --> 00:04:40.000
+O endpoint que a gente vai usar aqui
+
+109
+00:04:40.019 --> 00:04:43.760
+é esse que retorna os dados atuais de tempo de algum lugar.
+
+110
+00:04:43.779 --> 00:04:46.700
+E aqui eles mostram como fazer uma chamada para API,
+
+111
+00:04:46.720 --> 00:04:48.980
+determinam os parâmetros, algumas outras coisas...
+
+112
+00:04:49.100 --> 00:04:52.200
+E vejam que assim, onde está sendo passada a chave de API,
+
+113
+00:04:52.220 --> 00:04:54.700
+na verdade, vem como um parâmetro da URL.
+
+114
+00:04:54.720 --> 00:04:57.480
+Então, por mais que eu acabei de explicar para vocês
+
+115
+00:04:57.500 --> 00:04:59.380
+que vocês têm que passar isso no headers,
+
+116
+00:04:59.399 --> 00:05:02.720
+no caso do OpenWeather, está fugindo um pouquinho aqui do padrão,
+
+117
+00:05:02.739 --> 00:05:04.959
+eles estão querendo isso como parâmetros de URL,
+
+118
+00:05:04.980 --> 00:05:07.459
+então a gente vai ter que modificar aqui um pouco...
+
+119
+00:05:07.480 --> 00:05:10.220
+Mas isso é um ponto importante até de reforçar o que eu estou falando,
+
+120
+00:05:10.239 --> 00:05:11.839
+é que assim, explicando ao longo dessas aulas,
+
+121
+00:05:11.839 --> 00:05:14.459
+é mais ou menos o padrão que existe para as APIs,
+
+122
+00:05:14.480 --> 00:05:17.700
+mas não é difícil de encontrar alguma coisa que foge um pouco desse padrão.
+
+123
+00:05:17.720 --> 00:05:20.799
+Então, na dúvida, sempre consultem a documentação da API
+
+124
+00:05:20.820 --> 00:05:22.040
+com que vocês estão trabalhando.
+
+125
+00:05:22.059 --> 00:05:26.260
+De qualquer forma, a URL que a gente tem que copiar é essa daqui,
+
+126
+00:05:26.600 --> 00:05:31.299
+api.openweathermap.org.data.2.5.weather.
+
+127
+00:05:31.320 --> 00:05:33.920
+Então, eu vou voltar aqui, vou substituir ela aqui...
+
+128
+00:05:33.940 --> 00:05:37.119
+E agora, então, eu não vou precisar passar nenhum header, na verdade,
+
+129
+00:05:37.140 --> 00:05:40.079
+eu vou botar isso aqui assim como parâmetros...
+
+130
+00:05:40.380 --> 00:05:43.899
+E se a gente voltar aqui agora, a gente vê que o parâmetro
+
+131
+00:05:43.920 --> 00:05:46.820
+onde a gente passa a chave de API é esse appid,
+
+132
+00:05:46.839 --> 00:05:50.980
+então eu vou voltar para cá e passar agora a chave appid,
+
+133
+00:05:51.000 --> 00:05:53.040
+e aqui vai ser simplesmente o token,
+
+134
+00:05:53.059 --> 00:05:57.140
+não como esse string ali, mas só o token bruto mesmo dessa forma aqui.
+
+135
+00:05:57.160 --> 00:06:00.420
+Além disso, não está explícito aqui nessa documentação,
+
+136
+00:06:00.440 --> 00:06:04.059
+mas existe o parâmetro para basicamente qualquer uma das chamadas de API
+
+137
+00:06:04.079 --> 00:06:05.739
+da OpenWeather, que é o Q.
+
+138
+00:06:05.760 --> 00:06:08.519
+O Q seria o query, ou a busca que a gente está fazendo.
+
+139
+00:06:08.540 --> 00:06:11.059
+Então, a gente pode fazer uma busca por diferentes coisas,
+
+140
+00:06:11.079 --> 00:06:15.040
+nomes de cidades, nomes de países, local, coisas assim...
+
+141
+00:06:15.059 --> 00:06:20.540
+E o que eu vou fazer aqui, então, é passar um Q, dois pontos, Porto Alegre.
+
+142
+00:06:20.559 --> 00:06:23.619
+Então, é como se eu estivesse procurando qual é o tempo de Porto Alegre,
+
+143
+00:06:23.640 --> 00:06:26.100
+e isso vai estar autenticado aqui por esse appid,
+
+144
+00:06:26.119 --> 00:06:27.420
+onde eu estou passando o meu token.
+
+145
+00:06:27.440 --> 00:06:28.739
+E essencialmente é isso,
+
+146
+00:06:28.760 --> 00:06:31.940
+só precisa agora passar parâmetros igual parâmetros aqui embaixo,
+
+147
+00:06:31.959 --> 00:06:33.140
+não é mais header.
+
+148
+00:06:33.160 --> 00:06:36.500
+O resto aqui continua igual, só aquele código que a gente já tem por padrão,
+
+149
+00:06:36.500 --> 00:06:38.920
+que testa para ver se a resposta deu certo.
+
+150
+00:06:39.299 --> 00:06:40.640
+Vamos executar aqui para ver.
+
+151
+00:06:40.660 --> 00:06:42.559
+Vejam, retornou alguns dados.
+
+152
+00:06:42.579 --> 00:06:45.619
+Se a gente for ver o que está dentro desse dado retornado aqui,
+
+153
+00:06:45.640 --> 00:06:48.820
+tem clouds, code, coordenadas...
+
+154
+00:06:48.839 --> 00:06:51.679
+Então, aqui tem coordenadas de Porto Alegre.
+
+155
+00:06:51.700 --> 00:06:53.480
+Tem o ID, talvez, aqui do lugar.
+
+156
+00:06:53.500 --> 00:06:59.079
+E aqui a gente tem valores de temperatura, de umidade, pressão, nível do mar...
+
+157
+00:06:59.100 --> 00:07:03.200
+E aqui a gente tem o nome Porto Alegre, qual o país, o ID...
+
+158
+00:07:03.519 --> 00:07:07.260
+Provavelmente, representa a hora que o sol nasce, o sol se põe...
+
+159
+00:07:07.279 --> 00:07:12.140
+Vocês viram que ele já retornou bastante valores de como está o tempo aqui em Porto Alegre.
+
+160
+00:07:12.160 --> 00:07:14.339
+E de fato, está batendo aqui as informações.
+
+161
+00:07:14.359 --> 00:07:18.179
+Um detalhe aqui que a temperatura que ele está retornando de 292,
+
+162
+00:07:18.200 --> 00:07:21.500
+como a gente não pediu para passar nenhuma unidade, nenhuma coisa assim,
+
+163
+00:07:21.519 --> 00:07:23.579
+ele está retornando em Kelvin.
+
+164
+00:07:23.600 --> 00:07:29.260
+E Kelvin é graus Celsius mais 273, se eu não me engano, alguma coisa assim.
+
+165
+00:07:29.279 --> 00:07:31.059
+Se a gente voltar aqui na documentação da API,
+
+166
+00:07:31.059 --> 00:07:34.079
+a gente vê que tem UNITS, um argumento que é opcional.
+
+167
+00:07:34.100 --> 00:07:36.679
+A gente pode passar STANDARD, METRIC ou IMPERIAL.
+
+168
+00:07:36.700 --> 00:07:39.760
+No caso, a gente quer o sistema métrico, que é onde tem graus Celsius.
+
+169
+00:07:39.779 --> 00:07:46.440
+Então, se eu voltar para cá e passar agora um novo argumento com UNITS, METRIC,
+
+170
+00:07:46.459 --> 00:07:48.760
+ele deve retornar, então, graus Celsius.
+
+171
+00:07:48.779 --> 00:07:51.559
+Então, agora ele retornou aqui assim, 19 graus.
+
+172
+00:07:51.579 --> 00:07:55.000
+É mais ou menos o que está fazendo aqui hoje, então está certo.
+
+173
+00:07:55.019 --> 00:07:58.119
+E como vocês podem imaginar, se eu quiser pegar aqui assim e trocar para outro lugar,
+
+174
+00:07:58.119 --> 00:08:02.059
+vou botar aqui Manaus, ele conseguiu retornar os valores, 37 graus.
+
+175
+00:08:02.079 --> 00:08:04.940
+Está ligeiramente mais quente do que aqui em Porto Alegre.
+
+176
+00:08:04.959 --> 00:08:06.739
+Então, é isso aí essencialmente, galera.
+
+177
+00:08:06.760 --> 00:08:10.619
+Vejam que vocês já estão conectados aqui com a API da OpenWeather,
+
+178
+00:08:10.640 --> 00:08:14.220
+e tudo o que eu precisei fazer é entrar no site e passar um token.
+
+179
+00:08:14.239 --> 00:08:18.820
+Fica muito mais seguro agora, porque eu fiz o login aqui pela plataforma,
+
+180
+00:08:18.839 --> 00:08:22.579
+aqui nessa área de membros, e eu criei a chave a partir desse momento aqui.
+
+181
+00:08:22.600 --> 00:08:26.299
+Se em algum momento a chave vazar ou esquecer em algum lugar ou alguém pegar,
+
+182
+00:08:26.299 --> 00:08:29.119
+é só entrar aqui, deletar a chave e eu posso gerar uma nova
+
+183
+00:08:29.140 --> 00:08:30.839
+e continuar usando a partir dali.
+
+184
+00:08:30.859 --> 00:08:33.380
+Então, acaba sendo muito mais seguro do que eu ter que ficar enviando
+
+185
+00:08:33.400 --> 00:08:34.859
+sempre informação de usuário e senha,
+
+186
+00:08:34.880 --> 00:08:37.500
+porque no momento que for comprometido, pode ser que seja mais difícil,
+
+187
+00:08:37.520 --> 00:08:40.539
+pode ser que eu tenha que redefinir senha, talvez eu perca o meu acesso...
+
+188
+00:08:40.559 --> 00:08:42.880
+Tokens acabam sendo mais seguros em função disso.
+
+189
+00:08:42.900 --> 00:08:45.000
+Mas tem um último detalhe que é importante reforçar.
+
+190
+00:08:45.020 --> 00:08:47.880
+Aqui eu colei o token diretamente no código,
+
+191
+00:08:47.900 --> 00:08:51.320
+e isso é ruim, porque se eu quiser compartilhar esse código aqui com alguém,
+
+192
+00:08:51.340 --> 00:08:53.799
+a pessoa vai ter automaticamente o meu token,
+
+193
+00:08:53.820 --> 00:08:56.520
+ou então ela vai ter um código que vai estar desfuncional,
+
+194
+00:08:56.539 --> 00:08:57.940
+porque vai ficar faltando uma variável.
+
+195
+00:08:57.960 --> 00:08:59.479
+Se eu for aqui assim e deletar,
+
+196
+00:08:59.500 --> 00:09:02.299
+então agora cadê o token que é para entrar nesse lugar aqui?
+
+197
+00:09:02.320 --> 00:09:05.580
+Então, uma forma mais ou menos padrão ou muito utilizada
+
+198
+00:09:05.599 --> 00:09:09.440
+para a gente guardar esses segredos que os nossos programas eventualmente precisam,
+
+199
+00:09:09.460 --> 00:09:13.239
+é utilizar uma coisa que se chama .env ou .env.
+
+200
+00:09:13.260 --> 00:09:16.979
+É um arquivo onde vão ficar variáveis que são carregadas
+
+201
+00:09:17.000 --> 00:09:18.280
+quando o nosso programa executa,
+
+202
+00:09:18.299 --> 00:09:20.580
+e a gente consegue acessá-las por uma chave,
+
+203
+00:09:20.599 --> 00:09:22.780
+mais ou menos como se fosse um dicionário de Python.
+
+204
+00:09:22.780 --> 00:09:24.919
+Então, aqui se eu for criar um novo arquivo,
+
+205
+00:09:24.940 --> 00:09:26.960
+vou criar um novo arquivo de texto,
+
+206
+00:09:26.979 --> 00:09:29.359
+e o nome dele vai ser .env,
+
+207
+00:09:29.380 --> 00:09:31.880
+o caractere .env.
+
+208
+00:09:31.900 --> 00:09:32.960
+Esse daqui é o padrão.
+
+209
+00:09:32.979 --> 00:09:36.679
+Aqui dentro eu vou criar então o que seria o nome do valor que eu quero guardar,
+
+210
+00:09:36.700 --> 00:09:41.359
+que vai ser nesse caso aqui chave API open weather,
+
+211
+00:09:41.380 --> 00:09:43.340
+dessa forma aqui,
+
+212
+00:09:44.059 --> 00:09:46.780
+igual, e aqui eu vou botar o valor que eu quero,
+
+213
+00:09:46.799 --> 00:09:48.859
+que vai ser o valor desse token aqui.
+
+214
+00:09:49.900 --> 00:09:51.320
+Colei ali, beleza.
+
+215
+00:09:51.320 --> 00:09:54.859
+E a ideia agora é que o meu código, quando for executar,
+
+216
+00:09:54.880 --> 00:09:59.000
+ele vai ler esse valor que vai ficar registrado nas minhas variáveis de ambiente,
+
+217
+00:09:59.020 --> 00:10:00.020
+que são variáveis que estão...
+
+218
+00:10:00.000 --> 00:10:04.800
+junto do meu programa rodando e que eu tenho acesso enquanto ele está sendo executado.
+
+219
+00:10:04.800 --> 00:10:09.560
+Esse conceito de variável de ambiente não é exclusivo de Python, na verdade vem do sistema operacional.
+
+220
+00:10:09.560 --> 00:10:15.040
+Todos os sistemas operacionais Windows, Mac e Linux, eles têm variáveis de sistemas carregadas, sempre rodando.
+
+221
+00:10:15.040 --> 00:10:20.040
+Então a gente vai dinamicamente adicionar uma variável de ambiente nova no momento que a gente executar o código.
+
+222
+00:10:20.040 --> 00:10:23.799
+O único detalhe é que para fazer isso, a gente vai precisar ter uma biblioteca de Python instalada.
+
+223
+00:10:23.799 --> 00:10:32.439
+O nome dela é Python-.env, então eu vou precisar instalar ela aqui com pip install Python-.env
+
+224
+00:10:32.439 --> 00:10:38.240
+e aqui se escreve D-O-T-E-N-V, vou dar enter para instalar ela, já finalizou aqui a instalação,
+
+225
+00:10:38.240 --> 00:10:42.959
+agora eu consigo então importar ela, eu vou importar aqui em cima, import .env
+
+226
+00:10:42.959 --> 00:10:49.040
+e aí para que eu consiga carregar essa variável de ambiente, eu preciso dar .env.load.env
+
+227
+00:10:49.040 --> 00:10:54.959
+e assim ela vai conseguir, ela procura na verdade por padrão um arquivo .env que esteja na mesma pasta,
+
+228
+00:10:54.959 --> 00:10:58.520
+então ela vai encontrar esse cara aqui e vai carregar isso para dentro das variáveis de ambiente.
+
+229
+00:10:58.520 --> 00:11:04.480
+E depois para ter acesso a variável de ambiente em si, agora eu vou deletar aqui esse token que eu tinha escrito aqui
+
+230
+00:11:04.480 --> 00:11:11.199
+e isso vai ser os.environ, de environment, são as variáveis de ambiente,
+
+231
+00:11:11.199 --> 00:11:16.400
+e eu tenho que passar exatamente o nome que eu tinha colocado aqui, então eu vou copiar de lá e colar aqui.
+
+232
+00:11:16.400 --> 00:11:23.120
+E isso daqui é uma função do módulo OS, que já vem por padrão com Python, então eu preciso também importar aqui em cima o port OS.
+
+233
+00:11:23.120 --> 00:11:27.519
+Então vejam agora, vocês têm um código que vocês conseguem compartilhar com qualquer pessoa
+
+234
+00:11:27.519 --> 00:11:33.839
+e falar para a pessoa, cara, vai lá no site, pega a sua chave, bota a chave dentro de um arquivo .env
+
+235
+00:11:33.839 --> 00:11:36.440
+e aí quando tu rodar, vai funcionar da forma certa.
+
+236
+00:11:36.440 --> 00:11:39.440
+Só para vocês verem que eu não estou mentindo, vou executar aqui de novo,
+
+237
+00:11:39.440 --> 00:11:42.720
+vejam que deu certo a chamada, voltou os dados que eu gostaria que voltasse.
+
+238
+00:11:42.720 --> 00:11:47.519
+Então o meu código carrega a variável de ambiente a partir desse arquivo .env,
+
+239
+00:11:47.519 --> 00:11:53.919
+ele lê o token aqui assim, acessando as variáveis de ambiente, e ele passa o token na hora que eu for fazer a chamada para API.
+
+240
+00:11:53.919 --> 00:11:57.599
+Então aqui eu quero pausar mais uma vez para a gente montar mais um mini projeto,
+
+241
+00:11:57.599 --> 00:12:01.680
+onde a gente vai desenvolver um dashboard que vai utilizar basicamente esse código aqui
+
+242
+00:12:01.680 --> 00:12:06.959
+para exibir qual é a temperatura e quais são os dados do tempo de algum lugar qualquer que a gente for pesquisar.
+
+243
+00:12:06.959 --> 00:12:08.559
+Vamos seguir então para a próxima aula.
+

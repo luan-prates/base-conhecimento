@@ -1,0 +1,47 @@
+---
+tipo: aula
+curso: "Analista de Dados"
+disciplina: "Modelos de Classificação e Regressão"
+modulo: "Como os modelos de Machine Learning aprendem?"
+aula: 16
+titulo: "Regressão logística na prática"
+duracao: "08:05"
+status: transcrita
+conteudo_id: 1238
+video_id: "2578ceb4-9f76-4f33-bb5e-d7ed1ca78b54"
+temas: []
+---
+
+# Regressão logística na prática
+
+[Analista de Dados](../../00-analista-de-dados.md) › [Modelos de Classificação e Regressão](../da22-modelos-de-classificacao-e-regressao.md) › [Como os modelos de Machine Learning aprendem?](da22-m02-como-os-modelos-de-machine-learning.md)
+
+← [O custo de uma regressão logística](../m02-como-os-modelos-de-machine-learning/da22-m02-a15-o-custo-de-uma-regressao-logistica.md) · [Regressão Softmax](../m02-como-os-modelos-de-machine-learning/da22-m02-a17-regressao-softmax.md) →
+
+Material: <https://drive.google.com/file/d/1pfnDNeOyuB_jqBEdOtAZCezj2LtaSwtt/view?usp=sharing>
+
+## Transcrição
+
+**[00:00]** Então, vamos trabalhar agora com um conjunto de dados bem popular do mundo do Machine Learning, que é o conjunto de dados Floriris, ou também conhecido como Iris Dataset. Vocês devem ter ouvido falar nele, se já tiveram algum contato com o Machine Learning, porque também é um dos conjuntos de dados bem clássicos. Qual que é a ideia aqui? Existiu um biólogo britânico, em 1936, que fez um catálogo de três tipos de espécies de flores de íris, que seria a cetosa, a versicolor e a virgínica, e ele fez algumas medições nas estruturas físicas dela, principalmente na sépala e na pétala dela, e só com essas duas informações, a sépala e a pétala, largura, altura, a gente consegue montar modelos de Machine Learning que consiga classificar cada um deles.
+
+**[00:46]** Então, só olhando isso, vocês vão perceber que é um conjunto de dados bem interessante, porque ele é bem separado. As íris do tipo cetosa estão em algum lugar no gráfico, tem uma combinação específica de larguras e alturas de sépala e pétala, a versicolor e a virgínica também. Então, é um conjunto de dados bem padrão, e a gente pode importar ele dentro do Scikit-learn de uma forma bem fácil, da mesma forma como a gente fez com o MNIST. Então, vou importar aqui, from Scikit-learn, import datasets, vou pedir para ele carregar esse meu conjunto de dados usando datasets.loadiris. Eu vou executar, é um conjunto de dados bem tranquilo, e eu vou pedir para visualizar quais são as keys nesse meu resultado, nesse meu data frame. Então, a gente tem aqui, da mesma forma como a gente tinha no MNIST, data, target, algumas informações de descrição, nome das features.
+
+**[01:36]** Eu vou mostrar para vocês como são esses dados. A gente tem aqui quatro colunas e tem, deixa eu ver quantos, 150 flores diferentes com quatro colunas. O que cada uma dessas colunas representa? Vamos ver aqui, acessando o Keys, eu vou pegar o Feature Names, para a gente entender. Então, ele tem aqui, altura da sépola, largura da sépola em centímetro e o mesmo para a pétala. Então, são esses valores que a gente tem aqui. E eu também teria para cada uma dessas 150, a classe delas associada. Então, aqui ele já está colocado entre 0, 1 e 2, mas caso a gente queira saber, é só colocar aqui target names, a gente vai ter que o 0 é o cetosa, o 1 é o versicolor e o 2 é o virgínica. Seriam essas três aqui.
+
+**[02:23]** Então, vamos lá. Como o modelo de regressão logística é um modelo de classificação binário, e vocês vão ver depois que a gente, mesmo com a estrutura binária dele, a gente vai conseguir fazer classificação multiclasse, eu vou preferir começar aqui, pegando a essência dele, fazendo uma classificação, se o nosso dado, ele é ou não é um tipo de classe específico. Nesse caso, eu vou tentar prever, dado esses parâmetros aqui, se aquela flor é ou não é da classe virgínica. Então, na vida real, qual seria a essência? Eu construiria esse modelo e eu poderia sair a campo, medir algumas dessas flores, jogar no meu modelo e perguntar, ó modelo, eu vi essas flores aqui com essas características na vida real, que classe é essa? E ele vai me dizer, isso aqui é virgínica, ou é versicolor ou é cetosa.
+
+**[03:11]** E aí, para simplificar também, eu vou fazer um modelo que ele use apenas uma dessas colunas, eu não vou usar as quatro, para não confundir vocês, para a gente conseguir visualizar melhor a relação entre elas, eu vou começar só com essa última, que vai ser a largura da pétala. Então, eu vou dizer que o meu X vai ser o IrisData, e eu vou pegar todas as linhas e apenas a terceira coluna. E meu Y vai ser o IrisTarget, só que eu não posso sair colocando dois aqui, porque o meu modelo é binário, então eu vou ter que converter isso aqui em verdadeiro ou falso. Como é um problema onde eu estou prevendo se ela pertence ou não à classe virgínica, se ela é da espécie virgínica, então eu vou transformar em true ou false. Então, nesse caso, eu vou perguntar se ela pertence ao 2. Então, sempre que essa combinação de parâmetros levar à classe virgínica, eu vou ter o Y marcado como o true, do contrário, ele é marcado como o false.
+
+**[04:03]** E eu vou abrir um parênteses aqui, e eu vou só trocar o tipo de dado para np.int, colocando um ponto aqui. Então, a gente já tem o X e o Y, e vocês devem ter percebido que, da mesma forma como nos primeiros cursos aqui da plataforma, o processo de entender como o modelo funciona na matemática por trás dele é muito mais complexo do que realmente executar ele. Machine Learning, a gente já tem muita coisa construída que facilita bastante o nosso processo, e aqui vocês vão ver o quão fácil é treinar um modelo de regressão logística. Para isso, eu vou vir aqui e vou digitar from scikit-learn.linearmodel import logistic regression. Eu vou instanciar ele, então o logreg vai ser igual a ele mesmo. Não vou passar nenhum parâmetro aqui dentro, vou usar os parâmetros normais.
+
+**[04:50]** E o logreg, vou dar um .fit. Então, ele vai aplicar aqui dentro um modelo de gradient descent usando aquela função de custo que eu expliquei para vocês anteriormente, e aí está feito. Nosso modelo está treinado. E agora eu quero, pegando esse modelo aqui, eu vou pegar vários valores que eu vou gerar de pétalas e eu vou ver qual é o ponto aonde ele faz a transição, a partir de que momento ele acha que aquela característica de pétala é ou não é da classe virgínica. E aí, para isso, eu vou criar uma figure, vou colocar um padrão, um tamanho que eu sempre coloco aqui, de 25 por 8, para a minha tela ficar bom, e eu vou criar um vetor contendo vários valores fictícios de pétalas diferentes. Eu vou usar o np.leanspace, vamos de 0 a 3, colocar mil pontos aqui.
+
+**[05:38]** Vou dar um reshape de menos 1 e 1, só para poder encaixar esse valor, e eu vou chamar de xnew. E eu vou calcular, em vez de pedir para ele me dizer verdadeiro ou falso, eu quero ver como aquela curva vai variando. Então, esse modelo de regressão logística, ele também tem uma função legal, que é o predictProba, que ele vai predizer a probabilidade desse valor aqui pertencer ou não à classe que a gente treinou. E aí, para isso, eu vou dar um predict, só que em vez de ser só o predict, eu vou colocar o proba, e eu vou passar esse vetor de x aqui. E agora, eu vou fazer um plot no xnew, no y, aqui eu só vou alterar para proba. Vamos colocar todas as linhas e o 1, ou seja, quando ele não acha que é. E aqui, se eu executar isso aqui, ele demora um pouquinho. Aqui a gente colocou um gráfico, mas não preencheu ele, mas o meu yproba, vocês vão ver que esse valor complementa esse, porque aqui ele está dizendo qual probabilidade não ser, e aqui qual probabilidade que ele acha de ser.
+
+**[06:34]** Vamos plotar esse valor para vocês verem. Eu vou vir aqui, vou dar um plt.plot, xnew, e eu vou plotar só todas as linhas, só a segunda coluna, quando ele acha que é a iris virgínica. E eu executar, olha lá. A partir do valor de pétala maior do que 1.6 ou 1.7, ele já acha que pertence àquela classe. Daqui para cima, ele acha quase todos. Então, é assim que a gente faz para treinar um modelo de regressão logística. É bem simples a essência dele. E ele também poderia ser utilizado para treinar um modelo de multi-classes. Aqui no Scikit-Learn, a essência seria a mesma. Ele poderia só passar um hipston contendo várias classes aqui dentro e ele automaticamente conseguiria fazer isso. Mas como que ele faz isso?
+
+**[07:21]** Internamente, o Scikit-Learn usa um conceito chamado modelos de one-versus-rest. O que ele faz? Ele treina vários modelos de regressão logística dele, interna, e ele fica comparando para cada uma das classes que ele treinou se aquela classe tem uma previsão maior do que as outras. Quando aquela classe tiver uma previsão maior do que as outras, ele vai conseguir definir que aquela classe pertence a uma delas. Então, é assim que o Scikit-Learn usaria a regressão logística para fazer predição de, por exemplo, todas as classes. Mas, em suma, o mais importante que eu queria que vocês compreendessem era isso. Era treinamento do modelo, o funcionamento dele por trás e como é que é feito o cálculo de custo dele. Qualquer dúvida que tenha ficado em relação a esse modelo, deixe nos comentários abaixo.
+
+---
+
+← [O custo de uma regressão logística](../m02-como-os-modelos-de-machine-learning/da22-m02-a15-o-custo-de-uma-regressao-logistica.md) · [Regressão Softmax](../m02-como-os-modelos-de-machine-learning/da22-m02-a17-regressao-softmax.md) →

@@ -1,0 +1,326 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.760
+Olá, muito bem-vindos novamente a nossa aula. Continuando aqui na DAG do Aircraft Types,
+
+2
+00:00:05.760 --> 00:00:11.760
+vamos fazer a parte de transformação. Para isso, eu vou precisar de um operador Python.
+
+3
+00:00:11.760 --> 00:00:26.959
+Então, vou importá-lo. Então é from airflow.providers.standard.operators.python import Python
+
+4
+00:00:26.959 --> 00:00:35.840
+operator. Então, eu vou fazer agora o transform, igual a Python operator. O ID dessa task vai ser
+
+5
+00:00:35.840 --> 00:00:40.959
+transform. E a função que vai fazer essa transformação, que a gente chama de Python
+
+6
+00:00:40.959 --> 00:00:49.919
+callable, vai ser transformAircraftTypes. E eu não tenho essa função escrita ainda,
+
+7
+00:00:49.919 --> 00:00:58.080
+vou escrever. E para isso, eu vou criar um outro arquivo chamado AircraftTypesHelper.
+
+8
+00:01:01.840 --> 00:01:08.160
+E eu vou aqui no antigo projeto, na parte de transformar, tem a parte que transforma
+
+9
+00:01:08.160 --> 00:01:13.279
+AircraftTypes. Então, eu vou copiar. Chamo ele de transformAircraftTypes. Eu vou copiar,
+
+10
+00:01:13.279 --> 00:01:19.680
+que a gente já tinha. A gente vai pegar a saída do operador HTTP operator. E essa saída vai ser
+
+11
+00:01:19.680 --> 00:01:26.000
+transformada em transformAircraftTypes. Então, eu vou colocar aqui a função. Vou chamar ela só de
+
+12
+00:01:26.000 --> 00:01:34.000
+transformAircraftTypes. Eu fiz junto. No banco de dados, eu tenho que tomar um pouco mais de cuidado
+
+13
+00:01:34.000 --> 00:01:42.320
+porque às vezes as coisas vêm como nulo. Então, eu posso optar em salvar como nulo e tal, mas eu
+
+14
+00:01:42.320 --> 00:01:47.440
+vou seguir uma outra metodologia. E quando o dado não estiver disponível, eu vou deixar com uma
+
+15
+00:01:47.440 --> 00:01:53.919
+string vazia. Isso é uma opção. Você pode deixar nulo ou com uma string vazia. Então, aqui eu vou
+
+16
+00:01:53.919 --> 00:02:00.400
+fazer o seguinte. Quando vier none, eu vou colocar uma string vazia, por isso o OR. Eu vou obrigar
+
+17
+00:02:00.400 --> 00:02:10.080
+isso aqui se transformar sempre em uma string. Então, vou colocar o str para forçar. E independente
+
+18
+00:02:10.160 --> 00:02:15.199
+da string que eu conseguir, eu vou colocar ela para maiúsculo. E vou seguir esse padrão por
+
+19
+00:02:15.199 --> 00:02:19.520
+resto do que eu tenho aqui. Eu quero que as coisas fiquem em maiúsculo no banco de dados. E quando
+
+20
+00:02:19.520 --> 00:02:27.520
+não tiver, vai ficar vazio. Descrição sempre vem, mas eu poderia fazer isso também, mas a descrição
+
+21
+00:02:27.520 --> 00:02:32.960
+eu vou deixar do jeito que ela vem mesmo. Mas você pode fazer essa mesma coisa aqui também, botar
+
+22
+00:02:32.960 --> 00:02:38.479
+para upper se quiser. O que está faltando? Bom, o problema é que eu não recebo páginas como recebia
+
+23
+00:02:38.559 --> 00:02:47.440
+lá no projete ETL base. Aqui a comunicação usamos xcom. Então, quando o extract termina, ele manda
+
+24
+00:02:47.440 --> 00:02:54.080
+esses dados todos. E aí você vai ter que extrair esses dados com um pool. Ele envia com um push
+
+25
+00:02:54.080 --> 00:03:00.399
+internamente e a chave, como é um return, deve ser um return value. Então, aqui a chave é return
+
+26
+00:03:00.399 --> 00:03:05.919
+value. Você vai ter que fazer um pool usando essa chave aqui. Então, vamos fazer isso. Você pode
+
+27
+00:03:05.919 --> 00:03:12.240
+passar o kw args, como já fiz em outra vez, mas você pode passar diretamente o parâmetro ti, que é
+
+28
+00:03:12.240 --> 00:03:25.119
+um parâmetro nomeado. E ele é um tipo runtime task instance. E você pode importar isso daí, esse
+
+29
+00:03:25.119 --> 00:03:42.559
+tipo, fazendo from airflow.sdk.executiontime.taskrunner import runtime instance. A vantagem é que agora eu posso
+
+30
+00:03:42.559 --> 00:03:48.960
+colocar ti ponto e vão aparecer os métodos dele. No caso, vai aparecer o pool, né? XcomPool. Aí eu vou
+
+31
+00:03:48.960 --> 00:03:56.800
+fazer um XcomPool. Vou utilizar a task com a id extract, né? Que é a task anterior, lembra?
+
+32
+00:03:56.800 --> 00:04:03.919
+Era extract. E ele vai pegar para o padrão a chave lá, mas eu posso colocar, se eu quiser, também aqui
+
+33
+00:04:03.919 --> 00:04:11.520
+direto que return value. Na primeira implementação eu não coloquei e funcionou, tá? Mas você pode colocar ou não.
+
+34
+00:04:11.520 --> 00:04:17.760
+Eu gosto de colocar as coisas mais explícitas. Então, isso aqui vão ser as páginas, pages. Todas as páginas
+
+35
+00:04:17.760 --> 00:04:26.640
+que eu tenho é retornada lá no extract, que é uma é uma lista de strings, né? Por que que é uma lista de strings?
+
+36
+00:04:26.640 --> 00:04:35.200
+Vamos aqui no aeroporto de XcomPool. Você olhar, essas coisas estão entre aspas, tá vendo? Tem uma lista que
+
+37
+00:04:35.200 --> 00:04:43.440
+tem conchetes aqui e aí abre aspas e começa. Aí o 0, depois o 1, né? O primeiro item, que é a primeira
+
+38
+00:04:43.440 --> 00:04:51.119
+parte, página 0, página 1 e tá como string, tá? Não como dicionário. Então, é um string que representa um
+
+39
+00:04:51.119 --> 00:04:58.559
+JSON. Então, você vai ter que carregar isso daí usando o método loads do JSON, do pacote JSON. Então, realmente é uma
+
+40
+00:04:58.559 --> 00:05:03.119
+lista de strings. Por um momento eu pensei que era uma lista de dicionários, mas não é. Então, eu tenho meus
+
+41
+00:05:03.119 --> 00:05:08.480
+resultados. Eu vou puxar isso aqui para baixo. Eu tenho os meus resultados, que é o que eu vou retornar.
+
+42
+00:05:08.480 --> 00:05:18.239
+Eu tenho o aircraft types, que é uma lista. Vou enfeitar aqui como uma lista de dicionários, né? E esse loop
+
+43
+00:05:18.239 --> 00:05:25.200
+aqui eu vou mudar um pouco. Vai ser para cada página, em português e inglês, loop, das páginas do aircraft types,
+
+44
+00:05:25.200 --> 00:05:32.160
+que eu chamei só de pages. E aqui eu vou chamar de página também, em inglês. Você pode deixar em português se quiser.
+
+45
+00:05:32.559 --> 00:05:41.760
+Não tem problema. Então, ele tá fazendo aqui, nessa linha 10 e 11, ele tá pegando todas as páginas e colocando
+
+46
+00:05:41.760 --> 00:05:48.640
+como uma única lista, né? Então, todas as páginas como uma única lista. E aqui, só que isso não vai acontecer,
+
+47
+00:05:48.640 --> 00:05:53.679
+porque aqui o aircraft types tá dentro de uma string, né? Então, eu tenho que primeiro transformar em dicionário.
+
+48
+00:05:53.760 --> 00:06:03.600
+Ah, sim. Então, vamos lá. Vamos usar o JSON. Import. Isso. Import. JSON. Aí, sim, eu vou poder conseguir transformar
+
+49
+00:06:03.600 --> 00:06:13.519
+em dicionário. Colocar a page como JSON.loads para carregar uma string e eu passo a página. Então, eu transformo
+
+50
+00:06:13.519 --> 00:06:26.079
+a página de uma string, ela vira um dicionário, na linha 12. E aí, na linha 13, eu pego todos os tipos de aviões e tal
+
+51
+00:06:26.079 --> 00:06:33.040
+e vou criar como uma única lista, né? Em vez de ser uma lista de listas, né? Porque a craft type, quando você transforma
+
+52
+00:06:33.040 --> 00:06:42.000
+em JSON, ele vira uma lista. Ó, tá aqui um conchetes, né? Isso, a gente estudou tudo isso lá no ETL básico, certo?
+
+53
+00:06:42.000 --> 00:06:50.720
+Só que lá, a coisa não era em string, né? Aqui tá sendo transformada pelo HTTP Operator. Então, com essa adaptação,
+
+54
+00:06:50.720 --> 00:06:58.720
+acredito que a gente já consegue fazer a transformação, tá? Então, pegando a lista de todos os aviões, né?
+
+55
+00:06:58.720 --> 00:07:04.959
+Todas as aeronaves, eu vou fazer essa transformação aqui como sendo uma única lista e retorno o resultado, né?
+
+56
+00:07:04.959 --> 00:07:11.119
+Porque eu vou anexando o resultado. Então, é uma pequena adaptação do que tinha antes. A diferença que eu tive que
+
+57
+00:07:11.119 --> 00:07:20.480
+puxar o resultado eu mesmo e transformar cada página de string para dicionário e o resto praticamente ficou tudo igual.
+
+58
+00:07:20.480 --> 00:07:29.359
+E só essa normalização que eu quis pra deixar, quando não vier, esses itens, que às vezes eles faltam, como uma string vazia.
+
+59
+00:07:29.359 --> 00:07:36.559
+E como tá com string mesmo, vou colocar todo mundo maiúsculo, porque pode ser que venha uns minúsculos e outros maiúsculos.
+
+60
+00:07:36.559 --> 00:07:43.839
+E eu preciso usar isso aqui como uma espécie de índice pra buscar o tipo de aeronave. Então, era melhor que fosse todo mundo do mesmo jeito,
+
+61
+00:07:43.839 --> 00:07:50.000
+todo mundo maiúsculo, tá certo? Então, vamos executar essa DAG, mas antes disso, tem que fazer a importação.
+
+62
+00:07:50.000 --> 00:08:04.000
+Vamos ver se o... não, o VSCode não tá ajudando. Então, vai ser from aircraft types help import transform aircraft types.
+
+63
+00:08:04.079 --> 00:08:11.279
+É, é porque lá tá transforma, por isso que tá dando erro. Vou copiar aqui, CTRL-C e botar o mesmo nome.
+
+64
+00:08:13.279 --> 00:08:19.040
+Pronto. E aqui eu vou tirar isso também, né? Mesmo nome. Pronto. Acabou o problema de nomes.
+
+65
+00:08:19.040 --> 00:08:24.959
+Vamos importar, ver se aparece algum erro. É, 5 DAGs importadas, parece que não deu nenhum problema.
+
+66
+00:08:24.959 --> 00:08:34.880
+E vamos lá no nosso ETL, no SQLAircraftTypes, vamos executar. Vamos ver se ele vai dar...
+
+67
+00:08:34.880 --> 00:08:43.679
+Ah, esqueci de uma coisinha, pessoal. Falhou o transform aqui, porque ele tá esperando dados do extract. A gente esqueceu de colocar.
+
+68
+00:08:43.679 --> 00:08:52.159
+Que, primeiro, a gente vai fazer o extract, e o resultado do extract é que vai para o transform.
+
+69
+00:08:52.320 --> 00:08:58.400
+Na hora que eu tava executando, eu já imaginei que ia falhar. Falhou só ele, né? Porque ele não recebeu dados do extract.
+
+70
+00:08:58.400 --> 00:09:06.640
+Agora vamos executar novamente. Eu acho que dá pra carregar a DAG daqui, ao invés de fazer o resserialize aqui, eu acho que tem como carregar aqui, sabia?
+
+71
+00:09:06.640 --> 00:09:16.960
+Vamos aqui na DAG e reparse DAG. Vamos ver qual versão tá, tá? V4. Reparse DAG. Deixa eu atualizar. V4 ainda?
+
+72
+00:09:16.960 --> 00:09:23.359
+Bom, vou executar e ver se agora dá certo, senão a gente faz o resserialize. Eu tendo a fazer sempre as coisas em linha de comando.
+
+73
+00:09:23.359 --> 00:09:30.960
+É uma mania minha. Uso menos interface gráfica possível. Tô fazendo o extract, quando ele terminar e faz o transform.
+
+74
+00:09:30.960 --> 00:09:40.159
+Fez o transform. Então o extract correu as páginas, retornou essa lista, e aí no transform, nessa instância que deu certo, né?
+
+75
+00:09:40.239 --> 00:09:46.400
+Que a gente sabe. Ele retornou todos esses itens, ó. Como um grande listão, né?
+
+76
+00:09:46.400 --> 00:09:53.280
+Como um grande listão, tá? Aí tá tudo em letra maiúscula, o ItaSuba e o ItaMem.
+
+77
+00:09:53.280 --> 00:10:00.000
+Bom, parece que ele fez tudo como a gente queria, né? Ele mostra de um certo número de itens até um certo número de dados.
+
+78
+00:10:00.000 --> 00:10:12.000
+Não é que não continua, porque ele não expande de uma vez todos os itens aqui na interface gráfica, mas ele tá fazendo tudo direitinho, tá todos os itens aqui, centenas de itens, tá bom?
+
+79
+00:10:12.000 --> 00:10:23.000
+Então eu vou parar por aqui e na próxima aula a gente vai fazer a parte de banco de dados propriamente dito, porque agora que a gente fez o extract e o transform, a gente pode fazer o load.
+
+80
+00:10:23.000 --> 00:10:41.000
+Só que o load tem que ser precedido de criar o banco de dados e criar a tabela, então na verdade a gente vai em algum momento executar uma DAG que cria o banco de dados e depois a gente vai colocar aqui antes do extract o create database, alguma coisa do tipo, antes de salvar.
+
+81
+00:10:41.000 --> 00:10:54.000
+Mas essa parte vai ficar para a próxima aula, então até a próxima aula, tchau, tchau.
+

@@ -1,0 +1,74 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:09.760
+Olá, muito bem-vindos novamente a nossa aula e comprometido, agora vamos começar a entender como construir um ADEG para o API do aeroporto de Skipool.
+
+2
+00:00:09.760 --> 00:00:21.920
+Eu já estou logado aqui no meu dashboard do aeroporto de Skipool. Se você não lembra como fazer o seu login aqui no dashboard, basta você ir no nosso curso sobre o API do aeroporto de Skipool.
+
+3
+00:00:21.920 --> 00:00:33.279
+Eu já estou aqui no dashboard, a gente tem as nossas chaves de API que a gente vai usar depois, mas eu estou mais interessado agora na documentação, para a gente relembrar os endpoints que a gente tem.
+
+4
+00:00:33.279 --> 00:00:58.880
+Então aqui nós temos endpoints, flights que retornam um voo de acordo com a ID, flights simplesmente que retornam todos os voos, airlines que retornam as linhas aéreas, pode ser linhas aéreas por identificação, aircraft types são os tipos de aeronave, destinations são os destinos.
+
+5
+00:00:59.119 --> 00:01:20.160
+Só que eu não estou interessado nesses que precisam de ID, eu vou querer somente para salvar no banco de dados, os voos, as linhas aéreas, os tipos de aviões e aeronaves e os destinos, isso tudo vai ser salvo em um banco de dados SQL, um banco de dados PostgreSQL.
+
+6
+00:01:20.320 --> 00:01:38.720
+E aí a gente vai poder acessar esses dados desse ETL, usando o debiver, então o propósito do projeto de certa forma é você ter uma duplicada dos dados que estão lá na API para acesso local, para que você possa fazer vários acessos e não se preocupar com o tempo de resposta da API.
+
+7
+00:01:39.680 --> 00:02:08.080
+Então vamos pegar aqui por exemplo o airlines e ver qual é a cara dele, então um exemplo do esquema é, a gente espera que venha um Jason, ele tem um campo airlines em uma página, e retorna uma lista de valores, só que cada página é isso daqui, a gente vai ter que entender novamente como é aquele esquema de paginação.
+
+8
+00:02:08.240 --> 00:02:37.199
+E então existe a necessidade, se eu quero todas as linhas aéreas, eu juntar todas as listas de todas as páginas, então tem um esquema que eu vou ter que fazer a transformação de dados, como ocorreu lá no curso sobre API do Aeroporto de Esquipul, sobre ETL, e eu vou ter que juntar todas as listas de todas as páginas em um grande listão para poder fazer o processamento e colocar dentro do banco de dados, então é mais ou menos dessa maneira que vai funcionar.
+
+9
+00:02:37.520 --> 00:03:05.520
+E como a gente já fez a maior parte desse código, a gente vai fazer uma adaptação, a gente vai pegar o código que era lá do projeto do Aeroporto de Esquipul, o ETL, e puxar esse código para cá e a gente vai copiar as partes que interessam e fazer as modificações adequadas, por exemplo, todo o problema de paginação a gente vai ter que fazer uma adequação, e também a questão de salvar os dados, a gente salvava os dados antes num arquivo CSV,
+
+10
+00:03:05.520 --> 00:03:11.520
+a gente vai salvar os dados no banco de dados PostgreSQL, então vai ter que ter uma certa adaptação.
+
+11
+00:03:11.520 --> 00:03:27.039
+Só para relembrar o esquema de paginação, vamos ver se eu acho aqui na documentação, a paginação ocorre da seguinte forma, dentro dos cabeçalhos da primeira requisição que você faz na API, ela retorna um tal de link, vai ter um campo chamado link,
+
+12
+00:03:27.279 --> 00:03:52.320
+aí esse campo ele vem com links para a próxima página da API, aí tem essa identificação, chama next, a próxima página, e para a última página da API, last, também pode ter os intermediários, que seria, você está no meio do caminho, você já pegou algumas páginas,
+
+13
+00:03:52.320 --> 00:04:20.640
+então ele tem uma referência para a primeira página, que é esse link que vai ter aqui, ele tem uma referência para a página anterior, que é esse link aqui, é previous né, a página anterior, e para a próxima página, next, aí seria essa, e para a última página, e quando você chega na última página, aí você só tem referência para a página anterior e para a primeira página, que é first.
+
+14
+00:04:20.959 --> 00:04:48.320
+Então é isso, a gente vai utilizar esse mesmo esquema lá no Airflow, além disso, o cabeçalho deve ter o Accept, a Application JSON, para dizer que você está aceitando um arquivo JSON, o ID do aplicativo que você está desenvolvendo, que está lendo o Aeroporto de Skipool, e a PPKey, que é a chave, e também a versão desse recurso, que é do Aeroporto de Skipool.
+
+15
+00:04:48.320 --> 00:05:16.320
+Você tem que mandar isso aqui em todas as requisições, e a gente vai fazer isso usando aquele esquema de conexões do Airflow, ao invés de eu colocar isso aqui dentro do Python, salvando em variável de ambiente, num arquivo .env, e por aí vai, não, eu vou colocar isso dentro do Airflow, naquela parte administrativa de conexões, tá, e aí tendo esses dados aqui prontos, eu vou usar essa conexão para o Aeroporto de Skipool,
+
+16
+00:05:16.320 --> 00:05:24.320
+essa conexão que vai estar sendo criada lá dentro do Airflow, e aí eu posso usar dentro do meu código Python na minha DAG, tá certo?
+
+17
+00:05:24.320 --> 00:05:44.320
+Então vai ser esse o esquema, a gente vai reaproveitar o código, mas as coisas vão ser diferentes, porque a gente está dando um upgrade, né, antes a gente tinha um ETL manual, que não usava uma ferramenta mais moderna como o Airflow, e a gente estava salvando somente num arquivo CSV, e agora a gente vai salvar isso em um banco de dados,
+
+18
+00:05:44.320 --> 00:05:55.320
+tá, um banco de dados PostgreSQL, então a gente fica por aqui nessa aula, e na próxima aula vamos colocar esses dados de cabeçalho e criar a conexão lá no Airflow, até a próxima aula, tchau, tchau!
+

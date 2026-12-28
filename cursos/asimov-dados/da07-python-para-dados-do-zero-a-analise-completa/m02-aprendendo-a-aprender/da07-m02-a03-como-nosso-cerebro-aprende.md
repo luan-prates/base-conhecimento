@@ -1,0 +1,45 @@
+---
+tipo: aula
+curso: "Analista de Dados"
+disciplina: "Python para dados: do zero à análise completa"
+modulo: "Aprendendo a aprender"
+aula: 3
+titulo: "Como nosso cérebro aprende?"
+duracao: "06:53"
+status: transcrita
+conteudo_id: 59235
+video_id: "842f682c-b525-4b18-b629-614c6e91a9ad"
+temas: []
+---
+
+# Como nosso cérebro aprende?
+
+[Analista de Dados](../../00-analista-de-dados.md) › [Python para dados: do zero à análise completa](../da07-python-para-dados-do-zero-a-analise-completa.md) › [Aprendendo a aprender](da07-m02-aprendendo-a-aprender.md)
+
+← [O que, como e por quê?](../m02-aprendendo-a-aprender/da07-m02-a02-o-que-como-e-por-que.md) · [Hábitos e procrastinação](../m02-aprendendo-a-aprender/da07-m02-a04-habitos-e-procrastinacao.md) →
+
+Material: <https://drive.google.com/file/d/1luIw2jYhDM8JYbgtliRk2HnwMIFDceUr/view?usp=sharing>
+
+## Transcrição
+
+**[00:00]** Nessa aula, eu vou te ensinar um pouco sobre como o nosso cérebro aprende. E isso é muito importante quando a gente fala de aprender a aprender, porque no momento que a gente entende como o nosso cérebro funciona, fica muito mais fácil, a gente consegue evoluir muito mais rapidamente quando a gente tem um objetivo complexo, como aprender a programar em Python. Eu baseei essa aula no livro Aprendendo a Aprender, do autor Daniel Dall'Acqua e no curso do Coursera de mesmo nome. Então, fica aí a indicação caso você queira se aprofundar. O nosso cérebro é formado por bilhões de neurônios que se comunicam através de impulsos elétricos chamados de sinapses. A nossa capacidade de aprender está diretamente ligada à capacidade dos nossos neurônios em transmitir informação através das sinapses.
+
+**[00:45]** E quando a gente aprende algo novo, a gente está efetivamente criando novas conexões dentro do nosso cérebro, a gente cria novas sinapses. E no início, essa conexão vai ser fraca, ineficiente, afinal, a gente está aprendendo aquela coisa, mas conforme a gente vai usando e aprendendo e praticando, essa conexão vai ficando mais forte e mais rápida. A gente essencialmente cria uma nova rota, uma nova associação de conteúdos que antes não existiam no nosso cérebro. Então, se você me perguntar agora o que é uma função em Python, eu consigo te responder isso sem consultar material nenhum, porque essa informação já está consolidada no meu cérebro. Eu já criei essa rota mental e eu consigo acessá-la sempre que eu precisar de forma bastante rápida. O nosso cérebro opera em dois modos principais, o modo de foco e o modo difuso. E pelo nome mesmo, você talvez já tenha uma intuição do que cada um desses nomes representa.
+
+**[01:34]** O modo de foco está associado à nossa tensão ativa, é aquele modo que a gente precisa usar para concentrar no que a gente precisa fazer, aprender o conteúdo, ler um livro, estudar para uma prova. Esse modo também está associado a usar o nosso raciocínio lógico para resolver um problema ou para chegar a alguma solução. Já o modo difuso está relacionado com o estado de relaxamento, aquela famosa viagem que o nosso cérebro dá. Nesse modo, a gente se permite ficar divagando com poucas amarras e a gente atua de uma forma mais criativa. Você pode até achar que esse modo não serve para nada, afinal a gente está lá viajando, mas é nesse modo de funcionamento difuso que as memórias de longo prazo são consolidadas e que a gente aprende de fato o conteúdo que a gente estudou anteriormente. Então é quase como ir na academia.
+
+**[02:20]** O modo de foco é o treino, onde a gente está puxando peso e fazendo esforço, e o modo difuso é os intervalos para relaxamento. E note que a gente precisa dos dois para atingir o nosso objetivo. Mas se a gente não tiver períodos de descanso de modo difuso de funcionamento do cérebro, a gente corre o risco de se lesionar e não conseguir continuar a aprender. Sabe aquela coisa do aluno que está ficando louco de tanto estudar para uma prova, para um vestibular, e todo mundo ao redor está falando cara, sai um pouco, dá uma relaxada, vai andar um pouco pela rua. É exatamente isso, a gente precisa desses momentos de modo difuso até para conseguir reter melhor aquilo que a gente fez ou o que a gente aprendeu nos momentos de foco. E já que eu mencionei a memória de longo prazo, eu acho interessante aqui dimensionar os dois tipos de memória que a gente tem. A primeira é a memória de curto prazo, que também é conhecida como memória de trabalho.
+
+**[03:08]** É aquela memória que a gente precisa usar para o momento que a gente está aprendendo, ou decorando, ou vendo algum conteúdo. Sabe quando alguém diz um nome, um endereço, um número para você anotar? No tempo entre você ouvir a informação que a pessoa passou e anotar no papel ou computador, você precisa usar a sua memória de trabalho para guardar aquela informação. E talvez daqui a dois minutos você tenha esquecido, afinal ela é de curto prazo, você precisa só dela naquele momento específico. Então se eu estou estudando ou lendo um livro, essa informação está vindo num primeiro momento para dentro da minha memória de trabalho. E o que a gente espera é que com o tempo, com a prática, a repetição, essa informação passe da memória de trabalho e comece a entrar na nossa memória de longo prazo. E na memória de longo prazo é onde fica armazenada informações que a gente acessa depois de dias, meses ou até anos.
+
+**[03:54]** E quanto mais a gente repete e retoma a memória, mais fácil fica de retomar ela mais vezes. Vocês provavelmente sabem o nome de vocês desde quando vocês nasceram, porque essa informação foi sempre muito repetida dia após dia. Agora, se a última vez que vocês se depararam com conteúdo de matemática ou biologia foi lá na escola, talvez vocês se lembrem do conceito de nome, mas não consigam explicar porque já ficou um pouco mais esquecido. Sabendo disso, para o aprendizado ser eficiente, a gente vai precisar de duas coisas. Em primeiro lugar, a nossa memória de trabalho precisa estar liberada para que a gente consiga aprender nos momentos de foco. Então, quando você for aprender, tire tudo que é notificação, mensagens, abas abertas, porque aquilo vai ficar ocupando espaço na sua memória de trabalho e prejudicando o aprendizado. Você vai perder a eficiência de estudo se metade da sua memória de trabalho estiver ocupada com a conversa de família do WhatsApp.
+
+**[04:44]** E em segundo lugar, a nossa memória de longo prazo precisa ser recrutada com frequência para consolidar cada vez mais aquela informação. Então, revisar o conteúdo de uma aula, fazer exercício ou retomar o conteúdo que você acabou de aprender para você mesmo, são todas formas técnicas que a gente tem para fazer com que essa memória fique retida por mais tempo e de forma mais acessível na nossa memória de longo prazo. E outro ponto importante é que o aprendizado não é linear. É muito comum a gente disparar quando a gente aprende algo novo, mas mais cedo ou mais tarde a gente vai se deparar com a barreira e vai acabar empacando. E isso é normal, sobretudo em programação. Nesses momentos, vale a pena dar um tempo, ativar o modo difuso do cérebro de vocês, revisar alguns conceitos para depois voltar para o problema e tentar encarar ele novamente.
+
+**[05:30]** Vocês têm que se lembrar que o aprendizado se dá em ciclos, ele não é uma linha reta contínua onde vocês vão ter sempre a mesma eficiência para todos os conteúdos. E eu sei que isso de novo está parecendo papo de coaching, mas eu mesmo passei por isso, tá galera? Inúmeras vezes ao aprender a programar, a gente se depara com aquele desafio, a gente fica empacado, a gente tem que dar um tempo para voltar de novo com a cabeça mais fresca. E o que é importante é encarar esses momentos também como parte do aprendizado, porque aí você não fica com aquela sensação de que está falhando no objetivo. Momentos frustrantes não significam que vocês não estão aprendendo. Então, para começar a ativar a tua memória de longo prazo, eu vou retomar aqui o que a gente acabou de falar nessa aula. O modo de foco e o modo difuso são as duas formas com que o nosso cérebro opera. A gente usa o modo de foco quando a gente precisa se concentrar e focar em um assunto, e a gente usa o modo difuso para relaxar, dar uma viajada e consolidar memórias de longo prazo.
+
+**[06:23]** A memória de trabalho é onde a gente guarda a informação que a gente está vendo agora, que a gente está aprendendo e estudando, e a memória de longo prazo é onde a gente armazena as informações que estão consolidadas dentro da nossa cabeça. E a gente tem que sempre ter em mente que o aprendizado se dá em ciclos. Então, se vocês encararem uma barreira, entendam que isso é normal, deem um tempo e depois voltem novamente para o problema que eu tenho certeza que vocês vão conseguir superar. Espero que vocês tenham curtido essa aula sobre como o nosso cérebro funciona e espero que essa informação fique na memória de vocês. Vamos agora para a próxima aula.
+
+---
+
+← [O que, como e por quê?](../m02-aprendendo-a-aprender/da07-m02-a02-o-que-como-e-por-que.md) · [Hábitos e procrastinação](../m02-aprendendo-a-aprender/da07-m02-a04-habitos-e-procrastinacao.md) →

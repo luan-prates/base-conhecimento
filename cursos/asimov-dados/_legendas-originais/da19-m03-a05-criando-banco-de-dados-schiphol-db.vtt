@@ -1,0 +1,474 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:08.700
+Olá, muito bem-vindos novamente a nossa aula. A gente já consegue fazer a extração e transformação desse endpoint do aeroporto de Skipool.
+
+2
+00:00:08.700 --> 00:00:17.500
+Você está vendo que em termos de código é pouca coisa. A gente só teve que ter uma rotina de transformação e algo para paginação.
+
+3
+00:00:17.500 --> 00:00:25.900
+A gente já viu essa rotina de paginação. Mas o HTTP Operator está fazendo uma partida mágica para a gente controlar a lógica.
+
+4
+00:00:25.900 --> 00:00:33.700
+Só que a gente precisa salvar agora. Então eu queria dedicar essa aula a criação da base de dados.
+
+5
+00:00:33.700 --> 00:00:43.200
+Então vamos lá. Vamos primeiro sair do DevContainer e reabrir a pasta localmente.
+
+6
+00:00:43.200 --> 00:00:49.599
+E eu vou querer ver o Docker Compose. E vamos começar a observar o Docker Compose a partir dessa aula.
+
+7
+00:00:49.799 --> 00:00:55.400
+Então o primeiro serviço que eu queria mostrar são os serviços auxiliares com o Postgres.
+
+8
+00:00:55.400 --> 00:01:03.099
+O que o Postgres faz? Ele utiliza um usuário Airflow com um password Airflow.
+
+9
+00:01:03.099 --> 00:01:08.400
+Então é tudo Airflow porque está tudo padronizado. E tem um banco de dados chamado Airflow que é criado.
+
+10
+00:01:08.400 --> 00:01:17.699
+Que controla todos os metadados do Airflow. Todas as DAGs são salvas. As execuções, os logs e por aí vai.
+
+11
+00:01:17.699 --> 00:01:28.500
+E tudo é salvo num volume. Então está aqui. Primeiro quando você vai utilizar o Docker Compose, você diz Services e o nome do serviço.
+
+12
+00:01:28.500 --> 00:01:34.900
+Qual a imagem que ele está usando lá no Docker Hub. A imagem do Postgres. Hostname é opcional.
+
+13
+00:01:34.900 --> 00:01:44.300
+Eu fiz isso porque em testes eu loguei dentro desse container e eu queria que aparecesse o hostname como Postgres.
+
+14
+00:01:44.300 --> 00:01:47.900
+Aqui tem as variáveis de ambiente necessárias para criar o banco de dados.
+
+15
+00:01:47.900 --> 00:01:56.500
+Eu estou expondo a porta 5 4 3 2 que está dentro do container para a porta 5 4 3 2 que está fora do container.
+
+16
+00:01:56.500 --> 00:02:04.800
+E estou associando a esse volume esse diretório que é exatamente onde o Postgres salva os dados.
+
+17
+00:02:04.800 --> 00:02:15.300
+Esse health check é uma coisa que é opcional, mas é um comando do Postgres que vai ser executado no intervalo de 10 segundos.
+
+18
+00:02:15.300 --> 00:02:21.600
+No máximo 5 vezes a cada 5 segundos. A partir dos 5 segundos, melhor dizendo.
+
+19
+00:02:21.600 --> 00:02:30.100
+Então a cada 10 segundos, 5 vezes, a partir dos 5 segundos, ele vai verificar se o Postgres foi levantado.
+
+20
+00:02:30.100 --> 00:02:35.000
+Se o serviço está saudável, que é chamado. E aqui está dizendo que sempre reinicie.
+
+21
+00:02:35.000 --> 00:02:39.699
+Se você parar esse serviço, ele sempre reinicia. Se der algum problema, ele sempre reinicia.
+
+22
+00:02:39.699 --> 00:02:43.300
+E esse volume está sendo colocado aonde? A regra para montar esse volume,
+
+23
+00:02:43.300 --> 00:02:47.699
+em vez de você colocar na linha de comando como a gente fazia lá com somente o Docker,
+
+24
+00:02:47.699 --> 00:02:53.699
+eu posso colocar um volume lá embaixo em volumes e declará-lo aqui.
+
+25
+00:02:54.399 --> 00:03:03.899
+Quando você levantar o serviço com o Docker Compose Up, ele vai verificar esse volume e onde deve montá-lo de acordo com alguma regra.
+
+26
+00:03:03.899 --> 00:03:10.899
+No caso, a regra está sendo definida aqui no Postgres, no serviço Postgres, que é bem aqui.
+
+27
+00:03:10.899 --> 00:03:18.100
+Aí está aqui a regra do volume. Está sendo salvo dentro desse volume esse diretório aqui.
+
+28
+00:03:18.100 --> 00:03:29.899
+Então, no caso, o sistema faz isso tudo para você. Você faz a definição do serviço e aí quando você faz Docker Compose Up, ele vai levantar todos os serviços.
+
+29
+00:03:29.899 --> 00:03:35.500
+E existe uma certa dependência também, porque tem alguns serviços que podem depender desse daqui.
+
+30
+00:03:35.500 --> 00:03:46.100
+Vamos ver aqui se aparece algum que depende dele. Acho que nenhum depende diretamente desse serviço em si.
+
+31
+00:03:46.100 --> 00:03:54.300
+Deixa eu colocar aqui. Postgres. Não, acho que nenhum depende dele totalmente não para levantar.
+
+32
+00:03:54.300 --> 00:03:59.899
+Mas existem sistemas de dependência também. A gente vai ver. Tem outro serviço que depende um do outro aqui.
+
+33
+00:03:59.899 --> 00:04:05.899
+Bom, esse foi o primeiro serviço. Isso significa que quando eu executar o Docker Compose Up,
+
+34
+00:04:05.899 --> 00:04:14.100
+eu tenho um Postgres executando na porta 5, 4, 3, 2, localmente dentro do container e localmente também.
+
+35
+00:04:14.100 --> 00:04:21.100
+Então, isso significa que eu devo poder acessá-lo. Então, para isso, eu vou usar o Debiver, o Debiver CE, Community Edition.
+
+36
+00:04:21.100 --> 00:04:26.899
+Fechar isso aqui, fechar. E eu vou fazer uma conexão de banco de dados.
+
+37
+00:04:26.899 --> 00:04:34.899
+É aqui em Database, New Database Connection. Aí você procura aqui Postgres SQL Next.
+
+38
+00:04:34.899 --> 00:04:41.700
+Aí alocar o host na porta 5, 4, 3, 2. Era isso? 5, 4, 3, 2. Está padrão.
+
+39
+00:04:41.700 --> 00:04:55.700
+Database Postgres. Acho que Database vai ser Airflow. A Username vai ser Airflow e Password Airflow.
+
+40
+00:04:55.700 --> 00:05:01.100
+Deixa eu só ver se eu digitei isso aqui certo. Airflow. Vamos ver se dá para conectar.
+
+41
+00:05:01.100 --> 00:05:08.100
+Vamos testar a conexão. Ele está pedindo para eu fazer o download de um driver para poder testar a conexão.
+
+42
+00:05:08.100 --> 00:05:19.100
+Conecto. Conectou. Ok. Então, eu vou finalizar. E agora eu tenho a minha conexão dentro do banco de dados do Airflow,
+
+43
+00:05:19.100 --> 00:05:25.100
+que está lá no Postgres SQL. Então, está aqui os bancos de dados. O banco de dados do Airflow.
+
+44
+00:05:25.100 --> 00:05:33.100
+Ele tem vários esquemas aqui. Várias tabelas dentro dele. A gente não mexe diretamente nesse banco de dados.
+
+45
+00:05:33.100 --> 00:05:40.100
+Se você criar tabelas agora diretamente, ele vai cair dentro desse banco de dados. Então, é melhor que você tivesse outro.
+
+46
+00:05:40.100 --> 00:05:48.100
+E é isso que a gente vai fazer agora. Então, antes de criar a DAG que vai criar nossa base de dados,
+
+47
+00:05:48.100 --> 00:06:02.100
+vamos entrar novamente aqui no Container. Bom, novamente no Container, podemos criar o arquivo chamado AirflowDatabase.py
+
+48
+00:06:02.100 --> 00:06:09.100
+e ele vai ter a DAG que vai criar o banco de dados específico para o aeroporto de Esquipul.
+
+49
+00:06:09.100 --> 00:06:14.100
+Lembrando que a gente poderia fazer esse tipo de coisa aqui direto no Debiver.
+
+50
+00:06:14.100 --> 00:06:20.100
+Mas como eu quero aproveitar para falar de outros operadores e outras coisas específicas do Airflow,
+
+51
+00:06:20.100 --> 00:06:30.100
+eu vou fazer isso dentro de uma DAG. Então, vamos voltar lá no editor e vamos importar de Airflow DAG.
+
+52
+00:06:30.100 --> 00:06:48.100
+Então, vamos criar uma DAG. A ID dessa DAG vai ser create-esquipul-database, porque a base de dados do Airflow já tem.
+
+53
+00:06:48.100 --> 00:07:02.100
+Vamos colocar aqui uma descrição. DAG para criar o banco de dados post-greysql e conceder permissões ao usuário Airflow.
+
+54
+00:07:02.100 --> 00:07:20.100
+A primeira tarefa vai ser para criar a base de dados e a segunda tarefa vai ser para dar permissões para o usuário Airflow escrever nessa base de dados.
+
+55
+00:07:20.100 --> 00:07:43.100
+Então, para isso a gente vai usar um operador SQL. Então, a gente vai fazer a importação, que é from Airflow.providers.common.sql.operators.sqlimport.
+
+56
+00:07:43.100 --> 00:08:01.100
+Os caminhos são horríveis. SQL Execute Query Operator. Então, vamos colocar na variável create-database o resultado do operador SQL Execute Query Operator.
+
+57
+00:08:01.100 --> 00:08:22.100
+Vamos colocar aqui a ID da task, sendo o próprio create-database e uma conexão com a base de dados que eu vou chamar de post-greysql-con e logo após isso o próprio SQL.
+
+58
+00:08:22.100 --> 00:08:42.099
+No caso, eu vou ter que criar lá no Airflow essa conexão. Então, eu vou fazer isso por último. Então, a primeira coisa vai ser create-database, vou chamar essa database a base de dados ISKPOL-DB com o proprietário sendo Airflow.
+
+59
+00:08:42.099 --> 00:08:55.099
+Como eu estou usando tudo aqui no usuário Airflow, não preciso me preocupar com quem está executando a DAG. Mas, tem parâmetros que você pode passar para a DAG, por exemplo, como owner, que aí vai dizer quem está usando a DAG e por aí vai.
+
+60
+00:08:55.099 --> 00:09:09.099
+Mas, lá na conexão acredito que eu vou ter o login e o password também. Então, não vai ter problema nenhum. Então, o encoding, acredito que vai ser definido mesmo, vai ser na conexão.
+
+61
+00:09:09.099 --> 00:09:33.099
+Quem tem direitos de escrever, vai ser o TF8 e eu coloco local, como sendo inglês dos Estados Unidos, o TF8 e a template, template 0. Como é um create, eu preciso que exista um auto-commit. Então, tem uma vírgula aqui, auto-commit true.
+
+62
+00:09:33.099 --> 00:09:49.099
+Pronto, o primeiro operador está feito. Agora, vamos para o segundo operador, não, tarefa. Então, essa aqui é task 1 e vamos para a segunda task. A segunda task eu estou chamando de grant permissions, aí está aqui o ID dela.
+
+63
+00:09:49.099 --> 00:10:00.099
+Vou usar a mesma conexão e vou usar os comandos grant, que é todos os privilégios da base de dados para a base de dados Qpool, DB para o usuário FTP.
+
+64
+00:10:00.000 --> 00:10:07.000
+Aqui você pode conectar a base de dados, e por aí vai.
+
+65
+00:10:07.000 --> 00:10:13.000
+Depois das permissões necessárias, eu vou precisar definir o fluxo.
+
+66
+00:10:13.000 --> 00:10:20.000
+Create Database, maior, maior, grant permissions.
+
+67
+00:10:20.000 --> 00:10:31.000
+Esses comandos SQL poderiam ser executados diretamente no PostgreSQL através do BeaverDB.
+
+68
+00:10:31.000 --> 00:10:38.000
+Mas eu estou colocando aqui para a gente aprender a usar esse operador SQL Execute Query Operator
+
+69
+00:10:38.000 --> 00:10:42.000
+e aprender a fazer uma conexão com o PostgreSQL.
+
+70
+00:10:42.000 --> 00:10:46.000
+Você entra aqui na parte de administração, conexões.
+
+71
+00:10:46.000 --> 00:10:49.000
+Vamos iniciar uma nova conexão.
+
+72
+00:10:49.000 --> 00:10:56.000
+Eu tinha colocado o nome da conexão como PostgreSQLCon.
+
+73
+00:10:56.000 --> 00:10:59.000
+Vou colocar aqui, e ela é do tipo Postgres.
+
+74
+00:10:59.000 --> 00:11:01.000
+Coloquei aqui Postgres.
+
+75
+00:11:01.000 --> 00:11:08.000
+Então vou colocar aqui, conexão com banco de dados.
+
+76
+00:11:08.000 --> 00:11:12.000
+O host é Postgres.
+
+77
+00:11:12.000 --> 00:11:18.000
+Como está definido o hostname aqui no serviço do PostgreSQL.
+
+78
+00:11:18.000 --> 00:11:21.000
+Então o nome aqui é Postgres, venha calhar.
+
+79
+00:11:21.000 --> 00:11:23.000
+E é o nome do serviço também.
+
+80
+00:11:23.000 --> 00:11:26.000
+Quando você não coloca o hostname, eu acredito que só o nome do serviço é suficiente.
+
+81
+00:11:26.000 --> 00:11:29.000
+A porta 5 4 3 2.
+
+82
+00:11:29.000 --> 00:11:32.000
+Porta 5 4 3 2.
+
+83
+00:11:32.000 --> 00:11:35.000
+Nós não vamos conectar com nenhum banco de dados.
+
+84
+00:11:35.000 --> 00:11:42.000
+Usar Airflow sem Airflow, que eu acho que já está como padrão, mas eu prefiro colocar para ter certeza.
+
+85
+00:11:42.000 --> 00:11:44.000
+Então vamos salvar.
+
+86
+00:11:44.000 --> 00:11:46.000
+Vamos ver se a nossa DAG está aqui.
+
+87
+00:11:47.000 --> 00:11:53.000
+Ele carregou, mas mesmo assim eu vou, aqui no VSCode, vou carregar o manual.
+
+88
+00:12:02.000 --> 00:12:04.000
+Tá, carregou.
+
+89
+00:12:04.000 --> 00:12:07.000
+Então realmente não está sendo nenhum problema até agora.
+
+90
+00:12:07.000 --> 00:12:11.000
+Vamos entrar aqui, e vamos ver se essa base de dados vai ser criada.
+
+91
+00:12:11.000 --> 00:12:15.000
+Lembrando que você poderia fazer isso direto no PostgreSQL.
+
+92
+00:12:15.000 --> 00:12:18.000
+Isso é só para a gente aprender um pouco mais sobre o Airflow.
+
+93
+00:12:18.000 --> 00:12:21.000
+Tá, foi criado. Possivelmente foi criado.
+
+94
+00:12:21.000 --> 00:12:26.000
+Só que quando a gente for lá no Dbiv, na verdade eu estou conectado na base de dados Airflow.
+
+95
+00:12:26.000 --> 00:12:30.000
+Então eu vou criar uma nova conexão.
+
+96
+00:12:30.000 --> 00:12:32.000
+Do PostgreSQL.
+
+97
+00:12:32.000 --> 00:12:33.000
+Localhost.
+
+98
+00:12:33.000 --> 00:12:39.000
+Aí a base de dados vai ser sqpdb.
+
+99
+00:12:39.000 --> 00:12:42.000
+Se eu não me engano foi assim que a gente colocou.
+
+100
+00:12:42.000 --> 00:12:46.000
+Aqui sqpdb, copiar e colar que é mais garantido.
+
+101
+00:12:46.000 --> 00:12:48.000
+Onde que eu estava? Aqui, Dbiv.
+
+102
+00:12:48.000 --> 00:12:54.000
+Usuário Airflow e passo hoje Airflow.
+
+103
+00:12:54.000 --> 00:12:55.000
+Ok.
+
+104
+00:12:55.000 --> 00:12:57.000
+Vou testar a conexão.
+
+105
+00:12:57.000 --> 00:12:58.000
+Ok.
+
+106
+00:12:58.000 --> 00:12:59.000
+Vou finalizar.
+
+107
+00:12:59.000 --> 00:13:02.000
+E ele conectou já no banco de dados que foi criado.
+
+108
+00:13:02.000 --> 00:13:04.000
+Só que não tem nada.
+
+109
+00:13:04.000 --> 00:13:06.000
+Não tem nenhuma tabela.
+
+110
+00:13:06.000 --> 00:13:11.000
+Então as tabelas vão ser criadas nas próximas aulas.
+
+111
+00:13:11.000 --> 00:13:15.000
+Então a gente já conseguiu criar a base de dados.
+
+112
+00:13:15.000 --> 00:13:19.000
+Do airporto do SQL.
+
+113
+00:13:19.000 --> 00:13:23.000
+E daqui pra frente pra cada endpoint ele vai ter uma tabela.
+
+114
+00:13:23.000 --> 00:13:28.000
+Que vai ser criada também utilizando aquele operador de SQL.
+
+115
+00:13:28.000 --> 00:13:29.000
+Tá certo?
+
+116
+00:13:29.000 --> 00:13:30.000
+Então a gente fica assim.
+
+117
+00:13:30.000 --> 00:13:31.000
+E até a próxima aula.
+
+118
+00:13:31.000 --> 00:13:32.000
+Tchau, tchau.
+

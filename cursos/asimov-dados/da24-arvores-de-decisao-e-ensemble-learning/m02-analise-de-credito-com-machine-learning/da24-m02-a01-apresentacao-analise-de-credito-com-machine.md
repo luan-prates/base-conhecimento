@@ -1,0 +1,45 @@
+---
+tipo: aula
+curso: "Analista de Dados"
+disciplina: "Árvores de Decisão e Ensemble Learning"
+modulo: "Análise de crédito com Machine Learning"
+aula: 1
+titulo: "Apresentação – Análise de crédito com Machine Learning"
+duracao: "07:11"
+status: transcrita
+conteudo_id: 1782
+video_id: "b0bbec9d-73fc-4615-b183-ff9f0d9949da"
+temas: []
+---
+
+# Apresentação – Análise de crédito com Machine Learning
+
+[Analista de Dados](../../00-analista-de-dados.md) › [Árvores de Decisão e Ensemble Learning](../da24-arvores-de-decisao-e-ensemble-learning.md) › [Análise de crédito com Machine Learning](da24-m02-analise-de-credito-com-machine-learning.md)
+
+← [Quiz 2 – Ensemble Learning e Random Forests](../m01-machine-learning-com-arvores-de-decisao/da24-m01-a15-quiz-2-ensemble-learning-e-random-forests.md) · [Análise exploratória dos dados de Peer to Peer Lending](../m02-analise-de-credito-com-machine-learning/da24-m02-a02-analise-exploratoria-dos-dados-de-peer-to-peer.md) →
+
+Material: <https://drive.google.com/file/d/15fT5_1-4NzhHWbjGRiL7sx2yyPvn0MYY/view?usp=sharing>
+
+## Transcrição
+
+**[00:00]** Fala, pessoal! Agora nós vamos entrar no terceiro projeto de Machine Learning e esse aqui vai ser orientado em florestas aleatórias e ele tem uma grande diferença em relação aos outros. Nós vamos trabalhar aqui com dados reais. Então, vocês vão ver que os modelos na vida real vão precisar de muito mais trabalho em cima deles para que nós consigamos chegar em resultados aceitáveis. Provavelmente, na prática, vocês vão precisar trabalhar um pouco mais com as features, mas eu acho que vai ser bem instrutivo. O que nós temos aqui? É um Jupyter contendo dados de uma empresa chamado Lending Club. O Lending Club permite fazer, nos Estados Unidos, uma operação financeira que, até onde eu sei, no Brasil, até pouco tempo atrás, não estava regularizada. Se eu não me engano, recentemente foi regularizada, que é a possibilidade de pessoas emprestarem para pessoas. Então, hoje nós temos no Brasil a possibilidade de instituições financeiras emprestarem dinheiro para pessoas, mas pessoas entre si, até pouco tempo atrás, não tinha. Mas essa prática, nos Estados Unidos, era bem popular, acho que desde muito tempo.
+
+**[01:02]** E essa empresa aqui nada mais é do que um hub entre pessoas que precisam de dinheiro, empresas que têm dinheiro e querem conseguir taxas de juros melhores que a do mercado. E o Lending Club serve como um hub entre isso e cobra uma pequena taxa para poder fechar essa transação e garantir que todo mundo saia mais feliz daqui. O Lending Club ganha dinheiro, a pessoa que queira dinheiro consiga uma taxa mais baixa e a pessoa que quer emprestar consiga taxas de juros mais altas. Nesse conjunto de dados aqui, nós vamos tentar prever o que chamam de default, ou seja, é alguma pessoa não pagar. A gente quer tentar encontrar algum padrão que possa dar um indicativo de se um usuário da plataforma tem um risco alto de não pagar ou pagar, no caso. E nós temos aqui uma série de dados, esse conjunto de dados ele é bem rico, ele é real, ele foi obtido com dados de empréstimos de bastante tempo atrás, 2007 a 2010, por isso que ele está público.
+
+**[01:58]** E vocês vão perceber que uma das grandes aplicações no universo de Machine Learning é justamente problemas como esse, análise de crédito. Então, as colunas aqui, elas são ricas, eu vou explicar rapidamente para vocês. Primeira coluna que nós temos no conjunto de dados é 1 ou 0, ou seja, se o cliente atende ou não as subscrições de crédito que o Lending Club impõe. O propósito do empréstimo que cada pessoa tem, no caso aqui são pessoas, são indivíduos e taxas e parcelas do pagamento. Aqui eu teria o tipo, então pode ser pagamento de cartão de crédito, consolidação de dívida, educação, compra grande, pequeno negócio e todos os outros. A taxa de juros do empréstimo, ele é guardado em forma de taxa, então é como se fosse o valor da taxa dividido por 100.
+
+**[02:43]** As parcelas mensais devidas pelo mutuário e se o empréstimo for financiado. O log natural da renda anual autorrelatada pelo mutuário, essa frase aqui é um pouco rica, a gente vai ter que dar uma dessecada nela. Vamos começar de trás para frente. Então aqui, renda anual autorrelatada é o que o usuário disse, que é a renda anual dele. E o log natural, essa aqui é um pouco difícil de entender o porquê que está no formato log natural, porque a gente não poderia colocar direto a renda. Então, esse tipo de técnica para deixar o dado, aplicar o log em alguns conjuntos de dados, você vai perceber que dependendo da forma como o dado estiver disposto, ou seja, como é que for a característica dele, ele não fica uniforme.
+
+**[03:28]** Ele acaba ficando, tem uma distribuição exponencial, como é o caso da renda. Se a gente olhar a distribuição de renda, já comentei muitas vezes em outros vídeos ou mesmo aqui na plataforma, que se a gente olha para um perfil de renda, é muito natural que a gente encontre muitas pessoas com rendas relativamente próximas. Então, um cara que tem, sei lá, um salário de R$3.000, R$3.500, um outro de R$4.000, um de R$2.000, R$1.500. Então, uma série de pessoas no espectro aqui entre zero até R$4.000. Só que daqui para lá, a gente tem pessoas que podem ganhar R$20.000, R$30.000, R$100.000, R$200.000. Então, o log é uma operação matemática que tem como característica aproximar e reduzir valores muito grandes para cá, e pegar valores muito pequenos e aproximar.
+
+**[04:14]** Eles ficam dentro de uma mesma base. Então, por isso que se usa o log natural, para que essa base fique relativamente próxima, e o modelo de machine learning consiga interpretar os valores de forma diferente, sem ter que estar entendendo que existem muitas pessoas de R$2.000 a R$4.000, mas que uma pessoa de R$40.000, de repente, vai se aproximar mais de uma pessoa de R$20.000, do que se elas estivessem muito perto aqui do zero. Outra coluna aqui é a rate of dividend. Então, o rendimento do tomador de empréstimo é a diferença entre a dívida e o rendimento dele. A pontuação FICO, que no Brasil, eu não lembro o nome, mas existe uma pontuação de crédito. Nos Estados Unidos, ele leva esse nome, varia de zero a R$1.000. Então, quanto mais próximo do R$1.000, melhor a tua pontuação de crédito, menos provável que é de se tornar um mau devedor, e quanto mais baixo, mais provável.
+
+**[05:01]** Número de dias em que o mutuário teve uma linha de crédito. Então, ele já está acostumado a ter essa linha de crédito em outros momentos. Saldo rotativo do mutuário. Montante não pago no final do ciclo de cobrança do cartão de crédito. Ou seja, se a pessoa chegou no fim do cartão e ela não pagou aquela taxa, essa informação aqui pode ser utilizada para indicar que, de repente, a pessoa vai defaultar nos próximos meses. Default é o termo para não pagar. Taxa de utilização da linha rotativa do mutuário. Então, o valor da linha de crédito usado em relação ao crédito total disponível. Número de consultas ao mutuário por credores nos últimos seis meses. Uma informação que indica se tem outros credores atrás do cara e estão com medo dele. Número de vezes que o mutuário havia passado mais de 30 dias em um pagamento nos últimos dois anos. Ou seja, quantas vezes ele deixou de pagar. Essas informações aqui, reparem que as coisas estão vindo bem mastigadas para vocês.
+
+**[05:48]** São informações e valores que a gente consegue imaginar assim. Pô, isso aqui é, de fato, um bom indicativo para que eu consiga prever se a pessoa vai ou não vai pagar. Então, todas essas informações aqui, provavelmente, tiveram que ser buscadas pelo cientista de dados que estava trabalhando nesse projeto para adicionar, porque ele imagina que, bom, eu acho, eu não sei como que cada uma dessas variáveis impacta a probabilidade do cara não me pagar. Mas eu imagino que elas são importantes. Então, essa acho que é a grande ideia de modelos de machine learning, é a gente conseguir se cercar e dar a maior quantidade de features que nós acreditamos que tem um poder preditivo sobre o dado final. E a gente vai deixar o modelo usar tudo isso e decidir quais são relevantes ou quais não são.
+
+**[06:36]** E aqui o último delas é o número de registros públicos depreciativos do mutuário. Então, se ele já teve arquivamento de falências, zonas fiscais, julgamentos. É um conjunto de dados bem grande, é um conjunto de dados bem complexo. Como é um dado real, não esperem uma precisão muito grande. Espero que essa aula tenha sido relevante não só para vocês entenderem um conjunto de dados, mas ter um feeling aí de, de repente, colocar features mais importantes na hora de construir o seu modelo. Tentem resolver o problema sem antes visualizar a próxima aula, que eu acredito, de novo, vai ser muito instrutivo para todos. Então, espero vocês na resolução.
+
+---
+
+← [Quiz 2 – Ensemble Learning e Random Forests](../m01-machine-learning-com-arvores-de-decisao/da24-m01-a15-quiz-2-ensemble-learning-e-random-forests.md) · [Análise exploratória dos dados de Peer to Peer Lending](../m02-analise-de-credito-com-machine-learning/da24-m02-a02-analise-exploratoria-dos-dados-de-peer-to-peer.md) →

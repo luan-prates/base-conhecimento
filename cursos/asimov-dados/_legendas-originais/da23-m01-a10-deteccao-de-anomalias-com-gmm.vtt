@@ -1,0 +1,418 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.540
+Para finalizar o nosso estudo sobre Gaussian Mixture Models e também sobre aprendizado não supervisionado,
+
+2
+00:00:05.540 --> 00:00:11.040
+eu quero discutir com você sobre como que a gente faz para pegar esses modelos probabilísticos que foram gerados na última aula
+
+3
+00:00:11.040 --> 00:00:14.600
+e aplicar algumas coisinhas a mais, tirar algumas informações a mais deles.
+
+4
+00:00:14.600 --> 00:00:19.080
+Nessa aula, eu quero falar sobre detecção de anomalias e geração de valores estimados.
+
+5
+00:00:19.080 --> 00:00:20.520
+Como é que a gente faz isso?
+
+6
+00:00:20.520 --> 00:00:25.879
+A gente tem em mãos o modelo que eu treinei na última aula, que eu chamo aqui de GM.
+
+7
+00:00:25.879 --> 00:00:29.160
+Existe uma possibilidade também de usar um método chamado sample.
+
+8
+00:00:29.240 --> 00:00:36.599
+Porque lembrem, aqui a gente tinha os modelos anteriores e esse gráfico aqui eu só fiz uma pequena alteração em relação à última aula
+
+9
+00:00:36.599 --> 00:00:40.119
+que eu também interei sobre cores, eu passei o parâmetro color aqui.
+
+10
+00:00:40.119 --> 00:00:45.880
+A gente tem agora aqui os três modelos separados por cores, azul, verde e vermelho, mas seguem a mesma lógica do que foi anteriormente.
+
+11
+00:00:45.880 --> 00:00:55.240
+Na vida real, muitas vezes faz sentido a gente querer trabalhar com essas estimativas, esses valores gerados, sem ter que coletar dados.
+
+12
+00:00:55.240 --> 00:01:02.720
+Eu coleto alguns dados, entendo a estrutura matemática por trás deles e a partir disso eu pego esse modelo matemático
+
+13
+00:01:02.720 --> 00:01:12.199
+e fico gerando valores forjados, mas que de certa forma compartilham da essência matemática probabilística do que a gente viu anteriormente.
+
+14
+00:01:12.199 --> 00:01:16.839
+Tem muitos outros modelos, muitas outras técnicas matemáticas que se beneficiam disso,
+
+15
+00:01:16.839 --> 00:01:23.680
+principalmente a simulação de multicargo é que de longe mais se beneficia da gente usar um modelo gerador como esse.
+
+16
+00:01:23.680 --> 00:01:30.559
+Vamos ver aqui como se comportaria um modelo desses, forjado com muitos dados, em comparação com o nosso modelo real.
+
+17
+00:01:30.559 --> 00:01:37.760
+Então para isso o que eu vou fazer? Vou fazer dois plots lado a lado, onde eu vou colocar plt.subplots,
+
+18
+00:01:37.760 --> 00:01:45.839
+vou fazer uma coluna com duas linhas e o fixize de 20 por 8.
+
+19
+00:01:45.839 --> 00:01:51.760
+No primeiro eu vou colocar o labels como sendo a predição do nosso modelo anterior
+
+20
+00:01:51.760 --> 00:01:58.720
+e eu vou usar a nossa função de sempre, que é o ax0.scatter, vou plotar a primeira dimensão, a segunda dimensão,
+
+21
+00:01:58.720 --> 00:02:05.680
+as cores como sendo essas labels, tamanho 40 e o snap village, só para a gente ter uma cor específica aqui.
+
+22
+00:02:05.680 --> 00:02:15.440
+E eu vou copiar tudo isso aqui com a única troca de, aqui eu vou digitar xnew e ynew,
+
+23
+00:02:15.440 --> 00:02:22.559
+que vão ser os valores x gerados e os valores y gerados, porque lembrem, olha a função aqui em cima,
+
+24
+00:02:22.559 --> 00:02:27.199
+ela retorna uma tupla, a tupla está caracterizada por esse parênteses aqui,
+
+25
+00:02:27.199 --> 00:02:32.080
+e o primeiro elemento da tupla é o conjunto de x e o segundo é o conjunto de y.
+
+26
+00:02:32.080 --> 00:02:41.119
+Se eu colocar essa mesma função aqui dessa forma, o xnew vai ser associado com este valor aqui,
+
+27
+00:02:41.119 --> 00:02:47.679
+com esse array aqui, com essa matriz, e o ynew vai ser associado com esse vetorzinho aqui embaixo.
+
+28
+00:02:47.679 --> 00:02:51.039
+Só que nesse caso eu vou colocar para ele gerar para mim 100 pontos.
+
+29
+00:02:51.039 --> 00:02:56.240
+Eu só vou trocar aqui x1 por xnew e o labels por y.
+
+30
+00:02:56.240 --> 00:03:00.800
+Ao executar o meu gráfico, eu preciso trocar só o eixo plotado, olha lá,
+
+31
+00:03:00.800 --> 00:03:07.039
+aqui a gente tem o conjunto de dados original e aqui a gente tem alguns conjuntos de dados forjados pelo modelo.
+
+32
+00:03:07.039 --> 00:03:11.520
+Reparem que eles são muito semelhantes em termos de estrutura, em termos de localização.
+
+33
+00:03:11.520 --> 00:03:16.320
+Esse modelo aqui, se a gente ficar repetindo ele várias vezes, executando esse mesmo código,
+
+34
+00:03:16.320 --> 00:03:20.160
+vocês vão reparar que o eixo da direita sempre vai ter valores diferentes,
+
+35
+00:03:20.160 --> 00:03:25.039
+mas que compartilham da mesma variância em tese das mesmas médias dos três modelos
+
+36
+00:03:25.039 --> 00:03:27.600
+que foram utilizados para gerar esse conjunto de dados aqui.
+
+37
+00:03:27.600 --> 00:03:31.440
+Então isso aqui é bem útil caso vocês queiram trabalhar com simulação de Monte Carlo
+
+38
+00:03:31.440 --> 00:03:35.440
+ou mesmo ver como é que se comportam mil, dois mil, três mil modelos.
+
+39
+00:03:35.440 --> 00:03:38.320
+Em casos, por exemplo, onde a gente estivesse modelando uma indústria,
+
+40
+00:03:38.320 --> 00:03:43.039
+talvez valores fora da curva aqui, se fossem anomalias, a gente teria que descartar.
+
+41
+00:03:43.039 --> 00:03:49.199
+E eu poderia fazer simulações esperando qual que é o percentual de produtos que deveriam ser descartados
+
+42
+00:03:49.199 --> 00:03:54.479
+e quanto que as minhas simulações dariam em termos de impacto de preço, por exemplo.
+
+43
+00:03:54.479 --> 00:03:56.800
+Enfim, tem muitas aplicações diferentes.
+
+44
+00:03:56.800 --> 00:04:02.639
+E a segunda grande capacidade que esse modelo nos dá é de a gente estimar anomalias.
+
+45
+00:04:02.639 --> 00:04:08.960
+Então, para estimar anomalias, eu vou utilizar a função dele chamada Score Samples.
+
+46
+00:04:08.960 --> 00:04:10.479
+O que é o Score Samples?
+
+47
+00:04:10.479 --> 00:04:13.600
+Eu vou passar o meu conjunto de dados de treino X1.
+
+48
+00:04:14.880 --> 00:04:16.880
+Aqui é o Score Samples.
+
+49
+00:04:16.880 --> 00:04:24.160
+E aqui, se vocês repararem, a minha matriz X1 contendo todos os pontos, ela tem 100 elementos por 2.
+
+50
+00:04:24.160 --> 00:04:28.880
+Essa matriz aqui, se eu perguntar o tamanho dela, ela tem tamanho 100.
+
+51
+00:04:28.880 --> 00:04:30.399
+O que significa?
+
+52
+00:04:30.399 --> 00:04:38.399
+Eu estou passando para ela pontos no meu gráfico, que curiosamente, nesses casos, são pontos que coincidem com os que eles foram treinados.
+
+53
+00:04:38.399 --> 00:04:40.959
+Mas eu poderia passar qualquer valor aqui dentro.
+
+54
+00:04:40.959 --> 00:04:46.799
+E ele me daria aqui o que seria o logaritmo da probabilidade de distribuição acumulada nesse ponto.
+
+55
+00:04:46.799 --> 00:04:52.160
+Isso aqui, pessoal, não é a probabilidade de eu gerar esse ponto aqui.
+
+56
+00:04:52.160 --> 00:04:55.679
+É apenas a densidade da minha função.
+
+57
+00:04:55.679 --> 00:05:03.440
+Ou seja, seria o equivalente à altura na qual o somatório dessas montanhas aqui está em cada um desses pontos.
+
+58
+00:05:03.440 --> 00:05:10.320
+Isso aqui, como eu disse, não é a probabilidade, porque para ser probabilidade, eu precisaria fazer algumas alterações matemáticas.
+
+59
+00:05:10.320 --> 00:05:13.119
+Eu teria que garantir que o somatório de tudo é igual a 1.
+
+60
+00:05:13.119 --> 00:05:18.799
+Mas ele é muito útil para a gente ter uma ideia de quão provável é a gente tirar algum valor naquele ponto.
+
+61
+00:05:18.799 --> 00:05:20.399
+Então, como é que a gente usa isso?
+
+62
+00:05:20.399 --> 00:05:21.600
+Qual que é a utilidade?
+
+63
+00:05:21.679 --> 00:05:28.720
+Eu poderia saber, olhando para esses pontos, o que são zonas prováveis e o que são zonas não prováveis.
+
+64
+00:05:28.720 --> 00:05:34.559
+E zonas não prováveis, se estiverem abaixo de um certo nível, a gente poderia utilizar para detectar anomalias.
+
+65
+00:05:34.559 --> 00:05:37.200
+Coisas que estão fora do esperado da minha curva.
+
+66
+00:05:37.200 --> 00:05:42.239
+Aqui, visualmente, é fácil, porque como eu sempre comento com vocês, a gente tem duas dimensões.
+
+67
+00:05:42.239 --> 00:05:48.640
+Quando a gente está trabalhando com 5 modelos, 20 modelos gaussianos combinados em 50 dimensões,
+
+68
+00:05:48.640 --> 00:05:51.279
+é difícil a gente concluir isso visualmente.
+
+69
+00:05:51.279 --> 00:05:55.200
+Então, a gente vai precisar de uma forma computacional para resolver esse problema para a gente.
+
+70
+00:05:55.200 --> 00:05:56.799
+Então, como é que a gente faz isso?
+
+71
+00:05:56.799 --> 00:06:06.000
+Eu viria aqui, escreveria densities, pegaria o meu gene, score samples, que é o que eu acabei de utilizar,
+
+72
+00:06:06.000 --> 00:06:09.200
+e eu pegaria todas essas densidades desses pontos.
+
+73
+00:06:09.200 --> 00:06:16.239
+E aqui, eu criaria uma variável que eu vou chamar de density threshold, que seria o limite das minhas densidades.
+
+74
+00:06:16.239 --> 00:06:20.160
+E eu poderia ordenar esses valores do menor para o maior.
+
+75
+00:06:20.160 --> 00:06:27.760
+Para isso, eu utilizaria o np.percentil, passaria essa lista, e eu passaria 4%.
+
+76
+00:06:27.760 --> 00:06:33.760
+Ou seja, se a gente for olhar aqui, ele vai me dizer que ordenando isso aqui de baixo para cima,
+
+77
+00:06:33.760 --> 00:06:39.119
+e olhando o 4%, ou seja, qual é o valor que estaria dentro desses 100 lá na posição 4,
+
+78
+00:06:39.119 --> 00:06:44.320
+que seria o menor, quase o menor de todos lá embaixo, seria menos 4.58.
+
+79
+00:06:44.399 --> 00:06:50.160
+Ou seja, toda vez que eu encontrar algum ponto ou alguma zona que está abaixo desses 4%,
+
+80
+00:06:50.160 --> 00:06:55.679
+eu poderia afirmar, de acordo com esse modelo, que o meu ponto é uma anomalia,
+
+81
+00:06:55.679 --> 00:06:58.239
+porque ele se encontra abaixo dessa zona limite.
+
+82
+00:06:58.239 --> 00:07:04.480
+Claro que eu poderia vir aqui e colocar percentuais menores, dependendo do problema ou dependendo da aplicação de vocês,
+
+83
+00:07:04.480 --> 00:07:09.359
+mas nesse caso específico aqui, eu quero mostrar como é que se comporta um algoritmo feito com isso.
+
+84
+00:07:09.440 --> 00:07:21.279
+E aqui eu poderia definir que todas as anomalias vão ser iguais a x1 quando x1 for menor do que esse limite.
+
+85
+00:07:21.279 --> 00:07:26.399
+Aliás, desculpa, quando as densidades do ponto x1 for menor do que esse limite aqui.
+
+86
+00:07:26.399 --> 00:07:32.959
+Ao executar, eu tenho aqui alguns pontos, e se a gente for visualizar isso, eu vou colocar um código bem simples,
+
+87
+00:07:32.959 --> 00:07:36.239
+onde eu tenho de novo aquele mesmo conjunto de dados que eu sempre passo,
+
+88
+00:07:36.239 --> 00:07:41.279
+e aqui eu vou plotar as minhas anomalias um pouquinho maior com o marker x.
+
+89
+00:07:41.279 --> 00:07:46.799
+Então, ao executar, meu modelo automaticamente classificou estes pontos aqui fora como sendo anomalias,
+
+90
+00:07:46.799 --> 00:07:50.000
+porque são muito pouco prováveis de serem sido detectados.
+
+91
+00:07:50.000 --> 00:07:54.720
+E claro, se eu aumentasse essa minha curva aqui, vamos colocar esse código na mesma linha,
+
+92
+00:07:54.720 --> 00:07:58.720
+pra gente poder ficar vendo o resultado mais rápido, eu poderia colocar 1%,
+
+93
+00:07:58.720 --> 00:08:04.559
+eu tenho só esse cara aqui, considero uma anomalia de verdade, se eu colocasse 10%, ele fica muito mais primitivo.
+
+94
+00:08:04.559 --> 00:08:09.920
+Então, essa aqui é uma forma que a gente tem de utilizar esse nosso modelo pra detectar pontos que fogem da curva.
+
+95
+00:08:09.920 --> 00:08:16.320
+No nosso problema que a gente estava refletindo anteriormente de detecção de fraudes em cartão de crédito ou transações bancárias,
+
+96
+00:08:16.320 --> 00:08:21.359
+a gente poderia utilizar esse mesmo conceito aqui, se for uma transação muito estranha,
+
+97
+00:08:21.359 --> 00:08:26.640
+com alguns padrões muito estranhos, a gente poderia automaticamente classificar como uma anomalia
+
+98
+00:08:26.640 --> 00:08:32.159
+e negar alguma transação, bloquear o cartão de crédito de alguém ou alguma coisa pra evitar a fraude maior.
+
+99
+00:08:32.239 --> 00:08:35.440
+Então, espero que tenha ficado claro os conceitos apresentados nesse curso,
+
+100
+00:08:35.440 --> 00:08:38.799
+a gente trabalhou com dois modelos especificamente, mas que na minha opinião,
+
+101
+00:08:38.799 --> 00:08:43.919
+acho que resumem bem todas as famílias de modelos de aprendizado não supervisionado.
+
+102
+00:08:43.919 --> 00:08:48.960
+O k-means clustering e o Gaussian mixture models, ou modelos de misturas probabilísticas.
+
+103
+00:08:48.960 --> 00:08:53.679
+Qualquer dúvida que tenha ficado até aqui, por favor, deixe nos comentários abaixo.
+
+104
+00:08:53.679 --> 00:08:58.799
+Espero que vocês tenham gostado, um forte abraço a todos e vejo vocês nos próximos cursos.
+

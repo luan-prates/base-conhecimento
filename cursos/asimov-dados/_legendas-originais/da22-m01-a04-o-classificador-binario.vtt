@@ -1,0 +1,830 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.500
+Então, agora que a gente já explorou o nosso conjunto de dados,
+
+2
+00:00:03.600 --> 00:00:07.100
+antes de criar um modelo que seja capaz de dizer com clareza
+
+3
+00:00:07.200 --> 00:00:08.400
+que número é qual,
+
+4
+00:00:08.500 --> 00:00:11.900
+eu vou começar com um modelo mais simples de classificador,
+
+5
+00:00:12.000 --> 00:00:14.000
+que é chamado classificador binário.
+
+6
+00:00:14.100 --> 00:00:17.400
+Então, num classificador binário, a gente vai treinar um modelo
+
+7
+00:00:17.500 --> 00:00:20.700
+para que ele aprenda a tomar decisões de sim ou de não.
+
+8
+00:00:20.799 --> 00:00:22.100
+Simples assim.
+
+9
+00:00:22.200 --> 00:00:23.900
+E por que eu vou começar com ele?
+
+10
+00:00:24.000 --> 00:00:26.799
+Porque eu vou ter que explicar para vocês alguns conceitos
+
+11
+00:00:27.700 --> 00:00:31.299
+de avaliação de métricas de modelos de classificação,
+
+12
+00:00:31.400 --> 00:00:34.799
+e se eu já partir para um modelo que prediga muitas classes,
+
+13
+00:00:34.900 --> 00:00:38.000
+vai ficar um pouco confuso de vocês entenderem todos esses modelos.
+
+14
+00:00:38.700 --> 00:00:40.299
+Então, no nosso classificador binário,
+
+15
+00:00:40.400 --> 00:00:43.099
+eu vou começar com esse conjunto de dados,
+
+16
+00:00:43.200 --> 00:00:45.900
+só que eu vou começar trabalhando de uma forma bem simples.
+
+17
+00:00:46.000 --> 00:00:50.700
+Eu vou começar prevendo quando que um número é ou não é 5.
+
+18
+00:00:50.799 --> 00:00:51.799
+Simples assim.
+
+19
+00:00:51.900 --> 00:00:53.700
+Ele vai identificar quando o número é 5
+
+20
+00:00:53.799 --> 00:00:55.500
+ou vai dizer que não quando o número não for,
+
+21
+00:00:55.500 --> 00:00:57.400
+quando for qualquer outra coisa.
+
+22
+00:00:57.500 --> 00:01:00.000
+Depois a gente vai aumentar a complexidade do nosso problema.
+
+23
+00:01:00.099 --> 00:01:03.700
+Então, para isso, eu vou importar o nosso já conhecido train-test-split,
+
+24
+00:01:03.799 --> 00:01:06.099
+porque vocês vão lembrar, desses 70 mil valores,
+
+25
+00:01:06.199 --> 00:01:09.900
+eu vou pegar 50 mil para treinar o meu modelo, para que ele aprenda,
+
+26
+00:01:10.000 --> 00:01:12.500
+e depois eu vou pedir que ele faça sugestões
+
+27
+00:01:12.599 --> 00:01:15.500
+nos outros 20 mil que restaram, que ele nunca viu.
+
+28
+00:01:15.599 --> 00:01:18.599
+Então, eu vou aprender nos 50 e vou testar nos outros 20 mil.
+
+29
+00:01:18.699 --> 00:01:21.699
+Então, no train-test-split, eu preciso quebrar o meu dado
+
+30
+00:01:21.800 --> 00:01:22.900
+e o processo é sempre o mesmo.
+
+31
+00:01:23.000 --> 00:01:30.599
+Eu vou colocar X train, X test, Y train, Y test.
+
+32
+00:01:30.699 --> 00:01:32.099
+Vai ser igual.
+
+33
+00:01:32.199 --> 00:01:35.199
+Train-test-split, eu vou quebrar o X e o Y
+
+34
+00:01:35.300 --> 00:01:38.300
+e o tamanho do meu dado vai ser 30%.
+
+35
+00:01:38.400 --> 00:01:41.699
+Então, eu tenho aqui agora um X de teste,
+
+36
+00:01:41.800 --> 00:01:45.000
+um Y de teste, aliás, um X de teste.
+
+37
+00:01:45.099 --> 00:01:47.300
+Posso ver o tamanho desse meu X de teste.
+
+38
+00:01:47.400 --> 00:01:50.800
+O teste está feito em 21 mil dados
+
+39
+00:01:51.199 --> 00:01:54.000
+e o treino vai ser feito em 49 mil dados,
+
+40
+00:01:54.099 --> 00:01:56.199
+mais ou menos o que eu comentei com vocês anteriormente.
+
+41
+00:01:56.300 --> 00:01:59.300
+Só que, para o nosso classificador binário,
+
+42
+00:01:59.400 --> 00:02:03.900
+eu não posso sair jogando nele os valores das classes originais.
+
+43
+00:02:04.000 --> 00:02:07.099
+Eu preciso mostrar alguma coisa que seja verdadeira ou falsa.
+
+44
+00:02:07.199 --> 00:02:09.100
+Então, o que eu vou fazer aqui?
+
+45
+00:02:09.199 --> 00:02:15.600
+Eu vou colocar os Y train 5 e ele vai ser o nosso Y train,
+
+46
+00:02:15.699 --> 00:02:17.800
+quando o Y train for igual a 5.
+
+47
+00:02:17.899 --> 00:02:20.300
+Então, isso aqui, na verdade, vai me retornar um booleano.
+
+48
+00:02:20.399 --> 00:02:22.500
+Ele vai substituir todos esses valores aqui
+
+49
+00:02:22.600 --> 00:02:24.000
+por verdadeiros e falsos.
+
+50
+00:02:24.100 --> 00:02:26.100
+A grande maioria dos valores vai ser falso,
+
+51
+00:02:26.199 --> 00:02:27.800
+porque não são iguais a 5,
+
+52
+00:02:27.899 --> 00:02:30.300
+mas alguns poucos que são 5 vão manter 5.
+
+53
+00:02:30.399 --> 00:02:33.100
+Eu quero que o modelo aprenda a detectar esses 5.
+
+54
+00:02:33.199 --> 00:02:34.500
+Então, aqui eu tenho o falso.
+
+55
+00:02:34.600 --> 00:02:38.199
+Eu poderia ver uma contagem de valores aqui, tem muitas formas.
+
+56
+00:02:38.300 --> 00:02:42.100
+Eu gosto de usar o pd.series
+
+57
+00:02:42.199 --> 00:02:45.199
+e usar o value count para contar cada um dos valores.
+
+58
+00:02:45.300 --> 00:02:48.899
+Então, eu tenho mais ou menos 95% dos dados como falso,
+
+59
+00:02:49.000 --> 00:02:53.000
+90% dos dados como falso e 10% dos dados como true.
+
+60
+00:02:53.100 --> 00:02:54.300
+Mais ou menos.
+
+61
+00:02:54.399 --> 00:02:56.600
+E agora eu vou começar a treinar esse modelo.
+
+62
+00:02:56.699 --> 00:02:59.399
+Então, como a gente fez no primeiro curso,
+
+63
+00:02:59.500 --> 00:03:02.100
+eu não expliquei para vocês o funcionamento dos modelos,
+
+64
+00:03:02.199 --> 00:03:03.800
+não entrei na caixa dele,
+
+65
+00:03:03.899 --> 00:03:06.300
+mas vocês viram que mesmo sem a gente entender
+
+66
+00:03:06.399 --> 00:03:09.100
+como o modelo aprende o que ele aprende,
+
+67
+00:03:09.199 --> 00:03:11.199
+a gente já consegue passar os dados para ele.
+
+68
+00:03:11.300 --> 00:03:14.199
+A gente diz, cara, tu tem isso aqui e eu quero que tu chegue aqui.
+
+69
+00:03:14.300 --> 00:03:16.000
+Te vira e ele se vira.
+
+70
+00:03:16.100 --> 00:03:18.600
+A gente vai aprender cada modelo, as suas peculiaridades
+
+71
+00:03:18.600 --> 00:03:19.899
+e as suas dinâmicas depois.
+
+72
+00:03:20.000 --> 00:03:22.600
+Mas nesse mesmo momento aqui, a gente já consegue fazer bastante coisa
+
+73
+00:03:22.699 --> 00:03:24.399
+sem nem entender a essência do modelo.
+
+74
+00:03:24.500 --> 00:03:26.300
+Isso é o mais legal do machine learning.
+
+75
+00:03:26.399 --> 00:03:28.100
+Então, eu vou fazer a mesma coisa aqui.
+
+76
+00:03:28.199 --> 00:03:31.399
+Dessa vez eu vou usar um modelo novo que a gente não utilizou ainda.
+
+77
+00:03:31.500 --> 00:03:34.600
+Eu vou importar from scikit-learn.linearmodel,
+
+78
+00:03:34.699 --> 00:03:35.800
+é um modelo linear,
+
+79
+00:03:35.899 --> 00:03:39.300
+e ele vai ser um stochastic gradient descent classifier,
+
+80
+00:03:39.399 --> 00:03:41.699
+um classificador que usa uma técnica matemática
+
+81
+00:03:41.800 --> 00:03:44.199
+chamada stochastic gradient descent.
+
+82
+00:03:44.300 --> 00:03:45.699
+A gente vai ver isso mais além.
+
+83
+00:03:45.800 --> 00:03:47.300
+Não interessa muito agora,
+
+84
+00:03:47.399 --> 00:03:50.500
+mas por agora é importante vocês saberem que esse é um modelo
+
+85
+00:03:50.600 --> 00:03:53.600
+que é capaz de aprender a fazer classificações.
+
+86
+00:03:53.699 --> 00:03:55.600
+E as classificações dele não necessariamente
+
+87
+00:03:55.699 --> 00:03:58.800
+são explicitamente binárias, eles podem ser multiclasse.
+
+88
+00:03:59.199 --> 00:04:00.899
+A gente vai explorar isso daqui a pouquinho.
+
+89
+00:04:01.000 --> 00:04:03.000
+E como é que eu faço para treinar um modelo?
+
+90
+00:04:03.100 --> 00:04:04.899
+O padrão é sempre o mesmo.
+
+91
+00:04:05.000 --> 00:04:06.699
+Eu vou instanciar esse modelo.
+
+92
+00:04:06.800 --> 00:04:12.899
+Então, eu vou colocar aqui sgd.deline.sclf, de classifier.
+
+93
+00:04:13.000 --> 00:04:14.899
+Eu vou instanciar essa classe.
+
+94
+00:04:15.100 --> 00:04:16.500
+Vou pegar isso aqui.
+
+95
+00:04:18.399 --> 00:04:22.000
+Vou pegar isso aqui e vou dizer fit, ou seja, aprenda.
+
+96
+00:04:22.100 --> 00:04:23.600
+E o que eu quero que você aprenda?
+
+97
+00:04:23.700 --> 00:04:27.399
+Eu quero que você aprenda, usando esses dados de treino,
+
+98
+00:04:27.500 --> 00:04:32.000
+os dados de treino deveriam te ensinar a prever os dados de teste.
+
+99
+00:04:32.100 --> 00:04:34.700
+Eu vou executar, o processo de treinamento dele
+
+100
+00:04:34.799 --> 00:04:36.700
+varia de acordo com o modelo a modelo.
+
+101
+00:04:36.799 --> 00:04:39.000
+Nesse caso aqui, ele vai demorar um pouquinho.
+
+102
+00:04:39.100 --> 00:04:40.799
+Quando aparecer um número aqui,
+
+103
+00:04:40.899 --> 00:04:42.500
+quer dizer que a célula parou de executar
+
+104
+00:04:42.600 --> 00:04:43.899
+e que o nosso modelo foi treinado.
+
+105
+00:04:44.000 --> 00:04:47.200
+Como é que a gente faz agora para ver o resultado desse modelo?
+
+106
+00:04:47.299 --> 00:04:49.200
+Vamos começar com uma coisa bem simples.
+
+107
+00:04:49.299 --> 00:04:51.000
+Vamos mostrar um número para ele.
+
+108
+00:04:51.100 --> 00:04:52.500
+Vamos mostrar o que a gente acharia
+
+109
+00:04:52.600 --> 00:04:54.200
+e vamos ver o que ele diz sobre esse número.
+
+110
+00:04:54.299 --> 00:04:55.799
+E vamos ficar colocando vários números
+
+111
+00:04:55.899 --> 00:04:57.899
+e vendo a opinião dele sobre cada um deles.
+
+112
+00:04:58.000 --> 00:05:00.399
+Essa vai ser a forma mais básica de a gente conseguir confrontar
+
+113
+00:05:00.500 --> 00:05:03.200
+o que ele está dizendo com o que a gente acha que deveria ser.
+
+114
+00:05:03.299 --> 00:05:05.200
+Depois eu vou ensinar para vocês algumas técnicas
+
+115
+00:05:05.299 --> 00:05:08.500
+de ter uma visão geral sobre o comportamento dele, sobre tudo.
+
+116
+00:05:08.600 --> 00:05:11.600
+Então, eu copiei o código que eu usei lá em cima.
+
+117
+00:05:11.700 --> 00:05:13.700
+Vou só dar umas linhas aqui embaixo para mim.
+
+118
+00:05:13.799 --> 00:05:15.399
+Eu peguei o código que eu joguei lá em cima,
+
+119
+00:05:15.500 --> 00:05:18.299
+coloquei uma letra N aqui
+
+120
+00:05:18.399 --> 00:05:20.399
+para que eu possa ficar passeando pelo número.
+
+121
+00:05:20.500 --> 00:05:22.899
+Eu vou pegando o X de treino, que é o que ele usou aqui,
+
+122
+00:05:23.000 --> 00:05:24.299
+e vou ficar plotando.
+
+123
+00:05:24.399 --> 00:05:26.899
+Então, o primeiro valor, ele tem um 9.
+
+124
+00:05:27.000 --> 00:05:28.299
+O que eu vou dizer para ele?
+
+125
+00:05:28.399 --> 00:05:33.200
+Eu vou ver o resultado que está associado a esse X de treino.
+
+126
+00:05:33.299 --> 00:05:38.200
+Então, eu vou colocar print da variável real, no Y de treino,
+
+127
+00:05:38.299 --> 00:05:39.700
+e ele está dizendo que é falso.
+
+128
+00:05:39.799 --> 00:05:40.700
+Por que é falso?
+
+129
+00:05:40.700 --> 00:05:44.200
+Porque a gente condicionou a essa variável ser falsa
+
+130
+00:05:44.299 --> 00:05:46.700
+para todos os números que não são 5
+
+131
+00:05:46.799 --> 00:05:49.000
+e verdadeiro para os números que são 5.
+
+132
+00:05:49.100 --> 00:05:50.600
+Vamos ver mais uns aqui.
+
+133
+00:05:50.700 --> 00:05:53.200
+Aqui, esse 9 também é falso.
+
+134
+00:05:53.299 --> 00:05:55.100
+Esse 4 também é falso.
+
+135
+00:05:55.200 --> 00:05:56.899
+Esse 2 também é falso e assim por diante.
+
+136
+00:05:57.000 --> 00:05:58.100
+O 5 é true.
+
+137
+00:05:58.200 --> 00:06:01.899
+Agora, vamos pegar e vamos ver o que o modelo tem a dizer sobre esses valores.
+
+138
+00:06:02.000 --> 00:06:05.200
+Então, aqui eu vou escrever classe real.
+
+139
+00:06:05.299 --> 00:06:09.799
+No caso, vou colocar dentro das aspas aqui.
+
+140
+00:06:09.899 --> 00:06:12.100
+Então, a classe real, ele vai colocar aqui é true.
+
+141
+00:06:12.200 --> 00:06:16.200
+E eu vou colocar a classe predita pelo modelo.
+
+142
+00:06:17.299 --> 00:06:20.899
+Então, nesse campinho aqui, eu preciso colocar aqui dentro
+
+143
+00:06:21.000 --> 00:06:23.500
+o valor que o modelo realmente predisse.
+
+144
+00:06:23.600 --> 00:06:25.000
+E como é que a gente faz isso?
+
+145
+00:06:25.100 --> 00:06:29.100
+Eu vou pegar o nosso modelo e vou passar só o X de treino,
+
+146
+00:06:29.200 --> 00:06:33.200
+ou seja, só os pixels, porque no X a gente tem os pixels.
+
+147
+00:06:33.299 --> 00:06:35.700
+E eu vou pedir para ele me dizer o que ele acha disso.
+
+148
+00:06:35.799 --> 00:06:36.899
+Como é que a gente faz isso?
+
+149
+00:06:37.000 --> 00:06:39.399
+Eu vou pegar o nosso modelo aqui, colocar aqui,
+
+150
+00:06:39.500 --> 00:06:41.799
+e vou colocar predict, ou seja,
+
+151
+00:06:41.899 --> 00:06:45.500
+prediga para mim o que você acha disso aqui,
+
+152
+00:06:45.600 --> 00:06:48.100
+que é esse valor que a gente está aprendendo.
+
+153
+00:06:48.200 --> 00:06:50.600
+Então, agora a gente vai começar a brincar um pouquinho
+
+154
+00:06:50.700 --> 00:06:52.000
+e ver o que o modelo tem a dizer.
+
+155
+00:06:52.100 --> 00:06:54.299
+Aqui é só importante, eu acabei comentando um erro,
+
+156
+00:06:54.399 --> 00:06:56.600
+é importante que a gente passe isso aqui para uma lista.
+
+157
+00:06:56.700 --> 00:06:59.700
+O nosso modelo, ele acha a classe real é verdadeira
+
+158
+00:06:59.799 --> 00:07:01.100
+e o modelo acha que é 5.
+
+159
+00:07:01.200 --> 00:07:03.200
+Vamos começar a brincar e ver outros valores.
+
+160
+00:07:03.299 --> 00:07:07.200
+O 2, a classe real é 4 e o modelo disse que ele acha que é 4.
+
+161
+00:07:08.100 --> 00:07:10.600
+Aqui a classe real é 1 e o modelo disse que é 1.
+
+162
+00:07:10.700 --> 00:07:14.100
+Então, a princípio, eu estou passando alguns números para ele aqui
+
+163
+00:07:14.200 --> 00:07:15.600
+e ele está acertando.
+
+164
+00:07:15.700 --> 00:07:17.600
+Falso, falso.
+
+165
+00:07:17.700 --> 00:07:20.600
+7 aqui é, na verdade, o número 1.
+
+166
+00:07:20.700 --> 00:07:23.100
+Ele não viu como 0, o modelo também não viu.
+
+167
+00:07:23.200 --> 00:07:24.600
+E assim por diante.
+
+168
+00:07:24.700 --> 00:07:27.100
+Vamos ver se a gente acha algum 5,
+
+169
+00:07:27.200 --> 00:07:29.100
+só para ver se ele acerta algum próximo 5.
+
+170
+00:07:34.100 --> 00:07:35.100
+Mais um 5.
+
+171
+00:07:35.600 --> 00:07:37.500
+O modelo disse que a classe é verdadeira
+
+172
+00:07:37.600 --> 00:07:39.000
+e o modelo disse que é verdadeira.
+
+173
+00:07:39.100 --> 00:07:42.000
+Então, vocês viram que com poucas linhas de código, de novo,
+
+174
+00:07:42.100 --> 00:07:43.500
+e sem entender a essência do modelo,
+
+175
+00:07:43.600 --> 00:07:46.500
+a gente conseguiu criar um modelo que é útil na vida real.
+
+176
+00:07:46.600 --> 00:07:48.500
+Poderia criar um algoritmo, um programa agora,
+
+177
+00:07:48.600 --> 00:07:52.000
+que usasse para detectar letras e números escritos à mão.
+
+178
+00:07:52.100 --> 00:07:54.500
+Poderia tirar uma foto minha e fazer um algoritmo de Python
+
+179
+00:07:54.600 --> 00:07:57.000
+que detecta o que está escrito e transcreve,
+
+180
+00:07:57.100 --> 00:07:58.500
+coloca algum texto ou faz alguma coisa,
+
+181
+00:07:58.600 --> 00:08:01.500
+ou mesmo lê, poderia passar por um algoritmo de leitura.
+
+182
+00:08:01.600 --> 00:08:04.000
+Isso aqui é muito legal, poder escrever à mão, jogar nele
+
+183
+00:08:04.000 --> 00:08:05.899
+e simplesmente fazer com pouquíssimas linhas de código,
+
+184
+00:08:06.000 --> 00:08:08.899
+sem nem entender o que o modelo está fazendo.
+
+185
+00:08:09.000 --> 00:08:10.899
+Claro que a gente fez um modelo super simples,
+
+186
+00:08:11.000 --> 00:08:12.399
+aqui um classificador binário.
+
+187
+00:08:12.500 --> 00:08:13.899
+E agora a gente tem que conseguir entender
+
+188
+00:08:14.000 --> 00:08:17.899
+como é que a gente metrifica a visão geral do modelo.
+
+189
+00:08:18.000 --> 00:08:20.899
+Como é que esse modelo performou no todo.
+
+190
+00:08:21.000 --> 00:08:23.399
+Porque a gente viu aqui 12 casos, eu fiquei passando um a um,
+
+191
+00:08:23.500 --> 00:08:25.899
+mas vocês sabem que a gente tem 50 mil valores aqui.
+
+192
+00:08:26.000 --> 00:08:28.899
+É inviável eu fazer esse tipo de análise um a um,
+
+193
+00:08:29.000 --> 00:08:30.899
+eu preciso de uma métrica melhor.
+
+194
+00:08:31.000 --> 00:08:32.900
+Quando a gente trabalhava com o modelo de regressão,
+
+195
+00:08:32.900 --> 00:08:34.799
+como é que era feito isso?
+
+196
+00:08:34.900 --> 00:08:36.799
+A gente pegava todas as predições
+
+197
+00:08:36.900 --> 00:08:38.799
+e olhava uma a uma qual foi o erro.
+
+198
+00:08:38.900 --> 00:08:41.799
+Ah, nesse apartamento aqui, tu errou em mil reais.
+
+199
+00:08:41.900 --> 00:08:43.799
+Nesse apartamento aqui, tu errou em dois mil.
+
+200
+00:08:43.900 --> 00:08:44.799
+Nesse aqui, tu errou em três mil.
+
+201
+00:08:44.900 --> 00:08:47.799
+E a gente fazia uma média desses valores.
+
+202
+00:08:47.900 --> 00:08:49.799
+Ou a gente poderia, que nem eu fiz no primeiro modelo,
+
+203
+00:08:49.900 --> 00:08:53.799
+poderia levar quadrado as distâncias, somar e tirar a raiz.
+
+204
+00:08:53.900 --> 00:08:56.799
+Mas na essência, uma média dos erros já é uma boa forma
+
+205
+00:08:56.900 --> 00:08:59.799
+da gente medir o desempenho de um modelo de regressão.
+
+206
+00:08:59.900 --> 00:09:02.799
+Mas como é que a gente faz isso no modelo de classificação?
+
+207
+00:09:02.900 --> 00:09:05.799
+É isso que a gente vai discutir na próxima aula.
+

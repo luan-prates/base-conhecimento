@@ -1,0 +1,298 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:07.800
+Eu já quero começar com vocês trabalhando direto no código, com o primeiro modelo de aprendizado não supervisionado, que leva o nome de K-Means Clustering.
+
+2
+00:00:07.800 --> 00:00:14.700
+Então, o que eu fiz? Eu já saí importando as bibliotecas padrão, que a gente sempre usa em alguns projetos de Machine Learning.
+
+3
+00:00:14.700 --> 00:00:22.300
+Pandas como PD, numpy como NP, matplotlib.pyplot como PLT e seaborn como SNS.
+
+4
+00:00:22.300 --> 00:00:34.000
+E aqui eu só fiz uma troca de estilo, usando plt.style.use, só pra ter um design nos meus plots um pouquinho mais adequado com o tema que eu estou utilizando do Jupyter, que ele é escuro.
+
+5
+00:00:34.000 --> 00:00:42.800
+Então, vamos lá. O que eu vou começar fazendo? Eu vou criar alguns conjuntos de dados, que eles são bolinhas dispostas ao longo de um eixo x e y.
+
+6
+00:00:42.800 --> 00:00:48.000
+Então, vai ter uma variável x e uma variável x1 e x2, são duas variáveis.
+
+7
+00:00:48.000 --> 00:00:55.700
+E essas duas variáveis vão se dispor ao longo de um plano, e dependendo de onde elas estiverem, a gente vai ter um cluster associado pra ela.
+
+8
+00:00:55.700 --> 00:01:06.400
+Eu vou criar alguns dados forjados, e eu quero ver se o meu modelo automaticamente consegue detectar os clusters dela, sem eu passar que cluster é, simplesmente jogando x pra ela.
+
+9
+00:01:06.400 --> 00:01:09.000
+Então, vamos fazer isso aqui, que visualmente vai ficar mais claro.
+
+10
+00:01:09.000 --> 00:01:18.200
+Eu vou importar aqui, from scikit-learn.datasets, importar a função makeBlobs. A gente já utilizou isso outras vezes.
+
+11
+00:01:18.200 --> 00:01:23.500
+E eu vou criar os meus dados aqui, usando a seguinte função makeBlobs.
+
+12
+00:01:23.500 --> 00:01:28.600
+Eu vou passar 200 pontos, que é o que eu quero, usando o parâmetro nSamples.
+
+13
+00:01:28.600 --> 00:01:32.700
+Duas features, ou seja, eu quero x1 e x2.
+
+14
+00:01:32.800 --> 00:01:41.700
+Eu quero quatro centroides, que vocês vão perceber que esse nBlobs, ele vai criando vários pontinhos e vários locais com quatro classes diferentes.
+
+15
+00:01:41.700 --> 00:01:50.400
+E eu quero que o primeiro centroide tenha desvio padrão 2, isso aqui eu passo standard deviation pro meu cluster, 2, 1, 1 e 2.
+
+16
+00:01:50.400 --> 00:01:57.800
+E esse random state serve pra que, se vocês executarem esse mesmo código da casa de vocês, o resultado seja o mesmo que o meu.
+
+17
+00:01:57.800 --> 00:02:02.700
+Então, eu vou visualizar o meu conjunto de dados, eu tenho aqui as variáveis x1 e x2.
+
+18
+00:02:02.700 --> 00:02:06.700
+Lembrem, a gente tem uma coluna com esse x1 e outra coluna com o x2.
+
+19
+00:02:06.700 --> 00:02:13.200
+A gente tem 200 linhas, então o formato desse meu conjunto de dados, na verdade aqui ele é uma tupla.
+
+20
+00:02:13.200 --> 00:02:16.000
+Então, vamos pegar o primeiro valor.
+
+21
+00:02:16.000 --> 00:02:18.300
+E aqui eu vou perguntar o shape dele.
+
+22
+00:02:18.300 --> 00:02:20.600
+Dá um 200 por 2, como esperado.
+
+23
+00:02:20.600 --> 00:02:29.100
+E eu vou visualizar o meu conjunto de dados usando fig, a x igual a plt.subplot, se eu passei um tamanho aqui de 15 por 6.
+
+24
+00:02:29.100 --> 00:02:35.400
+E eu vou usar aqui um plt.scatter, eu vou pegar o primeiro elemento dessa tupla do meu conjunto de dados,
+
+25
+00:02:35.400 --> 00:02:44.400
+porque se vocês lembrarem, o primeiro conjunto é a combinação de x1 e x2, e o segundo é as classes na qual cada pontinho pertence.
+
+26
+00:02:44.400 --> 00:02:47.600
+Então, eu vou usar isso aqui pra pintar o meu dado.
+
+27
+00:02:47.600 --> 00:02:56.400
+Então, eu peguei a primeira linha, o x1 no caso, todas as linhas da primeira coluna, todas as linhas da segunda coluna,
+
+28
+00:02:56.400 --> 00:03:03.300
+e o parâmetro c, que vai ser a classe, a cor, ela vai ser o segundo elemento da minha tupla dos dados.
+
+29
+00:03:03.300 --> 00:03:06.500
+Ao executar isso aqui, eu tenho 4 clusters.
+
+30
+00:03:06.500 --> 00:03:11.600
+Esse cluster aqui do canto, esse outro cluster aqui, esse aqui e o último cluster.
+
+31
+00:03:11.600 --> 00:03:16.900
+Se vocês repararem, tanto este cluster quanto este cluster, ele está menos disperso.
+
+32
+00:03:16.900 --> 00:03:20.400
+Provavelmente, eles são esses dois aqui na qual o desvio padrão é 1.
+
+33
+00:03:20.400 --> 00:03:23.400
+Esses outros dois aqui, tem desvio padrão 2.
+
+34
+00:03:23.400 --> 00:03:29.700
+Agora, eu quero, só utilizando os valores dos dados, x, prever automaticamente a que classe pertence.
+
+35
+00:03:29.700 --> 00:03:34.600
+Então, eu vou vir aqui e vou importar o meu k-means.
+
+36
+00:03:34.600 --> 00:03:41.900
+Então, do scikit-learn.cluster, a gente vai acessar um outro módulo agora, eu vou importar o k-means.
+
+37
+00:03:47.900 --> 00:03:52.400
+Agora, eu vou instanciar o k-means e aqui eu preciso passar um parâmetro cluster,
+
+38
+00:03:52.400 --> 00:03:55.400
+número de cluster, eu quero classificar com 4.
+
+39
+00:03:58.400 --> 00:04:05.400
+E k-means.fit, eu quero só passar os meus dados de training.
+
+40
+00:04:05.400 --> 00:04:08.900
+O parâmetro aqui é clusters com s, desculpa, número de clusters.
+
+41
+00:04:08.900 --> 00:04:14.900
+Então, o modelo foi treinado, eu poderia acessar dentro do modelo k-means.clustercenters,
+
+42
+00:04:14.900 --> 00:04:18.900
+ele vai me dizer todos os centroides de cada cluster.
+
+43
+00:04:18.900 --> 00:04:22.400
+Então, a gente vai estudar isso aqui com mais calma daqui a pouquinho.
+
+44
+00:04:22.400 --> 00:04:24.400
+O que esse modelo fez?
+
+45
+00:04:24.400 --> 00:04:29.400
+Ele encontrou qual seria o ponto central de cada um desses 4 clusters,
+
+46
+00:04:29.400 --> 00:04:31.900
+me deu nessas localizações aqui.
+
+47
+00:04:31.900 --> 00:04:36.400
+Então, muito provavelmente a gente vai ter um cluster onde ele detectou que existe um centro aqui,
+
+48
+00:04:36.400 --> 00:04:41.400
+um cluster que tem um centro aqui, outro cluster que tem um centro aqui e o último aqui.
+
+49
+00:04:41.400 --> 00:04:47.400
+E todos os pontos são destinados àquele cluster, pertencem àquele cluster,
+
+50
+00:04:47.400 --> 00:04:50.900
+em função de qual cluster mais próximo eles se encontram.
+
+51
+00:04:50.900 --> 00:04:53.900
+Então, esse ponto aqui está mais próximo desse,
+
+52
+00:04:53.900 --> 00:04:57.900
+esse ponto aqui está mais próximo desse e assim por diante.
+
+53
+00:04:57.900 --> 00:05:00.900
+E esses clusters são localizados pelos centroides deles.
+
+54
+00:05:00.900 --> 00:05:06.900
+Cada um dos nossos pontos ele classificou já com os labels dele, que ele assume que é.
+
+55
+00:05:06.900 --> 00:05:08.900
+Vamos visualizar isso aqui?
+
+56
+00:05:08.900 --> 00:05:12.400
+Então, para isso eu coloquei um códigozinho aqui relativamente simples.
+
+57
+00:05:12.400 --> 00:05:15.900
+Eu vou criar dois subplots ao longo de uma linha.
+
+58
+00:05:15.900 --> 00:05:17.400
+Então, linha 1 e linha 2.
+
+59
+00:05:17.400 --> 00:05:21.400
+Eu quero que eles compartilhem o eixo y, por isso eu passei o parâmetro share y
+
+60
+00:05:21.400 --> 00:05:23.400
+e o tamanho da figura é 20 por 6.
+
+61
+00:05:23.400 --> 00:05:27.400
+No primeiro eixo eu vou plotar o que o k-means acha que os valores são.
+
+62
+00:05:27.400 --> 00:05:34.900
+Então, eu plotei aqui a x1.scatter dos meus dados, do x1 e do x2.
+
+63
+00:05:34.900 --> 00:05:39.900
+E vocês vão perceber que essa linha e essa linha, a única diferença entre eles é
+
+64
+00:05:39.900 --> 00:05:45.400
+aqui é a label real e aqui é a label que o meu modelo acha que pertence.
+
+65
+00:05:45.400 --> 00:05:50.400
+Então, se vocês perceberem, o meu modelo ele identificou um cluster aqui,
+
+66
+00:05:50.400 --> 00:05:51.900
+enquanto o original estava aqui.
+
+67
+00:05:51.900 --> 00:05:55.400
+O meu modelo identificou um outro aqui, um outro aqui e um outro aqui.
+
+68
+00:05:55.400 --> 00:05:58.900
+Os únicos pontos de diferença, se a gente perceber,
+
+69
+00:05:58.900 --> 00:06:03.400
+são alguns pontinhos aqui, na qual houve uma certa superposição
+
+70
+00:06:03.400 --> 00:06:05.400
+e o modelo não ficou com muita certeza.
+
+71
+00:06:05.400 --> 00:06:09.400
+Mas na grande essência, esse modelo foi capaz de encontrar quais são os pontos centrais
+
+72
+00:06:09.400 --> 00:06:13.900
+desses clusters e automaticamente detectar que ponto faz pertência a qual.
+
+73
+00:06:13.900 --> 00:06:16.900
+Então, na próxima aula vamos entender um pouquinho da lógica por trás,
+
+74
+00:06:16.900 --> 00:06:18.900
+como o modelo faz para chegar nessas conclusões.
+

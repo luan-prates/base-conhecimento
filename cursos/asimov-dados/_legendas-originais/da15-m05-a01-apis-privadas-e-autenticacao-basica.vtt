@@ -1,0 +1,634 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.000
+Então tá galera, agora que vocês já estão craques em entender o que é API e o que é Request,
+
+2
+00:00:05.000 --> 00:00:11.500
+eu quero falar um pouquinho mais de detalhes sobre os tipos de APIs que existem, especialmente em questão de autenticação.
+
+3
+00:00:11.500 --> 00:00:18.000
+Então até aqui, todas as APIs que a gente utilizou, a API do IBGE por exemplo, elas são APIs públicas,
+
+4
+00:00:18.000 --> 00:00:26.000
+ou seja, a gente consegue acessar sem precisar fazer nenhum tipo de autorização, sem precisar fazer nenhum tipo de login, como se fosse.
+
+5
+00:00:26.000 --> 00:00:32.000
+Mas no cotidiano, conforme vocês forem trabalhando com mais APIs, vocês vão perceber que vai ser muito mais frequente
+
+6
+00:00:32.000 --> 00:00:35.500
+encontrarem APIs fechadas ou privadas.
+
+7
+00:00:35.500 --> 00:00:41.000
+E essas APIs, elas vão requerer um tipo de autenticação para que a gente consiga acessar os dados.
+
+8
+00:00:41.000 --> 00:00:46.500
+Então a gente não consegue fazer só um request simples, a gente precisa de alguma informação que indique
+
+9
+00:00:46.500 --> 00:00:52.500
+quem tá fazendo esse request é o Juliano, por exemplo, e o Juliano tá autorizado a pegar aqueles dados.
+
+10
+00:00:52.500 --> 00:01:01.500
+O motivo para isso, eu acredito que todo mundo entenda, mas existe um certo custo associado a manter um servidor rodando e disponibilizando dados.
+
+11
+00:01:01.500 --> 00:01:08.500
+Então no caso do IBGE, quem tá pagando isso é todo mundo através dos impostos para manter o servidor rodando e o acesso a esses dados.
+
+12
+00:01:08.500 --> 00:01:15.000
+Mas se a gente for pensar em empresas privadas, se a empresa oferece uma API, ela possivelmente oferece isso como um serviço,
+
+13
+00:01:15.000 --> 00:01:17.000
+então a gente paga para ter acesso à API.
+
+14
+00:01:17.000 --> 00:01:21.500
+Então para a gente conseguir fazer essa conexão, seja por Python ou por outras formas,
+
+15
+00:01:21.500 --> 00:01:26.000
+a gente vai precisar primeiro ter uma conta com eles e pagar para eles, para eles liberarem o nosso acesso.
+
+16
+00:01:26.000 --> 00:01:30.500
+E existem também casos de APIs onde não é necessário pagar para a gente utilizar elas,
+
+17
+00:01:30.500 --> 00:01:36.500
+então a gente não precisa ter algum tipo de pagamento, mas a gente precisa pelo menos nos identificarmos e termos autorização,
+
+18
+00:01:36.500 --> 00:01:38.500
+ter criado uma conta, por exemplo, num site.
+
+19
+00:01:38.500 --> 00:01:45.000
+Com isso, as empresas ou quem tá oferecendo o serviço pode até fazer coisas como, por exemplo, limitar o uso de usuário.
+
+20
+00:01:45.000 --> 00:01:50.000
+Então a gente tem tantos acessos à APIs ou tantas chamadas de APIs liberadas de forma gratuita,
+
+21
+00:01:50.000 --> 00:01:53.500
+a partir de certo ponto pode ser necessário que eu precise pagar para começar a utilizar.
+
+22
+00:01:53.500 --> 00:01:58.000
+Existem também modelos como esses, ou pelo menos são empresas que precisam de algum tipo de informação
+
+23
+00:01:58.000 --> 00:02:03.000
+para saber quem é que tá acessando tal recurso, porque se a pessoa estiver acessando um recurso de uma forma muito frequente,
+
+24
+00:02:03.000 --> 00:02:07.500
+estiver sobrecarregando o servidor, de repente a empresa pode até bloquear o acesso temporariamente,
+
+25
+00:02:07.500 --> 00:02:11.000
+para que os recursos delas não sejam consumidos de forma tão intensa.
+
+26
+00:02:11.000 --> 00:02:15.500
+Então na parte final agora do curso eu vou mostrar para vocês exemplos de como fazer essa autenticação
+
+27
+00:02:15.500 --> 00:02:19.000
+e de quais tipos de autenticação existem e como cada um deles funciona.
+
+28
+00:02:19.000 --> 00:02:23.000
+O primeiro tipo de autenticação que existe é a chamada autenticação básica.
+
+29
+00:02:23.000 --> 00:02:26.000
+Então ela é básica porque ela funciona na base de usuário e senha,
+
+30
+00:02:26.000 --> 00:02:29.000
+mais ou menos quando a gente faz também um login num site qualquer.
+
+31
+00:02:29.000 --> 00:02:32.000
+E como é que funciona essa autenticação do ponto de vista de código?
+
+32
+00:02:32.000 --> 00:02:38.000
+É pegado então o nome do usuário e a senha, e isso vai ser transformado num string comprido,
+
+33
+00:02:38.000 --> 00:02:43.500
+com caracteres aparentemente aleatórios, mas que representam essa combinação de usuário e senha.
+
+34
+00:02:43.500 --> 00:02:49.500
+Se vocês já viram, por exemplo, o final de URL do vídeo do YouTube, que são um monte de caracteres mais ou menos aleatórios,
+
+35
+00:02:49.500 --> 00:02:56.000
+aquilo lá é um tipo de codificação de caracteres, e a codificação que é utilizada aqui é a chamada de Base64.
+
+36
+00:02:56.000 --> 00:03:02.000
+Então vai gerar um string aparentemente aleatório, mas que representa o usuário e senha que está sendo enviado.
+
+37
+00:03:02.000 --> 00:03:05.000
+E essa informação é enviada junto do header do request.
+
+38
+00:03:05.000 --> 00:03:13.000
+Então antes de qualquer coisa, eu só quero mostrar pra vocês como é que funciona essa transformação de texto num string Base64.
+
+39
+00:03:13.000 --> 00:03:19.000
+Então aqui eu tenho, por exemplo, um usuário e uma senha qualquer, e eu vou criar aqui o string de autorização, outString.
+
+40
+00:03:19.000 --> 00:03:24.000
+Inicialmente, o que a gente tem que fazer é juntar os dois, separando com os dois pontos.
+
+41
+00:03:24.000 --> 00:03:27.000
+Esse é um padrão que existe para esse tipo de autenticação.
+
+42
+00:03:27.000 --> 00:03:31.000
+Então eu posso fazer isso com manipulação básica de strings, aqui em Python mesmo,
+
+43
+00:03:31.000 --> 00:03:36.000
+que vai ser um fstring, usuário, dois pontos aqui no meio, e a senha aqui atrás.
+
+44
+00:03:36.000 --> 00:03:41.000
+E aqui embaixo eu vou sempre printando o que está acontecendo com esse string para a gente ir entendendo.
+
+45
+00:03:41.000 --> 00:03:43.000
+Eu vou executar isso aqui agora.
+
+46
+00:03:43.000 --> 00:03:46.000
+Vejam que apareceu então esse string, meu usuário, dois pontos, senha secreta.
+
+47
+00:03:46.000 --> 00:03:50.000
+O primeiro passo para fazer a conversão, eu tenho que transformar isso daqui em bytes.
+
+48
+00:03:50.000 --> 00:03:54.000
+E para transformar isso daqui em bytes, que do ponto de vista do computador vai ser um monte de zeros e uns,
+
+49
+00:03:54.000 --> 00:03:59.000
+eu tenho que usar o método .encode, e isso qualquer string de Python tem por padrão.
+
+50
+00:03:59.000 --> 00:04:01.000
+Vou rodar agora para vocês verem o que aconteceu.
+
+51
+00:04:01.000 --> 00:04:03.000
+Isso virou uma string de bytes.
+
+52
+00:04:03.000 --> 00:04:07.000
+A gente sabe que é uma string de bytes porque tem esse prefixo B aqui na frente.
+
+53
+00:04:07.000 --> 00:04:10.000
+Apesar de que quando o Python exibe isso para a gente, ele mostra como texto,
+
+54
+00:04:10.000 --> 00:04:13.000
+mas a gente sabe que está no formato de bytes por causa desse B.
+
+55
+00:04:13.000 --> 00:04:19.000
+Agora eu preciso transformar isso em uma string de bytes, mas codificada para o base64, que é esse outro formato.
+
+56
+00:04:19.000 --> 00:04:24.000
+E para fazer isso, tem uma biblioteca já dentro da biblioteca padrão de Python, que se chama base64.
+
+57
+00:04:24.000 --> 00:04:28.000
+Então eu vou importar ela aqui, dessa forma aqui, base64.
+
+58
+00:04:28.000 --> 00:04:38.000
+E para fazer a conversão aqui, então outString igual a base64.base64.encode,
+
+59
+00:04:38.000 --> 00:04:42.000
+essa é a função que eu vou querer chamar, e vou passar aqui dentro esse string novamente.
+
+60
+00:04:42.000 --> 00:04:48.000
+Então agora ele foi transformado de bytes desse string inicial aqui para bytes no formato base64.
+
+61
+00:04:48.000 --> 00:04:54.000
+Se eu executar aqui, vejam que já apareceu aqui um string naquela forma mais ou menos aleatória, entre aspas,
+
+62
+00:04:54.000 --> 00:04:57.000
+mas ele tem aqui um prefixo B, que ele ainda está em bytes.
+
+63
+00:04:57.000 --> 00:05:01.000
+Então agora eu tenho que destransformar ele de volta para um string.
+
+64
+00:05:01.000 --> 00:05:06.000
+E esse último passo é outString igual a outString.decode.
+
+65
+00:05:06.000 --> 00:05:13.000
+Vou rodar agora, vejam então que ele foi transformado aqui para esse string nesse formato base64.
+
+66
+00:05:13.000 --> 00:05:17.000
+E é isso que eu tenho que enviar junto do header na hora que eu for fazer um request.
+
+67
+00:05:17.000 --> 00:05:22.000
+Então para fazer essa transferência pelos headers, eu vou criar aqui a variável headers igual.
+
+68
+00:05:22.000 --> 00:05:27.000
+E aí a chave que eu tenho que passar aqui é chamada de authorization, dessa forma aqui.
+
+69
+00:05:27.000 --> 00:05:32.000
+Tem que estar exatamente assim, então o TH, a maiúsculo, tem que ser dessa forma.
+
+70
+00:05:32.000 --> 00:05:37.000
+E o valor associado aqui vai ser um outro string, vou também criar isso como um ifstring.
+
+71
+00:05:37.000 --> 00:05:42.000
+E ele vai conter aqui basic, e aqui dentro, depois do basic, com o espaço,
+
+72
+00:05:42.000 --> 00:05:48.000
+eu vou passar esse string que foi gerado aqui embaixo, que está dentro da variável agora outString.
+
+73
+00:05:48.000 --> 00:05:50.000
+Então essa é a forma da gente fazer essa autenticação básica.
+
+74
+00:05:50.000 --> 00:05:54.000
+E o servidor, no momento que ele receber essa requisição aqui,
+
+75
+00:05:54.000 --> 00:05:57.000
+ele vai saber que eu estou tentando fazer uma autenticação básica,
+
+76
+00:05:57.000 --> 00:06:02.000
+porque aqui tem esse header com authorization e esse basic que está indicando que é a autenticação básica.
+
+77
+00:06:02.000 --> 00:06:06.000
+Beleza, a gente não tem nenhum serviço aqui com usuário e senha para testar,
+
+78
+00:06:06.000 --> 00:06:11.000
+e até hoje em dia, muitas vezes, se evita usar esse tipo de autenticação aqui,
+
+79
+00:06:11.000 --> 00:06:14.000
+porque ele acaba sendo não tão seguro.
+
+80
+00:06:14.000 --> 00:06:18.000
+Se a gente fizer uma transferência sem ser por HTTPS, que é o padrão,
+
+81
+00:06:18.000 --> 00:06:24.000
+a gente pode ter o problema de alguém estar observando o nosso tráfego e pegar o usuário e senha a partir disso.
+
+82
+00:06:24.000 --> 00:06:30.000
+Esse tipo de codificação e decodificação de B64 é só uma forma de padronizar essa informação,
+
+83
+00:06:30.000 --> 00:06:33.000
+mas não é nenhum tipo de criptografia.
+
+84
+00:06:33.000 --> 00:06:38.000
+Esse tipo de codificação, é que assim, sempre pode ser descodificada,
+
+85
+00:06:38.000 --> 00:06:40.000
+é muito fácil, muito tranquilo de fazer isso.
+
+86
+00:06:40.000 --> 00:06:45.000
+Mas a forma que a gente tem aqui para testar é usar uma URL de teste lá daquele HTTP bin,
+
+87
+00:06:45.000 --> 00:06:49.000
+que a gente já usou lá nas primeiras aulas, quando eu estava explicando para vocês sobre requests.
+
+88
+00:06:49.000 --> 00:06:54.000
+O HTTP bin, ele possui um endpoint, que eu vou primeiro escrever aqui para vocês,
+
+89
+00:06:54.000 --> 00:07:03.000
+https://httpbin.org/.basicout,
+
+90
+00:07:03.000 --> 00:07:06.000
+basicout, dessa forma aqui, com um tracinho.
+
+91
+00:07:06.000 --> 00:07:09.000
+Então esse daqui é o endpoint que vai tentar validar,
+
+92
+00:07:09.000 --> 00:07:13.000
+vai simular como se estivesse validando um resultado de uma autenticação.
+
+93
+00:07:13.000 --> 00:07:17.000
+E de que forma ele faz isso? Como é que ele sabe qual é o usuário e qual é a senha?
+
+94
+00:07:17.000 --> 00:07:21.000
+A gente passa, na verdade, isso como parâmetros aqui do caminho dessa URL.
+
+95
+00:07:21.000 --> 00:07:26.000
+Então vai ser //meuusuario//senhasecreta.
+
+96
+00:07:26.000 --> 00:07:30.000
+Então isso daqui é uma rota lá dentro do HTTP bin,
+
+97
+00:07:30.000 --> 00:07:36.000
+que só vai funcionar essa autenticação se o usuário for esse daqui e se a senha for essa daqui.
+
+98
+00:07:36.000 --> 00:07:39.000
+Isso daqui não é uma coisa padrão de nenhum site,
+
+99
+00:07:39.000 --> 00:07:42.000
+é só essa estrutura aqui, o HTTP bin,
+
+100
+00:07:42.000 --> 00:07:45.000
+permite utilizar para a gente testar realmente, para a gente brincar um pouquinho.
+
+101
+00:07:45.000 --> 00:07:49.000
+Então no caso aqui, como eu estou fazendo uma coisa onde o nome aqui é meu usuário,
+
+102
+00:07:49.000 --> 00:07:51.000
+e isso está batendo aqui em cima,
+
+103
+00:07:51.000 --> 00:07:54.000
+e a senha secreta também está aqui, está batendo com a senha aqui do código,
+
+104
+00:07:54.000 --> 00:08:00.000
+então eu espero que dessa forma, quando eu fizer o request com essa URL, com esses headers aqui,
+
+105
+00:08:00.000 --> 00:08:03.000
+dê uma mensagem de que eu consegui fazer o request e que tudo deu certo.
+
+106
+00:08:03.000 --> 00:08:08.000
+Então aqui é muito simples, resposta igual a request.get,
+
+107
+00:08:08.000 --> 00:08:12.000
+a URL que eu quero passar e os headers que eu quero passar também,
+
+108
+00:08:12.000 --> 00:08:15.000
+que a gente já fez diversas vezes aqui no curso.
+
+109
+00:08:15.000 --> 00:08:17.000
+Aí faltou aqui a importação do request,
+
+110
+00:08:17.000 --> 00:08:22.000
+importante também sempre incluir requests dessa forma aqui.
+
+111
+00:08:22.000 --> 00:08:24.000
+E só para ficar padronizado aqui,
+
+112
+00:08:24.000 --> 00:08:27.000
+eu copiei do que a gente já tinha nos outros scripts,
+
+113
+00:08:27.000 --> 00:08:30.000
+mas aquela mesma estrutura que vocês já viram aqui assim,
+
+114
+00:08:30.000 --> 00:08:32.000
+de tentar ver o status da resposta,
+
+115
+00:08:32.000 --> 00:08:34.000
+printar mensagem de erro, etc,
+
+116
+00:08:34.000 --> 00:08:36.000
+a gente vai ter esse mesmo resultado ali.
+
+117
+00:08:36.000 --> 00:08:39.000
+E aqui de novo o pprint, vou só importar também,
+
+118
+00:08:39.000 --> 00:08:41.000
+importo pprint, e vamos ver o que vai acontecer.
+
+119
+00:08:41.000 --> 00:08:42.000
+Vou executar aqui.
+
+120
+00:08:42.000 --> 00:08:45.000
+Aqui deu o erro de que eu estou chamando o módulo inteiro,
+
+121
+00:08:45.000 --> 00:08:48.000
+porque eu importei pprint, na verdade eu tenho que botar aqui from,
+
+122
+00:08:48.000 --> 00:08:52.000
+pprint, importo pprint, e agora deve dar certo.
+
+123
+00:08:52.000 --> 00:08:54.000
+Vejam que rodou, deu certo,
+
+124
+00:08:54.000 --> 00:08:58.000
+a resposta que o HTTP bin retornou aqui assim é authenticated true,
+
+125
+00:08:58.000 --> 00:09:00.000
+e quem é o usuário que está autenticado,
+
+126
+00:09:00.000 --> 00:09:04.000
+então ele está só de novo simulando como se essa autenticação tivesse dado certo.
+
+127
+00:09:04.000 --> 00:09:07.000
+No momento que eu vier aqui em cima e modificar uma outra senha,
+
+128
+00:09:07.000 --> 00:09:08.000
+por exemplo senha errada,
+
+129
+00:09:08.000 --> 00:09:11.000
+o teste que o HTTP bin vai fazer,
+
+130
+00:09:11.000 --> 00:09:13.000
+ele vai ver que não bate com essa senha aqui,
+
+131
+00:09:13.000 --> 00:09:16.000
+e ele vai simular como se eu tivesse tentado fazer um login que não deu certo.
+
+132
+00:09:16.000 --> 00:09:17.000
+Vou executar aqui.
+
+133
+00:09:17.000 --> 00:09:19.000
+Vejam que agora deu um erro de HTTP,
+
+134
+00:09:19.000 --> 00:09:21.000
+porque a resposta não foi 200,
+
+135
+00:09:21.000 --> 00:09:24.000
+a resposta foi 401, erro do cliente, ou seja, meu,
+
+136
+00:09:24.000 --> 00:09:28.000
+e está dizendo que eu não tenho autorização para acessar aquela URL.
+
+137
+00:09:28.000 --> 00:09:33.000
+Claro, porque eu tentei acessar uma URL passando uma senha ou um usuário errado,
+
+138
+00:09:33.000 --> 00:09:35.000
+que é justamente o tipo de resposta que a gente espera
+
+139
+00:09:35.000 --> 00:09:38.000
+se a gente tentar passar o nosso usuário e senha
+
+140
+00:09:38.000 --> 00:09:41.000
+para alguma coisa que seja protegida e esse usuário e senha não bater.
+
+141
+00:09:41.000 --> 00:09:45.000
+Então, a autenticação básica funciona essencialmente dessa forma aqui.
+
+142
+00:09:45.000 --> 00:09:50.000
+Eu vou codificar, entre aspas, o meu usuário e senha para dentro de um string,
+
+143
+00:09:50.000 --> 00:09:53.000
+eu vou passar esse string aqui nesse basic,
+
+144
+00:09:53.000 --> 00:09:57.000
+e depois aqui assim esse string no formato em base64,
+
+145
+00:09:57.000 --> 00:10:00.000
+botar isso nos headers e fazer o chamado para o meu API.
+
+146
+00:10:00.000 --> 00:10:04.860
+Se eu não tiver acesso para o recurso que eu estou pedindo, vai ter algum erro, por exemplo, erro 401,
+
+147
+00:10:04.860 --> 00:10:10.660
+senão ele vai conseguir me retornar aquele valor, dizendo que beleza, eu estou autenticado para acessar aquele conteúdo.
+
+148
+00:10:10.660 --> 00:10:16.799
+E vejam como aqui aparece aquele conceito que a gente falou lá do REST, das aulas um pouquinho mais teóricas,
+
+149
+00:10:16.799 --> 00:10:21.900
+onde o servidor não mantém o estado, né? Eu estou passando essa informação aqui de autorização
+
+150
+00:10:21.900 --> 00:10:26.740
+com cada um dos requests que eu estou fazendo. Se eu fizer 100 requests, eu sempre tenho que incluir no header
+
+151
+00:10:26.740 --> 00:10:30.540
+dizendo quem é a pessoa, para o servidor entender se está autorizado ou não.
+
+152
+00:10:30.540 --> 00:10:36.939
+Ele não mantém a informação gravada de, ah, essa pessoa que autenticou há 3 requests atrás,
+
+153
+00:10:36.939 --> 00:10:42.040
+então eu posso agora liberar o acesso para ela, desse endereço de IP, por exemplo. Não existe isso.
+
+154
+00:10:42.040 --> 00:10:46.439
+Eu preciso passar toda a informação com todo o request. Não existe estado no servidor.
+
+155
+00:10:46.439 --> 00:10:51.840
+Aí justamente a ideia é de ser stateless. Mas como vocês podem imaginar, a gente não vai querer ficar passando sempre
+
+156
+00:10:51.840 --> 00:10:56.639
+usuário e senha dessa forma aqui em todos os requests, não é tão seguro, não é tão interessante.
+
+157
+00:10:56.639 --> 00:10:59.840
+E por isso que foram desenvolvendo outras formas de fazer autenticação,
+
+158
+00:10:59.840 --> 00:11:03.139
+que vão ser os temas que a gente vai abordar agora nas próximas aulas. Até lá.
+

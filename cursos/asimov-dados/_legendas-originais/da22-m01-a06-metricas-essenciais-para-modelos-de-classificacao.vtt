@@ -1,0 +1,738 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.800
+Então, para começarmos a discutir a qualidade de um modelo de classificação,
+
+2
+00:00:04.900 --> 00:00:07.000
+eu optei por começar por um modelo binário,
+
+3
+00:00:07.100 --> 00:00:09.900
+porque eu acho que fica mais fácil explicar os conceitos
+
+4
+00:00:10.000 --> 00:00:14.200
+de uma matriz de confusão, de acurácia e de uns outros terminhos
+
+5
+00:00:14.300 --> 00:00:16.000
+que eu vou explicar para vocês agora.
+
+6
+00:00:16.100 --> 00:00:21.100
+Existe uma forma muito básica de medir a qualidade de um modelo de classificação,
+
+7
+00:00:21.200 --> 00:00:23.400
+que é a chamada matriz de confusão.
+
+8
+00:00:23.500 --> 00:00:27.100
+Então, imaginem o seguinte, a gente vai criar uma grande matriz
+
+9
+00:00:27.200 --> 00:00:31.100
+que vai conter aqui todas as previsões que o nosso modelo fez.
+
+10
+00:00:31.600 --> 00:00:35.000
+Essa matriz vai ter para um modelo binário,
+
+11
+00:00:35.100 --> 00:00:38.900
+então esse formato aqui é especificamente para binário,
+
+12
+00:00:39.000 --> 00:00:41.100
+vocês vão entender com mais calma isso depois,
+
+13
+00:00:41.200 --> 00:00:45.000
+quando a gente começar a ver modelos que não são necessariamente binários,
+
+14
+00:00:45.100 --> 00:00:46.800
+mas podem prever N classes.
+
+15
+00:00:47.400 --> 00:00:49.000
+E aqui a gente vai fazer o seguinte,
+
+16
+00:00:49.100 --> 00:00:54.200
+nas linhas eu vou prever, eu vou colocar os valores reais
+
+17
+00:00:54.300 --> 00:00:57.000
+que o nosso modelo deveria ter colocado,
+
+18
+00:00:57.100 --> 00:01:00.300
+e nas colunas eu vou colocar os valores previstos.
+
+19
+00:01:00.400 --> 00:01:01.800
+Então, por exemplo,
+
+20
+00:01:01.900 --> 00:01:05.900
+vamos começar a popular esse nosso gráfico aqui com algumas ideias.
+
+21
+00:01:06.000 --> 00:01:11.100
+Vamos supor que o nosso modelo preveja que este número aqui,
+
+22
+00:01:11.200 --> 00:01:14.500
+que a gente sabe que é falso, ele não é 5,
+
+23
+00:01:14.600 --> 00:01:16.100
+ele preveja como falso.
+
+24
+00:01:16.200 --> 00:01:18.300
+Então, ele cairia nesse primeiro quadrante aqui,
+
+25
+00:01:18.400 --> 00:01:19.700
+esse canto superior esquerdo.
+
+26
+00:01:19.800 --> 00:01:22.200
+O modelo diz que não é e realmente não é.
+
+27
+00:01:22.300 --> 00:01:25.200
+Aqui poderiam ter números, por exemplo, como 6,
+
+28
+00:01:25.400 --> 00:01:28.200
+como 1, como 4, como 3,
+
+29
+00:01:28.300 --> 00:01:32.200
+todos os valores que o nosso modelo achou que não é e realmente não são.
+
+30
+00:01:33.200 --> 00:01:38.700
+Tudo que está aqui, a gente vai chamar de true negative,
+
+31
+00:01:38.800 --> 00:01:40.500
+ou negativo verdadeiro.
+
+32
+00:01:40.600 --> 00:01:44.300
+Seriam tudo que o nosso modelo achou que é negativo e realmente é negativo.
+
+33
+00:01:44.400 --> 00:01:47.000
+Isso aqui é uma informação bem importante para a gente cuidar,
+
+34
+00:01:47.100 --> 00:01:50.200
+porque ele no futuro ainda vai servir para a gente destacar
+
+35
+00:01:50.300 --> 00:01:54.200
+e conseguir entender que tipo de erro o nosso modelo está fazendo
+
+36
+00:01:54.200 --> 00:01:56.700
+e se é problemático para o nosso problema ou não.
+
+37
+00:01:57.700 --> 00:02:01.000
+Podem haver alguns casos de valores que são 5
+
+38
+00:02:01.100 --> 00:02:03.000
+e o nosso modelo achou que é falso.
+
+39
+00:02:03.100 --> 00:02:05.200
+Por exemplo, esses valores aqui,
+
+40
+00:02:05.300 --> 00:02:08.200
+se o nosso modelo achar que eles não são 5,
+
+41
+00:02:08.300 --> 00:02:10.000
+a gente está vendo que eles são.
+
+42
+00:02:10.100 --> 00:02:12.200
+Por isso que eles estão nesse quadrante aqui,
+
+43
+00:02:12.300 --> 00:02:14.300
+onde a gente tem o true aqui na esquerda.
+
+44
+00:02:14.400 --> 00:02:16.700
+Só que o nosso modelo achou que não são.
+
+45
+00:02:17.400 --> 00:02:21.600
+Todos os valores que estão aqui são chamados de falso negativo.
+
+46
+00:02:21.700 --> 00:02:22.700
+Por quê?
+
+47
+00:02:22.800 --> 00:02:26.500
+Porque o nosso modelo achou que não é negativo,
+
+48
+00:02:26.600 --> 00:02:27.800
+só que na verdade são.
+
+49
+00:02:27.900 --> 00:02:29.200
+Por isso o termo falso.
+
+50
+00:02:29.300 --> 00:02:31.700
+A gente também poderia ter alguns casos aqui
+
+51
+00:02:31.800 --> 00:02:35.100
+onde o meu modelo está achando que tem alguns números
+
+52
+00:02:35.200 --> 00:02:37.600
+que são 5, que não são.
+
+53
+00:02:37.700 --> 00:02:41.100
+Por exemplo, vamos supor que ele olhe por algum motivo esse 6 aqui,
+
+54
+00:02:41.200 --> 00:02:44.000
+que eu desenhei aqui no canto superior direito,
+
+55
+00:02:44.100 --> 00:02:46.700
+ou esse 3 e esse 1, e ele diga, ah, isso aqui é 5.
+
+56
+00:02:46.800 --> 00:02:48.700
+A gente está vendo aqui que não é 5.
+
+57
+00:02:48.700 --> 00:02:53.100
+Então, isso aqui levaria o nome de falso positivo.
+
+58
+00:02:53.200 --> 00:02:56.500
+Ou seja, o modelo achou que é positivo, na verdade não é.
+
+59
+00:02:57.100 --> 00:02:59.400
+E aqui a gente teria uns 5,
+
+60
+00:02:59.500 --> 00:03:02.800
+onde o modelo achou que é 5, realmente é 5.
+
+61
+00:03:02.900 --> 00:03:05.900
+Então, aqui a gente teria os true positivos.
+
+62
+00:03:06.000 --> 00:03:07.800
+Então, tudo isso aqui é importante,
+
+63
+00:03:07.900 --> 00:03:10.000
+porque essa matriz de confusão vai permitir
+
+64
+00:03:10.100 --> 00:03:12.900
+que a gente calcule muitas estatísticas sobre o nosso modelo.
+
+65
+00:03:13.000 --> 00:03:15.600
+Se eu somar todo mundo aqui,
+
+66
+00:03:15.700 --> 00:03:18.600
+a quantidade dos valores que estão nessa linha,
+
+67
+00:03:18.700 --> 00:03:24.100
+eu vou ter a quantidade total de 5, por exemplo.
+
+68
+00:03:24.200 --> 00:03:26.500
+Se eu somar os valores que estão aqui,
+
+69
+00:03:26.600 --> 00:03:33.300
+eu tenho também a quantidade total de não 5.
+
+70
+00:03:33.400 --> 00:03:36.000
+Vocês devem ter ouvido falar bastante desses termos
+
+71
+00:03:36.100 --> 00:03:39.700
+true positive, ou falso positivo, ou falso negativo,
+
+72
+00:03:39.800 --> 00:03:41.900
+agora que a gente começou a discutir,
+
+73
+00:03:42.000 --> 00:03:44.500
+agora nos últimos dois anos com a COVID,
+
+74
+00:03:44.600 --> 00:03:47.200
+a gente estava dizendo que tal teste tem um alto índice
+
+75
+00:03:47.200 --> 00:03:49.500
+de falso positivo ou falso negativo.
+
+76
+00:03:49.600 --> 00:03:52.400
+É exatamente esse conceito aqui, ele deriva disso aqui.
+
+77
+00:03:52.500 --> 00:03:55.900
+É um modelo que ele apontou algum resultado positivo ou negativo,
+
+78
+00:03:56.000 --> 00:03:57.800
+quando na verdade o resultado é diferente.
+
+79
+00:03:57.900 --> 00:03:59.100
+Ele deriva disso aqui.
+
+80
+00:03:59.200 --> 00:04:02.600
+Inclusive, esses tipos de testes, eles podem ser avaliados
+
+81
+00:04:02.700 --> 00:04:05.700
+do ponto de vista da ótica de uma matriz de confusão
+
+82
+00:04:05.800 --> 00:04:07.800
+e com os mesmos conceitos que a gente usa
+
+83
+00:04:07.900 --> 00:04:10.100
+para avaliar classificadores binários.
+
+84
+00:04:10.200 --> 00:04:13.500
+Então, voltando aqui, a gente também pode calcular
+
+85
+00:04:13.600 --> 00:04:16.600
+essas métricas que eu comentei com vocês anteriormente.
+
+86
+00:04:16.600 --> 00:04:18.100
+A gente falou da curácea, né?
+
+87
+00:04:18.800 --> 00:04:21.800
+A curácea também pode ser vista como a precisão.
+
+88
+00:04:22.300 --> 00:04:24.300
+O que é a precisão do modelo?
+
+89
+00:04:24.700 --> 00:04:27.300
+É todos os acertos que ele fez,
+
+90
+00:04:27.400 --> 00:04:30.600
+dividido por todas as tentativas que ele fez.
+
+91
+00:04:31.000 --> 00:04:36.000
+Então, se ele tentou 20 vezes e acertou 15 dessas 20,
+
+92
+00:04:36.100 --> 00:04:40.600
+a precisão do modelo vai ser 15 dividido por 20.
+
+93
+00:04:40.700 --> 00:04:42.100
+Vai dar um percentual aqui.
+
+94
+00:04:42.800 --> 00:04:44.300
+Olhando desse ponto de vista,
+
+95
+00:04:44.300 --> 00:04:47.300
+a gente pode, inclusive, pegar e descrever a precisão,
+
+96
+00:04:47.400 --> 00:04:48.800
+que eu vou chamar aqui de P,
+
+97
+00:04:48.900 --> 00:04:52.900
+como sendo os true positives, ou seja, esses valores aqui,
+
+98
+00:04:53.000 --> 00:04:57.200
+dividido pelo somatório dos true positives mais false positives.
+
+99
+00:04:57.300 --> 00:04:59.300
+Porque, percebam, tudo isso aqui
+
+100
+00:04:59.400 --> 00:05:01.400
+foi o que o meu modelo disse que era verdadeiro.
+
+101
+00:05:01.500 --> 00:05:03.400
+Então, essa aqui seria a precisão dele.
+
+102
+00:05:04.700 --> 00:05:07.700
+Então, gravem essa medida de precisão, porque ela é muito importante.
+
+103
+00:05:08.200 --> 00:05:11.500
+A gente vai ter uma outra medida, que é a chamada recall.
+
+104
+00:05:11.800 --> 00:05:16.000
+O recall nada mais é do que os true positives
+
+105
+00:05:16.100 --> 00:05:20.700
+divididos pelos true positives mais false negatives.
+
+106
+00:05:20.800 --> 00:05:23.500
+Ou seja, é os valores que ele acertou,
+
+107
+00:05:23.600 --> 00:05:26.700
+divididos por todos que haviam para acertar.
+
+108
+00:05:27.100 --> 00:05:30.500
+Quantos ele deixou de fora dados que ele tinha que acertar.
+
+109
+00:05:30.900 --> 00:05:33.000
+Então, aqui, o primeiro valor, ele está dizendo,
+
+110
+00:05:33.100 --> 00:05:34.700
+ele achou que eram tantos,
+
+111
+00:05:34.800 --> 00:05:37.500
+mas, na verdade, ele deixou de fora muitos outros eventos.
+
+112
+00:05:38.500 --> 00:05:39.900
+O recall é o contrário,
+
+113
+00:05:39.900 --> 00:05:42.800
+é ele acertou tantos dados de todos esses
+
+114
+00:05:42.900 --> 00:05:44.400
+que teriam para ser acertado.
+
+115
+00:05:45.000 --> 00:05:47.300
+E aí, vocês podem me perguntar, o que é melhor,
+
+116
+00:05:47.800 --> 00:05:50.000
+precisão ou recall em um modelo?
+
+117
+00:05:50.300 --> 00:05:52.600
+E isso, vocês vão ter que ter as respostas,
+
+118
+00:05:52.700 --> 00:05:57.400
+porque vai variar de acordo com o tipo de problema de vocês.
+
+119
+00:05:57.900 --> 00:06:02.100
+Por exemplo, se eu estivesse criando um modelo para o mercado financeiro,
+
+120
+00:06:02.200 --> 00:06:05.900
+eu acho que mais importante seria a precisão do meu modelo do que o recall.
+
+121
+00:06:06.100 --> 00:06:07.600
+Vamos supor que eu crie um modelo
+
+122
+00:06:07.600 --> 00:06:10.700
+onde eu diga quando o preço do mercado vai subir ou vai cair.
+
+123
+00:06:11.300 --> 00:06:14.600
+Para mim, não interessa tanto se ele deixou passar algumas operações,
+
+124
+00:06:14.700 --> 00:06:17.700
+ou ele não conseguiu ler que o mercado iria subir em algum momento
+
+125
+00:06:17.800 --> 00:06:18.900
+ou cair em outro momento.
+
+126
+00:06:19.300 --> 00:06:22.700
+Mas o mais importante é que quando ele diga que vai subir,
+
+127
+00:06:23.000 --> 00:06:25.200
+ou seja, quando ele deu algum chute,
+
+128
+00:06:25.400 --> 00:06:26.800
+a precisão dele seja alta,
+
+129
+00:06:26.900 --> 00:06:29.300
+porque ele acerte a maior parte dessas vezes.
+
+130
+00:06:29.400 --> 00:06:31.700
+Porque esse tipo de erro,
+
+131
+00:06:31.800 --> 00:06:34.100
+quando eu entro no mercado e eu erro, é mais caro.
+
+132
+00:06:34.500 --> 00:06:36.500
+Eu ficar de fora de uma operação que subiu,
+
+133
+00:06:36.500 --> 00:06:37.600
+tudo bem, não tem problema.
+
+134
+00:06:37.800 --> 00:06:39.900
+Agora, quando eu entrei no mercado financeiro,
+
+135
+00:06:40.000 --> 00:06:41.300
+eu espero que o mercado suba.
+
+136
+00:06:41.800 --> 00:06:44.300
+Então, esse é um exemplo onde a precisão é mais importante.
+
+137
+00:06:44.700 --> 00:06:47.800
+Tem outros problemas que é muito mais importante
+
+138
+00:06:47.900 --> 00:06:50.500
+que vocês peguem todos os valores que realmente estão.
+
+139
+00:06:50.900 --> 00:06:52.600
+E isso vai variar de caso a caso.
+
+140
+00:06:52.800 --> 00:06:54.800
+E uma última métrica que a gente teria
+
+141
+00:06:54.900 --> 00:06:57.600
+seria o que a gente chama de F1 score.
+
+142
+00:07:00.100 --> 00:07:04.500
+O F1 score é calculado como sendo duas vezes
+
+143
+00:07:04.900 --> 00:07:08.000
+a precisão vezes o recall
+
+144
+00:07:08.300 --> 00:07:10.200
+dividido pelo somatório
+
+145
+00:07:11.200 --> 00:07:13.100
+da precisão mais o recall.
+
+146
+00:07:13.900 --> 00:07:16.900
+Essa aqui é a equaçãozinha do F1 score.
+
+147
+00:07:17.900 --> 00:07:18.900
+Essa aqui embaixo.
+
+148
+00:07:19.500 --> 00:07:21.600
+Por que vocês devem estar pensando, o que é isso aqui?
+
+149
+00:07:22.100 --> 00:07:24.300
+Isso aqui é, matematicamente,
+
+150
+00:07:24.400 --> 00:07:27.000
+o que a gente chama de uma média harmônica.
+
+151
+00:07:27.400 --> 00:07:29.500
+A média harmônica é muito usada em vestibulares
+
+152
+00:07:29.600 --> 00:07:31.500
+quando a gente quer penalizar pessoas
+
+153
+00:07:31.500 --> 00:07:33.500
+que tiveram resultados muito disparelhos
+
+154
+00:07:33.600 --> 00:07:35.300
+entre as médias.
+
+155
+00:07:35.700 --> 00:07:38.000
+Então, se eu tenho um valor que está muito mais alto
+
+156
+00:07:38.100 --> 00:07:39.900
+e outro que está muito mais baixo,
+
+157
+00:07:40.200 --> 00:07:43.300
+é preferível eu ter um modelo que seja equilibrado
+
+158
+00:07:43.400 --> 00:07:45.300
+tanto na precisão quanto no recall
+
+159
+00:07:45.500 --> 00:07:48.000
+do ponto de vista do F1 score.
+
+160
+00:07:48.200 --> 00:07:50.400
+Por isso que ele tende a dar pontuações maiores
+
+161
+00:07:50.500 --> 00:07:53.400
+para modelos que têm esses dois valores equilibrados,
+
+162
+00:07:53.500 --> 00:07:54.500
+precisão e recall,
+
+163
+00:07:54.700 --> 00:07:56.900
+em detrimento de algum que tenha a precisão altíssima
+
+164
+00:07:57.000 --> 00:07:58.200
+mas o recall muito baixo.
+
+165
+00:07:58.800 --> 00:08:02.900
+Então, essas aqui são três métricas muito importantes
+
+166
+00:08:03.000 --> 00:08:06.700
+que derivam aqui da nossa matriz de confusão.
+
+167
+00:08:07.000 --> 00:08:09.500
+Eu vou mostrar como vocês vão calcular a precisão,
+
+168
+00:08:09.600 --> 00:08:11.400
+recall, F1 score aqui no Python
+
+169
+00:08:11.500 --> 00:08:13.900
+e como é que a gente pode visualizar uma matriz de confusão
+
+170
+00:08:14.000 --> 00:08:16.100
+e como ela se adapta
+
+171
+00:08:16.300 --> 00:08:17.800
+quando a gente tem mais classes
+
+172
+00:08:17.900 --> 00:08:20.400
+do que simplesmente essas duas do nosso modelo.
+
+173
+00:08:21.000 --> 00:08:22.500
+Mas essa aula aqui é bem importante,
+
+174
+00:08:22.600 --> 00:08:24.100
+eu espero que tenha ficado claro.
+
+175
+00:08:24.700 --> 00:08:26.400
+Qualquer dúvida, deixem no comentário,
+
+176
+00:08:26.500 --> 00:08:27.700
+assistam ela de novo,
+
+177
+00:08:27.700 --> 00:08:29.600
+porque ela é ponto de partida,
+
+178
+00:08:29.700 --> 00:08:31.300
+eu acho que ela é a mais importante
+
+179
+00:08:31.400 --> 00:08:35.000
+desse curso aqui de modelos de classificação,
+
+180
+00:08:35.100 --> 00:08:37.600
+porque ela elucida bem todos esses conceitos.
+
+181
+00:08:37.800 --> 00:08:40.100
+Então, garantam que tenham entendido bem ela.
+
+182
+00:08:40.600 --> 00:08:42.400
+Qualquer dúvida, entrem em contato comigo.
+
+183
+00:08:42.700 --> 00:08:44.200
+Então, próxima aula eu vou mostrar
+
+184
+00:08:44.300 --> 00:08:46.200
+como construir tudo isso aqui no Python.
+

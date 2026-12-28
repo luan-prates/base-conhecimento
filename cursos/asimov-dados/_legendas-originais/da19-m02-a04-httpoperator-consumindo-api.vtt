@@ -1,0 +1,1686 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:07.800
+Olá, muito bem-vindos novamente a nossa aula. O que nós vamos fazer agora é o quarto e último exemplo antes de entrar na ETL do aeroporto de Esquipul.
+
+2
+00:00:07.800 --> 00:00:13.200
+E esse exemplo é o primeiro que a gente vai ver como fazer chamadas em API.
+
+3
+00:00:13.200 --> 00:00:22.900
+Então vamos criar aqui o arquivo de exemplos, mas antes disso, uma observação que eu já quero começar a fazer sobre o nosso setup.
+
+4
+00:00:22.900 --> 00:00:31.700
+Eu vou fazer comentários sobre o setup ao longo desse exemplo e do ETL do aeroporto de Esquipul também, para que você vá entendendo aos poucos o setup.
+
+5
+00:00:31.700 --> 00:00:36.700
+A gente está rodando o Docker, usando o Docker Compose, que eu vou explicar depois como funciona.
+
+6
+00:00:36.700 --> 00:00:44.200
+Mas quando você iniciar, você sempre coloca os serviços para cima com o Docker Compose Up, espaço menos D.
+
+7
+00:00:44.200 --> 00:00:50.500
+E depois você reabre o projeto dentro do Dev Container, como em outras ocasiões.
+
+8
+00:00:50.500 --> 00:00:56.900
+Aí, quando você abre, você tem que esperar um pouquinho para que apareça aqui nesse canto direito inferior,
+
+9
+00:00:56.900 --> 00:01:02.299
+apareça o interpretador Python como sendo um tal de ponto local 3.12.11.
+
+10
+00:01:02.299 --> 00:01:15.300
+Aí quando você fizer isso, quando você apertar mais aqui, para criar um novo shell, ele vai carregar automaticamente o VNF que está sendo utilizado dentro do container do Airflow.
+
+11
+00:01:15.300 --> 00:01:22.300
+Que está na pasta home-airflow.local, que está dentro do container.
+
+12
+00:01:22.300 --> 00:01:29.300
+Se, por acaso, não carregar depois que você estiver dentro do Dev Container, você pode fazer esse comando manualmente.
+
+13
+00:01:29.300 --> 00:01:33.099
+Continuando, vamos criar o nosso arquivo aqui do exemplo 4.
+
+14
+00:01:33.099 --> 00:01:38.300
+Então, como no exemplo 2 e 3, nós vamos definir uma DAG.
+
+15
+00:01:38.300 --> 00:01:48.300
+Essa DAG tem um ID, uma descrição, uma hora e data de entrada, no caso está sendo só a data, start date.
+
+16
+00:01:48.300 --> 00:01:55.300
+A gente não está utilizando o start date por enquanto, mas eu estou já colocando para a gente lembrar, porque no Aeroporto do Esquipulo a gente vai precisar.
+
+17
+00:01:55.300 --> 00:02:05.300
+O catch up falso é para dizer que não execute a DAG em dadas passadas, porque, por exemplo, agora não é dia 22, agora, se não me engano, é dia 29.
+
+18
+00:02:05.300 --> 00:02:10.300
+Então, ele não vai executar nada entre o dia 22 e 29, um catch up falso.
+
+19
+00:02:10.300 --> 00:02:13.300
+E vamos fazer algumas importações.
+
+20
+00:02:13.300 --> 00:02:19.300
+From Airflow Import DAG, para satisfazer isso aqui.
+
+21
+00:02:19.300 --> 00:02:27.300
+E From DateTime Import DateTime.
+
+22
+00:02:27.300 --> 00:02:30.300
+Ok, o que a gente vai fazer com essa DAG?
+
+23
+00:02:30.300 --> 00:02:41.300
+Nós vamos utilizar o operador HTTP Operator e o operador Python Operator para fazer um relatório de to-do's, que é aquele esquema de coisas para fazer.
+
+24
+00:02:41.300 --> 00:02:53.300
+E para isso, a gente vai usar um API Placeholder, que é um API só para testes, do site jasonplaceholdertypecode.com, acho que é assim que se fala.
+
+25
+00:02:53.300 --> 00:03:04.300
+E dentro desse site, eu vou até colocar a referência desse link bem aqui, porque depois você vai ter esse material, você vai poder ter o link direto.
+
+26
+00:03:04.300 --> 00:03:08.300
+E lá no site, se você for descer, ele tem alguns endpoints.
+
+27
+00:03:08.300 --> 00:03:16.300
+Uses são os usuários, posts, que são postais, comentários, álbuns, fotos e os afazeres, to-do's.
+
+28
+00:03:16.300 --> 00:03:20.300
+E quando você clica aqui, você vê que ele vai retornar um JSON, é só para você fazer testes.
+
+29
+00:03:20.300 --> 00:03:34.300
+Esses to-do's não tem nenhum significado, mas eles tem o tal do UserID, um ID do to-do, que ele vai 1, 2, 3, 4, por aí vai a sequência.
+
+30
+00:03:34.300 --> 00:03:42.300
+Um título e se essa tarefa, esse to-do, ele foi completado. Se for falso, ele não está completo.
+
+31
+00:03:42.300 --> 00:03:44.300
+Se for verdadeiro, ele está completo.
+
+32
+00:03:44.300 --> 00:04:00.300
+E o objetivo da nossa DAG é baixar esses to-do's utilizando o HTTP Operator e fazer um report, dizendo qual a porcentagem de to-do's feitos e não feitos.
+
+33
+00:04:00.300 --> 00:04:03.300
+Então a gente vai utilizar esse endpoint aqui.
+
+34
+00:04:03.300 --> 00:04:08.300
+Então vamos lá novamente no VS Code, vamos importar o operador HTTP.
+
+35
+00:04:08.300 --> 00:04:31.299
+Então, from providers.airflow.providers.http.operators.http. Importar o HTTP Operator.
+
+36
+00:04:31.299 --> 00:04:34.299
+E aqui nós vamos escrever o tal do HTTP Operator.
+
+37
+00:04:34.299 --> 00:04:40.299
+HTTP Operator, ele tem alguns parâmetros interessantes para a gente, como o endpoint.
+
+38
+00:04:40.299 --> 00:04:47.299
+Olha aqui os detalhes dele, tem o endpoint, você pode colocar aqui diretamente o método, que no nosso caso é o método GET.
+
+39
+00:04:47.299 --> 00:04:52.299
+Tem uma função de paginação, se houver paginação, nesse caso não vai ter.
+
+40
+00:04:52.299 --> 00:04:55.299
+Cabeçalhos, os headers e por aí vai.
+
+41
+00:04:56.299 --> 00:05:03.299
+Só que, eu não vou especificar a API aqui diretamente.
+
+42
+00:05:03.299 --> 00:05:08.299
+O endpoint eu posso especificar, mas a API mesmo eu não vou especificar.
+
+43
+00:05:08.299 --> 00:05:14.299
+Para isso, eu vou utilizar um método mais interessante do Airflow, que é o HTTP com ID.
+
+44
+00:05:14.299 --> 00:05:15.299
+O que é isso?
+
+45
+00:05:15.299 --> 00:05:22.299
+É que no Airflow, você pode criar as conexões nele para serem aproveitadas nas DAGs.
+
+46
+00:05:22.299 --> 00:05:26.299
+E nessas conexões, você vai ter coisas, por exemplo, como segredos.
+
+47
+00:05:26.299 --> 00:05:29.299
+Que você não quer que o programador tenha que lidar com isso.
+
+48
+00:05:29.299 --> 00:05:32.299
+E sim, quem está gerenciando o Airflow.
+
+49
+00:05:32.299 --> 00:05:37.299
+Então vai ter alguém gerenciando o Airflow, ele sabe as senhas, as chaves, as APIs.
+
+50
+00:05:37.299 --> 00:05:41.299
+E o programador não precisa saber esses detalhes.
+
+51
+00:05:41.299 --> 00:05:45.299
+Ele simplesmente vai usar uma conexão que existe no Airflow.
+
+52
+00:05:45.299 --> 00:05:50.299
+Então vamos abrir aqui na porta 8080, localhost 8080.
+
+53
+00:05:51.299 --> 00:05:56.299
+O Airflow, lembrando, login e senha é Airflow mesmo, por padrão.
+
+54
+00:05:56.299 --> 00:06:00.299
+Por padrão sim, porque foi o que eu coloquei no Docker Compose, como eu vou mostrar depois.
+
+55
+00:06:00.299 --> 00:06:04.299
+Aí você tem as DAGs e você tem a parte administrativa.
+
+56
+00:06:04.299 --> 00:06:06.299
+E aqui você pode definir as conexões.
+
+57
+00:06:06.299 --> 00:06:10.299
+Não tem nenhuma conexão ainda definida, nós vamos adicionar a nossa agora.
+
+58
+00:06:10.299 --> 00:06:12.299
+Então vamos adicionar a conexão.
+
+59
+00:06:12.299 --> 00:06:15.299
+Ele fica carregando por um tempo, procurando todos os tipos de conexão.
+
+60
+00:06:15.299 --> 00:06:18.299
+Olha, quantos tipos de conexão você tem aqui?
+
+61
+00:06:18.299 --> 00:06:22.299
+Azuri, Amazon, Elasticsearch, o próprio Docker, FTP.
+
+62
+00:06:22.299 --> 00:06:25.299
+Mas a gente está interessado na conexão HTTP.
+
+63
+00:06:25.299 --> 00:06:33.299
+No caso, vamos colocar aqui um nome, um ID para essa conexão, que vai ser JSON Placeholder API.
+
+64
+00:06:33.299 --> 00:06:38.299
+Há uma descrição aqui que eu vou colocar somente Placeholder na descrição.
+
+65
+00:06:38.299 --> 00:06:41.299
+O host a gente vai pegar aqui no endereço.
+
+66
+00:06:41.299 --> 00:06:44.299
+Menos a parte do to-do, que é o endpoint.
+
+67
+00:06:44.299 --> 00:06:47.299
+Lembre-se que ele tem outros endpoints, a gente viu aqui.
+
+68
+00:06:47.299 --> 00:06:52.299
+Tem os endpoints de users, então mudaria só a parte de users.
+
+69
+00:06:52.299 --> 00:06:57.299
+Eu não preciso dessa história de login e senha, nem porta e nem esquema.
+
+70
+00:06:57.299 --> 00:06:59.299
+Eu vou simplesmente salvar.
+
+71
+00:06:59.299 --> 00:07:05.299
+Ok, agora essa conexão com a identidade, um ID JSON Placeholder API,
+
+72
+00:07:05.299 --> 00:07:12.299
+pode ser utilizada pelo meu DAG, que vai utilizar isso exatamente no HTTP Operator.
+
+73
+00:07:12.299 --> 00:07:19.299
+Então, novamente aqui no VS Code, eu vou colocar um ID para o HTTP Operator.
+
+74
+00:07:19.299 --> 00:07:23.299
+E a conexão, esse HTTP com ID, que é a conexão que eu criei lá no Airflow.
+
+75
+00:07:23.299 --> 00:07:27.299
+Então é isso daqui, no formato de string mesmo.
+
+76
+00:07:27.299 --> 00:07:32.299
+Aí o endpoint, eu vou colocar como sendo todos, tá certo?
+
+77
+00:07:32.299 --> 00:07:36.299
+O método, eu vou colocar como sendo um método GET.
+
+78
+00:07:36.299 --> 00:07:38.299
+Poderia ser um método POST, por exemplo.
+
+79
+00:07:38.299 --> 00:07:40.299
+Também colocar os cabeçalhos.
+
+80
+00:07:40.299 --> 00:07:45.299
+Simplesmente eu vou dizer que o tipo de conteúdo que eu estou esperando receber é um JSON.
+
+81
+00:07:45.299 --> 00:07:47.299
+Eu vou querer fazer um filtro na resposta.
+
+82
+00:07:47.299 --> 00:07:51.299
+Então quando eu tiver a resposta, eu quero somente o texto dela.
+
+83
+00:07:51.299 --> 00:07:53.299
+Então passa uma função anônima, um lambda.
+
+84
+00:07:53.299 --> 00:07:57.299
+Poderia ser uma função aqui fora e passaria a função aqui, o nome dela.
+
+85
+00:07:57.299 --> 00:08:00.299
+Mas eu estou colocando como lambda porque é um código curto.
+
+86
+00:08:00.299 --> 00:08:03.299
+Então a resposta, que é um response.
+
+87
+00:08:03.299 --> 00:08:07.299
+E eu vou pedir dessa resposta somente o texto.
+
+88
+00:08:07.299 --> 00:08:10.299
+E vamos logar a resposta.
+
+89
+00:08:14.299 --> 00:08:17.299
+A resposta vai aparecer no log.
+
+90
+00:08:17.299 --> 00:08:22.299
+Vou colocar isso aqui numa variável, que é o mesmo do ID, obterDadosAPI.
+
+91
+00:08:24.299 --> 00:08:28.299
+E eu vou chamar essa DAG com somente esse obterDadosAPI.
+
+92
+00:08:28.299 --> 00:08:31.299
+Eu, por enquanto, tenho o operador Python.
+
+93
+00:08:31.299 --> 00:08:33.299
+Então como é que eu vou testar isso daí?
+
+94
+00:08:33.299 --> 00:08:35.299
+Primeiro, eu vou chamar o Airflow.
+
+95
+00:08:35.299 --> 00:08:36.299
+Aqui.
+
+96
+00:08:36.299 --> 00:08:38.299
+DAGs.
+
+97
+00:08:38.299 --> 00:08:40.299
+ResSeriesAlyze.
+
+98
+00:08:40.299 --> 00:08:42.299
+Parece que tudo ocorreu bem.
+
+99
+00:08:42.299 --> 00:08:44.299
+Tem aquele teste que a gente pode fazer, né?
+
+100
+00:08:44.299 --> 00:08:47.299
+Mas não apareceu nenhum erro aqui, eu vou continuar logo direto.
+
+101
+00:08:47.299 --> 00:08:49.299
+Vamos lá nas DAGs.
+
+102
+00:08:49.299 --> 00:08:51.299
+Aí apareceu aqui, ó.
+
+103
+00:08:51.299 --> 00:08:52.299
+Exemplo.
+
+104
+00:08:52.299 --> 00:08:53.299
+HttpReiter.
+
+105
+00:08:53.299 --> 00:08:54.299
+PythonReport.
+
+106
+00:08:54.299 --> 00:08:56.299
+Só tenho uma caixinha, né?
+
+107
+00:08:56.299 --> 00:08:58.299
+ObterDadosAPI.
+
+108
+00:08:58.299 --> 00:09:01.299
+E eu vou executar e vou querer ver a saída.
+
+109
+00:09:01.299 --> 00:09:04.299
+Nos logs e o xcon, também.
+
+110
+00:09:04.299 --> 00:09:05.299
+Que é o valor retornado.
+
+111
+00:09:05.299 --> 00:09:06.299
+Vamos ver o que é que aparece.
+
+112
+00:09:06.299 --> 00:09:08.299
+Ok, parece que deu certo.
+
+113
+00:09:08.299 --> 00:09:09.299
+Tá tudo verdinho.
+
+114
+00:09:09.299 --> 00:09:12.299
+Então vamos ver a execução dessa instância.
+
+115
+00:09:12.299 --> 00:09:13.299
+E o log.
+
+116
+00:09:13.299 --> 00:09:16.299
+Se você olhar já no log, aparece exatamente, ó.
+
+117
+00:09:16.299 --> 00:09:18.299
+O resultado que a gente espera lá da API.
+
+118
+00:09:18.299 --> 00:09:20.299
+No endpoint que a gente considerou.
+
+119
+00:09:20.299 --> 00:09:23.299
+No xcon, aparece o resultado.
+
+120
+00:09:23.299 --> 00:09:29.299
+Da forma que aparece quando a gente utiliza uma função no Python e retorna o valor com ela, né?
+
+121
+00:09:29.299 --> 00:09:31.299
+Como sendo o Python Operator, né?
+
+122
+00:09:31.299 --> 00:09:32.299
+Tem um ReturnValue.
+
+123
+00:09:32.299 --> 00:09:34.299
+E o ReturnValue aparece aqui, ó.
+
+124
+00:09:34.299 --> 00:09:35.299
+São 200 itens.
+
+125
+00:09:35.299 --> 00:09:37.299
+Então todos os itens retornados pela API.
+
+126
+00:09:37.299 --> 00:09:38.299
+Beleza.
+
+127
+00:09:38.299 --> 00:09:39.299
+Aí o que eu vou fazer agora?
+
+128
+00:09:39.299 --> 00:09:41.299
+Eu vou criar um operador Python.
+
+129
+00:09:41.299 --> 00:09:43.299
+Que vai pegar uma função.
+
+130
+00:09:43.299 --> 00:09:44.299
+Python.
+
+131
+00:09:44.299 --> 00:09:46.299
+E vai fazer uma estatística, né?
+
+132
+00:09:46.299 --> 00:09:50.299
+De quantas tarefas foram executadas completas, né?
+
+133
+00:09:50.299 --> 00:09:52.299
+Foram completas no ToDo.
+
+134
+00:09:52.299 --> 00:09:53.299
+Ou não foram completas.
+
+135
+00:09:53.299 --> 00:09:55.299
+Em forma de porcentagem.
+
+136
+00:09:55.299 --> 00:09:58.299
+Então para isso vamos importar o operador Python.
+
+137
+00:09:58.299 --> 00:10:00.299
+Airflow.
+
+138
+00:10:00.000 --> 00:10:09.440
+.providers.standard.operators.python
+
+139
+00:10:09.440 --> 00:10:13.440
+isso, import python operator
+
+140
+00:10:13.440 --> 00:10:15.440
+então vou criar esse operador python bem aqui
+
+141
+00:10:15.440 --> 00:10:17.440
+python operator
+
+142
+00:10:17.440 --> 00:10:19.440
+vou dar
+
+143
+00:10:19.440 --> 00:10:21.440
+a task dele
+
+144
+00:10:21.440 --> 00:10:23.440
+task id
+
+145
+00:10:23.440 --> 00:10:25.440
+de gerar
+
+146
+00:10:25.440 --> 00:10:27.440
+relatório
+
+147
+00:10:27.440 --> 00:10:29.440
+e vai ser a mesma variável
+
+148
+00:10:29.440 --> 00:10:31.440
+jogar aqui os dados
+
+149
+00:10:31.440 --> 00:10:33.439
+desculpe, a identificação
+
+150
+00:10:33.439 --> 00:10:35.439
+da task
+
+151
+00:10:35.439 --> 00:10:37.439
+e eu preciso também
+
+152
+00:10:37.439 --> 00:10:39.439
+de um callable
+
+153
+00:10:39.439 --> 00:10:41.439
+python callable
+
+154
+00:10:41.439 --> 00:10:43.439
+eu vou criar uma função chamada
+
+155
+00:10:43.439 --> 00:10:45.439
+pensei em colocar aqui
+
+156
+00:10:45.439 --> 00:10:47.439
+gera relatório a função e aqui
+
+157
+00:10:47.439 --> 00:10:49.439
+pra não dar confusão, a função e a variável
+
+158
+00:10:49.439 --> 00:10:51.439
+vou chamar essa aqui de task
+
+159
+00:10:51.439 --> 00:10:53.439
+pra não dar confusão e vou criar a função
+
+160
+00:10:53.439 --> 00:10:55.439
+def
+
+161
+00:10:55.439 --> 00:10:57.439
+essa função, eu poderia colocar o ti
+
+162
+00:10:57.439 --> 00:10:59.439
+como único parâmetro
+
+163
+00:10:59.439 --> 00:11:01.439
+mas eu vou fazer uma técnica mais
+
+164
+00:11:01.439 --> 00:11:03.439
+genérica que é usar o keyword
+
+165
+00:11:03.439 --> 00:11:05.440
+args, aí ele vai pegar todos
+
+166
+00:11:05.440 --> 00:11:07.440
+os argumentos, todos os parâmetros que foram
+
+167
+00:11:07.440 --> 00:11:09.440
+passados por nome para essa função
+
+168
+00:11:09.440 --> 00:11:11.440
+aí no caso
+
+169
+00:11:11.440 --> 00:11:13.440
+o ti que a gente precisa
+
+170
+00:11:13.440 --> 00:11:15.440
+que é o task instance
+
+171
+00:11:15.440 --> 00:11:17.440
+vai estar dentro do keyword args
+
+172
+00:11:17.440 --> 00:11:19.440
+na chave
+
+173
+00:11:19.440 --> 00:11:21.440
+ti
+
+174
+00:11:21.440 --> 00:11:23.440
+a task que a gente vai
+
+175
+00:11:23.440 --> 00:11:25.440
+pegar os dados da API
+
+176
+00:11:25.440 --> 00:11:27.440
+vai ser essa daqui
+
+177
+00:11:27.440 --> 00:11:29.440
+que tem aí de obter dados
+
+178
+00:11:29.440 --> 00:11:31.440
+e dela a gente vai jogar
+
+179
+00:11:31.440 --> 00:11:33.440
+esses resultados para
+
+180
+00:11:33.440 --> 00:11:35.440
+a task gerar
+
+181
+00:11:35.440 --> 00:11:37.440
+relatórios, gerar relatório
+
+182
+00:11:37.440 --> 00:11:39.440
+task
+
+183
+00:11:39.440 --> 00:11:41.440
+então esse ti
+
+184
+00:11:41.440 --> 00:11:43.440
+task instance vai me ajudar
+
+185
+00:11:43.440 --> 00:11:45.440
+utilizando um xcom a fazer
+
+186
+00:11:45.440 --> 00:11:47.440
+um pool dos dados
+
+187
+00:11:47.440 --> 00:11:49.440
+obtidos na task
+
+188
+00:11:49.440 --> 00:11:51.440
+obter dados API, então tem uma
+
+189
+00:11:51.440 --> 00:11:53.440
+resposta API, ela é ti
+
+190
+00:11:53.440 --> 00:11:55.440
+xcom pool
+
+191
+00:11:55.440 --> 00:11:57.440
+porque ti no caso é um task
+
+192
+00:11:57.440 --> 00:11:59.440
+instance, aí ele
+
+193
+00:11:59.440 --> 00:12:01.440
+tem esse método xcom
+
+194
+00:12:01.440 --> 00:12:03.440
+pool onde eu passo
+
+195
+00:12:03.440 --> 00:12:05.440
+a task de onde eu quero fazer
+
+196
+00:12:05.440 --> 00:12:07.440
+o pool, de onde eu quero obter esses
+
+197
+00:12:07.440 --> 00:12:09.440
+dados, eu posso também passar a chave
+
+198
+00:12:09.440 --> 00:12:11.440
+quando eu não passo a chave eu acredito que
+
+199
+00:12:11.440 --> 00:12:13.440
+o default dela é o return value
+
+200
+00:12:13.440 --> 00:12:15.440
+mas eu posso passar a chave também
+
+201
+00:12:15.440 --> 00:12:17.440
+return value, mas
+
+202
+00:12:17.440 --> 00:12:19.440
+se você não passar eu acho que ela vai pegar exatamente
+
+203
+00:12:19.440 --> 00:12:21.440
+a única chave
+
+204
+00:12:21.440 --> 00:12:23.440
+que tem lá, então eu vou querer retornar
+
+205
+00:12:23.440 --> 00:12:25.440
+o valor
+
+206
+00:12:25.440 --> 00:12:27.440
+resposta API
+
+207
+00:12:27.440 --> 00:12:29.440
+porque eu quero ver exatamente os dados que estão
+
+208
+00:12:29.440 --> 00:12:31.440
+vindo lá do
+
+209
+00:12:31.440 --> 00:12:33.440
+obter dados API
+
+210
+00:12:33.440 --> 00:12:35.440
+retornado pelo HTTP Operator
+
+211
+00:12:35.440 --> 00:12:37.440
+eu vou conseguir ver isso lá no
+
+212
+00:12:37.440 --> 00:12:39.440
+no Airflow, bom eu poderia
+
+213
+00:12:39.440 --> 00:12:41.440
+fazer o Airflow
+
+214
+00:12:41.440 --> 00:12:43.440
+DAGs re-serializer, mas eu vou fazer
+
+215
+00:12:43.440 --> 00:12:45.440
+de uma maneira diferente porque aqui no VS Code
+
+216
+00:12:45.440 --> 00:12:47.440
+eu criei esse arquivo que facilita
+
+217
+00:12:47.440 --> 00:12:49.440
+a gente executar para teste
+
+218
+00:12:49.440 --> 00:12:51.440
+as DAGs, basicamente
+
+219
+00:12:51.440 --> 00:12:53.440
+esse arquivo está pegando o comando Airflow
+
+220
+00:12:53.440 --> 00:12:55.440
+que está lá no ambiente
+
+221
+00:12:55.440 --> 00:12:57.440
+dentro, o VM dentro
+
+222
+00:12:57.440 --> 00:12:59.440
+do container, e aí
+
+223
+00:12:59.440 --> 00:13:01.440
+ele chama o comando
+
+224
+00:13:01.440 --> 00:13:03.440
+Airflow, DAGs, teste
+
+225
+00:13:03.440 --> 00:13:05.440
+o ID da DAG e a data
+
+226
+00:13:05.440 --> 00:13:07.440
+então aqui na linha de comando, deixa eu só limpar
+
+227
+00:13:07.440 --> 00:13:09.440
+esse terminal, é como se eu fizesse
+
+228
+00:13:09.440 --> 00:13:11.440
+Airflow, DAGs
+
+229
+00:13:11.440 --> 00:13:13.440
+teste, o nome
+
+230
+00:13:13.440 --> 00:13:15.440
+da DAG e a data
+
+231
+00:13:15.440 --> 00:13:17.440
+por exemplo 2025
+
+232
+00:13:17.440 --> 00:13:19.440
+10
+
+233
+00:13:19.440 --> 00:13:21.440
+29, dia de hoje
+
+234
+00:13:21.440 --> 00:13:23.440
+então aí ele executaria a DAG direto
+
+235
+00:13:23.440 --> 00:13:25.440
+então ele já carrega a DAG e executa
+
+236
+00:13:25.440 --> 00:13:27.440
+eu vou querer fazer diferente, eu vou usar
+
+237
+00:13:27.440 --> 00:13:29.440
+esse esqueminha do
+
+238
+00:13:29.440 --> 00:13:31.440
+JSON para automatizar, então
+
+239
+00:13:31.440 --> 00:13:33.440
+eu coloco aqui run DAG
+
+240
+00:13:33.440 --> 00:13:35.440
+eu colo aqui o nome da
+
+241
+00:13:35.440 --> 00:13:37.440
+DAG e uma data
+
+242
+00:13:37.440 --> 00:13:39.440
+depois do start date para que a DAG
+
+243
+00:13:39.440 --> 00:13:41.440
+funcione, então 2025 10
+
+244
+00:13:41.440 --> 00:13:43.440
+29, então ele vai
+
+245
+00:13:43.440 --> 00:13:45.440
+chamar a DAG para a gente, para teste
+
+246
+00:13:45.440 --> 00:13:47.440
+e vai rodar essa DAG
+
+247
+00:13:47.440 --> 00:13:49.440
+para a gente, e aí a gente deve ver
+
+248
+00:13:49.440 --> 00:13:51.440
+o resultado lá
+
+249
+00:13:51.440 --> 00:13:53.440
+nos logs e no
+
+250
+00:13:53.440 --> 00:13:55.440
+XCOM no Airflow, ele está
+
+251
+00:13:55.440 --> 00:13:57.440
+terminando de executar, você vê aqui
+
+252
+00:13:57.440 --> 00:13:59.440
+que ele acessou a API, e terminou de
+
+253
+00:13:59.440 --> 00:14:01.440
+executar porque o terminal veio, então
+
+254
+00:14:01.440 --> 00:14:03.440
+vamos lá no Airflow
+
+255
+00:14:03.440 --> 00:14:05.440
+a gente pega, atualiza
+
+256
+00:14:05.440 --> 00:14:07.440
+as execuções
+
+257
+00:14:07.440 --> 00:14:09.440
+vamos aqui no gerar relatório
+
+258
+00:14:09.440 --> 00:14:11.440
+e vamos ver o XCOM dele
+
+259
+00:14:11.440 --> 00:14:13.440
+ver se ele retornou algum valor
+
+260
+00:14:13.440 --> 00:14:15.440
+retornou um valor
+
+261
+00:14:15.440 --> 00:14:17.440
+e está aqui, ele retornou o valor
+
+262
+00:14:17.440 --> 00:14:19.440
+gerado lá
+
+263
+00:14:19.440 --> 00:14:21.440
+pelo obter dados da
+
+264
+00:14:21.440 --> 00:14:23.440
+API, está certo? Só que a gente
+
+265
+00:14:23.440 --> 00:14:25.440
+tem que lembrar que
+
+266
+00:14:25.440 --> 00:14:27.440
+o objeto que está vindo daqui
+
+267
+00:14:27.440 --> 00:14:29.440
+ele na verdade
+
+268
+00:14:29.440 --> 00:14:31.440
+é texto, porque teve um filtro
+
+269
+00:14:31.440 --> 00:14:33.440
+response filter
+
+270
+00:14:33.440 --> 00:14:35.440
+a response não está vindo como JSON, está vindo
+
+271
+00:14:35.440 --> 00:14:37.440
+como texto, então
+
+272
+00:14:37.440 --> 00:14:39.440
+eu tenho que fazer uma transformação disso
+
+273
+00:14:39.440 --> 00:14:41.440
+para JSON, então eu vou tirar
+
+274
+00:14:41.440 --> 00:14:43.440
+return, que eu não vou querer, vou utilizar
+
+275
+00:14:43.440 --> 00:14:45.440
+a biblioteca JSON, que eu já tinha
+
+276
+00:14:45.440 --> 00:14:47.440
+importado aqui em algum momento
+
+277
+00:14:47.440 --> 00:14:49.440
+os toDos agora estão no formato JSON
+
+278
+00:14:49.440 --> 00:14:51.440
+esse loadS é um
+
+279
+00:14:51.440 --> 00:14:53.440
+método JSON que ele transforma
+
+280
+00:14:53.440 --> 00:14:55.440
+uma string
+
+281
+00:14:55.440 --> 00:14:57.440
+num dicionário
+
+282
+00:14:57.440 --> 00:14:59.440
+sendo que a string tem que ser
+
+283
+00:14:59.440 --> 00:15:01.440
+uma string que está no formato JSON
+
+284
+00:15:01.440 --> 00:15:03.440
+e a gente espera uma string
+
+285
+00:15:03.440 --> 00:15:05.440
+porque é retornado
+
+286
+00:15:05.440 --> 00:15:07.440
+como texto, o filtro aqui
+
+287
+00:15:07.440 --> 00:15:09.440
+do HTTP Operator
+
+288
+00:15:09.440 --> 00:15:11.440
+eu já tenho um JSON dos
+
+289
+00:15:11.440 --> 00:15:13.440
+toDos, das tarefinhas
+
+290
+00:15:13.440 --> 00:15:15.440
+então agora eu vou fazer a estatística
+
+291
+00:15:15.440 --> 00:15:17.440
+aqui eu tenho os completos e os não
+
+292
+00:15:17.440 --> 00:15:19.440
+completos, então para cada toDo
+
+293
+00:15:19.440 --> 00:15:21.440
+na lista de
+
+294
+00:15:21.440 --> 00:15:23.440
+toDos
+
+295
+00:15:23.440 --> 00:15:25.440
+se ele for completo
+
+296
+00:15:25.440 --> 00:15:27.440
+se ele tiver o atributo
+
+297
+00:15:27.440 --> 00:15:29.440
+completo, com a chave
+
+298
+00:15:29.440 --> 00:15:31.440
+complete na verdade, eu adiciono
+
+299
+00:15:31.440 --> 00:15:33.440
+aqui nos completos
+
+300
+00:15:33.440 --> 00:15:35.440
+a quantidade, porque
+
+301
+00:15:35.440 --> 00:15:37.440
+eu estou gerando uma lista, essa aqui é uma lista
+
+302
+00:15:37.440 --> 00:15:39.440
+comprehension
+
+303
+00:15:39.440 --> 00:15:41.440
+de todos os toDos que são completos
+
+304
+00:15:41.440 --> 00:15:43.440
+e aí eu pego o comprimento
+
+305
+00:15:43.440 --> 00:15:45.440
+dessa lista, e aqui eu estou usando
+
+306
+00:15:45.440 --> 00:15:47.440
+um list comprehension também
+
+307
+00:15:47.440 --> 00:15:49.440
+para os toDos
+
+308
+00:15:49.440 --> 00:15:51.440
+e quem não for, if not
+
+309
+00:15:51.440 --> 00:15:53.440
+se não for completo
+
+310
+00:15:53.440 --> 00:15:55.440
+aí adiciono essa lista
+
+311
+00:15:55.440 --> 00:15:57.440
+e eu pego o comprimento dela, os não completos
+
+312
+00:15:57.440 --> 00:15:59.440
+aí aqui eu vou fazer a
+
+313
+00:15:59.440 --> 00:16:01.440
+estatística propriamente dita
+
+314
+00:16:01.440 --> 00:16:03.440
+eu contei, e agora eu vou ver qual
+
+315
+00:16:03.440 --> 00:16:05.440
+a porcentagem de completos e não completos
+
+316
+00:16:05.440 --> 00:16:07.440
+então, vamos supor que
+
+317
+00:16:07.440 --> 00:16:09.440
+total seja 200 e completos
+
+318
+00:16:09.440 --> 00:16:11.440
+40, então dá 20%, você
+
+319
+00:16:11.440 --> 00:16:13.440
+multiplica por 100, em vez de ser 0.2
+
+320
+00:16:13.440 --> 00:16:15.440
+vai para 20, só que pode ser
+
+321
+00:16:15.440 --> 00:16:17.440
+que o total seja
+
+322
+00:16:17.440 --> 00:16:19.440
+0, vamos supor que a API não me retorne
+
+323
+00:16:19.440 --> 00:16:21.440
+nada, não me retorne nada, nenhum
+
+324
+00:16:21.440 --> 00:16:23.440
+toDo completo
+
+325
+00:16:23.440 --> 00:16:25.440
+aliás, nenhum toDo, para total
+
+326
+00:16:25.440 --> 00:16:27.440
+toDo ser 0
+
+327
+00:16:27.440 --> 00:16:29.440
+então eu vou dividir por 0, vai dar uma exceção
+
+328
+00:16:29.440 --> 00:16:31.440
+para isso não acontecer
+
+329
+00:16:31.440 --> 00:16:33.440
+eu estou fazendo uma atribuição condicional
+
+330
+00:16:33.440 --> 00:16:35.440
+se o total
+
+331
+00:16:35.440 --> 00:16:37.440
+for maior que 0
+
+332
+00:16:37.440 --> 00:16:39.440
+eu coloco isso aqui
+
+333
+00:16:39.440 --> 00:16:41.440
+como sendo resultado, se não, vai ser 0
+
+334
+00:16:41.440 --> 00:16:43.440
+porque não retornou nada
+
+335
+00:16:43.440 --> 00:16:45.440
+e o não completo, é só substituir
+
+336
+00:16:45.440 --> 00:16:47.440
+aqui onde tinha completos por não completos
+
+337
+00:16:47.440 --> 00:16:49.440
+e eu vou ter a porcentagem dos
+
+338
+00:16:49.440 --> 00:16:51.440
+não completos
+
+339
+00:16:51.440 --> 00:16:53.440
+e aí é só imprimir, para sair no
+
+340
+00:16:53.440 --> 00:16:55.440
+log, os resultados
+
+341
+00:16:55.440 --> 00:16:57.440
+então aqui é um simples print
+
+342
+00:16:57.440 --> 00:16:59.440
+com duas casas de
+
+343
+00:16:59.440 --> 00:17:01.440
+precisão
+
+344
+00:17:01.440 --> 00:17:03.440
+então vou executar novamente e observar
+
+345
+00:17:03.440 --> 00:17:05.440
+o resultado lá nos
+
+346
+00:17:05.440 --> 00:17:07.440
+logs
+
+347
+00:17:07.440 --> 00:17:09.440
+vou rodar a DAG aqui, já tem o nome
+
+348
+00:17:09.440 --> 00:17:11.440
+já tem a data
+
+349
+00:17:11.440 --> 00:17:13.440
+então ele deve começar a rodar
+
+350
+00:17:13.440 --> 00:17:15.440
+eu poderia fazer o resserialize
+
+351
+00:17:15.440 --> 00:17:17.440
+também, como a gente fez nos outros exemplos
+
+352
+00:17:17.440 --> 00:17:19.440
+e executar manualmente
+
+353
+00:17:19.440 --> 00:17:21.440
+só que eu estou querendo fazer dessa maneira
+
+354
+00:17:21.440 --> 00:17:23.440
+para ficar um pouco diferente, outra maneira de fazer
+
+355
+00:17:23.440 --> 00:17:25.440
+ele está terminando de executar
+
+356
+00:17:25.440 --> 00:17:27.440
+executou, voltou aqui
+
+357
+00:17:27.440 --> 00:17:29.440
+o terminal, vamos lá no Airflow
+
+358
+00:17:29.440 --> 00:17:31.440
+vou recarregar isso
+
+359
+00:17:31.440 --> 00:17:33.440
+para pegar a última execução
+
+360
+00:17:33.440 --> 00:17:35.440
+está aqui a última execução
+
+361
+00:17:35.440 --> 00:17:37.440
+no gerar relatório
+
+362
+00:17:37.440 --> 00:17:39.440
+vamos ver aqui nos logs
+
+363
+00:17:39.440 --> 00:17:41.440
+ele não está
+
+364
+00:17:41.440 --> 00:17:43.440
+saindo com os logs aqui
+
+365
+00:17:43.440 --> 00:17:45.440
+porque eu estou fazendo o teste, parece que
+
+366
+00:17:45.440 --> 00:17:47.440
+quando você faz teste, ele não gera log
+
+367
+00:17:47.440 --> 00:17:49.440
+então vou fazer o seguinte, vou executar
+
+368
+00:17:49.440 --> 00:17:51.440
+manualmente então, vamos lá
+
+369
+00:17:51.440 --> 00:17:53.440
+executar aqui
+
+370
+00:17:53.440 --> 00:17:55.440
+acho que teste não gera log
+
+371
+00:17:55.440 --> 00:17:57.440
+por isso que a gente não está enxergando o resultado final no log
+
+372
+00:17:57.440 --> 00:17:59.440
+ele funcionou, executou novamente
+
+373
+00:17:59.440 --> 00:18:01.440
+e vamos ver aqui
+
+374
+00:18:01.440 --> 00:18:03.440
+em gerar relatório
+
+375
+00:18:03.440 --> 00:18:05.440
+e apareceu nos logs que a gente queria
+
+376
+00:18:05.440 --> 00:18:07.440
+quando está em testes, ele não gera log
+
+377
+00:18:07.440 --> 00:18:09.440
+então está aqui
+
+378
+00:18:09.440 --> 00:18:11.440
+45% seria
+
+379
+00:18:11.440 --> 00:18:13.440
+completo, 55%
+
+380
+00:18:13.440 --> 00:18:15.440
+seria não completo
+
+381
+00:18:15.440 --> 00:18:17.440
+eu não sei se esse endpoint é aleatório
+
+382
+00:18:17.440 --> 00:18:19.440
+então se a gente executar de novo
+
+383
+00:18:19.440 --> 00:18:21.440
+vamos ver se a gente obteve um resultado diferente
+
+384
+00:18:21.440 --> 00:18:23.440
+se não obteve um resultado diferente é porque é fixo o valor
+
+385
+00:18:23.440 --> 00:18:25.440
+então
+
+386
+00:18:25.440 --> 00:18:27.440
+45% e 55%
+
+387
+00:18:27.440 --> 00:18:29.440
+então você viu a criação de um
+
+388
+00:18:29.440 --> 00:18:31.440
+DAG completo
+
+389
+00:18:31.440 --> 00:18:33.440
+que usou dois operadores, o HTTP
+
+390
+00:18:33.440 --> 00:18:35.440
+Operator
+
+391
+00:18:35.440 --> 00:18:37.440
+ele gera um XCOM
+
+392
+00:18:37.440 --> 00:18:39.440
+ele gera uma saída
+
+393
+00:18:39.440 --> 00:18:41.440
+vamos aqui
+
+394
+00:18:41.440 --> 00:18:43.440
+obter dados foi com HTTP Operator
+
+395
+00:18:43.440 --> 00:18:45.440
+como você sabe
+
+396
+00:18:45.440 --> 00:18:47.440
+então ele gera um XCOM
+
+397
+00:18:47.440 --> 00:18:49.440
+vou só olhar aqui as execuções
+
+398
+00:18:49.440 --> 00:18:51.440
+dele, vou pegar aqui a última
+
+399
+00:18:51.440 --> 00:18:53.440
+manual
+
+400
+00:18:53.440 --> 00:18:55.440
+e aqui o XCOM
+
+401
+00:18:55.440 --> 00:18:57.440
+ele gerou um XCOM com a chave
+
+402
+00:18:57.440 --> 00:18:59.440
+return value e está aqui os
+
+403
+00:18:59.440 --> 00:19:01.440
+200 itens
+
+404
+00:19:01.440 --> 00:19:03.440
+da API
+
+405
+00:19:03.440 --> 00:19:05.440
+e
+
+406
+00:19:05.440 --> 00:19:07.440
+gerar relatório
+
+407
+00:19:07.440 --> 00:19:09.440
+como a gente viu no código
+
+408
+00:19:09.440 --> 00:19:11.440
+ele também utilizou o XCOM
+
+409
+00:19:11.440 --> 00:19:13.440
+para fazer um
+
+410
+00:19:13.440 --> 00:19:15.440
+pool
+
+411
+00:19:15.440 --> 00:19:17.440
+nesse pool
+
+412
+00:19:17.440 --> 00:19:19.440
+ele disse qual era o nome da teste que ele estava querendo
+
+413
+00:19:19.440 --> 00:19:21.440
+obter os dados e qual a chave
+
+414
+00:19:21.440 --> 00:19:23.440
+que é a chave padrão
+
+415
+00:19:23.440 --> 00:19:25.440
+que é a return value
+
+416
+00:19:25.440 --> 00:19:27.440
+e a partir daí ele conseguiu fazer toda a estatística
+
+417
+00:19:27.440 --> 00:19:29.440
+então a gente fica assim
+
+418
+00:19:29.440 --> 00:19:31.440
+e na próxima aula a gente vai começar
+
+419
+00:19:31.440 --> 00:19:33.440
+a discutir coisas especificas
+
+420
+00:19:33.440 --> 00:19:35.440
+do projeto do Aeroporto de Skipool
+
+421
+00:19:35.440 --> 00:19:37.440
+então até lá, tchau tchau
+

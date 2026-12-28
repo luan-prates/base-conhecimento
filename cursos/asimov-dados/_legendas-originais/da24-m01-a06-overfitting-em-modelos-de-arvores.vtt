@@ -1,0 +1,978 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.040
+Os modelos de árvore que a gente viu até agora tem um algoritmo bem interessante,
+
+2
+00:00:04.040 --> 00:00:08.480
+bem simples de ser compreendido, bem fácil de ser implementado e, se a gente permitir,
+
+3
+00:00:08.480 --> 00:00:14.680
+ele vai fazendo várias quebras nos nossos dados e chega a divisões quase que dado a dado.
+
+4
+00:00:14.680 --> 00:00:19.680
+Ele consegue aprender 100% da informação que tem disponível no dado de teste dele.
+
+5
+00:00:19.680 --> 00:00:24.480
+Só que essa característica é justamente a principal falha desse nosso modelo.
+
+6
+00:00:24.480 --> 00:00:29.480
+Então, para mostrar o que acontece quando o nosso modelo aprende demais nos dados de treino,
+
+7
+00:00:29.760 --> 00:00:31.360
+eu quero vir com vocês aqui no código.
+
+8
+00:00:31.360 --> 00:00:36.160
+Então, aqui eu vou importar a função makeBlobs do scikit-learn.datasets,
+
+9
+00:00:36.160 --> 00:00:39.360
+que vai permitir que a gente crie alguns dados forjados.
+
+10
+00:00:39.360 --> 00:00:42.760
+Eu vou vir aqui e vou colocar um estilo diferente do Seaborn,
+
+11
+00:00:42.760 --> 00:00:45.160
+só para a gente conseguir ver melhor um pouco os dados.
+
+12
+00:00:45.160 --> 00:00:48.760
+Eu vou usar essa função e ela vai nos dar X e Y.
+
+13
+00:00:48.760 --> 00:00:53.360
+E esses X e Y são dados forjados, que a gente vai visualizar como eles se comportam,
+
+14
+00:00:53.360 --> 00:00:56.360
+mas são muito bons para que a gente consiga treinar modelos
+
+15
+00:00:56.440 --> 00:01:00.240
+que a gente está recém aprendendo ou desenvolvendo e ver como é que eles se comportam.
+
+16
+00:01:00.240 --> 00:01:03.240
+Então, aqui eu vou criar 100 conjuntos de dados.
+
+17
+00:01:03.240 --> 00:01:08.240
+Eu vou ter duas classes, duas features, que ele vai aleatoriamente criar para mim.
+
+18
+00:01:08.240 --> 00:01:13.240
+Eu vou passar um random state, que seria um número que vocês também podem passar aí,
+
+19
+00:01:13.240 --> 00:01:15.240
+para que vocês tenham os mesmos dados que eu.
+
+20
+00:01:15.240 --> 00:01:19.240
+E eu vou passar uma informação de cluster standard deviation,
+
+21
+00:01:19.240 --> 00:01:22.240
+que eu quero que ele tenha um desvio padrão um pouquinho grande,
+
+22
+00:01:22.240 --> 00:01:24.240
+para que haja uma certa interseção entre os dados.
+
+23
+00:01:24.240 --> 00:01:26.240
+Vamos ver na prática isso.
+
+24
+00:01:27.120 --> 00:01:30.120
+Para isso, eu vou pegar, se a gente ver o nosso X, ele vai ter essa cara.
+
+25
+00:01:30.120 --> 00:01:33.120
+Eu passei duas features, a gente tem 100 valores.
+
+26
+00:01:33.120 --> 00:01:36.120
+Cada par aqui seria um valor diferente.
+
+27
+00:01:36.120 --> 00:01:38.120
+A gente pode descer bastante, tem até 100.
+
+28
+00:01:38.120 --> 00:01:41.120
+E eu também tenho o Y aqui, que seria ou 0 ou 1,
+
+29
+00:01:41.120 --> 00:01:43.120
+dentre essas duas classes que eu passei.
+
+30
+00:01:43.120 --> 00:01:48.120
+Se eu usar o PLT.scatter e plotar o X0 e o X1
+
+31
+00:01:48.120 --> 00:01:53.120
+e passar como cor o nosso eixo Y, a gente vai ter o seguinte resultado.
+
+32
+00:01:53.120 --> 00:01:56.120
+Aqui ficou em branco, não sei se dá para ver perfeitamente.
+
+33
+00:01:57.000 --> 00:01:58.000
+Vamos trocar um pouco as cores aqui.
+
+34
+00:01:58.000 --> 00:02:01.000
+Se eu não deixar nenhum estilo, por exemplo, classic,
+
+35
+00:02:01.000 --> 00:02:03.000
+seria um outro estilo do scikit-learn.
+
+36
+00:02:03.000 --> 00:02:06.000
+A gente até tem um vermelhinho, um azul aqui.
+
+37
+00:02:06.000 --> 00:02:10.000
+Vou usar esse aqui, mas eu particularmente não gostei de nenhum dos dois.
+
+38
+00:02:10.000 --> 00:02:13.000
+Reparem que a gente até tem uma certa interseção entre os dados.
+
+39
+00:02:13.000 --> 00:02:16.000
+Sinceramente, eu acho que o Seaborn Dark Grid está um pouco melhor.
+
+40
+00:02:16.000 --> 00:02:19.000
+A gente tem até uns pontinhos aqui para poder clarificar.
+
+41
+00:02:19.000 --> 00:02:22.000
+Então, de certa forma, o que isso aqui está nos dizendo?
+
+42
+00:02:22.880 --> 00:02:25.880
+A gente poderia estar fazendo algum estudo sobre algum conjunto de dados.
+
+43
+00:02:25.880 --> 00:02:29.880
+Aqui a gente teria uma feature, aqui a gente teria uma outra feature.
+
+44
+00:02:29.880 --> 00:02:31.880
+E as cores representariam duas classes.
+
+45
+00:02:31.880 --> 00:02:34.880
+E a gente quer botar um modelo de machine learning para treinar aqui dentro.
+
+46
+00:02:34.880 --> 00:02:37.880
+Na vida real, quando a gente for começar a trabalhar com dados,
+
+47
+00:02:37.880 --> 00:02:42.880
+eles vão ser muito mais próximos disso do que dos modelos de iris
+
+48
+00:02:42.880 --> 00:02:45.880
+que a gente estava vendo onde tinha uma separação perfeita.
+
+49
+00:02:45.880 --> 00:02:48.880
+Eu poderia vir aqui e reduzir o desvio padrão dos meus dados
+
+50
+00:02:48.880 --> 00:02:51.880
+e a gente teria aqui dados que seriam mais separáveis,
+
+51
+00:02:52.760 --> 00:02:54.760
+mais fáceis a gente conseguir criar um modelo de árvore
+
+52
+00:02:54.760 --> 00:02:57.760
+que simplesmente separe essas duas variáveis e a gente tem resultados bons.
+
+53
+00:02:57.760 --> 00:02:59.760
+Mas na vida real as coisas não são bem assim.
+
+54
+00:02:59.760 --> 00:03:01.760
+Elas se aproximam muito mais disso.
+
+55
+00:03:01.760 --> 00:03:05.760
+A gente tem que conseguir adicionar outras features, outras variáveis
+
+56
+00:03:05.760 --> 00:03:07.760
+que nos consigam nos ajudar a separar,
+
+57
+00:03:07.760 --> 00:03:11.760
+porque simplesmente olhando do ponto de vista de X1 e de X2,
+
+58
+00:03:11.760 --> 00:03:13.760
+a gente não vai ter um modelo muito bom.
+
+59
+00:03:13.760 --> 00:03:15.760
+Qual que é a grande questão?
+
+60
+00:03:15.760 --> 00:03:19.760
+Dados como esse, se eu jogar um modelo de árvore aqui
+
+61
+00:03:20.640 --> 00:03:22.640
+e pedir para ele treinar até a exaustão,
+
+62
+00:03:22.640 --> 00:03:25.640
+vocês vão ver que ele vai conseguir fazer cortes,
+
+63
+00:03:25.640 --> 00:03:27.640
+que ele separa cada um desses pontos,
+
+64
+00:03:27.640 --> 00:03:30.640
+só que a gente vai introduzir um excesso de variância nele.
+
+65
+00:03:30.640 --> 00:03:33.640
+Vamos ver esse modelo treinando nesse conjunto de dados.
+
+66
+00:03:33.640 --> 00:03:38.640
+Então aqui de novo, eu vou pegar o modelo que já foi instanciado antes.
+
+67
+00:03:38.640 --> 00:03:41.640
+Lembrem, caso vocês não tenham essa função aí.
+
+68
+00:03:42.640 --> 00:03:48.640
+A gente instancia ela de from scikit-learn.tree import tree classifier
+
+69
+00:03:49.520 --> 00:03:52.520
+e aqui eu vou começar passando o parâmetro maxDepth igual a 2.
+
+70
+00:03:52.520 --> 00:03:55.520
+Eu quero que minha árvore desça até a segunda camada,
+
+71
+00:03:55.520 --> 00:03:58.520
+então não vai ser um modelo muito complexo, ele vai ser bem simples.
+
+72
+00:03:58.520 --> 00:04:01.520
+Eu vou pedir para ele fitar em X e Y
+
+73
+00:04:01.520 --> 00:04:03.520
+e agora eu vou indo passo a passo da criação
+
+74
+00:04:03.520 --> 00:04:05.520
+daquele gráfico que a gente fez anteriormente,
+
+75
+00:04:05.520 --> 00:04:08.520
+que conseguia mostrar como o nosso modelo tomava decisões.
+
+76
+00:04:08.520 --> 00:04:10.520
+O que eu vou fazer aqui?
+
+77
+00:04:10.520 --> 00:04:13.520
+Eu vou criar uma variável xmin e xmax,
+
+78
+00:04:14.400 --> 00:04:20.400
+que vão ser iguais ao menor valor da minha variável x,
+
+79
+00:04:20.400 --> 00:04:23.400
+então eu vou pegar todos eles e zero
+
+80
+00:04:25.400 --> 00:04:27.400
+e eu vou aplicar um ponto min
+
+81
+00:04:35.400 --> 00:04:37.400
+e vou aplicar um ponto max.
+
+82
+00:04:37.400 --> 00:04:41.400
+Então esses aqui vão ser o menor valor disponível no xmin
+
+83
+00:04:42.280 --> 00:04:44.280
+e o maior valor no xmax aqui.
+
+84
+00:04:44.280 --> 00:04:46.280
+Vou repetir a mesma coisa para Y,
+
+85
+00:04:46.280 --> 00:04:49.280
+só que nesse caso vai ser o Y do meu gráfico,
+
+86
+00:04:49.280 --> 00:04:51.280
+não o Y que a gente quer obter.
+
+87
+00:04:51.280 --> 00:04:55.280
+Então para isso eu vou passar o x2 aqui no caso,
+
+88
+00:04:55.280 --> 00:04:57.280
+que tem um índice 1, pode confundir um pouquinho,
+
+89
+00:04:57.280 --> 00:04:59.280
+mas a gente só está criando essas variáveis
+
+90
+00:04:59.280 --> 00:05:01.280
+para conseguir criar um gráfico legal.
+
+91
+00:05:02.280 --> 00:05:05.280
+E aqui eu vou utilizar uma função do NumPy,
+
+92
+00:05:05.280 --> 00:05:07.280
+que é o meshGrid,
+
+93
+00:05:07.280 --> 00:05:10.280
+que ele vai combinar esses dois valores aqui,
+
+94
+00:05:11.160 --> 00:05:14.160
+contendo todos os valores que ele viu
+
+95
+00:05:14.160 --> 00:05:17.160
+da combinação entre este xmin e o xmax
+
+96
+00:05:17.160 --> 00:05:19.160
+e o Ymin e o Ymax.
+
+97
+00:05:19.160 --> 00:05:22.160
+E para isso eu vou passar aqui xx e o yy,
+
+98
+00:05:22.160 --> 00:05:25.160
+ele vai ser igual, NumPy.meshGrid,
+
+99
+00:05:26.160 --> 00:05:28.160
+aqui eu dou um arranjo
+
+100
+00:05:29.160 --> 00:05:34.160
+do xmin e do xmax de 0.1 em 0.1
+
+101
+00:05:36.160 --> 00:05:40.160
+e eu repito isso aqui para o Ymin e o Ymax.
+
+102
+00:05:41.160 --> 00:05:46.160
+Então se vocês executarem isso aqui,
+
+103
+00:05:46.160 --> 00:05:50.160
+a gente vai ter uma grande tabela contendo todos os valores
+
+104
+00:05:50.160 --> 00:05:54.160
+daqui até aqui de 0.1 em 0.1,
+
+105
+00:05:54.160 --> 00:05:56.160
+tanto dessa minha variável quanto dessa minha variável.
+
+106
+00:05:56.160 --> 00:05:58.160
+Para que serve isso?
+
+107
+00:05:58.160 --> 00:06:00.160
+Porque a gente tem um grande tabelão que eu vou perguntar
+
+108
+00:06:00.160 --> 00:06:02.160
+para o meu modelo qual é o output dele
+
+109
+00:06:02.160 --> 00:06:04.160
+para cada um desses pontos.
+
+110
+00:06:04.160 --> 00:06:06.160
+E a gente vai conseguir criar aquela grande tabela
+
+111
+00:06:06.160 --> 00:06:08.160
+contendo cores em cada uma das zonas
+
+112
+00:06:08.160 --> 00:06:10.160
+porque eu perguntei para o modelo o que ele acha
+
+113
+00:06:11.040 --> 00:06:13.040
+em cada uma das zonações.
+
+114
+00:06:13.040 --> 00:06:15.040
+Então se vocês verem o tamanho aqui,
+
+115
+00:06:15.040 --> 00:06:17.040
+vou pegar o xx e dar um shape,
+
+116
+00:06:17.040 --> 00:06:19.040
+ele tem 118 por 110,
+
+117
+00:06:19.040 --> 00:06:21.040
+é uma grande tabela mesmo,
+
+118
+00:06:21.040 --> 00:06:23.040
+porque esse conjunto de dados aqui é bem grande,
+
+119
+00:06:23.040 --> 00:06:25.040
+a gente até poderia reduzir um pouquinho ele,
+
+120
+00:06:25.040 --> 00:06:27.040
+se vocês quiserem passar um parâmetro aqui 0.5 ou 0.5,
+
+121
+00:06:27.040 --> 00:06:29.040
+reduz um pouquinho da complexidade,
+
+122
+00:06:29.040 --> 00:06:31.040
+reduz um pouquinho dos testes que a gente faz,
+
+123
+00:06:31.040 --> 00:06:33.040
+a curva também na hora de dividir não vai ficar tão precisa,
+
+124
+00:06:33.040 --> 00:06:35.040
+mas caso vocês estejam treinando um modelo muito complexo
+
+125
+00:06:35.040 --> 00:06:37.040
+pode ser que facilite.
+
+126
+00:06:37.040 --> 00:06:39.040
+Aqui eu vou simplesmente criar um subplot
+
+127
+00:06:39.920 --> 00:06:41.920
+para a gente fazer os nossos plots
+
+128
+00:06:41.920 --> 00:06:43.920
+e aqui agora eu vou pedir para o nosso modelo de árvore
+
+129
+00:06:43.920 --> 00:06:45.920
+fazer as predições deles.
+
+130
+00:06:45.920 --> 00:06:47.920
+Então para isso eu vou juntar
+
+131
+00:06:47.920 --> 00:06:49.920
+o meu xx com o meu yy,
+
+132
+00:06:49.920 --> 00:06:51.920
+ele vai fazer uma grande combinação desses dois valores
+
+133
+00:06:51.920 --> 00:06:53.920
+e vai organizar eles todos
+
+134
+00:06:53.920 --> 00:06:55.920
+e fazer teste ponto a ponto.
+
+135
+00:06:55.920 --> 00:06:57.920
+Ele vai nos devolver um grande vetor z,
+
+136
+00:06:57.920 --> 00:06:59.920
+nesse caso eu executei,
+
+137
+00:06:59.920 --> 00:07:01.920
+ele já saiu plotando essa nossa figura,
+
+138
+00:07:01.920 --> 00:07:03.920
+eu vou só comentar por enquanto
+
+139
+00:07:03.920 --> 00:07:05.920
+e reparem que aqui a gente tem toda a classificação
+
+140
+00:07:05.920 --> 00:07:07.920
+que o modelo deu para cada um daqueles pontos,
+
+141
+00:07:08.800 --> 00:07:10.800
+a combinação dos xx e do yy
+
+142
+00:07:10.800 --> 00:07:12.800
+e o ravel aqui
+
+143
+00:07:12.800 --> 00:07:14.800
+ele só reorganiza os nossos dados
+
+144
+00:07:14.800 --> 00:07:16.800
+e o dado que antes ele tinha
+
+145
+00:07:16.800 --> 00:07:18.800
+o formato 24x22
+
+146
+00:07:18.800 --> 00:07:20.800
+com o ponto ravel
+
+147
+00:07:20.800 --> 00:07:22.800
+que é um método do NumPy
+
+148
+00:07:22.800 --> 00:07:24.800
+ele fica ordenado em apenas uma dimensão
+
+149
+00:07:24.800 --> 00:07:26.800
+então 528
+
+150
+00:07:26.800 --> 00:07:28.800
+e a gente junta todos os x aqui com o y aqui.
+
+151
+00:07:28.800 --> 00:07:30.800
+Depois eu vou só dar um reshape
+
+152
+00:07:30.800 --> 00:07:32.800
+nos meus dados originais
+
+153
+00:07:32.800 --> 00:07:34.800
+para que esse meu z
+
+154
+00:07:34.800 --> 00:07:36.800
+que agora ele tem a cara
+
+155
+00:07:37.680 --> 00:07:39.680
+de 528
+
+156
+00:07:39.680 --> 00:07:41.680
+se eu vou plotar ele num gráfico
+
+157
+00:07:41.680 --> 00:07:43.680
+eu quero que ele volte a ter a formatação original do x
+
+158
+00:07:43.680 --> 00:07:45.680
+que é
+
+159
+00:07:47.680 --> 00:07:49.680
+24x22
+
+160
+00:07:49.680 --> 00:07:51.680
+então por isso que eu dou um reshape nesse formato do z
+
+161
+00:07:51.680 --> 00:07:53.680
+e agora eu uso um plot específico
+
+162
+00:07:53.680 --> 00:07:55.680
+que é o ContourF
+
+163
+00:07:55.680 --> 00:07:57.680
+e eu passo xx, yy e cada valor de z
+
+164
+00:07:57.680 --> 00:07:59.680
+depois eu venho aqui
+
+165
+00:07:59.680 --> 00:08:01.680
+e ploto o scatter, ou seja todos os meus dados
+
+166
+00:08:01.680 --> 00:08:03.680
+para eu ter os dados no gráfico
+
+167
+00:08:03.680 --> 00:08:05.680
+com as zonas pintadas
+
+168
+00:08:06.560 --> 00:08:08.560
+vou descomentar isso aqui
+
+169
+00:08:08.560 --> 00:08:10.560
+e eu vou colocar
+
+170
+00:08:10.560 --> 00:08:12.560
+só algumas funções aqui embaixo
+
+171
+00:08:12.560 --> 00:08:14.560
+para a gente delimitar
+
+172
+00:08:14.560 --> 00:08:16.560
+os limites do meu gráfico
+
+173
+00:08:16.560 --> 00:08:18.560
+e colocar umas features
+
+174
+00:08:18.560 --> 00:08:20.560
+eu vou tirar isso aqui, vou deixar para o padrão
+
+175
+00:08:20.560 --> 00:08:22.560
+então aqui a gente teve um pequeno errinho
+
+176
+00:08:22.560 --> 00:08:24.560
+ele está dizendo que o elemento c
+
+177
+00:08:24.560 --> 00:08:26.560
+tem 100 elementos
+
+178
+00:08:26.560 --> 00:08:28.560
+que é inconsistente com x e com y
+
+179
+00:08:28.560 --> 00:08:30.560
+aqui eu tinha que colocar
+
+180
+00:08:30.560 --> 00:08:32.560
+o scatter minúsculo
+
+181
+00:08:32.560 --> 00:08:34.560
+foi um errinho meu
+
+182
+00:08:35.440 --> 00:08:37.440
+e só para o gráfico ficar um pouquinho menor
+
+183
+00:08:37.440 --> 00:08:39.440
+eu fiz uma pequena alteração, eu peguei a variável x
+
+184
+00:08:39.440 --> 00:08:41.440
+e coloquei menos um
+
+185
+00:08:41.440 --> 00:08:43.440
+e a x eu coloquei mais um, só para ele ficar um pouquinho além dos limites
+
+186
+00:08:43.440 --> 00:08:45.440
+então está lá
+
+187
+00:08:45.440 --> 00:08:47.440
+aqui eu tenho o que meu modelo aprendeu
+
+188
+00:08:47.440 --> 00:08:49.440
+sobre os dados
+
+189
+00:08:49.440 --> 00:08:51.440
+reparem que nessa zona aqui
+
+190
+00:08:51.440 --> 00:08:53.440
+ele está classificando como um tipo de classe
+
+191
+00:08:53.440 --> 00:08:55.440
+nesse caso dá para inferir
+
+192
+00:08:55.440 --> 00:08:57.440
+que ele está dizendo que os pontinhos azuis estão nessa zona
+
+193
+00:08:57.440 --> 00:08:59.440
+do contrário
+
+194
+00:08:59.440 --> 00:09:01.440
+os pontos brancos estão fora da zona
+
+195
+00:09:01.440 --> 00:09:03.440
+então reparem que como a gente passou
+
+196
+00:09:04.320 --> 00:09:06.320
+o modelo não ficou muito complexo
+
+197
+00:09:06.320 --> 00:09:08.320
+ele só conseguiu desenhar uma caixinha
+
+198
+00:09:08.320 --> 00:09:10.320
+fazendo alguns pequenos cortes
+
+199
+00:09:10.320 --> 00:09:12.320
+nas árvores
+
+200
+00:09:12.320 --> 00:09:14.320
+eu poderia pegar o meu mesmo modelo aqui
+
+201
+00:09:14.320 --> 00:09:16.320
+e usar o método tree
+
+202
+00:09:18.320 --> 00:09:20.320
+ponto plot
+
+203
+00:09:20.320 --> 00:09:22.320
+tree
+
+204
+00:09:22.320 --> 00:09:24.320
+passar meu modelo de árvore
+
+205
+00:09:24.320 --> 00:09:26.320
+e a gente tem uma árvore
+
+206
+00:09:26.320 --> 00:09:28.320
+que representa
+
+207
+00:09:28.320 --> 00:09:30.320
+esse gráfico que a gente fez anteriormente
+
+208
+00:09:30.320 --> 00:09:32.320
+mas qual é o grande problema
+
+209
+00:09:33.200 --> 00:09:35.200
+que eu comentei com vocês
+
+210
+00:09:35.200 --> 00:09:37.200
+se a gente voltar aqui em cima
+
+211
+00:09:37.200 --> 00:09:39.200
+e dar uma bagunçada nesses nossos dados
+
+212
+00:09:39.200 --> 00:09:41.200
+por exemplo
+
+213
+00:09:41.200 --> 00:09:43.200
+fazendo esse scatter aqui
+
+214
+00:09:43.200 --> 00:09:45.200
+com os dados um pouco maiores
+
+215
+00:09:45.200 --> 00:09:47.200
+e aumentar o tamanho da minha árvore
+
+216
+00:09:47.200 --> 00:09:49.200
+para por exemplo 5
+
+217
+00:09:49.200 --> 00:09:51.200
+olha o que vai acontecer
+
+218
+00:09:51.200 --> 00:09:53.200
+a gente criou agora uma árvore super complexa
+
+219
+00:09:53.200 --> 00:09:55.200
+que fez vários cortes dentro dos dados
+
+220
+00:09:55.200 --> 00:09:57.200
+e o que essa árvore aqui
+
+221
+00:09:57.200 --> 00:09:59.200
+representa em termos de limites
+
+222
+00:09:59.200 --> 00:10:01.200
+de decisão
+
+223
+00:10:00.000 --> 00:10:30.000
+Então, reparem que a gente tem um modelo agora que começou a aumentar um pouquinho a complexidade dele, ele conseguiu representar os dados de uma forma um pouquinho maior, antes a gente tinha uma caixa que vinha até aqui, agora ele conseguiu fazer essa linha extra aqui, pegar mais uns pontinhos aqui do canto, pegar uns outros pontinhos aqui, pegar uns outros pontos aqui na essência, só que à medida que eu for aumentando esse parâmetro de profundidade da árvore, cada vez mais ele vai pegando especificidades que eu não gostaria que pegasse.
+
+224
+00:10:30.000 --> 00:10:33.000
+E o modelo como um todo vai aumentando a sua grande variância.
+
+225
+00:10:33.000 --> 00:10:35.000
+Vamos ver aqui na prática.
+
+226
+00:10:35.000 --> 00:10:41.000
+Se eu vim aqui colocar um maxdeck de 50 e tentar plotar, a árvore fica gigantesca.
+
+227
+00:10:41.000 --> 00:10:43.000
+Olha, olha o tamanho que ela fica.
+
+228
+00:10:43.000 --> 00:10:47.000
+E o que isso aqui representa? Representa um modelo dessa forma.
+
+229
+00:10:47.000 --> 00:10:52.000
+Percebam que esses pontos aqui, esses desenhos estranhos que ele fez, isso aqui é variância.
+
+230
+00:10:52.000 --> 00:10:59.000
+E quando eu começar a colocar pontos extra que ele nunca viu, ele vai estar classificando pontos como esse aqui, como sendo branco, por exemplo,
+
+231
+00:10:59.000 --> 00:11:00.000
+quando deveria ser azul.
+
+232
+00:11:00.000 --> 00:11:10.000
+E à medida que eu for aumentando o tamanho da árvore, cada vez mais essas curvas extras que eles vão fazendo vão prejudicando o desempenho do modelo para dados que ele nunca viu.
+
+233
+00:11:10.000 --> 00:11:20.000
+Se eu pegasse o meu conjunto de dados anteriormente aqui e aumentasse o desvio padrão, ou seja, eu aumentei a mistura dos dados e executo tudo de novo,
+
+234
+00:11:20.000 --> 00:11:25.000
+olha o que acontece com o meu modelo.
+
+235
+00:11:25.000 --> 00:11:29.000
+Ele está muito complexo, ele está muito específico para o conjunto de dados de treino.
+
+236
+00:11:29.000 --> 00:11:33.000
+E eu garanto para vocês que esse aqui é o principal problema do modelo de árvore.
+
+237
+00:11:33.000 --> 00:11:38.000
+Ele cresce a ponto de se overfitar demais no meu conjunto de treinos.
+
+238
+00:11:38.000 --> 00:11:46.000
+E o grande objetivo de um modelo de Machine Learning é que a gente consiga construir uma inteligência capaz de entender apenas os aspectos generalistas.
+
+239
+00:11:46.000 --> 00:11:56.000
+E eu garanto para vocês que a grande ideia de um modelo bom de Machine Learning é conseguir extrair a essência do conhecimento que existe dentro de um conjunto de dados e não todas as especificidades.
+
+240
+00:11:56.000 --> 00:11:59.000
+Isso aqui se chama overfitting, a gente vai querer reduzir isso aqui.
+
+241
+00:11:59.000 --> 00:12:08.000
+E eu vou mostrar como que os modelos de árvore evoluíram para modelos mais inteligentes e mais simples de um certo ponto de vista, que tem resultados muito melhores.
+
+242
+00:12:09.000 --> 00:12:14.000
+E antes da gente entrar nos modelos de Random Forest, que são especificamente esses modelos,
+
+243
+00:12:14.000 --> 00:12:20.000
+eu queria só mostrar para vocês que também é possível utilizar esses modelos aqui para fazer problemas de regressão.
+
+244
+00:12:20.000 --> 00:12:22.000
+Vamos lá!
+

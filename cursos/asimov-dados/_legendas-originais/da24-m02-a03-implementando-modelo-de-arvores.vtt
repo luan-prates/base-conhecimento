@@ -1,0 +1,886 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.240
+Então, agora que a gente já concluiu a parte de exploração
+
+2
+00:00:03.340 --> 00:00:07.940
+do nosso conjunto de dados, vamos dar uma olhadinha nos dados de novo,
+
+3
+00:00:08.040 --> 00:00:12.880
+utilizando aqui o loans.info, para que a gente possa dar uma estudada nele,
+
+4
+00:00:12.980 --> 00:00:17.140
+ver se falta alguma coisa para deixar ele pronto para o modelo de árvores treinar.
+
+5
+00:00:17.240 --> 00:00:20.640
+Vamos colocar aqui o loans, vamos colocar .info.
+
+6
+00:00:20.740 --> 00:00:24.140
+O que eu quero mostrar para vocês? Um detalhe importante.
+
+7
+00:00:24.240 --> 00:00:28.100
+Nós temos aqui o purpose, que ele é basicamente o propósito
+
+8
+00:00:28.100 --> 00:00:31.840
+na qual foi feita a compra, e ele é um formato de string.
+
+9
+00:00:31.940 --> 00:00:38.240
+Esse formato aqui, se vocês lembrarem, ele possui 5, 6, 7 valores diferentes.
+
+10
+00:00:38.340 --> 00:00:43.040
+A gente pode até verificar ele utilizando aqui o purpose.
+
+11
+00:00:43.140 --> 00:00:46.040
+E vamos colocar um ponto value counts.
+
+12
+00:00:46.140 --> 00:00:51.240
+Aqui embaixo nós temos 1, 2, 3, 4, 5, 6, 7 tipos de dados.
+
+13
+00:00:51.340 --> 00:00:55.340
+É muito comum, quando nós vamos treinar modelos quaisquer,
+
+14
+00:00:55.580 --> 00:00:58.180
+é difícil treinar no formato string, como esse,
+
+15
+00:00:58.280 --> 00:01:00.580
+porque o modelo não tem como saber muito bem a string,
+
+16
+00:01:00.680 --> 00:01:02.480
+o que quer dizer essas palavras.
+
+17
+00:01:02.580 --> 00:01:06.380
+Mas seria interessante que ele tivesse uma coluna contendo 1 ou 0,
+
+18
+00:01:06.480 --> 00:01:09.280
+quando essa coluna aqui representar, por exemplo,
+
+19
+00:01:09.380 --> 00:01:12.380
+o propósito da compra ser consolidação de débito,
+
+20
+00:01:12.480 --> 00:01:14.980
+outros cartão de crédito e assim por diante.
+
+21
+00:01:15.080 --> 00:01:17.280
+Então, isso é o que a gente chama, e a gente já trabalhou antes,
+
+22
+00:01:17.380 --> 00:01:19.280
+em trabalhar com variáveis categóricas.
+
+23
+00:01:19.380 --> 00:01:22.580
+A gente vai fazer uma transformação em dummies.
+
+24
+00:01:22.620 --> 00:01:25.620
+A gente vai lidar com esse dado e vamos abrir ele horizontalmente.
+
+25
+00:01:25.720 --> 00:01:28.620
+E essa é a ideia dessa próxima questão.
+
+26
+00:01:28.720 --> 00:01:31.620
+Então, vamos transformar essa coluna em categórica.
+
+27
+00:01:31.720 --> 00:01:34.120
+Isso significa que precisamos transformá-lo
+
+28
+00:01:34.220 --> 00:01:35.620
+usando as variáveis dummies,
+
+29
+00:01:35.720 --> 00:01:38.120
+para que Scikit Learn possa compreendê-las.
+
+30
+00:01:38.220 --> 00:01:41.120
+Vamos fazer isso em um passo de limpeza,
+
+31
+00:01:41.220 --> 00:01:43.120
+usando o pd.getdummies.
+
+32
+00:01:43.220 --> 00:01:47.120
+Então, vou mostrar para vocês como fazer isso aqui, agora.
+
+33
+00:01:47.220 --> 00:01:51.120
+Se eu pegar o loan, se eu passar o pd.getdummies,
+
+34
+00:01:51.160 --> 00:01:55.160
+o getdummies é uma função que ele recebe um DataFrame,
+
+35
+00:01:55.260 --> 00:01:58.660
+e ele precisa de uma coluna, ou algum grupo de colunas,
+
+36
+00:01:58.760 --> 00:02:01.160
+para que ele faça essa transformação em dummies.
+
+37
+00:02:01.260 --> 00:02:04.660
+Então, vamos pegar aqui, vamos criar uma lista,
+
+38
+00:02:04.760 --> 00:02:07.160
+contendo, no nosso caso, a coluna propósito,
+
+39
+00:02:07.260 --> 00:02:10.660
+purpose, e eu vou colocar o dropFirst,
+
+40
+00:02:10.760 --> 00:02:13.660
+que é para excluir o valor original,
+
+41
+00:02:13.760 --> 00:02:15.160
+para que ele não preserve isso,
+
+42
+00:02:15.260 --> 00:02:17.660
+para que não fique sujando o nosso dado de nenhuma forma.
+
+43
+00:02:17.760 --> 00:02:19.660
+Então, olha o que nós temos aqui, agora.
+
+44
+00:02:19.700 --> 00:02:22.200
+Ele jogou fora a coluna propósito,
+
+45
+00:02:22.300 --> 00:02:24.700
+e todos os valores que estavam aqui,
+
+46
+00:02:24.800 --> 00:02:27.200
+ele criou colunas horizontalmente,
+
+47
+00:02:27.300 --> 00:02:29.700
+e ele colocou para cada uma delas zero,
+
+48
+00:02:29.800 --> 00:02:33.200
+quando não representa, e um, quando representa.
+
+49
+00:02:33.300 --> 00:02:35.700
+Então, isso aqui também leva o nome de one-hot encoding,
+
+50
+00:02:35.800 --> 00:02:37.700
+que a gente vai encodar o nosso dado,
+
+51
+00:02:37.800 --> 00:02:40.700
+contendo um, apenas no formato correspondente
+
+52
+00:02:40.800 --> 00:02:42.700
+ao que possui essa informação.
+
+53
+00:02:42.800 --> 00:02:45.200
+Então, essa coluna aqui, ele recebe zero para tudo,
+
+54
+00:02:45.300 --> 00:02:46.200
+e um para esse.
+
+55
+00:02:46.300 --> 00:02:49.200
+Aqui ele vai receber um para esse, e zero para o resto.
+
+56
+00:02:49.240 --> 00:02:52.240
+Essa é uma outra forma de nós processarmos
+
+57
+00:02:52.340 --> 00:02:54.240
+e trabalharmos com os nossos dados,
+
+58
+00:02:54.340 --> 00:02:57.240
+e ela é importante para que o modelo consiga funcionar bem.
+
+59
+00:02:57.340 --> 00:02:59.740
+Então, feito isso, eu vou vir aqui no loans,
+
+60
+00:02:59.840 --> 00:03:01.240
+eu vou substituir ele.
+
+61
+00:03:01.340 --> 00:03:02.740
+Vamos separar diferente aqui,
+
+62
+00:03:02.840 --> 00:03:06.740
+vamos colocar um dfFinal, por exemplo,
+
+63
+00:03:06.840 --> 00:03:10.240
+e ele vai ser o nosso dado já pré-processado.
+
+64
+00:03:11.240 --> 00:03:14.740
+Agora, use o pdGetDummies, essa mesma informação.
+
+65
+00:03:14.840 --> 00:03:17.740
+Desculpa, essa linha aqui eu devia ter colocado aqui embaixo,
+
+66
+00:03:17.780 --> 00:03:19.780
+porque a única diferença é que aqui ele é pedido.
+
+67
+00:03:19.880 --> 00:03:23.280
+Crio uma lista de um só elemento para que possa ser utilizado aqui.
+
+68
+00:03:23.380 --> 00:03:26.780
+Então, eu vou só refazer em ordem, que eu acabei fazendo errado.
+
+69
+00:03:26.880 --> 00:03:29.280
+Então, eu vou chamar aqui CatFigures,
+
+70
+00:03:29.380 --> 00:03:31.780
+e eu vou substituir o CatFigures aqui embaixo,
+
+71
+00:03:31.880 --> 00:03:33.780
+que era a ordem como o projeto estava estruturado.
+
+72
+00:03:33.880 --> 00:03:36.280
+Por que fazer dessa forma? Não é a mesma coisa?
+
+73
+00:03:36.380 --> 00:03:38.280
+Sim, só que ao fazer aqui,
+
+74
+00:03:38.380 --> 00:03:42.780
+caso vocês queiram ou trabalhem com outros valores,
+
+75
+00:03:42.880 --> 00:03:44.780
+em algum outro conjunto de dados,
+
+76
+00:03:44.880 --> 00:03:46.780
+é melhor essa prática de separar por lista,
+
+77
+00:03:46.820 --> 00:03:49.820
+para que a gente possa ir tirando e executando de novo.
+
+78
+00:03:50.820 --> 00:03:53.320
+Divisão, treino, teste dos nossos dados.
+
+79
+00:03:53.420 --> 00:03:57.320
+Então, para isso, eu vou de novo importar o TrainTestSplit
+
+80
+00:03:57.420 --> 00:03:58.820
+do Scikit-Learn,
+
+81
+00:03:58.920 --> 00:04:02.820
+e aqui eu vou criar o que eu chamo de X,
+
+82
+00:04:02.920 --> 00:04:06.820
+que vai ser o nosso dfFinal aqui, .drop,
+
+83
+00:04:06.920 --> 00:04:08.820
+eu vou jogar fora o NotFullyPaid,
+
+84
+00:04:08.920 --> 00:04:10.820
+e o meu Y vai ser a mesma coisa,
+
+85
+00:04:10.920 --> 00:04:13.320
+selecionando apenas o NotFullyPaid.
+
+86
+00:04:13.420 --> 00:04:14.820
+Então, eu tenho aqui X e Y,
+
+87
+00:04:14.860 --> 00:04:16.860
+e agora eu vou replicar aquela coluna de sempre,
+
+88
+00:04:16.960 --> 00:04:18.860
+aquela função de sempre,
+
+89
+00:04:18.960 --> 00:04:20.860
+que é o X de treino, X de teste,
+
+90
+00:04:20.960 --> 00:04:22.860
+Y de treino, Y de teste,
+
+91
+00:04:22.960 --> 00:04:24.860
+igual a TrainTestSplitXY.
+
+92
+00:04:24.960 --> 00:04:27.860
+Então, eu executo isso, e agora ele pede para eu criar
+
+93
+00:04:27.960 --> 00:04:30.860
+uma instância da DecisionTreeClassifier.
+
+94
+00:04:30.960 --> 00:04:33.860
+Então, vamos começar treinando um modelo de DecisionTree,
+
+95
+00:04:33.960 --> 00:04:35.860
+para ver que ele não é muito bom.
+
+96
+00:04:35.960 --> 00:04:36.860
+Como é que a gente faz isso?
+
+97
+00:04:36.960 --> 00:04:38.860
+Eu venho aqui no Scikit-Learn e importo
+
+98
+00:04:38.960 --> 00:04:41.860
+from Scikit-Learn.tree DecisionTreeClassifier,
+
+99
+00:04:41.900 --> 00:04:44.900
+e eu vou colocar aqui embaixo uma instância desse meu modelo,
+
+100
+00:04:45.000 --> 00:04:48.900
+criando Dtree, DecisionTree como essa instância.
+
+101
+00:04:49.000 --> 00:04:50.900
+Então, eu pego essa classe, abro e fecho parênteses,
+
+102
+00:04:51.000 --> 00:04:53.900
+eu estou criando aqui um objeto do tipo árvore,
+
+103
+00:04:54.000 --> 00:04:55.900
+e eu vou passar o Dtree.fit,
+
+104
+00:04:56.000 --> 00:04:57.900
+que eu quero que ele treine nos dados de treino,
+
+105
+00:04:58.000 --> 00:05:00.900
+e vendo também as respostas no Y de treino.
+
+106
+00:05:01.000 --> 00:05:03.900
+Então, eu executo isso, ele já vai criar uma árvore para mim.
+
+107
+00:05:04.000 --> 00:05:06.900
+Esse processo aqui demorou cerca de uns 10 segundos,
+
+108
+00:05:07.000 --> 00:05:08.900
+e agora eu posso pegar esse mesmo modelo
+
+109
+00:05:09.000 --> 00:05:10.900
+e ver como que ele está se comportando.
+
+110
+00:05:11.040 --> 00:05:12.940
+Então, eu vou pegar o Dtree.predict,
+
+111
+00:05:13.040 --> 00:05:15.940
+e eu vou passar para ele apenas o X de teste.
+
+112
+00:05:16.040 --> 00:05:18.940
+Então, lembrem, eu peguei a parte dos dados para treinar,
+
+113
+00:05:19.040 --> 00:05:21.940
+mostrei para eles as respostas, e peço, aprende com isso.
+
+114
+00:05:22.040 --> 00:05:23.940
+Agora, eu peguei outros dados que ele nunca viu,
+
+115
+00:05:24.040 --> 00:05:26.940
+e eu vou pegar umas predições, que aqui seriam pessoas,
+
+116
+00:05:27.040 --> 00:05:28.940
+e eu quero que ele olhe para os dados da pessoa,
+
+117
+00:05:29.040 --> 00:05:30.940
+e diga, e preveja se a pessoa acertou,
+
+118
+00:05:31.040 --> 00:05:32.940
+desculpa, pagou ou não.
+
+119
+00:05:33.040 --> 00:05:35.940
+Vou importar as nossas métricas de sempre.
+
+120
+00:05:36.040 --> 00:05:38.940
+Então, vamos colocar aqui Scikit-Learn.metrics,
+
+121
+00:05:38.980 --> 00:05:42.980
+Classification Report, e o Confusion Matrix,
+
+122
+00:05:43.080 --> 00:05:46.980
+e eu vou plotar aqui o Classification Reports,
+
+123
+00:05:47.080 --> 00:05:49.980
+e embaixo eu também vou fazer a mesma coisa
+
+124
+00:05:50.080 --> 00:05:50.980
+com a minha matriz de confusão.
+
+125
+00:05:51.080 --> 00:05:53.980
+E a gente vai dar uma observada, o que ele está fazendo.
+
+126
+00:05:54.080 --> 00:05:55.980
+O que aconteceu aqui?
+
+127
+00:05:56.080 --> 00:05:58.980
+Se vocês repararem, a precisão dele para a classe zero,
+
+128
+00:05:59.080 --> 00:06:01.980
+ela foi muito boa, ele acertou praticamente todo mundo
+
+129
+00:06:02.080 --> 00:06:03.980
+que pagou a parcela.
+
+130
+00:06:04.080 --> 00:06:05.980
+Só que a gente está interessado em encontrar pessoas
+
+131
+00:06:06.080 --> 00:06:07.980
+que não pagam a parcela.
+
+132
+00:06:08.020 --> 00:06:10.020
+Pessoas que têm a classe aqui 1.
+
+133
+00:06:10.120 --> 00:06:13.020
+E essa precisão aqui foi relativamente baixa.
+
+134
+00:06:13.120 --> 00:06:15.020
+Ele teve uma precisão de 19%.
+
+135
+00:06:15.120 --> 00:06:19.020
+Se eu olhar para a curácia total do modelo, foi 21%,
+
+136
+00:06:19.120 --> 00:06:21.020
+mas esse recall e essa precisão aqui,
+
+137
+00:06:21.120 --> 00:06:24.020
+nesse cara que é importante, não foi muito boa.
+
+138
+00:06:24.120 --> 00:06:26.020
+Então, o modelo por si só,
+
+139
+00:06:26.120 --> 00:06:30.020
+como a grande maioria dos valores era pessoas que tinham pago,
+
+140
+00:06:30.120 --> 00:06:32.020
+e não as pessoas que não tinham pago,
+
+141
+00:06:32.120 --> 00:06:37.020
+se o modelo tivesse chutado todo mundo que pagou,
+
+142
+00:06:37.160 --> 00:06:39.060
+provavelmente a precisão aqui seria muito alta.
+
+143
+00:06:39.160 --> 00:06:42.060
+Só que é essa precisão que importa mais para a gente.
+
+144
+00:06:42.160 --> 00:06:44.060
+Então, o modelo não se comportou muito bem.
+
+145
+00:06:44.160 --> 00:06:46.060
+Aqui embaixo a gente pode ver isso.
+
+146
+00:06:46.160 --> 00:06:49.060
+Ele acertou 1.935 pessoas que pagaram,
+
+147
+00:06:49.160 --> 00:06:52.060
+e ele disse que pagaram, então ele realmente acertou.
+
+148
+00:06:52.160 --> 00:06:55.060
+Existiram 340 pessoas que ele disse que pagaram,
+
+149
+00:06:55.160 --> 00:06:57.060
+só que a classe original, lembrem,
+
+150
+00:06:57.160 --> 00:07:00.060
+a classe na linha aqui é a classe real,
+
+151
+00:07:00.160 --> 00:07:04.060
+pessoas que não pagaram, então ele errou 340.
+
+152
+00:07:04.100 --> 00:07:09.100
+Teve 446 pessoas que o modelo disse que não pagaram
+
+153
+00:07:09.200 --> 00:07:13.100
+e que haviam pago, e ele apenas acertou 103.
+
+154
+00:07:13.200 --> 00:07:16.100
+Então, por mais que a precisão dele seja bem alta aqui,
+
+155
+00:07:16.200 --> 00:07:19.100
+aqui e aqui nós perdemos muitas pessoas.
+
+156
+00:07:19.200 --> 00:07:21.100
+A gente acabou errando essas informações,
+
+157
+00:07:21.200 --> 00:07:23.100
+o que fez com que o modelo não fosse muito bom.
+
+158
+00:07:23.200 --> 00:07:26.100
+Vamos dar uma olhada agora no modelo de florestas aleatórias,
+
+159
+00:07:26.200 --> 00:07:28.100
+vamos ver se ele se comporta melhor.
+
+160
+00:07:28.200 --> 00:07:30.100
+Então, a gente vai fazer a mesma coisa,
+
+161
+00:07:30.140 --> 00:07:35.140
+só que a diferença é que eu vou puxar do scikit-learn.ensemble,
+
+162
+00:07:35.240 --> 00:07:39.140
+aqui eu botei uma chavezinha a mais,
+
+163
+00:07:39.240 --> 00:07:41.140
+ele vai executar, vai abrir,
+
+164
+00:07:41.240 --> 00:07:43.140
+e eu vou pedir para ele treinar,
+
+165
+00:07:43.240 --> 00:07:45.140
+vou colocar uns 200 estimadores.
+
+166
+00:07:45.240 --> 00:07:47.140
+Então, eu criei uma classe vazia,
+
+167
+00:07:47.240 --> 00:07:49.140
+que é o Random Forest Classification,
+
+168
+00:07:49.240 --> 00:07:51.140
+e eu vou fazer a mesma coisa que antes,
+
+169
+00:07:51.240 --> 00:07:54.140
+vou passar um Fit, um X e um Train.
+
+170
+00:07:54.240 --> 00:07:58.140
+Agora eu vou pegar as projeções de antes do mesmo jeito,
+
+171
+00:07:58.280 --> 00:08:01.180
+o Predict, só mudei aqui a classe que eu estou utilizando,
+
+172
+00:08:01.280 --> 00:08:06.180
+e eu vou fazer as mesmas lógicas usando o Reclassification Reports,
+
+173
+00:08:06.280 --> 00:08:10.180
+e aqui embaixo eu vou pegar a minha matriz de confusão.
+
+174
+00:08:10.280 --> 00:08:12.680
+Então, o que está acontecendo agora, pessoal?
+
+175
+00:08:12.780 --> 00:08:17.180
+Nosso modelo preveu relativamente melhor do que o outro,
+
+176
+00:08:17.280 --> 00:08:20.180
+teve uma precisão mais ou menos assertiva,
+
+177
+00:08:20.280 --> 00:08:24.180
+porque ele ficou mais tendendo a dizer que as pessoas pagaram.
+
+178
+00:08:24.220 --> 00:08:27.220
+Então, ele ficou, esse outro modelo aqui de árvores,
+
+179
+00:08:27.320 --> 00:08:31.220
+desculpa, de árvores de decisão,
+
+180
+00:08:31.320 --> 00:08:33.220
+ele ficou mais equilibrado,
+
+181
+00:08:33.320 --> 00:08:36.220
+ele disse muitas vezes que as pessoas não pagaram aqui,
+
+182
+00:08:36.320 --> 00:08:37.720
+o que as pessoas pagaram,
+
+183
+00:08:37.820 --> 00:08:40.220
+acabou errando bastante ao entender os parâmetros.
+
+184
+00:08:40.320 --> 00:08:44.220
+Esse outro aqui, esse segundo modelo não ficou tão bom,
+
+185
+00:08:44.320 --> 00:08:48.220
+porque ele praticamente inferiu que todo mundo pagou.
+
+186
+00:08:48.320 --> 00:08:51.720
+Então, ele acertou 2.419 vezes,
+
+187
+00:08:51.760 --> 00:08:54.260
+mas parece que ele foi muito certeiro nessa tentativa.
+
+188
+00:08:54.360 --> 00:08:58.260
+Então, a pergunta que nos tem aqui é, o que performou melhor?
+
+189
+00:08:58.360 --> 00:09:02.260
+Nesse caso, vai depender muito da métrica que vocês estão tentando otimizar.
+
+190
+00:09:02.360 --> 00:09:06.260
+Esse modelo como um todo, ele foi pior na classe 1 do que esse outro,
+
+191
+00:09:06.360 --> 00:09:09.260
+apesar da precisão desse cara aqui ter sido 19%.
+
+192
+00:09:09.360 --> 00:09:10.760
+Reparem que o Recall,
+
+193
+00:09:10.860 --> 00:09:13.260
+que é a relação entre quantos ele acertou
+
+194
+00:09:13.360 --> 00:09:17.260
+em relação a quantos haviam para acertar, foi de 20%,
+
+195
+00:09:17.360 --> 00:09:19.260
+e esse valor aqui foi de 2%.
+
+196
+00:09:19.300 --> 00:09:22.800
+Então, por mais que o modelo tenha sido mais preciso nas duas classes,
+
+197
+00:09:22.900 --> 00:09:26.800
+ele disse que, quando ele disse que a pessoa não ia pagar,
+
+198
+00:09:26.900 --> 00:09:28.800
+ele tem uma precisão de 40%,
+
+199
+00:09:28.900 --> 00:09:30.800
+só que ele deixou passar muitas pessoas.
+
+200
+00:09:30.900 --> 00:09:33.800
+Então, é difícil saber, porque na prática,
+
+201
+00:09:33.900 --> 00:09:35.800
+os dois modelos não foram muito bens.
+
+202
+00:09:36.800 --> 00:09:39.300
+O que nós deveríamos fazer a partir de agora?
+
+203
+00:09:39.400 --> 00:09:43.800
+Porque aqui o problema, o projeto como um todo, se encerra.
+
+204
+00:09:43.900 --> 00:09:48.300
+Na prática, aqui começa a vida de fato do cientista de dados.
+
+205
+00:09:48.340 --> 00:09:50.340
+Ele vai precisar, primeiramente,
+
+206
+00:09:50.440 --> 00:09:53.340
+eu diria que é trabalhar de novo em features.
+
+207
+00:09:53.440 --> 00:09:55.340
+As features, quando elas são boas,
+
+208
+00:09:55.440 --> 00:09:57.840
+elas, por si só, geram modelos bons.
+
+209
+00:09:57.940 --> 00:09:59.840
+Quando a gente encontra variáveis que têm...
+
+210
+00:10:00.000 --> 00:10:04.000
+Então, se você tem poder preditivo real sobre a coisa, o modelo consegue performar bem.
+
+211
+00:10:04.000 --> 00:10:06.000
+O que daria para fazer aqui?
+
+212
+00:10:06.000 --> 00:10:13.000
+Vocês vão perceber que existe uma grande área de estudo que é trabalhar com conjuntos de dados com classes desbalanceadas, como é esse caso.
+
+213
+00:10:13.000 --> 00:10:23.000
+Ou seja, a gente tem aqui, sei lá, 440 valores de pessoas que não pagaram contra 2.500, praticamente.
+
+214
+00:10:23.000 --> 00:10:25.000
+2.400 pessoas que pagaram.
+
+215
+00:10:25.000 --> 00:10:27.000
+Então, há um desbalanceio nesse volume.
+
+216
+00:10:27.000 --> 00:10:34.000
+Existem técnicas que vocês podem se aprimorar para poder corrigir um pouco o modelo de vocês e eu acho que seriam essas duas principais ideias.
+
+217
+00:10:34.000 --> 00:10:43.000
+Eu gastaria os meus esforços em 80% tentar encontrar na vida real elementos, valores que sejam melhor preditores
+
+218
+00:10:43.000 --> 00:10:47.000
+e um pouquinho de esforço para tentar rebalancear e fazer com que o modelo se adapte melhor.
+
+219
+00:10:47.000 --> 00:10:55.000
+Espero que tenham compreendido como usar o modelo de árvores de decisão e florestas aleatórias, que esse projeto possa ser útil de alguma forma.
+
+220
+00:10:55.000 --> 00:10:59.000
+Qualquer dúvida que tenha ficado em relação a ele, deixe nos comentários abaixo.
+
+221
+00:10:59.000 --> 00:11:01.000
+Forte abraço e até a próxima aula.
+

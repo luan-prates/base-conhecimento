@@ -1,0 +1,43 @@
+---
+tipo: aula
+curso: "Analista de Dados"
+disciplina: "Fundamentos de análise de dados com IA"
+modulo: "Análise de Dados com IA na prática"
+aula: 6
+titulo: "A que nível você chegará"
+duracao: "06:23"
+status: transcrita
+conteudo_id: 75606
+video_id: "5191a413-bc6e-4e17-a3ad-76b9a6a673ce"
+temas: []
+---
+
+# A que nível você chegará
+
+[Analista de Dados](../../00-analista-de-dados.md) › [Fundamentos de análise de dados com IA](../da01-fundamentos-de-analise-de-dados-com-ia.md) › [Análise de Dados com IA na prática](da01-m02-analise-de-dados-com-ia-na-pratica.md)
+
+← [Análise exploratória de dados com IA](../m02-analise-de-dados-com-ia-na-pratica/da01-m02-a05-analise-exploratoria-de-dados-com-ia.md)
+
+Material: <https://drive.google.com/drive/folders/1cn39FGOBQnSed0OshBeHrN6i_ro1xlrp?usp=drive_link>
+
+## Transcrição
+
+**[00:00]** Beleza, galera! A gente passou aqui, assim, pelas principais formas que a gente consegue fazer uma análise de dados junto das IAs hoje em dia. Só que essa forma aqui, fazendo pela interface, tem algumas limitações, algumas que a gente já abordou, inclusive, na aula anterior. Mas eu gostaria, nessa aula aqui de encerramento, de falar um pouquinho mais sobre essas limitações e, ao mesmo tempo, mostrar um pouquinho sobre o nível que vocês poderiam chegar se vocês insistirem um pouquinho mais em estudar Python e aprender programação para conseguir trabalhar lado a lado com as IAs de verdade. Então, em questão de limitação aqui, assim, com o chat IPT, a gente acabou de ver na aula passada isso acontecendo em tempo real, as IAs normalmente não conseguem manter toda a informação dentro do contexto delas. Eu sei que as IAs cada vez mais estão melhorando, estão aumentando o espaço no contexto, mas mesmo assim, se a gente tiver um banco de dados muito grande, a gente muitas vezes não vai conseguir incluir tudo isso no contexto da IA e, na verdade, em muitos casos, a gente não vai nem conseguir fazer upload, porque vai ter uma limitação aí do tamanho que a gente consegue entregar de dados para dentro de uma IA.
+
+**[01:02]** Fora que, como eu já falei aqui, muitas vezes os nossos dados não vão estar numa fonte só, a gente pode ter uma planilha do Google Sheets, aí depois algum outro sistema, e aí ter que ficar baixando todos esses dados, anexando numa conversa de IAs, não é tão prático assim. Faria muito mais sentido eu ter esses dados localmente ou ter, de repente, dentro de um servidor que eu consiga trabalhar lá junto com as IAs, de forma que esses dados estão continuamente sendo atualizados e sendo ingeridos pelas IAs em tempo real, e com isso, as IAs também já tendo um contexto maior de como aqueles dados estão estruturados, quais são as colunas que têm, de forma que elas não tenham que ler os dados do zero todas as vezes ou fazer algum tipo de exploração, elas já podem usar algum arquivo, alguma informação que tem ali que vai informar para elas o que elas estão trabalhando, quais são os dados que tem ali dentro e assim por diante.
+
+**[01:47]** E eu sei que vai ter gente aqui falando ah, não, porque tem um setup lá que funciona muito bem, estudar essa IA aqui e combinar com a outra, beleza, eu sei que está toda hora surgindo coisa nova, mas no final das contas, galera, nada vai ser mais efetivo do que um sistema que tu consegue controlar o máximo possível, e para isso, saber um mínimo de Python para conseguir entender o que está acontecendo, conseguir baixar um código, rodar localmente, até mesmo perder um pouco do medo dos programas envolvidos nisso, cara, isso ajuda muito a tu ter controle total da situação. E mais do que ficar falando, eu queria mostrar uns exemplos práticos para vocês aqui de como eu estou usando o IA para analisar dados. Então, aqui eu estou em um programa chamado VS Code, não se assustem, mas é um programa utilizado para desenvolver código, para trabalhar junto de vários arquivos de código.
+
+**[02:33]** E aqui na direita, eu tenho uma conversa que eu fiz com o Claude, nesse caso, onde ele foi fazendo uma análise exploratória passo a passo que ele colocou aqui dentro. Então, vocês podem ver aqui que tem algum código, aí tem o resultado aqui de uma tabela, aí ele gerou uma pergunta qual o perfil geral dos acidentes, é um banco de dados aqui de acidentes de rodovias, conseguiu fazer uma pequena análise, quais são as principais causas de acidente, já gerou um gráfico aqui embaixo. Olha só, galera, eu vou rolando aqui assim para vocês verem, mas tem muita informação aqui, e o Claude basicamente foi gerando isso, uma informação embaixo da outra, de uma forma muito organizada, graças ao setup específico que eu tenho aqui. E claro, para construir esse setup, para chegar nesse nível, eu preciso também entender da análise de dados em si, além do código Python, para conseguir trabalhar junto com ele, entender, não, vai por aqui, não faz isso, faz dessa forma, de forma que ele realmente se torne útil como um assistente, analista de dados.
+
+**[03:24]** Então, cara, olha para isso, são muitos códigos, muitos dados que eles estão analisando aqui assim, e isso daqui era uma atividade que quem está acostumado a analisar dados, conhece esse tipo de arquivo aqui assim, sabe fazer esse tipo de análise, só que realmente sem uma IA para te ajudar, isso consome muito tempo. E de novo, o foco aqui não está em entender esse arquivo específico, o que está acontecendo nesse programa, para isso a gente tem os outros cursos aqui da formação, mas realmente para mostrar para vocês a que ponto vocês conseguem chegar, se vocês souberem um pouquinho de Python, perderem um pouquinho desse medo de programas para rodar código, de programação em geral. E esse aqui, galera, é um dashboard, onde a gente avalia os feedbacks que os nossos alunos nos trazem, que eu mesmo montei também utilizando o IA, e ele basicamente está puxando aqui os dados de uma planilha que a gente tem aqui com todas as respostas dos alunos, o que eles estão achando das aulas.
+
+**[04:11]** Galera, tem esse tipo de aplicativo aqui, bastante interativo, com diversas telas, filtros, eu posso escolher aqui os meses, posso fazer diversas visualizações diferentes, tem outras abas aqui com outras informações. Cara, isso daqui leva bastante tempo para tu desenvolver, se for desenvolver isso na mão, só que eu, utilizando o IA, consegui desenvolver isso daqui em uma tarde. É bizarro, mas foi de fato o que aconteceu, e foi aí que eu percebi que, caramba, tem um poder muito grande em saber as duas coisas ao mesmo tempo. Tanto saber Python para entender um pouco da lógica que está por trás de um dashboard desses, como é que a gente estrutura um projeto desses, mas também saber utilizar IA lado a lado com Python para ganhar muita velocidade. Cara, isso daqui é questão de 50 vezes mais rápido de conseguir entregar um sistema desses. Então, se tem uma mensagem para vocês levarem aqui desse curso, é para não se assustarem com esse tipo de coisa e olharem para isso e pensar, caramba, eu nunca vou conseguir aprender a programar, nunca vou conseguir entender, tem muitos botões, muita coisa, não sei no que eu estou olhando, porque eu sei que parece complexo, eu já estive no lugar de vocês também, mas no final vocês vão entender o que vocês precisam fazer e vão utilizar talvez 10% das opções que tem aqui na interface e já vão conseguir fazer muita coisa legal.
+
+**[05:20]** E isso vai ser mais que o suficiente para criar as análises, sistemas, dashboards, como eu estava mostrando antes. E esse sempre foi o grande objetivo da formação, mesmo antes da gente estar falando de IA, que é te ensinar o mínimo possível para que você consiga o máximo de autonomia na sua análise de dados, na sua criação de dashboards, no que você precisar. E agora, com IA, isso está muito mais rápido, e é por isso que eu te convido a conhecer e estudar todo o resto da formação. E claro, podem esperar nos próximos meses muito conteúdo, cursos, projetos, coisas novas, novas IAs, a gente vai trazer muita atualização aqui para a formação de dados, para que vocês também tenham toda essa parte junto com IA. Inclusive, se tiverem indicações, quiserem aprender um ou outro assunto relacionado com análise de dados junto de IAs, podem deixar aqui nos comentários, a gente está sempre acompanhando e lendo tudo o que vocês estão falando.
+
+**[06:09]** E a minha missão é ir trazendo tudo o que tem de mais atualizado, de mais novo, de mais interessante em análise de dados e em IA, aqui para vocês na formação. Mas, por enquanto, eu vou ficando por aqui. Abraços e até o próximo curso!
+
+---
+
+← [Análise exploratória de dados com IA](../m02-analise-de-dados-com-ia-na-pratica/da01-m02-a05-analise-exploratoria-de-dados-com-ia.md)

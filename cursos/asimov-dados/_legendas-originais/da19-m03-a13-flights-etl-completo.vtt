@@ -1,0 +1,618 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.800
+Olá, muito bem-vindos novamente a nossa aula. Finalmente chegamos no último endpoint aqui da API do aeroporto de Skipool.
+
+2
+00:00:06.800 --> 00:00:14.960
+E esse endpoint é demasiadamente longo. Olha só o tanto de dados que a gente tem aqui nessa parte da API.
+
+3
+00:00:14.960 --> 00:00:21.760
+Eu acho que nesse ponto, como você já implementou três endpoints e a gente cobriu com mais detalhes,
+
+4
+00:00:21.760 --> 00:00:26.760
+fica um pouco repetitivo eu ficar aqui uma hora, uma hora e meia digitando tudo isso,
+
+5
+00:00:26.760 --> 00:00:31.959
+sendo que você já viu como as coisas funcionam. Então, por uma questão de completar a tarefa,
+
+6
+00:00:31.959 --> 00:00:36.360
+eu vou fazer esse último endpoint, mas a gente vai pular um pouco mais as coisas, vai andar um pouco mais rápido.
+
+7
+00:00:36.360 --> 00:00:41.959
+O que eu estou mais interessado agora é explorar os outros parâmetros que nós precisamos colocar nas DAGs.
+
+8
+00:00:41.959 --> 00:00:48.119
+Como, por exemplo, a possibilidade de você retentar a DAG automaticamente se ela der errado.
+
+9
+00:00:48.119 --> 00:00:54.919
+Por exemplo, faltou a conexão de internet e aí a DAG daqui a cinco minutos ela tente de novo.
+
+10
+00:00:54.919 --> 00:01:00.919
+É uma coisa interessante, o que o Chrome não fazia. E aí eu não quero que esse último endpoint fique no caminho.
+
+11
+00:01:00.919 --> 00:01:05.239
+Vamos terminar logo esse endpoint. De onde veio o código que eu vou aproveitar?
+
+12
+00:01:05.239 --> 00:01:12.680
+Bom, lá no ETL básico, você lembra que a gente tinha essa rotina enorme do transformar,
+
+13
+00:01:12.680 --> 00:01:21.320
+rotina enorme do transformar que pegava cada pedaço do endpoint e tal, e tinha a parte de extrair.
+
+14
+00:01:21.320 --> 00:01:27.160
+Mas a parte de extrair é fácil, porque é só usar o HTTP Operator, mas a parte de transformar é longa demais.
+
+15
+00:01:27.160 --> 00:01:32.519
+E a parte de salvar vai ser um pouco longa. Não se preocupe se você achar que perdeu algum detalhe,
+
+16
+00:01:32.519 --> 00:01:36.360
+todo o código do projeto vai ser fornecido no final, do jeito que eu fiz.
+
+17
+00:01:36.360 --> 00:01:39.160
+Então, você pode sempre dar uma revisão bem rápida.
+
+18
+00:01:39.160 --> 00:01:43.480
+Ah, esse pedaço aqui que ele passou rápido, agora eu sei o que ele escreveu, tá bom?
+
+19
+00:01:43.480 --> 00:01:44.599
+Então, vamos continuar.
+
+20
+00:01:44.599 --> 00:01:49.480
+Então, a primeira coisa que a gente vai fazer é criar o arquivo de flights, que é o último endpoint.
+
+21
+00:01:49.480 --> 00:01:55.080
+Então, eu vou colocar logo todo o código de uma vez e vou comentando o que é necessário.
+
+22
+00:01:55.080 --> 00:01:58.040
+Tudo isso aqui são os impostos que a gente fez em todos os outros.
+
+23
+00:01:58.040 --> 00:02:02.279
+A importação da DAG, que a gente fez em todos os outros endpoints, o SIS,
+
+24
+00:02:02.279 --> 00:02:09.479
+e nós vamos ter um arquivo de help também, de ajuda, que vai estar a parte de transformação e de salvamento dos dados.
+
+25
+00:02:09.479 --> 00:02:14.919
+Do mesmo jeito que antes, olha, nós temos a DAG, tem um nome específico, que pula flights,
+
+26
+00:02:14.919 --> 00:02:22.600
+um operador HTTP, o HTTP Operator, o primeiro método, o Extract, o primeiro task, Extract,
+
+27
+00:02:22.600 --> 00:02:28.679
+com a conexão com a API do Aeroporto Skipool, o endpoint flights, método get, a mesma função nextPage,
+
+28
+00:02:28.679 --> 00:02:30.600
+e logar as coisas, true.
+
+29
+00:02:30.600 --> 00:02:33.800
+Isso daí a gente já viu várias vezes, né?
+
+30
+00:02:33.800 --> 00:02:37.559
+Tem a parte de transformação, que vamos usar a função transformFlights,
+
+31
+00:02:37.559 --> 00:02:42.039
+que vai estar nesse arquivo flights help, que a gente vai criar já já, com o Python Operator.
+
+32
+00:02:42.039 --> 00:02:47.800
+A gente vai executar também uma query, né, no PostgreSQL, na conexão dele,
+
+33
+00:02:47.800 --> 00:02:51.320
+pra criar a tabela, então ele vai ter um arquivo também de criar tabela,
+
+34
+00:02:51.320 --> 00:02:56.600
+e tem a parte de salvar, né, que nós conectamos a base de dados do Aeroporto Skipool.
+
+35
+00:02:56.600 --> 00:03:02.520
+E eu coloco aqui a DAG nessa ordem, criar tabela, extrair, transformar e carregar.
+
+36
+00:03:02.520 --> 00:03:05.800
+Então vamos criar aqui mais dois arquivos que nós necessitamos,
+
+37
+00:03:05.800 --> 00:03:10.679
+o primeiro é o flights.py, flights help, né?
+
+38
+00:03:12.039 --> 00:03:15.479
+Aqui o código dele também é um código muito grande,
+
+39
+00:03:15.479 --> 00:03:20.199
+mas você vai ver que é aproveitamento de tudo que a gente tinha lá no ETL básico.
+
+40
+00:03:20.199 --> 00:03:24.759
+Essa rotina aqui, essa função foi copiada, essa rotina foi copiada,
+
+41
+00:03:24.759 --> 00:03:29.800
+e essa que era transformar flights, o que mudou é que em vez de receber as páginas,
+
+42
+00:03:29.800 --> 00:03:33.720
+eu vou receber o TI, a mesma coisa que aconteceu com os outros endpoints.
+
+43
+00:03:33.720 --> 00:03:40.039
+Eu tenho que fazer um pull do extract, percorrer todas as páginas, fazer o JSON load, né,
+
+44
+00:03:40.039 --> 00:03:47.240
+e anexar a flights, todas as páginas com esse atributo flights.
+
+45
+00:03:47.240 --> 00:03:49.080
+A gente fez isso aí várias vezes, tá?
+
+46
+00:03:49.080 --> 00:03:55.240
+E essa parte aqui, eu copiei também da parte do ETL básico, tá?
+
+47
+00:03:55.240 --> 00:04:00.199
+E a gente retorna todos os resultados, né, dessa chamada de API.
+
+48
+00:04:00.199 --> 00:04:04.600
+O load também é muito parecido com o que tinha sido feito nos outros três endpoints,
+
+49
+00:04:04.600 --> 00:04:07.320
+só que agora é load flights, passa a conexão,
+
+50
+00:04:07.320 --> 00:04:10.279
+no caso, é a conexão com o banco de dados, né?
+
+51
+00:04:10.279 --> 00:04:14.679
+E o contexto, eu pego aqui o TI, faço um pull do transforme,
+
+52
+00:04:14.679 --> 00:04:18.519
+e se não tiver nenhuma linha, eu imprimo uma mensagem de erro,
+
+53
+00:04:18.519 --> 00:04:21.559
+aí tem aquela coisa de, não seria melhor uma exceção?
+
+54
+00:04:21.559 --> 00:04:23.399
+Aí vai dar o gosto do cliente, né?
+
+55
+00:04:23.399 --> 00:04:27.640
+E para cada linha, eu vou fazer uma transformação simples,
+
+56
+00:04:27.640 --> 00:04:31.079
+que é transformar uma lista de dicionários em uma lista de tuplas,
+
+57
+00:04:31.079 --> 00:04:34.359
+que tá aqui os values, ó, isso aqui é muita coisa, muita coisa.
+
+58
+00:04:34.440 --> 00:04:38.440
+Se eu for digitar isso aqui, vai te entediar mais do que te ajudar em alguma coisa.
+
+59
+00:04:38.440 --> 00:04:41.959
+Nós temos o hook do PostgreSQL, nada novo,
+
+60
+00:04:41.959 --> 00:04:45.640
+e um insert into, né, e os valores todos, tá?
+
+61
+00:04:45.640 --> 00:04:48.760
+Então aí não tem nada novo do que tenha sido feito já.
+
+62
+00:04:48.760 --> 00:04:52.279
+Eu acho só que tem algum print aqui, não sei se tem algum print desnecessário,
+
+63
+00:04:52.279 --> 00:04:55.399
+é, tem um printzinho desnecessário aqui, e pronto.
+
+64
+00:04:55.399 --> 00:04:58.920
+Para finalizar, nós precisamos daquele arquivo SQL,
+
+65
+00:04:58.920 --> 00:05:01.640
+que eu vou pegar o nome dele aqui em flights,
+
+66
+00:05:01.720 --> 00:05:04.920
+que é esse arquivozinho aqui, vamos criar.
+
+67
+00:05:04.920 --> 00:05:07.399
+No final, depois de a gente fazer toda a execução,
+
+68
+00:05:07.399 --> 00:05:11.239
+eu vou querer fazer alguns comentários do que eu faria para melhorar
+
+69
+00:05:11.239 --> 00:05:13.640
+esse banco de dados final desse flights, tá?
+
+70
+00:05:13.640 --> 00:05:15.559
+Porque ele tá meio simplificado.
+
+71
+00:05:15.559 --> 00:05:19.399
+Ele tá muito parecido com o que a gente tinha no CSV e dava para melhorar,
+
+72
+00:05:19.399 --> 00:05:25.320
+mas ele teria que ter um estudo maior de como os dados se comportam nessa API, tá?
+
+73
+00:05:25.320 --> 00:05:26.920
+Eu vou mostrar isso já, já.
+
+74
+00:05:26.920 --> 00:05:30.600
+Basicamente, pessoal, um tabelão dos dados que eu vou pegar, né,
+
+75
+00:05:30.600 --> 00:05:33.399
+no transforme e depois no load, ó.
+
+76
+00:05:33.399 --> 00:05:36.839
+Todos esses dados aqui, tá? Um bocadinho de coisa.
+
+77
+00:05:36.839 --> 00:05:42.839
+E eu não fiz aquela manipulação de quando é none, fica vazio, tá?
+
+78
+00:05:42.839 --> 00:05:44.200
+Eu não fiz esses detalhes,
+
+79
+00:05:44.200 --> 00:05:47.399
+porque tem mais coisas para fazer aqui como a gente vai comentar já, já.
+
+80
+00:05:47.399 --> 00:05:52.760
+Bom, tendo tudo salvo, imagino que o flights agora não tem nenhum problema de importação,
+
+81
+00:05:52.760 --> 00:05:55.559
+né, tá? Todo mundo aqui, flights help.
+
+82
+00:05:55.640 --> 00:05:57.640
+Deixa eu ver se o nome do arquivo tá certo.
+
+83
+00:05:57.640 --> 00:06:02.119
+Flights help, eu acho que tá certo.
+
+84
+00:06:02.119 --> 00:06:05.640
+E vamos importar, só abrir outro terminal aqui.
+
+85
+00:06:05.640 --> 00:06:07.720
+Vamos importar para dentro do Airflow, tá?
+
+86
+00:06:07.720 --> 00:06:10.760
+Mas antes de a gente colocar para carregar,
+
+87
+00:06:10.760 --> 00:06:15.399
+só verificar uma coisa que eu acho que na hora que eu coloquei o código aqui,
+
+88
+00:06:15.399 --> 00:06:18.279
+eu não fiz a modificação que é,
+
+89
+00:06:18.279 --> 00:06:21.799
+na hora que a gente cria a tabela e carrega os dados na tabela,
+
+90
+00:06:21.799 --> 00:06:23.239
+ela tem que ser da mesma base de dados.
+
+91
+00:06:23.320 --> 00:06:25.079
+Aqui estão base de dados diferentes, ó.
+
+92
+00:06:25.079 --> 00:06:27.320
+Então tem que ser no SQLDB.
+
+93
+00:06:27.320 --> 00:06:28.279
+Então vamos salvar.
+
+94
+00:06:28.279 --> 00:06:32.200
+Vamos carregar no Airflow.
+
+95
+00:06:32.200 --> 00:06:33.079
+Carregou.
+
+96
+00:06:33.079 --> 00:06:37.000
+Vamos aqui clicar em DAGs e procurar por flights.
+
+97
+00:06:37.000 --> 00:06:39.880
+Apareceu aqui SQLDB, flights.
+
+98
+00:06:39.880 --> 00:06:46.040
+E eu tenho aqui create flights table, depois extract, depois transforma, depois load, tá?
+
+99
+00:06:46.040 --> 00:06:48.040
+Então vamos fazer a execução e ver o que acontece.
+
+100
+00:06:48.040 --> 00:06:49.880
+A execução vai demorar um pouquinho, tá?
+
+101
+00:06:49.880 --> 00:06:52.200
+Então vamos fazer a mágica da edição aí.
+
+102
+00:06:52.279 --> 00:06:56.440
+Bom, demorou um tempinho, mas ele completou com sucesso.
+
+103
+00:06:56.440 --> 00:07:00.119
+Vamos olhar agora usando o debiver se os dados realmente estão disponíveis.
+
+104
+00:07:00.760 --> 00:07:02.359
+Vou abrir aqui o debiver.
+
+105
+00:07:02.359 --> 00:07:08.839
+Vamos aqui na base de dados do aeroporto de Schipul, Databases, Schemas, Public Tables.
+
+106
+00:07:08.839 --> 00:07:10.839
+Apareceu aqui flights, tá?
+
+107
+00:07:10.839 --> 00:07:13.000
+Então a tabela está aqui, certo?
+
+108
+00:07:13.000 --> 00:07:14.839
+Agora vamos ver os dados que estão aqui.
+
+109
+00:07:15.480 --> 00:07:16.920
+Então vamos pegar aqui o editor.
+
+110
+00:07:16.920 --> 00:07:18.279
+Vou criar um novo.
+
+111
+00:07:18.279 --> 00:07:22.359
+Select asterisco from flights.
+
+112
+00:07:23.959 --> 00:07:25.000
+Vamos executar.
+
+113
+00:07:25.000 --> 00:07:26.040
+E os dados estão aí.
+
+114
+00:07:26.040 --> 00:07:27.880
+Então eu tenho alguns comentários para fazer.
+
+115
+00:07:27.880 --> 00:07:29.480
+Por exemplo, os nulos.
+
+116
+00:07:29.480 --> 00:07:35.160
+Isso aqui talvez fosse melhor colocar como strings vazias.
+
+117
+00:07:35.160 --> 00:07:39.720
+Coisas que têm listas como road, code share, flight states,
+
+118
+00:07:39.720 --> 00:07:44.359
+deveriam ser colocadas em tabelas auxiliares ligadas à tabela de flights, tá ok?
+
+119
+00:07:44.359 --> 00:07:48.359
+Então tem algumas coisas aqui para você fazer algum polimento.
+
+120
+00:07:48.359 --> 00:07:53.000
+E esse polimento significa modificar o SQL e modificar o código Python.
+
+121
+00:07:53.000 --> 00:07:58.040
+Mas isso também vem de uma conversa que você teria que ter com quem disponibiliza esses dados
+
+122
+00:07:58.040 --> 00:07:59.399
+ou quem vai utilizar os dados.
+
+123
+00:07:59.399 --> 00:08:02.040
+Que não é bem a função do engenheiro de dados.
+
+124
+00:08:02.040 --> 00:08:03.959
+O engenheiro de dados vai construir a infraestrutura.
+
+125
+00:08:03.959 --> 00:08:08.760
+Como eu construí aqui uma infraestrutura que agora o sujeito consegue acessar localmente,
+
+126
+00:08:08.760 --> 00:08:13.720
+tanto usando o debiver como usando qualquer outra linguagem de programação que ele quiser.
+
+127
+00:08:13.720 --> 00:08:18.279
+Basta ele apontar para local host, portas 5, 4, 3, 2.
+
+128
+00:08:18.279 --> 00:08:22.760
+Usuário Airflow, sem Airflow ele vai conseguir acessar esse banco de dados.
+
+129
+00:08:22.760 --> 00:08:25.480
+Então você tem que conversar com as pessoas que vão utilizar os dados.
+
+130
+00:08:25.480 --> 00:08:28.359
+Outra coisa interessante é o ID.
+
+131
+00:08:28.359 --> 00:08:34.200
+Ele significa, é um número que significa a identidade de cada linha.
+
+132
+00:08:34.200 --> 00:08:40.280
+Mas em termos de dados mesmo, quem me forneceu foi o aeroporto e o ID quem criou fui eu.
+
+133
+00:08:40.280 --> 00:08:44.119
+E eu não posso garantir que o ID seja a identificação exata dos dados.
+
+134
+00:08:44.119 --> 00:08:47.320
+Se eu fizer várias leituras, por exemplo, da base de dados.
+
+135
+00:08:47.320 --> 00:08:50.359
+Será que eu não vou criar linhas duplicadas?
+
+136
+00:08:50.359 --> 00:08:52.919
+Então o que é que é a identidade de um voo?
+
+137
+00:08:52.919 --> 00:08:57.320
+É o IATAMEN, é o IATASUB, é o IATAMEN com o IATASUB e a rota.
+
+138
+00:08:57.320 --> 00:09:01.239
+Então como é que eu crio uma chave, realmente uma chave primária,
+
+139
+00:09:01.239 --> 00:09:03.799
+que identifique unicamente um voo?
+
+140
+00:09:03.799 --> 00:09:08.440
+Aí você tem que conversar com alguém que te fornece esses dados ou vai utilizar os dados.
+
+141
+00:09:08.520 --> 00:09:10.520
+Porque aí possivelmente ele sabe isso daí.
+
+142
+00:09:10.520 --> 00:09:16.119
+Então isso aqui é uma primeira tentativa de um fluxo para você conseguir carregar dados do aeroporto do Skipul.
+
+143
+00:09:16.119 --> 00:09:22.039
+Aí a partir daqui, aí sim você faz um refino com quem vai utilizar esses dados e conversa e tal
+
+144
+00:09:22.039 --> 00:09:24.200
+para melhorar a situação toda, tá bom?
+
+145
+00:09:24.200 --> 00:09:28.679
+A gente já chegou num ponto em que a gente já tem todos os endpoints do aeroporto Skipul.
+
+146
+00:09:28.679 --> 00:09:31.799
+A gente já consegue pegar todos os dados que estão lá no aeroporto.
+
+147
+00:09:31.799 --> 00:09:36.440
+Só que a gente não tem o controle fino que seria, por exemplo,
+
+148
+00:09:36.440 --> 00:09:39.479
+se eu ficar sem internet por algum momento, teria como retentar?
+
+149
+00:09:39.479 --> 00:09:43.960
+Teria como tentar de novo? Tentar quantas vezes? E o delay entre tentativas?
+
+150
+00:09:43.960 --> 00:09:50.840
+Esse tipo de ferramenta só aparece no Airflow, a gente não consegue isso lá no Chrome, no ETL básico, tá?
+
+151
+00:09:50.840 --> 00:09:54.760
+Então a gente vai pegar um desses endpoints, possivelmente vai ser o Aircraft Types,
+
+152
+00:09:54.760 --> 00:09:59.880
+porque ele tem poucos dados e a gente não vai ter que esperar muito entre execuções.
+
+153
+00:10:00.000 --> 00:10:04.160
+E aí a mesma lógica pode ser aplicada aos outros endpoints se necessário, tá legal?
+
+154
+00:10:04.160 --> 00:10:07.080
+Então a gente fica por aqui nessa aula e até a próxima. Tchau, tchau!
+

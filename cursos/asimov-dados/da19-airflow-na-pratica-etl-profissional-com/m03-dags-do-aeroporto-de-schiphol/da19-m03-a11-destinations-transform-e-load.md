@@ -1,0 +1,47 @@
+---
+tipo: aula
+curso: "Analista de Dados"
+disciplina: "Airflow na prática: ETL profissional com containers no Docker Compose"
+modulo: "DAGS do Aeroporto de Schiphol"
+aula: 11
+titulo: "Destinations: Transform e Load"
+duracao: "09:29"
+status: transcrita
+conteudo_id: 69828
+video_id: "90562114-f259-4331-81bf-e0935d34575f"
+temas: []
+---
+
+# Destinations: Transform e Load
+
+[Analista de Dados](../../00-analista-de-dados.md) › [Airflow na prática: ETL profissional com containers no Docker Compose](../da19-airflow-na-pratica-etl-profissional-com.md) › [DAGS do Aeroporto de Schiphol](da19-m03-dags-do-aeroporto-de-schiphol.md)
+
+← [Destinations: Extract](../m03-dags-do-aeroporto-de-schiphol/da19-m03-a10-destinations-extract.md) · [Detalhes do Setup com Docker Compose](../m03-dags-do-aeroporto-de-schiphol/da19-m03-a12-detalhes-do-setup-com-docker-compose.md) →
+
+Material: <https://drive.google.com/drive/folders/1hOuKIIMroEWOcZDkQPx88vv60ptwtzTl?usp=sharing>
+
+## Transcrição
+
+**[00:00]** Olá, muito bem-vindos novamente a nossa aula. Nós já fizemos aqui para o endpoint Destinations, na nossa DAG aqui, desse endpoint, a criação da tabela e extração dos dados. O que está faltando? Para esse endpoint está faltando transformar os dados e salvar os dados em tabela. Então vamos fazer isso agora. Começar com a parte de transformação de dados. Então vamos criar um arquivo auxiliar Destinations underline help e aqui vamos fazer a transformação. A transformação vai se basear no que a gente tinha de transformação do lá no projeto base né o projeto base que era o ETL base. Então vai ser esse código que a gente vai utilizar com o código base. Vamos colocar aqui. Só que algumas coisas vão ter que mudar. Eu não recebo as páginas diretamente, eu recebo através do xcom.
+
+**[00:51]** Então vamos fazer essas mudanças. Vou colocar aqui o parâmetro TI, o runtime task instance, fazer a importação. Importação conhecida já. Já fiz outras vezes. As páginas elas vão vir de um xcom pool. Sendo que nós estamos fazendo o xcom pool da task extract, tá certo? Só que eu chamei aqui de pages, então vou continuar fazendo em inglês pages e aqui pages somente no singular. E essas páginas elas vão vir, se não me engano, como strings. Então vamos olhar aqui no Airflow, na execução, vamos aqui em DAGs, em Destinations, vamos ver a última execução o extract xcom. Está vindo como uma lista, né? Mas de strings. Se você olhar aqui tem o delimitador de strings, né? Que é a aspa duplas. Então a gente vai ter que transformar aquele mesmo esquema que a gente fez antes usando o JSON. Então vamos importar aqui logo o JSON e cada página aqui nós vamos usar o JSON para carregar um string, na forma de string, da própria página. Então essa pequena transformação aí. Bom, em teoria a coisa está praticamente pronta, só que eu vou querer fazer o seguinte ainda. É country, iata e city. Pode ser que algum desses campos venham vazio e eu não quero que ele venha como nu. Então vou fazer o seguinte, se vier nu, eu quero que ele se transforme em uma string vazia. Se vier nu, uma string vazia e se vier nu, uma string vazia. E no caso, tanto city quanto iata
+
+**[02:32]** quanto country, eu vou preferir que fique tudo letra maiúscula. Então vou forçar que todos sejam transformados em string, todos transformados em string e, opa aqui, str e eu consiga transformá-los para letra maiúscula. Obrigar todo mundo a ir para a letra maiúscula. Para normalizar os dados, vamos dizer que seja um requisito de quem vai ler esses dados, eles só querem as coisas em letra maiúscula. Bom, já conseguimos a rotina de transformação, só que nós temos que mudar a DAG lá no arquivo destinations. O transform vai ser um Python Operator, porque eu vou executar uma rotina Python. Então coloquei aqui o Python Operator e a rotina transform destinations. Então eu tenho que importar o transform destinations. Colocar aqui, transform destinations. Eu acho que eu não mudei o nome lá, acho que está transforma, é transformar. Então colocar aqui transform, transform destinations. Ah, não é desse arquivo, é do arquivo destinations, help, eu tenho que importar, transform destinations. Pronto, está aí.
+
+**[03:42]** E aqui eu tenho que finalmente importar o operador Python. Vamos aqui para cima para importar. A gente importou outras vezes. Vamos copiar aqui de outro arquivo. Bom, aí depois do extract, então vai ser o transform. Vamos ver se ele vai fazer a transformação. Lembrando que a transformação é bem simples, basicamente eliminar os nulos, colocar as coisas em letra maiúscula e do public name, a gente só vai pegar a parte de inglês. É bem simples a transformação. Ao contrário da flight, como a gente vai ver em outra aula, que vai ser bem mais complexo. Mas a gente já viu isso lá no curso de ETL básica, a gente só vai fazer a adaptação. Ok, vamos importar. Já está tudo salvo para o Airflow, com o comando Airflow DAG Rasterizer. Então vamos aqui, ele mudou de versão, apareceu o transform, está ligado ao extract e vamos executar. Os DAGs são bem simples, são lineares. Primeiro cria, depois extrai, depois transforma e salva. Não tem branch ou coisas mais complicadas.
+
+**[04:47]** O extract, como sempre, vai demorar um bocado. Então vou contar com a mágica da edição para essa coisa toda dar mais rápido. Bom, como você viu, demorou pra caramba. No caso meu, aqui demorou 10 minutos. Então vamos aqui para o transform, que é o que interessa. Vamos observar aqui o XCOM e ele realmente conseguiu extrair uma série de itens. A série do Destinations. Um monte de itens. Então agora a gente vai fazer a parte do load. Vamos lá. Destinations help e vamos fazer a parte do load. É quase igual à função que a gente tinha para Airlines. Então vou praticamente colocar aqui e explicar. Load Destinations. A gente precisa de um TI, é claro, para fazer o pull do transform, da task transform. Vai pegar os dados.
+
+**[05:42]** Aqui é uma verificação simples para verificar se tem linha, se não log essa mensagem ou você pode fazer um exception. Provavelmente exception é a melhor ideia, mas eu estou colocando as duas aqui. Essa validação eu não vou colocar, que é CNAME as NONE. Então para cada linha eu vou criando uma lista de valores que são um formato dupla, que depois vão ser inseridos aqui nas últimas linhas com o hook do Postgres. O que está faltando aqui são só as importações. A gente já fez outras vezes. Então basicamente era o Postgres hook. Estava faltando o Execute Values, que vai executar a nossa query e o exception que eu coloquei aqui como uma coisa opcional, que você pode utilizar ou colocar logs. Bom, a partir daqui eu preciso executar essa rotina lá dentro da DAG. Eu vou roubar isso aqui do Airlines.
+
+**[06:34]** Ele tem bem aqui o load, só que eu vou mudar algumas coisas. Ao invés de ser load airline vai ser load Destinations. Certo? Aqui é load, a conexão é a mesma com a base de dados. Está tudo ok. Vamos colocar aqui load depois da transformação e vamos importar essa rotina load que vem lá do Help e do Destinations. Ok, imagino que vai dar certo. Vamos lá, então, carregar. Já salvei tudo. No Airflow já apareceu aqui o load. Vamos executar a DAG. DAG, DAG, toda vez eu mudo a pronúncia. E vai demorar um bocado, tá? Então vamos fazer aqui uma mágica da edição porque o Extract vai demorar um bom tempo.
+
+**[07:20]** Bom, a execução terminou. Como você viu, demora em torno de 10 minutos. O Extract, o Transform e o Load é bem rápido. E vamos aqui ver se os dados foram realmente salvos na tabela de Destinations aqui usando o Debriever. Então aqui está a magia de dados do aeroporto, né? E está aqui a nossa tabela de Destinations. Então ela está aqui. Vamos fazer uma query nela. Então vou colocar SELECT asterisco FROM DESTINATIONS. Vamos executar. E apareceu. Está aqui o nome, country, city e ata. Então a gente tem algumas coisas para melhorar aqui, né? Por exemplo, tem o city vindo com none. Tem que ter uma investigação aqui para saber por que está vindo esse none. Sendo que nos outros, o airlines, por exemplo, estava vindo vazio, né?
+
+**[08:10]** Estava vendo aquela conversão. Então deve estar vindo um dado de alguma outra forma ou tem algum outro problema. Também tem a questão de eu não saber se eu posso fazer duplicidade de dados aqui. Aí eu teria que conversar com alguém que é especialista nos dados do aeroporto. E não sei se eu posso repetir esses dados para a pessoa que vai utilizar esses dados. Então tem uma série de refinos para serem feitos. E isso vai de tentativa, erro, você olhar os dados com calma, mexer na tabela SQL, mexer no transform para melhorar um pouco. E é claro, vai depender muito como é que vai ser o uso desses dados, né? Pelo pessoal do machine learning ou do data science. Na próxima aula, nós vamos dar uma olhada rápida no setup para depois pular para o último endpoint. E em seguida eu vou querer fazer com vocês é pegar o endpoint que tem menos dados, que é o que ele executa mais rápido, e fazer modificações. Como, por exemplo, retentativas ou verificação de erros, né? Quando é que acontece erros e coisas do tipo, tá bom?
+
+**[09:20]** Ou seja, configurações um pouquinho mais avançadas do Airflow. Vai ser interessante um endpoint que não demora tanto quanto esse daqui. Então a gente fica por aqui e até a próxima aula. Tchau, tchau!
+
+---
+
+← [Destinations: Extract](../m03-dags-do-aeroporto-de-schiphol/da19-m03-a10-destinations-extract.md) · [Detalhes do Setup com Docker Compose](../m03-dags-do-aeroporto-de-schiphol/da19-m03-a12-detalhes-do-setup-com-docker-compose.md) →

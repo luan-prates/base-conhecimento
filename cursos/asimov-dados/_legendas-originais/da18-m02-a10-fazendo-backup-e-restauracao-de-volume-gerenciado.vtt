@@ -1,0 +1,546 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:08.700
+Olá, tudo bem? Bem-vindos novamente a nossa aula sobre docker. E agora vamos falar sobre backup e restauração de volumes gerenciados pelo docker.
+
+2
+00:00:08.700 --> 00:00:17.700
+A primeira coisa que eu vou verificar aqui no terminal é se existe algum volume, para que eu não crie um volume com o mesmo nome.
+
+3
+00:00:17.700 --> 00:00:22.000
+Ok, não tem nenhum volume, então não vai ter risco de conflito de nomes de volumes.
+
+4
+00:00:22.000 --> 00:00:36.000
+Então agora vamos criar o volume, então docker volume create meu volume, então eu crio agora um volume gerenciado pelo docker, ele está vazio.
+
+5
+00:00:36.000 --> 00:00:42.500
+Então docker volume ls, está aqui listando o volume local nessa máquina, ok.
+
+6
+00:00:42.500 --> 00:00:58.500
+Agora eu vou rodar um container docker1-dit-name, para dizer o nome do container, vai ser container com volume, o nome dele.
+
+7
+00:00:58.500 --> 00:01:13.500
+A imagem utilizada vai ser o alpine-linux e o comando que eu quero que execute vai ser tail-f-dev-null, só falta montar aqui o volume.
+
+8
+00:01:13.500 --> 00:01:28.500
+Então eu vou colocar aqui "-v", o nome do volume que é meu volume, dois pontos, e eu vou querer que o volume seja montado na pasta barra data, dentro do container, quando o container executar.
+
+9
+00:01:28.500 --> 00:01:39.500
+Tem uma coisa que eu costumo fazer, que é meio redundante, mas é mania mesmo, esse docker run com "-dit", o it na verdade não é necessário nesse caso específico.
+
+10
+00:01:39.500 --> 00:01:51.500
+Quando é que ele é necessário? Quando eu não coloco, por exemplo, o tail-f-dev-null, que é para paralisar o container, para ele ficar esperando eu executar comandos dentro dele.
+
+11
+00:01:51.500 --> 00:02:02.500
+Por que? Porque o alpine, por exemplo, ele executa o shell sh, por padrão, e se eu não ativar um terminal, que é o t, e deixar no modo interativo, que é o i, ele vai sair do terminal.
+
+12
+00:02:02.500 --> 00:02:05.500
+Então eu vou executar o container e ele vai sair ao mesmo tempo.
+
+13
+00:02:05.500 --> 00:02:09.500
+Então você bota o "-it", para ele pegar o sh e deixar no modo interativo.
+
+14
+00:02:09.500 --> 00:02:13.500
+Aí ele fica lá em background, por causa do parâmetro d.
+
+15
+00:02:13.500 --> 00:02:23.500
+Mas com o tail-f-dev-null não é necessário, porque eu estou dizendo que eu não quero que o bash, ou o sh na verdade, o shell sh, execute.
+
+16
+00:02:23.500 --> 00:02:26.500
+Então eu posso tirar o "-it", ou o it somente.
+
+17
+00:02:26.500 --> 00:02:39.500
+Então isso é uma coisa meio redundante, mas é tão costumeiro eu utilizar o "-it", porque a maioria dos containers que você vai procurar, eles iniciam um bash ou o sh, que eu acabo colocando.
+
+18
+00:02:39.500 --> 00:02:45.500
+Então, ele executou, se colocasse o "-it", não ia fazer mal nenhum, era só uma redundância.
+
+19
+00:02:45.500 --> 00:02:51.500
+Vamos olhar esse container rodando, com o dock-aps, ele está rodando, então ele está funcionando.
+
+20
+00:02:51.500 --> 00:02:55.500
+O comando que está executando, como eu disse, não está sendo o sh, o shell, está sendo o tail.
+
+21
+00:02:55.500 --> 00:03:04.500
+Então, o volume que eu criei aqui, com o docker volume create, ele foi montado dentro do container na pasta data, barra data.
+
+22
+00:03:04.500 --> 00:03:10.500
+Então eu vou fazer um docker exec, agora para entrar no container e colocar dados dentro dessa pasta.
+
+23
+00:03:10.500 --> 00:03:20.500
+Então eu vou fazer um docker exec, esse vai ser o "-it", mesmo o necessário, com o nome do container, container com volume, container com volume.
+
+24
+00:03:20.500 --> 00:03:26.500
+Porque eu vou executar um shell, se eu não deixar ele interativo e reservar um terminal para ele, ele vai sair.
+
+25
+00:03:26.500 --> 00:03:33.500
+Então, ok, eu estou dentro do terminal, dentro do container, o shell sh dentro do container.
+
+26
+00:03:33.500 --> 00:03:43.500
+Aqui os processos que estão rodando, o tail dentro do container, já esperava, o sh que eu estou utilizando agora e o ps, porque eu executei ele e ele viu que ele mesmo estava executando.
+
+27
+00:03:43.500 --> 00:03:58.500
+E os diretórios lá no diretório barra, eu tenho o data e esse data ele não tem nenhum dado ainda, se eu olhar aqui ls barra data, botar "-l", ele está tudo, ele não tem nada, não tem nenhum dado.
+
+28
+00:03:58.500 --> 00:04:09.500
+Então eu não tenho um editor disponível agora, se eu for olhar aqui no diretório barra bin, eu acho que não tem nenhum editor aqui, pelo menos numa passagem de vista rápida.
+
+29
+00:04:09.500 --> 00:04:19.500
+Então eu vou utilizar algum comando que possa criar um arquivo e modificar um arquivo dentro do diretório data, para eu persistir esses dados dentro do volume, meu volume.
+
+30
+00:04:19.500 --> 00:04:33.500
+Então para isso eu vou usar o comando eixo, se eu botar assim, por exemplo, eixo hola, melhor, azimuth, vai aparecer na tela azimuth.
+
+31
+00:04:33.500 --> 00:04:43.500
+Então se eu colocar o sinal de maior, eu posso desviar o que sairia na tela, ou seja, a saída padrão std alt e colocar dentro de um arquivo.
+
+32
+00:04:43.500 --> 00:04:55.500
+Então eu posso colocar, por exemplo, no arquivo data teste.txt e se eu for olhar o conteúdo agora desse arquivo, está escrito lá azimuth.
+
+33
+00:04:55.500 --> 00:05:04.500
+Então eu vou colar um texto agora um pouco maior, mais interessante. Então vai ser eixo, este é um teste de backup, de restauração do volume no docker.
+
+34
+00:05:04.500 --> 00:05:13.500
+Então está aqui o arquivo, ele vai sobrescrever o arquivo que tem azimuth, vai apagar o que tinha e vai botar esse texto que está entre aspas.
+
+35
+00:05:13.500 --> 00:05:21.500
+Ok, agora eu tenho dentro de data teste, eu tenho esse texto aí longo, tá certo?
+
+36
+00:05:21.500 --> 00:05:27.500
+Esse texto longo ele vai persistir se eu sair do container. Então eu vou fazer isso agora, eu vou sair do container.
+
+37
+00:05:27.500 --> 00:05:32.500
+Primeiro eu saio do exec, mas o container ainda está executando.
+
+38
+00:05:32.500 --> 00:05:46.500
+Então agora eu vou fazer o que? Eu vou fazer o container parar, posso fazer ele parar, docker stop o nome do container, ele vai parar o container.
+
+39
+00:05:46.500 --> 00:05:53.500
+Pronto, o container parou. Eu posso até remover o container, docker rm container com o volume.
+
+40
+00:05:53.500 --> 00:05:59.500
+Se eu quisesse remover e parar ao mesmo tempo, era só ter feito rm menos f, ele faria as duas coisas ao mesmo tempo.
+
+41
+00:05:59.500 --> 00:06:05.500
+Ok, então eu não tenho container nem na lista de containers parados. Acabou, não tem mais nada.
+
+42
+00:06:05.500 --> 00:06:11.500
+Mesmo com o container sendo removido, ou seja, eu estou extrapolando, até porque o container já tinha parado.
+
+43
+00:06:11.500 --> 00:06:15.500
+Então eu vou demonstrar agora como os dados estão persistentes.
+
+44
+00:06:15.500 --> 00:06:22.500
+Para isso eu vou fazer o seguinte comando, docker run, eu vou montar o volume, meu volume em data novamente, no mesmo diretório,
+
+45
+00:06:22.500 --> 00:06:28.500
+interno ao volume, desculpe, interno ao container, o data é montado no container.
+
+46
+00:06:28.500 --> 00:06:31.500
+O volume é montado no diretório data do container.
+
+47
+00:06:31.500 --> 00:06:38.500
+Eu vou remover o container para não precisar dar nome a ele, vai ser novamente com alpine e o comando que eu vou fazer vai ser o cat
+
+48
+00:06:38.500 --> 00:06:42.500
+e mostrar os dados que estão dentro do diretório montado no container.
+
+49
+00:06:42.500 --> 00:06:44.500
+Esse diretório tem dados que estão dentro do volume.
+
+50
+00:06:44.500 --> 00:06:49.500
+Assim que eu fizer esse comando, o container vai sair porque o comando cat vai executar e terminar.
+
+51
+00:06:49.500 --> 00:06:54.500
+Lembre-se, o container isola somente um processo, no caso vai ser o comando cat.
+
+52
+00:06:54.500 --> 00:06:56.500
+E está aí os dados do container.
+
+53
+00:06:56.500 --> 00:07:01.500
+Eles estão salvos dentro do volume.
+
+54
+00:07:01.500 --> 00:07:08.500
+Então mesmo o container tendo sido removido e esse container tendo saído também, ele não está executando.
+
+55
+00:07:08.500 --> 00:07:11.500
+Ele não foi removido.
+
+56
+00:07:11.500 --> 00:07:15.500
+Ah, sim, foi removido por causa do ARM e não está executando.
+
+57
+00:07:15.500 --> 00:07:20.500
+Então nem o container que tem esse volume, mas mesmo assim os volumes estão persistindo.
+
+58
+00:07:20.500 --> 00:07:24.500
+Então para fazer agora o backup do volume, eu vou colocar o seguinte comando.
+
+59
+00:07:24.500 --> 00:07:26.500
+É um comando bem longo e eu vou comentá-lo.
+
+60
+00:07:26.500 --> 00:07:29.500
+Vai ser o docker run, normalmente, como a gente faz.
+
+61
+00:07:29.500 --> 00:07:34.500
+O rm garante que o container vai ser removido assim que ele executar.
+
+62
+00:07:34.500 --> 00:07:39.500
+E aí eu vou montar o tal do meu volume na pasta volume, na pasta barra volume.
+
+63
+00:07:39.500 --> 00:07:49.500
+E o diretório atual da minha máquina, no host, eu vou montar no diretório backup dentro do container.
+
+64
+00:07:49.500 --> 00:07:53.500
+Vai ser então um par de diretórios dentro do container.
+
+65
+00:07:53.500 --> 00:07:58.500
+O barra volume que vai ter o volume, os dados do volume, no caso aquele arquivo de texto.
+
+66
+00:07:58.500 --> 00:08:04.500
+E o barra backup que vai ser onde eu vou salvar o meu backup dentro do container.
+
+67
+00:08:04.500 --> 00:08:10.500
+Só que esse barra backup, ele também é um reflexo do diretório atual que eu estou na máquina.
+
+68
+00:08:10.500 --> 00:08:12.500
+Esse pwd quer dizer isso.
+
+69
+00:08:12.500 --> 00:08:18.500
+Aí logo depois eu faço o comando de compactação, comando tar, que cria esse arquivo,
+
+70
+00:08:18.500 --> 00:08:20.500
+utilizando o conteúdo do volume.
+
+71
+00:08:20.500 --> 00:08:26.500
+Aí o arquivo é o meu volume backup tar, que vai ser salvo dentro de backup.
+
+72
+00:08:26.500 --> 00:08:29.500
+No caso vai refletir a pasta atual que eu estou.
+
+73
+00:08:29.500 --> 00:08:30.500
+Vamos executar.
+
+74
+00:08:30.500 --> 00:08:32.500
+Aí eu vou olhar agora na pasta atual.
+
+75
+00:08:32.500 --> 00:08:35.500
+Apareceu aqui o meu volume backup.
+
+76
+00:08:35.500 --> 00:08:38.500
+Eu vou remover ele porque eu não tenho certeza se eu já tinha feito backup antes.
+
+77
+00:08:38.500 --> 00:08:41.500
+Eu vou remover e vou executar de novo.
+
+78
+00:08:41.500 --> 00:08:46.500
+Aí eu vou fazer um sudo porque acabou mexendo em alguma coisa de permissão,
+
+79
+00:08:46.500 --> 00:08:48.500
+de leitura e de escrita.
+
+80
+00:08:48.500 --> 00:08:50.500
+Então eu vou apagar na marra.
+
+81
+00:08:50.500 --> 00:08:51.500
+Vamos lá de novo.
+
+82
+00:08:51.500 --> 00:08:53.500
+Vou executar mais uma vez.
+
+83
+00:08:53.500 --> 00:08:54.500
+É realmente.
+
+84
+00:08:54.500 --> 00:08:56.500
+Foi criado agora.
+
+85
+00:08:56.500 --> 00:08:58.500
+E vamos olhar esse volume.
+
+86
+00:08:58.500 --> 00:09:00.500
+Aí tem um teste.txt.
+
+87
+00:09:00.500 --> 00:09:02.500
+Eu vou extrair bem aqui.
+
+88
+00:09:02.500 --> 00:09:04.500
+Copiar aqui.
+
+89
+00:09:05.500 --> 00:09:07.500
+E está aqui o arquivo.
+
+90
+00:09:07.500 --> 00:09:12.500
+Este é um teste de backup e extração do volume docker como a gente queria.
+
+91
+00:09:12.500 --> 00:09:16.500
+Então ele fez o backup do volume.
+
+92
+00:09:16.500 --> 00:09:19.500
+Não tem nenhum container executando.
+
+93
+00:09:20.500 --> 00:09:23.500
+E não tem nenhum container instalado.
+
+94
+00:09:23.500 --> 00:09:25.500
+Agora a gente vai fazer o seguinte.
+
+95
+00:09:25.500 --> 00:09:27.500
+A gente vai fazer o processo de remoção do volume
+
+96
+00:09:27.500 --> 00:09:30.500
+e depois de restauração dos dados que a gente fez o backup.
+
+97
+00:09:30.500 --> 00:09:33.500
+A remoção do volume é com algum comando do volume.
+
+98
+00:09:33.500 --> 00:09:35.500
+A gente vai pedir ajuda aqui, o help dele.
+
+99
+00:09:35.500 --> 00:09:37.500
+Se não me engano o comando é rm.
+
+100
+00:09:37.500 --> 00:09:38.500
+Está aqui, rm.
+
+101
+00:09:38.500 --> 00:09:44.500
+Então vai ser docker, volume, rm, meu volume.
+
+102
+00:09:45.500 --> 00:09:47.500
+Eu já removi todos os containers.
+
+103
+00:09:47.500 --> 00:09:52.500
+Para garantir que não há nenhum tipo de persistência escondida.
+
+104
+00:09:52.500 --> 00:09:56.500
+Ok. Então se eu fizer docker, volume, ls.
+
+105
+00:09:56.500 --> 00:09:57.500
+Foi embora.
+
+106
+00:09:57.500 --> 00:09:59.500
+E agora eu vou fazer o processo de restauração do volume.
+
+107
+00:10:00.000 --> 00:10:10.000
+Para isso eu vou criar um outro volume com um nome diferente até. Vou botar docker volume create com um tal de meu volume restaurado.
+
+108
+00:10:10.000 --> 00:10:20.000
+Então ele criou esse volume, que é o único presente na máquina. E agora eu vou fazer o processo de restauração.
+
+109
+00:10:20.000 --> 00:10:24.000
+O processo de restauração é com esse comando muito longo. Vou fazer aqui o comentário.
+
+110
+00:10:24.000 --> 00:10:30.000
+O docker run rm, você já sabe, vai rodar o container e vai ser removido logo depois.
+
+111
+00:10:30.000 --> 00:10:38.000
+O "-v", esse primeiro, está montando o volume que eu acabei de criar, que foi o meu volume restaurado, na pasta barra volume dentro do container.
+
+112
+00:10:38.000 --> 00:10:49.000
+E esse outro volume é o equivalente com o que a gente tinha feito há pouco. Montar o diretório atual, que a gente está, no host, na pasta barra backup do container.
+
+113
+00:10:49.000 --> 00:10:55.000
+É interessante que são dois tipos de volume que a gente está trabalhando aqui nesse comando, como no comando que a gente fez agora há pouco.
+
+114
+00:10:55.000 --> 00:11:07.000
+Essa primeira parte do comando é um volume gerenciado pelo docker e a segunda parte é um bind, é um volume que está ligando uma pasta do host com o do container.
+
+115
+00:11:07.000 --> 00:11:21.000
+E aí eu uso o alpine normal e faço esse comando taxzf para descompactar o arquivo meuvolumebackup.tar, que está no host e por consequência está na pasta backup do container,
+
+116
+00:11:21.000 --> 00:11:32.000
+porque a gente fez essa montagem aqui de volume. E a gente vai descompactá-lo na pasta barra volume, que é exatamente a pasta que está associada ao volume gerenciado pelo docker.
+
+117
+00:11:32.000 --> 00:11:44.000
+Vamos fazer isso. É instantâneo, não doeu nada, foi bem rapidinho. Não tem nenhum container rodando, mas a gente tem o nosso volume lá.
+
+118
+00:11:44.000 --> 00:11:57.000
+Agora basta a gente ver se o conteúdo do volume corresponde ao conteúdo do volume anterior. Se o meu volume é restaurado, ele é compatível com o conteúdo do meu volume.
+
+119
+00:11:57.000 --> 00:12:04.000
+Vamos ver isso agora. Novamente, a gente vai fazer um comando muito parecido que a gente tinha feito antes com o cat.
+
+120
+00:12:04.000 --> 00:12:11.000
+docker run rm, você já sabe o que é. E o meu volume restaurado é o volume gerenciado pelo container, que vai ser montado dentro do container.
+
+121
+00:12:11.000 --> 00:12:18.000
+Desculpa, meu volume restaurado é o volume gerenciado pelo docker, que vai ser montado no container, na pasta barra data.
+
+122
+00:12:18.000 --> 00:12:24.000
+Vai executar isso no alpine e a gente vai ver o conteúdo nessa pasta data do tal arquivo teste.txt que tem que estar lá.
+
+123
+00:12:24.000 --> 00:12:29.000
+Porque se a gente fez a restauração do backup corretamente, tem que estar lá. Vamos ver se o texto aparece.
+
+124
+00:12:29.000 --> 00:12:41.000
+Ok, apareceu. Então, o que a gente conclui aqui nessa aula? A gente conclui todo o ciclo de criação de volume, de colocar dados nesse volume em um container,
+
+125
+00:12:41.000 --> 00:12:49.000
+que é um volume gerenciado pelo docker. Então, eu fiz isso em um container. Em outro container, a gente conseguiu acessar os dados desse volume.
+
+126
+00:12:49.000 --> 00:12:55.000
+Então, o volume gerenciado pelo docker, ele é interessante quando mais de um container vai acessar esse volume.
+
+127
+00:12:55.000 --> 00:13:02.000
+E a gente conseguiu fazer o backup e a restauração desse volume. E a gente conseguiu mostrar que realmente foi feito o backup e a restauração com sucesso.
+
+128
+00:13:02.000 --> 00:13:08.000
+Isso é muito importante porque quando você for trabalhar com bancos de dados ou coisas mais avançadas,
+
+129
+00:13:08.000 --> 00:13:14.000
+você vai precisar ficar fazendo o backup de vez em quando dos seus dados que vão estar montados em algum tipo de volume.
+
+130
+00:13:14.000 --> 00:13:23.000
+Pode ser um volume do tipo bind, que é ligado a uma pasta do host, que aí você não precisaria necessariamente desses comandos chamando o container
+
+131
+00:13:23.000 --> 00:13:26.000
+para acessar esse volume, porque vai estar numa pasta montada pelo host.
+
+132
+00:13:26.000 --> 00:13:33.000
+Ou pode ser um volume que pode estar sendo compartilhado em mais de um container, porque é um volume gerenciado pelo docker.
+
+133
+00:13:33.000 --> 00:13:38.000
+Então, você vai ter que saber fazer essas duas coisas, duas maneiras de fazer o backup e restauração.
+
+134
+00:13:38.000 --> 00:13:46.000
+O com bind é fácil porque é tudo dentro do host, você pode usar qualquer aplicativo do host, mas o volume gerenciado pelo docker,
+
+135
+00:13:46.000 --> 00:13:54.000
+aí você tem que usar comandos que chame o container, faça o backup, chame o container e faça a restauração.
+
+136
+00:13:54.000 --> 00:13:58.000
+Então, nos vemos na próxima aula. Tchau, tchau.
+

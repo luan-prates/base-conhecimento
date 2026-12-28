@@ -1,0 +1,498 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.040
+Então, antes de ir para o código, eu só quero recapitular com vocês o que a gente vai fazer.
+
+2
+00:00:04.160 --> 00:00:08.040
+Então, da última aula, a equação que a gente vai aplicar para o gradient descent vai ser
+
+3
+00:00:08.360 --> 00:00:12.160
+o próximo θ vai ser igual ao θ menos um eta.
+
+4
+00:00:12.240 --> 00:00:13.960
+Eu acho que eu coloquei errado na última aula.
+
+5
+00:00:14.040 --> 00:00:17.700
+Eu quero substituir a minha taxa de aprendizado vezes o meu gradiente
+
+6
+00:00:18.000 --> 00:00:19.200
+da função custo.
+
+7
+00:00:19.560 --> 00:00:23.340
+No futuro, vocês vão perceber que o conceito do gradient descent é o mesmo,
+
+8
+00:00:23.400 --> 00:00:25.000
+mas o custo vai sendo alterado.
+
+9
+00:00:25.500 --> 00:00:27.840
+Então, neste caso em específico,
+
+10
+00:00:28.240 --> 00:00:31.440
+para calcular as derivadas parciais desse modelo,
+
+11
+00:00:31.640 --> 00:00:35.000
+a gente consegue uma solução analítica que ela deriva,
+
+12
+00:00:35.080 --> 00:00:38.480
+a gente pega aquela equação do custo e faz a derivada
+
+13
+00:00:39.240 --> 00:00:42.200
+parcial aqui, e a gente chega nessa equaçãozinha aqui,
+
+14
+00:00:42.280 --> 00:00:44.240
+que é ela que eu vou utilizar no nosso código.
+
+15
+00:00:44.940 --> 00:00:47.840
+E por que a gente tem menos um eta vezes a taxa de aprendizado?
+
+16
+00:00:47.900 --> 00:00:50.800
+Porque se eu perceber que, por exemplo,
+
+17
+00:00:50.880 --> 00:00:54.000
+neste caso em específico aqui, o meu θ1,
+
+18
+00:00:54.400 --> 00:00:59.000
+se ele tem uma derivada negativa em relação a esse ponto,
+
+19
+00:00:59.160 --> 00:01:01.360
+por exemplo, aqui a derivada dele seria zero.
+
+20
+00:01:01.640 --> 00:01:05.640
+Ou seja, se eu aumento ele, o valor do custo reduz.
+
+21
+00:01:06.040 --> 00:01:07.240
+Então, o que eu quero fazer?
+
+22
+00:01:07.300 --> 00:01:10.060
+Eu quero inverter essa relação, porque reparem,
+
+23
+00:01:10.300 --> 00:01:13.760
+aqui, incrementos positivos geram uma queda nesse valor.
+
+24
+00:01:13.840 --> 00:01:16.160
+Se eu cresço aqui, eu subtraio aqui.
+
+25
+00:01:16.600 --> 00:01:18.640
+Por isso que eu tenho essa inversão aqui.
+
+26
+00:01:18.700 --> 00:01:21.960
+Eu quero substituir o gradiente para atualizar e fazer com que,
+
+27
+00:01:21.960 --> 00:01:24.420
+se eu tiver derivada negativa,
+
+28
+00:01:24.500 --> 00:01:27.720
+eu quero aumentar o meu valor, o menos com menos aqui.
+
+29
+00:01:28.320 --> 00:01:31.060
+E essa vai ser a equaçãozinha que a gente vai utilizar
+
+30
+00:01:31.120 --> 00:01:34.120
+para calcular o gradiente do meu custo.
+
+31
+00:01:34.200 --> 00:01:38.520
+É 2 sobre M vezes X transposto, que é o nosso conjunto de dados,
+
+32
+00:01:38.600 --> 00:01:40.660
+vezes X normal vezes o θ,
+
+33
+00:01:41.160 --> 00:01:44.760
+θ atual, no caso, menos Y.
+
+34
+00:01:45.160 --> 00:01:46.960
+Então, vamos para o código agora fazer isso.
+
+35
+00:01:47.020 --> 00:01:49.760
+Então, aqui eu tenho o nosso conjunto de dados de antes,
+
+36
+00:01:49.760 --> 00:01:52.160
+eu vou colocar, vou criar algumas linhas embaixo,
+
+37
+00:01:52.920 --> 00:01:55.160
+vou colocar eta igual a 0.1,
+
+38
+00:01:55.720 --> 00:02:00.960
+e eu vou dizer que nIterations vai ser igual a 10.
+
+39
+00:02:01.020 --> 00:02:03.320
+Eu vou fazer 10 iterações nesse processo.
+
+40
+00:02:03.660 --> 00:02:07.260
+E eu tenho 100 dados para serem calculados.
+
+41
+00:02:07.600 --> 00:02:10.360
+Vamos começar aqui inicializando um θ aleatório.
+
+42
+00:02:10.420 --> 00:02:12.760
+Eu vou utilizar um numpy.random,
+
+43
+00:02:13.560 --> 00:02:17.260
+.random normal, e eu quero um vetor de 2 por 1.
+
+44
+00:02:17.560 --> 00:02:19.960
+Eu vou até executar isso aqui e mostrar para vocês
+
+45
+00:02:20.020 --> 00:02:25.460
+que a gente tem aqui o θ0 e o θ1 aqui iniciados aleatoriamente.
+
+46
+00:02:25.820 --> 00:02:27.360
+Sempre que eu executar esse código,
+
+47
+00:02:27.420 --> 00:02:30.820
+a gente vai ter valores diferentes e a nossa curva inicial,
+
+48
+00:02:30.900 --> 00:02:32.860
+que lembrem, é um chute que a gente dá,
+
+49
+00:02:33.360 --> 00:02:35.160
+ela vai estar em pontos diferentes.
+
+50
+00:02:35.400 --> 00:02:39.360
+E aqui eu vou criar uma figure com PLT.subplots,
+
+51
+00:02:39.660 --> 00:02:42.900
+onde eu vou mostrando para vocês os dados e as curvas,
+
+52
+00:02:42.960 --> 00:02:46.000
+como elas vão ficando dentro de cada iteração.
+
+53
+00:02:46.060 --> 00:02:47.560
+Então, cada vez que eu for atualizando,
+
+54
+00:02:47.640 --> 00:02:50.340
+vocês vão ver que a nossa curva vai ficando cada vez melhor.
+
+55
+00:02:50.600 --> 00:02:55.240
+E eu vou começar plotando o x e o y que a gente já tinha anteriormente.
+
+56
+00:02:55.300 --> 00:02:57.740
+Então, a gente tem aqui a nossa mesma curva de antes,
+
+57
+00:02:58.040 --> 00:03:01.740
+só que nesse caso, em vez de chegar na solução final direto,
+
+58
+00:03:02.100 --> 00:03:03.140
+eu vou começar rodando.
+
+59
+00:03:03.200 --> 00:03:08.500
+Para cada iteração no espectro nIterations,
+
+60
+00:03:08.740 --> 00:03:11.200
+eu vou fazer o seguinte, eu vou calcular os gradientes,
+
+61
+00:03:11.600 --> 00:03:15.500
+que vão ser 2 sobre m, vezes xb,
+
+62
+00:03:15.560 --> 00:03:17.500
+que é aquele vetor x modificado,
+
+63
+00:03:17.560 --> 00:03:21.600
+comportando o nosso número 1,
+
+64
+00:03:21.660 --> 00:03:24.040
+para que ele consiga encontrar um parâmetro adequado
+
+65
+00:03:24.100 --> 00:03:27.240
+para o nosso θ0, ponto transposto, ponto dot,
+
+66
+00:03:27.300 --> 00:03:33.100
+fazer uma multiplicação vetorial aqui, xb, ponto dot, θ.
+
+67
+00:03:33.340 --> 00:03:34.800
+E aqui eu vou substituir de y.
+
+68
+00:03:34.860 --> 00:03:36.640
+Então, esse aqui é o cálculo do gradiente.
+
+69
+00:03:36.700 --> 00:03:37.940
+E o que a gente faz aqui?
+
+70
+00:03:38.000 --> 00:03:41.780
+A gente faz que o nosso θ vai ser igual ao nosso próprio θ,
+
+71
+00:03:42.040 --> 00:03:45.180
+menos o eta vezes os gradientes.
+
+72
+00:03:45.500 --> 00:03:47.280
+E eu quero plotar,
+
+73
+00:03:47.680 --> 00:03:49.440
+vamos colocar aqui a x.plot,
+
+74
+00:03:49.500 --> 00:03:53.140
+para cada iteração eu quero plotar como está ficando esse nosso gráfico.
+
+75
+00:03:53.380 --> 00:03:54.740
+Então, para isso eu vou plotar o x,
+
+76
+00:03:54.800 --> 00:03:57.380
+e eu preciso calcular aqui agora o que seria um y.
+
+77
+00:03:57.540 --> 00:03:58.940
+No caso, um y chapéu,
+
+78
+00:03:59.000 --> 00:04:02.340
+que é a nossa estimativa neste momento da iteração.
+
+79
+00:04:02.640 --> 00:04:03.640
+Como que a gente faz isso?
+
+80
+00:04:03.700 --> 00:04:06.840
+Eu faço um θ, pego o primeiro parâmetro, θ0,
+
+81
+00:04:07.140 --> 00:04:09.840
+e aí eu somo com x vezes o θ1.
+
+82
+00:04:10.380 --> 00:04:12.580
+E aqui eu vou plotar y chapéu.
+
+83
+00:04:13.200 --> 00:04:16.280
+Eu vou fazer um alfa de 0,3,
+
+84
+00:04:16.340 --> 00:04:19.800
+mas eu vou incrementar esse 0,3
+
+85
+00:04:19.880 --> 00:04:23.040
+com a iteração dividido por todas as iterações.
+
+86
+00:04:23.280 --> 00:04:25.740
+Então, a gente vai aumentando esse valor aqui.
+
+87
+00:04:25.800 --> 00:04:28.400
+Ele começa baixinho e vai ficando cada vez mais escuro,
+
+88
+00:04:28.840 --> 00:04:31.580
+para que eu consiga visualizar no final um gráfico
+
+89
+00:04:31.640 --> 00:04:34.840
+aumentando a opacidade à medida que a minha iteração for caminhando.
+
+90
+00:04:35.380 --> 00:04:38.140
+E eu vou colocar uma cor geral aqui de azul.
+
+91
+00:04:38.400 --> 00:04:39.440
+Então, eu vou executar.
+
+92
+00:04:39.700 --> 00:04:41.740
+Reparem, está aí feito o nosso método,
+
+93
+00:04:41.800 --> 00:04:43.040
+o nosso algoritmo convergiu.
+
+94
+00:04:43.100 --> 00:04:44.340
+Ele começou aqui embaixo,
+
+95
+00:04:44.640 --> 00:04:47.440
+deu um primeiro passo para cá, depois para cá, depois para cá.
+
+96
+00:04:47.680 --> 00:04:50.200
+Reparem, a gente está cada vez mais...
+
+97
+00:04:50.280 --> 00:04:52.040
+Ele deu um passo bem grande no começo,
+
+98
+00:04:52.100 --> 00:04:53.840
+porque a derivada aqui era muito grande.
+
+99
+00:04:54.140 --> 00:04:56.240
+Depois ele deu um passo menor e um passo menor,
+
+100
+00:04:56.300 --> 00:04:58.740
+até que no fim ele praticamente não deu mais passos nenhum.
+
+101
+00:04:59.440 --> 00:05:01.740
+Eu poderia vir aqui e brincar com esse valor.
+
+102
+00:05:01.740 --> 00:05:05.040
+Então, ao invés de botar 0.1, eu botaria 0.01.
+
+103
+00:05:05.440 --> 00:05:07.640
+Reparem, ele praticamente não avançou.
+
+104
+00:05:07.700 --> 00:05:08.940
+Ele ficou muito parado aqui,
+
+105
+00:05:09.000 --> 00:05:11.600
+porque a gente tem uma taxa de aprendizado muito baixa.
+
+106
+00:05:12.000 --> 00:05:16.240
+A gente não utilizou o nosso gradiente propriamente dito.
+
+107
+00:05:16.600 --> 00:05:18.540
+E eu poderia botar um eta muito grande.
+
+108
+00:05:18.600 --> 00:05:20.740
+E olha o que acontece, o nosso gráfico fica muito louco.
+
+109
+00:05:21.140 --> 00:05:23.640
+Que nem faz sentido, inclusive, botar um eta de 1.
+
+110
+00:05:24.000 --> 00:05:26.540
+Mesmo no eta de 1, ele começa a divergir já.
+
+111
+00:05:27.340 --> 00:05:29.140
+Eta de 20, sei lá.
+
+112
+00:05:30.140 --> 00:05:31.640
+Ficou completamente maluco.
+
+113
+00:05:31.700 --> 00:05:35.140
+Ele simplesmente oscilou e no fim ele até conseguiu convergir lá.
+
+114
+00:05:35.640 --> 00:05:37.540
+Mas mesmo assim, dependendo do problema,
+
+115
+00:05:37.600 --> 00:05:38.940
+tem vezes que ele nem converge.
+
+116
+00:05:39.200 --> 00:05:41.040
+Então é isso, eu espero que vocês tenham entendido
+
+117
+00:05:41.100 --> 00:05:43.340
+esse importante conceito de Machine Learning,
+
+118
+00:05:43.400 --> 00:05:44.540
+que é o Grade and Descent.
+
+119
+00:05:44.600 --> 00:05:46.540
+Aqui a gente aplicou num modelo bem simples,
+
+120
+00:05:46.600 --> 00:05:50.040
+mas ele vai aparecer muito ao longo da vida de vocês
+
+121
+00:05:50.100 --> 00:05:52.440
+e nos próximos modelos que a gente aprender.
+
+122
+00:05:52.540 --> 00:05:54.740
+Qualquer dúvida que tenha ficado até aqui,
+
+123
+00:05:54.800 --> 00:05:57.540
+por favor, deixem nos comentários, perguntem nos fóruns
+
+124
+00:05:57.540 --> 00:06:00.340
+ou entrem em contato comigo que eu estou aí para ajudar vocês.
+

@@ -1,0 +1,426 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.000
+Olá, muito bem-vindos novamente a nossa aula. Nós já fizemos aqui para o endpoint
+
+2
+00:00:06.000 --> 00:00:12.840
+Destinations, na nossa DAG aqui, desse endpoint, a criação da tabela e extração dos
+
+3
+00:00:12.840 --> 00:00:17.480
+dados. O que está faltando? Para esse endpoint está faltando transformar os dados e
+
+4
+00:00:17.480 --> 00:00:21.320
+salvar os dados em tabela. Então vamos fazer isso agora. Começar com a parte de
+
+5
+00:00:21.320 --> 00:00:25.440
+transformação de dados. Então vamos criar um arquivo auxiliar
+
+6
+00:00:25.440 --> 00:00:31.680
+Destinations underline help e aqui vamos fazer a transformação. A transformação vai
+
+7
+00:00:31.680 --> 00:00:37.959
+se basear no que a gente tinha de transformação do lá no projeto base né
+
+8
+00:00:37.959 --> 00:00:42.480
+o projeto base que era o ETL base. Então vai ser esse código que a gente vai
+
+9
+00:00:42.480 --> 00:00:46.560
+utilizar com o código base. Vamos colocar aqui. Só que algumas coisas vão ter que
+
+10
+00:00:46.560 --> 00:00:51.439
+mudar. Eu não recebo as páginas diretamente, eu recebo através do xcom.
+
+11
+00:00:51.439 --> 00:00:56.000
+Então vamos fazer essas mudanças. Vou colocar aqui o parâmetro TI, o runtime
+
+12
+00:00:56.000 --> 00:01:01.240
+task instance, fazer a importação. Importação conhecida já. Já fiz outras
+
+13
+00:01:01.240 --> 00:01:08.559
+vezes. As páginas elas vão vir de um xcom pool. Sendo que nós estamos fazendo
+
+14
+00:01:08.559 --> 00:01:14.800
+o xcom pool da task extract, tá certo? Só que eu chamei aqui de pages, então vou
+
+15
+00:01:14.800 --> 00:01:20.879
+continuar fazendo em inglês pages e aqui pages somente no singular. E essas
+
+16
+00:01:20.879 --> 00:01:24.680
+páginas elas vão vir, se não me engano, como strings. Então vamos olhar aqui no
+
+17
+00:01:24.680 --> 00:01:34.680
+Airflow, na execução, vamos aqui em DAGs, em Destinations, vamos ver a última execução
+
+18
+00:01:34.680 --> 00:01:43.360
+o extract xcom. Está vindo como uma lista, né? Mas de strings. Se você olhar aqui tem o
+
+19
+00:01:43.360 --> 00:01:46.760
+delimitador de strings, né? Que é a aspa duplas. Então a gente vai ter que
+
+20
+00:01:46.760 --> 00:01:50.599
+transformar aquele mesmo esquema que a gente fez antes usando o JSON. Então vamos
+
+21
+00:01:50.599 --> 00:01:58.760
+importar aqui logo o JSON e cada página aqui nós vamos usar o JSON para carregar
+
+22
+00:01:58.760 --> 00:02:03.120
+um string, na forma de string, da própria página. Então essa pequena
+
+23
+00:02:03.120 --> 00:02:07.919
+transformação aí. Bom, em teoria a coisa está praticamente pronta, só que eu vou
+
+24
+00:02:07.919 --> 00:02:14.679
+querer fazer o seguinte ainda. É country, iata e city. Pode ser que algum desses
+
+25
+00:02:14.679 --> 00:02:19.080
+campos venham vazio e eu não quero que ele venha como nu. Então vou fazer o
+
+26
+00:02:19.080 --> 00:02:25.119
+seguinte, se vier nu, eu quero que ele se transforme em uma string vazia. Se vier nu,
+
+27
+00:02:25.119 --> 00:02:32.039
+uma string vazia e se vier nu, uma string vazia. E no caso, tanto city quanto iata
+
+28
+00:02:32.039 --> 00:02:36.000
+quanto country, eu vou preferir que fique tudo letra maiúscula. Então vou forçar que
+
+29
+00:02:36.000 --> 00:02:44.440
+todos sejam transformados em string, todos transformados em string e, opa aqui, str e eu
+
+30
+00:02:44.440 --> 00:02:49.199
+consiga transformá-los para letra maiúscula. Obrigar todo mundo a ir para a letra
+
+31
+00:02:49.199 --> 00:02:53.080
+maiúscula. Para normalizar os dados, vamos dizer que seja um requisito de quem vai
+
+32
+00:02:53.080 --> 00:02:56.080
+ler esses dados, eles só querem as coisas em letra maiúscula.
+
+33
+00:02:56.080 --> 00:03:01.119
+Bom, já conseguimos a rotina de transformação, só que nós temos que
+
+34
+00:03:01.119 --> 00:03:06.600
+mudar a DAG lá no arquivo destinations. O transform vai ser um Python Operator,
+
+35
+00:03:06.600 --> 00:03:11.240
+porque eu vou executar uma rotina Python. Então coloquei aqui o Python Operator e
+
+36
+00:03:11.240 --> 00:03:16.080
+a rotina transform destinations. Então eu tenho que importar o transform
+
+37
+00:03:16.080 --> 00:03:23.639
+destinations. Colocar aqui, transform destinations. Eu acho que eu não mudei o
+
+38
+00:03:23.639 --> 00:03:28.679
+nome lá, acho que está transforma, é transformar. Então colocar aqui
+
+39
+00:03:28.679 --> 00:03:36.360
+transform, transform destinations. Ah, não é desse arquivo, é do arquivo
+
+40
+00:03:36.360 --> 00:03:42.839
+destinations, help, eu tenho que importar, transform destinations. Pronto, está aí.
+
+41
+00:03:42.839 --> 00:03:47.759
+E aqui eu tenho que finalmente importar o operador Python. Vamos aqui para cima para
+
+42
+00:03:47.759 --> 00:03:54.199
+importar. A gente importou outras vezes. Vamos copiar aqui de outro arquivo. Bom, aí
+
+43
+00:03:54.199 --> 00:03:58.199
+depois do extract, então vai ser o transform. Vamos ver se ele vai fazer a
+
+44
+00:03:58.199 --> 00:04:01.440
+transformação. Lembrando que a transformação é bem
+
+45
+00:04:01.440 --> 00:04:06.279
+simples, basicamente eliminar os nulos, colocar as coisas em letra maiúscula e
+
+46
+00:04:06.279 --> 00:04:11.119
+do public name, a gente só vai pegar a parte de inglês. É bem simples a
+
+47
+00:04:11.119 --> 00:04:15.039
+transformação. Ao contrário da flight, como a gente vai ver em outra aula, que vai ser
+
+48
+00:04:15.039 --> 00:04:19.119
+bem mais complexo. Mas a gente já viu isso lá no curso de
+
+49
+00:04:19.119 --> 00:04:24.200
+ETL básica, a gente só vai fazer a adaptação. Ok, vamos importar. Já está tudo salvo
+
+50
+00:04:24.200 --> 00:04:31.640
+para o Airflow, com o comando Airflow DAG Rasterizer. Então vamos aqui, ele
+
+51
+00:04:31.640 --> 00:04:38.359
+mudou de versão, apareceu o transform, está ligado ao extract e vamos
+
+52
+00:04:38.359 --> 00:04:43.720
+executar. Os DAGs são bem simples, são lineares. Primeiro cria, depois extrai,
+
+53
+00:04:43.720 --> 00:04:47.839
+depois transforma e salva. Não tem branch ou coisas mais complicadas.
+
+54
+00:04:47.839 --> 00:04:52.359
+O extract, como sempre, vai demorar um bocado. Então vou contar com a mágica da
+
+55
+00:04:52.359 --> 00:04:56.799
+edição para essa coisa toda dar mais rápido. Bom, como você viu, demorou pra
+
+56
+00:04:56.799 --> 00:05:00.640
+caramba. No caso meu, aqui demorou 10 minutos.
+
+57
+00:05:00.640 --> 00:05:04.480
+Então vamos aqui para o transform, que é o que interessa.
+
+58
+00:05:04.480 --> 00:05:11.000
+Vamos observar aqui o XCOM e ele realmente conseguiu extrair uma série de
+
+59
+00:05:11.000 --> 00:05:18.640
+itens. A série do Destinations. Um monte de itens. Então agora a gente vai fazer a
+
+60
+00:05:18.640 --> 00:05:23.160
+parte do load. Vamos lá. Destinations help e vamos fazer a
+
+61
+00:05:23.160 --> 00:05:30.920
+parte do load. É quase igual à função que a gente tinha para Airlines. Então vou
+
+62
+00:05:30.920 --> 00:05:36.720
+praticamente colocar aqui e explicar. Load Destinations. A gente precisa de um TI, é
+
+63
+00:05:36.720 --> 00:05:42.559
+claro, para fazer o pull do transform, da task transform. Vai pegar os dados.
+
+64
+00:05:42.559 --> 00:05:46.200
+Aqui é uma verificação simples para verificar se tem linha, se não log essa
+
+65
+00:05:46.200 --> 00:05:50.480
+mensagem ou você pode fazer um exception. Provavelmente exception é a melhor ideia,
+
+66
+00:05:50.480 --> 00:05:56.760
+mas eu estou colocando as duas aqui. Essa validação eu não vou colocar, que é
+
+67
+00:05:56.760 --> 00:06:03.239
+CNAME as NONE. Então para cada linha eu vou criando uma lista de valores que são
+
+68
+00:06:03.239 --> 00:06:09.720
+um formato dupla, que depois vão ser inseridos aqui nas últimas linhas com o
+
+69
+00:06:09.720 --> 00:06:14.079
+hook do Postgres. O que está faltando aqui são só as importações. A gente já fez outras vezes.
+
+70
+00:06:14.079 --> 00:06:19.399
+Então basicamente era o Postgres hook. Estava faltando o Execute Values, que vai
+
+71
+00:06:19.399 --> 00:06:24.359
+executar a nossa query e o exception que eu coloquei aqui como uma coisa opcional,
+
+72
+00:06:24.359 --> 00:06:29.720
+que você pode utilizar ou colocar logs. Bom, a partir daqui eu preciso executar
+
+73
+00:06:29.720 --> 00:06:34.200
+essa rotina lá dentro da DAG. Eu vou roubar isso aqui do Airlines.
+
+74
+00:06:34.200 --> 00:06:41.480
+Ele tem bem aqui o load, só que eu vou mudar algumas coisas. Ao invés de ser load
+
+75
+00:06:41.480 --> 00:06:48.679
+airline vai ser load Destinations. Certo? Aqui é load, a conexão é a mesma
+
+76
+00:06:48.679 --> 00:06:53.600
+com a base de dados. Está tudo ok. Vamos colocar aqui load depois da
+
+77
+00:06:53.600 --> 00:06:58.399
+transformação e vamos importar essa rotina load que vem lá do Help e do
+
+78
+00:06:58.399 --> 00:07:06.079
+Destinations. Ok, imagino que vai dar certo. Vamos lá, então, carregar. Já salvei tudo.
+
+79
+00:07:06.079 --> 00:07:12.880
+No Airflow já apareceu aqui o load. Vamos executar a DAG. DAG, DAG, toda vez eu mudo a
+
+80
+00:07:12.880 --> 00:07:17.079
+pronúncia. E vai demorar um bocado, tá? Então vamos fazer aqui uma mágica da
+
+81
+00:07:17.079 --> 00:07:20.440
+edição porque o Extract vai demorar um bom tempo.
+
+82
+00:07:20.440 --> 00:07:25.200
+Bom, a execução terminou. Como você viu, demora em torno de 10 minutos.
+
+83
+00:07:25.200 --> 00:07:30.959
+O Extract, o Transform e o Load é bem rápido. E vamos aqui ver se os dados foram realmente
+
+84
+00:07:30.959 --> 00:07:34.920
+salvos na tabela de Destinations aqui usando o Debriever. Então aqui está a
+
+85
+00:07:34.920 --> 00:07:42.559
+magia de dados do aeroporto, né? E está aqui a nossa tabela de Destinations.
+
+86
+00:07:42.640 --> 00:07:48.399
+Então ela está aqui. Vamos fazer uma query nela. Então vou colocar SELECT asterisco
+
+87
+00:07:48.399 --> 00:07:55.600
+FROM DESTINATIONS. Vamos executar. E apareceu. Está aqui o nome, country, city e ata.
+
+88
+00:07:55.600 --> 00:07:59.359
+Então a gente tem algumas coisas para melhorar aqui, né? Por exemplo, tem o city
+
+89
+00:07:59.359 --> 00:08:04.160
+vindo com none. Tem que ter uma investigação aqui para saber por que está
+
+90
+00:08:04.160 --> 00:08:10.760
+vindo esse none. Sendo que nos outros, o airlines, por exemplo, estava vindo vazio, né?
+
+91
+00:08:10.760 --> 00:08:13.880
+Estava vendo aquela conversão. Então deve estar vindo um dado de alguma outra
+
+92
+00:08:13.880 --> 00:08:21.359
+forma ou tem algum outro problema. Também tem a questão de eu não saber se eu
+
+93
+00:08:21.359 --> 00:08:25.679
+posso fazer duplicidade de dados aqui. Aí eu teria que conversar com alguém que é
+
+94
+00:08:25.679 --> 00:08:30.920
+especialista nos dados do aeroporto. E não sei se eu posso repetir esses dados
+
+95
+00:08:30.920 --> 00:08:35.400
+para a pessoa que vai utilizar esses dados. Então tem uma série de refinos
+
+96
+00:08:35.479 --> 00:08:41.880
+para serem feitos. E isso vai de tentativa, erro, você olhar os dados com calma,
+
+97
+00:08:41.880 --> 00:08:47.640
+mexer na tabela SQL, mexer no transform para melhorar um pouco. E é claro, vai
+
+98
+00:08:47.640 --> 00:08:51.919
+depender muito como é que vai ser o uso desses dados, né? Pelo pessoal do
+
+99
+00:08:51.919 --> 00:08:56.760
+machine learning ou do data science. Na próxima aula, nós vamos dar uma olhada
+
+100
+00:08:56.760 --> 00:09:03.919
+rápida no setup para depois pular para o último endpoint. E em seguida eu vou
+
+101
+00:09:03.919 --> 00:09:08.320
+querer fazer com vocês é pegar o endpoint que tem menos dados, que é o que ele
+
+102
+00:09:08.320 --> 00:09:14.840
+executa mais rápido, e fazer modificações. Como, por exemplo, retentativas ou
+
+103
+00:09:14.840 --> 00:09:20.239
+verificação de erros, né? Quando é que acontece erros e coisas do tipo, tá bom?
+
+104
+00:09:20.239 --> 00:09:24.039
+Ou seja, configurações um pouquinho mais avançadas do Airflow. Vai ser interessante
+
+105
+00:09:24.039 --> 00:09:27.599
+um endpoint que não demora tanto quanto esse daqui. Então a gente fica por aqui e
+
+106
+00:09:27.599 --> 00:09:31.080
+até a próxima aula. Tchau, tchau!
+

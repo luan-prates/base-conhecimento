@@ -1,0 +1,482 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:08.900
+Olá, muito bem-vindos novamente a nossa aula do curso de Docker. E agora eu queria te mostrar o que levou à necessidade da criação dos containers.
+
+2
+00:00:08.900 --> 00:00:16.200
+A necessidade da criação dos containers, ela vem de uma necessidade de um ambiente de execução reproduzido.
+
+3
+00:00:16.200 --> 00:00:22.100
+O que seria esse ambiente de execução reproduzido? Você tem um ambiente de desenvolvimento normalmente na sua máquina, né?
+
+4
+00:00:22.100 --> 00:00:33.599
+Aí vamos pensar numa aplicação bem simples. Eu tenho uma aplicação em desenvolvimento e ela consulta um servidor que também está em um modo de desenvolvimento e esse servidor consulta um banco de dados.
+
+5
+00:00:33.599 --> 00:00:40.000
+Então você faz tudo isso aqui no lado esquerdo na sua máquina em desenvolvimento e depois você tem a necessidade de colocar isso na nuvem.
+
+6
+00:00:40.000 --> 00:00:50.299
+Então é claro que você quer que na nuvem, que seria aqui o lado direito, tudo ficasse muito parecido com o que acontece na sua máquina em desenvolvimento.
+
+7
+00:00:50.299 --> 00:01:01.099
+Então em produção, você tem o ambiente de produção na nuvem, você vai ter o servidor de produção na nuvem, você vai ter o banco de dados de produção na nuvem e a sua aplicação que consulta o servidor, que consulta o banco de dados.
+
+8
+00:01:01.099 --> 00:01:13.800
+Só que se você for fazer esse ambiente reproduzido, ambiente de execução reproduzido, na mão, digamos assim, você configurando comando a comando e tal, pode ser um pouco difícil você conseguir a reprodução.
+
+9
+00:01:13.800 --> 00:01:25.800
+Porque por exemplo, em ambiente de desenvolvimento a sua máquina pode ser o Windows e em ambiente de produção a sua máquina pode ser o Linux ou vice-versa e o ambiente Windows e o ambiente Linux eles se comportam de maneiras diferentes.
+
+10
+00:01:25.800 --> 00:01:39.099
+Então não dá para garantir que tudo vai ser da mesma forma em desenvolvimento e em produção 100%. Vai ter que ter algum tipo de adaptação e esse tipo de adaptação significa o custo, o tempo do desenvolvedor.
+
+11
+00:01:39.099 --> 00:01:48.300
+Então para isso surgiram opções. A primeira opção que surgiu foi a máquina virtual. A máquina virtual é uma coisa bem antiga, não é uma coisa nova.
+
+12
+00:01:48.300 --> 00:02:01.599
+Então as máquinas virtuais elas simulam um computador inteiro. Nessa simulação desse computador inteiro você pode colocar o sistema operacional, o mesmo sistema operacional que você utilizou em desenvolvimento.
+
+13
+00:02:01.599 --> 00:02:07.599
+Então fica mais fácil você conseguir um ambiente em produção igual ao ambiente de desenvolvimento.
+
+14
+00:02:07.599 --> 00:02:15.100
+Então basicamente em um ambiente de máquinas virtuais você tem um servidor que está aqui embaixo que é o hardware, o computador.
+
+15
+00:02:15.100 --> 00:02:24.600
+Você tem um sistema operacional host, um sistema operacional hospedeiro que está instalado na máquina física, no hardware físico, no servidor.
+
+16
+00:02:24.600 --> 00:02:33.600
+Aí você tem um carinha chamado hipervisor ou você vai procurar na internet às vezes como hipervisor e em cima dele você tem máquinas virtuais.
+
+17
+00:02:33.600 --> 00:02:41.600
+Aí você tem três máquinas virtuais, cada uma com o seu próprio sistema operacional. Esse guest SO é o sistema operacional convidado.
+
+18
+00:02:41.600 --> 00:02:44.600
+Pode ser um Windows, pode ser um Linux, pode ser qualquer outro sistema.
+
+19
+00:02:44.600 --> 00:02:50.600
+E dentro desse sistema você tem várias bibliotecas e aplicativos diversos.
+
+20
+00:02:50.600 --> 00:02:56.600
+Em cima você tem o seu aplicativo que é aquilo que você quer reproduzir de desenvolvimento para produção.
+
+21
+00:02:56.600 --> 00:03:01.600
+Então veja que você tem um monte de coisa em cima do hospedeiro, um monte de coisa em cima do hospedeiro.
+
+22
+00:03:01.600 --> 00:03:12.600
+Que significa que você vai ter várias aplicações nos sistemas operacionais hospedes que são os guest SO para rodar sua única aplicação ou conjunto pequeno de aplicações.
+
+23
+00:03:12.600 --> 00:03:17.600
+Isso significa que tem um desperdício de memória, desperdício de processamento muito grande.
+
+24
+00:03:17.600 --> 00:03:20.600
+Então máquinas virtuais elas acabam consumindo muitos recursos.
+
+25
+00:03:20.600 --> 00:03:24.600
+Isso significa que você vai ter poucas máquinas virtuais rodando em um único servidor.
+
+26
+00:03:24.600 --> 00:03:29.600
+Vai depender muito da capacidade do servidor, mas não são muitas máquinas virtuais.
+
+27
+00:03:29.600 --> 00:03:40.600
+Então por causa disso surgiu a necessidade de deixar esse esquema de virtualização ou melhor de reprodução de sistema de desenvolvimento para produção mais leve.
+
+28
+00:03:40.600 --> 00:03:47.600
+Aí surgiu a tecnologia de containers. A tecnologia de containers ela deixa tudo mais leve. Por quê?
+
+29
+00:03:47.600 --> 00:03:53.600
+Porque eu não tenho a presença de sistemas operacionais hospedes, os guest OS.
+
+30
+00:03:53.600 --> 00:03:56.600
+Tudo está rodando no mesmo sistema operacional.
+
+31
+00:03:56.600 --> 00:04:03.600
+Você veja que acima do host tem um tal de docker engine, no caso do sistema de containers do docker.
+
+32
+00:04:03.600 --> 00:04:06.600
+E tem algumas bibliotecas e o aplicativo.
+
+33
+00:04:06.600 --> 00:04:10.600
+Essas bibliotecas são necessárias para que o aplicativo rode.
+
+34
+00:04:10.600 --> 00:04:16.600
+Por exemplo, se você vai fazer um aplicativo numérico NumPy, você precisa do NumPy ou Pandas, algo do tipo.
+
+35
+00:04:16.600 --> 00:04:21.600
+Então são coisas do aplicativo e não do sistema operacional.
+
+36
+00:04:21.600 --> 00:04:24.600
+Então não tem uma exclusividade em termos de sistema operacional.
+
+37
+00:04:24.600 --> 00:04:28.600
+Está todo mundo utilizando o mesmo sistema operacional.
+
+38
+00:04:28.600 --> 00:04:30.600
+Isso deixa tudo mais leve.
+
+39
+00:04:30.600 --> 00:04:38.600
+Então se você comparar em termos de recursos uma máquina virtual ou um container, o container consome muito menos recursos.
+
+40
+00:04:38.600 --> 00:04:43.600
+Então eu posso ter no mesmo servidor muito mais containers do que eu tenho máquinas virtuais.
+
+41
+00:04:43.600 --> 00:04:46.600
+Então é uma tecnologia que vem para revolucionar.
+
+42
+00:04:46.600 --> 00:04:52.600
+Ela veio para revolucionar, não é tão nova quanto a gente pensa, não foi feita ano passado ou ano retrasado, ela já tem algum tempo.
+
+43
+00:04:52.600 --> 00:04:57.600
+Mas ela veio para revolucionar a hospedagem de aplicativos e servidores na nuvem.
+
+44
+00:04:57.600 --> 00:05:04.600
+Porque agora ao invés de você ter em uma máquina física 10 máquinas virtuais competindo entre si os recursos,
+
+45
+00:05:04.600 --> 00:05:09.600
+você pode ter uma centena de aplicações rodando em uma mesma máquina, no mesmo servidor.
+
+46
+00:05:09.600 --> 00:05:12.600
+E está todo mundo rodando o mesmo sistema operacional.
+
+47
+00:05:12.600 --> 00:05:14.600
+Então consumindo muito menos recursos.
+
+48
+00:05:14.600 --> 00:05:19.600
+É claro que containers não nasceram do nada, teve uma evolução.
+
+49
+00:05:19.600 --> 00:05:22.600
+Vamos ver rapidamente como foi essa evolução.
+
+50
+00:05:22.600 --> 00:05:28.600
+Começou mais ou menos ali por 1979 com a tecnologia chamada de change route.
+
+51
+00:05:28.600 --> 00:05:33.600
+Que basicamente era uma maneira no sistema Unix, não era o Linux, porque o Linux não existia nessa época.
+
+52
+00:05:33.600 --> 00:05:39.600
+No sistema Unix de isolar um processo em termos de como ele enxergava o sistema de arquivos.
+
+53
+00:05:39.600 --> 00:05:45.600
+Então você tem aqui no mais amarelado o sistema de arquivos padrão.
+
+54
+00:05:45.600 --> 00:05:54.600
+Que tem o diretório root, bin, etc, home, osr, um usuário daniel, usuário juliano, nas suas pastas home adequadas.
+
+55
+00:05:54.600 --> 00:06:02.600
+E aí você pode ter rodando algum aplicativo dentro dessa parte azul que enxerga o sistema de arquivos de uma maneira diferente.
+
+56
+00:06:02.600 --> 00:06:09.600
+Algum diretório aqui dentro de home, ele considera como sendo na verdade o diretório raiz, barra.
+
+57
+00:06:09.600 --> 00:06:12.600
+Então daí surgiu uma nova hierarquia de diretórios.
+
+58
+00:06:12.600 --> 00:06:17.600
+E esse processo não enxerga a hierarquia de diretórios que está fora dessa área azul.
+
+59
+00:06:17.600 --> 00:06:22.600
+De forma que há um isolamento, mas isolamento em termos só de sistema de arquivos.
+
+60
+00:06:22.600 --> 00:06:24.600
+E é um isolamento meio falho, não é muito perfeito.
+
+61
+00:06:24.600 --> 00:06:33.600
+Aí logo depois, bastante tempo, 2000, veio o FreeBSD Geos, que aí é um sistema BSD, não é Linux ainda.
+
+62
+00:06:33.600 --> 00:06:41.600
+E aí ele já teve um isolamento maior, isolamento de processo a termos de diretório, termos de rede e por aí vai.
+
+63
+00:06:41.600 --> 00:06:44.600
+Mas não era uma tecnologia Linux.
+
+64
+00:06:44.600 --> 00:06:51.600
+Em 2005 você teve o OpenVZ, que já era uma tecnologia de container, já começou uma tecnologia de container.
+
+65
+00:06:51.600 --> 00:06:59.600
+Só que tinha um problema, que apesar dela conseguir o isolamento do sistema, ela era baseada em uma customização do kernel.
+
+66
+00:06:59.600 --> 00:07:04.600
+Ou seja, você precisava de um núcleo do Linux, aí sim era Linux já, só que ele era customizado.
+
+67
+00:07:05.600 --> 00:07:14.600
+Então você escolhia uma versão do kernel, vamos supor a versão 3, e aí customizava essa versão do kernel para que ela tivesse essa tecnologia de container.
+
+68
+00:07:14.600 --> 00:07:20.600
+E isso fazia com que o OpenVZ não acompanhasse a evolução do sistema operacional Linux.
+
+69
+00:07:20.600 --> 00:07:30.600
+Isso não é muito bom, porque toda vez que você precisasse melhorar o OpenVZ com as novas tecnologias do kernel, você tinha que fazer uma nova customização do kernel.
+
+70
+00:07:30.600 --> 00:07:33.600
+E isso é um pouco mais lento o processo de desenvolvimento.
+
+71
+00:07:33.600 --> 00:07:41.600
+Lembre-se que isso aqui eu estou colocando no contexto histórico, então não significa que o OpenVZ não evolui para algo melhor, ele evoluiu.
+
+72
+00:07:41.600 --> 00:07:45.600
+Se você for no site do OpenVZ, ele já é algo diferente do que eu estou falando aqui.
+
+73
+00:07:45.600 --> 00:07:55.600
+Aí dentro do núcleo do Linux, do kernel Linux, apareceu uma tecnologia chamada cgroups, que consegue limitar o uso de recursos para processos.
+
+74
+00:07:55.600 --> 00:07:58.600
+O que era necessário para criar containers.
+
+75
+00:07:58.600 --> 00:08:03.600
+E aí surgiu uma tecnologia em 2006, que era a tecnologia já embutida no kernel do Linux.
+
+76
+00:08:03.600 --> 00:08:07.600
+É claro que surgiu outra tecnologia também, muito interessante, chamada namespace, que a gente vai falar depois.
+
+77
+00:08:07.600 --> 00:08:16.600
+E aí veio a primeira tecnologia mais robusta de containers do Linux, que não dependia de customização, que foi o LXC em 2008.
+
+78
+00:08:16.600 --> 00:08:21.600
+Então ele tinha containers, namespaces, cgroups, funcionava no Linux bem leve.
+
+79
+00:08:21.600 --> 00:08:27.600
+Inclusive o Docker usou essa tecnologia como um dos fundamentos dele.
+
+80
+00:08:27.600 --> 00:08:30.600
+Se eu não me engano é o runtime dele, posso estar enganado.
+
+81
+00:08:30.600 --> 00:08:33.599
+Mas era uma das tecnologias que ele utilizava para poder conseguir rodar.
+
+82
+00:08:33.599 --> 00:08:35.599
+E depois veio o container moderno.
+
+83
+00:08:35.599 --> 00:08:42.599
+No container moderno você tem o Docker, um concorrente dele que é o Podman, e por aí vai.
+
+84
+00:08:42.599 --> 00:08:48.599
+E esses containers utilizam namespaces e cgroups, que formam a base para o container no Linux.
+
+85
+00:08:48.599 --> 00:08:52.599
+Então fazendo uma comparação rápida dessas tecnologias, para a gente ter uma ideia,
+
+86
+00:08:52.599 --> 00:08:57.599
+você tem as máquinas virtuais, o Docker, LXC e o OpenVZ.
+
+87
+00:08:57.599 --> 00:09:02.599
+Em termos de kernel próprio, as máquinas virtuais têm que ter um kernel próprio.
+
+88
+00:09:02.599 --> 00:09:08.599
+Ou seja, quando você cria uma máquina virtual, ela não está utilizando o kernel do sistema host.
+
+89
+00:09:08.599 --> 00:09:11.599
+Então vai ter que ter um kernel exclusivo para ela.
+
+90
+00:09:11.599 --> 00:09:13.599
+Ou seja, você vai ter que instalar um sistema operacional completo.
+
+91
+00:09:13.599 --> 00:09:16.599
+É o que a gente fez, por exemplo, no curso de Linux, usando o VirtualBox.
+
+92
+00:09:16.599 --> 00:09:19.599
+Você teve que instalar um sistema operacional completo do zero.
+
+93
+00:09:19.599 --> 00:09:24.599
+O Docker, o LXC e o OpenVZ não. Eles não têm um kernel próprio.
+
+94
+00:09:24.599 --> 00:09:31.599
+Agora tem uma observação com o OpenVZ, que ele utiliza o kernel do Linux, só que é modificado.
+
+95
+00:09:31.599 --> 00:09:36.599
+Todas são capazes de fazer um isolamento completo, todas essas tecnologias.
+
+96
+00:09:36.599 --> 00:09:41.599
+Só que em termos de eficiência, a menor delas é a máquina virtual.
+
+97
+00:09:41.599 --> 00:09:44.599
+Porque ela consome mais recursos, então não tem comparação.
+
+98
+00:09:44.599 --> 00:09:46.599
+Qual é o foco principal de cada uma?
+
+99
+00:09:46.599 --> 00:09:49.599
+No caso da máquina virtual, é emular um sistema inteiro.
+
+100
+00:09:49.599 --> 00:09:53.599
+O sistema inteiro que eu quero dizer é um PC inteiro, um computador inteiro.
+
+101
+00:09:53.599 --> 00:09:56.599
+O Docker é container de aplicações.
+
+102
+00:09:56.599 --> 00:09:59.599
+O LXC é container de sistemas. O Linux é container de aplicação também.
+
+103
+00:10:00.000 --> 00:10:13.000
+E o OpenVZ é um container gerenciado centralmente, foi uma tecnologia muito utilizada para fazer VPS, ainda é, na verdade, uma tecnologia muito utilizada para fazer VPS.
+
+104
+00:10:13.000 --> 00:10:25.000
+Hoje quem está mais em destaque em containers seria o Docker. Os outros em termos de containers também tem várias vantagens, mas hoje o que está em destaque é o Docker.
+
+105
+00:10:25.000 --> 00:10:33.000
+Isso também porque tem o carimbo da Microsoft. A Microsoft utiliza muito o Docker nos seus projetos, como por exemplo no VS Code com o DevContainer.
+
+106
+00:10:33.000 --> 00:10:43.000
+Para finalizar, vou fazer um comentário rápido do que é o Namespaces e Grupes. Nas aulas seguintes nós vamos ver experimentos que vão desmitificar o que é Namespaces e Grupes.
+
+107
+00:10:43.000 --> 00:10:54.000
+Mas basicamente em Namespaces você está colocando a tecnologia capaz de isolar um processo do Linux para que ele enxergue o resto do sistema de uma maneira diferente.
+
+108
+00:10:54.000 --> 00:11:05.000
+Por exemplo, no UTS, um Namespace do tipo UTS, o processo vai enxergar o nome ou domínio da máquina que ele está como sendo diferente.
+
+109
+00:11:05.000 --> 00:11:12.000
+Então eu posso mudar o nome do domínio, por exemplo. Ou então eu posso no Namespace Network mudar o endereço de IP.
+
+110
+00:11:12.000 --> 00:11:23.000
+Ou então no Namespace User eu posso mudar a identidade do usuário, os números relacionados à identidade do usuário como UID, que é a identidade de usuário, e GID que é a identidade de grupo.
+
+111
+00:11:23.000 --> 00:11:24.000
+E por aí vai.
+
+112
+00:11:24.000 --> 00:11:29.000
+Já o Segrupes, ele funciona como um fator limitante de uso de recursos.
+
+113
+00:11:29.000 --> 00:11:38.000
+Ou seja, ele diz quanto a memória, o processo que está dentro do Container vai utilizar, quanto CPU ele vai usar, restringe acesso a dispositivos e por aí vai.
+
+114
+00:11:38.000 --> 00:11:45.000
+Então basicamente Namespaces significa eu vou lhe mostrar o sistema de uma maneira diferente.
+
+115
+00:11:45.000 --> 00:11:49.000
+E o Segrupes, eu vou limitar a utilização do sistema.
+
+116
+00:11:49.000 --> 00:11:58.000
+Então o Namespace personaliza o sistema para o Container, para que o aplicativo que está dentro do Container pense que está em outra máquina.
+
+117
+00:11:58.000 --> 00:12:03.000
+Então parece uma virtualização, mas não é. Não é uma virtualização como uma máquina virtual.
+
+118
+00:12:03.000 --> 00:12:09.000
+E o Segrupes limita a utilização de recursos, para que você possa ter vários Containers rodando em paralelo.
+
+119
+00:12:09.000 --> 00:12:18.000
+Na próxima aula nós vamos ver como o Segrupes funciona, como o Namespace funciona com experimentos, mostrando na prática.
+
+120
+00:12:18.000 --> 00:12:20.000
+Então até as próximas aulas. Tchau, tchau.
+

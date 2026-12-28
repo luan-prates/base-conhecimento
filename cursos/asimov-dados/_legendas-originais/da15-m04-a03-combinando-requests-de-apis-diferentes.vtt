@@ -1,0 +1,1314 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.640
+Então tá galera, nessa aula aqui eu quero mostrar pra vocês como é que vocês conseguem integrar com a API de localidades,
+
+2
+00:00:06.640 --> 00:00:12.160
+então uma outra API do IBGE, e cruzar os dados com a API de nomes que a gente já viu na aula anterior.
+
+3
+00:00:12.160 --> 00:00:19.280
+Então aqui na documentação da API do IBGE, vocês vão ver que tem aqui sim um link, consulte os identificadores das localidades
+
+4
+00:00:19.280 --> 00:00:24.000
+por meio da API de localidades. Então se a gente clicar aqui, vou abrir aqui uma nova aba,
+
+5
+00:00:24.000 --> 00:00:30.320
+vocês vejam que existe outra API do IBGE, então ela estava lá listada naquelas APIs iniciais que eu mostrei pra vocês,
+
+6
+00:00:30.320 --> 00:00:37.200
+e essa API aqui sim ela tem informação de localidades, ou seja, de municípios, estados, regiões do Brasil,
+
+7
+00:00:37.200 --> 00:00:43.680
+tem todas as informações aqui, e a gente pode fazer consultas e buscar por exemplo se essa cidade aqui está em qual estado,
+
+8
+00:00:43.680 --> 00:00:49.840
+ou quais são os municípios que tem nesse estado aqui, e isso tudo a gente vai ter essa informação a partir dessa API.
+
+9
+00:00:50.560 --> 00:00:57.200
+Vocês notem que essa já é uma API bem mais completa, a API de nomes é que assim, ela tem apenas dois endpoints, bastante simples,
+
+10
+00:00:57.200 --> 00:01:04.879
+mas a API de localidade já tem aqui muito mais informação, se a gente for descendo aqui no índice, tem muitas regiões,
+
+11
+00:01:04.879 --> 00:01:11.199
+enfim, eu não sei aí tecnicamente quais são todas essas regiões e subdivisões, mas a gente tem além de municípios e estados,
+
+12
+00:01:11.199 --> 00:01:17.360
+tem outras regiões intermediárias, ou maiores e menores no meio do caminho, e essa API a gente consegue fazer consultas
+
+13
+00:01:17.360 --> 00:01:19.599
+e consegue retornar dados nesse formato.
+
+14
+00:01:19.599 --> 00:01:25.680
+Por exemplo, a gente tem aqui assim a parte de municípios, então se eu clicar aqui nesse daqui que é só municípios,
+
+15
+00:01:25.680 --> 00:01:32.000
+a gente vê que o que ela retorna aqui, e está descrito aqui na API, obtém o conjunto de municípios do Brasil.
+
+16
+00:01:32.000 --> 00:01:39.839
+Então tem esse link aqui assim para API versão 1, localidades, municípios, e ele vai retornar então uma lista de todos os municípios.
+
+17
+00:01:39.839 --> 00:01:44.400
+Se a gente descer aqui assim até o esquema da resposta, vocês vão ver que ela retorna uma lista,
+
+18
+00:01:44.480 --> 00:01:47.760
+e aqui assim seria cada um desses municípios no formato de dicionário.
+
+19
+00:01:47.760 --> 00:01:51.839
+Se a gente abrir aqui, a gente vê que tem o id, nome, microrregião, região imediata.
+
+20
+00:01:51.839 --> 00:01:57.040
+Então retorna mais valores para cada um desses municípios, e aqui mesmo a gente tem mais subdivisões aqui para dentro,
+
+21
+00:01:57.040 --> 00:02:02.320
+então vai ficar uma estrutura bem alinhada, e eu quero mostrar para vocês agora como é que fica quando a gente faz esse request.
+
+22
+00:02:02.320 --> 00:02:08.800
+Então para isso eu vou copiar aqui esse link, voltar lá para o nosso script da aula anterior, colar essa URL aqui no lugar,
+
+23
+00:02:08.800 --> 00:02:14.160
+agora não precisa mais ser um fstring, porque não vai ter parâmetro, eu posso tirar esse nome aqui também,
+
+24
+00:02:14.479 --> 00:02:18.559
+eu vou também tirar esses parâmetros que eu estou passando, vou deixar só um dicionário vazio aqui assim,
+
+25
+00:02:18.559 --> 00:02:23.520
+eu abri e fechei a chave sem botar nada, e agora eu vou executar para ver o que acontece.
+
+26
+00:02:23.520 --> 00:02:28.080
+Então vejam aqui, ele já está exibindo todos os municípios, está ainda rodando,
+
+27
+00:02:28.080 --> 00:02:32.240
+tem, não sei, sei lá, alguns milhares de municípios, nem sei quantos são exatamente o número,
+
+28
+00:02:33.119 --> 00:02:37.839
+mas vejam que ele já retorna aqui assim, um dicionariozinho, que tem informações de cada um dos municípios,
+
+29
+00:02:37.839 --> 00:02:42.960
+então aqui no caso o último que veio da lista é justamente Brasília, aí mostra qual é a região imediata,
+
+30
+00:02:42.960 --> 00:02:47.759
+tem o ID da região imediata, o nome, que seria Distrito Federal, região intermediária,
+
+31
+00:02:47.759 --> 00:02:53.919
+aí vai aparecer aqui e outras informações, então tem essa estrutura bem aninhada de uma coisa dentro da outra,
+
+32
+00:02:53.919 --> 00:02:58.240
+que nesse caso tenta replicar justamente essa ideia de ter um município, aí tem região imediata,
+
+33
+00:02:58.240 --> 00:03:01.199
+aí tem estado e outras divisões ao longo do caminho.
+
+34
+00:03:01.199 --> 00:03:04.399
+Mas vejam que fica um pouquinho difícil de pegar essa resposta aqui assim,
+
+35
+00:03:04.399 --> 00:03:08.639
+porque se eu quiser uma informação que está aqui dentro, eu vou ter que acessar isso através de um dicionário,
+
+36
+00:03:08.800 --> 00:03:12.960
+passar umas, sei lá, 3 ou 4 chaves aqui assim e fica uma coisa um pouquinho extensa.
+
+37
+00:03:12.960 --> 00:03:17.520
+O que a API também permite fazer, e isso a gente descobre lendo aqui a documentação,
+
+38
+00:03:17.520 --> 00:03:22.240
+é que tem esse parâmetro view, que se eu passar aqui assim um valor nivelado,
+
+39
+00:03:22.240 --> 00:03:25.679
+isso faz com que as localidades sejam renderizadas no mesmo nível.
+
+40
+00:03:25.679 --> 00:03:26.960
+O que isso significa?
+
+41
+00:03:26.960 --> 00:03:31.440
+Significa que agora não vai vir uma coisa aqui aninhada com dicionários dentro de dicionários,
+
+42
+00:03:31.440 --> 00:03:35.759
+vai ficar tudo no nível inicial e vocês vão ver que a chave vai mudar para refletir.
+
+43
+00:03:35.839 --> 00:03:39.039
+Se, por exemplo, o nome aqui é essa região intermediária,
+
+44
+00:03:39.039 --> 00:03:43.520
+ou se o nome vai ser aqui, por exemplo, do estado, o F, a unidade federativa.
+
+45
+00:03:43.520 --> 00:03:48.320
+Então, eu vou fechar aqui assim, voltar para a parte dos parâmetros e vou adicionar o parâmetro view,
+
+46
+00:03:50.080 --> 00:03:51.839
+e isso vai ser nivelado.
+
+47
+00:03:51.839 --> 00:03:53.839
+Dessa forma aqui, eu vou executar.
+
+48
+00:03:55.360 --> 00:04:00.240
+Vejam, está retornando aqui assim cada um dos municípios e vejam que estão todos eles agora num nível só.
+
+49
+00:04:00.240 --> 00:04:02.399
+Simplifica um pouco para a gente pegar a resposta,
+
+50
+00:04:02.479 --> 00:04:05.360
+porque eu sei que sempre tem uma chave, sempre vai ter um valor associado,
+
+51
+00:04:05.360 --> 00:04:07.839
+não tem aquela dicionário dentro de dicionário.
+
+52
+00:04:08.720 --> 00:04:12.479
+Se eu subir aqui um pouquinho, por exemplo, vamos pegar um município mais ou menos aleatório.
+
+53
+00:04:12.479 --> 00:04:20.160
+Aqui eu estou com um município que é município nome Uirapuru e o id do município está aqui.
+
+54
+00:04:20.160 --> 00:04:24.959
+E além disso, já tem informação de todas as outras regiões onde esse município está inserido.
+
+55
+00:04:24.959 --> 00:04:27.679
+Então, por exemplo, esse município fica lá em Goiás, por exemplo,
+
+56
+00:04:27.679 --> 00:04:31.279
+está aqui assim o F, nome da unidade federativa ou do estado.
+
+57
+00:04:32.559 --> 00:04:36.880
+E o que é importante para o que a gente quer fazer, cruzar depois com a API dos nomes,
+
+58
+00:04:36.880 --> 00:04:37.920
+tem um id aqui assim.
+
+59
+00:04:37.920 --> 00:04:42.640
+Então, o F id é justamente a informação que a gente vai querer pegar para cruzar.
+
+60
+00:04:42.640 --> 00:04:46.640
+Então, agora a gente já sabe onde encontrar essa informação e a gente vai conseguir cruzá-la.
+
+61
+00:04:46.640 --> 00:04:48.720
+Mas no caso, para fazer esse cruzamento de dados,
+
+62
+00:04:48.720 --> 00:04:51.839
+a gente não vai precisar usar o endpoint de municípios.
+
+63
+00:04:51.839 --> 00:04:54.000
+A gente pode pegar direto o endpoint de estados.
+
+64
+00:04:54.000 --> 00:04:56.239
+E como é que a gente descobre como é que ele funciona?
+
+65
+00:04:56.239 --> 00:04:59.679
+Eu volto aqui assim para a documentação, procuro pela parte de estados,
+
+66
+00:04:59.760 --> 00:05:03.359
+no caso vai ser unidades federativas, está aqui embaixo, o Fs.
+
+67
+00:05:04.720 --> 00:05:09.279
+E para listar, está aqui a API, API v1, localidades, estados.
+
+68
+00:05:09.279 --> 00:05:12.640
+Então, é só mudar o endpoint, o final dessa URL aqui para estados.
+
+69
+00:05:14.640 --> 00:05:16.720
+E deve então aparecer o resultado que a gente quer.
+
+70
+00:05:18.079 --> 00:05:19.440
+Ó, vejam, já apareceu.
+
+71
+00:05:19.440 --> 00:05:23.760
+Então, agora está retornando uma lista de dicionários e cada dicionário representa um estado.
+
+72
+00:05:23.760 --> 00:05:28.640
+Então, eu tenho o id 53, distrito federal, 52 é Goiás,
+
+73
+00:05:28.640 --> 00:05:32.239
+51 é Mato Grosso, 50 é Mato Grosso do Sul,
+
+74
+00:05:32.239 --> 00:05:34.720
+43 é Rio Grande do Sul e assim por diante.
+
+75
+00:05:34.720 --> 00:05:39.760
+Agora, a gente já tem aqui nessa listinha o que a gente vai precisar usar para bater com API de nomes.
+
+76
+00:05:39.760 --> 00:05:42.399
+Beleza, a gente já tem toda a informação que a gente precisa aqui.
+
+77
+00:05:42.399 --> 00:05:44.720
+O que eu vou fazer agora é estruturar um pouquinho o código
+
+78
+00:05:44.720 --> 00:05:46.959
+para ficar um pouco mais claro do que a gente está fazendo.
+
+79
+00:05:46.959 --> 00:05:49.200
+O primeiro ponto de estruturação que eu quero fazer
+
+80
+00:05:49.200 --> 00:05:51.920
+é que a gente vai precisar repetir esse request aqui mais de uma vez.
+
+81
+00:05:51.920 --> 00:05:54.799
+Uma vez para API de localidades e outra vez para API de nomes.
+
+82
+00:05:54.799 --> 00:05:57.200
+Então, eu já quero transformar todo esse código aqui
+
+83
+00:05:57.279 --> 00:06:00.160
+que vai ser essencialmente igual para uma função.
+
+84
+00:06:00.160 --> 00:06:04.239
+Então, a função que eu vou criar que vai ser def.fazerRequest
+
+85
+00:06:05.359 --> 00:06:08.160
+e ela vai aceitar uma URL e parâmetros.
+
+86
+00:06:08.160 --> 00:06:10.880
+E o parâmetros aqui eu vou passar um argumento padrão,
+
+87
+00:06:11.679 --> 00:06:15.119
+um valor padrão, na verdade, para esse argumento parâmetros de none.
+
+88
+00:06:15.119 --> 00:06:17.359
+Por quê? Porque pode ser que eu não queira passar nenhum parâmetro,
+
+89
+00:06:17.359 --> 00:06:18.399
+daí ele não vai usar nada.
+
+90
+00:06:18.399 --> 00:06:20.480
+Mas eu posso também passar um dicionário como esse aqui
+
+91
+00:06:20.480 --> 00:06:22.480
+e ele vai usar isso para fazer request.
+
+92
+00:06:22.480 --> 00:06:23.200
+Então, vamos lá.
+
+93
+00:06:23.200 --> 00:06:26.000
+Vou passar todo mundo aqui embaixo para dentro da função.
+
+94
+00:06:28.160 --> 00:06:30.880
+Esse print aqui que estava de antes eu não vou precisar.
+
+95
+00:06:30.880 --> 00:06:33.600
+Fora isso, então, ele está pegando o resultado aqui assim
+
+96
+00:06:33.600 --> 00:06:35.440
+e agora eu não vou mais printar ele em tela,
+
+97
+00:06:35.440 --> 00:06:38.000
+o que eu vou fazer aqui é retornar o resultado.
+
+98
+00:06:38.000 --> 00:06:40.720
+Então, essa função vai retornar ou um JSON aqui assim,
+
+99
+00:06:40.720 --> 00:06:43.119
+uma lista de dicionários, o resultado do request,
+
+100
+00:06:43.119 --> 00:06:44.480
+ou caso tenha dado um erro,
+
+101
+00:06:44.480 --> 00:06:46.959
+ela vai retornar o none que está vindo daqui, por exemplo.
+
+102
+00:06:46.959 --> 00:06:49.600
+Mas algum desses valores ela vai acabar retornando.
+
+103
+00:06:49.600 --> 00:06:51.600
+Beleza, aqui em cima eu vou fazer uma outra função,
+
+104
+00:06:51.600 --> 00:06:54.160
+vou chamar pegarIdestados.
+
+105
+00:06:55.119 --> 00:06:58.399
+E essa função aqui eu vou querer que ela retorne um dicionário
+
+106
+00:06:58.399 --> 00:07:00.959
+onde a chave vai ser o id de cada um dos estados
+
+107
+00:07:00.959 --> 00:07:02.480
+e o valor vai ser o nome do estado,
+
+108
+00:07:02.480 --> 00:07:05.519
+para depois eu poder bater e cruzar com a API de nomes.
+
+109
+00:07:06.880 --> 00:07:09.519
+Então, faltou aqui, na verdade, botar o def na frente.
+
+110
+00:07:09.519 --> 00:07:11.679
+Essa parte eu vou querer passar aqui para dentro.
+
+111
+00:07:11.679 --> 00:07:13.600
+Então, essa é o url que eu vou querer pegar,
+
+112
+00:07:13.600 --> 00:07:14.799
+esses são os parâmetros.
+
+113
+00:07:15.440 --> 00:07:17.920
+E aí eu vou pegar os dados do estado,
+
+114
+00:07:19.040 --> 00:07:20.559
+melhor, dados dos estados.
+
+115
+00:07:20.559 --> 00:07:26.559
+Isso vai ser fazerRequest url igual url, parâmetros igual parâmetros.
+
+116
+00:07:27.359 --> 00:07:29.600
+Então, essa estrutura aqui de fazer o request
+
+117
+00:07:29.600 --> 00:07:31.040
+já é uma forma mais ou menos padrão,
+
+118
+00:07:31.040 --> 00:07:33.760
+uma função que vocês podem ter meio que sempre pronta,
+
+119
+00:07:33.760 --> 00:07:36.480
+porque bastante dos requests que vocês vão precisar fazer,
+
+120
+00:07:36.480 --> 00:07:38.239
+vocês vão querer ter exatamente essa estrutura.
+
+121
+00:07:38.239 --> 00:07:40.480
+Então, vocês vão ter uma coisa bastante parecida com isso.
+
+122
+00:07:40.480 --> 00:07:42.480
+Claro, eu poderia botar mais abstrações aqui,
+
+123
+00:07:42.480 --> 00:07:44.880
+porque todo request que eu estou fazendo aqui é do tipo get,
+
+124
+00:07:44.880 --> 00:07:46.480
+vocês poderiam ter tipos diferentes,
+
+125
+00:07:46.480 --> 00:07:48.559
+poderia passar isso como um outro parâmetro adicional,
+
+126
+00:07:48.559 --> 00:07:50.160
+mas eu vou deixar dessa forma aqui,
+
+127
+00:07:50.160 --> 00:07:53.040
+porque isso já vai ser suficiente para o que eu quero fazer aqui nessa aula.
+
+128
+00:07:53.040 --> 00:07:53.600
+Então, beleza.
+
+129
+00:07:53.600 --> 00:07:54.880
+Eu peguei os dados dos estados,
+
+130
+00:07:54.880 --> 00:07:56.720
+aquela lista com dicionários dentro,
+
+131
+00:07:56.720 --> 00:07:58.160
+onde cada dicionário é um estado,
+
+132
+00:07:58.160 --> 00:08:01.679
+eu vou querer transformar isso naquele dicionário de id e nome do estado.
+
+133
+00:08:01.679 --> 00:08:02.320
+Então, vamos lá.
+
+134
+00:08:02.320 --> 00:08:04.959
+Primeiro, eu vou fazer esse dicionário aqui como um dicionário vazio,
+
+135
+00:08:04.959 --> 00:08:05.839
+dict estado.
+
+136
+00:08:07.119 --> 00:08:12.880
+E agora, para dados em dados estados,
+
+137
+00:08:12.880 --> 00:08:15.040
+eu vou querer extrair o id do estado,
+
+138
+00:08:15.679 --> 00:08:18.079
+estado igual a dados.
+
+139
+00:08:18.160 --> 00:08:20.880
+E aí, a chave, quando a gente passar esse valor aqui nivelado,
+
+140
+00:08:20.880 --> 00:08:23.040
+essa chave aqui é o f tracinho id.
+
+141
+00:08:24.720 --> 00:08:27.839
+E depois, nome estado vai ser igual a dados,
+
+142
+00:08:28.559 --> 00:08:29.920
+o f tracinho nome.
+
+143
+00:08:31.519 --> 00:08:33.119
+E agora, o dicionário de estados,
+
+144
+00:08:33.679 --> 00:08:37.119
+eu vou começar a inserir aqui o id do estado,
+
+145
+00:08:37.119 --> 00:08:39.200
+igual a nome do estado.
+
+146
+00:08:39.200 --> 00:08:42.880
+E no final, quero retornar, então, o dicionário desses estados.
+
+147
+00:08:44.000 --> 00:08:46.559
+Só dá um pouquinho de espaçamento aqui embaixo.
+
+148
+00:08:47.200 --> 00:08:49.039
+Vamos deixar aqui um pouquinho mais organizado.
+
+149
+00:08:49.039 --> 00:08:54.960
+O que eu vou fazer aqui é criar uma cláusula if name igual a main.
+
+150
+00:08:56.880 --> 00:09:00.400
+E aí, vai rodar uma função main que eu vou definir logo aqui em cima.
+
+151
+00:09:00.400 --> 00:09:04.000
+Vou criar uma função chamada def main, dois pontos.
+
+152
+00:09:04.000 --> 00:09:06.960
+E aqui, eu vou colocar o código que eu quero que execute,
+
+153
+00:09:06.960 --> 00:09:09.200
+que vai chamar as outras funções que eu acabei de criar.
+
+154
+00:09:09.200 --> 00:09:12.960
+Se vocês não conhecem essa estrutura aqui assim, if name igual a main,
+
+155
+00:09:12.960 --> 00:09:16.000
+isso é só uma forma de proteger o código entre aspas
+
+156
+00:09:16.000 --> 00:09:18.880
+e fazer com que ele execute essa função main,
+
+157
+00:09:18.880 --> 00:09:21.200
+só quando eu rodar esse script aqui diretamente.
+
+158
+00:09:21.200 --> 00:09:23.280
+É uma convenção que existe mais ou menos em Python,
+
+159
+00:09:23.280 --> 00:09:25.919
+a gente tem a explicação disso lá no curso de setup.
+
+160
+00:09:25.919 --> 00:09:28.159
+Mas não é tão relevante aqui para o conteúdo da aula,
+
+161
+00:09:28.159 --> 00:09:30.719
+é só uma forma que eu prefiro usar para organizar o código.
+
+162
+00:09:30.719 --> 00:09:32.880
+E o que essa função main vai fazer aqui,
+
+163
+00:09:32.880 --> 00:09:35.440
+inicialmente, eu vou só pegar aqui o id dos estados
+
+164
+00:09:35.440 --> 00:09:37.280
+para ver esse dicionário retornando.
+
+165
+00:09:37.280 --> 00:09:42.880
+Então, eu vou chamar aqui assim, dict estados igual a pegar id dos estados
+
+166
+00:09:42.960 --> 00:09:46.880
+e vou dar o print print aqui, com p print,
+
+167
+00:09:47.599 --> 00:09:50.479
+para exibir esse dicionário aqui e vamos ver isso acontecendo.
+
+168
+00:09:51.520 --> 00:09:52.880
+Vejam que já foi sucesso.
+
+169
+00:09:52.880 --> 00:09:56.080
+Agora, estou retornando aqui um número e sempre com o nome do estado associado.
+
+170
+00:09:56.080 --> 00:09:56.719
+Beleza.
+
+171
+00:09:56.719 --> 00:09:58.159
+Qual é o passo que está faltando aqui?
+
+172
+00:09:58.159 --> 00:09:59.840
+Fazer a chamada para pi de nomes.
+
+173
+00:10:00.000 --> 00:10:05.200
+e bater o ID de cada um dos resultados que vai vir dos nomes lá, que vão estar agrupados por estado,
+
+174
+00:10:05.200 --> 00:10:08.600
+com o nome do estado que já está dentro desse dicionário de estados.
+
+175
+00:10:08.600 --> 00:10:12.600
+Então, se eu voltar aqui para o código dessa primeira API, vocês vão ver que, na verdade,
+
+176
+00:10:12.600 --> 00:10:17.600
+ele está muito parecido com o código que a gente já tem aqui dentro dessas funções.
+
+177
+00:10:17.600 --> 00:10:20.799
+Eu vou, inclusive, até copiar essa função, que vai ficar um pouco mais fácil,
+
+178
+00:10:20.799 --> 00:10:23.200
+e vou botar ela aqui embaixo, colada.
+
+179
+00:10:23.200 --> 00:10:32.200
+E agora, ao invés de pegar a ID dos estados aqui, o que eu vou fazer é pegar frequência, nome por estado.
+
+180
+00:10:32.200 --> 00:10:35.400
+E o que eu tenho que mudar aqui assim? Eu tenho que mudar o URL, né?
+
+181
+00:10:35.400 --> 00:10:38.400
+Então, vai ser a mesma URL que a gente tinha aqui na outra aula.
+
+182
+00:10:39.799 --> 00:10:43.799
+Aqui, que é essa v2.census.nome.
+
+183
+00:10:43.799 --> 00:10:47.799
+E aí tem um argumento nome aqui, ou seja, esse nome aqui, como ele pode variar,
+
+184
+00:10:47.799 --> 00:10:49.799
+eu vou querer passar isso como argumento.
+
+185
+00:10:50.400 --> 00:10:54.400
+Então, isso vai ser um fstring, na verdade, para conseguir aceitar esse nome.
+
+186
+00:10:54.400 --> 00:10:59.000
+E esse nome vai entrar como argumento dessa função pegar frequência, nome por estado.
+
+187
+00:10:59.000 --> 00:11:03.400
+Beleza, qual é o parâmetro que eu quero passar para essa chamada que a gente já fez anteriormente?
+
+188
+00:11:03.400 --> 00:11:07.400
+Eu não vou querer passar o parâmetro sexo, mas eu vou querer passar esse grupo by, o f.
+
+189
+00:11:07.400 --> 00:11:11.400
+Então, vou copiar aqui também e substituir esse que eu tinha copiado de antes.
+
+190
+00:11:11.400 --> 00:11:15.400
+Então, agora, ao invés de dados de estados aqui serem esses dados frequências,
+
+191
+00:11:15.400 --> 00:11:18.400
+eu vou fazer request, passando URL e parâmetros.
+
+192
+00:11:19.400 --> 00:11:23.400
+E agora vai ser aqui dict frequências, por exemplo.
+
+193
+00:11:23.400 --> 00:11:26.400
+E agora a gente vai ter que lembrar, aqui assim, desses dados frequências,
+
+194
+00:11:26.400 --> 00:11:32.400
+que eu vou até iterar sobre eles aqui, eu preciso lembrar qual é a estrutura que tem nesses dados.
+
+195
+00:11:32.400 --> 00:11:37.400
+Então, nesse caso, vocês poderiam até pensar em voltar aqui para a documentação e olhar no esquema
+
+196
+00:11:37.400 --> 00:11:41.400
+dessa chamada de API qual é a estrutura, só que ela não vem exatamente dessa forma
+
+197
+00:11:41.400 --> 00:11:45.400
+no momento que a gente adiciona o grupo by, porque vai vir alguns valores e chaves diferentes.
+
+198
+00:11:45.400 --> 00:11:50.400
+Então, vai ficar mais fácil aqui, nesse caso, eu tirar essa parte intermediária,
+
+199
+00:11:50.400 --> 00:11:53.400
+printar aqui assim quais são os dados que estão vindo.
+
+200
+00:11:53.400 --> 00:11:57.400
+E, por enquanto, eu não vou retornar nada, eu só quero executar uma vez essa função aqui
+
+201
+00:11:57.400 --> 00:11:59.400
+para ver o que está acontecendo.
+
+202
+00:11:59.400 --> 00:12:03.400
+Para isso, então, eu vou vir aqui embaixo e chamar aqui dict frequência, por exemplo,
+
+203
+00:12:03.400 --> 00:12:07.400
+igual a pegar frequência nome por estado, por mais que ela ainda não retorna nada.
+
+204
+00:12:07.400 --> 00:12:10.399
+E eu preciso passar aqui um nome, então vai ser um argumento nome,
+
+205
+00:12:10.399 --> 00:12:12.399
+que eu também vou inserir aqui com uma entrada na main.
+
+206
+00:12:12.399 --> 00:12:14.399
+Então, um nome vai entrar aqui por baixo.
+
+207
+00:12:14.399 --> 00:12:18.399
+Eu vou botar aqui, por exemplo, o nome Juliano nesse momento.
+
+208
+00:12:18.399 --> 00:12:22.399
+E aqui eu não quero mais fazer esse print aqui assim, então eu vou remover, vou executar.
+
+209
+00:12:22.399 --> 00:12:27.399
+Então, beleza, ele está printando aqui assim, essa informação, só para vocês entenderem,
+
+210
+00:12:27.399 --> 00:12:30.399
+é porque eu chamei essa função aqui, pegar frequência nome por estado,
+
+211
+00:12:30.399 --> 00:12:35.399
+e para cada um dos valores aqui assim, eu estou printando o resultado que está vindo lá da API de nomes,
+
+212
+00:12:35.399 --> 00:12:37.399
+que estão agrupados, então, por localidade.
+
+213
+00:12:37.399 --> 00:12:41.399
+E o que eu vou querer extrair de cada um desses dados aqui que eu printei
+
+214
+00:12:41.399 --> 00:12:45.399
+é justamente esse id de localidade aqui para bater lá com a informação do estado,
+
+215
+00:12:45.399 --> 00:12:46.399
+que está no outro dicionário.
+
+216
+00:12:46.399 --> 00:12:49.399
+Eu vou querer extrair aqui de dentro também esse valor de proporção,
+
+217
+00:12:49.399 --> 00:12:53.399
+porque isso daqui indica a cada 100 mil habitantes qual é a frequência de um certo nome,
+
+218
+00:12:53.399 --> 00:12:56.399
+o nome que eu estou pesquisando, no caso, naquele estado.
+
+219
+00:12:56.399 --> 00:13:04.399
+Então, para extrair isso, aqui eu vou fazer id estado igual a dados localidade.
+
+220
+00:13:04.399 --> 00:13:06.399
+Eu estou pegando esse valor aqui.
+
+221
+00:13:06.399 --> 00:13:10.399
+E aí, atenção, que o que está acontecendo aqui, quando eu chamo essa API,
+
+222
+00:13:10.399 --> 00:13:13.399
+ela está retornando esse dado como string, isso é texto,
+
+223
+00:13:13.399 --> 00:13:16.399
+só que se a gente comparar e lembrar lá da chamada que a gente fez antes,
+
+224
+00:13:16.399 --> 00:13:18.399
+esse valor está voltando como um número inteiro.
+
+225
+00:13:18.399 --> 00:13:21.399
+Então, aqui assim, eu já vou converter para int para não ter problema depois
+
+226
+00:13:21.399 --> 00:13:23.399
+de um estar de um jeito e outro estar de outro.
+
+227
+00:13:24.399 --> 00:13:35.399
+Outro valor aqui assim, frequência igual a dados res zero proporção.
+
+228
+00:13:35.399 --> 00:13:37.399
+Proporção, dessa forma aqui.
+
+229
+00:13:37.399 --> 00:13:39.399
+Então, o que eu estou pegando aqui?
+
+230
+00:13:39.399 --> 00:13:42.399
+Eu estou pegando essa chave aqui, que é uma lista,
+
+231
+00:13:42.399 --> 00:13:44.399
+só que é uma lista que sempre tem um elemento.
+
+232
+00:13:44.399 --> 00:13:46.399
+E o elemento dessa lista é um dicionário,
+
+233
+00:13:46.399 --> 00:13:49.399
+cujo valor que eu quero extrair está associado aqui na chave proporção.
+
+234
+00:13:49.399 --> 00:13:51.399
+Isso que eu estou fazendo com essa linha.
+
+235
+00:13:51.399 --> 00:13:56.399
+E agora, então, dict frequências, o id do estado igual a...
+
+236
+00:14:00.399 --> 00:14:07.399
+Então, agora, dict frequências, o id do estado igual a frequência que calculou.
+
+237
+00:14:07.399 --> 00:14:10.399
+E agora eu vou retornar esse dicionário de frequências aqui.
+
+238
+00:14:10.399 --> 00:14:13.399
+Return dict frequências.
+
+239
+00:14:13.399 --> 00:14:14.399
+Então, vamos lá.
+
+240
+00:14:14.399 --> 00:14:17.399
+Só para a gente recapitular e entender tudo o que está acontecendo aqui.
+
+241
+00:14:17.399 --> 00:14:19.399
+Vou dar mais um enter aqui.
+
+242
+00:14:19.399 --> 00:14:23.399
+A gente tem uma chamada para a API que retorna os ids dos estados,
+
+243
+00:14:23.399 --> 00:14:27.399
+um dicionário onde cada chave é o id e cada valor é o nome do estado.
+
+244
+00:14:27.399 --> 00:14:29.399
+E a gente tem uma outra chamada para a API,
+
+245
+00:14:29.399 --> 00:14:32.399
+que está pegando a frequência de um nome que eu estou pesquisando
+
+246
+00:14:32.399 --> 00:14:33.399
+e está botando isso num dicionário,
+
+247
+00:14:33.399 --> 00:14:36.399
+onde a chave vai ser também o id de cada estado
+
+248
+00:14:36.399 --> 00:14:40.399
+e o valor associado é a frequência do nome naquele estado.
+
+249
+00:14:40.399 --> 00:14:42.399
+Então, agora a gente consegue cruzar as duas coisas
+
+250
+00:14:42.399 --> 00:14:46.399
+para eu poder exibir o nome do estado e exibir a frequência logo em seguida,
+
+251
+00:14:46.399 --> 00:14:49.399
+senão eu vou ter um número que eu não sei exatamente que estado corresponde.
+
+252
+00:14:49.399 --> 00:14:52.399
+E essas duas funções estão chamando esse fazerRequest,
+
+253
+00:14:52.399 --> 00:14:57.399
+que é, digamos, a base para fazer todos esses requests que a gente está construindo até aqui.
+
+254
+00:14:58.399 --> 00:15:03.399
+Então, agora só falta fazer a lógica para a gente conseguir exibir cada um daqueles valores.
+
+255
+00:15:03.399 --> 00:15:05.399
+Então, já tem os estados, já tem as frequências aqui.
+
+256
+00:15:05.399 --> 00:15:09.399
+Eu vou printar aqui primeiro só uma mensagem mais ou menos informativa,
+
+257
+00:15:09.399 --> 00:15:12.399
+algo como frequência do nome.
+
+258
+00:15:12.399 --> 00:15:14.399
+E aí eu vou exibir o nome aqui para o usuário.
+
+259
+00:15:15.399 --> 00:15:16.399
+Nome.
+
+260
+00:15:23.399 --> 00:15:25.399
+Nos estados.
+
+261
+00:15:25.399 --> 00:15:29.399
+Eu vou botar aqui por 100 mil habitantes.
+
+262
+00:15:29.399 --> 00:15:32.399
+Eu acho que é essa a informação que ele retorna, se eu não me engano.
+
+263
+00:15:34.399 --> 00:15:38.399
+E agora eu tenho que fazer, então, uma interação para id do estado
+
+264
+00:15:39.399 --> 00:15:44.399
+e nome do estado em dictestados.items.
+
+265
+00:15:44.399 --> 00:15:49.399
+Então, esse .items aqui vai iterar por chaves e valores desse dicionário aqui.
+
+266
+00:15:49.399 --> 00:15:51.399
+Eu tenho o id e o nome de cada um deles.
+
+267
+00:15:51.399 --> 00:15:56.399
+O que eu preciso pegar aqui, então, é a frequência daquele nome naquele estado.
+
+268
+00:15:56.399 --> 00:15:59.399
+Frequência estado igual a dictfrequência,
+
+269
+00:15:59.399 --> 00:16:03.399
+passando aqui a chave, então, que vai ser o id do estado.
+
+270
+00:16:04.399 --> 00:16:06.399
+E agora, enfim, eu posso printar.
+
+271
+00:16:06.399 --> 00:16:10.399
+Eu vou printar algo mais ou menos formatadinho, sei lá, uma setinha.
+
+272
+00:16:11.399 --> 00:16:13.399
+Botar aqui o nome do estado.
+
+273
+00:16:13.399 --> 00:16:17.399
+Botar aqui dois pontos e botar aqui depois frequência estado.
+
+274
+00:16:17.399 --> 00:16:19.399
+Vamos ver isso aqui acontecendo.
+
+275
+00:16:19.399 --> 00:16:25.399
+Dei alguns pequenos prints aqui antes porque eu deixei a parte do print que eu tinha rodado aqui.
+
+276
+00:16:25.399 --> 00:16:27.399
+Eu vou retirar ela agora, vou rodar de novo.
+
+277
+00:16:28.399 --> 00:16:30.399
+E vejam o resultado.
+
+278
+00:16:30.399 --> 00:16:33.399
+Frequência do nome Juliano nos estados a cada 5 mil habitantes.
+
+279
+00:16:33.399 --> 00:16:35.399
+Então, em Rondônia é 60.
+
+280
+00:16:35.399 --> 00:16:37.399
+Acre não tem tantos Julianos.
+
+281
+00:16:37.399 --> 00:16:41.399
+Amazonas, 27, 24. Qual será que é o estado que tem menos?
+
+282
+00:16:41.399 --> 00:16:43.399
+Maranhão tem 9.
+
+283
+00:16:44.399 --> 00:16:45.399
+Será que é no Maranhão?
+
+284
+00:16:45.399 --> 00:16:46.399
+Acho que é no Maranhão.
+
+285
+00:16:46.399 --> 00:16:48.399
+Então, no Maranhão tem muito poucos Julianos.
+
+286
+00:16:48.399 --> 00:16:50.399
+Acabei de descobrir isso agora.
+
+287
+00:16:50.399 --> 00:16:51.399
+Então, é isso, galera.
+
+288
+00:16:51.399 --> 00:16:56.399
+Vocês têm aqui o código pronto que está fazendo exatamente esse tipo de cruzamento de dados de duas APIs.
+
+289
+00:16:56.399 --> 00:16:58.399
+E agora, do jeito que eu estruturei o código aqui,
+
+290
+00:16:58.399 --> 00:17:02.399
+eu posso vir aqui embaixo nessa função main e trocar o nome para qualquer outra coisa.
+
+291
+00:17:02.399 --> 00:17:03.399
+Maria, por exemplo.
+
+292
+00:17:03.399 --> 00:17:04.399
+Vamos rodar.
+
+293
+00:17:05.399 --> 00:17:08.399
+A gente vê aqui já o nome muito mais frequente de todos os estados.
+
+294
+00:17:08.399 --> 00:17:12.399
+A gente pode descobrir qual é o estado onde a frequência é maior olhando essa listinha aqui assim.
+
+295
+00:17:12.399 --> 00:17:16.399
+E eu espero de verdade que vocês tenham notado como isso daqui é interessante, na verdade.
+
+296
+00:17:16.399 --> 00:17:19.399
+Porque eu estou fazendo chamadas para API externa.
+
+297
+00:17:19.399 --> 00:17:21.399
+Eu não estou salvando nenhum dado localmente.
+
+298
+00:17:21.399 --> 00:17:22.399
+Eu poderia até salvar, né?
+
+299
+00:17:22.399 --> 00:17:24.399
+Mas eu não estou salvando eles.
+
+300
+00:17:24.399 --> 00:17:26.399
+Ele está só executando isso em memória.
+
+301
+00:17:26.399 --> 00:17:27.399
+Está executando muito rápido.
+
+302
+00:17:27.399 --> 00:17:30.399
+E está combinando esses dados e me exibindo uma coisa muito interessante.
+
+303
+00:17:30.399 --> 00:17:33.399
+E é só mudar aqui assim um valor agora do meu código
+
+304
+00:17:33.399 --> 00:17:37.399
+que toda parte do que está processando por trás já está pronto e está funcionando.
+
+305
+00:17:37.399 --> 00:17:40.399
+Então, isso daqui acaba sendo muito poderoso.
+
+306
+00:17:40.399 --> 00:17:43.399
+E essa é a estrutura básica que vocês vão trabalhar com qualquer API, tá?
+
+307
+00:17:43.399 --> 00:17:45.399
+Qualquer API vocês vão fazer chamadas diferentes.
+
+308
+00:17:45.399 --> 00:17:47.399
+Vocês vão ter que combinar valores.
+
+309
+00:17:47.399 --> 00:17:52.399
+E esse passo a passo que eu fui montando aqui, que eu espero que não tenha ficado muito confuso,
+
+310
+00:17:52.399 --> 00:17:58.399
+mas essa ideia de chamar e aí terá e extrair os valores que a gente quer ali de dicionários,
+
+311
+00:17:58.399 --> 00:18:02.399
+passar isso para um dicionário que faz mais sentido de acordo com o nosso uso,
+
+312
+00:18:02.399 --> 00:18:06.399
+é basicamente o que vocês vão fazer o tempo todo quando vocês estiverem trabalhando com APIs.
+
+313
+00:18:06.399 --> 00:18:09.399
+Como os dados que retornam são sempre dicionários e listas,
+
+314
+00:18:09.399 --> 00:18:11.399
+porque normalmente vai ser no formato JSON,
+
+315
+00:18:11.399 --> 00:18:14.399
+então acaba existindo sempre esse trabalho de processamento dos dados,
+
+316
+00:18:14.399 --> 00:18:18.399
+de extrair os valores que eu quero e passar para os lugares onde esses dados precisam estar.
+
+317
+00:18:18.399 --> 00:18:21.399
+Então, se vocês entenderem essa lógica aqui do que está acontecendo,
+
+318
+00:18:21.399 --> 00:18:24.399
+vocês vão conseguir trabalhar com qualquer API,
+
+319
+00:18:24.399 --> 00:18:27.399
+porque basicamente vai ser exatamente isso.
+
+320
+00:18:27.399 --> 00:18:30.399
+Botam uma URL, botam os parâmetros que precisam passar,
+
+321
+00:18:30.399 --> 00:18:34.400
+pegam os dados, organizam os dados da forma que precisa ser organizado,
+
+322
+00:18:34.400 --> 00:18:37.400
+exibem ou salvem os dados, façam o que precisar fazer com aqueles dados.
+
+323
+00:18:37.400 --> 00:18:38.400
+É isso.
+
+324
+00:18:38.400 --> 00:18:42.400
+E agora na próxima aula eu quero fazer um pequeno projetinho com vocês,
+
+325
+00:18:42.400 --> 00:18:46.400
+onde ao invés de exibir só esses dados no console que não tem muita graça,
+
+326
+00:18:46.400 --> 00:18:49.400
+eu já quero rodar isso num dashboardzinho bastante simples,
+
+327
+00:18:49.400 --> 00:18:53.400
+onde vocês vão ver isso acontecendo também em tempo real com uma interface um pouquinho mais bonitinha.
+
+328
+00:18:53.400 --> 00:18:54.400
+Então, até lá.
+

@@ -1,0 +1,398 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:02.100
+Nessa aula, agora eu vou mostrar como é que a gente faz
+
+2
+00:00:02.200 --> 00:00:04.500
+para atualizar dashboards que contêm gráficos.
+
+3
+00:00:04.600 --> 00:00:06.500
+Como é que eu troco a essência do gráfico,
+
+4
+00:00:06.600 --> 00:00:08.600
+os componentes, os elementos internos dele.
+
+5
+00:00:09.100 --> 00:00:10.900
+Então, eu vou construir aqui com vocês,
+
+6
+00:00:11.000 --> 00:00:12.700
+vou passar, na verdade, sobre a construção,
+
+7
+00:00:12.800 --> 00:00:14.600
+porque a gente já viu todas as etapas,
+
+8
+00:00:15.000 --> 00:00:16.000
+desse gráfico aqui.
+
+9
+00:00:16.300 --> 00:00:19.200
+Ele é um gráfico contendo dados que ele chama de Gapminder,
+
+10
+00:00:19.300 --> 00:00:23.200
+que são informações de dados demográficos
+
+11
+00:00:23.300 --> 00:00:24.800
+de diversos países ao longo dos anos.
+
+12
+00:00:25.100 --> 00:00:27.300
+Então, tem, acho que, grande parte dos países do mundo aqui
+
+13
+00:00:27.300 --> 00:00:28.800
+com expectativa de vida,
+
+14
+00:00:29.000 --> 00:00:31.000
+com PIB per capita, com população.
+
+15
+00:00:31.400 --> 00:00:34.300
+E aqui eu estou plotando especificamente expectativa de vida
+
+16
+00:00:34.400 --> 00:00:36.700
+em relação ao PIB per capita de diversos países.
+
+17
+00:00:37.100 --> 00:00:38.600
+Isso aqui em 1952.
+
+18
+00:00:38.800 --> 00:00:41.600
+Então, esse gráfico vai permitir que a gente vá passando
+
+19
+00:00:41.700 --> 00:00:42.700
+ao longo do tempo
+
+20
+00:00:42.800 --> 00:00:44.700
+e vendo como é que os países estão se comportando.
+
+21
+00:00:44.800 --> 00:00:46.100
+Então, a gente tem aqui a China.
+
+22
+00:00:46.200 --> 00:00:48.100
+A China está avançando bastante ao longo do tempo.
+
+23
+00:00:48.200 --> 00:00:49.400
+É um país bem populoso.
+
+24
+00:00:50.400 --> 00:00:52.400
+E é isso. Quero mostrar como a gente faz isso.
+
+25
+00:00:52.700 --> 00:00:53.900
+Então, esse gráfico aqui,
+
+26
+00:00:54.000 --> 00:00:56.600
+eu baixei um CSV da internet,
+
+27
+00:00:56.600 --> 00:00:59.000
+eu usei um comando do Pandas chamado readsSV,
+
+28
+00:00:59.400 --> 00:01:01.500
+peguei uma folha de estilos padrão
+
+29
+00:01:02.500 --> 00:01:05.500
+e instancei o nosso app da mesma forma como sempre.
+
+30
+00:01:05.900 --> 00:01:07.900
+O nosso layout é bem simples.
+
+31
+00:01:08.000 --> 00:01:11.200
+Ele contém o gráfico, ou seja, dcc.graph.
+
+32
+00:01:11.500 --> 00:01:13.200
+Eu deixei esse gráfico vazio,
+
+33
+00:01:13.300 --> 00:01:15.900
+ou seja, reparem que eu não passei o atributo figure aqui,
+
+34
+00:01:16.000 --> 00:01:17.100
+que ele tinha que ter passado,
+
+35
+00:01:17.500 --> 00:01:18.800
+e criei um slider aqui,
+
+36
+00:01:19.100 --> 00:01:21.800
+que esse slider vai ser esse id.slider.
+
+37
+00:01:22.100 --> 00:01:26.300
+O valor mínimo desse slider vai ser o menor valor dos anos.
+
+38
+00:01:26.700 --> 00:01:28.800
+O máximo vai ser o maior valor dos anos.
+
+39
+00:01:28.900 --> 00:01:31.400
+Eu optei por começar ele com o valor mínimo.
+
+40
+00:01:31.800 --> 00:01:33.000
+E as marcações...
+
+41
+00:01:33.500 --> 00:01:35.900
+Lembram que a gente tem que ter um dicionário contendo o valor,
+
+42
+00:01:36.000 --> 00:01:38.300
+neste caso aqui de marcações, para slider.
+
+43
+00:01:38.400 --> 00:01:41.800
+Não confundam com o options do checklist ou o drop-down menu.
+
+44
+00:01:42.400 --> 00:01:44.900
+Então, aqui a gente tem que ter um dicionário contendo o valor
+
+45
+00:01:45.000 --> 00:01:48.000
+e o label e o valor.
+
+46
+00:01:48.500 --> 00:01:51.700
+Então, eu só iterei pelos valores únicos dos anos
+
+47
+00:01:51.800 --> 00:01:53.700
+e criei uma string contendo um par,
+
+48
+00:01:53.800 --> 00:01:56.400
+ano, ano, ano, ano, ano e assim por diante.
+
+49
+00:01:57.500 --> 00:01:59.800
+Então, esse é o nosso layout, bem simples.
+
+50
+00:02:00.100 --> 00:02:01.200
+E o que eu quero fazer?
+
+51
+00:02:01.500 --> 00:02:04.500
+Eu quero que toda vez que eu clique nesse valor aqui,
+
+52
+00:02:04.800 --> 00:02:07.900
+a gente recalcule os dados que têm que ser plotados aqui.
+
+53
+00:02:08.300 --> 00:02:11.400
+Então, como que a gente faz isso utilizando os callbacks?
+
+54
+00:02:11.900 --> 00:02:14.600
+Lembrem que o callback nada mais é do que uma função.
+
+55
+00:02:14.800 --> 00:02:16.700
+É essa função que eu acabei criando aqui.
+
+56
+00:02:16.900 --> 00:02:18.700
+Então, vou ignorar, por enquanto, essas linhas.
+
+57
+00:02:18.800 --> 00:02:20.700
+Aqui eu estou executando o nosso projeto.
+
+58
+00:02:21.200 --> 00:02:24.000
+E eu coloquei aqui o que está ligado no nosso projeto.
+
+59
+00:02:24.500 --> 00:02:30.000
+A gente quer que o output seja uma nova figure do nosso gráfico.
+
+60
+00:02:30.100 --> 00:02:32.900
+Então, é graph with slider, que seria isso daqui.
+
+61
+00:02:33.300 --> 00:02:36.400
+A gente quer que o resultado dessa função seja uma nova figure,
+
+62
+00:02:36.500 --> 00:02:38.600
+que ele vai recalcular e jogar a figure lá dentro.
+
+63
+00:02:39.100 --> 00:02:41.300
+E eu quero que essa função seja chamada
+
+64
+00:02:41.400 --> 00:02:44.900
+sempre que houver qualquer alteração no valor selecionado
+
+65
+00:02:45.200 --> 00:02:47.700
+do nosso slider, que é o que está aqui em cima.
+
+66
+00:02:48.500 --> 00:02:50.700
+Então, para isso, eu preciso devolver uma figure,
+
+67
+00:02:50.800 --> 00:02:52.100
+eu preciso plotar uma figure.
+
+68
+00:02:52.300 --> 00:02:53.600
+E como é que a gente plota figure?
+
+69
+00:02:53.600 --> 00:02:55.500
+Se vocês voltarem no curso de Plotly,
+
+70
+00:02:55.700 --> 00:02:58.000
+a gente tem duas formas, ou usando o Plotly Express,
+
+71
+00:02:58.100 --> 00:03:00.800
+ou usando os métodos de criação de figure normal do Plotly.
+
+72
+00:03:01.900 --> 00:03:05.100
+Nesse caso aqui, eu usei o Plotly Express, por ser mais fácil.
+
+73
+00:03:06.300 --> 00:03:08.900
+E o que eu fiz? Eu peguei o valor do ano
+
+74
+00:03:09.100 --> 00:03:11.400
+e eu peguei esse valor e eu coloquei que o meu dataframe
+
+75
+00:03:11.500 --> 00:03:14.800
+vai ser o dataframe.ano selecionado nesse valor.
+
+76
+00:03:15.200 --> 00:03:17.000
+E eu tenho um dataframe filtrado aqui,
+
+77
+00:03:17.200 --> 00:03:21.000
+que eu vou só criar um px.scatter, uma figure qualquer.
+
+78
+00:03:21.600 --> 00:03:23.500
+Vou colocar aqui um transition duration,
+
+79
+00:03:23.600 --> 00:03:25.000
+ou seja, eu não quero que essa transição,
+
+80
+00:03:25.100 --> 00:03:28.300
+quando houver distinção entre os dois, ela ocorra abruptamente.
+
+81
+00:03:28.400 --> 00:03:30.800
+É um parâmetro que o Update Layout tem.
+
+82
+00:03:31.200 --> 00:03:33.800
+Não é necessário, é só para a gente ter aquele efeito devagar.
+
+83
+00:03:34.200 --> 00:03:37.000
+Mas é isso. Em essência, o que a gente está fazendo é
+
+84
+00:03:37.100 --> 00:03:38.900
+essa função vai retornar uma figure.
+
+85
+00:03:39.000 --> 00:03:42.400
+E a figure vai ser calculada sempre pegando o valor
+
+86
+00:03:42.500 --> 00:03:44.800
+que foi selecionado no nosso slider.
+
+87
+00:03:45.200 --> 00:03:47.900
+E ele vai encaixar no nosso valor lá e nos dar esse gráfico.
+
+88
+00:03:48.300 --> 00:03:52.700
+Então é assim que a gente tem uma forma de utilizar o callback
+
+89
+00:03:52.800 --> 00:03:56.700
+para montar um gráfico de plotly, um dashboard com plotly
+
+90
+00:03:56.900 --> 00:03:59.500
+e atualizar essa figura dessa forma.
+
+91
+00:03:59.600 --> 00:04:01.400
+Eu acho que esse é o conceito que mais me confundiu
+
+92
+00:04:01.500 --> 00:04:03.200
+quando eu comecei a aprender como é que eu faço
+
+93
+00:04:03.300 --> 00:04:05.400
+para trocar valor de figure, mas em essência é isso,
+
+94
+00:04:05.500 --> 00:04:08.000
+é criar uma nova figure e devolvê-la na função.
+
+95
+00:04:09.400 --> 00:04:10.900
+Então essa aula foi um pouco mais rápida,
+
+96
+00:04:11.000 --> 00:04:13.500
+porque eu já parto do princípio que vocês fizeram as aulas anteriores
+
+97
+00:04:13.600 --> 00:04:15.000
+e entenderam bem os outros conceitos.
+
+98
+00:04:15.100 --> 00:04:17.000
+Mas qualquer dúvida que tenha ficado daqui,
+
+99
+00:04:17.000 --> 00:04:18.500
+deixe nos comentários abaixo.
+

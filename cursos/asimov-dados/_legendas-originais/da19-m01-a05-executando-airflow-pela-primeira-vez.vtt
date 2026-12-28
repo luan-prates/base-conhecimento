@@ -1,0 +1,178 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:08.140
+Olá, muito bem-vindos novamente a nossa aula. Estamos aqui com o manual do Airflow aberto e eu vou fazer uma execução simples e rápida do Airflow.
+
+2
+00:00:08.140 --> 00:00:21.340
+Não é ainda o nosso ambiente, tá? O ambiente que a gente vai utilizar para executar o Airflow em desenvolvimento, mas vai servir para a gente ter uma visão geral de como o Airflow funciona a partir da interface gráfica agora.
+
+3
+00:00:21.340 --> 00:00:32.740
+Então, no manual do Airflow, ele te dá esse arquivo docker-compose.iaml, que tem a descrição de todos os serviços que vão ser levantados e todos os volumes que vão ser criados.
+
+4
+00:00:32.740 --> 00:00:40.880
+Com cada serviço, no curso de Docker, seria você ter um Dockerfile separado. Aqui não, aqui vai ser todo mundo junto em um único arquivo.
+
+5
+00:00:40.880 --> 00:00:46.740
+Não se preocupe quando chegar a hora certa, eu vou explicar parte por parte desse Dockerfile.
+
+6
+00:00:46.740 --> 00:01:01.580
+Inclusive, eu faço algumas edições, porque eu não gostei da organização dele, desse Dockerfile, não gostei da organização dele e o pessoal do Airflow disse que isso aqui é só uma referência, não seria uma coisa que necessariamente você levaria para a produção.
+
+7
+00:01:01.580 --> 00:01:12.500
+Então, você pode baixar utilizando o curl ou propriamente o navegador. Eu já fiz isso, eu já baixei, eu estou em uma parte de testes aqui e eu estou aqui com o meu Dockerfile.
+
+8
+00:01:12.500 --> 00:01:22.540
+Além disso, eu crio um arquivo de env, de ambiente, e eu coloco a variável de ambiente Airflow e o id 5000. O que é isso?
+
+9
+00:01:22.540 --> 00:01:36.699
+É o usuário padrão do Airflow, que é chamado Airflow esse usuário, e esse usuário ele executa processos dentro dos containers, e esse número é o userid desse usuário.
+
+10
+00:01:36.699 --> 00:01:51.339
+Mais para frente, eu vou mostrar que isso aqui dá uma coisa um pouco chata do Airflow, que eu não gosto, mas é uma coisa que eles justificam no manual, que é internamente muita coisa executa com o root ou com esse usuário Airflow.
+
+11
+00:01:51.339 --> 00:01:58.540
+E isso quebra um pouco as permissões do diretório das DAGs, principalmente para usuários Linux, que no meu caso aqui.
+
+12
+00:01:58.540 --> 00:02:16.259
+Se você está usando o Windows e o Docker Desktop, você não vai sentir essa diferença, você pode criar também essa variável de ambiente, é necessário, com o id 5000 que vai funcionar do mesmo jeito, mas para o usuário Linux tem uma diferença que eu vou mostrar depois para vocês.
+
+13
+00:02:16.259 --> 00:02:36.699
+Ok, então voltando aqui para o terminal, eu vou fazer simplesmente Docker, Compose, Up, e eu vou fazer o "-d", para ir para o background, então o Docker é o comando que você já sabe, está instalado na sua máquina, tanto faz se você está no Linux, que já tem a máquina virtual que eu vou fornecer junto com o projeto.
+
+14
+00:02:36.699 --> 00:03:00.259
+Compose, então dizendo para ele ler o arquivo Compose, que é aquele arquivo que está ali, docker-compose.yml, e Up é para ele levantar todos os serviços, o "-d", significa que ele depois vai colocar em background tudo para não ocupar o meu terminal, isso demora um pouquinho, porque ele cria e inicia cada serviço, sendo que o primeiro a ser iniciado é esse serviço init aqui.
+
+15
+00:03:00.259 --> 00:03:27.139
+O serviço init, pessoal, basicamente o que ele faz é criar alguns diretórios dentro do seu projeto, no caso na pasta que eu estou aqui, e mudar permissões de arquivos, basicamente ele faz isso, então esse init é o serviço mais simples que tem, bom, ele levantou o serviço e liberou o terminal para a gente, agora nós vamos no navegador e vamos colocar aqui localhost 8080, lembra?
+
+16
+00:03:27.380 --> 00:03:55.619
+A porta de entrada para a gente é o port 8080, como eu tinha mostrado naquele fluxograma, usuário padrão é Airflow, e a senha padrão também é Airflow, então você faz o login, para saber logo se está tudo correndo bem, aqui tem que estar tudo verdinho a saúde, tanto dos metadados, que é o Postgres, como o agendador, que é o scheduler, como o disparador, que é o trigger, como o processador de DAGs, como o DAG processor, eles tem que estar tudo verdinho aqui,
+
+17
+00:03:55.619 --> 00:04:22.100
+se não estiver verdinho, então tem algum problema, se for o DAG processor, provavelmente você esqueceu de colocar aquele arquivo .env, com os dados que eu mostrei para você, sem colocar isso ele começa a dar erro, principalmente se você está no Linux, então se isso aqui ficar vermelho por muito tempo, porque o serviço ele checa de tantos e tantos segundos se ele está saudável, ele pode até piscar por algum momento que ele não está saudável,
+
+18
+00:04:22.100 --> 00:04:50.739
+mas se ele demorar, é porque não está saudável, então não está saudável, quer dizer que você não configurou alguma coisa correta, então você tem várias DAGs aqui, essas DAGs são de exemplo, nem todas você vai conseguir executar, porque elas dependem de recursos que você não configurou, além disso você tem um Assets, que é uma outra abordagem do Airflow, mas eu vou me fixar mais nas DAGs aqui nesse projeto,
+
+19
+00:04:50.820 --> 00:05:18.820
+você pode navegar sobre os logs de auditoria, os XCOM, que basicamente é uma maneira com que tasks se comunicam, que mandam a saída de uma task para virar a entrada de outra, e na parte administrativa você tem variáveis, então você pode setar a variável de ambiente, e uma coisa interessante são as conexões, a gente vai precisar disso aqui, por exemplo, para definir a conexão com a API do aeroporto de Skipool,
+
+20
+00:05:18.980 --> 00:05:42.179
+bom, como eu disse para vocês, isso aqui é um mundo, é um mundo Airflow, mas vamos nos concentrar nas partes mais importantes, e no caso agora é a DAG, vamos olhar aqui uma DAG de exemplo, então vou colocar aqui Branching, e aparece esse exemplo, Branch DateTimeOperator, então essa aqui é a cara da DAG, então cada uma dessas aqui é uma task da DAG,
+
+21
+00:05:42.500 --> 00:06:09.140
+então essa task aqui, chamada DateTimeBranch, que foi construída usando um operador chamado Branch DateTimeOperator, ela vai executar, e como ela é uma task de branch, ela pode executar a parte de cima ou executar a parte de baixo, parecido com aquele DAG que eu mostrei, que separava dados de volta e dados de clima,
+
+22
+00:06:09.140 --> 00:06:28.420
+então pode ter uma, no caso aqui é um IF, é um ou outro, não os dois, isso aqui pessoal, se reflete 100% no que está no código, que você pode ver aqui, você não edita por aqui normalmente, você não edita por aqui, você simplesmente visualiza, você não edita por aqui,
+
+23
+00:06:28.420 --> 00:06:50.179
+aí você vê aqui, Branch Time Operator, que é esse cara aqui, aí tem um task ID, DateTimeBranch, que está aqui o nome, e vários dados que a gente não vai cobrir agora, e estão aqui os dois, Date in Range, usando um Empty Operator, está aqui, Empty Operator, Date in Range, e outro que usa também um Empty Operator, Date Outside Range,
+
+24
+00:06:50.179 --> 00:07:17.940
+então você consegue definir a DAG, usando operadores, e aqui está a questão da hierarquia, quem executa primeiro, mas isso a gente vê mais para frente, além disso, você tem as execuções da DAG, no caso, eu vou mostrar aqui, uma outra maneira de você ver a DAG, que é por task listada, e vamos fazer a execução dela, vamos acionar essa DAG,
+
+25
+00:07:18.899 --> 00:07:40.420
+aí ela vai executar primeiro, ela vai executar DateTimeBranch, e depois vai escolher uma das duas para executar, no caso, ela executou a DateTimeBranch, e a Outside Range, ela não executou a Date in Range, que foi pulado, se fosse na interface inglesa, aqui seria Success e Skipped,
+
+26
+00:07:40.579 --> 00:07:56.579
+no grafo, você vendo o grafo, você visualiza que essa daqui, que está uma corzinha rosa, com Skipped, ela não foi executada, mas sim a DateTimeBranch e a Date Outside Range, está certo?
+
+27
+00:07:56.579 --> 00:08:22.100
+você consegue ver, nas instâncias que foram executadas, o que aconteceu em cada tarefa, por exemplo, aqui na DateTimeBranch, você consegue ver o Log, você consegue ver o Xcom, que no caso, é dados gerados por essa task, você consegue ver Log de Auditoria, que não tem, o código e detalhes, em detalhes tem várias coisas,
+
+28
+00:08:22.179 --> 00:08:44.020
+aqui você também consegue ver a versão da DAG, da DAG como um todo, tempo de duração, quanto tempo ela executou, a data inicial de execução e a data final, no caso, aqui da task em si, não da DAG como um todo, na navegação, você pode usar para chegar na DAG, mas também você pode utilizar para chegar nas execuções, está certo?
+
+29
+00:08:44.020 --> 00:09:13.539
+a gente vai explorar essa interface gráfica com mais detalhes depois, mas isso vai ser feito a partir da próxima aula, onde você vai escrever a sua primeira DAG, aí lá, nesse setup novo, que é um arquivo compactado, que eu vou providenciar para você, vou te fornecer, você não vai precisar fornecer aquele arquivo de ambiente, aquele arquivo .env, porque o meu Docker Compose, lá do setup,
+
+30
+00:09:13.539 --> 00:09:16.500
+ele é modificado, está certo?
+
+31
+00:09:16.500 --> 00:09:39.539
+basta você descompactar e fazer como eu vou fazer, que é levantar o serviço e entrar no código dentro do DevContainer, que é uma coisa que você vai ver aqui, eu só edito o código em desenvolvimento dentro do DevContainer, por causa do esquema de permissões, que esse serviço aqui, init, mexe, que permissões são essas?
+
+32
+00:09:39.539 --> 00:10:00.179
+você vai ver agora, vou fazer um ls-l, olha o que está acontecendo, tem coisas que são do meu usuário, que é o Asimov, mas tem coisas que estão aparecendo como usuário 5000, que faz parte do grupo root, isso porque está sendo modificado essas permissões dentro do container e está refletindo fora, porque esses arquivos,
+
+33
+00:10:00.000 --> 00:10:04.000
+Os arquivos estão montados usando o Bindemount, então está refletindo fora.
+
+34
+00:10:04.000 --> 00:10:09.000
+E se eu tentar editar esse arquivo aqui fora, fora do container, não vai dar certo,
+
+35
+00:10:09.000 --> 00:10:13.000
+porque eu sou usuário, na verdade, que tem um ID1000, sou usuário Asimov.
+
+36
+00:10:13.000 --> 00:10:18.000
+Então eu não consigo editar, por exemplo, as DAGs, eu só consigo editar dentro do DevContainer.
+
+37
+00:10:18.000 --> 00:10:23.000
+É uma limitação que eu percebi ao usar o Airflow, mas isso aí não chega a ser um problema,
+
+38
+00:10:23.000 --> 00:10:25.000
+porque o VS Code resolve pra gente.
+
+39
+00:10:25.000 --> 00:10:29.000
+Na próxima aula você vai escrever o seu primeiro dev, tá certo?
+
+40
+00:10:29.000 --> 00:10:32.000
+Eu vou dar pra você 4 DAGs de exemplo em aulas seguidas,
+
+41
+00:10:32.000 --> 00:10:36.000
+pra gente chegar com propriedade no projeto do Aeroporto de Esquipul,
+
+42
+00:10:36.000 --> 00:10:38.000
+e escrever nossas DAGs com mais fluidez, tá bom?
+
+43
+00:10:38.000 --> 00:10:40.000
+Então a gente fica aqui, e até a próxima aula.
+
+44
+00:10:40.000 --> 00:10:41.000
+Tchau, tchau.
+

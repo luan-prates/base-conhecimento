@@ -1,0 +1,466 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.760
+E agora que a gente já entendeu como o modelo de Softmax funciona,
+
+2
+00:00:03.840 --> 00:00:06.040
+o que é entropia, o que é cross-entropia,
+
+3
+00:00:06.120 --> 00:00:08.960
+vamos partir para o código e tentar fazer com que ele aprenda
+
+4
+00:00:09.040 --> 00:00:11.680
+a classificar as nossas classes de pétalas.
+
+5
+00:00:11.760 --> 00:00:14.160
+Eu vou voltar no nosso problema anteriormente.
+
+6
+00:00:14.240 --> 00:00:16.200
+Eu vou pegar aqui a classe Data.
+
+7
+00:00:16.480 --> 00:00:20.320
+Lembrem, a gente fez um import disso quando estava explicando regressão logística.
+
+8
+00:00:20.720 --> 00:00:24.440
+Dessa vez, eu vou pegar duas classes para a gente poder visualizar isso melhor.
+
+9
+00:00:24.720 --> 00:00:28.120
+A classe 2, eu vou passar uma tupla aqui, e a classe 3.
+
+10
+00:00:28.280 --> 00:00:31.160
+E em vez de agora tentar alterar a minha classe Target,
+
+11
+00:00:31.240 --> 00:00:33.640
+eu vou pegar ela pura e simplesmente do jeito que ela é.
+
+12
+00:00:33.720 --> 00:00:37.440
+Então, baseado nessas duas features aqui, que são largura e altura da sépala,
+
+13
+00:00:37.520 --> 00:00:40.440
+a gente vai tentar encontrar que classe isso aqui pertence.
+
+14
+00:00:40.640 --> 00:00:43.800
+Então, eu vou utilizar aqui o Softmax regression,
+
+15
+00:00:44.040 --> 00:00:49.600
+e ele, dentro do scikit-learn, já vai estar dentro do logistic regression.
+
+16
+00:00:49.680 --> 00:00:52.400
+Com a única diferença que, se por padrão,
+
+17
+00:00:52.480 --> 00:00:55.160
+eu tentar treinar o modelo da forma como ele está,
+
+18
+00:00:55.520 --> 00:01:00.280
+o scikit-learn vai treinar três modelos diferentes de regressão logística.
+
+19
+00:01:00.360 --> 00:01:04.160
+Porque, lembra, ele só calcula a probabilidade de ser de uma classe ou não.
+
+20
+00:01:04.480 --> 00:01:06.680
+Então, ele vai fazer três modelos internamente
+
+21
+00:01:06.760 --> 00:01:09.040
+e vai nos dar a probabilidade do maior deles
+
+22
+00:01:09.120 --> 00:01:12.640
+e vai dizer que o maior dos meus modelos previu, que é isso ou logo é isso.
+
+23
+00:01:13.040 --> 00:01:16.840
+Só que eu posso passar um parâmetro aqui, Multiclass,
+
+24
+00:01:17.240 --> 00:01:18.960
+e eu passar Multinomial.
+
+25
+00:01:19.200 --> 00:01:21.880
+E, ao fazer isso, eu estou dizendo para o scikit-learn
+
+26
+00:01:21.960 --> 00:01:24.280
+que eu quero que ele use uma regressão Softmax.
+
+27
+00:01:24.360 --> 00:01:28.160
+E eu vou dar um Softmax.fit no valor X e no valor Y.
+
+28
+00:01:28.480 --> 00:01:31.480
+E tudo isso que a gente falou até agora, todas essas aulas, etc.,
+
+29
+00:01:31.560 --> 00:01:33.360
+é simplesmente para reduzir isso aqui.
+
+30
+00:01:33.680 --> 00:01:36.520
+Internamente, ele vai pegar a nossa crozentropia,
+
+31
+00:01:36.640 --> 00:01:38.520
+vai calcular a derivada dela,
+
+32
+00:01:38.600 --> 00:01:41.560
+ou seja, como uma pequena alteração nos parâmetros
+
+33
+00:01:41.640 --> 00:01:43.320
+altera a minha crozentropia,
+
+34
+00:01:43.600 --> 00:01:45.720
+vai fazendo várias iterações sucessivas
+
+35
+00:01:45.800 --> 00:01:47.960
+até que a gente consiga fazer com que o nosso modelo
+
+36
+00:01:48.040 --> 00:01:51.160
+esteja cuspindo as probabilidades que melhor resultem
+
+37
+00:01:51.400 --> 00:01:53.560
+nessa combinação de parâmetros aqui em cima.
+
+38
+00:01:53.840 --> 00:01:56.400
+Então, eu vou executar. Ele fez o meu treinamento.
+
+39
+00:01:56.680 --> 00:01:59.040
+E agora eu poderia pegar um ponto qualquer aqui.
+
+40
+00:01:59.280 --> 00:02:01.960
+Por exemplo, eu vou pedir para ele predizer o que ele acha
+
+41
+00:02:02.120 --> 00:02:04.520
+se eu passar 5 e 2.
+
+42
+00:02:04.720 --> 00:02:07.280
+Aqui só faltou uma lista a mais.
+
+43
+00:02:08.040 --> 00:02:09.240
+É uma lista de listas.
+
+44
+00:02:09.400 --> 00:02:11.640
+Então, ele diz que ele acha que pertence à classe 2
+
+45
+00:02:11.720 --> 00:02:14.200
+e eu poderia, inclusive, ver a probabilidade
+
+46
+00:02:14.280 --> 00:02:16.280
+que ele atribui para cada uma das classes.
+
+47
+00:02:16.600 --> 00:02:18.640
+Então, reparem, se eu pegar esses valores aqui,
+
+48
+00:02:18.720 --> 00:02:20.520
+a gente tem 0.78,
+
+49
+00:02:20.560 --> 00:02:23.000
+ou seja, 78% de chance,
+
+50
+00:02:23.080 --> 00:02:26.200
+do ponto de vista do meu modelo, de pertencer à classe 2,
+
+51
+00:02:26.360 --> 00:02:29.080
+21% de chance de pertencer à classe 1
+
+52
+00:02:29.320 --> 00:02:33.800
+e aqui, o restante, eu acho que é 0.2% de ser a classe 0.
+
+53
+00:02:34.040 --> 00:02:36.000
+Então, é assim que o nosso modelo vai predizer.
+
+54
+00:02:36.080 --> 00:02:37.920
+A gente vai pegar o valor que maximiza,
+
+55
+00:02:38.000 --> 00:02:39.600
+o maior das probabilidades e vai dizer
+
+56
+00:02:39.680 --> 00:02:41.040
+o modelo acha que é isso.
+
+57
+00:02:41.360 --> 00:02:43.720
+E agora eu peguei um código que...
+
+58
+00:02:43.800 --> 00:02:46.000
+Vocês podem dar uma olhadinha na apostila depois.
+
+59
+00:02:46.080 --> 00:02:49.240
+É um código pronto do próprio Matplotlib
+
+60
+00:02:49.240 --> 00:02:50.840
+para a gente conseguir visualizar
+
+61
+00:02:50.920 --> 00:02:53.440
+todas as fronteiras de decisão do nosso modelo.
+
+62
+00:02:53.680 --> 00:02:55.480
+Eu não vou entrar em muito detalhe sobre isso,
+
+63
+00:02:55.560 --> 00:02:56.840
+porque não é tão importante,
+
+64
+00:02:57.000 --> 00:02:59.120
+mas eu acho mais legal do ponto de vista visual
+
+65
+00:02:59.200 --> 00:03:00.520
+do que o nosso modelo está fazendo.
+
+66
+00:03:00.680 --> 00:03:04.600
+Então, aqui eu tenho como o modelo toma as decisões dele.
+
+67
+00:03:04.920 --> 00:03:07.920
+Ele pegou e para cada um dos valores que a gente passou,
+
+68
+00:03:08.000 --> 00:03:11.640
+aqui tem larguras e comprimentos de sépalas
+
+69
+00:03:11.720 --> 00:03:14.120
+dessas plantas diferentes no conjunto de dados
+
+70
+00:03:14.400 --> 00:03:16.640
+e aqui na esquerda, a gente tem um tipo,
+
+71
+00:03:16.760 --> 00:03:18.160
+aqui a gente tem um outro tipo
+
+72
+00:03:18.160 --> 00:03:19.720
+e aqui a gente tem um outro tipo.
+
+73
+00:03:19.920 --> 00:03:23.680
+Então, ele criou o que a gente chama de fronteiras de decisões,
+
+74
+00:03:23.880 --> 00:03:27.920
+que dependendo de onde a minha combinação sépala e pétala cair,
+
+75
+00:03:28.000 --> 00:03:30.120
+ele classifica como uma espécie diferente.
+
+76
+00:03:30.480 --> 00:03:32.480
+Não se estressem muito com esse ponto em si,
+
+77
+00:03:32.560 --> 00:03:34.720
+porque na prática, quando a gente começar
+
+78
+00:03:34.880 --> 00:03:36.560
+a executar esses modelos,
+
+79
+00:03:36.640 --> 00:03:39.960
+a gente nem sempre vai ter acesso a visualizações como essa.
+
+80
+00:03:40.320 --> 00:03:43.480
+Inclusive, eu estou planejando fazer um curso mais avançado depois
+
+81
+00:03:43.560 --> 00:03:46.440
+sobre interpretabilidade de modelos de machine learning,
+
+82
+00:03:46.840 --> 00:03:49.040
+porque à medida que a gente for aumentando
+
+83
+00:03:49.120 --> 00:03:50.480
+a complexidade dos modelos,
+
+84
+00:03:50.560 --> 00:03:52.440
+vocês vão perceber que a gente não vai mais ser capaz
+
+85
+00:03:52.520 --> 00:03:54.720
+de conseguir interpretar com tanta facilidade.
+
+86
+00:03:55.120 --> 00:03:57.920
+Um dos porquês de eu ter escolhido essas duas classes aqui
+
+87
+00:03:58.000 --> 00:04:01.280
+é porque a gente conseguiria criar uma representação tridimensional
+
+88
+00:04:01.560 --> 00:04:02.320
+com duas classes.
+
+89
+00:04:02.400 --> 00:04:04.560
+Se eu colocasse três classes, ficaria mais difícil.
+
+90
+00:04:04.800 --> 00:04:07.240
+E usando todas as classes, as quatro classes,
+
+91
+00:04:07.600 --> 00:04:09.400
+talvez o modelo ganhasse precisão,
+
+92
+00:04:09.480 --> 00:04:11.520
+mas eu não conseguiria visualizar mais isso.
+
+93
+00:04:12.080 --> 00:04:14.040
+Então, é um ponto que vocês vão ter que desapegar
+
+94
+00:04:14.120 --> 00:04:15.520
+daqui para frente por um tempo,
+
+95
+00:04:15.640 --> 00:04:18.880
+se acomodar com o fato de que vocês vão ter que conseguir
+
+96
+00:04:18.960 --> 00:04:21.360
+interpretar se o modelo está fazendo bobagem ou não
+
+97
+00:04:21.520 --> 00:04:23.880
+pelos números, não mais pelo aspecto visual.
+
+98
+00:04:24.360 --> 00:04:28.480
+E caso seja extremamente necessário no futuro interpretar
+
+99
+00:04:28.680 --> 00:04:31.440
+como o modelo aprendeu o que ele aprendeu,
+
+100
+00:04:31.920 --> 00:04:34.280
+a gente vai ter que fazer um outro estudo à parte,
+
+101
+00:04:34.360 --> 00:04:37.600
+porque cada vez mais esses modelos se tornam complexos
+
+102
+00:04:37.680 --> 00:04:39.080
+a ponto de a gente não conseguir compreender
+
+103
+00:04:39.160 --> 00:04:41.400
+como eles estão fazendo o que fazem.
+
+104
+00:04:41.640 --> 00:04:44.320
+Então, eu espero que tenha ficado claro esse curso,
+
+105
+00:04:44.440 --> 00:04:45.960
+que tenha aberto, de certa forma,
+
+106
+00:04:46.040 --> 00:04:48.080
+um pouco da caixa dos modelos para vocês
+
+107
+00:04:48.160 --> 00:04:49.760
+e a mente do funcionamento das coisas.
+
+108
+00:04:49.840 --> 00:04:51.760
+Eu sei que ele teve uma carga de matemática
+
+109
+00:04:51.840 --> 00:04:53.800
+e alguns conceitos um pouquinho mais complexos.
+
+110
+00:04:53.920 --> 00:04:57.680
+Voltem sempre a esse curso quando quiserem rever os conceitos,
+
+111
+00:04:57.760 --> 00:05:00.800
+porque é muito importante que vocês se fixem bem neles
+
+112
+00:05:00.880 --> 00:05:02.800
+para conseguir dar passos mais avançados
+
+113
+00:05:02.880 --> 00:05:04.680
+no mundo machine learning daqui para frente.
+
+114
+00:05:04.760 --> 00:05:06.240
+Qualquer dúvida que tenha ficado,
+
+115
+00:05:06.320 --> 00:05:09.160
+eu estou à disposição para poder auxiliar vocês.
+
+116
+00:05:09.320 --> 00:05:12.400
+Um forte abraço e vejo vocês nos próximos cursos.
+

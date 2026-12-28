@@ -1,0 +1,270 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:07.760
+Bom, galera, nessa aula aqui eu quero falar sobre o MCP do Jupyter que eu estou utilizando para fazer o Cloud Code se comunicar com o Jupyter Notebook.
+
+2
+00:00:07.760 --> 00:00:15.320
+Em primeiro lugar, por que isso é necessário? Bom, um arquivo IPYNB, como eu comentei para vocês antes, é o arquivo do notebook.
+
+3
+00:00:15.320 --> 00:00:20.360
+No caso do que está nessa pasta, representa esse notebook aqui atrás que a gente rodou na análise inicial.
+
+4
+00:00:20.360 --> 00:00:25.200
+Mas o que acontece? Por debaixo dos panos, esse arquivo também é um arquivo de texto.
+
+5
+00:00:25.200 --> 00:00:31.799
+Então, ele fica numa estrutura toda meio estranha. Ele, na verdade, é um grande arquivo JSON que tem toda uma estrutura específica.
+
+6
+00:00:31.799 --> 00:00:41.680
+Ele realmente é quase ilegível nesse formato para humanos, mas isso aqui, através do programa do Jupyter, é traduzido no notebook que a gente vê aqui.
+
+7
+00:00:41.680 --> 00:00:46.520
+Só que agora imaginem se o Cloud tentasse fazer qualquer alteração aqui dentro desse notebook.
+
+8
+00:00:46.520 --> 00:00:55.639
+Cara, é um bloco gigantesco de texto aqui, nem sei quantas linhas que tem aqui, quase 1.700 linhas só com aquela informação que eu tenho lá.
+
+9
+00:00:55.639 --> 00:01:00.720
+E aí, imaginem que eu vou passar para o Cloud, adicione uma figura nova lá na célula 18.
+
+10
+00:01:00.720 --> 00:01:05.879
+Ele vai ter que ler esse conteúdo inteiro, entender onde está a célula 18, fazer uma alteração.
+
+11
+00:01:05.879 --> 00:01:10.080
+Realmente, além de consumir muitos tokens, é bem complicado de entender essa estrutura.
+
+12
+00:01:10.080 --> 00:01:18.040
+Por isso que é importante criar uma padronização de como o Cloud acessa esse arquivo, para ele não simplesmente pegar tudo aquilo lá e tentar adivinhar o que tem ali dentro,
+
+13
+00:01:18.040 --> 00:01:24.080
+mas entender de antemão que aquilo lá é um notebook do Jupyter, que os notebooks do Jupyter estão estruturados dessa forma aqui,
+
+14
+00:01:24.080 --> 00:01:28.160
+que ele consegue encontrar uma célula específica olhando para um parâmetro específico.
+
+15
+00:01:28.160 --> 00:01:30.879
+E é exatamente isso que o MCP do Jupyter faz.
+
+16
+00:01:30.879 --> 00:01:37.559
+É uma forma que o Cloud tem para conversar melhor com o notebook, de forma que ele não se perca tanto e não consuma tantos tokens.
+
+17
+00:01:37.559 --> 00:01:39.959
+E o setup disso é incrivelmente simples.
+
+18
+00:01:39.959 --> 00:01:47.360
+Então, na pasta raiz do projeto aqui, tem também esse outro arquivo solto aqui, um arquivo de JSON, que é .mcp.json.
+
+19
+00:01:47.360 --> 00:01:50.160
+Como ele começa com ponto, ele também é um arquivo oculto, tá?
+
+20
+00:01:50.160 --> 00:01:53.360
+Então, se vocês estiverem em Linux ou em Mac, se atentem a isso.
+
+21
+00:01:53.360 --> 00:02:00.239
+Mas, essencialmente, esse arquivo aqui é o que o Cloud usa para saber que MCPs existem dentro daquele projeto específico ali,
+
+22
+00:02:00.239 --> 00:02:03.480
+porque eu posso ter pastas diferentes com MCPs diferentes.
+
+23
+00:02:03.480 --> 00:02:06.879
+No caso aqui, o único MCP que eu estou usando é o do Jupyter.
+
+24
+00:02:06.879 --> 00:02:11.919
+Então, se eu abrir o arquivo aqui, vocês vão ver que é uma listinha bem curtinha, tem basicamente o MCP do Jupyter,
+
+25
+00:02:11.919 --> 00:02:15.880
+e ele está usando também o UV, através desse comando UVX, para rodar.
+
+26
+00:02:15.880 --> 00:02:19.119
+Então, tendo o UV instalado, vocês já vão ter isso instalado aqui também.
+
+27
+00:02:19.119 --> 00:02:22.119
+E a configuração, gente, é ridiculamente simples, tá?
+
+28
+00:02:22.119 --> 00:02:27.119
+Eu abri uma segunda pasta, que assim que está vazia, a única coisa que tem é esse mesmo arquivo de MCP.
+
+29
+00:02:27.119 --> 00:02:29.440
+Eu vou abrir um terminal aqui e vou rodar o Cloud.
+
+30
+00:02:29.440 --> 00:02:31.800
+Vejam qual é a primeira coisa que ele pergunta, Cloud.
+
+31
+00:02:31.800 --> 00:02:37.800
+A primeira coisa que ele vai perguntar é se eu confio nessa pasta aqui, se ele faz para qualquer pasta no primeiro momento que eu abro ela.
+
+32
+00:02:37.800 --> 00:02:38.919
+Vou dizer que sim.
+
+33
+00:02:38.919 --> 00:02:40.880
+E a próxima pergunta que ele faz é a seguinte.
+
+34
+00:02:40.880 --> 00:02:43.759
+Percebi que tem um MCP nesse projeto aqui, do Jupyter.
+
+35
+00:02:43.759 --> 00:02:45.600
+Tu quer utilizar esse MCP ou não?
+
+36
+00:02:45.600 --> 00:02:51.839
+Então, eu posso dizer sim, utilize esse MCP, e tem até algumas outras opções aqui, que eu posso usar a setinha aqui para escolher,
+
+37
+00:02:51.839 --> 00:02:52.880
+mas eu vou usar o primeiro.
+
+38
+00:02:52.880 --> 00:02:56.160
+Vejam que com isso o MCP já está instalado, já está funcionando.
+
+39
+00:02:56.160 --> 00:03:00.080
+Se eu der aqui o comando barra MCP, eu consigo ver os MCPs que eu tenho aqui.
+
+40
+00:03:00.080 --> 00:03:04.360
+Ele tem o MCP do Jupyter, diz aqui que está conectado, diz até que tem 17 ferramentas.
+
+41
+00:03:04.360 --> 00:03:06.639
+Se eu der um outro Enter aqui, eu posso ver as ferramentas.
+
+42
+00:03:06.639 --> 00:03:09.800
+Posso até reconectar, desabilitar, tem outras opções aqui.
+
+43
+00:03:09.800 --> 00:03:14.000
+O Cloud tem todos esses menus dentro do próprio terminal aqui, que a gente pode ir acessando.
+
+44
+00:03:14.000 --> 00:03:15.520
+Vamos ver que ferramentas existem.
+
+45
+00:03:15.520 --> 00:03:21.399
+Então, ele consegue listar arquivos, listar kernels, que são versões de Python que estão rodando esse notebook do Jupyter,
+
+46
+00:03:21.399 --> 00:03:24.679
+usar o notebook, listar notebooks, reiniciar o notebook,
+
+47
+00:03:24.679 --> 00:03:30.279
+ler o notebook, inserir uma célula, subscrever uma célula, editar uma célula, executar, inserir, enfim,
+
+48
+00:03:30.279 --> 00:03:35.839
+todas as ações que estão relacionadas com essa edição e execução de células dentro de um notebook.
+
+49
+00:03:35.839 --> 00:03:40.279
+Tanto é que se a gente voltar aqui para a conversa com o Cloud, depois do setup inicial,
+
+50
+00:03:40.279 --> 00:03:43.440
+vocês podem ver que ele está chamando diversas vezes aqui.
+
+51
+00:03:43.440 --> 00:03:48.000
+Ele conectou com o MCP do Jupyter e depois aqui para baixo, chamou o MCP do Jupyter,
+
+52
+00:03:48.000 --> 00:03:52.919
+chamou o MCP do Jupyter duas vezes, três vezes, mais uma vez, duas vezes, duas vezes.
+
+53
+00:03:52.919 --> 00:03:59.360
+Ele está sempre utilizando esse MCP para fazer qualquer tipo de análise, escrever texto, executar células.
+
+54
+00:03:59.360 --> 00:04:05.440
+Ele precisa dessa conexão, porque senão ele ficaria perdido lá tentando executar, como é que faz, como é que funciona.
+
+55
+00:04:05.440 --> 00:04:12.160
+Dessa forma, a gente poupa tempo, garante que funciona da forma certa e também usa menos tokens em toda análise.
+
+56
+00:04:12.160 --> 00:04:18.239
+Um pequeno ponto de atenção aqui sobre os MCPs, em alguns dos testes que eu fiz não funcionou a conexão
+
+57
+00:04:18.239 --> 00:04:24.640
+e aí basicamente eu preciso vir aqui nesse menu dos MCPs, clicar em reconectar e aí ele reinicia aquele MCP.
+
+58
+00:04:24.640 --> 00:04:27.359
+Então, apareceu aqui que ele reconectou com o Jupyter.
+
+59
+00:04:27.359 --> 00:04:28.880
+De novo, como é que eu cheguei aqui?
+
+60
+00:04:28.880 --> 00:04:33.799
+É comando barra MCP, vai listar todos os MCPs que eu tenho no projeto, no caso só tenho o do Jupyter
+
+61
+00:04:33.799 --> 00:04:36.519
+e apareceu aqui que está conectado, então está funcionando.
+
+62
+00:04:36.519 --> 00:04:40.480
+Para sair dessa tela eu aperto o ask, volto para o terminal padrão aqui do Cloud Code
+
+63
+00:04:40.480 --> 00:04:44.839
+e eu passo o comando barra exit para sair de vez aqui do Cloud e eu volto para o meu terminal.
+
+64
+00:04:44.839 --> 00:04:48.239
+Bom galera, uma última coisa antes da gente passar para os exemplos práticos,
+
+65
+00:04:48.239 --> 00:04:50.640
+eu quero explicar para vocês melhor das dependências,
+
+66
+00:04:50.640 --> 00:04:55.279
+o que vocês precisam ter instalado aqui no computador de vocês para isso funcionar de fato.
+
+67
+00:04:55.279 --> 00:04:58.239
+Então, até a próxima aula onde a gente vai ver exatamente isso.
+

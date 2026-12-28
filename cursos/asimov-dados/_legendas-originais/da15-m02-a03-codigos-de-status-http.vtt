@@ -1,0 +1,278 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:07.720
+Beleza galera, nessa aula aqui eu quero mostrar pra vocês os erros que podem acontecer quando a gente faz um request e como é que a gente pode interpretar eles.
+
+2
+00:00:07.720 --> 00:00:12.320
+Então eu já tô aqui no Python mais uma vez, é aquele mesmo código que a gente já rodou na aula passada.
+
+3
+00:00:12.320 --> 00:00:18.799
+Eu tô fazendo um request do tipo GET lá pro HTTP bin, na URL do GET, aqui mesmo.
+
+4
+00:00:18.799 --> 00:00:29.719
+Vou executar aqui então, vejam que deu certo, ele conseguiu pegar a resposta, transformando pra um JSON, um dicionário no caso, e printou pra exibir aqui ela.
+
+5
+00:00:29.760 --> 00:00:33.360
+Como é que a gente pode saber se o request deu certo ou se ele deu errado?
+
+6
+00:00:33.360 --> 00:00:38.680
+O que pode acontecer, por exemplo, se eu vier aqui assim e trocar esse método de GET pra POST, por exemplo.
+
+7
+00:00:38.680 --> 00:00:44.799
+Eu tô botando uma URL que não aceita o método POST, mas tô usando o método POST de qualquer forma, vamos ver o que acontece.
+
+8
+00:00:45.119 --> 00:00:50.799
+E o que eu recebo aqui assim, deu um erro, e o erro é um erro de decodificação de JSON.
+
+9
+00:00:50.799 --> 00:00:55.560
+Então alguma coisa, ao tentar transformar a resposta que eu recebi pra JSON, não deu certo.
+
+10
+00:00:55.599 --> 00:00:57.160
+Vamos tentar descobrir o que é.
+
+11
+00:00:57.160 --> 00:01:06.360
+Antes de transformar em JSON, eu vou printar aqui a resposta.text, e se eu printar isso, a gente vai ver aqui o que ele retornou, que assim na verdade tá em formato HTML.
+
+12
+00:01:06.360 --> 00:01:15.959
+Eu sei disso porque aparece aqui DOCTYPE HTML, e aparecem essas tags aqui abrindo e fechando, com esses sinais de maior e menor, e isso indica que é um HTML.
+
+13
+00:01:16.639 --> 00:01:23.680
+E o que aconteceu? O que tá retornando aqui assim é uma coisa que chama METHOD NOT ALLOWED, e apareceu aqui 405 METHOD NOT ALLOWED.
+
+14
+00:01:23.680 --> 00:01:32.120
+Então na verdade eu tô usando um método que é errado, eu já sabia disso né, porque eu tô usando aqui no GET, e tô usando o método POST com essa URL aqui de cima.
+
+15
+00:01:32.120 --> 00:01:41.559
+Então por ter encontrado esse erro, ele retornou um HTML, e na hora que eu tentei converter esse HTML pra JSON, eu gerei o erro que é assim dentro de Python mesmo.
+
+16
+00:01:41.559 --> 00:01:51.239
+Então eu não consigo fazer essa conversão aqui, ó, dá erro né, porque ele vai tentar converter um HTML no JSON, isso não faz sentido.
+
+17
+00:01:51.279 --> 00:02:01.720
+Tem várias camadas acontecendo aqui né, porque deu um erro já ao fazer a requisição, só que esse erro aqui assim, ele não é uma coisa que para o Python né, ele não pausa completamente a execução do programa,
+
+18
+00:02:01.720 --> 00:02:12.919
+ele retorna e retorna com a mensagem de erro, ou seja, seria interessante se logo ao obter essa resposta, eu já checasse imediatamente pra ver se a resposta deu certo ou se deu errado.
+
+19
+00:02:12.919 --> 00:02:17.199
+E é aí que vai ser útil ter os códigos de status pra gente saber o que eles representam.
+
+20
+00:02:17.919 --> 00:02:25.559
+Então vou por exemplo aqui assim, printar, resposta.statusCode, e assim eu consigo ver qual é o código da resposta.
+
+21
+00:02:25.559 --> 00:02:37.000
+Por enquanto eu vou tirar esse print aqui de baixo, eu vou rodar assim dessa forma, se eu rodar eu vejo que apareceu 405, então eu sei que não foi aquele 200, eu sei que deu um erro,
+
+22
+00:02:37.000 --> 00:02:44.399
+e só pra testar aqui assim mais uma vez, ó, se eu trocar o POST e voltar aqui pra GET, eu espero que ele retorne então 200, deu certo aqui ó, 200.
+
+23
+00:02:44.440 --> 00:02:56.360
+Então vocês poderiam pensar em fazer uma coisa tipo if resposta.statusCode == 200, aí isso significa que deu certo, e vocês poderiam fazer dessa forma,
+
+24
+00:02:56.360 --> 00:03:06.360
+mas tem um jeito um pouquinho mais fácil, que é simplesmente chamar aqui assim, resposta.raiseForStatus, então isso daqui assim, o que que vai acontecer?
+
+25
+00:03:06.360 --> 00:03:17.360
+Se a resposta aqui assim não for uma resposta de que deu certo, uma resposta 200, então o Python vai causar um erro mesmo aqui nesse momento e ele vai me dizer qual motivo desse erro ter acontecido.
+
+26
+00:03:17.360 --> 00:03:27.800
+Vamos testar então com esse GET, se eu rodar aqui, agora não estou printando nada mais né, mas vocês vejam que deu certo o código, se eu trocar aqui assim e fazer essa mesma alteração que eu estava fazendo antes,
+
+27
+00:03:27.800 --> 00:03:39.880
+vocês vejam que deu agora um erro de Python propriamente e está dizendo que foi um erro do tipo 405, método não permitido para aquela URL, já fica mais claro e mais importante do que isso, o Python já parou.
+
+28
+00:03:39.880 --> 00:03:49.960
+Então faz bastante sentido, logo depois de fazer um request, eu testar com esse raiseForStatus para ver se a resposta deu certo ou não, se não deu certo, eu pauso o programa naquele momento.
+
+29
+00:03:50.039 --> 00:04:01.000
+Bom, mas de repente eu posso pegar essa resposta aqui assim e checar para ver se deu certo ou não e caso tenha dado errado, então daí eu faço alguma outra coisa, beleza, aí a gente pode fazer uma estrutura que é usando o tryExcept de Python.
+
+30
+00:04:01.080 --> 00:04:27.160
+E aqui o que vai acontecer? Algo nesse estilo aqui, try, resposta raiseForStatus, except request.httpError.se e aqui eu vou printar, por exemplo, impossível fazer request, erro, e aqui eu vou exibir o erro que apareceu.
+
+31
+00:04:27.160 --> 00:04:42.200
+E caso contrário, eu vou printar então aqui esse resultado, print aqui em cima resultado e logo embaixo então imprime a resposta para mim.
+
+32
+00:04:42.279 --> 00:05:03.959
+Caso vocês não conheçam esse bloco tryExcept, o que ele faz? Ele vai tentar rodar essa linha de código aqui, se essa linha de código não der nenhum erro, ele vai seguir aqui para o else, então ele vai seguir nessas duas linhas, eu já sei que não deu erro, e caso dê esse erro específico aqui, então ele vai passar para essa linha e vai dizer que foi impossível fazer o request.
+
+33
+00:05:04.040 --> 00:05:17.239
+Então como eu estou usando só uma linha aqui que checa por status, e se o status não for o status de que deu certo, ele vai dar esse erro aqui, eu criei um sisteminha aqui assim, onde eu consigo saber o que aconteceu de acordo com a mensagem que aparecer.
+
+34
+00:05:17.239 --> 00:05:30.440
+Então só testando aqui, eu vou trocar para get, executar, resultado, e apareceu aqui o resultado do código, perfeito, porque deu certo, não gerou nenhum erro, e eu vou trocar agora para post aqui assim e executar.
+
+35
+00:05:31.399 --> 00:05:42.359
+E vejo que não causou um erro de Python, mas ele exibiu para mim o erro que aconteceu no request, então impossível fazer request, erro 405, clientError, método não permitido.
+
+36
+00:05:42.359 --> 00:05:55.640
+Então com essa estrutura aqui vocês podem modificar o RL, testar outras coisas, e testando para ver que tipo de erro acaba acontecendo em diferentes momentos, por exemplo o erro 404 é aquele conhecido de quando a gente acessa um site que não existe, um link que não existe.
+
+37
+00:05:55.720 --> 00:06:09.079
+Então posso botar aqui assim, por exemplo, este site não existe, e vou tentar acessar, vejo que é sim, impossível fazer request, erro 404, o RL não foi encontrado.
+
+38
+00:06:09.079 --> 00:06:21.160
+Então essa pequena estruturinha de código que a gente faz um request, a gente testa para ver se ele funcionou ou não funcionou, se ele não funcionou a gente exibe o erro, e se funcionou a gente pega o resultado que a gente quer, vai ser muito comum,
+
+39
+00:06:21.239 --> 00:06:44.119
+tanto é que ao longo do curso a gente vai repetir essa estrutura bastante vezes, mas também quando vocês estiverem trabalhando com as APIs de vocês, quando vocês estiverem fazendo o trabalho de vocês, vocês vão acabar encontrando mais ou menos esse padrão aqui, então já é até bom ter mais ou menos ou anotado, ou enfim, vocês podem transformar isso para dentro de uma função, vai facilitar bastante a vida de vocês, porque vocês acabam tendo que repetir essa mesma estrutura diversas vezes.
+
+40
+00:06:44.200 --> 00:07:03.640
+E só para dar uma ideia aqui para vocês dos erros que existem, quais são os códigos, o que eles representam, eles são organizados em grupos de 100, então os códigos começam com 1 e mais dois números representam um tipo de ação, 2 mais dois números representam outras coisas, e eu quero só comentar isso aqui por cima com vocês para a gente entender o que eles representam.
+
+41
+00:07:04.119 --> 00:07:18.119
+Então status 1, que é 1 mais dois números depois, é um status informativo, por exemplo, se o servidor responder com um código 100 significa que é para continuar a requisição, está tudo ok, é como se fosse uma mensagem de continuação.
+
+42
+00:07:18.119 --> 00:07:35.480
+Mensagem 101 é a mensagem de mudando protocolos, então significa que o servidor vai mudar algum tipo de protocolo, não vai mais ser HTTP, apesar de que o padrão não é o único que existe, então esses códigos 100, 101 e etc são códigos mais informativos, não são tão comuns de se encontrar assim.
+
+43
+00:07:35.480 --> 00:07:46.279
+Os status 2, então 200, 201 etc, significam então a mensagem de sucesso, esse é o que a gente gostaria de ver, e aqueles que não vão causar erros quando a gente usar aquele raise for status.
+
+44
+00:07:46.359 --> 00:08:01.160
+Então existe o 200 ok, dizendo que a requisição foi bem sucedida, esse é o principal que a gente vai encontrar quando tudo der certo, existe o código 201, que ele é usado quando a gente cria alguma coisa, por exemplo, envia um formulário ou cria alguma coisa no banco de dados,
+
+45
+00:08:01.160 --> 00:08:12.040
+então ele vai retornar geralmente ao 201, porque significa que a requisição foi bem sucedida e ainda que alguma coisa foi criada, alguma coisa foi adicionada no site que não estava anteriormente.
+
+46
+00:08:12.119 --> 00:08:22.440
+Existe também o 204, não é tão comum de encontrar, mas ele representa que a requisição deu certo, mas não tem conteúdo para retornar, talvez o conteúdo não exista lá no site ou foi movido no servidor.
+
+47
+00:08:22.440 --> 00:08:36.200
+Existe o status 300 de redirecionamento, por exemplo, se a gente fizer uma requisição e retornar 301, significa que o recurso foi movido para uma nova URL e geralmente o servidor retorna também com a URL que foi movida,
+
+48
+00:08:36.280 --> 00:08:49.080
+tem esse status 302 found, que significa que o recurso foi encontrado, mas está em uma URL diferente, depois vai voltar para a URL normal, ele geralmente também avisa isso, existe também um retorno de não modificado,
+
+49
+00:08:49.080 --> 00:08:57.479
+dizendo que o recurso não foi modificado desde a última requisição que eu fiz, então isso até ajuda a entender, será que eu preciso buscar esses dados, será que teve alguma novidade,
+
+50
+00:08:57.479 --> 00:09:05.239
+de repente o servidor pode retornar essa mensagem para me avisar que nada modificou aqui assim, pode manter os dados que tu já tinha até esse momento, que está tudo certo.
+
+51
+00:09:05.320 --> 00:09:14.200
+Aqui os status 400, esses já são um pouco mais comuns e a gente acaba tendo bastante deles conforme a gente vai desenvolvendo, até entender, até fazer as coisas da forma certinha.
+
+52
+00:09:14.200 --> 00:09:23.000
+Existe o 400 bad request, significa que o nosso request tem algum problema nele, ou a gente botou, sei lá, uma URL diferente, ou não passou as coisas que tinha que passar.
+
+53
+00:09:23.000 --> 00:09:34.200
+Existe o 401, que é o não autorizado, então eu preciso ter uma autenticação para acessar o recurso que eu estou tentando acessar, de repente é uma coisa que eu teria que estar logado e mais para frente do curso a gente vai comentar disso também.
+
+54
+00:09:34.280 --> 00:09:43.799
+Existe o forbidden, que é quando o servidor entendeu a requisição, mas ele está bloqueando, ele não vai liberar para aquela pessoa ou para aquele request por algum motivo.
+
+55
+00:09:43.799 --> 00:09:52.119
+404 not found, esse é um dos mais comuns, como eu já comentei, significa que não foi encontrado a URL, a URL provavelmente está errada.
+
+56
+00:09:52.119 --> 00:10:00.039
+Existe o 405 que a gente acabou de ver também, método não permitido, então eu acertei a URL, acertei os parâmetros, mas eu usei as vezes método não permitido.
+
+57
+00:10:00.000 --> 00:10:12.560
+E esse daqui, 429, que ele é bem importante, que ele é Too Many Requests, então é que assim o servidor decidiu que a pessoa está enviando
+
+58
+00:10:12.560 --> 00:10:20.559
+requests demais e isso é uma forma do servidor se proteger, né? Porque poderia botar um loop de Python que envia, sei lá, dezenas, milhares de requisições
+
+59
+00:10:20.559 --> 00:10:26.559
+em menos de um minuto para o servidor e ele teria que ficar lidando com essas coisas. Então, geralmente, quando a gente está falando de servidor e falando de
+
+60
+00:10:26.559 --> 00:10:34.160
+requisições, existe esse conceito de rate limiting, onde o servidor vai limitar a velocidade com que uma pessoa ou um IP específico pode ficar fazendo
+
+61
+00:10:34.160 --> 00:10:43.360
+requisições, porque senão iria sobrecarregar o servidor. E aí, nesse caso, ele pode responder com um código desses. Existem também os erros 500, esses daqui são erros do
+
+62
+00:10:43.360 --> 00:10:50.560
+servidor, então geralmente são erros que a gente não pode fazer nada a respeito, a não ser que, claro, a gente esteja configurando o servidor, aí faz sentido.
+
+63
+00:10:50.560 --> 00:11:00.560
+Existe, por exemplo, 500, internal server error, erro interno do servidor. Esse daqui é um erro genérico do tipo, não sei o que aconteceu, mas o servidor não funcionou,
+
+64
+00:11:00.560 --> 00:11:09.559
+então ele está meio que informando isso. 501, not implemented, é uma coisa que não foi implementada, então isso ainda não existe no servidor. Existem alguns outros erros que vocês vão
+
+65
+00:11:09.559 --> 00:11:19.559
+encontrar que, assim, 502, bad gateway, então é um erro de configuração do servidor. Serviço indisponível 513, então às vezes aparece com sites quando eles estão fora do ar.
+
+66
+00:11:19.559 --> 00:11:27.559
+Gateway timeout também é algum problema relacionado com configuração do servidor. Esses daqui, assim, 500, é importante saber que se a gente receber esse tipo de erro,
+
+67
+00:11:27.559 --> 00:11:33.559
+geralmente não é uma coisa que a gente pode fazer muita coisa, a gente não pode modificar muito porque é um problema lá no lado do servidor.
+
+68
+00:11:33.559 --> 00:11:42.559
+Então é isso, galera, esse começo aqui desse curso foi mais ou menos um resumo grande de HTTP, de como é que funciona essa ideia de requisições, requests, e agora a gente vai
+
+69
+00:11:42.559 --> 00:11:47.559
+começar a falar propriamente de APIs, que são coisas construídas em cima do HTTP. Então, até a próxima aula.
+

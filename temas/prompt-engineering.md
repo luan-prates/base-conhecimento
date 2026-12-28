@@ -120,3 +120,9 @@ Nenhuma aula com foco neste tema.
 ## Asimov Academy — 0 aulas
 
 Nenhuma aula com foco neste tema.
+
+## Asimov Academy — 1 aulas
+
+**Comece por estas:**
+
+- [Análise de dados direcionada: engenharia de prompt](../cursos/asimov-dados/da01-fundamentos-de-analise-de-dados-com-ia/m02-analise-de-dados-com-ia-na-pratica/da01-m02-a02-analise-de-dados-direcionada-engenharia-de-prompt.md) — Fundamentos de análise de dados com IA, 04:25, 0 menções

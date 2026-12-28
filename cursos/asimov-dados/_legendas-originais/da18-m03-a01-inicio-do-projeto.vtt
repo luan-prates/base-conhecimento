@@ -1,0 +1,1258 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:07.000
+Olá, tudo bem? Muito bem-vindos a nossa aula de docker e nessa aula nós vamos iniciar um projeto.
+
+2
+00:00:07.000 --> 00:00:12.700
+Esse projeto vai ser um projeto que vai utilizar docker, python e o VS Code.
+
+3
+00:00:12.700 --> 00:00:18.299
+Então você vai conseguir utilizar o VS Code para desenvolver usando containers.
+
+4
+00:00:18.299 --> 00:00:24.200
+E para isso a gente vai usar uma extensão do VS Code chamada de DevContainer, tá certo?
+
+5
+00:00:24.200 --> 00:00:32.200
+E no final desse projeto eu pretendo fazer todo o processo de upload da imagem para o Docker Hub, né?
+
+6
+00:00:32.200 --> 00:00:39.700
+Para um registro de imagens para que se você quiser distribuir a sua imagem ou uma customização que você fizer,
+
+7
+00:00:39.700 --> 00:00:43.700
+você possa distribuir utilizando a infraestrutura gratuita do Docker Hub.
+
+8
+00:00:43.700 --> 00:00:48.200
+Tá, então o que consiste o projeto, né? Que tipo de dados a gente vai utilizar?
+
+9
+00:00:48.200 --> 00:00:52.200
+Então observando aqui na tela nós temos um site chamado dummy.json.
+
+10
+00:00:52.200 --> 00:00:58.700
+Eu procurei um API que tivesse dados para teste e que fosse gratuito, não precisasse de chave,
+
+11
+00:00:58.700 --> 00:01:05.199
+se possivelmente, para facilitar um pouco nosso processo, porque não é o objetivo aqui aprender a acessar APIs.
+
+12
+00:01:05.199 --> 00:01:10.699
+Vocês provavelmente já fizeram curso disso ao longo da trilha de engenharia de dados ou outras trilhas, né? Que da Asimov.
+
+13
+00:01:10.699 --> 00:01:19.199
+Então o objetivo aqui é eu ter um conjunto de dados suficientes nessa API falsa, tá?
+
+14
+00:01:19.199 --> 00:01:25.199
+Para que eu possa consultar essa API usando um programa que roda em Python, feito em Python,
+
+15
+00:01:25.199 --> 00:01:27.699
+e esse programa vai estar dentro de um container.
+
+16
+00:01:27.699 --> 00:01:33.199
+E esse programa vai ser disparado de tempos em tempos dentro do container usando o Chrome
+
+17
+00:01:33.199 --> 00:01:41.199
+e a gente vai poder ter uma certa observabilidade do que está acontecendo dentro do container usando logs, tá certo?
+
+18
+00:01:41.199 --> 00:01:48.199
+Então vamos lá, esse sitezinho, esse dummy.json, ele tem uma série de dados fake, dados falsos.
+
+19
+00:01:48.199 --> 00:01:54.199
+Vamos aqui na documentação e a gente vai observar que são dados normalmente voltados à loja.
+
+20
+00:01:54.199 --> 00:02:01.199
+Por exemplo, lista de produtos, imagens, receitas, carts.
+
+21
+00:02:01.199 --> 00:02:06.699
+E o que a gente está interessado vai ser a lista de produtos que a gente vai utilizar essa URL aqui.
+
+22
+00:02:06.699 --> 00:02:13.199
+Eu vou até abrir no navegador para a gente dar uma olhada nesse json que é retornado por essa URL.
+
+23
+00:02:13.699 --> 00:02:16.699
+Então ele tem aqui os dados de um produto, né?
+
+24
+00:02:16.699 --> 00:02:23.699
+O título, descrição, categoria, preço, porcentagem do desconto e por aí vai, tá?
+
+25
+00:02:23.699 --> 00:02:25.699
+Então são vários produtos.
+
+26
+00:02:25.699 --> 00:02:32.199
+Só que com esse projeto a gente não está interessado em transformar esses dados para SQL ou qualquer coisa do tipo.
+
+27
+00:02:32.199 --> 00:02:37.199
+A gente só está interessado em acessar esses dados e salvar em um volume do Docker, tá certo?
+
+28
+00:02:37.199 --> 00:02:43.699
+Então, a gente vai ter esse endpoint de produtos e vai ter um endpoint de carts também que a gente vai utilizar.
+
+29
+00:02:43.699 --> 00:02:46.199
+Então, abrir esse endpoint também de carts.
+
+30
+00:02:46.199 --> 00:02:54.199
+Ah, se tirar as aspas simples e está aí os carts, né? De compras.
+
+31
+00:02:54.199 --> 00:02:56.199
+Aí cada cart, né? Está aqui o número zero.
+
+32
+00:02:56.199 --> 00:02:59.199
+Aí tem os produtos, uma lista de produtos dentro, né?
+
+33
+00:02:59.199 --> 00:03:03.699
+O total de produtos quatro, por exemplo, nesse cart zero, né? Carrinho zero.
+
+34
+00:03:03.699 --> 00:03:12.699
+E aí tem o primeiro produto que a identidade dele é 168, o segundo que é 78, o terceiro que é 183 e o quarto que é 100.
+
+35
+00:03:12.699 --> 00:03:14.699
+E a descrição, o título, né? De cada produto.
+
+36
+00:03:14.699 --> 00:03:20.699
+Tudo bem, mas nós não estamos interessados no formato dos dados porque a gente só vai baixar os dados, tá?
+
+37
+00:03:20.699 --> 00:03:25.699
+Então é só um projeto relativamente simples em termos de programação Python,
+
+38
+00:03:25.699 --> 00:03:34.699
+mas em termos de configuração do Docker, configuração do DevContainer, configuração do VS Code é bem complexo, tá?
+
+39
+00:03:34.699 --> 00:03:36.699
+Não é uma coisinha bem simples não.
+
+40
+00:03:36.699 --> 00:03:39.699
+Você vai ver que eu vou construir esse projeto com você em etapas.
+
+41
+00:03:39.699 --> 00:03:47.699
+Aí a primeira etapa da construção desse projeto vai ser descobrir que imagem do Docker a gente vai utilizar como base para o nosso projeto.
+
+42
+00:03:47.699 --> 00:03:51.699
+Então, eu estou aqui no Docker Hub e coloquei aqui na busca Python.
+
+43
+00:03:51.699 --> 00:03:56.699
+E nessa busca aparece um monte de imagens que tem relacionado ao Python.
+
+44
+00:03:56.699 --> 00:04:02.699
+Eu costumo dar preferência às imagens que elas tenham esses selos verde, azul e esse aqui do Exposed, né?
+
+45
+00:04:02.699 --> 00:04:05.699
+Então é Docker Official Image, imagem oficial.
+
+46
+00:04:05.699 --> 00:04:08.699
+Uma imagem que quem publicou foi verificada aqui.
+
+47
+00:04:08.699 --> 00:04:13.699
+Eu não sei o que é esse Exposed, eu acho que talvez seja um projeto de código aberto, né?
+
+48
+00:04:13.699 --> 00:04:18.700
+Tá aqui Docker Exposed Open Source Software, né?
+
+49
+00:04:18.700 --> 00:04:23.700
+Talvez eles estão fazendo propaganda de algum projeto de código aberto, né?
+
+50
+00:04:23.700 --> 00:04:26.700
+Provavelmente tem algum tipo de verificação quando tem esses selos.
+
+51
+00:04:26.700 --> 00:04:30.700
+O selo preferido pra mim é o verde, né?
+
+52
+00:04:30.700 --> 00:04:32.700
+Porque é uma imagem oficial aqui do pessoal do Docker.
+
+53
+00:04:32.700 --> 00:04:37.700
+E segundo o azul e o terceiro esse meio roxinho aqui, tá?
+
+54
+00:04:37.700 --> 00:04:44.700
+Mas tem um monte de imagens que vão aparecer que elas não tem nenhum tipo de selo, tá?
+
+55
+00:04:44.700 --> 00:04:48.700
+Então você vai ter que fazer a sua própria verificação se você utilizar uma imagem dessas.
+
+56
+00:04:48.700 --> 00:04:56.700
+Eu seria bastante cauteloso em utilizar imagens porque as imagens elas nada mais são do que binários do Linux,
+
+57
+00:04:56.700 --> 00:04:59.700
+como você viu na aula do Docker do zero, né?
+
+58
+00:04:59.700 --> 00:05:04.700
+Essas imagens são feitas de binários e esses binários são somente programas do Linux.
+
+59
+00:05:04.700 --> 00:05:09.700
+E se houver algum programa malicioso que utilize alguma falha de segurança do Docker
+
+60
+00:05:09.700 --> 00:05:13.700
+ou alguma configuração ruim que você fez que expôs seu sistema,
+
+61
+00:05:13.700 --> 00:05:15.700
+aí você vai correr riscos, tá?
+
+62
+00:05:15.700 --> 00:05:20.700
+Então tente sempre usar imagens oficiais ou verificadas desse tipo, tá certo?
+
+63
+00:05:20.700 --> 00:05:23.700
+Então vamos voltar aqui pra primeira página.
+
+64
+00:05:23.700 --> 00:05:25.700
+A imagem que eu vou utilizar é essa aqui, o Python.
+
+65
+00:05:25.700 --> 00:05:27.700
+Que é uma imagem oficial do Python.
+
+66
+00:05:27.700 --> 00:05:31.700
+E aí você tem uma série de versões dessas imagens.
+
+67
+00:05:31.700 --> 00:05:36.700
+Eu vou usar a 3.13.5 Bookworm.
+
+68
+00:05:36.700 --> 00:05:40.700
+Eu acredito que eu já utilizei alguns projetos dessa daqui.
+
+69
+00:05:40.700 --> 00:05:46.700
+Não lembro se foi essa que a gente utilizou mais cedo no curso, mas eu acredito que foi essa 3.13.5.
+
+70
+00:05:46.700 --> 00:05:50.700
+E a partir dessa imagem aqui, a gente já tem o Python instalado.
+
+71
+00:05:50.700 --> 00:05:53.700
+Então tem o Python versão 3.13.5.
+
+72
+00:05:53.700 --> 00:05:57.700
+Então a primeira coisa que a gente tem que fazer com essa imagem é verificá-la.
+
+73
+00:05:57.700 --> 00:05:59.700
+Verificar o que ela nos fornece.
+
+74
+00:05:59.700 --> 00:06:01.700
+Então eu vou fazer um Docker pull.
+
+75
+00:06:01.700 --> 00:06:04.700
+Ah, antes disso. Não, não. Antes disso, pessoal.
+
+76
+00:06:04.700 --> 00:06:07.700
+Eu já mexi muito no Docker aqui, tá?
+
+77
+00:06:07.700 --> 00:06:10.700
+Então se você observar, eu tenho...
+
+78
+00:06:10.700 --> 00:06:12.700
+Ah, nessa aqui eu não tenho nenhum container.
+
+79
+00:06:12.700 --> 00:06:15.700
+Peraí. Docker, images...
+
+80
+00:06:15.700 --> 00:06:17.700
+É, mas eu já tenho algumas imagens.
+
+81
+00:06:17.700 --> 00:06:19.700
+Isso vai consumindo espaço, tá?
+
+82
+00:06:19.700 --> 00:06:21.700
+Então eu vou fazer o seguinte.
+
+83
+00:06:21.700 --> 00:06:27.700
+Eu vou fazer docker system prune-a pra limpar tudo.
+
+84
+00:06:27.700 --> 00:06:32.700
+Porque eu tô numa máquina virtual e acaba consumindo bastante espaço dela.
+
+85
+00:06:32.700 --> 00:06:34.700
+Ok? Vai limpar.
+
+86
+00:06:35.700 --> 00:06:39.700
+Se eu fizer docker images, agora não tem mais na imagem.
+
+87
+00:06:39.700 --> 00:06:41.700
+E eu quero ver os volumes também.
+
+88
+00:06:41.700 --> 00:06:43.700
+Docker volumes...
+
+89
+00:06:43.700 --> 00:06:45.700
+Não, volume ls.
+
+90
+00:06:45.700 --> 00:06:48.700
+É, tem ainda alguma coisa restante de outra aula.
+
+91
+00:06:48.700 --> 00:06:51.700
+Eu vou remover esse volume.
+
+92
+00:06:52.700 --> 00:06:54.700
+Eu acho que é rm, né?
+
+93
+00:06:54.700 --> 00:06:56.700
+Meu volume.
+
+94
+00:06:56.700 --> 00:06:58.700
+E sumiu.
+
+95
+00:06:58.700 --> 00:07:00.700
+Agora tá mais limpo e eu tenho mais espaço.
+
+96
+00:07:00.700 --> 00:07:02.700
+Como é que eu verifico quanto espaço eu tenho nessa máquina?
+
+97
+00:07:02.700 --> 00:07:04.700
+Com df menos h.
+
+98
+00:07:04.700 --> 00:07:10.700
+Ele vai mostrar que eu tô com 11 usados e disponível 13 GB.
+
+99
+00:07:10.700 --> 00:07:14.700
+Então o uso tá 47% do diretório raiz, né?
+
+100
+00:07:14.700 --> 00:07:16.700
+Que é pegando o sistema todo.
+
+101
+00:07:16.700 --> 00:07:19.700
+Você tá vendo que a minha máquina virtual só tem 25 GB.
+
+102
+00:07:19.700 --> 00:07:22.700
+Então de vez em quando eu tenho que dar uma limpeza nela.
+
+103
+00:07:22.700 --> 00:07:26.700
+Se for uma máquina que você tiver muito mais espaço, nem se preocupe em limpar nada, tá?
+
+104
+00:07:26.700 --> 00:07:30.700
+Só porque alguém pode estar passando por isso, que fez o curso de Linux.
+
+105
+00:07:30.700 --> 00:07:32.700
+Que eu tinha dito, acho que no curso de Linux.
+
+106
+00:07:32.700 --> 00:07:35.700
+Pra vocês reservarem em torno de 20 GB no mínimo.
+
+107
+00:07:35.700 --> 00:07:36.700
+Alguma coisa assim.
+
+108
+00:07:36.700 --> 00:07:41.700
+E aí você vê que 20 GB, 25 GB com o Docker, ele enche rapidinho.
+
+109
+00:07:41.700 --> 00:07:42.700
+Tá, então vamos lá.
+
+110
+00:07:42.700 --> 00:07:44.700
+Pra fazer o nosso Docker Pool.
+
+111
+00:07:44.700 --> 00:07:46.700
+Deixa eu só pegar aqui o nome da imagem.
+
+112
+00:07:46.700 --> 00:07:48.700
+335-bookworm.
+
+113
+00:07:48.700 --> 00:07:50.700
+Então é Python.
+
+114
+00:07:50.700 --> 00:07:52.700
+Né? Dois pontos.
+
+115
+00:07:52.700 --> 00:07:54.700
+Porque aqui diz que é Python, ó.
+
+116
+00:07:54.700 --> 00:07:55.700
+Tá?
+
+117
+00:07:55.700 --> 00:07:59.700
+Aí aqui são as tags pra cada versão do Python.
+
+118
+00:07:59.700 --> 00:08:07.700
+Então é 3.13.5-bookworm.
+
+119
+00:08:08.700 --> 00:08:10.700
+Que é uma versão específica do Debian, né?
+
+120
+00:08:10.700 --> 00:08:11.700
+3.1, não.
+
+121
+00:08:11.700 --> 00:08:14.700
+12. A versão 12, se eu não me engano, do Debian.
+
+122
+00:08:14.700 --> 00:08:18.700
+E essa versão é a mesma que é utilizada no Ubuntu.
+
+123
+00:08:20.700 --> 00:08:25.700
+Opa, deu algum probleminha aqui que eu não baixei o certo.
+
+124
+00:08:25.700 --> 00:08:27.700
+3.3.
+
+125
+00:08:27.700 --> 00:08:30.700
+Ah, é 3.13.5.
+
+126
+00:08:30.700 --> 00:08:32.700
+Isso.
+
+127
+00:08:32.700 --> 00:08:34.700
+Já tava mais adiantado.
+
+128
+00:08:34.700 --> 00:08:36.700
+A versão 13.15 que nem existe do Python.
+
+129
+00:08:36.700 --> 00:08:38.700
+Ele vai demorar um pouquinho pra baixar, pessoal.
+
+130
+00:08:38.700 --> 00:08:40.700
+Mas é porque ela é bem grande essa imagem, tá?
+
+131
+00:08:40.700 --> 00:08:44.700
+Mas é porque ela é bem completa pra quem desenvolve programas com Python.
+
+132
+00:08:44.700 --> 00:08:45.700
+E o Docker.
+
+133
+00:08:45.700 --> 00:08:48.700
+Então quando terminar de baixar a gente vai ver o tamanho que ela ficou.
+
+134
+00:08:48.700 --> 00:08:50.700
+Pronto, a imagem terminou de baixar.
+
+135
+00:08:50.700 --> 00:08:52.700
+Vamos verificar o tamanho dela, né?
+
+136
+00:08:52.700 --> 00:08:54.700
+Docker images.
+
+137
+00:08:55.700 --> 00:08:57.700
+E ela tem 1GB, né? Mais ou menos.
+
+138
+00:08:57.700 --> 00:08:59.700
+Eu vou rodar essa imagem, só que...
+
+139
+00:09:01.700 --> 00:09:03.700
+Eu vou rodar essa imagem em background.
+
+140
+00:09:03.700 --> 00:09:04.700
+Certo?
+
+141
+00:09:04.700 --> 00:09:06.700
+Vou dar um nome a ela.
+
+142
+00:09:06.700 --> 00:09:09.700
+Vou chamar teste-python.
+
+143
+00:09:09.700 --> 00:09:12.700
+E eu vou colocar o nome aqui da imagem, né?
+
+144
+00:09:12.700 --> 00:09:14.700
+Python.
+
+145
+00:09:14.700 --> 00:09:16.700
+E eu aperto Tab, ele já completa pra mim.
+
+146
+00:09:16.700 --> 00:09:19.700
+Só que eu não lembro agora qual o ponto de entrada dessa imagem.
+
+147
+00:09:19.700 --> 00:09:21.700
+Se ela vai entrar no interpretador Python.
+
+148
+00:09:21.700 --> 00:09:23.700
+Se ela vai executar o bash.
+
+149
+00:09:23.700 --> 00:09:29.700
+Mas normalmente essas imagens disponibilizadas aqui no Docker Hub.
+
+150
+00:09:29.700 --> 00:09:35.700
+Elas dão a opção de você colocar como parâmetro um programa que você quer que execute na imagem.
+
+151
+00:09:35.700 --> 00:09:37.700
+Ou seja, quando virar um container, né?
+
+152
+00:09:37.700 --> 00:09:41.700
+Essa imagem execute como container com aquele executável.
+
+153
+00:09:41.700 --> 00:09:44.700
+Então eu vou fazer aquele truque de usar o tail.
+
+154
+00:09:46.700 --> 00:09:50.700
+Pra congelar esse container que eu vou criar agora.
+
+155
+00:09:50.700 --> 00:09:52.700
+E ele ficar em background.
+
+156
+00:09:52.700 --> 00:09:54.700
+Vamos verificar se ele ainda está rodando.
+
+157
+00:09:54.700 --> 00:09:58.700
+Porque se ele saiu é porque eu tenho que executar ele de outra forma.
+
+158
+00:09:58.700 --> 00:10:00.700
+E tenho que olhar na documentação.
+
+159
+00:10:00.000 --> 00:10:07.000
+Asimov Academy é uma organização do Docker Hub, que está em pé há 9 segundos, então ele está funcionando tranquilamente.
+
+160
+00:10:07.000 --> 00:10:11.000
+Eu tenho que verificar o que tem dentro desse container.
+
+161
+00:10:11.000 --> 00:10:19.000
+Às vezes a documentação diz, às vezes ela espera que você verifique, mas eu vou fazer o caminho mais difícil que é verificar.
+
+162
+00:10:19.000 --> 00:10:36.000
+Então, eu vou executar dentro do container, no container teste, teste python, uma sessão interativa com o terminal e eu vou querer tentar executar o comando bash.
+
+163
+00:10:36.000 --> 00:10:42.000
+Se der algum erro, eu passo o comando sh, que é um bash mais simples, mas provavelmente é o bash.
+
+164
+00:10:42.000 --> 00:10:49.000
+O tamanho da distribuição, ao contrário daquela da Alpine, que é 15 MB, essa por ter 1 GB, provavelmente tem um bash instalado.
+
+165
+00:10:49.000 --> 00:10:58.000
+Chegamos aqui, estamos executando como root dentro do container. Normalmente quando você executa no container, você está como root.
+
+166
+00:10:58.000 --> 00:11:03.000
+Você tem como executar no container como outro usuário? Tem. A gente vai ver isso mais pra frente.
+
+167
+00:11:03.000 --> 00:11:08.000
+Vamos ver que usuários eu tenho aqui. Vamos fazer um cat etc.
+
+168
+00:11:09.000 --> 00:11:16.000
+E eu estou vendo aqui que não tem nenhum usuário com o terminal bash.
+
+169
+00:11:16.000 --> 00:11:22.000
+Todo mundo, o srbinlogin, nonlogin, nonlogin, esse 5 eu não lembro o que é.
+
+170
+00:11:22.000 --> 00:11:26.000
+Todo mundo é nonlogin, não tem ninguém com login, então não tem nenhum usuário.
+
+171
+00:11:26.000 --> 00:11:37.000
+Então, isso diz pra mim que se eu quiser executar algum programa dentro desse container, não sendo root, eu vou ter que criar um usuário pra minha imagem.
+
+172
+00:11:37.000 --> 00:11:42.000
+Então, vou ter que ter na minha imagem, antes do container rodar, vou ter que ter um usuário.
+
+173
+00:11:42.000 --> 00:11:45.000
+Então, isso já me diz isso. Eu já sei também que tem um bash.
+
+174
+00:11:45.000 --> 00:11:52.000
+E eu também tenho um python, né? Se eu executar aqui python, aparece aqui o python 3.3.5.
+
+175
+00:11:52.000 --> 00:11:56.000
+Ok, vou fazer o ctrl-d, vou fazer o ctrl-d novamente e eu saí do container.
+
+176
+00:11:56.000 --> 00:12:02.000
+Vou parar o container, docker stop test python.
+
+177
+00:12:03.000 --> 00:12:05.000
+Vai demorar um pouquinho.
+
+178
+00:12:05.000 --> 00:12:13.000
+Ele terminou e agora eu vou fazer docker rm test python pra remover o container.
+
+179
+00:12:13.000 --> 00:12:17.000
+Vamos ver o container, se ele ainda está aí mesmo parado.
+
+180
+00:12:17.000 --> 00:12:19.000
+Não, não está, sumiu.
+
+181
+00:12:19.000 --> 00:12:22.000
+Mas eu ainda tenho a minha imagem, né?
+
+182
+00:12:22.000 --> 00:12:24.000
+Aqui baixada, beleza.
+
+183
+00:12:24.000 --> 00:12:28.000
+Agora, eu vou criar o nosso projeto, vou criar um diretório.
+
+184
+00:12:28.000 --> 00:12:33.000
+Aqui eu estou no diretório principal do meu usuário, rom e daniel.
+
+185
+00:12:33.000 --> 00:12:36.000
+E vou criar um diretório chamado loja.
+
+186
+00:12:36.000 --> 00:12:42.000
+Então, vamos entrar agora nesse diretório loja, onde vai ficar o nosso projeto.
+
+187
+00:12:42.000 --> 00:12:48.000
+Vou criar um diretório app e criar um diretório scripts.
+
+188
+00:12:49.000 --> 00:12:52.000
+E depois eu vou dizer o que cada diretório desse vai fazer.
+
+189
+00:12:52.000 --> 00:12:54.000
+Mas vamos iniciar o vscode.
+
+190
+00:12:54.000 --> 00:13:00.000
+Lembrando que se você não sabe instalar o vscode no linux,
+
+191
+00:13:00.000 --> 00:13:04.000
+dá uma consultada lá no nosso curso de linux que você vai ver como instalar.
+
+192
+00:13:04.000 --> 00:13:05.000
+Bem direitinho.
+
+193
+00:13:05.000 --> 00:13:09.000
+Então bota o code, espaço, ponto, aperta o enter.
+
+194
+00:13:09.000 --> 00:13:11.000
+Vou esperar ele iniciar.
+
+195
+00:13:11.000 --> 00:13:17.000
+Aí ele pergunta se eu estou confiando nesse diretório loja.
+
+196
+00:13:17.000 --> 00:13:19.000
+É por falta de nome bom, tá pessoal?
+
+197
+00:13:19.000 --> 00:13:23.000
+Porque eu botei loja, mas você pode botar um nome diferente.
+
+198
+00:13:23.000 --> 00:13:29.000
+Aqui em app, eu vou criar um arquivo chamado app.py.
+
+199
+00:13:29.000 --> 00:13:33.000
+Esse arquivo vai ter o nosso programa principal, tá certo?
+
+200
+00:13:33.000 --> 00:13:37.000
+E ele já está pedindo aqui para instalar algumas coisas, algumas extensões.
+
+201
+00:13:37.000 --> 00:13:40.000
+Eu vou começar a instalar as extensões do python.
+
+202
+00:13:40.000 --> 00:13:43.000
+Deixa ele instalar um momentinho e a gente volta aqui para o editor.
+
+203
+00:13:43.000 --> 00:13:48.000
+E aqui eu vou simplesmente imprimir uma mensagem.
+
+204
+00:13:48.000 --> 00:13:59.000
+Quer dizer, se o nome name for igual a main,
+
+205
+00:13:59.000 --> 00:14:04.000
+ou seja, se eu estiver executando esse módulo como principal,
+
+206
+00:14:04.000 --> 00:14:08.000
+eu vou imprimir no docker.
+
+207
+00:14:08.000 --> 00:14:11.000
+Por enquanto é só isso.
+
+208
+00:14:11.000 --> 00:14:13.000
+Se eu for executar isso aqui no terminal,
+
+209
+00:14:13.000 --> 00:14:19.000
+nesse momento eu não tenho o docker vinculado com o vscode.
+
+210
+00:14:19.000 --> 00:14:25.000
+Então se eu botar aqui python, vai ser o python que está na minha máquina agora.
+
+211
+00:14:25.000 --> 00:14:28.000
+Python que na verdade nem está instalado.
+
+212
+00:14:28.000 --> 00:14:31.000
+Python 3 talvez esteja instalado, deixa eu verificar.
+
+213
+00:14:31.000 --> 00:14:39.000
+É, está instalado 3.12, mas lembra, a gente quer o do container que é 3.13.5.
+
+214
+00:14:39.000 --> 00:14:46.000
+Então se eu executar aqui app.py, vai aparecer no docker.
+
+215
+00:14:46.000 --> 00:14:49.000
+Seria para aparecer que eu estou no docker, mas não estou ainda.
+
+216
+00:14:49.000 --> 00:14:53.000
+Então como é que eu vou conseguir executar isso aqui no docker,
+
+217
+00:14:53.000 --> 00:14:56.000
+esse pequeno programa que vai ser o começo do projeto?
+
+218
+00:14:56.000 --> 00:15:00.000
+Primeiro eu vou ter que criar uma pasta dentro da raiz do projeto,
+
+219
+00:15:00.000 --> 00:15:03.000
+do projeto loja, uma pasta chamada devcontainer.
+
+220
+00:15:03.000 --> 00:15:05.000
+Não é aqui, é aqui fora.
+
+221
+00:15:05.000 --> 00:15:09.000
+.devcontainer
+
+222
+00:15:09.000 --> 00:15:16.000
+E aqui dentro também tem que ter um arquivo JSON que vai descrever esse devcontainer.
+
+223
+00:15:16.000 --> 00:15:22.000
+Esse arquivo vai se chamar devcontainer.json
+
+224
+00:15:22.000 --> 00:15:27.000
+Esse arquivo e o diretório, eles tem que realmente ter esse nome.
+
+225
+00:15:27.000 --> 00:15:31.000
+Tanto que quando eu coloco esse arquivo dentro desse diretório,
+
+226
+00:15:31.000 --> 00:15:34.000
+o vscode já se propõe para instalar um tal de devcontainer.
+
+227
+00:15:34.000 --> 00:15:39.000
+Vou instalar, que é uma extensão chamada devcontainer da própria Microsoft.
+
+228
+00:15:39.000 --> 00:15:46.000
+E ela é que vai fazer a comunicação do vscode com o devcontainer.
+
+229
+00:15:46.000 --> 00:15:49.000
+Aí ele pede para reabrir isso do container.
+
+230
+00:15:49.000 --> 00:15:52.000
+Eu não vou fazer isso, vou botar aqui um x,
+
+231
+00:15:52.000 --> 00:15:56.000
+porque eu não disse para ele como construir o meu container ainda.
+
+232
+00:15:56.000 --> 00:16:00.000
+E aí eu vou colar aqui um pouquinho de código, só um pouquinho,
+
+233
+00:16:00.000 --> 00:16:08.000
+e eu vou explicar que é um arquivo JSON básico para a construção do nosso container.
+
+234
+00:16:08.000 --> 00:16:11.000
+Eu vou tirar essa linha aqui, que por enquanto ela não é necessária,
+
+235
+00:16:11.000 --> 00:16:13.000
+e a vírgula.
+
+236
+00:16:13.000 --> 00:16:15.000
+E você vai entender o seguinte,
+
+237
+00:16:15.000 --> 00:16:19.000
+que eu estou dizendo para o devcontainer, que é essa extensão do vscode,
+
+238
+00:16:19.000 --> 00:16:21.000
+que eu quero que ele use um Dockerfile.
+
+239
+00:16:21.000 --> 00:16:26.000
+Que ele use um Dockerfile para construir um ambiente de desenvolvimento.
+
+240
+00:16:27.000 --> 00:16:32.000
+E esse Dockerfile é colocado em relativo ao arquivo JSON.
+
+241
+00:16:32.000 --> 00:16:35.000
+Como eu estou colocando dois pontos, ponto, ponto, barras,
+
+242
+00:16:35.000 --> 00:16:38.000
+que significa, quem fez o curso de Linux sabe,
+
+243
+00:16:38.000 --> 00:16:40.000
+é o diretório acima.
+
+244
+00:16:40.000 --> 00:16:45.000
+Como eu estou aqui no diretório devcontainer, ponto devcontainer,
+
+245
+00:16:45.000 --> 00:16:48.000
+o diretório acima é o diretório do projeto loja.
+
+246
+00:16:48.000 --> 00:16:55.000
+Então aqui eu vou criar o arquivo Dockerfile com o D maiúsculo.
+
+247
+00:16:55.000 --> 00:16:58.000
+E aí quando eu faço isso, ele já diz assim,
+
+248
+00:16:58.000 --> 00:17:00.000
+você quer instalar container tools?
+
+249
+00:17:00.000 --> 00:17:01.000
+Tá, eu vou instalar.
+
+250
+00:17:01.000 --> 00:17:03.000
+Deixa ele instalando e vamos voltar para cá.
+
+251
+00:17:03.000 --> 00:17:08.000
+O Dockerfile é o que vai ter a receita para criar a nossa imagem
+
+252
+00:17:08.000 --> 00:17:11.000
+e o container por consequência natural.
+
+253
+00:17:11.000 --> 00:17:14.000
+Quando rodar a imagem, ela vai virar o container.
+
+254
+00:17:14.000 --> 00:17:19.000
+E aí o devcontainer vai utilizar isso para criar o container
+
+255
+00:17:19.000 --> 00:17:23.000
+e fazer a conexão através dessa extensão vscode,
+
+256
+00:17:23.000 --> 00:17:27.000
+fazer a conexão e a gente vai conseguir utilizar o terminal bem aqui,
+
+257
+00:17:27.000 --> 00:17:30.000
+esse terminal aqui, dentro do container.
+
+258
+00:17:30.000 --> 00:17:33.000
+Então a gente vai se comunicar com o que está dentro do container.
+
+259
+00:17:33.000 --> 00:17:38.000
+Só que a gente vai construir uma imagem um pouco diferente,
+
+260
+00:17:38.000 --> 00:17:41.000
+melhor dizendo, um arquivo Docker, um Dockerfile um pouco diferente
+
+261
+00:17:41.000 --> 00:17:43.000
+do que você viu até agora.
+
+262
+00:17:43.000 --> 00:17:46.000
+Esse Dockerfile diferentão que a gente vai fazer
+
+263
+00:17:46.000 --> 00:17:48.000
+vai ser um Dockerfile de múltiplos estágios.
+
+264
+00:17:48.000 --> 00:17:51.000
+Se eu procurar na internet é multistage.
+
+265
+00:17:51.000 --> 00:17:54.000
+Por que a gente vai fazer um Dockerfile desse tipo?
+
+266
+00:17:54.000 --> 00:17:56.000
+Porque a gente vai conseguir ter um Dockerfile
+
+267
+00:17:56.000 --> 00:18:00.000
+que vai servir tanto para desenvolvimento,
+
+268
+00:18:00.000 --> 00:18:02.000
+ou seja, vai gerenciar o que está acontecendo aqui
+
+269
+00:18:02.000 --> 00:18:05.000
+no vscode e no devcontainer,
+
+270
+00:18:05.000 --> 00:18:08.000
+como vai servir para produção.
+
+271
+00:18:08.000 --> 00:18:10.000
+Um Dockerfile só.
+
+272
+00:18:10.000 --> 00:18:12.000
+Então ele vai ter estágios diferentes.
+
+273
+00:18:12.000 --> 00:18:17.000
+O primeiro estágio eu vou chamar de base ou build,
+
+274
+00:18:17.000 --> 00:18:19.000
+dependendo do que você quiser chamar.
+
+275
+00:18:19.000 --> 00:18:21.000
+No caso aqui eu vou chamar build,
+
+276
+00:18:21.000 --> 00:18:24.000
+mas normalmente o pessoal chama de base ou base.
+
+277
+00:18:24.000 --> 00:18:28.000
+Lembra que a gente usava o from e o nome de uma imagem somente?
+
+278
+00:18:28.000 --> 00:18:30.000
+Não tinha esse as build.
+
+279
+00:18:30.000 --> 00:18:34.000
+Porque isso daqui é utilizado num Dockerfile
+
+280
+00:18:34.000 --> 00:18:36.000
+que tem somente um estágio.
+
+281
+00:18:36.000 --> 00:18:38.000
+Normalmente é só quando tem um estágio só.
+
+282
+00:18:38.000 --> 00:18:41.000
+É um Dockerfile que você utiliza normalmente
+
+283
+00:18:41.000 --> 00:18:43.000
+como a gente tem feito até agora.
+
+284
+00:18:43.000 --> 00:18:46.000
+Só se você colocar o as build,
+
+285
+00:18:46.000 --> 00:18:49.000
+você está dizendo que essa parte aqui em diante,
+
+286
+00:18:49.000 --> 00:18:51.000
+você vai se referir a ela,
+
+287
+00:18:51.000 --> 00:18:56.000
+esse estágio de construção das camadas da sua imagem,
+
+288
+00:18:56.000 --> 00:18:58.000
+você vai se referir como build.
+
+289
+00:18:58.000 --> 00:19:02.000
+Essa camada build, essa série de camadas do build,
+
+290
+00:19:02.000 --> 00:19:07.000
+elas vão fazer parte tanto do ambiente de desenvolvimento
+
+291
+00:19:07.000 --> 00:19:09.000
+quanto do ambiente de produção.
+
+292
+00:19:09.000 --> 00:19:11.000
+Então são aquelas coisas que são comuns
+
+293
+00:19:11.000 --> 00:19:14.000
+ao ambiente de desenvolvimento ou como ambiente de produção.
+
+294
+00:19:14.000 --> 00:19:16.000
+Então vamos botar aqui os comandos.
+
+295
+00:19:16.000 --> 00:19:18.000
+Vou botar aqui o comando run,
+
+296
+00:19:18.000 --> 00:19:21.000
+já que a gente está no Bookworm,
+
+297
+00:19:21.000 --> 00:19:23.000
+que é baseado no Debian,
+
+298
+00:19:23.000 --> 00:19:26.000
+e a gente sabe que o Umboot, o Lumboot,
+
+299
+00:19:26.000 --> 00:19:28.000
+essas distribuições são baseadas no Debian,
+
+300
+00:19:28.000 --> 00:19:32.000
+significa que a gente tem um apt ou apt-get disponíveis para a gente.
+
+301
+00:19:32.000 --> 00:19:38.000
+Então eu posso fazer algo como apt-get update
+
+302
+00:19:39.000 --> 00:19:43.000
+para garantir que eu tenho a base de dados
+
+303
+00:19:43.000 --> 00:19:49.000
+dos repositórios dos softwares da distribuição Linux Bookworm,
+
+304
+00:19:49.000 --> 00:19:51.000
+Debian Bookworm atualizados.
+
+305
+00:19:51.000 --> 00:19:56.000
+Eu posso fazer um apt-get install chrome.
+
+306
+00:19:56.000 --> 00:20:00.000
+Eu vou botar o "-y", porque quando você está fazendo um apt-get,
+
+307
+00:20:30.000 --> 00:20:32.000
+https://www.youtube.com.br
+
+308
+00:21:00.000 --> 00:21:02.000
+https://www.youtube.com.br
+
+309
+00:21:30.000 --> 00:21:32.000
+https://www.youtube.com.br
+
+310
+00:22:00.000 --> 00:22:02.000
+https://www.youtube.com.br
+
+311
+00:22:30.000 --> 00:22:32.160
+https://www.youtube.com.br
+
+312
+00:23:00.000 --> 00:23:02.000
+https://www.youtube.com.br
+
+313
+00:23:30.000 --> 00:23:32.000
+https://www.youtube.com.br
+
+314
+00:24:00.000 --> 00:24:27.000
+https://www.youtube.com.br
+

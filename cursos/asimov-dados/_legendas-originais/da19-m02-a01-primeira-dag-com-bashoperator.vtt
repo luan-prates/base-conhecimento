@@ -1,0 +1,542 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:07.100
+Olá, muito bem-vindos novamente a nossa aula. Nós estamos aqui com a máquina virtual Linux e vamos fazer o nosso primeiro DAG.
+
+2
+00:00:07.100 --> 00:00:17.600
+Vamos entrar aqui na pasta projeto sqpool, que já foi descompactado. Vamos abrir aqui um terminal e iniciar o VS Code.
+
+3
+00:00:17.600 --> 00:00:24.200
+Bom, o VS Code está aberto, então a primeira coisa que eu vou verificar é se tem algumas extensões instaladas.
+
+4
+00:00:24.200 --> 00:00:39.799
+Então, eu tenho a extensão devcontainer instalada. Eu necessito, porque eu vou usar devcontainer e a containers-tool, porque aqui a colab eu posso utilizá-la para verificar o conteúdo dos containers, verificar volumes e coisas do tipo.
+
+5
+00:00:39.799 --> 00:00:52.599
+Ela é usada para gerenciar esses containers. Então, voltando aqui no código, vou limpar o terminal de experimentos que eu fiz antes e vamos executar o container.
+
+6
+00:00:52.599 --> 00:00:58.299
+Usando o Docker Compose, vamos levantar os containers e colocar em background.
+
+7
+00:00:58.299 --> 00:01:11.300
+Eu não vou explicar ainda nessa aula como que esse Docker Compose está funcionando, como que o container está ligado a isso, como o container do Airflow, como é que está ligado o devcontainer.
+
+8
+00:01:11.300 --> 00:01:20.800
+Esses detalhes de setup eu vou explicando ao longo das aulas, porque senão vai ficar uma coisa muito densa no começo se a gente colocar uma DAG para rodar.
+
+9
+00:01:20.800 --> 00:01:26.099
+O principal é ver como é que as DAGs funcionam. Vamos colocar aqui o serviço para rodar.
+
+10
+00:01:26.099 --> 00:01:35.699
+Ele vai rodar um pouco mais rápido na minha máquina do que na sua, provavelmente porque eu já rodei algumas vezes, então já fiz o pull das imagens. Então, ele só está iniciando.
+
+11
+00:01:35.699 --> 00:01:46.000
+Bom, finalmente o serviço começou, parou aqui e o prompt voltou. Então, vamos abrir o navegador para observar o Airflow funcionando.
+
+12
+00:01:46.000 --> 00:01:56.000
+Então, vai ser local, host, porto 8080. Então, aqui é a visão geral do Airflow. A parte que mais vai nos interessar vão ser as DAGs.
+
+13
+00:01:56.000 --> 00:02:03.199
+Eu vou me limitar, por enquanto, às DAGs. Depois eu exploro com vocês as outras partes da interface gráfica no navegador.
+
+14
+00:02:03.199 --> 00:02:17.500
+Mas você vai observar que não existe nenhuma DAG listada. Tem a possibilidade de a gente colocar uma opção lá no Docker Compose para que o Airflow já venha com umas dezenas, eu acho, de exemplos.
+
+15
+00:02:17.500 --> 00:02:27.500
+Mas eu preferi não fazer isso porque senão a interface gráfica fica cheia de exemplos e aí a gente fica procurando misturar os exemplos do Airflow com os que eu vou desenvolver com vocês.
+
+16
+00:02:27.500 --> 00:02:35.500
+Mas não se preocupe que vai ter um momento que eu vou mostrar para você como carregar esses exemplos para que você consiga ver mais maneiras de fazer as DAGs.
+
+17
+00:02:35.500 --> 00:02:51.500
+Ok, então vamos lá no nosso projeto. A primeira coisa a fazer é que existe um problema de permissões de arquivos, principalmente como você está no Linux como eu estou, quanto aos diretórios utilizados por Airflow dentro e fora do container.
+
+18
+00:02:51.500 --> 00:03:03.500
+Eu assumi a seguinte situação. Eu só vou editar coisas dentro do container para evitar qualquer problema de, digamos assim, permissões de arquivo, permissão de escrita, de leitura e por aí vai.
+
+19
+00:03:03.500 --> 00:03:13.500
+É porque as coisas que rodam dentro do Airflow elas rodam com permissões de super usuário e isso dá um problema para um usuário comum que está fora do container.
+
+20
+00:03:13.500 --> 00:03:20.500
+Para quem está usando Windows e, por exemplo, está usando Docker Desktop não vai sentir isso, vai ser totalmente transparente.
+
+21
+00:03:20.500 --> 00:03:28.500
+Ok, então antes de criar os arquivos das DAGs que vão estar nesse diretório específico eu vou ter que iniciar o container, o DevContainer.
+
+22
+00:03:28.500 --> 00:03:37.500
+Então eu vou aqui em ReopenContainer, ele vai acabar instalando algumas extensões do VS Code para a gente poder gerenciar os arquivos em Python.
+
+23
+00:03:37.500 --> 00:03:54.500
+Aqui ele instalou as dependências. Então vamos aqui em DAGs e eu vou criar um diretório no Folder chamado Exemplos e o primeiro exemplo vai ser Exemplo1.py.
+
+24
+00:03:54.500 --> 00:04:09.500
+A primeira coisa que eu vou fazer é importar uma classe chamada DAG. Então vai ser From Airflow Import DAG e eu vou criar uma DAG.
+
+25
+00:04:09.500 --> 00:04:27.500
+Vou colocar uma variável DAG, classe DAG e a partir daqui eu vou ter alguns parâmetros. Aí está aqui listado os parâmetros como o DAGId, que é a identidade da DAG, é o nome que vai ser utilizado para você se referir à DAG, esse fluxo.
+
+26
+00:04:27.500 --> 00:04:42.500
+A descrição, então vai ter uma descrição do que ela faz e por exemplo o StartDate, que é a data que ela é iniciada. Bom, por enquanto esses parâmetros. Para acelerar mais o processo eu vou colar a parte aqui do código.
+
+27
+00:04:42.500 --> 00:04:59.500
+Então a DAG que eu estou definindo tem como título, Exemplo, Best, Operador, V1. Lembrando que esse V1 é só uma literal, um literal string, não tem nada a ver com a versão propriamente adita da DAG, que a gente vai ver já já.
+
+28
+00:04:59.500 --> 00:05:19.500
+Aqui é a descrição da DAG e ela vai iniciar dia 22 de outubro de 2025. Então vou importar aqui o Dating Time para onde ela está marcada para iniciar. Mas como hoje não é dia 22, na verdade ela já deveria ter iniciado. Então hoje é dia 23.
+
+29
+00:05:19.500 --> 00:05:46.500
+E por isso eu estou colocando o catchup igual a falsa, que quer dizer, bom, se ela era para ter iniciado dia 22, eu quero que ela faça as execuções que ela deveria já ter feito ou não. Então eu não quero, porque geralmente isso é uma má ideia. Então catchup igual a falsa, que é padrão esse valor, o falso. Mas eu coloquei aqui porque eu queria destacar que é possível você fazer essa execução atrasada.
+
+30
+00:05:46.500 --> 00:06:12.500
+Bom, eu defini a DAG, mas cada DAG tem uma série de tarefas, tasks, e essas tasks tem que estar associadas a essa DAG. Essa maneira que eu vou fazer aqui, eu vou ter uma variável que vai guardar a DAG e vou passar para cada task essa DAG, essa variável DAG. Essa é uma das maneiras de fazer. Não é a que eu mais gosto de fazer, mas é a mais fácil. Então eu vou fazer primeiro dessa maneira e depois a gente faz de outras maneiras que eu acho mais interessantes.
+
+31
+00:06:12.500 --> 00:06:35.500
+A ideia por trás dessa DAG vai ser o seguinte. Eu vou executar três comandos no bash. O bash é isso daqui, a linha de comando. Você bota o comando ls, o comando echo, o eixo echo hello, para sair a string hello na tela, o print do bash. Então eu quero executar três comandos em etapas diferentes.
+
+32
+00:06:35.500 --> 00:07:01.500
+A primeira task, ela vai criar um diretório na pasta temporária. A segunda task, ela vai colocar um conteúdo no arquivo. Aí eu vou já já mostrar que conteúdo é esse. E a terceira vai garantir que esse conteúdo vai aparecer no log da DAG, nunca no caso no log da última task. E para isso, para executar esses comandos bash, eu vou usar um operador chamado bash operator.
+
+33
+00:07:01.500 --> 00:07:20.500
+E esse bash operator, basicamente você passa os comandos que você passaria para o bash e ele vai executar dentro do container do Airflow. Então a primeira etapa vai ser o que? Eu vou criar um diretório. Eu vou chamar o bash operator, que já já vou fazer a importação. Task ID, que é o nome da task, é criar diretório.
+
+34
+00:07:20.500 --> 00:07:43.500
+O comando bash, bash command, é o comando mkdir, você já conhece esse comando, o comando criar diretório e vai criar esse diretório Airflow exemplo, que vai estar dentro da pasta temp. E o "-p", porque se esse diretório já existir, ignora. E aqui é importante, eu estou passando qual a DAG essa task ela pertence.
+
+35
+00:07:43.500 --> 00:08:10.500
+Então vamos importar aqui o bash operator, airflow.providers.standard, que é o padrão. Aqui é o operador, então operators e o operador do tipo bash. Eu vou importar bash operator.
+
+36
+00:08:10.500 --> 00:08:27.500
+Então essa é a primeira task, só que ela se é a primeira ou se é a segunda, não está na definição dela não. Eu só botei o comentário que ela é a primeira task, não tem nada dizendo que ela realmente é a primeira. Isso vai ser definido quando eu definir o fluxo entre as tasks, que vai ser a última coisa.
+
+37
+00:08:27.500 --> 00:08:54.500
+A segunda task, ela basicamente vai fazer o que? Ela vai listar o diretório barra. Eu vou fazer aqui no terminal para você ver. Então o diretório barra tem tudo isso daqui, que a gente espera. E vou desviar a saída desse comando, que é mais ou menos isso daqui, para o arquivo .txt, que vai estar dentro do diretório criado Airflow exemplo.
+
+38
+00:08:54.500 --> 00:09:13.500
+Então esse é o comando bash. O nome da task é salvar a lista arquivos. O mesmo nome da variável, mas isso não é obrigatório. E a DAG eu estou passando, qual DAG ela pertence. Aí a terceira task vai ser para exibir isso na tela, no log melhor dizendo.
+
+39
+00:09:13.500 --> 00:09:42.500
+Então está aqui a terceira task. Também bash operator. O nome da task é imprimir lista arquivos. Ela vai usar o comando cat para colocar para o comando echo o conteúdo do arquivo. Novamente a DAG, é a DAG que a gente criou aqui em cima. Só que ainda, apesar de eu dizer que essa é a task 1, 2 e 3, eu não coloquei uma ordem precisa para as tasks. Como é que você vai fazer?
+
+40
+00:09:42.500 --> 00:10:00.500
+Você vai pegar a primeira variável que define a primeira task, que é criar diretório. Coloca o sinal de maior maior. Depois a segunda task que você quer que execute. E por final a terceira, maior maior.
+
+41
+00:10:00.000 --> 00:10:06.720
+a maior terceira. Bom, isso aqui é um fluxo, quer dizer, vai ser a primeira task, depois vai ser
+
+42
+00:10:06.720 --> 00:10:12.000
+executada a segunda e depois vai ser executada a terceira. E da maneira que foi definido, a segunda
+
+43
+00:10:12.000 --> 00:10:18.639
+task só executa se a primeira tiver sucesso. A terceira task só executa se a segunda e a primeira
+
+44
+00:10:18.639 --> 00:10:26.920
+tiverem sucesso. E tem uma propriedade chamada Xcom das tasks também, que eu posso pegar a saída de
+
+45
+00:10:26.920 --> 00:10:32.959
+uma task, ou seja, o valor de retorno de uma task e jogar para outra como entrada. A gente não está
+
+46
+00:10:32.959 --> 00:10:39.680
+utilizando isso agora, ele vai utilizar quando as tasks forem tasks como, por exemplo, no operador
+
+47
+00:10:39.680 --> 00:10:47.360
+Python, para executar código Python. Ok, mas como é que eu faço para que o Airflow liste essa task
+
+48
+00:10:47.360 --> 00:10:53.799
+aqui? A maneira mais rápida é você dizer a ele por link de comando. Então, por link de comando, você vai
+
+49
+00:10:53.799 --> 00:10:58.799
+observar que, como você está dentro do container, você pode botar o comando Airflow. Aí, esse comando vai
+
+50
+00:10:58.799 --> 00:11:03.880
+aparecer uma série de parâmetros. Aí, o parâmetro que está interessado é das DAGs, para gerenciar as DAGs.
+
+51
+00:11:03.880 --> 00:11:12.599
+Então, eu vou fazer Airflow DAGs -"help", para ver a ajuda desse comando. Aí, aparecem uma série de
+
+52
+00:11:12.599 --> 00:11:24.239
+opções que você pode utilizar. A que eu vou usar agora vai ser a reserialize, que é para você importar
+
+53
+00:11:24.239 --> 00:11:30.559
+a DAG dentro do Airflow, para ele conseguir enxergar essa DAG. E o segundo comando é o listimporterrors,
+
+54
+00:11:30.559 --> 00:11:36.720
+que ele garante que a DAG foi importada corretamente. Se ela não foi importada corretamente, ele vai
+
+55
+00:11:36.720 --> 00:11:42.160
+listar algum tipo de erro que a gente precisa corrigir. Mas é uma digitação, uma importação que você
+
+56
+00:11:42.160 --> 00:11:48.559
+fez errado. Aí, a DAG pode não ser importada. Então, vamos fazer a importação. Airflow DAGs
+
+57
+00:11:48.559 --> 00:11:56.680
+reserialize. Pelo menos, eu acredito que essa é a pronúncia. Ele vai fazer alguns passos. Às vezes, o erro
+
+58
+00:11:56.680 --> 00:12:06.000
+aparece direto. Você vê aquele stack trace, que é a pilha de erros do Python. Você acaba vendo por aqui,
+
+59
+00:12:06.000 --> 00:12:13.800
+mas não apareceu. Sendo assim, vamos verificar também se apareceu algum erro. Aqui, com listimporterrors,
+
+60
+00:12:13.800 --> 00:12:25.600
+não apareceu, porque não apareceria ali para a gente. Mas, vamos checar assim também, com o listimporterrors.
+
+61
+00:12:26.600 --> 00:12:27.600
+Eu acho que é assim.
+
+62
+00:12:31.600 --> 00:12:38.600
+Opa, é listimporterrors. Eu acho que eu ditei errado. É listimporterror, só. Eu acho que é no singular.
+
+63
+00:12:39.600 --> 00:12:47.600
+Não. Vamos ver aqui no ajuda de novo. É listimporterrors. Eu acho que eu ditei alguma coisinha errada e não apareceu.
+
+64
+00:12:47.600 --> 00:12:54.600
+Aqui é DAGs. Eu estou botando ali. Airflow DAGs. Airflow DAGs listimporterrors. Era essa que estava faltando.
+
+65
+00:12:54.600 --> 00:13:00.600
+Aí, quando aparece assim, no data found, é porque não tem nenhum erro. Senão, ele vai fazer uma pequena tabelinha dos erros.
+
+66
+00:13:01.600 --> 00:13:07.600
+Então, se eu for aqui no Airflow, a DAG ainda vai aparecer. Ela não está aparecendo ainda, porque eu vou fazer aqui,
+
+67
+00:13:07.600 --> 00:13:13.600
+atualizar e a DAG apareceu. Ela não está ativada, como você está vendo aqui. Ela não está ativada. Eu vou entrar aqui,
+
+68
+00:13:13.600 --> 00:13:21.600
+nesse link dela, para ver mais detalhes. Você vai ver que tem três tarefas. Três tasks. Criar diretório, salvar,
+
+69
+00:13:21.600 --> 00:13:29.600
+listar arquivos e imprimir lista de arquivos. Só que, nessa visão, não tem a dependência de quem vai ser executado primeiro.
+
+70
+00:13:29.600 --> 00:13:37.600
+Então, você muda a visão aqui, para uma visão de gráfico. E aí, aparece. Você primeiro vai criar um diretório,
+
+71
+00:13:37.600 --> 00:13:44.600
+usando o Bash Operator. Depois, você vai listar os arquivos, usando o Bash Operator. Depois, vai imprimir a lista de arquivos,
+
+72
+00:13:44.600 --> 00:13:50.600
+usando o Bash Operator. Então, como é que você faz para executar essa DAG, que está na versão 1?
+
+73
+00:13:50.600 --> 00:13:57.600
+Veja bem a edição disso aqui. Versão 1. E não tem nada a ver com esse v1 aqui. Esse v1 foi uma string que eu coloquei.
+
+74
+00:13:57.600 --> 00:14:04.600
+Essa versão 1 é realmente a versão que o Airflow conhece dessa DAG. Ele viu essa DAG a primeira vez e disse,
+
+75
+00:14:04.600 --> 00:14:10.600
+olha, ela tem a versão v1. Ele que coloca essa versão. Então, vamos executar a DAG e observar o que acontece.
+
+76
+00:14:10.600 --> 00:14:17.600
+OK. Começou a execução. O primeiro saiu OK. E aí, ele vai passar para o próximo que está executando.
+
+77
+00:14:17.600 --> 00:14:24.600
+E pronto. Executou todos os três. Na visão de gráfico, aparece assim também. Tudo teve sucesso.
+
+78
+00:14:24.600 --> 00:14:31.600
+E aí, a gente pode ver a saída da última task, que é imprimir lista de arquivos. E se você for em detalhes...
+
+79
+00:14:31.600 --> 00:14:40.600
+Não. Detalhes não. Xcom, você acaba vendo aqui os arquivos todos listados da pasta barra.
+
+80
+00:14:40.600 --> 00:14:52.600
+E você também vê isso nos logs. Isso está bem aqui, nessa linha 7. Na linha 7 está Dockerfile, Airflow, init.sh e um monte de outras coisas.
+
+81
+00:14:52.600 --> 00:14:59.600
+E eu vou inserir um erro para a gente ver o que acontece quando as coisas dão errado.
+
+82
+00:14:59.600 --> 00:15:04.600
+Então, eu vou colocar aqui um comando, um imprimir lista... Não imprimir não. Nesse aqui. Um comando que não existe.
+
+83
+00:15:04.600 --> 00:15:12.600
+Comando x, x, y, z. Não x, y, z. Comando x, y, z não existe. E aí, ele vai tentar executar esse comando.
+
+84
+00:15:12.600 --> 00:15:18.600
+O Bash Operator provavelmente vai dar algum tipo de erro. E aí, o que eu espero? Como o fluxo é criar diretório
+
+85
+00:15:18.600 --> 00:15:25.600
+e na hora de salvar a lista vai dar um erro, ele não vai executar o imprimir lista arquivos.
+
+86
+00:15:26.600 --> 00:15:33.600
+E aí, a gente vai ver que tipo de status aparece. Para a gente ver essa atualização, eu vou fazer o reserialize de novo.
+
+87
+00:15:33.600 --> 00:15:40.600
+Está aqui, reserialize de novo. AirflowDags, reserialize. Ok, ele disse que afetou uma DAG.
+
+88
+00:15:40.600 --> 00:15:46.600
+Tranquilo. Vamos ver se tem algum erro de importação. Tem outras maneiras de executar isso, pessoal.
+
+89
+00:15:46.600 --> 00:15:49.600
+Mas, por enquanto, vai ser dessa maneira, porque eu acho que é a mais garantida.
+
+90
+00:15:49.600 --> 00:15:57.600
+No data found, está tudo tranquilo. E quando eu for lá no Airflow e eu clicar aqui de novo, ele vai atualizar.
+
+91
+00:15:57.600 --> 00:16:04.600
+Está atualizando e apareceu versão 2, v2. Mesmo aqui na minha String TV1.
+
+92
+00:16:04.600 --> 00:16:10.600
+Essa v1 é um controle meu, mas não tem nada a ver com o Airflow. O Airflow está vendo agora que é a versão 2.
+
+93
+00:16:10.600 --> 00:16:15.600
+Vamos fazer uma nova execução. Vamos executar de novo. Vamos observar se vai ter algum tipo de erro.
+
+94
+00:16:15.600 --> 00:16:21.600
+Aparece uma outra coluna aqui com a execução. E aí você está vendo que criar diretório foi sucesso.
+
+95
+00:16:21.600 --> 00:16:27.600
+Salvar a lista de arquivos falhou. Foi aqui que falhou. E imprimir lista de arquivos falha no AppStream.
+
+96
+00:16:27.600 --> 00:16:33.600
+O que isso significa? Porque no gráfico você vê que você vai criar o diretório, depois você vai salvar a lista.
+
+97
+00:16:33.600 --> 00:16:37.600
+Como eu salvo a lista, ele falhou, então você não tem como imprimir a lista de arquivos.
+
+98
+00:16:37.600 --> 00:16:42.600
+Você não tem como prosseguir o fluxo. A DAG não completa.
+
+99
+00:16:42.600 --> 00:16:51.600
+Então você sabe que a falha é aqui. Como é que você vai tentar achar, dependendo do tipo de operador, como é que você vai achar o erro?
+
+100
+00:16:51.600 --> 00:16:56.600
+A maneira que eu gosto de fazer é vir aqui na coluna do fluxo que eu estava fazendo.
+
+101
+00:16:56.600 --> 00:17:01.600
+Clicar aqui onde falhou e procurar aqui nos logs.
+
+102
+00:17:01.600 --> 00:17:07.600
+Nos logs está dizendo aqui BashCommandFailed. Comando do Bash falhou.
+
+103
+00:17:07.600 --> 00:17:13.600
+O comando retornou um valor não zero. Valor 127. Não tem muitos detalhes.
+
+104
+00:17:13.600 --> 00:17:18.600
+Mas você sabe que o comando que rodou foi o x, y, z. Está bem aqui. Barra.
+
+105
+00:17:18.600 --> 00:17:22.600
+E aí falhou. E você vai ter que consertar.
+
+106
+00:17:22.600 --> 00:17:27.600
+O Airflow não sabe nada sobre o Bash, além de que retornou um erro.
+
+107
+00:17:27.600 --> 00:17:36.600
+Então se for um script Bash muito complexo, você vai ter que utilizar técnicas de programação Bash para descobrir o erro.
+
+108
+00:17:36.600 --> 00:17:41.600
+Infelizmente é assim. No Python, se for um operador Python, a gente tem mais flexibilidade.
+
+109
+00:17:41.600 --> 00:17:46.600
+Se for um operador Python, a gente consegue debugar mais o código. Mas no Bash não.
+
+110
+00:17:46.600 --> 00:17:50.600
+Então vamos lá consertar o problema. Colocar de novo aqui o ls.
+
+111
+00:17:50.600 --> 00:17:56.600
+Salvar. Fazer o resserialize. Verificar se não teve nenhum erro de importação.
+
+112
+00:17:56.600 --> 00:18:02.600
+Não teve. E a gente vai lá, volta na DAG e ela deve atualizar para a versão 3.
+
+113
+00:18:02.600 --> 00:18:05.600
+E se eu fizer agora uma nova execução...
+
+114
+00:18:05.600 --> 00:18:10.600
+Lembre-se, eu não coloquei para a execução ter um alarme.
+
+115
+00:18:10.600 --> 00:18:14.600
+Por enquanto a gente não vai trabalhar assim. Eu vou mostrar isso mais pra frente, como fazer um alarme.
+
+116
+00:18:14.600 --> 00:18:17.600
+Por exemplo, a DAG executar de 5 em 5 minutos.
+
+117
+00:18:17.600 --> 00:18:22.600
+Mas no desenvolvimento você vai ter que fazer normalmente a DAG executar na hora que você quer.
+
+118
+00:18:22.600 --> 00:18:25.600
+Ou seja, por acionamento. Você acionar.
+
+119
+00:18:25.600 --> 00:18:28.600
+Porque senão você vai ter que esperar demais. Demora demais.
+
+120
+00:18:28.600 --> 00:18:32.599
+Se esperar 1 minuto, 2 minutos, 3 minutos toda vez é bem chato.
+
+121
+00:18:32.599 --> 00:18:36.599
+Ok, a execução parece que funcionou. Todo com sucesso. Tranquilo.
+
+122
+00:18:36.599 --> 00:18:39.599
+E aqui você tem o histórico das execuções.
+
+123
+00:18:39.599 --> 00:18:42.599
+Como elas aconteceram.
+
+124
+00:18:42.599 --> 00:18:45.599
+Então está aí você ter pelo menos a sua primeira DAG.
+
+125
+00:18:45.599 --> 00:18:47.599
+Você entendeu como colocar o serviço no ar.
+
+126
+00:18:47.599 --> 00:18:50.599
+Como acessar a sua primeira DAG.
+
+127
+00:18:50.599 --> 00:18:55.599
+Aqui no caso só tem um detalhe que talvez tenha passado desapercebido.
+
+128
+00:18:55.599 --> 00:18:59.599
+Quando você for tentar, é que eu não fiz login.
+
+129
+00:18:59.599 --> 00:19:02.599
+Porque eu já tinha feito login em momentos antes.
+
+130
+00:19:02.599 --> 00:19:07.599
+Login e senha que você vai precisar chamar Airflow.
+
+131
+00:19:07.599 --> 00:19:11.599
+Usuário Airflow. Login Airflow.
+
+132
+00:19:11.599 --> 00:19:15.599
+Então fica essa dica aí porque eu te esqueci de falar no começo da aula.
+
+133
+00:19:15.599 --> 00:19:17.599
+Exatamente porque não pediu o login pra mim.
+
+134
+00:19:17.599 --> 00:19:22.599
+Então a gente fica por aí nessa aula e na próxima aula a gente vai ver outro exemplo do Airflow.
+
+135
+00:19:22.599 --> 00:19:24.599
+Tchau, tchau. Até mais.
+

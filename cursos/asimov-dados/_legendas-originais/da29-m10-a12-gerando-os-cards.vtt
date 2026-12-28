@@ -1,0 +1,830 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.000
+Nesta aula, a gente vai ver o callback que vai nos permitir gerar o conteúdo dos cards que vão aparecer à direita do nosso programa.
+
+2
+00:00:06.000 --> 00:00:10.500
+Vai ser uma aula bem densa, vai ser uma aula... é basicamente a essência do nosso programa.
+
+3
+00:00:10.500 --> 00:00:17.000
+O que esse callback vai fazer? Ele vai consumir os nossos filtros e vai gerar os nossos cards.
+
+4
+00:00:17.000 --> 00:00:21.500
+Então, a gente vai ter vários outputs, a gente vai ter vários inputs, a gente vai ter alguns states.
+
+5
+00:00:21.500 --> 00:00:24.000
+Então, vamos direto para o código, para a gente não se enrolar muito.
+
+6
+00:00:24.000 --> 00:00:29.500
+Então, a gente está aqui ainda no home.py, a gente está na parte dos callbacks, lá embaixo na file.
+
+7
+00:00:30.000 --> 00:00:32.500
+Então, a gente vai fazer aqui um app.callback.
+
+8
+00:00:34.000 --> 00:00:39.000
+Eu vou copiar e colar os outputs, inputs e states que eu já tenho prontos.
+
+9
+00:00:39.500 --> 00:00:44.000
+E vou explicando para vocês um a um, só para a gente recapitular.
+
+10
+00:00:45.500 --> 00:00:48.000
+Então, o nosso primeiro output é o CardGeneratorChildren.
+
+11
+00:00:48.000 --> 00:00:51.000
+Eu vou lembrando para vocês onde é que estão cada um desses componentes,
+
+12
+00:00:51.000 --> 00:01:01.000
+mas só para vocês lembrarem, primeiro o ID, no output é primeiro o ID e depois a propriedade desse nosso ID.
+
+13
+00:01:01.000 --> 00:01:05.000
+Ou seja, esse CardGenerator, se eu não me engano, ele é um dbc.container.
+
+14
+00:01:05.000 --> 00:01:09.000
+Então, a gente quer alterar o que está dentro desse dbc.container, que é o children.
+
+15
+00:01:09.000 --> 00:01:16.500
+Esse CardGenerator está aqui no nosso próprio home.py, é um container dentro do nosso layout.
+
+16
+00:01:16.500 --> 00:01:24.500
+O nosso segundo output é o AdvogadosFilter, porque a gente vai querer alterar também o filtro de advogados para que a gente possa atualizar ele.
+
+17
+00:01:24.500 --> 00:01:29.000
+Esse AdvogadosFilter é um filtro que está dentro do nosso cardzinho de filtros,
+
+18
+00:01:29.000 --> 00:01:34.500
+então a gente vai querer editar ele caso a gente adicione um advogado ou remova um advogado.
+
+19
+00:01:34.500 --> 00:01:40.000
+O ProcessosFilter é o input que também está dentro do nosso card de filtros,
+
+20
+00:01:40.000 --> 00:01:42.000
+então é o número do processo que vai ser editado.
+
+21
+00:01:42.500 --> 00:01:48.000
+InputCpfPesquisa é a nossa pesquisa por CPF, também no nosso cardzinho.
+
+22
+00:01:48.000 --> 00:01:52.500
+Então, a gente vai querer zerar eles, às vezes, quando uma pesquisa for realizada.
+
+23
+00:01:52.500 --> 00:01:54.500
+Quando o filtro for aplicado, a gente quer zerar o outro.
+
+24
+00:01:55.500 --> 00:02:03.500
+Os inputs vão ser PesquisarCpf, nClicks, ou seja, é o nosso botão de pesquisar CPF ou não.
+
+25
+00:02:03.500 --> 00:02:07.500
+Todos os processos nClicks, que também é o botão de pesquisar o processo ou não.
+
+26
+00:02:08.000 --> 00:02:10.000
+São esses botões aqui, todos os processos.
+
+27
+00:02:10.000 --> 00:02:14.000
+E o PesquisarCpf é esse aqui de baixo.
+
+28
+00:02:14.000 --> 00:02:19.000
+Também vai ter o PesquisarNúmeroDeProcesso, nClicks, que é esse botão aqui de cima.
+
+29
+00:02:20.000 --> 00:02:24.000
+AdvogadosFilter, o valor dele, que é esse dropdown.
+
+30
+00:02:24.000 --> 00:02:26.000
+Então, vai ser esse valor que está sendo inserido aqui.
+
+31
+00:02:27.000 --> 00:02:31.000
+StoryProc, que é a DCC Store que está guardando todos os nossos processos.
+
+32
+00:02:31.000 --> 00:02:34.000
+StoryDv, que é a nossa DCC Store com todos os advogados.
+
+33
+00:02:34.500 --> 00:02:42.500
+SwitchsInput, que são esses dois switches aqui, de concluído ou vencido.
+
+34
+00:02:42.500 --> 00:02:45.500
+ChecklistInput, que é o nosso checklist de instâncias.
+
+35
+00:02:47.500 --> 00:02:49.500
+Os valores deles, consequentemente.
+
+36
+00:02:49.500 --> 00:02:52.500
+ProcessosFilter, que é o número de processos.
+
+37
+00:02:52.500 --> 00:02:57.500
+A gente quer o state desse campo e a gente quer o state do campo de input de CPF.
+
+38
+00:02:57.500 --> 00:02:59.500
+Por que esses dois estão como state?
+
+39
+00:03:00.500 --> 00:03:02.500
+Porque eles são um campo de texto.
+
+40
+00:03:03.000 --> 00:03:05.000
+São esses dois campos de texto aqui.
+
+41
+00:03:06.000 --> 00:03:11.000
+Se eles estivessem como input, toda vez que eu digitasse aqui o número, ele ia estar pesquisando.
+
+42
+00:03:11.000 --> 00:03:14.000
+Digamos que eu quero o processo de número 195.
+
+43
+00:03:14.000 --> 00:03:17.000
+A partir do momento que eu digitei 1, ele vai pesquisar o 1.
+
+44
+00:03:17.000 --> 00:03:20.000
+Se eu digitei 9, ele vai pesquisar o 19 e só então ele vai pesquisar o 195.
+
+45
+00:03:20.000 --> 00:03:22.000
+Por isso que a gente bota um botão aqui na direita.
+
+46
+00:03:23.000 --> 00:03:26.000
+Nesse caso eu botei aqui na esquerda, tanto faz, é só uma questão de design.
+
+47
+00:03:26.000 --> 00:03:32.000
+Mas, se ele estiver como input, ele vai ser ativado toda vez que ele for alterado.
+
+48
+00:03:32.500 --> 00:03:35.500
+Nesse caso, como ele está em um state, toda vez que a gente clica esse botão,
+
+49
+00:03:35.500 --> 00:03:38.500
+ele consome o que está dentro dessa caixinha.
+
+50
+00:03:38.500 --> 00:03:40.500
+Então, essa é a lógica do nosso callback.
+
+51
+00:03:40.500 --> 00:03:44.500
+A gente vai chamar alguma função aqui, sei lá, generateCards.
+
+52
+00:03:44.500 --> 00:03:53.500
+E dentro dessa função, os parâmetros são todas as nossas possibilidades de chamamento.
+
+53
+00:03:53.500 --> 00:03:56.500
+Ou seja, todos os nossos inputs, nossos states.
+
+54
+00:03:57.000 --> 00:04:01.000
+Então, a gente vai ter, primeiro vai ser nClicks do pesquisar CPF,
+
+55
+00:04:01.000 --> 00:04:06.000
+todos os processos nClicks, vamos chamar de nAll, que é de todos os processos.
+
+56
+00:04:06.000 --> 00:04:12.000
+O filtro dos advogados, o botão dos processos, o data dos processos,
+
+57
+00:04:12.000 --> 00:04:20.000
+que é procData, o data dos advogados, estou digitando aqui só para vocês acompanharem.
+
+58
+00:04:20.000 --> 00:04:26.000
+O valor dos switches, o filtro dos processos e o CPF do cliente.
+
+59
+00:04:26.500 --> 00:04:32.500
+Aqui a gente vai botar um códigozinho que ele pega o callback context e ele consegue nos dizer
+
+60
+00:04:32.500 --> 00:04:34.500
+quem foi que chamou esse callback.
+
+61
+00:04:34.500 --> 00:04:36.500
+É esse TriggerId aqui.
+
+62
+00:04:36.500 --> 00:04:41.500
+Esse TriggerId, ele vem em uma série de callbacks nas ordens que eles foram chamados.
+
+63
+00:04:41.500 --> 00:04:45.500
+E o que ele faz? Ele pega o primeiro, ou seja, o índex zero,
+
+64
+00:04:45.500 --> 00:04:47.500
+desses callbacks que foram chamados.
+
+65
+00:04:47.500 --> 00:04:51.500
+Ele pega o PropId, ou seja, o nome do que chamou,
+
+66
+00:04:51.500 --> 00:04:54.500
+porque é um dicionário e isso daqui é uma chave.
+
+67
+00:04:54.500 --> 00:04:57.000
+Você separa os pontos e retorna o seu primeiro índex.
+
+68
+00:04:57.000 --> 00:05:01.500
+Esse teu primeiro índex vai ser o nome do ID do callback que chamou a nossa função.
+
+69
+00:05:01.500 --> 00:05:07.000
+Então isso vai ser importante para a gente poder saber separar de onde é que está vindo o nosso callback.
+
+70
+00:05:07.000 --> 00:05:13.000
+Aqui a gente vai iniciar os cards vazios, porque a gente vai querer devolver uma lista de cards
+
+71
+00:05:13.000 --> 00:05:15.000
+para o nosso programa.
+
+72
+00:05:15.000 --> 00:05:17.500
+Então a gente vai iniciar aqui cards, como colchetes.
+
+73
+00:05:17.500 --> 00:05:20.500
+A gente vai retornar ele depois aqui para o CardGenerator.
+
+74
+00:05:20.500 --> 00:05:24.500
+Então a gente só vai concatenando os cards que a gente vai gerar dentro dessa lista.
+
+75
+00:05:24.500 --> 00:05:30.000
+E aqui a gente vai iniciar os possíveis DataFrames.
+
+76
+00:05:32.000 --> 00:05:37.000
+Vamos iniciar um auxiliar dos advogados, que a gente vai trazer aqui
+
+77
+00:05:37.000 --> 00:05:40.000
+como DataFrame do data dos advogados.
+
+78
+00:05:40.000 --> 00:05:46.000
+E um auxiliar dos processos, que vai ser igual a pd.DataFrame também,
+
+79
+00:05:46.000 --> 00:05:48.000
+só que com o data dos processos.
+
+80
+00:05:49.000 --> 00:05:53.000
+Então a gente já deixa tudo basicamente pronto para que a gente possa começar a trabalhar.
+
+81
+00:05:53.000 --> 00:05:55.000
+A gente já sabe identificar de onde é que vem o nosso callback,
+
+82
+00:05:55.000 --> 00:05:57.000
+a gente já iniciou os nossos cards a serem retornados,
+
+83
+00:05:57.000 --> 00:06:01.000
+ou seja, se não tiver nenhum, ele vai retornar nenhum card.
+
+84
+00:06:01.000 --> 00:06:04.000
+E a gente já fez com que essa lógica faça sentido.
+
+85
+00:06:04.000 --> 00:06:07.000
+E a gente também já iniciou os DataFrames que a gente vai ter que trabalhar lá na frente,
+
+86
+00:06:07.000 --> 00:06:09.000
+para a gente não ter que iniciar a cada if.
+
+87
+00:06:09.000 --> 00:06:15.000
+Aqui a gente vai criar a nossa primeira condicional, caso essa função seja ativada.
+
+88
+00:06:15.000 --> 00:06:17.000
+Então essa é a nossa primeira condicional, o que ela diz?
+
+89
+00:06:17.000 --> 00:06:22.000
+Se o TriggerId for igual a nada, ou for o StoreProc, ou o StoreADV,
+
+90
+00:06:22.000 --> 00:06:28.000
+o botão de todos os processos, o input dos switches, ou o input dos checklists,
+
+91
+00:06:28.000 --> 00:06:29.000
+o que a gente vai fazer?
+
+92
+00:06:29.000 --> 00:06:32.000
+A gente vai começar a diferenciar, a gente vai criar outras condicionais aqui dentro.
+
+93
+00:06:32.000 --> 00:06:36.000
+Mas esse é um caso específico que ele não requer alguns tratamentos de dados.
+
+94
+00:06:36.000 --> 00:06:42.000
+A gente vai fazer um if TriggerId, se ele não for igual a todos os processos,
+
+95
+00:06:42.000 --> 00:06:44.000
+ele é um caso específico.
+
+96
+00:06:44.000 --> 00:06:49.000
+Então primeiro a gente vai ver como é que estão os filtros dos switches.
+
+97
+00:06:51.000 --> 00:06:57.000
+Se 1 e 2 estiverem nos switches, que são os valores do primeiro switch,
+
+98
+00:06:57.000 --> 00:07:00.000
+ou o segundo switch está ativado,
+
+99
+00:07:00.000 --> 00:07:07.000
+a gente vai fazer que o nosso df é igual a tudo que tiver a primeira ou a segunda instância.
+
+100
+00:07:08.000 --> 00:07:14.000
+Então a gente vai fazer que o nosso dfProcAux, ele é igual ao dfProcAux,
+
+101
+00:07:14.000 --> 00:07:18.000
+localizando onde o processo é concluído, se ele é igual a 1,
+
+102
+00:07:18.000 --> 00:07:20.000
+e o processo vencido tem que ser igual a 1.
+
+103
+00:07:20.000 --> 00:07:23.000
+Então ele tem que ser tanto concluído quanto vencido.
+
+104
+00:07:24.000 --> 00:07:27.000
+Aqui embaixo a gente vai criar duas condicionais else,
+
+105
+00:07:27.000 --> 00:07:29.000
+para os outros dois casos que podem acontecer.
+
+106
+00:07:29.000 --> 00:07:32.000
+É um else if, na verdade, que a gente chama de if.
+
+107
+00:07:32.000 --> 00:07:38.000
+Caso os switches sejam igual a 1,
+
+108
+00:07:38.000 --> 00:07:42.000
+o nosso dfProcAux vai ser essa mesma localização,
+
+109
+00:07:42.000 --> 00:07:45.000
+onde o processo concluído só for igual a 1.
+
+110
+00:07:45.000 --> 00:07:50.000
+O processo vencido pode ser igual a 1 ou pode ser igual a 0,
+
+111
+00:07:50.000 --> 00:07:53.000
+ele pode ter sido vencido ou não, não nos importa por esse filtro.
+
+112
+00:07:53.000 --> 00:07:58.000
+Mas também caso o processo dos switches seja igual a 2, apenas 2,
+
+113
+00:07:58.000 --> 00:08:03.000
+o dfProcAux vai ser igual a onde os processos foram vencidos.
+
+114
+00:08:03.000 --> 00:08:06.000
+E consequentemente eles vão ter sido concluídos.
+
+115
+00:08:06.000 --> 00:08:09.000
+Então talvez esse else nem seja tão necessário assim.
+
+116
+00:08:10.000 --> 00:08:12.000
+A gente vai criando outras condicionais aqui,
+
+117
+00:08:12.000 --> 00:08:16.000
+que vão continuar a filtrar o nosso DataFrame.
+
+118
+00:08:16.000 --> 00:08:19.000
+Então a gente vai cair aqui no filtro pelo checklist.
+
+119
+00:08:20.000 --> 00:08:24.000
+Nesse filtro pelo checklist, se 1 estiver no checklist,
+
+120
+00:08:24.000 --> 00:08:27.000
+opa, eu esqueci de botar o checklist aqui em cima,
+
+121
+00:08:27.000 --> 00:08:29.000
+é logo depois dos switches.
+
+122
+00:08:30.000 --> 00:08:32.000
+Essa função já ia dar problema lá na frente.
+
+123
+00:08:33.000 --> 00:08:39.000
+Mas se 1 estiver no checklist e 2 também estiver no checklist,
+
+124
+00:08:39.000 --> 00:08:41.000
+ele simplesmente passa, porque se tem as duas instâncias,
+
+125
+00:08:41.000 --> 00:08:44.000
+significa que o DataFrame permanece normal.
+
+126
+00:08:44.000 --> 00:08:49.000
+Se no checklist tiver só 1, a gente só quer os que tem instância 1, beleza?
+
+127
+00:08:49.000 --> 00:08:52.000
+E se no checklist tiver igual a 2, a gente só quer...
+
+128
+00:08:52.000 --> 00:08:55.000
+E se no checklist tiver igual a 2, a gente só quer aqueles
+
+129
+00:08:55.000 --> 00:08:59.000
+que a instância é igual a 2 no nosso dfProcAux.
+
+130
+00:08:59.000 --> 00:09:02.000
+Então assim aos poucos a gente vai atualizando o nosso checklist
+
+131
+00:09:02.000 --> 00:09:04.000
+a partir dos filtros que a gente mesmo criou.
+
+132
+00:09:05.000 --> 00:09:10.000
+Aqui a gente volta, a gente sai da nossa condicional do if de todos os processos.
+
+133
+00:09:10.000 --> 00:09:14.000
+Ele só acontece se o TriggerId não for todos os processos.
+
+134
+00:09:14.000 --> 00:09:19.000
+Se for todos os processos, ele volta aqui no nosso dfProcAux.
+
+135
+00:09:20.000 --> 00:09:26.000
+E a gente vai dar um sort nele, ou seja, a gente vai embaralhar ele
+
+136
+00:09:26.000 --> 00:09:28.000
+a partir de alguns valores.
+
+137
+00:09:28.000 --> 00:09:30.000
+Então a gente vai dar sortValues.
+
+138
+00:09:30.000 --> 00:09:34.000
+A gente quer embaralhar ele pela data inicial.
+
+139
+00:09:34.000 --> 00:09:39.000
+A gente quer que ele não seja ascendente, ou seja, que ele seja descendente.
+
+140
+00:09:40.000 --> 00:09:45.000
+Aqui embaixo a gente vai alterar algumas coisas só para o nosso card ficar mais bonito.
+
+141
+00:09:45.000 --> 00:09:48.000
+Porque vocês lembram que no nosso DataFrame ele está salvando
+
+142
+00:09:48.000 --> 00:09:52.000
+que se o processo concluído ele é igual a 0.
+
+143
+00:09:52.000 --> 00:09:55.000
+Quer dizer, se o processo concluído ele é igual a 1.
+
+144
+00:09:55.000 --> 00:09:57.000
+Se o processo vencido ele é igual a 1.
+
+145
+00:09:57.000 --> 00:10:00.000
+Se o processo não foi vencido ele é igual a 0.
+
+146
+00:10:00.000 --> 00:10:06.580
+e se ele não for concluído, é igual a 0. Nos nossos Cards, a gente quer que esteja escrito SIM ou NÃO para esses valores, para ficar mais visual.
+
+147
+00:10:06.580 --> 00:10:13.620
+A gente vai localizar todos os lugares onde o processo é concluído ou vencido.
+
+148
+00:10:13.620 --> 00:10:20.560
+Se ele for igual a 0, vamos substituir pela palavra NÃO. Se for igual a 1, vamos substituir pela palavra SIM.
+
+149
+00:10:20.820 --> 00:10:26.540
+Então a gente vai aplicar isso tanto para a coluna do processo concluído quanto para a coluna do processo vencido.
+
+150
+00:10:26.540 --> 00:10:38.700
+A gente vem no dfproc.aux, localiza na coluna de processo concluído, onde for igual a 0, a gente altera o processo concluído igual a NÃO.
+
+151
+00:10:38.700 --> 00:10:42.120
+É isso que essa sintaxe está querendo dizer. Exatamente igual aqui embaixo.
+
+152
+00:10:42.120 --> 00:10:49.840
+A gente vai no dfproc.aux, localiza na coluna processo concluído, onde os valores são iguais a 1,
+
+153
+00:10:49.840 --> 00:10:54.520
+a gente quer que a coluna processo concluído seja substituída por um SIM.
+
+154
+00:10:55.520 --> 00:10:58.520
+Então é exatamente a mesma coisa aqui no processo vencido.
+
+155
+00:10:58.520 --> 00:11:09.940
+A gente também vai substituir os nossos valores nulos com um tracinho, só para nossos cards não ficar um campo vazio.
+
+156
+00:11:09.940 --> 00:11:15.280
+Então o que a gente vai fazer aqui? A gente vai inserir o card padrão dentro da nossa lista de cards,
+
+157
+00:11:15.280 --> 00:11:19.920
+porque ele é sempre o primeiro a aparecer, como vocês podem ver aqui no projeto concluído.
+
+158
+00:11:19.920 --> 00:11:23.780
+Esse é o nosso card padrão, que ele diz 5 processos encontrados. Então o que ele tem que fazer?
+
+159
+00:11:23.840 --> 00:11:27.060
+Ele passa pelo tamanho do DataFrame e nos retorna aquele card padrão.
+
+160
+00:11:27.060 --> 00:11:34.860
+Então eu vou definir aqui que a nossa quantidade de processos é o tamanho do dfproc.aux, o que sobrou do dfproc.aux,
+
+161
+00:11:34.860 --> 00:11:42.360
+e ele vai concatenar, chamando a função gerarCardPadrão, que nos retorna um card, importante lembrar disso,
+
+162
+00:11:42.360 --> 00:11:47.160
+com a quantidade de processos, que é o argumento dessa nossa função.
+
+163
+00:11:47.160 --> 00:11:50.780
+E aqui eu vou iterar sobre todos os processos que sobraram.
+
+164
+00:11:50.780 --> 00:11:59.920
+Então, vou chamar de for i in range, aí a gente vai dar um range sobre o tamanho do proc.aux,
+
+165
+00:11:59.920 --> 00:12:06.720
+que na verdade ele já foi definido ali em cima, que é a quantidade de procs, quantidade de processos.
+
+166
+00:12:06.720 --> 00:12:13.640
+A gente vai primeiro gerar os ícones, e esses ícones, como vocês podem ver, eu vou voltar na função aqui dos ícones.
+
+167
+00:12:13.640 --> 00:12:17.940
+Nessa nossa função de gerar ícones, ele nos devolve várias variáveis.
+
+168
+00:12:17.940 --> 00:12:22.820
+Então, são essas variáveis aqui que a gente vai querer atribuir à nossa função,
+
+169
+00:12:22.820 --> 00:12:25.360
+porque essa nossa função vai nos devolver uma lista de variáveis.
+
+170
+00:12:25.360 --> 00:12:28.480
+Eu vou copiar essas variáveis e vou jogar lá embaixo, vocês vão entender.
+
+171
+00:12:28.480 --> 00:12:34.660
+Então, a gente quer que essas variáveis sejam iguais à função gerar ícones.
+
+172
+00:12:34.660 --> 00:12:40.420
+E nessa gerar ícones, a gente tem que mandar o dfproc__aux,
+
+173
+00:12:40.420 --> 00:12:46.200
+e a gente tem que mandar o número de iteração para que ele saiba qual card, qual processo a gente está falando.
+
+174
+00:12:46.220 --> 00:12:49.140
+Opa, vou atualizar aqui o nome da função que estava errado.
+
+175
+00:12:49.140 --> 00:12:54.840
+Então, a gente chamou a função gerar ícones com o dfui, que é o nosso número de iteração.
+
+176
+00:12:54.840 --> 00:12:59.780
+Logo depois disso, a gente vai criar um card aqui dentro, chamado gerar card,
+
+177
+00:12:59.780 --> 00:13:02.660
+que ele vai chamar a nossa função, na verdade, gerar card processo,
+
+178
+00:13:02.660 --> 00:13:08.740
+e dentro dele a gente tem que passar exatamente esses argumentos que a gente gerou na função gerar ícones.
+
+179
+00:13:08.740 --> 00:13:13.660
+O que a gente podia ter feito aqui, mas por questões didáticas eu não fiz.
+
+180
+00:13:13.660 --> 00:13:18.340
+A gente podia ter chamado gerar card processo com o gerar ícones aqui dentro,
+
+181
+00:13:18.340 --> 00:13:20.440
+que daí ele ia gerar esses argumentos para nós aqui dentro,
+
+182
+00:13:20.440 --> 00:13:23.700
+mas por questões didáticas eu resolvi separar esses argumentos.
+
+183
+00:13:23.700 --> 00:13:27.180
+Feito isso, eu vou retornar fora do nosso if.
+
+184
+00:13:27.180 --> 00:13:30.640
+Ah, opa, a gente tem que concatenar dentro da nossa lista de cards,
+
+185
+00:13:30.640 --> 00:13:33.680
+cada card que for gerado nessa iteração.
+
+186
+00:13:33.680 --> 00:13:36.240
+Então, a gente vai retornar os cards.
+
+187
+00:13:36.240 --> 00:13:39.360
+E quais são as outras duas coisas que a gente tem que retornar?
+
+188
+00:13:39.360 --> 00:13:41.720
+Primeiro é o card generator, que nos retorna os cards.
+
+189
+00:13:41.720 --> 00:13:48.920
+Segundo é o filtro de advogados, terceiro é o filtro de processos e o terceiro é o input de CPF.
+
+190
+00:13:48.920 --> 00:13:52.360
+Então, eu vou querer zerar esses campos porque eu não quero filtros mais.
+
+191
+00:13:52.360 --> 00:13:55.420
+A partir do momento que tu gera os cards, tu não quer mais os filtros,
+
+192
+00:13:55.420 --> 00:13:58.160
+tu quer que os filtros estejam zerados.
+
+193
+00:13:58.160 --> 00:14:02.560
+Então, none, none e none para esses nossos três outputs.
+
+194
+00:14:02.560 --> 00:14:05.900
+Então, aqui é o caso base da nossa geração de cards.
+
+195
+00:14:05.900 --> 00:14:10.840
+Se é todos processos, se é pelos switches ou se é pelo checklist.
+
+196
+00:14:10.860 --> 00:14:12.400
+Então, agora, o que a gente vai tratar?
+
+197
+00:14:12.400 --> 00:14:16.440
+A gente já tratou aqui dos nossos switches, a gente já tratou das nossas instâncias.
+
+198
+00:14:16.440 --> 00:14:19.800
+E a gente já tratou também do botão de todos os processos.
+
+199
+00:14:19.800 --> 00:14:21.840
+Então, a gente tem mais três casos.
+
+200
+00:14:21.840 --> 00:14:26.740
+A gente tem o de input de texto, que são dois casos específicos,
+
+201
+00:14:26.740 --> 00:14:28.680
+e a gente também tem o do nosso drop-down,
+
+202
+00:14:28.680 --> 00:14:33.380
+que ele vai ter que ler o valor do nosso drop-down e retornar só a localização do nosso DataFrame
+
+203
+00:14:33.380 --> 00:14:38.120
+onde a gente tem esses valores.
+
+204
+00:14:38.140 --> 00:14:42.080
+Então, na próxima aula, a gente vai fazer essa localização,
+
+205
+00:14:42.080 --> 00:14:44.340
+tanto do número de processos CPF de cliente
+
+206
+00:14:44.340 --> 00:14:48.620
+e também vai falar sobre o drop-down dos advogados para a gente poder gerar o card.
+
+207
+00:14:48.620 --> 00:14:50.620
+Beleza? Até a próxima aula.
+

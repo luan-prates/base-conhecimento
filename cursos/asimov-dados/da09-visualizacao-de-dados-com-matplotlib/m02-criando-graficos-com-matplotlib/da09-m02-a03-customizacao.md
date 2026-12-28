@@ -1,0 +1,51 @@
+---
+tipo: aula
+curso: "Analista de Dados"
+disciplina: "Visualização de Dados com Matplotlib"
+modulo: "Criando gráficos com Matplotlib"
+aula: 3
+titulo: "Customização"
+duracao: "09:12"
+status: transcrita
+conteudo_id: 1917
+video_id: "eda33159-145d-4b53-9418-8b3ad281eb79"
+temas: []
+---
+
+# Customização
+
+[Analista de Dados](../../00-analista-de-dados.md) › [Visualização de Dados com Matplotlib](../da09-visualizacao-de-dados-com-matplotlib.md) › [Criando gráficos com Matplotlib](da09-m02-criando-graficos-com-matplotlib.md)
+
+← [Subplots](../m02-criando-graficos-com-matplotlib/da09-m02-a02-subplots.md) · [Plots Especiais](../m02-criando-graficos-com-matplotlib/da09-m02-a04-plots-especiais.md) →
+
+Material: <https://drive.google.com/file/d/1hASf_PCkUbK4YHd_vmigGTgJT6JaNvlw/view?usp=sharing>
+
+## Transcrição
+
+**[00:00]** Nessa aula eu vou mostrar para vocês algumas das ferramentas que o matplotlib nos dá para a gente trabalhar com customização dos nossos gráficos. A primeira função que a gente já foi apresentado nas aulas anteriores é a função setTitle ou setXLabel ou setYLabel ou setXLabel ou setYLabel. Então esses são métodos que a gente chama do eixo, não da figure, e permite que a gente adicione um título ou um eixo X ou um eixo Y, uma string que eu colocar aqui que vai descrever o valor que a gente tem, nos nossos eixos aqui embaixo. Outra possibilidade que a gente tem para gráficos como esse, quando a gente tem dois plots feitos dentro de um mesmo eixo, é a gente querer colocar uma legenda em algum local do nosso gráfico aqui, dizendo o que cada valor desse representa.
+
+**[00:46]** Então para isso, na hora de executar o plot, eu teria que colocar e passar o parâmetro label e eu vou descrever o que é. Então nesse caso aqui eu vou colocar X ao quadrado, vou copiar isso aqui, vou colar embaixo e vou trocar por X ao cubo e vou executar. Dependendo de onde vocês estiverem executando, no caso aqui do meu colab, só executar dessa forma não faz a legenda aparecer, apesar da gente estar colocando a label aqui embaixo. Então para isso, eu teria que pegar nosso eixo e colocar aqui embaixo, AX.legend. Então ele vai adicionar a nossa legenda em algum local do nosso gráfico. Por padrão, o Matplotlib procura qual o local do nosso gráfico que tem espaço mais vazio e adiciona a nossa legenda lá.
+
+**[01:33]** Mas a gente poderia acessar o parâmetro lock aqui dele. Eu vou dar um shift tab e vou mostrar para vocês que existem alguns parâmetros do lock onde a gente pode definir onde é que eu quero que esse eixo fique. Se eu quero que ele fique na melhor posição, ou seja, o Matplotlib detecta isso, ou eu quero forçar algum local diferente. Vamos supor que eu queira colocar no canto esquerdo aqui. Então eu teria que colocar ou a string centerRight no parâmetro lock ou o número 6. Os ambos produziriam o mesmo resultado. Por exemplo, eu vou executar aqui. Está aqui, agora eu alterei, forcei e minha data está naquela posição. Ou viria aqui e passaria o número 6 e ele entenderia normalmente. Uma outra possibilidade de customização que a gente já viu também é logo após a gente plotar XY, eu poderia passar aqui a cor desse nosso plot ou mesmo passar alguma string que represente a cor junto com alguma marcação que o Matplotlib nos dê.
+
+**[02:31]** Existem algumas padronizações que a gente pode utilizar. Mais dúvidas, eu recomendo que vocês leiam a documentação do Matplotlib ou mesmo leiam as apostilas do curso. Mas aqui eu vou passar um B com traço-traço e ele vai pegar e vai tracejar uma cor azul. Então existem uma série de outras possibilidades. Então eu posso colocar aqui, por exemplo, um G com asterisco-traço e ele vai substituir isso por green com asterisco. Eu acredito que eu também poderia colocar green aqui. Não, infelizmente não. Mas existem outras formas de a gente representar isso aqui. Para quem já tem experiência com o Matlab, essa anotação aqui talvez vocês tenham uma certa familiaridade. Antes de mostrar outras possibilidades, eu gostaria de mostrar também que a gente também tem alguns outros parâmetros que a gente pode passar.
+
+**[03:20]** Então eu poderia passar aqui o color e dentro do color eu posso tanto colocar algumas strings, por exemplo, blue, orange, black, ele vai entender. Vou botar um black aqui, ele compreende. Assim como eu também poderia colocar uma cor em formato RGB. Então vou colocar aqui, por exemplo, um FF50AB. É um vermelho, é um rosa. Ele entendeu como um rosa aqui embaixo simplesmente porque a gente tem essa possibilidade aqui. Outro parâmetro interessante que a gente tem é o parâmetro alfa. Então caso eu tenha muitos gráficos, eu quero sobrepor esses gráficos. Eu posso simplesmente dizer que eu quero colocar uma transparência. E essa transparência vai de 0 e 1. Então vou colocar aqui um 05 que representa 50% de transparência. Não sei se vocês conseguem reparar aqui, mas ela está um pouco mais fraca do que ela estava antes.
+
+**[04:07]** Vou até plotar novamente isso aqui, vou colocar um alfa 1 para vocês verem a diferença. Nesse caso os dois têm o mesmo valor. Eu vou elevar ele aqui a uma potência um pouquinho menor, por exemplo, 0.9. Então está ali, uma está preenchida e outra tem uma opacidade um pouquinho menor. E aqui agora eu peguei um trecho de código da apostila, que eu vou passar simplesmente de forma mais simplificada para vocês. Eu produzi um gráfico com uma série de tipos de plots diferentes. E aqui tem todo o código fonte de todas essas alterações. Então reparem que aqui eu tenho o plot dos valores, como eu já havia mostrado para vocês. Aqui eu passei o parâmetro cor para todos eles. Então as cores vão sendo alteradas aqui embaixo. E tem alguns parâmetros a mais que a gente utilizou.
+
+**[04:52]** Então nesse caso aqui eu tenho a espessura da linha, que ele também pode ser alterado utilizando o LW, tanto o LineWidth quanto o LW. Aqui eu tenho o LineStyle, que poderia dizer que estilo que eu quero para ela. Então aqui eu até tenho uma explicação dizendo quais seriam os possíveis estilos. Eu tenho o traço, eu tenho o traço ponto, eu tenho dois pontos, eu tenho steps. Aqui eu tenho alguns traços estilizados. Então por exemplo aqui, se vocês repararem no preto, o preto eu estilizei. Eu estilizei de uma forma onde eu coloquei a espessura da linha com 1.5. E eu estou dizendo que eu coloquei uns 7 dashes, ou seja, eu quero que os meus valores se comportem dessa forma. Então a estilização foi tão grande que aqui ele até está dizendo comprimento da linha e comprimento do espaço. Então ele fez uma linha de 5 e um espaço de 10.
+
+**[05:37]** Linha de 15 e espaço de 10. E reparem que esses valores estão aparecendo nesse plot aqui embaixo, que é esse preto. Outras possibilidades, eu tenho aqui um marker. Então eu posso trocar os marcadores de outras formas. E aqui embaixo inclusive, eu consegui inclusive trocar o marcador, aumentar a espessura do marcador e colocar ainda o marker face column. Então essas aqui são só algumas das possibilidades. Eu sempre recomendo não decorarem essas funções. Talvez as funções mais importantes do tipo cor ou algo do tipo, mas sempre que vocês tiverem alguma dúvida em relação a algum tipo de plot que vocês queiram fazer, simplesmente procurem na própria documentação da biblioteca ou joguem no Stack Overflow, que você vai encontrar respostas bem adequadas para esse tipo de pergunta aqui. Então dando continuidade aqui, eu quero mostrar para vocês como é que a gente faria para editar os eixos aqui, para que eles mostrem de um intervalo que a gente define pré-customizado.
+
+**[06:28]** Então para isso eu criei aqui uma figure com 3 eixos dentro dessa figure. Utilizei o parâmetro fix size, que lembrando, a gente passa uma tupla para ele. E aqui eu passei uma de 12 por 4 e eu preenchi com 3 eixos ao longo de uma linha. E vou começar agora editando e adicionando valores nesses caras. Então a primeira coisa que a gente faz aqui é acessar o índice 0, ou seja, esse primeiro eixo aqui. E para ele eu vou colocar alguns dados. Então eu vou colocar x e x². Lembre, esse x e esse x² são lá do começo da sessão. São só valores que eu preenchi de 0 a 5. E aqui eu vou colocar x e x³. E vou colocar x0.setTitle. E eu vou descrever isso aqui como intervalo de eixos padrão.
+
+**[07:16]** Ou seja, esse eixo aqui vai ser o eixo que eu não vou alterar essa nossa configuração. Eu vou copiar isso aqui e vou colar outras duas vezes. Então eu vou fazer essa primeira edição aqui para esse primeiro gráfico. E aqui eu vou editar algumas coisas. E aqui eu vou substituir para o nosso segundo eixo. Aqui eu usei o Ctrl D para fazer a seleção múltipla. Aqui eu vou chamar isso aqui de eixos, de certa forma, apertados. Então eu vou dar uma comprimida nele. Nesse nosso segundo gráfico eu vou acessar o nosso eixo. Vou colocar aqui x e eu vou passar o parâmetro tight. Então eu quero dizer para ele que eu vou dar uma comprimida nesses valores. É uma forma que a gente tem de deixar o eixo um pouco mais comprimido. Os valores no mínimo possível.
+
+**[08:02]** E nesse nosso último eixo eu vou editar ele. E eu vou utilizar outros dois parâmetros, outros dois métodos que eu não mostrei para vocês ainda. Que seria o set ylim. Ou seja, eu vou definir o limite do meu eixo y. Vou vir aqui, vou colocar 0 a 60. Ou seja, esse intervalo. E aqui eu vou definir também como xlim. Eu vou passar o intervalo, por exemplo, de 2 a 5. Então ao executar isso aqui, reparem que agora a gente tem... Os valores são iguais dentro desses gráficos. O primeiro e o segundo não fizeram muita diferença. Porque por padrão ele já compreendeu isso como sendo um eixo comprimido. Só que esse último valor aqui, reparem, ele é diferente.
+
+**[08:47]** A gente deu um zoom nele. Sendo que o intervalo do meu eixo x está de 2 a 5. E o intervalo do meu eixo y está de 0 a 60. Que por padrão ele era de 0 a 120 e de 0 a 5. Então esses dois métodos aqui agora são métodos que permitem que a gente configure isso. Porque eventualmente a gente vai trabalhar com eixos que a gente não quer visualizar uma parte específica. A gente quer visualizar outra. Então isso aqui pode ser útil.
+
+---
+
+← [Subplots](../m02-criando-graficos-com-matplotlib/da09-m02-a02-subplots.md) · [Plots Especiais](../m02-criando-graficos-com-matplotlib/da09-m02-a04-plots-especiais.md) →

@@ -175,3 +175,11 @@ Nenhuma aula com foco neste tema.
 ## Asimov Academy — 0 aulas
 
 Nenhuma aula com foco neste tema.
+
+## Asimov Academy — 3 aulas
+
+**Comece por estas:**
+
+- [Airlines: Transform e Load](../cursos/asimov-dados/da19-airflow-na-pratica-etl-profissional-com/m03-dags-do-aeroporto-de-schiphol/da19-m03-a09-airlines-transform-e-load.md) — Airflow na prática: ETL profissional com containers no Docker Compose, 15:20, 12 menções
+- [Cacheamento e Multipages](../cursos/asimov-dados/da32-criando-aplicativos-web-com-streamlit/m02-como-customizar-seu-aplicativo/da32-m02-a03-cacheamento-e-multipages.md) — Criando Aplicativos Web com Streamlit, 07:06, 6 menções
+- [Detalhes do Setup com Docker Compose](../cursos/asimov-dados/da19-airflow-na-pratica-etl-profissional-com/m03-dags-do-aeroporto-de-schiphol/da19-m03-a12-detalhes-do-setup-com-docker-compose.md) — Airflow na prática: ETL profissional com containers no Docker Compose, 13:06, 5 menções

@@ -1,0 +1,954 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:14.000
+Olá, muito bem-vindos novamente ao nosso projeto e nesse momento nós já temos quatro exemplos, né. Você tá vendo aqui no VS Code. Eu já tô com o Dev Container levantado já, tá.
+
+2
+00:00:14.000 --> 00:00:27.000
+O Dev Container tá funcionando e também já tô com o Docker Compose levantado também. Então, nós já temos quatro exemplos e nós podemos entrar agora já na questão do aeroporto de Skipool.
+
+3
+00:00:27.000 --> 00:00:39.000
+Então, pra isso eu vou criar aqui dentro de DAGs uma pasta chamada Skipool e dentro dessa pasta eu vou criar o arquivo para o primeiro endpoint.
+
+4
+00:00:39.000 --> 00:00:47.000
+Mas antes vamos visitar rapidamente o site do aeroporto de Skipool e você sabe que você tem uma série de endpoints, né.
+
+5
+00:00:48.000 --> 00:01:00.000
+Tem um endpoint novo que é esse daqui que não tinha na vez que a gente visitou esse site, mas os endpoints que a gente vai utilizar são os mais genéricos, os mais gerais, digamos assim.
+
+6
+00:01:00.000 --> 00:01:09.000
+São os que vão puxar todos os dados, o flights, o airlines, aircraft types, esse daqui e destinations, tá.
+
+7
+00:01:09.000 --> 00:01:16.000
+Esses com IDs a gente não vai puxar porque os dados vão estar já embutidos nos outros endpoints que a gente vai utilizar.
+
+8
+00:01:16.000 --> 00:01:24.000
+Então, o servidor tá aqui nesse endereço e aqui são os endereços relativos de cada endpoint.
+
+9
+00:01:24.000 --> 00:01:28.000
+O primeiro que a gente vai utilizar vai ser esse aircraft types.
+
+10
+00:01:28.000 --> 00:01:31.000
+Então, vamos criar esse arquivo primeiro.
+
+11
+00:01:31.000 --> 00:01:36.000
+Então, aircraft types.py.
+
+12
+00:01:36.000 --> 00:01:41.000
+Então, aqui eu já vou fazer a importação da DAG, né.
+
+13
+00:01:41.000 --> 00:01:50.000
+Então, tu é from airflow import DAG e eu vou criar uma DAG, with DAG.
+
+14
+00:01:50.000 --> 00:01:52.000
+Vou criar um ID, né.
+
+15
+00:01:52.000 --> 00:01:59.000
+DAG ID vai ser Skipool, que é o aeroporto, né.
+
+16
+00:01:59.000 --> 00:02:07.000
+Então, vai aparecer na lista de DAGs Skipool, underline, aircraft, aircraft types.
+
+17
+00:02:07.000 --> 00:02:11.000
+Certo, aí o cat, ap é falso.
+
+18
+00:02:11.000 --> 00:02:20.000
+Eu não vou botar ainda uma data de início porque eu vou deixar isso pro final, como colocar a data de início, repetições e coisas do tipo, tá.
+
+19
+00:02:20.000 --> 00:02:23.000
+A gente vai iniciar todas essas DAGs manualmente mesmo no começo.
+
+20
+00:02:24.000 --> 00:02:26.000
+Se a gente precisar acessar.
+
+21
+00:02:26.000 --> 00:02:33.000
+E pra acessar a API, a gente vai usar o operador HTTP Operator.
+
+22
+00:02:33.000 --> 00:02:35.000
+Então, vamos importar esse operador, né.
+
+23
+00:02:35.000 --> 00:02:50.000
+Então, from airflow.providers.http.operators.http import HTTP Operator.
+
+24
+00:02:50.000 --> 00:03:02.000
+Então, eu vou criar esse operador e vou colocá-lo numa variável extract pra simbolizar que eu tô fazendo a primeira parte do ETL desse endpoint, né.
+
+25
+00:03:02.000 --> 00:03:05.000
+Que ETL, lembra, é extract, transform e load, né.
+
+26
+00:03:05.000 --> 00:03:13.000
+Extrair é você puxar os dados da API, transform é algum tipo de transformação que você tem que fazer antes de fazer o load, que é salvar os dados, né.
+
+27
+00:03:13.000 --> 00:03:16.000
+E no banco de dados, pro que eles querem no nosso caso.
+
+28
+00:03:16.000 --> 00:03:25.000
+Então, essa primeira task, essa primeira tarefa, ela vai se chamar task id igual a extract.
+
+29
+00:03:25.000 --> 00:03:35.000
+Assim como eu utilizei o HTTP Operator no exemplo 4, que eu precisei de uma conexão, né, HTTP, eu também vou precisar aqui.
+
+30
+00:03:35.000 --> 00:03:41.000
+Eu vou setar ela logo em seguida, mas vamos escrever primeiro o código e depois a gente faz o setup da conexão.
+
+31
+00:03:41.000 --> 00:03:52.000
+Então, vai ser http.com.id e eu vou dar o nome de skipool.com, de conexão, connection, né.
+
+32
+00:03:52.000 --> 00:03:59.000
+O endpoint que a gente vai pegar dessa conexão, porque a conexão, ela vai ter o caminho do servidor, né.
+
+33
+00:03:59.000 --> 00:04:08.000
+Então, ou seja, na conexão vai ter esse HTTPS até public flights e o endpoint aircraft types.
+
+34
+00:04:08.000 --> 00:04:14.000
+Então, eu vou colocar aqui o endpoint aircraft types.
+
+35
+00:04:14.000 --> 00:04:21.000
+O método que eu utilizo para acessar o endpoint method é o método get.
+
+36
+00:04:21.000 --> 00:04:27.000
+Vocês lembram, né, das aulas que a gente teve com o Postman, né.
+
+37
+00:04:27.000 --> 00:04:30.000
+Aí a gente viu lá que era o método get que a gente utilizava.
+
+38
+00:04:30.000 --> 00:04:34.000
+Tem a questão da paginação, mas aí vai ser num outro momento da aula, tá.
+
+39
+00:04:34.000 --> 00:04:37.000
+Vamos pular a parte de paginação.
+
+40
+00:04:37.000 --> 00:04:43.000
+Colocar aqui log response igual a true para a resposta desse operador aparecer no log.
+
+41
+00:04:43.000 --> 00:04:47.000
+Tá faltando só uma vírgula aqui que o editor tá reclamando faz tempo.
+
+42
+00:04:47.000 --> 00:04:51.000
+E acredito que a partir daqui a gente já consegue executar esse operador.
+
+43
+00:04:51.000 --> 00:04:54.000
+Então, para isso eu vou aqui no terminal.
+
+44
+00:04:54.000 --> 00:04:56.000
+Lembre-se que eu tô dentro do dev container já.
+
+45
+00:04:56.000 --> 00:05:01.000
+Fazer Airflow, Degs, Reset and Allies.
+
+46
+00:05:01.000 --> 00:05:04.000
+Reset and Allies.
+
+47
+00:05:04.000 --> 00:05:05.000
+Acredito que é assim.
+
+48
+00:05:05.000 --> 00:05:08.000
+Ele carregou 5 Degs, tá dizendo aqui.
+
+49
+00:05:08.000 --> 00:05:12.000
+A gente tinha os 4 exemplos, né, mas a Deg 9, então ela deve estar lá.
+
+50
+00:05:12.000 --> 00:05:19.000
+Então, vamos lá no Airflow e vamos aqui em Degs e ver se ele apareceu aqui.
+
+51
+00:05:19.000 --> 00:05:21.000
+Apareceu, só que a gente ainda não tem a conexão.
+
+52
+00:05:21.000 --> 00:05:23.000
+Se a gente tentar executar ele vai dar erro.
+
+53
+00:05:23.000 --> 00:05:27.000
+Então, a gente vai agora em Administração e Conexões.
+
+54
+00:05:27.000 --> 00:05:31.000
+A gente tem a conexão da API JSON, né.
+
+55
+00:05:31.000 --> 00:05:34.000
+E vamos agora fazer do Aeroporto de Esquipul.
+
+56
+00:05:34.000 --> 00:05:36.000
+Aí, como é que eu coloquei, hein?
+
+57
+00:05:36.000 --> 00:05:43.000
+Coloquei no editor aqui como Esquipul.com.
+
+58
+00:05:43.000 --> 00:05:45.000
+Colocar aqui.
+
+59
+00:05:45.000 --> 00:05:49.000
+E o tipo de conexão é HTTP.
+
+60
+00:05:49.000 --> 00:05:50.000
+Ok.
+
+61
+00:05:50.000 --> 00:05:52.000
+Então, eu vou colocar aqui a descrição.
+
+62
+00:05:52.000 --> 00:05:58.000
+API do Aeroporto de Esquipul.
+
+63
+00:05:58.000 --> 00:06:03.000
+O Host é aquele que está na... onde é que está aqui o Aeroporto?
+
+64
+00:06:03.000 --> 00:06:06.000
+Está aqui no Aeroporto, bem aqui.
+
+65
+00:06:06.000 --> 00:06:09.000
+Eu não sei se eu vou conseguir copiar daqui.
+
+66
+00:06:09.000 --> 00:06:13.000
+Vamos ver se eu consigo fazer esse milagre.
+
+67
+00:06:13.000 --> 00:06:15.000
+Não, não copiou. Vamos lá.
+
+68
+00:06:15.000 --> 00:06:23.000
+Vai ser https://api.esquipul.nl
+
+69
+00:06:23.000 --> 00:06:30.000
+api.esquipul.nl
+
+70
+00:06:31.000 --> 00:06:33.000
+Barra.
+
+71
+00:06:33.000 --> 00:06:36.000
+Acho que é public flights.
+
+72
+00:06:36.000 --> 00:06:39.000
+Public flights.
+
+73
+00:06:39.000 --> 00:06:44.000
+Public-flights.
+
+74
+00:06:44.000 --> 00:06:46.000
+Deixa eu ver se eu fiz tudo certo.
+
+75
+00:06:46.000 --> 00:06:49.000
+Acho que eu não preciso desse login, senha aqui.
+
+76
+00:06:49.000 --> 00:06:54.000
+Aí tem uns campos JSON que eu vou precisar.
+
+77
+00:06:54.000 --> 00:06:56.000
+Aqui são os campos padrão, né?
+
+78
+00:06:56.000 --> 00:06:59.000
+Os campos JSON que eu vou precisar,
+
+79
+00:06:59.000 --> 00:07:02.000
+aqui mesmo diz em...
+
+80
+00:07:02.000 --> 00:07:05.000
+acho que é em overview.
+
+81
+00:07:05.000 --> 00:07:06.000
+Tá.
+
+82
+00:07:06.000 --> 00:07:09.000
+Então, são esses campos aqui que eu vou precisar.
+
+83
+00:07:09.000 --> 00:07:11.000
+Vou copiar.
+
+84
+00:07:11.000 --> 00:07:16.000
+Eu não sei se a HTTP, o copy que eu faço, ele já coloca para mim no formato correto.
+
+85
+00:07:16.000 --> 00:07:18.000
+Deixa eu ver aqui.
+
+86
+00:07:18.000 --> 00:07:21.000
+Não, não está me ajudando.
+
+87
+00:07:21.000 --> 00:07:24.000
+Vou copiar só assim.
+
+88
+00:07:24.000 --> 00:07:29.000
+E vou colocar aqui como accept, entre aspas,
+
+89
+00:07:29.000 --> 00:07:31.000
+dois pontos,
+
+90
+00:07:31.000 --> 00:07:34.000
+application.json, vírgula,
+
+91
+00:07:34.000 --> 00:07:36.000
+aí api.key,
+
+92
+00:07:36.000 --> 00:07:37.000
+dois pontos.
+
+93
+00:07:37.000 --> 00:07:40.000
+Aí aqui eu vou ter que botar api.key, entre aspas, mais
+
+94
+00:07:40.000 --> 00:07:42.000
+api.id, entre aspas, mas isso é depois.
+
+95
+00:07:42.000 --> 00:07:44.000
+Aí api.key.
+
+96
+00:07:44.000 --> 00:07:46.000
+Aqui também vai estar entre aspas.
+
+97
+00:07:46.000 --> 00:07:50.000
+E o research version,
+
+98
+00:07:50.000 --> 00:07:56.000
+que é v4, não vai estar na versão 4.2, mas a gente coloca ainda, acredito que v4 aqui.
+
+99
+00:07:56.000 --> 00:08:01.000
+Aí eu vou procurar agora os IDs.
+
+100
+00:08:01.000 --> 00:08:03.000
+Os meus já estão aqui, direto.
+
+101
+00:08:03.000 --> 00:08:05.000
+O seu também deve estar.
+
+102
+00:08:05.000 --> 00:08:11.000
+Não use o meu por questão de alguém pode usar ao mesmo tempo e começar a dar problema na sua aplicação.
+
+103
+00:08:11.000 --> 00:08:15.000
+Então você cria sua conta como foi feito lá no curso de ETL básico.
+
+104
+00:08:15.000 --> 00:08:16.000
+Então acredito que deve estar tudo certo.
+
+105
+00:08:16.000 --> 00:08:22.000
+Vou copiar, CTRL C, só porque se eu editei alguma coisa errada, eu consigo colar e corrigir.
+
+106
+00:08:22.000 --> 00:08:25.000
+Ok, então vamos só verificar aqui.
+
+107
+00:08:25.000 --> 00:08:27.000
+Apareceram os campos agora extras.
+
+108
+00:08:27.000 --> 00:08:34.000
+Accept, application.json, api.id, aqui e tal.
+
+109
+00:08:34.000 --> 00:08:42.000
+Em teoria a coisa deve funcionar agora, porque eu já consegui setar o endpoint com as chaves necessárias.
+
+110
+00:08:42.000 --> 00:08:45.000
+Então vamos verificar aqui no DAG e vamos rodar uma vez.
+
+111
+00:08:45.000 --> 00:08:50.000
+Vamos rodar e vamos ver se ele funciona.
+
+112
+00:08:50.000 --> 00:08:54.000
+Só o extract.
+
+113
+00:08:54.000 --> 00:08:56.000
+Ok, ele rodou com sucesso.
+
+114
+00:08:56.000 --> 00:08:59.000
+Nós vamos ver aqui o estado.
+
+115
+00:08:59.000 --> 00:09:02.000
+Deixa eu ver aqui, vou clicar no extract, que é melhor.
+
+116
+00:09:02.000 --> 00:09:05.000
+E vamos ver a saída com o XCOM.
+
+117
+00:09:05.000 --> 00:09:11.000
+Ele retorna o que foi retornado pela API, que é um JSON.
+
+118
+00:09:12.000 --> 00:09:19.000
+Você vê aí as marcas de aeronaves, a 4Q100, Glitch Airspace e por aí vai.
+
+119
+00:09:19.000 --> 00:09:22.000
+Então está vindo tudo o que a gente precisa.
+
+120
+00:09:22.000 --> 00:09:27.000
+Só que isso aqui é só uma página.
+
+121
+00:09:27.000 --> 00:09:31.000
+A gente precisa agora definir o esquema de paginação.
+
+122
+00:09:31.000 --> 00:09:34.000
+Então vamos fazer isso daí.
+
+123
+00:09:34.000 --> 00:09:36.000
+Vou voltar lá no editor.
+
+124
+00:09:36.000 --> 00:09:40.000
+E você vai notar que eu tenho dois VS Code abertos.
+
+125
+00:09:40.000 --> 00:09:45.000
+Tem esse editor do nosso projeto e eu tenho um antigo projeto do aeroporto de Skipool.
+
+126
+00:09:45.000 --> 00:09:55.000
+E aqui, em extrair, eu tenho a parte que processa o cabeçalho e retorna o próximo link.
+
+127
+00:09:55.000 --> 00:09:58.000
+Ou seja, a próxima página.
+
+128
+00:09:58.000 --> 00:10:00.000
+Então é esse cara aqui que eu vou copiar.
+
+129
+00:10:00.000 --> 00:10:13.760
+Eu vou criar um novo arquivo, na verdade uma nova pasta, chamada utils, e aqui dentro um
+
+130
+00:10:13.760 --> 00:10:18.760
+arquivo chamado pagination, que o esquema de paginação vai ser útil para todos os
+
+131
+00:10:18.760 --> 00:10:19.760
+endpoints.
+
+132
+00:10:19.760 --> 00:10:27.040
+Eu vou colocar o init aqui, questão de costume, não sei se vai ser necessário, mas é questão
+
+133
+00:10:27.040 --> 00:10:34.840
+de costume de versões mais antigas do Python, aqui também, e aqui em pagination eu vou
+
+134
+00:10:34.840 --> 00:10:41.320
+colar esse código e chamar isso aqui de nextPage.
+
+135
+00:10:41.320 --> 00:10:53.439
+Lá em aircraftTypes ele tem um atributo chamado paginationFunction e aqui eu vou chamar
+
+136
+00:10:53.439 --> 00:11:01.840
+a função nextPage, então eu vou fazer o que, vou importar de utils.pagination importar
+
+137
+00:11:01.840 --> 00:11:09.400
+nextPage, então deveria fazer só copiando e colando, mas não é, porque essa função
+
+138
+00:11:09.400 --> 00:11:15.400
+ela tem que retornar os dados em um dicionário, quando o dicionário tem uma chave data ele
+
+139
+00:11:15.400 --> 00:11:23.639
+anexa as outras chaves internas a chave data no endereço que você vai escrever a próxima
+
+140
+00:11:23.639 --> 00:11:31.120
+página, se for em endpoint ele muda o endereço todo, em vez de só anexar no endereço como
+
+141
+00:11:31.120 --> 00:11:32.120
+parâmetro.
+
+142
+00:11:32.120 --> 00:11:37.680
+Aí eu vou fazer dessa forma, primeiro a gente vai entender o que tá acontecendo aqui, relembrar
+
+143
+00:11:37.680 --> 00:11:43.800
+rapidamente o que tá acontecendo aqui, e pra isso a gente vai visitar novamente o
+
+144
+00:11:43.800 --> 00:11:49.199
+site do aeroporto e a gente vai ver esse esquema que ele coloca das páginas, então vou copiar
+
+145
+00:11:49.199 --> 00:11:58.080
+aqui e vou num site chamado regx101.com, aqui eu vou colocar o texto e eu vou substituir
+
+146
+00:11:58.080 --> 00:12:03.360
+só o ID que ele não cola, por questão de segurança, eu vou colocar como ID do aplicativo
+
+147
+00:12:03.360 --> 00:12:14.279
+123 e a chave como 456, e o resto é praticamente tudo igual, só o domenio aqui que não é,
+
+148
+00:12:14.279 --> 00:12:20.639
+que aí seria o endereço completo, mas isso vai fazer pouca diferença pra gente.
+
+149
+00:12:20.639 --> 00:12:25.500
+Eu vou escolher aqui Python pra colocar uma expressão regular aqui, lá no código de
+
+150
+00:12:25.500 --> 00:12:29.160
+paginação tem que dizer que a expressão regular é essa, o que essa expressão regular
+
+151
+00:12:29.160 --> 00:12:30.160
+tá fazendo?
+
+152
+00:12:30.160 --> 00:12:31.160
+Vamos copiar aqui e colar.
+
+153
+00:12:31.160 --> 00:12:41.639
+Ela tá selecionando todos os campos que tem maior ou menor, só que aqui no código tem
+
+154
+00:12:41.639 --> 00:12:47.320
+uma hora que eu separo os links por vírgula, então você pode observar que tem uma vírgula
+
+155
+00:12:47.320 --> 00:12:53.759
+bem aqui, e no código eu faço um loop nessas partes que tem vírgula, então a primeira
+
+156
+00:12:53.759 --> 00:12:59.039
+parte que tem vírgula é essa, e a segunda parte que tem vírgula é essa.
+
+157
+00:12:59.039 --> 00:13:04.559
+Lembrando que esse link é algo que vem no cabeçalho da chamada, por isso que bem aqui
+
+158
+00:13:04.559 --> 00:13:08.119
+eu tô pegando o cabeçalho, passando essa função cabeçalho.
+
+159
+00:13:08.119 --> 00:13:13.199
+Então quando uma dessas partes que foram separadas por vírgula tiver o next é que
+
+160
+00:13:13.199 --> 00:13:20.139
+eu vou fazer a expressão regular, então essa primeira parte aqui eu posso jogar fora
+
+161
+00:13:20.139 --> 00:13:25.460
+porque a única que tem a next é essa, e a expressão regular aplicada nessa vai pegar
+
+162
+00:13:25.460 --> 00:13:28.580
+só essa parte entre o sinal de menor e maior.
+
+163
+00:13:28.580 --> 00:13:31.820
+Então ele vai pegar tudo isso daqui, tá certo?
+
+164
+00:13:31.820 --> 00:13:38.419
+Aí depois no código eu separo por ponto e vírgula, tem uma hora que eu separo por
+
+165
+00:13:38.419 --> 00:13:43.300
+ponto e vírgula e pega a primeira parte, então essa parte aqui vai embora, somente
+
+166
+00:13:43.300 --> 00:13:45.419
+a parte que tem ponto e vírgula.
+
+167
+00:13:45.419 --> 00:13:51.380
+E aí eu procuro pela expressão regular que é essa daqui, e eu pego o grupo 0, no caso
+
+168
+00:13:51.380 --> 00:13:57.580
+aqui é exatamente, pelo que tá dizendo aqui, essa parte que tá amarelada.
+
+169
+00:13:57.580 --> 00:14:05.979
+Então eu retornava o link completo para ser enviado, então essa função retornava
+
+170
+00:14:05.979 --> 00:14:09.179
+tudo, só que eu não quero que ela retorne tudo, eu quero que ela retorne só esse número
+
+171
+00:14:09.179 --> 00:14:14.139
+aqui, só o número da página, eu quero que ela retorne somente page igual a 1 para ser
+
+172
+00:14:14.139 --> 00:14:17.260
+anexado ao endereço, somente isso.
+
+173
+00:14:17.260 --> 00:14:24.100
+Então o endereço lá tá HDTPS, domínio do aeroporto de Skipool, e aí vai ter page
+
+174
+00:14:24.100 --> 00:14:25.100
+igual a 1.
+
+175
+00:14:25.100 --> 00:14:30.899
+E aí os outros parâmetros ele pode passar no cabeçalho, como o ID e tal, não precisa
+
+176
+00:14:30.899 --> 00:14:37.100
+passar aqui, você pode passar no cabeçalho, e isso tá tudo configurado lá na conexão
+
+177
+00:14:37.100 --> 00:14:39.820
+skipool.com, tá certo?
+
+178
+00:14:39.820 --> 00:14:41.739
+Então como é que eu vou conseguir pegar isso daqui?
+
+179
+00:14:41.739 --> 00:14:47.100
+Eu vou ter que continuar e modificar um pouquinho o código, então aqui no código eu vou chamar
+
+180
+00:14:47.100 --> 00:14:56.739
+isso aqui de page link, na verdade é só o link da página, aliás bem aqui, page link,
+
+181
+00:14:56.739 --> 00:15:05.459
+que é o link completo da página, depois page igual, vou criar uma nova expressão
+
+182
+00:15:05.459 --> 00:15:14.019
+regular em que eu vou selecionar page igual, e vou pegar o número que tá bem aqui, logo
+
+183
+00:15:14.019 --> 00:15:19.940
+depois do page igual, isso de dentro do link da página, page link, que é exatamente isso
+
+184
+00:15:19.940 --> 00:15:25.220
+daqui né, o link total, lembra-se que o domínio aqui vai ser substituído pelo domínio que
+
+185
+00:15:25.220 --> 00:15:29.459
+a gente colocou na Skipool.com, na conexão.
+
+186
+00:15:29.459 --> 00:15:33.859
+Então como é que seria essa expressão regular lá, eu tô colocando ela agora, eu tenho esse
+
+187
+00:15:33.859 --> 00:15:38.540
+link e eu vou botar essa expressão regular, ele vai pegar somente um, vai pegar somente
+
+188
+00:15:38.540 --> 00:15:44.899
+Ah, só que eu esqueci uma coisa, como ela tava antes, ele pegou só essa parte de dentro,
+
+189
+00:15:44.899 --> 00:15:50.459
+então isso aqui tudo sairia, na verdade o que eu teria com o page link seria isso,
+
+190
+00:15:50.459 --> 00:15:54.980
+e aí quando eu colocar a nova expressão regular, aí sim vai pegar somente o número
+
+191
+00:15:54.980 --> 00:15:57.579
+um, pronto, vai pegar só o número um.
+
+192
+00:15:57.579 --> 00:16:04.179
+Então eu posso aplicar essa expressão regular e pegar o primeiro grupo, então page vai
+
+193
+00:16:04.179 --> 00:16:10.059
+ser igual, o resultado da expressão regular, grupos, zero.
+
+194
+00:16:10.059 --> 00:16:16.140
+Vou importar aqui RE, né, porque já tá o editor pedindo isso há muito tempo, né,
+
+195
+00:16:16.140 --> 00:16:21.179
+e o que eu vou retornar vai ser um dicionário em que vai ter os parâmetros que vão ser
+
+196
+00:16:21.179 --> 00:16:27.660
+passados pra URL lá da conexão, então você tem aquela URL lá da conexão do Skipool.com,
+
+197
+00:16:27.660 --> 00:16:32.899
+se eu colocar aqui data igual, eu vou passar os parâmetros que eu vou colocar agora pra
+
+198
+00:16:32.899 --> 00:16:38.940
+essa URL, no caso os parâmetros vão ser page, né, e o valor desse parâmetro vai
+
+199
+00:16:38.940 --> 00:16:43.980
+ser a variável que eu obtive, page, que é o número um, tá certo?
+
+200
+00:16:43.980 --> 00:16:49.980
+Pra completar isso daqui, na verdade essa função aqui, ao contrário do que foi feito
+
+201
+00:16:49.980 --> 00:16:59.380
+no ETL básico, essa função vindo lá do HTTP operator, tá, ela recebe uma response,
+
+202
+00:16:59.380 --> 00:17:06.579
+então na verdade isso aqui não é headers, é um response, tá, response, do tipo response,
+
+203
+00:17:06.579 --> 00:17:14.260
+que vem lá da biblioteca, se não me engano, a request, então from requests, import response,
+
+204
+00:17:14.260 --> 00:17:19.260
+mas eu preciso do cabeçalho dessa resposta que veio da API, né, então o HTTP operator
+
+205
+00:17:19.260 --> 00:17:24.179
+ele fez uma conexão, ele pegou uma resposta, eu vou pegar o cabeçalho, extrair o link
+
+206
+00:17:24.179 --> 00:17:30.339
+do cabeçalho e fazer essa expressão regular, e retornar pra ele esse dicionário com dados,
+
+207
+00:17:30.339 --> 00:17:36.380
+e esse page igual a um, né, mas é dois pontos com dicionário, né, mas ele vai converter,
+
+208
+00:17:36.380 --> 00:17:41.100
+esse page igual a um ele vai colocar lá no final da URL, a gente não precisa se preocupar
+
+209
+00:17:41.100 --> 00:17:51.779
+com key, IP, né, aquele app key, porque ele vai ser passado com os cabeçalhos, tá, então
+
+210
+00:17:51.779 --> 00:18:00.179
+aqui eu vou ter que pegar o cabeçalho, headers igual response.headers, pronto, acredito que
+
+211
+00:18:00.179 --> 00:18:04.779
+aqui já esteja funcionando, só que eu vou querer logar isso daqui, tá, então vou colocar
+
+212
+00:18:04.779 --> 00:18:13.260
+aqui o import log, pra gente observar as coisas, né, então vamos alocar aqui um logger, que
+
+213
+00:18:13.260 --> 00:18:23.579
+é login.getlogger com o nome desse arquivo, aqui eu vou colocar a informação do link
+
+214
+00:18:23.579 --> 00:18:35.580
+que eu peguei, logger.info, um fstring link igual, e eu vou colocar aqui o headers link,
+
+215
+00:18:35.580 --> 00:18:40.179
+pra ver se o link tá saindo correto, e aqui eu vou pegar a página, né, então vou colocar
+
+216
+00:18:40.179 --> 00:18:44.979
+aqui um log pra ver se eu tô pegando a página corretamente, tem que ver isso em ordem, 1,
+
+217
+00:18:44.979 --> 00:18:54.500
+2, 3, 4, 5, por aí vai, então logger.info, fstring, eu coloco page, dois pontos, e aqui
+
+218
+00:18:54.500 --> 00:19:02.940
+page aqui dentro, bom, eu vou rescanear, com a app flodags rasterialize, deu algum erro
+
+219
+00:19:02.940 --> 00:19:09.500
+aqui, ah sim, já sei qual o erro, eu não importei alguma coisa, from, não módulo
+
+220
+00:19:09.500 --> 00:19:16.580
+fauld utils, ah, nós temos um problema de importação, ainda bem que apareceu logo,
+
+221
+00:19:16.580 --> 00:19:23.179
+o problema é o seguinte, como é que o Airflow acha as DAGs, é uma maneira bem estranha,
+
+222
+00:19:23.179 --> 00:19:30.780
+tá, o que é que ele faz, ele procura no diretório principal das DAGs, arquivos python,
+
+223
+00:19:30.780 --> 00:19:36.140
+que tem uma palavra DAG, ou tem uns, eu acredito que tem uns operadores também, mas com certeza
+
+224
+00:19:36.140 --> 00:19:42.419
+a palavra DAG, ele procura pela palavra DAG, isso é horrível, tá, maneira horrível de fazer as coisas,
+
+225
+00:19:42.419 --> 00:19:50.179
+então, embora ele ache o arquivo aircraft types, porque tem aqui with DAG, ele não vai achar o
+
+226
+00:19:50.179 --> 00:19:56.419
+arquivo dentro da pasta utils, chamado pagination, então a gente tem que dar um jeito de informar
+
+227
+00:19:56.419 --> 00:19:59.859
+o Airflow como achar essas, isso
+
+228
+00:20:00.000 --> 00:20:17.120
+A gente vai utilizar o pacote sys, import sys, e vamos anexar o caminho com sys.path.append
+
+229
+00:20:17.120 --> 00:20:34.400
+Agora vamos anexar o caminho com o diretório do arquivo atual.
+
+230
+00:20:34.400 --> 00:20:53.759
+Quando você coloca no Python, underline, underline, file, é o arquivo atual. Então eu estou passando o arquivo atual para a função dirname, então ela vai retornar só o diretório do arquivo atual e estou anexando isso ao caminho que o Python vai procurar por arquivos.
+
+231
+00:20:53.759 --> 00:20:57.840
+Agora vamos importar e ver o que acontece.
+
+232
+00:21:23.760 --> 00:21:44.800
+Agora vamos executar a DAG novamente e vamos observar o que acontece no log.
+
+233
+00:21:44.879 --> 00:21:48.879
+Vamos ver o log em tempo real.
+
+234
+00:21:48.879 --> 00:22:04.879
+Está aparecendo aqui, página 1, página 2, página 3, vindo de utils.pagination linha 26, acho que é isso, linha 26, vamos ver aqui, linha 26, é, linha 26 que está aqui.
+
+235
+00:22:05.440 --> 00:22:33.440
+Então parece que está funcionando, está vendo, já fez todas as páginas, 16 páginas, a gente consegue ver isso na primeira, na primeira ele diz o seguinte, a próxima página é a 1, aí eu vou um pouquinho para cá, a última é 16, last 16, então ele percorreu 16 páginas, a paginação funcionou.
+
+236
+00:22:33.520 --> 00:23:01.520
+Aí a gente vem aqui no XCOM e ele tem 17 itens, que é da 0 até 16, que é a primeira página que você carrega, ele não está usando a função paginação, é a página 0, tanto que ele coloca aqui nos logs que quando ele está na página 1, a página anterior é a página 0, aliás a primeira página, first, é a página 0, então ele tem 16 páginas, de 1 a 16, mais a 0, então ele está dizendo que eu tenho 17 itens.
+
+237
+00:23:01.520 --> 00:23:05.839
+Então tem muito mais coisa do que tinha antes, muito mais coisa, então ele está pegando todos os dados.
+
+238
+00:23:05.839 --> 00:23:21.360
+Qual o próximo passo? Já fizemos o extract e a paginação completa, o próximo passo é a transformação e em sequência salvar, então a gente vai passar por essas duas etapas nas próximas aulas, então até lá, tchau, tchau.
+

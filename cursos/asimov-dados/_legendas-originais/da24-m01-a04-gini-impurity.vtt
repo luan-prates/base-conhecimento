@@ -1,0 +1,290 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.400
+Agora que vocês já entenderam a lógica por trás de um algoritmo de árvore de decisão,
+
+2
+00:00:04.400 --> 00:00:09.320
+eu queria apresentar para vocês o conceito da lógica de construção desses algoritmos
+
+3
+00:00:09.320 --> 00:00:14.680
+e a fundamentação matemática que a gente e o Scikit-learn vão utilizar para construir as nossas árvores.
+
+4
+00:00:14.680 --> 00:00:17.560
+Então, antes eu queria refletir com vocês num probleminha bem simples
+
+5
+00:00:17.560 --> 00:00:20.280
+para a gente entender o conceito de pureza de classe.
+
+6
+00:00:20.280 --> 00:00:23.760
+Imagina que a gente está construindo um modelo para prever chuva.
+
+7
+00:00:23.760 --> 00:00:27.600
+Então, eu fiz aqui o variável y, ela pode ser 1 ou 0,
+
+8
+00:00:27.600 --> 00:00:33.880
+aonde 1 seria dias de chuva e o 0, ou vice-versa, poderia ser dias de sol.
+
+9
+00:00:33.880 --> 00:00:39.000
+E a gente decide construir esse modelo usando duas variáveis, x1 e x2, que não vem o caso aqui.
+
+10
+00:00:39.000 --> 00:00:45.560
+x2 poderia ser a umidade do ar e x1 poderia ser a hora do dia ou algo do tipo.
+
+11
+00:00:45.560 --> 00:00:52.840
+Essa variável aqui, se for a hora do dia, em geral ela não tem tanto poder de previsão sobre chuva ou não.
+
+12
+00:00:52.880 --> 00:00:58.960
+Já a umidade do ar, algumas horas antes, ela tem, a gente sabe que ela pode indicar se vai ou não vai chover.
+
+13
+00:00:58.960 --> 00:01:04.800
+Então, se a gente colocasse eles num gráfico, a gente teria um comportamento muito semelhante a esse.
+
+14
+00:01:04.800 --> 00:01:06.640
+O que a gente tem aqui?
+
+15
+00:01:06.640 --> 00:01:13.480
+Eu coloquei a variável de horas do dia aqui e vocês reparem que os nossos dados estão, basicamente,
+
+16
+00:01:13.480 --> 00:01:18.800
+todos eles dispostos de uma forma meio parecida aqui no eixo x1.
+
+17
+00:01:18.800 --> 00:01:25.040
+Eu tenho esse valor aqui, sóis, aqui, ou seja, estão marcando esses pontos, e chuvas aqui,
+
+18
+00:01:25.040 --> 00:01:27.560
+ou seja, não tem muita separabilidade.
+
+19
+00:01:27.560 --> 00:01:32.920
+Do contrário, o meu x2, a gente consegue claramente encontrar um ponto aqui,
+
+20
+00:01:32.920 --> 00:01:36.600
+que seria esse valor, a gente aumenta a separabilidade da classe.
+
+21
+00:01:36.600 --> 00:01:41.800
+O que a gente diz que a gente está fazendo quando a gente consegue encontrar uma variável x2
+
+22
+00:01:41.800 --> 00:01:47.160
+em algum ponto dessa variável x2 que aumenta a separabilidade das minhas classes?
+
+23
+00:01:47.160 --> 00:01:54.200
+Eu estou tornando as classes restantes desses pontos puras, ou muito próximo à pureza.
+
+24
+00:01:54.200 --> 00:01:59.480
+Eu tenho apenas instâncias de uma classe acima ou de uma classe abaixo.
+
+25
+00:01:59.480 --> 00:02:03.160
+E o nosso algoritmo de árvore de decisão vai fazendo isso várias vezes
+
+26
+00:02:03.160 --> 00:02:07.320
+até que ele consiga deixar o mais puro possível todos os subsets restantes.
+
+27
+00:02:07.320 --> 00:02:13.320
+Então, nesse caso em específico, se não existisse a variável x2, por exemplo,
+
+28
+00:02:13.320 --> 00:02:15.960
+o nosso conjunto de dados seria simples assim.
+
+29
+00:02:15.960 --> 00:02:20.920
+A gente não teria separabilidade dentro das classes, porque x2 não existiria.
+
+30
+00:02:20.920 --> 00:02:24.440
+Então, teriam todas as variáveis dispostas em cima de x1,
+
+31
+00:02:24.440 --> 00:02:28.520
+e a gente não ia conseguir encontrar uma forma de classificar os dados usando ela.
+
+32
+00:02:28.520 --> 00:02:33.560
+Como que a gente faz para matematicamente definir essa impureza?
+
+33
+00:02:33.560 --> 00:02:35.240
+Aqui vão entrar dois conceitos.
+
+34
+00:02:35.240 --> 00:02:38.360
+Um deles a gente já estudou, que é o conceito de entropia.
+
+35
+00:02:38.360 --> 00:02:43.320
+Mas nas árvores de decisão, o scikit-learn começa utilizando como padrão
+
+36
+00:02:43.320 --> 00:02:46.120
+um outro conceito chamado impureza de Gini.
+
+37
+00:02:46.120 --> 00:02:50.680
+A impureza de Gini é uma forma bem simples que a gente tem de metrificar
+
+38
+00:02:50.680 --> 00:02:54.040
+quão puras estão as classes dentro de algum ambiente.
+
+39
+00:02:54.040 --> 00:02:59.240
+Então, vamos supor que eu tenha uma simples caixa, por exemplo, contendo quatro bolas.
+
+40
+00:02:59.240 --> 00:03:04.920
+Sendo que dessas bolas, três delas são azuis e uma delas é vermelha.
+
+41
+00:03:04.920 --> 00:03:10.360
+Matematicamente, a gente pode definir essa variável chamada impureza de Gini
+
+42
+00:03:10.440 --> 00:03:17.240
+como sendo 1 menos o somatório da proporção ao quadrado de todas as classes.
+
+43
+00:03:17.240 --> 00:03:19.240
+Vamos começar com esse exemplo aqui.
+
+44
+00:03:19.240 --> 00:03:23.640
+A gente tem k, que vão ser a quantidade de classes, igual a 2.
+
+45
+00:03:23.640 --> 00:03:27.640
+O Gini, então, vai ser igual a 1 menos...
+
+46
+00:03:27.640 --> 00:03:31.000
+Eu vou abrir um colchetes aqui e um parênteses para cada classe.
+
+47
+00:03:31.000 --> 00:03:34.440
+E eu vou começar a aplicar essa equaçãozinha classe a classe.
+
+48
+00:03:34.440 --> 00:03:38.040
+A classe azul é 3 bolinhas sobre 4.
+
+49
+00:03:38.040 --> 00:03:41.400
+Então, a gente tem 3 quartos ao quadrado.
+
+50
+00:03:41.400 --> 00:03:46.200
+E eu vou somar com a outra classe restante, que daria 1 quarto ao quadrado.
+
+51
+00:03:46.200 --> 00:03:49.480
+Se vocês colocarem esses valores na calculadora e resolverem,
+
+52
+00:03:49.480 --> 00:03:55.400
+vocês vão ter que a impureza desse nosso modelo vai ser 1 menos 0,58,
+
+53
+00:03:55.400 --> 00:03:58.520
+que vai dar aproximadamente 0,42.
+
+54
+00:03:58.520 --> 00:04:01.720
+A gente, matematicamente, conseguiu calcular quão impuro
+
+55
+00:04:01.720 --> 00:04:05.240
+está alguma subdivisão que a gente fez no nosso sistema.
+
+56
+00:04:05.240 --> 00:04:07.320
+Se a gente voltasse ao nosso problema anterior,
+
+57
+00:04:07.320 --> 00:04:10.840
+antes de eu ter feito essa quebra nos dados x2 aqui,
+
+58
+00:04:10.840 --> 00:04:15.160
+a gente conseguia duas classes onde a impureza das duas era mínima.
+
+59
+00:04:15.160 --> 00:04:19.320
+Por quê? Porque se você substituir em a proporção de uma classe,
+
+60
+00:04:19.320 --> 00:04:24.040
+um exemplo como esse, onde eu tenho 4 bolinhas da mesma cor,
+
+61
+00:04:24.040 --> 00:04:26.120
+o Gini disso aqui vai ser 0,
+
+62
+00:04:26.120 --> 00:04:30.440
+porque G vai ser igual a 1 menos 1 ao quadrado.
+
+63
+00:04:30.440 --> 00:04:32.600
+1 ao quadrado é 1, 1 menos 1 é 0.
+
+64
+00:04:32.680 --> 00:04:36.280
+Então, esse conceito aqui, ele tem impureza 0.
+
+65
+00:04:36.280 --> 00:04:40.040
+Então, vocês devem estar percebendo que esse Gini é uma técnica super simples
+
+66
+00:04:40.040 --> 00:04:43.000
+de a gente quantificar quão impuro estão as classes.
+
+67
+00:04:43.000 --> 00:04:45.960
+E é isso aqui que vai ser utilizado pelo Decision Tree
+
+68
+00:04:45.960 --> 00:04:49.000
+para tomar as decisões de onde fazer as suas quebras
+
+69
+00:04:49.000 --> 00:04:50.760
+e vai ser a sua função de custo.
+
+70
+00:04:50.760 --> 00:04:52.680
+Então, na próxima aula eu vou discutir com vocês
+
+71
+00:04:52.680 --> 00:04:54.840
+como que o Scikit-Learn usa o Gini
+
+72
+00:04:54.840 --> 00:04:57.720
+como função de custo para poder fazer as quebras dos dados.
+

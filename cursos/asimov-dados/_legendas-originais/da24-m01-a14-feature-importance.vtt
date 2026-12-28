@@ -1,0 +1,418 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.360
+Agora que a gente entendeu que florestas aleatórias são uma junção de múltiplas pequenas árvores de decisões,
+
+2
+00:00:06.360 --> 00:00:11.100
+vocês devem ter visto que antes, quando a gente trabalhava com modelos mais simples,
+
+3
+00:00:11.100 --> 00:00:14.600
+como as árvores de decisões ou mesmo regressões lineares,
+
+4
+00:00:14.600 --> 00:00:18.900
+a gente conseguia entender facilmente como o modelo tomava as decisões que tomava.
+
+5
+00:00:18.900 --> 00:00:22.700
+A gente conseguia plotar num gráfico ou, muitas vezes, abrir a árvore e ver,
+
+6
+00:00:22.700 --> 00:00:24.500
+entender como ele fez o que ele fez.
+
+7
+00:00:24.500 --> 00:00:28.900
+Só que nas florestas aleatórias, e cada vez mais isso vai se repetir,
+
+8
+00:00:28.900 --> 00:00:31.700
+a complexidade dos modelos vai crescer.
+
+9
+00:00:31.700 --> 00:00:37.000
+Porque uma floresta aleatória, na verdade, são centenas, às vezes milhares de pequenas árvores.
+
+10
+00:00:37.000 --> 00:00:42.500
+E entender como, em certo ponto, uma floresta aleatória tomou a decisão que tomou,
+
+11
+00:00:42.500 --> 00:00:47.000
+é um processo difícil, porque a gente teria que entender todas aquelas árvores ao mesmo tempo.
+
+12
+00:00:47.000 --> 00:00:49.300
+E ver o comportamento geral delas.
+
+13
+00:00:49.300 --> 00:00:52.900
+Então, tem um cérebro por trás ali, que são todas aquelas pequenas árvores,
+
+14
+00:00:52.900 --> 00:00:55.100
+que na maioria tomaram aquelas decisões,
+
+15
+00:00:55.100 --> 00:00:59.400
+que é difícil a gente olhar para o modelo e entender a mecânica dele,
+
+16
+00:00:59.400 --> 00:01:01.100
+como ele está fazendo aquilo.
+
+17
+00:01:01.100 --> 00:01:04.500
+Eu conseguia plotar para vocês aqui, quando a gente tinha duas dimensões.
+
+18
+00:01:04.500 --> 00:01:08.600
+No mesmo problema que a gente abordou ali, de câncer de pulmão,
+
+19
+00:01:08.600 --> 00:01:10.900
+quando eu coloquei todos os parâmetros para dentro,
+
+20
+00:01:10.900 --> 00:01:16.500
+vocês perceberam que o modelo aumentou a performance dele, ele chegou até 95%,
+
+21
+00:01:16.500 --> 00:01:20.700
+só que não era mais capaz da gente facilmente conseguir interpretar o modelo.
+
+22
+00:01:20.700 --> 00:01:24.500
+E aqui vem um conceito interessante, que é, quando o modelo é muito simples,
+
+23
+00:01:24.500 --> 00:01:27.100
+em geral, é fácil da gente conseguir compreender.
+
+24
+00:01:27.100 --> 00:01:30.600
+Em geral, eles são chamados de modelos white box, caixa branca,
+
+25
+00:01:30.600 --> 00:01:32.700
+a gente consegue abrir essa caixa.
+
+26
+00:01:32.700 --> 00:01:35.900
+Só que modelos como os das florestas aleatórias, são caixas pretas,
+
+27
+00:01:35.900 --> 00:01:40.900
+porque é difícil a gente conseguir entender todo o conhecimento que ele tem ali dentro.
+
+28
+00:01:40.900 --> 00:01:44.200
+Eu vou mostrar para vocês uma técnica que esse modelo nos permite,
+
+29
+00:01:44.200 --> 00:01:45.900
+chamado Feature Importance.
+
+30
+00:01:45.900 --> 00:01:48.200
+Vai ter um curso aqui da Zimove Academy no futuro,
+
+31
+00:01:48.200 --> 00:01:51.500
+falando sobre interpretabilidade de diferentes modelos de Machine Learning,
+
+32
+00:01:51.500 --> 00:01:54.300
+porque cada um pede um tipo de técnica diferente.
+
+33
+00:01:54.300 --> 00:01:57.000
+Eu já adianto que não é uma tarefa fácil,
+
+34
+00:01:57.000 --> 00:02:00.600
+e na grande maioria das vezes, nem faz tanto sentido a gente querer
+
+35
+00:02:00.600 --> 00:02:02.200
+aprender o que o modelo tem.
+
+36
+00:02:02.200 --> 00:02:07.800
+Não é tão necessário, porque o simples desempenho dele acertando na vida real,
+
+37
+00:02:07.800 --> 00:02:09.500
+e a gente sabendo manipular ele já é o certo.
+
+38
+00:02:09.500 --> 00:02:14.000
+Então aqui, no Jupyter, eu vou treinar de novo o nosso modelo,
+
+39
+00:02:14.000 --> 00:02:17.900
+na mesma forma como eu fiz anteriormente, vou carregar os dados de câncer,
+
+40
+00:02:17.900 --> 00:02:21.200
+eu vou puxar aqui os dados e o target na variável x e y,
+
+41
+00:02:21.200 --> 00:02:24.100
+e eu vou splitar o nosso conjunto de dados.
+
+42
+00:02:24.100 --> 00:02:29.400
+Vou importar o RhinoForest, vou treinar ela com 1.000 estimadores,
+
+43
+00:02:29.400 --> 00:02:32.600
+e a quantidade máxima de nós eu coloquei como 16,
+
+44
+00:02:32.600 --> 00:02:34.000
+e eu vou executar um treinamento.
+
+45
+00:02:34.000 --> 00:02:37.000
+Se vocês lembrarem, cada uma das nossas árvores,
+
+46
+00:02:37.000 --> 00:02:40.000
+ela era criada utilizando o Gini,
+
+47
+00:02:40.000 --> 00:02:45.200
+que era uma medição para a gente medir a impureza das classes restantes.
+
+48
+00:02:45.200 --> 00:02:48.400
+Para cada classe, a gente visse qual foi a feature
+
+49
+00:02:48.400 --> 00:02:51.200
+que mais foi utilizada para fazer cortes nos nossos dados,
+
+50
+00:02:51.200 --> 00:02:53.900
+que introduziram a maior separabilidade.
+
+51
+00:02:54.200 --> 00:02:57.800
+A gente poderia ver quantas dessas features foram utilizadas
+
+52
+00:02:57.800 --> 00:03:01.600
+em quantas dessas nossas árvores, e ver o comportamento geral.
+
+53
+00:03:01.600 --> 00:03:05.000
+Quando a gente olha isso, ou seja, uma métrica para ver
+
+54
+00:03:05.000 --> 00:03:07.600
+a quantidade de vezes que uma feature foi utilizada,
+
+55
+00:03:07.600 --> 00:03:10.300
+ponderado por quantas cortes ele fez,
+
+56
+00:03:10.300 --> 00:03:14.900
+a gente teria, em tese, uma informação que nos ajudaria a entender
+
+57
+00:03:14.900 --> 00:03:17.500
+o que a gente chama de importância da feature.
+
+58
+00:03:17.500 --> 00:03:22.200
+Se uma feature foi usada por muitas árvores ao mesmo tempo para fazer cortes,
+
+59
+00:03:22.300 --> 00:03:25.100
+talvez aquela feature tenha mais a dizer
+
+60
+00:03:25.100 --> 00:03:27.800
+do nosso dado objetivo do que as outras.
+
+61
+00:03:27.800 --> 00:03:33.500
+E é isso que a gente vê através do feature importance do Random Forest.
+
+62
+00:03:33.500 --> 00:03:36.700
+A gente pode importar isso depois do modelo treinado,
+
+63
+00:03:36.700 --> 00:03:39.500
+usando aqui o feature importance.
+
+64
+00:03:41.200 --> 00:03:43.400
+Inclusive, existem várias formas diferentes
+
+65
+00:03:43.400 --> 00:03:45.700
+da gente medir a importância das features.
+
+66
+00:03:45.700 --> 00:03:48.100
+Então, da forma como elas foram apresentadas,
+
+67
+00:03:48.100 --> 00:03:52.000
+ele calculou um percentual aqui de contribuição de cada feature.
+
+68
+00:03:52.000 --> 00:03:56.000
+E nesse caso aqui, elas estão associadas na mesma ordem
+
+69
+00:03:56.000 --> 00:03:59.100
+dos que foram apresentados aqui embaixo.
+
+70
+00:03:59.100 --> 00:04:01.400
+Então, eu vou só criar um gráfico bem simples,
+
+71
+00:04:01.400 --> 00:04:04.000
+que eu vou criar um barplot,
+
+72
+00:04:04.000 --> 00:04:07.800
+para a gente ver como essas features são relacionadas.
+
+73
+00:04:07.800 --> 00:04:10.000
+Então, para isso, eu crio um DataFrame,
+
+74
+00:04:10.000 --> 00:04:13.000
+passo o feature importance da minha classe,
+
+75
+00:04:13.000 --> 00:04:15.400
+passo o índice correspondente aqui,
+
+76
+00:04:15.400 --> 00:04:17.800
+e vou ordenar por ordem de importância.
+
+77
+00:04:17.800 --> 00:04:20.900
+No fim, eu vou criar uma figura e vou plotar.
+
+78
+00:04:20.900 --> 00:04:23.000
+Então, nesse problema específico,
+
+79
+00:04:23.000 --> 00:04:25.500
+eu tenho aqui uma forma de visualizar
+
+80
+00:04:25.500 --> 00:04:29.000
+quais das features foram mais importantes para a tomada de decisão.
+
+81
+00:04:29.000 --> 00:04:31.900
+Isso aqui não é uma medida muito exata, muito precisa,
+
+82
+00:04:31.900 --> 00:04:34.900
+não está me dizendo a intensidade.
+
+83
+00:04:34.900 --> 00:04:37.000
+Por exemplo, essa aqui, ela foi usada para quê?
+
+84
+00:04:37.000 --> 00:04:40.000
+Quanto maior ele tende a impactar,
+
+85
+00:04:40.000 --> 00:04:42.400
+se é um câncer maligno ou benigno, aqui não está muito claro.
+
+86
+00:04:42.400 --> 00:04:46.200
+Ele só diz que essas informações aqui foram mais úteis para o modelo.
+
+87
+00:04:46.200 --> 00:04:47.800
+Para poder explicar como a SKA
+
+88
+00:04:47.800 --> 00:04:50.800
+precisaria de um curso inteiro mais complexo sobre isso.
+
+89
+00:04:50.800 --> 00:04:53.100
+Mas essa aqui é uma pequena pincelada que a gente tem
+
+90
+00:04:53.100 --> 00:04:56.100
+sobre interpretabilidade de modelos de Machine Learning.
+
+91
+00:04:56.100 --> 00:04:58.300
+Então, eu espero que esse curso de modelos de árvore
+
+92
+00:04:58.300 --> 00:04:59.800
+possa ter sido útil para vocês
+
+93
+00:04:59.800 --> 00:05:03.100
+e que os conceitos apresentados aqui tenham ficado claros.
+
+94
+00:05:03.100 --> 00:05:06.400
+Eu acho que já dá para vocês utilizarem o modelo de árvore
+
+95
+00:05:06.400 --> 00:05:08.600
+para entender as relações que os datasets
+
+96
+00:05:08.600 --> 00:05:11.100
+na vida mesmo de vocês possuem,
+
+97
+00:05:11.100 --> 00:05:12.900
+porque é um modelo muito forte.
+
+98
+00:05:12.900 --> 00:05:15.700
+Não se apeguem tanto aos modelos de árvore de decisões,
+
+99
+00:05:15.700 --> 00:05:19.500
+eles são possíveis, mas eles são, eu diria, simplistas demais
+
+100
+00:05:19.500 --> 00:05:21.500
+e tem aquele sério problema de overfitting
+
+101
+00:05:21.500 --> 00:05:23.500
+que dificulta que eles sejam aplicados na prática.
+
+102
+00:05:23.500 --> 00:05:26.500
+Qualquer dúvida que tenha ficado nesse curso até agora,
+
+103
+00:05:26.500 --> 00:05:28.500
+deixe nos comentários abaixo.
+
+104
+00:05:28.500 --> 00:05:31.800
+Espero que tenham gostado e um forte abraço a todos.
+

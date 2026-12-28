@@ -1,0 +1,894 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.240
+Então, vamos voltar aqui para o nosso código para tentar entender
+
+2
+00:00:03.320 --> 00:00:07.160
+se existe alguma outra forma intuitiva de a gente cumprir
+
+3
+00:00:07.240 --> 00:00:10.320
+essa mesma função, esse mesmo objetivo.
+
+4
+00:00:10.400 --> 00:00:13.000
+Então, como eu comentei com vocês anteriormente,
+
+5
+00:00:13.080 --> 00:00:16.880
+essa operação matemática que incide em inverter uma matriz,
+
+6
+00:00:16.960 --> 00:00:18.760
+quando a minha matriz começa a crescer,
+
+7
+00:00:18.840 --> 00:00:21.760
+computacionalmente isso aqui começa a ficar muito complexo.
+
+8
+00:00:21.840 --> 00:00:24.340
+Tem casos que, dependendo do tamanho da matriz,
+
+9
+00:00:24.420 --> 00:00:26.520
+a operação pode fugir do nosso controle
+
+10
+00:00:26.520 --> 00:00:28.700
+e demoraria anos para o computador conseguir
+
+11
+00:00:28.780 --> 00:00:31.400
+chegar nessa resposta aqui seguindo esse método.
+
+12
+00:00:31.480 --> 00:00:34.400
+Então, para isso se fez necessário a gente começar a desenvolver
+
+13
+00:00:34.480 --> 00:00:38.360
+outros métodos, outras formas de atingir o mesmo objetivo
+
+14
+00:00:38.440 --> 00:00:39.860
+sem levar tanto tempo.
+
+15
+00:00:39.940 --> 00:00:42.980
+Então, a primeira delas se chama Gradient Descent.
+
+16
+00:00:43.060 --> 00:00:47.400
+Gradient Descent é uma técnica que não vai ser só utilizado aqui
+
+17
+00:00:47.480 --> 00:00:49.200
+nesse módulo de regressão linear,
+
+18
+00:00:49.280 --> 00:00:52.940
+mas vai ser utilizado muito com vocês ao longo de,
+
+19
+00:00:53.020 --> 00:00:56.980
+eu diria, praticamente toda a vida do cientista de dados
+
+20
+00:00:57.060 --> 00:00:58.900
+e do engenheiro de Machine Learning.
+
+21
+00:00:58.980 --> 00:01:00.700
+E a essência dele é o seguinte.
+
+22
+00:01:00.780 --> 00:01:03.360
+Se vocês lembrarem, eu comentei com vocês que,
+
+23
+00:01:03.440 --> 00:01:05.660
+para um conjunto de dados específico,
+
+24
+00:01:05.740 --> 00:01:10.540
+que nesse caso aqui seria uma matriz X, essa aqui,
+
+25
+00:01:10.620 --> 00:01:13.740
+associada a esse conjunto de dados aqui,
+
+26
+00:01:14.360 --> 00:01:16.860
+essa matriz aqui a gente poderia criar,
+
+27
+00:01:16.940 --> 00:01:19.820
+se eu estou usando um modelo de regressão linear,
+
+28
+00:01:19.900 --> 00:01:21.700
+por exemplo, duas retas diferentes.
+
+29
+00:01:21.740 --> 00:01:23.920
+A reta 1 e a reta 2.
+
+30
+00:01:24.000 --> 00:01:28.340
+Essa reta 1 aqui, ela vai ser composta por um vetor θ,
+
+31
+00:01:28.420 --> 00:01:31.080
+que eu vou chamar de θA, por exemplo,
+
+32
+00:01:31.160 --> 00:01:36.340
+e essa aqui seria composta por um θ que eu chamaria de θB.
+
+33
+00:01:36.420 --> 00:01:38.340
+Vou fazer um símbolo de um B aqui.
+
+34
+00:01:38.420 --> 00:01:41.880
+Se eu calcular o MSE de cada um deles,
+
+35
+00:01:41.960 --> 00:01:43.580
+a gente teria um resultado diferente.
+
+36
+00:01:43.660 --> 00:01:47.460
+Nesse caso aqui, eu suponho que o MSE do B
+
+37
+00:01:47.540 --> 00:01:49.660
+é menor do que o MSE do A,
+
+38
+00:01:49.660 --> 00:01:51.540
+porque a gente está com ele, visivelmente,
+
+39
+00:01:51.620 --> 00:01:54.080
+aqui ele parece estar passando mais perto dos pontos.
+
+40
+00:01:55.160 --> 00:01:59.160
+Se eu criasse um gráfico lateral aqui do lado, por exemplo,
+
+41
+00:01:59.240 --> 00:02:03.460
+onde eu ploto, em vez de plotar aqui os valores de X por Y,
+
+42
+00:02:03.540 --> 00:02:04.800
+como foi esse caso,
+
+43
+00:02:04.880 --> 00:02:09.840
+eu poderia plotar um valor de θ1 por MSE,
+
+44
+00:02:09.920 --> 00:02:13.000
+e esse gráfico aqui poderia ter três dimensões,
+
+45
+00:02:13.080 --> 00:02:16.460
+se eu plotasse, por exemplo, θ2 por MSE.
+
+46
+00:02:16.880 --> 00:02:20.760
+Na verdade, eu só consigo fazer gráficos de até três dimensões,
+
+47
+00:02:20.840 --> 00:02:24.300
+porque é onde a gente consegue visualizar isso no nosso espaço.
+
+48
+00:02:24.380 --> 00:02:27.380
+A nossa realidade aqui é em três dimensões,
+
+49
+00:02:27.460 --> 00:02:30.260
+mas matematicamente a gente consegue abordar problemas
+
+50
+00:02:30.340 --> 00:02:33.720
+que teriam quatro, cinco, cem, mil dimensões,
+
+51
+00:02:33.800 --> 00:02:35.180
+mesmo que eu não pudesse fazer
+
+52
+00:02:35.260 --> 00:02:38.260
+uma representação visual fácil como essa.
+
+53
+00:02:38.340 --> 00:02:41.420
+Então, vou aproveitar o fato de que a gente consegue visualizar
+
+54
+00:02:41.500 --> 00:02:43.840
+e entender as coisas melhores em três dimensões,
+
+55
+00:02:43.920 --> 00:02:46.180
+porque quando eu começar a falar de quatro, cinco, seis,
+
+56
+00:02:46.180 --> 00:02:47.860
+a gente não vai conseguir fazer isso.
+
+57
+00:02:47.940 --> 00:02:50.480
+Então, em três dimensões, como seria esse problema?
+
+58
+00:02:50.560 --> 00:02:53.140
+Se vocês lembrarem, eu comentei anteriormente
+
+59
+00:02:53.220 --> 00:02:56.560
+que se eu olhar do ponto de vista de um θ1,
+
+60
+00:02:56.640 --> 00:02:58.560
+eu poderia ter uma função que seria assim,
+
+61
+00:02:58.640 --> 00:03:01.100
+ou seja, eu vou variando os parâmetros de θ,
+
+62
+00:03:01.180 --> 00:03:03.900
+calculando para cada um deles o MSE,
+
+63
+00:03:03.980 --> 00:03:06.060
+e eu teria esses gráficos plotados em uma curva,
+
+64
+00:03:06.140 --> 00:03:08.640
+que é uma curva convexa, que vai ter um mínimo,
+
+65
+00:03:08.720 --> 00:03:11.220
+vai ter alguma zona aqui embaixo onde minimiza
+
+66
+00:03:11.320 --> 00:03:12.980
+e se aproxima o máximo possível,
+
+67
+00:03:13.060 --> 00:03:15.820
+que no caso seria quando a gente passa exatamente no meio.
+
+68
+00:03:15.820 --> 00:03:17.620
+E o mesmo vale para o θ2.
+
+69
+00:03:17.700 --> 00:03:20.000
+Existe aqui nessa segunda projeção,
+
+70
+00:03:20.080 --> 00:03:22.200
+nesse gráfico lateral que eu fiz aqui,
+
+71
+00:03:22.280 --> 00:03:25.040
+um valor também de θ2 que minimiza o gráfico.
+
+72
+00:03:25.120 --> 00:03:26.620
+O que a gente quer fazer aqui?
+
+73
+00:03:26.700 --> 00:03:29.700
+A gente quer encontrar esse θ2 aqui
+
+74
+00:03:29.780 --> 00:03:31.500
+e esse θ1 aqui,
+
+75
+00:03:31.580 --> 00:03:34.000
+que seria o mínimo geral da minha função,
+
+76
+00:03:34.080 --> 00:03:35.660
+um conjunto de pares
+
+77
+00:03:36.740 --> 00:03:40.580
+que está aqui, θ2 e θ1, que minimiza o MSE.
+
+78
+00:03:40.660 --> 00:03:43.120
+E isso aqui vocês perceberam que foi alcançado
+
+79
+00:03:43.200 --> 00:03:45.700
+utilizando a equação normal de anteriormente.
+
+80
+00:03:45.700 --> 00:03:48.700
+Como é que é essa representação aqui em três dimensões?
+
+81
+00:03:48.800 --> 00:03:50.120
+Agora a coisa vai ficar um pouquinho louca.
+
+82
+00:03:50.200 --> 00:03:51.880
+Eu vou apagar essa projeção dele aqui,
+
+83
+00:03:51.960 --> 00:03:54.040
+depois eu refaço, vou apagar aqui também.
+
+84
+00:03:54.120 --> 00:03:56.200
+A gente teria uma superfície côncova
+
+85
+00:03:56.300 --> 00:03:58.420
+em três dimensões que seria assim.
+
+86
+00:03:59.000 --> 00:04:02.040
+Imagina aqui uma grande cuba, não sei,
+
+87
+00:04:02.120 --> 00:04:06.040
+aonde se eu projeto isso aqui nesse outro eixo lateral,
+
+88
+00:04:07.160 --> 00:04:10.380
+a gente teria aquele gráfico que eu fiz anteriormente
+
+89
+00:04:10.460 --> 00:04:14.120
+e aqui nesse outro eixo lateral eu teria essa outra projeção.
+
+90
+00:04:14.160 --> 00:04:16.040
+Mas a relação dessas duas variáveis
+
+91
+00:04:16.120 --> 00:04:19.080
+seria esse grande copo, não sei.
+
+92
+00:04:19.160 --> 00:04:22.580
+E é esse ponto aqui tridimensional que a gente está buscando.
+
+93
+00:04:23.960 --> 00:04:26.040
+Então, em duas dimensões é assim,
+
+94
+00:04:26.840 --> 00:04:28.580
+em três, em quatro, em cinco...
+
+95
+00:04:28.660 --> 00:04:30.660
+Na verdade, em quatro, em cinco e seis
+
+96
+00:04:30.760 --> 00:04:32.460
+eu não conseguiria fazer um desenho,
+
+97
+00:04:32.540 --> 00:04:34.460
+mas em essência é isso que a gente está buscando,
+
+98
+00:04:34.540 --> 00:04:35.800
+é esse ponto mínimo aqui,
+
+99
+00:04:35.880 --> 00:04:37.880
+que como vocês já entenderam anteriormente,
+
+100
+00:04:37.960 --> 00:04:40.040
+isso aqui é o ponto onde a derivada
+
+101
+00:04:40.120 --> 00:04:42.220
+para as duas variáveis é zero.
+
+102
+00:04:42.280 --> 00:04:45.940
+Dito isso, eu quero refletir com vocês um pouco
+
+103
+00:04:46.020 --> 00:04:48.220
+sobre apenas uma dimensão.
+
+104
+00:04:48.320 --> 00:04:51.220
+Vamos ver aqui um problema onde a gente tem, de novo,
+
+105
+00:04:51.320 --> 00:04:55.180
+o MSE aqui no eixo Y e eu tenho aqui só o θ1.
+
+106
+00:04:55.260 --> 00:04:59.180
+Vamos ver só do ponto de vista do θ1 esse ponto aqui.
+
+107
+00:04:59.860 --> 00:05:01.140
+Eu tenho aquela equação normal,
+
+108
+00:05:01.220 --> 00:05:03.560
+que como eu comentei com vocês ela é inviável
+
+109
+00:05:03.640 --> 00:05:05.020
+para problemas complexos,
+
+110
+00:05:05.100 --> 00:05:07.940
+mas intuitivamente o que a gente poderia fazer
+
+111
+00:05:08.020 --> 00:05:09.440
+para resolver esse problema?
+
+112
+00:05:09.520 --> 00:05:11.640
+Eu poderia começar com um algoritmo
+
+113
+00:05:11.640 --> 00:05:16.600
+onde eu inicializo θ0 e θ1 arbitrariamente,
+
+114
+00:05:16.680 --> 00:05:20.640
+calculo os valores do MSE para esse θ0 e θ1
+
+115
+00:05:20.720 --> 00:05:22.640
+e aleatoriamente chego em algum ponto.
+
+116
+00:05:22.720 --> 00:05:24.060
+Ah, eu estou aqui.
+
+117
+00:05:24.520 --> 00:05:26.100
+E o que eu faço depois?
+
+118
+00:05:26.180 --> 00:05:29.180
+Eu calculo o que a gente chama de a derivada
+
+119
+00:05:29.280 --> 00:05:32.440
+do MSE em função do θ1
+
+120
+00:05:32.520 --> 00:05:34.600
+e faço o mesmo para o θ2.
+
+121
+00:05:34.680 --> 00:05:38.480
+Nesse ponto específico, o que está me dizendo?
+
+122
+00:05:38.560 --> 00:05:40.360
+Que para cada pequeno passo
+
+123
+00:05:41.200 --> 00:05:42.860
+que a derivada aqui está aqui,
+
+124
+00:05:42.940 --> 00:05:45.580
+está inclinada para baixo, ou seja, ela é negativa.
+
+125
+00:05:45.660 --> 00:05:47.400
+E o que eu quero fazer nesse problema?
+
+126
+00:05:47.480 --> 00:05:49.780
+Eu quero, então, dar um passo adiante para baixo,
+
+127
+00:05:49.860 --> 00:05:52.280
+porque o objetivo é encontrar o ponto menor.
+
+128
+00:05:52.360 --> 00:05:55.740
+Esse processo aqui é o que a gente chama de gradient descent.
+
+129
+00:05:55.820 --> 00:05:57.440
+Então, qual é o conceito aqui?
+
+130
+00:05:57.540 --> 00:06:00.280
+Eu utilizaria o cálculo dessa derivada aqui
+
+131
+00:06:00.360 --> 00:06:02.940
+para conseguir dar os meus próximos passos
+
+132
+00:06:03.040 --> 00:06:03.940
+e assim por diante.
+
+133
+00:06:04.040 --> 00:06:05.660
+Chego nesse próximo passo aqui,
+
+134
+00:06:05.740 --> 00:06:08.780
+calculo a derivada dele, dou um próximo passo,
+
+135
+00:06:08.820 --> 00:06:11.040
+calculo aqui, dou um próximo passo,
+
+136
+00:06:11.120 --> 00:06:13.620
+até que eu chegue num ponto onde a minha derivada
+
+137
+00:06:13.700 --> 00:06:15.240
+é muito próxima de zero.
+
+138
+00:06:15.320 --> 00:06:16.580
+Quando eu chego aqui,
+
+139
+00:06:16.660 --> 00:06:19.200
+eu poderia dizer que meu algoritmo convergiu.
+
+140
+00:06:19.280 --> 00:06:21.280
+Então, reparem a diferença aqui,
+
+141
+00:06:21.360 --> 00:06:24.160
+eu teria que fazer cálculos por essa inversão de matriz aqui
+
+142
+00:06:24.240 --> 00:06:25.580
+que seria muito complexo.
+
+143
+00:06:25.660 --> 00:06:27.460
+Aqui, o que eu preciso fazer?
+
+144
+00:06:27.540 --> 00:06:30.460
+Se eu quero otimizar N parâmetros,
+
+145
+00:06:30.540 --> 00:06:33.960
+ou seja, θ0, θ1, etc., por exemplo,
+
+146
+00:06:34.040 --> 00:06:37.040
+eu teria que calcular o que seria chamado
+
+147
+00:06:37.040 --> 00:06:39.620
+de um gradiente do MSE.
+
+148
+00:06:39.720 --> 00:06:42.720
+O que seria o gradiente do meu MSE em relação a θ?
+
+149
+00:06:42.800 --> 00:06:48.040
+Seria um vetor contendo todas as derivadas parciais
+
+150
+00:06:48.140 --> 00:06:52.340
+de MSE em relação a cada um desses θ.
+
+151
+00:06:52.420 --> 00:06:53.960
+Então, eu teria aqui, por exemplo,
+
+152
+00:06:54.040 --> 00:06:57.040
+a derivada dele em relação a θ1,
+
+153
+00:06:57.140 --> 00:07:00.760
+a derivada dele em relação a θ2, e assim por diante.
+
+154
+00:07:00.840 --> 00:07:05.220
+Esse grande vetor de derivadas parciais
+
+155
+00:07:05.300 --> 00:07:06.920
+leva o nome de gradiente.
+
+156
+00:07:07.220 --> 00:07:10.220
+Então, por isso que o nome da técnica é Gradient Descent,
+
+157
+00:07:10.300 --> 00:07:12.020
+porque a gente vai utilizar o gradiente
+
+158
+00:07:12.100 --> 00:07:16.300
+para conseguir descer na nossa curva de MSE.
+
+159
+00:07:16.380 --> 00:07:18.720
+Então, qual é a grande essência do método?
+
+160
+00:07:18.800 --> 00:07:22.420
+A gente vai calcular uma derivada para cada um dos parâmetros,
+
+161
+00:07:22.520 --> 00:07:25.920
+usar esse valor para conseguir dar próximos passos.
+
+162
+00:07:26.020 --> 00:07:28.380
+Então, vamos supor, eu sei que o algoritmo,
+
+163
+00:07:28.460 --> 00:07:31.720
+se eu aumentar o valor de θ, meu MSE vai reduzir.
+
+164
+00:07:31.800 --> 00:07:33.880
+Então, eu dou um passo naquela direção.
+
+165
+00:07:33.960 --> 00:07:36.060
+Depois, eu chego lá, calculo a derivada de novo,
+
+166
+00:07:36.060 --> 00:07:39.980
+se for diferente de zero, eu poderia dar um próximo passo.
+
+167
+00:07:40.060 --> 00:07:41.820
+Então, vai chegar um ponto que minha derivada
+
+168
+00:07:41.900 --> 00:07:44.820
+vai chegar aqui no final e eu terei convergido.
+
+169
+00:07:44.900 --> 00:07:48.780
+Essa é a essência do algoritmo de Gradient Descent.
+
+170
+00:07:48.860 --> 00:07:50.980
+Então, tem só mais uma variável que é muito importante
+
+171
+00:07:51.060 --> 00:07:53.700
+vocês entenderem, que leva o nome aqui de eta,
+
+172
+00:07:53.780 --> 00:07:56.480
+é uma letra grega, e é o Learning Rate.
+
+173
+00:07:56.560 --> 00:07:59.480
+O Learning Rate vai ser multiplicado
+
+174
+00:07:59.560 --> 00:08:02.520
+por esse vetor aqui, esse vetor de gradientes,
+
+175
+00:08:02.600 --> 00:08:04.240
+e ele vai nos dizer o quanto,
+
+176
+00:08:04.280 --> 00:08:06.160
+qual o tamanho do passo que a gente vai dar,
+
+177
+00:08:06.240 --> 00:08:08.080
+porque a priori ele não sabe onde ele vai chegar,
+
+178
+00:08:08.160 --> 00:08:11.240
+ele não sabe, ele está aqui, ele só sabe a variável daqui.
+
+179
+00:08:11.320 --> 00:08:12.660
+Ele não sabe o que aconteceria
+
+180
+00:08:12.740 --> 00:08:15.080
+quando ele desse um passo desse tamanho.
+
+181
+00:08:15.160 --> 00:08:17.660
+Então, o Learning Rate vai ser a distância
+
+182
+00:08:17.740 --> 00:08:20.460
+entre cada um dos passos que ele vai dar.
+
+183
+00:08:20.540 --> 00:08:22.280
+Então, aqui a gente teria esse eta.
+
+184
+00:08:22.360 --> 00:08:24.820
+Então, o nosso algoritmo vai ser um algoritmo interativo,
+
+185
+00:08:24.920 --> 00:08:28.780
+ou seja, eu vou ficar calculando e atualizando o valor de θ,
+
+186
+00:08:28.820 --> 00:08:34.580
+nesse caso, o θ next vai ser igual ao nosso θ anterior,
+
+187
+00:08:34.660 --> 00:08:36.120
+vezes o Learning Rate,
+
+188
+00:08:36.200 --> 00:08:41.000
+vezes o nosso gradiente do MSE em função de θ.
+
+189
+00:08:41.080 --> 00:08:45.820
+Esse aqui é o algoritmo geral do Gradient Descent,
+
+190
+00:08:45.920 --> 00:08:48.200
+ele é bem importante vocês compreenderem,
+
+191
+00:08:48.280 --> 00:08:50.460
+porque como eu comentei, ele não é só útil
+
+192
+00:08:50.540 --> 00:08:54.000
+para regressão linear, mas ele é útil para todo o ecossistema
+
+193
+00:08:54.080 --> 00:08:57.000
+de Machine Learning, principalmente para redes neurais lá no futuro.
+
+194
+00:08:57.040 --> 00:08:59.920
+Uma coisa importante a gente notar sobre esse Learning Rate,
+
+195
+00:09:00.000 --> 00:09:01.100
+imaginem o seguinte,
+
+196
+00:09:01.180 --> 00:09:03.060
+eu vou dar três cenários para vocês aqui
+
+197
+00:09:03.140 --> 00:09:05.880
+com três Learning Rates diferentes.
+
+198
+00:09:05.960 --> 00:09:07.420
+Então, o primeiro cenário,
+
+199
+00:09:07.960 --> 00:09:10.060
+eu tenho aqui um Learning Rate muito curto,
+
+200
+00:09:10.140 --> 00:09:13.840
+ou seja, eu calculo a derivada e dou passinhos muito pequenos,
+
+201
+00:09:13.920 --> 00:09:15.880
+cada vez passinhos muito pequenos.
+
+202
+00:09:16.300 --> 00:09:17.720
+O que vai acontecer?
+
+203
+00:09:17.800 --> 00:09:20.420
+Esse algoritmo vai ter que ficar calculando várias vezes
+
+204
+00:09:20.500 --> 00:09:22.380
+e vai demorar muito para convergir.
+
+205
+00:09:22.460 --> 00:09:26.140
+Do contrário, eu poderia ter um passo relativamente ótimo,
+
+206
+00:09:26.180 --> 00:09:27.940
+que vai convergir no tempo certo,
+
+207
+00:09:28.020 --> 00:09:32.140
+só que se eu coloco um Learning Rate aqui no final muito grande,
+
+208
+00:09:32.220 --> 00:09:35.940
+os meus passos podem ser maiores do que o necessário.
+
+209
+00:09:36.020 --> 00:09:38.560
+Inclusive, se eu colocar um passo grande demais,
+
+210
+00:09:38.640 --> 00:09:40.560
+esse algoritmo pode vir a divergir.
+
+211
+00:09:40.640 --> 00:09:43.280
+Por exemplo, ele pode cada vez mais começar a oscilar
+
+212
+00:09:43.360 --> 00:09:44.440
+e nunca convergir.
+
+213
+00:09:44.520 --> 00:09:47.600
+Então, esse valor aqui é importante a gente conseguir brincar com ele
+
+214
+00:09:47.680 --> 00:09:49.820
+e entender quais são bons ou maus valores
+
+215
+00:09:49.900 --> 00:09:53.320
+para que o nosso algoritmo converja e não diverja.
+
+216
+00:09:53.400 --> 00:09:54.860
+E o que eu digo quando converja?
+
+217
+00:09:54.960 --> 00:09:59.580
+Convergência é dentro de um algoritmo iterativo como esse
+
+218
+00:09:59.660 --> 00:10:00.660
+que a gente tem aqui.
+
+219
+00:10:00.000 --> 00:10:13.000
+É isso que a gente está utilizando do Gradient Descent, cada vez mais a nossa solução oscila menos, ela começa a cada vez mais ficar mais constante até que ele chega num ponto que eu diga pra ele, ok, pode parar, a gente chegou numa solução ótima.
+
+220
+00:10:13.000 --> 00:10:22.000
+Então, em essência, esse algoritmo aqui, ele é um pouco diferente do outro algoritmo, porque a gente só utilizou a intuição e vai utilizar aqui a computação pra resolver ele pra gente.
+
+221
+00:10:22.000 --> 00:10:29.000
+Ele é muito mais rápido de se interagir do que o outro algoritmo dessa adequação normal aqui de cima.
+
+222
+00:10:29.000 --> 00:10:37.000
+Em contrapartida, ele não chega numa solução exata, ele chega numa solução aproximada, mas que na grande maioria das vezes vai ser mais do que o suficiente.
+
+223
+00:10:37.000 --> 00:10:41.000
+Então, vamos pro código agora implementar o Gradient Descent.
+

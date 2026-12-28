@@ -1,0 +1,330 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.300
+E agora que a gente já estudou a regressão logística e viu como um classificador binário funciona,
+
+2
+00:00:05.300 --> 00:00:12.500
+que é, a gente vai jogar valores nele e ele vai nos dizer qual a probabilidade daquele dado de treino ser ou não de uma classe,
+
+3
+00:00:12.500 --> 00:00:16.100
+eu quero apresentar para vocês um modelo um pouquinho mais complexo,
+
+4
+00:00:16.100 --> 00:00:22.100
+que não só vai dizer a probabilidade de ser ou não de uma classe, mas ele vai servir para múltiplas classes.
+
+5
+00:00:22.100 --> 00:00:28.200
+Ele vai ser capaz de autiputar a probabilidade daquele valor específico ser cada uma das classes.
+
+6
+00:00:28.200 --> 00:00:34.299
+Então, por exemplo, no nosso problema de classificação de dígitos, se eu passasse para ele o número 5,
+
+7
+00:00:34.299 --> 00:00:39.400
+eu poderia pegar, jogar nesse novo modelo, que é chamado Regressão Softmax,
+
+8
+00:00:39.400 --> 00:00:44.299
+e ele vai dizer, eu acho que existe 10% de chance disso aqui ser um,
+
+9
+00:00:44.299 --> 00:00:50.299
+15% de chance disso aqui ser um 2, e assim por diante, e 50% de chance disso aqui ser um 5.
+
+10
+00:00:50.299 --> 00:00:55.200
+A gente vai olhar para todas as previsões que ele fez, vamos pegar que tem a maior probabilidade
+
+11
+00:00:55.200 --> 00:01:00.700
+e vamos terminar classificando aquele 5 como o valor com maior probabilidade, que no caso também vai ser um 5.
+
+12
+00:01:00.700 --> 00:01:03.700
+Então, isso é o que a gente quer atingir com o nosso modelo,
+
+13
+00:01:03.700 --> 00:01:09.300
+e toda a essência do modelo se baseia no que a gente chama de uma pontuação Softmax,
+
+14
+00:01:09.300 --> 00:01:11.300
+que eu defini aqui como essa equação.
+
+15
+00:01:11.300 --> 00:01:15.199
+O que isso aqui vai ser? A gente vai pegar um conjunto de dados de treino,
+
+16
+00:01:15.199 --> 00:01:18.400
+nesse caso, vamos supor que a gente pegue apenas um dígito,
+
+17
+00:01:18.400 --> 00:01:22.400
+e a gente vai multiplicar esse dígito por um conjunto de parâmetros,
+
+18
+00:01:22.400 --> 00:01:27.099
+e vai existir um conjunto de parâmetros para cada classe diferente,
+
+19
+00:01:27.099 --> 00:01:30.900
+por isso que eu delimitei aqui a letra K, esse índice K,
+
+20
+00:01:30.900 --> 00:01:34.199
+porque para a classe número 1, a gente vai treinar um conjunto de parâmetros,
+
+21
+00:01:34.199 --> 00:01:37.599
+para a classe número 2, outro conjunto de parâmetros, e assim por diante.
+
+22
+00:01:37.599 --> 00:01:39.900
+Então, eu vou mostrar um exemplo para vocês aqui embaixo.
+
+23
+00:01:39.900 --> 00:01:42.599
+Vamos supor que a gente volte, por exemplo, das flores.
+
+24
+00:01:42.599 --> 00:01:46.900
+Eu pego uma flor lá, meço x1, x2, x3, x4,
+
+25
+00:01:46.900 --> 00:01:50.699
+que cada um desses vai ser dimensões das sépalas e da pétala,
+
+26
+00:01:50.699 --> 00:01:58.400
+então, largura da sépala, altura da sépala, largura da pétala e, enfim, altura da pétala no final.
+
+27
+00:01:58.400 --> 00:02:01.199
+Isso aqui a gente representaria por 4 por 1,
+
+28
+00:02:01.199 --> 00:02:06.199
+ou seja, seria uma flor que a gente está avaliando por 4 parâmetros,
+
+29
+00:02:06.199 --> 00:02:12.000
+e eu multiplicaria isso aqui por um vetor K, que ele seria 4 por 1.
+
+30
+00:02:12.000 --> 00:02:17.399
+Por que é 4 por 1? Porque tem que ter um parâmetro para multiplicar cada uma das features aqui,
+
+31
+00:02:17.399 --> 00:02:22.699
+e esse conjunto de parâmetros aqui, quando eu fizer a matemática,
+
+32
+00:02:22.699 --> 00:02:25.199
+além disso aqui, que eu vou explicar depois para vocês como é,
+
+33
+00:02:25.199 --> 00:02:29.699
+mas ele se baseia nessa pontuação softmax aqui em cima,
+
+34
+00:02:29.699 --> 00:02:32.699
+quando a gente fizer essa operação matemática,
+
+35
+00:02:32.699 --> 00:02:36.399
+a gente vai chegar num resultado que é um softmax score
+
+36
+00:02:36.399 --> 00:02:40.399
+de quanto ele acha que essa flor pertence a essa classe.
+
+37
+00:02:40.399 --> 00:02:42.699
+Quanto maior for essa pontuação aqui,
+
+38
+00:02:42.699 --> 00:02:47.699
+mais probabilidade o nosso modelo vai estar dando deles pertencerem a essa classe.
+
+39
+00:02:47.699 --> 00:02:51.000
+E por que aqui a gente tem esse x transposto?
+
+40
+00:02:51.000 --> 00:02:56.699
+Porque simplesmente é muito comum a gente representar vetores de instâncias nesse formato,
+
+41
+00:02:56.699 --> 00:02:59.699
+de 4 por 1, colocando eles no formato vetor mesmo,
+
+42
+00:02:59.699 --> 00:03:03.000
+só que para poder fazer uma multiplicação matricial, lembrem,
+
+43
+00:03:03.000 --> 00:03:08.500
+eu preciso que as colunas do valor da esquerda sejam idênticas às linhas do valor da direita.
+
+44
+00:03:08.500 --> 00:03:12.199
+Por isso que a gente faz um transposto aqui, a gente inverte esse vetor aqui,
+
+45
+00:03:12.199 --> 00:03:16.500
+faço com que ele seja lateralizado para que eu consiga fazer uma operação
+
+46
+00:03:16.500 --> 00:03:22.500
+e o resultado da multiplicação de um vetor 1 por 4 e um 4 por 1 é um vetor 1 por 1.
+
+47
+00:03:22.500 --> 00:03:28.199
+Esses dois valores aqui têm que bater e o resultado final vai ser linhas por colunas.
+
+48
+00:03:28.199 --> 00:03:30.500
+Então, é simplesmente dessa forma.
+
+49
+00:03:30.500 --> 00:03:32.000
+Então, o que vai acontecer?
+
+50
+00:03:32.000 --> 00:03:35.500
+Se eu for treinar um modelo onde k for igual a 3,
+
+51
+00:03:35.500 --> 00:03:39.199
+se eu tiver 3 classes, aliás,
+
+52
+00:03:39.199 --> 00:03:42.000
+eu vou precisar replicar essa operação,
+
+53
+00:03:42.000 --> 00:03:43.199
+vou só copiar aqui,
+
+54
+00:03:43.199 --> 00:03:47.000
+eu vou precisar replicar essa operação aqui outras duas vezes,
+
+55
+00:03:47.000 --> 00:03:54.000
+porque eu vou precisar de um softmax score 1, softmax score 2 e um softmax score 3 aqui.
+
+56
+00:03:54.000 --> 00:03:57.699
+E o que eu faço depois que eu tenho todos esses softmax score?
+
+57
+00:03:57.699 --> 00:04:00.699
+Eu venho aqui embaixo e calculo a seguinte equação.
+
+58
+00:04:00.699 --> 00:04:07.199
+A probabilidade por classe vai ser o exponencial da pontuação softmax para aquela classe
+
+59
+00:04:07.199 --> 00:04:13.199
+dividido por todos os somatórios de todos os softmax scores associados a esse problema.
+
+60
+00:04:13.199 --> 00:04:17.200
+Então, essa concepção aqui, essa funçãozinha aqui,
+
+61
+00:04:17.200 --> 00:04:19.200
+ela vai ter uma peculiaridade bem interessante,
+
+62
+00:04:19.200 --> 00:04:22.200
+que ela vai fazer com que, no total,
+
+63
+00:04:22.200 --> 00:04:27.700
+ele nunca vai autiputar o somatório dos três valores disso aqui,
+
+64
+00:04:27.700 --> 00:04:29.700
+sempre vai ficar dentro de um,
+
+65
+00:04:29.700 --> 00:04:33.700
+porque eu estou aplicando esse termo aqui embaixo, que é um termo de normalização.
+
+66
+00:04:33.700 --> 00:04:36.700
+Então, eu calculo todos os exponenciais de cada um dos valores,
+
+67
+00:04:36.700 --> 00:04:39.200
+depois eu divido pelo somatório de todos,
+
+68
+00:04:39.200 --> 00:04:41.700
+e todos os valores que antes eram muito grandes,
+
+69
+00:04:41.700 --> 00:04:43.700
+no fim, agora vão ficar no intervalo 0 e 1.
+
+70
+00:04:43.700 --> 00:04:46.200
+E isso é uma característica muito importante
+
+71
+00:04:46.200 --> 00:04:50.200
+para que essa função aqui tenha a cara que a gente quer que ela tenha,
+
+72
+00:04:50.200 --> 00:04:53.200
+que é uma função de distribuição de probabilidade.
+
+73
+00:04:53.200 --> 00:04:56.700
+Então, no fim, a gente pode interpretar esse problema aqui
+
+74
+00:04:56.700 --> 00:04:59.200
+como um problema de análise de probabilidade,
+
+75
+00:04:59.200 --> 00:05:03.200
+de quanto o nosso modelo acha que cada uma dessas instâncias
+
+76
+00:05:03.200 --> 00:05:05.200
+pertence a cada uma dessas classes.
+
+77
+00:05:05.200 --> 00:05:08.200
+Essa é a essência por trás do Softmax Score.
+
+78
+00:05:08.200 --> 00:05:12.200
+Ele, além de ser um modelo de regressão, como a gente já está vendo,
+
+79
+00:05:12.200 --> 00:05:16.200
+ele também vai ser muito utilizado em outros modelos daqui para frente.
+
+80
+00:05:16.200 --> 00:05:19.700
+Então, por isso que é muito importante entender bem esse conceito aqui,
+
+81
+00:05:19.700 --> 00:05:22.700
+e principalmente a forma como ele é treinado,
+
+82
+00:05:22.700 --> 00:05:24.700
+que eu vou apresentar na próxima aula.
+

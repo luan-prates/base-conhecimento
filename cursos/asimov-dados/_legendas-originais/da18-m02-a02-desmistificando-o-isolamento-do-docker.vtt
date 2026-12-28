@@ -1,0 +1,522 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:12.000
+Olá, tudo bem? Muito bem-vindos a nossa aula. E agora nós vamos passar por um processo de desmistificação do isolamento de processos feito pelo docker.
+
+2
+00:00:12.000 --> 00:00:21.000
+A gente vai diferenciar como o docker faz esse isolamento das máquinas virtuais. Então, para isso, vamos acompanhar aqui no terminal.
+
+3
+00:00:21.000 --> 00:00:29.000
+Eu vou usar um comando chamado tail. O que esse comando faz? Ele mostra o final de um arquivo, um arquivo de texto, por exemplo.
+
+4
+00:00:29.000 --> 00:00:37.000
+Mas se você botar o "-f", ele vai seguir o arquivo. Então, toda vez que o arquivo for modificado, ele vai mostrar o conteúdo do arquivo.
+
+5
+00:00:37.000 --> 00:00:47.000
+Então, vamos pegar aqui, por exemplo, o gerenciador de arquivos e criar um arquivo em branco chamado teste.txt, só para você entender o que está acontecendo.
+
+6
+00:00:47.000 --> 00:00:53.000
+E eu vou mandar ele seguir esse arquivo teste.txt. Como o arquivo é vazio, ele não bota nada na tela.
+
+7
+00:00:53.000 --> 00:01:01.000
+Mas eu vou abrir aqui com o editor e botar um hola1 e salvar. Aí ele mostra aqui o conteúdo.
+
+8
+00:01:01.000 --> 00:01:08.000
+Se eu botar hola2, ele mostra novamente o final do arquivo, o final do conteúdo.
+
+9
+00:01:08.000 --> 00:01:17.000
+Então, dessa maneira, ele acompanha como o arquivo vai mudando. Ele é muito usado quando você vai ler logs que estão mudando em tempo real.
+
+10
+00:01:17.000 --> 00:01:25.000
+Mas para que eu preciso disso? Porque se, em vez de eu botar um arquivo de texto comum, eu pegar um arquivo criado pelo kernel do linux,
+
+11
+00:01:25.000 --> 00:01:35.000
+que é o arquivo //dev//null, que basicamente é uma espécie de lixeira do kernel.
+
+12
+00:01:35.000 --> 00:01:42.000
+Esse arquivo, você pode jogar tudo que você quiser nele de conteúdo e aquele conteúdo vai ser esquecido.
+
+13
+00:01:42.000 --> 00:01:45.000
+E se você tentar ler dele, ele nunca retorna nada.
+
+14
+00:01:45.000 --> 00:01:58.000
+Então, se eu fizer tail-f //dev//null, basicamente o comando tail vai ficar congelado, esperando por um texto que nunca vai vir.
+
+15
+00:01:58.000 --> 00:02:06.000
+E por que eu preciso disso? Porque eu vou usar o docker para executar um container e esse container vai ter o comando tail.
+
+16
+00:02:06.000 --> 00:02:10.000
+Eu sei que somente dentro do container esse comando está sendo executado.
+
+17
+00:02:10.000 --> 00:02:21.000
+Porque se eu fizer aqui, por exemplo, abrir uma outra aba e fizer psaux, fizer um grep com tail, para ver que programas tem essa string tail,
+
+18
+00:02:21.000 --> 00:02:26.000
+somente o único processo que está rodando o tail mesmo é esse daqui.
+
+19
+00:02:26.000 --> 00:02:30.000
+E o outro tem um grep, porque o grep precisou dessa string tail.
+
+20
+00:02:30.000 --> 00:02:34.000
+Mas o programa mesmo, o tail, só está sendo executado um, na minha máquina toda.
+
+21
+00:02:34.000 --> 00:02:40.000
+Então, assim, eu pego um programa bem específico que está fazendo uma coisa bem específica, inútil,
+
+22
+00:02:40.000 --> 00:02:49.000
+somente para a gente ter uma marcação, para investigar como é que o docker engana, usando o kernel do Linux,
+
+23
+00:02:49.000 --> 00:02:53.000
+um processo para que haja essa história do isolamento.
+
+24
+00:02:53.000 --> 00:02:55.000
+Então, vamos ver isso funcionando.
+
+25
+00:02:55.000 --> 00:02:57.000
+Vamos dar o CTRL-C.
+
+26
+00:02:57.000 --> 00:03:01.000
+A primeira coisa que eu vou fazer é nomear essas abas aqui.
+
+27
+00:03:01.000 --> 00:03:03.000
+A primeira eu vou chamar de docker.
+
+28
+00:03:03.000 --> 00:03:05.000
+É onde eu vou colocar o comando docker.
+
+29
+00:03:05.000 --> 00:03:09.000
+Essa aqui eu vou chamar de container.
+
+30
+00:03:09.000 --> 00:03:12.000
+Que é onde eu vou explorar melhor o container.
+
+31
+00:03:12.000 --> 00:03:13.000
+Vou limpar aqui a tela.
+
+32
+00:03:13.000 --> 00:03:17.000
+E a próxima aba eu vou chamar de host nesse nosso experimento.
+
+33
+00:03:17.000 --> 00:03:23.000
+Que é a aba onde eu vou botar comandos que não estão dentro do container.
+
+34
+00:03:23.000 --> 00:03:26.000
+Estão dentro da minha máquina Daniel VirtualBox.
+
+35
+00:03:26.000 --> 00:03:31.000
+Então, eu vou executar o docker com o comando docker run
+
+36
+00:03:33.000 --> 00:03:36.000
+menos D e T.
+
+37
+00:03:37.000 --> 00:03:45.000
+D é para ele rodar em modo D-attached, para que ele vá em background, executar em background.
+
+38
+00:03:45.000 --> 00:03:52.000
+O I é que ele possibilita ser executado de forma interativa com o comando exec.
+
+39
+00:03:52.000 --> 00:03:54.000
+E o T é para reservar um terminal.
+
+40
+00:03:54.000 --> 00:03:55.000
+Então, vamos lá.
+
+41
+00:03:55.000 --> 00:03:59.000
+Docker run, D-I-T, umbuto, a imagem umbuto.
+
+42
+00:03:59.000 --> 00:04:01.000
+Que eu vou dar um nome para ela.
+
+43
+00:04:03.000 --> 00:04:09.000
+Quando ela criar essa imagem de umbuto, quando ela criar o container, eu vou chamar de teste PID.
+
+44
+00:04:09.000 --> 00:04:15.000
+E o processo que ela vai rodar, essa imagem quando ela virar um container, em tempo de execução,
+
+45
+00:04:15.000 --> 00:04:22.000
+ela vai rodar o comando tail, menos F, barra dev, barra nu.
+
+46
+00:04:23.000 --> 00:04:27.000
+Que era o comando que eu disse, que ele vai ficar parado, só não vai fazer nada.
+
+47
+00:04:28.000 --> 00:04:35.000
+Então, ele está baixando as imagens, a imagem, desculpe, e as camadas, todas, que não foram baixadas ainda.
+
+48
+00:04:35.000 --> 00:04:39.000
+Parece que eu errei pessoal, então eu vou botar aqui esse name antes.
+
+49
+00:04:40.000 --> 00:04:42.000
+Está no lugar errado, é bem aqui.
+
+50
+00:04:42.000 --> 00:04:48.000
+Menos, menos name, teste, traço PID.
+
+51
+00:04:48.000 --> 00:04:49.000
+E depois a imagem.
+
+52
+00:04:50.000 --> 00:04:52.000
+E finalmente o comando.
+
+53
+00:04:52.000 --> 00:05:00.000
+Então se a gente fizer docker ps, a gente vai ver que tem um container que usou a imagem do umbuto.
+
+54
+00:05:01.000 --> 00:05:05.000
+E está executando esse comando a 4 segundos.
+
+55
+00:05:06.000 --> 00:05:09.000
+Ele está funcionando a 4 segundos e não parou ainda.
+
+56
+00:05:09.000 --> 00:05:15.000
+Beleza, então a gente conseguiu executar, ele está executando em background por causa do menos D.
+
+57
+00:05:16.000 --> 00:05:19.000
+Ok, agora vamos entrar dentro do container.
+
+58
+00:05:19.000 --> 00:05:27.000
+Para entrar dentro do container, a gente vai fazer o docker exec, menos I de interativo e um terminal.
+
+59
+00:05:27.000 --> 00:05:32.000
+O nome do container que a gente deu, que é teste, traço PID.
+
+60
+00:05:33.000 --> 00:05:36.000
+E o comando que a gente quer que execute dentro do container.
+
+61
+00:05:36.000 --> 00:05:41.000
+Veja bem, antes da gente terminar, quando eu criei o container a partir da imagem do umbuto,
+
+62
+00:05:41.000 --> 00:05:47.000
+eu disse que ele executasse o comando tail menos F barra dev barra nu.
+
+63
+00:05:47.000 --> 00:05:51.000
+Isso significa que só tem esse processo rodando dentro do container.
+
+64
+00:05:51.000 --> 00:05:57.000
+Quando eu fizer aqui o exec e escolher o comando que eu quero que execute dentro do container,
+
+65
+00:05:57.000 --> 00:06:00.000
+a gente vai ter mais de um agora comando executando dentro do container.
+
+66
+00:06:00.000 --> 00:06:07.000
+Então esse comando que eu vou escolher vai ser o bash, porque eu quero investigar o que está acontecendo dentro do container.
+
+67
+00:06:08.000 --> 00:06:10.000
+Ok, então eu estou dentro do container.
+
+68
+00:06:10.000 --> 00:06:15.000
+Nós estamos aqui, até mudou o prompt, mudou para um prompt com hashtag.
+
+69
+00:06:15.000 --> 00:06:20.000
+Diferente do que tinha antes, quando termina em dólar, esse sinal do dólar, é um usuário comum.
+
+70
+00:06:20.000 --> 00:06:24.000
+E quando termina com hashtag no Linux, significa super usuário.
+
+71
+00:06:24.000 --> 00:06:27.000
+Então a gente está rodando como root nesse container.
+
+72
+00:06:27.000 --> 00:06:32.000
+Termina com 26, o mesmo número que tem aqui, que é o ID do container.
+
+73
+00:06:32.000 --> 00:06:38.000
+Então eu vou investigar quais processos eu consigo enxergar aqui dentro do container.
+
+74
+00:06:38.000 --> 00:06:46.000
+Então eu vou botar ps aux e eu consigo enxergar dentro do container três processos.
+
+75
+00:06:46.000 --> 00:06:53.000
+O tail, que a gente já esperava, porque o container foi criado para isolar esse processo.
+
+76
+00:06:53.000 --> 00:07:01.000
+O bash, como eu disse, quando fiz o docker exec, eu entrei no container e pedi para ele executar esse comando.
+
+77
+00:07:01.000 --> 00:07:03.000
+E o ps, porque eu acabei de dar esse comando.
+
+78
+00:07:03.000 --> 00:07:07.000
+Então quando eu estou executando o comando ps, ele se acha aqui também.
+
+79
+00:07:07.000 --> 00:07:13.000
+O que é interessante aqui é o PID. O que é o PID?
+
+80
+00:07:13.000 --> 00:07:16.000
+É a identidade de um processo.
+
+81
+00:07:16.000 --> 00:07:20.000
+É um número único para um processo.
+
+82
+00:07:20.000 --> 00:07:22.000
+Você identifica os processos por número.
+
+83
+00:07:22.000 --> 00:07:28.000
+Então o bash é 7, o ps é 15 e o tail é 1.
+
+84
+00:07:28.000 --> 00:07:38.000
+Só que se você for no host, que é fora do container, e você fizer ps1 para ver qual é o processo número 1 no host.
+
+85
+00:07:38.000 --> 00:07:44.000
+Ele vai dizer que é outro processo. É um tal de barra sbin init.
+
+86
+00:07:44.000 --> 00:07:49.000
+E dentro do container, se você fizer ps1, ele vai dizer que é o tail.
+
+87
+00:07:49.000 --> 00:07:57.000
+Então a gente já está vendo aí que existe uma visão diferente do processo 1 dentro do container e fora do container.
+
+88
+00:07:58.000 --> 00:08:00.000
+Por que existe essa diferença?
+
+89
+00:08:00.000 --> 00:08:02.000
+Primeiro lugar, por que existe essa diferença?
+
+90
+00:08:02.000 --> 00:08:09.000
+Porque dentro do container, ele está usando um espaço de nomes, um namespace, PID.
+
+91
+00:08:09.000 --> 00:08:13.000
+Um espaço de nomes PID que isola esses processos.
+
+92
+00:08:13.000 --> 00:08:21.000
+De forma que dentro do container, o tail pensa que ele é o primeiro processo a ser executado na máquina.
+
+93
+00:08:21.000 --> 00:08:22.000
+Só que ele não é.
+
+94
+00:08:23.000 --> 00:08:32.000
+Como a gente vai ver aqui fora, no host, se eu fizer ps aux e pedir para o grep filtrar para mim o tal do tail.
+
+95
+00:08:32.000 --> 00:08:38.000
+O tail, na verdade, no host, o processo dele é 5288.
+
+96
+00:08:38.000 --> 00:08:44.000
+Na sua máquina pode dar diferente esse número, o 5288, porque depende do que está executando na sua máquina.
+
+97
+00:08:44.000 --> 00:08:47.000
+Aí cada processo pega um número e é só dele.
+
+98
+00:08:47.000 --> 00:08:52.000
+E aí depois, outro processo executa, é só dele, aquele número.
+
+99
+00:08:52.000 --> 00:09:00.000
+Então em execuções diferentes que você fizer, você reiniciar a máquina, abrir algumas coisas diferentes, o número pode dar diferente.
+
+100
+00:09:00.000 --> 00:09:07.000
+Mas o que importa é que dentro do container, o tail é 1 e fora ele é 5288.
+
+101
+00:09:07.000 --> 00:09:15.000
+Isso significa que o kernel do Linux está usando o namespace para isolar o que está dentro do container,
+
+102
+00:09:15.000 --> 00:09:18.000
+para que ele não consiga ver os processos que estão fora.
+
+103
+00:09:18.000 --> 00:09:27.000
+Ele só via, até então, dentro do container, um processo com PID1, que era o tail.
+
+104
+00:09:27.000 --> 00:09:32.000
+E depois apareceu o bash e o ps, porque eu dei esses comandos aqui dentro do container.
+
+105
+00:09:32.000 --> 00:09:39.000
+Então realmente há um isolamento, mas esse isolamento só é possível por causa do namespace, que a gente estudou nas aulas passadas.
+
+106
+00:09:39.000 --> 00:09:51.000
+Legal. Agora, quem executa esse container deve ter uma árvore de processos, porque um processo cria o outro que cria o outro.
+
+107
+00:09:51.000 --> 00:09:53.000
+Como é que isso acontece?
+
+108
+00:09:53.000 --> 00:10:00.000
+Bom, fora no host, por exemplo, o PID1 a gente já viu, que é...
+
+109
+00:10:00.000 --> 00:10:12.000
+Se eu fizer um ls menos l desse cara, eu não sei se eu vou conseguir fazer esse ansudo, eu acho que não, vamos ver se eu preciso de permissão para isso, não, não preciso.
+
+110
+00:10:12.000 --> 00:10:22.000
+Você vai ver que ele é na verdade um link simbólico, tem um l aqui no começo, tá? Se você não lembra disso, dá uma olhadinha no curso de linux que a gente tem na trilha de engenharia de dados.
+
+111
+00:10:22.000 --> 00:10:36.000
+Então, menos l significa que, na verdade, isso aqui é um link simbólico, aponta para esse arquivo aqui. Esse arquivo aqui é o systemd. O systemd é responsável por iniciar todos os processos que estão na sua máquina.
+
+112
+00:10:36.000 --> 00:11:00.000
+Por exemplo, se você fizer ps3 menos p1, ou seja, a árvore para o processo 1 no host, você vai ver uma árvore de processos, em que todos os processos são filhos do processo 1. O systemd é o processo 1 e ele inicia vários outros processos que iniciam outros processos que iniciam outros processos e por aí vai.
+
+113
+00:11:01.000 --> 00:11:18.000
+Interessante que, se você for investigando essa árvore de processos, você acaba batendo aqui no tail. Ele apareceu, aquele processo 5288, e ele é iniciado por um tal de container xin, de número 5266. O que é esse container xin?
+
+114
+00:11:18.000 --> 00:11:42.000
+Esse é um processo responsável por fazer uma espécie de ponte entre o docker e o que está dentro do container. Então, ele inicia esses processos que estão dentro do container. Então, esse processo nosso bash, que eu iniciei usando o docker exec, e o tail estão dentro do container iniciado pelo container xin 5266.
+
+115
+00:11:42.000 --> 00:12:04.000
+Tem outros processos aqui que eu não faço ideia do que eles são, terei que investigar cada um, mas o que interessa para a gente é o tail. Então, se eu fizer, por exemplo, uma árvore com 5266, ps3 menos p5266, vai mostrar só a parte da árvore que nos interessa.
+
+116
+00:12:04.000 --> 00:12:28.000
+Como é que eu poderia ter achado isso daí? Eu poderia ter achado de outras formas. Por exemplo, com pgrep container de xin. Aí, ele ia mostrar um processo que tivesse um container de xin rodando. Só tem um, então fica mais fácil, porque só tem um número.
+
+117
+00:12:28.000 --> 00:12:45.000
+Mas, se você tiver dois containers rodando, então pode aparecer dois números para você. Então, vai aparecer dois containers e com suas árvores. Aí, eu posso fazer o ps3 novamente com o 5266 e ver que o 5266 está executando o meu comando tail.
+
+118
+00:12:45.000 --> 00:13:03.000
+Qual é a outra maneira? Fazer docker top. Top não é stop. Stop é para parar o container. Docker top. Ah, tem que botar o nome do container. Então, teste PID. E apareceu aqui.
+
+119
+00:13:03.000 --> 00:13:28.000
+Dentro desse container, teste PID, tem o nosso tail executando com o processo 5288 e o bash executando com 5448. Lembre-se, PID. O que é PPID? É o processo parente, o processo que eu criou.
+
+120
+00:13:28.000 --> 00:13:39.000
+No caso, 5266, que é container de xin 5266. Então, basicamente, o que o docker top está fazendo, ele está facilitando a sua vida criando os namespaces para você.
+
+121
+00:13:39.000 --> 00:13:54.000
+Então, ao invés de você fazer como aquele experimento de criar um namespace, pedir para esse namespace executar um comando e tal. Não, o docker top está fazendo tudo isso para você. Então, ele tem um namespace que está sendo aproveitado. Ele tem outros, tem um cgroup também.
+
+122
+00:13:54.000 --> 00:14:09.000
+Mas, ele tem um namespace que está isolando processos. E o processo que está criando processos dentro do container é esse cara aqui. Container xin com o número 5266. Ele criou o nosso tail e criou o bash quando eu fiz o exec.
+
+123
+00:14:09.000 --> 00:14:25.000
+Então, aí fica você entendendo que o mesmo número de processo, que é o processo 1, dentro do container significa uma coisa, que é o tail, e fora do container significa outra, que é o systemd, que é o primeiro processo que é executado quando o Linux inicia.
+
+124
+00:14:25.000 --> 00:14:50.000
+Quando o Linux inicia, ele executa primeiro o systemd, que gerencia toda a árvore de processos, todos os programas que estão rodando na sua máquina. No caso, no lubuto, ou variação com o lubuto. Tem outros equivalentes ao systemd em outros sistemas, mas não vem ao caso aqui na nossa aula. Outras maneiras de executar. Tem o init, tem outros parecidos com o systemd.
+
+125
+00:14:50.000 --> 00:15:06.000
+Então, você veja que docker faz todo esse trabalho para você de forma bem transparente, bem tranquila, e você consegue isolar o processo. O processo não tem ideia do que está acontecendo com outros fora do container.
+
+126
+00:15:06.000 --> 00:15:24.000
+Então, para ele, só existe ele como processo dentro daquele container, não tem mais ninguém, ele não consegue enxergar mais nada fora. Mas quem está fora, no host, como a gente está agora na aba do host, a gente consegue enxergar tudo o que está acontecendo dentro do container, ver todos os processos que estão lá.
+
+127
+00:15:24.000 --> 00:15:42.000
+Isso porque o container e o host estão na mesma máquina compartilhando o mesmo kernel, ao contrário de uma máquina virtual. Numa máquina virtual, se eu tentar, fora da máquina virtual, ver qual o processo que está executando dentro, eu não consigo. Há um isolamento.
+
+128
+00:15:42.000 --> 00:16:03.000
+Eu vou ter que usar algum tipo de mecanismo especial para ver processos dentro da máquina virtual, porque é um isolamento completo. E a máquina virtual roda todo o sistema operacional dentro dela com vários processos. E o container, antes de eu fazer o exec, ele só tinha um tail, só um comando, e por isso o container é muito mais leve.
+
+129
+00:16:03.000 --> 00:16:27.000
+É claro que tem um preço a se pagar. O container é mais inseguro comparado com a máquina virtual. Isso aí é fato. Existe maneira de um processo dentro do container escapar dele. Mas como você vai instalar de fontes seguras, as imagens que você instala, você não vai ter nenhum problema.
+
+130
+00:16:27.000 --> 00:16:33.000
+Até a próxima aula, onde vamos aprender muito mais e nos aprofundar muito mais sobre o Docker. Tchau, tchau.
+

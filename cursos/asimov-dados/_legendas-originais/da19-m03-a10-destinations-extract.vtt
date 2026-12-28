@@ -1,0 +1,178 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.320
+Olá, muito bem-vindos novamente a nossa aula. O que nós vamos fazer agora é a parte de
+
+2
+00:00:04.320 --> 00:00:11.520
+Destinations, então vamos correr aqui logo para criar o arquivo destinations.py e vamos
+
+3
+00:00:11.520 --> 00:00:17.160
+começar com a parte da DAG, então vamos importar a classe DAG, nada muito diferente
+
+4
+00:00:17.160 --> 00:00:22.400
+do que a gente tinha antes, só mudamos aqui o nome da DAG e vamos começar com a parte
+
+5
+00:00:22.400 --> 00:00:29.440
+de criar a tabela. Não diferente do que a gente tinha para os outros dois endpoints,
+
+6
+00:00:29.440 --> 00:00:34.599
+você vai precisar desse operador sql, vai precisar do nome da task, o banco de dados
+
+7
+00:00:34.599 --> 00:00:39.840
+e um arquivo sql. Então vamos pegar isso aqui, criar logo o arquivo sql, esse código
+
+8
+00:00:39.840 --> 00:00:45.759
+segue o que está lá no aeroporto de skipool, tem algum nome, país, cidade, iata, veja só
+
+9
+00:00:45.759 --> 00:00:53.279
+se o iata é maiúsculo. Então aqui no aeroporto de skipool a gente consegue ver que o esquema
+
+10
+00:00:53.279 --> 00:00:58.820
+é cidade, país, iata e um tal de public name. A gente vai fazer uma transformação e pegar
+
+11
+00:00:58.820 --> 00:01:04.580
+só a parte em inglês e chamar de name, como a gente fez lá no ETL básico. Então salvo aqui
+
+12
+00:01:04.580 --> 00:01:11.260
+e vamos em destinations somente importar esse operador, importado o operador vamos importar
+
+13
+00:01:11.260 --> 00:01:17.260
+essa DAG dentro do Airflow, ok, parece que não tem nenhum problema, então no Airflow
+
+14
+00:01:17.260 --> 00:01:22.139
+vamos procurar por destinations, está aqui, eu já tinha feito algumas execuções em
+
+15
+00:01:22.139 --> 00:01:28.019
+algum outro momento com essa DAG, então vamos executar agora, mas eu sei que não tem a
+
+16
+00:01:28.019 --> 00:01:33.419
+tabela que eu apaguei em algum momento, vamos verificar aqui, a tabela não tem, só tem
+
+17
+00:01:33.419 --> 00:01:39.980
+aircraft types e airlines, vamos executar, ela deve criar a tabela né, executou normalmente
+
+18
+00:01:39.980 --> 00:01:45.779
+e agora vamos atualizar e apareceu a tabela destinations, tá ok. Então criada a tabela
+
+19
+00:01:45.779 --> 00:01:51.980
+agora nós podemos fazer a parte de extração dos dados, a parte de extração dos dados
+
+20
+00:01:51.980 --> 00:01:56.019
+é muito parecido com o que a gente tinha antes tá, então fica um pouco repetido,
+
+21
+00:01:56.019 --> 00:02:00.739
+por isso que eu estou colando o código, a gente vai passar os dias e dias digitando.
+
+22
+00:02:00.739 --> 00:02:07.459
+Então basicamente é um operador HTTP Operator, a testa de extract, a conexão com o API do
+
+23
+00:02:07.459 --> 00:02:12.339
+aeroporto Skipool, o endpoint é destinations, o método GET, o método de paginação e
+
+24
+00:02:12.339 --> 00:02:18.660
+eu quero logar os resultados para ver lá dentro do Airflow, nos logs. Vamos fazer as
+
+25
+00:02:18.660 --> 00:02:23.419
+importações primeiro do HTTP Operator, as importações que a gente já fez mil vezes
+
+26
+00:02:23.419 --> 00:02:27.779
+né, então está aqui a importação do HTTP Operator e vamos fazer a importação
+
+27
+00:02:27.779 --> 00:02:33.059
+do next page, parecido com o que tinha aqui em airlines, então ad airlines, então vou
+
+28
+00:02:33.059 --> 00:02:42.660
+copiar daqui, tem que ser depois do sys né, então colando aqui né, só falta importar
+
+29
+00:02:42.660 --> 00:02:50.899
+o sys e os, ok, tendo feito isso nós já podemos importar para dentro do Airflow a
+
+30
+00:02:50.899 --> 00:02:57.100
+DAG com Airflow DAG Reset Airlines, vamos lá no Airflow, apareceu o extract né, vamos
+
+31
+00:02:57.100 --> 00:03:01.860
+executar, ah, tá faltando uma ligação ó, você vê que no desenho não tem ligação
+
+32
+00:03:01.860 --> 00:03:11.220
+né, vamos aqui de novo e colocar create table e aí eu vou executar depois o extract, aí
+
+33
+00:03:11.220 --> 00:03:16.419
+sim, quando não tem nenhuma né, ele pega a primeira task que ele vê e executa, mas
+
+34
+00:03:16.419 --> 00:03:21.740
+a partir de duas eu tenho que colocar a relação entre elas, para poder dar sequência né,
+
+35
+00:03:21.740 --> 00:03:28.580
+o fluxo da DAG, então reimportando, vamos lá no Airflow e recarregar isso aqui, dar
+
+36
+00:03:28.580 --> 00:03:34.179
+uma atualização na página, vai aparecer agora a linha dizendo que elas se conectam,
+
+37
+00:03:34.179 --> 00:03:39.539
+essas tasks, vamos executar, a gente já criou a tabela, então ela vai, passa rápido e
+
+38
+00:03:39.539 --> 00:03:46.740
+agora a parte de extração, vamos ver o log, não aqui, dentro da task, tá extraindo
+
+39
+00:03:46.740 --> 00:03:51.660
+as páginas, vai demorar um pouquinho só, bom, como você pode observar ó, ele demorou
+
+40
+00:03:51.660 --> 00:04:00.139
+um bocado tá, para terminar o extract, mas eu tenho aqui 480 alguma coisa, páginas,
+
+41
+00:04:00.139 --> 00:04:07.899
+bastante coisa, vamos ver aqui no Xcom, Return Valley, tá ok, tá aqui 487 itens tá, então
+
+42
+00:04:07.899 --> 00:04:13.220
+a gente fica por aqui, na próxima aula vamos fazer a parte de transformação desses dados
+
+43
+00:04:13.220 --> 00:04:17.700
+e salvar os dados finalmente na base de dados, no post que eles querem, então até a próxima
+
+44
+00:04:17.700 --> 00:04:18.339
+aula, tchau tchau.
+

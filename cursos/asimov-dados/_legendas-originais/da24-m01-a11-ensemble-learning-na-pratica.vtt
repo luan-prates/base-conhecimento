@@ -1,0 +1,434 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:11.500
+Eu vou mostrar para vocês como é que a gente pode usar essa técnica usando as bibliotecas do Scikit Learn para construir modelos mais complexos baseados no que a gente chama de Weak Learners, que são pequenos modelos mais fracos.
+
+2
+00:00:11.500 --> 00:00:29.500
+Aqui eu vou utilizar um conjunto de dados novo, que é o Load Breast Cancer, que é o câncer de pulmão. São conjuntos de dados que têm diversas informações físicas sobre tumores, diversos tumores e a gente usa esse conjunto de dados para prever se, baseado naquelas informações dos tumores, a gente consegue prever se ele é maligno ou benigno.
+
+3
+00:00:30.000 --> 00:00:41.000
+Então, nesse conjunto de dados eu pegaria aqui o meu data. A gente tem, bom, muitos dados. É um conjunto de dados com 569 tumores diferentes, com 30 parâmetros.
+
+4
+00:00:41.000 --> 00:00:49.000
+Se eu vim aqui usar a mesma chave que eu usei anteriormente, procurar o Kiss, eu vou ver aqui o Feature Names.
+
+5
+00:00:49.500 --> 00:00:54.500
+Então, eu poderia pegar aqui o Breast Cancer. Vamos passar o Feature Names.
+
+6
+00:00:54.500 --> 00:01:03.500
+Então, tem todas as descrições de cada uma dessas informações. Tem várias informações técnicas que eu, sinceramente, nem saberia dizer para vocês.
+
+7
+00:01:03.500 --> 00:01:14.500
+Então, acho que é a média do raio do tumor. Tem alguma informação de textura, perímetro, área, alguma informação de rugosidade, eu acho, compactness, concavidade.
+
+8
+00:01:15.000 --> 00:01:21.000
+Enfim, tem uma série de especificações dele. Pior, perímetro, compactness também.
+
+9
+00:01:21.000 --> 00:01:29.000
+Então, são informações mais para a área médica. Talvez você for médico ou conheça alguma coisa do tipo, essas informações vão fazer sentido para você.
+
+10
+00:01:29.000 --> 00:01:38.000
+Mas o mais legal do Machine Learning é que não necessariamente a gente precisa conhecer esses dados para conseguir criar modelos que saibam dizer se o tumor é maligno ou benigno.
+
+11
+00:01:38.000 --> 00:01:45.000
+Então, nesse nosso conjunto de dados, é um conjunto de dados real, a gente tem todas essas informações aqui de todos os tumores.
+
+12
+00:01:45.000 --> 00:01:49.000
+Vamos pegar aqui um tumor, por exemplo. Vou pegar o valor zero.
+
+13
+00:01:49.000 --> 00:01:56.500
+Eu tenho vários números que correspondem a cada uma dessas informações aqui e eu também tenho o target para saber o que ele foi.
+
+14
+00:01:56.500 --> 00:02:03.500
+Então, nesse caso, a gente tem vários zeros e uns aqui e eu poderia ver o que é os nomes.
+
+15
+00:02:03.500 --> 00:02:05.500
+Eu acho que é verdadeiro ou falso, vamos ver.
+
+16
+00:02:07.500 --> 00:02:10.500
+Target name, isso aqui é breast cancer.
+
+17
+00:02:11.500 --> 00:02:15.000
+Eu tenho maligno e benigno. Então, zero é para maligno, um para benigno.
+
+18
+00:02:15.000 --> 00:02:19.000
+Então, vamos lá. Vamos começar trabalhando com esse conjunto de dados.
+
+19
+00:02:19.000 --> 00:02:24.000
+Eu vou fazer o que eu sempre faço aqui nesse caso, que é determinar a variável X.
+
+20
+00:02:24.000 --> 00:02:30.000
+Nesse caso, eu vou começar pegando dois parâmetros só, para ficar mais fácil da gente avaliar.
+
+21
+00:02:30.000 --> 00:02:34.500
+Eu vou pegar o 0, 1, 2, 3, min área e o min smoothness.
+
+22
+00:02:34.500 --> 00:02:39.000
+E vamos pegar o nosso Y aqui, como sempre. Então, ele vai ser o target.
+
+23
+00:02:40.000 --> 00:02:53.000
+Dentro do scikit-learn, eu vou importar scikit-learn.modelSelection, import trainTestSplit,
+
+24
+00:02:53.000 --> 00:02:57.000
+que é a função que já faz o corte para a gente do X e do Y.
+
+25
+00:02:57.000 --> 00:03:03.000
+E eu vou botar aquele mesmo código de sempre, que é o XTrain, XTest, YTrain, YTest,
+
+26
+00:03:03.000 --> 00:03:08.000
+igual ao trainTestSplit, passar o X e o Y, e eu vou quebrar em dados de 30%.
+
+27
+00:03:08.000 --> 00:03:14.000
+Então, já tenho aqui os nossos dados organizados, no mesmo formato que a gente sempre utiliza,
+
+28
+00:03:14.000 --> 00:03:15.000
+e o Y na mão.
+
+29
+00:03:15.000 --> 00:03:20.000
+Agora, eu vou começar a construir três modelos que aprendam com esse conjunto de dados
+
+30
+00:03:20.000 --> 00:03:24.000
+e um outro modelo que vai ser a junção desses três modelos juntos
+
+31
+00:03:24.000 --> 00:03:27.000
+e a decisão desse modelo final, que é o modelo mais inteligente,
+
+32
+00:03:27.000 --> 00:03:30.000
+vai ser dada pela opinião da maioria desses três pequenos valores.
+
+33
+00:03:30.000 --> 00:03:35.000
+E vamos medir como é que está a performance desse modelo comparado com esses outros três.
+
+34
+00:03:35.000 --> 00:03:39.000
+Então, dentro do scikit-learn, eu vou copiar aqui, porque eu vou importar várias vezes,
+
+35
+00:03:39.000 --> 00:03:44.000
+eu vou começar importando o decisionTreeClassifier,
+
+36
+00:03:45.000 --> 00:03:51.000
+depois eu vou importar dentro do ensemble o que a gente chama de o votingClassifier,
+
+37
+00:03:52.000 --> 00:03:57.000
+que seria um classificador que vai ser a junção de múltiplos modelos.
+
+38
+00:03:57.000 --> 00:04:00.000
+Essa vai ser a classe nova que eu estou apresentando para vocês,
+
+39
+00:04:00.000 --> 00:04:02.000
+que usa o conceito de ensemble learning.
+
+40
+00:04:02.000 --> 00:04:05.000
+Vou importar também a nossa já conhecida regressão logística,
+
+41
+00:04:05.000 --> 00:04:09.000
+dentro de LinearModelImportLogisticRegression,
+
+42
+00:04:11.000 --> 00:04:16.000
+e eu vou importar um modelinho novo, que é a chamada SVM,
+
+43
+00:04:16.000 --> 00:04:18.000
+e eu vou importar o SVC.
+
+44
+00:04:18.000 --> 00:04:21.000
+Eu não entrei muito em detalhes disso,
+
+45
+00:04:21.000 --> 00:04:26.000
+é um modelo que outros cursos na internet falam muito sobre support vector machines,
+
+46
+00:04:26.000 --> 00:04:29.000
+eu particularmente não sou muito fã, nunca utilizei muito,
+
+47
+00:04:29.000 --> 00:04:33.000
+eu acho que tem outros modelos mais simples que conseguem ter resultados muito melhores,
+
+48
+00:04:33.000 --> 00:04:37.000
+com muito menos complexidade do que esse modelo aqui em si,
+
+49
+00:04:37.000 --> 00:04:43.000
+mas eu vou usar para você só por fins de mostrar como se comportam todos esses modelos aqui juntos,
+
+50
+00:04:43.000 --> 00:04:47.000
+e a lógica de treinar um support vector machine é muito semelhante
+
+51
+00:04:47.000 --> 00:04:48.000
+a que tem todos os outros modelos.
+
+52
+00:04:48.000 --> 00:04:51.000
+Então, eu vou começar instanciando cada um deles,
+
+53
+00:04:51.000 --> 00:04:54.000
+eu vou chamar aqui a minha tri CLF de classifier,
+
+54
+00:04:54.000 --> 00:04:56.000
+como sendo DecisionTreeClassifier,
+
+55
+00:04:56.000 --> 00:05:03.000
+vou vir aqui e o meu logistic regression como LRCLF,
+
+56
+00:05:05.000 --> 00:05:11.000
+a minha support vector machine vai ser SVMCLF, vai ser SVC,
+
+57
+00:05:11.000 --> 00:05:14.000
+e por fim, eu vou criar o meu voting CLF,
+
+58
+00:05:14.000 --> 00:05:17.000
+como sendo o VotingClassifier,
+
+59
+00:05:17.000 --> 00:05:20.000
+e aqui eu preciso passar dados para ele,
+
+60
+00:05:20.000 --> 00:05:24.000
+para ele entender como é feito esse processo de votação interna.
+
+61
+00:05:24.000 --> 00:05:31.000
+Então, eu vou usar o atributo estimator dele,
+
+62
+00:05:31.000 --> 00:05:38.000
+e ele pede uma lista de tuplas contendo o nome e a instância do classificador que ele vai utilizar.
+
+63
+00:05:38.000 --> 00:05:41.000
+Então, aqui eu vou passar uma string LR,
+
+64
+00:05:41.000 --> 00:05:45.000
+eu vou passar esse logistic regression classifier para ele,
+
+65
+00:05:47.000 --> 00:05:49.000
+vou copiar outras três vezes,
+
+66
+00:05:49.000 --> 00:05:54.000
+eu vou passar aqui tree, como sendo a nossa árvore,
+
+67
+00:05:59.000 --> 00:06:03.000
+e aqui SVM, como sendo o nosso support vector machine.
+
+68
+00:06:06.000 --> 00:06:09.000
+E a última coisa, eu vou dizer que o processo de votação é RAR,
+
+69
+00:06:09.000 --> 00:06:12.000
+significa que é a maioria dos votos.
+
+70
+00:06:15.000 --> 00:06:20.000
+E por fim, eu vou pegar o nosso voting estimator e vou pedir para ele treinar nos dados de treino.
+
+71
+00:06:24.000 --> 00:06:27.000
+Aqui faltou um S, é estimators,
+
+72
+00:06:27.000 --> 00:06:31.000
+e aqui eu acabei errando, coloquei SVC aqui, é a instância da classe que eu quero.
+
+73
+00:06:32.000 --> 00:06:34.000
+E por fim, ele treinou.
+
+74
+00:06:36.000 --> 00:06:38.000
+E o que eu vou fazer agora?
+
+75
+00:06:38.000 --> 00:06:41.000
+Esse é o modelo treinado, esse é o passo a passo,
+
+76
+00:06:41.000 --> 00:06:45.000
+ele só precisa desse passo a mais para a gente colocar quantos estimadores a gente quiser.
+
+77
+00:06:45.000 --> 00:06:50.000
+Vocês podem ficar à vontade que, à medida que forem aprendendo outros modelos diferentes,
+
+78
+00:06:50.000 --> 00:06:52.000
+ou mesmo criando os modelos de vocês na mão,
+
+79
+00:06:52.000 --> 00:06:56.000
+vocês podem criar modelos novos de votação, como esse,
+
+80
+00:06:56.000 --> 00:07:00.000
+usando esse princípio do Ensemble, para criar modelos dessa forma.
+
+81
+00:07:00.000 --> 00:07:03.000
+A única coisa que a gente precisa fazer é passar esses estimators aqui
+
+82
+00:07:03.000 --> 00:07:05.000
+com todos os modelos que seriam estimados.
+
+83
+00:07:05.000 --> 00:07:09.000
+E aqui no fim, eu vou só colocar um códigozinho bem simples,
+
+84
+00:07:09.000 --> 00:07:14.000
+que vai treinar um a um esses modelos e comparar com a performance desse nosso novo modelo.
+
+85
+00:07:15.000 --> 00:07:19.000
+Então, para isso, eu vim aqui, usei scikit-learn.metrics import accuracy score,
+
+86
+00:07:19.000 --> 00:07:22.000
+para a gente medir a acuracia desses modelos.
+
+87
+00:07:25.000 --> 00:07:27.000
+E aqui só faltou o LR.
+
+88
+00:07:27.000 --> 00:07:31.000
+Então, vou fazer o seguinte, para cada classifier dentro desse intervalo aqui,
+
+89
+00:07:31.000 --> 00:07:34.000
+LR underline CLF, que seria essa primeira classe,
+
+90
+00:07:34.000 --> 00:07:38.000
+depois o modelo de árvore, depois o modelo de support vector machine,
+
+91
+00:07:38.000 --> 00:07:40.000
+e por último o nosso classificador,
+
+92
+00:07:40.000 --> 00:07:43.000
+eu vou treinar esses valores, pegar o valor predito,
+
+93
+00:07:43.000 --> 00:07:47.000
+e eu vou printar a accuracy score de cada um desses valores
+
+94
+00:07:47.000 --> 00:07:50.000
+contra os dados de treino e os valores preditos.
+
+95
+00:07:50.000 --> 00:07:53.000
+Então, reparem aqui, que nesse caso específico,
+
+96
+00:07:53.000 --> 00:07:56.000
+treinando três desses modelos,
+
+97
+00:07:56.000 --> 00:08:03.000
+a gente teve uma precisão de 88% no modelo de classificação por votação,
+
+98
+00:08:03.000 --> 00:08:06.000
+o SVC teve uma participação muito semelhante,
+
+99
+00:08:06.000 --> 00:08:08.000
+teve uma performance muito semelhante,
+
+100
+00:08:08.000 --> 00:08:10.000
+e os outros dois modelos ficaram abaixo.
+
+101
+00:08:10.000 --> 00:08:12.000
+Nem sempre isso é o que acontece na prática.
+
+102
+00:08:12.000 --> 00:08:14.000
+Vocês vão perceber que em alguns modelos,
+
+103
+00:08:14.000 --> 00:08:17.000
+como vai ser o caso do modelo que a gente vai aprender daqui a pouquinho,
+
+104
+00:08:17.000 --> 00:08:21.000
+esse princípio aqui, ele melhora a performance do nosso modelo.
+
+105
+00:08:21.000 --> 00:08:26.000
+Aqui, o nosso modelo total, ele ficou igual ao nosso melhor modelo.
+
+106
+00:08:26.000 --> 00:08:30.000
+Isso aqui é um comportamento que acaba acontecendo, eventualmente,
+
+107
+00:08:30.000 --> 00:08:33.000
+mas espero que fique claro para vocês
+
+108
+00:08:33.000 --> 00:08:38.000
+a essência e a ideia por trás de agrupar modelos dentro de um único modelo.
+

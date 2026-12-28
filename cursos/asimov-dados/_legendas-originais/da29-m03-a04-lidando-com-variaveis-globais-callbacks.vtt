@@ -1,0 +1,1270 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:01.000
+Fala, pessoal.
+
+2
+00:00:01.400 --> 00:00:04.800
+Agora eu quero entrar num tópico um pouquinho complicado dentro do Dash,
+
+3
+00:00:04.900 --> 00:00:07.500
+que se refere à parte de arquitetura do nosso projeto,
+
+4
+00:00:07.800 --> 00:00:10.700
+que é como lidar com variáveis globais.
+
+5
+00:00:11.100 --> 00:00:12.500
+Antes de entrar nesse tópico,
+
+6
+00:00:12.600 --> 00:00:14.800
+eu queria discutir o que é arquitetura de projeto,
+
+7
+00:00:14.900 --> 00:00:16.200
+caso vocês ainda não saibam.
+
+8
+00:00:16.900 --> 00:00:19.900
+Vocês já perceberam que em programação a gente tem muitas ferramentas
+
+9
+00:00:20.000 --> 00:00:21.600
+e essas ferramentas permitem que,
+
+10
+00:00:21.700 --> 00:00:23.300
+quando combinadas de forma diferente,
+
+11
+00:00:23.400 --> 00:00:26.200
+a gente chegue ao mesmo resultado por diferentes formas.
+
+12
+00:00:26.800 --> 00:00:27.800
+Lá no curso de Python,
+
+13
+00:00:27.800 --> 00:00:30.500
+eu tenho um projeto de construção de uma calculadora
+
+14
+00:00:30.600 --> 00:00:32.900
+e tem vários alunos que, ao longo do tempo,
+
+15
+00:00:33.000 --> 00:00:35.600
+encontraram soluções muito diferentes da que eu encontrei.
+
+16
+00:00:36.100 --> 00:00:37.100
+Isso não é um problema.
+
+17
+00:00:37.200 --> 00:00:38.700
+Programação é legal por conta disso,
+
+18
+00:00:38.800 --> 00:00:40.500
+porque a gente consegue chegar a resolver as coisas
+
+19
+00:00:40.600 --> 00:00:41.700
+de muitas formas diferentes.
+
+20
+00:00:42.300 --> 00:00:44.400
+Mas tem alguns casos específicos,
+
+21
+00:00:44.500 --> 00:00:46.700
+como é esse que eu vou apresentar para vocês,
+
+22
+00:00:47.000 --> 00:00:50.000
+que tem formas que a gente vai arquitetar o nosso projeto
+
+23
+00:00:50.100 --> 00:00:51.600
+que podem ser problemáticas.
+
+24
+00:00:51.700 --> 00:00:54.100
+E existem formas que são mais corretas.
+
+25
+00:00:55.100 --> 00:00:59.900
+Essa aqui trata especificamente do caso de uso de variáveis globais.
+
+26
+00:01:00.400 --> 00:01:02.000
+Então, o que é uma variável global?
+
+27
+00:01:02.400 --> 00:01:05.100
+Primeiramente, eu tenho um projetinho aqui, de novo,
+
+28
+00:01:05.200 --> 00:01:06.900
+que eu peguei da biblioteca do Dash,
+
+29
+00:01:07.200 --> 00:01:09.300
+e aqui a gente tem os importes, como sempre.
+
+30
+00:01:09.400 --> 00:01:12.400
+Eu tenho um DataFrame, que tem essa cara aqui do lado.
+
+31
+00:01:12.500 --> 00:01:14.500
+Vocês podem executar esse trecho de código aqui
+
+32
+00:01:14.600 --> 00:01:15.800
+e ver que ele vai ter isso aqui.
+
+33
+00:01:16.300 --> 00:01:17.700
+Aqui eu tenho a parte do layout,
+
+34
+00:01:17.800 --> 00:01:19.900
+que eu não vou explicar agora nem a parte do callback.
+
+35
+00:01:20.000 --> 00:01:21.500
+Então, é um projetinho simples.
+
+36
+00:01:21.800 --> 00:01:23.700
+E essa variável aqui, DF,
+
+37
+00:01:23.800 --> 00:01:26.700
+ela está acessível a todo o escopo do meu projeto.
+
+38
+00:01:27.100 --> 00:01:29.500
+Se eu tentar acessá-la dentro desse callback,
+
+39
+00:01:29.600 --> 00:01:31.000
+eu consigo usar aqui dentro.
+
+40
+00:01:31.300 --> 00:01:32.800
+Se eu criar um outro callback,
+
+41
+00:01:32.900 --> 00:01:34.500
+eu também consigo usar no outro callback.
+
+42
+00:01:34.800 --> 00:01:36.100
+Então, isso aqui é uma variável global,
+
+43
+00:01:36.200 --> 00:01:39.400
+uma variável que está disponível para todo o escopo do meu projeto.
+
+44
+00:01:39.700 --> 00:01:41.700
+Então, o que a gente tem que se preocupar aqui?
+
+45
+00:01:42.400 --> 00:01:46.300
+O Dash recomenda que a gente tome o máximo cuidado possível
+
+46
+00:01:46.400 --> 00:01:47.700
+com variáveis globais,
+
+47
+00:01:47.800 --> 00:01:51.100
+e ele nos dá algumas estratégias para a gente lidar com elas.
+
+48
+00:01:51.700 --> 00:01:53.500
+A primeira delas que eu quero apresentar para vocês,
+
+49
+00:01:53.600 --> 00:01:56.600
+que pode dar um problema quando a gente começa a trabalhar com elas.
+
+50
+00:01:57.100 --> 00:01:59.700
+Esse dashboard aqui é um projeto bem simples,
+
+51
+00:01:59.800 --> 00:02:00.900
+que tem essa cara.
+
+52
+00:02:01.400 --> 00:02:03.800
+E aqui, imaginem que a gente tem uma série de estudantes,
+
+53
+00:02:03.900 --> 00:02:06.600
+numa escola, por exemplo, que tiraram essas notas.
+
+54
+00:02:06.700 --> 00:02:10.500
+Então, o estudante com ID 1 tirou nota 1 nessa prova,
+
+55
+00:02:10.800 --> 00:02:14.100
+o do ID 2 tirou 5, depois tirou 2 e assim por diante.
+
+56
+00:02:14.200 --> 00:02:16.600
+São estudantes, cada linha representa um estudante,
+
+57
+00:02:16.700 --> 00:02:18.300
+e aqui a pontuação de cada um deles.
+
+58
+00:02:18.700 --> 00:02:22.400
+E a gente poderia começar a construir um dashboard que me pergunte
+
+59
+00:02:22.600 --> 00:02:24.900
+qual foi a nota que cada...
+
+60
+00:02:25.000 --> 00:02:28.000
+Qual a quantidade de estudantes que tirou aquela nota?
+
+61
+00:02:28.300 --> 00:02:29.500
+Então, eu poderia perguntar,
+
+62
+00:02:29.600 --> 00:02:32.000
+quantos estudantes tiraram a nota 1?
+
+63
+00:02:32.200 --> 00:02:34.300
+Eu poderia vir nesse meu dashboard aqui,
+
+64
+00:02:34.500 --> 00:02:36.700
+colocar estudantes 1, e ele diz que...
+
+65
+00:02:37.000 --> 00:02:39.700
+Aqui, no caso, deu até um probleminha, vou ter que reiniciar ele.
+
+66
+00:02:40.100 --> 00:02:42.500
+Atualizar aqui, ele me diz que a quantidade 1
+
+67
+00:02:42.600 --> 00:02:44.100
+foi tirada por 3 estudantes.
+
+68
+00:02:44.400 --> 00:02:45.500
+Como que ele fez isso?
+
+69
+00:02:45.600 --> 00:02:47.900
+Aqui eu tenho um layout que ele colocou uma div,
+
+70
+00:02:48.000 --> 00:02:50.500
+colocou esse drop-down, depois ele colocou esse texto,
+
+71
+00:02:50.600 --> 00:02:53.300
+colocando foi pontuado pela quantidade de estudantes,
+
+72
+00:02:53.400 --> 00:02:56.600
+e uma div que vai ser utilizada por esse callback
+
+73
+00:02:57.000 --> 00:02:58.300
+para apresentar o resultado.
+
+74
+00:02:58.700 --> 00:02:59.900
+E o que o callback faz?
+
+75
+00:03:00.100 --> 00:03:04.100
+Ele entra como input o valor desse meu drop-down aqui.
+
+76
+00:03:04.800 --> 00:03:07.000
+Então, a pessoa vai selecionar qual ela quer,
+
+77
+00:03:07.100 --> 00:03:08.700
+1, 2, 3, 4, 5, 6.
+
+78
+00:03:09.800 --> 00:03:11.400
+E o output vai ser esse children.
+
+79
+00:03:11.700 --> 00:03:14.400
+O que ele faz? Ele retorna o meu DF.
+
+80
+00:03:14.800 --> 00:03:18.800
+Ele pega esse DF aqui, acessa ele como global.
+
+81
+00:03:18.900 --> 00:03:21.100
+Então, eu vou começar a manipular esse elemento aqui.
+
+82
+00:03:21.800 --> 00:03:25.300
+E ele vai perguntar, DF, quando o meu DF score,
+
+83
+00:03:25.400 --> 00:03:28.500
+ou seja, essa coluna, for igual ao valor selecionado.
+
+84
+00:03:28.800 --> 00:03:32.500
+Então, isso aqui vai ser um filtro a partir desse valor.
+
+85
+00:03:32.800 --> 00:03:34.900
+Isso aqui, se vocês tiverem dúvida com essa operação,
+
+86
+00:03:35.000 --> 00:03:36.300
+voltem nas aulas de pandas lá,
+
+87
+00:03:36.400 --> 00:03:38.000
+que eu ensino como fazer filtros
+
+88
+00:03:38.400 --> 00:03:41.000
+baseado em algum valor específico de uma coluna.
+
+89
+00:03:41.600 --> 00:03:43.000
+Então, nesse caso, se, por exemplo,
+
+90
+00:03:43.000 --> 00:03:45.600
+eu tivesse selecionado 1, como foi o caso aqui,
+
+91
+00:03:46.000 --> 00:03:49.800
+ele vai retornar apenas as linhas na qual o score for 1,
+
+92
+00:03:49.900 --> 00:03:51.600
+no caso, essa, essa e essa.
+
+93
+00:03:51.900 --> 00:03:53.600
+E o retorno para o meu children
+
+94
+00:03:53.700 --> 00:03:55.600
+vai ser o tamanho desse data frame.
+
+95
+00:03:55.800 --> 00:03:57.500
+Então, por isso que vocês estão vendo aqui o 3.
+
+96
+00:03:58.000 --> 00:04:00.200
+Qual é o problema desse projeto?
+
+97
+00:04:00.600 --> 00:04:02.100
+Da forma como ele está,
+
+98
+00:04:02.400 --> 00:04:05.300
+a gente está subscrevendo a variável global.
+
+99
+00:04:06.400 --> 00:04:07.400
+Então, o que acontece?
+
+100
+00:04:07.500 --> 00:04:10.900
+Ele vai substituir tudo isso aqui por esse valor aqui.
+
+101
+00:04:11.500 --> 00:04:13.700
+Ele vai substituir apenas por esse dado filtrado
+
+102
+00:04:13.800 --> 00:04:15.200
+e trocar na variável global.
+
+103
+00:04:15.600 --> 00:04:18.600
+Então, esse projeto, uma vez que eu faça ele,
+
+104
+00:04:18.800 --> 00:04:20.300
+a primeira execução funciona.
+
+105
+00:04:20.700 --> 00:04:22.000
+Quando eu vou para a segunda,
+
+106
+00:04:22.200 --> 00:04:25.400
+o que é o valor esperado de pessoas que tiraram nota 2?
+
+107
+00:04:25.500 --> 00:04:28.300
+Deveria ser 1, 2, 2 pessoas.
+
+108
+00:04:28.800 --> 00:04:31.400
+Se eu pergunto para ele aqui quantos tiraram 2,
+
+109
+00:04:31.500 --> 00:04:32.500
+ele me retorna 0.
+
+110
+00:04:32.800 --> 00:04:36.500
+Por quê? Porque o data frame agora não é mais esse aqui.
+
+111
+00:04:36.600 --> 00:04:39.000
+Ele passou a ser, ele foi alterado globalmente
+
+112
+00:04:39.100 --> 00:04:42.000
+por conta do primeiro filtro que nós fizemos aqui
+
+113
+00:04:42.100 --> 00:04:43.900
+e toda essa informação foi jogada fora.
+
+114
+00:04:44.200 --> 00:04:46.100
+E essa informação não volta mais,
+
+115
+00:04:46.200 --> 00:04:49.400
+porque o nosso projeto executa, carrega tudo.
+
+116
+00:04:49.500 --> 00:04:52.700
+Essa instrução aqui é executada na primeira e única vez,
+
+117
+00:04:52.800 --> 00:04:55.900
+enquanto esse projeto estiver sendo executado, e deu.
+
+118
+00:04:56.100 --> 00:04:58.900
+Reparem que eu posso vir aqui até atualizar o projeto
+
+119
+00:04:59.000 --> 00:05:00.400
+e agora nada mais funciona.
+
+120
+00:05:01.300 --> 00:05:04.900
+Porque esse carregamento aqui só foi feito na primeira execução.
+
+121
+00:05:05.200 --> 00:05:07.500
+Na primeira vez que o projeto iniciou, carregou,
+
+122
+00:05:07.800 --> 00:05:11.600
+montou os componentes e os dashboards e os callbacks e ficou ali.
+
+123
+00:05:11.700 --> 00:05:14.900
+O servidor ficou com essa informação atualizada e se perdeu.
+
+124
+00:05:15.600 --> 00:05:19.500
+Então, uma coisa que a gente poderia fazer para lidar com isso
+
+125
+00:05:19.600 --> 00:05:22.600
+seria, por exemplo, colocar aqui, filterDef.
+
+126
+00:05:23.900 --> 00:05:26.800
+Ele vai ser uma cópia desse nosso valor.
+
+127
+00:05:26.900 --> 00:05:28.100
+Eu vou salvá-lo.
+
+128
+00:05:29.600 --> 00:05:31.100
+Vou atualizar o meu projeto.
+
+129
+00:05:31.300 --> 00:05:34.100
+E aqui agora eu teria que colocar o lenDef.
+
+130
+00:05:34.200 --> 00:05:37.100
+Eu vou pausar o projeto, vou rodar de novo.
+
+131
+00:05:37.200 --> 00:05:41.300
+E aqui agora eu tenho um projeto que funciona sem problema nenhum.
+
+132
+00:05:41.900 --> 00:05:45.400
+Então, essa é uma ideia, uma sugestão do Dash, que é o seguinte.
+
+133
+00:05:45.700 --> 00:05:48.700
+Quando vocês forem trabalhar com os elementos globais,
+
+134
+00:05:49.000 --> 00:05:52.200
+não façam alterações nos elementos globais
+
+135
+00:05:52.400 --> 00:05:54.200
+dentro dos callbacks de vocês.
+
+136
+00:05:54.500 --> 00:05:57.400
+Os elementos globais vocês têm que cuidar para eles ficarem fixos,
+
+137
+00:05:57.500 --> 00:06:00.400
+porque esse tipo de problema pode acabar acontecendo.
+
+138
+00:06:00.800 --> 00:06:02.200
+Se alterar alguma coisa aqui dentro,
+
+139
+00:06:02.300 --> 00:06:04.400
+ele vai alterar para todo o escopo do projeto
+
+140
+00:06:04.500 --> 00:06:06.000
+e não tem mais o que fazer.
+
+141
+00:06:06.400 --> 00:06:08.500
+Então, essa é a primeira grande dica
+
+142
+00:06:08.600 --> 00:06:10.800
+sobre tratamento de variáveis globais.
+
+143
+00:06:10.900 --> 00:06:13.800
+Então, a principal lição que eu quero que vocês tirem até aqui
+
+144
+00:06:13.900 --> 00:06:17.600
+é não alterar variáveis globais dentro dos callbacks.
+
+145
+00:06:17.700 --> 00:06:20.900
+Vocês podem utilizar tranquilamente variáveis globais,
+
+146
+00:06:21.000 --> 00:06:25.400
+só cuidem se os callbacks forem fazer qualquer tipo de alteração nesses dados,
+
+147
+00:06:25.500 --> 00:06:28.100
+porque isso pode prejudicar o desempenho das aplicações.
+
+148
+00:06:28.400 --> 00:06:30.800
+Um outro conceito que eu quero que vocês tenham em mente
+
+149
+00:06:30.900 --> 00:06:35.900
+na hora de projetar a arquitetura dos aplicativos é o seguinte.
+
+150
+00:06:36.400 --> 00:06:37.800
+Imaginem que eu tenha aqui...
+
+151
+00:06:37.900 --> 00:06:40.200
+Vamos começar focando nesse dashboard imaginário
+
+152
+00:06:40.300 --> 00:06:41.300
+que eu fiz aqui em cima.
+
+153
+00:06:42.000 --> 00:06:44.400
+Imaginem que eu tenha aqui alguns controladores,
+
+154
+00:06:44.700 --> 00:06:46.700
+um campo de input, por exemplo,
+
+155
+00:06:46.800 --> 00:06:48.900
+um radio items e um botãozinho de load.
+
+156
+00:06:49.200 --> 00:06:53.000
+E dependendo do que for passado para esses controladores aqui em cima,
+
+157
+00:06:53.300 --> 00:06:56.700
+antes de sair executando esse gráfico aqui no canto,
+
+158
+00:06:56.900 --> 00:06:59.700
+o aplicativo vai pegar essas instruções,
+
+159
+00:06:59.900 --> 00:07:02.900
+fazer uma requisição para esse banco de dados aqui.
+
+160
+00:07:03.100 --> 00:07:06.200
+O banco de dados pode ser, sei lá, SQL, no SQL,
+
+161
+00:07:06.300 --> 00:07:08.900
+pode ser uma base de arquivos CSV, qualquer coisa.
+
+162
+00:07:09.600 --> 00:07:13.000
+E utilizando o Pandas, ele vai converter isso aqui num DataFrame,
+
+163
+00:07:13.100 --> 00:07:16.000
+que a partir daí vai estar disponível para o nosso projeto
+
+164
+00:07:16.100 --> 00:07:17.500
+fazer o que precisa ser feito.
+
+165
+00:07:18.500 --> 00:07:22.000
+E aí esse Pandas no futuro poderia ter alguns filtros
+
+166
+00:07:22.100 --> 00:07:25.600
+que a gente faria nesses dados e montariam gráficos aqui no canto.
+
+167
+00:07:26.400 --> 00:07:28.300
+Esse é um tipo de projeto bem comum,
+
+168
+00:07:29.300 --> 00:07:32.000
+de umas aplicações mais simples e mais tradicionais
+
+169
+00:07:32.000 --> 00:07:33.700
+que a gente teria no Dash.
+
+170
+00:07:34.200 --> 00:07:37.600
+E repara que esse DF aqui, uma vez que a gente carrega ele,
+
+171
+00:07:37.700 --> 00:07:39.600
+ele passa a ser uma variável global
+
+172
+00:07:39.700 --> 00:07:42.900
+que está acessível para todo o nosso projeto aqui dentro.
+
+173
+00:07:43.400 --> 00:07:46.600
+Então esse projeto teria uma cara semelhante a essa.
+
+174
+00:07:46.700 --> 00:07:50.400
+Eu teria aqui um DF sendo carregado ou com a função SQL
+
+175
+00:07:50.600 --> 00:07:52.600
+ou com algum dos callbacks aqui embaixo.
+
+176
+00:07:52.900 --> 00:07:57.600
+Eu teria um layout que vai especificar tanto isso quanto isso.
+
+177
+00:07:57.800 --> 00:07:59.600
+E eu poderia ter um outro callback aqui
+
+178
+00:07:59.700 --> 00:08:01.600
+que pegaria os filtros aqui do canto.
+
+179
+00:08:02.100 --> 00:08:04.500
+E encaixaria os gráficos dessa forma.
+
+180
+00:08:06.000 --> 00:08:07.400
+Com essa variável global,
+
+181
+00:08:07.600 --> 00:08:11.100
+reparem que cada usuário que acessa esse projeto,
+
+182
+00:08:11.200 --> 00:08:13.000
+vou fazer uns bonequinhos aqui,
+
+183
+00:08:13.400 --> 00:08:16.800
+provavelmente eles vão ter intenções diferentes
+
+184
+00:08:17.000 --> 00:08:18.800
+ao acessar esse elemento.
+
+185
+00:08:18.900 --> 00:08:22.100
+Talvez tenha um usuário que queira personalizar isso de alguma forma.
+
+186
+00:08:22.300 --> 00:08:24.100
+Esse outro usuário que está acessando
+
+187
+00:08:24.200 --> 00:08:26.300
+também vai querer personalizar isso dessa forma.
+
+188
+00:08:26.700 --> 00:08:29.200
+Então essa variável DF que está aqui,
+
+189
+00:08:29.800 --> 00:08:33.500
+ela não pode ser a mesma para esse usuário ou para esse usuário.
+
+190
+00:08:34.200 --> 00:08:37.300
+E talvez o projeto de vocês nem tenha isso aqui.
+
+191
+00:08:37.500 --> 00:08:40.300
+Só que esse usuário aqui fez um filtro 1
+
+192
+00:08:40.400 --> 00:08:43.400
+e esse usuário fez um filtro 2 que também são diferentes.
+
+193
+00:08:43.900 --> 00:08:46.700
+Então uma estratégia que o Dash nos dá
+
+194
+00:08:46.900 --> 00:08:50.300
+é ao invés de a gente ficar manipulando essa variável DF,
+
+195
+00:08:50.400 --> 00:08:52.200
+a gente instalar ela,
+
+196
+00:08:52.300 --> 00:08:55.600
+colocar uma variável personalizada aqui dentro,
+
+197
+00:08:56.300 --> 00:09:00.100
+um campinho que vai guardar para cada usuário diferente
+
+198
+00:09:00.200 --> 00:09:01.900
+o seu DF customizado.
+
+199
+00:09:03.600 --> 00:09:04.900
+Cada um vai ter o seu DF.
+
+200
+00:09:05.000 --> 00:09:07.000
+Vai ter um DF1, vai ter um DF2.
+
+201
+00:09:07.400 --> 00:09:09.500
+E isso aqui eu vou mostrar como que a gente faz
+
+202
+00:09:09.600 --> 00:09:11.600
+para que esse tipo de coisa não aconteça
+
+203
+00:09:11.800 --> 00:09:14.400
+e que os dois não tenham que estar acessando
+
+204
+00:09:14.500 --> 00:09:16.300
+e manipulando a mesma variável.
+
+205
+00:09:16.700 --> 00:09:19.800
+E esse tipo de coisa aqui também é importante
+
+206
+00:09:20.000 --> 00:09:22.600
+porque eu vou mostrar para vocês
+
+207
+00:09:22.700 --> 00:09:24.300
+como que o nosso projeto na prática
+
+208
+00:09:24.300 --> 00:09:27.000
+que ele executa com esse desenhinho aqui do canto.
+
+209
+00:09:27.300 --> 00:09:29.200
+Então imagine que a gente tenha aqui
+
+210
+00:09:29.300 --> 00:09:31.900
+vários usuários que estão acessando o nosso projeto
+
+211
+00:09:32.000 --> 00:09:33.000
+ao mesmo tempo.
+
+212
+00:09:33.300 --> 00:09:35.800
+Como que o nosso servidor vai funcionar?
+
+213
+00:09:36.400 --> 00:09:38.700
+Uma vez que a gente ligue o servidor e diga
+
+214
+00:09:38.800 --> 00:09:42.000
+ele está disponível para o mundo aqui no canto.
+
+215
+00:09:42.300 --> 00:09:46.400
+Esse servidor aqui vai carregar esse projeto.
+
+216
+00:09:46.600 --> 00:09:50.400
+Toda e qualquer variável global vai ficar disponível para ele aqui.
+
+217
+00:09:50.700 --> 00:09:53.400
+E todo mundo que tentar acessar o projeto
+
+218
+00:09:53.500 --> 00:09:56.300
+ele vai olhar a informação da variável global
+
+219
+00:09:56.400 --> 00:09:58.300
+e vai devolver para a pessoa o que ele tem.
+
+220
+00:10:30.000 --> 00:10:34.000
+Você vai ter acesso a um documento do Dash chamado bcc.history.
+
+221
+00:10:34.000 --> 00:10:40.000
+Essa aula que eu comentei para vocês, ela ia ser bem difícil, porque ela tem bastante conceitos teóricos.
+
+222
+00:10:40.000 --> 00:10:44.000
+Reparem que eu passei bastante coisa, então eu sugiro que vocês assistam ela com calma.
+
+223
+00:10:44.000 --> 00:10:50.000
+Se não ficou claro, vão na documentação do Dash, procurem pelo artigo sharing data between callbacks.
+
+224
+00:10:50.000 --> 00:10:57.000
+Como compartilhar dados entre callbacks e deem uma idinha para ver se vocês têm alguma outra interpretação que ajude a solidificar esses conceitos.
+
+225
+00:10:57.000 --> 00:11:01.000
+É bem importante, eu acho que talvez seja a parte mais difícil do curso para compreender.
+
+226
+00:11:01.000 --> 00:11:11.000
+Então, voltando aqui. Esse bcc.history é um componente que a gente vai colocar, que ele vai ficar dentro do navegador de cada pessoa.
+
+227
+00:11:11.000 --> 00:11:16.000
+Eu vou até colocar uma cor diferente para vocês verem aqui. Vou colocar um roxinho.
+
+228
+00:11:16.000 --> 00:11:24.000
+Cada usuário vai ter a sua bcc.history. E dentro dessa bcc.history, ela nada mais é do que uma caixinha,
+
+229
+00:11:24.000 --> 00:11:27.000
+onde cada usuário vai ter a sua própria versão do DF.
+
+230
+00:11:27.000 --> 00:11:35.000
+Então, a gente vai fazer com que o DF original seja fixo, cada pessoa possa acessar o mesmo.
+
+231
+00:11:35.000 --> 00:11:40.000
+E toda vez que a pessoa precisar fazer modificações nesse DataFrame aqui,
+
+232
+00:11:40.000 --> 00:11:50.000
+o nosso server joga o DF aqui para cá e ele vai ter um callback que vai fazer alterações nisso e encaixar na própria caixinha do usuário.
+
+233
+00:11:50.000 --> 00:11:59.000
+E o usuário vai ter a sua própria versão do seu DF aqui dentro. E esse outro usuário aqui também teria o seu DF.
+
+234
+00:11:59.000 --> 00:12:08.000
+Essa estratégia é um pouquinho complexa. A gente usa bastante ela depois nos projetos para evitar esse tipo de complicação.
+
+235
+00:12:08.000 --> 00:12:15.000
+Mas a lógica principal é essa. É que a gente quer garantir que cada usuário tenha a sua própria versão do DataFrame.
+
+236
+00:12:15.000 --> 00:12:19.000
+Vamos para o código. Agora eu vou mostrar um exemplo de como tudo isso aqui funciona na prática.
+
+237
+00:12:19.000 --> 00:12:23.000
+Então, agora vamos aqui para o código no projeto que a gente estava trabalhando anteriormente,
+
+238
+00:12:23.000 --> 00:12:30.000
+que era esse dashboard aqui, que contava quantos usuários tinham tirado uma nota em específica.
+
+239
+00:12:30.000 --> 00:12:33.000
+Aqui o projeto está desligado, depois eu ligo ele de novo.
+
+240
+00:12:33.000 --> 00:12:41.000
+Eu quero fazer algumas alterações para inserir esse componente que eu ensinei para vocês, que é a dcc.store.
+
+241
+00:12:41.000 --> 00:12:47.000
+Como que a gente faz isso? Garantam aqui em cima que vocês têm importado o dash dcc.
+
+242
+00:12:47.000 --> 00:12:52.000
+E aqui embaixo nós vamos colocar dcc.store e vamos colocar um ID para ela.
+
+243
+00:12:52.000 --> 00:12:57.000
+Vamos colocar aqui data, por exemplo. Aliás, data não, vamos colocar store.
+
+244
+00:12:57.000 --> 00:13:03.000
+A dcc.store nada mais é do que uma caixinha invisível, é uma div que fica dentro do nosso navegador.
+
+245
+00:13:03.000 --> 00:13:08.000
+E é importante que a gente siga algumas regras para poder guardar DataFrames aqui dentro.
+
+246
+00:13:08.000 --> 00:13:11.000
+Eu vou ensinar como fazer isso, mas tirando isso ela é bem simples.
+
+247
+00:13:11.000 --> 00:13:16.000
+É uma caixinha que fica invisível aqui que guarda por usuário, por sessão, ou seja,
+
+248
+00:13:16.000 --> 00:13:21.000
+cada usuário quando acessar o nosso navegador vai ter uma sessão aberta contra o nosso servidor.
+
+249
+00:13:21.000 --> 00:13:28.000
+E essa sessão dele vai guardar essas informações personalizadas que só valem dentro daquela sessão.
+
+250
+00:13:28.000 --> 00:13:32.000
+Então a história é isso, é uma caixinha que guarda informações por sessão.
+
+251
+00:13:32.000 --> 00:13:35.000
+E aqui embaixo eu vou fazer uma alteração.
+
+252
+00:13:35.000 --> 00:13:40.000
+Imaginem vocês que essa linha de código aqui, onde eu estou fazendo um filtro,
+
+253
+00:13:40.000 --> 00:13:45.000
+ela poderia ser muito bem uma operação que eu estou fazendo num banco de dados.
+
+254
+00:13:45.000 --> 00:13:50.000
+O usuário passa ali, eu quero carregar tal informação de tal dia, quando tal coisa acontecer.
+
+255
+00:13:50.000 --> 00:13:56.000
+Tudo isso aqui poderia vir através de um input e essa operação aqui poderia ser bem complexa.
+
+256
+00:13:56.000 --> 00:13:59.000
+Poderia carregar esses dados, pré-processar, fazer uma série de coisas
+
+257
+00:13:59.000 --> 00:14:02.000
+e devolver para o usuário esse dado tratado.
+
+258
+00:14:02.000 --> 00:14:07.000
+Esse é um dado que ele é pertinente apenas para o usuário que montou essa solicitação,
+
+259
+00:14:07.000 --> 00:14:10.000
+porque é claro, ele que montou os inputs, ele que sabe como ele quer,
+
+260
+00:14:10.000 --> 00:14:13.000
+eu não quero que outros usuários acessem os mesmos dados,
+
+261
+00:14:13.000 --> 00:14:15.000
+mas eu também não quero perder essa informação,
+
+262
+00:14:15.000 --> 00:14:19.000
+quero que ela fique guardada na sessão do usuário para que ele possa ir manipulando e usando esses dados.
+
+263
+00:14:19.000 --> 00:14:22.000
+Então é aqui que vai fazer sentido nós colocarmos uma store.
+
+264
+00:14:22.000 --> 00:14:23.000
+Como?
+
+265
+00:14:23.000 --> 00:14:27.000
+Colocando a store aqui, imaginem que essa operação é custosa,
+
+266
+00:14:27.000 --> 00:14:30.000
+eu vou até colocar aqui, operação pesada.
+
+267
+00:14:30.000 --> 00:14:33.000
+Nesse caso aqui ela não é, mas imaginem que fosse.
+
+268
+00:14:33.000 --> 00:14:36.000
+E uma vez que eu faço essa operação pesada,
+
+269
+00:14:36.000 --> 00:14:39.000
+que ela vai se estender por um certo período aqui,
+
+270
+00:14:39.000 --> 00:14:43.000
+eu vou guardar o que foi processado na store da pessoa.
+
+271
+00:14:43.000 --> 00:14:44.000
+Como?
+
+272
+00:14:44.000 --> 00:14:47.000
+Eu venho aqui, coloco a store e eu vou alterar o data dele.
+
+273
+00:14:47.000 --> 00:14:50.000
+Se eu tentar fazer dessa forma, isso aqui é um data frame,
+
+274
+00:14:50.000 --> 00:14:53.000
+não vai funcionar, porque a store precisa de algumas regras
+
+275
+00:14:53.000 --> 00:14:56.000
+e ela lida muito bem com as listas e com os dicionários do Python,
+
+276
+00:14:56.000 --> 00:14:58.000
+não com data frames.
+
+277
+00:14:58.000 --> 00:15:02.000
+Então a gente pode transformar o nosso data frame em uma lista de dicionários
+
+278
+00:15:02.000 --> 00:15:05.000
+usando o método .toDict.
+
+279
+00:15:05.000 --> 00:15:09.000
+Eu vou agora atualizar o meu projeto, vou rodar ele de novo,
+
+280
+00:15:09.000 --> 00:15:11.000
+vou atualizar ele aqui.
+
+281
+00:15:11.000 --> 00:15:15.000
+Agora não funciona, porque a gente não está linkando nada com a div aqui embaixo,
+
+282
+00:15:15.000 --> 00:15:19.000
+só que está funcionando porque ele está guardando a informação aqui dentro.
+
+283
+00:15:19.000 --> 00:15:21.000
+Nós não conseguimos ver ainda,
+
+284
+00:15:21.000 --> 00:15:26.000
+mas se eu tentar agora colocar um outro callback aqui embaixo,
+
+285
+00:15:26.000 --> 00:15:30.000
+que é este aqui, onde o input desse callback é o store,
+
+286
+00:15:30.000 --> 00:15:33.000
+ou seja, aqui já tem uma operação em cadeia,
+
+287
+00:15:33.000 --> 00:15:36.000
+o score aqui, o value atualiza a nossa store
+
+288
+00:15:36.000 --> 00:15:38.000
+e a store atualiza esse callback de baixo.
+
+289
+00:15:38.000 --> 00:15:42.000
+E aí eu vou linkar a store com essa children aqui.
+
+290
+00:15:42.000 --> 00:15:43.000
+E o que eu vou fazer?
+
+291
+00:15:43.000 --> 00:15:46.000
+Eu vou receber esse data, que é passado como input,
+
+292
+00:15:46.000 --> 00:15:49.000
+ele vai retransformar isso aqui num data frame
+
+293
+00:15:49.000 --> 00:15:52.000
+e vai me devolver o tamanho dos meus dados.
+
+294
+00:15:52.000 --> 00:15:54.000
+Então ao voltar aqui no projeto,
+
+295
+00:15:54.000 --> 00:15:56.000
+agora eu tenho o projeto funcionando,
+
+296
+00:15:56.000 --> 00:15:58.000
+individual para cada usuário,
+
+297
+00:15:58.000 --> 00:16:01.000
+guardando as informações na cache do browser dela.
+
+298
+00:16:01.000 --> 00:16:04.000
+E reparem que se eu abrir outro projeto aqui,
+
+299
+00:16:04.000 --> 00:16:08.000
+essa sessão aqui é independente dessa outra sessão aqui.
+
+300
+00:16:08.000 --> 00:16:12.000
+Eu posso colocar 1 e 3 e essa aqui segue inalterada,
+
+301
+00:16:12.000 --> 00:16:15.000
+as duas não têm implicação uma na outra.
+
+302
+00:16:15.000 --> 00:16:18.000
+Então é isso, agora vocês aprenderam como construir um projeto
+
+303
+00:16:18.000 --> 00:16:20.000
+que lida muito bem com a escalabilidade.
+
+304
+00:16:20.000 --> 00:16:24.000
+Muitos outros projetos poderiam ser feitos seguindo essa estratégia.
+
+305
+00:16:24.000 --> 00:16:25.000
+Espero que tenham entendido,
+
+306
+00:16:25.000 --> 00:16:27.000
+ela é uma aulinha um pouquinho complexa de se entender
+
+307
+00:16:27.000 --> 00:16:29.000
+por conta da arquitetura,
+
+308
+00:16:29.000 --> 00:16:31.000
+mas qualquer dúvida deixe nos comentários
+
+309
+00:16:31.000 --> 00:16:33.000
+ou sigam aquela dica que eu dei,
+
+310
+00:16:33.000 --> 00:16:34.000
+dei uma lindinha na documentação,
+
+311
+00:16:34.000 --> 00:16:37.000
+que talvez algum ponto que eu deixei passar aqui
+
+312
+00:16:37.000 --> 00:16:39.000
+possa ficar mais claro para vocês.
+
+313
+00:16:39.000 --> 00:16:41.000
+Nos nossos projetos a gente faz bastante uso da store,
+
+314
+00:16:41.000 --> 00:16:43.000
+então qualquer dúvida acessem eles
+
+315
+00:16:43.000 --> 00:16:45.000
+e tentem ver como que a gente pensou
+
+316
+00:16:45.000 --> 00:16:48.000
+e usou a store na prática para resolver alguns problemas.
+
+317
+00:16:48.000 --> 00:16:50.000
+Forte abraço, espero que tenham entendido.
+

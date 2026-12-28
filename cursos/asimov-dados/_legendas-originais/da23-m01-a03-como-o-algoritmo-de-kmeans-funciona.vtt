@@ -1,0 +1,378 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:10.500
+Então, agora que vocês já viram no código o que nosso modelo faz, do que ele é capaz, quero discutir com vocês um pouquinho da essência por trás dele, da técnica que ele utiliza para chegar nas suas conclusões.
+
+2
+00:00:10.500 --> 00:00:17.500
+Então, vim aqui para o tablet, representei aqui um probleminha bem simples, onde eu tenho duas features, x1 e x2.
+
+3
+00:00:17.500 --> 00:00:27.000
+Muito provavelmente essas features devem ter algum y, alguma classe já pré-definida, que talvez seja esse cluster aqui, esse cluster aqui, esse cluster aqui.
+
+4
+00:00:27.000 --> 00:00:38.500
+Mas, para o nosso modelo, como ele utiliza aprendizado não supervisionado, esses clusters aqui não fazem diferença, porque ele vai chegar na sua própria conclusão simplesmente vendo x1 e x2.
+
+5
+00:00:38.500 --> 00:00:46.500
+E essa técnica que a gente vai discutir aqui, ela serviria se existissem também x3, ou x4, ou x5, any features.
+
+6
+00:00:46.500 --> 00:00:51.500
+A única diferença é que visualmente a gente precisaria representar isso em mais dimensões.
+
+7
+00:00:52.000 --> 00:00:57.000
+Se eu tivesse colocado aqui 3 dimensões, x1, x2, x3 seriam outras dimensões.
+
+8
+00:00:57.000 --> 00:01:07.000
+4, 5, 6 dimensões ficaria difícil de representar visualmente nesse gráfico aqui, mas matematicamente o processo é o mesmo e o resultado é igual.
+
+9
+00:01:07.000 --> 00:01:15.000
+Esse tipo de modelo aqui também consegue resolver problemas que a gente fez no curso lá de classificação, onde foram classificados imagens escritas à mão.
+
+10
+00:01:15.000 --> 00:01:22.000
+Existiam 728 dimensões, é impossível representar isso aqui visualmente, mas a técnica por trás segue a mesma lógica.
+
+11
+00:01:22.000 --> 00:01:27.500
+Então, vamos voltar aqui e se ater ao problema de duas dimensões, só para fins didáticos.
+
+12
+00:01:27.500 --> 00:01:32.500
+Então, o nosso modelo tem um hiperparâmetro apenas, que é o chamado K.
+
+13
+00:01:32.500 --> 00:01:37.500
+Esse K, ele representa quantos clusters eu quero encontrar aqui dentro.
+
+14
+00:01:37.500 --> 00:01:45.000
+Nesse caso específico, está muito claro que a gente quer encontrar 3 clusters, mas nem sempre a gente vai saber quantos clusters a gente precisa.
+
+15
+00:01:45.000 --> 00:01:53.500
+Porque, por exemplo, se a gente for trabalhar com N dimensões, 10 dimensões, 20, 100 dimensões, é impossível fazer uma visualização gráfica.
+
+16
+00:01:53.500 --> 00:01:57.500
+Vão ter técnicas que eu vou apresentar para vocês depois, para poder encontrar um K ótimo.
+
+17
+00:01:57.500 --> 00:02:01.000
+Mas, nesse caso, vamos começar com K igual a 3.
+
+18
+00:02:01.000 --> 00:02:05.000
+E qual que é o passo a passo do nosso algoritmo?
+
+19
+00:02:05.000 --> 00:02:10.500
+Primeiro passo, a gente define K e inicializa K centroides.
+
+20
+00:02:10.500 --> 00:02:12.500
+O que eu quero dizer com isso?
+
+21
+00:02:12.500 --> 00:02:18.500
+Nós vamos vir aqui no gráfico e colocar aleatoriamente 3 pontos diferentes, 1 para cada classe.
+
+22
+00:02:18.500 --> 00:02:24.000
+Eu vou fazer aqui em 3 cores diferentes, a verde, a vermelha e eu vou fazer uma azul.
+
+23
+00:02:24.000 --> 00:02:28.000
+Então, se reparem que eles foram iniciados de forma aleatória, é isso que o nosso modelo faz.
+
+24
+00:02:28.000 --> 00:02:31.000
+Ele coloca esses pontos no gráfico de forma aleatória.
+
+25
+00:02:31.000 --> 00:02:38.000
+Eu vou só mudar de local aqui o nosso K, só para ter um pouquinho mais de espaço aqui no algoritmo.
+
+26
+00:02:38.000 --> 00:02:41.500
+E esse é o primeiro passo, coloca esses 3 pontos aleatoriamente.
+
+27
+00:02:41.500 --> 00:02:45.000
+Depois, a gente vai repetir até convergir.
+
+28
+00:02:45.000 --> 00:02:52.000
+Esse passo de repetição até o modelo convergir é muito comum em matemática numérica,
+
+29
+00:02:52.000 --> 00:02:55.000
+onde a gente repete algum processo iterativamente.
+
+30
+00:02:55.000 --> 00:02:57.000
+É muito semelhante também ao nosso Gradient Descent,
+
+31
+00:02:57.000 --> 00:03:00.500
+onde o processo era repetido até que a gente chegasse a uma solução boa.
+
+32
+00:03:00.500 --> 00:03:05.000
+Nunca é a solução perfeita, porque não é uma solução analítica, mas é uma solução adequada.
+
+33
+00:03:05.000 --> 00:03:07.000
+Ok, a gente está de acordo com ela.
+
+34
+00:03:07.000 --> 00:03:08.500
+E o que a gente vai repetir?
+
+35
+00:03:08.500 --> 00:03:09.500
+Dois passos.
+
+36
+00:03:09.500 --> 00:03:13.000
+Primeiro passo, eu vou atribuir pontos ao centroide mais próximo.
+
+37
+00:03:13.000 --> 00:03:15.000
+O que eu quero dizer com isso?
+
+38
+00:03:15.000 --> 00:03:21.000
+Eu vou olhar cada um dos nossos pontos, eu vou linkar eles com esse centroide que está mais próximo,
+
+39
+00:03:21.000 --> 00:03:22.500
+que foi inicializado automaticamente.
+
+40
+00:03:22.500 --> 00:03:26.500
+Então, por exemplo, aqui está muito claro que esse ponto aqui, esse, esse e esse
+
+41
+00:03:26.500 --> 00:03:30.000
+estão mais próximos do nosso centroide de cor azul.
+
+42
+00:03:30.000 --> 00:03:33.500
+Aqui embaixo eu tenho alguns pontos que estão próximos ao vermelho,
+
+43
+00:03:33.500 --> 00:03:38.000
+e esses pontos aqui, talvez todos eles também estejam mais próximos do vermelho,
+
+44
+00:03:38.000 --> 00:03:41.000
+e provavelmente esse pontinho aqui está mais próximo do verde.
+
+45
+00:03:41.000 --> 00:03:45.000
+Então, eu fiz essa associação, eu vou atribuir todos os pontos ao centroide mais próximo.
+
+46
+00:03:45.000 --> 00:03:50.000
+E o segundo passo, eu vou recalcular os centroides baseados no passo 1.
+
+47
+00:03:50.000 --> 00:03:51.000
+Então, como é que eu faço isso?
+
+48
+00:03:51.000 --> 00:03:53.000
+Eu vou só apagar essas relações aqui.
+
+49
+00:03:53.000 --> 00:03:55.000
+Então, primeiro a gente definiu os pontos.
+
+50
+00:03:55.000 --> 00:03:59.000
+Agora, eu vou ver todos os pontos que estão vermelhos, eu vou calcular o ponto médio deles.
+
+51
+00:03:59.000 --> 00:04:01.500
+E esse vai ser o meu novo centroide.
+
+52
+00:04:01.500 --> 00:04:05.000
+Talvez o ponto médio do meu vermelho seja aqui.
+
+53
+00:04:05.000 --> 00:04:09.000
+O ponto médio do meu verde, como eu só tenho esse único ponto aqui,
+
+54
+00:04:09.000 --> 00:04:12.000
+ele ficou aqui em cima, ele ficou em cima desse último ponto.
+
+55
+00:04:12.000 --> 00:04:15.000
+E o ponto médio do meu azul, ele ficou aqui.
+
+56
+00:04:15.000 --> 00:04:20.000
+Então, reparem que o meu primeiro centroide, no caso do verde, ele era aqui,
+
+57
+00:04:20.000 --> 00:04:22.000
+e ele agora passou a ser aqui.
+
+58
+00:04:22.000 --> 00:04:27.000
+O meu primeiro centroide do vermelho, ele era aqui, e agora ele deu um passinho para cá.
+
+59
+00:04:27.000 --> 00:04:31.000
+E o meu centroide do azul, ele era aqui e deu um passinho para cá.
+
+60
+00:04:31.000 --> 00:04:35.000
+E a gente vai repetir esse processo até que os centroides não oscilem tanto mais,
+
+61
+00:04:35.000 --> 00:04:37.000
+eles fiquem estáveis.
+
+62
+00:04:37.000 --> 00:04:38.000
+Então, o que eu faço?
+
+63
+00:04:38.000 --> 00:04:42.000
+Eu vou apagar o primeiro centroide, nesse caso eu vou só refazer aqui.
+
+64
+00:04:42.000 --> 00:04:46.000
+Eu apago o primeiro centroide, eu esqueço ele, apago todos eles,
+
+65
+00:04:46.000 --> 00:04:48.000
+vou apagar aqui o vermelho, vou apagar as linhas também.
+
+66
+00:04:48.000 --> 00:04:52.000
+E a gente ficou aqui com as novas versões dos centroides.
+
+67
+00:04:52.000 --> 00:04:54.000
+E a gente vai repetir esse processo.
+
+68
+00:04:54.000 --> 00:04:58.000
+Reparem que agora todos esses pontos aqui, eles estão muito mais próximos do verde,
+
+69
+00:04:58.000 --> 00:05:00.000
+eles não eram vermelhos.
+
+70
+00:05:00.000 --> 00:05:02.000
+Então, eles agora passaram a ser verdes.
+
+71
+00:05:02.000 --> 00:05:06.000
+O meu vermelho, esses pontos aqui, seguem sendo próximos a eles.
+
+72
+00:05:06.000 --> 00:05:09.000
+E o meu azul, esses pontos seguem sendo mais próximos a ele.
+
+73
+00:05:09.000 --> 00:05:11.000
+Então, em essência, o que vai mudar?
+
+74
+00:05:11.000 --> 00:05:15.000
+Agora, o meu verde vai ser a média desse novo conjunto de pontos aqui em cima.
+
+75
+00:05:15.000 --> 00:05:18.000
+Então, o verde vai deixar de ser para cá e vai passar aqui.
+
+76
+00:05:18.000 --> 00:05:22.000
+E o meu vermelho vai deixar de ser aqui em cima e vai passar a ser aqui embaixo.
+
+77
+00:05:22.000 --> 00:05:28.000
+Então, nessa segunda interação, o vermelho agora já está no centro aqui embaixo,
+
+78
+00:05:28.000 --> 00:05:31.000
+o azul já está aqui no meio e o verde já está aqui em cima.
+
+79
+00:05:31.000 --> 00:05:34.000
+Então, automaticamente eu posso concluir que o meu modelo convergiu,
+
+80
+00:05:34.000 --> 00:05:38.000
+ele saindo de valores aleatórios, ele foi repetindo aquele passo a passo
+
+81
+00:05:38.000 --> 00:05:40.000
+até que os pontos ficassem no centro.
+
+82
+00:05:40.000 --> 00:05:45.000
+E as classes associadas são qual é o centroide mais próximo daquele meu ponto.
+
+83
+00:05:45.000 --> 00:05:50.000
+E a gente pode dizer que ele convergiu em duas ou três interações.
+
+84
+00:05:50.000 --> 00:05:54.000
+A gente repetiu esses processos aqui duas ou três vezes e ele já chegou em uma solução óptima.
+
+85
+00:05:54.000 --> 00:05:58.000
+Essa lógica aqui, matematicamente, é feita de uma outra forma.
+
+86
+00:05:58.000 --> 00:06:01.000
+A gente tem que calcular as distâncias matematicamente, a implementação.
+
+87
+00:06:01.000 --> 00:06:04.000
+Mas em toda essência dos cursos que eu quero passar para vocês
+
+88
+00:06:04.000 --> 00:06:07.000
+é não se ater muito à matemática específica da coisa,
+
+89
+00:06:07.000 --> 00:06:11.000
+só se vocês quiserem implementar, mas entenderem a ideia, o conceito.
+
+90
+00:06:11.000 --> 00:06:14.000
+E é isso que eu queria ter passado para vocês, como esse modelo funciona.
+
+91
+00:06:14.000 --> 00:06:18.000
+Eu espero que tenha ficado claro a essência dele, porque ele é muito simples,
+
+92
+00:06:18.000 --> 00:06:20.000
+mas ele é bem poderoso e bem legal.
+
+93
+00:06:20.000 --> 00:06:23.000
+Na próxima aula vamos discutir um pouco sobre como a gente faz
+
+94
+00:06:23.000 --> 00:06:27.000
+para poder encontrar um ponto ótimo de cá e quais são as limitações desse modelo.
+

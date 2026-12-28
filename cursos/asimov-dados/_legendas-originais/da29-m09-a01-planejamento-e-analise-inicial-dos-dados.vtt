@@ -1,0 +1,1130 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:24.000
+Fala, pessoal. No vídeo de hoje, eu quero desenvolver com vocês esse projeto. Ele é um dashboard construído com Python, com as bibliotecas que a gente já conhece, Python, Plotly, usa pandas em alguns momentos, a gente usa o Dash para montar toda essa estrutura e a ideia dele é apresentar no mapa todas as vendas de imóveis que aconteceram em Nova Iorque entre 2016 e 2017.
+
+2
+00:00:24.000 --> 00:00:39.000
+Eu estou utilizando para isso aqui um conjunto de dados público do Kegel, que é o New York Property Sales, onde foi catalogado todas essas transações financeiras apresentadas em um grande arquivo CSV com muitas informações que eu vou mostrar para vocês daqui a pouquinho.
+
+3
+00:00:39.000 --> 00:01:04.000
+E a ideia dele é que a gente consiga ver aqui uma distribuição de cores que vai representar aqui o preço de venda. Então, se vocês notarem, os imóveis mais caros, eles são da cor mais branca. Estão na posição mais central aqui, mais noroeste da cidade, mais norte, talvez, e os mais baratos na posição mais sul. E a gente tem aqui o tamanho das bolinhas que vai representar o tamanho em si do imóvel, a metragem dele, que eu fiz uma conversão para a meta quadrada.
+
+4
+00:01:04.000 --> 00:01:20.000
+A gente consegue aqui fazer uma seleção por metragem, poderia escolher imóveis de uma certa metragem, cortar eles no gráfico, poderia selecionar o bairro, então vamos ver só os da região de Manhattan, só os do Bronx, só os do Brooklyn e assim por diante.
+
+5
+00:01:20.000 --> 00:01:39.000
+E a gente também pode alterar a cor do nosso gráfico aqui no canto para representar ou o preço de venda, ou o total de unidades vendidas, ou o ano no qual o imóvel foi construído. Tem uma corzinha diferente que eu coloquei aqui. Aqui embaixo a gente tem uma distribuição também dessa variável ano, ou a variável que foi escolhida aqui.
+
+6
+00:01:39.000 --> 00:02:06.000
+Então, o que vai ser necessário para a gente conseguir desenvolver isso? Primeiro, vocês têm que ter um domínio bom do Python, conseguir pelo menos garantir que tenham entendido os principais conceitos lá do Python Starter, entender os principais conceitos do PlotLib, Pandas e Dash, tanto a construção do layout quanto dos callbacks. Se não dominarem alguns desses conceitos, voltem nas aulas ou dos módulos que eu comento esses pontos, mas eu vou tentar ir explicando cada um deles para que o conceito geral não fique muito vago.
+
+7
+00:02:06.000 --> 00:02:33.000
+Outra coisa, eu vou deixar em anexo aqui um conjunto que eu chamei de Starter. Vocês vão abrir ele, vão ter algumas pastinhas já com a configuração inicial que eu vou desenvolver em cima dela, que vai conter uma estrutura que eu ultimamente tenho utilizado para construir Dash, por isso que eu acho mais robusta, permite melhor trabalhar em equipe, deixa os códigos mais organizados. E tem o nosso conjunto de dados já tratado. Por quê? Porque para esse projeto eu utilizei esse arquivo de dados aqui do Kaggle.
+
+8
+00:02:33.000 --> 00:03:01.000
+Eu vou colocar isso aqui na descrição também, mas assim, o que acontece? Esse nosso conjunto de dados tem uma série de informações e ele tem aqui um endereço. E para poder colocar no gráfico aqueles pontinhos, como vocês estão vendo aqui, eu tive que fazer um processo um pouquinho complexo, que eu acho que foge do escopo do nosso projeto aqui, que era utilizar uma API para poder perguntar para o Google qual que é a localização geográfica de cada um desses endereços.
+
+9
+00:03:01.000 --> 00:03:18.000
+Eu vou deixar anexado também esse código, caso vocês queiram dar uma olhadinha de como eu fiz isso, mas em geral vocês vão perceber que se vocês compararem esse arquivo aqui com o arquivo Cleaned que está ali dentro, o arquivo Cleaned, além de algumas organizações a mais que eu fiz, ele contém latitude e longitude, que esse dado original aqui não tinha.
+
+10
+00:03:18.000 --> 00:03:28.000
+Eu não quero entrar em detalhe muito nisso, porque estenderia demais a aula. Qualquer dúvida que tenham em relação a esse ponto específico, ficarem curiosos em relação a isso, me perguntem que eu dou uma orientação melhor depois.
+
+11
+00:03:28.000 --> 00:03:45.000
+Outra coisa que vai ser importante, eu quero que vocês entrem no site macbox.com, cadastrem-se aqui. Ao se cadastrar, vocês vão conseguir gerar uma chave que está disponibilizada aqui embaixo. Eu vou mostrar aqui por cima a minha chave, mas tentem usar a de vocês.
+
+12
+00:03:45.000 --> 00:04:01.000
+Vocês vão copiar essa chave aqui. Esse site aqui, ele tem uma integração com o Plotly que permite que a gente crie esses gráficos e esse tipo de aplicação, quando a gente quiser fazer uma aplicação mais sólida, que muitas pessoas consumam esse tipo de gráfico, talvez a gente tenha que pagar por um plano pró dele.
+
+13
+00:04:01.000 --> 00:04:20.000
+Ele tem uma limitação na quantidade de vezes que a gente pode fazer requisições para ele. Então, se vocês forem ver aqui, eu já usei 697, mas para um projeto pessoal ou para uma empresa de poucas pessoas, talvez eu possa ficar no próprio free, como é o meu caso aqui. Eu estou bem distante de suprir aqui toda a quantidade de dados que eu tenho para consumir nele.
+
+14
+00:04:20.000 --> 00:04:31.000
+Vocês vão criar um arquivo, colocar esse API aqui de vocês e vão carregar no Python. Eu vou mostrar como fazer daqui a pouquinho, mas isso vai ser útil para que a gente consiga trabalhar com esse componente visual aqui.
+
+15
+00:04:31.000 --> 00:04:45.000
+E por último, caso vocês queiram como referência, eu estou utilizando, eu gosto muito de utilizar a biblioteca Dash Bootstrap Components. Ele nos dá alguns componentes visualmente melhores para a gente estilizar o nosso código e dar alguns efeitos de templates.
+
+16
+00:04:45.000 --> 00:05:01.000
+E qualquer dúvida que tenha ou se vocês queiram fazer esse projeto também ou mesmo refinar ele depois, fiquem à vontade para dar uma olhadinha no Bootstrap Components. Tem muita coisa legal aqui de botões e templates e efeitos que tornariam o código de vocês bem mais interessante.
+
+17
+00:05:01.000 --> 00:05:18.000
+E agora a última etapa, antes de ir para o código, eu queria discutir com vocês um pouquinho do planejamento que eu fiz para replicar esse projeto. Então eu sempre sugiro que vocês, antes de saírem programando, deem uma pausa, peguem uma folhinha de caderno, façam algum desenho, alguma estrutura.
+
+18
+00:05:18.000 --> 00:05:35.000
+Tentem até desligar o computador para pensar na estrutura do que vocês vão programar. O que vocês querem quanto resultado, que tipo de arquivos vão precisar, que tipo de estratégias vão ter. Porque ao ter uma visão geral do problema, quando a gente parte para programar em si, a gente consegue desempenhar muito melhor.
+
+19
+00:05:35.000 --> 00:05:49.000
+Então eu tenho um desenho aqui de um projeto que eu vou tentar replicar com vocês, que é aquele dashboard que vocês já viram, mas aqui num esqueminha bem mais simples dele, para a gente entender que componentes a gente vai precisar, que estratégia a gente vai utilizar.
+
+20
+00:05:49.000 --> 00:06:08.000
+Então o que eu vou ter? Eu vou ter aqui um mapa, ele vai estar disposto mais ou menos aqui em 70% do meu espaço vertical total, e aqui eu teria algo em torno de 30% para um gráfico, que é um gráfico que eu fiz utilizando um histograma.
+
+21
+00:06:08.000 --> 00:06:29.000
+Esse histograma daqui, ele vai estar linkado com a variável de análise que a gente selecionar aqui no canto. Aqui eu vou colocar o logo da Asimov, eu vou ter uma distribuição horizontal aqui em torno de, sei lá, 30% para 70%, onde o meu mapa vai ocupar todo esse espaço, tem um espacinho pequenininho aqui para as outras caixas de controle.
+
+22
+00:06:30.000 --> 00:06:47.000
+Eu vou colocar o logo aqui em cima, vou deixar aqui um H2 para colocar um título e vou deixar um P para escrever alguma descrição. P e H2 são tags HTML, a gente vai conseguir utilizar e configurar elas utilizando aquela biblioteca que eu comentei anteriormente, que é o Dash Bootstrap Components.
+
+23
+00:06:48.000 --> 00:07:14.000
+Aqui embaixo eu vou colocar uma descriçãozinha e aqui uma caixa de texto que vai selecionar o que ele chama de Borough. Eu não encontrei, para ser sincero, uma tradução boa do Borough, porque até onde eu entendi, em Nova Iorque existem muitos bairros, cerca de 100, 200 bairros, nomenclatura de bairros, mas eles seriam de distritos, distritos maiores, talvez a tradução seja distrito, até para pensar. Seriam como se fossem grandes aglomerações de grandes bairros.
+
+24
+00:07:15.000 --> 00:07:25.000
+Eu moro em Porto Alegre, por exemplo, aqui a gente poderia chamar de Zona Sul, Zona Norte, Zona Leste, lá eles têm alguns nomes. Eu deixei aqui Borough, mas a gente poderia ter colocado distrito também.
+
+25
+00:07:25.000 --> 00:07:39.000
+Aqui a gente vai ter uma caixa do tipo Dropdown, ou seja, o usuário vai ter que clicar e vai selecionar o que ele quer. Embaixo eu vou ter uma variável de análise e eu também vou ter aqui um controlador, onde eu vou poder selecionar a largura e a altura.
+
+26
+00:07:39.000 --> 00:07:56.000
+Então especificamente o projeto que eu pensei a priori é esse. Esse desenho aqui agora, como vocês já viram, o dashboard completo pode parecer mais simples, mas eu fiz ele olhando para os meus dados e com uma folha em branco. No caso aqui eu utilizei um tablet, claro, mas a estrutura seria semelhante.
+
+27
+00:07:56.000 --> 00:08:19.000
+E se vocês forem perceber, dentro do arquivo starter a gente vai ter dois arquivos. Um arquivo chamado app.py e um arquivo chamado index.py. Se vocês já utilizaram o Dash de alguma outra forma, tentaram replicar alguns projetos ou viram projetos da internet, vocês vão perceber que as pessoas costumam colocar tudo dentro de um grande arquivo.
+
+28
+00:08:19.000 --> 00:08:37.000
+Eles pegam o arquivo .py e colocam tudo lá, o projeto inteiro está lá dentro. Eu não gosto muito dessa forma, foi uma forma que os próprios desenvolvedores do Dash indicam que as pessoas façam, mas eu não gosto muito porque eu acho que ela é muito pesada do ponto de vista de código ficar desorganizado ali dentro.
+
+29
+00:08:37.000 --> 00:09:05.000
+É difícil trabalhar em equipe, é difícil você mesmo conseguir se organizar, tem que ficar subindo e descendo muitas vezes, não consegue trabalhar com duas telas às vezes. Em algumas soluções até consegue, mas principalmente em trabalho em equipe eu não acho muito bom. Então eu encontrei na internet uma alternativa que um próprio usuário da plataforma deu, que ele separa o app, uma parte, um componente central da iniciação do app, do que ele chama da estruturação de layout, de colocar o app para rodar.
+
+30
+00:09:05.000 --> 00:09:18.000
+Pode não fazer muito sentido isso, mas quando a gente separa esses dois elementos da forma que está disposta ali no arquivo starter, vocês vão perceber que a gente conseguiria até quebrar em muito mais etapas o nosso processo.
+
+31
+00:09:18.000 --> 00:09:39.000
+Então o procedimento normal se daria da seguinte forma, a gente criaria um app.py e a gente colocaria imports, depois a gente colocaria um tratamento de dados, depois a gente colocaria o nosso layout e por último a gente colocaria os nossos callbacks, tudo dentro de um único arquivo.
+
+32
+00:09:39.000 --> 00:10:00.000
+Essa alternativa que eu vou apresentar para vocês aqui, a gente vai criar um app que ele não tem muita coisa, um index que ele vai ter mais ou menos uma estrutura semelhante com essa, porém quando a gente começa a trabalhar com projetos muito grande, esse layout aqui ele começa a ficar gigantesco, nosso código pode ter em alguns casos mil linhas, sendo que seiscentas,
+
+33
+00:10:00.000 --> 00:10:10.000
+Então, eu preferi quebrar o layout utilizando uma ideia que outros frameworks de desenvolvimento web já usam, que são os componentes.
+
+34
+00:10:10.000 --> 00:10:18.000
+Com os componentes, a gente consegue quebrar cada um dos nossos elementos em códigos diferentes e especificar o layout deles a parte.
+
+35
+00:10:18.000 --> 00:10:25.000
+Então, aqui vocês vão perceber que a gente vai ter um arquivo para o mapa, um arquivo para esse nosso gráfico e um arquivo para os componentes daqui.
+
+36
+00:10:25.000 --> 00:10:30.000
+Isso vai fazer com que a gente consiga, dentro do index, o nosso layout vai ficar bem pequeno.
+
+37
+00:10:30.000 --> 00:10:33.000
+A gente só vai encaixar os componentes aqui dentro.
+
+38
+00:10:33.000 --> 00:10:35.000
+O callback vai ficar um pouquinho grande.
+
+39
+00:10:35.000 --> 00:10:42.000
+Eu preferi deixar o callback aqui dentro, mas se vocês quiserem, daria para colocar cada componente com o seu callback nos seus arquivos.
+
+40
+00:10:42.000 --> 00:10:45.000
+E a gente vai criando um arquivinho por componente.
+
+41
+00:10:45.000 --> 00:10:51.000
+Eu vou utilizar aqui um underline para representar que é um componente e ele vai ter os seus imports e os seus layouts.
+
+42
+00:10:51.000 --> 00:10:55.000
+Então, essa aqui vai ser a estrutura do nosso projeto e vamos lá.
+
+43
+00:10:55.000 --> 00:10:57.000
+Então, beleza. Vamos programar agora.
+
+44
+00:10:57.000 --> 00:11:04.000
+Então, eu peguei esse arquivo zipado, o starter.zip, desipei, abri ele dentro do Visual Studio Code e obtive esse resultado aqui.
+
+45
+00:11:04.000 --> 00:11:13.000
+A gente tem duas pastas, uma com assets, que vai ter um estilo CSS que eu já deixei pré-configurado para dar o resultado final que eu quero.
+
+46
+00:11:13.000 --> 00:11:19.000
+Para algumas alterações, fontes, alguns distanciamentos, eu uso isso aqui bem padrão nos meus códigos.
+
+47
+00:11:19.000 --> 00:11:21.000
+Então, eu sempre acabo utilizando esse arquivo.
+
+48
+00:11:21.000 --> 00:11:29.000
+Coloquei o logo das imóveis aqui. Fiquem à vontade para trocar se vocês não quiserem, mas eu vou utilizar porque eu quero ter aquele símbolo ali em cima.
+
+49
+00:11:29.000 --> 00:11:31.000
+E o nosso conjunto de dados.
+
+50
+00:11:31.000 --> 00:11:33.000
+Esse conjunto de dados aqui é o conjunto de dados original.
+
+51
+00:11:33.000 --> 00:11:37.000
+Então, ao abrir ele, eu tenho aqui todas as informações que já estão no Kaggle.
+
+52
+00:11:37.000 --> 00:11:41.000
+E aqui dentro, eu já fiz um pré-processamento dos dados limpos.
+
+53
+00:11:41.000 --> 00:11:45.000
+Ou seja, tem algumas informações que eu reorganizei, tirei e troquei alguns valores.
+
+54
+00:11:45.000 --> 00:11:48.000
+Se vocês verem aqui, por exemplo, preço de venda.
+
+55
+00:11:48.000 --> 00:11:51.000
+Quando o preço de venda não está informado, ele tem um tracinho.
+
+56
+00:11:51.000 --> 00:11:54.000
+Aqui eu substituí por zero, principalmente.
+
+57
+00:11:54.000 --> 00:11:57.000
+Tem alguns preços de venda que estão bem baixos. Por quê?
+
+58
+00:11:57.000 --> 00:12:02.000
+Porque às vezes é preciso haver alguma transação financeira com um valor contábil especificado.
+
+59
+00:12:02.000 --> 00:12:05.000
+Só que muitas vezes podem ser transações de familiar para familiar.
+
+60
+00:12:05.000 --> 00:12:09.000
+Por exemplo, eu quero te doar um imóvel, mas tem que ter um valor simbólico ali na transação.
+
+61
+00:12:09.000 --> 00:12:14.000
+Então, tem muitos desses imóveis que tem valores simbólicos e não condizem realmente com a realidade.
+
+62
+00:12:14.000 --> 00:12:17.000
+E aqui eu coloquei a latitude e longitude.
+
+63
+00:12:17.000 --> 00:12:22.000
+Isso aqui eu fiz utilizando essa coluna de endereço aqui no fundo.
+
+64
+00:12:22.000 --> 00:12:26.000
+Vou deixar um arquivinho explicando como eu fiz para vocês utilizarem se tiverem interesse.
+
+65
+00:12:26.000 --> 00:12:31.000
+Mas a grande ideia foi que eu peguei cada um desses interesses, utilizei uma API do Google Maps,
+
+66
+00:12:31.000 --> 00:12:37.000
+pedi para o Google Maps me dar a latitude e a longitude baseado naquele endereço em Nova Iorque.
+
+67
+00:12:37.000 --> 00:12:40.000
+Ele me retornou, eu organizei e joguei no DataFrame aqui.
+
+68
+00:12:41.000 --> 00:12:44.000
+Mas é com Clean Data que a gente vai trabalhar.
+
+69
+00:12:44.000 --> 00:12:46.000
+Então, eu comecei com dois arquivos.
+
+70
+00:12:46.000 --> 00:12:49.000
+Eu vou dar um zoom na tela para vocês conseguirem visualizar melhor.
+
+71
+00:12:49.000 --> 00:12:57.000
+O app.py está dessa forma porque só assim a gente vai conseguir quebrar todo o fluxo do nosso projeto.
+
+72
+00:12:57.000 --> 00:13:01.000
+Senão daria um problema, não conseguiria criar componentes e importar como layout.
+
+73
+00:13:01.000 --> 00:13:05.000
+Depois colocar e instalar dentro do index, dentro desse mesmo arquivo.
+
+74
+00:13:05.000 --> 00:13:08.000
+Então, para criar componentes da forma como eu vou criar,
+
+75
+00:13:08.000 --> 00:13:11.000
+vou separar que vai ter um arquivinho componente para cada um deles.
+
+76
+00:13:11.000 --> 00:13:16.000
+Eu preciso separar o app.py dessa forma, mas a gente não vai trabalhar com ele, ele já está aqui.
+
+77
+00:13:16.000 --> 00:13:18.000
+E o index, o que eu fiz?
+
+78
+00:13:18.000 --> 00:13:22.000
+Eu importei as bibliotecas que eu for utilizar e vou importando novas bibliotecas aqui em cima.
+
+79
+00:13:22.000 --> 00:13:27.000
+Importei o app.py e instanciei já o app.layout.
+
+80
+00:13:27.000 --> 00:13:33.000
+Defini como sendo um container da biblioteca Dash Bootstrap Components.
+
+81
+00:13:33.000 --> 00:13:37.000
+No container, vocês podem encontrar na documentação do Dash Bootstrap Components
+
+82
+00:13:37.000 --> 00:13:41.000
+várias informações sobre como conseguir as distribuições que vocês querem.
+
+83
+00:13:41.000 --> 00:13:44.000
+Mas, em essência, a gente vai ter uma grande caixa.
+
+84
+00:13:44.000 --> 00:13:48.000
+Nessa caixa, eu coloquei o children, uma lista vazia,
+
+85
+00:13:48.000 --> 00:13:51.000
+que eu vou começar a colocar os meus componentes aqui dentro.
+
+86
+00:13:51.000 --> 00:13:53.000
+Então, por enquanto, nosso projeto é só uma caixa.
+
+87
+00:13:53.000 --> 00:13:57.000
+Fluid igual a true, porque eu quero que o componente se preencha
+
+88
+00:13:57.000 --> 00:13:59.000
+todo o espaço que eu der para ele na tela.
+
+89
+00:13:59.000 --> 00:14:02.000
+Esse é um parâmetro importante no Bootstrap Components.
+
+90
+00:14:02.000 --> 00:14:07.000
+E aqui embaixo eu coloquei a configuração padrão que o Python pede,
+
+91
+00:14:07.000 --> 00:14:11.000
+que é ifname igual a main, app.runServer, e eu vou colocar ele em modo de debug
+
+92
+00:14:11.000 --> 00:14:13.000
+para a gente ir vendo os erros que vão acontecendo.
+
+93
+00:14:13.000 --> 00:14:20.000
+Quando eu quiser colocar em produção, basta a gente colocar esse comando aqui.
+
+94
+00:14:20.000 --> 00:14:24.000
+Eu trocaria o runServer, colocaria o IP na qual eu quero rostear
+
+95
+00:14:24.000 --> 00:14:26.000
+e a porta na qual eu quero que ele se rosteie.
+
+96
+00:14:26.000 --> 00:14:29.000
+Mas eu vou deixar aqui por enquanto desse jeito.
+
+97
+00:14:29.000 --> 00:14:34.000
+Se eu abrir um terminal aqui embaixo, eu posso simplesmente executar o index.
+
+98
+00:14:34.000 --> 00:14:37.000
+Aqui ele vai dizer que a porta já está em uso,
+
+99
+00:14:37.000 --> 00:14:42.000
+porque eu deixei rodando o servidor para a gente ir comparando como ele está.
+
+100
+00:14:42.000 --> 00:14:46.000
+Então, eu vou simplesmente trocar aqui para uma porta alternativa.
+
+101
+00:14:46.000 --> 00:14:48.000
+Vou colocar 8051.
+
+102
+00:14:48.000 --> 00:14:51.000
+Assim a gente vai conseguir ter dois projetos em dash rodando.
+
+103
+00:14:51.000 --> 00:14:55.000
+Esse nosso projeto aqui, se vocês derem uma olhadinha,
+
+104
+00:14:55.000 --> 00:14:59.000
+aqui no app tem uma alteração a mais que eu coloquei assim.
+
+105
+00:14:59.000 --> 00:15:01.000
+Use external stylesheet.
+
+106
+00:15:01.000 --> 00:15:04.000
+E eu coloquei dbc.themes.slate.
+
+107
+00:15:04.000 --> 00:15:06.000
+O que é isso?
+
+108
+00:15:06.000 --> 00:15:10.000
+O Dash Bootstrap Components também me permite customizar o meu projeto
+
+109
+00:15:10.000 --> 00:15:13.000
+como um todo usando uma folha de estilos personalizada deles.
+
+110
+00:15:13.000 --> 00:15:17.000
+E essas folhas de estilo aqui podem ser acessadas na documentação
+
+111
+00:15:17.000 --> 00:15:21.000
+na parte de temas, ou seja, entrem no site do Dash Bootstrap Components,
+
+112
+00:15:21.000 --> 00:15:27.000
+acessem temas, e vocês vão ver que existem temas disponíveis
+
+113
+00:15:27.000 --> 00:15:30.000
+que eles são linkados desse bootstrap themes.
+
+114
+00:15:30.000 --> 00:15:34.000
+Então, se eu entrar nesse outro site, a gente tem uma série de temas aqui
+
+115
+00:15:34.000 --> 00:15:37.000
+que a gente poderia escolher para trocar as cores do nosso projeto.
+
+116
+00:15:37.000 --> 00:15:40.000
+Então, se vocês quisessem, por exemplo, usar aqui o journal,
+
+117
+00:15:40.000 --> 00:15:43.000
+que reparem, ele é branco com vermelho aqui em cima,
+
+118
+00:15:43.000 --> 00:15:47.000
+eu poderia vir dentro do app, trocar para journal.
+
+119
+00:15:47.000 --> 00:15:49.000
+Ele até me sugeriu aqui.
+
+120
+00:15:49.000 --> 00:15:51.000
+Eu vou voltar no meu projeto, atualizar.
+
+121
+00:15:51.000 --> 00:15:53.000
+Reparem que ele agora está branco.
+
+122
+00:15:53.000 --> 00:15:56.000
+Provavelmente, se eu for adicionar caixinhas, elas vão ser da cor vermelha.
+
+123
+00:15:56.000 --> 00:15:59.000
+Eu utilizei o slate, porque eu gosto de temas mais escuros,
+
+124
+00:15:59.000 --> 00:16:02.000
+é a proposta do projeto fazer desse jeito.
+
+125
+00:16:02.000 --> 00:16:04.000
+Eu estava utilizando o slate.
+
+126
+00:16:04.000 --> 00:16:07.000
+Tem uma outra que eu acho interessante também, que é o cyborg.
+
+127
+00:16:07.000 --> 00:16:12.000
+Reparem que o slate aqui é um azul mais escuro.
+
+128
+00:16:12.000 --> 00:16:14.000
+O cyborg é preto.
+
+129
+00:16:14.000 --> 00:16:17.000
+Então, fiquem à vontade se quiserem utilizar o slate ou o cyborg,
+
+130
+00:16:17.000 --> 00:16:20.000
+ou qualquer um desses outros temas aqui.
+
+131
+00:16:20.000 --> 00:16:24.000
+Essa é a única coisa que a gente vai fazer dentro do app.py,
+
+132
+00:16:24.000 --> 00:16:25.000
+é trocar o tema.
+
+133
+00:16:25.000 --> 00:16:27.000
+Próxima parte agora.
+
+134
+00:16:27.000 --> 00:16:32.000
+Eu vou começar criando a ingestão de dados e tratamento de dados.
+
+135
+00:16:32.000 --> 00:16:34.000
+Então, para isso, eu vou dar uma reduzidinha aqui
+
+136
+00:16:34.000 --> 00:16:36.000
+para liberar um pouco de espaço para trabalho.
+
+137
+00:16:36.000 --> 00:16:39.000
+Eu vou criar aqui só uma divisãozinha.
+
+138
+00:16:39.000 --> 00:16:43.000
+E eu vou dizer que isso aqui seria o data ingestion.
+
+139
+00:16:43.000 --> 00:16:46.000
+Então, toda essa sessão aqui a gente vai trabalhar
+
+140
+00:16:46.000 --> 00:16:49.000
+importando os nossos dados e fazendo alguns pré-processamentos.
+
+141
+00:16:49.000 --> 00:16:52.000
+Para trabalhar com dados, eu vou utilizar o pandas.
+
+142
+00:16:52.000 --> 00:16:54.000
+Então, eu vou dar o import pandas spd.
+
+143
+00:16:54.000 --> 00:16:56.000
+E aqui eu vou começar com essa primeira linha de código.
+
+144
+00:16:56.000 --> 00:17:00.000
+Vou colocar dfdata igual a pd e vou usar a função read csv.
+
+145
+00:17:00.000 --> 00:17:05.000
+E eu quero ler o arquivo csv que está disponível dentro do dataset,
+
+146
+00:17:05.000 --> 00:17:06.000
+chamado clean data.
+
+147
+00:17:06.000 --> 00:17:07.000
+É esse cara daqui.
+
+148
+00:17:07.000 --> 00:17:10.000
+E eu vou dizer que minha coluna está no índice zero.
+
+149
+00:17:10.000 --> 00:17:13.000
+Se eu executar todas as linhas aqui em cima,
+
+150
+00:17:13.000 --> 00:17:16.000
+no Mac eu configurei já para executar as linhas selecionadas
+
+151
+00:17:16.000 --> 00:17:18.000
+como alt enter.
+
+152
+00:17:18.000 --> 00:17:20.000
+No Mac seria um command enter.
+
+153
+00:17:20.000 --> 00:17:22.000
+Vocês podem configurar e voltar nas configurações
+
+154
+00:17:22.000 --> 00:17:26.000
+do Visual Studio Code lá nas primeiras aulas do Python Starter,
+
+155
+00:17:26.000 --> 00:17:27.000
+caso precisem disso.
+
+156
+00:17:27.000 --> 00:17:29.000
+Eu gosto de utilizar o terminal interativo aqui
+
+157
+00:17:29.000 --> 00:17:32.000
+para ir interagindo e testando o meu código.
+
+158
+00:17:32.000 --> 00:17:34.000
+Então, aqui eu vou executar essa linha de código.
+
+159
+00:17:34.000 --> 00:17:37.000
+Eu vou simplesmente selecionar o dfdata e vou executar
+
+160
+00:17:37.000 --> 00:17:39.000
+e vou ver o que eu tenho aqui.
+
+161
+00:17:39.000 --> 00:17:40.000
+Eu já tenho carregado o meu dado.
+
+162
+00:17:40.000 --> 00:17:42.000
+Aqui não é muito bom de ver,
+
+163
+00:17:42.000 --> 00:17:44.000
+até porque eu também dei um zoom para vocês conseguirem
+
+164
+00:17:44.000 --> 00:17:45.000
+ver melhor a tela.
+
+165
+00:17:45.000 --> 00:17:47.000
+Se eu voltasse, até ficaria um pouco melhor de ver.
+
+166
+00:17:47.000 --> 00:17:49.000
+Eu, em geral, programo desse jeito aqui.
+
+167
+00:17:49.000 --> 00:17:52.000
+Mas como eu estou tentando fazer de um jeito que fique claro
+
+168
+00:17:52.000 --> 00:17:55.000
+para vocês visualizarem, eu perco um pouco dessa possibilidade.
+
+169
+00:17:55.000 --> 00:17:57.000
+Mas o meu dado está aqui.
+
+170
+00:17:57.000 --> 00:17:59.000
+Eu não vou visualizar ele por inteiro aqui,
+
+171
+00:17:59.000 --> 00:18:01.000
+mas algumas das operações dá para ser feitas aqui.
+
+172
+00:18:01.000 --> 00:18:02.000
+Próxima coisa.
+
+173
+00:18:02.000 --> 00:18:04.000
+Eu vou calcular duas variáveis aqui,
+
+174
+00:18:04.000 --> 00:18:06.000
+que seriam a latitude média e longitude média,
+
+175
+00:18:06.000 --> 00:18:08.000
+porque eu vou utilizar para centralizar o meu ponto,
+
+176
+00:18:08.000 --> 00:18:10.000
+o meu mapa naquele ponto central.
+
+177
+00:18:10.000 --> 00:18:12.000
+Então, eu só deixei calculado aqui,
+
+178
+00:18:12.000 --> 00:18:15.000
+dfdata, latitude e longitude, média deles.
+
+179
+00:18:15.000 --> 00:18:18.000
+E agora eu vou começar alguns pequenos tratamentos de dados.
+
+180
+00:18:18.000 --> 00:18:21.000
+Primeiro deles, o meu dado, por padrão,
+
+181
+00:18:21.000 --> 00:18:25.000
+ele vai estar com a metragem em pé quadrado.
+
+182
+00:18:25.000 --> 00:18:28.000
+E os Estados Unidos, para variar todas as unidades de medida,
+
+183
+00:18:28.000 --> 00:18:31.000
+todas as coisas que eles fazem, tudo trocado em relação a gente.
+
+184
+00:18:31.000 --> 00:18:34.000
+A temperatura é Fahrenheit, é que todo mundo inteiro usa Celsius.
+
+185
+00:18:34.000 --> 00:18:37.000
+O peso, o mundo inteiro usa quilo, eles usam libra.
+
+186
+00:18:37.000 --> 00:18:40.000
+Metragem, o mundo inteiro usa centímetro, eles usam polegada.
+
+187
+00:18:40.000 --> 00:18:43.000
+O mundo inteiro usa metro, eles usam pé.
+
+188
+00:18:43.000 --> 00:18:45.000
+Eles são assim, eles gostam de ficar variando.
+
+189
+00:18:45.000 --> 00:18:47.000
+A gente usa quilômetro, eles usam milha.
+
+190
+00:18:47.000 --> 00:18:49.000
+Então, assim, todas as coisas deles são diferentes.
+
+191
+00:18:49.000 --> 00:18:52.000
+Não seria diferente aqui para o metragem de apartamento.
+
+192
+00:18:52.000 --> 00:18:53.000
+Eles usam pé quadrado.
+
+193
+00:18:53.000 --> 00:18:55.000
+Eu vou converter isso aqui para metro quadrado.
+
+194
+00:18:55.000 --> 00:18:57.000
+Eu preciso fazer uma divisão por esse valor.
+
+195
+00:18:57.000 --> 00:19:01.000
+E eu criei uma coluna aqui, no caso do meu data frame, contendo isso.
+
+196
+00:19:01.000 --> 00:19:02.000
+Próxima informação.
+
+197
+00:19:02.000 --> 00:19:05.000
+Eu vi que nesse conjunto de dados tem alguns imóveis
+
+198
+00:19:05.000 --> 00:19:08.000
+que eles estão com problemas em relação ao ano,
+
+199
+00:19:08.000 --> 00:19:09.000
+não tem informação de ano.
+
+200
+00:19:09.000 --> 00:19:13.000
+Então, eu decidi tirar fora esses apartamentos
+
+201
+00:19:13.000 --> 00:19:14.000
+que não têm o ano definido.
+
+202
+00:19:14.000 --> 00:19:17.000
+Vocês poderiam ter feito outra operação, se quisessem,
+
+203
+00:19:17.000 --> 00:19:19.000
+mas eu fiz aqui com o meu data frame.
+
+204
+00:19:19.000 --> 00:19:21.000
+Ele vai ser igual ao próprio data frame
+
+205
+00:19:21.000 --> 00:19:24.000
+quando o ano for maior que zero.
+
+206
+00:19:24.000 --> 00:19:27.000
+Aqui, a gente pode, talvez, até perder alguns valores.
+
+207
+00:19:27.000 --> 00:19:28.000
+Então, vou dar um ponto shape.
+
+208
+00:19:28.000 --> 00:19:31.000
+Por exemplo, a gente tem 29 mil apartamentos.
+
+209
+00:19:31.000 --> 00:19:33.000
+E aqui, se eu desse um ponto shape
+
+210
+00:19:33.000 --> 00:19:36.000
+apenas nessa parte dos dados,
+
+211
+00:19:36.000 --> 00:19:39.000
+a gente teria aqui cerca de 10 apartamentos sendo perdidos.
+
+212
+00:19:39.000 --> 00:19:41.000
+Isso aqui pode parecer pouca coisa,
+
+213
+00:19:41.000 --> 00:19:43.000
+mas no mapa, quando a gente criar um mapa por ano,
+
+214
+00:19:43.000 --> 00:19:46.000
+vai ficar bem bugado, porque ele vai se organizar
+
+215
+00:19:46.000 --> 00:19:49.000
+e ficar com dados muito fora, ficar com dados lá no canto
+
+216
+00:19:49.000 --> 00:19:54.000
+que não condizem muito bem com a distribuição real dos anos.
+
+217
+00:19:54.000 --> 00:19:55.000
+Próxima coisa.
+
+218
+00:19:55.000 --> 00:19:57.000
+Eu fiz um pré-processamento aqui,
+
+219
+00:19:57.000 --> 00:20:00.000
+utilizando, pegando a coluna sale date,
+
+220
+00:20:00.000 --> 00:20:08.240
+A data do ano da venda e apliquei um pd.toDateTime porque se vocês virem aqui no canto,
+
+221
+00:20:08.240 --> 00:20:13.520
+eu vou selecionar essa coluna só até aqui e executar, vocês vão ver que isso aqui está certinho,
+
+222
+00:20:13.520 --> 00:20:17.240
+parece ano, só que na verdade o Pandas interpretou isso como objeto.
+
+223
+00:20:17.800 --> 00:20:20.880
+Quando ele interpreta como objeto quer dizer que ele está vendo isso aqui como string,
+
+224
+00:20:20.880 --> 00:20:23.680
+ele não conseguiu entender a data que contém ali dentro.
+
+225
+00:20:24.040 --> 00:20:28.800
+Então eu peguei essa coluna e apliquei uma função toDateTime e substituí nela mesmo.
+
+226
+00:20:29.240 --> 00:20:36.600
+Se eu executo essa linha e executo essa coluna novamente, vocês vão reparar que a princípio
+
+227
+00:20:36.600 --> 00:20:40.480
+pareceu igual, só que o dtype aqui no canto agora está dateTime.
+
+228
+00:20:40.720 --> 00:20:44.520
+Isso aqui vai ser importante para a gente conseguir visualizar nos dados do mapa
+
+229
+00:20:44.520 --> 00:20:46.200
+as coisas distribuídas ao longo do tempo.
+
+230
+00:20:46.680 --> 00:20:52.720
+E aqui por último eu vou colocar algumas últimas alterações que eu fiz nesse meu conjunto de dados,
+
+231
+00:20:53.000 --> 00:20:54.360
+que é a primeira delas.
+
+232
+00:20:54.560 --> 00:20:57.440
+Alguns imóveis estão com metragem muito grande.
+
+233
+00:20:57.680 --> 00:21:02.000
+Esse conjunto de dados aqui ele vai desde apartamentos pequenos, kitnets, jk,
+
+234
+00:21:02.720 --> 00:21:07.760
+até vendas de pavilhões gigantescos, até coisas, talvez, acho que até estádios de futebol
+
+235
+00:21:07.760 --> 00:21:10.840
+ou transações de estádios de alguma coisa, não sei.
+
+236
+00:21:10.840 --> 00:21:15.040
+Então tem imóveis aí com, sei lá, 100 mil metros quadrados.
+
+237
+00:21:15.040 --> 00:21:18.520
+E quando eu colocava no gráfico ficavam aqueles pontos gigantescos,
+
+238
+00:21:18.520 --> 00:21:21.120
+que depois vocês vão dar uma olhadinha, e pontos pequenos,
+
+239
+00:21:21.120 --> 00:21:23.440
+todos os outros apartamentos eram preços em pontos muito pequenos.
+
+240
+00:21:23.840 --> 00:21:26.080
+Então eu resolvi, para dar uma padronizada, eu fiz o seguinte.
+
+241
+00:21:26.360 --> 00:21:29.880
+Quando a metragem for maior que 10 mil, eu digo que é 10 mil.
+
+242
+00:21:30.160 --> 00:21:33.960
+Não quero ficar vendo aqueles pontos gigantescos no mapa e bagunçando todos os outros pontos.
+
+243
+00:21:33.960 --> 00:21:35.440
+Vamos colocar um certo padrão aqui.
+
+244
+00:21:35.800 --> 00:21:43.680
+E aí por último, eu ainda fiz que quando o preço for maior do que 550 milhões, desculpa,
+
+245
+00:21:44.160 --> 00:21:45.800
+eu coloquei como 150 milhões.
+
+246
+00:21:45.800 --> 00:21:47.120
+Aqui faltou um número aqui no final.
+
+247
+00:21:47.120 --> 00:21:47.840
+Ah, não, está certo.
+
+248
+00:21:48.680 --> 00:21:53.880
+Só para que a gente também tenha uma certa noção boa de distribuição de preço,
+
+249
+00:21:53.880 --> 00:21:58.120
+porque se não, tem imóveis que são vendidos, sei lá, próximo de 1 bilhão no estádio, por exemplo.
+
+250
+00:21:58.520 --> 00:22:02.320
+E aí todos os outros pontos que seriam vendas de imóveis vão estar distribuídos aí.
+
+251
+00:22:02.680 --> 00:22:05.240
+Então a gente não vai conseguir ver as nuances das diferenças de preço.
+
+252
+00:22:05.680 --> 00:22:08.240
+Então eu dei essa corrigidinha e também fiz o mesmo,
+
+253
+00:22:08.240 --> 00:22:10.640
+porque existem muitas transações com valores simbólicos.
+
+254
+00:22:10.640 --> 00:22:12.640
+O apartamento sendo vendido a 10 dólares,
+
+255
+00:22:12.640 --> 00:22:16.400
+que a gente sabe que são transações que são feitas entre pessoas
+
+256
+00:22:16.400 --> 00:22:18.760
+com um valor que não condiz com o valor real do imóvel.
+
+257
+00:22:18.760 --> 00:22:22.960
+Então tudo que custar menos de 10 mil dólares, eu coloquei como sendo 10 mil dólares.
+
+258
+00:22:23.360 --> 00:22:23.960
+Ok?
+
+259
+00:22:23.960 --> 00:22:24.800
+Então é isso.
+
+260
+00:22:24.800 --> 00:22:30.480
+Esse vai ser o tratamento de dados que eu fiz para organizar o meu DataFrame
+
+261
+00:22:30.480 --> 00:22:32.480
+e ele poder encaixar melhor nos dados.
+
+262
+00:22:32.480 --> 00:22:35.480
+Talvez isso aqui esteja parecendo para vocês um pouco arbitrário.
+
+263
+00:22:35.480 --> 00:22:37.480
+Por que eu decidi fazer isso dessa forma?
+
+264
+00:22:37.480 --> 00:22:41.480
+E na prática, quando vocês forem pegar os conjuntos de dados de vocês,
+
+265
+00:22:41.480 --> 00:22:45.680
+vocês vão sentindo os dados, vão sentindo e entendendo que tipo de alteração
+
+266
+00:22:45.680 --> 00:22:48.960
+e que tipo de processos isso aqui seria necessário.
+
+267
+00:22:48.960 --> 00:22:51.680
+Eu teria que parar para vocês, olhar para o conjunto de dados,
+
+268
+00:22:51.680 --> 00:22:53.680
+ver cada um deles o que precisa.
+
+269
+00:22:53.680 --> 00:22:55.680
+Daqui a pouco você tem um dado lá que é float,
+
+270
+00:22:55.680 --> 00:22:59.680
+mas o Pandas não entendeu muito bem o que é float, tem que tratar.
+
+271
+00:22:59.680 --> 00:23:01.680
+Daqui a pouco tem algum conjunto de dados de data
+
+272
+00:23:01.680 --> 00:23:03.680
+e vocês vão ter uma outra simbologia aqui.
+
+273
+00:23:03.680 --> 00:23:05.680
+Daqui a pouco não seja tão bonitinha quanto essa,
+
+274
+00:23:05.680 --> 00:23:08.680
+mas está dia, barra, ano, traço, mês.
+
+275
+00:23:08.680 --> 00:23:10.680
+Vocês vão ter que tratar da forma específica.
+
+276
+00:23:10.680 --> 00:23:15.680
+Então esse processo aqui de ingestão de data, ele é o mais personalizável possível.
+
+277
+00:23:15.680 --> 00:23:18.680
+Ele depende únicamente dos dados de vocês
+
+278
+00:23:18.680 --> 00:23:20.680
+e da forma como vocês querem dispor isso.
+
+279
+00:23:20.680 --> 00:23:23.680
+Não tem uma forma certa de se fazer.
+
+280
+00:23:23.680 --> 00:23:28.680
+Tudo vai envolver de vocês saberem aonde querem chegar e qual o ponto de partida.
+
+281
+00:23:28.680 --> 00:23:32.680
+E aqui no meio vocês vão tentando inserir todos os conhecimentos
+
+282
+00:23:32.680 --> 00:23:35.680
+das aulas de Pandas, das aulas de Dash e assim por diante.
+
