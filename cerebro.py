@@ -104,6 +104,10 @@ def buscar_conceitos(c,G):
         nn=norm(nome); N=consulta(nome); no=sum(tem(g,nn) for g in G)
         if all(any(sg(a)&sg(g) for g in G) for a in N) or (no and all(tem(g,txt) for g in G)): L.append((no,(None,'conceito',arq,nome,'Página aprovada','','Em uma frase',frase,0)))
     return [x for _,x in sorted(L,key=lambda y:-y[0])[:2]]
+def plataformas(cursos):
+    G={}
+    for x in cursos: G.setdefault(x.get('plataforma',x['origem']),[]).append(x)
+    return G
 def indexar():
     DB.parent.mkdir(exist_ok=True); tmp=DB.with_suffix('.novo'); tmp.unlink(missing_ok=True); c=sqlite3.connect(tmp)
     c.executescript('''create table aula(id integer primary key,curso,arq,titulo,disc,modulo,dur,status,palavras int);
@@ -134,9 +138,10 @@ def indexar():
     cod=indexar_codigos(c); c.commit(); c.close(); tmp.replace(DB)
     for k,d in temas.items():
         L=[f"---\ntipo: tema\ntema: {json.dumps(d['nome'],ensure_ascii=False)}\ngrupo: {json.dumps(d['grupo'],ensure_ascii=False)}\n---\n\n# {d['nome']}\n\n[Índice](../INDICE.md) · [Minhas notas sobre este tema](../notas/{k}.md)\n\n_Página gerada: não edite aqui, escreva nas suas notas._\n"]
-        for cu in cursos:
+        for pl,cu in ((pl,cu) for pl,cs in plataformas(cursos).items() for cu in cs):
             A=sorted((x for x in por[k] if x[2]==cu['sigla']),reverse=True)
-            L.append(f"\n## {cu['origem']} — {len(A)} aulas\n")
+            if f'\n## {pl}' not in L: L.append(f'\n## {pl}')
+            L.append(f"\n### {cu['nome']} — {len(A)} aulas\n")
             if not A: L.append('Nenhuma aula com foco neste tema.')
             for j,(_,n,_,rel,t,di,du) in enumerate(A[:40]):
                 if j==0: L.append('**Comece por estas:**\n')
@@ -146,13 +151,14 @@ def indexar():
         (R/'temas'/f'{k}.md').write_text('\n'.join(L)+'\n',encoding='utf8')
         nf=R/'notas'/f'{k}.md'
         if not nf.exists(): nf.write_text(f"---\ntipo: nota\ntema: {json.dumps(d['nome'],ensure_ascii=False)}\n---\n\n# {d['nome']} — minhas notas\n\n[Aulas deste tema](../temas/{k}.md)\n\n## Em uma frase\n\n## O que aprendi\n\n## Dúvidas\n\n## Onde usei\n",encoding='utf8')
-    L=['# Base de conhecimento\n','Conhecimento dos cursos, organizado por tema.\n','## Cursos\n']+[f"- [{x['nome']}]({x['pasta']}/{x['indice']}) — {x['origem']}, {tot[x['sigla']]} itens" for x in cursos]
+    L=['# Base de conhecimento\n','Conhecimento dos cursos, organizado por tema.\n','## Cursos']
+    for pl,cs in plataformas(cursos).items(): L+=[f'\n### {pl}\n']+[f"- [{x['nome']}]({x['pasta']}/{x['indice']}) — {tot[x['sigla']]} aulas" for x in cs]
     if con: L+=['\n## Conceitos\n']+[f'- [{n}]({quote(a,safe="/.")}) — {fr}' for a,n,fr,_ in con]
     g=None
     L.append('\n## Temas\n')
     for k,d in temas.items():
         if d['grupo']!=g: g=d['grupo']; L.append(f'\n### {g}\n')
-        L.append(f"- [{d['nome']}](temas/{k}.md) — "+', '.join(f"{sum(x[2]==c['sigla'] for x in por[k])} {c['origem'].split(' /')[0]}" for c in cursos))
+        L.append(f"- [{d['nome']}](temas/{k}.md) — "+', '.join(f"{sum(x[2] in {c['sigla'] for c in cs} for x in por[k])} {pl}" for pl,cs in plataformas(cursos).items()))
     (R/'INDICE.md').write_text('\n'.join(L)+'\n',encoding='utf8'); print('Aulas indexadas:',tot,'| temas:',len(temas),*(['| códigos:',cod] if cod else []))
 def consulta(q):
     w=norm(q).split(); G=[]; i=0

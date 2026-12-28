@@ -11,197 +11,203 @@ grupo: "Arquitetura e operação"
 _Página gerada: não edite aqui, escreva nas suas notas._
 
 
-## UniPDS / Anhanguera — 42 aulas
+## UniPDS
+
+### Engenharia de Software em IA Aplicada — 42 aulas
 
 **Comece por estas:**
 
-- [Pipeline de Aplicações](../cursos/unipds/d12-carreira-e-entrevistas-para-engenheiros-de/m05/d12-m05-a05-pipeline-de-aplicacoes.md) — Carreira e Entrevistas para Engenheiros de AI Aplicada, 14:13, 34 menções
-- [O QUE PODEMOS FAZER COM IA EM DEVOPS? (PT-1)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m13/d06-m13-a12-o-que-podemos-fazer-com-ia-em-devops-pt-1.md) — Ferramentas de IA para DevOps, 08:12, 6 menções
-- [O QUE PODEMOS FAZER COM IA EM DEVOPS? (PT-2)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m13/d06-m13-a13-o-que-podemos-fazer-com-ia-em-devops-pt-2.md) — Ferramentas de IA para DevOps, 08:38, 3 menções
-- [O QUE PODEMOS FAZER COM IA EM DEVOPS? (PT-3)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m13/d06-m13-a14-o-que-podemos-fazer-com-ia-em-devops-pt-3.md) — Ferramentas de IA para DevOps, 13:04, 3 menções
-- [PODCAST 01 - DEVOPS E OS RISCOS DO SUPPLY CHAIN ATTACK NA ERA DA IA](../cursos/unipds/d06-ferramentas-de-ia-para-devops/podcast/d06-podcast-a01-podcast-01-devops-e-os-riscos-do-supply-chain.md) — Ferramentas de IA para DevOps, 1:07:47, 11 menções
-- [GITHUB E GITHUB ACTIONS](../cursos/unipds/d11-projeto-integrador-capstone-project/m01/d11-m01-a04-github-e-github-actions.md) — Projeto Integrador – Capstone Project, 09:02, 0 menções
-- [CRIANDO PIPELINE COMPLETO COM FLUXOS CONDICIONAIS E TESTES AUTOMATIZADOS](../cursos/unipds/d02-apis-de-ia-generativa-e-prompt-engineering/m02/d02-m02-a04-criando-pipeline-completo-com-fluxos-condicionais.md) — APIs de IA Generativa e Prompt Engineering, 05:40, 0 menções
-- [RELAÇÃO COM SUA REDE DE RECRUTADORES](../cursos/unipds/d12-carreira-e-entrevistas-para-engenheiros-de/m05/d12-m05-a06-relacao-com-sua-rede-de-recrutadores.md) — Carreira e Entrevistas para Engenheiros de AI Aplicada, 03:28, 10 menções
+- [Pipeline de Aplicações](../cursos/unipds/engenharia-de-software-em-ia-aplicada/d12-carreira-e-entrevistas-para-engenheiros-de/m05/d12-m05-a05-pipeline-de-aplicacoes.md) — Carreira e Entrevistas para Engenheiros de AI Aplicada, 14:13, 34 menções
+- [O QUE PODEMOS FAZER COM IA EM DEVOPS? (PT-1)](../cursos/unipds/engenharia-de-software-em-ia-aplicada/d06-ferramentas-de-ia-para-devops/m13/d06-m13-a12-o-que-podemos-fazer-com-ia-em-devops-pt-1.md) — Ferramentas de IA para DevOps, 08:12, 6 menções
+- [O QUE PODEMOS FAZER COM IA EM DEVOPS? (PT-2)](../cursos/unipds/engenharia-de-software-em-ia-aplicada/d06-ferramentas-de-ia-para-devops/m13/d06-m13-a13-o-que-podemos-fazer-com-ia-em-devops-pt-2.md) — Ferramentas de IA para DevOps, 08:38, 3 menções
+- [O QUE PODEMOS FAZER COM IA EM DEVOPS? (PT-3)](../cursos/unipds/engenharia-de-software-em-ia-aplicada/d06-ferramentas-de-ia-para-devops/m13/d06-m13-a14-o-que-podemos-fazer-com-ia-em-devops-pt-3.md) — Ferramentas de IA para DevOps, 13:04, 3 menções
+- [PODCAST 01 - DEVOPS E OS RISCOS DO SUPPLY CHAIN ATTACK NA ERA DA IA](../cursos/unipds/engenharia-de-software-em-ia-aplicada/d06-ferramentas-de-ia-para-devops/podcast/d06-podcast-a01-podcast-01-devops-e-os-riscos-do-supply-chain.md) — Ferramentas de IA para DevOps, 1:07:47, 11 menções
+- [GITHUB E GITHUB ACTIONS](../cursos/unipds/engenharia-de-software-em-ia-aplicada/d11-projeto-integrador-capstone-project/m01/d11-m01-a04-github-e-github-actions.md) — Projeto Integrador – Capstone Project, 09:02, 0 menções
+- [CRIANDO PIPELINE COMPLETO COM FLUXOS CONDICIONAIS E TESTES AUTOMATIZADOS](../cursos/unipds/engenharia-de-software-em-ia-aplicada/d02-apis-de-ia-generativa-e-prompt-engineering/m02/d02-m02-a04-criando-pipeline-completo-com-fluxos-condicionais.md) — APIs de IA Generativa e Prompt Engineering, 05:40, 0 menções
+- [RELAÇÃO COM SUA REDE DE RECRUTADORES](../cursos/unipds/engenharia-de-software-em-ia-aplicada/d12-carreira-e-entrevistas-para-engenheiros-de/m05/d12-m05-a06-relacao-com-sua-rede-de-recrutadores.md) — Carreira e Entrevistas para Engenheiros de AI Aplicada, 03:28, 10 menções
 
 **Também falam do tema:**
 
-- [COMO GERENCIAR SUAS DEZENAS DE APLICAÇÕES](../cursos/unipds/d12-carreira-e-entrevistas-para-engenheiros-de/m05/d12-m05-a14-como-gerenciar-suas-dezenas-de-aplicacoes.md) — Carreira e Entrevistas para Engenheiros de AI Aplicada, 06:19, 11 menções
-- [EFICIÊNCIA EXTREMA NO CICLO DE ENTREGA (PT-1)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m08/d06-m08-a01-eficiencia-extrema-no-ciclo-de-entrega-pt-1.md) — Ferramentas de IA para DevOps, 05:47, 2 menções
-- [EFICIÊNCIA EXTREMA NO CICLO DE ENTREGA (PT-2)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m08/d06-m08-a02-eficiencia-extrema-no-ciclo-de-entrega-pt-2.md) — Ferramentas de IA para DevOps, 06:21, 6 menções
-- [Follow-Up](../cursos/unipds/d12-carreira-e-entrevistas-para-engenheiros-de/m05/d12-m05-a08-follow-up.md) — Carreira e Entrevistas para Engenheiros de AI Aplicada, 04:34, 5 menções
-- [EFICIÊNCIA EXTREMA NO CICLO DE ENTREGA (PT-4)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m08/d06-m08-a04-eficiencia-extrema-no-ciclo-de-entrega-pt-4.md) — Ferramentas de IA para DevOps, 02:37, 2 menções
-- [O NASCIMENTO DO NOSSO BOT FULL-STACK (PT-3)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m12/d06-m12-a03-o-nascimento-do-nosso-bot-full-stack-pt-3.md) — Ferramentas de IA para DevOps, 06:02, 5 menções
-- [GOVERNANÇA, COMPLIANCE E QUALIDADE (PT-1)](../cursos/unipds/d07-ferramentas-de-ia-para-gestao-de-projetos/m08/d07-m08-a01-governanca-compliance-e-qualidade-pt-1.md) — Ferramentas de IA para Gestão de projetos, 25:20, 15 menções
-- [O PODER DA IA COM SEGURANÇA NO SLACK/TEAMS (PT-3)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m06/d06-m06-a03-o-poder-da-ia-com-seguranca-no-slack-teams-pt-3.md) — Ferramentas de IA para DevOps, 02:42, 2 menções
-- [O PODER DA IA COM SEGURANÇA NO SLACK/TEAMS (PT-2)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m06/d06-m06-a02-o-poder-da-ia-com-seguranca-no-slack-teams-pt-2.md) — Ferramentas de IA para DevOps, 09:14, 5 menções
-- [O PODER DA IA COM SEGURANÇA NO SLACK/TEAMS (PT-1)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m06/d06-m06-a01-o-poder-da-ia-com-seguranca-no-slack-teams-pt-1.md) — Ferramentas de IA para DevOps, 07:43, 4 menções
-- [DA AUTOMAÇÃO À INTELIGÊNCIA AGÊNTICA (PT-2)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m01/d06-m01-a02-da-automacao-a-inteligencia-agentica-pt-2.md) — Ferramentas de IA para DevOps, 08:30, 4 menções
-- [EFICIÊNCIA EXTREMA NO CICLO DE ENTREGA (PT-3)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m08/d06-m08-a03-eficiencia-extrema-no-ciclo-de-entrega-pt-3.md) — Ferramentas de IA para DevOps, 04:53, 2 menções
-- [GERAÇÃO, AUDITORIA E SELF-HEALING COM IA (PT-1)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m02/d06-m02-a01-geracao-auditoria-e-self-healing-com-ia-pt-1.md) — Ferramentas de IA para DevOps, 10:59, 5 menções
-- [PLANEJAMENTO E ESCOPO COM IA (REQUIREMENTS COPILOT) (PT-1)](../cursos/unipds/d07-ferramentas-de-ia-para-gestao-de-projetos/m01/d07-m01-a01-planejamento-e-escopo-com-ia-requirements-copilot.md) — Ferramentas de IA para Gestão de projetos, 21:01, 6 menções
-- [PLANEJAMENTO E ESCOPO COM IA (REQUIREMENTS COPILOT) (PT-3)](../cursos/unipds/d07-ferramentas-de-ia-para-gestao-de-projetos/m01/d07-m01-a03-planejamento-e-escopo-com-ia-requirements-copilot.md) — Ferramentas de IA para Gestão de projetos, 22:14, 6 menções
-- [GERAÇÃO, AUDITORIA E SELF-HEALING COM IA (PT-2)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m02/d06-m02-a02-geracao-auditoria-e-self-healing-com-ia-pt-2.md) — Ferramentas de IA para DevOps, 08:52, 3 menções
-- [GERAÇÃO, AUDITORIA E SELF-HEALING COM IA (PT-3)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m02/d06-m02-a03-geracao-auditoria-e-self-healing-com-ia-pt-3.md) — Ferramentas de IA para DevOps, 10:54, 4 menções
-- [GOVERNANÇA, COMPLIANCE E QUALIDADE (PT-2)](../cursos/unipds/d07-ferramentas-de-ia-para-gestao-de-projetos/m08/d07-m08-a02-governanca-compliance-e-qualidade-pt-2.md) — Ferramentas de IA para Gestão de projetos, 27:23, 7 menções
-- [FINE-TUNING VIA API (UPLOAD E TRAIN) (PT-1)](../cursos/unipds/d09-processamento-de-dados-e-fine-tuning-de/m03/d09-m03-a01-fine-tuning-via-api-upload-e-train-pt-1.md) — Processamento de Dados e Fine-Tuning de Modelos, 19:27, 5 menções
-- [DA AUTOMAÇÃO À INTELIGÊNCIA AGÊNTICA (PT-4)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m01/d06-m01-a04-da-automacao-a-inteligencia-agentica-pt-4.md) — Ferramentas de IA para DevOps, 03:16, 1 menções
-- [REDUZINDO MTTR COM INTELIGÊNCIA AGÊNTICA (PT-2)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m04/d06-m04-a02-reduzindo-mttr-com-inteligencia-agentica-pt-2.md) — Ferramentas de IA para DevOps, 09:26, 3 menções
-- [ORQUESTRAÇÃO E SRE ASSISTIDA POR IA (PT-1)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m03/d06-m03-a01-orquestracao-e-sre-assistida-por-ia-pt-1.md) — Ferramentas de IA para DevOps, 13:18, 4 menções
-- [INTERFACE DO AGENTE: DASHBOARDS COM STREAMLIT NO KUBERNETES (PT-2)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m13/d06-m13-a09-interface-do-agente-dashboards-com-streamlit-no.md) — Ferramentas de IA para DevOps, 08:36, 2 menções
-- [GESTÃO FINANCEIRA CLOUD COM IA (PT-1)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m09/d06-m09-a01-gestao-financeira-cloud-com-ia-pt-1.md) — Ferramentas de IA para DevOps, 13:21, 3 menções
-- [CLOUD SIMULADA: LOCALSTACK DENTRO DO KUBERNETES (PT-1)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m13/d06-m13-a06-cloud-simulada-localstack-dentro-do-kubernetes-pt.md) — Ferramentas de IA para DevOps, 10:47, 2 menções
-- [DOCKERIZAÇÃO: CRIANDO O ARTEFATO DE IA IMUTÁVEL (PT-3)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m13/d06-m13-a03-dockerizacao-criando-o-artefato-de-ia-imutavel-pt.md) — Ferramentas de IA para DevOps, 05:32, 1 menções
-- [DA AUTOMAÇÃO À INTELIGÊNCIA AGÊNTICA (PT-1)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m01/d06-m01-a01-da-automacao-a-inteligencia-agentica-pt-1.md) — Ferramentas de IA para DevOps, 11:52, 2 menções
-- [PRIORIZAÇÃO INTELIGENTE DE VULNERABILIDADES (PT-3)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m07/d06-m07-a03-priorizacao-inteligente-de-vulnerabilidades-pt-3.md) — Ferramentas de IA para DevOps, 06:29, 1 menções
-- [DA AUTOMAÇÃO À INTELIGÊNCIA AGÊNTICA (PT-3)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m01/d06-m01-a03-da-automacao-a-inteligencia-agentica-pt-3.md) — Ferramentas de IA para DevOps, 07:22, 1 menções
-- [O NASCIMENTO DO NOSSO BOT FULL-STACK (PT-2)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m12/d06-m12-a02-o-nascimento-do-nosso-bot-full-stack-pt-2.md) — Ferramentas de IA para DevOps, 08:48, 1 menções
-- [CONHECIMENTO VIVO E AUTO-REMEDIAÇÃO (PT-1)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m10/d06-m10-a01-conhecimento-vivo-e-auto-remediacao-pt-1.md) — Ferramentas de IA para DevOps, 09:16, 1 menções
-- [OBSERVABILIDADE PREDITIVA COM IA (PT-1)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m05/d06-m05-a01-observabilidade-preditiva-com-ia-pt-1.md) — Ferramentas de IA para DevOps, 09:27, 1 menções
+- [COMO GERENCIAR SUAS DEZENAS DE APLICAÇÕES](../cursos/unipds/engenharia-de-software-em-ia-aplicada/d12-carreira-e-entrevistas-para-engenheiros-de/m05/d12-m05-a14-como-gerenciar-suas-dezenas-de-aplicacoes.md) — Carreira e Entrevistas para Engenheiros de AI Aplicada, 06:19, 11 menções
+- [EFICIÊNCIA EXTREMA NO CICLO DE ENTREGA (PT-1)](../cursos/unipds/engenharia-de-software-em-ia-aplicada/d06-ferramentas-de-ia-para-devops/m08/d06-m08-a01-eficiencia-extrema-no-ciclo-de-entrega-pt-1.md) — Ferramentas de IA para DevOps, 05:47, 2 menções
+- [EFICIÊNCIA EXTREMA NO CICLO DE ENTREGA (PT-2)](../cursos/unipds/engenharia-de-software-em-ia-aplicada/d06-ferramentas-de-ia-para-devops/m08/d06-m08-a02-eficiencia-extrema-no-ciclo-de-entrega-pt-2.md) — Ferramentas de IA para DevOps, 06:21, 6 menções
+- [Follow-Up](../cursos/unipds/engenharia-de-software-em-ia-aplicada/d12-carreira-e-entrevistas-para-engenheiros-de/m05/d12-m05-a08-follow-up.md) — Carreira e Entrevistas para Engenheiros de AI Aplicada, 04:34, 5 menções
+- [EFICIÊNCIA EXTREMA NO CICLO DE ENTREGA (PT-4)](../cursos/unipds/engenharia-de-software-em-ia-aplicada/d06-ferramentas-de-ia-para-devops/m08/d06-m08-a04-eficiencia-extrema-no-ciclo-de-entrega-pt-4.md) — Ferramentas de IA para DevOps, 02:37, 2 menções
+- [O NASCIMENTO DO NOSSO BOT FULL-STACK (PT-3)](../cursos/unipds/engenharia-de-software-em-ia-aplicada/d06-ferramentas-de-ia-para-devops/m12/d06-m12-a03-o-nascimento-do-nosso-bot-full-stack-pt-3.md) — Ferramentas de IA para DevOps, 06:02, 5 menções
+- [GOVERNANÇA, COMPLIANCE E QUALIDADE (PT-1)](../cursos/unipds/engenharia-de-software-em-ia-aplicada/d07-ferramentas-de-ia-para-gestao-de-projetos/m08/d07-m08-a01-governanca-compliance-e-qualidade-pt-1.md) — Ferramentas de IA para Gestão de projetos, 25:20, 15 menções
+- [O PODER DA IA COM SEGURANÇA NO SLACK/TEAMS (PT-3)](../cursos/unipds/engenharia-de-software-em-ia-aplicada/d06-ferramentas-de-ia-para-devops/m06/d06-m06-a03-o-poder-da-ia-com-seguranca-no-slack-teams-pt-3.md) — Ferramentas de IA para DevOps, 02:42, 2 menções
+- [O PODER DA IA COM SEGURANÇA NO SLACK/TEAMS (PT-2)](../cursos/unipds/engenharia-de-software-em-ia-aplicada/d06-ferramentas-de-ia-para-devops/m06/d06-m06-a02-o-poder-da-ia-com-seguranca-no-slack-teams-pt-2.md) — Ferramentas de IA para DevOps, 09:14, 5 menções
+- [O PODER DA IA COM SEGURANÇA NO SLACK/TEAMS (PT-1)](../cursos/unipds/engenharia-de-software-em-ia-aplicada/d06-ferramentas-de-ia-para-devops/m06/d06-m06-a01-o-poder-da-ia-com-seguranca-no-slack-teams-pt-1.md) — Ferramentas de IA para DevOps, 07:43, 4 menções
+- [DA AUTOMAÇÃO À INTELIGÊNCIA AGÊNTICA (PT-2)](../cursos/unipds/engenharia-de-software-em-ia-aplicada/d06-ferramentas-de-ia-para-devops/m01/d06-m01-a02-da-automacao-a-inteligencia-agentica-pt-2.md) — Ferramentas de IA para DevOps, 08:30, 4 menções
+- [EFICIÊNCIA EXTREMA NO CICLO DE ENTREGA (PT-3)](../cursos/unipds/engenharia-de-software-em-ia-aplicada/d06-ferramentas-de-ia-para-devops/m08/d06-m08-a03-eficiencia-extrema-no-ciclo-de-entrega-pt-3.md) — Ferramentas de IA para DevOps, 04:53, 2 menções
+- [GERAÇÃO, AUDITORIA E SELF-HEALING COM IA (PT-1)](../cursos/unipds/engenharia-de-software-em-ia-aplicada/d06-ferramentas-de-ia-para-devops/m02/d06-m02-a01-geracao-auditoria-e-self-healing-com-ia-pt-1.md) — Ferramentas de IA para DevOps, 10:59, 5 menções
+- [PLANEJAMENTO E ESCOPO COM IA (REQUIREMENTS COPILOT) (PT-1)](../cursos/unipds/engenharia-de-software-em-ia-aplicada/d07-ferramentas-de-ia-para-gestao-de-projetos/m01/d07-m01-a01-planejamento-e-escopo-com-ia-requirements-copilot.md) — Ferramentas de IA para Gestão de projetos, 21:01, 6 menções
+- [PLANEJAMENTO E ESCOPO COM IA (REQUIREMENTS COPILOT) (PT-3)](../cursos/unipds/engenharia-de-software-em-ia-aplicada/d07-ferramentas-de-ia-para-gestao-de-projetos/m01/d07-m01-a03-planejamento-e-escopo-com-ia-requirements-copilot.md) — Ferramentas de IA para Gestão de projetos, 22:14, 6 menções
+- [GERAÇÃO, AUDITORIA E SELF-HEALING COM IA (PT-2)](../cursos/unipds/engenharia-de-software-em-ia-aplicada/d06-ferramentas-de-ia-para-devops/m02/d06-m02-a02-geracao-auditoria-e-self-healing-com-ia-pt-2.md) — Ferramentas de IA para DevOps, 08:52, 3 menções
+- [GERAÇÃO, AUDITORIA E SELF-HEALING COM IA (PT-3)](../cursos/unipds/engenharia-de-software-em-ia-aplicada/d06-ferramentas-de-ia-para-devops/m02/d06-m02-a03-geracao-auditoria-e-self-healing-com-ia-pt-3.md) — Ferramentas de IA para DevOps, 10:54, 4 menções
+- [GOVERNANÇA, COMPLIANCE E QUALIDADE (PT-2)](../cursos/unipds/engenharia-de-software-em-ia-aplicada/d07-ferramentas-de-ia-para-gestao-de-projetos/m08/d07-m08-a02-governanca-compliance-e-qualidade-pt-2.md) — Ferramentas de IA para Gestão de projetos, 27:23, 7 menções
+- [FINE-TUNING VIA API (UPLOAD E TRAIN) (PT-1)](../cursos/unipds/engenharia-de-software-em-ia-aplicada/d09-processamento-de-dados-e-fine-tuning-de/m03/d09-m03-a01-fine-tuning-via-api-upload-e-train-pt-1.md) — Processamento de Dados e Fine-Tuning de Modelos, 19:27, 5 menções
+- [DA AUTOMAÇÃO À INTELIGÊNCIA AGÊNTICA (PT-4)](../cursos/unipds/engenharia-de-software-em-ia-aplicada/d06-ferramentas-de-ia-para-devops/m01/d06-m01-a04-da-automacao-a-inteligencia-agentica-pt-4.md) — Ferramentas de IA para DevOps, 03:16, 1 menções
+- [REDUZINDO MTTR COM INTELIGÊNCIA AGÊNTICA (PT-2)](../cursos/unipds/engenharia-de-software-em-ia-aplicada/d06-ferramentas-de-ia-para-devops/m04/d06-m04-a02-reduzindo-mttr-com-inteligencia-agentica-pt-2.md) — Ferramentas de IA para DevOps, 09:26, 3 menções
+- [ORQUESTRAÇÃO E SRE ASSISTIDA POR IA (PT-1)](../cursos/unipds/engenharia-de-software-em-ia-aplicada/d06-ferramentas-de-ia-para-devops/m03/d06-m03-a01-orquestracao-e-sre-assistida-por-ia-pt-1.md) — Ferramentas de IA para DevOps, 13:18, 4 menções
+- [INTERFACE DO AGENTE: DASHBOARDS COM STREAMLIT NO KUBERNETES (PT-2)](../cursos/unipds/engenharia-de-software-em-ia-aplicada/d06-ferramentas-de-ia-para-devops/m13/d06-m13-a09-interface-do-agente-dashboards-com-streamlit-no.md) — Ferramentas de IA para DevOps, 08:36, 2 menções
+- [GESTÃO FINANCEIRA CLOUD COM IA (PT-1)](../cursos/unipds/engenharia-de-software-em-ia-aplicada/d06-ferramentas-de-ia-para-devops/m09/d06-m09-a01-gestao-financeira-cloud-com-ia-pt-1.md) — Ferramentas de IA para DevOps, 13:21, 3 menções
+- [CLOUD SIMULADA: LOCALSTACK DENTRO DO KUBERNETES (PT-1)](../cursos/unipds/engenharia-de-software-em-ia-aplicada/d06-ferramentas-de-ia-para-devops/m13/d06-m13-a06-cloud-simulada-localstack-dentro-do-kubernetes-pt.md) — Ferramentas de IA para DevOps, 10:47, 2 menções
+- [DOCKERIZAÇÃO: CRIANDO O ARTEFATO DE IA IMUTÁVEL (PT-3)](../cursos/unipds/engenharia-de-software-em-ia-aplicada/d06-ferramentas-de-ia-para-devops/m13/d06-m13-a03-dockerizacao-criando-o-artefato-de-ia-imutavel-pt.md) — Ferramentas de IA para DevOps, 05:32, 1 menções
+- [DA AUTOMAÇÃO À INTELIGÊNCIA AGÊNTICA (PT-1)](../cursos/unipds/engenharia-de-software-em-ia-aplicada/d06-ferramentas-de-ia-para-devops/m01/d06-m01-a01-da-automacao-a-inteligencia-agentica-pt-1.md) — Ferramentas de IA para DevOps, 11:52, 2 menções
+- [PRIORIZAÇÃO INTELIGENTE DE VULNERABILIDADES (PT-3)](../cursos/unipds/engenharia-de-software-em-ia-aplicada/d06-ferramentas-de-ia-para-devops/m07/d06-m07-a03-priorizacao-inteligente-de-vulnerabilidades-pt-3.md) — Ferramentas de IA para DevOps, 06:29, 1 menções
+- [DA AUTOMAÇÃO À INTELIGÊNCIA AGÊNTICA (PT-3)](../cursos/unipds/engenharia-de-software-em-ia-aplicada/d06-ferramentas-de-ia-para-devops/m01/d06-m01-a03-da-automacao-a-inteligencia-agentica-pt-3.md) — Ferramentas de IA para DevOps, 07:22, 1 menções
+- [O NASCIMENTO DO NOSSO BOT FULL-STACK (PT-2)](../cursos/unipds/engenharia-de-software-em-ia-aplicada/d06-ferramentas-de-ia-para-devops/m12/d06-m12-a02-o-nascimento-do-nosso-bot-full-stack-pt-2.md) — Ferramentas de IA para DevOps, 08:48, 1 menções
+- [CONHECIMENTO VIVO E AUTO-REMEDIAÇÃO (PT-1)](../cursos/unipds/engenharia-de-software-em-ia-aplicada/d06-ferramentas-de-ia-para-devops/m10/d06-m10-a01-conhecimento-vivo-e-auto-remediacao-pt-1.md) — Ferramentas de IA para DevOps, 09:16, 1 menções
+- [OBSERVABILIDADE PREDITIVA COM IA (PT-1)](../cursos/unipds/engenharia-de-software-em-ia-aplicada/d06-ferramentas-de-ia-para-devops/m05/d06-m05-a01-observabilidade-preditiva-com-ia-pt-1.md) — Ferramentas de IA para DevOps, 09:27, 1 menções
 
 Mais 2 aulas: use a busca.
 
-## Full Cycle — 74 aulas
+## Full Cycle
+
+### MBA em Engenharia de Software com IA — 74 aulas
 
 **Comece por estas:**
 
-- [DevOps e SRE](../cursos/fullcycle/fc02-bonus-mba/m05-devops-e-sre/fc02-m05-a01-devops-e-sre.md) — Bônus MBA, 01:14, 13 menções
-- [Introdução](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m03-ci-cd-seguranca/fc15-m03-a01-introducao.md) — DevOps e SRE com IA, 05:40, 12 menções
-- [Pipeline de Deploy pt1](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m03-ci-cd-seguranca/fc15-m03-a02-pipeline-de-deploy-pt1.md) — DevOps e SRE com IA, 10:23, 21 menções
-- [Pipeline de Segurança pt4](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m03-ci-cd-seguranca/fc15-m03-a10-pipeline-de-seguranca-pt4.md) — DevOps e SRE com IA, 12:52, 23 menções
-- [Criando Pipeline com mais etapas](../cursos/fullcycle/fc18-nivelamento-introducao-ao-langchain/m04-chains-e-processamento/fc18-m04-a04-criando-pipeline-com-mais-etapas.md) — Nivelamento: Introdução ao LangChain, 10:21, 15 menções
-- [Pipeline de Segurança pt1](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m03-ci-cd-seguranca/fc15-m03-a07-pipeline-de-seguranca-pt1.md) — DevOps e SRE com IA, 09:54, 12 menções
-- [Pipeline de Eval de Prompt pt2](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m03-ci-cd-seguranca/fc15-m03-a12-pipeline-de-eval-de-prompt-pt2.md) — DevOps e SRE com IA, 13:03, 14 menções
-- [Cargo e evolução](../cursos/fullcycle/fc02-bonus-mba/m05-devops-e-sre/fc02-m05-a05-cargo-e-evolucao.md) — Bônus MBA, 06:16, 10 menções
+- [DevOps e SRE](../cursos/fullcycle/engenharia-de-software-com-ia/fc02-bonus-mba/m05-devops-e-sre/fc02-m05-a01-devops-e-sre.md) — Bônus MBA, 01:14, 13 menções
+- [Introdução](../cursos/fullcycle/engenharia-de-software-com-ia/fc15-devops-e-sre-com-ia/m03-ci-cd-seguranca/fc15-m03-a01-introducao.md) — DevOps e SRE com IA, 05:40, 12 menções
+- [Pipeline de Deploy pt1](../cursos/fullcycle/engenharia-de-software-com-ia/fc15-devops-e-sre-com-ia/m03-ci-cd-seguranca/fc15-m03-a02-pipeline-de-deploy-pt1.md) — DevOps e SRE com IA, 10:23, 21 menções
+- [Pipeline de Segurança pt4](../cursos/fullcycle/engenharia-de-software-com-ia/fc15-devops-e-sre-com-ia/m03-ci-cd-seguranca/fc15-m03-a10-pipeline-de-seguranca-pt4.md) — DevOps e SRE com IA, 12:52, 23 menções
+- [Criando Pipeline com mais etapas](../cursos/fullcycle/engenharia-de-software-com-ia/fc18-nivelamento-introducao-ao-langchain/m04-chains-e-processamento/fc18-m04-a04-criando-pipeline-com-mais-etapas.md) — Nivelamento: Introdução ao LangChain, 10:21, 15 menções
+- [Pipeline de Segurança pt1](../cursos/fullcycle/engenharia-de-software-com-ia/fc15-devops-e-sre-com-ia/m03-ci-cd-seguranca/fc15-m03-a07-pipeline-de-seguranca-pt1.md) — DevOps e SRE com IA, 09:54, 12 menções
+- [Pipeline de Eval de Prompt pt2](../cursos/fullcycle/engenharia-de-software-com-ia/fc15-devops-e-sre-com-ia/m03-ci-cd-seguranca/fc15-m03-a12-pipeline-de-eval-de-prompt-pt2.md) — DevOps e SRE com IA, 13:03, 14 menções
+- [Cargo e evolução](../cursos/fullcycle/engenharia-de-software-com-ia/fc02-bonus-mba/m05-devops-e-sre/fc02-m05-a05-cargo-e-evolucao.md) — Bônus MBA, 06:16, 10 menções
 
 **Também falam do tema:**
 
-- [SRE](../cursos/fullcycle/fc02-bonus-mba/m05-devops-e-sre/fc02-m05-a06-sre.md) — Bônus MBA, 14:48, 5 menções
-- [Pipeline de Eval de Prompt pt1](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m03-ci-cd-seguranca/fc15-m03-a11-pipeline-de-eval-de-prompt-pt1.md) — DevOps e SRE com IA, 13:26, 8 menções
-- [Pipeline de Segurança pt2](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m03-ci-cd-seguranca/fc15-m03-a08-pipeline-de-seguranca-pt2.md) — DevOps e SRE com IA, 11:40, 7 menções
-- [Começando com DevOps](../cursos/fullcycle/fc02-bonus-mba/m05-devops-e-sre/fc02-m05-a04-comecando-com-devops.md) — Bônus MBA, 11:04, 8 menções
-- [Contexto e antagonismo](../cursos/fullcycle/fc02-bonus-mba/m05-devops-e-sre/fc02-m05-a02-contexto-e-antagonismo.md) — Bônus MBA, 09:44, 6 menções
-- [Pipeline de Deploy pt3](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m03-ci-cd-seguranca/fc15-m03-a04-pipeline-de-deploy-pt3.md) — DevOps e SRE com IA, 08:45, 5 menções
-- [Pipeline de Deploy pt5](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m03-ci-cd-seguranca/fc15-m03-a06-pipeline-de-deploy-pt5.md) — DevOps e SRE com IA, 07:48, 4 menções
-- [Pipeline de Deploy pt2](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m03-ci-cd-seguranca/fc15-m03-a03-pipeline-de-deploy-pt2.md) — DevOps e SRE com IA, 07:53, 4 menções
-- [Criando pipeline customizado de sumarização](../cursos/fullcycle/fc18-nivelamento-introducao-ao-langchain/m04-chains-e-processamento/fc18-m04-a08-criando-pipeline-customizado-de-sumarizacao.md) — Nivelamento: Introdução ao LangChain, 12:23, 6 menções
-- [Instrumentando o pipeline com OpenTelemetry - PT2](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m07-observabilidade/fc11-m07-a05-instrumentando-o-pipeline-com-opentelemetry-pt2.md) — Arquitetura na Era da IA, 04:12, 2 menções
-- [Instrumentando o pipeline com OpenTelemetry](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m07-observabilidade/fc11-m07-a04-instrumentando-o-pipeline-com-opentelemetry.md) — Arquitetura na Era da IA, 07:38, 4 menções
-- [Pipeline de Segurança pt3](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m03-ci-cd-seguranca/fc15-m03-a09-pipeline-de-seguranca-pt3.md) — DevOps e SRE com IA, 12:21, 5 menções
-- [Aula ao vivo - 06/03/2026](../cursos/fullcycle/fc03-encontros-ao-vivo/m23-spec-driven-com-devops-pipelines/fc03-m23-a02-aula-ao-vivo-06-03-2026.md) — Encontros Ao Vivo, 2:28:04, 53 menções
-- [DevOps e SRE + IA](../cursos/fullcycle/fc02-bonus-mba/m07-encontros-no-zoom-instagram/fc02-m07-a03-devops-e-sre-ia.md) — Bônus MBA, 3:40:36, 76 menções
-- [Resolução](../cursos/fullcycle/fc02-bonus-mba/m05-devops-e-sre/fc02-m05-a03-resolucao.md) — Bônus MBA, 06:40, 3 menções
-- [Pipeline de Deploy pt4](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m03-ci-cd-seguranca/fc15-m03-a05-pipeline-de-deploy-pt4.md) — DevOps e SRE com IA, 09:35, 1 menções
-- [Autogestão](../cursos/fullcycle/fc13-lideranca-e-trabalho-em-equipe/m02-lider-de-si-pipeline-e-autoconhecimento/fc13-m02-a11-autogestao.md) — Liderança e Trabalho em Equipe, 12:24, 0 menções
-- [Sequência](../cursos/fullcycle/fc13-lideranca-e-trabalho-em-equipe/m02-lider-de-si-pipeline-e-autoconhecimento/fc13-m02-a10-sequencia.md) — Liderança e Trabalho em Equipe, 03:17, 0 menções
-- [Autoconhecimento](../cursos/fullcycle/fc13-lideranca-e-trabalho-em-equipe/m02-lider-de-si-pipeline-e-autoconhecimento/fc13-m02-a09-autoconhecimento.md) — Liderança e Trabalho em Equipe, 13:45, 0 menções
-- [Estilo de liderança](../cursos/fullcycle/fc13-lideranca-e-trabalho-em-equipe/m02-lider-de-si-pipeline-e-autoconhecimento/fc13-m02-a08-estilo-de-lideranca.md) — Liderança e Trabalho em Equipe, 07:51, 0 menções
-- [Autodiagnóstico](../cursos/fullcycle/fc13-lideranca-e-trabalho-em-equipe/m02-lider-de-si-pipeline-e-autoconhecimento/fc13-m02-a07-autodiagnostico.md) — Liderança e Trabalho em Equipe, 05:11, 0 menções
-- [Algumas desconstruções](../cursos/fullcycle/fc13-lideranca-e-trabalho-em-equipe/m02-lider-de-si-pipeline-e-autoconhecimento/fc13-m02-a06-algumas-desconstrucoes.md) — Liderança e Trabalho em Equipe, 09:03, 0 menções
-- [Definição de liderança](../cursos/fullcycle/fc13-lideranca-e-trabalho-em-equipe/m02-lider-de-si-pipeline-e-autoconhecimento/fc13-m02-a05-definicao-de-lideranca.md) — Liderança e Trabalho em Equipe, 08:37, 0 menções
-- [Promoção não. mudança de carreira](../cursos/fullcycle/fc13-lideranca-e-trabalho-em-equipe/m02-lider-de-si-pipeline-e-autoconhecimento/fc13-m02-a04-promocao-nao-mudanca-de-carreira.md) — Liderança e Trabalho em Equipe, 09:25, 0 menções
-- [Proporções](../cursos/fullcycle/fc13-lideranca-e-trabalho-em-equipe/m02-lider-de-si-pipeline-e-autoconhecimento/fc13-m02-a03-proporcoes.md) — Liderança e Trabalho em Equipe, 04:32, 0 menções
-- [Quem sou eu](../cursos/fullcycle/fc13-lideranca-e-trabalho-em-equipe/m02-lider-de-si-pipeline-e-autoconhecimento/fc13-m02-a02-quem-sou-eu.md) — Liderança e Trabalho em Equipe, 05:59, 0 menções
-- [8 em cada 10 profissionais...](../cursos/fullcycle/fc13-lideranca-e-trabalho-em-equipe/m02-lider-de-si-pipeline-e-autoconhecimento/fc13-m02-a01-8-em-cada-10-profissionais.md) — Liderança e Trabalho em Equipe, 07:29, 0 menções
-- [Pipeline de ingestão inicial](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m06-rag/fc11-m06-a11-pipeline-de-ingestao-inicial.md) — Arquitetura na Era da IA, 06:17, 0 menções
-- [DevOps e SRE](../cursos/fullcycle/fc02-bonus-mba/m06-encontros-no-zoom-uber/fc02-m06-a03-devops-e-sre.md) — Bônus MBA, 2:56:21, 0 menções
-- [Expondo o Knowledge Chat como API](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m06-rag/fc11-m06-a32-expondo-o-knowledge-chat-como-api.md) — Arquitetura na Era da IA, 06:11, 10 menções
-- [Navegando pelo código em alto nível](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m08-testes-e-evaluation-em-arquiteturas-com/fc11-m08-a14-navegando-pelo-codigo-em-alto-nivel.md) — Arquitetura na Era da IA, 10:59, 15 menções
-- [Introdução](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m02-introducao/fc15-m02-a01-introducao.md) — DevOps e SRE com IA, 07:35, 9 menções
+- [SRE](../cursos/fullcycle/engenharia-de-software-com-ia/fc02-bonus-mba/m05-devops-e-sre/fc02-m05-a06-sre.md) — Bônus MBA, 14:48, 5 menções
+- [Pipeline de Eval de Prompt pt1](../cursos/fullcycle/engenharia-de-software-com-ia/fc15-devops-e-sre-com-ia/m03-ci-cd-seguranca/fc15-m03-a11-pipeline-de-eval-de-prompt-pt1.md) — DevOps e SRE com IA, 13:26, 8 menções
+- [Pipeline de Segurança pt2](../cursos/fullcycle/engenharia-de-software-com-ia/fc15-devops-e-sre-com-ia/m03-ci-cd-seguranca/fc15-m03-a08-pipeline-de-seguranca-pt2.md) — DevOps e SRE com IA, 11:40, 7 menções
+- [Começando com DevOps](../cursos/fullcycle/engenharia-de-software-com-ia/fc02-bonus-mba/m05-devops-e-sre/fc02-m05-a04-comecando-com-devops.md) — Bônus MBA, 11:04, 8 menções
+- [Contexto e antagonismo](../cursos/fullcycle/engenharia-de-software-com-ia/fc02-bonus-mba/m05-devops-e-sre/fc02-m05-a02-contexto-e-antagonismo.md) — Bônus MBA, 09:44, 6 menções
+- [Pipeline de Deploy pt3](../cursos/fullcycle/engenharia-de-software-com-ia/fc15-devops-e-sre-com-ia/m03-ci-cd-seguranca/fc15-m03-a04-pipeline-de-deploy-pt3.md) — DevOps e SRE com IA, 08:45, 5 menções
+- [Pipeline de Deploy pt5](../cursos/fullcycle/engenharia-de-software-com-ia/fc15-devops-e-sre-com-ia/m03-ci-cd-seguranca/fc15-m03-a06-pipeline-de-deploy-pt5.md) — DevOps e SRE com IA, 07:48, 4 menções
+- [Pipeline de Deploy pt2](../cursos/fullcycle/engenharia-de-software-com-ia/fc15-devops-e-sre-com-ia/m03-ci-cd-seguranca/fc15-m03-a03-pipeline-de-deploy-pt2.md) — DevOps e SRE com IA, 07:53, 4 menções
+- [Criando pipeline customizado de sumarização](../cursos/fullcycle/engenharia-de-software-com-ia/fc18-nivelamento-introducao-ao-langchain/m04-chains-e-processamento/fc18-m04-a08-criando-pipeline-customizado-de-sumarizacao.md) — Nivelamento: Introdução ao LangChain, 12:23, 6 menções
+- [Instrumentando o pipeline com OpenTelemetry - PT2](../cursos/fullcycle/engenharia-de-software-com-ia/fc11-arquitetura-na-era-da-ia/m07-observabilidade/fc11-m07-a05-instrumentando-o-pipeline-com-opentelemetry-pt2.md) — Arquitetura na Era da IA, 04:12, 2 menções
+- [Instrumentando o pipeline com OpenTelemetry](../cursos/fullcycle/engenharia-de-software-com-ia/fc11-arquitetura-na-era-da-ia/m07-observabilidade/fc11-m07-a04-instrumentando-o-pipeline-com-opentelemetry.md) — Arquitetura na Era da IA, 07:38, 4 menções
+- [Pipeline de Segurança pt3](../cursos/fullcycle/engenharia-de-software-com-ia/fc15-devops-e-sre-com-ia/m03-ci-cd-seguranca/fc15-m03-a09-pipeline-de-seguranca-pt3.md) — DevOps e SRE com IA, 12:21, 5 menções
+- [Aula ao vivo - 06/03/2026](../cursos/fullcycle/engenharia-de-software-com-ia/fc03-encontros-ao-vivo/m23-spec-driven-com-devops-pipelines/fc03-m23-a02-aula-ao-vivo-06-03-2026.md) — Encontros Ao Vivo, 2:28:04, 53 menções
+- [DevOps e SRE + IA](../cursos/fullcycle/engenharia-de-software-com-ia/fc02-bonus-mba/m07-encontros-no-zoom-instagram/fc02-m07-a03-devops-e-sre-ia.md) — Bônus MBA, 3:40:36, 76 menções
+- [Resolução](../cursos/fullcycle/engenharia-de-software-com-ia/fc02-bonus-mba/m05-devops-e-sre/fc02-m05-a03-resolucao.md) — Bônus MBA, 06:40, 3 menções
+- [Pipeline de Deploy pt4](../cursos/fullcycle/engenharia-de-software-com-ia/fc15-devops-e-sre-com-ia/m03-ci-cd-seguranca/fc15-m03-a05-pipeline-de-deploy-pt4.md) — DevOps e SRE com IA, 09:35, 1 menções
+- [Autogestão](../cursos/fullcycle/engenharia-de-software-com-ia/fc13-lideranca-e-trabalho-em-equipe/m02-lider-de-si-pipeline-e-autoconhecimento/fc13-m02-a11-autogestao.md) — Liderança e Trabalho em Equipe, 12:24, 0 menções
+- [Sequência](../cursos/fullcycle/engenharia-de-software-com-ia/fc13-lideranca-e-trabalho-em-equipe/m02-lider-de-si-pipeline-e-autoconhecimento/fc13-m02-a10-sequencia.md) — Liderança e Trabalho em Equipe, 03:17, 0 menções
+- [Autoconhecimento](../cursos/fullcycle/engenharia-de-software-com-ia/fc13-lideranca-e-trabalho-em-equipe/m02-lider-de-si-pipeline-e-autoconhecimento/fc13-m02-a09-autoconhecimento.md) — Liderança e Trabalho em Equipe, 13:45, 0 menções
+- [Estilo de liderança](../cursos/fullcycle/engenharia-de-software-com-ia/fc13-lideranca-e-trabalho-em-equipe/m02-lider-de-si-pipeline-e-autoconhecimento/fc13-m02-a08-estilo-de-lideranca.md) — Liderança e Trabalho em Equipe, 07:51, 0 menções
+- [Autodiagnóstico](../cursos/fullcycle/engenharia-de-software-com-ia/fc13-lideranca-e-trabalho-em-equipe/m02-lider-de-si-pipeline-e-autoconhecimento/fc13-m02-a07-autodiagnostico.md) — Liderança e Trabalho em Equipe, 05:11, 0 menções
+- [Algumas desconstruções](../cursos/fullcycle/engenharia-de-software-com-ia/fc13-lideranca-e-trabalho-em-equipe/m02-lider-de-si-pipeline-e-autoconhecimento/fc13-m02-a06-algumas-desconstrucoes.md) — Liderança e Trabalho em Equipe, 09:03, 0 menções
+- [Definição de liderança](../cursos/fullcycle/engenharia-de-software-com-ia/fc13-lideranca-e-trabalho-em-equipe/m02-lider-de-si-pipeline-e-autoconhecimento/fc13-m02-a05-definicao-de-lideranca.md) — Liderança e Trabalho em Equipe, 08:37, 0 menções
+- [Promoção não. mudança de carreira](../cursos/fullcycle/engenharia-de-software-com-ia/fc13-lideranca-e-trabalho-em-equipe/m02-lider-de-si-pipeline-e-autoconhecimento/fc13-m02-a04-promocao-nao-mudanca-de-carreira.md) — Liderança e Trabalho em Equipe, 09:25, 0 menções
+- [Proporções](../cursos/fullcycle/engenharia-de-software-com-ia/fc13-lideranca-e-trabalho-em-equipe/m02-lider-de-si-pipeline-e-autoconhecimento/fc13-m02-a03-proporcoes.md) — Liderança e Trabalho em Equipe, 04:32, 0 menções
+- [Quem sou eu](../cursos/fullcycle/engenharia-de-software-com-ia/fc13-lideranca-e-trabalho-em-equipe/m02-lider-de-si-pipeline-e-autoconhecimento/fc13-m02-a02-quem-sou-eu.md) — Liderança e Trabalho em Equipe, 05:59, 0 menções
+- [8 em cada 10 profissionais...](../cursos/fullcycle/engenharia-de-software-com-ia/fc13-lideranca-e-trabalho-em-equipe/m02-lider-de-si-pipeline-e-autoconhecimento/fc13-m02-a01-8-em-cada-10-profissionais.md) — Liderança e Trabalho em Equipe, 07:29, 0 menções
+- [Pipeline de ingestão inicial](../cursos/fullcycle/engenharia-de-software-com-ia/fc11-arquitetura-na-era-da-ia/m06-rag/fc11-m06-a11-pipeline-de-ingestao-inicial.md) — Arquitetura na Era da IA, 06:17, 0 menções
+- [DevOps e SRE](../cursos/fullcycle/engenharia-de-software-com-ia/fc02-bonus-mba/m06-encontros-no-zoom-uber/fc02-m06-a03-devops-e-sre.md) — Bônus MBA, 2:56:21, 0 menções
+- [Expondo o Knowledge Chat como API](../cursos/fullcycle/engenharia-de-software-com-ia/fc11-arquitetura-na-era-da-ia/m06-rag/fc11-m06-a32-expondo-o-knowledge-chat-como-api.md) — Arquitetura na Era da IA, 06:11, 10 menções
+- [Navegando pelo código em alto nível](../cursos/fullcycle/engenharia-de-software-com-ia/fc11-arquitetura-na-era-da-ia/m08-testes-e-evaluation-em-arquiteturas-com/fc11-m08-a14-navegando-pelo-codigo-em-alto-nivel.md) — Arquitetura na Era da IA, 10:59, 15 menções
+- [Introdução](../cursos/fullcycle/engenharia-de-software-com-ia/fc15-devops-e-sre-com-ia/m02-introducao/fc15-m02-a01-introducao.md) — DevOps e SRE com IA, 07:35, 9 menções
 
 Mais 34 aulas: use a busca.
 
-## Full Cycle 4.0 — 21 aulas
+### Full Cycle 4.0 — 21 aulas
 
 **Comece por estas:**
 
-- [Introdução](../cursos/fullcycle4/f425-pipelines-gitops-e-argocd/m02-github-actions-na-pratica/f425-m02-a01-introducao.md) — Pipelines, GitOps e ArgoCD, 09:26, 13 menções
-- [Matriz](../cursos/fullcycle4/f425-pipelines-gitops-e-argocd/m04-recursos-avancados-github-actions/f425-m04-a03-matriz.md) — Pipelines, GitOps e ArgoCD, 10:55, 10 menções
-- [Sobre o Github Actions](../cursos/fullcycle4/f405-docker-para-producao/m09-continuos-integration/f405-m09-a02-sobre-o-github-actions.md) — Docker para produção, 03:40, 3 menções
-- [Segurança](../cursos/fullcycle4/f425-pipelines-gitops-e-argocd/m04-recursos-avancados-github-actions/f425-m04-a05-seguranca.md) — Pipelines, GitOps e ArgoCD, 11:51, 8 menções
-- [Secrets](../cursos/fullcycle4/f425-pipelines-gitops-e-argocd/m04-recursos-avancados-github-actions/f425-m04-a01-secrets.md) — Pipelines, GitOps e ArgoCD, 16:25, 10 menções
-- [Conceitos Workflow](../cursos/fullcycle4/f425-pipelines-gitops-e-argocd/m02-github-actions-na-pratica/f425-m02-a02-conceitos-workflow.md) — Pipelines, GitOps e ArgoCD, 05:14, 2 menções
-- [Concorrência](../cursos/fullcycle4/f425-pipelines-gitops-e-argocd/m04-recursos-avancados-github-actions/f425-m04-a04-concorrencia.md) — Pipelines, GitOps e ArgoCD, 03:41, 1 menções
-- [Cache](../cursos/fullcycle4/f425-pipelines-gitops-e-argocd/m04-recursos-avancados-github-actions/f425-m04-a02-cache.md) — Pipelines, GitOps e ArgoCD, 07:26, 2 menções
+- [Introdução](../cursos/fullcycle/full-cycle-4/f425-pipelines-gitops-e-argocd/m02-github-actions-na-pratica/f425-m02-a01-introducao.md) — Pipelines, GitOps e ArgoCD, 09:26, 13 menções
+- [Matriz](../cursos/fullcycle/full-cycle-4/f425-pipelines-gitops-e-argocd/m04-recursos-avancados-github-actions/f425-m04-a03-matriz.md) — Pipelines, GitOps e ArgoCD, 10:55, 10 menções
+- [Sobre o Github Actions](../cursos/fullcycle/full-cycle-4/f405-docker-para-producao/m09-continuos-integration/f405-m09-a02-sobre-o-github-actions.md) — Docker para produção, 03:40, 3 menções
+- [Segurança](../cursos/fullcycle/full-cycle-4/f425-pipelines-gitops-e-argocd/m04-recursos-avancados-github-actions/f425-m04-a05-seguranca.md) — Pipelines, GitOps e ArgoCD, 11:51, 8 menções
+- [Secrets](../cursos/fullcycle/full-cycle-4/f425-pipelines-gitops-e-argocd/m04-recursos-avancados-github-actions/f425-m04-a01-secrets.md) — Pipelines, GitOps e ArgoCD, 16:25, 10 menções
+- [Conceitos Workflow](../cursos/fullcycle/full-cycle-4/f425-pipelines-gitops-e-argocd/m02-github-actions-na-pratica/f425-m02-a02-conceitos-workflow.md) — Pipelines, GitOps e ArgoCD, 05:14, 2 menções
+- [Concorrência](../cursos/fullcycle/full-cycle-4/f425-pipelines-gitops-e-argocd/m04-recursos-avancados-github-actions/f425-m04-a04-concorrencia.md) — Pipelines, GitOps e ArgoCD, 03:41, 1 menções
+- [Cache](../cursos/fullcycle/full-cycle-4/f425-pipelines-gitops-e-argocd/m04-recursos-avancados-github-actions/f425-m04-a02-cache.md) — Pipelines, GitOps e ArgoCD, 07:26, 2 menções
 
 **Também falam do tema:**
 
-- [Primeira definição do Github Actions](../cursos/fullcycle4/f405-docker-para-producao/m09-continuos-integration/f405-m09-a04-primeira-definicao-do-github-actions.md) — Docker para produção, 12:19, 1 menções
-- [Benefícios](../cursos/fullcycle4/f425-pipelines-gitops-e-argocd/m05-entendendo-gitops/f425-m05-a02-beneficios.md) — Pipelines, GitOps e ArgoCD, 09:22, 15 menções
-- [Build Cloud](../cursos/fullcycle4/f425-pipelines-gitops-e-argocd/m03-build-automatizado/f425-m03-a06-build-cloud.md) — Pipelines, GitOps e ArgoCD, 06:09, 8 menções
-- [Builds](../cursos/fullcycle4/f402-docker-na-pratica/m10-docker-desktop/f402-m10-a04-builds.md) — Docker na prática, 07:20, 14 menções
-- [Criação do workflow](../cursos/fullcycle4/f411-testes-avancados-padroes-tipos-e-ferramentas/m08-testes-de-regressao/f411-m08-a02-criacao-do-workflow.md) — Testes avançados: Padrões, tipos e ferramentas, 06:59, 6 menções
-- [Introdução](../cursos/fullcycle4/f425-pipelines-gitops-e-argocd/m01-conceitos-basicos/f425-m01-a01-introducao.md) — Pipelines, GitOps e ArgoCD, 15:50, 12 menções
-- [Benchmarking - HTTP 1.1 vs HTTP 2](../cursos/fullcycle4/f407-grpc/m02-introducao/f407-m02-a05-benchmarking-http-1-1-vs-http-2.md) — gRPC, 08:40, 5 menções
-- [O que são testes de regressão](../cursos/fullcycle4/f411-testes-avancados-padroes-tipos-e-ferramentas/m08-testes-de-regressao/f411-m08-a01-o-que-sao-testes-de-regressao.md) — Testes avançados: Padrões, tipos e ferramentas, 08:02, 5 menções
-- [Demo CI Docker](../cursos/fullcycle4/f425-pipelines-gitops-e-argocd/m03-build-automatizado/f425-m03-a05-demo-ci-docker.md) — Pipelines, GitOps e ArgoCD, 26:00, 12 menções
-- [Docker vs Docker Inc](../cursos/fullcycle4/f404-containers-deep-dive/m02-containers-runtime/f404-m02-a07-docker-vs-docker-inc.md) — Containers Deep Dive, 15:18, 8 menções
-- [Conceitos](../cursos/fullcycle4/f425-pipelines-gitops-e-argocd/m03-build-automatizado/f425-m03-a01-conceitos.md) — Pipelines, GitOps e ArgoCD, 09:23, 5 menções
-- [Integração contínua](../cursos/fullcycle4/f412-testcontainers/m09-boas-praticas-e-integracao-continua/f412-m09-a07-integracao-continua.md) — Testcontainers, 23:31, 7 menções
-- [Versionamento de configurações](../cursos/fullcycle4/f408-api-gateway/m02-kong/f408-m02-a06-versionamento-de-configuracoes.md) — Api Gateway, 15:19, 5 menções
+- [Primeira definição do Github Actions](../cursos/fullcycle/full-cycle-4/f405-docker-para-producao/m09-continuos-integration/f405-m09-a04-primeira-definicao-do-github-actions.md) — Docker para produção, 12:19, 1 menções
+- [Benefícios](../cursos/fullcycle/full-cycle-4/f425-pipelines-gitops-e-argocd/m05-entendendo-gitops/f425-m05-a02-beneficios.md) — Pipelines, GitOps e ArgoCD, 09:22, 15 menções
+- [Build Cloud](../cursos/fullcycle/full-cycle-4/f425-pipelines-gitops-e-argocd/m03-build-automatizado/f425-m03-a06-build-cloud.md) — Pipelines, GitOps e ArgoCD, 06:09, 8 menções
+- [Builds](../cursos/fullcycle/full-cycle-4/f402-docker-na-pratica/m10-docker-desktop/f402-m10-a04-builds.md) — Docker na prática, 07:20, 14 menções
+- [Criação do workflow](../cursos/fullcycle/full-cycle-4/f411-testes-avancados-padroes-tipos-e-ferramentas/m08-testes-de-regressao/f411-m08-a02-criacao-do-workflow.md) — Testes avançados: Padrões, tipos e ferramentas, 06:59, 6 menções
+- [Introdução](../cursos/fullcycle/full-cycle-4/f425-pipelines-gitops-e-argocd/m01-conceitos-basicos/f425-m01-a01-introducao.md) — Pipelines, GitOps e ArgoCD, 15:50, 12 menções
+- [Benchmarking - HTTP 1.1 vs HTTP 2](../cursos/fullcycle/full-cycle-4/f407-grpc/m02-introducao/f407-m02-a05-benchmarking-http-1-1-vs-http-2.md) — gRPC, 08:40, 5 menções
+- [O que são testes de regressão](../cursos/fullcycle/full-cycle-4/f411-testes-avancados-padroes-tipos-e-ferramentas/m08-testes-de-regressao/f411-m08-a01-o-que-sao-testes-de-regressao.md) — Testes avançados: Padrões, tipos e ferramentas, 08:02, 5 menções
+- [Demo CI Docker](../cursos/fullcycle/full-cycle-4/f425-pipelines-gitops-e-argocd/m03-build-automatizado/f425-m03-a05-demo-ci-docker.md) — Pipelines, GitOps e ArgoCD, 26:00, 12 menções
+- [Docker vs Docker Inc](../cursos/fullcycle/full-cycle-4/f404-containers-deep-dive/m02-containers-runtime/f404-m02-a07-docker-vs-docker-inc.md) — Containers Deep Dive, 15:18, 8 menções
+- [Conceitos](../cursos/fullcycle/full-cycle-4/f425-pipelines-gitops-e-argocd/m03-build-automatizado/f425-m03-a01-conceitos.md) — Pipelines, GitOps e ArgoCD, 09:23, 5 menções
+- [Integração contínua](../cursos/fullcycle/full-cycle-4/f412-testcontainers/m09-boas-praticas-e-integracao-continua/f412-m09-a07-integracao-continua.md) — Testcontainers, 23:31, 7 menções
+- [Versionamento de configurações](../cursos/fullcycle/full-cycle-4/f408-api-gateway/m02-kong/f408-m02-a06-versionamento-de-configuracoes.md) — Api Gateway, 15:19, 5 menções
 
-## Full Cycle 3.0 — 71 aulas
+### Full Cycle 3.0 — 71 aulas
 
 **Comece por estas:**
 
-- [Sobre o Terraform](../cursos/fullcycle3/f311-terraform/m01-introducao/f311-m01-a02-sobre-o-terraform.md) — Terraform, 05:58, 19 menções
-- [Instalando o Terraform](../cursos/fullcycle3/f311-terraform/m02-conceitos-basicos-na-pratica/f311-m02-a02-instalando-o-terraform.md) — Terraform, 03:25, 11 menções
-- [Executando o Terraform pela primeira vez](../cursos/fullcycle3/f311-terraform/m02-conceitos-basicos-na-pratica/f311-m02-a03-executando-o-terraform-pela-primeira-vez.md) — Terraform, 14:54, 36 menções
-- [Primeiros passos com github actions](../cursos/fullcycle3/f330-admin-catalogo-de-video-codeflix-java-back/m31-ci-e-cd/f330-m31-a02-primeiros-passos-com-github-actions.md) — Admin catalogo de vídeo - Codeflix - Java (Back-end), 06:23, 13 menções
-- [Tour pelo Terraform.io](../cursos/fullcycle3/f311-terraform/m02-conceitos-basicos-na-pratica/f311-m02-a01-tour-pelo-terraform-io.md) — Terraform, 07:31, 15 menções
-- [Primeiro Passos com GitHub Actions](../cursos/fullcycle3/f336-admin-catalogo-de-video-codeflix-net-back-end/m23-continuous-integration/f336-m23-a02-primeiro-passos-com-github-actions.md) — Admin catalogo de vídeo - Codeflix - .NET (Back-end), 10:09, 16 menções
-- [Criando o Workflow de CI/CD](../cursos/fullcycle3/f314-deploy-nas-cloud-providers-codeflix/m04-criando-manifestos-e-deploy-no-aws-eks/f314-m04-a28-criando-o-workflow-de-ci-cd.md) — Deploy nas Cloud Providers - Codeflix, 19:58, 32 menções
-- [Ansible vs Terraform](../cursos/fullcycle3/f312-ansible/m01-iniciando-com-ansible/f312-m01-a02-ansible-vs-terraform.md) — Ansible, 07:45, 10 menções
+- [Sobre o Terraform](../cursos/fullcycle/full-cycle-3/f311-terraform/m01-introducao/f311-m01-a02-sobre-o-terraform.md) — Terraform, 05:58, 19 menções
+- [Instalando o Terraform](../cursos/fullcycle/full-cycle-3/f311-terraform/m02-conceitos-basicos-na-pratica/f311-m02-a02-instalando-o-terraform.md) — Terraform, 03:25, 11 menções
+- [Executando o Terraform pela primeira vez](../cursos/fullcycle/full-cycle-3/f311-terraform/m02-conceitos-basicos-na-pratica/f311-m02-a03-executando-o-terraform-pela-primeira-vez.md) — Terraform, 14:54, 36 menções
+- [Primeiros passos com github actions](../cursos/fullcycle/full-cycle-3/f330-admin-catalogo-de-video-codeflix-java-back/m31-ci-e-cd/f330-m31-a02-primeiros-passos-com-github-actions.md) — Admin catalogo de vídeo - Codeflix - Java (Back-end), 06:23, 13 menções
+- [Tour pelo Terraform.io](../cursos/fullcycle/full-cycle-3/f311-terraform/m02-conceitos-basicos-na-pratica/f311-m02-a01-tour-pelo-terraform-io.md) — Terraform, 07:31, 15 menções
+- [Primeiro Passos com GitHub Actions](../cursos/fullcycle/full-cycle-3/f336-admin-catalogo-de-video-codeflix-net-back-end/m23-continuous-integration/f336-m23-a02-primeiro-passos-com-github-actions.md) — Admin catalogo de vídeo - Codeflix - .NET (Back-end), 10:09, 16 menções
+- [Criando o Workflow de CI/CD](../cursos/fullcycle/full-cycle-3/f314-deploy-nas-cloud-providers-codeflix/m04-criando-manifestos-e-deploy-no-aws-eks/f314-m04-a28-criando-o-workflow-de-ci-cd.md) — Deploy nas Cloud Providers - Codeflix, 19:58, 32 menções
+- [Ansible vs Terraform](../cursos/fullcycle/full-cycle-3/f312-ansible/m01-iniciando-com-ansible/f312-m01-a02-ansible-vs-terraform.md) — Ansible, 07:45, 10 menções
 
 **Também falam do tema:**
 
-- [Terraform vs Ansible](../cursos/fullcycle3/f311-terraform/m01-introducao/f311-m01-a04-terraform-vs-ansible.md) — Terraform, 04:24, 5 menções
-- [Criando a pipeline de CI](../cursos/fullcycle3/f337-microsservico-api-do-catalogo-com-net-back/m22-conteudo-adicional/f337-m22-a04-criando-a-pipeline-de-ci.md) — Microsserviço: API do Catálogo com .Net ( Back-end ), 09:44, 12 menções
-- [Vendo resultado final](../cursos/fullcycle3/f311-terraform/m04-modulos/f311-m04-a06-vendo-resultado-final.md) — Terraform, 03:28, 10 menções
-- [Projeto Terraform](../cursos/fullcycle3/f314-deploy-nas-cloud-providers-codeflix/m08-deploy-no-gke/f314-m08-a06-projeto-terraform.md) — Deploy nas Cloud Providers - Codeflix, 25:13, 26 menções
-- [Remote Backend](../cursos/fullcycle3/f314-deploy-nas-cloud-providers-codeflix/m04-criando-manifestos-e-deploy-no-aws-eks/f314-m04-a27-remote-backend.md) — Deploy nas Cloud Providers - Codeflix, 07:04, 26 menções
-- [Terraform - Parte 2](../cursos/fullcycle3/f314-deploy-nas-cloud-providers-codeflix/m04-criando-manifestos-e-deploy-no-aws-eks/f314-m04-a25-terraform-parte-2.md) — Deploy nas Cloud Providers - Codeflix, 25:02, 24 menções
-- [Projeto Terraform](../cursos/fullcycle3/f314-deploy-nas-cloud-providers-codeflix/m06-deploy-no-azure-aks/f314-m06-a06-projeto-terraform.md) — Deploy nas Cloud Providers - Codeflix, 28:52, 27 menções
-- [Gerenciamento de estado](../cursos/fullcycle3/f311-terraform/m01-introducao/f311-m01-a05-gerenciamento-de-estado.md) — Terraform, 04:41, 16 menções
-- [Criar processo de build do github actions](../cursos/fullcycle3/f338-admin-catalogo-de-video-codeflix-php/m41-build/f338-m41-a05-criar-processo-de-build-do-github-actions.md) — Admin catalogo de vídeo - Codeflix - PHP, 08:31, 7 menções
-- [Palavras finais](../cursos/fullcycle3/f311-terraform/m05-backend-remoto/f311-m05-a03-palavras-finais.md) — Terraform, 01:50, 6 menções
-- [Revisando o workflow de CI/CD](../cursos/fullcycle3/f334-microsservico-api-do-catalogo-com-java-back/m24-ci-cd-configuration/f334-m24-a01-revisando-o-workflow-de-ci-cd.md) — Microsserviço: API do Catálogo com Java ( Back-end ), 04:07, 3 menções
-- [Criando o workflow no Github Actions](../cursos/fullcycle3/f314-deploy-nas-cloud-providers-codeflix/m06-deploy-no-azure-aks/f314-m06-a07-criando-o-workflow-no-github-actions.md) — Deploy nas Cloud Providers - Codeflix, 16:51, 12 menções
-- [Configurando o workflow de CI/CD](../cursos/fullcycle3/f335-microsservico-assinaturas-com-java-back-end/m02-scaffolding-do-projeto/f335-m02-a02-configurando-o-workflow-de-ci-cd.md) — Microsserviço: Assinaturas com Java (Back-end), 11:50, 6 menções
-- [Criando um repositório do dockerhub e secrets no github actions](../cursos/fullcycle3/f330-admin-catalogo-de-video-codeflix-java-back/m31-ci-e-cd/f330-m31-a04-criando-um-repositorio-do-dockerhub-e-secrets-no.md) — Admin catalogo de vídeo - Codeflix - Java (Back-end), 04:09, 2 menções
-- [Publicando a imagem da aplicação no Docker Hub atraves do GitHub Actions](../cursos/fullcycle3/f336-admin-catalogo-de-video-codeflix-net-back-end/m23-continuous-integration/f336-m23-a06-publicando-a-imagem-da-aplicacao-no-docker-hub.md) — Admin catalogo de vídeo - Codeflix - .NET (Back-end), 12:58, 8 menções
-- [Terraform - Parte 1](../cursos/fullcycle3/f314-deploy-nas-cloud-providers-codeflix/m04-criando-manifestos-e-deploy-no-aws-eks/f314-m04-a24-terraform-parte-1.md) — Deploy nas Cloud Providers - Codeflix, 26:56, 17 menções
-- [Criando o workflow de CI CD](../cursos/fullcycle3/f330-admin-catalogo-de-video-codeflix-java-back/m31-ci-e-cd/f330-m31-a05-criando-o-workflow-de-ci-cd.md) — Admin catalogo de vídeo - Codeflix - Java (Back-end), 24:37, 10 menções
-- [Criando um repositório do dockerhub e secrets no github actions](../cursos/fullcycle3/f334-microsservico-api-do-catalogo-com-java-back/m24-ci-cd-configuration/f334-m24-a02-criando-um-repositorio-do-dockerhub-e-secrets-no.md) — Microsserviço: API do Catálogo com Java ( Back-end ), 15:28, 6 menções
-- [Rodando pipeline](../cursos/fullcycle3/f308-api-gateway-com-kong-e-kubernetes/m04-apiops/f308-m04-a07-rodando-pipeline.md) — API Gateway com Kong e Kubernetes, 14:25, 7 menções
-- [Workflow no Github Actions](../cursos/fullcycle3/f314-deploy-nas-cloud-providers-codeflix/m08-deploy-no-gke/f314-m08-a07-workflow-no-github-actions.md) — Deploy nas Cloud Providers - Codeflix, 17:42, 9 menções
-- [Criando workflow do github actions com elasticsearch](../cursos/fullcycle3/f339-microsservico-api-do-catalogo-com-php-back/m14-ci/f339-m14-a03-criando-workflow-do-github-actions-com.md) — Microsserviço: API do Catálogo com PHP ( Back-end ), 13:39, 6 menções
-- [Fazendo github actions não passar](../cursos/fullcycle3/f304-integracao-continua/m03-iniciando-com-ci/f304-m03-a03-fazendo-github-actions-nao-passar.md) — Integração contínua, 05:46, 2 menções
-- [Criar processo de ci com github actions](../cursos/fullcycle3/f338-admin-catalogo-de-video-codeflix-php/m39-ci/f338-m39-a03-criar-processo-de-ci-com-github-actions.md) — Admin catalogo de vídeo - Codeflix - PHP, 04:13, 2 menções
-- [Introdução aos módulos](../cursos/fullcycle3/f311-terraform/m04-modulos/f311-m04-a01-introducao-aos-modulos.md) — Terraform, 02:24, 6 menções
-- [Criando deployment e destruindo cluster](../cursos/fullcycle3/f311-terraform/m03-criando-cluster-kubernetes/f311-m03-a16-criando-deployment-e-destruindo-cluster.md) — Terraform, 04:17, 10 menções
-- [Terraform - Parte 3](../cursos/fullcycle3/f314-deploy-nas-cloud-providers-codeflix/m04-criando-manifestos-e-deploy-no-aws-eks/f314-m04-a26-terraform-parte-3.md) — Deploy nas Cloud Providers - Codeflix, 14:21, 4 menções
-- [Executando a imagem final da aplicação](../cursos/fullcycle3/f334-microsservico-api-do-catalogo-com-java-back/m24-ci-cd-configuration/f334-m24-a03-executando-a-imagem-final-da-aplicacao.md) — Microsserviço: API do Catálogo com Java ( Back-end ), 09:38, 1 menções
-- [Falando sobre o tfstate](../cursos/fullcycle3/f311-terraform/m05-backend-remoto/f311-m05-a01-falando-sobre-o-tfstate.md) — Terraform, 03:33, 8 menções
-- [Criando nosso cluster com Modules](../cursos/fullcycle3/f311-terraform/m04-modulos/f311-m04-a05-criando-nosso-cluster-com-modules.md) — Terraform, 08:35, 15 menções
-- [Trabalhando com variáveis](../cursos/fullcycle3/f311-terraform/m02-conceitos-basicos-na-pratica/f311-m02-a04-trabalhando-com-variaveis.md) — Terraform, 09:20, 18 menções
-- [Introdução ao Modulo](../cursos/fullcycle3/f336-admin-catalogo-de-video-codeflix-net-back-end/m23-continuous-integration/f336-m23-a01-introducao-ao-modulo.md) — Admin catalogo de vídeo - Codeflix - .NET (Back-end), 03:54, 8 menções
-- [Jogando tfstate no S3](../cursos/fullcycle3/f311-terraform/m05-backend-remoto/f311-m05-a02-jogando-tfstate-no-s3.md) — Terraform, 05:07, 9 menções
+- [Terraform vs Ansible](../cursos/fullcycle/full-cycle-3/f311-terraform/m01-introducao/f311-m01-a04-terraform-vs-ansible.md) — Terraform, 04:24, 5 menções
+- [Criando a pipeline de CI](../cursos/fullcycle/full-cycle-3/f337-microsservico-api-do-catalogo-com-net-back/m22-conteudo-adicional/f337-m22-a04-criando-a-pipeline-de-ci.md) — Microsserviço: API do Catálogo com .Net ( Back-end ), 09:44, 12 menções
+- [Vendo resultado final](../cursos/fullcycle/full-cycle-3/f311-terraform/m04-modulos/f311-m04-a06-vendo-resultado-final.md) — Terraform, 03:28, 10 menções
+- [Projeto Terraform](../cursos/fullcycle/full-cycle-3/f314-deploy-nas-cloud-providers-codeflix/m08-deploy-no-gke/f314-m08-a06-projeto-terraform.md) — Deploy nas Cloud Providers - Codeflix, 25:13, 26 menções
+- [Remote Backend](../cursos/fullcycle/full-cycle-3/f314-deploy-nas-cloud-providers-codeflix/m04-criando-manifestos-e-deploy-no-aws-eks/f314-m04-a27-remote-backend.md) — Deploy nas Cloud Providers - Codeflix, 07:04, 26 menções
+- [Terraform - Parte 2](../cursos/fullcycle/full-cycle-3/f314-deploy-nas-cloud-providers-codeflix/m04-criando-manifestos-e-deploy-no-aws-eks/f314-m04-a25-terraform-parte-2.md) — Deploy nas Cloud Providers - Codeflix, 25:02, 24 menções
+- [Projeto Terraform](../cursos/fullcycle/full-cycle-3/f314-deploy-nas-cloud-providers-codeflix/m06-deploy-no-azure-aks/f314-m06-a06-projeto-terraform.md) — Deploy nas Cloud Providers - Codeflix, 28:52, 27 menções
+- [Gerenciamento de estado](../cursos/fullcycle/full-cycle-3/f311-terraform/m01-introducao/f311-m01-a05-gerenciamento-de-estado.md) — Terraform, 04:41, 16 menções
+- [Criar processo de build do github actions](../cursos/fullcycle/full-cycle-3/f338-admin-catalogo-de-video-codeflix-php/m41-build/f338-m41-a05-criar-processo-de-build-do-github-actions.md) — Admin catalogo de vídeo - Codeflix - PHP, 08:31, 7 menções
+- [Palavras finais](../cursos/fullcycle/full-cycle-3/f311-terraform/m05-backend-remoto/f311-m05-a03-palavras-finais.md) — Terraform, 01:50, 6 menções
+- [Revisando o workflow de CI/CD](../cursos/fullcycle/full-cycle-3/f334-microsservico-api-do-catalogo-com-java-back/m24-ci-cd-configuration/f334-m24-a01-revisando-o-workflow-de-ci-cd.md) — Microsserviço: API do Catálogo com Java ( Back-end ), 04:07, 3 menções
+- [Criando o workflow no Github Actions](../cursos/fullcycle/full-cycle-3/f314-deploy-nas-cloud-providers-codeflix/m06-deploy-no-azure-aks/f314-m06-a07-criando-o-workflow-no-github-actions.md) — Deploy nas Cloud Providers - Codeflix, 16:51, 12 menções
+- [Configurando o workflow de CI/CD](../cursos/fullcycle/full-cycle-3/f335-microsservico-assinaturas-com-java-back-end/m02-scaffolding-do-projeto/f335-m02-a02-configurando-o-workflow-de-ci-cd.md) — Microsserviço: Assinaturas com Java (Back-end), 11:50, 6 menções
+- [Criando um repositório do dockerhub e secrets no github actions](../cursos/fullcycle/full-cycle-3/f330-admin-catalogo-de-video-codeflix-java-back/m31-ci-e-cd/f330-m31-a04-criando-um-repositorio-do-dockerhub-e-secrets-no.md) — Admin catalogo de vídeo - Codeflix - Java (Back-end), 04:09, 2 menções
+- [Publicando a imagem da aplicação no Docker Hub atraves do GitHub Actions](../cursos/fullcycle/full-cycle-3/f336-admin-catalogo-de-video-codeflix-net-back-end/m23-continuous-integration/f336-m23-a06-publicando-a-imagem-da-aplicacao-no-docker-hub.md) — Admin catalogo de vídeo - Codeflix - .NET (Back-end), 12:58, 8 menções
+- [Terraform - Parte 1](../cursos/fullcycle/full-cycle-3/f314-deploy-nas-cloud-providers-codeflix/m04-criando-manifestos-e-deploy-no-aws-eks/f314-m04-a24-terraform-parte-1.md) — Deploy nas Cloud Providers - Codeflix, 26:56, 17 menções
+- [Criando o workflow de CI CD](../cursos/fullcycle/full-cycle-3/f330-admin-catalogo-de-video-codeflix-java-back/m31-ci-e-cd/f330-m31-a05-criando-o-workflow-de-ci-cd.md) — Admin catalogo de vídeo - Codeflix - Java (Back-end), 24:37, 10 menções
+- [Criando um repositório do dockerhub e secrets no github actions](../cursos/fullcycle/full-cycle-3/f334-microsservico-api-do-catalogo-com-java-back/m24-ci-cd-configuration/f334-m24-a02-criando-um-repositorio-do-dockerhub-e-secrets-no.md) — Microsserviço: API do Catálogo com Java ( Back-end ), 15:28, 6 menções
+- [Rodando pipeline](../cursos/fullcycle/full-cycle-3/f308-api-gateway-com-kong-e-kubernetes/m04-apiops/f308-m04-a07-rodando-pipeline.md) — API Gateway com Kong e Kubernetes, 14:25, 7 menções
+- [Workflow no Github Actions](../cursos/fullcycle/full-cycle-3/f314-deploy-nas-cloud-providers-codeflix/m08-deploy-no-gke/f314-m08-a07-workflow-no-github-actions.md) — Deploy nas Cloud Providers - Codeflix, 17:42, 9 menções
+- [Criando workflow do github actions com elasticsearch](../cursos/fullcycle/full-cycle-3/f339-microsservico-api-do-catalogo-com-php-back/m14-ci/f339-m14-a03-criando-workflow-do-github-actions-com.md) — Microsserviço: API do Catálogo com PHP ( Back-end ), 13:39, 6 menções
+- [Fazendo github actions não passar](../cursos/fullcycle/full-cycle-3/f304-integracao-continua/m03-iniciando-com-ci/f304-m03-a03-fazendo-github-actions-nao-passar.md) — Integração contínua, 05:46, 2 menções
+- [Criar processo de ci com github actions](../cursos/fullcycle/full-cycle-3/f338-admin-catalogo-de-video-codeflix-php/m39-ci/f338-m39-a03-criar-processo-de-ci-com-github-actions.md) — Admin catalogo de vídeo - Codeflix - PHP, 04:13, 2 menções
+- [Introdução aos módulos](../cursos/fullcycle/full-cycle-3/f311-terraform/m04-modulos/f311-m04-a01-introducao-aos-modulos.md) — Terraform, 02:24, 6 menções
+- [Criando deployment e destruindo cluster](../cursos/fullcycle/full-cycle-3/f311-terraform/m03-criando-cluster-kubernetes/f311-m03-a16-criando-deployment-e-destruindo-cluster.md) — Terraform, 04:17, 10 menções
+- [Terraform - Parte 3](../cursos/fullcycle/full-cycle-3/f314-deploy-nas-cloud-providers-codeflix/m04-criando-manifestos-e-deploy-no-aws-eks/f314-m04-a26-terraform-parte-3.md) — Deploy nas Cloud Providers - Codeflix, 14:21, 4 menções
+- [Executando a imagem final da aplicação](../cursos/fullcycle/full-cycle-3/f334-microsservico-api-do-catalogo-com-java-back/m24-ci-cd-configuration/f334-m24-a03-executando-a-imagem-final-da-aplicacao.md) — Microsserviço: API do Catálogo com Java ( Back-end ), 09:38, 1 menções
+- [Falando sobre o tfstate](../cursos/fullcycle/full-cycle-3/f311-terraform/m05-backend-remoto/f311-m05-a01-falando-sobre-o-tfstate.md) — Terraform, 03:33, 8 menções
+- [Criando nosso cluster com Modules](../cursos/fullcycle/full-cycle-3/f311-terraform/m04-modulos/f311-m04-a05-criando-nosso-cluster-com-modules.md) — Terraform, 08:35, 15 menções
+- [Trabalhando com variáveis](../cursos/fullcycle/full-cycle-3/f311-terraform/m02-conceitos-basicos-na-pratica/f311-m02-a04-trabalhando-com-variaveis.md) — Terraform, 09:20, 18 menções
+- [Introdução ao Modulo](../cursos/fullcycle/full-cycle-3/f336-admin-catalogo-de-video-codeflix-net-back-end/m23-continuous-integration/f336-m23-a01-introducao-ao-modulo.md) — Admin catalogo de vídeo - Codeflix - .NET (Back-end), 03:54, 8 menções
+- [Jogando tfstate no S3](../cursos/fullcycle/full-cycle-3/f311-terraform/m05-backend-remoto/f311-m05-a02-jogando-tfstate-no-s3.md) — Terraform, 05:07, 9 menções
 
 Mais 31 aulas: use a busca.
 
-## Asimov Academy — 1 aulas
+## Asimov Academy
+
+### Engenheiro de Agentes de IA — 1 aulas
 
 **Comece por estas:**
 
-- [Pipeline multiagente sequencial](../cursos/asimov/as25-agente-de-curadoria-de-noticias-projeto/m01-projeto-completo/as25-m01-a05-pipeline-multiagente-sequencial.md) — Agente de Curadoria de Noticias (projeto), 10:11, 0 menções
+- [Pipeline multiagente sequencial](../cursos/asimov/engenheiro-de-agentes-de-ia/as25-agente-de-curadoria-de-noticias-projeto/m01-projeto-completo/as25-m01-a05-pipeline-multiagente-sequencial.md) — Agente de Curadoria de Noticias (projeto), 10:11, 0 menções
 
-## Asimov Academy — 0 aulas
+### AI Designer — 0 aulas
 
 Nenhuma aula com foco neste tema.
 
-## Asimov Academy — 1 aulas
+### Analista de Dados — 1 aulas
 
 **Comece por estas:**
 
-- [ETL e o pipeline de dados – como os dados chegam até os analistas](../cursos/asimov-dados/da14-conceitos-de-engenharia-de-dados/m02-conceitos-essenciais/da14-m02-a01-etl-e-o-pipeline-de-dados-como-os-dados-chegam.md) — Conceitos de engenharia de dados, 04:07, 3 menções
+- [ETL e o pipeline de dados – como os dados chegam até os analistas](../cursos/asimov/analista-de-dados/da14-conceitos-de-engenharia-de-dados/m02-conceitos-essenciais/da14-m02-a01-etl-e-o-pipeline-de-dados-como-os-dados-chegam.md) — Conceitos de engenharia de dados, 04:07, 3 menções

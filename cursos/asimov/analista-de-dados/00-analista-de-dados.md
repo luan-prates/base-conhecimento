@@ -85,10 +85,10 @@ Foram guardados uma vez só.
 
 Ficam na formação Engenheiro de Agentes de IA.
 
-- [Fundamentos da IA Generativa](../asimov/as06-fundamentos-da-ia-generativa/as06-fundamentos-da-ia-generativa.md): Análise de Dados com IA
-- [Introdução à Lógica de Programação](../asimov/as20-introducao-a-logica-de-programacao/as20-introducao-a-logica-de-programacao.md): Análise de Dados com Python, Engenharia de Dados com Python, Data Science & Machine Learning, Dashboards Interativos com Python, Webapps de dados com Python
-- [Aprendendo Python: Conceitos Básicos](../asimov/as21-aprendendo-python-conceitos-basicos/as21-aprendendo-python-conceitos-basicos.md): Análise de Dados com Python, Engenharia de Dados com Python, Data Science & Machine Learning, Dashboards Interativos com Python, Webapps de dados com Python
-- [Criando seu Setup para Programação Python](../asimov/as22-criando-seu-setup-para-programacao-python/as22-criando-seu-setup-para-programacao-python.md): Análise de Dados com Python, Engenharia de Dados com Python, Data Science & Machine Learning, Dashboards Interativos com Python, Webapps de dados com Python, Integrando Python e Excel, Integrando Python e bancos de dados
+- [Fundamentos da IA Generativa](../engenheiro-de-agentes-de-ia/as06-fundamentos-da-ia-generativa/as06-fundamentos-da-ia-generativa.md): Análise de Dados com IA
+- [Introdução à Lógica de Programação](../engenheiro-de-agentes-de-ia/as20-introducao-a-logica-de-programacao/as20-introducao-a-logica-de-programacao.md): Análise de Dados com Python, Engenharia de Dados com Python, Data Science & Machine Learning, Dashboards Interativos com Python, Webapps de dados com Python
+- [Aprendendo Python: Conceitos Básicos](../engenheiro-de-agentes-de-ia/as21-aprendendo-python-conceitos-basicos/as21-aprendendo-python-conceitos-basicos.md): Análise de Dados com Python, Engenharia de Dados com Python, Data Science & Machine Learning, Dashboards Interativos com Python, Webapps de dados com Python
+- [Criando seu Setup para Programação Python](../engenheiro-de-agentes-de-ia/as22-criando-seu-setup-para-programacao-python/as22-criando-seu-setup-para-programacao-python.md): Análise de Dados com Python, Engenharia de Dados com Python, Data Science & Machine Learning, Dashboards Interativos com Python, Webapps de dados com Python, Integrando Python e Excel, Integrando Python e bancos de dados
 
 ## Transcrições pendentes ou parciais
 

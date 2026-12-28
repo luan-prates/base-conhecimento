@@ -78,7 +78,7 @@ Full Cycle · 1314 itens · 191h54
 
 ### Dev de aplicações com IA
 
-Mesmos três cursos do nivelamento do MBA, guardados uma vez só: [Introdução ao LangChain](../fullcycle/fc18-nivelamento-introducao-ao-langchain/fc18-nivelamento-introducao-ao-langchain.md), [Claude Code](../fullcycle/fc19-nivelamento-claude-code/fc19-nivelamento-claude-code.md) e [Github Copilot](../fullcycle/fc20-nivelamento-github-copilot/fc20-nivelamento-github-copilot.md).
+Mesmos três cursos do nivelamento do MBA, guardados uma vez só: [Introdução ao LangChain](../engenharia-de-software-com-ia/fc18-nivelamento-introducao-ao-langchain/fc18-nivelamento-introducao-ao-langchain.md), [Claude Code](../engenharia-de-software-com-ia/fc19-nivelamento-claude-code/fc19-nivelamento-claude-code.md) e [Github Copilot](../engenharia-de-software-com-ia/fc20-nivelamento-github-copilot/fc20-nivelamento-github-copilot.md).
 
 ## Transcrições pendentes ou parciais
 

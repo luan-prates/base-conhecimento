@@ -24,11 +24,11 @@ Cada resultado traz a aula, o minuto e o arquivo. Tudo roda no computador, sem i
 
 Vale para qualquer plataforma. Só a coleta muda de uma para outra.
 
-1. Coloque o curso em `cursos/<sigla>/`:
+1. Coloque o curso em `cursos/<plataforma>/<formação>/`:
    - uma página Markdown por aula, com `tipo: aula`, `curso`, `disciplina`, `modulo`, `titulo`, `duracao` e `status` (`transcrita`, `parcial`, `pendente` ou `material`);
    - o texto em `## Transcrição`, com parágrafos iniciados por `**[mm:ss]**`, e o resumo da plataforma, se houver, em outra seção `##`;
    - a legenda original em `_originais/`, com o mesmo nome da página da aula.
-2. Acrescente o curso em `config/cursos.json`.
+2. Acrescente o curso em `config/cursos.json`, com a `plataforma` a que ele pertence.
 3. Rode `python3 entrada.py entrar <sigla>`. A rotina:
    - confere campos, originais faltando e legendas cortadas, e recusa a entrada se houver erro;
    - congela os originais e registra o hash em `manifestos/`;
