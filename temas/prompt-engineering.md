@@ -29,9 +29,9 @@ _Página gerada: não edite aqui, escreva nas suas notas._
 - [Conceitos básicos de Chain of Thought](../cursos/fullcycle/fc06-prompt-engineering/m02-iniciando-com-prompt-engineering/fc06-m02-a09-conceitos-basicos-de-chain-of-thought.md) — Prompt Engineering, 05:35, 15 menções
 - [One e Few-shot e situações críticas](../cursos/fullcycle/fc06-prompt-engineering/m02-iniciando-com-prompt-engineering/fc06-m02-a08-one-e-few-shot-e-situacoes-criticas.md) — Prompt Engineering, 10:24, 13 menções
 - [Engenharia de prompt](../cursos/fullcycle/fc05-fundamentos-de-ia-generativa/m06-hands-on/fc05-m06-a10-engenharia-de-prompt.md) — Fundamentos de IA Generativa, 18:31, 17 menções
+- [System vs User Prompt](../cursos/fullcycle/fc06-prompt-engineering/m04-estrutura-basica-de-prompts/fc06-m04-a07-system-vs-user-prompt.md) — Prompt Engineering, 04:10, 22 menções
 - [Role Prompting na prática](../cursos/fullcycle/fc06-prompt-engineering/m02-iniciando-com-prompt-engineering/fc06-m02-a06-role-prompting-na-pratica.md) — Prompt Engineering, 08:25, 8 menções
 - [Tipos e tecnicas e Prompts](../cursos/fullcycle/fc06-prompt-engineering/m02-iniciando-com-prompt-engineering/fc06-m02-a04-tipos-e-tecnicas-e-prompts.md) — Prompt Engineering, 02:57, 3 menções
-- [System vs User Prompt](../cursos/fullcycle/fc06-prompt-engineering/m04-estrutura-basica-de-prompts/fc06-m04-a07-system-vs-user-prompt.md) — Prompt Engineering, 04:10, 22 menções
 
 **Também falam do tema:**
 
@@ -41,8 +41,8 @@ _Página gerada: não edite aqui, escreva nas suas notas._
 - [Introdução e overview da disciplina](../cursos/fullcycle/fc06-prompt-engineering/m02-iniciando-com-prompt-engineering/fc06-m02-a01-introducao-e-overview-da-disciplina.md) — Prompt Engineering, 07:39, 5 menções
 - [Conclusões](../cursos/fullcycle/fc06-prompt-engineering/m02-iniciando-com-prompt-engineering/fc06-m02-a18-conclusoes.md) — Prompt Engineering, 07:07, 4 menções
 - [Context Window para Prompt Engineering](../cursos/fullcycle/fc06-prompt-engineering/m03-conceitos-importantes/fc06-m03-a02-context-window-para-prompt-engineering.md) — Prompt Engineering, 04:30, 3 menções
-- [CoT com Self-consistency](../cursos/fullcycle/fc06-prompt-engineering/m02-iniciando-com-prompt-engineering/fc06-m02-a11-cot-com-self-consistency.md) — Prompt Engineering, 09:08, 2 menções
 - [Guidelines e trade-offs](../cursos/fullcycle/fc06-prompt-engineering/m04-estrutura-basica-de-prompts/fc06-m04-a06-guidelines-e-trade-offs.md) — Prompt Engineering, 06:57, 25 menções
+- [CoT com Self-consistency](../cursos/fullcycle/fc06-prompt-engineering/m02-iniciando-com-prompt-engineering/fc06-m02-a11-cot-com-self-consistency.md) — Prompt Engineering, 09:08, 2 menções
 - [Conceitos básicos do ReAct](../cursos/fullcycle/fc06-prompt-engineering/m02-iniciando-com-prompt-engineering/fc06-m02-a14-conceitos-basicos-do-react.md) — Prompt Engineering, 03:36, 1 menções
 - [Ponta Pé Inicial + Prompt Engineering + Desenvolvimento com IA](../cursos/fullcycle/fc02-bonus-mba/m15-fc-techweek-ia-8/fc02-m15-a01-ponta-pe-inicial-prompt-engineering.md) — Bônus MBA, 3:38:32, 16 menções
 - [Explorando diversos caminhos com Tree of Thought](../cursos/fullcycle/fc06-prompt-engineering/m02-iniciando-com-prompt-engineering/fc06-m02-a12-explorando-diversos-caminhos-com-tree-of-thought.md) — Prompt Engineering, 11:09, 1 menções

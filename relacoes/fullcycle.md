@@ -587,7 +587,7 @@ Aulas de outros cursos que parecem tratar do mesmo assunto, por semelhança de v
 - [O problema de segurança em sistemas com IA](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m09-seguranca/fc11-m09-a01-o-problema-de-seguranca-em-sistemas-com-ia.md)
   - unipds: [O NÓ ANSWER, CITAÇÃO OBRIGATÓRIA, GUARDRAIL POR CÓDIGO E STREAMING SSE](../cursos/unipds/d11-projeto-integrador-capstone-project/m02/d11-m02-a06-o-no-answer-citacao-obrigatoria-guardrail-por.md) — Projeto Integrador – Capstone Project, 21%
 - [Prompt injection não é só um prompt malicioso](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m09-seguranca/fc11-m09-a05-prompt-injection-nao-e-so-um-prompt-malicioso.md)
-  - unipds: [SAFEGUARD NA PRÁTICA: BLINDANDO SEUS SISTEMAS CONTRA PROMPT INJECTION](../cursos/unipds/d02-apis-de-ia-generativa-e-prompt-engineering/m05/d02-m05-a04-safeguard-na-pratica-blindando-seus-sistemas.md) — APIs de IA Generativa e Prompt Engineering, 25%
+  - unipds: [SAFEGUARD NA PRÁTICA: BLINDANDO SEUS SISTEMAS CONTRA PROMPT INJECTION](../cursos/unipds/d02-apis-de-ia-generativa-e-prompt-engineering/m05/d02-m05-a04-safeguard-na-pratica-blindando-seus-sistemas.md) — APIs de IA Generativa e Prompt Engineering, 30%
   - unipds: [SEGURANÇA EM IA](../cursos/unipds/d10-seguranca-e-governanca-em-ia/m05/d10-m05-a03-seguranca-em-ia.md) — Segurança e Governança em IA, 21%
 
 ## Marketing Pessoal

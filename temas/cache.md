@@ -63,7 +63,7 @@ _Página gerada: não edite aqui, escreva nas suas notas._
 - [Context Window vs memória, custo e latência](../cursos/fullcycle/fc06-prompt-engineering/m03-conceitos-importantes/fc06-m03-a03-context-window-vs-memoria-custo-e-latencia.md) — Prompt Engineering, 06:07, 6 menções
 - [Hands-on: Ambiente local, Dockerfile e Docker Compose](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m02-introducao/fc15-m02-a03-hands-on-ambiente-local-dockerfile-e-docker.md) — DevOps e SRE com IA, 13:04, 6 menções
 - [Estrutura clássica](../cursos/fullcycle/fc07-design-docs-com-ia/m06-architecture-decision-record/fc07-m06-a02-estrutura-classica.md) — Design Docs com IA, 07:43, 6 menções
-- [C3-Component](../cursos/fullcycle/fc07-design-docs-com-ia/m05-diagramas-design-e-arquitetura/fc07-m05-a05-c3-component.md) — Design Docs com IA, 07:34, 6 menções
 - [Aula 04](../cursos/fullcycle/fc05-fundamentos-de-ia-generativa/m04-quick-wins-com-ia/fc05-m04-a05-aula-04.md) — Fundamentos de IA Generativa, 26:15, 15 menções
+- [C3-Component](../cursos/fullcycle/fc07-design-docs-com-ia/m05-diagramas-design-e-arquitetura/fc07-m05-a05-c3-component.md) — Design Docs com IA, 07:34, 6 menções
 
 Mais 12 aulas: use a busca.

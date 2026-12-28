@@ -54,10 +54,10 @@ _Página gerada: não edite aqui, escreva nas suas notas._
 - [Montagem do contexto e prompt final](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m06-rag/fc11-m06-a17-montagem-do-contexto-e-prompt-final.md) — Arquitetura na Era da IA, 06:30, 6 menções
 - [Perguntando ao modelo sem RAG](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m06-rag/fc11-m06-a08-perguntando-ao-modelo-sem-rag.md) — Arquitetura na Era da IA, 02:16, 2 menções
 - [Intenção da pergunta antes do retrieval](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m06-rag/fc11-m06-a22-intencao-da-pergunta-antes-do-retrieval.md) — Arquitetura na Era da IA, 05:04, 4 menções
-- [Primeira resposta com RAG](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m06-rag/fc11-m06-a18-primeira-resposta-com-rag.md) — Arquitetura na Era da IA, 06:45, 5 menções
 - [Expondo o Knowledge Chat como API](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m06-rag/fc11-m06-a32-expondo-o-knowledge-chat-como-api.md) — Arquitetura na Era da IA, 06:11, 5 menções
-- [Arquitetura RAG](../cursos/fullcycle/fc05-fundamentos-de-ia-generativa/m06-hands-on/fc05-m06-a11-arquitetura-rag.md) — Fundamentos de IA Generativa, 12:25, 11 menções
+- [Primeira resposta com RAG](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m06-rag/fc11-m06-a18-primeira-resposta-com-rag.md) — Arquitetura na Era da IA, 06:45, 5 menções
 - [Colocando documento inteiro no prompt e entendendo o limite](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m06-rag/fc11-m06-a09-colocando-documento-inteiro-no-prompt-e.md) — Arquitetura na Era da IA, 05:13, 3 menções
+- [Arquitetura RAG](../cursos/fullcycle/fc05-fundamentos-de-ia-generativa/m06-hands-on/fc05-m06-a11-arquitetura-rag.md) — Fundamentos de IA Generativa, 12:25, 11 menções
 - [Indexando chunks no Postgres com pgvector](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m06-rag/fc11-m06-a14-indexando-chunks-no-postgres-com-pgvector.md) — Arquitetura na Era da IA, 12:01, 7 menções
 - [Entendendo código de indexação](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m06-rag/fc11-m06-a31-entendendo-codigo-de-indexacao.md) — Arquitetura na Era da IA, 06:23, 3 menções
 - [Como saber se um ataque ao RAG funcionou](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m09-seguranca/fc11-m09-a10-como-saber-se-um-ataque-ao-rag-funcionou.md) — Arquitetura na Era da IA, 08:18, 3 menções

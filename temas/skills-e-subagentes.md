@@ -60,12 +60,12 @@ _Página gerada: não edite aqui, escreva nas suas notas._
 - [Introdução aos Subagents](../cursos/fullcycle/fc10-desenvolvimento-de-agentes-com-ia/m07-subagents/fc10-m07-a01-introducao-aos-subagents.md) — Desenvolvimento de Agentes com IA, 11:00, 29 menções
 - [Racionais para Linguagens, Frameworks e Ferramentas](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m03-skills/fc08-m03-a05-racionais-para-linguagens-frameworks-e-ferramentas.md) — Desenvolvimento de Software e Aplicações com IA, 08:34, 38 menções
 - [Best practice - skills](../cursos/fullcycle/fc17-ia-labs/m01-skills/fc17-m01-a11-best-practice-skills.md) — IA Labs, 16:46, 65 menções
-- [Primeiro Exemplo de Subagents](../cursos/fullcycle/fc10-desenvolvimento-de-agentes-com-ia/m07-subagents/fc10-m07-a02-primeiro-exemplo-de-subagents.md) — Desenvolvimento de Agentes com IA, 07:19, 17 menções
 - [Framework de decisão - vira ou não skill](../cursos/fullcycle/fc17-ia-labs/m01-skills/fc17-m01-a07-framework-de-decisao-vira-ou-nao-skill.md) — IA Labs, 16:11, 55 menções
+- [Primeiro Exemplo de Subagents](../cursos/fullcycle/fc10-desenvolvimento-de-agentes-com-ia/m07-subagents/fc10-m07-a02-primeiro-exemplo-de-subagents.md) — Desenvolvimento de Agentes com IA, 07:19, 17 menções
 - [Melhorando description](../cursos/fullcycle/fc17-ia-labs/m01-skills/fc17-m01-a08-melhorando-description.md) — IA Labs, 07:49, 45 menções
 - [Página gerada com a Skill da Full Cycle](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m03-skills/fc08-m03-a13-pagina-gerada-com-a-skill-da-full-cycle.md) — Desenvolvimento de Software e Aplicações com IA, 03:17, 17 menções
-- [Utilizando nossa Skill](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m03-skills/fc08-m03-a18-utilizando-nossa-skill.md) — Desenvolvimento de Software e Aplicações com IA, 13:31, 48 menções
 - [Confrontando rules e skills](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m07-projeto-pratico-workflow-base/fc08-m07-a16-confrontando-rules-e-skills.md) — Desenvolvimento de Software e Aplicações com IA, 07:33, 29 menções
+- [Utilizando nossa Skill](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m03-skills/fc08-m03-a18-utilizando-nossa-skill.md) — Desenvolvimento de Software e Aplicações com IA, 13:31, 48 menções
 - [Skills e subagents](../cursos/fullcycle/fc17-ia-labs/m01-skills/fc17-m01-a14-skills-e-subagents.md) — IA Labs, 16:55, 34 menções
 - [Skill personalizada](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m05-projetos-green-field/fc08-m05-a04-skill-personalizada.md) — Desenvolvimento de Software e Aplicações com IA, 05:18, 23 menções
 - [Frontmatter](../cursos/fullcycle/fc17-ia-labs/m01-skills/fc17-m01-a06-frontmatter.md) — IA Labs, 18:00, 41 menções
@@ -73,7 +73,7 @@ _Página gerada: não edite aqui, escreva nas suas notas._
 - [Skills e arquivos de referencia](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m03-skills/fc08-m03-a10-skills-e-arquivos-de-referencia.md) — Desenvolvimento de Software e Aplicações com IA, 16:22, 49 menções
 - [Agents.md vs Skills e Progressive disclosure](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m03-skills/fc08-m03-a16-agents-md-vs-skills-e-progressive-disclosure.md) — Desenvolvimento de Software e Aplicações com IA, 08:10, 27 menções
 - [Scaffolding e scripts na skill](../cursos/fullcycle/fc09-desenvolvimento-em-modo-agente/m07-projeto-pratico/fc09-m07-a03-scaffolding-e-scripts-na-skill.md) — Desenvolvimento em modo agente, 05:13, 19 menções
-- [Conditional details](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m03-skills/fc08-m03-a15-conditional-details.md) — Desenvolvimento de Software e Aplicações com IA, 07:26, 24 menções
 - [Aula ao Vivo - 28/10/2025](../cursos/fullcycle/fc03-encontros-ao-vivo/m12-claude-code-skills-workflow-de/fc03-m12-a01-aula-ao-vivo-28-10-2025.md) — Encontros Ao Vivo, 1:45:41, 228 menções
+- [Conditional details](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m03-skills/fc08-m03-a15-conditional-details.md) — Desenvolvimento de Software e Aplicações com IA, 07:26, 24 menções
 
 Mais 161 aulas: use a busca.

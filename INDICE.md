@@ -7,6 +7,10 @@ Conhecimento dos cursos, organizado por tema.
 - [Engenharia de Software em IA Aplicada](cursos/unipds/00-curso.md) — UniPDS / Anhanguera, 377 itens
 - [MBA em Engenharia de Software com IA](cursos/fullcycle/00-mba-full-cycle.md) — Full Cycle, 1119 itens
 
+## Conceitos
+
+- [Observabilidade de agentes](conceitos/observabilidade-de-agentes.md) — É conseguir reconstruir o que o agente fez, por que fez, quanto custou e se o resultado prestou, sem precisar reproduzir o caso.
+
 ## Temas
 
 

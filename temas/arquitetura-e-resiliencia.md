@@ -17,10 +17,10 @@ _Página gerada: não edite aqui, escreva nas suas notas._
 
 - [FUNDAMENTOS DE ARQUITETURA AI-FIRST (PT-1)](../cursos/unipds/d08-arquitetura-de-sistemas-com-ia/m01/d08-m01-a01-fundamentos-de-arquitetura-ai-first-pt-1.md) — Arquitetura de Sistemas com IA, 18:23, 22 menções
 - [FUNDAMENTOS DE ARQUITETURA AI-FIRST (PT-2)](../cursos/unipds/d08-arquitetura-de-sistemas-com-ia/m01/d08-m01-a02-fundamentos-de-arquitetura-ai-first-pt-2.md) — Arquitetura de Sistemas com IA, 25:07, 25 menções
-- [ARQUITETURA ENTERPRISE (PT-1)](../cursos/unipds/d08-arquitetura-de-sistemas-com-ia/m05/d08-m05-a01-arquitetura-enterprise-pt-1.md) — Arquitetura de Sistemas com IA, 22:16, 11 menções
 - [CIRCUIT BREAKER, RETRY E DEGRADAÇÃO GRACIOSA](../cursos/unipds/d11-projeto-integrador-capstone-project/m03/d11-m03-a02-circuit-breaker-retry-e-degradacao-graciosa.md) — Projeto Integrador – Capstone Project, 23:19, 18 menções
 - [FUNDAMENTOS DE ARQUITETURA AI-FIRST (PT-4)](../cursos/unipds/d08-arquitetura-de-sistemas-com-ia/m01/d08-m01-a04-fundamentos-de-arquitetura-ai-first-pt-4.md) — Arquitetura de Sistemas com IA, 21:20, 11 menções
 - [CONTROLANDO ACESSO POR TOKENS COM RATE LIMITING](../cursos/unipds/d03-model-context-protocol-mcp/m06/d03-m06-a04-controlando-acesso-por-tokens-com-rate-limiting.md) — Model Context Protocol (MCP), 06:49, 4 menções
+- [ARQUITETURA ENTERPRISE (PT-1)](../cursos/unipds/d08-arquitetura-de-sistemas-com-ia/m05/d08-m05-a01-arquitetura-enterprise-pt-1.md) — Arquitetura de Sistemas com IA, 22:16, 10 menções
 - [METRICAS, BUDGET DE TOKENS E RATE LIMITING](../cursos/unipds/d11-projeto-integrador-capstone-project/m05/d11-m05-a02-metricas-budget-de-tokens-e-rate-limiting.md) — Projeto Integrador – Capstone Project, 16:27, 8 menções
 - [ARQUITETURA ENTERPRISE (PT-4)](../cursos/unipds/d08-arquitetura-de-sistemas-com-ia/m05/d08-m05-a04-arquitetura-enterprise-pt-4.md) — Arquitetura de Sistemas com IA, 23:14, 8 menções
 
@@ -94,8 +94,8 @@ _Página gerada: não edite aqui, escreva nas suas notas._
 - [Feature Design Doc](../cursos/fullcycle/fc07-design-docs-com-ia/m04-design-e-arquitetura/fc07-m04-a06-feature-design-doc.md) — Design Docs com IA, 04:24, 3 menções
 - [A arquitetura de uma evaluation](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m08-testes-e-evaluation-em-arquiteturas-com/fc11-m08-a02-a-arquitetura-de-uma-evaluation.md) — Arquitetura na Era da IA, 06:49, 2 menções
 - [Arquitetura do orquestrador para economia de tokens](../cursos/fullcycle/fc09-desenvolvimento-em-modo-agente/m04-desenvolvimento-paralelo-com-sdd/fc09-m04-a04-arquitetura-do-orquestrador-para-economia-de.md) — Desenvolvimento em modo agente, 07:43, 3 menções
-- [Arquitetura e Desenvolvimento com IA na Prática - Seu ponto de partida](../cursos/fullcycle/fc02-bonus-mba/m21-imersao-ia-for-devs-2/fc02-m21-a01-arquitetura-e-desenvolvimento-com-ia-na-pratica.md) — Bônus MBA, 3:05:18, 49 menções
 - [Arquitetura por trás da Skill](../cursos/fullcycle/fc17-ia-labs/m01-skills/fc17-m01-a04-arquitetura-por-tras-da-skill.md) — IA Labs, 14:26, 6 menções
+- [Arquitetura e Desenvolvimento com IA na Prática - Seu ponto de partida](../cursos/fullcycle/fc02-bonus-mba/m21-imersao-ia-for-devs-2/fc02-m21-a01-arquitetura-e-desenvolvimento-com-ia-na-pratica.md) — Bônus MBA, 3:05:18, 48 menções
 - [Arquitetura do projeto - StreamTube](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m07-projeto-pratico-workflow-base/fc08-m07-a01-arquitetura-do-projeto-streamtube.md) — Desenvolvimento de Software e Aplicações com IA, 04:39, 2 menções
 - [Primitivos: Tools e Resources](../cursos/fullcycle/fc16-protocolos-de-comunicacao/m03-arquitetura-mcp/fc16-m03-a02-primitivos-tools-e-resources.md) — Protocolos de Comunicação, 13:06, 5 menções
 - [Flowchart e Sequence Diagram](../cursos/fullcycle/fc07-design-docs-com-ia/m05-diagramas-design-e-arquitetura/fc07-m05-a10-flowchart-e-sequence-diagram.md) — Design Docs com IA, 04:32, 2 menções

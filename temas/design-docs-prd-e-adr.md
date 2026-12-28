@@ -52,15 +52,15 @@ Nenhuma aula com foco neste tema.
 - [Boas práticas e dicas importantes](../cursos/fullcycle/fc07-design-docs-com-ia/m06-architecture-decision-record/fc07-m06-a05-boas-praticas-e-dicas-importantes.md) — Design Docs com IA, 06:09, 23 menções
 - [Status, Metadados e Fluxos](../cursos/fullcycle/fc07-design-docs-com-ia/m06-architecture-decision-record/fc07-m06-a04-status-metadados-e-fluxos.md) — Design Docs com IA, 05:26, 17 menções
 - [Entendendo Skill mais de perto](../cursos/fullcycle/fc09-desenvolvimento-em-modo-agente/m02-sdd-fundamentos/fc09-m02-a07-entendendo-skill-mais-de-perto.md) — Desenvolvimento em modo agente, 06:05, 18 menções
-- [Interagindo com a Skill](../cursos/fullcycle/fc09-desenvolvimento-em-modo-agente/m02-sdd-fundamentos/fc09-m02-a10-interagindo-com-a-skill.md) — Desenvolvimento em modo agente, 05:27, 12 menções
 - [SpecWriter na prática](../cursos/fullcycle/fc09-desenvolvimento-em-modo-agente/m08-desenvolvendo-projeto-pratico/fc09-m08-a03-specwriter-na-pratica.md) — Desenvolvimento em modo agente, 03:19, 8 menções
+- [Interagindo com a Skill](../cursos/fullcycle/fc09-desenvolvimento-em-modo-agente/m02-sdd-fundamentos/fc09-m02-a10-interagindo-com-a-skill.md) — Desenvolvimento em modo agente, 05:27, 12 menções
 - [Classificação de Documentos e Considerações finais](../cursos/fullcycle/fc07-design-docs-com-ia/m07-engineering-guidelines/fc07-m07-a09-classificacao-de-documentos-e-consideracoes-finais.md) — Design Docs com IA, 06:47, 19 menções
 - [Considerações finais](../cursos/fullcycle/fc07-design-docs-com-ia/m06-architecture-decision-record/fc07-m06-a13-consideracoes-finais.md) — Design Docs com IA, 02:35, 8 menções
 - [Criando especificação e plano](../cursos/fullcycle/fc09-desenvolvimento-em-modo-agente/m02-sdd-fundamentos/fc09-m02-a13-criando-especificacao-e-plano.md) — Desenvolvimento em modo agente, 04:07, 10 menções
 - [Spec-writer](../cursos/fullcycle/fc09-desenvolvimento-em-modo-agente/m02-sdd-fundamentos/fc09-m02-a12-spec-writer.md) — Desenvolvimento em modo agente, 13:23, 22 menções
 - [Finalizando feature bloqueante](../cursos/fullcycle/fc09-desenvolvimento-em-modo-agente/m03-sdd-em-um-projeto-pratico/fc09-m03-a11-finalizando-feature-bloqueante.md) — Desenvolvimento em modo agente, 04:36, 8 menções
-- [Fases de desenvolvimento do projeto pratico](../cursos/fullcycle/fc09-desenvolvimento-em-modo-agente/m02-sdd-fundamentos/fc09-m02-a05-fases-de-desenvolvimento-do-projeto-pratico.md) — Desenvolvimento em modo agente, 07:18, 11 menções
 - [Prompt para High Level Design](../cursos/fullcycle/fc07-design-docs-com-ia/m04-design-e-arquitetura/fc07-m04-a05-prompt-para-high-level-design.md) — Design Docs com IA, 05:42, 9 menções
+- [Fases de desenvolvimento do projeto pratico](../cursos/fullcycle/fc09-desenvolvimento-em-modo-agente/m02-sdd-fundamentos/fc09-m02-a05-fases-de-desenvolvimento-do-projeto-pratico.md) — Desenvolvimento em modo agente, 07:18, 11 menções
 - [Alinhando expectativas](../cursos/fullcycle/fc07-design-docs-com-ia/m02-introducao/fc07-m02-a01-alinhando-expectativas.md) — Design Docs com IA, 03:38, 6 menções
 
 Mais 41 aulas: use a busca.

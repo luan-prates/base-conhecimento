@@ -48,3 +48,9 @@ git submodule update --init
 ```
 
 A busca mostra as aulas e, no fim, até 3 resultados dos códigos. Para ver só os códigos, use `--curso unipds-codigo`. São indexados os arquivos `.md`, sem pastas ocultas nem repetidos; os arquivos de código (`.ts`, `.py`) ainda não entram na busca.
+
+## Páginas de conceito e sinônimos
+
+- `conceitos/` guarda páginas que juntam o que os cursos dizem sobre um assunto. Só as com `estado: aprovado` aparecem na busca, antes das aulas, e no `INDICE.md`.
+- `config/sinonimos.json` leva da palavra do dia a dia para o termo que as aulas usam ("monitorar" → "observabilidade"). Não cadastre o caminho contrário: o sinônimo passa a pesar mais que a palavra buscada e piora o resultado.
+- `config/termos.json` é outra coisa: grafias erradas da transcrição do mesmo termo.

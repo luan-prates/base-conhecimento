@@ -20,8 +20,8 @@ _Página gerada: não edite aqui, escreva nas suas notas._
 - [KUBERNETES LOCAL: DO DOCKER AO CLUSTER COM MINIKUBE (PT-2)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m13/d06-m13-a05-kubernetes-local-do-docker-ao-cluster-com.md) — Ferramentas de IA para DevOps, 12:42, 8 menções
 - [IA OFFLINE COM OLLAMA NO KUBERNETES (PT-1)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m13/d06-m13-a10-ia-offline-com-ollama-no-kubernetes-pt-1.md) — Ferramentas de IA para DevOps, 08:29, 4 menções
 - [CLOUD SIMULADA: LOCALSTACK DENTRO DO KUBERNETES (PT-2)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m13/d06-m13-a07-cloud-simulada-localstack-dentro-do-kubernetes-pt.md) — Ferramentas de IA para DevOps, 09:38, 3 menções
-- [INTERFACE DO AGENTE: DASHBOARDS COM STREAMLIT NO KUBERNETES (PT-1)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m13/d06-m13-a08-interface-do-agente-dashboards-com-streamlit-no.md) — Ferramentas de IA para DevOps, 09:49, 3 menções
 - [IA OFFLINE COM OLLAMA NO KUBERNETES (PT-2)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m13/d06-m13-a11-ia-offline-com-ollama-no-kubernetes-pt-2.md) — Ferramentas de IA para DevOps, 06:45, 2 menções
+- [INTERFACE DO AGENTE: DASHBOARDS COM STREAMLIT NO KUBERNETES (PT-1)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m13/d06-m13-a08-interface-do-agente-dashboards-com-streamlit-no.md) — Ferramentas de IA para DevOps, 09:49, 3 menções
 - [INTERFACE DO AGENTE: DASHBOARDS COM STREAMLIT NO KUBERNETES (PT-2)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m13/d06-m13-a09-interface-do-agente-dashboards-com-streamlit-no.md) — Ferramentas de IA para DevOps, 08:36, 2 menções
 
 **Também falam do tema:**
@@ -33,8 +33,8 @@ _Página gerada: não edite aqui, escreva nas suas notas._
 - [ARQUITETURA ENTERPRISE (PT-3)](../cursos/unipds/d08-arquitetura-de-sistemas-com-ia/m05/d08-m05-a03-arquitetura-enterprise-pt-3.md) — Arquitetura de Sistemas com IA, 20:12, 13 menções
 - [TEMPLATE INICIAL E ARQUITETURA + BOAS PRÁTICAS DE ORGANIZAÇÃO DE CÓDIGO E ESTRUTURA DE PROJETO](../cursos/unipds/d03-model-context-protocol-mcp/m05/d03-m05-a01-template-inicial-e-arquitetura-boas-praticas-de.md) — Model Context Protocol (MCP), 07:53, 6 menções
 - [DA AUTOMAÇÃO À INTELIGÊNCIA AGÊNTICA (PT-1)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m01/d06-m01-a01-da-automacao-a-inteligencia-agentica-pt-1.md) — Ferramentas de IA para DevOps, 11:52, 8 menções
-- [WALKING SKELETON E DEPLOY ZERO](../cursos/unipds/d11-projeto-integrador-capstone-project/m01/d11-m01-a07-walking-skeleton-e-deploy-zero.md) — Projeto Integrador – Capstone Project, 21:02, 13 menções
 - [O QUE PODEMOS FAZER COM IA EM DEVOPS? (PT-1)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m13/d06-m13-a12-o-que-podemos-fazer-com-ia-em-devops-pt-1.md) — Ferramentas de IA para DevOps, 08:12, 5 menções
+- [WALKING SKELETON E DEPLOY ZERO](../cursos/unipds/d11-projeto-integrador-capstone-project/m01/d11-m01-a07-walking-skeleton-e-deploy-zero.md) — Projeto Integrador – Capstone Project, 21:02, 13 menções
 - [ORQUESTRAÇÃO E SRE ASSISTIDA POR IA (PT-1)](../cursos/unipds/d06-ferramentas-de-ia-para-devops/m03/d06-m03-a01-orquestracao-e-sre-assistida-por-ia-pt-1.md) — Ferramentas de IA para DevOps, 13:18, 8 menções
 - [ARQUITETURA ENTERPRISE (PT-1)](../cursos/unipds/d08-arquitetura-de-sistemas-com-ia/m05/d08-m05-a01-arquitetura-enterprise-pt-1.md) — Arquitetura de Sistemas com IA, 22:16, 6 menções
 - [EXTRAINDO PREFERÊNCIAS DE USUÁRIOS A PARTIR DE INTERAÇÕES DE USUÁRIOS](../cursos/unipds/d02-apis-de-ia-generativa-e-prompt-engineering/m04/d02-m04-a02-extraindo-preferencias-de-usuarios-a-partir-de.md) — APIs de IA Generativa e Prompt Engineering, 17:47, 6 menções
@@ -61,8 +61,8 @@ _Página gerada: não edite aqui, escreva nas suas notas._
 - [MCP & Langfuse pt2](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m04-monitoramento-observabilidade/fc15-m04-a08-mcp-langfuse-pt2.md) — DevOps e SRE com IA, 13:19, 15 menções
 - [Hands-on Runbook Operacional](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m02-introducao/fc15-m02-a06-hands-on-runbook-operacional.md) — DevOps e SRE com IA, 11:17, 14 menções
 - [Deploy do Fault Injection MCP](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m05-resposta-a-incidentes/fc15-m05-a08-deploy-do-fault-injection-mcp.md) — DevOps e SRE com IA, 16:47, 15 menções
-- [Instrumentação e Consultas pt1](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m04-monitoramento-observabilidade/fc15-m04-a04-instrumentacao-e-consultas-pt1.md) — DevOps e SRE com IA, 13:35, 15 menções
 - [Aula Ao Vivo - 07/08/2025](../cursos/fullcycle/fc03-encontros-ao-vivo/m03-live-com-especialista-luiz-carlos-07-08/fc03-m03-a01-aula-ao-vivo-07-08-2025.md) — Encontros Ao Vivo, 2:22:42, 140 menções
+- [Instrumentação e Consultas pt1](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m04-monitoramento-observabilidade/fc15-m04-a04-instrumentacao-e-consultas-pt1.md) — DevOps e SRE com IA, 13:35, 15 menções
 - [Tentantiva de subir ambiente](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m02-quick-start/fc08-m02-a03-tentantiva-de-subir-ambiente.md) — Desenvolvimento de Software e Aplicações com IA, 04:32, 10 menções
 - [Ferramentas & Prática (Postmortem Generator)](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m05-resposta-a-incidentes/fc15-m05-a06-ferramentas-pratica-postmortem-generator.md) — DevOps e SRE com IA, 08:57, 8 menções
 - [MCP & Langfuse pt4](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m04-monitoramento-observabilidade/fc15-m04-a10-mcp-langfuse-pt4.md) — DevOps e SRE com IA, 09:51, 10 menções

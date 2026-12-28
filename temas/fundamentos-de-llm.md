@@ -51,8 +51,8 @@ _Página gerada: não edite aqui, escreva nas suas notas._
 - [OPENROUTER NA PRÁTICA (JS): CONSTRUINDO O PROJETO INICIAL](../cursos/unipds/d02-apis-de-ia-generativa-e-prompt-engineering/m01/d02-m01-a03-openrouter-na-pratica-js-construindo-o-projeto.md) — APIs de IA Generativa e Prompt Engineering, 21:41, 10 menções
 - [ASPECTOS HUMANOS E ÉTICOS](../cursos/unipds/d10-seguranca-e-governanca-em-ia/m04/d10-m04-a01-aspectos-humanos-e-eticos.md) — Segurança e Governança em IA, 22:46, 8 menções
 - [O QUE É O GENKIT E CONFIGURAÇÃO INICIAL DO PROJETO](../cursos/unipds/d05-ferramentas-de-ia-para-ux-e-ui/m05/d05-m05-a01-o-que-e-o-genkit-e-configuracao-inicial-do-projeto.md) — Ferramentas de IA para UX e UI, 17:45, 7 menções
-- [UMA API QUE TAMBÉM É UM AGENTE](../cursos/unipds/d04-criacao-de-agentes-autonomos/m02/d04-m02-a07-uma-api-que-tambem-e-um-agente.md) — Criação de Agentes Autônomos, 13:45, 5 menções
 - [USANDO SERVICES COMO TOOLS - GOOGLE TRENDS API COM LANGCHAIN.JS](../cursos/unipds/d03-model-context-protocol-mcp/m02/d03-m02-a06-usando-services-como-tools-google-trends-api-com.md) — Model Context Protocol (MCP), 13:09, 5 menções
+- [UMA API QUE TAMBÉM É UM AGENTE](../cursos/unipds/d04-criacao-de-agentes-autonomos/m02/d04-m02-a07-uma-api-que-tambem-e-um-agente.md) — Criação de Agentes Autônomos, 13:45, 5 menções
 - [SPEC-DRIVEN DEVELOPMENT COM OPENSPEC](../cursos/unipds/d05-ferramentas-de-ia-para-ux-e-ui/m03/d05-m03-a02-spec-driven-development-com-openspec.md) — Ferramentas de IA para UX e UI, 27:13, 10 menções
 - [PLANEJAMENTO E ESCOPO COM IA (REQUIREMENTS COPILOT) (PT-1)](../cursos/unipds/d07-ferramentas-de-ia-para-gestao-de-projetos/m01/d07-m01-a01-planejamento-e-escopo-com-ia-requirements-copilot.md) — Ferramentas de IA para Gestão de projetos, 21:01, 5 menções
 - [COMO RODAR MODELOS LOCALMENTE COM OLLAMA](../cursos/unipds/d01-fundamentos-de-ia-e-llms-para-programadores/m09/d01-m09-a02-como-rodar-modelos-localmente-com-ollama.md) — Fundamentos de IA e LLMs para Programadores, 30:33, 11 menções
@@ -70,8 +70,8 @@ Mais 8 aulas: use a busca.
 - [Dicas sobre uso de models e tokens com o MCP do Figma](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m09-projeto-pratico-workflow-base-design/fc08-m09-a07-dicas-sobre-uso-de-models-e-tokens-com-o-mcp-do.md) — Desenvolvimento de Software e Aplicações com IA, 07:47, 28 menções
 - [Tokens](../cursos/fullcycle/fc05-fundamentos-de-ia-generativa/m05-aprofundando-na-ia-e-llm/fc05-m05-a05-tokens.md) — Fundamentos de IA Generativa, 11:11, 40 menções
 - [Janela de contexto vs parâmetros](../cursos/fullcycle/fc06-prompt-engineering/m03-conceitos-importantes/fc06-m03-a04-janela-de-contexto-vs-parametros.md) — Prompt Engineering, 04:58, 16 menções
-- [Aprofundando em LLM](../cursos/fullcycle/fc05-fundamentos-de-ia-generativa/m05-aprofundando-na-ia-e-llm/fc05-m05-a08-aprofundando-em-llm.md) — Fundamentos de IA Generativa, 07:27, 20 menções
 - [Tokens e Design System](../cursos/fullcycle/fc09-desenvolvimento-em-modo-agente/m07-projeto-pratico/fc09-m07-a08-tokens-e-design-system.md) — Desenvolvimento em modo agente, 03:51, 12 menções
+- [Aprofundando em LLM](../cursos/fullcycle/fc05-fundamentos-de-ia-generativa/m05-aprofundando-na-ia-e-llm/fc05-m05-a08-aprofundando-em-llm.md) — Fundamentos de IA Generativa, 07:27, 20 menções
 - [LayerNorm](../cursos/fullcycle/fc05-fundamentos-de-ia-generativa/m05-aprofundando-na-ia-e-llm/fc05-m05-a11-layernorm.md) — Fundamentos de IA Generativa, 04:07, 12 menções
 
 **Também falam do tema:**
@@ -87,12 +87,12 @@ Mais 8 aulas: use a busca.
 - [Hands on - Janela tokens](../cursos/fullcycle/fc05-fundamentos-de-ia-generativa/m06-hands-on/fc05-m06-a03-hands-on-janela-tokens.md) — Fundamentos de IA Generativa, 18:37, 32 menções
 - [Otimização para grandes modelos](../cursos/fullcycle/fc05-fundamentos-de-ia-generativa/m05-aprofundando-na-ia-e-llm/fc05-m05-a16-otimizacao-para-grandes-modelos.md) — Fundamentos de IA Generativa, 12:56, 16 menções
 - [Alucinação](../cursos/fullcycle/fc05-fundamentos-de-ia-generativa/m05-aprofundando-na-ia-e-llm/fc05-m05-a17-alucinacao.md) — Fundamentos de IA Generativa, 18:12, 22 menções
-- [Position Wise Layers](../cursos/fullcycle/fc05-fundamentos-de-ia-generativa/m05-aprofundando-na-ia-e-llm/fc05-m05-a09-position-wise-layers.md) — Fundamentos de IA Generativa, 10:37, 11 menções
 - [Context Window para Prompt Engineering](../cursos/fullcycle/fc06-prompt-engineering/m03-conceitos-importantes/fc06-m03-a02-context-window-para-prompt-engineering.md) — Prompt Engineering, 04:30, 26 menções
+- [Position Wise Layers](../cursos/fullcycle/fc05-fundamentos-de-ia-generativa/m05-aprofundando-na-ia-e-llm/fc05-m05-a09-position-wise-layers.md) — Fundamentos de IA Generativa, 10:37, 11 menções
 - [GANs](../cursos/fullcycle/fc05-fundamentos-de-ia-generativa/m05-aprofundando-na-ia-e-llm/fc05-m05-a07-gans.md) — Fundamentos de IA Generativa, 06:29, 8 menções
 - [Conhecimento em tempo real](../cursos/fullcycle/fc05-fundamentos-de-ia-generativa/m05-aprofundando-na-ia-e-llm/fc05-m05-a21-conhecimento-em-tempo-real.md) — Fundamentos de IA Generativa, 10:01, 10 menções
-- [MLM](../cursos/fullcycle/fc05-fundamentos-de-ia-generativa/m05-aprofundando-na-ia-e-llm/fc05-m05-a13-mlm.md) — Fundamentos de IA Generativa, 05:18, 5 menções
 - [Skill de auditoria dos tokens do Figma](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m09-projeto-pratico-workflow-base-design/fc08-m09-a15-skill-de-auditoria-dos-tokens-do-figma.md) — Desenvolvimento de Software e Aplicações com IA, 19:40, 11 menções
+- [MLM](../cursos/fullcycle/fc05-fundamentos-de-ia-generativa/m05-aprofundando-na-ia-e-llm/fc05-m05-a13-mlm.md) — Fundamentos de IA Generativa, 05:18, 5 menções
 - [Skill de aplicação dos tokens no código](../cursos/fullcycle/fc08-desenvolvimento-de-software-e-aplicacoes-com/m09-projeto-pratico-workflow-base-design/fc08-m09-a16-skill-de-aplicacao-dos-tokens-no-codigo.md) — Desenvolvimento de Software e Aplicações com IA, 31:43, 15 menções
 - [LLM-as-a-judge rubricas e calibração](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m08-testes-e-evaluation-em-arquiteturas-com/fc11-m08-a15-llm-as-a-judge-rubricas-e-calibracao.md) — Arquitetura na Era da IA, 06:29, 3 menções
 - [Estratégias alucinação](../cursos/fullcycle/fc05-fundamentos-de-ia-generativa/m05-aprofundando-na-ia-e-llm/fc05-m05-a18-estrategias-alucinacao.md) — Fundamentos de IA Generativa, 14:46, 8 menções

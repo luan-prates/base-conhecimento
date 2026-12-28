@@ -31,8 +31,8 @@ _Página gerada: não edite aqui, escreva nas suas notas._
 - [Evalution com promptfoo](../cursos/fullcycle/fc17-ia-labs/m01-skills/fc17-m01-a18-evalution-com-promptfoo.md) — IA Labs, 19:45, 30 menções
 - [Pipeline de Eval de Prompt pt1](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m03-ci-cd-seguranca/fc15-m03-a11-pipeline-de-eval-de-prompt-pt1.md) — DevOps e SRE com IA, 13:26, 17 menções
 - [Observabilidade de Agentes pt1](../cursos/fullcycle/fc15-devops-e-sre-com-ia/m04-monitoramento-observabilidade/fc15-m04-a11-observabilidade-de-agentes-pt1.md) — DevOps e SRE com IA, 09:36, 30 menções
-- [Enviando traces para o Langfuse via OTLP](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m07-observabilidade/fc11-m07-a08-enviando-traces-para-o-langfuse-via-otlp.md) — Arquitetura na Era da IA, 06:57, 7 menções
 - [Realizando experimento no Langfuse](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m08-testes-e-evaluation-em-arquiteturas-com/fc11-m08-a10-realizando-experimento-no-langfuse.md) — Arquitetura na Era da IA, 09:12, 9 menções
+- [Enviando traces para o Langfuse via OTLP](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m07-observabilidade/fc11-m07-a08-enviando-traces-para-o-langfuse-via-otlp.md) — Arquitetura na Era da IA, 06:57, 7 menções
 - [Comparando versões no Langfuse](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m08-testes-e-evaluation-em-arquiteturas-com/fc11-m08-a18-comparando-versoes-no-langfuse.md) — Arquitetura na Era da IA, 13:37, 12 menções
 - [Sincronizando e visualizando dataset no Langfuse](../cursos/fullcycle/fc11-arquitetura-na-era-da-ia/m08-testes-e-evaluation-em-arquiteturas-com/fc11-m08-a04-sincronizando-e-visualizando-dataset-no-langfuse.md) — Arquitetura na Era da IA, 06:36, 6 menções
 

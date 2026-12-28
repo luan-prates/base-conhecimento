@@ -26,8 +26,8 @@ _Página gerada: não edite aqui, escreva nas suas notas._
 
 **Também falam do tema:**
 
-- [PADRÕES DE DESIGN AI-ESPECÍFICOS (PT-5)](../cursos/unipds/d08-arquitetura-de-sistemas-com-ia/m04/d08-m04-a05-padroes-de-design-ai-especificos-pt-5.md) — Arquitetura de Sistemas com IA, 25:31, 8 menções
 - [CRIAÇÃO DE TOKENS, ESTILIZAÇÃO](../cursos/unipds/d05-ferramentas-de-ia-para-ux-e-ui/m02/d05-m02-a02-criacao-de-tokens-estilizacao.md) — Ferramentas de IA para UX e UI, 14:37, 6 menções
+- [PADRÕES DE DESIGN AI-ESPECÍFICOS (PT-5)](../cursos/unipds/d08-arquitetura-de-sistemas-com-ia/m04/d08-m04-a05-padroes-de-design-ai-especificos-pt-5.md) — Arquitetura de Sistemas com IA, 25:31, 8 menções
 - [CRIANDO INTERFACES UTILIZANDO O STITCH](../cursos/unipds/d05-ferramentas-de-ia-para-ux-e-ui/m02/d05-m02-a04-criando-interfaces-utilizando-o-stitch.md) — Ferramentas de IA para UX e UI, 18:49, 6 menções
 - [REFINAMENTO DE REQUISITOS E EDGE CASES](../cursos/unipds/d05-ferramentas-de-ia-para-ux-e-ui/m01/d05-m01-a01-refinamento-de-requisitos-e-edge-cases.md) — Ferramentas de IA para UX e UI, 14:29, 5 menções
 - [CORRIGINDO A INTERFACE UTILIZANDO IA](../cursos/unipds/d05-ferramentas-de-ia-para-ux-e-ui/m02/d05-m02-a06-corrigindo-a-interface-utilizando-ia.md) — Ferramentas de IA para UX e UI, 09:55, 2 menções
