@@ -38,3 +38,13 @@ Vale para qualquer plataforma. Só a coleta muda de uma para outra.
 Para conferir se algum original mudou: `python3 entrada.py verificar`. Testes: `python3 -m unittest discover testes`.
 
 É material pago, para estudo pessoal: mantenha o repositório privado e não publique.
+
+## Códigos dos cursos
+
+Os repositórios de código entram como submódulo em `codigos/` e são listados em `config/codigos.json`. Para baixar depois de clonar ou atualizar:
+
+```bash
+git submodule update --init
+```
+
+A busca mostra as aulas e, no fim, até 3 resultados dos códigos. Para ver só os códigos, use `--curso unipds-codigo`. São indexados os arquivos `.md`, sem pastas ocultas nem repetidos; os arquivos de código (`.ts`, `.py`) ainda não entram na busca.

@@ -5,6 +5,7 @@
   python3 cerebro.py indexar     refaz o índice e as páginas de tema (depois de mudar ou incluir um curso)
   python3 cerebro.py cursos      lista os cursos e o que há de cada um
 
+Sem --curso, mostra também até 3 resultados dos repositórios de código (config/codigos.json).
 Só lê as pastas dos cursos. Escreve em .indice/, temas/ e INDICE.md. Nunca escreve em notas/.
 """
 import argparse,json,os,re,sqlite3,sys,unicodedata
@@ -42,6 +43,45 @@ def trechos(corpo):
             buf.append(' '.join(p[:220])); n+=len(p[:220]); p=p[220:]
             if n>=170: yield mi,sec,'\n'.join(buf); buf=[];n=0
     if buf: yield mi,sec,'\n'.join(buf)
+def codigos(): return cfg('codigos') if (R/'config'/'codigos.json').exists() else []
+def documentos(cu):
+    """Markdown do repositório de código: sem pasta oculta, node_modules nem arquivo repetido."""
+    P=R/cu['pasta']; vistos=set()
+    for f in sorted(P.rglob('*.md')):
+        rel=f.relative_to(P)
+        if any(x.startswith('.') or x=='node_modules' for x in rel.parts) or not f.is_file(): continue
+        t=f.read_text(encoding='utf8',errors='replace')
+        if t.strip() and t not in vistos: vistos.add(t); yield f,rel,sem_cabecalho(t)
+def sem_cabecalho(t): return re.sub(r'\A---\n.*?\n---\n','',t,flags=re.S)
+def pedacos(corpo):
+    """(seção, texto) em blocos de até ~220 palavras, para Markdown de formato livre."""
+    sec='';buf=[]
+    for l in corpo.split('\n'):
+        h=re.match(r'#{1,6} +(.+)',l)
+        if (h or len(buf)>=170) and buf: yield sec,' '.join(buf); buf=[]
+        if h: sec=h[1].strip()
+        p=l.split()
+        while len(buf)+len(p)>220: k=220-len(buf); yield sec,' '.join(buf+p[:k]); buf=[]; p=p[k:]
+        buf+=p
+    if buf: yield sec,' '.join(buf)
+def indexar_codigos(c):
+    """Tabela à parte: não altera a ordem das aulas na busca."""
+    c.executescript('''create table codigo(id integer primary key,curso,arq,titulo,disc);
+      create table trecho_codigo(id integer primary key,codigo int,secao);
+      create virtual table busca_codigo using fts5(titulo,contexto,texto,tokenize="unicode61 remove_diacritics 2");''')
+    tot={}
+    for cu in codigos():
+        q=0
+        for f,rel,corpo in documentos(cu):
+            h=re.search(r'^# +(.+)',corpo,re.M); tit=h[1].strip() if h else f.stem; topo=rel.parts[0]
+            disc=next((v for k,v in cu['mapa'].items() if topo.startswith(k)),'Geral'); q+=1
+            a=c.execute('insert into codigo(curso,arq,titulo,disc) values(?,?,?,?)',(cu['sigla'],os.path.relpath(f,R),tit,disc)).lastrowid
+            for s,t in pedacos(corpo):
+                i=c.execute('insert into trecho_codigo(codigo,secao) values(?,?)',(a,s)).lastrowid
+                c.execute('insert into busca_codigo(rowid,titulo,contexto,texto) values(?,?,?,?)',(i,tit,disc+' '+' '.join(rel.parts[:-1]),t))
+        tot[cu['sigla']]=q
+        if not q: print(f"Aviso: {cu['sigla']} vazio. Rode: git submodule update --init")
+    return tot
 def indexar():
     DB.parent.mkdir(exist_ok=True); tmp=DB.with_suffix('.novo'); tmp.unlink(missing_ok=True); c=sqlite3.connect(tmp)
     c.executescript('''create table aula(id integer primary key,curso,arq,titulo,disc,modulo,dur,status,palavras int);
@@ -68,7 +108,7 @@ def indexar():
                 if no or (n>=5 and dens>=2) or n>=20 or (n and r.search(nd)): por[k].append((dens+(15 if no else 0),n,cu['sigla'],rel,m['titulo'],m['disciplina'],m.get('duracao','')))
         tot[cu['sigla']]=q
         if not q: sys.exit(f"Nenhuma aula com 'tipo: aula' em {P}")
-    c.commit(); c.close(); tmp.replace(DB)
+    cod=indexar_codigos(c); c.commit(); c.close(); tmp.replace(DB)
     for k,d in temas.items():
         L=[f"---\ntipo: tema\ntema: {json.dumps(d['nome'],ensure_ascii=False)}\ngrupo: {json.dumps(d['grupo'],ensure_ascii=False)}\n---\n\n# {d['nome']}\n\n[Índice](../INDICE.md) · [Minhas notas sobre este tema](../notas/{k}.md)\n\n_Página gerada: não edite aqui, escreva nas suas notas._\n"]
         for cu in cursos:
@@ -89,7 +129,7 @@ def indexar():
     for k,d in temas.items():
         if d['grupo']!=g: g=d['grupo']; L.append(f'\n### {g}\n')
         L.append(f"- [{d['nome']}](temas/{k}.md) — "+', '.join(f"{sum(x[2]==c['sigla'] for x in por[k])} {c['origem'].split(' /')[0]}" for c in cursos))
-    (R/'INDICE.md').write_text('\n'.join(L)+'\n',encoding='utf8'); print('Aulas indexadas:',tot,'| temas:',len(temas))
+    (R/'INDICE.md').write_text('\n'.join(L)+'\n',encoding='utf8'); print('Aulas indexadas:',tot,'| temas:',len(temas),*(['| códigos:',cod] if cod else []))
 def consulta(q):
     w=norm(q).split(); G=[]; i=0
     while i<len(w):
@@ -105,20 +145,28 @@ def buscar(q,curso=None,n=8):
     if not G: return []
     c=sqlite3.connect(f'file:{DB}?mode=ro',uri=True)
     def f(op): return op.join('('+' OR '.join('"'+v+'"'+('*' if len(g)==1 and len(v)>4 else '') for v in g)+')' for g in G)
-    vistos={}
+    vistos={}; cod=[]
+    if curso is None or curso in {x['sigla'] for x in codigos()}:
+        m=n if curso else 3; v={}
+        for op in (' AND ',' OR ') if curso else (' AND ',):
+            for x in c.execute('''select a.id,a.curso,a.arq,a.titulo,a.disc,'',t.secao,snippet(busca_codigo,2,'**','**',' … ',34),bm25(busca_codigo,6,2,1) r
+                from busca_codigo join trecho_codigo t on t.id=busca_codigo.rowid join codigo a on a.id=t.codigo where busca_codigo match ? '''+('and a.curso=? ' if curso else '')+'order by r limit 200',[f(op)]+([curso] if curso else [])): v.setdefault(x[0],x)
+            if len(v)>=m: break
+        cod=list(v.values())[:m]
+        if curso: return cod
     for op in (' AND ',' OR '):
         s='''select a.id,a.curso,a.arq,a.titulo,a.disc,t.minuto,t.secao,snippet(busca,2,'**','**',' … ',34),bm25(busca,6,2,1) r
              from busca join trecho t on t.id=busca.rowid join aula a on a.id=t.aula where busca match ? '''+('and a.curso=? ' if curso else '')+'order by r limit 200'
         for x in c.execute(s,[f(op)]+([curso] if curso else [])): vistos.setdefault(x[0],x)
         if len(vistos)>=n: break
-    return list(vistos.values())[:n]
+    return list(vistos.values())[:n]+cod
 def main():
     p=argparse.ArgumentParser(description=__doc__,formatter_class=argparse.RawDescriptionHelpFormatter); s=p.add_subparsers(dest='c',required=True)
-    b=s.add_parser('buscar'); b.add_argument('q',nargs='+'); b.add_argument('--curso',choices=[x['sigla'] for x in cfg('cursos')]); b.add_argument('--n',type=int,default=8)
+    b=s.add_parser('buscar'); b.add_argument('q',nargs='+'); b.add_argument('--curso',choices=[x['sigla'] for x in cfg('cursos')+codigos()]); b.add_argument('--n',type=int,default=8)
     s.add_parser('indexar'); s.add_parser('cursos'); a=p.parse_args()
     if a.c=='indexar': return indexar()
     if a.c=='cursos':
-        for x in cfg('cursos'): print(f"{x['sigla']}: {x['nome']} ({x['origem']}) em {(R/x['pasta']).resolve()}")
+        for x in cfg('cursos')+codigos(): print(f"{x['sigla']}: {x['nome']} ({x['origem']}) em {(R/x['pasta']).resolve()}")
         return
     r=buscar(' '.join(a.q),a.curso,a.n)
     if not r: print('Nada encontrado.')
