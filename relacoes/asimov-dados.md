@@ -20,12 +20,12 @@ Aulas de outros cursos que parecem tratar do mesmo assunto, por semelhança de v
 
 - [Como criar um dashboard com IA em 4 minutos](../cursos/asimov/analista-de-dados/da02-seu-primeiro-dashboard-com-ia/m01-criando-seu-dashboard-com-ia/da02-m01-a01-como-criar-um-dashboard-com-ia-em-4-minutos.md)
   - devopspro: [Rollouts Dashboard](../cursos/devopspro/devops-pro-2/dp18-gitops-com-argocd/m10-blue-green-e-canary-deployments-com/dp18-m10-a04-rollouts-dashboard.md) — GitOps com ArgoCD, 25%
-  - fullcycle3: [Criando dashboard usando Gauge](../cursos/fullcycle/full-cycle-3/f309-observabilidade/m03-prometheus/f309-m03-a21-criando-dashboard-usando-gauge.md) — Observabilidade, 22%
-  - devopspro: [Create Dashboard](../cursos/devopspro/devops-pro-2/dp23-observabilidade-com-elastic-stack/m07-visualizations-e-alerting/dp23-m07-a03-create-dashboard.md) — Observabilidade com Elastic Stack, 22%
+  - devopspro: [Create Dashboard](../cursos/devopspro/devops-pro-2/dp23-observabilidade-com-elastic-stack/m07-visualizations-e-alerting/dp23-m07-a03-create-dashboard.md) — Observabilidade com Elastic Stack, 23%
+  - fullcycle3: [Criando dashboard usando Gauge](../cursos/fullcycle/full-cycle-3/f309-observabilidade/m03-prometheus/f309-m03-a21-criando-dashboard-usando-gauge.md) — Observabilidade, 23%
 - [Customizando o seu próprio dashboard com qualquer IA](../cursos/asimov/analista-de-dados/da02-seu-primeiro-dashboard-com-ia/m01-criando-seu-dashboard-com-ia/da02-m01-a02-customizando-o-seu-proprio-dashboard-com-qualquer.md)
   - devopspro: [Rollouts Dashboard](../cursos/devopspro/devops-pro-2/dp18-gitops-com-argocd/m10-blue-green-e-canary-deployments-com/dp18-m10-a04-rollouts-dashboard.md) — GitOps com ArgoCD, 24%
   - fullcycle3: [Criando dashboard usando Gauge](../cursos/fullcycle/full-cycle-3/f309-observabilidade/m03-prometheus/f309-m03-a21-criando-dashboard-usando-gauge.md) — Observabilidade, 21%
-  - devopspro: [Dashboard](../cursos/devopspro/devops-pro-2/dp15-kubernetes/m26-traefik/dp15-m26-a06-dashboard.md) — Kubernetes, 21%
+  - devopspro: [Create Dashboard](../cursos/devopspro/devops-pro-2/dp23-observabilidade-com-elastic-stack/m07-visualizations-e-alerting/dp23-m07-a03-create-dashboard.md) — Observabilidade com Elastic Stack, 21%
 - [O que é um dashboard (e por que é menos técnico do que você pensa)?](../cursos/asimov/analista-de-dados/da02-seu-primeiro-dashboard-com-ia/m02-como-um-dashboard-funciona/da02-m02-a01-o-que-e-um-dashboard-e-por-que-e-menos-tecnico-do.md)
   - devopspro: [Rollouts Dashboard](../cursos/devopspro/devops-pro-2/dp18-gitops-com-argocd/m10-blue-green-e-canary-deployments-com/dp18-m10-a04-rollouts-dashboard.md) — GitOps com ArgoCD, 35%
   - fullcycle3: [Criando dashboard usando Gauge](../cursos/fullcycle/full-cycle-3/f309-observabilidade/m03-prometheus/f309-m03-a21-criando-dashboard-usando-gauge.md) — Observabilidade, 32%
@@ -37,7 +37,7 @@ Aulas de outros cursos que parecem tratar do mesmo assunto, por semelhança de v
 - [Como um dashboard profissional entrega os dados?](../cursos/asimov/analista-de-dados/da02-seu-primeiro-dashboard-com-ia/m03-a-que-nivel-chegaremos-nessa-trilha/da02-m03-a01-como-um-dashboard-profissional-entrega-os-dados.md)
   - devopspro: [Rollouts Dashboard](../cursos/devopspro/devops-pro-2/dp18-gitops-com-argocd/m10-blue-green-e-canary-deployments-com/dp18-m10-a04-rollouts-dashboard.md) — GitOps com ArgoCD, 31%
   - fullcycle3: [Criando dashboard usando Gauge](../cursos/fullcycle/full-cycle-3/f309-observabilidade/m03-prometheus/f309-m03-a21-criando-dashboard-usando-gauge.md) — Observabilidade, 27%
-  - devopspro: [Dashboard](../cursos/devopspro/devops-pro-2/dp15-kubernetes/m26-traefik/dp15-m26-a06-dashboard.md) — Kubernetes, 26%
+  - devopspro: [Dashboard](../cursos/devopspro/devops-pro-2/dp15-kubernetes/m26-traefik/dp15-m26-a06-dashboard.md) — Kubernetes, 27%
 
 ## Masterclass Claude Code
 
@@ -57,18 +57,18 @@ Aulas de outros cursos que parecem tratar do mesmo assunto, por semelhança de v
 - [Como um sênior analisa dados?](../cursos/asimov/analista-de-dados/da04-analise-de-dados-em-10-minutos-com-claude/m01-a-analise-de-dados-mais-rapida-do-mundo/da04-m01-a03-como-um-senior-analisa-dados.md)
   - fullcycle: [Introducao](../cursos/fullcycle/engenharia-de-software-com-ia/fc19-nivelamento-claude-code/m01-introducao/fc19-m01-a01-introducao.md) — Nivelamento: Claude Code, 27%
   - asimov: [Primeiros passos no Claude Code](../cursos/asimov/engenheiro-de-agentes-de-ia/as02-seus-3-primeiros-agentes-em-30-minutos/m01-curso-completo/as02-m01-a02-primeiros-passos-no-claude-code.md) — Seus 3 Primeiros Agentes em 30 Minutos, 23%
-  - devopspro-elite: [Dia 01 - Docker e Claude Code](../cursos/devopspro/programa-profissional-de-elite/pe01-eventos/m02-maratona-devops-ia-segunda-edicao/pe01-m02-a04-dia-01-docker-e-claude-code.md) — Eventos, 23%
+  - asimov: [Por que Claude Code?](../cursos/asimov/engenheiro-de-agentes-de-ia/as01-comece-por-aqui-criando-seu-time-de-agentes/m01-curso-completo/as01-m01-a03-por-que-claude-code.md) — Comece por aqui - Criando seu Time de Agentes no Claude, 23%
 - [A estrutura ideal do projeto](../cursos/asimov/analista-de-dados/da04-analise-de-dados-em-10-minutos-com-claude/m02-entendendo-como-tudo-funciona/da04-m02-a01-a-estrutura-ideal-do-projeto.md)
   - asimov-designer: [A base para o design system](../cursos/asimov/ai-designer/ad02-o-metodo-para-criar-designs-absurdos-com-ia/m02-como-fazer-a-ia-criar-designs-incriveis/ad02-m02-a03-a-base-para-o-design-system.md) — O Método para Criar Designs Absurdos com IA, 36%
   - asimov: [Jupyter Notebook e Jupyter Lab](../cursos/asimov/engenheiro-de-agentes-de-ia/as22-criando-seu-setup-para-programacao-python/m03-entendendo-e-configurando-ides/as22-m03-a05-jupyter-notebook-e-jupyter-lab.md) — Criando seu Setup para Programação Python, 34%
   - fullcycle: [Tokens e Design System](../cursos/fullcycle/engenharia-de-software-com-ia/fc09-desenvolvimento-em-modo-agente/m07-projeto-pratico/fc09-m07-a08-tokens-e-design-system.md) — Desenvolvimento em modo agente, 30%
 - [A importância do arquivo CLAUDE.md](../cursos/asimov/analista-de-dados/da04-analise-de-dados-em-10-minutos-com-claude/m02-entendendo-como-tudo-funciona/da04-m02-a02-a-importancia-do-arquivo-claude-md.md)
-  - asimov: [Jupyter Notebook e Jupyter Lab](../cursos/asimov/engenheiro-de-agentes-de-ia/as22-criando-seu-setup-para-programacao-python/m03-entendendo-e-configurando-ides/as22-m03-a05-jupyter-notebook-e-jupyter-lab.md) — Criando seu Setup para Programação Python, 25%
+  - asimov: [Jupyter Notebook e Jupyter Lab](../cursos/asimov/engenheiro-de-agentes-de-ia/as22-criando-seu-setup-para-programacao-python/m03-entendendo-e-configurando-ides/as22-m03-a05-jupyter-notebook-e-jupyter-lab.md) — Criando seu Setup para Programação Python, 26%
   - fullcycle: [Criando arquivo CLAUDE.md global](../cursos/fullcycle/engenharia-de-software-com-ia/fc08-desenvolvimento-de-software-e-aplicacoes-com/m07-projeto-pratico-workflow-base/fc08-m07-a10-criando-arquivo-claude-md-global.md) — Desenvolvimento de Software e Aplicações com IA, 25%
-  - fullcycle: [Defindo instrução de testes no CLAUDE.md](../cursos/fullcycle/engenharia-de-software-com-ia/fc08-desenvolvimento-de-software-e-aplicacoes-com/m10-projeto-pratico-workflow-base-rpi/fc08-m10-a11-defindo-instrucao-de-testes-no-claude-md.md) — Desenvolvimento de Software e Aplicações com IA, 25%
+  - fullcycle: [Defindo instrução de testes no CLAUDE.md](../cursos/fullcycle/engenharia-de-software-com-ia/fc08-desenvolvimento-de-software-e-aplicacoes-com/m10-projeto-pratico-workflow-base-rpi/fc08-m10-a11-defindo-instrucao-de-testes-no-claude-md.md) — Desenvolvimento de Software e Aplicações com IA, 24%
 - [Skills e comandos: transformando o Claude em um analista](../cursos/asimov/analista-de-dados/da04-analise-de-dados-em-10-minutos-com-claude/m02-entendendo-como-tudo-funciona/da04-m02-a03-skills-e-comandos-transformando-o-claude-em-um.md)
   - fullcycle: [Mapeamento de Skills em um projeto](../cursos/fullcycle/engenharia-de-software-com-ia/fc08-desenvolvimento-de-software-e-aplicacoes-com/m03-skills/fc08-m03-a03-mapeamento-de-skills-em-um-projeto.md) — Desenvolvimento de Software e Aplicações com IA, 50%
-  - fullcycle: [Introdução ao Project Skills](../cursos/fullcycle/engenharia-de-software-com-ia/fc08-desenvolvimento-de-software-e-aplicacoes-com/m03-skills/fc08-m03-a01-introducao-ao-project-skills.md) — Desenvolvimento de Software e Aplicações com IA, 49%
+  - fullcycle: [Introdução ao Project Skills](../cursos/fullcycle/engenharia-de-software-com-ia/fc08-desenvolvimento-de-software-e-aplicacoes-com/m03-skills/fc08-m03-a01-introducao-ao-project-skills.md) — Desenvolvimento de Software e Aplicações com IA, 50%
   - asimov: [Skills externas e separação prompt × código](../cursos/asimov/engenheiro-de-agentes-de-ia/as25-agente-de-curadoria-de-noticias-projeto/m01-projeto-completo/as25-m01-a04-skills-externas-e-separacao-prompt-codigo.md) — Agente de Curadoria de Noticias (projeto), 48%
 - [Jupyter MCP: conectando o Claude ao Notebook](../cursos/asimov/analista-de-dados/da04-analise-de-dados-em-10-minutos-com-claude/m02-entendendo-como-tudo-funciona/da04-m02-a04-jupyter-mcp-conectando-o-claude-ao-notebook.md)
   - fullcycle: [MCP](../cursos/fullcycle/engenharia-de-software-com-ia/fc19-nivelamento-claude-code/m02-colocando-em-pratica/fc19-m02-a05-mcp.md) — Nivelamento: Claude Code, 60%
@@ -109,9 +109,9 @@ Aulas de outros cursos que parecem tratar do mesmo assunto, por semelhança de v
   - asimov: [O que podemos e não podemos fazer com Python](../cursos/asimov/engenheiro-de-agentes-de-ia/as20-introducao-a-logica-de-programacao/m01-apresentacao-do-curso/as20-m01-a04-o-que-podemos-e-nao-podemos-fazer-com-python.md) — Introdução à Lógica de Programação, 34%
   - asimov: [Como vamos aprender Python?](../cursos/asimov/engenheiro-de-agentes-de-ia/as21-aprendendo-python-conceitos-basicos/m01-fundamentos-de-python/as21-m01-a01-como-vamos-aprender-python.md) — Aprendendo Python: Conceitos Básicos, 22%
 - [Como a Formação está organizada?](../cursos/asimov/analista-de-dados/da06-comece-por-aqui-analista-de-dados/m01-curso-completo/da06-m01-a03-como-a-formacao-esta-organizada.md)
-  - asimov-designer: [Apresentação – Trilha AI Designer](../cursos/asimov/ai-designer/ad01-comece-por-aqui-trilha-sites-profissionais/m01-curso-completo/ad01-m01-a01-apresentacao-trilha-ai-designer.md) — Comece por aqui - Trilha Sites Profissionais com IA, 24%
+  - asimov-designer: [Apresentação – Trilha AI Designer](../cursos/asimov/ai-designer/ad01-comece-por-aqui-trilha-sites-profissionais/m01-curso-completo/ad01-m01-a01-apresentacao-trilha-ai-designer.md) — Comece por aqui - Trilha Sites Profissionais com IA, 23%
   - devopspro: [Boas Vindas](../cursos/devopspro/devops-pro-2/dp18-gitops-com-argocd/m01-introducao-gitops/dp18-m01-a01-boas-vindas.md) — GitOps com ArgoCD, 22%
-  - devopspro: [Navegando pela plataforma](../cursos/devopspro/devops-pro-2/dp01-comece-por-aqui/m01-ponto-de-partida/dp01-m01-a02-navegando-pela-plataforma.md) — Comece por aqui, 21%
+  - devopspro: [Navegando pela plataforma](../cursos/devopspro/devops-pro-2/dp01-comece-por-aqui/m01-ponto-de-partida/dp01-m01-a02-navegando-pela-plataforma.md) — Comece por aqui, 20%
 
 ## Python para dados: do zero à análise completa
 
@@ -124,7 +124,7 @@ Aulas de outros cursos que parecem tratar do mesmo assunto, por semelhança de v
   - asimov: [O que é uma linguagem de programação](../cursos/asimov/engenheiro-de-agentes-de-ia/as20-introducao-a-logica-de-programacao/m01-apresentacao-do-curso/as20-m01-a03-o-que-e-uma-linguagem-de-programacao.md) — Introdução à Lógica de Programação, 24%
   - asimov: [Como vamos aprender Python?](../cursos/asimov/engenheiro-de-agentes-de-ia/as21-aprendendo-python-conceitos-basicos/m01-fundamentos-de-python/as21-m01-a01-como-vamos-aprender-python.md) — Aprendendo Python: Conceitos Básicos, 23%
 - [Por que “aprender a aprender”?](../cursos/asimov/analista-de-dados/da07-python-para-dados-do-zero-a-analise-completa/m02-aprendendo-a-aprender/da07-m02-a01-por-que-aprender-a-aprender.md)
-  - fullcycle: [Como Aprender na Era da IA](../cursos/fullcycle/engenharia-de-software-com-ia/fc10-desenvolvimento-de-agentes-com-ia/m01-introducao-ao-desenvolvimento-de/fc10-m01-a03-como-aprender-na-era-da-ia.md) — Desenvolvimento de Agentes com IA, 28%
+  - fullcycle: [Como Aprender na Era da IA](../cursos/fullcycle/engenharia-de-software-com-ia/fc10-desenvolvimento-de-agentes-com-ia/m01-introducao-ao-desenvolvimento-de/fc10-m01-a03-como-aprender-na-era-da-ia.md) — Desenvolvimento de Agentes com IA, 29%
   - devopspro: [Introdução](../cursos/devopspro/devops-pro-2/dp22-service-mesh-e-istio/m02-trafego-de-rede-primeiros-passos/dp22-m02-a02-introducao.md) — Service Mesh e Istio, 25%
   - asimov: [Apresentação do módulo](../cursos/asimov/engenheiro-de-agentes-de-ia/as14-coder-toolbox-conceitos-essenciais-para/m02-modulo-2-criando-seu-proprio-chatgpt/as14-m02-a01-apresentacao-do-modulo.md) — Coder Toolbox - Conceitos essenciais para programar com IA, 24%
 - [O que, como e por quê?](../cursos/asimov/analista-de-dados/da07-python-para-dados-do-zero-a-analise-completa/m02-aprendendo-a-aprender/da07-m02-a02-o-que-como-e-por-que.md)
@@ -137,8 +137,8 @@ Aulas de outros cursos que parecem tratar do mesmo assunto, por semelhança de v
   - asimov: [O que você vai aprender](../cursos/asimov/engenheiro-de-agentes-de-ia/as22-criando-seu-setup-para-programacao-python/m01-introducao-ao-curso/as22-m01-a01-o-que-voce-vai-aprender.md) — Criando seu Setup para Programação Python, 21%
 - [Como Python ajuda na análise de dados](../cursos/asimov/analista-de-dados/da07-python-para-dados-do-zero-a-analise-completa/m03-conhecendo-o-conjunto-de-dados/da07-m03-a02-como-python-ajuda-na-analise-de-dados.md)
   - asimov: [O que podemos e não podemos fazer com Python](../cursos/asimov/engenheiro-de-agentes-de-ia/as20-introducao-a-logica-de-programacao/m01-apresentacao-do-curso/as20-m01-a04-o-que-podemos-e-nao-podemos-fazer-com-python.md) — Introdução à Lógica de Programação, 31%
-  - asimov: [Instalando Python no Windows](../cursos/asimov/engenheiro-de-agentes-de-ia/as22-criando-seu-setup-para-programacao-python/m02-instalando-python-em-todos-os-sistemas/as22-m02-a02-instalando-python-no-windows.md) — Criando seu Setup para Programação Python, 23%
-  - asimov: [Criando nosso primeiro script](../cursos/asimov/engenheiro-de-agentes-de-ia/as21-aprendendo-python-conceitos-basicos/m01-fundamentos-de-python/as21-m01-a02-criando-nosso-primeiro-script.md) — Aprendendo Python: Conceitos Básicos, 20%
+  - asimov: [Instalando Python no Windows](../cursos/asimov/engenheiro-de-agentes-de-ia/as22-criando-seu-setup-para-programacao-python/m02-instalando-python-em-todos-os-sistemas/as22-m02-a02-instalando-python-no-windows.md) — Criando seu Setup para Programação Python, 24%
+  - asimov: [Criando nosso primeiro script](../cursos/asimov/engenheiro-de-agentes-de-ia/as21-aprendendo-python-conceitos-basicos/m01-fundamentos-de-python/as21-m01-a02-criando-nosso-primeiro-script.md) — Aprendendo Python: Conceitos Básicos, 21%
 - [Conhecendo os Notebooks do Google Colab](../cursos/asimov/analista-de-dados/da07-python-para-dados-do-zero-a-analise-completa/m03-conhecendo-o-conjunto-de-dados/da07-m03-a03-conhecendo-os-notebooks-do-google-colab.md)
   - asimov: [Outras opções de IDEs](../cursos/asimov/engenheiro-de-agentes-de-ia/as22-criando-seu-setup-para-programacao-python/m03-entendendo-e-configurando-ides/as22-m03-a06-outras-opcoes-de-ides.md) — Criando seu Setup para Programação Python, 31%
   - fullcycle3: [Criando conta de serviço no Google Cloud Storage](../cursos/fullcycle/full-cycle-3/f344-admin-catalogo-de-video-codeflix-typescript/m22-video-casos-de-uso/f344-m22-a07-criando-conta-de-servico-no-google-cloud-storage.md) — Admin catalogo de vídeo - Codeflix - Typescript (Back-end), 24%
@@ -184,7 +184,7 @@ Aulas de outros cursos que parecem tratar do mesmo assunto, por semelhança de v
 - [Índices multiníveis](../cursos/asimov/analista-de-dados/da08-analisando-dados-com-pandas-sql/m04-indices-filtros-e-groupby/da08-m04-a03-indices-multiniveis.md)
   - fullcycle4: [Indices](../cursos/fullcycle/full-cycle-4/f426-postgresql-para-desenvolvedores/m02-avancando/f426-m02-a09-indices.md) — PostgreSQL para desenvolvedores, 39%
 - [Merge, concat e join](../cursos/asimov/analista-de-dados/da08-analisando-dados-com-pandas-sql/m05-lendo-e-combinando-tabelas/da08-m05-a01-merge-concat-e-join.md)
-  - devopspro: [Merge](../cursos/devopspro/devops-pro-2/dp04-git-e-github/m04-branches/dp04-m04-a03-merge.md) — Git e GitHub, 21%
+  - devopspro: [Merge](../cursos/devopspro/devops-pro-2/dp04-git-e-github/m04-branches/dp04-m04-a03-merge.md) — Git e GitHub, 20%
   - devopspro: [Múltiplos Clusters - Kubeconfig Merge](../cursos/devopspro/devops-pro-2/dp06-kubernetes-2-0-aplicacoes/m10-gerenciamento-de-ambiente-e-recurso/dp06-m10-a09-multiplos-clusters-kubeconfig-merge.md) — Kubernetes 2.0 - Aplicações, 20%
 - [Comandos CREATE e DROP](../cursos/asimov/analista-de-dados/da08-analisando-dados-com-pandas-sql/m06-interagindo-com-bancos-sql-pelo-pandas/da08-m06-a02-comandos-create-e-drop.md)
   - fullcycle4: [Criando e Deletando Tabelas](../cursos/fullcycle/full-cycle-4/f427-mysql/m03-ddl/f427-m03-a03-criando-e-deletando-tabelas.md) — MySQL, 29%
@@ -220,7 +220,7 @@ Aulas de outros cursos que parecem tratar do mesmo assunto, por semelhança de v
 
 - [Preparando o ambiente e conhecendo os dados](../cursos/asimov/analista-de-dados/da12-montando-seu-primeiro-relatorio-profissional/m01-projeto-completo/da12-m01-a02-preparando-o-ambiente-e-conhecendo-os-dados.md)
   - fullcycle3: [Isolar datasets](../cursos/fullcycle/full-cycle-3/f339-microsservico-api-do-catalogo-com-php-back/m09-infra/f339-m09-a16-isolar-datasets.md) — Microsserviço: API do Catálogo com PHP ( Back-end ), 30%
-  - fullcycle: [Criando o dataset de evaluation do agente](../cursos/fullcycle/engenharia-de-software-com-ia/fc11-arquitetura-na-era-da-ia/m08-testes-e-evaluation-em-arquiteturas-com/fc11-m08-a24-criando-o-dataset-de-evaluation-do-agente.md) — Arquitetura na Era da IA, 28%
+  - fullcycle: [Criando o dataset de evaluation do agente](../cursos/fullcycle/engenharia-de-software-com-ia/fc11-arquitetura-na-era-da-ia/m08-testes-e-evaluation-em-arquiteturas-com/fc11-m08-a24-criando-o-dataset-de-evaluation-do-agente.md) — Arquitetura na Era da IA, 29%
   - fullcycle: [Sincronizando e visualizando dataset no Langfuse](../cursos/fullcycle/engenharia-de-software-com-ia/fc11-arquitetura-na-era-da-ia/m08-testes-e-evaluation-em-arquiteturas-com/fc11-m08-a04-sincronizando-e-visualizando-dataset-no-langfuse.md) — Arquitetura na Era da IA, 26%
 
 ## Análise Exploratória de Dados
@@ -277,7 +277,7 @@ Aulas de outros cursos que parecem tratar do mesmo assunto, por semelhança de v
 - [Acessando nossa primeira API](../cursos/asimov/analista-de-dados/da15-apis-para-iniciantes-http-requests-e-apis/m04-acessando-apis-abertas/da15-m04-a01-acessando-nossa-primeira-api.md)
   - asimov: [FastAPI – nossa escolha para deploy](../cursos/asimov/engenheiro-de-agentes-de-ia/as24-criando-agentes-com-agno/m03-deploy-com-agno/as24-m03-a03-fastapi-nossa-escolha-para-deploy.md) — Criando Agentes com Agno, 20%
 - [Combinando Requests de APIs diferentes](../cursos/asimov/analista-de-dados/da15-apis-para-iniciantes-http-requests-e-apis/m04-acessando-apis-abertas/da15-m04-a03-combinando-requests-de-apis-diferentes.md)
-  - asimov: [Métodos de dicionários](../cursos/asimov/engenheiro-de-agentes-de-ia/as21-aprendendo-python-conceitos-basicos/m04-dicionarios-e-metodos/as21-m04-a04-metodos-de-dicionarios.md) — Aprendendo Python: Conceitos Básicos, 22%
+  - asimov: [Métodos de dicionários](../cursos/asimov/engenheiro-de-agentes-de-ia/as21-aprendendo-python-conceitos-basicos/m04-dicionarios-e-metodos/as21-m04-a04-metodos-de-dicionarios.md) — Aprendendo Python: Conceitos Básicos, 23%
 - [APIs privadas e autenticação básica](../cursos/asimov/analista-de-dados/da15-apis-para-iniciantes-http-requests-e-apis/m05-acessando-apis-com-autenticacao/da15-m05-a01-apis-privadas-e-autenticacao-basica.md)
   - fullcycle4: [Autenticação na Web](../cursos/fullcycle/full-cycle-4/f428-autenticacao-e-autorizacao-tokens-jwt-acl-e/m02-introducao-a-autenticacao-e-autorizacao/f428-m02-a06-autenticacao-na-web.md) — Autenticação e autorização: Tokens JWT, ACL e RBAC, 26%
   - fullcycle4: [Autenticação de APIs](../cursos/fullcycle/full-cycle-4/f429-owasp-10-seguranca-de-apis-e-secret/m03-arquiteturas-de-protecao-de-apis/f429-m03-a01-autenticacao-de-apis.md) — OWASP 10, Segurança de APIs e Secret Management (Vault), 25%
@@ -304,7 +304,7 @@ Aulas de outros cursos que parecem tratar do mesmo assunto, por semelhança de v
   - asimov: [O terminal do Linux](../cursos/asimov/engenheiro-de-agentes-de-ia/as22-criando-seu-setup-para-programacao-python/m02-instalando-python-em-todos-os-sistemas/as22-m02-a05-o-terminal-do-linux.md) — Criando seu Setup para Programação Python, 35%
   - devopspro: [Como é o sistema de arquivos no Linux](../cursos/devopspro/devops-pro-2/dp03-linux/m01-introducao/dp03-m01-a03-como-e-o-sistema-de-arquivos-no-linux.md) — Linux, 28%
 - [O que é o Linux?](../cursos/asimov/analista-de-dados/da16-linux-na-pratica-s-o-mais-utilizado-no/m01-introducao-ao-linux-e-maquinas-virtuais/da16-m01-a02-o-que-e-o-linux.md)
-  - devopspro: [Importância de se aprender Linux no mercado de hoje](../cursos/devopspro/devops-pro-2/dp03-linux/m01-introducao/dp03-m01-a01-importancia-de-se-aprender-linux-no-mercado-de.md) — Linux, 39%
+  - devopspro: [Importância de se aprender Linux no mercado de hoje](../cursos/devopspro/devops-pro-2/dp03-linux/m01-introducao/dp03-m01-a01-importancia-de-se-aprender-linux-no-mercado-de.md) — Linux, 40%
   - devopspro: [O que é um sistema operacional e o Linux ?](../cursos/devopspro/devops-pro-2/dp03-linux/m01-introducao/dp03-m01-a02-o-que-e-um-sistema-operacional-e-o-linux.md) — Linux, 34%
   - asimov: [O terminal do Linux](../cursos/asimov/engenheiro-de-agentes-de-ia/as22-criando-seu-setup-para-programacao-python/m02-instalando-python-em-todos-os-sistemas/as22-m02-a05-o-terminal-do-linux.md) — Criando seu Setup para Programação Python, 32%
 - [Máquina Virtual](../cursos/asimov/analista-de-dados/da16-linux-na-pratica-s-o-mais-utilizado-no/m01-introducao-ao-linux-e-maquinas-virtuais/da16-m01-a03-maquina-virtual.md)
@@ -341,7 +341,7 @@ Aulas de outros cursos que parecem tratar do mesmo assunto, por semelhança de v
   - devopspro: [Como é o sistema de arquivos no Linux](../cursos/devopspro/devops-pro-2/dp03-linux/m01-introducao/dp03-m01-a03-como-e-o-sistema-de-arquivos-no-linux.md) — Linux, 25%
 - [Comando SUDO](../cursos/asimov/analista-de-dados/da16-linux-na-pratica-s-o-mais-utilizado-no/m03-comandos-e-conceitos-intermediarios-do/da16-m03-a03-comando-sudo.md)
   - devopspro: [Comandos Básicos](../cursos/devopspro/devops-pro-2/dp03-linux/m02-comandos-no-linux/dp03-m02-a01-comandos-basicos.md) — Linux, 33%
-  - devopspro: [Preparando o container pra aplicação](../cursos/devopspro/devops-pro-2/dp05-docker-2-0/m06-executando-a-sua-primeira-aplicacao-em/dp05-m06-a02-preparando-o-container-pra-aplicacao.md) — Docker 2.0, 24%
+  - devopspro: [Preparando o container pra aplicação](../cursos/devopspro/devops-pro-2/dp05-docker-2-0/m06-executando-a-sua-primeira-aplicacao-em/dp05-m06-a02-preparando-o-container-pra-aplicacao.md) — Docker 2.0, 23%
   - devopspro: [Docker no Linux](../cursos/devopspro/devops-pro-2/dp05-docker-2-0/m02-instalacao-do-docker/dp05-m02-a02-docker-no-linux.md) — Docker 2.0, 21%
 - [Comandos CHOWN e CHMOD](../cursos/asimov/analista-de-dados/da16-linux-na-pratica-s-o-mais-utilizado-no/m03-comandos-e-conceitos-intermediarios-do/da16-m03-a04-comandos-chown-e-chmod.md)
   - fullcycle4: [Fundamentos do gerenciamento dos usuários do linux](../cursos/fullcycle/full-cycle-4/f405-docker-para-producao/m06-base-de-seguranca-em-containers-e/f405-m06-a05-fundamentos-do-gerenciamento-dos-usuarios-do-linux.md) — Docker para produção, 34%
@@ -424,10 +424,10 @@ Aulas de outros cursos que parecem tratar do mesmo assunto, por semelhança de v
 - [Desmistificando o Isolamento do Docker](../cursos/asimov/analista-de-dados/da18-docker-do-zero-como-usar-e-criar-containers/m02-docker/da18-m02-a02-desmistificando-o-isolamento-do-docker.md)
   - devopspro: [Docker exec](../cursos/devopspro/devops-pro-2/dp05-docker-2-0/m24-troubleshooting/dp05-m24-a08-docker-exec.md) — Docker 2.0, 44%
   - fullcycle: [Configurando Docker no projeto](../cursos/fullcycle/engenharia-de-software-com-ia/fc08-desenvolvimento-de-software-e-aplicacoes-com/m07-projeto-pratico-workflow-base/fc08-m07-a06-configurando-docker-no-projeto.md) — Desenvolvimento de Software e Aplicações com IA, 43%
-  - devopspro: [Docker in Docker com DinD](../cursos/devopspro/devops-pro-2/dp05-docker-2-0/m30-docker-in-docker/dp05-m30-a04-docker-in-docker-com-dind.md) — Docker 2.0, 41%
+  - devopspro: [Docker in Docker com DinD](../cursos/devopspro/devops-pro-2/dp05-docker-2-0/m30-docker-in-docker/dp05-m30-a04-docker-in-docker-com-dind.md) — Docker 2.0, 42%
 - [Criando Imagem Docker do ZERO](../cursos/asimov/analista-de-dados/da18-docker-do-zero-como-usar-e-criar-containers/m02-docker/da18-m02-a03-criando-imagem-docker-do-zero.md)
   - fullcycle3: [Criando imagem Docker](../cursos/fullcycle/full-cycle-3/f313-gitops/m02-na-pratica/f313-m02-a03-criando-imagem-docker.md) — GitOps, 45%
-  - devopspro: [Formas de criar uma Imagem Docker](../cursos/devopspro/devops-pro-2/dp05-docker-2-0/m07-primeiros-passos-com-docker-images/dp05-m07-a04-formas-de-criar-uma-imagem-docker.md) — Docker 2.0, 44%
+  - devopspro: [Formas de criar uma Imagem Docker](../cursos/devopspro/devops-pro-2/dp05-docker-2-0/m07-primeiros-passos-com-docker-images/dp05-m07-a04-formas-de-criar-uma-imagem-docker.md) — Docker 2.0, 45%
   - devopspro: [Como usar a imagem Docker no modo raiz](../cursos/devopspro/devops-pro-2/dp05-docker-2-0/m07-primeiros-passos-com-docker-images/dp05-m07-a09-como-usar-a-imagem-docker-no-modo-raiz.md) — Docker 2.0, 44%
 - [Exportando, Removendo, Importando e Reutilizando uma Imagem Docker](../cursos/asimov/analista-de-dados/da18-docker-do-zero-como-usar-e-criar-containers/m02-docker/da18-m02-a04-exportando-removendo-importando-e-reutilizando.md)
   - devopspro: [Como usar a imagem Docker no modo raiz](../cursos/devopspro/devops-pro-2/dp05-docker-2-0/m07-primeiros-passos-com-docker-images/dp05-m07-a09-como-usar-a-imagem-docker-no-modo-raiz.md) — Docker 2.0, 55%
@@ -459,7 +459,7 @@ Aulas de outros cursos que parecem tratar do mesmo assunto, por semelhança de v
   - fullcycle3: [Integrando com dev container](../cursos/fullcycle/full-cycle-3/f344-admin-catalogo-de-video-codeflix-typescript/m03-preparacao-do-ambiente-de/f344-m03-a04-integrando-com-dev-container.md) — Admin catalogo de vídeo - Codeflix - Typescript (Back-end), 28%
 - [Customizando Devcontainer](../cursos/asimov/analista-de-dados/da18-docker-do-zero-como-usar-e-criar-containers/m03-do-zero-ao-docker-hub/da18-m03-a02-customizando-devcontainer.md)
   - fullcycle3: [Integrando com dev container](../cursos/fullcycle/full-cycle-3/f344-admin-catalogo-de-video-codeflix-typescript/m03-preparacao-do-ambiente-de/f344-m03-a04-integrando-com-dev-container.md) — Admin catalogo de vídeo - Codeflix - Typescript (Back-end), 38%
-  - fullcycle4: [Arquitetura do DevContainer](../cursos/fullcycle/full-cycle-4/f403-docker-para-desenvolvimento/m06-vscode-e-devcontainer/f403-m06-a05-arquitetura-do-devcontainer.md) — Docker para desenvolvimento, 37%
+  - fullcycle4: [Arquitetura do DevContainer](../cursos/fullcycle/full-cycle-4/f403-docker-para-desenvolvimento/m06-vscode-e-devcontainer/f403-m06-a05-arquitetura-do-devcontainer.md) — Docker para desenvolvimento, 36%
   - fullcycle4: [Dev container](../cursos/fullcycle/full-cycle-4/f412-testcontainers/m08-cenarios-de-uso-avancados/f412-m08-a03-dev-container.md) — Testcontainers, 33%
 - [Configuração Avançada de Logging](../cursos/asimov/analista-de-dados/da18-docker-do-zero-como-usar-e-criar-containers/m03-do-zero-ao-docker-hub/da18-m03-a04-configuracao-avancada-de-logging.md)
   - devopspro: [Configuração do Log](../cursos/devopspro/devops-pro-2/dp19-opentelemetry/m04-instrumentando-logs/dp19-m04-a04-configuracao-do-log.md) — OpenTelemetry, 23%
@@ -499,7 +499,7 @@ Aulas de outros cursos que parecem tratar do mesmo assunto, por semelhança de v
   - fullcycle3: [Criando e validando a conexão do banco laravel ao banco de dados postgres](../cursos/fullcycle/full-cycle-3/f340-microsservico-assinaturas-com-php-back-end/m08-comecando-com-o-laravel/f340-m08-a06-criando-e-validando-a-conexao-do-banco-laravel-ao.md) — Microsserviço: Assinaturas com PHP (Back-end), 23%
   - devopspro: [Exemplo com Docker Volume](../cursos/devopspro/devops-pro-2/dp05-docker-2-0/m17-docker-volume/dp05-m17-a10-exemplo-com-docker-volume.md) — Docker 2.0, 21%
 - [Detalhes do Setup com Docker Compose](../cursos/asimov/analista-de-dados/da19-airflow-na-pratica-etl-profissional-com/m03-dags-do-aeroporto-de-schiphol/da19-m03-a12-detalhes-do-setup-com-docker-compose.md)
-  - fullcycle3: [Buildando images com Docker-compose](../cursos/fullcycle/full-cycle-3/f302-docker/m08-docker-compose/f302-m08-a02-buildando-images-com-docker-compose.md) — Docker, 44%
+  - fullcycle3: [Buildando images com Docker-compose](../cursos/fullcycle/full-cycle-3/f302-docker/m08-docker-compose/f302-m08-a02-buildando-images-com-docker-compose.md) — Docker, 45%
   - fullcycle3: [Criando Ambiente Com Docker](../cursos/fullcycle/full-cycle-3/f333-encoder-de-video-com-go-lang-codeflix/m04-iniciando-microsservico/f333-m04-a01-criando-ambiente-com-docker.md) — Encoder de Vídeo com Go Lang - Codeflix, 41%
   - fullcycle: [Hands-on: Ambiente local, Dockerfile e Docker Compose](../cursos/fullcycle/engenharia-de-software-com-ia/fc15-devops-e-sre-com-ia/m02-introducao/fc15-m02-a03-hands-on-ambiente-local-dockerfile-e-docker.md) — DevOps e SRE com IA, 41%
 - [DAG Avançado: Ajustando Schedule](../cursos/asimov/analista-de-dados/da19-airflow-na-pratica-etl-profissional-com/m03-dags-do-aeroporto-de-schiphol/da19-m03-a14-dag-avancado-ajustando-schedule.md)
@@ -508,7 +508,7 @@ Aulas de outros cursos que parecem tratar do mesmo assunto, por semelhança de v
 ## Fundamentos de AI e Machine Learning
 
 - [Introdução ao Machine Learning](../cursos/asimov/analista-de-dados/da20-fundamentos-de-ai-e-machine-learning/m01-fundamentos-de-machine-learning/da20-m01-a01-introducao-ao-machine-learning.md)
-  - unipds: [MACHINE LEARNING, DEEP LEARNING E ARTIFICIAL INTELLIGENCE](../cursos/unipds/engenharia-de-software-em-ia-aplicada/d01-fundamentos-de-ia-e-llms-para-programadores/m02/d01-m02-a01-machine-learning-deep-learning-e-artificial.md) — Fundamentos de IA e LLMs para Programadores, 36%
+  - unipds: [MACHINE LEARNING, DEEP LEARNING E ARTIFICIAL INTELLIGENCE](../cursos/unipds/engenharia-de-software-em-ia-aplicada/d01-fundamentos-de-ia-e-llms-para-programadores/m02/d01-m02-a01-machine-learning-deep-learning-e-artificial.md) — Fundamentos de IA e LLMs para Programadores, 37%
   - unipds: [TEACHABLE MACHINE](../cursos/unipds/engenharia-de-software-em-ia-aplicada/d01-fundamentos-de-ia-e-llms-para-programadores/m02/d01-m02-a02-teachable-machine.md) — Fundamentos de IA e LLMs para Programadores, 22%
   - unipds: [O QUE VOCÊ VERÁ DURANTE O CURSO, COMO PRATICAR E NOSSA COMUNIDADE](../cursos/unipds/engenharia-de-software-em-ia-aplicada/d01-fundamentos-de-ia-e-llms-para-programadores/m01/d01-m01-a02-o-que-voce-vera-durante-o-curso-como-praticar-e.md) — Fundamentos de IA e LLMs para Programadores, 22%
 - [Como tirar suas dúvidas?](../cursos/asimov/analista-de-dados/da20-fundamentos-de-ai-e-machine-learning/m01-fundamentos-de-machine-learning/da20-m01-a02-como-tirar-suas-duvidas.md)
@@ -521,7 +521,7 @@ Aulas de outros cursos que parecem tratar do mesmo assunto, por semelhança de v
   - asimov: [E os próximos passos?](../cursos/asimov/engenheiro-de-agentes-de-ia/as13-pensando-como-um-programador-usando-python-e/m03-primeiros-projetos-usando-ia/as13-m03-a05-e-os-proximos-passos.md) — Pensando como um Programador (usando Python e IA), 37%
   - devopspro: [O que é Inteligência Artificial](../cursos/devopspro/devops-pro-2/dp20-inteligencia-artificial/m01-introducao/dp20-m01-a02-o-que-e-inteligencia-artificial.md) — Inteligência Artificial, 36%
 - [A estrutura de um projeto de Machine Learning](../cursos/asimov/analista-de-dados/da20-fundamentos-de-ai-e-machine-learning/m01-fundamentos-de-machine-learning/da20-m01-a05-a-estrutura-de-um-projeto-de-machine-learning.md)
-  - unipds: [MACHINE LEARNING, DEEP LEARNING E ARTIFICIAL INTELLIGENCE](../cursos/unipds/engenharia-de-software-em-ia-aplicada/d01-fundamentos-de-ia-e-llms-para-programadores/m02/d01-m02-a01-machine-learning-deep-learning-e-artificial.md) — Fundamentos de IA e LLMs para Programadores, 34%
+  - unipds: [MACHINE LEARNING, DEEP LEARNING E ARTIFICIAL INTELLIGENCE](../cursos/unipds/engenharia-de-software-em-ia-aplicada/d01-fundamentos-de-ia-e-llms-para-programadores/m02/d01-m02-a01-machine-learning-deep-learning-e-artificial.md) — Fundamentos de IA e LLMs para Programadores, 35%
   - unipds: [TEACHABLE MACHINE](../cursos/unipds/engenharia-de-software-em-ia-aplicada/d01-fundamentos-de-ia-e-llms-para-programadores/m02/d01-m02-a02-teachable-machine.md) — Fundamentos de IA e LLMs para Programadores, 22%
   - devopspro: [Bônus Trial License](../cursos/devopspro/devops-pro-2/dp23-observabilidade-com-elastic-stack/m07-visualizations-e-alerting/dp23-m07-a11-bonus-trial-license.md) — Observabilidade com Elastic Stack, 20%
 - [Tipos de algoritmos de ML](../cursos/asimov/analista-de-dados/da20-fundamentos-de-ai-e-machine-learning/m01-fundamentos-de-machine-learning/da20-m01-a06-tipos-de-algoritmos-de-ml.md)
@@ -531,7 +531,7 @@ Aulas de outros cursos que parecem tratar do mesmo assunto, por semelhança de v
   - fullcycle4: [O que são testes de regressão](../cursos/fullcycle/full-cycle-4/f411-testes-avancados-padroes-tipos-e-ferramentas/m08-testes-de-regressao/f411-m08-a01-o-que-sao-testes-de-regressao.md) — Testes avançados: Padrões, tipos e ferramentas, 26%
 - [Cross-Validation](../cursos/asimov/analista-de-dados/da20-fundamentos-de-ai-e-machine-learning/m02-prevendo-precos-de-apartamentos-com/da20-m02-a11-cross-validation.md)
   - fullcycle3: [Corrigindo idioma do fluent validation](../cursos/fullcycle/full-cycle-3/f336-admin-catalogo-de-video-codeflix-net-back-end/m09-genres-infra-interface-adapters/f336-m09-a21-corrigindo-idioma-do-fluent-validation.md) — Admin catalogo de vídeo - Codeflix - .NET (Back-end), 22%
-  - fullcycle3: [Domain Validation: NotNull](../cursos/fullcycle/full-cycle-3/f336-admin-catalogo-de-video-codeflix-net-back-end/m03-dominio-categoria/f336-m03-a14-domain-validation-notnull.md) — Admin catalogo de vídeo - Codeflix - .NET (Back-end), 20%
+  - fullcycle3: [Domain Validation: NotNull](../cursos/fullcycle/full-cycle-3/f336-admin-catalogo-de-video-codeflix-net-back-end/m03-dominio-categoria/f336-m03-a14-domain-validation-notnull.md) — Admin catalogo de vídeo - Codeflix - .NET (Back-end), 21%
 
 ## Matemática para Análise de Dados
 
@@ -554,14 +554,14 @@ Aulas de outros cursos que parecem tratar do mesmo assunto, por semelhança de v
   - unipds: [MACHINE LEARNING, DEEP LEARNING E ARTIFICIAL INTELLIGENCE](../cursos/unipds/engenharia-de-software-em-ia-aplicada/d01-fundamentos-de-ia-e-llms-para-programadores/m02/d01-m02-a01-machine-learning-deep-learning-e-artificial.md) — Fundamentos de IA e LLMs para Programadores, 22%
   - asimov: [Explorando diferentes modelos](../cursos/asimov/engenheiro-de-agentes-de-ia/as06-fundamentos-da-ia-generativa/m01-modulo-1-curso-completo/as06-m01-a06-explorando-diferentes-modelos.md) — Fundamentos da IA Generativa, 22%
 - [MNIST](../cursos/asimov/analista-de-dados/da22-modelos-de-classificacao-e-regressao/m01-modelos-de-classificacao/da22-m01-a02-mnist.md)
-  - asimov: [Estrutura dos algoritmos](../cursos/asimov/engenheiro-de-agentes-de-ia/as20-introducao-a-logica-de-programacao/m02-logica-de-programacao/as20-m02-a04-estrutura-dos-algoritmos.md) — Introdução à Lógica de Programação, 30%
+  - asimov: [Estrutura dos algoritmos](../cursos/asimov/engenheiro-de-agentes-de-ia/as20-introducao-a-logica-de-programacao/m02-logica-de-programacao/as20-m02-a04-estrutura-dos-algoritmos.md) — Introdução à Lógica de Programação, 29%
   - asimov: [O Conceito de Algoritmo](../cursos/asimov/engenheiro-de-agentes-de-ia/as20-introducao-a-logica-de-programacao/m02-logica-de-programacao/as20-m02-a02-o-conceito-de-algoritmo.md) — Introdução à Lógica de Programação, 23%
 - [Métricas essenciais para modelos de classificação](../cursos/asimov/analista-de-dados/da22-modelos-de-classificacao-e-regressao/m01-modelos-de-classificacao/da22-m01-a06-metricas-essenciais-para-modelos-de-classificacao.md)
   - fullcycle: [Recall](../cursos/fullcycle/engenharia-de-software-com-ia/fc06-prompt-engineering/m09-evaluation-comparativa/fc06-m09-a02-recall.md) — Prompt Engineering, 33%
   - fullcycle: [Calculando as métricas](../cursos/fullcycle/engenharia-de-software-com-ia/fc06-prompt-engineering/m09-evaluation-comparativa/fc06-m09-a06-calculando-as-metricas.md) — Prompt Engineering, 24%
   - fullcycle: [F1](../cursos/fullcycle/engenharia-de-software-com-ia/fc06-prompt-engineering/m09-evaluation-comparativa/fc06-m09-a03-f1.md) — Prompt Engineering, 22%
 - [Métricas de classificação no Python](../cursos/asimov/analista-de-dados/da22-modelos-de-classificacao-e-regressao/m01-modelos-de-classificacao/da22-m01-a07-metricas-de-classificacao-no-python.md)
-  - fullcycle: [Recall](../cursos/fullcycle/engenharia-de-software-com-ia/fc06-prompt-engineering/m09-evaluation-comparativa/fc06-m09-a02-recall.md) — Prompt Engineering, 24%
+  - fullcycle: [Recall](../cursos/fullcycle/engenharia-de-software-com-ia/fc06-prompt-engineering/m09-evaluation-comparativa/fc06-m09-a02-recall.md) — Prompt Engineering, 23%
 - [Regressão Linear 1](../cursos/asimov/analista-de-dados/da22-modelos-de-classificacao-e-regressao/m02-como-os-modelos-de-machine-learning/da22-m02-a02-regressao-linear-1.md)
   - fullcycle: [Linear, InputSchema e agente de escalonamento](../cursos/fullcycle/engenharia-de-software-com-ia/fc10-desenvolvimento-de-agentes-com-ia/m05-workflows/fc10-m05-a11-linear-inputschema-e-agente-de-escalonamento.md) — Desenvolvimento de Agentes com IA, 24%
   - fullcycle3: [Upload LinearProgress](../cursos/fullcycle/full-cycle-3/f332-admin-catalogo-de-video-codeflix-react-js/m07-upload/f332-m07-a03-upload-linearprogress.md) — Admin catalogo de vídeo - Codeflix - React.js (Front-end), 20%
@@ -574,11 +574,10 @@ Aulas de outros cursos que parecem tratar do mesmo assunto, por semelhança de v
 - [Regressão Logística](../cursos/asimov/analista-de-dados/da22-modelos-de-classificacao-e-regressao/m02-como-os-modelos-de-machine-learning/da22-m02-a14-regressao-logistica.md)
   - unipds: [LOGÍSTICA 4.0 E AUTOMAÇÃO INTELIGENTE - CONSOLIDANDO O APRENDIZADO](../cursos/unipds/engenharia-de-software-em-ia-aplicada/d13-4a-revolucao-industrial-e-tecnologias/m03/d13-m03-a05-logistica-4-0-e-automacao-inteligente.md) — 4ª Revolução Industrial e Tecnologias Emergentes, 46%
   - unipds: [LOGÍSTICA 4.0 E AUTOMAÇÃO INTELIGENTE](../cursos/unipds/engenharia-de-software-em-ia-aplicada/d13-4a-revolucao-industrial-e-tecnologias/m03/d13-m03-a01-logistica-4-0-e-automacao-inteligente.md) — 4ª Revolução Industrial e Tecnologias Emergentes, 31%
-  - unipds: [LOGÍSTICA 4.0 E AUTOMAÇÃO INTELIGENTE](../cursos/unipds/engenharia-de-software-em-ia-aplicada/d13-4a-revolucao-industrial-e-tecnologias/m03/d13-m03-a03-logistica-4-0-e-automacao-inteligente.md) — 4ª Revolução Industrial e Tecnologias Emergentes, 31%
+  - unipds: [LOGÍSTICA 4.0 E AUTOMAÇÃO INTELIGENTE](../cursos/unipds/engenharia-de-software-em-ia-aplicada/d13-4a-revolucao-industrial-e-tecnologias/m03/d13-m03-a03-logistica-4-0-e-automacao-inteligente.md) — 4ª Revolução Industrial e Tecnologias Emergentes, 30%
 - [O custo de uma regressão logística](../cursos/asimov/analista-de-dados/da22-modelos-de-classificacao-e-regressao/m02-como-os-modelos-de-machine-learning/da22-m02-a15-o-custo-de-uma-regressao-logistica.md)
   - unipds: [LOGÍSTICA 4.0 E AUTOMAÇÃO INTELIGENTE - CONSOLIDANDO O APRENDIZADO](../cursos/unipds/engenharia-de-software-em-ia-aplicada/d13-4a-revolucao-industrial-e-tecnologias/m03/d13-m03-a05-logistica-4-0-e-automacao-inteligente.md) — 4ª Revolução Industrial e Tecnologias Emergentes, 29%
   - unipds: [LOGÍSTICA 4.0 E AUTOMAÇÃO INTELIGENTE](../cursos/unipds/engenharia-de-software-em-ia-aplicada/d13-4a-revolucao-industrial-e-tecnologias/m03/d13-m03-a01-logistica-4-0-e-automacao-inteligente.md) — 4ª Revolução Industrial e Tecnologias Emergentes, 21%
-  - unipds: [LOGÍSTICA 4.0 E AUTOMAÇÃO INTELIGENTE](../cursos/unipds/engenharia-de-software-em-ia-aplicada/d13-4a-revolucao-industrial-e-tecnologias/m03/d13-m03-a03-logistica-4-0-e-automacao-inteligente.md) — 4ª Revolução Industrial e Tecnologias Emergentes, 20%
 - [Regressão logística na prática](../cursos/asimov/analista-de-dados/da22-modelos-de-classificacao-e-regressao/m02-como-os-modelos-de-machine-learning/da22-m02-a16-regressao-logistica-na-pratica.md)
   - unipds: [LOGÍSTICA 4.0 E AUTOMAÇÃO INTELIGENTE - CONSOLIDANDO O APRENDIZADO](../cursos/unipds/engenharia-de-software-em-ia-aplicada/d13-4a-revolucao-industrial-e-tecnologias/m03/d13-m03-a05-logistica-4-0-e-automacao-inteligente.md) — 4ª Revolução Industrial e Tecnologias Emergentes, 34%
   - unipds: [LOGÍSTICA 4.0 E AUTOMAÇÃO INTELIGENTE](../cursos/unipds/engenharia-de-software-em-ia-aplicada/d13-4a-revolucao-industrial-e-tecnologias/m03/d13-m03-a01-logistica-4-0-e-automacao-inteligente.md) — 4ª Revolução Industrial e Tecnologias Emergentes, 23%
@@ -597,7 +596,7 @@ Aulas de outros cursos que parecem tratar do mesmo assunto, por semelhança de v
 ## Árvores de Decisão e Ensemble Learning
 
 - [Decision Trees em problemas de regressão](../cursos/asimov/analista-de-dados/da24-arvores-de-decisao-e-ensemble-learning/m01-machine-learning-com-arvores-de-decisao/da24-m01-a07-decision-trees-em-problemas-de-regressao.md)
-  - fullcycle4: [O que são testes de regressão](../cursos/fullcycle/full-cycle-4/f411-testes-avancados-padroes-tipos-e-ferramentas/m08-testes-de-regressao/f411-m08-a01-o-que-sao-testes-de-regressao.md) — Testes avançados: Padrões, tipos e ferramentas, 34%
+  - fullcycle4: [O que são testes de regressão](../cursos/fullcycle/full-cycle-4/f411-testes-avancados-padroes-tipos-e-ferramentas/m08-testes-de-regressao/f411-m08-a01-o-que-sao-testes-de-regressao.md) — Testes avançados: Padrões, tipos e ferramentas, 33%
   - fullcycle3: [Testes manuais de regressão](../cursos/fullcycle/full-cycle-3/f330-admin-catalogo-de-video-codeflix-java-back/m29-api-de-video/f330-m29-a20-testes-manuais-de-regressao.md) — Admin catalogo de vídeo - Codeflix - Java (Back-end), 23%
 - [Função custo dos modelos de regressão](../cursos/asimov/analista-de-dados/da24-arvores-de-decisao-e-ensemble-learning/m01-machine-learning-com-arvores-de-decisao/da24-m01-a09-funcao-custo-dos-modelos-de-regressao.md)
   - fullcycle4: [O que são testes de regressão](../cursos/fullcycle/full-cycle-4/f411-testes-avancados-padroes-tipos-e-ferramentas/m08-testes-de-regressao/f411-m08-a01-o-que-sao-testes-de-regressao.md) — Testes avançados: Padrões, tipos e ferramentas, 36%
@@ -606,11 +605,13 @@ Aulas de outros cursos que parecem tratar do mesmo assunto, por semelhança de v
   - fullcycle3: [Isolar datasets](../cursos/fullcycle/full-cycle-3/f339-microsservico-api-do-catalogo-com-php-back/m09-infra/f339-m09-a16-isolar-datasets.md) — Microsserviço: API do Catálogo com PHP ( Back-end ), 24%
   - fullcycle: [Criando o dataset de evaluation do agente](../cursos/fullcycle/engenharia-de-software-com-ia/fc11-arquitetura-na-era-da-ia/m08-testes-e-evaluation-em-arquiteturas-com/fc11-m08-a24-criando-o-dataset-de-evaluation-do-agente.md) — Arquitetura na Era da IA, 23%
   - fullcycle: [Sincronizando e visualizando dataset no Langfuse](../cursos/fullcycle/engenharia-de-software-com-ia/fc11-arquitetura-na-era-da-ia/m08-testes-e-evaluation-em-arquiteturas-com/fc11-m08-a04-sincronizando-e-visualizando-dataset-no-langfuse.md) — Arquitetura na Era da IA, 21%
+- [Feature Importance](../cursos/asimov/analista-de-dados/da24-arvores-de-decisao-e-ensemble-learning/m01-machine-learning-com-arvores-de-decisao/da24-m01-a14-feature-importance.md)
+  - unipds: [INTERPRETABILIDADE E EXPLICABILIDADE - PARTE 1](../cursos/unipds/engenharia-de-software-em-ia-aplicada/d10-seguranca-e-governanca-em-ia/m02/d10-m02-a01-interpretabilidade-e-explicabilidade-parte-1.md) — Segurança e Governança em IA, 21%
 
 ## Prevendo risco de doenças cardíacas com Machine Learning (projeto)
 
 - [Aplicando Machine Learning](../cursos/asimov/analista-de-dados/da25-prevendo-risco-de-doencas-cardiacas-com/m01-modulo-1/da25-m01-a03-aplicando-machine-learning.md)
-  - unipds: [MACHINE LEARNING, DEEP LEARNING E ARTIFICIAL INTELLIGENCE](../cursos/unipds/engenharia-de-software-em-ia-aplicada/d01-fundamentos-de-ia-e-llms-para-programadores/m02/d01-m02-a01-machine-learning-deep-learning-e-artificial.md) — Fundamentos de IA e LLMs para Programadores, 21%
+  - unipds: [MACHINE LEARNING, DEEP LEARNING E ARTIFICIAL INTELLIGENCE](../cursos/unipds/engenharia-de-software-em-ia-aplicada/d01-fundamentos-de-ia-e-llms-para-programadores/m02/d01-m02-a01-machine-learning-deep-learning-e-artificial.md) — Fundamentos de IA e LLMs para Programadores, 22%
 
 ## Análise de vendas do marketplace Wish (projeto)
 
@@ -700,7 +701,7 @@ Aulas de outros cursos que parecem tratar do mesmo assunto, por semelhança de v
   - asimov-designer: [Git](../cursos/asimov/ai-designer/ad03-construindo-sites-estaticos-de-alto-nivel/m01-principios-e-ferramentas-fundamentais/ad03-m01-a05-git.md) — Construindo sites estáticos de alto nível com IA, 35%
   - devopspro: [Gerenciamento de Commits](../cursos/devopspro/devops-pro-2/dp04-git-e-github/m03-primeiros-passos-com-git/dp04-m03-a03-gerenciamento-de-commits.md) — Git e GitHub, 30%
 - [O que é o GitHub e sua importância?](../cursos/asimov/analista-de-dados/da30-git-e-github-controle-de-versao-e-colaboracao/m04-introducao-ao-github/da30-m04-a01-o-que-e-o-github-e-sua-importancia.md)
-  - asimov-designer: [Guardando seu projeto na nuvem (GitHub sem trauma)](../cursos/asimov/ai-designer/ad04-construindo-sites-profissionais-com-astro/m03-colocando-o-site-no-ar/ad04-m03-a01-guardando-seu-projeto-na-nuvem-github-sem-trauma.md) — Construindo sites profissionais com Astro, 29%
+  - asimov-designer: [Guardando seu projeto na nuvem (GitHub sem trauma)](../cursos/asimov/ai-designer/ad04-construindo-sites-profissionais-com-astro/m03-colocando-o-site-no-ar/ad04-m03-a01-guardando-seu-projeto-na-nuvem-github-sem-trauma.md) — Construindo sites profissionais com Astro, 30%
   - devopspro: [Criando seu repositório no GitHub](../cursos/devopspro/devops-pro-2/dp04-git-e-github/m05-repositorio-local-e-remoto/dp04-m05-a02-criando-seu-repositorio-no-github.md) — Git e GitHub, 27%
   - devopspro: [GitHub](../cursos/devopspro/devops-pro-2/dp07-github-e-github-actions/m01-introducao/dp07-m01-a02-github.md) — GitHub e GitHub Actions, 22%
 - [Conectando um repositório no GitHub](../cursos/asimov/analista-de-dados/da30-git-e-github-controle-de-versao-e-colaboracao/m04-introducao-ao-github/da30-m04-a03-conectando-um-repositorio-no-github.md)
@@ -761,8 +762,8 @@ Aulas de outros cursos que parecem tratar do mesmo assunto, por semelhança de v
   - fullcycle: [Configuração da Conta no Google API Studio](../cursos/fullcycle/engenharia-de-software-com-ia/fc10-desenvolvimento-de-agentes-com-ia/m02-criando-primeiro-agente-de-ia/fc10-m02-a03-configuracao-da-conta-no-google-api-studio.md) — Desenvolvimento de Agentes com IA, 22%
 - [Conceitos básicos de container e Docker](../cursos/asimov/analista-de-dados/da31-deploy-na-google-cloud-platform-gcp-usando/m01-ambientacao-e-conceitos-fundamentais/da31-m01-a07-conceitos-basicos-de-container-e-docker.md)
   - devopspro: [Docker in Docker com DinD](../cursos/devopspro/devops-pro-2/dp05-docker-2-0/m30-docker-in-docker/dp05-m30-a04-docker-in-docker-com-dind.md) — Docker 2.0, 51%
-  - devopspro: [Introdução ao Docker Registry](../cursos/devopspro/devops-pro-2/dp05-docker-2-0/m11-docker-registry/dp05-m11-a01-introducao-ao-docker-registry.md) — Docker 2.0, 47%
-  - devopspro: [Docker Info](../cursos/devopspro/devops-pro-2/dp05-docker-2-0/m24-troubleshooting/dp05-m24-a02-docker-info.md) — Docker 2.0, 46%
+  - devopspro: [Introdução ao Docker Registry](../cursos/devopspro/devops-pro-2/dp05-docker-2-0/m11-docker-registry/dp05-m11-a01-introducao-ao-docker-registry.md) — Docker 2.0, 48%
+  - devopspro: [Docker Info](../cursos/devopspro/devops-pro-2/dp05-docker-2-0/m24-troubleshooting/dp05-m24-a02-docker-info.md) — Docker 2.0, 47%
 - [Criando um container para a aplicação](../cursos/asimov/analista-de-dados/da31-deploy-na-google-cloud-platform-gcp-usando/m02-deploy/da31-m02-a01-criando-um-container-para-a-aplicacao.md)
   - devopspro-elite: [Dia 01 - Imagens Docker](../cursos/devopspro/programa-profissional-de-elite/pe01-eventos/m02-maratona-devops-ia-segunda-edicao/pe01-m02-a05-dia-01-imagens-docker.md) — Eventos, 32%
   - fullcycle3: [Criando imagem Docker](../cursos/fullcycle/full-cycle-3/f313-gitops/m02-na-pratica/f313-m02-a03-criando-imagem-docker.md) — GitOps, 31%
@@ -781,6 +782,8 @@ Aulas de outros cursos que parecem tratar do mesmo assunto, por semelhança de v
   - asimov: [Frontend para sua API com Streamlit](../cursos/asimov/engenheiro-de-agentes-de-ia/as24-criando-agentes-com-agno/m03-deploy-com-agno/as24-m03-a09-frontend-para-sua-api-com-streamlit.md) — Criando Agentes com Agno, 21%
 - [Apresentando dados no Streamlit](../cursos/asimov/analista-de-dados/da32-criando-aplicativos-web-com-streamlit/m01-introducao-ao-streamlit/da32-m01-a03-apresentando-dados-no-streamlit.md)
   - asimov: [Frontend para sua API com Streamlit](../cursos/asimov/engenheiro-de-agentes-de-ia/as24-criando-agentes-com-agno/m03-deploy-com-agno/as24-m03-a09-frontend-para-sua-api-com-streamlit.md) — Criando Agentes com Agno, 30%
+- [Input Widgets](../cursos/asimov/analista-de-dados/da32-criando-aplicativos-web-com-streamlit/m02-como-customizar-seu-aplicativo/da32-m02-a01-input-widgets.md)
+  - asimov-designer: [Montando a cena 3D](../cursos/asimov/ai-designer/ad10-spotify-3d-com-astro-e-three-js-projeto/m01-projeto-completo/ad10-m01-a02-montando-a-cena-3d.md) — Spotify 3D com astro e three.js (projeto), 20%
 - [Cacheamento e Multipages](../cursos/asimov/analista-de-dados/da32-criando-aplicativos-web-com-streamlit/m02-como-customizar-seu-aplicativo/da32-m02-a03-cacheamento-e-multipages.md)
   - fullcycle4: [Introdução ao cache](../cursos/fullcycle/full-cycle-4/f406-rest-e-niveis-de-maturidade-na-pratica/m08-cache/f406-m08-a01-introducao-ao-cache.md) — REST e Níveis de Maturidade na prática, 22%
   - fullcycle: [Cache exato com cache-aside](../cursos/fullcycle/engenharia-de-software-com-ia/fc11-arquitetura-na-era-da-ia/m05-cache/fc11-m05-a07-cache-exato-com-cache-aside.md) — Arquitetura na Era da IA, 22%

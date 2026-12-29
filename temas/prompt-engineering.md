@@ -161,6 +161,6 @@ Nenhuma aula com foco neste tema.
 
 **Comece por estas:**
 
+- [DevOps com IA: como maximizar sua produtividade e a eficiência das suas entregas](../cursos/devopspro/programa-profissional-de-elite/pe01-eventos/m01-maratona-devops-ia-julho-de-2025/pe01-m01-a05-devops-com-ia-como-maximizar-sua-produtividade-e.md) — Eventos, 3:09:57, 38 menções
 - [AIOps Xperience - Aula 01](../cursos/devopspro/programa-profissional-de-elite/pe01-eventos/m03-aiops-xperience/pe01-m03-a02-aiops-xperience-aula-01.md) — Eventos, 2:44:47, 36 menções
 - [Aula 01 - Manhã](../cursos/devopspro/programa-profissional-de-elite/pe01-eventos/m05-claude-code-pra-devops/pe01-m05-a01-aula-01-manha.md) — Eventos, 3:37:11, 41 menções
-- [DevOps com IA: como maximizar sua produtividade e a eficiência das suas entregas](../cursos/devopspro/programa-profissional-de-elite/pe01-eventos/m01-maratona-devops-ia-julho-de-2025/pe01-m01-a05-devops-com-ia-como-maximizar-sua-produtividade-e.md) — Eventos, 3:09:57, 27 menções

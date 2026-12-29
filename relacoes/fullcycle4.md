@@ -66,7 +66,7 @@ Aulas de outros cursos que parecem tratar do mesmo assunto, por semelhança de v
 - [Parando, Iniciando e removendo containers de forma forcada](../cursos/fullcycle/full-cycle-4/f402-docker-na-pratica/m03-manipulando-containers/f402-m03-a04-parando-iniciando-e-removendo-containers-de-forma.md)
   - asimov-dados: [Comandos Essenciais do Docker](../cursos/asimov/analista-de-dados/da18-docker-do-zero-como-usar-e-criar-containers/m01-maquinas-virtuais-e-containers/da18-m01-a04-comandos-essenciais-do-docker.md) — Docker do Zero: como usar e criar containers rodando Python, 36%
   - devopspro: [Criação e listagem básica de um container](../cursos/devopspro/devops-pro-2/dp05-docker-2-0/m04-primeiros-passos-com-docker/dp05-m04-a01-criacao-e-listagem-basica-de-um-container.md) — Docker 2.0, 30%
-  - devopspro: [Como usar publish de porta](../cursos/devopspro/devops-pro-2/dp05-docker-2-0/m04-primeiros-passos-com-docker/dp05-m04-a04-como-usar-publish-de-porta.md) — Docker 2.0, 28%
+  - devopspro: [Como usar publish de porta](../cursos/devopspro/devops-pro-2/dp05-docker-2-0/m04-primeiros-passos-com-docker/dp05-m04-a04-como-usar-publish-de-porta.md) — Docker 2.0, 29%
 - [Attach e dettach](../cursos/fullcycle/full-cycle-4/f402-docker-na-pratica/m03-manipulando-containers/f402-m03-a05-attach-e-dettach.md)
   - fullcycle3: [Trabalhando com bridge](../cursos/fullcycle/full-cycle-3/f302-docker/m05-networks/f302-m05-a02-trabalhando-com-bridge.md) — Docker, 26%
   - asimov-dados: [Comandos Essenciais do Docker](../cursos/asimov/analista-de-dados/da18-docker-do-zero-como-usar-e-criar-containers/m01-maquinas-virtuais-e-containers/da18-m01-a04-comandos-essenciais-do-docker.md) — Docker do Zero: como usar e criar containers rodando Python, 24%
@@ -98,7 +98,7 @@ Aulas de outros cursos que parecem tratar do mesmo assunto, por semelhança de v
 - [Utilizando o parâmetro mount](../cursos/fullcycle/full-cycle-4/f402-docker-na-pratica/m04-volumes-e-bind-mounts/f402-m04-a04-utilizando-o-parametro-mount.md)
   - fullcycle3: [Iniciando com bind mounts](../cursos/fullcycle/full-cycle-3/f302-docker/m03-iniciando-com-docker/f302-m03-a06-iniciando-com-bind-mounts.md) — Docker, 57%
   - devopspro: [Exemplo com Bind Mount](../cursos/devopspro/devops-pro-2/dp05-docker-2-0/m17-docker-volume/dp05-m17-a05-exemplo-com-bind-mount.md) — Docker 2.0, 54%
-  - devopspro: [Volume Bind Mount](../cursos/devopspro/devops-pro-2/dp05-docker-2-0/m22-docker-compose/dp05-m22-a05-volume-bind-mount.md) — Docker 2.0, 51%
+  - devopspro: [Volume Bind Mount](../cursos/devopspro/devops-pro-2/dp05-docker-2-0/m22-docker-compose/dp05-m22-a05-volume-bind-mount.md) — Docker 2.0, 52%
 - [Criando e inspecionando volumes](../cursos/fullcycle/full-cycle-4/f402-docker-na-pratica/m04-volumes-e-bind-mounts/f402-m04-a05-criando-e-inspecionando-volumes.md)
   - fullcycle3: [Trabalhando com volumes](../cursos/fullcycle/full-cycle-3/f302-docker/m03-iniciando-com-docker/f302-m03-a07-trabalhando-com-volumes.md) — Docker, 55%
   - asimov-dados: [Volumes](../cursos/asimov/analista-de-dados/da18-docker-do-zero-como-usar-e-criar-containers/m02-docker/da18-m02-a06-volumes.md) — Docker do Zero: como usar e criar containers rodando Python, 40%
@@ -158,11 +158,11 @@ Aulas de outros cursos que parecem tratar do mesmo assunto, por semelhança de v
 - [Expose e Volumes anônimos temporários](../cursos/fullcycle/full-cycle-4/f402-docker-na-pratica/m06-imagens-personalizadas-com-dockerfile/f402-m06-a07-expose-e-volumes-anonimos-temporarios.md)
   - fullcycle3: [Trabalhando com volumes](../cursos/fullcycle/full-cycle-3/f302-docker/m03-iniciando-com-docker/f302-m03-a07-trabalhando-com-volumes.md) — Docker, 34%
   - asimov-dados: [Volumes](../cursos/asimov/analista-de-dados/da18-docker-do-zero-como-usar-e-criar-containers/m02-docker/da18-m02-a06-volumes.md) — Docker do Zero: como usar e criar containers rodando Python, 31%
-  - devopspro: [EXPOSE](../cursos/devopspro/devops-pro-2/dp05-docker-2-0/m09-avancando-em-imagens-docker-com/dp05-m09-a12-expose.md) — Docker 2.0, 30%
+  - devopspro: [EXPOSE](../cursos/devopspro/devops-pro-2/dp05-docker-2-0/m09-avancando-em-imagens-docker-com/dp05-m09-a12-expose.md) — Docker 2.0, 31%
 - [Otimizando imagens com outras distribuições e dicas importantes](../cursos/fullcycle/full-cycle-4/f402-docker-na-pratica/m06-imagens-personalizadas-com-dockerfile/f402-m06-a08-otimizando-imagens-com-outras-distribuicoes-e.md)
   - fullcycle3: [Criando imagem para produção](../cursos/fullcycle/full-cycle-3/f344-admin-catalogo-de-video-codeflix-typescript/m29-integracao-continua/f344-m29-a04-criando-imagem-para-producao.md) — Admin catalogo de vídeo - Codeflix - Typescript (Back-end), 27%
   - fullcycle3: [Entendendo imagens e DockerHub](../cursos/fullcycle/full-cycle-3/f302-docker/m04-trabalhando-com-imagens/f302-m04-a01-entendendo-imagens-e-dockerhub.md) — Docker, 27%
-  - devopspro: [Imagens Distroless Introdução](../cursos/devopspro/devops-pro-2/dp05-docker-2-0/m27-fazendo-um-ambiente-mais-seguro/dp05-m27-a18-imagens-distroless-introducao.md) — Docker 2.0, 25%
+  - devopspro: [Docker Scout - Primeira melhoria na imagem](../cursos/devopspro/devops-pro-2/dp05-docker-2-0/m27-fazendo-um-ambiente-mais-seguro/dp05-m27-a05-docker-scout-primeira-melhoria-na-imagem.md) — Docker 2.0, 25%
 - [Multistage Build e Aplicação em Golang](../cursos/fullcycle/full-cycle-4/f402-docker-na-pratica/m06-imagens-personalizadas-com-dockerfile/f402-m06-a09-multistage-build-e-aplicacao-em-golang.md)
   - devopspro: [Multistage build na prática](../cursos/devopspro/devops-pro-2/dp05-docker-2-0/m15-multistage-build/dp05-m15-a02-multistage-build-na-pratica.md) — Docker 2.0, 46%
   - devopspro: [Imagem externa no Multistage build](../cursos/devopspro/devops-pro-2/dp05-docker-2-0/m15-multistage-build/dp05-m15-a04-imagem-externa-no-multistage-build.md) — Docker 2.0, 33%
@@ -206,7 +206,7 @@ Aulas de outros cursos que parecem tratar do mesmo assunto, por semelhança de v
 - [Introdução a Network](../cursos/fullcycle/full-cycle-4/f402-docker-na-pratica/m08-network/f402-m08-a01-introducao-a-network.md)
   - devopspro: [Componentes do Docker Network](../cursos/devopspro/devops-pro-2/dp05-docker-2-0/m19-network/dp05-m19-a02-componentes-do-docker-network.md) — Docker 2.0, 42%
   - devopspro: [Criação do Docker Network](../cursos/devopspro/devops-pro-2/dp05-docker-2-0/m21-aplicacao-100-no-docker/dp05-m21-a03-criacao-do-docker-network.md) — Docker 2.0, 40%
-  - fullcycle3: [Entendento tipos de Network](../cursos/fullcycle/full-cycle-3/f302-docker/m05-networks/f302-m05-a01-entendento-tipos-de-network.md) — Docker, 37%
+  - fullcycle3: [Entendento tipos de Network](../cursos/fullcycle/full-cycle-3/f302-docker/m05-networks/f302-m05-a01-entendento-tipos-de-network.md) — Docker, 38%
 - [Rede bridge na prática](../cursos/fullcycle/full-cycle-4/f402-docker-na-pratica/m08-network/f402-m08-a02-rede-bridge-na-pratica.md)
   - devopspro: [Rede Bridge na prática](../cursos/devopspro/devops-pro-2/dp05-docker-2-0/m19-network/dp05-m19-a03-rede-bridge-na-pratica.md) — Docker 2.0, 63%
   - devopspro: [Criando a sua rede bridge](../cursos/devopspro/devops-pro-2/dp05-docker-2-0/m19-network/dp05-m19-a04-criando-a-sua-rede-bridge.md) — Docker 2.0, 57%
@@ -236,7 +236,7 @@ Aulas de outros cursos que parecem tratar do mesmo assunto, por semelhança de v
   - fullcycle3: [Iniciando com Docker-compose](../cursos/fullcycle/full-cycle-3/f302-docker/m08-docker-compose/f302-m08-a01-iniciando-com-docker-compose.md) — Docker, 31%
   - devopspro: [Criação básica de um Docker Compose](../cursos/devopspro/devops-pro-2/dp05-docker-2-0/m22-docker-compose/dp05-m22-a03-criacao-basica-de-um-docker-compose.md) — Docker 2.0, 31%
 - [Fazendo build de nossa aplicação](../cursos/fullcycle/full-cycle-4/f402-docker-na-pratica/m09-compose/f402-m09-a03-fazendo-build-de-nossa-aplicacao.md)
-  - devopspro: [Exemplo com Bind Mount](../cursos/devopspro/devops-pro-2/dp05-docker-2-0/m17-docker-volume/dp05-m17-a05-exemplo-com-bind-mount.md) — Docker 2.0, 37%
+  - devopspro: [Exemplo com Bind Mount](../cursos/devopspro/devops-pro-2/dp05-docker-2-0/m17-docker-volume/dp05-m17-a05-exemplo-com-bind-mount.md) — Docker 2.0, 38%
   - fullcycle3: [Buildando images com Docker-compose](../cursos/fullcycle/full-cycle-3/f302-docker/m08-docker-compose/f302-m08-a02-buildando-images-com-docker-compose.md) — Docker, 37%
   - fullcycle3: [Configurando app node com docker-compose](../cursos/fullcycle/full-cycle-3/f302-docker/m08-docker-compose/f302-m08-a04-configurando-app-node-com-docker-compose.md) — Docker, 36%
 - [Dependências e builds específicos](../cursos/fullcycle/full-cycle-4/f402-docker-na-pratica/m09-compose/f402-m09-a04-dependencias-e-builds-especificos.md)
@@ -269,7 +269,7 @@ Aulas de outros cursos que parecem tratar do mesmo assunto, por semelhança de v
   - fullcycle3: [Iniciando com Docker-compose](../cursos/fullcycle/full-cycle-3/f302-docker/m08-docker-compose/f302-m08-a01-iniciando-com-docker-compose.md) — Docker, 23%
 - [Considerações finais](../cursos/fullcycle/full-cycle-4/f402-docker-na-pratica/m09-compose/f402-m09-a11-consideracoes-finais.md)
   - fullcycle3: [Buildando images com Docker-compose](../cursos/fullcycle/full-cycle-3/f302-docker/m08-docker-compose/f302-m08-a02-buildando-images-com-docker-compose.md) — Docker, 40%
-  - devopspro: [Introdução](../cursos/devopspro/devops-pro-2/dp05-docker-2-0/m22-docker-compose/dp05-m22-a01-introducao.md) — Docker 2.0, 36%
+  - devopspro: [Introdução](../cursos/devopspro/devops-pro-2/dp05-docker-2-0/m22-docker-compose/dp05-m22-a01-introducao.md) — Docker 2.0, 37%
   - fullcycle3: [Iniciando com Docker-compose](../cursos/fullcycle/full-cycle-3/f302-docker/m08-docker-compose/f302-m08-a01-iniciando-com-docker-compose.md) — Docker, 36%
 - [Introdução ao Docker Desktop e Containers](../cursos/fullcycle/full-cycle-4/f402-docker-na-pratica/m10-docker-desktop/f402-m10-a01-introducao-ao-docker-desktop-e-containers.md)
   - fullcycle3: [Buildando images com Docker-compose](../cursos/fullcycle/full-cycle-3/f302-docker/m08-docker-compose/f302-m08-a02-buildando-images-com-docker-compose.md) — Docker, 45%
@@ -281,7 +281,7 @@ Aulas de outros cursos que parecem tratar do mesmo assunto, por semelhança de v
   - devopspro: [Docker Scout - Pacotes e SBOM](../cursos/devopspro/devops-pro-2/dp05-docker-2-0/m27-fazendo-um-ambiente-mais-seguro/dp05-m27-a07-docker-scout-pacotes-e-sbom.md) — Docker 2.0, 30%
 - [Volumes](../cursos/fullcycle/full-cycle-4/f402-docker-na-pratica/m10-docker-desktop/f402-m10-a03-volumes.md)
   - asimov-dados: [Volumes](../cursos/asimov/analista-de-dados/da18-docker-do-zero-como-usar-e-criar-containers/m02-docker/da18-m02-a06-volumes.md) — Docker do Zero: como usar e criar containers rodando Python, 43%
-  - fullcycle3: [Trabalhando com volumes](../cursos/fullcycle/full-cycle-3/f302-docker/m03-iniciando-com-docker/f302-m03-a07-trabalhando-com-volumes.md) — Docker, 41%
+  - fullcycle3: [Trabalhando com volumes](../cursos/fullcycle/full-cycle-3/f302-docker/m03-iniciando-com-docker/f302-m03-a07-trabalhando-com-volumes.md) — Docker, 42%
   - devopspro: [Introdução](../cursos/devopspro/devops-pro-2/dp06-kubernetes-2-0-aplicacoes/m11-persistencia-de-dados-e-volume/dp06-m11-a01-introducao.md) — Kubernetes 2.0 - Aplicações, 32%
 - [Builds](../cursos/fullcycle/full-cycle-4/f402-docker-na-pratica/m10-docker-desktop/f402-m10-a04-builds.md)
   - fullcycle3: [Criar processo de build do github actions](../cursos/fullcycle/full-cycle-3/f338-admin-catalogo-de-video-codeflix-php/m41-build/f338-m41-a05-criar-processo-de-build-do-github-actions.md) — Admin catalogo de vídeo - Codeflix - PHP, 30%
@@ -320,7 +320,7 @@ Aulas de outros cursos que parecem tratar do mesmo assunto, por semelhança de v
   - fullcycle3: [Criando imagem para produção](../cursos/fullcycle/full-cycle-3/f344-admin-catalogo-de-video-codeflix-typescript/m29-integracao-continua/f344-m29-a04-criando-imagem-para-producao.md) — Admin catalogo de vídeo - Codeflix - Typescript (Back-end), 26%
   - devopspro: [Criar a imagem da aplicação](../cursos/devopspro/devops-pro-2/dp06-kubernetes-2-0-aplicacoes/m07-deploy-do-kube-news/dp06-m07-a02-criar-a-imagem-da-aplicacao.md) — Kubernetes 2.0 - Aplicações, 26%
 - [Considerações finais](../cursos/fullcycle/full-cycle-4/f402-docker-na-pratica/m11-docker-init/f402-m11-a06-consideracoes-finais.md)
-  - fullcycle3: [Buildando images com Docker-compose](../cursos/fullcycle/full-cycle-3/f302-docker/m08-docker-compose/f302-m08-a02-buildando-images-com-docker-compose.md) — Docker, 32%
+  - fullcycle3: [Buildando images com Docker-compose](../cursos/fullcycle/full-cycle-3/f302-docker/m08-docker-compose/f302-m08-a02-buildando-images-com-docker-compose.md) — Docker, 33%
   - devopspro: [Comandos importantes do Docker Compose](../cursos/devopspro/devops-pro-2/dp05-docker-2-0/m22-docker-compose/dp05-m22-a17-comandos-importantes-do-docker-compose.md) — Docker 2.0, 26%
   - devopspro: [Gerenciamento de Recurso - Como usar no Docker Compose](../cursos/devopspro/devops-pro-2/dp05-docker-2-0/m25-resiliencia-e-gerenciamento-de-recursos/dp05-m25-a16-gerenciamento-de-recurso-como-usar-no-docker.md) — Docker 2.0, 26%
 
@@ -369,7 +369,7 @@ Aulas de outros cursos que parecem tratar do mesmo assunto, por semelhança de v
 - [Expose](../cursos/fullcycle/full-cycle-4/f403-docker-para-desenvolvimento/m03-dockerfile-para-desenvolvimento/f403-m03-a08-expose.md)
   - devopspro: [EXPOSE](../cursos/devopspro/devops-pro-2/dp05-docker-2-0/m09-avancando-em-imagens-docker-com/dp05-m09-a12-expose.md) — Docker 2.0, 67%
 - [CMD vs ENTRYPOINT](../cursos/fullcycle/full-cycle-4/f403-docker-para-desenvolvimento/m03-dockerfile-para-desenvolvimento/f403-m03-a09-cmd-vs-entrypoint.md)
-  - devopspro: [ENTRYPOINT VS CMD](../cursos/devopspro/devops-pro-2/dp05-docker-2-0/m09-avancando-em-imagens-docker-com/dp05-m09-a14-entrypoint-vs-cmd.md) — Docker 2.0, 44%
+  - devopspro: [ENTRYPOINT VS CMD](../cursos/devopspro/devops-pro-2/dp05-docker-2-0/m09-avancando-em-imagens-docker-com/dp05-m09-a14-entrypoint-vs-cmd.md) — Docker 2.0, 45%
   - fullcycle3: [Docker entrypoint exec](../cursos/fullcycle/full-cycle-3/f302-docker/m04-trabalhando-com-imagens/f302-m04-a05-docker-entrypoint-exec.md) — Docker, 40%
   - devopspro: [Command e args](../cursos/devopspro/devops-pro-2/dp06-kubernetes-2-0-aplicacoes/m08-mais-recursos-de-deploy-no-kubernetes/dp06-m08-a04-command-e-args.md) — Kubernetes 2.0 - Aplicações, 32%
 - [Script de inicialização](../cursos/fullcycle/full-cycle-4/f403-docker-para-desenvolvimento/m03-dockerfile-para-desenvolvimento/f403-m03-a10-script-de-inicializacao.md)
@@ -382,7 +382,7 @@ Aulas de outros cursos que parecem tratar do mesmo assunto, por semelhança de v
   - fullcycle3: [Iniciando com Docker-compose](../cursos/fullcycle/full-cycle-3/f302-docker/m08-docker-compose/f302-m08-a01-iniciando-com-docker-compose.md) — Docker, 58%
 - [Build e context](../cursos/fullcycle/full-cycle-4/f403-docker-para-desenvolvimento/m04-compose-para-desenvolvimento/f403-m04-a02-build-e-context.md)
   - fullcycle3: [Buildando images com Docker-compose](../cursos/fullcycle/full-cycle-3/f302-docker/m08-docker-compose/f302-m08-a02-buildando-images-com-docker-compose.md) — Docker, 39%
-  - fullcycle3: [Criando Ambiente Com Docker](../cursos/fullcycle/full-cycle-3/f333-encoder-de-video-com-go-lang-codeflix/m04-iniciando-microsservico/f333-m04-a01-criando-ambiente-com-docker.md) — Encoder de Vídeo com Go Lang - Codeflix, 37%
+  - fullcycle3: [Criando Ambiente Com Docker](../cursos/fullcycle/full-cycle-3/f333-encoder-de-video-com-go-lang-codeflix/m04-iniciando-microsservico/f333-m04-a01-criando-ambiente-com-docker.md) — Encoder de Vídeo com Go Lang - Codeflix, 36%
   - fullcycle3: [Build e execução da aplicação junto do docker compose](../cursos/fullcycle/full-cycle-3/f330-admin-catalogo-de-video-codeflix-java-back/m33-ambiente-sandbox/f330-m33-a05-build-e-execucao-da-aplicacao-junto-do-docker.md) — Admin catalogo de vídeo - Codeflix - Java (Back-end), 36%
 - [CMD e Entrypoint no Docker Compose](../cursos/fullcycle/full-cycle-4/f403-docker-para-desenvolvimento/m04-compose-para-desenvolvimento/f403-m04-a03-cmd-e-entrypoint-no-docker-compose.md)
   - fullcycle3: [Buildando images com Docker-compose](../cursos/fullcycle/full-cycle-3/f302-docker/m08-docker-compose/f302-m08-a02-buildando-images-com-docker-compose.md) — Docker, 55%
@@ -485,15 +485,15 @@ Aulas de outros cursos que parecem tratar do mesmo assunto, por semelhança de v
 - [Exemplo com Dockerfile proprio](../cursos/fullcycle/full-cycle-4/f403-docker-para-desenvolvimento/m06-vscode-e-devcontainer/f403-m06-a03-exemplo-com-dockerfile-proprio.md)
   - devopspro: [Ambiente Dev customizado](../cursos/devopspro/devops-pro-2/dp05-docker-2-0/m32-docker-e-nodejs/dp05-m32-a04-ambiente-dev-customizado.md) — Docker 2.0, 31%
   - fullcycle3: [Integração com Docker](../cursos/fullcycle/full-cycle-3/f345-microsservico-api-do-catalogo-com-typescript/m02-preparacao-do-ambiente-de/f345-m02-a03-integracao-com-docker.md) — Microsserviço: API do Catálogo com TypeScript ( Back-end ), 30%
-  - fullcycle3: [Configuração do Docker](../cursos/fullcycle/full-cycle-3/f344-admin-catalogo-de-video-codeflix-typescript/m03-preparacao-do-ambiente-de/f344-m03-a03-configuracao-do-docker.md) — Admin catalogo de vídeo - Codeflix - Typescript (Back-end), 29%
+  - fullcycle3: [Configuração do Docker](../cursos/fullcycle/full-cycle-3/f344-admin-catalogo-de-video-codeflix-typescript/m03-preparacao-do-ambiente-de/f344-m03-a03-configuracao-do-docker.md) — Admin catalogo de vídeo - Codeflix - Typescript (Back-end), 30%
 - [Exemplo com Docker Compose proprio](../cursos/fullcycle/full-cycle-4/f403-docker-para-desenvolvimento/m06-vscode-e-devcontainer/f403-m06-a04-exemplo-com-docker-compose-proprio.md)
   - fullcycle3: [Buildando images com Docker-compose](../cursos/fullcycle/full-cycle-3/f302-docker/m08-docker-compose/f302-m08-a02-buildando-images-com-docker-compose.md) — Docker, 43%
   - fullcycle3: [Integração com Docker](../cursos/fullcycle/full-cycle-3/f345-microsservico-api-do-catalogo-com-typescript/m02-preparacao-do-ambiente-de/f345-m02-a03-integracao-com-docker.md) — Microsserviço: API do Catálogo com TypeScript ( Back-end ), 43%
   - fullcycle3: [Criando Ambiente Com Docker](../cursos/fullcycle/full-cycle-3/f333-encoder-de-video-com-go-lang-codeflix/m04-iniciando-microsservico/f333-m04-a01-criando-ambiente-com-docker.md) — Encoder de Vídeo com Go Lang - Codeflix, 40%
 - [Arquitetura do DevContainer](../cursos/fullcycle/full-cycle-4/f403-docker-para-desenvolvimento/m06-vscode-e-devcontainer/f403-m06-a05-arquitetura-do-devcontainer.md)
-  - asimov-dados: [Customizando Devcontainer](../cursos/asimov/analista-de-dados/da18-docker-do-zero-como-usar-e-criar-containers/m03-do-zero-ao-docker-hub/da18-m03-a02-customizando-devcontainer.md) — Docker do Zero: como usar e criar containers rodando Python, 37%
+  - asimov-dados: [Customizando Devcontainer](../cursos/asimov/analista-de-dados/da18-docker-do-zero-como-usar-e-criar-containers/m03-do-zero-ao-docker-hub/da18-m03-a02-customizando-devcontainer.md) — Docker do Zero: como usar e criar containers rodando Python, 36%
   - fullcycle3: [Integrando com dev container](../cursos/fullcycle/full-cycle-3/f344-admin-catalogo-de-video-codeflix-typescript/m03-preparacao-do-ambiente-de/f344-m03-a04-integrando-com-dev-container.md) — Admin catalogo de vídeo - Codeflix - Typescript (Back-end), 33%
-  - fullcycle3: [Sobre IDE e extensões](../cursos/fullcycle/full-cycle-3/f345-microsservico-api-do-catalogo-com-typescript/m02-preparacao-do-ambiente-de/f345-m02-a01-sobre-ide-e-extensoes.md) — Microsserviço: API do Catálogo com TypeScript ( Back-end ), 33%
+  - fullcycle3: [Sobre IDE e extensões](../cursos/fullcycle/full-cycle-3/f345-microsservico-api-do-catalogo-com-typescript/m02-preparacao-do-ambiente-de/f345-m02-a01-sobre-ide-e-extensoes.md) — Microsserviço: API do Catálogo com TypeScript ( Back-end ), 32%
 - [Ajuste do nome do projeto](../cursos/fullcycle/full-cycle-4/f403-docker-para-desenvolvimento/m06-vscode-e-devcontainer/f403-m06-a06-ajuste-do-nome-do-projeto.md)
   - fullcycle3: [Integração com Docker](../cursos/fullcycle/full-cycle-3/f345-microsservico-api-do-catalogo-com-typescript/m02-preparacao-do-ambiente-de/f345-m02-a03-integracao-com-docker.md) — Microsserviço: API do Catálogo com TypeScript ( Back-end ), 25%
   - fullcycle3: [Buildando images com Docker-compose](../cursos/fullcycle/full-cycle-3/f302-docker/m08-docker-compose/f302-m08-a02-buildando-images-com-docker-compose.md) — Docker, 24%
@@ -514,15 +514,14 @@ Aulas de outros cursos que parecem tratar do mesmo assunto, por semelhança de v
 - [Foward ports](../cursos/fullcycle/full-cycle-4/f403-docker-para-desenvolvimento/m06-vscode-e-devcontainer/f403-m06-a12-foward-ports.md)
   - devopspro: [Docker SDK - Python](../cursos/devopspro/devops-pro-2/dp05-docker-2-0/m29-docker-api-e-docker-sdk/dp05-m29-a05-docker-sdk-python.md) — Docker 2.0, 22%
   - fullcycle3: [Rodando mysql local com docker](../cursos/fullcycle/full-cycle-3/f330-admin-catalogo-de-video-codeflix-java-back/m05-springboot-e-configuracoes/f330-m05-a04-rodando-mysql-local-com-docker.md) — Admin catalogo de vídeo - Codeflix - Java (Back-end), 20%
-  - fullcycle3: [Publicando portas com nginx](../cursos/fullcycle/full-cycle-3/f302-docker/m03-iniciando-com-docker/f302-m03-a03-publicando-portas-com-nginx.md) — Docker, 20%
 - [Fazendo debug](../cursos/fullcycle/full-cycle-4/f403-docker-para-desenvolvimento/m06-vscode-e-devcontainer/f403-m06-a13-fazendo-debug.md)
   - devopspro: [Habilitando o Debug](../cursos/devopspro/devops-pro-2/dp05-docker-2-0/m32-docker-e-nodejs/dp05-m32-a07-habilitando-o-debug.md) — Docker 2.0, 47%
-  - fullcycle3: [Debug com testcontainers](../cursos/fullcycle/full-cycle-3/f345-microsservico-api-do-catalogo-com-typescript/m05-testcontainers/f345-m05-a04-debug-com-testcontainers.md) — Microsserviço: API do Catálogo com TypeScript ( Back-end ), 29%
+  - fullcycle3: [Debug com testcontainers](../cursos/fullcycle/full-cycle-3/f345-microsservico-api-do-catalogo-com-typescript/m05-testcontainers/f345-m05-a04-debug-com-testcontainers.md) — Microsserviço: API do Catálogo com TypeScript ( Back-end ), 30%
   - fullcycle3: [Integração com Dev Container](../cursos/fullcycle/full-cycle-3/f345-microsservico-api-do-catalogo-com-typescript/m02-preparacao-do-ambiente-de/f345-m02-a04-integracao-com-dev-container.md) — Microsserviço: API do Catálogo com TypeScript ( Back-end ), 21%
 - [Github Codespaces](../cursos/fullcycle/full-cycle-4/f403-docker-para-desenvolvimento/m06-vscode-e-devcontainer/f403-m06-a14-github-codespaces.md)
-  - fullcycle3: [Integrando com dev container](../cursos/fullcycle/full-cycle-3/f344-admin-catalogo-de-video-codeflix-typescript/m03-preparacao-do-ambiente-de/f344-m03-a04-integrando-com-dev-container.md) — Admin catalogo de vídeo - Codeflix - Typescript (Back-end), 31%
-  - asimov-dados: [Customizando Devcontainer](../cursos/asimov/analista-de-dados/da18-docker-do-zero-como-usar-e-criar-containers/m03-do-zero-ao-docker-hub/da18-m03-a02-customizando-devcontainer.md) — Docker do Zero: como usar e criar containers rodando Python, 26%
-  - fullcycle3: [Integração com Dev Container](../cursos/fullcycle/full-cycle-3/f345-microsservico-api-do-catalogo-com-typescript/m02-preparacao-do-ambiente-de/f345-m02-a04-integracao-com-dev-container.md) — Microsserviço: API do Catálogo com TypeScript ( Back-end ), 25%
+  - fullcycle3: [Integrando com dev container](../cursos/fullcycle/full-cycle-3/f344-admin-catalogo-de-video-codeflix-typescript/m03-preparacao-do-ambiente-de/f344-m03-a04-integrando-com-dev-container.md) — Admin catalogo de vídeo - Codeflix - Typescript (Back-end), 26%
+  - asimov-dados: [Customizando Devcontainer](../cursos/asimov/analista-de-dados/da18-docker-do-zero-como-usar-e-criar-containers/m03-do-zero-ao-docker-hub/da18-m03-a02-customizando-devcontainer.md) — Docker do Zero: como usar e criar containers rodando Python, 22%
+  - fullcycle3: [Integração com Dev Container](../cursos/fullcycle/full-cycle-3/f345-microsservico-api-do-catalogo-com-typescript/m02-preparacao-do-ambiente-de/f345-m02-a04-integracao-com-dev-container.md) — Microsserviço: API do Catálogo com TypeScript ( Back-end ), 21%
 - [Integracao básica com Docker](../cursos/fullcycle/full-cycle-4/f403-docker-para-desenvolvimento/m07-integracao-com-outras-ide/f403-m07-a01-integracao-basica-com-docker.md)
   - devopspro: [Docker in Docker com DinD](../cursos/devopspro/devops-pro-2/dp05-docker-2-0/m30-docker-in-docker/dp05-m30-a04-docker-in-docker-com-dind.md) — Docker 2.0, 51%
   - fullcycle3: [Instalando Docker](../cursos/fullcycle/full-cycle-3/f302-docker/m01-comecando-do-zero/f302-m01-a02-instalando-docker.md) — Docker, 50%
@@ -536,7 +535,7 @@ Aulas de outros cursos que parecem tratar do mesmo assunto, por semelhança de v
   - devopspro: [Visual Studio Code](../cursos/devopspro/devops-pro-2/dp05-docker-2-0/m02-instalacao-do-docker/dp05-m02-a08-visual-studio-code.md) — Docker 2.0, 49%
   - fullcycle3: [Setup de ferramentas](../cursos/fullcycle/full-cycle-3/f336-admin-catalogo-de-video-codeflix-net-back-end/m01-introducao/f336-m01-a06-setup-de-ferramentas.md) — Admin catalogo de vídeo - Codeflix - .NET (Back-end), 43%
 - [Conclusões](../cursos/fullcycle/full-cycle-4/f403-docker-para-desenvolvimento/m07-integracao-com-outras-ide/f403-m07-a04-conclusoes.md)
-  - devopspro: [Docker in Docker com DinD](../cursos/devopspro/devops-pro-2/dp05-docker-2-0/m30-docker-in-docker/dp05-m30-a04-docker-in-docker-com-dind.md) — Docker 2.0, 33%
+  - devopspro: [Docker in Docker com DinD](../cursos/devopspro/devops-pro-2/dp05-docker-2-0/m30-docker-in-docker/dp05-m30-a04-docker-in-docker-com-dind.md) — Docker 2.0, 34%
   - devopspro: [Como usar a imagem Docker no modo raiz](../cursos/devopspro/devops-pro-2/dp05-docker-2-0/m07-primeiros-passos-com-docker-images/dp05-m07-a09-como-usar-a-imagem-docker-no-modo-raiz.md) — Docker 2.0, 32%
   - devopspro: [Introdução ao Docker Registry](../cursos/devopspro/devops-pro-2/dp05-docker-2-0/m11-docker-registry/dp05-m11-a01-introducao-ao-docker-registry.md) — Docker 2.0, 31%
 
@@ -583,7 +582,7 @@ Aulas de outros cursos que parecem tratar do mesmo assunto, por semelhança de v
   - devopspro: [Arquitetura do Docker mais a fundo](../cursos/devopspro/devops-pro-2/dp05-docker-2-0/m01-introducao-a-containers-e-docker/dp05-m01-a11-arquitetura-do-docker-mais-a-fundo.md) — Docker 2.0, 24%
 - [Docker](../cursos/fullcycle/full-cycle-4/f404-containers-deep-dive/m02-containers-runtime/f404-m02-a06-docker.md)
   - devopspro: [Docker in Docker com DinD](../cursos/devopspro/devops-pro-2/dp05-docker-2-0/m30-docker-in-docker/dp05-m30-a04-docker-in-docker-com-dind.md) — Docker 2.0, 64%
-  - devopspro: [Docker in Docker com o docker.sock](../cursos/devopspro/devops-pro-2/dp05-docker-2-0/m30-docker-in-docker/dp05-m30-a02-docker-in-docker-com-o-docker-sock.md) — Docker 2.0, 57%
+  - devopspro: [Docker in Docker com o docker.sock](../cursos/devopspro/devops-pro-2/dp05-docker-2-0/m30-docker-in-docker/dp05-m30-a02-docker-in-docker-com-o-docker-sock.md) — Docker 2.0, 58%
   - devopspro: [Introdução ao Docker Registry](../cursos/devopspro/devops-pro-2/dp05-docker-2-0/m11-docker-registry/dp05-m11-a01-introducao-ao-docker-registry.md) — Docker 2.0, 56%
 - [Docker vs Docker Inc](../cursos/fullcycle/full-cycle-4/f404-containers-deep-dive/m02-containers-runtime/f404-m02-a07-docker-vs-docker-inc.md)
   - devopspro: [Introdução ao Docker Registry](../cursos/devopspro/devops-pro-2/dp05-docker-2-0/m11-docker-registry/dp05-m11-a01-introducao-ao-docker-registry.md) — Docker 2.0, 47%
@@ -591,7 +590,7 @@ Aulas de outros cursos que parecem tratar do mesmo assunto, por semelhança de v
   - asimov-dados: [O que é o Docker](../cursos/asimov/analista-de-dados/da18-docker-do-zero-como-usar-e-criar-containers/m02-docker/da18-m02-a01-o-que-e-o-docker.md) — Docker do Zero: como usar e criar containers rodando Python, 46%
 - [Rocket rkt](../cursos/fullcycle/full-cycle-4/f404-containers-deep-dive/m02-containers-runtime/f404-m02-a08-rocket-rkt.md)
   - devopspro: [Docker descontinuado, e agora?](../cursos/devopspro/devops-pro-2/dp15-kubernetes/m01-introducao/dp15-m01-a03-docker-descontinuado-e-agora.md) — Kubernetes, 27%
-  - devopspro: [Flexibilidade e Interfaces do Kubernetes](../cursos/devopspro/devops-pro-2/dp06-kubernetes-2-0-aplicacoes/m01-orquestracao-de-containers-e-kubernetes/dp06-m01-a07-flexibilidade-e-interfaces-do-kubernetes.md) — Kubernetes 2.0 - Aplicações, 25%
+  - devopspro: [Flexibilidade e Interfaces do Kubernetes](../cursos/devopspro/devops-pro-2/dp06-kubernetes-2-0-aplicacoes/m01-orquestracao-de-containers-e-kubernetes/dp06-m01-a07-flexibilidade-e-interfaces-do-kubernetes.md) — Kubernetes 2.0 - Aplicações, 24%
   - devopspro: [Arquitetura do Kubernetes](../cursos/devopspro/devops-pro-2/dp15-kubernetes/m01-introducao/dp15-m01-a02-arquitetura-do-kubernetes.md) — Kubernetes, 24%
 - [CRI-O](../cursos/fullcycle/full-cycle-4/f404-containers-deep-dive/m02-containers-runtime/f404-m02-a09-cri-o.md)
   - devopspro: [Docker descontinuado, e agora?](../cursos/devopspro/devops-pro-2/dp15-kubernetes/m01-introducao/dp15-m01-a03-docker-descontinuado-e-agora.md) — Kubernetes, 41%
@@ -649,7 +648,7 @@ Aulas de outros cursos que parecem tratar do mesmo assunto, por semelhança de v
 - [Consideracoes-finais](../cursos/fullcycle/full-cycle-4/f404-containers-deep-dive/m04-sistemas-de-arquivos/f404-m04-a07-consideracoes-finais.md)
   - devopspro: [LxC](../cursos/devopspro/devops-pro-2/dp05-docker-2-0/m01-introducao-a-containers-e-docker/dp05-m01-a07-lxc.md) — Docker 2.0, 28%
   - devopspro-elite: [Dia 01 - O que é Docker e Containers ?](../cursos/devopspro/programa-profissional-de-elite/pe01-eventos/m02-maratona-devops-ia-segunda-edicao/pe01-m02-a02-dia-01-o-que-e-docker-e-containers.md) — Eventos, 24%
-  - asimov-dados: [Ambiente de Execução Reproduzido e Isolado](../cursos/asimov/analista-de-dados/da18-docker-do-zero-como-usar-e-criar-containers/m01-maquinas-virtuais-e-containers/da18-m01-a03-ambiente-de-execucao-reproduzido-e-isolado.md) — Docker do Zero: como usar e criar containers rodando Python, 24%
+  - devopspro: [Formas de criar um Cluster Kubernetes](../cursos/devopspro/devops-pro-2/dp06-kubernetes-2-0-aplicacoes/m01-orquestracao-de-containers-e-kubernetes/dp06-m01-a09-formas-de-criar-um-cluster-kubernetes.md) — Kubernetes 2.0 - Aplicações, 24%
 
 ## Docker para produção
 
@@ -671,7 +670,7 @@ Aulas de outros cursos que parecem tratar do mesmo assunto, por semelhança de v
   - devopspro: [Docker no Windows - Docker Desktop](../cursos/devopspro/devops-pro-2/dp05-docker-2-0/m02-instalacao-do-docker/dp05-m02-a04-docker-no-windows-docker-desktop.md) — Docker 2.0, 43%
 - [Legacy builder](../cursos/fullcycle/full-cycle-4/f405-docker-para-producao/m03-sistema-de-build-do-docker/f405-m03-a01-legacy-builder.md)
   - fullcycle3: [Mover builder para a camada de domínio](../cursos/fullcycle/full-cycle-3/f338-admin-catalogo-de-video-codeflix-php/m24-use-cases-refactor/f338-m24-a08-mover-builder-para-a-camada-de-dominio.md) — Admin catalogo de vídeo - Codeflix - PHP, 34%
-  - fullcycle3: [Melhorar o builder no basevideousecase](../cursos/fullcycle/full-cycle-3/f338-admin-catalogo-de-video-codeflix-php/m26-finalizando-casos-de-uso-do-video/f338-m26-a03-melhorar-o-builder-no-basevideousecase.md) — Admin catalogo de vídeo - Codeflix - PHP, 33%
+  - fullcycle3: [Melhorar o builder no basevideousecase](../cursos/fullcycle/full-cycle-3/f338-admin-catalogo-de-video-codeflix-php/m26-finalizando-casos-de-uso-do-video/f338-m26-a03-melhorar-o-builder-no-basevideousecase.md) — Admin catalogo de vídeo - Codeflix - PHP, 34%
   - fullcycle3: [Mudar visibilidade do addids do builder de vídeos](../cursos/fullcycle/full-cycle-3/f338-admin-catalogo-de-video-codeflix-php/m31-testes-de-integracao-casos-de-uso-videos/f338-m31-a13-mudar-visibilidade-do-addids-do-builder-de-videos.md) — Admin catalogo de vídeo - Codeflix - PHP, 31%
 - [Buildkit](../cursos/fullcycle/full-cycle-4/f405-docker-para-producao/m03-sistema-de-build-do-docker/f405-m03-a02-buildkit.md)
   - devopspro: [Formas de criar uma Imagem Docker](../cursos/devopspro/devops-pro-2/dp05-docker-2-0/m07-primeiros-passos-com-docker-images/dp05-m07-a04-formas-de-criar-uma-imagem-docker.md) — Docker 2.0, 32%
@@ -733,7 +732,7 @@ Aulas de outros cursos que parecem tratar do mesmo assunto, por semelhança de v
   - fullcycle: [Cache de resposta em chamadas de IA](../cursos/fullcycle/engenharia-de-software-com-ia/fc11-arquitetura-na-era-da-ia/m05-cache/fc11-m05-a06-cache-de-resposta-em-chamadas-de-ia.md) — Arquitetura na Era da IA, 52%
   - fullcycle: [Cache em aplicações com IA não é só performance](../cursos/fullcycle/engenharia-de-software-com-ia/fc11-arquitetura-na-era-da-ia/m05-cache/fc11-m05-a02-cache-em-aplicacoes-com-ia-nao-e-so-performance.md) — Arquitetura na Era da IA, 52%
 - [Network mode](../cursos/fullcycle/full-cycle-4/f405-docker-para-producao/m04-recursos-do-buildkit/f405-m04-a07-network-mode.md)
-  - devopspro: [Criação do Docker Network](../cursos/devopspro/devops-pro-2/dp05-docker-2-0/m21-aplicacao-100-no-docker/dp05-m21-a03-criacao-do-docker-network.md) — Docker 2.0, 45%
+  - devopspro: [Criação do Docker Network](../cursos/devopspro/devops-pro-2/dp05-docker-2-0/m21-aplicacao-100-no-docker/dp05-m21-a03-criacao-do-docker-network.md) — Docker 2.0, 46%
   - fullcycle3: [Entendento tipos de Network](../cursos/fullcycle/full-cycle-3/f302-docker/m05-networks/f302-m05-a01-entendento-tipos-de-network.md) — Docker, 43%
   - devopspro: [Componentes do Docker Network](../cursos/devopspro/devops-pro-2/dp05-docker-2-0/m19-network/dp05-m19-a02-componentes-do-docker-network.md) — Docker 2.0, 42%
 - [Docker Bake](../cursos/fullcycle/full-cycle-4/f405-docker-para-producao/m04-recursos-do-buildkit/f405-m04-a08-docker-bake.md)
@@ -758,7 +757,7 @@ Aulas de outros cursos que parecem tratar do mesmo assunto, por semelhança de v
   - devopspro: [Como usar a imagem Docker no modo raiz](../cursos/devopspro/devops-pro-2/dp05-docker-2-0/m07-primeiros-passos-com-docker-images/dp05-m07-a09-como-usar-a-imagem-docker-no-modo-raiz.md) — Docker 2.0, 33%
 - [docker image inspect](../cursos/fullcycle/full-cycle-4/f405-docker-para-producao/m05-otimizacao-de-imagens-docker/f405-m05-a05-docker-image-inspect.md)
   - devopspro: [Como usar a imagem Docker no modo raiz](../cursos/devopspro/devops-pro-2/dp05-docker-2-0/m07-primeiros-passos-com-docker-images/dp05-m07-a09-como-usar-a-imagem-docker-no-modo-raiz.md) — Docker 2.0, 71%
-  - devopspro: [Introdução ao Docker Registry](../cursos/devopspro/devops-pro-2/dp05-docker-2-0/m11-docker-registry/dp05-m11-a01-introducao-ao-docker-registry.md) — Docker 2.0, 67%
+  - devopspro: [Introdução ao Docker Registry](../cursos/devopspro/devops-pro-2/dp05-docker-2-0/m11-docker-registry/dp05-m11-a01-introducao-ao-docker-registry.md) — Docker 2.0, 68%
   - devopspro: [Formas de criar uma Imagem Docker](../cursos/devopspro/devops-pro-2/dp05-docker-2-0/m07-primeiros-passos-com-docker-images/dp05-m07-a04-formas-de-criar-uma-imagem-docker.md) — Docker 2.0, 67%
 - [Debugging com progress plain](../cursos/fullcycle/full-cycle-4/f405-docker-para-producao/m05-otimizacao-de-imagens-docker/f405-m05-a06-debugging-com-progress-plain.md)
   - fullcycle3: [Upload Slice Update Progress](../cursos/fullcycle/full-cycle-3/f332-admin-catalogo-de-video-codeflix-react-js/m07-upload/f332-m07-a07-upload-slice-update-progress.md) — Admin catalogo de vídeo - Codeflix - React.js (Front-end), 35%
@@ -778,7 +777,7 @@ Aulas de outros cursos que parecem tratar do mesmo assunto, por semelhança de v
   - devopspro: [Docker in Docker com DinD](../cursos/devopspro/devops-pro-2/dp05-docker-2-0/m30-docker-in-docker/dp05-m30-a04-docker-in-docker-com-dind.md) — Docker 2.0, 53%
 - [Escolha da imagem base](../cursos/fullcycle/full-cycle-4/f405-docker-para-producao/m05-otimizacao-de-imagens-docker/f405-m05-a10-escolha-da-imagem-base.md)
   - devopspro: [Imagens Distroless Introdução](../cursos/devopspro/devops-pro-2/dp05-docker-2-0/m27-fazendo-um-ambiente-mais-seguro/dp05-m27-a18-imagens-distroless-introducao.md) — Docker 2.0, 34%
-  - fullcycle3: [Criando imagem para produção](../cursos/fullcycle/full-cycle-3/f344-admin-catalogo-de-video-codeflix-typescript/m29-integracao-continua/f344-m29-a04-criando-imagem-para-producao.md) — Admin catalogo de vídeo - Codeflix - Typescript (Back-end), 32%
+  - fullcycle3: [Criando imagem para produção](../cursos/fullcycle/full-cycle-3/f344-admin-catalogo-de-video-codeflix-typescript/m29-integracao-continua/f344-m29-a04-criando-imagem-para-producao.md) — Admin catalogo de vídeo - Codeflix - Typescript (Back-end), 31%
   - devopspro: [Otimizar sempre a sua imagem](../cursos/devopspro/devops-pro-2/dp05-docker-2-0/m13-algumas-boas-praticas-pra-construcao-de/dp05-m13-a03-otimizar-sempre-a-sua-imagem.md) — Docker 2.0, 30%
 - [Multi stage build](../cursos/fullcycle/full-cycle-4/f405-docker-para-producao/m05-otimizacao-de-imagens-docker/f405-m05-a11-multi-stage-build.md)
   - devopspro: [Multistage build na prática](../cursos/devopspro/devops-pro-2/dp05-docker-2-0/m15-multistage-build/dp05-m15-a02-multistage-build-na-pratica.md) — Docker 2.0, 36%
@@ -798,7 +797,7 @@ Aulas de outros cursos que parecem tratar do mesmo assunto, por semelhança de v
   - devopspro: [Importância de se aprender Linux no mercado de hoje](../cursos/devopspro/devops-pro-2/dp03-linux/m01-introducao/dp03-m01-a01-importancia-de-se-aprender-linux-no-mercado-de.md) — Linux, 29%
 - [cgroups](../cursos/fullcycle/full-cycle-4/f405-docker-para-producao/m06-base-de-seguranca-em-containers-e/f405-m06-a04-cgroups.md)
   - asimov-dados: [CGroups – Experimento de Controle de Uso de CPU](../cursos/asimov/analista-de-dados/da18-docker-do-zero-como-usar-e-criar-containers/m01-maquinas-virtuais-e-containers/da18-m01-a05-cgroups-experimento-de-controle-de-uso-de-cpu.md) — Docker do Zero: como usar e criar containers rodando Python, 39%
-  - devopspro: [Gerenciamento de Recurso - Como usar no Docker Compose](../cursos/devopspro/devops-pro-2/dp05-docker-2-0/m25-resiliencia-e-gerenciamento-de-recursos/dp05-m25-a16-gerenciamento-de-recurso-como-usar-no-docker.md) — Docker 2.0, 37%
+  - devopspro: [Gerenciamento de Recurso - Como usar no Docker Compose](../cursos/devopspro/devops-pro-2/dp05-docker-2-0/m25-resiliencia-e-gerenciamento-de-recursos/dp05-m25-a16-gerenciamento-de-recurso-como-usar-no-docker.md) — Docker 2.0, 36%
   - devopspro: [Container sem Docker (chroot, namespaces e cgroups)](../cursos/devopspro/devops-pro-2/dp05-docker-2-0/m01-introducao-a-containers-e-docker/dp05-m01-a06-container-sem-docker-chroot-namespaces-e-cgroups.md) — Docker 2.0, 34%
 - [Fundamentos do gerenciamento dos usuários do linux](../cursos/fullcycle/full-cycle-4/f405-docker-para-producao/m06-base-de-seguranca-em-containers-e/f405-m06-a05-fundamentos-do-gerenciamento-dos-usuarios-do-linux.md)
   - asimov-dados: [Permissões de Arquivos: Usuário e Grupos](../cursos/asimov/analista-de-dados/da16-linux-na-pratica-s-o-mais-utilizado-no/m03-comandos-e-conceitos-intermediarios-do/da16-m03-a01-permissoes-de-arquivos-usuario-e-grupos.md) — Linux na Prática: S.O. mais Utilizado no Mercado, 37%
@@ -855,7 +854,7 @@ Aulas de outros cursos que parecem tratar do mesmo assunto, por semelhança de v
   - devopspro: [Docker Scout - Como adicionar um repositório no Docker Scout](../cursos/devopspro/devops-pro-2/dp05-docker-2-0/m27-fazendo-um-ambiente-mais-seguro/dp05-m27-a04-docker-scout-como-adicionar-um-repositorio-no.md) — Docker 2.0, 75%
   - devopspro: [Docker Scout - Segunda correção da imagem](../cursos/devopspro/devops-pro-2/dp05-docker-2-0/m27-fazendo-um-ambiente-mais-seguro/dp05-m27-a06-docker-scout-segunda-correcao-da-imagem.md) — Docker 2.0, 64%
 - [Como o scanner de vulnerabilidades funciona](../cursos/fullcycle/full-cycle-4/f405-docker-para-producao/m08-docker-scout/f405-m08-a04-como-o-scanner-de-vulnerabilidades-funciona.md)
-  - unipds: [PRIORIZAÇÃO INTELIGENTE DE VULNERABILIDADES (PT-3)](../cursos/unipds/engenharia-de-software-em-ia-aplicada/d06-ferramentas-de-ia-para-devops/m07/d06-m07-a03-priorizacao-inteligente-de-vulnerabilidades-pt-3.md) — Ferramentas de IA para DevOps, 36%
+  - unipds: [PRIORIZAÇÃO INTELIGENTE DE VULNERABILIDADES (PT-3)](../cursos/unipds/engenharia-de-software-em-ia-aplicada/d06-ferramentas-de-ia-para-devops/m07/d06-m07-a03-priorizacao-inteligente-de-vulnerabilidades-pt-3.md) — Ferramentas de IA para DevOps, 35%
   - unipds: [PRIORIZAÇÃO INTELIGENTE DE VULNERABILIDADES (PT-1)](../cursos/unipds/engenharia-de-software-em-ia-aplicada/d06-ferramentas-de-ia-para-devops/m07/d06-m07-a01-priorizacao-inteligente-de-vulnerabilidades-pt-1.md) — Ferramentas de IA para DevOps, 28%
   - devopspro: [Introdução](../cursos/devopspro/devops-pro-2/dp05-docker-2-0/m27-fazendo-um-ambiente-mais-seguro/dp05-m27-a01-introducao.md) — Docker 2.0, 27%
 - [Primeiro contato com as vulnerabilidades usando o Docker Desktop](../cursos/fullcycle/full-cycle-4/f405-docker-para-producao/m08-docker-scout/f405-m08-a05-primeiro-contato-com-as-vulnerabilidades-usando-o.md)
@@ -873,7 +872,7 @@ Aulas de outros cursos que parecem tratar do mesmo assunto, por semelhança de v
 - [Listando vulnerabilidades pelo CLI](../cursos/fullcycle/full-cycle-4/f405-docker-para-producao/m08-docker-scout/f405-m08-a08-listando-vulnerabilidades-pelo-cli.md)
   - unipds: [PRIORIZAÇÃO INTELIGENTE DE VULNERABILIDADES (PT-3)](../cursos/unipds/engenharia-de-software-em-ia-aplicada/d06-ferramentas-de-ia-para-devops/m07/d06-m07-a03-priorizacao-inteligente-de-vulnerabilidades-pt-3.md) — Ferramentas de IA para DevOps, 44%
   - devopspro: [Docker Scout - Verificação Simples de Imagem](../cursos/devopspro/devops-pro-2/dp05-docker-2-0/m27-fazendo-um-ambiente-mais-seguro/dp05-m27-a03-docker-scout-verificacao-simples-de-imagem.md) — Docker 2.0, 38%
-  - devopspro: [Docker Scout - Segunda correção da imagem](../cursos/devopspro/devops-pro-2/dp05-docker-2-0/m27-fazendo-um-ambiente-mais-seguro/dp05-m27-a06-docker-scout-segunda-correcao-da-imagem.md) — Docker 2.0, 38%
+  - devopspro: [Docker Scout - Segunda correção da imagem](../cursos/devopspro/devops-pro-2/dp05-docker-2-0/m27-fazendo-um-ambiente-mais-seguro/dp05-m27-a06-docker-scout-segunda-correcao-da-imagem.md) — Docker 2.0, 37%
 - [Listando vulnerabilidades pelo CLI de forma resumida](../cursos/fullcycle/full-cycle-4/f405-docker-para-producao/m08-docker-scout/f405-m08-a09-listando-vulnerabilidades-pelo-cli-de-forma.md)
   - unipds: [PRIORIZAÇÃO INTELIGENTE DE VULNERABILIDADES (PT-3)](../cursos/unipds/engenharia-de-software-em-ia-aplicada/d06-ferramentas-de-ia-para-devops/m07/d06-m07-a03-priorizacao-inteligente-de-vulnerabilidades-pt-3.md) — Ferramentas de IA para DevOps, 54%
   - unipds: [PRIORIZAÇÃO INTELIGENTE DE VULNERABILIDADES (PT-1)](../cursos/unipds/engenharia-de-software-em-ia-aplicada/d06-ferramentas-de-ia-para-devops/m07/d06-m07-a01-priorizacao-inteligente-de-vulnerabilidades-pt-1.md) — Ferramentas de IA para DevOps, 46%
@@ -891,8 +890,8 @@ Aulas de outros cursos que parecem tratar do mesmo assunto, por semelhança de v
   - unipds: [PRIORIZAÇÃO INTELIGENTE DE VULNERABILIDADES (PT-1)](../cursos/unipds/engenharia-de-software-em-ia-aplicada/d06-ferramentas-de-ia-para-devops/m07/d06-m07-a01-priorizacao-inteligente-de-vulnerabilidades-pt-1.md) — Ferramentas de IA para DevOps, 37%
   - devopspro: [Introdução](../cursos/devopspro/devops-pro-2/dp05-docker-2-0/m27-fazendo-um-ambiente-mais-seguro/dp05-m27-a01-introducao.md) — Docker 2.0, 33%
 - [Policies e health scores](../cursos/fullcycle/full-cycle-4/f405-docker-para-producao/m08-docker-scout/f405-m08-a13-policies-e-health-scores.md)
+  - fullcycle3: [Pontos de decisão e policies](../cursos/fullcycle/full-cycle-3/f320-event-storming-na-pratica/m01-event-storming/f320-m01-a05-pontos-de-decisao-e-policies.md) — Event Storming na Prática, 34%
   - devopspro: [Docker Scout - Políticas](../cursos/devopspro/devops-pro-2/dp05-docker-2-0/m27-fazendo-um-ambiente-mais-seguro/dp05-m27-a08-docker-scout-politicas.md) — Docker 2.0, 34%
-  - fullcycle3: [Pontos de decisão e policies](../cursos/fullcycle/full-cycle-3/f320-event-storming-na-pratica/m01-event-storming/f320-m01-a05-pontos-de-decisao-e-policies.md) — Event Storming na Prática, 33%
   - fullcycle3: [Utilizando Authorization Policies em .net](../cursos/fullcycle/full-cycle-3/f336-admin-catalogo-de-video-codeflix-net-back-end/m22-autenticacao-e-autorizacao-com-keycloak/f336-m22-a06-utilizando-authorization-policies-em-net.md) — Admin catalogo de vídeo - Codeflix - .NET (Back-end), 31%
 - [Introdução a integração contínua](../cursos/fullcycle/full-cycle-4/f405-docker-para-producao/m09-continuos-integration/f405-m09-a01-introducao-a-integracao-continua.md)
   - fullcycle3: [Como faremos a integração contínua](../cursos/fullcycle/full-cycle-3/f344-admin-catalogo-de-video-codeflix-typescript/m29-integracao-continua/f344-m29-a01-como-faremos-a-integracao-continua.md) — Admin catalogo de vídeo - Codeflix - Typescript (Back-end), 39%
@@ -944,7 +943,7 @@ Aulas de outros cursos que parecem tratar do mesmo assunto, por semelhança de v
   - devopspro: [Introdução ao Docker Registry](../cursos/devopspro/devops-pro-2/dp05-docker-2-0/m11-docker-registry/dp05-m11-a01-introducao-ao-docker-registry.md) — Docker 2.0, 40%
 - [Introdução a containers em produção](../cursos/fullcycle/full-cycle-4/f405-docker-para-producao/m10-docker-para-producao/f405-m10-a01-introducao-a-containers-em-producao.md)
   - fullcycle3: [Inicializando docker swarm](../cursos/fullcycle/full-cycle-3/f312-ansible/m03-trabalhando-com-playbooks/f312-m03-a07-inicializando-docker-swarm.md) — Ansible, 31%
-  - devopspro: [Formas de criar um Cluster Kubernetes](../cursos/devopspro/devops-pro-2/dp06-kubernetes-2-0-aplicacoes/m01-orquestracao-de-containers-e-kubernetes/dp06-m01-a09-formas-de-criar-um-cluster-kubernetes.md) — Kubernetes 2.0 - Aplicações, 29%
+  - devopspro: [Formas de criar um Cluster Kubernetes](../cursos/devopspro/devops-pro-2/dp06-kubernetes-2-0-aplicacoes/m01-orquestracao-de-containers-e-kubernetes/dp06-m01-a09-formas-de-criar-um-cluster-kubernetes.md) — Kubernetes 2.0 - Aplicações, 30%
   - devopspro: [Instalação com Docker](../cursos/devopspro/devops-pro-2/dp11-tracing-com-jaeger/m02-instalacao/dp11-m02-a01-instalacao-com-docker.md) — Tracing com Jaeger, 29%
 - [Pontos importantes ao montar o Docker Compose de produção](../cursos/fullcycle/full-cycle-4/f405-docker-para-producao/m10-docker-para-producao/f405-m10-a02-pontos-importantes-ao-montar-o-docker-compose-de.md)
   - devopspro: [Gerenciamento de Recurso - Como usar no Docker Compose](../cursos/devopspro/devops-pro-2/dp05-docker-2-0/m25-resiliencia-e-gerenciamento-de-recursos/dp05-m25-a16-gerenciamento-de-recurso-como-usar-no-docker.md) — Docker 2.0, 55%
@@ -972,7 +971,7 @@ Aulas de outros cursos que parecem tratar do mesmo assunto, por semelhança de v
   - devopspro: [Comandos importantes do Docker Compose](../cursos/devopspro/devops-pro-2/dp05-docker-2-0/m22-docker-compose/dp05-m22-a17-comandos-importantes-do-docker-compose.md) — Docker 2.0, 53%
 - [Arquitetura do Docker Swarm](../cursos/fullcycle/full-cycle-4/f405-docker-para-producao/m10-docker-para-producao/f405-m10-a08-arquitetura-do-docker-swarm.md)
   - fullcycle3: [Inicializando docker swarm](../cursos/fullcycle/full-cycle-3/f312-ansible/m03-trabalhando-com-playbooks/f312-m03-a07-inicializando-docker-swarm.md) — Ansible, 57%
-  - fullcycle3: [Buildando images com Docker-compose](../cursos/fullcycle/full-cycle-3/f302-docker/m08-docker-compose/f302-m08-a02-buildando-images-com-docker-compose.md) — Docker, 43%
+  - fullcycle3: [Buildando images com Docker-compose](../cursos/fullcycle/full-cycle-3/f302-docker/m08-docker-compose/f302-m08-a02-buildando-images-com-docker-compose.md) — Docker, 44%
   - devopspro: [Introdução ao Docker Registry](../cursos/devopspro/devops-pro-2/dp05-docker-2-0/m11-docker-registry/dp05-m11-a01-introducao-ao-docker-registry.md) — Docker 2.0, 43%
 - [Arquitetura do projeto que usaremos com Docker Swarm](../cursos/fullcycle/full-cycle-4/f405-docker-para-producao/m10-docker-para-producao/f405-m10-a09-arquitetura-do-projeto-que-usaremos-com-docker.md)
   - fullcycle3: [Inicializando docker swarm](../cursos/fullcycle/full-cycle-3/f312-ansible/m03-trabalhando-com-playbooks/f312-m03-a07-inicializando-docker-swarm.md) — Ansible, 62%
@@ -981,7 +980,7 @@ Aulas de outros cursos que parecem tratar do mesmo assunto, por semelhança de v
 - [Criando cluster do Docker Swarm](../cursos/fullcycle/full-cycle-4/f405-docker-para-producao/m10-docker-para-producao/f405-m10-a10-criando-cluster-do-docker-swarm.md)
   - fullcycle3: [Inicializando docker swarm](../cursos/fullcycle/full-cycle-3/f312-ansible/m03-trabalhando-com-playbooks/f312-m03-a07-inicializando-docker-swarm.md) — Ansible, 73%
   - devopspro: [Docker in Docker com DinD](../cursos/devopspro/devops-pro-2/dp05-docker-2-0/m30-docker-in-docker/dp05-m30-a04-docker-in-docker-com-dind.md) — Docker 2.0, 49%
-  - devopspro: [Introdução ao Docker Registry](../cursos/devopspro/devops-pro-2/dp05-docker-2-0/m11-docker-registry/dp05-m11-a01-introducao-ao-docker-registry.md) — Docker 2.0, 46%
+  - devopspro: [Introdução ao Docker Registry](../cursos/devopspro/devops-pro-2/dp05-docker-2-0/m11-docker-registry/dp05-m11-a01-introducao-ao-docker-registry.md) — Docker 2.0, 47%
 - [Config e secret do Swarm](../cursos/fullcycle/full-cycle-4/f405-docker-para-producao/m10-docker-para-producao/f405-m10-a11-config-e-secret-do-swarm.md)
   - fullcycle3: [Inicializando docker swarm](../cursos/fullcycle/full-cycle-3/f312-ansible/m03-trabalhando-com-playbooks/f312-m03-a07-inicializando-docker-swarm.md) — Ansible, 50%
   - devopspro: [Secret como Volume](../cursos/devopspro/devops-pro-2/dp06-kubernetes-2-0-aplicacoes/m11-persistencia-de-dados-e-volume/dp06-m11-a20-secret-como-volume.md) — Kubernetes 2.0 - Aplicações, 42%
@@ -992,7 +991,7 @@ Aulas de outros cursos que parecem tratar do mesmo assunto, por semelhança de v
   - fullcycle3: [Buildando images com Docker-compose](../cursos/fullcycle/full-cycle-3/f302-docker/m08-docker-compose/f302-m08-a02-buildando-images-com-docker-compose.md) — Docker, 27%
 - [Entendendo o compose.yaml do Swarm](../cursos/fullcycle/full-cycle-4/f405-docker-para-producao/m10-docker-para-producao/f405-m10-a13-entendendo-o-compose-yaml-do-swarm.md)
   - fullcycle3: [Inicializando docker swarm](../cursos/fullcycle/full-cycle-3/f312-ansible/m03-trabalhando-com-playbooks/f312-m03-a07-inicializando-docker-swarm.md) — Ansible, 49%
-  - fullcycle3: [Fazendo deploy da stack](../cursos/fullcycle/full-cycle-3/f312-ansible/m03-trabalhando-com-playbooks/f312-m03-a09-fazendo-deploy-da-stack.md) — Ansible, 32%
+  - fullcycle3: [Fazendo deploy da stack](../cursos/fullcycle/full-cycle-3/f312-ansible/m03-trabalhando-com-playbooks/f312-m03-a09-fazendo-deploy-da-stack.md) — Ansible, 33%
   - devopspro: [Docker Restart - Docker Compose](../cursos/devopspro/devops-pro-2/dp05-docker-2-0/m25-resiliencia-e-gerenciamento-de-recursos/dp05-m25-a06-docker-restart-docker-compose.md) — Docker 2.0, 32%
 - [Atualização e rollbacks em containers](../cursos/fullcycle/full-cycle-4/f405-docker-para-producao/m10-docker-para-producao/f405-m10-a14-atualizacao-e-rollbacks-em-containers.md)
   - devopspro: [Renomear imagens com Docker Tag](../cursos/devopspro/devops-pro-2/dp05-docker-2-0/m11-docker-registry/dp05-m11-a04-renomear-imagens-com-docker-tag.md) — Docker 2.0, 36%
@@ -1042,8 +1041,8 @@ Aulas de outros cursos que parecem tratar do mesmo assunto, por semelhança de v
   - fullcycle: [Camadas de cache em aplicações com IA](../cursos/fullcycle/engenharia-de-software-com-ia/fc11-arquitetura-na-era-da-ia/m05-cache/fc11-m05-a21-camadas-de-cache-em-aplicacoes-com-ia.md) — Arquitetura na Era da IA, 33%
 - [Não ter padrão no retorno dos dados](../cursos/fullcycle/full-cycle-4/f406-rest-e-niveis-de-maturidade-na-pratica/m03-exemplo-de-uso-freestyle-do-rest/f406-m03-a09-nao-ter-padrao-no-retorno-dos-dados.md)
   - fullcycle3: [Iniciando com Payment](../cursos/fullcycle/full-cycle-3/f323-sistemas-monoliticos/m07-pagamento/f323-m07-a01-iniciando-com-payment.md) — Sistemas monolíticos, 31%
+  - fullcycle3: [Modelando Order e Items](../cursos/fullcycle/full-cycle-3/f319-ddd-modelagem-tatica-e-patterns/m08-repositories/f319-m08-a08-modelando-order-e-items.md) — DDD: Modelagem Tática e Patterns, 26%
   - fullcycle3: [Criando a entidade payment e seus value objects](../cursos/fullcycle/full-cycle-3/f335-microsservico-assinaturas-com-java-back-end/m06-agregado-payment/f335-m06-a01-criando-a-entidade-payment-e-seus-value-objects.md) — Microsserviço: Assinaturas com Java (Back-end), 26%
-  - fullcycle3: [Modelando Order e Items](../cursos/fullcycle/full-cycle-3/f319-ddd-modelagem-tatica-e-patterns/m08-repositories/f319-m08-a08-modelando-order-e-items.md) — DDD: Modelagem Tática e Patterns, 25%
 - [História do Richardson Maturity Model](../cursos/fullcycle/full-cycle-4/f406-rest-e-niveis-de-maturidade-na-pratica/m04-niveis-de-maturidade-de-richardson/f406-m04-a01-historia-do-richardson-maturity-model.md)
   - fullcycle3: [REST e Níveis de Maturidade](../cursos/fullcycle/full-cycle-3/f316-comunicacao-entre-sistemas/m03-rest/f316-m03-a01-rest-e-niveis-de-maturidade.md) — Comunicação entre sistemas, 25%
 - [Level 0 - The Swamp of Pox](../cursos/fullcycle/full-cycle-4/f406-rest-e-niveis-de-maturidade-na-pratica/m04-niveis-de-maturidade-de-richardson/f406-m04-a02-level-0-the-swamp-of-pox.md)
@@ -1069,7 +1068,7 @@ Aulas de outros cursos que parecem tratar do mesmo assunto, por semelhança de v
   - fullcycle3: [Operações básicas do Elastic Search](../cursos/fullcycle/full-cycle-3/f345-microsservico-api-do-catalogo-com-typescript/m04-entidade-e-repositorio-de-categoria/f345-m04-a07-operacoes-basicas-do-elastic-search.md) — Microsserviço: API do Catálogo com TypeScript ( Back-end ), 21%
 - [Verbo PUT e PATCH](../cursos/fullcycle/full-cycle-4/f406-rest-e-niveis-de-maturidade-na-pratica/m06-level-2-http-verbs/f406-m06-a04-verbo-put-e-patch.md)
   - fullcycle3: [Configurar o pestphp no laravel](../cursos/fullcycle/full-cycle-3/f339-microsservico-api-do-catalogo-com-php-back/m08-configurando-framework/f339-m08-a03-configurar-o-pestphp-no-laravel.md) — Microsserviço: API do Catálogo com PHP ( Back-end ), 25%
-  - fullcycle3: [Implementando o endpoint de update](../cursos/fullcycle/full-cycle-3/f336-admin-catalogo-de-video-codeflix-net-back-end/m10-genres-api-interface-adapters/f336-m10-a16-implementando-o-endpoint-de-update.md) — Admin catalogo de vídeo - Codeflix - .NET (Back-end), 20%
+  - fullcycle3: [Implementando o endpoint de update](../cursos/fullcycle/full-cycle-3/f336-admin-catalogo-de-video-codeflix-net-back-end/m10-genres-api-interface-adapters/f336-m10-a16-implementando-o-endpoint-de-update.md) — Admin catalogo de vídeo - Codeflix - .NET (Back-end), 21%
 - [Verbo DELETE](../cursos/fullcycle/full-cycle-4/f406-rest-e-niveis-de-maturidade-na-pratica/m06-level-2-http-verbs/f406-m06-a05-verbo-delete.md)
   - fullcycle3: [Implementando o endpoint de delete](../cursos/fullcycle/full-cycle-3/f336-admin-catalogo-de-video-codeflix-net-back-end/m10-genres-api-interface-adapters/f336-m10-a08-implementando-o-endpoint-de-delete.md) — Admin catalogo de vídeo - Codeflix - .NET (Back-end), 32%
   - fullcycle3: [Testando o NotFound do Delete](../cursos/fullcycle/full-cycle-3/f336-admin-catalogo-de-video-codeflix-net-back-end/m14-castmembers-api-interface-adapters/f336-m14-a08-testando-o-notfound-do-delete.md) — Admin catalogo de vídeo - Codeflix - .NET (Back-end), 28%
@@ -1096,7 +1095,7 @@ Aulas de outros cursos que parecem tratar do mesmo assunto, por semelhança de v
 - [Content negotiation - Content-Type](../cursos/fullcycle/full-cycle-4/f406-rest-e-niveis-de-maturidade-na-pratica/m06-level-2-http-verbs/f406-m06-a13-content-negotiation-content-type.md)
   - fullcycle3: [Implementando o endpoint de store media por tipo](../cursos/fullcycle/full-cycle-3/f330-admin-catalogo-de-video-codeflix-java-back/m29-api-de-video/f330-m29-a17-implementando-o-endpoint-de-store-media-por-tipo.md) — Admin catalogo de vídeo - Codeflix - Java (Back-end), 36%
   - fullcycle3: [Content Negotiation na Pratica](../cursos/fullcycle/full-cycle-3/f316-comunicacao-entre-sistemas/m03-rest/f316-m03-a06-content-negotiation-na-pratica.md) — Comunicação entre sistemas, 34%
-  - fullcycle3: [Method e Content Negotiation](../cursos/fullcycle/full-cycle-3/f316-comunicacao-entre-sistemas/m03-rest/f316-m03-a02-method-e-content-negotiation.md) — Comunicação entre sistemas, 27%
+  - fullcycle3: [Method e Content Negotiation](../cursos/fullcycle/full-cycle-3/f316-comunicacao-entre-sistemas/m03-rest/f316-m03-a02-method-e-content-negotiation.md) — Comunicação entre sistemas, 28%
 - [Content negotiation - Accept](../cursos/fullcycle/full-cycle-4/f406-rest-e-niveis-de-maturidade-na-pratica/m06-level-2-http-verbs/f406-m06-a14-content-negotiation-accept.md)
   - fullcycle3: [Content Negotiation na Pratica](../cursos/fullcycle/full-cycle-3/f316-comunicacao-entre-sistemas/m03-rest/f316-m03-a06-content-negotiation-na-pratica.md) — Comunicação entre sistemas, 30%
   - fullcycle3: [Method e Content Negotiation](../cursos/fullcycle/full-cycle-3/f316-comunicacao-entre-sistemas/m03-rest/f316-m03-a02-method-e-content-negotiation.md) — Comunicação entre sistemas, 25%
@@ -1166,7 +1165,7 @@ Aulas de outros cursos que parecem tratar do mesmo assunto, por semelhança de v
   - fullcycle3: [REST vs gRPC](../cursos/fullcycle/full-cycle-3/f316-comunicacao-entre-sistemas/m05-grpc/f316-m05-a06-rest-vs-grpc.md) — Comunicação entre sistemas, 64%
   - fullcycle3: [Criando servidor gRPC](../cursos/fullcycle/full-cycle-3/f316-comunicacao-entre-sistemas/m05-grpc/f316-m05-a13-criando-servidor-grpc.md) — Comunicação entre sistemas, 62%
 - [O que é o gRPC](../cursos/fullcycle/full-cycle-4/f407-grpc/m02-introducao/f407-m02-a02-o-que-e-o-grpc.md)
-  - fullcycle3: [Iniciando com gRPC](../cursos/fullcycle/full-cycle-3/f316-comunicacao-entre-sistemas/m05-grpc/f316-m05-a01-iniciando-com-grpc.md) — Comunicação entre sistemas, 84%
+  - fullcycle3: [Iniciando com gRPC](../cursos/fullcycle/full-cycle-3/f316-comunicacao-entre-sistemas/m05-grpc/f316-m05-a01-iniciando-com-grpc.md) — Comunicação entre sistemas, 85%
   - fullcycle3: [Criando servidor gRPC](../cursos/fullcycle/full-cycle-3/f316-comunicacao-entre-sistemas/m05-grpc/f316-m05-a13-criando-servidor-grpc.md) — Comunicação entre sistemas, 76%
   - fullcycle3: [REST vs gRPC](../cursos/fullcycle/full-cycle-3/f316-comunicacao-entre-sistemas/m05-grpc/f316-m05-a06-rest-vs-grpc.md) — Comunicação entre sistemas, 68%
 - [Por que utilizar o gRPC?](../cursos/fullcycle/full-cycle-4/f407-grpc/m02-introducao/f407-m02-a03-por-que-utilizar-o-grpc.md)
@@ -1211,8 +1210,8 @@ Aulas de outros cursos que parecem tratar do mesmo assunto, por semelhança de v
   - fullcycle: [Streaming e latência percebida](../cursos/fullcycle/engenharia-de-software-com-ia/fc11-arquitetura-na-era-da-ia/m04-fluxos-de-chamada/fc11-m04-a03-streaming-e-latencia-percebida.md) — Arquitetura na Era da IA, 30%
   - fullcycle: [Exemplificando com streaming](../cursos/fullcycle/engenharia-de-software-com-ia/fc11-arquitetura-na-era-da-ia/m04-fluxos-de-chamada/fc11-m04-a06-exemplificando-com-streaming.md) — Arquitetura na Era da IA, 25%
 - [Server Streaming - Parte 2](../cursos/fullcycle/full-cycle-4/f407-grpc/m04-modelos-de-comunicacao/f407-m04-a06-server-streaming-parte-2.md)
-  - fullcycle: [Streaming e latência percebida](../cursos/fullcycle/engenharia-de-software-com-ia/fc11-arquitetura-na-era-da-ia/m04-fluxos-de-chamada/fc11-m04-a03-streaming-e-latencia-percebida.md) — Arquitetura na Era da IA, 28%
-  - fullcycle: [Exemplificando com streaming](../cursos/fullcycle/engenharia-de-software-com-ia/fc11-arquitetura-na-era-da-ia/m04-fluxos-de-chamada/fc11-m04-a06-exemplificando-com-streaming.md) — Arquitetura na Era da IA, 23%
+  - fullcycle: [Streaming e latência percebida](../cursos/fullcycle/engenharia-de-software-com-ia/fc11-arquitetura-na-era-da-ia/m04-fluxos-de-chamada/fc11-m04-a03-streaming-e-latencia-percebida.md) — Arquitetura na Era da IA, 27%
+  - fullcycle: [Exemplificando com streaming](../cursos/fullcycle/engenharia-de-software-com-ia/fc11-arquitetura-na-era-da-ia/m04-fluxos-de-chamada/fc11-m04-a06-exemplificando-com-streaming.md) — Arquitetura na Era da IA, 22%
   - fullcycle3: [Formatos de comunicação](../cursos/fullcycle/full-cycle-3/f316-comunicacao-entre-sistemas/m05-grpc/f316-m05-a05-formatos-de-comunicacao.md) — Comunicação entre sistemas, 20%
 - [Client Streaming - Parte 2](../cursos/fullcycle/full-cycle-4/f407-grpc/m04-modelos-de-comunicacao/f407-m04-a08-client-streaming-parte-2.md)
   - fullcycle: [Streaming e latência percebida](../cursos/fullcycle/engenharia-de-software-com-ia/fc11-arquitetura-na-era-da-ia/m04-fluxos-de-chamada/fc11-m04-a03-streaming-e-latencia-percebida.md) — Arquitetura na Era da IA, 31%
@@ -1227,7 +1226,7 @@ Aulas de outros cursos que parecem tratar do mesmo assunto, por semelhança de v
   - fullcycle: [Exemplificando com streaming](../cursos/fullcycle/engenharia-de-software-com-ia/fc11-arquitetura-na-era-da-ia/m04-fluxos-de-chamada/fc11-m04-a06-exemplificando-com-streaming.md) — Arquitetura na Era da IA, 31%
   - fullcycle3: [Trabalhando com streams bidirecionais](../cursos/fullcycle/full-cycle-3/f316-comunicacao-entre-sistemas/m05-grpc/f316-m05-a19-trabalhando-com-streams-bidirecionais.md) — Comunicação entre sistemas, 27%
 - [Introdução](../cursos/fullcycle/full-cycle-4/f407-grpc/m05-tratativas-de-erros/f407-m05-a01-introducao.md)
-  - fullcycle3: [REST vs gRPC](../cursos/fullcycle/full-cycle-3/f316-comunicacao-entre-sistemas/m05-grpc/f316-m05-a06-rest-vs-grpc.md) — Comunicação entre sistemas, 41%
+  - fullcycle3: [REST vs gRPC](../cursos/fullcycle/full-cycle-3/f316-comunicacao-entre-sistemas/m05-grpc/f316-m05-a06-rest-vs-grpc.md) — Comunicação entre sistemas, 40%
   - fullcycle3: [Iniciando com gRPC](../cursos/fullcycle/full-cycle-3/f316-comunicacao-entre-sistemas/m05-grpc/f316-m05-a01-iniciando-com-grpc.md) — Comunicação entre sistemas, 40%
   - fullcycle3: [Criando servidor gRPC](../cursos/fullcycle/full-cycle-3/f316-comunicacao-entre-sistemas/m05-grpc/f316-m05-a13-criando-servidor-grpc.md) — Comunicação entre sistemas, 39%
 - [Standard Error Model vs Rich Error Model](../cursos/fullcycle/full-cycle-4/f407-grpc/m05-tratativas-de-erros/f407-m05-a02-standard-error-model-vs-rich-error-model.md)
@@ -1241,7 +1240,7 @@ Aulas de outros cursos que parecem tratar do mesmo assunto, por semelhança de v
 - [Tratativa de Erros - Server Side](../cursos/fullcycle/full-cycle-4/f407-grpc/m05-tratativas-de-erros/f407-m05-a04-tratativa-de-erros-server-side.md)
   - fullcycle3: [Iniciando com gRPC](../cursos/fullcycle/full-cycle-3/f316-comunicacao-entre-sistemas/m05-grpc/f316-m05-a01-iniciando-com-grpc.md) — Comunicação entre sistemas, 21%
 - [Tratativa de Erros - Client Side](../cursos/fullcycle/full-cycle-4/f407-grpc/m05-tratativas-de-erros/f407-m05-a05-tratativa-de-erros-client-side.md)
-  - fullcycle3: [Iniciando com gRPC](../cursos/fullcycle/full-cycle-3/f316-comunicacao-entre-sistemas/m05-grpc/f316-m05-a01-iniciando-com-grpc.md) — Comunicação entre sistemas, 32%
+  - fullcycle3: [Iniciando com gRPC](../cursos/fullcycle/full-cycle-3/f316-comunicacao-entre-sistemas/m05-grpc/f316-m05-a01-iniciando-com-grpc.md) — Comunicação entre sistemas, 31%
   - fullcycle3: [Criando servidor gRPC](../cursos/fullcycle/full-cycle-3/f316-comunicacao-entre-sistemas/m05-grpc/f316-m05-a13-criando-servidor-grpc.md) — Comunicação entre sistemas, 31%
   - fullcycle3: [Formatos de comunicação](../cursos/fullcycle/full-cycle-3/f316-comunicacao-entre-sistemas/m05-grpc/f316-m05-a05-formatos-de-comunicacao.md) — Comunicação entre sistemas, 28%
 - [Introdução](../cursos/fullcycle/full-cycle-4/f407-grpc/m06-retries/f407-m06-a01-introducao.md)
@@ -1251,7 +1250,7 @@ Aulas de outros cursos que parecem tratar do mesmo assunto, por semelhança de v
 - [Transparent Retry](../cursos/fullcycle/full-cycle-4/f407-grpc/m06-retries/f407-m06-a02-transparent-retry.md)
   - fullcycle3: [Iniciando com gRPC](../cursos/fullcycle/full-cycle-3/f316-comunicacao-entre-sistemas/m05-grpc/f316-m05-a01-iniciando-com-grpc.md) — Comunicação entre sistemas, 33%
   - fullcycle3: [Estrategia de retry para HttpClients](../cursos/fullcycle/full-cycle-3/f337-microsservico-api-do-catalogo-com-net-back/m13-cdc-agregado-de-genero/f337-m13-a14-estrategia-de-retry-para-httpclients.md) — Microsserviço: API do Catálogo com .Net ( Back-end ), 33%
-  - fullcycle3: [Criando servidor gRPC](../cursos/fullcycle/full-cycle-3/f316-comunicacao-entre-sistemas/m05-grpc/f316-m05-a13-criando-servidor-grpc.md) — Comunicação entre sistemas, 31%
+  - fullcycle3: [Criando servidor gRPC](../cursos/fullcycle/full-cycle-3/f316-comunicacao-entre-sistemas/m05-grpc/f316-m05-a13-criando-servidor-grpc.md) — Comunicação entre sistemas, 30%
 - [Politica de Retry](../cursos/fullcycle/full-cycle-4/f407-grpc/m06-retries/f407-m06-a03-politica-de-retry.md)
   - fullcycle3: [Estrategia de retry para HttpClients](../cursos/fullcycle/full-cycle-3/f337-microsservico-api-do-catalogo-com-net-back/m13-cdc-agregado-de-genero/f337-m13-a14-estrategia-de-retry-para-httpclients.md) — Microsserviço: API do Catálogo com .Net ( Back-end ), 37%
   - fullcycle3: [Retry](../cursos/fullcycle/full-cycle-3/f324-arquitetura-baseada-em-microsservicos/m04-resiliencia/f324-m04-a10-retry.md) — Arquitetura baseada em microsserviços, 34%
@@ -1340,33 +1339,35 @@ Aulas de outros cursos que parecem tratar do mesmo assunto, por semelhança de v
   - fullcycle3: [Executando prometheus pela primeira vez](../cursos/fullcycle/full-cycle-3/f309-observabilidade/m03-prometheus/f309-m03-a12-executando-prometheus-pela-primeira-vez.md) — Observabilidade, 49%
   - devopspro-elite: [Dia 02 - Grafana](../cursos/devopspro/programa-profissional-de-elite/pe01-eventos/m02-maratona-devops-ia-segunda-edicao/pe01-m02-a23-dia-02-grafana.md) — Eventos, 44%
   - devopspro: [Instalação do Grafana com Docker Compose](../cursos/devopspro/devops-pro-2/dp21-prometheus-grafana/m05-grafana-visualizacao-e-dashboards/dp21-m05-a03-instalacao-do-grafana-com-docker-compose.md) — Prometheus & Grafana, 43%
+- [Introdução ao balanceamento de carga](../cursos/fullcycle/full-cycle-4/f408-api-gateway/m03-balanceamento-de-carga/f408-m03-a01-introducao-ao-balanceamento-de-carga.md)
+  - fullcycle3: [Stick session e consistent hash](../cursos/fullcycle/full-cycle-3/f306-service-mesh-com-istio/m04-gerenciamento-de-trafego/f306-m04-a09-stick-session-e-consistent-hash.md) — Service Mesh com Istio, 21%
 - [Alta disponibilidade](../cursos/fullcycle/full-cycle-4/f408-api-gateway/m03-balanceamento-de-carga/f408-m03-a03-alta-disponibilidade.md)
   - devopspro: [Zona de Disponibilidade](../cursos/devopspro/devops-pro-2/dp14-devops-na-aws/m02-introducao-a-aws/dp14-m02-a03-zona-de-disponibilidade.md) — DevOps na AWS, 35%
   - fullcycle3: [Zona disponibilidade](../cursos/fullcycle/full-cycle-3/f314-deploy-nas-cloud-providers-codeflix/m03-aws/f314-m03-a03-zona-disponibilidade.md) — Deploy nas Cloud Providers - Codeflix, 31%
   - devopspro: [Kubernetes Simples vs Alta disponibilidade](../cursos/devopspro/devops-pro-2/dp16-kubernetes-2-0-administracao/m01-introducao/dp16-m01-a03-kubernetes-simples-vs-alta-disponibilidade.md) — Kubernetes 2.0 - Administração, 31%
 - [Algoritmos de balanceamento](../cursos/fullcycle/full-cycle-4/f408-api-gateway/m03-balanceamento-de-carga/f408-m03-a04-algoritmos-de-balanceamento.md)
-  - asimov: [Estrutura dos algoritmos](../cursos/asimov/engenheiro-de-agentes-de-ia/as20-introducao-a-logica-de-programacao/m02-logica-de-programacao/as20-m02-a04-estrutura-dos-algoritmos.md) — Introdução à Lógica de Programação, 23%
+  - asimov: [Estrutura dos algoritmos](../cursos/asimov/engenheiro-de-agentes-de-ia/as20-introducao-a-logica-de-programacao/m02-logica-de-programacao/as20-m02-a04-estrutura-dos-algoritmos.md) — Introdução à Lógica de Programação, 22%
 - [Criação de load balancers](../cursos/fullcycle/full-cycle-4/f408-api-gateway/m03-balanceamento-de-carga/f408-m03-a05-criacao-de-load-balancers.md)
-  - fullcycle3: [Criando o service Load Balancer](../cursos/fullcycle/full-cycle-3/f314-deploy-nas-cloud-providers-codeflix/m04-criando-manifestos-e-deploy-no-aws-eks/f314-m04-a12-criando-o-service-load-balancer.md) — Deploy nas Cloud Providers - Codeflix, 32%
+  - fullcycle3: [Criando o service Load Balancer](../cursos/fullcycle/full-cycle-3/f314-deploy-nas-cloud-providers-codeflix/m04-criando-manifestos-e-deploy-no-aws-eks/f314-m04-a12-criando-o-service-load-balancer.md) — Deploy nas Cloud Providers - Codeflix, 33%
   - fullcycle3: [Tipos de load balancer](../cursos/fullcycle/full-cycle-3/f306-service-mesh-com-istio/m04-gerenciamento-de-trafego/f306-m04-a08-tipos-de-load-balancer.md) — Service Mesh com Istio, 30%
   - fullcycle3: [Estratégias de Load Balancing](../cursos/fullcycle/full-cycle-3/f314-deploy-nas-cloud-providers-codeflix/m04-criando-manifestos-e-deploy-no-aws-eks/f314-m04-a10-estrategias-de-load-balancing.md) — Deploy nas Cloud Providers - Codeflix, 25%
 - [Demonstração](../cursos/fullcycle/full-cycle-4/f408-api-gateway/m03-balanceamento-de-carga/f408-m03-a06-demonstracao.md)
   - devopspro: [Internet gateway nat](../cursos/devopspro/devops-pro-2/dp14-devops-na-aws/m07-laboratorio-handson-01/dp14-m07-a04-internet-gateway-nat.md) — DevOps na AWS, 32%
+  - fullcycle3: [NAT gateway](../cursos/fullcycle/full-cycle-3/f314-deploy-nas-cloud-providers-codeflix/m03-aws/f314-m03-a19-nat-gateway.md) — Deploy nas Cloud Providers - Codeflix, 28%
   - devopspro: [Nat Gateway](../cursos/devopspro/devops-pro-2/dp14-devops-na-aws/m06-vpc-e-redes/dp14-m06-a11-nat-gateway.md) — DevOps na AWS, 28%
-  - fullcycle3: [NAT gateway](../cursos/fullcycle/full-cycle-3/f314-deploy-nas-cloud-providers-codeflix/m03-aws/f314-m03-a19-nat-gateway.md) — Deploy nas Cloud Providers - Codeflix, 27%
 - [Tipos de balanceadores](../cursos/fullcycle/full-cycle-4/f408-api-gateway/m03-balanceamento-de-carga/f408-m03-a07-tipos-de-balanceadores.md)
   - fullcycle3: [Estratégias de Load Balancing](../cursos/fullcycle/full-cycle-3/f314-deploy-nas-cloud-providers-codeflix/m04-criando-manifestos-e-deploy-no-aws-eks/f314-m04-a10-estrategias-de-load-balancing.md) — Deploy nas Cloud Providers - Codeflix, 25%
-  - fullcycle3: [Criando o service Load Balancer](../cursos/fullcycle/full-cycle-3/f314-deploy-nas-cloud-providers-codeflix/m04-criando-manifestos-e-deploy-no-aws-eks/f314-m04-a12-criando-o-service-load-balancer.md) — Deploy nas Cloud Providers - Codeflix, 20%
+  - fullcycle3: [Criando o service Load Balancer](../cursos/fullcycle/full-cycle-3/f314-deploy-nas-cloud-providers-codeflix/m04-criando-manifestos-e-deploy-no-aws-eks/f314-m04-a12-criando-o-service-load-balancer.md) — Deploy nas Cloud Providers - Codeflix, 21%
 - [Hands-on de tipos de balanceadores Pt.1](../cursos/fullcycle/full-cycle-4/f408-api-gateway/m03-balanceamento-de-carga/f408-m03-a08-hands-on-de-tipos-de-balanceadores-pt-1.md)
   - fullcycle3: [Criando o service Load Balancer](../cursos/fullcycle/full-cycle-3/f314-deploy-nas-cloud-providers-codeflix/m04-criando-manifestos-e-deploy-no-aws-eks/f314-m04-a12-criando-o-service-load-balancer.md) — Deploy nas Cloud Providers - Codeflix, 34%
   - fullcycle3: [Estratégias de Load Balancing](../cursos/fullcycle/full-cycle-3/f314-deploy-nas-cloud-providers-codeflix/m04-criando-manifestos-e-deploy-no-aws-eks/f314-m04-a10-estrategias-de-load-balancing.md) — Deploy nas Cloud Providers - Codeflix, 25%
   - fullcycle3: [Tipos de load balancer](../cursos/fullcycle/full-cycle-3/f306-service-mesh-com-istio/m04-gerenciamento-de-trafego/f306-m04-a08-tipos-de-load-balancer.md) — Service Mesh com Istio, 22%
 - [Hands-on de tipos de balanceadores Pt.2](../cursos/fullcycle/full-cycle-4/f408-api-gateway/m03-balanceamento-de-carga/f408-m03-a09-hands-on-de-tipos-de-balanceadores-pt-2.md)
-  - fullcycle3: [Criando o service Load Balancer](../cursos/fullcycle/full-cycle-3/f314-deploy-nas-cloud-providers-codeflix/m04-criando-manifestos-e-deploy-no-aws-eks/f314-m04-a12-criando-o-service-load-balancer.md) — Deploy nas Cloud Providers - Codeflix, 38%
+  - fullcycle3: [Criando o service Load Balancer](../cursos/fullcycle/full-cycle-3/f314-deploy-nas-cloud-providers-codeflix/m04-criando-manifestos-e-deploy-no-aws-eks/f314-m04-a12-criando-o-service-load-balancer.md) — Deploy nas Cloud Providers - Codeflix, 39%
   - fullcycle3: [Tipos de load balancer](../cursos/fullcycle/full-cycle-3/f306-service-mesh-com-istio/m04-gerenciamento-de-trafego/f306-m04-a08-tipos-de-load-balancer.md) — Service Mesh com Istio, 30%
   - fullcycle3: [Trabalhando com LoadBalancer](../cursos/fullcycle/full-cycle-3/f305-kubernetes/m04-services/f305-m04-a06-trabalhando-com-loadbalancer.md) — Kubernetes, 24%
 - [Hands-on de tipos de balanceadores Pt.3](../cursos/fullcycle/full-cycle-4/f408-api-gateway/m03-balanceamento-de-carga/f408-m03-a10-hands-on-de-tipos-de-balanceadores-pt-3.md)
-  - fullcycle3: [Criando o service Load Balancer](../cursos/fullcycle/full-cycle-3/f314-deploy-nas-cloud-providers-codeflix/m04-criando-manifestos-e-deploy-no-aws-eks/f314-m04-a12-criando-o-service-load-balancer.md) — Deploy nas Cloud Providers - Codeflix, 38%
+  - fullcycle3: [Criando o service Load Balancer](../cursos/fullcycle/full-cycle-3/f314-deploy-nas-cloud-providers-codeflix/m04-criando-manifestos-e-deploy-no-aws-eks/f314-m04-a12-criando-o-service-load-balancer.md) — Deploy nas Cloud Providers - Codeflix, 39%
   - fullcycle3: [Tipos de load balancer](../cursos/fullcycle/full-cycle-3/f306-service-mesh-com-istio/m04-gerenciamento-de-trafego/f306-m04-a08-tipos-de-load-balancer.md) — Service Mesh com Istio, 30%
   - fullcycle3: [Trabalhando com LoadBalancer](../cursos/fullcycle/full-cycle-3/f305-kubernetes/m04-services/f305-m04-a06-trabalhando-com-loadbalancer.md) — Kubernetes, 24%
 - [Smart Routing](../cursos/fullcycle/full-cycle-4/f408-api-gateway/m04-smart-routing-e-seguranca/f408-m04-a01-smart-routing.md)
@@ -1378,7 +1379,7 @@ Aulas de outros cursos que parecem tratar do mesmo assunto, por semelhança de v
 - [Deletando componentes](../cursos/fullcycle/full-cycle-4/f408-api-gateway/m04-smart-routing-e-seguranca/f408-m04-a03-deletando-componentes.md)
   - devopspro: [Região](../cursos/devopspro/devops-pro-2/dp14-devops-na-aws/m02-introducao-a-aws/dp14-m02-a02-regiao.md) — DevOps na AWS, 24%
   - fullcycle3: [Região](../cursos/fullcycle/full-cycle-3/f314-deploy-nas-cloud-providers-codeflix/m03-aws/f314-m03-a02-regiao.md) — Deploy nas Cloud Providers - Codeflix, 23%
-  - fullcycle3: [Criando o service Load Balancer](../cursos/fullcycle/full-cycle-3/f314-deploy-nas-cloud-providers-codeflix/m04-criando-manifestos-e-deploy-no-aws-eks/f314-m04-a12-criando-o-service-load-balancer.md) — Deploy nas Cloud Providers - Codeflix, 22%
+  - fullcycle3: [Criando o service Load Balancer](../cursos/fullcycle/full-cycle-3/f314-deploy-nas-cloud-providers-codeflix/m04-criando-manifestos-e-deploy-no-aws-eks/f314-m04-a12-criando-o-service-load-balancer.md) — Deploy nas Cloud Providers - Codeflix, 23%
 - [Zero trust](../cursos/fullcycle/full-cycle-4/f408-api-gateway/m04-smart-routing-e-seguranca/f408-m04-a06-zero-trust.md)
   - fullcycle: [Superfícies de ataque e trust boundaries em aplicações com IA](../cursos/fullcycle/engenharia-de-software-com-ia/fc11-arquitetura-na-era-da-ia/m09-seguranca/fc11-m09-a02-superficies-de-ataque-e-trust-boundaries-em.md) — Arquitetura na Era da IA, 52%
   - fullcycle3: [Adicionando outro email na chave](../cursos/fullcycle/full-cycle-3/f303-padroes-e-tecnicas-avancadas-com-git-e-github/m03-assinatura-de-commits/f303-m03-a03-adicionando-outro-email-na-chave.md) — Padrões e técnicas avançadas com Git e Github, 22%
@@ -1395,7 +1396,7 @@ Aulas de outros cursos que parecem tratar do mesmo assunto, por semelhança de v
   - fullcycle3: [Modelos deployment kong kubernetes](../cursos/fullcycle/full-cycle-3/f308-api-gateway-com-kong-e-kubernetes/m01-conceitos-basicos/f308-m01-a03-modelos-deployment-kong-kubernetes.md) — API Gateway com Kong e Kubernetes, 27%
   - fullcycle3: [Kubernetes ingress kong](../cursos/fullcycle/full-cycle-3/f308-api-gateway-com-kong-e-kubernetes/m01-conceitos-basicos/f308-m01-a02-kubernetes-ingress-kong.md) — API Gateway com Kong e Kubernetes, 27%
 - [Desprovisionamento](../cursos/fullcycle/full-cycle-4/f408-api-gateway/m04-smart-routing-e-seguranca/f408-m04-a10-desprovisionamento.md)
-  - fullcycle3: [Criando o service Load Balancer](../cursos/fullcycle/full-cycle-3/f314-deploy-nas-cloud-providers-codeflix/m04-criando-manifestos-e-deploy-no-aws-eks/f314-m04-a12-criando-o-service-load-balancer.md) — Deploy nas Cloud Providers - Codeflix, 49%
+  - fullcycle3: [Criando o service Load Balancer](../cursos/fullcycle/full-cycle-3/f314-deploy-nas-cloud-providers-codeflix/m04-criando-manifestos-e-deploy-no-aws-eks/f314-m04-a12-criando-o-service-load-balancer.md) — Deploy nas Cloud Providers - Codeflix, 50%
   - fullcycle3: [Estratégias de Load Balancing](../cursos/fullcycle/full-cycle-3/f314-deploy-nas-cloud-providers-codeflix/m04-criando-manifestos-e-deploy-no-aws-eks/f314-m04-a10-estrategias-de-load-balancing.md) — Deploy nas Cloud Providers - Codeflix, 37%
   - fullcycle3: [Tipos de load balancer](../cursos/fullcycle/full-cycle-3/f306-service-mesh-com-istio/m04-gerenciamento-de-trafego/f306-m04-a08-tipos-de-load-balancer.md) — Service Mesh com Istio, 34%
 - [Kind](../cursos/fullcycle/full-cycle-4/f408-api-gateway/m05-kind-rate-limiting-e-hands-on/f408-m05-a01-kind.md)
@@ -1415,7 +1416,7 @@ Aulas de outros cursos que parecem tratar do mesmo assunto, por semelhança de v
   - fullcycle3: [Subnets](../cursos/fullcycle/full-cycle-3/f314-deploy-nas-cloud-providers-codeflix/m03-aws/f314-m03-a14-subnets.md) — Deploy nas Cloud Providers - Codeflix, 34%
   - devopspro: [Criação da Rede para o EKS](../cursos/devopspro/devops-pro-2/dp14-devops-na-aws/m12-elastic-kubernetes-service/dp14-m12-a06-criacao-da-rede-para-o-eks.md) — DevOps na AWS, 34%
 - [Hands on - Load balancer DNS](../cursos/fullcycle/full-cycle-4/f408-api-gateway/m05-kind-rate-limiting-e-hands-on/f408-m05-a07-hands-on-load-balancer-dns.md)
-  - fullcycle3: [Criando o service Load Balancer](../cursos/fullcycle/full-cycle-3/f314-deploy-nas-cloud-providers-codeflix/m04-criando-manifestos-e-deploy-no-aws-eks/f314-m04-a12-criando-o-service-load-balancer.md) — Deploy nas Cloud Providers - Codeflix, 67%
+  - fullcycle3: [Criando o service Load Balancer](../cursos/fullcycle/full-cycle-3/f314-deploy-nas-cloud-providers-codeflix/m04-criando-manifestos-e-deploy-no-aws-eks/f314-m04-a12-criando-o-service-load-balancer.md) — Deploy nas Cloud Providers - Codeflix, 68%
   - fullcycle3: [Estratégias de Load Balancing](../cursos/fullcycle/full-cycle-3/f314-deploy-nas-cloud-providers-codeflix/m04-criando-manifestos-e-deploy-no-aws-eks/f314-m04-a10-estrategias-de-load-balancing.md) — Deploy nas Cloud Providers - Codeflix, 48%
   - fullcycle3: [Tipos de load balancer](../cursos/fullcycle/full-cycle-3/f306-service-mesh-com-istio/m04-gerenciamento-de-trafego/f306-m04-a08-tipos-de-load-balancer.md) — Service Mesh com Istio, 46%
 - [Rate Limit](../cursos/fullcycle/full-cycle-4/f408-api-gateway/m05-kind-rate-limiting-e-hands-on/f408-m05-a08-rate-limit.md)
@@ -1423,7 +1424,7 @@ Aulas de outros cursos que parecem tratar do mesmo assunto, por semelhança de v
   - fullcycle3: [Crd plugins](../cursos/fullcycle/full-cycle-3/f308-api-gateway-com-kong-e-kubernetes/m03-kong-kubernetes/f308-m03-a01-crd-plugins.md) — API Gateway com Kong e Kubernetes, 51%
   - unipds: [CONTROLANDO ACESSO POR TOKENS COM RATE LIMITING](../cursos/unipds/engenharia-de-software-em-ia-aplicada/d03-model-context-protocol-mcp/m06/d03-m06-a04-controlando-acesso-por-tokens-com-rate-limiting.md) — Model Context Protocol (MCP), 45%
 - [Rate Limit distribuído](../cursos/fullcycle/full-cycle-4/f408-api-gateway/m05-kind-rate-limiting-e-hands-on/f408-m05-a09-rate-limit-distribuido.md)
-  - fullcycle3: [Rate limit](../cursos/fullcycle/full-cycle-3/f315-fundamentos-da-arquitetura-de-software/m05-resiliencia/f315-m05-a04-rate-limit.md) — Fundamentos da arquitetura de software, 44%
+  - fullcycle3: [Rate limit](../cursos/fullcycle/full-cycle-3/f315-fundamentos-da-arquitetura-de-software/m05-resiliencia/f315-m05-a04-rate-limit.md) — Fundamentos da arquitetura de software, 45%
   - fullcycle3: [Crd plugins](../cursos/fullcycle/full-cycle-3/f308-api-gateway-com-kong-e-kubernetes/m03-kong-kubernetes/f308-m03-a01-crd-plugins.md) — API Gateway com Kong e Kubernetes, 43%
   - fullcycle3: [Rate limiting ip](../cursos/fullcycle/full-cycle-3/f307-api-gateway/m03-kong-api-gateway/f307-m03-a10-rate-limiting-ip.md) — API Gateway, 37%
 - [Proxy Cache](../cursos/fullcycle/full-cycle-4/f408-api-gateway/m05-kind-rate-limiting-e-hands-on/f408-m05-a10-proxy-cache.md)
@@ -1501,14 +1502,15 @@ Aulas de outros cursos que parecem tratar do mesmo assunto, por semelhança de v
   - fullcycle3: [Introdução ao GraphQL](../cursos/fullcycle/full-cycle-3/f316-comunicacao-entre-sistemas/m04-graphql/f316-m04-a02-introducao-ao-graphql.md) — Comunicação entre sistemas, 25%
 - [Paginação e filtragem](../cursos/fullcycle/full-cycle-4/f409-design-de-api-s/m04-design-patterns-e-otimizacoes-em-apis/f409-m04-a05-paginacao-e-filtragem.md)
   - fullcycle3: [Explicação do método de busca do repositório de Genre](../cursos/fullcycle/full-cycle-3/f344-admin-catalogo-de-video-codeflix-typescript/m16-genre-repositorio/f344-m16-a09-explicacao-do-metodo-de-busca-do-repositorio-de.md) — Admin catalogo de vídeo - Codeflix - Typescript (Back-end), 21%
-  - devopspro: [Limit Range - Definindo valor padrão](../cursos/devopspro/devops-pro-2/dp06-kubernetes-2-0-aplicacoes/m10-gerenciamento-de-ambiente-e-recurso/dp06-m10-a19-limit-range-definindo-valor-padrao.md) — Kubernetes 2.0 - Aplicações, 20%
+  - devopspro: [Limit Range - Definindo valor padrão](../cursos/devopspro/devops-pro-2/dp06-kubernetes-2-0-aplicacoes/m10-gerenciamento-de-ambiente-e-recurso/dp06-m10-a19-limit-range-definindo-valor-padrao.md) — Kubernetes 2.0 - Aplicações, 21%
 - [Domain-Driven Design (DDD) em APIs](../cursos/fullcycle/full-cycle-4/f409-design-de-api-s/m05-topicos-sobre-design-de-api/f409-m05-a03-domain-driven-design-ddd-em-apis.md)
   - asimov-dados: [Introdução ao curso – APIs para iniciantes](../cursos/asimov/analista-de-dados/da15-apis-para-iniciantes-http-requests-e-apis/m01-como-a-internet-funciona/da15-m01-a01-introducao-ao-curso-apis-para-iniciantes.md) — APIs para iniciantes - HTTP, Requests e APIs com Python, 24%
   - fullcycle3: [Revisitando conceitos do DDD](../cursos/fullcycle/full-cycle-3/f335-microsservico-assinaturas-com-java-back-end/m03-agregado-account/f335-m03-a01-revisitando-conceitos-do-ddd.md) — Microsserviço: Assinaturas com Java (Back-end), 24%
   - fullcycle3: [Implementando as classes do DDD](../cursos/fullcycle/full-cycle-3/f330-admin-catalogo-de-video-codeflix-java-back/m03-entidade-categorias/f330-m03-a05-implementando-as-classes-do-ddd.md) — Admin catalogo de vídeo - Codeflix - Java (Back-end), 23%
 - [Granularidade e Coesão em APIs](../cursos/fullcycle/full-cycle-4/f409-design-de-api-s/m05-topicos-sobre-design-de-api/f409-m05-a05-granularidade-e-coesao-em-apis.md)
   - devopspro: [Por que você precisa de um orquestrador ?](../cursos/devopspro/devops-pro-2/dp06-kubernetes-2-0-aplicacoes/m01-orquestracao-de-containers-e-kubernetes/dp06-m01-a02-por-que-voce-precisa-de-um-orquestrador.md) — Kubernetes 2.0 - Aplicações, 24%
-  - fullcycle: [Role Specification como Orquestrador](../cursos/fullcycle/engenharia-de-software-com-ia/fc06-prompt-engineering/m05-prompt-para-execucao-de-agentes/fc06-m05-a11-role-specification-como-orquestrador.md) — Prompt Engineering, 21%
+  - fullcycle: [Role Specification como Orquestrador](../cursos/fullcycle/engenharia-de-software-com-ia/fc06-prompt-engineering/m05-prompt-para-execucao-de-agentes/fc06-m05-a11-role-specification-como-orquestrador.md) — Prompt Engineering, 20%
+  - fullcycle3: [Event sourcing vs Command sourcing](../cursos/fullcycle/full-cycle-3/f325-eda-event-driven-architecture/m01-base-conceitual/f325-m01-a09-event-sourcing-vs-command-sourcing.md) — EDA - Event Driven Architecture, 20%
 
 ## TDD - Test Driven Development
 
@@ -1540,7 +1542,7 @@ Aulas de outros cursos que parecem tratar do mesmo assunto, por semelhança de v
 - [Por onde comecar](../cursos/fullcycle/full-cycle-4/f410-tdd-test-driven-development/m02-introducao/f410-m02-a08-por-onde-comecar.md)
   - fullcycle: [TDD - Test Driven Developement com IA](../cursos/fullcycle/engenharia-de-software-com-ia/fc08-desenvolvimento-de-software-e-aplicacoes-com/m06-testes-automatizados-vs-ia/fc08-m06-a18-tdd-test-driven-developement-com-ia.md) — Desenvolvimento de Software e Aplicações com IA, 33%
 - [Configurando ambiente](../cursos/fullcycle/full-cycle-4/f410-tdd-test-driven-development/m03-implementando-o-sistema-de-reserva/f410-m03-a02-configurando-ambiente.md)
-  - fullcycle3: [Criando projeto Node.js mais TypeScript](../cursos/fullcycle/full-cycle-3/f344-admin-catalogo-de-video-codeflix-typescript/m03-preparacao-do-ambiente-de/f344-m03-a05-criando-projeto-node-js-mais-typescript.md) — Admin catalogo de vídeo - Codeflix - Typescript (Back-end), 46%
+  - fullcycle3: [Criando projeto Node.js mais TypeScript](../cursos/fullcycle/full-cycle-3/f344-admin-catalogo-de-video-codeflix-typescript/m03-preparacao-do-ambiente-de/f344-m03-a05-criando-projeto-node-js-mais-typescript.md) — Admin catalogo de vídeo - Codeflix - Typescript (Back-end), 47%
   - fullcycle3: [Preparando ambiente com testes](../cursos/fullcycle/full-cycle-3/f319-ddd-modelagem-tatica-e-patterns/m06-avancando-com-testes/f319-m06-a02-preparando-ambiente-com-testes.md) — DDD: Modelagem Tática e Patterns, 40%
   - fullcycle3: [Jest vs SWC](../cursos/fullcycle/full-cycle-3/f319-ddd-modelagem-tatica-e-patterns/m06-avancando-com-testes/f319-m06-a08-jest-vs-swc.md) — DDD: Modelagem Tática e Patterns, 36%
 - [Iniciando pelo range de datas](../cursos/fullcycle/full-cycle-4/f410-tdd-test-driven-development/m03-implementando-o-sistema-de-reserva/f410-m03-a03-iniciando-pelo-range-de-datas.md)
@@ -1571,9 +1573,6 @@ Aulas de outros cursos que parecem tratar do mesmo assunto, por semelhança de v
   - fullcycle3: [Teste integração find by id not found](../cursos/fullcycle/full-cycle-3/f338-admin-catalogo-de-video-codeflix-php/m28-repositorio-de-video/f338-m28-a07-teste-integracao-find-by-id-not-found.md) — Admin catalogo de vídeo - Codeflix - PHP, 22%
 - [Realizando mesmas operações para property](../cursos/fullcycle/full-cycle-4/f410-tdd-test-driven-development/m04-testando-outras-camadas/f410-m04-a05-realizando-mesmas-operacoes-para-property.md)
   - fullcycle3: [Testes integrados do category repository para cenários not nullable](../cursos/fullcycle/full-cycle-3/f330-admin-catalogo-de-video-codeflix-java-back/m06-infraestrutura-e-categoria/f330-m06-a08-testes-integrados-do-category-repository-para.md) — Admin catalogo de vídeo - Codeflix - Java (Back-end), 21%
-  - fullcycle3: [Ajustes e Revisão de Código](../cursos/fullcycle/full-cycle-3/f343-microsservico-assinaturas-com-python-back-end/m04-sqlmodel/f343-m04-a01-ajustes-e-revisao-de-codigo.md) — Microsserviço: Assinaturas com Python (Back-end), 20%
-- [Preparando estrutura de mocks](../cursos/fullcycle/full-cycle-4/f410-tdd-test-driven-development/m04-testando-outras-camadas/f410-m04-a08-preparando-estrutura-de-mocks.md)
-  - fullcycle3: [Implementando FindClientUseCase](../cursos/fullcycle/full-cycle-3/f323-sistemas-monoliticos/m06-modulo-clientadm/f323-m06-a03-implementando-findclientusecase.md) — Sistemas monolíticos, 20%
 - [Testando cancelamento de reserva](../cursos/fullcycle/full-cycle-4/f410-tdd-test-driven-development/m04-testando-outras-camadas/f410-m04-a13-testando-cancelamento-de-reserva.md)
   - fullcycle3: [Testes de unidade na criação de categorias spies](../cursos/fullcycle/full-cycle-3/f338-admin-catalogo-de-video-codeflix-php/m04-camada-de-aplicacao-categorias/f338-m04-a08-testes-de-unidade-na-criacao-de-categorias-spies.md) — Admin catalogo de vídeo - Codeflix - PHP, 23%
   - fullcycle3: [Testes de unidade usecase listagem de categoria spies](../cursos/fullcycle/full-cycle-3/f338-admin-catalogo-de-video-codeflix-php/m04-camada-de-aplicacao-categorias/f338-m04-a11-testes-de-unidade-usecase-listagem-de-categoria.md) — Admin catalogo de vídeo - Codeflix - PHP, 22%
@@ -1625,9 +1624,9 @@ Aulas de outros cursos que parecem tratar do mesmo assunto, por semelhança de v
   - fullcycle3: [Implementando OrderRepository](../cursos/fullcycle/full-cycle-3/f319-ddd-modelagem-tatica-e-patterns/m08-repositories/f319-m08-a10-implementando-orderrepository.md) — DDD: Modelagem Tática e Patterns, 25%
   - fullcycle3: [Melhorar o builder no basevideousecase](../cursos/fullcycle/full-cycle-3/f338-admin-catalogo-de-video-codeflix-php/m26-finalizando-casos-de-uso-do-video/f338-m26-a03-melhorar-o-builder-no-basevideousecase.md) — Admin catalogo de vídeo - Codeflix - PHP, 23%
 - [Melhorando os Builders - Parte 2](../cursos/fullcycle/full-cycle-4/f411-testes-avancados-padroes-tipos-e-ferramentas/m03-test-data-builder/f411-m03-a05-melhorando-os-builders-parte-2.md)
-  - fullcycle3: [Modelando Order e Items](../cursos/fullcycle/full-cycle-3/f319-ddd-modelagem-tatica-e-patterns/m08-repositories/f319-m08-a08-modelando-order-e-items.md) — DDD: Modelagem Tática e Patterns, 21%
-  - fullcycle3: [Criando testes de Order](../cursos/fullcycle/full-cycle-3/f319-ddd-modelagem-tatica-e-patterns/m06-avancando-com-testes/f319-m06-a04-criando-testes-de-order.md) — DDD: Modelagem Tática e Patterns, 20%
-  - fullcycle3: [Relacionando Item com Product](../cursos/fullcycle/full-cycle-3/f319-ddd-modelagem-tatica-e-patterns/m06-avancando-com-testes/f319-m06-a07-relacionando-item-com-product.md) — DDD: Modelagem Tática e Patterns, 20%
+  - fullcycle3: [Modelando Order e Items](../cursos/fullcycle/full-cycle-3/f319-ddd-modelagem-tatica-e-patterns/m08-repositories/f319-m08-a08-modelando-order-e-items.md) — DDD: Modelagem Tática e Patterns, 22%
+  - fullcycle3: [Criando testes de Order](../cursos/fullcycle/full-cycle-3/f319-ddd-modelagem-tatica-e-patterns/m06-avancando-com-testes/f319-m06-a04-criando-testes-de-order.md) — DDD: Modelagem Tática e Patterns, 21%
+  - fullcycle3: [Relacionando Item com Product](../cursos/fullcycle/full-cycle-3/f319-ddd-modelagem-tatica-e-patterns/m06-avancando-com-testes/f319-m06-a07-relacionando-item-com-product.md) — DDD: Modelagem Tática e Patterns, 21%
 - [Ciclo de vida das Fixtures](../cursos/fullcycle/full-cycle-4/f411-testes-avancados-padroes-tipos-e-ferramentas/m04-test-fixture-e-parameters/f411-m04-a02-ciclo-de-vida-das-fixtures.md)
   - fullcycle3: [Setup dos testes end to end do Worker - Parte 1](../cursos/fullcycle/full-cycle-3/f336-admin-catalogo-de-video-codeflix-net-back-end/m21-event-handler-do-encoder-de-videos/f336-m21-a08-setup-dos-testes-end-to-end-do-worker-parte-1.md) — Admin catalogo de vídeo - Codeflix - .NET (Back-end), 30%
   - fullcycle3: [Fixture base para testes integrados de Gênero](../cursos/fullcycle/full-cycle-3/f337-microsservico-api-do-catalogo-com-net-back/m10-gateway-de-genero/f337-m10-a03-fixture-base-para-testes-integrados-de-genero.md) — Microsserviço: API do Catálogo com .Net ( Back-end ), 27%
@@ -1669,7 +1668,7 @@ Aulas de outros cursos que parecem tratar do mesmo assunto, por semelhança de v
 - [O que são testes de regressão](../cursos/fullcycle/full-cycle-4/f411-testes-avancados-padroes-tipos-e-ferramentas/m08-testes-de-regressao/f411-m08-a01-o-que-sao-testes-de-regressao.md)
   - asimov-dados: [Função custo dos modelos de regressão](../cursos/asimov/analista-de-dados/da24-arvores-de-decisao-e-ensemble-learning/m01-machine-learning-com-arvores-de-decisao/da24-m01-a09-funcao-custo-dos-modelos-de-regressao.md) — Árvores de Decisão e Ensemble Learning, 36%
   - asimov-dados: [Apresentação do projeto – Regressão Logística](../cursos/asimov/analista-de-dados/da22-modelos-de-classificacao-e-regressao/m04-regressao-logistica-em-dados-de/da22-m04-a01-apresentacao-do-projeto-regressao-logistica.md) — Modelos de Classificação e Regressão, 35%
-  - asimov-dados: [Decision Trees em problemas de regressão](../cursos/asimov/analista-de-dados/da24-arvores-de-decisao-e-ensemble-learning/m01-machine-learning-com-arvores-de-decisao/da24-m01-a07-decision-trees-em-problemas-de-regressao.md) — Árvores de Decisão e Ensemble Learning, 34%
+  - asimov-dados: [Decision Trees em problemas de regressão](../cursos/asimov/analista-de-dados/da24-arvores-de-decisao-e-ensemble-learning/m01-machine-learning-com-arvores-de-decisao/da24-m01-a07-decision-trees-em-problemas-de-regressao.md) — Árvores de Decisão e Ensemble Learning, 33%
 - [Criação do workflow](../cursos/fullcycle/full-cycle-4/f411-testes-avancados-padroes-tipos-e-ferramentas/m08-testes-de-regressao/f411-m08-a02-criacao-do-workflow.md)
   - fullcycle3: [Primeiro Passos com GitHub Actions](../cursos/fullcycle/full-cycle-3/f336-admin-catalogo-de-video-codeflix-net-back-end/m23-continuous-integration/f336-m23-a02-primeiro-passos-com-github-actions.md) — Admin catalogo de vídeo - Codeflix - .NET (Back-end), 45%
   - devopspro: [Introdução](../cursos/devopspro/devops-pro-2/dp07-github-e-github-actions/m06-ambiente-de-execucao-do-workflow/dp07-m06-a01-introducao.md) — GitHub e GitHub Actions, 34%
@@ -1680,14 +1679,13 @@ Aulas de outros cursos que parecem tratar do mesmo assunto, por semelhança de v
   - fullcycle3: [Testes unitários do use case SearchCategory](../cursos/fullcycle/full-cycle-3/f337-microsservico-api-do-catalogo-com-net-back/m03-agregado-de-categoria/f337-m03-a12-testes-unitarios-do-use-case-searchcategory.md) — Microsserviço: API do Catálogo com .Net ( Back-end ), 22%
 - [Transações](../cursos/fullcycle/full-cycle-4/f411-testes-avancados-padroes-tipos-e-ferramentas/m10-teste-de-integridade-de-dados/f411-m10-a02-transacoes.md)
   - fullcycle3: [Explicando o transaction outbox pattern implementado](../cursos/fullcycle/full-cycle-3/f335-microsservico-assinaturas-com-java-back-end/m14-gateway-account/f335-m14-a06-explicando-o-transaction-outbox-pattern.md) — Microsserviço: Assinaturas com Java (Back-end), 20%
-  - devopspro: [Por que você precisa de um orquestrador ?](../cursos/devopspro/devops-pro-2/dp06-kubernetes-2-0-aplicacoes/m01-orquestracao-de-containers-e-kubernetes/dp06-m01-a02-por-que-voce-precisa-de-um-orquestrador.md) — Kubernetes 2.0 - Aplicações, 20%
 
 ## Testcontainers
 
 - [Bem-vindo ao curso de Testcontainers](../cursos/fullcycle/full-cycle-4/f412-testcontainers/m02-introducao/f412-m02-a01-bem-vindo-ao-curso-de-testcontainers.md)
   - fullcycle3: [Como parar e remover containers do testcontainers](../cursos/fullcycle/full-cycle-3/f345-microsservico-api-do-catalogo-com-typescript/m05-testcontainers/f345-m05-a09-como-parar-e-remover-containers-do-testcontainers.md) — Microsserviço: API do Catálogo com TypeScript ( Back-end ), 53%
   - fullcycle3: [Debug com testcontainers](../cursos/fullcycle/full-cycle-3/f345-microsservico-api-do-catalogo-com-typescript/m05-testcontainers/f345-m05-a04-debug-com-testcontainers.md) — Microsserviço: API do Catálogo com TypeScript ( Back-end ), 39%
-  - fullcycle3: [Configuração de testes integrados do elasticsearch com testcontainers](../cursos/fullcycle/full-cycle-3/f334-microsservico-api-do-catalogo-com-java-back/m06-configurando-elasticsearch/f334-m06-a08-configuracao-de-testes-integrados-do.md) — Microsserviço: API do Catálogo com Java ( Back-end ), 34%
+  - fullcycle3: [Configuração de testes integrados do elasticsearch com testcontainers](../cursos/fullcycle/full-cycle-3/f334-microsservico-api-do-catalogo-com-java-back/m06-configurando-elasticsearch/f334-m06-a08-configuracao-de-testes-integrados-do.md) — Microsserviço: API do Catálogo com Java ( Back-end ), 35%
 - [Fundamentos do Testcontainers](../cursos/fullcycle/full-cycle-4/f412-testcontainers/m02-introducao/f412-m02-a02-fundamentos-do-testcontainers.md)
   - fullcycle3: [Como parar e remover containers do testcontainers](../cursos/fullcycle/full-cycle-3/f345-microsservico-api-do-catalogo-com-typescript/m05-testcontainers/f345-m05-a09-como-parar-e-remover-containers-do-testcontainers.md) — Microsserviço: API do Catálogo com TypeScript ( Back-end ), 47%
   - fullcycle3: [Debug com testcontainers](../cursos/fullcycle/full-cycle-3/f345-microsservico-api-do-catalogo-com-typescript/m05-testcontainers/f345-m05-a04-debug-com-testcontainers.md) — Microsserviço: API do Catálogo com TypeScript ( Back-end ), 37%
@@ -1705,17 +1703,17 @@ Aulas de outros cursos que parecem tratar do mesmo assunto, por semelhança de v
   - fullcycle3: [Reuso de containers - parte 1](../cursos/fullcycle/full-cycle-3/f345-microsservico-api-do-catalogo-com-typescript/m05-testcontainers/f345-m05-a06-reuso-de-containers-parte-1.md) — Microsserviço: API do Catálogo com TypeScript ( Back-end ), 30%
   - fullcycle3: [Debug com testcontainers](../cursos/fullcycle/full-cycle-3/f345-microsservico-api-do-catalogo-com-typescript/m05-testcontainers/f345-m05-a04-debug-com-testcontainers.md) — Microsserviço: API do Catálogo com TypeScript ( Back-end ), 25%
 - [Host e portas](../cursos/fullcycle/full-cycle-4/f412-testcontainers/m03-primeiros-passos/f412-m03-a03-host-e-portas.md)
-  - fullcycle3: [Trabalhando com host](../cursos/fullcycle/full-cycle-3/f302-docker/m05-networks/f302-m05-a03-trabalhando-com-host.md) — Docker, 32%
+  - fullcycle3: [Trabalhando com host](../cursos/fullcycle/full-cycle-3/f302-docker/m05-networks/f302-m05-a03-trabalhando-com-host.md) — Docker, 33%
   - fullcycle3: [Publicando portas com nginx](../cursos/fullcycle/full-cycle-3/f302-docker/m03-iniciando-com-docker/f302-m03-a03-publicando-portas-com-nginx.md) — Docker, 28%
   - devopspro: [Rede Host na prática](../cursos/devopspro/devops-pro-2/dp05-docker-2-0/m19-network/dp05-m19-a06-rede-host-na-pratica.md) — Docker 2.0, 27%
 - [Wait strategies](../cursos/fullcycle/full-cycle-4/f412-testcontainers/m03-primeiros-passos/f412-m03-a04-wait-strategies.md)
   - devopspro: [Healthcheck - Linha de Comando](../cursos/devopspro/devops-pro-2/dp05-docker-2-0/m25-resiliencia-e-gerenciamento-de-recursos/dp05-m25-a08-healthcheck-linha-de-comando.md) — Docker 2.0, 25%
-  - devopspro: [Healthcheck - Direto na Imagem](../cursos/devopspro/devops-pro-2/dp05-docker-2-0/m25-resiliencia-e-gerenciamento-de-recursos/dp05-m25-a10-healthcheck-direto-na-imagem.md) — Docker 2.0, 21%
+  - devopspro: [Healthcheck - Direto na Imagem](../cursos/devopspro/devops-pro-2/dp05-docker-2-0/m25-resiliencia-e-gerenciamento-de-recursos/dp05-m25-a10-healthcheck-direto-na-imagem.md) — Docker 2.0, 22%
   - devopspro: [Healthcheck - Docker Compose](../cursos/devopspro/devops-pro-2/dp05-docker-2-0/m25-resiliencia-e-gerenciamento-de-recursos/dp05-m25-a09-healthcheck-docker-compose.md) — Docker 2.0, 21%
 - [Modules com PostgreSQL](../cursos/fullcycle/full-cycle-4/f412-testcontainers/m04-testcontainers-module/f412-m04-a02-modules-com-postgresql.md)
-  - devopspro: [Container do PostgreSQL](../cursos/devopspro/devops-pro-2/dp05-docker-2-0/m21-aplicacao-100-no-docker/dp05-m21-a04-container-do-postgresql.md) — Docker 2.0, 24%
-  - fullcycle3: [Health check](../cursos/fullcycle/full-cycle-3/f324-arquitetura-baseada-em-microsservicos/m04-resiliencia/f324-m04-a04-health-check.md) — Arquitetura baseada em microsserviços, 22%
-  - asimov-dados: [Criando Banco de Dados: Schiphol_DB](../cursos/asimov/analista-de-dados/da19-airflow-na-pratica-etl-profissional-com/m03-dags-do-aeroporto-de-schiphol/da19-m03-a05-criando-banco-de-dados-schiphol-db.md) — Airflow na prática: ETL profissional com containers no Docker Compose, 20%
+  - devopspro: [Container do PostgreSQL](../cursos/devopspro/devops-pro-2/dp05-docker-2-0/m21-aplicacao-100-no-docker/dp05-m21-a04-container-do-postgresql.md) — Docker 2.0, 25%
+  - fullcycle3: [Health check](../cursos/fullcycle/full-cycle-3/f324-arquitetura-baseada-em-microsservicos/m04-resiliencia/f324-m04-a04-health-check.md) — Arquitetura baseada em microsserviços, 23%
+  - asimov-dados: [Criando Banco de Dados: Schiphol_DB](../cursos/asimov/analista-de-dados/da19-airflow-na-pratica-etl-profissional-com/m03-dags-do-aeroporto-de-schiphol/da19-m03-a05-criando-banco-de-dados-schiphol-db.md) — Airflow na prática: ETL profissional com containers no Docker Compose, 21%
 - [Modules com LocalStack](../cursos/fullcycle/full-cycle-4/f412-testcontainers/m04-testcontainers-module/f412-m04-a03-modules-com-localstack.md)
   - fullcycle3: [Integração com Docker](../cursos/fullcycle/full-cycle-3/f345-microsservico-api-do-catalogo-com-typescript/m02-preparacao-do-ambiente-de/f345-m02-a03-integracao-com-docker.md) — Microsserviço: API do Catálogo com TypeScript ( Back-end ), 25%
   - fullcycle: [Configurando Docker no projeto](../cursos/fullcycle/engenharia-de-software-com-ia/fc08-desenvolvimento-de-software-e-aplicacoes-com/m07-projeto-pratico-workflow-base/fc08-m07-a06-configurando-docker-no-projeto.md) — Desenvolvimento de Software e Aplicações com IA, 24%
@@ -1727,7 +1725,7 @@ Aulas de outros cursos que parecem tratar do mesmo assunto, por semelhança de v
 - [Modules com Wiremock](../cursos/fullcycle/full-cycle-4/f412-testcontainers/m04-testcontainers-module/f412-m04-a05-modules-com-wiremock.md)
   - fullcycle3: [Testes integrados do getbyid do rest client de categoria](../cursos/fullcycle/full-cycle-3/f334-microsservico-api-do-catalogo-com-java-back/m10-rest-client-de-categoria/f334-m10-a03-testes-integrados-do-getbyid-do-rest-client-de.md) — Microsserviço: API do Catálogo com Java ( Back-end ), 24%
 - [Security and resources](../cursos/fullcycle/full-cycle-4/f412-testcontainers/m05-gerenciamento-avancado-de-containers/f412-m05-a01-security-and-resources.md)
-  - devopspro: [Linux Capabilities e Docker Privileged - Introdução](../cursos/devopspro/devops-pro-2/dp05-docker-2-0/m27-fazendo-um-ambiente-mais-seguro/dp05-m27-a16-linux-capabilities-e-docker-privileged-introducao.md) — Docker 2.0, 27%
+  - devopspro: [Linux Capabilities e Docker Privileged - Introdução](../cursos/devopspro/devops-pro-2/dp05-docker-2-0/m27-fazendo-um-ambiente-mais-seguro/dp05-m27-a16-linux-capabilities-e-docker-privileged-introducao.md) — Docker 2.0, 26%
   - fullcycle: [Configurando Docker no projeto](../cursos/fullcycle/engenharia-de-software-com-ia/fc08-desenvolvimento-de-software-e-aplicacoes-com/m07-projeto-pratico-workflow-base/fc08-m07-a06-configurando-docker-no-projeto.md) — Desenvolvimento de Software e Aplicações com IA, 23%
   - devopspro: [Docker exec](../cursos/devopspro/devops-pro-2/dp05-docker-2-0/m24-troubleshooting/dp05-m24-a08-docker-exec.md) — Docker 2.0, 21%
 - [Gerenciamento de rede entre containers](../cursos/fullcycle/full-cycle-4/f412-testcontainers/m05-gerenciamento-avancado-de-containers/f412-m05-a02-gerenciamento-de-rede-entre-containers.md)
@@ -1792,15 +1790,15 @@ Aulas de outros cursos que parecem tratar do mesmo assunto, por semelhança de v
 - [Testcontainers Desktop](../cursos/fullcycle/full-cycle-4/f412-testcontainers/m09-boas-praticas-e-integracao-continua/f412-m09-a04-testcontainers-desktop.md)
   - fullcycle3: [Debug com testcontainers](../cursos/fullcycle/full-cycle-3/f345-microsservico-api-do-catalogo-com-typescript/m05-testcontainers/f345-m05-a04-debug-com-testcontainers.md) — Microsserviço: API do Catálogo com TypeScript ( Back-end ), 47%
   - fullcycle3: [Como parar e remover containers do testcontainers](../cursos/fullcycle/full-cycle-3/f345-microsservico-api-do-catalogo-com-typescript/m05-testcontainers/f345-m05-a09-como-parar-e-remover-containers-do-testcontainers.md) — Microsserviço: API do Catálogo com TypeScript ( Back-end ), 47%
-  - fullcycle3: [Configuração de testes integrados do elasticsearch com testcontainers](../cursos/fullcycle/full-cycle-3/f334-microsservico-api-do-catalogo-com-java-back/m06-configurando-elasticsearch/f334-m06-a08-configuracao-de-testes-integrados-do.md) — Microsserviço: API do Catálogo com Java ( Back-end ), 33%
+  - fullcycle3: [Configuração de testes integrados do elasticsearch com testcontainers](../cursos/fullcycle/full-cycle-3/f334-microsservico-api-do-catalogo-com-java-back/m06-configurando-elasticsearch/f334-m06-a08-configuracao-de-testes-integrados-do.md) — Microsserviço: API do Catálogo com Java ( Back-end ), 34%
 - [Testcontainers Desktop com Dood](../cursos/fullcycle/full-cycle-4/f412-testcontainers/m09-boas-praticas-e-integracao-continua/f412-m09-a05-testcontainers-desktop-com-dood.md)
-  - fullcycle3: [Como parar e remover containers do testcontainers](../cursos/fullcycle/full-cycle-3/f345-microsservico-api-do-catalogo-com-typescript/m05-testcontainers/f345-m05-a09-como-parar-e-remover-containers-do-testcontainers.md) — Microsserviço: API do Catálogo com TypeScript ( Back-end ), 55%
+  - fullcycle3: [Como parar e remover containers do testcontainers](../cursos/fullcycle/full-cycle-3/f345-microsservico-api-do-catalogo-com-typescript/m05-testcontainers/f345-m05-a09-como-parar-e-remover-containers-do-testcontainers.md) — Microsserviço: API do Catálogo com TypeScript ( Back-end ), 54%
   - fullcycle3: [Debug com testcontainers](../cursos/fullcycle/full-cycle-3/f345-microsservico-api-do-catalogo-com-typescript/m05-testcontainers/f345-m05-a04-debug-com-testcontainers.md) — Microsserviço: API do Catálogo com TypeScript ( Back-end ), 51%
   - fullcycle3: [Configuração de testes integrados do elasticsearch com testcontainers](../cursos/fullcycle/full-cycle-3/f334-microsservico-api-do-catalogo-com-java-back/m06-configurando-elasticsearch/f334-m06-a08-configuracao-de-testes-integrados-do.md) — Microsserviço: API do Catálogo com Java ( Back-end ), 43%
 - [Testcontainers Cloud](../cursos/fullcycle/full-cycle-4/f412-testcontainers/m09-boas-praticas-e-integracao-continua/f412-m09-a06-testcontainers-cloud.md)
   - fullcycle3: [Como parar e remover containers do testcontainers](../cursos/fullcycle/full-cycle-3/f345-microsservico-api-do-catalogo-com-typescript/m05-testcontainers/f345-m05-a09-como-parar-e-remover-containers-do-testcontainers.md) — Microsserviço: API do Catálogo com TypeScript ( Back-end ), 51%
   - fullcycle3: [Debug com testcontainers](../cursos/fullcycle/full-cycle-3/f345-microsservico-api-do-catalogo-com-typescript/m05-testcontainers/f345-m05-a04-debug-com-testcontainers.md) — Microsserviço: API do Catálogo com TypeScript ( Back-end ), 39%
-  - fullcycle3: [Configuração de testes integrados do elasticsearch com testcontainers](../cursos/fullcycle/full-cycle-3/f334-microsservico-api-do-catalogo-com-java-back/m06-configurando-elasticsearch/f334-m06-a08-configuracao-de-testes-integrados-do.md) — Microsserviço: API do Catálogo com Java ( Back-end ), 36%
+  - fullcycle3: [Configuração de testes integrados do elasticsearch com testcontainers](../cursos/fullcycle/full-cycle-3/f334-microsservico-api-do-catalogo-com-java-back/m06-configurando-elasticsearch/f334-m06-a08-configuracao-de-testes-integrados-do.md) — Microsserviço: API do Catálogo com Java ( Back-end ), 37%
 - [Integração contínua](../cursos/fullcycle/full-cycle-4/f412-testcontainers/m09-boas-praticas-e-integracao-continua/f412-m09-a07-integracao-continua.md)
   - fullcycle3: [Primeiro Passos com GitHub Actions](../cursos/fullcycle/full-cycle-3/f336-admin-catalogo-de-video-codeflix-net-back-end/m23-continuous-integration/f336-m23-a02-primeiro-passos-com-github-actions.md) — Admin catalogo de vídeo - Codeflix - .NET (Back-end), 33%
   - devopspro: [Introdução](../cursos/devopspro/devops-pro-2/dp07-github-e-github-actions/m15-github-actions-e-containers/dp07-m15-a01-introducao.md) — GitHub e GitHub Actions, 32%
@@ -1848,9 +1846,9 @@ Aulas de outros cursos que parecem tratar do mesmo assunto, por semelhança de v
   - fullcycle3: [Recebendo report de forma assíncrona](../cursos/fullcycle/full-cycle-3/f327-apache-kafka/m03-desenvolvendo-produtor-e-consumidor/f327-m03-a07-recebendo-report-de-forma-assincrona.md) — Apache Kafka, 24%
   - fullcycle3: [SIngle Responsibility Principle](../cursos/fullcycle/full-cycle-3/f317-solid-express/m01-solid/f317-m01-a02-single-responsibility-principle.md) — SOLID Express, 23%
 - [Checkout Service componentizado](../cursos/fullcycle/full-cycle-4/f413-solid-na-pratica-principios-e-aplicacoes-em/m03-srp/f413-m03-a10-checkout-service-componentizado.md)
-  - fullcycle3: [Criando teste para checar estoque](../cursos/fullcycle/full-cycle-3/f323-sistemas-monoliticos/m05-store-catalog/f323-m05-a01-criando-teste-para-checar-estoque.md) — Sistemas monolíticos, 30%
-  - fullcycle3: [Preparando UseCase](../cursos/fullcycle/full-cycle-3/f323-sistemas-monoliticos/m09-checkout/f323-m09-a03-preparando-usecase.md) — Sistemas monolíticos, 25%
-  - fullcycle3: [Testando facade para verificação de stock](../cursos/fullcycle/full-cycle-3/f323-sistemas-monoliticos/m05-store-catalog/f323-m05-a03-testando-facade-para-verificacao-de-stock.md) — Sistemas monolíticos, 24%
+  - fullcycle3: [Criando teste para checar estoque](../cursos/fullcycle/full-cycle-3/f323-sistemas-monoliticos/m05-store-catalog/f323-m05-a01-criando-teste-para-checar-estoque.md) — Sistemas monolíticos, 31%
+  - fullcycle3: [Preparando UseCase](../cursos/fullcycle/full-cycle-3/f323-sistemas-monoliticos/m09-checkout/f323-m09-a03-preparando-usecase.md) — Sistemas monolíticos, 26%
+  - fullcycle3: [Testando facade para verificação de stock](../cursos/fullcycle/full-cycle-3/f323-sistemas-monoliticos/m05-store-catalog/f323-m05-a03-testando-facade-para-verificacao-de-stock.md) — Sistemas monolíticos, 25%
 - [Refatorando validação de estoque](../cursos/fullcycle/full-cycle-4/f413-solid-na-pratica-principios-e-aplicacoes-em/m03-srp/f413-m03-a11-refatorando-validacao-de-estoque.md)
   - fullcycle3: [Criando teste para checar estoque](../cursos/fullcycle/full-cycle-3/f323-sistemas-monoliticos/m05-store-catalog/f323-m05-a01-criando-teste-para-checar-estoque.md) — Sistemas monolíticos, 55%
   - fullcycle3: [Implementando verificação de stock](../cursos/fullcycle/full-cycle-3/f323-sistemas-monoliticos/m09-checkout/f323-m09-a08-implementando-verificacao-de-stock.md) — Sistemas monolíticos, 42%
@@ -1860,9 +1858,9 @@ Aulas de outros cursos que parecem tratar do mesmo assunto, por semelhança de v
   - fullcycle3: [Implementando product e order](../cursos/fullcycle/full-cycle-3/f323-sistemas-monoliticos/m09-checkout/f323-m09-a02-implementando-product-e-order.md) — Sistemas monolíticos, 32%
   - fullcycle3: [Produtos e não projetos](../cursos/fullcycle/full-cycle-3/f324-arquitetura-baseada-em-microsservicos/m03-caracteristicas/f324-m03-a03-produtos-e-nao-projetos.md) — Arquitetura baseada em microsserviços, 29%
 - [Order com regras de negócio](../cursos/fullcycle/full-cycle-4/f413-solid-na-pratica-principios-e-aplicacoes-em/m03-srp/f413-m03-a13-order-com-regras-de-negocio.md)
-  - fullcycle3: [Implementando product e order](../cursos/fullcycle/full-cycle-3/f323-sistemas-monoliticos/m09-checkout/f323-m09-a02-implementando-product-e-order.md) — Sistemas monolíticos, 35%
-  - fullcycle3: [Modelando Order e Items](../cursos/fullcycle/full-cycle-3/f319-ddd-modelagem-tatica-e-patterns/m08-repositories/f319-m08-a08-modelando-order-e-items.md) — DDD: Modelagem Tática e Patterns, 35%
-  - fullcycle3: [Criando testes de Order](../cursos/fullcycle/full-cycle-3/f319-ddd-modelagem-tatica-e-patterns/m06-avancando-com-testes/f319-m06-a04-criando-testes-de-order.md) — DDD: Modelagem Tática e Patterns, 34%
+  - fullcycle3: [Modelando Order e Items](../cursos/fullcycle/full-cycle-3/f319-ddd-modelagem-tatica-e-patterns/m08-repositories/f319-m08-a08-modelando-order-e-items.md) — DDD: Modelagem Tática e Patterns, 39%
+  - fullcycle3: [Implementando product e order](../cursos/fullcycle/full-cycle-3/f323-sistemas-monoliticos/m09-checkout/f323-m09-a02-implementando-product-e-order.md) — Sistemas monolíticos, 38%
+  - fullcycle3: [Criando testes de Order](../cursos/fullcycle/full-cycle-3/f319-ddd-modelagem-tatica-e-patterns/m06-avancando-com-testes/f319-m06-a04-criando-testes-de-order.md) — DDD: Modelagem Tática e Patterns, 37%
 - [Finalizando checkout e considerações](../cursos/fullcycle/full-cycle-4/f413-solid-na-pratica-principios-e-aplicacoes-em/m03-srp/f413-m03-a14-finalizando-checkout-e-consideracoes.md)
   - fullcycle3: [Iniciando com Payment](../cursos/fullcycle/full-cycle-3/f323-sistemas-monoliticos/m07-pagamento/f323-m07-a01-iniciando-com-payment.md) — Sistemas monolíticos, 34%
   - fullcycle3: [Implementando processamento de pagamento](../cursos/fullcycle/full-cycle-3/f323-sistemas-monoliticos/m09-checkout/f323-m09-a15-implementando-processamento-de-pagamento.md) — Sistemas monolíticos, 31%
@@ -1901,7 +1899,7 @@ Aulas de outros cursos que parecem tratar do mesmo assunto, por semelhança de v
   - fullcycle3: [Iniciando com Payment](../cursos/fullcycle/full-cycle-3/f323-sistemas-monoliticos/m07-pagamento/f323-m07-a01-iniciando-com-payment.md) — Sistemas monolíticos, 21%
 - [Implementação e design de interfaces](../cursos/fullcycle/full-cycle-4/f413-solid-na-pratica-principios-e-aplicacoes-em/m06-isp/f413-m06-a04-implementacao-e-design-de-interfaces.md)
   - fullcycle3: [Iniciando com Payment](../cursos/fullcycle/full-cycle-3/f323-sistemas-monoliticos/m07-pagamento/f323-m07-a01-iniciando-com-payment.md) — Sistemas monolíticos, 27%
-  - fullcycle3: [Dinâmica de Orquestração](../cursos/fullcycle/full-cycle-3/f324-arquitetura-baseada-em-microsservicos/m05-coreografia-vs-orquestracao/f324-m05-a03-dinamica-de-orquestracao.md) — Arquitetura baseada em microsserviços, 23%
+  - fullcycle3: [Dinâmica de Orquestração](../cursos/fullcycle/full-cycle-3/f324-arquitetura-baseada-em-microsservicos/m05-coreografia-vs-orquestracao/f324-m05-a03-dinamica-de-orquestracao.md) — Arquitetura baseada em microsserviços, 24%
   - fullcycle3: [Finalizando criação da entidade](../cursos/fullcycle/full-cycle-3/f323-sistemas-monoliticos/m07-pagamento/f323-m07-a02-finalizando-criacao-da-entidade.md) — Sistemas monolíticos, 22%
 - [Segregação da segregação](../cursos/fullcycle/full-cycle-4/f413-solid-na-pratica-principios-e-aplicacoes-em/m06-isp/f413-m06-a05-segregacao-da-segregacao.md)
   - fullcycle3: [Interface Segregation Principle](../cursos/fullcycle/full-cycle-3/f317-solid-express/m01-solid/f317-m01-a05-interface-segregation-principle.md) — SOLID Express, 22%
@@ -1972,7 +1970,7 @@ Aulas de outros cursos que parecem tratar do mesmo assunto, por semelhança de v
   - fullcycle3: [Design pattern builder criando a interface](../cursos/fullcycle/full-cycle-3/f338-admin-catalogo-de-video-codeflix-php/m24-use-cases-refactor/f338-m24-a04-design-pattern-builder-criando-a-interface.md) — Admin catalogo de vídeo - Codeflix - PHP, 39%
   - fullcycle3: [Criar builder de atualização de vídeo](../cursos/fullcycle/full-cycle-3/f338-admin-catalogo-de-video-codeflix-php/m24-use-cases-refactor/f338-m24-a09-criar-builder-de-atualizacao-de-video.md) — Admin catalogo de vídeo - Codeflix - PHP, 39%
 - [Builder com utilização de director](../cursos/fullcycle/full-cycle-4/f414-design-patterns-na-pratica-gang-of-four-e/m02-padroes-criacionais/f414-m02-a11-builder-com-utilizacao-de-director.md)
-  - fullcycle3: [Design pattern builder criando a interface](../cursos/fullcycle/full-cycle-3/f338-admin-catalogo-de-video-codeflix-php/m24-use-cases-refactor/f338-m24-a04-design-pattern-builder-criando-a-interface.md) — Admin catalogo de vídeo - Codeflix - PHP, 43%
+  - fullcycle3: [Design pattern builder criando a interface](../cursos/fullcycle/full-cycle-3/f338-admin-catalogo-de-video-codeflix-php/m24-use-cases-refactor/f338-m24-a04-design-pattern-builder-criando-a-interface.md) — Admin catalogo de vídeo - Codeflix - PHP, 42%
   - fullcycle3: [Melhorar o builder no basevideousecase](../cursos/fullcycle/full-cycle-3/f338-admin-catalogo-de-video-codeflix-php/m26-finalizando-casos-de-uso-do-video/f338-m26-a03-melhorar-o-builder-no-basevideousecase.md) — Admin catalogo de vídeo - Codeflix - PHP, 36%
   - fullcycle3: [Mover builder para a camada de domínio](../cursos/fullcycle/full-cycle-3/f338-admin-catalogo-de-video-codeflix-php/m24-use-cases-refactor/f338-m24-a08-mover-builder-para-a-camada-de-dominio.md) — Admin catalogo de vídeo - Codeflix - PHP, 34%
 - [Abstract Factory e conceitos](../cursos/fullcycle/full-cycle-4/f414-design-patterns-na-pratica-gang-of-four-e/m02-padroes-criacionais/f414-m02-a12-abstract-factory-e-conceitos.md)
@@ -2017,21 +2015,21 @@ Aulas de outros cursos que parecem tratar do mesmo assunto, por semelhança de v
   - fullcycle3: [Teste e2e com tdd etapas red green e refactoring](../cursos/fullcycle/full-cycle-3/f338-admin-catalogo-de-video-codeflix-php/m33-api-com-tdd-e-testes-e2e-api-de-videos/f338-m33-a03-teste-e2e-com-tdd-etapas-red-green-e-refactoring.md) — Admin catalogo de vídeo - Codeflix - PHP, 25%
   - fullcycle3: [Criando controller de video](../cursos/fullcycle/full-cycle-3/f330-admin-catalogo-de-video-codeflix-java-back/m29-api-de-video/f330-m29-a01-criando-controller-de-video.md) — Admin catalogo de vídeo - Codeflix - Java (Back-end), 22%
 - [Tratando Exceções com Elegância Centralizando Erros no Controller](../cursos/fullcycle/full-cycle-4/f415-arquitetura-em-camadas-e-mvc/m03-camada-de-apresentacao/f415-m03-a05-tratando-excecoes-com-elegancia-centralizando.md)
-  - fullcycle3: [Criando controller de video](../cursos/fullcycle/full-cycle-3/f330-admin-catalogo-de-video-codeflix-java-back/m29-api-de-video/f330-m29-a01-criando-controller-de-video.md) — Admin catalogo de vídeo - Codeflix - Java (Back-end), 34%
-  - fullcycle3: [Usar adaptador da api com status code personalizado](../cursos/fullcycle/full-cycle-3/f338-admin-catalogo-de-video-codeflix-php/m34-refactor-api-videos/f338-m34-a08-usar-adaptador-da-api-com-status-code.md) — Admin catalogo de vídeo - Codeflix - PHP, 31%
-  - fullcycle3: [Usar spies do phpunit no controller de listagem](../cursos/fullcycle/full-cycle-3/f338-admin-catalogo-de-video-codeflix-php/m08-criar-controllers-de-categorias-e/f338-m08-a03-usar-spies-do-phpunit-no-controller-de-listagem.md) — Admin catalogo de vídeo - Codeflix - PHP, 28%
+  - fullcycle3: [Criando controller de video](../cursos/fullcycle/full-cycle-3/f330-admin-catalogo-de-video-codeflix-java-back/m29-api-de-video/f330-m29-a01-criando-controller-de-video.md) — Admin catalogo de vídeo - Codeflix - Java (Back-end), 37%
+  - fullcycle3: [Usar adaptador da api com status code personalizado](../cursos/fullcycle/full-cycle-3/f338-admin-catalogo-de-video-codeflix-php/m34-refactor-api-videos/f338-m34-a08-usar-adaptador-da-api-com-status-code.md) — Admin catalogo de vídeo - Codeflix - PHP, 34%
+  - fullcycle3: [Usar spies do phpunit no controller de listagem](../cursos/fullcycle/full-cycle-3/f338-admin-catalogo-de-video-codeflix-php/m08-criar-controllers-de-categorias-e/f338-m08-a03-usar-spies-do-phpunit-no-controller-de-listagem.md) — Admin catalogo de vídeo - Codeflix - PHP, 30%
 - [Novas Operações na Apresentação Handlers Enxutos e Padronizados](../cursos/fullcycle/full-cycle-4/f415-arquitetura-em-camadas-e-mvc/m03-camada-de-apresentacao/f415-m03-a06-novas-operacoes-na-apresentacao-handlers-enxutos.md)
-  - fullcycle3: [Criar objeto de valor de cnpj](../cursos/fullcycle/full-cycle-3/f340-microsservico-assinaturas-com-php-back-end/m11-finalizando-as-entidades/f340-m11-a11-criar-objeto-de-valor-de-cnpj.md) — Microsserviço: Assinaturas com PHP (Back-end), 37%
+  - fullcycle3: [Criar objeto de valor de cnpj](../cursos/fullcycle/full-cycle-3/f340-microsservico-assinaturas-com-php-back-end/m11-finalizando-as-entidades/f340-m11-a11-criar-objeto-de-valor-de-cnpj.md) — Microsserviço: Assinaturas com PHP (Back-end), 38%
 - [O que é a Camada de Negócios no MVC](../cursos/fullcycle/full-cycle-4/f415-arquitetura-em-camadas-e-mvc/m04-camada-de-negocios-implementando-a/f415-m04-a01-o-que-e-a-camada-de-negocios-no-mvc.md)
   - fullcycle3: [A camada de aplicação na arquitetura limpa](../cursos/fullcycle/full-cycle-3/f338-admin-catalogo-de-video-codeflix-php/m04-camada-de-aplicacao-categorias/f338-m04-a01-a-camada-de-aplicacao-na-arquitetura-limpa.md) — Admin catalogo de vídeo - Codeflix - PHP, 23%
-  - fullcycle3: [Boas vindas a camada de aplicação use cases](../cursos/fullcycle/full-cycle-3/f340-microsservico-assinaturas-com-php-back-end/m07-camada-de-aplicacao-do-plano/f340-m07-a01-boas-vindas-a-camada-de-aplicacao-use-cases.md) — Microsserviço: Assinaturas com PHP (Back-end), 22%
+  - fullcycle3: [Boas vindas a camada de aplicação use cases](../cursos/fullcycle/full-cycle-3/f340-microsservico-assinaturas-com-php-back-end/m07-camada-de-aplicacao-do-plano/f340-m07-a01-boas-vindas-a-camada-de-aplicacao-use-cases.md) — Microsserviço: Assinaturas com PHP (Back-end), 21%
   - fullcycle3: [Criar a camada de aplicação usecase](../cursos/fullcycle/full-cycle-3/f338-admin-catalogo-de-video-codeflix-php/m04-camada-de-aplicacao-categorias/f338-m04-a02-criar-a-camada-de-aplicacao-usecase.md) — Admin catalogo de vídeo - Codeflix - PHP, 21%
 - [Organizando melhor os erros da aplicação](../cursos/fullcycle/full-cycle-4/f415-arquitetura-em-camadas-e-mvc/m04-camada-de-negocios-implementando-a/f415-m04-a03-organizando-melhor-os-erros-da-aplicacao.md)
   - fullcycle3: [Teste e2e delete video not found](../cursos/fullcycle/full-cycle-3/f338-admin-catalogo-de-video-codeflix-php/m33-api-com-tdd-e-testes-e2e-api-de-videos/f338-m33-a30-teste-e2e-delete-video-not-found.md) — Admin catalogo de vídeo - Codeflix - PHP, 34%
   - fullcycle3: [Teste 2e2 api show not found](../cursos/fullcycle/full-cycle-3/f338-admin-catalogo-de-video-codeflix-php/m33-api-com-tdd-e-testes-e2e-api-de-videos/f338-m33-a14-teste-2e2-api-show-not-found.md) — Admin catalogo de vídeo - Codeflix - PHP, 27%
   - fullcycle3: [Verificando casos de not found fo Video no UploadMedias](../cursos/fullcycle/full-cycle-3/f336-admin-catalogo-de-video-codeflix-net-back-end/m16-videos-use-cases/f336-m16-a38-verificando-casos-de-not-found-fo-video-no.md) — Admin catalogo de vídeo - Codeflix - .NET (Back-end), 24%
 - [Criando o CompanyService](../cursos/fullcycle/full-cycle-4/f415-arquitetura-em-camadas-e-mvc/m04-camada-de-negocios-implementando-a/f415-m04-a04-criando-o-companyservice.md)
-  - fullcycle3: [Criar objeto de valor de cnpj](../cursos/fullcycle/full-cycle-3/f340-microsservico-assinaturas-com-php-back-end/m11-finalizando-as-entidades/f340-m11-a11-criar-objeto-de-valor-de-cnpj.md) — Microsserviço: Assinaturas com PHP (Back-end), 36%
+  - fullcycle3: [Criar objeto de valor de cnpj](../cursos/fullcycle/full-cycle-3/f340-microsservico-assinaturas-com-php-back-end/m11-finalizando-as-entidades/f340-m11-a11-criar-objeto-de-valor-de-cnpj.md) — Microsserviço: Assinaturas com PHP (Back-end), 35%
   - fullcycle3: [Definir a propriedade vo de tipo na entidade de usuário](../cursos/fullcycle/full-cycle-3/f340-microsservico-assinaturas-com-php-back-end/m11-finalizando-as-entidades/f340-m11-a12-definir-a-propriedade-vo-de-tipo-na-entidade-de.md) — Microsserviço: Assinaturas com PHP (Back-end), 23%
   - fullcycle3: [Testar o objeto de valor de cpf](../cursos/fullcycle/full-cycle-3/f340-microsservico-assinaturas-com-php-back-end/m11-finalizando-as-entidades/f340-m11-a10-testar-o-objeto-de-valor-de-cpf.md) — Microsserviço: Assinaturas com PHP (Back-end), 22%
 - [Ligando Services Como Usar Dependências em Múltiplos Contextos](../cursos/fullcycle/full-cycle-4/f415-arquitetura-em-camadas-e-mvc/m04-camada-de-negocios-implementando-a/f415-m04-a05-ligando-services-como-usar-dependencias-em.md)
@@ -2043,9 +2041,9 @@ Aulas de outros cursos que parecem tratar do mesmo assunto, por semelhança de v
 - [Implementando um Repositório para funcionário](../cursos/fullcycle/full-cycle-4/f415-arquitetura-em-camadas-e-mvc/m05-camada-de-persistencia-gerenciamento-de/f415-m05-a02-implementando-um-repositorio-para-funcionario.md)
   - fullcycle3: [Implementando método find no ClientRepository](../cursos/fullcycle/full-cycle-3/f323-sistemas-monoliticos/m06-modulo-clientadm/f323-m06-a05-implementando-metodo-find-no-clientrepository.md) — Sistemas monolíticos, 22%
 - [Implementando um Repositório para empresa](../cursos/fullcycle/full-cycle-4/f415-arquitetura-em-camadas-e-mvc/m05-camada-de-persistencia-gerenciamento-de/f415-m05-a03-implementando-um-repositorio-para-empresa.md)
-  - fullcycle3: [Criar objeto de valor de cnpj](../cursos/fullcycle/full-cycle-3/f340-microsservico-assinaturas-com-php-back-end/m11-finalizando-as-entidades/f340-m11-a11-criar-objeto-de-valor-de-cnpj.md) — Microsserviço: Assinaturas com PHP (Back-end), 24%
+  - fullcycle3: [Criar objeto de valor de cnpj](../cursos/fullcycle/full-cycle-3/f340-microsservico-assinaturas-com-php-back-end/m11-finalizando-as-entidades/f340-m11-a11-criar-objeto-de-valor-de-cnpj.md) — Microsserviço: Assinaturas com PHP (Back-end), 25%
 - [Testes e ajustes finais](../cursos/fullcycle/full-cycle-4/f415-arquitetura-em-camadas-e-mvc/m05-camada-de-persistencia-gerenciamento-de/f415-m05-a04-testes-e-ajustes-finais.md)
-  - fullcycle3: [Criar objeto de valor de cnpj](../cursos/fullcycle/full-cycle-3/f340-microsservico-assinaturas-com-php-back-end/m11-finalizando-as-entidades/f340-m11-a11-criar-objeto-de-valor-de-cnpj.md) — Microsserviço: Assinaturas com PHP (Back-end), 23%
+  - fullcycle3: [Criar objeto de valor de cnpj](../cursos/fullcycle/full-cycle-3/f340-microsservico-assinaturas-com-php-back-end/m11-finalizando-as-entidades/f340-m11-a11-criar-objeto-de-valor-de-cnpj.md) — Microsserviço: Assinaturas com PHP (Back-end), 24%
 - [Benefícios e Desvantagens de Arquitetura em Camadas](../cursos/fullcycle/full-cycle-4/f415-arquitetura-em-camadas-e-mvc/m06-comparacoes-e-extensoes-do-padrao-mvc/f415-m06-a01-beneficios-e-desvantagens-de-arquitetura-em.md)
   - fullcycle: [Arquitetura de Software e Consolidação](../cursos/fullcycle/engenharia-de-software-com-ia/fc11-arquitetura-na-era-da-ia/m01-introducao/fc11-m01-a04-arquitetura-de-software-e-consolidacao.md) — Arquitetura na Era da IA, 35%
   - fullcycle: [Arquitetura na Era da IA](../cursos/fullcycle/engenharia-de-software-com-ia/fc11-arquitetura-na-era-da-ia/m01-introducao/fc11-m01-a01-arquitetura-na-era-da-ia.md) — Arquitetura na Era da IA, 34%
@@ -2073,7 +2071,7 @@ Aulas de outros cursos que parecem tratar do mesmo assunto, por semelhança de v
 - [Single-Tenant - Prático](../cursos/fullcycle/full-cycle-4/f416-arquitetura-multitenant/m03-modelos-de-arquitetura-multitenant/f416-m03-a03-single-tenant-pratico.md)
   - fullcycle: [Arquitetura de Software e Consolidação](../cursos/fullcycle/engenharia-de-software-com-ia/fc11-arquitetura-na-era-da-ia/m01-introducao/fc11-m01-a04-arquitetura-de-software-e-consolidacao.md) — Arquitetura na Era da IA, 21%
 - [Shared Database, Isolated Schema](../cursos/fullcycle/full-cycle-4/f416-arquitetura-multitenant/m03-modelos-de-arquitetura-multitenant/f416-m03-a04-shared-database-isolated-schema.md)
-  - fullcycle3: [Atualização do Schema no projeto de testes e2e](../cursos/fullcycle/full-cycle-3/f337-microsservico-api-do-catalogo-com-net-back/m20-api-graphql-video/f337-m20-a03-atualizacao-do-schema-no-projeto-de-testes-e2e.md) — Microsserviço: API do Catálogo com .Net ( Back-end ), 24%
+  - fullcycle3: [Atualização do Schema no projeto de testes e2e](../cursos/fullcycle/full-cycle-3/f337-microsservico-api-do-catalogo-com-net-back/m20-api-graphql-video/f337-m20-a03-atualizacao-do-schema-no-projeto-de-testes-e2e.md) — Microsserviço: API do Catálogo com .Net ( Back-end ), 23%
 - [Shared Database, Shared Schema](../cursos/fullcycle/full-cycle-4/f416-arquitetura-multitenant/m03-modelos-de-arquitetura-multitenant/f416-m03-a06-shared-database-shared-schema.md)
   - fullcycle3: [Atualização do Schema no projeto de testes e2e](../cursos/fullcycle/full-cycle-3/f337-microsservico-api-do-catalogo-com-net-back/m20-api-graphql-video/f337-m20-a03-atualizacao-do-schema-no-projeto-de-testes-e2e.md) — Microsserviço: API do Catálogo com .Net ( Back-end ), 27%
 - [Modelo híbrido - Quando e como usar](../cursos/fullcycle/full-cycle-4/f416-arquitetura-multitenant/m03-modelos-de-arquitetura-multitenant/f416-m03-a11-modelo-hibrido-quando-e-como-usar.md)
@@ -2137,7 +2135,7 @@ Aulas de outros cursos que parecem tratar do mesmo assunto, por semelhança de v
 - [Multi-tenancy em microsserviços do gateway à persistência](../cursos/fullcycle/full-cycle-4/f416-arquitetura-multitenant/m07-escalabilidade-microsservicos-e-design/f416-m07-a02-multi-tenancy-em-microsservicos-do-gateway-a.md)
   - devopspro: [Propagação de Contexto](../cursos/devopspro/devops-pro-2/dp22-service-mesh-e-istio/m03-observabilidade/dp22-m03-a13-propagacao-de-contexto.md) — Service Mesh e Istio, 21%
 - [Gerenciamento de contexto multi-tenant com distributed tracing](../cursos/fullcycle/full-cycle-4/f416-arquitetura-multitenant/m07-escalabilidade-microsservicos-e-design/f416-m07-a03-gerenciamento-de-contexto-multi-tenant-com.md)
-  - devopspro: [Introdução a Tracing](../cursos/devopspro/devops-pro-2/dp11-tracing-com-jaeger/m01-introducao/dp11-m01-a01-introducao-a-tracing.md) — Tracing com Jaeger, 39%
+  - devopspro: [Introdução a Tracing](../cursos/devopspro/devops-pro-2/dp11-tracing-com-jaeger/m01-introducao/dp11-m01-a01-introducao-a-tracing.md) — Tracing com Jaeger, 38%
   - devopspro: [Arquitetura de Tracing no Istio](../cursos/devopspro/devops-pro-2/dp22-service-mesh-e-istio/m03-observabilidade/dp22-m03-a10-arquitetura-de-tracing-no-istio.md) — Service Mesh e Istio, 38%
   - fullcycle3: [Tracing](../cursos/fullcycle/full-cycle-3/f307-api-gateway/m05-observabilidade/f307-m05-a03-tracing.md) — API Gateway, 36%
 - [Gerenciamento de ciclos de vida (provisionamento, arquivamento, exclusão)](../cursos/fullcycle/full-cycle-4/f416-arquitetura-multitenant/m08-design-e-operacoes-avancadas-multi/f416-m08-a03-gerenciamento-de-ciclos-de-vida-provisionamento.md)
@@ -2182,6 +2180,8 @@ Aulas de outros cursos que parecem tratar do mesmo assunto, por semelhança de v
   - fullcycle3: [Implementando o endpoint de delete de categoria por id](../cursos/fullcycle/full-cycle-3/f330-admin-catalogo-de-video-codeflix-java-back/m08-api-de-categoria/f330-m08-a14-implementando-o-endpoint-de-delete-de-categoria.md) — Admin catalogo de vídeo - Codeflix - Java (Back-end), 29%
   - fullcycle3: [Teste endpoint delete category](../cursos/fullcycle/full-cycle-3/f336-admin-catalogo-de-video-codeflix-net-back-end/m06-api-interface-adapters/f336-m06-a15-teste-endpoint-delete-category.md) — Admin catalogo de vídeo - Codeflix - .NET (Back-end), 27%
   - fullcycle3: [Acessando endpoint de capturar um video](../cursos/fullcycle/full-cycle-3/f344-admin-catalogo-de-video-codeflix-typescript/m24-video-api/f344-m24-a07-acessando-endpoint-de-capturar-um-video.md) — Admin catalogo de vídeo - Codeflix - Typescript (Back-end), 27%
+- [Criação do endpoint GetAllPaginatedTaskHistory](../cursos/fullcycle/full-cycle-4/f416-arquitetura-multitenant/m09-projeto-arquitetando-um-app-multi-tenant/f416-m09-a12-criacao-do-endpoint-getallpaginatedtaskhistory.md)
+  - fullcycle3: [Query params](../cursos/fullcycle/full-cycle-3/f342-microsservico-api-do-catalogo-com-python/m07-configurando-api-http/f342-m07-a05-query-params.md) — Microsserviço: API do Catálogo com Python ( Back-end ), 20%
 - [Criação do consumer CreateTaskHistory](../cursos/fullcycle/full-cycle-4/f416-arquitetura-multitenant/m09-projeto-arquitetando-um-app-multi-tenant/f416-m09-a13-criacao-do-consumer-createtaskhistory.md)
   - fullcycle3: [Executando o consumer](../cursos/fullcycle/full-cycle-3/f342-microsservico-api-do-catalogo-com-python/m10-video/f342-m10-a04-executando-o-consumer.md) — Microsserviço: API do Catálogo com Python ( Back-end ), 25%
   - fullcycle3: [Kafka consumer genérico](../cursos/fullcycle/full-cycle-3/f337-microsservico-api-do-catalogo-com-net-back/m12-kafka-consumer-generico/f337-m12-a03-kafka-consumer-generico.md) — Microsserviço: API do Catálogo com .Net ( Back-end ), 24%
@@ -2195,7 +2195,7 @@ Aulas de outros cursos que parecem tratar do mesmo assunto, por semelhança de v
 - [Build da imagem do backend e monitorando traces com Jaeger](../cursos/fullcycle/full-cycle-4/f416-arquitetura-multitenant/m09-projeto-arquitetando-um-app-multi-tenant/f416-m09-a19-build-da-imagem-do-backend-e-monitorando-traces.md)
   - fullcycle: [Enviando traces para o Jaeger via OTLP](../cursos/fullcycle/engenharia-de-software-com-ia/fc11-arquitetura-na-era-da-ia/m07-observabilidade/fc11-m07-a07-enviando-traces-para-o-jaeger-via-otlp.md) — Arquitetura na Era da IA, 36%
   - fullcycle: [Código e Docker Compose](../cursos/fullcycle/engenharia-de-software-com-ia/fc11-arquitetura-na-era-da-ia/m07-observabilidade/fc11-m07-a09-codigo-e-docker-compose.md) — Arquitetura na Era da IA, 26%
-  - fullcycle3: [Configurando addons](../cursos/fullcycle/full-cycle-3/f306-service-mesh-com-istio/m03-instalacao/f306-m03-a07-configurando-addons.md) — Service Mesh com Istio, 25%
+  - fullcycle3: [Configurando addons](../cursos/fullcycle/full-cycle-3/f306-service-mesh-com-istio/m03-instalacao/f306-m03-a07-configurando-addons.md) — Service Mesh com Istio, 26%
 - [Conclusão](../cursos/fullcycle/full-cycle-4/f416-arquitetura-multitenant/m09-projeto-arquitetando-um-app-multi-tenant/f416-m09-a20-conclusao.md)
   - fullcycle3: [Diferença entre arquitetura de software para design de software](../cursos/fullcycle/full-cycle-3/f339-microsservico-api-do-catalogo-com-php-back/m06-category-application/f339-m06-a02-diferenca-entre-arquitetura-de-software-para.md) — Microsserviço: API do Catálogo com PHP ( Back-end ), 31%
   - fullcycle: [Arquitetura de Software e Consolidação](../cursos/fullcycle/engenharia-de-software-com-ia/fc11-arquitetura-na-era-da-ia/m01-introducao/fc11-m01-a04-arquitetura-de-software-e-consolidacao.md) — Arquitetura na Era da IA, 27%
@@ -2238,7 +2238,7 @@ Aulas de outros cursos que parecem tratar do mesmo assunto, por semelhança de v
 - [Clean Architecture - Fundamentos e estruturas](../cursos/fullcycle/full-cycle-4/f417-arquitetura-hexagonal-e-clean-architecture/m03-fundamentos-da-clean-architecture/f417-m03-a03-clean-architecture-fundamentos-e-estruturas.md)
   - fullcycle3: [Origem da Clean Architecture](../cursos/fullcycle/full-cycle-3/f322-clean-architecture/m01-conceitos-basicos/f322-m01-a02-origem-da-clean-architecture.md) — Clean Architecture, 47%
   - fullcycle3: [Hexagonal vs Clean vs Onion](../cursos/fullcycle/full-cycle-3/f321-arquitetura-hexagonal/m01-introducao-a-arquitetura-hexagonal/f321-m01-a07-hexagonal-vs-clean-vs-onion.md) — Arquitetura hexagonal, 39%
-  - fullcycle3: [Sobre casos de uso](../cursos/fullcycle/full-cycle-3/f344-admin-catalogo-de-video-codeflix-typescript/m08-categoria-casos-de-uso/f344-m08-a01-sobre-casos-de-uso.md) — Admin catalogo de vídeo - Codeflix - Typescript (Back-end), 33%
+  - fullcycle3: [Sobre casos de uso](../cursos/fullcycle/full-cycle-3/f344-admin-catalogo-de-video-codeflix-typescript/m08-categoria-casos-de-uso/f344-m08-a01-sobre-casos-de-uso.md) — Admin catalogo de vídeo - Codeflix - Typescript (Back-end), 34%
 - [A regra de dependência](../cursos/fullcycle/full-cycle-4/f417-arquitetura-hexagonal-e-clean-architecture/m03-fundamentos-da-clean-architecture/f417-m03-a04-a-regra-de-dependencia.md)
   - fullcycle3: [Caso de uso de criação de Categoria](../cursos/fullcycle/full-cycle-3/f344-admin-catalogo-de-video-codeflix-typescript/m08-categoria-casos-de-uso/f344-m08-a02-caso-de-uso-de-criacao-de-categoria.md) — Admin catalogo de vídeo - Codeflix - Typescript (Back-end), 22%
   - fullcycle3: [Introdução aos casos de uso](../cursos/fullcycle/full-cycle-3/f341-projeto-pratico-python-back-end/m04-casos-de-uso-category-parte-1/f341-m04-a01-introducao-aos-casos-de-uso.md) — Projeto prático - Python ( Back-end )., 21%
@@ -2254,7 +2254,7 @@ Aulas de outros cursos que parecem tratar do mesmo assunto, por semelhança de v
   - fullcycle3: [Mensageria](../cursos/fullcycle/full-cycle-3/f329-arquitetura-do-projeto-pratico-codeflix/m01-visao-geral/f329-m01-a07-mensageria.md) — Arquitetura do projeto prático - Codeflix, 30%
   - fullcycle3: [Criando container para o RabbitMQ](../cursos/fullcycle/full-cycle-3/f344-admin-catalogo-de-video-codeflix-typescript/m26-rabbitmq/f344-m26-a02-criando-container-para-o-rabbitmq.md) — Admin catalogo de vídeo - Codeflix - Typescript (Back-end), 22%
 - [O protocolo AMQP](../cursos/fullcycle/full-cycle-4/f418-rabbitmq/m02-introducao-ao-rabbitmq/f418-m02-a03-o-protocolo-amqp.md)
-  - fullcycle3: [Criando setup de testes de amqp](../cursos/fullcycle/full-cycle-3/f330-admin-catalogo-de-video-codeflix-java-back/m27-video-domain-events/f330-m27-a12-criando-setup-de-testes-de-amqp.md) — Admin catalogo de vídeo - Codeflix - Java (Back-end), 37%
+  - fullcycle3: [Criando setup de testes de amqp](../cursos/fullcycle/full-cycle-3/f330-admin-catalogo-de-video-codeflix-java-back/m27-video-domain-events/f330-m27-a12-criando-setup-de-testes-de-amqp.md) — Admin catalogo de vídeo - Codeflix - Java (Back-end), 36%
   - fullcycle3: [Criando o amqp listener de encoder de video](../cursos/fullcycle/full-cycle-3/f330-admin-catalogo-de-video-codeflix-java-back/m28-listener-do-encoder-de-video/f330-m28-a04-criando-o-amqp-listener-de-encoder-de-video.md) — Admin catalogo de vídeo - Codeflix - Java (Back-end), 34%
   - fullcycle3: [Criando reprocessamento de mensagens com erro parte 2](../cursos/fullcycle/full-cycle-3/f344-admin-catalogo-de-video-codeflix-typescript/m26-rabbitmq/f344-m26-a26-criando-reprocessamento-de-mensagens-com-erro.md) — Admin catalogo de vídeo - Codeflix - Typescript (Back-end), 23%
 - [Comparação do RabbitMQ com outras ferramentas](../cursos/fullcycle/full-cycle-4/f418-rabbitmq/m02-introducao-ao-rabbitmq/f418-m02-a04-comparacao-do-rabbitmq-com-outras-ferramentas.md)
@@ -2266,7 +2266,7 @@ Aulas de outros cursos que parecem tratar do mesmo assunto, por semelhança de v
   - fullcycle3: [O mundo dos eventos](../cursos/fullcycle/full-cycle-3/f327-apache-kafka/m01-introducao/f327-m01-a02-o-mundo-dos-eventos.md) — Apache Kafka, 23%
 - [Arquitetura do RabbitMQtscproj](../cursos/fullcycle/full-cycle-4/f418-rabbitmq/m02-introducao-ao-rabbitmq/f418-m02-a06-arquitetura-do-rabbitmqtscproj.md)
   - fullcycle: [Arquitetura de Software e Consolidação](../cursos/fullcycle/engenharia-de-software-com-ia/fc11-arquitetura-na-era-da-ia/m01-introducao/fc11-m01-a04-arquitetura-de-software-e-consolidacao.md) — Arquitetura na Era da IA, 32%
-  - fullcycle: [Arquitetura na Era da IA](../cursos/fullcycle/engenharia-de-software-com-ia/fc11-arquitetura-na-era-da-ia/m01-introducao/fc11-m01-a01-arquitetura-na-era-da-ia.md) — Arquitetura na Era da IA, 30%
+  - fullcycle: [Arquitetura na Era da IA](../cursos/fullcycle/engenharia-de-software-com-ia/fc11-arquitetura-na-era-da-ia/m01-introducao/fc11-m01-a01-arquitetura-na-era-da-ia.md) — Arquitetura na Era da IA, 31%
   - fullcycle: [Arquitetura de Solução](../cursos/fullcycle/engenharia-de-software-com-ia/fc11-arquitetura-na-era-da-ia/m01-introducao/fc11-m01-a03-arquitetura-de-solucao.md) — Arquitetura na Era da IA, 29%
 - [Configuração do ambiente de desenvolvimento](../cursos/fullcycle/full-cycle-4/f418-rabbitmq/m03-primeiros-contatos-com-rabbitmq/f418-m03-a01-configuracao-do-ambiente-de-desenvolvimento.md)
   - fullcycle3: [Instalando Docker](../cursos/fullcycle/full-cycle-3/f302-docker/m01-comecando-do-zero/f302-m01-a02-instalando-docker.md) — Docker, 49%
@@ -2285,7 +2285,7 @@ Aulas de outros cursos que parecem tratar do mesmo assunto, por semelhança de v
   - fullcycle3: [Criando setup de testes de amqp](../cursos/fullcycle/full-cycle-3/f330-admin-catalogo-de-video-codeflix-java-back/m27-video-domain-events/f330-m27-a12-criando-setup-de-testes-de-amqp.md) — Admin catalogo de vídeo - Codeflix - Java (Back-end), 27%
   - fullcycle3: [Criando o amqp listener de encoder de video](../cursos/fullcycle/full-cycle-3/f330-admin-catalogo-de-video-codeflix-java-back/m28-listener-do-encoder-de-video/f330-m28-a04-criando-o-amqp-listener-de-encoder-de-video.md) — Admin catalogo de vídeo - Codeflix - Java (Back-end), 27%
 - [Primeiro exemplo de conexão com RabbitMQ](../cursos/fullcycle/full-cycle-4/f418-rabbitmq/m03-primeiros-contatos-com-rabbitmq/f418-m03-a06-primeiro-exemplo-de-conexao-com-rabbitmq.md)
-  - fullcycle3: [RabbitMQ Dispatcher](../cursos/fullcycle/full-cycle-3/f341-projeto-pratico-python-back-end/m14-domain-events/f341-m14-a06-rabbitmq-dispatcher.md) — Projeto prático - Python ( Back-end )., 38%
+  - fullcycle3: [RabbitMQ Dispatcher](../cursos/fullcycle/full-cycle-3/f341-projeto-pratico-python-back-end/m14-domain-events/f341-m14-a06-rabbitmq-dispatcher.md) — Projeto prático - Python ( Back-end )., 37%
   - fullcycle3: [Rodando rabbitmq com docker](../cursos/fullcycle/full-cycle-3/f330-admin-catalogo-de-video-codeflix-java-back/m27-video-domain-events/f330-m27-a02-rodando-rabbitmq-com-docker.md) — Admin catalogo de vídeo - Codeflix - Java (Back-end), 32%
   - fullcycle3: [Configurando a conexão com o RabbitMQ via Service Provider](../cursos/fullcycle/full-cycle-3/f336-admin-catalogo-de-video-codeflix-net-back-end/m20-videos-api-interface-adapters/f336-m20-a03-configurando-a-conexao-com-o-rabbitmq-via-service.md) — Admin catalogo de vídeo - Codeflix - .NET (Back-end), 30%
 - [Primeiro exemplo de producer e consumer](../cursos/fullcycle/full-cycle-4/f418-rabbitmq/m03-primeiros-contatos-com-rabbitmq/f418-m03-a07-primeiro-exemplo-de-producer-e-consumer.md)
@@ -2293,7 +2293,7 @@ Aulas de outros cursos que parecem tratar do mesmo assunto, por semelhança de v
   - fullcycle3: [Testando o RabbitMQ Message Producer](../cursos/fullcycle/full-cycle-3/f336-admin-catalogo-de-video-codeflix-net-back-end/m19-domain-events/f336-m19-a15-testando-o-rabbitmq-message-producer.md) — Admin catalogo de vídeo - Codeflix - .NET (Back-end), 35%
   - fullcycle3: [Publicando primeira mensagem](../cursos/fullcycle/full-cycle-3/f327-apache-kafka/m03-desenvolvendo-produtor-e-consumidor/f327-m03-a05-publicando-primeira-mensagem.md) — Apache Kafka, 31%
 - [Formato das mensagens](../cursos/fullcycle/full-cycle-4/f418-rabbitmq/m04-basico-sobre-producao-e-consumo-de/f418-m04-a01-formato-das-mensagens.md)
-  - fullcycle3: [Consumindo e produzindo mensagens](../cursos/fullcycle/full-cycle-3/f327-apache-kafka/m02-conceitos-basicos-na-pratica/f327-m02-a04-consumindo-e-produzindo-mensagens.md) — Apache Kafka, 31%
+  - fullcycle3: [Consumindo e produzindo mensagens](../cursos/fullcycle/full-cycle-3/f327-apache-kafka/m02-conceitos-basicos-na-pratica/f327-m02-a04-consumindo-e-produzindo-mensagens.md) — Apache Kafka, 30%
   - fullcycle3: [Criando consumidor do video](../cursos/fullcycle/full-cycle-3/f344-admin-catalogo-de-video-codeflix-typescript/m26-rabbitmq/f344-m26-a13-criando-consumidor-do-video.md) — Admin catalogo de vídeo - Codeflix - Typescript (Back-end), 23%
   - fullcycle3: [Publicando primeira mensagem](../cursos/fullcycle/full-cycle-3/f327-apache-kafka/m03-desenvolvendo-produtor-e-consumidor/f327-m03-a05-publicando-primeira-mensagem.md) — Apache Kafka, 22%
 - [Asserção de filas](../cursos/fullcycle/full-cycle-4/f418-rabbitmq/m04-basico-sobre-producao-e-consumo-de/f418-m04-a02-assercao-de-filas.md)
@@ -2301,10 +2301,10 @@ Aulas de outros cursos que parecem tratar do mesmo assunto, por semelhança de v
   - fullcycle: [Tópicos, Filas, Kafka e RabbitMQ](../cursos/fullcycle/engenharia-de-software-com-ia/fc02-bonus-mba/m04-comunicacao-e-resiliencia/fc02-m04-a05-topicos-filas-kafka-e-rabbitmq.md) — Bônus MBA, 21%
 - [Trabalhando com múltiplos consumidores](../cursos/fullcycle/full-cycle-4/f418-rabbitmq/m04-basico-sobre-producao-e-consumo-de/f418-m04-a03-trabalhando-com-multiplos-consumidores.md)
   - fullcycle3: [Consumindo mensagens](../cursos/fullcycle/full-cycle-3/f327-apache-kafka/m03-desenvolvendo-produtor-e-consumidor/f327-m03-a10-consumindo-mensagens.md) — Apache Kafka, 28%
-  - fullcycle3: [Introdução aos consumer groups](../cursos/fullcycle/full-cycle-3/f327-apache-kafka/m02-conceitos-basicos-na-pratica/f327-m02-a05-introducao-aos-consumer-groups.md) — Apache Kafka, 28%
+  - fullcycle3: [Introdução aos consumer groups](../cursos/fullcycle/full-cycle-3/f327-apache-kafka/m02-conceitos-basicos-na-pratica/f327-m02-a05-introducao-aos-consumer-groups.md) — Apache Kafka, 27%
   - fullcycle3: [Habilitando modo standalone para os consumidores do RabbitMQ](../cursos/fullcycle/full-cycle-3/f344-admin-catalogo-de-video-codeflix-typescript/m26-rabbitmq/f344-m26-a30-habilitando-modo-standalone-para-os-consumidores.md) — Admin catalogo de vídeo - Codeflix - Typescript (Back-end), 26%
 - [Confirmação de entrega das mensagens](../cursos/fullcycle/full-cycle-4/f418-rabbitmq/m04-basico-sobre-producao-e-consumo-de/f418-m04-a04-confirmacao-de-entrega-das-mensagens.md)
-  - fullcycle3: [Garantias de entrega](../cursos/fullcycle/full-cycle-3/f324-arquitetura-baseada-em-microsservicos/m04-resiliencia/f324-m04-a11-garantias-de-entrega.md) — Arquitetura baseada em microsserviços, 26%
+  - fullcycle3: [Garantias de entrega](../cursos/fullcycle/full-cycle-3/f324-arquitetura-baseada-em-microsservicos/m04-resiliencia/f324-m04-a11-garantias-de-entrega.md) — Arquitetura baseada em microsserviços, 25%
   - fullcycle3: [Garantia de entrega de mensagens](../cursos/fullcycle/full-cycle-3/f327-apache-kafka/m01-introducao/f327-m01-a10-garantia-de-entrega-de-mensagens.md) — Apache Kafka, 24%
   - fullcycle3: [Confiabilidade](../cursos/fullcycle/full-cycle-3/f326-rabbitmq/m01-rabbitmq/f326-m01-a03-confiabilidade.md) — RabbitMQ, 23%
 - [Comunicação assíncrona](../cursos/fullcycle/full-cycle-4/f418-rabbitmq/m04-basico-sobre-producao-e-consumo-de/f418-m04-a05-comunicacao-assincrona.md)
@@ -2313,12 +2313,12 @@ Aulas de outros cursos que parecem tratar do mesmo assunto, por semelhança de v
   - fullcycle: [Comunicação síncrona VS Comunicação assíncrona](../cursos/fullcycle/engenharia-de-software-com-ia/fc02-bonus-mba/m04-comunicacao-e-resiliencia/fc02-m04-a02-comunicacao-sincrona-vs-comunicacao-assincrona.md) — Bônus MBA, 27%
 - [Padrão Queue](../cursos/fullcycle/full-cycle-4/f418-rabbitmq/m04-basico-sobre-producao-e-consumo-de/f418-m04-a06-padrao-queue.md)
   - fullcycle: [Tópicos, Filas, Kafka e RabbitMQ](../cursos/fullcycle/engenharia-de-software-com-ia/fc02-bonus-mba/m04-comunicacao-e-resiliencia/fc02-m04-a05-topicos-filas-kafka-e-rabbitmq.md) — Bônus MBA, 32%
-  - fullcycle: [Comunicação assíncrona](../cursos/fullcycle/engenharia-de-software-com-ia/fc02-bonus-mba/m04-comunicacao-e-resiliencia/fc02-m04-a03-comunicacao-assincrona.md) — Bônus MBA, 27%
+  - fullcycle: [Comunicação assíncrona](../cursos/fullcycle/engenharia-de-software-com-ia/fc02-bonus-mba/m04-comunicacao-e-resiliencia/fc02-m04-a03-comunicacao-assincrona.md) — Bônus MBA, 28%
   - fullcycle3: [Trabalhe de forma assíncrona](../cursos/fullcycle/full-cycle-3/f324-arquitetura-baseada-em-microsservicos/m04-resiliencia/f324-m04-a09-trabalhe-de-forma-assincrona.md) — Arquitetura baseada em microsserviços, 24%
 - [Padrão Pub Sub](../cursos/fullcycle/full-cycle-4/f418-rabbitmq/m04-basico-sobre-producao-e-consumo-de/f418-m04-a07-padrao-pub-sub.md)
   - fullcycle: [Tópicos, Filas, Kafka e RabbitMQ](../cursos/fullcycle/engenharia-de-software-com-ia/fc02-bonus-mba/m04-comunicacao-e-resiliencia/fc02-m04-a05-topicos-filas-kafka-e-rabbitmq.md) — Bônus MBA, 32%
   - fullcycle3: [Bônus criar exchange e queue e fazer o bind automaticamente](../cursos/fullcycle/full-cycle-3/f338-admin-catalogo-de-video-codeflix-php/m37-rabbitmq/f338-m37-a10-bonus-criar-exchange-e-queue-e-fazer-o-bind.md) — Admin catalogo de vídeo - Codeflix - PHP, 26%
-  - fullcycle3: [Enviar mensagem para exchange](../cursos/fullcycle/full-cycle-3/f338-admin-catalogo-de-video-codeflix-php/m37-rabbitmq/f338-m37-a09-enviar-mensagem-para-exchange.md) — Admin catalogo de vídeo - Codeflix - PHP, 24%
+  - fullcycle3: [Enviar mensagem para exchange](../cursos/fullcycle/full-cycle-3/f338-admin-catalogo-de-video-codeflix-php/m37-rabbitmq/f338-m37-a09-enviar-mensagem-para-exchange.md) — Admin catalogo de vídeo - Codeflix - PHP, 25%
 - [Padrão Work Queue](../cursos/fullcycle/full-cycle-4/f418-rabbitmq/m04-basico-sobre-producao-e-consumo-de/f418-m04-a08-padrao-work-queue.md)
   - fullcycle3: [Corrigindo erro de criação da dead letter queue](../cursos/fullcycle/full-cycle-3/f344-admin-catalogo-de-video-codeflix-typescript/m26-rabbitmq/f344-m26-a27-corrigindo-erro-de-criacao-da-dead-letter-queue.md) — Admin catalogo de vídeo - Codeflix - Typescript (Back-end), 36%
   - fullcycle3: [Simulador de Comportamento](../cursos/fullcycle/full-cycle-3/f326-rabbitmq/m01-rabbitmq/f326-m01-a02-simulador-de-comportamento.md) — RabbitMQ, 23%
@@ -2333,31 +2333,31 @@ Aulas de outros cursos que parecem tratar do mesmo assunto, por semelhança de v
 - [Direct Exchange](../cursos/fullcycle/full-cycle-4/f418-rabbitmq/m05-exchange/f418-m05-a02-direct-exchange.md)
   - fullcycle3: [Bônus criar exchange e queue e fazer o bind automaticamente](../cursos/fullcycle/full-cycle-3/f338-admin-catalogo-de-video-codeflix-php/m37-rabbitmq/f338-m37-a10-bonus-criar-exchange-e-queue-e-fazer-o-bind.md) — Admin catalogo de vídeo - Codeflix - PHP, 53%
   - fullcycle3: [Configuracao manunal dos recursos do rabbitmq](../cursos/fullcycle/full-cycle-3/f330-admin-catalogo-de-video-codeflix-java-back/m27-video-domain-events/f330-m27-a03-configuracao-manunal-dos-recursos-do-rabbitmq.md) — Admin catalogo de vídeo - Codeflix - Java (Back-end), 41%
-  - fullcycle3: [Enviar mensagem para exchange](../cursos/fullcycle/full-cycle-3/f338-admin-catalogo-de-video-codeflix-php/m37-rabbitmq/f338-m37-a09-enviar-mensagem-para-exchange.md) — Admin catalogo de vídeo - Codeflix - PHP, 38%
+  - fullcycle3: [Enviar mensagem para exchange](../cursos/fullcycle/full-cycle-3/f338-admin-catalogo-de-video-codeflix-php/m37-rabbitmq/f338-m37-a09-enviar-mensagem-para-exchange.md) — Admin catalogo de vídeo - Codeflix - PHP, 40%
 - [Asserção de exchanges](../cursos/fullcycle/full-cycle-4/f418-rabbitmq/m05-exchange/f418-m05-a03-assercao-de-exchanges.md)
   - fullcycle3: [Sobre a integração do RabbitMQ com o projeto](../cursos/fullcycle/full-cycle-3/f344-admin-catalogo-de-video-codeflix-typescript/m26-rabbitmq/f344-m26-a01-sobre-a-integracao-do-rabbitmq-com-o-projeto.md) — Admin catalogo de vídeo - Codeflix - Typescript (Back-end), 29%
   - fullcycle3: [Bônus criar exchange e queue e fazer o bind automaticamente](../cursos/fullcycle/full-cycle-3/f338-admin-catalogo-de-video-codeflix-php/m37-rabbitmq/f338-m37-a10-bonus-criar-exchange-e-queue-e-fazer-o-bind.md) — Admin catalogo de vídeo - Codeflix - PHP, 26%
-  - fullcycle3: [Enviar mensagem para exchange](../cursos/fullcycle/full-cycle-3/f338-admin-catalogo-de-video-codeflix-php/m37-rabbitmq/f338-m37-a09-enviar-mensagem-para-exchange.md) — Admin catalogo de vídeo - Codeflix - PHP, 25%
+  - fullcycle3: [Enviar mensagem para exchange](../cursos/fullcycle/full-cycle-3/f338-admin-catalogo-de-video-codeflix-php/m37-rabbitmq/f338-m37-a09-enviar-mensagem-para-exchange.md) — Admin catalogo de vídeo - Codeflix - PHP, 26%
 - [Bindings e routing keys automatizados](../cursos/fullcycle/full-cycle-4/f418-rabbitmq/m05-exchange/f418-m05-a04-bindings-e-routing-keys-automatizados.md)
   - fullcycle3: [Configuracao manunal dos recursos do rabbitmq](../cursos/fullcycle/full-cycle-3/f330-admin-catalogo-de-video-codeflix-java-back/m27-video-domain-events/f330-m27-a03-configuracao-manunal-dos-recursos-do-rabbitmq.md) — Admin catalogo de vídeo - Codeflix - Java (Back-end), 36%
   - fullcycle3: [Bônus criar exchange e queue e fazer o bind automaticamente](../cursos/fullcycle/full-cycle-3/f338-admin-catalogo-de-video-codeflix-php/m37-rabbitmq/f338-m37-a10-bonus-criar-exchange-e-queue-e-fazer-o-bind.md) — Admin catalogo de vídeo - Codeflix - PHP, 32%
   - fullcycle3: [Configurando o RabbitMQ para rodar no Docker](../cursos/fullcycle/full-cycle-3/f336-admin-catalogo-de-video-codeflix-net-back-end/m19-domain-events/f336-m19-a13-configurando-o-rabbitmq-para-rodar-no-docker.md) — Admin catalogo de vídeo - Codeflix - .NET (Back-end), 29%
 - [Método sendToQueue e exchange default](../cursos/fullcycle/full-cycle-4/f418-rabbitmq/m05-exchange/f418-m05-a05-metodo-sendtoqueue-e-exchange-default.md)
-  - fullcycle3: [Enviar mensagem para exchange](../cursos/fullcycle/full-cycle-3/f338-admin-catalogo-de-video-codeflix-php/m37-rabbitmq/f338-m37-a09-enviar-mensagem-para-exchange.md) — Admin catalogo de vídeo - Codeflix - PHP, 52%
+  - fullcycle3: [Enviar mensagem para exchange](../cursos/fullcycle/full-cycle-3/f338-admin-catalogo-de-video-codeflix-php/m37-rabbitmq/f338-m37-a09-enviar-mensagem-para-exchange.md) — Admin catalogo de vídeo - Codeflix - PHP, 54%
   - fullcycle3: [Bônus criar exchange e queue e fazer o bind automaticamente](../cursos/fullcycle/full-cycle-3/f338-admin-catalogo-de-video-codeflix-php/m37-rabbitmq/f338-m37-a10-bonus-criar-exchange-e-queue-e-fazer-o-bind.md) — Admin catalogo de vídeo - Codeflix - PHP, 48%
-  - fullcycle3: [Corrigindo erro de criação da dead letter queue](../cursos/fullcycle/full-cycle-3/f344-admin-catalogo-de-video-codeflix-typescript/m26-rabbitmq/f344-m26-a27-corrigindo-erro-de-criacao-da-dead-letter-queue.md) — Admin catalogo de vídeo - Codeflix - Typescript (Back-end), 42%
+  - fullcycle3: [Corrigindo erro de criação da dead letter queue](../cursos/fullcycle/full-cycle-3/f344-admin-catalogo-de-video-codeflix-typescript/m26-rabbitmq/f344-m26-a27-corrigindo-erro-de-criacao-da-dead-letter-queue.md) — Admin catalogo de vídeo - Codeflix - Typescript (Back-end), 43%
 - [Fanout exchange](../cursos/fullcycle/full-cycle-4/f418-rabbitmq/m05-exchange/f418-m05-a06-fanout-exchange.md)
   - fullcycle3: [Criar um producer do tipo fanout](../cursos/fullcycle/full-cycle-3/f338-admin-catalogo-de-video-codeflix-php/m37-rabbitmq/f338-m37-a07-criar-um-producer-do-tipo-fanout.md) — Admin catalogo de vídeo - Codeflix - PHP, 54%
-  - fullcycle3: [Enviar mensagem para exchange](../cursos/fullcycle/full-cycle-3/f338-admin-catalogo-de-video-codeflix-php/m37-rabbitmq/f338-m37-a09-enviar-mensagem-para-exchange.md) — Admin catalogo de vídeo - Codeflix - PHP, 51%
+  - fullcycle3: [Enviar mensagem para exchange](../cursos/fullcycle/full-cycle-3/f338-admin-catalogo-de-video-codeflix-php/m37-rabbitmq/f338-m37-a09-enviar-mensagem-para-exchange.md) — Admin catalogo de vídeo - Codeflix - PHP, 53%
   - fullcycle3: [Criando interfaces na infra para nao depender de packages](../cursos/fullcycle/full-cycle-3/f338-admin-catalogo-de-video-codeflix-php/m37-rabbitmq/f338-m37-a05-criando-interfaces-na-infra-para-nao-depender-de.md) — Admin catalogo de vídeo - Codeflix - PHP, 40%
 - [Topic Exchange - Teoria](../cursos/fullcycle/full-cycle-4/f418-rabbitmq/m05-exchange/f418-m05-a07-topic-exchange-teoria.md)
-  - fullcycle3: [Bônus criar exchange e queue e fazer o bind automaticamente](../cursos/fullcycle/full-cycle-3/f338-admin-catalogo-de-video-codeflix-php/m37-rabbitmq/f338-m37-a10-bonus-criar-exchange-e-queue-e-fazer-o-bind.md) — Admin catalogo de vídeo - Codeflix - PHP, 39%
-  - fullcycle3: [Enviar mensagem para exchange](../cursos/fullcycle/full-cycle-3/f338-admin-catalogo-de-video-codeflix-php/m37-rabbitmq/f338-m37-a09-enviar-mensagem-para-exchange.md) — Admin catalogo de vídeo - Codeflix - PHP, 38%
+  - fullcycle3: [Bônus criar exchange e queue e fazer o bind automaticamente](../cursos/fullcycle/full-cycle-3/f338-admin-catalogo-de-video-codeflix-php/m37-rabbitmq/f338-m37-a10-bonus-criar-exchange-e-queue-e-fazer-o-bind.md) — Admin catalogo de vídeo - Codeflix - PHP, 40%
+  - fullcycle3: [Enviar mensagem para exchange](../cursos/fullcycle/full-cycle-3/f338-admin-catalogo-de-video-codeflix-php/m37-rabbitmq/f338-m37-a09-enviar-mensagem-para-exchange.md) — Admin catalogo de vídeo - Codeflix - PHP, 39%
   - fullcycle3: [Simulador de Comportamento](../cursos/fullcycle/full-cycle-3/f326-rabbitmq/m01-rabbitmq/f326-m01-a02-simulador-de-comportamento.md) — RabbitMQ, 30%
 - [Topic Exchange - Prática](../cursos/fullcycle/full-cycle-4/f418-rabbitmq/m05-exchange/f418-m05-a08-topic-exchange-pratica.md)
+  - fullcycle3: [Enviar mensagem para exchange](../cursos/fullcycle/full-cycle-3/f338-admin-catalogo-de-video-codeflix-php/m37-rabbitmq/f338-m37-a09-enviar-mensagem-para-exchange.md) — Admin catalogo de vídeo - Codeflix - PHP, 33%
   - fullcycle3: [Bônus criar exchange e queue e fazer o bind automaticamente](../cursos/fullcycle/full-cycle-3/f338-admin-catalogo-de-video-codeflix-php/m37-rabbitmq/f338-m37-a10-bonus-criar-exchange-e-queue-e-fazer-o-bind.md) — Admin catalogo de vídeo - Codeflix - PHP, 32%
   - fullcycle3: [Simulador de Comportamento](../cursos/fullcycle/full-cycle-3/f326-rabbitmq/m01-rabbitmq/f326-m01-a02-simulador-de-comportamento.md) — RabbitMQ, 32%
-  - fullcycle3: [Enviar mensagem para exchange](../cursos/fullcycle/full-cycle-3/f338-admin-catalogo-de-video-codeflix-php/m37-rabbitmq/f338-m37-a09-enviar-mensagem-para-exchange.md) — Admin catalogo de vídeo - Codeflix - PHP, 32%
 - [Topic Headers - Teoria](../cursos/fullcycle/full-cycle-4/f418-rabbitmq/m05-exchange/f418-m05-a09-topic-headers-teoria.md)
   - fullcycle3: [Tópicos](../cursos/fullcycle/full-cycle-3/f327-apache-kafka/m01-introducao/f327-m01-a05-topicos.md) — Apache Kafka, 26%
   - fullcycle3: [Introdução](../cursos/fullcycle/full-cycle-3/f326-rabbitmq/m01-rabbitmq/f326-m01-a01-introducao.md) — RabbitMQ, 23%
@@ -2416,11 +2416,11 @@ Aulas de outros cursos que parecem tratar do mesmo assunto, por semelhança de v
 - [Mensagens persistentes](../cursos/fullcycle/full-cycle-4/f418-rabbitmq/m06-confiabilidade-e-persistencia/f418-m06-a12-mensagens-persistentes.md)
   - fullcycle3: [Teste serviço de publicação de mensagens](../cursos/fullcycle/full-cycle-3/f344-admin-catalogo-de-video-codeflix-typescript/m26-rabbitmq/f344-m26-a05-teste-servico-de-publicacao-de-mensagens.md) — Admin catalogo de vídeo - Codeflix - Typescript (Back-end), 30%
   - fullcycle3: [Criando abstração para publicação de mensagens](../cursos/fullcycle/full-cycle-3/f344-admin-catalogo-de-video-codeflix-typescript/m26-rabbitmq/f344-m26-a04-criando-abstracao-para-publicacao-de-mensagens.md) — Admin catalogo de vídeo - Codeflix - Typescript (Back-end), 29%
-  - fullcycle3: [Delivery report](../cursos/fullcycle/full-cycle-3/f327-apache-kafka/m03-desenvolvendo-produtor-e-consumidor/f327-m03-a06-delivery-report.md) — Apache Kafka, 27%
+  - fullcycle3: [Delivery report](../cursos/fullcycle/full-cycle-3/f327-apache-kafka/m03-desenvolvendo-produtor-e-consumidor/f327-m03-a06-delivery-report.md) — Apache Kafka, 28%
 - [Publisher Confirms - Teoria](../cursos/fullcycle/full-cycle-4/f418-rabbitmq/m06-confiabilidade-e-persistencia/f418-m06-a13-publisher-confirms-teoria.md)
   - fullcycle3: [Teste serviço de publicação de mensagens](../cursos/fullcycle/full-cycle-3/f344-admin-catalogo-de-video-codeflix-typescript/m26-rabbitmq/f344-m26-a05-teste-servico-de-publicacao-de-mensagens.md) — Admin catalogo de vídeo - Codeflix - Typescript (Back-end), 24%
   - fullcycle3: [Confiabilidade](../cursos/fullcycle/full-cycle-3/f326-rabbitmq/m01-rabbitmq/f326-m01-a03-confiabilidade.md) — RabbitMQ, 24%
-  - fullcycle3: [Testes importantes para a publicação do evento de integração no RabbitMQ](../cursos/fullcycle/full-cycle-3/f344-admin-catalogo-de-video-codeflix-typescript/m26-rabbitmq/f344-m26-a12-testes-importantes-para-a-publicacao-do-evento-de.md) — Admin catalogo de vídeo - Codeflix - Typescript (Back-end), 22%
+  - fullcycle3: [Enviar mensagem para exchange](../cursos/fullcycle/full-cycle-3/f338-admin-catalogo-de-video-codeflix-php/m37-rabbitmq/f338-m37-a09-enviar-mensagem-para-exchange.md) — Admin catalogo de vídeo - Codeflix - PHP, 22%
 - [Publisher Confirms - Prática](../cursos/fullcycle/full-cycle-4/f418-rabbitmq/m06-confiabilidade-e-persistencia/f418-m06-a14-publisher-confirms-pratica.md)
   - fullcycle3: [Confiabilidade](../cursos/fullcycle/full-cycle-3/f326-rabbitmq/m01-rabbitmq/f326-m01-a03-confiabilidade.md) — RabbitMQ, 27%
   - fullcycle3: [Teste serviço de publicação de mensagens](../cursos/fullcycle/full-cycle-3/f344-admin-catalogo-de-video-codeflix-typescript/m26-rabbitmq/f344-m26-a05-teste-servico-de-publicacao-de-mensagens.md) — Admin catalogo de vídeo - Codeflix - Typescript (Back-end), 25%
@@ -2450,7 +2450,7 @@ Aulas de outros cursos que parecem tratar do mesmo assunto, por semelhança de v
   - fullcycle3: [Criando container para o RabbitMQ](../cursos/fullcycle/full-cycle-3/f344-admin-catalogo-de-video-codeflix-typescript/m26-rabbitmq/f344-m26-a02-criando-container-para-o-rabbitmq.md) — Admin catalogo de vídeo - Codeflix - Typescript (Back-end), 21%
 - [Rodando um cluster com RabbitMQ](../cursos/fullcycle/full-cycle-4/f418-rabbitmq/m07-quorum-queue/f418-m07-a06-rodando-um-cluster-com-rabbitmq.md)
   - fullcycle3: [Criando container para o RabbitMQ](../cursos/fullcycle/full-cycle-3/f344-admin-catalogo-de-video-codeflix-typescript/m26-rabbitmq/f344-m26-a02-criando-container-para-o-rabbitmq.md) — Admin catalogo de vídeo - Codeflix - Typescript (Back-end), 38%
-  - fullcycle3: [Rodando rabbitmq com docker](../cursos/fullcycle/full-cycle-3/f330-admin-catalogo-de-video-codeflix-java-back/m27-video-domain-events/f330-m27-a02-rodando-rabbitmq-com-docker.md) — Admin catalogo de vídeo - Codeflix - Java (Back-end), 36%
+  - fullcycle3: [Rodando rabbitmq com docker](../cursos/fullcycle/full-cycle-3/f330-admin-catalogo-de-video-codeflix-java-back/m27-video-domain-events/f330-m27-a02-rodando-rabbitmq-com-docker.md) — Admin catalogo de vídeo - Codeflix - Java (Back-end), 37%
   - fullcycle3: [Excluindo o Cluster](../cursos/fullcycle/full-cycle-3/f314-deploy-nas-cloud-providers-codeflix/m04-criando-manifestos-e-deploy-no-aws-eks/f314-m04-a08-excluindo-o-cluster.md) — Deploy nas Cloud Providers - Codeflix, 27%
 - [Exemplo prático com filas quorum](../cursos/fullcycle/full-cycle-4/f418-rabbitmq/m07-quorum-queue/f418-m07-a07-exemplo-pratico-com-filas-quorum.md)
   - devopspro: [Algoritmo RAFT](../cursos/devopspro/devops-pro-2/dp16-kubernetes-2-0-administracao/m01-introducao/dp16-m01-a04-algoritmo-raft.md) — Kubernetes 2.0 - Administração, 26%
@@ -2477,7 +2477,7 @@ Aulas de outros cursos que parecem tratar do mesmo assunto, por semelhança de v
   - fullcycle3: [Trabalhando com stream](../cursos/fullcycle/full-cycle-3/f316-comunicacao-entre-sistemas/m05-grpc/f316-m05-a18-trabalhando-com-stream.md) — Comunicação entre sistemas, 20%
 - [Como habilitar o suporte aos streams no RabbitMQ](../cursos/fullcycle/full-cycle-4/f418-rabbitmq/m08-streams/f418-m08-a06-como-habilitar-o-suporte-aos-streams-no-rabbitmq.md)
   - fullcycle3: [Anatomia do Kafka Streams](../cursos/fullcycle/full-cycle-3/f345-microsservico-api-do-catalogo-com-typescript/m13-kafka-streams/f345-m13-a02-anatomia-do-kafka-streams.md) — Microsserviço: API do Catálogo com TypeScript ( Back-end ), 35%
-  - fullcycle3: [Streams vs tables](../cursos/fullcycle/full-cycle-3/f345-microsservico-api-do-catalogo-com-typescript/m13-kafka-streams/f345-m13-a03-streams-vs-tables.md) — Microsserviço: API do Catálogo com TypeScript ( Back-end ), 32%
+  - fullcycle3: [Streams vs tables](../cursos/fullcycle/full-cycle-3/f345-microsservico-api-do-catalogo-com-typescript/m13-kafka-streams/f345-m13-a03-streams-vs-tables.md) — Microsserviço: API do Catálogo com TypeScript ( Back-end ), 33%
   - fullcycle3: [Primeiro exemplo com Kafka Streams](../cursos/fullcycle/full-cycle-3/f345-microsservico-api-do-catalogo-com-typescript/m13-kafka-streams/f345-m13-a04-primeiro-exemplo-com-kafka-streams.md) — Microsserviço: API do Catálogo com TypeScript ( Back-end ), 26%
 - [Preparando ambiente para Streams](../cursos/fullcycle/full-cycle-4/f418-rabbitmq/m08-streams/f418-m08-a07-preparando-ambiente-para-streams.md)
   - fullcycle3: [Primeiro exemplo com Kafka Streams](../cursos/fullcycle/full-cycle-3/f345-microsservico-api-do-catalogo-com-typescript/m13-kafka-streams/f345-m13-a04-primeiro-exemplo-com-kafka-streams.md) — Microsserviço: API do Catálogo com TypeScript ( Back-end ), 36%
@@ -2526,7 +2526,7 @@ Aulas de outros cursos que parecem tratar do mesmo assunto, por semelhança de v
 - [Single Active Consumer](../cursos/fullcycle/full-cycle-4/f418-rabbitmq/m08-streams/f418-m08-a18-single-active-consumer.md)
   - fullcycle3: [Por dentro de um consumer group](../cursos/fullcycle/full-cycle-3/f327-apache-kafka/m02-conceitos-basicos-na-pratica/f327-m02-a06-por-dentro-de-um-consumer-group.md) — Apache Kafka, 38%
   - fullcycle3: [Consumers e Consumer groups](../cursos/fullcycle/full-cycle-3/f327-apache-kafka/m01-introducao/f327-m01-a13-consumers-e-consumer-groups.md) — Apache Kafka, 37%
-  - fullcycle3: [Introdução aos consumer groups](../cursos/fullcycle/full-cycle-3/f327-apache-kafka/m02-conceitos-basicos-na-pratica/f327-m02-a05-introducao-aos-consumer-groups.md) — Apache Kafka, 35%
+  - fullcycle3: [Consumer groups na pratica](../cursos/fullcycle/full-cycle-3/f327-apache-kafka/m03-desenvolvendo-produtor-e-consumidor/f327-m03-a11-consumer-groups-na-pratica.md) — Apache Kafka, 35%
 - [Super Streams - Teoria](../cursos/fullcycle/full-cycle-4/f418-rabbitmq/m08-streams/f418-m08-a19-super-streams-teoria.md)
   - fullcycle3: [Anatomia do Kafka Streams](../cursos/fullcycle/full-cycle-3/f345-microsservico-api-do-catalogo-com-typescript/m13-kafka-streams/f345-m13-a02-anatomia-do-kafka-streams.md) — Microsserviço: API do Catálogo com TypeScript ( Back-end ), 28%
   - fullcycle3: [Streams vs tables](../cursos/fullcycle/full-cycle-3/f345-microsservico-api-do-catalogo-com-typescript/m13-kafka-streams/f345-m13-a03-streams-vs-tables.md) — Microsserviço: API do Catálogo com TypeScript ( Back-end ), 22%
@@ -2572,7 +2572,7 @@ Aulas de outros cursos que parecem tratar do mesmo assunto, por semelhança de v
 - [Plugin Delayed Exchange](../cursos/fullcycle/full-cycle-4/f418-rabbitmq/m09-plugins/f418-m09-a08-plugin-delayed-exchange.md)
   - fullcycle3: [Instalando plugin de delayed messages](../cursos/fullcycle/full-cycle-3/f344-admin-catalogo-de-video-codeflix-typescript/m26-rabbitmq/f344-m26-a24-instalando-plugin-de-delayed-messages.md) — Admin catalogo de vídeo - Codeflix - Typescript (Back-end), 59%
   - fullcycle3: [Bônus criar exchange e queue e fazer o bind automaticamente](../cursos/fullcycle/full-cycle-3/f338-admin-catalogo-de-video-codeflix-php/m37-rabbitmq/f338-m37-a10-bonus-criar-exchange-e-queue-e-fazer-o-bind.md) — Admin catalogo de vídeo - Codeflix - PHP, 50%
-  - fullcycle3: [Enviar mensagem para exchange](../cursos/fullcycle/full-cycle-3/f338-admin-catalogo-de-video-codeflix-php/m37-rabbitmq/f338-m37-a09-enviar-mensagem-para-exchange.md) — Admin catalogo de vídeo - Codeflix - PHP, 48%
+  - fullcycle3: [Enviar mensagem para exchange](../cursos/fullcycle/full-cycle-3/f338-admin-catalogo-de-video-codeflix-php/m37-rabbitmq/f338-m37-a09-enviar-mensagem-para-exchange.md) — Admin catalogo de vídeo - Codeflix - PHP, 50%
 - [Construção de plugins](../cursos/fullcycle/full-cycle-4/f418-rabbitmq/m09-plugins/f418-m09-a09-construcao-de-plugins.md)
   - fullcycle: [ADK Plugins](../cursos/fullcycle/engenharia-de-software-com-ia/fc10-desenvolvimento-de-agentes-com-ia/m04-iniciando-projeto-de-sistema-de-chamados/fc10-m04-a09-adk-plugins.md) — Desenvolvimento de Agentes com IA, 43%
   - fullcycle3: [Plugins](../cursos/fullcycle/full-cycle-3/f307-api-gateway/m03-kong-api-gateway/f307-m03-a08-plugins.md) — API Gateway, 41%
@@ -2586,7 +2586,7 @@ Aulas de outros cursos que parecem tratar do mesmo assunto, por semelhança de v
   - fullcycle3: [ACK vs NACK vs UNACKED](../cursos/fullcycle/full-cycle-3/f344-admin-catalogo-de-video-codeflix-typescript/m26-rabbitmq/f344-m26-a16-ack-vs-nack-vs-unacked.md) — Admin catalogo de vídeo - Codeflix - Typescript (Back-end), 22%
 - [Deduplication](../cursos/fullcycle/full-cycle-4/f418-rabbitmq/m10-boas-praticas-e-dicas/f418-m10-a06-deduplication.md)
   - fullcycle3: [Criar um producer do tipo fanout](../cursos/fullcycle/full-cycle-3/f338-admin-catalogo-de-video-codeflix-php/m37-rabbitmq/f338-m37-a07-criar-um-producer-do-tipo-fanout.md) — Admin catalogo de vídeo - Codeflix - PHP, 28%
-  - fullcycle3: [Enviar mensagem para exchange](../cursos/fullcycle/full-cycle-3/f338-admin-catalogo-de-video-codeflix-php/m37-rabbitmq/f338-m37-a09-enviar-mensagem-para-exchange.md) — Admin catalogo de vídeo - Codeflix - PHP, 27%
+  - fullcycle3: [Enviar mensagem para exchange](../cursos/fullcycle/full-cycle-3/f338-admin-catalogo-de-video-codeflix-php/m37-rabbitmq/f338-m37-a09-enviar-mensagem-para-exchange.md) — Admin catalogo de vídeo - Codeflix - PHP, 28%
   - fullcycle3: [Instalando plugin de delayed messages](../cursos/fullcycle/full-cycle-3/f344-admin-catalogo-de-video-codeflix-typescript/m26-rabbitmq/f344-m26-a24-instalando-plugin-de-delayed-messages.md) — Admin catalogo de vídeo - Codeflix - Typescript (Back-end), 26%
 - [Conclusões, Dicas e Próximos Passos](../cursos/fullcycle/full-cycle-4/f418-rabbitmq/m10-boas-praticas-e-dicas/f418-m10-a07-conclusoes-dicas-e-proximos-passos.md)
   - fullcycle3: [Dicas sobre testes nos consumidores](../cursos/fullcycle/full-cycle-3/f344-admin-catalogo-de-video-codeflix-typescript/m26-rabbitmq/f344-m26-a19-dicas-sobre-testes-nos-consumidores.md) — Admin catalogo de vídeo - Codeflix - Typescript (Back-end), 23%
@@ -2597,10 +2597,10 @@ Aulas de outros cursos que parecem tratar do mesmo assunto, por semelhança de v
 
 - [O que é o Apache Kafka](../cursos/fullcycle/full-cycle-4/f419-apache-kafka/m02-introducao/f419-m02-a01-o-que-e-o-apache-kafka.md)
   - fullcycle3: [Os super poderes do Kafka](../cursos/fullcycle/full-cycle-3/f327-apache-kafka/m01-introducao/f327-m01-a03-os-super-poderes-do-kafka.md) — Apache Kafka, 47%
-  - fullcycle3: [Apresentando o pacote do Kafka](../cursos/fullcycle/full-cycle-3/f325-eda-event-driven-architecture/m06-eventos-via-kafka/f325-m06-a02-apresentando-o-pacote-do-kafka.md) — EDA - Event Driven Architecture, 44%
+  - fullcycle3: [Apresentando o pacote do Kafka](../cursos/fullcycle/full-cycle-3/f325-eda-event-driven-architecture/m06-eventos-via-kafka/f325-m06-a02-apresentando-o-pacote-do-kafka.md) — EDA - Event Driven Architecture, 45%
   - fullcycle3: [Sobre o reprocessamento de mensagens com o Kafka neste capitulo](../cursos/fullcycle/full-cycle-3/f345-microsservico-api-do-catalogo-com-typescript/m12-reprocessamento-de-mensagens-com-kafka/f345-m12-a01-sobre-o-reprocessamento-de-mensagens-com-o-kafka.md) — Microsserviço: API do Catálogo com TypeScript ( Back-end ), 43%
 - [História e evolução do Kafka](../cursos/fullcycle/full-cycle-4/f419-apache-kafka/m02-introducao/f419-m02-a02-historia-e-evolucao-do-kafka.md)
-  - fullcycle3: [Os super poderes do Kafka](../cursos/fullcycle/full-cycle-3/f327-apache-kafka/m01-introducao/f327-m01-a03-os-super-poderes-do-kafka.md) — Apache Kafka, 36%
+  - fullcycle3: [Os super poderes do Kafka](../cursos/fullcycle/full-cycle-3/f327-apache-kafka/m01-introducao/f327-m01-a03-os-super-poderes-do-kafka.md) — Apache Kafka, 37%
   - fullcycle3: [Apresentando o pacote do Kafka](../cursos/fullcycle/full-cycle-3/f325-eda-event-driven-architecture/m06-eventos-via-kafka/f325-m06-a02-apresentando-o-pacote-do-kafka.md) — EDA - Event Driven Architecture, 34%
   - fullcycle3: [Sobre o reprocessamento de mensagens com o Kafka neste capitulo](../cursos/fullcycle/full-cycle-3/f345-microsservico-api-do-catalogo-com-typescript/m12-reprocessamento-de-mensagens-com-kafka/f345-m12-a01-sobre-o-reprocessamento-de-mensagens-com-o-kafka.md) — Microsserviço: API do Catálogo com TypeScript ( Back-end ), 30%
 - [Casos de Uso](../cursos/fullcycle/full-cycle-4/f419-apache-kafka/m02-introducao/f419-m02-a03-casos-de-uso.md)
@@ -2638,7 +2638,7 @@ Aulas de outros cursos que parecem tratar do mesmo assunto, por semelhança de v
 - [Exemplo prático - Partições](../cursos/fullcycle/full-cycle-4/f419-apache-kafka/m03-visao-geral-apache-kafka/f419-m03-a06-exemplo-pratico-particoes.md)
   - fullcycle3: [Partições](../cursos/fullcycle/full-cycle-3/f327-apache-kafka/m01-introducao/f327-m01-a06-particoes.md) — Apache Kafka, 42%
   - fullcycle3: [Conceitos básicos do Kafka](../cursos/fullcycle/full-cycle-3/f337-microsservico-api-do-catalogo-com-net-back/m07-cdc-com-kafka-connect/f337-m07-a02-conceitos-basicos-do-kafka.md) — Microsserviço: API do Catálogo com .Net ( Back-end ), 36%
-  - fullcycle3: [Criação do consumidor](../cursos/fullcycle/full-cycle-3/f337-microsservico-api-do-catalogo-com-net-back/m08-cdc-agregado-de-categoria/f337-m08-a09-criacao-do-consumidor.md) — Microsserviço: API do Catálogo com .Net ( Back-end ), 35%
+  - fullcycle3: [Partições distribuídas](../cursos/fullcycle/full-cycle-3/f327-apache-kafka/m01-introducao/f327-m01-a08-particoes-distribuidas.md) — Apache Kafka, 35%
 - [Replicação](../cursos/fullcycle/full-cycle-4/f419-apache-kafka/m03-visao-geral-apache-kafka/f419-m03-a07-replicacao.md)
   - fullcycle3: [Partition leadership](../cursos/fullcycle/full-cycle-3/f327-apache-kafka/m01-introducao/f327-m01-a09-partition-leadership.md) — Apache Kafka, 56%
   - fullcycle3: [Garantia de entrega de mensagens](../cursos/fullcycle/full-cycle-3/f327-apache-kafka/m01-introducao/f327-m01-a10-garantia-de-entrega-de-mensagens.md) — Apache Kafka, 39%
@@ -2653,7 +2653,7 @@ Aulas de outros cursos que parecem tratar do mesmo assunto, por semelhança de v
   - fullcycle3: [Garantias de entrega](../cursos/fullcycle/full-cycle-3/f324-arquitetura-baseada-em-microsservicos/m04-resiliencia/f324-m04-a11-garantias-de-entrega.md) — Arquitetura baseada em microsserviços, 37%
 - [Buffer, Batch e Linger](../cursos/fullcycle/full-cycle-4/f419-apache-kafka/m04-produzindo-mensagens/f419-m04-a02-buffer-batch-e-linger.md)
   - fullcycle: [Batch Prompting](../cursos/fullcycle/engenharia-de-software-com-ia/fc06-prompt-engineering/m03-conceitos-importantes/fc06-m03-a09-batch-prompting.md) — Prompt Engineering, 22%
-  - fullcycle: [Demonstração prática para batch prompting](../cursos/fullcycle/engenharia-de-software-com-ia/fc06-prompt-engineering/m03-conceitos-importantes/fc06-m03-a10-demonstracao-pratica-para-batch-prompting.md) — Prompt Engineering, 22%
+  - fullcycle: [Demonstração prática para batch prompting](../cursos/fullcycle/engenharia-de-software-com-ia/fc06-prompt-engineering/m03-conceitos-importantes/fc06-m03-a10-demonstracao-pratica-para-batch-prompting.md) — Prompt Engineering, 21%
   - fullcycle3: [Publicando primeira mensagem](../cursos/fullcycle/full-cycle-3/f327-apache-kafka/m03-desenvolvendo-produtor-e-consumidor/f327-m03-a05-publicando-primeira-mensagem.md) — Apache Kafka, 20%
 - [Retries, MessageTimeout e MessageMaxBytes](../cursos/fullcycle/full-cycle-4/f419-apache-kafka/m04-produzindo-mensagens/f419-m04-a03-retries-messagetimeout-e-messagemaxbytes.md)
   - fullcycle3: [Retries Parte 4](../cursos/fullcycle/full-cycle-3/f337-microsservico-api-do-catalogo-com-net-back/m12-kafka-consumer-generico/f337-m12-a12-retries-parte-4.md) — Microsserviço: API do Catálogo com .Net ( Back-end ), 35%
@@ -2664,8 +2664,8 @@ Aulas de outros cursos que parecem tratar do mesmo assunto, por semelhança de v
   - fullcycle3: [Parâmetros importantes](../cursos/fullcycle/full-cycle-3/f327-apache-kafka/m03-desenvolvendo-produtor-e-consumidor/f327-m03-a08-parametros-importantes.md) — Apache Kafka, 24%
   - fullcycle3: [Garantia de entrega de mensagens](../cursos/fullcycle/full-cycle-3/f327-apache-kafka/m01-introducao/f327-m01-a10-garantia-de-entrega-de-mensagens.md) — Apache Kafka, 23%
 - [Produtor Idempotente](../cursos/fullcycle/full-cycle-4/f419-apache-kafka/m04-produzindo-mensagens/f419-m04-a05-produtor-idempotente.md)
-  - fullcycle3: [Produtor indepotente](../cursos/fullcycle/full-cycle-3/f327-apache-kafka/m01-introducao/f327-m01-a12-produtor-indepotente.md) — Apache Kafka, 39%
-  - fullcycle3: [Dinâmica de funcionamento](../cursos/fullcycle/full-cycle-3/f327-apache-kafka/m01-introducao/f327-m01-a04-dinamica-de-funcionamento.md) — Apache Kafka, 24%
+  - fullcycle3: [Produtor indepotente](../cursos/fullcycle/full-cycle-3/f327-apache-kafka/m01-introducao/f327-m01-a12-produtor-indepotente.md) — Apache Kafka, 40%
+  - fullcycle3: [Dinâmica de funcionamento](../cursos/fullcycle/full-cycle-3/f327-apache-kafka/m01-introducao/f327-m01-a04-dinamica-de-funcionamento.md) — Apache Kafka, 25%
   - fullcycle3: [Criando TransactionHandler](../cursos/fullcycle/full-cycle-3/f325-eda-event-driven-architecture/m06-eventos-via-kafka/f325-m06-a03-criando-transactionhandler.md) — EDA - Event Driven Architecture, 24%
 - [Serializers](../cursos/fullcycle/full-cycle-4/f419-apache-kafka/m04-produzindo-mensagens/f419-m04-a06-serializers.md)
   - fullcycle3: [Aplicando Schema Registry nas mensagens](../cursos/fullcycle/full-cycle-3/f345-microsservico-api-do-catalogo-com-typescript/m11-kafka-e-kafka-connect-na-pratica/f345-m11-a05-aplicando-schema-registry-nas-mensagens.md) — Microsserviço: API do Catálogo com TypeScript ( Back-end ), 28%
@@ -2684,7 +2684,7 @@ Aulas de outros cursos que parecem tratar do mesmo assunto, por semelhança de v
 - [Store Offset](../cursos/fullcycle/full-cycle-4/f419-apache-kafka/m05-consumindo-mensagens/f419-m05-a04-store-offset.md)
   - fullcycle3: [StoreOffset e AutoCommit](../cursos/fullcycle/full-cycle-3/f337-microsservico-api-do-catalogo-com-net-back/m08-cdc-agregado-de-categoria/f337-m08-a10-storeoffset-e-autocommit.md) — Microsserviço: API do Catálogo com .Net ( Back-end ), 54%
   - fullcycle3: [Consumindo mensagens](../cursos/fullcycle/full-cycle-3/f327-apache-kafka/m03-desenvolvendo-produtor-e-consumidor/f327-m03-a10-consumindo-mensagens.md) — Apache Kafka, 24%
-  - fullcycle3: [Tópicos](../cursos/fullcycle/full-cycle-3/f327-apache-kafka/m01-introducao/f327-m01-a05-topicos.md) — Apache Kafka, 24%
+  - fullcycle3: [Tópicos](../cursos/fullcycle/full-cycle-3/f327-apache-kafka/m01-introducao/f327-m01-a05-topicos.md) — Apache Kafka, 23%
 - [Auto Offset Reset](../cursos/fullcycle/full-cycle-4/f419-apache-kafka/m05-consumindo-mensagens/f419-m05-a05-auto-offset-reset.md)
   - fullcycle3: [Consumindo mensagens](../cursos/fullcycle/full-cycle-3/f327-apache-kafka/m03-desenvolvendo-produtor-e-consumidor/f327-m03-a10-consumindo-mensagens.md) — Apache Kafka, 34%
   - fullcycle3: [StoreOffset e AutoCommit](../cursos/fullcycle/full-cycle-3/f337-microsservico-api-do-catalogo-com-net-back/m08-cdc-agregado-de-categoria/f337-m08-a10-storeoffset-e-autocommit.md) — Microsserviço: API do Catálogo com .Net ( Back-end ), 32%
@@ -2745,7 +2745,7 @@ Aulas de outros cursos que parecem tratar do mesmo assunto, por semelhança de v
 - [Agenda](../cursos/fullcycle/full-cycle-4/f420-ddd-e-arquitetura-baseda-em-eventos/m01-introducao/f420-m01-a01-agenda.md)
   - fullcycle3: [Event sourcing vs Command sourcing](../cursos/fullcycle/full-cycle-3/f325-eda-event-driven-architecture/m01-base-conceitual/f325-m01-a09-event-sourcing-vs-command-sourcing.md) — EDA - Event Driven Architecture, 36%
   - fullcycle3: [Event sourcing](../cursos/fullcycle/full-cycle-3/f325-eda-event-driven-architecture/m01-base-conceitual/f325-m01-a05-event-sourcing.md) — EDA - Event Driven Architecture, 30%
-  - fullcycle3: [Entendendo CQRS](../cursos/fullcycle/full-cycle-3/f325-eda-event-driven-architecture/m01-base-conceitual/f325-m01-a07-entendendo-cqrs.md) — EDA - Event Driven Architecture, 29%
+  - fullcycle3: [Entendendo CQRS](../cursos/fullcycle/full-cycle-3/f325-eda-event-driven-architecture/m01-base-conceitual/f325-m01-a07-entendendo-cqrs.md) — EDA - Event Driven Architecture, 30%
 - [Projeto prático](../cursos/fullcycle/full-cycle-4/f420-ddd-e-arquitetura-baseda-em-eventos/m01-introducao/f420-m01-a02-projeto-pratico.md)
   - fullcycle3: [Arquitetura baseada em eventos](../cursos/fullcycle/full-cycle-3/f324-arquitetura-baseada-em-microsservicos/m08-microsservico-walletcore/f324-m08-a20-arquitetura-baseada-em-eventos.md) — Arquitetura baseada em microsserviços, 23%
   - fullcycle3: [Introdução](../cursos/fullcycle/full-cycle-3/f323-sistemas-monoliticos/m01-conceitos-basicos/f323-m01-a01-introducao.md) — Sistemas monolíticos, 21%
@@ -2760,7 +2760,7 @@ Aulas de outros cursos que parecem tratar do mesmo assunto, por semelhança de v
   - fullcycle3: [Eventos de integração vs eventos de domínio](../cursos/fullcycle/full-cycle-3/f344-admin-catalogo-de-video-codeflix-typescript/m26-rabbitmq/f344-m26-a06-eventos-de-integracao-vs-eventos-de-dominio.md) — Admin catalogo de vídeo - Codeflix - Typescript (Back-end), 33%
 - [Definição](../cursos/fullcycle/full-cycle-4/f420-ddd-e-arquitetura-baseda-em-eventos/m03-unit-of-work/f420-m03-a01-definicao.md)
   - fullcycle3: [Sobre modo transação e unit of work](../cursos/fullcycle/full-cycle-3/f344-admin-catalogo-de-video-codeflix-typescript/m16-genre-repositorio/f344-m16-a06-sobre-modo-transacao-e-unit-of-work.md) — Admin catalogo de vídeo - Codeflix - Typescript (Back-end), 34%
-  - fullcycle3: [Contrato Unit of Work](../cursos/fullcycle/full-cycle-3/f336-admin-catalogo-de-video-codeflix-net-back-end/m04-use-cases-categoria/f336-m04-a04-contrato-unit-of-work.md) — Admin catalogo de vídeo - Codeflix - .NET (Back-end), 32%
+  - fullcycle3: [Contrato Unit of Work](../cursos/fullcycle/full-cycle-3/f336-admin-catalogo-de-video-codeflix-net-back-end/m04-use-cases-categoria/f336-m04-a04-contrato-unit-of-work.md) — Admin catalogo de vídeo - Codeflix - .NET (Back-end), 33%
   - fullcycle3: [Adicionando agregados no unit of work](../cursos/fullcycle/full-cycle-3/f344-admin-catalogo-de-video-codeflix-typescript/m23-orquestracao-de-eventos-na-camada-de/f344-m23-a01-adicionando-agregados-no-unit-of-work.md) — Admin catalogo de vídeo - Codeflix - Typescript (Back-end), 31%
 - [Implementação](../cursos/fullcycle/full-cycle-4/f420-ddd-e-arquitetura-baseda-em-eventos/m03-unit-of-work/f420-m03-a02-implementacao.md)
   - fullcycle3: [Sobre modo transação e unit of work](../cursos/fullcycle/full-cycle-3/f344-admin-catalogo-de-video-codeflix-typescript/m16-genre-repositorio/f344-m16-a06-sobre-modo-transacao-e-unit-of-work.md) — Admin catalogo de vídeo - Codeflix - Typescript (Back-end), 23%
@@ -2774,13 +2774,13 @@ Aulas de outros cursos que parecem tratar do mesmo assunto, por semelhança de v
   - fullcycle: [Revisor otimista](../cursos/fullcycle/engenharia-de-software-com-ia/fc06-prompt-engineering/m08-prompt-evaluation/fc06-m08-a13-revisor-otimista.md) — Prompt Engineering, 20%
   - devopspro: [Execução em Concorrência](../cursos/devopspro/devops-pro-2/dp07-github-e-github-actions/m08-controle-de-execucao-do-workflow/dp07-m08-a12-execucao-em-concorrencia.md) — GitHub e GitHub Actions, 20%
 - [Identificando race conditions](../cursos/fullcycle/full-cycle-4/f420-ddd-e-arquitetura-baseda-em-eventos/m04-lock-pessimista-e-otimista/f420-m04-a02-identificando-race-conditions.md)
-  - fullcycle3: [Resolvendo race conditions](../cursos/fullcycle/full-cycle-3/f333-encoder-de-video-com-go-lang-codeflix/m09-sistema-em-execucao/f333-m09-a03-resolvendo-race-conditions.md) — Encoder de Vídeo com Go Lang - Codeflix, 33%
+  - fullcycle3: [Resolvendo race conditions](../cursos/fullcycle/full-cycle-3/f333-encoder-de-video-com-go-lang-codeflix/m09-sistema-em-execucao/f333-m09-a03-resolvendo-race-conditions.md) — Encoder de Vídeo com Go Lang - Codeflix, 34%
 - [Lock pessimista](../cursos/fullcycle/full-cycle-4/f420-ddd-e-arquitetura-baseda-em-eventos/m04-lock-pessimista-e-otimista/f420-m04-a03-lock-pessimista.md)
   - fullcycle3: [Sobre modo transação e unit of work](../cursos/fullcycle/full-cycle-3/f344-admin-catalogo-de-video-codeflix-typescript/m16-genre-repositorio/f344-m16-a06-sobre-modo-transacao-e-unit-of-work.md) — Admin catalogo de vídeo - Codeflix - Typescript (Back-end), 23%
   - fullcycle3: [Aplicando testes no unit of work](../cursos/fullcycle/full-cycle-3/f344-admin-catalogo-de-video-codeflix-typescript/m16-genre-repositorio/f344-m16-a08-aplicando-testes-no-unit-of-work.md) — Admin catalogo de vídeo - Codeflix - Typescript (Back-end), 20%
 - [Lock pessimista vs lock otimista](../cursos/fullcycle/full-cycle-4/f420-ddd-e-arquitetura-baseda-em-eventos/m04-lock-pessimista-e-otimista/f420-m04-a04-lock-pessimista-vs-lock-otimista.md)
   - fullcycle: [Revisor otimista](../cursos/fullcycle/engenharia-de-software-com-ia/fc06-prompt-engineering/m08-prompt-evaluation/fc06-m08-a13-revisor-otimista.md) — Prompt Engineering, 25%
-  - fullcycle3: [Resolvendo race conditions](../cursos/fullcycle/full-cycle-3/f333-encoder-de-video-com-go-lang-codeflix/m09-sistema-em-execucao/f333-m09-a03-resolvendo-race-conditions.md) — Encoder de Vídeo com Go Lang - Codeflix, 20%
+  - fullcycle3: [Resolvendo race conditions](../cursos/fullcycle/full-cycle-3/f333-encoder-de-video-com-go-lang-codeflix/m09-sistema-em-execucao/f333-m09-a03-resolvendo-race-conditions.md) — Encoder de Vídeo com Go Lang - Codeflix, 21%
 - [Definição de CQS e CQRS](../cursos/fullcycle/full-cycle-4/f420-ddd-e-arquitetura-baseda-em-eventos/m05-cqs-e-cqrs/f420-m05-a01-definicao-de-cqs-e-cqrs.md)
   - fullcycle3: [Entendendo CQRS](../cursos/fullcycle/full-cycle-3/f325-eda-event-driven-architecture/m01-base-conceitual/f325-m01-a07-entendendo-cqrs.md) — EDA - Event Driven Architecture, 53%
   - fullcycle3: [Como implementar CQRS](../cursos/fullcycle/full-cycle-3/f325-eda-event-driven-architecture/m01-base-conceitual/f325-m01-a10-como-implementar-cqrs.md) — EDA - Event Driven Architecture, 44%
@@ -2802,7 +2802,7 @@ Aulas de outros cursos que parecem tratar do mesmo assunto, por semelhança de v
   - fullcycle3: [Implementação da query SearchVideo](../cursos/fullcycle/full-cycle-3/f337-microsservico-api-do-catalogo-com-net-back/m20-api-graphql-video/f337-m20-a07-implementacao-da-query-searchvideo.md) — Microsserviço: API do Catálogo com .Net ( Back-end ), 21%
 - [Revisando os demais use cases](../cursos/fullcycle/full-cycle-4/f420-ddd-e-arquitetura-baseda-em-eventos/m05-cqs-e-cqrs/f420-m05-a06-revisando-os-demais-use-cases.md)
   - fullcycle3: [Criação da fixture base para os use cases de Video](../cursos/fullcycle/full-cycle-3/f337-microsservico-api-do-catalogo-com-net-back/m18-agregado-de-video/f337-m18-a07-criacao-da-fixture-base-para-os-use-cases-de-video.md) — Microsserviço: API do Catálogo com .Net ( Back-end ), 39%
-  - fullcycle3: [Introdução aos Use Cases](../cursos/fullcycle/full-cycle-3/f336-admin-catalogo-de-video-codeflix-net-back-end/m04-use-cases-categoria/f336-m04-a01-introducao-aos-use-cases.md) — Admin catalogo de vídeo - Codeflix - .NET (Back-end), 32%
+  - fullcycle3: [Introdução aos Use Cases](../cursos/fullcycle/full-cycle-3/f336-admin-catalogo-de-video-codeflix-net-back-end/m04-use-cases-categoria/f336-m04-a01-introducao-aos-use-cases.md) — Admin catalogo de vídeo - Codeflix - .NET (Back-end), 33%
   - fullcycle3: [Sobre CQS e DAO nos use cases](../cursos/fullcycle/full-cycle-3/f344-admin-catalogo-de-video-codeflix-typescript/m22-video-casos-de-uso/f344-m22-a02-sobre-cqs-e-dao-nos-use-cases.md) — Admin catalogo de vídeo - Codeflix - Typescript (Back-end), 28%
 - [Segregação de banco de dados](../cursos/fullcycle/full-cycle-4/f420-ddd-e-arquitetura-baseda-em-eventos/m05-cqs-e-cqrs/f420-m05-a07-segregacao-de-banco-de-dados.md)
   - fullcycle3: [Eventos de domínio](../cursos/fullcycle/full-cycle-3/f338-admin-catalogo-de-video-codeflix-php/m22-domain-events-e-interfaces/f338-m22-a01-eventos-de-dominio.md) — Admin catalogo de vídeo - Codeflix - PHP, 23%
@@ -2848,15 +2848,15 @@ Aulas de outros cursos que parecem tratar do mesmo assunto, por semelhança de v
 - [Event Store](../cursos/fullcycle/full-cycle-4/f420-ddd-e-arquitetura-baseda-em-eventos/m06-event-sourcing/f420-m06-a03-event-store.md)
   - fullcycle3: [Event sourcing](../cursos/fullcycle/full-cycle-3/f325-eda-event-driven-architecture/m01-base-conceitual/f325-m01-a05-event-sourcing.md) — EDA - Event Driven Architecture, 26%
   - fullcycle3: [Event sourcing vs Command sourcing](../cursos/fullcycle/full-cycle-3/f325-eda-event-driven-architecture/m01-base-conceitual/f325-m01-a09-event-sourcing-vs-command-sourcing.md) — EDA - Event Driven Architecture, 24%
-  - fullcycle3: [Criando evento e event handler](../cursos/fullcycle/full-cycle-3/f319-ddd-modelagem-tatica-e-patterns/m09-domain-events/f319-m09-a04-criando-evento-e-event-handler.md) — DDD: Modelagem Tática e Patterns, 23%
+  - fullcycle3: [Criando evento e event handler](../cursos/fullcycle/full-cycle-3/f319-ddd-modelagem-tatica-e-patterns/m09-domain-events/f319-m09-a04-criando-evento-e-event-handler.md) — DDD: Modelagem Tática e Patterns, 24%
 - [Preparando o domínio para aplicar event sourcing](../cursos/fullcycle/full-cycle-4/f420-ddd-e-arquitetura-baseda-em-eventos/m06-event-sourcing/f420-m06-a04-preparando-o-dominio-para-aplicar-event-sourcing.md)
   - fullcycle3: [Criação das Interfaces e Classes Abstratas para Domain Events](../cursos/fullcycle/full-cycle-3/f336-admin-catalogo-de-video-codeflix-net-back-end/m19-domain-events/f336-m19-a02-criacao-das-interfaces-e-classes-abstratas-para.md) — Admin catalogo de vídeo - Codeflix - .NET (Back-end), 31%
-  - fullcycle3: [Testes e implementação do event mediator](../cursos/fullcycle/full-cycle-3/f335-microsservico-assinaturas-com-java-back-end/m20-cdc-event-processor/f335-m20-a03-testes-e-implementacao-do-event-mediator.md) — Microsserviço: Assinaturas com Java (Back-end), 29%
+  - fullcycle3: [Testes e implementação do event mediator](../cursos/fullcycle/full-cycle-3/f335-microsservico-assinaturas-com-java-back-end/m20-cdc-event-processor/f335-m20-a03-testes-e-implementacao-do-event-mediator.md) — Microsserviço: Assinaturas com Java (Back-end), 30%
   - fullcycle3: [Event notification](../cursos/fullcycle/full-cycle-3/f325-eda-event-driven-architecture/m01-base-conceitual/f325-m01-a03-event-notification.md) — EDA - Event Driven Architecture, 27%
 - [Implementando o Event Store](../cursos/fullcycle/full-cycle-4/f420-ddd-e-arquitetura-baseda-em-eventos/m06-event-sourcing/f420-m06-a05-implementando-o-event-store.md)
   - fullcycle3: [Criando evento e event handler](../cursos/fullcycle/full-cycle-3/f319-ddd-modelagem-tatica-e-patterns/m09-domain-events/f319-m09-a04-criando-evento-e-event-handler.md) — DDD: Modelagem Tática e Patterns, 32%
-  - fullcycle3: [Sobre a integração de genre com Nest](../cursos/fullcycle/full-cycle-3/f344-admin-catalogo-de-video-codeflix-typescript/m18-genre-api/f344-m18-a01-sobre-a-integracao-de-genre-com-nest.md) — Admin catalogo de vídeo - Codeflix - Typescript (Back-end), 29%
-  - fullcycle3: [Testes e implementação do event mediator](../cursos/fullcycle/full-cycle-3/f335-microsservico-assinaturas-com-java-back-end/m20-cdc-event-processor/f335-m20-a03-testes-e-implementacao-do-event-mediator.md) — Microsserviço: Assinaturas com Java (Back-end), 29%
+  - fullcycle3: [Sobre a integração de genre com Nest](../cursos/fullcycle/full-cycle-3/f344-admin-catalogo-de-video-codeflix-typescript/m18-genre-api/f344-m18-a01-sobre-a-integracao-de-genre-com-nest.md) — Admin catalogo de vídeo - Codeflix - Typescript (Back-end), 30%
+  - fullcycle3: [Testes e implementação do event mediator](../cursos/fullcycle/full-cycle-3/f335-microsservico-assinaturas-com-java-back-end/m20-cdc-event-processor/f335-m20-a03-testes-e-implementacao-do-event-mediator.md) — Microsserviço: Assinaturas com Java (Back-end), 30%
 - [Criação da migração e teste manual](../cursos/fullcycle/full-cycle-4/f420-ddd-e-arquitetura-baseda-em-eventos/m06-event-sourcing/f420-m06-a06-criacao-da-migracao-e-teste-manual.md)
   - fullcycle3: [Criando migração para a tabela de categorias](../cursos/fullcycle/full-cycle-3/f344-admin-catalogo-de-video-codeflix-typescript/m13-sistema-de-migracao-com-sequelize/f344-m13-a03-criando-migracao-para-a-tabela-de-categorias.md) — Admin catalogo de vídeo - Codeflix - Typescript (Back-end), 22%
 - [Restaurando agregados a partir dos eventos](../cursos/fullcycle/full-cycle-4/f420-ddd-e-arquitetura-baseda-em-eventos/m06-event-sourcing/f420-m06-a07-restaurando-agregados-a-partir-dos-eventos.md)
@@ -2922,7 +2922,7 @@ Aulas de outros cursos que parecem tratar do mesmo assunto, por semelhança de v
 ## Decomposição de monolíticos para microsserviços
 
 - [Introdução e pré-requisitos](../cursos/fullcycle/full-cycle-4/f422-decomposicao-de-monoliticos-para/m01-introducao/f422-m01-a01-introducao-e-pre-requisitos.md)
-  - fullcycle3: [Boas vindas ao módulo](../cursos/fullcycle/full-cycle-3/f335-microsservico-assinaturas-com-java-back-end/m01-apresentacao-e-configuracao-de-ambiente/f335-m01-a01-boas-vindas-ao-modulo.md) — Microsserviço: Assinaturas com Java (Back-end), 24%
+  - fullcycle3: [Boas vindas ao módulo](../cursos/fullcycle/full-cycle-3/f335-microsservico-assinaturas-com-java-back-end/m01-apresentacao-e-configuracao-de-ambiente/f335-m01-a01-boas-vindas-ao-modulo.md) — Microsserviço: Assinaturas com Java (Back-end), 25%
 - [Definção de um sistema monolitico](../cursos/fullcycle/full-cycle-4/f422-decomposicao-de-monoliticos-para/m01-introducao/f422-m01-a02-defincao-de-um-sistema-monolitico.md)
   - fullcycle3: [Introdução](../cursos/fullcycle/full-cycle-3/f323-sistemas-monoliticos/m01-conceitos-basicos/f323-m01-a01-introducao.md) — Sistemas monolíticos, 45%
   - fullcycle3: [Microsserviços vs Monolíticos](../cursos/fullcycle/full-cycle-3/f324-arquitetura-baseada-em-microsservicos/m01-introducao/f324-m01-a03-microsservicos-vs-monoliticos.md) — Arquitetura baseada em microsserviços, 24%
@@ -2978,7 +2978,7 @@ Aulas de outros cursos que parecem tratar do mesmo assunto, por semelhança de v
   - fullcycle3: [Consumers](../cursos/fullcycle/full-cycle-3/f307-api-gateway/m03-kong-api-gateway/f307-m03-a12-consumers.md) — API Gateway, 23%
 - [Camada de Aplicação - Pagamentos](../cursos/fullcycle/full-cycle-4/f422-decomposicao-de-monoliticos-para/m04-modularizando/f422-m04-a12-camada-de-aplicacao-pagamentos.md)
   - fullcycle3: [Teste unitário do EventHandler](../cursos/fullcycle/full-cycle-3/f336-admin-catalogo-de-video-codeflix-net-back-end/m19-domain-events/f336-m19-a07-teste-unitario-do-eventhandler.md) — Admin catalogo de vídeo - Codeflix - .NET (Back-end), 24%
-  - fullcycle3: [Implementação do use case DeleteVideo](../cursos/fullcycle/full-cycle-3/f337-microsservico-api-do-catalogo-com-net-back/m18-agregado-de-video/f337-m18-a11-implementacao-do-use-case-deletevideo.md) — Microsserviço: API do Catálogo com .Net ( Back-end ), 23%
+  - fullcycle3: [Implementação do use case DeleteVideo](../cursos/fullcycle/full-cycle-3/f337-microsservico-api-do-catalogo-com-net-back/m18-agregado-de-video/f337-m18-a11-implementacao-do-use-case-deletevideo.md) — Microsserviço: API do Catálogo com .Net ( Back-end ), 22%
   - fullcycle3: [Registrando ApplicationService](../cursos/fullcycle/full-cycle-3/f344-admin-catalogo-de-video-codeflix-typescript/m24-video-api/f344-m24-a04-registrando-applicationservice.md) — Admin catalogo de vídeo - Codeflix - Typescript (Back-end), 20%
 - [Consumers - Reservas](../cursos/fullcycle/full-cycle-4/f422-decomposicao-de-monoliticos-para/m04-modularizando/f422-m04-a13-consumers-reservas.md)
   - fullcycle3: [Consumers e Consumer groups](../cursos/fullcycle/full-cycle-3/f327-apache-kafka/m01-introducao/f327-m01-a13-consumers-e-consumer-groups.md) — Apache Kafka, 27%
@@ -2990,7 +2990,7 @@ Aulas de outros cursos que parecem tratar do mesmo assunto, por semelhança de v
   - fullcycle3: [Conceitos básico do Kafka Connect](../cursos/fullcycle/full-cycle-3/f337-microsservico-api-do-catalogo-com-net-back/m07-cdc-com-kafka-connect/f337-m07-a04-conceitos-basico-do-kafka-connect.md) — Microsserviço: API do Catálogo com .Net ( Back-end ), 26%
   - fullcycle3: [Configuração do Kafka Connect](../cursos/fullcycle/full-cycle-3/f337-microsservico-api-do-catalogo-com-net-back/m07-cdc-com-kafka-connect/f337-m07-a05-configuracao-do-kafka-connect.md) — Microsserviço: API do Catálogo com .Net ( Back-end ), 26%
 - [Transações](../cursos/fullcycle/full-cycle-4/f422-decomposicao-de-monoliticos-para/m06-padroes-de-decomposicao-banco-de-dados/f422-m06-a10-transacoes.md)
-  - devopspro: [Por que você precisa de um orquestrador ?](../cursos/devopspro/devops-pro-2/dp06-kubernetes-2-0-aplicacoes/m01-orquestracao-de-containers-e-kubernetes/dp06-m01-a02-por-que-voce-precisa-de-um-orquestrador.md) — Kubernetes 2.0 - Aplicações, 24%
+  - devopspro: [Por que você precisa de um orquestrador ?](../cursos/devopspro/devops-pro-2/dp06-kubernetes-2-0-aplicacoes/m01-orquestracao-de-containers-e-kubernetes/dp06-m01-a02-por-que-voce-precisa-de-um-orquestrador.md) — Kubernetes 2.0 - Aplicações, 23%
   - fullcycle: [Role Specification como Orquestrador](../cursos/fullcycle/engenharia-de-software-com-ia/fc06-prompt-engineering/m05-prompt-para-execucao-de-agentes/fc06-m05-a11-role-specification-como-orquestrador.md) — Prompt Engineering, 23%
 
 ## Kubernetes
@@ -3002,18 +3002,18 @@ Aulas de outros cursos que parecem tratar do mesmo assunto, por semelhança de v
 - [Clássicos problemas de escala](../cursos/fullcycle/full-cycle-4/f423-kubernetes/m01-introducao/f423-m01-a02-classicos-problemas-de-escala.md)
   - fullcycle3: [Introdução ao Kubernetes](../cursos/fullcycle/full-cycle-3/f305-kubernetes/m02-iniciando-com-kubernetes/f305-m02-a01-introducao-ao-kubernetes.md) — Kubernetes, 26%
   - devopspro: [Distribuição dos Pods no Kubernetes](../cursos/devopspro/devops-pro-2/dp06-kubernetes-2-0-aplicacoes/m15-resiliencia-e-alta-disponibilidade/dp06-m15-a06-distribuicao-dos-pods-no-kubernetes.md) — Kubernetes 2.0 - Aplicações, 25%
-  - devopspro: [Kubernetes](../cursos/devopspro/devops-pro-2/dp06-kubernetes-2-0-aplicacoes/m01-orquestracao-de-containers-e-kubernetes/dp06-m01-a03-kubernetes.md) — Kubernetes 2.0 - Aplicações, 25%
+  - devopspro: [Introdução](../cursos/devopspro/devops-pro-2/dp16-kubernetes-2-0-administracao/m01-introducao/dp16-m01-a01-introducao.md) — Kubernetes 2.0 - Administração, 25%
 - [Problemas que o Kubernetes resolve](../cursos/fullcycle/full-cycle-4/f423-kubernetes/m01-introducao/f423-m01-a03-problemas-que-o-kubernetes-resolve.md)
   - fullcycle3: [Criando manifesto Kubernetes](../cursos/fullcycle/full-cycle-3/f313-gitops/m02-na-pratica/f313-m02-a06-criando-manifesto-kubernetes.md) — GitOps, 60%
   - fullcycle3: [O que vamos fazer](../cursos/fullcycle/full-cycle-3/f313-gitops/m02-na-pratica/f313-m02-a01-o-que-vamos-fazer.md) — GitOps, 54%
-  - fullcycle3: [Introdução ao Kubernetes](../cursos/fullcycle/full-cycle-3/f305-kubernetes/m02-iniciando-com-kubernetes/f305-m02-a01-introducao-ao-kubernetes.md) — Kubernetes, 54%
+  - devopspro: [Introdução](../cursos/devopspro/devops-pro-2/dp16-kubernetes-2-0-administracao/m01-introducao/dp16-m01-a01-introducao.md) — Kubernetes 2.0 - Administração, 54%
 - [Como o Kubernetes trabalha](../cursos/fullcycle/full-cycle-4/f423-kubernetes/m01-introducao/f423-m01-a04-como-o-kubernetes-trabalha.md)
   - fullcycle3: [Criando manifesto Kubernetes](../cursos/fullcycle/full-cycle-3/f313-gitops/m02-na-pratica/f313-m02-a06-criando-manifesto-kubernetes.md) — GitOps, 44%
   - devopspro: [Introduçao](../cursos/devopspro/devops-pro-2/dp15-kubernetes/m21-expondo-a-sua-aplicacao-com-ingress/dp15-m21-a01-introducao.md) — Kubernetes, 41%
   - fullcycle3: [Criando e configurando HPA](../cursos/fullcycle/full-cycle-3/f305-kubernetes/m07-resources-e-hpa/f305-m07-a04-criando-e-configurando-hpa.md) — Kubernetes, 40%
 - [Instalando o KIND](../cursos/fullcycle/full-cycle-4/f423-kubernetes/m02-passos-praticos/f423-m02-a01-instalando-o-kind.md)
   - devopspro: [KIND - Introdução](../cursos/devopspro/devops-pro-2/dp06-kubernetes-2-0-aplicacoes/m05-outras-formas-de-criar-o-seu-kubernetes/dp06-m05-a10-kind-introducao.md) — Kubernetes 2.0 - Aplicações, 62%
-  - devopspro: [KIND - Comandos Básicos](../cursos/devopspro/devops-pro-2/dp06-kubernetes-2-0-aplicacoes/m05-outras-formas-de-criar-o-seu-kubernetes/dp06-m05-a11-kind-comandos-basicos.md) — Kubernetes 2.0 - Aplicações, 54%
+  - devopspro: [KIND - Comandos Básicos](../cursos/devopspro/devops-pro-2/dp06-kubernetes-2-0-aplicacoes/m05-outras-formas-de-criar-o-seu-kubernetes/dp06-m05-a11-kind-comandos-basicos.md) — Kubernetes 2.0 - Aplicações, 55%
   - devopspro: [Utilizando Kind](../cursos/devopspro/devops-pro-2/dp15-kubernetes/m03-kubernetes-no-seu-ambiente-local/dp15-m03-a09-utilizando-kind.md) — Kubernetes, 54%
 - [O Famoso KUBECTL](../cursos/fullcycle/full-cycle-4/f423-kubernetes/m02-passos-praticos/f423-m02-a02-o-famoso-kubectl.md)
   - devopspro: [Kubectl](../cursos/devopspro/devops-pro-2/dp06-kubernetes-2-0-aplicacoes/m02-montando-o-seu-primeiro-ambiente/dp06-m02-a03-kubectl.md) — Kubernetes 2.0 - Aplicações, 60%
@@ -3056,7 +3056,7 @@ Aulas de outros cursos que parecem tratar do mesmo assunto, por semelhança de v
   - devopspro: [Deployment - Prática](../cursos/devopspro/devops-pro-2/dp06-kubernetes-2-0-aplicacoes/m03-primeiros-passos/dp06-m03-a09-deployment-pratica.md) — Kubernetes 2.0 - Aplicações, 31%
   - devopspro: [Atualização da aplicação](../cursos/devopspro/devops-pro-2/dp05-docker-2-0/m21-aplicacao-100-no-docker/dp05-m21-a06-atualizacao-da-aplicacao.md) — Docker 2.0, 29%
 - [Comandos de Rollout (desfazer atualização)](../cursos/fullcycle/full-cycle-4/f423-kubernetes/m03-pratica/f423-m03-a04-comandos-de-rollout-desfazer-atualizacao.md)
-  - devopspro: [Rollout - Prática](../cursos/devopspro/devops-pro-2/dp06-kubernetes-2-0-aplicacoes/m03-primeiros-passos/dp06-m03-a10-rollout-pratica.md) — Kubernetes 2.0 - Aplicações, 51%
+  - devopspro: [Rollout - Prática](../cursos/devopspro/devops-pro-2/dp06-kubernetes-2-0-aplicacoes/m03-primeiros-passos/dp06-m03-a10-rollout-pratica.md) — Kubernetes 2.0 - Aplicações, 54%
   - fullcycle3: [Rollout e Revisões](../cursos/fullcycle/full-cycle-3/f305-kubernetes/m03-primeiros-passos-na-pratica/f305-m03-a06-rollout-e-revisoes.md) — Kubernetes, 50%
   - devopspro: [Analysis](../cursos/devopspro/devops-pro-2/dp18-gitops-com-argocd/m10-blue-green-e-canary-deployments-com/dp18-m10-a08-analysis.md) — GitOps com ArgoCD, 28%
 - [Probes](../cursos/fullcycle/full-cycle-4/f423-kubernetes/m03-pratica/f423-m03-a05-probes.md)
@@ -3109,7 +3109,7 @@ Aulas de outros cursos que parecem tratar do mesmo assunto, por semelhança de v
   - devopspro: [Security Context - Tratando volume e File System](../cursos/devopspro/devops-pro-2/dp06-kubernetes-2-0-aplicacoes/m17-seguranca/dp06-m17-a04-security-context-tratando-volume-e-file-system.md) — Kubernetes 2.0 - Aplicações, 23%
 - [Criando PV e PVC](../cursos/fullcycle/full-cycle-4/f423-kubernetes/m06-volumes-e-persistencia/f423-m06-a03-criando-pv-e-pvc.md)
   - devopspro: [Elasticsearch PVC](../cursos/devopspro/devops-pro-2/dp23-observabilidade-com-elastic-stack/m02-instalacao-do-eck-no-kubernetes/dp23-m02-a04-elasticsearch-pvc.md) — Observabilidade com Elastic Stack, 42%
-  - fullcycle3: [Criando volume persistente e montando](../cursos/fullcycle/full-cycle-3/f305-kubernetes/m08-statefulsets-e-volumes-persistentes/f305-m08-a02-criando-volume-persistente-e-montando.md) — Kubernetes, 30%
+  - fullcycle3: [Criando volume persistente e montando](../cursos/fullcycle/full-cycle-3/f305-kubernetes/m08-statefulsets-e-volumes-persistentes/f305-m08-a02-criando-volume-persistente-e-montando.md) — Kubernetes, 29%
   - devopspro: [Utilizando volume do seu provedor de nuvem](../cursos/devopspro/devops-pro-2/dp15-kubernetes/m17-lidando-com-volumes-no-kubernetes/dp15-m17-a03-utilizando-volume-do-seu-provedor-de-nuvem.md) — Kubernetes, 24%
 - [Usando PVC na prática](../cursos/fullcycle/full-cycle-4/f423-kubernetes/m06-volumes-e-persistencia/f423-m06-a04-usando-pvc-na-pratica.md)
   - devopspro: [Elasticsearch PVC](../cursos/devopspro/devops-pro-2/dp23-observabilidade-com-elastic-stack/m02-instalacao-do-eck-no-kubernetes/dp23-m02-a04-elasticsearch-pvc.md) — Observabilidade com Elastic Stack, 41%
@@ -3140,7 +3140,7 @@ Aulas de outros cursos que parecem tratar do mesmo assunto, por semelhança de v
   - devopspro: [Primeiro Helm Chart](../cursos/devopspro/devops-pro-2/dp15-kubernetes/m23-helm/dp15-m23-a05-primeiro-helm-chart.md) — Kubernetes, 32%
 - [Conceitos Helm Papel Kubernetes](../cursos/fullcycle/full-cycle-4/f424-helm/m01-helm-na-pratica/f424-m01-a03-conceitos-helm-papel-kubernetes.md)
   - fullcycle3: [Criando manifesto Kubernetes](../cursos/fullcycle/full-cycle-3/f313-gitops/m02-na-pratica/f313-m02-a06-criando-manifesto-kubernetes.md) — GitOps, 55%
-  - devopspro: [Kubernetes](../cursos/devopspro/devops-pro-2/dp06-kubernetes-2-0-aplicacoes/m01-orquestracao-de-containers-e-kubernetes/dp06-m01-a03-kubernetes.md) — Kubernetes 2.0 - Aplicações, 49%
+  - devopspro: [Kubernetes](../cursos/devopspro/devops-pro-2/dp06-kubernetes-2-0-aplicacoes/m01-orquestracao-de-containers-e-kubernetes/dp06-m01-a03-kubernetes.md) — Kubernetes 2.0 - Aplicações, 48%
   - devopspro: [Introdução](../cursos/devopspro/devops-pro-2/dp16-kubernetes-2-0-administracao/m01-introducao/dp16-m01-a01-introducao.md) — Kubernetes 2.0 - Administração, 48%
 - [Helm Beneficios e Limitacoes](../cursos/fullcycle/full-cycle-4/f424-helm/m01-helm-na-pratica/f424-m01-a04-helm-beneficios-e-limitacoes.md)
   - devopspro: [Autenticando e Subindo o Helm Chart](../cursos/devopspro/devops-pro-2/dp17-devops-no-azure/m04-azure-container-registry/dp17-m04-a05-autenticando-e-subindo-o-helm-chart.md) — DevOps no Azure, 32%
@@ -3189,7 +3189,7 @@ Aulas de outros cursos que parecem tratar do mesmo assunto, por semelhança de v
 - [Go Template Parte 2](../cursos/fullcycle/full-cycle-4/f424-helm/m01-helm-na-pratica/f424-m01-a15-go-template-parte-2.md)
   - devopspro: [Autenticando e Subindo o Helm Chart](../cursos/devopspro/devops-pro-2/dp17-devops-no-azure/m04-azure-container-registry/dp17-m04-a05-autenticando-e-subindo-o-helm-chart.md) — DevOps no Azure, 28%
   - devopspro: [Primeiro Helm Chart](../cursos/devopspro/devops-pro-2/dp15-kubernetes/m23-helm/dp15-m23-a05-primeiro-helm-chart.md) — Kubernetes, 27%
-  - devopspro: [ECR Heml](../cursos/devopspro/devops-pro-2/dp14-devops-na-aws/m10-ecr/dp14-m10-a07-ecr-heml.md) — DevOps na AWS, 25%
+  - devopspro: [ECR Heml](../cursos/devopspro/devops-pro-2/dp14-devops-na-aws/m10-ecr/dp14-m10-a07-ecr-heml.md) — DevOps na AWS, 24%
 - [Go Template Parte 3](../cursos/fullcycle/full-cycle-4/f424-helm/m01-helm-na-pratica/f424-m01-a16-go-template-parte-3.md)
   - devopspro: [Manipulando repositórios](../cursos/devopspro/devops-pro-2/dp15-kubernetes/m23-helm/dp15-m23-a03-manipulando-repositorios.md) — Kubernetes, 26%
   - devopspro: [Helm Provider](../cursos/devopspro/devops-pro-2/dp12-terraform/m14-terraform-e-kubernetes/dp12-m14-a03-helm-provider.md) — Terraform, 22%
@@ -3210,7 +3210,7 @@ Aulas de outros cursos que parecem tratar do mesmo assunto, por semelhança de v
   - devopspro: [Pipeline de CI](../cursos/devopspro/devops-pro-2/dp07-github-e-github-actions/m03-automacao-e-ci-cd/dp07-m03-a03-pipeline-de-ci.md) — GitHub e GitHub Actions, 26%
 - [Introdução](../cursos/fullcycle/full-cycle-4/f425-pipelines-gitops-e-argocd/m02-github-actions-na-pratica/f425-m02-a01-introducao.md)
   - devopspro: [GitHub Actions](../cursos/devopspro/devops-pro-2/dp07-github-e-github-actions/m03-automacao-e-ci-cd/dp07-m03-a05-github-actions.md) — GitHub e GitHub Actions, 53%
-  - fullcycle3: [Primeiro Passos com GitHub Actions](../cursos/fullcycle/full-cycle-3/f336-admin-catalogo-de-video-codeflix-net-back-end/m23-continuous-integration/f336-m23-a02-primeiro-passos-com-github-actions.md) — Admin catalogo de vídeo - Codeflix - .NET (Back-end), 48%
+  - fullcycle3: [Primeiro Passos com GitHub Actions](../cursos/fullcycle/full-cycle-3/f336-admin-catalogo-de-video-codeflix-net-back-end/m23-continuous-integration/f336-m23-a02-primeiro-passos-com-github-actions.md) — Admin catalogo de vídeo - Codeflix - .NET (Back-end), 49%
   - fullcycle: [Pipeline de Deploy pt1](../cursos/fullcycle/engenharia-de-software-com-ia/fc15-devops-e-sre-com-ia/m03-ci-cd-seguranca/fc15-m03-a02-pipeline-de-deploy-pt1.md) — DevOps e SRE com IA, 48%
 - [Conceitos Workflow](../cursos/fullcycle/full-cycle-4/f425-pipelines-gitops-e-argocd/m02-github-actions-na-pratica/f425-m02-a02-conceitos-workflow.md)
   - fullcycle3: [Primeiro Passos com GitHub Actions](../cursos/fullcycle/full-cycle-3/f336-admin-catalogo-de-video-codeflix-net-back-end/m23-continuous-integration/f336-m23-a02-primeiro-passos-com-github-actions.md) — Admin catalogo de vídeo - Codeflix - .NET (Back-end), 44%
@@ -3223,7 +3223,7 @@ Aulas de outros cursos que parecem tratar do mesmo assunto, por semelhança de v
 - [Dockerfile](../cursos/fullcycle/full-cycle-4/f425-pipelines-gitops-e-argocd/m03-build-automatizado/f425-m03-a02-dockerfile.md)
   - devopspro: [Possibilidades com Dockerfile](../cursos/devopspro/devops-pro-2/dp05-docker-2-0/m09-avancando-em-imagens-docker-com/dp05-m09-a04-possibilidades-com-dockerfile.md) — Docker 2.0, 47%
   - devopspro: [Imagem da aplicação com Dockerfile](../cursos/devopspro/devops-pro-2/dp05-docker-2-0/m09-avancando-em-imagens-docker-com/dp05-m09-a16-imagem-da-aplicacao-com-dockerfile.md) — Docker 2.0, 41%
-  - devopspro: [Trivy - Analise do Dockerfile](../cursos/devopspro/devops-pro-2/dp05-docker-2-0/m27-fazendo-um-ambiente-mais-seguro/dp05-m27-a10-trivy-analise-do-dockerfile.md) — Docker 2.0, 40%
+  - devopspro: [Primeira imagem com Dockerfile](../cursos/devopspro/devops-pro-2/dp05-docker-2-0/m09-avancando-em-imagens-docker-com/dp05-m09-a02-primeira-imagem-com-dockerfile.md) — Docker 2.0, 40%
 - [Registry](../cursos/fullcycle/full-cycle-4/f425-pipelines-gitops-e-argocd/m03-build-automatizado/f425-m03-a03-registry.md)
   - devopspro: [Utilizando o Azure Container Registry como repositório privado no Kubernetes](../cursos/devopspro/devops-pro-2/dp15-kubernetes/m13-trabalhando-com-repositorios-privados/dp15-m13-a01-utilizando-o-azure-container-registry-como.md) — Kubernetes, 49%
   - fullcycle3: [Service registry](../cursos/fullcycle/full-cycle-3/f316-comunicacao-entre-sistemas/m06-service-discovery-e-consul/f316-m06-a05-service-registry.md) — Comunicação entre sistemas, 43%
@@ -3290,10 +3290,10 @@ Aulas de outros cursos que parecem tratar do mesmo assunto, por semelhança de v
   - devopspro: [Criação do Cluster Kubernetes](../cursos/devopspro/devops-pro-2/dp06-kubernetes-2-0-aplicacoes/m07-deploy-do-kube-news/dp06-m07-a03-criacao-do-cluster-kubernetes.md) — Kubernetes 2.0 - Aplicações, 58%
 - [Argo CD Interface](../cursos/fullcycle/full-cycle-4/f425-pipelines-gitops-e-argocd/m06-gitops-deploy-pratica-argocd/f425-m06-a03-argo-cd-interface.md)
   - devopspro: [Introdução](../cursos/devopspro/devops-pro-2/dp18-gitops-com-argocd/m03-primeiros-passos-no-argocd/dp18-m03-a01-introducao.md) — GitOps com ArgoCD, 60%
-  - fullcycle3: [Instalando_argo](../cursos/fullcycle/full-cycle-3/f308-api-gateway-com-kong-e-kubernetes/m04-apiops/f308-m04-a06-instalando-argo.md) — API Gateway com Kong e Kubernetes, 55%
-  - fullcycle3: [Instalando ArgoCD](../cursos/fullcycle/full-cycle-3/f313-gitops/m02-na-pratica/f313-m02-a10-instalando-argocd.md) — GitOps, 50%
+  - fullcycle3: [Instalando_argo](../cursos/fullcycle/full-cycle-3/f308-api-gateway-com-kong-e-kubernetes/m04-apiops/f308-m04-a06-instalando-argo.md) — API Gateway com Kong e Kubernetes, 54%
+  - fullcycle3: [Instalando ArgoCD](../cursos/fullcycle/full-cycle-3/f313-gitops/m02-na-pratica/f313-m02-a10-instalando-argocd.md) — GitOps, 49%
 - [Argo CD Install](../cursos/fullcycle/full-cycle-4/f425-pipelines-gitops-e-argocd/m06-gitops-deploy-pratica-argocd/f425-m06-a04-argo-cd-install.md)
-  - fullcycle3: [Instalando_argo](../cursos/fullcycle/full-cycle-3/f308-api-gateway-com-kong-e-kubernetes/m04-apiops/f308-m04-a06-instalando-argo.md) — API Gateway com Kong e Kubernetes, 61%
+  - fullcycle3: [Instalando_argo](../cursos/fullcycle/full-cycle-3/f308-api-gateway-com-kong-e-kubernetes/m04-apiops/f308-m04-a06-instalando-argo.md) — API Gateway com Kong e Kubernetes, 60%
   - devopspro: [Introdução](../cursos/devopspro/devops-pro-2/dp18-gitops-com-argocd/m03-primeiros-passos-no-argocd/dp18-m03-a01-introducao.md) — GitOps com ArgoCD, 58%
   - devopspro: [Introdução](../cursos/devopspro/devops-pro-2/dp18-gitops-com-argocd/m06-argocd-cli/dp18-m06-a01-introducao.md) — GitOps com ArgoCD, 53%
 - [Get Pods](../cursos/fullcycle/full-cycle-4/f425-pipelines-gitops-e-argocd/m06-gitops-deploy-pratica-argocd/f425-m06-a05-get-pods.md)
@@ -3321,17 +3321,17 @@ Aulas de outros cursos que parecem tratar do mesmo assunto, por semelhança de v
   - devopspro: [Introdução](../cursos/devopspro/devops-pro-2/dp18-gitops-com-argocd/m03-primeiros-passos-no-argocd/dp18-m03-a01-introducao.md) — GitOps com ArgoCD, 26%
   - devopspro: [Principais comandos com imagem](../cursos/devopspro/devops-pro-2/dp05-docker-2-0/m09-avancando-em-imagens-docker-com/dp05-m09-a15-principais-comandos-com-imagem.md) — Docker 2.0, 25%
 - [Kustomize](../cursos/fullcycle/full-cycle-4/f425-pipelines-gitops-e-argocd/m06-gitops-deploy-pratica-argocd/f425-m06-a11-kustomize.md)
-  - devopspro: [Application com Kustomize](../cursos/devopspro/devops-pro-2/dp18-gitops-com-argocd/m03-primeiros-passos-no-argocd/dp18-m03-a09-application-com-kustomize.md) — GitOps com ArgoCD, 33%
-  - fullcycle3: [Iniciando com Kustomize](../cursos/fullcycle/full-cycle-3/f313-gitops/m02-na-pratica/f313-m02-a07-iniciando-com-kustomize.md) — GitOps, 31%
-  - fullcycle3: [Fazendo deploy com ArgoCD](../cursos/fullcycle/full-cycle-3/f313-gitops/m02-na-pratica/f313-m02-a11-fazendo-deploy-com-argocd.md) — GitOps, 28%
+  - devopspro: [Application com Kustomize](../cursos/devopspro/devops-pro-2/dp18-gitops-com-argocd/m03-primeiros-passos-no-argocd/dp18-m03-a09-application-com-kustomize.md) — GitOps com ArgoCD, 35%
+  - fullcycle3: [Iniciando com Kustomize](../cursos/fullcycle/full-cycle-3/f313-gitops/m02-na-pratica/f313-m02-a07-iniciando-com-kustomize.md) — GitOps, 33%
+  - fullcycle3: [Fazendo deploy com ArgoCD](../cursos/fullcycle/full-cycle-3/f313-gitops/m02-na-pratica/f313-m02-a11-fazendo-deploy-com-argocd.md) — GitOps, 30%
 - [Overlay](../cursos/fullcycle/full-cycle-4/f425-pipelines-gitops-e-argocd/m06-gitops-deploy-pratica-argocd/f425-m06-a12-overlay.md)
   - fullcycle3: [Instalando_argo](../cursos/fullcycle/full-cycle-3/f308-api-gateway-com-kong-e-kubernetes/m04-apiops/f308-m04-a06-instalando-argo.md) — API Gateway com Kong e Kubernetes, 27%
   - devopspro: [Introdução](../cursos/devopspro/devops-pro-2/dp18-gitops-com-argocd/m03-primeiros-passos-no-argocd/dp18-m03-a01-introducao.md) — GitOps com ArgoCD, 25%
-  - devopspro: [Gerenciando Clusters no Argo CD](../cursos/devopspro/devops-pro-2/dp18-gitops-com-argocd/m08-gerenciamento-multi-cluster-com-argo-cd/dp18-m08-a02-gerenciando-clusters-no-argo-cd.md) — GitOps com ArgoCD, 23%
+  - devopspro: [Gerenciando Clusters no Argo CD](../cursos/devopspro/devops-pro-2/dp18-gitops-com-argocd/m08-gerenciamento-multi-cluster-com-argo-cd/dp18-m08-a02-gerenciando-clusters-no-argo-cd.md) — GitOps com ArgoCD, 22%
 - [Demo Kustomization](../cursos/fullcycle/full-cycle-4/f425-pipelines-gitops-e-argocd/m06-gitops-deploy-pratica-argocd/f425-m06-a13-demo-kustomization.md)
-  - devopspro: [Introdução](../cursos/devopspro/devops-pro-2/dp18-gitops-com-argocd/m03-primeiros-passos-no-argocd/dp18-m03-a01-introducao.md) — GitOps com ArgoCD, 23%
-  - fullcycle3: [Instalando_argo](../cursos/fullcycle/full-cycle-3/f308-api-gateway-com-kong-e-kubernetes/m04-apiops/f308-m04-a06-instalando-argo.md) — API Gateway com Kong e Kubernetes, 23%
-  - devopspro: [Git tag](../cursos/devopspro/devops-pro-2/dp04-git-e-github/m04-branches/dp04-m04-a06-git-tag.md) — Git e GitHub, 23%
+  - devopspro: [Introdução](../cursos/devopspro/devops-pro-2/dp18-gitops-com-argocd/m03-primeiros-passos-no-argocd/dp18-m03-a01-introducao.md) — GitOps com ArgoCD, 26%
+  - devopspro: [Git tag](../cursos/devopspro/devops-pro-2/dp04-git-e-github/m04-branches/dp04-m04-a06-git-tag.md) — Git e GitHub, 25%
+  - fullcycle3: [Instalando_argo](../cursos/fullcycle/full-cycle-3/f308-api-gateway-com-kong-e-kubernetes/m04-apiops/f308-m04-a06-instalando-argo.md) — API Gateway com Kong e Kubernetes, 25%
 - [Introdução](../cursos/fullcycle/full-cycle-4/f425-pipelines-gitops-e-argocd/m07-rollback-recuperacao-deploy/f425-m07-a01-introducao.md)
   - devopspro: [Self Healing - Introdução](../cursos/devopspro/devops-pro-2/dp06-kubernetes-2-0-aplicacoes/m08-mais-recursos-de-deploy-no-kubernetes/dp06-m08-a05-self-healing-introducao.md) — Kubernetes 2.0 - Aplicações, 26%
   - devopspro: [Readiness Probes - Introdução](../cursos/devopspro/devops-pro-2/dp06-kubernetes-2-0-aplicacoes/m08-mais-recursos-de-deploy-no-kubernetes/dp06-m08-a10-readiness-probes-introducao.md) — Kubernetes 2.0 - Aplicações, 22%
@@ -3344,9 +3344,10 @@ Aulas de outros cursos que parecem tratar do mesmo assunto, por semelhança de v
   - devopspro: [Self Healing - Introdução](../cursos/devopspro/devops-pro-2/dp06-kubernetes-2-0-aplicacoes/m08-mais-recursos-de-deploy-no-kubernetes/dp06-m08-a05-self-healing-introducao.md) — Kubernetes 2.0 - Aplicações, 21%
 - [Rollback](../cursos/fullcycle/full-cycle-4/f425-pipelines-gitops-e-argocd/m07-rollback-recuperacao-deploy/f425-m07-a05-rollback.md)
   - fullcycle3: [Implementação do rollback dos uploads no CreateVideo](../cursos/fullcycle/full-cycle-3/f336-admin-catalogo-de-video-codeflix-net-back-end/m16-videos-use-cases/f336-m16-a33-implementacao-do-rollback-dos-uploads-no.md) — Admin catalogo de vídeo - Codeflix - .NET (Back-end), 26%
+  - devopspro: [Rollout - Prática](../cursos/devopspro/devops-pro-2/dp06-kubernetes-2-0-aplicacoes/m03-primeiros-passos/dp06-m03-a10-rollout-pratica.md) — Kubernetes 2.0 - Aplicações, 21%
   - fullcycle3: [Fazendo RollBacks e visualizando Apps](../cursos/fullcycle/full-cycle-3/f313-gitops/m02-na-pratica/f313-m02-a12-fazendo-rollbacks-e-visualizando-apps.md) — GitOps, 20%
 - [Conceitos Rollback](../cursos/fullcycle/full-cycle-4/f425-pipelines-gitops-e-argocd/m07-rollback-recuperacao-deploy/f425-m07-a07-conceitos-rollback.md)
-  - devopspro: [Rollout - Prática](../cursos/devopspro/devops-pro-2/dp06-kubernetes-2-0-aplicacoes/m03-primeiros-passos/dp06-m03-a10-rollout-pratica.md) — Kubernetes 2.0 - Aplicações, 32%
+  - devopspro: [Rollout - Prática](../cursos/devopspro/devops-pro-2/dp06-kubernetes-2-0-aplicacoes/m03-primeiros-passos/dp06-m03-a10-rollout-pratica.md) — Kubernetes 2.0 - Aplicações, 34%
   - devopspro: [Analysis](../cursos/devopspro/devops-pro-2/dp18-gitops-com-argocd/m10-blue-green-e-canary-deployments-com/dp18-m10-a08-analysis.md) — GitOps com ArgoCD, 29%
   - fullcycle3: [Rollout e Revisões](../cursos/fullcycle/full-cycle-3/f305-kubernetes/m03-primeiros-passos-na-pratica/f305-m03-a06-rollout-e-revisoes.md) — Kubernetes, 28%
 
@@ -3393,7 +3394,7 @@ Aulas de outros cursos que parecem tratar do mesmo assunto, por semelhança de v
   - fullcycle3: [Configurando MySQL](../cursos/fullcycle/full-cycle-3/f327-apache-kafka/m04-kafka-connect/f327-m04-a09-configurando-mysql.md) — Apache Kafka, 42%
 - [O Que É Sgbd](../cursos/fullcycle/full-cycle-4/f427-mysql/m01-introducao-e-conceitos/f427-m01-a02-o-que-e-sgbd.md)
   - fullcycle3: [Configurando MySQL](../cursos/fullcycle/full-cycle-3/f327-apache-kafka/m04-kafka-connect/f327-m04-a09-configurando-mysql.md) — Apache Kafka, 26%
-  - fullcycle3: [Node vs MySQL](../cursos/fullcycle/full-cycle-3/f302-docker/m08-docker-compose/f302-m08-a06-node-vs-mysql.md) — Docker, 25%
+  - fullcycle3: [Node vs MySQL](../cursos/fullcycle/full-cycle-3/f302-docker/m08-docker-compose/f302-m08-a06-node-vs-mysql.md) — Docker, 24%
   - fullcycle3: [Subindo mysql](../cursos/fullcycle/full-cycle-3/f325-eda-event-driven-architecture/m04-ajustando-arquitetura/f325-m04-a04-subindo-mysql.md) — EDA - Event Driven Architecture, 24%
 - [SQL Vs Nosql](../cursos/fullcycle/full-cycle-4/f427-mysql/m01-introducao-e-conceitos/f427-m01-a03-sql-vs-nosql.md)
   - asimov-dados: [As ferramentas dos engenheiros de dados que você também pode aprender](../cursos/asimov/analista-de-dados/da14-conceitos-de-engenharia-de-dados/m02-conceitos-essenciais/da14-m02-a03-as-ferramentas-dos-engenheiros-de-dados-que-voce.md) — Conceitos de engenharia de dados, 25%
@@ -3416,7 +3417,7 @@ Aulas de outros cursos que parecem tratar do mesmo assunto, por semelhança de v
   - fullcycle3: [Criando banco de dados MySQL](../cursos/fullcycle/full-cycle-3/f302-docker/m08-docker-compose/f302-m08-a03-criando-banco-de-dados-mysql.md) — Docker, 47%
 - [Subindo Containers do Mysql](../cursos/fullcycle/full-cycle-4/f427-mysql/m02-hands-on/f427-m02-a02-subindo-containers-do-mysql.md)
   - fullcycle3: [Subindo mysql](../cursos/fullcycle/full-cycle-3/f325-eda-event-driven-architecture/m04-ajustando-arquitetura/f325-m04-a04-subindo-mysql.md) — EDA - Event Driven Architecture, 63%
-  - fullcycle3: [Criando banco de dados MySQL](../cursos/fullcycle/full-cycle-3/f302-docker/m08-docker-compose/f302-m08-a03-criando-banco-de-dados-mysql.md) — Docker, 57%
+  - fullcycle3: [Criando banco de dados MySQL](../cursos/fullcycle/full-cycle-3/f302-docker/m08-docker-compose/f302-m08-a03-criando-banco-de-dados-mysql.md) — Docker, 58%
   - fullcycle3: [Rodando mysql local com docker](../cursos/fullcycle/full-cycle-3/f330-admin-catalogo-de-video-codeflix-java-back/m05-springboot-e-configuracoes/f330-m05-a04-rodando-mysql-local-com-docker.md) — Admin catalogo de vídeo - Codeflix - Java (Back-end), 53%
 - [Acessando o Mysql com Workbanch Dbeaver e Phpmyadmin](../cursos/fullcycle/full-cycle-4/f427-mysql/m02-hands-on/f427-m02-a03-acessando-o-mysql-com-workbanch-dbeaver-e.md)
   - fullcycle3: [Configurando MySQL](../cursos/fullcycle/full-cycle-3/f327-apache-kafka/m04-kafka-connect/f327-m04-a09-configurando-mysql.md) — Apache Kafka, 30%
@@ -3429,6 +3430,8 @@ Aulas de outros cursos que parecem tratar do mesmo assunto, por semelhança de v
   - fullcycle3: [Criando AccountTestSuite](../cursos/fullcycle/full-cycle-3/f324-arquitetura-baseada-em-microsservicos/m08-microsservico-walletcore/f324-m08-a17-criando-accounttestsuite.md) — Arquitetura baseada em microsserviços, 41%
   - asimov-dados: [Comandos CREATE e DROP](../cursos/asimov/analista-de-dados/da08-analisando-dados-com-pandas-sql/m06-interagindo-com-bancos-sql-pelo-pandas/da08-m06-a02-comandos-create-e-drop.md) — Analisando Dados com Pandas & SQL, 29%
   - fullcycle3: [Preparando suite de testes](../cursos/fullcycle/full-cycle-3/f324-arquitetura-baseada-em-microsservicos/m08-microsservico-walletcore/f324-m08-a14-preparando-suite-de-testes.md) — Arquitetura baseada em microsserviços, 28%
+- [Constraints](../cursos/fullcycle/full-cycle-4/f427-mysql/m03-ddl/f427-m03-a04-constraints.md)
+  - fullcycle3: [Criando as migrations do agregado genre](../cursos/fullcycle/full-cycle-3/f330-admin-catalogo-de-video-codeflix-java-back/m12-infrastructure-genres/f330-m12-a04-criando-as-migrations-do-agregado-genre.md) — Admin catalogo de vídeo - Codeflix - Java (Back-end), 20%
 - [MyISAM na Prática](../cursos/fullcycle/full-cycle-4/f427-mysql/m03-ddl/f427-m03-a07-myisam-na-pratica.md)
   - fullcycle3: [Sobre o storage dos arquivos](../cursos/fullcycle/full-cycle-3/f336-admin-catalogo-de-video-codeflix-net-back-end/m15-domain-video/f336-m15-a05-sobre-o-storage-dos-arquivos.md) — Admin catalogo de vídeo - Codeflix - .NET (Back-end), 24%
   - fullcycle3: [Definindo a estrutura da tabela das imagens do vídeos](../cursos/fullcycle/full-cycle-3/f338-admin-catalogo-de-video-codeflix-php/m27-parametrizacoes-da-camada-de-infra/f338-m27-a08-definindo-a-estrutura-da-tabela-das-imagens-do.md) — Admin catalogo de vídeo - Codeflix - PHP, 21%
@@ -3453,7 +3456,7 @@ Aulas de outros cursos que parecem tratar do mesmo assunto, por semelhança de v
   - asimov: [Operadores](../cursos/asimov/engenheiro-de-agentes-de-ia/as20-introducao-a-logica-de-programacao/m03-variaveis-operadores-e-estruturas/as20-m03-a02-operadores.md) — Introdução à Lógica de Programação, 38%
   - asimov: [Operadores de comparação](../cursos/asimov/engenheiro-de-agentes-de-ia/as21-aprendendo-python-conceitos-basicos/m02-controle-de-fluxo/as21-m02-a02-operadores-de-comparacao.md) — Aprendendo Python: Conceitos Básicos, 36%
 - [BETWEEN, IN, NOT IN LIKE](../cursos/fullcycle/full-cycle-4/f427-mysql/m04-dml/f427-m04-a06-between-in-not-in-like.md)
-  - fullcycle3: [Implementando o castmember validator](../cursos/fullcycle/full-cycle-3/f330-admin-catalogo-de-video-codeflix-java-back/m16-entidade-cast-member/f330-m16-a05-implementando-o-castmember-validator.md) — Admin catalogo de vídeo - Codeflix - Java (Back-end), 23%
+  - fullcycle3: [Implementando o castmember validator](../cursos/fullcycle/full-cycle-3/f330-admin-catalogo-de-video-codeflix-java-back/m16-entidade-cast-member/f330-m16-a05-implementando-o-castmember-validator.md) — Admin catalogo de vídeo - Codeflix - Java (Back-end), 24%
 - [AND, OR, NOT](../cursos/fullcycle/full-cycle-4/f427-mysql/m04-dml/f427-m04-a07-and-or-not.md)
   - asimov-dados: [Solução de Desafios – Parte 2](../cursos/asimov/analista-de-dados/da38-sql-na-pratica-domine-bancos-de-dados/m04-acesso-de-dados/da38-m04-a06-solucao-de-desafios-parte-2.md) — SQL na prática: domine bancos de dados PostgreSQL e pgAdmin, 26%
 - [Order By](../cursos/fullcycle/full-cycle-4/f427-mysql/m04-dml/f427-m04-a08-order-by.md)
@@ -3504,7 +3507,7 @@ Aulas de outros cursos que parecem tratar do mesmo assunto, por semelhança de v
   - fullcycle3: [Primeiro exemplo de autenticação JWT no Nest](../cursos/fullcycle/full-cycle-3/f344-admin-catalogo-de-video-codeflix-typescript/m27-autenticacao/f344-m27-a04-primeiro-exemplo-de-autenticacao-jwt-no-nest.md) — Admin catalogo de vídeo - Codeflix - Typescript (Back-end), 27%
 - [Header](../cursos/fullcycle/full-cycle-4/f428-autenticacao-e-autorizacao-tokens-jwt-acl-e/m03-anatomia-jwt/f428-m03-a04-header.md)
   - fullcycle3: [A importância do JWT no Open ID Connect](../cursos/fullcycle/full-cycle-3/f328-autenticacao-e-keycloak/m04-id-e-access-token/f328-m04-a01-a-importancia-do-jwt-no-open-id-connect.md) — Autenticação e Keycloak, 31%
-  - fullcycle3: [Entendendo como vamos usar o token JWT no Nest](../cursos/fullcycle/full-cycle-3/f344-admin-catalogo-de-video-codeflix-typescript/m27-autenticacao/f344-m27-a03-entendendo-como-vamos-usar-o-token-jwt-no-nest.md) — Admin catalogo de vídeo - Codeflix - Typescript (Back-end), 27%
+  - fullcycle3: [Entendendo como vamos usar o token JWT no Nest](../cursos/fullcycle/full-cycle-3/f344-admin-catalogo-de-video-codeflix-typescript/m27-autenticacao/f344-m27-a03-entendendo-como-vamos-usar-o-token-jwt-no-nest.md) — Admin catalogo de vídeo - Codeflix - Typescript (Back-end), 26%
   - fullcycle3: [Autenticação](../cursos/fullcycle/full-cycle-3/f329-arquitetura-do-projeto-pratico-codeflix/m01-visao-geral/f329-m01-a12-autenticacao.md) — Arquitetura do projeto prático - Codeflix, 25%
 - [Payload](../cursos/fullcycle/full-cycle-4/f428-autenticacao-e-autorizacao-tokens-jwt-acl-e/m03-anatomia-jwt/f428-m03-a05-payload.md)
   - fullcycle3: [A importância do JWT no Open ID Connect](../cursos/fullcycle/full-cycle-3/f328-autenticacao-e-keycloak/m04-id-e-access-token/f328-m04-a01-a-importancia-do-jwt-no-open-id-connect.md) — Autenticação e Keycloak, 23%
@@ -3547,9 +3550,9 @@ Aulas de outros cursos que parecem tratar do mesmo assunto, por semelhança de v
   - asimov: [O Conceito de Algoritmo](../cursos/asimov/engenheiro-de-agentes-de-ia/as20-introducao-a-logica-de-programacao/m02-logica-de-programacao/as20-m02-a02-o-conceito-de-algoritmo.md) — Introdução à Lógica de Programação, 24%
   - fullcycle3: [A importância do JWT no Open ID Connect](../cursos/fullcycle/full-cycle-3/f328-autenticacao-e-keycloak/m04-id-e-access-token/f328-m04-a01-a-importancia-do-jwt-no-open-id-connect.md) — Autenticação e Keycloak, 23%
 - [JWT com RSA](../cursos/fullcycle/full-cycle-4/f428-autenticacao-e-autorizacao-tokens-jwt-acl-e/m04-jwt-no-backend/f428-m04-a10-jwt-com-rsa.md)
-  - fullcycle3: [Gerando um certificado RSA próprio](../cursos/fullcycle/full-cycle-3/f344-admin-catalogo-de-video-codeflix-typescript/m27-autenticacao/f344-m27-a06-gerando-um-certificado-rsa-proprio.md) — Admin catalogo de vídeo - Codeflix - Typescript (Back-end), 49%
+  - fullcycle3: [Gerando um certificado RSA próprio](../cursos/fullcycle/full-cycle-3/f344-admin-catalogo-de-video-codeflix-typescript/m27-autenticacao/f344-m27-a06-gerando-um-certificado-rsa-proprio.md) — Admin catalogo de vídeo - Codeflix - Typescript (Back-end), 48%
   - fullcycle3: [A importância do JWT no Open ID Connect](../cursos/fullcycle/full-cycle-3/f328-autenticacao-e-keycloak/m04-id-e-access-token/f328-m04-a01-a-importancia-do-jwt-no-open-id-connect.md) — Autenticação e Keycloak, 39%
-  - fullcycle3: [Entendendo como vamos usar o token JWT no Nest](../cursos/fullcycle/full-cycle-3/f344-admin-catalogo-de-video-codeflix-typescript/m27-autenticacao/f344-m27-a03-entendendo-como-vamos-usar-o-token-jwt-no-nest.md) — Admin catalogo de vídeo - Codeflix - Typescript (Back-end), 39%
+  - fullcycle3: [Entendendo como vamos usar o token JWT no Nest](../cursos/fullcycle/full-cycle-3/f344-admin-catalogo-de-video-codeflix-typescript/m27-autenticacao/f344-m27-a03-entendendo-como-vamos-usar-o-token-jwt-no-nest.md) — Admin catalogo de vídeo - Codeflix - Typescript (Back-end), 38%
 - [Tipos de clientes WEB](../cursos/fullcycle/full-cycle-4/f428-autenticacao-e-autorizacao-tokens-jwt-acl-e/m05-jwt-em-clientes-backend/f428-m05-a01-tipos-de-clientes-web.md)
   - fullcycle3: [A importância do JWT no Open ID Connect](../cursos/fullcycle/full-cycle-3/f328-autenticacao-e-keycloak/m04-id-e-access-token/f328-m04-a01-a-importancia-do-jwt-no-open-id-connect.md) — Autenticação e Keycloak, 27%
   - fullcycle3: [Entendendo como vamos usar o token JWT no Nest](../cursos/fullcycle/full-cycle-3/f344-admin-catalogo-de-video-codeflix-typescript/m27-autenticacao/f344-m27-a03-entendendo-como-vamos-usar-o-token-jwt-no-nest.md) — Admin catalogo de vídeo - Codeflix - Typescript (Back-end), 22%
@@ -3605,7 +3608,6 @@ Aulas de outros cursos que parecem tratar do mesmo assunto, por semelhança de v
 - [Cookie http only - criação do cookie pelo backend](../cursos/fullcycle/full-cycle-4/f428-autenticacao-e-autorizacao-tokens-jwt-acl-e/m06-jwt-em-clientes-frontend/f428-m06-a08-cookie-http-only-criacao-do-cookie-pelo-backend.md)
   - fullcycle3: [Trocando code pelo access e refresh token](../cursos/fullcycle/full-cycle-3/f328-autenticacao-e-keycloak/m09-fluxo-de-auth-hybrid-flow/f328-m09-a03-trocando-code-pelo-access-e-refresh-token.md) — Autenticação e Keycloak, 30%
   - fullcycle3: [Implementando callback da autenticação](../cursos/fullcycle/full-cycle-3/f328-autenticacao-e-keycloak/m08-fluxo-de-auth-implicit-flow/f328-m08-a06-implementando-callback-da-autenticacao.md) — Autenticação e Keycloak, 25%
-  - fullcycle3: [Testando autenticação e retorno do callback](../cursos/fullcycle/full-cycle-3/f328-autenticacao-e-keycloak/m08-fluxo-de-auth-implicit-flow/f328-m08-a05-testando-autenticacao-e-retorno-do-callback.md) — Autenticação e Keycloak, 20%
 - [Cookie http only - aceitando access token via cookie](../cursos/fullcycle/full-cycle-4/f428-autenticacao-e-autorizacao-tokens-jwt-acl-e/m06-jwt-em-clientes-frontend/f428-m06-a09-cookie-http-only-aceitando-access-token-via-cookie.md)
   - fullcycle3: [Trocando code pelo access e refresh token](../cursos/fullcycle/full-cycle-3/f328-autenticacao-e-keycloak/m09-fluxo-de-auth-hybrid-flow/f328-m09-a03-trocando-code-pelo-access-e-refresh-token.md) — Autenticação e Keycloak, 36%
   - fullcycle3: [Criar conta na dockerhub e criar access token](../cursos/fullcycle/full-cycle-3/f338-admin-catalogo-de-video-codeflix-php/m41-build/f338-m41-a04-criar-conta-na-dockerhub-e-criar-access-token.md) — Admin catalogo de vídeo - Codeflix - PHP, 33%
@@ -3632,7 +3634,7 @@ Aulas de outros cursos que parecem tratar do mesmo assunto, por semelhança de v
   - fullcycle3: [Autorização com keycloak](../cursos/fullcycle/full-cycle-3/f339-microsservico-api-do-catalogo-com-php-back/m19-keycloak/f339-m19-a08-autorizacao-com-keycloak.md) — Microsserviço: API do Catálogo com PHP ( Back-end ), 27%
   - fullcycle3: [Autorização](../cursos/fullcycle/full-cycle-3/f337-microsservico-api-do-catalogo-com-net-back/m22-conteudo-adicional/f337-m22-a02-autorizacao.md) — Microsserviço: API do Catálogo com .Net ( Back-end ), 26%
 - [O que é RBAC](../cursos/fullcycle/full-cycle-4/f428-autenticacao-e-autorizacao-tokens-jwt-acl-e/m07-introducao-aos-modelos-de-autorizacao/f428-m07-a02-o-que-e-rbac.md)
-  - devopspro: [ServiceAccount e RBAC](../cursos/devopspro/devops-pro-2/dp15-kubernetes/m20-falando-sobre-seguranca/dp15-m20-a05-serviceaccount-e-rbac.md) — Kubernetes, 53%
+  - devopspro: [ServiceAccount e RBAC](../cursos/devopspro/devops-pro-2/dp15-kubernetes/m20-falando-sobre-seguranca/dp15-m20-a05-serviceaccount-e-rbac.md) — Kubernetes, 54%
   - devopspro: [RBAC e Policies](../cursos/devopspro/devops-pro-2/dp18-gitops-com-argocd/m07-seguranca-e-controle-em-argo-cd/dp18-m07-a03-rbac-e-policies.md) — GitOps com ArgoCD, 39%
   - devopspro: [RBAC - Prática Kube-Board](../cursos/devopspro/devops-pro-2/dp06-kubernetes-2-0-aplicacoes/m17-seguranca/dp06-m17-a13-rbac-pratica-kube-board.md) — Kubernetes 2.0 - Aplicações, 37%
 - [O que é ACL](../cursos/fullcycle/full-cycle-4/f428-autenticacao-e-autorizacao-tokens-jwt-acl-e/m07-introducao-aos-modelos-de-autorizacao/f428-m07-a03-o-que-e-acl.md)
@@ -3651,13 +3653,13 @@ Aulas de outros cursos que parecem tratar do mesmo assunto, por semelhança de v
 - [As duas formas de trabalhar com decorators](../cursos/fullcycle/full-cycle-4/f428-autenticacao-e-autorizacao-tokens-jwt-acl-e/m08-implementacao-dos-modelos-de-autorizacao/f428-m08-a05-as-duas-formas-de-trabalhar-com-decorators.md)
   - fullcycle3: [Aplicando validação nas operações de categoria](../cursos/fullcycle/full-cycle-3/f344-admin-catalogo-de-video-codeflix-typescript/m04-categoria-entidade/f344-m04-a14-aplicando-validacao-nas-operacoes-de-categoria.md) — Admin catalogo de vídeo - Codeflix - Typescript (Back-end), 26%
   - fullcycle3: [Sobre os inputs dos casos de uso de gênero](../cursos/fullcycle/full-cycle-3/f344-admin-catalogo-de-video-codeflix-typescript/m17-genre-casos-de-uso/f344-m17-a03-sobre-os-inputs-dos-casos-de-uso-de-genero.md) — Admin catalogo de vídeo - Codeflix - Typescript (Back-end), 22%
-  - fullcycle: [Chains como decorators](../cursos/fullcycle/engenharia-de-software-com-ia/fc18-nivelamento-introducao-ao-langchain/m04-chains-e-processamento/fc18-m04-a02-chains-como-decorators.md) — Nivelamento: Introdução ao LangChain, 22%
+  - fullcycle: [Chains como decorators](../cursos/fullcycle/engenharia-de-software-com-ia/fc18-nivelamento-introducao-ao-langchain/m04-chains-e-processamento/fc18-m04-a02-chains-como-decorators.md) — Nivelamento: Introdução ao LangChain, 21%
 - [Estrategias para lidar com autorização em cada request](../cursos/fullcycle/full-cycle-4/f428-autenticacao-e-autorizacao-tokens-jwt-acl-e/m08-implementacao-dos-modelos-de-autorizacao/f428-m08-a06-estrategias-para-lidar-com-autorizacao-em-cada.md)
-  - fullcycle: [Cache de resposta em chamadas de IA](../cursos/fullcycle/engenharia-de-software-com-ia/fc11-arquitetura-na-era-da-ia/m05-cache/fc11-m05-a06-cache-de-resposta-em-chamadas-de-ia.md) — Arquitetura na Era da IA, 29%
+  - fullcycle: [Cache de resposta em chamadas de IA](../cursos/fullcycle/engenharia-de-software-com-ia/fc11-arquitetura-na-era-da-ia/m05-cache/fc11-m05-a06-cache-de-resposta-em-chamadas-de-ia.md) — Arquitetura na Era da IA, 30%
   - fullcycle: [Cache exato com cache-aside](../cursos/fullcycle/engenharia-de-software-com-ia/fc11-arquitetura-na-era-da-ia/m05-cache/fc11-m05-a07-cache-exato-com-cache-aside.md) — Arquitetura na Era da IA, 29%
   - fullcycle: [Cache em aplicações com IA não é só performance](../cursos/fullcycle/engenharia-de-software-com-ia/fc11-arquitetura-na-era-da-ia/m05-cache/fc11-m05-a02-cache-em-aplicacoes-com-ia-nao-e-so-performance.md) — Arquitetura na Era da IA, 28%
 - [Criando mapeamento das roles e permissões usando RBAC](../cursos/fullcycle/full-cycle-4/f428-autenticacao-e-autorizacao-tokens-jwt-acl-e/m08-implementacao-dos-modelos-de-autorizacao/f428-m08-a08-criando-mapeamento-das-roles-e-permissoes-usando.md)
-  - fullcycle3: [Roles e grupos](../cursos/fullcycle/full-cycle-3/f328-autenticacao-e-keycloak/m03-conceitos-basicos/f328-m03-a05-roles-e-grupos.md) — Autenticação e Keycloak, 36%
+  - fullcycle3: [Roles e grupos](../cursos/fullcycle/full-cycle-3/f328-autenticacao-e-keycloak/m03-conceitos-basicos/f328-m03-a05-roles-e-grupos.md) — Autenticação e Keycloak, 35%
   - fullcycle3: [Criando roles](../cursos/fullcycle/full-cycle-3/f341-projeto-pratico-python-back-end/m15-autenticacao/f341-m15-a06-criando-roles.md) — Projeto prático - Python ( Back-end )., 32%
   - devopspro: [Criação das Roles](../cursos/devopspro/devops-pro-2/dp14-devops-na-aws/m12-elastic-kubernetes-service/dp14-m12-a07-criacao-das-roles.md) — DevOps na AWS, 31%
 - [Testando autorização usando RBAC](../cursos/fullcycle/full-cycle-4/f428-autenticacao-e-autorizacao-tokens-jwt-acl-e/m08-implementacao-dos-modelos-de-autorizacao/f428-m08-a09-testando-autorizacao-usando-rbac.md)
@@ -3708,8 +3710,8 @@ Aulas de outros cursos que parecem tratar do mesmo assunto, por semelhança de v
   - fullcycle: [Recap & Domínios (M4)](../cursos/fullcycle/engenharia-de-software-com-ia/fc16-protocolos-de-comunicacao/m05-producao-e-seguranca/fc16-m05-a07-recap-dominios-m4.md) — Protocolos de Comunicação, 21%
 - [Autenticação de APIs](../cursos/fullcycle/full-cycle-4/f429-owasp-10-seguranca-de-apis-e-secret/m03-arquiteturas-de-protecao-de-apis/f429-m03-a01-autenticacao-de-apis.md)
   - fullcycle3: [O que é Open ID Connect](../cursos/fullcycle/full-cycle-3/f328-autenticacao-e-keycloak/m01-introducao/f328-m01-a03-o-que-e-open-id-connect.md) — Autenticação e Keycloak, 30%
-  - fullcycle3: [A importância do JWT no Open ID Connect](../cursos/fullcycle/full-cycle-3/f328-autenticacao-e-keycloak/m04-id-e-access-token/f328-m04-a01-a-importancia-do-jwt-no-open-id-connect.md) — Autenticação e Keycloak, 27%
   - asimov-dados: [Autenticação Bearer com tokens de acesso](../cursos/asimov/analista-de-dados/da15-apis-para-iniciantes-http-requests-e-apis/m06-autenticacao-via-token-e-documentacao/da15-m06-a02-autenticacao-bearer-com-tokens-de-acesso.md) — APIs para iniciantes - HTTP, Requests e APIs com Python, 27%
+  - fullcycle3: [A importância do JWT no Open ID Connect](../cursos/fullcycle/full-cycle-3/f328-autenticacao-e-keycloak/m04-id-e-access-token/f328-m04-a01-a-importancia-do-jwt-no-open-id-connect.md) — Autenticação e Keycloak, 27%
 - [Autorização de APIs](../cursos/fullcycle/full-cycle-4/f429-owasp-10-seguranca-de-apis-e-secret/m03-arquiteturas-de-protecao-de-apis/f429-m03-a02-autorizacao-de-apis.md)
   - unipds: [AUTENTICAÇÃO E AUTORIZAÇÃO COM SERVICE TOKENS EM WEB APIS](../cursos/unipds/engenharia-de-software-em-ia-aplicada/d03-model-context-protocol-mcp/m06/d03-m06-a03-autenticacao-e-autorizacao-com-service-tokens-em.md) — Model Context Protocol (MCP), 26%
   - fullcycle3: [Boas-vindas ao módulo de autenticação e autorização com keycloak](../cursos/fullcycle/full-cycle-3/f339-microsservico-api-do-catalogo-com-php-back/m19-keycloak/f339-m19-a01-boas-vindas-ao-modulo-de-autenticacao-e.md) — Microsserviço: API do Catálogo com PHP ( Back-end ), 26%
@@ -3747,13 +3749,13 @@ Aulas de outros cursos que parecem tratar do mesmo assunto, por semelhança de v
   - fullcycle: [Context Window para Prompt Engineering](../cursos/fullcycle/engenharia-de-software-com-ia/fc06-prompt-engineering/m03-conceitos-importantes/fc06-m03-a02-context-window-para-prompt-engineering.md) — Prompt Engineering, 32%
   - fullcycle: [Tipos e tecnicas e Prompts](../cursos/fullcycle/engenharia-de-software-com-ia/fc06-prompt-engineering/m02-iniciando-com-prompt-engineering/fc06-m02-a04-tipos-e-tecnicas-e-prompts.md) — Prompt Engineering, 30%
 - [O que e prompt engineering](../cursos/fullcycle/full-cycle-4/f430-bonus-prompt-engineering-para-devs/m02-introducao-a-engenharia-de-prompt/f430-m02-a02-o-que-e-prompt-engineering.md)
-  - fullcycle: [O que realmente e prompt engineering](../cursos/fullcycle/engenharia-de-software-com-ia/fc06-prompt-engineering/m02-iniciando-com-prompt-engineering/fc06-m02-a02-o-que-realmente-e-prompt-engineering.md) — Prompt Engineering, 69%
+  - fullcycle: [O que realmente e prompt engineering](../cursos/fullcycle/engenharia-de-software-com-ia/fc06-prompt-engineering/m02-iniciando-com-prompt-engineering/fc06-m02-a02-o-que-realmente-e-prompt-engineering.md) — Prompt Engineering, 70%
   - fullcycle: [Context Window para Prompt Engineering](../cursos/fullcycle/engenharia-de-software-com-ia/fc06-prompt-engineering/m03-conceitos-importantes/fc06-m03-a02-context-window-para-prompt-engineering.md) — Prompt Engineering, 47%
-  - fullcycle: [Revisitando conceitos](../cursos/fullcycle/engenharia-de-software-com-ia/fc06-prompt-engineering/m03-conceitos-importantes/fc06-m03-a01-revisitando-conceitos.md) — Prompt Engineering, 41%
+  - fullcycle: [Revisitando conceitos](../cursos/fullcycle/engenharia-de-software-com-ia/fc06-prompt-engineering/m03-conceitos-importantes/fc06-m03-a01-revisitando-conceitos.md) — Prompt Engineering, 42%
 - [Utilização](../cursos/fullcycle/full-cycle-4/f430-bonus-prompt-engineering-para-devs/m02-introducao-a-engenharia-de-prompt/f430-m02-a03-utilizacao.md)
   - fullcycle: [Tipos de documentação e Design Docs](../cursos/fullcycle/engenharia-de-software-com-ia/fc07-design-docs-com-ia/m03-documentacao-na-era-da-ia/fc07-m03-a02-tipos-de-documentacao-e-design-docs.md) — Design Docs com IA, 51%
   - fullcycle: [Alinhando expectativas](../cursos/fullcycle/engenharia-de-software-com-ia/fc07-design-docs-com-ia/m02-introducao/fc07-m02-a01-alinhando-expectativas.md) — Design Docs com IA, 36%
-  - fullcycle: [O que realmente e prompt engineering](../cursos/fullcycle/engenharia-de-software-com-ia/fc06-prompt-engineering/m02-iniciando-com-prompt-engineering/fc06-m02-a02-o-que-realmente-e-prompt-engineering.md) — Prompt Engineering, 27%
+  - fullcycle: [Documentos de Design e Arquitetura](../cursos/fullcycle/engenharia-de-software-com-ia/fc07-design-docs-com-ia/m04-design-e-arquitetura/fc07-m04-a01-documentos-de-design-e-arquitetura.md) — Design Docs com IA, 27%
 - [Prompts para documentação](../cursos/fullcycle/full-cycle-4/f430-bonus-prompt-engineering-para-devs/m02-introducao-a-engenharia-de-prompt/f430-m02-a04-prompts-para-documentacao.md)
   - fullcycle: [Documentos comuns](../cursos/fullcycle/engenharia-de-software-com-ia/fc07-design-docs-com-ia/m04-design-e-arquitetura/fc07-m04-a02-documentos-comuns.md) — Design Docs com IA, 42%
   - fullcycle: [Aula ao Vivo - 11/11/2025](../cursos/fullcycle/engenharia-de-software-com-ia/fc03-encontros-ao-vivo/m14-design-docs-que-voce-precisa-saber-p/fc03-m14-a01-aula-ao-vivo-11-11-2025.md) — Encontros Ao Vivo, 34%
@@ -3783,8 +3785,8 @@ Aulas de outros cursos que parecem tratar do mesmo assunto, por semelhança de v
   - fullcycle: [Guidelines e trade-offs](../cursos/fullcycle/engenharia-de-software-com-ia/fc06-prompt-engineering/m04-estrutura-basica-de-prompts/fc06-m04-a06-guidelines-e-trade-offs.md) — Prompt Engineering, 50%
 - [In Context Instruction Learning](../cursos/fullcycle/full-cycle-4/f430-bonus-prompt-engineering-para-devs/m03-prompts-comumente-utilizados/f430-m03-a03-in-context-instruction-learning.md)
   - fullcycle: [Guidelines e trade-offs](../cursos/fullcycle/engenharia-de-software-com-ia/fc06-prompt-engineering/m04-estrutura-basica-de-prompts/fc06-m04-a06-guidelines-e-trade-offs.md) — Prompt Engineering, 38%
-  - fullcycle: [Trabalhando com zero-shot em diversos modelos](../cursos/fullcycle/engenharia-de-software-com-ia/fc06-prompt-engineering/m02-iniciando-com-prompt-engineering/fc06-m02-a07-trabalhando-com-zero-shot-em-diversos-modelos.md) — Prompt Engineering, 36%
-  - devopspro: [Zero-Shot Prompt](../cursos/devopspro/devops-pro-2/dp20-inteligencia-artificial/m03-engenharia-de-prompt-mais-a-fundo/dp20-m03-a02-zero-shot-prompt.md) — Inteligência Artificial, 35%
+  - fullcycle: [Trabalhando com zero-shot em diversos modelos](../cursos/fullcycle/engenharia-de-software-com-ia/fc06-prompt-engineering/m02-iniciando-com-prompt-engineering/fc06-m02-a07-trabalhando-com-zero-shot-em-diversos-modelos.md) — Prompt Engineering, 35%
+  - devopspro: [Zero-Shot Prompt](../cursos/devopspro/devops-pro-2/dp20-inteligencia-artificial/m03-engenharia-de-prompt-mais-a-fundo/dp20-m03-a02-zero-shot-prompt.md) — Inteligência Artificial, 34%
 - [One Shot e Few Shot](../cursos/fullcycle/full-cycle-4/f430-bonus-prompt-engineering-para-devs/m03-prompts-comumente-utilizados/f430-m03-a04-one-shot-e-few-shot.md)
   - asimov: [Prompt Zero, One e Few-Shot](../cursos/asimov/engenheiro-de-agentes-de-ia/as23-engenharia-de-prompts/m02-clareza-e-especificidade/as23-m02-a05-prompt-zero-one-e-few-shot.md) — Engenharia de Prompts, 68%
   - fullcycle: [One e Few-shot e situações críticas](../cursos/fullcycle/engenharia-de-software-com-ia/fc06-prompt-engineering/m02-iniciando-com-prompt-engineering/fc06-m02-a08-one-e-few-shot-e-situacoes-criticas.md) — Prompt Engineering, 65%
@@ -3802,21 +3804,21 @@ Aulas de outros cursos que parecem tratar do mesmo assunto, por semelhança de v
   - asimov: [Dando tempo para o modelo pensar (COT)](../cursos/asimov/engenheiro-de-agentes-de-ia/as23-engenharia-de-prompts/m03-dando-tempo-para-o-modelo-pensar/as23-m03-a01-dando-tempo-para-o-modelo-pensar-cot.md) — Engenharia de Prompts, 33%
   - fullcycle: [Conceitos básicos de Chain of Thought](../cursos/fullcycle/engenharia-de-software-com-ia/fc06-prompt-engineering/m02-iniciando-com-prompt-engineering/fc06-m02-a09-conceitos-basicos-de-chain-of-thought.md) — Prompt Engineering, 31%
 - [Skeleton of Thought - SoT](../cursos/fullcycle/full-cycle-4/f430-bonus-prompt-engineering-para-devs/m04-prompts-elaborados/f430-m04-a05-skeleton-of-thought-sot.md)
-  - fullcycle: [Skeleton of Thought e resultados incríveis](../cursos/fullcycle/engenharia-de-software-com-ia/fc06-prompt-engineering/m02-iniciando-com-prompt-engineering/fc06-m02-a13-skeleton-of-thought-e-resultados-incriveis.md) — Prompt Engineering, 47%
+  - fullcycle: [Skeleton of Thought e resultados incríveis](../cursos/fullcycle/engenharia-de-software-com-ia/fc06-prompt-engineering/m02-iniciando-com-prompt-engineering/fc06-m02-a13-skeleton-of-thought-e-resultados-incriveis.md) — Prompt Engineering, 48%
+  - fullcycle: [Explorando diversos caminhos com Tree of Thought](../cursos/fullcycle/engenharia-de-software-com-ia/fc06-prompt-engineering/m02-iniciando-com-prompt-engineering/fc06-m02-a12-explorando-diversos-caminhos-com-tree-of-thought.md) — Prompt Engineering, 28%
   - fullcycle: [Conceitos básicos de Chain of Thought](../cursos/fullcycle/engenharia-de-software-com-ia/fc06-prompt-engineering/m02-iniciando-com-prompt-engineering/fc06-m02-a09-conceitos-basicos-de-chain-of-thought.md) — Prompt Engineering, 28%
-  - fullcycle: [Explorando diversos caminhos com Tree of Thought](../cursos/fullcycle/engenharia-de-software-com-ia/fc06-prompt-engineering/m02-iniciando-com-prompt-engineering/fc06-m02-a12-explorando-diversos-caminhos-com-tree-of-thought.md) — Prompt Engineering, 27%
 - [Tree of Thought - ToT](../cursos/fullcycle/full-cycle-4/f430-bonus-prompt-engineering-para-devs/m04-prompts-elaborados/f430-m04-a06-tree-of-thought-tot.md)
   - fullcycle: [Explorando diversos caminhos com Tree of Thought](../cursos/fullcycle/engenharia-de-software-com-ia/fc06-prompt-engineering/m02-iniciando-com-prompt-engineering/fc06-m02-a12-explorando-diversos-caminhos-com-tree-of-thought.md) — Prompt Engineering, 48%
   - devopspro: [Tree of Thoughts (ToT)](../cursos/devopspro/devops-pro-2/dp20-inteligencia-artificial/m03-engenharia-de-prompt-mais-a-fundo/dp20-m03-a05-tree-of-thoughts-tot.md) — Inteligência Artificial, 36%
-  - fullcycle: [Skeleton of Thought e resultados incríveis](../cursos/fullcycle/engenharia-de-software-com-ia/fc06-prompt-engineering/m02-iniciando-com-prompt-engineering/fc06-m02-a13-skeleton-of-thought-e-resultados-incriveis.md) — Prompt Engineering, 28%
+  - fullcycle: [Skeleton of Thought e resultados incríveis](../cursos/fullcycle/engenharia-de-software-com-ia/fc06-prompt-engineering/m02-iniciando-com-prompt-engineering/fc06-m02-a13-skeleton-of-thought-e-resultados-incriveis.md) — Prompt Engineering, 29%
 - [Comparativo e Combinações de CoT, SoT e ToT](../cursos/fullcycle/full-cycle-4/f430-bonus-prompt-engineering-para-devs/m04-prompts-elaborados/f430-m04-a07-comparativo-e-combinacoes-de-cot-sot-e-tot.md)
-  - fullcycle: [CoT na prática e seus conflitos](../cursos/fullcycle/engenharia-de-software-com-ia/fc06-prompt-engineering/m02-iniciando-com-prompt-engineering/fc06-m02-a10-cot-na-pratica-e-seus-conflitos.md) — Prompt Engineering, 43%
-  - asimov: [Dando tempo para o modelo pensar (COT)](../cursos/asimov/engenheiro-de-agentes-de-ia/as23-engenharia-de-prompts/m03-dando-tempo-para-o-modelo-pensar/as23-m03-a01-dando-tempo-para-o-modelo-pensar-cot.md) — Engenharia de Prompts, 34%
+  - fullcycle: [CoT na prática e seus conflitos](../cursos/fullcycle/engenharia-de-software-com-ia/fc06-prompt-engineering/m02-iniciando-com-prompt-engineering/fc06-m02-a10-cot-na-pratica-e-seus-conflitos.md) — Prompt Engineering, 42%
+  - asimov: [Dando tempo para o modelo pensar (COT)](../cursos/asimov/engenheiro-de-agentes-de-ia/as23-engenharia-de-prompts/m03-dando-tempo-para-o-modelo-pensar/as23-m03-a01-dando-tempo-para-o-modelo-pensar-cot.md) — Engenharia de Prompts, 33%
   - fullcycle: [Explorando diversos caminhos com Tree of Thought](../cursos/fullcycle/engenharia-de-software-com-ia/fc06-prompt-engineering/m02-iniciando-com-prompt-engineering/fc06-m02-a12-explorando-diversos-caminhos-com-tree-of-thought.md) — Prompt Engineering, 30%
 - [Conclusão do comparativo](../cursos/fullcycle/full-cycle-4/f430-bonus-prompt-engineering-para-devs/m04-prompts-elaborados/f430-m04-a08-conclusao-do-comparativo.md)
   - fullcycle: [Conceitos básicos de Chain of Thought](../cursos/fullcycle/engenharia-de-software-com-ia/fc06-prompt-engineering/m02-iniciando-com-prompt-engineering/fc06-m02-a09-conceitos-basicos-de-chain-of-thought.md) — Prompt Engineering, 44%
   - fullcycle: [Explorando diversos caminhos com Tree of Thought](../cursos/fullcycle/engenharia-de-software-com-ia/fc06-prompt-engineering/m02-iniciando-com-prompt-engineering/fc06-m02-a12-explorando-diversos-caminhos-com-tree-of-thought.md) — Prompt Engineering, 30%
-  - devopspro: [Chain-of-Thought Prompting](../cursos/devopspro/devops-pro-2/dp20-inteligencia-artificial/m03-engenharia-de-prompt-mais-a-fundo/dp20-m03-a04-chain-of-thought-prompting.md) — Inteligência Artificial, 30%
+  - fullcycle: [Skeleton of Thought e resultados incríveis](../cursos/fullcycle/engenharia-de-software-com-ia/fc06-prompt-engineering/m02-iniciando-com-prompt-engineering/fc06-m02-a13-skeleton-of-thought-e-resultados-incriveis.md) — Prompt Engineering, 30%
 - [Self Consistency](../cursos/fullcycle/full-cycle-4/f430-bonus-prompt-engineering-para-devs/m04-prompts-elaborados/f430-m04-a09-self-consistency.md)
   - fullcycle: [CoT com Self-consistency](../cursos/fullcycle/engenharia-de-software-com-ia/fc06-prompt-engineering/m02-iniciando-com-prompt-engineering/fc06-m02-a11-cot-com-self-consistency.md) — Prompt Engineering, 53%
   - fullcycle: [Conceitos básicos de Chain of Thought](../cursos/fullcycle/engenharia-de-software-com-ia/fc06-prompt-engineering/m02-iniciando-com-prompt-engineering/fc06-m02-a09-conceitos-basicos-de-chain-of-thought.md) — Prompt Engineering, 25%

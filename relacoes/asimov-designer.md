@@ -14,7 +14,7 @@ Aulas de outros cursos que parecem tratar do mesmo assunto, por semelhança de v
 - [Apresentação – Trilha AI Designer](../cursos/asimov/ai-designer/ad01-comece-por-aqui-trilha-sites-profissionais/m01-curso-completo/ad01-m01-a01-apresentacao-trilha-ai-designer.md)
   - asimov-dados: [Apresentação – Analista de Dados](../cursos/asimov/analista-de-dados/da06-comece-por-aqui-analista-de-dados/m01-curso-completo/da06-m01-a01-apresentacao-analista-de-dados.md) — Comece por aqui - Analista de Dados, 39%
   - asimov: [Asimov Academy: nossos princípios](../cursos/asimov/engenheiro-de-agentes-de-ia/as20-introducao-a-logica-de-programacao/m01-apresentacao-do-curso/as20-m01-a02-asimov-academy-nossos-principios.md) — Introdução à Lógica de Programação, 33%
-  - asimov-dados: [Como a Formação está organizada?](../cursos/asimov/analista-de-dados/da06-comece-por-aqui-analista-de-dados/m01-curso-completo/da06-m01-a03-como-a-formacao-esta-organizada.md) — Comece por aqui - Analista de Dados, 24%
+  - asimov-dados: [Como a Formação está organizada?](../cursos/asimov/analista-de-dados/da06-comece-por-aqui-analista-de-dados/m01-curso-completo/da06-m01-a03-como-a-formacao-esta-organizada.md) — Comece por aqui - Analista de Dados, 23%
 - [Comece por aqui – Trilha AI Designer](../cursos/asimov/ai-designer/ad01-comece-por-aqui-trilha-sites-profissionais/m01-curso-completo/ad01-m01-a02-comece-por-aqui-trilha-ai-designer.md)
   - asimov: [O que é a Trilha Aplicações Inteligentes com IA?](../cursos/asimov/engenheiro-de-agentes-de-ia/as12-comece-por-aqui-trilha-aplicacoes/m01-curso-completo/as12-m01-a02-o-que-e-a-trilha-aplicacoes-inteligentes-com-ia.md) — Comece por aqui - Trilha Aplicações inteligente com IA, 64%
   - asimov: [Como esta trilha está organizada – Aplicações IA com Python](../cursos/asimov/engenheiro-de-agentes-de-ia/as18-comece-por-aqui-aplicacoes-ia-com-python/m01-curso-completo/as18-m01-a02-como-esta-trilha-esta-organizada-aplicacoes-ia.md) — Comece por aqui - Aplicações IA com Python, 58%
@@ -103,7 +103,7 @@ Aulas de outros cursos que parecem tratar do mesmo assunto, por semelhança de v
 ## Construindo sites profissionais com Astro
 
 - [Introdução: Por que você precisa de uma ferramenta melhor que HTML puro](../cursos/asimov/ai-designer/ad04-construindo-sites-profissionais-com-astro/m01-uma-nova-forma-de-criar-sites/ad04-m01-a01-introducao-por-que-voce-precisa-de-uma-ferramenta.md)
-  - asimov: [E os próximos passos?](../cursos/asimov/engenheiro-de-agentes-de-ia/as13-pensando-como-um-programador-usando-python-e/m03-primeiros-projetos-usando-ia/as13-m03-a05-e-os-proximos-passos.md) — Pensando como um Programador (usando Python e IA), 24%
+  - asimov: [E os próximos passos?](../cursos/asimov/engenheiro-de-agentes-de-ia/as13-pensando-como-um-programador-usando-python-e/m03-primeiros-projetos-usando-ia/as13-m03-a05-e-os-proximos-passos.md) — Pensando como um Programador (usando Python e IA), 23%
 - [Um cabeçalho e rodapé únicos pra todas as páginas](../cursos/asimov/ai-designer/ad04-construindo-sites-profissionais-com-astro/m02-construindo-nosso-site/ad04-m02-a02-um-cabecalho-e-rodape-unicos-pra-todas-as-paginas.md)
   - asimov-dados: [Explorando Documentação e Testando API](../cursos/asimov/analista-de-dados/da17-etl-basico-acessando-api-de-aeroporto-com/m01-explorando-a-api-do-aeroporto-de/da17-m01-a04-explorando-documentacao-e-testando-api.md) — ETL básico: acessando API de aeroporto com Python e Postman (projeto), 23%
 - [Segunda página: página de catalogo](../cursos/asimov/ai-designer/ad04-construindo-sites-profissionais-com-astro/m02-construindo-nosso-site/ad04-m02-a04-segunda-pagina-pagina-de-catalogo.md)
@@ -137,7 +137,7 @@ Aulas de outros cursos que parecem tratar do mesmo assunto, por semelhança de v
   - devopspro: [Git tag](../cursos/devopspro/devops-pro-2/dp04-git-e-github/m04-branches/dp04-m04-a06-git-tag.md) — Git e GitHub, 22%
   - fullcycle3: [Instalando cert manager](../cursos/fullcycle/full-cycle-3/f305-kubernetes/m10-cert-manager/f305-m10-a01-instalando-cert-manager.md) — Kubernetes, 21%
 - [Instalando a tag do Google Analytics](../cursos/asimov/ai-designer/ad04-construindo-sites-profissionais-com-astro/m06-medindo-cada-visitante/ad04-m06-a02-instalando-a-tag-do-google-analytics.md)
-  - devopspro: [Git tag](../cursos/devopspro/devops-pro-2/dp04-git-e-github/m04-branches/dp04-m04-a06-git-tag.md) — Git e GitHub, 28%
+  - devopspro: [Git tag](../cursos/devopspro/devops-pro-2/dp04-git-e-github/m04-branches/dp04-m04-a06-git-tag.md) — Git e GitHub, 29%
 - [Instalando o pixel da Meta](../cursos/asimov/ai-designer/ad04-construindo-sites-profissionais-com-astro/m06-medindo-cada-visitante/ad04-m06-a03-instalando-o-pixel-da-meta.md)
   - devopspro: [Git tag](../cursos/devopspro/devops-pro-2/dp04-git-e-github/m04-branches/dp04-m04-a06-git-tag.md) — Git e GitHub, 22%
 
@@ -162,14 +162,15 @@ Aulas de outros cursos que parecem tratar do mesmo assunto, por semelhança de v
 - [Controlando a animação com o scroll](../cursos/asimov/ai-designer/ad08-criando-sites-imersivos-em-3d/m02-dando-vida-com-movimento/ad08-m02-a02-controlando-a-animacao-com-o-scroll.md)
   - fullcycle3: [Primeiro Teste](../cursos/fullcycle/full-cycle-3/f331-portal-do-usuario-codeflix-react-js-front-end/m01-introducao/f331-m01-a16-primeiro-teste.md) — Portal do usuário - Codeflix - React.js (Front-end), 28%
 - [Transformando seções em uma narrativa](../cursos/asimov/ai-designer/ad08-criando-sites-imersivos-em-3d/m02-dando-vida-com-movimento/ad08-m02-a04-transformando-secoes-em-uma-narrativa.md)
-  - fullcycle: [Tokens e Design System](../cursos/fullcycle/engenharia-de-software-com-ia/fc09-desenvolvimento-em-modo-agente/m07-projeto-pratico/fc09-m07-a08-tokens-e-design-system.md) — Desenvolvimento em modo agente, 28%
-  - fullcycle: [Processo de iniciar um design system](../cursos/fullcycle/engenharia-de-software-com-ia/fc08-desenvolvimento-de-software-e-aplicacoes-com/m09-projeto-pratico-workflow-base-design/fc08-m09-a08-processo-de-iniciar-um-design-system.md) — Desenvolvimento de Software e Aplicações com IA, 26%
-  - fullcycle: [Criando regras do design system](../cursos/fullcycle/engenharia-de-software-com-ia/fc08-desenvolvimento-de-software-e-aplicacoes-com/m09-projeto-pratico-workflow-base-design/fc08-m09-a20-criando-regras-do-design-system.md) — Desenvolvimento de Software e Aplicações com IA, 26%
+  - fullcycle: [Tokens e Design System](../cursos/fullcycle/engenharia-de-software-com-ia/fc09-desenvolvimento-em-modo-agente/m07-projeto-pratico/fc09-m07-a08-tokens-e-design-system.md) — Desenvolvimento em modo agente, 29%
+  - fullcycle: [Processo de iniciar um design system](../cursos/fullcycle/engenharia-de-software-com-ia/fc08-desenvolvimento-de-software-e-aplicacoes-com/m09-projeto-pratico-workflow-base-design/fc08-m09-a08-processo-de-iniciar-um-design-system.md) — Desenvolvimento de Software e Aplicações com IA, 27%
+  - fullcycle: [Criando regras do design system](../cursos/fullcycle/engenharia-de-software-com-ia/fc08-desenvolvimento-de-software-e-aplicacoes-com/m09-projeto-pratico-workflow-base-design/fc08-m09-a20-criando-regras-do-design-system.md) — Desenvolvimento de Software e Aplicações com IA, 27%
 
 ## Spotify 3D com astro e three.js (projeto)
 
 - [Montando a cena 3D](../cursos/asimov/ai-designer/ad10-spotify-3d-com-astro-e-three-js-projeto/m01-projeto-completo/ad10-m01-a02-montando-a-cena-3d.md)
   - asimov-dados: [Miniprojeto – Web App com dados do Spotify](../cursos/asimov/analista-de-dados/da15-apis-para-iniciantes-http-requests-e-apis/m06-autenticacao-via-token-e-documentacao/da15-m06-a05-miniprojeto-web-app-com-dados-do-spotify.md) — APIs para iniciantes - HTTP, Requests e APIs com Python, 22%
+  - asimov-dados: [Input Widgets](../cursos/asimov/analista-de-dados/da32-criando-aplicativos-web-com-streamlit/m02-como-customizar-seu-aplicativo/da32-m02-a01-input-widgets.md) — Criando Aplicativos Web com Streamlit, 20%
 
 ## Fundamentos de Slides com IA
 

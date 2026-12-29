@@ -283,7 +283,7 @@ Nenhuma aula com foco neste tema.
 
 Mais 21 aulas: use a busca.
 
-### Programa Profissional de Elite — 8 aulas
+### Programa Profissional de Elite — 9 aulas
 
 **Comece por estas:**
 
@@ -291,7 +291,11 @@ Mais 21 aulas: use a busca.
 - [Dia 01 - Como fazer Deploy no Kubernetes](../cursos/devopspro/programa-profissional-de-elite/pe01-eventos/m02-maratona-devops-ia-segunda-edicao/pe01-m02-a09-dia-01-como-fazer-deploy-no-kubernetes.md) — Eventos, 18:31, 9 menções
 - [Dia 01 - Kubernetes Service](../cursos/devopspro/programa-profissional-de-elite/pe01-eventos/m02-maratona-devops-ia-segunda-edicao/pe01-m02-a11-dia-01-kubernetes-service.md) — Eventos, 12:20, 5 menções
 - [Dia 02 - Introdução](../cursos/devopspro/programa-profissional-de-elite/pe01-eventos/m02-maratona-devops-ia-segunda-edicao/pe01-m02-a13-dia-02-introducao.md) — Eventos, 15:02, 5 menções
+- [Como usar Kubernetes e Cloud para escalar suas aplicações](../cursos/devopspro/programa-profissional-de-elite/pe01-eventos/m01-maratona-devops-ia-julho-de-2025/pe01-m01-a02-como-usar-kubernetes-e-cloud-para-escalar-suas.md) — Eventos, 3:24:27, 37 menções
 - [Dominando a Arte de Vender Projetos de Tecnologia para Executivos](../cursos/devopspro/programa-profissional-de-elite/pe02-mentorias/m03-mentoria-venda-de-projetos-de/pe02-m03-a01-dominando-a-arte-de-vender-projetos-de-tecnologia.md) — Mentorias, 1:29:45, 24 menções
 - [Natan Pasquarelli](../cursos/devopspro/programa-profissional-de-elite/pe02-mentorias/m02-mentoria-de-lideranca-com-natan/pe02-m02-a01-natan-pasquarelli.md) — Mentorias, 2:08:57, 24 menções
 - [Aula 02 - Manhã](../cursos/devopspro/programa-profissional-de-elite/pe01-eventos/m05-claude-code-pra-devops/pe01-m05-a03-aula-02-manha.md) — Eventos, 3:20:39, 23 menções
+
+**Também falam do tema:**
+
 - [Aula 01 - Manhã](../cursos/devopspro/programa-profissional-de-elite/pe01-eventos/m05-claude-code-pra-devops/pe01-m05-a01-aula-01-manha.md) — Eventos, 3:37:11, 21 menções

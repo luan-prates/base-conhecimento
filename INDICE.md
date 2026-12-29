@@ -57,7 +57,7 @@ Conhecimento dos cursos, organizado por tema.
 
 ### Arquitetura e operação
 
-- [Arquitetura e resiliência](temas/arquitetura-e-resiliencia.md) — 38 UniPDS, 482 Full Cycle, 4 Asimov Academy, 69 DevOps Pro
+- [Arquitetura e resiliência](temas/arquitetura-e-resiliencia.md) — 38 UniPDS, 482 Full Cycle, 4 Asimov Academy, 70 DevOps Pro
 - [Cache](temas/cache.md) — 2 UniPDS, 188 Full Cycle, 3 Asimov Academy, 7 DevOps Pro
 - [Protocolos de comunicação](temas/protocolos-de-comunicacao.md) — 2 UniPDS, 184 Full Cycle, 0 Asimov Academy, 7 DevOps Pro
 - [Docker e Kubernetes](temas/docker-e-kubernetes.md) — 20 UniPDS, 683 Full Cycle, 41 Asimov Academy, 693 DevOps Pro

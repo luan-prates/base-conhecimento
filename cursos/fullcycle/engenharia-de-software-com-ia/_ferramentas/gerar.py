@@ -134,9 +134,15 @@ for i,(d,m,a) in enumerate(jobs):
             c=material(f"{a['id']}-{n}")
             if c: b+=f"\n{c}\n"
     if a['vid']:
+        ps=[(ts(x),y) for x,y in paras(a['cues'])]
+        tr=f"{OUT}/_traducoes/{a['arq'][:-3]}.txt"  # tradução com os mesmos tempos da legenda original
+        if os.path.exists(tr):
+            pt=[re.match(r'\[([\d:]+)\] (.+)',x).groups() for x in open(tr,encoding='utf8').read().splitlines() if x]
+            assert [x for x,_ in pt]==[x for x,_ in ps],f'tradução fora de sincronia: {tr}'
+            ps=pt
         b+='\n## Transcrição\n\n'
         if a['parcial']: b+=f"> A legenda da plataforma termina em {ts(fim)} de {ts(a['s'])}. O restante está pendente.\n\n"
-        b+='\n\n'.join(f'**[{ts(x)}]** {y}' for x,y in paras(a['cues']))+'\n' if a['cues'] else '_Sem legenda na plataforma. Transcrição pendente._\n'
+        b+='\n\n'.join(f'**[{x}]** {y}' for x,y in ps)+'\n' if a['cues'] else '_Sem legenda na plataforma. Transcrição pendente._\n'
     w(f"{OUT}/{d['dir']}/{m['dir']}/{a['arq']}",b+f'\n---\n\n{nav}\n')
 def hm(s): s=int(s); return f'{s//3600}h{s%3600//60:02d}' if s>=3600 else f'{s//60} min'
 soma=lambda A: sum(a['s'] for a in A)
